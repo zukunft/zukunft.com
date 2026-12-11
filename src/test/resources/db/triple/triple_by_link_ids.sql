@@ -22,6 +22,7 @@ PREPARE triple_by_link_ids (bigint, bigint, bigint, bigint) AS
           FROM triples s
      LEFT JOIN user_triples u ON s.triple_id = u.triple_id
                              AND u.user_id = $1
+                             AND u.language_id = 1
          WHERE s.from_phrase_id = $2
            AND s.to_phrase_id = $3
            AND s.verb_id = $4;

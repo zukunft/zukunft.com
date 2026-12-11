@@ -1,4 +1,1 @@
-PREPARE source_delete_excluded_user FROM
-     'DELETE FROM user_sources
-            WHERE source_id = ?
-             AND excluded = 1';
+PREPARE source_delete_excluded_user FROM 'DELETE FROM user_sources WHERE source_id = ? AND language_id = 1 AND excluded = 1'; 

@@ -1,14 +1,15 @@
 CREATE OR REPLACE FUNCTION view_relation_delete_log
-    (_user_id          bigint,
-     _change_action_id smallint,
-     _change_table_id  smallint,
-     _old_text_from    text,
-     _old_text_link    text,
-     _old_text_to      text,
-     _old_from_id      bigint,
-     _old_link_id      smallint,
-     _old_to_id        bigint,
-     _view_relation_id bigint) RETURNS void AS
+    (_user_id                   bigint,
+     _change_action_id          smallint,
+     _change_table_id           smallint,
+     _old_text_from             text,
+     _old_text_link             text,
+     _old_text_to               text,
+     _old_from_id               bigint,
+     _old_link_id               smallint,
+     _old_to_id                 bigint,
+     _view_relation_id          bigint,
+     _field_id_description_user smallint) RETURNS void AS
 $$
 BEGIN
 
@@ -19,6 +20,13 @@ BEGIN
       FROM user_view_relations
      WHERE view_relation_id = _view_relation_id
        AND excluded = 1;
+    INSERT INTO changes ( user_id, change_action_id, change_field_id,          old_value,  row_id,          language_id)
+         SELECT          _user_id,_change_action_id,_field_id_description_user,description,view_relation_id,language_id FROM user_view_relations WHERE view_relation_id = _view_relation_id AND language_id <> 1 ;
+
+    DELETE
+      FROM user_view_relations
+     WHERE view_relation_id = _view_relation_id
+       AND language_id <> 1;
 
     DELETE
       FROM view_relations
@@ -37,4 +45,5 @@ SELECT view_relation_delete_log
         48::bigint,
         1::smallint,
         116::bigint,
-        1::bigint);
+        1::bigint,
+        746::smallint);

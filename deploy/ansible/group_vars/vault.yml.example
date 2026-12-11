@@ -6,6 +6,8 @@ vault_db_password: placeholder-not-a-real-password
 vault_server_admin_pw: placeholder-not-a-real-password
 vault_admin_pw: placeholder-not-a-real-password
 vault_co_admin_pw: placeholder-not-a-real-password
+# the secret with which the own frontend names the visitor of its api calls; create one per pod with: openssl rand -hex 32
+vault_pod_secret: placeholder-not-a-real-secret
 # optional
 # vault_server_admin_2_pw:
 # vault_server_admin_3_pw:

@@ -164,13 +164,16 @@ class test_api extends test_base
      * @param object $usr_obj the user sandbox object that should be tested
      * @param string $filename the exceptional filename that overwrites the generated filename
      * @param api_type_list|array $typ_lst configuration for the api message e.g. if phrases should be included
+     * @param bool $contains true if the answer may have more parts than the expected file
+     * @param bool $ignore_id true if the ids differ between the runs e.g. of the entries of the system log
      * @return bool true if everything is fine
      */
     function assert_api(
         object              $usr_obj,
         string              $filename = '',
         api_type_list|array $typ_lst = [],
-        bool                $contains = false
+        bool                $contains = false,
+        bool                $ignore_id = false
     ): bool
     {
         $msg = new user_message();
@@ -188,7 +191,7 @@ class test_api extends test_base
         // create the api json message and revert it to an array for better compare
         $actual = json_decode($usr_obj->api_json($typ_lst, $msg, $this->usr1), true);
 
-        return $this->assert_api_compare($class, $actual, null, $filename, '', $contains);
+        return $this->assert_api_compare($class, $actual, null, $filename, '', $contains, $ignore_id);
     }
 
     /**
@@ -1211,7 +1214,13 @@ class test_api extends test_base
             $json_expected = json_encode($expected);
             if ($contains) {
                 // the actual json comes from a real http REST call, so a REST timeout is used to avoid a false timeout
-                $result = $this->assert($class . ' API GET', $lib->json_contains($expected, $actual), true, self::TIMEOUT_LIMIT_REST);
+                // the parts of the expected file that the answer does not have explain a failed check
+                $missing = $lib->json_missing($expected, $actual);
+                $comment = '';
+                if (count($missing) > 0) {
+                    $comment = 'the answer does not have these parts of ' . $file . ': ' . json_encode($missing);
+                }
+                $result = $this->assert($class . ' API GET', count($missing) == 0, true, self::TIMEOUT_LIMIT_REST, $comment);
             } else {
                 $result = $this->assert_json($class . ' API GET', $actual, $expected);
                 // a failed compare updates the expected file if the auto update is on, so that one

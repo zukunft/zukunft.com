@@ -288,6 +288,8 @@ enum messages: string
     case IMPORT_UPLOAD_EMPTY = 'import_upload_empty';
     case IMPORT_UPLOAD_TOO_BIG = 'import_upload_too_big';
     case IMPORT_UPLOAD_DONE = 'import_upload_done';
+    // a key used twice in one object of an import json (import_file::has_unique_keys)
+    case IMPORT_JSON_KEY_DOUBLE = 'import_json_key_double';
     case EXPORT_PHRASE_MISSING = 'export_phrase_missing';
     case EXPORT_FORMAT_UNKNOWN = 'export_format_unknown';
     case EXPORT_FORMULA_MISSING = 'export_formula_missing';
@@ -603,6 +605,10 @@ enum messages: string
     case PHRASE_NAME_NOT_FOUND = 'no word or triple found with the name "'
         . self::VAR_START . self::VAR_NAME . self::VAR_END
         . '"';
+    // e.g. a pinned view of config.yaml whose view the pod does not have, so its static page is not written
+    case VIEW_NAME_NOT_FOUND = 'no view found with the name "'
+        . self::VAR_START . self::VAR_NAME . self::VAR_END
+        . '"';
     case TYPE_CHANGE_NOT_ALLOWED = 'changing the type of the '
         . self::VAR_START . self::VAR_CLASS_NAME . self::VAR_END
         . ' is not allowed for your user profile';
@@ -896,6 +902,14 @@ enum messages: string
         . self::VAR_START . self::VAR_VALUE_CHK . self::VAR_END;
     case XBRL_NO_FACTS = 'no XBRL facts found in the given input';
     case FILE_WRITE_FAILED = 'could not write the file "'
+        . self::VAR_START . self::VAR_FILE_NAME . self::VAR_END
+        . '"';
+    // e.g. the template index.html of the static start pages, without which no start page is written
+    case FILE_READ_FAILED = 'could not read the file "'
+        . self::VAR_START . self::VAR_FILE_NAME . self::VAR_END
+        . '"';
+    // e.g. the outdated short url page of a pinned view that has no target any more
+    case FILE_REMOVE_FAILED = 'could not remove the file "'
         . self::VAR_START . self::VAR_FILE_NAME . self::VAR_END
         . '"';
     case FORMULA_ID_MISSING = 'formula id is missing in the import message '
@@ -2394,6 +2408,8 @@ enum messages: string
     case CALC_EDITOR_PHRASE_NOT_FOUND = 'calc_editor_phrase_not_found';
     // a list answer with each phrase once names a phrase id that its phrase list does not contain
     case API_PHRASE_ID_MISSING = 'api_phrase_id_missing';
+    // the answer of an api call cannot be read as json, e.g. because a status line follows it
+    case API_ANSWER_UNREADABLE = 'api_answer_unreadable';
     case CALC_EDITOR_VERB_UNKNOWN = 'calc_editor_verb_unknown';
     case CALC_EDITOR_READ_FAILED = 'calc_editor_read_failed';
     case CALC_EDITOR_ENTER_NAME = 'calc_editor_enter_name';
@@ -3958,6 +3974,254 @@ enum messages: string
     case SYSTEM_DB_FIELD_WORD_ID_ROW = 'system_db_field_word_id_row';
     case SYSTEM_DB_FIELD_WORD_NAME = 'system_db_field_word_name';
     case SYSTEM_DB_FIELD_WORDS = 'system_db_field_words';
+
+    // the language of an api request (rest_ctrl::LANGUAGE) that languages.csv does not name
+    case LANGUAGE_UNKNOWN = 'language_unknown';
+
+    // verb names (verbs.json) keyed by 'verb_' . <field> . '_' . <verb code_id> with the field name,
+    // name_plural, name_reverse or name_plural_reverse; a field that is empty in verbs.json has no case
+    case VERB_NAME_NOT_SET = 'verb_name_not_set';
+    case VERB_NAME_IS = 'verb_name_is';
+    case VERB_NAME_PLURAL_IS = 'verb_name_plural_is';
+    case VERB_NAME_REVERSE_IS = 'verb_name_reverse_is';
+    case VERB_NAME_PLURAL_REVERSE_IS = 'verb_name_plural_reverse_is';
+    case VERB_NAME_CONTAINS = 'verb_name_contains';
+    case VERB_NAME_PLURAL_CONTAINS = 'verb_name_plural_contains';
+    case VERB_NAME_REVERSE_CONTAINS = 'verb_name_reverse_contains';
+    case VERB_NAME_PLURAL_REVERSE_CONTAINS = 'verb_name_plural_reverse_contains';
+    case VERB_NAME_KIND_OF = 'verb_name_kind_of';
+    case VERB_NAME_PLURAL_KIND_OF = 'verb_name_plural_kind_of';
+    case VERB_NAME_REVERSE_KIND_OF = 'verb_name_reverse_kind_of';
+    case VERB_NAME_PLURAL_REVERSE_KIND_OF = 'verb_name_plural_reverse_kind_of';
+    case VERB_NAME_NAME_OF = 'verb_name_name_of';
+    case VERB_NAME_PLURAL_NAME_OF = 'verb_name_plural_name_of';
+    case VERB_NAME_REVERSE_NAME_OF = 'verb_name_reverse_name_of';
+    case VERB_NAME_PLURAL_REVERSE_NAME_OF = 'verb_name_plural_reverse_name_of';
+    case VERB_NAME_MUST_BE_ONE_OF = 'verb_name_must_be_one_of';
+    case VERB_NAME_PLURAL_MUST_BE_ONE_OF = 'verb_name_plural_must_be_one_of';
+    case VERB_NAME_CAN_BE_PART_OF = 'verb_name_can_be_part_of';
+    case VERB_NAME_PLURAL_CAN_BE_PART_OF = 'verb_name_plural_can_be_part_of';
+    case VERB_NAME_REVERSE_CAN_BE_PART_OF = 'verb_name_reverse_can_be_part_of';
+    case VERB_NAME_PLURAL_REVERSE_CAN_BE_PART_OF = 'verb_name_plural_reverse_can_be_part_of';
+    case VERB_NAME_CAN_CONTAIN = 'verb_name_can_contain';
+    case VERB_NAME_PLURAL_CAN_CONTAIN = 'verb_name_plural_can_contain';
+    case VERB_NAME_REVERSE_CAN_CONTAIN = 'verb_name_reverse_can_contain';
+    case VERB_NAME_PLURAL_REVERSE_CAN_CONTAIN = 'verb_name_plural_reverse_can_contain';
+    case VERB_NAME_SELECTOR = 'verb_name_selector';
+    case VERB_NAME_PLURAL_SELECTOR = 'verb_name_plural_selector';
+    case VERB_NAME_REVERSE_SELECTOR = 'verb_name_reverse_selector';
+    case VERB_NAME_PLURAL_REVERSE_SELECTOR = 'verb_name_plural_reverse_selector';
+    case VERB_NAME_OF = 'verb_name_of';
+    case VERB_NAME_PLURAL_OF = 'verb_name_plural_of';
+    case VERB_NAME_REVERSE_OF = 'verb_name_reverse_of';
+    case VERB_NAME_PLURAL_REVERSE_OF = 'verb_name_plural_reverse_of';
+    case VERB_NAME_IN = 'verb_name_in';
+    case VERB_NAME_PLURAL_IN = 'verb_name_plural_in';
+    case VERB_NAME_AND = 'verb_name_and';
+    case VERB_NAME_PLURAL_AND = 'verb_name_plural_and';
+    case VERB_NAME_REVERSE_AND = 'verb_name_reverse_and';
+    case VERB_NAME_PLURAL_REVERSE_AND = 'verb_name_plural_reverse_and';
+    case VERB_NAME_TO = 'verb_name_to';
+    case VERB_NAME_PLURAL_TO = 'verb_name_plural_to';
+    case VERB_NAME_ON = 'verb_name_on';
+    case VERB_NAME_PLURAL_ON = 'verb_name_plural_on';
+    case VERB_NAME_REVERSE_ON = 'verb_name_reverse_on';
+    case VERB_NAME_PLURAL_REVERSE_ON = 'verb_name_plural_reverse_on';
+    case VERB_NAME_WITH = 'verb_name_with';
+    case VERB_NAME_PLURAL_WITH = 'verb_name_plural_with';
+    case VERB_NAME_BETWEEN = 'verb_name_between';
+    case VERB_NAME_PLURAL_BETWEEN = 'verb_name_plural_between';
+    case VERB_NAME_BY_PARTS = 'verb_name_by_parts';
+    case VERB_NAME_PLURAL_BY_PARTS = 'verb_name_plural_by_parts';
+    case VERB_NAME_SYMBOL = 'verb_name_symbol';
+    case VERB_NAME_PLURAL_SYMBOL = 'verb_name_plural_symbol';
+    case VERB_NAME_REVERSE_SYMBOL = 'verb_name_reverse_symbol';
+    case VERB_NAME_PLURAL_REVERSE_SYMBOL = 'verb_name_plural_reverse_symbol';
+    case VERB_NAME_ALIAS = 'verb_name_alias';
+    case VERB_NAME_PLURAL_ALIAS = 'verb_name_plural_alias';
+    case VERB_NAME_REVERSE_ALIAS = 'verb_name_reverse_alias';
+    case VERB_NAME_PLURAL_REVERSE_ALIAS = 'verb_name_plural_reverse_alias';
+    case VERB_NAME_ACRONYM = 'verb_name_acronym';
+    case VERB_NAME_PLURAL_ACRONYM = 'verb_name_plural_acronym';
+    case VERB_NAME_REVERSE_ACRONYM = 'verb_name_reverse_acronym';
+    case VERB_NAME_PLURAL_REVERSE_ACRONYM = 'verb_name_plural_reverse_acronym';
+    case VERB_NAME_CAN_BE_SYMBOL = 'verb_name_can_be_symbol';
+    case VERB_NAME_PLURAL_CAN_BE_SYMBOL = 'verb_name_plural_can_be_symbol';
+    case VERB_NAME_REVERSE_CAN_BE_SYMBOL = 'verb_name_reverse_can_be_symbol';
+    case VERB_NAME_PLURAL_REVERSE_CAN_BE_SYMBOL = 'verb_name_plural_reverse_can_be_symbol';
+    case VERB_NAME_CAN_BE = 'verb_name_can_be';
+    case VERB_NAME_PLURAL_CAN_BE = 'verb_name_plural_can_be';
+    case VERB_NAME_REVERSE_CAN_BE = 'verb_name_reverse_can_be';
+    case VERB_NAME_PLURAL_REVERSE_CAN_BE = 'verb_name_plural_reverse_can_be';
+    case VERB_NAME_HAS = 'verb_name_has';
+    case VERB_NAME_PLURAL_HAS = 'verb_name_plural_has';
+    case VERB_NAME_REVERSE_HAS = 'verb_name_reverse_has';
+    case VERB_NAME_PLURAL_REVERSE_HAS = 'verb_name_plural_reverse_has';
+    case VERB_NAME_CAN = 'verb_name_can';
+    case VERB_NAME_PLURAL_CAN = 'verb_name_plural_can';
+    case VERB_NAME_CAN_HAVE = 'verb_name_can_have';
+    case VERB_NAME_PLURAL_CAN_HAVE = 'verb_name_plural_can_have';
+    case VERB_NAME_CAN_GET = 'verb_name_can_get';
+    case VERB_NAME_PLURAL_CAN_GET = 'verb_name_plural_can_get';
+    case VERB_NAME_PER = 'verb_name_per';
+    case VERB_NAME_PLURAL_PER = 'verb_name_plural_per';
+    case VERB_NAME_TIMES = 'verb_name_times';
+    case VERB_NAME_PLURAL_TIMES = 'verb_name_plural_times';
+    case VERB_NAME_REVERSE_TIMES = 'verb_name_reverse_times';
+    case VERB_NAME_PLURAL_REVERSE_TIMES = 'verb_name_plural_reverse_times';
+    case VERB_NAME_MEASURE_TYPE = 'verb_name_measure_type';
+    case VERB_NAME_PLURAL_MEASURE_TYPE = 'verb_name_plural_measure_type';
+    case VERB_NAME_REVERSE_MEASURE_TYPE = 'verb_name_reverse_measure_type';
+    case VERB_NAME_PLURAL_REVERSE_MEASURE_TYPE = 'verb_name_plural_reverse_measure_type';
+    case VERB_NAME_SCALED = 'verb_name_scaled';
+    case VERB_NAME_PLURAL_SCALED = 'verb_name_plural_scaled';
+    case VERB_NAME_REVERSE_SCALED = 'verb_name_reverse_scaled';
+    case VERB_NAME_PLURAL_REVERSE_SCALED = 'verb_name_plural_reverse_scaled';
+    case VERB_NAME_WEIGHTED = 'verb_name_weighted';
+    case VERB_NAME_PLURAL_WEIGHTED = 'verb_name_plural_weighted';
+    case VERB_NAME_REVERSE_WEIGHTED = 'verb_name_reverse_weighted';
+    case VERB_NAME_PLURAL_REVERSE_WEIGHTED = 'verb_name_plural_reverse_weighted';
+    case VERB_NAME_EXPECTED_FROM = 'verb_name_expected_from';
+    case VERB_NAME_PLURAL_EXPECTED_FROM = 'verb_name_plural_expected_from';
+    case VERB_NAME_REVERSE_EXPECTED_FROM = 'verb_name_reverse_expected_from';
+    case VERB_NAME_PLURAL_REVERSE_EXPECTED_FROM = 'verb_name_plural_reverse_expected_from';
+    case VERB_NAME_FOLLOW = 'verb_name_follow';
+    case VERB_NAME_PLURAL_FOLLOW = 'verb_name_plural_follow';
+    case VERB_NAME_REVERSE_FOLLOW = 'verb_name_reverse_follow';
+    case VERB_NAME_PLURAL_REVERSE_FOLLOW = 'verb_name_plural_reverse_follow';
+    case VERB_NAME_AFTER = 'verb_name_after';
+    case VERB_NAME_PLURAL_AFTER = 'verb_name_plural_after';
+    case VERB_NAME_REVERSE_AFTER = 'verb_name_reverse_after';
+    case VERB_NAME_PLURAL_REVERSE_AFTER = 'verb_name_plural_reverse_after';
+    case VERB_NAME_BEFORE = 'verb_name_before';
+    case VERB_NAME_PLURAL_BEFORE = 'verb_name_plural_before';
+    case VERB_NAME_REVERSE_BEFORE = 'verb_name_reverse_before';
+    case VERB_NAME_PLURAL_REVERSE_BEFORE = 'verb_name_plural_reverse_before';
+    case VERB_NAME_RANK = 'verb_name_rank';
+    case VERB_NAME_PLURAL_RANK = 'verb_name_plural_rank';
+    case VERB_NAME_REVERSE_RANK = 'verb_name_reverse_rank';
+    case VERB_NAME_PLURAL_REVERSE_RANK = 'verb_name_plural_reverse_rank';
+    case VERB_NAME_TIME_JUMP = 'verb_name_time_jump';
+    case VERB_NAME_PLURAL_TIME_JUMP = 'verb_name_plural_time_jump';
+    case VERB_NAME_REVERSE_TIME_JUMP = 'verb_name_reverse_time_jump';
+    case VERB_NAME_PLURAL_REVERSE_TIME_JUMP = 'verb_name_plural_reverse_time_jump';
+    case VERB_NAME_TERM_JUMP = 'verb_name_term_jump';
+    case VERB_NAME_CAN_CAUSE = 'verb_name_can_cause';
+    case VERB_NAME_PLURAL_CAN_CAUSE = 'verb_name_plural_can_cause';
+    case VERB_NAME_REVERSE_CAN_CAUSE = 'verb_name_reverse_can_cause';
+    case VERB_NAME_PLURAL_REVERSE_CAN_CAUSE = 'verb_name_plural_reverse_can_cause';
+    case VERB_NAME_INFLUENCE = 'verb_name_influence';
+    case VERB_NAME_PLURAL_INFLUENCE = 'verb_name_plural_influence';
+    case VERB_NAME_REVERSE_INFLUENCE = 'verb_name_reverse_influence';
+    case VERB_NAME_PLURAL_REVERSE_INFLUENCE = 'verb_name_plural_reverse_influence';
+    case VERB_NAME_REDUCES = 'verb_name_reduces';
+    case VERB_NAME_PLURAL_REDUCES = 'verb_name_plural_reduces';
+    case VERB_NAME_REVERSE_REDUCES = 'verb_name_reverse_reduces';
+    case VERB_NAME_PLURAL_REVERSE_REDUCES = 'verb_name_plural_reverse_reduces';
+    case VERB_NAME_LIMITS = 'verb_name_limits';
+    case VERB_NAME_PLURAL_LIMITS = 'verb_name_plural_limits';
+    case VERB_NAME_REVERSE_LIMITS = 'verb_name_reverse_limits';
+    case VERB_NAME_PLURAL_REVERSE_LIMITS = 'verb_name_plural_reverse_limits';
+    case VERB_NAME_ENABLES = 'verb_name_enables';
+    case VERB_NAME_PLURAL_ENABLES = 'verb_name_plural_enables';
+    case VERB_NAME_REVERSE_ENABLES = 'verb_name_reverse_enables';
+    case VERB_NAME_PLURAL_REVERSE_ENABLES = 'verb_name_plural_reverse_enables';
+    case VERB_NAME_ADDS_TO = 'verb_name_adds_to';
+    case VERB_NAME_PLURAL_ADDS_TO = 'verb_name_plural_adds_to';
+    case VERB_NAME_REVERSE_ADDS_TO = 'verb_name_reverse_adds_to';
+    case VERB_NAME_PLURAL_REVERSE_ADDS_TO = 'verb_name_plural_reverse_adds_to';
+    case VERB_NAME_COMPETES = 'verb_name_competes';
+    case VERB_NAME_PLURAL_COMPETES = 'verb_name_plural_competes';
+    case VERB_NAME_REVERSE_COMPETES = 'verb_name_reverse_competes';
+    case VERB_NAME_PLURAL_REVERSE_COMPETES = 'verb_name_plural_reverse_competes';
+    case VERB_NAME_AIMS_TO_TRIGGER = 'verb_name_aims_to_trigger';
+    case VERB_NAME_PLURAL_AIMS_TO_TRIGGER = 'verb_name_plural_aims_to_trigger';
+    case VERB_NAME_REVERSE_AIMS_TO_TRIGGER = 'verb_name_reverse_aims_to_trigger';
+    case VERB_NAME_PLURAL_REVERSE_AIMS_TO_TRIGGER = 'verb_name_plural_reverse_aims_to_trigger';
+    case VERB_NAME_LOWERS_BARRIER = 'verb_name_lowers_barrier';
+    case VERB_NAME_PLURAL_LOWERS_BARRIER = 'verb_name_plural_lowers_barrier';
+    case VERB_NAME_REVERSE_LOWERS_BARRIER = 'verb_name_reverse_lowers_barrier';
+    case VERB_NAME_PLURAL_REVERSE_LOWERS_BARRIER = 'verb_name_plural_reverse_lowers_barrier';
+    case VERB_NAME_CAN_USE = 'verb_name_can_use';
+    case VERB_NAME_PLURAL_CAN_USE = 'verb_name_plural_can_use';
+    case VERB_NAME_REVERSE_CAN_USE = 'verb_name_reverse_can_use';
+    case VERB_NAME_PLURAL_REVERSE_CAN_USE = 'verb_name_plural_reverse_can_use';
+    case VERB_NAME_USES = 'verb_name_uses';
+    case VERB_NAME_PLURAL_USES = 'verb_name_plural_uses';
+    case VERB_NAME_REVERSE_USES = 'verb_name_reverse_uses';
+    case VERB_NAME_PLURAL_REVERSE_USES = 'verb_name_plural_reverse_uses';
+    case VERB_NAME_USED_BY = 'verb_name_used_by';
+    case VERB_NAME_PLURAL_USED_BY = 'verb_name_plural_used_by';
+    case VERB_NAME_REVERSE_USED_BY = 'verb_name_reverse_used_by';
+    case VERB_NAME_PLURAL_REVERSE_USED_BY = 'verb_name_plural_reverse_used_by';
+    case VERB_NAME_USED_FOR = 'verb_name_used_for';
+    case VERB_NAME_PLURAL_USED_FOR = 'verb_name_plural_used_for';
+    case VERB_NAME_REVERSE_USED_FOR = 'verb_name_reverse_used_for';
+    case VERB_NAME_PLURAL_REVERSE_USED_FOR = 'verb_name_plural_reverse_used_for';
+    case VERB_NAME_ISSUE = 'verb_name_issue';
+    case VERB_NAME_PLURAL_ISSUE = 'verb_name_plural_issue';
+    case VERB_NAME_REVERSE_ISSUE = 'verb_name_reverse_issue';
+    case VERB_NAME_PLURAL_REVERSE_ISSUE = 'verb_name_plural_reverse_issue';
+    case VERB_NAME_CAN_BE_MADE_OF = 'verb_name_can_be_made_of';
+    case VERB_NAME_PLURAL_CAN_BE_MADE_OF = 'verb_name_plural_can_be_made_of';
+    case VERB_NAME_REVERSE_CAN_BE_MADE_OF = 'verb_name_reverse_can_be_made_of';
+    case VERB_NAME_PLURAL_REVERSE_CAN_BE_MADE_OF = 'verb_name_plural_reverse_can_be_made_of';
+    case VERB_NAME_CAN_BE_PACKED_IN = 'verb_name_can_be_packed_in';
+    case VERB_NAME_PLURAL_CAN_BE_PACKED_IN = 'verb_name_plural_can_be_packed_in';
+    case VERB_NAME_REVERSE_CAN_BE_PACKED_IN = 'verb_name_reverse_can_be_packed_in';
+    case VERB_NAME_PLURAL_REVERSE_CAN_BE_PACKED_IN = 'verb_name_plural_reverse_can_be_packed_in';
+    case VERB_NAME_SUPPORTS = 'verb_name_supports';
+    case VERB_NAME_PLURAL_SUPPORTS = 'verb_name_plural_supports';
+    case VERB_NAME_REVERSE_SUPPORTS = 'verb_name_reverse_supports';
+    case VERB_NAME_PLURAL_REVERSE_SUPPORTS = 'verb_name_plural_reverse_supports';
+    case VERB_NAME_EXPLAINS = 'verb_name_explains';
+    case VERB_NAME_PLURAL_EXPLAINS = 'verb_name_plural_explains';
+    case VERB_NAME_REVERSE_EXPLAINS = 'verb_name_reverse_explains';
+    case VERB_NAME_PLURAL_REVERSE_EXPLAINS = 'verb_name_plural_reverse_explains';
+    case VERB_NAME_REFINES = 'verb_name_refines';
+    case VERB_NAME_PLURAL_REFINES = 'verb_name_plural_refines';
+    case VERB_NAME_REVERSE_REFINES = 'verb_name_reverse_refines';
+    case VERB_NAME_PLURAL_REVERSE_REFINES = 'verb_name_plural_reverse_refines';
+    case VERB_NAME_EVIDENCE = 'verb_name_evidence';
+    case VERB_NAME_PLURAL_EVIDENCE = 'verb_name_plural_evidence';
+    case VERB_NAME_REVERSE_EVIDENCE = 'verb_name_reverse_evidence';
+    case VERB_NAME_PLURAL_REVERSE_EVIDENCE = 'verb_name_plural_reverse_evidence';
+    case VERB_NAME_ANALOGOUS = 'verb_name_analogous';
+    case VERB_NAME_PLURAL_ANALOGOUS = 'verb_name_plural_analogous';
+    case VERB_NAME_REVERSE_ANALOGOUS = 'verb_name_reverse_analogous';
+    case VERB_NAME_PLURAL_REVERSE_ANALOGOUS = 'verb_name_plural_reverse_analogous';
+    case VERB_NAME_SINGLE_ATTEMPT = 'verb_name_single_attempt';
+    case VERB_NAME_PLURAL_SINGLE_ATTEMPT = 'verb_name_plural_single_attempt';
+    case VERB_NAME_REVERSE_SINGLE_ATTEMPT = 'verb_name_reverse_single_attempt';
+    case VERB_NAME_PLURAL_REVERSE_SINGLE_ATTEMPT = 'verb_name_plural_reverse_single_attempt';
+    case VERB_NAME_TERM_NEEDED = 'verb_name_term_needed';
+    case VERB_NAME_ALTERNATIVE_FOLLOW = 'verb_name_alternative_follow';
+    case VERB_NAME_PLURAL_ALTERNATIVE_FOLLOW = 'verb_name_plural_alternative_follow';
+    case VERB_NAME_REVERSE_ALTERNATIVE_FOLLOW = 'verb_name_reverse_alternative_follow';
+    case VERB_NAME_PLURAL_REVERSE_ALTERNATIVE_FOLLOW = 'verb_name_plural_reverse_alternative_follow';
+
+    // the translations of a named object (docs/llm/json_structure.md "Translations")
+    // the system log text of a name that is shown in the default language, because it has no translation
+    case TRANSLATION_MISSING = 'translation_missing';
+    case IMPORT_TRANSLATIONS_NOT_AN_OBJECT = 'import_translations_not_an_object';
+    case IMPORT_TRANSLATION_LANGUAGE_UNKNOWN = 'import_translation_language_unknown';
+    case IMPORT_TRANSLATION_DEFAULT_LANGUAGE = 'import_translation_default_language';
+    case IMPORT_TRANSLATION_FIELD_NOT_ALLOWED = 'import_translation_field_not_allowed';
+    case TRANSLATION_NAME_USED = 'translation_name_used';
+
+    // the texts of the static start page of config.yaml, each by its config.yaml key below startup
+    // (pinned_pages::startup_msg_id); config.yaml keeps the English text, which en.yaml repeats, so both are kept in sync;
+    // the pinned views have their name and tooltip in each of their languages in config.yaml (pinned_pages::pinned_views)
+    case STARTUP_WELCOME_TEXT = 'startup_welcome_text';
+    case STARTUP_INTRO_LINK = 'startup_intro_link';
+    case STARTUP_SEARCH_TEXT = 'startup_search_text';
+    case STARTUP_LOGIN_TEXT = 'startup_login_text';
+
+    // the labels of the static start page that are not in config.yaml (see html_base::start_labels)
+    case START_PAGE_TITLE = 'start_page_title';
+    // the examples are the names of the suggestions of index.html, which the search finds only by the English name
+    case START_PAGE_SEARCH_PLACEHOLDER = 'start_page_search_placeholder';
+    case LOGIN = 'login';
 
     public const array FORM_TYPE_SELECTOR_LABELS_SORT_BY_ALPHA_WITH_DEFAULT = [
         self::FORM_SELECT_PHRASE_TYPE,

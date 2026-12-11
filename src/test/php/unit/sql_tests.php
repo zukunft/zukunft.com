@@ -42,12 +42,45 @@ include_once paths::DB . 'sql_type_list.php';
 include_once paths::DB . 'sql_where_list.php';
 include_once paths::MODEL_CONST . 'files.php';
 include_once paths::MODEL_HELPER . 'db_cache_page.php';
+include_once paths::SHARED . 'library.php';
 include_once paths::SHARED . 'url_var.php';
 include_once paths::SHARED_CONST . 'users.php';
+include_once paths::MODEL_COMPONENT . 'component_link_list.php';
+include_once paths::MODEL_LANGUAGE . 'language.php';
+include_once paths::MODEL_REF . 'source.php';
+include_once paths::MODEL_REF . 'source_list.php';
+include_once paths::MODEL_VIEW . 'view.php';
+include_once paths::MODEL_VIEW . 'view_relation_list.php';
+include_once paths::MODEL_WORD . 'word.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once test_paths::CONST . 'files.php';
+include_once test_paths::CREATE . 'test_components.php';
+include_once test_paths::CREATE . 'test_groups.php';
+include_once test_paths::CREATE . 'test_sources.php';
 include_once test_paths::CREATE . 'test_sql.php';
+include_once test_paths::CREATE . 'test_triples.php';
+include_once test_paths::CREATE . 'test_views.php';
+include_once test_paths::CREATE . 'test_words.php';
+include_once paths::MODEL_USER . 'user_db.php';
 
+use Zukunft\ZukunftCom\main\php\cfg\component\component_link_list;
+use Zukunft\ZukunftCom\main\php\cfg\component\component_link;
 use Zukunft\ZukunftCom\main\php\cfg\const\files;
+use Zukunft\ZukunftCom\main\php\cfg\language\language;
+use Zukunft\ZukunftCom\main\php\cfg\ref\source_list;
+use Zukunft\ZukunftCom\main\php\cfg\view\view;
+use Zukunft\ZukunftCom\main\php\cfg\view\view_relation_list;
+use Zukunft\ZukunftCom\main\php\cfg\view\view_relation;
+use Zukunft\ZukunftCom\main\php\cfg\word\word;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
+use Zukunft\ZukunftCom\test\php\create\test_components;
+use Zukunft\ZukunftCom\test\php\create\test_groups;
+use Zukunft\ZukunftCom\main\php\shared\const\groups;
+use Zukunft\ZukunftCom\test\php\create\test_sources;
+use Zukunft\ZukunftCom\test\php\create\test_triples;
+use Zukunft\ZukunftCom\test\php\create\test_views;
+use Zukunft\ZukunftCom\test\php\create\test_words;
 use Zukunft\ZukunftCom\main\php\cfg\helper\db_cache_page;
 use Zukunft\ZukunftCom\main\php\cfg\db\db_check;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql;
@@ -73,6 +106,7 @@ use Zukunft\ZukunftCom\main\php\shared\const\fields\triple_fields;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\word_fields;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
+use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\main\php\web\user\user;
@@ -103,16 +137,17 @@ class sql_tests
         //$test_name = ' user role mysql';
 
         $t->subheader($ts . 'count');
+        // assert_file rewrites the expected statement in the developer's run with AUTO_UPDATE_TEST_FILES,
+        // formatted like assert_qp does, so that the file keeps the layout of the other sql fixtures
+        $lib = new library();
         $test_name = ' count of formulas';
         $sc->set_class(formula::class);
-        $created = $sc->count_sql();
-        $expected = file_get_contents(test_files::FORMULA_COUNT);
-        $t->assert_sql($test_name, $created, $expected);
+        $created = $lib->sql_format($sc->count_sql());
+        $t->assert_file($test_name, $created, test_files::FORMULA_COUNT, test_files::SQL);
         $test_name = ' count of users';
         $sc->set_class(user::class);
-        $created = $sc->count_sql();
-        $expected = file_get_contents(test_files::USER_COUNT);
-        $t->assert_sql($test_name, $created, $expected);
+        $created = $lib->sql_format($sc->count_sql());
+        $t->assert_file($test_name, $created, test_files::USER_COUNT, test_files::SQL);
 
         // a delete of a row that cannot be addressed any more afterwards e.g. a value of a phrase
         // that is deleted must never write a user sandbox row, which the caller requests with
@@ -244,6 +279,262 @@ class sql_tests
         $t->assert_text_contains($test_name, $mysql_like, phrase::FLD_NAME . ' ' . sql::LIKE_LOWER_CASE . ' ?');
         $test_name = ' ... without the postgres ILIKE';
         $t->assert_text_not_contains($test_name, $mysql_like, sql::LIKE_NO_UP_CASE);
+
+        // a user table with the language in its key can hold one row per language, so the existing reads
+        // and the delete of a user row use only the row of the default language (pending.md "language 1")
+        $t->subheader($ts . 'default language');
+        $sc->reset(sql_db::POSTGRES);
+        $wrd = new test_words($t)->word();
+        $src = new test_sources($t)->source();
+        // a component link has no text, so its user table has one row per user (no language in the key)
+        $cmp_lnk = new test_components($t)->component_link();
+        $msk = new test_views($t)->view();
+        $lan_cond = language::FLD_ID . ' = ' . languages::DEFAULT_ID;
+
+        $test_name = 'the user table of a word has the language in its key';
+        $t->assert_true($test_name, $sc->has_language_key(word::class));
+        $test_name = '... and the one of a triple';
+        $t->assert_true($test_name, $sc->has_language_key(triple::class));
+        $test_name = '... and the one of a view';
+        $t->assert_true($test_name, $sc->has_language_key(view::class));
+        $test_name = '... but not the one of a component link';
+        $t->assert_false($test_name, $sc->has_language_key(component_link::class));
+
+        $test_name = 'the user join of a word reads the default language';
+        $qp = $wrd->load_sql_by_id($sc, $wrd->id());
+        $t->assert_text_contains($test_name, $qp->sql, sql_db::USR_TBL . '.' . $lan_cond);
+        $test_name = '... but the user join of a component link has no language';
+        $qp = $cmp_lnk->load_sql_by_id($sc, $cmp_lnk->id());
+        $t->assert_text_not_contains($test_name, $qp->sql, language::FLD_ID);
+
+        $test_name = 'the first joined user view reads the default language';
+        $qp = new view_relation_list($t->usr1)->load_sql_by_view($sc, $msk);
+        $t->assert_text_contains($test_name, $qp->sql, sql_db::ULK_TBL . '.' . $lan_cond);
+        $test_name = '... and the second joined user view as well';
+        $t->assert_text_contains($test_name, $qp->sql, sql_db::ULK2_TBL . '.' . $lan_cond);
+        $test_name = '... and a joined user component as well';
+        $qp = new component_link_list($t->usr1)->load_sql_by_view($sc, $msk);
+        $t->assert_text_contains($test_name, $qp->sql, $lan_cond);
+
+        $test_name = 'the user row check of a word reads the default language';
+        $qp = $wrd->load_sql_user_changes($sc);
+        $t->assert_text_contains($test_name, $qp->sql, $lan_cond);
+        $test_name = '... but the user row check of a component link has no language';
+        $qp = $cmp_lnk->load_sql_user_changes($sc);
+        $t->assert_text_not_contains($test_name, $qp->sql, language::FLD_ID);
+
+        $test_name = 'the delete of the user row of a word deletes the default language';
+        $qp = $wrd->sql_delete($sc, $msg, new sql_type_list([sql_type::USER]));
+        $t->assert_text_contains($test_name, $qp->sql, $lan_cond);
+        $test_name = '... also with the change log';
+        $qp = $wrd->sql_delete($sc, $msg, new sql_type_list([sql_type::LOG, sql_type::USER]));
+        $t->assert_text_contains($test_name, $qp->sql, $lan_cond);
+        $test_name = '... but the delete of the user row of a component link has no language';
+        $qp = $cmp_lnk->sql_delete($sc, $msg, new sql_type_list([sql_type::USER]));
+        $t->assert_text_not_contains($test_name, $qp->sql, language::FLD_ID);
+        $msg->reset();
+
+        // the texts in the language of the request (docs/llm/log/2026-12-07_language_L2a.md)
+        $t->subheader($ts . 'statement in a language');
+        $sc_lan = new sql_creator();
+        $sc_lan->set_language(languages::TRANSLATE_ID);
+        $sc->reset(sql_db::POSTGRES);
+        $lan_ext = sql_creator::SEP . sql_creator::LAN;
+        $lan_join = sql_db::USER_PREFIX . 'words ' . sql_creator::LAN_USR_TBL;
+        $own_join = sql_creator::LAN_OWN_TBL . '.' . user_db::FLD_ID . ' = ' . sql_db::STD_TBL . '.' . user_db::FLD_ID;
+        $trp = new test_triples($t)->triple();
+
+        $test_name = 'a word in a language has an own statement';
+        $qp = $wrd->load_sql_by_id($sc_lan, $wrd->id());
+        $t->assert($test_name, $qp->name, 'word_by_id' . $lan_ext);
+        $test_name = '... that joins the row of the user in the language';
+        $t->assert_text_contains($test_name, $qp->sql, $lan_join);
+        $test_name = '... and the row of the owner, which is the standard translation';
+        $t->assert_text_contains($test_name, $qp->sql, $own_join);
+        $test_name = '... and says if the name has been found in the language';
+        $t->assert_text_contains($test_name, $qp->sql, word_fields::FLD_NAME . sql_creator::FLD_EXT_TRANSLATED);
+        $test_name = '... and the creator keeps the language after a reset';
+        $sc_lan->reset(sql_db::POSTGRES);
+        $qp = $wrd->load_sql_by_id($sc_lan, $wrd->id());
+        $t->assert($test_name, $qp->name, 'word_by_id' . $lan_ext);
+        $test_name = 'the name in a language is selected in the language';
+        $qp = $wrd->load_sql_by_name($sc_lan, word_names::MATH);
+        $t->assert_text_contains($test_name, $qp->sql, sql_creator::LAN_USR_TBL . '.' . word_fields::FLD_NAME . ' = ');
+
+        // negative: the default language and an object without translation read as before
+        $test_name = 'the default language builds the statement of today';
+        $sc_def = new sql_creator();
+        $sc_def->set_language(languages::DEFAULT_ID);
+        $qp_def = $wrd->load_sql_by_id($sc_def, $wrd->id());
+        $qp = $wrd->load_sql_by_id($sc, $wrd->id());
+        $t->assert($test_name, $qp_def->sql, $qp->sql);
+        $test_name = '... with the name of today';
+        $t->assert($test_name, $qp_def->name, $qp->name);
+        $test_name = 'a source in a language has an own statement, because its load is prepared for it since wave 4';
+        $qp = $src->load_sql_by_id($sc_lan, $src->id());
+        $t->assert_text_contains($test_name, $qp->name, $lan_ext);
+        $test_name = 'a component link in a language reads as before, because it has no text to translate';
+        $qp = $cmp_lnk->load_sql_by_id($sc_lan, $cmp_lnk->id());
+        $t->assert_text_not_contains($test_name, $qp->sql, sql_creator::LAN_USR_TBL . '.');
+        $test_name = 'a triple in a language has an own statement, because its load is prepared for it since wave 3';
+        $qp = $trp->load_sql_by_id($sc_lan, $trp->id());
+        $t->assert_text_contains($test_name, $qp->name, $lan_ext);
+
+        // the other user tables with texts have the language in their key (docs/llm/log/2026-12-08_language_L3c.md);
+        // the view relation needs the forward of the const in view_relation.php
+        $t->subheader($ts . 'default language of the other user tables');
+        $sc->reset(sql_db::POSTGRES);
+        $test_name = 'the user table of a view relation has the language in its key';
+        $t->assert_true($test_name, $sc->has_language_key(view_relation::class));
+        $test_name = '... so its user row check reads the default language';
+        $qp = new test_views($t)->view_relation()->load_sql_user_changes($sc);
+        $t->assert_text_contains($test_name, $qp->sql, $lan_cond);
+        // negative: a component link has no text, so its user table has one row per user
+        $test_name = '... but the user table of a component link has not';
+        $t->assert_false($test_name, $sc->has_language_key(component_link::class));
+
+        // the update of a user row by its list of id fields, e.g. of a group, changes only the row of the user in
+        // the default language like the update of a word (create_sql_update_fvt, docs/llm/log/2026-12-08_language_L3b.md)
+        $t->subheader($ts . 'update of a user row by its id fields');
+        $msg_grp = new user_message($t->usr1);
+        $sc->reset(sql_db::POSTGRES);
+        $grp = new test_groups($t)->group();
+        $test_name = 'the user row update of a group changes the default language';
+        $qp = $grp->renamed(groups::TN_RENAMED)->sql_update($sc, $grp, $msg_grp, new sql_type_list([sql_type::USER]));
+        $t->assert_text_contains($test_name, $qp?->sql ?? '', $lan_cond);
+        // needs the user id in group::id_fvt_lst like value::id_fvt_lst (docs/llm/log/2026-12-08_language_L3b.md "Open")
+        $test_name = '... and only the row of the user';
+        $t->assert_text_contains($test_name, $qp?->sql ?? '', user_db::FLD_ID . ' = ');
+        // negative: the standard row is the same for all languages
+        $test_name = 'the standard row update of a group has no language';
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $grp->renamed(groups::TN_RENAMED)->sql_update($sc, $grp, $msg_grp, new sql_type_list());
+        $t->assert_text_not_contains($test_name, $qp?->sql ?? '', language::FLD_ID);
+        $msg_grp->reset();
+
+        // mysql has one parameter value per placeholder "?" in the order of the sql text, so a statement repeats the
+        // user and the language of its joins and the text that it selects in the user and in the standard row and in a
+        // language also in the row of the user and of the owner in the language (docs/llm/log/2026-12-09_language_L4d.md)
+        $t->subheader($ts . 'mysql parameters');
+        $sc_my = new sql_creator();
+        $sc_my->set_language(languages::TRANSLATE_ID);
+        $sc_my->reset(sql_db::MYSQL);
+        $sc_my_def = new sql_creator();
+        $sc_my_def->reset(sql_db::MYSQL);
+        $usr_par = (string)$t->usr1->id();
+        $lan_par = (string)languages::TRANSLATE_ID;
+        $id_par = (string)word_names::MATH_ID;
+        $name_par = word_names::MATH;
+
+        // the name in the language of the user and of the owner and in the default language of the user and of the
+        // standard row, then the user and the language of the check that no word has a translation with this name
+        $test_name = 'a word by name in a language has a mysql parameter for each placeholder';
+        $expected = implode(',', [$usr_par, $usr_par, $lan_par, $lan_par, $name_par, $name_par, $name_par, $name_par,
+            $usr_par, $lan_par, $lan_par]);
+        $qp = $wrd->load_sql_by_name($sc_my, word_names::MATH);
+        $par_txt = implode(',', $qp->par);
+        $t->assert($test_name, $par_txt, $expected);
+        $test_name = '... and a word by id in a language';
+        $expected = implode(',', [$usr_par, $usr_par, $lan_par, $lan_par, $id_par]);
+        $sc_my->reset(sql_db::MYSQL);
+        $qp = $wrd->load_sql_by_id($sc_my, word_names::MATH_ID);
+        $par_txt = implode(',', $qp->par);
+        $t->assert($test_name, $par_txt, $expected);
+        $test_name = 'a word by name in the default language repeats the name for the standard row';
+        $expected = implode(',', [$usr_par, $name_par, $name_par]);
+        $qp = $wrd->load_sql_by_name($sc_my_def, word_names::MATH);
+        $par_txt = implode(',', $qp->par);
+        $t->assert($test_name, $par_txt, $expected);
+        // negative: postgres numbers the placeholders, so each value is given once
+        $test_name = 'a word by name in a language has each postgres parameter once';
+        $expected = implode(',', [$usr_par, $lan_par, $name_par]);
+        $sc_lan->reset(sql_db::POSTGRES);
+        $qp = $wrd->load_sql_by_name($sc_lan, word_names::MATH);
+        $par_txt = implode(',', $qp->par);
+        $t->assert($test_name, $par_txt, $expected);
+
+        // a name in a language selects the object with a translation of this name and only if no object has one the
+        // object with this name in the default language, e.g. a German user who types an English name
+        // (docs/llm/log/2026-12-09_language_L4d.md, follow-up)
+        $t->subheader($ts . 'default name in a language');
+        $wrd_fld = word_fields::FLD_NAME;
+        $no_translation = sql::AND . ' ' . sql::NOT_EXISTS . ' (' . sql::SELECT . ' ';
+        $test_name = 'a word by name in a language selects also the name in the default language';
+        $sc_lan->reset(sql_db::POSTGRES);
+        $qp = $wrd->load_sql_by_name($sc_lan, word_names::MATH);
+        $t->assert_text_contains($test_name, $qp->sql, $no_translation);
+        $test_name = '... but only if no word has a translation with the name of the word in the default language';
+        $default_name = sql::COALESCE . '(' . sql_db::USR_TBL . '.' . $wrd_fld . ', ' . sql_db::STD_TBL . '.' . $wrd_fld . ')';
+        $chk_match = sql_creator::LAN_CHK_USR_TBL . '.' . $wrd_fld . ' = ' . $default_name;
+        $t->assert_text_contains($test_name, $qp->sql, $chk_match);
+        $test_name = '... and the translation of the user wins over the standard translation';
+        $lan_match = sql_creator::LAN_USR_TBL . '.' . $wrd_fld . ' ' . sql::IS_NULL . ' ' . sql::AND . ' '
+            . sql_creator::LAN_OWN_TBL . '.' . $wrd_fld . ' = ';
+        $t->assert_text_contains($test_name, $qp->sql, $lan_match);
+        $test_name = 'a triple by name in a language selects also the name in the default language';
+        $sc_lan->reset(sql_db::POSTGRES);
+        $qp = $trp->load_sql_by_name($sc_lan, $trp->name());
+        $t->assert_text_contains($test_name, $qp->sql, $no_translation);
+        $test_name = '... and a view';
+        $sc_lan->reset(sql_db::POSTGRES);
+        $qp = new test_views($t)->view()->load_sql_by_name($sc_lan, word_names::MATH);
+        $t->assert_text_contains($test_name, $qp->sql, $no_translation);
+        // negative: the default language and a load by id have no check of the translations
+        $test_name = 'a word by name in the default language has no check of the translations';
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $wrd->load_sql_by_name($sc, word_names::MATH);
+        $t->assert_text_not_contains($test_name, $qp->sql, sql::NOT_EXISTS);
+        $test_name = '... and a word by id in a language neither';
+        $sc_lan->reset(sql_db::POSTGRES);
+        $qp = $wrd->load_sql_by_id($sc_lan, word_names::MATH_ID);
+        $t->assert_text_not_contains($test_name, $qp->sql, sql::NOT_EXISTS);
+
+        // a list selects the names in the language only if its statement reads the language
+        $t->subheader($ts . 'reads the language');
+        $test_name = 'a word statement in a language reads the language';
+        $sc_lan->reset(sql_db::POSTGRES);
+        $wrd->load_sql_by_id($sc_lan, word_names::MATH_ID);
+        $t->assert_true($test_name, $sc_lan->reads_language());
+        // negative: the default language and an object whose load is not yet prepared for a language
+        $test_name = '... but not in the default language';
+        $sc->reset(sql_db::POSTGRES);
+        $wrd->load_sql_by_id($sc, word_names::MATH_ID);
+        $t->assert_false($test_name, $sc->reads_language());
+        // a source is translatable since docs/llm/log/2026-12-09_language_L4a.md and its list reads the language
+        // like the word list, e.g. for the sources of the phrase data of a page (L4d follow-up 2)
+        $test_name = 'a source list in a language reads the language';
+        $sc_lan->reset(sql_db::POSTGRES);
+        new source_list($t->usr1)->load_sql_by_ids($sc_lan, [$src->id()]);
+        $t->assert_true($test_name, $sc_lan->reads_language());
+        $test_name = '... but a component link statement not even in a language, because it has no texts';
+        $sc_lan->reset(sql_db::POSTGRES);
+        $cmp_lnk->load_sql_by_id($sc_lan, $cmp_lnk->id());
+        $t->assert_false($test_name, $sc_lan->reads_language());
+
+        // one translated flag per row, because only the flag of the name is read (sandbox::log_missing_translation)
+        $t->subheader($ts . 'translated flag');
+        $test_name = 'a word in a language says if its name has been found in the language';
+        $sc_lan->reset(sql_db::POSTGRES);
+        $qp = $wrd->load_sql_by_id($sc_lan, word_names::MATH_ID);
+        $t->assert_text_contains($test_name, $qp->sql, word_fields::FLD_NAME . sql_creator::FLD_EXT_TRANSLATED);
+        // negative: no flag for the other texts of the row
+        $test_name = '... but not for its other texts';
+        $t->assert_text_not_contains($test_name, $qp->sql, word_fields::FLD_PLURAL . sql_creator::FLD_EXT_TRANSLATED);
+
+        // one comment for the language column of every user table (docs/llm/log/2026-12-09_language_L4d.md)
+        $t->subheader($ts . 'comment of the language column');
+        $test_name = 'the language column of the user table of a word has the comment of all user tables';
+        $sc_tbl = new sql_creator(sql_db::POSTGRES);
+        $tbl_sql = $wrd->sql_table($sc_tbl);
+        $t->assert_text_contains($test_name, $tbl_sql, language::FLD_ID_USR_COM);
+        // negative: no longer the comment of the name and no comment of a table without language column
+        $test_name = '... instead of the comment of the name';
+        $old_com = sql_db::USER_PREFIX . 'words.' . language::FLD_ID . " IS '" . word_fields::FLD_NAME_COM;
+        $t->assert_text_not_contains($test_name, $tbl_sql, $old_com);
+        $test_name = 'the user table of a component link has no language column and no comment of it';
+        $sc_tbl->reset(sql_db::POSTGRES);
+        $tbl_sql = $cmp_lnk->sql_table($sc_tbl);
+        $t->assert_text_not_contains($test_name, $tbl_sql, language::FLD_ID_USR_COM);
 
         $t->subheader($ts . 'message api mapper');
 

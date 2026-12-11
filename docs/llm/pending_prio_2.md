@@ -205,6 +205,18 @@ make sure that the test log is updated more or less within the time period defin
 
 If the time period between two log entries is much longer more log entry calls are needed. there is probably no good reason, why the developer should wait for the next log entry longer, so this should be fixed with priority. 
 
+## the test runs reach the sys_log throttle
+
+A test run writes more than `text_log::INSERT_LIMIT` (200) sys_log entries within `text_log::INSERT_WINDOW_SEC`
+(600 s): `error.log` noted "sys_log insert limit of 200 per 600 seconds reached" 8 times on 2026-12-09, e.g. at
+15:32, 19:29 and 20:49 UTC. Every further entry of the window is dropped, forced ones included, so an error of a test
+beyond the limit never reaches the system log and `sys_log_read_tests` ("the tests of this run have left no open
+entry") cannot see it. The db setup resets the throttle since 2026-12-09 (`sys_log_throttle_reset`), which covers the
+entries of the setup steps only.
+Next step: find which functions write the 200 entries of a window (e.g. by the `log_functions` report of
+`sys_log_read_tests` for all entries of a run, closed ones included), avoid the ones that are no error, and report a
+reached limit during a test run as a test error.
+
 ## test entries only for the test group that needs them
 
 `create_test_db_entries` creates all test words, triples, sources, formulas, views, components and values once
@@ -240,7 +252,7 @@ sides, so a caller must call `load_phrases` first, as `api/valueList` and `api/r
 
 ## own sorting of a further unit column
 
-`table_model::col_id_of_name` returns no id for the further column of the same phrase in another unit
+`table_model::col_id_of_phrase` returns no id for the further column of the same phrase in another unit
 (e.g. `potential gain` in htp next to `potential gain` in EUR), because the url names a column by its phrase
 id; so an own sorting `numeric descending of potential gain in htp` of a table that also shows the gain in EUR
 is ignored with `TABLE_ORDER_UNKNOWN`. The populism solutions sort by the gain in EUR, which is the first unit,
@@ -254,7 +266,7 @@ annual damage of `problem_populism.json`, the gain in htp the long run share, so
 time horizon.
 
 A solution whose numbers name its link, e.g. "civic education (populism solution)", is a row of the table by
-`phrase_list::row_names`; the row column then shows the name of the link and not "civic education". Show the
+`phrase_list::row_ids`; the row column then shows the name of the link and not "civic education". Show the
 "from" side of a link whose "to" side is the page phrase, like `value_list::column_head` does for a column.
 
 ## table editor sample data
@@ -562,12 +574,66 @@ gap of the triple list: each list shows all its triples, because there is no vie
 
 the form of the phrase selector of the editors reuses the component type `process_catch_button_refresh`, because it already shows a page again with the entered values; a generic name for the type (e.g. `button_refresh`) is the developer's decision; the unknown-name path of `frontend::url_with_selected_phrase` asks the backend and has no unit test yet
 
+### the tier of a phrase data answer by its code id
+
+`web/phrase/phrase_list::side_code_id` finds the tier of a column definition by its code id, but falls back to the
+English name of the tier (`triples::SYSTEM_TIER_CODE_IDS`), because the phrase data answer names the sides of a triple
+only: `cfg/export/phrase_data::with_ids` sends no code id and `web/phrase/phrase_data::phrase_json` reads none, so a
+tier of a phrase data answer in another language is no tier; the fix sends the code id of a side, then a new sample
+next to the hand-made `api/phrase_data/phrase_data_portfolio_split.json` (which may not be changed) has the code ids
+and the fallback by name is removed (review point 1 of the log `docs/llm/log/2026-12-10_table_join_by_id.md`)
+
+### the English description of solution
+
+the English description of the word "solution" in `solution_prio.json` (and in `start_page/problem_global_warming.json`)
+is "a homogeneous mixture of a solute dissolved in a solvent", the solution of chemistry, while the German one now names
+the measure that solves a problem; the api fixtures `api/phrase_list/phrase_list_without_link_datalist.json` and
+`phrase_list_without_link_by_verb_id.json` hold the English text, so the developer changes it with these fixtures
+
+### the translations of the import data that no json file can hold
+
+the import files of `src/main/resources/messages` get their translations in de, it, fr, es, zh and ar in waves
+(log `docs/llm/log/2026-12-10_data_translation_T1.md`), but two parts stay English:
+- the XBRL fileset `base_data/abb-2013-xbrl_fileset-20131231.json` (about 2,700 names), because
+  `import_convert_xbrl` writes it: the converter can take the names of the other languages from the label linkbase
+  of a fileset and write them as `translations`, with a positive and a negative test of the conversion
+- the descriptions of the values (about 3,800), because a value has no `translations` in the json and its user table
+  has no language; a translated value description needs the language in the key of the user value tables
+
+### English texts of the system data that the translation found wrong
+
+found by the agents of wave T1 and translated as written; a change of an English text changes the api fixtures that
+hold it, so the developer changes them with their fixtures:
+- `system_views.json`: "spreadsheet" (words, number), "children of word" (where this word leading to), "result list
+  word" (list of result), "formula list of formula" (that use by), "system form field plural" and its reverse forms
+  (to be move to), "system form field group or phrase list" (prase), "system show result diff list" (that changes),
+  "change log ref settings" (this reference settings), "system show parent view" and "system show child view" (show
+  to; the child has the text of the parent), "system body process list" and "system body process" (progress for
+  process), "list of all languages" (on on page), "Change source" (rename a triple), "Change reference" (then link),
+  "Change value with details" (a the), "Change view relation" (between a component and a view), "Admin dashboard" (a
+  overview), "Paste table" (one values), the export components with the type `system_form_title` and "system form
+  title paste table" with `system_title`, the title case of "User Settings", "Error Log", "System Error List", "Verb
+  List"
+- `base_views.json`: "problem solutions" (most fastest), "related triples / words / phrases" (that are a this phrase),
+  "Ranking" (where a better could be selected); `base_phrases.json`: "global" (effects), "Zurich" (prefered)
+- `solution_prio.json`: "mayor" for major (also the code id `system_column_mayor`), "main column (system)" and "minor
+  column (system)" (if the screen not small), "gain" and "power" with the physics text, "expected return" with a
+  climate text, "table problem ranking by potential loss" outdated (five rows, no phrases of the file)
+- `units.json`: the wikipedia markers "[1]" of steradian, henry, volumetric, transition and Planck constant, the word
+  joiners of metre, "Avogadro constant" ×1023 for ×10^23, the litre and volume texts contradict each other, several
+  adjectives (derived, named, natural, luminous, flow, drift) with the text of a noun, "Weber" upper case, π and 𝑒 as
+  unit symbols
+- `system_unit_test_data`: "Bulgarian lev" is no longer the currency of Bulgaria (euro since 2026-01-01), the word
+  "real" (Brazilian real) has the text of the economics "real", "p" (pence) has the text of the p-value, "expense"
+  (the German "Aufwand"), "operating profit" (administration costs, minus), "Vestas SA" (A/S), the two Nestlé sources
+  with the same url, the cut url of the Migros source, "company with ratios" (rations), "bid-ask spread absolut",
+  "monthly" (yearly averages as higher frequency)
+
 ### pinned views of the start page
 
 gaps of the pinned views (`html_base::start_page`, `config.yaml` startup): the links and the short urls are
 written from the config.yaml file by the test run, so a pinned view that an admin changes in the database is
-not shown until the file is changed and the tests are run again; the search field of `index.html` still sends `q`, which is
-the language url var and not a search
+not shown until the file is changed and the tests are run again
 
 ### process catch geolocator and refresh
 
@@ -873,6 +939,37 @@ make the formula column left aligned
 ## view link
 
 the style selector of the frontend is copied four times: web/view/view_base.php, web/view/term_view.php (added with the term_view style column in 2026-09), web/component/component_link.php (component_style_selector) and web/component/component.php all have the same body - fall back to $ui_sys->typ_lst_cache, take the own style id, else the default of msk_sty. Push it to a common parent once the style member itself is shared; today web/view/view_base.php holds a protected style_id and the two link classes a private one, so there is nothing to pull up yet. That the copies drift is not theoretical: the one in web/component/component.php preselected with $this->type_id($msg), the component type, instead of the style id until 2026-09. The same duplication is on the cfg side, where cfg/view/view.php, cfg/component/component.php, cfg/component/component_link.php and cfg/view/term_view.php each repeat set_style / set_style_by_id / get_style_id (see the 'TODO Prio 1 change to style_id' in cfg/view/view.php)
+
+## the Chinese local name next to a Simplified start page
+
+`zh.yaml` is in Simplified Chinese (decided by the developer, 2026-12-09, log
+`docs/llm/log/2026-12-09_four_ui_languages.md`), but the local name of Chinese in
+`src/main/resources/db_code_links/languages.csv` and `languages::LONG_CHAR_LOCAL_NAME` is the Traditional 漢語, so the
+footer link 漢語 opens the Simplified page `index_zh.html`; the description mixes both scripts. Changing the local name
+to 汉语 (or adding a `zh_hant` language with a Traditional file) is a seed change of the code links and changes the
+footer of every start page.
+
+## the Arabic pages are written left to right
+
+`ar.yaml` exists since 2026-12-10 (log `docs/llm/log/2026-12-09_four_ui_languages.md`), so the test run writes
+`index_ar.html`, and `view.php?l=ar` shows the Arabic texts, but no page sets `dir="rtl"`: the html tag gets only
+`lang="ar"` (`html_base::lang` and `page_lan`), so the Arabic texts are aligned and ordered left to right. A
+fix sets the direction of the html tag for a right-to-left language (e.g. a list of the code ids or a field of
+`languages.csv`) and checks the css of the menus, the tables and the forms for a left or right that must swap.
+
+## the English title of the confirm forms of a change and a delete
+
+`en.yaml` has "Confirm adding" for `form_title_confirm_add`, `form_title_confirm_edit` and `form_title_confirm_del`,
+so the confirm form of a change or a delete says "Confirm adding"; `de.yaml` has "Änderung bestätigen" and "Löschen
+bestätigen", and the new `it.yaml`, `fr.yaml`, `es.yaml` and `zh.yaml` follow the German (found by the translation
+agents, 2026-12-09). The fix is e.g. "Confirm the change" and "Confirm the deletion" with a ui test that the confirm
+form of a delete does not say "adding", and it changes the English html snapshots of these forms.
+
+## the verb "is" without the gender of the target
+
+`verb_name_is` is one text per language, e.g. "ist ein", "è un", "es un", "est un", so a triple with a feminine `to`
+phrase reads "Zürich ist ein Stadt" instead of "eine Stadt"; English and Chinese have no such form. A solution needs
+the gender of a word in the languages that have one, or a name pattern without the article.
 
 ## language of a name
 
@@ -3625,3 +3722,69 @@ for any number"; a browser then uses the step 1 counted from the shown value, so
 ABB item (section 11 of `docs/llm/log/2026-11-25_csv_child_shares.md`). The fix writes `step="any"` for null in
 `input_number` and in `calculator_json.js limitAttrs`, which changes the snapshots of every page with a number field
 without a step, so it needs its own change with a positive and a negative test.
+
+## the system log insert without the id of the function
+
+Added on 2026-12-10 (task "localhost user", `docs/llm/log/2026-12-10_pod_secret.md`): the insert of a `sys_log` row
+fails, because `sys_log_function_id` is null if the name of the function is not yet a row of `sys_log_function`; the
+logger should add the missing function row or use a fixed id of an unknown function instead of inserting null, with a
+positive and a negative test.
+
+## the text log files inside the web root
+
+Added on 2026-12-10 (task "localhost user"): the fallback of the text log writes `files::ERROR_LOG` and
+`files::SYS_LOG_THROTTLE`, which are built from `ROOT_PATH`, into the folder above `http/`, which is inside the web
+root; the paths should come from the `.env` like the secrets and point outside of the docroot, e.g. one level above
+the web root like the deployed `.env`.
+
+## a signup with a name that looks like an ip
+
+Added on 2026-12-10 (`docs/llm/log/2026-12-10_pod_secret.md`): `user::get` tells the row of the anonymous user of an
+ip from a row with a login by the name, which is the ip for the anonymous user (`user::is_anonymous_of`); a user who
+signs up with a name that is an ip and logs in from this ip would look like the anonymous user of the ip, so the
+signup should refuse a name that is an ip address, with a positive and a negative test.
+
+## the api urls of the test helpers without the trailing slash
+
+Added on 2026-12-10 (`docs/llm/log/2026-12-10_pod_secret.md`): the frontend builds every api url with
+`html_base::url_api`, which ends with the slash, but `test_api::assert_api_get_list`, `test_api::class_to_url`,
+`update_put_write_tests` (the phrase data url) and `test_base::assert_api_get_json` build it without, so the web
+server redirects these calls; the callers of `class_to_url` add the slash in part themselves (`$url . '/'`), so the
+fix changes every caller, and the unused `shared/api::class_to_url` has the same gap.
+
+## the short url page of a pinned view that is removed from config.yaml
+
+Added on 2026-12-11 (`docs/llm/log/2026-12-11_pinned_pages.md`): `pinned_pages::outdated_pages` removes the page of
+an inactive pinned view, which is still in `config.yaml`, but the page of a url name that is removed from `config.yaml`
+stays in the docroot and in the `.htaccess`; the removed url names could be found by the extensionless files of the
+docroot that are no forward page of `api::FORWARD_VIEWS` and no url name of `config.yaml`, with a positive and a
+negative test.
+
+## the pages of the pinned views of a pod in the program update
+
+Added on 2026-12-11 (`docs/llm/log/2026-12-11_pinned_pages.md`): `bin/pinned_pages.php` writes the start pages and the
+short url pages with the ids of the pod, so they differ from the repository; `script/update.sh` stashes them before the
+merge and pops them after it, which leaves a stash entry and a warning if the update changes one of the pages, although
+`server_admin.sh update-program` writes them again right after; `update.sh` could restore these pages from the
+repository before the merge like the maintenance page instead of stashing them.
+
+## the docker install and the test run in the install docs
+
+Added on 2026-12-11 (`docs/llm/log/2026-12-11_initial_setup_full_load.md`): the docker path of `script/install.sh`
+(`installZukunftInDocker`) runs only `reset_db.php`, so a docker pod gets neither the full load nor the pages of the
+pinned views with its own ids (`install_steps_tests` compares only the debian path with the ansible role); and the
+ansible role (`main.yml`, `defaults/main.yml`, `README.md`) says that `test/test.php` recreates the database, which it
+does only on a dev pod (`all_tests::db_reset_allowed`, `RESET_DB` is false for a test pod).
+
+## the 405 of a delete with the pod headers
+
+Added on 2026-12-11 (`docs/llm/log/2026-12-10_pod_secret.md`): on the developer pod a DELETE of `api/word/0` with the
+headers of the own frontend (`rest_call::frontend_headers`, here with a wrong pod secret) gets the status 405 in less
+than a millisecond, so from the web server before php, whereas the same DELETE without the headers gets the 401 of the
+api (`api_tests::run_session_check`); the api itself never answers 405. Until it is reviewed,
+`api_tests::run_own_frontend` allows both 401 and 405 for "... and its change is refused without session"
+(`HTTP_METHOD_NOT_ALLOWED`). To review: compare the answer of both DELETEs with `curl -si` (the `Server:` and `Allow:`
+lines and the body), find the web server rule that refuses the request and decide if a delete of the own frontend
+must reach the api; then the test expects 401 only again. The positive twin "... and its change passes the session
+check" checks only that the answer has no refusal text of the api, so a 405 of the web server would pass it too, and
+it should also check the status.

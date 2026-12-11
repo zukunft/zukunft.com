@@ -92,6 +92,7 @@ include_once paths::EXPORT . 'export_type_list.php';
 include_once paths::MODEL_HELPER . 'type_object.php';
 include_once paths::MODEL_HELPER . 'object_mapper.php';
 include_once paths::MODEL_HELPER . 'db_cache.php';
+include_once paths::MODEL_HELPER . 'server_guard.php';
 //include_once paths::MODEL_IMPORT . 'import_file.php';
 include_once paths::MODEL_SYSTEM . 'ip_range_list.php';
 include_once paths::SHARED_TYPES . 'system_time_type.php';
@@ -152,6 +153,7 @@ use Zukunft\ZukunftCom\main\php\cfg\helper\db_id_object_non_sandbox;
 use Zukunft\ZukunftCom\main\php\cfg\helper\db_object_multi_user;
 use Zukunft\ZukunftCom\main\php\cfg\helper\db_object_seq_id;
 use Zukunft\ZukunftCom\main\php\cfg\helper\object_mapper;
+use Zukunft\ZukunftCom\main\php\cfg\helper\server_guard;
 use Zukunft\ZukunftCom\main\php\cfg\helper\type_object;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_action;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_log;
@@ -211,6 +213,9 @@ class user extends db_id_object_non_sandbox
     const string KEY_IP = user_db::FLD_IP_ADDR;
     const string KEY_NAME = user_db::FLD_NAME;
     const string KEY_EMAIL = user_db::FLD_EMAIL;
+
+    // the php sapi of the command line (install, cron and the unit tests), which may run as the ip admin (see get)
+    const string SAPI_CLI = 'cli';
 
     // the query name parts of the write and the removal of the last used source or verb
     const string LAST_USED = 'last';
@@ -1561,6 +1566,9 @@ class user extends db_id_object_non_sandbox
     {
         $qp = $this->load_sql($sc, 'ip', $class);
         $sc->add_where(user_db::FLD_IP_ADDR, $ip_addr);
+        // the oldest row of the ip first, so that the command line gets the local admin of the setup and not the
+        // anonymous user that a web request has added for the same ip (see user::get)
+        $sc->set_order(user_db::FLD_ID, sql::ORDER_ASC);
         $qp->sql = $sc->sql();
         $qp->par = $sc->get_par();
 
@@ -1648,20 +1656,10 @@ class user extends db_id_object_non_sandbox
     }
 
     /**
-     * @return bool true if the code runs on the command line (install, cron or the
-     *              unit tests), where the passwordless system admin ip fallback is
-     *              allowed; false for any web request, because a real HTTP request
-     *              always runs under a web SAPI and never reports 'cli'
-     */
-    private function is_cli(): bool
-    {
-        return PHP_SAPI == 'cli';
-    }
-
-    /**
      * set the ip address of the active user from the request
+     * @param bool $from_cli true on the command line, which may fall back to the passwordless system admin ip (see get)
      */
-    private function get_ip(): void
+    private function get_ip(bool $from_cli): void
     {
         if (array_key_exists(rest_ctrl::REMOTE_ADDR, $_SERVER)) {
             $this->ip_addr = $_SERVER[rest_ctrl::REMOTE_ADDR];
@@ -1669,7 +1667,7 @@ class user extends db_id_object_non_sandbox
         // only the command line (install / cron / unit tests) may fall back to the
         // passwordless system admin ip; a web request without REMOTE_ADDR must never
         // become the ip admin, so its ip stays empty and it is treated as anonymous
-        if ($this->ip_addr == null and $this->is_cli()) {
+        if ($this->ip_addr == null and $from_cli) {
             $this->ip_addr = users::SYSTEM_ADMIN_IP;
         }
     }
@@ -1710,9 +1708,13 @@ class user extends db_id_object_non_sandbox
 
     /**
      * TODO Prio 2 return a translatable msg_id instead of a string
+     * @param user_message $msg to collect the problems of the load and of the adding of the anonymous user
+     * @param bool $from_cli true if the code runs on the command line (install, cron or the unit tests), where the
+     *                       passwordless system admin ip is allowed; false for a web request, which never runs under
+     *                       the cli sapi; a parameter so that a test can call the web path
      * @returns string the active session user object
      */
-    function get(user_message $msg): string
+    function get(user_message $msg, bool $from_cli = PHP_SAPI == self::SAPI_CLI): string
     {
         global $debug;
         global $sys;
@@ -1727,7 +1729,7 @@ class user extends db_id_object_non_sandbox
 
         // test first if the IP is blocked
         if ($this->ip_addr == '') {
-            $this->get_ip();
+            $this->get_ip($from_cli);
         } else {
             log_debug('by given ip addr ' . $this->ip_addr);
         }
@@ -1751,6 +1753,9 @@ class user extends db_id_object_non_sandbox
             }
         }
         if ($this->id <= 0 and $result == '') {
+            $this->load_frontend_visitor($msg);
+        }
+        if ($this->id <= 0 and $result == '') {
             // else use the IP address (for testing don't overwrite any testing ip)
             log_debug('load by ip addr ' . $this->ip_addr);
             $req_ip = $this->ip_addr;
@@ -1764,14 +1769,9 @@ class user extends db_id_object_non_sandbox
             // before the type cache that a profile check needs is loaded. only the command line
             // (install / unit tests) may run as the ip admin; over the web drop the account and
             // continue as an anonymous ip user
-            if ($this->id > 0 and !$this->is_cli() and $this->name != $req_ip) {
+            if ($this->id > 0 and !$from_cli and $this->name != $req_ip) {
                 log_warning('ip based access to ' . $this->dsp_id() . ' blocked for ip ' . $req_ip);
-                $this->reset();
-                $this->ip_addr = $req_ip;
-                // reset clears the profile that the constructor gives a new user, and the profile
-                // of a user to add may not be null (see save_user), so the anonymous user that is
-                // created below starts like a fresh user
-                $this->profile_id = user_profiles::NORMAL_ID;
+                $this->reset_to_anonymous($req_ip, $msg);
             }
             if ($this->id <= 0) {
                 // use the ip address as the username and add the user
@@ -1781,7 +1781,7 @@ class user extends db_id_object_non_sandbox
                 // on the command line right after the database structure creation; a web
                 // request must never bootstrap the passwordless admin, so it only adds
                 // an anonymous ip user
-                if ($this->name == users::SYSTEM_ADMIN_IP and $this->is_cli()) {
+                if ($this->name == users::SYSTEM_ADMIN_IP and $from_cli) {
                     $this->create_system_user($msg);
                 } else {
                     $this->save_user($msg);
@@ -1790,6 +1790,59 @@ class user extends db_id_object_non_sandbox
             }
         }
         log_debug(' done with "' . $this->name . '" (' . $this->id . ')');
+        return $result;
+    }
+
+    /**
+     * load the visitor for whom the own html frontend calls the api, because such a call comes from the ip of the
+     * pod without the session of the visitor, which the frontend has checked (see server_guard::frontend_user_id)
+     *
+     * @param user_message $msg to report a failed load
+     * @return void
+     */
+    private function load_frontend_visitor(user_message $msg): void
+    {
+        $usr_id = server_guard::frontend_user_id();
+        if ($usr_id > 0) {
+            $this->load_by_id($usr_id, $msg);
+        }
+    }
+
+    /**
+     * continue as the anonymous user of the ip after the row found by the ip has been dropped, because it has a
+     * login e.g. the local admin: the anonymous user has its own row with the ip as its name, which is used as it
+     * is, because save_user refuses a new copy of it as the change of a foreign row; without such a row get() adds it
+     *
+     * @param string $req_ip the ip of the request, which is the name of the anonymous user
+     * @param user_message $msg to report a failed load
+     * @return void
+     */
+    private function reset_to_anonymous(string $req_ip, user_message $msg): void
+    {
+        $this->reset();
+        $this->load_by_name($req_ip, $msg);
+        if (!$this->is_anonymous_of($req_ip)) {
+            $this->reset();
+            $this->ip_addr = $req_ip;
+            // reset clears the profile that the constructor gives a new user, and the profile
+            // of a user to add may not be null (see save_user), so the anonymous user that is
+            // created by get() starts like a fresh user
+            $this->profile_id = user_profiles::NORMAL_ID;
+        }
+    }
+
+    /**
+     * @param string $req_ip the ip of the request
+     * @return bool true if this is the row of the anonymous user of the ip, which carries the ip as its name and as
+     *              its ip, so never a row with a login whose last ip it is (see get)
+     */
+    function is_anonymous_of(string $req_ip): bool
+    {
+        $result = false;
+        // a user that has not been loaded is no row, also for a request without ip
+        if ($this->id > 0) {
+            $result = ($this->name == $req_ip and $this->ip_addr == $req_ip);
+        }
         return $result;
     }
 

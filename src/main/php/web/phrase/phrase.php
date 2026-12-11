@@ -92,6 +92,11 @@ use Zukunft\ZukunftCom\main\php\shared\url_var;
 class phrase extends combine_named
 {
 
+    // the qualifier in brackets at the end of a name that tells two meanings apart e.g. " (Skalierung)"
+    const string QUALIFIER_PATTERN = '/\s+\([^()]*\)$/u';
+    // between the full name and the description in the tooltip of a name without its qualifier
+    const string TIP_SEP = ': ';
+
     /*
      * construct and map
      */
@@ -825,6 +830,37 @@ class phrase extends combine_named
     }
 
     /**
+     * the name without its qualifier in brackets as the link body, e.g. "Billion" for the scaling
+     * "Billion (Skalierung)" in a column header, where the number already says which meaning is used;
+     * the tooltip names the full name, so the qualifier can still be read
+     *
+     * @returns string the html code of the name without the qualifier, the one of name_link for a name without one
+     */
+    function name_link_short(): string
+    {
+        $result = $this->name_link();
+        $short = $this->name_without_qualifier();
+        if ($short != $this->name()) {
+            $html = new html_base();
+            $url = $html->url_back($this->view_id(), $this->id());
+            $tip = $this->name();
+            if (($this->get_description() ?? '') != '') {
+                $tip .= self::TIP_SEP . $this->get_description();
+            }
+            $result = $html->ref($url, $short, $tip);
+        }
+        return $result;
+    }
+
+    /**
+     * @return string the name without the qualifier in brackets at its end e.g. "Billion" for "Billion (Skalierung)"
+     */
+    function name_without_qualifier(): string
+    {
+        return preg_replace(self::QUALIFIER_PATTERN, '', $this->name());
+    }
+
+    /**
      * @param string $lan the code of the user interface language e.g. "en"
      * @returns string the html code to display the plural of the phrase with reference links
      */
@@ -1265,7 +1301,7 @@ class phrase extends combine_named
     {
         $result = $url_array;
         foreach (url_var::ref_rows($url_array) as $row => $fields) {
-            $row_msg = new user_message($msg->usr); // the result of this row only, merged into $msg right away
+            $row_msg = $msg->clone_reset(); // the result of this row only, merged into $msg right away
             $this->save_ref_row($fields, $row_msg);
             $msg->merge($row_msg);
             if ($row_msg->is_ok()) {
@@ -1287,7 +1323,7 @@ class phrase extends combine_named
     {
         $result = $url_array;
         foreach (url_var::triple_rows($url_array) as $row => $fields) {
-            $row_msg = new user_message($msg->usr); // the result of this row only, merged into $msg right away
+            $row_msg = $msg->clone_reset(); // the result of this row only, merged into $msg right away
             $this->add_triple_of_row($fields, $row_msg);
             $msg->merge($row_msg);
             if ($row_msg->is_ok()) {
@@ -1322,7 +1358,7 @@ class phrase extends combine_named
     private function phrase_of_row(string $name, user_message $msg): ?phrase
     {
         $result = new phrase();
-        $find_msg = new user_message($msg->usr); // an unknown name is no error here, because the word is added then
+        $find_msg = $msg->clone_reset(); // an unknown name is no error here, because the word is added then
         if (!$result->load_by_name($name, $find_msg)) {
             $wrd = new word();
             $wrd->set_name($name);

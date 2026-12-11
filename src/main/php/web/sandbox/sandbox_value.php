@@ -166,7 +166,7 @@ class sandbox_value extends sandbox
      */
     function url_mapper(array $url_array, user_message $msg, data_object|null $dto = null): user_message
     {
-        $map_msg = new user_message($msg->usr); // the problems of the parent mapping, merged into $msg right away
+        $map_msg = $msg->clone_reset(); // the problems of the parent mapping, merged into $msg right away
         parent::url_mapper($url_array, $map_msg, $dto);
         $msg->merge($map_msg);
         // even if the value is added set already the id if possible because if might contain the phrase list

@@ -44,6 +44,7 @@ include_once paths::MODEL_IMPORT . 'convert_csv.php';
 include_once paths::MODEL_CONST . 'def.php';
 include_once paths::SHARED_CONST . 'triples.php';
 include_once paths::SHARED_CONST . 'words.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'phrase_data_walks.php';
 include_once paths::MODEL_PHRASE . 'phrase.php';
 include_once paths::MODEL_USER . 'user_message.php';
@@ -68,6 +69,7 @@ use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\shared\const\triples;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\phrase_data_walks;
 use Zukunft\ZukunftCom\main\php\shared\types\system_time_type;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
@@ -110,6 +112,12 @@ class phrase_data_read_tests
     const string SAMPLE_ID_UPDATED = '{"words": [{"id": 1, "name": "a"}, {"id": 7, "description": "the \"id\": 3"}]}';
     // a json text with more ids in the text than in the json e.g. of a json that cannot be read
     const string SAMPLE_ID_BROKEN = '{"words": [{"id": 1}, {"id": 2';
+    // the German name and description of two words of the PV installation (solution_prio.json)
+    const string ANNUAL_DE = 'jährlich';
+    const string ANNUAL_COM_DE = 'über ein Jahr gemessen';
+    const string GROSS_DE = 'brutto';
+    // the German name of a word that the scripts of the calculator page find by its English name
+    const string CONFIDENCE_DE = 'Konfidenz';
 
     function run(test_cleanup $t): void
     {
@@ -208,6 +216,8 @@ class phrase_data_read_tests
         $test_name = '... and that names the requested phrase';
         $other_res = $this->values_by_phrase($res_objs, triple_names::EXAMPLE_PV_INSTALLATION, false);
         $t->assert($test_name, $this->value_keys($other_res), []);
+
+        $this->run_language($t, $phr, $vars);
 
         $t->subheader($ts . 'from walk of a repeated input');
         $test_name = 'the phrase data of a repeated input contains its instances';
@@ -458,6 +468,96 @@ class phrase_data_read_tests
         $no_lst = new word_list($t->usr1);
         $no_lst->add($no_desc);
         $t->assert($test_name, $this->without_description([word_names::LISP], $no_lst), [word_names::LISP]);
+    }
+
+    /**
+     * the phrase data of the example PV installation in German as the calculator page with q=de gets it: the names
+     * and descriptions in German and each reference with the German name, but a name that the scripts of the page
+     * find by its name in English (docs/json_structure.md "Language")
+     *
+     * @param test_cleanup $t the test environment with the test users
+     * @param phrase $phr the example PV installation
+     * @param array $vars the phrase data of the example PV installation in the default language
+     * @return void
+     */
+    private function run_language(test_cleanup $t, phrase $phr, array $vars): void
+    {
+        $phd = new phrase_data();
+        $t->subheader('db read phrase data from walk of the example PV installation in German');
+        $msg_de = new user_message($t->usr1); // the message of a request with q=de
+        $msg_de->lan_id = languages::TRANSLATE_ID;
+        // the export in German writes a warning for each name without translation, which are closed again below
+        $msg_adm = new user_message($t->usr_admin); // the admin who closes the warnings
+        $log_id_before = $t->newest_open_log_id($msg_adm);
+
+        $test_name = 'the German phrase data has the German names of the words';
+        $vars_de = $phd->export_json($phr->id(), phrase_data_walks::FROM, true, $msg_de);
+        $names_de = $this->names($vars_de[json_fields::WORDS] ?? []);
+        $t->assert_contains($test_name, $names_de, [self::ANNUAL_DE, self::GROSS_DE], $t::TIMEOUT_LIMIT_IMPORT);
+        $t->assert_msg($test_name, $msg_de);
+        $msg_de->reset();
+        $test_name = '... with the German description';
+        $descriptions_de = $this->descriptions($vars_de[json_fields::WORDS] ?? []);
+        $t->assert_contains($test_name, $descriptions_de, [self::ANNUAL_DE . self::KEY_SEP . self::ANNUAL_COM_DE]);
+        // negative: each word is named once, so the English name of a translated word is gone
+        $test_name = '... and not the English names';
+        $t->assert_contains_not($test_name, $names_de, [word_names::ANNUAL, word_names::GROSS]);
+        $test_name = '... but the English name of a word that the scripts find by its name';
+        $t->assert_contains($test_name, $names_de, [words::CONFIDENCE]);
+        // negative: the German name of such a word is not used
+        $test_name = '... and not its German name';
+        $t->assert_contains_not($test_name, $names_de, [self::CONFIDENCE_DE]);
+        $test_name = '... and the triples name their phrases by the German names';
+        $sides_de = $this->triple_sides($vars_de[json_fields::TRIPLES] ?? []);
+        $t->assert_contains($test_name, $sides_de, [self::ANNUAL_DE, self::GROSS_DE]);
+        // negative: no triple names a word by the English name, which the data no longer has
+        $test_name = '... and not by the English names';
+        $t->assert_contains_not($test_name, $sides_de, [word_names::ANNUAL, word_names::GROSS]);
+        // negative: a client resolves the phrase names by the data, so no name of a result is unknown also in German
+        $test_name = '... and the phrases of each result are part of the German data';
+        $phr_names_de = array_merge($names_de, $this->names($vars_de[json_fields::TRIPLES] ?? []));
+        $t->assert($test_name, $this->result_names_not_in($vars_de[json_fields::RESULTS] ?? [], $phr_names_de), []);
+        // the sources of the PV installation have no German texts yet, so they keep their English names
+        $test_name = '... and the sources without German name by their English names';
+        $src_names_de = $this->names($vars_de[json_fields::SOURCES] ?? []);
+        $t->assert($test_name, $src_names_de, $this->names($vars[json_fields::SOURCES] ?? []));
+        // negative: no value names a source that the German data does not have
+        $test_name = '... and each value names a source of the German data';
+        $val_src_names_de = $this->value_source_names($vars_de[json_fields::VALUES] ?? []);
+        $t->assert($test_name, array_values(array_diff($val_src_names_de, $src_names_de)), []);
+
+        // negative: the request in the default language is unchanged
+        $test_name = 'the English phrase data has no German name';
+        $t->assert_contains_not($test_name, $this->names($vars[json_fields::WORDS] ?? []), [self::ANNUAL_DE, self::GROSS_DE]);
+        $test_name = '... but the English names';
+        $t->assert_contains($test_name, $this->names($vars[json_fields::WORDS] ?? []), [word_names::ANNUAL, word_names::GROSS]);
+
+        // closed here and not only by the cleanup at the end of the write tests, because a run that stops before
+        // its database recreate would leave them to the read tests of the next run (sys_log_read_tests)
+        $test_name = 'the warnings of the names without translation of the German phrase data are closed again';
+        $t->close_missing_since($log_id_before, $msg_adm);
+        $open_cnt = count($t->open_missing_since($log_id_before, $msg_adm));
+        $t->assert($test_name, $open_cnt, 0, $t::TIMEOUT_LIMIT_DB, $msg_adm->text());
+        $msg_adm->reset();
+    }
+
+    /**
+     * @param array $objects the json of triples
+     * @return array the sorted names of the from and to phrases of the triples, each once
+     */
+    private function triple_sides(array $objects): array
+    {
+        $result = [];
+        foreach ($objects as $obj) {
+            foreach ([json_fields::EX_FROM, json_fields::EX_TO] as $fld) {
+                $name = $obj[$fld] ?? '';
+                if ($name != '' and !in_array($name, $result)) {
+                    $result[] = $name;
+                }
+            }
+        }
+        sort($result);
+        return $result;
     }
 
     /**

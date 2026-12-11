@@ -353,6 +353,7 @@ class db_cache_tests
             url_var::ID_LST => '',
             url_var::PHRASE => '',
             url_var::NAME => triples::SYSTEM_SORT_ORDER,
+            url_var::CODE_ID => '',
             url_var::DIRECTION => foaf_direction::BOTH->value,
             url_var::LEVELS => self::TV_LEVELS,
             url_var::PATTERN => '',
@@ -361,7 +362,14 @@ class db_cache_tests
         $cac_key = db_cache_page::api_key(phrase_list::class, $par, $t->usr1->id());
         $t->assert($test_name, $cac_key, self::TV_API_KEY_PHRASE . $t->usr1->id());
 
-        $test_name = '... but a zero is a used parameter that changes the key';
+        // e.g. the start view selects the related phrases of a system phrase by its code id in every language
+        $test_name = '... but a code id is a used parameter that changes the key';
+        $par_code_id = $par;
+        $par_code_id[url_var::CODE_ID] = triples::SYSTEM_SORT_ORDER_CODE_ID;
+        $cac_key_code_id = db_cache_page::api_key(phrase_list::class, $par_code_id, $t->usr1->id());
+        $t->assert_not($test_name, $cac_key_code_id, $cac_key);
+
+        $test_name = '... and a zero is a used parameter that changes the key';
         $par[url_var::VERB] = '0';
         $cac_key_zero = db_cache_page::api_key(phrase_list::class, $par, $t->usr1->id());
         $t->assert_not($test_name, $cac_key_zero, $cac_key);

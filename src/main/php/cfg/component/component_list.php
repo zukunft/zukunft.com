@@ -433,6 +433,9 @@ class component_list extends sandbox_list_named
             // create any missing sql delete functions and delete unused sandbox objects
             $this->delete($db_lst_all, $msg, $imp, component::class, $del_per_sec);
 
+            // the translations after the components themselves, because they need the component id, like the
+            // triples and formulas, which are also saved level by level (docs/llm/log/2026-12-09_language_L4d.md)
+            $this->save_translations($msg);
         }
 
         return $msg->is_ok();

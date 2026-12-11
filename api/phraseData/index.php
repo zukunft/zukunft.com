@@ -98,7 +98,7 @@ if ($db_con->is_open()) {
             url_var::PHRASE_DATA_WALK => $walk->value,
             url_var::INCL_RESULTS => $incl_res_text
         ];
-        $cac_key = db_cache_page::api_key(phrase_data::class, $cac_par, $usr->id);
+        $cac_key = db_cache_page::api_key(phrase_data::class, $cac_par, $usr->id, $msg->lan_id);
         $cac_page = new db_cache_page();
         $result = $cac_page->json_by_key($cac_key, $msg);
     }

@@ -40,13 +40,16 @@ enum sys_log_functions: string
     const int IMPORT_BASE_CONFIG_ID = 3; // the row id of db_code_links/sys_log_functions.csv
     const string IMPORT_BASE_CONFIG_NAME = "Import system configuration";
     const string IMPORT_BASE_CONFIG_COM = "Import the default system and user configuration";
-    const string IMPORT_POD_CONFIG = "import_test_config";
+    const string IMPORT_POD_CONFIG = "import_pod_config";
+    const int IMPORT_POD_CONFIG_ID = 4; // the row id of db_code_links/sys_log_functions.csv
     const string IMPORT_POD_CONFIG_NAME = "Import pod configuration";
     const string IMPORT_TEST_CONFIG = "import_test_config";
     const string IMPORT_TEST_CONFIG_NAME = "Import test configuration";
     const string IMPORT_SAMPLE_VIEW_DATA = "import_sample_view_data";
+    const int IMPORT_SAMPLE_VIEW_DATA_ID = 9; // the row id of db_code_links/sys_log_functions.csv
     const string IMPORT_SAMPLE_VIEW_DATA_NAME = "Import sample view data";
     const string IMPORT_USE_CASE_DATA = "import_use_case_data";
+    const int IMPORT_USE_CASE_DATA_ID = 10; // the row id of db_code_links/sys_log_functions.csv
     const string IMPORT_USE_CASE_DATA_NAME = "Import use case data";
     // a login with a wrong password or an unknown user, which the admin dashboard lists as failed logins;
     // the log writer selects the function by its name, so the name is the code id like 'cfg/application'

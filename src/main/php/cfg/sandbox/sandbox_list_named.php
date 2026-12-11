@@ -119,6 +119,8 @@ class sandbox_list_named extends sandbox_list
     private bool $lst_name_dirty;
     private array $name_pos_lst_all;
     private bool $lst_name_dirty_all;
+    // the objects by their names before the names have been set in the language of the request (keep_default_names)
+    private array $dft_name_lst = [];
 
     /*
      * construct and map
@@ -182,9 +184,18 @@ class sandbox_list_named extends sandbox_list
     {
         $result = array();
         if ($this->is_name_list_dirty()) {
+            // the names that an object has got by the language of the request, which win over the same default name
+            // of another object like the load by name in a language (sql_creator::where_language)
+            $lan_names = [];
             foreach ($this->lst() as $key => $obj) {
                 foreach ($this->name_index_keys($obj) as $name) {
-                    $result[$name] = $key;
+                    $is_lan_name = $this->is_name_of_language($name, $obj);
+                    if ($is_lan_name or !array_key_exists($name ?? '', $lan_names)) {
+                        $result[$name] = $key;
+                    }
+                    if ($is_lan_name) {
+                        $lan_names[$name] = true;
+                    }
                 }
             }
             $this->set_name_pos_list($result);
@@ -205,6 +216,52 @@ class sandbox_list_named extends sandbox_list
     protected function name_index_keys(object $obj): array
     {
         return [$obj->name()];
+    }
+
+    /**
+     * keep the objects of this list by their names, which are the names of the default language, before the names
+     * are set in the language of the request e.g. by term_list::translate, so that get_by_name finds an object
+     * also by its default name, but only if no object has the name in the language
+     * (docs/llm/log/2026-12-09_language_L4e.md, follow-up 2)
+     * only the first call keeps the names, because a later call would keep names of the language
+     */
+    protected function keep_default_names(): void
+    {
+        if ($this->dft_name_lst == []) {
+            foreach ($this->lst() as $obj) {
+                foreach ($this->name_index_keys($obj) as $name) {
+                    if (($name ?? '') != '') {
+                        $this->dft_name_lst[$name] ??= $obj;
+                    }
+                }
+            }
+        }
+    }
+
+    /**
+     * @param string|null $name one name of the object e.g. "von"
+     * @param object $obj an object of this list e.g. the term of the verb "of"
+     * @return bool true if the object has got the name by the language of the request,
+     *              false if the name is its default name or the names of this list have not been set in a language
+     */
+    private function is_name_of_language(?string $name, object $obj): bool
+    {
+        return $this->dft_name_lst != [] and ($name ?? '') != '' and ($this->dft_name_lst[$name] ?? null) !== $obj;
+    }
+
+    /**
+     * @param string $name the default name of an object e.g. "of" in a list named in German
+     * @return word|phrase|term|CombineObject|IdObject|TextIdObject|null the object of this list that had the name
+     *         before the names have been set in the language of the request or null
+     */
+    private function get_by_default_name(string $name): word|phrase|term|CombineObject|IdObject|TextIdObject|null
+    {
+        $obj = $this->dft_name_lst[$name] ?? null;
+        if ($obj !== null and !in_array($obj, $this->lst(), true)) {
+            // e.g. the object has been removed from the list after its name has been set in the language
+            $obj = null;
+        }
+        return $obj;
     }
 
     /**
@@ -282,7 +339,13 @@ class sandbox_list_named extends sandbox_list
     {
         $qp = $this->load_sql($sc, 'names');
         if (count($names) > 0) {
-            $sc->add_where($fld, $names, sql_par_type::TEXT_LIST);
+            // a statement in a language searches the names in the language first like the load of one object by
+            // name, the default language only the standard names, e.g. for the import that compares these names
+            $spt = sql_par_type::TEXT_LIST;
+            if ($sc->reads_language()) {
+                $spt = sql_par_type::TEXT_USR_LIST;
+            }
+            $sc->add_where($fld, $names, $spt);
             $qp->sql = $sc->sql();
         } else {
             $qp->name = '';
@@ -760,7 +823,8 @@ class sandbox_list_named extends sandbox_list
             if ($pos !== null) {
                 return $this->get_by_key($pos, $msg);
             } else {
-                return null;
+                // the default name only if no object has the name in the language of the request
+                return $this->get_by_default_name($name);
             }
         } else {
             return null;
@@ -1030,8 +1094,31 @@ class sandbox_list_named extends sandbox_list
                 $this->delete($db_lst, $msg, $imp, $class, $del_per_sec);
             }
 
+            // the sql calls above write no translation, so the translations are saved here once for every list that
+            // is saved block-wise e.g. the words, sources and views of an import, after the objects themselves,
+            // because a translation needs the id of its object (docs/llm/log/2026-12-09_language_L4d.md)
+            $this->save_translations($msg);
         }
 
+        return $msg->is_ok();
+    }
+
+    /**
+     * save the translations of the objects of this list e.g. of the import (sandbox::save_translations)
+     * after the objects themselves, because a translation needs the id of its object
+     * nothing for an object without translations or without texts to translate
+     *
+     * @param user_message $msg to collect the problems of the translations of all objects
+     * @return bool true if all translations have been saved
+     */
+    function save_translations(user_message $msg): bool
+    {
+        foreach ($this->lst() as $sbx) {
+            // the translations of each object are independent of the other objects, see docs/llm/dependent-errors.md
+            $sbx_msg = $msg->clone_reset(); // merged below
+            $sbx->save_translations($sbx_msg);
+            $msg->merge($sbx_msg);
+        }
         return $msg->is_ok();
     }
 

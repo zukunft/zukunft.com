@@ -268,6 +268,8 @@ class triple_names
     const int SYSTEM_COLUMN_ID = 244;
     const string SYSTEM_COLUMN_MAYOR = 'mayor column (system)';
     const int SYSTEM_COLUMN_MAYOR_ID = 302;
+    // the German name of the mayor column tier (solution_prio.json), which the api sends for a page in German
+    const string SYSTEM_COLUMN_MAYOR_DE = 'wichtige Spalte (System)';
     // the building block of the process catch field keyword of process_catch_fields.json, which has no code id
     const string PROCESS_CATCH_FIELD = 'process catch field';
     // the value phrase of the geolocator component of process_catch_views.json, an unnamed "of" triple
@@ -291,6 +293,8 @@ class triple_names
     const int SYSTEM_CHART_TYPE_ID = 342;
     const string SYSTEM_CHART_TYPE_DEFAULT = shared_triples::SYSTEM_CHART_TYPE_DEFAULT;
     const int SYSTEM_CHART_TYPE_DEFAULT_ID = 379;
+    // the German name of the default chart tier (solution_prio.json), which the api sends for a page in German
+    const string SYSTEM_CHART_TYPE_DEFAULT_DE = 'Standard-Diagrammtyp (System)';
     const string SYSTEM_CHART_TYPE_ALTERNATIVE = shared_triples::SYSTEM_CHART_TYPE_ALTERNATIVE;
     const int SYSTEM_CHART_TYPE_ALTERNATIVE_ID = 380;
     // the chart of the table with the mayor columns only from start_page_charts.json, which the

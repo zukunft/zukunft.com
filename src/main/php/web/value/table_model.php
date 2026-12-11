@@ -43,6 +43,7 @@ include_once html_paths::PHRASE . 'phrase_list.php';
 include_once html_paths::SANDBOX . 'sandbox_value.php';
 include_once html_paths::SHARED_CONST . 'triples.php';
 include_once html_paths::SHARED_CONST . 'words.php';
+include_once html_paths::SHARED_ENUM . 'languages.php';
 include_once html_paths::SHARED_ENUM . 'table_orders.php';
 
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase;
@@ -50,10 +51,14 @@ use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\web\sandbox\sandbox_value;
 use Zukunft\ZukunftCom\main\php\shared\const\triples;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\table_orders;
 
 class table_model
 {
+
+    // between the names of the phrases of a row like group::phrase_names, which builds the row key
+    const string ROW_NAME_SEP = ', ';
 
     // the phrases that every value carries, which the table header names once
     public phrase_list $tbl_phr;
@@ -82,8 +87,9 @@ class table_model
     public array $phr_col = [];
     // per value column id the unit phrases of the column, the scaling first
     public array $col_unit = [];
-    // per value column id the names that select the column e.g. "potential loss" and "loss"
-    public array $col_names = [];
+    // per value column id the phrase ids that select the column e.g. of "potential loss" and "loss", because a chart or
+    // an order names its column by a phrase in the language of the page and the numbers in the default language
+    public array $col_phr_ids = [];
     // per column tier selection e.g. value_list::COLUMN_TIERS_EX_MAIN the header names of the
     // columns that the table shows with it, which the tooltips of the column menu name
     public array $tier_names = [];
@@ -99,10 +105,81 @@ class table_model
     // the position of the first shown row and the number of rows shown per page
     public int $first_row = 0;
     public int $row_limit = 0;
+    // per phrase id the phrase of a number in the language of the page, which the table and its charts show instead
+    // of the phrase of api/valueList in the default language; empty for a page in the default language
+    public array $lan_phr = [];
+    // the code of the language of the page e.g. "de", which decides whether a plural is guessed
+    public string $lan = languages::DEFAULT;
 
     function __construct()
     {
         $this->tbl_phr = new phrase_list();
+    }
+
+    /**
+     * the phrase that the table shows for a phrase of a number; only the display uses it, because the checks of a
+     * phrase by its name in the default language e.g. the variance bounds need the phrase of the number
+     *
+     * @param phrase|null $phr a phrase of a number e.g. "populism"
+     * @return phrase|null the phrase with the same id in the language of the page e.g. "Populismus", else the given one
+     */
+    function shown(?phrase $phr): ?phrase
+    {
+        $result = $phr;
+        if ($phr != null) {
+            $result = $this->lan_phr[$phr->id()] ?? $phr;
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $phr_lst phrases of numbers e.g. the phrases that name a row
+     * @return array the phrases in the language of the page (see shown)
+     */
+    function shown_lst(array $phr_lst): array
+    {
+        return array_map(fn(phrase $phr) => $this->shown($phr), $phr_lst);
+    }
+
+    /**
+     * @param array $row_label per row key the html link list of the phrases that name the row
+     * @param array $row_phr per row key the phrases that name the row
+     * @return array the row labels with the phrases in the language of the page, unchanged for the default language
+     */
+    function shown_labels(array $row_label, array $row_phr): array
+    {
+        $result = $row_label;
+        if ($this->lan_phr != []) {
+            foreach (array_keys($row_label) as $row_key) {
+                $lst = new phrase_list();
+                $lst->set_lst($this->shown_lst($row_phr[$row_key] ?? []));
+                // a row named by a group name only keeps its label, like group::phrase_link_list
+                $lan_label = $lst->name_link_list();
+                if ($lan_label != '') {
+                    $result[$row_key] = $lan_label;
+                }
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $row_key the key of a row, the names of its phrases in the default language
+     * @return string the names of the phrases of the row in the language of the page e.g. "Populismus" for the row
+     *                "populism", the key itself for the default language
+     */
+    function row_name(string $row_key): string
+    {
+        $result = $row_key;
+        if ($this->lan_phr != []) {
+            $names = array_map(fn(phrase $phr) => $phr->name(), $this->shown_lst($this->row_phr[$row_key] ?? []));
+            // a row named by a group name only keeps its key, like group::phrase_names
+            $lan_name = implode(self::ROW_NAME_SEP, array_filter($names, fn($name) => $name != ''));
+            if ($lan_name != '') {
+                $result = $lan_name;
+            }
+        }
+        return $result;
     }
 
     /**
@@ -124,14 +201,14 @@ class table_model
     }
 
     /**
-     * @param string $name a name that selects a value column e.g. "loss" or "potential loss"
-     * @return int|string|null the id of the first shown value column with that name or null if none has it
+     * @param phrase $phr a phrase that selects a value column e.g. "loss" or "potential loss"
+     * @return int|string|null the id of the first shown value column of that phrase or null if none has it
      */
-    function col_id_by_name(string $name): int|string|null
+    function col_id_by_phrase(phrase $phr): int|string|null
     {
         $result = null;
         foreach ($this->value_col_ids() as $col_id) {
-            if ($result === null and in_array($name, $this->col_names[$col_id] ?? [])) {
+            if ($result === null and $phr->id() != 0 and in_array($phr->id(), $this->col_phr_ids[$col_id] ?? [])) {
                 $result = $col_id;
             }
         }
@@ -197,19 +274,19 @@ class table_model
     }
 
     /**
-     * @param string $name the name of a column phrase e.g. "potential loss"
+     * @param phrase $phr a column phrase e.g. "potential loss"
      * @return int|null the phrase id of the column, the row column included, null if the table
-     *                  has no column of that name
+     *                  has no column of that phrase
      */
-    function col_id_of_name(string $name): ?int
+    function col_id_of_phrase(phrase $phr): ?int
     {
-        $result = $this->col_id_by_name($name);
-        foreach ($this->phr_col as $phr_col_id => $phr) {
-            if ($phr->name() == $name) {
+        $result = $this->col_id_by_phrase($phr);
+        foreach ($this->phr_col as $phr_col_id => $col_phr) {
+            if ($phr->id() != 0 and $col_phr->id() == $phr->id()) {
                 $result = $phr_col_id;
             }
         }
-        if ($this->row_col?->name() == $name) {
+        if ($phr->id() != 0 and $this->row_col?->id() == $phr->id()) {
             $result = $this->row_col->id();
         }
         // a further column of the same phrase in another unit cannot be named

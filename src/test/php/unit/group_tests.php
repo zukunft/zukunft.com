@@ -41,6 +41,7 @@ include_once paths::MODEL_GROUP . 'group_link.php';
 include_once paths::MODEL_GROUP . 'group_list.php';
 include_once paths::MODEL_GROUP . 'result_id.php';
 include_once paths::SHARED_CONST . 'groups.php';
+include_once paths::SHARED_CONST_FIELDS . 'fields.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED . 'group_id_url.php';
 include_once test_paths::CONST . 'triple_names.php';
@@ -48,14 +49,18 @@ include_once test_paths::CONST . 'triple_names.php';
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
 use Zukunft\ZukunftCom\main\php\cfg\group\group;
 use Zukunft\ZukunftCom\main\php\cfg\group\group_id;
 use Zukunft\ZukunftCom\main\php\cfg\group\group_link;
 use Zukunft\ZukunftCom\main\php\cfg\group\group_list;
 use Zukunft\ZukunftCom\main\php\cfg\group\result_id;
+use Zukunft\ZukunftCom\main\php\cfg\language\language;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
 use Zukunft\ZukunftCom\main\php\shared\const\groups;
 use Zukunft\ZukunftCom\main\php\shared\const\values;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\group_id_url;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
@@ -67,6 +72,7 @@ use Zukunft\ZukunftCom\test\php\create\test_formulas;
 use Zukunft\ZukunftCom\test\php\create\test_groups;
 use Zukunft\ZukunftCom\test\php\create\test_phrases;
 use Zukunft\ZukunftCom\test\php\create\test_triples;
+use Zukunft\ZukunftCom\test\php\create\test_values;
 use Zukunft\ZukunftCom\test\php\create\test_words;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
@@ -582,6 +588,49 @@ class group_tests
         $t->assert_sql_delete($sc, $grp, [sql_type::USER]);
         $t->assert_sql_delete($sc, $grp, [sql_type::LOG]);
         $t->assert_sql_delete($sc, $grp, [sql_type::LOG, sql_type::USER]);
+
+        // the user tables of a group can hold one row per language, so the user row check and the write
+        // of a user row use only the row of the default language (pending.md "language 1" and "language 7")
+        $t->subheader($ts . 'sql statements - default language');
+        $sc->reset(sql_db::POSTGRES);
+        $grp = $t_grp->group();
+        $lan_cond = language::FLD_ID . ' = ' . languages::DEFAULT_ID;
+        $test_name = 'the user tables of a group have the language in their key';
+        $t->assert_true($test_name, $sc->has_language_key(group::class));
+        $test_name = 'the user row check of a group reads the default language';
+        $qp = $grp->load_sql_user_changes($sc);
+        $t->assert_text_contains($test_name, $qp->sql, $lan_cond);
+        $test_name = '... also the one of a group with more than 16 phrases';
+        $qp = $t_grp->group_17_plus()->load_sql_user_changes($sc);
+        $t->assert_text_contains($test_name, $qp->sql, $lan_cond);
+        $test_name = 'the delete of the user row of a group deletes the default language';
+        $qp = $grp->sql_delete($sc, $msg, new sql_type_list([sql_type::USER]));
+        $t->assert_text_contains($test_name, $qp->sql, $lan_cond);
+        // needs the language in sql_creator::create_sql_update_fvt (docs/llm/log/2026-12-08_language_L3c.md)
+        $test_name = 'the update of the user row of a group changes the default language';
+        $grp_renamed = $grp->renamed(groups::TN_RENAMED);
+        $qp = $grp_renamed->sql_update($sc, $grp, $msg, new sql_type_list([sql_type::USER]));
+        $t->assert_text_contains($test_name, $qp?->sql ?? '', $lan_cond);
+        $msg->reset();
+        // negative: the standard row of a group is the same for all languages
+        $test_name = '... but the standard row of a group has no language';
+        $qp = $grp->load_sql_standard($grp->id(), $sc);
+        $t->assert_text_not_contains($test_name, $qp->sql, language::FLD_ID);
+        // a translation of the group name by another user is no change of the group
+        $test_name = 'the user who has changed a group is read from the default language';
+        $qp = $grp->load_sql_changer($sc);
+        $t->assert_text_contains($test_name, $qp->sql, $lan_cond);
+        // negative: the user tables of a group have no excluded field
+        $test_name = '... and without the excluded field, which the user tables of a group do not have';
+        $t->assert_text_not_contains($test_name, $qp->sql, fields::FLD_EXCLUDED);
+        // negative: the users that changed a value are read as before, because a value has no row per language
+        $test_name = 'the users that have changed a value read every row, because a value has no language';
+        $val = new test_values($t)->value_pi();
+        $qp = $val->load_sql_of_users_that_changed($sc);
+        $t->assert_text_not_contains($test_name, $qp->sql, $lan_cond);
+        $test_name = '... also for many values at once';
+        $qp = $val->load_sql_of_users_that_changed_by_ids($sc, [1, 2]);
+        $t->assert_text_not_contains($test_name, $qp->sql, $lan_cond);
 
 
         // start the test section (ts)

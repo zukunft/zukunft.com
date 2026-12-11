@@ -158,6 +158,8 @@ class application
         // or with one select per type list if the cache is missing or outdated
         $sys->times->switch(system_time_type::LOAD_TYPES);
         $sys->typ_lst->load_cached($db_con, $msg);
+        // the language of the request for every api script, resolved with the type cache loaded just before
+        $msg->set_language_by_code_id($_GET[rest_ctrl::LANGUAGE] ?? null);
 
         $this->load_system_config($msg);
 
@@ -230,6 +232,8 @@ class application
         // or with one select per type list if the cache is missing or outdated
         $sys->times->switch(system_time_type::LOAD_TYPES);
         $sys->load_type_lists_cached($db_con, $msg);
+        // the language of the request for every api script, resolved with the type cache loaded just before
+        $msg->set_language_by_code_id($_GET[rest_ctrl::LANGUAGE] ?? null);
 
         $this->load_system_config($msg);
 

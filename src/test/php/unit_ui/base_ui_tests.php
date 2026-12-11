@@ -39,6 +39,7 @@ use Zukunft\ZukunftCom\main\php\shared\group_id_url;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\helper\api_status;
 use Zukunft\ZukunftCom\main\php\shared\helper\Config;
+use Zukunft\ZukunftCom\main\php\shared\helper\Translator;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\main\php\web\value\value_list as value_list_ui;
 use Zukunft\ZukunftCom\main\php\web\sandbox\db_object as db_object_ui;
@@ -62,6 +63,7 @@ include_once html_paths::COMPONENT . 'component_exe.php';
 include_once html_paths::EXECUTE . 'ui_list.php';
 include_once html_paths::HTML . 'html_selector.php';
 include_once html_paths::HTML . 'button.php';
+include_once html_paths::HTML . 'pinned_pages.php';
 include_once html_paths::RESULT . 'result_list.php';
 include_once html_paths::VERB . 'verb_list.php';
 include_once paths::SHARED_ENUM . 'languages.php';
@@ -95,6 +97,7 @@ use Zukunft\ZukunftCom\main\php\web\component\execute\ui_list;
 use Zukunft\ZukunftCom\main\php\web\const\icons;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
 use Zukunft\ZukunftCom\main\php\web\html\markdown;
+use Zukunft\ZukunftCom\main\php\web\html\pinned_pages;
 use Zukunft\ZukunftCom\main\php\web\html\rest_call;
 use Zukunft\ZukunftCom\main\php\web\formula\formula_list as formula_list_ui;
 use Zukunft\ZukunftCom\main\php\web\types\type_lists;
@@ -143,8 +146,24 @@ use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
 class base_ui_tests
 {
-    // the hand-written link to the About page in the footer of the start page index.html
-    const string START_PAGE_ABOUT = 'title="About"';
+    // the German static start page, which the footer link "Deutsch" of index.html opens
+    const string START_PAGE_FILE_DE = 'index_de.html';
+    // a pinned view of the English and the German start page with its German name, its tooltip and its description of
+    // one language only and its name in Italian, which it does not list
+    const string PIN_LANGUAGES = languages::DEFAULT . ', ' . languages::TRANSLATE;
+    const string PIN_NAME_DE = 'Rechner';
+    const string PIN_NAME_IT = 'Calcolatore';
+    const string PIN_TOOLTIP = 'calculate with words';
+    const string PIN_DESCRIPTION = 'calculate the numbers of a phrase with its formulas';
+    // the url name of a second pinned view of the German start page e.g. of the NPP vote
+    const string PIN_URL_NAME_DE = 'akw';
+    // the texts of the English static start page that the test run keeps and two of their German translations
+    const string START_PAGE_TITLE = 'zukunft.com - calc with words';
+    const string START_PAGE_SEARCH = 'Search';
+    const string START_PAGE_SEARCH_DE = 'Suchen';
+    const string START_PAGE_LOGIN = 'login';
+    const string START_PAGE_LOGIN_DE = 'Anmelden';
+    const string START_PAGE_LICENCE = 'Licence unless otherwise stated and the';
     // the home page that the logo links to as config.yaml sets it and a url with a script that must not be linked
     const string LOGO_URL_START_PAGE = '/index.html';
     const string LOGO_URL_SCRIPT = 'javascript:alert(1)';
@@ -171,6 +190,7 @@ class base_ui_tests
     function run(test_cleanup $t): void
     {
         global $mtr;
+        global $sys;
         global $ui_sys;
 
         $lib = new library();
@@ -544,31 +564,97 @@ class base_ui_tests
 
         // the pinned views of config.yaml are linked on the static start page and each has a static
         // forward page by its url name, which the db read test writes (system_views_read_tests::run_pinned_views)
-        $pin_lst = $t->pinned_views();
+        $pin_pag = new pinned_pages();
+        $pin_lst = $pin_pag->pinned_views();
         // e.g. a moved yaml key would else skip every test of the pinned views silently
         $test_name = 'config.yaml has pinned views';
         $t->assert_greater_zero($test_name, count($pin_lst));
         $test_name = 'a pinned view with a url is active';
-        $t->assert_true($test_name, $t->pin_is_active([words::URL => api::MAIN_SCRIPT, triples::VIEW_NAME => '']));
+        $t->assert_true($test_name, $pin_pag->pin_is_active([words::URL => api::MAIN_SCRIPT, triples::VIEW_NAME => '']));
         $test_name = '... and with a view name';
-        $t->assert_true($test_name, $t->pin_is_active([words::URL => '', triples::VIEW_NAME => views::CALCULATOR_NAME]));
+        $t->assert_true($test_name, $pin_pag->pin_is_active([words::URL => '', triples::VIEW_NAME => views::CALCULATOR_NAME]));
         // negative: a phrase name or a name without a view is no target to open
         $test_name = '... but not without both';
-        $t->assert_false($test_name, $t->pin_is_active([
+        $t->assert_false($test_name, $pin_pag->pin_is_active([
             words::URL => '', triples::VIEW_NAME => '', triples::PHRASE_NAME => triple_names::EXAMPLE_PV_INSTALLATION, words::NAME => views::CALCULATOR_NAME]));
+        // a pinned view is linked on the start page of each language that it lists, with its texts in the language
+        $test_name = 'a pinned view lists its languages by their code id';
+        $pin_en_de = [
+            words::LANGUAGES => self::PIN_LANGUAGES,
+            words::URL => api::MAIN_SCRIPT,
+            words::NAME => views::CALCULATOR_NAME,
+            languages::TRANSLATE => [words::NAME => self::PIN_NAME_DE]
+        ];
+        $t->assert($test_name, $pin_pag->pin_languages($pin_en_de), [languages::DEFAULT, languages::TRANSLATE]);
+        $test_name = '... so it is on the German start page with its German name';
+        $pin_lst_de = $pin_pag->pinned_views_in([triples::PINNED_START_VIEW => $pin_en_de], languages::TRANSLATE);
+        $name_de = $pin_lst_de[triples::PINNED_START_VIEW][words::NAME] ?? '';
+        $t->assert($test_name, $name_de, self::PIN_NAME_DE);
+        // negative: e.g. a decision of Switzerland is not pinned on the Chinese start page
+        $test_name = '... but not on the Italian one';
+        $pin_lst_it = $pin_pag->pinned_views_in([triples::PINNED_START_VIEW => $pin_en_de], languages::EMOTIONAL);
+        $t->assert($test_name, $pin_lst_it, []);
+        // the texts of a language are complete, so that a start page is never partly English
+        $test_name = 'every pinned view of config.yaml has its texts in each of its languages';
+        $diff_lst = $t->pinned_view_language_diff($pin_pag->pinned_views_all());
+        $t->assert($test_name, $diff_lst, []);
+        // negative: a pinned view without a language would be linked on no start page
+        $test_name = '... but a pinned view without a language is reported';
+        $pin_no_lan = [triples::PINNED_START_VIEW => [words::NAME => views::CALCULATOR_NAME]];
+        $diff = implode(', ', $t->pinned_view_language_diff($pin_no_lan));
+        $t->assert_text_contains($test_name, $diff, words::LANGUAGES);
+        $test_name = '... and a listed language without its name';
+        $pin_no_de = [triples::PINNED_START_VIEW => [words::LANGUAGES => self::PIN_LANGUAGES, words::NAME => views::CALCULATOR_NAME]];
+        $diff = implode(', ', $t->pinned_view_language_diff($pin_no_de));
+        $t->assert_text_contains($test_name, $diff, words::NAME . ' in ' . languages::TRANSLATE);
+        $test_name = '... and without the tooltip of another language';
+        $pin_tip_en = [triples::PINNED_START_VIEW => $pin_en_de + [words::TOOLTIP => self::PIN_TOOLTIP]];
+        $diff = implode(', ', $t->pinned_view_language_diff($pin_tip_en));
+        $t->assert_text_contains($test_name, $diff, words::TOOLTIP . ' in ' . languages::TRANSLATE);
+        // e.g. the explanation of the start view above its table would else be English on the German start view
+        $test_name = '... and without the description of another language';
+        $pin_desc_en = [triples::PINNED_START_VIEW => $pin_en_de + [words::DESCRIPTION => self::PIN_DESCRIPTION]];
+        $diff = implode(', ', $t->pinned_view_language_diff($pin_desc_en));
+        $t->assert_text_contains($test_name, $diff, words::DESCRIPTION . ' in ' . languages::TRANSLATE);
+        // negative: a pinned view may have no tooltip in any language
+        $test_name = '... but not a tooltip that no language has';
+        $diff_lst = $t->pinned_view_language_diff([triples::PINNED_START_VIEW => $pin_en_de]);
+        $t->assert($test_name, $diff_lst, []);
+        $test_name = '... and the texts of a language that it does not list';
+        $pin_it = [triples::PINNED_START_VIEW => $pin_en_de + [languages::EMOTIONAL => [words::NAME => self::PIN_NAME_IT]]];
+        $diff = implode(', ', $t->pinned_view_language_diff($pin_it));
+        $t->assert_text_contains($test_name, $diff, 'below ' . languages::EMOTIONAL);
+        // a start page links a view once, e.g. not the NPP vote by nnp and by akw on the German page
+        $test_name = 'the pinned views of a start page link different urls';
+        $pin_about = [words::URL => api::ABOUT_SCRIPT, words::NAME => views::CALCULATOR_NAME];
+        $pin_lst_two = [triples::PINNED_START_VIEW => $pin_en_de, self::PIN_URL_NAME_DE => $pin_about];
+        $double_lst = $t->pinned_view_doubles($pin_lst_two);
+        $t->assert($test_name, $double_lst, []);
+        // negative: two pinned views of the same url are named
+        $test_name = '... but two pinned views of the same url are reported';
+        $pin_lst_same = [triples::PINNED_START_VIEW => $pin_en_de, self::PIN_URL_NAME_DE => $pin_en_de];
+        $diff = implode(', ', $t->pinned_view_doubles($pin_lst_same));
+        $t->assert_text_contains($test_name, $diff, triples::PINNED_START_VIEW . ' and ' . self::PIN_URL_NAME_DE);
         $test_name = 'a pinned view is linked by its name with the tooltip';
         $pin = array_slice($pin_lst, 0, 1, true);
         $pin_fields = reset($pin) ?: [];
-        $markers = $html::THEME_BEGIN . $html::THEME_END . $html::WELCOME_BEGIN . $html::WELCOME_END
+        $markers = $html::PAGE_LANGUAGE_BEGIN . $html::PAGE_LANGUAGE_END . $html::TITLE_BEGIN . $html::TITLE_END
+            . $html::THEME_BEGIN . $html::THEME_END . $html::LOGO_BEGIN . $html::LOGO_END . $html::WELCOME_BEGIN . $html::WELCOME_END
             . $html::PINNED_VIEWS_BEGIN . $html::PINNED_VIEWS_END . $html::SEARCH_TEXT_BEGIN . $html::SEARCH_TEXT_END
-            . $html::PINNED_LINKS_BEGIN . $html::PINNED_LINKS_END . $html::LOGIN_TEXT_BEGIN . $html::LOGIN_TEXT_END . $html::LANGUAGES_BEGIN . $html::LANGUAGES_END;
-        $texts = $t->start_texts();
+            . $html::SEARCH_FIELD_BEGIN . $html::SEARCH_FIELD_END . $html::PINNED_LINKS_BEGIN . $html::PINNED_LINKS_END
+            . $html::LOGIN_TEXT_BEGIN . $html::LOGIN_TEXT_END . $html::SIGNUP_LOGIN_BEGIN . $html::SIGNUP_LOGIN_END
+            . $html::LANGUAGES_BEGIN . $html::LANGUAGES_END . $html::FOOTER_LINKS_BEGIN . $html::FOOTER_LINKS_END;
+        $texts = $pin_pag->start_texts();
         $welcome = $texts[triples::WELCOME_TEXT];
         $search = $texts[triples::SEARCH_TEXT];
         $login = $texts[triples::LOGIN_TEXT];
-        // without a database e.g. English and Arabic, which is written from right to left
-        $lan_lst = [languages::DEFAULT => languages::DEFAULT_LOCAL_NAME, languages::REVERSE => languages::REVERSE_LOCAL_NAME];
-        $page_one = $html->start_page($markers, $pin, $texts, $lan_lst, $msg_ui);
+        // without a database e.g. English, German, which has a translation file, and US English, which has none
+        $lan_lst = [
+            languages::DEFAULT => languages::DEFAULT_LOCAL_NAME,
+            languages::TRANSLATE => languages::TRANSLATE_LOCAL_NAME,
+            languages::US_ENGLISH => languages::US_ENGLISH_LOCAL_NAME
+        ];
+        $page_one = $html->start_page($markers, $pin, $texts, $lan_lst, languages::DEFAULT, $msg_ui);
         $t->assert_text_contains($test_name, $page_one, '>' . ($pin_fields[words::NAME] ?? '') . '<');
         $t->assert_text_contains($test_name, $page_one, 'title="' . ($pin_fields[words::TOOLTIP] ?? '') . '"');
         // negative: the static page is the same for every user, so a link never names the user
@@ -584,7 +670,7 @@ class base_ui_tests
         // negative: a pinned view without a tooltip has no empty line below the link
         $test_name = '... but without a tooltip only the link';
         $pin_no_tip = [array_key_first($pin) => array_merge($pin_fields, [words::TOOLTIP => ''])];
-        $page_no_tip = $html->start_page($markers, $pin_no_tip, $texts, $lan_lst, $msg_ui);
+        $page_no_tip = $html->start_page($markers, $pin_no_tip, $texts, $lan_lst, languages::DEFAULT, $msg_ui);
         $t->assert_text_not_contains($test_name, $page_no_tip, '</a>' . $html->br());
         // the search text of config.yaml above the search field
         $test_name = 'the start page has the search text of config.yaml';
@@ -595,29 +681,126 @@ class base_ui_tests
         $t->assert_text_contains($test_name, $page_one, $search_html);
         // negative: without a search text no empty block
         $test_name = '... but without a search text none';
-        $page_no_search = $html->start_page($markers, $pin, [triples::SEARCH_TEXT => ''] + $texts, $lan_lst, $msg_ui);
+        $page_no_search = $html->start_page($markers, $pin, [triples::SEARCH_TEXT => ''] + $texts, $lan_lst, languages::DEFAULT, $msg_ui);
         $t->assert_text_not_contains($test_name, $page_no_search, $html::CLASS_SEARCH_TEXT_SECTION);
         // the footer links the major languages by their local name behind the icon of the language menu
         $test_name = 'the footer of the start page has the icon of the language menu';
         $t->assert_text_contains($test_name, $page_one, $html::LANGUAGES_BEGIN . '<div class="'
             . $html::CLASS_LANGUAGE_LINKS . '"><i class="' . icons::GLOBE . '"></i> ');
-        $test_name = '... and a link to each major language by its local name e.g. العربية';
-        $ar_url = api::MAIN_SCRIPT . url_var::PAR . url_var::LANGUAGE . url_var::EQ . languages::REVERSE;
+        $test_name = '... and a link to each language of the list by its local name e.g. US English';
+        $no_file_url = api::MAIN_SCRIPT . url_var::PAR . url_var::LANGUAGE . url_var::EQ . languages::US_ENGLISH;
         $t->assert_text_contains($test_name, $page_one,
-            '<a href="' . htmlspecialchars($ar_url, ENT_QUOTES) . '">' . languages::REVERSE_LOCAL_NAME . '</a>');
+            '<a href="' . htmlspecialchars($no_file_url, ENT_QUOTES) . '">' . languages::US_ENGLISH_LOCAL_NAME . '</a>');
+        // only a language with a translation file has all texts of a static start page, which the test run writes
+        $test_name = '... which is the static start page of a language with a translation file e.g. Deutsch';
+        $de_url = api::HOST_SAME . self::START_PAGE_FILE_DE;
+        $t->assert_text_contains($test_name, $page_one, '<a href="' . $de_url . '">' . languages::TRANSLATE_LOCAL_NAME . '</a>');
+        $test_name = '... and the language of the page as the current one without a link';
+        $current = '<span ' . $html::ARIA_CURRENT . '="' . $html::ARIA_CURRENT_PAGE . '">';
+        $t->assert_text_contains($test_name, $page_one, $current . languages::DEFAULT_LOCAL_NAME . '</span>');
+        // negative: the start view in the language of the page would leave the static start page
+        $test_name = '... but no link to the start view in the language of the page';
+        // the whole link up to its closing quote, because e.g. q=en is also the start of q=en_us of US English
+        $en_view_url = api::MAIN_SCRIPT . url_var::PAR . url_var::LANGUAGE . url_var::EQ . languages::DEFAULT;
+        $t->assert_text_not_contains($test_name, $page_one, '<a href="' . htmlspecialchars($en_view_url, ENT_QUOTES) . '"');
         // negative: without a language no line with the icon alone
         $test_name = '... but without a language no line';
-        $page_no_lan = $html->start_page($markers, $pin, $texts, [], $msg_ui);
+        $page_no_lan = $html->start_page($markers, $pin, $texts, [], languages::DEFAULT, $msg_ui);
         $t->assert_text_not_contains($test_name, $page_no_lan, $html::CLASS_LANGUAGE_LINKS);
-        // the order of the hand-written start page: the welcome text, the pinned views, the search text, the search,
-        // the pinned links of a start page without texts, the login text above the signup and the login button and
-        // in the footer the languages above About
+        // the one place of the naming rule of the static start pages in the docroot
+        $test_name = 'the static start page of German is index_de.html';
+        $t->assert($test_name, html_base::start_page_file_name(languages::TRANSLATE), self::START_PAGE_FILE_DE);
+        // negative: the default language has no code in the file name
+        $test_name = '... but the one of English index.html';
+        $t->assert($test_name, html_base::start_page_file_name(languages::DEFAULT), basename(test_files::START_PAGE));
+        $test_name = 'German has a translation file';
+        $t->assert_true($test_name, Translator::has_language_file(languages::TRANSLATE));
+        // negative: e.g. US English has no ui texts of its own, so no static start page
+        $test_name = '... but US English not';
+        $t->assert_false($test_name, Translator::has_language_file(languages::US_ENGLISH));
+        $test_name = 'the start page of German is its static start page';
+        $t->assert($test_name, html_base::start_page_url(languages::TRANSLATE), $de_url);
+        $test_name = '... and the one of English the static start page of the docroot';
+        $t->assert($test_name, html_base::start_page_url(languages::DEFAULT), api::START_PAGE);
+        // negative: a language without a translation file opens the start view in the language
+        $test_name = '... but the one of US English the start view';
+        $t->assert($test_name, html_base::start_page_url(languages::US_ENGLISH), $no_file_url);
+        // the search of the start page like the search of the page header, also on the English page
+        $test_name = 'the search of the start page opens the find view';
+        $t->assert_text_contains($test_name, $page_one, $html->form_hidden(url_var::MASK, (string)views::WORD_FIND_ID));
+        $test_name = '... with the pattern';
+        $t->assert_text_contains($test_name, $page_one, 'name="' . url_var::PATTERN_HUMAN . '"');
+        // negative: e.g. a search for "decision" was taken as the unknown language "decision"
+        $test_name = '... and not as the language';
+        $t->assert_text_not_contains($test_name, $page_one, 'name="' . url_var::LANGUAGE . '"');
+        // the English start page keeps the texts of the hand-written page
+        $test_name = 'the English start page keeps the title';
+        $t->assert_text_contains($test_name, $page_one, '<title>' . self::START_PAGE_TITLE . '</title>');
+        $test_name = '... the login label';
+        $t->assert_text_contains($test_name, $page_one, '>' . self::START_PAGE_LOGIN . '</a>');
+        $test_name = '... and the licence';
+        $t->assert_text_contains($test_name, $page_one, self::START_PAGE_LICENCE);
+        // negative: the template index.html is English
+        $test_name = '... but no German label';
+        $t->assert_text_not_contains($test_name, $page_one, '>' . self::START_PAGE_SEARCH_DE . '</button>');
+        // negative: the views of the default language need no language in the url
+        $test_name = '... and opens the views without a language';
+        $t->assert_text_not_contains($test_name, $page_one, '&amp;' . url_var::LANGUAGE . url_var::EQ);
+        // the German start page index_de.html is written from the same template index.html
+        $test_name = 'the German start page has the language of the page';
+        $texts_de = $pin_pag->start_texts(languages::TRANSLATE);
+        $page_de = $html->start_page($markers, $pin, $texts_de, $lan_lst, languages::TRANSLATE, $msg_ui);
+        $t->assert_text_contains($test_name, $page_de, '<html lang="' . languages::TRANSLATE . '"');
+        // negative: not the language of the template
+        $test_name = '... and not the one of the template';
+        $t->assert_text_not_contains($test_name, $page_de, '<html lang="' . languages::DEFAULT . '"');
+        $test_name = '... the German search text';
+        $search_de = $html->div($html->p($html->esc($texts_de[triples::SEARCH_TEXT] ?? '')), $html::CLASS_SEARCH_TEXT_SECTION);
+        $t->assert_text_contains($test_name, $page_de, $html::SEARCH_TEXT_BEGIN . $search_de . $html::SEARCH_TEXT_END);
+        // negative: not the English text of config.yaml
+        $test_name = '... and not the English one';
+        $t->assert_text_not_contains($test_name, $page_de, $search_html);
+        $test_name = '... the German labels e.g. of the search button';
+        $t->assert_text_contains($test_name, $page_de, '>' . self::START_PAGE_SEARCH_DE . '</button>');
+        $test_name = '... and of the login';
+        $t->assert_text_contains($test_name, $page_de, '>' . self::START_PAGE_LOGIN_DE . '</a>');
+        // negative: no English label of the template is left
+        $test_name = '... and no English label';
+        $t->assert_text_not_contains($test_name, $page_de, '>' . self::START_PAGE_SEARCH . '</button>');
+        $test_name = 'the German start page links English to the English start page';
+        $t->assert_text_contains($test_name, $page_de, '<a href="' . api::START_PAGE . '">' . languages::DEFAULT_LOCAL_NAME . '</a>');
+        $test_name = '... and shows Deutsch as the current language';
+        $t->assert_text_contains($test_name, $page_de, $current . languages::TRANSLATE_LOCAL_NAME . '</span>');
+        // negative: the page does not link to itself
+        $test_name = '... without a link to itself';
+        $t->assert_text_not_contains($test_name, $page_de, '<a href="' . $de_url . '"');
+        // the views behind the links of the German start page are shown in German
+        $lan_de = url_var::LANGUAGE . url_var::EQ . languages::TRANSLATE;
+        $test_name = 'the German start page opens the pinned views in German';
+        $pin_url_de = htmlspecialchars(($pin_fields[words::URL] ?? '') . url_var::ADD . $lan_de, ENT_QUOTES);
+        $t->assert_text_contains($test_name, $page_de, '<a href="' . $pin_url_de . '"');
+        $test_name = '... the signup';
+        $start_back_de = '&amp;' . url_var::BACK . url_var::START_PAGE . url_var::EQ . url_var::TRUE . '&amp;' . $lan_de . '"';
+        $t->assert_text_contains($test_name, $page_de, url_var::MASK . url_var::EQ . views::SIGNUP . $start_back_de);
+        $test_name = '... the login';
+        $t->assert_text_contains($test_name, $page_de, url_var::MASK . url_var::EQ . views::LOGIN . $start_back_de);
+        $test_name = '... the start view of the logo';
+        $t->assert_text_contains($test_name, $page_de, '<a href="' . api::MAIN_SCRIPT . url_var::PAR . $lan_de . '">');
+        $test_name = '... and the search';
+        $t->assert_text_contains($test_name, $page_de, $html->form_hidden(url_var::LANGUAGE, languages::TRANSLATE));
+        // negative: about.php reads no language of the url, so About shows the language of the session
+        $test_name = '... but not About';
+        $t->assert_text_contains($test_name, $page_de, '<a href="' . api::ABOUT_SCRIPT . '">');
+        // the order of the hand-written start page: the language and the title in the head, the logo, the welcome
+        // text, the pinned views, the search text, the search, the pinned links of a start page without texts, the
+        // login text above the signup and the login button and in the footer the languages above About
         $test_name = 'the start page has the welcome text, the pinned views and the search text above the search field';
         $index_html = file_get_contents(test_files::START_PAGE);
         $positions = array_map(fn(string $marker) => strpos($index_html, $marker),
-            [$html::WELCOME_BEGIN, $html::PINNED_VIEWS_BEGIN, $html::SEARCH_TEXT_BEGIN,
-                'class="' . $html::CLASS_INPUT_SECTION . '"', $html::PINNED_LINKS_BEGIN, $html::LOGIN_TEXT_BEGIN,
-                $html::LANGUAGES_BEGIN, self::START_PAGE_ABOUT]);
+            [$html::PAGE_LANGUAGE_BEGIN, $html::TITLE_BEGIN, $html::LOGO_BEGIN, $html::WELCOME_BEGIN,
+                $html::PINNED_VIEWS_BEGIN, $html::SEARCH_TEXT_BEGIN, 'class="' . $html::CLASS_INPUT_SECTION . '"',
+                $html::SEARCH_FIELD_BEGIN, $html::PINNED_LINKS_BEGIN, $html::LOGIN_TEXT_BEGIN,
+                $html::SIGNUP_LOGIN_BEGIN, $html::LANGUAGES_BEGIN, $html::FOOTER_LINKS_BEGIN]);
         $sorted = $positions;
         sort($sorted);
         // negative: a missing marker has no position, which the sorted list would hide
@@ -626,7 +809,7 @@ class base_ui_tests
         // the pinned views linked in one row below the search field and their tooltip only as the title of the link
         $test_name = 'a start page without texts links the pinned views in one row below the search field';
         $no_texts = array_fill_keys($html::START_PINNED_LINE_TEXTS, '') + $texts;
-        $page_no_texts = $html->start_page($markers, $pin, $no_texts, $lan_lst, $msg_ui);
+        $page_no_texts = $html->start_page($markers, $pin, $no_texts, $lan_lst, languages::DEFAULT, $msg_ui);
         $pin_link = $html->ref($pin_fields[words::URL] ?? '', $pin_fields[words::NAME] ?? '',
             $pin_fields[words::TOOLTIP] ?? '', with_user: false);
         $t->assert_text_contains($test_name, $page_no_texts, $html::PINNED_LINKS_BEGIN
@@ -639,7 +822,7 @@ class base_ui_tests
         // negative: one text of the three keeps the pinned views with their tooltip above the search field
         $test_name = '... but with the search text only the pinned views are above it';
         $page_search_only = $html->start_page($markers, $pin,
-            [triples::WELCOME_TEXT => '', triples::INTRO_LINK => ''] + $texts, $lan_lst, $msg_ui);
+            [triples::WELCOME_TEXT => '', triples::INTRO_LINK => ''] + $texts, $lan_lst, languages::DEFAULT, $msg_ui);
         $t->assert_text_contains($test_name, $page_search_only, $html::PINNED_LINKS_BEGIN . $html::PINNED_LINKS_END);
         $t->assert_text_contains($test_name, $page_search_only, $pin_line_end);
         // the login text is not one of the three, so it is shown above the signup and the login button as before
@@ -666,12 +849,12 @@ class base_ui_tests
         $t->assert_text_not_contains($test_name, $page_one, $html::INTRO_PLACEHOLDER);
         // negative: without a text of the link the welcome text has no link and no placeholder
         $test_name = '... but without the text of the link no link';
-        $page_no_intro = $html->start_page($markers, $pin, [triples::INTRO_LINK => ''] + $texts, $lan_lst, $msg_ui);
+        $page_no_intro = $html->start_page($markers, $pin, [triples::INTRO_LINK => ''] + $texts, $lan_lst, languages::DEFAULT, $msg_ui);
         $t->assert_text_not_contains($test_name, $page_no_intro, $intro_url);
         $t->assert_text_not_contains($test_name, $page_no_intro, $html::INTRO_PLACEHOLDER);
         // negative: without a welcome text no empty block
         $test_name = '... but without a welcome text none';
-        $page_no_welcome = $html->start_page($markers, $pin, [triples::WELCOME_TEXT => ''] + $texts, $lan_lst, $msg_ui);
+        $page_no_welcome = $html->start_page($markers, $pin, [triples::WELCOME_TEXT => ''] + $texts, $lan_lst, languages::DEFAULT, $msg_ui);
         $t->assert_text_not_contains($test_name, $page_no_welcome, $html::CLASS_WELCOME_SECTION);
         // the version of version.txt instead of the placeholder, so that a version raise needs no change of a text
         $test_name = 'the welcome text names the version of version.txt';
@@ -693,7 +876,7 @@ class base_ui_tests
         $t->assert($test_name, new ui_list()->start_intro($start_text), '<p>' . $html->esc($start_text) . '</p>');
         // negative: the start page shows neither the description nor the name in front of it
         $test_name = '... which the start page does not show';
-        $page_start_pin = $html->start_page($markers, [triples::PINNED_START_VIEW => $start_pin], $texts, $lan_lst, $msg_ui);
+        $page_start_pin = $html->start_page($markers, [triples::PINNED_START_VIEW => $start_pin], $texts, $lan_lst, languages::DEFAULT, $msg_ui);
         $t->assert_text_not_contains($test_name, $page_start_pin, $html->esc($start_text));
         $test_name = '... and without a text the start view has no paragraph';
         $t->assert($test_name, new ui_list()->start_intro(null), '');
@@ -733,11 +916,14 @@ class base_ui_tests
         $forward_lst = array_map(fn($forward) => ltrim($forward, DIRECTORY_SEPARATOR), array_keys(api::FORWARD_VIEWS));
         $test_name = 'the .htaccess allows each forward page';
         $t->assert($test_name, array_values(array_diff($forward_lst, $allow_lst)), []);
+        // of every language, because the short url opens the view without the start page
         $test_name = '... and each short url of a pinned view';
-        $t->assert($test_name, array_values(array_diff(array_keys($pin_lst), $allow_lst)), []);
+        $pin_active = array_keys($pin_pag->pinned_views_active());
+        $t->assert($test_name, array_values(array_diff($pin_active, $allow_lst)), []);
         // negative: an inactive pinned view has no short url
         $test_name = '... but not of an inactive pinned view';
-        $t->assert($test_name, array_values(array_intersect(array_keys($t->pinned_views_inactive()), $allow_lst)), []);
+        $pin_inactive = array_keys($pin_pag->pinned_views_inactive());
+        $t->assert($test_name, array_values(array_intersect($pin_inactive, $allow_lst)), []);
 
         // the login link forwards a '9'-prefixed back target of the current page (the logout
         // page carries the original page as back target, see frontend::action_logout), so after
@@ -1043,6 +1229,12 @@ class base_ui_tests
         $test_name = 'without a configured home page the logo links to the static start page';
         $ui_sys->cfg = new config_ui();
         $t->assert($test_name, $html->logo_url(), api::START_PAGE);
+        // the logo of a German page opens the German start page, else the page language would be lost
+        $test_name = '... of the language of the page';
+        $lan_keep = $ui_sys->lan;
+        $ui_sys->lan = languages::TRANSLATE;
+        $t->assert($test_name, $html->logo_url(), api::HOST_SAME . self::START_PAGE_FILE_DE);
+        $ui_sys->lan = $lan_keep;
 
 
         $t->subheader($ts . 'dark and light mode');
@@ -2012,6 +2204,38 @@ class base_ui_tests
         $t->assert($test_name, 'HTTP_' . strtoupper(str_replace('-', '_', api::STATUS_HEADER)), api::STATUS_SERVER_KEY);
         $test_name = '... but not without the header';
         $t->assert_false($test_name, api_status::requested([]));
+        // the answer ends the status lines, because a status line behind it, e.g. of the database writes of
+        // application::end_api, makes the answer unreadable for the frontend
+        $test_name = 'the answer of a slow api call is sent as it is';
+        $sys->times->on_switch = fn(string $step) => null; // stands for the status lines of application::start_status
+        ob_start();
+        new controller()->send_answer($api_json);
+        $sent = ob_get_clean();
+        // read before the assert, because each assert sets the progress line of the test log again (attach_progress)
+        $has_status = isset($sys->times->on_switch);
+        $t->assert($test_name, $sent, $api_json);
+        $test_name = '... and ends its status lines';
+        $t->assert_false($test_name, $has_status);
+        // the frontend tells the user if it cannot read an answer, so that a page never misses its data silently
+        $test_name = 'an api answer is read as json';
+        $read_msg = new user_message_ui();
+        $api_name = new rest_call()->class_to_api_name(value_list_ui::class);
+        $answer = rest_call::json_of_answer($api_json, $api_name, $read_msg);
+        $t->assert($test_name, $answer, [json_fields::NAME => word_names::MATH]);
+        $test_name = '... without a message for the user';
+        $t->assert_true($test_name, $read_msg->is_ok());
+        $read_msg->reset();
+        // negative: an answer with a status line behind it cannot be read, which the user is told
+        $test_name = 'an api answer with a status line behind it is reported';
+        rest_call::json_of_answer($api_json . $status_line, $api_name, $read_msg);
+        $is_reported = $read_msg->has_msg_id(msg_id::API_ANSWER_UNREADABLE);
+        $t->assert_true($test_name, $is_reported);
+        $test_name = '... as a warning, so that e.g. the save of the same request is still done';
+        $t->assert_true($test_name, $read_msg->is_ok());
+        $read_msg->reset();
+        $test_name = '... but an empty answer is no error';
+        rest_call::json_of_answer('', $api_name, $read_msg);
+        $t->assert_true($test_name, $read_msg->is_ok());
         // the backend sends the log links of the internal errors of an api request with its answer,
         // which the frontend shows to the user and removes, so that the answer is passed on as created
         $links = ['link of the first error', 'link of the second error'];
@@ -2414,6 +2638,12 @@ class base_ui_tests
         $t->assert($test_name, frontend::redirect_url(html_base::url_par_from_back_part($signup_back), $msg), api::START_PAGE);
         $test_name = 'the back link of the login from the start page opens the start page';
         $t->assert($test_name, html_base::url_from_back($start_back), api::START_PAGE);
+        // e.g. the login opened from index_de.html goes back to it and not to the English start page
+        $test_name = '... of the language of the page';
+        $lan_keep = $ui_sys->lan;
+        $ui_sys->lan = languages::TRANSLATE;
+        $t->assert($test_name, html_base::url_from_back($start_back), api::HOST_SAME . self::START_PAGE_FILE_DE);
+        $ui_sys->lan = $lan_keep;
         $test_name = 'the redirect after a login from the start page opens the start page';
         $t->assert($test_name, frontend::redirect_url(html_base::url_par_from_back_part($start_back), $msg), api::START_PAGE);
         // a signup instead of the login from the start page returns to the start page too

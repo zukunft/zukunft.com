@@ -56,6 +56,9 @@ include_once paths::MODEL_USER . 'user.php';
 include_once paths::SHARED_CONST . 'triples.php';
 include_once paths::SHARED_CONST . 'users.php';
 include_once paths::SHARED_ENUM . 'change_tables.php';
+include_once paths::SHARED_ENUM . 'languages.php';
+include_once paths::MODEL_LANGUAGE . 'language.php';
+include_once paths::MODEL_USER . 'user_db.php';
 include_once paths::MODEL_WORD . 'triple_db.php';
 include_once html_paths::LOG . 'user_log_display.php';
 include_once paths::SHARED_CONST_FIELDS . 'word_fields.php';
@@ -70,6 +73,7 @@ use Zukunft\ZukunftCom\main\php\cfg\group\group;
 use Zukunft\ZukunftCom\main\php\cfg\group\group_db;
 use Zukunft\ZukunftCom\main\php\cfg\component\component;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
+use Zukunft\ZukunftCom\main\php\cfg\language\language;
 use Zukunft\ZukunftCom\main\php\cfg\log\change;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_action;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_field;
@@ -98,6 +102,7 @@ use Zukunft\ZukunftCom\main\php\cfg\result\result;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_multi;
 use Zukunft\ZukunftCom\main\php\cfg\system\sys_log_function;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\main\php\cfg\value\value;
 use Zukunft\ZukunftCom\main\php\cfg\view\view;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple;
@@ -109,6 +114,7 @@ use Zukunft\ZukunftCom\main\php\shared\const\sources;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\main\php\shared\const\values;
 use Zukunft\ZukunftCom\main\php\shared\enum\change_tables;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\test\php\const\word_names;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
@@ -233,6 +239,21 @@ class change_log_tests
         $log = $t_log->log_big();
         $t->assert_sql_insert($sc, $log);
 
+        // the change of a translation names its language (docs/llm/log/2026-12-07_language_L2a.md)
+        $t->subheader($ts . 'translation sql read');
+        $log = new change($t->usr1);
+        $test_name = 'the last change of a field of a row in a language';
+        $db_con->db_type = sql_db::POSTGRES;
+        $qp = $log->load_sql_by_field_row_and_language($db_con->sql_creator(), 1, 2, languages::TRANSLATE_ID);
+        $t->assert_qp($qp, $db_con->db_type, $test_name);
+        $db_con->db_type = sql_db::MYSQL;
+        $qp = $log->load_sql_by_field_row_and_language($db_con->sql_creator(), 1, 2, languages::TRANSLATE_ID);
+        $t->assert_qp($qp, $db_con->db_type, $test_name);
+        $test_name = '... is mapped with the language';
+        $log->row_mapper($this->translation_log_row($t), $msg, '', $t->usr1);
+        $t->assert($test_name, $log->language_id, languages::TRANSLATE_ID);
+        $msg->reset();
+
         $t->subheader($ts . 'value sql write');
         $log_val = $t_log->log_value();
         $t->assert_sql_insert($sc, $log_val);
@@ -301,6 +322,33 @@ class change_log_tests
         $sc->reset(sql_db::POSTGRES);
         $qp_wrd = $log_lst->load_sql_obj_last($sc, word::class, 1, $t->usr1);
         $t->assert_text_not_contains($test_name, $qp_wrd->sql, group_fields::FLD_ID);
+        // the changes on the page of an object are the changes of the language of the page, because a translation
+        // is no change of the object; a change in the default language is logged without a language
+        $this->assert_sql_list_last(word::class, 1, $log_lst, $db_con, $t, languages::DEFAULT_ID);
+        $test_name = 'the last changes of a word in a language select the language';
+        $sc->reset(sql_db::POSTGRES);
+        $qp_lan = $log_lst->load_sql_obj_last($sc, word::class, 1, $t->usr1, languages::DEFAULT_ID);
+        $t->assert_text_contains($test_name, $qp_lan->sql, language::FLD_ID);
+        // the language is the last where parameter before the limit and the offset of the page;
+        // the postgres parameters are keyed by their placeholder, so they are read by their position
+        $test_name = '... which is null for the default language, because its changes are logged without a language';
+        $par_lan = array_values($qp_lan->par);
+        $t->assert_null($test_name, $par_lan[count($par_lan) - 3]);
+        $test_name = '... and the language id for a translation';
+        $sc->reset(sql_db::POSTGRES);
+        $qp_trl = $log_lst->load_sql_obj_last($sc, word::class, 1, $t->usr1, languages::TRANSLATE_ID);
+        $par_trl = array_values($qp_trl->par);
+        $t->assert($test_name, $par_trl[count($par_trl) - 3], (string)languages::TRANSLATE_ID);
+        $test_name = '... with one statement for every language';
+        $t->assert($test_name, $qp_trl->name, $qp_lan->name);
+        // negative: the cleanup of a test row reads the changes of every language
+        $test_name = 'the last changes of a word of every language do not select a language';
+        $t->assert_text_not_contains($test_name, $qp_wrd->sql, language::FLD_ID);
+        // negative: the value change tables have no language
+        $test_name = 'the last changes of a value do not select a language, because its change table has none';
+        $sc->reset(sql_db::POSTGRES);
+        $qp_val = $log_lst->load_sql_obj_last($sc, value::class, $t_val->value($msg)->id(), $t->usr1, languages::DEFAULT_ID);
+        $t->assert_text_not_contains($test_name, $qp_val->sql, language::FLD_ID);
         $test_name = 'get the latest changes of an user';
         $test_name = 'get the latest 5 changes of an user';
         $test_name = 'get the second last change of an user';
@@ -310,6 +358,9 @@ class change_log_tests
         $test_name = 'get the name changes of a word';
         $this->assert_sql_list_by_field(word::class, word_fields::FLD_NAME, 1, $log_lst, $db_con, $t, $test_name);
         $this->assert_sql_list_by_field(triple::class, triple_fields::FLD_NAME_GIVEN, 1, $log_lst, $db_con, $t);
+        $test_name = 'get the name changes of a triple in the language of the page';
+        $this->assert_sql_list_by_field(
+            triple::class, triple_fields::FLD_NAME_GIVEN, 1, $log_lst, $db_con, $t, $test_name, languages::DEFAULT_ID);
         $this->assert_sql_list_by_field(group::class, group_fields::FLD_NAME, $t_grp->group()->id(), $log_lst, $db_con, $t);
         $this->assert_sql_list_by_field(group::class, group_fields::FLD_NAME, $t_grp->group_16()->id(), $log_lst, $db_con, $t);
         $this->assert_sql_list_by_field(group::class, group_fields::FLD_NAME, $t_grp->group_17_plus()->id(), $log_lst, $db_con, $t);
@@ -633,6 +684,26 @@ class change_log_tests
     }
 
     /**
+     * @param test_cleanup $t the test environment
+     * @return array a database row of the changes table with the language of a removed translation
+     */
+    private function translation_log_row(test_cleanup $t): array
+    {
+        return [
+            change_log::FLD_ID => 1,
+            change_log::FLD_TIME => '2026-12-07 12:00:00',
+            user_db::FLD_ID => $t->usr1->id(),
+            user_db::FLD_NAME => $t->usr1->name(),
+            change_log::FLD_ACTION => 3,
+            change::FLD_FIELD_ID => 1,
+            change_log::FLD_ROW_ID => 2,
+            change::FLD_OLD_VALUE => word_names::MATH,
+            change::FLD_NEW_VALUE => null,
+            language::FLD_ID => languages::TRANSLATE_ID
+        ];
+    }
+
+    /**
      * check the load SQL statements to get a named log entry by field row
      * for all allowed SQL database dialects
      *
@@ -834,6 +905,7 @@ class change_log_tests
      * @param test_cleanup $t the test environment
      * @param sql_db $db_con does not need to be connected to a real database
      * @param change_log_list $log_lst the user sandbox object e.g. a word
+     * @param int|null $lan_id the language of the changes or null for the changes of every language
      */
     private function assert_sql_list_by_field(
         string          $class,
@@ -842,7 +914,8 @@ class change_log_tests
         change_log_list $log_lst,
         sql_db          $db_con,
         test_cleanup    $t,
-        string          $test_name = ''
+        string          $test_name = '',
+        ?int            $lan_id = null
     ): void
     {
         $sc = $db_con->sql_creator();
@@ -854,7 +927,8 @@ class change_log_tests
             $class,
             $field_name,
             $id,
-            $t->usr1);
+            $t->usr1,
+            $lan_id);
         $result = $t->assert_qp($qp, $sc->db_type, $test_name);
 
         // ... and check the MySQL query syntax
@@ -865,18 +939,12 @@ class change_log_tests
                 $class,
                 $field_name,
                 $id,
-                $t->usr1);
+                $t->usr1,
+                $lan_id);
             $t->assert_qp($qp, $sc->db_type, $test_name);
         }
     }
 
-    /**
-     * check the load SQL statements to get the last log entry
-     *
-     * @param test_cleanup $t the test environment
-     * @param sql_db $db_con does not need to be connected to a real database
-     * @param change_log_list $log_lst the user sandbox object e.g. a word
-     */
     /**
      * check the sql to load the link changes of one object for Postgres and MySQL
      *
@@ -909,12 +977,23 @@ class change_log_tests
         }
     }
 
+    /**
+     * check the load SQL statements to get the last log entries of an object
+     *
+     * @param string $class the class of the object whose changes are loaded
+     * @param int|string $id the database id of the object
+     * @param change_log_list $log_lst the change log list that creates the sql
+     * @param sql_db $db_con does not need to be connected to a real database
+     * @param test_cleanup $t the test environment
+     * @param int|null $lan_id the language of the changes or null for the changes of every language
+     */
     private function assert_sql_list_last(
         string          $class,
         int|string      $id,
         change_log_list $log_lst,
         sql_db          $db_con,
-        test_cleanup    $t): void
+        test_cleanup    $t,
+        ?int            $lan_id = null): void
     {
         $sc = $db_con->sql_creator();
 
@@ -924,7 +1003,8 @@ class change_log_tests
             $sc,
             $class,
             $id,
-            $t->usr1);
+            $t->usr1,
+            $lan_id);
         $result = $t->assert_qp($qp, $sc->db_type);
 
         // ... and check the MySQL query syntax
@@ -934,7 +1014,8 @@ class change_log_tests
                 $sc,
                 $class,
                 $id,
-                $t->usr1);
+                $t->usr1,
+                $lan_id);
             $t->assert_qp($qp, $sc->db_type);
         }
     }

@@ -25,5 +25,6 @@ PREPARE component_by_name (bigint, text) AS
           FROM components s
      LEFT JOIN user_components u ON s.component_id = u.component_id
                                 AND u.user_id = $1
+                                AND u.language_id = 1
          WHERE (u.component_name = $2 OR (s.component_name = $2
            AND u.component_name IS NULL));

@@ -20,9 +20,11 @@ CREATE INDEX components_link_type_idx ON components (link_type_id);
 -- indexes for table user_components
 --
 
-ALTER TABLE user_components ADD CONSTRAINT user_components_pkey PRIMARY KEY (component_id,user_id);
+ALTER TABLE user_components ADD CONSTRAINT user_components_pkey PRIMARY KEY (component_id, user_id, language_id);
+
 CREATE INDEX user_components_component_idx ON user_components (component_id);
 CREATE INDEX user_components_user_idx ON user_components (user_id);
+CREATE INDEX user_components_language_idx ON user_components (language_id);
 CREATE INDEX user_components_component_name_idx ON user_components (component_name);
 CREATE INDEX user_components_component_type_idx ON user_components (component_type_id);
 CREATE INDEX user_components_view_style_idx ON user_components (view_style_id);

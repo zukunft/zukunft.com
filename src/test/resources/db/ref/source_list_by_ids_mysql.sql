@@ -17,4 +17,6 @@ PREPARE source_list_by_ids FROM
           FROM sources s
      LEFT JOIN user_sources u ON s.source_id = u.source_id
                              AND u.user_id = ?
-         WHERE s.source_id IN (?) ORDER BY s.source_id';
+                             AND u.language_id = 1
+         WHERE s.source_id IN (?)
+      ORDER BY s.source_id';

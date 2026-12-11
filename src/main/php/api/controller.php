@@ -37,7 +37,10 @@ namespace Zukunft\ZukunftCom\main\php\api;
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::MODEL_HELPER . 'server_guard.php';
+include_once paths::MODEL_IMPORT . 'update_put.php';
+include_once paths::MODEL_LANGUAGE . 'translation_list.php';
 include_once paths::MODEL_REF . 'source.php';
+include_once paths::MODEL_SANDBOX . 'sandbox.php';
 include_once paths::MODEL_SYSTEM . 'system_time_list.php';
 include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::MODEL_WORD . 'word.php';
@@ -50,6 +53,9 @@ include_once paths::SHARED . 'json_fields.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\helper\db_object_seq_id;
 use Zukunft\ZukunftCom\main\php\cfg\helper\server_guard;
+use Zukunft\ZukunftCom\main\php\cfg\import\update_put;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation_list;
+use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox;
 use Zukunft\ZukunftCom\main\php\cfg\system\system_time_list;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\shared\api;
@@ -177,14 +183,29 @@ class controller
         }
 
         $result = ''; // reset the json message string
-        $dbo->api_mapper($api_json, $msg);
+        // the texts of a page in another language than the default are the translation of the user, and the
+        // standard row is saved in the default language (docs/llm/log/2026-12-09_language_L4b.md)
+        $upd = new update_put();
+        $trl_lst = new translation_list();
+        $api_json = $upd->texts_in_language($dbo, $id, $api_json, $trl_lst, $msg);
+        $sav_msg = $upd->in_default_language($msg); // the problems of the save, merged into $msg below
+        $dbo->api_mapper($api_json, $sav_msg);
         $dbo->id = $id;
+        // set after the mapper, which starts from an object without translation
+        if ($dbo instanceof sandbox and !$trl_lst->is_empty()) {
+            $dbo->trl_lst = $trl_lst;
+        }
 
         // update the db object e.g. word
-        $dbo->save($msg);
+        $dbo->save($sav_msg);
+        $msg->merge($sav_msg);
 
         // if update was fine ...
         if ($msg->is_ok()) {
+            // the answer with the texts in the language of the request, which the save has written as the translation
+            if (!$trl_lst->is_empty()) {
+                $dbo->load_by_id($dbo->id(), $msg);
+            }
             // TODO Prio 1 return only the id of the added word?
             $result = $dbo->api_json([api_types::HEADER], $msg);
         }
@@ -271,10 +292,11 @@ class controller
             $permitted = false;
             $msg->add(msg_id::CHANGE_BLOCKED_CROSS_ORIGIN, []);
             $this->not_permitted($msg);
-        } elseif (!server_guard::csrf_token_valid()) {
+        } elseif (!server_guard::csrf_token_valid() and !server_guard::from_own_frontend()) {
             // require the per-session csrf token in the X-CSRF-Token header (synchronizer token,
             // closes the same_origin both-headers-absent fail-open); a forged cross-site write
             // cannot supply it. see server_guard::csrf_token_valid
+            // the own frontend calls without the session, but has checked the token of the form of the visitor
             $permitted = false;
             $msg->add(msg_id::CHANGE_BLOCKED_SESSION_TOKEN, []);
             $this->not_permitted($msg);
@@ -448,7 +470,23 @@ class controller
                 array(json_fields::MSG => $msg)
             );
         }
-        echo $this->with_internal_errors($this->with_time(ob_get_clean()));
+        $this->send_answer($this->with_internal_errors($this->with_time(ob_get_clean())));
+    }
+
+    /**
+     * send the answer after the end of the status lines of a slow call (see api_status), because a status line
+     * behind the answer, e.g. of the database writes of application::end_api, makes the answer unreadable
+     *
+     * @param string $answer the complete answer of the api call e.g. the json message or an exported csv file
+     * @return void
+     */
+    function send_answer(string $answer): void
+    {
+        global $sys;
+        if ($sys != null) {
+            $sys->times->on_switch = null;
+        }
+        echo $answer;
     }
 
     /**
@@ -572,7 +610,7 @@ class controller
                 }
                 break;
         }
-        echo $this->with_internal_errors($this->with_time(ob_get_clean()));
+        $this->send_answer($this->with_internal_errors($this->with_time(ob_get_clean())));
     }
 
     /**

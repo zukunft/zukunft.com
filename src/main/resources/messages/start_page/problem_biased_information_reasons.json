@@ -317,7 +317,13 @@
       "from": "overrun",
       "verb": "of",
       "to": "cost",
-      "description": "the actual cost above the estimated cost as share of the estimated cost"
+      "description": "the actual cost above the estimated cost as share of the estimated cost",
+      "translations": {
+        "de": {
+          "name": "Kostenüberschreitung",
+          "description": "die tatsächlichen Kosten über den geschätzten Kosten als Anteil der geschätzten Kosten"
+        }
+      }
     },
     {
       "name": "vote share",

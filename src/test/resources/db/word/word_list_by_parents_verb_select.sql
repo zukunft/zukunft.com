@@ -17,6 +17,7 @@ PREPARE word_list_by_parents_verb_select (bigint, bigint[], bigint) AS
           FROM words s
      LEFT JOIN user_words u ON s.word_id = u.word_id
                            AND u.user_id = $1
+                           AND u.language_id = 1
      LEFT JOIN triples l    ON s.word_id = l.to_phrase_id
          WHERE l.from_phrase_id = ANY ($2)
            AND l.verb_id = $3

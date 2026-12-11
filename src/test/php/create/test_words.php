@@ -608,6 +608,14 @@ class test_words extends test_objects
     }
 
     /**
+     * @return word_ui the word "Pi" as the frontend receives it e.g. as a chart column that a table does not have
+     */
+    function word_pi_ui(): word_ui
+    {
+        return new word_ui($this->word_pi()->api_json());
+    }
+
+    /**
      * @return word "circumference" to test the const behavior
      */
     function word_cf(): word
@@ -1151,6 +1159,14 @@ class test_words extends test_objects
     }
 
     /**
+     * @return word_ui the word "loss" as the frontend receives it e.g. to select the loss column of a chart
+     */
+    function word_loss_ui(): word_ui
+    {
+        return new word_ui($this->word_loss()->api_json());
+    }
+
+    /**
      * @return word "gain" of the solution_prio gain values e.g. "potential gain"
      */
     function word_gain(): word
@@ -1158,6 +1174,14 @@ class test_words extends test_objects
         $wrd = new word($this->env->usr1);
         $wrd->set(word_names::GAIN_ID, word_names::GAIN);
         return $wrd;
+    }
+
+    /**
+     * @return word_ui the word "gain" as the frontend receives it e.g. to select the gain column of a chart
+     */
+    function word_gain_ui(): word_ui
+    {
+        return new word_ui($this->word_gain()->api_json());
     }
 
     /**

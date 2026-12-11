@@ -143,6 +143,7 @@ use Zukunft\ZukunftCom\main\php\web\component\execute\system_page;
 use Zukunft\ZukunftCom\main\php\web\frontend;
 use Zukunft\ZukunftCom\main\php\web\helper\data_object as data_object_ui;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
+use Zukunft\ZukunftCom\main\php\web\html\pinned_pages;
 use Zukunft\ZukunftCom\main\php\web\sandbox\db_object;
 use Zukunft\ZukunftCom\main\php\web\log\change_log_named as change_log_ui;
 use Zukunft\ZukunftCom\main\php\web\html\rest_call;
@@ -162,6 +163,7 @@ use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\enum\user_profiles;
 use Zukunft\ZukunftCom\main\php\shared\enum\value_types;
 use Zukunft\ZukunftCom\main\php\shared\helper\CombineObject;
+use Zukunft\ZukunftCom\main\php\shared\helper\Translator;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
 use Zukunft\ZukunftCom\main\php\shared\types\system_time_type;
@@ -214,6 +216,7 @@ include_once paths::MODEL_USER . 'user_official_type.php';
 include_once paths::MODEL_VIEW . 'view_type.php';
 include_once paths::MODEL_VIEW . 'view_link_type.php';
 include_once html_paths::HTML . 'styles.php';
+include_once html_paths::HTML . 'pinned_pages.php';
 include_once html_paths::REF . 'ref.php';
 include_once html_paths::SANDBOX . 'db_object.php';
 include_once html_paths::EXECUTE . 'system_form.php';
@@ -225,6 +228,7 @@ include_once paths::SHARED_CONST . 'rest_ctrl.php';
 include_once paths::SHARED_CONST . 'words.php';
 include_once paths::SHARED_ENUM . 'user_profiles.php';
 include_once paths::SHARED_ENUM . 'messages.php';
+include_once paths::SHARED_HELPER . 'Translator.php';
 include_once paths::SHARED_TYPES . 'api_types.php';
 include_once paths::SHARED_TYPES . 'api_type_list.php';
 include_once paths::SHARED_TYPES . 'protection_types.php';
@@ -301,7 +305,10 @@ include_once test_paths::UNIT . 'language_tests.php';
 include_once test_paths::UNIT . 'job_tests.php';
 include_once test_paths::UNIT . 'change_log_tests.php';
 include_once test_paths::UNIT . 'sys_log_tests.php';
+include_once test_paths::UNIT . 'pinned_pages_tests.php';
+include_once test_paths::UNIT . 'install_steps_tests.php';
 include_once test_paths::UNIT . 'import_tests.php';
+include_once test_paths::UNIT . 'json_key_scan_tests.php';
 include_once test_paths::UNIT . 'wikidata_tests.php';
 include_once test_paths::UNIT . 'wikipedia_tests.php';
 include_once test_paths::UNIT . 'db_setup_tests.php';
@@ -998,17 +1005,18 @@ class test_base
 
     /**
      * check if the result is identical to the target including its type e.g. that a numeric text id
-     * has become a number; both are shown with their type, because the text "1" and the number 1 look the same
+     * has become a number; both are shown with their type, because the text "1" and the number 1 look the same,
+     * also a text that can be empty e.g. the description of a ref, which assert does not accept as expected null
      *
      * @param string $msg (unique) description of the test
-     * @param int|string $result the result of the previously called test
-     * @param int|string $target the expected result
+     * @param int|string|null $result the result of the previously called test
+     * @param int|string|null $target the expected result
      * @return bool true is the result is fine
      */
     function assert_same(
-        string     $msg,
-        int|string $result,
-        int|string $target
+        string          $msg,
+        int|string|null $result,
+        int|string|null $target
     ): bool
     {
         $ok = true;
@@ -1022,18 +1030,22 @@ class test_base
      * check if the result is null
      *
      * @param string $msg (unique) description of the test
-     * @param string|null $result the result of the previously called test
+     * @param string|int|object|null $result the result of the previously called test e.g. the translations of an object
      * @return bool true is the result is fine
      */
     function assert_null(
-        string          $msg,
-        string|int|null $result,
-        float           $exe_max_time = self::TIMEOUT_LIMIT
+        string                 $msg,
+        string|int|object|null $result,
+        float                  $exe_max_time = self::TIMEOUT_LIMIT
     ): bool
     {
         if ($result === null) {
             return true;
         } else {
+            // an object is shown by its class, because the result display shows a text
+            if (is_object($result)) {
+                $result = $result::class;
+            }
             return $this->assert_dsp($msg, false, 'null', $result, '', $exe_max_time);
         }
     }
@@ -1114,6 +1126,25 @@ class test_base
         $msg_txt = $usr_msg->text();
         $usr_msg->reset();
         return $this->assert_text_contains($msg, $msg_txt, $expected, $exe_max_time);
+    }
+
+    /**
+     * check that the frontend message does not report the given message id, e.g. no missing chart column
+     *
+     * unlike assert_false the failure shows the text of the message, so that the reported problem can be seen
+     *
+     * @param string $msg (unique) description of the test
+     * @param user_message_ui $usr_msg the frontend message collected during the test
+     * @param msg_id $id the id of the message that must not be reported
+     * @return bool true if the message id has not been reported
+     */
+    function assert_msg_id_not(string $msg, user_message_ui $usr_msg, msg_id $id): bool
+    {
+        $result = true;
+        if ($usr_msg->has_msg_id($id)) {
+            $result = $this->assert_dsp($msg, false, $id->value . ' not reported', $usr_msg->text(), '');
+        }
+        return $result;
     }
 
     /**
@@ -1469,16 +1500,22 @@ class test_base
      * @param int $max the number that the actual number must stay below
      * @param int $actual the actual number e.g. the bytes that a step has used
      * @param float $exe_max_time the expected max time to create the result
+     * @param string $comment to explain a failed check e.g. what the counted items are
      * @return bool true is the result is fine
      */
-    function assert_below(string $msg, int $max, int $actual, float $exe_max_time = self::TIMEOUT_LIMIT): bool
+    function assert_below(
+        string $msg,
+        int    $max,
+        int    $actual,
+        float  $exe_max_time = self::TIMEOUT_LIMIT,
+        string $comment = ''): bool
     {
         $target = '< ' . $max;
         $received = (string)$actual;
         if ($actual < $max) {
             $received = $target;
         }
-        return $this->assert($msg, $received, $target, $exe_max_time);
+        return $this->assert($msg, $received, $target, $exe_max_time, $comment);
     }
 
     /**
@@ -2227,80 +2264,145 @@ class test_base
     }
 
     /**
-     * @return array the active pinned views of config.yaml by url name, each with the url or the view name
-     *               and the phrase name and with the name and the tooltip (see html_base::start_page)
-     */
-    function pinned_views(): array
-    {
-        return array_filter($this->pinned_views_all(), fn(array $pin) => $this->pin_is_active($pin));
-    }
-
-    /**
-     * @return array the pinned views of config.yaml by url name that have no url and no view name
-     */
-    function pinned_views_inactive(): array
-    {
-        return array_diff_key($this->pinned_views_all(), $this->pinned_views());
-    }
-
-    /**
-     * @param array $pin a pinned view of config.yaml
-     * @return bool true if the pinned view has a url or a view name, so it has a target to open
-     */
-    function pin_is_active(array $pin): bool
-    {
-        return ($pin[words::URL] ?? '') != '' or ($pin[triples::VIEW_NAME] ?? '') != '';
-    }
-
-    /**
-     * @return array the active and the inactive pinned views of config.yaml by url name
-     */
-    private function pinned_views_all(): array
-    {
-        $pin_lst = $this->startup_config()[triples::PINNED_VIEWS] ?? [];
-        unset($pin_lst[words::TOOLTIP_COMMENT]);
-        return $pin_lst;
-    }
-
-    /**
-     * @return array the texts of the start page of config.yaml by their key of triples::START_TEXTS e.g. the welcome
-     *               text below the logo, '' for a text that config.yaml does not have
-     */
-    function start_texts(): array
-    {
-        $startup = $this->startup_config();
-        $result = [];
-        foreach (triples::START_TEXTS as $key) {
-            $result[$key] = (string)($startup[$key][words::SYS_CONF_VALUE] ?? '');
-        }
-        return $result;
-    }
-
-    /**
-     * the major languages for the footer of the start page: every language of the database but a regional variant,
-     * whose code id has a "_" e.g. en_us for US English, in the order of the database
+     * the check of the languages of the pinned views of config.yaml; the pinned views themselves are read by
+     * pinned_pages, which bin/pinned_pages.php uses to write the static pages of a pod
      *
-     * @return array the local names of the major languages by their code id e.g. ["ar" => "العربية"]
+     * @param array $pin_lst the pinned views by url name e.g. of pinned_pages::pinned_views_all()
+     * @return array a line per pinned view without a language, per listed language without its name or without the
+     *               tooltip or the description that another listed language has, and per block of texts of a language
+     *               that it does not list
      */
-    function start_languages(): array
+    function pinned_view_language_diff(array $pin_lst): array
     {
-        global $sys;
+        $pin_pag = new pinned_pages();
         $result = [];
-        foreach ($sys->typ_lst->lan->lst() as $lan) {
-            if ($lan->code_id != null and !str_contains($lan->code_id, '_')) {
-                $result[$lan->code_id] = $lan->local_name ?? $lan->name();
+        foreach ($pin_lst as $url_name => $pin) {
+            $lan_lst = $pin_pag->pin_languages($pin);
+            if ($lan_lst == []) {
+                $result[] = $url_name . ' lists no language in ' . words::LANGUAGES;
+            }
+            foreach ($this->pin_missing_texts($pin, $lan_lst) as $missing) {
+                $result[] = $url_name . ' has no ' . $missing;
+            }
+            foreach ($this->pin_unlisted_languages($pin, $lan_lst) as $lan) {
+                $result[] = $url_name . ' has texts below ' . $lan . ', which is no language of its ' . words::LANGUAGES
+                    . ' other than ' . languages::DEFAULT . ', whose texts are those of the pinned view itself';
             }
         }
         return $result;
     }
 
     /**
-     * @return array the config.yaml part of the start page with e.g. the pinned views and the welcome text
+     * @param array $pin_lst the pinned views of one start page by url name, each with its url e.g. of run_start_pages
+     * @return array a line per url that more than one pinned view links e.g. "nnp and akw link /http/view.php?m=…"
      */
-    private function startup_config(): array
+    function pinned_view_doubles(array $pin_lst): array
     {
-        $yaml = yaml_parse_file(files_shared::CONFIG_YAML);
-        return $yaml[words::THIS_SYSTEM][triples::SYSTEM_CONFIG][words::SYSTEM][words::VIEW][words::STARTUP] ?? [];
+        $by_url = [];
+        foreach ($pin_lst as $url_name => $pin) {
+            $by_url[(string)($pin[words::URL] ?? '')][] = $url_name;
+        }
+        $result = [];
+        foreach ($by_url as $url => $url_names) {
+            if (count($url_names) > 1) {
+                $result[] = implode(' and ', $url_names) . ' link ' . $url;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $pin a pinned view of config.yaml
+     * @param array $lan_lst the code ids of its languages e.g. of pinned_pages::pin_languages()
+     * @return array per listed language without the name, or without the tooltip or the description that another listed
+     *               language has, the field and the language e.g. "name in de"
+     */
+    private function pin_missing_texts(array $pin, array $lan_lst): array
+    {
+        $pin_pag = new pinned_pages();
+        $result = [];
+        foreach (pinned_pages::PINNED_VIEW_TEXTS as $field) {
+            $texts = [];
+            foreach ($lan_lst as $lan) {
+                $texts[$lan] = $pin_pag->pin_text($pin, $field, $lan);
+            }
+            $missing = array_keys($texts, '', true);
+            // a link needs its name, but a pinned view may have no tooltip and no description in any language
+            if ($field == words::NAME or count($missing) < count($texts)) {
+                foreach ($missing as $lan) {
+                    $result[] = $field . ' in ' . $lan;
+                }
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $pin a pinned view of config.yaml
+     * @param array $lan_lst the code ids of its languages e.g. of pinned_pages::pin_languages()
+     * @return array the keys of the blocks of texts that are no listed language other than the default e.g. a typo "dee"
+     */
+    private function pin_unlisted_languages(array $pin, array $lan_lst): array
+    {
+        $blocks = array_keys(array_filter($pin, 'is_array'));
+        $other_lans = array_diff($lan_lst, [languages::DEFAULT]);
+        return array_values(array_diff($blocks, $other_lans));
+    }
+
+    /**
+     * @return array the English texts of the start page of config.yaml by their message id, which en.yaml repeats and
+     *               every other translation file translates; without an empty text, because it is not shown; the texts
+     *               of the pinned views are in config.yaml in each of their languages (see pinned_pages::pinned_views)
+     */
+    function startup_texts_by_msg_id(): array
+    {
+        $pin_pag = new pinned_pages();
+        $result = [];
+        foreach ($pin_pag->start_texts() as $key => $text) {
+            $result[$pin_pag->startup_msg_id([$key])] = $text;
+        }
+        return array_filter($result, fn(string $text) => $text != '');
+    }
+
+    /**
+     * the check that a translation file has the texts of the start page of config.yaml
+     *
+     * @param array $texts the English texts of config.yaml by their message id e.g. of startup_texts_by_msg_id()
+     * @param string $lan the code id of the language of the translation file e.g. "de"
+     * @return array per text without a message id or without a text in the translation file, and in the default
+     *               language per text that differs from config.yaml, a line that names the message id and the files
+     */
+    function startup_translation_diff(array $texts, string $lan): array
+    {
+        $mtr = new Translator($lan);
+        $file_name = $lan . test_files::YAML;
+        $config_name = basename(files_shared::CONFIG_YAML);
+        $result = [];
+        foreach ($texts as $id_txt => $text) {
+            $translation = $this->startup_translation($mtr, $id_txt);
+            if ($translation == '') {
+                $result[] = $id_txt . ' of ' . $config_name . ' has no message id or no text in ' . $file_name;
+            } elseif ($lan == languages::DEFAULT and $translation != $text) {
+                $result[] = $id_txt . ' is "' . $translation . '" in ' . $file_name
+                    . ' but "' . $text . '" in ' . $config_name;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param Translator $mtr the translator of the language of a translation file
+     * @param string $id_txt the message id of a text of the start page e.g. "startup_welcome_text"
+     * @return string the text of the message id in the translation file, '' if the message id or its text is missing
+     */
+    private function startup_translation(Translator $mtr, string $id_txt): string
+    {
+        $msg_id = msg_id::tryFrom($id_txt);
+        $result = '';
+        if ($msg_id != null and $mtr->has($msg_id)) {
+            $result = $mtr->txt($msg_id);
+        }
+        return $result;
     }
 
     /**
@@ -2582,16 +2684,14 @@ class test_base
         // check the Postgres query syntax
         $sc = new sql_creator(sql_db::POSTGRES);
         $name = $class . '_view';
-        $expected_sql = $this->assert_sql_expected($name, $sc->db_type);
         $actual_sql = $usr_obj->sql_view($sc, $class);
-        $result = $this->assert_sql($name, $actual_sql, $expected_sql);
+        $result = $this->assert_sql_and_update($name, $sc->db_type, $actual_sql);
 
         // ... and check the MySQL query syntax
-        if ($result) {
+        if ($result or test_files::AUTO_UPDATE_TEST_FILES) {
             $sc->reset(sql_db::MYSQL);
-            $expected_sql = $this->assert_sql_expected($name, $sc->db_type);
             $actual_sql = $usr_obj->sql_view($sc, $class);
-            $result = $this->assert_sql($name, $actual_sql, $expected_sql);
+            $result = $this->assert_sql_and_update($name, $sc->db_type, $actual_sql);
         }
         return $result;
     }
@@ -2610,16 +2710,14 @@ class test_base
         // check the Postgres query syntax
         $sc = new sql_creator(sql_db::POSTGRES);
         $name = $class . '_view';
-        $expected_sql = $this->assert_sql_expected($name, $sc->db_type);
         $actual_sql = $usr_obj->sql_view_link($sc, $usr_obj::FLD_LST_VIEW);
-        $result = $this->assert_sql($name, $actual_sql, $expected_sql);
+        $result = $this->assert_sql_and_update($name, $sc->db_type, $actual_sql);
 
         // ... and check the MySQL query syntax
-        if ($result) {
+        if ($result or test_files::AUTO_UPDATE_TEST_FILES) {
             $sc->reset(sql_db::MYSQL);
-            $expected_sql = $this->assert_sql_expected($name, $sc->db_type);
             $actual_sql = $usr_obj->sql_view_link($sc, $usr_obj::FLD_LST_VIEW);
-            $result = $this->assert_sql($name, $actual_sql, $expected_sql);
+            $result = $this->assert_sql_and_update($name, $sc->db_type, $actual_sql);
         }
         return $result;
     }
@@ -3824,12 +3922,16 @@ class test_base
      * @param string $name the unique name of the query
      * @param string $dialect the db dialect that selects the expected file
      * @param string $created the created SQL statement that should be checked
+     * @param string $test_name the description of the test if it should differ from the query name
      * @return bool true if the created SQL statement matches the expected statement
      */
-    function assert_sql_and_update(string $name, string $dialect, string $created): bool
+    function assert_sql_and_update(string $name, string $dialect, string $created, string $test_name = ''): bool
     {
         $expected_sql = $this->assert_sql_expected($name, $dialect);
-        $result = $this->assert_sql($name, $created, $expected_sql);
+        if ($test_name == '') {
+            $test_name = $name;
+        }
+        $result = $this->assert_sql($test_name, $created, $expected_sql);
         if (!$result and test_files::AUTO_UPDATE_TEST_FILES) {
             // format the created sql the same way as the existing test resource files
             // and write it to the resource path (assert_sql_file_path is relative to it)
@@ -7149,20 +7251,50 @@ class test_base
     }
 
     /**
+     * get from an api entry point of this pod without the session cookie of api_login, like the own frontend calls
+     * the api for a visitor, to test the answer of a call that has no session
+     *
+     * @param string $url the complete url of the entry point with its url vars
+     * @param array $extra_headers e.g. the headers of the own frontend (rest_call::frontend_headers)
+     * @return array the http status code as text e.g. "200", which an assert compares, and the answer
+     */
+    function get_without_session(string $url, array $extra_headers = []): array
+    {
+        global $sys;
+
+        $sys->times->switch(system_time_type::LOCALHOST_VIEWS);
+        $curl = curl_init($url);
+        curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+        // as long as the assert of an api call waits, so that e.g. the first call with its config loading is measured
+        curl_setopt($curl, CURLOPT_TIMEOUT, self::TIMEOUT_LIMIT_REST);
+        curl_setopt($curl, CURLOPT_HTTPHEADER, $extra_headers);
+        $answer = curl_exec($curl);
+        if ($answer === false) {
+            $this->dsp_warning('requesting ' . $url . ' failed due to ' . curl_error($curl));
+            $answer = '';
+        }
+        $status = (string)curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
+        curl_close($curl);
+        $sys->times->switch();
+        return [$status, $answer];
+    }
+
+    /**
      * delete by an api entry point of this pod with or without the session cookie of api_login, like a request of
      * another page or program that has no session of this pod, to test the session check of a change
      *
      * @param string $url the complete url of the entry point with the id e.g. api/word/0
      * @param string $token the anti csrf token sent in its header, empty to send none
      * @param bool $with_session false to send the request without the session cookie
+     * @param array $extra_headers e.g. the headers of the own frontend (rest_call::frontend_headers)
      * @return array the http status code as text e.g. "401", which an assert compares, and the answer
      */
-    function delete_with_session(string $url, string $token, bool $with_session = true): array
+    function delete_with_session(string $url, string $token, bool $with_session = true, array $extra_headers = []): array
     {
         global $sys;
 
         $sys->times->switch(system_time_type::LOCALHOST_VIEWS);
-        $headers = [];
+        $headers = $extra_headers;
         if ($token != '') {
             $headers[] = api::CSRF_TOKEN_HEADER . ': ' . $token;
         }
@@ -7171,7 +7303,8 @@ class test_base
         if ($with_session) {
             curl_setopt($curl, CURLOPT_COOKIEFILE, $this->api_login_cookie_file);
         }
-        curl_setopt($curl, CURLOPT_TIMEOUT, self::TIMEOUT_LIMIT_LONG);
+        // as long as the assert of an api call waits (see get_without_session)
+        curl_setopt($curl, CURLOPT_TIMEOUT, self::TIMEOUT_LIMIT_REST);
         curl_setopt($curl, CURLOPT_CUSTOMREQUEST, rest_ctrl::DELETE);
         curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
         $answer = curl_exec($curl);
@@ -7826,6 +7959,36 @@ class test_base
         $usr->set(users::SYSTEM_ID, users::SYSTEM_NAME, users::SYSTEM_EMAIL);
         $usr->profile_id = user_profiles::SYSTEM_ID;
         return $usr;
+    }
+
+    /**
+     * check the sql of a translation, which is the user row of its language with the language in the change log:
+     * the insert, the update and the delete of the row and the load of the translations of all users
+     * with an own sql creator, because a write sets the language of the creator to the one of the object
+     *
+     * @param sandbox $sbx_trl the object with the texts of the new translation e.g. of sandbox::translation_object
+     * @param sandbox $sbx_chg the same object with changed texts in the same language
+     * @return bool true if all statements are the same as in the fixtures
+     */
+    function assert_sql_translation(sandbox $sbx_trl, sandbox $sbx_chg): bool
+    {
+        $sc = new sql_creator();
+        $par_lst = [sql_type::LOG, sql_type::USER];
+        $result = $this->assert_sql_insert($sc, $sbx_trl, $par_lst);
+        if ($result) {
+            $result = $this->assert_sql_update($sc, $sbx_chg, $sbx_trl, $par_lst);
+        }
+        if ($result) {
+            $result = $this->assert_sql_delete($sc, $sbx_trl, $par_lst);
+        }
+        $test_name = 'the translations of all users of a ' . library::class_to_name($sbx_trl::class) . ' are loaded together';
+        foreach ([sql_db::POSTGRES, sql_db::MYSQL] as $db_type) {
+            if ($result) {
+                $sc->reset($db_type);
+                $result = $this->assert_qp($sbx_trl->load_sql_translations($sc), $db_type, $test_name);
+            }
+        }
+        return $result;
     }
 
 }

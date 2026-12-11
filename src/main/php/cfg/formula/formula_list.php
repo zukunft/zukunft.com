@@ -128,7 +128,7 @@ class formula_list extends sandbox_list_named
                     $frm_id = $db_row[formula_fields::FLD_ID];
                     if ($frm_id > 0 and !in_array($frm_id, $this->ids())) {
                         $frm = new formula($this->get_user());
-                        $row_msg = new user_message($msg->usr); // a buffer per row, merged below, see docs/llm/dependent-errors.md
+                        $row_msg = $msg->clone_reset(); // a buffer per row in the language of the request, merged below, see docs/llm/dependent-errors.md
                         if ($frm->row_mapper_sandbox($db_row, $row_msg)) {
                             // TODO Prio 2 check if this is really needed
                             if ($frm->name() <> '') {
@@ -176,6 +176,7 @@ class formula_list extends sandbox_list_named
         $qp = new sql_par(self::class);
         $qp->name .= $query_name;
         $sc->set_name($qp->name);
+        $qp->name .= $sc->add_language();
         $sc->set_usr($this->get_user()->id);
         $sc->set_usr_fields(formula_db::FLD_NAMES_USR);
         $sc->set_usr_num_fields(formula_db::FLD_NAMES_NUM_USR);
@@ -460,14 +461,18 @@ class formula_list extends sandbox_list_named
     }
 
     /**
-     * load a list of formulas by the given formula id
+     * load a list of formulas by the given formula id with the names in the language of the request
+     * e.g. for the formulas of a term list (docs/llm/log/2026-12-09_language_L4e.md)
      * @param array $frm_ids an array of formula ids which should be loaded
+     * @param user_message $msg with the language of the request and to collect the load problems
      * @return bool true if at least one formula found
      */
     function load_by_ids(array $frm_ids, user_message $msg): bool
     {
         global $db_con;
-        $qp = $this->load_sql_by_ids($db_con->sql_creator(), $frm_ids);
+        $sc = $db_con->sql_creator();
+        $sc->set_language($msg->lan_id);
+        $qp = $this->load_sql_by_ids($sc, $frm_ids);
         return $this->load($qp, $msg);
     }
 
@@ -981,6 +986,8 @@ class formula_list extends sandbox_list_named
             // create any missing sql delete functions and delete unused sandbox objects
             $this->delete($db_lst_all, $msg, $imp, formula::class, $del_per_sec);
 
+            // the translations after the formulas themselves, because they need the formula id
+            $this->save_translations($msg);
         }
 
         return $msg;

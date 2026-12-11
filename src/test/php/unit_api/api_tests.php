@@ -48,6 +48,7 @@ use Zukunft\ZukunftCom\main\php\cfg\component\component_list;
 use Zukunft\ZukunftCom\main\php\cfg\const\def;
 use Zukunft\ZukunftCom\main\php\cfg\export\phrase_data;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
+use Zukunft\ZukunftCom\main\php\cfg\formula\formula_link_list;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_list;
 use Zukunft\ZukunftCom\main\php\cfg\group\group;
 use Zukunft\ZukunftCom\main\php\cfg\helper\type_lists;
@@ -92,6 +93,7 @@ use Zukunft\ZukunftCom\main\php\web\frontend;
 use Zukunft\ZukunftCom\main\php\web\helper\config;
 use Zukunft\ZukunftCom\main\php\web\helper\data_object as data_object_ui;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
+use Zukunft\ZukunftCom\main\php\web\html\rest_call;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase as phrase_ui;
 use Zukunft\ZukunftCom\main\php\web\user\user_message as user_message_ui;
 use Zukunft\ZukunftCom\main\php\web\word\word as word_ui;
@@ -117,6 +119,7 @@ include_once paths::SHARED_CONST . 'words.php';
 include_once test_paths::CONST . 'word_names.php';
 include_once paths::SHARED_ENUM . 'change_fields.php';
 include_once paths::EXPORT . 'phrase_data.php';
+include_once paths::MODEL_FORMULA . 'formula_link_list.php';
 include_once paths::MODEL_PHRASE . 'phrase.php';
 include_once paths::SHARED_CONST . 'rest_ctrl.php';
 include_once paths::SHARED . 'json_fields.php';
@@ -139,10 +142,15 @@ class api_tests
     const string HTTP_FORBIDDEN = '403';
     // the status of a change that is not part of the session (controller::not_permitted)
     const string HTTP_UNAUTHORIZED = '401';
+    // the status of the web server of the developer pod for a delete with the headers of the own frontend, which it
+    // sends before php (see docs/llm/pending_prio_2.md "the 405 of a delete with the pod headers")
+    const string HTTP_METHOD_NOT_ALLOWED = '405';
     // the id of a delete that passes the session check and then ends without a change, because no word has the id 0
     const int NO_ID = 0;
     const string PDF_START = '%PDF-';
     const string WRONG_TOKEN = 'system_test_wrong_token';
+    // a dummy pod secret that is not the pod secret of the .env (see server_guard::from_own_frontend)
+    const string WRONG_POD_SECRET = 'system_test_wrong_pod_secret';
     const string NO_JSON = 'system test no json';
 
 
@@ -234,8 +242,32 @@ class api_tests
         // the phrases used as the to side of the "is a" triples, each once, e.g. to define a word as one of them
         $up_par = [url_var::DIRECTION => foaf_direction::UP->value];
         $t->assert_api_get_list(phrase_list::class, verbs::IS_ID, url_var::VERB, '', false, $up_par);
+        // the start view selects the related phrases of a system phrase by its code id, because the api sends the
+        // names in the language of the page; compared by the names, because the related phrases change with the data
+        $test_name = 'the phrase list api selects the related phrases of a code id';
+        $both_par = [url_var::DIRECTION => foaf_direction::BOTH->value];
+        $by_code_id = $t->assert_result_api_get_list(
+            phrase_list::class, triples::SYSTEM_SORT_ORDER_CODE_ID, url_var::CODE_ID, $both_par);
+        $t->assert_contains($test_name, array_column($by_code_id ?? [], json_fields::NAME),
+            [triples::SYSTEM_SORT_ORDER_DEFAULT]);
+        // sorted, because the two answers are two database reads
+        $test_name = '... the same as of the name';
+        $by_name = $t->assert_result_api_get_list(
+            phrase_list::class, triples::SYSTEM_SORT_ORDER, url_var::NAME, $both_par);
+        $code_id_names = array_column($by_code_id ?? [], json_fields::NAME);
+        sort($code_id_names);
+        $name_names = array_column($by_name ?? [], json_fields::NAME);
+        sort($name_names);
+        $t->assert($test_name, $code_id_names, $name_names);
+        // negative: the name is no code id
+        $test_name = '... but none of the name as code id';
+        $by_name_as_code_id = $t->assert_result_api_get_list(
+            phrase_list::class, triples::SYSTEM_SORT_ORDER, url_var::CODE_ID, $both_par);
+        $t->assert($test_name, array_column($by_name_as_code_id ?? [], json_fields::NAME), []);
         $t->assert_api_get_list(term_list::class, [word_names::MATH_ID, triple_names::MATH_CONST_ID * -1, verbs::NOT_SET_ID * 2, formula_names::SCALE_TO_SEC_ID * -2]);
         $t->assert_api_get_list(formula_list::class, [formula_names::SCALE_TO_SEC_ID]);
+        // the phrases assigned to a formula e.g. "minute" of "scale minute to sec" for the formula page
+        $t->assert_api_get_list(formula_link_list::class, [formula_names::SCALE_TO_SEC_ID], url_var::FORMULA);
         $t->assert_api_get_list(view_list::class, views::START_NAME, url_var::PATTERN);
         $t->assert_api_get_list(component_list::class, views::WORD_ADD_DETAIL_ID, url_var::VIEW);
 
@@ -268,6 +300,7 @@ class api_tests
         $msg->reset();
         $this->run_calculator_pdf($t, $ts);
         $this->run_session_check($t, $ts);
+        $this->run_own_frontend($t, $ts);
         // $t->assert_rest(new word($usr, words::TN_READ));
         // TODO Prio 2 add value_list tests for prime, normal and big value tables
         // TODO Prio 2 add a test case for empty list, no key found, and more  values than the page size
@@ -555,6 +588,58 @@ class api_tests
             [$status, $answer] = $t->delete_with_session($url, $token);
             $t->assert_text_not_contains($test_name, $answer, $refused_txt);
             $t->assert_text_contains($test_name, $answer, rest_ctrl::WORD . ' id is missing');
+        }
+    }
+
+    /**
+     * the own frontend calls the api from the ip of the pod without the session of the visitor: such a call reads the
+     * configuration and the types as the anonymous user of the ip, also if the pod does not allow the changes of an ip
+     * user, and only with the pod secret of the .env it acts for the visitor that it names
+     * (docs/llm/log/2026-12-10_pod_secret.md)
+     *
+     * @param test_cleanup $t the test environment
+     * @param string $ts the name of the test section
+     */
+    private function run_own_frontend(test_cleanup $t, string $ts): void
+    {
+        $t->subheader($ts . 'own frontend');
+        $lib = new library();
+        $html = new html_base();
+
+        $test_name = 'the frontend configuration answers a call of the own pod without session';
+        $cfg_url = $html->url_api($lib->class_to_api_route(config::class))
+            . url_var::PAR . url_var::CONFIG_PART . url_var::EQ . api::CONFIG_FRONTEND;
+        [$status] = $t->get_without_session($cfg_url);
+        $t->assert($test_name, $status, self::HTTP_OK, $t::TIMEOUT_LIMIT_REST);
+        $test_name = '... and so do the types';
+        [$status] = $t->get_without_session($html->url_api($lib->class_to_api_route(type_lists::class)));
+        $t->assert($test_name, $status, self::HTTP_OK, $t::TIMEOUT_LIMIT_REST);
+
+        // the user api sends the email only to the user himself, so the answer shows for whom the api acts
+        $usr_url = $html->url_api($lib->class_to_api_route(user::class))
+            . url_var::PAR . url_var::ID . url_var::EQ . users::SYSTEM_TEST_ID;
+        // the delete of the id 0 changes nothing also if it passes the session check (see run_session_check)
+        $del_url = THIS_URL . url_var::API_PATH . rest_ctrl::WORD . '/' . self::NO_ID;
+        // negative: without the pod secret of the .env a call cannot name the visitor
+        $test_name = 'a call with another pod secret does not act for the visitor that it names';
+        $headers = rest_call::frontend_headers(self::WRONG_POD_SECRET, users::SYSTEM_TEST_ID);
+        [, $answer] = $t->get_without_session($usr_url, $headers);
+        $t->assert_text_not_contains($test_name, $answer, users::SYSTEM_TEST_EMAIL, $t::TIMEOUT_LIMIT_REST);
+        $test_name = '... and its change is refused without session';
+        [$status] = $t->delete_with_session($del_url, '', false, $headers);
+        // the refusal of the api or, until reviewed, of the web server of the developer pod
+        $refused_lst = [self::HTTP_UNAUTHORIZED, self::HTTP_METHOD_NOT_ALLOWED];
+        $t->assert_contains($test_name, $refused_lst, $status, $t::TIMEOUT_LIMIT_REST);
+        if (POD_SECRET == '') {
+            $t->dsp_warning('the api calls of the own frontend as the visitor are not tested, because the .env of this pod has no ' . ENV_POD_SECRET);
+        } else {
+            $test_name = 'a call with the pod secret acts for the visitor that the own frontend names';
+            $headers = rest_call::frontend_headers(POD_SECRET, users::SYSTEM_TEST_ID);
+            [, $answer] = $t->get_without_session($usr_url, $headers);
+            $t->assert_text_contains($test_name, $answer, users::SYSTEM_TEST_EMAIL, $t::TIMEOUT_LIMIT_REST);
+            $test_name = '... and its change passes the session check, which the frontend has done for the visitor';
+            [, $answer] = $t->delete_with_session($del_url, '', false, $headers);
+            $t->assert_text_not_contains($test_name, $answer, msg_id::CHANGE_BLOCKED_SESSION_TOKEN->text());
         }
     }
 

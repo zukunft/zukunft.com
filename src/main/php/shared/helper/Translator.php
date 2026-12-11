@@ -166,6 +166,16 @@ class Translator
         return array_key_exists($msg_id->value, $this->msg_file);
     }
 
+    /**
+     * @param string $lan the code id of a language e.g. "de"
+     * @return bool true if the language has a translation file e.g. de.yaml, which has every text of the ui,
+     *              so that e.g. the static start page can be written in the language
+     */
+    static function has_language_file(string $lan): bool
+    {
+        return file_exists(files_shared::TRANSLATION_PATH . $lan . files::YAML);
+    }
+
     function get(?string $msg_id_txt): msg_id
     {
         if ($msg_id_txt == null) {

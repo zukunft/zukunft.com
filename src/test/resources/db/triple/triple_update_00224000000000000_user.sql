@@ -4,4 +4,5 @@ PREPARE triple_update_00224000000000000_user (text, text, smallint, bigint, bigi
            description    = $2,
            phrase_type_id = $3
      WHERE triple_id = $4
-       AND user_id = $5;
+       AND user_id = $5
+       AND language_id = 1;

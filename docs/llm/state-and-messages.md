@@ -31,6 +31,8 @@ request, so it is always an explicit parameter — the session user comes from
 takes it from the test environment (`$t->usr1`, `$t->usr2`, …), see
 [testing.md](testing.md#the-user-of-a-test-comes-from-the-test-environment--never-global-usr).
 
+The known language of the page (`q`) is `$ui_sys->lan` next to the session user `$ui_sys->usr`, because the link builders get no message (`html_base::url_with_language`); for the api calls it is `$msg->lan`, which a buffer keeps with `$msg->clone_reset()`.
+
 ## Unit-testability
 
 Every function must be fully unit-testable:
@@ -689,6 +691,19 @@ of the browsing user, whose session the frontend has checked. A normal or ip use
 that names another user by `u` gets its own data, so a foreign id never shows the
 data of another user. Every api call that reads user specific data e.g.
 `phraseData` resolves the data user this way and keys its cache by the data user.
+
+The requesting user of an api call of the own frontend is the visitor of the page
+and not the ip of the pod, from which the call comes without the session of the
+visitor: `rest_call::frontend_headers` sends the `POD_SECRET` of the `.env` and the
+id of the visitor, and `user::get` takes this visitor only if
+`server_guard::from_own_frontend` finds the call from the own pod with the same
+secret; such a call needs no anti csrf token, because the frontend has checked the
+token of the form of the visitor before. Without the secret, e.g. on a pod whose
+`.env` has none, a call of the pod is answered for the anonymous user of the ip of
+the pod, which over the web is never the local admin of the same ip
+(`user::reset_to_anonymous`). The secret is sent only to `THIS_URL`, which must
+therefore be the pod itself and never a proxy of another host
+(docs/llm/log/2026-12-10_pod_secret.md).
 
 The back part (`9`-prefixed params) only names the page to return to, so it is
 no part of the page cache key (`url_var::without_back`): a page called e.g. from

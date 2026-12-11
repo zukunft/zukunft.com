@@ -13,4 +13,5 @@ PREPARE formula_link_by_id (bigint, bigint) AS
           FROM formula_links s
      LEFT JOIN user_formula_links u ON s.formula_link_id = u.formula_link_id
                                    AND u.user_id = $1
+                                   AND u.language_id = 1
          WHERE s.formula_link_id = $2;

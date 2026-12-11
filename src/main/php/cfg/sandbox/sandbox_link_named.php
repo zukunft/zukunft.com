@@ -53,6 +53,9 @@ include_once paths::MODEL_HELPER . 'data_object.php';
 include_once paths::MODEL_HELPER . 'db_object_seq_id.php';
 include_once paths::MODEL_HELPER . 'type_list.php';
 include_once paths::MODEL_HELPER . 'type_object.php';
+// loaded via word_db.php; language.php extends type_object, which may still be in the include chain here
+//include_once paths::MODEL_LANGUAGE . 'language.php';
+include_once paths::MODEL_LANGUAGE . 'translation.php';
 include_once paths::MODEL_PHRASE . 'phrase.php';
 include_once paths::MODEL_PHRASE . 'term.php';
 include_once paths::MODEL_USER . 'user.php';
@@ -78,6 +81,8 @@ use Zukunft\ZukunftCom\main\php\cfg\helper\data_object;
 use Zukunft\ZukunftCom\main\php\cfg\helper\db_object_seq_id;
 use Zukunft\ZukunftCom\main\php\cfg\helper\type_list;
 use Zukunft\ZukunftCom\main\php\cfg\helper\type_object;
+use Zukunft\ZukunftCom\main\php\cfg\language\language;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_log_list;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\term;
@@ -261,6 +266,55 @@ class sandbox_link_named extends sandbox_link
         $vars[json_fields::TYPE] = $this->type_id($msg);
 
         return $vars;
+    }
+
+
+    /*
+     * translation
+     */
+
+    // the load, save, ownership change and delete of the translations are in sandbox like for a named object,
+    // which uses the texts of a named link: the description of every link (sandbox_link) and the name given here
+    // (docs/llm/log/2026-12-08_language_L3b.md and 2026-12-09_language_L4a.md)
+
+    /**
+     * @return array the json fields of the texts that can be translated, the same as of a named object
+     */
+    function translation_fields(): array
+    {
+        return array_merge([json_fields::NAME], parent::translation_fields());
+    }
+
+    /**
+     * set the texts of this named link from a translation
+     * a translation without name keeps the name e.g. the generated name of a triple
+     * @param translation $trl the texts of one language
+     */
+    function set_translation(translation $trl): void
+    {
+        parent::set_translation($trl);
+        if ($trl->name !== null) {
+            $this->set_name($trl->name);
+        }
+    }
+
+    /**
+     * @param array $db_row a row of load_sql_translations
+     * @return translation the texts of the row
+     */
+    function translation_from_row(array $db_row): translation
+    {
+        $trl = parent::translation_from_row($db_row);
+        $trl->name = $db_row[$this->name_field()];
+        return $trl;
+    }
+
+    /**
+     * @return array the database fields of the texts that can be translated
+     */
+    function translation_db_fields(): array
+    {
+        return array_merge([$this->name_field()], parent::translation_db_fields());
     }
 
 

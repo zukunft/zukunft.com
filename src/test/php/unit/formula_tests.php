@@ -38,7 +38,9 @@ use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 
 include_once paths::MODEL_FORMULA . 'expression.php';
+include_once paths::MODEL_LANGUAGE . 'translation.php';
 include_once paths::MODEL_PHRASE . 'phrase_list.php';
+include_once paths::MODEL_PHRASE . 'term.php';
 include_once paths::MODEL_RESULT . 'result.php';
 include_once paths::MODEL_RESULT . 'result_list.php';
 include_once paths::MODEL_VALUE . 'value_list.php';
@@ -51,7 +53,10 @@ use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_type;
+use Zukunft\ZukunftCom\main\php\cfg\language\language;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
+use Zukunft\ZukunftCom\main\php\cfg\phrase\term;
 use Zukunft\ZukunftCom\main\php\cfg\result\result;
 use Zukunft\ZukunftCom\main\php\cfg\result\result_list;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
@@ -61,8 +66,11 @@ use Zukunft\ZukunftCom\main\php\shared\const\chars;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\formula_fields;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\helper\Translator;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
+use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\main\php\web\component\execute\system_form;
@@ -130,6 +138,55 @@ class formula_tests
         $frm->set_name(formula_names::SCALE_MIO_EXP);
         $t->assert_sql_standard_by_name($sc, $frm);
 
+        // the user table of a formula can hold one row per language, so the existing reads and the delete
+        // of a user row use only the row of the default language (pending.md "language 1" and "language 7")
+        $t->subheader($ts . 'default language');
+        $sc->reset(sql_db::POSTGRES);
+        $frm = $t_frm->formula();
+        $lan_cond = language::FLD_ID . ' = ' . languages::DEFAULT_ID;
+        $test_name = 'the user table of a formula has the language in its key';
+        $t->assert_true($test_name, $sc->has_language_key(formula::class));
+        $test_name = 'the user join of a formula reads the default language';
+        $qp = $frm->load_sql_by_id($sc, $frm->id());
+        $t->assert_text_contains($test_name, $qp->sql, sql_db::USR_TBL . '.' . $lan_cond);
+        $test_name = 'the user row check of a formula reads the default language';
+        $qp = $frm->load_sql_user_changes($sc);
+        $t->assert_text_contains($test_name, $qp->sql, $lan_cond);
+        $test_name = '... also the user sandbox read of a formula';
+        $qp = $frm->load_sql_user_changes_frm($sc);
+        $t->assert_text_contains($test_name, $qp->sql, $lan_cond);
+        $test_name = 'the delete of the user row of a formula deletes the default language';
+        $qp = $frm->sql_delete($sc, $msg, new sql_type_list([sql_type::USER]));
+        $t->assert_text_contains($test_name, $qp->sql, $lan_cond);
+        $msg->reset();
+        // the db views of the terms of a user show a formula in the default language only
+        $test_name = 'the user terms read the formula of the default language';
+        $sql_view = new term($t->usr1)->sql_view($sc, new library()->class_to_name(term::class));
+        $t->assert_text_contains($test_name, $sql_view, 'f.' . $lan_cond);
+        // negative: the standard row is the same for all languages
+        $test_name = '... but the standard row of a formula has no language';
+        $qp = $frm->load_sql_standard($frm->id(), $sc);
+        $t->assert_text_not_contains($test_name, $qp->sql, language::FLD_ID);
+
+        // the texts of a formula in the language of the request with the fallback to the default language;
+        // a translation row holds only the name and the description, so the formula text, the user text and the
+        // latex are read from the row of the default language (docs/llm/log/2026-12-09_language_L4e.md)
+        $t->subheader($ts . 'sql read in a language');
+        $sc_lan = new sql_creator();
+        $sc_lan->set_language(languages::TRANSLATE_ID);
+        $frm = new formula($t->usr1);
+        $t->assert_sql_by_id($sc_lan, $frm);
+        $t->assert_sql_by_name($sc_lan, $frm);
+        $test_name = 'the formula text in a language is read with the fallback to the default language';
+        $sc_lan->reset(sql_db::POSTGRES);
+        $qp = $frm->load_sql_by_id($sc_lan, formula_names::SCALE_HOUR_ID);
+        $t->assert_text_contains($test_name, $qp->sql, 'lu.' . formula_fields::FLD_FORMULA_TEXT);
+        // negative: the read in the default language has no join of the rows of a language
+        $test_name = '... but the read in the default language has no row of a language';
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $frm->load_sql_by_id($sc, formula_names::SCALE_HOUR_ID);
+        $t->assert_text_not_contains($test_name, $qp->sql, 'lu.' . formula_fields::FLD_FORMULA_TEXT);
+
         $t->subheader($ts . 'sql write insert');
         $frm = $t_frm->formula();
         $t->assert_sql_insert($sc, $frm);
@@ -151,11 +208,49 @@ class formula_tests
         $t->assert_sql_update($sc, $frm_renamed, $frm, [sql_type::LOG, sql_type::USER]);
 
         $t->subheader($ts . 'sql write delete');
-        $t->assert_sql_delete($sc, $frm);
         $t->assert_sql_delete($sc, $frm, [sql_type::USER]);
-        // is covered already by the horizontal tests
+        // is covered already by the horizontal tests, also without log, because an object with translations is always
+        // deleted with log (sandbox::sql_delete), so a second test object would write another version of the fixture
         //$t->assert_sql_delete($sc, $frm, [sql_type::LOG]);
         $t->assert_sql_delete($sc, $frm, [sql_type::LOG, sql_type::USER]);
+
+        // a translation is the user row of its language with the language in the change log, written by the
+        // code that all translated objects share; it holds only the name and the description of the formula
+        // an own sql creator, because a write sets the language of the creator to the one of the object
+        $t->subheader($ts . 'sql write of a translation');
+        $sc_trl = new sql_creator();
+        $msg_trl = new user_message($t->usr1);
+        $frm = $t_frm->formula();
+        $trl = new translation(languages::TRANSLATE_ID);
+        $trl->name = $frm->name() . ' ' . languages::TRANSLATE;
+        $frm_de = $frm->translation_object($trl);
+        $t->assert_sql_insert($sc_trl, $frm_de, [sql_type::LOG, sql_type::USER]);
+        $trl_chg = clone $trl;
+        $trl_chg->description = formula_names::SCALE_TO_SEC_COM . ' ' . languages::TRANSLATE;
+        $frm_de_chg = $frm->translation_object($trl_chg);
+        $t->assert_sql_update($sc_trl, $frm_de_chg, $frm_de, [sql_type::LOG, sql_type::USER]);
+        $t->assert_sql_delete($sc_trl, $frm_de, [sql_type::LOG, sql_type::USER]);
+        $test_name = 'the translations of all users of a formula are loaded together';
+        $sc_trl->reset(sql_db::POSTGRES);
+        $t->assert_qp($frm->load_sql_translations($sc_trl), $sc_trl->db_type, $test_name);
+        $sc_trl->reset(sql_db::MYSQL);
+        $t->assert_qp($frm->load_sql_translations($sc_trl), $sc_trl->db_type, $test_name);
+        $test_name = 'a translation does not change the last update of the formula';
+        $sc_trl->reset(sql_db::POSTGRES);
+        $qp = $frm_de->sql_insert($sc_trl, $msg_trl, new sql_type_list([sql_type::LOG, sql_type::USER]));
+        $t->assert_text_not_contains($test_name, $qp->sql, fields::FLD_LAST_UPDATE);
+        // negative: the user row of the default language is a change of the formula
+        $test_name = '... but the user row of the default language does';
+        $sc_def = new sql_creator();
+        $qp = $frm->sql_insert($sc_def, $msg_trl, new sql_type_list([sql_type::LOG, sql_type::USER]));
+        $t->assert_text_contains($test_name, $qp->sql, fields::FLD_LAST_UPDATE);
+        $test_name = 'the delete of a formula removes its translations';
+        $sc_trl->reset(sql_db::POSTGRES);
+        $qp = $frm->sql_delete($sc_trl, $msg_trl, new sql_type_list([sql_type::LOG]));
+        $t->assert_text_contains($test_name, $qp->sql, language::FLD_ID . ' <> ' . languages::DEFAULT_ID);
+        $test_name = 'a formula has texts to translate';
+        $t->assert_true($test_name, $frm->is_translatable());
+        $t->assert_msg($ts . 'the sql write of a translation has no message', $msg_trl);
 
         $t->subheader($ts . 'base object handling');
         $frm = $t_frm->formula_filled();
@@ -651,6 +746,61 @@ class formula_tests
         $t->assert_key_not_exists($test_name, json_fields::LATEX, $exp);
         $msg->reset();
 
+        // the translations of a formula with the generic code of the named objects; a formula needs no has_cfg,
+        // because it is always exported with its expression (docs/llm/log/2026-12-09_language_L4e.md)
+        $t->subheader($ts . 'im- and export of a translation');
+        $imp_msg = new user_message($t->usr1);
+        $name_de = formula_names::SCALE_TO_SEC . ' ' . languages::TRANSLATE;
+        $trl_json = [languages::TRANSLATE => [json_fields::NAME => $name_de]];
+        $frm_json = [
+            json_fields::NAME => formula_names::SCALE_TO_SEC,
+            json_fields::EXPRESSION => formula_names::SCALE_TO_SEC_EXP
+        ];
+        $test_name = 'the import reads the translation of a formula';
+        $frm_in = new formula($t->usr1);
+        $frm_in->import_mapper(array_merge($frm_json, [json_fields::TRANSLATIONS => $trl_json]), $imp_msg);
+        $t->assert($test_name, $frm_in->trl_lst?->get(languages::TRANSLATE_ID)?->name, $name_de);
+        $test_name = '... which the export writes';
+        $exp = $frm_in->export_json($imp_msg, [], false);
+        $t->assert($test_name, $exp[json_fields::TRANSLATIONS] ?? [], $trl_json);
+        $test_name = '... together with the expression in the default language';
+        $t->assert($test_name, $exp[json_fields::EXPRESSION] ?? '', formula_names::SCALE_TO_SEC_EXP);
+        // negative: a formula without translations in the import keeps the translations of the database
+        $test_name = 'a formula imported without translations keeps the ones of the database';
+        $frm_in = new formula($t->usr1);
+        $frm_in->import_mapper($frm_json, $imp_msg);
+        $t->assert_null($test_name, $frm_in->trl_lst);
+        $test_name = '... and the export writes none';
+        $exp = $frm_in->export_json($imp_msg, [], false);
+        $t->assert_key_not_exists($test_name, json_fields::TRANSLATIONS, $exp);
+        $t->assert_msg($ts . 'the im- and export of a translation has no message', $imp_msg);
+
+        // the user text shown in a language is built from the reference text with the names of the terms in the
+        // language; the stored user text stays in the default language (docs/llm/log/2026-12-09_language_L4e.md)
+        $t->subheader($ts . 'user text in a language');
+        $msg_de = new user_message($t->usr1);
+        $msg_de->lan_id = languages::TRANSLATE_ID;
+        $mtr_de = new Translator(languages::TRANSLATE);
+        $trm_lst = $t_trm->term_list_all();
+        $trm_lst_de = $t_trm->term_list_all();
+        $trm_lst_de->translate_verbs($msg_de);
+        $frm = $t_frm->formula();
+        $frm->set_user_text(formula_names::PARTS_IN_PERCENT_EXP, $msg, $trm_lst);
+        $test_name = 'a formula shown in German uses the German names of its terms';
+        $usr_txt_de = $frm->usr_text_in_language($msg_de, $trm_lst_de);
+        $t->assert_text_contains($test_name, $usr_txt_de, chars::TERM_DELIMITER . $mtr_de->txt(msg_id::VERB_NAME_OF) . chars::TERM_DELIMITER);
+        $test_name = '... but the stored user text keeps the names of the default language';
+        $t->assert($test_name, $frm->usr_text, formula_names::PARTS_IN_PERCENT_EXP);
+        // negative: in the default language the stored user text is shown, also with terms of a language
+        $test_name = 'a formula shown in English uses the English names of its terms';
+        $t->assert($test_name, $frm->usr_text_in_language($msg, $trm_lst_de), formula_names::PARTS_IN_PERCENT_EXP);
+        $test_name = 'the user text in German typed in German gives the same reference text';
+        $frm_de = $t_frm->formula();
+        $frm_de->set_user_text($usr_txt_de, $msg_de, $trm_lst_de);
+        $t->assert($test_name, $frm_de->ref_text, formula_names::PARTS_IN_PERCENT_DB);
+        $t->assert_msg($ts . 'the user text in a language has no message', $msg_de);
+        $msg->reset();
+
     }
 
     /**
@@ -677,18 +827,18 @@ class formula_tests
      */
     private function assert_sql_user_changes_frm(test_cleanup $t, formula $frm): void
     {
-        $db_con = new sql_db();
+        $sc = new sql_creator();
 
         // check the Postgres query syntax
-        $db_con->db_type = sql_db::POSTGRES;
-        $qp = $frm->load_sql_user_changes_frm($db_con);
-        $result = $t->assert_qp($qp, $db_con->db_type);
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $frm->load_sql_user_changes_frm($sc);
+        $result = $t->assert_qp($qp, $sc->db_type);
 
         // ... and check the MySQL query syntax
         if ($result) {
-            $db_con->db_type = sql_db::MYSQL;
-            $qp = $frm->load_sql_user_changes_frm($db_con);
-            $t->assert_qp($qp, $db_con->db_type);
+            $sc->reset(sql_db::MYSQL);
+            $qp = $frm->load_sql_user_changes_frm($sc);
+            $t->assert_qp($qp, $sc->db_type);
         }
     }
 

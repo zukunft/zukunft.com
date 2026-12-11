@@ -56,6 +56,7 @@ use Zukunft\ZukunftCom\main\php\shared\const\values;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\enum\chart_types;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\enum\table_forms;
 use Zukunft\ZukunftCom\main\php\shared\enum\table_orders;
@@ -79,6 +80,11 @@ use Zukunft\ZukunftCom\test\php\utils\test_lib;
 
 class value_list_ui_tests
 {
+
+    // the German name of the scaling trillion (solution_prio.json) and the qualifier that tells it from the number
+    const string SCALING_DE = 'Billion';
+    const string SCALING_QUALIFIER_DE = ' (Skalierung)';
+
     function run(test_cleanup $t): void
     {
         // init
@@ -145,12 +151,14 @@ class value_list_ui_tests
         $rank_lst = $t_phr->list_global_problems_ui();
         $rank_ctx = $t_phr->list_global_problem_context_ui();
         $svg_bars = $t_val->value_list_solution_prio_ui()->table_to_svg(
-            chart_types::RANGE_BARS, $msg_ui, $rank_ctx, $rank_lst->column_names(), $rank_lst,
+            chart_types::RANGE_BARS, $msg_ui, $rank_ctx, $rank_lst->column_ids(), $rank_lst,
             value_list_ui::LIMIT_ALL);
         $test_page .= 'as range bars: ' . $html->lf() . $svg_bars . '<br>';
+        // a chart names its columns by the phrase, which selects a column by its id
+        $gain_loss = [$t_wrd->word_gain_ui()->phrase(), $t_wrd->word_loss_ui()->phrase()];
         $svg_points = $t_val->value_list_solution_prio_ui()->table_to_svg(
-            chart_types::SCATTER, $msg_ui, $rank_ctx, $rank_lst->column_names(), $rank_lst,
-            value_list_ui::LIMIT_ALL, [], false, false, [word_names::GAIN, word_names::LOSS]);
+            chart_types::SCATTER, $msg_ui, $rank_ctx, $rank_lst->column_ids(), $rank_lst,
+            value_list_ui::LIMIT_ALL, [], false, false, $gain_loss);
         $test_page .= 'as scatter plot: ' . $html->lf() . $svg_points . '<br>';
         $t->html_page_test($test_page, 'value_list', 'value_list', $msg_ui);
 
@@ -503,7 +511,7 @@ class value_list_ui_tests
         // row although only the value names the solution (see solution_prio.json)
         $wider_lst = $t_phr->list_global_problems_ui();
         $tbl_wider = $t_val->value_list_confidence_wider_ui()->table_by_related_columns(
-            $msg_ui, new phrase_list_ui(), $wider_lst->column_names(), false, true, $wider_lst);
+            $msg_ui, new phrase_list_ui(), $wider_lst->column_ids(), false, true, $wider_lst);
         $hdr_wider = $lib->html_to_text($lib->str_left_of($tbl_wider, '</tr>'));
         $test_name = 'a confidence that names less than its value opens no column of its own';
         $t->assert($test_name, substr_count($hdr_wider, word_names::LOSS . $unit_sep), 1);
@@ -516,7 +524,7 @@ class value_list_ui_tests
 
         // several confidence values that qualify no value are not compared with each other
         $tbl_unmatched = $t_val->value_list_confidence_unmatched_ui()->table_by_related_columns(
-            $msg_ui, new phrase_list_ui(), $wider_lst->column_names(), false, true, $wider_lst);
+            $msg_ui, new phrase_list_ui(), $wider_lst->column_ids(), false, true, $wider_lst);
         $hdr_unmatched = $lib->html_to_text($lib->str_left_of($tbl_unmatched, '</tr>'));
         $test_name = 'two confidence values that qualify no value keep the column of the value';
         $t->assert_text_contains($test_name, $hdr_unmatched, word_names::LOSS . $unit_sep);
@@ -530,7 +538,7 @@ class value_list_ui_tests
         // the definition "loss" is a phrase that every value carries and heads no column
         $loss_lst = $t_phr->list_columns_loss_ui();
         $tbl_units = $t_val->value_list_two_units_ui()->table_by_related_columns(
-            $msg_ui, new phrase_list_ui(), $loss_lst->column_names(), false, true, $loss_lst);
+            $msg_ui, new phrase_list_ui(), $loss_lst->column_ids(), false, true, $loss_lst);
         $hdr_units = $lib->html_to_text($lib->str_left_of($tbl_units, '</tr>'));
         $test_name = 'a phrase with values in two units gets one column per unit';
         $t->assert($test_name, substr_count($hdr_units, word_names::LOSS . $unit_sep), 2);
@@ -542,7 +550,7 @@ class value_list_ui_tests
         // only the table of the mayor tier alone keeps one number per column, so the second
         // unit is shown as soon as the main columns are shown too
         $tbl_unit_mayor = $t_val->value_list_two_units_ui()->table_by_related_columns(
-            $msg_ui, new phrase_list_ui(), $loss_lst->column_names(), false, true, $loss_lst,
+            $msg_ui, new phrase_list_ui(), $loss_lst->column_ids(), false, true, $loss_lst,
             null, [], false, value_list_ui::COLUMN_TIERS_EX_MAIN);
         $hdr_unit_mayor = $lib->html_to_text($lib->str_left_of($tbl_unit_mayor, '</tr>'));
         $test_name = 'the mayor columns show one unit per column';
@@ -550,7 +558,7 @@ class value_list_ui_tests
         // the unit of most values leads, so the start page shows the potential loss in trillion
         // EUR of every problem and not the one bigger potential loss in htp of a single problem
         $tbl_unit_most = $t_val->value_list_unit_majority_ui()->table_by_related_columns(
-            $msg_ui, new phrase_list_ui(), $loss_lst->column_names(), false, true, $loss_lst,
+            $msg_ui, new phrase_list_ui(), $loss_lst->column_ids(), false, true, $loss_lst,
             null, [], false, value_list_ui::COLUMN_TIERS_EX_MAIN);
         $hdr_unit_most = $lib->html_to_text($lib->str_left_of($tbl_unit_most, '</tr>'));
         $test_name = 'the mayor column shows the unit of most values';
@@ -561,19 +569,19 @@ class value_list_ui_tests
         // with the minor columns a further unit is shown only if it has a number in every row,
         // so the potential loss in htp of global warming alone is left to the full table
         $tbl_unit_part = $t_val->value_list_unit_majority_ui()->table_by_related_columns(
-            $msg_ui, new phrase_list_ui(), $loss_lst->column_names(), false, true, $loss_lst,
+            $msg_ui, new phrase_list_ui(), $loss_lst->column_ids(), false, true, $loss_lst,
             null, [], false, value_list_ui::COLUMN_TIERS_EX_MARGINAL);
         $hdr_unit_part = $lib->html_to_text($lib->str_left_of($tbl_unit_part, '</tr>'));
         $test_name = 'the minor columns leave out a unit that only some rows have';
         $t->assert_text_not_contains($test_name, $hdr_unit_part, word_names::HTP);
         // negative: the full table shows every unit
         $tbl_unit_all = $t_val->value_list_unit_majority_ui()->table_by_related_columns(
-            $msg_ui, new phrase_list_ui(), $loss_lst->column_names(), false, true, $loss_lst);
+            $msg_ui, new phrase_list_ui(), $loss_lst->column_ids(), false, true, $loss_lst);
         $hdr_unit_all = $lib->html_to_text($lib->str_left_of($tbl_unit_all, '</tr>'));
         $test_name = '... but the full table shows it';
         $t->assert_text_contains($test_name, $hdr_unit_all, word_names::HTP);
         $tbl_unit_minor = $t_val->value_list_two_units_ui()->table_by_related_columns(
-            $msg_ui, new phrase_list_ui(), $loss_lst->column_names(), false, true, $loss_lst,
+            $msg_ui, new phrase_list_ui(), $loss_lst->column_ids(), false, true, $loss_lst,
             null, [], false, value_list_ui::COLUMN_TIERS_EX_MARGINAL);
         $hdr_unit_minor = $lib->html_to_text($lib->str_left_of($tbl_unit_minor, '</tr>'));
         $test_name = '... and with the minor columns every unit is shown';
@@ -584,7 +592,7 @@ class value_list_ui_tests
         // tiers, so the main columns keep one unit per column, e.g. the start page with the
         // reason columns shows the loss in trillion EUR only and not also in percent
         $tbl_unit_main = $t_val->value_list_two_units_ui()->table_by_related_columns(
-            $msg_ui, new phrase_list_ui(), $loss_lst->column_names(), false, true, $loss_lst,
+            $msg_ui, new phrase_list_ui(), $loss_lst->column_ids(), false, true, $loss_lst,
             null, [], false, value_list_ui::COLUMN_TIERS_EX_MINOR);
         $hdr_unit_main = $lib->html_to_text($lib->str_left_of($tbl_unit_main, '</tr>'));
         $test_name = 'the main columns show no minor column';
@@ -595,7 +603,7 @@ class value_list_ui_tests
         // has the unit of the loss, and not the gain in billion htp
         $gain_lst = $t_phr->list_columns_gain_units_ui();
         $tbl_gain_mayor = $t_val->value_list_gain_units_ui()->table_by_related_columns(
-            $msg_ui, new phrase_list_ui(), $gain_lst->column_names(), false, true, $gain_lst,
+            $msg_ui, new phrase_list_ui(), $gain_lst->column_ids(), false, true, $gain_lst,
             null, [], false, value_list_ui::COLUMN_TIERS_EX_MAIN);
         $hdr_gain_mayor = $lib->html_to_text($lib->str_left_of($tbl_gain_mayor, '</tr>'));
         $test_name = 'the mayor column shows the unit that its definition names';
@@ -605,7 +613,7 @@ class value_list_ui_tests
         // negative: without a definition per unit the unit of the most values fills the column
         $any_lst = $t_phr->list_columns_potential_gain_ui();
         $tbl_gain_any = $t_val->value_list_gain_units_ui()->table_by_related_columns(
-            $msg_ui, new phrase_list_ui(), $any_lst->column_names(), false, true, $any_lst,
+            $msg_ui, new phrase_list_ui(), $any_lst->column_ids(), false, true, $any_lst,
             null, [], false, value_list_ui::COLUMN_TIERS_EX_MAIN);
         $hdr_gain_any = $lib->html_to_text($lib->str_left_of($tbl_gain_any, '</tr>'));
         $test_name = 'without a unit definition the mayor column shows the unit of the most values';
@@ -614,11 +622,12 @@ class value_list_ui_tests
         $this->table_own_columns_tests($t);
         $this->table_design_tests($t);
         $this->table_csv_tests($t);
+        $this->table_language_tests($t);
 
         // a unit can be a triple, e.g. "gram per kWh", which the import types "measure unit" like
         // its words (see pv_switzerland_co2.json), so the header puts it behind the "in" too
         $tbl_unit_trp = $t_val->value_list_unit_triple_ui()->table_by_related_columns(
-            $msg_ui, new phrase_list_ui(), $loss_lst->column_names(), false, true, $loss_lst);
+            $msg_ui, new phrase_list_ui(), $loss_lst->column_ids(), false, true, $loss_lst);
         $hdr_unit_trp = $lib->html_to_text($lib->str_left_of($tbl_unit_trp, '</tr>'));
         $test_name = 'a unit triple typed measure is shown behind the "in" of the column header';
         $t->assert_text_contains($test_name, $hdr_unit_trp,
@@ -631,7 +640,7 @@ class value_list_ui_tests
         // a share of the GDP; it describes the number like a unit, so the header names it behind
         // the unit and the table has no row or column for it, although it is no number type
         $tbl_non_unit = $t_val->value_list_measure_non_unit_ui()->table_by_related_columns(
-            $msg_ui, new phrase_list_ui(), $loss_lst->column_names(), false, true, $loss_lst);
+            $msg_ui, new phrase_list_ui(), $loss_lst->column_ids(), false, true, $loss_lst);
         $hdr_non_unit = $lib->html_to_text($lib->str_left_of($tbl_non_unit, '</tr>'));
         $test_name = 'what is measured is named behind the unit of the column header';
         $t->assert_text_contains($test_name, $hdr_non_unit,
@@ -648,7 +657,7 @@ class value_list_ui_tests
         // values before the column of one of its parts, because it names more of their phrases
         $rel_lst = $t_phr->list_columns_potential_loss_ui();
         $tbl_parts = $t_val->value_list_variance_ui()->table_by_related_columns(
-            $msg_ui, new phrase_list_ui(), $rel_lst->column_names(), false, true, $rel_lst);
+            $msg_ui, new phrase_list_ui(), $rel_lst->column_ids(), false, true, $rel_lst);
         $hdr_parts = $lib->html_to_text($lib->str_left_of($tbl_parts, '</tr>'));
         $test_name = 'a column of two phrases takes the values that carry both';
         $t->assert_text_contains($test_name, $hdr_parts,
@@ -659,7 +668,7 @@ class value_list_ui_tests
         // one phrase they carry
         $rel_lst = $t_phr->list_columns_loss_ui();
         $tbl_one = $t_val->value_list_variance_ui()->table_by_related_columns(
-            $msg_ui, new phrase_list_ui(), $rel_lst->column_names(), false, true, $rel_lst);
+            $msg_ui, new phrase_list_ui(), $rel_lst->column_ids(), false, true, $rel_lst);
         $hdr_one = $lib->html_to_text($lib->str_left_of($tbl_one, '</tr>'));
         $test_name = 'without the column of two phrases the column of the one phrase is used';
         $t->assert_text_contains($test_name, $hdr_one, word_names::LOSS . $unit_sep);
@@ -671,10 +680,10 @@ class value_list_ui_tests
         // because the column menu is in the edit menu of the navbar
         $rel_lst = $t_phr->list_columns_ordered_ui();
         $tbl_def = $t_val->value_list_defined_columns_ui()->table_by_related_columns(
-            $msg_ui, new phrase_list_ui(), $rel_lst->column_names(), false, true, $rel_lst);
+            $msg_ui, new phrase_list_ui(), $rel_lst->column_ids(), false, true, $rel_lst);
         $test_name = 'every defined column is shown even above the number that fit on the widest screen';
         $th_count = substr_count($tbl_def, '<th');
-        $th_expected = count($rel_lst->column_names()) + 1;
+        $th_expected = count($rel_lst->column_ids()) + 1;
         $t->assert($test_name, $th_count, $th_expected);
 
         // the tier of a defined column says on which screens it is shown: a minor column carries
@@ -692,7 +701,7 @@ class value_list_ui_tests
         // full table; the columns are selected in the edit menu of the navbar, so no header cell
         // is the "..." menu
         $tbl_mayor = $t_val->value_list_defined_columns_ui()->table_by_related_columns(
-            $msg_ui, new phrase_list_ui(), $rel_lst->column_names(), false, true, $rel_lst,
+            $msg_ui, new phrase_list_ui(), $rel_lst->column_ids(), false, true, $rel_lst,
             null, [], false, value_list_ui::COLUMN_TIERS_EX_MAIN);
         $hdr_mayor = $lib->html_to_text($lib->str_left_of($tbl_mayor, '</tr>'));
         $hdr_def = $lib->html_to_text($lib->str_left_of($tbl_def, '</tr>'));
@@ -719,7 +728,7 @@ class value_list_ui_tests
         // every value carries "potential", so the table header names it once and the column
         // of the problem is headed "loss" like in the ranking without a reason (see column_head)
         $tbl_reason = $t_val->value_list_solution_prio_reason_ui()->table_by_related_columns(
-            $msg_ui, $rank_ctx, $rank_lst->column_names(), false, true, $rank_lst,
+            $msg_ui, $rank_ctx, $rank_lst->column_ids(), false, true, $rank_lst,
             value_list_ui::LIMIT_ALL, [], false, value_list_ui::COLUMN_TIERS_EX_MINOR);
         $hdr_reason = $lib->html_to_text($lib->str_left_of($tbl_reason, '</tr>'));
         $test_name = 'the reason column names the reason of the problem';
@@ -736,7 +745,7 @@ class value_list_ui_tests
         $test_name = 'a main column is hidden on a small screen';
         $t->assert_text_contains($test_name, $tbl_reason, '<th class="' . styles::COL_MAIN . '">');
         $tbl_reason_mayor = $t_val->value_list_solution_prio_reason_ui()->table_by_related_columns(
-            $msg_ui, $rank_ctx, $rank_lst->column_names(), false, true, $rank_lst,
+            $msg_ui, $rank_ctx, $rank_lst->column_ids(), false, true, $rank_lst,
             value_list_ui::LIMIT_ALL, [], false, value_list_ui::COLUMN_TIERS_EX_MAIN);
         $test_name = 'the simple table leaves out the reason and its loss';
         $t->assert_text_not_contains($test_name,
@@ -744,7 +753,7 @@ class value_list_ui_tests
         // negative: without a value that names a reason the loss of the reason has no column,
         // while the reason column is defined and therefore shown although it is empty
         $tbl_no_reason = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
-            $msg_ui, $rank_ctx, $rank_lst->column_names(), false, true, $rank_lst,
+            $msg_ui, $rank_ctx, $rank_lst->column_ids(), false, true, $rank_lst,
             value_list_ui::LIMIT_ALL, [], false, value_list_ui::COLUMN_TIERS_EX_MINOR);
         $hdr_no_reason = $lib->html_to_text($lib->str_left_of($tbl_no_reason, '</tr>'));
         $test_name = 'without a reason value the loss of the reason has no column';
@@ -756,7 +765,7 @@ class value_list_ui_tests
         // ", ..." that links to the page of the problem, where all its solutions are listed
         $start_url = [url_var::MASK => views::START_ID];
         $tbl_two = $t_val->value_list_solution_prio_two_solutions_ui()->table_by_related_columns(
-            $msg_ui, $rank_ctx, $rank_lst->column_names(), false, true, $rank_lst,
+            $msg_ui, $rank_ctx, $rank_lst->column_ids(), false, true, $rank_lst,
             value_list_ui::LIMIT_ALL, $start_url);
         $more_tip = msg_id::TABLE_MORE_PHRASES_TIP->text();
         $test_name = 'a problem with two solutions shows the first solution with ", ..."';
@@ -774,7 +783,7 @@ class value_list_ui_tests
         // the solution with the biggest gain is shown, whatever the order of the values, e.g. a
         // second solution of global warming with a gain of 50 instead of 35.2
         $tbl_big = $t_val->value_list_solution_prio_bigger_second_solution_ui()->table_by_related_columns(
-            $msg_ui, $rank_ctx, $rank_lst->column_names(), false, true, $rank_lst,
+            $msg_ui, $rank_ctx, $rank_lst->column_ids(), false, true, $rank_lst,
             value_list_ui::LIMIT_ALL, $start_url);
         $test_name = 'the solution with the biggest gain is shown with ", ..."';
         $t->assert_text_contains($test_name, $tbl_big, '>' . triple_names::BASIC_INCOME . '</a>, <a ');
@@ -790,7 +799,7 @@ class value_list_ui_tests
         // negative: with one solution per problem no cell has ", ..."
         $test_name = 'a problem with one solution shows no ", ..."';
         $tbl_one_each = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
-            $msg_ui, $rank_ctx, $rank_lst->column_names(), false, true, $rank_lst,
+            $msg_ui, $rank_ctx, $rank_lst->column_ids(), false, true, $rank_lst,
             value_list_ui::LIMIT_ALL, $start_url);
         $t->assert_text_not_contains($test_name, $tbl_one_each, $more_tip);
 
@@ -799,7 +808,7 @@ class value_list_ui_tests
         $test_name = 'a problem with two reasons shows the reason with the biggest loss with ", ..."';
         $gw_reasons = $t_phr->list_global_warming_reasons_ui();
         $tbl_reasons = $t_val->value_list_solution_prio_reasons_ui()->table_by_related_columns(
-            $msg_ui, $rank_ctx, $gw_reasons->column_names(), false, true, $gw_reasons,
+            $msg_ui, $rank_ctx, $gw_reasons->column_ids(), false, true, $gw_reasons,
             value_list_ui::LIMIT_ALL, $start_url);
         $t->assert_text_contains($test_name, $tbl_reasons, '>' . triple_names::CLIMATE_GAS_EMISSIONS . '</a>, <a ');
         $test_name = '... which links to the table page of the triple "global warming reason"';
@@ -814,7 +823,7 @@ class value_list_ui_tests
         $test_name = 'without "global warming reason" the ", ..." of the reason links to the page of the problem';
         $two_reasons = $t_phr->list_global_problems_two_reasons_ui();
         $tbl_no_lst = $t_val->value_list_solution_prio_reasons_ui()->table_by_related_columns(
-            $msg_ui, $rank_ctx, $two_reasons->column_names(), false, true, $two_reasons,
+            $msg_ui, $rank_ctx, $two_reasons->column_ids(), false, true, $two_reasons,
             value_list_ui::LIMIT_ALL, $start_url);
         $t->assert_text_contains($test_name, $tbl_no_lst,
             url_var::MASK . '=' . views::TRIPLE_ID . '&amp;' . url_var::ID . '=' . triple_names::GLOBAL_WARMING_ID);
@@ -825,7 +834,7 @@ class value_list_ui_tests
         $test_name = 'a problem with a second linked solution shows ", ..." behind its solution';
         $gw_solutions = $t_phr->list_global_warming_solutions_ui();
         $tbl_sol = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
-            $msg_ui, $rank_ctx, $gw_solutions->column_names(), false, true, $gw_solutions,
+            $msg_ui, $rank_ctx, $gw_solutions->column_ids(), false, true, $gw_solutions,
             value_list_ui::LIMIT_ALL, $start_url);
         $t->assert_text_contains($test_name, $tbl_sol, '>' . triple_names::REDUCE_EMISSIONS . '</a>, <a ');
         $test_name = '... which links to the table page of the triple "global warming solution"';
@@ -835,7 +844,7 @@ class value_list_ui_tests
         $test_name = 'a list triple with only the solution shown adds no ", ..."';
         $gw_one_sol = $t_phr->list_global_warming_one_solution_ui();
         $tbl_one_sol = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
-            $msg_ui, $rank_ctx, $gw_one_sol->column_names(), false, true, $gw_one_sol,
+            $msg_ui, $rank_ctx, $gw_one_sol->column_ids(), false, true, $gw_one_sol,
             value_list_ui::LIMIT_ALL, $start_url);
         $t->assert_text_not_contains($test_name, $tbl_one_sol, $more_tip);
         // like the problems of problem_main_reasons.json, a row with the loss of its main reason
@@ -843,7 +852,7 @@ class value_list_ui_tests
         // page lists once they have a loss
         $test_name = 'a problem with one reason value but more linked reasons shows ", ..." behind its reason';
         $tbl_one_rsn = $t_val->value_list_solution_prio_reason_ui()->table_by_related_columns(
-            $msg_ui, $rank_ctx, $gw_reasons->column_names(), false, true, $gw_reasons,
+            $msg_ui, $rank_ctx, $gw_reasons->column_ids(), false, true, $gw_reasons,
             value_list_ui::LIMIT_ALL, $start_url);
         $t->assert_text_contains($test_name, $tbl_one_rsn, '>' . triple_names::CLIMATE_GAS_EMISSIONS . '</a>, <a ');
         // negative: if the triple links only the reason shown, e.g. like proprietary software
@@ -851,7 +860,7 @@ class value_list_ui_tests
         $test_name = 'a list triple with only the reason shown adds no ", ..."';
         $gw_one_rsn = $t_phr->list_global_warming_one_reason_ui();
         $tbl_one_lst = $t_val->value_list_solution_prio_reason_ui()->table_by_related_columns(
-            $msg_ui, $rank_ctx, $gw_one_rsn->column_names(), false, true, $gw_one_rsn,
+            $msg_ui, $rank_ctx, $gw_one_rsn->column_ids(), false, true, $gw_one_rsn,
             value_list_ui::LIMIT_ALL, $start_url);
         $t->assert_text_not_contains($test_name, $tbl_one_lst, $more_tip);
         // a value that names a reason and a solution is the gain of the solution of the reason,
@@ -859,7 +868,7 @@ class value_list_ui_tests
         // the gain of the solution of the reason is bigger
         $test_name = 'the solution of a reason adds no ", ..." to the solution of the problem';
         $tbl_rsn_sol = $t_val->value_list_solution_prio_reason_solution_ui()->table_by_related_columns(
-            $msg_ui, $rank_ctx, $gw_reasons->column_names(), false, true, $gw_reasons,
+            $msg_ui, $rank_ctx, $gw_reasons->column_ids(), false, true, $gw_reasons,
             value_list_ui::LIMIT_ALL, $start_url);
         $t->assert($test_name, substr_count($tbl_rsn_sol, $more_tip), 1);
         // negative: the gain of the solution of the reason is no number of the problem row
@@ -885,7 +894,7 @@ class value_list_ui_tests
         // name, the loss and the gain of global warming open it
         $gw_calc = $t_phr->list_global_warming_calculator_ui();
         $tbl_calc = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
-            $msg_ui, $rank_ctx, $gw_calc->column_names(), false, true, $gw_calc,
+            $msg_ui, $rank_ctx, $gw_calc->column_ids(), false, true, $gw_calc,
             value_list_ui::LIMIT_ALL, $start_url);
         $calc_url = url_var::MASK . '=' . views::CALCULATOR_ID . '&amp;' . url_var::ID . '=-'
             . triple_names::GLOBAL_CLIMATE_CHANGE_COST_ID;
@@ -908,7 +917,7 @@ class value_list_ui_tests
         $test_name = 'a refining phrase without the calculator view opens no calculator';
         $gw_no_calc = $t_phr->list_global_warming_calculator_ui(false);
         $tbl_no_calc = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
-            $msg_ui, $rank_ctx, $gw_no_calc->column_names(), false, true, $gw_no_calc,
+            $msg_ui, $rank_ctx, $gw_no_calc->column_ids(), false, true, $gw_no_calc,
             value_list_ui::LIMIT_ALL, $start_url);
         $t->assert_text_not_contains($test_name, $tbl_no_calc, url_var::MASK . '=' . views::CALCULATOR_ID . '&amp;');
 
@@ -917,7 +926,7 @@ class value_list_ui_tests
         $test_name = 'the loss and the row name open the loss calculator';
         $gw_loss_gain = $t_phr->list_global_warming_loss_calculator_ui(true);
         $tbl_loss_gain = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
-            $msg_ui, $rank_ctx, $gw_loss_gain->column_names(), false, true, $gw_loss_gain,
+            $msg_ui, $rank_ctx, $gw_loss_gain->column_ids(), false, true, $gw_loss_gain,
             value_list_ui::LIMIT_ALL, $start_url);
         $loss_gain_links = substr_count($tbl_loss_gain, $calc_url);
         $t->assert($test_name, $loss_gain_links, 2);
@@ -932,7 +941,7 @@ class value_list_ui_tests
         $test_name = 'a loss calculator opens from the loss and the row name only';
         $gw_loss = $t_phr->list_global_warming_loss_calculator_ui();
         $tbl_loss = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
-            $msg_ui, $rank_ctx, $gw_loss->column_names(), false, true, $gw_loss,
+            $msg_ui, $rank_ctx, $gw_loss->column_ids(), false, true, $gw_loss,
             value_list_ui::LIMIT_ALL, $start_url);
         $loss_links = substr_count($tbl_loss, $calc_url);
         $t->assert($test_name, $loss_links, 2);
@@ -943,7 +952,7 @@ class value_list_ui_tests
         $test_name = 'the gain opens the calculator that refines more of its phrases';
         $gw_most = $t_phr->list_global_warming_calculator_ui(true, true);
         $tbl_most = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
-            $msg_ui, $rank_ctx, $gw_most->column_names(), false, true, $gw_most,
+            $msg_ui, $rank_ctx, $gw_most->column_ids(), false, true, $gw_most,
             value_list_ui::LIMIT_ALL, $start_url);
         $most_gain_links = substr_count($tbl_most, $gain_calc_url);
         $t->assert($test_name, $most_gain_links, 1);
@@ -955,7 +964,7 @@ class value_list_ui_tests
         // tier and each of them once with and once without the variance
         $page_url = [url_var::MASK => views::START_ID];
         $tbl_page = $t_val->value_list_defined_columns_ui()->table_by_related_columns(
-            $msg_ui, new phrase_list_ui(), $rel_lst->column_names(), false, true, $rel_lst,
+            $msg_ui, new phrase_list_ui(), $rel_lst->column_ids(), false, true, $rel_lst,
             null, $page_url, false, value_list_ui::COLUMN_TIERS_EX_MAIN);
         // negative: the table itself has no "..." menu any more
         $test_name = 'the table has no column menu, because the edit menu of the navbar offers it';
@@ -997,7 +1006,7 @@ class value_list_ui_tests
         $t->assert_text_not_contains($test_name, $tbl_menu, $names_tip);
         $tbl_lst = $t_val->value_list_defined_columns_ui();
         $tbl_lst->table_by_related_columns(
-            $msg_ui, new phrase_list_ui(), $rel_lst->column_names(), false, true, $rel_lst,
+            $msg_ui, new phrase_list_ui(), $rel_lst->column_ids(), false, true, $rel_lst,
             null, $page_url, false, value_list_ui::COLUMN_TIERS_EX_MAIN);
         $mayor_names = $tbl_lst->tier_names[value_list_ui::COLUMN_TIERS_EX_MAIN] ?? [];
         $all_names = $tbl_lst->tier_names[value_list_ui::COLUMN_TIERS_ALL] ?? [];
@@ -1037,19 +1046,26 @@ class value_list_ui_tests
             }
         }
         // the charts of a table are data: the chart triples assigned to the default chart type;
-        // compared by the chart type values, so that a difference can be printed
+        // compared by the chart type values and the names of the columns, so that a difference can be printed
         $test_name = 'the ranking defines the range bars of the loss and the scatter plot of the gain against the effort';
         $ranking_charts = [
             [chart_types::RANGE_BARS->value, [triple_names::POTENTIAL_LOSS]],
             [chart_types::SCATTER->value, [triple_names::POTENTIAL_GAIN, triple_names::INITIAL_EFFORT]],
         ];
         $charts = $t_phr->list_global_problems_ui()->chart_definitions($msg_ui);
-        $t->assert($test_name, array_map(fn(array $chart) => [$chart[0]->value, $chart[1]], $charts), $ranking_charts);
+        $t->assert($test_name, $this->chart_names($charts), $ranking_charts);
         // the api delivers the chart type word and the column pair nested in the chart triple of
         // the assignment, so the charts are found without a list entry for the word or the pair
         $test_name = 'the chart type and the columns are read from the phrases nested in the assignment';
         $charts = $t_phr->list_chart_assignments_ui()->chart_definitions($msg_ui);
-        $t->assert($test_name, array_map(fn(array $chart) => [$chart[0]->value, $chart[1]], $charts), $ranking_charts);
+        $t->assert($test_name, $this->chart_names($charts), $ranking_charts);
+        // the api sends the name of the tier in the language of the page e.g. "Standard-Diagrammtyp (System)"
+        $test_name = 'the charts of a tier with a name in another language are found by its code id';
+        $charts = $t_phr->list_chart_assignments_de_ui()->chart_definitions($msg_ui);
+        $t->assert($test_name, $this->chart_names($charts), $ranking_charts);
+        // negative: a triple named like the tier in German, but without the code id of the tier, assigns no chart
+        $test_name = 'a tier with a name in another language but without code id assigns no chart';
+        $t->assert($test_name, $t_phr->list_chart_assignments_de_without_code_id_ui()->chart_definitions($msg_ui), []);
         $test_name = 'a chart type word without code id is reported and its chart left out';
         $t->assert($test_name, $t_phr->list_chart_without_type_ui()->chart_definitions($msg_ui), []);
         $t->assert_text_contains($test_name, $msg_ui->get_last_message_translated(), triple_names::RANGE_BARS);
@@ -1061,28 +1077,56 @@ class value_list_ui_tests
         $test_name = 'the table with the mayor columns only shows the leverage plot of the gain against the loss';
         $all_lst = $t_phr->list_global_problems_all_ui();
         $charts = $all_lst->chart_definitions($msg_ui, true);
-        $t->assert($test_name, array_map(fn(array $chart) => [$chart[0]->value, $chart[1]], $charts),
+        $t->assert($test_name, $this->chart_names($charts),
             [[chart_types::LEVERAGE->value, [triple_names::POTENTIAL_GAIN, triple_names::POTENTIAL_LOSS]]]);
         // negative: a table with more columns keeps the default charts
         $test_name = '... and a table with more columns the default charts';
         $charts = $all_lst->chart_definitions($msg_ui);
-        $t->assert($test_name, array_map(fn(array $chart) => [$chart[0]->value, $chart[1]], $charts), $ranking_charts);
+        $t->assert($test_name, $this->chart_names($charts), $ranking_charts);
         // negative: without a mayor chart the mayor columns keep the default charts
         $test_name = '... and without a mayor chart the mayor columns keep the default charts';
         $charts = $t_phr->list_global_problems_ui()->chart_definitions($msg_ui, true);
-        $t->assert($test_name, array_map(fn(array $chart) => [$chart[0]->value, $chart[1]], $charts), $ranking_charts);
+        $t->assert($test_name, $this->chart_names($charts), $ranking_charts);
         // the chart triple "potential gain and potential loss" links the gain to the loss column,
         // but a defined column names no row phrase, so the gain of a solution stays in its row
         $test_name = 'with the mayor chart definitions the table keeps the gain of the solution';
         $tbl_all = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
-            $msg_ui, $rank_ctx, $all_lst->column_names(), false, true, $all_lst, value_list_ui::LIMIT_ALL);
+            $msg_ui, $rank_ctx, $all_lst->column_ids(), false, true, $all_lst, value_list_ui::LIMIT_ALL);
         $t->assert_text_contains($test_name, $lib->html_to_text($tbl_all), '35.2' . sandbox_value_ui::QUALITY_MARK_NO_SOURCE);
+
+        // the api sends the related phrases in the language of the page, but the phrases of the numbers in the default
+        // language, so the table joins the numbers with their columns, rows and charts by the phrase id
+        $test_name = 'a table with the definitions in another language has the numbers in the same columns and rows';
+        $ren_lst = $t_phr->list_global_problems_renamed_ui();
+        $tbl_ren = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
+            $msg_ui, $rank_ctx, $ren_lst->column_ids(), false, true, $ren_lst, value_list_ui::LIMIT_ALL);
+        // the table of the default language is the expected value, because only the suffix of the names may differ;
+        // the table itself is covered by the snapshot of the start page
+        $tbl_en = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
+            $msg_ui, $rank_ctx, $rank_lst->column_ids(), false, true, $rank_lst, value_list_ui::LIMIT_ALL);
+        $tbl_ren_en = str_replace(test_phrases::RENAMED_SUFFIX, '', $tbl_ren);
+        $t->assert($test_name, $tbl_ren_en, $tbl_en);
+        // a phrase column is headed by the phrase of the definition, the value columns by the phrases of the numbers
+        $test_name = '... and the phrase column named in the language of the definitions';
+        $t->assert_text_contains($test_name, $lib->html_to_text($tbl_ren), word_names::SOLUTION . test_phrases::RENAMED_SUFFIX);
+        $test_name = 'the charts of the definitions in another language find their columns';
+        $ren_model = $t_val->value_list_solution_prio_ui()->chart_model(
+            $msg_ui, $rank_ctx, $ren_lst->column_ids(), $ren_lst, value_list_ui::LIMIT_ALL);
+        [$bars_type, $bars_cols] = $ren_lst->chart_definitions($msg_ui)[0];
+        $svg_ren = value_list_ui::model_to_svg($ren_model, $bars_type, $msg_ui, $rank_ctx, $bars_cols);
+        $bar_count = substr_count($svg_ren, 'class="bar"');
+        $row_count = count($t_val->solution_prio_rows());
+        $t->assert($test_name, $bar_count, $row_count);
+        // negative: e.g. "Die Tabelle hat keine Wertspalte "potenzieller Verlust" für das Diagramm" of the German start view
+        $test_name = '... without a column reported as missing';
+        $t->assert_msg_id_not($test_name, $msg_ui, msg_id::CHART_COLUMN_NOT_FOUND);
+        $msg_ui->reset();
 
         // the leverage plot names each point by its row and shows the lines of an equal gain per
         // loss, like global-problems-top4_scatter.svg
         $svg_leverage = $t_val->value_list_solution_prio_ui()->table_to_svg(
-            chart_types::LEVERAGE, $msg_ui, $rank_ctx, $rank_lst->column_names(), $rank_lst,
-            value_list_ui::LIMIT_ALL, [], false, false, [word_names::GAIN, word_names::LOSS]);
+            chart_types::LEVERAGE, $msg_ui, $rank_ctx, $rank_lst->column_ids(), $rank_lst,
+            value_list_ui::LIMIT_ALL, [], false, false, $gain_loss);
         $test_name = 'the leverage plot draws one point per problem';
         $t->assert($test_name, substr_count($svg_leverage, 'class="pt"'), count($t_val->solution_prio_rows()));
         $test_name = '... named by the problem beside the point';
@@ -1105,8 +1149,8 @@ class value_list_ui_tests
         // scatter plot of the gain is still named by the solution, because a gain value names
         // the solution and no gain value names the reason
         $svg_reason = $t_val->value_list_solution_prio_reason_ui()->table_to_svg(
-            chart_types::SCATTER, $msg_ui, $rank_ctx, $rank_lst->column_names(), $rank_lst,
-            value_list_ui::LIMIT_ALL, [], false, false, [word_names::GAIN, word_names::LOSS]);
+            chart_types::SCATTER, $msg_ui, $rank_ctx, $rank_lst->column_ids(), $rank_lst,
+            value_list_ui::LIMIT_ALL, [], false, false, $gain_loss);
         $test_name = 'a filled reason column does not name the scatter plot of the gain';
         $t->assert_text_contains($test_name, $svg_reason, 'aria-label="' . word_names::SOLUTION);
         $test_name = '... nor its legend';
@@ -1141,7 +1185,7 @@ class value_list_ui_tests
         $rank_url = [url_var::MASK => views::START_ID];
         $asc_url = $rank_url + [url_var::DISPLAY_LIST_ORDER => table_orders::NUMERIC_ASC->url_value($loss_id)];
         $tbl_asc = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
-            $msg_ui, $rank_ctx, $rank_lst->column_names(), false, true, $rank_lst, null, $asc_url);
+            $msg_ui, $rank_ctx, $rank_lst->column_ids(), false, true, $rank_lst, null, $asc_url);
         $test_name = 'the smallest number of the column is first if the url asks for it';
         $t->assert_text_order($test_name, $tbl_asc, triple_names::PROPRIETARY_SOFTWARE, triple_names::GDP_MISMEASUREMENT);
         $test_name = '... and the biggest is cut away, because the rows are sorted before the cut';
@@ -1154,7 +1198,7 @@ class value_list_ui_tests
         // although the loss of the health problem is bigger
         $desc_url = $rank_url + [url_var::DISPLAY_LIST_ORDER => table_orders::NUMERIC_DESC->url_value($gain_id)];
         $tbl_desc = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
-            $msg_ui, $rank_ctx, $rank_lst->column_names(), false, true, $rank_lst, value_list_ui::LIMIT_ALL, $desc_url);
+            $msg_ui, $rank_ctx, $rank_lst->column_ids(), false, true, $rank_lst, value_list_ui::LIMIT_ALL, $desc_url);
         $test_name = 'the biggest number of another column first changes the impact order';
         $t->assert_text_order($test_name, $tbl_desc, word_names::DISINFORMATION, word_names::HEALTH);
         // the solution basic income has the highest impact, so the impact order puts its problem
@@ -1164,14 +1208,14 @@ class value_list_ui_tests
         $rank_impact_lst->get_by_names([triple_names::WEALTH_CONCENTRATION, triple_names::BASIC_INCOME])->phr_lst()
             ->get_by_name(triple_names::BASIC_INCOME, $msg_ui)->obj()->impact = impacts::MAX;
         $tbl_impact = $rank_impact_lst->table_by_related_columns(
-            $msg_ui, $rank_ctx, $rank_lst->column_names(), false, true, $rank_lst, value_list_ui::LIMIT_ALL, $rank_url);
+            $msg_ui, $rank_ctx, $rank_lst->column_ids(), false, true, $rank_lst, value_list_ui::LIMIT_ALL, $rank_url);
         $test_name = '... which the table without an order keeps';
         $t->assert_text_order($test_name, $tbl_impact, word_names::HEALTH, word_names::DISINFORMATION);
         // the populism and the poverty solution have the same gain, so the sub order decides
         // between them and the sub sub order if the sub order leaves them equal as well
         $sub_url = $desc_url + [url_var::DISPLAY_LIST_ORDER_SUB => table_orders::ALPHA_DESC->url_value($problem_id)];
         $tbl_sub = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
-            $msg_ui, $rank_ctx, $rank_lst->column_names(), false, true, $rank_lst, value_list_ui::LIMIT_ALL, $sub_url);
+            $msg_ui, $rank_ctx, $rank_lst->column_ids(), false, true, $rank_lst, value_list_ui::LIMIT_ALL, $sub_url);
         $test_name = 'the sub order sorts the rows that the prime order leaves equal';
         $t->assert_text_order($test_name, $tbl_sub, word_names::POVERTY, word_names::POPULISM);
         $test_name = '... which keep the impact order without the sub order';
@@ -1180,20 +1224,20 @@ class value_list_ui_tests
                 url_var::DISPLAY_LIST_ORDER_SUB => table_orders::NUMERIC_ASC->url_value($gain_id),
                 url_var::DISPLAY_LIST_ORDER_SUB_SUB => table_orders::ALPHA_DESC->url_value($problem_id)];
         $tbl_sub_sub = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
-            $msg_ui, $rank_ctx, $rank_lst->column_names(), false, true, $rank_lst, value_list_ui::LIMIT_ALL, $sub_sub_url);
+            $msg_ui, $rank_ctx, $rank_lst->column_ids(), false, true, $rank_lst, value_list_ui::LIMIT_ALL, $sub_sub_url);
         $test_name = 'the sub sub order sorts the rows that the prime and the sub order leave equal';
         $t->assert_text_order($test_name, $tbl_sub_sub, word_names::POVERTY, word_names::POPULISM);
         // the row column is sorted by the names of the row phrases without regard to the case
         $alpha_url = $rank_url + [url_var::DISPLAY_LIST_ORDER => table_orders::ALPHA_ASC->url_value($problem_id)];
         $tbl_alpha = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
-            $msg_ui, $rank_ctx, $rank_lst->column_names(), false, true, $rank_lst, value_list_ui::LIMIT_ALL, $alpha_url);
+            $msg_ui, $rank_ctx, $rank_lst->column_ids(), false, true, $rank_lst, value_list_ui::LIMIT_ALL, $alpha_url);
         $test_name = 'the rows are sorted by their name if the url names the row column';
         $t->assert_text_order($test_name, $tbl_alpha, word_names::EDUCATION, triple_names::GDP_MISMEASUREMENT);
         $t->assert_text_order($test_name, $tbl_alpha, triple_names::GDP_MISMEASUREMENT, triple_names::GLOBAL_WARMING);
         // a phrase column is sorted by the name of the phrase shown in the row
         $sol_url = $rank_url + [url_var::DISPLAY_LIST_ORDER => table_orders::ALPHA_DESC->url_value($solution_id)];
         $tbl_sol = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
-            $msg_ui, $rank_ctx, $rank_lst->column_names(), false, true, $rank_lst, value_list_ui::LIMIT_ALL, $sol_url);
+            $msg_ui, $rank_ctx, $rank_lst->column_ids(), false, true, $rank_lst, value_list_ui::LIMIT_ALL, $sol_url);
         $test_name = 'the rows are sorted by the phrase of a phrase column';
         $t->assert_text_order($test_name, $tbl_sol, word_names::TAXES, triple_names::REDUCE_EMISSIONS);
         // with the parents the names of the parent phrases within the related phrases come
@@ -1202,7 +1246,7 @@ class value_list_ui_tests
         $parent_lst = $t_phr->list_global_problems_second_parent_ui();
         $parent_url = $rank_url + [url_var::DISPLAY_LIST_ORDER => table_orders::ALPHA_PARENT_ASC->url_value($problem_id)];
         $tbl_parent = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
-            $msg_ui, $rank_ctx, $parent_lst->column_names(), false, true, $parent_lst, value_list_ui::LIMIT_ALL, $parent_url);
+            $msg_ui, $rank_ctx, $parent_lst->column_ids(), false, true, $parent_lst, value_list_ui::LIMIT_ALL, $parent_url);
         $test_name = 'the names of the parents come before the name of the row phrase';
         $t->assert_text_order($test_name, $tbl_parent, triple_names::GDP_MISMEASUREMENT, word_names::EDUCATION);
         $test_name = '... so a second parent moves the row';
@@ -1246,7 +1290,7 @@ class value_list_ui_tests
         // assigned to the default sort order tier, read like the chart definitions
         $test_name = 'the ranking defines the biggest potential loss on top as its default order';
         $sorted_lst = $t_phr->list_global_problems_sorted_ui();
-        $t->assert($test_name, array_map(fn(array $order) => [$order[0]->value, $order[1]],
+        $t->assert($test_name, array_map(fn(array $order) => [$order[0]->value, $order[1]->name()],
             $sorted_lst->sort_definitions($msg_ui)), [[table_orders::NUMERIC_DESC->value, triple_names::POTENTIAL_LOSS]]);
         $test_name = 'a list without sort definitions defines no order';
         $t->assert($test_name, $rank_lst->sort_definitions($msg_ui), []);
@@ -1257,7 +1301,7 @@ class value_list_ui_tests
         // without an order in the url the rows follow the default order, which puts the health
         // problem with the bigger loss before the wealth concentration with the bigger gain
         $tbl_default = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
-            $msg_ui, $rank_ctx, $sorted_lst->column_names(), false, true, $sorted_lst, value_list_ui::LIMIT_ALL, $rank_url);
+            $msg_ui, $rank_ctx, $sorted_lst->column_ids(), false, true, $sorted_lst, value_list_ui::LIMIT_ALL, $rank_url);
         $test_name = 'without an order in the url the rows follow the default order of the definition';
         $t->assert_text_order($test_name, $tbl_default, word_names::HEALTH, triple_names::WEALTH_CONCENTRATION);
         $test_name = '... which differs from the impact order of a table without a definition';
@@ -1269,7 +1313,7 @@ class value_list_ui_tests
             url_var::DISPLAY_LIST_ORDER . '=' . table_orders::NUMERIC_DESC->url_value($gain_id) . '&amp;'
             . url_var::DISPLAY_LIST_ORDER_SUB . '=' . table_orders::NUMERIC_DESC->url_value($loss_id) . '"');
         $tbl_url_wins = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
-            $msg_ui, $rank_ctx, $sorted_lst->column_names(), false, true, $sorted_lst, value_list_ui::LIMIT_ALL, $alpha_url);
+            $msg_ui, $rank_ctx, $sorted_lst->column_ids(), false, true, $sorted_lst, value_list_ui::LIMIT_ALL, $alpha_url);
         $test_name = 'an order in the url wins over the default order';
         $t->assert_text_order($test_name, $tbl_url_wins, word_names::EDUCATION, triple_names::GLOBAL_WARMING);
         // negative: a default order of a column that the table does not have is reported
@@ -1281,7 +1325,7 @@ class value_list_ui_tests
         $msg_ui->reset();
         // the chart shows the same rows as the table, so it draws them in the order of the url
         $svg_asc = $t_val->value_list_solution_prio_ui()->table_to_svg(
-            chart_types::RANGE_BARS, $msg_ui, $rank_ctx, $rank_lst->column_names(), $rank_lst,
+            chart_types::RANGE_BARS, $msg_ui, $rank_ctx, $rank_lst->column_ids(), $rank_lst,
             value_list_ui::LIMIT_ALL, $asc_url);
         $test_name = 'the chart draws the rows in the order of the url like the table';
         $t->assert_text_order($test_name, $svg_asc, triple_names::PROPRIETARY_SOFTWARE, triple_names::GLOBAL_WARMING);
@@ -1289,7 +1333,7 @@ class value_list_ui_tests
         // reported and the rows keep the impact order
         $bad_url = $rank_url + [url_var::DISPLAY_LIST_ORDER => table_orders::NUMERIC_ASC->url_value(999999)];
         $tbl_bad = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
-            $msg_ui, $rank_ctx, $rank_lst->column_names(), false, true, $rank_lst, null, $bad_url);
+            $msg_ui, $rank_ctx, $rank_lst->column_ids(), false, true, $rank_lst, null, $bad_url);
         $test_name = 'an order that names no column of the table is reported';
         $t->assert_true($test_name, $msg_ui->has_msg_id(msg_id::TABLE_ORDER_UNKNOWN));
         $t->assert_text_contains($test_name, $msg_ui->get_last_message_translated(), '999999');
@@ -1298,7 +1342,7 @@ class value_list_ui_tests
         $t->assert_text_order($test_name, $tbl_bad, triple_names::GLOBAL_WARMING, word_names::POPULISM);
         $cond_url = $rank_url + [url_var::DISPLAY_LIST_ORDER => $loss_id . table_orders::ID_SEP . 'biggest'];
         $t_val->value_list_solution_prio_ui()->table_by_related_columns(
-            $msg_ui, $rank_ctx, $rank_lst->column_names(), false, true, $rank_lst, null, $cond_url);
+            $msg_ui, $rank_ctx, $rank_lst->column_ids(), false, true, $rank_lst, null, $cond_url);
         $test_name = 'an unknown condition is reported';
         $t->assert_true($test_name, $msg_ui->has_msg_id(msg_id::TABLE_ORDER_UNKNOWN));
         $msg_ui->reset();
@@ -1401,22 +1445,25 @@ class value_list_ui_tests
             word_names::GAIN . ' ' . msg_id::CHART_VERSUS->text() . ' ' . word_names::LOSS);
         // negative: a column that the table does not have is reported instead of plotting another
         $svg_none = $t_val->value_list_variance_ui()->table_to_svg(
-            chart_types::RANGE_BARS, $msg_ui, chart_cols: [word_names::PI]);
+            chart_types::RANGE_BARS, $msg_ui, chart_cols: [$t_wrd->word_pi_ui()->phrase()]);
         $test_name = 'a column that the table does not have draws no chart';
         $t->assert($test_name, $svg_none, '');
         $test_name = '... and is reported to the user';
         $t->assert_true($test_name, $msg_ui->has_msg_id(msg_id::CHART_COLUMN_NOT_FOUND));
+        $test_name = '... by the name of the column';
+        $msg_txt = $msg_ui->text();
+        $t->assert_text_contains($test_name, $msg_txt, word_names::PI);
         $msg_ui->reset();
         $test_name = 'an empty value list draws no chart';
         $t->assert($test_name, new value_list_ui()->table_to_svg(chart_types::RANGE_BARS, $msg_ui), '');
         // the charts of one table share one table model, because creating the model is the slow part
         $rank_model = $t_val->value_list_solution_prio_ui()->chart_model(
-            $msg_ui, $rank_ctx, $rank_lst->column_names(), $rank_lst, value_list_ui::LIMIT_ALL);
+            $msg_ui, $rank_ctx, $rank_lst->column_ids(), $rank_lst, value_list_ui::LIMIT_ALL);
         $test_name = 'the range bars drawn from the shared table model are the range bars of the table';
         $t->assert($test_name, value_list_ui::model_to_svg($rank_model, chart_types::RANGE_BARS, $msg_ui, $rank_ctx), $svg_bars);
         $test_name = '... and the scatter plot drawn from the same model is the scatter plot of the table';
         $t->assert($test_name, value_list_ui::model_to_svg($rank_model, chart_types::SCATTER, $msg_ui, $rank_ctx,
-            [word_names::GAIN, word_names::LOSS]), $svg_points);
+            $gain_loss), $svg_points);
         // negative: without a number there is no model to share
         $test_name = 'an empty value list has no table model for the charts';
         $t->assert_null($test_name, new value_list_ui()->chart_model($msg_ui));
@@ -1452,10 +1499,10 @@ class value_list_ui_tests
         $page = $rel_lst->get_by_name(triple_names::CITY_ZH_NAME, $msg_ui);
         $ctx_lst = new phrase_list_ui();
         $ctx_lst->add_phrase($page);
-        $cols = new calculator($page, $rel_lst)->table_columns();
+        $cols = new calculator($page, $rel_lst)->table_column_ids();
 
         $test_name = 'an own column names its unit';
-        $t->assert($test_name, $cols, [triple_names::POTENTIAL_GAIN_IN_HTP]);
+        $t->assert($test_name, $cols, [-triple_names::POTENTIAL_GAIN_IN_HTP_ID]);
 
         $lst = $t_val->value_list_gain_units_ui();
         $tbl = $lst->table_by_related_columns($msg_ui, $ctx_lst, $cols, false, true, $rel_lst);
@@ -1477,7 +1524,7 @@ class value_list_ui_tests
 
         $order_lst = $t_phr->list_table_definition_units_ui([$t_trp->potential_gain_in_eur(), $t_trp->potential_gain_in_htp()]);
         $order_page = $order_lst->get_by_name(triple_names::CITY_ZH_NAME, $msg_ui);
-        $order_cols = new calculator($order_page, $order_lst)->table_columns();
+        $order_cols = new calculator($order_page, $order_lst)->table_column_ids();
         $tbl_order = $t_val->value_list_gain_units_ui()->table_by_related_columns(
             $msg_ui, $ctx_lst, $order_cols, false, true, $order_lst);
         $hdr_order = $lib->html_to_text($lib->str_left_of($tbl_order, '</tr>'));
@@ -1489,7 +1536,7 @@ class value_list_ui_tests
         $sol_lst->merge($t_phr->list_table_definition_units_ui([$t_trp->potential_loss(), new test_words($t)->solution()]), $msg_ui);
         $sol_ctx = $t_phr->list_global_problem_context_ui();
         $sol_ctx->add_phrase($sol_lst->get_by_name(triple_names::CITY_ZH_NAME, $msg_ui));
-        $sol_cols = new calculator($sol_lst->get_by_name(triple_names::CITY_ZH_NAME, $msg_ui), $sol_lst)->table_columns();
+        $sol_cols = new calculator($sol_lst->get_by_name(triple_names::CITY_ZH_NAME, $msg_ui), $sol_lst)->table_column_ids();
         $tbl_sol = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
             $msg_ui, $sol_ctx, $sol_cols, false, true, $sol_lst);
         $test_name = 'an own phrase column stays in the table';
@@ -1565,6 +1612,107 @@ class value_list_ui_tests
     }
 
     /**
+     * the api sends the phrases of the numbers in the default language, so a page in another language loads them once
+     * more by their ids in the language of the page, and the table and its charts show these names
+     *
+     * @param test_cleanup $t the test environment with the test users
+     * @return void
+     */
+    private function table_language_tests(test_cleanup $t): void
+    {
+        $lib = new library();
+        $msg_ui = new user_message_ui();
+        $t_val = new test_values($t);
+        $t_phr = new test_phrases($t);
+        $rank_lst = $t_phr->list_global_problems_ui();
+        $rank_ctx = $t_phr->list_global_problem_context_ui();
+        $tbl_en = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
+            $msg_ui, $rank_ctx, $rank_lst->column_ids(), false, true, $rank_lst, value_list_ui::LIMIT_ALL);
+
+        $test_name = 'the phrases loaded in the language of the page are those of the numbers and the sides of their triples';
+        $lst = $t_val->value_list_solution_prio_ui();
+        $phr_ids = $lst->phrase_list_with_sides()->ids();
+        $t->assert_contains($test_name, $phr_ids, [-triple_names::POTENTIAL_LOSS_ID, word_names::LOSS_ID]);
+        // negative: a phrase that is no phrase of a number and no side of its triples is not loaded
+        $test_name = '... but not the phrase of a column without numbers';
+        $t->assert_contains_not($test_name, $phr_ids, [word_names::SOLUTION_ID]);
+
+        $test_name = 'a table in another language names its rows by the phrases in the language of the page';
+        $lan_lst = $t_val->value_list_solution_prio_ui();
+        $lan_lst->lan_phr_lst = $t_val->phrase_list_solution_prio_renamed_ui();
+        $tbl_lan = $lan_lst->table_by_related_columns(
+            $msg_ui, $rank_ctx, $rank_lst->column_ids(), false, true, $rank_lst, value_list_ui::LIMIT_ALL);
+        $tbl_lan_txt = $lib->html_to_text($tbl_lan);
+        $t->assert_text_contains($test_name, $tbl_lan_txt, word_names::POPULISM . test_phrases::RENAMED_SUFFIX);
+        $test_name = '... and its solutions';
+        $t->assert_text_contains($test_name, $tbl_lan_txt, triple_names::REDUCE_EMISSIONS . test_phrases::RENAMED_SUFFIX);
+        $test_name = '... and the units of its columns';
+        $t->assert_text_contains($test_name, $tbl_lan_txt, word_names::TRILLION . test_phrases::RENAMED_SUFFIX);
+        $test_name = '... and the columns of its column menu';
+        $tier_names = implode(', ', $lan_lst->tier_names[value_list_ui::COLUMN_TIERS_ALL] ?? []);
+        $t->assert_text_contains($test_name, $tier_names, test_phrases::RENAMED_SUFFIX);
+        // the checks of a phrase of a number by its name in the default language, e.g. the assumed mark and the
+        // variance, use the phrases of the numbers, so the table differs only by the names
+        $test_name = '... and shows the numbers like the table in the default language';
+        $tbl_lan_en = str_replace(test_phrases::RENAMED_SUFFIX, '', $tbl_lan);
+        $t->assert($test_name, $tbl_lan_en, $tbl_en);
+        // negative: a phrase that the call in the language of the page has not returned keeps the name of the number
+        $test_name = '... but a phrase without a name in the language of the page keeps the name of the number';
+        $part_lst = $t_val->phrase_list_solution_prio_renamed_ui();
+        $part_lst->unset_by_id(word_names::POPULISM_ID);
+        $lan_lst = $t_val->value_list_solution_prio_ui();
+        $lan_lst->lan_phr_lst = $part_lst;
+        $tbl_part = $lib->html_to_text($lan_lst->table_by_related_columns(
+            $msg_ui, $rank_ctx, $rank_lst->column_ids(), false, true, $rank_lst, value_list_ui::LIMIT_ALL));
+        $t->assert_text_not_contains($test_name, $tbl_part, word_names::POPULISM . test_phrases::RENAMED_SUFFIX);
+
+        $test_name = 'the chart of a table in another language names its bars by the language of the page';
+        $lan_lst = $t_val->value_list_solution_prio_ui();
+        $lan_lst->lan_phr_lst = $t_val->phrase_list_solution_prio_renamed_ui();
+        $lan_model = $lan_lst->chart_model($msg_ui, $rank_ctx, $rank_lst->column_ids(), $rank_lst, value_list_ui::LIMIT_ALL);
+        $svg_lan = value_list_ui::model_to_svg($lan_model, chart_types::RANGE_BARS, $msg_ui, $rank_ctx);
+        $t->assert_text_contains($test_name, $svg_lan, word_names::POPULISM . test_phrases::RENAMED_SUFFIX);
+        // negative: a chart in the default language keeps the names of the numbers
+        $test_name = '... but a chart in the default language the names of the numbers';
+        $en_model = $t_val->value_list_solution_prio_ui()->chart_model(
+            $msg_ui, $rank_ctx, $rank_lst->column_ids(), $rank_lst, value_list_ui::LIMIT_ALL);
+        $svg_en = value_list_ui::model_to_svg($en_model, chart_types::RANGE_BARS, $msg_ui, $rank_ctx);
+        $t->assert_text_not_contains($test_name, $svg_en, test_phrases::RENAMED_SUFFIX);
+
+        // e.g. "Billion (Skalierung)" is the German name of the scaling trillion, which the brackets tell from the
+        // number "Billion", but a column header names a number already
+        $test_name = 'a unit of a column header is named without the qualifier in brackets';
+        $qual_lst = $t_val->phrase_list_solution_prio_renamed_ui();
+        $qual_lst->get(word_names::TRILLION_ID)?->set_name(self::SCALING_DE . self::SCALING_QUALIFIER_DE);
+        $lan_lst = $t_val->value_list_solution_prio_ui();
+        $lan_lst->lan_phr_lst = $qual_lst;
+        $tbl_qual = $lan_lst->table_by_related_columns(
+            $msg_ui, $rank_ctx, $rank_lst->column_ids(), false, true, $rank_lst, value_list_ui::LIMIT_ALL);
+        $tbl_qual_txt = $lib->html_to_text($tbl_qual);
+        $t->assert_text_contains($test_name, $tbl_qual_txt, self::SCALING_DE);
+        // negative: the qualifier is not shown in the header, but in the tooltip
+        $test_name = '... and without the qualifier in the text';
+        $t->assert_text_not_contains($test_name, $tbl_qual_txt, self::SCALING_QUALIFIER_DE);
+        $test_name = '... but with the full name in the tooltip';
+        $t->assert_text_contains($test_name, $tbl_qual, 'title="' . self::SCALING_DE . self::SCALING_QUALIFIER_DE);
+
+        // the plural of a phrase is guessed for the default language only, e.g. "globales Problems" would be wrong
+        $test_name = 'the header of a table in another language guesses no plural of the default language';
+        $msg_de = new user_message_ui(); // the message of a page with q=de
+        $msg_de->lan = languages::TRANSLATE;
+        $tbl_de = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
+            $msg_de, $rank_ctx, $rank_lst->column_ids(), true, true, $rank_lst, value_list_ui::LIMIT_ALL);
+        $head_de = $lib->html_to_text($lib->str_left_of($tbl_de, '<table'));
+        $t->assert_text_not_contains($test_name, $head_de, triple_names::GLOBAL_PROBLEM . languages::DEFAULT_PLURAL_SUFFIX);
+        // negative: the header of a page in the default language has the guessed plural
+        $test_name = '... but in the default language it has';
+        $tbl_head = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
+            $msg_ui, $rank_ctx, $rank_lst->column_ids(), true, true, $rank_lst, value_list_ui::LIMIT_ALL);
+        $head_en = $lib->html_to_text($lib->str_left_of($tbl_head, '<table'));
+        $t->assert_text_contains($test_name, $head_en, triple_names::GLOBAL_PROBLEM . languages::DEFAULT_PLURAL_SUFFIX);
+    }
+
+    /**
      * a value table has no lines and no background by default and the url can select another design
      *
      * @param test_cleanup $t the test environment with the test users
@@ -1631,6 +1779,15 @@ class value_list_ui_tests
             $result[] = $val->number() . ': ' . implode(', ', $names);
         }
         return $result;
+    }
+
+    /**
+     * @param array $charts per chart the chart type and the phrases of the plotted columns (phrase_list::chart_definitions)
+     * @return array per chart the value of the chart type and the names of the columns, so that a difference can be printed
+     */
+    private function chart_names(array $charts): array
+    {
+        return array_map(fn(array $chart) => [$chart[0]->value, array_map(fn($phr) => $phr->name(), $chart[1])], $charts);
     }
 
 }

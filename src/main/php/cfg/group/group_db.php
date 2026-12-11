@@ -42,13 +42,16 @@ include_once paths::DB . 'sql_db.php';
 include_once paths::DB . 'sql_field_default.php';
 include_once paths::DB . 'sql_field_type.php';
 include_once paths::DB . 'sql_type.php';
+include_once paths::MODEL_LANGUAGE . 'language.php';
 include_once paths::SHARED_CONST_FIELDS . 'fields.php';
 include_once paths::SHARED_CONST_FIELDS . 'group_fields.php';
 
+use Zukunft\ZukunftCom\main\php\cfg\db\sql;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_field_default;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_field_type;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
+use Zukunft\ZukunftCom\main\php\cfg\language\language;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\group_fields;
 
@@ -79,6 +82,11 @@ class group_db
     );
     const array FLD_KEY_PRIME_USER = array(
         [group_fields::FLD_ID, sql_field_type::KEY_PART_INT, sql_field_default::NOT_NULL, '', '', group_fields::FLD_ID_COM_USER],
+    );
+    // the must fields of the user tables only: the language is part of the key of the user table,
+    // so a user row can be the translation of the group name
+    const array FLD_LST_MUST_BUT_USER_CAN_CHANGE = array(
+        [language::FLD_ID, sql_field_type::KEY_PART_INT_SMALL, sql_field_default::ONE, sql::INDEX, language::class, language::FLD_ID_USR_COM],
     );
     const array FLD_LST_USER_CAN_CHANGE = array(
         [group_fields::FLD_NAME, self::FLD_NAME_SQL_TYP, sql_field_default::NULL, '', '', group_fields::FLD_NAME_COM],

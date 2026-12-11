@@ -1143,6 +1143,9 @@ class sandbox_tests
         // (sql_db::usr_req), so user-scoped SQL is built for usr1 (id 3) unless a test overrides it
         // with an explicit set_usr
         $db_con->usr_req = $t->usr1;
+        // the expected statements of the legacy sql builder, which the developer's run with
+        // AUTO_UPDATE_TEST_FILES rewrites by assert_sql_and_update
+        $t->resource_path = 'db/sql_creator/';
 
         /*
          * General tests (one by one for each database)
@@ -1156,8 +1159,7 @@ class sandbox_tests
         $db_con->set_usr(users::SYSTEM_ID);
         $db_con->set_where_std(null, 'Test User');
         $created_sql = $db_con->select_by_set_id();
-        $expected_sql = $t->file('db/sql_creator/formula_link_norm_by_id.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('formula_link_norm_by_id', sql_db::POSTGRES, $created_sql, $test_name);
 
         // ... same for MySQL
         $test_name = 'MySQL select max';
@@ -1167,8 +1169,7 @@ class sandbox_tests
         $db_con->set_usr(users::SYSTEM_ID);
         $db_con->set_where_std(null, 'Test User');
         $created_sql = $db_con->select_by_set_id();
-        $expected_sql = $t->file('db/sql_creator/formula_link_norm_by_id_mysql.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('formula_link_norm_by_id', sql_db::MYSQL, $created_sql, $test_name);
 
         // test a simple SQL max select creation for Postgres without where
         $test_name = 'Postgres select max';
@@ -1176,8 +1177,7 @@ class sandbox_tests
         $db_con->set_class(value::class);
         $db_con->set_fields(array('MAX(group_id) AS max_id'));
         $created_sql = $db_con->select_by_set_id(false);
-        $expected_sql = $t->file('db/sql_creator/value_max.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('value_max', sql_db::POSTGRES, $created_sql, $test_name);
 
         // ... same for MySQL
         $test_name = 'MySQL select max';
@@ -1185,8 +1185,7 @@ class sandbox_tests
         $db_con->set_class(value::class);
         $db_con->set_fields(array('MAX(group_id) AS max_id'));
         $created_sql = $db_con->select_by_set_id(false);
-        $expected_sql = $t->file('db/sql_creator/value_max_mysql.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('value_max', sql_db::MYSQL, $created_sql, $test_name);
 
         // test a simple SQL select creation for Postgres without the standard id and name identification
         $sc = new sql_creator();
@@ -1197,8 +1196,7 @@ class sandbox_tests
         $sc->add_where(fields::FLD_CODE_ID, config::VERSION_DB);
         $created_sql = $sc->sql();
         $test_name = 'non id Postgres select';
-        $expected_sql = $t->file('db/sql_creator/query_test.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('query_test', sql_db::POSTGRES, $created_sql, $test_name);
         $created_par = implode(',', $sc->get_par());
         $expected_par = "version_database";
         $t->assert('non id Postgres parameter', $lib->trim($created_par), $lib->trim($expected_par));
@@ -1211,12 +1209,10 @@ class sandbox_tests
         $sc->add_where(fields::FLD_CODE_ID, config::VERSION_DB);
         $created_sql = $sc->sql();
         $test_name = 'non id MySQL select';
-        $expected_sql = $t->file('db/sql_creator/query_test_mysql.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('query_test', sql_db::MYSQL, $created_sql, $test_name);
         $created_par = implode(',', $sc->get_par());
         $expected_par = "version_database";
         $t->assert('non id MySQL parameter', $lib->trim($created_par), $lib->trim($expected_par));
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
 
         // test a simple SQL select creation for Postgres with the standard id and name identification
         $test_name = 'Postgres select based on id';
@@ -1225,8 +1221,7 @@ class sandbox_tests
         $db_con->set_name('source_type_by_id');
         $db_con->set_where_std(2);
         $created_sql = $db_con->select_by_set_id();
-        $expected_sql = $t->file('db/sql_creator/source_type_by_id.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('source_type_by_id', sql_db::POSTGRES, $created_sql, $test_name);
 
         // ... same for MySQL
         $test_name = 'MySQL select based on id';
@@ -1235,8 +1230,7 @@ class sandbox_tests
         $db_con->set_name('source_type_by_id');
         $db_con->set_where_std(2);
         $created_sql = $db_con->select_by_set_id();
-        $expected_sql = $t->file('db/sql_creator/source_type_by_id_mysql.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('source_type_by_id', sql_db::MYSQL, $created_sql, $test_name);
 
         // test a simple SQL select of the user defined word for Postgres by the id
         $test_name = 'Postgres user word select based on id';
@@ -1246,8 +1240,7 @@ class sandbox_tests
         $db_con->set_fields(array(word_fields::FLD_PLURAL, fields::FLD_DESCRIPTION, phrase::FLD_TYPE, fields::FLD_VIEW));
         $db_con->set_where_std(1);
         $created_sql = $db_con->select_by_set_id();
-        $expected_sql = $t->file('db/sql_creator/word_usr_by_id.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('word_usr_by_id', sql_db::POSTGRES, $created_sql, $test_name);
 
         // ... same for MySQL
         $test_name = 'MySQL user word select based on id';
@@ -1257,8 +1250,7 @@ class sandbox_tests
         $db_con->set_fields(array('plural', fields::FLD_DESCRIPTION, 'phrase_type_id', 'view_id'));
         $db_con->set_where_std(1);
         $created_sql = $db_con->select_by_set_id();
-        $expected_sql = $t->file('db/sql_creator/word_usr_by_id_mysql.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('word_usr_by_id', sql_db::MYSQL, $created_sql, $test_name);
 
         // test a very simple SQL select of the user defined word for Postgres by the id
         $test_name = 'Postgres user word id select based on id';
@@ -1267,8 +1259,7 @@ class sandbox_tests
         $db_con->set_usr(1);
         $db_con->set_where_std(1);
         $created_sql = $db_con->select_by_set_id();
-        $expected_sql = $t->file('db/sql_creator/word_usr_id_by_id.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('word_usr_id_by_id', sql_db::POSTGRES, $created_sql, $test_name);
 
         // ... same for MySQL
         $test_name = 'MySQL user word id select based on id';
@@ -1277,8 +1268,7 @@ class sandbox_tests
         $db_con->set_usr(1);
         $db_con->set_where_std(1);
         $created_sql = $db_con->select_by_set_id();
-        $expected_sql = $t->file('db/sql_creator/word_usr_id_by_id_mysql.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('word_usr_id_by_id', sql_db::MYSQL, $created_sql, $test_name);
 
         // test a simple SQL select the formulas linked to a phrase
         $test_name = 'Postgres formulas linked to a phrase select based on phrase id';
@@ -1287,8 +1277,7 @@ class sandbox_tests
         $db_con->set_link_fields(formula_fields::FLD_ID, phrase::FLD_ID);
         $db_con->set_where_link_no_fld(0, 0, 1);
         $created_sql = $db_con->select_by_set_id();
-        $expected_sql = $t->file('db/sql_creator/formula_link_by_phrase.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('formula_link_by_phrase', sql_db::POSTGRES, $created_sql, $test_name);
 
         // ... same for MySQL
         $test_name = 'MySQL formulas linked to a phrase select based on phrase id';
@@ -1297,8 +1286,7 @@ class sandbox_tests
         $db_con->set_link_fields(formula_fields::FLD_ID, phrase::FLD_ID);
         $db_con->set_where_link_no_fld(0, 0, 1);
         $created_sql = $db_con->select_by_set_id();
-        $expected_sql = $t->file('db/sql_creator/formula_link_by_phrase_mysql.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('formula_link_by_phrase', sql_db::MYSQL, $created_sql, $test_name);
 
         // test a list of links SQL select creation for Postgres selected by a linked object
         /*
@@ -1337,8 +1325,7 @@ class sandbox_tests
         $db_con->set_fields(array(component_link::FLD_ORDER_NBR, component_link::FLD_POS_TYPE, fields::FLD_EXCLUDED));
         $db_con->set_where_link_no_fld(0, 2, 3);
         $created_sql = $db_con->select_by_set_id();
-        $expected_sql = $t->file('db/sql_creator/component_link_std_by_link_ids.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('component_link_std_by_link_ids', sql_db::POSTGRES, $created_sql, $test_name);
 
         // test the component_link load SQL creation
         $test_name = 'Postgres component_link load select by id';
@@ -1347,8 +1334,7 @@ class sandbox_tests
         $db_con->set_usr_num_fields(array(component_link::FLD_ORDER_NBR, component_link::FLD_POS_TYPE, fields::FLD_EXCLUDED));
         $db_con->set_where_link_no_fld(1, 2, 3);
         $created_sql = $db_con->select_by_set_id();
-        $expected_sql = $t->file('db/sql_creator/component_link_by_id.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('component_link_by_id', sql_db::POSTGRES, $created_sql, $test_name);
 
         // test the formula_link load_standard SQL creation
         $test_name = 'Postgres formula_link load_standard select by id';
@@ -1357,8 +1343,7 @@ class sandbox_tests
         $db_con->set_fields(array(formula_link_type::FLD_ID, fields::FLD_EXCLUDED));
         $db_con->set_where_link_no_fld(1);
         $created_sql = $db_con->select_by_set_id();
-        $expected_sql = $t->file('db/sql_creator/formula_link_std_by_id.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('formula_link_std_by_id', sql_db::POSTGRES, $created_sql, $test_name);
 
         // test the formula_link load SQL creation
         $test_name = 'Postgres formula_link load select by id';
@@ -1367,8 +1352,7 @@ class sandbox_tests
         $db_con->set_usr_num_fields(array(formula_link_type::FLD_ID, fields::FLD_EXCLUDED));
         $db_con->set_where_link_no_fld(1);
         $created_sql = $db_con->select_by_set_id();
-        $expected_sql = $t->file('db/sql_creator/formula_link_usr_by_id.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('formula_link_usr_by_id', sql_db::POSTGRES, $created_sql, $test_name);
 
         // test the component load_standard SQL creation
         $test_name = 'Postgres component load_standard select by id';
@@ -1376,8 +1360,7 @@ class sandbox_tests
         $db_con->set_fields(array(fields::FLD_DESCRIPTION, 'component_type_id', 'word_id_row', 'link_type_id', formula_fields::FLD_ID, 'word_id_col', 'word_id_col2', fields::FLD_EXCLUDED));
         $db_con->set_where_std(1);
         $created_sql = $db_con->select_by_set_id();
-        $expected_sql = $t->file('db/sql_creator/component_std_by_id.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('component_std_by_id', sql_db::POSTGRES, $created_sql, $test_name);
 
         // test the component load SQL creation
         $test_name = 'Postgres component load select by id';
@@ -1386,8 +1369,7 @@ class sandbox_tests
         $db_con->set_usr_num_fields(array('component_type_id', 'word_id_row', 'link_type_id', formula_fields::FLD_ID, 'word_id_col', 'word_id_col2', fields::FLD_EXCLUDED));
         $db_con->set_where_std(1);
         $created_sql = $db_con->select_by_set_id();
-        $expected_sql = $t->file('db/sql_creator/component_by_id.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('component_by_id', sql_db::POSTGRES, $created_sql, $test_name);
 
         // test the triple load_standard SQL creation
         $test_name = 'Postgres triple load_standard select by id';
@@ -1396,8 +1378,7 @@ class sandbox_tests
         $db_con->set_fields(array(triple_fields::FLD_NAME_GIVEN, fields::FLD_DESCRIPTION, fields::FLD_EXCLUDED));
         $db_con->set_where_text('triple_id = 1');
         $created_sql = $db_con->select_by_set_id();
-        $expected_sql = $t->file('db/sql_creator/triple_std_by_id.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('triple_std_by_id', sql_db::POSTGRES, $created_sql, $test_name);
 
         // test the triple load SQL creation
         $test_name = 'Postgres triple load select by id';
@@ -1408,8 +1389,7 @@ class sandbox_tests
         $db_con->set_usr_num_fields(array(fields::FLD_EXCLUDED));
         $db_con->set_where_text('s.triple_id = 1');
         $created_sql = $db_con->select_by_set_id();
-        $expected_sql = $t->file('db/sql_creator/triple_by_id.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('triple_by_id', sql_db::POSTGRES, $created_sql, $test_name);
 
         // test the verb_list load SQL creation
         $db_con->set_class(triple::class);
@@ -1422,8 +1402,7 @@ class sandbox_tests
         $db_con->set_where_text('s.to_phrase_id = 2');
         $created_sql = $db_con->select_by_set_id();
         $test_name = 'Postgres verb_list load';
-        $expected_sql = $t->file('db/sql_creator/triple_verb_join.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('triple_verb_join', sql_db::POSTGRES, $created_sql, $test_name);
 
         /*
          * Start of the corresponding MySQL tests
@@ -1438,8 +1417,7 @@ class sandbox_tests
         $db_con->set_usr_num_fields(array('source_type_id'));
         $db_con->set_where_std(1, '');
         $created_sql = $db_con->select_by_set_id();
-        $expected_sql = $t->file('db/sql_creator/source_usr_by_id_mysql.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('source_usr_by_id', sql_db::MYSQL, $created_sql, $test_name);
 
         // ... same for search by name
         $db_con->set_class(source::class);
@@ -1449,8 +1427,7 @@ class sandbox_tests
         $db_con->set_where_std(0, 'wikidata');
         $created_sql = $db_con->select_by_set_id();
         $test_name = 'MySQL user sandbox select by name';
-        $expected_sql = $t->file('db/sql_creator/source_usr_by_name_mysql.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('source_usr_by_name', sql_db::MYSQL, $created_sql, $test_name);
 
         // ... same for search by code_id
         $db_con->set_class(source::class);
@@ -1460,8 +1437,7 @@ class sandbox_tests
         $db_con->set_where_std(0, '', 'wikidata');
         $created_sql = $db_con->select_by_set_id();
         $test_name = 'MySQL user sandbox select by code_id';
-        $expected_sql = $t->file('db/sql_creator/source_usr_by_code_id_mysql.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('source_usr_by_code_id', sql_db::MYSQL, $created_sql, $test_name);
 
         // ... same for all users by id
         $test_name = 'MySQL all user select by id';
@@ -1469,8 +1445,7 @@ class sandbox_tests
         $db_con->set_fields(array(fields::FLD_CODE_ID, fields::FLD_URL, fields::FLD_DESCRIPTION, 'source_type_id'));
         $db_con->set_where_std(1, '');
         $created_sql = $db_con->select_by_set_id();
-        $expected_sql = $t->file('db/sql_creator/source_all_by_id_mysql.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('source_all_by_id', sql_db::MYSQL, $created_sql, $test_name);
 
         // ... similar with joined fields
         $db_con->set_class(formula::class);
@@ -1487,8 +1462,7 @@ class sandbox_tests
         $db_con->set_where_std(1, '');
         $created_sql = $db_con->select_by_set_id();
         $test_name = 'MySQL all user join select by id';
-        $expected_sql = $t->file('db/sql_creator/formula_join_by_id_mysql.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('formula_join_by_id', sql_db::MYSQL, $created_sql, $test_name);
 
         // ... same for user sandbox data
         $db_con->set_class(formula::class);
@@ -1504,8 +1478,7 @@ class sandbox_tests
         $db_con->set_where_std(1, '');
         $created_sql = $db_con->select_by_set_id();
         $test_name = 'MySQL all user join select by id';
-        $expected_sql = $t->file('db/sql_creator/formula_usr_by_id_mysql.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('formula_usr_by_id', sql_db::MYSQL, $created_sql, $test_name);
 
         // ... same for a link table
         $db_con->set_class(triple::class);
@@ -1514,8 +1487,7 @@ class sandbox_tests
         $db_con->set_where_text('s.triple_id = 1');
         $created_sql = $db_con->select_by_set_id();
         $test_name = 'MySQL user sandbox link select by where text';
-        $expected_sql = $t->file('db/sql_creator/triple_usr_by_text_mysql.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('triple_usr_by_text', sql_db::MYSQL, $created_sql, $test_name);
 
         // test the component_link load_standard SQL creation
         $test_name = 'MySQL component_link load_standard select by id';
@@ -1524,8 +1496,7 @@ class sandbox_tests
         $db_con->set_fields(array('order_nbr', 'position_type_id', fields::FLD_EXCLUDED));
         $db_con->set_where_link_no_fld(1);
         $created_sql = $db_con->select_by_set_id();
-        $expected_sql = $t->file('db/sql_creator/component_link_std_by_id_mysql.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('component_link_std_by_id', sql_db::MYSQL, $created_sql, $test_name);
 
         // test the component_link load SQL creation
         $db_con->set_class(component_link::class);
@@ -1534,8 +1505,7 @@ class sandbox_tests
         $db_con->set_where_link_no_fld(1, 2, 3);
         $created_sql = $db_con->select_by_set_id();
         $test_name = 'MySQL component_link load select by id';
-        $expected_sql = $t->file('db/sql_creator/component_link_usr_by_id_mysql.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('component_link_usr_by_id', sql_db::MYSQL, $created_sql, $test_name);
 
         // test the formula_link load_standard SQL creation
         $test_name = 'MySQL formula_link load_standard select by id';
@@ -1544,8 +1514,7 @@ class sandbox_tests
         $db_con->set_fields(array(formula_link_type::FLD_ID, fields::FLD_EXCLUDED));
         $db_con->set_where_link_no_fld(1);
         $created_sql = $db_con->select_by_set_id();
-        $expected_sql = $t->file('db/sql_creator/formula_link_std_by_id_mysql.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('formula_link_std_by_id', sql_db::MYSQL, $created_sql, $test_name);
 
         // test the formula_link load SQL creation
         $db_con->set_class(formula_link::class);
@@ -1554,8 +1523,7 @@ class sandbox_tests
         $db_con->set_where_link_no_fld(1);
         $created_sql = $db_con->select_by_set_id();
         $test_name = 'MySQL formula_link load select by id';
-        $expected_sql = $t->file('db/sql_creator/formula_link_usr_by_id_mysql.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('formula_link_usr_by_id', sql_db::MYSQL, $created_sql, $test_name);
 
         // test the component load_standard SQL creation
         $test_name = 'MySQL component load_standard select by id';
@@ -1563,8 +1531,7 @@ class sandbox_tests
         $db_con->set_fields(array(fields::FLD_DESCRIPTION, 'component_type_id', 'word_id_row', 'link_type_id', formula_fields::FLD_ID, 'word_id_col', 'word_id_col2', fields::FLD_EXCLUDED));
         $db_con->set_where_std(1);
         $created_sql = $db_con->select_by_set_id();
-        $expected_sql = $t->file('db/sql_creator/component_std_by_id_mysql.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('component_std_by_id', sql_db::MYSQL, $created_sql, $test_name);
 
         // test the component load SQL creation
         $db_con->set_class(component::class);
@@ -1573,8 +1540,7 @@ class sandbox_tests
         $db_con->set_where_std(1);
         $created_sql = $db_con->select_by_set_id();
         $test_name = 'MySQL component load select by id';
-        $expected_sql = $t->file('db/sql_creator/component_usr_by_id_mysql.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('component_usr_by_id', sql_db::MYSQL, $created_sql, $test_name);
 
         // test the triple load_standard SQL creation
         $test_name = 'MySQL triple load_standard select by id';
@@ -1583,8 +1549,7 @@ class sandbox_tests
         $db_con->set_fields(array(triple_fields::FLD_NAME_GIVEN, fields::FLD_DESCRIPTION, 'phrase_type_id', fields::FLD_EXCLUDED));
         $db_con->set_where_text('triple_id = 1');
         $created_sql = $db_con->select_by_set_id();
-        $expected_sql = $t->file('db/sql_creator/triple_std_by_id_mysql.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('triple_std_by_id', sql_db::MYSQL, $created_sql, $test_name);
 
         // test the triple load SQL creation
         $db_con->set_class(triple::class);
@@ -1595,8 +1560,7 @@ class sandbox_tests
         $db_con->set_where_text('triple_id = 1');
         $created_sql = $db_con->select_by_set_id();
         $test_name = 'MySQL triple load select by id';
-        $expected_sql = $t->file('db/sql_creator/triple_usr_by_id_mysql.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('triple_usr_by_id', sql_db::MYSQL, $created_sql, $test_name);
 
         /*
          * Build sample queries in the Postgres format to use the database syntax check of the IDE
@@ -1625,8 +1589,7 @@ class sandbox_tests
                  WHERE " . $sql_where . "
               GROUP BY f.formula_id;";
         $test_name = 'formula list load query';
-        $expected_sql = $t->file('db/sql_creator/formula_list_load.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('formula_list_load', sql_db::POSTGRES, $created_sql, $test_name);
 
         // the phrase load word query
         $db_con->db_type = sql_db::POSTGRES;
@@ -1638,8 +1601,7 @@ class sandbox_tests
                                        AND u.user_id = 3
                   GROUP BY w.word_id, w.word_name ;';
         $test_name = 'phrase load word query';
-        $expected_sql = $t->file('db/sql_creator/phrase_word_query.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('phrase_word_query', sql_db::POSTGRES, $created_sql, $test_name);
 
         // the phrase load word link query
         $db_con->db_type = sql_db::POSTGRES;
@@ -1651,8 +1613,7 @@ class sandbox_tests
                                             AND u.user_id = 3
                   GROUP BY l.triple_id, l.name ;';
         $test_name = 'phrase load word link query';
-        $expected_sql = $t->file('db/sql_creator/phrase_word_link_query.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('phrase_word_link_query', sql_db::POSTGRES, $created_sql, $test_name);
 
         // the phrase load word link query by type
         $db_con->db_type = sql_db::POSTGRES;
@@ -1668,8 +1629,7 @@ class sandbox_tests
                            AND l.verb_id = 2 ) AS a 
                          WHERE ' . $sql_where_exclude . ';';
         $test_name = 'phrase load word link query by type';
-        $expected_sql = $t->file('db/sql_creator/phrase_word_link_by_type.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('phrase_word_link_by_type', sql_db::POSTGRES, $created_sql, $test_name);
 
         // the view component link query by type (used in word_display->assign_dsp_ids)
         $db_con->db_type = sql_db::POSTGRES;
@@ -1680,8 +1640,7 @@ class sandbox_tests
         $db_con->set_where_text('s.component_id = 1');
         $created_sql = $db_con->select_by_set_id();
         $test_name = 'phrase load word link query by type';
-        $expected_sql = $t->file('db/sql_creator/view_component_link_by_type.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('view_component_link_by_type', sql_db::POSTGRES, $created_sql, $test_name);
 
         // the view component link max order number query (used in word_display->next_nbr)
         $db_con->db_type = sql_db::POSTGRES;
@@ -1694,8 +1653,7 @@ class sandbox_tests
                                                       AND u.user_id = 3 
                         WHERE l.view_id = 1 ) AS m;";
         $test_name = 'phrase load word link query by type';
-        $expected_sql = $t->file('db/sql_creator/view_component_link_max_order.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('view_component_link_max_order', sql_db::POSTGRES, $created_sql, $test_name);
 
         // the phrase load word link query by phrase
         $db_con->db_type = sql_db::POSTGRES;
@@ -1736,12 +1694,11 @@ class sandbox_tests
                     GROUP BY name ) AS w 
                        WHERE ' . $sql_where_exclude . ';';
         $test_name = 'phrase load word link query by type';
-        $expected_sql = $t->file('db/sql_creator/phrase_word_link_by_phrase.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('phrase_word_link_by_phrase', sql_db::POSTGRES, $created_sql, $test_name);
 
         // the time word selector query by type (used in word_display->dsp_time_selector)
         // $sql_avoid_code_check_prefix is used to avoid SQL code checks by the IDE on the query building process,
-        // which is not needed because the check is done on the $expected_sql and the $created_sql is compared with the checked
+        // which is not needed because the check is done on the expected file and the $created_sql is compared with the checked
         $db_con->db_type = sql_db::POSTGRES;
         $sql_from = "triples l, words w";
         $sql_where_and = "AND w.word_id = l.from_phrase_id 
@@ -1761,8 +1718,7 @@ class sandbox_tests
             WHERE (excluded <> 1 OR excluded is NULL)                                    
           ORDER BY name;";
         $test_name = 'time word selector query by type';
-        $expected_sql = $t->file('db/sql_creator/time_word_selector.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('time_word_selector', sql_db::POSTGRES, $created_sql, $test_name);
 
         // the verb selector query (used in word_display->selector_link)
         $db_con->db_type = sql_db::POSTGRES;
@@ -1781,8 +1737,7 @@ class sandbox_tests
                AND name_reverse <> verb_name) AS links
           ORDER BY words DESC, name;";
         $test_name = 'verb selector query';
-        $expected_sql = $t->file('db/sql_creator/verb_selector.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('verb_selector', sql_db::POSTGRES, $created_sql, $test_name);
 
         // the word link list load query (used in triple_list->load)
         $db_con->db_type = sql_db::POSTGRES;
@@ -1833,8 +1788,7 @@ class sandbox_tests
               GROUP BY t2.word_id, l.verb_id
               ORDER BY l.verb_id, word_name;";
         $test_name = 'word link list load query';
-        $expected_sql = $t->file('db/sql_creator/word_link_list_load.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('word_link_list_load', sql_db::POSTGRES, $created_sql, $test_name);
 
         // the phrase load word link query by ...
         // TODO Prio 3 check if and how GROUP BY t2.word_id, l.verb_id can / should be added
@@ -1885,8 +1839,7 @@ class sandbox_tests
                        " . $sql_type . " 
               ORDER BY l.verb_id, word_name;";
         $test_name = 'phrase load word link query by ...';
-        $expected_sql = $t->file('db/sql_creator/word_link_list_no_group.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('word_link_list_no_group', sql_db::POSTGRES, $created_sql, $test_name);
 
         // the general phrase list query (as created in phrase->sql_list)
         $db_con->db_type = sql_db::POSTGRES;
@@ -1908,8 +1861,7 @@ class sandbox_tests
              WHERE excluded = 0
           ORDER BY p.phrase_name;";
         $test_name = 'general phrase list query';
-        $expected_sql = $t->file('db/sql_creator/phrase_list_general.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('phrase_list_general', sql_db::POSTGRES, $created_sql, $test_name);
 
         // the general phrase list query by type (as created in phrase->sql_list)
         $db_con->db_type = sql_db::POSTGRES;
@@ -1965,8 +1917,7 @@ class sandbox_tests
              WHERE excluded = 0
           ORDER BY p.phrase_name;";
         $test_name = 'general phrase list query by type';
-        $expected_sql = $t->file('db/sql_creator/phrase_list_general_by_type.sql');
-        $t->assert($test_name, $lib->trim($created_sql), $lib->trim($expected_sql));
+        $t->assert_sql_and_update('phrase_list_general_by_type', sql_db::POSTGRES, $created_sql, $test_name);
 
 
         $t->subheader($ts . 'user sandbox sql creation');

@@ -45,6 +45,9 @@ use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 class language_list extends type_list
 {
 
+    // the code id of a regional variant has this char between the language and the region e.g. en_us for US English
+    const string REGION_SEP = '_';
+
     /**
      * create dummy type list for the unit tests without database connection
      * TODO Prio 3: load from csv
@@ -62,6 +65,25 @@ class language_list extends type_list
     function default_id(): int
     {
         return parent::id(languages::DEFAULT);
+    }
+
+    /**
+     * the major languages for the footer of the static start page: every language but a regional variant e.g. en_us
+     * for US English, in the order of the database
+     *
+     * @return array the local names of the major languages by their code id e.g. ["ar" => "العربية"]
+     */
+    function major_languages(): array
+    {
+        $result = [];
+        foreach ($this->lst() as $lan) {
+            $code_id = $lan->code_id ?? '';
+            if ($code_id != '' and !str_contains($code_id, self::REGION_SEP)) {
+                // a language without local name in the database is shown by its English name
+                $result[$code_id] = $lan->local_name ?? $lan->name();
+            }
+        }
+        return $result;
     }
 
 }

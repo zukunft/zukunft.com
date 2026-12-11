@@ -58,8 +58,11 @@ the object structure is:
 ├── import_file - IMPORT a json in the zukunft.com exchange format
 ├── import_wikidata - retrieve and capture wikidata entity data
 ├── import_wikidata_preview - what the wikidata import of a phrase would add to this pod
+├── json_key_scan - $jks - find the keys that are used twice in one object of a raw json text
 ├── known_phrases - $knw - the words and triples of the main data that a converter uses as they are
 ├── update_put - $upd - save the changes of an update put message with the database ids
+├── translation - $trl - the texts of a named object in one other language
+├── translation_list - $trl_lst - the texts of a named object in the other languages
 ├── change_table_field - helper class to create the database view with the log table and field name
 ├── text_log - object to handle standard io logging
 ├── phr_ids - helper class for phrase id lists
@@ -297,7 +300,7 @@ the object structure is:
 │       │           ├── share_type_list - a database based enum list for the data share types
 │       │           ├── job_status_list - $job_sta_lst - list of predefined system batch jobs
 │       │           ├── job_type_list - list of predefined system batch jobs
-│       │           ├── sys_log_function_list - to group the system log entries by function
+│       │           ├── sys_log_function_list - $log_fnc_lst - to group the system log entries by function
 │       │           ├── sys_log_level_list - list of the system log types
 │       │           ├── sys_log_status_list - list of the system log statuum
 │       │           ├── system_time_type_list - $sys_tim_typ_lst - the areas of the execution times e.g. a slow api request or one step of it
@@ -451,6 +454,7 @@ the object structure is:
 ├── markdownUi - show a markdown document of /docs/ as html
 ├── pdf_fontUi - a TrueType font that a pdf embeds as a subset with the Identity-H encoding
 ├── pdf_writerUi - a minimal writer for a pdf with text, tables and one jpeg image
+├── pinned_pagesUi - $pin_pag - the static pages of the pinned views of config.yaml in the docroot
 ├── rest_callUi - functions used by the frontend to call the backend api of zukunft.com
 ├── scopesUi - scope constants used for html frontend
 ├── sheetUi - create the html code to display a spreadsheet

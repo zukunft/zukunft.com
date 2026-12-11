@@ -63,6 +63,8 @@ class user_message extends Message
     private int|string $db_row_id;
 
     public ?user $usr;
+    // the code id of the language of the page url (url_var::LANGUAGE) for the api calls; null if the url names none
+    public ?string $lan = null;
 
     // a list of solutions suggested by the program
     //private user_actions $actions;
@@ -103,6 +105,18 @@ class user_message extends Message
         $this->info_html = [];
         $this->done_html = [];
         $this->db_row_id = 0;
+    }
+
+    /**
+     * an empty message of the same request e.g. for a buffer that is merged back, like the backend clone_reset
+     * @return user_message without messages, but with the same user and the same language of the page,
+     *                      so that an api call with the buffer is in the language of the page
+     */
+    function clone_reset(): user_message
+    {
+        $msg = new user_message($this->usr);
+        $msg->lan = $this->lan;
+        return $msg;
     }
 
 

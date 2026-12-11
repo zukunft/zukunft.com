@@ -644,7 +644,8 @@ CREATE TABLE IF NOT EXISTS changes
     old_value        text   DEFAULT NULL,
     new_value        text   DEFAULT NULL,
     old_id           bigint DEFAULT NULL,
-    new_id           bigint DEFAULT NULL
+    new_id           bigint DEFAULT NULL,
+    language_id      smallint DEFAULT NULL
 );
 
 COMMENT ON TABLE changes IS 'to log all changes done by any user on all tables except value and link changes';
@@ -655,6 +656,7 @@ COMMENT ON COLUMN changes.change_action_id IS 'the crud action';
 COMMENT ON COLUMN changes.row_id IS 'the prime id in the table with the change';
 COMMENT ON COLUMN changes.old_id IS 'old value id';
 COMMENT ON COLUMN changes.new_id IS 'new value id';
+COMMENT ON COLUMN changes.language_id IS 'the language of a changed translation; null for the default language';
 
 -- --------------------------------------------------------
 
@@ -1323,7 +1325,7 @@ CREATE TABLE IF NOT EXISTS user_words
 COMMENT ON TABLE user_words IS 'for a short text, that can be used to search for values or results with a 64 bit database key because humans will never be able to use more than a few million words';
 COMMENT ON COLUMN user_words.word_id IS 'with the user_id the internal unique primary index';
 COMMENT ON COLUMN user_words.user_id IS 'the changer of the word';
-COMMENT ON COLUMN user_words.language_id IS 'the text used for searching';
+COMMENT ON COLUMN user_words.language_id IS 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation';
 COMMENT ON COLUMN user_words.word_name IS 'the text used for searching';
 COMMENT ON COLUMN user_words.plural IS 'to be replaced by a language form entry; TODO to be move to language forms';
 COMMENT ON COLUMN user_words.description IS 'to be replaced by a language form entry';
@@ -1445,7 +1447,7 @@ CREATE TABLE IF NOT EXISTS user_triples
 COMMENT ON TABLE user_triples IS 'to link one word or triple with a verb to another word or triple';
 COMMENT ON COLUMN user_triples.triple_id IS 'with the user_id the internal unique primary index';
 COMMENT ON COLUMN user_triples.user_id IS 'the changer of the triple';
-COMMENT ON COLUMN user_triples.language_id IS 'the name used which must be unique within the terms of the user';
+COMMENT ON COLUMN user_triples.language_id IS 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation';
 COMMENT ON COLUMN user_triples.triple_name IS 'the name used which must be unique within the terms of the user';
 COMMENT ON COLUMN user_triples.name_given IS 'the unique name manually set by the user,which can be null if the generated name should be used';
 COMMENT ON COLUMN user_triples.name_generated IS 'the generated name is saved in the database for database base unique check based on the phrases and verb,which can be overwritten by the given name';
@@ -1551,6 +1553,7 @@ CREATE TABLE IF NOT EXISTS user_groups
 (
     group_id    char(112)     NOT NULL,
     user_id     bigint        NOT NULL,
+    language_id smallint      NOT NULL DEFAULT 1,
     group_name  text      DEFAULT NULL,
     description text      DEFAULT NULL
 );
@@ -1558,6 +1561,7 @@ CREATE TABLE IF NOT EXISTS user_groups
 COMMENT ON TABLE user_groups IS 'to add a user given name using a 512-bit group id index for up to 16 32-bit phrase ids including the order';
 COMMENT ON COLUMN user_groups.group_id IS 'the 512-bit prime index to find the user group';
 COMMENT ON COLUMN user_groups.user_id IS 'the changer of the group';
+COMMENT ON COLUMN user_groups.language_id IS 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation';
 COMMENT ON COLUMN user_groups.group_name IS 'the user-specific group name which can contain the phrase names in a different order to display the group (does not need to be unique)';
 COMMENT ON COLUMN user_groups.description IS 'the user-specific description for mouse over helps';
 
@@ -1587,6 +1591,7 @@ CREATE TABLE IF NOT EXISTS user_groups_prime
 (
     group_id    bigint        NOT NULL,
     user_id     bigint        NOT NULL,
+    language_id smallint      NOT NULL DEFAULT 1,
     group_name  text      DEFAULT NULL,
     description text      DEFAULT NULL
 );
@@ -1594,6 +1599,7 @@ CREATE TABLE IF NOT EXISTS user_groups_prime
 COMMENT ON TABLE user_groups_prime IS 'to add a user given name using a 64-bit group id index for up to four 16-bit phrase ids including the order';
 COMMENT ON COLUMN user_groups_prime.group_id IS 'the 64-bit prime index to find the user group';
 COMMENT ON COLUMN user_groups_prime.user_id IS 'the changer of the group';
+COMMENT ON COLUMN user_groups_prime.language_id IS 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation';
 COMMENT ON COLUMN user_groups_prime.group_name IS 'the user-specific group name which can contain the phrase names in a different order to display the group (does not need to be unique)';
 COMMENT ON COLUMN user_groups_prime.description IS 'the user-specific description for mouse over helps';
 
@@ -1623,6 +1629,7 @@ CREATE TABLE IF NOT EXISTS user_groups_big
 (
     group_id    text          NOT NULL,
     user_id     bigint        NOT NULL,
+    language_id smallint      NOT NULL DEFAULT 1,
     group_name  text      DEFAULT NULL,
     description text      DEFAULT NULL
 );
@@ -1630,6 +1637,7 @@ CREATE TABLE IF NOT EXISTS user_groups_big
 COMMENT ON TABLE user_groups_big IS 'to add a user given name using a group id index with a variable length for more than 16 32-bit phrase ids including the order';
 COMMENT ON COLUMN user_groups_big.group_id IS 'the text index for more than 16 phrases to find the group';
 COMMENT ON COLUMN user_groups_big.user_id IS 'the changer of the group';
+COMMENT ON COLUMN user_groups_big.language_id IS 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation';
 COMMENT ON COLUMN user_groups_big.group_name IS 'the user-specific group name which can contain the phrase names in a different order to display the group (does not need to be unique)';
 COMMENT ON COLUMN user_groups_big.description IS 'the user-specific description for mouse over helps';
 
@@ -1703,6 +1711,7 @@ CREATE TABLE IF NOT EXISTS user_sources
 (
     source_id      bigint           NOT NULL,
     user_id        bigint           NOT NULL,
+    language_id    smallint         NOT NULL DEFAULT 1,
     source_name    varchar(255) DEFAULT NULL,
     description    text         DEFAULT NULL,
     source_type_id smallint     DEFAULT NULL,
@@ -1719,6 +1728,7 @@ CREATE TABLE IF NOT EXISTS user_sources
 COMMENT ON TABLE user_sources                 IS 'for the original sources for the numeric, time and geo values';
 COMMENT ON COLUMN user_sources.source_id      IS 'with the user_id the internal unique primary index';
 COMMENT ON COLUMN user_sources.user_id        IS 'the changer of the source';
+COMMENT ON COLUMN user_sources.language_id    IS 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation';
 COMMENT ON COLUMN user_sources.source_name    IS 'the unique name of the source used e.g. as the primary search key';
 COMMENT ON COLUMN user_sources.description    IS 'the user-specific description of the source for mouse over helps';
 COMMENT ON COLUMN user_sources.source_type_id IS 'link to the source type';
@@ -1798,6 +1808,7 @@ CREATE TABLE IF NOT EXISTS user_refs
 (
     ref_id        bigint           NOT NULL,
     user_id       bigint           NOT NULL,
+    language_id   smallint         NOT NULL DEFAULT 1,
     external_key  varchar(255) DEFAULT NULL,
     url           text         DEFAULT NULL,
     source_id     bigint       DEFAULT NULL,
@@ -1810,6 +1821,7 @@ CREATE TABLE IF NOT EXISTS user_refs
 COMMENT ON TABLE user_refs IS 'to link external data to internal for synchronisation';
 COMMENT ON COLUMN user_refs.ref_id IS 'with the user_id the internal unique primary index';
 COMMENT ON COLUMN user_refs.user_id IS 'the changer of the ref';
+COMMENT ON COLUMN user_refs.language_id IS 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation';
 COMMENT ON COLUMN user_refs.external_key IS 'the unique external key used in the other system';
 COMMENT ON COLUMN user_refs.url IS 'the concrete url for the entry including the item id';
 COMMENT ON COLUMN user_refs.source_id IS 'if the reference does not allow a full automatic bidirectional update use the source to define an as good as possible import or at least a check if the reference is still valid';
@@ -2979,6 +2991,7 @@ CREATE TABLE IF NOT EXISTS user_formulas
 (
     formula_id        bigint               NOT NULL,
     user_id           bigint               NOT NULL,
+    language_id       smallint             NOT NULL DEFAULT 1,
     formula_name      varchar(255)     DEFAULT NULL,
     formula_text      text             DEFAULT NULL,
     resolved_text     text             DEFAULT NULL,
@@ -2998,6 +3011,7 @@ CREATE TABLE IF NOT EXISTS user_formulas
 COMMENT ON TABLE user_formulas IS 'the mathematical expression to calculate results based on values and results';
 COMMENT ON COLUMN user_formulas.formula_id IS 'with the user_id the internal unique primary index';
 COMMENT ON COLUMN user_formulas.user_id IS 'the changer of the formula';
+COMMENT ON COLUMN user_formulas.language_id IS 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation';
 COMMENT ON COLUMN user_formulas.formula_name IS 'the text used to search for formulas that must also be unique for all terms (words,triples,verbs and formulas)';
 COMMENT ON COLUMN user_formulas.formula_text IS 'the internal formula expression with the database references e.g. {f1} for formula with id 1';
 COMMENT ON COLUMN user_formulas.resolved_text IS 'the formula expression in user readable format as shown to the user which can include formatting for better readability';
@@ -3070,6 +3084,7 @@ CREATE TABLE IF NOT EXISTS user_formula_links
 (
     formula_link_id      bigint       NOT NULL,
     user_id              bigint       NOT NULL,
+    language_id          smallint     NOT NULL DEFAULT 1,
     formula_link_type_id smallint DEFAULT NULL,
     order_nbr            bigint   DEFAULT NULL,
     description          text     DEFAULT NULL,
@@ -3082,6 +3097,7 @@ CREATE TABLE IF NOT EXISTS user_formula_links
 COMMENT ON TABLE user_formula_links IS 'for the link of a formula to phrases e.g. if the term pattern of a value matches this term pattern';
 COMMENT ON COLUMN user_formula_links.formula_link_id IS 'with the user_id the internal unique primary index';
 COMMENT ON COLUMN user_formula_links.user_id IS 'the changer of the formula_link';
+COMMENT ON COLUMN user_formula_links.language_id IS 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation';
 COMMENT ON COLUMN user_formula_links.excluded IS 'true if a user,but not all,have removed it';
 COMMENT ON COLUMN user_formula_links.share_type_id IS 'to restrict the access';
 COMMENT ON COLUMN user_formula_links.protect_id IS 'to protect against unwanted changes';
@@ -4712,7 +4728,7 @@ CREATE TABLE IF NOT EXISTS user_views
 COMMENT ON TABLE user_views IS 'to store all user interfaces entry points';
 COMMENT ON COLUMN user_views.view_id IS 'with the user_id the internal unique primary index';
 COMMENT ON COLUMN user_views.user_id IS 'the changer of the view';
-COMMENT ON COLUMN user_views.language_id IS 'the name of the view used for searching';
+COMMENT ON COLUMN user_views.language_id IS 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation';
 COMMENT ON COLUMN user_views.view_name IS 'the name of the view used for searching';
 COMMENT ON COLUMN user_views.description IS 'to explain the view to the user with a mouse over text; to be replaced by a language form entry';
 COMMENT ON COLUMN user_views.view_type_id IS 'to link coded functionality to views e.g. to use a view for the startup page';
@@ -4781,6 +4797,7 @@ CREATE TABLE IF NOT EXISTS user_term_views
 (
     term_view_id bigint       NOT NULL,
     user_id           bigint       NOT NULL,
+    language_id       smallint     NOT NULL DEFAULT 1,
     view_link_type_id smallint DEFAULT NULL,
     order_nbr         bigint   DEFAULT NULL,
     view_style_id     smallint DEFAULT NULL,
@@ -4793,6 +4810,7 @@ CREATE TABLE IF NOT EXISTS user_term_views
 COMMENT ON TABLE user_term_views IS 'to link view to a word,triple,verb or formula with an n:m relation';
 COMMENT ON COLUMN user_term_views.term_view_id IS 'with the user_id the internal unique primary index';
 COMMENT ON COLUMN user_term_views.user_id IS 'the changer of the term_view';
+COMMENT ON COLUMN user_term_views.language_id IS 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation';
 COMMENT ON COLUMN user_term_views.order_nbr IS 'to set the priority of the views linked to one term';
 COMMENT ON COLUMN user_term_views.view_style_id IS 'the display style of the view if it is shown for this term';
 COMMENT ON COLUMN user_term_views.excluded IS 'true if a user,but not all,have removed it';
@@ -4856,6 +4874,7 @@ CREATE TABLE IF NOT EXISTS user_view_relations
 (
     view_relation_id      bigint       NOT NULL,
     user_id               bigint       NOT NULL,
+    language_id           smallint     NOT NULL DEFAULT 1,
     start_pos             bigint   DEFAULT NULL,
     description           text     DEFAULT NULL,
     excluded              smallint DEFAULT NULL,
@@ -4866,6 +4885,7 @@ CREATE TABLE IF NOT EXISTS user_view_relations
 COMMENT ON TABLE user_view_relations IS 'to define the relation between two views to another view e.g. to extend the change word view with the word usage and log components shared with the exclude word view';
 COMMENT ON COLUMN user_view_relations.view_relation_id IS 'with the user_id the internal unique primary index';
 COMMENT ON COLUMN user_view_relations.user_id IS 'the changer of the view_relation';
+COMMENT ON COLUMN user_view_relations.language_id IS 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation';
 COMMENT ON COLUMN user_view_relations.excluded IS 'true if a user,but not all,have removed it';
 COMMENT ON COLUMN user_view_relations.share_type_id IS 'to restrict the access';
 COMMENT ON COLUMN user_view_relations.protect_id IS 'to protect against unwanted changes';
@@ -4994,6 +5014,7 @@ CREATE TABLE IF NOT EXISTS user_components
 (
     component_id           bigint           NOT NULL,
     user_id                bigint           NOT NULL,
+    language_id            smallint         NOT NULL DEFAULT 1,
     component_name         varchar(255) DEFAULT NULL,
     description            text         DEFAULT NULL,
     component_type_id      smallint     DEFAULT NULL,
@@ -5014,6 +5035,7 @@ CREATE TABLE IF NOT EXISTS user_components
 COMMENT ON TABLE user_components IS 'for the single components of a view';
 COMMENT ON COLUMN user_components.component_id IS 'with the user_id the internal unique primary index';
 COMMENT ON COLUMN user_components.user_id IS 'the changer of the component';
+COMMENT ON COLUMN user_components.language_id IS 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation';
 COMMENT ON COLUMN user_components.component_name IS 'the unique name used to select a component by the user';
 COMMENT ON COLUMN user_components.description IS 'to explain the view component to the user with a mouse over text; to be replaced by a language form entry';
 COMMENT ON COLUMN user_components.component_type_id IS 'to select the predefined functionality';
@@ -5174,6 +5196,7 @@ CREATE OR REPLACE VIEW user_prime_phrases AS
            w.protect_id
     FROM user_words AS w
     WHERE w.word_id < 32767
+      AND w.language_id = 1
 UNION
     SELECT t.triple_id * -1 AS phrase_id,
            t.user_id,
@@ -5190,7 +5213,8 @@ UNION
            t.share_type_id,
            t.protect_id
     FROM user_triples AS t
-    WHERE t.triple_id < 32767;
+    WHERE t.triple_id < 32767
+      AND t.language_id = 1;
 
 --
 -- structure for view user_phrases (phrases with an id that is not prime)
@@ -5208,6 +5232,7 @@ CREATE OR REPLACE VIEW user_phrases AS
            w.share_type_id,
            w.protect_id
     FROM user_words AS w
+    WHERE w.language_id = 1
 UNION
     SELECT t.triple_id * -1 AS phrase_id,
            t.user_id,
@@ -5223,7 +5248,8 @@ UNION
            t.excluded,
            t.share_type_id,
            t.protect_id
-    FROM user_triples AS t;
+    FROM user_triples AS t
+    WHERE t.language_id = 1;
 
 -- --------------------------------------------------------
 
@@ -5392,6 +5418,7 @@ CREATE OR REPLACE VIEW user_prime_terms AS
       FROM user_words AS w
      WHERE (w.phrase_type_id <> 21 OR w.phrase_type_id IS NULL)
        AND w.word_id < 32767
+       AND w.language_id = 1
 UNION
     SELECT t.triple_id * -2 + 1       AS term_id,
            t.user_id,
@@ -5412,6 +5439,7 @@ UNION
            ''                         AS latex
       FROM user_triples AS t
      WHERE t.triple_id < 32767
+       AND t.language_id = 1
 UNION
     SELECT f.formula_id * 2  AS term_id,
            f.user_id,
@@ -5428,6 +5456,7 @@ UNION
            f.latex
       FROM user_formulas AS f
      WHERE f.formula_id < 32767
+       AND f.language_id = 1
 UNION
     SELECT v.verb_id * -2 AS term_id,
            NULL           AS user_id,
@@ -5465,6 +5494,7 @@ CREATE OR REPLACE VIEW user_terms AS
            ''                AS latex
       FROM user_words AS w
      WHERE (w.phrase_type_id <> 21 OR w.phrase_type_id IS NULL)
+       AND w.language_id = 1
 UNION
     SELECT t.triple_id * -2 + 1       AS term_id,
            t.user_id,
@@ -5484,6 +5514,7 @@ UNION
            ''                         AS resolved_text,
            ''                         AS latex
       FROM user_triples AS t
+     WHERE t.language_id = 1
 UNION
     SELECT f.formula_id * 2  AS term_id,
            f.user_id,
@@ -5499,6 +5530,7 @@ UNION
            f.resolved_text,
            f.latex
       FROM user_formulas AS f
+     WHERE f.language_id = 1
 UNION
     SELECT v.verb_id * -2 AS term_id,
            NULL           AS user_id,
@@ -6099,8 +6131,9 @@ CREATE INDEX groups_user_idx ON groups (user_id);
 --
 -- indexes for table user_groups
 --
-ALTER TABLE user_groups ADD CONSTRAINT user_groups_pkey PRIMARY KEY (group_id, user_id);
+ALTER TABLE user_groups ADD CONSTRAINT user_groups_pkey PRIMARY KEY (group_id, user_id, language_id);
 CREATE INDEX user_groups_user_idx ON user_groups (user_id);
+CREATE INDEX user_groups_language_idx ON user_groups (language_id);
 
 --
 -- indexes for table groups_prime
@@ -6110,8 +6143,9 @@ CREATE INDEX groups_prime_user_idx ON groups_prime (user_id);
 --
 -- indexes for table user_groups_prime
 --
-ALTER TABLE user_groups_prime ADD CONSTRAINT user_groups_prime_pkey PRIMARY KEY (group_id, user_id);
+ALTER TABLE user_groups_prime ADD CONSTRAINT user_groups_prime_pkey PRIMARY KEY (group_id, user_id, language_id);
 CREATE INDEX user_groups_prime_user_idx ON user_groups_prime (user_id);
+CREATE INDEX user_groups_prime_language_idx ON user_groups_prime (language_id);
 
 --
 -- indexes for table groups_big
@@ -6121,8 +6155,9 @@ CREATE INDEX groups_big_user_idx ON groups_big (user_id);
 --
 -- indexes for table user_groups_big
 --
-ALTER TABLE user_groups_big ADD CONSTRAINT user_groups_big_pkey PRIMARY KEY (group_id, user_id);
+ALTER TABLE user_groups_big ADD CONSTRAINT user_groups_big_pkey PRIMARY KEY (group_id, user_id, language_id);
 CREATE INDEX user_groups_big_user_idx ON user_groups_big (user_id);
+CREATE INDEX user_groups_big_language_idx ON user_groups_big (language_id);
 
 -- --------------------------------------------------------
 
@@ -6147,9 +6182,10 @@ CREATE INDEX sources_view_idx ON sources (view_id);
 -- indexes for table user_sources
 --
 
-ALTER TABLE user_sources ADD CONSTRAINT user_sources_pkey PRIMARY KEY (source_id,user_id);
+ALTER TABLE user_sources ADD CONSTRAINT user_sources_pkey PRIMARY KEY (source_id,user_id,language_id);
 CREATE INDEX user_sources_source_idx      ON user_sources (source_id);
 CREATE INDEX user_sources_user_idx        ON user_sources (user_id);
+CREATE INDEX user_sources_language_idx    ON user_sources (language_id);
 CREATE INDEX user_sources_source_name_idx ON user_sources (source_name);
 CREATE INDEX user_sources_source_type_idx ON user_sources (source_type_id);
 CREATE INDEX user_sources_view_idx ON user_sources (view_id);
@@ -6179,9 +6215,10 @@ CREATE INDEX refs_ref_type_idx ON refs (ref_type_id);
 --
 
 ALTER TABLE user_refs
-    ADD CONSTRAINT user_refs_pkey PRIMARY KEY (ref_id,user_id);
+    ADD CONSTRAINT user_refs_pkey PRIMARY KEY (ref_id,user_id,language_id);
 CREATE INDEX user_refs_ref_idx ON user_refs (ref_id);
 CREATE INDEX user_refs_user_idx ON user_refs (user_id);
+CREATE INDEX user_refs_language_idx ON user_refs (language_id);
 CREATE INDEX user_refs_external_key_idx ON user_refs (external_key);
 CREATE INDEX user_refs_source_idx ON user_refs (source_id);
 
@@ -6546,9 +6583,10 @@ CREATE INDEX formulas_view_idx ON formulas (view_id);
 --
 -- indexes for table user_formulas
 --
-ALTER TABLE user_formulas ADD CONSTRAINT user_formulas_pkey PRIMARY KEY (formula_id,user_id);
+ALTER TABLE user_formulas ADD CONSTRAINT user_formulas_pkey PRIMARY KEY (formula_id,user_id,language_id);
 CREATE INDEX user_formulas_formula_idx ON user_formulas (formula_id);
 CREATE INDEX user_formulas_user_idx ON user_formulas (user_id);
+CREATE INDEX user_formulas_language_idx ON user_formulas (language_id);
 CREATE INDEX user_formulas_formula_name_idx ON user_formulas (formula_name);
 CREATE INDEX user_formulas_formula_type_idx ON user_formulas (formula_type_id);
 CREATE INDEX user_formulas_view_idx ON user_formulas (view_id);
@@ -6576,9 +6614,10 @@ CREATE INDEX formula_links_phrase_idx ON formula_links (phrase_id);
 -- indexes for table user_formula_links
 --
 
-ALTER TABLE user_formula_links ADD CONSTRAINT user_formula_links_pkey PRIMARY KEY (formula_link_id,user_id);
+ALTER TABLE user_formula_links ADD CONSTRAINT user_formula_links_pkey PRIMARY KEY (formula_link_id,user_id,language_id);
 CREATE INDEX user_formula_links_formula_link_idx ON user_formula_links (formula_link_id);
 CREATE INDEX user_formula_links_user_idx ON user_formula_links (user_id);
+CREATE INDEX user_formula_links_language_idx ON user_formula_links (language_id);
 CREATE INDEX user_formula_links_formula_link_type_idx ON user_formula_links (formula_link_type_id);
 
 -- --------------------------------------------------------
@@ -7164,9 +7203,10 @@ CREATE INDEX term_views_view_style_idx ON term_views (view_style_id);
 --
 
 ALTER TABLE user_term_views
-    ADD CONSTRAINT user_term_views_pkey PRIMARY KEY (term_view_id,user_id);
+    ADD CONSTRAINT user_term_views_pkey PRIMARY KEY (term_view_id,user_id,language_id);
 CREATE INDEX user_term_views_term_view_idx ON user_term_views (term_view_id);
 CREATE INDEX user_term_views_user_idx ON user_term_views (user_id);
+CREATE INDEX user_term_views_language_idx ON user_term_views (language_id);
 CREATE INDEX user_term_views_view_link_type_idx ON user_term_views (view_link_type_id);
 CREATE INDEX user_term_views_view_style_idx ON user_term_views (view_style_id);
 
@@ -7194,9 +7234,10 @@ CREATE INDEX view_relations_view_relation_type_idx ON view_relations (view_relat
 --
 
 ALTER TABLE user_view_relations
-    ADD CONSTRAINT user_view_relations_pkey PRIMARY KEY (view_relation_id,user_id);
+    ADD CONSTRAINT user_view_relations_pkey PRIMARY KEY (view_relation_id,user_id,language_id);
 CREATE INDEX user_view_relations_view_relation_idx ON user_view_relations (view_relation_id);
 CREATE INDEX user_view_relations_user_idx ON user_view_relations (user_id);
+CREATE INDEX user_view_relations_language_idx ON user_view_relations (language_id);
 
 -- --------------------------------------------------------
 
@@ -7244,9 +7285,10 @@ CREATE INDEX components_link_type_idx ON components (link_type_id);
 -- indexes for table user_components
 --
 
-ALTER TABLE user_components ADD CONSTRAINT user_components_pkey PRIMARY KEY (component_id,user_id);
+ALTER TABLE user_components ADD CONSTRAINT user_components_pkey PRIMARY KEY (component_id,user_id,language_id);
 CREATE INDEX user_components_component_idx ON user_components (component_id);
 CREATE INDEX user_components_user_idx ON user_components (user_id);
+CREATE INDEX user_components_language_idx ON user_components (language_id);
 CREATE INDEX user_components_component_name_idx ON user_components (component_name);
 CREATE INDEX user_components_component_type_idx ON user_components (component_type_id);
 CREATE INDEX user_components_view_style_idx ON user_components (view_style_id);
@@ -7373,7 +7415,8 @@ ALTER TABLE change_fields
 ALTER TABLE changes
     ADD CONSTRAINT changes_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id),
     ADD CONSTRAINT changes_change_action_fk FOREIGN KEY (change_action_id) REFERENCES change_actions (change_action_id),
-    ADD CONSTRAINT changes_change_field_fk FOREIGN KEY (change_field_id) REFERENCES change_fields (change_field_id);
+    ADD CONSTRAINT changes_change_field_fk FOREIGN KEY (change_field_id) REFERENCES change_fields (change_field_id),
+    ADD CONSTRAINT changes_language_fk FOREIGN KEY (language_id) REFERENCES languages (language_id);
 
 -- --------------------------------------------------------
 
@@ -7625,7 +7668,8 @@ ALTER TABLE groups
 --
 
 ALTER TABLE user_groups
-    ADD CONSTRAINT user_groups_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id);
+    ADD CONSTRAINT user_groups_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id),
+    ADD CONSTRAINT user_groups_language_fk FOREIGN KEY (language_id) REFERENCES languages (language_id);
 
 --
 -- constraints for table groups_prime
@@ -7639,7 +7683,8 @@ ALTER TABLE groups_prime
 --
 
 ALTER TABLE user_groups_prime
-    ADD CONSTRAINT user_groups_prime_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id);
+    ADD CONSTRAINT user_groups_prime_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id),
+    ADD CONSTRAINT user_groups_prime_language_fk FOREIGN KEY (language_id) REFERENCES languages (language_id);
 
 --
 -- constraints for table groups_big
@@ -7653,7 +7698,8 @@ ALTER TABLE groups_big
 --
 
 ALTER TABLE user_groups_big
-    ADD CONSTRAINT user_groups_big_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id);
+    ADD CONSTRAINT user_groups_big_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id),
+    ADD CONSTRAINT user_groups_big_language_fk FOREIGN KEY (language_id) REFERENCES languages (language_id);
 
 -- --------------------------------------------------------
 
@@ -7674,6 +7720,7 @@ ALTER TABLE sources
 ALTER TABLE user_sources
     ADD CONSTRAINT user_sources_source_fk FOREIGN KEY (source_id) REFERENCES sources (source_id),
     ADD CONSTRAINT user_sources_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id),
+    ADD CONSTRAINT user_sources_language_fk FOREIGN KEY (language_id) REFERENCES languages (language_id),
     ADD CONSTRAINT user_sources_source_type_fk FOREIGN KEY (source_type_id) REFERENCES source_types (source_type_id),
     ADD CONSTRAINT user_sources_view_fk FOREIGN KEY (view_id) REFERENCES views (view_id);
 
@@ -7695,6 +7742,7 @@ ALTER TABLE refs
 ALTER TABLE user_refs
     ADD CONSTRAINT user_refs_ref_fk FOREIGN KEY (ref_id) REFERENCES refs (ref_id),
     ADD CONSTRAINT user_refs_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id),
+    ADD CONSTRAINT user_refs_language_fk FOREIGN KEY (language_id) REFERENCES languages (language_id),
     ADD CONSTRAINT user_refs_source_fk FOREIGN KEY (source_id) REFERENCES sources (source_id);
 
 -- --------------------------------------------------------
@@ -7991,6 +8039,7 @@ ALTER TABLE formulas
 ALTER TABLE user_formulas
     ADD CONSTRAINT user_formulas_formula_fk FOREIGN KEY (formula_id) REFERENCES formulas (formula_id),
     ADD CONSTRAINT user_formulas_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id),
+    ADD CONSTRAINT user_formulas_language_fk FOREIGN KEY (language_id) REFERENCES languages (language_id),
     ADD CONSTRAINT user_formulas_formula_type_fk FOREIGN KEY (formula_type_id) REFERENCES formula_types (formula_type_id),
     ADD CONSTRAINT user_formulas_view_fk FOREIGN KEY (view_id) REFERENCES views (view_id);
 
@@ -8012,6 +8061,7 @@ ALTER TABLE formula_links
 ALTER TABLE user_formula_links
     ADD CONSTRAINT user_formula_links_formula_link_fk FOREIGN KEY (formula_link_id) REFERENCES formula_links (formula_link_id),
     ADD CONSTRAINT user_formula_links_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id),
+    ADD CONSTRAINT user_formula_links_language_fk FOREIGN KEY (language_id) REFERENCES languages (language_id),
     ADD CONSTRAINT user_formula_links_formula_link_type_fk FOREIGN KEY (formula_link_type_id) REFERENCES formula_link_types (formula_link_type_id);
 
 -- --------------------------------------------------------
@@ -8332,6 +8382,7 @@ ALTER TABLE term_views
 ALTER TABLE user_term_views
     ADD CONSTRAINT user_term_views_term_view_fk FOREIGN KEY (term_view_id) REFERENCES term_views (term_view_id),
     ADD CONSTRAINT user_term_views_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id),
+    ADD CONSTRAINT user_term_views_language_fk FOREIGN KEY (language_id) REFERENCES languages (language_id),
     ADD CONSTRAINT user_term_views_view_link_type_fk FOREIGN KEY (view_link_type_id) REFERENCES view_link_types (view_link_type_id),
     ADD CONSTRAINT user_term_views_view_style_fk FOREIGN KEY (view_style_id) REFERENCES view_styles (view_style_id);
 
@@ -8353,7 +8404,8 @@ ALTER TABLE view_relations
 
 ALTER TABLE user_view_relations
     ADD CONSTRAINT user_view_relations_view_relation_fk FOREIGN KEY (view_relation_id) REFERENCES view_relations (view_relation_id),
-    ADD CONSTRAINT user_view_relations_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id);
+    ADD CONSTRAINT user_view_relations_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id),
+    ADD CONSTRAINT user_view_relations_language_fk FOREIGN KEY (language_id) REFERENCES languages (language_id);
 
 -- --------------------------------------------------------
 
@@ -8377,6 +8429,7 @@ ALTER TABLE components
 ALTER TABLE user_components
     ADD CONSTRAINT user_components_component_fk FOREIGN KEY (component_id) REFERENCES components (component_id),
     ADD CONSTRAINT user_components_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id),
+    ADD CONSTRAINT user_components_language_fk FOREIGN KEY (language_id) REFERENCES languages (language_id),
     ADD CONSTRAINT user_components_component_type_fk FOREIGN KEY (component_type_id) REFERENCES component_types (component_type_id),
     ADD CONSTRAINT user_components_view_style_fk FOREIGN KEY (view_style_id) REFERENCES view_styles (view_style_id),
     ADD CONSTRAINT user_components_formula_fk FOREIGN KEY (formula_id) REFERENCES formulas (formula_id);

@@ -48,6 +48,7 @@ use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple_list;
 use Zukunft\ZukunftCom\main\php\web\word\triple_list as triple_list_ui;
 use Zukunft\ZukunftCom\main\php\shared\enum\foaf_direction;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
 use Zukunft\ZukunftCom\test\php\const\triple_names;
@@ -85,6 +86,29 @@ class triple_list_tests
         $test_name = 'load triples by ids';
         $trp_lst = new triple_list($t->usr1);
         $t->assert_sql_by_ids($test_name, $sc, $trp_lst, array(3, 2, 4));
+
+        // the triples of a page in the language of the request (docs/llm/log/2026-12-08_language_L3b.md)
+        $test_name = 'load triples by ids in a language';
+        $sc_lan = new sql_creator();
+        $sc_lan->set_language(languages::TRANSLATE_ID);
+        $t->assert_sql_by_ids($test_name, $sc_lan, $trp_lst, array(3, 2, 4));
+        $test_name = 'the triple list in a language has an own statement';
+        $sc_lan->reset(sql_db::POSTGRES);
+        $qp = $trp_lst->load_sql_by_ids($sc_lan, [3, 2, 4]);
+        $t->assert($test_name, $qp->name, 'triple_list_by_ids' . sql_creator::SEP . sql_creator::LAN);
+        $test_name = '... also the one of the triples of a phrase';
+        $phr_lan = new phrase($t->usr1);
+        $phr_lan->set_id(5);
+        $qp = $trp_lst->load_sql_by_phr($sc_lan, $phr_lan, null, foaf_direction::UP);
+        $t->assert_text_contains($test_name, $qp->name, sql_creator::SEP . sql_creator::LAN);
+        // negative: the default language keeps the name of today
+        $test_name = 'the triple list in the default language has the name of today';
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $trp_lst->load_sql_by_ids($sc, [3, 2, 4]);
+        $t->assert($test_name, $qp->name, 'triple_list_by_ids');
+        $test_name = '... also the one of the triples of a phrase';
+        $qp = $trp_lst->load_sql_by_phr($sc, $phr_lan, null, foaf_direction::UP);
+        $t->assert($test_name, $qp->name, 'triple_list_by_phr_up');
 
         // load by phr
         $trp_lst = new triple_list($t->usr1);

@@ -92,6 +92,7 @@ include_once paths::MODEL_HELPER . 'combine_named.php';
 include_once paths::MODEL_HELPER . 'data_object.php';
 include_once paths::MODEL_HELPER . 'db_object_seq_id.php';
 include_once paths::MODEL_HELPER . 'type_object.php';
+include_once paths::MODEL_LANGUAGE . 'translation.php';
 include_once paths::MODEL_LOG . 'change.php';
 include_once paths::MODEL_LOG . 'change_action.php';
 include_once paths::MODEL_LOG . 'change_log_list.php';
@@ -155,6 +156,7 @@ use Zukunft\ZukunftCom\main\php\cfg\helper\combine_named;
 use Zukunft\ZukunftCom\main\php\cfg\helper\data_object;
 use Zukunft\ZukunftCom\main\php\cfg\helper\db_object_seq_id;
 use Zukunft\ZukunftCom\main\php\cfg\helper\type_object;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation;
 use Zukunft\ZukunftCom\main\php\cfg\log\change;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_log_list;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
@@ -514,6 +516,43 @@ class word extends sandbox_code_id
         }
 
         return $msg->is_ok();
+    }
+
+    /**
+     * @return array the json fields of the texts of a word that can be translated, which includes the plural
+     */
+    function translation_fields(): array
+    {
+        return array_merge(parent::translation_fields(), [json_fields::PLURAL]);
+    }
+
+    /**
+     * @return array the database fields of the texts of a word that can be translated, which includes the plural
+     */
+    function translation_db_fields(): array
+    {
+        return array_merge(parent::translation_db_fields(), [word_fields::FLD_PLURAL]);
+    }
+
+    /**
+     * set the texts of this word from a translation including the plural
+     * @param translation $trl the texts of one language
+     */
+    function set_translation(translation $trl): void
+    {
+        parent::set_translation($trl);
+        $this->plural = $trl->plural;
+    }
+
+    /**
+     * @param array $db_row a row of load_sql_translations
+     * @return translation the texts of the row including the plural
+     */
+    function translation_from_row(array $db_row): translation
+    {
+        $trl = parent::translation_from_row($db_row);
+        $trl->plural = $db_row[word_fields::FLD_PLURAL];
+        return $trl;
     }
 
 
@@ -936,7 +975,8 @@ class word extends sandbox_code_id
         if (count($this->ref_lst) > 0) {
             $ref_lst = [];
             foreach ($this->ref_lst as $ref) {
-                $ref_lst[] = $ref->export_json($msg, []);
+                // without load e.g. for a unit test, because a ref has translations (docs/llm/log/2026-12-09_language_L4a.md)
+                $ref_lst[] = $ref->export_json($msg, [], $do_load);
             }
             $vars[json_fields::REFS] = $ref_lst;
         }
@@ -1899,6 +1939,13 @@ class word extends sandbox_code_id
         }
         if ($this->get_view_id() > 0) {
             $has_cfg = true;
+        }
+        // only the translations in memory e.g. of an import, because a check of the database
+        // would load them a second time in the export (see word_list::export_json)
+        if ($this->trl_lst != null) {
+            if (!$this->trl_lst->is_empty()) {
+                $has_cfg = true;
+            }
         }
         return $has_cfg;
     }

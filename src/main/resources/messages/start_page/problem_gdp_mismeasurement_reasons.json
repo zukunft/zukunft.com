@@ -389,7 +389,13 @@
       "from": "revision",
       "verb": "of",
       "to": "GDP",
-      "description": "the change of the measured GDP level when the statistical office rebases the national accounts; an increase is positive"
+      "description": "the change of the measured GDP level when the statistical office rebases the national accounts; an increase is positive",
+      "translations": {
+        "de": {
+          "name": "BIP-Revision",
+          "description": "die Veränderung des gemessenen BIP-Niveaus, wenn das Statistikamt die volkswirtschaftliche Gesamtrechnung auf eine neue Basis stellt; eine Zunahme ist positiv"
+        }
+      }
     },
     {
       "name": "natural capital",

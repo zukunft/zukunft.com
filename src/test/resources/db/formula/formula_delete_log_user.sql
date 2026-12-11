@@ -13,7 +13,8 @@ BEGIN
     DELETE
       FROM user_formulas
      WHERE formula_id = _formula_id
-       AND user_id = _user_id;
+       AND user_id = _user_id
+       AND language_id = 1;
 
 END
 $$ LANGUAGE plpgsql;

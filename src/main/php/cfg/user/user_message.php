@@ -55,12 +55,14 @@ namespace Zukunft\ZukunftCom\main\php\cfg\user;
 
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_HELPER . 'Message.php';
 include_once paths::SHARED_TYPES . 'api_type_list.php';
 include_once paths::SHARED . 'json_fields.php';
 include_once paths::SHARED . 'library.php';
 
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\helper\Message;
 use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
@@ -74,6 +76,8 @@ class user_message extends Message
     // and who should see the problem descriptions
     // and the suggested solutions
     public user|null $usr;
+    // the database id of the language of the request (rest_ctrl::LANGUAGE), e.g. to load the names in this language
+    public int $lan_id = languages::DEFAULT_ID;
     private int|null $checksum = null;
 
     // the start time for longer processes
@@ -152,12 +156,14 @@ class user_message extends Message
 
     /**
      * create user message list without errors but with the original user
-     * @return user_message empty but with the same user
+     * @return user_message empty but with the same user and the same language
      */
     function clone_reset(): user_message
     {
         $msg = new user_message();
         $msg->usr = $this->usr;
+        // the loads of a buffer are done in the language of the request
+        $msg->lan_id = $this->lan_id;
         // a buffer of a test that expects an internal error expects it too
         $msg->log_test_only = $this->log_test_only;
         return $msg;
@@ -176,6 +182,31 @@ class user_message extends Message
     {
         $this->msg_status = msg_id::OK;
 
+    }
+
+    /**
+     * set the language of the request from the code id of the api parameter rest_ctrl::LANGUAGE
+     * via the type cache; an unknown code is only a warning, so the request is answered in the default language
+     *
+     * @param mixed $code_id the value of the api parameter as given e.g. "de"; null or empty keeps the default language
+     * @return void
+     */
+    function set_language_by_code_id(mixed $code_id): void
+    {
+        global $sys;
+        if ($code_id === null or $code_id === '') {
+            return;
+        }
+        $lan_lst = $sys->typ_lst->lan;
+        if (is_string($code_id) and $lan_lst->has_code_id($code_id)) {
+            $this->lan_id = $lan_lst->id_by_code_id($code_id);
+        } else {
+            // a warning keeps the status ok and no sys log entry, because a wrong url is no problem of the admin
+            $this->add_with_severity(msg_id::LANGUAGE_UNKNOWN, [
+                msg_id::VAR_LANGUAGE => print_r($code_id, true),
+                msg_id::VAR_NAME_LIST => implode(', ', $lan_lst->code_ids())
+            ], msg_id::WARNING);
+        }
     }
 
     /**

@@ -466,7 +466,7 @@ and the per-request load from the backend is bypassed. The rule is enforced by
 The steps from a new `config.yaml` key to the backend and frontend getter are
 in *Using a config.yaml setting in a script* in `docs/llm/architecture.md`.
 
-### The pinned views of the static start page are written by the test run
+### The pinned views of the static start page are written by a script and compared by the test run
 
 `/index.html` and the short urls in the docroot (`/pv`, `/nnp`, …) are static
 files, so no request reads the config for them. The pinned views of
@@ -493,7 +493,7 @@ version, and `{intro}` (`html_base::INTRO_PLACEHOLDER`) is the link to
 of the language menu and a link per major language by its local name e.g.
 "العربية", which opens the main script with the language; the major languages
 are those of the database without a regional variant e.g. US English
-(`test_base::start_languages`), and the page loads the icon font for the icon.
+(`language_list::major_languages`), and the page loads the icon font for the icon.
 A pinned view
 with an empty `url`, which the import does not save as a value, and with a
 `view name` opens that view, with its `phrase name` if it has one,
@@ -501,9 +501,20 @@ e.g. the view `Calculator` with the triple `example PV installation`,
 whose negative phrase id names the triple, because the ids differ by pod.
 A pinned view with an empty `url` and an empty `view name` is inactive: it has
 no link on the start page, no short url page and no entry in the `.htaccess`.
-`system_views_read_tests::run_pinned_views` loads these ids from the database
-and writes the pages with `AUTO_UPDATE_TEST_FILES`; `base_ui_tests` writes the
-other static pages like the forward pages of `api::FORWARD_VIEWS`:
+`pinned_pages` (`web/html/pinned_pages.php`) reads the pinned views of
+`config.yaml`, loads these ids via the api and builds the pages; on a pod
+`bin/pinned_pages.php` writes them, started as root by
+`script/server_admin.sh update-pinned-pages` and at the end of its
+`update-program`, because the docroot belongs to root and the pages of the
+repository have the ids of the developer pod. It writes only if every page
+could be built, so no page links a view with the id 0, and reports a view or
+phrase that the api cannot find (`VIEW_NAME_NOT_FOUND`,
+`PHRASE_NAME_NOT_FOUND`), a missing template (`FILE_READ_FAILED`) and a page
+that cannot be written or removed (`FILE_WRITE_FAILED`, `FILE_REMOVE_FAILED`).
+`system_views_read_tests::run_pinned_views` compares the same pages with the
+files of the repository, which `AUTO_UPDATE_TEST_FILES` writes;
+`base_ui_tests` writes the other static pages like the forward pages of
+`api::FORWARD_VIEWS`:
 
 - `html_base::start_page` writes the links between the
   `PINNED_VIEWS_BEGIN` / `_END` comments of `index.html` or, without texts,
@@ -521,8 +532,10 @@ other static pages like the forward pages of `api::FORWARD_VIEWS`:
   `optional/ip_reject.html`.
 - `html_base::forward_url_page` writes one forward page per active url name of
   `config.yaml` into `test_files::PINNED_PAGE_PATH`, a meta refresh without
-  javascript; `test_base::assert_no_file` reports and with
-  `AUTO_UPDATE_TEST_FILES` removes the page of an inactive pinned view.
+  javascript; `pinned_pages::outdated_pages` lists the page of an inactive
+  pinned view and the start page of a language without translation file,
+  which `test_base::assert_no_file` reports and with `AUTO_UPDATE_TEST_FILES`
+  removes.
 
 A new pinned view therefore needs only its url name in the extensionless
 allow-list of the `.htaccess`, and the test fails until it is there. The url
@@ -1024,6 +1037,30 @@ and that is a gap to close by threading the context, not a licence to skip the
 link. When adding a new truncated list, pick (or create) the "show all" view
 first, then wire the tail to it.
 
+## A table joins its two api answers by the phrase id
+
+A value table is built from two api answers in different languages: `api/phraseList` sends the related phrases with
+the column, chart and sort definitions in the language of the page ("potenzieller Verlust"), `api/valueList` and
+`api/resultList` send the phrases of the numbers in the default language ("potential loss"). So every comparison of a
+phrase of a number with a phrase of the related list uses the phrase id, never the name: the column order is a list of
+phrase ids (`phrase_list::column_ids`, `calculator::table_column_ids`), `column_tier` takes the id of the column and
+of its units, `column_phrases` is keyed by the id, the rows and the phrase columns are found by `child_ids` and
+`row_ids`, and a chart or a sort order names its column by the phrase, whose id selects the column of the model
+(`table_model::col_phr_ids`). A comparison within the related list (e.g. the column chain of `definition_order`) may
+still use the name, because one answer names every phrase in one language.
+
+A page in another language loads the phrases of the numbers and the sides of their triples once more with one
+`api/phraseList` call by their ids, which the backend translates (`value_list::load_lan_phrases`,
+`cfg/phrase/phrase_list::translate`); a side names a column whose other side the table header names for every value,
+e.g. "loss" of "potential loss" (`value_list::phrase_list_with_sides`). Only the display
+uses them: `table_model::shown` gives the phrase of the page language with the id of a phrase of a number for the row
+labels, the phrase cells, the column headers and their units, the table header, the csv, the column menu and the
+labels of the charts (`table_model::row_name` for a row key). The checks of a phrase of a number by its name in the
+default language (the assumed mark, the confidence, the variance bounds, the scaling) keep the phrases of
+`api/valueList`. A unit of a column header is named without its qualifier in brackets, e.g. "Billion" for the scaling
+"Billion (Skalierung)", because the column names a number (`phrase::name_link_short`); the full name is the tooltip.
+The plural of a header and of a chart title is guessed for the default language only.
+
 ## The simple table and its versions in the edit menu
 
 A value table has a simple and a full version, like a list has a short and a
@@ -1063,7 +1100,7 @@ the full table back to the fewer columns.
 
 The menu sets `url_var::DISPLAY_LIST_COLUMNS` (`dlc`, human
 `display_list_columns`). That number says how many tiers of
-`triples::SYSTEM_COLUMN_TIERS` (mayor, main, minor, marginal) the table leaves
+`triples::SYSTEM_COLUMN_TIER_CODE_IDS` (mayor, main, minor, marginal) the table leaves
 out from the bottom, so it names one entry per tier
 (`value_list::COLUMN_TIER_NAMES`): `COLUMN_TIERS_EX_MAIN` (3, "mayor") →
 `COLUMN_TIERS_EX_MINOR` (2, "main") → `COLUMN_TIERS_EX_MARGINAL` (1, "minor")
@@ -1178,12 +1215,12 @@ chart are the ones of the table. `chart_types` says only how the rows are drawn
   row, explained by a legend of the phrase column (e.g. the solution) and the
   row phrase.
 
-The plotted columns are named by `$chart_cols` with the names that also select
-a table column (the column phrase, its header name or a part of a triple
-column, `table_model::col_names`), the y axis first; without names the first
-value columns are plotted. A name that selects no column is reported via
-`msg_id::CHART_COLUMN_NOT_FOUND` and nothing is drawn, never a chart of another
-column. Every row carries the numbers of every value column as its tooltip in
+The plotted columns are named by `$chart_cols` with the phrases that also select
+a table column by their id (the column phrase, its header phrase or a part of a
+triple column, `table_model::col_phr_ids`), the y axis first; without phrases the
+first value columns are plotted. A phrase that selects no column is reported by
+its name via `msg_id::CHART_COLUMN_NOT_FOUND` and nothing is drawn, never a chart
+of another column. Every row carries the numbers of every value column as its tooltip in
 the format of the table cell (`5.5a trillion EUR (2.2 – 13.75)`), so the chart
 tells the reader the same as the full table.
 
@@ -1251,7 +1288,9 @@ out of the cached definitions (`load_sort_definitions`, `SORT_LEVELS`, added to
 the request cache by `ui_list::add_sort_definitions` with the column
 definitions) and `value_list::row_orders` uses them only if the url names no
 order, so `view.php?m=1` shows the biggest potential loss on top and a url with
-an order wins. The orders shown are kept in `table_model::orders`, which marks
+an order wins; an order names its column by the phrase, whose id selects the
+column (`table_model::col_id_of_phrase`), because the definitions come in the
+language of the page. The orders shown are kept in `table_model::orders`, which marks
 the active sort icon and seeds the links of the other icons.
 
 The edit menu of the navbar offers the column and form selection of the value

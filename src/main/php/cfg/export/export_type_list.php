@@ -108,5 +108,13 @@ class export_type_list
         return in_array(export_type::INCL_LINKED, $this->lst);
     }
 
+    /**
+     * @return bool true if the export should not include the translations, so that they are also not loaded
+     */
+    public function excl_translations(): bool
+    {
+        return in_array(export_type::EXCL_TRANSLATIONS, $this->lst);
+    }
+
 }
 

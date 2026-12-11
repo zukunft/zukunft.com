@@ -159,6 +159,7 @@ include_once paths::SHARED_CONST . 'users.php';
 include_once paths::SHARED_CONST . 'views.php';
 include_once paths::SHARED_CONST . 'words.php';
 include_once paths::SHARED_ENUM . 'language_codes.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_ENUM . 'sys_log_levels.php';
 include_once paths::SHARED_ENUM . 'user_profiles.php';
@@ -291,6 +292,7 @@ use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\enum\language_codes;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\sys_log_levels;
 use Zukunft\ZukunftCom\main\php\shared\enum\user_profiles;
 use Zukunft\ZukunftCom\main\php\shared\enum\user_statuum;
@@ -707,6 +709,7 @@ class sql_db
     private ?array $join3_usr_num_field_lst = [];   // same as $join_usr_num_field_lst but for the third join
     private ?array $join4_usr_num_field_lst = [];   // same as $join_usr_num_field_lst but for the fourth join
     private ?array $join_usr_count_field_lst = [];  // list of fields that should be returned to the next select query where the count are taken from a joined table
+    private bool $join_usr_count_lan = false;       // true if the user table of the count join has one row per language, so only the default language is counted
     private ?string $join_type = '';                // the type name of the table to join
     private ?string $join2_type = '';               // the type name of the second table to join (maybe later switch to join n tables)
     private ?string $join3_type = '';               // the type name of the third table to join (maybe later switch to join n tables)
@@ -807,6 +810,7 @@ class sql_db
         $this->join3_usr_num_field_lst = [];
         $this->join4_usr_num_field_lst = [];
         $this->join_usr_count_field_lst = [];
+        $this->join_usr_count_lan = false;
         $this->join_type = '';
         $this->join2_type = '';
         $this->join3_type = '';
@@ -1225,6 +1229,12 @@ class sql_db
 
         // fill the tables with the essential data
         if ($msg->is_ok()) {
+            // the new sys_log table holds no entry, so the inserts counted for the dropped one must not suppress the
+            // entries of the setup steps e.g. "system data setup"
+            if (!sys_log_throttle_reset()) {
+                $log_txt->echo_text_log('The sys_log throttle state ' . files::SYS_LOG_THROTTLE
+                    . ' cannot be removed, so the entries of the db setup steps may be suppressed');
+            }
             // if tbe database needs to be created it is a system task independent of the calling user
             $sys_msg = new user_message(user::system());
 
@@ -1982,10 +1992,13 @@ class sql_db
     function set_join_usr_count_fields(array  $join_field_lst,
                                        string $join_type): void
     {
+        // the class before it is converted to the type name, which does no longer name the class
+        $has_lan = $this->sql_creator()->has_language_key($join_type);
         $join_type = $this->class_to_name($join_type);
         if ($this->join_type == '') {
             $this->join_type = $join_type;
             $this->join_usr_count_field_lst = $join_field_lst;
+            $this->join_usr_count_lan = $has_lan;
             $this->join_usr_query = true;
         } else {
             log_err('Max one table count joins expected in version ' . def::PRG_VERSION);
@@ -4201,6 +4214,10 @@ class sql_db
                         $this->join .= $this->join_usr_par_name;
                     }
                 }
+                // the other rows of a user are the translations of the texts (see sql_creator::set_user_join)
+                if ($this->sql_creator()->has_language_key($this->class)) {
+                    $this->join .= ' AND ' . sql_db::USR_TBL . '.' . language::FLD_ID . ' = ' . languages::DEFAULT_ID;
+                }
                 $this->join_usr_added = true;
             }
         }
@@ -4248,6 +4265,11 @@ class sql_db
                     $this->from .= ' FROM ' . $this->name_sql_esc($this->table) . ' ' . sql_db::STD_TBL;
                     $this->from .= ' LEFT JOIN ' . sql_db::TBL_USER_PREFIX . $join_table_name . ' ' . sql_db::LNK_TBL;
                     $this->from .= ' ON ' . sql_db::LNK_TBL . '.' . $join_from_id_field . ' = ' . sql_db::STD_TBL . '.' . $join_id_field;
+                    // a user has one row per language, so only the rows of the default language are counted
+                    // (see set_user_join)
+                    if ($this->join_usr_count_lan) {
+                        $this->from .= ' ' . sql::AND . ' ' . sql_db::LNK_TBL . '.' . language::FLD_ID . ' = ' . languages::DEFAULT_ID;
+                    }
                     $this->add_par(sql_par_type::INT, $this->usr_id);
                     $this->from .= ' WHERE ' . sql_db::STD_TBL . '.' . $join_from_id_field . ' = ' . $this->par_name() . ' ';
                     $this->from .= ' GROUP BY ' . $this->fields . ' ';

@@ -41,6 +41,8 @@ include_once paths::SHARED_CONST . 'words.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_type;
+use Zukunft\ZukunftCom\main\php\shared\const\triples;
+use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\types\phrase_types as phrase_type_shared;
 use Zukunft\ZukunftCom\test\php\const\triple_names;
 use Zukunft\ZukunftCom\test\php\const\word_names;
@@ -77,6 +79,23 @@ class phrase_read_tests
         $phr_by_id = new phrase($t->usr1);
         $phr_by_id->load_by_id($phr->id(), $msg);
         $t->assert($test_name, $phr_by_id->name(), triple_names::PI);
+
+        // the frontend selects a system phrase by its code id, because the api sends its name in the language of the page
+        $test_name = 'load phrase ' . triple_names::GLOBAL_PROBLEM . ' by the code id of its triple';
+        $phr = new phrase($t->usr1);
+        $phr->load_by_code_id(triples::GLOBAL_PROBLEM_CODE_ID, $msg);
+        $t->assert($test_name, $phr->name(), triple_names::GLOBAL_PROBLEM);
+
+        $test_name = 'load phrase ' . words::FONT . ' by the code id of its word';
+        $phr = new phrase($t->usr1);
+        $phr->load_by_code_id(words::FONT_CODE_ID, $msg);
+        $t->assert($test_name, $phr->name(), words::FONT);
+
+        // negative: the name is no code id
+        $test_name = 'no phrase is loaded by the name ' . triple_names::GLOBAL_PROBLEM . ' as code id';
+        $phr = new phrase($t->usr1);
+        $phr->load_by_code_id(triples::GLOBAL_PROBLEM, $msg);
+        $t->assert($test_name, $phr->id(), 0);
 
 
         $t->subheader($ts . 'formula ancestors');

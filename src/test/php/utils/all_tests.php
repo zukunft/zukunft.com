@@ -199,6 +199,8 @@ class all_tests extends all_unit_write_tests
         // login so that the api calls of the test scripts are permitted
         // also on a pod that blocks the changes of a user without login
         $this->api_login();
+        // so that the cleanup closes the warnings of names without translation that the loads in German of this run write
+        $this->set_log_start();
         $ui = new frontend('all tests');
         $usr_ui = new user($this->usr1->api_json());
         $msg_ui = new user_message_ui($usr_ui);
@@ -229,6 +231,8 @@ class all_tests extends all_unit_write_tests
             // it can be started via reset_db
             if ($this->db_reset_allowed() and $sys->errors <= ERROR_LIMIT and !$this->only_unit_tests()) {
                 $this->run_db_recreate($msg);
+                // the recreated system log starts again with the entries of the setup
+                $this->set_log_start();
             }
 
             // html page creation based on the url

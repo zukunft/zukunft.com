@@ -15,7 +15,8 @@ BEGIN
        SET formula_name = _formula_name,
            last_update  = Now()
      WHERE formula_id = _formula_id
-       AND user_id = _user_id;
+       AND user_id = _user_id
+       AND language_id = 1;
 
 END;
 

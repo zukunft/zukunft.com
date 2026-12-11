@@ -14,6 +14,7 @@ PREPARE term_view_by_link_type_ids FROM
           FROM term_views s
      LEFT JOIN user_term_views u ON s.term_view_id = u.term_view_id
                                 AND u.user_id = ?
+                                AND u.language_id = 1
          WHERE s.view_id = ?
            AND s.view_link_type_id = ?
            AND s.term_id = ?';

@@ -572,6 +572,10 @@ class json_fields
     const string USER_MESSAGES_STATUS = 'message_status';
     const string USER = 'user';
 
+    // the texts of a named object in other languages, keyed by the language code_id e.g. "de"
+    // (docs/llm/json_structure.md "Translations")
+    const string TRANSLATIONS = 'translations';
+
     // list of json fields that are used for the api message to the frontend
     // but that are never used for the api message to the backend
     // impact is not part of the unidirectional fields

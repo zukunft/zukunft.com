@@ -10,22 +10,304 @@
     { "name": "Zurich" },
     { "name": "city", "description": "a large permanent human settlement" },
     { "name": "canton", "description": "a member state of the Swiss federation" },
-    { "name": "workplace", "plural": "workplaces", "description": "a location that hosts jobs" },
+    { "name": "workplace", "plural": "workplaces", "description": "a location that hosts jobs",
+      "translations": {
+        "de": {
+          "name": "Arbeitsstätte",
+          "plural": "Arbeitsstätten",
+          "description": "ein Ort, an dem sich Arbeitsplätze befinden"
+        },
+        "it": {
+          "name": "luogo di lavoro",
+          "plural": "luoghi di lavoro",
+          "description": "un luogo che ospita posti di lavoro"
+        },
+        "fr": {
+          "name": "lieu de travail",
+          "plural": "lieux de travail",
+          "description": "un lieu qui accueille des emplois"
+        },
+        "es": {
+          "name": "lugar de trabajo",
+          "plural": "lugares de trabajo",
+          "description": "un lugar que alberga puestos de trabajo"
+        },
+        "zh": {
+          "name": "工作场所",
+          "plural": "工作场所",
+          "description": "提供工作岗位的地点"
+        },
+        "ar": {
+          "name": "مكان العمل",
+          "plural": "أماكن العمل",
+          "description": "موقع يضم وظائف"
+        }
+      }
+    },
     { "name": "company" },
-    { "name": "entity", "plural": "entities", "description": "an organisation or administrative body that can influence people" },
-    { "name": "inhabitant", "plural": "inhabitants" },
-    { "name": "customer", "plural": "customers", "description": "a person served by a commercial entity" },
+    { "name": "entity", "plural": "entities", "description": "an organisation or administrative body that can influence people",
+      "translations": {
+        "de": {
+          "name": "Entität",
+          "plural": "Entitäten",
+          "description": "eine Organisation oder Verwaltungsstelle, die Menschen beeinflussen kann"
+        },
+        "it": {
+          "name": "entità",
+          "plural": "entità",
+          "description": "un'organizzazione o un ente amministrativo che può influenzare le persone"
+        },
+        "fr": {
+          "name": "entité",
+          "plural": "entités",
+          "description": "une organisation ou un organisme administratif qui peut influencer les personnes"
+        },
+        "es": {
+          "name": "entidad",
+          "plural": "entidades",
+          "description": "una organización o un organismo administrativo que puede influir en las personas"
+        },
+        "zh": {
+          "name": "实体",
+          "plural": "实体",
+          "description": "能够影响人们的组织或行政机构"
+        },
+        "ar": {
+          "name": "كيان",
+          "plural": "كيانات",
+          "description": "منظمة أو هيئة إدارية يمكنها التأثير في الناس"
+        }
+      }
+    },
+    { "name": "inhabitant", "plural": "inhabitants",
+      "translations": {
+        "de": {
+          "name": "Einwohner",
+          "plural": "Einwohner"
+        },
+        "it": {
+          "name": "abitante",
+          "plural": "abitanti"
+        },
+        "fr": {
+          "name": "habitant",
+          "plural": "habitants"
+        },
+        "es": {
+          "name": "habitante",
+          "plural": "habitantes"
+        },
+        "zh": {
+          "name": "居民",
+          "plural": "居民"
+        },
+        "ar": {
+          "name": "ساكن",
+          "plural": "سكان"
+        }
+      }
+    },
+    { "name": "customer", "plural": "customers", "description": "a person served by a commercial entity",
+      "translations": {
+        "de": {
+          "name": "Kunde",
+          "plural": "Kunden",
+          "description": "eine Person, die von einer kommerziellen Entität bedient wird"
+        },
+        "it": {
+          "name": "cliente",
+          "plural": "clienti",
+          "description": "una persona servita da un'entità commerciale"
+        },
+        "fr": {
+          "name": "client",
+          "plural": "clients",
+          "description": "une personne servie par une entité commerciale"
+        },
+        "es": {
+          "name": "cliente",
+          "plural": "clientes",
+          "description": "una persona atendida por una entidad comercial"
+        },
+        "zh": {
+          "name": "客户",
+          "plural": "客户",
+          "description": "由商业实体提供服务的人"
+        },
+        "ar": {
+          "name": "عميل",
+          "plural": "عملاء",
+          "description": "شخص يخدمه كيان تجاري"
+        }
+      }
+    },
     { "name": "person", "plural": "persons", "description": "an individual human being" },
-    { "name": "employed", "description": "holding a job" },
-    { "name": "influenced", "description": "affected by an entity" },
+    { "name": "employed", "description": "holding a job",
+      "translations": {
+        "de": {
+          "name": "erwerbstätig",
+          "description": "eine Arbeitsstelle innehabend"
+        },
+        "it": {
+          "name": "occupato",
+          "description": "che ha un lavoro"
+        },
+        "fr": {
+          "name": "en emploi",
+          "description": "qui occupe un emploi"
+        },
+        "es": {
+          "name": "ocupado",
+          "description": "que tiene un empleo"
+        },
+        "zh": {
+          "name": "就业",
+          "description": "有一份工作"
+        },
+        "ar": {
+          "name": "مشتغل",
+          "description": "يشغل وظيفة"
+        }
+      }
+    },
+    { "name": "influenced", "description": "affected by an entity",
+      "translations": {
+        "de": {
+          "name": "beeinflusst (passiv)",
+          "description": "von einer Entität betroffen"
+        },
+        "it": {
+          "name": "influenzato",
+          "description": "condizionato da un'entità"
+        },
+        "fr": {
+          "name": "influencé",
+          "description": "affecté par une entité"
+        },
+        "es": {
+          "name": "influido",
+          "description": "afectado por una entidad"
+        },
+        "zh": {
+          "name": "受影响",
+          "description": "受某一实体影响"
+        },
+        "ar": {
+          "name": "متأثر",
+          "description": "واقع تحت تأثير كيان ما"
+        }
+      }
+    },
     { "name": "happy", "description": "feeling or showing pleasure or contentment" },
     { "name": "time" },
     { "name": "point", "plural": "points", "description": "a single unit on a scale" },
-    { "name": "impact", "description": "a marked effect or influence" },
+    { "name": "impact", "description": "a marked effect or influence",
+      "translations": {
+        "de": {
+          "name": "Auswirkung",
+          "description": "eine deutliche Wirkung oder ein deutlicher Einfluss"
+        },
+        "it": {
+          "name": "impatto",
+          "description": "un effetto o un'influenza marcati"
+        },
+        "fr": {
+          "name": "impact",
+          "description": "un effet ou une influence marqués"
+        },
+        "es": {
+          "name": "impacto",
+          "description": "un efecto o una influencia notables"
+        },
+        "zh": {
+          "name": "影响力",
+          "description": "显著的效果或影响"
+        },
+        "ar": {
+          "name": "الأثر",
+          "description": "أثر أو تأثير ملحوظ"
+        }
+      }
+    },
     { "name": "factor" },
-    { "name": "HTP" },
-    { "name": "weighted", "description": "scaled by a relative weight" },
-    { "name": "reach", "description": "the number of people exposed to or affected by something" },
+    { "name": "HTP",
+      "translations": {
+        "de": {
+          "name": "HTP"
+        },
+        "it": {
+          "name": "HTP"
+        },
+        "fr": {
+          "name": "HTP"
+        },
+        "es": {
+          "name": "HTP"
+        },
+        "zh": {
+          "name": "HTP"
+        },
+        "ar": {
+          "name": "HTP"
+        }
+      }
+    },
+    { "name": "weighted", "description": "scaled by a relative weight",
+      "translations": {
+        "de": {
+          "name": "gewichtet",
+          "description": "mit einem relativen Gewicht skaliert"
+        },
+        "it": {
+          "name": "ponderato",
+          "description": "scalato in base a un peso relativo"
+        },
+        "fr": {
+          "name": "pondéré",
+          "description": "mis à l'échelle par un poids relatif"
+        },
+        "es": {
+          "name": "ponderado",
+          "description": "escalado por un peso relativo"
+        },
+        "zh": {
+          "name": "加权",
+          "description": "按相对权重缩放"
+        },
+        "ar": {
+          "name": "مرجَّح",
+          "description": "مُعدَّل بوزن نسبي"
+        }
+      }
+    },
+    { "name": "reach", "description": "the number of people exposed to or affected by something",
+      "translations": {
+        "de": {
+          "name": "Reichweite",
+          "description": "die Anzahl der Menschen, die etwas ausgesetzt oder davon betroffen sind"
+        },
+        "it": {
+          "name": "copertura",
+          "description": "il numero di persone esposte a qualcosa o da essa interessate"
+        },
+        "fr": {
+          "name": "portée",
+          "description": "le nombre de personnes exposées à quelque chose ou affectées par celle-ci"
+        },
+        "es": {
+          "name": "alcance",
+          "description": "el número de personas expuestas a algo o afectadas por ello"
+        },
+        "zh": {
+          "name": "覆盖面",
+          "description": "接触或受某事物影响的人数"
+        },
+        "ar": {
+          "name": "مدى الوصول",
+          "description": "عدد الأشخاص المعرَّضين لشيء ما أو المتأثرين به"
+        }
+      }
+    },
     { "name": "average", "description": "the mean value of a set of numbers" },
     { "name": "assumed" },
     { "name": "2025", "type": "time" },
@@ -34,30 +316,474 @@
   ],
   "triples": [
     { "name": "Zurich Insurance", "from": "Zurich", "verb": "is a", "to": "company" },
-    { "name": "city of Zurich", "from": "city", "verb": "of", "to": "Zurich", "description": "the municipality of Zurich, the largest city of Switzerland" },
-    { "name": "canton of Zurich", "from": "canton", "verb": "of", "to": "Zurich", "description": "the most populous canton of Switzerland" },
-    { "name": "city of Zurich workplaces", "from": "workplace", "verb": "of", "to": "city of Zurich", "description": "the city of Zurich seen as an employer location, hosting the jobs within the municipality including commuters" },
-    { "name": "employed person", "from": "person", "verb": "kind of", "to": "employed", "description": "a person holding a job located in the place, residents and commuters alike" },
-    { "name": "person influenced", "from": "person", "verb": "kind of", "to": "influenced", "description": "the number of people an entity influences, inhabitants for a region, customers for a company or employed persons for a workplace" },
-    { "name": "time point", "from": "point", "verb": "is measure type for", "to": "time", "description": "a value multiplied by the time" },
-    { "name": "happy time point", "from": "happy", "verb": "and", "to": "time point", "type": "measure_unit", "description": "HTP, the UN DALY index extended to the lowest two levels of the Maslow pyramid" },
-    { "name": "impact factor", "from": "factor", "verb": "of", "to": "impact", "description": "a factor expressing the strength of an impact" },
-    { "name": "", "from": "impact factor", "verb": "on", "to": "HTP", "type": "percent", "description": "the share of one person's happy time points that the entity influences" },
-    { "name": "weighted reach", "from": "reach", "verb": "kind of", "to": "weighted", "description": "a reach scaled by a relative weight" },
-    { "name": "impact weighted reach", "from": "weighted reach", "verb": "of", "to": "impact", "description": "persons influenced multiplied by the impact factor on HTP, expressed in HTP-units" },
-    { "name": "average impact weighted reach", "from": "impact weighted reach", "verb": "kind of", "to": "average", "description": "the mean impact weighted reach across the listed entities" },
+    { "name": "city of Zurich", "from": "city", "verb": "of", "to": "Zurich", "description": "the municipality of Zurich, the largest city of Switzerland",
+      "translations": {
+        "de": {
+          "name": "Stadt Zürich",
+          "description": "die Gemeinde Zürich, die größte Stadt der Schweiz"
+        },
+        "it": {
+          "name": "città di Zurigo",
+          "description": "il comune di Zurigo, la città più grande della Svizzera"
+        },
+        "fr": {
+          "name": "ville de Zurich",
+          "description": "la commune de Zurich, la plus grande ville de Suisse"
+        },
+        "es": {
+          "name": "ciudad de Zúrich",
+          "description": "el municipio de Zúrich, la ciudad más grande de Suiza"
+        },
+        "zh": {
+          "name": "苏黎世市",
+          "description": "苏黎世市镇，瑞士最大的城市"
+        },
+        "ar": {
+          "name": "مدينة زيورخ",
+          "description": "بلدية زيورخ، أكبر مدينة في سويسرا"
+        }
+      }
+    },
+    { "name": "canton of Zurich", "from": "canton", "verb": "of", "to": "Zurich", "description": "the most populous canton of Switzerland",
+      "translations": {
+        "de": {
+          "name": "Kanton Zürich",
+          "description": "der bevölkerungsreichste Kanton der Schweiz"
+        },
+        "it": {
+          "name": "cantone di Zurigo",
+          "description": "il cantone più popoloso della Svizzera"
+        },
+        "fr": {
+          "name": "canton de Zurich",
+          "description": "le canton le plus peuplé de Suisse"
+        },
+        "es": {
+          "name": "cantón de Zúrich",
+          "description": "el cantón más poblado de Suiza"
+        },
+        "zh": {
+          "name": "苏黎世州",
+          "description": "瑞士人口最多的州"
+        },
+        "ar": {
+          "name": "كانتون زيورخ",
+          "description": "أكثر الكانتونات السويسرية سكانًا"
+        }
+      }
+    },
+    { "name": "city of Zurich workplaces", "from": "workplace", "verb": "of", "to": "city of Zurich", "description": "the city of Zurich seen as an employer location, hosting the jobs within the municipality including commuters",
+      "translations": {
+        "de": {
+          "name": "Arbeitsstätten der Stadt Zürich",
+          "description": "die Stadt Zürich als Arbeitgeberstandort betrachtet, mit den Arbeitsplätzen innerhalb der Gemeinde einschließlich der Pendler"
+        },
+        "it": {
+          "name": "luoghi di lavoro della città di Zurigo",
+          "description": "la città di Zurigo vista come sede di datori di lavoro, che ospita i posti di lavoro all'interno del comune, pendolari compresi"
+        },
+        "fr": {
+          "name": "lieux de travail de la ville de Zurich",
+          "description": "la ville de Zurich considérée comme lieu d'emploi, accueillant les emplois de la commune, pendulaires compris"
+        },
+        "es": {
+          "name": "lugares de trabajo de la ciudad de Zúrich",
+          "description": "la ciudad de Zúrich vista como lugar de empleo, que alberga los puestos de trabajo dentro del municipio, incluidas las personas que se desplazan a diario"
+        },
+        "zh": {
+          "name": "苏黎世市工作场所",
+          "description": "作为雇主所在地的苏黎世市，容纳该市镇内的工作岗位，包括通勤者"
+        },
+        "ar": {
+          "name": "أماكن العمل في مدينة زيورخ",
+          "description": "مدينة زيورخ بوصفها موقعًا لأصحاب العمل، تضم الوظائف داخل البلدية بما في ذلك المتنقلون يوميًا"
+        }
+      }
+    },
+    { "name": "employed person", "from": "person", "verb": "kind of", "to": "employed", "description": "a person holding a job located in the place, residents and commuters alike",
+      "translations": {
+        "de": {
+          "name": "erwerbstätige Person",
+          "description": "eine Person mit einer Arbeitsstelle am Ort, Einwohner und Pendler gleichermaßen"
+        },
+        "it": {
+          "name": "persona occupata",
+          "description": "una persona che ha un lavoro situato nel luogo, residenti e pendolari allo stesso modo"
+        },
+        "fr": {
+          "name": "personne en emploi",
+          "description": "une personne occupant un emploi situé dans le lieu, résidents et pendulaires confondus"
+        },
+        "es": {
+          "name": "persona ocupada",
+          "description": "una persona que tiene un empleo ubicado en el lugar, tanto residentes como personas que se desplazan a diario"
+        },
+        "zh": {
+          "name": "就业人员",
+          "description": "在该地拥有工作的人，居民和通勤者均包括在内"
+        },
+        "ar": {
+          "name": "شخص مشتغل",
+          "description": "شخص يشغل وظيفة تقع في المكان، سواء من السكان أو من المتنقلين يوميًا"
+        }
+      }
+    },
+    { "name": "person influenced", "from": "person", "verb": "kind of", "to": "influenced", "description": "the number of people an entity influences, inhabitants for a region, customers for a company or employed persons for a workplace",
+      "translations": {
+        "de": {
+          "name": "beeinflusste Person",
+          "description": "die Anzahl der Menschen, die eine Entität beeinflusst, Einwohner bei einer Region, Kunden bei einem Unternehmen oder erwerbstätige Personen bei einer Arbeitsstätte"
+        },
+        "it": {
+          "name": "persona influenzata",
+          "description": "il numero di persone che un'entità influenza, abitanti per una regione, clienti per un'azienda o persone occupate per un luogo di lavoro"
+        },
+        "fr": {
+          "name": "personne influencée",
+          "description": "le nombre de personnes qu'une entité influence, habitants pour une région, clients pour une entreprise ou personnes en emploi pour un lieu de travail"
+        },
+        "es": {
+          "name": "persona influida",
+          "description": "el número de personas en las que influye una entidad, habitantes en el caso de una región, clientes en el de una empresa o personas ocupadas en el de un lugar de trabajo"
+        },
+        "zh": {
+          "name": "受影响人员",
+          "description": "某一实体所影响的人数，对地区而言为居民，对公司而言为客户，对工作场所而言为就业人员"
+        },
+        "ar": {
+          "name": "شخص متأثر",
+          "description": "عدد الأشخاص الذين يؤثر فيهم كيان ما، السكان بالنسبة إلى منطقة، والعملاء بالنسبة إلى شركة، والأشخاص المشتغلون بالنسبة إلى مكان عمل"
+        }
+      }
+    },
+    { "name": "time point", "from": "point", "verb": "is measure type for", "to": "time", "description": "a value multiplied by the time",
+      "translations": {
+        "de": {
+          "name": "zeitgewichteter Punkt",
+          "description": "ein Wert multipliziert mit der Zeit"
+        },
+        "it": {
+          "name": "punto ponderato nel tempo",
+          "description": "un valore moltiplicato per il tempo"
+        },
+        "fr": {
+          "name": "point pondéré par le temps",
+          "description": "une valeur multipliée par le temps"
+        },
+        "es": {
+          "name": "punto ponderado por el tiempo",
+          "description": "un valor multiplicado por el tiempo"
+        },
+        "zh": {
+          "name": "时间加权点",
+          "description": "乘以时间的数值"
+        },
+        "ar": {
+          "name": "نقطة مرجحة زمنيًا",
+          "description": "قيمة مضروبة في الزمن"
+        }
+      }
+    },
+    { "name": "happy time point", "from": "happy", "verb": "and", "to": "time point", "type": "measure_unit", "description": "HTP, the UN DALY index extended to the lowest two levels of the Maslow pyramid",
+      "translations": {
+        "de": {
+          "name": "zeitgewichteter Glückspunkt",
+          "description": "HTP, der DALY-Index der UN, erweitert um die untersten zwei Ebenen der Maslowschen Bedürfnispyramide"
+        },
+        "it": {
+          "name": "punto di felicità ponderato nel tempo",
+          "description": "HTP, l'indice DALY dell'ONU esteso ai due livelli più bassi della piramide di Maslow"
+        },
+        "fr": {
+          "name": "point de bonheur pondéré par le temps",
+          "description": "HTP, l'indice DALY de l'ONU étendu aux deux niveaux inférieurs de la pyramide de Maslow"
+        },
+        "es": {
+          "name": "punto de felicidad ponderado por el tiempo",
+          "description": "HTP, el índice DALY de la ONU ampliado a los dos niveles inferiores de la pirámide de Maslow"
+        },
+        "zh": {
+          "name": "时间加权快乐点",
+          "description": "HTP，即扩展到马斯洛金字塔最低两个层次的联合国 DALY 指数"
+        },
+        "ar": {
+          "name": "نقطة سعادة مرجحة زمنيًا",
+          "description": "HTP، وهو مؤشر DALY التابع للأمم المتحدة موسعًا ليشمل المستويين الأدنيين من هرم ماسلو"
+        }
+      }
+    },
+    { "name": "impact factor", "from": "factor", "verb": "of", "to": "impact", "description": "a factor expressing the strength of an impact",
+      "translations": {
+        "de": {
+          "name": "Wirkungsfaktor",
+          "description": "ein Faktor, der die Stärke einer Auswirkung ausdrückt"
+        },
+        "it": {
+          "name": "fattore d'impatto",
+          "description": "un fattore che esprime la forza di un impatto"
+        },
+        "fr": {
+          "name": "facteur d'impact",
+          "description": "un facteur exprimant la force d'un impact"
+        },
+        "es": {
+          "name": "factor de impacto",
+          "description": "un factor que expresa la intensidad de un impacto"
+        },
+        "zh": {
+          "name": "影响因子",
+          "description": "表示影响强度的因子"
+        },
+        "ar": {
+          "name": "عامل الأثر",
+          "description": "عامل يعبّر عن قوة الأثر"
+        }
+      }
+    },
+    { "name": "", "from": "impact factor", "verb": "on", "to": "HTP", "type": "percent", "description": "the share of one person's happy time points that the entity influences",
+      "translations": {
+        "de": {
+          "description": "der Anteil der zeitgewichteten Glückspunkte einer Person, den die Entität beeinflusst"
+        },
+        "it": {
+          "description": "la quota dei punti di felicità ponderati nel tempo di una persona che l'entità influenza"
+        },
+        "fr": {
+          "description": "la part des points de bonheur pondérés par le temps d'une personne que l'entité influence"
+        },
+        "es": {
+          "description": "la proporción de los puntos de felicidad ponderados por el tiempo de una persona en la que influye la entidad"
+        },
+        "zh": {
+          "description": "该实体所影响的一个人的时间加权快乐点所占份额"
+        },
+        "ar": {
+          "description": "حصة نقاط السعادة المرجحة زمنيًا لشخص واحد التي يؤثر فيها الكيان"
+        }
+      }
+    },
+    { "name": "weighted reach", "from": "reach", "verb": "kind of", "to": "weighted", "description": "a reach scaled by a relative weight",
+      "translations": {
+        "de": {
+          "name": "gewichtete Reichweite",
+          "description": "eine mit einem relativen Gewicht skalierte Reichweite"
+        },
+        "it": {
+          "name": "copertura ponderata",
+          "description": "una copertura scalata in base a un peso relativo"
+        },
+        "fr": {
+          "name": "portée pondérée",
+          "description": "une portée mise à l'échelle par un poids relatif"
+        },
+        "es": {
+          "name": "alcance ponderado",
+          "description": "un alcance escalado por un peso relativo"
+        },
+        "zh": {
+          "name": "加权覆盖面",
+          "description": "按相对权重缩放的覆盖面"
+        },
+        "ar": {
+          "name": "مدى الوصول المرجَّح",
+          "description": "مدى وصول مُعدَّل بوزن نسبي"
+        }
+      }
+    },
+    { "name": "impact weighted reach", "from": "weighted reach", "verb": "of", "to": "impact", "description": "persons influenced multiplied by the impact factor on HTP, expressed in HTP-units",
+      "translations": {
+        "de": {
+          "name": "wirkungsgewichtete Reichweite",
+          "description": "beeinflusste Personen multipliziert mit dem Wirkungsfaktor auf HTP, ausgedrückt in HTP-Einheiten"
+        },
+        "it": {
+          "name": "copertura ponderata per impatto",
+          "description": "persone influenzate moltiplicate per il fattore d'impatto su HTP, espresso in unità HTP"
+        },
+        "fr": {
+          "name": "portée pondérée par l'impact",
+          "description": "personnes influencées multipliées par le facteur d'impact sur HTP, exprimé en unités HTP"
+        },
+        "es": {
+          "name": "alcance ponderado por impacto",
+          "description": "personas influidas multiplicadas por el factor de impacto sobre HTP, expresado en unidades HTP"
+        },
+        "zh": {
+          "name": "影响加权覆盖面",
+          "description": "受影响人员乘以对 HTP 的影响因子，以 HTP 单位表示"
+        },
+        "ar": {
+          "name": "مدى الوصول المرجَّح بالأثر",
+          "description": "الأشخاص المتأثرون مضروبين في عامل الأثر على HTP، معبرًا عنه بوحدات HTP"
+        }
+      }
+    },
+    { "name": "average impact weighted reach", "from": "impact weighted reach", "verb": "kind of", "to": "average", "description": "the mean impact weighted reach across the listed entities",
+      "translations": {
+        "de": {
+          "name": "durchschnittliche wirkungsgewichtete Reichweite",
+          "description": "die mittlere wirkungsgewichtete Reichweite über die aufgeführten Entitäten"
+        },
+        "it": {
+          "name": "copertura media ponderata per impatto",
+          "description": "la copertura media ponderata per impatto tra le entità elencate"
+        },
+        "fr": {
+          "name": "portée moyenne pondérée par l'impact",
+          "description": "la portée moyenne pondérée par l'impact des entités listées"
+        },
+        "es": {
+          "name": "alcance medio ponderado por impacto",
+          "description": "el alcance medio ponderado por impacto de las entidades enumeradas"
+        },
+        "zh": {
+          "name": "平均影响加权覆盖面",
+          "description": "所列实体的影响加权覆盖面的平均值"
+        },
+        "ar": {
+          "name": "متوسط مدى الوصول المرجَّح بالأثر",
+          "description": "متوسط مدى الوصول المرجَّح بالأثر عبر الكيانات المدرجة"
+        }
+      }
+    },
     { "name": "", "from": "city of Zurich", "verb": "is a", "to": "entity" },
     { "name": "", "from": "canton of Zurich", "verb": "is a", "to": "entity" },
     { "name": "", "from": "Zurich Insurance", "verb": "is a", "to": "entity" },
     { "name": "", "from": "city of Zurich workplaces", "verb": "is a", "to": "entity" }
   ],
   "sources": [
-    { "name": "Statistical Office Switzerland", "url": "https://www.bfs.admin.ch" },
-    { "name": "canton of Zurich Statistics", "url": "https://www.zh.ch/de/politik-staat/statistik-daten.html" },
-    { "name": "Statistik Stadt Zuerich STATENT", "url": "https://www.stadt-zuerich.ch/de/politik-und-verwaltung/statistik-und-daten/daten/wirtschaft/unternehmen/unternehmen-und-branchen.html" },
-    { "name": "Zurich Insurance Annual Report 2024", "url": "https://www.zurich.com/annual-report-2024" },
-    { "name": "WHO Global Burden of Disease", "url": "https://www.who.int/data/gho" },
-    { "name": "World Happiness Report", "url": "https://worldhappiness.report" }
+    { "name": "Statistical Office Switzerland", "url": "https://www.bfs.admin.ch",
+      "translations": {
+        "de": {
+          "name": "Bundesamt für Statistik (Schweiz)"
+        },
+        "it": {
+          "name": "Ufficio federale di statistica (Svizzera)"
+        },
+        "fr": {
+          "name": "Office fédéral de la statistique (Suisse)"
+        },
+        "es": {
+          "name": "Oficina Federal de Estadística (Suiza)"
+        },
+        "zh": {
+          "name": "瑞士联邦统计局"
+        },
+        "ar": {
+          "name": "المكتب الفدرالي للإحصاء (سويسرا)"
+        }
+      }
+    },
+    { "name": "canton of Zurich Statistics", "url": "https://www.zh.ch/de/politik-staat/statistik-daten.html",
+      "translations": {
+        "de": {
+          "name": "Statistik Kanton Zürich"
+        },
+        "it": {
+          "name": "Statistica del Cantone di Zurigo"
+        },
+        "fr": {
+          "name": "Statistique du canton de Zurich"
+        },
+        "es": {
+          "name": "Estadística del cantón de Zúrich"
+        },
+        "zh": {
+          "name": "苏黎世州统计"
+        },
+        "ar": {
+          "name": "إحصاءات كانتون زيورخ"
+        }
+      }
+    },
+    { "name": "Statistik Stadt Zuerich STATENT", "url": "https://www.stadt-zuerich.ch/de/politik-und-verwaltung/statistik-und-daten/daten/wirtschaft/unternehmen/unternehmen-und-branchen.html",
+      "translations": {
+        "de": {
+          "name": "Statistik Stadt Zürich STATENT"
+        },
+        "it": {
+          "name": "Statistica della città di Zurigo STATENT"
+        },
+        "fr": {
+          "name": "Statistique de la ville de Zurich STATENT"
+        },
+        "es": {
+          "name": "Estadística de la ciudad de Zúrich STATENT"
+        },
+        "zh": {
+          "name": "苏黎世市统计 STATENT"
+        },
+        "ar": {
+          "name": "إحصاءات مدينة زيورخ STATENT"
+        }
+      }
+    },
+    { "name": "Zurich Insurance Annual Report 2024", "url": "https://www.zurich.com/annual-report-2024",
+      "translations": {
+        "de": {
+          "name": "Geschäftsbericht 2024 der Zurich Insurance"
+        },
+        "it": {
+          "name": "Relazione annuale 2024 di Zurich Insurance"
+        },
+        "fr": {
+          "name": "Rapport annuel 2024 de Zurich Insurance"
+        },
+        "es": {
+          "name": "Informe anual 2024 de Zurich Insurance"
+        },
+        "zh": {
+          "name": "Zurich Insurance 2024 年年度报告"
+        },
+        "ar": {
+          "name": "التقرير السنوي 2024 لـ Zurich Insurance"
+        }
+      }
+    },
+    { "name": "WHO Global Burden of Disease", "url": "https://www.who.int/data/gho",
+      "translations": {
+        "de": {
+          "name": "WHO Globale Krankheitslast"
+        },
+        "it": {
+          "name": "OMS Carico globale di malattia"
+        },
+        "fr": {
+          "name": "OMS Charge mondiale de morbidité"
+        },
+        "es": {
+          "name": "OMS Carga mundial de morbilidad"
+        },
+        "zh": {
+          "name": "世卫组织全球疾病负担"
+        },
+        "ar": {
+          "name": "منظمة الصحة العالمية - العبء العالمي للأمراض"
+        }
+      }
+    },
+    { "name": "World Happiness Report", "url": "https://worldhappiness.report",
+      "translations": {
+        "de": {
+          "name": "Weltglücksbericht"
+        },
+        "it": {
+          "name": "Rapporto mondiale sulla felicità"
+        },
+        "fr": {
+          "name": "Rapport mondial sur le bonheur"
+        },
+        "es": {
+          "name": "Informe Mundial de la Felicidad"
+        },
+        "zh": {
+          "name": "世界幸福报告"
+        },
+        "ar": {
+          "name": "تقرير السعادة العالمي"
+        }
+      }
+    }
   ],
   "references": [
     { "from_phrase": "Zurich Insurance", "name": "Q680524", "type": "wikidata" }
@@ -129,13 +855,65 @@
       "name": "impact weighted reach calculation",
       "description": "multiply the number of persons influenced by the impact factor on the happy time points",
       "expression": "\"impact weighted reach\" = \"person influenced\" * \"impact factor on HTP\"",
-      "assigned_word": "person influenced"
+      "assigned_word": "person influenced",
+      "translations": {
+        "de": {
+          "name": "Berechnung der wirkungsgewichteten Reichweite",
+          "description": "die Anzahl der beeinflussten Personen mit dem Wirkungsfaktor auf die zeitgewichteten Glückspunkte multiplizieren"
+        },
+        "it": {
+          "name": "calcolo della copertura ponderata per impatto",
+          "description": "moltiplicare il numero di persone influenzate per il fattore d'impatto sui punti di felicità ponderati nel tempo"
+        },
+        "fr": {
+          "name": "calcul de la portée pondérée par l'impact",
+          "description": "multiplier le nombre de personnes influencées par le facteur d'impact sur les points de bonheur pondérés par le temps"
+        },
+        "es": {
+          "name": "cálculo del alcance ponderado por impacto",
+          "description": "multiplicar el número de personas influidas por el factor de impacto sobre los puntos de felicidad ponderados por el tiempo"
+        },
+        "zh": {
+          "name": "影响加权覆盖面计算",
+          "description": "将受影响人数乘以对时间加权快乐点的影响因子"
+        },
+        "ar": {
+          "name": "حساب مدى الوصول المرجَّح بالأثر",
+          "description": "ضرب عدد الأشخاص المتأثرين في عامل الأثر على نقاط السعادة المرجحة زمنيًا"
+        }
+      }
     },
     {
       "name": "average impact weighted reach calculation",
       "description": "mean of the impact weighted reach across the four Zurich entities",
       "expression": "\"average impact weighted reach\" = sum( \"impact weighted reach\" ) / count( \"entity\" )",
-      "assigned_word": "impact weighted reach"
+      "assigned_word": "impact weighted reach",
+      "translations": {
+        "de": {
+          "name": "Berechnung der durchschnittlichen wirkungsgewichteten Reichweite",
+          "description": "Mittelwert der wirkungsgewichteten Reichweite über die vier Zürcher Entitäten"
+        },
+        "it": {
+          "name": "calcolo della copertura media ponderata per impatto",
+          "description": "media della copertura ponderata per impatto tra le quattro entità di Zurigo"
+        },
+        "fr": {
+          "name": "calcul de la portée moyenne pondérée par l'impact",
+          "description": "moyenne de la portée pondérée par l'impact des quatre entités zurichoises"
+        },
+        "es": {
+          "name": "cálculo del alcance medio ponderado por impacto",
+          "description": "media del alcance ponderado por impacto de las cuatro entidades de Zúrich"
+        },
+        "zh": {
+          "name": "平均影响加权覆盖面计算",
+          "description": "苏黎世四个实体的影响加权覆盖面的平均值"
+        },
+        "ar": {
+          "name": "حساب متوسط مدى الوصول المرجَّح بالأثر",
+          "description": "متوسط مدى الوصول المرجَّح بالأثر عبر كيانات زيورخ الأربعة"
+        }
+      }
     }
   ],
   "results": [

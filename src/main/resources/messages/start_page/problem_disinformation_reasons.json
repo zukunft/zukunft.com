@@ -334,7 +334,13 @@
       "from": "interference",
       "verb": "in",
       "to": "election",
-      "description": "the attempt of a foreign or domestic actor to influence the voters of an election with false or misleading content"
+      "description": "the attempt of a foreign or domestic actor to influence the voters of an election with false or misleading content",
+      "translations": {
+        "de": {
+          "name": "Wahlbeeinflussung",
+          "description": "der Versuch eines ausländischen oder inländischen Akteurs, die Wählenden einer Wahl mit falschen oder irreführenden Inhalten zu beeinflussen"
+        }
+      }
     },
     {
       "name": "false news",

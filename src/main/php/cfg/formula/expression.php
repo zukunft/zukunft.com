@@ -151,6 +151,7 @@ include_once paths::MODEL_VERB . 'verb.php';
 include_once paths::MODEL_USER . 'user.php';
 include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::SHARED_CONST . 'chars.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_HELPER . 'Message.php';
 include_once paths::SHARED_TYPES . 'phrase_types.php';
@@ -174,6 +175,7 @@ use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\shared\calc\expression as shared_expression;
 use Zukunft\ZukunftCom\main\php\shared\const\chars;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\helper\Message;
 use Zukunft\ZukunftCom\main\php\shared\library;
@@ -201,6 +203,8 @@ class expression extends shared_expression
 
     public ?formula $frm = null; // the repeated formula object for database saving of the elements
     public user $usr; // to get the user settings for the conversion
+    // the language of the term names of the user text e.g. German for a formula typed in German
+    private int $lan_id = languages::DEFAULT_ID;
 
 
     /*
@@ -214,6 +218,34 @@ class expression extends shared_expression
         $this->usr = $frm->get_user();
         // empty for a formula given only by its id e.g. by an update put message, whose name the fill adds later
         $this->frm_name = $frm->name() ?? '';
+    }
+
+    /**
+     * the local message of a conversion in the language of the conversion,
+     * so that a term that the conversion reads by its name or id is read in this language
+     * @return user_message an empty message to collect the problems of one conversion
+     */
+    protected function conversion_msg(): user_message
+    {
+        $conv_msg = new user_message(); // a buffer of one conversion, merged by ref_text and user_text of the parent
+        $conv_msg->lan_id = $this->lan_id;
+        return $conv_msg;
+    }
+
+
+    /*
+     * set and get
+     */
+
+    /**
+     * set the language of the term names of the user text before the conversion
+     * e.g. German for a formula that a user has typed in German or that is shown in German;
+     * the reference text is the same in all languages, because it uses the term ids
+     * @param int $lan_id the database id of the language e.g. $msg->lan_id
+     */
+    function set_language(int $lan_id): void
+    {
+        $this->lan_id = $lan_id;
     }
 
 
@@ -1187,16 +1219,74 @@ class expression extends shared_expression
 
     protected function get_verb_symbol(string $name, user_message|Message $msg): string
     {
-        $vrb = new verb;
-        $vrb->set_user($this->usr);
-        $vrb->load_by_name($name, $msg);
-        if ($vrb->id > 0) {
-            $db_sym = chars::VERB_START . $vrb->id . chars::VERB_END;
+        if ($this->message_language($msg) != languages::DEFAULT_ID) {
+            $vrb_id = $this->verb_id_by_name($name, $msg);
+        } else {
+            $vrb = new verb;
+            $vrb->set_user($this->usr);
+            $vrb->load_by_name($name, $msg);
+            $vrb_id = $vrb->id;
+        }
+        if ($vrb_id > 0) {
+            $db_sym = chars::VERB_START . $vrb_id . chars::VERB_END;
             log_debug('found verb "' . $db_sym . '" for "' . $name . '"');
         } else {
             $db_sym = '';
         }
         return $db_sym;
+    }
+
+    /**
+     * the verb with the given name in the language of the message, because a verb has no user rows, so its name
+     * in a language is the text of the translation file; like the load of a word by name in a language the names
+     * in the language are matched first and only then the default names, so "von" and "of" both find the verb "of"
+     * in German and a name in the language wins over the same default name of another verb
+     * (docs/llm/log/2026-12-09_language_L4e.md, follow-up)
+     * public just for testing
+     *
+     * @param string $name the name of the verb in the language or in the default language e.g. "von" or "of"
+     * @param user_message|Message $msg with the language of the conversion
+     * @return int the id of the verb or zero if no verb has the name in the language or in the default language
+     */
+    function verb_id_by_name(string $name, user_message|Message $msg): int
+    {
+        global $sys;
+
+        $result = 0;
+        if ($this->has_verb_list()) {
+            foreach ([$this->message_language($msg), languages::DEFAULT_ID] as $lan_id) {
+                if ($result == 0) {
+                    $vrb_id = array_search($name, $sys->typ_lst->vrb->names_in_language($lan_id), true);
+                    if ($vrb_id !== false) {
+                        $result = $vrb_id;
+                    }
+                }
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param user_message|Message $msg the message of the conversion or a message without language
+     * @return int the database id of the language of the message or the default language
+     */
+    private function message_language(user_message|Message $msg): int
+    {
+        $lan_id = languages::DEFAULT_ID;
+        if ($msg instanceof user_message) {
+            $lan_id = $msg->lan_id;
+        }
+        return $lan_id;
+    }
+
+    /**
+     * @return bool true if the verbs of the pod with their translation files are loaded, which the names of the
+     *              verbs in a language need
+     */
+    private function has_verb_list(): bool
+    {
+        global $sys;
+        return $sys?->typ_lst?->vrb != null;
     }
 
     protected function load_word(int $id, user_message|Message $msg): ?word
@@ -1232,11 +1322,19 @@ class expression extends shared_expression
     protected
     function load_verb(int $id, user_message|Message $msg): ?verb
     {
+        global $sys;
+
         $vrb = new verb();
         $vrb->set_user($this->usr);
         $vrb->load_by_id($id, $msg);
         if ($vrb->id == 0) {
             $vrb = null;
+        } elseif ($this->message_language($msg) != languages::DEFAULT_ID and $this->has_verb_list()) {
+            // a verb has no user rows, so its name in the language is the text of the translation file
+            $name_lan = $sys->typ_lst->vrb->name_in_language($id, $msg->lan_id, $msg);
+            if ($name_lan != '') {
+                $vrb->set_name($name_lan);
+            }
         }
         return $vrb;
     }

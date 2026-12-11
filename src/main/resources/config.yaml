@@ -285,50 +285,210 @@ zukunft.com:
             sys-conf-value: "To be able to change data in this version {version}, please"
             tooltip-comment: "the text above the signup and the login button of the start page (index.html); {version} is replaced by the version of version.txt"
           pinned views:
-            tooltip-comment: "the views linked below the welcome text and above the search text of the start page (index.html), one paragraph per view with its name as the link and its tooltip in the line below; the key is the url name for direct typing e.g. zukunft.com/pv; with an empty url, which is not saved as a value, the test run creates the url from the view name and the phrase name, because their ids differ by pod; the description of the pinned view of the start view (problems) is shown by the start view above its table"
+            tooltip-comment: "the views linked below the welcome text and above the search text of the start page (index.html), one paragraph per view with its name as the link and its tooltip in the line below; the key is the url name for direct typing e.g. zukunft.com/pv; with an empty url, which is not saved as a value, the test run creates the url from the view name and the phrase name, because their ids differ by pod; the description of the pinned view of the start view (problems) is shown by the start view above its table; languages lists the code ids of the languages whose start page links the view e.g. de for index_de.html, with the name, the tooltip and the description in English in the view itself and in each other language below its code id"
             problems:
+              languages: "en, de, it, fr, es, zh, ar"
               url: "/http/view.php?m=1&dla=table_chart"
               view name: ""
               phrase name: ""
               name: "Global problems"
               tooltip: "the global issues that are expected to cause the damage with the suggested solution to solve the problem"
               description: "This is a priority list of the biggest global issues to solve. You can adjust the underlying assumptions if you think, this list is not correct by digging into the calculations and change the numbers. At the moment you first need to login so that your assumption can be saved without direct influencing the list for other users. if you think, the list is fine, the suggestion is to help solving the issues with the suggested solutions."
+              de:
+                name: "Globale Probleme"
+                tooltip: "die globalen Probleme, die voraussichtlich die Schäden verursachen, mit der vorgeschlagenen Lösung des Problems"
+                description: "Dies ist eine Prioritätenliste der größten globalen Probleme, die gelöst werden sollten. Wenn Sie denken, dass diese Liste nicht stimmt, können Sie die zugrunde liegenden Annahmen anpassen, indem Sie sich die Berechnungen genauer ansehen und die Zahlen ändern. Im Moment müssen Sie sich zuerst anmelden, damit Ihre Annahme gespeichert werden kann, ohne die Liste für andere Benutzer direkt zu beeinflussen. Wenn Sie die Liste für richtig halten, ist der Vorschlag, bei der Lösung der Probleme mit den vorgeschlagenen Lösungen zu helfen."
+              it:
+                name: "Problemi globali"
+                tooltip: "i problemi globali che si prevede causino i danni, con la soluzione proposta per risolvere il problema"
+                description: "Questo è un elenco di priorità dei maggiori problemi globali da risolvere. Se ritiene che questo elenco non sia corretto, può modificare le ipotesi alla base approfondendo i calcoli e cambiando i numeri. Al momento deve prima effettuare l'accesso, in modo che la Sua ipotesi possa essere salvata senza influenzare direttamente l'elenco per gli altri utenti. Se ritiene che l'elenco sia corretto, il suggerimento è di aiutare a risolvere i problemi con le soluzioni proposte."
+              fr:
+                name: "Problèmes mondiaux"
+                tooltip: "les problèmes mondiaux qui devraient causer les dommages, avec la solution proposée pour résoudre le problème"
+                description: "Ceci est une liste de priorités des plus grands problèmes mondiaux à résoudre. Si vous pensez que cette liste n'est pas correcte, vous pouvez ajuster les hypothèses sous-jacentes en examinant les calculs de plus près et en modifiant les chiffres. Pour le moment, vous devez d'abord vous connecter, afin que votre hypothèse puisse être enregistrée sans influencer directement la liste des autres utilisateurs. Si vous pensez que la liste est correcte, nous vous suggérons d'aider à résoudre les problèmes avec les solutions proposées."
+              es:
+                name: "Problemas globales"
+                tooltip: "los problemas globales que se prevé que causen los daños, con la solución propuesta para resolver el problema"
+                description: "Esta es una lista de prioridades de los mayores problemas globales por resolver. Si cree que esta lista no es correcta, puede ajustar las hipótesis subyacentes examinando los cálculos con más detalle y cambiando los números. Por el momento, primero debe iniciar sesión para que su hipótesis pueda guardarse sin influir directamente en la lista de los demás usuarios. Si cree que la lista es correcta, le sugerimos que ayude a resolver los problemas con las soluciones propuestas."
+              zh:
+                name: "全球性问题"
+                tooltip: "预计会造成损害的全球性问题，以及解决这些问题的建议方案"
+                description: "这是一份需要解决的最大全球性问题的优先级列表。如果您认为这份列表不正确，可以深入查看计算过程并修改数字，以调整其背后的假设。目前您需要先登录，这样您的假设才能被保存，而不会直接影响其他用户看到的列表。如果您认为这份列表没有问题，建议您通过所建议的解决方案帮助解决这些问题。"
+              ar:
+                name: "المشكلات العالمية"
+                tooltip: "المشكلات العالمية التي يُتوقع أن تسبب الأضرار، مع الحل المقترح لحل المشكلة"
+                description: "هذه قائمة أولويات بأكبر المشكلات العالمية التي يجب حلها. إذا كنت تعتقد أن هذه القائمة غير صحيحة، يمكنك تعديل الافتراضات التي تقوم عليها من خلال التعمق في الحسابات وتغيير الأرقام. في الوقت الحالي، عليك تسجيل الدخول أولًا حتى يمكن حفظ افتراضك دون التأثير المباشر على القائمة بالنسبة للمستخدمين الآخرين. إذا كنت تعتقد أن القائمة صحيحة، فإننا نقترح عليك المساعدة في حل هذه المشكلات بالحلول المقترحة."
             pv:
+              languages: "en, de, it, fr, es, zh, ar"
               url: ""
               view name: "Calculator"
               phrase name: "example PV installation"
               name: "PV and climate"
               tooltip: "calculate the effects of a local photovoltaic installation on the climate gas emissions"
+              de:
+                name: "PV und Klima"
+                tooltip: "die Auswirkungen einer lokalen Photovoltaikanlage auf die Emissionen der Klimagase berechnen"
+              it:
+                name: "FV e clima"
+                tooltip: "calcola gli effetti di un impianto fotovoltaico locale sulle emissioni di gas climalteranti"
+              fr:
+                name: "PV et climat"
+                tooltip: "calculer les effets d'une installation photovoltaïque locale sur les émissions de gaz à effet de serre"
+              es:
+                name: "FV y clima"
+                tooltip: "calcular los efectos de una instalación fotovoltaica local en las emisiones de gases de efecto invernadero"
+              zh:
+                name: "光伏与气候"
+                tooltip: "计算本地光伏设备对气候气体排放的影响"
+              ar:
+                name: "الطاقة الكهروضوئية والمناخ"
+                tooltip: "حساب آثار منشأة كهروضوئية محلية على انبعاثات الغازات المؤثرة في المناخ"
             nnp:
+              languages: "en, es, zh, ar"
               url: ""
               view name: "Calculator"
               phrase name: "new NPP vote 2027"
               name: "new CH npp"
               tooltip: "calculate if Switzerland should allow to build new nuclear power plant or not. Advanced users can use the editor (in the edit menu) to adjust all parameters or create a new decision page using e.g. an LLM chatbot and verify the results using zukunft.com."
+              es:
+                name: "nueva central nuclear CH"
+                tooltip: "calcular si Suiza debería permitir o no la construcción de nuevas centrales nucleares. Los usuarios avanzados pueden usar el editor (en el menú de edición) para ajustar todos los parámetros o crear una nueva página de decisión con, p. ej., un chatbot LLM y verificar los resultados con zukunft.com."
+              zh:
+                name: "瑞士新建核电站"
+                tooltip: "计算瑞士是否应允许建造新的核电站。高级用户可以使用编辑器（在编辑菜单中）调整所有参数，或例如借助 LLM 聊天机器人创建新的决策页面，并使用 zukunft.com 验证结果。"
+              ar:
+                name: "محطة نووية سويسرية جديدة"
+                tooltip: "حساب ما إذا كان ينبغي لسويسرا أن تسمح ببناء محطات طاقة نووية جديدة أم لا. يمكن للمستخدمين المتقدمين استخدام المحرر (في قائمة التحرير) لضبط جميع المعلمات أو إنشاء صفحة قرار جديدة، مثلًا باستخدام روبوت محادثة LLM، والتحقق من النتائج باستخدام zukunft.com."
+            akw:
+              languages: "de"
+              url: ""
+              view name: "Calculator"
+              phrase name: "new NPP vote 2027"
+              name: "new CH npp"
+              tooltip: "calculate if Switzerland should allow to build new nuclear power plant or not. Advanced users can use the editor (in the edit menu) to adjust all parameters or create a new decision page using e.g. an LLM chatbot and verify the results using zukunft.com."
+              de:
+                name: "neues CH-KKW"
+                tooltip: "berechnen, ob die Schweiz den Bau neuer Kernkraftwerke erlauben soll oder nicht. Fortgeschrittene Benutzer können mit dem Editor (im Menü Bearbeiten) alle Parameter anpassen oder z.B. mit einem LLM-Chatbot eine neue Entscheidungsseite erstellen und die Ergebnisse mit zukunft.com prüfen."
+            nucleaire:
+              languages: "fr"
+              url: ""
+              view name: "Calculator"
+              phrase name: "new NPP vote 2027"
+              name: "new CH npp"
+              tooltip: "calculate if Switzerland should allow to build new nuclear power plant or not. Advanced users can use the editor (in the edit menu) to adjust all parameters or create a new decision page using e.g. an LLM chatbot and verify the results using zukunft.com."
+              fr:
+                name: "nouvelle centrale nucléaire CH"
+                tooltip: "calculer si la Suisse devrait autoriser ou non la construction de nouvelles centrales nucléaires. Les utilisateurs avancés peuvent utiliser l'éditeur (dans le menu d'édition) pour ajuster tous les paramètres ou créer une nouvelle page de décision, p. ex. à l'aide d'un chatbot LLM, et vérifier les résultats avec zukunft.com."
+            nucleare:
+              languages: "it"
+              url: ""
+              view name: "Calculator"
+              phrase name: "new NPP vote 2027"
+              name: "new CH npp"
+              tooltip: "calculate if Switzerland should allow to build new nuclear power plant or not. Advanced users can use the editor (in the edit menu) to adjust all parameters or create a new decision page using e.g. an LLM chatbot and verify the results using zukunft.com."
+              it:
+                name: "nuova centrale nucleare CH"
+                tooltip: "calcola se la Svizzera debba consentire o no la costruzione di nuove centrali nucleari. Gli utenti esperti possono usare l'editor (nel menu di modifica) per adattare tutti i parametri o creare una nuova pagina decisionale, ad es. con un chatbot LLM, e verificare i risultati con zukunft.com."
             cbam:
+              languages: "en, de, it, fr, es, zh, ar"
               url: ""
               view name: ""
               phrase name: ""
               name: "CBAM Calculator"
               tooltip: "step by step process to calculate the carbon border adjustment"
+              de:
+                name: "CBAM-Rechner"
+                tooltip: "Schritt-für-Schritt-Berechnung des CO2-Grenzausgleichs"
+              it:
+                name: "Calcolatore CBAM"
+                tooltip: "calcolo passo per passo dell'adeguamento del carbonio alle frontiere"
+              fr:
+                name: "Calculateur CBAM"
+                tooltip: "processus étape par étape pour calculer l'ajustement carbone aux frontières"
+              es:
+                name: "Calculadora CBAM"
+                tooltip: "proceso paso a paso para calcular el ajuste en frontera por carbono"
+              zh:
+                name: "CBAM 计算器"
+                tooltip: "逐步计算碳边境调节"
+              ar:
+                name: "حاسبة CBAM"
+                tooltip: "عملية حساب خطوة بخطوة لتعديل حدود الكربون"
             portfolio_split:
+              languages: "en, de, it, fr, es, zh, ar"
               url: ""
               view name: "Calculator"
               phrase name: "example portfolio split"
               name: "Portfolio split"
               tooltip: "step by step process to calculate the splitting of an investment portfolio taking the round lots into account"
+              de:
+                name: "Portfolioaufteilung"
+                tooltip: "Schritt-für-Schritt-Berechnung der Aufteilung eines Anlageportfolios unter Berücksichtigung der Handelseinheiten"
+              it:
+                name: "Ripartizione del portafoglio"
+                tooltip: "calcolo passo per passo della ripartizione di un portafoglio d'investimento tenendo conto dei lotti di negoziazione"
+              fr:
+                name: "Répartition du portefeuille"
+                tooltip: "processus étape par étape pour calculer la répartition d'un portefeuille d'investissement en tenant compte des quotités de négociation"
+              es:
+                name: "Reparto de cartera"
+                tooltip: "proceso paso a paso para calcular el reparto de una cartera de inversión teniendo en cuenta los lotes de negociación"
+              zh:
+                name: "投资组合拆分"
+                tooltip: "逐步计算投资组合的拆分，并考虑整手交易单位"
+              ar:
+                name: "تقسيم المحفظة"
+                tooltip: "عملية حساب خطوة بخطوة لتقسيم محفظة استثمارية مع مراعاة وحدات التداول"
             company_sheet:
+              languages: "en, de, it, fr, es, zh, ar"
               url: ""
               view name: "Calculator"
               phrase name: "ABB share decision"
               name: "Company sheet"
               tooltip: "decide whether to buy, hold or sell a share: five valuation methods on the key figures of the company give a weighted target price, which is compared with the share price including a margin of safety. Every input can be changed, and the ABB share is the worked example"
+              de:
+                name: "Unternehmensblatt"
+                tooltip: "entscheiden, ob eine Aktie gekauft, gehalten oder verkauft werden soll: fünf Bewertungsmethoden auf den Kennzahlen des Unternehmens ergeben ein gewichtetes Kursziel, das mit dem Aktienkurs einschliesslich einer Sicherheitsmarge verglichen wird. Jede Eingabe kann geändert werden, und die ABB-Aktie ist das durchgerechnete Beispiel"
+              it:
+                name: "Scheda aziendale"
+                tooltip: "decidere se comprare, tenere o vendere un'azione: cinque metodi di valutazione sugli indicatori chiave dell'azienda danno un prezzo obiettivo ponderato, che viene confrontato con il prezzo dell'azione incluso un margine di sicurezza. Ogni dato inserito può essere modificato, e l'azione ABB è l'esempio svolto"
+              fr:
+                name: "Fiche d'entreprise"
+                tooltip: "décider s'il faut acheter, conserver ou vendre une action : cinq méthodes d'évaluation appliquées aux chiffres clés de l'entreprise donnent un cours cible pondéré, qui est comparé au cours de l'action en incluant une marge de sécurité. Chaque saisie peut être modifiée, et l'action ABB sert d'exemple détaillé"
+              es:
+                name: "Ficha de empresa"
+                tooltip: "decidir si comprar, mantener o vender una acción: cinco métodos de valoración aplicados a las cifras clave de la empresa dan un precio objetivo ponderado, que se compara con la cotización de la acción incluido un margen de seguridad. Cada entrada se puede cambiar, y la acción de ABB es el ejemplo desarrollado"
+              zh:
+                name: "公司概况表"
+                tooltip: "决定买入、持有还是卖出一只股票：基于公司关键数据的五种估值方法得出加权目标价，并与包含安全边际的股价进行比较。每项输入均可更改，ABB 股票为完整计算的示例"
+              ar:
+                name: "بطاقة الشركة"
+                tooltip: "تحديد ما إذا كان ينبغي شراء سهم أو الاحتفاظ به أو بيعه: تعطي خمس طرق تقييم مطبَّقة على المؤشرات الرئيسية للشركة سعرًا مستهدفًا مرجَّحًا، يُقارَن بسعر السهم مع احتساب هامش أمان. يمكن تغيير كل مُدخل، وسهم ABB هو المثال المحسوب بالكامل"
             panels:
+              languages: "en, de, it, fr, es, zh, ar"
               url: ""
               view name: ""
               phrase name: ""
               name: "PV payoff"
               tooltip: "step by step process to calculate the installation of photovoltaic panels including the prices and payoff"
+              de:
+                name: "PV-Amortisation"
+                tooltip: "Schritt-für-Schritt-Berechnung der Installation von Photovoltaikmodulen einschliesslich der Preise und der Amortisation"
+              it:
+                name: "Ammortamento FV"
+                tooltip: "calcolo passo per passo dell'installazione di pannelli fotovoltaici, inclusi i prezzi e l'ammortamento"
+              fr:
+                name: "Rentabilité PV"
+                tooltip: "processus étape par étape pour calculer l'installation de panneaux photovoltaïques, y compris les prix et l'amortissement"
+              es:
+                name: "Amortización FV"
+                tooltip: "proceso paso a paso para calcular la instalación de paneles fotovoltaicos, incluidos los precios y la amortización"
+              zh:
+                name: "光伏回本"
+                tooltip: "逐步计算光伏组件的安装，包括价格和回本期"
+              ar:
+                name: "استرداد تكلفة الألواح الكهروضوئية"
+                tooltip: "عملية حساب خطوة بخطوة لتركيب الألواح الكهروضوئية، بما في ذلك الأسعار واسترداد التكلفة"
       component:
         list:
           entries:

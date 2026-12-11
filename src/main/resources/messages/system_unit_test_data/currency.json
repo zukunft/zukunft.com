@@ -21,7 +21,33 @@
           "name": "Q8142",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Währung",
+          "description": "Eine Währung ist ein Geldsystem, das in einem bestimmten Umfeld über längere Zeit allgemein verwendet wird, insbesondere von den Menschen eines Nationalstaats. Sie wird in der Regel von einer Zentralbank oder Währungsbehörde ausgegeben und kontrolliert und dient als Tauschmittel, Recheneinheit und Wertaufbewahrungsmittel."
+        },
+        "it": {
+          "name": "valuta",
+          "description": "Una valuta è un sistema monetario di uso comune in un determinato ambiente nel corso del tempo, in particolare per le persone di uno Stato nazionale. Di solito è emessa e controllata da una banca centrale o da un'autorità monetaria e serve come mezzo di scambio, unità di conto e riserva di valore."
+        },
+        "fr": {
+          "name": "monnaie",
+          "description": "Une monnaie est un système monétaire d'usage courant dans un environnement donné au fil du temps, en particulier pour les habitants d'un État-nation. Elle est généralement émise et contrôlée par une banque centrale ou une autorité monétaire et sert de moyen d'échange, d'unité de compte et de réserve de valeur."
+        },
+        "es": {
+          "name": "moneda",
+          "description": "Una moneda es un sistema de dinero de uso común en un entorno específico a lo largo del tiempo, especialmente para las personas de un Estado nación. Normalmente es emitida y controlada por un banco central o una autoridad monetaria y sirve como medio de cambio, unidad de cuenta y depósito de valor."
+        },
+        "zh": {
+          "name": "货币",
+          "description": "货币是在特定环境中长期普遍使用的金钱体系，尤其供一个民族国家的人民使用。它通常由中央银行或货币当局发行和控制，用作交换媒介、记账单位和价值储藏手段。"
+        },
+        "ar": {
+          "name": "عملة",
+          "description": "العملة نظام نقدي شائع الاستخدام في بيئة معينة على مر الزمن، ولا سيما لدى سكان دولة قومية. وعادةً ما يصدرها ويتحكم فيها بنك مركزي أو سلطة نقدية، وتعمل وسيلةً للتبادل ووحدةً للحساب ومخزنًا للقيمة."
+        }
+      }
     },
     {
       "name": "conversion",
@@ -31,7 +57,33 @@
           "name": "Currency_converter",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Umrechnung",
+          "description": "Der Vorgang, etwas von einer Form in eine andere umzuwandeln. Die Währungsumrechnung bezeichnet den Umtausch eines Geldbetrags in einer Währung in den gleichwertigen Betrag in einer anderen Währung, in der Regel anhand eines Wechselkurses."
+        },
+        "it": {
+          "name": "conversione",
+          "description": "Il processo di trasformare qualcosa da una forma a un'altra. La conversione di valuta indica lo scambio di un importo di denaro in una valuta con il valore equivalente in un'altra valuta, di solito utilizzando un tasso di cambio."
+        },
+        "fr": {
+          "name": "conversion",
+          "description": "Le processus consistant à faire passer quelque chose d'une forme à une autre. La conversion de devises désigne l'échange d'un montant d'argent dans une monnaie contre sa valeur équivalente dans une autre monnaie, généralement à l'aide d'un taux de change."
+        },
+        "es": {
+          "name": "conversión",
+          "description": "El proceso de cambiar algo de una forma a otra. La conversión de moneda consiste en cambiar una cantidad de dinero en una moneda por el valor equivalente en otra moneda, normalmente utilizando un tipo de cambio."
+        },
+        "zh": {
+          "name": "换算",
+          "description": "将某物从一种形式转变为另一种形式的过程。货币换算是指将以一种货币计的一笔金额兑换为另一种货币的等值金额，通常使用汇率。"
+        },
+        "ar": {
+          "name": "التحويل",
+          "description": "عملية تغيير شيء من شكل إلى آخر. ويشير تحويل العملات إلى مبادلة مبلغ من المال بعملة ما بالقيمة المعادلة له بعملة أخرى، وعادةً باستخدام سعر صرف."
+        }
+      }
     },
     {
       "name": "bid",
@@ -41,7 +93,33 @@
           "name": "Bid_price",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kaufgebot",
+          "description": "Der Preis, zu dem ein Käufer bereit ist, eine Währung oder einen anderen Vermögenswert zu kaufen. Bei einem quotierten Währungspaar ist das Kaufgebot der niedrigere der beiden Preise und gibt an, was ein Händler für den Kauf der Basiswährung zahlt."
+        },
+        "it": {
+          "name": "offerta di acquisto",
+          "description": "Il prezzo al quale un acquirente è disposto ad acquistare una valuta o un'altra attività. In una coppia di valute quotata, l'offerta di acquisto è il più basso dei due prezzi e rappresenta ciò che un operatore pagherà per acquistare la valuta di base."
+        },
+        "fr": {
+          "name": "offre d'achat",
+          "description": "Le prix auquel un acheteur est disposé à acheter une devise ou un autre actif. Dans une paire de devises cotée, l'offre d'achat est le plus bas des deux prix et représente ce qu'un cambiste paiera pour acheter la devise de base."
+        },
+        "es": {
+          "name": "oferta de compra",
+          "description": "El precio al que un comprador está dispuesto a comprar una moneda u otro activo. En un par de divisas cotizado, la oferta de compra es el menor de los dos precios y representa lo que un operador pagará por comprar la moneda base."
+        },
+        "zh": {
+          "name": "买方报价",
+          "description": "买方愿意购买某种货币或其他资产的价格。在报价的货币对中，买方报价是两个价格中较低的一个，表示交易商为买入基础货币将支付的价格。"
+        },
+        "ar": {
+          "name": "عرض الشراء",
+          "description": "السعر الذي يكون المشتري مستعدًا لشراء عملة أو أصل آخر به. وفي زوج العملات المسعَّر، يكون عرض الشراء هو الأدنى بين السعرين، ويمثل ما سيدفعه المتعامل لشراء العملة الأساسية."
+        }
+      }
     },
     {
       "name": "ask",
@@ -51,7 +129,33 @@
           "name": "Ask_price",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Verkaufsangebot",
+          "description": "Der Preis, zu dem ein Verkäufer bereit ist, eine Währung oder einen anderen Vermögenswert zu verkaufen. Bei einem quotierten Währungspaar ist das Verkaufsangebot der höhere der beiden Preise und gibt an, was ein Händler für den Verkauf der Basiswährung akzeptiert."
+        },
+        "it": {
+          "name": "offerta di vendita",
+          "description": "Il prezzo al quale un venditore è disposto a vendere una valuta o un'altra attività. In una coppia di valute quotata, l'offerta di vendita è il più alto dei due prezzi e rappresenta ciò che un operatore accetterà per vendere la valuta di base."
+        },
+        "fr": {
+          "name": "offre de vente",
+          "description": "Le prix auquel un vendeur est disposé à vendre une devise ou un autre actif. Dans une paire de devises cotée, l'offre de vente est le plus élevé des deux prix et représente ce qu'un cambiste acceptera pour vendre la devise de base."
+        },
+        "es": {
+          "name": "oferta de venta",
+          "description": "El precio al que un vendedor está dispuesto a vender una moneda u otro activo. En un par de divisas cotizado, la oferta de venta es el mayor de los dos precios y representa lo que un operador aceptará por vender la moneda base."
+        },
+        "zh": {
+          "name": "卖方报价",
+          "description": "卖方愿意出售某种货币或其他资产的价格。在报价的货币对中，卖方报价是两个价格中较高的一个，表示交易商为卖出基础货币将接受的价格。"
+        },
+        "ar": {
+          "name": "عرض البيع",
+          "description": "السعر الذي يكون البائع مستعدًا لبيع عملة أو أصل آخر به. وفي زوج العملات المسعَّر، يكون عرض البيع هو الأعلى بين السعرين، ويمثل ما سيقبله المتعامل لبيع العملة الأساسية."
+        }
+      }
     },
     {
       "name": "spread",
@@ -61,7 +165,33 @@
           "name": "Bid–ask_spread",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Spanne",
+          "description": "Die Differenz zwischen zwei Preisen, Kursen oder Renditen. Im Devisenhandel ist die Geld-Brief-Spanne die Differenz zwischen dem Briefkurs (zu dem ein Händler verkauft) und dem Geldkurs (zu dem ein Händler kauft) und stellt Transaktionskosten dar."
+        },
+        "it": {
+          "name": "spread",
+          "description": "La differenza tra due prezzi, tassi o rendimenti. Nel mercato dei cambi, lo spread denaro-lettera è la differenza tra il prezzo lettera (al quale un operatore vende) e il prezzo denaro (al quale un operatore acquista) e rappresenta un costo di transazione."
+        },
+        "fr": {
+          "name": "écart (finance)",
+          "description": "La différence entre deux prix, taux ou rendements. Sur le marché des changes, l'écart acheteur-vendeur est la différence entre le cours vendeur (auquel un cambiste vend) et le cours acheteur (auquel un cambiste achète) et représente un coût de transaction."
+        },
+        "es": {
+          "name": "diferencial",
+          "description": "La diferencia entre dos precios, tipos o rendimientos. En el mercado de divisas, el diferencial entre compra y venta es la diferencia entre el precio de venta (al que un operador vende) y el precio de compra (al que un operador compra) y representa un coste de transacción."
+        },
+        "zh": {
+          "name": "价差",
+          "description": "两个价格、汇率或收益率之间的差额。在外汇市场中，买卖价差是卖出价（交易商卖出的价格）与买入价（交易商买入的价格）之间的差额，代表一种交易成本。"
+        },
+        "ar": {
+          "name": "الفارق السعري",
+          "description": "الفرق بين سعرين أو معدلين أو عائدين. وفي سوق الصرف الأجنبي، يكون فارق سعري الشراء والبيع هو الفرق بين سعر البيع (الذي يبيع به المتعامل) وسعر الشراء (الذي يشتري به المتعامل)، ويمثل تكلفة معاملة."
+        }
+      }
     },
     {
       "name": "quote",
@@ -71,7 +201,33 @@
           "name": "Currency_pair",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Notierung",
+          "description": "Bei einem Währungspaar ist die Notierungswährung (auch Gegenwährung genannt) die an zweiter Stelle genannte Währung und gibt an, wie viel davon für den Kauf einer Einheit der Basiswährung erforderlich ist. Zum Beispiel ist bei EUR/USD der USD die Notierungswährung."
+        },
+        "it": {
+          "name": "quotazione",
+          "description": "In una coppia di valute, la valuta di quotazione (detta anche controvaluta) è la seconda valuta indicata e indica quanto di essa è necessario per acquistare un'unità della valuta di base. Ad esempio, in EUR/USD, USD è la valuta di quotazione."
+        },
+        "fr": {
+          "name": "cotation",
+          "description": "Dans une paire de devises, la devise de cotation (également appelée contre-devise) est la deuxième devise indiquée et indique combien il en faut pour acheter une unité de la devise de base. Par exemple, dans EUR/USD, l'USD est la devise de cotation."
+        },
+        "es": {
+          "name": "cotización",
+          "description": "En un par de divisas, la moneda cotizada (también llamada contramoneda) es la segunda moneda indicada e indica cuánto de ella se necesita para comprar una unidad de la moneda base. Por ejemplo, en EUR/USD, USD es la moneda cotizada."
+        },
+        "zh": {
+          "name": "报价",
+          "description": "在货币对中，报价货币（也称为相对货币）是列出的第二种货币，表示购买一单位基础货币需要多少该货币。例如，在 EUR/USD 中，USD 是报价货币。"
+        },
+        "ar": {
+          "name": "التسعير",
+          "description": "في زوج العملات، تكون عملة التسعير (وتسمى أيضًا العملة المقابلة) هي العملة الثانية المدرجة، وتبين مقدار ما يلزم منها لشراء وحدة واحدة من العملة الأساسية. فعلى سبيل المثال، في EUR/USD تكون USD هي عملة التسعير."
+        }
+      }
     },
     {
       "name": "forward",
@@ -81,7 +237,33 @@
           "name": "Forward_exchange_rate",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Termin",
+          "description": "Bezogen auf ein künftiges Datum. Ein Devisenterminkurs ist der heute vereinbarte Kurs für ein Währungsgeschäft, das an einem festgelegten künftigen Datum abgewickelt wird; er wird aus dem Kassakurs und der Zinsdifferenz zwischen den beiden Währungen abgeleitet."
+        },
+        "it": {
+          "name": "a termine",
+          "description": "Relativo a una data futura. Un tasso di cambio a termine è il tasso concordato oggi per un'operazione in valuta da regolare in una data futura specificata, derivato dal tasso a pronti e dal differenziale dei tassi di interesse tra le due valute."
+        },
+        "fr": {
+          "name": "à terme",
+          "description": "Relatif à une date future. Un taux de change à terme est le taux convenu aujourd'hui pour une opération de change à régler à une date future déterminée, dérivé du cours au comptant et de l'écart de taux d'intérêt entre les deux monnaies."
+        },
+        "es": {
+          "name": "a plazo",
+          "description": "Relativo a una fecha futura. Un tipo de cambio a plazo es el tipo acordado hoy para una operación de divisas que se liquidará en una fecha futura determinada, derivado del tipo al contado y del diferencial de tipos de interés entre las dos monedas."
+        },
+        "zh": {
+          "name": "远期",
+          "description": "与未来某一日期相关。远期汇率是今天约定的、用于在指定未来日期结算的货币交易的汇率，由即期汇率和两种货币之间的利率差推导得出。"
+        },
+        "ar": {
+          "name": "آجل",
+          "description": "متعلق بتاريخ مستقبلي. وسعر الصرف الآجل هو السعر المتفق عليه اليوم لمعاملة عملات تُسوّى في تاريخ مستقبلي محدد، ويُشتق من السعر الفوري وفارق أسعار الفائدة بين العملتين."
+        }
+      }
     },
     {
       "name": "spot",
@@ -91,20 +273,112 @@
           "name": "Spot_contract",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kassa",
+          "description": "Ein Kassageschäft ist ein Devisengeschäft, bei dem zwei Parteien vereinbaren, Währungen zum aktuellen Marktkurs zu tauschen, wobei die Abwicklung in der Regel innerhalb von zwei Geschäftstagen erfolgt."
+        },
+        "it": {
+          "name": "a pronti",
+          "description": "Un'operazione a pronti è un'operazione in cambi in cui due parti concordano di scambiare valute al tasso di mercato corrente, con regolamento che avviene di solito entro due giorni lavorativi."
+        },
+        "fr": {
+          "name": "au comptant",
+          "description": "Une opération au comptant est une transaction de change dans laquelle deux parties conviennent d'échanger des devises au cours actuel du marché, le règlement intervenant généralement dans un délai de deux jours ouvrables."
+        },
+        "es": {
+          "name": "al contado",
+          "description": "Una operación al contado es una operación de divisas en la que dos partes acuerdan intercambiar monedas al tipo de mercado vigente, y la liquidación se produce normalmente en un plazo de dos días hábiles."
+        },
+        "zh": {
+          "name": "即期",
+          "description": "即期交易是一种外汇交易，交易双方约定按当前市场汇率兑换货币，结算通常在两个工作日内完成。"
+        },
+        "ar": {
+          "name": "فوري",
+          "description": "المعاملة الفورية هي صفقة صرف أجنبي يتفق فيها طرفان على مبادلة العملات بسعر السوق الحالي، وتتم التسوية عادةً في غضون يومي عمل."
+        }
+      }
     },
     {
       "name": "source"
     },
     {
       "name": "target",
-      "description": "The intended destination or endpoint of a process. In a currency conversion, the target side refers to the currency being converted into."
+      "description": "The intended destination or endpoint of a process. In a currency conversion, the target side refers to the currency being converted into.",
+      "translations": {
+        "de": {
+          "name": "Ziel",
+          "description": "Der beabsichtigte Bestimmungsort oder Endpunkt eines Prozesses. Bei einer Währungsumrechnung bezeichnet die Zielseite die Währung, in die umgerechnet wird."
+        },
+        "it": {
+          "name": "destinazione",
+          "description": "La destinazione o il punto finale previsto di un processo. In una conversione di valuta, il lato di destinazione indica la valuta in cui si converte."
+        },
+        "fr": {
+          "name": "cible",
+          "description": "La destination ou le point final prévu d'un processus. Dans une conversion de devises, le côté cible désigne la monnaie vers laquelle on convertit."
+        },
+        "es": {
+          "name": "destino",
+          "description": "El destino o punto final previsto de un proceso. En una conversión de moneda, el lado de destino se refiere a la moneda a la que se convierte."
+        },
+        "zh": {
+          "name": "目标",
+          "description": "一个过程的预期目的地或终点。在货币换算中，目标方指被换算成的货币。"
+        },
+        "ar": {
+          "name": "الهدف",
+          "description": "الوجهة أو نقطة النهاية المقصودة لعملية ما. وفي تحويل العملات، يشير جانب الهدف إلى العملة التي يجري التحويل إليها."
+        }
+      }
     },
     {
-      "name": "exchange"
+      "name": "exchange",
+      "translations": {
+        "de": {
+          "name": "Austausch"
+        },
+        "it": {
+          "name": "cambio"
+        },
+        "fr": {
+          "name": "échange"
+        },
+        "es": {
+          "name": "cambio"
+        },
+        "zh": {
+          "name": "兑换"
+        },
+        "ar": {
+          "name": "الصرف"
+        }
+      }
     },
     {
-      "name": "cross"
+      "name": "cross",
+      "translations": {
+        "de": {
+          "name": "Kreuz"
+        },
+        "it": {
+          "name": "incrociato"
+        },
+        "fr": {
+          "name": "croisé"
+        },
+        "es": {
+          "name": "cruzado"
+        },
+        "zh": {
+          "name": "交叉"
+        },
+        "ar": {
+          "name": "متقاطع"
+        }
+      }
     },
     {
       "name": "interest",
@@ -118,21 +392,139 @@
           "name": "Q170924",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Zins",
+          "description": "In Finanzwesen und Volkswirtschaft ist der Zins die Zahlung eines Betrags über die Rückzahlung der Hauptsumme hinaus, die ein Kreditnehmer oder ein Einlagen entgegennehmendes Finanzinstitut an einen Kreditgeber oder Einleger leistet."
+        },
+        "it": {
+          "name": "interesse",
+          "description": "In finanza ed economia, l'interesse è il pagamento, da parte di un mutuatario o di un istituto finanziario che raccoglie depositi a un mutuante o depositante, di un importo superiore al rimborso del capitale."
+        },
+        "fr": {
+          "name": "intérêt",
+          "description": "En finance et en économie, l'intérêt est le paiement, par un emprunteur ou un établissement financier recevant des dépôts à un prêteur ou un déposant, d'un montant supérieur au remboursement du capital."
+        },
+        "es": {
+          "name": "interés",
+          "description": "En finanzas y economía, el interés es el pago, por parte de un prestatario o de una entidad financiera que acepta depósitos a un prestamista o depositante, de un importe superior al reembolso del capital."
+        },
+        "zh": {
+          "name": "利息",
+          "description": "在金融和经济学中，利息是借款人或吸收存款的金融机构向贷款人或存款人支付的、超出本金偿还部分的款项。"
+        },
+        "ar": {
+          "name": "الفائدة",
+          "description": "في المالية والاقتصاد، الفائدة هي مبلغ يدفعه المقترض أو المؤسسة المالية المتلقية للودائع إلى المُقرض أو المودِع زيادةً على سداد المبلغ الأصلي."
+        }
+      }
     },
     {
-      "name": "amount"
+      "name": "amount",
+      "translations": {
+        "de": {
+          "name": "Betrag"
+        },
+        "it": {
+          "name": "importo"
+        },
+        "fr": {
+          "name": "montant"
+        },
+        "es": {
+          "name": "importe"
+        },
+        "zh": {
+          "name": "金额"
+        },
+        "ar": {
+          "name": "المبلغ"
+        }
+      }
     },
     {
       "name": "old",
-      "description": "the previous or earlier value in a comparison, e.g. in percent change"
+      "description": "the previous or earlier value in a comparison, e.g. in percent change",
+      "translations": {
+        "de": {
+          "name": "alt",
+          "description": "der vorherige oder frühere Wert in einem Vergleich, z. B. bei der prozentualen Veränderung"
+        },
+        "it": {
+          "name": "vecchio",
+          "description": "il valore precedente o anteriore in un confronto, ad es. nella variazione percentuale"
+        },
+        "fr": {
+          "name": "ancien",
+          "description": "la valeur précédente ou antérieure dans une comparaison, p. ex. dans la variation en pourcentage"
+        },
+        "es": {
+          "name": "antiguo",
+          "description": "el valor previo o anterior en una comparación, p. ej., en la variación porcentual"
+        },
+        "zh": {
+          "name": "旧",
+          "description": "比较中先前或较早的值，例如在百分比变化中"
+        },
+        "ar": {
+          "name": "قديم",
+          "description": "القيمة السابقة أو الأقدم في مقارنة، مثلًا في التغير بالنسبة المئوية"
+        }
+      }
     },
     {
       "name": "new",
-      "description": "the current or later value in a comparison, e.g. in percent change"
+      "description": "the current or later value in a comparison, e.g. in percent change",
+      "translations": {
+        "de": {
+          "name": "neu",
+          "description": "der aktuelle oder spätere Wert in einem Vergleich, z. B. bei der prozentualen Veränderung"
+        },
+        "it": {
+          "name": "nuovo",
+          "description": "il valore attuale o successivo in un confronto, ad es. nella variazione percentuale"
+        },
+        "fr": {
+          "name": "nouveau",
+          "description": "la valeur actuelle ou ultérieure dans une comparaison, p. ex. dans la variation en pourcentage"
+        },
+        "es": {
+          "name": "nuevo",
+          "description": "el valor actual o posterior en una comparación, p. ej., en la variación porcentual"
+        },
+        "zh": {
+          "name": "新",
+          "description": "比较中当前或较晚的值，例如在百分比变化中"
+        },
+        "ar": {
+          "name": "جديد",
+          "description": "القيمة الحالية أو اللاحقة في مقارنة، مثلًا في التغير بالنسبة المئوية"
+        }
+      }
     },
     {
-      "name": "change"
+      "name": "change",
+      "translations": {
+        "de": {
+          "name": "Veränderung"
+        },
+        "it": {
+          "name": "variazione"
+        },
+        "fr": {
+          "name": "variation"
+        },
+        "es": {
+          "name": "variación"
+        },
+        "zh": {
+          "name": "变化"
+        },
+        "ar": {
+          "name": "التغير"
+        }
+      }
     },
     {
       "name": "rate"
@@ -149,7 +541,33 @@
           "name": "P2284",
           "type": "wikidata_property"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Preis",
+          "description": "Geldbetrag, der zum Kauf von etwas erforderlich ist"
+        },
+        "it": {
+          "name": "prezzo",
+          "description": "importo di denaro necessario per acquistare qualcosa"
+        },
+        "fr": {
+          "name": "prix",
+          "description": "montant d'argent nécessaire pour acheter quelque chose"
+        },
+        "es": {
+          "name": "precio",
+          "description": "cantidad de dinero necesaria para comprar algo"
+        },
+        "zh": {
+          "name": "价格",
+          "description": "购买某物所需的金额"
+        },
+        "ar": {
+          "name": "السعر",
+          "description": "مبلغ المال اللازم لشراء شيء ما"
+        }
+      }
     },
     {
       "name": "base"
@@ -159,44 +577,292 @@
     },
     {
       "name": "criteria",
-      "description": "Standards or principles used as a basis for judgement, decision, or classification. Ranking criteria define how items are ordered relative to one another."
+      "description": "Standards or principles used as a basis for judgement, decision, or classification. Ranking criteria define how items are ordered relative to one another.",
+      "translations": {
+        "de": {
+          "name": "Kriterien",
+          "description": "Maßstäbe oder Grundsätze, die als Grundlage für eine Beurteilung, Entscheidung oder Einordnung dienen. Rangfolgekriterien legen fest, wie Einträge im Verhältnis zueinander geordnet werden."
+        },
+        "it": {
+          "name": "criteri",
+          "description": "Standard o principi usati come base per un giudizio, una decisione o una classificazione. I criteri di classifica definiscono come gli elementi sono ordinati gli uni rispetto agli altri."
+        },
+        "fr": {
+          "name": "critères",
+          "description": "Normes ou principes servant de base à un jugement, une décision ou une classification. Les critères de classement définissent la manière dont les éléments sont ordonnés les uns par rapport aux autres."
+        },
+        "es": {
+          "name": "criterios",
+          "description": "Normas o principios utilizados como base para un juicio, una decisión o una clasificación. Los criterios de clasificación definen cómo se ordenan los elementos unos respecto a otros."
+        },
+        "zh": {
+          "name": "评判标准",
+          "description": "用作判断、决策或分类依据的标准或原则。排名标准规定各项目之间的相对排列顺序。"
+        },
+        "ar": {
+          "name": "معايير",
+          "description": "مقاييس أو مبادئ تُستخدم أساسًا للحكم أو اتخاذ القرار أو التصنيف. وتحدد معايير الترتيب كيفية ترتيب العناصر بعضها بالنسبة إلى بعض."
+        }
+      }
     },
     {
       "name": "most",
-      "description": "Denoting the greatest in quantity, extent, or degree among a group of compared items. Used in superlative constructions such as 'most relevant' or 'most traded'."
+      "description": "Denoting the greatest in quantity, extent, or degree among a group of compared items. Used in superlative constructions such as 'most relevant' or 'most traded'.",
+      "translations": {
+        "de": {
+          "name": "am meisten",
+          "description": "Bezeichnet das Größte an Menge, Umfang oder Grad innerhalb einer Gruppe verglichener Einträge. Wird in Superlativkonstruktionen wie „am relevantesten“ oder „am meisten gehandelt“ verwendet."
+        },
+        "it": {
+          "name": "il più",
+          "description": "Indica la quantità, l'estensione o il grado maggiore all'interno di un gruppo di elementi confrontati. Usato nelle costruzioni superlative come “il più rilevante” o “il più scambiato”."
+        },
+        "fr": {
+          "name": "le plus",
+          "description": "Désigne la plus grande quantité, la plus grande étendue ou le plus haut degré au sein d'un groupe d'éléments comparés. Utilisé dans des constructions superlatives telles que « le plus pertinent » ou « le plus échangé »."
+        },
+        "es": {
+          "name": "el más",
+          "description": "Denota la mayor cantidad, extensión o grado dentro de un grupo de elementos comparados. Se usa en construcciones superlativas como “el más relevante” o “el más negociado”."
+        },
+        "zh": {
+          "name": "最",
+          "description": "表示在一组被比较的项目中数量、范围或程度最大。用于“最相关”或“交易最多”等最高级结构中。"
+        },
+        "ar": {
+          "name": "الأكثر",
+          "description": "يدل على الأكبر من حيث الكمية أو المدى أو الدرجة ضمن مجموعة من العناصر المقارنة. ويُستخدم في صيغ التفضيل مثل «الأكثر صلة» أو «الأكثر تداولًا»."
+        }
+      }
     },
     {
       "name": "relevant",
-      "description": "Closely connected or appropriate to the matter at hand. In this dataset, relevance is determined by trading turnover, with currencies ranked by yearly turnover being considered the most relevant."
+      "description": "Closely connected or appropriate to the matter at hand. In this dataset, relevance is determined by trading turnover, with currencies ranked by yearly turnover being considered the most relevant.",
+      "translations": {
+        "de": {
+          "name": "relevant",
+          "description": "Eng mit der vorliegenden Sache verbunden oder für sie angemessen. In diesem Datensatz wird die Relevanz durch den Handelsumsatz bestimmt, wobei die nach Jahresumsatz geordneten Währungen als die relevantesten gelten."
+        },
+        "it": {
+          "name": "rilevante",
+          "description": "Strettamente connesso o pertinente alla questione in esame. In questo insieme di dati, la rilevanza è determinata dal volume degli scambi e le valute classificate per volume annuo degli scambi sono considerate le più rilevanti."
+        },
+        "fr": {
+          "name": "pertinent",
+          "description": "Étroitement lié ou approprié à la question traitée. Dans ce jeu de données, la pertinence est déterminée par le volume des transactions, les monnaies classées selon le volume annuel des transactions étant considérées comme les plus pertinentes."
+        },
+        "es": {
+          "name": "relevante",
+          "description": "Estrechamente relacionado o apropiado para el asunto en cuestión. En este conjunto de datos, la relevancia se determina por el volumen de negociación, y las monedas clasificadas por volumen de negociación anual se consideran las más relevantes."
+        },
+        "zh": {
+          "name": "相关",
+          "description": "与当前事项密切相关或适用。在本数据集中，相关性由交易额决定，按年交易额排名的货币被视为最相关。"
+        },
+        "ar": {
+          "name": "ذو صلة",
+          "description": "وثيق الارتباط بالمسألة المطروحة أو ملائم لها. وفي مجموعة البيانات هذه، تُحدَّد الصلة بحجم التداول، وتُعدّ العملات المرتبة حسب حجم التداول السنوي الأكثر صلة."
+        }
+      }
     },
     {
       "name": "daily",
-      "description": "Occurring or measured every day. In foreign exchange statistics, daily averages are a standard reporting metric showing typical turnover over a 24-hour trading day."
+      "description": "Occurring or measured every day. In foreign exchange statistics, daily averages are a standard reporting metric showing typical turnover over a 24-hour trading day.",
+      "translations": {
+        "de": {
+          "name": "täglich",
+          "description": "Jeden Tag auftretend oder gemessen. In der Devisenstatistik sind Tagesdurchschnitte eine übliche Berichtskennzahl, die den typischen Umsatz über einen 24-stündigen Handelstag zeigt."
+        },
+        "it": {
+          "name": "giornaliero",
+          "description": "Che avviene o viene misurato ogni giorno. Nelle statistiche sui cambi, le medie giornaliere sono una metrica standard di rendicontazione che mostra il volume tipico degli scambi in una giornata di negoziazione di 24 ore."
+        },
+        "fr": {
+          "name": "quotidien",
+          "description": "Qui se produit ou est mesuré chaque jour. Dans les statistiques de change, les moyennes quotidiennes sont un indicateur de référence standard qui montre le volume typique des transactions sur une journée de négociation de 24 heures."
+        },
+        "es": {
+          "name": "diario",
+          "description": "Que ocurre o se mide cada día. En las estadísticas de divisas, las medias diarias son una métrica estándar de información que muestra el volumen de negociación típico en una jornada de negociación de 24 horas."
+        },
+        "zh": {
+          "name": "每日",
+          "description": "每天发生或测量的。在外汇统计中，日均值是一项标准报告指标，显示 24 小时交易日内的典型交易额。"
+        },
+        "ar": {
+          "name": "يومي",
+          "description": "يحدث أو يُقاس كل يوم. وفي إحصاءات الصرف الأجنبي، تُعدّ المتوسطات اليومية مقياسًا معياريًا لإعداد التقارير يُظهر حجم التداول المعتاد خلال يوم تداول مدته 24 ساعة."
+        }
+      }
     },
     {
       "name": "weekly",
-      "description": "Occurring or measured every week. In financial reporting, weekly averages aggregate daily figures across a calendar week."
+      "description": "Occurring or measured every week. In financial reporting, weekly averages aggregate daily figures across a calendar week.",
+      "translations": {
+        "de": {
+          "name": "wöchentlich",
+          "description": "Jede Woche auftretend oder gemessen. In der Finanzberichterstattung fassen Wochendurchschnitte die Tageswerte über eine Kalenderwoche zusammen."
+        },
+        "it": {
+          "name": "settimanale",
+          "description": "Che avviene o viene misurato ogni settimana. Nella rendicontazione finanziaria, le medie settimanali aggregano i dati giornalieri nell'arco di una settimana di calendario."
+        },
+        "fr": {
+          "name": "hebdomadaire",
+          "description": "Qui se produit ou est mesuré chaque semaine. Dans l'information financière, les moyennes hebdomadaires agrègent les chiffres quotidiens sur une semaine civile."
+        },
+        "es": {
+          "name": "semanal",
+          "description": "Que ocurre o se mide cada semana. En la información financiera, las medias semanales agregan las cifras diarias a lo largo de una semana natural."
+        },
+        "zh": {
+          "name": "每周",
+          "description": "每周发生或测量的。在财务报告中，周均值汇总一个日历周内的每日数据。"
+        },
+        "ar": {
+          "name": "أسبوعي",
+          "description": "يحدث أو يُقاس كل أسبوع. وفي التقارير المالية، تجمع المتوسطات الأسبوعية الأرقام اليومية على مدى أسبوع تقويمي."
+        }
+      }
     },
     {
       "name": "monthly",
-      "description": "Occurring or measured every month. Monthly turnover figures are widely used in financial reporting and serve as a building block for higher-frequency aggregations such as yearly averages."
+      "description": "Occurring or measured every month. Monthly turnover figures are widely used in financial reporting and serve as a building block for higher-frequency aggregations such as yearly averages.",
+      "translations": {
+        "de": {
+          "name": "monatlich",
+          "description": "Jeden Monat auftretend oder gemessen. Monatliche Umsatzzahlen werden in der Finanzberichterstattung häufig verwendet und dienen als Baustein für Aggregationen mit höherer Frequenz wie Jahresdurchschnitte."
+        },
+        "it": {
+          "name": "mensile",
+          "description": "Che avviene o viene misurato ogni mese. I dati mensili sul volume degli scambi sono ampiamente utilizzati nella rendicontazione finanziaria e servono come base per aggregazioni a frequenza più alta come le medie annuali."
+        },
+        "fr": {
+          "name": "mensuel",
+          "description": "Qui se produit ou est mesuré chaque mois. Les chiffres mensuels du volume des transactions sont largement utilisés dans l'information financière et servent de base aux agrégations à plus haute fréquence telles que les moyennes annuelles."
+        },
+        "es": {
+          "name": "mensual",
+          "description": "Que ocurre o se mide cada mes. Las cifras mensuales del volumen de negociación se utilizan ampliamente en la información financiera y sirven de base para agregaciones de mayor frecuencia, como las medias anuales."
+        },
+        "zh": {
+          "name": "每月",
+          "description": "每月发生或测量的。月度交易额数据在财务报告中被广泛使用，并作为更高频率汇总（如年均值）的基础。"
+        },
+        "ar": {
+          "name": "شهري",
+          "description": "يحدث أو يُقاس كل شهر. وتُستخدم أرقام حجم التداول الشهرية على نطاق واسع في التقارير المالية، وتُعدّ لبنة أساسية لعمليات التجميع ذات التواتر الأعلى مثل المتوسطات السنوية."
+        }
+      }
     },
     {
       "name": "yearly",
-      "description": "Occurring or measured every year. Yearly turnover figures provide a long-term view of trading activity and are often used as the primary ranking criterion for currencies."
+      "description": "Occurring or measured every year. Yearly turnover figures provide a long-term view of trading activity and are often used as the primary ranking criterion for currencies.",
+      "translations": {
+        "de": {
+          "name": "alljährlich",
+          "description": "Jedes Jahr auftretend oder gemessen. Jährliche Umsatzzahlen bieten eine langfristige Sicht auf die Handelsaktivität und werden oft als primäres Rangfolgekriterium für Währungen verwendet."
+        },
+        "it": {
+          "name": "a cadenza annuale",
+          "description": "Che avviene o viene misurato ogni anno. I dati annuali sul volume degli scambi offrono una visione a lungo termine dell'attività di negoziazione e sono spesso usati come criterio principale di classifica delle valute."
+        },
+        "fr": {
+          "name": "à périodicité annuelle",
+          "description": "Qui se produit ou est mesuré chaque année. Les chiffres annuels du volume des transactions offrent une vue à long terme de l'activité de négociation et sont souvent utilisés comme critère principal de classement des monnaies."
+        },
+        "es": {
+          "name": "de periodicidad anual",
+          "description": "Que ocurre o se mide cada año. Las cifras anuales del volumen de negociación ofrecen una visión a largo plazo de la actividad de negociación y se utilizan a menudo como criterio principal de clasificación de las monedas."
+        },
+        "zh": {
+          "name": "每年",
+          "description": "每年发生或测量的。年度交易额数据提供交易活动的长期视角，常被用作货币的主要排名标准。"
+        },
+        "ar": {
+          "name": "سنويًا",
+          "description": "يحدث أو يُقاس كل عام. وتقدم أرقام حجم التداول السنوية رؤية طويلة الأجل لنشاط التداول، وكثيرًا ما تُستخدم معيارًا رئيسيًا لترتيب العملات."
+        }
+      }
     },
     {
-      "name": "turnover"
+      "name": "turnover",
+      "translations": {
+        "de": {
+          "name": "Umsatz"
+        },
+        "it": {
+          "name": "fatturato"
+        },
+        "fr": {
+          "name": "chiffre d'affaires"
+        },
+        "es": {
+          "name": "facturación"
+        },
+        "zh": {
+          "name": "营业额"
+        },
+        "ar": {
+          "name": "رقم الأعمال"
+        }
+      }
     },
     {
       "name": "ranking"
     },
     {
-      "name": "trading"
+      "name": "trading",
+      "translations": {
+        "de": {
+          "name": "Handel"
+        },
+        "it": {
+          "name": "negoziazione"
+        },
+        "fr": {
+          "name": "négociation"
+        },
+        "es": {
+          "name": "negociación"
+        },
+        "zh": {
+          "name": "交易活动"
+        },
+        "ar": {
+          "name": "التداول"
+        }
+      }
     },
     {
       "name": "average",
-      "description": "the mean value of a set of numbers"
+      "description": "the mean value of a set of numbers",
+      "translations": {
+        "de": {
+          "name": "Durchschnitt",
+          "description": "der Mittelwert einer Menge von Zahlen"
+        },
+        "it": {
+          "name": "valore medio",
+          "description": "il valore medio di un insieme di numeri"
+        },
+        "fr": {
+          "name": "moyenne",
+          "description": "la valeur moyenne d'un ensemble de nombres"
+        },
+        "es": {
+          "name": "promedio",
+          "description": "el valor medio de un conjunto de números"
+        },
+        "zh": {
+          "name": "平均值",
+          "description": "一组数字的均值"
+        },
+        "ar": {
+          "name": "المتوسط",
+          "description": "القيمة المتوسطة لمجموعة من الأعداد"
+        }
+      }
     }
   ],
   "triples": [
@@ -215,42 +881,198 @@
           "name": "Q66100",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Wechselkurs",
+          "description": "Ein Wechselkurs ist der Kurs, zu dem eine Währung in eine andere getauscht wird. Er gilt auch als der Wert der Währung eines Landes im Verhältnis zu einer anderen Währung."
+        },
+        "it": {
+          "name": "tasso di cambio",
+          "description": "Un tasso di cambio è il tasso al quale una valuta viene scambiata con un'altra. È considerato anche il valore della valuta di un paese rispetto a un'altra valuta."
+        },
+        "fr": {
+          "name": "taux de change",
+          "description": "Un taux de change est le taux auquel une monnaie est échangée contre une autre. Il est également considéré comme la valeur de la monnaie d'un pays par rapport à une autre monnaie."
+        },
+        "es": {
+          "name": "tipo de cambio",
+          "description": "Un tipo de cambio es la tasa a la que una moneda se cambia por otra. También se considera el valor de la moneda de un país en relación con otra moneda."
+        },
+        "zh": {
+          "name": "汇率",
+          "description": "汇率是一种货币兑换为另一种货币的比率。它也被视为一个国家的货币相对于另一种货币的价值。"
+        },
+        "ar": {
+          "name": "سعر الصرف",
+          "description": "سعر الصرف هو السعر الذي تُبادَل به عملة بعملة أخرى. ويُعدّ أيضًا قيمة عملة بلد ما مقارنةً بعملة أخرى."
+        }
+      }
     },
     {
       "name": "source (conversion)",
       "description": "In a currency conversion, the source side refers to the currency being converted from.",
       "from": "source",
       "verb": "must be one of",
-      "to": "conversion"
+      "to": "conversion",
+      "translations": {
+        "de": {
+          "name": "Quelle (Umrechnung)",
+          "description": "Bei einer Währungsumrechnung bezeichnet die Quellseite die Währung, aus der umgerechnet wird."
+        },
+        "it": {
+          "name": "origine (conversione)",
+          "description": "In una conversione di valuta, il lato di origine indica la valuta da cui si converte."
+        },
+        "fr": {
+          "name": "source (conversion)",
+          "description": "Dans une conversion de devises, le côté source désigne la monnaie à partir de laquelle on convertit."
+        },
+        "es": {
+          "name": "origen (conversión)",
+          "description": "En una conversión de moneda, el lado de origen se refiere a la moneda desde la que se convierte."
+        },
+        "zh": {
+          "name": "来源（换算）",
+          "description": "在货币换算中，来源方指被换算的原货币。"
+        },
+        "ar": {
+          "name": "المصدر (التحويل)",
+          "description": "في تحويل العملات، يشير جانب المصدر إلى العملة التي يجري التحويل منها."
+        }
+      }
     },
     {
       "name": "source amount",
       "from": "amount",
       "verb": "can be",
       "to": "source (conversion)",
-      "description": "The amount of money being converted from the source currency, expressed in units of that source currency."
+      "description": "The amount of money being converted from the source currency, expressed in units of that source currency.",
+      "translations": {
+        "de": {
+          "name": "Ausgangsbetrag",
+          "description": "Der Geldbetrag, der aus der Ausgangswährung umgerechnet wird, ausgedrückt in Einheiten dieser Ausgangswährung."
+        },
+        "it": {
+          "name": "importo di origine",
+          "description": "L'importo di denaro che viene convertito dalla valuta di origine, espresso in unità di tale valuta di origine."
+        },
+        "fr": {
+          "name": "montant source",
+          "description": "Le montant d'argent converti à partir de la devise source, exprimé en unités de cette devise source."
+        },
+        "es": {
+          "name": "importe de origen",
+          "description": "La cantidad de dinero que se convierte desde la moneda de origen, expresada en unidades de esa moneda de origen."
+        },
+        "zh": {
+          "name": "源金额",
+          "description": "从源货币换算的金额，以该源货币的单位表示。"
+        },
+        "ar": {
+          "name": "المبلغ المصدر",
+          "description": "مبلغ المال الذي يجري تحويله من العملة المصدر، معبرًا عنه بوحدات تلك العملة المصدر."
+        }
+      }
     },
     {
       "name": "target amount",
       "from": "amount",
       "verb": "can be",
       "to": "target",
-      "description": "The amount of money produced by the conversion, expressed in units of the target currency."
+      "description": "The amount of money produced by the conversion, expressed in units of the target currency.",
+      "translations": {
+        "de": {
+          "name": "Zielbetrag",
+          "description": "Der durch die Umrechnung entstehende Geldbetrag, ausgedrückt in Einheiten der Zielwährung."
+        },
+        "it": {
+          "name": "importo di destinazione",
+          "description": "L'importo di denaro risultante dalla conversione, espresso in unità della valuta di destinazione."
+        },
+        "fr": {
+          "name": "montant cible",
+          "description": "Le montant d'argent obtenu par la conversion, exprimé en unités de la devise cible."
+        },
+        "es": {
+          "name": "importe de destino",
+          "description": "La cantidad de dinero resultante de la conversión, expresada en unidades de la moneda de destino."
+        },
+        "zh": {
+          "name": "目标金额",
+          "description": "换算所得的金额，以目标货币的单位表示。"
+        },
+        "ar": {
+          "name": "المبلغ المستهدف",
+          "description": "مبلغ المال الناتج عن التحويل، معبرًا عنه بوحدات العملة المستهدفة."
+        }
+      }
     },
     {
       "name": "source currency",
       "from": "currency",
       "verb": "can be",
       "to": "source (conversion)",
-      "description": "The currency from which an amount is converted in a currency-conversion operation."
+      "description": "The currency from which an amount is converted in a currency-conversion operation.",
+      "translations": {
+        "de": {
+          "name": "Ausgangswährung",
+          "description": "Die Währung, aus der bei einer Währungsumrechnung ein Betrag umgerechnet wird."
+        },
+        "it": {
+          "name": "valuta di origine",
+          "description": "La valuta da cui viene convertito un importo in un'operazione di conversione di valuta."
+        },
+        "fr": {
+          "name": "devise source",
+          "description": "La devise à partir de laquelle un montant est converti lors d'une opération de conversion de devises."
+        },
+        "es": {
+          "name": "moneda de origen",
+          "description": "La moneda desde la que se convierte un importe en una operación de conversión de moneda."
+        },
+        "zh": {
+          "name": "源货币",
+          "description": "在货币换算操作中，金额被换算之前所用的货币。"
+        },
+        "ar": {
+          "name": "العملة المصدر",
+          "description": "العملة التي يُحوَّل منها مبلغ ما في عملية تحويل العملات."
+        }
+      }
     },
     {
       "name": "target currency",
       "from": "currency",
       "verb": "can be",
       "to": "target",
-      "description": "The currency into which an amount is converted in a currency-conversion operation."
+      "description": "The currency into which an amount is converted in a currency-conversion operation.",
+      "translations": {
+        "de": {
+          "name": "Zielwährung",
+          "description": "Die Währung, in die bei einer Währungsumrechnung ein Betrag umgerechnet wird."
+        },
+        "it": {
+          "name": "valuta di destinazione",
+          "description": "La valuta in cui viene convertito un importo in un'operazione di conversione di valuta."
+        },
+        "fr": {
+          "name": "devise cible",
+          "description": "La devise dans laquelle un montant est converti lors d'une opération de conversion de devises."
+        },
+        "es": {
+          "name": "moneda de destino",
+          "description": "La moneda a la que se convierte un importe en una operación de conversión de moneda."
+        },
+        "zh": {
+          "name": "目标货币",
+          "description": "在货币换算操作中，金额被换算成的货币。"
+        },
+        "ar": {
+          "name": "العملة المستهدفة",
+          "description": "العملة التي يُحوَّل إليها مبلغ ما في عملية تحويل العملات."
+        }
+      }
     },
     {
       "name": "currency conversion",
@@ -263,28 +1085,132 @@
           "name": "Currency_converter",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Währungsumrechnung",
+          "description": "Der Vorgang, einen Geldbetrag von einer Währung zum geltenden Wechselkurs in den gleichwertigen Betrag einer anderen Währung umzurechnen."
+        },
+        "it": {
+          "name": "conversione di valuta",
+          "description": "Il processo di trasformare un importo di denaro da una valuta nell'importo equivalente in un'altra valuta al tasso di cambio vigente."
+        },
+        "fr": {
+          "name": "conversion de devises",
+          "description": "Le processus consistant à convertir un montant d'argent d'une monnaie en un montant équivalent dans une autre monnaie au taux de change en vigueur."
+        },
+        "es": {
+          "name": "conversión de moneda",
+          "description": "El proceso de cambiar una cantidad de dinero de una moneda a la cantidad equivalente en otra moneda al tipo de cambio vigente."
+        },
+        "zh": {
+          "name": "货币换算",
+          "description": "按现行汇率将一笔金额从一种货币换算为另一种货币的等值金额的过程。"
+        },
+        "ar": {
+          "name": "تحويل العملات",
+          "description": "عملية تحويل مبلغ من المال من عملة إلى المبلغ المعادل له بعملة أخرى بسعر الصرف السائد."
+        }
+      }
     },
     {
       "name": "cross rate",
       "from": "exchange rate",
       "verb": "can be",
       "to": "cross",
-      "description": "A cross rate is an exchange rate between two currencies, neither of which is the official currency of the country in which the quote is given. More generally, it is a rate derived from each currency's rate against a common third currency such as the US dollar."
+      "description": "A cross rate is an exchange rate between two currencies, neither of which is the official currency of the country in which the quote is given. More generally, it is a rate derived from each currency's rate against a common third currency such as the US dollar.",
+      "translations": {
+        "de": {
+          "name": "Kreuzkurs",
+          "description": "Ein Kreuzkurs ist ein Wechselkurs zwischen zwei Währungen, von denen keine die offizielle Währung des Landes ist, in dem die Notierung erfolgt. Allgemeiner ist es ein Kurs, der aus dem Kurs jeder Währung gegenüber einer gemeinsamen dritten Währung wie dem US-Dollar abgeleitet wird."
+        },
+        "it": {
+          "name": "tasso incrociato",
+          "description": "Un tasso incrociato è un tasso di cambio tra due valute, nessuna delle quali è la valuta ufficiale del paese in cui viene fornita la quotazione. Più in generale, è un tasso derivato dal tasso di ciascuna valuta rispetto a una terza valuta comune, come il dollaro statunitense."
+        },
+        "fr": {
+          "name": "taux croisé",
+          "description": "Un taux croisé est un taux de change entre deux monnaies dont aucune n'est la monnaie officielle du pays dans lequel la cotation est donnée. Plus généralement, il s'agit d'un taux dérivé du taux de chaque monnaie par rapport à une troisième monnaie commune, comme le dollar américain."
+        },
+        "es": {
+          "name": "tipo cruzado",
+          "description": "Un tipo cruzado es un tipo de cambio entre dos monedas, ninguna de las cuales es la moneda oficial del país en el que se da la cotización. De forma más general, es un tipo derivado del tipo de cada moneda frente a una tercera moneda común, como el dólar estadounidense."
+        },
+        "zh": {
+          "name": "交叉汇率",
+          "description": "交叉汇率是两种货币之间的汇率，而这两种货币都不是报价所在国家的法定货币。更一般地说，它是根据每种货币相对于共同第三种货币（如美元）的汇率推导出的汇率。"
+        },
+        "ar": {
+          "name": "سعر الصرف التقاطعي",
+          "description": "سعر الصرف التقاطعي هو سعر صرف بين عملتين لا تكون أيٌّ منهما العملة الرسمية للبلد الذي يُقدَّم فيه التسعير. وبصورة أعم، هو سعر مشتق من سعر كل عملة مقابل عملة ثالثة مشتركة مثل الدولار الأمريكي."
+        }
+      }
     },
     {
       "name": "bid price",
       "from": "price",
       "verb": "can be",
       "to": "bid",
-      "description": "The bid price is the highest price a buyer (typically a market maker) is willing to pay for a currency at a given moment."
+      "description": "The bid price is the highest price a buyer (typically a market maker) is willing to pay for a currency at a given moment.",
+      "translations": {
+        "de": {
+          "name": "Geldkurs",
+          "description": "Der Geldkurs ist der höchste Preis, den ein Käufer (typischerweise ein Market Maker) zu einem bestimmten Zeitpunkt für eine Währung zu zahlen bereit ist."
+        },
+        "it": {
+          "name": "prezzo denaro",
+          "description": "Il prezzo denaro è il prezzo più alto che un acquirente (di solito un market maker) è disposto a pagare per una valuta in un dato momento."
+        },
+        "fr": {
+          "name": "cours acheteur",
+          "description": "Le cours acheteur est le prix le plus élevé qu'un acheteur (généralement un teneur de marché) est disposé à payer pour une devise à un moment donné."
+        },
+        "es": {
+          "name": "precio de compra",
+          "description": "El precio de compra es el precio más alto que un comprador (normalmente un creador de mercado) está dispuesto a pagar por una moneda en un momento dado."
+        },
+        "zh": {
+          "name": "买入价",
+          "description": "买入价是买方（通常为做市商）在某一时刻愿意为某种货币支付的最高价格。"
+        },
+        "ar": {
+          "name": "سعر الشراء",
+          "description": "سعر الشراء هو أعلى سعر يكون المشتري (عادةً صانع السوق) مستعدًا لدفعه مقابل عملة ما في لحظة معينة."
+        }
+      }
     },
     {
       "name": "ask price",
       "from": "price",
       "verb": "can be",
       "to": "ask",
-      "description": "The ask price (also called the offer price) is the lowest price a seller (typically a market maker) is willing to accept for a currency at a given moment."
+      "description": "The ask price (also called the offer price) is the lowest price a seller (typically a market maker) is willing to accept for a currency at a given moment.",
+      "translations": {
+        "de": {
+          "name": "Briefkurs",
+          "description": "Der Briefkurs (auch Angebotskurs genannt) ist der niedrigste Preis, den ein Verkäufer (typischerweise ein Market Maker) zu einem bestimmten Zeitpunkt für eine Währung zu akzeptieren bereit ist."
+        },
+        "it": {
+          "name": "prezzo lettera",
+          "description": "Il prezzo lettera (detto anche prezzo di offerta) è il prezzo più basso che un venditore (di solito un market maker) è disposto ad accettare per una valuta in un dato momento."
+        },
+        "fr": {
+          "name": "cours vendeur",
+          "description": "Le cours vendeur (également appelé prix de l'offre) est le prix le plus bas qu'un vendeur (généralement un teneur de marché) est disposé à accepter pour une devise à un moment donné."
+        },
+        "es": {
+          "name": "precio de venta",
+          "description": "El precio de venta (también llamado precio de oferta) es el precio más bajo que un vendedor (normalmente un creador de mercado) está dispuesto a aceptar por una moneda en un momento dado."
+        },
+        "zh": {
+          "name": "卖出价",
+          "description": "卖出价（也称为报盘价）是卖方（通常为做市商）在某一时刻愿意为某种货币接受的最低价格。"
+        },
+        "ar": {
+          "name": "سعر البيع",
+          "description": "سعر البيع (ويسمى أيضًا سعر العرض) هو أدنى سعر يكون البائع (عادةً صانع السوق) مستعدًا لقبوله مقابل عملة ما في لحظة معينة."
+        }
+      }
     },
     {
       "name": "bid-ask spread",
@@ -297,42 +1223,198 @@
           "name": "Bid–ask_spread",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Geld-Brief-Spanne",
+          "description": "Die Geld-Brief-Spanne ist die Differenz zwischen dem Briefkurs und dem Geldkurs einer bestimmten Währung oder eines anderen Vermögenswerts. Sie stellt die impliziten Transaktionskosten des Handels dar und ist ein wichtiger Indikator für die Marktliquidität."
+        },
+        "it": {
+          "name": "spread denaro-lettera",
+          "description": "Lo spread denaro-lettera è la differenza tra il prezzo lettera e il prezzo denaro di una determinata valuta o di un'altra attività. Rappresenta il costo di transazione implicito della negoziazione ed è un indicatore chiave della liquidità del mercato."
+        },
+        "fr": {
+          "name": "écart acheteur-vendeur",
+          "description": "L'écart acheteur-vendeur est la différence entre le cours vendeur et le cours acheteur d'une devise ou d'un autre actif donné. Il représente le coût de transaction implicite de la négociation et constitue un indicateur clé de la liquidité du marché."
+        },
+        "es": {
+          "name": "diferencial entre compra y venta",
+          "description": "El diferencial entre compra y venta es la diferencia entre el precio de venta y el precio de compra de una moneda u otro activo determinado. Representa el coste de transacción implícito de la negociación y es un indicador clave de la liquidez del mercado."
+        },
+        "zh": {
+          "name": "买卖价差",
+          "description": "买卖价差是某种货币或其他资产的卖出价与买入价之间的差额。它代表交易的隐性交易成本，是衡量市场流动性的关键指标。"
+        },
+        "ar": {
+          "name": "فارق سعري الشراء والبيع",
+          "description": "فارق سعري الشراء والبيع هو الفرق بين سعر البيع وسعر الشراء لعملة معينة أو أصل آخر. ويمثل تكلفة المعاملة الضمنية للتداول، وهو مؤشر رئيسي على سيولة السوق."
+        }
+      }
     },
     {
       "name": "spread percent",
       "from": "spread",
       "verb": "in",
       "to": "percent",
-      "description": "The bid-ask spread expressed as a percentage of the ask price, allowing direct comparison of spreads across different currencies and price levels."
+      "description": "The bid-ask spread expressed as a percentage of the ask price, allowing direct comparison of spreads across different currencies and price levels.",
+      "translations": {
+        "de": {
+          "name": "Spanne in Prozent",
+          "description": "Die Geld-Brief-Spanne, ausgedrückt als Prozentsatz des Briefkurses, was einen direkten Vergleich von Spannen über verschiedene Währungen und Preisniveaus hinweg ermöglicht."
+        },
+        "it": {
+          "name": "spread percentuale",
+          "description": "Lo spread denaro-lettera espresso come percentuale del prezzo lettera, che consente un confronto diretto degli spread tra valute e livelli di prezzo diversi."
+        },
+        "fr": {
+          "name": "écart en pourcentage",
+          "description": "L'écart acheteur-vendeur exprimé en pourcentage du cours vendeur, ce qui permet une comparaison directe des écarts entre différentes monnaies et différents niveaux de prix."
+        },
+        "es": {
+          "name": "diferencial porcentual",
+          "description": "El diferencial entre compra y venta expresado como porcentaje del precio de venta, lo que permite comparar directamente los diferenciales entre distintas monedas y niveles de precios."
+        },
+        "zh": {
+          "name": "价差百分比",
+          "description": "以卖出价的百分比表示的买卖价差，便于直接比较不同货币和价格水平之间的价差。"
+        },
+        "ar": {
+          "name": "الفارق بالنسبة المئوية",
+          "description": "فارق سعري الشراء والبيع معبرًا عنه كنسبة مئوية من سعر البيع، مما يتيح المقارنة المباشرة بين الفوارق عبر العملات ومستويات الأسعار المختلفة."
+        }
+      }
     },
     {
       "name": "rate change",
       "from": "exchange rate",
       "verb": "can have",
       "to": "change",
-      "description": "The movement in an exchange rate between two points in time, expressed either in absolute terms or as a percentage."
+      "description": "The movement in an exchange rate between two points in time, expressed either in absolute terms or as a percentage.",
+      "translations": {
+        "de": {
+          "name": "Kursänderung",
+          "description": "Die Bewegung eines Wechselkurses zwischen zwei Zeitpunkten, ausgedrückt entweder absolut oder als Prozentsatz."
+        },
+        "it": {
+          "name": "variazione del tasso",
+          "description": "Il movimento di un tasso di cambio tra due momenti, espresso in termini assoluti o in percentuale."
+        },
+        "fr": {
+          "name": "variation du taux",
+          "description": "L'évolution d'un taux de change entre deux moments, exprimée soit en valeur absolue, soit en pourcentage."
+        },
+        "es": {
+          "name": "variación del tipo",
+          "description": "El movimiento de un tipo de cambio entre dos momentos, expresado en términos absolutos o como porcentaje."
+        },
+        "zh": {
+          "name": "汇率变动",
+          "description": "汇率在两个时间点之间的变动，以绝对值或百分比表示。"
+        },
+        "ar": {
+          "name": "تغير السعر",
+          "description": "حركة سعر الصرف بين نقطتين زمنيتين، معبرًا عنها إما بالقيمة المطلقة أو كنسبة مئوية."
+        }
+      }
     },
     {
       "name": "old rate",
       "from": "exchange rate",
       "verb": "can be",
       "to": "old",
-      "description": "The earlier of two exchange rate observations, used as the baseline in computing a rate change."
+      "description": "The earlier of two exchange rate observations, used as the baseline in computing a rate change.",
+      "translations": {
+        "de": {
+          "name": "alter Kurs",
+          "description": "Die frühere von zwei Wechselkursbeobachtungen, die als Ausgangswert für die Berechnung einer Kursänderung dient."
+        },
+        "it": {
+          "name": "tasso precedente",
+          "description": "La prima di due rilevazioni del tasso di cambio, usata come base per calcolare una variazione del tasso."
+        },
+        "fr": {
+          "name": "ancien taux",
+          "description": "La plus ancienne de deux observations du taux de change, utilisée comme référence pour calculer une variation du taux."
+        },
+        "es": {
+          "name": "tipo anterior",
+          "description": "La anterior de dos observaciones del tipo de cambio, utilizada como base para calcular una variación del tipo."
+        },
+        "zh": {
+          "name": "旧汇率",
+          "description": "两次汇率观测中较早的一次，用作计算汇率变动的基准。"
+        },
+        "ar": {
+          "name": "السعر القديم",
+          "description": "الأقدم بين ملاحظتين لسعر الصرف، وتُستخدم أساسًا لحساب تغير السعر."
+        }
+      }
     },
     {
       "name": "new rate",
       "from": "exchange rate",
       "verb": "can be",
       "to": "new",
-      "description": "The more recent of two exchange rate observations, compared against the old rate to compute a rate change."
+      "description": "The more recent of two exchange rate observations, compared against the old rate to compute a rate change.",
+      "translations": {
+        "de": {
+          "name": "neuer Kurs",
+          "description": "Die jüngere von zwei Wechselkursbeobachtungen, die mit dem alten Kurs verglichen wird, um eine Kursänderung zu berechnen."
+        },
+        "it": {
+          "name": "nuovo tasso",
+          "description": "La più recente di due rilevazioni del tasso di cambio, confrontata con il tasso precedente per calcolare una variazione del tasso."
+        },
+        "fr": {
+          "name": "nouveau taux",
+          "description": "La plus récente de deux observations du taux de change, comparée à l'ancien taux pour calculer une variation du taux."
+        },
+        "es": {
+          "name": "tipo nuevo",
+          "description": "La más reciente de dos observaciones del tipo de cambio, que se compara con el tipo anterior para calcular una variación del tipo."
+        },
+        "zh": {
+          "name": "新汇率",
+          "description": "两次汇率观测中较近的一次，与旧汇率比较以计算汇率变动。"
+        },
+        "ar": {
+          "name": "السعر الجديد",
+          "description": "الأحدث بين ملاحظتين لسعر الصرف، وتُقارَن بالسعر القديم لحساب تغير السعر."
+        }
+      }
     },
     {
       "name": "percent change",
       "from": "change",
       "verb": "in",
       "to": "percent",
-      "description": "A change expressed as a fraction of the original value, shown in percent. Standard formula: (new − old) / old."
+      "description": "A change expressed as a fraction of the original value, shown in percent. Standard formula: (new − old) / old.",
+      "translations": {
+        "de": {
+          "name": "prozentuale Veränderung",
+          "description": "Eine Veränderung, ausgedrückt als Bruchteil des ursprünglichen Werts und in Prozent angegeben. Standardformel: (neu − alt) / alt."
+        },
+        "it": {
+          "name": "variazione percentuale",
+          "description": "Una variazione espressa come frazione del valore originale, indicata in percentuale. Formula standard: (nuovo − vecchio) / vecchio."
+        },
+        "fr": {
+          "name": "variation en pourcentage",
+          "description": "Une variation exprimée en fraction de la valeur initiale, indiquée en pourcentage. Formule standard : (nouveau − ancien) / ancien."
+        },
+        "es": {
+          "name": "variación porcentual",
+          "description": "Una variación expresada como fracción del valor original, indicada en porcentaje. Fórmula estándar: (nuevo − antiguo) / antiguo."
+        },
+        "zh": {
+          "name": "百分比变化",
+          "description": "以原始值的分数表示并以百分比显示的变化。标准公式：(新 − 旧) / 旧。"
+        },
+        "ar": {
+          "name": "التغير بالنسبة المئوية",
+          "description": "تغير معبَّر عنه ككسر من القيمة الأصلية ومعروض بالنسبة المئوية. الصيغة القياسية: (الجديد − القديم) / القديم."
+        }
+      }
     },
     {
       "name": "forward rate",
@@ -345,14 +1427,66 @@
           "name": "Forward_exchange_rate",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Terminkurs",
+          "description": "Ein Devisenterminkurs ist der Kurs, zu dem eine Bank heute vereinbart, eine Währung an einem festgelegten künftigen Datum gegen eine andere zu tauschen. Terminkurse werden über die Beziehung der gedeckten Zinsparität aus Kassakursen und Zinsdifferenzen abgeleitet."
+        },
+        "it": {
+          "name": "tasso a termine",
+          "description": "Un tasso di cambio a termine è il tasso al quale una banca concorda oggi di scambiare una valuta con un'altra in una data futura specificata. I tassi a termine sono derivati dai tassi a pronti e dai differenziali dei tassi di interesse tramite la relazione della parità coperta dei tassi di interesse."
+        },
+        "fr": {
+          "name": "taux à terme",
+          "description": "Un taux de change à terme est le taux auquel une banque convient aujourd'hui d'échanger une monnaie contre une autre à une date future déterminée. Les taux à terme sont dérivés des cours au comptant et des écarts de taux d'intérêt au moyen de la relation de parité des taux d'intérêt couverte."
+        },
+        "es": {
+          "name": "tipo a plazo",
+          "description": "Un tipo de cambio a plazo es el tipo al que un banco acuerda hoy cambiar una moneda por otra en una fecha futura determinada. Los tipos a plazo se derivan de los tipos al contado y de los diferenciales de tipos de interés mediante la relación de paridad cubierta de tipos de interés."
+        },
+        "zh": {
+          "name": "远期汇率",
+          "description": "远期汇率是银行今天约定在指定未来日期将一种货币兑换为另一种货币的汇率。远期汇率通过抛补利率平价关系由即期汇率和利率差推导得出。"
+        },
+        "ar": {
+          "name": "سعر الصرف الآجل",
+          "description": "سعر الصرف الآجل هو السعر الذي يوافق بنك ما اليوم على مبادلة عملة بأخرى به في تاريخ مستقبلي محدد. وتُشتق الأسعار الآجلة من الأسعار الفورية وفوارق أسعار الفائدة عبر علاقة تعادل أسعار الفائدة المغطى."
+        }
+      }
     },
     {
       "name": "spot rate",
       "from": "exchange rate",
       "verb": "can be",
       "to": "spot",
-      "description": "The spot rate is the current exchange rate at which a currency pair can be bought or sold for immediate delivery (typically T+2 settlement)."
+      "description": "The spot rate is the current exchange rate at which a currency pair can be bought or sold for immediate delivery (typically T+2 settlement).",
+      "translations": {
+        "de": {
+          "name": "Kassakurs",
+          "description": "Der Kassakurs ist der aktuelle Wechselkurs, zu dem ein Währungspaar zur sofortigen Lieferung gekauft oder verkauft werden kann (typischerweise mit Abwicklung T+2)."
+        },
+        "it": {
+          "name": "tasso a pronti",
+          "description": "Il tasso a pronti è il tasso di cambio corrente al quale una coppia di valute può essere acquistata o venduta per consegna immediata (di solito con regolamento T+2)."
+        },
+        "fr": {
+          "name": "cours au comptant",
+          "description": "Le cours au comptant est le taux de change actuel auquel une paire de devises peut être achetée ou vendue pour livraison immédiate (généralement avec un règlement à T+2)."
+        },
+        "es": {
+          "name": "tipo al contado",
+          "description": "El tipo al contado es el tipo de cambio actual al que se puede comprar o vender un par de divisas para entrega inmediata (normalmente con liquidación T+2)."
+        },
+        "zh": {
+          "name": "即期汇率",
+          "description": "即期汇率是货币对可按其买入或卖出以立即交割（通常为 T+2 结算）的当前汇率。"
+        },
+        "ar": {
+          "name": "السعر الفوري",
+          "description": "السعر الفوري هو سعر الصرف الحالي الذي يمكن به شراء زوج عملات أو بيعه للتسليم الفوري (عادةً بتسوية T+2)."
+        }
+      }
     },
     {
       "name": "interest rate",
@@ -369,151 +1503,705 @@
           "name": "Q179179",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Zinssatz",
+          "description": "Der Zinssatz ist der Anteil eines Kredits oder einer Einlage, der als Zins berechnet oder gezahlt wird, üblicherweise ausgedrückt als jährlicher Prozentsatz. Die Leitzinsen der Zentralbanken sind wichtige Treiber der Währungsbewertung und der Terminkurse."
+        },
+        "it": {
+          "name": "tasso di interesse",
+          "description": "Il tasso di interesse è la quota di un prestito o di un deposito che viene addebitata o pagata come interesse, di solito espressa come percentuale annua. I tassi di riferimento delle banche centrali sono fattori determinanti delle valutazioni delle valute e dei tassi a termine."
+        },
+        "fr": {
+          "name": "taux d'intérêt",
+          "description": "Le taux d'intérêt est la proportion d'un prêt ou d'un dépôt qui est facturée ou versée à titre d'intérêt, généralement exprimée en pourcentage annuel. Les taux directeurs des banques centrales sont des moteurs essentiels de la valorisation des monnaies et des taux à terme."
+        },
+        "es": {
+          "name": "tipo de interés",
+          "description": "El tipo de interés es la proporción de un préstamo o depósito que se cobra o se paga como interés, normalmente expresada como porcentaje anual. Los tipos oficiales de los bancos centrales son factores clave de la valoración de las monedas y de los tipos a plazo."
+        },
+        "zh": {
+          "name": "利率",
+          "description": "利率是贷款或存款中作为利息收取或支付的比例，通常以年百分比表示。中央银行的政策利率是货币估值和远期汇率的关键驱动因素。"
+        },
+        "ar": {
+          "name": "سعر الفائدة",
+          "description": "سعر الفائدة هو نسبة القرض أو الوديعة التي تُفرض أو تُدفع كفائدة، ويُعبَّر عنه عادةً كنسبة مئوية سنوية. وتُعدّ أسعار الفائدة الرسمية للبنوك المركزية محركات رئيسية لتقييم العملات وللأسعار الآجلة."
+        }
+      }
     },
     {
       "name": "base currency interest rate",
       "from": "interest rate",
       "verb": "of",
       "to": "base",
-      "description": "The interest rate applicable to the base currency of a currency pair. Higher base-currency interest rates relative to the quote currency typically lead to forward rates below spot."
+      "description": "The interest rate applicable to the base currency of a currency pair. Higher base-currency interest rates relative to the quote currency typically lead to forward rates below spot.",
+      "translations": {
+        "de": {
+          "name": "Zinssatz der Basiswährung",
+          "description": "Der für die Basiswährung eines Währungspaars geltende Zinssatz. Höhere Zinssätze der Basiswährung im Vergleich zur Notierungswährung führen typischerweise zu Terminkursen unter dem Kassakurs."
+        },
+        "it": {
+          "name": "tasso di interesse della valuta di base",
+          "description": "Il tasso di interesse applicabile alla valuta di base di una coppia di valute. Tassi di interesse della valuta di base più elevati rispetto alla valuta di quotazione portano di solito a tassi a termine inferiori al tasso a pronti."
+        },
+        "fr": {
+          "name": "taux d'intérêt de la devise de base",
+          "description": "Le taux d'intérêt applicable à la devise de base d'une paire de devises. Des taux d'intérêt de la devise de base plus élevés que ceux de la devise de cotation conduisent généralement à des taux à terme inférieurs au cours au comptant."
+        },
+        "es": {
+          "name": "tipo de interés de la moneda base",
+          "description": "El tipo de interés aplicable a la moneda base de un par de divisas. Unos tipos de interés de la moneda base más altos que los de la moneda cotizada suelen dar lugar a tipos a plazo inferiores al tipo al contado."
+        },
+        "zh": {
+          "name": "基础货币利率",
+          "description": "适用于货币对中基础货币的利率。基础货币利率相对于报价货币较高时，通常会使远期汇率低于即期汇率。"
+        },
+        "ar": {
+          "name": "سعر الفائدة على العملة الأساسية",
+          "description": "سعر الفائدة المطبق على العملة الأساسية لزوج العملات. وعادةً ما تؤدي أسعار الفائدة الأعلى على العملة الأساسية مقارنةً بعملة التسعير إلى أسعار آجلة أدنى من السعر الفوري."
+        }
+      }
     },
     {
       "name": "quote currency interest rate",
       "from": "interest rate",
       "verb": "of",
       "to": "quote",
-      "description": "The interest rate applicable to the quote currency of a currency pair. Higher quote-currency interest rates relative to the base currency typically lead to forward rates above spot."
+      "description": "The interest rate applicable to the quote currency of a currency pair. Higher quote-currency interest rates relative to the base currency typically lead to forward rates above spot.",
+      "translations": {
+        "de": {
+          "name": "Zinssatz der Notierungswährung",
+          "description": "Der für die Notierungswährung eines Währungspaars geltende Zinssatz. Höhere Zinssätze der Notierungswährung im Vergleich zur Basiswährung führen typischerweise zu Terminkursen über dem Kassakurs."
+        },
+        "it": {
+          "name": "tasso di interesse della valuta di quotazione",
+          "description": "Il tasso di interesse applicabile alla valuta di quotazione di una coppia di valute. Tassi di interesse della valuta di quotazione più elevati rispetto alla valuta di base portano di solito a tassi a termine superiori al tasso a pronti."
+        },
+        "fr": {
+          "name": "taux d'intérêt de la devise de cotation",
+          "description": "Le taux d'intérêt applicable à la devise de cotation d'une paire de devises. Des taux d'intérêt de la devise de cotation plus élevés que ceux de la devise de base conduisent généralement à des taux à terme supérieurs au cours au comptant."
+        },
+        "es": {
+          "name": "tipo de interés de la moneda cotizada",
+          "description": "El tipo de interés aplicable a la moneda cotizada de un par de divisas. Unos tipos de interés de la moneda cotizada más altos que los de la moneda base suelen dar lugar a tipos a plazo superiores al tipo al contado."
+        },
+        "zh": {
+          "name": "报价货币利率",
+          "description": "适用于货币对中报价货币的利率。报价货币利率相对于基础货币较高时，通常会使远期汇率高于即期汇率。"
+        },
+        "ar": {
+          "name": "سعر الفائدة على عملة التسعير",
+          "description": "سعر الفائدة المطبق على عملة التسعير لزوج العملات. وعادةً ما تؤدي أسعار الفائدة الأعلى على عملة التسعير مقارنةً بالعملة الأساسية إلى أسعار آجلة أعلى من السعر الفوري."
+        }
+      }
     },
     {
       "name": "ranking criteria",
       "from": "ranking",
       "verb": "has a",
       "to": "criteria",
-      "description": "A ranking is always defined relative to one or more criteria that determine the order. For currencies, common criteria include trading turnover, reserve holdings, and market capitalisation."
+      "description": "A ranking is always defined relative to one or more criteria that determine the order. For currencies, common criteria include trading turnover, reserve holdings, and market capitalisation.",
+      "translations": {
+        "de": {
+          "name": "Rangfolgekriterien",
+          "description": "Eine Rangfolge wird immer in Bezug auf ein oder mehrere Kriterien festgelegt, die die Reihenfolge bestimmen. Bei Währungen gehören zu den üblichen Kriterien der Handelsumsatz, die Reservebestände und die Marktkapitalisierung."
+        },
+        "it": {
+          "name": "criteri di classifica",
+          "description": "Una classifica è sempre definita rispetto a uno o più criteri che ne determinano l'ordine. Per le valute, i criteri comuni comprendono il volume degli scambi, le riserve detenute e la capitalizzazione di mercato."
+        },
+        "fr": {
+          "name": "critères de classement",
+          "description": "Un classement est toujours défini par rapport à un ou plusieurs critères qui déterminent l'ordre. Pour les monnaies, les critères courants comprennent le volume des transactions, les avoirs de réserve et la capitalisation boursière."
+        },
+        "es": {
+          "name": "criterios de clasificación",
+          "description": "Una clasificación siempre se define en relación con uno o varios criterios que determinan el orden. Para las monedas, los criterios habituales incluyen el volumen de negociación, las tenencias de reservas y la capitalización de mercado."
+        },
+        "zh": {
+          "name": "排名标准",
+          "description": "排名总是相对于决定顺序的一个或多个标准来定义的。对于货币，常见标准包括交易额、储备持有量和市值。"
+        },
+        "ar": {
+          "name": "معايير الترتيب",
+          "description": "يُحدَّد الترتيب دائمًا بالنسبة إلى معيار واحد أو أكثر يحدد التسلسل. وبالنسبة إلى العملات، تشمل المعايير الشائعة حجم التداول وحيازات الاحتياطي والقيمة السوقية."
+        }
+      }
     },
     {
       "name": "most relevant",
       "from": "relevant",
       "verb": "can be",
       "to": "most",
-      "description": "The superlative form of relevance, used to identify the items deemed most important within a given set according to chosen criteria."
+      "description": "The superlative form of relevance, used to identify the items deemed most important within a given set according to chosen criteria.",
+      "translations": {
+        "de": {
+          "name": "am relevantesten",
+          "description": "Die Superlativform der Relevanz, die verwendet wird, um die Einträge zu kennzeichnen, die innerhalb einer gegebenen Menge nach den gewählten Kriterien als am wichtigsten gelten."
+        },
+        "it": {
+          "name": "più rilevante",
+          "description": "La forma superlativa della rilevanza, usata per individuare gli elementi ritenuti più importanti all'interno di un determinato insieme secondo i criteri scelti."
+        },
+        "fr": {
+          "name": "le plus pertinent",
+          "description": "La forme superlative de la pertinence, utilisée pour désigner les éléments jugés les plus importants au sein d'un ensemble donné selon les critères choisis."
+        },
+        "es": {
+          "name": "más relevante",
+          "description": "La forma superlativa de la relevancia, que se usa para identificar los elementos considerados más importantes dentro de un conjunto dado según los criterios elegidos."
+        },
+        "zh": {
+          "name": "最相关",
+          "description": "相关性的最高级形式，用于根据所选标准识别给定集合中被认为最重要的项目。"
+        },
+        "ar": {
+          "name": "الأكثر صلة",
+          "description": "صيغة التفضيل من الصلة، وتُستخدم لتحديد العناصر التي تُعدّ الأهم ضمن مجموعة معينة وفقًا للمعايير المختارة."
+        }
+      }
     },
     {
       "name": "trading turnover",
       "from": "trading",
       "verb": "can have",
       "to": "turnover",
-      "description": "Trading turnover is the total volume of trades executed in a market over a specified period. For foreign exchange, it is typically measured in USD-equivalent value."
+      "description": "Trading turnover is the total volume of trades executed in a market over a specified period. For foreign exchange, it is typically measured in USD-equivalent value.",
+      "translations": {
+        "de": {
+          "name": "Handelsumsatz",
+          "description": "Der Handelsumsatz ist das Gesamtvolumen der in einem Markt über einen bestimmten Zeitraum ausgeführten Geschäfte. Im Devisenhandel wird er typischerweise als USD-Gegenwert gemessen."
+        },
+        "it": {
+          "name": "volume degli scambi",
+          "description": "Il volume degli scambi è il volume totale delle operazioni eseguite in un mercato in un determinato periodo. Per il mercato dei cambi, è di solito misurato come controvalore in USD."
+        },
+        "fr": {
+          "name": "volume des transactions",
+          "description": "Le volume des transactions est le volume total des opérations exécutées sur un marché au cours d'une période déterminée. Pour le marché des changes, il est généralement mesuré en contre-valeur en USD."
+        },
+        "es": {
+          "name": "volumen de negociación",
+          "description": "El volumen de negociación es el volumen total de operaciones ejecutadas en un mercado durante un periodo determinado. En el mercado de divisas, suele medirse en valor equivalente en USD."
+        },
+        "zh": {
+          "name": "交易额",
+          "description": "交易额是指定期间内在某一市场执行的交易总量。在外汇市场中，通常以 USD 等值计量。"
+        },
+        "ar": {
+          "name": "حجم التداول",
+          "description": "حجم التداول هو الحجم الإجمالي للصفقات المنفذة في سوق ما خلال فترة محددة. وفي سوق الصرف الأجنبي، يُقاس عادةً بالقيمة المعادلة بـ USD."
+        }
+      }
     },
     {
       "name": "daily turnover",
       "from": "trading turnover",
       "verb": "can be",
       "to": "daily",
-      "description": "Daily turnover aggregates all trades executed within a single trading day."
+      "description": "Daily turnover aggregates all trades executed within a single trading day.",
+      "translations": {
+        "de": {
+          "name": "Tagesumsatz",
+          "description": "Der Tagesumsatz fasst alle innerhalb eines einzelnen Handelstags ausgeführten Geschäfte zusammen."
+        },
+        "it": {
+          "name": "volume giornaliero degli scambi",
+          "description": "Il volume giornaliero degli scambi aggrega tutte le operazioni eseguite in un'unica giornata di negoziazione."
+        },
+        "fr": {
+          "name": "volume quotidien des transactions",
+          "description": "Le volume quotidien des transactions agrège toutes les opérations exécutées au cours d'une seule journée de négociation."
+        },
+        "es": {
+          "name": "volumen de negociación diario",
+          "description": "El volumen de negociación diario agrega todas las operaciones ejecutadas en una sola jornada de negociación."
+        },
+        "zh": {
+          "name": "日交易额",
+          "description": "日交易额汇总单个交易日内执行的所有交易。"
+        },
+        "ar": {
+          "name": "حجم التداول اليومي",
+          "description": "يجمع حجم التداول اليومي كل الصفقات المنفذة خلال يوم تداول واحد."
+        }
+      }
     },
     {
       "name": "weekly turnover",
       "from": "trading turnover",
       "verb": "can be",
       "to": "weekly",
-      "description": "Weekly turnover aggregates daily turnover figures across a calendar week."
+      "description": "Weekly turnover aggregates daily turnover figures across a calendar week.",
+      "translations": {
+        "de": {
+          "name": "Wochenumsatz",
+          "description": "Der Wochenumsatz fasst die Tagesumsätze über eine Kalenderwoche zusammen."
+        },
+        "it": {
+          "name": "volume settimanale degli scambi",
+          "description": "Il volume settimanale degli scambi aggrega i dati del volume giornaliero nell'arco di una settimana di calendario."
+        },
+        "fr": {
+          "name": "volume hebdomadaire des transactions",
+          "description": "Le volume hebdomadaire des transactions agrège les chiffres du volume quotidien sur une semaine civile."
+        },
+        "es": {
+          "name": "volumen de negociación semanal",
+          "description": "El volumen de negociación semanal agrega las cifras del volumen diario a lo largo de una semana natural."
+        },
+        "zh": {
+          "name": "周交易额",
+          "description": "周交易额汇总一个日历周内的日交易额数据。"
+        },
+        "ar": {
+          "name": "حجم التداول الأسبوعي",
+          "description": "يجمع حجم التداول الأسبوعي أرقام حجم التداول اليومي على مدى أسبوع تقويمي."
+        }
+      }
     },
     {
       "name": "yearly turnover",
       "from": "trading turnover",
       "verb": "can be",
       "to": "yearly",
-      "description": "Yearly turnover aggregates trading activity across a calendar or fiscal year, providing a long-term view of market activity."
+      "description": "Yearly turnover aggregates trading activity across a calendar or fiscal year, providing a long-term view of market activity.",
+      "translations": {
+        "de": {
+          "name": "Jahresumsatz",
+          "description": "Der Jahresumsatz fasst die Handelsaktivität über ein Kalender- oder Geschäftsjahr zusammen und bietet eine langfristige Sicht auf die Marktaktivität."
+        },
+        "it": {
+          "name": "volume annuo degli scambi",
+          "description": "Il volume annuo degli scambi aggrega l'attività di negoziazione nell'arco di un anno solare o di un esercizio finanziario, offrendo una visione a lungo termine dell'attività di mercato."
+        },
+        "fr": {
+          "name": "volume annuel des transactions",
+          "description": "Le volume annuel des transactions agrège l'activité de négociation sur une année civile ou un exercice, offrant une vue à long terme de l'activité du marché."
+        },
+        "es": {
+          "name": "volumen de negociación anual",
+          "description": "El volumen de negociación anual agrega la actividad de negociación a lo largo de un año natural o fiscal, y ofrece una visión a largo plazo de la actividad del mercado."
+        },
+        "zh": {
+          "name": "年交易额",
+          "description": "年交易额汇总一个日历年或财政年度内的交易活动，提供市场活动的长期视角。"
+        },
+        "ar": {
+          "name": "حجم التداول السنوي",
+          "description": "يجمع حجم التداول السنوي نشاط التداول على مدى سنة تقويمية أو مالية، مما يوفر رؤية طويلة الأجل لنشاط السوق."
+        }
+      }
     },
     {
       "name": "daily turnover ranking",
       "from": "daily turnover",
       "verb": "can be",
       "to": "ranking criteria",
-      "description": "A ranking that uses daily turnover as the ordering criterion to compare currencies, exchanges, or instruments."
+      "description": "A ranking that uses daily turnover as the ordering criterion to compare currencies, exchanges, or instruments.",
+      "translations": {
+        "de": {
+          "name": "Rangfolge nach Tagesumsatz",
+          "description": "Eine Rangfolge, die den Tagesumsatz als Ordnungskriterium verwendet, um Währungen, Börsen oder Instrumente zu vergleichen."
+        },
+        "it": {
+          "name": "classifica per volume giornaliero degli scambi",
+          "description": "Una classifica che usa il volume giornaliero degli scambi come criterio di ordinamento per confrontare valute, borse o strumenti."
+        },
+        "fr": {
+          "name": "classement par volume quotidien des transactions",
+          "description": "Un classement qui utilise le volume quotidien des transactions comme critère d'ordre pour comparer des monnaies, des bourses ou des instruments."
+        },
+        "es": {
+          "name": "clasificación por volumen de negociación diario",
+          "description": "Una clasificación que utiliza el volumen de negociación diario como criterio de ordenación para comparar monedas, bolsas o instrumentos."
+        },
+        "zh": {
+          "name": "日交易额排名",
+          "description": "以日交易额作为排序标准来比较货币、交易所或金融工具的排名。"
+        },
+        "ar": {
+          "name": "الترتيب حسب حجم التداول اليومي",
+          "description": "ترتيب يستخدم حجم التداول اليومي معيارًا للتسلسل لمقارنة العملات أو البورصات أو الأدوات المالية."
+        }
+      }
     },
     {
       "name": "weekly turnover ranking",
       "from": "weekly turnover",
       "verb": "can be",
       "to": "ranking criteria",
-      "description": "A ranking that uses weekly turnover as the ordering criterion."
+      "description": "A ranking that uses weekly turnover as the ordering criterion.",
+      "translations": {
+        "de": {
+          "name": "Rangfolge nach Wochenumsatz",
+          "description": "Eine Rangfolge, die den Wochenumsatz als Ordnungskriterium verwendet."
+        },
+        "it": {
+          "name": "classifica per volume settimanale degli scambi",
+          "description": "Una classifica che usa il volume settimanale degli scambi come criterio di ordinamento."
+        },
+        "fr": {
+          "name": "classement par volume hebdomadaire des transactions",
+          "description": "Un classement qui utilise le volume hebdomadaire des transactions comme critère d'ordre."
+        },
+        "es": {
+          "name": "clasificación por volumen de negociación semanal",
+          "description": "Una clasificación que utiliza el volumen de negociación semanal como criterio de ordenación."
+        },
+        "zh": {
+          "name": "周交易额排名",
+          "description": "以周交易额作为排序标准的排名。"
+        },
+        "ar": {
+          "name": "الترتيب حسب حجم التداول الأسبوعي",
+          "description": "ترتيب يستخدم حجم التداول الأسبوعي معيارًا للتسلسل."
+        }
+      }
     },
     {
       "name": "yearly turnover ranking",
       "from": "yearly turnover",
       "verb": "can be",
       "to": "ranking criteria",
-      "description": "A ranking that uses yearly turnover as the ordering criterion. This is typically considered the most stable and relevant criterion for ranking currencies."
+      "description": "A ranking that uses yearly turnover as the ordering criterion. This is typically considered the most stable and relevant criterion for ranking currencies.",
+      "translations": {
+        "de": {
+          "name": "Rangfolge nach Jahresumsatz",
+          "description": "Eine Rangfolge, die den Jahresumsatz als Ordnungskriterium verwendet. Dies gilt in der Regel als das stabilste und relevanteste Kriterium für die Rangfolge von Währungen."
+        },
+        "it": {
+          "name": "classifica per volume annuo degli scambi",
+          "description": "Una classifica che usa il volume annuo degli scambi come criterio di ordinamento. È di solito considerato il criterio più stabile e rilevante per classificare le valute."
+        },
+        "fr": {
+          "name": "classement par volume annuel des transactions",
+          "description": "Un classement qui utilise le volume annuel des transactions comme critère d'ordre. Il est généralement considéré comme le critère le plus stable et le plus pertinent pour classer les monnaies."
+        },
+        "es": {
+          "name": "clasificación por volumen de negociación anual",
+          "description": "Una clasificación que utiliza el volumen de negociación anual como criterio de ordenación. Suele considerarse el criterio más estable y relevante para clasificar monedas."
+        },
+        "zh": {
+          "name": "年交易额排名",
+          "description": "以年交易额作为排序标准的排名。通常被认为是货币排名最稳定、最相关的标准。"
+        },
+        "ar": {
+          "name": "الترتيب حسب حجم التداول السنوي",
+          "description": "ترتيب يستخدم حجم التداول السنوي معيارًا للتسلسل. ويُعدّ هذا عادةً المعيار الأكثر استقرارًا وصلةً لترتيب العملات."
+        }
+      }
     },
     {
       "name": "primary ranked by yearly turnover",
       "from": "yearly turnover ranking",
       "verb": "is a",
       "to": "most relevant",
-      "description": "Yearly turnover ranking is treated here as the canonical 'most relevant' ranking for currencies, as it smooths out short-term volatility."
+      "description": "Yearly turnover ranking is treated here as the canonical 'most relevant' ranking for currencies, as it smooths out short-term volatility.",
+      "translations": {
+        "de": {
+          "name": "vorrangig nach Jahresumsatz geordnet",
+          "description": "Die Rangfolge nach Jahresumsatz wird hier als die kanonische Rangfolge „am relevantesten“ für Währungen behandelt, da sie kurzfristige Schwankungen glättet."
+        },
+        "it": {
+          "name": "classificato principalmente per volume annuo degli scambi",
+          "description": "La classifica per volume annuo degli scambi è trattata qui come la classifica canonica “più rilevante” per le valute, poiché attenua la volatilità di breve periodo."
+        },
+        "fr": {
+          "name": "classé principalement par volume annuel des transactions",
+          "description": "Le classement par volume annuel des transactions est considéré ici comme le classement canonique « le plus pertinent » pour les monnaies, car il lisse la volatilité à court terme."
+        },
+        "es": {
+          "name": "clasificado principalmente por volumen de negociación anual",
+          "description": "La clasificación por volumen de negociación anual se trata aquí como la clasificación canónica “más relevante” para las monedas, ya que suaviza la volatilidad a corto plazo."
+        },
+        "zh": {
+          "name": "主要按年交易额排序",
+          "description": "此处将年交易额排名视为货币的标准“最相关”排名，因为它能平滑短期波动。"
+        },
+        "ar": {
+          "name": "مرتب أساسًا حسب حجم التداول السنوي",
+          "description": "يُعامَل الترتيب حسب حجم التداول السنوي هنا على أنه الترتيب المرجعي «الأكثر صلة» للعملات، لأنه يخفف التقلبات قصيرة الأجل."
+        }
+      }
     },
     {
       "name": "ranked by weekly turnover",
       "from": "weekly turnover ranking",
       "verb": "can be",
       "to": "relevant",
-      "description": "Weekly turnover ranking provides a mid-term view of currency relevance, balancing immediacy with stability."
+      "description": "Weekly turnover ranking provides a mid-term view of currency relevance, balancing immediacy with stability.",
+      "translations": {
+        "de": {
+          "name": "nach Wochenumsatz geordnet",
+          "description": "Die Rangfolge nach Wochenumsatz bietet eine mittelfristige Sicht auf die Relevanz von Währungen und wägt Aktualität gegen Stabilität ab."
+        },
+        "it": {
+          "name": "classificato per volume settimanale degli scambi",
+          "description": "La classifica per volume settimanale degli scambi offre una visione di medio periodo della rilevanza delle valute, bilanciando immediatezza e stabilità."
+        },
+        "fr": {
+          "name": "classé par volume hebdomadaire des transactions",
+          "description": "Le classement par volume hebdomadaire des transactions offre une vue à moyen terme de la pertinence des monnaies, en équilibrant immédiateté et stabilité."
+        },
+        "es": {
+          "name": "clasificado por volumen de negociación semanal",
+          "description": "La clasificación por volumen de negociación semanal ofrece una visión a medio plazo de la relevancia de las monedas, equilibrando inmediatez y estabilidad."
+        },
+        "zh": {
+          "name": "按周交易额排序",
+          "description": "周交易额排名提供货币相关性的中期视角，在及时性与稳定性之间取得平衡。"
+        },
+        "ar": {
+          "name": "مرتب حسب حجم التداول الأسبوعي",
+          "description": "يوفر الترتيب حسب حجم التداول الأسبوعي رؤية متوسطة الأجل لصلة العملات، موازنًا بين الآنية والاستقرار."
+        }
+      }
     },
     {
       "name": "ranked by daily turnover",
       "from": "daily turnover ranking",
       "verb": "can be",
       "to": "relevant",
-      "description": "Daily turnover ranking gives the most immediate view of currency relevance but is more volatile than longer-term rankings."
+      "description": "Daily turnover ranking gives the most immediate view of currency relevance but is more volatile than longer-term rankings.",
+      "translations": {
+        "de": {
+          "name": "nach Tagesumsatz geordnet",
+          "description": "Die Rangfolge nach Tagesumsatz bietet die unmittelbarste Sicht auf die Relevanz von Währungen, ist aber volatiler als längerfristige Rangfolgen."
+        },
+        "it": {
+          "name": "classificato per volume giornaliero degli scambi",
+          "description": "La classifica per volume giornaliero degli scambi offre la visione più immediata della rilevanza delle valute, ma è più volatile delle classifiche di più lungo periodo."
+        },
+        "fr": {
+          "name": "classé par volume quotidien des transactions",
+          "description": "Le classement par volume quotidien des transactions donne la vue la plus immédiate de la pertinence des monnaies, mais il est plus volatil que les classements à plus long terme."
+        },
+        "es": {
+          "name": "clasificado por volumen de negociación diario",
+          "description": "La clasificación por volumen de negociación diario ofrece la visión más inmediata de la relevancia de las monedas, pero es más volátil que las clasificaciones a más largo plazo."
+        },
+        "zh": {
+          "name": "按日交易额排序",
+          "description": "日交易额排名提供对货币相关性最即时的视角，但比长期排名波动更大。"
+        },
+        "ar": {
+          "name": "مرتب حسب حجم التداول اليومي",
+          "description": "يقدم الترتيب حسب حجم التداول اليومي الرؤية الأكثر آنية لصلة العملات، لكنه أكثر تقلبًا من الترتيبات طويلة الأجل."
+        }
+      }
     },
     {
       "name": "average turnover",
       "from": "turnover",
       "verb": "can use",
       "to": "average",
-      "description": "Turnover figures are often reported as averages (typically arithmetic means) over a defined period to give a representative value rather than a one-off snapshot."
+      "description": "Turnover figures are often reported as averages (typically arithmetic means) over a defined period to give a representative value rather than a one-off snapshot.",
+      "translations": {
+        "de": {
+          "name": "Durchschnittsumsatz",
+          "description": "Umsatzzahlen werden oft als Durchschnitte (typischerweise arithmetische Mittel) über einen festgelegten Zeitraum angegeben, um einen repräsentativen Wert statt einer einmaligen Momentaufnahme zu liefern."
+        },
+        "it": {
+          "name": "volume medio degli scambi",
+          "description": "I dati sul volume degli scambi sono spesso riportati come medie (di solito medie aritmetiche) su un periodo definito, per fornire un valore rappresentativo anziché un'istantanea isolata."
+        },
+        "fr": {
+          "name": "volume moyen des transactions",
+          "description": "Les chiffres du volume des transactions sont souvent présentés sous forme de moyennes (généralement des moyennes arithmétiques) sur une période définie afin de donner une valeur représentative plutôt qu'un instantané ponctuel."
+        },
+        "es": {
+          "name": "volumen de negociación medio",
+          "description": "Las cifras del volumen de negociación suelen presentarse como medias (normalmente medias aritméticas) sobre un periodo definido, para ofrecer un valor representativo en lugar de una instantánea puntual."
+        },
+        "zh": {
+          "name": "平均交易额",
+          "description": "交易额数据通常以一定期间内的平均值（通常为算术平均数）报告，以提供具有代表性的数值，而非一次性的快照。"
+        },
+        "ar": {
+          "name": "متوسط حجم التداول",
+          "description": "كثيرًا ما تُعرض أرقام حجم التداول كمتوسطات (عادةً متوسطات حسابية) على مدى فترة محددة لتقديم قيمة تمثيلية بدلًا من لقطة لمرة واحدة."
+        }
+      }
     },
     {
       "name": "daily average turnover",
       "from": "average turnover",
       "verb": "can be",
       "to": "daily",
-      "description": "Daily average turnover expresses turnover as a per-day mean, calculated by dividing total turnover in a period by the number of trading days."
+      "description": "Daily average turnover expresses turnover as a per-day mean, calculated by dividing total turnover in a period by the number of trading days.",
+      "translations": {
+        "de": {
+          "name": "durchschnittlicher Tagesumsatz",
+          "description": "Der durchschnittliche Tagesumsatz drückt den Umsatz als Mittelwert pro Tag aus, berechnet durch Division des Gesamtumsatzes eines Zeitraums durch die Anzahl der Handelstage."
+        },
+        "it": {
+          "name": "volume medio giornaliero degli scambi",
+          "description": "Il volume medio giornaliero degli scambi esprime il volume come media per giorno, calcolata dividendo il volume totale di un periodo per il numero di giorni di negoziazione."
+        },
+        "fr": {
+          "name": "volume quotidien moyen des transactions",
+          "description": "Le volume quotidien moyen des transactions exprime le volume sous forme de moyenne par jour, calculée en divisant le volume total d'une période par le nombre de jours de négociation."
+        },
+        "es": {
+          "name": "volumen de negociación medio diario",
+          "description": "El volumen de negociación medio diario expresa el volumen como media por día, calculada dividiendo el volumen total de un periodo entre el número de días de negociación."
+        },
+        "zh": {
+          "name": "日均交易额",
+          "description": "日均交易额将交易额表示为每日均值，计算方法是将一段期间内的总交易额除以交易日数。"
+        },
+        "ar": {
+          "name": "متوسط حجم التداول اليومي",
+          "description": "يعبّر متوسط حجم التداول اليومي عن حجم التداول كمتوسط لكل يوم، ويُحسب بقسمة إجمالي حجم التداول في فترة ما على عدد أيام التداول."
+        }
+      }
     },
     {
       "name": "monthly average turnover",
       "from": "average turnover",
       "verb": "can be",
       "to": "monthly",
-      "description": "Monthly average turnover expresses turnover as a per-month mean over a longer reporting horizon."
+      "description": "Monthly average turnover expresses turnover as a per-month mean over a longer reporting horizon.",
+      "translations": {
+        "de": {
+          "name": "durchschnittlicher Monatsumsatz",
+          "description": "Der durchschnittliche Monatsumsatz drückt den Umsatz als Mittelwert pro Monat über einen längeren Berichtszeitraum aus."
+        },
+        "it": {
+          "name": "volume medio mensile degli scambi",
+          "description": "Il volume medio mensile degli scambi esprime il volume come media per mese su un orizzonte di rendicontazione più lungo."
+        },
+        "fr": {
+          "name": "volume mensuel moyen des transactions",
+          "description": "Le volume mensuel moyen des transactions exprime le volume sous forme de moyenne par mois sur un horizon de déclaration plus long."
+        },
+        "es": {
+          "name": "volumen de negociación medio mensual",
+          "description": "El volumen de negociación medio mensual expresa el volumen como media por mes en un horizonte de información más largo."
+        },
+        "zh": {
+          "name": "月均交易额",
+          "description": "月均交易额将交易额表示为较长报告期内的每月均值。"
+        },
+        "ar": {
+          "name": "متوسط حجم التداول الشهري",
+          "description": "يعبّر متوسط حجم التداول الشهري عن حجم التداول كمتوسط لكل شهر على مدى أفق إبلاغ أطول."
+        }
+      }
     },
     {
       "name": "yearly average turnover",
       "from": "average turnover",
       "verb": "can be",
       "to": "yearly",
-      "description": "Yearly average turnover expresses turnover as a per-year mean, typically derived from monthly averages."
+      "description": "Yearly average turnover expresses turnover as a per-year mean, typically derived from monthly averages.",
+      "translations": {
+        "de": {
+          "name": "durchschnittlicher Jahresumsatz",
+          "description": "Der durchschnittliche Jahresumsatz drückt den Umsatz als Mittelwert pro Jahr aus, typischerweise abgeleitet aus Monatsdurchschnitten."
+        },
+        "it": {
+          "name": "volume medio annuo degli scambi",
+          "description": "Il volume medio annuo degli scambi esprime il volume come media per anno, di solito derivata dalle medie mensili."
+        },
+        "fr": {
+          "name": "volume annuel moyen des transactions",
+          "description": "Le volume annuel moyen des transactions exprime le volume sous forme de moyenne par an, généralement dérivée des moyennes mensuelles."
+        },
+        "es": {
+          "name": "volumen de negociación medio anual",
+          "description": "El volumen de negociación medio anual expresa el volumen como media por año, normalmente derivada de las medias mensuales."
+        },
+        "zh": {
+          "name": "年均交易额",
+          "description": "年均交易额将交易额表示为每年均值，通常由月均值推导得出。"
+        },
+        "ar": {
+          "name": "متوسط حجم التداول السنوي",
+          "description": "يعبّر متوسط حجم التداول السنوي عن حجم التداول كمتوسط لكل سنة، ويُشتق عادةً من المتوسطات الشهرية."
+        }
+      }
     },
     {
       "from": "currency",
       "verb": "has a",
       "to": "primary ranked by yearly turnover",
-      "description": "Every currency in this dataset is primarily ordered by its yearly turnover, the default ranking criterion."
+      "description": "Every currency in this dataset is primarily ordered by its yearly turnover, the default ranking criterion.",
+      "translations": {
+        "de": {
+          "description": "Jede Währung in diesem Datensatz wird vorrangig nach ihrem Jahresumsatz geordnet, dem Standardkriterium der Rangfolge."
+        },
+        "it": {
+          "description": "Ogni valuta di questo insieme di dati è ordinata principalmente in base al suo volume annuo degli scambi, il criterio di classifica predefinito."
+        },
+        "fr": {
+          "description": "Chaque monnaie de ce jeu de données est classée principalement selon son volume annuel des transactions, le critère de classement par défaut."
+        },
+        "es": {
+          "description": "Cada moneda de este conjunto de datos se ordena principalmente por su volumen de negociación anual, el criterio de clasificación predeterminado."
+        },
+        "zh": {
+          "description": "本数据集中的每种货币主要按其年交易额排序，这是默认的排名标准。"
+        },
+        "ar": {
+          "description": "تُرتَّب كل عملة في مجموعة البيانات هذه أساسًا حسب حجم تداولها السنوي، وهو معيار الترتيب الافتراضي."
+        }
+      }
     },
     {
       "from": "currency",
       "verb": "can have",
       "to": "ranked by weekly turnover",
-      "description": "Currencies may also be ranked by weekly turnover where a shorter-term view is needed."
+      "description": "Currencies may also be ranked by weekly turnover where a shorter-term view is needed.",
+      "translations": {
+        "de": {
+          "description": "Währungen können auch nach Wochenumsatz geordnet werden, wenn eine kurzfristigere Sicht benötigt wird."
+        },
+        "it": {
+          "description": "Le valute possono essere classificate anche per volume settimanale degli scambi quando serve una visione di più breve periodo."
+        },
+        "fr": {
+          "description": "Les monnaies peuvent aussi être classées selon le volume hebdomadaire des transactions lorsqu'une vue à plus court terme est nécessaire."
+        },
+        "es": {
+          "description": "Las monedas también pueden clasificarse por volumen de negociación semanal cuando se necesita una visión a más corto plazo."
+        },
+        "zh": {
+          "description": "在需要较短期视角时，货币也可以按周交易额排序。"
+        },
+        "ar": {
+          "description": "يمكن أيضًا ترتيب العملات حسب حجم التداول الأسبوعي عندما تكون هناك حاجة إلى رؤية أقصر أجلًا."
+        }
+      }
     },
     {
       "from": "currency",
       "verb": "can have",
       "to": "ranked by daily turnover",
-      "description": "Currencies may also be ranked by daily turnover, the most volatile of the supported ranking criteria."
+      "description": "Currencies may also be ranked by daily turnover, the most volatile of the supported ranking criteria.",
+      "translations": {
+        "de": {
+          "description": "Währungen können auch nach Tagesumsatz geordnet werden, dem volatilsten der unterstützten Rangfolgekriterien."
+        },
+        "it": {
+          "description": "Le valute possono essere classificate anche per volume giornaliero degli scambi, il più volatile dei criteri di classifica supportati."
+        },
+        "fr": {
+          "description": "Les monnaies peuvent aussi être classées selon le volume quotidien des transactions, le plus volatil des critères de classement pris en charge."
+        },
+        "es": {
+          "description": "Las monedas también pueden clasificarse por volumen de negociación diario, el más volátil de los criterios de clasificación admitidos."
+        },
+        "zh": {
+          "description": "货币也可以按日交易额排序，这是所支持的排名标准中波动最大的。"
+        },
+        "ar": {
+          "description": "يمكن أيضًا ترتيب العملات حسب حجم التداول اليومي، وهو الأكثر تقلبًا بين معايير الترتيب المدعومة."
+        }
+      }
     }
   ],
   "formulas": [
@@ -530,13 +2218,65 @@
           "name": "Currency_converter",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Berechnung der Währungsumrechnung",
+          "description": "Der Vorgang, einen Geldbetrag von einer Währung zum geltenden Wechselkurs in den gleichwertigen Betrag einer anderen Währung umzurechnen."
+        },
+        "it": {
+          "name": "calcolo della conversione di valuta",
+          "description": "Il processo di trasformare un importo di denaro da una valuta nell'importo equivalente in un'altra valuta al tasso di cambio vigente."
+        },
+        "fr": {
+          "name": "calcul de la conversion de devises",
+          "description": "Le processus consistant à convertir un montant d'argent d'une monnaie en un montant équivalent dans une autre monnaie au taux de change en vigueur."
+        },
+        "es": {
+          "name": "cálculo de la conversión de moneda",
+          "description": "El proceso de cambiar una cantidad de dinero de una moneda a la cantidad equivalente en otra moneda al tipo de cambio vigente."
+        },
+        "zh": {
+          "name": "货币换算计算",
+          "description": "按现行汇率将一笔金额从一种货币换算为另一种货币的等值金额的过程。"
+        },
+        "ar": {
+          "name": "حساب تحويل العملات",
+          "description": "عملية تحويل مبلغ من المال من عملة إلى المبلغ المعادل له بعملة أخرى بسعر الصرف السائد."
+        }
+      }
     },
     {
       "name": "reverse currency conversion",
       "description": "the amount in the source currency that a given amount in the target currency corresponds to, the target amount divided by the exchange rate",
       "expression": "\"source amount\" = \"target amount\" / \"exchange rate\"",
-      "assigned_word": "currency"
+      "assigned_word": "currency",
+      "translations": {
+        "de": {
+          "name": "umgekehrte Währungsumrechnung",
+          "description": "der Betrag in der Ausgangswährung, dem ein gegebener Betrag in der Zielwährung entspricht, der Zielbetrag geteilt durch den Wechselkurs"
+        },
+        "it": {
+          "name": "conversione di valuta inversa",
+          "description": "l'importo nella valuta di origine a cui corrisponde un dato importo nella valuta di destinazione, l'importo di destinazione diviso per il tasso di cambio"
+        },
+        "fr": {
+          "name": "conversion de devises inverse",
+          "description": "le montant dans la devise source auquel correspond un montant donné dans la devise cible, le montant cible divisé par le taux de change"
+        },
+        "es": {
+          "name": "conversión de moneda inversa",
+          "description": "el importe en la moneda de origen al que corresponde un importe dado en la moneda de destino, el importe de destino dividido entre el tipo de cambio"
+        },
+        "zh": {
+          "name": "反向货币换算",
+          "description": "目标货币中的给定金额所对应的源货币金额，即目标金额除以汇率"
+        },
+        "ar": {
+          "name": "التحويل العكسي للعملات",
+          "description": "المبلغ بالعملة المصدر الذي يقابل مبلغًا معينًا بالعملة المستهدفة، وهو المبلغ المستهدف مقسومًا على سعر الصرف"
+        }
+      }
     },
     {
       "name": "bid-ask spread absolut",
@@ -548,19 +2288,97 @@
           "name": "Bid–ask_spread",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "absolute Geld-Brief-Spanne",
+          "description": "Die Geld-Brief-Spanne ist die Differenz zwischen dem Briefkurs und dem Geldkurs einer bestimmten Währung oder eines anderen Vermögenswerts. Sie stellt die impliziten Transaktionskosten des Handels dar und ist ein wichtiger Indikator für die Marktliquidität."
+        },
+        "it": {
+          "name": "spread denaro-lettera assoluto",
+          "description": "Lo spread denaro-lettera è la differenza tra il prezzo lettera e il prezzo denaro di una determinata valuta o di un'altra attività. Rappresenta il costo di transazione implicito della negoziazione ed è un indicatore chiave della liquidità del mercato."
+        },
+        "fr": {
+          "name": "écart acheteur-vendeur absolu",
+          "description": "L'écart acheteur-vendeur est la différence entre le cours vendeur et le cours acheteur d'une devise ou d'un autre actif donné. Il représente le coût de transaction implicite de la négociation et constitue un indicateur clé de la liquidité du marché."
+        },
+        "es": {
+          "name": "diferencial absoluto entre compra y venta",
+          "description": "El diferencial entre compra y venta es la diferencia entre el precio de venta y el precio de compra de una moneda u otro activo determinado. Representa el coste de transacción implícito de la negociación y es un indicador clave de la liquidez del mercado."
+        },
+        "zh": {
+          "name": "买卖价差绝对值",
+          "description": "买卖价差是某种货币或其他资产的卖出价与买入价之间的差额。它代表交易的隐性交易成本，是衡量市场流动性的关键指标。"
+        },
+        "ar": {
+          "name": "فارق سعري الشراء والبيع المطلق",
+          "description": "فارق سعري الشراء والبيع هو الفرق بين سعر البيع وسعر الشراء لعملة معينة أو أصل آخر. ويمثل تكلفة المعاملة الضمنية للتداول، وهو مؤشر رئيسي على سيولة السوق."
+        }
+      }
     },
     {
       "name": "bid-ask spread percent",
       "expression": "\"spread percent\" = ( \"ask price\" - \"bid price\" ) / \"ask price\"",
       "assigned_word": "currency",
-      "description": "The bid-ask spread expressed as a percentage of the ask price, allowing direct comparison of spreads across different currencies and price levels."
+      "description": "The bid-ask spread expressed as a percentage of the ask price, allowing direct comparison of spreads across different currencies and price levels.",
+      "translations": {
+        "de": {
+          "name": "Geld-Brief-Spanne in Prozent",
+          "description": "Die Geld-Brief-Spanne, ausgedrückt als Prozentsatz des Briefkurses, was einen direkten Vergleich von Spannen über verschiedene Währungen und Preisniveaus hinweg ermöglicht."
+        },
+        "it": {
+          "name": "spread denaro-lettera percentuale",
+          "description": "Lo spread denaro-lettera espresso come percentuale del prezzo lettera, che consente un confronto diretto degli spread tra valute e livelli di prezzo diversi."
+        },
+        "fr": {
+          "name": "écart acheteur-vendeur en pourcentage",
+          "description": "L'écart acheteur-vendeur exprimé en pourcentage du cours vendeur, ce qui permet une comparaison directe des écarts entre différentes monnaies et différents niveaux de prix."
+        },
+        "es": {
+          "name": "diferencial porcentual entre compra y venta",
+          "description": "El diferencial entre compra y venta expresado como porcentaje del precio de venta, lo que permite comparar directamente los diferenciales entre distintas monedas y niveles de precios."
+        },
+        "zh": {
+          "name": "买卖价差百分比",
+          "description": "以卖出价的百分比表示的买卖价差，便于直接比较不同货币和价格水平之间的价差。"
+        },
+        "ar": {
+          "name": "فارق سعري الشراء والبيع بالنسبة المئوية",
+          "description": "فارق سعري الشراء والبيع معبرًا عنه كنسبة مئوية من سعر البيع، مما يتيح المقارنة المباشرة بين الفوارق عبر العملات ومستويات الأسعار المختلفة."
+        }
+      }
     },
     {
       "name": "rate percent change",
       "description": "the change of an exchange rate relative to its old value in percent, e.g. how much a currency has gained or lost against another",
       "expression": "\"percent change\" = ( \"new rate\" - \"old rate\" ) / \"old rate\"",
-      "assigned_word": "currency"
+      "assigned_word": "currency",
+      "translations": {
+        "de": {
+          "name": "prozentuale Kursänderung",
+          "description": "die Veränderung eines Wechselkurses im Verhältnis zu seinem alten Wert in Prozent, z. B. wie viel eine Währung gegenüber einer anderen gewonnen oder verloren hat"
+        },
+        "it": {
+          "name": "variazione percentuale del tasso",
+          "description": "la variazione di un tasso di cambio rispetto al suo valore precedente in percentuale, ad es. quanto una valuta ha guadagnato o perso rispetto a un'altra"
+        },
+        "fr": {
+          "name": "variation du taux en pourcentage",
+          "description": "la variation d'un taux de change par rapport à son ancienne valeur, en pourcentage, p. ex. combien une monnaie a gagné ou perdu par rapport à une autre"
+        },
+        "es": {
+          "name": "variación porcentual del tipo",
+          "description": "la variación de un tipo de cambio respecto a su valor anterior en porcentaje, p. ej., cuánto ha ganado o perdido una moneda frente a otra"
+        },
+        "zh": {
+          "name": "汇率百分比变化",
+          "description": "汇率相对于其旧值的变化（以百分比表示），例如一种货币相对于另一种货币升值或贬值了多少"
+        },
+        "ar": {
+          "name": "التغير في السعر بالنسبة المئوية",
+          "description": "تغير سعر الصرف نسبةً إلى قيمته القديمة بالنسبة المئوية، مثل مقدار ما ربحته عملة ما أو خسرته مقابل عملة أخرى"
+        }
+      }
     },
     {
       "name": "forward rate from spot",
@@ -572,13 +2390,65 @@
           "name": "Forward_exchange_rate",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Terminkurs aus Kassakurs",
+          "description": "Ein Devisenterminkurs ist der Kurs, zu dem eine Bank heute vereinbart, eine Währung an einem festgelegten künftigen Datum gegen eine andere zu tauschen. Terminkurse werden über die Beziehung der gedeckten Zinsparität aus Kassakursen und Zinsdifferenzen abgeleitet."
+        },
+        "it": {
+          "name": "tasso a termine dal tasso a pronti",
+          "description": "Un tasso di cambio a termine è il tasso al quale una banca concorda oggi di scambiare una valuta con un'altra in una data futura specificata. I tassi a termine sono derivati dai tassi a pronti e dai differenziali dei tassi di interesse tramite la relazione della parità coperta dei tassi di interesse."
+        },
+        "fr": {
+          "name": "taux à terme à partir du cours au comptant",
+          "description": "Un taux de change à terme est le taux auquel une banque convient aujourd'hui d'échanger une monnaie contre une autre à une date future déterminée. Les taux à terme sont dérivés des cours au comptant et des écarts de taux d'intérêt au moyen de la relation de parité des taux d'intérêt couverte."
+        },
+        "es": {
+          "name": "tipo a plazo a partir del tipo al contado",
+          "description": "Un tipo de cambio a plazo es el tipo al que un banco acuerda hoy cambiar una moneda por otra en una fecha futura determinada. Los tipos a plazo se derivan de los tipos al contado y de los diferenciales de tipos de interés mediante la relación de paridad cubierta de tipos de interés."
+        },
+        "zh": {
+          "name": "由即期汇率推算远期汇率",
+          "description": "远期汇率是银行今天约定在指定未来日期将一种货币兑换为另一种货币的汇率。远期汇率通过抛补利率平价关系由即期汇率和利率差推导得出。"
+        },
+        "ar": {
+          "name": "السعر الآجل من السعر الفوري",
+          "description": "سعر الصرف الآجل هو السعر الذي يوافق بنك ما اليوم على مبادلة عملة بأخرى به في تاريخ مستقبلي محدد. وتُشتق الأسعار الآجلة من الأسعار الفورية وفوارق أسعار الفائدة عبر علاقة تعادل أسعار الفائدة المغطى."
+        }
+      }
     },
     {
       "name": "yearly average turnover by month sum",
       "description": "the average daily turnover of a year calculated from the monthly averages, the sum of the twelve monthly averages divided by 12",
       "expression": "\"yearly average turnover\" = sum( \"monthly average turnover\" ) / 12",
-      "assigned_word": "currency"
+      "assigned_word": "currency",
+      "translations": {
+        "de": {
+          "name": "durchschnittlicher Jahresumsatz aus Monatssumme",
+          "description": "der durchschnittliche Tagesumsatz eines Jahres, berechnet aus den Monatsdurchschnitten, die Summe der zwölf Monatsdurchschnitte geteilt durch 12"
+        },
+        "it": {
+          "name": "volume medio annuo degli scambi dalla somma mensile",
+          "description": "il volume medio giornaliero degli scambi di un anno calcolato dalle medie mensili, la somma delle dodici medie mensili divisa per 12"
+        },
+        "fr": {
+          "name": "volume annuel moyen des transactions par somme mensuelle",
+          "description": "le volume quotidien moyen des transactions d'une année calculé à partir des moyennes mensuelles, la somme des douze moyennes mensuelles divisée par 12"
+        },
+        "es": {
+          "name": "volumen de negociación medio anual por suma mensual",
+          "description": "el volumen de negociación medio diario de un año calculado a partir de las medias mensuales, la suma de las doce medias mensuales dividida entre 12"
+        },
+        "zh": {
+          "name": "按月合计的年均交易额",
+          "description": "根据月均值计算的一年的日均交易额，即十二个月均值之和除以 12"
+        },
+        "ar": {
+          "name": "متوسط حجم التداول السنوي من مجموع الأشهر",
+          "description": "متوسط حجم التداول اليومي لسنة ما محسوبًا من المتوسطات الشهرية، وهو مجموع المتوسطات الشهرية الاثني عشر مقسومًا على 12"
+        }
+      }
     }
   ]
 }

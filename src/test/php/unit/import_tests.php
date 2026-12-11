@@ -48,6 +48,7 @@ include_once paths::MODEL_WORD . 'triple.php';
 include_once paths::MODEL_WORD . 'triple_list.php';
 include_once paths::MODEL_WORD . 'word_list.php';
 include_once paths::SHARED . 'library.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_CONST . 'refs.php';
 include_once paths::SHARED_CONST . 'triples.php';
 include_once paths::SHARED_CONST . 'values.php';
@@ -74,6 +75,7 @@ use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple_list;
 use Zukunft\ZukunftCom\main\php\cfg\word\word_list;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\const\components;
 use Zukunft\ZukunftCom\main\php\shared\const\refs;
 use Zukunft\ZukunftCom\main\php\shared\const\triples;
@@ -274,6 +276,19 @@ class import_tests
         // start the test section (ts)
         $ts = 'unit import ';
         $t->header($ts);
+
+        // the names of an import file are in the default language, whatever the language of the request
+        $t->subheader($ts . 'language');
+        $msg_de = new user_message($t->usr_dev);
+        $msg_de->lan_id = languages::TRANSLATE_ID;
+        $test_name = 'the import of a request in German compares in the default language';
+        $imp_msg = $imp->import_message($msg_de);
+        $t->assert($test_name, $imp_msg->lan_id, languages::DEFAULT_ID);
+        $test_name = '... with the user of the request';
+        $t->assert($test_name, $imp_msg->usr?->id(), $t->usr_dev->id());
+        // negative: the request itself keeps its language for the rest of the request
+        $test_name = '... but the request keeps its language';
+        $t->assert($test_name, $msg_de->lan_id, languages::TRANSLATE_ID);
 
         $test_name = 'YAML import word count';
         $yaml_str = file_get_contents(test_files::SYSTEM_CONFIG_SAMPLE);
@@ -595,6 +610,8 @@ class import_tests
             foreach ($json_array[$key] as $obj_json) {
                 $sys_obj = $sys_lst[$obj_json[json_fields::NAME]] ?? null;
                 unset($obj_json[json_fields::COMPONENTS]);
+                // the translations are in system_views.json only, and the import keeps them for a repeat without
+                unset($sys_obj[json_fields::TRANSLATIONS]);
                 if ($sys_obj !== null and $obj_json != $sys_obj) {
                     $diff[] = $obj_json[json_fields::NAME];
                 }

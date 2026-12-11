@@ -519,6 +519,19 @@ class sys_log extends db_object_seq_id
         return $msg->is_ok();
     }
 
+    /**
+     * an entry of the system log has no name or link that another entry could use already, so nothing is rejected
+     * before the save, e.g. an admin closes an entry by its status; a missing level or function is reported by
+     * db_fields_changed
+     *
+     * @param user_message $msg the message of the save, which is returned as it is
+     * @return bool true if everything has been fine
+     */
+    protected function check(user_message $msg): bool
+    {
+        return $msg->is_ok();
+    }
+
 
     /*
     * sql write fields
