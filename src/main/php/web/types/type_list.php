@@ -236,6 +236,17 @@ class type_list
     }
 
     /**
+     * @return array the code ids of the entries of this list that have one e.g. "en" and "de" of the languages
+     */
+    function code_ids(): array
+    {
+        // as text, because array_keys returns a numeric code id as an int
+        $code_ids = array_map('strval', array_keys($this->hash));
+        // an entry without a code id is indexed by the empty text
+        return array_values(array_diff($code_ids, ['']));
+    }
+
+    /**
      * return the database row id based on the code_id
      *
      * @param string $code_id

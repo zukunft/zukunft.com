@@ -22,7 +22,8 @@ BEGIN
        SET triple_name = _triple_name,
            excluded    = _excluded
      WHERE triple_id = _triple_id
-       AND user_id = _user_id;
+       AND user_id = _user_id
+       AND language_id = 1;
 
 END;
 

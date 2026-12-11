@@ -447,6 +447,10 @@ class ref extends sandbox_link
             }
             $this->set_phrase($phr);
         }
+        // after the phrase, because the messages of the translations name the reference
+        if (key_exists(json_fields::TRANSLATIONS, $in_ex_json)) {
+            $this->import_translations($in_ex_json[json_fields::TRANSLATIONS], $msg);
+        }
 
         return $msg->is_ok();
     }

@@ -37,7 +37,12 @@ use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
 include_once test_paths::UTILS . 'test_api.php';
 include_once test_paths::CREATE . 'test_const.php';
+include_once paths::MODEL_CONST . 'def.php';
 include_once paths::MODEL_GROUP . 'group.php';
+include_once paths::MODEL_LANGUAGE . 'translation.php';
+include_once paths::MODEL_SYSTEM . 'sys_log_function_list.php';
+include_once paths::MODEL_SYSTEM . 'sys_log_list.php';
+include_once paths::SHARED_ENUM . 'sys_log_statuum.php';
 include_once paths::SHARED_TYPES . 'verbs.php';
 include_once paths::SHARED_CONST . 'users.php';
 include_once paths::SHARED_CONST . 'words.php';
@@ -45,7 +50,12 @@ include_once test_paths::CONST . 'word_names.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\component\component;
 use Zukunft\ZukunftCom\main\php\cfg\component\component_link;
+use Zukunft\ZukunftCom\main\php\cfg\const\def;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_par;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation;
+use Zukunft\ZukunftCom\main\php\cfg\system\sys_log_function_list;
+use Zukunft\ZukunftCom\main\php\cfg\system\sys_log_list;
+use Zukunft\ZukunftCom\main\php\shared\enum\sys_log_statuum;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_link;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_type;
@@ -100,6 +110,9 @@ class test_cleanup extends test_api
     const string NAME_FIELD_END = '_name';
     const string NAME_FIELD_START = 'name_';
 
+    // the number of entries of the system log loaded at once to find the warnings to close
+    const int LOG_PAGE_SIZE = 100;
+
     /*
      * object vars
      */
@@ -107,6 +120,10 @@ class test_cleanup extends test_api
     // the ids of the test values added during the write tests (see value_write_tests),
     // so that the cleanup can remove them even if a test has failed before its own cleanup
     public array $test_val_ids = [];
+
+    // the id of the newest open entry of the system log before the tests of this run, so that the cleanup closes only
+    // the warnings of names without translation that this run has written; null as long as it is not set
+    public ?int $log_id_start = null;
 
     // the keys per cleanup check query of the rows that create_test_db_entries has added; they belong to the whole
     // write section, so a check_cleanup within it skips them and only the full cleanup removes them
@@ -597,6 +614,14 @@ class test_cleanup extends test_api
         echo_timestamped($db_con->seq_reset(component_link::class, $msg));
         echo_timestamped($db_con->seq_reset(source::class, $msg));
 
+        // the loads in German of this run write a warning for each name without translation, which the read tests
+        // of the next run would find as leftovers (sys_log_read_tests)
+        if ($this->log_id_start !== null) {
+            $msg_adm = new user_message($this->usr_admin); // the admin who closes the warnings, merged below
+            $this->close_missing_since($this->log_id_start, $msg_adm);
+            $msg->merge($msg_adm);
+        }
+
         $this->cleanup_guest_users();
 
         // the deletes above write change log entries naming the test rows themselves,
@@ -689,6 +714,86 @@ class test_cleanup extends test_api
     {
         foreach (users::TEST_GUEST_NAMES as $usr_name) {
             $this->write_named_cleanup_user($usr_name, $this->usr_system);
+        }
+    }
+
+    /**
+     * remember the newest open entry of the system log before the tests write to the database,
+     * so that the cleanup closes only the warnings that the tests of this run have written
+     * called again after a database recreate, because the recreate starts the system log again
+     */
+    function set_log_start(): void
+    {
+        $msg_adm = new user_message($this->usr_admin); // the admin who may see the system log
+        $this->log_id_start = $this->newest_open_log_id($msg_adm);
+    }
+
+    /**
+     * @param user_message $msg with the admin who may see the system log
+     * @return int the id of the newest open entry of the system log or 0 if there is none
+     */
+    function newest_open_log_id(user_message $msg): int
+    {
+        $log_lst = new sys_log_list();
+        $log_lst->set_user($msg->usr);
+        $log_lst->size = 1;
+        $log_lst->load_all($msg);
+        $log_id = 0;
+        foreach ($log_lst->lst() as $log) {
+            $log_id = $log->id();
+        }
+        return $log_id;
+    }
+
+    /**
+     * the open warnings of names without translation that are newer than the given entry of the system log
+     *
+     * @param int $log_id_before the id of the newest open entry before the tests have loaded names in a language
+     * @param user_message $msg with the admin who may see the system log
+     * @return array the warnings as sys_log objects on the first page of the system log
+     */
+    function open_missing_since(int $log_id_before, user_message $msg): array
+    {
+        global $db_con;
+        // reloaded, because the function is added to the database by its first warning and not by the setup
+        $log_fnc_lst = new sys_log_function_list();
+        $log_fnc_lst->load($db_con, $msg);
+        $fnc_id = $log_fnc_lst->id(translation::LOG_MISSING_FUNCTION, false);
+        $log_lst = new sys_log_list();
+        $log_lst->set_user($msg->usr);
+        $log_lst->size = self::LOG_PAGE_SIZE;
+        $log_lst->load_all($msg);
+        $result = [];
+        foreach ($log_lst->lst() as $log) {
+            if ($log->id() > $log_id_before and $log->function_id == $fnc_id) {
+                $result[] = $log;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * close the warnings of the names without translation that the tests have written, like an admin on
+     * the page of the system log, because a row of the system log is never deleted
+     *
+     * @param int $log_id_before the id of the newest open entry before the tests have loaded names in a language
+     * @param user_message $msg with the admin who closes the warnings and to collect the problems of the close
+     */
+    function close_missing_since(int $log_id_before, user_message $msg): void
+    {
+        global $sys;
+        $sta_id = $sys->typ_lst->sys_log_sta->id(sys_log_statuum::CLOSED);
+        $log_lst = $this->open_missing_since($log_id_before, $msg);
+        $loop = 0;
+        // page by page, because one load gets only one page of the system log; a failed close stops the loop
+        while (count($log_lst) > 0 and $msg->is_ok() and $loop < def::MAX_LOOP) {
+            foreach ($log_lst as $log) {
+                // the entry of the list has all fields, because the save writes every field that differs from the row
+                $log->status_id = $sta_id;
+                $log->save($msg);
+            }
+            $log_lst = $this->open_missing_since($log_id_before, $msg);
+            $loop++;
         }
     }
 

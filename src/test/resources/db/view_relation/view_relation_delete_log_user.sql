@@ -18,7 +18,8 @@ BEGIN
     DELETE
       FROM user_view_relations
      WHERE view_relation_id = _view_relation_id
-       AND user_id = _user_id;
+       AND user_id = _user_id
+       AND language_id = 1;
 
 END
 $$ LANGUAGE plpgsql;

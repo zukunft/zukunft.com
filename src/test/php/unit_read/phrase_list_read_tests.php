@@ -42,6 +42,7 @@ include_once paths::SHARED . 'library.php';
 include_once paths::SHARED_CONST . 'formulas.php';
 include_once paths::SHARED_ENUM . 'chart_types.php';
 include_once paths::SHARED_ENUM . 'foaf_direction.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_CONST . 'triples.php';
 include_once paths::SHARED_CONST . 'words.php';
 include_once test_paths::CONST . 'files.php';
@@ -59,6 +60,7 @@ use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\shared\enum\chart_types;
 use Zukunft\ZukunftCom\main\php\shared\enum\foaf_direction;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\const\triples;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\test\php\const\formula_names;
@@ -70,6 +72,10 @@ use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
 class phrase_list_read_tests
 {
+
+    // the German names of solution_prio.json that the start table shows with q=de
+    const string POPULISM_DE = 'Populismus';
+    const string POTENTIAL_LOSS_DE = 'potenzieller Verlust';
 
     function run(test_cleanup $t): void
     {
@@ -113,6 +119,24 @@ class phrase_list_read_tests
         // negative: an empty list has no ids
         $test_name = 'an empty phrase list has no ids';
         $t->assert($test_name, new phrase_list($t->usr1)->obj_id_lst(), []);
+        // the table of a page in German names the phrases of its numbers with one more call of api/phraseList by
+        // their ids, which translates the names like load_by_ids
+        $test_name = 'the phrase names by ids are in the language of the request';
+        $msg_de = new user_message($t->usr1); // the message of a request with q=de
+        $msg_de->lan_id = languages::TRANSLATE_ID;
+        $phr_ids = new phr_ids([word_names::POPULISM_ID, -triple_names::POTENTIAL_LOSS_ID]);
+        $lst = new phrase_list($t->usr1);
+        $lst->load_names_by_ids($phr_ids, $msg_de);
+        $lst->translate($msg_de);
+        $t->assert_contains($test_name, $lst->names(), [self::POPULISM_DE, self::POTENTIAL_LOSS_DE]);
+        $t->assert_msg($test_name, $msg_de);
+        $msg_de->reset();
+        // negative: the request in the default language keeps the names of the default language
+        $test_name = '... but in the default language without a language of the request';
+        $lst = new phrase_list($t->usr1);
+        $lst->load_names_by_ids($phr_ids, $msg);
+        $lst->translate($msg);
+        $t->assert_contains($test_name, $lst->names(), [word_names::POPULISM, triple_names::POTENTIAL_LOSS]);
         $test_name = 'Switzerland is part of the phrase list staring with S';
         $switzerland = new phrase($t->usr1);
         $switzerland->load_by_name(words::CH, $msg);

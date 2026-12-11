@@ -639,6 +639,121 @@ incumbents whose reputation is contested. The data ships as part of the product;
 the names we pick should not endorse bad actors. The same applies to people,
 products and sources.
 
+### Translations
+
+The `name`, `description` and (for a word) `plural` of an object are in the
+default language, English. The texts in another language are an object
+`translations` keyed by the `code_id` of the language in `languages.csv`
+(`de`, `en_us`, the same as the url var `q`), never the `wikimedia_code`, which
+is not unique:
+
+```json
+{
+  "name": "problem",
+  "description": "A problem is ...",
+  "translations": {
+    "de": {
+      "name": "Problem",
+      "description": "Ein Problem ist ..."
+    }
+  }
+}
+```
+
+- an entry holds only the texts: `name` and `description`, for a word also
+  `plural`; any other field, an unknown code and the default language `en` as a
+  key are reported and the entry is not imported
+- one entry per language: a language given twice is reported by the duplicate
+  key check of the import (`json_key_scan`), because the decode would keep only
+  the last one
+- a language that the file does not name keeps its translation; an empty entry
+  (`"de": {}`) removes the translation of the importing user
+- who writes the standard: the row of the **owner** of the object in its user
+  table (e.g. `user_words` with the language) is the standard translation, so
+  the import of the seed by the system user and of a use case by its owner
+  writes the standard; another user gets an own row only if the texts differ
+  from the standard, and a row that equals the standard is removed again, but
+  the row of the owner never; a change of the owner moves the standard
+  translations to the new owner
+- a translated name is unique within its language like the English name within
+  the terms (checked within the words until triples, formulas and verbs can be
+  translated); the change log names the language (`changes.language_id`)
+- a name without translation is shown in English and written once to the
+  system log as a warning, so that the missing translations can be listed
+- the export (`api/json`, `sandbox_named::export_json`) writes the same format,
+  so that an import of the export gives the same object: the `name`,
+  `description` and `plural` in the default language, also if the request names
+  another language, and per language the translation that the exporting user
+  sees, which is the own row of the user, else the standard (the row of the
+  owner), never the own row of another user; an entry has the texts that the
+  row sets, the languages are sorted by their id, and an object without
+  translation has no `translations` key
+- a word whose only setting is a translation is a full entry of `words` (not a
+  name of the `word-list`), so that the export keeps the translation
+- the phrase data of a page has no `translations` (`export_type::EXCL_TRANSLATIONS`),
+  which also spares the query per object
+- a **triple** has `translations` with `name` and `description` like a word.
+  A triple without an explicit `name` gets no translated `name`, because its
+  name in a language is generated from the translated `from`, the verb in the
+  language and the translated `to` (e.g. "Pi ist Teil von Mathematik"); give
+  only the `description` in its entry. A translated name of a triple is unique
+  within the words and triples of the language. A triple with an explicit name
+  but without a translation shows the default name and is written to the system
+  log like a word.
+
+  ```json
+  {
+    "from": "Pi",
+    "verb": "is part of",
+    "to": "math",
+    "translations": {
+      "de": {
+        "description": "Die Kreiszahl ..."
+      }
+    }
+  }
+  ```
+
+- a **verb** has no `translations` in `verbs.json`: its names in a language are
+  the texts `verb_name_<code_id>` and `verb_name_reverse_<code_id>` of
+  `translations/<code>.yaml`; a verb without such a text shows its default name
+  and is written to the system log
+- a **view** has `translations` with `name` and `description` like a word; a
+  translated view name is unique within the views of the language
+- a **source** and a **component** have `translations` with `name` and
+  `description` like a word; a translated name is unique within the objects of
+  its class in the language
+- a link without name, a **reference** (`refs`), a **formula link**, a **view
+  relation** and a **term view**, has `translations` with only the
+  `description`; a `name` in its entry is reported and the entry is not
+  imported. A **component link** has no `translations`, because its user table
+  has no language in the key.
+
+  ```json
+  {
+    "name": "Pi",
+    "refs": [
+      {
+        "name": "Q167",
+        "type": "wikidata",
+        "translations": {
+          "de": {
+            "description": "die Kreiszahl in wikidata"
+          }
+        }
+      }
+    ]
+  }
+  ```
+
+- a translated name of a word, triple or formula is also unique within the
+  formulas of the language and the names of the verbs in
+  `translations/<code>.yaml`; the reverse name of a verb is no term and not
+  checked
+- the removal of a translation is logged with its name, of a link without name
+  and of a translation without name (e.g. of a triple without explicit name)
+  with its description
+
 ## Triples
 
 A triple combines two phrases with a verb:

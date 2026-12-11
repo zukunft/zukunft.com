@@ -27,6 +27,7 @@ PREPARE component_list_by_view_id (bigint, bigint) AS
           FROM components s
      LEFT JOIN user_components u ON s.component_id = u.component_id
                                 AND u.user_id = $1
+                                AND u.language_id = 1
      LEFT JOIN component_links l ON s.component_id = l.component_id
          WHERE l.view_id = $2
       ORDER BY l.order_nbr;

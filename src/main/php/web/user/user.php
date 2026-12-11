@@ -209,7 +209,7 @@ class user extends db_object
         if (array_key_exists(url_var::USER_TO_EDIT, $url_array)) {
             $url_array[url_var::ID] = $url_array[url_var::USER_TO_EDIT];
         }
-        $map_msg = new user_message($msg->usr); // the problems of the parent mapping, merged into $msg right away
+        $map_msg = $msg->clone_reset(); // the problems of the parent mapping, merged into $msg right away
         parent::url_mapper($url_array, $map_msg, $dto);
         $msg->merge($map_msg);
         // the own fields depend on the parent mapping e.g. of the id, not on an unrelated earlier error

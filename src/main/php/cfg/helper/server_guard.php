@@ -297,6 +297,52 @@ class server_guard
     }
 
     /**
+     * true if the request is an api call of the own html frontend: sent by this pod itself with the
+     * pod secret of the .env, so that the api acts for the visitor that the frontend names (see
+     * frontend_user_id) and needs no anti csrf token of a session, because the frontend has checked
+     * the token of the form of the visitor before and calls the api without the session
+     * $_SERVER is read here because this is the request boundary, like same_origin / enforce
+     * @return bool true if the request has been sent by the own frontend
+     */
+    public static function from_own_frontend(): bool
+    {
+        $sent_secret = $_SERVER[api::POD_SECRET_SERVER_KEY] ?? '';
+        $result = self::is_frontend_call($sent_secret, POD_SECRET, self::from_own_pod());
+        return $result;
+    }
+
+    /**
+     * pure decision of from_own_frontend
+     * @param string $sent_secret the pod secret sent with the request ('' if none)
+     * @param string $pod_secret the pod secret of the .env ('' for a pod without secret)
+     * @param bool $own_pod true if the request has been sent by this pod itself (see from_own_pod)
+     * @return bool true if the request has been sent by the own frontend
+     */
+    public static function is_frontend_call(string $sent_secret, string $pod_secret, bool $own_pod): bool
+    {
+        $result = false;
+        // an empty pod secret never matches, so that a call without the header is no call of the frontend
+        if ($own_pod and $pod_secret !== '') {
+            $result = hash_equals($pod_secret, $sent_secret);
+        }
+        return $result;
+    }
+
+    /**
+     * the visitor for whom the own html frontend calls the api, because such a call comes from the ip
+     * of the pod and has no session (see user::get)
+     * @return int the id of the visitor or 0 if the request is no call of the own frontend
+     */
+    public static function frontend_user_id(): int
+    {
+        $result = 0;
+        if (self::from_own_frontend()) {
+            $result = (int)($_SERVER[api::POD_USER_SERVER_KEY] ?? 0);
+        }
+        return $result;
+    }
+
+    /**
      * pure own-pod decision: true if the remote address is the loopback address or the pod's own
      * address and the request has not been forwarded by a proxy
      * @param string $remote_ip the address the request has been sent from ('' if unknown)

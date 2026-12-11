@@ -33,8 +33,11 @@
 namespace Zukunft\ZukunftCom\test\php\unit_write;
 
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
+use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
 include_once paths::SHARED_ENUM . 'change_tables.php';
+include_once paths::SHARED_ENUM . 'languages.php';
+include_once test_paths::UNIT_WRITE . 'language_write_tests.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_link;
@@ -48,9 +51,11 @@ use Zukunft\ZukunftCom\main\php\web\formula\formula as formula_ui;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\enum\change_tables;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\test\php\const\formula_names;
 use Zukunft\ZukunftCom\test\php\const\word_names;
+use Zukunft\ZukunftCom\test\php\create\test_const;
 use Zukunft\ZukunftCom\test\php\create\test_db_load;
 use Zukunft\ZukunftCom\test\php\create\test_formulas;
 use Zukunft\ZukunftCom\test\php\create\test_users;
@@ -130,6 +135,12 @@ class formula_link_write_tests
         }
         $target = $phr->name();
         $t->assert('formula_link->load by phrase id and link id "' . $phr->dsp_name(), $result, $target);
+
+        // the description in another language (docs/llm/log/2026-12-09_language_L4a.md)
+        $t->subheader($ts . 'translation');
+        $txt_de = test_const::FORMULA_LINK_COM . ' ' . languages::TRANSLATE;
+        new language_write_tests()->run_description_translation($t, $frm_lnk2, $txt_de);
+        $t->subheader($ts . 'assigned phrases and unlink');
 
         // ... check if the link is shown correctly
         $frm = $t_db->load_formula(formula_names::SYSTEM_TEST_ADD);

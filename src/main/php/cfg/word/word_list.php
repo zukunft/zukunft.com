@@ -79,9 +79,11 @@ include_once paths::MODEL_VERB . 'verb.php';
 include_once paths::MODEL_VERB . 'verb_db.php';
 include_once paths::SHARED_CONST . 'words.php';
 include_once paths::SHARED_ENUM . 'foaf_direction.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_TYPES . 'phrase_types.php';
 include_once paths::SHARED_TYPES . 'verbs.php';
+include_once paths::SHARED . 'json_fields.php';
 include_once paths::SHARED . 'library.php';
 include_once paths::SHARED_CONST_FIELDS . 'fields.php';
 include_once paths::SHARED_CONST_FIELDS . 'word_fields.php';
@@ -114,7 +116,9 @@ use Zukunft\ZukunftCom\main\php\cfg\verb\verb_db;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\types\phrase_types as phrase_type_shared;
 use Zukunft\ZukunftCom\main\php\shared\enum\foaf_direction;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
@@ -176,8 +180,39 @@ class word_list extends sandbox_list_named
     function load_by_ids(array $wrd_ids, user_message $msg): bool
     {
         global $db_con;
-        $qp = $this->load_sql_by_ids($db_con->sql_creator(), $wrd_ids);
+        $sc = $db_con->sql_creator();
+        $sc->set_language($msg->lan_id);
+        $qp = $this->load_sql_by_ids($sc, $wrd_ids);
         return $this->load($qp, $msg);
+    }
+
+    /**
+     * set the names and descriptions of the words of a phrase or term list in the language of the request,
+     * because the phrase and term views hold the default language only; the words are loaded with
+     * load_by_ids, which also writes a missing translation to the system log
+     *
+     * @param array $cmb_lst the phrases or terms of a list; only the words are translated
+     * @param user_message $msg with the language of the request
+     */
+    function translate_words(array $cmb_lst, user_message $msg): void
+    {
+        if ($msg->lan_id == languages::DEFAULT_ID) {
+            return;
+        }
+        $cmb_by_wrd_id = [];
+        foreach ($cmb_lst as $cmb) {
+            if ($cmb->is_word()) {
+                $cmb_by_wrd_id[$cmb->obj_id()][] = $cmb;
+            }
+        }
+        if ($cmb_by_wrd_id != [] and $this->load_by_ids(array_keys($cmb_by_wrd_id), $msg)) {
+            foreach ($this->lst() as $wrd) {
+                foreach ($cmb_by_wrd_id[$wrd->id()] ?? [] as $cmb) {
+                    $cmb->set_name($wrd->name());
+                    $cmb->set_description($wrd->description);
+                }
+            }
+        }
     }
 
     /**
@@ -269,6 +304,7 @@ class word_list extends sandbox_list_named
         $qp = new sql_par(self::class);
         $qp->name .= $query_name;
         $sc->set_name($qp->name);
+        $qp->name .= $sc->add_language();
         $sc->set_usr($this->get_user()->id);
         $sc->set_fields(word_db::FLD_NAMES);
         $sc->set_usr_fields(word_db::FLD_NAMES_USR);
@@ -444,7 +480,7 @@ class word_list extends sandbox_list_named
             if ($db_rows != null) {
                 foreach ($db_rows as $db_row) {
                     $wrd = new word($this->get_user());
-                    $row_msg = new user_message($msg->usr); // a buffer per row, merged below, see docs/llm/dependent-errors.md
+                    $row_msg = $msg->clone_reset(); // a buffer per row in the language of the request, merged below, see docs/llm/dependent-errors.md
                     if ($wrd->row_mapper_sandbox($db_row, $row_msg)) {
                         $this->add_obj($wrd);
                         $result = true;
@@ -544,8 +580,11 @@ class word_list extends sandbox_list_named
         $wrd_lst = [];
         foreach ($this->lst() as $wrd) {
             if (get_class($wrd) == word::class) {
-                if ($wrd->has_cfg()) {
-                    $wrd_lst[] = $wrd->export_json($msg, $exp_typ, $do_load);
+                // the export loads the translations from the database, so export first and keep also
+                // a word whose only setting is a translation, which has_cfg can see only in memory
+                $wrd_vars = $wrd->export_json($msg, $exp_typ, $do_load);
+                if ($wrd->has_cfg() or array_key_exists(json_fields::TRANSLATIONS, $wrd_vars)) {
+                    $wrd_lst[] = $wrd_vars;
                 }
             } else {
                 log_err('The function wrd_lst->export_json returns ' . $wrd->dsp_id() . ', which is ' . get_class($wrd) . ', but not a word.', 'export->get');
@@ -1648,6 +1687,7 @@ class word_list extends sandbox_list_named
      */
     function save(user_message $msg, ?import $imp = null): bool
     {
+        // including the translations after the words themselves
         return parent::save_block_wise($imp, words::WORDS, word::class, new word_list($this->get_user()), $msg);
     }
 

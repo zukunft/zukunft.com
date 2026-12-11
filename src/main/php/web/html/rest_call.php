@@ -222,6 +222,26 @@ class rest_call
     }
 
     /**
+     * add the language of the page url to the url of an api call of any method, so that the backend answers in
+     * this language (see user_message::set_language_by_code_id); in the url, because a put sends its data as json body
+     * @param string $url the url of the api call with the url vars of a get or delete call
+     * @param user_message $msg with the language of the page url
+     * @return string the url with the language; unchanged if the page url names no language
+     */
+    function url_with_language(string $url, user_message $msg): string
+    {
+        $result = $url;
+        if ($msg->lan != null) {
+            $sep = url_var::PAR;
+            if (str_contains($url, url_var::PAR)) {
+                $sep = url_var::ADD;
+            }
+            $result .= $sep . http_build_query([rest_ctrl::LANGUAGE => $msg->lan]);
+        }
+        return $result;
+    }
+
+    /**
      * create and execute an api post call add an object to the database based on the given json
      *
      * @param string $class the frontend class name that should be loaded
@@ -276,8 +296,31 @@ class rest_call
         $api_name = $this->class_to_api_name($class);
         $url = $html->url_api($api_name, []);
         $json_str = $this->api_call($method, $url, $data, $msg, [], $step_name);
-        $json_msg = json_decode($json_str, true);
+        $json_msg = self::json_of_answer($json_str, $api_name, $msg);
         return $ctrl->check_api_msg($json_msg);
+    }
+
+    /**
+     * @param string $answer the answer of the backend without its status lines and its time
+     * @param string $api_name the name of the api e.g. valueList, which the message to the user names
+     * @param user_message $msg to which a warning is added if an answer that is not empty is no json object or list
+     * @return array|null the answer as an array or null if it is empty or cannot be read
+     */
+    static function json_of_answer(string $answer, string $api_name, user_message $msg): ?array
+    {
+        $result = json_decode($answer, true);
+        if (!is_array($result)) {
+            $result = null;
+            // e.g. a status line behind the answer, which would else drop the data of the page silently;
+            // a warning, because the data missing on the page must not stop e.g. the save of the same request
+            if ($answer != '') {
+                $msg->add_with_severity(msg_id::API_ANSWER_UNREADABLE, [
+                    msg_id::VAR_REQUEST => $api_name,
+                    msg_id::VAR_ERROR_TEXT => json_last_error_msg()
+                ], msg_id::WARNING);
+            }
+        }
+        return $result;
     }
 
     /**
@@ -542,6 +585,23 @@ class rest_call
     }
 
     /**
+     * the headers with which the own html frontend names the visitor of an api call, because the call comes from the
+     * ip of this pod without the session of the visitor (see server_guard::from_own_frontend)
+     * @param string $pod_secret the pod secret of the .env; empty for a pod without secret, which sends no header
+     * @param int $usr_id the id of the visitor of the page, 0 for none, which the api ignores
+     * @return array the http header lines
+     */
+    static function frontend_headers(string $pod_secret, int $usr_id): array
+    {
+        $result = [];
+        if ($pod_secret != '') {
+            $result[] = api::POD_SECRET_HEADER . ': ' . $pod_secret;
+            $result[] = api::POD_USER_HEADER . ': ' . $usr_id;
+        }
+        return $result;
+    }
+
+    /**
      * execute an api call
      *
      * @param string $method the REST method (GET, POST, PUT or DELETE)
@@ -590,12 +650,16 @@ class rest_call
                 $url = sprintf("%s?%s", $url, http_build_query($data));
 
         }
+        $url = $this->url_with_language($url, $msg);
 
         // send the anti csrf token of the session so that the api write calls pass
         // the csrf check of the backend (see server_guard::csrf_token_valid)
         if (self::$session_token != '') {
             $headers[] = api::CSRF_TOKEN_HEADER . ': ' . self::$session_token;
         }
+        // the api acts for the visitor of the page and not for the ip of this pod (see server_guard::from_own_frontend)
+        $usr_id = $msg->usr?->id() ?? 0;
+        $headers = array_merge($headers, self::frontend_headers(POD_SECRET, $usr_id));
         // only a page that shows its loading text asks for the status lines of a slow call, so every other
         // call e.g. of a test gets the answer alone
         $with_status = ($ui_sys?->loading_since ?? 0) > 0;
@@ -605,10 +669,6 @@ class rest_call
         if ($headers != []) {
             curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
         }
-
-        // Authentication:
-        curl_setopt($curl, CURLOPT_HTTPAUTH, CURLAUTH_BASIC);
-        curl_setopt($curl, CURLOPT_USERPWD, "username:password");
 
         curl_setopt($curl, CURLOPT_URL, $url);
         curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);

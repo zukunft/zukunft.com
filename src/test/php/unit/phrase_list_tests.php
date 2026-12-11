@@ -352,7 +352,7 @@ class phrase_list_tests
         $phr_lst_ui = $t_phr->list_columns_ordered_ui();
         $target = implode(', ', [word_names::PROBLEM, word_names::LOSS, word_names::COST,
             word_names::SOLUTION, word_names::GAIN]);
-        $t->assert($test_name, implode(', ', $phr_lst_ui->column_names()), $target);
+        $t->assert($test_name, implode(', ', $this->column_names($phr_lst_ui)), $target);
 
         // negative: without the main column chain nothing tells which main column is the left
         // one, so the main columns keep the order of their explaining triples
@@ -360,7 +360,7 @@ class phrase_list_tests
         $phr_lst_ui = $t_phr->list_columns_unchained_ui();
         $target = implode(', ', [word_names::SOLUTION, word_names::GAIN,
             word_names::PROBLEM, word_names::LOSS, word_names::COST]);
-        $t->assert($test_name, implode(', ', $phr_lst_ui->column_names()), $target);
+        $t->assert($test_name, implode(', ', $this->column_names($phr_lst_ui)), $target);
 
         // negative: a circular main column chain has no first main column, so it is not walked,
         // but the columns still fall back to the explaining triples instead of being dropped
@@ -368,7 +368,7 @@ class phrase_list_tests
         $phr_lst_ui = $t_phr->list_columns_circular_ui();
         $target = implode(', ', [word_names::SOLUTION, word_names::GAIN,
             word_names::PROBLEM, word_names::LOSS, word_names::COST]);
-        $t->assert($test_name, implode(', ', $phr_lst_ui->column_names()), $target);
+        $t->assert($test_name, implode(', ', $this->column_names($phr_lst_ui)), $target);
 
         // negative: a defined column that no explaining triple links to a main column is added
         // behind the ordered columns, so that no defined column is missing from the table
@@ -376,25 +376,26 @@ class phrase_list_tests
         $phr_lst_ui = $t_phr->list_columns_partly_explained_ui();
         $target = implode(', ', [word_names::PROBLEM, word_names::LOSS,
             word_names::SOLUTION, word_names::GAIN, word_names::COST]);
-        $t->assert($test_name, implode(', ', $phr_lst_ui->column_names()), $target);
+        $t->assert($test_name, implode(', ', $this->column_names($phr_lst_ui)), $target);
 
         // negative: the order triples alone define no column, so a list whose triples name no
         // column tier names no column and the caller falls back to its own ranking
         $test_name = 'a list without a column definition names no column';
         $phr_lst_ui = $t_phr->phrase_list_ui();
-        $t->assert($test_name, $phr_lst_ui->column_names(), []);
+        $t->assert($test_name, $phr_lst_ui->column_ids(), []);
 
         // a table asks for the phrase of each column in several steps, so it gets all column
-        // phrases with one walk over the list, keyed by the column name
-        $test_name = 'the column phrases are keyed by the column names';
+        // phrases with one walk over the list, keyed by the phrase id of the column
+        $test_name = 'the column phrases are keyed by the column ids';
         $col_phrs = $t_phr->list_columns_partly_explained_ui()->column_phrases();
-        $col_names = $t_phr->list_columns_partly_explained_ui()->column_names();
-        sort($col_names);
+        $col_ids = $t_phr->list_columns_partly_explained_ui()->column_ids();
+        sort($col_ids);
         $col_keys = array_keys($col_phrs);
         sort($col_keys);
-        $t->assert($test_name, $col_keys, $col_names);
+        $t->assert($test_name, $col_keys, $col_ids);
         $test_name = '... and a column built from a triple is the triple';
-        $col_phr = $t_phr->list_columns_potential_loss_ui()->column_phrases()[triple_names::POTENTIAL_LOSS] ?? null;
+        $pot_loss_id = -triple_names::POTENTIAL_LOSS_ID;
+        $col_phr = $t_phr->list_columns_potential_loss_ui()->column_phrases()[$pot_loss_id] ?? null;
         $t->assert_true($test_name, $col_phr?->is_triple() ?? false);
         // negative: a list without a column definition has no column phrase
         $test_name = 'a list without a column definition has no column phrase';
@@ -404,50 +405,103 @@ class phrase_list_tests
         // per screen size instead of dropping it; the "loss" and the "potential loss" column are
         // defined as mayor columns, the "reason" column as a main and the "cost" column as a
         // minor column
+        // the tier is named by its code id, because the api sends its name in the language of the page
+        // the column and its units are named by their phrase id, because the api sends the related phrases in the
+        // language of the page, but the phrases of the numbers in the default language
         $phr_lst_ui = $t_phr->list_columns_potential_loss_ui();
         $test_name = 'the tier of a mayor column is returned';
-        $t->assert($test_name, $phr_lst_ui->column_tier(word_names::LOSS),
-            triple_names::SYSTEM_COLUMN_MAYOR);
+        $t->assert($test_name, $phr_lst_ui->column_tier(word_names::LOSS_ID),
+            triples::SYSTEM_COLUMN_MAYOR_CODE_ID);
         $test_name = '... also for a column built from a triple';
-        $t->assert($test_name, $phr_lst_ui->column_tier(triple_names::POTENTIAL_LOSS),
-            triple_names::SYSTEM_COLUMN_MAYOR);
+        $t->assert($test_name, $phr_lst_ui->column_tier($pot_loss_id),
+            triples::SYSTEM_COLUMN_MAYOR_CODE_ID);
         $test_name = 'the tier of a main column is returned';
-        $t->assert($test_name, $t_phr->list_global_problems_ui()->column_tier(word_names::REASON),
-            triple_names::SYSTEM_COLUMN_MAIN);
+        $t->assert($test_name, $t_phr->list_global_problems_ui()->column_tier(word_names::REASON_ID),
+            triples::SYSTEM_COLUMN_MAIN_CODE_ID);
         $test_name = 'the tier of a minor column is returned';
-        $t->assert($test_name, $t_phr->list_columns_ordered_ui()->column_tier(word_names::COST),
-            triple_names::SYSTEM_COLUMN_MINOR);
+        $t->assert($test_name, $t_phr->list_columns_ordered_ui()->column_tier(word_names::COST_ID),
+            triples::SYSTEM_COLUMN_MINOR_CODE_ID);
         // negative: a phrase that no triple of the list links to a tier is no column, so it has
         // no tier and the caller shows it on every screen
         $test_name = 'a phrase that is no column has no tier';
-        $t->assert($test_name, $phr_lst_ui->column_tier(word_names::GAIN), '');
+        $t->assert($test_name, $phr_lst_ui->column_tier(word_names::GAIN_ID), '');
+        // e.g. the tier "wichtige Spalte (System)" of a page in German
+        $test_name = 'the tier with a name in another language is found by its code id';
+        $phr_lst_ui = $t_phr->list_columns_loss_de_ui();
+        $t->assert($test_name, $phr_lst_ui->column_tier(word_names::LOSS_ID),
+            triples::SYSTEM_COLUMN_MAYOR_CODE_ID);
+        $test_name = '... so its column is named';
+        $t->assert($test_name, $phr_lst_ui->column_ids(), [word_names::LOSS_ID]);
+        $test_name = '... and has its column phrase';
+        $t->assert($test_name, array_keys($phr_lst_ui->column_phrases()), [word_names::LOSS_ID]);
+        // the phrase data answer names the sides of a triple only, so a tier without code id is found by its name
+        $test_name = 'the tier without code id is found by its name in the default language';
+        $phr_lst_ui = $t_phr->list_columns_loss_tier_without_code_id_ui();
+        $t->assert($test_name, $phr_lst_ui->column_tier(word_names::LOSS_ID),
+            triples::SYSTEM_COLUMN_MAYOR_CODE_ID);
+        // negative: a triple named like a tier in German, but without the code id of the tier, is no tier
+        $test_name = 'a phrase linked to a tier with a name in another language but without code id has no tier';
+        $phr_lst_ui = $t_phr->list_columns_loss_de_without_code_id_ui();
+        $t->assert($test_name, $phr_lst_ui->column_tier(word_names::LOSS_ID), '');
+        $test_name = '... so no column is named';
+        $t->assert($test_name, $phr_lst_ui->column_ids(), []);
+        $test_name = '... and no column phrase';
+        $t->assert($test_name, $phr_lst_ui->column_phrases(), []);
 
         // a column can be defined per unit, e.g. the potential gain in EUR as a mayor and in htp
         // as a minor column, where the unit names the measure whatever the scaling
         $phr_lst_ui = $t_phr->list_columns_gain_units_ui();
+        $pot_gain_id = -triple_names::POTENTIAL_GAIN_ID;
         $test_name = 'the tier of a column in a unit is the tier of its unit definition';
-        $t->assert($test_name, $phr_lst_ui->column_tier(triple_names::POTENTIAL_GAIN,
-            [word_names::TRILLION, word_names::EUR]), triple_names::SYSTEM_COLUMN_MAYOR);
+        $t->assert($test_name, $phr_lst_ui->column_tier($pot_gain_id,
+            [word_names::TRILLION_ID, word_names::EUR_ID]), triples::SYSTEM_COLUMN_MAYOR_CODE_ID);
         $test_name = '... also for the other unit';
-        $t->assert($test_name, $phr_lst_ui->column_tier(triple_names::POTENTIAL_GAIN,
-            [word_names::BILLION, word_names::HTP]), triple_names::SYSTEM_COLUMN_MINOR);
+        $t->assert($test_name, $phr_lst_ui->column_tier($pot_gain_id,
+            [word_names::BILLION_ID, word_names::HTP_ID]), triples::SYSTEM_COLUMN_MINOR_CODE_ID);
         // negative: a unit that no definition names has no tier, if no definition is for any unit
         $test_name = 'a column in a unit without a definition has no tier';
-        $t->assert($test_name, $phr_lst_ui->column_tier(triple_names::POTENTIAL_GAIN,
-            [words::PERCENT]), '');
+        $pct_id = words::PCT_ID;
+        $t->assert($test_name, $phr_lst_ui->column_tier($pot_gain_id, [$pct_id]), '');
         // negative: a definition for any unit is the fallback for a unit without a definition
         $test_name = 'a column in an undefined unit has the tier of the definition for any unit';
         $t->assert($test_name, $t_phr->list_columns_potential_gain_ui()->column_tier(
-            triple_names::POTENTIAL_GAIN, [words::PERCENT]), triple_names::SYSTEM_COLUMN_MAYOR);
+            $pot_gain_id, [$pct_id]), triples::SYSTEM_COLUMN_MAYOR_CODE_ID);
         $test_name = 'the definitions per unit name the column phrase once';
-        $t->assert($test_name, $phr_lst_ui->column_names(), [triple_names::POTENTIAL_GAIN]);
+        $t->assert($test_name, $phr_lst_ui->column_ids(), [$pot_gain_id]);
+
+        // the api sends the related phrases in the language of the page, but the phrases of the numbers in the default
+        // language, so the table finds the definitions of a phrase of a number by its id
+        $test_name = 'a list in another language defines the columns of the default language';
+        $ren_lst = $t_phr->list_global_problems_renamed_ui();
+        $col_ids = [word_names::PROBLEM_ID, -triple_names::POTENTIAL_LOSS_ID, word_names::REASON_ID,
+            word_names::SOLUTION_ID, -triple_names::POTENTIAL_GAIN_ID];
+        $t->assert_contains($test_name, $ren_lst->column_ids(), $col_ids);
+        $test_name = '... with the same tier';
+        $t->assert($test_name, $ren_lst->column_tier($pot_loss_id), triples::SYSTEM_COLUMN_MAYOR_CODE_ID);
+        // negative: the name in the default language would select no column, so only the id joins the two answers
+        $test_name = '... but no column phrase has the name in the default language';
+        $ren_names = array_map(fn($phr) => $phr->name(), $ren_lst->column_phrases());
+        $t->assert_contains_not($test_name, $ren_names, triple_names::POTENTIAL_LOSS);
+
+
+        $t->subheader($ts . 'code id');
+
+        // the start view finds its system phrases by code id, because the api sends their names in the language of the page
+        $test_name = 'a phrase of the list is found by its code id';
+        $phr_lst_ui = $t_phr->list_global_problems_ui();
+        $phr = $phr_lst_ui->get_by_code_id(triples::GLOBAL_PROBLEM_CODE_ID);
+        $t->assert($test_name, $phr?->name() ?? '', triple_names::GLOBAL_PROBLEM);
+        // negative: the name is no code id, so the lookup never depends on the language of the names
+        $test_name = '... but not by its name';
+        $phr = $phr_lst_ui->get_by_code_id(triples::GLOBAL_PROBLEM);
+        $t->assert($test_name, $phr?->name() ?? '', '');
 
 
         $t->subheader($ts . 'child phrases');
 
         // the phrases that a triple of the list links to the given phrase, e.g. the problems
         // that the triples "<problem> (global problem)" link to "global problem"; the phrase
-        // counterpart of child_names, used where the id is needed and not only the name
+        // counterpart of child_ids, used where the phrase is needed and not only the id
         $test_name = 'the phrases linked to the given phrase are returned';
         $phr_lst_ui = $t_phr->list_global_problems_ui();
         $phr = $t_trp->global_problem_ui()->phrase();
@@ -460,18 +514,23 @@ class phrase_list_tests
         // loss of reason" makes "potential loss" no reason, while "climate gas emissions (reason)"
         // links a reason to "reason" (see value_list::phrase_of_column)
         $test_name = 'a triple with the verb "of" names no child';
-        $t->assert($test_name, $phr_lst_ui->child_names($t_wrd->word_reason_ui()->phrase()),
-            [triple_names::CLIMATE_GAS_EMISSIONS]);
+        $cge_id = -triple_names::CLIMATE_GAS_EMISSIONS_ID;
+        $t->assert($test_name, $phr_lst_ui->child_ids($t_wrd->word_reason_ui()->phrase()), [$cge_id]);
+        // the children are found by the id, because a phrase of a number has the name of the default language
+        $test_name = 'the children of a list in another language are found by the id';
+        $ren_lst = $t_phr->list_global_problems_renamed_ui();
+        $t->assert($test_name, $ren_lst->child_ids($t_wrd->word_reason_ui()->phrase()), [$cge_id]);
         // a number of a row can name the link instead of the linked phrase, e.g. the numbers of
         // "civic education (populism solution)" are the numbers of a row of "populism solution"
         $test_name = 'the rows of a phrase are the linked phrases and the linking triples';
         $phr_lst_ui = $t_phr->list_global_problems_ui();
-        $row_names = $phr_lst_ui->row_names($phr);
-        $t->assert_contains($test_name, $row_names, [triple_names::GLOBAL_WARMING, triple_names::GLOBAL_WARMING_PROBLEM]);
+        $row_ids = $phr_lst_ui->row_ids($phr);
+        $gw_ids = [-triple_names::GLOBAL_WARMING_ID, -triple_names::GLOBAL_WARMING_PROBLEM_ID];
+        $t->assert_contains($test_name, $row_ids, $gw_ids);
         // negative: the link with the verb "of" names no row, like it names no child
         $test_name = '... but not a triple with the verb "of"';
-        $reason_rows = $phr_lst_ui->row_names($t_wrd->word_reason_ui()->phrase());
-        $t->assert_text_not_contains($test_name, implode(', ', $reason_rows), triple_names::POTENTIAL_LOSS_OF_REASON);
+        $reason_rows = $phr_lst_ui->row_ids($t_wrd->word_reason_ui()->phrase());
+        $t->assert_contains_not($test_name, $reason_rows, [-triple_names::POTENTIAL_LOSS_OF_REASON_ID]);
         // negative: a list without a triple that links to the given phrase has no child of it
         $test_name = 'a list with no link to the given phrase returns no child';
         $phr_lst_ui = $t_phr->list_columns_loss_ui();
@@ -506,11 +565,11 @@ class phrase_list_tests
         // cell counts every phrase of the list and not only those that carry a number of the row
         $test_name = 'the list triple of a column is returned once';
         $phr_lst_ui = $t_phr->list_global_warming_one_reason_ui();
-        $t->assert($test_name, $phr_lst_ui->column_list_phrases([word_names::REASON])->names(),
+        $t->assert($test_name, $phr_lst_ui->column_list_phrases([word_names::REASON_ID])->names(),
             [triple_names::GLOBAL_WARMING_REASON]);
         // negative: "global warming reason" collects reasons, so it is no list of the solutions
         $test_name = 'a list triple of another column is not returned';
-        $t->assert($test_name, $phr_lst_ui->column_list_phrases([word_names::SOLUTION])->names(), []);
+        $t->assert($test_name, $phr_lst_ui->column_list_phrases([word_names::SOLUTION_ID])->names(), []);
 
 
         $t->subheader($ts . 'triple list');
@@ -571,7 +630,7 @@ class phrase_list_tests
 
         $t->subheader($ts . 'parent names');
 
-        // the mirror of child_names: the names of the phrases that the given phrase links to,
+        // the mirror of child_ids: the names of the phrases that the given phrase links to,
         // e.g. "global problem" for "global warming" because of "global warming (global problem)"
         $test_name = 'the names of the phrases that the given phrase links to are returned';
         $phr_lst_ui = $t_phr->list_global_problems_ui();
@@ -584,6 +643,15 @@ class phrase_list_tests
         // list links other phrases to it
         $test_name = 'a phrase that links to no phrase of the list has no parent';
         $t->assert($test_name, $phr_lst_ui->parent_names($t_trp->global_problem_ui()->phrase()), []);
+        // the parents of a phrase of a number are found by its id and named like the list, which is in the language of
+        // the page, because the names are the text that a row is sorted by
+        $test_name = 'the parents of a list in another language are found by the id';
+        $ren_lst = $t_phr->list_global_problems_renamed_ui();
+        $ren_parents = $ren_lst->parent_names($phr);
+        $t->assert($test_name, $ren_parents, [triple_names::GLOBAL_PROBLEM . test_phrases::RENAMED_SUFFIX]);
+        // negative: the parent keeps the name of the list and not the name in the default language
+        $test_name = '... and named in the language of the list';
+        $t->assert_contains_not($test_name, $ren_parents, [triple_names::GLOBAL_PROBLEM]);
 
         // the copy with the link index for the build of one table returns the same names as
         // the list, because the index is created by the same rules in one pass over the list
@@ -591,8 +659,8 @@ class phrase_list_tests
         $idx_lst = $phr_lst_ui->with_link_index();
         $t->assert($test_name, $idx_lst->parent_names($phr), [triple_names::GLOBAL_PROBLEM, word_names::POTENTIAL]);
         $test_name = '... and the same children';
-        $t->assert($test_name, $idx_lst->child_names($t_trp->global_problem_ui()->phrase()),
-            $phr_lst_ui->child_names($t_trp->global_problem_ui()->phrase()));
+        $t->assert($test_name, $idx_lst->child_ids($t_trp->global_problem_ui()->phrase()),
+            $phr_lst_ui->child_ids($t_trp->global_problem_ui()->phrase()));
         $test_name = '... and no parent for a phrase that links to nothing';
         $t->assert($test_name, $idx_lst->parent_names($t_trp->global_problem_ui()->phrase()), []);
         // negative: the index of an empty list knows no link
@@ -637,6 +705,16 @@ class phrase_list_tests
 
         $t->subheader($ts . 'combined objects like phrases should not be used for im- or export, so not tests is needed. Instead the single objects like word or triple should be im- and exported');
 
+    }
+
+    /**
+     * @param phrase_list_ui $lst a frontend list with column definitions
+     * @return array the names of the column phrases in the order of the column ids, so that a test shows the order by name
+     */
+    private function column_names(phrase_list_ui $lst): array
+    {
+        $col_phrs = $lst->column_phrases();
+        return array_map(fn(int $id) => $col_phrs[$id]->name(), $lst->column_ids());
     }
 
     /**

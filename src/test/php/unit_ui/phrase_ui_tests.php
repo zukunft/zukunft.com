@@ -432,7 +432,7 @@ class phrase_ui_tests
         $cut_limit = 2;
         $rel_lst = $t_phr->list_global_problems_ui();
         $tbl_cut = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
-            $msg, $t_phr->list_global_problem_context_ui(), $rel_lst->column_names(),
+            $msg, $t_phr->list_global_problem_context_ui(), $rel_lst->column_ids(),
             false, true, $rel_lst, $cut_limit);
         // the shown rows plus the header row and the "... and n more" row
         $test_name = 'a table with more rows than the limit is cut to the limit';
@@ -451,7 +451,7 @@ class phrase_ui_tests
         // (see list_size::more_list), so it is expected to equal the fallback const
         $page_url = [url_var::MASK => views::START_ID, url_var::DISPLAY_LIST_SIZE => $cut_limit];
         $tbl_page = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
-            $msg, $t_phr->list_global_problem_context_ui(), $rel_lst->column_names(),
+            $msg, $t_phr->list_global_problem_context_ui(), $rel_lst->column_ids(),
             false, true, $rel_lst, null, $page_url);
         $test_name = 'the url names the number of rows shown';
         $t->assert($test_name, substr_count($tbl_page, '<' . html_base::TR . '>'), $cut_limit + 2);
@@ -468,7 +468,7 @@ class phrase_ui_tests
         $t->assert_text_contains($test_name, $tbl_page, '>' . triple_names::GLOBAL_WARMING . '</a>');
         $page_url[url_var::DISPLAY_LIST_PAGE] = 1;
         $tbl_page_two = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
-            $msg, $t_phr->list_global_problem_context_ui(), $rel_lst->column_names(),
+            $msg, $t_phr->list_global_problem_context_ui(), $rel_lst->column_ids(),
             false, true, $rel_lst, null, $page_url);
         $test_name = 'the second list page does not repeat the first page';
         $t->assert_text_not_contains($test_name, $tbl_page_two, '>' . triple_names::GLOBAL_WARMING . '</a>');
@@ -477,7 +477,7 @@ class phrase_ui_tests
         // the rows behind the second page are all rows without the two pages, so the count is
         // taken from the table with every row instead of assuming the size of the fixture
         $tbl_all = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
-            $msg, $t_phr->list_global_problem_context_ui(), $rel_lst->column_names(),
+            $msg, $t_phr->list_global_problem_context_ui(), $rel_lst->column_ids(),
             false, true, $rel_lst, value_list_ui::LIMIT_ALL);
         $rest = substr_count($tbl_all, '<' . html_base::TR . '>') - 1 - 2 * $cut_limit;
         $test_name = '... and its tail counts the rows behind the second page only';
@@ -532,7 +532,7 @@ class phrase_ui_tests
         // so the column keeps the name of the triple
         $test_name = 'a triple that every value carries heads its column with its full name';
         $tbl_losses = $t_val->value_list_solution_prio_losses_ui()->table_by_related_columns(
-            $msg, $t_phr->list_global_problem_context_ui(), $rel_lst->column_names(),
+            $msg, $t_phr->list_global_problem_context_ui(), $rel_lst->column_ids(),
             false, true, $rel_lst);
         $t->assert_text_contains($test_name, $lib->str_left_of($tbl_losses, '</tr>'),
             '>' . triple_names::POTENTIAL_LOSS . '</a>');
@@ -693,7 +693,7 @@ class phrase_ui_tests
         $csv_url = [url_var::DISPLAY_LIST_CSV => url_var::TRUE];
         $test_name = 'a loss in billion EUR is shown in the column of the losses in trillion EUR';
         $mix_lst = $t_val->value_list_solution_prio_mixed_scaling_ui();
-        $mix_lst->table_by_related_columns($msg, $t_phr->list_global_problem_context_ui(), $rel_lst->column_names(),
+        $mix_lst->table_by_related_columns($msg, $t_phr->list_global_problem_context_ui(), $rel_lst->column_ids(),
             false, true, $rel_lst, value_list_ui::LIMIT_ALL, $csv_url);
         $t->assert_text_not_contains($test_name, $mix_lst->table_csv, word_names::BILLION . ' ' . word_names::EUR);
         $test_name = '... converted to trillion EUR';
@@ -703,7 +703,7 @@ class phrase_ui_tests
         $test_name = 'without the scaling formulas the loss in billion EUR has a column of its own';
         $ui_sys->typ_lst_cache->frm_sys = new formula_list_ui();
         $own_lst = $t_val->value_list_solution_prio_mixed_scaling_ui();
-        $own_lst->table_by_related_columns($msg, $t_phr->list_global_problem_context_ui(), $rel_lst->column_names(),
+        $own_lst->table_by_related_columns($msg, $t_phr->list_global_problem_context_ui(), $rel_lst->column_ids(),
             false, true, $rel_lst, value_list_ui::LIMIT_ALL, $csv_url);
         $t->assert_text_contains($test_name, $own_lst->table_csv, word_names::BILLION . ' ' . word_names::EUR);
         $ui_sys->typ_lst_cache->frm_sys = $frm_sys_keep;

@@ -59,6 +59,8 @@ include_once paths::DB . 'sql_par_type.php';
 include_once paths::DB . 'sql_type.php';
 include_once paths::DB . 'sql_type_list.php';
 include_once paths::MODEL_LOG . 'change_log.php';
+// language.php includes this file, so the class is loaded before a change is written
+//include_once paths::MODEL_LANGUAGE . 'language.php';
 //include_once paths::MODEL_GROUP . 'group.php';
 //include_once paths::MODEL_GROUP . 'group_db.php';
 //include_once paths::MODEL_USER . 'user.php';
@@ -82,6 +84,7 @@ use Zukunft\ZukunftCom\main\php\cfg\db\sql_par_type;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
 use Zukunft\ZukunftCom\main\php\cfg\group\group_db;
+use Zukunft\ZukunftCom\main\php\cfg\language\language;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\group_fields;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
@@ -119,6 +122,7 @@ class change extends change_log
     const string FLD_NEW_ID = 'new_id';
     const sql_field_type FLD_NEW_ID_SQL_TYP = sql_field_type::INT;
     const string FLD_OLD_EXT = '_old';
+    const string FLD_LANGUAGE_COM = 'the language of a changed translation; null for the default language';
 
     // TODO Prio 2 move to config
     const string DEFAULT_DATE_TIME_FORMAT = 'd-m-Y H:i';
@@ -143,6 +147,7 @@ class change extends change_log
         [change::FLD_NEW_VALUE, change::FLD_NEW_VALUE_SQL_TYP, sql_field_default::NULL, '', '', ''],
         [change::FLD_OLD_ID, change::FLD_OLD_ID_SQL_TYP, sql_field_default::NULL, '', '', change::FLD_OLD_ID_COM],
         [change::FLD_NEW_ID, change::FLD_NEW_ID_SQL_TYP, sql_field_default::NULL, '', '', change::FLD_NEW_ID_COM],
+        [language::FLD_ID, sql_field_type::INT_SMALL, sql_field_default::NULL, '', language::class, self::FLD_LANGUAGE_COM],
     );
 
 
@@ -157,6 +162,7 @@ class change extends change_log
     public ?int $new_id = null;            // the reference id after the user change e.g. for fields using a sub table such as status
     public string|float|int|DateTime|null $std_value = null;  // the standard field value for all users that does not have changed it
     public ?int $std_id = null;        // the standard reference id for all users that does not have changed it
+    public ?int $language_id = null;   // the language of a changed translation; null for the default language
 
 
     /*
@@ -192,6 +198,10 @@ class change extends change_log
             $this->new_value = $db_row[change::FLD_NEW_VALUE];
             if (array_key_exists(self::FLD_NEW_ID, $db_row)) {
                 $this->new_id = $db_row[self::FLD_NEW_ID];
+            }
+            // only the changes table has the language, not changes_norm and changes_big
+            if (array_key_exists(language::FLD_ID, $db_row)) {
+                $this->language_id = $db_row[language::FLD_ID];
             }
 
             $this->set_table_by_field($msg);
@@ -286,6 +296,49 @@ class change extends change_log
         }
 
         $sc->add_where(user_db::FLD_ID, $usr->id);
+        $qp->sql = $sc->sql();
+        $qp->par = $sc->get_par();
+        return $qp;
+    }
+
+    /**
+     * load the last change of a field of a row in a language e.g. the removal of a German name
+     * @param int $field_id the id of the changed field e.g. of word_name in user_words
+     * @param int $row_id the id of the changed row e.g. the word id
+     * @param int $lan_id the language of the changed translation
+     * @param user_message $msg to collect e.g. the mapping errors
+     * @return bool true if a change is found
+     */
+    function load_by_field_row_and_language(int $field_id, int $row_id, int $lan_id, user_message $msg): bool
+    {
+        global $db_con;
+
+        $result = false;
+        $qp = $this->load_sql_by_field_row_and_language($db_con->sql_creator(), $field_id, $row_id, $lan_id);
+        $db_row = $db_con->get1($qp, $msg);
+        if ($db_row !== false and $db_row !== null and $db_row !== []) {
+            $result = $this->row_mapper($db_row, $msg);
+        }
+        return $result;
+    }
+
+    /**
+     * create an SQL statement to retrieve the last change of a field of a row in a language
+     * with the language as field, which only the changes table has
+     *
+     * @param sql_creator $sc with the target db_type set
+     * @param int $field_id the id of the changed field
+     * @param int $row_id the id of the changed row
+     * @param int $lan_id the language of the changed translation
+     * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
+     */
+    function load_sql_by_field_row_and_language(sql_creator $sc, int $field_id, int $row_id, int $lan_id): sql_par
+    {
+        $qp = $this->load_sql($sc, 'field_row_language');
+        $sc->set_fields(array_merge(self::FLD_NAMES, [language::FLD_ID]));
+        $sc->add_where(self::FLD_FIELD_ID, $field_id);
+        $sc->add_where(self::FLD_ROW_ID, $row_id);
+        $sc->add_where(language::FLD_ID, $lan_id);
         $qp->sql = $sc->sql();
         $qp->par = $sc->get_par();
         return $qp;
@@ -440,6 +493,10 @@ class change extends change_log
             $row_typ = sql_par_type::TEXT;
         }
         $fvt_lst->add_field(self::FLD_ROW_ID, $this->row_id, $row_typ);
+        // so that e.g. a German name change can be told from an English one
+        if ($this->language_id !== null) {
+            $fvt_lst->add_field(language::FLD_ID, $this->language_id, sql_par_type::INT_SMALL);
+        }
         return $fvt_lst;
     }
 

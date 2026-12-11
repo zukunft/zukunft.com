@@ -94,6 +94,7 @@ include_once paths::SHARED_CONST . 'chars.php';
 include_once paths::SHARED_CONST . 'triples.php';
 include_once paths::SHARED_CONST . 'words.php';
 include_once paths::SHARED_ENUM . 'change_tables.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_HELPER . 'IdObject.php';
 include_once paths::SHARED_TYPES . 'api_type_list.php';
@@ -156,6 +157,7 @@ use Zukunft\ZukunftCom\main\php\shared\const\chars;
 use Zukunft\ZukunftCom\main\php\shared\const\triples;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\enum\change_tables;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\helper\IdObject;
@@ -768,7 +770,27 @@ class data_object
      */
     function load_system_views(sql_db $db_con, user_message $msg): bool
     {
-        return $this->sys_msk->load($db_con, $msg);
+        $sys_msg = $this->system_load_message($msg);
+        $result = $this->sys_msk->load($db_con, $sys_msg);
+        $msg->merge($sys_msg);
+        return $result;
+    }
+
+    /**
+     * the message for the load of the system objects (views, phrases and formulas): they are
+     * cached in the one types row of the db cache (api/ui_config::get), which is keyed by the
+     * type only and read by the requests of every language, and the frontend finds some of them
+     * by their name in the default language, so they are always loaded in the default language
+     * and a request in another language never writes its names into the cache of all requests
+     *
+     * @param user_message $msg the message of the request, which keeps its language
+     * @return user_message a buffer of the request message in the default language, merged back by the caller
+     */
+    function system_load_message(user_message $msg): user_message
+    {
+        $result = $msg->clone_reset();
+        $result->lan_id = languages::DEFAULT_ID;
+        return $result;
     }
 
     /**
@@ -785,6 +807,7 @@ class data_object
     {
         global $sys;
 
+        $sys_msg = $this->system_load_message($msg);
         $this->sys_phr = new phrase_list($this->get_user());
         foreach (verbs::PRELOAD_VERBS as $code_id) {
             // without the log of the lookup, because the missing verb is reported below
@@ -798,7 +821,7 @@ class data_object
                 $page = 0;
                 do {
                     $trp_lst = new triple_list($this->get_user());
-                    $trp_lst->load_by_verb($vrb, $msg, false, sql_db::ROW_LIMIT, $page);
+                    $trp_lst->load_by_verb($vrb, $sys_msg, false, sql_db::ROW_LIMIT, $page);
                     $this->sys_phr->merge($trp_lst->phrase_list());
                     $this->sys_phr->merge($trp_lst->phrase_parts());
                     $page++;
@@ -816,10 +839,11 @@ class data_object
             } else {
                 // TODO Prio 1 better use a phrase list
                 $wrd_lst = new word_list($this->get_user());
-                $wrd_lst->load_by_type($typ_id, $msg);
+                $wrd_lst->load_by_type($typ_id, $sys_msg);
                 $this->sys_phr->merge($wrd_lst->phrase_list());
             }
         }
+        $msg->merge($sys_msg);
         return !$this->sys_phr->is_empty();
     }
 
@@ -843,7 +867,9 @@ class data_object
         }
         $result = false;
         if (!$unit_lst->is_empty()) {
-            $result = $this->sys_frm->load_by_phr_lst($unit_lst, $msg);
+            $sys_msg = $this->system_load_message($msg);
+            $result = $this->sys_frm->load_by_phr_lst($unit_lst, $sys_msg);
+            $msg->merge($sys_msg);
         }
         return $result;
     }
@@ -1265,7 +1291,8 @@ class data_object
 
         // a word with only a name goes into the compact word-list to keep the json short;
         // a word with refs needs a full entry, because has_cfg does not cover the refs
-        // and a name-only entry would lose them
+        // and a name-only entry would lose them; a word with translations needs it too,
+        // which has_cfg covers, because this export without load has only the translations in memory
         $wrd_vars = [];
         $wrd_names = [];
         $wrd_ref_keys = [];

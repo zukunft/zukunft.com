@@ -20,6 +20,7 @@ PREPARE formula_list_by_vrb_ref FROM
           FROM formulas s
      LEFT JOIN user_formulas u ON s.formula_id = u.formula_id
                               AND u.user_id = ?
+                              AND u.language_id = 1
      LEFT JOIN elements l      ON s.formula_id = l.formula_id
          WHERE l.ref_id = ?
            AND l.element_type_id = ?';

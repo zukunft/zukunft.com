@@ -18,6 +18,7 @@ PREPARE formula_list_all FROM
                IF(u.protect_id        IS NULL, s.protect_id,        u.protect_id)        AS protect_id
           FROM formulas s
      LEFT JOIN user_formulas u ON s.formula_id = u.formula_id
+                              AND u.language_id = 1
       ORDER BY s.formula_id,
                s.user_id
          LIMIT ?

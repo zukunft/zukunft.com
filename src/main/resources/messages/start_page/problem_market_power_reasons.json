@@ -208,7 +208,12 @@
       "name": "deadweight loss",
       "from": "loss",
       "verb": "kind of",
-      "to": "deadweight"
+      "to": "deadweight",
+      "translations": {
+        "de": {
+          "name": "Wohlfahrtsverlust"
+        }
+      }
     },
     {
       "name": "TFP loss",

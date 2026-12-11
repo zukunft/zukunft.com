@@ -16,6 +16,7 @@ PREPARE ref_list_by_type_keys (bigint, bigint, text[]) AS
           FROM refs s
      LEFT JOIN user_refs u ON s.ref_id = u.ref_id
                           AND u.user_id = $1
+                          AND u.language_id = 1
          WHERE s.ref_type_id = $2
            AND (u.external_key = ANY ($3) OR (s.external_key = ANY ($3)
            AND u.external_key IS NULL));

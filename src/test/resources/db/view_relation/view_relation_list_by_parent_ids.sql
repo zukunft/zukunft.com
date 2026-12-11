@@ -17,10 +17,13 @@ PREPARE view_relation_list_by_parent_ids (bigint, bigint[]) AS
           FROM view_relations s
      LEFT JOIN user_view_relations u ON s.view_relation_id = u.view_relation_id
                                     AND u.user_id = $1
+                                    AND u.language_id = 1
      LEFT JOIN views l               ON s.parent_view_id   = l.view_id
      LEFT JOIN user_views ul         ON l.view_id          = ul.view_id
                                     AND ul.user_id = $1
+                                    AND ul.language_id = 1
      LEFT JOIN views l2              ON s.child_view_id    = l2.view_id
      LEFT JOIN user_views ul2        ON l2.view_id         = ul2.view_id
                                     AND ul2.user_id = $1
+                                    AND ul2.language_id = 1
          WHERE s.parent_view_id = ANY ($2);

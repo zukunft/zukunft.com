@@ -14,5 +14,6 @@ PREPARE view_by_code_id (bigint, text) AS
           FROM views s
      LEFT JOIN user_views u ON s.view_id = u.view_id
                            AND u.user_id = $1
+                           AND u.language_id = 1
          WHERE s.code_id = $2
            AND s.code_id IS NOT NULL;

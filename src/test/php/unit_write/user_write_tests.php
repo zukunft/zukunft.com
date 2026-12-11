@@ -114,6 +114,8 @@ class user_write_tests
         $test_name = 'after the check the sandbox usage flag mirrors the remaining sandbox rows';
         $t->assert($test_name, $usr_check->uses_sandbox, $sandbox_rows > 0);
 
+        $this->run_user_of_ip($t, $ts);
+
         /*
 
         $t->subheader($ts . 'user prepared write');
@@ -213,6 +215,61 @@ class user_write_tests
         // test if there are any test leftovers in the database and report which
         $t->check_cleanup($msg, library::class_to_name(user::class));
 
+    }
+
+    /**
+     * the api calls of the own frontend come from the ip of the pod, which can be the ip of the local admin: the command
+     * line runs as the local admin, a web request as the anonymous user of the ip and never with the rights of the admin,
+     * also when the anonymous row of the ip exists already (docs/llm/log/2026-12-10_pod_secret.md)
+     *
+     * @param test_cleanup $t the test environment with the test users
+     * @param string $ts the name of the test section
+     * @return void
+     */
+    private function run_user_of_ip(test_cleanup $t, string $ts): void
+    {
+        global $db_con;
+
+        $t->subheader($ts . 'user of the request ip');
+        // get() sets the requesting user of the database connection, which the next tests need unchanged
+        $usr_req_db = $db_con->usr_req;
+        $msg = new user_message(); // like an api entry point, which has no requesting user before get()
+
+        $test_name = 'the command line runs as the local admin';
+        $usr_cli = new user();
+        $usr_cli->ip_addr = users::SYSTEM_ADMIN_IP;
+        $usr_cli->get($msg, true);
+        $t->assert($test_name, $usr_cli->id(), users::SYSTEM_ADMIN_ID, $t::TIMEOUT_LIMIT_DB, $msg->text());
+        $msg->reset();
+
+        $test_name = 'a web request from the ip of the local admin continues as the anonymous user of the ip';
+        $usr_web = new user();
+        $usr_web->ip_addr = users::SYSTEM_ADMIN_IP;
+        $usr_web->get($msg, false);
+        $t->assert($test_name, $usr_web->name(), users::SYSTEM_ADMIN_IP, $t::TIMEOUT_LIMIT_DB, $msg->text());
+        $msg->reset();
+        // negative: the admin row of the same ip must never give its rights to a web request
+        $test_name = '... without the rights of the admin';
+        $t->assert_false($test_name, $usr_web->is_admin());
+
+        // the next request finds the admin row and the anonymous row of the first request with the same ip and
+        // must use the anonymous row instead of adding a copy, which would be refused as the change of a foreign row
+        $test_name = '... also on the next request, when the anonymous row of the ip exists already';
+        $usr_next = new user();
+        $usr_next->ip_addr = users::SYSTEM_ADMIN_IP;
+        $result = $usr_next->get($msg, false);
+        $t->assert($test_name, $result, '');
+        $msg->reset();
+        $test_name = '... and the command line still runs as the local admin';
+        $usr_cli = new user();
+        $usr_cli->ip_addr = users::SYSTEM_ADMIN_IP;
+        $usr_cli->get($msg, true);
+        $t->assert($test_name, $usr_cli->id(), users::SYSTEM_ADMIN_ID, $t::TIMEOUT_LIMIT_DB, $msg->text());
+        $msg->reset();
+
+        $db_con->usr_req = $usr_req_db;
+        // the anonymous row of the ip is no fixed row, like the guest users of the test calls to localhost
+        $t->write_named_cleanup_user(users::SYSTEM_ADMIN_IP, $t->usr_system);
     }
 
     /**

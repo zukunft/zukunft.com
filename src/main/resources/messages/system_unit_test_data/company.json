@@ -29,10 +29,50 @@
       "name": "Euro"
     },
     {
-      "name": "Denomination"
+      "name": "Denomination",
+      "translations": {
+        "de": {
+          "name": "Stückelung"
+        },
+        "it": {
+          "name": "taglio"
+        },
+        "fr": {
+          "name": "coupure"
+        },
+        "es": {
+          "name": "denominación"
+        },
+        "zh": {
+          "name": "面额"
+        },
+        "ar": {
+          "name": "الفئة النقدية"
+        }
+      }
     },
     {
-      "name": "pence"
+      "name": "pence",
+      "translations": {
+        "de": {
+          "name": "Pence"
+        },
+        "it": {
+          "name": "pence"
+        },
+        "fr": {
+          "name": "pence"
+        },
+        "es": {
+          "name": "peniques"
+        },
+        "zh": {
+          "name": "便士"
+        },
+        "ar": {
+          "name": "بنسات"
+        }
+      }
     },
     {
       "name": "€"
@@ -45,7 +85,33 @@
     },
     {
       "name": "p",
-      "description": "probability of obtaining the observed result under the null hypothesis"
+      "description": "probability of obtaining the observed result under the null hypothesis",
+      "translations": {
+        "de": {
+          "name": "p",
+          "description": "Wahrscheinlichkeit, unter der Nullhypothese das beobachtete Ergebnis zu erhalten"
+        },
+        "it": {
+          "name": "p",
+          "description": "probabilità di ottenere il risultato osservato sotto l'ipotesi nulla"
+        },
+        "fr": {
+          "name": "p",
+          "description": "probabilité d'obtenir le résultat observé sous l'hypothèse nulle"
+        },
+        "es": {
+          "name": "p",
+          "description": "probabilidad de obtener el resultado observado bajo la hipótesis nula"
+        },
+        "zh": {
+          "name": "p",
+          "description": "在零假设下获得观测结果的概率"
+        },
+        "ar": {
+          "name": "p",
+          "description": "احتمال الحصول على النتيجة المرصودة في ظل فرضية العدم"
+        }
+      }
     },
     {
       "name": "equity",
@@ -59,7 +125,33 @@
           "name": "Q827451",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Eigenkapital",
+          "description": "Differenz zwischen dem Wert der Vermögenswerte/Anteile und den Kosten der Verbindlichkeiten von etwas, das man besitzt"
+        },
+        "it": {
+          "name": "patrimonio netto",
+          "description": "differenza tra il valore delle attività/partecipazioni e il costo delle passività di qualcosa che si possiede"
+        },
+        "fr": {
+          "name": "capitaux propres",
+          "description": "différence entre la valeur des actifs/intérêts et le coût des passifs de quelque chose que l'on possède"
+        },
+        "es": {
+          "name": "patrimonio neto",
+          "description": "diferencia entre el valor de los activos/participaciones y el coste de los pasivos de algo que se posee"
+        },
+        "zh": {
+          "name": "所有者权益",
+          "description": "所拥有之物的资产/权益价值与负债成本之间的差额"
+        },
+        "ar": {
+          "name": "حقوق الملكية",
+          "description": "الفرق بين قيمة الأصول/الحصص وتكلفة الخصوم لشيء مملوك"
+        }
+      }
     },
     {
       "name": "share"
@@ -76,32 +168,178 @@
           "name": "Q52825",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "ABB",
+          "description": "ABB (ASEA Brown Boveri) ist ein schwedisch-schweizerischer multinationaler Konzern mit Hauptsitz in Zürich"
+        },
+        "it": {
+          "name": "ABB",
+          "description": "ABB (ASEA Brown Boveri) è una multinazionale svedese-svizzera con sede a Zurigo"
+        },
+        "fr": {
+          "name": "ABB",
+          "description": "ABB (ASEA Brown Boveri) est une multinationale suédo-suisse dont le siège est à Zurich"
+        },
+        "es": {
+          "name": "ABB",
+          "description": "ABB (ASEA Brown Boveri) es una corporación multinacional sueco-suiza con sede en Zúrich"
+        },
+        "zh": {
+          "name": "ABB",
+          "description": "ABB（ASEA Brown Boveri）是一家总部位于苏黎世的瑞典-瑞士跨国公司"
+        },
+        "ar": {
+          "name": "ABB",
+          "description": "ABB (ASEA Brown Boveri) شركة متعددة الجنسيات سويدية سويسرية يقع مقرها الرئيسي في زيورخ"
+        }
+      }
     },
     {
-      "name": "Vestas"
+      "name": "Vestas",
+      "translations": {
+        "de": {
+          "name": "Vestas"
+        },
+        "it": {
+          "name": "Vestas"
+        },
+        "fr": {
+          "name": "Vestas"
+        },
+        "es": {
+          "name": "Vestas"
+        },
+        "zh": {
+          "name": "Vestas"
+        },
+        "ar": {
+          "name": "Vestas"
+        }
+      }
     },
     {
-      "name": "sales"
+      "name": "sales",
+      "translations": {
+        "de": {
+          "name": "Umsatzerlöse"
+        },
+        "it": {
+          "name": "vendite"
+        },
+        "fr": {
+          "name": "ventes"
+        },
+        "es": {
+          "name": "ventas"
+        },
+        "zh": {
+          "name": "销售额"
+        },
+        "ar": {
+          "name": "المبيعات"
+        }
+      }
     },
     {
-      "name": "cash"
+      "name": "cash",
+      "translations": {
+        "de": {
+          "name": "Barmittel"
+        },
+        "it": {
+          "name": "cassa"
+        },
+        "fr": {
+          "name": "trésorerie"
+        },
+        "es": {
+          "name": "efectivo"
+        },
+        "zh": {
+          "name": "现金"
+        },
+        "ar": {
+          "name": "النقد"
+        }
+      }
     },
     {
       "name": "flow"
     },
     {
-      "name": "statement"
+      "name": "statement",
+      "translations": {
+        "de": {
+          "name": "Aufstellung"
+        },
+        "it": {
+          "name": "prospetto"
+        },
+        "fr": {
+          "name": "état"
+        },
+        "es": {
+          "name": "estado"
+        },
+        "zh": {
+          "name": "报表"
+        },
+        "ar": {
+          "name": "بيان"
+        }
+      }
     },
     {
-      "name": "earnings"
+      "name": "earnings",
+      "translations": {
+        "de": {
+          "name": "Gewinne"
+        },
+        "it": {
+          "name": "utili"
+        },
+        "fr": {
+          "name": "bénéfices"
+        },
+        "es": {
+          "name": "ganancias"
+        },
+        "zh": {
+          "name": "盈利"
+        },
+        "ar": {
+          "name": "الأرباح"
+        }
+      }
     },
     {
       "name": "price",
       "description": "amount of money required to buy something"
     },
     {
-      "name": "parts"
+      "name": "parts",
+      "translations": {
+        "de": {
+          "name": "Teile"
+        },
+        "it": {
+          "name": "parti"
+        },
+        "fr": {
+          "name": "parties (proportion)"
+        },
+        "es": {
+          "name": "partes"
+        },
+        "zh": {
+          "name": "份数"
+        },
+        "ar": {
+          "name": "أجزاء"
+        }
+      }
     },
     {
       "name": "total",
@@ -182,7 +420,27 @@
           "name": "Denomination_(currency)",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Währungsstückelung"
+        },
+        "it": {
+          "name": "taglio della valuta"
+        },
+        "fr": {
+          "name": "coupure de monnaie"
+        },
+        "es": {
+          "name": "denominación de la moneda"
+        },
+        "zh": {
+          "name": "货币面额"
+        },
+        "ar": {
+          "name": "فئة العملة"
+        }
+      }
     },
     {
       "from": "€",
@@ -208,20 +466,86 @@
       "name": "cash flow",
       "from": "cash",
       "verb": "can",
-      "to": "flow"
+      "to": "flow",
+      "translations": {
+        "de": {
+          "name": "Cashflow"
+        },
+        "it": {
+          "name": "flusso di cassa"
+        },
+        "fr": {
+          "name": "flux de trésorerie"
+        },
+        "es": {
+          "name": "flujo de efectivo"
+        },
+        "zh": {
+          "name": "现金流"
+        },
+        "ar": {
+          "name": "التدفق النقدي"
+        }
+      }
     },
     {
       "name": "cash flow statement",
       "description": "financial statement that shows how changes in balance sheet accounts and income affect cash and cash equivalents, and breaks the analysis down to operating, investing and financing activities. see Wikipedia: Cash flow statement (Q460184)",
       "from": "statement",
       "verb": "of",
-      "to": "cash flow"
+      "to": "cash flow",
+      "translations": {
+        "de": {
+          "name": "Kapitalflussrechnung",
+          "description": "Finanzbericht, der zeigt, wie sich Änderungen der Bilanzposten und der Erträge auf die Zahlungsmittel und Zahlungsmitteläquivalente auswirken, und der die Analyse in operative Tätigkeit, Investitions- und Finanzierungstätigkeit aufgliedert. siehe Wikipedia: Cash flow statement (Q460184)"
+        },
+        "it": {
+          "name": "rendiconto finanziario",
+          "description": "prospetto finanziario che mostra come le variazioni dei conti dello stato patrimoniale e del reddito influiscono sulla cassa e sulle disponibilità liquide equivalenti, e suddivide l'analisi in attività operative, di investimento e di finanziamento. vedi Wikipedia: Cash flow statement (Q460184)"
+        },
+        "fr": {
+          "name": "tableau des flux de trésorerie",
+          "description": "état financier qui montre comment les variations des comptes du bilan et des produits affectent la trésorerie et les équivalents de trésorerie, et qui ventile l'analyse en activités opérationnelles, d'investissement et de financement. voir Wikipédia : Cash flow statement (Q460184)"
+        },
+        "es": {
+          "name": "estado de flujos de efectivo",
+          "description": "estado financiero que muestra cómo los cambios en las cuentas del balance y en los ingresos afectan al efectivo y equivalentes de efectivo, y desglosa el análisis en actividades de operación, de inversión y de financiación. véase Wikipedia: Cash flow statement (Q460184)"
+        },
+        "zh": {
+          "name": "现金流量表",
+          "description": "显示资产负债表账户和收入的变化如何影响现金及现金等价物的财务报表，并将分析细分为经营、投资和筹资活动。参见维基百科：Cash flow statement（Q460184）"
+        },
+        "ar": {
+          "name": "بيان التدفقات النقدية",
+          "description": "بيان مالي يوضح كيف تؤثر التغيرات في حسابات الميزانية العمومية والدخل في النقد وما يعادله، ويقسّم التحليل إلى أنشطة تشغيلية واستثمارية وتمويلية. انظر ويكيبيديا: Cash flow statement (Q460184)"
+        }
+      }
     },
     {
       "name": "income taxes",
       "from": "tax",
       "verb": "on",
-      "to": "income"
+      "to": "income",
+      "translations": {
+        "de": {
+          "name": "Ertragsteuern"
+        },
+        "it": {
+          "name": "imposte sul reddito"
+        },
+        "fr": {
+          "name": "impôts sur le revenu"
+        },
+        "es": {
+          "name": "impuestos sobre la renta"
+        },
+        "zh": {
+          "name": "所得税"
+        },
+        "ar": {
+          "name": "ضرائب الدخل"
+        }
+      }
     },
     {
       "name": "share (equity)",
@@ -238,13 +562,59 @@
           "name": "Q11692",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Aktie (Eigenkapital)",
+          "description": "eine Eigentumseinheit an einem Unternehmen, in der der Aktienkurs, der Gewinn je Aktie und die Anzahl der Aktien gezählt werden"
+        },
+        "it": {
+          "name": "azione (patrimonio netto)",
+          "description": "un'unità di proprietà in un'azienda, in cui si contano il prezzo dell'azione, l'utile per azione e il numero di azioni"
+        },
+        "fr": {
+          "name": "action (capitaux propres)",
+          "description": "une unité de propriété dans une entreprise, dans laquelle se comptent le cours de l'action, le bénéfice par action et le nombre d'actions"
+        },
+        "es": {
+          "name": "acción (patrimonio neto)",
+          "description": "una unidad de propiedad en una empresa, en la que se cuentan el precio de la acción, el beneficio por acción y el número de acciones"
+        },
+        "zh": {
+          "name": "股份（权益）",
+          "description": "公司的一个所有权单位，股价、每股收益和股数均以其计算"
+        },
+        "ar": {
+          "name": "سهم (حقوق الملكية)",
+          "description": "وحدة ملكية واحدة في شركة، ويُحسب بها سعر السهم وربحية السهم وعدد الأسهم"
+        }
+      }
     },
     {
       "name": "share price",
       "from": "price",
       "verb": "of",
-      "to": "share (equity)"
+      "to": "share (equity)",
+      "translations": {
+        "de": {
+          "name": "Aktienkurs"
+        },
+        "it": {
+          "name": "prezzo dell'azione"
+        },
+        "fr": {
+          "name": "cours de l'action"
+        },
+        "es": {
+          "name": "precio de la acción"
+        },
+        "zh": {
+          "name": "股价"
+        },
+        "ar": {
+          "name": "سعر السهم"
+        }
+      }
     }
   ],
   "formulas": [
@@ -252,13 +622,65 @@
       "name": "PE Ratio",
       "description": "the price earning ratio of a share, the share price divided by the earnings per share, a sample of a simple ratio calculation for the system tests",
       "expression": "= \"share price\" / \"earnings\"",
-      "assigned_word": "share (equity)"
+      "assigned_word": "share (equity)",
+      "translations": {
+        "de": {
+          "name": "KGV",
+          "description": "das Kurs-Gewinn-Verhältnis einer Aktie, der Aktienkurs geteilt durch den Gewinn je Aktie, ein Beispiel für eine einfache Kennzahlberechnung für die Systemtests"
+        },
+        "it": {
+          "name": "rapporto P/E",
+          "description": "il rapporto prezzo/utili di un'azione, il prezzo dell'azione diviso per l'utile per azione, un esempio di semplice calcolo di un indice per i test di sistema"
+        },
+        "fr": {
+          "name": "ratio P/E",
+          "description": "le ratio cours/bénéfice d'une action, le cours de l'action divisé par le bénéfice par action, un exemple de calcul simple de ratio pour les tests du système"
+        },
+        "es": {
+          "name": "ratio precio/beneficio",
+          "description": "la relación precio-beneficio de una acción, el precio de la acción dividido entre el beneficio por acción, un ejemplo de cálculo sencillo de un ratio para las pruebas del sistema"
+        },
+        "zh": {
+          "name": "市盈率（PE）",
+          "description": "股票的市盈率，即股价除以每股收益，是用于系统测试的简单比率计算示例"
+        },
+        "ar": {
+          "name": "مكرر الربحية",
+          "description": "نسبة سعر السهم إلى ربحيته، أي سعر السهم مقسومًا على ربحية السهم، وهي مثال على حساب نسبة بسيط لاختبارات النظام"
+        }
+      }
     },
     {
       "name": "scale pence to Pound",
       "description": "to convert amounts in pence to pounds sterling and the other way round, e.g. a share price quoted in pence on the London stock exchange",
       "expression": "\"Pound (sterling)\" = \"pence\" / 100",
-      "assigned_word": "pence"
+      "assigned_word": "pence",
+      "translations": {
+        "de": {
+          "name": "Pence auf Pfund skalieren",
+          "description": "um Beträge in Pence in Pfund Sterling umzurechnen und umgekehrt, z. B. einen in Pence notierten Aktienkurs an der Londoner Börse"
+        },
+        "it": {
+          "name": "scalare da pence a sterline",
+          "description": "per convertire importi in pence in sterline e viceversa, ad es. un prezzo azionario quotato in pence alla Borsa di Londra"
+        },
+        "fr": {
+          "name": "mettre à l'échelle des pence aux livres",
+          "description": "pour convertir des montants en pence en livres sterling et inversement, p. ex. un cours d'action coté en pence à la Bourse de Londres"
+        },
+        "es": {
+          "name": "escalar de peniques a libras",
+          "description": "para convertir importes en peniques a libras esterlinas y viceversa, p. ej., el precio de una acción cotizada en peniques en la Bolsa de Londres"
+        },
+        "zh": {
+          "name": "便士换算为英镑",
+          "description": "用于将以便士计的金额换算为英镑，反之亦然，例如在伦敦证券交易所以便士报价的股价"
+        },
+        "ar": {
+          "name": "تحويل البنسات إلى جنيهات",
+          "description": "لتحويل المبالغ بالبنسات إلى جنيهات إسترلينية والعكس، مثل سعر سهم مسعَّر بالبنسات في بورصة لندن"
+        }
+      }
     }
   ],
   "components": [
@@ -270,12 +692,64 @@
     {
       "name": "Cash Flow Statement",
       "description": "for company show the standard cash flow statement",
-      "type": "calc_sheet"
+      "type": "calc_sheet",
+      "translations": {
+        "de": {
+          "name": "Kapitalflussrechnung",
+          "description": "für ein Unternehmen die Standard-Kapitalflussrechnung anzeigen"
+        },
+        "it": {
+          "name": "rendiconto finanziario",
+          "description": "per un'azienda mostrare il rendiconto finanziario standard"
+        },
+        "fr": {
+          "name": "tableau des flux de trésorerie",
+          "description": "pour une entreprise, afficher le tableau des flux de trésorerie standard"
+        },
+        "es": {
+          "name": "estado de flujos de efectivo",
+          "description": "para una empresa, mostrar el estado de flujos de efectivo estándar"
+        },
+        "zh": {
+          "name": "现金流量表",
+          "description": "为公司显示标准现金流量表"
+        },
+        "ar": {
+          "name": "بيان التدفقات النقدية",
+          "description": "عرض بيان التدفقات النقدية القياسي للشركة"
+        }
+      }
     },
     {
       "name": "company with ratios",
       "description": "the main rations of companies",
-      "type": "calc_sheet"
+      "type": "calc_sheet",
+      "translations": {
+        "de": {
+          "name": "Unternehmen mit Kennzahlen",
+          "description": "die wichtigsten Kennzahlen von Unternehmen"
+        },
+        "it": {
+          "name": "azienda con indici",
+          "description": "i principali indici delle aziende"
+        },
+        "fr": {
+          "name": "entreprise avec ratios",
+          "description": "les principaux ratios des entreprises"
+        },
+        "es": {
+          "name": "empresa con ratios",
+          "description": "los principales ratios de las empresas"
+        },
+        "zh": {
+          "name": "公司及比率",
+          "description": "公司的主要比率"
+        },
+        "ar": {
+          "name": "شركة مع النسب",
+          "description": "النسب الرئيسية للشركات"
+        }
+      }
     }
   ],
   "views": [
@@ -291,7 +765,33 @@
           "position": "2",
           "name": "Cash Flow Statement"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Unternehmensblatt",
+          "description": "Die Gewinn- und Verlustrechnung, die Bilanz oder die Kapitalflussrechnung eines großen Unternehmens"
+        },
+        "it": {
+          "name": "scheda aziendale",
+          "description": "Il conto economico, lo stato patrimoniale o il rendiconto finanziario di una grande azienda"
+        },
+        "fr": {
+          "name": "fiche d'entreprise",
+          "description": "Le compte de résultat, le bilan ou le tableau des flux de trésorerie d'une grande entreprise"
+        },
+        "es": {
+          "name": "ficha de empresa",
+          "description": "La cuenta de resultados, el balance o el estado de flujos de efectivo de una gran empresa"
+        },
+        "zh": {
+          "name": "公司报表",
+          "description": "大型公司的利润表、资产负债表或现金流量表"
+        },
+        "ar": {
+          "name": "صحيفة الشركة",
+          "description": "قائمة الدخل أو الميزانية العمومية أو بيان التدفقات النقدية لشركة كبيرة"
+        }
+      }
     },
     {
       "name": "company list with main ratios",
@@ -301,7 +801,33 @@
           "position": "1",
           "name": "company with ratios"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Unternehmensliste mit Hauptkennzahlen",
+          "description": "die interessantesten Unternehmen mit den wichtigsten Kennzahlen auflisten"
+        },
+        "it": {
+          "name": "elenco aziende con indici principali",
+          "description": "elencare le aziende più interessanti con gli indici principali"
+        },
+        "fr": {
+          "name": "liste d'entreprises avec ratios principaux",
+          "description": "lister les entreprises les plus intéressantes avec les principaux ratios"
+        },
+        "es": {
+          "name": "lista de empresas con ratios principales",
+          "description": "listar las empresas más interesantes con los ratios principales"
+        },
+        "zh": {
+          "name": "含主要比率的公司列表",
+          "description": "列出最值得关注的公司及其主要比率"
+        },
+        "ar": {
+          "name": "قائمة الشركات مع النسب الرئيسية",
+          "description": "سرد الشركات الأكثر أهمية مع النسب الرئيسية"
+        }
+      }
     }
   ]
 }

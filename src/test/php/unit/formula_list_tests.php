@@ -39,11 +39,14 @@ use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_list;
+use Zukunft\ZukunftCom\main\php\cfg\language\language;
 use Zukunft\ZukunftCom\main\php\cfg\verb\verb;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\web\formula\formula_list as formula_list_ui;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\formula_fields;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\test\php\const\formula_names;
 use Zukunft\ZukunftCom\test\php\const\word_names;
@@ -85,6 +88,25 @@ class formula_list_tests
         $t->assert_sql_by_names($sc, $frm_lst, array(formula_names::INCREASE, formula_names::INCREASE));
         $t->assert_sql_like($sc, $frm_lst, 'i');
         $t->assert_sql_all_paged($db_con, $frm_lst);
+        $t->assert_text_contains('the list of all formulas reads the default language',
+            $frm_lst->load_sql_all($db_con, 10, 2)->sql,
+            sql_db::USR_TBL . '.' . language::FLD_ID . ' = ' . languages::DEFAULT_ID);
+
+        // the formulas of a term list in the language of the request (docs/llm/log/2026-12-09_language_L4e.md)
+        $sc_lan = new sql_creator();
+        $sc_lan->set_language(languages::TRANSLATE_ID);
+        $test_name = 'load formulas by ids in a language';
+        $frm_lst = new formula_list($t->usr1);
+        $t->assert_sql_by_ids($test_name, $sc_lan, $frm_lst);
+        $test_name = '... with the name in the language';
+        $sc_lan->reset(sql_db::POSTGRES);
+        $qp = $frm_lst->load_sql_by_ids($sc_lan, [1, 2]);
+        $t->assert_text_contains($test_name, $qp->sql, 'lu.' . formula_fields::FLD_NAME);
+        // negative: the list in the default language has no row of a language
+        $test_name = 'load formulas by ids in the default language without the rows of a language';
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $frm_lst->load_sql_by_ids($sc, [1, 2]);
+        $t->assert_text_not_contains($test_name, $qp->sql, 'lu.' . formula_fields::FLD_NAME);
         $this->assert_sql_by_word_ref($t, $db_con, $frm_lst);
         $this->assert_sql_by_triple_ref($t, $db_con, $frm_lst);
         $this->assert_sql_by_verb_ref($t, $db_con, $frm_lst);

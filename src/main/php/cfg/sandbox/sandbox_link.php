@@ -80,6 +80,7 @@ include_once paths::MODEL_LOG . 'change.php';
 include_once paths::MODEL_LOG . 'change_action.php';
 include_once paths::MODEL_LOG . 'change_link.php';
 include_once paths::MODEL_LOG . 'change.php';
+include_once paths::MODEL_LANGUAGE . 'translation.php';
 //include_once paths::MODEL_REF . 'ref.php';
 //include_once paths::MODEL_VIEW . 'term_view.php';
 //include_once paths::MODEL_VIEW . 'view_relation.php';
@@ -100,6 +101,7 @@ include_once paths::SHARED_TYPES . 'view_link_types.php';
 include_once paths::SHARED_TYPES . 'verbs.php';
 include_once paths::SHARED . 'json_fields.php';
 include_once paths::SHARED . 'library.php';
+include_once paths::SHARED_CONST_FIELDS . 'fields.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\component\component_link;
 use Zukunft\ZukunftCom\main\php\cfg\component\component_link_type;
@@ -117,6 +119,7 @@ use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
 use Zukunft\ZukunftCom\main\php\cfg\helper\db_object_seq_id;
 use Zukunft\ZukunftCom\main\php\cfg\helper\type_object;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation;
 use Zukunft\ZukunftCom\main\php\cfg\log\change;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_link;
 use Zukunft\ZukunftCom\main\php\cfg\ref\ref;
@@ -134,6 +137,7 @@ use Zukunft\ZukunftCom\main\php\shared\helper\IdObject;
 use Zukunft\ZukunftCom\main\php\shared\helper\Message;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
 use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
 use Zukunft\ZukunftCom\main\php\shared\types\formula_link_types;
 use Zukunft\ZukunftCom\main\php\shared\types\position_types;
@@ -176,6 +180,10 @@ class sandbox_link extends sandbox
     // repeating _sandbox_typed, because php 8.1 does not yet allow multi extends
     public ?int $predicate_id = null;
 
+    // the text that explains the link to the user, which the translation of a link sets in another language
+    // (docs/llm/log/2026-12-09_language_L4a.md); not used by a component link, which has no language in its key
+    public ?string $description = null;
+
     // database fields only used for objects that link two objects
     // TODO Prio 2 create a more specific object that covers all the objects that could be linked e.g. linkable_object
     public ?string $from_name = null;  // the name of the from object type e.g. view for component_links
@@ -198,6 +206,7 @@ class sandbox_link extends sandbox
         $this->fob = null;
         $this->tob = null;
         $this->predicate_id = null;
+        $this->description = null;
     }
 
     /**
@@ -1266,7 +1275,7 @@ class sandbox_link extends sandbox
 
     /**
      * add the link-specific values to the export array
-     * which is actually only the predicate code id
+     * which is the predicate code id and the translations
      * @param user_message $msg to collect the export errors
      * @param export_type_list|array $exp_typ define the export format
      * @param bool $do_load true if any missing data should be loaded while creating the array
@@ -1278,7 +1287,93 @@ class sandbox_link extends sandbox
         if ($this->predicate_id != null) {
             $vars[json_fields::PREDICATE] = $this->get_predicate_code_id();
         }
+        // with the same code as a named object, so that e.g. a triple and a reference export their translations
+        $trl_lst = $this->export_translation_list($msg, $exp_typ, $do_load);
+        if (!$trl_lst->is_empty()) {
+            $vars[json_fields::TRANSLATIONS] = $trl_lst->export_json($msg, $this->translation_fields());
+        }
         return $vars;
+    }
+
+
+    /*
+     * translation
+     */
+
+    // the load, save, ownership change and delete of the translations are in sandbox like for a named object,
+    // which uses the description of a link given here (docs/llm/log/2026-12-09_language_L4a.md)
+
+    /**
+     * @return array the json fields of the texts of a link that can be translated, which a named link extends
+     */
+    function translation_fields(): array
+    {
+        return [json_fields::DESCRIPTION];
+    }
+
+    /**
+     * set the texts of this link from a translation
+     * @param translation $trl the texts of one language
+     */
+    function set_translation(translation $trl): void
+    {
+        $this->description = $trl->description;
+    }
+
+    /**
+     * @param array $db_row a row of load_sql_translations
+     * @return translation the texts of the row
+     */
+    function translation_from_row(array $db_row): translation
+    {
+        $trl = parent::translation_from_row($db_row);
+        $trl->description = $db_row[fields::FLD_DESCRIPTION];
+        return $trl;
+    }
+
+    /**
+     * @return array the database fields of the texts that can be translated
+     */
+    function translation_db_fields(): array
+    {
+        return [fields::FLD_DESCRIPTION];
+    }
+
+    /**
+     * the copy of a translation keeps the linked objects, because the sql of the user row of a link reads them
+     * @param translation $trl the texts of one language
+     * @return sandbox_link a copy of this link with the id, the user, the links, the language and the texts
+     */
+    function translation_object(translation $trl): sandbox_link
+    {
+        $obj = parent::translation_object($trl);
+        $this->set_link_objects($obj);
+        return $obj;
+    }
+
+    /**
+     * @return string the field whose change log entry names a removed translation of this link:
+     *                the description, because a link without name has no other text, else the name
+     */
+    function translation_log_field(): string
+    {
+        $fld = fields::FLD_DESCRIPTION;
+        if ($this->is_named_obj()) {
+            $fld = parent::translation_log_field();
+        }
+        return $fld;
+    }
+
+    /**
+     * @return string|null the text that the change log entry of a removed translation of this link shows
+     */
+    function translation_log_text(): ?string
+    {
+        $txt = $this->description;
+        if ($this->is_named_obj()) {
+            $txt = parent::translation_log_text();
+        }
+        return $txt;
     }
 
 

@@ -124,6 +124,9 @@ const ENV_DB_SETUP = 'DB_SETUP';
 const ENV_DB_SETUP_ON = 'true';
 const ENV_DB_SETUP_OFF = 'false';
 const ENV_DB_SETUP_VALUES = [ENV_DB_SETUP_ON, ENV_DB_SETUP_OFF];
+// the secret with which the own html frontend names the visitor of its api calls (see server_guard::from_own_frontend);
+// created by the install per pod; empty switches these calls off
+const ENV_POD_SECRET = 'POD_SECRET';
 const SIGNUP_MAIL_PORT_FALLBACK = 587;
 const POD_NAME_FALLBACK = 'zukunft.com';  // the default pod name if not defined
 const THIS_URL_FALLBACK = 'http://localhost/';  // the default pod url if not defined
@@ -191,6 +194,7 @@ const ENV_VARS = [
     ENV_SIGNUP_MAIL_USER,
     ENV_SIGNUP_MAIL_PW,
     ENV_DB_SETUP,
+    ENV_POD_SECRET,
 ];
 
 const ENV_SECRETS = [
@@ -206,6 +210,7 @@ const ENV_SECRETS = [
     ENV_CO_ADMIN_PW,
     ENV_USER_PW,
     ENV_CO_USER_PW,
+    ENV_POD_SECRET,
 ];
 
 // the possible environments
@@ -430,6 +435,8 @@ define('SIGNUP_MAIL_HOST', getenv(ENV_SIGNUP_MAIL_HOST) ?: '');
 define('SIGNUP_MAIL_PORT', (int)(getenv(ENV_SIGNUP_MAIL_PORT) ?: SIGNUP_MAIL_PORT_FALLBACK));
 define('SIGNUP_MAIL_USER', getenv(ENV_SIGNUP_MAIL_USER) ?: SIGNUP_MAIL);
 define('SIGNUP_MAIL_PW', getenv(ENV_SIGNUP_MAIL_PW) ?: '');
+// read by the frontend, which sends it, and by the api, which checks it; empty if the .env has none
+define('POD_SECRET', getenv(ENV_POD_SECRET) ?: '');
 
 // the location type for the system cache which can be the database or with some permission adjustments a file folder
 define('CACHE_LOCATION', getenv(ENV_CACHE) ?: ENV_CACHE_FALLBACK);

@@ -63,6 +63,7 @@ include_once paths::DB . 'sql.php';
 include_once paths::DB . 'sql_creator.php';
 include_once paths::DB . 'sql_db.php';
 include_once paths::DB . 'sql_field_type.php';
+include_once paths::DB . 'sql_message.php';
 include_once paths::DB . 'sql_par.php';
 include_once paths::DB . 'sql_par_field_list.php';
 include_once paths::DB . 'sql_par_type.php';
@@ -73,6 +74,10 @@ include_once paths::MODEL_HELPER . 'combine_named.php';
 include_once paths::MODEL_HELPER . 'data_object.php';
 include_once paths::MODEL_HELPER . 'db_object_seq_id.php';
 include_once paths::MODEL_HELPER . 'type_object.php';
+// loaded via word_db.php; language.php extends type_object, which may still be in the include chain here
+//include_once paths::MODEL_LANGUAGE . 'language.php';
+include_once paths::MODEL_LANGUAGE . 'translation.php';
+include_once paths::MODEL_LANGUAGE . 'translation_list.php';
 //include_once paths::MODEL_FORMULA . 'formula.php';
 include_once paths::MODEL_LOG . 'change.php';
 include_once paths::MODEL_LOG . 'change_action.php';
@@ -85,6 +90,7 @@ include_once paths::MODEL_USER . 'user_db.php';
 include_once paths::MODEL_USER . 'user_message.php';
 //include_once paths::MODEL_WORD . 'word.php';
 include_once paths::SHARED_ENUM . 'change_actions.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_HELPER . 'CombineObject.php';
 include_once paths::SHARED_HELPER . 'IdObject.php';
@@ -100,6 +106,7 @@ use Zukunft\ZukunftCom\main\php\cfg\db\sql;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_field_type;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_message;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_par;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_par_field_list;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_par_type;
@@ -111,6 +118,9 @@ use Zukunft\ZukunftCom\main\php\cfg\helper\combine_named;
 use Zukunft\ZukunftCom\main\php\cfg\helper\data_object;
 use Zukunft\ZukunftCom\main\php\cfg\helper\db_object_seq_id;
 use Zukunft\ZukunftCom\main\php\cfg\helper\type_object;
+use Zukunft\ZukunftCom\main\php\cfg\language\language;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation_list;
 use Zukunft\ZukunftCom\main\php\cfg\log\change;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_link;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_log_list;
@@ -121,6 +131,7 @@ use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\shared\enum\change_actions;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\helper\CombineObject;
 use Zukunft\ZukunftCom\main\php\shared\helper\IdObject;
@@ -172,6 +183,7 @@ class sandbox_named extends sandbox
             $this->usage = $usage;
         }
     }
+    // the texts in other languages are in sandbox::$trl_lst, because a named link e.g. a triple has them as well
 
 
     /*
@@ -216,6 +228,7 @@ class sandbox_named extends sandbox
         if ($result) {
             if (array_key_exists($name_fld, $db_row)) {
                 $this->set_name($db_row[$name_fld]);
+                $this->log_missing_translation($db_row, $name_fld, $msg);
             }
             if (array_key_exists(fields::FLD_DESCRIPTION, $db_row)) {
                 $this->description = $db_row[fields::FLD_DESCRIPTION];
@@ -292,7 +305,20 @@ class sandbox_named extends sandbox
             }
         }
 
+        // the shared code of sandbox; the json field is named here, so that the import check finds it
+        if (key_exists(json_fields::TRANSLATIONS, $in_ex_json)) {
+            $this->import_translations($in_ex_json[json_fields::TRANSLATIONS], $msg);
+        }
+
         return $msg->is_ok();
+    }
+
+    /**
+     * @return array the json fields of the texts that can be translated, which a child object may extend
+     */
+    function translation_fields(): array
+    {
+        return translation::JSON_FIELDS;
     }
 
 
@@ -351,6 +377,11 @@ class sandbox_named extends sandbox
         // the usage is only included in the export as an indication to validate the consistency
         if ($this->usage != null) {
             $vars[json_fields::USAGE] = $this->usage;
+        }
+        // with the fields of the import mapper, so that an import of the export gives the same object
+        $trl_lst = $this->export_translation_list($msg, $exp_typ, $do_load);
+        if (!$trl_lst->is_empty()) {
+            $vars[json_fields::TRANSLATIONS] = $trl_lst->export_json($msg, $this->translation_fields());
         }
         return $vars;
     }
@@ -606,11 +637,8 @@ class sandbox_named extends sandbox
      */
     function load_by_name(string $name, user_message|Message $msg): int
     {
-        global $db_con;
-
-        log_debug($name);
-        $qp = $this->load_sql_by_name($db_con->sql_creator(), $name);
-        return parent::load($qp, $msg);
+        // load_by_name_in_language and load_by_id with the language of the request are in sandbox
+        return $this->load_by_name_in_language($name, $this->request_language($msg), $msg);
     }
 
     /**
@@ -693,6 +721,44 @@ class sandbox_named extends sandbox
         $qp->par = $sc->get_par();
 
         return $qp;
+    }
+
+
+    /*
+     * translation
+     */
+
+    // the load, save, ownership change and delete of the translations are in sandbox,
+    // which uses the texts of a named object given here
+
+    /**
+     * set the texts of this object from a translation; overwritten by an object with more texts e.g. the plural
+     * @param translation $trl the texts of one language
+     */
+    function set_translation(translation $trl): void
+    {
+        $this->set_name($trl->name);
+        $this->set_description($trl->description);
+    }
+
+    /**
+     * @param array $db_row a row of load_sql_translations
+     * @return translation the texts of the row
+     */
+    function translation_from_row(array $db_row): translation
+    {
+        $trl = new translation($db_row[language::FLD_ID]);
+        $trl->name = $db_row[$this->name_field()];
+        $trl->description = $db_row[fields::FLD_DESCRIPTION];
+        return $trl;
+    }
+
+    /**
+     * @return array the database fields of the texts that can be translated, which a child object may extend
+     */
+    function translation_db_fields(): array
+    {
+        return [$this->name_field(), fields::FLD_DESCRIPTION];
     }
 
 

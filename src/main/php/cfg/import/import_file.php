@@ -38,6 +38,7 @@ include_once paths::MODEL_CONST . 'def.php';
 include_once paths::MODEL_HELPER . 'config_numbers.php';
 include_once paths::MODEL_HELPER . 'db_cache.php';
 include_once paths::MODEL_IMPORT . 'import.php';
+include_once paths::MODEL_IMPORT . 'json_key_scan.php';
 include_once paths::MODEL_USER . 'user.php';
 include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::MODEL_CONST . 'files.php';
@@ -157,7 +158,10 @@ class import_file
             } else {
 
                 // analyse the import file and update the database
-                if ($direct) {
+                if (!$this->has_unique_keys($filename, $json_str, $msg)) {
+                    // the decode would drop the first of two equal keys, so nothing of the file is imported
+                    $msg->add(msg_id::IMPORT_STEP_SKIPPED, [msg_id::VAR_NAME => $filename], true);
+                } elseif ($direct) {
                     $imp->put_json_direct($json_str, $msg);
                 } else {
                     $imp->put_json($json_str, $msg);
@@ -198,6 +202,20 @@ class import_file
         }
 
         return $msg->is_ok();
+    }
+
+    /**
+     * report each key that is used twice in one object of the json text before it is decoded,
+     * because json_decode keeps only the last of the two e.g. a translation of the same language
+     *
+     * @param string $filename the import file that the message names
+     * @param string $json_str the raw text of the import file
+     * @param user_message $msg to report each duplicate key with its object and line
+     * @return bool true if no object of the json uses a key twice
+     */
+    function has_unique_keys(string $filename, string $json_str, user_message $msg): bool
+    {
+        return new json_key_scan()->has_unique_keys($filename, $json_str, $msg);
     }
 
     /**

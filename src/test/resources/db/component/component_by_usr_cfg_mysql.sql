@@ -17,4 +17,5 @@ PREPARE component_by_usr_cfg FROM
                protect_id
           FROM user_components
          WHERE component_id = ?
-           AND user_id = ?';
+           AND user_id = ?
+           AND language_id = 1';

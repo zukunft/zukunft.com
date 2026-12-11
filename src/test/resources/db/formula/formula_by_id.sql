@@ -19,4 +19,5 @@ PREPARE formula_by_id (bigint, bigint) AS
           FROM formulas s
      LEFT JOIN user_formulas u ON s.formula_id = u.formula_id
                               AND u.user_id = $1
+                              AND u.language_id = 1
          WHERE s.formula_id = $2;

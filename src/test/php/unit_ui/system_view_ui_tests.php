@@ -39,6 +39,7 @@ use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 include_once paths::MODEL_CONST . 'def.php';
 include_once html_paths::EXECUTE . 'system_page.php';
 include_once html_paths::EXECUTE . 'ui_list.php';
+include_once html_paths::HTML . 'pinned_pages.php';
 include_once html_paths::SYSTEM . 'sys_log_list.php';
 include_once html_paths::HELPER . 'data_object.php';
 include_once html_paths::PHRASE . 'phrase_list.php';
@@ -125,6 +126,7 @@ use Zukunft\ZukunftCom\main\php\cfg\helper\server_guard;
 use Zukunft\ZukunftCom\main\php\shared\api;
 use Zukunft\ZukunftCom\main\php\web\const\icons;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
+use Zukunft\ZukunftCom\main\php\web\html\pinned_pages;
 use Zukunft\ZukunftCom\main\php\web\user\user as user_ui;
 use Zukunft\ZukunftCom\main\php\web\user\user_log_sum;
 use Zukunft\ZukunftCom\main\php\web\user\user_log_sum_list;
@@ -1197,8 +1199,9 @@ class system_view_ui_tests
         // the renders of the start view get a config with the description of config.yaml
         global $ui_sys;
         $cfg_keep = $ui_sys->cfg;
+        $start_intro = new pinned_pages()->pinned_views()[triples::PINNED_START_VIEW][words::DESCRIPTION] ?? '';
         $start_cfg = new config_ui($t_val->value_list_config_start_intro(
-            $t->pinned_views()[triples::PINNED_START_VIEW][words::DESCRIPTION] ?? '')->api_json([api_types::INCL_PHRASES]));
+            $start_intro)->api_json([api_types::INCL_PHRASES]));
         // TODO Prio 3 review and use random?
         for ($msk_typ = 1; $msk_typ < 2; $msk_typ++) {
             for ($id = views::MIN_TEST_ID; $id <= views::MAX_TEST_ID; $id++) {
@@ -1262,8 +1265,7 @@ class system_view_ui_tests
         $t->assert_msg($test_name, $msg);
         // the explanation of the start view between its title and its table
         $test_name = '... and explains the global problems below the title';
-        $t->assert_text_contains($test_name, $more_html,
-            new ui_list()->start_intro($t->pinned_views()[triples::PINNED_START_VIEW][words::DESCRIPTION] ?? ''));
+        $t->assert_text_contains($test_name, $more_html, new ui_list()->start_intro($start_intro));
         $msg->reset();
 
         $test_name = '... and matches the snapshot of the more list';

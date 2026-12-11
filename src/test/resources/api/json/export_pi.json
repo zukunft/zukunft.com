@@ -11,6 +11,32 @@
             "protection": "admin_protection",
             "name": "Pi",
             "description": "ratio of the circumference of a circle to its diameter",
+            "translations": {
+                "de": {
+                    "name": "Kreiszahl",
+                    "description": "Verhältnis des Umfangs eines Kreises zu seinem Durchmesser"
+                },
+                "it": {
+                    "name": "pi greco",
+                    "description": "rapporto tra la circonferenza di un cerchio e il suo diametro"
+                },
+                "fr": {
+                    "name": "pi",
+                    "description": "rapport entre la circonférence d'un cercle et son diamètre"
+                },
+                "es": {
+                    "name": "número π",
+                    "description": "razón entre la circunferencia de un círculo y su diámetro"
+                },
+                "zh": {
+                    "name": "圆周率",
+                    "description": "圆的周长与其直径之比"
+                },
+                "ar": {
+                    "name": "باي",
+                    "description": "النسبة بين محيط الدائرة وقطرها"
+                }
+            },
             "type_code_id": "constant",
             "type": "math constant"
         },
@@ -18,6 +44,32 @@
             "protection": "admin_protection",
             "name": "constant",
             "description": "fixed and well-defined number",
+            "translations": {
+                "de": {
+                    "name": "Konstante",
+                    "description": "feste und wohldefinierte Zahl"
+                },
+                "it": {
+                    "name": "costante",
+                    "description": "numero fisso e ben definito"
+                },
+                "fr": {
+                    "name": "constante",
+                    "description": "nombre fixe et bien défini"
+                },
+                "es": {
+                    "name": "constante",
+                    "description": "número fijo y bien definido"
+                },
+                "zh": {
+                    "name": "常数",
+                    "description": "固定且定义明确的数"
+                },
+                "ar": {
+                    "name": "ثابت",
+                    "description": "عدد ثابت ومحدد تحديدًا جيدًا"
+                }
+            },
             "type_code_id": "constant",
             "type": "math constant"
         },
@@ -25,18 +77,96 @@
             "protection": "admin_protection",
             "name": "mathematics",
             "description": "Mathematics is an area of knowledge that includes the topics of numbers and formulas",
+            "translations": {
+                "de": {
+                    "name": "Mathematik",
+                    "description": "Die Mathematik ist ein Wissensgebiet, das die Themen Zahlen und Formeln umfasst"
+                },
+                "it": {
+                    "name": "matematica",
+                    "description": "La matematica è un campo del sapere che comprende i temi dei numeri e delle formule"
+                },
+                "fr": {
+                    "name": "mathématiques",
+                    "description": "Les mathématiques sont un domaine de connaissances qui inclut les thèmes des nombres et des formules"
+                },
+                "es": {
+                    "name": "matemáticas",
+                    "description": "Las matemáticas son un área del conocimiento que incluye los temas de los números y las fórmulas"
+                },
+                "zh": {
+                    "name": "数学",
+                    "description": "数学是一个知识领域，包括数字和公式等主题"
+                },
+                "ar": {
+                    "name": "رياضيات",
+                    "description": "الرياضيات مجال من مجالات المعرفة يشمل موضوعات الأعداد والصيغ"
+                }
+            },
             "type_code_id": "default"
         },
         {
             "protection": "admin_protection",
             "name": "π",
             "description": "Symbol for the ratio of the circumference of a circle to its diameter",
+            "translations": {
+                "de": {
+                    "name": "π",
+                    "description": "Symbol für das Verhältnis des Umfangs eines Kreises zu seinem Durchmesser"
+                },
+                "it": {
+                    "name": "π",
+                    "description": "Simbolo del rapporto tra la circonferenza di un cerchio e il suo diametro"
+                },
+                "fr": {
+                    "name": "π",
+                    "description": "Symbole du rapport entre la circonférence d'un cercle et son diamètre"
+                },
+                "es": {
+                    "name": "π",
+                    "description": "Símbolo de la razón entre la circunferencia de un círculo y su diámetro"
+                },
+                "zh": {
+                    "name": "π",
+                    "description": "圆的周长与其直径之比的符号"
+                },
+                "ar": {
+                    "name": "π",
+                    "description": "رمز النسبة بين محيط الدائرة وقطرها"
+                }
+            },
             "type_code_id": "constant",
             "type": "math constant"
         }
     ],
     "triples": [
         {
+            "translations": {
+                "de": {
+                    "name": "Kreiszahl (Mathematik)",
+                    "description": "Verhältnis des Umfangs eines Kreises zu seinem Durchmesser"
+                },
+                "it": {
+                    "name": "pi greco (matematica)",
+                    "description": "rapporto tra la circonferenza di un cerchio e il suo diametro"
+                },
+                "fr": {
+                    "name": "pi (mathématiques)",
+                    "description": "rapport entre la circonférence d'un cercle et son diamètre"
+                },
+                "es": {
+                    "name": "número π (matemáticas)",
+                    "description": "razón entre la circunferencia de un círculo y su diámetro"
+                },
+                "zh": {
+                    "name": "圆周率（数学）",
+                    "description": "圆的周长与其直径之比"
+                },
+                "ar": {
+                    "name": "باي (رياضيات)",
+                    "description": "النسبة بين محيط الدائرة وقطرها"
+                }
+            },
             "name": "Pi (math)",
             "description": "ratio of the circumference of a circle to its diameter",
             "type": "hidden triple",
@@ -45,6 +175,26 @@
             "to": "mathematical constant"
         },
         {
+            "translations": {
+                "de": {
+                    "name": "π (Einheitensymbol)"
+                },
+                "it": {
+                    "name": "π (simbolo di unità)"
+                },
+                "fr": {
+                    "name": "π (symbole d'unité)"
+                },
+                "es": {
+                    "name": "π (símbolo de unidad)"
+                },
+                "zh": {
+                    "name": "π（单位符号）"
+                },
+                "ar": {
+                    "name": "π (رمز الوحدة)"
+                }
+            },
             "name": "π (unit symbol)",
             "type": "hidden triple",
             "from": "π",
@@ -55,7 +205,33 @@
     "sources": [
         {
             "name": "mathematical constant",
-            "description": "A mathematical constant is a key number whose value is fixed by an unambiguous definition to facilitate using it across multiple mathematical problems."
+            "description": "A mathematical constant is a key number whose value is fixed by an unambiguous definition to facilitate using it across multiple mathematical problems.",
+            "translations": {
+                "de": {
+                    "name": "mathematische Konstante",
+                    "description": "Eine mathematische Konstante ist eine Schlüsselzahl, deren Wert durch eine eindeutige Definition festgelegt ist, um ihre Verwendung in mehreren mathematischen Problemen zu erleichtern."
+                },
+                "it": {
+                    "name": "costante matematica",
+                    "description": "Una costante matematica è un numero chiave il cui valore è fissato da una definizione univoca per facilitarne l'uso in molteplici problemi matematici."
+                },
+                "fr": {
+                    "name": "constante mathématique",
+                    "description": "Une constante mathématique est un nombre clé dont la valeur est fixée par une définition univoque afin de faciliter son utilisation dans de multiples problèmes mathématiques."
+                },
+                "es": {
+                    "name": "constante matemática",
+                    "description": "Una constante matemática es un número clave cuyo valor está fijado por una definición inequívoca para facilitar su uso en múltiples problemas matemáticos."
+                },
+                "zh": {
+                    "name": "数学常数",
+                    "description": "数学常数是一个关键数值，其值由明确的定义确定，以便于在多个数学问题中使用。"
+                },
+                "ar": {
+                    "name": "ثابت رياضي",
+                    "description": "الثابت الرياضي عدد رئيسي تُحدَّد قيمته بتعريف لا لبس فيه لتسهيل استخدامه في مسائل رياضية متعددة."
+                }
+            }
         }
     ],
     "values": [

@@ -16,7 +16,8 @@ BEGIN
     UPDATE user_sources
        SET view_id = _view_id
      WHERE source_id = _source_id
-       AND user_id = _user_id;
+       AND user_id = _user_id
+       AND language_id = 1;
 
 END
 $$ LANGUAGE plpgsql;

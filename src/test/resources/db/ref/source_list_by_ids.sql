@@ -17,5 +17,6 @@ PREPARE source_list_by_ids (bigint, bigint[]) AS
           FROM sources s
      LEFT JOIN user_sources u ON s.source_id = u.source_id
                              AND u.user_id = $1
+                             AND u.language_id = 1
          WHERE s.source_id = ANY ($2)
       ORDER BY s.source_id;

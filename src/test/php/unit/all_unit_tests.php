@@ -128,6 +128,8 @@ class all_unit_tests extends test_cleanup
         new change_link_validation_tests()->run($this);
         new sql_tests()->run($this);
         new sys_log_tests()->run($this); // TODO Prio 2 add assert_api_to_ui
+        new pinned_pages_tests()->run($this);
+        new install_steps_tests()->run($this);
         new change_log_tests()->run($this); // TODO Prio 2 add assert_api_to_ui  // TODO Prio 2 for version 0.0.6 add import test
         new job_tests()->run($this); // TODO Prio 2 add assert_api_to_ui
         new pod_tests()->run($this);
@@ -180,6 +182,7 @@ class all_unit_tests extends test_cleanup
 
         // do the im- and export unit tests
         new import_tests()->run($this);
+        new json_key_scan_tests()->run($this);
         new wikidata_tests()->run($this);
         new wikipedia_tests()->run($this);
 

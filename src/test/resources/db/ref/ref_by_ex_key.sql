@@ -16,5 +16,6 @@ PREPARE ref_by_ex_key (bigint, text) AS
           FROM refs s
      LEFT JOIN user_refs u ON s.ref_id = u.ref_id
                           AND u.user_id = $1
+                          AND u.language_id = 1
          WHERE (u.external_key = $2 OR (s.external_key = $2
            AND u.external_key IS NULL));

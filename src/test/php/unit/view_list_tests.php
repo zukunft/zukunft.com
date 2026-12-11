@@ -38,6 +38,7 @@ use Zukunft\ZukunftCom\main\php\cfg\view\view;
 use Zukunft\ZukunftCom\main\php\cfg\view\view_list;
 use Zukunft\ZukunftCom\main\php\cfg\view\view_sys_list;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
 class view_list_tests
@@ -86,6 +87,27 @@ class view_list_tests
         $test_name = 'the view list query of an empty id list is not prepared';
         $sc->reset(sql_db::POSTGRES);
         $t->assert($test_name, $msk_lst->load_sql_by_ids($sc, [])->name, '');
+
+        // the views of a page in the language of the request (docs/llm/log/2026-12-08_language_L3b.md)
+        $sc_lan = new sql_creator();
+        $sc_lan->set_language(languages::TRANSLATE_ID);
+        $lan_ext = sql_creator::SEP . sql_creator::LAN;
+        $this->assert_sql_by_ids($t, $sc_lan, $msk_lst);
+        $test_name = 'the view list in a language has an own statement';
+        $sc_lan->reset(sql_db::POSTGRES);
+        $qp = $msk_lst->load_sql_by_ids($sc_lan, [1, 2]);
+        $t->assert($test_name, $qp->name, 'view_list_by_ids' . $lan_ext);
+        $test_name = '... also the one of a name pattern';
+        $qp = $msk_lst->load_sql_by_pattern($sc_lan, views::START_NAME);
+        $t->assert($test_name, $qp->name, 'view_list_by_pattern_like' . $lan_ext);
+        // negative: the default language keeps the name of today
+        $test_name = 'the view list in the default language has the name of today';
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $msk_lst->load_sql_by_ids($sc, [1, 2]);
+        $t->assert($test_name, $qp->name, 'view_list_by_ids');
+        $test_name = '... also the one of a name pattern';
+        $qp = $msk_lst->load_sql_by_pattern($sc, views::START_NAME);
+        $t->assert($test_name, $qp->name, 'view_list_by_pattern_like');
 
 
         $t->subheader($ts . 'im- and export');

@@ -100,6 +100,8 @@ class source_list extends sandbox_list_named
 
         $sc->set_class(source::class);
         $sc->set_name($qp->name);
+        // before the user fields, because the joins of the language are created with them
+        $qp->name .= $sc->add_language();
 
         $sc->set_fields(source_db::FLD_NAMES);
         $sc->set_usr_fields(source_db::FLD_NAMES_USR);
@@ -177,16 +179,19 @@ class source_list extends sandbox_list_named
     }
 
     /**
-     * load the sources selected by the id
+     * load the sources selected by the id with the texts in the language of the request like word_list::load_by_ids
      *
      * @param array $ids of source ids that should be loaded
+     * @param user_message $msg with the language of the request and to collect the problems
      * @return bool true if at least one source has been loaded
      */
     function load_by_ids(array $ids, user_message $msg): bool
     {
         global $db_con;
 
-        $qp = $this->load_sql_by_ids($db_con->sql_creator(), $ids);
+        $sc = $db_con->sql_creator();
+        $sc->set_language($msg->lan_id);
+        $qp = $this->load_sql_by_ids($sc, $ids);
         return $this->load($qp, $msg);
     }
 
@@ -233,6 +238,7 @@ class source_list extends sandbox_list_named
     function save(user_message $msg, ?import $imp = null): bool
     {
         // TODO Prio 2 create a test that fields not included in the import message are not updated, but e.g. an empty description is updated
+        // including the translations after the sources themselves
         return parent::save_block_wise(
             $imp,
             words::SOURCES,

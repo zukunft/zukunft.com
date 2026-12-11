@@ -31,7 +31,14 @@ PREPARE component_link_list_by_view_ids FROM
                IF(ul2.protect_id             IS NULL, l2.protect_id,             ul2.protect_id)             AS protect_id2
           FROM component_links s
      LEFT JOIN user_component_links u ON s.component_link_id = u.component_link_id
-                                     AND u.user_id = ? LEFT JOIN components l ON s.component_id = l.component_id LEFT JOIN user_components ul ON l.component_id = ul.component_id
-                                     AND ul.user_id = ? LEFT JOIN components l2 ON s.component_id = l2.component_id LEFT JOIN user_components ul2 ON l2.component_id = ul2.component_id
+                                     AND u.user_id = ?
+     LEFT JOIN components l           ON s.component_id      = l.component_id
+     LEFT JOIN user_components ul     ON l.component_id      = ul.component_id
+                                     AND ul.user_id = ?
+                                     AND ul.language_id = 1
+     LEFT JOIN components l2          ON s.component_id      = l2.component_id
+     LEFT JOIN user_components ul2    ON l2.component_id     = ul2.component_id
                                      AND ul2.user_id = ?
-         WHERE s.view_id IN (?) ORDER BY s.order_nbr';
+                                     AND ul2.language_id = 1
+         WHERE s.view_id IN (?)
+      ORDER BY s.order_nbr';

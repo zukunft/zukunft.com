@@ -13,6 +13,7 @@
     - "{{ vault_user_pw | default('') }}"
     - "{{ vault_co_user_pw | default('') }}"
     - "{{ vault_signup_mail_pw | default('') }}"
+    - "{{ vault_pod_secret }}"
   no_log: true
 
 - name: Check if the program is already cloned

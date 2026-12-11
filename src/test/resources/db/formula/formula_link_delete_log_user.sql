@@ -18,7 +18,8 @@ BEGIN
     DELETE
       FROM user_formula_links
      WHERE formula_link_id = _formula_link_id
-       AND user_id = _user_id;
+       AND user_id = _user_id
+       AND language_id = 1;
 
 END
 $$ LANGUAGE plpgsql;

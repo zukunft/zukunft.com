@@ -38,10 +38,13 @@ include_once paths::SHARED_TYPES . 'phrase_types.php';
 include_once paths::SHARED_TYPES . 'verbs.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\group\group;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation_list;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\cfg\word\word_list;
 use Zukunft\ZukunftCom\main\php\shared\enum\foaf_direction;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\const\values;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
@@ -54,6 +57,9 @@ use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
 class word_list_write_tests
 {
+
+    // the German standard name of the seed word "city" (base_phrases.json), which a refused translation keeps
+    const string CITY_DE = 'Stadt';
 
     function run(test_cleanup $t): void
     {
@@ -424,12 +430,114 @@ class word_list_write_tests
         $target = array("April", "December", "February", "January", "March", "November", "October", "September");
         $t->assert('word_list->diff of ' . $wrd_lst->dsp_id() . ' with ' . $del_wrd_lst->dsp_id(), $result, $target, $t::TIMEOUT_LIMIT_DB);
 
+        // the translations of the words of a list are saved by sandbox_list_named::save_translations, each word with
+        // an own message, so that a refused translation does not stop the others (docs/llm/log/2026-12-09_language_L4d.md)
+        $t->subheader($ts . 'translations');
+        $msg_de = new user_message($t->usr1);
+        $msg_de->lan_id = languages::TRANSLATE_ID;
+        $canton_de = word_names::CANTON . ' ' . languages::TRANSLATE;
+        $trl_wrd_lst = new word_list($t->usr1);
+        $trl_wrd_lst->add($wrd_canton);
+        $trl_wrd_lst->add($wrd_city);
+
+        $test_name = 'the translations of a word list are saved';
+        $wrd_canton->trl_lst = $this->translation_list($canton_de);
+        $wrd_city->trl_lst = $this->translation_list($canton_de);
+        $trl_wrd_lst->save_translations($msg);
+        $wrd_de = new word($t->usr1);
+        $wrd_de->load_by_id($wrd_canton->id(), $msg_de);
+        $t->assert($test_name, $wrd_de->name(), $canton_de, $t::TIMEOUT_LIMIT_DB, $msg->text());
+        // negative: the second word of the list cannot have the same name in the language
+        $test_name = '... but a name in the language that another word has already is refused';
+        $t->assert_text_contains($test_name, $msg->text(), $canton_de);
+        $test_name = '... so the second word keeps its name in the language';
+        $wrd_de = new word($t->usr1);
+        $wrd_de->load_by_id($wrd_city->id(), $msg_de);
+        $t->assert($test_name, $wrd_de->name(), self::CITY_DE);
+        $msg->reset();
+        $msg_de->reset();
+
+        // a name in a language selects the word with a translation of this name and only if no word has one the word
+        // with this name in the default language, e.g. a German user who types an English name
+        // (docs/llm/log/2026-12-09_language_L4d.md, follow-up)
+        $test_name = 'a word is found by its name in the language';
+        $wrd_by_name = new word($t->usr1);
+        $t->assert($test_name, $wrd_by_name->load_by_name($canton_de, $msg_de), $wrd_canton->id());
+        $test_name = '... and by its name in the default language';
+        $wrd_by_name = new word($t->usr1);
+        $t->assert($test_name, $wrd_by_name->load_by_name(word_names::CANTON, $msg_de), $wrd_canton->id());
+        // the conflict: the translation of the city is the name of the other word in the default language, which is
+        // possible, because the translation is saved before the other word is added
+        $test_name = 'a word with a translation wins over a word with the same name in the default language';
+        $wrd_city->trl_lst = $this->translation_list(word_names::TEST_ADD);
+        $wrd_city->save_translations($msg);
+        $wrd_other = $t_db->test_word($msg, word_names::TEST_ADD);
+        $wrd_by_name = new word($t->usr1);
+        $found_id = $wrd_by_name->load_by_name(word_names::TEST_ADD, $msg_de);
+        $t->assert($test_name, $found_id, $wrd_city->id(), $t::TIMEOUT_LIMIT_DB, $msg->text());
+        $test_name = '... also per name in a list';
+        $names = [word_names::CANTON, word_names::TEST_ADD, word_names::TEST_NOT_IN_DB];
+        $ids = $this->ids_by_names_in_language(new word_list($t->usr1), $names, $msg_de);
+        $expected = [$wrd_canton->id(), $wrd_city->id()];
+        sort($expected);
+        $t->assert($test_name, $ids, $expected);
+        // negative: a name that is neither in the language nor in the default language and the other word in the
+        // default language
+        $test_name = 'a name that no word has in the language or in the default language finds no word';
+        $wrd_by_name = new word($t->usr1);
+        $t->assert($test_name, $wrd_by_name->load_by_name(word_names::TEST_NOT_IN_DB, $msg_de), 0);
+        $test_name = '... and the other word is found by its name in the default language';
+        $wrd_by_name = new word($t->usr1);
+        $t->assert($test_name, $wrd_by_name->load_by_name(word_names::TEST_ADD, $msg), $wrd_other->id());
+        $wrd_other->del($msg);
+        $t->assert_msg('remove the other word of the conflict test', $msg);
+
+        // the words keep no translation
+        $wrd_canton->trl_lst = $this->translation_list('');
+        $wrd_city->trl_lst = $this->translation_list('');
+        $trl_wrd_lst->save_translations($msg);
+        $t->assert_msg('remove the translations of the word list test', $msg);
+
         // cleanup - fallback delete
         $t_wrd->cleanup_without_created($ts);
 
         // test if there are any test leftovers in the database and report which
         $t->check_cleanup($msg, library::class_to_name(word::class));
 
+    }
+
+    /**
+     * load the words by names with the statement in the language of the message, because load_by_names reads the
+     * default language, e.g. for the import that compares the standard names
+     *
+     * @param word_list $wrd_lst the empty list with the user of the request
+     * @param array $names the names in the language or in the default language
+     * @param user_message $msg with the language of the request
+     * @return array the sorted ids of the words found
+     */
+    private function ids_by_names_in_language(word_list $wrd_lst, array $names, user_message $msg): array
+    {
+        global $db_con;
+        $sc = $db_con->sql_creator();
+        $sc->set_language($msg->lan_id);
+        $qp = $wrd_lst->load_sql_by_names($sc, $names);
+        $wrd_lst->load($qp, $msg);
+        $ids = $wrd_lst->ids();
+        sort($ids);
+        return $ids;
+    }
+
+    /**
+     * @param string $name the name in the language; empty to remove the translation of the user
+     * @return translation_list the translation of a word to the test language with only the name
+     */
+    private function translation_list(string $name): translation_list
+    {
+        $trl = new translation(languages::TRANSLATE_ID);
+        $trl->name = $name;
+        $trl_lst = new translation_list();
+        $trl_lst->add($trl);
+        return $trl_lst;
     }
 
 }

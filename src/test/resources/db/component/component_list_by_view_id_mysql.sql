@@ -26,5 +26,8 @@ PREPARE component_list_by_view_id FROM
                IF(u.protect_id             IS NULL, s.protect_id,             u.protect_id)             AS protect_id
           FROM components s
      LEFT JOIN user_components u ON s.component_id = u.component_id
-                                AND u.user_id = ? LEFT JOIN component_links l ON s.component_id = l.component_id
-         WHERE l.view_id = ? ORDER BY l.order_nbr';
+                                AND u.user_id = ?
+                                AND u.language_id = 1
+     LEFT JOIN component_links l ON s.component_id = l.component_id
+         WHERE l.view_id = ?
+      ORDER BY l.order_nbr';

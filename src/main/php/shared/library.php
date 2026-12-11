@@ -4156,57 +4156,55 @@ class library
      * @param array $needle the smaller array that is expected to be part of the haystack array
      * @param string $key_name the key name to find the matching item in the haystack
      * @return array an empty array if all item and sub items from the needle are in the haystack
+     *               or else the items of the needle that differ by their key in the needle
+     *               e.g. ["body" => [1 => ["id" => 1, "text" => "setup"]]] for a list entry with the id 1
+     *               that the haystack does not have
      */
     function array_recursive_diff(array $haystack, array $needle, string $key_name = sql_db::FLD_ID): array
     {
         $result = array();
 
-        //
+        // an entry of a list is matched by its id, because the order of a list may differ,
+        // and each entry by its own id, so that one entry found does not hide another one that is missing
+        $by_id = ($key_name != '' and array_is_list($needle));
         foreach ($needle as $key => $value) {
-            if (array_key_exists($key, $haystack)) {
-                if (is_array($value)) {
-                    // find the matching haystack entry if a key name is set
-                    $key_value = '';
-                    $haystack_key = -1;
-                    // loop over the inner needle items
-                    foreach ($value as $inner_key => $inner_value) {
-                        if (is_array($inner_value)) {
-                            if ($key_name != '') {
-                                $key_value = $inner_value[$key_name];
-                            }
-                        } else {
-                            if ($inner_value != $haystack[$key][$inner_key]) {
-                                $result[$inner_key] = $inner_value;
-                            }
-                        }
-                        // find the entry in the haystack that matches the key value
-                        if ($key_value != '') {
-                            foreach ($haystack[$key] as $search_key => $inner_haystack) {
-                                if ($inner_haystack[$key_name] == $key_value) {
-                                    $haystack_key = $search_key;
-                                }
-                            }
-                        }
-                        if ($haystack_key >= 0) {
-                            $inner_haystack = $this->array_recursive_diff($haystack[$key][$haystack_key], $inner_value);
-                            if (count($inner_haystack)) {
-                                $result[$key] = $inner_haystack;
-                            }
-                        }
-                    }
-                    if ($haystack_key < 0) {
-                        $inner_haystack = $this->array_recursive_diff($haystack[$key], $value);
-                        if (count($inner_haystack)) {
-                            $result[$key] = $inner_haystack;
-                        }
+            $haystack_key = $key;
+            if ($by_id and is_array($value) and array_key_exists($key_name, $value)
+                and (is_int($value[$key_name]) or is_string($value[$key_name]))) {
+                $haystack_key = $this->array_key_by_id($haystack, $value[$key_name], $key_name);
+            }
+            if ($haystack_key === null or !array_key_exists($haystack_key, $haystack)) {
+                $result[$key] = $value;
+            } elseif (is_array($value)) {
+                if (is_array($haystack[$haystack_key])) {
+                    $inner_diff = $this->array_recursive_diff($haystack[$haystack_key], $value, $key_name);
+                    if (count($inner_diff) > 0) {
+                        $result[$key] = $inner_diff;
                     }
                 } else {
-                    if ($value != $haystack[$key]) {
-                        $result[$key] = $value;
-                    }
+                    $result[$key] = $value;
                 }
-            } else {
+            } elseif ($value != $haystack[$haystack_key]) {
                 $result[$key] = $value;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * the key of the entry of a list that has the given id
+     *
+     * @param array $lst the list to search e.g. the entries of an api answer
+     * @param int|string $id the id of the entry e.g. 1
+     * @param string $key_name the name of the id field e.g. "id"
+     * @return int|string|null the key of the last entry with the id or null if no entry has the id
+     */
+    private function array_key_by_id(array $lst, int|string $id, string $key_name): int|string|null
+    {
+        $result = null;
+        foreach ($lst as $lst_key => $entry) {
+            if (is_array($entry) and array_key_exists($key_name, $entry) and $entry[$key_name] == $id) {
+                $result = $lst_key;
             }
         }
         return $result;
@@ -4220,6 +4218,18 @@ class library
      */
     function json_contains(?array $json_needle, ?array $json_haystack): bool
     {
+        return count($this->json_missing($json_needle, $json_haystack)) == 0;
+    }
+
+    /**
+     * the parts of a JSON array that another JSON array does not have e.g. to explain a failed json_contains
+     * @param array|null $json_needle a JSON array that is can contain empty field
+     * @param array|null $json_haystack a JSON that can have additional fields than $json_needle and in a different order
+     * @return array the fields of $json_needle that are missing or different in $json_haystack
+     *               e.g. the entry of a list with the id 1 that is not in the list of $json_haystack
+     */
+    function json_missing(?array $json_needle, ?array $json_haystack): array
+    {
         // this is for compare, so a null value is considered to be the same as an empty array
         if ($json_needle == null) {
             $json_needle = [];
@@ -4231,13 +4241,7 @@ class library
         $json_needle_clean = $this->json_clean($json_needle);
         $json_haystack_clean = $this->json_clean($json_haystack);
         // compare the JSON object not the array to ignore the order
-        $diff = $this->array_recursive_diff($json_haystack_clean, $json_needle_clean);
-        if (count($diff) == 0) {
-            return true;
-        } else {
-            return false;
-        }
-
+        return $this->array_recursive_diff($json_haystack_clean, $json_needle_clean);
     }
 
     /**

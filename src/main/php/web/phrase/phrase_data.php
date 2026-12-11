@@ -130,7 +130,7 @@ class phrase_data
      */
     function fill(array $json, data_object $dto, user_message $msg): bool
     {
-        $fill_msg = new user_message($msg->usr); // merged into $msg at the end, so that only a problem of this answer leaves the cache incomplete
+        $fill_msg = $msg->clone_reset(); // merged into $msg at the end, so that only a problem of this answer leaves the cache incomplete
         $this->wrd_by_name = $this->by_name($json[json_fields::WORDS] ?? []);
         $this->trp_by_name = $this->triples_by_name($json[json_fields::TRIPLES] ?? []);
         $this->phr_json = [];

@@ -43,7 +43,10 @@ include_once paths::MODEL_FORMULA . 'formula.php';
 include_once paths::MODEL_HELPER . 'db_cache_page.php';
 include_once paths::MODEL_HELPER . 'type_list.php';
 include_once paths::MODEL_IMPORT . 'update_put.php';
+include_once paths::MODEL_LANGUAGE . 'translation.php';
+include_once paths::MODEL_LANGUAGE . 'translation_list.php';
 include_once paths::MODEL_PHRASE . 'phrase.php';
+include_once paths::MODEL_SANDBOX . 'sandbox.php';
 include_once paths::MODEL_REF . 'source.php';
 include_once paths::MODEL_USER . 'user.php';
 include_once paths::MODEL_USER . 'user_message.php';
@@ -57,6 +60,7 @@ include_once paths::SHARED_CONST . 'triples.php';
 include_once paths::SHARED_CONST . 'values.php';
 include_once paths::SHARED_CONST . 'views.php';
 include_once paths::SHARED_CONST . 'words.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_ENUM . 'phrase_data_walks.php';
 include_once paths::SHARED_TYPES . 'phrase_types.php';
@@ -75,8 +79,11 @@ use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
 use Zukunft\ZukunftCom\main\php\cfg\helper\db_cache_page;
 use Zukunft\ZukunftCom\main\php\cfg\helper\type_list;
 use Zukunft\ZukunftCom\main\php\cfg\import\update_put;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation_list;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\cfg\ref\source;
+use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\value\value;
@@ -88,6 +95,7 @@ use Zukunft\ZukunftCom\main\php\shared\const\sources;
 use Zukunft\ZukunftCom\main\php\shared\const\triples;
 use Zukunft\ZukunftCom\main\php\shared\const\values;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\enum\phrase_data_walks;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
@@ -96,6 +104,7 @@ use Zukunft\ZukunftCom\main\php\shared\types\phrase_types;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\test\php\const\files as test_files;
+use Zukunft\ZukunftCom\test\php\create\test_db_load;
 use Zukunft\ZukunftCom\test\php\const\formula_names;
 use Zukunft\ZukunftCom\test\php\const\triple_names;
 use Zukunft\ZukunftCom\test\php\const\word_names;
@@ -387,6 +396,7 @@ class update_put_write_tests
         $this->run_table_editor($t);
         $this->run_npp_vote($t);
         $this->run_notes_and_sources($t);
+        $this->run_language($t);
     }
 
     /**
@@ -2072,6 +2082,149 @@ class update_put_write_tests
             $json[json_fields::BODY][json_fields::DELETE][$pos][json_fields::ID] = $id;
         }
         return $json;
+    }
+
+    /**
+     * the save of the calculator editor on a page in German (q=de): the texts that the editor sends in German are
+     * the translation of the user, the texts in the default language stay, and a phrase is found by its German name
+     * (docs/llm/log/2026-12-09_language_L4b.md)
+     * public to run the save in a language also alone from the selected tests
+     *
+     * @param test_cleanup $t the test environment with the test users
+     * @return void
+     */
+    function run_language(test_cleanup $t): void
+    {
+        $t_db = new test_db_load($t);
+        $upd = new update_put();
+        $t->subheader('db write update put on a page in German');
+        $msg = new user_message($t->usr1);
+        $msg2 = new user_message($t->usr2);
+        $msg_de = new user_message($t->usr1); // the message of a put from a page with q=de
+        $msg_de->lan_id = languages::TRANSLATE_ID;
+        $msg_de2 = new user_message($t->usr2); // the put of another user from a page with q=de
+        $msg_de2->lan_id = languages::TRANSLATE_ID;
+        $chk_msg = new user_message($t->usr1);
+        $chk_de = new user_message($t->usr1); // the check of the texts in German
+        $chk_de->lan_id = languages::TRANSLATE_ID;
+        $chk_de2 = new user_message($t->usr2);
+        $chk_de2->lan_id = languages::TRANSLATE_ID;
+
+        $wrd = $t_db->test_word($msg, word_names::TEST_ADD_VIA_FUNC);
+        $t_db->test_word($msg, word_names::TEST_PARENT);
+        $trp = $t_db->test_triple($msg, word_names::TEST_ADD_VIA_FUNC, verbs::PART, word_names::TEST_PARENT);
+        // the description as the database has it, which the English check below compares with
+        $trp_before = new triple($t->usr1);
+        $trp_before->load_by_id($trp->id(), $chk_msg);
+        $trp_com = $trp_before->description;
+        $name_de = word_names::TEST_ADD_VIA_FUNC . ' ' . languages::TRANSLATE;
+        $name_de2 = $name_de . ' 2';
+        $com_de = word_names::TEST_PARENT . ' ' . languages::TRANSLATE;
+
+        $test_name = 'the owner renames a word on a page in German';
+        $wrd_json = [json_fields::ID => $wrd->id(), json_fields::NAME => $name_de];
+        $put_body = $upd->put($this->section_message(json_fields::WORDS, $wrd_json), $msg_de);
+        $t->assert_msg($test_name, $msg_de, test_base::TIMEOUT_LIMIT_DB_MULTI);
+        $msg_de->reset();
+        $test_name = '... and the answer confirms the change';
+        $t->assert($test_name, $put_body[json_fields::WORDS][0][json_fields::ACTION] ?? '', update_put::CHANGED);
+        $test_name = '... which is the German name of the word';
+        $wrd_de = new word($t->usr1);
+        $wrd_de->load_by_id($wrd->id(), $chk_de);
+        $t->assert($test_name, $wrd_de->name(), $name_de, test_base::TIMEOUT_LIMIT_DB);
+        // negative: the German name is a translation, so the name in the default language stays
+        $test_name = '... but the English name is unchanged';
+        $wrd_en = new word($t->usr1);
+        $wrd_en->load_by_id($wrd->id(), $chk_msg);
+        $t->assert($test_name, $wrd_en->name(), word_names::TEST_ADD_VIA_FUNC);
+
+        $test_name = 'a triple of the German page names its word by the German name and changes its description';
+        $trp_json = [
+            json_fields::ID => $trp->id(),
+            json_fields::EX_FROM => $name_de,
+            json_fields::EX_VERB => $trp->get_verb_name(),
+            json_fields::EX_TO => word_names::TEST_PARENT,
+            json_fields::DESCRIPTION => $com_de
+        ];
+        $put_body = $upd->put($this->section_message(json_fields::TRIPLES, $trp_json), $msg_de);
+        $t->assert_msg($test_name, $msg_de, test_base::TIMEOUT_LIMIT_DB_MULTI);
+        $msg_de->reset();
+        $test_name = '... and the answer confirms the change';
+        $t->assert($test_name, $put_body[json_fields::TRIPLES][0][json_fields::ACTION] ?? '', update_put::CHANGED);
+        $test_name = '... which is the German description of the triple';
+        $trp_de = new triple($t->usr1);
+        $trp_de->load_by_id($trp->id(), $chk_de);
+        $t->assert($test_name, $trp_de->description, $com_de, test_base::TIMEOUT_LIMIT_DB);
+        // negative: the description in the default language stays, which is empty for the test triple
+        $test_name = '... but the English description is unchanged';
+        $trp_en = new triple($t->usr1);
+        $trp_en->load_by_id($trp->id(), $chk_msg);
+        $t->assert_same($test_name, $trp_en->description, $trp_com);
+        // negative: a page in English shows the English names, so a German name is unknown there
+        $test_name = 'the German name of a word is not found on a page in English';
+        $upd->put($this->section_message(json_fields::TRIPLES, $trp_json), $msg);
+        $expected = $this->expected_text(msg_id::PHRASE_NAME_NOT_FOUND, [msg_id::VAR_NAME => $name_de]);
+        $t->assert_msg_false($test_name, $msg, $expected);
+        $msg->reset();
+
+        $test_name = 'another user renames the word on a page in German';
+        $wrd_json = [json_fields::ID => $wrd->id(), json_fields::NAME => $name_de2];
+        $upd->put($this->section_message(json_fields::WORDS, $wrd_json), $msg_de2);
+        $t->assert_msg($test_name, $msg_de2, test_base::TIMEOUT_LIMIT_DB_MULTI);
+        $msg_de2->reset();
+        $test_name = '... which is the own German name of the user';
+        $wrd_de2 = new word($t->usr2);
+        $wrd_de2->load_by_id($wrd->id(), $chk_de2);
+        $t->assert($test_name, $wrd_de2->name(), $name_de2, test_base::TIMEOUT_LIMIT_DB);
+        // negative: the own row of another user does not change the standard translation
+        $test_name = '... which the owner does not see';
+        $wrd_de = new word($t->usr1);
+        $wrd_de->load_by_id($wrd->id(), $chk_de);
+        $t->assert($test_name, $wrd_de->name(), $name_de);
+
+        // negative: a save in the default language is saved to the default row as before, not as a translation
+        $test_name = 'the save of the unchanged English name on a page in English changes nothing';
+        $wrd_json = [json_fields::ID => $wrd->id(), json_fields::NAME => word_names::TEST_ADD_VIA_FUNC];
+        $put_body = $upd->put($this->section_message(json_fields::WORDS, $wrd_json), $msg);
+        $t->assert($test_name, $put_body[json_fields::WORDS][0][json_fields::ACTION] ?? '', update_put::UNCHANGED, test_base::TIMEOUT_LIMIT_DB_MULTI);
+        $msg->reset();
+        $test_name = '... and the German name stays';
+        $wrd_de = new word($t->usr1);
+        $wrd_de->load_by_id($wrd->id(), $chk_de);
+        $t->assert($test_name, $wrd_de->name(), $name_de);
+
+        // the test objects keep no translation and the triple is removed with its change log
+        $wrd2 = new word($t->usr2);
+        $wrd2->load_by_id($wrd->id(), $msg2);
+        $this->remove_translation($wrd2, $msg2);
+        $this->remove_translation($wrd_en, $msg);
+        $this->remove_translation($trp_en, $msg);
+        $t->assert_msg('remove the German texts of the test objects', $msg2);
+        $trp_en->del($msg);
+        $t->assert_msg('remove the triple of the German page test', $msg, test_base::TIMEOUT_LIMIT_DB_MULTI);
+        $t->cleanup_change_log_of_deleted([$trp_en]);
+    }
+
+    /**
+     * @param string $section the json field of the body section e.g. json_fields::WORDS
+     * @param array $obj_json the one object of the section as the calculator editor sends it
+     * @return array the body of an update put message with only this object
+     */
+    private function section_message(string $section, array $obj_json): array
+    {
+        return [$section => [$obj_json]];
+    }
+
+    /**
+     * remove the German texts of the user of the object, which the empty translation does
+     * @param sandbox $sbx the word or triple loaded for the user whose translation is removed
+     * @param user_message $msg to collect the problems of the remove
+     */
+    private function remove_translation(sandbox $sbx, user_message $msg): void
+    {
+        $sbx->trl_lst = new translation_list();
+        $sbx->trl_lst->add(new translation(languages::TRANSLATE_ID));
+        $sbx->save_translations($msg);
     }
 
 }

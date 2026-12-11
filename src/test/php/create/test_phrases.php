@@ -41,8 +41,10 @@ include_once paths::MODEL_PHRASE . 'phrase.php';
 include_once paths::MODEL_PHRASE . 'phrase_list.php';
 include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::SHARED_TYPES . 'api_types.php';
+include_once paths::SHARED . 'json_fields.php';
 include_once html_paths::USER . 'user_message.php';
 include_once html_paths::PHRASE . 'phrase_list.php';
+include_once test_paths::CONST . 'triple_names.php';
 include_once test_paths::CONST . 'word_names.php';
 include_once test_paths::UTILS . 'test_cleanup.php';
 
@@ -50,14 +52,20 @@ use Zukunft\ZukunftCom\main\php\cfg\helper\config_numbers;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message as backend_user_message;
+use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list as phrase_list_ui;
 use Zukunft\ZukunftCom\main\php\web\user\user_message;
+use Zukunft\ZukunftCom\test\php\const\triple_names;
 use Zukunft\ZukunftCom\test\php\const\word_names;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
 class test_phrases
 {
+
+    // the text behind the name of each phrase of list_global_problems_renamed_ui, like the api names the phrases in the
+    // language of the page
+    const string RENAMED_SUFFIX = ' [de]';
 
     /*
      * init
@@ -1460,6 +1468,33 @@ class test_phrases
     }
 
     /**
+     * @return phrase_list_ui the global problems as the api sends them for a page in another language: each phrase with
+     *         another name, but with the same id and code id, while the numbers keep the names of the default language
+     */
+    function list_global_problems_renamed_ui(): phrase_list_ui
+    {
+        $json = json_decode($this->list_global_problems()->api_json([api_types::INCL_PHRASES]), true);
+        return new phrase_list_ui(json_encode($this->renamed_json($json)));
+    }
+
+    /**
+     * @param array $json a part of the api json of a phrase list
+     * @return array the part with RENAMED_SUFFIX behind each name except the names of the verbs, which the api sends in
+     *               the default language for every page
+     */
+    private function renamed_json(array $json): array
+    {
+        foreach ($json as $key => $value) {
+            if (is_array($value) and $key !== json_fields::VERB) {
+                $json[$key] = $this->renamed_json($value);
+            } elseif ($key === json_fields::NAME and is_string($value) and $value != '') {
+                $json[$key] = $value . self::RENAMED_SUFFIX;
+            }
+        }
+        return $json;
+    }
+
+    /**
      * @return phrase_list_ui the global problems with the potential loss that the add view asks for and the potential
      *         gain that it offers for a new global problem (editor_views.json)
      */
@@ -1763,6 +1798,39 @@ class test_phrases
     }
 
     /**
+     * @return phrase_list_ui the chart assignments of the ranking like list_chart_assignments_ui, but with the name of
+     *         the default chart tier in German as the api sends it for a page in German, so that only the code id
+     *         names the tier
+     */
+    function list_chart_assignments_de_ui(): phrase_list_ui
+    {
+        $t_trp = new test_triples($this->env);
+        $lst = new phrase_list($this->env->usr1);
+        foreach ([$t_trp->chart_range_bars_of_loss(), $t_trp->chart_scatter_of_gain_and_effort()] as $chart) {
+            $chart->get_to()->obj()->set_name(triple_names::SYSTEM_CHART_TYPE_DEFAULT_DE);
+            $lst->add($chart->phrase());
+        }
+        return $this->ui_list($lst);
+    }
+
+    /**
+     * @return phrase_list_ui the chart assignments of the ranking like list_chart_assignments_ui, but with a default
+     *         chart tier without its code id and with the name in German, e.g. a triple that a user has named like the
+     *         tier in German, which is no tier
+     */
+    function list_chart_assignments_de_without_code_id_ui(): phrase_list_ui
+    {
+        $t_trp = new test_triples($this->env);
+        $lst = new phrase_list($this->env->usr1);
+        foreach ([$t_trp->chart_range_bars_of_loss(), $t_trp->chart_scatter_of_gain_and_effort()] as $chart) {
+            $chart->get_to()->obj()->set_name(triple_names::SYSTEM_CHART_TYPE_DEFAULT_DE);
+            $chart->get_to()->obj()->set_code_id_db(null);
+            $lst->add($chart->phrase());
+        }
+        return $this->ui_list($lst);
+    }
+
+    /**
      * the table column definitions of solution_prio.json without any order triple, so that a
      * test can add exactly the main column and explaining column triples it wants to check
      *
@@ -1855,6 +1923,49 @@ class test_phrases
         $t_trp = new test_triples($this->env);
         $lst = new phrase_list($this->env->usr1);
         $lst->add($t_trp->column_loss()->phrase());
+        return $this->ui_list($lst);
+    }
+
+    /**
+     * @return phrase_list_ui the "loss" column definition alone, but with the name of its tier in German as the api
+     *         sends it for a page in German, so that only the code id names the tier
+     */
+    function list_columns_loss_de_ui(): phrase_list_ui
+    {
+        $t_trp = new test_triples($this->env);
+        $trp = $t_trp->column_loss();
+        $trp->get_to()->obj()->set_name(triple_names::SYSTEM_COLUMN_MAYOR_DE);
+        $lst = new phrase_list($this->env->usr1);
+        $lst->add($trp->phrase());
+        return $this->ui_list($lst);
+    }
+
+    /**
+     * @return phrase_list_ui the "loss" column definition alone, but with a tier without its code id like the phrase
+     *         data answer sends it, which names the sides of a triple only
+     */
+    function list_columns_loss_tier_without_code_id_ui(): phrase_list_ui
+    {
+        $t_trp = new test_triples($this->env);
+        $trp = $t_trp->column_loss();
+        $trp->get_to()->obj()->set_code_id_db(null);
+        $lst = new phrase_list($this->env->usr1);
+        $lst->add($trp->phrase());
+        return $this->ui_list($lst);
+    }
+
+    /**
+     * @return phrase_list_ui the "loss" column definition alone, but with a tier without its code id and with the name
+     *         in German, e.g. a triple that a user has named like a tier in German, which is no tier
+     */
+    function list_columns_loss_de_without_code_id_ui(): phrase_list_ui
+    {
+        $t_trp = new test_triples($this->env);
+        $trp = $t_trp->column_loss();
+        $trp->get_to()->obj()->set_name(triple_names::SYSTEM_COLUMN_MAYOR_DE);
+        $trp->get_to()->obj()->set_code_id_db(null);
+        $lst = new phrase_list($this->env->usr1);
+        $lst->add($trp->phrase());
         return $this->ui_list($lst);
     }
 

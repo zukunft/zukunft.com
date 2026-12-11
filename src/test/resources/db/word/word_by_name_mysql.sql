@@ -16,5 +16,6 @@ PREPARE word_by_name FROM
           FROM words s
      LEFT JOIN user_words u ON s.word_id = u.word_id
                            AND u.user_id = ?
-         WHERE (u.word_name = ?
-            OR (s.word_name = ? AND u.word_name IS NULL))';
+                           AND u.language_id = 1
+         WHERE (u.word_name = ? OR (s.word_name = ?
+           AND u.word_name IS NULL))';

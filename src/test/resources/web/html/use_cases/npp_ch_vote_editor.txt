@@ -2246,6 +2246,8 @@ the year 2026
 the year 2025
 import
 a good or service brought into one country from another.
+de
+removes or reverses what follows
 lifetime
 the years a system is operated before it is dismantled
 threshold
@@ -2255,10 +2257,10 @@ a page that calculates results from the inputs of the user for one initial phras
 input
 the data that the user enters for a calculation
 highlight
-a mark that makes an item stand out e.g. a key row of a result table
-label
 zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 48 of 83
 
+a mark that makes an item stand out e.g. a key row of a result table
+label
 the text that names an input field for the user
 section
 a part of a page that can be opened and closed
@@ -2307,11 +2309,11 @@ the ElCom consumption profile of a household with 4500 kWh per year: a five room
 tumble dryer but without electric boiler
 process
 a series of steps that leads to a result e.g. the guided input of the numbers of a calculation
+zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 49 of 83
+
 catch
 the guided collection of the input of a calculation step by step, from one easy question on the start page to the
 result
-zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 49 of 83
-
 hint
 a short help text shown next to or below a label
 sign
@@ -2356,15 +2358,13 @@ summer
 the summer half-year April to September
 WACC
 weighted average cost of capital, the real interest rate of the financing
-de
-removes or reverses what follows
 risked
 exposed to a risk
 levies
 the federal grid surcharge, the electricity reserve, the solidarised costs and the fees of the municipalities
-small
 zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 50 of 83
 
+small
 rooftop PV up to 100 kW
 large
 rooftop PV above 100 kW

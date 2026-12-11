@@ -135,6 +135,12 @@ paths:
           schema:
             type: integer
             format: int64
+        - name: language
+          in: query
+          description: the code_id of the language e.g. de of the name, plural and description; an unknown code is a warning and the default language is used
+          required: false
+          schema:
+            type: string
       responses:
         '200':
           description: word response
@@ -220,6 +226,12 @@ paths:
           in: path
           description: name of word to fetch
           required: true
+          schema:
+            type: string
+        - name: language
+          in: query
+          description: the code_id of the language e.g. de of the name, which also selects the word by its name in that language; an unknown code is a warning and the default language is used
+          required: false
           schema:
             type: string
       responses:
@@ -1509,6 +1521,14 @@ paths:
           schema:
             type: string
             enum: [efj, efx, efc]
+        - name: language
+          in: query
+          description: |-
+            the code_id of the language of the request e.g. de, which every api reads; the export ignores it and always writes
+            the names in the default language and the other languages as translations, so that the export can be imported again
+          required: false
+          schema:
+            type: string
       responses:
         "200":
           description: |-
@@ -2311,6 +2331,35 @@ components:
           $ref: '#/components/schemas/ViewRef'
         refs:
           $ref: '#/components/schemas/RefList'
+        translations:
+          $ref: '#/components/schemas/Translations'
+    Translations:
+      type: object
+      description: |-
+        the texts in the other languages keyed by the code_id of the language in languages.csv e.g. de, never the default language en;
+        the export writes per language the own translation of the exporting user, else the standard translation of the owner
+        and no translations key for an object without translation; an empty entry in an import removes the translation of the importing user
+      additionalProperties:
+        $ref: '#/components/schemas/Translation'
+      example:
+        de:
+          name: Zürich
+    Translation:
+      type: object
+      description: the texts of an object in one language; a field that is not given is not changed by the import and shown in the default language
+      properties:
+        name:
+          type: string
+          description: the name in the language, which is unique within the language
+          example: Problem
+        description:
+          type: string
+          description: the description in the language
+          example: Ein Problem ist ...
+        plural:
+          type: string
+          description: the plural of a word in the language
+          example: Probleme
     Verb:
       type: object
       required:

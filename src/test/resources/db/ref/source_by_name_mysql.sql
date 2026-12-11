@@ -17,5 +17,6 @@ PREPARE source_by_name FROM
           FROM sources s
      LEFT JOIN user_sources u ON s.source_id = u.source_id
                              AND u.user_id = ?
+                             AND u.language_id = 1
          WHERE (u.source_name = ? OR (s.source_name = ?
            AND u.source_name IS NULL))';

@@ -115,6 +115,8 @@ class view_relation extends sandbox_link
     const string FLD_ID = view_relation_db::FLD_ID;
     const array FLD_LST_LINK = view_relation_db::FLD_LST_LINK;
     const array FLD_LST_MUST_BUT_STD_ONLY = view_relation_db::FLD_LST_MUST_BUT_STD_ONLY;
+    // the language in the key of the user table (see sql_creator::has_language_key)
+    const array FLD_LST_MUST_BUT_USER_CAN_CHANGE = view_relation_db::FLD_LST_MUST_BUT_USER_CAN_CHANGE;
     const array FLD_LST_USER_CAN_CHANGE = view_relation_db::FLD_LST_USER_CAN_CHANGE;
     const array FLD_NAMES = view_relation_db::FLD_NAMES;
     const array FLD_NAMES_USR = view_relation_db::FLD_NAMES_USR;
@@ -283,6 +285,10 @@ class view_relation extends sandbox_link
         }
         if (key_exists(json_fields::DESCRIPTION, $in_ex_json)) {
             $this->description = $in_ex_json[json_fields::DESCRIPTION];
+        }
+        // after the views, because the messages of the translations name the relation
+        if (key_exists(json_fields::TRANSLATIONS, $in_ex_json)) {
+            $this->import_translations($in_ex_json[json_fields::TRANSLATIONS], $msg);
         }
 
         return $msg->is_ok();
@@ -698,6 +704,8 @@ class view_relation extends sandbox_link
 
         $sc->set_class($class);
         $sc->set_name($qp->name);
+        // the description in the language of the request (docs/llm/log/2026-12-09_language_L4a.md)
+        $qp->name .= $sc->add_language();
         $sc->set_usr($this->get_user()->id);
         $sc->set_fields(view_relation_db::FLD_NAMES);
         $sc->set_usr_fields(view_relation_db::FLD_NAMES_USR);

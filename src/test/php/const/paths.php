@@ -60,6 +60,10 @@ class paths
     const string DEV = TEST_PHP_PATH . 'dev' . DIRECTORY_SEPARATOR;                // for test still in development
     const string DOCS = ROOT_PATH . 'docs' . DIRECTORY_SEPARATOR;                  // to check the doc consistency
     const string SCRIPTS = ROOT_PATH . 'test' . DIRECTORY_SEPARATOR;               // the test runner scripts e.g. test.php
+    const string SHELL_SCRIPTS = ROOT_PATH . 'script' . DIRECTORY_SEPARATOR;       // the install and admin scripts e.g. install.sh
+    // the tasks of the ansible role, which installs a pod like install.sh from another computer
+    const string ANSIBLE_TASKS = ROOT_PATH . 'deploy' . DIRECTORY_SEPARATOR . 'ansible' . DIRECTORY_SEPARATOR
+        . 'roles' . DIRECTORY_SEPARATOR . 'zukunft' . DIRECTORY_SEPARATOR . 'tasks' . DIRECTORY_SEPARATOR;
     // the docroot as the current folder of the root path, so the url path of a forward page
     // e.g. api::SETTINGS_REL, which starts with a separator, can be added to name its file
     const string DOCROOT = ROOT_PATH . '.';

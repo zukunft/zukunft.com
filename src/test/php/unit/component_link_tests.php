@@ -40,17 +40,21 @@ include_once paths::MODEL_COMPONENT . 'component_link.php';
 include_once paths::MODEL_COMPONENT . 'component_link_list.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\component\component_link;
+use Zukunft\ZukunftCom\main\php\cfg\component\component_link_list;
 use Zukunft\ZukunftCom\main\php\cfg\component\component_link_type;
 use Zukunft\ZukunftCom\main\php\cfg\component\position_type;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
 use Zukunft\ZukunftCom\main\php\cfg\export\export_type;
+use Zukunft\ZukunftCom\main\php\cfg\language\language;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\web\component\component_link as component_link_ui;
 use Zukunft\ZukunftCom\main\php\web\component\execute\system_form;
 use Zukunft\ZukunftCom\main\php\shared\const\components;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
 use Zukunft\ZukunftCom\main\php\shared\types\position_types;
@@ -109,6 +113,31 @@ class component_link_tests
         $lnk = new component_link($t->usr1);
         $lnk->id = 1;
         $t->assert_sql_user_changes($sc, $lnk);
+
+        // a component link has no text, so its user table has no row per language (pending.md "language 7"),
+        // but the joined user component has, so a list of the components of a view reads its default language
+        $t->subheader($ts . 'default language');
+        $sc->reset(sql_db::POSTGRES);
+        $lnk = $t_cmp->component_link();
+        $msk = new test_views($t)->view();
+        $msg_lan = new user_message($t->usr1);
+        $lan_cond = language::FLD_ID . ' = ' . languages::DEFAULT_ID;
+        $test_name = 'the joined user component of the components of a view reads the default language';
+        $qp = new component_link_list($t->usr1)->load_sql_by_view($sc, $msk);
+        $t->assert_text_contains($test_name, $qp->sql, $lan_cond);
+        // negative: the user table of the link itself has one row per user
+        $test_name = '... but the user table of a component link has no language in its key';
+        $t->assert_false($test_name, $sc->has_language_key(component_link::class));
+        $test_name = '... and the user join of a component link reads as before';
+        $qp = $lnk->load_sql_by_id($sc, $lnk->id());
+        $t->assert_text_not_contains($test_name, $qp->sql, language::FLD_ID);
+        $test_name = '... and the user row check of a component link as well';
+        $qp = $lnk->load_sql_user_changes($sc);
+        $t->assert_text_not_contains($test_name, $qp->sql, language::FLD_ID);
+        $test_name = '... and the delete of the user row of a component link as well';
+        $qp = $lnk->sql_delete($sc, $msg_lan, new sql_type_list([sql_type::USER]));
+        $t->assert_text_not_contains($test_name, $qp->sql, language::FLD_ID);
+        $t->assert_true($test_name . ' without problems', $msg_lan->is_ok());
 
         $t->subheader($ts . 'component link sql write');
         $lnk = $t_cmp->component_link();

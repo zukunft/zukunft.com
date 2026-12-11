@@ -43,6 +43,7 @@ include_once paths::MODEL_CONST . 'files.php';
 include_once paths::MODEL_HELPER . 'config_numbers.php';
 include_once paths::MODEL_HELPER . 'db_cache.php';
 include_once paths::SHARED_TYPES . 'db_cache_types.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::MODEL_SANDBOX . 'sandbox_named.php';
 include_once paths::MODEL_SANDBOX . 'sandbox_link_named.php';
 include_once test_paths::CONST . 'files.php';
@@ -53,6 +54,7 @@ use Zukunft\ZukunftCom\main\php\api\ui_config;
 use Zukunft\ZukunftCom\main\php\cfg\const\files as cfg_files;
 use Zukunft\ZukunftCom\main\php\cfg\value\value;
 use Zukunft\ZukunftCom\main\php\shared\const\rest_ctrl;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
@@ -381,6 +383,16 @@ class import_write_tests
         $test_name = 'json_file version-newer message text';
         $target = 'Import file has been created with version "9.9.9"';
         $t->assert_text_contains($test_name, $imp_msg->all_message_text(), $target);
+
+        // the end to end test of the duplicate json key check of json_key_scan (L1b), e.g. a language twice
+        $t->subheader($ts . 'duplicate json key');
+        $test_name = 'json_file refuses a file with a json key given twice';
+        $imp_msg = new user_message($t->usr1);
+        $imported = $imf->json_file(test_files::IMPORT_TRANSLATION_LANGUAGE_DOUBLE, $t->usr1, $imp_msg, true, true);
+        $t->assert_false($test_name, $imported);
+        // all messages, because the last one is the notice that the import step has been skipped
+        $test_name = '... and names the key that is given twice';
+        $t->assert_text_contains($test_name, $imp_msg->all_message_text(), 'The key "' . languages::TRANSLATE . '"');
 
         $this->assert_config_cache_drop($t, $ts, $imf);
 

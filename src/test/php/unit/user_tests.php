@@ -40,6 +40,7 @@ use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
 use Zukunft\ZukunftCom\main\php\cfg\helper\config_numbers;
+use Zukunft\ZukunftCom\main\php\cfg\helper\server_guard;
 use Zukunft\ZukunftCom\main\php\cfg\log\change;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
@@ -52,11 +53,13 @@ use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
 use Zukunft\ZukunftCom\main\php\shared\const\sources;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
+use Zukunft\ZukunftCom\main\php\shared\api;
 use Zukunft\ZukunftCom\main\php\shared\enum\user_profiles;
 use Zukunft\ZukunftCom\main\php\shared\enum\user_statuum;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
+use Zukunft\ZukunftCom\main\php\web\html\rest_call;
 use Zukunft\ZukunftCom\test\php\create\test_sources;
 use Zukunft\ZukunftCom\test\php\create\test_terms;
 use Zukunft\ZukunftCom\test\php\create\test_triples;
@@ -69,6 +72,10 @@ use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
 class user_tests
 {
+
+    // dummy pod secrets of the unit test, no real secret (see server_guard::is_frontend_call)
+    const string POD_SECRET = 'system test dummy pod secret';
+    const string POD_SECRET_OTHER = 'system test other dummy pod secret';
 
     function run(test_cleanup $t): void
     {
@@ -766,6 +773,44 @@ class user_tests
         // an anonymous user without a database id (id 0) is not persisted by ip
         $test_name = 'a user without a database id is not updated by ip';
         $t->assert_false($test_name, $t_usr->user_ip()->needs_ip_update(users::TEST_IP));
+
+
+        $t->subheader($ts . 'anonymous user of an ip');
+
+        // over the web an ip names only the anonymous user of the ip, which carries the ip as its name and as its ip,
+        // e.g. the anonymous user of the loopback ip that shares the ip with the local admin (see user::get)
+        $test_name = 'the anonymous row of the request ip is the user of the ip';
+        $t->assert_true($test_name, $t_usr->user_anonymous()->is_anonymous_of(users::TEST_USER_IP));
+        // negative: a user with a login keeps its last ip, which must never hand the account to a visitor
+        $test_name = '... but not a user with a login whose last ip it is';
+        $t->assert_false($test_name, $t_usr->user_ip_loaded()->is_anonymous_of(users::TEST_USER_IP));
+        $test_name = '... and not the anonymous user of another ip';
+        $t->assert_false($test_name, $t_usr->user_anonymous()->is_anonymous_of(users::TEST_IP));
+
+
+        $t->subheader($ts . 'call of the own frontend');
+
+        // the own frontend names the visitor of its api calls only with the pod secret of the .env and only from the
+        // own pod, because the calls come from the ip of the pod without the session of the visitor
+        $test_name = 'a call of the own pod with the pod secret is a call of the own frontend';
+        $t->assert_true($test_name, server_guard::is_frontend_call(self::POD_SECRET, self::POD_SECRET, true));
+        $test_name = '... but not with another secret';
+        $t->assert_false($test_name, server_guard::is_frontend_call(self::POD_SECRET_OTHER, self::POD_SECRET, true));
+        $test_name = '... and not from outside of the pod';
+        $t->assert_false($test_name, server_guard::is_frontend_call(self::POD_SECRET, self::POD_SECRET, false));
+        // an empty secret switches the calls of the own frontend off, so a call without the header never matches
+        $test_name = '... and never on a pod without pod secret';
+        $t->assert_false($test_name, server_guard::is_frontend_call('', '', true));
+
+        $test_name = 'the own frontend sends the pod secret and the visitor with each api call';
+        $headers = rest_call::frontend_headers(self::POD_SECRET, users::TEST_USER_ID);
+        $expected = [
+            api::POD_SECRET_HEADER . ': ' . self::POD_SECRET,
+            api::POD_USER_HEADER . ': ' . users::TEST_USER_ID
+        ];
+        $t->assert($test_name, $headers, $expected);
+        $test_name = '... but nothing on a pod without pod secret';
+        $t->assert($test_name, rest_call::frontend_headers('', users::TEST_USER_ID), []);
 
 
         $t->subheader($ts . 'profile privilege escalation');

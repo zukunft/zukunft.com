@@ -76,6 +76,7 @@ include_once test_paths::UNIT . 'lib_tests.php';
 include_once test_paths::UNIT_READ . 'all_unit_read_tests.php';
 include_once test_paths::UNIT_WORKFLOW . 'word_url_tests.php';
 include_once test_paths::UNIT_WRITE . 'horizontal_write_tests.php';
+include_once test_paths::UNIT_WRITE . 'language_write_tests.php';
 
 class all_unit_write_tests extends all_unit_read_tests
 {
@@ -194,6 +195,8 @@ class all_unit_write_tests extends all_unit_read_tests
                 new import_write_tests()->run($t);
                 new xbrl_write_tests()->run($t);
                 new import_upload_write_tests()->run($t);
+                // the translations that are not part of the write test of one object
+                new language_write_tests()->run($t);
                 new export_write_tests()->run($t);
                 // reads the live wikidata and refreshes the captured json of the wikidata cache folder
                 if (INTEGRATION_TEST) {

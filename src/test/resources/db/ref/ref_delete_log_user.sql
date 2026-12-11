@@ -17,7 +17,8 @@ BEGIN
     DELETE
       FROM user_refs
      WHERE ref_id = _ref_id
-       AND user_id = _user_id;
+       AND user_id = _user_id
+       AND language_id = 1;
 
 END
 $$ LANGUAGE plpgsql;
