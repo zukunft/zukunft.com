@@ -17,6 +17,8 @@ zukunft_manage_certbot: false
 # the php extensions of composer.json and the tools of the install
 zukunft_packages:
   - git
+  # needed for become_user postgres, a minimal Debian container has no sudo
+  - sudo
   - unzip
   - composer
   - libapache2-mod-php

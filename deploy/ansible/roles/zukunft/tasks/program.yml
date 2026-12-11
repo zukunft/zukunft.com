@@ -1,20 +1,25 @@
 ---
 - name: Check that no secret contains a # or a line break, because the .env reads everything from a # as a comment
   ansible.builtin.assert:
-    that: item is not search('[#\n]')
+    that:
+      - vars[item] is defined
+      - vars[item] is not search('[#\n]')
     quiet: true
+    fail_msg: "{{ item }} is undefined or contains a # or a line break"
   loop:
-    - "{{ vault_db_password }}"
-    - "{{ vault_server_admin_pw }}"
-    - "{{ vault_server_admin_2_pw | default('') }}"
-    - "{{ vault_server_admin_3_pw | default('') }}"
-    - "{{ vault_admin_pw }}"
-    - "{{ vault_co_admin_pw }}"
-    - "{{ vault_user_pw | default('') }}"
-    - "{{ vault_co_user_pw | default('') }}"
-    - "{{ vault_signup_mail_pw | default('') }}"
-    - "{{ vault_pod_secret }}"
-  no_log: true
+    - vault_db_password
+    - vault_server_admin_pw
+    - vault_server_admin_2_pw
+    - vault_server_admin_3_pw
+    - vault_admin_pw
+    - vault_co_admin_pw
+    - vault_user_pw
+    - vault_co_user_pw
+    - vault_signup_mail_pw
+    - vault_pod_secret
+  when: vars[item] is defined or item in ['vault_db_password', 'vault_server_admin_pw', 'vault_admin_pw', 'vault_co_admin_pw', 'vault_pod_secret']
+  loop_control:
+    label: "{{ item }}"
 
 - name: Check if the program is already cloned
   ansible.builtin.stat:
