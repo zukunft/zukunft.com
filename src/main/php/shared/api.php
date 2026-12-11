@@ -80,6 +80,12 @@ class api
     const string CSRF_TOKEN_HEADER = 'X-CSRF-Token';
     // the key of the anti csrf header in the server vars of php, which is the header name in upper case with HTTP_
     const string CSRF_TOKEN_SERVER_KEY = 'HTTP_X_CSRF_TOKEN';
+    // the http headers with which the own html frontend sends the pod secret of the .env and the id of the visitor
+    // with each api call (see server_guard::from_own_frontend and rest_call::frontend_headers)
+    const string POD_SECRET_HEADER = 'X-Zukunft-Pod-Secret';
+    const string POD_SECRET_SERVER_KEY = 'HTTP_X_ZUKUNFT_POD_SECRET';
+    const string POD_USER_HEADER = 'X-Zukunft-Pod-User';
+    const string POD_USER_SERVER_KEY = 'HTTP_X_ZUKUNFT_POD_USER';
     // the http header with which a client asks for a status line of a slow api call before the answer
     // (see api_status), so that a client that does not read them gets the answer as before
     const string STATUS_HEADER = 'X-Zukunft-Status';

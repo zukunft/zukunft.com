@@ -605,6 +605,10 @@ enum messages: string
     case PHRASE_NAME_NOT_FOUND = 'no word or triple found with the name "'
         . self::VAR_START . self::VAR_NAME . self::VAR_END
         . '"';
+    // e.g. a pinned view of config.yaml whose view the pod does not have, so its static page is not written
+    case VIEW_NAME_NOT_FOUND = 'no view found with the name "'
+        . self::VAR_START . self::VAR_NAME . self::VAR_END
+        . '"';
     case TYPE_CHANGE_NOT_ALLOWED = 'changing the type of the '
         . self::VAR_START . self::VAR_CLASS_NAME . self::VAR_END
         . ' is not allowed for your user profile';
@@ -898,6 +902,14 @@ enum messages: string
         . self::VAR_START . self::VAR_VALUE_CHK . self::VAR_END;
     case XBRL_NO_FACTS = 'no XBRL facts found in the given input';
     case FILE_WRITE_FAILED = 'could not write the file "'
+        . self::VAR_START . self::VAR_FILE_NAME . self::VAR_END
+        . '"';
+    // e.g. the template index.html of the static start pages, without which no start page is written
+    case FILE_READ_FAILED = 'could not read the file "'
+        . self::VAR_START . self::VAR_FILE_NAME . self::VAR_END
+        . '"';
+    // e.g. the outdated short url page of a pinned view that has no target any more
+    case FILE_REMOVE_FAILED = 'could not remove the file "'
         . self::VAR_START . self::VAR_FILE_NAME . self::VAR_END
         . '"';
     case FORMULA_ID_MISSING = 'formula id is missing in the import message '
@@ -4198,8 +4210,8 @@ enum messages: string
     case TRANSLATION_NAME_USED = 'translation_name_used';
 
     // the texts of the static start page of config.yaml, each by its config.yaml key below startup
-    // (test_base::startup_msg_id); config.yaml keeps the English text, which en.yaml repeats, so both are kept in sync;
-    // the pinned views have their name and tooltip in each of their languages in config.yaml (test_base::pinned_views)
+    // (pinned_pages::startup_msg_id); config.yaml keeps the English text, which en.yaml repeats, so both are kept in sync;
+    // the pinned views have their name and tooltip in each of their languages in config.yaml (pinned_pages::pinned_views)
     case STARTUP_WELCOME_TEXT = 'startup_welcome_text';
     case STARTUP_INTRO_LINK = 'startup_intro_link';
     case STARTUP_SEARCH_TEXT = 'startup_search_text';

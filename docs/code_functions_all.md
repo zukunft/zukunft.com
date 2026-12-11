@@ -424,6 +424,7 @@
     \-- needs_ip_update - section for function needs_ip_update not yet defined that it should be load sql in /user/user.
             php
     \-- get - section for function get not yet defined that it should be load sql in /user/user.php
+    \-- is_anonymous_of - section for function is_anonymous_of is expected to be info in /user/user.php
     \-- create_system_user - section for function create_system_user not yet defined that it should be load sql in /user
             /user.php
     \-- diff_msg - section for function diff_msg is expected to be info in /user/user.php
@@ -4892,6 +4893,9 @@
     \-- has_unique_keys
         \-- json_key_scan - report each key that is used twice in one object of a json text,
                  so that the text is not imported
+    \-- major_languages
+        \-- language_list - the major languages for the footer of the static start page: every language but a regional v
+                ariant e.g. en_us
     \-- has_table_ids
         \-- change_field_list - @return bool true if each change field names its table,
                  which the table of a change log row is taken from
@@ -8484,6 +8488,35 @@
     \-- plain_text - section for function plain_text not yet defined that it should be output in /html/pdf_writer.php
     \-- text_width - section for function text_width not yet defined that it should be internal in /html/pdf_writer.php
     \-- text_code - section for function text_code not yet defined that it should be internal in /html/pdf_writer.php
+\-- pinned_pages
+    \-- update - section for function update not yet defined that it should be update in /html/pinned_pages.php
+    \-- urls - section for function urls not yet defined that it should be update in /html/pinned_pages.php
+    \-- pinned_url - section for function pinned_url not yet defined that it should be update in /html/pinned_pages.php
+    \-- pages - section for function pages not yet defined that it should be update in /html/pinned_pages.php
+    \-- outdated_pages - section for function outdated_pages not yet defined that it should be update in /html/pinned_pa
+            ges.php
+    \-- write - section for function write not yet defined that it should be update in /html/pinned_pages.php
+    \-- pinned_views - section for function pinned_views not yet defined that it should be config.yaml in /html/pinned_p
+            ages.php
+    \-- pinned_views_linked - section for function pinned_views_linked not yet defined that it should be config.yaml in 
+            /html/pinned_pages.php
+    \-- pinned_views_in - section for function pinned_views_in not yet defined that it should be config.yaml in /html/pi
+            nned_pages.php
+    \-- pinned_views_active - section for function pinned_views_active not yet defined that it should be config.yaml in 
+            /html/pinned_pages.php
+    \-- pinned_views_inactive - section for function pinned_views_inactive not yet defined that it should be config.yaml
+             in /html/pinned_pages.php
+    \-- pin_languages - section for function pin_languages not yet defined that it should be config.yaml in /html/pinned
+            _pages.php
+    \-- pin_text - section for function pin_text not yet defined that it should be config.yaml in /html/pinned_pages.php
+    \-- pin_is_active - section for function pin_is_active not yet defined that it should be config.yaml in /html/pinned
+            _pages.php
+    \-- pinned_views_all - section for function pinned_views_all not yet defined that it should be config.yaml in /html/
+            pinned_pages.php
+    \-- start_texts - section for function start_texts not yet defined that it should be config.yaml in /html/pinned_pag
+            es.php
+    \-- startup_msg_id - section for function startup_msg_id not yet defined that it should be config.yaml in /html/pinn
+            ed_pages.php
 \-- rest_call
     \-- class_to_api_name - section for function class_to_api_name missing in /html/rest_call.php
     \-- api_call_id - section for function api_call_id missing in /html/rest_call.php
@@ -9441,6 +9474,8 @@
 \-- value_list
     \-- api_mapper - section for function api_mapper is expected to be construct and map in /value/value_list.php
     \-- phrase_list - section for function phrase_list is expected to be cast in /value/value_list.php
+    \-- phrase_list_with_sides - section for function phrase_list_with_sides not yet defined that it should be load in /
+            value/value_list.php
     \-- get_by_names - section for function get_by_names is expected to be set and get in /value/value_list.php
     \-- add - section for function add not yet defined that it should be modify in /value/value_list.php
     \-- add_results - section for function add_results not yet defined that it should be modify in /value/value_list.php
@@ -12278,6 +12313,50 @@
         \-- pdf_writer - add half a line of space e.g. between two entries of a list of texts
     \-- table
         \-- pdf_writer - add a table that is as wide as its texts and scaled down if it is wider than the page
+\-- update
+    \-- update
+        \-- pinned_pages - write the static start pages and the short url pages of the pinned views into the docroot and
+                 remove the
+    \-- urls
+        \-- pinned_pages - the url of a pinned view is the same in every language,
+                 only its name and tooltip are translated
+    \-- pinned_url
+        \-- pinned_pages - @param array $pin the url or the view name and the phrase name of a pinned view of config.yam
+                l
+    \-- pages
+        \-- pinned_pages - @param string $docroot the folder of the static pages with the separator at the end e.g. ROOT
+                _PATH
+    \-- outdated_pages
+        \-- pinned_pages - @param string $docroot the folder of the static pages with the separator at the end e.g. ROOT
+                _PATH
+    \-- write
+        \-- pinned_pages - write the pages and remove the outdated ones; a page that cannot be written is reported with 
+                its path, so that
+\-- config.yaml
+    \-- pinned_views
+        \-- pinned_pages - @param string $lan the code id of the language of the start page e.g. "de"
+    \-- pinned_views_linked
+        \-- pinned_pages - @param array $pin_urls the url of each active pinned view by its url name e.g. of urls()
+    \-- pinned_views_in
+        \-- pinned_pages - @param array $pin_lst the pinned views by url name e.g. of pinned_views_active()
+    \-- pinned_views_active
+        \-- pinned_pages - @return array the pinned views of config.yaml by url name that have a url or a view name,
+                 in any language
+    \-- pinned_views_inactive
+        \-- pinned_pages - @return array the pinned views of config.yaml by url name that have no url and no view name
+    \-- pin_languages
+        \-- pinned_pages - @param array $pin a pinned view of config.yaml
+    \-- pin_text
+        \-- pinned_pages - @param array $pin a pinned view of config.yaml
+    \-- pin_is_active
+        \-- pinned_pages - @param array $pin a pinned view of config.yaml
+    \-- pinned_views_all
+        \-- pinned_pages - @return array the active and the inactive pinned views of config.yaml by url name
+    \-- start_texts
+        \-- pinned_pages - @param string $lan the code id of the language of the texts e.g. "de"
+    \-- startup_msg_id
+        \-- pinned_pages - @param array $keys the config.yaml keys of a text of the start page below startup e.g. ["welc
+                ome text"]
 \-- table
     \-- tr
         \-- change_log_link - @param array $url_arr the url vars of the calling page for the back link of the undo butto

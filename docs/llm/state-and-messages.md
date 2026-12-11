@@ -692,6 +692,19 @@ that names another user by `u` gets its own data, so a foreign id never shows th
 data of another user. Every api call that reads user specific data e.g.
 `phraseData` resolves the data user this way and keys its cache by the data user.
 
+The requesting user of an api call of the own frontend is the visitor of the page
+and not the ip of the pod, from which the call comes without the session of the
+visitor: `rest_call::frontend_headers` sends the `POD_SECRET` of the `.env` and the
+id of the visitor, and `user::get` takes this visitor only if
+`server_guard::from_own_frontend` finds the call from the own pod with the same
+secret; such a call needs no anti csrf token, because the frontend has checked the
+token of the form of the visitor before. Without the secret, e.g. on a pod whose
+`.env` has none, a call of the pod is answered for the anonymous user of the ip of
+the pod, which over the web is never the local admin of the same ip
+(`user::reset_to_anonymous`). The secret is sent only to `THIS_URL`, which must
+therefore be the pod itself and never a proxy of another host
+(docs/llm/log/2026-12-10_pod_secret.md).
+
 The back part (`9`-prefixed params) only names the page to return to, so it is
 no part of the page cache key (`url_var::without_back`): a page called e.g. from
 the start page with the main columns (`…&9m=1&9dlc=2`) is cached once under its

@@ -10,8 +10,11 @@
 # Subcommands:
 #   maintenance-on  <page.html>   copy optional/<page.html> over index.html (backup first)
 #   maintenance-off               restore index.html from the backup
-#   update-program  [git args]    show program_upgrade page, git update, restore
+#   update-program  [git args]    show program_upgrade page, git update, restore,
+#                                 then update-pinned-pages
 #   upgrade-database              show database_upgrade page, run db upgrade, restore
+#   update-pinned-pages           write the start pages e.g. index_de.html and the short
+#                                 url pages e.g. /pv of the pinned views of config.yaml
 #   status                        print whether a maintenance page is currently live
 #
 # The server admin page (http/server_admin.php) calls this via sudo, e.g.
@@ -98,6 +101,18 @@ update_program() {
         composer install --no-dev --no-interaction --prefer-dist
     fi
     log "program update done"
+    # the restore of the site writes the index.html of the repository, so the pinned
+    # views with the ids of this pod are written afterwards and not undone at the exit
+    maintenance_off
+    trap - EXIT
+    update_pinned_pages || die "the program is updated, but not the pages of the pinned views"
+}
+
+# the url of a pinned view needs the ids of the database of this pod, so the pages of
+# the repository are those of the developer pod (see bin/pinned_pages.php)
+update_pinned_pages() {
+    log "updating the pages of the pinned views ..."
+    php "$ROOT/bin/pinned_pages.php"
 }
 
 upgrade_database() {
@@ -116,9 +131,10 @@ case "$cmd" in
     maintenance-off)  maintenance_off ;;
     update-program)   update_program "$@" ;;
     upgrade-database) upgrade_database ;;
+    update-pinned-pages) update_pinned_pages ;;
     status)           status ;;
     *)
-        echo "usage: server_admin.sh {maintenance-on <page.html>|maintenance-off|update-program|upgrade-database|status}" >&2
+        echo "usage: server_admin.sh {maintenance-on <page.html>|maintenance-off|update-program|upgrade-database|update-pinned-pages|status}" >&2
         exit 1
         ;;
 esac

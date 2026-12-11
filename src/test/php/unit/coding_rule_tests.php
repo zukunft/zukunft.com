@@ -63,6 +63,7 @@ include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_HELPER . 'Translator.php';
 include_once html_paths::HTML . 'html_base.php';
 include_once html_paths::HTML . 'markdown.php';
+include_once html_paths::HTML . 'pinned_pages.php';
 // the frontend first, because it loads the web sandbox classes in the order they need
 include_once html_paths::WEB . 'frontend.php';
 include_once html_paths::SANDBOX . 'db_object.php';
@@ -114,6 +115,7 @@ use Zukunft\ZukunftCom\main\php\shared\types\ref_types;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
 use Zukunft\ZukunftCom\main\php\web\html\markdown;
+use Zukunft\ZukunftCom\main\php\web\html\pinned_pages;
 use Zukunft\ZukunftCom\main\php\web\sandbox\db_object as db_object_ui;
 use Zukunft\ZukunftCom\main\php\web\sandbox\sandbox as sandbox_ui;
 use Zukunft\ZukunftCom\main\php\web\sandbox\sandbox_code_id as sandbox_code_id_ui;
@@ -1045,8 +1047,9 @@ class coding_rule_tests
             new ReflectionClass(triples::class)->getConstants(), 'is_string'));
         $known_names = array_flip(array_merge($word_vals, $triple_vals));
         // the block of the texts of a pinned view in a language is named by the code id that its languages list
-        foreach ($t->pinned_views_all() as $pin) {
-            $known_names += array_flip($t->pin_languages($pin));
+        $pin_pag = new pinned_pages();
+        foreach ($pin_pag->pinned_views_all() as $pin) {
+            $known_names += array_flip($pin_pag->pin_languages($pin));
         }
 
         $missing = [];

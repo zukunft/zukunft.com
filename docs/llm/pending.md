@@ -1,123 +1,26 @@
 # pending - list of planned llm prompts with prio 1
 
-## localhost user
-
-### Context
-
-zukunft.com, PHP 8.4 / PostgreSQL. After the recent hardening in
-src/main/php/cfg/user/user.php (the passwordless system admin ip 127.0.0.1 is now
-only honoured when PHP_SAPI == 'cli'), every page on the test server
-neu.zukunft.com fails with "view with id 1 not found".
-
-Root cause chain (confirmed from server logs and code):
-1. The frontend (src/main/php/web/frontend.php) calls the own REST API via
-   http://localhost/api/config/?1=frontend&iw=1&u=<id> and /api/typeLists/?ids=&u=<id>,
-   with HTTP basic auth user "username" (looks like a placeholder).
-2. In the API, user::get() resolves the requesting user by REMOTE_ADDR = 127.0.0.1,
-   finds the local admin row (ip 127.0.0.1), correctly drops it because the request is
-   not CLI (the "ip based access ... blocked" branch, ~line 1770), and continues as an
-   anonymous ip user named "127.0.0.1".
-3. Because id <= 0 it calls save_user($msg) to persist the anonymous ip user.
-4. is_blocked() is true because config.yaml
-   "system configuration > system > pod > permissions > database change > ip user > allowed"
-   is false, so the write fails with msg_id::USER_NO_UPDATE_PRIVILEGES
-   (raised at one of user.php ~2014 / ~2131 / ~3036 / ~3484 — find which one).
-5. get() returns that message as an error, the API answers HTTP 400
-   ("cannot load config; user "127.0.0.1" cannot be updated due to missing privileges
-   of the requesting user 127.0.0.1 ip"), the frontend gets no config and no type
-   lists, hence no views.
-
-The hardening itself is correct and must stay: a web request must never become
-the ip admin, and must never bootstrap the system users.
-
-### Goal
-
-Fix this properly, in two independent parts. Read the relevant code first
-(user::get(), save_user(), is_blocked(), is_ip_user(), save_last_ip(), the api
-config and typeLists controllers, and how frontend.php builds its API calls) and
-show me a short plan before editing.
-
-#### Part 1 — anonymous read access must not depend on a DB write
-- An anonymous ip user that is not allowed to change the database (is_blocked())
-  must still be able to READ: get() must not return an error just because the
-  anonymous user row cannot be stored. Continue with a transient (unsaved),
-  read-only anonymous user and at most log_debug / log_info, not log_err.
-- Decide, and explain, whether the creation of the anonymous ip user row counts as
-  a "database change by an ip user" at all. If the pod config forbids ip user
-  changes, my preference is: no row is written; the user stays transient (id 0).
-  Check every place that assumes the requesting user has id > 0 (config loading
-  with u=, typeLists, user-specific settings, change log) and make them handle the
-  transient anonymous user (falling back to the default / system values).
-- Any actual write attempted by such a user must still be refused with the
-  existing privilege messages (keep the behaviour that
-  src/test/php/unit/user_tests.php:789 tests).
-- save_last_ip() already must not block the login; make sure the same holds here.
-
-#### Part 2 — the frontend must call the API as the real user
-- Right now all web visitors collapse into one user "127.0.0.1" because the
-  frontend calls the API through localhost, and the u=<id> parameter is ignored
-  (and must not simply be trusted, otherwise anyone can impersonate any user).
-- Investigate how the frontend authenticates to the API (the basic auth user
-  "username" looks like an unfilled sample config value) and propose the cleanest
-  option, for example:
-  a) call the API controllers in-process from the frontend instead of over HTTP, or
-  b) forward the visitor's session to the API (session cookie / signed token), or
-  c) a frontend-to-API shared secret plus the session user id, accepted only from
-  127.0.0.1.
-  Recommend one, with the security trade-offs, and implement it only after I
-  confirm.
-- The trailing slash: the frontend calls /api/typeLists?… which Apache 301s to
-  /api/typeLists/?… — use the slash form directly.
-
-#### Out of scope but note it as follow-up tasks (no code change in this branch)
-- sys_log insert fails because sys_log_function_id is null when the function name
-  is not yet in sys_log_function; the logger should resolve or fall back to a fixed
-  id instead of inserting null.
-- The text log fallback writes error.log and sys_log_throttle.json into the parent
-  of http/, i.e. inside the web root; these paths should be configurable and
-  outside the docroot.
-
-### Tests
-- is_cli() is private and keyed on PHP_SAPI; make the SAPI check injectable for
-  tests (e.g. a protected method or a constructor/static override used only by
-  tests) so the web path can be unit tested.
-- Add unit tests: web request from 127.0.0.1 with "ip user > allowed" = false →
-  get() is OK, user is anonymous and transient, no DB write, admin rights not
-  granted; same request with the flag = true → anonymous ip user row is created;
-  CLI request from 127.0.0.1 → system admin as before.
-- Add/extend an API test: /api/config/?1=frontend and /api/typeLists/ return HTTP
-  200 for an anonymous ip user when ip user changes are not allowed.
-- Run the existing unit tests and report the result.
-
-### Code style (mandatory)
-- Single-exit functions: one `$result` variable, one `return $result;` at the end,
-  no early returns.
-- One logic step per line; no dense one-liners or packed ternaries.
-- Keep the existing PHPDoc style; explain the "why" in comments like the
-  surrounding code does.
-
-Work on a new branch, commit Part 1 and Part 2 separately.
-
 ## update pinned pages
 
-create a script that updates the pinned views on the index.html and the index_de.html and the other language views. the script should also update the shortcut urls e.g. zukunft.com/pv . It should be possible to start the script from the admin settings view.
+The script exists (2026-12-11, `docs/llm/log/2026-12-11_pinned_pages.md`): `bin/pinned_pages.php` writes the start
+pages and the short url pages of the pinned views, started as root by `script/server_admin.sh update-pinned-pages` and
+at the end of `update-program`. Still to do, each as its own change with its own log, test run and commit:
 
-## full load on initial setup
-
-the initial setup should run the update of the pinned pages once after the reset db. 
-
-Check which parts of the test.php additional might to the reset_db be needed from test.php similar to the update of the pinned views.
-
-After a successful reset_db and pinned page update run the full load script to fill the database
+1. a job type that runs `server_admin.sh update-pinned-pages` as the web user (the job runner runs as the web user,
+   but the docroot belongs to root), with its sudoers entry next to the two of `script/install.sh` and of the ansible
+   role (`program.yml`), and an api that adds the job for an admin only (`api/job` only changes or cancels a job), with
+   a positive test and a negative test of a normal user
+2. the button "update the pinned pages" in the admin configuration view `admin_config` (view 125, which still shows
+   only the placeholder), which adds the job and shows its state like the other jobs
 
 ## the start view in a language: the table and the chart of `view.php?m=1&dla=table_chart&q=de`
 
 implemented (2026-12-10): the start view finds its phrases by code id (log
 `docs/llm/log/2026-12-10_start_view_code_id.md`), the table joins its two api answers by the phrase id, the explanation
 is in the language of the page and the table and its charts show the names of the phrases of the numbers in the
-language of the page (log `docs/llm/log/2026-12-10_table_join_by_id.md` with the open points); still to do:
-`test/reset_db.php` for the new German names of `start_page/`, then `test/test_part.php` and `test/test.php`, which
-regenerate `use_cases/start_page_details_de.html`; check with the regenerated `list.csv` that a translation moves no id
+language of the page (log `docs/llm/log/2026-12-10_table_join_by_id.md` with the open points); the German names of
+`use_cases/start_page_details_de.html` are regenerated (c907dba2c); still to do: a full `test/test.php` and the check
+with the regenerated `list.csv` that a translation moves no id
 
 the open steps:
 
@@ -320,14 +223,6 @@ create a script that checks if the value in a table matches the result of the li
 `portfolio_split_calculator.json` is added). The remaining steps fix
 src/test/resources/web/html/use_cases/portfolio_split_calculator_js.html and the related reports.
 
-**Decisions of the developer (2026-11-25)**, no open question:
-1. the rounding of a tie: keep the stored numbers, which are just below the tie (e.g. 420.499999), and avoid the
-   rounding noise in the calculation (12 decimals), so that a tie is a tie in all five evaluators
-2. the position of the "Import" button: keep it below Save, as the generated page has it; the sample is not followed
-3. the font of the diagram scale: a monospace font, as in the sample
-4. a deviation that rounds to zero: shown as `0.00`, never as `-0.00`, so without the sign and without the style of
-   a negative number; the sample is not followed in this point
-
 The open tasks in the suggested order, each with its own log section and a run before the next one:
 
 #### 3. the rows of the import of a bank report (step 7 (13))
@@ -362,8 +257,8 @@ use case has it yet.
 #### 5. save FX rates to the database without a full reload and import FX rates
 
 Decisions of the developer (2026-11-29 and 2026-11-30):
-- "Save FX rates" saves the rates to the database and updates the page without a complete reload, if possible;
-  "Download FX" gives the csv of the page without a save
+- "Save FX rates" saves the rates to the database and updates the page without a complete reload, if possible (the
+  save with a reload and "Download FX" are done)
 - "Import FX" reads a csv file in the format of "Download FX",
   `src/test/resources/export/use_cases/portfolio_split_fx_rates_pip.csv`
   (`from_ccy,to_ccy,pip,number,timestamp,source`, the number as the rate per pip units of the foreign currency), on
@@ -783,10 +678,9 @@ adding or changing a verb is at the moment a code change which requires a full t
 
 ## api security
 
-the test that an api change outside of a session is refused and the login link of the calculator editor are done
-(`docs/llm/log/2026-11-28_api_session_relogin.md`); open: a session can only be created either via a proper session
-start via gui or using a predefined api session login that uses e.g. a public / private key pair and other extra
-security
+a session can only be created either via a proper session start via gui or using a predefined api session login that
+uses e.g. a public / private key pair and other extra security (the refused api change outside of a session is done,
+`docs/llm/log/2026-11-28_api_session_relogin.md`)
 
 if done remove this prompt from pending.md
 
@@ -1182,8 +1076,8 @@ the lead checks "view edit" for the "... more" limit only. One phase, three agen
 
 ## view edit
 
-move the entries like 'main + variance' from the '...' menu in the table component to the 'edit icon' menu in the navbar
-if there are more than 5 (config.yaml value) entries in one group show a '... more' entry in the menu
+if there are more than 5 (config.yaml value) entries in one group of the 'edit icon' menu in the navbar show a
+'... more' entry in the menu
 
 ## import / export
 
@@ -1291,8 +1185,8 @@ an old change: the lead fixes it if still open. One phase, five agents in parall
 
 ## use cases
 
-add the company sheet use case and pin it and the CBAM calculation (`use_cases/cbam_calculator.json`) on the start
-page; the two pins of `config.yaml` (startup > pinned views) have an empty view and phrase name
+pin the CBAM calculation (`use_cases/cbam_calculator.json`) on the start page; its pin `cbam` in `config.yaml`
+(startup > pinned views) has an empty view and phrase name
 
 ## clean up
 
@@ -1815,10 +1709,6 @@ add group add, change and del workflows
 
 check if the views_by_id are 'useful'
 
-## admin
-
-add to the admin menu a page that shows the system errors
-
 ## main pages
 
 in the logout page (`system_page::logout_body`) label the back button 'OK' instead of `FORM_FIELD_BACK` and make the
@@ -1955,8 +1845,6 @@ Unused additions in tests: graph_tests.php:60-62 adds $base_url, $
 lan, $url_arr — none used in the file; languages is imported unused in both graph_tests.php and horizontal_ui_tests.php.
 Tooltip regression, visible in base_ui_tests.php:512: the delete title went from delete this formula of scale minute to sec to delete this formula — the object name dropped out of the button title. Intentional?
 Nit: shared/const/words.php:335 inserts SOLUTION after STATEMENT, breaking the alphabetical order of that list.
-docs/llm/pending.md drops the self:: vs $this:: item (correctly — db_object::btn_add
-uses $this::VIEW_ADD_ID) but keeps the AUTO_UPDATE_TEST_FILES item, which is still open per point 1.              
 horizontal_ui_tests:106-111 calls these for many classes but only asserts the icon is present, not the url — so nothing catches it.
 dsp_list () drops the add button on an empty list. $vrb is assigned inside the foreach, so it stays null when there are
 no verbs and the if
@@ -1974,22 +1862,6 @@ sort_by_name ()'s docblock is now false (type_list.php:403). It justifies return
 text_h4 () breaks the pattern of its siblings. text_h1/2/3 pass the matching level as the non-bootstrap tag (H2,H1 / H4,H2 / H5,H3); text_h4 passes self::H6, self::H3, so with UI_USE_BOOTSTRAP = false an h4 renders as <h3>. Invisible today because bootstrap is on — the snapshot correctly shows <h6>.
 The snapshot does not actually exercise sort_by_impact (). Every verb from load_dummy () has impact 0.0, so the short and more versions fall through to the name tie-break and render alphabetically — identical to what sort_by_name () would produce. The new sort is unproven by the committed test; a fixture with distinct impacts (or an assert on sort_by_impact () directly) would close that.
 $url_arr is unused in both verb_list_ui_tests.php:64 and word_list_ui_tests.php:57. Nothing on either page takes one.
-word_list_ui_tests.php / word_list.html are unrelated to this change. The only effect is that the three stylesheet hrefs
-became absolute (http://localhost/…) because $base_url, $lan were added to its html_page_test call. Fine in itself, but
-it is a separate concern riding along — worth a glance that you want it in this commit.
-The component insertion point causes ~1,600 lines of avoidable churn. I placed system title user directly after system
-title user settings, which lands it at component id 98 and shifts every later component id by one:
-unit/component/list.csv 450 changed lines, unit/component_link/list.csv 1,866. Appending both new components at the end
-of their components blocks would have given the same result with a two-line fixture diff. I checked the pinned consts in
-shared/const/components.php — the highest is FORM_PLURAL_ID = 92, below the insertion point, so nothing is silently
-mis-pinned. But if you would rather not carry that renumbering, moving the two definitions to the end of their blocks
-and re-running is cheap now and awkward later.
-Seven user snapshots were renamed, not edited — 74_user.html → 74_user_9.html, and likewise 49, 50, 62, 85, 87, 89. The
-filename carries the dbo id, which is now 9 instead of 0. Correct consequence of user_filled_loaded, but it makes the
-diff read as delete+add; worth confirming the deletions are the paired old files and that the runner's "remove test
-files not used any more" pass did not drop anything else.
-component_types.csv gains a seeded row, so the database needs the new type. I read that as data rather than structure
-and left version.txt alone — your call if it should carry the minor bump plus a db_check step.
 The new component is not wrapped in the row col-md-12 column div — visible in 74_user_9.html: the first four components
 each sit in <div class="row col-md-12">, the fifth does not. Since the request was specifically "in a fixed column",
 this defeats the point of the placement.
@@ -1998,8 +1870,6 @@ The cause is pre-existing, not introduced here: view_exe::show () wraps a row on
 bare $result .= $row; with no div_row (). So the last component of any view has always been unwrapped — in the committed
 snapshot it was user system errors that lacked the div, and now it is the new one. Fixing the flush to use div_row ()
 with the same style resolution would wrap both, and would change the tail of many view snapshots.
-The files also switched from 2-space to 4-space indentation, confirming a different writer than whatever produced the
-committed versions.
 rest_call::api_call ()
 gained $extra_headers for a test-only need. The parameter exists solely so assert_api_get_not_permitted () can send X-Forwarded-For and reach the rejection arm — no production caller passes it. Defensible (the local test runner is an own-pod call, so there is no other way to exercise that branch), but it is production API surface added for a test.
 The two skip-guards in assert_api_get / assert_api_get_by_text got looser. They now also skip when the response lacks an email field. That correctly absorbs the new core-json response when the admin login fails — but it also means a genuine regression that drops the email from the admin response would be silently skipped rather than failing. Narrower would be to check for the msg key or an explicit core-shape match rather than "email missing".
@@ -2020,42 +1890,24 @@ everything — silently correct-looking, easy to get wrong. A
 The per-group cap re-reads the config per section. time_groups () and relevant_phrase_groups () each call configured_limit () for $
 per_group, and group_block () calls it again per group. Correct, just repeated work on a hot path; passing it down with
 the budget would do.
-The word pages moved too — word.html, word_api.html, word_default_word_1/197, word_del, word_edit, value_list.html all
-changed. Expected (the same renderer), but they are the pages to eyeball for over-truncation, since the fixtures there
-are small and now render against a limit of 6 in tests.
 The owner is still not rendered — the task is incomplete. No snapshot anywhere contains ow=. url_mapper::url_par ()
 drops null values,
 so $obj->get_user ()->name () is null when the test url is built, and the system show field owner component renders nothing on both 116_formula_link_1.html and 115_component_1.html. The transport chain exists end to end; the test fixture just never supplies the name.
 view_relation start position is now an empty field. Removing the 'position missing missing' placeholder was right, but test_mappers::view_relation_url doesn't carry url_var::POSITION (and view_relation has no to_url_array override), so 43_view_relation_update_1.html renders the field with no value. Component link works (value="1"), formula link is fully wired. That is exactly the "unexplained asymmetry" the fix-the-pattern rule warns about — one of the three is wired, one reads from an existing url var, one can't.
 Empty "Changes" tab on the formula link page. change_log_table_pure returns a table with when / who / what headers even with zero rows, so tab_box doesn't drop it. 116_formula_link_1.html shows a Changes tab containing only headers.
-Seed component ids shifted. The three new components in base_views.json pushed Cash Flow Statement 344→347 and company with ratios 345→348. list.csv is regenerated and no *_ID const pins either, so nothing broke — reporting it rather than absorbing it silently, as the json rules require.
 Two include_once lines commented out (yours): sandbox_named.php no longer includes its own parent sandbox.php, and type_list.php drops change_table_field.php. Same shape in web/sandbox/sandbox.php, where change_log_list.php is commented out while api_mapper does new change_log_list (). All load today, but each now depends on some other file loading the class first — the same class of fragility as the sandbox_link fatal.
-Minor: $url_arr is declared but unused in source_ui_tests.php and user_ui_tests.php (used 4× in component_ui_tests.php).
+Minor: $url_arr is declared but unused in source_ui_tests.php (used 4× in component_ui_tests.php).
 And code_object_name_exceptions.md grew for formula_link — my test vars $lnk_fld_url, $
 lnk_plain, $lnk_tab — against the rule that the list stays short.
-Not a defect: the coverage doc lists show_link_type, show_order_nbr and link_type as "0 unit test calls". They are tested, but in unit_ui/, which that generator doesn't count.     
-api/ui_config/ui_config.json — timestamp-only diff. Only the header timestamp changed. Consider reverting; it's pure churn.
 load_sql_by_user_value () is public but has no external caller. load_by_user () is the only user. Its sibling load_sql_by_user () is public too, and the test calls it directly, so this matches the local convention — just noting it.
 sort_by_time_and_cut () duplicates the web twin. The frontend web/log/change_log_list already has sort_by_time_and_what () + head (). The two apps are deliberately independent (docs/llm/frontend.md), so this is the accepted pattern rather than a DRY violation — but the backend now sorts and the frontend re-sorts the same list.
 The changes table comment is the load contract. load_by_user () reading 13 tables rests entirely on that comment ("all tables except value and link changes"). If a value change ever lands in changes, it would be listed twice. Not currently possible, but nothing asserts it.
-version.txt correctly untouched — no json format or db structure change.
-Generated docs: code_user_message_exceptions.md only shifts a line number, doesn't grow. code_test_coverage.md adds the three new functions.
 The fold is duplicated verbatim in the backend and the frontend std_table* function. That mirrors the existing prefix-strip duplication rather than adding a new pattern, so it is consistent, but both copies now have to move together.
-Verification: start page and user page render without a fatal; a script replaying both std_table* functions over every row of change_tables.csv shows all fifteen user_values* folding to values while user_value_links, value_ts_data, the change_values_* log tables and the *_standard* tables stay untouched; and a text group id round-trips through the api mapper into …?m=19&id=PmS%2BXk9wQzR0dGVzdA&n=&8n=123456&z=1. No sql fixtures need regenerating — the l2.table_id  filter travels as a bound parameter (= ANY ($
-2) / IN (?)), so the longer list does not change the prepared-statement text. No secrets in the diff.
-A caller I missed, already fixed by you: test_words::zh_full_ui () calls the web word's set_type, so it needed
-user_message_ui not user_message. My caller scan mis-classified it because zh_ui () returns a word_ui. I re-checked —
-that was the only one; every other set_type call is on a backend word, a component, element or sql_db.
-The fixtures are now coherent: component 352 = the new field, link 1013 = verb view position 7, sub-title 8, triples 9 —
-exactly as computed; the api type-list fixtures carry only the new system_show_field_name_in_formulas, none of the old
-colliding name. The verb snapshot's triples are in ascending id order, confirming the tie-break landed.
 change_log_list_word_1.json shifted by +3 (ids 6885→6888 …) — the re-import wrote three more change rows. That fixture
 pins absolute change-log ids, so it will drift on every re-import; not caused by this change, but worth knowing.
 docs/code_user_message_exceptions.md now reports db_object_seq_id.php:350 - user_message $msg = new user_message (),
 instead of the full signature — the generator matches a single line and your reformat of api_json split the signature
 across lines. Cosmetic, but the entry is now less readable than its siblings.
-Checked and clean: no &&/|| in added code, no secrets, includes and use blocks alphabetically placed, log_err only on
-genuine programming-error paths.
 
 Worth deciding
 Button tooltips lost their object detail. formula::btn_edit ()/btn_del () were renamed to *_back, so the formula page
@@ -2064,7 +1916,6 @@ no $explain. Visible in formula.html: title="change formula for scale minute to 
 explain path too.
 api/.htaccess — <FilesMatch
 "^[A-Za-z0-9_]+$"> re-allows every extensionless name under /api, which is what the routes need. Worth noting it also re-allows any other dot-free file that lands there; a tighter alternative is listing the route names, at the cost of maintenance. Your call — the current form is the one I proposed.
-src/test/resources/unit/user/list.csv and api/ui_config/ui_config.json changed too — presumably from a reset_db run; worth a glance that they belong in this commit.
 code_object_name_exceptions.md grows by two: $lst_dbl
 and $lst_empty are added to the verb_list line. Three instances in one scope is a legitimate deviation, but the file is supposed to shrink — $
 vrb_lst, $vrb_lst_dbl, $vrb_lst_empty in the test would keep it flat.
@@ -2164,19 +2015,6 @@ fields impact and inactive as display-only info in the edit view next to the exi
 **next prompt**
 
 **full test run with re-pin: first /test/reset_db.php, then at least twice /test/test.php**
-
-**Prompt:** the word splitter (size S). One agent: "later", the word splitter in `convert_wikipedia_table.php` with a
-positive and a negative test.
-
-## later
-
-add the word splitter to convert_wikipedia_table.php
-
-if done remove this prompt from pending.md
-
-**next prompt**
-
-**full test run: /test/test.php**
 
 **Prompt:** the error limit for independent import entries (size M; re-pin, because the new `config.yaml` key
 becomes a seed word and shifts the ids after it). One agent: "error limit", see `docs/llm/dependent-errors.md` and

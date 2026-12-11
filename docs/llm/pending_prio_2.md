@@ -3722,3 +3722,69 @@ for any number"; a browser then uses the step 1 counted from the shown value, so
 ABB item (section 11 of `docs/llm/log/2026-11-25_csv_child_shares.md`). The fix writes `step="any"` for null in
 `input_number` and in `calculator_json.js limitAttrs`, which changes the snapshots of every page with a number field
 without a step, so it needs its own change with a positive and a negative test.
+
+## the system log insert without the id of the function
+
+Added on 2026-12-10 (task "localhost user", `docs/llm/log/2026-12-10_pod_secret.md`): the insert of a `sys_log` row
+fails, because `sys_log_function_id` is null if the name of the function is not yet a row of `sys_log_function`; the
+logger should add the missing function row or use a fixed id of an unknown function instead of inserting null, with a
+positive and a negative test.
+
+## the text log files inside the web root
+
+Added on 2026-12-10 (task "localhost user"): the fallback of the text log writes `files::ERROR_LOG` and
+`files::SYS_LOG_THROTTLE`, which are built from `ROOT_PATH`, into the folder above `http/`, which is inside the web
+root; the paths should come from the `.env` like the secrets and point outside of the docroot, e.g. one level above
+the web root like the deployed `.env`.
+
+## a signup with a name that looks like an ip
+
+Added on 2026-12-10 (`docs/llm/log/2026-12-10_pod_secret.md`): `user::get` tells the row of the anonymous user of an
+ip from a row with a login by the name, which is the ip for the anonymous user (`user::is_anonymous_of`); a user who
+signs up with a name that is an ip and logs in from this ip would look like the anonymous user of the ip, so the
+signup should refuse a name that is an ip address, with a positive and a negative test.
+
+## the api urls of the test helpers without the trailing slash
+
+Added on 2026-12-10 (`docs/llm/log/2026-12-10_pod_secret.md`): the frontend builds every api url with
+`html_base::url_api`, which ends with the slash, but `test_api::assert_api_get_list`, `test_api::class_to_url`,
+`update_put_write_tests` (the phrase data url) and `test_base::assert_api_get_json` build it without, so the web
+server redirects these calls; the callers of `class_to_url` add the slash in part themselves (`$url . '/'`), so the
+fix changes every caller, and the unused `shared/api::class_to_url` has the same gap.
+
+## the short url page of a pinned view that is removed from config.yaml
+
+Added on 2026-12-11 (`docs/llm/log/2026-12-11_pinned_pages.md`): `pinned_pages::outdated_pages` removes the page of
+an inactive pinned view, which is still in `config.yaml`, but the page of a url name that is removed from `config.yaml`
+stays in the docroot and in the `.htaccess`; the removed url names could be found by the extensionless files of the
+docroot that are no forward page of `api::FORWARD_VIEWS` and no url name of `config.yaml`, with a positive and a
+negative test.
+
+## the pages of the pinned views of a pod in the program update
+
+Added on 2026-12-11 (`docs/llm/log/2026-12-11_pinned_pages.md`): `bin/pinned_pages.php` writes the start pages and the
+short url pages with the ids of the pod, so they differ from the repository; `script/update.sh` stashes them before the
+merge and pops them after it, which leaves a stash entry and a warning if the update changes one of the pages, although
+`server_admin.sh update-program` writes them again right after; `update.sh` could restore these pages from the
+repository before the merge like the maintenance page instead of stashing them.
+
+## the docker install and the test run in the install docs
+
+Added on 2026-12-11 (`docs/llm/log/2026-12-11_initial_setup_full_load.md`): the docker path of `script/install.sh`
+(`installZukunftInDocker`) runs only `reset_db.php`, so a docker pod gets neither the full load nor the pages of the
+pinned views with its own ids (`install_steps_tests` compares only the debian path with the ansible role); and the
+ansible role (`main.yml`, `defaults/main.yml`, `README.md`) says that `test/test.php` recreates the database, which it
+does only on a dev pod (`all_tests::db_reset_allowed`, `RESET_DB` is false for a test pod).
+
+## the 405 of a delete with the pod headers
+
+Added on 2026-12-11 (`docs/llm/log/2026-12-10_pod_secret.md`): on the developer pod a DELETE of `api/word/0` with the
+headers of the own frontend (`rest_call::frontend_headers`, here with a wrong pod secret) gets the status 405 in less
+than a millisecond, so from the web server before php, whereas the same DELETE without the headers gets the 401 of the
+api (`api_tests::run_session_check`); the api itself never answers 405. Until it is reviewed,
+`api_tests::run_own_frontend` allows both 401 and 405 for "... and its change is refused without session"
+(`HTTP_METHOD_NOT_ALLOWED`). To review: compare the answer of both DELETEs with `curl -si` (the `Server:` and `Allow:`
+lines and the body), find the web server rule that refuses the request and decide if a delete of the own frontend
+must reach the api; then the test expects 401 only again. The positive twin "... and its change passes the session
+check" checks only that the answer has no refusal text of the api, so a 405 of the web server would pass it too, and
+it should also check the status.

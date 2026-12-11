@@ -139,7 +139,7 @@ class change_log_list extends ListBase
     {
         $lib = new library();
         $log_class = $lib->class_to_name(change_log_list::class);
-        $url = THIS_URL . url_var::API_PATH . $lib->camelize_ex_1($log_class);
+        $url = new html_base()->url_api($lib->camelize_ex_1($log_class));
         $data = [url_var::USER => $usr_id];
         // one row more than shown, so that the paging footer of the table can tell the user
         // that more changes exist (see tbl_when_who_what)
@@ -196,7 +196,7 @@ class change_log_list extends ListBase
     {
         $lib = new library();
         $log_class = $lib->class_to_name(change_log_list::class);
-        $url = THIS_URL . url_var::API_PATH . $lib->camelize_ex_1($log_class);
+        $url = new html_base()->url_api($lib->camelize_ex_1($log_class));
         $class = $lib->class_to_api_name($class);
         $data = [];
         $data[url_var::LOG_CLASS] = $class;

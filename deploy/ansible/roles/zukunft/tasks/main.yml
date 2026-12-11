@@ -45,3 +45,19 @@
   poll: 60
   when: zukunft_run_tests
   tags: [zukunft, zukunft_tests]
+
+# the full load runs the tests without the database read and write tests again and imports the sample data
+# e.g. the base data of the start page, so only once on a new pod that is tested and never on prod
+- name: Load the full initial setup data, which takes about an hour
+  ansible.builtin.command: php {{ zukunft_www_root }}/test/test_full_load.php
+  async: 7200
+  poll: 60
+  when: zukunft_initial_install and zukunft_run_tests
+  tags: [zukunft, zukunft_tests]
+
+# the last step, because the start pages and the short urls e.g. /pv of the repository link the ids of the
+# developer pod; the program update writes them again (see bin/pinned_pages.php)
+- name: Write the pages of the pinned views with the ids of this pod
+  ansible.builtin.command: "{{ zukunft_www_root }}/script/server_admin.sh update-pinned-pages"
+  when: zukunft_initial_install
+  tags: [zukunft, zukunft_setup]

@@ -585,6 +585,23 @@ class rest_call
     }
 
     /**
+     * the headers with which the own html frontend names the visitor of an api call, because the call comes from the
+     * ip of this pod without the session of the visitor (see server_guard::from_own_frontend)
+     * @param string $pod_secret the pod secret of the .env; empty for a pod without secret, which sends no header
+     * @param int $usr_id the id of the visitor of the page, 0 for none, which the api ignores
+     * @return array the http header lines
+     */
+    static function frontend_headers(string $pod_secret, int $usr_id): array
+    {
+        $result = [];
+        if ($pod_secret != '') {
+            $result[] = api::POD_SECRET_HEADER . ': ' . $pod_secret;
+            $result[] = api::POD_USER_HEADER . ': ' . $usr_id;
+        }
+        return $result;
+    }
+
+    /**
      * execute an api call
      *
      * @param string $method the REST method (GET, POST, PUT or DELETE)
@@ -640,6 +657,9 @@ class rest_call
         if (self::$session_token != '') {
             $headers[] = api::CSRF_TOKEN_HEADER . ': ' . self::$session_token;
         }
+        // the api acts for the visitor of the page and not for the ip of this pod (see server_guard::from_own_frontend)
+        $usr_id = $msg->usr?->id() ?? 0;
+        $headers = array_merge($headers, self::frontend_headers(POD_SECRET, $usr_id));
         // only a page that shows its loading text asks for the status lines of a slow call, so every other
         // call e.g. of a test gets the answer alone
         $with_status = ($ui_sys?->loading_since ?? 0) > 0;
@@ -649,10 +669,6 @@ class rest_call
         if ($headers != []) {
             curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
         }
-
-        // Authentication:
-        curl_setopt($curl, CURLOPT_HTTPAUTH, CURLAUTH_BASIC);
-        curl_setopt($curl, CURLOPT_USERPWD, "username:password");
 
         curl_setopt($curl, CURLOPT_URL, $url);
         curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);

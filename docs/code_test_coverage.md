@@ -13,9 +13,9 @@ src/main/php, api, http or src/test/php calls, for the developer to decide per
 function whether it is removed or kept; a function whose name appears as a quoted
 text may be called by name e.g. as a callable or a property hook and is marked
 
-1925 of 6774 public functions have at least 2 unit test calls; the 4640 functions below do not; the 209 functions of the last section are called nowhere
+1936 of 6798 public functions have at least 2 unit test calls; the 4653 functions below do not; the 209 functions of the last section are called nowhere
 
-## 1798 functions of main backend have no test at all
+## 1799 functions of main backend have no test at all
 
 ```
 \-- application
@@ -1128,7 +1128,9 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- enforce - 0 unit test calls
     \-- enforce_tls - 0 unit test calls
     \-- enforce_user - 0 unit test calls
+    \-- from_own_frontend - 0 unit test calls
     \-- from_own_pod - 0 unit test calls
+    \-- frontend_user_id - 0 unit test calls
     \-- harden_session - 0 unit test calls
     \-- request_is_https - 0 unit test calls
     \-- request_method - 0 unit test calls
@@ -1680,7 +1682,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- get_similar - 0 unit test calls shared by 14 classes
     \-- has_any_user_this_profile - 0 unit test calls
     \-- ip_check - 0 unit test calls
-    \-- is_admin - 0 unit test calls shared by 2 classes
     \-- is_admin_local - 0 unit test calls
     \-- is_normal - 0 unit test calls
     \-- is_profile_valid - 0 unit test calls
@@ -2076,7 +2077,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- id_to_code_id - 0 unit test calls
 ```
 
-## 897 functions of frontend have no test at all
+## 896 functions of frontend have no test at all
 
 ```
 \-- ListBase
@@ -2403,7 +2404,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- theme_style - 0 unit test calls
     \-- tip_with_names - 0 unit test calls
     \-- tr - 0 unit test calls shared by 6 classes
-    \-- url_api - 0 unit test calls
     \-- url_ex - 0 unit test calls
     \-- url_set_par - 0 unit test calls
     \-- url_with_token - 0 unit test calls
@@ -2547,6 +2547,8 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- symbols_of - 0 unit test calls
     \-- tooltip - 0 unit test calls shared by 2 classes
     \-- value_quality_phrases - 0 unit test calls
+\-- pinned_pages
+    \-- pin_text - 0 unit test calls
 \-- ref
     \-- phrase_selector - 0 unit test calls shared by 6 classes
     \-- ref_type_selector - 0 unit test calls shared by 2 classes
@@ -2957,7 +2959,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- form_login - 0 unit test calls
     \-- form_reset - 0 unit test calls
     \-- form_signup - 0 unit test calls
-    \-- is_admin - 0 unit test calls shared by 2 classes
     \-- last_term - 0 unit test calls shared by 2 classes
     \-- name_or_null - 0 unit test calls shared by 7 classes
     \-- navbar_role - 0 unit test calls
@@ -3077,7 +3078,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- time_lst - 0 unit test calls shared by 3 classes
 ```
 
-## 1274 functions of main backend have incomplete tests
+## 1276 functions of main backend have incomplete tests
 
 ```
 \-- change
@@ -3539,6 +3540,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
 \-- language_list
     \-- default_id - 1 unit test calls shared by 46 classes
     \-- load_dummy - 3 unit test calls shared by 37 classes
+    \-- major_languages - 1 unit test calls
 \-- list_db_write
     \-- diff - 4 unit test calls shared by 3 classes
     \-- sql_delete_call_with_par - 1 unit test calls
@@ -3697,7 +3699,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- sql_delete_user_no_log - 1 unit test calls
     \-- table_extension - 5 unit test calls shared by 7 classes
     \-- table_type - 6 unit test calls shared by 5 classes
-    \-- update - 2 unit test calls shared by 5 classes
+    \-- update - 2 unit test calls shared by 6 classes
 \-- result_list
     \-- diff_msg - 49 unit test calls shared by 28 classes
     \-- import_obj - 6 unit test calls shared by 18 classes
@@ -3758,7 +3760,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- tob - 1 unit test calls shared by 3 classes
     \-- translation_fields - 3 unit test calls shared by 5 classes
     \-- type_name - 1 unit test calls shared by 13 classes
-    \-- update - 2 unit test calls shared by 5 classes
+    \-- update - 2 unit test calls shared by 6 classes
     \-- used_by_someone_else - 1 unit test calls shared by 4 classes
     \-- user_overwrites_api_array - 1 unit test calls shared by 2 classes
 \-- sandbox_code_id
@@ -3842,7 +3844,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- sort_by_name - 3 unit test calls shared by 4 classes
     \-- sql_insert - 6 unit test calls shared by 9 classes
     \-- sql_update - 10 unit test calls shared by 8 classes
-    \-- update - 2 unit test calls shared by 5 classes
+    \-- update - 2 unit test calls shared by 6 classes
 \-- sandbox_multi
     \-- can_change - 4 unit test calls shared by 4 classes
     \-- changer - 1 unit test calls shared by 3 classes
@@ -4011,7 +4013,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- set_from - 5 unit test calls shared by 3 classes
     \-- set_join_usr_count_fields - 1 unit test calls
     \-- set_usr_fields - 3 unit test calls shared by 2 classes
-    \-- update - 2 unit test calls shared by 5 classes
+    \-- update - 2 unit test calls shared by 6 classes
 \-- sql_field_list
     \-- add_field - 2 unit test calls shared by 2 classes
     \-- add_value - 1 unit test calls shared by 3 classes
@@ -4247,6 +4249,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- get_code_id - 11 unit test calls shared by 12 classes
     \-- import_mapper - 67 unit test calls shared by 40 classes
     \-- import_obj - 6 unit test calls shared by 18 classes
+    \-- is_admin - 1 unit test calls shared by 2 classes
     \-- is_developer - 2 unit test calls shared by 2 classes
     \-- is_excluded - 8 unit test calls shared by 7 classes
     \-- is_same - 9 unit test calls shared by 15 classes
@@ -4579,7 +4582,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- table_extension - 5 unit test calls shared by 7 classes
 ```
 
-## 566 functions of frontend have incomplete tests
+## 577 functions of frontend have incomplete tests
 
 ```
 \-- ListBase
@@ -4692,7 +4695,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- source_selector - 5 unit test calls shared by 4 classes
     \-- style_selector - 2 unit test calls shared by 4 classes
     \-- to_url_array - 27 unit test calls shared by 14 classes
-    \-- update - 2 unit test calls shared by 5 classes
+    \-- update - 2 unit test calls shared by 6 classes
     \-- url - 5 unit test calls shared by 7 classes
     \-- url_mapper - 44 unit test calls shared by 27 classes
     \-- view_list - 3 unit test calls shared by 4 classes
@@ -4769,6 +4772,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
 \-- html_base
     \-- about_body - 1 unit test calls shared by 2 classes
     \-- form_end - 2 unit test calls shared by 2 classes
+    \-- forward_url_page - 1 unit test calls
     \-- frame_start - 1 unit test calls
     \-- frame_step - 1 unit test calls
     \-- header - 2 unit test calls shared by 7 classes
@@ -4866,6 +4870,15 @@ text may be called by name e.g. as a callable or a property hook and is marked
 \-- phrase_type_list
     \-- default_id - 1 unit test calls shared by 46 classes
     \-- selector - 3 unit test calls shared by 24 classes
+\-- pinned_pages
+    \-- pages - 1 unit test calls
+    \-- pin_languages - 1 unit test calls
+    \-- pinned_views_active - 1 unit test calls
+    \-- pinned_views_all - 1 unit test calls
+    \-- pinned_views_inactive - 1 unit test calls
+    \-- pinned_views_linked - 1 unit test calls
+    \-- update - 2 unit test calls shared by 6 classes
+    \-- urls - 1 unit test calls
 \-- position_type_list
     \-- selector - 3 unit test calls shared by 24 classes
 \-- protection
@@ -5124,6 +5137,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- display - 9 unit test calls shared by 24 classes
     \-- form_edit - 1 unit test calls shared by 2 classes
     \-- get_description - 40 unit test calls shared by 21 classes
+    \-- is_admin - 1 unit test calls shared by 2 classes
     \-- is_developer - 2 unit test calls shared by 2 classes
     \-- is_system - 2 unit test calls shared by 3 classes
     \-- is_unique - 2 unit test calls shared by 4 classes
@@ -5174,6 +5188,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- filter - 3 unit test calls shared by 5 classes
     \-- list - 8 unit test calls shared by 7 classes
     \-- load_by_phr_lst - 9 unit test calls shared by 6 classes
+    \-- phrase_list_with_sides - 1 unit test calls
     \-- sort_by_impact - 2 unit test calls shared by 7 classes
     \-- table - 5 unit test calls shared by 5 classes
 \-- verb
