@@ -63,8 +63,11 @@ $debug = 0;
 // set the path const for the backend and the frontend bootstrap (mirrors test/test_const.php)
 const ROOT_PATH = __DIR__ . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR;
 const PHP_PATH = ROOT_PATH . 'src' . DIRECTORY_SEPARATOR . 'main' . DIRECTORY_SEPARATOR . 'php' . DIRECTORY_SEPARATOR;
+// the frontend path const class reads the global WEB
+const WEB = PHP_PATH . 'web' . DIRECTORY_SEPARATOR;
+const WEB_CONST = WEB . 'const' . DIRECTORY_SEPARATOR;
 include_once PHP_PATH . 'init.php';
-include_once paths::WEB . 'const' . DIRECTORY_SEPARATOR . 'paths.php';
+include_once WEB_CONST . 'paths.php';
 
 include_once paths::MODEL . 'application.php';
 include_once html_paths::LOG_TEXT . 'text_log.php';

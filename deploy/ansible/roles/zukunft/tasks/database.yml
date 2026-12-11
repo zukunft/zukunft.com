@@ -1,4 +1,18 @@
 ---
+# the cluster of a fresh install is not guaranteed to be up yet (container, no systemd, slow start of the package script)
+- name: Ensure the postgres service is running
+  ansible.builtin.service:
+    name: postgresql
+    state: started
+    enabled: true
+  when: zukunft_db == 'postgres'
+
+- name: Wait for the postgres socket
+  ansible.builtin.wait_for:
+    path: /var/run/postgresql/.s.PGSQL.5432
+    timeout: 60
+  when: zukunft_db == 'postgres'
+
 - name: Ensure the zukunft postgres user exists
   become: true
   become_user: postgres
@@ -6,7 +20,7 @@
     name: "{{ zukunft_db_user }}"
     password: "{{ vault_db_password }}"
     role_attr_flags: LOGIN
-  no_log: true
+  no_log: "{{ not (zukunft_show_secrets | default(false) | bool) }}"
   when: zukunft_db == 'postgres'
 
 - name: Ensure the zukunft postgres database exists
