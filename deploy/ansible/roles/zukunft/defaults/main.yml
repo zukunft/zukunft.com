@@ -64,7 +64,7 @@ zukunft_cache_time: "'-1 day'"
 
 # true only for the first run: writes the .env and creates the tables and the initial users
 zukunft_initial_install: false
-# true to allow the initial install on a database that already has tables, which reset_db.php recreates
+# true to allow the initial install on a database that already has tables, which are removed and created again
 zukunft_reset_existing_db: false
 # true to run test/test.php, which recreates the database and takes about an hour; never on prod
 zukunft_run_tests: false

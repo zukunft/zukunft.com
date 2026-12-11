@@ -99,8 +99,9 @@ ansible-playbook -i inventory.ini test.yml --ask-vault-pass -e zukunft_initial_i
 With `zukunft_initial_install` the role writes the `.env` one level above the docroot
 (`/var/www/.env`), creates the tables and the initial users with `test/reset_db.php` and blanks
 the one-time login passwords in the `.env` again. It stops if the database already has tables,
-because `reset_db.php` recreates them; add `-e zukunft_reset_existing_db=true` only to recreate
-a database on purpose. As the last step it writes the start pages e.g. `index_de.html` and the
+because a recreate removes all its data; add `-e zukunft_reset_existing_db=true` only to recreate
+a database on purpose, which then drops all tables (postgres) or the database (mariadb) before `reset_db.php`
+lets the db check set it up again. As the last step it writes the start pages e.g. `index_de.html` and the
 short urls e.g. `/pv` of the pinned views with the ids of the new database
 (`script/server_admin.sh update-pinned-pages`); a program update via the server admin page
 writes them again. `script/install.sh` does the same steps on the server itself.

@@ -44,6 +44,7 @@ use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 use Zukunft\ZukunftCom\main\php\web\html\pinned_pages;
 use Zukunft\ZukunftCom\main\php\web\log_text\text_log;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message as backend_message;
 use Zukunft\ZukunftCom\main\php\web\user\user_message;
 
 // refuse to run via a web request, because the pages are written with the rights of the caller
@@ -95,5 +96,6 @@ if ($msg->is_ok()) {
     $exit_code = PINNED_PAGES_EXIT_ERROR;
 }
 
-$app->end($db_con);
+// the backend closes the connection with its own message object, the frontend one is only for the pages
+$app->end($db_con, new backend_message());
 exit($exit_code);

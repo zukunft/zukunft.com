@@ -76,8 +76,12 @@ global $db_con;
 
 // open database and display header
 $app = new test_app();
+// the start reports 'config is empty' on a pod where the config has not been imported yet, which is the case
+// that this script fixes; a message with an error stops the row mappers (e.g. of the user), so the start gets
+// its own message and the loading and the reports of the tests start with a clean one
+$start_msg = new user_message();
+$db_con = $app->start("unit and integration testing with full data load", $start_msg);
 $msg = new user_message();
-$db_con = $app->start("unit and integration testing with full data load", $msg);
 
 if ($db_con->is_open()) {
 
@@ -97,6 +101,11 @@ if ($db_con->is_open()) {
             $t = new all_tests();
             $t->set_users();
             $t->header('Start zukunft.com tests without database read or write tests');
+
+            // php test/test_full_load.php --data-only skips the tests and only imports the data, e.g. to repair a pod
+            // where a failing test has stopped the script before the import
+            $data_only = in_array('--data-only', $argv ?? [], true);
+            if (!$data_only) {
 
             // login so that the api calls of the test scripts are permitted
             // also on a pod that blocks the changes of a user without login
@@ -140,6 +149,7 @@ if ($db_con->is_open()) {
             } else {
                 $t->dsp_result();
             }
+            }
 
             // additionally load the complete initial setup data into the database
             $t->header('Load the full initial setup data');
@@ -155,8 +165,17 @@ if ($db_con->is_open()) {
         } else {
             echo 'Only admin users are allowed to start the system testing. Login as an admin for system testing.' . "\n";
         }
+    } else {
+        echo 'The full data load has not been started, because no user could be loaded: ' . $result
+            . ' / user id ' . $start_usr->id . ' name "' . $start_usr->name . '" ip "' . $start_usr->ip_addr . '"'
+            . ' / ' . $msg->all_message_text() . "\n";
     }
 
     // Closing connection
     $app->end($db_con, false);
+} else {
+    // never end silently, because the setup would continue without the sample data
+    echo 'The full data load has not been started, because the database connection could not be opened: '
+        . $start_msg->all_message_text() . "\n";
+    exit(1);
 }

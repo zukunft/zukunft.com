@@ -42,6 +42,7 @@ use Zukunft\ZukunftCom\main\php\cfg\application;
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 use Zukunft\ZukunftCom\main\php\cfg\system\job_runner;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 
 // refuse to run via a web request; the dispatcher may only be started from the command line
 if (PHP_SAPI !== 'cli') {
@@ -69,13 +70,15 @@ $db_con = $app->start('job_runner', false, true);
 // execute the due jobs as the system user and report the result to systemd via the exit code
 $usr = user::system();
 $job_run = new job_runner($usr);
+// the messages of the run, which the job runner and the end of the script report to the system user
+$msg = new user_message($usr);
 try {
-    $exit_code = $job_run->run();
+    $exit_code = $job_run->run($msg);
 } catch (Throwable $e) {
     log_err('job_runner run failed: ' . $e->getMessage(), 'bin/job_runner');
     fwrite(STDERR, 'job_runner run failed: ' . $e->getMessage() . PHP_EOL);
     $exit_code = job_runner::EXIT_ERROR;
 }
 
-$app->end($db_con);
+$app->end($db_con, $msg);
 exit($exit_code);
