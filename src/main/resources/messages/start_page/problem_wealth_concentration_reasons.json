@@ -24,13 +24,73 @@
       "name": "bottom"
     },
     {
-      "name": "10"
+      "name": "10",
+      "translations": {
+        "de": {
+          "name": "10"
+        },
+        "it": {
+          "name": "10"
+        },
+        "fr": {
+          "name": "10"
+        },
+        "es": {
+          "name": "10"
+        },
+        "zh": {
+          "name": "10"
+        },
+        "ar": {
+          "name": "10"
+        }
+      }
     },
     {
-      "name": "50"
+      "name": "50",
+      "translations": {
+        "de": {
+          "name": "50"
+        },
+        "it": {
+          "name": "50"
+        },
+        "fr": {
+          "name": "50"
+        },
+        "es": {
+          "name": "50"
+        },
+        "zh": {
+          "name": "50"
+        },
+        "ar": {
+          "name": "50"
+        }
+      }
     },
     {
-      "name": "0.01"
+      "name": "0.01",
+      "translations": {
+        "de": {
+          "name": "0.01"
+        },
+        "it": {
+          "name": "0.01"
+        },
+        "fr": {
+          "name": "0.01"
+        },
+        "es": {
+          "name": "0.01"
+        },
+        "zh": {
+          "name": "0.01"
+        },
+        "ar": {
+          "name": "0.01"
+        }
+      }
     },
     {
       "name": "growth"
@@ -52,7 +112,33 @@
     },
     {
       "name": "spell",
-      "description": "a period of time with a certain state e.g. a growth spell is a period of sustained economic growth that starts with an upbreak and ends with a downbreak of the growth"
+      "description": "a period of time with a certain state e.g. a growth spell is a period of sustained economic growth that starts with an upbreak and ends with a downbreak of the growth",
+      "translations": {
+        "de": {
+          "name": "Phase",
+          "description": "ein Zeitraum mit einem bestimmten Zustand, z. B. ist eine Wachstumsphase ein Zeitraum anhaltenden Wirtschaftswachstums, der mit einem Aufwärtsbruch beginnt und mit einem Abwärtsbruch des Wachstums endet"
+        },
+        "it": {
+          "name": "fase",
+          "description": "un periodo di tempo con un determinato stato, ad es. una fase di crescita è un periodo di crescita economica sostenuta che inizia con una rottura verso l'alto e termina con una rottura verso il basso della crescita"
+        },
+        "fr": {
+          "name": "épisode",
+          "description": "une période avec un état donné, p. ex. un épisode de croissance est une période de croissance économique soutenue qui commence par une rupture à la hausse et se termine par une rupture à la baisse de la croissance"
+        },
+        "es": {
+          "name": "episodio",
+          "description": "un período de tiempo con un estado determinado, p. ej., un episodio de crecimiento es un período de crecimiento económico sostenido que comienza con una ruptura al alza y termina con una ruptura a la baja del crecimiento"
+        },
+        "zh": {
+          "name": "时期",
+          "description": "具有某种状态的一段时间，例如增长时期是一段持续的经济增长时期，以增长的向上突破开始，以增长的向下突破结束"
+        },
+        "ar": {
+          "name": "فترة",
+          "description": "فترة زمنية ذات حالة معينة، مثلاً فترة النمو هي فترة من النمو الاقتصادي المستدام تبدأ بانكسار صعودي وتنتهي بانكسار هبوطي للنمو"
+        }
+      }
     },
     {
       "name": "duration"
@@ -74,13 +160,79 @@
     },
     {
       "name": "offshore",
-      "description": "held in a tax haven outside of the country of residence of the owner"
+      "description": "held in a tax haven outside of the country of residence of the owner",
+      "translations": {
+        "de": {
+          "name": "offshore",
+          "description": "in einer Steueroase außerhalb des Wohnsitzlandes des Eigentümers gehalten"
+        },
+        "it": {
+          "name": "offshore",
+          "description": "detenuto in un paradiso fiscale al di fuori del paese di residenza del proprietario"
+        },
+        "fr": {
+          "name": "offshore",
+          "description": "détenu dans un paradis fiscal en dehors du pays de résidence du propriétaire"
+        },
+        "es": {
+          "name": "offshore",
+          "description": "mantenido en un paraíso fiscal fuera del país de residencia del propietario"
+        },
+        "zh": {
+          "name": "离岸",
+          "description": "持有于所有者居住国以外的避税天堂中"
+        },
+        "ar": {
+          "name": "خارجي",
+          "description": "محتفظ به في ملاذ ضريبي خارج بلد إقامة المالك"
+        }
+      }
     },
     {
-      "name": "untaxed"
+      "name": "untaxed",
+      "translations": {
+        "de": {
+          "name": "unversteuert"
+        },
+        "it": {
+          "name": "non tassato"
+        },
+        "fr": {
+          "name": "non imposé"
+        },
+        "es": {
+          "name": "no gravado"
+        },
+        "zh": {
+          "name": "未纳税"
+        },
+        "ar": {
+          "name": "غير خاضع للضريبة"
+        }
+      }
     },
     {
-      "name": "billionaire"
+      "name": "billionaire",
+      "translations": {
+        "de": {
+          "name": "Milliardär"
+        },
+        "it": {
+          "name": "miliardario"
+        },
+        "fr": {
+          "name": "milliardaire"
+        },
+        "es": {
+          "name": "multimillonario"
+        },
+        "zh": {
+          "name": "亿万富翁"
+        },
+        "ar": {
+          "name": "ملياردير"
+        }
+      }
     },
     {
       "name": "capture"
@@ -89,7 +241,27 @@
       "name": "political"
     },
     {
-      "name": "elite"
+      "name": "elite",
+      "translations": {
+        "de": {
+          "name": "Elite"
+        },
+        "it": {
+          "name": "élite"
+        },
+        "fr": {
+          "name": "élite"
+        },
+        "es": {
+          "name": "élite"
+        },
+        "zh": {
+          "name": "精英"
+        },
+        "ar": {
+          "name": "نخبة"
+        }
+      }
     },
     {
       "name": "economic"
@@ -107,17 +279,89 @@
       "name": "mobility"
     },
     {
-      "name": "elasticity"
+      "name": "elasticity",
+      "translations": {
+        "de": {
+          "name": "Elastizität",
+          "description": "die Fähigkeit eines Werkstoffs, nach einer Verformung in seine Form zurückzukehren"
+        },
+        "it": {
+          "name": "elasticità",
+          "description": "la capacità di un materiale di tornare alla propria forma dopo una deformazione"
+        },
+        "fr": {
+          "name": "élasticité",
+          "description": "la capacité d'un matériau à reprendre sa forme après une déformation"
+        },
+        "es": {
+          "name": "elasticidad",
+          "description": "la capacidad de un material de recuperar su forma tras una deformación"
+        },
+        "zh": {
+          "name": "弹性",
+          "description": "材料在变形后恢复原状的能力"
+        },
+        "ar": {
+          "name": "مرونة",
+          "description": "قدرة المادة على العودة إلى شكلها بعد التشوه"
+        }
+      }
     },
     {
       "name": "earnings"
     },
     {
-      "name": "intergenerational"
+      "name": "intergenerational",
+      "translations": {
+        "de": {
+          "name": "intergenerationell"
+        },
+        "it": {
+          "name": "intergenerazionale"
+        },
+        "fr": {
+          "name": "intergénérationnel"
+        },
+        "es": {
+          "name": "intergeneracional"
+        },
+        "zh": {
+          "name": "代际"
+        },
+        "ar": {
+          "name": "بين الأجيال"
+        }
+      }
     },
     {
       "name": "numeracy",
-      "description": "the ability to use, interpret and communicate mathematical information e.g. as measured by the OECD Survey of Adult Skills (PIAAC)"
+      "description": "the ability to use, interpret and communicate mathematical information e.g. as measured by the OECD Survey of Adult Skills (PIAAC)",
+      "translations": {
+        "de": {
+          "name": "alltagsmathematische Kompetenz",
+          "description": "die Fähigkeit, mathematische Informationen zu nutzen, zu interpretieren und zu kommunizieren, z. B. gemessen durch die OECD-Erhebung über die Kompetenzen Erwachsener (PIAAC)"
+        },
+        "it": {
+          "name": "competenza matematica",
+          "description": "la capacità di usare, interpretare e comunicare informazioni matematiche, ad es. come misurata dall'Indagine OCSE sulle competenze degli adulti (PIAAC)"
+        },
+        "fr": {
+          "name": "numératie",
+          "description": "la capacité d'utiliser, d'interpréter et de communiquer des informations mathématiques, p. ex. telle que mesurée par l'Enquête de l'OCDE sur les compétences des adultes (PIAAC)"
+        },
+        "es": {
+          "name": "competencia matemática",
+          "description": "la capacidad de usar, interpretar y comunicar información matemática, p. ej., según la mide la Encuesta de Competencias de la Población Adulta de la OCDE (PIAAC)"
+        },
+        "zh": {
+          "name": "数学素养",
+          "description": "使用、解释和交流数学信息的能力，例如由经合组织成人技能调查（PIAAC）所测量的能力"
+        },
+        "ar": {
+          "name": "الإلمام بالحساب",
+          "description": "القدرة على استخدام المعلومات الرياضية وتفسيرها وإيصالها، مثلاً كما يقيسها مسح منظمة التعاون الاقتصادي والتنمية لمهارات البالغين (PIAAC)"
+        }
+      }
     },
     {
       "name": "score"
@@ -138,7 +382,27 @@
       "name": "deaths"
     },
     {
-      "name": "adult"
+      "name": "adult",
+      "translations": {
+        "de": {
+          "name": "Erwachsener"
+        },
+        "it": {
+          "name": "adulto"
+        },
+        "fr": {
+          "name": "adulte"
+        },
+        "es": {
+          "name": "adulto"
+        },
+        "zh": {
+          "name": "成年人"
+        },
+        "ar": {
+          "name": "بالغ"
+        }
+      }
     },
     {
       "name": "person"
@@ -175,7 +439,33 @@
     },
     {
       "name": "Scandinavia",
-      "description": "Norway, Sweden and Denmark"
+      "description": "Norway, Sweden and Denmark",
+      "translations": {
+        "de": {
+          "name": "Skandinavien",
+          "description": "Norwegen, Schweden und Dänemark"
+        },
+        "it": {
+          "name": "Scandinavia",
+          "description": "Norvegia, Svezia e Danimarca"
+        },
+        "fr": {
+          "name": "Scandinavie",
+          "description": "Norvège, Suède et Danemark"
+        },
+        "es": {
+          "name": "Escandinavia",
+          "description": "Noruega, Suecia y Dinamarca"
+        },
+        "zh": {
+          "name": "斯堪的纳维亚",
+          "description": "挪威、瑞典和丹麦"
+        },
+        "ar": {
+          "name": "إسكندنافيا",
+          "description": "النرويج والسويد والدنمارك"
+        }
+      }
     },
     {
       "name": "United States"
@@ -184,13 +474,53 @@
       "name": "United Kingdom"
     },
     {
-      "name": "Mexico"
+      "name": "Mexico",
+      "translations": {
+        "de": {
+          "name": "Mexiko"
+        },
+        "it": {
+          "name": "Messico"
+        },
+        "fr": {
+          "name": "Mexique"
+        },
+        "es": {
+          "name": "México"
+        },
+        "zh": {
+          "name": "墨西哥"
+        },
+        "ar": {
+          "name": "المكسيك"
+        }
+      }
     },
     {
       "name": "Japan"
     },
     {
-      "name": "Denmark"
+      "name": "Denmark",
+      "translations": {
+        "de": {
+          "name": "Dänemark"
+        },
+        "it": {
+          "name": "Danimarca"
+        },
+        "fr": {
+          "name": "Danemark"
+        },
+        "es": {
+          "name": "Dinamarca"
+        },
+        "zh": {
+          "name": "丹麦"
+        },
+        "ar": {
+          "name": "الدنمارك"
+        }
+      }
     },
     {
       "name": "1990",
@@ -254,40 +584,178 @@
       "name": "10 percent",
       "from": "10",
       "verb": "times",
-      "to": "percent"
+      "to": "percent",
+      "translations": {
+        "de": {
+          "name": "10 Prozent"
+        },
+        "it": {
+          "name": "10 percento"
+        },
+        "fr": {
+          "name": "10 pour cent"
+        },
+        "es": {
+          "name": "10 por ciento"
+        },
+        "zh": {
+          "name": "10%"
+        },
+        "ar": {
+          "name": "10 في المئة"
+        }
+      }
     },
     {
       "name": "50 percent",
       "from": "50",
       "verb": "times",
-      "to": "percent"
+      "to": "percent",
+      "translations": {
+        "de": {
+          "name": "50 Prozent"
+        },
+        "it": {
+          "name": "50 percento"
+        },
+        "fr": {
+          "name": "50 pour cent"
+        },
+        "es": {
+          "name": "50 por ciento"
+        },
+        "zh": {
+          "name": "50%"
+        },
+        "ar": {
+          "name": "50 في المئة"
+        }
+      }
     },
     {
       "name": "0.01 percent",
       "from": "0.01",
       "verb": "times",
-      "to": "percent"
+      "to": "percent",
+      "translations": {
+        "de": {
+          "name": "0,01 Prozent"
+        },
+        "it": {
+          "name": "0,01 percento"
+        },
+        "fr": {
+          "name": "0,01 pour cent"
+        },
+        "es": {
+          "name": "0,01 por ciento"
+        },
+        "zh": {
+          "name": "0.01%"
+        },
+        "ar": {
+          "name": "0.01 في المئة"
+        }
+      }
     },
     {
       "name": "top 10 percent",
       "from": "10 percent",
       "verb": "kind of",
       "to": "top",
-      "description": "the richest 10 percent of the adults of a population"
+      "description": "the richest 10 percent of the adults of a population",
+      "translations": {
+        "de": {
+          "name": "oberste 10 Prozent",
+          "description": "die reichsten 10 Prozent der Erwachsenen einer Bevölkerung"
+        },
+        "it": {
+          "name": "10 percento superiore",
+          "description": "il 10 percento più ricco degli adulti di una popolazione"
+        },
+        "fr": {
+          "name": "10 pour cent supérieurs",
+          "description": "les 10 pour cent les plus riches des adultes d'une population"
+        },
+        "es": {
+          "name": "10 por ciento superior",
+          "description": "el 10 por ciento más rico de los adultos de una población"
+        },
+        "zh": {
+          "name": "前10%",
+          "description": "人口中最富有的 10% 的成年人"
+        },
+        "ar": {
+          "name": "أعلى 10 في المئة",
+          "description": "أغنى 10 في المئة من البالغين في مجموعة سكانية"
+        }
+      }
     },
     {
       "name": "bottom 50 percent",
       "from": "50 percent",
       "verb": "kind of",
       "to": "bottom",
-      "description": "the poorer half of the adults of a population"
+      "description": "the poorer half of the adults of a population",
+      "translations": {
+        "de": {
+          "name": "untere 50 Prozent",
+          "description": "die ärmere Hälfte der Erwachsenen einer Bevölkerung"
+        },
+        "it": {
+          "name": "50 percento inferiore",
+          "description": "la metà più povera degli adulti di una popolazione"
+        },
+        "fr": {
+          "name": "50 pour cent inférieurs",
+          "description": "la moitié la plus pauvre des adultes d'une population"
+        },
+        "es": {
+          "name": "50 por ciento inferior",
+          "description": "la mitad más pobre de los adultos de una población"
+        },
+        "zh": {
+          "name": "后50%",
+          "description": "人口中较贫穷的一半成年人"
+        },
+        "ar": {
+          "name": "أدنى 50 في المئة",
+          "description": "النصف الأفقر من البالغين في مجموعة سكانية"
+        }
+      }
     },
     {
       "name": "top 0.01 percent",
       "from": "0.01 percent",
       "verb": "kind of",
       "to": "top",
-      "description": "the richest 0.01 percent of the households of a population"
+      "description": "the richest 0.01 percent of the households of a population",
+      "translations": {
+        "de": {
+          "name": "oberste 0,01 Prozent",
+          "description": "die reichsten 0,01 Prozent der Haushalte einer Bevölkerung"
+        },
+        "it": {
+          "name": "0,01 percento superiore",
+          "description": "lo 0,01 percento più ricco delle famiglie di una popolazione"
+        },
+        "fr": {
+          "name": "0,01 pour cent supérieurs",
+          "description": "les 0,01 pour cent les plus riches des ménages d'une population"
+        },
+        "es": {
+          "name": "0,01 por ciento superior",
+          "description": "el 0,01 por ciento más rico de los hogares de una población"
+        },
+        "zh": {
+          "name": "前0.01%",
+          "description": "人口中最富有的 0.01% 的家庭"
+        },
+        "ar": {
+          "name": "أعلى 0.01 في المئة",
+          "description": "أغنى 0.01 في المئة من الأسر في مجموعة سكانية"
+        }
+      }
     },
     {
       "name": "wealth distribution",
@@ -300,7 +768,33 @@
       "from": "growth",
       "verb": "of",
       "to": "wealth",
-      "description": "the increase of the wealth of a group of people e.g. of the billionaires"
+      "description": "the increase of the wealth of a group of people e.g. of the billionaires",
+      "translations": {
+        "de": {
+          "name": "Vermögenswachstum",
+          "description": "die Zunahme des Vermögens einer Personengruppe, z. B. der Milliardäre"
+        },
+        "it": {
+          "name": "crescita della ricchezza",
+          "description": "l'aumento della ricchezza di un gruppo di persone, ad es. dei miliardari"
+        },
+        "fr": {
+          "name": "croissance de la richesse",
+          "description": "l'augmentation de la richesse d'un groupe de personnes, p. ex. des milliardaires"
+        },
+        "es": {
+          "name": "crecimiento de la riqueza",
+          "description": "el aumento de la riqueza de un grupo de personas, p. ej., de los multimillonarios"
+        },
+        "zh": {
+          "name": "财富增长",
+          "description": "一群人的财富增加，例如亿万富翁的财富增加"
+        },
+        "ar": {
+          "name": "نمو الثروة",
+          "description": "زيادة ثروة مجموعة من الأشخاص، مثلاً ثروة المليارديرات"
+        }
+      }
     },
     {
       "name": "growth loss",
@@ -312,6 +806,26 @@
         "de": {
           "name": "Wachstumsverlust",
           "description": "das Wachstum des BIP pro Kopf, das gegenüber einem Vergleichsfall ohne die Ursache verloren geht"
+        },
+        "it": {
+          "name": "perdita di crescita",
+          "description": "la crescita del PIL pro capite che va persa rispetto a uno scenario controfattuale senza la causa"
+        },
+        "fr": {
+          "name": "perte de croissance",
+          "description": "la croissance du PIB par habitant qui est perdue par rapport à un scénario contrefactuel sans la cause"
+        },
+        "es": {
+          "name": "pérdida de crecimiento",
+          "description": "el crecimiento del PIB per cápita que se pierde en comparación con un escenario contrafactual sin la causa"
+        },
+        "zh": {
+          "name": "增长损失",
+          "description": "与不存在该原因的反事实情形相比所损失的人均国内生产总值增长"
+        },
+        "ar": {
+          "name": "خسارة النمو",
+          "description": "نمو نصيب الفرد من الناتج المحلي الإجمالي الذي يُفقد مقارنةً بسيناريو افتراضي من دون السبب"
         }
       }
     },
@@ -326,20 +840,92 @@
       "from": "spell",
       "verb": "of",
       "to": "growth",
-      "description": "a period of sustained economic growth, from a break upwards in the growth trend to the next break downwards"
+      "description": "a period of sustained economic growth, from a break upwards in the growth trend to the next break downwards",
+      "translations": {
+        "de": {
+          "name": "Wachstumsphase",
+          "description": "ein Zeitraum anhaltenden Wirtschaftswachstums, von einem Bruch nach oben im Wachstumstrend bis zum nächsten Bruch nach unten"
+        },
+        "it": {
+          "name": "fase di crescita",
+          "description": "un periodo di crescita economica sostenuta, da una rottura verso l'alto nella tendenza della crescita alla successiva rottura verso il basso"
+        },
+        "fr": {
+          "name": "épisode de croissance",
+          "description": "une période de croissance économique soutenue, d'une rupture à la hausse de la tendance de croissance à la rupture à la baisse suivante"
+        },
+        "es": {
+          "name": "episodio de crecimiento",
+          "description": "un período de crecimiento económico sostenido, desde una ruptura al alza en la tendencia de crecimiento hasta la siguiente ruptura a la baja"
+        },
+        "zh": {
+          "name": "增长时期",
+          "description": "一段持续的经济增长时期，从增长趋势的一次向上突破到下一次向下突破"
+        },
+        "ar": {
+          "name": "فترة النمو",
+          "description": "فترة من النمو الاقتصادي المستدام، من انكسار صعودي في اتجاه النمو إلى الانكسار الهبوطي التالي"
+        }
+      }
     },
     {
       "name": "growth spell duration",
       "from": "duration",
       "verb": "of",
-      "to": "growth spell"
+      "to": "growth spell",
+      "translations": {
+        "de": {
+          "name": "Dauer der Wachstumsphase"
+        },
+        "it": {
+          "name": "durata della fase di crescita"
+        },
+        "fr": {
+          "name": "durée de l'épisode de croissance"
+        },
+        "es": {
+          "name": "duración del episodio de crecimiento"
+        },
+        "zh": {
+          "name": "增长时期持续时间"
+        },
+        "ar": {
+          "name": "مدة فترة النمو"
+        }
+      }
     },
     {
       "name": "growth spell duration change",
       "from": "change",
       "verb": "of",
       "to": "growth spell duration",
-      "description": "the change of the expected length of a growth spell; a shorter spell is negative"
+      "description": "the change of the expected length of a growth spell; a shorter spell is negative",
+      "translations": {
+        "de": {
+          "name": "Veränderung der Dauer der Wachstumsphase",
+          "description": "die Veränderung der erwarteten Länge einer Wachstumsphase; eine kürzere Phase ist negativ"
+        },
+        "it": {
+          "name": "variazione della durata della fase di crescita",
+          "description": "la variazione della durata attesa di una fase di crescita; una fase più breve è negativa"
+        },
+        "fr": {
+          "name": "variation de la durée de l'épisode de croissance",
+          "description": "la variation de la durée attendue d'un épisode de croissance ; un épisode plus court est négatif"
+        },
+        "es": {
+          "name": "variación de la duración del episodio de crecimiento",
+          "description": "la variación de la duración esperada de un episodio de crecimiento; un episodio más corto es negativo"
+        },
+        "zh": {
+          "name": "增长时期持续时间变化",
+          "description": "增长时期预期长度的变化；较短的时期为负值"
+        },
+        "ar": {
+          "name": "تغير مدة فترة النمو",
+          "description": "تغير الطول المتوقع لفترة النمو؛ الفترة الأقصر سالبة"
+        }
+      }
     },
     {
       "name": "tax evasion",
@@ -352,54 +938,250 @@
       "from": "avoidance",
       "verb": "of",
       "to": "tax",
-      "description": "the reduction of the taxes paid by legal or grey-zone means e.g. by holding the wealth in shell companies that do not pay out income"
+      "description": "the reduction of the taxes paid by legal or grey-zone means e.g. by holding the wealth in shell companies that do not pay out income",
+      "translations": {
+        "de": {
+          "name": "Steuervermeidung",
+          "description": "die Verringerung der gezahlten Steuern mit legalen Mitteln oder Mitteln der Grauzone, z. B. indem das Vermögen in Briefkastenfirmen gehalten wird, die kein Einkommen ausschütten"
+        },
+        "it": {
+          "name": "elusione fiscale",
+          "description": "la riduzione delle imposte pagate con mezzi legali o da zona grigia, ad es. detenendo la ricchezza in società di comodo che non distribuiscono reddito"
+        },
+        "fr": {
+          "name": "évitement fiscal",
+          "description": "la réduction des impôts payés par des moyens légaux ou relevant de la zone grise, p. ex. en détenant la richesse dans des sociétés écrans qui ne distribuent pas de revenu"
+        },
+        "es": {
+          "name": "elusión fiscal",
+          "description": "la reducción de los impuestos pagados por medios legales o de zona gris, p. ej., manteniendo la riqueza en sociedades pantalla que no distribuyen ingresos"
+        },
+        "zh": {
+          "name": "避税",
+          "description": "通过合法或灰色地带的手段减少所缴纳的税款，例如将财富存放在不分配收入的空壳公司中"
+        },
+        "ar": {
+          "name": "تجنب ضريبي",
+          "description": "تخفيض الضرائب المدفوعة بوسائل قانونية أو بوسائل من المنطقة الرمادية، مثلاً بالاحتفاظ بالثروة في شركات وهمية لا توزع دخلاً"
+        }
+      }
     },
     {
       "name": "tax rate",
       "from": "rate",
       "verb": "of",
-      "to": "tax"
+      "to": "tax",
+      "translations": {
+        "de": {
+          "name": "Steuersatz"
+        },
+        "it": {
+          "name": "aliquota fiscale"
+        },
+        "fr": {
+          "name": "taux d'imposition"
+        },
+        "es": {
+          "name": "tasa impositiva"
+        },
+        "zh": {
+          "name": "税率"
+        },
+        "ar": {
+          "name": "معدل الضريبة"
+        }
+      }
     },
     {
       "name": "effective tax rate",
       "from": "tax rate",
       "verb": "kind of",
       "to": "effective",
-      "description": "the taxes actually paid as share of the tax base e.g. the personal taxes of a billionaire as share of the wealth"
+      "description": "the taxes actually paid as share of the tax base e.g. the personal taxes of a billionaire as share of the wealth",
+      "translations": {
+        "de": {
+          "name": "effektiver Steuersatz",
+          "description": "die tatsächlich gezahlten Steuern als Anteil an der Bemessungsgrundlage, z. B. die persönlichen Steuern eines Milliardärs als Anteil am Vermögen"
+        },
+        "it": {
+          "name": "aliquota fiscale effettiva",
+          "description": "le imposte effettivamente pagate come quota della base imponibile, ad es. le imposte personali di un miliardario come quota della ricchezza"
+        },
+        "fr": {
+          "name": "taux d'imposition effectif",
+          "description": "les impôts effectivement payés en part de l'assiette fiscale, p. ex. les impôts personnels d'un milliardaire en part de la richesse"
+        },
+        "es": {
+          "name": "tasa impositiva efectiva",
+          "description": "los impuestos efectivamente pagados como proporción de la base imponible, p. ej., los impuestos personales de un multimillonario como proporción de la riqueza"
+        },
+        "zh": {
+          "name": "实际税率",
+          "description": "实际缴纳的税款占税基的比例，例如亿万富翁的个人税款占其财富的比例"
+        },
+        "ar": {
+          "name": "معدل الضريبة الفعلي",
+          "description": "الضرائب المدفوعة فعلياً كنسبة من الوعاء الضريبي، مثلاً الضرائب الشخصية لملياردير كنسبة من الثروة"
+        }
+      }
     },
     {
       "name": "offshore wealth",
       "from": "wealth",
       "verb": "kind of",
       "to": "offshore",
-      "description": "the financial wealth of households held in tax havens, reported or unreported to the tax authority"
+      "description": "the financial wealth of households held in tax havens, reported or unreported to the tax authority",
+      "translations": {
+        "de": {
+          "name": "Offshore-Vermögen",
+          "description": "das Finanzvermögen von Haushalten, das in Steueroasen gehalten wird, der Steuerbehörde gemeldet oder nicht gemeldet"
+        },
+        "it": {
+          "name": "ricchezza offshore",
+          "description": "la ricchezza finanziaria delle famiglie detenuta nei paradisi fiscali, dichiarata o non dichiarata all'autorità fiscale"
+        },
+        "fr": {
+          "name": "richesse offshore",
+          "description": "la richesse financière des ménages détenue dans des paradis fiscaux, déclarée ou non déclarée à l'administration fiscale"
+        },
+        "es": {
+          "name": "riqueza offshore",
+          "description": "la riqueza financiera de los hogares mantenida en paraísos fiscales, declarada o no declarada a la autoridad tributaria"
+        },
+        "zh": {
+          "name": "离岸财富",
+          "description": "家庭存放在避税天堂的金融财富，无论是否已向税务机关申报"
+        },
+        "ar": {
+          "name": "ثروة خارجية",
+          "description": "الثروة المالية للأسر المحتفظ بها في الملاذات الضريبية، سواء أُبلغت بها السلطة الضريبية أم لم تُبلغ"
+        }
+      }
     },
     {
       "name": "untaxed offshore wealth",
       "from": "offshore wealth",
       "verb": "kind of",
-      "to": "untaxed"
+      "to": "untaxed",
+      "translations": {
+        "de": {
+          "name": "unversteuertes Offshore-Vermögen"
+        },
+        "it": {
+          "name": "ricchezza offshore non tassata"
+        },
+        "fr": {
+          "name": "richesse offshore non imposée"
+        },
+        "es": {
+          "name": "riqueza offshore no gravada"
+        },
+        "zh": {
+          "name": "未纳税离岸财富"
+        },
+        "ar": {
+          "name": "ثروة خارجية غير خاضعة للضريبة"
+        }
+      }
     },
     {
       "name": "political capture",
       "from": "capture",
       "verb": "kind of",
       "to": "political",
-      "description": "the policy follows the preferences of the rich and of the organised business interests instead of those of the average citizen"
+      "description": "the policy follows the preferences of the rich and of the organised business interests instead of those of the average citizen",
+      "translations": {
+        "de": {
+          "name": "politische Vereinnahmung",
+          "description": "die Politik folgt den Präferenzen der Reichen und der organisierten Wirtschaftsinteressen statt denen des Durchschnittsbürgers"
+        },
+        "it": {
+          "name": "cattura politica",
+          "description": "la politica segue le preferenze dei ricchi e degli interessi economici organizzati invece di quelle del cittadino medio"
+        },
+        "fr": {
+          "name": "capture politique",
+          "description": "la politique suit les préférences des riches et des intérêts économiques organisés au lieu de celles du citoyen moyen"
+        },
+        "es": {
+          "name": "captura política",
+          "description": "la política sigue las preferencias de los ricos y de los intereses empresariales organizados en lugar de las del ciudadano medio"
+        },
+        "zh": {
+          "name": "政治俘获",
+          "description": "政策遵循富人和有组织的商业利益的偏好，而不是普通公民的偏好"
+        },
+        "ar": {
+          "name": "استيلاء سياسي",
+          "description": "تتبع السياسات تفضيلات الأغنياء ومصالح الأعمال المنظمة بدلاً من تفضيلات المواطن العادي"
+        }
+      }
     },
     {
       "name": "economic elite",
       "from": "elite",
       "verb": "kind of",
       "to": "economic",
-      "description": "the rich citizens, measured by Gilens & Page as the citizens at the 90th income percentile"
+      "description": "the rich citizens, measured by Gilens & Page as the citizens at the 90th income percentile",
+      "translations": {
+        "de": {
+          "name": "wirtschaftliche Elite",
+          "description": "die reichen Bürger, von Gilens & Page gemessen als die Bürger beim 90. Einkommensperzentil"
+        },
+        "it": {
+          "name": "élite economica",
+          "description": "i cittadini ricchi, misurati da Gilens & Page come i cittadini al 90° percentile del reddito"
+        },
+        "fr": {
+          "name": "élite économique",
+          "description": "les citoyens riches, mesurés par Gilens & Page comme les citoyens au 90e centile de revenu"
+        },
+        "es": {
+          "name": "élite económica",
+          "description": "los ciudadanos ricos, medidos por Gilens & Page como los ciudadanos en el percentil 90 de ingresos"
+        },
+        "zh": {
+          "name": "经济精英",
+          "description": "富裕的公民，Gilens & Page 将其衡量为处于收入第 90 百分位的公民"
+        },
+        "ar": {
+          "name": "نخبة اقتصادية",
+          "description": "المواطنون الأغنياء، ويقيسهم Gilens & Page بوصفهم المواطنين عند المئين 90 للدخل"
+        }
+      }
     },
     {
       "name": "average citizen",
       "from": "citizen",
       "verb": "kind of",
       "to": "average",
-      "description": "the citizen at the median, measured by Gilens & Page as the citizens at the 50th income percentile"
+      "description": "the citizen at the median, measured by Gilens & Page as the citizens at the 50th income percentile",
+      "translations": {
+        "de": {
+          "name": "Durchschnittsbürger",
+          "description": "der Bürger beim Median, von Gilens & Page gemessen als die Bürger beim 50. Einkommensperzentil"
+        },
+        "it": {
+          "name": "cittadino medio",
+          "description": "il cittadino alla mediana, misurato da Gilens & Page come i cittadini al 50° percentile del reddito"
+        },
+        "fr": {
+          "name": "citoyen moyen",
+          "description": "le citoyen à la médiane, mesuré par Gilens & Page comme les citoyens au 50e centile de revenu"
+        },
+        "es": {
+          "name": "ciudadano medio",
+          "description": "el ciudadano en la mediana, medido por Gilens & Page como los ciudadanos en el percentil 50 de ingresos"
+        },
+        "zh": {
+          "name": "普通公民",
+          "description": "处于中位数的公民，Gilens & Page 将其衡量为处于收入第 50 百分位的公民"
+        },
+        "ar": {
+          "name": "مواطن عادي",
+          "description": "المواطن عند الوسيط، ويقيسه Gilens & Page بوصفه المواطنين عند المئين 50 للدخل"
+        }
+      }
     },
     {
       "name": "economic mobility",
@@ -412,32 +1194,144 @@
       "from": "economic mobility",
       "verb": "kind of",
       "to": "low",
-      "description": "the economic status of the parents largely decides the economic status of the children"
+      "description": "the economic status of the parents largely decides the economic status of the children",
+      "translations": {
+        "de": {
+          "name": "niedrige wirtschaftliche Mobilität",
+          "description": "der wirtschaftliche Status der Eltern bestimmt weitgehend den wirtschaftlichen Status der Kinder"
+        },
+        "it": {
+          "name": "bassa mobilità economica",
+          "description": "la condizione economica dei genitori determina in larga misura la condizione economica dei figli"
+        },
+        "fr": {
+          "name": "faible mobilité économique",
+          "description": "la situation économique des parents détermine largement la situation économique des enfants"
+        },
+        "es": {
+          "name": "baja movilidad económica",
+          "description": "la situación económica de los padres determina en gran medida la situación económica de los hijos"
+        },
+        "zh": {
+          "name": "低经济流动性",
+          "description": "父母的经济地位在很大程度上决定子女的经济地位"
+        },
+        "ar": {
+          "name": "حراك اقتصادي منخفض",
+          "description": "يحدد الوضع الاقتصادي للوالدين إلى حد كبير الوضع الاقتصادي للأبناء"
+        }
+      }
     },
     {
       "name": "earnings elasticity",
       "from": "elasticity",
       "verb": "of",
-      "to": "earnings"
+      "to": "earnings",
+      "translations": {
+        "de": {
+          "name": "Einkommenselastizität"
+        },
+        "it": {
+          "name": "elasticità dei redditi"
+        },
+        "fr": {
+          "name": "élasticité des revenus"
+        },
+        "es": {
+          "name": "elasticidad de los ingresos"
+        },
+        "zh": {
+          "name": "收入弹性"
+        },
+        "ar": {
+          "name": "مرونة الدخل"
+        }
+      }
     },
     {
       "name": "intergenerational earnings elasticity",
       "from": "earnings elasticity",
       "verb": "kind of",
       "to": "intergenerational",
-      "description": "the percentage difference of the adult earnings of a son for each percent difference of the earnings of his father; 0 means no link and 1 means the full advantage is passed on"
+      "description": "the percentage difference of the adult earnings of a son for each percent difference of the earnings of his father; 0 means no link and 1 means the full advantage is passed on",
+      "translations": {
+        "de": {
+          "name": "intergenerationelle Einkommenselastizität",
+          "description": "der prozentuale Unterschied des Einkommens eines Sohnes im Erwachsenenalter je Prozent Unterschied des Einkommens seines Vaters; 0 bedeutet keinen Zusammenhang und 1 bedeutet, dass der volle Vorteil weitergegeben wird"
+        },
+        "it": {
+          "name": "elasticità intergenerazionale dei redditi",
+          "description": "la differenza percentuale dei redditi da adulto di un figlio per ogni differenza di un percento dei redditi di suo padre; 0 significa nessun legame e 1 significa che l'intero vantaggio viene trasmesso"
+        },
+        "fr": {
+          "name": "élasticité intergénérationnelle des revenus",
+          "description": "la différence en pourcentage des revenus d'un fils à l'âge adulte pour chaque différence d'un pour cent des revenus de son père ; 0 signifie aucun lien et 1 signifie que l'avantage est entièrement transmis"
+        },
+        "es": {
+          "name": "elasticidad intergeneracional de los ingresos",
+          "description": "la diferencia porcentual de los ingresos de un hijo en la edad adulta por cada diferencia de un por ciento de los ingresos de su padre; 0 significa ningún vínculo y 1 significa que la ventaja se transmite por completo"
+        },
+        "zh": {
+          "name": "代际收入弹性",
+          "description": "父亲收入每相差 1%，儿子成年后收入相差的百分比；0 表示没有关联，1 表示优势完全传递"
+        },
+        "ar": {
+          "name": "مرونة الدخل بين الأجيال",
+          "description": "الفرق بالنسبة المئوية في دخل الابن في مرحلة البلوغ مقابل كل فرق بنسبة واحد في المئة في دخل أبيه؛ 0 يعني عدم وجود صلة و1 يعني أن الميزة تنتقل بالكامل"
+        }
+      }
     },
     {
       "name": "numeracy score",
       "from": "score",
       "verb": "of",
-      "to": "numeracy"
+      "to": "numeracy",
+      "translations": {
+        "de": {
+          "name": "Punktwert der alltagsmathematischen Kompetenz"
+        },
+        "it": {
+          "name": "punteggio di competenza matematica"
+        },
+        "fr": {
+          "name": "score de numératie"
+        },
+        "es": {
+          "name": "puntuación de competencia matemática"
+        },
+        "zh": {
+          "name": "数学素养分数"
+        },
+        "ar": {
+          "name": "درجة الإلمام بالحساب"
+        }
+      }
     },
     {
       "name": "numeracy score change",
       "from": "change",
       "verb": "of",
-      "to": "numeracy score"
+      "to": "numeracy score",
+      "translations": {
+        "de": {
+          "name": "Veränderung des Punktwerts der alltagsmathematischen Kompetenz"
+        },
+        "it": {
+          "name": "variazione del punteggio di competenza matematica"
+        },
+        "fr": {
+          "name": "variation du score de numératie"
+        },
+        "es": {
+          "name": "variación de la puntuación de competencia matemática"
+        },
+        "zh": {
+          "name": "数学素养分数变化"
+        },
+        "ar": {
+          "name": "تغير درجة الإلمام بالحساب"
+        }
+      }
     },
     {
       "name": "excess mortality",
@@ -450,95 +1344,425 @@
       "from": "risk",
       "verb": "kind of",
       "to": "excess",
-      "description": "the higher risk of death compared to a population with a Gini coefficient of the income below 0.3"
+      "description": "the higher risk of death compared to a population with a Gini coefficient of the income below 0.3",
+      "translations": {
+        "de": {
+          "name": "Zusatzrisiko",
+          "description": "das höhere Sterberisiko im Vergleich zu einer Bevölkerung mit einem Gini-Koeffizienten des Einkommens unter 0,3"
+        },
+        "it": {
+          "name": "rischio in eccesso",
+          "description": "il rischio di morte più elevato rispetto a una popolazione con un coefficiente di Gini del reddito inferiore a 0,3"
+        },
+        "fr": {
+          "name": "risque excédentaire",
+          "description": "le risque de décès plus élevé par rapport à une population dont le coefficient de Gini du revenu est inférieur à 0,3"
+        },
+        "es": {
+          "name": "exceso de riesgo",
+          "description": "el mayor riesgo de muerte en comparación con una población con un coeficiente de Gini de los ingresos inferior a 0,3"
+        },
+        "zh": {
+          "name": "超额风险",
+          "description": "与收入基尼系数低于 0.3 的人口相比更高的死亡风险"
+        },
+        "ar": {
+          "name": "خطر زائد",
+          "description": "ارتفاع خطر الوفاة مقارنةً بمجموعة سكانية يقل فيها معامل جيني للدخل عن 0.3"
+        }
+      }
     },
     {
       "name": "1990-2010",
       "from": "1990",
       "verb": "to",
-      "to": "2010"
+      "to": "2010",
+      "translations": {
+        "de": {
+          "name": "1990-2010"
+        },
+        "it": {
+          "name": "1990-2010"
+        },
+        "fr": {
+          "name": "1990-2010"
+        },
+        "es": {
+          "name": "1990-2010"
+        },
+        "zh": {
+          "name": "1990-2010"
+        },
+        "ar": {
+          "name": "1990-2010"
+        }
+      }
     },
     {
       "name": "growth loss due to wealth concentration",
       "from": "wealth concentration",
       "verb": "can cause",
       "to": "growth loss",
-      "description": "a higher inequality lowers the investment of the poorer families in the education of their children and shortens the periods of growth"
+      "description": "a higher inequality lowers the investment of the poorer families in the education of their children and shortens the periods of growth",
+      "translations": {
+        "de": {
+          "name": "Wachstumsverlust durch Vermögenskonzentration",
+          "description": "eine höhere Ungleichheit senkt die Investitionen der ärmeren Familien in die Bildung ihrer Kinder und verkürzt die Wachstumsperioden"
+        },
+        "it": {
+          "name": "perdita di crescita dovuta alla concentrazione della ricchezza",
+          "description": "una maggiore disuguaglianza riduce l'investimento delle famiglie più povere nell'istruzione dei loro figli e accorcia i periodi di crescita"
+        },
+        "fr": {
+          "name": "perte de croissance due à la concentration de la richesse",
+          "description": "une inégalité plus forte réduit l'investissement des familles plus pauvres dans l'éducation de leurs enfants et raccourcit les périodes de croissance"
+        },
+        "es": {
+          "name": "pérdida de crecimiento debida a la concentración de la riqueza",
+          "description": "una mayor desigualdad reduce la inversión de las familias más pobres en la educación de sus hijos y acorta los períodos de crecimiento"
+        },
+        "zh": {
+          "name": "财富集中导致的增长损失",
+          "description": "更高的不平等会减少较贫穷家庭对子女教育的投资，并缩短增长时期"
+        },
+        "ar": {
+          "name": "خسارة النمو بسبب تركز الثروة",
+          "description": "يؤدي ارتفاع عدم المساواة إلى خفض استثمار الأسر الأفقر في تعليم أبنائها وإلى تقصير فترات النمو"
+        }
+      }
     },
     {
       "name": "tax evasion due to wealth concentration",
       "from": "wealth concentration",
       "verb": "can cause",
       "to": "tax evasion",
-      "description": "the offshore wealth and with it the tax evasion is concentrated at the very top of the wealth distribution"
+      "description": "the offshore wealth and with it the tax evasion is concentrated at the very top of the wealth distribution",
+      "translations": {
+        "de": {
+          "name": "Steuerhinterziehung durch Vermögenskonzentration",
+          "description": "das Offshore-Vermögen und mit ihm die Steuerhinterziehung ist an der obersten Spitze der Vermögensverteilung konzentriert"
+        },
+        "it": {
+          "name": "evasione fiscale dovuta alla concentrazione della ricchezza",
+          "description": "la ricchezza offshore e con essa l'evasione fiscale è concentrata al vertice della distribuzione della ricchezza"
+        },
+        "fr": {
+          "name": "évasion fiscale due à la concentration de la richesse",
+          "description": "la richesse offshore et avec elle l'évasion fiscale est concentrée tout en haut de la distribution de la richesse"
+        },
+        "es": {
+          "name": "evasión fiscal debida a la concentración de la riqueza",
+          "description": "la riqueza offshore y con ella la evasión fiscal se concentra en la cúspide de la distribución de la riqueza"
+        },
+        "zh": {
+          "name": "财富集中导致的逃税",
+          "description": "离岸财富以及随之而来的逃税集中在财富分配的最顶端"
+        },
+        "ar": {
+          "name": "تهرب ضريبي بسبب تركز الثروة",
+          "description": "تتركز الثروة الخارجية ومعها التهرب الضريبي في أعلى قمة توزيع الثروة"
+        }
+      }
     },
     {
       "name": "tax avoidance due to wealth concentration",
       "from": "wealth concentration",
       "verb": "can cause",
-      "to": "tax avoidance"
+      "to": "tax avoidance",
+      "translations": {
+        "de": {
+          "name": "Steuervermeidung durch Vermögenskonzentration"
+        },
+        "it": {
+          "name": "elusione fiscale dovuta alla concentrazione della ricchezza"
+        },
+        "fr": {
+          "name": "évitement fiscal dû à la concentration de la richesse"
+        },
+        "es": {
+          "name": "elusión fiscal debida a la concentración de la riqueza"
+        },
+        "zh": {
+          "name": "财富集中导致的避税"
+        },
+        "ar": {
+          "name": "تجنب ضريبي بسبب تركز الثروة"
+        }
+      }
     },
     {
       "name": "political capture due to wealth concentration",
       "from": "wealth concentration",
       "verb": "can cause",
-      "to": "political capture"
+      "to": "political capture",
+      "translations": {
+        "de": {
+          "name": "politische Vereinnahmung durch Vermögenskonzentration"
+        },
+        "it": {
+          "name": "cattura politica dovuta alla concentrazione della ricchezza"
+        },
+        "fr": {
+          "name": "capture politique due à la concentration de la richesse"
+        },
+        "es": {
+          "name": "captura política debida a la concentración de la riqueza"
+        },
+        "zh": {
+          "name": "财富集中导致的政治俘获"
+        },
+        "ar": {
+          "name": "استيلاء سياسي بسبب تركز الثروة"
+        }
+      }
     },
     {
       "name": "low economic mobility due to wealth concentration",
       "from": "wealth concentration",
       "verb": "can cause",
       "to": "low economic mobility",
-      "description": "the children of poorer parents get less education and lower skills when the inequality is high"
+      "description": "the children of poorer parents get less education and lower skills when the inequality is high",
+      "translations": {
+        "de": {
+          "name": "niedrige wirtschaftliche Mobilität durch Vermögenskonzentration",
+          "description": "die Kinder ärmerer Eltern erhalten weniger Bildung und geringere Kompetenzen, wenn die Ungleichheit hoch ist"
+        },
+        "it": {
+          "name": "bassa mobilità economica dovuta alla concentrazione della ricchezza",
+          "description": "i figli dei genitori più poveri ricevono meno istruzione e acquisiscono competenze inferiori quando la disuguaglianza è elevata"
+        },
+        "fr": {
+          "name": "faible mobilité économique due à la concentration de la richesse",
+          "description": "les enfants de parents plus pauvres reçoivent moins d'éducation et acquièrent des compétences plus faibles lorsque l'inégalité est élevée"
+        },
+        "es": {
+          "name": "baja movilidad económica debida a la concentración de la riqueza",
+          "description": "los hijos de padres más pobres reciben menos educación y adquieren menores competencias cuando la desigualdad es alta"
+        },
+        "zh": {
+          "name": "财富集中导致的低经济流动性",
+          "description": "当不平等程度较高时，较贫穷父母的子女接受的教育较少，技能也较低"
+        },
+        "ar": {
+          "name": "حراك اقتصادي منخفض بسبب تركز الثروة",
+          "description": "يحصل أبناء الآباء الأفقر على تعليم أقل ومهارات أدنى عندما يكون عدم المساواة مرتفعاً"
+        }
+      }
     },
     {
       "name": "excess mortality due to wealth concentration",
       "from": "wealth concentration",
       "verb": "can cause",
-      "to": "excess mortality"
+      "to": "excess mortality",
+      "translations": {
+        "de": {
+          "name": "Übersterblichkeit durch Vermögenskonzentration"
+        },
+        "it": {
+          "name": "eccesso di mortalità dovuto alla concentrazione della ricchezza"
+        },
+        "fr": {
+          "name": "surmortalité due à la concentration de la richesse"
+        },
+        "es": {
+          "name": "exceso de mortalidad debido a la concentración de la riqueza"
+        },
+        "zh": {
+          "name": "财富集中导致的超额死亡率"
+        },
+        "ar": {
+          "name": "وفيات زائدة بسبب تركز الثروة"
+        }
+      }
     },
     {
       "name": "wealth concentration reason",
       "description": "a reason of the potential loss of wealth concentration; the page of this phrase shows the table of the reasons with the loss that each causes",
       "from": "reason",
       "verb": "of",
-      "to": "wealth concentration"
+      "to": "wealth concentration",
+      "translations": {
+        "de": {
+          "name": "Ursache der Vermögenskonzentration",
+          "description": "eine Ursache des potenziellen Verlusts der Vermögenskonzentration; die Seite dieser Phrase zeigt die Tabelle der Ursachen mit dem Verlust, den jede verursacht"
+        },
+        "it": {
+          "name": "motivo della concentrazione della ricchezza",
+          "description": "un motivo della perdita potenziale della concentrazione della ricchezza; la pagina di questa frase mostra la tabella dei motivi con la perdita che ciascuno causa"
+        },
+        "fr": {
+          "name": "raison de la concentration de la richesse",
+          "description": "une raison de la perte potentielle de la concentration de la richesse ; la page de cette phrase affiche le tableau des raisons avec la perte que chacune cause"
+        },
+        "es": {
+          "name": "motivo de la concentración de la riqueza",
+          "description": "un motivo de la pérdida potencial de la concentración de la riqueza; la página de esta frase muestra la tabla de los motivos con la pérdida que causa cada uno"
+        },
+        "zh": {
+          "name": "财富集中成因",
+          "description": "财富集中潜在损失的一个成因；此短语的页面显示各成因及其各自造成的损失的表格"
+        },
+        "ar": {
+          "name": "مسبب تركز الثروة",
+          "description": "مسبب للخسارة المحتملة لتركز الثروة؛ تعرض صفحة هذه العبارة جدول المسببات مع الخسارة التي يسببها كل منها"
+        }
+      }
     },
     {
       "name": "growth loss (wealth concentration reason)",
       "from": "growth loss",
       "verb": "is a",
-      "to": "wealth concentration reason"
+      "to": "wealth concentration reason",
+      "translations": {
+        "de": {
+          "name": "Wachstumsverlust (Ursache der Vermögenskonzentration)"
+        },
+        "it": {
+          "name": "perdita di crescita (motivo della concentrazione della ricchezza)"
+        },
+        "fr": {
+          "name": "perte de croissance (raison de la concentration de la richesse)"
+        },
+        "es": {
+          "name": "pérdida de crecimiento (motivo de la concentración de la riqueza)"
+        },
+        "zh": {
+          "name": "增长损失（财富集中成因）"
+        },
+        "ar": {
+          "name": "خسارة النمو (مسبب تركز الثروة)"
+        }
+      }
     },
     {
       "name": "tax evasion (wealth concentration reason)",
       "from": "tax evasion",
       "verb": "is a",
-      "to": "wealth concentration reason"
+      "to": "wealth concentration reason",
+      "translations": {
+        "de": {
+          "name": "Steuerhinterziehung (Ursache der Vermögenskonzentration)"
+        },
+        "it": {
+          "name": "evasione fiscale (motivo della concentrazione della ricchezza)"
+        },
+        "fr": {
+          "name": "évasion fiscale (raison de la concentration de la richesse)"
+        },
+        "es": {
+          "name": "evasión fiscal (motivo de la concentración de la riqueza)"
+        },
+        "zh": {
+          "name": "逃税（财富集中成因）"
+        },
+        "ar": {
+          "name": "تهرب ضريبي (مسبب تركز الثروة)"
+        }
+      }
     },
     {
       "name": "tax avoidance (wealth concentration reason)",
       "from": "tax avoidance",
       "verb": "is a",
-      "to": "wealth concentration reason"
+      "to": "wealth concentration reason",
+      "translations": {
+        "de": {
+          "name": "Steuervermeidung (Ursache der Vermögenskonzentration)"
+        },
+        "it": {
+          "name": "elusione fiscale (motivo della concentrazione della ricchezza)"
+        },
+        "fr": {
+          "name": "évitement fiscal (raison de la concentration de la richesse)"
+        },
+        "es": {
+          "name": "elusión fiscal (motivo de la concentración de la riqueza)"
+        },
+        "zh": {
+          "name": "避税（财富集中成因）"
+        },
+        "ar": {
+          "name": "تجنب ضريبي (مسبب تركز الثروة)"
+        }
+      }
     },
     {
       "name": "political capture (wealth concentration reason)",
       "from": "political capture",
       "verb": "is a",
-      "to": "wealth concentration reason"
+      "to": "wealth concentration reason",
+      "translations": {
+        "de": {
+          "name": "politische Vereinnahmung (Ursache der Vermögenskonzentration)"
+        },
+        "it": {
+          "name": "cattura politica (motivo della concentrazione della ricchezza)"
+        },
+        "fr": {
+          "name": "capture politique (raison de la concentration de la richesse)"
+        },
+        "es": {
+          "name": "captura política (motivo de la concentración de la riqueza)"
+        },
+        "zh": {
+          "name": "政治俘获（财富集中成因）"
+        },
+        "ar": {
+          "name": "استيلاء سياسي (مسبب تركز الثروة)"
+        }
+      }
     },
     {
       "name": "low economic mobility (wealth concentration reason)",
       "from": "low economic mobility",
       "verb": "is a",
-      "to": "wealth concentration reason"
+      "to": "wealth concentration reason",
+      "translations": {
+        "de": {
+          "name": "niedrige wirtschaftliche Mobilität (Ursache der Vermögenskonzentration)"
+        },
+        "it": {
+          "name": "bassa mobilità economica (motivo della concentrazione della ricchezza)"
+        },
+        "fr": {
+          "name": "faible mobilité économique (raison de la concentration de la richesse)"
+        },
+        "es": {
+          "name": "baja movilidad económica (motivo de la concentración de la riqueza)"
+        },
+        "zh": {
+          "name": "低经济流动性（财富集中成因）"
+        },
+        "ar": {
+          "name": "حراك اقتصادي منخفض (مسبب تركز الثروة)"
+        }
+      }
     },
     {
       "name": "excess mortality (wealth concentration reason)",
       "from": "excess mortality",
       "verb": "is a",
-      "to": "wealth concentration reason"
+      "to": "wealth concentration reason",
+      "translations": {
+        "de": {
+          "name": "Übersterblichkeit (Ursache der Vermögenskonzentration)"
+        },
+        "it": {
+          "name": "eccesso di mortalità (motivo della concentrazione della ricchezza)"
+        },
+        "fr": {
+          "name": "surmortalité (raison de la concentration de la richesse)"
+        },
+        "es": {
+          "name": "exceso de mortalidad (motivo de la concentración de la riqueza)"
+        },
+        "zh": {
+          "name": "超额死亡率（财富集中成因）"
+        },
+        "ar": {
+          "name": "وفيات زائدة (مسبب تركز الثروة)"
+        }
+      }
     },
     {
       "name": "potential loss",
@@ -580,19 +1804,85 @@
       "description": "the own columns of the table of the wealth concentration reasons",
       "from": "wealth concentration reason",
       "verb": "has a",
-      "to": "table column"
+      "to": "table column",
+      "translations": {
+        "de": {
+          "name": "Spalten der Ursachen der Vermögenskonzentration",
+          "description": "die eigenen Spalten der Tabelle der Ursachen der Vermögenskonzentration"
+        },
+        "it": {
+          "name": "colonne dei motivi della concentrazione della ricchezza",
+          "description": "le colonne proprie della tabella dei motivi della concentrazione della ricchezza"
+        },
+        "fr": {
+          "name": "colonnes des raisons de la concentration de la richesse",
+          "description": "les colonnes propres au tableau des raisons de la concentration de la richesse"
+        },
+        "es": {
+          "name": "columnas de los motivos de la concentración de la riqueza",
+          "description": "las columnas propias de la tabla de los motivos de la concentración de la riqueza"
+        },
+        "zh": {
+          "name": "财富集中成因列",
+          "description": "财富集中成因表格的专用列"
+        },
+        "ar": {
+          "name": "أعمدة مسببات تركز الثروة",
+          "description": "الأعمدة الخاصة بجدول مسببات تركز الثروة"
+        }
+      }
     },
     {
       "name": "wealth concentration reason columns reason",
       "from": "wealth concentration reason columns",
       "verb": "has a",
-      "to": "reason"
+      "to": "reason",
+      "translations": {
+        "de": {
+          "name": "Spalte Ursache der Ursachen der Vermögenskonzentration"
+        },
+        "it": {
+          "name": "colonna motivo dei motivi della concentrazione della ricchezza"
+        },
+        "fr": {
+          "name": "colonne raison des raisons de la concentration de la richesse"
+        },
+        "es": {
+          "name": "columna motivo de los motivos de la concentración de la riqueza"
+        },
+        "zh": {
+          "name": "财富集中成因的成因列"
+        },
+        "ar": {
+          "name": "عمود المسبب لمسببات تركز الثروة"
+        }
+      }
     },
     {
       "name": "wealth concentration reason columns potential loss in EUR",
       "from": "wealth concentration reason columns",
       "verb": "has a",
-      "to": "potential loss in EUR"
+      "to": "potential loss in EUR",
+      "translations": {
+        "de": {
+          "name": "Spalte potenzieller Verlust in EUR der Ursachen der Vermögenskonzentration"
+        },
+        "it": {
+          "name": "colonna perdita potenziale in EUR dei motivi della concentrazione della ricchezza"
+        },
+        "fr": {
+          "name": "colonne perte potentielle en EUR des raisons de la concentration de la richesse"
+        },
+        "es": {
+          "name": "columna pérdida potencial en EUR de los motivos de la concentración de la riqueza"
+        },
+        "zh": {
+          "name": "财富集中成因的以 EUR 计潜在损失列"
+        },
+        "ar": {
+          "name": "عمود الخسارة المحتملة بـ EUR لمسببات تركز الثروة"
+        }
+      }
     },
     {
       "from": "wealth concentration reason columns potential loss in EUR",
@@ -609,65 +1899,371 @@
       "description": "the own default sorting of the table of the wealth concentration reasons, the biggest potential loss on top",
       "from": "wealth concentration reason",
       "verb": "has a",
-      "to": "table sort"
+      "to": "table sort",
+      "translations": {
+        "de": {
+          "name": "Sortierung der Ursachen der Vermögenskonzentration",
+          "description": "die eigene Standardsortierung der Tabelle der Ursachen der Vermögenskonzentration, der größte potenzielle Verlust oben"
+        },
+        "it": {
+          "name": "ordinamento dei motivi della concentrazione della ricchezza",
+          "description": "l'ordinamento predefinito proprio della tabella dei motivi della concentrazione della ricchezza, la perdita potenziale maggiore in cima"
+        },
+        "fr": {
+          "name": "tri des raisons de la concentration de la richesse",
+          "description": "le tri par défaut propre au tableau des raisons de la concentration de la richesse, la plus grande perte potentielle en haut"
+        },
+        "es": {
+          "name": "ordenación de los motivos de la concentración de la riqueza",
+          "description": "la ordenación predeterminada propia de la tabla de los motivos de la concentración de la riqueza, la mayor pérdida potencial arriba"
+        },
+        "zh": {
+          "name": "财富集中成因排序",
+          "description": "财富集中成因表格的专用默认排序，潜在损失最大的排在最上面"
+        },
+        "ar": {
+          "name": "فرز مسببات تركز الثروة",
+          "description": "الفرز الافتراضي الخاص بجدول مسببات تركز الثروة، مع أكبر خسارة محتملة في الأعلى"
+        }
+      }
     },
     {
       "name": "wealth concentration reason sort numeric descending of potential loss in EUR",
       "from": "wealth concentration reason sort",
       "verb": "has a",
-      "to": "numeric descending of potential loss in EUR"
+      "to": "numeric descending of potential loss in EUR",
+      "translations": {
+        "de": {
+          "name": "Sortierung der Ursachen der Vermögenskonzentration numerisch absteigend nach potenziellem Verlust in EUR"
+        },
+        "it": {
+          "name": "ordinamento dei motivi della concentrazione della ricchezza numerico decrescente per perdita potenziale in EUR"
+        },
+        "fr": {
+          "name": "tri des raisons de la concentration de la richesse numérique décroissant selon la perte potentielle en EUR"
+        },
+        "es": {
+          "name": "ordenación de los motivos de la concentración de la riqueza numérica descendente por pérdida potencial en EUR"
+        },
+        "zh": {
+          "name": "财富集中成因按以 EUR 计潜在损失数值降序排序"
+        },
+        "ar": {
+          "name": "فرز تنازلي رقمي لمسببات تركز الثروة حسب الخسارة المحتملة بـ EUR"
+        }
+      }
     }
   ],
   "sources": [
     {
       "name": "World Inequality Report 2022",
       "description": "Chancel, L., Piketty, T., Saez, E., Zucman, G. et al. (2022): World Inequality Report 2022, World Inequality Lab, executive summary: the richest 10 percent of the global population own 76 percent of all wealth and the poorest half 2 percent; the richest 10 percent take 52 percent of the global income and the poorest half 8.5 percent; the top 1 percent took 38 percent of all additional wealth accumulated since the mid-1990s; the share of the global wealth of the billionaires rose from 1 percent in 1995 to over 3 percent; the wealth of the richest individuals grew at 6 to 9 percent per year since 1995, the average wealth at 3.2 percent per year.",
-      "url": "https://wir2022.wid.world/executive-summary/"
+      "url": "https://wir2022.wid.world/executive-summary/",
+      "translations": {
+        "de": {
+          "name": "World Inequality Report 2022",
+          "description": "Chancel, L., Piketty, T., Saez, E., Zucman, G. et al. (2022): World Inequality Report 2022, World Inequality Lab, Zusammenfassung: die reichsten 10 Prozent der Weltbevölkerung besitzen 76 Prozent des gesamten Vermögens und die ärmste Hälfte 2 Prozent; die reichsten 10 Prozent erhalten 52 Prozent des globalen Einkommens und die ärmste Hälfte 8,5 Prozent; das oberste 1 Prozent erhielt 38 Prozent des gesamten seit Mitte der 1990er-Jahre zusätzlich akkumulierten Vermögens; der Anteil der Milliardäre am globalen Vermögen stieg von 1 Prozent im Jahr 1995 auf über 3 Prozent; das Vermögen der reichsten Personen wuchs seit 1995 um 6 bis 9 Prozent pro Jahr, das durchschnittliche Vermögen um 3,2 Prozent pro Jahr."
+        },
+        "it": {
+          "name": "World Inequality Report 2022",
+          "description": "Chancel, L., Piketty, T., Saez, E., Zucman, G. et al. (2022): World Inequality Report 2022, World Inequality Lab, sintesi: il 10 percento più ricco della popolazione mondiale possiede il 76 percento di tutta la ricchezza e la metà più povera il 2 percento; il 10 percento più ricco percepisce il 52 percento del reddito globale e la metà più povera l'8,5 percento; l'1 percento più ricco ha ottenuto il 38 percento di tutta la ricchezza aggiuntiva accumulata dalla metà degli anni Novanta; la quota della ricchezza globale dei miliardari è salita dall'1 percento nel 1995 a oltre il 3 percento; la ricchezza degli individui più ricchi è cresciuta dal 6 al 9 percento all'anno dal 1995, la ricchezza media del 3,2 percento all'anno."
+        },
+        "fr": {
+          "name": "World Inequality Report 2022",
+          "description": "Chancel, L., Piketty, T., Saez, E., Zucman, G. et al. (2022) : World Inequality Report 2022, World Inequality Lab, résumé : les 10 pour cent les plus riches de la population mondiale possèdent 76 pour cent de toute la richesse et la moitié la plus pauvre 2 pour cent ; les 10 pour cent les plus riches perçoivent 52 pour cent du revenu mondial et la moitié la plus pauvre 8,5 pour cent ; le 1 pour cent le plus riche a capté 38 pour cent de toute la richesse supplémentaire accumulée depuis le milieu des années 1990 ; la part de la richesse mondiale détenue par les milliardaires est passée de 1 pour cent en 1995 à plus de 3 pour cent ; la richesse des individus les plus riches a augmenté de 6 à 9 pour cent par an depuis 1995, la richesse moyenne de 3,2 pour cent par an."
+        },
+        "es": {
+          "name": "World Inequality Report 2022",
+          "description": "Chancel, L., Piketty, T., Saez, E., Zucman, G. et al. (2022): World Inequality Report 2022, World Inequality Lab, resumen ejecutivo: el 10 por ciento más rico de la población mundial posee el 76 por ciento de toda la riqueza y la mitad más pobre el 2 por ciento; el 10 por ciento más rico percibe el 52 por ciento del ingreso mundial y la mitad más pobre el 8,5 por ciento; el 1 por ciento más rico obtuvo el 38 por ciento de toda la riqueza adicional acumulada desde mediados de la década de 1990; la proporción de la riqueza mundial de los multimillonarios aumentó del 1 por ciento en 1995 a más del 3 por ciento; la riqueza de los individuos más ricos creció entre un 6 y un 9 por ciento anual desde 1995, la riqueza media un 3,2 por ciento anual."
+        },
+        "zh": {
+          "name": "World Inequality Report 2022",
+          "description": "Chancel, L., Piketty, T., Saez, E., Zucman, G. et al. (2022)：World Inequality Report 2022，World Inequality Lab，执行摘要：全球人口中最富有的 10% 拥有全部财富的 76%，最贫穷的一半拥有 2%；最富有的 10% 获得全球收入的 52%，最贫穷的一半获得 8.5%；最富有的 1% 获得了自 20 世纪 90 年代中期以来累积的全部新增财富的 38%；亿万富翁在全球财富中所占的份额从 1995 年的 1% 上升到 3% 以上；自 1995 年以来，最富有个人的财富每年增长 6% 至 9%，平均财富每年增长 3.2%。"
+        },
+        "ar": {
+          "name": "World Inequality Report 2022",
+          "description": "Chancel, L., Piketty, T., Saez, E., Zucman, G. et al. (2022): World Inequality Report 2022، World Inequality Lab، الملخص التنفيذي: يملك أغنى 10 في المئة من سكان العالم 76 في المئة من مجموع الثروة ويملك النصف الأفقر 2 في المئة؛ ويحصل أغنى 10 في المئة على 52 في المئة من الدخل العالمي والنصف الأفقر على 8.5 في المئة؛ وحصل أغنى 1 في المئة على 38 في المئة من كل الثروة الإضافية المتراكمة منذ منتصف التسعينيات؛ وارتفعت حصة المليارديرات من الثروة العالمية من 1 في المئة في 1995 إلى أكثر من 3 في المئة؛ ونمت ثروة أغنى الأفراد بنسبة 6 إلى 9 في المئة سنوياً منذ 1995، ونما متوسط الثروة بنسبة 3.2 في المئة سنوياً."
+        }
+      }
     },
     {
       "name": "OECD (2014) Focus on Inequality and Growth",
       "description": "OECD (2014): Focus on Inequality and Growth, December 2014, contact Federico Cingano, summary of Cingano, F. (2014): Trends in Income Inequality and its Impact on Economic Growth, OECD Social, Employment and Migration Working Papers No. 163, DOI 10.1787/5jxrjncwxv6j-en. A rise of the income inequality by 3 Gini points, the average increase in the OECD over the past two decades, drags down the economic growth by 0.35 percentage point per year for 25 years, a cumulated loss of the GDP of 8.5 percent at the end of the period; the rise of the inequality 1985-2005 knocked more than 10 percentage points off the cumulative growth 1990-2010 of the GDP per capita in Mexico and New Zealand, nearly 9 points in the United Kingdom, Finland and Norway and between 6 and 7 points in the United States, Italy and Sweden; the gap between the bottom four deciles and the rest drives the effect, no evidence is found that the pulling away of the high incomes harms growth; a 6 points higher income inequality (the US-Canada difference in 2010) lowers the numeracy of the individuals with a low parental education background by around 6 points, nearly 40 percent of the gap to the medium background.",
-      "url": "https://ideas.repec.org/p/oec/elsaab/163-en.html"
+      "url": "https://ideas.repec.org/p/oec/elsaab/163-en.html",
+      "translations": {
+        "de": {
+          "name": "OECD (2014) Focus on Inequality and Growth",
+          "description": "OECD (2014): Focus on Inequality and Growth, Dezember 2014, Kontakt Federico Cingano, Zusammenfassung von Cingano, F. (2014): Trends in Income Inequality and its Impact on Economic Growth, OECD Social, Employment and Migration Working Papers No. 163, DOI 10.1787/5jxrjncwxv6j-en. Ein Anstieg der Einkommensungleichheit um 3 Gini-Punkte, der durchschnittliche Anstieg in der OECD in den letzten zwei Jahrzehnten, drückt das Wirtschaftswachstum 25 Jahre lang um 0,35 Prozentpunkte pro Jahr, ein kumulierter Verlust des BIP von 8,5 Prozent am Ende des Zeitraums; der Anstieg der Ungleichheit 1985-2005 kostete das kumulierte Wachstum 1990-2010 des BIP pro Kopf in Mexiko und Neuseeland mehr als 10 Prozentpunkte, im Vereinigten Königreich, in Finnland und Norwegen fast 9 Punkte und in den Vereinigten Staaten, Italien und Schweden zwischen 6 und 7 Punkte; die Lücke zwischen den unteren vier Dezilen und dem Rest treibt den Effekt, es werden keine Belege dafür gefunden, dass das Davonziehen der hohen Einkommen dem Wachstum schadet; eine um 6 Punkte höhere Einkommensungleichheit (der Unterschied zwischen den USA und Kanada im Jahr 2010) senkt die alltagsmathematische Kompetenz der Personen mit niedrigem Bildungshintergrund der Eltern um rund 6 Punkte, fast 40 Prozent des Abstands zum mittleren Hintergrund."
+        },
+        "it": {
+          "name": "OECD (2014) Focus on Inequality and Growth",
+          "description": "OECD (2014): Focus on Inequality and Growth, dicembre 2014, contatto Federico Cingano, sintesi di Cingano, F. (2014): Trends in Income Inequality and its Impact on Economic Growth, OECD Social, Employment and Migration Working Papers No. 163, DOI 10.1787/5jxrjncwxv6j-en. Un aumento della disuguaglianza dei redditi di 3 punti Gini, l'aumento medio nell'OCSE negli ultimi due decenni, riduce la crescita economica di 0,35 punti percentuali all'anno per 25 anni, una perdita cumulata del PIL dell'8,5 percento alla fine del periodo; l'aumento della disuguaglianza 1985-2005 ha sottratto più di 10 punti percentuali alla crescita cumulativa 1990-2010 del PIL pro capite in Messico e in Nuova Zelanda, quasi 9 punti nel Regno Unito, in Finlandia e in Norvegia e tra 6 e 7 punti negli Stati Uniti, in Italia e in Svezia; il divario tra i quattro decili inferiori e il resto determina l'effetto, non si trova alcuna prova che il distacco dei redditi alti danneggi la crescita; una disuguaglianza dei redditi più alta di 6 punti (la differenza tra Stati Uniti e Canada nel 2010) riduce la competenza matematica delle persone con un basso livello di istruzione dei genitori di circa 6 punti, quasi il 40 percento del divario rispetto al livello medio."
+        },
+        "fr": {
+          "name": "OECD (2014) Focus on Inequality and Growth",
+          "description": "OECD (2014) : Focus on Inequality and Growth, décembre 2014, contact Federico Cingano, résumé de Cingano, F. (2014) : Trends in Income Inequality and its Impact on Economic Growth, OECD Social, Employment and Migration Working Papers No. 163, DOI 10.1787/5jxrjncwxv6j-en. Une hausse de l'inégalité des revenus de 3 points de Gini, la hausse moyenne dans l'OCDE au cours des deux dernières décennies, réduit la croissance économique de 0,35 point de pourcentage par an pendant 25 ans, soit une perte cumulée du PIB de 8,5 pour cent à la fin de la période ; la hausse de l'inégalité 1985-2005 a retranché plus de 10 points de pourcentage à la croissance cumulée 1990-2010 du PIB par habitant au Mexique et en Nouvelle-Zélande, près de 9 points au Royaume-Uni, en Finlande et en Norvège et entre 6 et 7 points aux États-Unis, en Italie et en Suède ; l'écart entre les quatre déciles inférieurs et le reste est à l'origine de l'effet, aucune preuve n'est trouvée que l'envolée des hauts revenus nuise à la croissance ; une inégalité des revenus plus élevée de 6 points (la différence entre les États-Unis et le Canada en 2010) abaisse la numératie des personnes issues d'un milieu à faible niveau d'éducation parentale d'environ 6 points, soit près de 40 pour cent de l'écart avec le milieu moyen."
+        },
+        "es": {
+          "name": "OECD (2014) Focus on Inequality and Growth",
+          "description": "OECD (2014): Focus on Inequality and Growth, diciembre de 2014, contacto Federico Cingano, resumen de Cingano, F. (2014): Trends in Income Inequality and its Impact on Economic Growth, OECD Social, Employment and Migration Working Papers No. 163, DOI 10.1787/5jxrjncwxv6j-en. Un aumento de la desigualdad de los ingresos de 3 puntos de Gini, el aumento medio en la OCDE en las últimas dos décadas, reduce el crecimiento económico en 0,35 puntos porcentuales al año durante 25 años, una pérdida acumulada del PIB del 8,5 por ciento al final del período; el aumento de la desigualdad 1985-2005 restó más de 10 puntos porcentuales al crecimiento acumulado 1990-2010 del PIB per cápita en México y Nueva Zelanda, casi 9 puntos en el Reino Unido, Finlandia y Noruega y entre 6 y 7 puntos en los Estados Unidos, Italia y Suecia; la brecha entre los cuatro deciles inferiores y el resto impulsa el efecto, no se encuentra evidencia de que el distanciamiento de los ingresos altos perjudique el crecimiento; una desigualdad de los ingresos 6 puntos mayor (la diferencia entre Estados Unidos y Canadá en 2010) reduce la competencia matemática de las personas con un bajo nivel educativo de los padres en unos 6 puntos, casi el 40 por ciento de la brecha con el nivel medio."
+        },
+        "zh": {
+          "name": "OECD (2014) Focus on Inequality and Growth",
+          "description": "OECD (2014)：Focus on Inequality and Growth，2014 年 12 月，联系人 Federico Cingano，Cingano, F. (2014)：Trends in Income Inequality and its Impact on Economic Growth, OECD Social, Employment and Migration Working Papers No. 163, DOI 10.1787/5jxrjncwxv6j-en 的摘要。收入不平等上升 3 个基尼点（即过去二十年经合组织的平均增幅）会使经济增长在 25 年内每年降低 0.35 个百分点，到期末国内生产总值累计损失 8.5%；1985-2005 年不平等的上升使墨西哥和新西兰 1990-2010 年人均国内生产总值的累计增长减少了 10 个百分点以上，英国、芬兰和挪威减少近 9 个点，美国、意大利和瑞典减少 6 至 7 个点；推动这一效应的是最低四个十分位与其余人群之间的差距，没有发现证据表明高收入者的拉开差距会损害增长；收入不平等高出 6 个点（2010 年美国与加拿大之间的差异）会使父母受教育程度低的个人的数学素养降低约 6 分，接近其与中等背景者差距的 40%。"
+        },
+        "ar": {
+          "name": "OECD (2014) Focus on Inequality and Growth",
+          "description": "OECD (2014): Focus on Inequality and Growth، ديسمبر 2014، جهة الاتصال Federico Cingano، ملخص لـ Cingano, F. (2014): Trends in Income Inequality and its Impact on Economic Growth, OECD Social, Employment and Migration Working Papers No. 163, DOI 10.1787/5jxrjncwxv6j-en. يؤدي ارتفاع عدم المساواة في الدخل بمقدار 3 نقاط جيني، وهو متوسط الزيادة في منظمة التعاون الاقتصادي والتنمية خلال العقدين الماضيين، إلى خفض النمو الاقتصادي بمقدار 0.35 نقطة مئوية سنوياً لمدة 25 عاماً، أي خسارة تراكمية في الناتج المحلي الإجمالي بنسبة 8.5 في المئة في نهاية الفترة؛ وقد اقتطع ارتفاع عدم المساواة في الفترة 1985-2005 أكثر من 10 نقاط مئوية من النمو التراكمي لنصيب الفرد من الناتج المحلي الإجمالي في الفترة 1990-2010 في المكسيك ونيوزيلندا، وما يقارب 9 نقاط في المملكة المتحدة وفنلندا والنرويج، وما بين 6 و7 نقاط في الولايات المتحدة وإيطاليا والسويد؛ وتحرّك الفجوةُ بين العشيرات الأربعة الدنيا والبقية هذا الأثر، ولم يُعثر على دليل على أن ابتعاد الدخول المرتفعة يضر بالنمو؛ ويؤدي ارتفاع عدم المساواة في الدخل بمقدار 6 نقاط (الفرق بين الولايات المتحدة وكندا في 2010) إلى خفض الإلمام بالحساب لدى الأفراد ذوي الخلفية التعليمية الأبوية المتدنية بنحو 6 نقاط، أي ما يقارب 40 في المئة من الفجوة مع الخلفية المتوسطة."
+        }
+      }
     },
     {
       "name": "Ostry, Berg & Tsangarides (2014)",
       "description": "Ostry, J. D., Berg, A., Tsangarides, C. G. (2014): Redistribution, Inequality, and Growth. IMF Staff Discussion Note SDN/14/02. An increase of the net Gini from 37 (the United States in 2005) to 42 (Gabon in 2005) decreases the growth on average by 0.5 percentage points, from 5 to 4.5 percent per year, holding the redistribution and the initial income constant; a one-Gini-point increase of the inequality is associated with a 6 percentage point higher risk that a growth spell ends the next year, i.e. a decrease of the expected spell length of about 7 percent; the redistribution itself does not lower the growth unless it is already very high.",
-      "url": "https://www.imf.org/external/pubs/ft/sdn/2014/sdn1402.pdf"
+      "url": "https://www.imf.org/external/pubs/ft/sdn/2014/sdn1402.pdf",
+      "translations": {
+        "de": {
+          "name": "Ostry, Berg & Tsangarides (2014)",
+          "description": "Ostry, J. D., Berg, A., Tsangarides, C. G. (2014): Redistribution, Inequality, and Growth. IMF Staff Discussion Note SDN/14/02. Ein Anstieg des Netto-Gini von 37 (die Vereinigten Staaten 2005) auf 42 (Gabun 2005) senkt das Wachstum im Durchschnitt um 0,5 Prozentpunkte, von 5 auf 4,5 Prozent pro Jahr, bei konstanter Umverteilung und konstantem Anfangseinkommen; ein Anstieg der Ungleichheit um einen Gini-Punkt geht mit einem um 6 Prozentpunkte höheren Risiko einher, dass eine Wachstumsphase im folgenden Jahr endet, d. h. mit einer Verkürzung der erwarteten Phasenlänge um etwa 7 Prozent; die Umverteilung selbst senkt das Wachstum nicht, außer sie ist bereits sehr hoch."
+        },
+        "it": {
+          "name": "Ostry, Berg & Tsangarides (2014)",
+          "description": "Ostry, J. D., Berg, A., Tsangarides, C. G. (2014): Redistribution, Inequality, and Growth. IMF Staff Discussion Note SDN/14/02. Un aumento del Gini netto da 37 (gli Stati Uniti nel 2005) a 42 (il Gabon nel 2005) riduce la crescita in media di 0,5 punti percentuali, dal 5 al 4,5 percento all'anno, a parità di redistribuzione e di reddito iniziale; un aumento della disuguaglianza di un punto Gini è associato a un rischio più alto di 6 punti percentuali che una fase di crescita termini l'anno successivo, cioè a una riduzione della durata attesa della fase di circa il 7 percento; la redistribuzione in sé non riduce la crescita, a meno che non sia già molto elevata."
+        },
+        "fr": {
+          "name": "Ostry, Berg & Tsangarides (2014)",
+          "description": "Ostry, J. D., Berg, A., Tsangarides, C. G. (2014) : Redistribution, Inequality, and Growth. IMF Staff Discussion Note SDN/14/02. Une hausse du Gini net de 37 (les États-Unis en 2005) à 42 (le Gabon en 2005) réduit la croissance en moyenne de 0,5 point de pourcentage, de 5 à 4,5 pour cent par an, à redistribution et revenu initial constants ; une hausse de l'inégalité d'un point de Gini est associée à un risque plus élevé de 6 points de pourcentage qu'un épisode de croissance prenne fin l'année suivante, c'est-à-dire à une baisse de la durée attendue de l'épisode d'environ 7 pour cent ; la redistribution elle-même ne réduit pas la croissance, sauf si elle est déjà très élevée."
+        },
+        "es": {
+          "name": "Ostry, Berg & Tsangarides (2014)",
+          "description": "Ostry, J. D., Berg, A., Tsangarides, C. G. (2014): Redistribution, Inequality, and Growth. IMF Staff Discussion Note SDN/14/02. Un aumento del Gini neto de 37 (los Estados Unidos en 2005) a 42 (Gabón en 2005) reduce el crecimiento en promedio en 0,5 puntos porcentuales, del 5 al 4,5 por ciento anual, manteniendo constantes la redistribución y el ingreso inicial; un aumento de la desigualdad de un punto de Gini se asocia con un riesgo 6 puntos porcentuales mayor de que un episodio de crecimiento termine al año siguiente, es decir, con una disminución de la duración esperada del episodio de alrededor del 7 por ciento; la redistribución en sí no reduce el crecimiento, a menos que ya sea muy elevada."
+        },
+        "zh": {
+          "name": "Ostry, Berg & Tsangarides (2014)",
+          "description": "Ostry, J. D., Berg, A., Tsangarides, C. G. (2014)：Redistribution, Inequality, and Growth. IMF Staff Discussion Note SDN/14/02。在再分配和初始收入保持不变的情况下，净基尼系数从 37（2005 年的美国）上升到 42（2005 年的加蓬），平均使增长降低 0.5 个百分点，从每年 5% 降至 4.5%；不平等每上升一个基尼点，增长时期在下一年结束的风险就高出 6 个百分点，即增长时期的预期长度缩短约 7%；再分配本身不会降低增长，除非其已经非常高。"
+        },
+        "ar": {
+          "name": "Ostry, Berg & Tsangarides (2014)",
+          "description": "Ostry, J. D., Berg, A., Tsangarides, C. G. (2014): Redistribution, Inequality, and Growth. IMF Staff Discussion Note SDN/14/02. يؤدي ارتفاع معامل جيني الصافي من 37 (الولايات المتحدة في 2005) إلى 42 (الغابون في 2005) إلى خفض النمو في المتوسط بمقدار 0.5 نقطة مئوية، من 5 إلى 4.5 في المئة سنوياً، مع ثبات إعادة التوزيع والدخل الأولي؛ ويرتبط ارتفاع عدم المساواة بنقطة جيني واحدة بخطر أعلى بمقدار 6 نقاط مئوية لانتهاء فترة النمو في العام التالي، أي بانخفاض الطول المتوقع للفترة بنحو 7 في المئة؛ ولا تؤدي إعادة التوزيع بحد ذاتها إلى خفض النمو ما لم تكن مرتفعة جداً بالفعل."
+        }
+      }
     },
     {
       "name": "Zucman (2013)",
       "description": "Zucman, G. (2013): The Missing Wealth of Nations: Are Europe and the U.S. net Debtors or net Creditors? Quarterly Journal of Economics 128(3), 1321-1364. Abstract: around 8 percent of the global financial wealth of the households is held in tax havens, three-quarters of which goes unrecorded.",
-      "doi": "10.1093/qje/qjt012"
+      "doi": "10.1093/qje/qjt012",
+      "translations": {
+        "de": {
+          "name": "Zucman (2013)",
+          "description": "Zucman, G. (2013): The Missing Wealth of Nations: Are Europe and the U.S. net Debtors or net Creditors? Quarterly Journal of Economics 128(3), 1321-1364. Abstract: rund 8 Prozent des globalen Finanzvermögens der Haushalte werden in Steueroasen gehalten, drei Viertel davon werden nicht erfasst."
+        },
+        "it": {
+          "name": "Zucman (2013)",
+          "description": "Zucman, G. (2013): The Missing Wealth of Nations: Are Europe and the U.S. net Debtors or net Creditors? Quarterly Journal of Economics 128(3), 1321-1364. Abstract: circa l'8 percento della ricchezza finanziaria globale delle famiglie è detenuto nei paradisi fiscali, di cui tre quarti non vengono registrati."
+        },
+        "fr": {
+          "name": "Zucman (2013)",
+          "description": "Zucman, G. (2013) : The Missing Wealth of Nations: Are Europe and the U.S. net Debtors or net Creditors? Quarterly Journal of Economics 128(3), 1321-1364. Résumé : environ 8 pour cent de la richesse financière mondiale des ménages est détenue dans des paradis fiscaux, dont les trois quarts ne sont pas enregistrés."
+        },
+        "es": {
+          "name": "Zucman (2013)",
+          "description": "Zucman, G. (2013): The Missing Wealth of Nations: Are Europe and the U.S. net Debtors or net Creditors? Quarterly Journal of Economics 128(3), 1321-1364. Resumen: alrededor del 8 por ciento de la riqueza financiera mundial de los hogares se mantiene en paraísos fiscales, de la cual tres cuartas partes no se registran."
+        },
+        "zh": {
+          "name": "Zucman (2013)",
+          "description": "Zucman, G. (2013)：The Missing Wealth of Nations: Are Europe and the U.S. net Debtors or net Creditors? Quarterly Journal of Economics 128(3), 1321-1364。摘要：全球家庭金融财富的约 8% 存放在避税天堂，其中四分之三未被记录。"
+        },
+        "ar": {
+          "name": "Zucman (2013)",
+          "description": "Zucman, G. (2013): The Missing Wealth of Nations: Are Europe and the U.S. net Debtors or net Creditors? Quarterly Journal of Economics 128(3), 1321-1364. الملخص: يُحتفظ بنحو 8 في المئة من الثروة المالية العالمية للأسر في الملاذات الضريبية، ولا يُسجَّل ثلاثة أرباعها."
+        }
+      }
     },
     {
       "name": "Alstadsæter, Johannesen & Zucman (2019)",
       "description": "Alstadsæter, A., Johannesen, N., Zucman, G. (2019): Tax Evasion and Inequality. American Economic Review 109(6), 2073-2103. Leaked customer lists of offshore financial institutions matched to the administrative wealth records of Norway, Sweden and Denmark: the offshore tax evasion is highly concentrated among the rich; the 0.01 percent richest households evade about 25 percent of their taxes, while the tax evasion detected in stratified random tax audits is less than 5 percent throughout the distribution.",
-      "doi": "10.1257/aer.20172043"
+      "doi": "10.1257/aer.20172043",
+      "translations": {
+        "de": {
+          "name": "Alstadsæter, Johannesen & Zucman (2019)",
+          "description": "Alstadsæter, A., Johannesen, N., Zucman, G. (2019): Tax Evasion and Inequality. American Economic Review 109(6), 2073-2103. Geleakte Kundenlisten von Offshore-Finanzinstituten, abgeglichen mit den behördlichen Vermögensregistern Norwegens, Schwedens und Dänemarks: die Offshore-Steuerhinterziehung ist stark bei den Reichen konzentriert; die reichsten 0,01 Prozent der Haushalte hinterziehen etwa 25 Prozent ihrer Steuern, während die in geschichteten zufälligen Steuerprüfungen festgestellte Steuerhinterziehung in der gesamten Verteilung unter 5 Prozent liegt."
+        },
+        "it": {
+          "name": "Alstadsæter, Johannesen & Zucman (2019)",
+          "description": "Alstadsæter, A., Johannesen, N., Zucman, G. (2019): Tax Evasion and Inequality. American Economic Review 109(6), 2073-2103. Elenchi di clienti trapelati di istituzioni finanziarie offshore abbinati ai registri amministrativi della ricchezza di Norvegia, Svezia e Danimarca: l'evasione fiscale offshore è fortemente concentrata tra i ricchi; lo 0,01 percento delle famiglie più ricche evade circa il 25 percento delle proprie imposte, mentre l'evasione fiscale rilevata nei controlli fiscali casuali stratificati è inferiore al 5 percento in tutta la distribuzione."
+        },
+        "fr": {
+          "name": "Alstadsæter, Johannesen & Zucman (2019)",
+          "description": "Alstadsæter, A., Johannesen, N., Zucman, G. (2019) : Tax Evasion and Inequality. American Economic Review 109(6), 2073-2103. Des listes de clients ayant fuité d'institutions financières offshore, rapprochées des registres administratifs de la richesse de la Norvège, de la Suède et du Danemark : l'évasion fiscale offshore est fortement concentrée parmi les riches ; les 0,01 pour cent des ménages les plus riches éludent environ 25 pour cent de leurs impôts, alors que l'évasion fiscale détectée lors des contrôles fiscaux aléatoires stratifiés est inférieure à 5 pour cent dans toute la distribution."
+        },
+        "es": {
+          "name": "Alstadsæter, Johannesen & Zucman (2019)",
+          "description": "Alstadsæter, A., Johannesen, N., Zucman, G. (2019): Tax Evasion and Inequality. American Economic Review 109(6), 2073-2103. Listas filtradas de clientes de instituciones financieras offshore cruzadas con los registros administrativos de riqueza de Noruega, Suecia y Dinamarca: la evasión fiscal offshore está muy concentrada entre los ricos; el 0,01 por ciento de los hogares más ricos evade alrededor del 25 por ciento de sus impuestos, mientras que la evasión fiscal detectada en las auditorías fiscales aleatorias estratificadas es inferior al 5 por ciento en toda la distribución."
+        },
+        "zh": {
+          "name": "Alstadsæter, Johannesen & Zucman (2019)",
+          "description": "Alstadsæter, A., Johannesen, N., Zucman, G. (2019)：Tax Evasion and Inequality. American Economic Review 109(6), 2073-2103。将离岸金融机构泄露的客户名单与挪威、瑞典和丹麦的行政财富记录进行匹配：离岸逃税高度集中于富人；最富有的 0.01% 家庭逃避了约 25% 的税款，而在分层随机税务审计中发现的逃税在整个分布中均低于 5%。"
+        },
+        "ar": {
+          "name": "Alstadsæter, Johannesen & Zucman (2019)",
+          "description": "Alstadsæter, A., Johannesen, N., Zucman, G. (2019): Tax Evasion and Inequality. American Economic Review 109(6), 2073-2103. قوائم عملاء مسربة لمؤسسات مالية خارجية قورنت بسجلات الثروة الإدارية في النرويج والسويد والدنمارك: يتركز التهرب الضريبي الخارجي بشدة لدى الأغنياء؛ إذ تتهرب أغنى 0.01 في المئة من الأسر من نحو 25 في المئة من ضرائبها، في حين يقل التهرب الضريبي المكتشف في عمليات التدقيق الضريبي العشوائية الطبقية عن 5 في المئة في جميع أنحاء التوزيع."
+        }
+      }
     },
     {
       "name": "EU Tax Observatory (2023) Global Tax Evasion Report 2024",
       "description": "Alstadsæter, A., Godar, S., Nicolaides, P., Zucman, G. (2023): Global Tax Evasion Report 2024, EU Tax Observatory, October 2023. USD 12 trillion, the equivalent of 12 percent of the world GDP, was held offshore by households at the end of 2022 (financial assets only, reported and unreported); thanks to the automatic exchange of bank information the offshore tax evasion has declined by a factor of about three in less than 10 years and in the central scenario only about 25 percent of the offshore wealth evades taxation; the global billionaires have effective personal tax rates equivalent to 0 to 0.5 percent of their wealth, closer to 0.5 percent in the United States and closer to 0 percent in France; the wealth of the global billionaires has grown at 7 percent a year on average since 1995 net of inflation; a minimum tax of 2 percent of the wealth of the about 2'500 billionaires with close to USD 13 trillion would raise nearly USD 250 billion per year.",
-      "url": "https://taxobservatory.world/publication/global-tax-evasion-report-2024/"
+      "url": "https://taxobservatory.world/publication/global-tax-evasion-report-2024/",
+      "translations": {
+        "de": {
+          "name": "EU Tax Observatory (2023) Global Tax Evasion Report 2024",
+          "description": "Alstadsæter, A., Godar, S., Nicolaides, P., Zucman, G. (2023): Global Tax Evasion Report 2024, EU Tax Observatory, Oktober 2023. 12 Billionen USD, das Äquivalent von 12 Prozent des Welt-BIP, wurden Ende 2022 von Haushalten offshore gehalten (nur Finanzanlagen, gemeldet und nicht gemeldet); dank des automatischen Austauschs von Bankinformationen ist die Offshore-Steuerhinterziehung in weniger als 10 Jahren etwa um den Faktor drei zurückgegangen, und im zentralen Szenario entziehen sich nur etwa 25 Prozent des Offshore-Vermögens der Besteuerung; die globalen Milliardäre haben effektive persönliche Steuersätze, die 0 bis 0,5 Prozent ihres Vermögens entsprechen, näher bei 0,5 Prozent in den Vereinigten Staaten und näher bei 0 Prozent in Frankreich; das Vermögen der globalen Milliardäre ist seit 1995 inflationsbereinigt um durchschnittlich 7 Prozent pro Jahr gewachsen; eine Mindeststeuer von 2 Prozent auf das Vermögen der etwa 2.500 Milliardäre mit knapp 13 Billionen USD würde fast 250 Milliarden USD pro Jahr einbringen."
+        },
+        "it": {
+          "name": "EU Tax Observatory (2023) Global Tax Evasion Report 2024",
+          "description": "Alstadsæter, A., Godar, S., Nicolaides, P., Zucman, G. (2023): Global Tax Evasion Report 2024, EU Tax Observatory, ottobre 2023. 12 mila miliardi di USD, l'equivalente del 12 percento del PIL mondiale, erano detenuti offshore dalle famiglie alla fine del 2022 (solo attività finanziarie, dichiarate e non dichiarate); grazie allo scambio automatico di informazioni bancarie l'evasione fiscale offshore è diminuita di un fattore di circa tre in meno di 10 anni e nello scenario centrale solo circa il 25 percento della ricchezza offshore sfugge all'imposizione; i miliardari globali hanno aliquote fiscali personali effettive equivalenti allo 0-0,5 percento della loro ricchezza, più vicine allo 0,5 percento negli Stati Uniti e più vicine allo 0 percento in Francia; la ricchezza dei miliardari globali è cresciuta in media del 7 percento all'anno dal 1995 al netto dell'inflazione; un'imposta minima del 2 percento sulla ricchezza dei circa 2.500 miliardari con quasi 13 mila miliardi di USD raccoglierebbe quasi 250 miliardi di USD all'anno."
+        },
+        "fr": {
+          "name": "EU Tax Observatory (2023) Global Tax Evasion Report 2024",
+          "description": "Alstadsæter, A., Godar, S., Nicolaides, P., Zucman, G. (2023) : Global Tax Evasion Report 2024, EU Tax Observatory, octobre 2023. 12 billions USD, l'équivalent de 12 pour cent du PIB mondial, étaient détenus offshore par les ménages fin 2022 (actifs financiers uniquement, déclarés et non déclarés) ; grâce à l'échange automatique d'informations bancaires, l'évasion fiscale offshore a diminué d'un facteur d'environ trois en moins de 10 ans et, dans le scénario central, seuls environ 25 pour cent de la richesse offshore échappent à l'impôt ; les milliardaires du monde ont des taux d'imposition personnels effectifs équivalant à 0 à 0,5 pour cent de leur richesse, plus proches de 0,5 pour cent aux États-Unis et plus proches de 0 pour cent en France ; la richesse des milliardaires du monde a augmenté de 7 pour cent par an en moyenne depuis 1995, hors inflation ; un impôt minimum de 2 pour cent sur la richesse des quelque 2 500 milliardaires détenant près de 13 billions USD rapporterait près de 250 milliards USD par an."
+        },
+        "es": {
+          "name": "EU Tax Observatory (2023) Global Tax Evasion Report 2024",
+          "description": "Alstadsæter, A., Godar, S., Nicolaides, P., Zucman, G. (2023): Global Tax Evasion Report 2024, EU Tax Observatory, octubre de 2023. 12 billones de USD, el equivalente al 12 por ciento del PIB mundial, estaban en manos de hogares en centros offshore a finales de 2022 (solo activos financieros, declarados y no declarados); gracias al intercambio automático de información bancaria, la evasión fiscal offshore ha disminuido en un factor de aproximadamente tres en menos de 10 años y en el escenario central solo alrededor del 25 por ciento de la riqueza offshore evade la tributación; los multimillonarios del mundo tienen tasas impositivas personales efectivas equivalentes a entre el 0 y el 0,5 por ciento de su riqueza, más cerca del 0,5 por ciento en los Estados Unidos y más cerca del 0 por ciento en Francia; la riqueza de los multimillonarios del mundo ha crecido un 7 por ciento anual en promedio desde 1995, descontada la inflación; un impuesto mínimo del 2 por ciento sobre la riqueza de los aproximadamente 2500 multimillonarios con cerca de 13 billones de USD recaudaría casi 250 000 millones de USD al año."
+        },
+        "zh": {
+          "name": "EU Tax Observatory (2023) Global Tax Evasion Report 2024",
+          "description": "Alstadsæter, A., Godar, S., Nicolaides, P., Zucman, G. (2023)：Global Tax Evasion Report 2024，EU Tax Observatory，2023 年 10 月。截至 2022 年底，家庭在离岸持有 12 万亿 USD，相当于世界国内生产总值的 12%（仅限金融资产，包括已申报和未申报的）；得益于银行信息的自动交换，离岸逃税在不到 10 年内减少到约三分之一，在中心情景下只有约 25% 的离岸财富逃避纳税；全球亿万富翁的个人实际税率相当于其财富的 0% 至 0.5%，在美国接近 0.5%，在法国接近 0%；自 1995 年以来，扣除通胀后全球亿万富翁的财富平均每年增长 7%；对约 2,500 名拥有近 13 万亿 USD 的亿万富翁按其财富的 2% 征收最低税，每年将筹集近 2,500 亿 USD。"
+        },
+        "ar": {
+          "name": "EU Tax Observatory (2023) Global Tax Evasion Report 2024",
+          "description": "Alstadsæter, A., Godar, S., Nicolaides, P., Zucman, G. (2023): Global Tax Evasion Report 2024، EU Tax Observatory، أكتوبر 2023. كانت الأسر تحتفظ في نهاية 2022 بمبلغ 12 تريليون USD في الخارج، أي ما يعادل 12 في المئة من الناتج المحلي الإجمالي العالمي (الأصول المالية فقط، المصرح بها وغير المصرح بها)؛ وبفضل التبادل التلقائي للمعلومات المصرفية انخفض التهرب الضريبي الخارجي بعامل يقارب ثلاثة في أقل من 10 سنوات، وفي السيناريو المركزي لا يتهرب من الضرائب سوى نحو 25 في المئة من الثروة الخارجية؛ ولدى مليارديرات العالم معدلات ضريبية شخصية فعلية تعادل 0 إلى 0.5 في المئة من ثرواتهم، أقرب إلى 0.5 في المئة في الولايات المتحدة وأقرب إلى 0 في المئة في فرنسا؛ ونمت ثروة مليارديرات العالم بمعدل 7 في المئة سنوياً في المتوسط منذ 1995 بعد خصم التضخم؛ ومن شأن ضريبة دنيا بنسبة 2 في المئة على ثروة نحو 2,500 ملياردير يملكون ما يقارب 13 تريليون USD أن تجمع ما يقارب 250 مليار USD سنوياً."
+        }
+      }
     },
     {
       "name": "Gilens & Page (2014)",
       "description": "Gilens, M., Page, B. I. (2014): Testing Theories of American Politics: Elites, Interest Groups, and Average Citizens. Perspectives on Politics 12(3), 564-581. 1'779 policy issues of the United States: the economic elites and the organised business groups have substantial independent impacts on the policy, while the average citizens and the mass-based interest groups have little or no independent influence; in the multivariate model 4 the logit coefficient of the preferences of the economic elites (90th income percentile) is 0.76 and the one of the average citizens (50th income percentile) is 0.03 and not significant. The coefficients are taken from the reprint of the table in Bashir, O. S. (2015): Testing Inferences about American Politics: A Review of the 'Oligarchy' Result, Research and Politics, DOI 10.1177/2053168015608896, who argues that the high correlation of the two preferences makes the near-zero coefficient of the average citizens too likely to be produced by chance.",
-      "doi": "10.1017/S1537592714001595"
+      "doi": "10.1017/S1537592714001595",
+      "translations": {
+        "de": {
+          "name": "Gilens & Page (2014)",
+          "description": "Gilens, M., Page, B. I. (2014): Testing Theories of American Politics: Elites, Interest Groups, and Average Citizens. Perspectives on Politics 12(3), 564-581. 1.779 politische Sachfragen der Vereinigten Staaten: die wirtschaftlichen Eliten und die organisierten Unternehmensgruppen haben einen erheblichen unabhängigen Einfluss auf die Politik, während die Durchschnittsbürger und die massenbasierten Interessengruppen wenig oder keinen unabhängigen Einfluss haben; im multivariaten Modell 4 beträgt der Logit-Koeffizient der Präferenzen der wirtschaftlichen Eliten (90. Einkommensperzentil) 0,76 und derjenige der Durchschnittsbürger (50. Einkommensperzentil) 0,03 und ist nicht signifikant. Die Koeffizienten stammen aus dem Nachdruck der Tabelle in Bashir, O. S. (2015): Testing Inferences about American Politics: A Review of the 'Oligarchy' Result, Research and Politics, DOI 10.1177/2053168015608896, der argumentiert, dass die hohe Korrelation der beiden Präferenzen es zu wahrscheinlich macht, dass der Koeffizient der Durchschnittsbürger nahe null durch Zufall entsteht."
+        },
+        "it": {
+          "name": "Gilens & Page (2014)",
+          "description": "Gilens, M., Page, B. I. (2014): Testing Theories of American Politics: Elites, Interest Groups, and Average Citizens. Perspectives on Politics 12(3), 564-581. 1.779 questioni politiche degli Stati Uniti: le élite economiche e i gruppi d'affari organizzati hanno un notevole impatto indipendente sulla politica, mentre i cittadini medi e i gruppi di interesse di massa hanno un'influenza indipendente scarsa o nulla; nel modello multivariato 4 il coefficiente logit delle preferenze delle élite economiche (90° percentile del reddito) è 0,76 e quello dei cittadini medi (50° percentile del reddito) è 0,03 e non significativo. I coefficienti sono tratti dalla ristampa della tabella in Bashir, O. S. (2015): Testing Inferences about American Politics: A Review of the 'Oligarchy' Result, Research and Politics, DOI 10.1177/2053168015608896, il quale sostiene che l'alta correlazione delle due preferenze rende troppo probabile che il coefficiente quasi nullo dei cittadini medi sia prodotto dal caso."
+        },
+        "fr": {
+          "name": "Gilens & Page (2014)",
+          "description": "Gilens, M., Page, B. I. (2014) : Testing Theories of American Politics: Elites, Interest Groups, and Average Citizens. Perspectives on Politics 12(3), 564-581. 1 779 questions politiques des États-Unis : les élites économiques et les groupes d'affaires organisés ont des effets indépendants substantiels sur la politique, tandis que les citoyens moyens et les groupes d'intérêt de masse n'ont que peu ou pas d'influence indépendante ; dans le modèle multivarié 4, le coefficient logit des préférences des élites économiques (90e centile de revenu) est de 0,76 et celui des citoyens moyens (50e centile de revenu) est de 0,03 et non significatif. Les coefficients sont tirés de la reproduction du tableau dans Bashir, O. S. (2015) : Testing Inferences about American Politics: A Review of the 'Oligarchy' Result, Research and Politics, DOI 10.1177/2053168015608896, qui soutient que la forte corrélation des deux préférences rend trop probable que le coefficient quasi nul des citoyens moyens soit dû au hasard."
+        },
+        "es": {
+          "name": "Gilens & Page (2014)",
+          "description": "Gilens, M., Page, B. I. (2014): Testing Theories of American Politics: Elites, Interest Groups, and Average Citizens. Perspectives on Politics 12(3), 564-581. 1779 cuestiones políticas de los Estados Unidos: las élites económicas y los grupos empresariales organizados tienen impactos independientes sustanciales en la política, mientras que los ciudadanos medios y los grupos de interés de masas tienen poca o ninguna influencia independiente; en el modelo multivariante 4 el coeficiente logit de las preferencias de las élites económicas (percentil 90 de ingresos) es 0,76 y el de los ciudadanos medios (percentil 50 de ingresos) es 0,03 y no significativo. Los coeficientes se han tomado de la reproducción de la tabla en Bashir, O. S. (2015): Testing Inferences about American Politics: A Review of the 'Oligarchy' Result, Research and Politics, DOI 10.1177/2053168015608896, quien sostiene que la alta correlación de las dos preferencias hace demasiado probable que el coeficiente casi nulo de los ciudadanos medios se deba al azar."
+        },
+        "zh": {
+          "name": "Gilens & Page (2014)",
+          "description": "Gilens, M., Page, B. I. (2014)：Testing Theories of American Politics: Elites, Interest Groups, and Average Citizens. Perspectives on Politics 12(3), 564-581。美国的 1,779 个政策议题：经济精英和有组织的商业团体对政策有重大的独立影响，而普通公民和以大众为基础的利益集团几乎没有或完全没有独立影响力；在多变量模型 4 中，经济精英（收入第 90 百分位）偏好的 logit 系数为 0.76，普通公民（收入第 50 百分位）偏好的系数为 0.03 且不显著。这些系数取自 Bashir, O. S. (2015)：Testing Inferences about American Politics: A Review of the 'Oligarchy' Result, Research and Politics, DOI 10.1177/2053168015608896 中转载的表格，该作者认为，两种偏好的高度相关使普通公民接近零的系数过于可能是偶然产生的。"
+        },
+        "ar": {
+          "name": "Gilens & Page (2014)",
+          "description": "Gilens, M., Page, B. I. (2014): Testing Theories of American Politics: Elites, Interest Groups, and Average Citizens. Perspectives on Politics 12(3), 564-581. 1,779 قضية سياساتية في الولايات المتحدة: للنخب الاقتصادية ومجموعات الأعمال المنظمة تأثيرات مستقلة كبيرة على السياسات، في حين أن للمواطنين العاديين ومجموعات المصالح الجماهيرية تأثيراً مستقلاً ضئيلاً أو معدوماً؛ وفي النموذج متعدد المتغيرات 4 يبلغ معامل logit لتفضيلات النخب الاقتصادية (المئين 90 للدخل) 0.76 ومعامل المواطنين العاديين (المئين 50 للدخل) 0.03 وهو غير دال إحصائياً. وقد أُخذت المعاملات من إعادة نشر الجدول في Bashir, O. S. (2015): Testing Inferences about American Politics: A Review of the 'Oligarchy' Result, Research and Politics, DOI 10.1177/2053168015608896، الذي يرى أن الارتباط القوي بين التفضيلين يجعل احتمال أن يكون المعامل القريب من الصفر للمواطنين العاديين ناتجاً عن الصدفة مرتفعاً أكثر مما ينبغي."
+        }
+      }
     },
     {
       "name": "Corak (2013)",
       "description": "Corak, M. (2013): Income Inequality, Equality of Opportunity, and Intergenerational Mobility. Journal of Economic Perspectives 27(3), 79-102. The Great Gatsby Curve: the countries with more inequality also have less earnings mobility across the generations; in Finland, Norway and Denmark less than one-fifth of any economic advantage or disadvantage of a father is passed on to his son, in Italy, the United Kingdom and the United States roughly 50 percent; the American intergenerational earnings elasticity at about 0.5 is twice as high as the Canadian; the curve is a correlation, not a causal estimate.",
-      "doi": "10.1257/jep.27.3.79"
+      "doi": "10.1257/jep.27.3.79",
+      "translations": {
+        "de": {
+          "name": "Corak (2013)",
+          "description": "Corak, M. (2013): Income Inequality, Equality of Opportunity, and Intergenerational Mobility. Journal of Economic Perspectives 27(3), 79-102. Die Great-Gatsby-Kurve: die Länder mit mehr Ungleichheit haben auch eine geringere Einkommensmobilität über die Generationen; in Finnland, Norwegen und Dänemark wird weniger als ein Fünftel eines wirtschaftlichen Vor- oder Nachteils eines Vaters an seinen Sohn weitergegeben, in Italien, im Vereinigten Königreich und in den Vereinigten Staaten rund 50 Prozent; die amerikanische intergenerationelle Einkommenselastizität ist mit etwa 0,5 doppelt so hoch wie die kanadische; die Kurve ist eine Korrelation, keine kausale Schätzung."
+        },
+        "it": {
+          "name": "Corak (2013)",
+          "description": "Corak, M. (2013): Income Inequality, Equality of Opportunity, and Intergenerational Mobility. Journal of Economic Perspectives 27(3), 79-102. La curva del Grande Gatsby: i paesi con più disuguaglianza hanno anche una minore mobilità dei redditi tra le generazioni; in Finlandia, Norvegia e Danimarca meno di un quinto di qualsiasi vantaggio o svantaggio economico di un padre viene trasmesso al figlio, in Italia, nel Regno Unito e negli Stati Uniti circa il 50 percento; l'elasticità intergenerazionale dei redditi americana, pari a circa 0,5, è il doppio di quella canadese; la curva è una correlazione, non una stima causale."
+        },
+        "fr": {
+          "name": "Corak (2013)",
+          "description": "Corak, M. (2013) : Income Inequality, Equality of Opportunity, and Intergenerational Mobility. Journal of Economic Perspectives 27(3), 79-102. La courbe de Gatsby le magnifique : les pays où l'inégalité est plus forte ont aussi une moindre mobilité des revenus entre les générations ; en Finlande, en Norvège et au Danemark, moins d'un cinquième de tout avantage ou désavantage économique d'un père est transmis à son fils, en Italie, au Royaume-Uni et aux États-Unis environ 50 pour cent ; l'élasticité intergénérationnelle des revenus américaine, d'environ 0,5, est deux fois plus élevée que la canadienne ; la courbe est une corrélation, non une estimation causale."
+        },
+        "es": {
+          "name": "Corak (2013)",
+          "description": "Corak, M. (2013): Income Inequality, Equality of Opportunity, and Intergenerational Mobility. Journal of Economic Perspectives 27(3), 79-102. La curva del Gran Gatsby: los países con más desigualdad también tienen menos movilidad de los ingresos entre generaciones; en Finlandia, Noruega y Dinamarca menos de una quinta parte de cualquier ventaja o desventaja económica de un padre se transmite a su hijo, en Italia, el Reino Unido y los Estados Unidos aproximadamente el 50 por ciento; la elasticidad intergeneracional de los ingresos estadounidense, de alrededor de 0,5, es el doble que la canadiense; la curva es una correlación, no una estimación causal."
+        },
+        "zh": {
+          "name": "Corak (2013)",
+          "description": "Corak, M. (2013)：Income Inequality, Equality of Opportunity, and Intergenerational Mobility. Journal of Economic Perspectives 27(3), 79-102。了不起的盖茨比曲线：不平等程度越高的国家，代际收入流动性也越低；在芬兰、挪威和丹麦，父亲的任何经济优势或劣势传递给儿子的不到五分之一，在意大利、英国和美国约为 50%；美国的代际收入弹性约为 0.5，是加拿大的两倍；该曲线是一种相关关系，而不是因果估计。"
+        },
+        "ar": {
+          "name": "Corak (2013)",
+          "description": "Corak, M. (2013): Income Inequality, Equality of Opportunity, and Intergenerational Mobility. Journal of Economic Perspectives 27(3), 79-102. منحنى غاتسبي العظيم: البلدان التي يرتفع فيها عدم المساواة يكون فيها أيضاً حراك الدخل بين الأجيال أقل؛ ففي فنلندا والنرويج والدنمارك ينتقل أقل من خُمس أي ميزة أو عيب اقتصادي للأب إلى ابنه، وفي إيطاليا والمملكة المتحدة والولايات المتحدة نحو 50 في المئة؛ ومرونة الدخل بين الأجيال الأمريكية البالغة نحو 0.5 هي ضعف المرونة الكندية؛ والمنحنى ارتباط وليس تقديراً سببياً."
+        }
+      }
     },
     {
       "name": "Kondo et al. (2009)",
       "description": "Kondo, N., Sembajwe, G., Kawachi, I., van Dam, R. M., Subramanian, S. V., Yamagata, Z. (2009): Income inequality, mortality, and self rated health: meta-analysis of multilevel studies. BMJ 339, b4471. The cohort relative risk of mortality per 0.05 unit increase of the Gini coefficient is 1.08 (95 percent confidence interval 1.06 to 1.10), stronger above a Gini of 0.3; if the relation is causal, upwards of 1.5 million deaths or 9.6 percent of the adult mortality could be averted in 30 OECD countries by levelling the Gini coefficient below 0.3; the excess risks are 3 percent in Japan, 11 percent in the United States and 38 percent in Mexico.",
-      "doi": "10.1136/bmj.b4471"
+      "doi": "10.1136/bmj.b4471",
+      "translations": {
+        "de": {
+          "name": "Kondo et al. (2009)",
+          "description": "Kondo, N., Sembajwe, G., Kawachi, I., van Dam, R. M., Subramanian, S. V., Yamagata, Z. (2009): Income inequality, mortality, and self rated health: meta-analysis of multilevel studies. BMJ 339, b4471. Das relative Sterberisiko der Kohortenstudien je Anstieg des Gini-Koeffizienten um 0,05 Einheiten beträgt 1,08 (95-Prozent-Konfidenzintervall 1,06 bis 1,10), stärker oberhalb eines Gini von 0,3; wenn der Zusammenhang kausal ist, könnten in 30 OECD-Ländern über 1,5 Millionen Todesfälle oder 9,6 Prozent der Erwachsenensterblichkeit vermieden werden, indem der Gini-Koeffizient unter 0,3 gesenkt wird; die Zusatzrisiken betragen 3 Prozent in Japan, 11 Prozent in den Vereinigten Staaten und 38 Prozent in Mexiko."
+        },
+        "it": {
+          "name": "Kondo et al. (2009)",
+          "description": "Kondo, N., Sembajwe, G., Kawachi, I., van Dam, R. M., Subramanian, S. V., Yamagata, Z. (2009): Income inequality, mortality, and self rated health: meta-analysis of multilevel studies. BMJ 339, b4471. Il rischio relativo di mortalità negli studi di coorte per ogni aumento di 0,05 unità del coefficiente di Gini è 1,08 (intervallo di confidenza al 95 percento da 1,06 a 1,10), più forte sopra un Gini di 0,3; se la relazione è causale, oltre 1,5 milioni di decessi ovvero il 9,6 percento della mortalità adulta potrebbero essere evitati in 30 paesi OCSE portando il coefficiente di Gini sotto 0,3; i rischi in eccesso sono del 3 percento in Giappone, dell'11 percento negli Stati Uniti e del 38 percento in Messico."
+        },
+        "fr": {
+          "name": "Kondo et al. (2009)",
+          "description": "Kondo, N., Sembajwe, G., Kawachi, I., van Dam, R. M., Subramanian, S. V., Yamagata, Z. (2009) : Income inequality, mortality, and self rated health: meta-analysis of multilevel studies. BMJ 339, b4471. Le risque relatif de mortalité des études de cohorte pour une hausse de 0,05 unité du coefficient de Gini est de 1,08 (intervalle de confiance à 95 pour cent de 1,06 à 1,10), plus fort au-dessus d'un Gini de 0,3 ; si la relation est causale, plus de 1,5 million de décès, soit 9,6 pour cent de la mortalité des adultes, pourraient être évités dans 30 pays de l'OCDE en ramenant le coefficient de Gini sous 0,3 ; les risques excédentaires sont de 3 pour cent au Japon, de 11 pour cent aux États-Unis et de 38 pour cent au Mexique."
+        },
+        "es": {
+          "name": "Kondo et al. (2009)",
+          "description": "Kondo, N., Sembajwe, G., Kawachi, I., van Dam, R. M., Subramanian, S. V., Yamagata, Z. (2009): Income inequality, mortality, and self rated health: meta-analysis of multilevel studies. BMJ 339, b4471. El riesgo relativo de mortalidad de los estudios de cohortes por cada aumento de 0,05 unidades del coeficiente de Gini es 1,08 (intervalo de confianza del 95 por ciento de 1,06 a 1,10), más fuerte por encima de un Gini de 0,3; si la relación es causal, más de 1,5 millones de muertes o el 9,6 por ciento de la mortalidad adulta podrían evitarse en 30 países de la OCDE reduciendo el coeficiente de Gini por debajo de 0,3; los excesos de riesgo son del 3 por ciento en Japón, del 11 por ciento en los Estados Unidos y del 38 por ciento en México."
+        },
+        "zh": {
+          "name": "Kondo et al. (2009)",
+          "description": "Kondo, N., Sembajwe, G., Kawachi, I., van Dam, R. M., Subramanian, S. V., Yamagata, Z. (2009)：Income inequality, mortality, and self rated health: meta-analysis of multilevel studies. BMJ 339, b4471。基尼系数每增加 0.05 个单位，队列研究的死亡相对风险为 1.08（95% 置信区间 1.06 至 1.10），在基尼系数高于 0.3 时更强；如果这一关系是因果关系，那么通过将基尼系数降至 0.3 以下，30 个经合组织国家可以避免超过 150 万例死亡，即成人死亡的 9.6%；超额风险在日本为 3%，在美国为 11%，在墨西哥为 38%。"
+        },
+        "ar": {
+          "name": "Kondo et al. (2009)",
+          "description": "Kondo, N., Sembajwe, G., Kawachi, I., van Dam, R. M., Subramanian, S. V., Yamagata, Z. (2009): Income inequality, mortality, and self rated health: meta-analysis of multilevel studies. BMJ 339, b4471. يبلغ الخطر النسبي للوفاة في دراسات الأتراب لكل زيادة بمقدار 0.05 وحدة في معامل جيني 1.08 (فاصل ثقة 95 في المئة من 1.06 إلى 1.10)، ويكون أقوى فوق معامل جيني قدره 0.3؛ وإذا كانت العلاقة سببية، فيمكن تجنب أكثر من 1.5 مليون وفاة أو 9.6 في المئة من وفيات البالغين في 30 بلداً من بلدان منظمة التعاون الاقتصادي والتنمية بخفض معامل جيني إلى ما دون 0.3؛ وتبلغ المخاطر الزائدة 3 في المئة في اليابان و11 في المئة في الولايات المتحدة و38 في المئة في المكسيك."
+        }
+      }
     },
     {
       "name": "Oxfam (2025) Takers not Makers",
       "description": "Taneja, A., Kamande, A., Guharay Gomez, C., Abed, D., Lawson, M., Mukhia, N. (2025): Takers not Makers: The unjust poverty and unearned wealth of colonialism. Oxfam International, 20 January 2025, an advocacy report based on the Forbes billionaire estimates: the billionaire wealth rose three times faster in 2024 than in 2023, by USD 2 trillion to USD 15 trillion with 2'769 billionaires (the amounts as reported by Al Jazeera on 20 January 2025); 60 percent of the billionaire wealth comes from inheritance, cronyism and corruption or monopoly power.",
-      "url": "https://www.oxfam.org/en/research/takers-not-makers-unjust-poverty-and-unearned-wealth-colonialism"
+      "url": "https://www.oxfam.org/en/research/takers-not-makers-unjust-poverty-and-unearned-wealth-colonialism",
+      "translations": {
+        "de": {
+          "name": "Oxfam (2025) Takers not Makers",
+          "description": "Taneja, A., Kamande, A., Guharay Gomez, C., Abed, D., Lawson, M., Mukhia, N. (2025): Takers not Makers: The unjust poverty and unearned wealth of colonialism. Oxfam International, 20. Januar 2025, ein Kampagnenbericht auf Basis der Forbes-Schätzungen zu den Milliardären: das Vermögen der Milliardäre stieg 2024 dreimal so schnell wie 2023, um 2 Billionen USD auf 15 Billionen USD bei 2.769 Milliardären (die Beträge wie von Al Jazeera am 20. Januar 2025 berichtet); 60 Prozent des Milliardärsvermögens stammen aus Erbschaft, Vetternwirtschaft und Korruption oder Monopolmacht."
+        },
+        "it": {
+          "name": "Oxfam (2025) Takers not Makers",
+          "description": "Taneja, A., Kamande, A., Guharay Gomez, C., Abed, D., Lawson, M., Mukhia, N. (2025): Takers not Makers: The unjust poverty and unearned wealth of colonialism. Oxfam International, 20 gennaio 2025, un rapporto di advocacy basato sulle stime di Forbes sui miliardari: la ricchezza dei miliardari è cresciuta nel 2024 tre volte più velocemente che nel 2023, di 2 mila miliardi di USD fino a 15 mila miliardi di USD con 2.769 miliardari (gli importi come riportati da Al Jazeera il 20 gennaio 2025); il 60 percento della ricchezza dei miliardari proviene da eredità, clientelismo e corruzione o potere di monopolio."
+        },
+        "fr": {
+          "name": "Oxfam (2025) Takers not Makers",
+          "description": "Taneja, A., Kamande, A., Guharay Gomez, C., Abed, D., Lawson, M., Mukhia, N. (2025) : Takers not Makers: The unjust poverty and unearned wealth of colonialism. Oxfam International, 20 janvier 2025, un rapport de plaidoyer fondé sur les estimations de Forbes concernant les milliardaires : la richesse des milliardaires a augmenté trois fois plus vite en 2024 qu'en 2023, de 2 billions USD pour atteindre 15 billions USD avec 2 769 milliardaires (les montants tels que rapportés par Al Jazeera le 20 janvier 2025) ; 60 pour cent de la richesse des milliardaires provient de l'héritage, du copinage et de la corruption ou du pouvoir de monopole."
+        },
+        "es": {
+          "name": "Oxfam (2025) Takers not Makers",
+          "description": "Taneja, A., Kamande, A., Guharay Gomez, C., Abed, D., Lawson, M., Mukhia, N. (2025): Takers not Makers: The unjust poverty and unearned wealth of colonialism. Oxfam International, 20 de enero de 2025, un informe de incidencia basado en las estimaciones de Forbes sobre los multimillonarios: la riqueza de los multimillonarios creció en 2024 tres veces más rápido que en 2023, en 2 billones de USD hasta 15 billones de USD con 2769 multimillonarios (los importes según lo informado por Al Jazeera el 20 de enero de 2025); el 60 por ciento de la riqueza de los multimillonarios procede de la herencia, el amiguismo y la corrupción o el poder de monopolio."
+        },
+        "zh": {
+          "name": "Oxfam (2025) Takers not Makers",
+          "description": "Taneja, A., Kamande, A., Guharay Gomez, C., Abed, D., Lawson, M., Mukhia, N. (2025)：Takers not Makers: The unjust poverty and unearned wealth of colonialism. Oxfam International，2025 年 1 月 20 日，一份基于福布斯亿万富翁估算的倡导报告：2024 年亿万富翁财富的增长速度是 2023 年的三倍，增加 2 万亿 USD，达到 15 万亿 USD，亿万富翁共 2,769 人（金额按半岛电视台 2025 年 1 月 20 日的报道）；亿万富翁财富的 60% 来自继承、裙带关系和腐败或垄断权力。"
+        },
+        "ar": {
+          "name": "Oxfam (2025) Takers not Makers",
+          "description": "Taneja, A., Kamande, A., Guharay Gomez, C., Abed, D., Lawson, M., Mukhia, N. (2025): Takers not Makers: The unjust poverty and unearned wealth of colonialism. Oxfam International، 20 يناير 2025، تقرير مناصرة يستند إلى تقديرات فوربس للمليارديرات: ارتفعت ثروة المليارديرات في 2024 أسرع بثلاث مرات مما كانت عليه في 2023، بمقدار 2 تريليون USD لتصل إلى 15 تريليون USD مع 2,769 مليارديراً (المبالغ كما أوردتها الجزيرة في 20 يناير 2025)؛ وتأتي 60 في المئة من ثروة المليارديرات من الميراث والمحسوبية والفساد أو القوة الاحتكارية."
+        }
+      }
     }
   ],
   "values": [

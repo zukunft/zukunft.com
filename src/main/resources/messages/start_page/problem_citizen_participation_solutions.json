@@ -123,7 +123,27 @@
       "name": "audits"
     },
     {
-      "name": "automatic"
+      "name": "automatic",
+      "translations": {
+        "de": {
+          "name": "automatisch"
+        },
+        "it": {
+          "name": "automatico"
+        },
+        "fr": {
+          "name": "automatique"
+        },
+        "es": {
+          "name": "automático"
+        },
+        "zh": {
+          "name": "自动"
+        },
+        "ar": {
+          "name": "تلقائي"
+        }
+      }
     },
     {
       "name": "budget"
@@ -147,16 +167,96 @@
       "name": "community"
     },
     {
-      "name": "compulsory"
+      "name": "compulsory",
+      "translations": {
+        "de": {
+          "name": "verpflichtend"
+        },
+        "it": {
+          "name": "coatto"
+        },
+        "fr": {
+          "name": "imposé"
+        },
+        "es": {
+          "name": "forzoso"
+        },
+        "zh": {
+          "name": "强制"
+        },
+        "ar": {
+          "name": "إجباري"
+        }
+      }
     },
     {
-      "name": "consultation"
+      "name": "consultation",
+      "translations": {
+        "de": {
+          "name": "Konsultation"
+        },
+        "it": {
+          "name": "consultazione"
+        },
+        "fr": {
+          "name": "consultation"
+        },
+        "es": {
+          "name": "consulta"
+        },
+        "zh": {
+          "name": "咨询"
+        },
+        "ar": {
+          "name": "استشارة"
+        }
+      }
     },
     {
-      "name": "councils"
+      "name": "councils",
+      "translations": {
+        "de": {
+          "name": "Räte"
+        },
+        "it": {
+          "name": "consigli"
+        },
+        "fr": {
+          "name": "conseils"
+        },
+        "es": {
+          "name": "consejos"
+        },
+        "zh": {
+          "name": "委员会"
+        },
+        "ar": {
+          "name": "مجالس"
+        }
+      }
     },
     {
-      "name": "crowdsourced"
+      "name": "crowdsourced",
+      "translations": {
+        "de": {
+          "name": "durch Crowdsourcing erstellt"
+        },
+        "it": {
+          "name": "in crowdsourcing"
+        },
+        "fr": {
+          "name": "issu du crowdsourcing"
+        },
+        "es": {
+          "name": "obtenido por crowdsourcing"
+        },
+        "zh": {
+          "name": "众包"
+        },
+        "ar": {
+          "name": "قائم على التعهيد الجماعي"
+        }
+      }
     },
     {
       "name": "data"
@@ -178,11 +278,63 @@
     },
     {
       "name": "petitions",
-      "description": "formal written requests to an authority, signed by many people"
+      "description": "formal written requests to an authority, signed by many people",
+      "translations": {
+        "de": {
+          "name": "Petitionen",
+          "description": "förmliche schriftliche Eingaben an eine Behörde, die von vielen Menschen unterschrieben sind"
+        },
+        "it": {
+          "name": "petizioni",
+          "description": "richieste scritte formali a un'autorità, firmate da molte persone"
+        },
+        "fr": {
+          "name": "pétitions",
+          "description": "demandes écrites formelles adressées à une autorité, signées par de nombreuses personnes"
+        },
+        "es": {
+          "name": "peticiones",
+          "description": "solicitudes formales por escrito a una autoridad, firmadas por muchas personas"
+        },
+        "zh": {
+          "name": "请愿书",
+          "description": "向某一机构提交的、由许多人签名的正式书面请求"
+        },
+        "ar": {
+          "name": "عرائض",
+          "description": "طلبات رسمية مكتوبة موجهة إلى سلطة ما، يوقعها عدد كبير من الناس"
+        }
+      }
     },
     {
       "name": "electronic",
-      "description": "done by computer or over the internet"
+      "description": "done by computer or over the internet",
+      "translations": {
+        "de": {
+          "name": "elektronisch",
+          "description": "per Computer oder über das Internet erledigt"
+        },
+        "it": {
+          "name": "elettronico",
+          "description": "svolto tramite computer o via internet"
+        },
+        "fr": {
+          "name": "électronique",
+          "description": "effectué par ordinateur ou par internet"
+        },
+        "es": {
+          "name": "electrónico",
+          "description": "realizado por ordenador o a través de internet"
+        },
+        "zh": {
+          "name": "电子",
+          "description": "通过计算机或互联网完成的"
+        },
+        "ar": {
+          "name": "إلكتروني",
+          "description": "يتم بواسطة الحاسوب أو عبر الإنترنت"
+        }
+      }
     },
     {
       "name": "education"
@@ -203,7 +355,27 @@
       "name": "initiative"
     },
     {
-      "name": "legislation"
+      "name": "legislation",
+      "translations": {
+        "de": {
+          "name": "Gesetzgebung"
+        },
+        "it": {
+          "name": "legislazione"
+        },
+        "fr": {
+          "name": "législation"
+        },
+        "es": {
+          "name": "legislación"
+        },
+        "zh": {
+          "name": "立法"
+        },
+        "ar": {
+          "name": "تشريع"
+        }
+      }
     },
     {
       "name": "lobbying"
@@ -215,26 +387,158 @@
       "name": "measures"
     },
     {
-      "name": "monitoring"
+      "name": "monitoring",
+      "translations": {
+        "de": {
+          "name": "Monitoring"
+        },
+        "it": {
+          "name": "monitoraggio"
+        },
+        "fr": {
+          "name": "suivi"
+        },
+        "es": {
+          "name": "monitoreo"
+        },
+        "zh": {
+          "name": "监测"
+        },
+        "ar": {
+          "name": "رصد"
+        }
+      }
     },
     {
       "name": "multiple",
-      "description": "more than one, or in valuation the factor that turns a measure such as earnings into a value, so the data uses the triple of the meaning"
+      "description": "more than one, or in valuation the factor that turns a measure such as earnings into a value, so the data uses the triple of the meaning",
+      "translations": {
+        "de": {
+          "name": "mehrfach",
+          "description": "mehr als eins, oder in der Bewertung der Faktor, der eine Kennzahl wie die Gewinne in einen Wert umrechnet, daher verwenden die Daten das Tripel der jeweiligen Bedeutung"
+        },
+        "it": {
+          "name": "multiplo",
+          "description": "più di uno, oppure nella valutazione il fattore che trasforma una misura come gli utili in un valore, perciò i dati usano la tripla del rispettivo significato"
+        },
+        "fr": {
+          "name": "multiple",
+          "description": "plus d'un, ou dans l'évaluation le facteur qui transforme une mesure telle que les bénéfices en une valeur, c'est pourquoi les données utilisent le triplet du sens concerné"
+        },
+        "es": {
+          "name": "múltiple",
+          "description": "más de uno, o en la valoración el factor que convierte una medida como los beneficios en un valor, por lo que los datos usan el triple del significado correspondiente"
+        },
+        "zh": {
+          "name": "多重",
+          "description": "多于一个，或在估值中将收益等指标换算为价值的系数，因此数据使用表示相应含义的三元组"
+        },
+        "ar": {
+          "name": "متعدد",
+          "description": "أكثر من واحد، أو في التقييم العامل الذي يحول مقياسًا مثل الأرباح إلى قيمة، لذلك تستخدم البيانات الثلاثية الخاصة بالمعنى المقصود"
+        }
+      }
     },
     {
-      "name": "quantity"
+      "name": "quantity",
+      "translations": {
+        "de": {
+          "name": "Quantität",
+          "description": "Eigenschaft, die in einem Bereich von Größen oder Mengen existiert; Eigenschaft, die als Größe oder Menge existieren kann"
+        },
+        "it": {
+          "name": "quantità",
+          "description": "proprietà che esiste in un intervallo di grandezze o di molteplicità; proprietà che può esistere come grandezza o molteplicità"
+        },
+        "fr": {
+          "name": "quantité",
+          "description": "propriété qui existe dans une gamme de grandeurs ou de multitudes ; propriété qui peut exister sous forme de grandeur ou de multitude"
+        },
+        "es": {
+          "name": "cantidad",
+          "description": "propiedad que existe en un rango de magnitudes o multitudes; propiedad que puede existir como magnitud o multitud"
+        },
+        "zh": {
+          "name": "数量",
+          "description": "存在于一定范围的量值或数目之中的属性；能够以量值或数目的形式存在的属性"
+        },
+        "ar": {
+          "name": "كمية",
+          "description": "خاصية توجد في نطاق من المقادير أو الأعداد؛ خاصية يمكن أن توجد على شكل مقدار أو عدد"
+        }
+      }
     },
     {
-      "name": "neighbourhood"
+      "name": "neighbourhood",
+      "translations": {
+        "de": {
+          "name": "Nachbarschaft"
+        },
+        "it": {
+          "name": "quartiere"
+        },
+        "fr": {
+          "name": "quartier"
+        },
+        "es": {
+          "name": "barrio"
+        },
+        "zh": {
+          "name": "邻里"
+        },
+        "ar": {
+          "name": "حي"
+        }
+      }
     },
     {
       "name": "numeric"
     },
     {
-      "name": "online"
+      "name": "online",
+      "translations": {
+        "de": {
+          "name": "online"
+        },
+        "it": {
+          "name": "online"
+        },
+        "fr": {
+          "name": "en ligne"
+        },
+        "es": {
+          "name": "en línea"
+        },
+        "zh": {
+          "name": "在线"
+        },
+        "ar": {
+          "name": "عبر الإنترنت"
+        }
+      }
     },
     {
-      "name": "optional"
+      "name": "optional",
+      "translations": {
+        "de": {
+          "name": "fakultativ"
+        },
+        "it": {
+          "name": "facoltativo"
+        },
+        "fr": {
+          "name": "facultatif"
+        },
+        "es": {
+          "name": "opcional"
+        },
+        "zh": {
+          "name": "可选"
+        },
+        "ar": {
+          "name": "اختياري"
+        }
+      }
     },
     {
       "name": "order"
@@ -243,7 +547,27 @@
       "name": "participatory"
     },
     {
-      "name": "planning"
+      "name": "planning",
+      "translations": {
+        "de": {
+          "name": "Planung"
+        },
+        "it": {
+          "name": "pianificazione"
+        },
+        "fr": {
+          "name": "planification"
+        },
+        "es": {
+          "name": "planificación"
+        },
+        "zh": {
+          "name": "规划"
+        },
+        "ar": {
+          "name": "تخطيط"
+        }
+      }
     },
     {
       "name": "platform"
@@ -258,14 +582,92 @@
       "name": "public"
     },
     {
-      "name": "choice"
+      "name": "choice",
+      "translations": {
+        "de": {
+          "name": "Auswahlmöglichkeit",
+          "description": "eine von einer begrenzten Zahl von Antworten, die der Benutzer auswählen kann"
+        },
+        "it": {
+          "name": "scelta",
+          "description": "una di un numero limitato di risposte che l'utente può selezionare"
+        },
+        "fr": {
+          "name": "choix",
+          "description": "l'une d'un nombre limité de réponses que l'utilisateur peut sélectionner"
+        },
+        "es": {
+          "name": "opción de respuesta",
+          "description": "una de un número limitado de respuestas que el usuario puede seleccionar"
+        },
+        "zh": {
+          "name": "选项",
+          "description": "用户可以选择的有限数量的答案之一"
+        },
+        "ar": {
+          "name": "اختيار",
+          "description": "إحدى الإجابات المحدودة العدد التي يمكن للمستخدم تحديدها"
+        }
+      }
     },
     {
       "name": "ranked",
-      "description": "put in an order of preference"
+      "description": "put in an order of preference",
+      "translations": {
+        "de": {
+          "name": "nach Rang geordnet",
+          "description": "in eine Reihenfolge der Präferenz gebracht"
+        },
+        "it": {
+          "name": "classificato",
+          "description": "messo in un ordine di preferenza"
+        },
+        "fr": {
+          "name": "classé",
+          "description": "mis dans un ordre de préférence"
+        },
+        "es": {
+          "name": "clasificado",
+          "description": "puesto en un orden de preferencia"
+        },
+        "zh": {
+          "name": "按偏好排序",
+          "description": "按偏好顺序排列的"
+        },
+        "ar": {
+          "name": "مرتب",
+          "description": "موضوع في ترتيب حسب الأفضلية"
+        }
+      }
     },
     {
-      "name": "recall"
+      "name": "recall",
+      "translations": {
+        "de": {
+          "name": "Erinnerung",
+          "description": "Abruf von Ereignissen oder Informationen aus der Vergangenheit"
+        },
+        "it": {
+          "name": "rievocazione",
+          "description": "recupero di eventi o informazioni dal passato"
+        },
+        "fr": {
+          "name": "rappel",
+          "description": "récupération d'événements ou d'informations du passé"
+        },
+        "es": {
+          "name": "recuerdo",
+          "description": "recuperación de sucesos o información del pasado"
+        },
+        "zh": {
+          "name": "回忆",
+          "description": "对过去的事件或信息的提取"
+        },
+        "ar": {
+          "name": "استرجاع",
+          "description": "استرجاع الأحداث أو المعلومات من الماضي"
+        }
+      }
     },
     {
       "name": "registration"
@@ -286,7 +688,27 @@
       "name": "sort"
     },
     {
-      "name": "sortition"
+      "name": "sortition",
+      "translations": {
+        "de": {
+          "name": "Losverfahren"
+        },
+        "it": {
+          "name": "sorteggio"
+        },
+        "fr": {
+          "name": "tirage au sort"
+        },
+        "es": {
+          "name": "sorteo"
+        },
+        "zh": {
+          "name": "抽签"
+        },
+        "ar": {
+          "name": "اختيار بالقرعة"
+        }
+      }
     },
     {
       "name": "support"
@@ -304,10 +726,50 @@
       "name": "voter"
     },
     {
-      "name": "voting"
+      "name": "voting",
+      "translations": {
+        "de": {
+          "name": "Stimmabgabe"
+        },
+        "it": {
+          "name": "votazione"
+        },
+        "fr": {
+          "name": "scrutin"
+        },
+        "es": {
+          "name": "votación"
+        },
+        "zh": {
+          "name": "投票"
+        },
+        "ar": {
+          "name": "تصويت"
+        }
+      }
     },
     {
-      "name": "youth"
+      "name": "youth",
+      "translations": {
+        "de": {
+          "name": "Jugend"
+        },
+        "it": {
+          "name": "gioventù"
+        },
+        "fr": {
+          "name": "jeunesse"
+        },
+        "es": {
+          "name": "juventud"
+        },
+        "zh": {
+          "name": "青年"
+        },
+        "ar": {
+          "name": "شباب"
+        }
+      }
     }
   ],
   "triples": [
@@ -373,13 +835,59 @@
       "description": "a solution of citizen participation; the page of this phrase shows the table of the solutions with the gain that each reaches",
       "from": "solution",
       "verb": "of",
-      "to": "citizen participation"
+      "to": "citizen participation",
+      "translations": {
+        "de": {
+          "name": "Lösung für die Bürgerbeteiligung",
+          "description": "eine Lösung für die Bürgerbeteiligung; die Seite dieser Phrase zeigt die Tabelle der Lösungen mit dem Gewinn, den jede erreicht"
+        },
+        "it": {
+          "name": "soluzione per la partecipazione dei cittadini",
+          "description": "una soluzione per la partecipazione dei cittadini; la pagina di questa frase mostra la tabella delle soluzioni con il guadagno raggiunto da ciascuna"
+        },
+        "fr": {
+          "name": "solution pour la participation citoyenne",
+          "description": "une solution pour la participation citoyenne ; la page de cette phrase affiche le tableau des solutions avec le gain que chacune atteint"
+        },
+        "es": {
+          "name": "solución para la participación ciudadana",
+          "description": "una solución para la participación ciudadana; la página de esta frase muestra la tabla de las soluciones con la ganancia que alcanza cada una"
+        },
+        "zh": {
+          "name": "公民参与解决方案",
+          "description": "公民参与的一个解决方案；此短语的页面显示各解决方案及其各自达到的增益的表格"
+        },
+        "ar": {
+          "name": "حل مشاركة المواطنين",
+          "description": "حل لمشاركة المواطنين؛ وتعرض صفحة هذه العبارة جدول الحلول مع الكسب الذي يحققه كل منها"
+        }
+      }
     },
     {
       "from": "citizen participation solution",
       "verb": "is part of",
       "to": "fluid democracy",
-      "description": "the citizen participation solutions are the parts of the solution that the start page ranking shows for the citizen participation problem"
+      "description": "the citizen participation solutions are the parts of the solution that the start page ranking shows for the citizen participation problem",
+      "translations": {
+        "de": {
+          "description": "die Lösungen für die Bürgerbeteiligung sind die Teile der Lösung, die die Rangliste der Startseite für das Problem der Bürgerbeteiligung zeigt"
+        },
+        "it": {
+          "description": "le soluzioni per la partecipazione dei cittadini sono le parti della soluzione che la classifica della pagina iniziale mostra per il problema della partecipazione dei cittadini"
+        },
+        "fr": {
+          "description": "les solutions pour la participation citoyenne sont les parties de la solution que le classement de la page d'accueil affiche pour le problème de la participation citoyenne"
+        },
+        "es": {
+          "description": "las soluciones para la participación ciudadana son las partes de la solución que la clasificación de la página de inicio muestra para el problema de la participación ciudadana"
+        },
+        "zh": {
+          "description": "公民参与解决方案是首页排名针对公民参与问题所显示的解决方案的组成部分"
+        },
+        "ar": {
+          "description": "حلول مشاركة المواطنين هي أجزاء الحل التي يعرضها ترتيب الصفحة الرئيسية لمشكلة مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "reduction potential",
@@ -404,7 +912,33 @@
       "from": "participatory budgeting",
       "verb": "is a",
       "to": "citizen participation solution",
-      "description": "'participatory budgeting' is one of the compared citizen participation solutions."
+      "description": "'participatory budgeting' is one of the compared citizen participation solutions.",
+      "translations": {
+        "de": {
+          "name": "Bürgerhaushalt (Lösung für die Bürgerbeteiligung)",
+          "description": "„Bürgerhaushalt“ ist eine der verglichenen Lösungen für die Bürgerbeteiligung."
+        },
+        "it": {
+          "name": "bilancio partecipativo (soluzione per la partecipazione dei cittadini)",
+          "description": "«bilancio partecipativo» è una delle soluzioni confrontate per la partecipazione dei cittadini."
+        },
+        "fr": {
+          "name": "budget participatif (solution pour la participation citoyenne)",
+          "description": "« budget participatif » est l'une des solutions comparées pour la participation citoyenne."
+        },
+        "es": {
+          "name": "presupuesto participativo (solución para la participación ciudadana)",
+          "description": "«presupuesto participativo» es una de las soluciones comparadas para la participación ciudadana."
+        },
+        "zh": {
+          "name": "参与式预算（公民参与解决方案）",
+          "description": "“参与式预算”是所比较的公民参与解决方案之一。"
+        },
+        "ar": {
+          "name": "الموازنة التشاركية (حل مشاركة المواطنين)",
+          "description": "«الموازنة التشاركية» هو أحد حلول مشاركة المواطنين المقارنة."
+        }
+      }
     },
     {
       "name": "fiscal referendum",
@@ -423,7 +957,33 @@
       "from": "mandatory fiscal referendum",
       "verb": "is a",
       "to": "citizen participation solution",
-      "description": "'mandatory fiscal referendum' is one of the compared citizen participation solutions."
+      "description": "'mandatory fiscal referendum' is one of the compared citizen participation solutions.",
+      "translations": {
+        "de": {
+          "name": "obligatorisches Finanzreferendum (Lösung für die Bürgerbeteiligung)",
+          "description": "„obligatorisches Finanzreferendum“ ist eine der verglichenen Lösungen für die Bürgerbeteiligung."
+        },
+        "it": {
+          "name": "referendum finanziario obbligatorio (soluzione per la partecipazione dei cittadini)",
+          "description": "«referendum finanziario obbligatorio» è una delle soluzioni confrontate per la partecipazione dei cittadini."
+        },
+        "fr": {
+          "name": "référendum financier obligatoire (solution pour la participation citoyenne)",
+          "description": "« référendum financier obligatoire » est l'une des solutions comparées pour la participation citoyenne."
+        },
+        "es": {
+          "name": "referéndum fiscal obligatorio (solución para la participación ciudadana)",
+          "description": "«referéndum fiscal obligatorio» es una de las soluciones comparadas para la participación ciudadana."
+        },
+        "zh": {
+          "name": "强制性财政公投（公民参与解决方案）",
+          "description": "“强制性财政公投”是所比较的公民参与解决方案之一。"
+        },
+        "ar": {
+          "name": "استفتاء مالي إلزامي (حل مشاركة المواطنين)",
+          "description": "«استفتاء مالي إلزامي» هو أحد حلول مشاركة المواطنين المقارنة."
+        }
+      }
     },
     {
       "name": "direct democracy",
@@ -436,7 +996,33 @@
       "from": "direct democracy",
       "verb": "is a",
       "to": "citizen participation solution",
-      "description": "'direct democracy' is one of the compared citizen participation solutions."
+      "description": "'direct democracy' is one of the compared citizen participation solutions.",
+      "translations": {
+        "de": {
+          "name": "direkte Demokratie (Lösung für die Bürgerbeteiligung)",
+          "description": "„direkte Demokratie“ ist eine der verglichenen Lösungen für die Bürgerbeteiligung."
+        },
+        "it": {
+          "name": "democrazia diretta (soluzione per la partecipazione dei cittadini)",
+          "description": "«democrazia diretta» è una delle soluzioni confrontate per la partecipazione dei cittadini."
+        },
+        "fr": {
+          "name": "démocratie directe (solution pour la participation citoyenne)",
+          "description": "« démocratie directe » est l'une des solutions comparées pour la participation citoyenne."
+        },
+        "es": {
+          "name": "democracia directa (solución para la participación ciudadana)",
+          "description": "«democracia directa» es una de las soluciones comparadas para la participación ciudadana."
+        },
+        "zh": {
+          "name": "直接民主（公民参与解决方案）",
+          "description": "“直接民主”是所比较的公民参与解决方案之一。"
+        },
+        "ar": {
+          "name": "الديمقراطية المباشرة (حل مشاركة المواطنين)",
+          "description": "«الديمقراطية المباشرة» هو أحد حلول مشاركة المواطنين المقارنة."
+        }
+      }
     },
     {
       "name": "citizens' assemblies",
@@ -449,7 +1035,33 @@
       "from": "citizens' assemblies",
       "verb": "is a",
       "to": "citizen participation solution",
-      "description": "'citizens' assemblies' is one of the compared citizen participation solutions."
+      "description": "'citizens' assemblies' is one of the compared citizen participation solutions.",
+      "translations": {
+        "de": {
+          "name": "Bürgerräte (Lösung für die Bürgerbeteiligung)",
+          "description": "„Bürgerräte“ ist eine der verglichenen Lösungen für die Bürgerbeteiligung."
+        },
+        "it": {
+          "name": "assemblee dei cittadini (soluzione per la partecipazione dei cittadini)",
+          "description": "«assemblee dei cittadini» è una delle soluzioni confrontate per la partecipazione dei cittadini."
+        },
+        "fr": {
+          "name": "assemblées citoyennes (solution pour la participation citoyenne)",
+          "description": "« assemblées citoyennes » est l'une des solutions comparées pour la participation citoyenne."
+        },
+        "es": {
+          "name": "asambleas ciudadanas (solución para la participación ciudadana)",
+          "description": "«asambleas ciudadanas» es una de las soluciones comparadas para la participación ciudadana."
+        },
+        "zh": {
+          "name": "公民大会（公民参与解决方案）",
+          "description": "“公民大会”是所比较的公民参与解决方案之一。"
+        },
+        "ar": {
+          "name": "جمعيات المواطنين (حل مشاركة المواطنين)",
+          "description": "«جمعيات المواطنين» هو أحد حلول مشاركة المواطنين المقارنة."
+        }
+      }
     },
     {
       "name": "deliberative polling",
@@ -463,82 +1075,382 @@
       "from": "deliberative polling",
       "verb": "is a",
       "to": "citizen participation solution",
-      "description": "'deliberative polling' is one of the compared citizen participation solutions."
+      "description": "'deliberative polling' is one of the compared citizen participation solutions.",
+      "translations": {
+        "de": {
+          "name": "deliberative Umfrage (Lösung für die Bürgerbeteiligung)",
+          "description": "„deliberative Umfrage“ ist eine der verglichenen Lösungen für die Bürgerbeteiligung."
+        },
+        "it": {
+          "name": "sondaggio deliberativo (soluzione per la partecipazione dei cittadini)",
+          "description": "«sondaggio deliberativo» è una delle soluzioni confrontate per la partecipazione dei cittadini."
+        },
+        "fr": {
+          "name": "sondage délibératif (solution pour la participation citoyenne)",
+          "description": "« sondage délibératif » est l'une des solutions comparées pour la participation citoyenne."
+        },
+        "es": {
+          "name": "encuesta deliberativa (solución para la participación ciudadana)",
+          "description": "«encuesta deliberativa» es una de las soluciones comparadas para la participación ciudadana."
+        },
+        "zh": {
+          "name": "协商式民意调查（公民参与解决方案）",
+          "description": "“协商式民意调查”是所比较的公民参与解决方案之一。"
+        },
+        "ar": {
+          "name": "الاستطلاع التداولي (حل مشاركة المواطنين)",
+          "description": "«الاستطلاع التداولي» هو أحد حلول مشاركة المواطنين المقارنة."
+        }
+      }
     },
     {
       "name": "citizens' initiative",
       "from": "initiative",
       "verb": "of",
       "to": "citizens",
-      "description": "a fixed number of signatures forces a binding popular vote on a proposal of the citizens"
+      "description": "a fixed number of signatures forces a binding popular vote on a proposal of the citizens",
+      "translations": {
+        "de": {
+          "name": "Volksinitiative",
+          "description": "eine festgelegte Zahl von Unterschriften erzwingt eine verbindliche Volksabstimmung über einen Vorschlag der Bürger"
+        },
+        "it": {
+          "name": "iniziativa popolare",
+          "description": "un numero fisso di firme impone una votazione popolare vincolante su una proposta dei cittadini"
+        },
+        "fr": {
+          "name": "initiative populaire",
+          "description": "un nombre fixe de signatures impose un vote populaire contraignant sur une proposition des citoyens"
+        },
+        "es": {
+          "name": "iniciativa popular",
+          "description": "un número fijo de firmas obliga a una votación popular vinculante sobre una propuesta de los ciudadanos"
+        },
+        "zh": {
+          "name": "公民倡议",
+          "description": "达到规定数量的签名即可迫使就公民的提案举行具有约束力的全民投票"
+        },
+        "ar": {
+          "name": "مبادرة شعبية",
+          "description": "يفرض عدد محدد من التوقيعات إجراء تصويت شعبي ملزم على اقتراح مقدم من المواطنين"
+        }
+      }
     },
     {
       "name": "citizens' initiative (citizen participation solution)",
       "from": "citizens' initiative",
       "verb": "is a",
       "to": "citizen participation solution",
-      "description": "'citizens' initiative' is one of the compared citizen participation solutions."
+      "description": "'citizens' initiative' is one of the compared citizen participation solutions.",
+      "translations": {
+        "de": {
+          "name": "Volksinitiative (Lösung für die Bürgerbeteiligung)",
+          "description": "„Volksinitiative“ ist eine der verglichenen Lösungen für die Bürgerbeteiligung."
+        },
+        "it": {
+          "name": "iniziativa popolare (soluzione per la partecipazione dei cittadini)",
+          "description": "«iniziativa popolare» è una delle soluzioni confrontate per la partecipazione dei cittadini."
+        },
+        "fr": {
+          "name": "initiative populaire (solution pour la participation citoyenne)",
+          "description": "« initiative populaire » est l'une des solutions comparées pour la participation citoyenne."
+        },
+        "es": {
+          "name": "iniciativa popular (solución para la participación ciudadana)",
+          "description": "«iniciativa popular» es una de las soluciones comparadas para la participación ciudadana."
+        },
+        "zh": {
+          "name": "公民倡议（公民参与解决方案）",
+          "description": "“公民倡议”是所比较的公民参与解决方案之一。"
+        },
+        "ar": {
+          "name": "مبادرة شعبية (حل مشاركة المواطنين)",
+          "description": "«مبادرة شعبية» هو أحد حلول مشاركة المواطنين المقارنة."
+        }
+      }
     },
     {
       "name": "optional referendum",
       "from": "referendum",
       "verb": "kind of",
       "to": "optional",
-      "description": "a fixed number of signatures forces a popular vote on a law that the parliament has passed"
+      "description": "a fixed number of signatures forces a popular vote on a law that the parliament has passed",
+      "translations": {
+        "de": {
+          "name": "fakultatives Referendum",
+          "description": "eine festgelegte Zahl von Unterschriften erzwingt eine Volksabstimmung über ein Gesetz, das das Parlament verabschiedet hat"
+        },
+        "it": {
+          "name": "referendum facoltativo",
+          "description": "un numero fisso di firme impone una votazione popolare su una legge che il parlamento ha approvato"
+        },
+        "fr": {
+          "name": "référendum facultatif",
+          "description": "un nombre fixe de signatures impose un vote populaire sur une loi que le parlement a adoptée"
+        },
+        "es": {
+          "name": "referéndum facultativo",
+          "description": "un número fijo de firmas obliga a una votación popular sobre una ley que el parlamento ha aprobado"
+        },
+        "zh": {
+          "name": "任择性公投",
+          "description": "达到规定数量的签名即可迫使就议会已通过的法律举行全民投票"
+        },
+        "ar": {
+          "name": "استفتاء اختياري",
+          "description": "يفرض عدد محدد من التوقيعات إجراء تصويت شعبي على قانون أقره البرلمان"
+        }
+      }
     },
     {
       "name": "optional referendum (citizen participation solution)",
       "from": "optional referendum",
       "verb": "is a",
       "to": "citizen participation solution",
-      "description": "'optional referendum' is one of the compared citizen participation solutions."
+      "description": "'optional referendum' is one of the compared citizen participation solutions.",
+      "translations": {
+        "de": {
+          "name": "fakultatives Referendum (Lösung für die Bürgerbeteiligung)",
+          "description": "„fakultatives Referendum“ ist eine der verglichenen Lösungen für die Bürgerbeteiligung."
+        },
+        "it": {
+          "name": "referendum facoltativo (soluzione per la partecipazione dei cittadini)",
+          "description": "«referendum facoltativo» è una delle soluzioni confrontate per la partecipazione dei cittadini."
+        },
+        "fr": {
+          "name": "référendum facultatif (solution pour la participation citoyenne)",
+          "description": "« référendum facultatif » est l'une des solutions comparées pour la participation citoyenne."
+        },
+        "es": {
+          "name": "referéndum facultativo (solución para la participación ciudadana)",
+          "description": "«referéndum facultativo» es una de las soluciones comparadas para la participación ciudadana."
+        },
+        "zh": {
+          "name": "任择性公投（公民参与解决方案）",
+          "description": "“任择性公投”是所比较的公民参与解决方案之一。"
+        },
+        "ar": {
+          "name": "استفتاء اختياري (حل مشاركة المواطنين)",
+          "description": "«استفتاء اختياري» هو أحد حلول مشاركة المواطنين المقارنة."
+        }
+      }
     },
     {
       "name": "multiple (quantity)",
       "description": "more than one",
       "from": "multiple",
       "verb": "must be one of",
-      "to": "quantity"
+      "to": "quantity",
+      "translations": {
+        "de": {
+          "name": "mehrfach (Quantität)",
+          "description": "mehr als eins"
+        },
+        "it": {
+          "name": "multiplo (quantità)",
+          "description": "più di uno"
+        },
+        "fr": {
+          "name": "multiple (quantité)",
+          "description": "plus d'un"
+        },
+        "es": {
+          "name": "múltiple (cantidad)",
+          "description": "más de uno"
+        },
+        "zh": {
+          "name": "多重（数量）",
+          "description": "多于一个"
+        },
+        "ar": {
+          "name": "متعدد (كمية)",
+          "description": "أكثر من واحد"
+        }
+      }
     },
     {
       "name": "multiple-choice",
       "from": "choice",
       "verb": "kind of",
-      "to": "multiple (quantity)"
+      "to": "multiple (quantity)",
+      "translations": {
+        "de": {
+          "name": "Mehrfachauswahl"
+        },
+        "it": {
+          "name": "scelta multipla"
+        },
+        "fr": {
+          "name": "choix multiple"
+        },
+        "es": {
+          "name": "opción múltiple"
+        },
+        "zh": {
+          "name": "多项选择"
+        },
+        "ar": {
+          "name": "اختيار متعدد"
+        }
+      }
     },
     {
       "name": "multiple-choice referendum",
       "from": "referendum",
       "verb": "kind of",
       "to": "multiple-choice",
-      "description": "a referendum with several ranked or scored options instead of one yes or no question"
+      "description": "a referendum with several ranked or scored options instead of one yes or no question",
+      "translations": {
+        "de": {
+          "name": "Referendum mit Mehrfachauswahl",
+          "description": "ein Referendum mit mehreren nach Rang geordneten oder mit Punkten bewerteten Optionen statt einer einzigen Ja-oder-Nein-Frage"
+        },
+        "it": {
+          "name": "referendum a scelta multipla",
+          "description": "un referendum con diverse opzioni classificate o valutate con un punteggio invece di un'unica domanda sì o no"
+        },
+        "fr": {
+          "name": "référendum à choix multiple",
+          "description": "un référendum avec plusieurs options classées ou notées au lieu d'une seule question par oui ou non"
+        },
+        "es": {
+          "name": "referéndum de opción múltiple",
+          "description": "un referéndum con varias opciones clasificadas o puntuadas en lugar de una única pregunta de sí o no"
+        },
+        "zh": {
+          "name": "多项选择公投",
+          "description": "设有多个经排序或评分的选项、而非单一是非问题的公投"
+        },
+        "ar": {
+          "name": "استفتاء متعدد الخيارات",
+          "description": "استفتاء يتضمن عدة خيارات مرتبة أو مقيّمة بالنقاط بدلًا من سؤال واحد بنعم أو لا"
+        }
+      }
     },
     {
       "name": "multiple-choice referendum (citizen participation solution)",
       "from": "multiple-choice referendum",
       "verb": "is a",
       "to": "citizen participation solution",
-      "description": "'multiple-choice referendum' is one of the compared citizen participation solutions."
+      "description": "'multiple-choice referendum' is one of the compared citizen participation solutions.",
+      "translations": {
+        "de": {
+          "name": "Referendum mit Mehrfachauswahl (Lösung für die Bürgerbeteiligung)",
+          "description": "„Referendum mit Mehrfachauswahl“ ist eine der verglichenen Lösungen für die Bürgerbeteiligung."
+        },
+        "it": {
+          "name": "referendum a scelta multipla (soluzione per la partecipazione dei cittadini)",
+          "description": "«referendum a scelta multipla» è una delle soluzioni confrontate per la partecipazione dei cittadini."
+        },
+        "fr": {
+          "name": "référendum à choix multiple (solution pour la participation citoyenne)",
+          "description": "« référendum à choix multiple » est l'une des solutions comparées pour la participation citoyenne."
+        },
+        "es": {
+          "name": "referéndum de opción múltiple (solución para la participación ciudadana)",
+          "description": "«referéndum de opción múltiple» es una de las soluciones comparadas para la participación ciudadana."
+        },
+        "zh": {
+          "name": "多项选择公投（公民参与解决方案）",
+          "description": "“多项选择公投”是所比较的公民参与解决方案之一。"
+        },
+        "ar": {
+          "name": "استفتاء متعدد الخيارات (حل مشاركة المواطنين)",
+          "description": "«استفتاء متعدد الخيارات» هو أحد حلول مشاركة المواطنين المقارنة."
+        }
+      }
     },
     {
       "name": "ranked-choice",
       "from": "choice",
       "verb": "kind of",
-      "to": "ranked"
+      "to": "ranked",
+      "translations": {
+        "de": {
+          "name": "Präferenzreihung"
+        },
+        "it": {
+          "name": "scelta per ordine di preferenza"
+        },
+        "fr": {
+          "name": "choix par ordre de préférence"
+        },
+        "es": {
+          "name": "elección por orden de preferencia"
+        },
+        "zh": {
+          "name": "排序选择"
+        },
+        "ar": {
+          "name": "اختيار مرتب"
+        }
+      }
     },
     {
       "name": "ranked-choice voting",
       "from": "voting",
       "verb": "kind of",
       "to": "ranked-choice",
-      "description": "voters rank the candidates, so that a vote for a small candidate is not lost"
+      "description": "voters rank the candidates, so that a vote for a small candidate is not lost",
+      "translations": {
+        "de": {
+          "name": "Präferenzwahl",
+          "description": "die Wähler ordnen die Kandidaten nach Rang, sodass eine Stimme für einen kleinen Kandidaten nicht verloren geht"
+        },
+        "it": {
+          "name": "voto per ordine di preferenza",
+          "description": "gli elettori classificano i candidati, così che un voto per un candidato minore non vada perso"
+        },
+        "fr": {
+          "name": "vote par ordre de préférence",
+          "description": "les électeurs classent les candidats, de sorte qu'une voix pour un petit candidat n'est pas perdue"
+        },
+        "es": {
+          "name": "voto por orden de preferencia",
+          "description": "los votantes ordenan a los candidatos, de modo que un voto por un candidato pequeño no se pierde"
+        },
+        "zh": {
+          "name": "排序选择投票",
+          "description": "选民对候选人进行排序，使投给小候选人的选票不会浪费"
+        },
+        "ar": {
+          "name": "تصويت بالاختيار المرتب",
+          "description": "يرتب الناخبون المرشحين، بحيث لا يضيع الصوت الممنوح لمرشح صغير"
+        }
+      }
     },
     {
       "name": "ranked-choice voting (citizen participation solution)",
       "from": "ranked-choice voting",
       "verb": "is a",
       "to": "citizen participation solution",
-      "description": "'ranked-choice voting' is one of the compared citizen participation solutions."
+      "description": "'ranked-choice voting' is one of the compared citizen participation solutions.",
+      "translations": {
+        "de": {
+          "name": "Präferenzwahl (Lösung für die Bürgerbeteiligung)",
+          "description": "„Präferenzwahl“ ist eine der verglichenen Lösungen für die Bürgerbeteiligung."
+        },
+        "it": {
+          "name": "voto per ordine di preferenza (soluzione per la partecipazione dei cittadini)",
+          "description": "«voto per ordine di preferenza» è una delle soluzioni confrontate per la partecipazione dei cittadini."
+        },
+        "fr": {
+          "name": "vote par ordre de préférence (solution pour la participation citoyenne)",
+          "description": "« vote par ordre de préférence » est l'une des solutions comparées pour la participation citoyenne."
+        },
+        "es": {
+          "name": "voto por orden de preferencia (solución para la participación ciudadana)",
+          "description": "«voto por orden de preferencia» es una de las soluciones comparadas para la participación ciudadana."
+        },
+        "zh": {
+          "name": "排序选择投票（公民参与解决方案）",
+          "description": "“排序选择投票”是所比较的公民参与解决方案之一。"
+        },
+        "ar": {
+          "name": "تصويت بالاختيار المرتب (حل مشاركة المواطنين)",
+          "description": "«تصويت بالاختيار المرتب» هو أحد حلول مشاركة المواطنين المقارنة."
+        }
+      }
     },
     {
       "name": "proportional representation",
@@ -551,103 +1463,481 @@
       "from": "proportional representation",
       "verb": "is a",
       "to": "citizen participation solution",
-      "description": "'proportional representation' is one of the compared citizen participation solutions."
+      "description": "'proportional representation' is one of the compared citizen participation solutions.",
+      "translations": {
+        "de": {
+          "name": "Verhältniswahl (Lösung für die Bürgerbeteiligung)",
+          "description": "„Verhältniswahl“ ist eine der verglichenen Lösungen für die Bürgerbeteiligung."
+        },
+        "it": {
+          "name": "rappresentanza proporzionale (soluzione per la partecipazione dei cittadini)",
+          "description": "«rappresentanza proporzionale» è una delle soluzioni confrontate per la partecipazione dei cittadini."
+        },
+        "fr": {
+          "name": "représentation proportionnelle (solution pour la participation citoyenne)",
+          "description": "« représentation proportionnelle » est l'une des solutions comparées pour la participation citoyenne."
+        },
+        "es": {
+          "name": "representación proporcional (solución para la participación ciudadana)",
+          "description": "«representación proporcional» es una de las soluciones comparadas para la participación ciudadana."
+        },
+        "zh": {
+          "name": "比例代表制（公民参与解决方案）",
+          "description": "“比例代表制”是所比较的公民参与解决方案之一。"
+        },
+        "ar": {
+          "name": "التمثيل النسبي (حل مشاركة المواطنين)",
+          "description": "«التمثيل النسبي» هو أحد حلول مشاركة المواطنين المقارنة."
+        }
+      }
     },
     {
       "name": "decentralization (citizen participation solution)",
       "from": "decentralization",
       "verb": "is a",
       "to": "citizen participation solution",
-      "description": "'decentralization' is one of the compared citizen participation solutions."
+      "description": "'decentralization' is one of the compared citizen participation solutions.",
+      "translations": {
+        "de": {
+          "name": "Dezentralisierung (Lösung für die Bürgerbeteiligung)",
+          "description": "„Dezentralisierung“ ist eine der verglichenen Lösungen für die Bürgerbeteiligung."
+        },
+        "it": {
+          "name": "decentramento (soluzione per la partecipazione dei cittadini)",
+          "description": "«decentramento» è una delle soluzioni confrontate per la partecipazione dei cittadini."
+        },
+        "fr": {
+          "name": "décentralisation (solution pour la participation citoyenne)",
+          "description": "« décentralisation » est l'une des solutions comparées pour la participation citoyenne."
+        },
+        "es": {
+          "name": "descentralización (solución para la participación ciudadana)",
+          "description": "«descentralización» es una de las soluciones comparadas para la participación ciudadana."
+        },
+        "zh": {
+          "name": "权力下放（公民参与解决方案）",
+          "description": "“权力下放”是所比较的公民参与解决方案之一。"
+        },
+        "ar": {
+          "name": "لامركزية (حل مشاركة المواطنين)",
+          "description": "«لامركزية» هو أحد حلول مشاركة المواطنين المقارنة."
+        }
+      }
     },
     {
       "name": "community monitoring",
       "from": "monitoring",
       "verb": "of",
       "to": "community",
-      "description": "the users of a public service get the data on its performance and meet to agree on what the providers must improve"
+      "description": "the users of a public service get the data on its performance and meet to agree on what the providers must improve",
+      "translations": {
+        "de": {
+          "name": "gemeinschaftliches Monitoring",
+          "description": "die Nutzer einer öffentlichen Dienstleistung erhalten die Daten zu deren Leistung und treffen sich, um zu vereinbaren, was die Anbieter verbessern müssen"
+        },
+        "it": {
+          "name": "monitoraggio comunitario",
+          "description": "gli utenti di un servizio pubblico ricevono i dati sulle sue prestazioni e si riuniscono per concordare ciò che i fornitori devono migliorare"
+        },
+        "fr": {
+          "name": "suivi communautaire",
+          "description": "les usagers d'un service public reçoivent les données sur sa performance et se réunissent pour convenir de ce que les prestataires doivent améliorer"
+        },
+        "es": {
+          "name": "monitoreo comunitario",
+          "description": "los usuarios de un servicio público reciben los datos sobre su desempeño y se reúnen para acordar lo que los proveedores deben mejorar"
+        },
+        "zh": {
+          "name": "社区监测",
+          "description": "公共服务的使用者获得有关其绩效的数据，并开会商定服务提供者必须改进之处"
+        },
+        "ar": {
+          "name": "رصد مجتمعي",
+          "description": "يحصل مستخدمو خدمة عامة على البيانات المتعلقة بأدائها ويجتمعون للاتفاق على ما يجب على مقدميها تحسينه"
+        }
+      }
     },
     {
       "name": "community monitoring (citizen participation solution)",
       "from": "community monitoring",
       "verb": "is a",
       "to": "citizen participation solution",
-      "description": "'community monitoring' is one of the compared citizen participation solutions."
+      "description": "'community monitoring' is one of the compared citizen participation solutions.",
+      "translations": {
+        "de": {
+          "name": "gemeinschaftliches Monitoring (Lösung für die Bürgerbeteiligung)",
+          "description": "„gemeinschaftliches Monitoring“ ist eine der verglichenen Lösungen für die Bürgerbeteiligung."
+        },
+        "it": {
+          "name": "monitoraggio comunitario (soluzione per la partecipazione dei cittadini)",
+          "description": "«monitoraggio comunitario» è una delle soluzioni confrontate per la partecipazione dei cittadini."
+        },
+        "fr": {
+          "name": "suivi communautaire (solution pour la participation citoyenne)",
+          "description": "« suivi communautaire » est l'une des solutions comparées pour la participation citoyenne."
+        },
+        "es": {
+          "name": "monitoreo comunitario (solución para la participación ciudadana)",
+          "description": "«monitoreo comunitario» es una de las soluciones comparadas para la participación ciudadana."
+        },
+        "zh": {
+          "name": "社区监测（公民参与解决方案）",
+          "description": "“社区监测”是所比较的公民参与解决方案之一。"
+        },
+        "ar": {
+          "name": "رصد مجتمعي (حل مشاركة المواطنين)",
+          "description": "«رصد مجتمعي» هو أحد حلول مشاركة المواطنين المقارنة."
+        }
+      }
     },
     {
       "name": "public consultation",
       "from": "consultation",
       "verb": "kind of",
       "to": "public",
-      "description": "every draft law and regulation is published for comment and the government must answer the comments"
+      "description": "every draft law and regulation is published for comment and the government must answer the comments",
+      "translations": {
+        "de": {
+          "name": "öffentliche Konsultation",
+          "description": "jeder Gesetz- und Verordnungsentwurf wird zur Stellungnahme veröffentlicht, und die Regierung muss auf die Stellungnahmen antworten"
+        },
+        "it": {
+          "name": "consultazione pubblica",
+          "description": "ogni progetto di legge e di regolamento viene pubblicato per raccogliere commenti e il governo deve rispondere ai commenti"
+        },
+        "fr": {
+          "name": "consultation publique",
+          "description": "chaque projet de loi et de règlement est publié pour recueillir des commentaires et le gouvernement doit répondre aux commentaires"
+        },
+        "es": {
+          "name": "consulta pública",
+          "description": "cada proyecto de ley y de reglamento se publica para recibir comentarios y el gobierno debe responder a los comentarios"
+        },
+        "zh": {
+          "name": "公众咨询",
+          "description": "每项法律草案和法规草案都公开征求意见，政府必须答复这些意见"
+        },
+        "ar": {
+          "name": "استشارة عامة",
+          "description": "يُنشر كل مشروع قانون ولائحة لإبداء التعليقات، ويجب على الحكومة الرد على التعليقات"
+        }
+      }
     },
     {
       "name": "public consultation (citizen participation solution)",
       "from": "public consultation",
       "verb": "is a",
       "to": "citizen participation solution",
-      "description": "'public consultation' is one of the compared citizen participation solutions."
+      "description": "'public consultation' is one of the compared citizen participation solutions.",
+      "translations": {
+        "de": {
+          "name": "öffentliche Konsultation (Lösung für die Bürgerbeteiligung)",
+          "description": "„öffentliche Konsultation“ ist eine der verglichenen Lösungen für die Bürgerbeteiligung."
+        },
+        "it": {
+          "name": "consultazione pubblica (soluzione per la partecipazione dei cittadini)",
+          "description": "«consultazione pubblica» è una delle soluzioni confrontate per la partecipazione dei cittadini."
+        },
+        "fr": {
+          "name": "consultation publique (solution pour la participation citoyenne)",
+          "description": "« consultation publique » est l'une des solutions comparées pour la participation citoyenne."
+        },
+        "es": {
+          "name": "consulta pública (solución para la participación ciudadana)",
+          "description": "«consulta pública» es una de las soluciones comparadas para la participación ciudadana."
+        },
+        "zh": {
+          "name": "公众咨询（公民参与解决方案）",
+          "description": "“公众咨询”是所比较的公民参与解决方案之一。"
+        },
+        "ar": {
+          "name": "استشارة عامة (حل مشاركة المواطنين)",
+          "description": "«استشارة عامة» هو أحد حلول مشاركة المواطنين المقارنة."
+        }
+      }
     },
     {
       "name": "e-petitions",
       "from": "petitions",
       "verb": "kind of",
-      "to": "electronic"
+      "to": "electronic",
+      "translations": {
+        "de": {
+          "name": "E-Petitionen"
+        },
+        "it": {
+          "name": "petizioni elettroniche"
+        },
+        "fr": {
+          "name": "pétitions électroniques"
+        },
+        "es": {
+          "name": "peticiones electrónicas"
+        },
+        "zh": {
+          "name": "电子请愿"
+        },
+        "ar": {
+          "name": "عرائض إلكترونية"
+        }
+      }
     },
     {
       "name": "e-petitions (citizen participation solution)",
       "from": "e-petitions",
       "verb": "is a",
       "to": "citizen participation solution",
-      "description": "'e-petitions' is one of the compared citizen participation solutions."
+      "description": "'e-petitions' is one of the compared citizen participation solutions.",
+      "translations": {
+        "de": {
+          "name": "E-Petitionen (Lösung für die Bürgerbeteiligung)",
+          "description": "„E-Petitionen“ ist eine der verglichenen Lösungen für die Bürgerbeteiligung."
+        },
+        "it": {
+          "name": "petizioni elettroniche (soluzione per la partecipazione dei cittadini)",
+          "description": "«petizioni elettroniche» è una delle soluzioni confrontate per la partecipazione dei cittadini."
+        },
+        "fr": {
+          "name": "pétitions électroniques (solution pour la participation citoyenne)",
+          "description": "« pétitions électroniques » est l'une des solutions comparées pour la participation citoyenne."
+        },
+        "es": {
+          "name": "peticiones electrónicas (solución para la participación ciudadana)",
+          "description": "«peticiones electrónicas» es una de las soluciones comparadas para la participación ciudadana."
+        },
+        "zh": {
+          "name": "电子请愿（公民参与解决方案）",
+          "description": "“电子请愿”是所比较的公民参与解决方案之一。"
+        },
+        "ar": {
+          "name": "عرائض إلكترونية (حل مشاركة المواطنين)",
+          "description": "«عرائض إلكترونية» هو أحد حلول مشاركة المواطنين المقارنة."
+        }
+      }
     },
     {
       "name": "online voting",
       "from": "voting",
       "verb": "kind of",
       "to": "online",
-      "description": "citizens can vote securely over the internet in elections and referendums"
+      "description": "citizens can vote securely over the internet in elections and referendums",
+      "translations": {
+        "de": {
+          "name": "Online-Stimmabgabe",
+          "description": "die Bürger können bei Wahlen und Referenden sicher über das Internet ihre Stimme abgeben"
+        },
+        "it": {
+          "name": "voto online",
+          "description": "i cittadini possono votare in modo sicuro via internet nelle elezioni e nei referendum"
+        },
+        "fr": {
+          "name": "vote en ligne",
+          "description": "les citoyens peuvent voter en toute sécurité par internet lors des élections et des référendums"
+        },
+        "es": {
+          "name": "voto en línea",
+          "description": "los ciudadanos pueden votar de forma segura por internet en elecciones y referendos"
+        },
+        "zh": {
+          "name": "在线投票",
+          "description": "公民可以在选举和公投中通过互联网安全地投票"
+        },
+        "ar": {
+          "name": "تصويت عبر الإنترنت",
+          "description": "يمكن للمواطنين التصويت بأمان عبر الإنترنت في الانتخابات والاستفتاءات"
+        }
+      }
     },
     {
       "name": "online voting (citizen participation solution)",
       "from": "online voting",
       "verb": "is a",
       "to": "citizen participation solution",
-      "description": "'online voting' is one of the compared citizen participation solutions."
+      "description": "'online voting' is one of the compared citizen participation solutions.",
+      "translations": {
+        "de": {
+          "name": "Online-Stimmabgabe (Lösung für die Bürgerbeteiligung)",
+          "description": "„Online-Stimmabgabe“ ist eine der verglichenen Lösungen für die Bürgerbeteiligung."
+        },
+        "it": {
+          "name": "voto online (soluzione per la partecipazione dei cittadini)",
+          "description": "«voto online» è una delle soluzioni confrontate per la partecipazione dei cittadini."
+        },
+        "fr": {
+          "name": "vote en ligne (solution pour la participation citoyenne)",
+          "description": "« vote en ligne » est l'une des solutions comparées pour la participation citoyenne."
+        },
+        "es": {
+          "name": "voto en línea (solución para la participación ciudadana)",
+          "description": "«voto en línea» es una de las soluciones comparadas para la participación ciudadana."
+        },
+        "zh": {
+          "name": "在线投票（公民参与解决方案）",
+          "description": "“在线投票”是所比较的公民参与解决方案之一。"
+        },
+        "ar": {
+          "name": "تصويت عبر الإنترنت (حل مشاركة المواطنين)",
+          "description": "«تصويت عبر الإنترنت» هو أحد حلول مشاركة المواطنين المقارنة."
+        }
+      }
     },
     {
       "name": "voter registration",
       "from": "registration",
       "verb": "of",
-      "to": "voter"
+      "to": "voter",
+      "translations": {
+        "de": {
+          "name": "Wählerregistrierung"
+        },
+        "it": {
+          "name": "registrazione degli elettori"
+        },
+        "fr": {
+          "name": "inscription des électeurs"
+        },
+        "es": {
+          "name": "registro de votantes"
+        },
+        "zh": {
+          "name": "选民登记"
+        },
+        "ar": {
+          "name": "تسجيل الناخبين"
+        }
+      }
     },
     {
       "name": "automatic voter registration",
       "from": "voter registration",
       "verb": "kind of",
       "to": "automatic",
-      "description": "every eligible citizen is registered to vote by the state without an own application"
+      "description": "every eligible citizen is registered to vote by the state without an own application",
+      "translations": {
+        "de": {
+          "name": "automatische Wählerregistrierung",
+          "description": "jeder wahlberechtigte Bürger wird vom Staat ohne eigenen Antrag als Wähler registriert"
+        },
+        "it": {
+          "name": "registrazione automatica degli elettori",
+          "description": "ogni cittadino avente diritto viene registrato come elettore dallo Stato senza una propria domanda"
+        },
+        "fr": {
+          "name": "inscription automatique des électeurs",
+          "description": "chaque citoyen ayant le droit de vote est inscrit comme électeur par l'État sans demande de sa part"
+        },
+        "es": {
+          "name": "registro automático de votantes",
+          "description": "cada ciudadano con derecho a voto es registrado como votante por el Estado sin una solicitud propia"
+        },
+        "zh": {
+          "name": "自动选民登记",
+          "description": "每位符合资格的公民无需本人申请即由国家登记为选民"
+        },
+        "ar": {
+          "name": "تسجيل تلقائي للناخبين",
+          "description": "تسجل الدولة كل مواطن مؤهل ناخبًا دون طلب منه"
+        }
+      }
     },
     {
       "name": "automatic voter registration (citizen participation solution)",
       "from": "automatic voter registration",
       "verb": "is a",
       "to": "citizen participation solution",
-      "description": "'automatic voter registration' is one of the compared citizen participation solutions."
+      "description": "'automatic voter registration' is one of the compared citizen participation solutions.",
+      "translations": {
+        "de": {
+          "name": "automatische Wählerregistrierung (Lösung für die Bürgerbeteiligung)",
+          "description": "„automatische Wählerregistrierung“ ist eine der verglichenen Lösungen für die Bürgerbeteiligung."
+        },
+        "it": {
+          "name": "registrazione automatica degli elettori (soluzione per la partecipazione dei cittadini)",
+          "description": "«registrazione automatica degli elettori» è una delle soluzioni confrontate per la partecipazione dei cittadini."
+        },
+        "fr": {
+          "name": "inscription automatique des électeurs (solution pour la participation citoyenne)",
+          "description": "« inscription automatique des électeurs » est l'une des solutions comparées pour la participation citoyenne."
+        },
+        "es": {
+          "name": "registro automático de votantes (solución para la participación ciudadana)",
+          "description": "«registro automático de votantes» es una de las soluciones comparadas para la participación ciudadana."
+        },
+        "zh": {
+          "name": "自动选民登记（公民参与解决方案）",
+          "description": "“自动选民登记”是所比较的公民参与解决方案之一。"
+        },
+        "ar": {
+          "name": "تسجيل تلقائي للناخبين (حل مشاركة المواطنين)",
+          "description": "«تسجيل تلقائي للناخبين» هو أحد حلول مشاركة المواطنين المقارنة."
+        }
+      }
     },
     {
       "name": "compulsory voting",
       "from": "voting",
       "verb": "kind of",
       "to": "compulsory",
-      "description": "every eligible citizen must vote or pay a small fine"
+      "description": "every eligible citizen must vote or pay a small fine",
+      "translations": {
+        "de": {
+          "name": "Wahlpflicht",
+          "description": "jeder wahlberechtigte Bürger muss wählen oder eine kleine Geldbuße zahlen"
+        },
+        "it": {
+          "name": "voto obbligatorio",
+          "description": "ogni cittadino avente diritto deve votare o pagare una piccola multa"
+        },
+        "fr": {
+          "name": "vote obligatoire",
+          "description": "chaque citoyen ayant le droit de vote doit voter ou payer une petite amende"
+        },
+        "es": {
+          "name": "voto obligatorio",
+          "description": "cada ciudadano con derecho a voto debe votar o pagar una pequeña multa"
+        },
+        "zh": {
+          "name": "强制投票",
+          "description": "每位符合资格的公民都必须投票，否则须缴纳少量罚款"
+        },
+        "ar": {
+          "name": "تصويت إجباري",
+          "description": "يجب على كل مواطن مؤهل أن يصوت أو أن يدفع غرامة صغيرة"
+        }
+      }
     },
     {
       "name": "compulsory voting (citizen participation solution)",
       "from": "compulsory voting",
       "verb": "is a",
       "to": "citizen participation solution",
-      "description": "'compulsory voting' is one of the compared citizen participation solutions."
+      "description": "'compulsory voting' is one of the compared citizen participation solutions.",
+      "translations": {
+        "de": {
+          "name": "Wahlpflicht (Lösung für die Bürgerbeteiligung)",
+          "description": "„Wahlpflicht“ ist eine der verglichenen Lösungen für die Bürgerbeteiligung."
+        },
+        "it": {
+          "name": "voto obbligatorio (soluzione per la partecipazione dei cittadini)",
+          "description": "«voto obbligatorio» è una delle soluzioni confrontate per la partecipazione dei cittadini."
+        },
+        "fr": {
+          "name": "vote obligatoire (solution pour la participation citoyenne)",
+          "description": "« vote obligatoire » est l'une des solutions comparées pour la participation citoyenne."
+        },
+        "es": {
+          "name": "voto obligatorio (solución para la participación ciudadana)",
+          "description": "«voto obligatorio» es una de las soluciones comparadas para la participación ciudadana."
+        },
+        "zh": {
+          "name": "强制投票（公民参与解决方案）",
+          "description": "“强制投票”是所比较的公民参与解决方案之一。"
+        },
+        "ar": {
+          "name": "تصويت إجباري (حل مشاركة المواطنين)",
+          "description": "«تصويت إجباري» هو أحد حلول مشاركة المواطنين المقارنة."
+        }
+      }
     },
     {
       "name": "civic education",
@@ -660,7 +1950,33 @@
       "from": "civic education",
       "verb": "is a",
       "to": "citizen participation solution",
-      "description": "'civic education' is one of the compared citizen participation solutions."
+      "description": "'civic education' is one of the compared citizen participation solutions.",
+      "translations": {
+        "de": {
+          "name": "politische Bildung (Lösung für die Bürgerbeteiligung)",
+          "description": "„politische Bildung“ ist eine der verglichenen Lösungen für die Bürgerbeteiligung."
+        },
+        "it": {
+          "name": "educazione civica (soluzione per la partecipazione dei cittadini)",
+          "description": "«educazione civica» è una delle soluzioni confrontate per la partecipazione dei cittadini."
+        },
+        "fr": {
+          "name": "éducation civique (solution pour la participation citoyenne)",
+          "description": "« éducation civique » est l'une des solutions comparées pour la participation citoyenne."
+        },
+        "es": {
+          "name": "educación cívica (solución para la participación ciudadana)",
+          "description": "«educación cívica» es una de las soluciones comparadas para la participación ciudadana."
+        },
+        "zh": {
+          "name": "公民教育（公民参与解决方案）",
+          "description": "“公民教育”是所比较的公民参与解决方案之一。"
+        },
+        "ar": {
+          "name": "التربية المدنية (حل مشاركة المواطنين)",
+          "description": "«التربية المدنية» هو أحد حلول مشاركة المواطنين المقارنة."
+        }
+      }
     },
     {
       "name": "government data",
@@ -679,21 +1995,99 @@
       "from": "transparent government data",
       "verb": "is a",
       "to": "citizen participation solution",
-      "description": "'transparent government data' is one of the compared citizen participation solutions."
+      "description": "'transparent government data' is one of the compared citizen participation solutions.",
+      "translations": {
+        "de": {
+          "name": "transparente Regierungsdaten (Lösung für die Bürgerbeteiligung)",
+          "description": "„transparente Regierungsdaten“ ist eine der verglichenen Lösungen für die Bürgerbeteiligung."
+        },
+        "it": {
+          "name": "dati governativi trasparenti (soluzione per la partecipazione dei cittadini)",
+          "description": "«dati governativi trasparenti» è una delle soluzioni confrontate per la partecipazione dei cittadini."
+        },
+        "fr": {
+          "name": "données gouvernementales transparentes (solution pour la participation citoyenne)",
+          "description": "« données gouvernementales transparentes » est l'une des solutions comparées pour la participation citoyenne."
+        },
+        "es": {
+          "name": "datos gubernamentales transparentes (solución para la participación ciudadana)",
+          "description": "«datos gubernamentales transparentes» es una de las soluciones comparadas para la participación ciudadana."
+        },
+        "zh": {
+          "name": "透明的政府数据（公民参与解决方案）",
+          "description": "“透明的政府数据”是所比较的公民参与解决方案之一。"
+        },
+        "ar": {
+          "name": "البيانات الحكومية الشفافة (حل مشاركة المواطنين)",
+          "description": "«البيانات الحكومية الشفافة» هو أحد حلول مشاركة المواطنين المقارنة."
+        }
+      }
     },
     {
       "name": "budget transparency",
       "from": "transparency",
       "verb": "of",
       "to": "budget",
-      "description": "the full public budget and its execution are published in a form that citizens can follow"
+      "description": "the full public budget and its execution are published in a form that citizens can follow",
+      "translations": {
+        "de": {
+          "name": "Haushaltstransparenz",
+          "description": "der vollständige öffentliche Haushalt und sein Vollzug werden in einer Form veröffentlicht, der die Bürger folgen können"
+        },
+        "it": {
+          "name": "trasparenza di bilancio",
+          "description": "l'intero bilancio pubblico e la sua esecuzione sono pubblicati in una forma che i cittadini possono seguire"
+        },
+        "fr": {
+          "name": "transparence budgétaire",
+          "description": "l'intégralité du budget public et son exécution sont publiées sous une forme que les citoyens peuvent suivre"
+        },
+        "es": {
+          "name": "transparencia presupuestaria",
+          "description": "el presupuesto público completo y su ejecución se publican de una forma que los ciudadanos pueden seguir"
+        },
+        "zh": {
+          "name": "预算透明",
+          "description": "完整的公共预算及其执行情况以公民能够跟进的形式公布"
+        },
+        "ar": {
+          "name": "شفافية الميزانية",
+          "description": "تُنشر الميزانية العامة كاملةً وتنفيذها بشكل يستطيع المواطنون متابعته"
+        }
+      }
     },
     {
       "name": "budget transparency (citizen participation solution)",
       "from": "budget transparency",
       "verb": "is a",
       "to": "citizen participation solution",
-      "description": "'budget transparency' is one of the compared citizen participation solutions."
+      "description": "'budget transparency' is one of the compared citizen participation solutions.",
+      "translations": {
+        "de": {
+          "name": "Haushaltstransparenz (Lösung für die Bürgerbeteiligung)",
+          "description": "„Haushaltstransparenz“ ist eine der verglichenen Lösungen für die Bürgerbeteiligung."
+        },
+        "it": {
+          "name": "trasparenza di bilancio (soluzione per la partecipazione dei cittadini)",
+          "description": "«trasparenza di bilancio» è una delle soluzioni confrontate per la partecipazione dei cittadini."
+        },
+        "fr": {
+          "name": "transparence budgétaire (solution pour la participation citoyenne)",
+          "description": "« transparence budgétaire » est l'une des solutions comparées pour la participation citoyenne."
+        },
+        "es": {
+          "name": "transparencia presupuestaria (solución para la participación ciudadana)",
+          "description": "«transparencia presupuestaria» es una de las soluciones comparadas para la participación ciudadana."
+        },
+        "zh": {
+          "name": "预算透明（公民参与解决方案）",
+          "description": "“预算透明”是所比较的公民参与解决方案之一。"
+        },
+        "ar": {
+          "name": "شفافية الميزانية (حل مشاركة المواطنين)",
+          "description": "«شفافية الميزانية» هو أحد حلول مشاركة المواطنين المقارنة."
+        }
+      }
     },
     {
       "name": "lobbying transparency",
@@ -707,90 +2101,422 @@
       "from": "lobbying transparency",
       "verb": "is a",
       "to": "citizen participation solution",
-      "description": "'lobbying transparency' is one of the compared citizen participation solutions."
+      "description": "'lobbying transparency' is one of the compared citizen participation solutions.",
+      "translations": {
+        "de": {
+          "name": "Lobbytransparenz (Lösung für die Bürgerbeteiligung)",
+          "description": "„Lobbytransparenz“ ist eine der verglichenen Lösungen für die Bürgerbeteiligung."
+        },
+        "it": {
+          "name": "trasparenza del lobbismo (soluzione per la partecipazione dei cittadini)",
+          "description": "«trasparenza del lobbismo» è una delle soluzioni confrontate per la partecipazione dei cittadini."
+        },
+        "fr": {
+          "name": "transparence du lobbying (solution pour la participation citoyenne)",
+          "description": "« transparence du lobbying » est l'une des solutions comparées pour la participation citoyenne."
+        },
+        "es": {
+          "name": "transparencia del cabildeo (solución para la participación ciudadana)",
+          "description": "«transparencia del cabildeo» es una de las soluciones comparadas para la participación ciudadana."
+        },
+        "zh": {
+          "name": "游说透明度（公民参与解决方案）",
+          "description": "“游说透明度”是所比较的公民参与解决方案之一。"
+        },
+        "ar": {
+          "name": "شفافية الضغط السياسي (حل مشاركة المواطنين)",
+          "description": "«شفافية الضغط السياسي» هو أحد حلول مشاركة المواطنين المقارنة."
+        }
+      }
     },
     {
       "name": "neighbourhood councils",
       "from": "councils",
       "verb": "of",
       "to": "neighbourhood",
-      "description": "elected or open councils of a neighbourhood with an own small budget and a right to be heard on local plans"
+      "description": "elected or open councils of a neighbourhood with an own small budget and a right to be heard on local plans",
+      "translations": {
+        "de": {
+          "name": "Nachbarschaftsräte",
+          "description": "gewählte oder offene Räte einer Nachbarschaft mit einem eigenen kleinen Budget und einem Recht auf Anhörung zu lokalen Plänen"
+        },
+        "it": {
+          "name": "consigli di quartiere",
+          "description": "consigli eletti o aperti di un quartiere con un piccolo bilancio proprio e il diritto di essere ascoltati sui piani locali"
+        },
+        "fr": {
+          "name": "conseils de quartier",
+          "description": "conseils élus ou ouverts d'un quartier, dotés d'un petit budget propre et d'un droit d'être entendus sur les plans locaux"
+        },
+        "es": {
+          "name": "consejos de barrio",
+          "description": "consejos elegidos o abiertos de un barrio con un pequeño presupuesto propio y el derecho a ser escuchados sobre los planes locales"
+        },
+        "zh": {
+          "name": "邻里委员会",
+          "description": "一个邻里经选举产生或开放参与的委员会，拥有自己的小额预算，并有权就地方规划陈述意见"
+        },
+        "ar": {
+          "name": "مجالس الأحياء",
+          "description": "مجالس منتخبة أو مفتوحة لحي ما، لها ميزانية صغيرة خاصة بها وحق الاستماع إليها بشأن الخطط المحلية"
+        }
+      }
     },
     {
       "name": "neighbourhood councils (citizen participation solution)",
       "from": "neighbourhood councils",
       "verb": "is a",
       "to": "citizen participation solution",
-      "description": "'neighbourhood councils' is one of the compared citizen participation solutions."
+      "description": "'neighbourhood councils' is one of the compared citizen participation solutions.",
+      "translations": {
+        "de": {
+          "name": "Nachbarschaftsräte (Lösung für die Bürgerbeteiligung)",
+          "description": "„Nachbarschaftsräte“ ist eine der verglichenen Lösungen für die Bürgerbeteiligung."
+        },
+        "it": {
+          "name": "consigli di quartiere (soluzione per la partecipazione dei cittadini)",
+          "description": "«consigli di quartiere» è una delle soluzioni confrontate per la partecipazione dei cittadini."
+        },
+        "fr": {
+          "name": "conseils de quartier (solution pour la participation citoyenne)",
+          "description": "« conseils de quartier » est l'une des solutions comparées pour la participation citoyenne."
+        },
+        "es": {
+          "name": "consejos de barrio (solución para la participación ciudadana)",
+          "description": "«consejos de barrio» es una de las soluciones comparadas para la participación ciudadana."
+        },
+        "zh": {
+          "name": "邻里委员会（公民参与解决方案）",
+          "description": "“邻里委员会”是所比较的公民参与解决方案之一。"
+        },
+        "ar": {
+          "name": "مجالس الأحياء (حل مشاركة المواطنين)",
+          "description": "«مجالس الأحياء» هو أحد حلول مشاركة المواطنين المقارنة."
+        }
+      }
     },
     {
       "name": "sortition (citizen participation solution)",
       "from": "sortition",
       "verb": "is a",
       "to": "citizen participation solution",
-      "description": "'sortition' is one of the compared citizen participation solutions."
+      "description": "'sortition' is one of the compared citizen participation solutions.",
+      "translations": {
+        "de": {
+          "name": "Losverfahren (Lösung für die Bürgerbeteiligung)",
+          "description": "„Losverfahren“ ist eine der verglichenen Lösungen für die Bürgerbeteiligung."
+        },
+        "it": {
+          "name": "sorteggio (soluzione per la partecipazione dei cittadini)",
+          "description": "«sorteggio» è una delle soluzioni confrontate per la partecipazione dei cittadini."
+        },
+        "fr": {
+          "name": "tirage au sort (solution pour la participation citoyenne)",
+          "description": "« tirage au sort » est l'une des solutions comparées pour la participation citoyenne."
+        },
+        "es": {
+          "name": "sorteo (solución para la participación ciudadana)",
+          "description": "«sorteo» es una de las soluciones comparadas para la participación ciudadana."
+        },
+        "zh": {
+          "name": "抽签（公民参与解决方案）",
+          "description": "“抽签”是所比较的公民参与解决方案之一。"
+        },
+        "ar": {
+          "name": "اختيار بالقرعة (حل مشاركة المواطنين)",
+          "description": "«اختيار بالقرعة» هو أحد حلول مشاركة المواطنين المقارنة."
+        }
+      }
     },
     {
       "name": "participation platform",
       "from": "platform",
       "verb": "of",
-      "to": "participation"
+      "to": "participation",
+      "translations": {
+        "de": {
+          "name": "Beteiligungsplattform"
+        },
+        "it": {
+          "name": "piattaforma di partecipazione"
+        },
+        "fr": {
+          "name": "plateforme de participation"
+        },
+        "es": {
+          "name": "plataforma de participación"
+        },
+        "zh": {
+          "name": "参与平台"
+        },
+        "ar": {
+          "name": "منصة المشاركة"
+        }
+      }
     },
     {
       "name": "digital participation platform",
       "from": "participation platform",
       "verb": "kind of",
       "to": "digital",
-      "description": "an open source platform on which citizens can propose, discuss and vote on proposals of their government"
+      "description": "an open source platform on which citizens can propose, discuss and vote on proposals of their government",
+      "translations": {
+        "de": {
+          "name": "digitale Beteiligungsplattform",
+          "description": "eine Open-Source-Plattform, auf der die Bürger Vorschläge machen sowie über Vorschläge ihrer Regierung diskutieren und abstimmen können"
+        },
+        "it": {
+          "name": "piattaforma digitale di partecipazione",
+          "description": "una piattaforma open source su cui i cittadini possono proporre, discutere e votare le proposte del loro governo"
+        },
+        "fr": {
+          "name": "plateforme numérique de participation",
+          "description": "une plateforme open source sur laquelle les citoyens peuvent proposer, discuter et voter les propositions de leur gouvernement"
+        },
+        "es": {
+          "name": "plataforma digital de participación",
+          "description": "una plataforma de código abierto en la que los ciudadanos pueden proponer, debatir y votar las propuestas de su gobierno"
+        },
+        "zh": {
+          "name": "数字参与平台",
+          "description": "一个开源平台，公民可以在上面提出建议，并讨论其政府的提案和对其投票"
+        },
+        "ar": {
+          "name": "منصة مشاركة رقمية",
+          "description": "منصة مفتوحة المصدر يستطيع المواطنون من خلالها تقديم الاقتراحات ومناقشة مقترحات حكومتهم والتصويت عليها"
+        }
+      }
     },
     {
       "name": "digital participation platform (citizen participation solution)",
       "from": "digital participation platform",
       "verb": "is a",
       "to": "citizen participation solution",
-      "description": "'digital participation platform' is one of the compared citizen participation solutions."
+      "description": "'digital participation platform' is one of the compared citizen participation solutions.",
+      "translations": {
+        "de": {
+          "name": "digitale Beteiligungsplattform (Lösung für die Bürgerbeteiligung)",
+          "description": "„digitale Beteiligungsplattform“ ist eine der verglichenen Lösungen für die Bürgerbeteiligung."
+        },
+        "it": {
+          "name": "piattaforma digitale di partecipazione (soluzione per la partecipazione dei cittadini)",
+          "description": "«piattaforma digitale di partecipazione» è una delle soluzioni confrontate per la partecipazione dei cittadini."
+        },
+        "fr": {
+          "name": "plateforme numérique de participation (solution pour la participation citoyenne)",
+          "description": "« plateforme numérique de participation » est l'une des solutions comparées pour la participation citoyenne."
+        },
+        "es": {
+          "name": "plataforma digital de participación (solución para la participación ciudadana)",
+          "description": "«plataforma digital de participación» es una de las soluciones comparadas para la participación ciudadana."
+        },
+        "zh": {
+          "name": "数字参与平台（公民参与解决方案）",
+          "description": "“数字参与平台”是所比较的公民参与解决方案之一。"
+        },
+        "ar": {
+          "name": "منصة مشاركة رقمية (حل مشاركة المواطنين)",
+          "description": "«منصة مشاركة رقمية» هو أحد حلول مشاركة المواطنين المقارنة."
+        }
+      }
     },
     {
       "name": "participatory planning",
       "from": "planning",
       "verb": "kind of",
       "to": "participatory",
-      "description": "the residents design the local land use and infrastructure plans together with the planners"
+      "description": "the residents design the local land use and infrastructure plans together with the planners",
+      "translations": {
+        "de": {
+          "name": "partizipative Planung",
+          "description": "die Bewohner gestalten die lokalen Flächennutzungs- und Infrastrukturpläne gemeinsam mit den Planern"
+        },
+        "it": {
+          "name": "pianificazione partecipata",
+          "description": "i residenti elaborano i piani locali di uso del suolo e delle infrastrutture insieme ai pianificatori"
+        },
+        "fr": {
+          "name": "planification participative",
+          "description": "les habitants conçoivent les plans locaux d'occupation des sols et d'infrastructures avec les urbanistes"
+        },
+        "es": {
+          "name": "planificación participativa",
+          "description": "los residentes diseñan los planes locales de uso del suelo y de infraestructura junto con los planificadores"
+        },
+        "zh": {
+          "name": "参与式规划",
+          "description": "居民与规划人员共同制定地方土地利用和基础设施规划"
+        },
+        "ar": {
+          "name": "تخطيط تشاركي",
+          "description": "يصمم السكان خطط استخدام الأراضي والبنية التحتية المحلية بالاشتراك مع المخططين"
+        }
+      }
     },
     {
       "name": "participatory planning (citizen participation solution)",
       "from": "participatory planning",
       "verb": "is a",
       "to": "citizen participation solution",
-      "description": "'participatory planning' is one of the compared citizen participation solutions."
+      "description": "'participatory planning' is one of the compared citizen participation solutions.",
+      "translations": {
+        "de": {
+          "name": "partizipative Planung (Lösung für die Bürgerbeteiligung)",
+          "description": "„partizipative Planung“ ist eine der verglichenen Lösungen für die Bürgerbeteiligung."
+        },
+        "it": {
+          "name": "pianificazione partecipata (soluzione per la partecipazione dei cittadini)",
+          "description": "«pianificazione partecipata» è una delle soluzioni confrontate per la partecipazione dei cittadini."
+        },
+        "fr": {
+          "name": "planification participative (solution pour la participation citoyenne)",
+          "description": "« planification participative » est l'une des solutions comparées pour la participation citoyenne."
+        },
+        "es": {
+          "name": "planificación participativa (solución para la participación ciudadana)",
+          "description": "«planificación participativa» es una de las soluciones comparadas para la participación ciudadana."
+        },
+        "zh": {
+          "name": "参与式规划（公民参与解决方案）",
+          "description": "“参与式规划”是所比较的公民参与解决方案之一。"
+        },
+        "ar": {
+          "name": "تخطيط تشاركي (حل مشاركة المواطنين)",
+          "description": "«تخطيط تشاركي» هو أحد حلول مشاركة المواطنين المقارنة."
+        }
+      }
     },
     {
       "name": "recall election",
       "from": "election",
       "verb": "of",
       "to": "recall",
-      "description": "a fixed number of signatures forces a vote on removing an elected official before the end of the term"
+      "description": "a fixed number of signatures forces a vote on removing an elected official before the end of the term",
+      "translations": {
+        "de": {
+          "name": "Abwahlverfahren",
+          "description": "eine festgelegte Zahl von Unterschriften erzwingt eine Abstimmung über die Abberufung eines gewählten Amtsträgers vor dem Ende der Amtszeit"
+        },
+        "it": {
+          "name": "elezione di revoca",
+          "description": "un numero fisso di firme impone una votazione sulla rimozione di un funzionario eletto prima della fine del mandato"
+        },
+        "fr": {
+          "name": "élection révocatoire",
+          "description": "un nombre fixe de signatures impose un vote sur la révocation d'un élu avant la fin de son mandat"
+        },
+        "es": {
+          "name": "elección revocatoria",
+          "description": "un número fijo de firmas obliga a una votación sobre la destitución de un cargo electo antes del final del mandato"
+        },
+        "zh": {
+          "name": "罢免选举",
+          "description": "达到规定数量的签名即可迫使就是否在任期结束前罢免一名民选官员进行投票"
+        },
+        "ar": {
+          "name": "انتخابات سحب الثقة",
+          "description": "يفرض عدد محدد من التوقيعات إجراء تصويت على عزل مسؤول منتخب قبل نهاية ولايته"
+        }
+      }
     },
     {
       "name": "recall election (citizen participation solution)",
       "from": "recall election",
       "verb": "is a",
       "to": "citizen participation solution",
-      "description": "'recall election' is one of the compared citizen participation solutions."
+      "description": "'recall election' is one of the compared citizen participation solutions.",
+      "translations": {
+        "de": {
+          "name": "Abwahlverfahren (Lösung für die Bürgerbeteiligung)",
+          "description": "„Abwahlverfahren“ ist eine der verglichenen Lösungen für die Bürgerbeteiligung."
+        },
+        "it": {
+          "name": "elezione di revoca (soluzione per la partecipazione dei cittadini)",
+          "description": "«elezione di revoca» è una delle soluzioni confrontate per la partecipazione dei cittadini."
+        },
+        "fr": {
+          "name": "élection révocatoire (solution pour la participation citoyenne)",
+          "description": "« élection révocatoire » est l'une des solutions comparées pour la participation citoyenne."
+        },
+        "es": {
+          "name": "elección revocatoria (solución para la participación ciudadana)",
+          "description": "«elección revocatoria» es una de las soluciones comparadas para la participación ciudadana."
+        },
+        "zh": {
+          "name": "罢免选举（公民参与解决方案）",
+          "description": "“罢免选举”是所比较的公民参与解决方案之一。"
+        },
+        "ar": {
+          "name": "انتخابات سحب الثقة (حل مشاركة المواطنين)",
+          "description": "«انتخابات سحب الثقة» هو أحد حلول مشاركة المواطنين المقارنة."
+        }
+      }
     },
     {
       "name": "youth councils",
       "from": "councils",
       "verb": "of",
       "to": "youth",
-      "description": "councils of young people who are heard on every decision that affects their future"
+      "description": "councils of young people who are heard on every decision that affects their future",
+      "translations": {
+        "de": {
+          "name": "Jugendräte",
+          "description": "Räte junger Menschen, die zu jeder Entscheidung angehört werden, die ihre Zukunft betrifft"
+        },
+        "it": {
+          "name": "consigli dei giovani",
+          "description": "consigli di giovani che vengono ascoltati su ogni decisione che riguarda il loro futuro"
+        },
+        "fr": {
+          "name": "conseils de jeunes",
+          "description": "conseils de jeunes qui sont entendus sur chaque décision qui concerne leur avenir"
+        },
+        "es": {
+          "name": "consejos de la juventud",
+          "description": "consejos de jóvenes que son escuchados en cada decisión que afecta a su futuro"
+        },
+        "zh": {
+          "name": "青年委员会",
+          "description": "由青年组成的委员会，凡涉及其未来的每项决定都须听取他们的意见"
+        },
+        "ar": {
+          "name": "مجالس الشباب",
+          "description": "مجالس من الشباب يُستمع إليهم في كل قرار يمس مستقبلهم"
+        }
+      }
     },
     {
       "name": "youth councils (citizen participation solution)",
       "from": "youth councils",
       "verb": "is a",
       "to": "citizen participation solution",
-      "description": "'youth councils' is one of the compared citizen participation solutions."
+      "description": "'youth councils' is one of the compared citizen participation solutions.",
+      "translations": {
+        "de": {
+          "name": "Jugendräte (Lösung für die Bürgerbeteiligung)",
+          "description": "„Jugendräte“ ist eine der verglichenen Lösungen für die Bürgerbeteiligung."
+        },
+        "it": {
+          "name": "consigli dei giovani (soluzione per la partecipazione dei cittadini)",
+          "description": "«consigli dei giovani» è una delle soluzioni confrontate per la partecipazione dei cittadini."
+        },
+        "fr": {
+          "name": "conseils de jeunes (solution pour la participation citoyenne)",
+          "description": "« conseils de jeunes » est l'une des solutions comparées pour la participation citoyenne."
+        },
+        "es": {
+          "name": "consejos de la juventud (solución para la participación ciudadana)",
+          "description": "«consejos de la juventud» es una de las soluciones comparadas para la participación ciudadana."
+        },
+        "zh": {
+          "name": "青年委员会（公民参与解决方案）",
+          "description": "“青年委员会”是所比较的公民参与解决方案之一。"
+        },
+        "ar": {
+          "name": "مجالس الشباب (حل مشاركة المواطنين)",
+          "description": "«مجالس الشباب» هو أحد حلول مشاركة المواطنين المقارنة."
+        }
+      }
     },
     {
       "name": "civil society",
@@ -809,35 +2535,165 @@
       "from": "civil society support",
       "verb": "is a",
       "to": "citizen participation solution",
-      "description": "'civil society support' is one of the compared citizen participation solutions."
+      "description": "'civil society support' is one of the compared citizen participation solutions.",
+      "translations": {
+        "de": {
+          "name": "Unterstützung der Zivilgesellschaft (Lösung für die Bürgerbeteiligung)",
+          "description": "„Unterstützung der Zivilgesellschaft“ ist eine der verglichenen Lösungen für die Bürgerbeteiligung."
+        },
+        "it": {
+          "name": "sostegno alla società civile (soluzione per la partecipazione dei cittadini)",
+          "description": "«sostegno alla società civile» è una delle soluzioni confrontate per la partecipazione dei cittadini."
+        },
+        "fr": {
+          "name": "soutien à la société civile (solution pour la participation citoyenne)",
+          "description": "« soutien à la société civile » est l'une des solutions comparées pour la participation citoyenne."
+        },
+        "es": {
+          "name": "apoyo a la sociedad civil (solución para la participación ciudadana)",
+          "description": "«apoyo a la sociedad civil» es una de las soluciones comparadas para la participación ciudadana."
+        },
+        "zh": {
+          "name": "支持民间社会（公民参与解决方案）",
+          "description": "“支持民间社会”是所比较的公民参与解决方案之一。"
+        },
+        "ar": {
+          "name": "دعم المجتمع المدني (حل مشاركة المواطنين)",
+          "description": "«دعم المجتمع المدني» هو أحد حلول مشاركة المواطنين المقارنة."
+        }
+      }
     },
     {
       "name": "social audits",
       "from": "audits",
       "verb": "kind of",
       "to": "social",
-      "description": "public hearings in which the citizens check the spending and the results of a public programme in their village"
+      "description": "public hearings in which the citizens check the spending and the results of a public programme in their village",
+      "translations": {
+        "de": {
+          "name": "Sozialaudits",
+          "description": "öffentliche Anhörungen, in denen die Bürger die Ausgaben und die Ergebnisse eines öffentlichen Programms in ihrem Dorf überprüfen"
+        },
+        "it": {
+          "name": "audit sociali",
+          "description": "udienze pubbliche in cui i cittadini controllano la spesa e i risultati di un programma pubblico nel loro villaggio"
+        },
+        "fr": {
+          "name": "audits sociaux",
+          "description": "audiences publiques au cours desquelles les citoyens contrôlent les dépenses et les résultats d'un programme public dans leur village"
+        },
+        "es": {
+          "name": "auditorías sociales",
+          "description": "audiencias públicas en las que los ciudadanos comprueban el gasto y los resultados de un programa público en su pueblo"
+        },
+        "zh": {
+          "name": "社会审计",
+          "description": "公民在公开听证会上检查其所在村庄某项公共计划的支出和成果"
+        },
+        "ar": {
+          "name": "تدقيقات اجتماعية",
+          "description": "جلسات استماع علنية يتحقق فيها المواطنون من إنفاق برنامج عام ونتائجه في قريتهم"
+        }
+      }
     },
     {
       "name": "social audits (citizen participation solution)",
       "from": "social audits",
       "verb": "is a",
       "to": "citizen participation solution",
-      "description": "'social audits' is one of the compared citizen participation solutions."
+      "description": "'social audits' is one of the compared citizen participation solutions.",
+      "translations": {
+        "de": {
+          "name": "Sozialaudits (Lösung für die Bürgerbeteiligung)",
+          "description": "„Sozialaudits“ ist eine der verglichenen Lösungen für die Bürgerbeteiligung."
+        },
+        "it": {
+          "name": "audit sociali (soluzione per la partecipazione dei cittadini)",
+          "description": "«audit sociali» è una delle soluzioni confrontate per la partecipazione dei cittadini."
+        },
+        "fr": {
+          "name": "audits sociaux (solution pour la participation citoyenne)",
+          "description": "« audits sociaux » est l'une des solutions comparées pour la participation citoyenne."
+        },
+        "es": {
+          "name": "auditorías sociales (solución para la participación ciudadana)",
+          "description": "«auditorías sociales» es una de las soluciones comparadas para la participación ciudadana."
+        },
+        "zh": {
+          "name": "社会审计（公民参与解决方案）",
+          "description": "“社会审计”是所比较的公民参与解决方案之一。"
+        },
+        "ar": {
+          "name": "تدقيقات اجتماعية (حل مشاركة المواطنين)",
+          "description": "«تدقيقات اجتماعية» هو أحد حلول مشاركة المواطنين المقارنة."
+        }
+      }
     },
     {
       "name": "crowdsourced legislation",
       "from": "legislation",
       "verb": "kind of",
       "to": "crowdsourced",
-      "description": "citizens draft or amend a law together online before the parliament votes on it"
+      "description": "citizens draft or amend a law together online before the parliament votes on it",
+      "translations": {
+        "de": {
+          "name": "Crowdsourcing-Gesetzgebung",
+          "description": "die Bürger entwerfen oder ändern gemeinsam online ein Gesetz, bevor das Parlament darüber abstimmt"
+        },
+        "it": {
+          "name": "legislazione in crowdsourcing",
+          "description": "i cittadini redigono o modificano insieme online una legge prima che il parlamento la voti"
+        },
+        "fr": {
+          "name": "législation issue du crowdsourcing",
+          "description": "les citoyens rédigent ou amendent ensemble en ligne une loi avant que le parlement ne la vote"
+        },
+        "es": {
+          "name": "legislación obtenida por crowdsourcing",
+          "description": "los ciudadanos redactan o enmiendan juntos en línea una ley antes de que el parlamento la vote"
+        },
+        "zh": {
+          "name": "众包立法",
+          "description": "公民在议会表决之前共同在线起草或修改一项法律"
+        },
+        "ar": {
+          "name": "تشريع قائم على التعهيد الجماعي",
+          "description": "يصوغ المواطنون قانونًا أو يعدّلونه معًا عبر الإنترنت قبل أن يصوت عليه البرلمان"
+        }
+      }
     },
     {
       "name": "crowdsourced legislation (citizen participation solution)",
       "from": "crowdsourced legislation",
       "verb": "is a",
       "to": "citizen participation solution",
-      "description": "'crowdsourced legislation' is one of the compared citizen participation solutions."
+      "description": "'crowdsourced legislation' is one of the compared citizen participation solutions.",
+      "translations": {
+        "de": {
+          "name": "Crowdsourcing-Gesetzgebung (Lösung für die Bürgerbeteiligung)",
+          "description": "„Crowdsourcing-Gesetzgebung“ ist eine der verglichenen Lösungen für die Bürgerbeteiligung."
+        },
+        "it": {
+          "name": "legislazione in crowdsourcing (soluzione per la partecipazione dei cittadini)",
+          "description": "«legislazione in crowdsourcing» è una delle soluzioni confrontate per la partecipazione dei cittadini."
+        },
+        "fr": {
+          "name": "législation issue du crowdsourcing (solution pour la participation citoyenne)",
+          "description": "« législation issue du crowdsourcing » est l'une des solutions comparées pour la participation citoyenne."
+        },
+        "es": {
+          "name": "legislación obtenida por crowdsourcing (solución para la participación ciudadana)",
+          "description": "«legislación obtenida por crowdsourcing» es una de las soluciones comparadas para la participación ciudadana."
+        },
+        "zh": {
+          "name": "众包立法（公民参与解决方案）",
+          "description": "“众包立法”是所比较的公民参与解决方案之一。"
+        },
+        "ar": {
+          "name": "تشريع قائم على التعهيد الجماعي (حل مشاركة المواطنين)",
+          "description": "«تشريع قائم على التعهيد الجماعي» هو أحد حلول مشاركة المواطنين المقارنة."
+        }
+      }
     },
     {
       "name": "anti-corruption",
@@ -856,7 +2712,33 @@
       "from": "anti-corruption measures",
       "verb": "is a",
       "to": "citizen participation solution",
-      "description": "'anti-corruption measures' is one of the compared citizen participation solutions."
+      "description": "'anti-corruption measures' is one of the compared citizen participation solutions.",
+      "translations": {
+        "de": {
+          "name": "Maßnahmen zur Korruptionsbekämpfung (Lösung für die Bürgerbeteiligung)",
+          "description": "„Maßnahmen zur Korruptionsbekämpfung“ ist eine der verglichenen Lösungen für die Bürgerbeteiligung."
+        },
+        "it": {
+          "name": "misure anticorruzione (soluzione per la partecipazione dei cittadini)",
+          "description": "«misure anticorruzione» è una delle soluzioni confrontate per la partecipazione dei cittadini."
+        },
+        "fr": {
+          "name": "mesures anticorruption (solution pour la participation citoyenne)",
+          "description": "« mesures anticorruption » est l'une des solutions comparées pour la participation citoyenne."
+        },
+        "es": {
+          "name": "medidas anticorrupción (solución para la participación ciudadana)",
+          "description": "«medidas anticorrupción» es una de las soluciones comparadas para la participación ciudadana."
+        },
+        "zh": {
+          "name": "反腐败措施（公民参与解决方案）",
+          "description": "“反腐败措施”是所比较的公民参与解决方案之一。"
+        },
+        "ar": {
+          "name": "تدابير مكافحة الفساد (حل مشاركة المواطنين)",
+          "description": "«تدابير مكافحة الفساد» هو أحد حلول مشاركة المواطنين المقارنة."
+        }
+      }
     },
     {
       "name": "billion USD",
@@ -957,31 +2839,137 @@
       "description": "the own columns of the table of the citizen participation solutions",
       "from": "citizen participation solution",
       "verb": "has a",
-      "to": "table column"
+      "to": "table column",
+      "translations": {
+        "de": {
+          "name": "Spalten der Lösungen für die Bürgerbeteiligung",
+          "description": "die eigenen Spalten der Tabelle der Lösungen für die Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "colonne delle soluzioni per la partecipazione dei cittadini",
+          "description": "le colonne proprie della tabella delle soluzioni per la partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "colonnes des solutions pour la participation citoyenne",
+          "description": "les colonnes propres du tableau des solutions pour la participation citoyenne"
+        },
+        "es": {
+          "name": "columnas de las soluciones para la participación ciudadana",
+          "description": "las columnas propias de la tabla de las soluciones para la participación ciudadana"
+        },
+        "zh": {
+          "name": "公民参与解决方案列",
+          "description": "公民参与解决方案表格自身的列"
+        },
+        "ar": {
+          "name": "أعمدة حلول مشاركة المواطنين",
+          "description": "الأعمدة الخاصة بجدول حلول مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "citizen participation solution columns solution",
       "from": "citizen participation solution columns",
       "verb": "has a",
-      "to": "solution"
+      "to": "solution",
+      "translations": {
+        "de": {
+          "name": "Spalte Lösung der Lösungen für die Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "colonna soluzione delle soluzioni per la partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "colonne solution des solutions pour la participation citoyenne"
+        },
+        "es": {
+          "name": "columna solución de las soluciones para la participación ciudadana"
+        },
+        "zh": {
+          "name": "公民参与解决方案的解决方案列"
+        },
+        "ar": {
+          "name": "عمود الحل لحلول مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "citizen participation solution columns loss reduction",
       "from": "citizen participation solution columns",
       "verb": "has a",
-      "to": "loss reduction in percent"
+      "to": "loss reduction in percent",
+      "translations": {
+        "de": {
+          "name": "Spalte Verlustreduktion der Lösungen für die Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "colonna riduzione della perdita delle soluzioni per la partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "colonne réduction de la perte des solutions pour la participation citoyenne"
+        },
+        "es": {
+          "name": "columna reducción de la pérdida de las soluciones para la participación ciudadana"
+        },
+        "zh": {
+          "name": "公民参与解决方案的损失削减列"
+        },
+        "ar": {
+          "name": "عمود تخفيض الخسارة لحلول مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "citizen participation solution columns potential gain in htp",
       "from": "citizen participation solution columns",
       "verb": "has a",
-      "to": "potential gain in htp"
+      "to": "potential gain in htp",
+      "translations": {
+        "de": {
+          "name": "Spalte potenzieller Gewinn in htp der Lösungen für die Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "colonna guadagno potenziale in htp delle soluzioni per la partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "colonne gain potentiel en htp des solutions pour la participation citoyenne"
+        },
+        "es": {
+          "name": "columna ganancia potencial en htp de las soluciones para la participación ciudadana"
+        },
+        "zh": {
+          "name": "公民参与解决方案的以 htp 计潜在增益列"
+        },
+        "ar": {
+          "name": "عمود الكسب المحتمل بـ htp لحلول مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "citizen participation solution columns initial effort",
       "from": "citizen participation solution columns",
       "verb": "has a",
-      "to": "initial effort in person year"
+      "to": "initial effort in person year",
+      "translations": {
+        "de": {
+          "name": "Spalte Anfangsaufwand der Lösungen für die Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "colonna sforzo iniziale delle soluzioni per la partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "colonne effort initial des solutions pour la participation citoyenne"
+        },
+        "es": {
+          "name": "columna esfuerzo inicial de las soluciones para la participación ciudadana"
+        },
+        "zh": {
+          "name": "公民参与解决方案的初始工作量列"
+        },
+        "ar": {
+          "name": "عمود الجهد الأولي لحلول مشاركة المواطنين"
+        }
+      }
     },
     {
       "from": "citizen participation solution columns loss reduction",
@@ -1008,13 +2996,59 @@
       "description": "the own default sorting of the table of the citizen participation solutions, the biggest potential gain on top",
       "from": "citizen participation solution",
       "verb": "has a",
-      "to": "table sort"
+      "to": "table sort",
+      "translations": {
+        "de": {
+          "name": "Sortierung der Lösungen für die Bürgerbeteiligung",
+          "description": "die eigene Standardsortierung der Tabelle der Lösungen für die Bürgerbeteiligung, der größte potenzielle Gewinn oben"
+        },
+        "it": {
+          "name": "ordinamento delle soluzioni per la partecipazione dei cittadini",
+          "description": "l'ordinamento predefinito proprio della tabella delle soluzioni per la partecipazione dei cittadini, il guadagno potenziale maggiore in alto"
+        },
+        "fr": {
+          "name": "tri des solutions pour la participation citoyenne",
+          "description": "le tri par défaut propre du tableau des solutions pour la participation citoyenne, le plus grand gain potentiel en haut"
+        },
+        "es": {
+          "name": "ordenación de las soluciones para la participación ciudadana",
+          "description": "la ordenación predeterminada propia de la tabla de las soluciones para la participación ciudadana, la mayor ganancia potencial arriba"
+        },
+        "zh": {
+          "name": "公民参与解决方案排序",
+          "description": "公民参与解决方案表格自身的默认排序，最大潜在增益排在最上方"
+        },
+        "ar": {
+          "name": "فرز حلول مشاركة المواطنين",
+          "description": "الفرز الافتراضي الخاص بجدول حلول مشاركة المواطنين، مع وضع الكسب المحتمل الأكبر في الأعلى"
+        }
+      }
     },
     {
       "name": "citizen participation solution sort numeric descending of potential gain in htp",
       "from": "citizen participation solution sort",
       "verb": "has a",
-      "to": "numeric descending of potential gain in htp"
+      "to": "numeric descending of potential gain in htp",
+      "translations": {
+        "de": {
+          "name": "Sortierung der Lösungen für die Bürgerbeteiligung numerisch absteigend nach potenziellem Gewinn in htp"
+        },
+        "it": {
+          "name": "ordinamento delle soluzioni per la partecipazione dei cittadini numerico decrescente per guadagno potenziale in htp"
+        },
+        "fr": {
+          "name": "tri des solutions pour la participation citoyenne numérique décroissant selon le gain potentiel en htp"
+        },
+        "es": {
+          "name": "ordenación de las soluciones para la participación ciudadana numérica descendente por ganancia potencial en htp"
+        },
+        "zh": {
+          "name": "公民参与解决方案按以 htp 计潜在增益数值降序排序"
+        },
+        "ar": {
+          "name": "فرز تنازلي رقمي لحلول مشاركة المواطنين حسب الكسب المحتمل بـ htp"
+        }
+      }
     }
   ],
   "formulas": [
@@ -1072,32 +3106,188 @@
     {
       "name": "Banerjee et al. 2010",
       "description": "Banerjee et al. (2010) Pitfalls of Participatory Programs: Evidence from a Randomized Evaluation in Education in India, American Economic Journal: Economic Policy 2",
-      "url": "https://www.nber.org/papers/w14311"
+      "url": "https://www.nber.org/papers/w14311",
+      "translations": {
+        "de": {
+          "name": "Banerjee et al. 2010",
+          "description": "Banerjee et al. (2010) Pitfalls of Participatory Programs: Evidence from a Randomized Evaluation in Education in India, American Economic Journal: Economic Policy 2"
+        },
+        "it": {
+          "name": "Banerjee et al. 2010",
+          "description": "Banerjee et al. (2010) Pitfalls of Participatory Programs: Evidence from a Randomized Evaluation in Education in India, American Economic Journal: Economic Policy 2"
+        },
+        "fr": {
+          "name": "Banerjee et al. 2010",
+          "description": "Banerjee et al. (2010) Pitfalls of Participatory Programs: Evidence from a Randomized Evaluation in Education in India, American Economic Journal: Economic Policy 2"
+        },
+        "es": {
+          "name": "Banerjee et al. 2010",
+          "description": "Banerjee et al. (2010) Pitfalls of Participatory Programs: Evidence from a Randomized Evaluation in Education in India, American Economic Journal: Economic Policy 2"
+        },
+        "zh": {
+          "name": "Banerjee et al. 2010",
+          "description": "Banerjee et al. (2010) Pitfalls of Participatory Programs: Evidence from a Randomized Evaluation in Education in India，American Economic Journal: Economic Policy 2"
+        },
+        "ar": {
+          "name": "Banerjee et al. 2010",
+          "description": "Banerjee et al. (2010) Pitfalls of Participatory Programs: Evidence from a Randomized Evaluation in Education in India، American Economic Journal: Economic Policy 2"
+        }
+      }
     },
     {
       "name": "Björkman & Svensson 2009",
       "description": "Björkman & Svensson (2009) Power to the People: Evidence from a Randomized Field Experiment on Community-Based Monitoring in Uganda, Quarterly Journal of Economics 124",
-      "url": "https://econpapers.repec.org/RePEc:oup:qjecon:v:124:y:2009:i:2:p:735-769"
+      "url": "https://econpapers.repec.org/RePEc:oup:qjecon:v:124:y:2009:i:2:p:735-769",
+      "translations": {
+        "de": {
+          "name": "Björkman & Svensson 2009",
+          "description": "Björkman und Svensson (2009) Power to the People: Evidence from a Randomized Field Experiment on Community-Based Monitoring in Uganda, Quarterly Journal of Economics 124"
+        },
+        "it": {
+          "name": "Björkman & Svensson 2009",
+          "description": "Björkman e Svensson (2009) Power to the People: Evidence from a Randomized Field Experiment on Community-Based Monitoring in Uganda, Quarterly Journal of Economics 124"
+        },
+        "fr": {
+          "name": "Björkman & Svensson 2009",
+          "description": "Björkman et Svensson (2009) Power to the People: Evidence from a Randomized Field Experiment on Community-Based Monitoring in Uganda, Quarterly Journal of Economics 124"
+        },
+        "es": {
+          "name": "Björkman & Svensson 2009",
+          "description": "Björkman y Svensson (2009) Power to the People: Evidence from a Randomized Field Experiment on Community-Based Monitoring in Uganda, Quarterly Journal of Economics 124"
+        },
+        "zh": {
+          "name": "Björkman & Svensson 2009",
+          "description": "Björkman 和 Svensson (2009) Power to the People: Evidence from a Randomized Field Experiment on Community-Based Monitoring in Uganda，Quarterly Journal of Economics 124"
+        },
+        "ar": {
+          "name": "Björkman & Svensson 2009",
+          "description": "Björkman وSvensson (2009) Power to the People: Evidence from a Randomized Field Experiment on Community-Based Monitoring in Uganda، Quarterly Journal of Economics 124"
+        }
+      }
     },
     {
       "name": "Feld & Matsusaka 2003",
       "description": "Feld & Matsusaka (2003) Budget referendums and government spending: evidence from Swiss cantons, Journal of Public Economics 87",
-      "url": "https://ideas.repec.org/a/eee/pubeco/v87y2003i12p2703-2724.html"
+      "url": "https://ideas.repec.org/a/eee/pubeco/v87y2003i12p2703-2724.html",
+      "translations": {
+        "de": {
+          "name": "Feld & Matsusaka 2003",
+          "description": "Feld und Matsusaka (2003) Budget referendums and government spending: evidence from Swiss cantons, Journal of Public Economics 87"
+        },
+        "it": {
+          "name": "Feld & Matsusaka 2003",
+          "description": "Feld e Matsusaka (2003) Budget referendums and government spending: evidence from Swiss cantons, Journal of Public Economics 87"
+        },
+        "fr": {
+          "name": "Feld & Matsusaka 2003",
+          "description": "Feld et Matsusaka (2003) Budget referendums and government spending: evidence from Swiss cantons, Journal of Public Economics 87"
+        },
+        "es": {
+          "name": "Feld & Matsusaka 2003",
+          "description": "Feld y Matsusaka (2003) Budget referendums and government spending: evidence from Swiss cantons, Journal of Public Economics 87"
+        },
+        "zh": {
+          "name": "Feld & Matsusaka 2003",
+          "description": "Feld 和 Matsusaka (2003) Budget referendums and government spending: evidence from Swiss cantons，Journal of Public Economics 87"
+        },
+        "ar": {
+          "name": "Feld & Matsusaka 2003",
+          "description": "Feld وMatsusaka (2003) Budget referendums and government spending: evidence from Swiss cantons، Journal of Public Economics 87"
+        }
+      }
     },
     {
       "name": "Fowler 2013",
       "description": "Fowler (2013) Electoral and Policy Consequences of Voter Turnout: Evidence from Compulsory Voting in Australia, Quarterly Journal of Political Science 8",
-      "url": "https://nowpublishers.com/article/Details/QJPS-12055"
+      "url": "https://nowpublishers.com/article/Details/QJPS-12055",
+      "translations": {
+        "de": {
+          "name": "Fowler 2013",
+          "description": "Fowler (2013) Electoral and Policy Consequences of Voter Turnout: Evidence from Compulsory Voting in Australia, Quarterly Journal of Political Science 8"
+        },
+        "it": {
+          "name": "Fowler 2013",
+          "description": "Fowler (2013) Electoral and Policy Consequences of Voter Turnout: Evidence from Compulsory Voting in Australia, Quarterly Journal of Political Science 8"
+        },
+        "fr": {
+          "name": "Fowler 2013",
+          "description": "Fowler (2013) Electoral and Policy Consequences of Voter Turnout: Evidence from Compulsory Voting in Australia, Quarterly Journal of Political Science 8"
+        },
+        "es": {
+          "name": "Fowler 2013",
+          "description": "Fowler (2013) Electoral and Policy Consequences of Voter Turnout: Evidence from Compulsory Voting in Australia, Quarterly Journal of Political Science 8"
+        },
+        "zh": {
+          "name": "Fowler 2013",
+          "description": "Fowler (2013) Electoral and Policy Consequences of Voter Turnout: Evidence from Compulsory Voting in Australia，Quarterly Journal of Political Science 8"
+        },
+        "ar": {
+          "name": "Fowler 2013",
+          "description": "Fowler (2013) Electoral and Policy Consequences of Voter Turnout: Evidence from Compulsory Voting in Australia، Quarterly Journal of Political Science 8"
+        }
+      }
     },
     {
       "name": "Gonçalves 2014",
       "description": "Gonçalves (2014) The Effects of Participatory Budgeting on Municipal Expenditures and Infant Mortality in Brazil, World Development 53",
-      "url": "https://econpapers.repec.org/RePEc:eee:wdevel:v:53:y:2014:i:c:p:94-110"
+      "url": "https://econpapers.repec.org/RePEc:eee:wdevel:v:53:y:2014:i:c:p:94-110",
+      "translations": {
+        "de": {
+          "name": "Gonçalves 2014",
+          "description": "Gonçalves (2014) The Effects of Participatory Budgeting on Municipal Expenditures and Infant Mortality in Brazil, World Development 53"
+        },
+        "it": {
+          "name": "Gonçalves 2014",
+          "description": "Gonçalves (2014) The Effects of Participatory Budgeting on Municipal Expenditures and Infant Mortality in Brazil, World Development 53"
+        },
+        "fr": {
+          "name": "Gonçalves 2014",
+          "description": "Gonçalves (2014) The Effects of Participatory Budgeting on Municipal Expenditures and Infant Mortality in Brazil, World Development 53"
+        },
+        "es": {
+          "name": "Gonçalves 2014",
+          "description": "Gonçalves (2014) The Effects of Participatory Budgeting on Municipal Expenditures and Infant Mortality in Brazil, World Development 53"
+        },
+        "zh": {
+          "name": "Gonçalves 2014",
+          "description": "Gonçalves (2014) The Effects of Participatory Budgeting on Municipal Expenditures and Infant Mortality in Brazil，World Development 53"
+        },
+        "ar": {
+          "name": "Gonçalves 2014",
+          "description": "Gonçalves (2014) The Effects of Participatory Budgeting on Municipal Expenditures and Infant Mortality in Brazil، World Development 53"
+        }
+      }
     },
     {
       "name": "Krimmer et al. 2018",
       "description": "Krimmer et al. (2018) How Much Does an e-Vote Cost? Cost Comparison per Vote in Multichannel Elections in Estonia, E-Vote-ID 2018, LNCS 11143",
-      "url": "https://mostwiedzy.pl/en/publication/how-much-does-an-e-vote-cost-cost-comparison-per-vote-in-multichannel-elections-in-estonia,160158-1"
+      "url": "https://mostwiedzy.pl/en/publication/how-much-does-an-e-vote-cost-cost-comparison-per-vote-in-multichannel-elections-in-estonia,160158-1",
+      "translations": {
+        "de": {
+          "name": "Krimmer et al. 2018",
+          "description": "Krimmer et al. (2018) How Much Does an e-Vote Cost? Cost Comparison per Vote in Multichannel Elections in Estonia, E-Vote-ID 2018, LNCS 11143"
+        },
+        "it": {
+          "name": "Krimmer et al. 2018",
+          "description": "Krimmer et al. (2018) How Much Does an e-Vote Cost? Cost Comparison per Vote in Multichannel Elections in Estonia, E-Vote-ID 2018, LNCS 11143"
+        },
+        "fr": {
+          "name": "Krimmer et al. 2018",
+          "description": "Krimmer et al. (2018) How Much Does an e-Vote Cost? Cost Comparison per Vote in Multichannel Elections in Estonia, E-Vote-ID 2018, LNCS 11143"
+        },
+        "es": {
+          "name": "Krimmer et al. 2018",
+          "description": "Krimmer et al. (2018) How Much Does an e-Vote Cost? Cost Comparison per Vote in Multichannel Elections in Estonia, E-Vote-ID 2018, LNCS 11143"
+        },
+        "zh": {
+          "name": "Krimmer et al. 2018",
+          "description": "Krimmer et al. (2018) How Much Does an e-Vote Cost? Cost Comparison per Vote in Multichannel Elections in Estonia，E-Vote-ID 2018，LNCS 11143"
+        },
+        "ar": {
+          "name": "Krimmer et al. 2018",
+          "description": "Krimmer et al. (2018) How Much Does an e-Vote Cost? Cost Comparison per Vote in Multichannel Elections in Estonia، E-Vote-ID 2018، LNCS 11143"
+        }
+      }
     },
     {
       "name": "Luskin, Fishkin & Jowell 2002",
@@ -1107,7 +3297,33 @@
     {
       "name": "McGhee, Hill & Romero 2021",
       "description": "McGhee, Hill & Romero (2021) The Registration and Turnout Effects of Automatic Voter Registration, SSRN working paper",
-      "url": "https://papers.ssrn.com/abstract=3933442"
+      "url": "https://papers.ssrn.com/abstract=3933442",
+      "translations": {
+        "de": {
+          "name": "McGhee, Hill & Romero 2021",
+          "description": "McGhee, Hill und Romero (2021) The Registration and Turnout Effects of Automatic Voter Registration, SSRN-Arbeitspapier"
+        },
+        "it": {
+          "name": "McGhee, Hill & Romero 2021",
+          "description": "McGhee, Hill e Romero (2021) The Registration and Turnout Effects of Automatic Voter Registration, documento di lavoro SSRN"
+        },
+        "fr": {
+          "name": "McGhee, Hill & Romero 2021",
+          "description": "McGhee, Hill et Romero (2021) The Registration and Turnout Effects of Automatic Voter Registration, document de travail SSRN"
+        },
+        "es": {
+          "name": "McGhee, Hill & Romero 2021",
+          "description": "McGhee, Hill y Romero (2021) The Registration and Turnout Effects of Automatic Voter Registration, documento de trabajo de SSRN"
+        },
+        "zh": {
+          "name": "McGhee, Hill & Romero 2021",
+          "description": "McGhee、Hill 和 Romero (2021) The Registration and Turnout Effects of Automatic Voter Registration，SSRN 工作论文"
+        },
+        "ar": {
+          "name": "McGhee, Hill & Romero 2021",
+          "description": "McGhee وHill وRomero (2021) The Registration and Turnout Effects of Automatic Voter Registration، ورقة عمل على SSRN"
+        }
+      }
     },
     {
       "name": "OECD 2020",
@@ -1117,7 +3333,33 @@
     {
       "name": "Olken 2010",
       "description": "Olken (2010) Direct Democracy and Local Public Goods: Evidence from a Field Experiment in Indonesia, American Political Science Review 104",
-      "url": "https://www.nber.org/papers/w14123"
+      "url": "https://www.nber.org/papers/w14123",
+      "translations": {
+        "de": {
+          "name": "Olken 2010",
+          "description": "Olken (2010) Direct Democracy and Local Public Goods: Evidence from a Field Experiment in Indonesia, American Political Science Review 104"
+        },
+        "it": {
+          "name": "Olken 2010",
+          "description": "Olken (2010) Direct Democracy and Local Public Goods: Evidence from a Field Experiment in Indonesia, American Political Science Review 104"
+        },
+        "fr": {
+          "name": "Olken 2010",
+          "description": "Olken (2010) Direct Democracy and Local Public Goods: Evidence from a Field Experiment in Indonesia, American Political Science Review 104"
+        },
+        "es": {
+          "name": "Olken 2010",
+          "description": "Olken (2010) Direct Democracy and Local Public Goods: Evidence from a Field Experiment in Indonesia, American Political Science Review 104"
+        },
+        "zh": {
+          "name": "Olken 2010",
+          "description": "Olken (2010) Direct Democracy and Local Public Goods: Evidence from a Field Experiment in Indonesia，American Political Science Review 104"
+        },
+        "ar": {
+          "name": "Olken 2010",
+          "description": "Olken (2010) Direct Democracy and Local Public Goods: Evidence from a Field Experiment in Indonesia، American Political Science Review 104"
+        }
+      }
     }
   ],
   "values": [

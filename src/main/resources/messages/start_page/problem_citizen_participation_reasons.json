@@ -27,21 +27,133 @@
       "name": "political"
     },
     {
-      "name": "voice"
+      "name": "voice",
+      "translations": {
+        "de": {
+          "name": "Mitsprache"
+        },
+        "it": {
+          "name": "voce"
+        },
+        "fr": {
+          "name": "voix"
+        },
+        "es": {
+          "name": "voz"
+        },
+        "zh": {
+          "name": "发言权"
+        },
+        "ar": {
+          "name": "صوت (رأي)"
+        }
+      }
     },
     {
       "name": "OECD",
-      "description": "the member countries of the Organisation for Economic Co-operation and Development taken together, e.g. as the average of the countries of a survey"
+      "description": "the member countries of the Organisation for Economic Co-operation and Development taken together, e.g. as the average of the countries of a survey",
+      "translations": {
+        "de": {
+          "name": "OECD",
+          "description": "die Mitgliedstaaten der Organisation für wirtschaftliche Zusammenarbeit und Entwicklung zusammengenommen, z. B. als Durchschnitt der Länder einer Umfrage"
+        },
+        "it": {
+          "name": "OCSE",
+          "description": "i paesi membri dell'Organizzazione per la cooperazione e lo sviluppo economico considerati insieme, ad es. come media dei paesi di un'indagine"
+        },
+        "fr": {
+          "name": "OCDE",
+          "description": "les pays membres de l'Organisation de coopération et de développement économiques pris ensemble, p. ex. comme moyenne des pays d'une enquête"
+        },
+        "es": {
+          "name": "OCDE",
+          "description": "los países miembros de la Organización para la Cooperación y el Desarrollo Económicos tomados en conjunto, p. ej. como promedio de los países de una encuesta"
+        },
+        "zh": {
+          "name": "经合组织",
+          "description": "经济合作与发展组织的成员国合在一起，例如作为一项调查中各国的平均值"
+        },
+        "ar": {
+          "name": "منظمة التعاون الاقتصادي والتنمية",
+          "description": "الدول الأعضاء في منظمة التعاون الاقتصادي والتنمية مجتمعةً، مثلًا بوصفها متوسط دول استطلاع ما"
+        }
+      }
     },
     {
-      "name": "voter"
+      "name": "voter",
+      "translations": {
+        "de": {
+          "name": "Wähler"
+        },
+        "it": {
+          "name": "elettore"
+        },
+        "fr": {
+          "name": "électeur"
+        },
+        "es": {
+          "name": "votante"
+        },
+        "zh": {
+          "name": "选民"
+        },
+        "ar": {
+          "name": "ناخب"
+        }
+      }
     },
     {
       "name": "turnout",
-      "description": "the share of the people entitled to vote who cast a ballot in an election"
+      "description": "the share of the people entitled to vote who cast a ballot in an election",
+      "translations": {
+        "de": {
+          "name": "Stimmbeteiligung",
+          "description": "der Anteil der Stimmberechtigten, die bei einer Wahl einen Stimmzettel abgeben"
+        },
+        "it": {
+          "name": "affluenza",
+          "description": "la quota degli aventi diritto al voto che depongono una scheda in un'elezione"
+        },
+        "fr": {
+          "name": "taux de participation",
+          "description": "la part des personnes ayant le droit de vote qui déposent un bulletin lors d'une élection"
+        },
+        "es": {
+          "name": "tasa de participación",
+          "description": "la proporción de las personas con derecho a voto que emiten una papeleta en una elección"
+        },
+        "zh": {
+          "name": "投票率",
+          "description": "在一次选举中投票的有投票权者所占的比例"
+        },
+        "ar": {
+          "name": "نسبة الإقبال",
+          "description": "حصة الأشخاص الذين يحق لهم التصويت ممن يدلون بأصواتهم في انتخابات ما"
+        }
+      }
     },
     {
-      "name": "election"
+      "name": "election",
+      "translations": {
+        "de": {
+          "name": "Wahl"
+        },
+        "it": {
+          "name": "elezione"
+        },
+        "fr": {
+          "name": "élection"
+        },
+        "es": {
+          "name": "elección"
+        },
+        "zh": {
+          "name": "选举"
+        },
+        "ar": {
+          "name": "انتخابات"
+        }
+      }
     },
     {
       "name": "result"
@@ -54,16 +166,82 @@
     },
     {
       "name": "overspending",
-      "description": "the spending of a government above the level that the voters prefer"
+      "description": "the spending of a government above the level that the voters prefer",
+      "translations": {
+        "de": {
+          "name": "Mehrausgaben",
+          "description": "die Ausgaben einer Regierung über dem Niveau, das die Wähler bevorzugen"
+        },
+        "it": {
+          "name": "spesa eccessiva",
+          "description": "la spesa di un governo al di sopra del livello preferito dagli elettori"
+        },
+        "fr": {
+          "name": "dépenses excessives",
+          "description": "les dépenses d'un gouvernement au-delà du niveau que les électeurs préfèrent"
+        },
+        "es": {
+          "name": "gasto excesivo",
+          "description": "el gasto de un gobierno por encima del nivel que prefieren los votantes"
+        },
+        "zh": {
+          "name": "超支",
+          "description": "政府支出超过选民所偏好的水平"
+        },
+        "ar": {
+          "name": "إنفاق مفرط",
+          "description": "إنفاق الحكومة فوق المستوى الذي يفضله الناخبون"
+        }
+      }
     },
     {
-      "name": "fiscal"
+      "name": "fiscal",
+      "translations": {
+        "de": {
+          "name": "fiskalisch"
+        },
+        "it": {
+          "name": "fiscale"
+        },
+        "fr": {
+          "name": "fiscal"
+        },
+        "es": {
+          "name": "fiscal"
+        },
+        "zh": {
+          "name": "财政"
+        },
+        "ar": {
+          "name": "مالي (عام)"
+        }
+      }
     },
     {
       "name": "referendum"
     },
     {
-      "name": "mandatory"
+      "name": "mandatory",
+      "translations": {
+        "de": {
+          "name": "obligatorisch"
+        },
+        "it": {
+          "name": "obbligatorio"
+        },
+        "fr": {
+          "name": "obligatoire"
+        },
+        "es": {
+          "name": "obligatorio"
+        },
+        "zh": {
+          "name": "强制性"
+        },
+        "ar": {
+          "name": "إلزامي"
+        }
+      }
     },
     {
       "name": "canton"
@@ -79,7 +257,33 @@
     },
     {
       "name": "misallocation",
-      "description": "the spending of public money on other things than the ones the citizens need and prefer"
+      "description": "the spending of public money on other things than the ones the citizens need and prefer",
+      "translations": {
+        "de": {
+          "name": "Fehlallokation",
+          "description": "die Ausgabe öffentlicher Gelder für andere Dinge als die, welche die Bürger brauchen und bevorzugen"
+        },
+        "it": {
+          "name": "allocazione errata",
+          "description": "la spesa di denaro pubblico per cose diverse da quelle di cui i cittadini hanno bisogno e che preferiscono"
+        },
+        "fr": {
+          "name": "mauvaise allocation",
+          "description": "la dépense d'argent public pour d'autres choses que celles dont les citoyens ont besoin et qu'ils préfèrent"
+        },
+        "es": {
+          "name": "mala asignación",
+          "description": "el gasto de dinero público en otras cosas distintas de las que los ciudadanos necesitan y prefieren"
+        },
+        "zh": {
+          "name": "错配",
+          "description": "将公共资金用于公民所需要和偏好的事项以外的其他事项"
+        },
+        "ar": {
+          "name": "سوء تخصيص",
+          "description": "إنفاق المال العام على أشياء غير تلك التي يحتاجها المواطنون ويفضلونها"
+        }
+      }
     },
     {
       "name": "share"
@@ -91,7 +295,27 @@
       "name": "sanitation"
     },
     {
-      "name": "infant"
+      "name": "infant",
+      "translations": {
+        "de": {
+          "name": "Säugling"
+        },
+        "it": {
+          "name": "lattante"
+        },
+        "fr": {
+          "name": "nourrisson"
+        },
+        "es": {
+          "name": "lactante"
+        },
+        "zh": {
+          "name": "婴儿"
+        },
+        "ar": {
+          "name": "رضيع"
+        }
+      }
     },
     {
       "name": "mortality"
@@ -103,7 +327,27 @@
       "name": "life"
     },
     {
-      "name": "satisfaction"
+      "name": "satisfaction",
+      "translations": {
+        "de": {
+          "name": "Zufriedenheit"
+        },
+        "it": {
+          "name": "soddisfazione"
+        },
+        "fr": {
+          "name": "satisfaction"
+        },
+        "es": {
+          "name": "satisfacción"
+        },
+        "zh": {
+          "name": "满意度"
+        },
+        "ar": {
+          "name": "رضا"
+        }
+      }
     },
     {
       "name": "loss"
@@ -122,14 +366,66 @@
     },
     {
       "name": "percentage",
-      "description": "a number stated as a fraction of 100"
+      "description": "a number stated as a fraction of 100",
+      "translations": {
+        "de": {
+          "name": "Prozentsatz",
+          "description": "eine Zahl, die als Bruchteil von 100 angegeben wird"
+        },
+        "it": {
+          "name": "percentuale",
+          "description": "un numero espresso come frazione di 100"
+        },
+        "fr": {
+          "name": "pourcentage",
+          "description": "un nombre exprimé comme fraction de 100"
+        },
+        "es": {
+          "name": "porcentaje",
+          "description": "un número expresado como fracción de 100"
+        },
+        "zh": {
+          "name": "百分率",
+          "description": "以 100 的分数表示的数"
+        },
+        "ar": {
+          "name": "نسبة مئوية",
+          "description": "عدد يُعبَّر عنه بوصفه كسرًا من 100"
+        }
+      }
     },
     {
       "name": "tax"
     },
     {
       "name": "evasion",
-      "description": "the illegal non-payment or underpayment of a tax, e.g. by not declaring the income"
+      "description": "the illegal non-payment or underpayment of a tax, e.g. by not declaring the income",
+      "translations": {
+        "de": {
+          "name": "Hinterziehung",
+          "description": "die rechtswidrige Nichtzahlung oder zu geringe Zahlung einer Steuer, z. B. indem das Einkommen nicht deklariert wird"
+        },
+        "it": {
+          "name": "evasione",
+          "description": "il mancato o insufficiente pagamento illegale di un'imposta, ad es. non dichiarando il reddito"
+        },
+        "fr": {
+          "name": "évasion",
+          "description": "le non-paiement ou le sous-paiement illégal d'un impôt, p. ex. en ne déclarant pas le revenu"
+        },
+        "es": {
+          "name": "evasión",
+          "description": "el impago o pago insuficiente ilegal de un impuesto, p. ej. al no declarar los ingresos"
+        },
+        "zh": {
+          "name": "逃避",
+          "description": "非法不缴纳或少缴纳税款，例如不申报收入"
+        },
+        "ar": {
+          "name": "تهرب",
+          "description": "عدم دفع ضريبة أو دفعها بأقل من المستحق بصورة غير قانونية، مثلًا بعدم التصريح بالدخل"
+        }
+      }
     },
     {
       "name": "percent"
@@ -147,7 +443,27 @@
       "name": "world"
     },
     {
-      "name": "Italy"
+      "name": "Italy",
+      "translations": {
+        "de": {
+          "name": "Italien"
+        },
+        "it": {
+          "name": "Italia"
+        },
+        "fr": {
+          "name": "Italie"
+        },
+        "es": {
+          "name": "Italia"
+        },
+        "zh": {
+          "name": "意大利"
+        },
+        "ar": {
+          "name": "إيطاليا"
+        }
+      }
     },
     {
       "name": "Switzerland"
@@ -157,26 +473,132 @@
     },
     {
       "name": "Basel-Landschaft",
-      "description": "a canton in the north-west of Switzerland, with the strongest direct democratic rights of the cantons in 1992 according to Frey & Stutzer"
+      "description": "a canton in the north-west of Switzerland, with the strongest direct democratic rights of the cantons in 1992 according to Frey & Stutzer",
+      "translations": {
+        "de": {
+          "name": "Basel-Landschaft",
+          "description": "ein Kanton im Nordwesten der Schweiz, mit den stärksten direktdemokratischen Rechten der Kantone im Jahr 1992 laut Frey & Stutzer"
+        },
+        "it": {
+          "name": "Basilea Campagna",
+          "description": "un cantone nel nord-ovest della Svizzera, con i diritti di democrazia diretta più forti tra i cantoni nel 1992 secondo Frey & Stutzer"
+        },
+        "fr": {
+          "name": "Bâle-Campagne",
+          "description": "un canton du nord-ouest de la Suisse, avec les droits de démocratie directe les plus forts des cantons en 1992 selon Frey & Stutzer"
+        },
+        "es": {
+          "name": "Basilea-Campiña",
+          "description": "un cantón del noroeste de Suiza, con los derechos de democracia directa más fuertes de los cantones en 1992 según Frey & Stutzer"
+        },
+        "zh": {
+          "name": "巴塞尔乡村州",
+          "description": "瑞士西北部的一个州，根据 Frey & Stutzer 的研究，1992 年其直接民主权利在各州中最强"
+        },
+        "ar": {
+          "name": "بازل الريفية",
+          "description": "كانتون في شمال غرب سويسرا، كانت له أقوى الحقوق الديمقراطية المباشرة بين الكانتونات في عام 1992 وفقًا لـ Frey & Stutzer"
+        }
+      }
     },
     {
       "name": "Brazil"
     },
     {
       "name": "1980",
-      "type": "time"
+      "type": "time",
+      "translations": {
+        "de": {
+          "name": "1980"
+        },
+        "it": {
+          "name": "1980"
+        },
+        "fr": {
+          "name": "1980"
+        },
+        "es": {
+          "name": "1980"
+        },
+        "zh": {
+          "name": "1980"
+        },
+        "ar": {
+          "name": "1980"
+        }
+      }
     },
     {
       "name": "1990",
-      "type": "time"
+      "type": "time",
+      "translations": {
+        "de": {
+          "name": "1990"
+        },
+        "it": {
+          "name": "1990"
+        },
+        "fr": {
+          "name": "1990"
+        },
+        "es": {
+          "name": "1990"
+        },
+        "zh": {
+          "name": "1990"
+        },
+        "ar": {
+          "name": "1990"
+        }
+      }
     },
     {
       "name": "1992",
-      "type": "time"
+      "type": "time",
+      "translations": {
+        "de": {
+          "name": "1992"
+        },
+        "it": {
+          "name": "1992"
+        },
+        "fr": {
+          "name": "1992"
+        },
+        "es": {
+          "name": "1992"
+        },
+        "zh": {
+          "name": "1992"
+        },
+        "ar": {
+          "name": "1992"
+        }
+      }
     },
     {
       "name": "1998",
-      "type": "time"
+      "type": "time",
+      "translations": {
+        "de": {
+          "name": "1998"
+        },
+        "it": {
+          "name": "1998"
+        },
+        "fr": {
+          "name": "1998"
+        },
+        "es": {
+          "name": "1998"
+        },
+        "zh": {
+          "name": "1998"
+        },
+        "ar": {
+          "name": "1998"
+        }
+      }
     },
     {
       "name": "2004"
@@ -247,59 +669,269 @@
       "from": "gap",
       "verb": "of",
       "to": "trust in government",
-      "description": "the difference of the share with high or moderately high trust in the national government between the people who feel that the political system lets people like them have a say and the people who feel that it does not"
+      "description": "the difference of the share with high or moderately high trust in the national government between the people who feel that the political system lets people like them have a say and the people who feel that it does not",
+      "translations": {
+        "de": {
+          "name": "Vertrauenslücke",
+          "description": "der Unterschied des Anteils mit hohem oder mäßig hohem Vertrauen in die nationale Regierung zwischen den Menschen, die das Gefühl haben, dass das politische System Menschen wie ihnen ein Mitspracherecht gibt, und den Menschen, die das Gefühl haben, dass es das nicht tut"
+        },
+        "it": {
+          "name": "divario di fiducia",
+          "description": "la differenza della quota con fiducia alta o moderatamente alta nel governo nazionale tra le persone che sentono che il sistema politico consente a persone come loro di avere voce in capitolo e le persone che sentono che non lo consente"
+        },
+        "fr": {
+          "name": "écart de confiance",
+          "description": "la différence de la part ayant une confiance élevée ou modérément élevée dans le gouvernement national entre les personnes qui ont le sentiment que le système politique permet à des gens comme elles d'avoir leur mot à dire et les personnes qui ont le sentiment qu'il ne le permet pas"
+        },
+        "es": {
+          "name": "brecha de confianza",
+          "description": "la diferencia de la proporción con confianza alta o moderadamente alta en el gobierno nacional entre las personas que sienten que el sistema político permite a personas como ellas tener voz y las personas que sienten que no lo permite"
+        },
+        "zh": {
+          "name": "信任差距",
+          "description": "认为政治制度让像自己这样的人有发言权的人与认为政治制度不让他们有发言权的人之间，对国家政府高度或较高度信任者所占比例的差异"
+        },
+        "ar": {
+          "name": "فجوة الثقة",
+          "description": "الفرق في حصة من لديهم ثقة عالية أو عالية نسبيًا في الحكومة الوطنية بين الأشخاص الذين يشعرون بأن النظام السياسي يتيح لأمثالهم أن يكون لهم رأي والأشخاص الذين يشعرون بأنه لا يتيح ذلك"
+        }
+      }
     },
     {
       "name": "political voice",
       "from": "voice",
       "verb": "kind of",
       "to": "political",
-      "description": "the feeling that the political system lets people like oneself have a say in what the government does"
+      "description": "the feeling that the political system lets people like oneself have a say in what the government does",
+      "translations": {
+        "de": {
+          "name": "politische Mitsprache",
+          "description": "das Gefühl, dass das politische System Menschen wie einem selbst ein Mitspracherecht bei dem gibt, was die Regierung tut"
+        },
+        "it": {
+          "name": "voce politica",
+          "description": "la sensazione che il sistema politico consenta a persone come sé stessi di avere voce in capitolo in ciò che fa il governo"
+        },
+        "fr": {
+          "name": "voix politique",
+          "description": "le sentiment que le système politique permet à des gens comme soi d'avoir leur mot à dire sur ce que fait le gouvernement"
+        },
+        "es": {
+          "name": "voz política",
+          "description": "la sensación de que el sistema político permite a personas como uno mismo tener voz en lo que hace el gobierno"
+        },
+        "zh": {
+          "name": "政治发言权",
+          "description": "认为政治制度让像自己这样的人对政府的所作所为有发言权的感受"
+        },
+        "ar": {
+          "name": "صوت سياسي",
+          "description": "الشعور بأن النظام السياسي يتيح لأمثال المرء أن يكون لهم رأي فيما تفعله الحكومة"
+        }
+      }
     },
     {
       "name": "voter turnout",
       "from": "turnout",
       "verb": "of",
-      "to": "voter"
+      "to": "voter",
+      "translations": {
+        "de": {
+          "name": "Wahlbeteiligung"
+        },
+        "it": {
+          "name": "affluenza alle urne"
+        },
+        "fr": {
+          "name": "participation électorale"
+        },
+        "es": {
+          "name": "participación electoral"
+        },
+        "zh": {
+          "name": "选民投票率"
+        },
+        "ar": {
+          "name": "نسبة إقبال الناخبين"
+        }
+      }
     },
     {
       "name": "election result",
       "from": "result",
       "verb": "of",
-      "to": "election"
+      "to": "election",
+      "translations": {
+        "de": {
+          "name": "Wahlergebnis"
+        },
+        "it": {
+          "name": "risultato elettorale"
+        },
+        "fr": {
+          "name": "résultat électoral"
+        },
+        "es": {
+          "name": "resultado electoral"
+        },
+        "zh": {
+          "name": "选举结果"
+        },
+        "ar": {
+          "name": "نتيجة الانتخابات"
+        }
+      }
     },
     {
       "name": "election result rejection",
       "from": "rejection",
       "verb": "of",
       "to": "election result",
-      "description": "the refusal of at least one losing candidate or party to accept the result of an election"
+      "description": "the refusal of at least one losing candidate or party to accept the result of an election",
+      "translations": {
+        "de": {
+          "name": "Ablehnung des Wahlergebnisses",
+          "description": "die Weigerung mindestens eines unterlegenen Kandidaten oder einer unterlegenen Partei, das Ergebnis einer Wahl anzuerkennen"
+        },
+        "it": {
+          "name": "rifiuto del risultato elettorale",
+          "description": "il rifiuto di almeno un candidato o un partito sconfitto di accettare il risultato di un'elezione"
+        },
+        "fr": {
+          "name": "rejet du résultat électoral",
+          "description": "le refus d'au moins un candidat ou un parti perdant d'accepter le résultat d'une élection"
+        },
+        "es": {
+          "name": "rechazo del resultado electoral",
+          "description": "la negativa de al menos un candidato o partido perdedor a aceptar el resultado de una elección"
+        },
+        "zh": {
+          "name": "拒绝承认选举结果",
+          "description": "至少一名落败的候选人或一个落败的政党拒绝接受选举结果"
+        },
+        "ar": {
+          "name": "رفض نتيجة الانتخابات",
+          "description": "رفض مرشح خاسر واحد على الأقل أو حزب خاسر قبول نتيجة انتخابات ما"
+        }
+      }
     },
     {
       "name": "public overspending",
       "from": "overspending",
       "verb": "kind of",
       "to": "public",
-      "description": "the public spending above the level that the voters would approve if they could decide on it"
+      "description": "the public spending above the level that the voters would approve if they could decide on it",
+      "translations": {
+        "de": {
+          "name": "öffentliche Mehrausgaben",
+          "description": "die öffentlichen Ausgaben über dem Niveau, das die Wähler genehmigen würden, wenn sie darüber entscheiden könnten"
+        },
+        "it": {
+          "name": "spesa pubblica eccessiva",
+          "description": "la spesa pubblica al di sopra del livello che gli elettori approverebbero se potessero decidere in merito"
+        },
+        "fr": {
+          "name": "dépenses publiques excessives",
+          "description": "les dépenses publiques au-delà du niveau que les électeurs approuveraient s'ils pouvaient en décider"
+        },
+        "es": {
+          "name": "gasto público excesivo",
+          "description": "el gasto público por encima del nivel que los votantes aprobarían si pudieran decidir sobre él"
+        },
+        "zh": {
+          "name": "公共超支",
+          "description": "公共支出超过选民在能够对其作出决定时会批准的水平"
+        },
+        "ar": {
+          "name": "إنفاق عام مفرط",
+          "description": "الإنفاق العام فوق المستوى الذي كان الناخبون سيوافقون عليه لو استطاعوا أن يقرروا بشأنه"
+        }
+      }
     },
     {
       "name": "fiscal referendum",
       "from": "referendum",
       "verb": "kind of",
-      "to": "fiscal"
+      "to": "fiscal",
+      "translations": {
+        "de": {
+          "name": "Finanzreferendum"
+        },
+        "it": {
+          "name": "referendum finanziario"
+        },
+        "fr": {
+          "name": "référendum financier"
+        },
+        "es": {
+          "name": "referéndum fiscal"
+        },
+        "zh": {
+          "name": "财政公投"
+        },
+        "ar": {
+          "name": "استفتاء مالي"
+        }
+      }
     },
     {
       "name": "mandatory fiscal referendum",
       "from": "fiscal referendum",
       "verb": "kind of",
       "to": "mandatory",
-      "description": "a referendum that is held automatically before a new public spending above a threshold can be made"
+      "description": "a referendum that is held automatically before a new public spending above a threshold can be made",
+      "translations": {
+        "de": {
+          "name": "obligatorisches Finanzreferendum",
+          "description": "ein Referendum, das automatisch abgehalten wird, bevor eine neue öffentliche Ausgabe über einem Schwellenwert getätigt werden kann"
+        },
+        "it": {
+          "name": "referendum finanziario obbligatorio",
+          "description": "un referendum che si tiene automaticamente prima che possa essere effettuata una nuova spesa pubblica superiore a una soglia"
+        },
+        "fr": {
+          "name": "référendum financier obligatoire",
+          "description": "un référendum qui a lieu automatiquement avant qu'une nouvelle dépense publique supérieure à un seuil puisse être engagée"
+        },
+        "es": {
+          "name": "referéndum fiscal obligatorio",
+          "description": "un referéndum que se celebra automáticamente antes de que pueda realizarse un nuevo gasto público por encima de un umbral"
+        },
+        "zh": {
+          "name": "强制性财政公投",
+          "description": "在超过某一门槛的新公共支出能够实施之前自动举行的公投"
+        },
+        "ar": {
+          "name": "استفتاء مالي إلزامي",
+          "description": "استفتاء يُجرى تلقائيًا قبل أن يمكن القيام بإنفاق عام جديد يتجاوز حدًا معينًا"
+        }
+      }
     },
     {
       "name": "Swiss canton",
       "from": "canton",
       "verb": "of",
-      "to": "Switzerland"
+      "to": "Switzerland",
+      "translations": {
+        "de": {
+          "name": "Schweizer Kanton"
+        },
+        "it": {
+          "name": "cantone svizzero"
+        },
+        "fr": {
+          "name": "canton suisse"
+        },
+        "es": {
+          "name": "cantón suizo"
+        },
+        "zh": {
+          "name": "瑞士州"
+        },
+        "ar": {
+          "name": "كانتون سويسري"
+        }
+      }
     },
     {
       "name": "participatory budgeting",
@@ -317,6 +949,26 @@
         "de": {
           "name": "Fehlallokation des Budgets",
           "description": "ein öffentliches Budget, das für andere Zwecke ausgegeben wird, als die Bürger wählen würden, z. B. weniger für Gesundheit und Sanitärversorgung"
+        },
+        "it": {
+          "name": "allocazione errata del bilancio",
+          "description": "un bilancio pubblico speso per scopi diversi da quelli che sceglierebbero i cittadini, ad es. meno per la salute e i servizi igienico-sanitari"
+        },
+        "fr": {
+          "name": "mauvaise allocation du budget",
+          "description": "un budget public dépensé à d'autres fins que celles que les citoyens choisiraient, p. ex. moins pour la santé et l'assainissement"
+        },
+        "es": {
+          "name": "mala asignación del presupuesto",
+          "description": "un presupuesto público que se gasta en otros fines distintos de los que elegirían los ciudadanos, p. ej. menos en salud y saneamiento"
+        },
+        "zh": {
+          "name": "预算错配",
+          "description": "公共预算被用于公民不会选择的其他用途，例如用于卫生和环境卫生设施的支出更少"
+        },
+        "ar": {
+          "name": "سوء تخصيص الميزانية",
+          "description": "ميزانية عامة تُنفق على أغراض غير تلك التي كان المواطنون سيختارونها، مثلًا إنفاق أقل على الصحة والصرف الصحي"
         }
       }
     },
@@ -324,13 +976,59 @@
       "name": "budget share",
       "from": "share",
       "verb": "of",
-      "to": "budget"
+      "to": "budget",
+      "translations": {
+        "de": {
+          "name": "Budgetanteil"
+        },
+        "it": {
+          "name": "quota di bilancio"
+        },
+        "fr": {
+          "name": "quote-part du budget"
+        },
+        "es": {
+          "name": "cuota del presupuesto"
+        },
+        "zh": {
+          "name": "预算份额"
+        },
+        "ar": {
+          "name": "حصة الميزانية"
+        }
+      }
     },
     {
       "name": "infant mortality",
       "from": "mortality",
       "verb": "of",
-      "to": "infant"
+      "to": "infant",
+      "translations": {
+        "de": {
+          "name": "Säuglingssterblichkeit",
+          "description": "statistisches Konzept der Todesfälle von Säuglingen"
+        },
+        "it": {
+          "name": "mortalità infantile",
+          "description": "concetto statistico dei decessi di neonati"
+        },
+        "fr": {
+          "name": "mortalité infantile",
+          "description": "concept statistique des décès de nourrissons"
+        },
+        "es": {
+          "name": "mortalidad infantil",
+          "description": "concepto estadístico de las muertes de lactantes"
+        },
+        "zh": {
+          "name": "婴儿死亡率",
+          "description": "关于婴儿死亡的统计概念"
+        },
+        "ar": {
+          "name": "معدل وفيات الرضع",
+          "description": "مفهوم إحصائي لوفيات الرضع"
+        }
+      }
     },
     {
       "name": "infant mortality per 1000 live births",
@@ -342,13 +1040,53 @@
       "name": "life satisfaction",
       "from": "satisfaction",
       "verb": "of",
-      "to": "life"
+      "to": "life",
+      "translations": {
+        "de": {
+          "name": "Lebenszufriedenheit"
+        },
+        "it": {
+          "name": "soddisfazione di vita"
+        },
+        "fr": {
+          "name": "satisfaction de vie"
+        },
+        "es": {
+          "name": "satisfacción con la vida"
+        },
+        "zh": {
+          "name": "生活满意度"
+        },
+        "ar": {
+          "name": "الرضا عن الحياة"
+        }
+      }
     },
     {
       "name": "life satisfaction loss",
       "from": "loss",
       "verb": "of",
-      "to": "life satisfaction"
+      "to": "life satisfaction",
+      "translations": {
+        "de": {
+          "name": "Verlust an Lebenszufriedenheit"
+        },
+        "it": {
+          "name": "perdita di soddisfazione di vita"
+        },
+        "fr": {
+          "name": "perte de satisfaction de vie"
+        },
+        "es": {
+          "name": "pérdida de satisfacción con la vida"
+        },
+        "zh": {
+          "name": "生活满意度损失"
+        },
+        "ar": {
+          "name": "خسارة الرضا عن الحياة"
+        }
+      }
     },
     {
       "name": "direct democracy",
@@ -368,117 +1106,525 @@
       "from": "point",
       "verb": "kind of",
       "to": "percentage",
-      "description": "the arithmetic difference of two percentages, e.g. from 10 percent to 12 percent is 2 percentage points"
+      "description": "the arithmetic difference of two percentages, e.g. from 10 percent to 12 percent is 2 percentage points",
+      "translations": {
+        "de": {
+          "name": "Prozentpunkt",
+          "description": "die arithmetische Differenz zweier Prozentsätze, z. B. sind es von 10 Prozent auf 12 Prozent 2 Prozentpunkte"
+        },
+        "it": {
+          "name": "punto percentuale",
+          "description": "la differenza aritmetica tra due percentuali, ad es. da 10 percento a 12 percento sono 2 punti percentuali"
+        },
+        "fr": {
+          "name": "point de pourcentage",
+          "description": "la différence arithmétique entre deux pourcentages, p. ex. de 10 pour cent à 12 pour cent, c'est 2 points de pourcentage"
+        },
+        "es": {
+          "name": "punto porcentual",
+          "description": "la diferencia aritmética entre dos porcentajes, p. ej. de 10 por ciento a 12 por ciento son 2 puntos porcentuales"
+        },
+        "zh": {
+          "name": "百分点",
+          "description": "两个百分率之间的算术差，例如从 10% 到 12% 是 2 个百分点"
+        },
+        "ar": {
+          "name": "نقطة مئوية",
+          "description": "الفرق الحسابي بين نسبتين مئويتين، مثلًا من 10 في المئة إلى 12 في المئة هو 2 نقطة مئوية"
+        }
+      }
     },
     {
       "name": "percentage point per index point",
       "from": "percentage point",
       "verb": "per",
       "to": "index point",
-      "type": "measure_unit"
+      "type": "measure_unit",
+      "translations": {
+        "de": {
+          "name": "Prozentpunkt pro Indexpunkt"
+        },
+        "it": {
+          "name": "punto percentuale per punto indice"
+        },
+        "fr": {
+          "name": "point de pourcentage par point d'indice"
+        },
+        "es": {
+          "name": "punto porcentual por punto de índice"
+        },
+        "zh": {
+          "name": "每指数点百分点"
+        },
+        "ar": {
+          "name": "نقطة مئوية لكل نقطة مؤشر"
+        }
+      }
     },
     {
       "name": "tax evasion",
       "from": "evasion",
       "verb": "of",
-      "to": "tax"
+      "to": "tax",
+      "translations": {
+        "de": {
+          "name": "Steuerhinterziehung"
+        },
+        "it": {
+          "name": "evasione fiscale"
+        },
+        "fr": {
+          "name": "évasion fiscale"
+        },
+        "es": {
+          "name": "evasión fiscal"
+        },
+        "zh": {
+          "name": "逃税"
+        },
+        "ar": {
+          "name": "تهرب ضريبي"
+        }
+      }
     },
     {
       "name": "1980-1998",
       "from": "1980",
       "verb": "to",
-      "to": "1998"
+      "to": "1998",
+      "translations": {
+        "de": {
+          "name": "1980-1998"
+        },
+        "it": {
+          "name": "1980-1998"
+        },
+        "fr": {
+          "name": "1980-1998"
+        },
+        "es": {
+          "name": "1980-1998"
+        },
+        "zh": {
+          "name": "1980-1998"
+        },
+        "ar": {
+          "name": "1980-1998"
+        }
+      }
     },
     {
       "name": "1990-2004",
       "from": "1990",
       "verb": "to",
-      "to": "2004"
+      "to": "2004",
+      "translations": {
+        "de": {
+          "name": "1990-2004"
+        },
+        "it": {
+          "name": "1990-2004"
+        },
+        "fr": {
+          "name": "1990-2004"
+        },
+        "es": {
+          "name": "1990-2004"
+        },
+        "zh": {
+          "name": "1990-2004"
+        },
+        "ar": {
+          "name": "1990-2004"
+        }
+      }
     },
     {
       "name": "trust gap due to citizen participation",
       "from": "citizen participation",
       "verb": "can cause",
       "to": "trust gap",
-      "description": "the people who feel that they have no say in what the government does trust the national government much less"
+      "description": "the people who feel that they have no say in what the government does trust the national government much less",
+      "translations": {
+        "de": {
+          "name": "Vertrauenslücke durch Bürgerbeteiligung",
+          "description": "die Menschen, die das Gefühl haben, kein Mitspracherecht bei dem zu haben, was die Regierung tut, vertrauen der nationalen Regierung viel weniger"
+        },
+        "it": {
+          "name": "divario di fiducia dovuto alla partecipazione dei cittadini",
+          "description": "le persone che sentono di non avere voce in capitolo in ciò che fa il governo hanno molta meno fiducia nel governo nazionale"
+        },
+        "fr": {
+          "name": "écart de confiance dû à la participation citoyenne",
+          "description": "les personnes qui ont le sentiment de ne pas avoir leur mot à dire sur ce que fait le gouvernement font beaucoup moins confiance au gouvernement national"
+        },
+        "es": {
+          "name": "brecha de confianza debido a la participación ciudadana",
+          "description": "las personas que sienten que no tienen voz en lo que hace el gobierno confían mucho menos en el gobierno nacional"
+        },
+        "zh": {
+          "name": "公民参与导致的信任差距",
+          "description": "认为自己对政府的所作所为没有发言权的人对国家政府的信任要低得多"
+        },
+        "ar": {
+          "name": "فجوة الثقة بسبب مشاركة المواطنين",
+          "description": "الأشخاص الذين يشعرون بأنه ليس لهم رأي فيما تفعله الحكومة يثقون بالحكومة الوطنية أقل بكثير"
+        }
+      }
     },
     {
       "name": "public overspending due to citizen participation",
       "from": "citizen participation",
       "verb": "can cause",
       "to": "public overspending",
-      "description": "without a referendum on new spending the legislators spend more than the median voter prefers"
+      "description": "without a referendum on new spending the legislators spend more than the median voter prefers",
+      "translations": {
+        "de": {
+          "name": "öffentliche Mehrausgaben durch Bürgerbeteiligung",
+          "description": "ohne ein Referendum über neue Ausgaben geben die Gesetzgeber mehr aus, als der Medianwähler bevorzugt"
+        },
+        "it": {
+          "name": "spesa pubblica eccessiva dovuta alla partecipazione dei cittadini",
+          "description": "senza un referendum sulle nuove spese i legislatori spendono più di quanto preferisce l'elettore mediano"
+        },
+        "fr": {
+          "name": "dépenses publiques excessives dues à la participation citoyenne",
+          "description": "sans référendum sur les nouvelles dépenses, les législateurs dépensent plus que ce que préfère l'électeur médian"
+        },
+        "es": {
+          "name": "gasto público excesivo debido a la participación ciudadana",
+          "description": "sin un referéndum sobre el nuevo gasto, los legisladores gastan más de lo que prefiere el votante mediano"
+        },
+        "zh": {
+          "name": "公民参与导致的公共超支",
+          "description": "如果没有针对新支出的公投，立法者的支出会超过中位选民所偏好的水平"
+        },
+        "ar": {
+          "name": "إنفاق عام مفرط بسبب مشاركة المواطنين",
+          "description": "من دون استفتاء على الإنفاق الجديد ينفق المشرعون أكثر مما يفضله الناخب الوسيط"
+        }
+      }
     },
     {
       "name": "budget misallocation due to citizen participation",
       "from": "citizen participation",
       "verb": "can cause",
       "to": "budget misallocation",
-      "description": "without a direct say of the service users in the budget less money goes to the basic services they need, such as health and sanitation"
+      "description": "without a direct say of the service users in the budget less money goes to the basic services they need, such as health and sanitation",
+      "translations": {
+        "de": {
+          "name": "Fehlallokation des Budgets durch Bürgerbeteiligung",
+          "description": "ohne direktes Mitspracherecht der Nutzer der Leistungen beim Budget fließt weniger Geld in die Grundversorgung, die sie brauchen, etwa Gesundheit und Sanitärversorgung"
+        },
+        "it": {
+          "name": "allocazione errata del bilancio dovuta alla partecipazione dei cittadini",
+          "description": "senza una voce in capitolo diretta degli utenti dei servizi nel bilancio, meno denaro va ai servizi di base di cui hanno bisogno, come la salute e i servizi igienico-sanitari"
+        },
+        "fr": {
+          "name": "mauvaise allocation du budget due à la participation citoyenne",
+          "description": "sans voix directe des usagers des services dans le budget, moins d'argent va aux services de base dont ils ont besoin, comme la santé et l'assainissement"
+        },
+        "es": {
+          "name": "mala asignación del presupuesto debido a la participación ciudadana",
+          "description": "sin voz directa de los usuarios de los servicios en el presupuesto, va menos dinero a los servicios básicos que necesitan, como la salud y el saneamiento"
+        },
+        "zh": {
+          "name": "公民参与导致的预算错配",
+          "description": "如果服务使用者在预算中没有直接的发言权，流向他们所需的基本服务（例如卫生和环境卫生设施）的资金就会减少"
+        },
+        "ar": {
+          "name": "سوء تخصيص الميزانية بسبب مشاركة المواطنين",
+          "description": "من دون رأي مباشر لمستخدمي الخدمات في الميزانية يذهب مال أقل إلى الخدمات الأساسية التي يحتاجونها، مثل الصحة والصرف الصحي"
+        }
+      }
     },
     {
       "name": "infant mortality due to citizen participation",
       "from": "citizen participation",
       "verb": "can cause",
       "to": "infant mortality",
-      "description": "without participatory budgeting less money goes to sanitation and health, so more infants die of waterborne diseases"
+      "description": "without participatory budgeting less money goes to sanitation and health, so more infants die of waterborne diseases",
+      "translations": {
+        "de": {
+          "name": "Säuglingssterblichkeit durch Bürgerbeteiligung",
+          "description": "ohne Bürgerhaushalt fließt weniger Geld in Sanitärversorgung und Gesundheit, sodass mehr Säuglinge an durch Wasser übertragenen Krankheiten sterben"
+        },
+        "it": {
+          "name": "mortalità infantile dovuta alla partecipazione dei cittadini",
+          "description": "senza bilancio partecipativo meno denaro va ai servizi igienico-sanitari e alla salute, così più lattanti muoiono di malattie trasmesse dall'acqua"
+        },
+        "fr": {
+          "name": "mortalité infantile due à la participation citoyenne",
+          "description": "sans budget participatif, moins d'argent va à l'assainissement et à la santé, de sorte que davantage de nourrissons meurent de maladies d'origine hydrique"
+        },
+        "es": {
+          "name": "mortalidad infantil debido a la participación ciudadana",
+          "description": "sin presupuesto participativo va menos dinero al saneamiento y a la salud, por lo que más lactantes mueren de enfermedades transmitidas por el agua"
+        },
+        "zh": {
+          "name": "公民参与导致的婴儿死亡率",
+          "description": "如果没有参与式预算，流向环境卫生设施和卫生的资金就会减少，因此更多婴儿死于水传播疾病"
+        },
+        "ar": {
+          "name": "معدل وفيات الرضع بسبب مشاركة المواطنين",
+          "description": "من دون الموازنة التشاركية يذهب مال أقل إلى الصرف الصحي والصحة، فيموت عدد أكبر من الرضع بسبب الأمراض المنقولة بالمياه"
+        }
+      }
     },
     {
       "name": "life satisfaction loss due to citizen participation",
       "from": "citizen participation",
       "verb": "can cause",
       "to": "life satisfaction loss",
-      "description": "weaker direct democratic rights lead to political outcomes further from the preferences of the voters and remove the satisfaction of taking part in the decision"
+      "description": "weaker direct democratic rights lead to political outcomes further from the preferences of the voters and remove the satisfaction of taking part in the decision",
+      "translations": {
+        "de": {
+          "name": "Verlust an Lebenszufriedenheit durch Bürgerbeteiligung",
+          "description": "schwächere direktdemokratische Rechte führen zu politischen Ergebnissen, die weiter von den Präferenzen der Wähler entfernt sind, und nehmen die Zufriedenheit, an der Entscheidung teilzunehmen"
+        },
+        "it": {
+          "name": "perdita di soddisfazione di vita dovuta alla partecipazione dei cittadini",
+          "description": "diritti di democrazia diretta più deboli portano a esiti politici più lontani dalle preferenze degli elettori e tolgono la soddisfazione di prendere parte alla decisione"
+        },
+        "fr": {
+          "name": "perte de satisfaction de vie due à la participation citoyenne",
+          "description": "des droits de démocratie directe plus faibles conduisent à des résultats politiques plus éloignés des préférences des électeurs et retirent la satisfaction de prendre part à la décision"
+        },
+        "es": {
+          "name": "pérdida de satisfacción con la vida debido a la participación ciudadana",
+          "description": "unos derechos de democracia directa más débiles conducen a resultados políticos más alejados de las preferencias de los votantes y eliminan la satisfacción de participar en la decisión"
+        },
+        "zh": {
+          "name": "公民参与导致的生活满意度损失",
+          "description": "较弱的直接民主权利会导致政治结果更加偏离选民的偏好，并消除参与决策的满足感"
+        },
+        "ar": {
+          "name": "خسارة الرضا عن الحياة بسبب مشاركة المواطنين",
+          "description": "تؤدي الحقوق الديمقراطية المباشرة الأضعف إلى نتائج سياسية أبعد عن تفضيلات الناخبين وتزيل الرضا الناتج عن المشاركة في القرار"
+        }
+      }
     },
     {
       "name": "tax evasion due to citizen participation",
       "from": "citizen participation",
       "verb": "can cause",
       "to": "tax evasion",
-      "description": "citizens who have less say in how the tax money is spent feel less bound to pay the tax"
+      "description": "citizens who have less say in how the tax money is spent feel less bound to pay the tax",
+      "translations": {
+        "de": {
+          "name": "Steuerhinterziehung durch Bürgerbeteiligung",
+          "description": "Bürger, die weniger Mitsprache darüber haben, wie das Steuergeld ausgegeben wird, fühlen sich weniger verpflichtet, die Steuer zu zahlen"
+        },
+        "it": {
+          "name": "evasione fiscale dovuta alla partecipazione dei cittadini",
+          "description": "i cittadini che hanno meno voce in capitolo su come viene speso il denaro delle imposte si sentono meno tenuti a pagare l'imposta"
+        },
+        "fr": {
+          "name": "évasion fiscale due à la participation citoyenne",
+          "description": "les citoyens qui ont moins leur mot à dire sur la manière dont l'argent des impôts est dépensé se sentent moins tenus de payer l'impôt"
+        },
+        "es": {
+          "name": "evasión fiscal debido a la participación ciudadana",
+          "description": "los ciudadanos que tienen menos voz en cómo se gasta el dinero de los impuestos se sienten menos obligados a pagar el impuesto"
+        },
+        "zh": {
+          "name": "公民参与导致的逃税",
+          "description": "对税款如何使用发言权较少的公民，会觉得自己缴税的义务较轻"
+        },
+        "ar": {
+          "name": "تهرب ضريبي بسبب مشاركة المواطنين",
+          "description": "المواطنون الذين لهم رأي أقل في كيفية إنفاق أموال الضرائب يشعرون بأنهم أقل التزامًا بدفع الضريبة"
+        }
+      }
     },
     {
       "name": "citizen participation reason",
       "description": "a reason of the potential loss of citizen participation; the page of this phrase shows the table of the reasons with the loss that each causes",
       "from": "reason",
       "verb": "of",
-      "to": "citizen participation"
+      "to": "citizen participation",
+      "translations": {
+        "de": {
+          "name": "Ursache der Bürgerbeteiligung",
+          "description": "eine Ursache des potenziellen Verlusts der Bürgerbeteiligung; die Seite dieser Phrase zeigt die Tabelle der Ursachen mit dem Verlust, den jede bewirkt"
+        },
+        "it": {
+          "name": "motivo della partecipazione dei cittadini",
+          "description": "un motivo della perdita potenziale della partecipazione dei cittadini; la pagina di questa frase mostra la tabella dei motivi con la perdita causata da ciascuno"
+        },
+        "fr": {
+          "name": "raison de la participation citoyenne",
+          "description": "une raison de la perte potentielle de la participation citoyenne ; la page de cette phrase affiche le tableau des raisons avec la perte que chacune provoque"
+        },
+        "es": {
+          "name": "motivo de la participación ciudadana",
+          "description": "un motivo de la pérdida potencial de la participación ciudadana; la página de esta frase muestra la tabla de los motivos con la pérdida que causa cada uno"
+        },
+        "zh": {
+          "name": "公民参与成因",
+          "description": "公民参与潜在损失的一个成因；此短语的页面显示各成因及其各自造成的损失的表格"
+        },
+        "ar": {
+          "name": "مسبب مشاركة المواطنين",
+          "description": "مسبب للخسارة المحتملة لمشاركة المواطنين؛ وتعرض صفحة هذه العبارة جدول المسببات مع الخسارة التي يسببها كل منها"
+        }
+      }
     },
     {
       "name": "budget misallocation (citizen participation reason)",
       "from": "budget misallocation",
       "verb": "is a",
-      "to": "citizen participation reason"
+      "to": "citizen participation reason",
+      "translations": {
+        "de": {
+          "name": "Fehlallokation des Budgets (Ursache der Bürgerbeteiligung)"
+        },
+        "it": {
+          "name": "allocazione errata del bilancio (motivo della partecipazione dei cittadini)"
+        },
+        "fr": {
+          "name": "mauvaise allocation du budget (raison de la participation citoyenne)"
+        },
+        "es": {
+          "name": "mala asignación del presupuesto (motivo de la participación ciudadana)"
+        },
+        "zh": {
+          "name": "预算错配（公民参与成因）"
+        },
+        "ar": {
+          "name": "سوء تخصيص الميزانية (مسبب مشاركة المواطنين)"
+        }
+      }
     },
     {
       "name": "trust gap (citizen participation reason)",
       "from": "trust gap",
       "verb": "is a",
-      "to": "citizen participation reason"
+      "to": "citizen participation reason",
+      "translations": {
+        "de": {
+          "name": "Vertrauenslücke (Ursache der Bürgerbeteiligung)"
+        },
+        "it": {
+          "name": "divario di fiducia (motivo della partecipazione dei cittadini)"
+        },
+        "fr": {
+          "name": "écart de confiance (raison de la participation citoyenne)"
+        },
+        "es": {
+          "name": "brecha de confianza (motivo de la participación ciudadana)"
+        },
+        "zh": {
+          "name": "信任差距（公民参与成因）"
+        },
+        "ar": {
+          "name": "فجوة الثقة (مسبب مشاركة المواطنين)"
+        }
+      }
     },
     {
       "name": "public overspending (citizen participation reason)",
       "from": "public overspending",
       "verb": "is a",
-      "to": "citizen participation reason"
+      "to": "citizen participation reason",
+      "translations": {
+        "de": {
+          "name": "öffentliche Mehrausgaben (Ursache der Bürgerbeteiligung)"
+        },
+        "it": {
+          "name": "spesa pubblica eccessiva (motivo della partecipazione dei cittadini)"
+        },
+        "fr": {
+          "name": "dépenses publiques excessives (raison de la participation citoyenne)"
+        },
+        "es": {
+          "name": "gasto público excesivo (motivo de la participación ciudadana)"
+        },
+        "zh": {
+          "name": "公共超支（公民参与成因）"
+        },
+        "ar": {
+          "name": "إنفاق عام مفرط (مسبب مشاركة المواطنين)"
+        }
+      }
     },
     {
       "name": "infant mortality (citizen participation reason)",
       "from": "infant mortality",
       "verb": "is a",
-      "to": "citizen participation reason"
+      "to": "citizen participation reason",
+      "translations": {
+        "de": {
+          "name": "Säuglingssterblichkeit (Ursache der Bürgerbeteiligung)"
+        },
+        "it": {
+          "name": "mortalità infantile (motivo della partecipazione dei cittadini)"
+        },
+        "fr": {
+          "name": "mortalité infantile (raison de la participation citoyenne)"
+        },
+        "es": {
+          "name": "mortalidad infantil (motivo de la participación ciudadana)"
+        },
+        "zh": {
+          "name": "婴儿死亡率（公民参与成因）"
+        },
+        "ar": {
+          "name": "معدل وفيات الرضع (مسبب مشاركة المواطنين)"
+        }
+      }
     },
     {
       "name": "life satisfaction loss (citizen participation reason)",
       "from": "life satisfaction loss",
       "verb": "is a",
-      "to": "citizen participation reason"
+      "to": "citizen participation reason",
+      "translations": {
+        "de": {
+          "name": "Verlust an Lebenszufriedenheit (Ursache der Bürgerbeteiligung)"
+        },
+        "it": {
+          "name": "perdita di soddisfazione di vita (motivo della partecipazione dei cittadini)"
+        },
+        "fr": {
+          "name": "perte de satisfaction de vie (raison de la participation citoyenne)"
+        },
+        "es": {
+          "name": "pérdida de satisfacción con la vida (motivo de la participación ciudadana)"
+        },
+        "zh": {
+          "name": "生活满意度损失（公民参与成因）"
+        },
+        "ar": {
+          "name": "خسارة الرضا عن الحياة (مسبب مشاركة المواطنين)"
+        }
+      }
     },
     {
       "name": "tax evasion (citizen participation reason)",
       "from": "tax evasion",
       "verb": "is a",
-      "to": "citizen participation reason"
+      "to": "citizen participation reason",
+      "translations": {
+        "de": {
+          "name": "Steuerhinterziehung (Ursache der Bürgerbeteiligung)"
+        },
+        "it": {
+          "name": "evasione fiscale (motivo della partecipazione dei cittadini)"
+        },
+        "fr": {
+          "name": "évasion fiscale (raison de la participation citoyenne)"
+        },
+        "es": {
+          "name": "evasión fiscal (motivo de la participación ciudadana)"
+        },
+        "zh": {
+          "name": "逃税（公民参与成因）"
+        },
+        "ar": {
+          "name": "تهرب ضريبي (مسبب مشاركة المواطنين)"
+        }
+      }
     },
     {
       "name": "potential loss",
@@ -520,19 +1666,85 @@
       "description": "the own columns of the table of the citizen participation reasons",
       "from": "citizen participation reason",
       "verb": "has a",
-      "to": "table column"
+      "to": "table column",
+      "translations": {
+        "de": {
+          "name": "Spalten der Ursachen der Bürgerbeteiligung",
+          "description": "die eigenen Spalten der Tabelle der Ursachen der Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "colonne dei motivi della partecipazione dei cittadini",
+          "description": "le colonne proprie della tabella dei motivi della partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "colonnes des raisons de la participation citoyenne",
+          "description": "les colonnes propres du tableau des raisons de la participation citoyenne"
+        },
+        "es": {
+          "name": "columnas de los motivos de la participación ciudadana",
+          "description": "las columnas propias de la tabla de los motivos de la participación ciudadana"
+        },
+        "zh": {
+          "name": "公民参与成因列",
+          "description": "公民参与成因表格自身的列"
+        },
+        "ar": {
+          "name": "أعمدة مسببات مشاركة المواطنين",
+          "description": "الأعمدة الخاصة بجدول مسببات مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "citizen participation reason columns reason",
       "from": "citizen participation reason columns",
       "verb": "has a",
-      "to": "reason"
+      "to": "reason",
+      "translations": {
+        "de": {
+          "name": "Spalte Ursache der Ursachen der Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "colonna motivo dei motivi della partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "colonne raison des raisons de la participation citoyenne"
+        },
+        "es": {
+          "name": "columna motivo de los motivos de la participación ciudadana"
+        },
+        "zh": {
+          "name": "公民参与成因的成因列"
+        },
+        "ar": {
+          "name": "عمود المسبب لمسببات مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "citizen participation reason columns potential loss in EUR",
       "from": "citizen participation reason columns",
       "verb": "has a",
-      "to": "potential loss in EUR"
+      "to": "potential loss in EUR",
+      "translations": {
+        "de": {
+          "name": "Spalte potenzieller Verlust in EUR der Ursachen der Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "colonna perdita potenziale in EUR dei motivi della partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "colonne perte potentielle en EUR des raisons de la participation citoyenne"
+        },
+        "es": {
+          "name": "columna pérdida potencial en EUR de los motivos de la participación ciudadana"
+        },
+        "zh": {
+          "name": "公民参与成因的以 EUR 计潜在损失列"
+        },
+        "ar": {
+          "name": "عمود الخسارة المحتملة بـ EUR لمسببات مشاركة المواطنين"
+        }
+      }
     },
     {
       "from": "citizen participation reason columns potential loss in EUR",
@@ -549,13 +1761,59 @@
       "description": "the own default sorting of the table of the citizen participation reasons, the biggest potential loss on top",
       "from": "citizen participation reason",
       "verb": "has a",
-      "to": "table sort"
+      "to": "table sort",
+      "translations": {
+        "de": {
+          "name": "Sortierung der Ursachen der Bürgerbeteiligung",
+          "description": "die eigene Standardsortierung der Tabelle der Ursachen der Bürgerbeteiligung, der größte potenzielle Verlust oben"
+        },
+        "it": {
+          "name": "ordinamento dei motivi della partecipazione dei cittadini",
+          "description": "l'ordinamento predefinito proprio della tabella dei motivi della partecipazione dei cittadini, la perdita potenziale maggiore in alto"
+        },
+        "fr": {
+          "name": "tri des raisons de la participation citoyenne",
+          "description": "le tri par défaut propre du tableau des raisons de la participation citoyenne, la plus grande perte potentielle en haut"
+        },
+        "es": {
+          "name": "ordenación de los motivos de la participación ciudadana",
+          "description": "la ordenación predeterminada propia de la tabla de los motivos de la participación ciudadana, la mayor pérdida potencial arriba"
+        },
+        "zh": {
+          "name": "公民参与成因排序",
+          "description": "公民参与成因表格自身的默认排序，最大潜在损失排在最上方"
+        },
+        "ar": {
+          "name": "فرز مسببات مشاركة المواطنين",
+          "description": "الفرز الافتراضي الخاص بجدول مسببات مشاركة المواطنين، مع وضع الخسارة المحتملة الأكبر في الأعلى"
+        }
+      }
     },
     {
       "name": "citizen participation reason sort numeric descending of potential loss in EUR",
       "from": "citizen participation reason sort",
       "verb": "has a",
-      "to": "numeric descending of potential loss in EUR"
+      "to": "numeric descending of potential loss in EUR",
+      "translations": {
+        "de": {
+          "name": "Sortierung der Ursachen der Bürgerbeteiligung numerisch absteigend nach potenziellem Verlust in EUR"
+        },
+        "it": {
+          "name": "ordinamento dei motivi della partecipazione dei cittadini numerico decrescente per perdita potenziale in EUR"
+        },
+        "fr": {
+          "name": "tri des raisons de la participation citoyenne numérique décroissant selon la perte potentielle en EUR"
+        },
+        "es": {
+          "name": "ordenación de los motivos de la participación ciudadana numérica descendente por pérdida potencial en EUR"
+        },
+        "zh": {
+          "name": "公民参与成因按以 EUR 计潜在损失数值降序排序"
+        },
+        "ar": {
+          "name": "فرز تنازلي رقمي لمسببات مشاركة المواطنين حسب الخسارة المحتملة بـ EUR"
+        }
+      }
     }
   ],
   "sources": [
@@ -567,29 +1825,159 @@
     {
       "name": "International IDEA (2024) The Global State of Democracy 2024",
       "description": "International IDEA (2024): The Global State of Democracy 2024. The global average voter turnout, the percentage of the voting age population who vote, fell from 65.2 percent in 2008 to 55.5 percent in 2023 (International IDEA Voter Turnout Database, accessed 8 July 2024); in roughly one in five elections between 2020 and 2024 at least one losing candidate or party rejected the result.",
-      "url": "https://idea.int/news/credibility-elections-under-threat-worldwide"
+      "url": "https://idea.int/news/credibility-elections-under-threat-worldwide",
+      "translations": {
+        "de": {
+          "name": "International IDEA (2024) The Global State of Democracy 2024",
+          "description": "International IDEA (2024): The Global State of Democracy 2024. Die weltweite durchschnittliche Wahlbeteiligung, der Prozentsatz der Bevölkerung im wahlfähigen Alter, der wählt, sank von 65,2 Prozent im Jahr 2008 auf 55,5 Prozent im Jahr 2023 (International IDEA Voter Turnout Database, abgerufen am 8. Juli 2024); bei etwa einer von fünf Wahlen zwischen 2020 und 2024 lehnte mindestens ein unterlegener Kandidat oder eine unterlegene Partei das Ergebnis ab."
+        },
+        "it": {
+          "name": "International IDEA (2024) The Global State of Democracy 2024",
+          "description": "International IDEA (2024): The Global State of Democracy 2024. L'affluenza alle urne media mondiale, la percentuale della popolazione in età di voto che vota, è scesa dal 65,2 percento nel 2008 al 55,5 percento nel 2023 (International IDEA Voter Turnout Database, consultato l'8 luglio 2024); in circa un'elezione su cinque tra il 2020 e il 2024 almeno un candidato o un partito sconfitto ha rifiutato il risultato."
+        },
+        "fr": {
+          "name": "International IDEA (2024) The Global State of Democracy 2024",
+          "description": "International IDEA (2024) : The Global State of Democracy 2024. La participation électorale moyenne mondiale, le pourcentage de la population en âge de voter qui vote, est passée de 65,2 pour cent en 2008 à 55,5 pour cent en 2023 (International IDEA Voter Turnout Database, consultée le 8 juillet 2024) ; dans environ une élection sur cinq entre 2020 et 2024, au moins un candidat ou un parti perdant a rejeté le résultat."
+        },
+        "es": {
+          "name": "International IDEA (2024) The Global State of Democracy 2024",
+          "description": "International IDEA (2024): The Global State of Democracy 2024. La participación electoral media mundial, el porcentaje de la población en edad de votar que vota, cayó del 65,2 por ciento en 2008 al 55,5 por ciento en 2023 (International IDEA Voter Turnout Database, consultada el 8 de julio de 2024); en aproximadamente una de cada cinco elecciones entre 2020 y 2024, al menos un candidato o partido perdedor rechazó el resultado."
+        },
+        "zh": {
+          "name": "International IDEA (2024) The Global State of Democracy 2024",
+          "description": "International IDEA (2024): The Global State of Democracy 2024。全球平均选民投票率，即达到投票年龄的人口中参加投票者所占的百分比，从 2008 年的 65.2% 降至 2023 年的 55.5%（International IDEA Voter Turnout Database，2024 年 7 月 8 日访问）；在 2020 年至 2024 年间，大约每五次选举中就有一次至少有一名落败的候选人或一个落败的政党拒绝接受结果。"
+        },
+        "ar": {
+          "name": "International IDEA (2024) The Global State of Democracy 2024",
+          "description": "International IDEA (2024): The Global State of Democracy 2024. انخفض المتوسط العالمي لنسبة إقبال الناخبين، أي النسبة المئوية للسكان في سن التصويت الذين يصوّتون، من 65.2 في المئة في عام 2008 إلى 55.5 في المئة في عام 2023 (International IDEA Voter Turnout Database، تم الاطلاع عليها في 8 يوليو 2024)؛ وفي نحو انتخابات واحدة من كل خمس بين عامي 2020 و2024 رفض مرشح خاسر واحد على الأقل أو حزب خاسر النتيجة."
+        }
+      }
     },
     {
       "name": "Feld & Matsusaka (2003)",
       "description": "Feld, L. P., Matsusaka, J. G. (2003): Budget referendums and government spending: evidence from Swiss cantons. Journal of Public Economics 87(12), 2703-2724. Panel of the 26 Swiss cantons 1980-1998: a mandatory referendum on new spending with the median threshold of 2.5 million Swiss francs reduced the government spending of the median canton by 19 percent, controlling for demographics and other determinants of spending; the figures are checked in the working paper version of May 2002, which also states 1314 Swiss francs per capita less spending in a simpler specification, 18 percent of the average of 7232 Swiss francs per capita.",
-      "doi": "10.1016/S0047-2727(02)00140-8"
+      "doi": "10.1016/S0047-2727(02)00140-8",
+      "translations": {
+        "de": {
+          "name": "Feld & Matsusaka (2003)",
+          "description": "Feld, L. P., Matsusaka, J. G. (2003): Budget referendums and government spending: evidence from Swiss cantons. Journal of Public Economics 87(12), 2703-2724. Panel der 26 Schweizer Kantone 1980-1998: ein obligatorisches Referendum über neue Ausgaben mit dem Median-Schwellenwert von 2,5 Millionen Schweizer Franken senkte die Staatsausgaben des Mediankantons um 19 Prozent, unter Kontrolle der Demografie und anderer Bestimmungsfaktoren der Ausgaben; die Zahlen sind in der Working-Paper-Version vom Mai 2002 überprüft, die in einer einfacheren Spezifikation auch 1314 Schweizer Franken weniger Ausgaben pro Kopf angibt, 18 Prozent des Durchschnitts von 7232 Schweizer Franken pro Kopf."
+        },
+        "it": {
+          "name": "Feld & Matsusaka (2003)",
+          "description": "Feld, L. P., Matsusaka, J. G. (2003): Budget referendums and government spending: evidence from Swiss cantons. Journal of Public Economics 87(12), 2703-2724. Panel dei 26 cantoni svizzeri 1980-1998: un referendum obbligatorio sulle nuove spese con la soglia mediana di 2,5 milioni di franchi svizzeri ha ridotto la spesa pubblica del cantone mediano del 19 percento, controllando per la demografia e per altri fattori determinanti della spesa; i dati sono verificati nella versione working paper di maggio 2002, che in una specificazione più semplice indica anche 1314 franchi svizzeri pro capite di spesa in meno, il 18 percento della media di 7232 franchi svizzeri pro capite."
+        },
+        "fr": {
+          "name": "Feld & Matsusaka (2003)",
+          "description": "Feld, L. P., Matsusaka, J. G. (2003) : Budget referendums and government spending: evidence from Swiss cantons. Journal of Public Economics 87(12), 2703-2724. Panel des 26 cantons suisses 1980-1998 : un référendum obligatoire sur les nouvelles dépenses avec le seuil médian de 2,5 millions de francs suisses a réduit les dépenses publiques du canton médian de 19 pour cent, en contrôlant la démographie et d'autres déterminants des dépenses ; les chiffres sont vérifiés dans la version document de travail de mai 2002, qui indique aussi, dans une spécification plus simple, 1314 francs suisses de dépenses en moins par habitant, 18 pour cent de la moyenne de 7232 francs suisses par habitant."
+        },
+        "es": {
+          "name": "Feld & Matsusaka (2003)",
+          "description": "Feld, L. P., Matsusaka, J. G. (2003): Budget referendums and government spending: evidence from Swiss cantons. Journal of Public Economics 87(12), 2703-2724. Panel de los 26 cantones suizos 1980-1998: un referéndum obligatorio sobre el nuevo gasto con el umbral mediano de 2,5 millones de francos suizos redujo el gasto público del cantón mediano en un 19 por ciento, controlando por la demografía y otros determinantes del gasto; las cifras se han comprobado en la versión de documento de trabajo de mayo de 2002, que en una especificación más simple también indica 1314 francos suizos per cápita menos de gasto, el 18 por ciento de la media de 7232 francos suizos per cápita."
+        },
+        "zh": {
+          "name": "Feld & Matsusaka (2003)",
+          "description": "Feld, L. P., Matsusaka, J. G. (2003): Budget referendums and government spending: evidence from Swiss cantons. Journal of Public Economics 87(12), 2703-2724。瑞士 26 个州 1980-1998 年的面板数据：对新支出实行强制性公投（门槛中位数为 250 万瑞士法郎）使中位州的政府支出减少了 19%，并控制了人口结构和其他支出决定因素；这些数字已在 2002 年 5 月的工作论文版本中核对，该版本在一个更简单的设定中还给出人均支出减少 1314 瑞士法郎，为人均 7232 瑞士法郎平均值的 18%。"
+        },
+        "ar": {
+          "name": "Feld & Matsusaka (2003)",
+          "description": "Feld, L. P., Matsusaka, J. G. (2003): Budget referendums and government spending: evidence from Swiss cantons. Journal of Public Economics 87(12), 2703-2724. بيانات مقطعية زمنية للكانتونات السويسرية الـ 26 في الفترة 1980-1998: خفّض الاستفتاء الإلزامي على الإنفاق الجديد، بحدّ وسيط قدره 2.5 مليون فرنك سويسري، الإنفاق الحكومي للكانتون الوسيط بنسبة 19 في المئة، مع ضبط العوامل الديموغرافية والمحددات الأخرى للإنفاق؛ وقد جرى التحقق من الأرقام في نسخة ورقة العمل الصادرة في مايو 2002، التي تذكر أيضًا في مواصفة أبسط إنفاقًا أقل بمقدار 1314 فرنكًا سويسريًا للفرد، أي 18 في المئة من المتوسط البالغ 7232 فرنكًا سويسريًا للفرد."
+        }
+      }
     },
     {
       "name": "Gonçalves (2014)",
       "description": "Gonçalves, S. (2014): The Effects of Participatory Budgeting on Municipal Expenditures and Infant Mortality in Brazil. World Development 53, 94-110. Panel of Brazilian municipalities 1990-2004: participatory budgeting increases the share of the public budget spent on health and sanitation by 2 to 3 percentage points, which is 20 to 30 percent of the sample mean of this budget share in 1990, and the municipalities that adopted it registered a drop of the infant mortality of 1 to 2 infants for every 1000, about 5 to 10 percent of the infant mortality rate in 1990.",
-      "doi": "10.1016/j.worlddev.2013.01.009"
+      "doi": "10.1016/j.worlddev.2013.01.009",
+      "translations": {
+        "de": {
+          "name": "Gonçalves (2014)",
+          "description": "Gonçalves, S. (2014): The Effects of Participatory Budgeting on Municipal Expenditures and Infant Mortality in Brazil. World Development 53, 94-110. Panel brasilianischer Gemeinden 1990-2004: der Bürgerhaushalt erhöht den Anteil des öffentlichen Budgets, der für Gesundheit und Sanitärversorgung ausgegeben wird, um 2 bis 3 Prozentpunkte, das sind 20 bis 30 Prozent des Stichprobenmittelwerts dieses Budgetanteils im Jahr 1990, und die Gemeinden, die ihn eingeführt haben, verzeichneten einen Rückgang der Säuglingssterblichkeit um 1 bis 2 Säuglinge pro 1000, etwa 5 bis 10 Prozent der Säuglingssterblichkeitsrate im Jahr 1990."
+        },
+        "it": {
+          "name": "Gonçalves (2014)",
+          "description": "Gonçalves, S. (2014): The Effects of Participatory Budgeting on Municipal Expenditures and Infant Mortality in Brazil. World Development 53, 94-110. Panel di comuni brasiliani 1990-2004: il bilancio partecipativo aumenta la quota del bilancio pubblico spesa per la salute e i servizi igienico-sanitari da 2 a 3 punti percentuali, pari al 20-30 percento della media campionaria di questa quota di bilancio nel 1990, e i comuni che lo hanno adottato hanno registrato un calo della mortalità infantile da 1 a 2 lattanti ogni 1000, circa il 5-10 percento del tasso di mortalità infantile nel 1990."
+        },
+        "fr": {
+          "name": "Gonçalves (2014)",
+          "description": "Gonçalves, S. (2014) : The Effects of Participatory Budgeting on Municipal Expenditures and Infant Mortality in Brazil. World Development 53, 94-110. Panel de communes brésiliennes 1990-2004 : le budget participatif augmente la part du budget public consacrée à la santé et à l'assainissement de 2 à 3 points de pourcentage, soit 20 à 30 pour cent de la moyenne de l'échantillon de cette part budgétaire en 1990, et les communes qui l'ont adopté ont enregistré une baisse de la mortalité infantile de 1 à 2 nourrissons pour 1000, environ 5 à 10 pour cent du taux de mortalité infantile en 1990."
+        },
+        "es": {
+          "name": "Gonçalves (2014)",
+          "description": "Gonçalves, S. (2014): The Effects of Participatory Budgeting on Municipal Expenditures and Infant Mortality in Brazil. World Development 53, 94-110. Panel de municipios brasileños 1990-2004: el presupuesto participativo aumenta la proporción del presupuesto público destinada a salud y saneamiento en 2 a 3 puntos porcentuales, lo que equivale al 20 a 30 por ciento de la media muestral de esta cuota del presupuesto en 1990, y los municipios que lo adoptaron registraron una caída de la mortalidad infantil de 1 a 2 lactantes por cada 1000, alrededor del 5 al 10 por ciento de la tasa de mortalidad infantil en 1990."
+        },
+        "zh": {
+          "name": "Gonçalves (2014)",
+          "description": "Gonçalves, S. (2014): The Effects of Participatory Budgeting on Municipal Expenditures and Infant Mortality in Brazil. World Development 53, 94-110。巴西各市 1990-2004 年的面板数据：参与式预算使公共预算中用于卫生和环境卫生设施的份额提高 2 至 3 个百分点，相当于该预算份额 1990 年样本均值的 20% 至 30%；采用参与式预算的市的婴儿死亡率每 1000 名婴儿下降 1 至 2 名，约为 1990 年婴儿死亡率的 5% 至 10%。"
+        },
+        "ar": {
+          "name": "Gonçalves (2014)",
+          "description": "Gonçalves, S. (2014): The Effects of Participatory Budgeting on Municipal Expenditures and Infant Mortality in Brazil. World Development 53, 94-110. بيانات مقطعية زمنية للبلديات البرازيلية في الفترة 1990-2004: ترفع الموازنة التشاركية حصة الميزانية العامة المنفقة على الصحة والصرف الصحي بمقدار 2 إلى 3 نقاط مئوية، وهو ما يعادل 20 إلى 30 في المئة من متوسط العينة لحصة الميزانية هذه في عام 1990، وسجلت البلديات التي اعتمدتها انخفاضًا في وفيات الرضع بمقدار 1 إلى 2 رضيع لكل 1000، أي نحو 5 إلى 10 في المئة من معدل وفيات الرضع في عام 1990."
+        }
+      }
     },
     {
       "name": "Frey & Stutzer (2000)",
       "description": "Frey, B. S., Stutzer, A. (2000): Happiness, Economy and Institutions. The Economic Journal 110(466), 918-938. Survey of more than 6000 residents of Switzerland in 1992 and an index of the direct democratic rights of the cantons from 1 to 6: one index point more raises the share of the persons with a very high satisfaction with life by 2.8 percentage points; the residents of Basel-Landschaft (index 5.69) have an 11 percentage points higher probability to be completely satisfied than the residents of Geneva (index 1.75). The figures are checked in the working paper version (IEW Working Paper 15, University of Zurich, November 1999).",
       "doi": "10.1111/1468-0297.00570",
       "url": "https://webspace.qmul.ac.uk/fcornaglia/institutions.pdf",
-      "type": "PDF"
+      "type": "PDF",
+      "translations": {
+        "de": {
+          "name": "Frey & Stutzer (2000)",
+          "description": "Frey, B. S., Stutzer, A. (2000): Happiness, Economy and Institutions. The Economic Journal 110(466), 918-938. Umfrage unter mehr als 6000 Einwohnern der Schweiz im Jahr 1992 und ein Index der direktdemokratischen Rechte der Kantone von 1 bis 6: ein Indexpunkt mehr erhöht den Anteil der Personen mit einer sehr hohen Lebenszufriedenheit um 2,8 Prozentpunkte; die Einwohner von Basel-Landschaft (Index 5,69) haben eine um 11 Prozentpunkte höhere Wahrscheinlichkeit, vollständig zufrieden zu sein, als die Einwohner von Genf (Index 1,75). Die Zahlen sind in der Working-Paper-Version überprüft (IEW Working Paper 15, Universität Zürich, November 1999)."
+        },
+        "it": {
+          "name": "Frey & Stutzer (2000)",
+          "description": "Frey, B. S., Stutzer, A. (2000): Happiness, Economy and Institutions. The Economic Journal 110(466), 918-938. Indagine su più di 6000 residenti in Svizzera nel 1992 e un indice dei diritti di democrazia diretta dei cantoni da 1 a 6: un punto indice in più aumenta la quota delle persone con una soddisfazione di vita molto alta di 2,8 punti percentuali; i residenti di Basilea Campagna (indice 5,69) hanno una probabilità di essere completamente soddisfatti più alta di 11 punti percentuali rispetto ai residenti di Ginevra (indice 1,75). I dati sono verificati nella versione working paper (IEW Working Paper 15, Università di Zurigo, novembre 1999)."
+        },
+        "fr": {
+          "name": "Frey & Stutzer (2000)",
+          "description": "Frey, B. S., Stutzer, A. (2000) : Happiness, Economy and Institutions. The Economic Journal 110(466), 918-938. Enquête auprès de plus de 6000 résidents de Suisse en 1992 et indice des droits de démocratie directe des cantons de 1 à 6 : un point d'indice de plus augmente la part des personnes ayant une très grande satisfaction de vie de 2,8 points de pourcentage ; les résidents de Bâle-Campagne (indice 5,69) ont une probabilité d'être complètement satisfaits supérieure de 11 points de pourcentage à celle des résidents de Genève (indice 1,75). Les chiffres sont vérifiés dans la version document de travail (IEW Working Paper 15, Université de Zurich, novembre 1999)."
+        },
+        "es": {
+          "name": "Frey & Stutzer (2000)",
+          "description": "Frey, B. S., Stutzer, A. (2000): Happiness, Economy and Institutions. The Economic Journal 110(466), 918-938. Encuesta a más de 6000 residentes de Suiza en 1992 y un índice de los derechos de democracia directa de los cantones de 1 a 6: un punto de índice más eleva la proporción de las personas con una satisfacción con la vida muy alta en 2,8 puntos porcentuales; los residentes de Basilea-Campiña (índice 5,69) tienen una probabilidad 11 puntos porcentuales mayor de estar completamente satisfechos que los residentes de Ginebra (índice 1,75). Las cifras se han comprobado en la versión de documento de trabajo (IEW Working Paper 15, Universidad de Zúrich, noviembre de 1999)."
+        },
+        "zh": {
+          "name": "Frey & Stutzer (2000)",
+          "description": "Frey, B. S., Stutzer, A. (2000): Happiness, Economy and Institutions. The Economic Journal 110(466), 918-938。1992 年对 6000 多名瑞士居民的调查以及各州直接民主权利从 1 到 6 的指数：指数每高 1 个点，生活满意度非常高的人所占比例提高 2.8 个百分点；巴塞尔乡村州（指数 5.69）的居民完全满意的概率比日内瓦（指数 1.75）的居民高 11 个百分点。这些数字已在工作论文版本中核对（IEW Working Paper 15，苏黎世大学，1999 年 11 月）。"
+        },
+        "ar": {
+          "name": "Frey & Stutzer (2000)",
+          "description": "Frey, B. S., Stutzer, A. (2000): Happiness, Economy and Institutions. The Economic Journal 110(466), 918-938. استطلاع لأكثر من 6000 من سكان سويسرا في عام 1992 ومؤشر للحقوق الديمقراطية المباشرة للكانتونات من 1 إلى 6: كل نقطة إضافية في المؤشر ترفع حصة الأشخاص ذوي الرضا العالي جدًا عن الحياة بمقدار 2.8 نقطة مئوية؛ ولدى سكان بازل الريفية (المؤشر 5.69) احتمال أعلى بمقدار 11 نقطة مئوية لأن يكونوا راضين تمامًا مقارنةً بسكان جنيف (المؤشر 1.75). وقد جرى التحقق من الأرقام في نسخة ورقة العمل (IEW Working Paper 15، جامعة زيورخ، نوفمبر 1999)."
+        }
+      }
     },
     {
       "name": "Times Higher Education (1997) More say, less evasion",
       "description": "Times Higher Education (29 August 1997): More say, less evasion. Report on the research of Bruno Frey (University of Zurich) for the Economic and Social Research Council: the tax cheating in the Swiss cantons with direct democracy is 8 percent lower than in the cantons with a more traditional representative democracy. A secondary report; the peer-reviewed Feld, L. P., Frey, B. S. (2002): Trust breeds trust: How taxpayers are treated, Economics of Governance 3, 87-99 (doi 10.1007/s101010100032) states the same finding in money: based on 25 Swiss cantons in 1965, 1970 and 1978 (Pommerehne & Weck-Hannemann 1996, Frey 1997) the tax evasion is 1500 Swiss francs per taxpayer lower in the direct democratic cantons than in the others.",
-      "url": "https://www.timeshighereducation.com/node/13433"
+      "url": "https://www.timeshighereducation.com/node/13433",
+      "translations": {
+        "de": {
+          "name": "Times Higher Education (1997) More say, less evasion",
+          "description": "Times Higher Education (29. August 1997): More say, less evasion. Bericht über die Forschung von Bruno Frey (Universität Zürich) für den Economic and Social Research Council: der Steuerbetrug in den Schweizer Kantonen mit direkter Demokratie ist 8 Prozent niedriger als in den Kantonen mit einer eher traditionellen repräsentativen Demokratie. Ein Sekundärbericht; die begutachtete Arbeit Feld, L. P., Frey, B. S. (2002): Trust breeds trust: How taxpayers are treated, Economics of Governance 3, 87-99 (doi 10.1007/s101010100032) gibt denselben Befund in Geld an: auf Basis von 25 Schweizer Kantonen in den Jahren 1965, 1970 und 1978 (Pommerehne & Weck-Hannemann 1996, Frey 1997) ist die Steuerhinterziehung in den direktdemokratischen Kantonen um 1500 Schweizer Franken pro Steuerpflichtigen niedriger als in den anderen."
+        },
+        "it": {
+          "name": "Times Higher Education (1997) More say, less evasion",
+          "description": "Times Higher Education (29 agosto 1997): More say, less evasion. Resoconto della ricerca di Bruno Frey (Università di Zurigo) per l'Economic and Social Research Council: la frode fiscale nei cantoni svizzeri con democrazia diretta è inferiore dell'8 percento rispetto ai cantoni con una democrazia rappresentativa più tradizionale. Un resoconto secondario; il lavoro sottoposto a revisione paritaria Feld, L. P., Frey, B. S. (2002): Trust breeds trust: How taxpayers are treated, Economics of Governance 3, 87-99 (doi 10.1007/s101010100032) riporta lo stesso risultato in denaro: sulla base di 25 cantoni svizzeri nel 1965, 1970 e 1978 (Pommerehne & Weck-Hannemann 1996, Frey 1997) l'evasione fiscale è inferiore di 1500 franchi svizzeri per contribuente nei cantoni a democrazia diretta rispetto agli altri."
+        },
+        "fr": {
+          "name": "Times Higher Education (1997) More say, less evasion",
+          "description": "Times Higher Education (29 août 1997) : More say, less evasion. Compte rendu des recherches de Bruno Frey (Université de Zurich) pour l'Economic and Social Research Council : la fraude fiscale dans les cantons suisses dotés de la démocratie directe est inférieure de 8 pour cent à celle des cantons ayant une démocratie représentative plus traditionnelle. Un compte rendu secondaire ; le travail évalué par les pairs Feld, L. P., Frey, B. S. (2002) : Trust breeds trust: How taxpayers are treated, Economics of Governance 3, 87-99 (doi 10.1007/s101010100032) présente le même résultat en argent : sur la base de 25 cantons suisses en 1965, 1970 et 1978 (Pommerehne & Weck-Hannemann 1996, Frey 1997), l'évasion fiscale est inférieure de 1500 francs suisses par contribuable dans les cantons de démocratie directe par rapport aux autres."
+        },
+        "es": {
+          "name": "Times Higher Education (1997) More say, less evasion",
+          "description": "Times Higher Education (29 de agosto de 1997): More say, less evasion. Informe sobre la investigación de Bruno Frey (Universidad de Zúrich) para el Economic and Social Research Council: el fraude fiscal en los cantones suizos con democracia directa es un 8 por ciento menor que en los cantones con una democracia representativa más tradicional. Un informe secundario; el trabajo revisado por pares Feld, L. P., Frey, B. S. (2002): Trust breeds trust: How taxpayers are treated, Economics of Governance 3, 87-99 (doi 10.1007/s101010100032) expresa el mismo hallazgo en dinero: con base en 25 cantones suizos en 1965, 1970 y 1978 (Pommerehne & Weck-Hannemann 1996, Frey 1997), la evasión fiscal es 1500 francos suizos por contribuyente menor en los cantones de democracia directa que en los demás."
+        },
+        "zh": {
+          "name": "Times Higher Education (1997) More say, less evasion",
+          "description": "Times Higher Education（1997 年 8 月 29 日）：More say, less evasion。关于 Bruno Frey（苏黎世大学）为 Economic and Social Research Council 所做研究的报道：实行直接民主的瑞士各州的税务欺诈比实行较传统代议制民主的州低 8%。这是一份二手报道；经同行评审的 Feld, L. P., Frey, B. S. (2002): Trust breeds trust: How taxpayers are treated, Economics of Governance 3, 87-99 (doi 10.1007/s101010100032) 以金额表述了同一发现：根据 1965 年、1970 年和 1978 年 25 个瑞士州的数据（Pommerehne & Weck-Hannemann 1996, Frey 1997），直接民主州的逃税额比其他州每名纳税人低 1500 瑞士法郎。"
+        },
+        "ar": {
+          "name": "Times Higher Education (1997) More say, less evasion",
+          "description": "Times Higher Education (29 أغسطس 1997): More say, less evasion. تقرير عن أبحاث Bruno Frey (جامعة زيورخ) لصالح Economic and Social Research Council: الغش الضريبي في الكانتونات السويسرية ذات الديمقراطية المباشرة أقل بنسبة 8 في المئة منه في الكانتونات ذات الديمقراطية التمثيلية الأكثر تقليدية. تقرير ثانوي؛ ويذكر العمل المحكّم Feld, L. P., Frey, B. S. (2002): Trust breeds trust: How taxpayers are treated, Economics of Governance 3, 87-99 (doi 10.1007/s101010100032) النتيجة نفسها بالمال: استنادًا إلى 25 كانتونًا سويسريًا في الأعوام 1965 و1970 و1978 (Pommerehne & Weck-Hannemann 1996, Frey 1997) يقل التهرب الضريبي في الكانتونات ذات الديمقراطية المباشرة بمقدار 1500 فرنك سويسري لكل دافع ضرائب عنه في الكانتونات الأخرى."
+        }
+      }
     }
   ],
   "values": [

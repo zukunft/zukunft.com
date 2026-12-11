@@ -729,7 +729,7 @@ class formula_write_tests
         $frm_typed = new formula($t->usr1);
         $frm_typed->set_user_text(formula_names::SYSTEM_TEST_INVALID_EXP, $miss_msg);
         // the message names the term with its delimiters like the left side of the expression
-        $t->assert_msg_false($test_name, $miss_msg, strstr(formula_names::SYSTEM_TEST_INVALID_EXP, ' =', true));
+        $t->assert_msg_false($test_name, $miss_msg, strstr(formula_names::SYSTEM_TEST_INVALID_EXP, ' =', true), $t::TIMEOUT_LIMIT_DB);
         // the lists loaded in a language find a term by the name in the language and by its default name
         // like the load by name in a language (follow-up 2 of the log)
         $test_name = 'a phrase list loaded in German finds a word by its German name';

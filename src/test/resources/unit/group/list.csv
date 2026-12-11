@@ -492,7 +492,7 @@ bO-G8-1X+4K+,1,,"the share of the loss of GDP mismeasurement that the solution a
 Bp-14-I+2a+Aq+BO+,1,,the text of the link to the idea and introduction of zukunft.com (docs/idea_and_intro.md) in the welcome text of the start page
 bP-29-1W+4K+6T+,1,,"the cost to set up the solution worldwide: the wealth accounts build on the natural capital accounts and add the human capital, as the World Bank already does for 146 countries (World Bank 2021)"
 bP-G8-1X+4K+,1,,"the share of the loss of GDP mismeasurement that the solution avoids if it is fully in place: a large share, because it is the measure of sustainability that the Dasgupta Review recommends instead of the GDP (Dasgupta 2021)"
-Bq-14-I+2a+Aq+BO+,1,,the text above the search field that explains what can be search and what the expected results are
+Bq-14-I+2a+Aq+BO+,1,,"the text above the search field that explains what can be search and what the expected results are; {search} is the place of the search field, so the text after it is shown below the field in a smaller font"
 bQ-29-1W+4K+6T+,1,,"the cost to set up the solution worldwide: small, because it combines existing statistics"
 BQ-BP-14-I+M+2a+AE+,1,,the average time in milliseconds to update the results of one formula use to estimate how many formulas can be combined on one calculation block
 bQ-G8-1X+4K+,1,,"the share of the loss of GDP mismeasurement that the solution avoids if it is fully in place: a medium share, because it shows that the welfare stopped rising around 1978 while the GDP grew on (Kubiszewski et al. 2013)"

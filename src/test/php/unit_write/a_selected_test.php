@@ -170,6 +170,7 @@ use Zukunft\ZukunftCom\test\php\unit\triple_tests;
 use Zukunft\ZukunftCom\test\php\unit\type_tests;
 use Zukunft\ZukunftCom\test\php\unit\user_list_tests;
 use Zukunft\ZukunftCom\test\php\unit\sandbox_tests;
+use Zukunft\ZukunftCom\test\php\unit\language_tests;
 use Zukunft\ZukunftCom\test\php\unit\db_setup_tests;
 use Zukunft\ZukunftCom\test\php\unit\user_tests;
 use Zukunft\ZukunftCom\test\php\unit\wikidata_tests;
@@ -395,17 +396,19 @@ class a_selected_test extends all_unit_tests
         //new user_list_tests()->run($this);
         //new base_object_tests()->run($this);
         //new sandbox_tests()->run($this);
-        //new language_tests()->run($this);
+        // the word of a formula is no other object with the translated name of the formula (T2 follow-up)
+        new language_tests()->run($this);
         //new type_tests()->run($this);
         //new db_cache_tests()->run($this);
         //new horizontal_tests()->run($this);
         //new permission_tests()->run($this);
         // the explanation of the start view by the description of its pinned view
         new system_view_ui_tests()->run($this);
-        //new word_tests()->run($this, $ui_unit->dto->typ_lst_cache);
-        //new word_list_tests()->run($this);
+        // the sql of a name in a language with IS TRUE before the sub-select of the translations (L4d follow-up 3)
+        new word_tests()->run($this, $ui_unit->dto->typ_lst_cache);
+        new word_list_tests()->run($this);
         //new verb_tests()->run($this);
-        //new triple_tests()->run($this);
+        new triple_tests()->run($this);
         //new triple_list_tests()->run($this);
         //new phrase_tests()->run($this);
         // the selection by type of a triple that is known by its id, name and type only
@@ -415,14 +418,14 @@ class a_selected_test extends all_unit_tests
         //new group_list_tests()->run($this);
         //new term_tests()->run($this);
         //new term_list_tests()->run($this);
-        //new source_tests()->run($this);
+        new source_tests()->run($this);
         //new source_list_tests()->run($this);
         //new ref_tests()->run($this);
         //new wikipedia_tests()->run($this);
         //new value_tests()->run($this);
         //new value_list_tests()->run($this);
         // a result of several figures is one of the user only for a figure of the user
-        //new formula_tests()->run($this);
+        new formula_tests()->run($this);
         // the city population formula with sum( instead of the html entity of country.json
         //new formula_calc_tests()->run($this);
         //new formula_list_tests()->run($this);
@@ -437,15 +440,16 @@ class a_selected_test extends all_unit_tests
         // a figure of a user value is not standard
         //new figure_tests()->run($this);
         //new figure_list_tests()->run($this);
-        //new view_tests()->run($this);
+        new view_tests()->run($this);
         //new view_list_tests()->run($this);
         //new term_view_tests()->run($this);
-        //new component_tests()->run($this);
+        new component_tests()->run($this);
         //new component_list_tests()->run($this);
         //new component_link_tests()->run($this);
         //new component_link_list_tests()->run($this);
         // the calc validation of the NPP vote json reproduces every result of its chains
-        //new import_tests()->run($this);
+        // and the import files with the translations of wave T2
+        new import_tests()->run($this);
         // every converted wikidata value names the source wikidata
         //new wikidata_tests()->run($this);
         //new db_setup_tests()->run($this);
@@ -914,7 +918,8 @@ class a_selected_test extends all_unit_tests
             //new element_write_tests()->run($this);
             //new element_write_tests()->run_list($this);
             //new element_group_write_tests()->run($this);
-            //new formula_write_tests()->run($this);
+            // the time of a name that is no term in German nor in English (L4d follow-up 3)
+            new formula_write_tests()->run($this);
             //new formula_write_tests()->run_list($this);
             //new formula_link_write_tests()->run($this);
             //new formula_link_write_tests()->run_list($this);

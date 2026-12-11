@@ -18,14 +18,60 @@
       "name": "markup"
     },
     {
-      "name": "deadweight"
+      "name": "deadweight",
+      "translations": {
+        "de": {
+          "name": "Totlast"
+        },
+        "it": {
+          "name": "peso morto"
+        },
+        "fr": {
+          "name": "poids mort"
+        },
+        "es": {
+          "name": "peso muerto"
+        },
+        "zh": {
+          "name": "无谓"
+        },
+        "ar": {
+          "name": "وزن ميت"
+        }
+      }
     },
     {
       "name": "loss"
     },
     {
       "name": "TFP",
-      "description": "the total factor productivity, the part of the output that is not explained by the amount of labour and capital used, i.e. how efficiently the inputs are used"
+      "description": "the total factor productivity, the part of the output that is not explained by the amount of labour and capital used, i.e. how efficiently the inputs are used",
+      "translations": {
+        "de": {
+          "name": "TFP",
+          "description": "die totale Faktorproduktivität, der Teil der Produktion, der nicht durch die eingesetzte Menge an Arbeit und Kapital erklärt wird, d. h. wie effizient die Einsatzfaktoren genutzt werden"
+        },
+        "it": {
+          "name": "PTF",
+          "description": "la produttività totale dei fattori, la parte della produzione che non è spiegata dalla quantità di lavoro e capitale impiegata, ossia quanto efficientemente vengono usati i fattori produttivi"
+        },
+        "fr": {
+          "name": "PGF",
+          "description": "la productivité globale des facteurs, la part de la production qui n'est pas expliquée par la quantité de travail et de capital utilisée, c.-à-d. l'efficacité avec laquelle les facteurs de production sont utilisés"
+        },
+        "es": {
+          "name": "PTF",
+          "description": "la productividad total de los factores, la parte de la producción que no se explica por la cantidad de trabajo y capital utilizada, es decir, la eficiencia con que se usan los insumos"
+        },
+        "zh": {
+          "name": "全要素生产率",
+          "description": "全要素生产率，即产出中不能由所投入的劳动和资本数量解释的部分，也就是投入要素的使用效率"
+        },
+        "ar": {
+          "name": "إنتاجية العوامل الكلية",
+          "description": "إنتاجية العوامل الكلية، وهي جزء الناتج الذي لا تفسره كمية العمل ورأس المال المستخدمة، أي مدى كفاءة استخدام المدخلات"
+        }
+      }
     },
     {
       "name": "consumption"
@@ -59,18 +105,116 @@
     },
     {
       "name": "markdown",
-      "description": "the ratio of the marginal revenue product of a worker to the wage; a markdown above 1 means that the worker gets less than the value of the last unit of work, because the employer has market power on the labour market (monopsony)"
+      "description": "the ratio of the marginal revenue product of a worker to the wage; a markdown above 1 means that the worker gets less than the value of the last unit of work, because the employer has market power on the labour market (monopsony)",
+      "translations": {
+        "de": {
+          "name": "Abschlag",
+          "description": "das Verhältnis des Grenzerlösprodukts eines Arbeitnehmers zum Lohn; ein Abschlag über 1 bedeutet, dass der Arbeitnehmer weniger als den Wert der letzten Arbeitseinheit erhält, weil der Arbeitgeber Marktmacht auf dem Arbeitsmarkt hat (Monopson)"
+        },
+        "it": {
+          "name": "markdown",
+          "description": "il rapporto tra il prodotto marginale del ricavo di un lavoratore e il salario; un markdown superiore a 1 significa che il lavoratore riceve meno del valore dell'ultima unità di lavoro, perché il datore di lavoro ha potere di mercato sul mercato del lavoro (monopsonio)"
+        },
+        "fr": {
+          "name": "markdown",
+          "description": "le rapport entre le produit marginal en recettes d'un travailleur et le salaire ; un markdown supérieur à 1 signifie que le travailleur reçoit moins que la valeur de la dernière unité de travail, parce que l'employeur a un pouvoir de marché sur le marché du travail (monopsone)"
+        },
+        "es": {
+          "name": "markdown",
+          "description": "la razón entre el ingreso del producto marginal de un trabajador y el salario; un markdown superior a 1 significa que el trabajador recibe menos que el valor de la última unidad de trabajo, porque el empleador tiene poder de mercado en el mercado laboral (monopsonio)"
+        },
+        "zh": {
+          "name": "减成",
+          "description": "工人的边际收益产品与工资之比；减成大于 1 意味着工人得到的少于最后一单位劳动的价值，因为雇主在劳动力市场上拥有市场支配力（买方垄断）"
+        },
+        "ar": {
+          "name": "هامش الخفض",
+          "description": "نسبة ناتج الإيراد الحدي للعامل إلى الأجر؛ ويعني هامش خفض أعلى من 1 أن العامل يحصل على أقل من قيمة الوحدة الأخيرة من العمل، لأن صاحب العمل يتمتع بقوة سوقية في سوق العمل (احتكار الشراء)"
+        }
+      }
     },
     {
-      "name": "manufacturing"
+      "name": "manufacturing",
+      "translations": {
+        "de": {
+          "name": "verarbeitendes Gewerbe"
+        },
+        "it": {
+          "name": "industria manifatturiera"
+        },
+        "fr": {
+          "name": "industrie manufacturière"
+        },
+        "es": {
+          "name": "industria manufacturera"
+        },
+        "zh": {
+          "name": "制造业"
+        },
+        "ar": {
+          "name": "صناعة تحويلية"
+        }
+      }
     },
     {
       "name": "cartel",
-      "description": "an agreement of competing firms to fix the prices, to share the markets or to limit the output instead of competing"
+      "description": "an agreement of competing firms to fix the prices, to share the markets or to limit the output instead of competing",
+      "translations": {
+        "de": {
+          "name": "Kartell",
+          "description": "eine Vereinbarung konkurrierender Unternehmen, die Preise festzusetzen, die Märkte aufzuteilen oder die Produktion zu begrenzen, statt miteinander in Wettbewerb zu treten"
+        },
+        "it": {
+          "name": "cartello",
+          "description": "un accordo tra imprese concorrenti per fissare i prezzi, spartirsi i mercati o limitare la produzione invece di farsi concorrenza"
+        },
+        "fr": {
+          "name": "cartel",
+          "description": "un accord entre entreprises concurrentes pour fixer les prix, se partager les marchés ou limiter la production au lieu de se faire concurrence"
+        },
+        "es": {
+          "name": "cártel",
+          "description": "un acuerdo de empresas competidoras para fijar los precios, repartirse los mercados o limitar la producción en lugar de competir"
+        },
+        "zh": {
+          "name": "卡特尔",
+          "description": "相互竞争的企业之间为固定价格、划分市场或限制产量而不进行竞争的协议"
+        },
+        "ar": {
+          "name": "كارتل",
+          "description": "اتفاق بين شركات متنافسة لتحديد الأسعار أو تقاسم الأسواق أو الحد من الإنتاج بدلًا من التنافس"
+        }
+      }
     },
     {
       "name": "overcharge",
-      "description": "the share by which a price is above the price that would have been paid without the cartel"
+      "description": "the share by which a price is above the price that would have been paid without the cartel",
+      "translations": {
+        "de": {
+          "name": "Preisüberhöhung",
+          "description": "der Anteil, um den ein Preis über dem Preis liegt, der ohne das Kartell gezahlt worden wäre"
+        },
+        "it": {
+          "name": "sovrapprezzo",
+          "description": "la quota di cui un prezzo supera il prezzo che si sarebbe pagato senza il cartello"
+        },
+        "fr": {
+          "name": "surcoût",
+          "description": "la part dont un prix dépasse le prix qui aurait été payé sans le cartel"
+        },
+        "es": {
+          "name": "sobreprecio",
+          "description": "la proporción en la que un precio supera el precio que se habría pagado sin el cártel"
+        },
+        "zh": {
+          "name": "超额收费",
+          "description": "价格高出在没有卡特尔时本应支付的价格的比例"
+        },
+        "ar": {
+          "name": "زيادة سعرية",
+          "description": "النسبة التي يزيد بها السعر على السعر الذي كان سيُدفع لولا الكارتل"
+        }
+      }
     },
     {
       "name": "fine",
@@ -138,7 +282,27 @@
     },
     {
       "name": "1976",
-      "type": "time"
+      "type": "time",
+      "translations": {
+        "de": {
+          "name": "1976"
+        },
+        "it": {
+          "name": "1976"
+        },
+        "fr": {
+          "name": "1976"
+        },
+        "es": {
+          "name": "1976"
+        },
+        "zh": {
+          "name": "1976"
+        },
+        "ar": {
+          "name": "1976"
+        }
+      }
     },
     {
       "name": "1980",
@@ -146,7 +310,27 @@
     },
     {
       "name": "1984",
-      "type": "time"
+      "type": "time",
+      "translations": {
+        "de": {
+          "name": "1984"
+        },
+        "it": {
+          "name": "1984"
+        },
+        "fr": {
+          "name": "1984"
+        },
+        "es": {
+          "name": "1984"
+        },
+        "zh": {
+          "name": "1984"
+        },
+        "ar": {
+          "name": "1984"
+        }
+      }
     },
     {
       "name": "2014"
@@ -211,7 +395,28 @@
       "to": "deadweight",
       "translations": {
         "de": {
-          "name": "Wohlfahrtsverlust"
+          "name": "Wohlfahrtsverlust",
+          "description": "Maß für verlorene wirtschaftliche Effizienz. siehe Wikipedia: Deadweight loss (Q358063)"
+        },
+        "it": {
+          "name": "perdita secca",
+          "description": "misura dell'efficienza economica perduta. vedi Wikipedia: Deadweight loss (Q358063)"
+        },
+        "fr": {
+          "name": "perte sèche",
+          "description": "mesure de l'efficacité économique perdue. voir Wikipedia : Deadweight loss (Q358063)"
+        },
+        "es": {
+          "name": "pérdida de peso muerto",
+          "description": "medida de la eficiencia económica perdida. véase Wikipedia: Deadweight loss (Q358063)"
+        },
+        "zh": {
+          "name": "无谓损失",
+          "description": "衡量经济效率损失的指标。参见 Wikipedia: Deadweight loss (Q358063)"
+        },
+        "ar": {
+          "name": "خسارة الوزن الميت",
+          "description": "مقياس للكفاءة الاقتصادية المفقودة. انظر Wikipedia: Deadweight loss (Q358063)"
         }
       }
     },
@@ -220,63 +425,297 @@
       "from": "loss",
       "verb": "of",
       "to": "TFP",
-      "description": "the share by which the total factor productivity is lower than without the cause"
+      "description": "the share by which the total factor productivity is lower than without the cause",
+      "translations": {
+        "de": {
+          "name": "TFP-Verlust",
+          "description": "der Anteil, um den die totale Faktorproduktivität niedriger ist als ohne die Ursache"
+        },
+        "it": {
+          "name": "perdita di PTF",
+          "description": "la quota di cui la produttività totale dei fattori è inferiore rispetto a quella senza la causa"
+        },
+        "fr": {
+          "name": "perte de PGF",
+          "description": "la part dont la productivité globale des facteurs est inférieure à ce qu'elle serait sans la cause"
+        },
+        "es": {
+          "name": "pérdida de PTF",
+          "description": "la proporción en la que la productividad total de los factores es inferior a la que habría sin la causa"
+        },
+        "zh": {
+          "name": "全要素生产率损失",
+          "description": "全要素生产率比没有该原因时低的比例"
+        },
+        "ar": {
+          "name": "خسارة إنتاجية العوامل الكلية",
+          "description": "النسبة التي تنخفض بها إنتاجية العوامل الكلية عما كانت عليه لولا السبب"
+        }
+      }
     },
     {
       "name": "consumption loss",
       "from": "loss",
       "verb": "of",
       "to": "consumption",
-      "description": "the share of the consumption that the households lose compared to a counterfactual without the cause, as consumption equivalent of the welfare loss"
+      "description": "the share of the consumption that the households lose compared to a counterfactual without the cause, as consumption equivalent of the welfare loss",
+      "translations": {
+        "de": {
+          "name": "Konsumverlust",
+          "description": "der Anteil des Konsums, den die Haushalte im Vergleich zu einem kontrafaktischen Szenario ohne die Ursache verlieren, als Konsumäquivalent des Wohlfahrtsverlusts"
+        },
+        "it": {
+          "name": "perdita di consumo",
+          "description": "la quota del consumo che le famiglie perdono rispetto a uno scenario controfattuale senza la causa, come equivalente in consumo della perdita di benessere"
+        },
+        "fr": {
+          "name": "perte de consommation",
+          "description": "la part de la consommation que les ménages perdent par rapport à un scénario contrefactuel sans la cause, en équivalent consommation de la perte de bien-être"
+        },
+        "es": {
+          "name": "pérdida de consumo",
+          "description": "la proporción del consumo que pierden los hogares en comparación con un escenario contrafactual sin la causa, como equivalente en consumo de la pérdida de bienestar"
+        },
+        "zh": {
+          "name": "消费损失",
+          "description": "与没有该原因的反事实情形相比家庭损失的消费比例，作为福利损失的消费等价"
+        },
+        "ar": {
+          "name": "خسارة الاستهلاك",
+          "description": "حصة الاستهلاك التي تخسرها الأسر مقارنة بسيناريو مغاير للواقع دون السبب، بوصفها المكافئ الاستهلاكي لخسارة الرفاه"
+        }
+      }
     },
     {
       "name": "investment loss",
       "from": "loss",
       "verb": "of",
       "to": "investment",
-      "description": "the share by which the investment and the capital stock are lower than without the cause"
+      "description": "the share by which the investment and the capital stock are lower than without the cause",
+      "translations": {
+        "de": {
+          "name": "Investitionsverlust",
+          "description": "der Anteil, um den die Investitionen und der Kapitalstock niedriger sind als ohne die Ursache"
+        },
+        "it": {
+          "name": "perdita di investimenti",
+          "description": "la quota di cui gli investimenti e lo stock di capitale sono inferiori rispetto a quelli senza la causa"
+        },
+        "fr": {
+          "name": "perte d'investissement",
+          "description": "la part dont l'investissement et le stock de capital sont inférieurs à ce qu'ils seraient sans la cause"
+        },
+        "es": {
+          "name": "pérdida de inversión",
+          "description": "la proporción en la que la inversión y el stock de capital son inferiores a los que habría sin la causa"
+        },
+        "zh": {
+          "name": "投资损失",
+          "description": "投资和资本存量比没有该原因时低的比例"
+        },
+        "ar": {
+          "name": "خسارة الاستثمار",
+          "description": "النسبة التي ينخفض بها الاستثمار ورصيد رأس المال عما كانا عليه لولا السبب"
+        }
+      }
     },
     {
       "name": "labour share",
       "from": "share",
       "verb": "of",
       "to": "labour",
-      "description": "the compensation of the employees as share of the value added"
+      "description": "the compensation of the employees as share of the value added",
+      "translations": {
+        "de": {
+          "name": "Lohnquote",
+          "description": "das Arbeitnehmerentgelt als Anteil an der Wertschöpfung"
+        },
+        "it": {
+          "name": "quota del lavoro",
+          "description": "i redditi da lavoro dipendente come quota del valore aggiunto"
+        },
+        "fr": {
+          "name": "part du travail",
+          "description": "la rémunération des salariés en part de la valeur ajoutée"
+        },
+        "es": {
+          "name": "participación del trabajo",
+          "description": "la remuneración de los asalariados como proporción del valor añadido"
+        },
+        "zh": {
+          "name": "劳动份额",
+          "description": "雇员报酬占增加值的份额"
+        },
+        "ar": {
+          "name": "حصة العمل",
+          "description": "تعويضات العاملين كحصة من القيمة المضافة"
+        }
+      }
     },
     {
       "name": "labour share change",
       "from": "change",
       "verb": "of",
       "to": "labour share",
-      "description": "the change of the labour share over a period; a fall is negative"
+      "description": "the change of the labour share over a period; a fall is negative",
+      "translations": {
+        "de": {
+          "name": "Lohnquotenveränderung",
+          "description": "die Veränderung der Lohnquote über einen Zeitraum; ein Rückgang ist negativ"
+        },
+        "it": {
+          "name": "variazione della quota del lavoro",
+          "description": "la variazione della quota del lavoro in un periodo; un calo è negativo"
+        },
+        "fr": {
+          "name": "variation de la part du travail",
+          "description": "la variation de la part du travail sur une période ; une baisse est négative"
+        },
+        "es": {
+          "name": "variación de la participación del trabajo",
+          "description": "la variación de la participación del trabajo durante un período; una caída es negativa"
+        },
+        "zh": {
+          "name": "劳动份额变化",
+          "description": "劳动份额在一段时期内的变化；下降为负值"
+        },
+        "ar": {
+          "name": "تغير حصة العمل",
+          "description": "تغير حصة العمل خلال فترة ما؛ والانخفاض سالب"
+        }
+      }
     },
     {
       "name": "profit share",
       "from": "share",
       "verb": "of",
       "to": "profit",
-      "description": "the profits as share of the value added"
+      "description": "the profits as share of the value added",
+      "translations": {
+        "de": {
+          "name": "Gewinnquote",
+          "description": "die Gewinne als Anteil an der Wertschöpfung"
+        },
+        "it": {
+          "name": "quota dei profitti",
+          "description": "i profitti come quota del valore aggiunto"
+        },
+        "fr": {
+          "name": "part des bénéfices",
+          "description": "les bénéfices en part de la valeur ajoutée"
+        },
+        "es": {
+          "name": "participación de los beneficios",
+          "description": "los beneficios como proporción del valor añadido"
+        },
+        "zh": {
+          "name": "利润份额",
+          "description": "利润占增加值的份额"
+        },
+        "ar": {
+          "name": "حصة الأرباح",
+          "description": "الأرباح كحصة من القيمة المضافة"
+        }
+      }
     },
     {
       "name": "profit share change",
       "from": "change",
       "verb": "of",
       "to": "profit share",
-      "description": "the change of the profit share over a period in percentage points; a rise is positive"
+      "description": "the change of the profit share over a period in percentage points; a rise is positive",
+      "translations": {
+        "de": {
+          "name": "Gewinnquotenveränderung",
+          "description": "die Veränderung der Gewinnquote über einen Zeitraum in Prozentpunkten; ein Anstieg ist positiv"
+        },
+        "it": {
+          "name": "variazione della quota dei profitti",
+          "description": "la variazione della quota dei profitti in un periodo in punti percentuali; un aumento è positivo"
+        },
+        "fr": {
+          "name": "variation de la part des bénéfices",
+          "description": "la variation de la part des bénéfices sur une période en points de pourcentage ; une hausse est positive"
+        },
+        "es": {
+          "name": "variación de la participación de los beneficios",
+          "description": "la variación de la participación de los beneficios durante un período en puntos porcentuales; un aumento es positivo"
+        },
+        "zh": {
+          "name": "利润份额变化",
+          "description": "利润份额在一段时期内以百分点计的变化；上升为正值"
+        },
+        "ar": {
+          "name": "تغير حصة الأرباح",
+          "description": "تغير حصة الأرباح خلال فترة ما بالنقاط المئوية؛ والارتفاع موجب"
+        }
+      }
     },
     {
       "name": "profit rate",
       "from": "rate",
       "verb": "of",
       "to": "profit",
-      "description": "the sales minus all costs including the overhead and the capital costs as share of the sales"
+      "description": "the sales minus all costs including the overhead and the capital costs as share of the sales",
+      "translations": {
+        "de": {
+          "name": "Gewinnrate",
+          "description": "der Umsatz abzüglich aller Kosten einschließlich der Gemeinkosten und der Kapitalkosten als Anteil am Umsatz"
+        },
+        "it": {
+          "name": "tasso di profitto",
+          "description": "le vendite meno tutti i costi, compresi i costi generali e i costi del capitale, come quota delle vendite"
+        },
+        "fr": {
+          "name": "taux de bénéfice",
+          "description": "le chiffre d'affaires moins tous les coûts, y compris les frais généraux et les coûts du capital, en part du chiffre d'affaires"
+        },
+        "es": {
+          "name": "tasa de beneficio",
+          "description": "las ventas menos todos los costes, incluidos los gastos generales y los costes de capital, como proporción de las ventas"
+        },
+        "zh": {
+          "name": "利润率",
+          "description": "销售额减去包括间接费用和资本成本在内的全部成本后占销售额的份额"
+        },
+        "ar": {
+          "name": "معدل الربح",
+          "description": "المبيعات مطروحًا منها جميع التكاليف بما فيها النفقات العامة وتكاليف رأس المال كحصة من المبيعات"
+        }
+      }
     },
     {
       "name": "excess profit",
       "from": "profit",
       "verb": "kind of",
       "to": "excess",
-      "description": "the profit above the normal return on the capital, which a firm can only keep if the competition does not erode it"
+      "description": "the profit above the normal return on the capital, which a firm can only keep if the competition does not erode it",
+      "translations": {
+        "de": {
+          "name": "Übergewinn",
+          "description": "der Gewinn über der normalen Rendite auf das Kapital, den ein Unternehmen nur behalten kann, wenn der Wettbewerb ihn nicht abbaut"
+        },
+        "it": {
+          "name": "extraprofitto",
+          "description": "il profitto superiore al rendimento normale del capitale, che un'impresa può mantenere solo se la concorrenza non lo erode"
+        },
+        "fr": {
+          "name": "bénéfice excédentaire",
+          "description": "le bénéfice au-delà du rendement normal du capital, qu'une entreprise ne peut conserver que si la concurrence ne l'érode pas"
+        },
+        "es": {
+          "name": "beneficio extraordinario",
+          "description": "el beneficio por encima del rendimiento normal del capital, que una empresa solo puede conservar si la competencia no lo erosiona"
+        },
+        "zh": {
+          "name": "超额利润",
+          "description": "超出资本正常回报的利润，企业只有在竞争不将其侵蚀时才能保有"
+        },
+        "ar": {
+          "name": "ربح فائض",
+          "description": "الربح الذي يتجاوز العائد العادي على رأس المال، والذي لا تستطيع الشركة الاحتفاظ به إلا إذا لم تؤدِّ المنافسة إلى تآكله"
+        }
+      }
     },
     {
       "from": "profit",
@@ -288,134 +727,602 @@
       "from": "markdown",
       "verb": "of",
       "to": "wage",
-      "description": "the ratio of the marginal revenue product of a worker to the wage, which an employer with market power on the labour market can keep above 1"
+      "description": "the ratio of the marginal revenue product of a worker to the wage, which an employer with market power on the labour market can keep above 1",
+      "translations": {
+        "de": {
+          "name": "Lohnabschlag",
+          "description": "das Verhältnis des Grenzerlösprodukts eines Arbeitnehmers zum Lohn, das ein Arbeitgeber mit Marktmacht auf dem Arbeitsmarkt über 1 halten kann"
+        },
+        "it": {
+          "name": "markdown salariale",
+          "description": "il rapporto tra il prodotto marginale del ricavo di un lavoratore e il salario, che un datore di lavoro con potere di mercato sul mercato del lavoro può mantenere sopra 1"
+        },
+        "fr": {
+          "name": "markdown salarial",
+          "description": "le rapport entre le produit marginal en recettes d'un travailleur et le salaire, qu'un employeur ayant un pouvoir de marché sur le marché du travail peut maintenir au-dessus de 1"
+        },
+        "es": {
+          "name": "markdown salarial",
+          "description": "la razón entre el ingreso del producto marginal de un trabajador y el salario, que un empleador con poder de mercado en el mercado laboral puede mantener por encima de 1"
+        },
+        "zh": {
+          "name": "工资减成",
+          "description": "工人的边际收益产品与工资之比，在劳动力市场上拥有市场支配力的雇主可以使其保持在 1 以上"
+        },
+        "ar": {
+          "name": "هامش خفض الأجر",
+          "description": "نسبة ناتج الإيراد الحدي للعامل إلى الأجر، والتي يستطيع صاحب العمل الذي يتمتع بقوة سوقية في سوق العمل إبقاءها فوق 1"
+        }
+      }
     },
     {
       "name": "cartel overcharge",
       "from": "overcharge",
       "verb": "of",
       "to": "cartel",
-      "description": "the price that a cartel charges above the price without the cartel, as share of the price without the cartel"
+      "description": "the price that a cartel charges above the price without the cartel, as share of the price without the cartel",
+      "translations": {
+        "de": {
+          "name": "kartellbedingte Preisüberhöhung",
+          "description": "der Preis, den ein Kartell über dem Preis ohne das Kartell verlangt, als Anteil am Preis ohne das Kartell"
+        },
+        "it": {
+          "name": "sovrapprezzo del cartello",
+          "description": "il prezzo che un cartello applica oltre il prezzo senza il cartello, come quota del prezzo senza il cartello"
+        },
+        "fr": {
+          "name": "surcoût du cartel",
+          "description": "le prix qu'un cartel facture au-delà du prix sans le cartel, en part du prix sans le cartel"
+        },
+        "es": {
+          "name": "sobreprecio del cártel",
+          "description": "el precio que un cártel cobra por encima del precio sin el cártel, como proporción del precio sin el cártel"
+        },
+        "zh": {
+          "name": "卡特尔超额收费",
+          "description": "卡特尔收取的高于无卡特尔时价格的部分，占无卡特尔时价格的份额"
+        },
+        "ar": {
+          "name": "زيادة سعرية للكارتل",
+          "description": "السعر الذي يفرضه الكارتل فوق السعر في غياب الكارتل، كحصة من السعر في غياب الكارتل"
+        }
+      }
     },
     {
       "name": "cartel fine",
       "from": "fine",
       "verb": "of",
-      "to": "cartel"
+      "to": "cartel",
+      "translations": {
+        "de": {
+          "name": "Kartellbußgeld"
+        },
+        "it": {
+          "name": "multa per cartello"
+        },
+        "fr": {
+          "name": "amende pour cartel"
+        },
+        "es": {
+          "name": "multa por cártel"
+        },
+        "zh": {
+          "name": "卡特尔罚款"
+        },
+        "ar": {
+          "name": "غرامة الكارتل"
+        }
+      }
     },
     {
       "name": "1976-2014",
       "from": "1976",
       "verb": "to",
-      "to": "2014"
+      "to": "2014",
+      "translations": {
+        "de": {
+          "name": "1976-2014"
+        },
+        "it": {
+          "name": "1976-2014"
+        },
+        "fr": {
+          "name": "1976-2014"
+        },
+        "es": {
+          "name": "1976-2014"
+        },
+        "zh": {
+          "name": "1976-2014"
+        },
+        "ar": {
+          "name": "1976-2014"
+        }
+      }
     },
     {
       "name": "1984-2014",
       "from": "1984",
       "verb": "to",
-      "to": "2014"
+      "to": "2014",
+      "translations": {
+        "de": {
+          "name": "1984-2014"
+        },
+        "it": {
+          "name": "1984-2014"
+        },
+        "fr": {
+          "name": "1984-2014"
+        },
+        "es": {
+          "name": "1984-2014"
+        },
+        "zh": {
+          "name": "1984-2014"
+        },
+        "ar": {
+          "name": "1984-2014"
+        }
+      }
     },
     {
       "name": "2015-2019",
       "from": "2015",
       "verb": "to",
-      "to": "2019"
+      "to": "2019",
+      "translations": {
+        "de": {
+          "name": "2015-2019"
+        },
+        "it": {
+          "name": "2015-2019"
+        },
+        "fr": {
+          "name": "2015-2019"
+        },
+        "es": {
+          "name": "2015-2019"
+        },
+        "zh": {
+          "name": "2015-2019"
+        },
+        "ar": {
+          "name": "2015-2019"
+        }
+      }
     },
     {
       "name": "markup due to market power",
       "from": "market power",
       "verb": "can cause",
       "to": "markup",
-      "description": "a firm with market power can set its price above the marginal cost, so the consumers pay more than in a competitive market"
+      "description": "a firm with market power can set its price above the marginal cost, so the consumers pay more than in a competitive market",
+      "translations": {
+        "de": {
+          "name": "Preisaufschlag durch Marktmacht",
+          "description": "ein Unternehmen mit Marktmacht kann seinen Preis über den Grenzkosten festsetzen, sodass die Verbraucher mehr zahlen als in einem Wettbewerbsmarkt"
+        },
+        "it": {
+          "name": "ricarico dovuto al potere di mercato",
+          "description": "un'impresa con potere di mercato può fissare il proprio prezzo al di sopra del costo marginale, quindi i consumatori pagano più che in un mercato concorrenziale"
+        },
+        "fr": {
+          "name": "marge due au pouvoir de marché",
+          "description": "une entreprise ayant un pouvoir de marché peut fixer son prix au-dessus du coût marginal, de sorte que les consommateurs paient plus que sur un marché concurrentiel"
+        },
+        "es": {
+          "name": "margen debido al poder de mercado",
+          "description": "una empresa con poder de mercado puede fijar su precio por encima del coste marginal, de modo que los consumidores pagan más que en un mercado competitivo"
+        },
+        "zh": {
+          "name": "市场支配力导致的加价",
+          "description": "拥有市场支配力的企业可以将价格定在边际成本之上，因此消费者支付的比在竞争性市场中更多"
+        },
+        "ar": {
+          "name": "هامش الربح بسبب القوة السوقية",
+          "description": "يمكن للشركة التي تتمتع بقوة سوقية أن تحدد سعرها فوق التكلفة الحدية، فيدفع المستهلكون أكثر مما يدفعونه في سوق تنافسية"
+        }
+      }
     },
     {
       "name": "deadweight loss due to market power",
       "from": "market power",
       "verb": "can cause",
       "to": "deadweight loss",
-      "description": "the higher prices lower the output below the efficient level and the dispersed markups misallocate labour and capital to the wrong firms"
+      "description": "the higher prices lower the output below the efficient level and the dispersed markups misallocate labour and capital to the wrong firms",
+      "translations": {
+        "de": {
+          "name": "Wohlfahrtsverlust durch Marktmacht",
+          "description": "die höheren Preise senken die Produktion unter das effiziente Niveau, und die gestreuten Preisaufschläge lenken Arbeit und Kapital fehl zu den falschen Unternehmen"
+        },
+        "it": {
+          "name": "perdita secca dovuta al potere di mercato",
+          "description": "i prezzi più alti riducono la produzione al di sotto del livello efficiente e i ricarichi dispersi allocano in modo errato lavoro e capitale alle imprese sbagliate"
+        },
+        "fr": {
+          "name": "perte sèche due au pouvoir de marché",
+          "description": "les prix plus élevés font baisser la production sous le niveau efficace et les marges dispersées allouent mal le travail et le capital aux mauvaises entreprises"
+        },
+        "es": {
+          "name": "pérdida de peso muerto debida al poder de mercado",
+          "description": "los precios más altos reducen la producción por debajo del nivel eficiente y los márgenes dispersos asignan mal el trabajo y el capital a las empresas equivocadas"
+        },
+        "zh": {
+          "name": "市场支配力导致的无谓损失",
+          "description": "更高的价格使产出低于有效水平，分散的加价把劳动和资本错配给错误的企业"
+        },
+        "ar": {
+          "name": "خسارة الوزن الميت بسبب القوة السوقية",
+          "description": "تخفض الأسعار المرتفعة الناتج إلى ما دون المستوى الكفء، وتؤدي هوامش الربح المتفاوتة إلى سوء تخصيص العمل ورأس المال للشركات الخطأ"
+        }
+      }
     },
     {
       "name": "labour share change due to market power",
       "from": "market power",
       "verb": "can cause",
       "to": "labour share change",
-      "description": "the dominant firms with high markups have a low labour share, so the reallocation of sales to them lowers the labour share of the economy"
+      "description": "the dominant firms with high markups have a low labour share, so the reallocation of sales to them lowers the labour share of the economy",
+      "translations": {
+        "de": {
+          "name": "Lohnquotenveränderung durch Marktmacht",
+          "description": "die dominanten Unternehmen mit hohen Preisaufschlägen haben eine niedrige Lohnquote, daher senkt die Verlagerung der Umsätze zu ihnen die Lohnquote der Volkswirtschaft"
+        },
+        "it": {
+          "name": "variazione della quota del lavoro dovuta al potere di mercato",
+          "description": "le imprese dominanti con ricarichi elevati hanno una quota del lavoro bassa, quindi lo spostamento delle vendite verso di esse abbassa la quota del lavoro dell'economia"
+        },
+        "fr": {
+          "name": "variation de la part du travail due au pouvoir de marché",
+          "description": "les entreprises dominantes aux marges élevées ont une part du travail faible, de sorte que la réallocation des ventes vers elles abaisse la part du travail de l'économie"
+        },
+        "es": {
+          "name": "variación de la participación del trabajo debida al poder de mercado",
+          "description": "las empresas dominantes con márgenes altos tienen una participación del trabajo baja, por lo que la reasignación de las ventas hacia ellas reduce la participación del trabajo de la economía"
+        },
+        "zh": {
+          "name": "市场支配力导致的劳动份额变化",
+          "description": "加价高的主导企业劳动份额低，因此销售额向它们的重新配置会降低整个经济的劳动份额"
+        },
+        "ar": {
+          "name": "تغير حصة العمل بسبب القوة السوقية",
+          "description": "الشركات المهيمنة ذات هوامش الربح المرتفعة لديها حصة عمل منخفضة، ولذلك فإن إعادة توزيع المبيعات لصالحها تخفض حصة العمل في الاقتصاد"
+        }
+      }
     },
     {
       "name": "excess profit due to market power",
       "from": "market power",
       "verb": "can cause",
-      "to": "excess profit"
+      "to": "excess profit",
+      "translations": {
+        "de": {
+          "name": "Übergewinn durch Marktmacht"
+        },
+        "it": {
+          "name": "extraprofitto dovuto al potere di mercato"
+        },
+        "fr": {
+          "name": "bénéfice excédentaire dû au pouvoir de marché"
+        },
+        "es": {
+          "name": "beneficio extraordinario debido al poder de mercado"
+        },
+        "zh": {
+          "name": "市场支配力导致的超额利润"
+        },
+        "ar": {
+          "name": "ربح فائض بسبب القوة السوقية"
+        }
+      }
     },
     {
       "name": "wage markdown due to market power",
       "from": "market power",
       "verb": "can cause",
       "to": "wage markdown",
-      "description": "an employer with market power on the labour market pays a wage below the value that the worker creates"
+      "description": "an employer with market power on the labour market pays a wage below the value that the worker creates",
+      "translations": {
+        "de": {
+          "name": "Lohnabschlag durch Marktmacht",
+          "description": "ein Arbeitgeber mit Marktmacht auf dem Arbeitsmarkt zahlt einen Lohn unter dem Wert, den der Arbeitnehmer schafft"
+        },
+        "it": {
+          "name": "markdown salariale dovuto al potere di mercato",
+          "description": "un datore di lavoro con potere di mercato sul mercato del lavoro paga un salario inferiore al valore che il lavoratore crea"
+        },
+        "fr": {
+          "name": "markdown salarial dû au pouvoir de marché",
+          "description": "un employeur ayant un pouvoir de marché sur le marché du travail verse un salaire inférieur à la valeur que crée le travailleur"
+        },
+        "es": {
+          "name": "markdown salarial debido al poder de mercado",
+          "description": "un empleador con poder de mercado en el mercado laboral paga un salario inferior al valor que crea el trabajador"
+        },
+        "zh": {
+          "name": "市场支配力导致的工资减成",
+          "description": "在劳动力市场上拥有市场支配力的雇主支付的工资低于工人所创造的价值"
+        },
+        "ar": {
+          "name": "هامش خفض الأجر بسبب القوة السوقية",
+          "description": "يدفع صاحب العمل الذي يتمتع بقوة سوقية في سوق العمل أجرًا أقل من القيمة التي يخلقها العامل"
+        }
+      }
     },
     {
       "name": "cartel overcharge due to market power",
       "from": "market power",
       "verb": "can cause",
-      "to": "cartel overcharge"
+      "to": "cartel overcharge",
+      "translations": {
+        "de": {
+          "name": "kartellbedingte Preisüberhöhung durch Marktmacht"
+        },
+        "it": {
+          "name": "sovrapprezzo del cartello dovuto al potere di mercato"
+        },
+        "fr": {
+          "name": "surcoût du cartel dû au pouvoir de marché"
+        },
+        "es": {
+          "name": "sobreprecio del cártel debido al poder de mercado"
+        },
+        "zh": {
+          "name": "市场支配力导致的卡特尔超额收费"
+        },
+        "ar": {
+          "name": "زيادة سعرية للكارتل بسبب القوة السوقية"
+        }
+      }
     },
     {
       "name": "investment loss due to market power",
       "from": "market power",
       "verb": "can cause",
       "to": "investment loss",
-      "description": "a dominant firm earns high profits without investing, because it does not need to defend its market share against competitors"
+      "description": "a dominant firm earns high profits without investing, because it does not need to defend its market share against competitors",
+      "translations": {
+        "de": {
+          "name": "Investitionsverlust durch Marktmacht",
+          "description": "ein dominantes Unternehmen erzielt hohe Gewinne, ohne zu investieren, weil es seinen Marktanteil nicht gegen Wettbewerber verteidigen muss"
+        },
+        "it": {
+          "name": "perdita di investimenti dovuta al potere di mercato",
+          "description": "un'impresa dominante ottiene profitti elevati senza investire, perché non ha bisogno di difendere la propria quota di mercato dai concorrenti"
+        },
+        "fr": {
+          "name": "perte d'investissement due au pouvoir de marché",
+          "description": "une entreprise dominante réalise des bénéfices élevés sans investir, parce qu'elle n'a pas besoin de défendre sa part de marché face aux concurrents"
+        },
+        "es": {
+          "name": "pérdida de inversión debida al poder de mercado",
+          "description": "una empresa dominante obtiene beneficios elevados sin invertir, porque no necesita defender su cuota de mercado frente a los competidores"
+        },
+        "zh": {
+          "name": "市场支配力导致的投资损失",
+          "description": "主导企业无需投资即可获得高额利润，因为它不需要在竞争对手面前捍卫自己的市场份额"
+        },
+        "ar": {
+          "name": "خسارة الاستثمار بسبب القوة السوقية",
+          "description": "تحقق الشركة المهيمنة أرباحًا مرتفعة دون أن تستثمر، لأنها لا تحتاج إلى الدفاع عن حصتها السوقية في مواجهة المنافسين"
+        }
+      }
     },
     {
       "name": "market power reason",
       "description": "a reason of the potential loss of market power; the page of this phrase shows the table of the reasons with the loss that each causes",
       "from": "reason",
       "verb": "of",
-      "to": "market power"
+      "to": "market power",
+      "translations": {
+        "de": {
+          "name": "Ursache der Marktmacht",
+          "description": "eine Ursache des potenziellen Verlusts der Marktmacht; die Seite dieser Phrase zeigt die Tabelle der Ursachen mit dem Verlust, den jede verursacht"
+        },
+        "it": {
+          "name": "motivo del potere di mercato",
+          "description": "un motivo della perdita potenziale del potere di mercato; la pagina di questa frase mostra la tabella dei motivi con la perdita che ciascuno causa"
+        },
+        "fr": {
+          "name": "raison du pouvoir de marché",
+          "description": "une raison de la perte potentielle du pouvoir de marché ; la page de cette phrase montre le tableau des raisons avec la perte que chacune cause"
+        },
+        "es": {
+          "name": "motivo del poder de mercado",
+          "description": "un motivo de la pérdida potencial del poder de mercado; la página de esta frase muestra la tabla de los motivos con la pérdida que causa cada uno"
+        },
+        "zh": {
+          "name": "市场支配力成因",
+          "description": "市场支配力潜在损失的一个成因；此短语的页面显示各成因及其各自造成的损失的表格"
+        },
+        "ar": {
+          "name": "مسبب القوة السوقية",
+          "description": "مسبب للخسارة المحتملة للقوة السوقية؛ تعرض صفحة هذه العبارة جدول المسببات مع الخسارة التي يسببها كل منها"
+        }
+      }
     },
     {
       "name": "deadweight loss (market power reason)",
       "from": "deadweight loss",
       "verb": "is a",
-      "to": "market power reason"
+      "to": "market power reason",
+      "translations": {
+        "de": {
+          "name": "Wohlfahrtsverlust (Ursache der Marktmacht)"
+        },
+        "it": {
+          "name": "perdita secca (motivo del potere di mercato)"
+        },
+        "fr": {
+          "name": "perte sèche (raison du pouvoir de marché)"
+        },
+        "es": {
+          "name": "pérdida de peso muerto (motivo del poder de mercado)"
+        },
+        "zh": {
+          "name": "无谓损失（市场支配力成因）"
+        },
+        "ar": {
+          "name": "خسارة الوزن الميت (مسبب القوة السوقية)"
+        }
+      }
     },
     {
       "name": "markup (market power reason)",
       "from": "markup",
       "verb": "is a",
-      "to": "market power reason"
+      "to": "market power reason",
+      "translations": {
+        "de": {
+          "name": "Preisaufschlag (Ursache der Marktmacht)"
+        },
+        "it": {
+          "name": "ricarico (motivo del potere di mercato)"
+        },
+        "fr": {
+          "name": "marge (raison du pouvoir de marché)"
+        },
+        "es": {
+          "name": "margen (motivo del poder de mercado)"
+        },
+        "zh": {
+          "name": "加价（市场支配力成因）"
+        },
+        "ar": {
+          "name": "هامش الربح (مسبب القوة السوقية)"
+        }
+      }
     },
     {
       "name": "labour share change (market power reason)",
       "from": "labour share change",
       "verb": "is a",
-      "to": "market power reason"
+      "to": "market power reason",
+      "translations": {
+        "de": {
+          "name": "Lohnquotenveränderung (Ursache der Marktmacht)"
+        },
+        "it": {
+          "name": "variazione della quota del lavoro (motivo del potere di mercato)"
+        },
+        "fr": {
+          "name": "variation de la part du travail (raison du pouvoir de marché)"
+        },
+        "es": {
+          "name": "variación de la participación del trabajo (motivo del poder de mercado)"
+        },
+        "zh": {
+          "name": "劳动份额变化（市场支配力成因）"
+        },
+        "ar": {
+          "name": "تغير حصة العمل (مسبب القوة السوقية)"
+        }
+      }
     },
     {
       "name": "excess profit (market power reason)",
       "from": "excess profit",
       "verb": "is a",
-      "to": "market power reason"
+      "to": "market power reason",
+      "translations": {
+        "de": {
+          "name": "Übergewinn (Ursache der Marktmacht)"
+        },
+        "it": {
+          "name": "extraprofitto (motivo del potere di mercato)"
+        },
+        "fr": {
+          "name": "bénéfice excédentaire (raison du pouvoir de marché)"
+        },
+        "es": {
+          "name": "beneficio extraordinario (motivo del poder de mercado)"
+        },
+        "zh": {
+          "name": "超额利润（市场支配力成因）"
+        },
+        "ar": {
+          "name": "ربح فائض (مسبب القوة السوقية)"
+        }
+      }
     },
     {
       "name": "wage markdown (market power reason)",
       "from": "wage markdown",
       "verb": "is a",
-      "to": "market power reason"
+      "to": "market power reason",
+      "translations": {
+        "de": {
+          "name": "Lohnabschlag (Ursache der Marktmacht)"
+        },
+        "it": {
+          "name": "markdown salariale (motivo del potere di mercato)"
+        },
+        "fr": {
+          "name": "markdown salarial (raison du pouvoir de marché)"
+        },
+        "es": {
+          "name": "markdown salarial (motivo del poder de mercado)"
+        },
+        "zh": {
+          "name": "工资减成（市场支配力成因）"
+        },
+        "ar": {
+          "name": "هامش خفض الأجر (مسبب القوة السوقية)"
+        }
+      }
     },
     {
       "name": "cartel overcharge (market power reason)",
       "from": "cartel overcharge",
       "verb": "is a",
-      "to": "market power reason"
+      "to": "market power reason",
+      "translations": {
+        "de": {
+          "name": "kartellbedingte Preisüberhöhung (Ursache der Marktmacht)"
+        },
+        "it": {
+          "name": "sovrapprezzo del cartello (motivo del potere di mercato)"
+        },
+        "fr": {
+          "name": "surcoût du cartel (raison du pouvoir de marché)"
+        },
+        "es": {
+          "name": "sobreprecio del cártel (motivo del poder de mercado)"
+        },
+        "zh": {
+          "name": "卡特尔超额收费（市场支配力成因）"
+        },
+        "ar": {
+          "name": "زيادة سعرية للكارتل (مسبب القوة السوقية)"
+        }
+      }
     },
     {
       "name": "investment loss (market power reason)",
       "from": "investment loss",
       "verb": "is a",
-      "to": "market power reason"
+      "to": "market power reason",
+      "translations": {
+        "de": {
+          "name": "Investitionsverlust (Ursache der Marktmacht)"
+        },
+        "it": {
+          "name": "perdita di investimenti (motivo del potere di mercato)"
+        },
+        "fr": {
+          "name": "perte d'investissement (raison du pouvoir de marché)"
+        },
+        "es": {
+          "name": "pérdida de inversión (motivo del poder de mercado)"
+        },
+        "zh": {
+          "name": "投资损失（市场支配力成因）"
+        },
+        "ar": {
+          "name": "خسارة الاستثمار (مسبب القوة السوقية)"
+        }
+      }
     },
     {
       "name": "potential loss",
@@ -457,19 +1364,85 @@
       "description": "the own columns of the table of the market power reasons",
       "from": "market power reason",
       "verb": "has a",
-      "to": "table column"
+      "to": "table column",
+      "translations": {
+        "de": {
+          "name": "Spalten der Ursachen der Marktmacht",
+          "description": "die eigenen Spalten der Tabelle der Ursachen der Marktmacht"
+        },
+        "it": {
+          "name": "colonne dei motivi del potere di mercato",
+          "description": "le colonne proprie della tabella dei motivi del potere di mercato"
+        },
+        "fr": {
+          "name": "colonnes des raisons du pouvoir de marché",
+          "description": "les colonnes propres au tableau des raisons du pouvoir de marché"
+        },
+        "es": {
+          "name": "columnas de los motivos del poder de mercado",
+          "description": "las columnas propias de la tabla de los motivos del poder de mercado"
+        },
+        "zh": {
+          "name": "市场支配力成因列",
+          "description": "市场支配力成因表格的专属列"
+        },
+        "ar": {
+          "name": "أعمدة مسببات القوة السوقية",
+          "description": "الأعمدة الخاصة بجدول مسببات القوة السوقية"
+        }
+      }
     },
     {
       "name": "market power reason columns reason",
       "from": "market power reason columns",
       "verb": "has a",
-      "to": "reason"
+      "to": "reason",
+      "translations": {
+        "de": {
+          "name": "Spalte Ursache der Ursachen der Marktmacht"
+        },
+        "it": {
+          "name": "colonna motivo dei motivi del potere di mercato"
+        },
+        "fr": {
+          "name": "colonne raison des raisons du pouvoir de marché"
+        },
+        "es": {
+          "name": "columna motivo de los motivos del poder de mercado"
+        },
+        "zh": {
+          "name": "市场支配力成因的成因列"
+        },
+        "ar": {
+          "name": "عمود المسبب لمسببات القوة السوقية"
+        }
+      }
     },
     {
       "name": "market power reason columns potential loss in EUR",
       "from": "market power reason columns",
       "verb": "has a",
-      "to": "potential loss in EUR"
+      "to": "potential loss in EUR",
+      "translations": {
+        "de": {
+          "name": "Spalte potenzieller Verlust in EUR der Ursachen der Marktmacht"
+        },
+        "it": {
+          "name": "colonna perdita potenziale in EUR dei motivi del potere di mercato"
+        },
+        "fr": {
+          "name": "colonne perte potentielle en EUR des raisons du pouvoir de marché"
+        },
+        "es": {
+          "name": "columna pérdida potencial en EUR de los motivos del poder de mercado"
+        },
+        "zh": {
+          "name": "市场支配力成因的以 EUR 计潜在损失列"
+        },
+        "ar": {
+          "name": "عمود الخسارة المحتملة بـ EUR لمسببات القوة السوقية"
+        }
+      }
     },
     {
       "from": "market power reason columns potential loss in EUR",
@@ -486,13 +1459,59 @@
       "description": "the own default sorting of the table of the market power reasons, the biggest potential loss on top",
       "from": "market power reason",
       "verb": "has a",
-      "to": "table sort"
+      "to": "table sort",
+      "translations": {
+        "de": {
+          "name": "Sortierung der Ursachen der Marktmacht",
+          "description": "die eigene Standardsortierung der Tabelle der Ursachen der Marktmacht, der größte potenzielle Verlust oben"
+        },
+        "it": {
+          "name": "ordinamento dei motivi del potere di mercato",
+          "description": "l'ordinamento predefinito proprio della tabella dei motivi del potere di mercato, con la perdita potenziale maggiore in cima"
+        },
+        "fr": {
+          "name": "tri des raisons du pouvoir de marché",
+          "description": "le tri par défaut propre au tableau des raisons du pouvoir de marché, la plus grande perte potentielle en haut"
+        },
+        "es": {
+          "name": "ordenación de los motivos del poder de mercado",
+          "description": "la ordenación predeterminada propia de la tabla de los motivos del poder de mercado, con la mayor pérdida potencial arriba"
+        },
+        "zh": {
+          "name": "市场支配力成因排序",
+          "description": "市场支配力成因表格的专属默认排序，潜在损失最大者位于顶部"
+        },
+        "ar": {
+          "name": "فرز مسببات القوة السوقية",
+          "description": "الفرز الافتراضي الخاص بجدول مسببات القوة السوقية، مع أكبر خسارة محتملة في الأعلى"
+        }
+      }
     },
     {
       "name": "market power reason sort numeric descending of potential loss in EUR",
       "from": "market power reason sort",
       "verb": "has a",
-      "to": "numeric descending of potential loss in EUR"
+      "to": "numeric descending of potential loss in EUR",
+      "translations": {
+        "de": {
+          "name": "Sortierung der Ursachen der Marktmacht numerisch absteigend nach potenziellem Verlust in EUR"
+        },
+        "it": {
+          "name": "ordinamento dei motivi del potere di mercato numerico decrescente per perdita potenziale in EUR"
+        },
+        "fr": {
+          "name": "tri des raisons du pouvoir de marché numérique décroissant selon la perte potentielle en EUR"
+        },
+        "es": {
+          "name": "ordenación de los motivos del poder de mercado numérica descendente por pérdida potencial en EUR"
+        },
+        "zh": {
+          "name": "市场支配力成因按以 EUR 计潜在损失数值降序排序"
+        },
+        "ar": {
+          "name": "فرز تنازلي رقمي لمسببات القوة السوقية حسب الخسارة المحتملة بـ EUR"
+        }
+      }
     },
     {
       "name": "union (political)",
@@ -512,50 +1531,284 @@
     {
       "name": "De Loecker, Eeckhout & Unger (2020)",
       "description": "De Loecker, J., Eeckhout, J., Unger, G. (2020): The Rise of Market Power and the Macroeconomic Implications. Quarterly Journal of Economics 135(2), 561-644. Firm-level data of the US economy since 1955: the aggregate (sales-weighted) markup rises from 21 percent above the marginal cost in 1980 to 61 percent above the marginal cost in 2016, driven by the upper tail while the median markup is unchanged; the average profit rate rises from close to 1 percent in 1980 to around 8 percent in 2016.",
-      "doi": "10.1093/qje/qjz041"
+      "doi": "10.1093/qje/qjz041",
+      "translations": {
+        "de": {
+          "name": "De Loecker, Eeckhout & Unger (2020)",
+          "description": "De Loecker, J., Eeckhout, J., Unger, G. (2020): The Rise of Market Power and the Macroeconomic Implications. Quarterly Journal of Economics 135(2), 561-644. Unternehmensdaten der US-Wirtschaft seit 1955: Der aggregierte (umsatzgewichtete) Preisaufschlag steigt von 21 Prozent über den Grenzkosten im Jahr 1980 auf 61 Prozent über den Grenzkosten im Jahr 2016, getrieben vom oberen Rand, während der Median-Preisaufschlag unverändert bleibt; die durchschnittliche Gewinnrate steigt von knapp 1 Prozent im Jahr 1980 auf rund 8 Prozent im Jahr 2016."
+        },
+        "it": {
+          "name": "De Loecker, Eeckhout & Unger (2020)",
+          "description": "De Loecker, J., Eeckhout, J., Unger, G. (2020): The Rise of Market Power and the Macroeconomic Implications. Quarterly Journal of Economics 135(2), 561-644. Dati a livello di impresa dell'economia statunitense dal 1955: il ricarico aggregato (ponderato per le vendite) sale dal 21 per cento sopra il costo marginale nel 1980 al 61 per cento sopra il costo marginale nel 2016, trainato dalla coda superiore mentre il ricarico mediano resta invariato; il tasso di profitto medio sale da quasi l'1 per cento nel 1980 a circa l'8 per cento nel 2016."
+        },
+        "fr": {
+          "name": "De Loecker, Eeckhout & Unger (2020)",
+          "description": "De Loecker, J., Eeckhout, J., Unger, G. (2020) : The Rise of Market Power and the Macroeconomic Implications. Quarterly Journal of Economics 135(2), 561-644. Données au niveau des entreprises de l'économie américaine depuis 1955 : la marge agrégée (pondérée par les ventes) passe de 21 pour cent au-dessus du coût marginal en 1980 à 61 pour cent au-dessus du coût marginal en 2016, tirée par la queue supérieure tandis que la marge médiane reste inchangée ; le taux de bénéfice moyen passe de près de 1 pour cent en 1980 à environ 8 pour cent en 2016."
+        },
+        "es": {
+          "name": "De Loecker, Eeckhout & Unger (2020)",
+          "description": "De Loecker, J., Eeckhout, J., Unger, G. (2020): The Rise of Market Power and the Macroeconomic Implications. Quarterly Journal of Economics 135(2), 561-644. Datos a nivel de empresa de la economía estadounidense desde 1955: el margen agregado (ponderado por las ventas) sube del 21 por ciento por encima del coste marginal en 1980 al 61 por ciento por encima del coste marginal en 2016, impulsado por la cola superior mientras que el margen mediano no cambia; la tasa de beneficio media sube de cerca del 1 por ciento en 1980 a alrededor del 8 por ciento en 2016."
+        },
+        "zh": {
+          "name": "De Loecker, Eeckhout & Unger (2020)",
+          "description": "De Loecker, J., Eeckhout, J., Unger, G. (2020)：The Rise of Market Power and the Macroeconomic Implications。Quarterly Journal of Economics 135(2), 561-644。1955 年以来美国经济的企业层面数据：总体（按销售额加权）加价从 1980 年高于边际成本 21% 上升到 2016 年高于边际成本 61%，由上尾推动，而加价中位数保持不变；平均利润率从 1980 年的接近 1% 上升到 2016 年的约 8%。"
+        },
+        "ar": {
+          "name": "De Loecker, Eeckhout & Unger (2020)",
+          "description": "De Loecker, J., Eeckhout, J., Unger, G. (2020): The Rise of Market Power and the Macroeconomic Implications. Quarterly Journal of Economics 135(2), 561-644. بيانات على مستوى الشركات للاقتصاد الأمريكي منذ عام 1955: يرتفع هامش الربح الإجمالي (المرجح بالمبيعات) من 21 في المئة فوق التكلفة الحدية في عام 1980 إلى 61 في المئة فوق التكلفة الحدية في عام 2016، مدفوعًا بالطرف الأعلى بينما يبقى هامش الربح الوسيط دون تغيير؛ ويرتفع متوسط معدل الربح من نحو 1 في المئة في عام 1980 إلى حوالي 8 في المئة في عام 2016."
+        }
+      }
     },
     {
       "name": "De Loecker & Eeckhout (2020) Global Market Power",
       "description": "De Loecker, J., Eeckhout, J. (2020): Global Market Power. Working paper of 13 May 2020 (first circulated as NBER Working Paper 24768, June 2018), not peer reviewed. Financial statements of over 70'000 firms in 134 countries: the aggregate global markup rises from close to 1.15 in 1980 to around 1.6 in 2016; Table 1 states the markup of 2016 of the global aggregate 1.61, the United States 1.84, Germany 1.35, France 1.51, the United Kingdom 1.68, Switzerland 2.72, Japan 1.33 and China 1.40.",
       "url": "https://crei.cat/wp-content/uploads/2020/10/GLOBAL.pdf",
-      "type": "PDF"
+      "type": "PDF",
+      "translations": {
+        "de": {
+          "name": "De Loecker & Eeckhout (2020) Global Market Power",
+          "description": "De Loecker, J., Eeckhout, J. (2020): Global Market Power. Arbeitspapier vom 13. Mai 2020 (erstmals verbreitet als NBER Working Paper 24768, Juni 2018), nicht begutachtet. Jahresabschlüsse von über 70.000 Unternehmen in 134 Ländern: Der aggregierte globale Preisaufschlag steigt von knapp 1,15 im Jahr 1980 auf rund 1,6 im Jahr 2016; Tabelle 1 nennt den Preisaufschlag von 2016 für das globale Aggregat mit 1,61, die Vereinigten Staaten 1,84, Deutschland 1,35, Frankreich 1,51, das Vereinigte Königreich 1,68, die Schweiz 2,72, Japan 1,33 und China 1,40."
+        },
+        "it": {
+          "name": "De Loecker & Eeckhout (2020) Global Market Power",
+          "description": "De Loecker, J., Eeckhout, J. (2020): Global Market Power. Documento di lavoro del 13 maggio 2020 (diffuso per la prima volta come NBER Working Paper 24768, giugno 2018), non sottoposto a revisione paritaria. Bilanci di oltre 70.000 imprese in 134 paesi: il ricarico globale aggregato sale da quasi 1,15 nel 1980 a circa 1,6 nel 2016; la tabella 1 indica il ricarico del 2016 dell'aggregato globale 1,61, degli Stati Uniti 1,84, della Germania 1,35, della Francia 1,51, del Regno Unito 1,68, della Svizzera 2,72, del Giappone 1,33 e della Cina 1,40."
+        },
+        "fr": {
+          "name": "De Loecker & Eeckhout (2020) Global Market Power",
+          "description": "De Loecker, J., Eeckhout, J. (2020) : Global Market Power. Document de travail du 13 mai 2020 (diffusé pour la première fois comme NBER Working Paper 24768, juin 2018), non évalué par les pairs. États financiers de plus de 70 000 entreprises dans 134 pays : la marge mondiale agrégée passe de près de 1,15 en 1980 à environ 1,6 en 2016 ; le tableau 1 indique la marge de 2016 de l'agrégat mondial 1,61, des États-Unis 1,84, de l'Allemagne 1,35, de la France 1,51, du Royaume-Uni 1,68, de la Suisse 2,72, du Japon 1,33 et de la Chine 1,40."
+        },
+        "es": {
+          "name": "De Loecker & Eeckhout (2020) Global Market Power",
+          "description": "De Loecker, J., Eeckhout, J. (2020): Global Market Power. Documento de trabajo del 13 de mayo de 2020 (difundido por primera vez como NBER Working Paper 24768, junio de 2018), no revisado por pares. Estados financieros de más de 70 000 empresas en 134 países: el margen global agregado sube de cerca de 1,15 en 1980 a alrededor de 1,6 en 2016; la tabla 1 indica el margen de 2016 del agregado mundial 1,61, Estados Unidos 1,84, Alemania 1,35, Francia 1,51, el Reino Unido 1,68, Suiza 2,72, Japón 1,33 y China 1,40."
+        },
+        "zh": {
+          "name": "De Loecker & Eeckhout (2020) Global Market Power",
+          "description": "De Loecker, J., Eeckhout, J. (2020)：Global Market Power。2020 年 5 月 13 日的工作论文（最初以 NBER Working Paper 24768 于 2018 年 6 月发布），未经同行评审。134 个国家 70,000 多家企业的财务报表：全球总体加价从 1980 年的接近 1.15 上升到 2016 年的约 1.6；表 1 列出 2016 年的加价：全球总体 1.61，美国 1.84，德国 1.35，法国 1.51，英国 1.68，瑞士 2.72，日本 1.33，中国 1.40。"
+        },
+        "ar": {
+          "name": "De Loecker & Eeckhout (2020) Global Market Power",
+          "description": "De Loecker, J., Eeckhout, J. (2020): Global Market Power. ورقة عمل بتاريخ 13 مايو 2020 (عُممت أول مرة بوصفها NBER Working Paper 24768، يونيو 2018)، غير محكَّمة من الأقران. القوائم المالية لأكثر من 70,000 شركة في 134 بلدًا: يرتفع هامش الربح العالمي الإجمالي من نحو 1.15 في عام 1980 إلى حوالي 1.6 في عام 2016؛ ويذكر الجدول 1 هامش الربح لعام 2016 للمجموع العالمي 1.61، والولايات المتحدة 1.84، وألمانيا 1.35، وفرنسا 1.51، والمملكة المتحدة 1.68، وسويسرا 2.72، واليابان 1.33، والصين 1.40."
+        }
+      }
     },
     {
       "name": "Baqaee & Farhi (2020)",
       "description": "Baqaee, D. R., Farhi, E. (2020): Productivity and Misallocation in General Equilibrium. Quarterly Journal of Economics 135(1), 105-163. Abstract: eliminating the misallocation resulting from the large and dispersed markups estimated in the US data would raise the aggregate TFP by about 15 percent, two orders of magnitude more than the 0.1 percent estimate of Harberger (1954); the authors state that these numbers should be interpreted with care since the data is imperfect and requires substantial imputation. Figure taken from the abstract of the NBER Working Paper 24007, revised October 2020.",
-      "doi": "10.1093/qje/qjz030"
+      "doi": "10.1093/qje/qjz030",
+      "translations": {
+        "de": {
+          "name": "Baqaee & Farhi (2020)",
+          "description": "Baqaee, D. R., Farhi, E. (2020): Productivity and Misallocation in General Equilibrium. Quarterly Journal of Economics 135(1), 105-163. Zusammenfassung: Die Beseitigung der Fehlallokation infolge der großen und gestreuten Preisaufschläge, die in den US-Daten geschätzt werden, würde die aggregierte TFP um etwa 15 Prozent erhöhen, zwei Größenordnungen mehr als die Schätzung von 0,1 Prozent von Harberger (1954); die Autoren betonen, dass diese Zahlen mit Vorsicht zu interpretieren sind, da die Daten unvollkommen sind und erhebliche Imputationen erfordern. Zahl aus der Zusammenfassung des NBER Working Paper 24007, überarbeitet im Oktober 2020."
+        },
+        "it": {
+          "name": "Baqaee & Farhi (2020)",
+          "description": "Baqaee, D. R., Farhi, E. (2020): Productivity and Misallocation in General Equilibrium. Quarterly Journal of Economics 135(1), 105-163. Abstract: eliminare l'errata allocazione derivante dai ricarichi elevati e dispersi stimati nei dati statunitensi aumenterebbe la PTF aggregata di circa il 15 per cento, due ordini di grandezza in più rispetto alla stima dello 0,1 per cento di Harberger (1954); gli autori affermano che questi numeri vanno interpretati con cautela poiché i dati sono imperfetti e richiedono un'imputazione sostanziale. Dato tratto dall'abstract del NBER Working Paper 24007, rivisto nell'ottobre 2020."
+        },
+        "fr": {
+          "name": "Baqaee & Farhi (2020)",
+          "description": "Baqaee, D. R., Farhi, E. (2020) : Productivity and Misallocation in General Equilibrium. Quarterly Journal of Economics 135(1), 105-163. Résumé : éliminer la mauvaise allocation résultant des marges élevées et dispersées estimées dans les données américaines augmenterait la PGF agrégée d'environ 15 pour cent, deux ordres de grandeur de plus que l'estimation de 0,1 pour cent de Harberger (1954) ; les auteurs indiquent que ces chiffres doivent être interprétés avec prudence, car les données sont imparfaites et nécessitent une imputation substantielle. Chiffre tiré du résumé du NBER Working Paper 24007, révisé en octobre 2020."
+        },
+        "es": {
+          "name": "Baqaee & Farhi (2020)",
+          "description": "Baqaee, D. R., Farhi, E. (2020): Productivity and Misallocation in General Equilibrium. Quarterly Journal of Economics 135(1), 105-163. Resumen: eliminar la mala asignación resultante de los márgenes grandes y dispersos estimados en los datos de EE. UU. elevaría la PTF agregada en un 15 por ciento aproximadamente, dos órdenes de magnitud más que la estimación del 0,1 por ciento de Harberger (1954); los autores señalan que estas cifras deben interpretarse con cautela, ya que los datos son imperfectos y requieren una imputación considerable. Cifra tomada del resumen del NBER Working Paper 24007, revisado en octubre de 2020."
+        },
+        "zh": {
+          "name": "Baqaee & Farhi (2020)",
+          "description": "Baqaee, D. R., Farhi, E. (2020)：Productivity and Misallocation in General Equilibrium。Quarterly Journal of Economics 135(1), 105-163。摘要：消除美国数据中估计的大而分散的加价所造成的错配，将使总体全要素生产率提高约 15%，比 Harberger (1954) 0.1% 的估计高出两个数量级；作者指出，由于数据不完善且需要大量插补，应谨慎解读这些数字。数字取自 NBER Working Paper 24007 的摘要，2020 年 10 月修订。"
+        },
+        "ar": {
+          "name": "Baqaee & Farhi (2020)",
+          "description": "Baqaee, D. R., Farhi, E. (2020): Productivity and Misallocation in General Equilibrium. Quarterly Journal of Economics 135(1), 105-163. الملخص: من شأن إزالة سوء التخصيص الناتج عن هوامش الربح الكبيرة والمتفاوتة المقدرة في البيانات الأمريكية أن ترفع إنتاجية العوامل الكلية الإجمالية بنحو 15 في المئة، أي أكثر بمرتبتين من حيث الحجم من تقدير Harberger (1954) البالغ 0.1 في المئة؛ ويذكر المؤلفان أنه ينبغي تفسير هذه الأرقام بحذر لأن البيانات غير كاملة وتتطلب قدرًا كبيرًا من الاحتساب. الرقم مأخوذ من ملخص NBER Working Paper 24007، المنقح في أكتوبر 2020."
+        }
+      }
     },
     {
       "name": "Edmond, Midrigan & Xu (2018)",
       "description": "Edmond, C., Midrigan, V., Xu, D. Y. (2018): How Costly Are Markups? NBER Working Paper 24800, July 2018; published in the Journal of Political Economy 131(7), 1619-1675 (2023), whose figures may differ. Model calibrated to the US data: in the benchmark with an aggregate markup of 1.15 the representative consumer would gain 7.5 percent in consumption-equivalent terms from the removal of all markup distortions; with the cost-weighted Compustat markup of 1.25 the gain is 18.6 percent, which the authors see as an upper bound.",
-      "doi": "10.3386/w24800"
+      "doi": "10.3386/w24800",
+      "translations": {
+        "de": {
+          "name": "Edmond, Midrigan & Xu (2018)",
+          "description": "Edmond, C., Midrigan, V., Xu, D. Y. (2018): How Costly Are Markups? NBER Working Paper 24800, Juli 2018; veröffentlicht im Journal of Political Economy 131(7), 1619-1675 (2023), dessen Zahlen abweichen können. Auf die US-Daten kalibriertes Modell: Im Referenzfall mit einem aggregierten Preisaufschlag von 1,15 würde der repräsentative Konsument durch die Beseitigung aller Verzerrungen durch Preisaufschläge 7,5 Prozent in Konsumäquivalenten gewinnen; mit dem kostengewichteten Compustat-Preisaufschlag von 1,25 beträgt der Gewinn 18,6 Prozent, den die Autoren als Obergrenze sehen."
+        },
+        "it": {
+          "name": "Edmond, Midrigan & Xu (2018)",
+          "description": "Edmond, C., Midrigan, V., Xu, D. Y. (2018): How Costly Are Markups? NBER Working Paper 24800, luglio 2018; pubblicato nel Journal of Political Economy 131(7), 1619-1675 (2023), i cui dati possono differire. Modello calibrato sui dati statunitensi: nello scenario di riferimento con un ricarico aggregato di 1,15 il consumatore rappresentativo guadagnerebbe il 7,5 per cento in termini di consumo equivalente dall'eliminazione di tutte le distorsioni da ricarico; con il ricarico Compustat ponderato per i costi di 1,25 il guadagno è del 18,6 per cento, che gli autori considerano un limite superiore."
+        },
+        "fr": {
+          "name": "Edmond, Midrigan & Xu (2018)",
+          "description": "Edmond, C., Midrigan, V., Xu, D. Y. (2018) : How Costly Are Markups? NBER Working Paper 24800, juillet 2018 ; publié dans le Journal of Political Economy 131(7), 1619-1675 (2023), dont les chiffres peuvent différer. Modèle calibré sur les données américaines : dans le scénario de référence avec une marge agrégée de 1,15, le consommateur représentatif gagnerait 7,5 pour cent en équivalent consommation grâce à la suppression de toutes les distorsions de marge ; avec la marge Compustat pondérée par les coûts de 1,25, le gain est de 18,6 pour cent, ce que les auteurs considèrent comme une borne supérieure."
+        },
+        "es": {
+          "name": "Edmond, Midrigan & Xu (2018)",
+          "description": "Edmond, C., Midrigan, V., Xu, D. Y. (2018): How Costly Are Markups? NBER Working Paper 24800, julio de 2018; publicado en el Journal of Political Economy 131(7), 1619-1675 (2023), cuyas cifras pueden diferir. Modelo calibrado con los datos de EE. UU.: en el escenario de referencia con un margen agregado de 1,15, el consumidor representativo ganaría un 7,5 por ciento en términos de consumo equivalente con la eliminación de todas las distorsiones de margen; con el margen de Compustat ponderado por costes de 1,25 la ganancia es del 18,6 por ciento, que los autores consideran un límite superior."
+        },
+        "zh": {
+          "name": "Edmond, Midrigan & Xu (2018)",
+          "description": "Edmond, C., Midrigan, V., Xu, D. Y. (2018)：How Costly Are Markups? NBER Working Paper 24800，2018 年 7 月；发表于 Journal of Political Economy 131(7), 1619-1675 (2023)，其数字可能有所不同。根据美国数据校准的模型：在总体加价为 1.15 的基准情形中，消除所有加价扭曲可使代表性消费者获得以消费等价计 7.5% 的收益；采用按成本加权的 Compustat 加价 1.25 时，收益为 18.6%，作者将其视为上限。"
+        },
+        "ar": {
+          "name": "Edmond, Midrigan & Xu (2018)",
+          "description": "Edmond, C., Midrigan, V., Xu, D. Y. (2018): How Costly Are Markups? NBER Working Paper 24800، يوليو 2018؛ نُشرت في Journal of Political Economy 131(7), 1619-1675 (2023)، وقد تختلف أرقامها. نموذج معايَر على البيانات الأمريكية: في السيناريو المرجعي بهامش ربح إجمالي قدره 1.15، يكسب المستهلك التمثيلي 7.5 في المئة بمكافئ الاستهلاك من إزالة جميع تشوهات هوامش الربح؛ ومع هامش ربح Compustat المرجح بالتكاليف البالغ 1.25 يبلغ المكسب 18.6 في المئة، وهو ما يعدّه المؤلفون حدًا أعلى."
+        }
+      }
     },
     {
       "name": "Barkai (2020)",
       "description": "Barkai, S. (2020): Declining Labor and Capital Shares. Journal of Finance 75(5), 2421-2463. US non-financial corporate sector over the past 30 years: the labour share declines by 10 percent and the capital share by 30 percent, while the profit share increases by more than 12 percentage points, worth over 1.1 trillion USD in 2014 or 14 thousand USD per employee; a decline of the competition is needed to explain the fall of both shares.",
-      "doi": "10.1111/jofi.12909"
+      "doi": "10.1111/jofi.12909",
+      "translations": {
+        "de": {
+          "name": "Barkai (2020)",
+          "description": "Barkai, S. (2020): Declining Labor and Capital Shares. Journal of Finance 75(5), 2421-2463. Nichtfinanzieller Unternehmenssektor der USA in den letzten 30 Jahren: Die Lohnquote sinkt um 10 Prozent und die Kapitalquote um 30 Prozent, während die Gewinnquote um mehr als 12 Prozentpunkte steigt, was 2014 über 1,1 Billionen USD oder 14 Tausend USD je Beschäftigten entspricht; ein Rückgang des Wettbewerbs ist nötig, um den Rückgang beider Quoten zu erklären."
+        },
+        "it": {
+          "name": "Barkai (2020)",
+          "description": "Barkai, S. (2020): Declining Labor and Capital Shares. Journal of Finance 75(5), 2421-2463. Settore delle società non finanziarie degli Stati Uniti negli ultimi 30 anni: la quota del lavoro diminuisce del 10 per cento e la quota del capitale del 30 per cento, mentre la quota dei profitti aumenta di oltre 12 punti percentuali, per un valore di oltre 1.100 miliardi di USD nel 2014 ovvero 14 mila USD per dipendente; per spiegare il calo di entrambe le quote è necessario un calo della concorrenza."
+        },
+        "fr": {
+          "name": "Barkai (2020)",
+          "description": "Barkai, S. (2020) : Declining Labor and Capital Shares. Journal of Finance 75(5), 2421-2463. Secteur des sociétés non financières des États-Unis au cours des 30 dernières années : la part du travail diminue de 10 pour cent et la part du capital de 30 pour cent, tandis que la part des bénéfices augmente de plus de 12 points de pourcentage, soit plus de 1,1 billion d'USD en 2014 ou 14 mille USD par salarié ; un recul de la concurrence est nécessaire pour expliquer la baisse des deux parts."
+        },
+        "es": {
+          "name": "Barkai (2020)",
+          "description": "Barkai, S. (2020): Declining Labor and Capital Shares. Journal of Finance 75(5), 2421-2463. Sector empresarial no financiero de EE. UU. en los últimos 30 años: la participación del trabajo disminuye un 10 por ciento y la participación del capital un 30 por ciento, mientras que la participación de los beneficios aumenta más de 12 puntos porcentuales, por un valor de más de 1,1 billones de USD en 2014 o 14 mil USD por empleado; se necesita un descenso de la competencia para explicar la caída de ambas participaciones."
+        },
+        "zh": {
+          "name": "Barkai (2020)",
+          "description": "Barkai, S. (2020)：Declining Labor and Capital Shares。Journal of Finance 75(5), 2421-2463。过去 30 年美国非金融企业部门：劳动份额下降 10%，资本份额下降 30%，而利润份额上升超过 12 个百分点，2014 年价值超过 1.1 万亿 USD，即每名雇员 1.4 万 USD；需要用竞争减弱来解释这两个份额的下降。"
+        },
+        "ar": {
+          "name": "Barkai (2020)",
+          "description": "Barkai, S. (2020): Declining Labor and Capital Shares. Journal of Finance 75(5), 2421-2463. قطاع الشركات غير المالية في الولايات المتحدة خلال الثلاثين عامًا الماضية: تنخفض حصة العمل بنسبة 10 في المئة وحصة رأس المال بنسبة 30 في المئة، بينما ترتفع حصة الأرباح بأكثر من 12 نقطة مئوية، بقيمة تزيد على 1.1 تريليون USD في عام 2014 أو 14 ألف USD لكل موظف؛ ولا بد من تراجع المنافسة لتفسير انخفاض الحصتين."
+        }
+      }
     },
     {
       "name": "Yeh, Macaluso & Hershbein (2022)",
       "description": "Yeh, C., Macaluso, C., Hershbein, B. (2022): Monopsony in the US Labor Market. American Economic Review 112(7), 2099-2138. Plant-level data of the US manufacturing (Annual Survey and Census of Manufactures 1976-2014): most plants operate in a monopsonistic environment with an average markdown of 1.53, i.e. a worker earns only 65 cents on the marginal dollar generated; the aggregate markdown fell from the late 1970s to the early 2000s and has been sharply increasing since.",
-      "doi": "10.1257/aer.20200025"
+      "doi": "10.1257/aer.20200025",
+      "translations": {
+        "de": {
+          "name": "Yeh, Macaluso & Hershbein (2022)",
+          "description": "Yeh, C., Macaluso, C., Hershbein, B. (2022): Monopsony in the US Labor Market. American Economic Review 112(7), 2099-2138. Betriebsdaten des verarbeitenden Gewerbes der USA (Annual Survey and Census of Manufactures 1976-2014): Die meisten Betriebe arbeiten in einem monopsonistischen Umfeld mit einem durchschnittlichen Abschlag von 1,53, d. h. ein Arbeitnehmer verdient nur 65 Cent je erwirtschaftetem Grenzdollar; der aggregierte Abschlag sank von den späten 1970er-Jahren bis zu den frühen 2000er-Jahren und steigt seitdem stark an."
+        },
+        "it": {
+          "name": "Yeh, Macaluso & Hershbein (2022)",
+          "description": "Yeh, C., Macaluso, C., Hershbein, B. (2022): Monopsony in the US Labor Market. American Economic Review 112(7), 2099-2138. Dati a livello di stabilimento dell'industria manifatturiera statunitense (Annual Survey and Census of Manufactures 1976-2014): la maggior parte degli stabilimenti opera in un contesto monopsonistico con un markdown medio di 1,53, ossia un lavoratore guadagna solo 65 centesimi per ogni dollaro marginale generato; il markdown aggregato è diminuito dalla fine degli anni '70 all'inizio degli anni 2000 ed è da allora in forte aumento."
+        },
+        "fr": {
+          "name": "Yeh, Macaluso & Hershbein (2022)",
+          "description": "Yeh, C., Macaluso, C., Hershbein, B. (2022) : Monopsony in the US Labor Market. American Economic Review 112(7), 2099-2138. Données au niveau des établissements de l'industrie manufacturière américaine (Annual Survey and Census of Manufactures 1976-2014) : la plupart des établissements opèrent dans un environnement monopsonistique avec un markdown moyen de 1,53, c.-à-d. qu'un travailleur ne gagne que 65 cents par dollar marginal généré ; le markdown agrégé a baissé de la fin des années 1970 au début des années 2000 et augmente fortement depuis."
+        },
+        "es": {
+          "name": "Yeh, Macaluso & Hershbein (2022)",
+          "description": "Yeh, C., Macaluso, C., Hershbein, B. (2022): Monopsony in the US Labor Market. American Economic Review 112(7), 2099-2138. Datos a nivel de planta de la industria manufacturera de EE. UU. (Annual Survey and Census of Manufactures 1976-2014): la mayoría de las plantas operan en un entorno monopsonístico con un markdown medio de 1,53, es decir, un trabajador gana solo 65 centavos por cada dólar marginal generado; el markdown agregado disminuyó desde finales de los años setenta hasta principios de los años 2000 y desde entonces aumenta fuertemente."
+        },
+        "zh": {
+          "name": "Yeh, Macaluso & Hershbein (2022)",
+          "description": "Yeh, C., Macaluso, C., Hershbein, B. (2022)：Monopsony in the US Labor Market。American Economic Review 112(7), 2099-2138。美国制造业的工厂层面数据（Annual Survey and Census of Manufactures 1976-2014）：大多数工厂处于买方垄断环境中，平均减成为 1.53，即工人每创造 1 边际美元只能挣得 65 美分；总体减成从 20 世纪 70 年代末至 21 世纪初有所下降，此后急剧上升。"
+        },
+        "ar": {
+          "name": "Yeh, Macaluso & Hershbein (2022)",
+          "description": "Yeh, C., Macaluso, C., Hershbein, B. (2022): Monopsony in the US Labor Market. American Economic Review 112(7), 2099-2138. بيانات على مستوى المصانع للصناعة التحويلية الأمريكية (Annual Survey and Census of Manufactures 1976-2014): تعمل معظم المصانع في بيئة احتكار شراء بهامش خفض متوسط قدره 1.53، أي أن العامل لا يكسب سوى 65 سنتًا عن كل دولار حدي يُولَّد؛ وانخفض هامش الخفض الإجمالي من أواخر السبعينيات إلى أوائل الألفية الثالثة، وهو يرتفع بشدة منذ ذلك الحين."
+        }
+      }
     },
     {
       "name": "Connor (2014) Price-Fixing Overcharges",
       "description": "Connor, J. M. (2014): Price-Fixing Overcharges: Revised 3rd Edition. SSRN working paper, Purdue University and American Antitrust Institute. Survey of more than 700 published economic studies and judicial decisions with 2'041 quantitative estimates of the overcharges of hard-core cartels: the median average long-run overcharge for all types of cartels over all time periods is 23.0 percent; the mean is at least 49 percent.",
-      "url": "https://www.competitionpolicyinternational.com/price-fixing-overcharges-revised-3rd-edition/"
+      "url": "https://www.competitionpolicyinternational.com/price-fixing-overcharges-revised-3rd-edition/",
+      "translations": {
+        "de": {
+          "name": "Connor (2014) Price-Fixing Overcharges",
+          "description": "Connor, J. M. (2014): Price-Fixing Overcharges: Revised 3rd Edition. SSRN-Arbeitspapier, Purdue University und American Antitrust Institute. Übersicht über mehr als 700 veröffentlichte ökonomische Studien und Gerichtsentscheidungen mit 2.041 quantitativen Schätzungen der Preisüberhöhungen von Hardcore-Kartellen: Der Median der durchschnittlichen langfristigen Preisüberhöhung für alle Kartellarten über alle Zeiträume beträgt 23,0 Prozent; der Mittelwert liegt bei mindestens 49 Prozent."
+        },
+        "it": {
+          "name": "Connor (2014) Price-Fixing Overcharges",
+          "description": "Connor, J. M. (2014): Price-Fixing Overcharges: Revised 3rd Edition. Documento di lavoro SSRN, Purdue University e American Antitrust Institute. Rassegna di oltre 700 studi economici pubblicati e decisioni giudiziarie con 2.041 stime quantitative dei sovrapprezzi dei cartelli hard-core: la mediana del sovrapprezzo medio di lungo periodo per tutti i tipi di cartello in tutti i periodi è del 23,0 per cento; la media è di almeno il 49 per cento."
+        },
+        "fr": {
+          "name": "Connor (2014) Price-Fixing Overcharges",
+          "description": "Connor, J. M. (2014) : Price-Fixing Overcharges: Revised 3rd Edition. Document de travail SSRN, Purdue University et American Antitrust Institute. Revue de plus de 700 études économiques publiées et décisions judiciaires avec 2 041 estimations quantitatives des surcoûts des cartels injustifiables : la médiane du surcoût moyen à long terme pour tous les types de cartels sur toutes les périodes est de 23,0 pour cent ; la moyenne est d'au moins 49 pour cent."
+        },
+        "es": {
+          "name": "Connor (2014) Price-Fixing Overcharges",
+          "description": "Connor, J. M. (2014): Price-Fixing Overcharges: Revised 3rd Edition. Documento de trabajo de SSRN, Purdue University y American Antitrust Institute. Revisión de más de 700 estudios económicos publicados y decisiones judiciales con 2 041 estimaciones cuantitativas de los sobreprecios de los cárteles intrínsecamente nocivos: la mediana del sobreprecio medio a largo plazo para todos los tipos de cárteles en todos los períodos es del 23,0 por ciento; la media es de al menos el 49 por ciento."
+        },
+        "zh": {
+          "name": "Connor (2014) Price-Fixing Overcharges",
+          "description": "Connor, J. M. (2014)：Price-Fixing Overcharges: Revised 3rd Edition。SSRN 工作论文，Purdue University 和 American Antitrust Institute。对 700 多项已发表的经济研究和司法判决的综述，包含 2,041 项关于核心卡特尔超额收费的定量估计：所有类型卡特尔在所有时期的平均长期超额收费的中位数为 23.0%；均值至少为 49%。"
+        },
+        "ar": {
+          "name": "Connor (2014) Price-Fixing Overcharges",
+          "description": "Connor, J. M. (2014): Price-Fixing Overcharges: Revised 3rd Edition. ورقة عمل SSRN، Purdue University وAmerican Antitrust Institute. مسح لأكثر من 700 دراسة اقتصادية منشورة وقرار قضائي مع 2,041 تقديرًا كميًا للزيادات السعرية للكارتلات الصلبة: يبلغ الوسيط لمتوسط الزيادة السعرية طويلة الأجل لجميع أنواع الكارتلات على مدى جميع الفترات الزمنية 23.0 في المئة؛ ويبلغ المتوسط 49 في المئة على الأقل."
+        }
+      }
     },
     {
       "name": "European Commission (2021) Cartel statistics",
       "description": "European Commission, DG Competition: Cartel statistics, last change 20 April 2021, copy of the Swedish Competition Authority. Fines imposed for cartel infringements under Article 101 TFEU, not adjusted for court judgments: EUR 8'307'828'000 in 2015-2019 and EUR 30'206'348'824 in 1990 to April 2021.",
       "url": "https://www.konkurrensverket.se/contentassets/39c14b07e9144364b56925d16dfb4619/statistics.pdf",
-      "type": "PDF"
+      "type": "PDF",
+      "translations": {
+        "de": {
+          "name": "European Commission (2021) Cartel statistics",
+          "description": "Europäische Kommission, GD Wettbewerb: Cartel statistics, letzte Änderung 20. April 2021, Kopie der schwedischen Wettbewerbsbehörde. Wegen Kartellverstößen nach Artikel 101 AEUV verhängte Geldbußen, nicht um Gerichtsurteile bereinigt: 8.307.828.000 EUR in 2015-2019 und 30.206.348.824 EUR von 1990 bis April 2021."
+        },
+        "it": {
+          "name": "European Commission (2021) Cartel statistics",
+          "description": "Commissione europea, DG Concorrenza: Cartel statistics, ultima modifica 20 aprile 2021, copia dell'Autorità svedese garante della concorrenza. Ammende inflitte per infrazioni in materia di cartelli ai sensi dell'articolo 101 TFUE, non rettificate per le sentenze dei tribunali: 8.307.828.000 EUR nel 2015-2019 e 30.206.348.824 EUR dal 1990 ad aprile 2021."
+        },
+        "fr": {
+          "name": "European Commission (2021) Cartel statistics",
+          "description": "Commission européenne, DG Concurrence : Cartel statistics, dernière modification le 20 avril 2021, copie de l'Autorité suédoise de la concurrence. Amendes infligées pour des infractions de cartel au titre de l'article 101 TFUE, non ajustées pour les décisions de justice : 8 307 828 000 EUR en 2015-2019 et 30 206 348 824 EUR de 1990 à avril 2021."
+        },
+        "es": {
+          "name": "European Commission (2021) Cartel statistics",
+          "description": "Comisión Europea, DG Competencia: Cartel statistics, última modificación 20 de abril de 2021, copia de la Autoridad Sueca de la Competencia. Multas impuestas por infracciones de cártel en virtud del artículo 101 del TFUE, no ajustadas por las sentencias judiciales: 8 307 828 000 EUR en 2015-2019 y 30 206 348 824 EUR desde 1990 hasta abril de 2021."
+        },
+        "zh": {
+          "name": "European Commission (2021) Cartel statistics",
+          "description": "欧盟委员会竞争总司：Cartel statistics，最后修改于 2021 年 4 月 20 日，瑞典竞争管理局的副本。根据《欧盟运作条约》第 101 条对卡特尔违法行为处以的罚款，未按法院判决调整：2015-2019 年为 8,307,828,000 EUR，1990 年至 2021 年 4 月为 30,206,348,824 EUR。"
+        },
+        "ar": {
+          "name": "European Commission (2021) Cartel statistics",
+          "description": "المفوضية الأوروبية، المديرية العامة للمنافسة: Cartel statistics، آخر تعديل في 20 أبريل 2021، نسخة لدى هيئة المنافسة السويدية. الغرامات المفروضة على مخالفات الكارتلات بموجب المادة 101 من معاهدة سير عمل الاتحاد الأوروبي، غير معدلة وفقًا لأحكام المحاكم: 8,307,828,000 EUR في 2015-2019 و30,206,348,824 EUR من 1990 حتى أبريل 2021."
+        }
+      }
     },
     {
       "name": "Gutiérrez & Philippon (2017)",
       "description": "Gutiérrez, G., Philippon, T. (2017): Investmentless Growth: An Empirical Investigation. Brookings Papers on Economic Activity, Fall 2017, from page 89, with the general discussion on page 190.The US business investment is weak relative to Tobin's Q since the early 2000s; the rise of the intangibles explains about one third of the drop in investment, while the concentration and the corporate governance explain the rest. In the general discussion of the paper Philippon states that, if the level of the markups is held fixed relative to some point in the past, capital and investment would be between 4 and 8 percent higher than the current levels.",
       "url": "https://www.brookings.edu/wp-content/uploads/2018/02/gutierreztextfa17bpea.pdf",
-      "type": "PDF"
+      "type": "PDF",
+      "translations": {
+        "de": {
+          "name": "Gutiérrez & Philippon (2017)",
+          "description": "Gutiérrez, G., Philippon, T. (2017): Investmentless Growth: An Empirical Investigation. Brookings Papers on Economic Activity, Herbst 2017, ab Seite 89, mit der allgemeinen Diskussion auf Seite 190. Die Unternehmensinvestitionen in den USA sind seit den frühen 2000er-Jahren im Verhältnis zu Tobins Q schwach; der Anstieg der immateriellen Werte erklärt etwa ein Drittel des Investitionsrückgangs, während die Konzentration und die Unternehmensführung den Rest erklären. In der allgemeinen Diskussion des Beitrags erklärt Philippon, dass Kapital und Investitionen zwischen 4 und 8 Prozent über dem heutigen Niveau lägen, wenn das Niveau der Preisaufschläge relativ zu einem Zeitpunkt in der Vergangenheit festgehalten würde."
+        },
+        "it": {
+          "name": "Gutiérrez & Philippon (2017)",
+          "description": "Gutiérrez, G., Philippon, T. (2017): Investmentless Growth: An Empirical Investigation. Brookings Papers on Economic Activity, autunno 2017, da pagina 89, con la discussione generale a pagina 190. Gli investimenti delle imprese statunitensi sono deboli rispetto alla Q di Tobin dall'inizio degli anni 2000; l'aumento dei beni immateriali spiega circa un terzo del calo degli investimenti, mentre la concentrazione e la governance societaria spiegano il resto. Nella discussione generale dell'articolo Philippon afferma che, se il livello dei ricarichi fosse mantenuto fisso rispetto a un momento del passato, il capitale e gli investimenti sarebbero tra il 4 e l'8 per cento più alti dei livelli attuali."
+        },
+        "fr": {
+          "name": "Gutiérrez & Philippon (2017)",
+          "description": "Gutiérrez, G., Philippon, T. (2017) : Investmentless Growth: An Empirical Investigation. Brookings Papers on Economic Activity, automne 2017, à partir de la page 89, avec la discussion générale à la page 190. L'investissement des entreprises américaines est faible par rapport au Q de Tobin depuis le début des années 2000 ; l'essor des actifs immatériels explique environ un tiers de la baisse de l'investissement, tandis que la concentration et la gouvernance d'entreprise expliquent le reste. Dans la discussion générale de l'article, Philippon indique que, si le niveau des marges était maintenu fixe par rapport à un moment du passé, le capital et l'investissement seraient de 4 à 8 pour cent plus élevés que les niveaux actuels."
+        },
+        "es": {
+          "name": "Gutiérrez & Philippon (2017)",
+          "description": "Gutiérrez, G., Philippon, T. (2017): Investmentless Growth: An Empirical Investigation. Brookings Papers on Economic Activity, otoño de 2017, desde la página 89, con la discusión general en la página 190. La inversión empresarial de EE. UU. es débil en relación con la Q de Tobin desde principios de los años 2000; el auge de los intangibles explica alrededor de un tercio de la caída de la inversión, mientras que la concentración y el gobierno corporativo explican el resto. En la discusión general del artículo, Philippon afirma que, si el nivel de los márgenes se mantuviera fijo respecto a algún momento del pasado, el capital y la inversión serían entre un 4 y un 8 por ciento más altos que los niveles actuales."
+        },
+        "zh": {
+          "name": "Gutiérrez & Philippon (2017)",
+          "description": "Gutiérrez, G., Philippon, T. (2017)：Investmentless Growth: An Empirical Investigation。Brookings Papers on Economic Activity，2017 年秋季，第 89 页起，一般性讨论见第 190 页。自 21 世纪初以来，美国企业投资相对于托宾 Q 偏弱；无形资产的兴起解释了投资下降的约三分之一，而集中度和公司治理解释了其余部分。在该论文的一般性讨论中，Philippon 指出，如果将加价水平固定在过去某一时点，资本和投资将比当前水平高出 4% 至 8%。"
+        },
+        "ar": {
+          "name": "Gutiérrez & Philippon (2017)",
+          "description": "Gutiérrez, G., Philippon, T. (2017): Investmentless Growth: An Empirical Investigation. Brookings Papers on Economic Activity، خريف 2017، ابتداءً من الصفحة 89، مع المناقشة العامة في الصفحة 190. إن استثمار الشركات الأمريكية ضعيف مقارنة بمؤشر Q لتوبين منذ أوائل الألفية الثالثة؛ ويفسر صعود الأصول غير الملموسة نحو ثلث انخفاض الاستثمار، بينما يفسر التركز وحوكمة الشركات الباقي. وفي المناقشة العامة للورقة يذكر Philippon أنه لو ثُبّت مستوى هوامش الربح عند نقطة ما في الماضي لكان رأس المال والاستثمار أعلى بنسبة تتراوح بين 4 و8 في المئة من المستويات الحالية."
+        }
+      }
     }
   ],
   "values": [

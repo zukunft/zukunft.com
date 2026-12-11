@@ -107,6 +107,8 @@ class sql
     const string THEN = 'THEN';
     const string THEN_MYSQL = ',';
     const string IS_NULL = 'IS NULL';
+    // FALSE and not NULL for an unknown condition, so that a following AND is skipped (sql_creator::where_language)
+    const string IS_TRUE = 'IS TRUE';
     // "= NULL" never matches, so a key part that may be null is compared with these
     const string NULL_SAFE_EQUAL = 'IS NOT DISTINCT FROM';
     const string NULL_SAFE_EQUAL_MYSQL = '<=>';

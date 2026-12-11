@@ -3460,6 +3460,8 @@
     \-- load_sql_translations - section for function load_sql_translations is expected to be load sql in /sandbox/sandbo
             x.php
     \-- save_translations - section for function save_translations is expected to be save in /sandbox/sandbox.php
+    \-- is_other_object_with_name - section for function is_other_object_with_name is expected to be info in /sandbox/sa
+            ndbox.php
     \-- translated_name_check_objects - section for function translated_name_check_objects not yet defined that it shoul
             d be translation in /sandbox/sandbox.php
     \-- verb_of_translated_name - section for function verb_of_translated_name not yet defined that it should be transla
@@ -8496,6 +8498,8 @@
     \-- outdated_pages - section for function outdated_pages not yet defined that it should be update in /html/pinned_pa
             ges.php
     \-- write - section for function write not yet defined that it should be update in /html/pinned_pages.php
+    \-- has_pinned_views - section for function has_pinned_views not yet defined that it should be config.yaml in /html/
+            pinned_pages.php
     \-- pinned_views - section for function pinned_views not yet defined that it should be config.yaml in /html/pinned_p
             ages.php
     \-- pinned_views_linked - section for function pinned_views_linked not yet defined that it should be config.yaml in 
@@ -12333,6 +12337,8 @@
         \-- pinned_pages - write the pages and remove the outdated ones; a page that cannot be written is reported with 
                 its path, so that
 \-- config.yaml
+    \-- has_pinned_views
+        \-- pinned_pages - @param string $file the configuration with the part of the start page e.g. files::CONFIG_YAML
     \-- pinned_views
         \-- pinned_pages - @param string $lan the code id of the language of the start page e.g. "de"
     \-- pinned_views_linked

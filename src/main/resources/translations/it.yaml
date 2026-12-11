@@ -1825,6 +1825,7 @@ messages:
   "could not write the file \"z$VarFileName$z\"": "Non è stato possibile scrivere il file \"z$VarFileName$z\""
   "could not read the file \"z$VarFileName$z\"": "Non è stato possibile leggere il file \"z$VarFileName$z\""
   "could not remove the file \"z$VarFileName$z\"": "Non è stato possibile eliminare il file \"z$VarFileName$z\""
+  "no pinned views found in the file \"z$VarFileName$z\"": "Nessuna vista fissata trovata nel file \"z$VarFileName$z\""
   "formula id is missing in the import message z$VarJsonText$z": "L'id della formula manca nel messaggio di importazione z$VarJsonText$z"
   "formula JSON is missing in the import message z$VarJsonText$z": "Il JSON della formula manca nel messaggio di importazione z$VarJsonText$z"
   "formula expression is missing in z$VarObjFormula$z": "L'espressione della formula manca in z$VarObjFormula$z"
@@ -2387,8 +2388,8 @@ messages:
   translation_name_used: "La traduzione \"z$VarObjName$z\" in z$VarLanguage$z non è stata salvata, perché \"z$VarObjNameCheck$z\" ha già questo nome in z$VarLanguage$z; usare un altro nome."
   # die Texte der statischen Startseite, deren englischer Text in config.yaml (startup) steht
   startup_welcome_text: "Benvenuti su zukunft.com. Questo sistema open source e open data potrebbe aiutare a evitare decisioni sbagliate grazie a dati strutturati. {intro} Questa prima versione {version} contiene già alcuni esempi:"
-  startup_intro_link: "Legga perché i numeri hanno bisogno di parole e come zukunft.com calcola con esse."
-  startup_search_text: "Usi il campo qui sotto per altre pagine di parole chiave, ma per il momento non si aspetti ancora un database completo. Se una parola chiave non viene trovata, può aggiungerla al database, ad es. sulla base di wikipedia, wikidata e altri sistemi, per usare più dati nei processi decisionali. Per poter modificare i dati, deve effettuare l'accesso."
+  startup_intro_link: "Faccia clic qui per maggiori dettagli."
+  startup_search_text: "Usi il campo qui sotto per altre pagine di parole chiave. {search} Per il momento non si aspetti ancora un database completo. Se una parola chiave non viene trovata, può aggiungerla al database, ad es. sulla base di wikipedia, wikidata e altri sistemi, per usare più dati nei processi decisionali. Per poter modificare i dati, deve effettuare l'accesso."
   startup_login_text: "Per poter modificare i dati in questa versione {version}, scelga"
   start_page_title: "zukunft.com - calcolare con le parole"
   start_page_search_placeholder: "ad es. decision, raking, global, problem, solution ..."

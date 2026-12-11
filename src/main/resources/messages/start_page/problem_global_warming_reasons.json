@@ -30,7 +30,33 @@
       "name": "heat"
     },
     {
-      "name": "temperature"
+      "name": "temperature",
+      "translations": {
+        "de": {
+          "name": "Temperatur",
+          "description": "Die Temperatur ist eine physikalische Größe, die die Wahrnehmung von Wärme und Kälte quantitativ ausdrückt."
+        },
+        "it": {
+          "name": "temperatura",
+          "description": "La temperatura è una grandezza fisica che esprime quantitativamente le percezioni di caldo e di freddo."
+        },
+        "fr": {
+          "name": "température",
+          "description": "La température est une grandeur physique qui exprime de manière quantitative les perceptions du chaud et du froid."
+        },
+        "es": {
+          "name": "temperatura",
+          "description": "La temperatura es una magnitud física que expresa cuantitativamente las percepciones de calor y frío."
+        },
+        "zh": {
+          "name": "温度",
+          "description": "温度是定量表示冷热感觉的物理量。"
+        },
+        "ar": {
+          "name": "درجة الحرارة",
+          "description": "درجة الحرارة كمية فيزيائية تعبّر كميًّا عن الإحساس بالسخونة والبرودة."
+        }
+      }
     },
     {
       "name": "mortality"
@@ -58,22 +84,146 @@
     },
     {
       "name": "sea",
-      "description": "the connected body of salt water that covers most of the Earth"
+      "description": "the connected body of salt water that covers most of the Earth",
+      "translations": {
+        "de": {
+          "name": "Meer",
+          "description": "die zusammenhängende Salzwassermasse, die den größten Teil der Erde bedeckt"
+        },
+        "it": {
+          "name": "mare",
+          "description": "la massa continua di acqua salata che ricopre la maggior parte della Terra"
+        },
+        "fr": {
+          "name": "mer",
+          "description": "la masse continue d'eau salée qui recouvre la plus grande partie de la Terre"
+        },
+        "es": {
+          "name": "mar (masa de agua)",
+          "description": "la masa continua de agua salada que cubre la mayor parte de la Tierra"
+        },
+        "zh": {
+          "name": "海",
+          "description": "覆盖地球大部分表面、彼此相连的咸水水体"
+        },
+        "ar": {
+          "name": "بحر",
+          "description": "المسطح المتصل من المياه المالحة الذي يغطي معظم الأرض"
+        }
+      }
     },
     {
-      "name": "level"
+      "name": "level",
+      "translations": {
+        "de": {
+          "name": "Niveau"
+        },
+        "it": {
+          "name": "livello"
+        },
+        "fr": {
+          "name": "niveau"
+        },
+        "es": {
+          "name": "nivel"
+        },
+        "zh": {
+          "name": "水平"
+        },
+        "ar": {
+          "name": "مستوى"
+        }
+      }
     },
     {
       "name": "rise",
-      "description": "an upward movement e.g. of the sea level"
+      "description": "an upward movement e.g. of the sea level",
+      "translations": {
+        "de": {
+          "name": "Anstieg",
+          "description": "eine Aufwärtsbewegung, z. B. des Meeresspiegels"
+        },
+        "it": {
+          "name": "innalzamento",
+          "description": "un movimento verso l'alto, ad es. del livello del mare"
+        },
+        "fr": {
+          "name": "élévation",
+          "description": "un mouvement vers le haut, p. ex. du niveau de la mer"
+        },
+        "es": {
+          "name": "subida",
+          "description": "un movimiento hacia arriba, p. ej. del nivel del mar"
+        },
+        "zh": {
+          "name": "上升",
+          "description": "向上的变动，例如海平面的上升"
+        },
+        "ar": {
+          "name": "ارتفاع",
+          "description": "حركة صعودية، مثلًا لمستوى سطح البحر"
+        }
+      }
     },
     {
       "name": "flood",
-      "description": "an overflow of water that submerges land that is usually dry"
+      "description": "an overflow of water that submerges land that is usually dry",
+      "translations": {
+        "de": {
+          "name": "Überschwemmung",
+          "description": "ein Übertreten von Wasser, das gewöhnlich trockenes Land überflutet"
+        },
+        "it": {
+          "name": "inondazione",
+          "description": "uno straripamento d'acqua che sommerge terre di solito asciutte"
+        },
+        "fr": {
+          "name": "inondation",
+          "description": "un débordement d'eau qui submerge des terres habituellement sèches"
+        },
+        "es": {
+          "name": "inundación",
+          "description": "un desbordamiento de agua que anega tierras normalmente secas"
+        },
+        "zh": {
+          "name": "洪水",
+          "description": "水漫溢而淹没通常干燥的土地"
+        },
+        "ar": {
+          "name": "فيضان",
+          "description": "طفح للمياه يغمر أرضًا تكون جافة عادةً"
+        }
+      }
     },
     {
       "name": "coastal",
-      "description": "on or near the coast"
+      "description": "on or near the coast",
+      "translations": {
+        "de": {
+          "name": "küstennah",
+          "description": "an oder nahe der Küste"
+        },
+        "it": {
+          "name": "costiero",
+          "description": "sulla costa o vicino alla costa"
+        },
+        "fr": {
+          "name": "côtier",
+          "description": "sur la côte ou près de la côte"
+        },
+        "es": {
+          "name": "costero",
+          "description": "en la costa o cerca de ella"
+        },
+        "zh": {
+          "name": "沿海",
+          "description": "在海岸上或靠近海岸"
+        },
+        "ar": {
+          "name": "ساحلي",
+          "description": "على الساحل أو بالقرب منه"
+        }
+      }
     },
     {
       "name": "person"
@@ -86,35 +236,211 @@
     },
     {
       "name": "crop",
-      "description": "a plant grown and harvested for food or other use e.g. maize, wheat or rice"
+      "description": "a plant grown and harvested for food or other use e.g. maize, wheat or rice",
+      "translations": {
+        "de": {
+          "name": "Kulturpflanze",
+          "description": "eine Pflanze, die für Nahrung oder eine andere Nutzung angebaut und geerntet wird, z. B. Mais, Weizen oder Reis"
+        },
+        "it": {
+          "name": "coltura",
+          "description": "una pianta coltivata e raccolta per l'alimentazione o per altri usi, ad es. mais, frumento o riso"
+        },
+        "fr": {
+          "name": "plante cultivée",
+          "description": "une plante cultivée et récoltée pour l'alimentation ou un autre usage, p. ex. le maïs, le blé ou le riz"
+        },
+        "es": {
+          "name": "cultivo",
+          "description": "una planta cultivada y cosechada para alimento u otro uso, p. ej. maíz, trigo o arroz"
+        },
+        "zh": {
+          "name": "作物",
+          "description": "为食用或其他用途而种植和收获的植物，例如玉米、小麦或水稻"
+        },
+        "ar": {
+          "name": "محصول",
+          "description": "نبات يُزرع ويُحصد للغذاء أو لاستخدام آخر، مثل الذرة أو القمح أو الأرز"
+        }
+      }
     },
     {
-      "name": "yield"
+      "name": "yield",
+      "translations": {
+        "de": {
+          "name": "Ertrag (Menge)"
+        },
+        "it": {
+          "name": "resa"
+        },
+        "fr": {
+          "name": "rendement (quantité)"
+        },
+        "es": {
+          "name": "rendimiento (cantidad)"
+        },
+        "zh": {
+          "name": "产量"
+        },
+        "ar": {
+          "name": "غلة"
+        }
+      }
     },
     {
       "name": "agricultural"
     },
     {
       "name": "migrant",
-      "description": "a person who moves away from the place of usual residence"
+      "description": "a person who moves away from the place of usual residence",
+      "translations": {
+        "de": {
+          "name": "Migrant",
+          "description": "eine Person, die von ihrem gewöhnlichen Wohnort wegzieht"
+        },
+        "it": {
+          "name": "migrante",
+          "description": "una persona che si sposta dal proprio luogo di residenza abituale"
+        },
+        "fr": {
+          "name": "migrant",
+          "description": "une personne qui quitte son lieu de résidence habituelle"
+        },
+        "es": {
+          "name": "migrante",
+          "description": "una persona que se traslada fuera de su lugar de residencia habitual"
+        },
+        "zh": {
+          "name": "移民",
+          "description": "离开其通常居住地的人"
+        },
+        "ar": {
+          "name": "مهاجر",
+          "description": "شخص ينتقل بعيدًا عن مكان إقامته المعتاد"
+        }
+      }
     },
     {
-      "name": "ecosystem"
+      "name": "ecosystem",
+      "translations": {
+        "de": {
+          "name": "Ökosystem",
+          "description": "eine Gemeinschaft von Organismen zusammen mit ihrer physischen Umwelt"
+        },
+        "it": {
+          "name": "ecosistema",
+          "description": "una comunità di organismi insieme al loro ambiente fisico"
+        },
+        "fr": {
+          "name": "écosystème",
+          "description": "une communauté d'organismes avec leur environnement physique"
+        },
+        "es": {
+          "name": "ecosistema",
+          "description": "una comunidad de organismos junto con su entorno físico"
+        },
+        "zh": {
+          "name": "生态系统",
+          "description": "生物群落及其所处的物理环境"
+        },
+        "ar": {
+          "name": "نظام بيئي",
+          "description": "مجتمع من الكائنات الحية مع بيئتها المادية"
+        }
+      }
     },
     {
       "name": "collapse",
-      "description": "a sudden breakdown of a system e.g. of the services an ecosystem provides"
+      "description": "a sudden breakdown of a system e.g. of the services an ecosystem provides",
+      "translations": {
+        "de": {
+          "name": "Zusammenbruch",
+          "description": "ein plötzliches Versagen eines Systems, z. B. der Leistungen, die ein Ökosystem erbringt"
+        },
+        "it": {
+          "name": "collasso",
+          "description": "un crollo improvviso di un sistema, ad es. dei servizi che un ecosistema fornisce"
+        },
+        "fr": {
+          "name": "effondrement",
+          "description": "une défaillance soudaine d'un système, p. ex. des services qu'un écosystème fournit"
+        },
+        "es": {
+          "name": "colapso",
+          "description": "un derrumbe repentino de un sistema, p. ej. de los servicios que presta un ecosistema"
+        },
+        "zh": {
+          "name": "崩溃",
+          "description": "一个系统的突然瓦解，例如生态系统所提供服务的瓦解"
+        },
+        "ar": {
+          "name": "انهيار",
+          "description": "تعطّل مفاجئ لنظام ما، مثلًا للخدمات التي يقدمها نظام بيئي"
+        }
+      }
     },
     {
       "name": "fishery",
-      "description": "the catching of fish and other seafood for food or sale"
+      "description": "the catching of fish and other seafood for food or sale",
+      "translations": {
+        "de": {
+          "name": "Fischerei",
+          "description": "der Fang von Fischen und anderen Meeresfrüchten als Nahrung oder zum Verkauf"
+        },
+        "it": {
+          "name": "pesca",
+          "description": "la cattura di pesci e altri frutti di mare per l'alimentazione o la vendita"
+        },
+        "fr": {
+          "name": "pêche",
+          "description": "la capture de poissons et d'autres produits de la mer pour l'alimentation ou la vente"
+        },
+        "es": {
+          "name": "pesca",
+          "description": "la captura de peces y otros mariscos para la alimentación o la venta"
+        },
+        "zh": {
+          "name": "渔业",
+          "description": "为食用或出售而捕捞鱼类和其他海产品"
+        },
+        "ar": {
+          "name": "مصايد الأسماك",
+          "description": "صيد الأسماك وغيرها من المأكولات البحرية للغذاء أو للبيع"
+        }
+      }
     },
     {
       "name": "revenue"
     },
     {
       "name": "tipping",
-      "description": "the passing of a threshold after which a system changes to another state by itself"
+      "description": "the passing of a threshold after which a system changes to another state by itself",
+      "translations": {
+        "de": {
+          "name": "Kippen",
+          "description": "das Überschreiten einer Schwelle, nach der ein System von selbst in einen anderen Zustand übergeht"
+        },
+        "it": {
+          "name": "ribaltamento",
+          "description": "il superamento di una soglia dopo la quale un sistema passa da solo a un altro stato"
+        },
+        "fr": {
+          "name": "basculement",
+          "description": "le franchissement d'un seuil après lequel un système passe de lui-même à un autre état"
+        },
+        "es": {
+          "name": "inflexión",
+          "description": "el paso de un umbral tras el cual un sistema cambia por sí solo a otro estado"
+        },
+        "zh": {
+          "name": "临界转变",
+          "description": "越过某个阈值后，系统自行转变为另一种状态"
+        },
+        "ar": {
+          "name": "تحول حرج",
+          "description": "تجاوز عتبة يتحول النظام بعدها من تلقاء نفسه إلى حالة أخرى"
+        }
+      }
     },
     {
       "name": "point"
@@ -126,7 +452,27 @@
       "name": "carbon"
     },
     {
-      "name": "increase"
+      "name": "increase",
+      "translations": {
+        "de": {
+          "name": "Erhöhung"
+        },
+        "it": {
+          "name": "incremento"
+        },
+        "fr": {
+          "name": "hausse"
+        },
+        "es": {
+          "name": "incremento"
+        },
+        "zh": {
+          "name": "提高"
+        },
+        "ar": {
+          "name": "زيادة"
+        }
+      }
     },
     {
       "name": "health"
@@ -174,10 +520,50 @@
       "name": "United States"
     },
     {
-      "name": "China"
+      "name": "China",
+      "translations": {
+        "de": {
+          "name": "China"
+        },
+        "it": {
+          "name": "Cina"
+        },
+        "fr": {
+          "name": "Chine"
+        },
+        "es": {
+          "name": "China"
+        },
+        "zh": {
+          "name": "中国"
+        },
+        "ar": {
+          "name": "الصين"
+        }
+      }
     },
     {
-      "name": "India"
+      "name": "India",
+      "translations": {
+        "de": {
+          "name": "Indien"
+        },
+        "it": {
+          "name": "India"
+        },
+        "fr": {
+          "name": "Inde"
+        },
+        "es": {
+          "name": "India"
+        },
+        "zh": {
+          "name": "印度"
+        },
+        "ar": {
+          "name": "الهند"
+        }
+      }
     },
     {
       "name": "Germany"
@@ -186,28 +572,188 @@
       "name": "Switzerland"
     },
     {
-      "name": "Japan"
+      "name": "Japan",
+      "translations": {
+        "de": {
+          "name": "Japan"
+        },
+        "it": {
+          "name": "Giappone"
+        },
+        "fr": {
+          "name": "Japon"
+        },
+        "es": {
+          "name": "Japón"
+        },
+        "zh": {
+          "name": "日本"
+        },
+        "ar": {
+          "name": "اليابان"
+        }
+      }
     },
     {
-      "name": "Brazil"
+      "name": "Brazil",
+      "translations": {
+        "de": {
+          "name": "Brasilien"
+        },
+        "it": {
+          "name": "Brasile"
+        },
+        "fr": {
+          "name": "Brésil"
+        },
+        "es": {
+          "name": "Brasil"
+        },
+        "zh": {
+          "name": "巴西"
+        },
+        "ar": {
+          "name": "البرازيل"
+        }
+      }
     },
     {
-      "name": "Indonesia"
+      "name": "Indonesia",
+      "translations": {
+        "de": {
+          "name": "Indonesien"
+        },
+        "it": {
+          "name": "Indonesia"
+        },
+        "fr": {
+          "name": "Indonésie"
+        },
+        "es": {
+          "name": "Indonesia"
+        },
+        "zh": {
+          "name": "印度尼西亚"
+        },
+        "ar": {
+          "name": "إندونيسيا"
+        }
+      }
     },
     {
-      "name": "Nigeria"
+      "name": "Nigeria",
+      "translations": {
+        "de": {
+          "name": "Nigeria"
+        },
+        "it": {
+          "name": "Nigeria"
+        },
+        "fr": {
+          "name": "Nigeria"
+        },
+        "es": {
+          "name": "Nigeria"
+        },
+        "zh": {
+          "name": "尼日利亚"
+        },
+        "ar": {
+          "name": "نيجيريا"
+        }
+      }
     },
     {
-      "name": "Bangladesh"
+      "name": "Bangladesh",
+      "translations": {
+        "de": {
+          "name": "Bangladesch"
+        },
+        "it": {
+          "name": "Bangladesh"
+        },
+        "fr": {
+          "name": "Bangladesh"
+        },
+        "es": {
+          "name": "Bangladés"
+        },
+        "zh": {
+          "name": "孟加拉国"
+        },
+        "ar": {
+          "name": "بنغلاديش"
+        }
+      }
     },
     {
-      "name": "Pakistan"
+      "name": "Pakistan",
+      "translations": {
+        "de": {
+          "name": "Pakistan"
+        },
+        "it": {
+          "name": "Pakistan"
+        },
+        "fr": {
+          "name": "Pakistan"
+        },
+        "es": {
+          "name": "Pakistán"
+        },
+        "zh": {
+          "name": "巴基斯坦"
+        },
+        "ar": {
+          "name": "باكستان"
+        }
+      }
     },
     {
-      "name": "Australia"
+      "name": "Australia",
+      "translations": {
+        "de": {
+          "name": "Australien"
+        },
+        "it": {
+          "name": "Australia"
+        },
+        "fr": {
+          "name": "Australie"
+        },
+        "es": {
+          "name": "Australia"
+        },
+        "zh": {
+          "name": "澳大利亚"
+        },
+        "ar": {
+          "name": "أستراليا"
+        }
+      }
     },
     {
-      "name": "Egypt"
+      "name": "Egypt",
+      "translations": {
+        "de": {
+          "name": "Ägypten"
+        },
+        "it": {
+          "name": "Egitto"
+        },
+        "fr": {
+          "name": "Égypte"
+        },
+        "es": {
+          "name": "Egipto"
+        },
+        "zh": {
+          "name": "埃及"
+        },
+        "ar": {
+          "name": "مصر"
+        }
+      }
     },
     {
       "name": "Vietnam",
@@ -221,35 +767,237 @@
           "name": "Q881",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Vietnam",
+          "description": "ein Land in Südostasien am östlichen Rand der Indochinesischen Halbinsel"
+        },
+        "it": {
+          "name": "Vietnam",
+          "description": "un paese del Sud-est asiatico sul margine orientale della penisola indocinese"
+        },
+        "fr": {
+          "name": "Viêt Nam",
+          "description": "un pays d'Asie du Sud-Est situé sur le bord oriental de la péninsule indochinoise"
+        },
+        "es": {
+          "name": "Vietnam",
+          "description": "un país del Sudeste Asiático en el borde oriental de la península de Indochina"
+        },
+        "zh": {
+          "name": "越南",
+          "description": "位于中南半岛东缘的东南亚国家"
+        },
+        "ar": {
+          "name": "فيتنام",
+          "description": "بلد في جنوب شرق آسيا على الحافة الشرقية لشبه جزيرة الهند الصينية"
+        }
+      }
     },
     {
       "name": "RCP8.5",
-      "description": "the representative concentration pathway with a radiative forcing of 8.5 W/m2 in 2100, a high emission scenario with about 4 to 5 °C of warming by 2100"
+      "description": "the representative concentration pathway with a radiative forcing of 8.5 W/m2 in 2100, a high emission scenario with about 4 to 5 °C of warming by 2100",
+      "translations": {
+        "de": {
+          "name": "RCP8.5",
+          "description": "der repräsentative Konzentrationspfad mit einem Strahlungsantrieb von 8,5 W/m2 im Jahr 2100, ein Szenario mit hohen Emissionen und einer Erwärmung von etwa 4 bis 5 °C bis 2100"
+        },
+        "it": {
+          "name": "RCP8.5",
+          "description": "il percorso rappresentativo di concentrazione con un forzante radiativo di 8,5 W/m2 nel 2100, uno scenario ad alte emissioni con un riscaldamento di circa 4-5 °C entro il 2100"
+        },
+        "fr": {
+          "name": "RCP8.5",
+          "description": "la trajectoire représentative de concentration avec un forçage radiatif de 8,5 W/m2 en 2100, un scénario à fortes émissions avec un réchauffement d'environ 4 à 5 °C d'ici 2100"
+        },
+        "es": {
+          "name": "RCP8.5",
+          "description": "la trayectoria de concentración representativa con un forzamiento radiativo de 8,5 W/m2 en 2100, un escenario de altas emisiones con un calentamiento de unos 4 a 5 °C para 2100"
+        },
+        "zh": {
+          "name": "RCP8.5",
+          "description": "2100年辐射强迫为8.5 W/m2的典型浓度路径，一种高排放情景，到2100年升温约4至5 °C"
+        },
+        "ar": {
+          "name": "RCP8.5",
+          "description": "مسار التركيز التمثيلي بتأثير إشعاعي قدره 8.5 W/m2 في عام 2100، وهو سيناريو انبعاثات مرتفعة مع احترار بنحو 4 إلى 5 °C بحلول عام 2100"
+        }
+      }
     },
     {
       "name": "RCP6.0",
-      "description": "the representative concentration pathway with a radiative forcing of 6.0 W/m2 in 2100, an intermediate emission scenario"
+      "description": "the representative concentration pathway with a radiative forcing of 6.0 W/m2 in 2100, an intermediate emission scenario",
+      "translations": {
+        "de": {
+          "name": "RCP6.0",
+          "description": "der repräsentative Konzentrationspfad mit einem Strahlungsantrieb von 6,0 W/m2 im Jahr 2100, ein Szenario mit mittleren Emissionen"
+        },
+        "it": {
+          "name": "RCP6.0",
+          "description": "il percorso rappresentativo di concentrazione con un forzante radiativo di 6,0 W/m2 nel 2100, uno scenario a emissioni intermedie"
+        },
+        "fr": {
+          "name": "RCP6.0",
+          "description": "la trajectoire représentative de concentration avec un forçage radiatif de 6,0 W/m2 en 2100, un scénario d'émissions intermédiaire"
+        },
+        "es": {
+          "name": "RCP6.0",
+          "description": "la trayectoria de concentración representativa con un forzamiento radiativo de 6,0 W/m2 en 2100, un escenario de emisiones intermedias"
+        },
+        "zh": {
+          "name": "RCP6.0",
+          "description": "2100年辐射强迫为6.0 W/m2的典型浓度路径，一种中等排放情景"
+        },
+        "ar": {
+          "name": "RCP6.0",
+          "description": "مسار التركيز التمثيلي بتأثير إشعاعي قدره 6.0 W/m2 في عام 2100، وهو سيناريو انبعاثات متوسطة"
+        }
+      }
     },
     {
       "name": "RCP2.6",
-      "description": "the representative concentration pathway with a radiative forcing of 2.6 W/m2 in 2100, a low emission scenario that keeps warming below about 2 °C"
+      "description": "the representative concentration pathway with a radiative forcing of 2.6 W/m2 in 2100, a low emission scenario that keeps warming below about 2 °C",
+      "translations": {
+        "de": {
+          "name": "RCP2.6",
+          "description": "der repräsentative Konzentrationspfad mit einem Strahlungsantrieb von 2,6 W/m2 im Jahr 2100, ein Szenario mit niedrigen Emissionen, das die Erwärmung unter etwa 2 °C hält"
+        },
+        "it": {
+          "name": "RCP2.6",
+          "description": "il percorso rappresentativo di concentrazione con un forzante radiativo di 2,6 W/m2 nel 2100, uno scenario a basse emissioni che mantiene il riscaldamento al di sotto di circa 2 °C"
+        },
+        "fr": {
+          "name": "RCP2.6",
+          "description": "la trajectoire représentative de concentration avec un forçage radiatif de 2,6 W/m2 en 2100, un scénario à faibles émissions qui maintient le réchauffement en dessous d'environ 2 °C"
+        },
+        "es": {
+          "name": "RCP2.6",
+          "description": "la trayectoria de concentración representativa con un forzamiento radiativo de 2,6 W/m2 en 2100, un escenario de bajas emisiones que mantiene el calentamiento por debajo de unos 2 °C"
+        },
+        "zh": {
+          "name": "RCP2.6",
+          "description": "2100年辐射强迫为2.6 W/m2的典型浓度路径，一种将升温控制在约2 °C以下的低排放情景"
+        },
+        "ar": {
+          "name": "RCP2.6",
+          "description": "مسار التركيز التمثيلي بتأثير إشعاعي قدره 2.6 W/m2 في عام 2100، وهو سيناريو انبعاثات منخفضة يُبقي الاحترار دون نحو 2 °C"
+        }
+      }
     },
     {
       "name": "2.6°C",
-      "description": "the scenario of a global warming of 2.6 °C above the pre-industrial level, the likely warming if the pledged mitigation is met (Swiss Re Institute 2021)"
+      "description": "the scenario of a global warming of 2.6 °C above the pre-industrial level, the likely warming if the pledged mitigation is met (Swiss Re Institute 2021)",
+      "translations": {
+        "de": {
+          "name": "2.6°C",
+          "description": "das Szenario einer globalen Erwärmung um 2,6 °C über dem vorindustriellen Niveau, die wahrscheinliche Erwärmung, wenn die zugesagte Emissionsminderung erreicht wird (Swiss Re Institute 2021)"
+        },
+        "it": {
+          "name": "2.6°C",
+          "description": "lo scenario di un riscaldamento globale di 2,6 °C rispetto al livello preindustriale, il riscaldamento probabile se la mitigazione promessa viene attuata (Swiss Re Institute 2021)"
+        },
+        "fr": {
+          "name": "2.6°C",
+          "description": "le scénario d'un réchauffement climatique de 2,6 °C au-dessus du niveau préindustriel, le réchauffement probable si l'atténuation promise est réalisée (Swiss Re Institute 2021)"
+        },
+        "es": {
+          "name": "2.6°C",
+          "description": "el escenario de un calentamiento global de 2,6 °C por encima del nivel preindustrial, el calentamiento probable si se cumple la mitigación comprometida (Swiss Re Institute 2021)"
+        },
+        "zh": {
+          "name": "2.6°C",
+          "description": "比工业化前水平高出2.6 °C的全球变暖情景，即兑现已承诺的减缓措施时可能出现的升温（Swiss Re Institute 2021）"
+        },
+        "ar": {
+          "name": "2.6°C",
+          "description": "سيناريو احترار عالمي بمقدار 2.6 °C فوق مستوى ما قبل الثورة الصناعية، وهو الاحترار المرجّح إذا تحقق التخفيف المتعهَّد به (Swiss Re Institute 2021)"
+        }
+      }
     },
     {
       "name": "3.2°C",
-      "description": "the severe scenario of a global warming of 3.2 °C above the pre-industrial level (Swiss Re Institute 2021)"
+      "description": "the severe scenario of a global warming of 3.2 °C above the pre-industrial level (Swiss Re Institute 2021)",
+      "translations": {
+        "de": {
+          "name": "3.2°C",
+          "description": "das schwere Szenario einer globalen Erwärmung um 3,2 °C über dem vorindustriellen Niveau (Swiss Re Institute 2021)"
+        },
+        "it": {
+          "name": "3.2°C",
+          "description": "lo scenario grave di un riscaldamento globale di 3,2 °C rispetto al livello preindustriale (Swiss Re Institute 2021)"
+        },
+        "fr": {
+          "name": "3.2°C",
+          "description": "le scénario sévère d'un réchauffement climatique de 3,2 °C au-dessus du niveau préindustriel (Swiss Re Institute 2021)"
+        },
+        "es": {
+          "name": "3.2°C",
+          "description": "el escenario grave de un calentamiento global de 3,2 °C por encima del nivel preindustrial (Swiss Re Institute 2021)"
+        },
+        "zh": {
+          "name": "3.2°C",
+          "description": "比工业化前水平高出3.2 °C的全球变暖严重情景（Swiss Re Institute 2021）"
+        },
+        "ar": {
+          "name": "3.2°C",
+          "description": "السيناريو الشديد لاحترار عالمي بمقدار 3.2 °C فوق مستوى ما قبل الثورة الصناعية (Swiss Re Institute 2021)"
+        }
+      }
     },
     {
       "name": "3°C",
-      "description": "the business as usual scenario of a global warming of 3 °C above the pre-industrial level by 2100 (Bilal & Känzig)"
+      "description": "the business as usual scenario of a global warming of 3 °C above the pre-industrial level by 2100 (Bilal & Känzig)",
+      "translations": {
+        "de": {
+          "name": "3°C",
+          "description": "das Business-as-usual-Szenario einer globalen Erwärmung um 3 °C über dem vorindustriellen Niveau bis 2100 (Bilal & Känzig)"
+        },
+        "it": {
+          "name": "3°C",
+          "description": "lo scenario business as usual di un riscaldamento globale di 3 °C rispetto al livello preindustriale entro il 2100 (Bilal & Känzig)"
+        },
+        "fr": {
+          "name": "3°C",
+          "description": "le scénario de statu quo d'un réchauffement climatique de 3 °C au-dessus du niveau préindustriel d'ici 2100 (Bilal & Känzig)"
+        },
+        "es": {
+          "name": "3°C",
+          "description": "el escenario tendencial de un calentamiento global de 3 °C por encima del nivel preindustrial para 2100 (Bilal & Känzig)"
+        },
+        "zh": {
+          "name": "3°C",
+          "description": "到2100年比工业化前水平高出3 °C的全球变暖照常情景（Bilal & Känzig）"
+        },
+        "ar": {
+          "name": "3°C",
+          "description": "سيناريو استمرار الوضع الراهن لاحترار عالمي بمقدار 3 °C فوق مستوى ما قبل الثورة الصناعية بحلول عام 2100 (Bilal & Känzig)"
+        }
+      }
     },
     {
       "name": "1961",
-      "type": "time"
+      "type": "time",
+      "translations": {
+        "de": {
+          "name": "1961"
+        },
+        "it": {
+          "name": "1961"
+        },
+        "fr": {
+          "name": "1961"
+        },
+        "es": {
+          "name": "1961"
+        },
+        "zh": {
+          "name": "1961"
+        },
+        "ar": {
+          "name": "1961"
+        }
+      }
     },
     {
       "name": "2000"
@@ -271,19 +1019,99 @@
     },
     {
       "name": "2050",
-      "type": "time"
+      "type": "time",
+      "translations": {
+        "de": {
+          "name": "2050"
+        },
+        "it": {
+          "name": "2050"
+        },
+        "fr": {
+          "name": "2050"
+        },
+        "es": {
+          "name": "2050"
+        },
+        "zh": {
+          "name": "2050"
+        },
+        "ar": {
+          "name": "2050"
+        }
+      }
     },
     {
       "name": "2098",
-      "type": "time"
+      "type": "time",
+      "translations": {
+        "de": {
+          "name": "2098"
+        },
+        "it": {
+          "name": "2098"
+        },
+        "fr": {
+          "name": "2098"
+        },
+        "es": {
+          "name": "2098"
+        },
+        "zh": {
+          "name": "2098"
+        },
+        "ar": {
+          "name": "2098"
+        }
+      }
     },
     {
       "name": "2099",
-      "type": "time"
+      "type": "time",
+      "translations": {
+        "de": {
+          "name": "2099"
+        },
+        "it": {
+          "name": "2099"
+        },
+        "fr": {
+          "name": "2099"
+        },
+        "es": {
+          "name": "2099"
+        },
+        "zh": {
+          "name": "2099"
+        },
+        "ar": {
+          "name": "2099"
+        }
+      }
     },
     {
       "name": "2100",
-      "type": "time"
+      "type": "time",
+      "translations": {
+        "de": {
+          "name": "2100"
+        },
+        "it": {
+          "name": "2100"
+        },
+        "fr": {
+          "name": "2100"
+        },
+        "es": {
+          "name": "2100"
+        },
+        "zh": {
+          "name": "2100"
+        },
+        "ar": {
+          "name": "2100"
+        }
+      }
     },
     {
       "name": "reason"
@@ -323,10 +1151,56 @@
     },
     {
       "name": "adaptation",
-      "description": "the change of how people live, work and build so that a changed environment causes less harm"
+      "description": "the change of how people live, work and build so that a changed environment causes less harm",
+      "translations": {
+        "de": {
+          "name": "Anpassung",
+          "description": "die Veränderung der Art, wie Menschen leben, arbeiten und bauen, damit eine veränderte Umwelt weniger Schaden verursacht"
+        },
+        "it": {
+          "name": "adattamento",
+          "description": "il cambiamento del modo in cui le persone vivono, lavorano e costruiscono, affinché un ambiente mutato causi meno danni"
+        },
+        "fr": {
+          "name": "adaptation",
+          "description": "le changement de la manière dont les gens vivent, travaillent et construisent, afin qu'un environnement modifié cause moins de dommages"
+        },
+        "es": {
+          "name": "adaptación",
+          "description": "el cambio en la forma en que las personas viven, trabajan y construyen para que un entorno cambiado cause menos daños"
+        },
+        "zh": {
+          "name": "适应",
+          "description": "改变人们生活、工作和建造的方式，使变化了的环境造成的危害更小"
+        },
+        "ar": {
+          "name": "تكيّف",
+          "description": "تغيير طريقة عيش الناس وعملهم وبنائهم بحيث تُسبّب البيئة المتغيرة ضررًا أقل"
+        }
+      }
     },
     {
-      "name": "table"
+      "name": "table",
+      "translations": {
+        "de": {
+          "name": "Tabelle"
+        },
+        "it": {
+          "name": "tabella"
+        },
+        "fr": {
+          "name": "tableau"
+        },
+        "es": {
+          "name": "tabla"
+        },
+        "zh": {
+          "name": "表格"
+        },
+        "ar": {
+          "name": "جدول"
+        }
+      }
     },
     {
       "name": "column"
@@ -379,6 +1253,26 @@
         "de": {
           "name": "BIP-Verlust",
           "description": "das Bruttoinlandsprodukt, das gegenüber einer Welt ohne die Ursache verloren geht, z. B. ohne die globale Erwärmung; als positive Zahl gespeichert"
+        },
+        "it": {
+          "name": "perdita di PIL",
+          "description": "il prodotto interno lordo che va perso rispetto a un mondo senza la causa, ad es. senza il riscaldamento globale; memorizzato come numero positivo"
+        },
+        "fr": {
+          "name": "perte de PIB",
+          "description": "le produit intérieur brut perdu par rapport à un monde sans la cause, p. ex. sans le réchauffement climatique ; enregistré comme nombre positif"
+        },
+        "es": {
+          "name": "pérdida de PIB",
+          "description": "el producto interior bruto que se pierde en comparación con un mundo sin la causa, p. ej. sin el calentamiento global; se almacena como número positivo"
+        },
+        "zh": {
+          "name": "国内生产总值损失",
+          "description": "与不存在该成因（例如没有全球变暖）的世界相比所损失的国内生产总值；以正数存储"
+        },
+        "ar": {
+          "name": "خسارة الناتج المحلي الإجمالي",
+          "description": "الناتج المحلي الإجمالي المفقود مقارنةً بعالم من دون السبب، مثلًا من دون الاحترار العالمي؛ يُخزَّن كرقم موجب"
         }
       }
     },
@@ -392,6 +1286,26 @@
         "de": {
           "name": "Veränderung des BIP pro Kopf",
           "description": "die Veränderung des BIP pro Person gegenüber einer Welt ohne die Ursache, z. B. ohne die globale Erwärmung; ein Verlust ist negativ"
+        },
+        "it": {
+          "name": "variazione del PIL pro capite",
+          "description": "la variazione del PIL per persona rispetto a un mondo senza la causa, ad es. senza il riscaldamento globale; una perdita è negativa"
+        },
+        "fr": {
+          "name": "variation du PIB par habitant",
+          "description": "la variation du PIB par personne par rapport à un monde sans la cause, p. ex. sans le réchauffement climatique ; une perte est négative"
+        },
+        "es": {
+          "name": "variación del PIB per cápita",
+          "description": "la variación del PIB por persona en comparación con un mundo sin la causa, p. ej. sin el calentamiento global; una pérdida es negativa"
+        },
+        "zh": {
+          "name": "人均国内生产总值变化",
+          "description": "与不存在该成因（例如没有全球变暖）的世界相比，人均国内生产总值的变化；损失为负值"
+        },
+        "ar": {
+          "name": "تغير نصيب الفرد من الناتج المحلي الإجمالي",
+          "description": "التغير في الناتج المحلي الإجمالي للفرد مقارنةً بعالم من دون السبب، مثلًا من دون الاحترار العالمي؛ تكون الخسارة سالبة"
         }
       }
     },
@@ -406,7 +1320,33 @@
       "from": "temperature",
       "verb": "can cause",
       "to": "mortality",
-      "description": "the deaths caused by a changed temperature, by heat and by cold together"
+      "description": "the deaths caused by a changed temperature, by heat and by cold together",
+      "translations": {
+        "de": {
+          "name": "temperaturbedingte Sterblichkeit",
+          "description": "die Todesfälle, die durch eine veränderte Temperatur verursacht werden, durch Hitze und Kälte zusammen"
+        },
+        "it": {
+          "name": "mortalità legata alla temperatura",
+          "description": "i decessi causati da una temperatura modificata, dal caldo e dal freddo insieme"
+        },
+        "fr": {
+          "name": "mortalité liée à la température",
+          "description": "les décès causés par une température modifiée, par la chaleur et par le froid ensemble"
+        },
+        "es": {
+          "name": "mortalidad relacionada con la temperatura",
+          "description": "las muertes causadas por un cambio de temperatura, por el calor y por el frío en conjunto"
+        },
+        "zh": {
+          "name": "温度相关死亡率",
+          "description": "温度变化造成的死亡，高温和低温造成的死亡合计"
+        },
+        "ar": {
+          "name": "وفيات مرتبطة بدرجة الحرارة",
+          "description": "الوفيات الناجمة عن تغير درجة الحرارة، بسبب الحر والبرد معًا"
+        }
+      }
     },
     {
       "name": "labour productivity",
@@ -436,45 +1376,197 @@
       "name": "working hour",
       "from": "hour",
       "verb": "kind of",
-      "to": "working"
+      "to": "working",
+      "translations": {
+        "de": {
+          "name": "Arbeitsstunde"
+        },
+        "it": {
+          "name": "ora lavorativa"
+        },
+        "fr": {
+          "name": "heure de travail"
+        },
+        "es": {
+          "name": "hora de trabajo"
+        },
+        "zh": {
+          "name": "工作小时"
+        },
+        "ar": {
+          "name": "ساعة عمل"
+        }
+      }
     },
     {
       "name": "working hour loss",
       "from": "loss",
       "verb": "of",
       "to": "working hour",
-      "description": "the share of the working hours that is lost to heat stress (ILO 2019)"
+      "description": "the share of the working hours that is lost to heat stress (ILO 2019)",
+      "translations": {
+        "de": {
+          "name": "Arbeitsstundenverlust",
+          "description": "der Anteil der Arbeitsstunden, der durch Hitzestress verloren geht (ILO 2019)"
+        },
+        "it": {
+          "name": "perdita di ore lavorative",
+          "description": "la quota delle ore lavorative persa a causa dello stress da calore (ILO 2019)"
+        },
+        "fr": {
+          "name": "perte d'heures de travail",
+          "description": "la part des heures de travail perdue à cause du stress thermique (ILO 2019)"
+        },
+        "es": {
+          "name": "pérdida de horas de trabajo",
+          "description": "la proporción de las horas de trabajo que se pierde por el estrés térmico (ILO 2019)"
+        },
+        "zh": {
+          "name": "工作小时损失",
+          "description": "因热应激而损失的工作小时所占比例（ILO 2019）"
+        },
+        "ar": {
+          "name": "خسارة ساعات العمل",
+          "description": "حصة ساعات العمل التي تُفقد بسبب الإجهاد الحراري (ILO 2019)"
+        }
+      }
     },
     {
       "name": "sea level",
       "from": "level",
       "verb": "of",
-      "to": "sea"
+      "to": "sea",
+      "translations": {
+        "de": {
+          "name": "Meeresspiegel"
+        },
+        "it": {
+          "name": "livello del mare"
+        },
+        "fr": {
+          "name": "niveau de la mer"
+        },
+        "es": {
+          "name": "nivel del mar"
+        },
+        "zh": {
+          "name": "海平面"
+        },
+        "ar": {
+          "name": "مستوى سطح البحر"
+        }
+      }
     },
     {
       "name": "sea level rise",
       "from": "rise",
       "verb": "of",
-      "to": "sea level"
+      "to": "sea level",
+      "translations": {
+        "de": {
+          "name": "Meeresspiegelanstieg"
+        },
+        "it": {
+          "name": "innalzamento del livello del mare"
+        },
+        "fr": {
+          "name": "élévation du niveau de la mer"
+        },
+        "es": {
+          "name": "subida del nivel del mar"
+        },
+        "zh": {
+          "name": "海平面上升"
+        },
+        "ar": {
+          "name": "ارتفاع مستوى سطح البحر"
+        }
+      }
     },
     {
       "name": "coastal flood",
       "from": "flood",
       "verb": "kind of",
-      "to": "coastal"
+      "to": "coastal",
+      "translations": {
+        "de": {
+          "name": "Küstenüberschwemmung"
+        },
+        "it": {
+          "name": "inondazione costiera"
+        },
+        "fr": {
+          "name": "inondation côtière"
+        },
+        "es": {
+          "name": "inundación costera"
+        },
+        "zh": {
+          "name": "沿海洪水"
+        },
+        "ar": {
+          "name": "فيضان ساحلي"
+        }
+      }
     },
     {
       "name": "coastal flood due to sea level rise",
       "from": "sea level rise",
       "verb": "can cause",
-      "to": "coastal flood"
+      "to": "coastal flood",
+      "translations": {
+        "de": {
+          "name": "Küstenüberschwemmung durch Meeresspiegelanstieg"
+        },
+        "it": {
+          "name": "inondazione costiera dovuta all'innalzamento del livello del mare"
+        },
+        "fr": {
+          "name": "inondation côtière due à l'élévation du niveau de la mer"
+        },
+        "es": {
+          "name": "inundación costera debida a la subida del nivel del mar"
+        },
+        "zh": {
+          "name": "海平面上升导致的沿海洪水"
+        },
+        "ar": {
+          "name": "فيضان ساحلي بسبب ارتفاع مستوى سطح البحر"
+        }
+      }
     },
     {
       "name": "person exposed to coastal flood",
       "from": "person",
       "verb": "in",
       "to": "coastal flood",
-      "description": "the people living on land below the projected annual coastal flood level, i.e. the high tide line plus the flood that happens once a year, counted with the 2010 population and without coastal defences (Kulp & Strauss 2019)"
+      "description": "the people living on land below the projected annual coastal flood level, i.e. the high tide line plus the flood that happens once a year, counted with the 2010 population and without coastal defences (Kulp & Strauss 2019)",
+      "translations": {
+        "de": {
+          "name": "Küstenüberschwemmungen ausgesetzte Person",
+          "description": "die Menschen, die auf Land unterhalb der projizierten jährlichen Küstenüberschwemmungshöhe leben, d. h. der Hochwasserlinie plus der Überschwemmung, die einmal im Jahr eintritt, gezählt mit der Bevölkerung von 2010 und ohne Küstenschutz (Kulp & Strauss 2019)"
+        },
+        "it": {
+          "name": "persona esposta a inondazioni costiere",
+          "description": "le persone che vivono su terreni al di sotto del livello annuale previsto delle inondazioni costiere, cioè la linea dell'alta marea più l'inondazione che si verifica una volta all'anno, contate con la popolazione del 2010 e senza difese costiere (Kulp & Strauss 2019)"
+        },
+        "fr": {
+          "name": "personne exposée aux inondations côtières",
+          "description": "les personnes vivant sur des terres situées sous le niveau annuel projeté des inondations côtières, c'est-à-dire la ligne des hautes eaux plus l'inondation qui se produit une fois par an, comptées avec la population de 2010 et sans défenses côtières (Kulp & Strauss 2019)"
+        },
+        "es": {
+          "name": "persona expuesta a inundaciones costeras",
+          "description": "las personas que viven en tierras por debajo del nivel anual proyectado de inundación costera, es decir, la línea de pleamar más la inundación que ocurre una vez al año, contadas con la población de 2010 y sin defensas costeras (Kulp & Strauss 2019)"
+        },
+        "zh": {
+          "name": "暴露于沿海洪水的人",
+          "description": "居住在预计的年度沿海洪水水位以下土地上的人，即高潮线加上每年发生一次的洪水，按2010年人口计算且不考虑海岸防护设施（Kulp & Strauss 2019）"
+        },
+        "ar": {
+          "name": "شخص معرض للفيضانات الساحلية",
+          "description": "الأشخاص الذين يعيشون على أراضٍ تقع دون مستوى الفيضان الساحلي السنوي المتوقع، أي خط المد العالي مضافًا إليه الفيضان الذي يحدث مرة واحدة في السنة، محسوبين بسكان عام 2010 ومن دون دفاعات ساحلية (Kulp & Strauss 2019)"
+        }
+      }
     },
     {
       "name": "extreme weather",
@@ -487,75 +1579,349 @@
       "from": "yield",
       "verb": "of",
       "to": "crop",
-      "description": "the harvested amount of a crop per area of land"
+      "description": "the harvested amount of a crop per area of land",
+      "translations": {
+        "de": {
+          "name": "Ernteertrag",
+          "description": "die geerntete Menge einer Kulturpflanze je Landfläche"
+        },
+        "it": {
+          "name": "resa delle colture",
+          "description": "la quantità raccolta di una coltura per superficie di terreno"
+        },
+        "fr": {
+          "name": "rendement des cultures",
+          "description": "la quantité récoltée d'une plante cultivée par surface de terre"
+        },
+        "es": {
+          "name": "rendimiento de los cultivos",
+          "description": "la cantidad cosechada de un cultivo por superficie de tierra"
+        },
+        "zh": {
+          "name": "作物产量",
+          "description": "单位土地面积上收获的作物数量"
+        },
+        "ar": {
+          "name": "غلة المحاصيل",
+          "description": "الكمية المحصودة من محصول ما لكل وحدة مساحة من الأرض"
+        }
+      }
     },
     {
       "name": "crop yield change",
       "from": "change",
       "verb": "of",
       "to": "crop yield",
-      "description": "the change of the calorie weighted yield of the staple crops compared to a world without global warming; a loss is negative"
+      "description": "the change of the calorie weighted yield of the staple crops compared to a world without global warming; a loss is negative",
+      "translations": {
+        "de": {
+          "name": "Veränderung des Ernteertrags",
+          "description": "die Veränderung des kaloriengewichteten Ertrags der Grundnahrungspflanzen gegenüber einer Welt ohne globale Erwärmung; ein Verlust ist negativ"
+        },
+        "it": {
+          "name": "variazione della resa delle colture",
+          "description": "la variazione della resa ponderata per le calorie delle colture di base rispetto a un mondo senza riscaldamento globale; una perdita è negativa"
+        },
+        "fr": {
+          "name": "variation du rendement des cultures",
+          "description": "la variation du rendement pondéré par les calories des cultures de base par rapport à un monde sans réchauffement climatique ; une perte est négative"
+        },
+        "es": {
+          "name": "variación del rendimiento de los cultivos",
+          "description": "la variación del rendimiento ponderado por calorías de los cultivos básicos en comparación con un mundo sin calentamiento global; una pérdida es negativa"
+        },
+        "zh": {
+          "name": "作物产量变化",
+          "description": "与没有全球变暖的世界相比，按热量加权的主粮作物产量的变化；损失为负值"
+        },
+        "ar": {
+          "name": "تغير غلة المحاصيل",
+          "description": "التغير في الغلة المرجحة بالسعرات الحرارية للمحاصيل الأساسية مقارنةً بعالم من دون احترار عالمي؛ تكون الخسارة سالبة"
+        }
+      }
     },
     {
       "name": "agricultural productivity",
       "from": "productivity",
       "verb": "kind of",
       "to": "agricultural",
-      "description": "the total factor productivity of agriculture, the output per unit of all inputs"
+      "description": "the total factor productivity of agriculture, the output per unit of all inputs",
+      "translations": {
+        "de": {
+          "name": "landwirtschaftliche Produktivität",
+          "description": "die totale Faktorproduktivität der Landwirtschaft, der Output je Einheit aller Inputs"
+        },
+        "it": {
+          "name": "produttività agricola",
+          "description": "la produttività totale dei fattori dell'agricoltura, la produzione per unità di tutti i fattori impiegati"
+        },
+        "fr": {
+          "name": "productivité agricole",
+          "description": "la productivité totale des facteurs de l'agriculture, la production par unité de l'ensemble des intrants"
+        },
+        "es": {
+          "name": "productividad agrícola",
+          "description": "la productividad total de los factores de la agricultura, la producción por unidad de todos los insumos"
+        },
+        "zh": {
+          "name": "农业生产率",
+          "description": "农业的全要素生产率，即所有投入每单位的产出"
+        },
+        "ar": {
+          "name": "الإنتاجية الزراعية",
+          "description": "الإنتاجية الكلية لعوامل الإنتاج في الزراعة، أي الناتج لكل وحدة من جميع المدخلات"
+        }
+      }
     },
     {
       "name": "agricultural productivity change",
       "from": "change",
       "verb": "of",
       "to": "agricultural productivity",
-      "description": "the cumulative change of the agricultural total factor productivity caused by the human made climate change; a loss is negative"
+      "description": "the cumulative change of the agricultural total factor productivity caused by the human made climate change; a loss is negative",
+      "translations": {
+        "de": {
+          "name": "Veränderung der landwirtschaftlichen Produktivität",
+          "description": "die kumulierte Veränderung der totalen Faktorproduktivität der Landwirtschaft, verursacht durch den menschengemachten Klimawandel; ein Verlust ist negativ"
+        },
+        "it": {
+          "name": "variazione della produttività agricola",
+          "description": "la variazione cumulativa della produttività totale dei fattori in agricoltura causata dal cambiamento climatico di origine antropica; una perdita è negativa"
+        },
+        "fr": {
+          "name": "variation de la productivité agricole",
+          "description": "la variation cumulée de la productivité totale des facteurs agricole causée par le changement climatique d'origine humaine ; une perte est négative"
+        },
+        "es": {
+          "name": "variación de la productividad agrícola",
+          "description": "la variación acumulada de la productividad total de los factores agrícola causada por el cambio climático de origen humano; una pérdida es negativa"
+        },
+        "zh": {
+          "name": "农业生产率变化",
+          "description": "人为气候变化造成的农业全要素生产率的累计变化；损失为负值"
+        },
+        "ar": {
+          "name": "تغير الإنتاجية الزراعية",
+          "description": "التغير التراكمي في الإنتاجية الكلية لعوامل الإنتاج الزراعي الناجم عن تغير المناخ بفعل الإنسان؛ تكون الخسارة سالبة"
+        }
+      }
     },
     {
       "name": "climate migrant",
       "from": "migrant",
       "verb": "kind of",
       "to": "climate",
-      "description": "a person who moves within the own country because of slow-onset climate impacts like water scarcity, lower crop productivity and sea level rise (World Bank Groundswell)"
+      "description": "a person who moves within the own country because of slow-onset climate impacts like water scarcity, lower crop productivity and sea level rise (World Bank Groundswell)",
+      "translations": {
+        "de": {
+          "name": "Klimamigrant",
+          "description": "eine Person, die wegen schleichender Klimafolgen wie Wasserknappheit, geringerer Ernteproduktivität und Meeresspiegelanstieg innerhalb des eigenen Landes umzieht (World Bank Groundswell)"
+        },
+        "it": {
+          "name": "migrante climatico",
+          "description": "una persona che si sposta all'interno del proprio paese a causa di impatti climatici a lenta insorgenza come la scarsità d'acqua, la minore produttività delle colture e l'innalzamento del livello del mare (World Bank Groundswell)"
+        },
+        "fr": {
+          "name": "migrant climatique",
+          "description": "une personne qui se déplace à l'intérieur de son propre pays en raison d'impacts climatiques à évolution lente comme la pénurie d'eau, la baisse de la productivité des cultures et l'élévation du niveau de la mer (World Bank Groundswell)"
+        },
+        "es": {
+          "name": "migrante climático",
+          "description": "una persona que se desplaza dentro de su propio país debido a impactos climáticos de evolución lenta como la escasez de agua, la menor productividad de los cultivos y la subida del nivel del mar (World Bank Groundswell)"
+        },
+        "zh": {
+          "name": "气候移民",
+          "description": "因缺水、作物生产率下降和海平面上升等缓发性气候影响而在本国境内迁移的人（World Bank Groundswell）"
+        },
+        "ar": {
+          "name": "مهاجر مناخي",
+          "description": "شخص ينتقل داخل بلده بسبب آثار مناخية بطيئة الظهور مثل ندرة المياه وانخفاض إنتاجية المحاصيل وارتفاع مستوى سطح البحر (World Bank Groundswell)"
+        }
+      }
     },
     {
       "name": "ecosystem collapse",
       "from": "collapse",
       "verb": "of",
       "to": "ecosystem",
-      "description": "the partial collapse of ecosystem services: wild pollination, marine fisheries and timber from native forests"
+      "description": "the partial collapse of ecosystem services: wild pollination, marine fisheries and timber from native forests",
+      "translations": {
+        "de": {
+          "name": "Zusammenbruch von Ökosystemen",
+          "description": "der teilweise Zusammenbruch von Ökosystemleistungen: Bestäubung durch Wildtiere, Meeresfischerei und Holz aus natürlichen Wäldern"
+        },
+        "it": {
+          "name": "collasso degli ecosistemi",
+          "description": "il collasso parziale dei servizi ecosistemici: impollinazione selvatica, pesca marittima e legname da foreste native"
+        },
+        "fr": {
+          "name": "effondrement des écosystèmes",
+          "description": "l'effondrement partiel des services écosystémiques : pollinisation sauvage, pêche marine et bois des forêts naturelles"
+        },
+        "es": {
+          "name": "colapso de los ecosistemas",
+          "description": "el colapso parcial de los servicios ecosistémicos: polinización silvestre, pesca marina y madera de bosques nativos"
+        },
+        "zh": {
+          "name": "生态系统崩溃",
+          "description": "生态系统服务的部分崩溃：野生授粉、海洋渔业和原生林木材"
+        },
+        "ar": {
+          "name": "انهيار النظم البيئية",
+          "description": "الانهيار الجزئي لخدمات النظم البيئية: التلقيح البري ومصايد الأسماك البحرية والأخشاب من الغابات الأصلية"
+        }
+      }
     },
     {
       "name": "fishery revenue",
       "from": "revenue",
       "verb": "of",
-      "to": "fishery"
+      "to": "fishery",
+      "translations": {
+        "de": {
+          "name": "Fischereierlös"
+        },
+        "it": {
+          "name": "ricavi della pesca"
+        },
+        "fr": {
+          "name": "recettes de la pêche"
+        },
+        "es": {
+          "name": "ingresos de la pesca"
+        },
+        "zh": {
+          "name": "渔业营收"
+        },
+        "ar": {
+          "name": "إيرادات مصايد الأسماك"
+        }
+      }
     },
     {
       "name": "fishery revenue change",
       "from": "change",
       "verb": "of",
       "to": "fishery revenue",
-      "description": "the change of the maximum revenue potential of the marine fisheries at constant prices; a loss is negative"
+      "description": "the change of the maximum revenue potential of the marine fisheries at constant prices; a loss is negative",
+      "translations": {
+        "de": {
+          "name": "Veränderung des Fischereierlöses",
+          "description": "die Veränderung des maximalen Erlöspotenzials der Meeresfischerei zu konstanten Preisen; ein Verlust ist negativ"
+        },
+        "it": {
+          "name": "variazione dei ricavi della pesca",
+          "description": "la variazione del potenziale massimo di ricavo della pesca marittima a prezzi costanti; una perdita è negativa"
+        },
+        "fr": {
+          "name": "variation des recettes de la pêche",
+          "description": "la variation du potentiel maximal de recettes de la pêche marine à prix constants ; une perte est négative"
+        },
+        "es": {
+          "name": "variación de los ingresos de la pesca",
+          "description": "la variación del potencial máximo de ingresos de la pesca marina a precios constantes; una pérdida es negativa"
+        },
+        "zh": {
+          "name": "渔业营收变化",
+          "description": "按不变价格计算的海洋渔业最大营收潜力的变化；损失为负值"
+        },
+        "ar": {
+          "name": "تغير إيرادات مصايد الأسماك",
+          "description": "التغير في الحد الأقصى لإمكانات إيرادات مصايد الأسماك البحرية بالأسعار الثابتة؛ تكون الخسارة سالبة"
+        }
+      }
     },
     {
       "name": "tipping point",
       "from": "point",
       "verb": "kind of",
       "to": "tipping",
-      "description": "a threshold of the climate system e.g. the thawing permafrost or the melting ice sheets, after which the change goes on by itself"
+      "description": "a threshold of the climate system e.g. the thawing permafrost or the melting ice sheets, after which the change goes on by itself",
+      "translations": {
+        "de": {
+          "name": "Kipppunkt",
+          "description": "eine Schwelle des Klimasystems, z. B. der auftauende Permafrost oder die schmelzenden Eisschilde, nach deren Überschreiten die Veränderung von selbst weitergeht"
+        },
+        "it": {
+          "name": "punto di non ritorno",
+          "description": "una soglia del sistema climatico, ad es. il permafrost che si scongela o le calotte glaciali che si sciolgono, dopo la quale il cambiamento prosegue da solo"
+        },
+        "fr": {
+          "name": "point de basculement",
+          "description": "un seuil du système climatique, p. ex. le pergélisol qui dégèle ou les calottes glaciaires qui fondent, au-delà duquel le changement se poursuit de lui-même"
+        },
+        "es": {
+          "name": "punto de inflexión",
+          "description": "un umbral del sistema climático, p. ej. el permafrost que se descongela o las capas de hielo que se derriten, tras el cual el cambio continúa por sí solo"
+        },
+        "zh": {
+          "name": "临界点",
+          "description": "气候系统的一个阈值，例如正在融化的永久冻土或冰盖，越过后变化会自行持续下去"
+        },
+        "ar": {
+          "name": "نقطة تحول حرجة",
+          "description": "عتبة في النظام المناخي، مثل ذوبان التربة الصقيعية أو ذوبان الصفائح الجليدية، يستمر التغير بعدها من تلقاء نفسه"
+        }
+      }
     },
     {
       "name": "health cost",
       "from": "cost",
       "verb": "of",
       "to": "health",
-      "description": "the direct damage costs to health, without the costs in health-determining sectors such as agriculture, water and sanitation"
+      "description": "the direct damage costs to health, without the costs in health-determining sectors such as agriculture, water and sanitation",
+      "translations": {
+        "de": {
+          "name": "Gesundheitskosten",
+          "description": "die direkten Schadenskosten für die Gesundheit, ohne die Kosten in gesundheitsbestimmenden Sektoren wie Landwirtschaft, Wasser und Sanitärversorgung"
+        },
+        "it": {
+          "name": "costo sanitario",
+          "description": "i costi dei danni diretti alla salute, senza i costi nei settori che determinano la salute come l'agricoltura, l'acqua e i servizi igienico-sanitari"
+        },
+        "fr": {
+          "name": "coût sanitaire",
+          "description": "les coûts des dommages directs pour la santé, sans les coûts dans les secteurs déterminants pour la santé tels que l'agriculture, l'eau et l'assainissement"
+        },
+        "es": {
+          "name": "coste sanitario",
+          "description": "los costes de los daños directos para la salud, sin los costes en los sectores determinantes de la salud como la agricultura, el agua y el saneamiento"
+        },
+        "zh": {
+          "name": "健康成本",
+          "description": "对健康造成的直接损害成本，不包括农业、水和环境卫生等决定健康的部门中的成本"
+        },
+        "ar": {
+          "name": "تكلفة صحية",
+          "description": "تكاليف الأضرار المباشرة على الصحة، من دون التكاليف في القطاعات المحددة للصحة مثل الزراعة والمياه والصرف الصحي"
+        }
+      }
     },
     {
       "name": "social cost",
       "from": "cost",
       "verb": "kind of",
-      "to": "social"
+      "to": "social",
+      "translations": {
+        "de": {
+          "name": "soziale Kosten"
+        },
+        "it": {
+          "name": "costo sociale"
+        },
+        "fr": {
+          "name": "coût social"
+        },
+        "es": {
+          "name": "coste social"
+        },
+        "zh": {
+          "name": "社会成本"
+        },
+        "ar": {
+          "name": "تكلفة اجتماعية"
+        }
+      }
     },
     {
       "from": "social cost",
@@ -567,26 +1933,112 @@
           "name": "Social_cost_of_carbon",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "description": "der Barwert aller künftigen Schäden, die durch den Ausstoß einer zusätzlichen Tonne CO2 verursacht werden, die Zusammenfassung aller Kostenursachen der globalen Erwärmung"
+        },
+        "it": {
+          "description": "il valore attuale di tutti i danni futuri causati dall'emissione di una tonnellata aggiuntiva di CO2, la sintesi di tutti i motivi di costo del riscaldamento globale"
+        },
+        "fr": {
+          "description": "la valeur actuelle de tous les dommages futurs causés par l'émission d'une tonne supplémentaire de CO2, la synthèse de toutes les raisons de coût du réchauffement climatique"
+        },
+        "es": {
+          "description": "el valor presente de todos los daños futuros causados por la emisión de una tonelada adicional de CO2, el resumen de todos los motivos de coste del calentamiento global"
+        },
+        "zh": {
+          "description": "多排放一吨CO2所造成的全部未来损害的现值，是全球变暖所有成本成因的汇总"
+        },
+        "ar": {
+          "description": "القيمة الحالية لجميع الأضرار المستقبلية الناجمة عن انبعاث طن إضافي واحد من CO2، وهي خلاصة جميع مسببات تكاليف الاحترار العالمي"
+        }
+      }
     },
     {
       "name": "social cost of carbon increase",
       "from": "increase",
       "verb": "of",
-      "to": "social cost of carbon"
+      "to": "social cost of carbon",
+      "translations": {
+        "de": {
+          "name": "Erhöhung der sozialen Kosten des Kohlenstoffs"
+        },
+        "it": {
+          "name": "incremento del costo sociale del carbonio"
+        },
+        "fr": {
+          "name": "hausse du coût social du carbone"
+        },
+        "es": {
+          "name": "incremento del coste social del carbono"
+        },
+        "zh": {
+          "name": "碳的社会成本提高"
+        },
+        "ar": {
+          "name": "زيادة التكلفة الاجتماعية للكربون"
+        }
+      }
     },
     {
       "name": "country social cost of carbon",
       "from": "social cost of carbon",
       "verb": "kind of",
       "to": "country",
-      "description": "the part of the social cost of carbon that falls on one country; summed over all countries it is the global social cost of carbon (Ricke et al. 2018)"
+      "description": "the part of the social cost of carbon that falls on one country; summed over all countries it is the global social cost of carbon (Ricke et al. 2018)",
+      "translations": {
+        "de": {
+          "name": "länderspezifische soziale Kosten des Kohlenstoffs",
+          "description": "der Teil der sozialen Kosten des Kohlenstoffs, der auf ein Land entfällt; über alle Länder summiert ergibt er die globalen sozialen Kosten des Kohlenstoffs (Ricke et al. 2018)"
+        },
+        "it": {
+          "name": "costo sociale del carbonio per paese",
+          "description": "la parte del costo sociale del carbonio che ricade su un paese; sommata su tutti i paesi è il costo sociale globale del carbonio (Ricke et al. 2018)"
+        },
+        "fr": {
+          "name": "coût social du carbone par pays",
+          "description": "la part du coût social du carbone qui incombe à un pays ; additionnée sur tous les pays, elle donne le coût social mondial du carbone (Ricke et al. 2018)"
+        },
+        "es": {
+          "name": "coste social del carbono por país",
+          "description": "la parte del coste social del carbono que recae en un país; sumada en todos los países es el coste social global del carbono (Ricke et al. 2018)"
+        },
+        "zh": {
+          "name": "国家碳的社会成本",
+          "description": "碳的社会成本中由一个国家承担的部分；所有国家相加即为全球碳的社会成本（Ricke et al. 2018）"
+        },
+        "ar": {
+          "name": "التكلفة الاجتماعية للكربون على مستوى البلد",
+          "description": "جزء التكلفة الاجتماعية للكربون الذي يقع على بلد واحد؛ ومجموعه على جميع البلدان هو التكلفة الاجتماعية العالمية للكربون (Ricke et al. 2018)"
+        }
+      }
     },
     {
       "name": "tonne CO2",
       "from": "tonne",
       "verb": "of",
-      "to": "CO2"
+      "to": "CO2",
+      "translations": {
+        "de": {
+          "name": "Tonne CO2"
+        },
+        "it": {
+          "name": "tonnellata di CO2"
+        },
+        "fr": {
+          "name": "tonne de CO2"
+        },
+        "es": {
+          "name": "tonelada de CO2"
+        },
+        "zh": {
+          "name": "吨CO2"
+        },
+        "ar": {
+          "name": "طن CO2"
+        }
+      }
     },
     {
       "from": "EUR",
@@ -598,7 +2050,27 @@
       "name": "1961-2020",
       "from": "1961",
       "verb": "to",
-      "to": "2020"
+      "to": "2020",
+      "translations": {
+        "de": {
+          "name": "1961-2020"
+        },
+        "it": {
+          "name": "1961-2020"
+        },
+        "fr": {
+          "name": "1961-2020"
+        },
+        "es": {
+          "name": "1961-2020"
+        },
+        "zh": {
+          "name": "1961-2020"
+        },
+        "ar": {
+          "name": "1961-2020"
+        }
+      }
     },
     {
       "name": "2000-2019",
@@ -610,25 +2082,105 @@
       "name": "2014-2023",
       "from": "2014",
       "verb": "to",
-      "to": "2023"
+      "to": "2023",
+      "translations": {
+        "de": {
+          "name": "2014-2023"
+        },
+        "it": {
+          "name": "2014-2023"
+        },
+        "fr": {
+          "name": "2014-2023"
+        },
+        "es": {
+          "name": "2014-2023"
+        },
+        "zh": {
+          "name": "2014-2023"
+        },
+        "ar": {
+          "name": "2014-2023"
+        }
+      }
     },
     {
       "name": "GDP loss due to global warming",
       "from": "global warming",
       "verb": "can cause",
-      "to": "GDP loss"
+      "to": "GDP loss",
+      "translations": {
+        "de": {
+          "name": "BIP-Verlust durch globale Erwärmung"
+        },
+        "it": {
+          "name": "perdita di PIL dovuta al riscaldamento globale"
+        },
+        "fr": {
+          "name": "perte de PIB due au réchauffement climatique"
+        },
+        "es": {
+          "name": "pérdida de PIB debida al calentamiento global"
+        },
+        "zh": {
+          "name": "全球变暖导致的国内生产总值损失"
+        },
+        "ar": {
+          "name": "خسارة الناتج المحلي الإجمالي بسبب الاحترار العالمي"
+        }
+      }
     },
     {
       "name": "GDP per capita change due to global warming",
       "from": "global warming",
       "verb": "can cause",
-      "to": "GDP per capita change"
+      "to": "GDP per capita change",
+      "translations": {
+        "de": {
+          "name": "Veränderung des BIP pro Kopf durch globale Erwärmung"
+        },
+        "it": {
+          "name": "variazione del PIL pro capite dovuta al riscaldamento globale"
+        },
+        "fr": {
+          "name": "variation du PIB par habitant due au réchauffement climatique"
+        },
+        "es": {
+          "name": "variación del PIB per cápita debida al calentamiento global"
+        },
+        "zh": {
+          "name": "全球变暖导致的人均国内生产总值变化"
+        },
+        "ar": {
+          "name": "تغير نصيب الفرد من الناتج المحلي الإجمالي بسبب الاحترار العالمي"
+        }
+      }
     },
     {
       "name": "temperature mortality due to global warming",
       "from": "global warming",
       "verb": "can cause",
-      "to": "temperature mortality"
+      "to": "temperature mortality",
+      "translations": {
+        "de": {
+          "name": "temperaturbedingte Sterblichkeit durch globale Erwärmung"
+        },
+        "it": {
+          "name": "mortalità legata alla temperatura dovuta al riscaldamento globale"
+        },
+        "fr": {
+          "name": "mortalité liée à la température due au réchauffement climatique"
+        },
+        "es": {
+          "name": "mortalidad relacionada con la temperatura debida al calentamiento global"
+        },
+        "zh": {
+          "name": "全球变暖导致的温度相关死亡率"
+        },
+        "ar": {
+          "name": "وفيات مرتبطة بدرجة الحرارة بسبب الاحترار العالمي"
+        }
+      }
     },
     {
       "name": "heat mortality due to global warming",
@@ -646,13 +2198,53 @@
       "name": "working hour loss due to global warming",
       "from": "global warming",
       "verb": "can cause",
-      "to": "working hour loss"
+      "to": "working hour loss",
+      "translations": {
+        "de": {
+          "name": "Arbeitsstundenverlust durch globale Erwärmung"
+        },
+        "it": {
+          "name": "perdita di ore lavorative dovuta al riscaldamento globale"
+        },
+        "fr": {
+          "name": "perte d'heures de travail due au réchauffement climatique"
+        },
+        "es": {
+          "name": "pérdida de horas de trabajo debida al calentamiento global"
+        },
+        "zh": {
+          "name": "全球变暖导致的工作小时损失"
+        },
+        "ar": {
+          "name": "خسارة ساعات العمل بسبب الاحترار العالمي"
+        }
+      }
     },
     {
       "name": "sea level rise due to global warming",
       "from": "global warming",
       "verb": "can cause",
-      "to": "sea level rise"
+      "to": "sea level rise",
+      "translations": {
+        "de": {
+          "name": "Meeresspiegelanstieg durch globale Erwärmung"
+        },
+        "it": {
+          "name": "innalzamento del livello del mare dovuto al riscaldamento globale"
+        },
+        "fr": {
+          "name": "élévation du niveau de la mer due au réchauffement climatique"
+        },
+        "es": {
+          "name": "subida del nivel del mar debida al calentamiento global"
+        },
+        "zh": {
+          "name": "全球变暖导致的海平面上升"
+        },
+        "ar": {
+          "name": "ارتفاع مستوى سطح البحر بسبب الاحترار العالمي"
+        }
+      }
     },
     {
       "name": "extreme weather due to global warming",
@@ -664,44 +2256,190 @@
       "name": "crop yield change due to global warming",
       "from": "global warming",
       "verb": "can cause",
-      "to": "crop yield change"
+      "to": "crop yield change",
+      "translations": {
+        "de": {
+          "name": "Veränderung des Ernteertrags durch globale Erwärmung"
+        },
+        "it": {
+          "name": "variazione della resa delle colture dovuta al riscaldamento globale"
+        },
+        "fr": {
+          "name": "variation du rendement des cultures due au réchauffement climatique"
+        },
+        "es": {
+          "name": "variación del rendimiento de los cultivos debida al calentamiento global"
+        },
+        "zh": {
+          "name": "全球变暖导致的作物产量变化"
+        },
+        "ar": {
+          "name": "تغير غلة المحاصيل بسبب الاحترار العالمي"
+        }
+      }
     },
     {
       "name": "agricultural productivity change due to global warming",
       "from": "global warming",
       "verb": "can cause",
-      "to": "agricultural productivity change"
+      "to": "agricultural productivity change",
+      "translations": {
+        "de": {
+          "name": "Veränderung der landwirtschaftlichen Produktivität durch globale Erwärmung"
+        },
+        "it": {
+          "name": "variazione della produttività agricola dovuta al riscaldamento globale"
+        },
+        "fr": {
+          "name": "variation de la productivité agricole due au réchauffement climatique"
+        },
+        "es": {
+          "name": "variación de la productividad agrícola debida al calentamiento global"
+        },
+        "zh": {
+          "name": "全球变暖导致的农业生产率变化"
+        },
+        "ar": {
+          "name": "تغير الإنتاجية الزراعية بسبب الاحترار العالمي"
+        }
+      }
     },
     {
       "name": "climate migrant due to global warming",
       "from": "global warming",
       "verb": "can cause",
-      "to": "climate migrant"
+      "to": "climate migrant",
+      "translations": {
+        "de": {
+          "name": "Klimamigrant durch globale Erwärmung"
+        },
+        "it": {
+          "name": "migrante climatico a causa del riscaldamento globale"
+        },
+        "fr": {
+          "name": "migrant climatique en raison du réchauffement climatique"
+        },
+        "es": {
+          "name": "migrante climático debido al calentamiento global"
+        },
+        "zh": {
+          "name": "全球变暖导致的气候移民"
+        },
+        "ar": {
+          "name": "مهاجر مناخي بسبب الاحترار العالمي"
+        }
+      }
     },
     {
       "name": "ecosystem collapse due to global warming",
       "from": "global warming",
       "verb": "can cause",
       "to": "ecosystem collapse",
-      "description": "global warming is one of the causes of an ecosystem collapse beside land use change, pollution and overfishing"
+      "description": "global warming is one of the causes of an ecosystem collapse beside land use change, pollution and overfishing",
+      "translations": {
+        "de": {
+          "name": "Zusammenbruch von Ökosystemen durch globale Erwärmung",
+          "description": "die globale Erwärmung ist neben Landnutzungsänderung, Verschmutzung und Überfischung eine der Ursachen eines Zusammenbruchs von Ökosystemen"
+        },
+        "it": {
+          "name": "collasso degli ecosistemi dovuto al riscaldamento globale",
+          "description": "il riscaldamento globale è una delle cause di un collasso degli ecosistemi, insieme al cambiamento di uso del suolo, all'inquinamento e alla pesca eccessiva"
+        },
+        "fr": {
+          "name": "effondrement des écosystèmes dû au réchauffement climatique",
+          "description": "le réchauffement climatique est l'une des causes d'un effondrement des écosystèmes, à côté du changement d'affectation des terres, de la pollution et de la surpêche"
+        },
+        "es": {
+          "name": "colapso de los ecosistemas debido al calentamiento global",
+          "description": "el calentamiento global es una de las causas de un colapso de los ecosistemas, junto con el cambio de uso del suelo, la contaminación y la sobrepesca"
+        },
+        "zh": {
+          "name": "全球变暖导致的生态系统崩溃",
+          "description": "除土地利用变化、污染和过度捕捞外，全球变暖也是生态系统崩溃的原因之一"
+        },
+        "ar": {
+          "name": "انهيار النظم البيئية بسبب الاحترار العالمي",
+          "description": "الاحترار العالمي هو أحد أسباب انهيار النظم البيئية إلى جانب تغير استخدام الأراضي والتلوث والصيد الجائر"
+        }
+      }
     },
     {
       "name": "fishery revenue change due to global warming",
       "from": "global warming",
       "verb": "can cause",
-      "to": "fishery revenue change"
+      "to": "fishery revenue change",
+      "translations": {
+        "de": {
+          "name": "Veränderung des Fischereierlöses durch globale Erwärmung"
+        },
+        "it": {
+          "name": "variazione dei ricavi della pesca dovuta al riscaldamento globale"
+        },
+        "fr": {
+          "name": "variation des recettes de la pêche due au réchauffement climatique"
+        },
+        "es": {
+          "name": "variación de los ingresos de la pesca debida al calentamiento global"
+        },
+        "zh": {
+          "name": "全球变暖导致的渔业营收变化"
+        },
+        "ar": {
+          "name": "تغير إيرادات مصايد الأسماك بسبب الاحترار العالمي"
+        }
+      }
     },
     {
       "name": "tipping point due to global warming",
       "from": "global warming",
       "verb": "can cause",
-      "to": "tipping point"
+      "to": "tipping point",
+      "translations": {
+        "de": {
+          "name": "Kipppunkt durch globale Erwärmung"
+        },
+        "it": {
+          "name": "punto di non ritorno dovuto al riscaldamento globale"
+        },
+        "fr": {
+          "name": "point de basculement dû au réchauffement climatique"
+        },
+        "es": {
+          "name": "punto de inflexión debido al calentamiento global"
+        },
+        "zh": {
+          "name": "全球变暖导致的临界点"
+        },
+        "ar": {
+          "name": "نقطة تحول حرجة بسبب الاحترار العالمي"
+        }
+      }
     },
     {
       "name": "health cost due to global warming",
       "from": "global warming",
       "verb": "can cause",
-      "to": "health cost"
+      "to": "health cost",
+      "translations": {
+        "de": {
+          "name": "Gesundheitskosten durch globale Erwärmung"
+        },
+        "it": {
+          "name": "costo sanitario dovuto al riscaldamento globale"
+        },
+        "fr": {
+          "name": "coût sanitaire dû au réchauffement climatique"
+        },
+        "es": {
+          "name": "coste sanitario debido al calentamiento global"
+        },
+        "zh": {
+          "name": "全球变暖导致的健康成本"
+        },
+        "ar": {
+          "name": "تكلفة صحية بسبب الاحترار العالمي"
+        }
+      }
     },
     {
       "name": "climate gas",
@@ -726,121 +2464,527 @@
       "description": "a reason of the potential loss of global warming; the page of this phrase shows the table of the reasons with the loss that each causes",
       "from": "reason",
       "verb": "of",
-      "to": "global warming"
+      "to": "global warming",
+      "translations": {
+        "de": {
+          "name": "Ursache der globalen Erwärmung",
+          "description": "eine Ursache des potenziellen Verlusts der globalen Erwärmung; die Seite dieser Phrase zeigt die Tabelle der Ursachen mit dem Verlust, den jede verursacht"
+        },
+        "it": {
+          "name": "motivo del riscaldamento globale",
+          "description": "un motivo della perdita potenziale del riscaldamento globale; la pagina di questa frase mostra la tabella dei motivi con la perdita che ciascuno causa"
+        },
+        "fr": {
+          "name": "raison du réchauffement climatique",
+          "description": "une raison de la perte potentielle du réchauffement climatique ; la page de cette phrase affiche le tableau des raisons avec la perte que chacune cause"
+        },
+        "es": {
+          "name": "motivo del calentamiento global",
+          "description": "un motivo de la pérdida potencial del calentamiento global; la página de esta frase muestra la tabla de los motivos con la pérdida que causa cada uno"
+        },
+        "zh": {
+          "name": "全球变暖成因",
+          "description": "全球变暖潜在损失的一个成因；此短语的页面显示各成因及其各自造成的损失的表格"
+        },
+        "ar": {
+          "name": "مسبب الاحترار العالمي",
+          "description": "مسبب للخسارة المحتملة للاحترار العالمي؛ تعرض صفحة هذه العبارة جدول المسببات مع الخسارة التي يسببها كل منها"
+        }
+      }
     },
     {
       "name": "labour productivity loss (reason)",
       "from": "labour productivity loss",
       "verb": "is a",
-      "to": "reason"
+      "to": "reason",
+      "translations": {
+        "de": {
+          "name": "Verlust an Arbeitsproduktivität (Ursache)"
+        },
+        "it": {
+          "name": "perdita di produttività del lavoro (motivo)"
+        },
+        "fr": {
+          "name": "perte de productivité du travail (raison)"
+        },
+        "es": {
+          "name": "pérdida de productividad laboral (motivo)"
+        },
+        "zh": {
+          "name": "劳动生产率损失（成因）"
+        },
+        "ar": {
+          "name": "خسارة إنتاجية العمل (مسبب)"
+        }
+      }
     },
     {
       "name": "heat mortality (reason)",
       "from": "heat mortality",
       "verb": "is a",
-      "to": "reason"
+      "to": "reason",
+      "translations": {
+        "de": {
+          "name": "Hitzesterblichkeit (Ursache)"
+        },
+        "it": {
+          "name": "mortalità da caldo (motivo)"
+        },
+        "fr": {
+          "name": "mortalité liée à la chaleur (raison)"
+        },
+        "es": {
+          "name": "mortalidad por calor (motivo)"
+        },
+        "zh": {
+          "name": "高温死亡率（成因）"
+        },
+        "ar": {
+          "name": "وفيات مرتبطة بالحرارة (مسبب)"
+        }
+      }
     },
     {
       "name": "extreme weather (reason)",
       "from": "extreme weather",
       "verb": "is a",
-      "to": "reason"
+      "to": "reason",
+      "translations": {
+        "de": {
+          "name": "Extremwetter (Ursache)"
+        },
+        "it": {
+          "name": "eventi meteorologici estremi (motivo)"
+        },
+        "fr": {
+          "name": "phénomènes météorologiques extrêmes (raison)"
+        },
+        "es": {
+          "name": "fenómenos meteorológicos extremos (motivo)"
+        },
+        "zh": {
+          "name": "极端天气（成因）"
+        },
+        "ar": {
+          "name": "طقس متطرف (مسبب)"
+        }
+      }
     },
     {
       "name": "climate gas emissions (global warming reason)",
       "from": "climate gas emissions",
       "verb": "is a",
-      "to": "global warming reason"
+      "to": "global warming reason",
+      "translations": {
+        "de": {
+          "name": "Klimagasemissionen (Ursache der globalen Erwärmung)"
+        },
+        "it": {
+          "name": "emissioni di gas climalteranti (motivo del riscaldamento globale)"
+        },
+        "fr": {
+          "name": "émissions de gaz climatiques (raison du réchauffement climatique)"
+        },
+        "es": {
+          "name": "emisiones de gases climáticos (motivo del calentamiento global)"
+        },
+        "zh": {
+          "name": "气候气体排放（全球变暖成因）"
+        },
+        "ar": {
+          "name": "انبعاثات الغازات المناخية (مسبب الاحترار العالمي)"
+        }
+      }
     },
     {
       "name": "labour productivity loss (global warming reason)",
       "from": "labour productivity loss",
       "verb": "is a",
-      "to": "global warming reason"
+      "to": "global warming reason",
+      "translations": {
+        "de": {
+          "name": "Verlust an Arbeitsproduktivität (Ursache der globalen Erwärmung)"
+        },
+        "it": {
+          "name": "perdita di produttività del lavoro (motivo del riscaldamento globale)"
+        },
+        "fr": {
+          "name": "perte de productivité du travail (raison du réchauffement climatique)"
+        },
+        "es": {
+          "name": "pérdida de productividad laboral (motivo del calentamiento global)"
+        },
+        "zh": {
+          "name": "劳动生产率损失（全球变暖成因）"
+        },
+        "ar": {
+          "name": "خسارة إنتاجية العمل (مسبب الاحترار العالمي)"
+        }
+      }
     },
     {
       "name": "heat mortality (global warming reason)",
       "from": "heat mortality",
       "verb": "is a",
-      "to": "global warming reason"
+      "to": "global warming reason",
+      "translations": {
+        "de": {
+          "name": "Hitzesterblichkeit (Ursache der globalen Erwärmung)"
+        },
+        "it": {
+          "name": "mortalità da caldo (motivo del riscaldamento globale)"
+        },
+        "fr": {
+          "name": "mortalité liée à la chaleur (raison du réchauffement climatique)"
+        },
+        "es": {
+          "name": "mortalidad por calor (motivo del calentamiento global)"
+        },
+        "zh": {
+          "name": "高温死亡率（全球变暖成因）"
+        },
+        "ar": {
+          "name": "وفيات مرتبطة بالحرارة (مسبب الاحترار العالمي)"
+        }
+      }
     },
     {
       "name": "extreme weather (global warming reason)",
       "from": "extreme weather",
       "verb": "is a",
-      "to": "global warming reason"
+      "to": "global warming reason",
+      "translations": {
+        "de": {
+          "name": "Extremwetter (Ursache der globalen Erwärmung)"
+        },
+        "it": {
+          "name": "eventi meteorologici estremi (motivo del riscaldamento globale)"
+        },
+        "fr": {
+          "name": "phénomènes météorologiques extrêmes (raison du réchauffement climatique)"
+        },
+        "es": {
+          "name": "fenómenos meteorológicos extremos (motivo del calentamiento global)"
+        },
+        "zh": {
+          "name": "极端天气（全球变暖成因）"
+        },
+        "ar": {
+          "name": "طقس متطرف (مسبب الاحترار العالمي)"
+        }
+      }
     },
     {
       "name": "GDP loss (global warming reason)",
       "from": "GDP loss",
       "verb": "is a",
-      "to": "global warming reason"
+      "to": "global warming reason",
+      "translations": {
+        "de": {
+          "name": "BIP-Verlust (Ursache der globalen Erwärmung)"
+        },
+        "it": {
+          "name": "perdita di PIL (motivo del riscaldamento globale)"
+        },
+        "fr": {
+          "name": "perte de PIB (raison du réchauffement climatique)"
+        },
+        "es": {
+          "name": "pérdida de PIB (motivo del calentamiento global)"
+        },
+        "zh": {
+          "name": "国内生产总值损失（全球变暖成因）"
+        },
+        "ar": {
+          "name": "خسارة الناتج المحلي الإجمالي (مسبب الاحترار العالمي)"
+        }
+      }
     },
     {
       "name": "GDP per capita change (global warming reason)",
       "from": "GDP per capita change",
       "verb": "is a",
-      "to": "global warming reason"
+      "to": "global warming reason",
+      "translations": {
+        "de": {
+          "name": "Veränderung des BIP pro Kopf (Ursache der globalen Erwärmung)"
+        },
+        "it": {
+          "name": "variazione del PIL pro capite (motivo del riscaldamento globale)"
+        },
+        "fr": {
+          "name": "variation du PIB par habitant (raison du réchauffement climatique)"
+        },
+        "es": {
+          "name": "variación del PIB per cápita (motivo del calentamiento global)"
+        },
+        "zh": {
+          "name": "人均国内生产总值变化（全球变暖成因）"
+        },
+        "ar": {
+          "name": "تغير نصيب الفرد من الناتج المحلي الإجمالي (مسبب الاحترار العالمي)"
+        }
+      }
     },
     {
       "name": "temperature mortality (global warming reason)",
       "from": "temperature mortality",
       "verb": "is a",
-      "to": "global warming reason"
+      "to": "global warming reason",
+      "translations": {
+        "de": {
+          "name": "temperaturbedingte Sterblichkeit (Ursache der globalen Erwärmung)"
+        },
+        "it": {
+          "name": "mortalità legata alla temperatura (motivo del riscaldamento globale)"
+        },
+        "fr": {
+          "name": "mortalité liée à la température (raison du réchauffement climatique)"
+        },
+        "es": {
+          "name": "mortalidad relacionada con la temperatura (motivo del calentamiento global)"
+        },
+        "zh": {
+          "name": "温度相关死亡率（全球变暖成因）"
+        },
+        "ar": {
+          "name": "وفيات مرتبطة بدرجة الحرارة (مسبب الاحترار العالمي)"
+        }
+      }
     },
     {
       "name": "working hour loss (global warming reason)",
       "from": "working hour loss",
       "verb": "is a",
-      "to": "global warming reason"
+      "to": "global warming reason",
+      "translations": {
+        "de": {
+          "name": "Arbeitsstundenverlust (Ursache der globalen Erwärmung)"
+        },
+        "it": {
+          "name": "perdita di ore lavorative (motivo del riscaldamento globale)"
+        },
+        "fr": {
+          "name": "perte d'heures de travail (raison du réchauffement climatique)"
+        },
+        "es": {
+          "name": "pérdida de horas de trabajo (motivo del calentamiento global)"
+        },
+        "zh": {
+          "name": "工作小时损失（全球变暖成因）"
+        },
+        "ar": {
+          "name": "خسارة ساعات العمل (مسبب الاحترار العالمي)"
+        }
+      }
     },
     {
       "name": "sea level rise (global warming reason)",
       "from": "sea level rise",
       "verb": "is a",
-      "to": "global warming reason"
+      "to": "global warming reason",
+      "translations": {
+        "de": {
+          "name": "Meeresspiegelanstieg (Ursache der globalen Erwärmung)"
+        },
+        "it": {
+          "name": "innalzamento del livello del mare (motivo del riscaldamento globale)"
+        },
+        "fr": {
+          "name": "élévation du niveau de la mer (raison du réchauffement climatique)"
+        },
+        "es": {
+          "name": "subida del nivel del mar (motivo del calentamiento global)"
+        },
+        "zh": {
+          "name": "海平面上升（全球变暖成因）"
+        },
+        "ar": {
+          "name": "ارتفاع مستوى سطح البحر (مسبب الاحترار العالمي)"
+        }
+      }
     },
     {
       "name": "crop yield change (global warming reason)",
       "from": "crop yield change",
       "verb": "is a",
-      "to": "global warming reason"
+      "to": "global warming reason",
+      "translations": {
+        "de": {
+          "name": "Veränderung des Ernteertrags (Ursache der globalen Erwärmung)"
+        },
+        "it": {
+          "name": "variazione della resa delle colture (motivo del riscaldamento globale)"
+        },
+        "fr": {
+          "name": "variation du rendement des cultures (raison du réchauffement climatique)"
+        },
+        "es": {
+          "name": "variación del rendimiento de los cultivos (motivo del calentamiento global)"
+        },
+        "zh": {
+          "name": "作物产量变化（全球变暖成因）"
+        },
+        "ar": {
+          "name": "تغير غلة المحاصيل (مسبب الاحترار العالمي)"
+        }
+      }
     },
     {
       "name": "agricultural productivity change (global warming reason)",
       "from": "agricultural productivity change",
       "verb": "is a",
-      "to": "global warming reason"
+      "to": "global warming reason",
+      "translations": {
+        "de": {
+          "name": "Veränderung der landwirtschaftlichen Produktivität (Ursache der globalen Erwärmung)"
+        },
+        "it": {
+          "name": "variazione della produttività agricola (motivo del riscaldamento globale)"
+        },
+        "fr": {
+          "name": "variation de la productivité agricole (raison du réchauffement climatique)"
+        },
+        "es": {
+          "name": "variación de la productividad agrícola (motivo del calentamiento global)"
+        },
+        "zh": {
+          "name": "农业生产率变化（全球变暖成因）"
+        },
+        "ar": {
+          "name": "تغير الإنتاجية الزراعية (مسبب الاحترار العالمي)"
+        }
+      }
     },
     {
       "name": "climate migrant (global warming reason)",
       "from": "climate migrant",
       "verb": "is a",
-      "to": "global warming reason"
+      "to": "global warming reason",
+      "translations": {
+        "de": {
+          "name": "Klimamigrant (Ursache der globalen Erwärmung)"
+        },
+        "it": {
+          "name": "migrante climatico (motivo del riscaldamento globale)"
+        },
+        "fr": {
+          "name": "migrant climatique (raison du réchauffement climatique)"
+        },
+        "es": {
+          "name": "migrante climático (motivo del calentamiento global)"
+        },
+        "zh": {
+          "name": "气候移民（全球变暖成因）"
+        },
+        "ar": {
+          "name": "مهاجر مناخي (مسبب الاحترار العالمي)"
+        }
+      }
     },
     {
       "name": "ecosystem collapse (global warming reason)",
       "from": "ecosystem collapse",
       "verb": "is a",
-      "to": "global warming reason"
+      "to": "global warming reason",
+      "translations": {
+        "de": {
+          "name": "Zusammenbruch von Ökosystemen (Ursache der globalen Erwärmung)"
+        },
+        "it": {
+          "name": "collasso degli ecosistemi (motivo del riscaldamento globale)"
+        },
+        "fr": {
+          "name": "effondrement des écosystèmes (raison du réchauffement climatique)"
+        },
+        "es": {
+          "name": "colapso de los ecosistemas (motivo del calentamiento global)"
+        },
+        "zh": {
+          "name": "生态系统崩溃（全球变暖成因）"
+        },
+        "ar": {
+          "name": "انهيار النظم البيئية (مسبب الاحترار العالمي)"
+        }
+      }
     },
     {
       "name": "fishery revenue change (global warming reason)",
       "from": "fishery revenue change",
       "verb": "is a",
-      "to": "global warming reason"
+      "to": "global warming reason",
+      "translations": {
+        "de": {
+          "name": "Veränderung des Fischereierlöses (Ursache der globalen Erwärmung)"
+        },
+        "it": {
+          "name": "variazione dei ricavi della pesca (motivo del riscaldamento globale)"
+        },
+        "fr": {
+          "name": "variation des recettes de la pêche (raison du réchauffement climatique)"
+        },
+        "es": {
+          "name": "variación de los ingresos de la pesca (motivo del calentamiento global)"
+        },
+        "zh": {
+          "name": "渔业营收变化（全球变暖成因）"
+        },
+        "ar": {
+          "name": "تغير إيرادات مصايد الأسماك (مسبب الاحترار العالمي)"
+        }
+      }
     },
     {
       "name": "tipping point (global warming reason)",
       "from": "tipping point",
       "verb": "is a",
-      "to": "global warming reason"
+      "to": "global warming reason",
+      "translations": {
+        "de": {
+          "name": "Kipppunkt (Ursache der globalen Erwärmung)"
+        },
+        "it": {
+          "name": "punto di non ritorno (motivo del riscaldamento globale)"
+        },
+        "fr": {
+          "name": "point de basculement (raison du réchauffement climatique)"
+        },
+        "es": {
+          "name": "punto de inflexión (motivo del calentamiento global)"
+        },
+        "zh": {
+          "name": "临界点（全球变暖成因）"
+        },
+        "ar": {
+          "name": "نقطة تحول حرجة (مسبب الاحترار العالمي)"
+        }
+      }
     },
     {
       "name": "health cost (global warming reason)",
       "from": "health cost",
       "verb": "is a",
-      "to": "global warming reason"
+      "to": "global warming reason",
+      "translations": {
+        "de": {
+          "name": "Gesundheitskosten (Ursache der globalen Erwärmung)"
+        },
+        "it": {
+          "name": "costo sanitario (motivo del riscaldamento globale)"
+        },
+        "fr": {
+          "name": "coût sanitaire (raison du réchauffement climatique)"
+        },
+        "es": {
+          "name": "coste sanitario (motivo del calentamiento global)"
+        },
+        "zh": {
+          "name": "健康成本（全球变暖成因）"
+        },
+        "ar": {
+          "name": "تكلفة صحية (مسبب الاحترار العالمي)"
+        }
+      }
     },
     {
       "name": "potential gain",
@@ -877,7 +3021,33 @@
       "description": "heat action plans, cooling, shaded and adjusted working hours, early warning and flood protection, so that the warming that can no longer be avoided costs fewer lives, less work and less property",
       "from": "adaptation",
       "verb": "of",
-      "to": "climate"
+      "to": "climate",
+      "translations": {
+        "de": {
+          "name": "Klimaanpassung",
+          "description": "Hitzeaktionspläne, Kühlung, beschattete und angepasste Arbeitszeiten, Frühwarnung und Hochwasserschutz, damit die nicht mehr vermeidbare Erwärmung weniger Leben, weniger Arbeit und weniger Eigentum kostet"
+        },
+        "it": {
+          "name": "adattamento climatico",
+          "description": "piani d'azione contro il caldo, raffrescamento, orari di lavoro all'ombra e adattati, allerta precoce e protezione dalle inondazioni, affinché il riscaldamento che non può più essere evitato costi meno vite, meno lavoro e meno beni"
+        },
+        "fr": {
+          "name": "adaptation climatique",
+          "description": "plans d'action contre la chaleur, refroidissement, heures de travail à l'ombre et aménagées, alerte précoce et protection contre les inondations, afin que le réchauffement qui ne peut plus être évité coûte moins de vies, moins de travail et moins de biens"
+        },
+        "es": {
+          "name": "adaptación climática",
+          "description": "planes de acción contra el calor, refrigeración, horarios de trabajo a la sombra y ajustados, alerta temprana y protección contra inundaciones, para que el calentamiento que ya no puede evitarse cueste menos vidas, menos trabajo y menos bienes"
+        },
+        "zh": {
+          "name": "气候适应",
+          "description": "高温行动计划、降温、遮阴和调整的工作时间、早期预警和防洪，使已无法避免的变暖所付出的生命、工作和财产代价更少"
+        },
+        "ar": {
+          "name": "تكيّف مناخي",
+          "description": "خطط العمل لمواجهة الحر، والتبريد، وساعات العمل المظللة والمعدَّلة، والإنذار المبكر، والحماية من الفيضانات، حتى يكلّف الاحترار الذي لم يعد من الممكن تجنبه أرواحًا أقل وعملًا أقل وممتلكات أقل"
+        }
+      }
     },
     {
       "from": "climate adaptation",
@@ -889,25 +3059,111 @@
       "description": "a solution of global warming; the page of this phrase shows the table of the solutions with the gain that each reaches",
       "from": "solution",
       "verb": "of",
-      "to": "global warming"
+      "to": "global warming",
+      "translations": {
+        "de": {
+          "name": "Lösung gegen die globale Erwärmung",
+          "description": "eine Lösung gegen die globale Erwärmung; die Seite dieser Phrase zeigt die Tabelle der Lösungen mit dem Gewinn, den jede erreicht"
+        },
+        "it": {
+          "name": "soluzione al riscaldamento globale",
+          "description": "una soluzione al riscaldamento globale; la pagina di questa frase mostra la tabella delle soluzioni con il guadagno che ciascuna raggiunge"
+        },
+        "fr": {
+          "name": "solution au réchauffement climatique",
+          "description": "une solution au réchauffement climatique ; la page de cette phrase affiche le tableau des solutions avec le gain que chacune atteint"
+        },
+        "es": {
+          "name": "solución al calentamiento global",
+          "description": "una solución al calentamiento global; la página de esta frase muestra la tabla de las soluciones con la ganancia que alcanza cada una"
+        },
+        "zh": {
+          "name": "全球变暖解决方案",
+          "description": "全球变暖的一种解决方案；此短语的页面显示各解决方案及其各自实现的增益的表格"
+        },
+        "ar": {
+          "name": "حل الاحترار العالمي",
+          "description": "حل للاحترار العالمي؛ تعرض صفحة هذه العبارة جدول الحلول مع الكسب الذي يحققه كل منها"
+        }
+      }
     },
     {
       "name": "reduce climate gas emissions (global warming solution)",
       "from": "reduce climate gas emissions",
       "verb": "is a",
-      "to": "global warming solution"
+      "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "Klimagasemissionen reduzieren (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "ridurre le emissioni di gas climalteranti (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "réduire les émissions de gaz climatiques (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "reducir las emisiones de gases climáticos (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "减少气候气体排放（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "خفض انبعاثات الغازات المناخية (حل الاحترار العالمي)"
+        }
+      }
     },
     {
       "name": "public CBAM calculation (global warming solution)",
       "from": "public CBAM calculation",
       "verb": "is a",
-      "to": "global warming solution"
+      "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "öffentliche CBAM-Berechnung (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "calcolo pubblico del CBAM (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "calcul public du MACF (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "cálculo público del MAFC (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "公共CBAM计算（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "حساب CBAM العام (حل الاحترار العالمي)"
+        }
+      }
     },
     {
       "name": "climate adaptation (global warming solution)",
       "from": "climate adaptation",
       "verb": "is a",
-      "to": "global warming solution"
+      "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "Klimaanpassung (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "adattamento climatico (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "adaptation climatique (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "adaptación climática (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "气候适应（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "تكيّف مناخي (حل الاحترار العالمي)"
+        }
+      }
     },
     {
       "name": "sort order",
@@ -925,13 +3181,65 @@
       "name": "table column",
       "from": "table",
       "verb": "has a",
-      "to": "column"
+      "to": "column",
+      "translations": {
+        "de": {
+          "name": "Tabellenspalte",
+          "description": "Liste: die Elemente eines Tripels von einer Phrase zu diesem Schlüsselwort sind die eigenen Spalten der Tabelle der Phrase in ihrer Reihenfolge, anstelle der Spalten aller Tabellen"
+        },
+        "it": {
+          "name": "colonna della tabella",
+          "description": "lista: gli elementi di una tripla da una frase a questa parola chiave sono le colonne proprie della tabella della frase nel loro ordine, invece delle colonne di tutte le tabelle"
+        },
+        "fr": {
+          "name": "colonne de tableau",
+          "description": "liste : les éléments d'un triplet allant d'une phrase à ce mot-clé sont les colonnes propres du tableau de la phrase, dans leur ordre, au lieu des colonnes de tous les tableaux"
+        },
+        "es": {
+          "name": "columna de tabla",
+          "description": "lista: los elementos de un triple de una frase a esta palabra clave son las columnas propias de la tabla de la frase en su orden, en lugar de las columnas de todas las tablas"
+        },
+        "zh": {
+          "name": "表格列",
+          "description": "列表：从某个短语指向该关键词的三元组的各项，是该短语的表格自身的列，按其顺序排列，而不是所有表格的列"
+        },
+        "ar": {
+          "name": "عمود الجدول",
+          "description": "قائمة: عناصر الثلاثية من عبارة إلى هذه الكلمة المفتاحية هي الأعمدة الخاصة بجدول العبارة بترتيبها، بدلًا من أعمدة جميع الجداول"
+        }
+      }
     },
     {
       "name": "table sort",
       "from": "table",
       "verb": "has a",
-      "to": "sort order"
+      "to": "sort order",
+      "translations": {
+        "de": {
+          "name": "Tabellensortierung",
+          "description": "Liste: die Elemente eines Tripels von einer Phrase zu diesem Schlüsselwort sind die eigenen Standard-Sortierreihenfolgen der Tabelle der Phrase, jede ein Tripel aus dem Bedingungswort mit dem Verb „von“ und der Spalte, z. B. numerisch absteigend von Ertragsverhältnis"
+        },
+        "it": {
+          "name": "ordinamento della tabella",
+          "description": "lista: gli elementi di una tripla da una frase a questa parola chiave sono gli ordinamenti predefiniti propri della tabella della frase, ciascuno una tripla della parola di condizione con il verbo «di» e la colonna, ad es. numerico decrescente di rapporto di ricompensa"
+        },
+        "fr": {
+          "name": "tri de tableau",
+          "description": "liste : les éléments d'un triplet allant d'une phrase à ce mot-clé sont les ordres de tri par défaut propres au tableau de la phrase, chacun étant un triplet du mot de condition avec le verbe « de » et la colonne, p. ex. numérique décroissant de ratio de récompense"
+        },
+        "es": {
+          "name": "ordenación de tabla",
+          "description": "lista: los elementos de un triple de una frase a esta palabra clave son los órdenes de clasificación predeterminados propios de la tabla de la frase, cada uno un triple de la palabra de condición con el verbo «de» y la columna, p. ej. numérico descendente de razón de recompensa"
+        },
+        "zh": {
+          "name": "表格排序",
+          "description": "列表：从某个短语指向该关键词的三元组的各项，是该短语的表格自身的默认排序方式，每一项都是由条件词、动词“属于”和列组成的三元组，例如 数值降序 属于 回报比率"
+        },
+        "ar": {
+          "name": "فرز الجدول",
+          "description": "قائمة: عناصر الثلاثية من عبارة إلى هذه الكلمة المفتاحية هي ترتيبات الفرز الافتراضية الخاصة بجدول العبارة، وكل منها ثلاثية من كلمة الشرط مع الفعل «لـ» والعمود، مثلًا تنازلي رقمي لـ نسبة المردود"
+        }
+      }
     },
     {
       "from": "potential loss",
@@ -943,19 +3251,85 @@
       "description": "the own columns of the table of the global warming reasons",
       "from": "global warming reason",
       "verb": "has a",
-      "to": "table column"
+      "to": "table column",
+      "translations": {
+        "de": {
+          "name": "Spalten der Ursachen der globalen Erwärmung",
+          "description": "die eigenen Spalten der Tabelle der Ursachen der globalen Erwärmung"
+        },
+        "it": {
+          "name": "colonne dei motivi del riscaldamento globale",
+          "description": "le colonne proprie della tabella dei motivi del riscaldamento globale"
+        },
+        "fr": {
+          "name": "colonnes des raisons du réchauffement climatique",
+          "description": "les colonnes propres du tableau des raisons du réchauffement climatique"
+        },
+        "es": {
+          "name": "columnas de los motivos del calentamiento global",
+          "description": "las columnas propias de la tabla de los motivos del calentamiento global"
+        },
+        "zh": {
+          "name": "全球变暖成因列",
+          "description": "全球变暖成因表格的专属列"
+        },
+        "ar": {
+          "name": "أعمدة مسببات الاحترار العالمي",
+          "description": "الأعمدة الخاصة بجدول مسببات الاحترار العالمي"
+        }
+      }
     },
     {
       "name": "global warming reason columns reason",
       "from": "global warming reason columns",
       "verb": "has a",
-      "to": "reason"
+      "to": "reason",
+      "translations": {
+        "de": {
+          "name": "Spalte Ursache der Ursachen der globalen Erwärmung"
+        },
+        "it": {
+          "name": "colonna motivo dei motivi del riscaldamento globale"
+        },
+        "fr": {
+          "name": "colonne raison des raisons du réchauffement climatique"
+        },
+        "es": {
+          "name": "columna motivo de los motivos del calentamiento global"
+        },
+        "zh": {
+          "name": "全球变暖成因的成因列"
+        },
+        "ar": {
+          "name": "عمود المسبب لمسببات الاحترار العالمي"
+        }
+      }
     },
     {
       "name": "global warming reason columns potential loss in EUR",
       "from": "global warming reason columns",
       "verb": "has a",
-      "to": "potential loss in EUR"
+      "to": "potential loss in EUR",
+      "translations": {
+        "de": {
+          "name": "Spalte potenzieller Verlust in EUR der Ursachen der globalen Erwärmung"
+        },
+        "it": {
+          "name": "colonna perdita potenziale in EUR dei motivi del riscaldamento globale"
+        },
+        "fr": {
+          "name": "colonne perte potentielle en EUR des raisons du réchauffement climatique"
+        },
+        "es": {
+          "name": "columna pérdida potencial en EUR de los motivos del calentamiento global"
+        },
+        "zh": {
+          "name": "全球变暖成因的以 EUR 计潜在损失列"
+        },
+        "ar": {
+          "name": "عمود الخسارة المحتملة بـ EUR لمسببات الاحترار العالمي"
+        }
+      }
     },
     {
       "from": "global warming reason columns potential loss in EUR",
@@ -972,13 +3346,59 @@
       "description": "the own default sorting of the table of the global warming reasons, the biggest potential loss on top",
       "from": "global warming reason",
       "verb": "has a",
-      "to": "table sort"
+      "to": "table sort",
+      "translations": {
+        "de": {
+          "name": "Sortierung der Ursachen der globalen Erwärmung",
+          "description": "die eigene Standardsortierung der Tabelle der Ursachen der globalen Erwärmung, der größte potenzielle Verlust oben"
+        },
+        "it": {
+          "name": "ordinamento dei motivi del riscaldamento globale",
+          "description": "l'ordinamento predefinito proprio della tabella dei motivi del riscaldamento globale, la perdita potenziale più grande in cima"
+        },
+        "fr": {
+          "name": "tri des raisons du réchauffement climatique",
+          "description": "le tri par défaut propre du tableau des raisons du réchauffement climatique, la plus grande perte potentielle en haut"
+        },
+        "es": {
+          "name": "ordenación de los motivos del calentamiento global",
+          "description": "la ordenación predeterminada propia de la tabla de los motivos del calentamiento global, la mayor pérdida potencial arriba"
+        },
+        "zh": {
+          "name": "全球变暖成因排序",
+          "description": "全球变暖成因表格的专属默认排序，潜在损失最大的排在最上方"
+        },
+        "ar": {
+          "name": "فرز مسببات الاحترار العالمي",
+          "description": "الفرز الافتراضي الخاص بجدول مسببات الاحترار العالمي، مع أكبر خسارة محتملة في الأعلى"
+        }
+      }
     },
     {
       "name": "global warming reason sort numeric descending of potential loss in EUR",
       "from": "global warming reason sort",
       "verb": "has a",
-      "to": "numeric descending of potential loss in EUR"
+      "to": "numeric descending of potential loss in EUR",
+      "translations": {
+        "de": {
+          "name": "Sortierung der Ursachen der globalen Erwärmung numerisch absteigend nach potenziellem Verlust in EUR"
+        },
+        "it": {
+          "name": "ordinamento dei motivi del riscaldamento globale numerico decrescente per perdita potenziale in EUR"
+        },
+        "fr": {
+          "name": "tri des raisons du réchauffement climatique numérique décroissant selon la perte potentielle en EUR"
+        },
+        "es": {
+          "name": "ordenación de los motivos del calentamiento global numérica descendente por pérdida potencial en EUR"
+        },
+        "zh": {
+          "name": "全球变暖成因按以 EUR 计潜在损失数值降序排序"
+        },
+        "ar": {
+          "name": "فرز تنازلي رقمي لمسببات الاحترار العالمي حسب الخسارة المحتملة بـ EUR"
+        }
+      }
     }
   ],
   "sources": [
@@ -986,110 +3406,630 @@
       "name": "Swiss Re Institute (2021) The economics of climate change",
       "description": "Guo, J., Kubli, D., Saner, P. (2021): The economics of climate change: no action not an option. Swiss Re Institute. Table 2: GDP impact by mid-century relative to a world without climate change, with the omitted channels and the severity factor of the headline column; based on a model with multipliers for unknown risks, not peer reviewed.",
       "url": "https://www.swissre.com/dam/jcr:e73ee7c3-7f83-4c17-a2b8-8ef23a8d3312/swiss-re-institute-expertise-publication-economics-of-climate-change.pdf",
-      "type": "PDF"
+      "type": "PDF",
+      "translations": {
+        "de": {
+          "name": "Swiss Re Institute (2021) The economics of climate change",
+          "description": "Guo, J., Kubli, D., Saner, P. (2021): The economics of climate change: no action not an option. Swiss Re Institute. Tabelle 2: Auswirkung auf das BIP bis zur Mitte des Jahrhunderts gegenüber einer Welt ohne Klimawandel, mit den ausgelassenen Kanälen und dem Schweregradfaktor der Hauptspalte; beruht auf einem Modell mit Multiplikatoren für unbekannte Risiken, nicht fachbegutachtet."
+        },
+        "it": {
+          "name": "Swiss Re Institute (2021) The economics of climate change",
+          "description": "Guo, J., Kubli, D., Saner, P. (2021): The economics of climate change: no action not an option. Swiss Re Institute. Tabella 2: impatto sul PIL entro la metà del secolo rispetto a un mondo senza cambiamento climatico, con i canali omessi e il fattore di gravità della colonna principale; basato su un modello con moltiplicatori per i rischi sconosciuti, non sottoposto a revisione paritaria."
+        },
+        "fr": {
+          "name": "Swiss Re Institute (2021) The economics of climate change",
+          "description": "Guo, J., Kubli, D., Saner, P. (2021) : The economics of climate change: no action not an option. Swiss Re Institute. Tableau 2 : impact sur le PIB d'ici le milieu du siècle par rapport à un monde sans changement climatique, avec les canaux omis et le facteur de gravité de la colonne principale ; fondé sur un modèle avec des multiplicateurs pour les risques inconnus, non évalué par les pairs."
+        },
+        "es": {
+          "name": "Swiss Re Institute (2021) The economics of climate change",
+          "description": "Guo, J., Kubli, D., Saner, P. (2021): The economics of climate change: no action not an option. Swiss Re Institute. Tabla 2: impacto en el PIB hacia mediados de siglo en comparación con un mundo sin cambio climático, con los canales omitidos y el factor de gravedad de la columna principal; basado en un modelo con multiplicadores para riesgos desconocidos, sin revisión por pares."
+        },
+        "zh": {
+          "name": "Swiss Re Institute (2021) The economics of climate change",
+          "description": "Guo, J., Kubli, D., Saner, P. (2021): The economics of climate change: no action not an option. Swiss Re Institute。表2：与没有气候变化的世界相比，到本世纪中叶对国内生产总值的影响，含遗漏的渠道和主栏的严重程度系数；基于一个对未知风险使用乘数的模型，未经同行评审。"
+        },
+        "ar": {
+          "name": "Swiss Re Institute (2021) The economics of climate change",
+          "description": "Guo, J., Kubli, D., Saner, P. (2021): The economics of climate change: no action not an option. Swiss Re Institute. الجدول 2: الأثر على الناتج المحلي الإجمالي بحلول منتصف القرن مقارنةً بعالم من دون تغير المناخ، مع القنوات المُغفَلة وعامل الشدة للعمود الرئيسي؛ يستند إلى نموذج بمضاعِفات للمخاطر غير المعروفة، ولم يخضع لمراجعة الأقران."
+        }
+      }
     },
     {
       "name": "Burke, Hsiang & Miguel (2015)",
       "description": "Burke, M., Hsiang, S. M., Miguel, E. (2015): Global non-linear effect of temperature on economic production. Nature 527, 235-239. The world value is the roughly 23 percent of the main text; the country values are derived from the authors' data release (GDPcap_ClimateChange_RCP85_SSP5.csv divided by GDPcap_NOClimateChange_RCP85_SSP5.csv minus 1, column 2099, benchmark pooled short-run model, point estimate).",
       "doi": "10.1038/nature15643",
-      "url": "https://web.stanford.edu/~mburke/climate/data.html"
+      "url": "https://web.stanford.edu/~mburke/climate/data.html",
+      "translations": {
+        "de": {
+          "name": "Burke, Hsiang & Miguel (2015)",
+          "description": "Burke, M., Hsiang, S. M., Miguel, E. (2015): Global non-linear effect of temperature on economic production. Nature 527, 235-239. Der Weltwert sind die rund 23 Prozent des Haupttextes; die Länderwerte sind aus der Datenveröffentlichung der Autoren abgeleitet (GDPcap_ClimateChange_RCP85_SSP5.csv geteilt durch GDPcap_NOClimateChange_RCP85_SSP5.csv minus 1, Spalte 2099, gepooltes Kurzfrist-Referenzmodell, Punktschätzung)."
+        },
+        "it": {
+          "name": "Burke, Hsiang & Miguel (2015)",
+          "description": "Burke, M., Hsiang, S. M., Miguel, E. (2015): Global non-linear effect of temperature on economic production. Nature 527, 235-239. Il valore mondiale è il 23 per cento circa del testo principale; i valori per paese sono derivati dalla pubblicazione dei dati degli autori (GDPcap_ClimateChange_RCP85_SSP5.csv diviso per GDPcap_NOClimateChange_RCP85_SSP5.csv meno 1, colonna 2099, modello di riferimento aggregato di breve periodo, stima puntuale)."
+        },
+        "fr": {
+          "name": "Burke, Hsiang & Miguel (2015)",
+          "description": "Burke, M., Hsiang, S. M., Miguel, E. (2015) : Global non-linear effect of temperature on economic production. Nature 527, 235-239. La valeur mondiale correspond aux quelque 23 pour cent du texte principal ; les valeurs par pays sont dérivées de la publication des données des auteurs (GDPcap_ClimateChange_RCP85_SSP5.csv divisé par GDPcap_NOClimateChange_RCP85_SSP5.csv moins 1, colonne 2099, modèle de référence groupé à court terme, estimation ponctuelle)."
+        },
+        "es": {
+          "name": "Burke, Hsiang & Miguel (2015)",
+          "description": "Burke, M., Hsiang, S. M., Miguel, E. (2015): Global non-linear effect of temperature on economic production. Nature 527, 235-239. El valor mundial es el 23 por ciento aproximado del texto principal; los valores por país se derivan de la publicación de datos de los autores (GDPcap_ClimateChange_RCP85_SSP5.csv dividido por GDPcap_NOClimateChange_RCP85_SSP5.csv menos 1, columna 2099, modelo de referencia agrupado de corto plazo, estimación puntual)."
+        },
+        "zh": {
+          "name": "Burke, Hsiang & Miguel (2015)",
+          "description": "Burke, M., Hsiang, S. M., Miguel, E. (2015): Global non-linear effect of temperature on economic production. Nature 527, 235-239。世界值为正文中约23%的数值；各国数值由作者公开的数据推算（GDPcap_ClimateChange_RCP85_SSP5.csv除以GDPcap_NOClimateChange_RCP85_SSP5.csv减1，2099列，基准混合短期模型，点估计）。"
+        },
+        "ar": {
+          "name": "Burke, Hsiang & Miguel (2015)",
+          "description": "Burke, M., Hsiang, S. M., Miguel, E. (2015): Global non-linear effect of temperature on economic production. Nature 527, 235-239. القيمة العالمية هي نحو 23 في المئة الواردة في النص الرئيسي؛ وقيم البلدان مشتقة من البيانات التي نشرها المؤلفون (GDPcap_ClimateChange_RCP85_SSP5.csv مقسومًا على GDPcap_NOClimateChange_RCP85_SSP5.csv ناقص 1، العمود 2099، النموذج المرجعي المجمّع قصير الأجل، تقدير نقطي)."
+        }
+      }
     },
     {
       "name": "Bilal & Känzig (2026) NBER WP 32450",
       "description": "Bilal, A., Känzig, D. R.: The Macroeconomic Impact of Climate Change: Global vs. Local Temperature. NBER Working Paper 32450, revised January 2026, section VI.B: GDP per capita compared to no warming with a global warming of 3 °C above the pre-industrial level by 2100 (95 percent confidence interval 29 to 77 percent); the May 2024 version stated a 12 percent peak loss per 1 °C.",
-      "url": "https://www.nber.org/papers/w32450"
+      "url": "https://www.nber.org/papers/w32450",
+      "translations": {
+        "de": {
+          "name": "Bilal & Känzig (2026) NBER WP 32450",
+          "description": "Bilal, A., Känzig, D. R.: The Macroeconomic Impact of Climate Change: Global vs. Local Temperature. NBER Working Paper 32450, überarbeitet im Januar 2026, Abschnitt VI.B: BIP pro Kopf im Vergleich zu keiner Erwärmung bei einer globalen Erwärmung um 3 °C über dem vorindustriellen Niveau bis 2100 (95-Prozent-Konfidenzintervall 29 bis 77 Prozent); die Version vom Mai 2024 nannte einen Spitzenverlust von 12 Prozent je 1 °C."
+        },
+        "it": {
+          "name": "Bilal & Känzig (2026) NBER WP 32450",
+          "description": "Bilal, A., Känzig, D. R.: The Macroeconomic Impact of Climate Change: Global vs. Local Temperature. NBER Working Paper 32450, rivisto a gennaio 2026, sezione VI.B: PIL pro capite rispetto all'assenza di riscaldamento con un riscaldamento globale di 3 °C rispetto al livello preindustriale entro il 2100 (intervallo di confidenza al 95 per cento da 29 a 77 per cento); la versione di maggio 2024 indicava una perdita massima del 12 per cento per 1 °C."
+        },
+        "fr": {
+          "name": "Bilal & Känzig (2026) NBER WP 32450",
+          "description": "Bilal, A., Känzig, D. R. : The Macroeconomic Impact of Climate Change: Global vs. Local Temperature. NBER Working Paper 32450, révisé en janvier 2026, section VI.B : PIB par habitant par rapport à une absence de réchauffement avec un réchauffement climatique de 3 °C au-dessus du niveau préindustriel d'ici 2100 (intervalle de confiance à 95 pour cent de 29 à 77 pour cent) ; la version de mai 2024 indiquait une perte maximale de 12 pour cent par 1 °C."
+        },
+        "es": {
+          "name": "Bilal & Känzig (2026) NBER WP 32450",
+          "description": "Bilal, A., Känzig, D. R.: The Macroeconomic Impact of Climate Change: Global vs. Local Temperature. NBER Working Paper 32450, revisado en enero de 2026, sección VI.B: PIB per cápita en comparación con la ausencia de calentamiento con un calentamiento global de 3 °C por encima del nivel preindustrial para 2100 (intervalo de confianza del 95 por ciento de 29 a 77 por ciento); la versión de mayo de 2024 indicaba una pérdida máxima del 12 por ciento por 1 °C."
+        },
+        "zh": {
+          "name": "Bilal & Känzig (2026) NBER WP 32450",
+          "description": "Bilal, A., Känzig, D. R.: The Macroeconomic Impact of Climate Change: Global vs. Local Temperature. NBER Working Paper 32450，2026年1月修订，第VI.B节：到2100年全球升温比工业化前水平高3 °C时，与无变暖相比的人均国内生产总值（95%置信区间为29%至77%）；2024年5月的版本给出的峰值损失为每1 °C 12%。"
+        },
+        "ar": {
+          "name": "Bilal & Känzig (2026) NBER WP 32450",
+          "description": "Bilal, A., Känzig, D. R.: The Macroeconomic Impact of Climate Change: Global vs. Local Temperature. NBER Working Paper 32450، المنقحة في يناير 2026، القسم VI.B: نصيب الفرد من الناتج المحلي الإجمالي مقارنةً بعدم وجود احترار مع احترار عالمي بمقدار 3 °C فوق مستوى ما قبل الثورة الصناعية بحلول عام 2100 (فاصل الثقة 95 في المئة من 29 إلى 77 في المئة)؛ وذكرت نسخة مايو 2024 خسارة قصوى بنسبة 12 في المئة لكل 1 °C."
+        }
+      }
     },
     {
       "name": "Carleton et al. (2022)",
       "description": "Carleton, T. et al. (2022): Valuing the global mortality consequences of climate change accounting for adaptation costs and benefits. Quarterly Journal of Economics 137(4), 2037-2105. Table 2: full mortality risk (deaths plus adaptation costs) in 2100 under RCP8.5 and SSP3 as share of the GDP, mean of the Monte Carlo runs, heat and cold together; the world interquartile range is -5.4 to 9.1 percent.",
-      "doi": "10.1093/qje/qjac020"
+      "doi": "10.1093/qje/qjac020",
+      "translations": {
+        "de": {
+          "name": "Carleton et al. (2022)",
+          "description": "Carleton, T. et al. (2022): Valuing the global mortality consequences of climate change accounting for adaptation costs and benefits. Quarterly Journal of Economics 137(4), 2037-2105. Tabelle 2: volles Sterblichkeitsrisiko (Todesfälle plus Anpassungskosten) im Jahr 2100 unter RCP8.5 und SSP3 als Anteil am BIP, Mittelwert der Monte-Carlo-Läufe, Hitze und Kälte zusammen; der weltweite Interquartilsabstand beträgt -5,4 bis 9,1 Prozent."
+        },
+        "it": {
+          "name": "Carleton et al. (2022)",
+          "description": "Carleton, T. et al. (2022): Valuing the global mortality consequences of climate change accounting for adaptation costs and benefits. Quarterly Journal of Economics 137(4), 2037-2105. Tabella 2: rischio di mortalità complessivo (decessi più costi di adattamento) nel 2100 secondo RCP8.5 e SSP3 come quota del PIL, media delle simulazioni Monte Carlo, caldo e freddo insieme; l'intervallo interquartile mondiale va da -5,4 a 9,1 per cento."
+        },
+        "fr": {
+          "name": "Carleton et al. (2022)",
+          "description": "Carleton, T. et al. (2022) : Valuing the global mortality consequences of climate change accounting for adaptation costs and benefits. Quarterly Journal of Economics 137(4), 2037-2105. Tableau 2 : risque de mortalité total (décès plus coûts d'adaptation) en 2100 selon RCP8.5 et SSP3 en part du PIB, moyenne des simulations de Monte-Carlo, chaleur et froid ensemble ; l'écart interquartile mondial va de -5,4 à 9,1 pour cent."
+        },
+        "es": {
+          "name": "Carleton et al. (2022)",
+          "description": "Carleton, T. et al. (2022): Valuing the global mortality consequences of climate change accounting for adaptation costs and benefits. Quarterly Journal of Economics 137(4), 2037-2105. Tabla 2: riesgo de mortalidad total (muertes más costes de adaptación) en 2100 bajo RCP8.5 y SSP3 como proporción del PIB, media de las simulaciones de Monte Carlo, calor y frío en conjunto; el rango intercuartílico mundial es de -5,4 a 9,1 por ciento."
+        },
+        "zh": {
+          "name": "Carleton et al. (2022)",
+          "description": "Carleton, T. et al. (2022): Valuing the global mortality consequences of climate change accounting for adaptation costs and benefits. Quarterly Journal of Economics 137(4), 2037-2105。表2：2100年在RCP8.5和SSP3情景下的完整死亡风险（死亡加适应成本）占国内生产总值的比例，蒙特卡洛模拟运行的均值，高温与低温合计；世界的四分位距为-5.4%至9.1%。"
+        },
+        "ar": {
+          "name": "Carleton et al. (2022)",
+          "description": "Carleton, T. et al. (2022): Valuing the global mortality consequences of climate change accounting for adaptation costs and benefits. Quarterly Journal of Economics 137(4), 2037-2105. الجدول 2: خطر الوفيات الكامل (الوفيات مضافًا إليها تكاليف التكيف) في عام 2100 في ظل RCP8.5 وSSP3 كحصة من الناتج المحلي الإجمالي، متوسط عمليات محاكاة مونت كارلو، الحر والبرد معًا؛ والمدى الربيعي العالمي من -5.4 إلى 9.1 في المئة."
+        }
+      }
     },
     {
       "name": "Lancet Countdown (2024) country data sheets",
       "description": "The 2024 country data sheets of the Lancet Countdown, indicator 4.1.3: potential income loss from the heat-related loss of labour capacity in 2023 per country; the file name of a sheet is Lancet-Countdown-2024_<COUNTRY>.pdf.",
-      "url": "https://lancetcountdown.org/wp-content/uploads/2024/10/"
+      "url": "https://lancetcountdown.org/wp-content/uploads/2024/10/",
+      "translations": {
+        "de": {
+          "name": "Lancet Countdown (2024) country data sheets",
+          "description": "Die Länderdatenblätter 2024 des Lancet Countdown, Indikator 4.1.3: potenzieller Einkommensverlust durch den hitzebedingten Verlust an Arbeitskapazität im Jahr 2023 je Land; der Dateiname eines Blatts ist Lancet-Countdown-2024_<COUNTRY>.pdf."
+        },
+        "it": {
+          "name": "Lancet Countdown (2024) country data sheets",
+          "description": "Le schede dati per paese 2024 del Lancet Countdown, indicatore 4.1.3: perdita potenziale di reddito dovuta alla perdita di capacità lavorativa legata al caldo nel 2023 per paese; il nome del file di una scheda è Lancet-Countdown-2024_<COUNTRY>.pdf."
+        },
+        "fr": {
+          "name": "Lancet Countdown (2024) country data sheets",
+          "description": "Les fiches de données par pays 2024 du Lancet Countdown, indicateur 4.1.3 : perte potentielle de revenu due à la perte de capacité de travail liée à la chaleur en 2023 par pays ; le nom de fichier d'une fiche est Lancet-Countdown-2024_<COUNTRY>.pdf."
+        },
+        "es": {
+          "name": "Lancet Countdown (2024) country data sheets",
+          "description": "Las fichas de datos por país 2024 del Lancet Countdown, indicador 4.1.3: pérdida potencial de ingresos por la pérdida de capacidad laboral relacionada con el calor en 2023 por país; el nombre de archivo de una ficha es Lancet-Countdown-2024_<COUNTRY>.pdf."
+        },
+        "zh": {
+          "name": "Lancet Countdown (2024) country data sheets",
+          "description": "Lancet Countdown 2024年国家数据表，指标4.1.3：2023年各国因高温导致劳动能力损失而产生的潜在收入损失；数据表的文件名为Lancet-Countdown-2024_<COUNTRY>.pdf。"
+        },
+        "ar": {
+          "name": "Lancet Countdown (2024) country data sheets",
+          "description": "صحائف بيانات البلدان لعام 2024 الصادرة عن Lancet Countdown، المؤشر 4.1.3: خسارة الدخل المحتملة الناجمة عن فقدان القدرة على العمل المرتبط بالحر في عام 2023 لكل بلد؛ واسم ملف الصحيفة هو Lancet-Countdown-2024_<COUNTRY>.pdf."
+        }
+      }
     },
     {
       "name": "Lancet Countdown China (2025) report",
       "description": "Cai, W. et al. (2025): The 2025 China report of the Lancet Countdown on health and climate change: empowering cities for synergistic action. The Lancet Public Health 10. Indicator 4.1.2: economic cost of the heat-related labour productivity loss in 2020 USD, direct and indirect costs, so not the same metric as the potential income loss of the global report.",
       "url": "https://publications.pik-potsdam.de/pubman/item/item_33838_1/component/file_33839/1-s2.0-S2468266725002300-main.pdf",
-      "type": "PDF"
+      "type": "PDF",
+      "translations": {
+        "de": {
+          "name": "Lancet Countdown China (2025) report",
+          "description": "Cai, W. et al. (2025): The 2025 China report of the Lancet Countdown on health and climate change: empowering cities for synergistic action. The Lancet Public Health 10. Indikator 4.1.2: wirtschaftliche Kosten des hitzebedingten Verlusts an Arbeitsproduktivität in USD von 2020, direkte und indirekte Kosten, also nicht dieselbe Kennzahl wie der potenzielle Einkommensverlust des globalen Berichts."
+        },
+        "it": {
+          "name": "Lancet Countdown China (2025) report",
+          "description": "Cai, W. et al. (2025): The 2025 China report of the Lancet Countdown on health and climate change: empowering cities for synergistic action. The Lancet Public Health 10. Indicatore 4.1.2: costo economico della perdita di produttività del lavoro legata al caldo in USD del 2020, costi diretti e indiretti, quindi non la stessa metrica della perdita potenziale di reddito del rapporto globale."
+        },
+        "fr": {
+          "name": "Lancet Countdown China (2025) report",
+          "description": "Cai, W. et al. (2025) : The 2025 China report of the Lancet Countdown on health and climate change: empowering cities for synergistic action. The Lancet Public Health 10. Indicateur 4.1.2 : coût économique de la perte de productivité du travail liée à la chaleur en USD de 2020, coûts directs et indirects, donc pas la même mesure que la perte potentielle de revenu du rapport mondial."
+        },
+        "es": {
+          "name": "Lancet Countdown China (2025) report",
+          "description": "Cai, W. et al. (2025): The 2025 China report of the Lancet Countdown on health and climate change: empowering cities for synergistic action. The Lancet Public Health 10. Indicador 4.1.2: coste económico de la pérdida de productividad laboral relacionada con el calor en USD de 2020, costes directos e indirectos, por lo que no es la misma métrica que la pérdida potencial de ingresos del informe mundial."
+        },
+        "zh": {
+          "name": "Lancet Countdown China (2025) report",
+          "description": "Cai, W. et al. (2025): The 2025 China report of the Lancet Countdown on health and climate change: empowering cities for synergistic action. The Lancet Public Health 10。指标4.1.2：与高温相关的劳动生产率损失的经济成本，以2020年USD计，包括直接和间接成本，因此与全球报告中的潜在收入损失不是同一指标。"
+        },
+        "ar": {
+          "name": "Lancet Countdown China (2025) report",
+          "description": "Cai, W. et al. (2025): The 2025 China report of the Lancet Countdown on health and climate change: empowering cities for synergistic action. The Lancet Public Health 10. المؤشر 4.1.2: التكلفة الاقتصادية لخسارة إنتاجية العمل المرتبطة بالحر مقومةً بـ USD لعام 2020، التكاليف المباشرة وغير المباشرة، ولذلك فهي ليست المقياس نفسه لخسارة الدخل المحتملة في التقرير العالمي."
+        }
+      }
     },
     {
       "name": "ILO (2019) Working on a warmer planet",
       "description": "International Labour Organization (2019): Working on a warmer planet: The impact of heat stress on labour productivity and decent work. Share of the total working hours lost to heat stress in 2030 under RCP2.6 with the agricultural and construction work done in the shade, a conservative estimate (country tables of chapters 3 to 6).",
       "url": "https://www.ilo.org/wcmsp5/groups/public/---dgreports/---dcomm/---publ/documents/publication/wcms_711919.pdf",
-      "type": "PDF"
+      "type": "PDF",
+      "translations": {
+        "de": {
+          "name": "ILO (2019) Working on a warmer planet",
+          "description": "Internationale Arbeitsorganisation (2019): Working on a warmer planet: The impact of heat stress on labour productivity and decent work. Anteil der gesamten Arbeitsstunden, der im Jahr 2030 unter RCP2.6 durch Hitzestress verloren geht, wenn die Arbeit in Landwirtschaft und Bau im Schatten verrichtet wird, eine konservative Schätzung (Ländertabellen der Kapitel 3 bis 6)."
+        },
+        "it": {
+          "name": "ILO (2019) Working on a warmer planet",
+          "description": "Organizzazione internazionale del lavoro (2019): Working on a warmer planet: The impact of heat stress on labour productivity and decent work. Quota delle ore di lavoro totali perse a causa dello stress da calore nel 2030 secondo RCP2.6 con il lavoro agricolo ed edile svolto all'ombra, una stima prudente (tabelle per paese dei capitoli da 3 a 6)."
+        },
+        "fr": {
+          "name": "ILO (2019) Working on a warmer planet",
+          "description": "Organisation internationale du Travail (2019) : Working on a warmer planet: The impact of heat stress on labour productivity and decent work. Part du total des heures de travail perdues à cause du stress thermique en 2030 selon RCP2.6 avec les travaux agricoles et de construction effectués à l'ombre, une estimation prudente (tableaux par pays des chapitres 3 à 6)."
+        },
+        "es": {
+          "name": "ILO (2019) Working on a warmer planet",
+          "description": "Organización Internacional del Trabajo (2019): Working on a warmer planet: The impact of heat stress on labour productivity and decent work. Proporción del total de horas de trabajo perdidas por el estrés térmico en 2030 bajo RCP2.6 con el trabajo agrícola y de construcción realizado a la sombra, una estimación conservadora (tablas por país de los capítulos 3 a 6)."
+        },
+        "zh": {
+          "name": "ILO (2019) Working on a warmer planet",
+          "description": "国际劳工组织 (2019): Working on a warmer planet: The impact of heat stress on labour productivity and decent work。2030年在RCP2.6情景下、农业和建筑工作在阴凉处进行时，因热应激而损失的工作小时占总工作小时的比例，属保守估计（第3至6章的国家表格）。"
+        },
+        "ar": {
+          "name": "ILO (2019) Working on a warmer planet",
+          "description": "منظمة العمل الدولية (2019): Working on a warmer planet: The impact of heat stress on labour productivity and decent work. حصة إجمالي ساعات العمل المفقودة بسبب الإجهاد الحراري في عام 2030 في ظل RCP2.6 مع أداء الأعمال الزراعية وأعمال البناء في الظل، وهو تقدير متحفظ (جداول البلدان في الفصول 3 إلى 6)."
+        }
+      }
     },
     {
       "name": "WHO (2023) Climate change fact sheet",
       "description": "World Health Organization fact sheet Climate change, 12 October 2023: the direct damage costs to health are estimated to be between USD 2 and 4 billion per year by 2030; the fact sheet names no underlying study.",
-      "url": "https://www.who.int/news-room/fact-sheets/detail/climate-change-and-health"
+      "url": "https://www.who.int/news-room/fact-sheets/detail/climate-change-and-health",
+      "translations": {
+        "de": {
+          "name": "WHO (2023) Climate change fact sheet",
+          "description": "Faktenblatt Climate change der Weltgesundheitsorganisation, 12. Oktober 2023: Die direkten Schadenskosten für die Gesundheit werden bis 2030 auf 2 bis 4 Milliarden USD pro Jahr geschätzt; das Faktenblatt nennt keine zugrunde liegende Studie."
+        },
+        "it": {
+          "name": "WHO (2023) Climate change fact sheet",
+          "description": "Scheda informativa Climate change dell'Organizzazione mondiale della sanità, 12 ottobre 2023: i costi dei danni diretti alla salute sono stimati tra 2 e 4 miliardi di USD all'anno entro il 2030; la scheda non indica alcuno studio di riferimento."
+        },
+        "fr": {
+          "name": "WHO (2023) Climate change fact sheet",
+          "description": "Aide-mémoire Climate change de l'Organisation mondiale de la santé, 12 octobre 2023 : les coûts des dommages directs pour la santé sont estimés entre 2 et 4 milliards d'USD par an d'ici 2030 ; l'aide-mémoire ne cite aucune étude sous-jacente."
+        },
+        "es": {
+          "name": "WHO (2023) Climate change fact sheet",
+          "description": "Nota descriptiva Climate change de la Organización Mundial de la Salud, 12 de octubre de 2023: los costes de los daños directos para la salud se estiman entre 2 y 4 mil millones de USD al año para 2030; la nota descriptiva no menciona ningún estudio subyacente."
+        },
+        "zh": {
+          "name": "WHO (2023) Climate change fact sheet",
+          "description": "世界卫生组织 Climate change 概况介绍，2023年10月12日：到2030年，对健康造成的直接损害成本估计为每年20亿至40亿USD；该概况介绍未提及任何依据的研究。"
+        },
+        "ar": {
+          "name": "WHO (2023) Climate change fact sheet",
+          "description": "صحيفة وقائع منظمة الصحة العالمية Climate change، 12 أكتوبر 2023: تُقدَّر تكاليف الأضرار المباشرة على الصحة بما يتراوح بين 2 و4 مليارات USD سنويًا بحلول عام 2030؛ ولا تذكر صحيفة الوقائع أي دراسة تستند إليها."
+        }
+      }
     },
     {
       "name": "Kulp & Strauss (2019)",
       "description": "Kulp, S. A., Strauss, B. H. (2019): New elevation data triple estimates of global vulnerability to sea-level rise and coastal flooding. Nature Communications 10, 4844. Supplementary Data 1: population (2010) on land below the annual flood level in 2100 under RCP8.5 with the K14 sea level model and CoastalDEM, median with the 5th to 95th percentile; no coastal defences, which overstates e.g. the Netherlands.",
-      "doi": "10.1038/s41467-019-12808-z"
+      "doi": "10.1038/s41467-019-12808-z",
+      "translations": {
+        "de": {
+          "name": "Kulp & Strauss (2019)",
+          "description": "Kulp, S. A., Strauss, B. H. (2019): New elevation data triple estimates of global vulnerability to sea-level rise and coastal flooding. Nature Communications 10, 4844. Supplementary Data 1: Bevölkerung (2010) auf Land unterhalb der jährlichen Überschwemmungshöhe im Jahr 2100 unter RCP8.5 mit dem Meeresspiegelmodell K14 und CoastalDEM, Median mit dem 5. bis 95. Perzentil; ohne Küstenschutz, was z. B. die Niederlande überschätzt."
+        },
+        "it": {
+          "name": "Kulp & Strauss (2019)",
+          "description": "Kulp, S. A., Strauss, B. H. (2019): New elevation data triple estimates of global vulnerability to sea-level rise and coastal flooding. Nature Communications 10, 4844. Supplementary Data 1: popolazione (2010) su terreni al di sotto del livello annuale di inondazione nel 2100 secondo RCP8.5 con il modello del livello del mare K14 e CoastalDEM, mediana con il 5° e il 95° percentile; senza difese costiere, il che sovrastima ad es. i Paesi Bassi."
+        },
+        "fr": {
+          "name": "Kulp & Strauss (2019)",
+          "description": "Kulp, S. A., Strauss, B. H. (2019) : New elevation data triple estimates of global vulnerability to sea-level rise and coastal flooding. Nature Communications 10, 4844. Supplementary Data 1 : population (2010) sur les terres situées sous le niveau d'inondation annuel en 2100 selon RCP8.5 avec le modèle de niveau de la mer K14 et CoastalDEM, médiane avec le 5e et le 95e centile ; sans défenses côtières, ce qui surestime p. ex. les Pays-Bas."
+        },
+        "es": {
+          "name": "Kulp & Strauss (2019)",
+          "description": "Kulp, S. A., Strauss, B. H. (2019): New elevation data triple estimates of global vulnerability to sea-level rise and coastal flooding. Nature Communications 10, 4844. Supplementary Data 1: población (2010) en tierras por debajo del nivel anual de inundación en 2100 bajo RCP8.5 con el modelo de nivel del mar K14 y CoastalDEM, mediana con los percentiles 5 a 95; sin defensas costeras, lo que sobrestima p. ej. los Países Bajos."
+        },
+        "zh": {
+          "name": "Kulp & Strauss (2019)",
+          "description": "Kulp, S. A., Strauss, B. H. (2019): New elevation data triple estimates of global vulnerability to sea-level rise and coastal flooding. Nature Communications 10, 4844。Supplementary Data 1：2100年在RCP8.5情景下，采用K14海平面模型和CoastalDEM，位于年度洪水水位以下土地上的人口（2010年），中位数及第5至第95百分位数；未考虑海岸防护设施，因此例如高估了荷兰。"
+        },
+        "ar": {
+          "name": "Kulp & Strauss (2019)",
+          "description": "Kulp, S. A., Strauss, B. H. (2019): New elevation data triple estimates of global vulnerability to sea-level rise and coastal flooding. Nature Communications 10, 4844. Supplementary Data 1: السكان (2010) على الأراضي الواقعة دون مستوى الفيضان السنوي في عام 2100 في ظل RCP8.5 باستخدام نموذج مستوى سطح البحر K14 وCoastalDEM، الوسيط مع المئين الخامس إلى الخامس والتسعين؛ من دون دفاعات ساحلية، مما يبالغ في التقدير لهولندا مثلًا."
+        }
+      }
     },
     {
       "name": "Hinkel et al. (2014)",
       "description": "Hinkel, J. et al. (2014): Coastal flood damage and adaptation costs under 21st century sea-level rise. PNAS 111(9), 3292-3297. Expected annual flood losses in 2100 under RCP8.5 without adaptation as share of the global GDP, range over the socio-economic and land ice scenarios; dike raising lowers the losses by two to three orders of magnitude.",
-      "doi": "10.1073/pnas.1222469111"
+      "doi": "10.1073/pnas.1222469111",
+      "translations": {
+        "de": {
+          "name": "Hinkel et al. (2014)",
+          "description": "Hinkel, J. et al. (2014): Coastal flood damage and adaptation costs under 21st century sea-level rise. PNAS 111(9), 3292-3297. Erwartete jährliche Überschwemmungsschäden im Jahr 2100 unter RCP8.5 ohne Anpassung als Anteil am globalen BIP, Spanne über die sozioökonomischen Szenarien und die Landeisszenarien; Deicherhöhungen senken die Schäden um zwei bis drei Größenordnungen."
+        },
+        "it": {
+          "name": "Hinkel et al. (2014)",
+          "description": "Hinkel, J. et al. (2014): Coastal flood damage and adaptation costs under 21st century sea-level rise. PNAS 111(9), 3292-3297. Perdite annue attese da inondazioni nel 2100 secondo RCP8.5 senza adattamento come quota del PIL mondiale, intervallo sugli scenari socioeconomici e dei ghiacci terrestri; l'innalzamento delle dighe riduce le perdite di due o tre ordini di grandezza."
+        },
+        "fr": {
+          "name": "Hinkel et al. (2014)",
+          "description": "Hinkel, J. et al. (2014) : Coastal flood damage and adaptation costs under 21st century sea-level rise. PNAS 111(9), 3292-3297. Pertes annuelles attendues dues aux inondations en 2100 selon RCP8.5 sans adaptation en part du PIB mondial, fourchette sur les scénarios socio-économiques et de glaces terrestres ; le rehaussement des digues réduit les pertes de deux à trois ordres de grandeur."
+        },
+        "es": {
+          "name": "Hinkel et al. (2014)",
+          "description": "Hinkel, J. et al. (2014): Coastal flood damage and adaptation costs under 21st century sea-level rise. PNAS 111(9), 3292-3297. Pérdidas anuales esperadas por inundaciones en 2100 bajo RCP8.5 sin adaptación como proporción del PIB mundial, rango sobre los escenarios socioeconómicos y de hielo terrestre; la elevación de los diques reduce las pérdidas en dos a tres órdenes de magnitud."
+        },
+        "zh": {
+          "name": "Hinkel et al. (2014)",
+          "description": "Hinkel, J. et al. (2014): Coastal flood damage and adaptation costs under 21st century sea-level rise. PNAS 111(9), 3292-3297。2100年在RCP8.5情景下、不采取适应措施时的预期年度洪水损失占全球国内生产总值的比例，为各社会经济情景和陆地冰情景的区间；加高堤坝可使损失降低两到三个数量级。"
+        },
+        "ar": {
+          "name": "Hinkel et al. (2014)",
+          "description": "Hinkel, J. et al. (2014): Coastal flood damage and adaptation costs under 21st century sea-level rise. PNAS 111(9), 3292-3297. خسائر الفيضانات السنوية المتوقعة في عام 2100 في ظل RCP8.5 من دون تكيف كحصة من الناتج المحلي الإجمالي العالمي، النطاق عبر السيناريوهات الاجتماعية والاقتصادية وسيناريوهات الجليد البري؛ ويخفض رفع السدود الخسائر بمقدار مرتبتين إلى ثلاث مراتب من حيث الحجم."
+        }
+      }
     },
     {
       "name": "Hultgren et al. (2025)",
       "description": "Hultgren, A. et al. (2025): Impacts of climate change on global agriculture accounting for adaptation. Nature. Table 1: change of the calorie weighted yield of six staple crops in 2098 under RCP8.5 with adaptation, without CO2 fertilisation (without adaptation -36.6 percent).",
-      "doi": "10.1038/s41586-025-09085-w"
+      "doi": "10.1038/s41586-025-09085-w",
+      "translations": {
+        "de": {
+          "name": "Hultgren et al. (2025)",
+          "description": "Hultgren, A. et al. (2025): Impacts of climate change on global agriculture accounting for adaptation. Nature. Tabelle 1: Veränderung des kaloriengewichteten Ertrags von sechs Grundnahrungspflanzen im Jahr 2098 unter RCP8.5 mit Anpassung, ohne CO2-Düngung (ohne Anpassung -36,6 Prozent)."
+        },
+        "it": {
+          "name": "Hultgren et al. (2025)",
+          "description": "Hultgren, A. et al. (2025): Impacts of climate change on global agriculture accounting for adaptation. Nature. Tabella 1: variazione della resa ponderata per le calorie di sei colture di base nel 2098 secondo RCP8.5 con adattamento, senza fertilizzazione da CO2 (senza adattamento -36,6 per cento)."
+        },
+        "fr": {
+          "name": "Hultgren et al. (2025)",
+          "description": "Hultgren, A. et al. (2025) : Impacts of climate change on global agriculture accounting for adaptation. Nature. Tableau 1 : variation du rendement pondéré par les calories de six cultures de base en 2098 selon RCP8.5 avec adaptation, sans fertilisation par le CO2 (sans adaptation -36,6 pour cent)."
+        },
+        "es": {
+          "name": "Hultgren et al. (2025)",
+          "description": "Hultgren, A. et al. (2025): Impacts of climate change on global agriculture accounting for adaptation. Nature. Tabla 1: variación del rendimiento ponderado por calorías de seis cultivos básicos en 2098 bajo RCP8.5 con adaptación, sin fertilización por CO2 (sin adaptación -36,6 por ciento)."
+        },
+        "zh": {
+          "name": "Hultgren et al. (2025)",
+          "description": "Hultgren, A. et al. (2025): Impacts of climate change on global agriculture accounting for adaptation. Nature。表1：2098年在RCP8.5情景下、有适应措施且无CO2施肥效应时六种主粮作物按热量加权的产量变化（无适应措施时为-36.6%）。"
+        },
+        "ar": {
+          "name": "Hultgren et al. (2025)",
+          "description": "Hultgren, A. et al. (2025): Impacts of climate change on global agriculture accounting for adaptation. Nature. الجدول 1: التغير في الغلة المرجحة بالسعرات الحرارية لستة محاصيل أساسية في عام 2098 في ظل RCP8.5 مع التكيف، ومن دون التسميد بـ CO2 (من دون تكيف -36.6 في المئة)."
+        }
+      }
     },
     {
       "name": "Ortiz-Bobea et al. (2021)",
       "description": "Ortiz-Bobea, A. et al. (2021): Anthropogenic climate change has slowed global agricultural productivity growth. Nature Climate Change 11, 306-312. Supplementary Table 3: cumulative change of the agricultural total factor productivity 1961-2020 caused by the human made climate change, mean with the 5 to 95 percent range of the regional specification; the headline of the global specification is about -21 percent.",
-      "doi": "10.1038/s41558-021-01000-1"
+      "doi": "10.1038/s41558-021-01000-1",
+      "translations": {
+        "de": {
+          "name": "Ortiz-Bobea et al. (2021)",
+          "description": "Ortiz-Bobea, A. et al. (2021): Anthropogenic climate change has slowed global agricultural productivity growth. Nature Climate Change 11, 306-312. Supplementary Table 3: kumulierte Veränderung der totalen Faktorproduktivität der Landwirtschaft 1961-2020, verursacht durch den menschengemachten Klimawandel, Mittelwert mit der 5- bis 95-Prozent-Spanne der regionalen Spezifikation; der Hauptwert der globalen Spezifikation beträgt etwa -21 Prozent."
+        },
+        "it": {
+          "name": "Ortiz-Bobea et al. (2021)",
+          "description": "Ortiz-Bobea, A. et al. (2021): Anthropogenic climate change has slowed global agricultural productivity growth. Nature Climate Change 11, 306-312. Supplementary Table 3: variazione cumulativa della produttività totale dei fattori in agricoltura 1961-2020 causata dal cambiamento climatico di origine antropica, media con l'intervallo dal 5 al 95 per cento della specificazione regionale; il valore principale della specificazione globale è di circa -21 per cento."
+        },
+        "fr": {
+          "name": "Ortiz-Bobea et al. (2021)",
+          "description": "Ortiz-Bobea, A. et al. (2021) : Anthropogenic climate change has slowed global agricultural productivity growth. Nature Climate Change 11, 306-312. Supplementary Table 3 : variation cumulée de la productivité totale des facteurs agricole 1961-2020 causée par le changement climatique d'origine humaine, moyenne avec l'intervalle de 5 à 95 pour cent de la spécification régionale ; le chiffre phare de la spécification mondiale est d'environ -21 pour cent."
+        },
+        "es": {
+          "name": "Ortiz-Bobea et al. (2021)",
+          "description": "Ortiz-Bobea, A. et al. (2021): Anthropogenic climate change has slowed global agricultural productivity growth. Nature Climate Change 11, 306-312. Supplementary Table 3: variación acumulada de la productividad total de los factores agrícola 1961-2020 causada por el cambio climático de origen humano, media con el rango del 5 al 95 por ciento de la especificación regional; el valor principal de la especificación global es de aproximadamente -21 por ciento."
+        },
+        "zh": {
+          "name": "Ortiz-Bobea et al. (2021)",
+          "description": "Ortiz-Bobea, A. et al. (2021): Anthropogenic climate change has slowed global agricultural productivity growth. Nature Climate Change 11, 306-312。Supplementary Table 3：1961-2020年人为气候变化造成的农业全要素生产率累计变化，区域设定的均值及5%至95%区间；全球设定的主要结果约为-21%。"
+        },
+        "ar": {
+          "name": "Ortiz-Bobea et al. (2021)",
+          "description": "Ortiz-Bobea, A. et al. (2021): Anthropogenic climate change has slowed global agricultural productivity growth. Nature Climate Change 11, 306-312. Supplementary Table 3: التغير التراكمي في الإنتاجية الكلية لعوامل الإنتاج الزراعي 1961-2020 الناجم عن تغير المناخ بفعل الإنسان، المتوسط مع نطاق 5 إلى 95 في المئة للمواصفة الإقليمية؛ والقيمة الرئيسية للمواصفة العالمية نحو -21 في المئة."
+        }
+      }
     },
     {
       "name": "Oxera for ICC (2024) The economic cost of extreme weather events",
       "description": "Oxera for the International Chamber of Commerce (2024): The economic cost of extreme weather events. Table 4.1: economic cost of about 4'000 climate-related extreme weather events 2014-2023 (physical assets and human capital lost by early deaths) in 2023 USD, based on EM-DAT and therefore a lower bound; the costs are not attributed to global warming.",
       "url": "https://iccwbo.org/wp-content/uploads/sites/3/2024/11/2024-ICC-Oxera-The-economic-cost-of-extreme-weather-events.pdf",
-      "type": "PDF"
+      "type": "PDF",
+      "translations": {
+        "de": {
+          "name": "Oxera for ICC (2024) The economic cost of extreme weather events",
+          "description": "Oxera für die Internationale Handelskammer (2024): The economic cost of extreme weather events. Tabelle 4.1: wirtschaftliche Kosten von etwa 4.000 klimabedingten Extremwetterereignissen 2014-2023 (Sachwerte und durch vorzeitige Todesfälle verlorenes Humankapital) in USD von 2023, beruhend auf EM-DAT und daher eine Untergrenze; die Kosten werden nicht der globalen Erwärmung zugeschrieben."
+        },
+        "it": {
+          "name": "Oxera for ICC (2024) The economic cost of extreme weather events",
+          "description": "Oxera per la Camera di commercio internazionale (2024): The economic cost of extreme weather events. Tabella 4.1: costo economico di circa 4.000 eventi meteorologici estremi legati al clima 2014-2023 (beni materiali e capitale umano perso per morti premature) in USD del 2023, basato su EM-DAT e quindi un limite inferiore; i costi non sono attribuiti al riscaldamento globale."
+        },
+        "fr": {
+          "name": "Oxera for ICC (2024) The economic cost of extreme weather events",
+          "description": "Oxera pour la Chambre de commerce internationale (2024) : The economic cost of extreme weather events. Tableau 4.1 : coût économique d'environ 4 000 événements météorologiques extrêmes liés au climat 2014-2023 (actifs physiques et capital humain perdu par des décès précoces) en USD de 2023, fondé sur EM-DAT et donc une borne inférieure ; les coûts ne sont pas attribués au réchauffement climatique."
+        },
+        "es": {
+          "name": "Oxera for ICC (2024) The economic cost of extreme weather events",
+          "description": "Oxera para la Cámara de Comercio Internacional (2024): The economic cost of extreme weather events. Tabla 4.1: coste económico de unos 4 000 fenómenos meteorológicos extremos relacionados con el clima 2014-2023 (activos físicos y capital humano perdido por muertes prematuras) en USD de 2023, basado en EM-DAT y, por tanto, un límite inferior; los costes no se atribuyen al calentamiento global."
+        },
+        "zh": {
+          "name": "Oxera for ICC (2024) The economic cost of extreme weather events",
+          "description": "Oxera 为国际商会编写 (2024): The economic cost of extreme weather events。表4.1：2014-2023年约4,000起与气候相关的极端天气事件的经济成本（实物资产以及因过早死亡而损失的人力资本），以2023年USD计，基于EM-DAT，因此为下限；这些成本未归因于全球变暖。"
+        },
+        "ar": {
+          "name": "Oxera for ICC (2024) The economic cost of extreme weather events",
+          "description": "Oxera لصالح غرفة التجارة الدولية (2024): The economic cost of extreme weather events. الجدول 4.1: التكلفة الاقتصادية لنحو 4,000 حدث من أحداث الطقس المتطرف المرتبطة بالمناخ 2014-2023 (الأصول المادية ورأس المال البشري المفقود بسبب الوفيات المبكرة) مقومةً بـ USD لعام 2023، استنادًا إلى EM-DAT ولذلك فهي حد أدنى؛ ولا تُنسب التكاليف إلى الاحترار العالمي."
+        }
+      }
     },
     {
       "name": "World Bank (2021) Groundswell Part 2",
       "description": "Clement, V., Rigaud, K. K. et al. (2021): Groundswell Part 2: Acting on Internal Climate Migration. World Bank. Overview: as many as 216 million internal climate migrants by 2050 in the pessimistic reference scenario (RCP8.5, SSP4) in six World Bank regions, i.e. without the high income countries; up to 19.9 million in Bangladesh citing the 2018 report.",
       "url": "https://documents1.worldbank.org/curated/en/540941631203608570/pdf/Overview.pdf",
-      "type": "PDF"
+      "type": "PDF",
+      "translations": {
+        "de": {
+          "name": "World Bank (2021) Groundswell Part 2",
+          "description": "Clement, V., Rigaud, K. K. et al. (2021): Groundswell Part 2: Acting on Internal Climate Migration. Weltbank. Überblick: bis zu 216 Millionen interne Klimamigranten bis 2050 im pessimistischen Referenzszenario (RCP8.5, SSP4) in sechs Regionen der Weltbank, d. h. ohne die Länder mit hohem Einkommen; bis zu 19,9 Millionen in Bangladesch unter Berufung auf den Bericht von 2018."
+        },
+        "it": {
+          "name": "World Bank (2021) Groundswell Part 2",
+          "description": "Clement, V., Rigaud, K. K. et al. (2021): Groundswell Part 2: Acting on Internal Climate Migration. Banca Mondiale. Panoramica: fino a 216 milioni di migranti climatici interni entro il 2050 nello scenario di riferimento pessimistico (RCP8.5, SSP4) in sei regioni della Banca Mondiale, cioè senza i paesi ad alto reddito; fino a 19,9 milioni in Bangladesh citando il rapporto del 2018."
+        },
+        "fr": {
+          "name": "World Bank (2021) Groundswell Part 2",
+          "description": "Clement, V., Rigaud, K. K. et al. (2021) : Groundswell Part 2: Acting on Internal Climate Migration. Banque mondiale. Vue d'ensemble : jusqu'à 216 millions de migrants climatiques internes d'ici 2050 dans le scénario de référence pessimiste (RCP8.5, SSP4) dans six régions de la Banque mondiale, c'est-à-dire sans les pays à revenu élevé ; jusqu'à 19,9 millions au Bangladesh en citant le rapport de 2018."
+        },
+        "es": {
+          "name": "World Bank (2021) Groundswell Part 2",
+          "description": "Clement, V., Rigaud, K. K. et al. (2021): Groundswell Part 2: Acting on Internal Climate Migration. Banco Mundial. Panorama general: hasta 216 millones de migrantes climáticos internos para 2050 en el escenario de referencia pesimista (RCP8.5, SSP4) en seis regiones del Banco Mundial, es decir, sin los países de ingreso alto; hasta 19,9 millones en Bangladés citando el informe de 2018."
+        },
+        "zh": {
+          "name": "World Bank (2021) Groundswell Part 2",
+          "description": "Clement, V., Rigaud, K. K. et al. (2021): Groundswell Part 2: Acting on Internal Climate Migration. 世界银行。概述：到2050年，在悲观参考情景（RCP8.5, SSP4）下，世界银行六个地区的国内气候移民多达2.16亿，即不含高收入国家；引用2018年报告，孟加拉国多达1990万。"
+        },
+        "ar": {
+          "name": "World Bank (2021) Groundswell Part 2",
+          "description": "Clement, V., Rigaud, K. K. et al. (2021): Groundswell Part 2: Acting on Internal Climate Migration. البنك الدولي. نظرة عامة: ما يصل إلى 216 مليون مهاجر مناخي داخلي بحلول عام 2050 في السيناريو المرجعي المتشائم (RCP8.5، SSP4) في ست مناطق من مناطق البنك الدولي، أي من دون البلدان المرتفعة الدخل؛ وما يصل إلى 19.9 مليون في بنغلاديش استنادًا إلى تقرير عام 2018."
+        }
+      }
     },
     {
       "name": "World Bank (2021) Groundswell Africa West Africa",
       "description": "Rigaud, K. K. et al. (2021): Groundswell Africa: Internal Climate Migration in West African Countries. World Bank. Executive summary: internal climate migrants by 2050 in the pessimistic scenario per country, mean and high end.",
       "url": "https://documents1.worldbank.org/curated/en/453241634531082194/pdf/Groundswell-Africa-Internal-Climate-Migration-in-West-African-Countries.pdf",
-      "type": "PDF"
+      "type": "PDF",
+      "translations": {
+        "de": {
+          "name": "World Bank (2021) Groundswell Africa West Africa",
+          "description": "Rigaud, K. K. et al. (2021): Groundswell Africa: Internal Climate Migration in West African Countries. Weltbank. Zusammenfassung: interne Klimamigranten bis 2050 im pessimistischen Szenario je Land, Mittelwert und oberes Ende."
+        },
+        "it": {
+          "name": "World Bank (2021) Groundswell Africa West Africa",
+          "description": "Rigaud, K. K. et al. (2021): Groundswell Africa: Internal Climate Migration in West African Countries. Banca Mondiale. Sintesi: migranti climatici interni entro il 2050 nello scenario pessimistico per paese, media e valore massimo."
+        },
+        "fr": {
+          "name": "World Bank (2021) Groundswell Africa West Africa",
+          "description": "Rigaud, K. K. et al. (2021) : Groundswell Africa: Internal Climate Migration in West African Countries. Banque mondiale. Résumé analytique : migrants climatiques internes d'ici 2050 dans le scénario pessimiste par pays, moyenne et haut de la fourchette."
+        },
+        "es": {
+          "name": "World Bank (2021) Groundswell Africa West Africa",
+          "description": "Rigaud, K. K. et al. (2021): Groundswell Africa: Internal Climate Migration in West African Countries. Banco Mundial. Resumen ejecutivo: migrantes climáticos internos para 2050 en el escenario pesimista por país, media y extremo superior."
+        },
+        "zh": {
+          "name": "World Bank (2021) Groundswell Africa West Africa",
+          "description": "Rigaud, K. K. et al. (2021): Groundswell Africa: Internal Climate Migration in West African Countries. 世界银行。执行摘要：悲观情景下各国到2050年的国内气候移民，均值和上限。"
+        },
+        "ar": {
+          "name": "World Bank (2021) Groundswell Africa West Africa",
+          "description": "Rigaud, K. K. et al. (2021): Groundswell Africa: Internal Climate Migration in West African Countries. البنك الدولي. الملخص التنفيذي: المهاجرون المناخيون الداخليون بحلول عام 2050 في السيناريو المتشائم لكل بلد، المتوسط والحد الأعلى."
+        }
+      }
     },
     {
       "name": "World Bank (2021) The Economic Case for Nature",
       "description": "Johnson, J. A. et al. (2021): The Economic Case for Nature: A global Earth-economy model to assess development policy pathways. World Bank. Change of the real GDP in 2030 compared to a baseline without tipping points in the scenario of a partial ecosystem collapse (wild pollination -90 percent, marine fisheries under the RCP8.5 worst case, timber from native forests -90 percent); global warming is one of several causes.",
       "url": "https://documents1.worldbank.org/curated/en/445311625065610639/pdf/A-Global-Earth-Economy-Model-to-Assess-Development-Policy-Pathways.pdf",
-      "type": "PDF"
+      "type": "PDF",
+      "translations": {
+        "de": {
+          "name": "World Bank (2021) The Economic Case for Nature",
+          "description": "Johnson, J. A. et al. (2021): The Economic Case for Nature: A global Earth-economy model to assess development policy pathways. Weltbank. Veränderung des realen BIP im Jahr 2030 gegenüber einem Basisszenario ohne Kipppunkte im Szenario eines teilweisen Zusammenbruchs von Ökosystemen (Bestäubung durch Wildtiere -90 Prozent, Meeresfischerei im ungünstigsten Fall unter RCP8.5, Holz aus natürlichen Wäldern -90 Prozent); die globale Erwärmung ist eine von mehreren Ursachen."
+        },
+        "it": {
+          "name": "World Bank (2021) The Economic Case for Nature",
+          "description": "Johnson, J. A. et al. (2021): The Economic Case for Nature: A global Earth-economy model to assess development policy pathways. Banca Mondiale. Variazione del PIL reale nel 2030 rispetto a uno scenario di base senza punti di non ritorno nello scenario di un collasso parziale degli ecosistemi (impollinazione selvatica -90 per cento, pesca marittima nel caso peggiore RCP8.5, legname da foreste native -90 per cento); il riscaldamento globale è una delle diverse cause."
+        },
+        "fr": {
+          "name": "World Bank (2021) The Economic Case for Nature",
+          "description": "Johnson, J. A. et al. (2021) : The Economic Case for Nature: A global Earth-economy model to assess development policy pathways. Banque mondiale. Variation du PIB réel en 2030 par rapport à un scénario de référence sans points de basculement dans le scénario d'un effondrement partiel des écosystèmes (pollinisation sauvage -90 pour cent, pêche marine selon le pire cas RCP8.5, bois des forêts naturelles -90 pour cent) ; le réchauffement climatique est l'une de plusieurs causes."
+        },
+        "es": {
+          "name": "World Bank (2021) The Economic Case for Nature",
+          "description": "Johnson, J. A. et al. (2021): The Economic Case for Nature: A global Earth-economy model to assess development policy pathways. Banco Mundial. Variación del PIB real en 2030 en comparación con un escenario base sin puntos de inflexión en el escenario de un colapso parcial de los ecosistemas (polinización silvestre -90 por ciento, pesca marina en el peor caso RCP8.5, madera de bosques nativos -90 por ciento); el calentamiento global es una de varias causas."
+        },
+        "zh": {
+          "name": "World Bank (2021) The Economic Case for Nature",
+          "description": "Johnson, J. A. et al. (2021): The Economic Case for Nature: A global Earth-economy model to assess development policy pathways. 世界银行。在生态系统部分崩溃的情景下（野生授粉-90%、海洋渔业按RCP8.5最坏情况、原生林木材-90%），2030年实际国内生产总值与无临界点基准情景相比的变化；全球变暖是多种原因之一。"
+        },
+        "ar": {
+          "name": "World Bank (2021) The Economic Case for Nature",
+          "description": "Johnson, J. A. et al. (2021): The Economic Case for Nature: A global Earth-economy model to assess development policy pathways. البنك الدولي. التغير في الناتج المحلي الإجمالي الحقيقي في عام 2030 مقارنةً بخط أساس من دون نقاط تحول حرجة في سيناريو انهيار جزئي للنظم البيئية (التلقيح البري -90 في المئة، ومصايد الأسماك البحرية في أسوأ حالات RCP8.5، والأخشاب من الغابات الأصلية -90 في المئة)؛ والاحترار العالمي أحد أسباب عدة."
+        }
+      }
     },
     {
       "name": "Lam et al. (2016)",
       "description": "Lam, V. W. Y., Cheung, W. W. L., Reygondeau, G., Sumaila, U. R. (2016): Projected change in global fisheries revenues under climate change. Scientific Reports 6, 32607. Change of the maximum revenue potential of the marine fisheries in the 2050s (2041-2060) compared to the 2000s under RCP8.5 at constant prices, plus or minus 4.2 percent; 89 percent of the fishing countries lose revenue.",
-      "doi": "10.1038/srep32607"
+      "doi": "10.1038/srep32607",
+      "translations": {
+        "de": {
+          "name": "Lam et al. (2016)",
+          "description": "Lam, V. W. Y., Cheung, W. W. L., Reygondeau, G., Sumaila, U. R. (2016): Projected change in global fisheries revenues under climate change. Scientific Reports 6, 32607. Veränderung des maximalen Erlöspotenzials der Meeresfischerei in den 2050er-Jahren (2041-2060) gegenüber den 2000er-Jahren unter RCP8.5 zu konstanten Preisen, plus oder minus 4,2 Prozent; 89 Prozent der Fischereiländer verlieren Erlöse."
+        },
+        "it": {
+          "name": "Lam et al. (2016)",
+          "description": "Lam, V. W. Y., Cheung, W. W. L., Reygondeau, G., Sumaila, U. R. (2016): Projected change in global fisheries revenues under climate change. Scientific Reports 6, 32607. Variazione del potenziale massimo di ricavo della pesca marittima negli anni 2050 (2041-2060) rispetto agli anni 2000 secondo RCP8.5 a prezzi costanti, più o meno 4,2 per cento; l'89 per cento dei paesi pescatori perde ricavi."
+        },
+        "fr": {
+          "name": "Lam et al. (2016)",
+          "description": "Lam, V. W. Y., Cheung, W. W. L., Reygondeau, G., Sumaila, U. R. (2016) : Projected change in global fisheries revenues under climate change. Scientific Reports 6, 32607. Variation du potentiel maximal de recettes de la pêche marine dans les années 2050 (2041-2060) par rapport aux années 2000 selon RCP8.5 à prix constants, plus ou moins 4,2 pour cent ; 89 pour cent des pays pêcheurs perdent des recettes."
+        },
+        "es": {
+          "name": "Lam et al. (2016)",
+          "description": "Lam, V. W. Y., Cheung, W. W. L., Reygondeau, G., Sumaila, U. R. (2016): Projected change in global fisheries revenues under climate change. Scientific Reports 6, 32607. Variación del potencial máximo de ingresos de la pesca marina en la década de 2050 (2041-2060) en comparación con la década de 2000 bajo RCP8.5 a precios constantes, más o menos 4,2 por ciento; el 89 por ciento de los países pesqueros pierden ingresos."
+        },
+        "zh": {
+          "name": "Lam et al. (2016)",
+          "description": "Lam, V. W. Y., Cheung, W. W. L., Reygondeau, G., Sumaila, U. R. (2016): Projected change in global fisheries revenues under climate change. Scientific Reports 6, 32607。在RCP8.5情景下按不变价格计算，海洋渔业在2050年代（2041-2060）相对于2000年代的最大营收潜力变化，正负4.2%；89%的捕鱼国家营收减少。"
+        },
+        "ar": {
+          "name": "Lam et al. (2016)",
+          "description": "Lam, V. W. Y., Cheung, W. W. L., Reygondeau, G., Sumaila, U. R. (2016): Projected change in global fisheries revenues under climate change. Scientific Reports 6, 32607. التغير في الحد الأقصى لإمكانات إيرادات مصايد الأسماك البحرية في خمسينيات القرن الحادي والعشرين (2041-2060) مقارنةً بالعقد الأول من القرن الحادي والعشرين في ظل RCP8.5 بالأسعار الثابتة، زائد أو ناقص 4.2 في المئة؛ و89 في المئة من بلدان الصيد تخسر إيرادات."
+        }
+      }
     },
     {
       "name": "Dietz et al. (2021)",
       "description": "Dietz, S., Rising, J., Stoerk, T., Wagner, G. (2021): Economic impacts of tipping points in the climate system. PNAS 118(34), e2103081118. Table 2: the expected social cost of carbon rises from USD 52.03 to 64.80 per tonne CO2 (2020 USD) with all eight tipping points under RCP4.5 and SSP2; across all uncertainty the increase is 42.8 percent and the probability of a doubling about 10 percent.",
-      "doi": "10.1073/pnas.2103081118"
+      "doi": "10.1073/pnas.2103081118",
+      "translations": {
+        "de": {
+          "name": "Dietz et al. (2021)",
+          "description": "Dietz, S., Rising, J., Stoerk, T., Wagner, G. (2021): Economic impacts of tipping points in the climate system. PNAS 118(34), e2103081118. Tabelle 2: Die erwarteten sozialen Kosten des Kohlenstoffs steigen mit allen acht Kipppunkten unter RCP4.5 und SSP2 von 52,03 auf 64,80 USD je Tonne CO2 (USD von 2020); über die gesamte Unsicherheit beträgt die Erhöhung 42,8 Prozent und die Wahrscheinlichkeit einer Verdopplung etwa 10 Prozent."
+        },
+        "it": {
+          "name": "Dietz et al. (2021)",
+          "description": "Dietz, S., Rising, J., Stoerk, T., Wagner, G. (2021): Economic impacts of tipping points in the climate system. PNAS 118(34), e2103081118. Tabella 2: il costo sociale del carbonio atteso sale da 52,03 a 64,80 USD per tonnellata di CO2 (USD del 2020) con tutti gli otto punti di non ritorno secondo RCP4.5 e SSP2; considerando tutta l'incertezza l'incremento è del 42,8 per cento e la probabilità di un raddoppio circa del 10 per cento."
+        },
+        "fr": {
+          "name": "Dietz et al. (2021)",
+          "description": "Dietz, S., Rising, J., Stoerk, T., Wagner, G. (2021) : Economic impacts of tipping points in the climate system. PNAS 118(34), e2103081118. Tableau 2 : le coût social du carbone attendu passe de 52,03 à 64,80 USD par tonne de CO2 (USD de 2020) avec les huit points de basculement selon RCP4.5 et SSP2 ; sur l'ensemble de l'incertitude, la hausse est de 42,8 pour cent et la probabilité d'un doublement d'environ 10 pour cent."
+        },
+        "es": {
+          "name": "Dietz et al. (2021)",
+          "description": "Dietz, S., Rising, J., Stoerk, T., Wagner, G. (2021): Economic impacts of tipping points in the climate system. PNAS 118(34), e2103081118. Tabla 2: el coste social del carbono esperado sube de 52,03 a 64,80 USD por tonelada de CO2 (USD de 2020) con los ocho puntos de inflexión bajo RCP4.5 y SSP2; considerando toda la incertidumbre, el incremento es del 42,8 por ciento y la probabilidad de una duplicación de aproximadamente el 10 por ciento."
+        },
+        "zh": {
+          "name": "Dietz et al. (2021)",
+          "description": "Dietz, S., Rising, J., Stoerk, T., Wagner, G. (2021): Economic impacts of tipping points in the climate system. PNAS 118(34), e2103081118。表2：在RCP4.5和SSP2情景下计入全部八个临界点后，预期碳的社会成本从每吨CO2 52.03 USD升至64.80 USD（2020年USD）；在全部不确定性下，增幅为42.8%，翻倍的概率约为10%。"
+        },
+        "ar": {
+          "name": "Dietz et al. (2021)",
+          "description": "Dietz, S., Rising, J., Stoerk, T., Wagner, G. (2021): Economic impacts of tipping points in the climate system. PNAS 118(34), e2103081118. الجدول 2: ترتفع التكلفة الاجتماعية المتوقعة للكربون من 52.03 إلى 64.80 USD لكل طن CO2 (USD لعام 2020) مع جميع نقاط التحول الحرجة الثماني في ظل RCP4.5 وSSP2؛ وعبر كامل عدم اليقين تبلغ الزيادة 42.8 في المئة واحتمال التضاعف نحو 10 في المئة."
+        }
+      }
     },
     {
       "name": "Rennert et al. (2022)",
       "description": "Rennert, K. et al. (2022): Comprehensive evidence implies a higher social cost of CO2. Nature 610, 687-692. Mean social cost of carbon for an emission in 2020 with a near-term discount rate of 2 percent in 2020 USD per tonne CO2, 5 to 95 percent range; the basis of the US EPA estimate of USD 190 (2023).",
-      "doi": "10.1038/s41586-022-05224-9"
+      "doi": "10.1038/s41586-022-05224-9",
+      "translations": {
+        "de": {
+          "name": "Rennert et al. (2022)",
+          "description": "Rennert, K. et al. (2022): Comprehensive evidence implies a higher social cost of CO2. Nature 610, 687-692. Mittlere soziale Kosten des Kohlenstoffs für eine Emission im Jahr 2020 bei einem kurzfristigen Diskontsatz von 2 Prozent in USD von 2020 je Tonne CO2, Spanne von 5 bis 95 Prozent; die Grundlage der Schätzung der US EPA von 190 USD (2023)."
+        },
+        "it": {
+          "name": "Rennert et al. (2022)",
+          "description": "Rennert, K. et al. (2022): Comprehensive evidence implies a higher social cost of CO2. Nature 610, 687-692. Costo sociale medio del carbonio per un'emissione nel 2020 con un tasso di sconto a breve termine del 2 per cento in USD del 2020 per tonnellata di CO2, intervallo dal 5 al 95 per cento; la base della stima della US EPA di 190 USD (2023)."
+        },
+        "fr": {
+          "name": "Rennert et al. (2022)",
+          "description": "Rennert, K. et al. (2022) : Comprehensive evidence implies a higher social cost of CO2. Nature 610, 687-692. Coût social moyen du carbone pour une émission en 2020 avec un taux d'actualisation à court terme de 2 pour cent en USD de 2020 par tonne de CO2, intervalle de 5 à 95 pour cent ; la base de l'estimation de l'US EPA de 190 USD (2023)."
+        },
+        "es": {
+          "name": "Rennert et al. (2022)",
+          "description": "Rennert, K. et al. (2022): Comprehensive evidence implies a higher social cost of CO2. Nature 610, 687-692. Coste social medio del carbono para una emisión en 2020 con una tasa de descuento a corto plazo del 2 por ciento en USD de 2020 por tonelada de CO2, rango del 5 al 95 por ciento; la base de la estimación de la US EPA de 190 USD (2023)."
+        },
+        "zh": {
+          "name": "Rennert et al. (2022)",
+          "description": "Rennert, K. et al. (2022): Comprehensive evidence implies a higher social cost of CO2. Nature 610, 687-692。2020年排放的平均碳的社会成本，近期贴现率为2%，以2020年USD每吨CO2计，5%至95%区间；为US EPA 190 USD估值（2023）的依据。"
+        },
+        "ar": {
+          "name": "Rennert et al. (2022)",
+          "description": "Rennert, K. et al. (2022): Comprehensive evidence implies a higher social cost of CO2. Nature 610, 687-692. متوسط التكلفة الاجتماعية للكربون لانبعاث في عام 2020 بمعدل خصم قريب الأجل قدره 2 في المئة مقومًا بـ USD لعام 2020 لكل طن CO2، نطاق 5 إلى 95 في المئة؛ وهو أساس تقدير US EPA البالغ 190 USD (2023)."
+        }
+      }
     },
     {
       "name": "Ricke et al. (2018)",
       "description": "Ricke, K., Drouet, L., Caldeira, K., Tavoni, M. (2018): Country-level social cost of carbon. Nature Climate Change 8, 895-900. Median country-level social cost of carbon for an emission in 2020 in the reference case (SSP2, RCP6.0, Burke short-run pooled damage function, pure rate of time preference 2 percent, elasticity 1.5) with the 66 percent range; the world, India, the United States, Brazil and China from the paper, the other countries from the authors' database cscc_full_v1.csv.",
       "doi": "10.1038/s41558-018-0282-y",
-      "url": "https://github.com/country-level-scc/cscc-database-2018"
+      "url": "https://github.com/country-level-scc/cscc-database-2018",
+      "translations": {
+        "de": {
+          "name": "Ricke et al. (2018)",
+          "description": "Ricke, K., Drouet, L., Caldeira, K., Tavoni, M. (2018): Country-level social cost of carbon. Nature Climate Change 8, 895-900. Median der länderspezifischen sozialen Kosten des Kohlenstoffs für eine Emission im Jahr 2020 im Referenzfall (SSP2, RCP6.0, gepoolte Kurzfrist-Schadensfunktion nach Burke, reine Zeitpräferenzrate 2 Prozent, Elastizität 1,5) mit der 66-Prozent-Spanne; die Welt, Indien, die Vereinigten Staaten, Brasilien und China aus dem Artikel, die anderen Länder aus der Datenbank der Autoren cscc_full_v1.csv."
+        },
+        "it": {
+          "name": "Ricke et al. (2018)",
+          "description": "Ricke, K., Drouet, L., Caldeira, K., Tavoni, M. (2018): Country-level social cost of carbon. Nature Climate Change 8, 895-900. Mediana del costo sociale del carbonio per paese per un'emissione nel 2020 nel caso di riferimento (SSP2, RCP6.0, funzione di danno aggregata di breve periodo di Burke, tasso puro di preferenza temporale 2 per cento, elasticità 1,5) con l'intervallo del 66 per cento; il mondo, l'India, gli Stati Uniti, il Brasile e la Cina dall'articolo, gli altri paesi dalla banca dati degli autori cscc_full_v1.csv."
+        },
+        "fr": {
+          "name": "Ricke et al. (2018)",
+          "description": "Ricke, K., Drouet, L., Caldeira, K., Tavoni, M. (2018) : Country-level social cost of carbon. Nature Climate Change 8, 895-900. Médiane du coût social du carbone par pays pour une émission en 2020 dans le cas de référence (SSP2, RCP6.0, fonction de dommages groupée à court terme de Burke, taux de préférence temporelle pure 2 pour cent, élasticité 1,5) avec l'intervalle de 66 pour cent ; le monde, l'Inde, les États-Unis, le Brésil et la Chine d'après l'article, les autres pays d'après la base de données des auteurs cscc_full_v1.csv."
+        },
+        "es": {
+          "name": "Ricke et al. (2018)",
+          "description": "Ricke, K., Drouet, L., Caldeira, K., Tavoni, M. (2018): Country-level social cost of carbon. Nature Climate Change 8, 895-900. Mediana del coste social del carbono por país para una emisión en 2020 en el caso de referencia (SSP2, RCP6.0, función de daños agrupada de corto plazo de Burke, tasa pura de preferencia temporal 2 por ciento, elasticidad 1,5) con el rango del 66 por ciento; el mundo, India, Estados Unidos, Brasil y China del artículo, los demás países de la base de datos de los autores cscc_full_v1.csv."
+        },
+        "zh": {
+          "name": "Ricke et al. (2018)",
+          "description": "Ricke, K., Drouet, L., Caldeira, K., Tavoni, M. (2018): Country-level social cost of carbon. Nature Climate Change 8, 895-900。2020年排放在参考情形（SSP2、RCP6.0、Burke短期混合损害函数、纯时间偏好率2%、弹性1.5）下的国家碳的社会成本中位数及66%区间；世界、印度、美国、巴西和中国的数据取自论文，其他国家取自作者的数据库cscc_full_v1.csv。"
+        },
+        "ar": {
+          "name": "Ricke et al. (2018)",
+          "description": "Ricke, K., Drouet, L., Caldeira, K., Tavoni, M. (2018): Country-level social cost of carbon. Nature Climate Change 8, 895-900. وسيط التكلفة الاجتماعية للكربون على مستوى البلد لانبعاث في عام 2020 في الحالة المرجعية (SSP2، RCP6.0، دالة الأضرار المجمّعة قصيرة الأجل لـ Burke، معدل التفضيل الزمني البحت 2 في المئة، المرونة 1.5) مع نطاق 66 في المئة؛ العالم والهند والولايات المتحدة والبرازيل والصين من الورقة البحثية، والبلدان الأخرى من قاعدة بيانات المؤلفين cscc_full_v1.csv."
+        }
+      }
     },
     {
       "name": "Lancet Countdown (2024) report",

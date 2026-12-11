@@ -20,7 +20,33 @@
           "name": "Carbon_dioxide",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "CO2",
+          "description": "ein farbloses Treibhausgas mit der Formel CO2, der Haupttreiber der heutigen globalen Erwärmung."
+        },
+        "it": {
+          "name": "CO2",
+          "description": "un gas serra incolore con la formula CO2, il principale motore del riscaldamento globale attuale."
+        },
+        "fr": {
+          "name": "CO2",
+          "description": "un gaz à effet de serre incolore de formule CO2, le principal moteur du réchauffement climatique actuel."
+        },
+        "es": {
+          "name": "CO2",
+          "description": "un gas de efecto invernadero incoloro con la fórmula CO2, el principal impulsor del calentamiento global actual."
+        },
+        "zh": {
+          "name": "CO2",
+          "description": "一种无色的温室气体，化学式为CO2，是当今全球变暖的主要驱动因素。"
+        },
+        "ar": {
+          "name": "CO2",
+          "description": "غاز دفيئة عديم اللون صيغته CO2، وهو المحرك الرئيسي للاحترار العالمي الحالي."
+        }
+      }
     },
     {
       "name": "emission",
@@ -30,20 +56,112 @@
           "name": "Greenhouse_gas_emissions",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Emission",
+          "description": "die Freisetzung von Treibhausgasen in die Atmosphäre, hauptsächlich durch die Verbrennung fossiler Brennstoffe und Landnutzungsänderungen."
+        },
+        "it": {
+          "name": "emissione",
+          "description": "il rilascio di gas serra nell'atmosfera, principalmente dalla combustione di combustibili fossili e dal cambiamento di uso del suolo."
+        },
+        "fr": {
+          "name": "émission",
+          "description": "le rejet de gaz à effet de serre dans l'atmosphère, principalement dû à la combustion de combustibles fossiles et au changement d'affectation des terres."
+        },
+        "es": {
+          "name": "emisión",
+          "description": "la liberación de gases de efecto invernadero a la atmósfera, principalmente por la quema de combustibles fósiles y el cambio de uso del suelo."
+        },
+        "zh": {
+          "name": "排放量",
+          "description": "温室气体向大气中的释放，主要来自化石燃料的燃烧和土地利用变化。"
+        },
+        "ar": {
+          "name": "انبعاث",
+          "description": "إطلاق غازات الدفيئة في الغلاف الجوي، ولا سيما من حرق الوقود الأحفوري وتغيّر استخدام الأراضي."
+        }
+      }
     },
     {
       "name": "pre"
     },
     {
-      "name": "industrial"
+      "name": "industrial",
+      "translations": {
+        "de": {
+          "name": "industriell"
+        },
+        "it": {
+          "name": "industriale"
+        },
+        "fr": {
+          "name": "industriel"
+        },
+        "es": {
+          "name": "industrial"
+        },
+        "zh": {
+          "name": "工业"
+        },
+        "ar": {
+          "name": "صناعي"
+        }
+      }
     },
     {
       "name": "excess",
-      "description": "the amount by which a quantity exceeds a reference or baseline level"
+      "description": "the amount by which a quantity exceeds a reference or baseline level",
+      "translations": {
+        "de": {
+          "name": "Übermaß",
+          "description": "der Betrag, um den eine Größe einen Referenz- oder Ausgangswert übersteigt"
+        },
+        "it": {
+          "name": "eccesso",
+          "description": "la quantità di cui una grandezza supera un livello di riferimento o di base"
+        },
+        "fr": {
+          "name": "excès",
+          "description": "la quantité dont une grandeur dépasse un niveau de référence ou de base"
+        },
+        "es": {
+          "name": "exceso",
+          "description": "la cantidad en que una magnitud supera un nivel de referencia o de base"
+        },
+        "zh": {
+          "name": "过量",
+          "description": "某一数量超出参考水平或基准水平的量"
+        },
+        "ar": {
+          "name": "زائد",
+          "description": "المقدار الذي تتجاوز به كمية ما مستوًى مرجعيًا أو مستوى أساس"
+        }
+      }
     },
     {
-      "name": "Earth"
+      "name": "Earth",
+      "translations": {
+        "de": {
+          "name": "Erde (Planet)"
+        },
+        "it": {
+          "name": "Terra (pianeta)"
+        },
+        "fr": {
+          "name": "Terre (planète)"
+        },
+        "es": {
+          "name": "Tierra (planeta)"
+        },
+        "zh": {
+          "name": "地球（行星）"
+        },
+        "ar": {
+          "name": "الأرض (كوكب)"
+        }
+      }
     },
     {
       "name": "tonne"
@@ -82,19 +200,105 @@
       "name": "gas"
     },
     {
-      "name": "greenhouse"
+      "name": "greenhouse",
+      "translations": {
+        "de": {
+          "name": "Treibhaus"
+        },
+        "it": {
+          "name": "serra"
+        },
+        "fr": {
+          "name": "serre"
+        },
+        "es": {
+          "name": "invernadero"
+        },
+        "zh": {
+          "name": "温室"
+        },
+        "ar": {
+          "name": "دفيئة"
+        }
+      }
     },
     {
-      "name": "forcing"
+      "name": "forcing",
+      "translations": {
+        "de": {
+          "name": "Antrieb"
+        },
+        "it": {
+          "name": "forzante"
+        },
+        "fr": {
+          "name": "forçage"
+        },
+        "es": {
+          "name": "forzamiento"
+        },
+        "zh": {
+          "name": "强迫"
+        },
+        "ar": {
+          "name": "قسر"
+        }
+      }
     },
     {
-      "name": "radiative"
+      "name": "radiative",
+      "translations": {
+        "de": {
+          "name": "radiativ"
+        },
+        "it": {
+          "name": "radiativo"
+        },
+        "fr": {
+          "name": "radiatif"
+        },
+        "es": {
+          "name": "radiativo"
+        },
+        "zh": {
+          "name": "辐射"
+        },
+        "ar": {
+          "name": "إشعاعي"
+        }
+      }
     },
     {
       "name": "celsius"
     },
     {
-      "name": "degree"
+      "name": "degree",
+      "translations": {
+        "de": {
+          "name": "Grad",
+          "description": "Winkeleinheit, die 1/360 einer vollen Umdrehung entspricht"
+        },
+        "it": {
+          "name": "grado",
+          "description": "unità di angolo pari a 1/360 di un giro completo"
+        },
+        "fr": {
+          "name": "degré",
+          "description": "unité d'angle égale à 1/360 d'un tour complet"
+        },
+        "es": {
+          "name": "grado",
+          "description": "unidad de ángulo igual a 1/360 de una vuelta completa"
+        },
+        "zh": {
+          "name": "度",
+          "description": "角度单位，等于一整圈的1/360"
+        },
+        "ar": {
+          "name": "درجة (وحدة)",
+          "description": "وحدة لقياس الزوايا تساوي 1/360 من دورة كاملة"
+        }
+      }
     },
     {
       "name": "million"
@@ -109,28 +313,132 @@
       "from": "industrial",
       "verb": "kind of",
       "to": "pre",
-      "description": "the period before the Industrial Revolution (about 1850-1900), used as the baseline for measuring global warming"
+      "description": "the period before the Industrial Revolution (about 1850-1900), used as the baseline for measuring global warming",
+      "translations": {
+        "de": {
+          "name": "vorindustriell",
+          "description": "der Zeitraum vor der Industriellen Revolution (etwa 1850-1900), der als Ausgangsbasis für die Messung der globalen Erwärmung dient"
+        },
+        "it": {
+          "name": "preindustriale",
+          "description": "il periodo precedente la Rivoluzione industriale (circa 1850-1900), usato come riferimento per misurare il riscaldamento globale"
+        },
+        "fr": {
+          "name": "préindustriel",
+          "description": "la période antérieure à la révolution industrielle (environ 1850-1900), utilisée comme référence pour mesurer le réchauffement climatique"
+        },
+        "es": {
+          "name": "preindustrial",
+          "description": "el período anterior a la Revolución Industrial (hacia 1850-1900), utilizado como referencia para medir el calentamiento global"
+        },
+        "zh": {
+          "name": "工业化前",
+          "description": "工业革命之前的时期（约1850-1900年），用作衡量全球变暖的基准"
+        },
+        "ar": {
+          "name": "ما قبل الصناعة",
+          "description": "الفترة السابقة للثورة الصناعية (نحو 1850-1900)، وتُستخدم خط أساس لقياس الاحترار العالمي"
+        }
+      }
     },
     {
       "name": "pre-industrial CO2",
       "from": "CO2",
       "verb": "of",
       "to": "pre-industrial",
-      "description": "the atmospheric CO2 concentration before the Industrial Revolution, about 280 parts per million"
+      "description": "the atmospheric CO2 concentration before the Industrial Revolution, about 280 parts per million",
+      "translations": {
+        "de": {
+          "name": "vorindustrielles CO2",
+          "description": "die CO2-Konzentration der Atmosphäre vor der Industriellen Revolution, etwa 280 Teile pro Million"
+        },
+        "it": {
+          "name": "CO2 preindustriale",
+          "description": "la concentrazione atmosferica di CO2 prima della Rivoluzione industriale, circa 280 parti per milione"
+        },
+        "fr": {
+          "name": "CO2 préindustriel",
+          "description": "la concentration atmosphérique de CO2 avant la révolution industrielle, environ 280 parties par million"
+        },
+        "es": {
+          "name": "CO2 preindustrial",
+          "description": "la concentración atmosférica de CO2 antes de la Revolución Industrial, unas 280 partes por millón"
+        },
+        "zh": {
+          "name": "工业化前CO2",
+          "description": "工业革命之前大气中的CO2浓度，约为百万分之280"
+        },
+        "ar": {
+          "name": "CO2 ما قبل الصناعة",
+          "description": "تركيز CO2 في الغلاف الجوي قبل الثورة الصناعية، نحو 280 جزءًا في المليون"
+        }
+      }
     },
     {
       "name": "excess CO2",
       "from": "CO2",
       "verb": "kind of",
       "to": "excess",
-      "description": "the atmospheric CO2 concentration above the pre-industrial baseline"
+      "description": "the atmospheric CO2 concentration above the pre-industrial baseline",
+      "translations": {
+        "de": {
+          "name": "überschüssiges CO2",
+          "description": "die CO2-Konzentration der Atmosphäre über dem vorindustriellen Ausgangsniveau"
+        },
+        "it": {
+          "name": "CO2 in eccesso",
+          "description": "la concentrazione atmosferica di CO2 al di sopra del livello di riferimento preindustriale"
+        },
+        "fr": {
+          "name": "excès de CO2",
+          "description": "la concentration atmosphérique de CO2 au-dessus du niveau de référence préindustriel"
+        },
+        "es": {
+          "name": "exceso de CO2",
+          "description": "la concentración atmosférica de CO2 por encima del nivel de referencia preindustrial"
+        },
+        "zh": {
+          "name": "过量CO2",
+          "description": "大气中高于工业化前基准水平的CO2浓度"
+        },
+        "ar": {
+          "name": "CO2 الزائد",
+          "description": "تركيز CO2 في الغلاف الجوي فوق خط الأساس لما قبل الصناعة"
+        }
+      }
     },
     {
       "name": "excess CO2 share",
       "from": "share",
       "verb": "of",
       "to": "excess CO2",
-      "description": "the excess CO2 as a percentage of the pre-industrial level"
+      "description": "the excess CO2 as a percentage of the pre-industrial level",
+      "translations": {
+        "de": {
+          "name": "Anteil des überschüssigen CO2",
+          "description": "das überschüssige CO2 als Prozentsatz des vorindustriellen Niveaus"
+        },
+        "it": {
+          "name": "quota di CO2 in eccesso",
+          "description": "la CO2 in eccesso come percentuale del livello preindustriale"
+        },
+        "fr": {
+          "name": "quote-part de l'excès de CO2",
+          "description": "l'excès de CO2 en pourcentage du niveau préindustriel"
+        },
+        "es": {
+          "name": "cuota de exceso de CO2",
+          "description": "el exceso de CO2 como porcentaje del nivel preindustrial"
+        },
+        "zh": {
+          "name": "过量CO2份额",
+          "description": "过量CO2占工业化前水平的百分比"
+        },
+        "ar": {
+          "name": "حصة CO2 الزائد",
+          "description": "CO2 الزائد كنسبة مئوية من مستوى ما قبل الصناعة"
+        }
+      }
     },
     {
       "from": "2023",
@@ -171,7 +479,33 @@
           "name": "Climate_change",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Klimawandel",
+          "description": "die langfristigen Veränderungen der Temperaturen und Wettermuster, seit dem 19. Jahrhundert hauptsächlich durch die Verbrennung fossiler Brennstoffe verursacht."
+        },
+        "it": {
+          "name": "cambiamento climatico",
+          "description": "i cambiamenti a lungo termine delle temperature e dei modelli meteorologici, causati dal XIX secolo principalmente dalla combustione di combustibili fossili."
+        },
+        "fr": {
+          "name": "changement climatique",
+          "description": "les modifications à long terme des températures et des régimes météorologiques, causées depuis le XIXe siècle principalement par la combustion de combustibles fossiles."
+        },
+        "es": {
+          "name": "cambio climático",
+          "description": "los cambios a largo plazo de las temperaturas y los patrones meteorológicos, causados desde el siglo XIX principalmente por la quema de combustibles fósiles."
+        },
+        "zh": {
+          "name": "气候变化",
+          "description": "气温和天气模式的长期变化，自19世纪以来主要由化石燃料的燃烧所致。"
+        },
+        "ar": {
+          "name": "تغير المناخ",
+          "description": "التحولات طويلة الأمد في درجات الحرارة وأنماط الطقس، الناجمة منذ القرن التاسع عشر بشكل رئيسي عن حرق الوقود الأحفوري."
+        }
+      }
     },
     {
       "name": "greenhouse gas",
@@ -184,7 +518,33 @@
           "name": "Greenhouse_gas",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Treibhausgas",
+          "description": "ein Gas, das Infrarotstrahlung absorbiert und emittiert und dadurch Wärme in der Atmosphäre zurückhält und die Oberfläche erwärmt."
+        },
+        "it": {
+          "name": "gas serra",
+          "description": "un gas che assorbe ed emette radiazione infrarossa, trattenendo il calore nell'atmosfera e riscaldando la superficie."
+        },
+        "fr": {
+          "name": "gaz à effet de serre",
+          "description": "un gaz qui absorbe et émet le rayonnement infrarouge, piégeant la chaleur dans l'atmosphère et réchauffant la surface."
+        },
+        "es": {
+          "name": "gas de efecto invernadero",
+          "description": "un gas que absorbe y emite radiación infrarroja, atrapando el calor en la atmósfera y calentando la superficie."
+        },
+        "zh": {
+          "name": "温室气体",
+          "description": "一种吸收并发射红外辐射的气体，它将热量截留在大气中并使地表变暖。"
+        },
+        "ar": {
+          "name": "غاز دفيئة",
+          "description": "غاز يمتص الأشعة تحت الحمراء ويبعثها، فيحبس الحرارة في الغلاف الجوي ويُدفئ السطح."
+        }
+      }
     },
     {
       "name": "radiative forcing",
@@ -197,13 +557,59 @@
           "name": "Radiative_forcing",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Strahlungsantrieb",
+          "description": "die Veränderung des Gleichgewichts zwischen einfallender und abgehender Energie in der Atmosphäre, verursacht durch einen Klimatreiber wie ein Treibhausgas."
+        },
+        "it": {
+          "name": "forzante radiativo",
+          "description": "la variazione dell'equilibrio tra l'energia in entrata e quella in uscita nell'atmosfera causata da un fattore climatico come un gas serra."
+        },
+        "fr": {
+          "name": "forçage radiatif",
+          "description": "la variation de l'équilibre entre l'énergie entrante et l'énergie sortante dans l'atmosphère causée par un facteur climatique tel qu'un gaz à effet de serre."
+        },
+        "es": {
+          "name": "forzamiento radiativo",
+          "description": "el cambio en el equilibrio entre la energía entrante y la saliente en la atmósfera causado por un factor climático como un gas de efecto invernadero."
+        },
+        "zh": {
+          "name": "辐射强迫",
+          "description": "由温室气体等气候驱动因素引起的大气中入射能量与出射能量之间平衡的变化。"
+        },
+        "ar": {
+          "name": "القسر الإشعاعي",
+          "description": "التغير في التوازن بين الطاقة الواردة والطاقة الصادرة في الغلاف الجوي الناجم عن عامل مناخي مثل غاز الدفيئة."
+        }
+      }
     },
     {
       "name": "degree Celsius",
       "from": "degree",
       "verb": "of",
-      "to": "celsius"
+      "to": "celsius",
+      "translations": {
+        "de": {
+          "name": "Grad Celsius (°C)"
+        },
+        "it": {
+          "name": "grado Celsius (°C)"
+        },
+        "fr": {
+          "name": "degré Celsius (°C)"
+        },
+        "es": {
+          "name": "grado Celsius (°C)"
+        },
+        "zh": {
+          "name": "摄氏度（°C）"
+        },
+        "ar": {
+          "name": "درجة مئوية (°C)"
+        }
+      }
     },
     {
       "from": "parts",
@@ -235,17 +641,95 @@
     {
       "name": "WMO State of the Global Climate 2024",
       "description": "World Meteorological Organization, global mean surface temperature above the 1850-1900 pre-industrial baseline: 2023 about 1.45 degree Celsius, 2024 about 1.55 degree Celsius.",
-      "url": "https://wmo.int/publication-series/state-of-global-climate-2024"
+      "url": "https://wmo.int/publication-series/state-of-global-climate-2024",
+      "translations": {
+        "de": {
+          "name": "WMO State of the Global Climate 2024",
+          "description": "Weltorganisation für Meteorologie, globale mittlere Oberflächentemperatur über dem vorindustriellen Ausgangsniveau 1850-1900: 2023 etwa 1,45 Grad Celsius, 2024 etwa 1,55 Grad Celsius."
+        },
+        "it": {
+          "name": "WMO State of the Global Climate 2024",
+          "description": "Organizzazione meteorologica mondiale, temperatura media globale della superficie al di sopra del livello di riferimento preindustriale 1850-1900: 2023 circa 1,45 gradi Celsius, 2024 circa 1,55 gradi Celsius."
+        },
+        "fr": {
+          "name": "WMO State of the Global Climate 2024",
+          "description": "Organisation météorologique mondiale, température moyenne mondiale à la surface au-dessus du niveau de référence préindustriel 1850-1900 : 2023 environ 1,45 degré Celsius, 2024 environ 1,55 degré Celsius."
+        },
+        "es": {
+          "name": "WMO State of the Global Climate 2024",
+          "description": "Organización Meteorológica Mundial, temperatura media global en superficie por encima del nivel de referencia preindustrial de 1850-1900: 2023 unos 1,45 grados Celsius, 2024 unos 1,55 grados Celsius."
+        },
+        "zh": {
+          "name": "WMO State of the Global Climate 2024",
+          "description": "世界气象组织，高于1850-1900年工业化前基准的全球平均地表温度：2023年约1.45摄氏度，2024年约1.55摄氏度。"
+        },
+        "ar": {
+          "name": "WMO State of the Global Climate 2024",
+          "description": "المنظمة العالمية للأرصاد الجوية، متوسط درجة حرارة السطح العالمي فوق خط الأساس لما قبل الصناعة 1850-1900: عام 2023 نحو 1.45 درجة مئوية، وعام 2024 نحو 1.55 درجة مئوية."
+        }
+      }
     },
     {
       "name": "NOAA Global Monitoring Laboratory 2024",
       "description": "US NOAA, Mauna Loa annual mean atmospheric CO2: 2023 421.08 ppm, 2024 424.61 ppm; pre-industrial level about 280 ppm.",
-      "url": "https://gml.noaa.gov/ccgg/trends/"
+      "url": "https://gml.noaa.gov/ccgg/trends/",
+      "translations": {
+        "de": {
+          "name": "NOAA Global Monitoring Laboratory 2024",
+          "description": "US-amerikanische NOAA, Jahresmittel des atmosphärischen CO2 am Mauna Loa: 2023 421,08 ppm, 2024 424,61 ppm; vorindustrielles Niveau etwa 280 ppm."
+        },
+        "it": {
+          "name": "NOAA Global Monitoring Laboratory 2024",
+          "description": "NOAA statunitense, media annuale della CO2 atmosferica a Mauna Loa: 2023 421,08 ppm, 2024 424,61 ppm; livello preindustriale circa 280 ppm."
+        },
+        "fr": {
+          "name": "NOAA Global Monitoring Laboratory 2024",
+          "description": "NOAA américaine, moyenne annuelle du CO2 atmosphérique à Mauna Loa : 2023 421,08 ppm, 2024 424,61 ppm ; niveau préindustriel environ 280 ppm."
+        },
+        "es": {
+          "name": "NOAA Global Monitoring Laboratory 2024",
+          "description": "NOAA de EE. UU., media anual del CO2 atmosférico en Mauna Loa: 2023 421,08 ppm, 2024 424,61 ppm; nivel preindustrial unas 280 ppm."
+        },
+        "zh": {
+          "name": "NOAA Global Monitoring Laboratory 2024",
+          "description": "美国NOAA，莫纳罗亚大气CO2年平均值：2023年421.08 ppm，2024年424.61 ppm；工业化前水平约280 ppm。"
+        },
+        "ar": {
+          "name": "NOAA Global Monitoring Laboratory 2024",
+          "description": "الإدارة الأمريكية NOAA، المتوسط السنوي لـCO2 في الغلاف الجوي في ماونا لوا: 2023 421.08 ppm، و2024 424.61 ppm؛ ومستوى ما قبل الصناعة نحو 280 ppm."
+        }
+      }
     },
     {
       "name": "Global Carbon Project 2023",
       "description": "Global Carbon Project, fossil CO2 emissions 2023 about 37.4 gigatonnes of CO2.",
-      "url": "https://globalcarbonbudget.org/"
+      "url": "https://globalcarbonbudget.org/",
+      "translations": {
+        "de": {
+          "name": "Global Carbon Project 2023",
+          "description": "Global Carbon Project, fossile CO2-Emissionen 2023 etwa 37,4 Gigatonnen CO2."
+        },
+        "it": {
+          "name": "Global Carbon Project 2023",
+          "description": "Global Carbon Project, emissioni fossili di CO2 nel 2023 circa 37,4 gigatonnellate di CO2."
+        },
+        "fr": {
+          "name": "Global Carbon Project 2023",
+          "description": "Global Carbon Project, émissions fossiles de CO2 en 2023 environ 37,4 gigatonnes de CO2."
+        },
+        "es": {
+          "name": "Global Carbon Project 2023",
+          "description": "Global Carbon Project, emisiones fósiles de CO2 en 2023 unas 37,4 gigatoneladas de CO2."
+        },
+        "zh": {
+          "name": "Global Carbon Project 2023",
+          "description": "全球碳计划，2023年化石CO2排放量约37.4吉吨CO2。"
+        },
+        "ar": {
+          "name": "Global Carbon Project 2023",
+          "description": "مشروع الكربون العالمي، انبعاثات CO2 الأحفورية في 2023 نحو 37.4 غيغا طن من CO2."
+        }
+      }
     }
   ],
   "values": [
@@ -315,7 +799,33 @@
       "expression": "\"excess CO2\" = \"CO2\" - \"pre-industrial CO2\"",
       "assigned": [
         "Earth"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "überschüssiges CO2 (Formel)",
+          "description": "das zusätzliche Kohlendioxid in der Atmosphäre im Vergleich zum vorindustriellen Niveau von etwa 280 ppm, der durch menschliche Aktivität verursachte Teil"
+        },
+        "it": {
+          "name": "CO2 in eccesso (formula)",
+          "description": "l'anidride carbonica aggiuntiva nell'atmosfera rispetto al livello preindustriale di circa 280 ppm, la parte causata dall'attività umana"
+        },
+        "fr": {
+          "name": "excès de CO2 (formule)",
+          "description": "le dioxyde de carbone supplémentaire dans l'atmosphère par rapport au niveau préindustriel d'environ 280 ppm, la part causée par l'activité humaine"
+        },
+        "es": {
+          "name": "exceso de CO2 (fórmula)",
+          "description": "el dióxido de carbono adicional en la atmósfera en comparación con el nivel preindustrial de unas 280 ppm, la parte causada por la actividad humana"
+        },
+        "zh": {
+          "name": "过量CO2（公式）",
+          "description": "与约280 ppm的工业化前水平相比大气中额外的二氧化碳，即由人类活动造成的部分"
+        },
+        "ar": {
+          "name": "CO2 الزائد (صيغة)",
+          "description": "ثاني أكسيد الكربون الإضافي في الغلاف الجوي مقارنةً بمستوى ما قبل الصناعة البالغ نحو 280 ppm، وهو الجزء الناجم عن النشاط البشري"
+        }
+      }
     },
     {
       "name": "excess CO2 share (formula)",
@@ -323,7 +833,33 @@
       "expression": "\"excess CO2 share\" = ( \"CO2\" - \"pre-industrial CO2\" ) / \"pre-industrial CO2\"",
       "assigned": [
         "Earth"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Anteil des überschüssigen CO2 (Formel)",
+          "description": "die relative Zunahme der Kohlendioxidkonzentration seit vorindustrieller Zeit, z. B. bedeutet 0,5, dass die Konzentration das Anderthalbfache des natürlichen Niveaus beträgt"
+        },
+        "it": {
+          "name": "quota di CO2 in eccesso (formula)",
+          "description": "l'aumento relativo della concentrazione di anidride carbonica dall'epoca preindustriale, ad es. 0,5 significa che la concentrazione è una volta e mezza il livello naturale"
+        },
+        "fr": {
+          "name": "quote-part de l'excès de CO2 (formule)",
+          "description": "l'augmentation relative de la concentration de dioxyde de carbone depuis l'ère préindustrielle, p. ex. 0,5 signifie que la concentration est égale à une fois et demie le niveau naturel"
+        },
+        "es": {
+          "name": "cuota de exceso de CO2 (fórmula)",
+          "description": "el aumento relativo de la concentración de dióxido de carbono desde la época preindustrial, p. ej. 0,5 significa que la concentración es una vez y media el nivel natural"
+        },
+        "zh": {
+          "name": "过量CO2份额（公式）",
+          "description": "自工业化前以来二氧化碳浓度的相对增幅，例如0.5表示浓度是自然水平的一倍半"
+        },
+        "ar": {
+          "name": "حصة CO2 الزائد (صيغة)",
+          "description": "الزيادة النسبية في تركيز ثاني أكسيد الكربون منذ عصر ما قبل الصناعة، فمثلًا 0.5 تعني أن التركيز يساوي مرة ونصف المستوى الطبيعي"
+        }
+      }
     },
     {
       "name": "this",

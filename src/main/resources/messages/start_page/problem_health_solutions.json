@@ -99,34 +99,186 @@
       "name": "share"
     },
     {
-      "name": "HIV"
+      "name": "HIV",
+      "translations": {
+        "de": {
+          "name": "HIV"
+        },
+        "it": {
+          "name": "HIV"
+        },
+        "fr": {
+          "name": "VIH"
+        },
+        "es": {
+          "name": "VIH"
+        },
+        "zh": {
+          "name": "艾滋病病毒"
+        },
+        "ar": {
+          "name": "فيروس نقص المناعة البشرية"
+        }
+      }
     },
     {
-      "name": "HPV"
+      "name": "HPV",
+      "translations": {
+        "de": {
+          "name": "HPV"
+        },
+        "it": {
+          "name": "HPV"
+        },
+        "fr": {
+          "name": "HPV"
+        },
+        "es": {
+          "name": "VPH"
+        },
+        "zh": {
+          "name": "人乳头瘤病毒"
+        },
+        "ar": {
+          "name": "فيروس الورم الحليمي البشري"
+        }
+      }
     },
     {
       "name": "USD"
     },
     {
-      "name": "activity"
+      "name": "activity",
+      "translations": {
+        "de": {
+          "name": "Aktivität"
+        },
+        "it": {
+          "name": "attività"
+        },
+        "fr": {
+          "name": "activité"
+        },
+        "es": {
+          "name": "actividad"
+        },
+        "zh": {
+          "name": "活动"
+        },
+        "ar": {
+          "name": "نشاط"
+        }
+      }
     },
     {
       "name": "air"
     },
     {
-      "name": "alcohol"
+      "name": "alcohol",
+      "translations": {
+        "de": {
+          "name": "Alkohol"
+        },
+        "it": {
+          "name": "alcol"
+        },
+        "fr": {
+          "name": "alcool"
+        },
+        "es": {
+          "name": "alcohol"
+        },
+        "zh": {
+          "name": "酒精"
+        },
+        "ar": {
+          "name": "كحول"
+        }
+      }
     },
     {
-      "name": "antibiotic"
+      "name": "antibiotic",
+      "translations": {
+        "de": {
+          "name": "Antibiotikum",
+          "description": "eine Substanz, die Bakterien abtötet oder ihr Wachstum hemmt"
+        },
+        "it": {
+          "name": "antibiotico",
+          "description": "una sostanza che uccide i batteri o ne inibisce la crescita"
+        },
+        "fr": {
+          "name": "antibiotique",
+          "description": "une substance qui tue les bactéries ou inhibe leur croissance"
+        },
+        "es": {
+          "name": "antibiótico",
+          "description": "una sustancia que mata las bacterias o inhibe su crecimiento"
+        },
+        "zh": {
+          "name": "抗生素",
+          "description": "一种杀死细菌或抑制其生长的物质"
+        },
+        "ar": {
+          "name": "مضاد حيوي",
+          "description": "مادة تقتل البكتيريا أو تثبط نموها"
+        }
+      }
     },
     {
-      "name": "ban"
+      "name": "ban",
+      "translations": {
+        "de": {
+          "name": "Verbot",
+          "description": "ein rechtliches Verbot"
+        },
+        "it": {
+          "name": "divieto",
+          "description": "un divieto legale"
+        },
+        "fr": {
+          "name": "interdiction",
+          "description": "une interdiction légale"
+        },
+        "es": {
+          "name": "prohibición",
+          "description": "una prohibición legal"
+        },
+        "zh": {
+          "name": "禁令",
+          "description": "法律上的禁止"
+        },
+        "ar": {
+          "name": "حظر",
+          "description": "حظر قانوني"
+        }
+      }
     },
     {
       "name": "bed"
     },
     {
-      "name": "breastfeeding"
+      "name": "breastfeeding",
+      "translations": {
+        "de": {
+          "name": "Stillen"
+        },
+        "it": {
+          "name": "allattamento al seno"
+        },
+        "fr": {
+          "name": "allaitement maternel"
+        },
+        "es": {
+          "name": "lactancia materna"
+        },
+        "zh": {
+          "name": "母乳喂养"
+        },
+        "ar": {
+          "name": "رضاعة طبيعية"
+        }
+      }
     },
     {
       "name": "cancer"
@@ -150,7 +302,27 @@
       "name": "community"
     },
     {
-      "name": "control"
+      "name": "control",
+      "translations": {
+        "de": {
+          "name": "Kontrolle"
+        },
+        "it": {
+          "name": "controllo (regolazione)"
+        },
+        "fr": {
+          "name": "contrôle (régulation)"
+        },
+        "es": {
+          "name": "control"
+        },
+        "zh": {
+          "name": "控制"
+        },
+        "ar": {
+          "name": "تحكم"
+        }
+      }
     },
     {
       "name": "cooking"
@@ -165,37 +337,197 @@
       "name": "digital"
     },
     {
-      "name": "elimination"
+      "name": "elimination",
+      "translations": {
+        "de": {
+          "name": "Eliminierung"
+        },
+        "it": {
+          "name": "eliminazione completa"
+        },
+        "fr": {
+          "name": "élimination"
+        },
+        "es": {
+          "name": "eliminación completa"
+        },
+        "zh": {
+          "name": "消除"
+        },
+        "ar": {
+          "name": "تخلص"
+        }
+      }
     },
     {
-      "name": "essential"
+      "name": "essential",
+      "translations": {
+        "de": {
+          "name": "unentbehrlich"
+        },
+        "it": {
+          "name": "essenziale"
+        },
+        "fr": {
+          "name": "essentiel"
+        },
+        "es": {
+          "name": "esencial"
+        },
+        "zh": {
+          "name": "必需"
+        },
+        "ar": {
+          "name": "ضروري"
+        }
+      }
     },
     {
-      "name": "fat"
+      "name": "fat",
+      "translations": {
+        "de": {
+          "name": "Fett"
+        },
+        "it": {
+          "name": "grasso"
+        },
+        "fr": {
+          "name": "graisse"
+        },
+        "es": {
+          "name": "grasa"
+        },
+        "zh": {
+          "name": "脂肪"
+        },
+        "ar": {
+          "name": "دهون"
+        }
+      }
     },
     {
       "name": "fulfillment"
     },
     {
-      "name": "hypertension"
+      "name": "hypertension",
+      "translations": {
+        "de": {
+          "name": "Bluthochdruck"
+        },
+        "it": {
+          "name": "ipertensione"
+        },
+        "fr": {
+          "name": "hypertension"
+        },
+        "es": {
+          "name": "hipertensión"
+        },
+        "zh": {
+          "name": "高血压"
+        },
+        "ar": {
+          "name": "ارتفاع ضغط الدم"
+        }
+      }
     },
     {
       "name": "laws"
     },
     {
-      "name": "lead"
+      "name": "lead",
+      "translations": {
+        "de": {
+          "name": "Blei"
+        },
+        "it": {
+          "name": "piombo"
+        },
+        "fr": {
+          "name": "plomb"
+        },
+        "es": {
+          "name": "plomo"
+        },
+        "zh": {
+          "name": "铅"
+        },
+        "ar": {
+          "name": "رصاص"
+        }
+      }
     },
     {
       "name": "literacy"
     },
     {
-      "name": "maternal"
+      "name": "maternal",
+      "translations": {
+        "de": {
+          "name": "mütterlich"
+        },
+        "it": {
+          "name": "materno"
+        },
+        "fr": {
+          "name": "maternel"
+        },
+        "es": {
+          "name": "materno"
+        },
+        "zh": {
+          "name": "孕产妇"
+        },
+        "ar": {
+          "name": "أمومي"
+        }
+      }
     },
     {
-      "name": "medical"
+      "name": "medical",
+      "translations": {
+        "de": {
+          "name": "medizinisch"
+        },
+        "it": {
+          "name": "medico (aggettivo)"
+        },
+        "fr": {
+          "name": "médical"
+        },
+        "es": {
+          "name": "médico (adjetivo)"
+        },
+        "zh": {
+          "name": "医学"
+        },
+        "ar": {
+          "name": "طبي"
+        }
+      }
     },
     {
-      "name": "medicines"
+      "name": "medicines",
+      "translations": {
+        "de": {
+          "name": "Arzneimittel"
+        },
+        "it": {
+          "name": "medicinali"
+        },
+        "fr": {
+          "name": "médicaments"
+        },
+        "es": {
+          "name": "medicamentos"
+        },
+        "zh": {
+          "name": "药物"
+        },
+        "ar": {
+          "name": "أدوية"
+        }
+      }
     },
     {
       "name": "mental"
@@ -213,13 +545,73 @@
       "name": "order"
     },
     {
-      "name": "pandemic"
+      "name": "pandemic",
+      "translations": {
+        "de": {
+          "name": "Pandemie"
+        },
+        "it": {
+          "name": "pandemia"
+        },
+        "fr": {
+          "name": "pandémie"
+        },
+        "es": {
+          "name": "pandemia"
+        },
+        "zh": {
+          "name": "大流行"
+        },
+        "ar": {
+          "name": "جائحة"
+        }
+      }
     },
     {
-      "name": "physical"
+      "name": "physical",
+      "translations": {
+        "de": {
+          "name": "körperlich"
+        },
+        "it": {
+          "name": "fisico"
+        },
+        "fr": {
+          "name": "physique (corporel)"
+        },
+        "es": {
+          "name": "físico"
+        },
+        "zh": {
+          "name": "身体"
+        },
+        "ar": {
+          "name": "بدني"
+        }
+      }
     },
     {
-      "name": "polypill"
+      "name": "polypill",
+      "translations": {
+        "de": {
+          "name": "Polypille"
+        },
+        "it": {
+          "name": "polipillola"
+        },
+        "fr": {
+          "name": "polypilule"
+        },
+        "es": {
+          "name": "polipíldora"
+        },
+        "zh": {
+          "name": "复方药丸"
+        },
+        "ar": {
+          "name": "حبة مركبة"
+        }
+      }
     },
     {
       "name": "preparedness"
@@ -228,10 +620,50 @@
       "name": "primary"
     },
     {
-      "name": "promotion"
+      "name": "promotion",
+      "translations": {
+        "de": {
+          "name": "Förderung"
+        },
+        "it": {
+          "name": "promozione"
+        },
+        "fr": {
+          "name": "promotion"
+        },
+        "es": {
+          "name": "promoción"
+        },
+        "zh": {
+          "name": "促进"
+        },
+        "ar": {
+          "name": "تعزيز"
+        }
+      }
     },
     {
-      "name": "records"
+      "name": "records",
+      "translations": {
+        "de": {
+          "name": "Aufzeichnungen"
+        },
+        "it": {
+          "name": "registri (documentazione)"
+        },
+        "fr": {
+          "name": "dossiers"
+        },
+        "es": {
+          "name": "registros (documentación)"
+        },
+        "zh": {
+          "name": "记录"
+        },
+        "ar": {
+          "name": "سجلات (وثائق)"
+        }
+      }
     },
     {
       "name": "research"
@@ -243,14 +675,86 @@
       "name": "safety"
     },
     {
-      "name": "salt"
+      "name": "salt",
+      "translations": {
+        "de": {
+          "name": "Salz",
+          "description": "eine Ionenverbindung, die durch die Neutralisation einer Säure und einer Base entsteht"
+        },
+        "it": {
+          "name": "sale (chimica)",
+          "description": "un composto ionico formato dalla neutralizzazione di un acido e di una base"
+        },
+        "fr": {
+          "name": "sel",
+          "description": "un composé ionique formé par la neutralisation d'un acide et d'une base"
+        },
+        "es": {
+          "name": "sal",
+          "description": "un compuesto iónico formado por la neutralización de un ácido y una base"
+        },
+        "zh": {
+          "name": "盐",
+          "description": "由酸和碱中和形成的离子化合物"
+        },
+        "ar": {
+          "name": "ملح",
+          "description": "مركب أيوني يتكون من تعادل حمض وقاعدة"
+        }
+      }
     },
     {
-      "name": "screening"
+      "name": "screening",
+      "translations": {
+        "de": {
+          "name": "Screening"
+        },
+        "it": {
+          "name": "screening"
+        },
+        "fr": {
+          "name": "dépistage"
+        },
+        "es": {
+          "name": "cribado"
+        },
+        "zh": {
+          "name": "筛查"
+        },
+        "ar": {
+          "name": "فحص"
+        }
+      }
     },
     {
       "name": "smoke",
-      "description": "the gases and particles that burning tobacco or another material releases into the air"
+      "description": "the gases and particles that burning tobacco or another material releases into the air",
+      "translations": {
+        "de": {
+          "name": "Rauch",
+          "description": "die Gase und Partikel, die brennender Tabak oder ein anderes Material in die Luft freisetzt"
+        },
+        "it": {
+          "name": "fumo",
+          "description": "i gas e le particelle che il tabacco o un altro materiale in combustione rilascia nell'aria"
+        },
+        "fr": {
+          "name": "fumée",
+          "description": "les gaz et les particules que le tabac ou un autre matériau en combustion libère dans l'air"
+        },
+        "es": {
+          "name": "humo",
+          "description": "los gases y las partículas que el tabaco u otro material en combustión libera al aire"
+        },
+        "zh": {
+          "name": "烟雾",
+          "description": "燃烧的烟草或其他材料释放到空气中的气体和颗粒"
+        },
+        "ar": {
+          "name": "دخان",
+          "description": "الغازات والجسيمات التي يطلقها التبغ أو أي مادة أخرى عند احتراقها في الهواء"
+        }
+      }
     },
     {
       "name": "free"
@@ -262,10 +766,50 @@
       "name": "sort"
     },
     {
-      "name": "stewardship"
+      "name": "stewardship",
+      "translations": {
+        "de": {
+          "name": "verantwortungsvoller Umgang"
+        },
+        "it": {
+          "name": "gestione responsabile"
+        },
+        "fr": {
+          "name": "bon usage"
+        },
+        "es": {
+          "name": "uso responsable"
+        },
+        "zh": {
+          "name": "合理管理"
+        },
+        "ar": {
+          "name": "إشراف رشيد"
+        }
+      }
     },
     {
-      "name": "sugar"
+      "name": "sugar",
+      "translations": {
+        "de": {
+          "name": "Zucker"
+        },
+        "it": {
+          "name": "zucchero"
+        },
+        "fr": {
+          "name": "sucre"
+        },
+        "es": {
+          "name": "azúcar"
+        },
+        "zh": {
+          "name": "糖"
+        },
+        "ar": {
+          "name": "سكر"
+        }
+      }
     },
     {
       "name": "table"
@@ -274,10 +818,50 @@
       "name": "tax"
     },
     {
-      "name": "tobacco"
+      "name": "tobacco",
+      "translations": {
+        "de": {
+          "name": "Tabak"
+        },
+        "it": {
+          "name": "tabacco"
+        },
+        "fr": {
+          "name": "tabac"
+        },
+        "es": {
+          "name": "tabaco"
+        },
+        "zh": {
+          "name": "烟草"
+        },
+        "ar": {
+          "name": "تبغ"
+        }
+      }
     },
     {
-      "name": "trans"
+      "name": "trans",
+      "translations": {
+        "de": {
+          "name": "trans"
+        },
+        "it": {
+          "name": "trans"
+        },
+        "fr": {
+          "name": "trans"
+        },
+        "es": {
+          "name": "trans"
+        },
+        "zh": {
+          "name": "反式"
+        },
+        "ar": {
+          "name": "متحول"
+        }
+      }
     },
     {
       "name": "treatment"
@@ -292,7 +876,27 @@
       "name": "water"
     },
     {
-      "name": "workers"
+      "name": "workers",
+      "translations": {
+        "de": {
+          "name": "Beschäftigte"
+        },
+        "it": {
+          "name": "lavoratori"
+        },
+        "fr": {
+          "name": "travailleurs"
+        },
+        "es": {
+          "name": "trabajadores"
+        },
+        "zh": {
+          "name": "工作者"
+        },
+        "ar": {
+          "name": "عمال"
+        }
+      }
     }
   ],
   "triples": [
@@ -344,7 +948,33 @@
       "description": "a solution of health; the page of this phrase shows the table of the solutions with the gain that each reaches",
       "from": "solution",
       "verb": "of",
-      "to": "health"
+      "to": "health",
+      "translations": {
+        "de": {
+          "name": "Lösung für die Gesundheit",
+          "description": "eine Lösung für die Gesundheit; die Seite dieser Phrase zeigt die Tabelle der Lösungen mit dem Gewinn, den jede erreicht"
+        },
+        "it": {
+          "name": "soluzione per la salute",
+          "description": "una soluzione per la salute; la pagina di questa frase mostra la tabella delle soluzioni con il guadagno che ciascuna raggiunge"
+        },
+        "fr": {
+          "name": "solution pour la santé",
+          "description": "une solution pour la santé ; la page de cette phrase montre le tableau des solutions avec le gain que chacune atteint"
+        },
+        "es": {
+          "name": "solución para la salud",
+          "description": "una solución para la salud; la página de esta frase muestra la tabla de las soluciones con la ganancia que alcanza cada una"
+        },
+        "zh": {
+          "name": "健康解决方案",
+          "description": "健康的一个解决方案；此短语的页面显示各解决方案及其各自实现的增益的表格"
+        },
+        "ar": {
+          "name": "حل الصحة",
+          "description": "حل للصحة؛ تعرض صفحة هذه العبارة جدول الحلول مع الكسب الذي يحققه كل منها"
+        }
+      }
     },
     {
       "name": "health taxes",
@@ -357,7 +987,27 @@
       "from": "health solution",
       "verb": "is part of",
       "to": "health taxes",
-      "description": "the health solutions are the parts of the solution that the start page ranking shows for the health problem"
+      "description": "the health solutions are the parts of the solution that the start page ranking shows for the health problem",
+      "translations": {
+        "de": {
+          "description": "die Lösungen für die Gesundheit sind die Teile der Lösung, die die Rangliste der Startseite für das Gesundheitsproblem zeigt"
+        },
+        "it": {
+          "description": "le soluzioni per la salute sono le parti della soluzione che la classifica della pagina iniziale mostra per il problema della salute"
+        },
+        "fr": {
+          "description": "les solutions pour la santé sont les parties de la solution que le classement de la page d'accueil affiche pour le problème de la santé"
+        },
+        "es": {
+          "description": "las soluciones para la salud son las partes de la solución que la clasificación de la página de inicio muestra para el problema de la salud"
+        },
+        "zh": {
+          "description": "健康解决方案是首页排名针对健康问题所显示的解决方案的组成部分"
+        },
+        "ar": {
+          "description": "حلول الصحة هي أجزاء الحل التي يعرضها ترتيب الصفحة الرئيسية لمشكلة الصحة"
+        }
+      }
     },
     {
       "name": "reduction potential",
@@ -376,448 +1026,2096 @@
       "from": "tax",
       "verb": "of",
       "to": "tobacco",
-      "description": "an excise tax that raises the price of cigarettes and other tobacco products to at least the WHO benchmark of three quarters of the retail price"
+      "description": "an excise tax that raises the price of cigarettes and other tobacco products to at least the WHO benchmark of three quarters of the retail price",
+      "translations": {
+        "de": {
+          "name": "Tabaksteuer",
+          "description": "eine Verbrauchsteuer, die den Preis von Zigaretten und anderen Tabakprodukten mindestens auf den WHO-Richtwert von drei Vierteln des Einzelhandelspreises anhebt"
+        },
+        "it": {
+          "name": "imposta sul tabacco",
+          "description": "un'accisa che aumenta il prezzo delle sigarette e degli altri prodotti del tabacco almeno fino al valore di riferimento dell'OMS di tre quarti del prezzo al dettaglio"
+        },
+        "fr": {
+          "name": "taxe sur le tabac",
+          "description": "un droit d'accise qui relève le prix des cigarettes et des autres produits du tabac au moins jusqu'à la valeur de référence de l'OMS de trois quarts du prix de détail"
+        },
+        "es": {
+          "name": "impuesto al tabaco",
+          "description": "un impuesto especial que eleva el precio de los cigarrillos y otros productos de tabaco al menos hasta el valor de referencia de la OMS de tres cuartas partes del precio de venta al público"
+        },
+        "zh": {
+          "name": "烟草税",
+          "description": "一种消费税，将卷烟和其他烟草制品的价格至少提高到世卫组织规定的零售价四分之三的基准"
+        },
+        "ar": {
+          "name": "ضريبة التبغ",
+          "description": "ضريبة انتقائية ترفع سعر السجائر ومنتجات التبغ الأخرى إلى المعيار المرجعي لمنظمة الصحة العالمية البالغ ثلاثة أرباع سعر التجزئة على الأقل"
+        }
+      }
     },
     {
       "name": "tobacco tax (health solution)",
       "from": "tobacco tax",
       "verb": "is a",
       "to": "health solution",
-      "description": "'tobacco tax' is one of the compared health solutions."
+      "description": "'tobacco tax' is one of the compared health solutions.",
+      "translations": {
+        "de": {
+          "name": "Tabaksteuer (Lösung für die Gesundheit)",
+          "description": "„Tabaksteuer“ ist eine der verglichenen Lösungen für die Gesundheit."
+        },
+        "it": {
+          "name": "imposta sul tabacco (soluzione per la salute)",
+          "description": "«imposta sul tabacco» è una delle soluzioni per la salute confrontate."
+        },
+        "fr": {
+          "name": "taxe sur le tabac (solution pour la santé)",
+          "description": "« taxe sur le tabac » est l'une des solutions pour la santé comparées."
+        },
+        "es": {
+          "name": "impuesto al tabaco (solución para la salud)",
+          "description": "«impuesto al tabaco» es una de las soluciones para la salud comparadas."
+        },
+        "zh": {
+          "name": "烟草税（健康解决方案）",
+          "description": "“烟草税”是所比较的健康解决方案之一。"
+        },
+        "ar": {
+          "name": "ضريبة التبغ (حل الصحة)",
+          "description": "«ضريبة التبغ» هو أحد حلول الصحة المقارنة."
+        }
+      }
     },
     {
       "name": "smoke-free",
       "from": "free",
       "verb": "of",
       "to": "smoke",
-      "description": "without tobacco smoke e.g. a place where smoking is banned"
+      "description": "without tobacco smoke e.g. a place where smoking is banned",
+      "translations": {
+        "de": {
+          "name": "rauchfrei",
+          "description": "ohne Tabakrauch, z. B. ein Ort, an dem das Rauchen verboten ist"
+        },
+        "it": {
+          "name": "libero dal fumo",
+          "description": "senza fumo di tabacco, ad es. un luogo in cui è vietato fumare"
+        },
+        "fr": {
+          "name": "sans fumée",
+          "description": "sans fumée de tabac, p. ex. un lieu où il est interdit de fumer"
+        },
+        "es": {
+          "name": "libre de humo",
+          "description": "sin humo de tabaco, p. ej. un lugar donde está prohibido fumar"
+        },
+        "zh": {
+          "name": "无烟",
+          "description": "没有烟草烟雾，例如禁止吸烟的场所"
+        },
+        "ar": {
+          "name": "خالٍ من الدخان",
+          "description": "بدون دخان التبغ، مثل مكان يُحظر فيه التدخين"
+        }
+      }
     },
     {
       "name": "smoke-free laws",
       "from": "laws",
       "verb": "kind of",
       "to": "smoke-free",
-      "description": "laws that ban smoking in all indoor workplaces, public places and public transport"
+      "description": "laws that ban smoking in all indoor workplaces, public places and public transport",
+      "translations": {
+        "de": {
+          "name": "Nichtraucherschutzgesetze",
+          "description": "Gesetze, die das Rauchen in allen geschlossenen Arbeitsstätten, an öffentlichen Orten und in öffentlichen Verkehrsmitteln verbieten"
+        },
+        "it": {
+          "name": "leggi antifumo",
+          "description": "leggi che vietano il fumo in tutti i luoghi di lavoro al chiuso, nei luoghi pubblici e sui mezzi di trasporto pubblico"
+        },
+        "fr": {
+          "name": "lois antitabac",
+          "description": "des lois qui interdisent de fumer dans tous les lieux de travail fermés, les lieux publics et les transports publics"
+        },
+        "es": {
+          "name": "leyes antitabaco",
+          "description": "leyes que prohíben fumar en todos los lugares de trabajo cerrados, los lugares públicos y el transporte público"
+        },
+        "zh": {
+          "name": "无烟法律",
+          "description": "禁止在所有室内工作场所、公共场所和公共交通工具中吸烟的法律"
+        },
+        "ar": {
+          "name": "قوانين حظر التدخين",
+          "description": "قوانين تحظر التدخين في جميع أماكن العمل المغلقة والأماكن العامة ووسائل النقل العام"
+        }
+      }
     },
     {
       "name": "smoke-free laws (health solution)",
       "from": "smoke-free laws",
       "verb": "is a",
       "to": "health solution",
-      "description": "'smoke-free laws' is one of the compared health solutions."
+      "description": "'smoke-free laws' is one of the compared health solutions.",
+      "translations": {
+        "de": {
+          "name": "Nichtraucherschutzgesetze (Lösung für die Gesundheit)",
+          "description": "„Nichtraucherschutzgesetze“ ist eine der verglichenen Lösungen für die Gesundheit."
+        },
+        "it": {
+          "name": "leggi antifumo (soluzione per la salute)",
+          "description": "«leggi antifumo» è una delle soluzioni per la salute confrontate."
+        },
+        "fr": {
+          "name": "lois antitabac (solution pour la santé)",
+          "description": "« lois antitabac » est l'une des solutions pour la santé comparées."
+        },
+        "es": {
+          "name": "leyes antitabaco (solución para la salud)",
+          "description": "«leyes antitabaco» es una de las soluciones para la salud comparadas."
+        },
+        "zh": {
+          "name": "无烟法律（健康解决方案）",
+          "description": "“无烟法律”是所比较的健康解决方案之一。"
+        },
+        "ar": {
+          "name": "قوانين حظر التدخين (حل الصحة)",
+          "description": "«قوانين حظر التدخين» هو أحد حلول الصحة المقارنة."
+        }
+      }
     },
     {
       "name": "alcohol tax",
       "from": "tax",
       "verb": "of",
       "to": "alcohol",
-      "description": "an excise tax on beer, wine and spirits linked to the alcohol content and adjusted to inflation"
+      "description": "an excise tax on beer, wine and spirits linked to the alcohol content and adjusted to inflation",
+      "translations": {
+        "de": {
+          "name": "Alkoholsteuer",
+          "description": "eine an den Alkoholgehalt gekoppelte und an die Inflation angepasste Verbrauchsteuer auf Bier, Wein und Spirituosen"
+        },
+        "it": {
+          "name": "imposta sull'alcol",
+          "description": "un'accisa su birra, vino e superalcolici legata al contenuto alcolico e adeguata all'inflazione"
+        },
+        "fr": {
+          "name": "taxe sur l'alcool",
+          "description": "un droit d'accise sur la bière, le vin et les spiritueux lié à la teneur en alcool et ajusté à l'inflation"
+        },
+        "es": {
+          "name": "impuesto al alcohol",
+          "description": "un impuesto especial sobre la cerveza, el vino y las bebidas espirituosas vinculado al contenido de alcohol y ajustado a la inflación"
+        },
+        "zh": {
+          "name": "酒精税",
+          "description": "对啤酒、葡萄酒和烈酒征收的消费税，与酒精含量挂钩并根据通货膨胀进行调整"
+        },
+        "ar": {
+          "name": "ضريبة الكحول",
+          "description": "ضريبة انتقائية على البيرة والنبيذ والمشروبات الروحية مرتبطة بنسبة الكحول ومعدّلة وفق التضخم"
+        }
+      }
     },
     {
       "name": "alcohol tax (health solution)",
       "from": "alcohol tax",
       "verb": "is a",
       "to": "health solution",
-      "description": "'alcohol tax' is one of the compared health solutions."
+      "description": "'alcohol tax' is one of the compared health solutions.",
+      "translations": {
+        "de": {
+          "name": "Alkoholsteuer (Lösung für die Gesundheit)",
+          "description": "„Alkoholsteuer“ ist eine der verglichenen Lösungen für die Gesundheit."
+        },
+        "it": {
+          "name": "imposta sull'alcol (soluzione per la salute)",
+          "description": "«imposta sull'alcol» è una delle soluzioni per la salute confrontate."
+        },
+        "fr": {
+          "name": "taxe sur l'alcool (solution pour la santé)",
+          "description": "« taxe sur l'alcool » est l'une des solutions pour la santé comparées."
+        },
+        "es": {
+          "name": "impuesto al alcohol (solución para la salud)",
+          "description": "«impuesto al alcohol» es una de las soluciones para la salud comparadas."
+        },
+        "zh": {
+          "name": "酒精税（健康解决方案）",
+          "description": "“酒精税”是所比较的健康解决方案之一。"
+        },
+        "ar": {
+          "name": "ضريبة الكحول (حل الصحة)",
+          "description": "«ضريبة الكحول» هو أحد حلول الصحة المقارنة."
+        }
+      }
     },
     {
       "name": "sugar tax",
       "from": "tax",
       "verb": "of",
       "to": "sugar",
-      "description": "a tax on sugar-sweetened beverages graded by the sugar content"
+      "description": "a tax on sugar-sweetened beverages graded by the sugar content",
+      "translations": {
+        "de": {
+          "name": "Zuckersteuer",
+          "description": "eine nach dem Zuckergehalt gestaffelte Steuer auf zuckergesüßte Getränke"
+        },
+        "it": {
+          "name": "imposta sullo zucchero",
+          "description": "un'imposta sulle bevande zuccherate graduata in base al contenuto di zucchero"
+        },
+        "fr": {
+          "name": "taxe sur le sucre",
+          "description": "une taxe sur les boissons sucrées graduée selon la teneur en sucre"
+        },
+        "es": {
+          "name": "impuesto al azúcar",
+          "description": "un impuesto sobre las bebidas azucaradas escalonado según el contenido de azúcar"
+        },
+        "zh": {
+          "name": "糖税",
+          "description": "按含糖量分级对含糖饮料征收的税"
+        },
+        "ar": {
+          "name": "ضريبة السكر",
+          "description": "ضريبة على المشروبات المحلاة بالسكر متدرجة حسب نسبة السكر"
+        }
+      }
     },
     {
       "name": "sugar tax (health solution)",
       "from": "sugar tax",
       "verb": "is a",
       "to": "health solution",
-      "description": "'sugar tax' is one of the compared health solutions."
+      "description": "'sugar tax' is one of the compared health solutions.",
+      "translations": {
+        "de": {
+          "name": "Zuckersteuer (Lösung für die Gesundheit)",
+          "description": "„Zuckersteuer“ ist eine der verglichenen Lösungen für die Gesundheit."
+        },
+        "it": {
+          "name": "imposta sullo zucchero (soluzione per la salute)",
+          "description": "«imposta sullo zucchero» è una delle soluzioni per la salute confrontate."
+        },
+        "fr": {
+          "name": "taxe sur le sucre (solution pour la santé)",
+          "description": "« taxe sur le sucre » est l'une des solutions pour la santé comparées."
+        },
+        "es": {
+          "name": "impuesto al azúcar (solución para la salud)",
+          "description": "«impuesto al azúcar» es una de las soluciones para la salud comparadas."
+        },
+        "zh": {
+          "name": "糖税（健康解决方案）",
+          "description": "“糖税”是所比较的健康解决方案之一。"
+        },
+        "ar": {
+          "name": "ضريبة السكر (حل الصحة)",
+          "description": "«ضريبة السكر» هو أحد حلول الصحة المقارنة."
+        }
+      }
     },
     {
       "name": "salt reduction",
       "from": "reduction",
       "verb": "of",
       "to": "salt",
-      "description": "a national strategy of salt targets for the food industry, monitoring and public education"
+      "description": "a national strategy of salt targets for the food industry, monitoring and public education",
+      "translations": {
+        "de": {
+          "name": "Salzreduktion",
+          "description": "eine nationale Strategie aus Salzzielwerten für die Lebensmittelindustrie, Überwachung und Aufklärung der Öffentlichkeit"
+        },
+        "it": {
+          "name": "riduzione del sale",
+          "description": "una strategia nazionale di obiettivi per il sale per l'industria alimentare, monitoraggio ed educazione pubblica"
+        },
+        "fr": {
+          "name": "réduction du sel",
+          "description": "une stratégie nationale d'objectifs de teneur en sel pour l'industrie alimentaire, de suivi et d'éducation du public"
+        },
+        "es": {
+          "name": "reducción de la sal",
+          "description": "una estrategia nacional de metas de sal para la industria alimentaria, seguimiento y educación pública"
+        },
+        "zh": {
+          "name": "减盐",
+          "description": "一项由面向食品工业的盐含量目标、监测和公众教育组成的国家战略"
+        },
+        "ar": {
+          "name": "تخفيض الملح",
+          "description": "استراتيجية وطنية تشمل أهدافًا للملح لصناعة الأغذية والرصد والتثقيف العام"
+        }
+      }
     },
     {
       "name": "salt reduction (health solution)",
       "from": "salt reduction",
       "verb": "is a",
       "to": "health solution",
-      "description": "'salt reduction' is one of the compared health solutions."
+      "description": "'salt reduction' is one of the compared health solutions.",
+      "translations": {
+        "de": {
+          "name": "Salzreduktion (Lösung für die Gesundheit)",
+          "description": "„Salzreduktion“ ist eine der verglichenen Lösungen für die Gesundheit."
+        },
+        "it": {
+          "name": "riduzione del sale (soluzione per la salute)",
+          "description": "«riduzione del sale» è una delle soluzioni per la salute confrontate."
+        },
+        "fr": {
+          "name": "réduction du sel (solution pour la santé)",
+          "description": "« réduction du sel » est l'une des solutions pour la santé comparées."
+        },
+        "es": {
+          "name": "reducción de la sal (solución para la salud)",
+          "description": "«reducción de la sal» es una de las soluciones para la salud comparadas."
+        },
+        "zh": {
+          "name": "减盐（健康解决方案）",
+          "description": "“减盐”是所比较的健康解决方案之一。"
+        },
+        "ar": {
+          "name": "تخفيض الملح (حل الصحة)",
+          "description": "«تخفيض الملح» هو أحد حلول الصحة المقارنة."
+        }
+      }
     },
     {
       "name": "trans fat",
       "from": "fat",
       "verb": "kind of",
-      "to": "trans"
+      "to": "trans",
+      "translations": {
+        "de": {
+          "name": "Transfett"
+        },
+        "it": {
+          "name": "grassi trans"
+        },
+        "fr": {
+          "name": "acides gras trans"
+        },
+        "es": {
+          "name": "grasas trans"
+        },
+        "zh": {
+          "name": "反式脂肪"
+        },
+        "ar": {
+          "name": "دهون متحولة"
+        }
+      }
     },
     {
       "name": "trans fat ban",
       "from": "ban",
       "verb": "of",
       "to": "trans fat",
-      "description": "a legal limit of industrially produced trans fat in all foods"
+      "description": "a legal limit of industrially produced trans fat in all foods",
+      "translations": {
+        "de": {
+          "name": "Transfettverbot",
+          "description": "ein gesetzlicher Grenzwert für industriell erzeugtes Transfett in allen Lebensmitteln"
+        },
+        "it": {
+          "name": "divieto dei grassi trans",
+          "description": "un limite legale dei grassi trans di produzione industriale in tutti gli alimenti"
+        },
+        "fr": {
+          "name": "interdiction des acides gras trans",
+          "description": "une limite légale des acides gras trans d'origine industrielle dans tous les aliments"
+        },
+        "es": {
+          "name": "prohibición de las grasas trans",
+          "description": "un límite legal de las grasas trans de producción industrial en todos los alimentos"
+        },
+        "zh": {
+          "name": "反式脂肪禁令",
+          "description": "对所有食品中工业生产的反式脂肪设定的法定限值"
+        },
+        "ar": {
+          "name": "حظر الدهون المتحولة",
+          "description": "حد قانوني للدهون المتحولة المنتجة صناعيًا في جميع الأغذية"
+        }
+      }
     },
     {
       "name": "trans fat ban (health solution)",
       "from": "trans fat ban",
       "verb": "is a",
       "to": "health solution",
-      "description": "'trans fat ban' is one of the compared health solutions."
+      "description": "'trans fat ban' is one of the compared health solutions.",
+      "translations": {
+        "de": {
+          "name": "Transfettverbot (Lösung für die Gesundheit)",
+          "description": "„Transfettverbot“ ist eine der verglichenen Lösungen für die Gesundheit."
+        },
+        "it": {
+          "name": "divieto dei grassi trans (soluzione per la salute)",
+          "description": "«divieto dei grassi trans» è una delle soluzioni per la salute confrontate."
+        },
+        "fr": {
+          "name": "interdiction des acides gras trans (solution pour la santé)",
+          "description": "« interdiction des acides gras trans » est l'une des solutions pour la santé comparées."
+        },
+        "es": {
+          "name": "prohibición de las grasas trans (solución para la salud)",
+          "description": "«prohibición de las grasas trans» es una de las soluciones para la salud comparadas."
+        },
+        "zh": {
+          "name": "反式脂肪禁令（健康解决方案）",
+          "description": "“反式脂肪禁令”是所比较的健康解决方案之一。"
+        },
+        "ar": {
+          "name": "حظر الدهون المتحولة (حل الصحة)",
+          "description": "«حظر الدهون المتحولة» هو أحد حلول الصحة المقارنة."
+        }
+      }
     },
     {
       "name": "physical activity",
       "from": "activity",
       "verb": "kind of",
-      "to": "physical"
+      "to": "physical",
+      "translations": {
+        "de": {
+          "name": "körperliche Aktivität"
+        },
+        "it": {
+          "name": "attività fisica"
+        },
+        "fr": {
+          "name": "activité physique"
+        },
+        "es": {
+          "name": "actividad física"
+        },
+        "zh": {
+          "name": "身体活动"
+        },
+        "ar": {
+          "name": "نشاط بدني"
+        }
+      }
     },
     {
       "name": "physical activity promotion",
       "from": "promotion",
       "verb": "of",
       "to": "physical activity",
-      "description": "cycle lanes, walkable cities, school sport and campaigns that get people to move every day"
+      "description": "cycle lanes, walkable cities, school sport and campaigns that get people to move every day",
+      "translations": {
+        "de": {
+          "name": "Förderung körperlicher Aktivität",
+          "description": "Radwege, fußgängerfreundliche Städte, Schulsport und Kampagnen, die die Menschen dazu bringen, sich jeden Tag zu bewegen"
+        },
+        "it": {
+          "name": "promozione dell'attività fisica",
+          "description": "piste ciclabili, città percorribili a piedi, sport scolastico e campagne che spingono le persone a muoversi ogni giorno"
+        },
+        "fr": {
+          "name": "promotion de l'activité physique",
+          "description": "des pistes cyclables, des villes praticables à pied, le sport scolaire et des campagnes qui incitent les gens à bouger chaque jour"
+        },
+        "es": {
+          "name": "promoción de la actividad física",
+          "description": "carriles bici, ciudades caminables, deporte escolar y campañas que hacen que las personas se muevan cada día"
+        },
+        "zh": {
+          "name": "身体活动促进",
+          "description": "自行车道、适宜步行的城市、学校体育以及促使人们每天运动的宣传活动"
+        },
+        "ar": {
+          "name": "تعزيز النشاط البدني",
+          "description": "مسارات للدراجات ومدن ملائمة للمشي ورياضة مدرسية وحملات تدفع الناس إلى الحركة كل يوم"
+        }
+      }
     },
     {
       "name": "physical activity promotion (health solution)",
       "from": "physical activity promotion",
       "verb": "is a",
       "to": "health solution",
-      "description": "'physical activity promotion' is one of the compared health solutions."
+      "description": "'physical activity promotion' is one of the compared health solutions.",
+      "translations": {
+        "de": {
+          "name": "Förderung körperlicher Aktivität (Lösung für die Gesundheit)",
+          "description": "„Förderung körperlicher Aktivität“ ist eine der verglichenen Lösungen für die Gesundheit."
+        },
+        "it": {
+          "name": "promozione dell'attività fisica (soluzione per la salute)",
+          "description": "«promozione dell'attività fisica» è una delle soluzioni per la salute confrontate."
+        },
+        "fr": {
+          "name": "promotion de l'activité physique (solution pour la santé)",
+          "description": "« promotion de l'activité physique » est l'une des solutions pour la santé comparées."
+        },
+        "es": {
+          "name": "promoción de la actividad física (solución para la salud)",
+          "description": "«promoción de la actividad física» es una de las soluciones para la salud comparadas."
+        },
+        "zh": {
+          "name": "身体活动促进（健康解决方案）",
+          "description": "“身体活动促进”是所比较的健康解决方案之一。"
+        },
+        "ar": {
+          "name": "تعزيز النشاط البدني (حل الصحة)",
+          "description": "«تعزيز النشاط البدني» هو أحد حلول الصحة المقارنة."
+        }
+      }
     },
     {
       "name": "childhood vaccination",
       "from": "vaccination",
       "verb": "of",
       "to": "childhood",
-      "description": "the full schedule of the routine vaccines for every child, including the children not reached so far"
+      "description": "the full schedule of the routine vaccines for every child, including the children not reached so far",
+      "translations": {
+        "de": {
+          "name": "Kinderimpfung",
+          "description": "der vollständige Impfplan der Routineimpfstoffe für jedes Kind, einschließlich der bisher nicht erreichten Kinder"
+        },
+        "it": {
+          "name": "vaccinazione infantile",
+          "description": "il calendario completo dei vaccini di routine per ogni bambino, compresi i bambini finora non raggiunti"
+        },
+        "fr": {
+          "name": "vaccination des enfants",
+          "description": "le calendrier complet des vaccins de routine pour chaque enfant, y compris les enfants non atteints jusqu'ici"
+        },
+        "es": {
+          "name": "vacunación infantil",
+          "description": "el calendario completo de las vacunas rutinarias para cada niño, incluidos los niños no alcanzados hasta ahora"
+        },
+        "zh": {
+          "name": "儿童疫苗接种",
+          "description": "每个儿童的全套常规疫苗接种程序，包括迄今尚未覆盖到的儿童"
+        },
+        "ar": {
+          "name": "تطعيم الأطفال",
+          "description": "الجدول الكامل للقاحات الروتينية لكل طفل، بما في ذلك الأطفال الذين لم يُوصَل إليهم حتى الآن"
+        }
+      }
     },
     {
       "name": "childhood vaccination (health solution)",
       "from": "childhood vaccination",
       "verb": "is a",
       "to": "health solution",
-      "description": "'childhood vaccination' is one of the compared health solutions."
+      "description": "'childhood vaccination' is one of the compared health solutions.",
+      "translations": {
+        "de": {
+          "name": "Kinderimpfung (Lösung für die Gesundheit)",
+          "description": "„Kinderimpfung“ ist eine der verglichenen Lösungen für die Gesundheit."
+        },
+        "it": {
+          "name": "vaccinazione infantile (soluzione per la salute)",
+          "description": "«vaccinazione infantile» è una delle soluzioni per la salute confrontate."
+        },
+        "fr": {
+          "name": "vaccination des enfants (solution pour la santé)",
+          "description": "« vaccination des enfants » est l'une des solutions pour la santé comparées."
+        },
+        "es": {
+          "name": "vacunación infantil (solución para la salud)",
+          "description": "«vacunación infantil» es una de las soluciones para la salud comparadas."
+        },
+        "zh": {
+          "name": "儿童疫苗接种（健康解决方案）",
+          "description": "“儿童疫苗接种”是所比较的健康解决方案之一。"
+        },
+        "ar": {
+          "name": "تطعيم الأطفال (حل الصحة)",
+          "description": "«تطعيم الأطفال» هو أحد حلول الصحة المقارنة."
+        }
+      }
     },
     {
       "name": "HPV vaccination",
       "from": "vaccination",
       "verb": "of",
       "to": "HPV",
-      "description": "the vaccination of all girls against the human papillomavirus that causes cervical cancer"
+      "description": "the vaccination of all girls against the human papillomavirus that causes cervical cancer",
+      "translations": {
+        "de": {
+          "name": "HPV-Impfung",
+          "description": "die Impfung aller Mädchen gegen das humane Papillomavirus, das Gebärmutterhalskrebs verursacht"
+        },
+        "it": {
+          "name": "vaccinazione contro l'HPV",
+          "description": "la vaccinazione di tutte le ragazze contro il papillomavirus umano che causa il cancro del collo dell'utero"
+        },
+        "fr": {
+          "name": "vaccination contre les HPV",
+          "description": "la vaccination de toutes les filles contre le papillomavirus humain qui cause le cancer du col de l'utérus"
+        },
+        "es": {
+          "name": "vacunación contra el VPH",
+          "description": "la vacunación de todas las niñas contra el virus del papiloma humano que causa el cáncer de cuello uterino"
+        },
+        "zh": {
+          "name": "人乳头瘤病毒疫苗接种",
+          "description": "为所有女孩接种疫苗，预防导致宫颈癌的人乳头瘤病毒"
+        },
+        "ar": {
+          "name": "التطعيم ضد فيروس الورم الحليمي البشري",
+          "description": "تطعيم جميع الفتيات ضد فيروس الورم الحليمي البشري الذي يسبب سرطان عنق الرحم"
+        }
+      }
     },
     {
       "name": "HPV vaccination (health solution)",
       "from": "HPV vaccination",
       "verb": "is a",
       "to": "health solution",
-      "description": "'HPV vaccination' is one of the compared health solutions."
+      "description": "'HPV vaccination' is one of the compared health solutions.",
+      "translations": {
+        "de": {
+          "name": "HPV-Impfung (Lösung für die Gesundheit)",
+          "description": "„HPV-Impfung“ ist eine der verglichenen Lösungen für die Gesundheit."
+        },
+        "it": {
+          "name": "vaccinazione contro l'HPV (soluzione per la salute)",
+          "description": "«vaccinazione contro l'HPV» è una delle soluzioni per la salute confrontate."
+        },
+        "fr": {
+          "name": "vaccination contre les HPV (solution pour la santé)",
+          "description": "« vaccination contre les HPV » est l'une des solutions pour la santé comparées."
+        },
+        "es": {
+          "name": "vacunación contra el VPH (solución para la salud)",
+          "description": "«vacunación contra el VPH» es una de las soluciones para la salud comparadas."
+        },
+        "zh": {
+          "name": "人乳头瘤病毒疫苗接种（健康解决方案）",
+          "description": "“人乳头瘤病毒疫苗接种”是所比较的健康解决方案之一。"
+        },
+        "ar": {
+          "name": "التطعيم ضد فيروس الورم الحليمي البشري (حل الصحة)",
+          "description": "«التطعيم ضد فيروس الورم الحليمي البشري» هو أحد حلول الصحة المقارنة."
+        }
+      }
     },
     {
       "name": "bed nets",
       "from": "nets",
       "verb": "of",
       "to": "bed",
-      "description": "insecticide treated bed nets for every person who lives in a malaria area"
+      "description": "insecticide treated bed nets for every person who lives in a malaria area",
+      "translations": {
+        "de": {
+          "name": "Moskitonetze",
+          "description": "insektizidbehandelte Moskitonetze für jede Person, die in einem Malariagebiet lebt"
+        },
+        "it": {
+          "name": "zanzariere",
+          "description": "zanzariere trattate con insetticida per ogni persona che vive in una zona malarica"
+        },
+        "fr": {
+          "name": "moustiquaires",
+          "description": "des moustiquaires imprégnées d'insecticide pour chaque personne qui vit dans une zone de paludisme"
+        },
+        "es": {
+          "name": "mosquiteros",
+          "description": "mosquiteros tratados con insecticida para cada persona que vive en una zona de malaria"
+        },
+        "zh": {
+          "name": "蚊帐",
+          "description": "为生活在疟疾地区的每个人提供的经杀虫剂处理的蚊帐"
+        },
+        "ar": {
+          "name": "ناموسيات",
+          "description": "ناموسيات معالجة بمبيدات الحشرات لكل شخص يعيش في منطقة ملاريا"
+        }
+      }
     },
     {
       "name": "bed nets (health solution)",
       "from": "bed nets",
       "verb": "is a",
       "to": "health solution",
-      "description": "'bed nets' is one of the compared health solutions."
+      "description": "'bed nets' is one of the compared health solutions.",
+      "translations": {
+        "de": {
+          "name": "Moskitonetze (Lösung für die Gesundheit)",
+          "description": "„Moskitonetze“ ist eine der verglichenen Lösungen für die Gesundheit."
+        },
+        "it": {
+          "name": "zanzariere (soluzione per la salute)",
+          "description": "«zanzariere» è una delle soluzioni per la salute confrontate."
+        },
+        "fr": {
+          "name": "moustiquaires (solution pour la santé)",
+          "description": "« moustiquaires » est l'une des solutions pour la santé comparées."
+        },
+        "es": {
+          "name": "mosquiteros (solución para la salud)",
+          "description": "«mosquiteros» es una de las soluciones para la salud comparadas."
+        },
+        "zh": {
+          "name": "蚊帐（健康解决方案）",
+          "description": "“蚊帐”是所比较的健康解决方案之一。"
+        },
+        "ar": {
+          "name": "ناموسيات (حل الصحة)",
+          "description": "«ناموسيات» هو أحد حلول الصحة المقارنة."
+        }
+      }
     },
     {
       "name": "HIV treatment",
       "from": "treatment",
       "verb": "of",
       "to": "HIV",
-      "description": "antiretroviral therapy for every person living with HIV, which also stops the transmission"
+      "description": "antiretroviral therapy for every person living with HIV, which also stops the transmission",
+      "translations": {
+        "de": {
+          "name": "HIV-Behandlung",
+          "description": "antiretrovirale Therapie für jede Person, die mit HIV lebt, was auch die Übertragung stoppt"
+        },
+        "it": {
+          "name": "trattamento dell'HIV",
+          "description": "terapia antiretrovirale per ogni persona che vive con l'HIV, che ferma anche la trasmissione"
+        },
+        "fr": {
+          "name": "traitement du VIH",
+          "description": "un traitement antirétroviral pour chaque personne vivant avec le VIH, qui stoppe aussi la transmission"
+        },
+        "es": {
+          "name": "tratamiento del VIH",
+          "description": "terapia antirretroviral para cada persona que vive con el VIH, que también detiene la transmisión"
+        },
+        "zh": {
+          "name": "艾滋病病毒治疗",
+          "description": "为每位艾滋病病毒感染者提供的抗逆转录病毒治疗，这也能阻断传播"
+        },
+        "ar": {
+          "name": "علاج فيروس نقص المناعة البشرية",
+          "description": "العلاج بمضادات الفيروسات القهقرية لكل شخص متعايش مع فيروس نقص المناعة البشرية، وهو ما يوقف أيضًا انتقال العدوى"
+        }
+      }
     },
     {
       "name": "HIV treatment (health solution)",
       "from": "HIV treatment",
       "verb": "is a",
       "to": "health solution",
-      "description": "'HIV treatment' is one of the compared health solutions."
+      "description": "'HIV treatment' is one of the compared health solutions.",
+      "translations": {
+        "de": {
+          "name": "HIV-Behandlung (Lösung für die Gesundheit)",
+          "description": "„HIV-Behandlung“ ist eine der verglichenen Lösungen für die Gesundheit."
+        },
+        "it": {
+          "name": "trattamento dell'HIV (soluzione per la salute)",
+          "description": "«trattamento dell'HIV» è una delle soluzioni per la salute confrontate."
+        },
+        "fr": {
+          "name": "traitement du VIH (solution pour la santé)",
+          "description": "« traitement du VIH » est l'une des solutions pour la santé comparées."
+        },
+        "es": {
+          "name": "tratamiento del VIH (solución para la salud)",
+          "description": "«tratamiento del VIH» es una de las soluciones para la salud comparadas."
+        },
+        "zh": {
+          "name": "艾滋病病毒治疗（健康解决方案）",
+          "description": "“艾滋病病毒治疗”是所比较的健康解决方案之一。"
+        },
+        "ar": {
+          "name": "علاج فيروس نقص المناعة البشرية (حل الصحة)",
+          "description": "«علاج فيروس نقص المناعة البشرية» هو أحد حلول الصحة المقارنة."
+        }
+      }
     },
     {
       "name": "breastfeeding promotion",
       "from": "promotion",
       "verb": "of",
       "to": "breastfeeding",
-      "description": "counselling, maternity leave and marketing rules that let mothers breastfeed for the first six months"
+      "description": "counselling, maternity leave and marketing rules that let mothers breastfeed for the first six months",
+      "translations": {
+        "de": {
+          "name": "Stillförderung",
+          "description": "Beratung, Mutterschaftsurlaub und Vermarktungsregeln, die es Müttern ermöglichen, in den ersten sechs Monaten zu stillen"
+        },
+        "it": {
+          "name": "promozione dell'allattamento al seno",
+          "description": "consulenza, congedo di maternità e regole di marketing che consentono alle madri di allattare al seno nei primi sei mesi"
+        },
+        "fr": {
+          "name": "promotion de l'allaitement maternel",
+          "description": "le conseil, le congé de maternité et des règles de commercialisation qui permettent aux mères d'allaiter pendant les six premiers mois"
+        },
+        "es": {
+          "name": "promoción de la lactancia materna",
+          "description": "asesoramiento, baja por maternidad y normas de comercialización que permiten a las madres amamantar durante los primeros seis meses"
+        },
+        "zh": {
+          "name": "母乳喂养促进",
+          "description": "使母亲能够在头六个月进行母乳喂养的咨询、产假和营销规则"
+        },
+        "ar": {
+          "name": "تعزيز الرضاعة الطبيعية",
+          "description": "الإرشاد وإجازة الأمومة وقواعد التسويق التي تتيح للأمهات الإرضاع الطبيعي خلال الأشهر الستة الأولى"
+        }
+      }
     },
     {
       "name": "breastfeeding promotion (health solution)",
       "from": "breastfeeding promotion",
       "verb": "is a",
       "to": "health solution",
-      "description": "'breastfeeding promotion' is one of the compared health solutions."
+      "description": "'breastfeeding promotion' is one of the compared health solutions.",
+      "translations": {
+        "de": {
+          "name": "Stillförderung (Lösung für die Gesundheit)",
+          "description": "„Stillförderung“ ist eine der verglichenen Lösungen für die Gesundheit."
+        },
+        "it": {
+          "name": "promozione dell'allattamento al seno (soluzione per la salute)",
+          "description": "«promozione dell'allattamento al seno» è una delle soluzioni per la salute confrontate."
+        },
+        "fr": {
+          "name": "promotion de l'allaitement maternel (solution pour la santé)",
+          "description": "« promotion de l'allaitement maternel » est l'une des solutions pour la santé comparées."
+        },
+        "es": {
+          "name": "promoción de la lactancia materna (solución para la salud)",
+          "description": "«promoción de la lactancia materna» es una de las soluciones para la salud comparadas."
+        },
+        "zh": {
+          "name": "母乳喂养促进（健康解决方案）",
+          "description": "“母乳喂养促进”是所比较的健康解决方案之一。"
+        },
+        "ar": {
+          "name": "تعزيز الرضاعة الطبيعية (حل الصحة)",
+          "description": "«تعزيز الرضاعة الطبيعية» هو أحد حلول الصحة المقارنة."
+        }
+      }
     },
     {
       "name": "child nutrition",
       "from": "nutrition",
       "verb": "of",
       "to": "child",
-      "description": "micronutrient supplements, fortified food and treatment of acute malnutrition for all young children"
+      "description": "micronutrient supplements, fortified food and treatment of acute malnutrition for all young children",
+      "translations": {
+        "de": {
+          "name": "Kinderernährung",
+          "description": "Mikronährstoffpräparate, angereicherte Lebensmittel und Behandlung akuter Mangelernährung für alle Kleinkinder"
+        },
+        "it": {
+          "name": "nutrizione infantile",
+          "description": "integratori di micronutrienti, alimenti fortificati e trattamento della malnutrizione acuta per tutti i bambini piccoli"
+        },
+        "fr": {
+          "name": "nutrition de l'enfant",
+          "description": "des suppléments en micronutriments, des aliments enrichis et le traitement de la malnutrition aiguë pour tous les jeunes enfants"
+        },
+        "es": {
+          "name": "nutrición infantil",
+          "description": "suplementos de micronutrientes, alimentos enriquecidos y tratamiento de la desnutrición aguda para todos los niños pequeños"
+        },
+        "zh": {
+          "name": "儿童营养",
+          "description": "面向所有幼儿的微量营养素补充剂、强化食品和急性营养不良治疗"
+        },
+        "ar": {
+          "name": "تغذية الطفل",
+          "description": "مكملات المغذيات الدقيقة والأغذية المدعمة وعلاج سوء التغذية الحاد لجميع الأطفال الصغار"
+        }
+      }
     },
     {
       "name": "child nutrition (health solution)",
       "from": "child nutrition",
       "verb": "is a",
       "to": "health solution",
-      "description": "'child nutrition' is one of the compared health solutions."
+      "description": "'child nutrition' is one of the compared health solutions.",
+      "translations": {
+        "de": {
+          "name": "Kinderernährung (Lösung für die Gesundheit)",
+          "description": "„Kinderernährung“ ist eine der verglichenen Lösungen für die Gesundheit."
+        },
+        "it": {
+          "name": "nutrizione infantile (soluzione per la salute)",
+          "description": "«nutrizione infantile» è una delle soluzioni per la salute confrontate."
+        },
+        "fr": {
+          "name": "nutrition de l'enfant (solution pour la santé)",
+          "description": "« nutrition de l'enfant » est l'une des solutions pour la santé comparées."
+        },
+        "es": {
+          "name": "nutrición infantil (solución para la salud)",
+          "description": "«nutrición infantil» es una de las soluciones para la salud comparadas."
+        },
+        "zh": {
+          "name": "儿童营养（健康解决方案）",
+          "description": "“儿童营养”是所比较的健康解决方案之一。"
+        },
+        "ar": {
+          "name": "تغذية الطفل (حل الصحة)",
+          "description": "«تغذية الطفل» هو أحد حلول الصحة المقارنة."
+        }
+      }
     },
     {
       "name": "maternal care",
       "from": "care",
       "verb": "kind of",
       "to": "maternal",
-      "description": "antenatal visits, a skilled birth attendant and emergency obstetric care for every birth"
+      "description": "antenatal visits, a skilled birth attendant and emergency obstetric care for every birth",
+      "translations": {
+        "de": {
+          "name": "Mutterschaftsversorgung",
+          "description": "Schwangerschaftsvorsorgeuntersuchungen, eine fachkundige Geburtshelferin oder ein fachkundiger Geburtshelfer und geburtshilfliche Notfallversorgung für jede Geburt"
+        },
+        "it": {
+          "name": "assistenza materna",
+          "description": "visite prenatali, un assistente al parto qualificato e cure ostetriche d'emergenza per ogni nascita"
+        },
+        "fr": {
+          "name": "soins maternels",
+          "description": "des consultations prénatales, un accoucheur qualifié et des soins obstétricaux d'urgence pour chaque naissance"
+        },
+        "es": {
+          "name": "atención materna",
+          "description": "visitas prenatales, un asistente de parto cualificado y atención obstétrica de urgencia para cada parto"
+        },
+        "zh": {
+          "name": "孕产妇保健",
+          "description": "为每次分娩提供产前检查、熟练助产人员和产科急救护理"
+        },
+        "ar": {
+          "name": "رعاية الأمومة",
+          "description": "زيارات ما قبل الولادة وقابلة ماهرة ورعاية توليدية طارئة لكل ولادة"
+        }
+      }
     },
     {
       "name": "maternal care (health solution)",
       "from": "maternal care",
       "verb": "is a",
       "to": "health solution",
-      "description": "'maternal care' is one of the compared health solutions."
+      "description": "'maternal care' is one of the compared health solutions.",
+      "translations": {
+        "de": {
+          "name": "Mutterschaftsversorgung (Lösung für die Gesundheit)",
+          "description": "„Mutterschaftsversorgung“ ist eine der verglichenen Lösungen für die Gesundheit."
+        },
+        "it": {
+          "name": "assistenza materna (soluzione per la salute)",
+          "description": "«assistenza materna» è una delle soluzioni per la salute confrontate."
+        },
+        "fr": {
+          "name": "soins maternels (solution pour la santé)",
+          "description": "« soins maternels » est l'une des solutions pour la santé comparées."
+        },
+        "es": {
+          "name": "atención materna (solución para la salud)",
+          "description": "«atención materna» es una de las soluciones para la salud comparadas."
+        },
+        "zh": {
+          "name": "孕产妇保健（健康解决方案）",
+          "description": "“孕产妇保健”是所比较的健康解决方案之一。"
+        },
+        "ar": {
+          "name": "رعاية الأمومة (حل الصحة)",
+          "description": "«رعاية الأمومة» هو أحد حلول الصحة المقارنة."
+        }
+      }
     },
     {
       "name": "hypertension control",
       "from": "control",
       "verb": "of",
       "to": "hypertension",
-      "description": "the detection and the treatment of high blood pressure with simple protocols and cheap drugs"
+      "description": "the detection and the treatment of high blood pressure with simple protocols and cheap drugs",
+      "translations": {
+        "de": {
+          "name": "Bluthochdruckkontrolle",
+          "description": "die Erkennung und die Behandlung von Bluthochdruck mit einfachen Protokollen und günstigen Medikamenten"
+        },
+        "it": {
+          "name": "controllo dell'ipertensione",
+          "description": "l'individuazione e il trattamento della pressione alta con protocolli semplici e farmaci economici"
+        },
+        "fr": {
+          "name": "contrôle de l'hypertension",
+          "description": "le dépistage et le traitement de l'hypertension artérielle avec des protocoles simples et des médicaments bon marché"
+        },
+        "es": {
+          "name": "control de la hipertensión",
+          "description": "la detección y el tratamiento de la presión arterial alta con protocolos sencillos y medicamentos baratos"
+        },
+        "zh": {
+          "name": "高血压控制",
+          "description": "以简单的方案和廉价的药物发现并治疗高血压"
+        },
+        "ar": {
+          "name": "التحكم في ارتفاع ضغط الدم",
+          "description": "اكتشاف ارتفاع ضغط الدم وعلاجه ببروتوكولات بسيطة وأدوية رخيصة"
+        }
+      }
     },
     {
       "name": "hypertension control (health solution)",
       "from": "hypertension control",
       "verb": "is a",
       "to": "health solution",
-      "description": "'hypertension control' is one of the compared health solutions."
+      "description": "'hypertension control' is one of the compared health solutions.",
+      "translations": {
+        "de": {
+          "name": "Bluthochdruckkontrolle (Lösung für die Gesundheit)",
+          "description": "„Bluthochdruckkontrolle“ ist eine der verglichenen Lösungen für die Gesundheit."
+        },
+        "it": {
+          "name": "controllo dell'ipertensione (soluzione per la salute)",
+          "description": "«controllo dell'ipertensione» è una delle soluzioni per la salute confrontate."
+        },
+        "fr": {
+          "name": "contrôle de l'hypertension (solution pour la santé)",
+          "description": "« contrôle de l'hypertension » est l'une des solutions pour la santé comparées."
+        },
+        "es": {
+          "name": "control de la hipertensión (solución para la salud)",
+          "description": "«control de la hipertensión» es una de las soluciones para la salud comparadas."
+        },
+        "zh": {
+          "name": "高血压控制（健康解决方案）",
+          "description": "“高血压控制”是所比较的健康解决方案之一。"
+        },
+        "ar": {
+          "name": "التحكم في ارتفاع ضغط الدم (حل الصحة)",
+          "description": "«التحكم في ارتفاع ضغط الدم» هو أحد حلول الصحة المقارنة."
+        }
+      }
     },
     {
       "name": "polypill (health solution)",
       "from": "polypill",
       "verb": "is a",
       "to": "health solution",
-      "description": "'polypill' is one of the compared health solutions."
+      "description": "'polypill' is one of the compared health solutions.",
+      "translations": {
+        "de": {
+          "name": "Polypille (Lösung für die Gesundheit)",
+          "description": "„Polypille“ ist eine der verglichenen Lösungen für die Gesundheit."
+        },
+        "it": {
+          "name": "polipillola (soluzione per la salute)",
+          "description": "«polipillola» è una delle soluzioni per la salute confrontate."
+        },
+        "fr": {
+          "name": "polypilule (solution pour la santé)",
+          "description": "« polypilule » est l'une des solutions pour la santé comparées."
+        },
+        "es": {
+          "name": "polipíldora (solución para la salud)",
+          "description": "«polipíldora» es una de las soluciones para la salud comparadas."
+        },
+        "zh": {
+          "name": "复方药丸（健康解决方案）",
+          "description": "“复方药丸”是所比较的健康解决方案之一。"
+        },
+        "ar": {
+          "name": "حبة مركبة (حل الصحة)",
+          "description": "«حبة مركبة» هو أحد حلول الصحة المقارنة."
+        }
+      }
     },
     {
       "name": "cancer screening",
       "from": "screening",
       "verb": "of",
       "to": "cancer",
-      "description": "organised screening for cervical, breast and colon cancer so that the cancers are treated early"
+      "description": "organised screening for cervical, breast and colon cancer so that the cancers are treated early",
+      "translations": {
+        "de": {
+          "name": "Krebsfrüherkennung",
+          "description": "organisierte Früherkennung von Gebärmutterhals-, Brust- und Darmkrebs, damit die Krebserkrankungen früh behandelt werden"
+        },
+        "it": {
+          "name": "screening oncologico",
+          "description": "screening organizzato del cancro del collo dell'utero, della mammella e del colon, affinché i tumori siano trattati precocemente"
+        },
+        "fr": {
+          "name": "dépistage du cancer",
+          "description": "un dépistage organisé des cancers du col de l'utérus, du sein et du côlon afin que les cancers soient traités tôt"
+        },
+        "es": {
+          "name": "cribado del cáncer",
+          "description": "cribado organizado del cáncer de cuello uterino, de mama y de colon para que los cánceres se traten pronto"
+        },
+        "zh": {
+          "name": "癌症筛查",
+          "description": "针对宫颈癌、乳腺癌和结肠癌的有组织筛查，使癌症得到早期治疗"
+        },
+        "ar": {
+          "name": "فحص السرطان",
+          "description": "فحص منظم لسرطان عنق الرحم والثدي والقولون حتى تُعالج السرطانات مبكرًا"
+        }
+      }
     },
     {
       "name": "cancer screening (health solution)",
       "from": "cancer screening",
       "verb": "is a",
       "to": "health solution",
-      "description": "'cancer screening' is one of the compared health solutions."
+      "description": "'cancer screening' is one of the compared health solutions.",
+      "translations": {
+        "de": {
+          "name": "Krebsfrüherkennung (Lösung für die Gesundheit)",
+          "description": "„Krebsfrüherkennung“ ist eine der verglichenen Lösungen für die Gesundheit."
+        },
+        "it": {
+          "name": "screening oncologico (soluzione per la salute)",
+          "description": "«screening oncologico» è una delle soluzioni per la salute confrontate."
+        },
+        "fr": {
+          "name": "dépistage du cancer (solution pour la santé)",
+          "description": "« dépistage du cancer » est l'une des solutions pour la santé comparées."
+        },
+        "es": {
+          "name": "cribado del cáncer (solución para la salud)",
+          "description": "«cribado del cáncer» es una de las soluciones para la salud comparadas."
+        },
+        "zh": {
+          "name": "癌症筛查（健康解决方案）",
+          "description": "“癌症筛查”是所比较的健康解决方案之一。"
+        },
+        "ar": {
+          "name": "فحص السرطان (حل الصحة)",
+          "description": "«فحص السرطان» هو أحد حلول الصحة المقارنة."
+        }
+      }
     },
     {
       "name": "mental health",
       "from": "health",
       "verb": "kind of",
-      "to": "mental"
+      "to": "mental",
+      "translations": {
+        "de": {
+          "name": "psychische Gesundheit"
+        },
+        "it": {
+          "name": "salute mentale"
+        },
+        "fr": {
+          "name": "santé mentale"
+        },
+        "es": {
+          "name": "salud mental"
+        },
+        "zh": {
+          "name": "精神卫生"
+        },
+        "ar": {
+          "name": "صحة نفسية"
+        }
+      }
     },
     {
       "name": "mental health care",
       "from": "care",
       "verb": "of",
       "to": "mental health",
-      "description": "treatment of depression, anxiety and other mental disorders by psychotherapy and medication in the primary care"
+      "description": "treatment of depression, anxiety and other mental disorders by psychotherapy and medication in the primary care",
+      "translations": {
+        "de": {
+          "name": "psychische Gesundheitsversorgung",
+          "description": "Behandlung von Depression, Angst und anderen psychischen Störungen durch Psychotherapie und Medikamente in der Primärversorgung"
+        },
+        "it": {
+          "name": "assistenza per la salute mentale",
+          "description": "trattamento della depressione, dell'ansia e di altri disturbi mentali mediante psicoterapia e farmaci nell'assistenza primaria"
+        },
+        "fr": {
+          "name": "soins de santé mentale",
+          "description": "traitement de la dépression, de l'anxiété et d'autres troubles mentaux par la psychothérapie et les médicaments dans les soins primaires"
+        },
+        "es": {
+          "name": "atención de salud mental",
+          "description": "tratamiento de la depresión, la ansiedad y otros trastornos mentales mediante psicoterapia y medicación en la atención primaria"
+        },
+        "zh": {
+          "name": "精神卫生保健",
+          "description": "在初级保健中通过心理治疗和药物治疗抑郁症、焦虑和其他精神障碍"
+        },
+        "ar": {
+          "name": "رعاية الصحة النفسية",
+          "description": "علاج الاكتئاب والقلق والاضطرابات النفسية الأخرى بالعلاج النفسي والأدوية في الرعاية الأولية"
+        }
+      }
     },
     {
       "name": "mental health care (health solution)",
       "from": "mental health care",
       "verb": "is a",
       "to": "health solution",
-      "description": "'mental health care' is one of the compared health solutions."
+      "description": "'mental health care' is one of the compared health solutions.",
+      "translations": {
+        "de": {
+          "name": "psychische Gesundheitsversorgung (Lösung für die Gesundheit)",
+          "description": "„psychische Gesundheitsversorgung“ ist eine der verglichenen Lösungen für die Gesundheit."
+        },
+        "it": {
+          "name": "assistenza per la salute mentale (soluzione per la salute)",
+          "description": "«assistenza per la salute mentale» è una delle soluzioni per la salute confrontate."
+        },
+        "fr": {
+          "name": "soins de santé mentale (solution pour la santé)",
+          "description": "« soins de santé mentale » est l'une des solutions pour la santé comparées."
+        },
+        "es": {
+          "name": "atención de salud mental (solución para la salud)",
+          "description": "«atención de salud mental» es una de las soluciones para la salud comparadas."
+        },
+        "zh": {
+          "name": "精神卫生保健（健康解决方案）",
+          "description": "“精神卫生保健”是所比较的健康解决方案之一。"
+        },
+        "ar": {
+          "name": "رعاية الصحة النفسية (حل الصحة)",
+          "description": "«رعاية الصحة النفسية» هو أحد حلول الصحة المقارنة."
+        }
+      }
     },
     {
       "name": "health care",
       "from": "care",
       "verb": "of",
-      "to": "health"
+      "to": "health",
+      "translations": {
+        "de": {
+          "name": "Gesundheitsversorgung"
+        },
+        "it": {
+          "name": "assistenza sanitaria"
+        },
+        "fr": {
+          "name": "soins de santé"
+        },
+        "es": {
+          "name": "atención sanitaria"
+        },
+        "zh": {
+          "name": "卫生保健"
+        },
+        "ar": {
+          "name": "رعاية صحية"
+        }
+      }
     },
     {
       "name": "primary health care",
       "from": "health care",
       "verb": "kind of",
       "to": "primary",
-      "description": "a health centre with a general practitioner or nurse within reach of every person, the first contact for most diseases"
+      "description": "a health centre with a general practitioner or nurse within reach of every person, the first contact for most diseases",
+      "translations": {
+        "de": {
+          "name": "primäre Gesundheitsversorgung",
+          "description": "ein Gesundheitszentrum mit einem Allgemeinarzt oder einer Pflegekraft in Reichweite jeder Person, die erste Anlaufstelle bei den meisten Krankheiten"
+        },
+        "it": {
+          "name": "assistenza sanitaria primaria",
+          "description": "un centro sanitario con un medico di medicina generale o un infermiere alla portata di ogni persona, il primo contatto per la maggior parte delle malattie"
+        },
+        "fr": {
+          "name": "soins de santé primaires",
+          "description": "un centre de santé avec un médecin généraliste ou un infirmier à portée de chaque personne, le premier contact pour la plupart des maladies"
+        },
+        "es": {
+          "name": "atención primaria de salud",
+          "description": "un centro de salud con un médico general o un enfermero al alcance de cada persona, el primer contacto para la mayoría de las enfermedades"
+        },
+        "zh": {
+          "name": "初级卫生保健",
+          "description": "每个人都能到达的、配有全科医生或护士的卫生中心，是大多数疾病的首诊之处"
+        },
+        "ar": {
+          "name": "رعاية صحية أولية",
+          "description": "مركز صحي فيه طبيب عام أو ممرض في متناول كل شخص، وهو أول نقطة اتصال لمعظم الأمراض"
+        }
+      }
     },
     {
       "name": "primary health care (health solution)",
       "from": "primary health care",
       "verb": "is a",
       "to": "health solution",
-      "description": "'primary health care' is one of the compared health solutions."
+      "description": "'primary health care' is one of the compared health solutions.",
+      "translations": {
+        "de": {
+          "name": "primäre Gesundheitsversorgung (Lösung für die Gesundheit)",
+          "description": "„primäre Gesundheitsversorgung“ ist eine der verglichenen Lösungen für die Gesundheit."
+        },
+        "it": {
+          "name": "assistenza sanitaria primaria (soluzione per la salute)",
+          "description": "«assistenza sanitaria primaria» è una delle soluzioni per la salute confrontate."
+        },
+        "fr": {
+          "name": "soins de santé primaires (solution pour la santé)",
+          "description": "« soins de santé primaires » est l'une des solutions pour la santé comparées."
+        },
+        "es": {
+          "name": "atención primaria de salud (solución para la salud)",
+          "description": "«atención primaria de salud» es una de las soluciones para la salud comparadas."
+        },
+        "zh": {
+          "name": "初级卫生保健（健康解决方案）",
+          "description": "“初级卫生保健”是所比较的健康解决方案之一。"
+        },
+        "ar": {
+          "name": "رعاية صحية أولية (حل الصحة)",
+          "description": "«رعاية صحية أولية» هو أحد حلول الصحة المقارنة."
+        }
+      }
     },
     {
       "name": "health workers",
       "from": "workers",
       "verb": "of",
-      "to": "health"
+      "to": "health",
+      "translations": {
+        "de": {
+          "name": "Gesundheitsfachkräfte"
+        },
+        "it": {
+          "name": "operatori sanitari"
+        },
+        "fr": {
+          "name": "agents de santé"
+        },
+        "es": {
+          "name": "agentes de salud"
+        },
+        "zh": {
+          "name": "卫生工作者"
+        },
+        "ar": {
+          "name": "عاملون صحيون"
+        }
+      }
     },
     {
       "name": "community health workers",
       "from": "health workers",
       "verb": "of",
       "to": "community",
-      "description": "trained local workers who visit the households, treat the common diseases and refer the severe cases"
+      "description": "trained local workers who visit the households, treat the common diseases and refer the severe cases",
+      "translations": {
+        "de": {
+          "name": "Gemeindegesundheitshelfer",
+          "description": "ausgebildete lokale Kräfte, die die Haushalte besuchen, die häufigen Krankheiten behandeln und die schweren Fälle überweisen"
+        },
+        "it": {
+          "name": "operatori sanitari di comunità",
+          "description": "operatori locali formati che visitano le famiglie, curano le malattie comuni e indirizzano altrove i casi gravi"
+        },
+        "fr": {
+          "name": "agents de santé communautaires",
+          "description": "des agents locaux formés qui visitent les ménages, traitent les maladies courantes et orientent les cas graves"
+        },
+        "es": {
+          "name": "agentes comunitarios de salud",
+          "description": "trabajadores locales capacitados que visitan los hogares, tratan las enfermedades comunes y derivan los casos graves"
+        },
+        "zh": {
+          "name": "社区卫生工作者",
+          "description": "受过培训的当地工作者，他们走访住户、治疗常见疾病并转诊重症病例"
+        },
+        "ar": {
+          "name": "عاملون صحيون مجتمعيون",
+          "description": "عاملون محليون مدرَّبون يزورون الأسر ويعالجون الأمراض الشائعة ويحيلون الحالات الخطيرة"
+        }
+      }
     },
     {
       "name": "community health workers (health solution)",
       "from": "community health workers",
       "verb": "is a",
       "to": "health solution",
-      "description": "'community health workers' is one of the compared health solutions."
+      "description": "'community health workers' is one of the compared health solutions.",
+      "translations": {
+        "de": {
+          "name": "Gemeindegesundheitshelfer (Lösung für die Gesundheit)",
+          "description": "„Gemeindegesundheitshelfer“ ist eine der verglichenen Lösungen für die Gesundheit."
+        },
+        "it": {
+          "name": "operatori sanitari di comunità (soluzione per la salute)",
+          "description": "«operatori sanitari di comunità» è una delle soluzioni per la salute confrontate."
+        },
+        "fr": {
+          "name": "agents de santé communautaires (solution pour la santé)",
+          "description": "« agents de santé communautaires » est l'une des solutions pour la santé comparées."
+        },
+        "es": {
+          "name": "agentes comunitarios de salud (solución para la salud)",
+          "description": "«agentes comunitarios de salud» es una de las soluciones para la salud comparadas."
+        },
+        "zh": {
+          "name": "社区卫生工作者（健康解决方案）",
+          "description": "“社区卫生工作者”是所比较的健康解决方案之一。"
+        },
+        "ar": {
+          "name": "عاملون صحيون مجتمعيون (حل الصحة)",
+          "description": "«عاملون صحيون مجتمعيون» هو أحد حلول الصحة المقارنة."
+        }
+      }
     },
     {
       "name": "health coverage",
       "from": "coverage",
       "verb": "of",
-      "to": "health"
+      "to": "health",
+      "translations": {
+        "de": {
+          "name": "Gesundheitsabsicherung"
+        },
+        "it": {
+          "name": "copertura sanitaria"
+        },
+        "fr": {
+          "name": "couverture sanitaire"
+        },
+        "es": {
+          "name": "cobertura sanitaria"
+        },
+        "zh": {
+          "name": "健康覆盖"
+        },
+        "ar": {
+          "name": "تغطية صحية"
+        }
+      }
     },
     {
       "name": "universal health coverage",
       "from": "health coverage",
       "verb": "kind of",
       "to": "universal",
-      "description": "public financing that gives every person access to the essential health services without out-of-pocket payments"
+      "description": "public financing that gives every person access to the essential health services without out-of-pocket payments",
+      "translations": {
+        "de": {
+          "name": "universelle Gesundheitsabsicherung",
+          "description": "öffentliche Finanzierung, die jeder Person Zugang zu den grundlegenden Gesundheitsleistungen ohne Selbstzahlungen gibt"
+        },
+        "it": {
+          "name": "copertura sanitaria universale",
+          "description": "finanziamento pubblico che dà a ogni persona l'accesso ai servizi sanitari essenziali senza pagamenti di tasca propria"
+        },
+        "fr": {
+          "name": "couverture sanitaire universelle",
+          "description": "un financement public qui donne à chaque personne accès aux services de santé essentiels sans paiements directs"
+        },
+        "es": {
+          "name": "cobertura sanitaria universal",
+          "description": "financiación pública que da a cada persona acceso a los servicios de salud esenciales sin pagos de bolsillo"
+        },
+        "zh": {
+          "name": "全民健康覆盖",
+          "description": "使每个人都能获得基本卫生服务而无需自付费用的公共筹资"
+        },
+        "ar": {
+          "name": "تغطية صحية شاملة",
+          "description": "تمويل عام يمنح كل شخص إمكانية الحصول على الخدمات الصحية الأساسية دون مدفوعات من الجيب"
+        }
+      }
     },
     {
       "name": "universal health coverage (health solution)",
       "from": "universal health coverage",
       "verb": "is a",
       "to": "health solution",
-      "description": "'universal health coverage' is one of the compared health solutions."
+      "description": "'universal health coverage' is one of the compared health solutions.",
+      "translations": {
+        "de": {
+          "name": "universelle Gesundheitsabsicherung (Lösung für die Gesundheit)",
+          "description": "„universelle Gesundheitsabsicherung“ ist eine der verglichenen Lösungen für die Gesundheit."
+        },
+        "it": {
+          "name": "copertura sanitaria universale (soluzione per la salute)",
+          "description": "«copertura sanitaria universale» è una delle soluzioni per la salute confrontate."
+        },
+        "fr": {
+          "name": "couverture sanitaire universelle (solution pour la santé)",
+          "description": "« couverture sanitaire universelle » est l'une des solutions pour la santé comparées."
+        },
+        "es": {
+          "name": "cobertura sanitaria universal (solución para la salud)",
+          "description": "«cobertura sanitaria universal» es una de las soluciones para la salud comparadas."
+        },
+        "zh": {
+          "name": "全民健康覆盖（健康解决方案）",
+          "description": "“全民健康覆盖”是所比较的健康解决方案之一。"
+        },
+        "ar": {
+          "name": "تغطية صحية شاملة (حل الصحة)",
+          "description": "«تغطية صحية شاملة» هو أحد حلول الصحة المقارنة."
+        }
+      }
     },
     {
       "name": "essential medicines",
       "from": "medicines",
       "verb": "kind of",
       "to": "essential",
-      "description": "a reliable supply of the WHO essential medicines at affordable generic prices in every health facility"
+      "description": "a reliable supply of the WHO essential medicines at affordable generic prices in every health facility",
+      "translations": {
+        "de": {
+          "name": "unentbehrliche Arzneimittel",
+          "description": "eine zuverlässige Versorgung mit den unentbehrlichen Arzneimitteln der WHO zu erschwinglichen Generikapreisen in jeder Gesundheitseinrichtung"
+        },
+        "it": {
+          "name": "medicinali essenziali",
+          "description": "un approvvigionamento affidabile dei medicinali essenziali dell'OMS a prezzi accessibili da generici in ogni struttura sanitaria"
+        },
+        "fr": {
+          "name": "médicaments essentiels",
+          "description": "un approvisionnement fiable en médicaments essentiels de l'OMS à des prix de génériques abordables dans chaque établissement de santé"
+        },
+        "es": {
+          "name": "medicamentos esenciales",
+          "description": "un suministro fiable de los medicamentos esenciales de la OMS a precios asequibles de genéricos en cada centro de salud"
+        },
+        "zh": {
+          "name": "基本药物",
+          "description": "在每个卫生机构以可负担的仿制药价格可靠供应世卫组织基本药物"
+        },
+        "ar": {
+          "name": "أدوية أساسية",
+          "description": "إمداد موثوق بالأدوية الأساسية لمنظمة الصحة العالمية بأسعار ميسورة للأدوية الجنيسة في كل مرفق صحي"
+        }
+      }
     },
     {
       "name": "essential medicines (health solution)",
       "from": "essential medicines",
       "verb": "is a",
       "to": "health solution",
-      "description": "'essential medicines' is one of the compared health solutions."
+      "description": "'essential medicines' is one of the compared health solutions.",
+      "translations": {
+        "de": {
+          "name": "unentbehrliche Arzneimittel (Lösung für die Gesundheit)",
+          "description": "„unentbehrliche Arzneimittel“ ist eine der verglichenen Lösungen für die Gesundheit."
+        },
+        "it": {
+          "name": "medicinali essenziali (soluzione per la salute)",
+          "description": "«medicinali essenziali» è una delle soluzioni per la salute confrontate."
+        },
+        "fr": {
+          "name": "médicaments essentiels (solution pour la santé)",
+          "description": "« médicaments essentiels » est l'une des solutions pour la santé comparées."
+        },
+        "es": {
+          "name": "medicamentos esenciales (solución para la salud)",
+          "description": "«medicamentos esenciales» es una de las soluciones para la salud comparadas."
+        },
+        "zh": {
+          "name": "基本药物（健康解决方案）",
+          "description": "“基本药物”是所比较的健康解决方案之一。"
+        },
+        "ar": {
+          "name": "أدوية أساسية (حل الصحة)",
+          "description": "«أدوية أساسية» هو أحد حلول الصحة المقارنة."
+        }
+      }
     },
     {
       "name": "health records",
       "from": "records",
       "verb": "of",
-      "to": "health"
+      "to": "health",
+      "translations": {
+        "de": {
+          "name": "Gesundheitsakten"
+        },
+        "it": {
+          "name": "cartelle sanitarie"
+        },
+        "fr": {
+          "name": "dossiers de santé"
+        },
+        "es": {
+          "name": "registros de salud"
+        },
+        "zh": {
+          "name": "健康档案"
+        },
+        "ar": {
+          "name": "سجلات صحية"
+        }
+      }
     },
     {
       "name": "digital health records",
       "from": "health records",
       "verb": "kind of",
       "to": "digital",
-      "description": "an electronic record per patient that every doctor can read with the consent of the patient"
+      "description": "an electronic record per patient that every doctor can read with the consent of the patient",
+      "translations": {
+        "de": {
+          "name": "digitale Gesundheitsakten",
+          "description": "eine elektronische Akte pro Patient, die jeder Arzt mit Zustimmung des Patienten lesen kann"
+        },
+        "it": {
+          "name": "cartelle sanitarie digitali",
+          "description": "una cartella elettronica per paziente che ogni medico può leggere con il consenso del paziente"
+        },
+        "fr": {
+          "name": "dossiers de santé numériques",
+          "description": "un dossier électronique par patient que chaque médecin peut lire avec le consentement du patient"
+        },
+        "es": {
+          "name": "registros de salud digitales",
+          "description": "un registro electrónico por paciente que cada médico puede leer con el consentimiento del paciente"
+        },
+        "zh": {
+          "name": "数字健康档案",
+          "description": "每位患者一份电子档案，每位医生经患者同意即可查阅"
+        },
+        "ar": {
+          "name": "سجلات صحية رقمية",
+          "description": "سجل إلكتروني لكل مريض يمكن لكل طبيب قراءته بموافقة المريض"
+        }
+      }
     },
     {
       "name": "digital health records (health solution)",
       "from": "digital health records",
       "verb": "is a",
       "to": "health solution",
-      "description": "'digital health records' is one of the compared health solutions."
+      "description": "'digital health records' is one of the compared health solutions.",
+      "translations": {
+        "de": {
+          "name": "digitale Gesundheitsakten (Lösung für die Gesundheit)",
+          "description": "„digitale Gesundheitsakten“ ist eine der verglichenen Lösungen für die Gesundheit."
+        },
+        "it": {
+          "name": "cartelle sanitarie digitali (soluzione per la salute)",
+          "description": "«cartelle sanitarie digitali» è una delle soluzioni per la salute confrontate."
+        },
+        "fr": {
+          "name": "dossiers de santé numériques (solution pour la santé)",
+          "description": "« dossiers de santé numériques » est l'une des solutions pour la santé comparées."
+        },
+        "es": {
+          "name": "registros de salud digitales (solución para la salud)",
+          "description": "«registros de salud digitales» es una de las soluciones para la salud comparadas."
+        },
+        "zh": {
+          "name": "数字健康档案（健康解决方案）",
+          "description": "“数字健康档案”是所比较的健康解决方案之一。"
+        },
+        "ar": {
+          "name": "سجلات صحية رقمية (حل الصحة)",
+          "description": "«سجلات صحية رقمية» هو أحد حلول الصحة المقارنة."
+        }
+      }
     },
     {
       "name": "pandemic preparedness",
       "from": "preparedness",
       "verb": "of",
       "to": "pandemic",
-      "description": "disease surveillance, labs, stockpiles and fast vaccine production to stop an outbreak before it spreads"
+      "description": "disease surveillance, labs, stockpiles and fast vaccine production to stop an outbreak before it spreads",
+      "translations": {
+        "de": {
+          "name": "Pandemievorsorge",
+          "description": "Krankheitsüberwachung, Labore, Vorräte und schnelle Impfstoffproduktion, um einen Ausbruch zu stoppen, bevor er sich ausbreitet"
+        },
+        "it": {
+          "name": "preparazione alle pandemie",
+          "description": "sorveglianza delle malattie, laboratori, scorte e produzione rapida di vaccini per fermare un focolaio prima che si diffonda"
+        },
+        "fr": {
+          "name": "préparation aux pandémies",
+          "description": "la surveillance des maladies, des laboratoires, des stocks et une production rapide de vaccins pour arrêter une flambée avant qu'elle ne se propage"
+        },
+        "es": {
+          "name": "preparación ante pandemias",
+          "description": "vigilancia de enfermedades, laboratorios, reservas y producción rápida de vacunas para detener un brote antes de que se propague"
+        },
+        "zh": {
+          "name": "大流行防范",
+          "description": "疾病监测、实验室、物资储备和快速疫苗生产，以在疫情扩散之前加以遏制"
+        },
+        "ar": {
+          "name": "التأهب للجوائح",
+          "description": "ترصد الأمراض والمختبرات والمخزونات والإنتاج السريع للقاحات لوقف تفشٍّ قبل أن ينتشر"
+        }
+      }
     },
     {
       "name": "pandemic preparedness (health solution)",
       "from": "pandemic preparedness",
       "verb": "is a",
       "to": "health solution",
-      "description": "'pandemic preparedness' is one of the compared health solutions."
+      "description": "'pandemic preparedness' is one of the compared health solutions.",
+      "translations": {
+        "de": {
+          "name": "Pandemievorsorge (Lösung für die Gesundheit)",
+          "description": "„Pandemievorsorge“ ist eine der verglichenen Lösungen für die Gesundheit."
+        },
+        "it": {
+          "name": "preparazione alle pandemie (soluzione per la salute)",
+          "description": "«preparazione alle pandemie» è una delle soluzioni per la salute confrontate."
+        },
+        "fr": {
+          "name": "préparation aux pandémies (solution pour la santé)",
+          "description": "« préparation aux pandémies » est l'une des solutions pour la santé comparées."
+        },
+        "es": {
+          "name": "preparación ante pandemias (solución para la salud)",
+          "description": "«preparación ante pandemias» es una de las soluciones para la salud comparadas."
+        },
+        "zh": {
+          "name": "大流行防范（健康解决方案）",
+          "description": "“大流行防范”是所比较的健康解决方案之一。"
+        },
+        "ar": {
+          "name": "التأهب للجوائح (حل الصحة)",
+          "description": "«التأهب للجوائح» هو أحد حلول الصحة المقارنة."
+        }
+      }
     },
     {
       "name": "antibiotic stewardship",
       "from": "stewardship",
       "verb": "of",
       "to": "antibiotic",
-      "description": "rules for the prudent use of antibiotics in humans and animals, rapid diagnostics and incentives for new antibiotics"
+      "description": "rules for the prudent use of antibiotics in humans and animals, rapid diagnostics and incentives for new antibiotics",
+      "translations": {
+        "de": {
+          "name": "verantwortungsvoller Umgang mit Antibiotika",
+          "description": "Regeln für den umsichtigen Einsatz von Antibiotika bei Menschen und Tieren, Schnelldiagnostik und Anreize für neue Antibiotika"
+        },
+        "it": {
+          "name": "gestione responsabile degli antibiotici",
+          "description": "regole per l'uso prudente degli antibiotici negli esseri umani e negli animali, diagnostica rapida e incentivi per nuovi antibiotici"
+        },
+        "fr": {
+          "name": "bon usage des antibiotiques",
+          "description": "des règles pour l'usage prudent des antibiotiques chez l'homme et l'animal, des diagnostics rapides et des incitations pour de nouveaux antibiotiques"
+        },
+        "es": {
+          "name": "uso responsable de los antibióticos",
+          "description": "normas para el uso prudente de los antibióticos en personas y animales, diagnóstico rápido e incentivos para nuevos antibióticos"
+        },
+        "zh": {
+          "name": "抗生素合理管理",
+          "description": "关于在人类和动物中审慎使用抗生素的规则、快速诊断以及对新抗生素的激励"
+        },
+        "ar": {
+          "name": "الإشراف على المضادات الحيوية",
+          "description": "قواعد للاستخدام الحكيم للمضادات الحيوية لدى البشر والحيوانات، وتشخيص سريع، وحوافز للمضادات الحيوية الجديدة"
+        }
+      }
     },
     {
       "name": "antibiotic stewardship (health solution)",
       "from": "antibiotic stewardship",
       "verb": "is a",
       "to": "health solution",
-      "description": "'antibiotic stewardship' is one of the compared health solutions."
+      "description": "'antibiotic stewardship' is one of the compared health solutions.",
+      "translations": {
+        "de": {
+          "name": "verantwortungsvoller Umgang mit Antibiotika (Lösung für die Gesundheit)",
+          "description": "„verantwortungsvoller Umgang mit Antibiotika“ ist eine der verglichenen Lösungen für die Gesundheit."
+        },
+        "it": {
+          "name": "gestione responsabile degli antibiotici (soluzione per la salute)",
+          "description": "«gestione responsabile degli antibiotici» è una delle soluzioni per la salute confrontate."
+        },
+        "fr": {
+          "name": "bon usage des antibiotiques (solution pour la santé)",
+          "description": "« bon usage des antibiotiques » est l'une des solutions pour la santé comparées."
+        },
+        "es": {
+          "name": "uso responsable de los antibióticos (solución para la salud)",
+          "description": "«uso responsable de los antibióticos» es una de las soluciones para la salud comparadas."
+        },
+        "zh": {
+          "name": "抗生素合理管理（健康解决方案）",
+          "description": "“抗生素合理管理”是所比较的健康解决方案之一。"
+        },
+        "ar": {
+          "name": "الإشراف على المضادات الحيوية (حل الصحة)",
+          "description": "«الإشراف على المضادات الحيوية» هو أحد حلول الصحة المقارنة."
+        }
+      }
     },
     {
       "name": "medical research",
       "from": "research",
       "verb": "kind of",
       "to": "medical",
-      "description": "public funding of research into new drugs, vaccines and diagnostics, also for the neglected diseases, with open results"
+      "description": "public funding of research into new drugs, vaccines and diagnostics, also for the neglected diseases, with open results",
+      "translations": {
+        "de": {
+          "name": "medizinische Forschung",
+          "description": "öffentliche Finanzierung der Forschung an neuen Medikamenten, Impfstoffen und Diagnostika, auch für die vernachlässigten Krankheiten, mit offenen Ergebnissen"
+        },
+        "it": {
+          "name": "ricerca medica",
+          "description": "finanziamento pubblico della ricerca su nuovi farmaci, vaccini e strumenti diagnostici, anche per le malattie trascurate, con risultati aperti"
+        },
+        "fr": {
+          "name": "recherche médicale",
+          "description": "un financement public de la recherche sur de nouveaux médicaments, vaccins et diagnostics, aussi pour les maladies négligées, avec des résultats ouverts"
+        },
+        "es": {
+          "name": "investigación médica",
+          "description": "financiación pública de la investigación en nuevos medicamentos, vacunas y diagnósticos, también para las enfermedades desatendidas, con resultados abiertos"
+        },
+        "zh": {
+          "name": "医学研究",
+          "description": "公共资助新药、疫苗和诊断方法的研究，也包括被忽视的疾病，研究结果公开"
+        },
+        "ar": {
+          "name": "بحث طبي",
+          "description": "تمويل عام للبحث في الأدوية واللقاحات ووسائل التشخيص الجديدة، بما في ذلك الأمراض المهملة، مع نتائج مفتوحة"
+        }
+      }
     },
     {
       "name": "medical research (health solution)",
       "from": "medical research",
       "verb": "is a",
       "to": "health solution",
-      "description": "'medical research' is one of the compared health solutions."
+      "description": "'medical research' is one of the compared health solutions.",
+      "translations": {
+        "de": {
+          "name": "medizinische Forschung (Lösung für die Gesundheit)",
+          "description": "„medizinische Forschung“ ist eine der verglichenen Lösungen für die Gesundheit."
+        },
+        "it": {
+          "name": "ricerca medica (soluzione per la salute)",
+          "description": "«ricerca medica» è una delle soluzioni per la salute confrontate."
+        },
+        "fr": {
+          "name": "recherche médicale (solution pour la santé)",
+          "description": "« recherche médicale » est l'une des solutions pour la santé comparées."
+        },
+        "es": {
+          "name": "investigación médica (solución para la salud)",
+          "description": "«investigación médica» es una de las soluciones para la salud comparadas."
+        },
+        "zh": {
+          "name": "医学研究（健康解决方案）",
+          "description": "“医学研究”是所比较的健康解决方案之一。"
+        },
+        "ar": {
+          "name": "بحث طبي (حل الصحة)",
+          "description": "«بحث طبي» هو أحد حلول الصحة المقارنة."
+        }
+      }
     },
     {
       "name": "clean air",
       "from": "air",
       "verb": "kind of",
       "to": "clean",
-      "description": "limits for the fine particles of traffic, industry and power plants that meet the WHO air quality guideline"
+      "description": "limits for the fine particles of traffic, industry and power plants that meet the WHO air quality guideline",
+      "translations": {
+        "de": {
+          "name": "saubere Luft",
+          "description": "Grenzwerte für den Feinstaub aus Verkehr, Industrie und Kraftwerken, die die Luftqualitätsleitlinie der WHO einhalten"
+        },
+        "it": {
+          "name": "aria pulita",
+          "description": "limiti per le particelle fini del traffico, dell'industria e delle centrali elettriche che rispettano la linea guida dell'OMS sulla qualità dell'aria"
+        },
+        "fr": {
+          "name": "air pur",
+          "description": "des limites pour les particules fines du trafic, de l'industrie et des centrales électriques qui respectent la ligne directrice de l'OMS sur la qualité de l'air"
+        },
+        "es": {
+          "name": "aire limpio",
+          "description": "límites para las partículas finas del tráfico, la industria y las centrales eléctricas que cumplen la directriz de la OMS sobre la calidad del aire"
+        },
+        "zh": {
+          "name": "清洁空气",
+          "description": "对交通、工业和发电厂的细颗粒物设定符合世卫组织空气质量指南的限值"
+        },
+        "ar": {
+          "name": "هواء نظيف",
+          "description": "حدود للجسيمات الدقيقة الصادرة عن حركة المرور والصناعة ومحطات الطاقة تفي بالمبدأ التوجيهي لمنظمة الصحة العالمية بشأن جودة الهواء"
+        }
+      }
     },
     {
       "name": "clean air (health solution)",
       "from": "clean air",
       "verb": "is a",
       "to": "health solution",
-      "description": "'clean air' is one of the compared health solutions."
+      "description": "'clean air' is one of the compared health solutions.",
+      "translations": {
+        "de": {
+          "name": "saubere Luft (Lösung für die Gesundheit)",
+          "description": "„saubere Luft“ ist eine der verglichenen Lösungen für die Gesundheit."
+        },
+        "it": {
+          "name": "aria pulita (soluzione per la salute)",
+          "description": "«aria pulita» è una delle soluzioni per la salute confrontate."
+        },
+        "fr": {
+          "name": "air pur (solution pour la santé)",
+          "description": "« air pur » est l'une des solutions pour la santé comparées."
+        },
+        "es": {
+          "name": "aire limpio (solución para la salud)",
+          "description": "«aire limpio» es una de las soluciones para la salud comparadas."
+        },
+        "zh": {
+          "name": "清洁空气（健康解决方案）",
+          "description": "“清洁空气”是所比较的健康解决方案之一。"
+        },
+        "ar": {
+          "name": "هواء نظيف (حل الصحة)",
+          "description": "«هواء نظيف» هو أحد حلول الصحة المقارنة."
+        }
+      }
     },
     {
       "name": "clean cooking",
       "from": "cooking",
       "verb": "kind of",
       "to": "clean",
-      "description": "gas, electric or improved stoves for the households that still cook on wood, charcoal or dung"
+      "description": "gas, electric or improved stoves for the households that still cook on wood, charcoal or dung",
+      "translations": {
+        "de": {
+          "name": "sauberes Kochen",
+          "description": "Gas-, Elektro- oder verbesserte Herde für die Haushalte, die noch mit Holz, Holzkohle oder Dung kochen"
+        },
+        "it": {
+          "name": "cottura pulita",
+          "description": "fornelli a gas, elettrici o migliorati per le famiglie che cucinano ancora con legna, carbone di legna o sterco"
+        },
+        "fr": {
+          "name": "cuisson propre",
+          "description": "des cuisinières à gaz, électriques ou améliorées pour les ménages qui cuisinent encore au bois, au charbon de bois ou à la bouse"
+        },
+        "es": {
+          "name": "cocción limpia",
+          "description": "cocinas de gas, eléctricas o mejoradas para los hogares que todavía cocinan con leña, carbón vegetal o estiércol"
+        },
+        "zh": {
+          "name": "清洁烹饪",
+          "description": "为仍使用木柴、木炭或粪便做饭的家庭提供的燃气炉、电炉或改良炉灶"
+        },
+        "ar": {
+          "name": "طهي نظيف",
+          "description": "مواقد غاز أو كهربائية أو محسنة للأسر التي لا تزال تطهو بالحطب أو الفحم النباتي أو الروث"
+        }
+      }
     },
     {
       "name": "clean cooking (health solution)",
       "from": "clean cooking",
       "verb": "is a",
       "to": "health solution",
-      "description": "'clean cooking' is one of the compared health solutions."
+      "description": "'clean cooking' is one of the compared health solutions.",
+      "translations": {
+        "de": {
+          "name": "sauberes Kochen (Lösung für die Gesundheit)",
+          "description": "„sauberes Kochen“ ist eine der verglichenen Lösungen für die Gesundheit."
+        },
+        "it": {
+          "name": "cottura pulita (soluzione per la salute)",
+          "description": "«cottura pulita» è una delle soluzioni per la salute confrontate."
+        },
+        "fr": {
+          "name": "cuisson propre (solution pour la santé)",
+          "description": "« cuisson propre » est l'une des solutions pour la santé comparées."
+        },
+        "es": {
+          "name": "cocción limpia (solución para la salud)",
+          "description": "«cocción limpia» es una de las soluciones para la salud comparadas."
+        },
+        "zh": {
+          "name": "清洁烹饪（健康解决方案）",
+          "description": "“清洁烹饪”是所比较的健康解决方案之一。"
+        },
+        "ar": {
+          "name": "طهي نظيف (حل الصحة)",
+          "description": "«طهي نظيف» هو أحد حلول الصحة المقارنة."
+        }
+      }
     },
     {
       "name": "lead elimination",
       "from": "elimination",
       "verb": "of",
       "to": "lead",
-      "description": "the end of lead in paint, pipes, spices and cookware and safe recycling of lead batteries"
+      "description": "the end of lead in paint, pipes, spices and cookware and safe recycling of lead batteries",
+      "translations": {
+        "de": {
+          "name": "Bleieliminierung",
+          "description": "das Ende von Blei in Farben, Rohren, Gewürzen und Kochgeschirr und sicheres Recycling von Bleibatterien"
+        },
+        "it": {
+          "name": "eliminazione del piombo",
+          "description": "la fine del piombo nelle vernici, nelle tubature, nelle spezie e nelle stoviglie e il riciclaggio sicuro delle batterie al piombo"
+        },
+        "fr": {
+          "name": "élimination du plomb",
+          "description": "la fin du plomb dans la peinture, les canalisations, les épices et les ustensiles de cuisine et le recyclage sûr des batteries au plomb"
+        },
+        "es": {
+          "name": "eliminación del plomo",
+          "description": "el fin del plomo en la pintura, las tuberías, las especias y los utensilios de cocina y el reciclaje seguro de las baterías de plomo"
+        },
+        "zh": {
+          "name": "铅消除",
+          "description": "终结油漆、管道、香料和炊具中的铅，并安全回收铅蓄电池"
+        },
+        "ar": {
+          "name": "التخلص من الرصاص",
+          "description": "إنهاء وجود الرصاص في الطلاء والأنابيب والتوابل وأواني الطهي وإعادة التدوير الآمن لبطاريات الرصاص"
+        }
+      }
     },
     {
       "name": "lead elimination (health solution)",
       "from": "lead elimination",
       "verb": "is a",
       "to": "health solution",
-      "description": "'lead elimination' is one of the compared health solutions."
+      "description": "'lead elimination' is one of the compared health solutions.",
+      "translations": {
+        "de": {
+          "name": "Bleieliminierung (Lösung für die Gesundheit)",
+          "description": "„Bleieliminierung“ ist eine der verglichenen Lösungen für die Gesundheit."
+        },
+        "it": {
+          "name": "eliminazione del piombo (soluzione per la salute)",
+          "description": "«eliminazione del piombo» è una delle soluzioni per la salute confrontate."
+        },
+        "fr": {
+          "name": "élimination du plomb (solution pour la santé)",
+          "description": "« élimination du plomb » est l'une des solutions pour la santé comparées."
+        },
+        "es": {
+          "name": "eliminación del plomo (solución para la salud)",
+          "description": "«eliminación del plomo» es una de las soluciones para la salud comparadas."
+        },
+        "zh": {
+          "name": "铅消除（健康解决方案）",
+          "description": "“铅消除”是所比较的健康解决方案之一。"
+        },
+        "ar": {
+          "name": "التخلص من الرصاص (حل الصحة)",
+          "description": "«التخلص من الرصاص» هو أحد حلول الصحة المقارنة."
+        }
+      }
     },
     {
       "name": "clean water",
@@ -831,35 +3129,165 @@
       "from": "clean water",
       "verb": "is a",
       "to": "health solution",
-      "description": "'clean water' is one of the compared health solutions."
+      "description": "'clean water' is one of the compared health solutions.",
+      "translations": {
+        "de": {
+          "name": "sauberes Wasser (Lösung für die Gesundheit)",
+          "description": "„sauberes Wasser“ ist eine der verglichenen Lösungen für die Gesundheit."
+        },
+        "it": {
+          "name": "acqua pulita (soluzione per la salute)",
+          "description": "«acqua pulita» è una delle soluzioni per la salute confrontate."
+        },
+        "fr": {
+          "name": "eau propre (solution pour la santé)",
+          "description": "« eau propre » est l'une des solutions pour la santé comparées."
+        },
+        "es": {
+          "name": "agua limpia (solución para la salud)",
+          "description": "«agua limpia» es una de las soluciones para la salud comparadas."
+        },
+        "zh": {
+          "name": "清洁水（健康解决方案）",
+          "description": "“清洁水”是所比较的健康解决方案之一。"
+        },
+        "ar": {
+          "name": "مياه نظيفة (حل الصحة)",
+          "description": "«مياه نظيفة» هو أحد حلول الصحة المقارنة."
+        }
+      }
     },
     {
       "name": "road safety",
       "from": "safety",
       "verb": "of",
       "to": "road",
-      "description": "speed limits, helmet and seat belt laws, safe road design and enforcement"
+      "description": "speed limits, helmet and seat belt laws, safe road design and enforcement",
+      "translations": {
+        "de": {
+          "name": "Verkehrssicherheit",
+          "description": "Tempolimits, Gesetze zur Helm- und Gurtpflicht, sichere Straßengestaltung und Durchsetzung"
+        },
+        "it": {
+          "name": "sicurezza stradale",
+          "description": "limiti di velocità, leggi sul casco e sulle cinture di sicurezza, progettazione sicura delle strade e controllo del rispetto delle norme"
+        },
+        "fr": {
+          "name": "sécurité routière",
+          "description": "des limitations de vitesse, des lois sur le casque et la ceinture de sécurité, une conception sûre des routes et le contrôle de leur application"
+        },
+        "es": {
+          "name": "seguridad vial",
+          "description": "límites de velocidad, leyes sobre el casco y el cinturón de seguridad, diseño vial seguro y su aplicación"
+        },
+        "zh": {
+          "name": "道路安全",
+          "description": "限速、头盔和安全带法规、安全的道路设计以及执法"
+        },
+        "ar": {
+          "name": "سلامة الطرق",
+          "description": "حدود السرعة وقوانين الخوذة وحزام الأمان والتصميم الآمن للطرق وإنفاذ القوانين"
+        }
+      }
     },
     {
       "name": "road safety (health solution)",
       "from": "road safety",
       "verb": "is a",
       "to": "health solution",
-      "description": "'road safety' is one of the compared health solutions."
+      "description": "'road safety' is one of the compared health solutions.",
+      "translations": {
+        "de": {
+          "name": "Verkehrssicherheit (Lösung für die Gesundheit)",
+          "description": "„Verkehrssicherheit“ ist eine der verglichenen Lösungen für die Gesundheit."
+        },
+        "it": {
+          "name": "sicurezza stradale (soluzione per la salute)",
+          "description": "«sicurezza stradale» è una delle soluzioni per la salute confrontate."
+        },
+        "fr": {
+          "name": "sécurité routière (solution pour la santé)",
+          "description": "« sécurité routière » est l'une des solutions pour la santé comparées."
+        },
+        "es": {
+          "name": "seguridad vial (solución para la salud)",
+          "description": "«seguridad vial» es una de las soluciones para la salud comparadas."
+        },
+        "zh": {
+          "name": "道路安全（健康解决方案）",
+          "description": "“道路安全”是所比较的健康解决方案之一。"
+        },
+        "ar": {
+          "name": "سلامة الطرق (حل الصحة)",
+          "description": "«سلامة الطرق» هو أحد حلول الصحة المقارنة."
+        }
+      }
     },
     {
       "name": "health literacy",
       "from": "literacy",
       "verb": "of",
       "to": "health",
-      "description": "school lessons and public information that enable people to understand and act on health information"
+      "description": "school lessons and public information that enable people to understand and act on health information",
+      "translations": {
+        "de": {
+          "name": "Gesundheitskompetenz",
+          "description": "Schulunterricht und öffentliche Information, die Menschen befähigen, Gesundheitsinformationen zu verstehen und danach zu handeln"
+        },
+        "it": {
+          "name": "alfabetizzazione sanitaria",
+          "description": "lezioni scolastiche e informazione pubblica che consentono alle persone di comprendere le informazioni sanitarie e di agire di conseguenza"
+        },
+        "fr": {
+          "name": "littératie en santé",
+          "description": "des cours à l'école et une information publique qui permettent aux gens de comprendre les informations de santé et d'agir en conséquence"
+        },
+        "es": {
+          "name": "alfabetización sanitaria",
+          "description": "clases escolares e información pública que permiten a las personas entender la información sanitaria y actuar en consecuencia"
+        },
+        "zh": {
+          "name": "健康素养",
+          "description": "使人们能够理解健康信息并据此采取行动的学校课程和公共信息"
+        },
+        "ar": {
+          "name": "ثقافة صحية",
+          "description": "دروس مدرسية ومعلومات عامة تمكّن الناس من فهم المعلومات الصحية والتصرف بناءً عليها"
+        }
+      }
     },
     {
       "name": "health literacy (health solution)",
       "from": "health literacy",
       "verb": "is a",
       "to": "health solution",
-      "description": "'health literacy' is one of the compared health solutions."
+      "description": "'health literacy' is one of the compared health solutions.",
+      "translations": {
+        "de": {
+          "name": "Gesundheitskompetenz (Lösung für die Gesundheit)",
+          "description": "„Gesundheitskompetenz“ ist eine der verglichenen Lösungen für die Gesundheit."
+        },
+        "it": {
+          "name": "alfabetizzazione sanitaria (soluzione per la salute)",
+          "description": "«alfabetizzazione sanitaria» è una delle soluzioni per la salute confrontate."
+        },
+        "fr": {
+          "name": "littératie en santé (solution pour la santé)",
+          "description": "« littératie en santé » est l'une des solutions pour la santé comparées."
+        },
+        "es": {
+          "name": "alfabetización sanitaria (solución para la salud)",
+          "description": "«alfabetización sanitaria» es una de las soluciones para la salud comparadas."
+        },
+        "zh": {
+          "name": "健康素养（健康解决方案）",
+          "description": "“健康素养”是所比较的健康解决方案之一。"
+        },
+        "ar": {
+          "name": "ثقافة صحية (حل الصحة)",
+          "description": "«ثقافة صحية» هو أحد حلول الصحة المقارنة."
+        }
+      }
     },
     {
       "name": "billion USD",
@@ -960,31 +3388,137 @@
       "description": "the own columns of the table of the health solutions",
       "from": "health solution",
       "verb": "has a",
-      "to": "table column"
+      "to": "table column",
+      "translations": {
+        "de": {
+          "name": "Spalten der Lösungen für die Gesundheit",
+          "description": "die eigenen Spalten der Tabelle der Lösungen für die Gesundheit"
+        },
+        "it": {
+          "name": "colonne delle soluzioni per la salute",
+          "description": "le colonne proprie della tabella delle soluzioni per la salute"
+        },
+        "fr": {
+          "name": "colonnes des solutions pour la santé",
+          "description": "les colonnes propres au tableau des solutions pour la santé"
+        },
+        "es": {
+          "name": "columnas de las soluciones para la salud",
+          "description": "las columnas propias de la tabla de las soluciones para la salud"
+        },
+        "zh": {
+          "name": "健康解决方案列",
+          "description": "健康解决方案表格的专属列"
+        },
+        "ar": {
+          "name": "أعمدة حلول الصحة",
+          "description": "الأعمدة الخاصة بجدول حلول الصحة"
+        }
+      }
     },
     {
       "name": "health solution columns solution",
       "from": "health solution columns",
       "verb": "has a",
-      "to": "solution"
+      "to": "solution",
+      "translations": {
+        "de": {
+          "name": "Spalte Lösung der Lösungen für die Gesundheit"
+        },
+        "it": {
+          "name": "colonna soluzione delle soluzioni per la salute"
+        },
+        "fr": {
+          "name": "colonne solution des solutions pour la santé"
+        },
+        "es": {
+          "name": "columna solución de las soluciones para la salud"
+        },
+        "zh": {
+          "name": "健康解决方案的解决方案列"
+        },
+        "ar": {
+          "name": "عمود الحل لحلول الصحة"
+        }
+      }
     },
     {
       "name": "health solution columns loss reduction",
       "from": "health solution columns",
       "verb": "has a",
-      "to": "loss reduction in percent"
+      "to": "loss reduction in percent",
+      "translations": {
+        "de": {
+          "name": "Spalte Verlustreduktion der Lösungen für die Gesundheit"
+        },
+        "it": {
+          "name": "colonna riduzione della perdita delle soluzioni per la salute"
+        },
+        "fr": {
+          "name": "colonne réduction de la perte des solutions pour la santé"
+        },
+        "es": {
+          "name": "columna reducción de la pérdida de las soluciones para la salud"
+        },
+        "zh": {
+          "name": "健康解决方案的损失削减列"
+        },
+        "ar": {
+          "name": "عمود تخفيض الخسارة لحلول الصحة"
+        }
+      }
     },
     {
       "name": "health solution columns potential gain in htp",
       "from": "health solution columns",
       "verb": "has a",
-      "to": "potential gain in htp"
+      "to": "potential gain in htp",
+      "translations": {
+        "de": {
+          "name": "Spalte potenzieller Gewinn in htp der Lösungen für die Gesundheit"
+        },
+        "it": {
+          "name": "colonna guadagno potenziale in htp delle soluzioni per la salute"
+        },
+        "fr": {
+          "name": "colonne gain potentiel en htp des solutions pour la santé"
+        },
+        "es": {
+          "name": "columna ganancia potencial en htp de las soluciones para la salud"
+        },
+        "zh": {
+          "name": "健康解决方案的以 htp 计潜在增益列"
+        },
+        "ar": {
+          "name": "عمود الكسب المحتمل بـ htp لحلول الصحة"
+        }
+      }
     },
     {
       "name": "health solution columns initial effort",
       "from": "health solution columns",
       "verb": "has a",
-      "to": "initial effort in person year"
+      "to": "initial effort in person year",
+      "translations": {
+        "de": {
+          "name": "Spalte Anfangsaufwand der Lösungen für die Gesundheit"
+        },
+        "it": {
+          "name": "colonna sforzo iniziale delle soluzioni per la salute"
+        },
+        "fr": {
+          "name": "colonne effort initial des solutions pour la santé"
+        },
+        "es": {
+          "name": "columna esfuerzo inicial de las soluciones para la salud"
+        },
+        "zh": {
+          "name": "健康解决方案的初始工作量列"
+        },
+        "ar": {
+          "name": "عمود الجهد الأولي لحلول الصحة"
+        }
+      }
     },
     {
       "from": "health solution columns loss reduction",
@@ -1011,13 +3545,59 @@
       "description": "the own default sorting of the table of the health solutions, the biggest potential gain on top",
       "from": "health solution",
       "verb": "has a",
-      "to": "table sort"
+      "to": "table sort",
+      "translations": {
+        "de": {
+          "name": "Sortierung der Lösungen für die Gesundheit",
+          "description": "die eigene Standardsortierung der Tabelle der Lösungen für die Gesundheit, der größte potenzielle Gewinn oben"
+        },
+        "it": {
+          "name": "ordinamento delle soluzioni per la salute",
+          "description": "l'ordinamento predefinito proprio della tabella delle soluzioni per la salute, con il guadagno potenziale maggiore in cima"
+        },
+        "fr": {
+          "name": "tri des solutions pour la santé",
+          "description": "le tri par défaut propre au tableau des solutions pour la santé, le plus grand gain potentiel en haut"
+        },
+        "es": {
+          "name": "ordenación de las soluciones para la salud",
+          "description": "la ordenación predeterminada propia de la tabla de las soluciones para la salud, con la mayor ganancia potencial arriba"
+        },
+        "zh": {
+          "name": "健康解决方案排序",
+          "description": "健康解决方案表格的专属默认排序，潜在增益最大者位于顶部"
+        },
+        "ar": {
+          "name": "فرز حلول الصحة",
+          "description": "الفرز الافتراضي الخاص بجدول حلول الصحة، مع أكبر كسب محتمل في الأعلى"
+        }
+      }
     },
     {
       "name": "health solution sort numeric descending of potential gain in htp",
       "from": "health solution sort",
       "verb": "has a",
-      "to": "numeric descending of potential gain in htp"
+      "to": "numeric descending of potential gain in htp",
+      "translations": {
+        "de": {
+          "name": "Sortierung der Lösungen für die Gesundheit numerisch absteigend nach potenziellem Gewinn in htp"
+        },
+        "it": {
+          "name": "ordinamento delle soluzioni per la salute numerico decrescente per guadagno potenziale in htp"
+        },
+        "fr": {
+          "name": "tri des solutions pour la santé numérique décroissant selon le gain potentiel en htp"
+        },
+        "es": {
+          "name": "ordenación de las soluciones para la salud numérica descendente por ganancia potencial en htp"
+        },
+        "zh": {
+          "name": "健康解决方案按以 htp 计潜在增益数值降序排序"
+        },
+        "ar": {
+          "name": "فرز تنازلي رقمي لحلول الصحة حسب الكسب المحتمل بـ htp"
+        }
+      }
     }
   ],
   "formulas": [
@@ -1075,42 +3655,250 @@
     {
       "name": "Bhatt et al. 2015",
       "description": "Bhatt et al. (2015) The effect of malaria control on Plasmodium falciparum in Africa between 2000 and 2015",
-      "doi": "10.1038/nature15535"
+      "doi": "10.1038/nature15535",
+      "translations": {
+        "de": {
+          "name": "Bhatt et al. 2015",
+          "description": "Bhatt et al. (2015) Die Wirkung der Malariabekämpfung auf Plasmodium falciparum in Afrika zwischen 2000 und 2015"
+        },
+        "it": {
+          "name": "Bhatt et al. 2015",
+          "description": "Bhatt et al. (2015) L'effetto del controllo della malaria su Plasmodium falciparum in Africa tra il 2000 e il 2015"
+        },
+        "fr": {
+          "name": "Bhatt et al. 2015",
+          "description": "Bhatt et al. (2015) L'effet de la lutte contre le paludisme sur Plasmodium falciparum en Afrique entre 2000 et 2015"
+        },
+        "es": {
+          "name": "Bhatt et al. 2015",
+          "description": "Bhatt et al. (2015) El efecto del control de la malaria sobre Plasmodium falciparum en África entre 2000 y 2015"
+        },
+        "zh": {
+          "name": "Bhatt et al. 2015",
+          "description": "Bhatt et al. (2015) 2000 年至 2015 年间疟疾控制对非洲恶性疟原虫的影响"
+        },
+        "ar": {
+          "name": "Bhatt et al. 2015",
+          "description": "Bhatt et al. (2015) أثر مكافحة الملاريا على المتصورة المنجلية في أفريقيا بين عامي 2000 و2015"
+        }
+      }
     },
     {
       "name": "Brisson et al. 2020",
       "description": "Brisson et al. (2020) Impact of HPV vaccination and cervical screening on cervical cancer elimination: a comparative modelling analysis in 78 low-income and lower-middle-income countries",
-      "doi": "10.1016/S0140-6736(20)30068-4"
+      "doi": "10.1016/S0140-6736(20)30068-4",
+      "translations": {
+        "de": {
+          "name": "Brisson et al. 2020",
+          "description": "Brisson et al. (2020) Auswirkung der HPV-Impfung und des Gebärmutterhalskrebs-Screenings auf die Eliminierung von Gebärmutterhalskrebs: eine vergleichende Modellierungsanalyse in 78 Ländern mit niedrigem und unterem mittlerem Einkommen"
+        },
+        "it": {
+          "name": "Brisson et al. 2020",
+          "description": "Brisson et al. (2020) Impatto della vaccinazione contro l'HPV e dello screening cervicale sull'eliminazione del cancro del collo dell'utero: un'analisi comparativa di modellizzazione in 78 paesi a basso reddito e a reddito medio-basso"
+        },
+        "fr": {
+          "name": "Brisson et al. 2020",
+          "description": "Brisson et al. (2020) Impact de la vaccination contre les HPV et du dépistage du cancer du col sur l'élimination du cancer du col de l'utérus : une analyse de modélisation comparative dans 78 pays à revenu faible et à revenu intermédiaire de la tranche inférieure"
+        },
+        "es": {
+          "name": "Brisson et al. 2020",
+          "description": "Brisson et al. (2020) Impacto de la vacunación contra el VPH y del cribado cervical en la eliminación del cáncer de cuello uterino: un análisis comparativo de modelización en 78 países de ingreso bajo y de ingreso mediano bajo"
+        },
+        "zh": {
+          "name": "Brisson et al. 2020",
+          "description": "Brisson et al. (2020) 人乳头瘤病毒疫苗接种和宫颈筛查对消除宫颈癌的影响：在 78 个低收入和中低收入国家开展的比较建模分析"
+        },
+        "ar": {
+          "name": "Brisson et al. 2020",
+          "description": "Brisson et al. (2020) أثر التطعيم ضد فيروس الورم الحليمي البشري وفحص عنق الرحم على القضاء على سرطان عنق الرحم: تحليل نمذجة مقارن في 78 بلدًا منخفض الدخل ومن الشريحة الدنيا من البلدان متوسطة الدخل"
+        }
+      }
     },
     {
       "name": "Chisholm et al. 2016",
       "description": "Chisholm et al. (2016) Scaling-up treatment of depression and anxiety: a global return on investment analysis",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/27083119/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27083119/",
+      "translations": {
+        "de": {
+          "name": "Chisholm et al. 2016",
+          "description": "Chisholm et al. (2016) Ausweitung der Behandlung von Depression und Angst: eine globale Analyse der Investitionsrendite"
+        },
+        "it": {
+          "name": "Chisholm et al. 2016",
+          "description": "Chisholm et al. (2016) L'estensione del trattamento della depressione e dell'ansia: un'analisi globale del ritorno sull'investimento"
+        },
+        "fr": {
+          "name": "Chisholm et al. 2016",
+          "description": "Chisholm et al. (2016) L'intensification du traitement de la dépression et de l'anxiété : une analyse mondiale du retour sur investissement"
+        },
+        "es": {
+          "name": "Chisholm et al. 2016",
+          "description": "Chisholm et al. (2016) Ampliación del tratamiento de la depresión y la ansiedad: un análisis mundial del retorno de la inversión"
+        },
+        "zh": {
+          "name": "Chisholm et al. 2016",
+          "description": "Chisholm et al. (2016) 扩大抑郁症和焦虑的治疗：全球投资回报分析"
+        },
+        "ar": {
+          "name": "Chisholm et al. 2016",
+          "description": "Chisholm et al. (2016) توسيع نطاق علاج الاكتئاب والقلق: تحليل عالمي للعائد على الاستثمار"
+        }
+      }
     },
     {
       "name": "Ding et al. 2016",
       "description": "Ding et al. (2016) The economic burden of physical inactivity: a global analysis of major non-communicable diseases",
-      "doi": "10.1016/S0140-6736(16)30383-X"
+      "doi": "10.1016/S0140-6736(16)30383-X",
+      "translations": {
+        "de": {
+          "name": "Ding et al. 2016",
+          "description": "Ding et al. (2016) Die wirtschaftliche Belastung durch körperliche Inaktivität: eine globale Analyse der wichtigsten nichtübertragbaren Krankheiten"
+        },
+        "it": {
+          "name": "Ding et al. 2016",
+          "description": "Ding et al. (2016) L'onere economico dell'inattività fisica: un'analisi globale delle principali malattie non trasmissibili"
+        },
+        "fr": {
+          "name": "Ding et al. 2016",
+          "description": "Ding et al. (2016) Le fardeau économique de l'inactivité physique : une analyse mondiale des principales maladies non transmissibles"
+        },
+        "es": {
+          "name": "Ding et al. 2016",
+          "description": "Ding et al. (2016) La carga económica de la inactividad física: un análisis mundial de las principales enfermedades no transmisibles"
+        },
+        "zh": {
+          "name": "Ding et al. 2016",
+          "description": "Ding et al. (2016) 身体活动不足的经济负担：对主要非传染性疾病的全球分析"
+        },
+        "ar": {
+          "name": "Ding et al. 2016",
+          "description": "Ding et al. (2016) العبء الاقتصادي للخمول البدني: تحليل عالمي للأمراض غير السارية الرئيسية"
+        }
+      }
     },
     {
       "name": "Jamison et al. 2013",
       "description": "Jamison et al. (2013) Global health 2035: a world converging within a generation",
-      "doi": "10.1016/S0140-6736(13)62105-4"
+      "doi": "10.1016/S0140-6736(13)62105-4",
+      "translations": {
+        "de": {
+          "name": "Jamison et al. 2013",
+          "description": "Jamison et al. (2013) Globale Gesundheit 2035: eine Welt, die sich innerhalb einer Generation angleicht"
+        },
+        "it": {
+          "name": "Jamison et al. 2013",
+          "description": "Jamison et al. (2013) Salute globale 2035: un mondo che converge nell'arco di una generazione"
+        },
+        "fr": {
+          "name": "Jamison et al. 2013",
+          "description": "Jamison et al. (2013) Santé mondiale 2035 : un monde qui converge en l'espace d'une génération"
+        },
+        "es": {
+          "name": "Jamison et al. 2013",
+          "description": "Jamison et al. (2013) Salud mundial 2035: un mundo que converge en el plazo de una generación"
+        },
+        "zh": {
+          "name": "Jamison et al. 2013",
+          "description": "Jamison et al. (2013) 全球健康 2035：一代人之内实现趋同的世界"
+        },
+        "ar": {
+          "name": "Jamison et al. 2013",
+          "description": "Jamison et al. (2013) الصحة العالمية 2035: عالم يتقارب في غضون جيل واحد"
+        }
+      }
     },
     {
       "name": "Jha and Peto 2014",
       "description": "Jha and Peto (2014) Global effects of smoking, of quitting, and of taxing tobacco",
-      "doi": "10.1056/NEJMra1308383"
+      "doi": "10.1056/NEJMra1308383",
+      "translations": {
+        "de": {
+          "name": "Jha and Peto 2014",
+          "description": "Jha und Peto (2014) Globale Auswirkungen des Rauchens, des Aufhörens und der Besteuerung von Tabak"
+        },
+        "it": {
+          "name": "Jha and Peto 2014",
+          "description": "Jha e Peto (2014) Effetti globali del fumo, dello smettere di fumare e della tassazione del tabacco"
+        },
+        "fr": {
+          "name": "Jha and Peto 2014",
+          "description": "Jha et Peto (2014) Effets mondiaux du tabagisme, de l'arrêt du tabac et de la taxation du tabac"
+        },
+        "es": {
+          "name": "Jha and Peto 2014",
+          "description": "Jha y Peto (2014) Efectos mundiales del tabaquismo, del abandono del tabaco y de la imposición sobre el tabaco"
+        },
+        "zh": {
+          "name": "Jha and Peto 2014",
+          "description": "Jha 和 Peto (2014) 吸烟、戒烟和烟草征税的全球影响"
+        },
+        "ar": {
+          "name": "Jha and Peto 2014",
+          "description": "Jha وPeto (2014) الآثار العالمية للتدخين والإقلاع عنه وفرض الضرائب على التبغ"
+        }
+      }
     },
     {
       "name": "Larsen and Sanchez-Triana 2023",
       "description": "Larsen and Sanchez-Triana (2023) Global health burden and cost of lead exposure in children and adults: a health impact and economic modelling analysis",
-      "doi": "10.1016/S2542-5196(23)00166-3"
+      "doi": "10.1016/S2542-5196(23)00166-3",
+      "translations": {
+        "de": {
+          "name": "Larsen and Sanchez-Triana 2023",
+          "description": "Larsen und Sanchez-Triana (2023) Globale Krankheitslast und Kosten der Bleiexposition bei Kindern und Erwachsenen: eine Analyse der gesundheitlichen Auswirkungen und eine ökonomische Modellierungsanalyse"
+        },
+        "it": {
+          "name": "Larsen and Sanchez-Triana 2023",
+          "description": "Larsen e Sanchez-Triana (2023) Onere sanitario globale e costo dell'esposizione al piombo nei bambini e negli adulti: un'analisi di impatto sanitario e di modellizzazione economica"
+        },
+        "fr": {
+          "name": "Larsen and Sanchez-Triana 2023",
+          "description": "Larsen et Sanchez-Triana (2023) Fardeau sanitaire mondial et coût de l'exposition au plomb chez les enfants et les adultes : une analyse d'impact sanitaire et de modélisation économique"
+        },
+        "es": {
+          "name": "Larsen and Sanchez-Triana 2023",
+          "description": "Larsen y Sanchez-Triana (2023) Carga sanitaria mundial y coste de la exposición al plomo en niños y adultos: un análisis de impacto sanitario y de modelización económica"
+        },
+        "zh": {
+          "name": "Larsen and Sanchez-Triana 2023",
+          "description": "Larsen 和 Sanchez-Triana (2023) 儿童和成人铅暴露的全球健康负担和成本：健康影响与经济建模分析"
+        },
+        "ar": {
+          "name": "Larsen and Sanchez-Triana 2023",
+          "description": "Larsen وSanchez-Triana (2023) العبء الصحي العالمي للتعرض للرصاص لدى الأطفال والبالغين وتكلفته: تحليل للأثر الصحي ونمذجة اقتصادية"
+        }
+      }
     },
     {
       "name": "O'Neill 2016",
       "description": "O'Neill (2016) Tackling drug-resistant infections globally: final report and recommendations",
-      "url": "https://amr-review.org/sites/default/files/160518_Final%20paper_with%20cover.pdf"
+      "url": "https://amr-review.org/sites/default/files/160518_Final%20paper_with%20cover.pdf",
+      "translations": {
+        "de": {
+          "name": "O'Neill 2016",
+          "description": "O'Neill (2016) Die weltweite Bekämpfung arzneimittelresistenter Infektionen: Abschlussbericht und Empfehlungen"
+        },
+        "it": {
+          "name": "O'Neill 2016",
+          "description": "O'Neill (2016) Affrontare a livello globale le infezioni resistenti ai farmaci: rapporto finale e raccomandazioni"
+        },
+        "fr": {
+          "name": "O'Neill 2016",
+          "description": "O'Neill (2016) Lutter contre les infections résistantes aux médicaments à l'échelle mondiale : rapport final et recommandations"
+        },
+        "es": {
+          "name": "O'Neill 2016",
+          "description": "O'Neill (2016) Afrontar las infecciones farmacorresistentes a nivel mundial: informe final y recomendaciones"
+        },
+        "zh": {
+          "name": "O'Neill 2016",
+          "description": "O'Neill (2016) 在全球范围内应对耐药性感染：最终报告和建议"
+        },
+        "ar": {
+          "name": "O'Neill 2016",
+          "description": "O'Neill (2016) التصدي للعدوى المقاومة للأدوية على الصعيد العالمي: التقرير النهائي والتوصيات"
+        }
+      }
     },
     {
       "name": "Ozawa et al. 2016",
@@ -1120,47 +3908,281 @@
     {
       "name": "Stenberg et al. 2017",
       "description": "Stenberg et al. (2017) Financing transformative health systems towards achievement of the health Sustainable Development Goals: a model for projected resource needs in 67 low-income and middle-income countries",
-      "doi": "10.1016/S2214-109X(17)30263-2"
+      "doi": "10.1016/S2214-109X(17)30263-2",
+      "translations": {
+        "de": {
+          "name": "Stenberg et al. 2017",
+          "description": "Stenberg et al. (2017) Finanzierung transformativer Gesundheitssysteme zur Erreichung der gesundheitsbezogenen Ziele für nachhaltige Entwicklung: ein Modell für den prognostizierten Ressourcenbedarf in 67 Ländern mit niedrigem und mittlerem Einkommen"
+        },
+        "it": {
+          "name": "Stenberg et al. 2017",
+          "description": "Stenberg et al. (2017) Finanziare sistemi sanitari trasformativi per il raggiungimento degli Obiettivi di sviluppo sostenibile in materia di salute: un modello del fabbisogno di risorse previsto in 67 paesi a basso e medio reddito"
+        },
+        "fr": {
+          "name": "Stenberg et al. 2017",
+          "description": "Stenberg et al. (2017) Financer des systèmes de santé transformateurs en vue d'atteindre les objectifs de développement durable liés à la santé : un modèle des besoins en ressources projetés dans 67 pays à revenu faible et intermédiaire"
+        },
+        "es": {
+          "name": "Stenberg et al. 2017",
+          "description": "Stenberg et al. (2017) Financiación de sistemas de salud transformadores para alcanzar los Objetivos de Desarrollo Sostenible relativos a la salud: un modelo de las necesidades de recursos proyectadas en 67 países de ingreso bajo y mediano"
+        },
+        "zh": {
+          "name": "Stenberg et al. 2017",
+          "description": "Stenberg et al. (2017) 为实现与健康相关的可持续发展目标而为变革性卫生系统筹资：67 个低收入和中等收入国家预计资源需求模型"
+        },
+        "ar": {
+          "name": "Stenberg et al. 2017",
+          "description": "Stenberg et al. (2017) تمويل نظم صحية تحويلية نحو تحقيق أهداف التنمية المستدامة المتعلقة بالصحة: نموذج للاحتياجات المتوقعة من الموارد في 67 بلدًا منخفض الدخل ومتوسط الدخل"
+        }
+      }
     },
     {
       "name": "Teng et al. 2019",
       "description": "Teng et al. (2019) Impact of sugar-sweetened beverage taxes on purchases and dietary intake: systematic review and meta-analysis",
-      "doi": "10.1111/obr.12868"
+      "doi": "10.1111/obr.12868",
+      "translations": {
+        "de": {
+          "name": "Teng et al. 2019",
+          "description": "Teng et al. (2019) Auswirkung von Steuern auf zuckergesüßte Getränke auf Käufe und Nahrungsaufnahme: systematische Übersicht und Metaanalyse"
+        },
+        "it": {
+          "name": "Teng et al. 2019",
+          "description": "Teng et al. (2019) Impatto delle imposte sulle bevande zuccherate sugli acquisti e sull'assunzione alimentare: revisione sistematica e meta-analisi"
+        },
+        "fr": {
+          "name": "Teng et al. 2019",
+          "description": "Teng et al. (2019) Impact des taxes sur les boissons sucrées sur les achats et les apports alimentaires : revue systématique et méta-analyse"
+        },
+        "es": {
+          "name": "Teng et al. 2019",
+          "description": "Teng et al. (2019) Impacto de los impuestos a las bebidas azucaradas en las compras y la ingesta dietética: revisión sistemática y metaanálisis"
+        },
+        "zh": {
+          "name": "Teng et al. 2019",
+          "description": "Teng et al. (2019) 含糖饮料税对购买量和膳食摄入的影响：系统综述和荟萃分析"
+        },
+        "ar": {
+          "name": "Teng et al. 2019",
+          "description": "Teng et al. (2019) أثر الضرائب على المشروبات المحلاة بالسكر على المشتريات والمدخول الغذائي: مراجعة منهجية وتحليل تلوي"
+        }
+      }
     },
     {
       "name": "Victora et al. 2016",
       "description": "Victora et al. (2016) Breastfeeding in the 21st century: epidemiology, mechanisms, and lifelong effect",
-      "doi": "10.1016/S0140-6736(15)01024-7"
+      "doi": "10.1016/S0140-6736(15)01024-7",
+      "translations": {
+        "de": {
+          "name": "Victora et al. 2016",
+          "description": "Victora et al. (2016) Stillen im 21. Jahrhundert: Epidemiologie, Mechanismen und lebenslange Wirkung"
+        },
+        "it": {
+          "name": "Victora et al. 2016",
+          "description": "Victora et al. (2016) L'allattamento al seno nel XXI secolo: epidemiologia, meccanismi ed effetto per tutta la vita"
+        },
+        "fr": {
+          "name": "Victora et al. 2016",
+          "description": "Victora et al. (2016) L'allaitement maternel au XXIe siècle : épidémiologie, mécanismes et effet tout au long de la vie"
+        },
+        "es": {
+          "name": "Victora et al. 2016",
+          "description": "Victora et al. (2016) La lactancia materna en el siglo XXI: epidemiología, mecanismos y efecto a lo largo de la vida"
+        },
+        "zh": {
+          "name": "Victora et al. 2016",
+          "description": "Victora et al. (2016) 21 世纪的母乳喂养：流行病学、机制和终身影响"
+        },
+        "ar": {
+          "name": "Victora et al. 2016",
+          "description": "Victora et al. (2016) الرضاعة الطبيعية في القرن الحادي والعشرين: علم الأوبئة والآليات والأثر مدى الحياة"
+        }
+      }
     },
     {
       "name": "WHO 2018",
       "description": "WHO (2018) Saving lives, spending less: a strategic response to noncommunicable diseases",
-      "url": "https://www.who.int/news/item/16-05-2018-investing-in-noncommunicable-disease-control-generates-major-financial-and-health-gains"
+      "url": "https://www.who.int/news/item/16-05-2018-investing-in-noncommunicable-disease-control-generates-major-financial-and-health-gains",
+      "translations": {
+        "de": {
+          "name": "WHO 2018",
+          "description": "WHO (2018) Leben retten, weniger ausgeben: eine strategische Antwort auf nichtübertragbare Krankheiten"
+        },
+        "it": {
+          "name": "WHO 2018",
+          "description": "OMS (2018) Salvare vite, spendere meno: una risposta strategica alle malattie non trasmissibili"
+        },
+        "fr": {
+          "name": "WHO 2018",
+          "description": "OMS (2018) Sauver des vies, dépenser moins : une réponse stratégique aux maladies non transmissibles"
+        },
+        "es": {
+          "name": "WHO 2018",
+          "description": "OMS (2018) Salvar vidas, gastar menos: una respuesta estratégica a las enfermedades no transmisibles"
+        },
+        "zh": {
+          "name": "WHO 2018",
+          "description": "世卫组织 (2018) 拯救生命，减少支出：应对非传染性疾病的战略对策"
+        },
+        "ar": {
+          "name": "WHO 2018",
+          "description": "منظمة الصحة العالمية (2018) إنقاذ الأرواح وتقليل الإنفاق: استجابة استراتيجية للأمراض غير السارية"
+        }
+      }
     },
     {
       "name": "WHO 2023",
       "description": "WHO (2023) Global report on hypertension: the race against a silent killer",
-      "url": "https://www.who.int/en/news/item/19-09-2023-first-who-report-details-devastating-impact-of-hypertension-and-ways-to-stop-it"
+      "url": "https://www.who.int/en/news/item/19-09-2023-first-who-report-details-devastating-impact-of-hypertension-and-ways-to-stop-it",
+      "translations": {
+        "de": {
+          "name": "WHO 2023",
+          "description": "WHO (2023) Globaler Bericht über Bluthochdruck: der Wettlauf gegen einen stillen Killer"
+        },
+        "it": {
+          "name": "WHO 2023",
+          "description": "OMS (2023) Rapporto globale sull'ipertensione: la corsa contro un killer silenzioso"
+        },
+        "fr": {
+          "name": "WHO 2023",
+          "description": "OMS (2023) Rapport mondial sur l'hypertension : la course contre un tueur silencieux"
+        },
+        "es": {
+          "name": "WHO 2023",
+          "description": "OMS (2023) Informe mundial sobre la hipertensión: la carrera contra un asesino silencioso"
+        },
+        "zh": {
+          "name": "WHO 2023",
+          "description": "世卫组织 (2023) 全球高血压报告：与无声杀手的赛跑"
+        },
+        "ar": {
+          "name": "WHO 2023",
+          "description": "منظمة الصحة العالمية (2023) التقرير العالمي عن ارتفاع ضغط الدم: السباق ضد قاتل صامت"
+        }
+      }
     },
     {
       "name": "WHO 2023 road safety",
       "description": "WHO (2023) Global status report on road safety 2023: the number of annual road traffic deaths has fallen slightly to 1.19 million",
-      "url": "https://www.who.int/publications/i/item/9789240086517"
+      "url": "https://www.who.int/publications/i/item/9789240086517",
+      "translations": {
+        "de": {
+          "name": "WHO 2023 road safety",
+          "description": "WHO (2023) Weltstatusbericht zur Straßenverkehrssicherheit 2023: Die Zahl der jährlichen Verkehrstoten ist leicht auf 1,19 Millionen gesunken"
+        },
+        "it": {
+          "name": "WHO 2023 road safety",
+          "description": "OMS (2023) Rapporto sullo stato globale della sicurezza stradale 2023: il numero annuo di morti per incidenti stradali è leggermente sceso a 1,19 milioni"
+        },
+        "fr": {
+          "name": "WHO 2023 road safety",
+          "description": "OMS (2023) Rapport de situation mondial sur la sécurité routière 2023 : le nombre annuel de décès dus aux accidents de la route a légèrement diminué pour atteindre 1,19 million"
+        },
+        "es": {
+          "name": "WHO 2023 road safety",
+          "description": "OMS (2023) Informe sobre la situación mundial de la seguridad vial 2023: el número anual de muertes por accidentes de tránsito ha disminuido ligeramente hasta 1,19 millones"
+        },
+        "zh": {
+          "name": "WHO 2023 road safety",
+          "description": "世卫组织 (2023) 2023 年全球道路安全现状报告：每年道路交通死亡人数略降至 119 万"
+        },
+        "ar": {
+          "name": "WHO 2023 road safety",
+          "description": "منظمة الصحة العالمية (2023) التقرير العالمي عن حالة السلامة على الطرق 2023: انخفض عدد الوفيات السنوية الناجمة عن حوادث المرور على الطرق انخفاضًا طفيفًا إلى 1.19 مليون"
+        }
+      }
     },
     {
       "name": "Webb et al. 2017",
       "description": "Webb et al. (2017) Cost effectiveness of a government supported policy strategy to decrease sodium intake: global analysis across 183 nations",
-      "doi": "10.1136/bmj.i6699"
+      "doi": "10.1136/bmj.i6699",
+      "translations": {
+        "de": {
+          "name": "Webb et al. 2017",
+          "description": "Webb et al. (2017) Kosteneffektivität einer staatlich unterstützten politischen Strategie zur Senkung der Natriumaufnahme: globale Analyse über 183 Nationen"
+        },
+        "it": {
+          "name": "Webb et al. 2017",
+          "description": "Webb et al. (2017) Costo-efficacia di una strategia politica sostenuta dal governo per ridurre l'assunzione di sodio: analisi globale su 183 nazioni"
+        },
+        "fr": {
+          "name": "Webb et al. 2017",
+          "description": "Webb et al. (2017) Rapport coût-efficacité d'une stratégie politique soutenue par l'État pour réduire l'apport en sodium : analyse mondiale portant sur 183 nations"
+        },
+        "es": {
+          "name": "Webb et al. 2017",
+          "description": "Webb et al. (2017) Costo-efectividad de una estrategia política respaldada por el gobierno para reducir la ingesta de sodio: análisis mundial en 183 naciones"
+        },
+        "zh": {
+          "name": "Webb et al. 2017",
+          "description": "Webb et al. (2017) 政府支持的减少钠摄入政策战略的成本效益：覆盖 183 个国家的全球分析"
+        },
+        "ar": {
+          "name": "Webb et al. 2017",
+          "description": "Webb et al. (2017) فعالية تكلفة استراتيجية سياسات تدعمها الحكومة لخفض تناول الصوديوم: تحليل عالمي يشمل 183 دولة"
+        }
+      }
     },
     {
       "name": "World Bank and WHO 2022",
       "description": "World Bank and WHO (2022) Analysis of pandemic preparedness and response architecture, financing needs, gaps and mechanisms",
-      "url": "https://www.g20.utoronto.ca/2022/G20-FHTF-Financing-Gaps-for-PPR-WHOWB-Feb-10_Final.pdf"
+      "url": "https://www.g20.utoronto.ca/2022/G20-FHTF-Financing-Gaps-for-PPR-WHOWB-Feb-10_Final.pdf",
+      "translations": {
+        "de": {
+          "name": "World Bank and WHO 2022",
+          "description": "Weltbank und WHO (2022) Analyse der Architektur der Pandemievorsorge und -reaktion, des Finanzierungsbedarfs, der Lücken und der Mechanismen"
+        },
+        "it": {
+          "name": "World Bank and WHO 2022",
+          "description": "Banca mondiale e OMS (2022) Analisi dell'architettura di preparazione e risposta alle pandemie, del fabbisogno finanziario, delle lacune e dei meccanismi"
+        },
+        "fr": {
+          "name": "World Bank and WHO 2022",
+          "description": "Banque mondiale et OMS (2022) Analyse de l'architecture de préparation et de riposte aux pandémies, des besoins de financement, des lacunes et des mécanismes"
+        },
+        "es": {
+          "name": "World Bank and WHO 2022",
+          "description": "Banco Mundial y OMS (2022) Análisis de la arquitectura de preparación y respuesta ante pandemias, las necesidades de financiación, las brechas y los mecanismos"
+        },
+        "zh": {
+          "name": "World Bank and WHO 2022",
+          "description": "世界银行和世卫组织 (2022) 大流行防范和应对架构、筹资需求、缺口和机制分析"
+        },
+        "ar": {
+          "name": "World Bank and WHO 2022",
+          "description": "البنك الدولي ومنظمة الصحة العالمية (2022) تحليل بنية التأهب للجوائح والاستجابة لها واحتياجات التمويل والفجوات والآليات"
+        }
+      }
     },
     {
       "name": "Yusuf et al. 2021",
       "description": "Yusuf et al. (2021) Polypill with or without aspirin in persons without cardiovascular disease",
-      "doi": "10.1056/NEJMoa2028220"
+      "doi": "10.1056/NEJMoa2028220",
+      "translations": {
+        "de": {
+          "name": "Yusuf et al. 2021",
+          "description": "Yusuf et al. (2021) Polypille mit oder ohne Aspirin bei Personen ohne Herz-Kreislauf-Erkrankung"
+        },
+        "it": {
+          "name": "Yusuf et al. 2021",
+          "description": "Yusuf et al. (2021) Polipillola con o senza aspirina in persone senza malattia cardiovascolare"
+        },
+        "fr": {
+          "name": "Yusuf et al. 2021",
+          "description": "Yusuf et al. (2021) Polypilule avec ou sans aspirine chez des personnes sans maladie cardiovasculaire"
+        },
+        "es": {
+          "name": "Yusuf et al. 2021",
+          "description": "Yusuf et al. (2021) Polipíldora con o sin aspirina en personas sin enfermedad cardiovascular"
+        },
+        "zh": {
+          "name": "Yusuf et al. 2021",
+          "description": "Yusuf et al. (2021) 无心血管疾病者使用含或不含阿司匹林的复方药丸"
+        },
+        "ar": {
+          "name": "Yusuf et al. 2021",
+          "description": "Yusuf et al. (2021) الحبة المركبة مع الأسبرين أو بدونه لدى أشخاص غير مصابين بأمراض القلب والأوعية الدموية"
+        }
+      }
     }
   ],
   "values": [

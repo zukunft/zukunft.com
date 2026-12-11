@@ -13,14 +13,66 @@
     },
     {
       "name": "ill",
-      "description": "not in good health: suffering from a disease, an injury or a mental disorder"
+      "description": "not in good health: suffering from a disease, an injury or a mental disorder",
+      "translations": {
+        "de": {
+          "name": "krank",
+          "description": "nicht bei guter Gesundheit: an einer Krankheit, einer Verletzung oder einer psychischen Störung leidend"
+        },
+        "it": {
+          "name": "malato",
+          "description": "non in buona salute: affetto da una malattia, una lesione o un disturbo mentale"
+        },
+        "fr": {
+          "name": "malade",
+          "description": "pas en bonne santé : atteint d'une maladie, d'une blessure ou d'un trouble mental"
+        },
+        "es": {
+          "name": "enfermo",
+          "description": "sin buena salud: que padece una enfermedad, una lesión o un trastorno mental"
+        },
+        "zh": {
+          "name": "患病",
+          "description": "健康状况不佳：患有疾病、受伤或患有精神障碍"
+        },
+        "ar": {
+          "name": "عليل",
+          "description": "ليس في صحة جيدة: يعاني من مرض أو إصابة أو اضطراب نفسي"
+        }
+      }
     },
     {
       "name": "disease"
     },
     {
       "name": "communicable",
-      "description": "able to be passed from one person to another, of a disease"
+      "description": "able to be passed from one person to another, of a disease",
+      "translations": {
+        "de": {
+          "name": "übertragbar",
+          "description": "kann von einer Person auf eine andere übertragen werden, bei einer Krankheit"
+        },
+        "it": {
+          "name": "trasmissibile",
+          "description": "che può essere trasmesso da una persona all'altra, detto di una malattia"
+        },
+        "fr": {
+          "name": "transmissible",
+          "description": "qui peut être transmis d'une personne à une autre, se dit d'une maladie"
+        },
+        "es": {
+          "name": "transmisible",
+          "description": "que puede pasar de una persona a otra, dicho de una enfermedad"
+        },
+        "zh": {
+          "name": "传染性",
+          "description": "可在人与人之间传播的，指疾病"
+        },
+        "ar": {
+          "name": "سارٍ",
+          "description": "قابل للانتقال من شخص إلى آخر، يقال عن المرض"
+        }
+      }
     },
     {
       "name": "non"
@@ -33,19 +85,143 @@
           "name": "Cancer",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Krebs",
+          "description": "eine Gruppe von Krankheiten mit einem abnormen Zellwachstum, das in andere Teile des Körpers eindringen oder sich dorthin ausbreiten kann"
+        },
+        "it": {
+          "name": "cancro",
+          "description": "un gruppo di malattie con una crescita cellulare anomala che può invadere altre parti del corpo o diffondersi ad esse"
+        },
+        "fr": {
+          "name": "cancer",
+          "description": "un groupe de maladies avec une croissance cellulaire anormale qui peut envahir d'autres parties du corps ou s'y propager"
+        },
+        "es": {
+          "name": "cáncer",
+          "description": "un grupo de enfermedades con un crecimiento celular anormal que puede invadir otras partes del cuerpo o propagarse a ellas"
+        },
+        "zh": {
+          "name": "癌症",
+          "description": "一组以异常细胞生长为特征的疾病，这种生长可侵袭或扩散到身体的其他部位"
+        },
+        "ar": {
+          "name": "سرطان",
+          "description": "مجموعة من الأمراض ذات نمو خلوي غير طبيعي يمكن أن يغزو أجزاء أخرى من الجسم أو ينتشر إليها"
+        }
+      }
     },
     {
-      "name": "mental"
+      "name": "mental",
+      "translations": {
+        "de": {
+          "name": "psychisch",
+          "description": "auf den Geist und die kognitiven Prozesse bezogen"
+        },
+        "it": {
+          "name": "mentale",
+          "description": "relativo alla mente e ai processi cognitivi"
+        },
+        "fr": {
+          "name": "mental",
+          "description": "relatif à l'esprit et aux processus cognitifs"
+        },
+        "es": {
+          "name": "mental",
+          "description": "relativo a la mente y a los procesos cognitivos"
+        },
+        "zh": {
+          "name": "精神",
+          "description": "与心智和认知过程相关的"
+        },
+        "ar": {
+          "name": "نفسي",
+          "description": "متعلق بالعقل والعمليات المعرفية"
+        }
+      }
     },
     {
-      "name": "disorder"
+      "name": "disorder",
+      "translations": {
+        "de": {
+          "name": "Störung"
+        },
+        "it": {
+          "name": "disturbo"
+        },
+        "fr": {
+          "name": "trouble"
+        },
+        "es": {
+          "name": "trastorno"
+        },
+        "zh": {
+          "name": "障碍"
+        },
+        "ar": {
+          "name": "اضطراب"
+        }
+      }
     },
     {
-      "name": "depression"
+      "name": "depression",
+      "translations": {
+        "de": {
+          "name": "Depression",
+          "description": "Zustand gedrückter Stimmung und Abneigung gegen Aktivität"
+        },
+        "it": {
+          "name": "depressione",
+          "description": "stato di umore basso e di avversione all'attività"
+        },
+        "fr": {
+          "name": "dépression",
+          "description": "état d'humeur basse et d'aversion pour l'activité"
+        },
+        "es": {
+          "name": "depresión",
+          "description": "estado de ánimo bajo y de aversión a la actividad"
+        },
+        "zh": {
+          "name": "抑郁症",
+          "description": "情绪低落、厌恶活动的状态"
+        },
+        "ar": {
+          "name": "اكتئاب",
+          "description": "حالة من انخفاض المزاج والنفور من النشاط"
+        }
+      }
     },
     {
-      "name": "anxiety"
+      "name": "anxiety",
+      "translations": {
+        "de": {
+          "name": "Angst",
+          "description": "unangenehme komplexe Kombination von Gefühlen, die Furcht, Beklommenheit und Sorge umfasst und oft von körperlichen Empfindungen wie Herzklopfen, Übelkeit, Brustschmerzen und/oder Atemnot begleitet wird"
+        },
+        "it": {
+          "name": "ansia",
+          "description": "combinazione complessa e spiacevole di emozioni che comprende paura, apprensione e preoccupazione, ed è spesso accompagnata da sensazioni fisiche come palpitazioni, nausea, dolore toracico e/o mancanza di respiro"
+        },
+        "fr": {
+          "name": "anxiété",
+          "description": "combinaison complexe et désagréable d'émotions qui comprend la peur, l'appréhension et l'inquiétude, et qui s'accompagne souvent de sensations physiques telles que des palpitations, des nausées, une douleur thoracique et/ou un essoufflement"
+        },
+        "es": {
+          "name": "ansiedad",
+          "description": "combinación compleja y desagradable de emociones que incluye miedo, aprensión y preocupación, y que a menudo va acompañada de sensaciones físicas como palpitaciones, náuseas, dolor torácico y/o dificultad para respirar"
+        },
+        "zh": {
+          "name": "焦虑",
+          "description": "一种令人不快的复杂情绪组合，包括恐惧、忧惧和担心，并常伴有心悸、恶心、胸痛和/或呼吸急促等身体感觉"
+        },
+        "ar": {
+          "name": "قلق",
+          "description": "مزيج معقد وغير سار من المشاعر يشمل الخوف والتوجس والهم، وغالبًا ما تصاحبه أحاسيس جسدية مثل الخفقان والغثيان وألم الصدر و/أو ضيق التنفس"
+        }
+      }
     },
     {
       "name": "GDP"
@@ -75,19 +251,99 @@
       "name": "productivity"
     },
     {
-      "name": "absence"
+      "name": "absence",
+      "translations": {
+        "de": {
+          "name": "Abwesenheit"
+        },
+        "it": {
+          "name": "assenza"
+        },
+        "fr": {
+          "name": "absence"
+        },
+        "es": {
+          "name": "ausencia"
+        },
+        "zh": {
+          "name": "缺勤"
+        },
+        "ar": {
+          "name": "غياب"
+        }
+      }
     },
     {
-      "name": "sickness"
+      "name": "sickness",
+      "translations": {
+        "de": {
+          "name": "Krankheitsfall"
+        },
+        "it": {
+          "name": "stato di malattia"
+        },
+        "fr": {
+          "name": "état de maladie"
+        },
+        "es": {
+          "name": "estado de enfermedad"
+        },
+        "zh": {
+          "name": "生病"
+        },
+        "ar": {
+          "name": "حالة مرضية"
+        }
+      }
     },
     {
-      "name": "hardship"
+      "name": "hardship",
+      "translations": {
+        "de": {
+          "name": "Notlage"
+        },
+        "it": {
+          "name": "difficoltà"
+        },
+        "fr": {
+          "name": "difficulté"
+        },
+        "es": {
+          "name": "dificultad"
+        },
+        "zh": {
+          "name": "困难"
+        },
+        "ar": {
+          "name": "ضائقة"
+        }
+      }
     },
     {
       "name": "financial"
     },
     {
-      "name": "catastrophic"
+      "name": "catastrophic",
+      "translations": {
+        "de": {
+          "name": "katastrophal"
+        },
+        "it": {
+          "name": "catastrofico"
+        },
+        "fr": {
+          "name": "catastrophique"
+        },
+        "es": {
+          "name": "catastrófico"
+        },
+        "zh": {
+          "name": "灾难性"
+        },
+        "ar": {
+          "name": "كارثي"
+        }
+      }
     },
     {
       "name": "poverty"
@@ -153,14 +409,54 @@
       "name": "Germany"
     },
     {
-      "name": "France"
+      "name": "France",
+      "translations": {
+        "de": {
+          "name": "Frankreich"
+        },
+        "it": {
+          "name": "Francia"
+        },
+        "fr": {
+          "name": "France"
+        },
+        "es": {
+          "name": "Francia"
+        },
+        "zh": {
+          "name": "法国"
+        },
+        "ar": {
+          "name": "فرنسا"
+        }
+      }
     },
     {
       "name": "United Kingdom"
     },
     {
       "name": "2011",
-      "type": "time"
+      "type": "time",
+      "translations": {
+        "de": {
+          "name": "2011"
+        },
+        "it": {
+          "name": "2011"
+        },
+        "fr": {
+          "name": "2011"
+        },
+        "es": {
+          "name": "2011"
+        },
+        "zh": {
+          "name": "2011"
+        },
+        "ar": {
+          "name": "2011"
+        }
+      }
     },
     {
       "name": "2015"
@@ -226,27 +522,131 @@
       "from": "health",
       "verb": "can be",
       "to": "ill",
-      "description": "the poor health of a person or a population caused by a disease, an injury or a mental disorder; used as the cause of the health reasons, because a cost caused by 'health' reads wrongly"
+      "description": "the poor health of a person or a population caused by a disease, an injury or a mental disorder; used as the cause of the health reasons, because a cost caused by 'health' reads wrongly",
+      "translations": {
+        "de": {
+          "name": "schlechte Gesundheit",
+          "description": "der schlechte Gesundheitszustand einer Person oder einer Bevölkerung, verursacht durch eine Krankheit, eine Verletzung oder eine psychische Störung; wird als Auslöser der Gesundheitsursachen verwendet, weil Kosten, die durch „Gesundheit“ verursacht werden, falsch klingen"
+        },
+        "it": {
+          "name": "cattiva salute",
+          "description": "la cattiva salute di una persona o di una popolazione causata da una malattia, una lesione o un disturbo mentale; usata come causa dei motivi della salute, perché un costo causato da «salute» suona sbagliato"
+        },
+        "fr": {
+          "name": "mauvaise santé",
+          "description": "la mauvaise santé d'une personne ou d'une population causée par une maladie, une blessure ou un trouble mental ; utilisée comme cause des raisons de la santé, car un coût causé par « santé » se lit mal"
+        },
+        "es": {
+          "name": "mala salud",
+          "description": "la mala salud de una persona o de una población causada por una enfermedad, una lesión o un trastorno mental; se usa como causa de los motivos de la salud, porque un coste causado por «salud» se lee mal"
+        },
+        "zh": {
+          "name": "健康不佳",
+          "description": "由疾病、伤害或精神障碍造成的个人或人群的健康不佳；用作健康成因的起因，因为由“健康”造成的成本读起来不对"
+        },
+        "ar": {
+          "name": "اعتلال الصحة",
+          "description": "اعتلال صحة شخص أو مجموعة سكانية بسبب مرض أو إصابة أو اضطراب نفسي؛ يُستخدم سببًا لمسببات الصحة، لأن تكلفة يسببها «صحة» تُقرأ بشكل خاطئ"
+        }
+      }
     },
     {
       "name": "non-communicable",
       "description": "not passed from person to person, e.g. a cardiovascular disease, a cancer, a chronic respiratory disease, diabetes or a mental disorder",
       "from": "communicable",
       "verb": "kind of",
-      "to": "non"
+      "to": "non",
+      "translations": {
+        "de": {
+          "name": "nichtübertragbar",
+          "description": "nicht von Mensch zu Mensch übertragen, z. B. eine Herz-Kreislauf-Erkrankung, eine Krebserkrankung, eine chronische Atemwegserkrankung, Diabetes oder eine psychische Störung"
+        },
+        "it": {
+          "name": "non trasmissibile",
+          "description": "non trasmesso da persona a persona, ad es. una malattia cardiovascolare, un cancro, una malattia respiratoria cronica, il diabete o un disturbo mentale"
+        },
+        "fr": {
+          "name": "non transmissible",
+          "description": "qui ne se transmet pas de personne à personne, p. ex. une maladie cardiovasculaire, un cancer, une maladie respiratoire chronique, le diabète ou un trouble mental"
+        },
+        "es": {
+          "name": "no transmisible",
+          "description": "que no se transmite de persona a persona, p. ej. una enfermedad cardiovascular, un cáncer, una enfermedad respiratoria crónica, la diabetes o un trastorno mental"
+        },
+        "zh": {
+          "name": "非传染性",
+          "description": "不在人与人之间传播，例如心血管疾病、癌症、慢性呼吸系统疾病、糖尿病或精神障碍"
+        },
+        "ar": {
+          "name": "غير سارٍ",
+          "description": "لا ينتقل من شخص إلى آخر، مثل مرض قلبي وعائي أو سرطان أو مرض تنفسي مزمن أو السكري أو اضطراب نفسي"
+        }
+      }
     },
     {
       "name": "non-communicable disease",
       "from": "disease",
       "verb": "kind of",
       "to": "non-communicable",
-      "description": "a chronic disease that is not passed from person to person, mainly the cardiovascular diseases, the cancers, the chronic respiratory diseases and diabetes; the World Economic Forum study of 2011 adds the mental disorders"
+      "description": "a chronic disease that is not passed from person to person, mainly the cardiovascular diseases, the cancers, the chronic respiratory diseases and diabetes; the World Economic Forum study of 2011 adds the mental disorders",
+      "translations": {
+        "de": {
+          "name": "nichtübertragbare Krankheit",
+          "description": "eine chronische Krankheit, die nicht von Mensch zu Mensch übertragen wird, hauptsächlich die Herz-Kreislauf-Erkrankungen, die Krebserkrankungen, die chronischen Atemwegserkrankungen und Diabetes; die Studie des Weltwirtschaftsforums von 2011 fügt die psychischen Störungen hinzu"
+        },
+        "it": {
+          "name": "malattia non trasmissibile",
+          "description": "una malattia cronica che non si trasmette da persona a persona, principalmente le malattie cardiovascolari, i tumori, le malattie respiratorie croniche e il diabete; lo studio del Forum economico mondiale del 2011 aggiunge i disturbi mentali"
+        },
+        "fr": {
+          "name": "maladie non transmissible",
+          "description": "une maladie chronique qui ne se transmet pas de personne à personne, principalement les maladies cardiovasculaires, les cancers, les maladies respiratoires chroniques et le diabète ; l'étude du Forum économique mondial de 2011 y ajoute les troubles mentaux"
+        },
+        "es": {
+          "name": "enfermedad no transmisible",
+          "description": "una enfermedad crónica que no se transmite de persona a persona, principalmente las enfermedades cardiovasculares, los cánceres, las enfermedades respiratorias crónicas y la diabetes; el estudio del Foro Económico Mundial de 2011 añade los trastornos mentales"
+        },
+        "zh": {
+          "name": "非传染性疾病",
+          "description": "一种不在人与人之间传播的慢性疾病，主要是心血管疾病、癌症、慢性呼吸系统疾病和糖尿病；世界经济论坛 2011 年的研究还加入了精神障碍"
+        },
+        "ar": {
+          "name": "مرض غير سارٍ",
+          "description": "مرض مزمن لا ينتقل من شخص إلى آخر، ولا سيما أمراض القلب والأوعية الدموية والسرطانات وأمراض الجهاز التنفسي المزمنة والسكري؛ وتضيف دراسة المنتدى الاقتصادي العالمي لعام 2011 الاضطرابات النفسية"
+        }
+      }
     },
     {
       "name": "mental disorder",
       "from": "disorder",
       "verb": "kind of",
-      "to": "mental"
+      "to": "mental",
+      "translations": {
+        "de": {
+          "name": "psychische Störung",
+          "description": "belastendes Denk- oder Verhaltensmuster. siehe Wikipedia: Mental disorder (Q12135)"
+        },
+        "it": {
+          "name": "disturbo mentale",
+          "description": "schema di pensiero o di comportamento angosciante. vedi Wikipedia: Mental disorder (Q12135)"
+        },
+        "fr": {
+          "name": "trouble mental",
+          "description": "schéma de pensée ou de comportement source de détresse. voir Wikipedia : Mental disorder (Q12135)"
+        },
+        "es": {
+          "name": "trastorno mental",
+          "description": "patrón de pensamiento o de conducta angustiante. véase Wikipedia: Mental disorder (Q12135)"
+        },
+        "zh": {
+          "name": "精神障碍",
+          "description": "令人痛苦的思维或行为模式。参见 Wikipedia: Mental disorder (Q12135)"
+        },
+        "ar": {
+          "name": "اضطراب نفسي",
+          "description": "نمط مؤلم من التفكير أو السلوك. انظر Wikipedia: Mental disorder (Q12135)"
+        }
+      }
     },
     {
       "name": "GDP loss",
@@ -271,7 +671,33 @@
       "from": "loss",
       "verb": "of",
       "to": "production",
-      "description": "the value of the production that is lost when the workers are absent, measured by the labour cost i.e. the average compensation of the employees"
+      "description": "the value of the production that is lost when the workers are absent, measured by the labour cost i.e. the average compensation of the employees",
+      "translations": {
+        "de": {
+          "name": "Produktionsausfall",
+          "description": "der Wert der Produktion, der verloren geht, wenn die Arbeitnehmer abwesend sind, gemessen an den Arbeitskosten, d. h. dem durchschnittlichen Arbeitnehmerentgelt"
+        },
+        "it": {
+          "name": "perdita di produzione",
+          "description": "il valore della produzione che va perso quando i lavoratori sono assenti, misurato dal costo del lavoro, ossia dalla retribuzione media dei dipendenti"
+        },
+        "fr": {
+          "name": "perte de production",
+          "description": "la valeur de la production perdue lorsque les travailleurs sont absents, mesurée par le coût du travail, c.-à-d. la rémunération moyenne des salariés"
+        },
+        "es": {
+          "name": "pérdida de producción",
+          "description": "el valor de la producción que se pierde cuando los trabajadores están ausentes, medido por el coste laboral, es decir, la remuneración media de los asalariados"
+        },
+        "zh": {
+          "name": "生产损失",
+          "description": "工人缺勤时损失的生产价值，以劳动力成本即雇员的平均报酬衡量"
+        },
+        "ar": {
+          "name": "خسارة الإنتاج",
+          "description": "قيمة الإنتاج المفقود عند غياب العمال، مقيسة بتكلفة العمل أي متوسط تعويضات العاملين"
+        }
+      }
     },
     {
       "name": "labour productivity",
@@ -290,21 +716,99 @@
       "from": "absence",
       "verb": "kind of",
       "to": "sickness",
-      "description": "the days on which an employee cannot work because of a disease or an injury, in Germany the days of incapacity for work (Arbeitsunfähigkeit) certified by a doctor"
+      "description": "the days on which an employee cannot work because of a disease or an injury, in Germany the days of incapacity for work (Arbeitsunfähigkeit) certified by a doctor",
+      "translations": {
+        "de": {
+          "name": "krankheitsbedingte Abwesenheit",
+          "description": "die Tage, an denen ein Arbeitnehmer wegen einer Krankheit oder einer Verletzung nicht arbeiten kann, in Deutschland die von einem Arzt bescheinigten Tage der Arbeitsunfähigkeit"
+        },
+        "it": {
+          "name": "assenza per malattia",
+          "description": "i giorni in cui un dipendente non può lavorare a causa di una malattia o di una lesione, in Germania i giorni di inabilità al lavoro (Arbeitsunfähigkeit) certificati da un medico"
+        },
+        "fr": {
+          "name": "absence pour maladie",
+          "description": "les jours pendant lesquels un salarié ne peut pas travailler en raison d'une maladie ou d'une blessure, en Allemagne les jours d'incapacité de travail (Arbeitsunfähigkeit) certifiés par un médecin"
+        },
+        "es": {
+          "name": "ausencia por enfermedad",
+          "description": "los días en los que un asalariado no puede trabajar a causa de una enfermedad o una lesión, en Alemania los días de incapacidad laboral (Arbeitsunfähigkeit) certificados por un médico"
+        },
+        "zh": {
+          "name": "因病缺勤",
+          "description": "雇员因疾病或受伤而无法工作的天数，在德国为经医生证明的丧失工作能力日（Arbeitsunfähigkeit）"
+        },
+        "ar": {
+          "name": "غياب مرضي",
+          "description": "الأيام التي لا يستطيع فيها الموظف العمل بسبب مرض أو إصابة، وفي ألمانيا أيام العجز عن العمل (Arbeitsunfähigkeit) التي يشهد بها طبيب"
+        }
+      }
     },
     {
       "name": "financial hardship",
       "from": "hardship",
       "verb": "kind of",
       "to": "financial",
-      "description": "the catastrophic or impoverishing out-of-pocket health spending of a household as tracked by WHO and the World Bank for the SDG target 3.8"
+      "description": "the catastrophic or impoverishing out-of-pocket health spending of a household as tracked by WHO and the World Bank for the SDG target 3.8",
+      "translations": {
+        "de": {
+          "name": "finanzielle Notlage",
+          "description": "die katastrophalen oder verarmenden Gesundheitsausgaben eines Haushalts aus eigener Tasche, wie sie die WHO und die Weltbank für die SDG-Zielvorgabe 3.8 erfassen"
+        },
+        "it": {
+          "name": "difficoltà finanziaria",
+          "description": "la spesa sanitaria catastrofica o impoverente a carico diretto di una famiglia, come monitorata dall'OMS e dalla Banca mondiale per il target 3.8 degli SDG"
+        },
+        "fr": {
+          "name": "difficulté financière",
+          "description": "les dépenses de santé directes catastrophiques ou appauvrissantes d'un ménage, telles que suivies par l'OMS et la Banque mondiale pour la cible 3.8 des ODD"
+        },
+        "es": {
+          "name": "dificultad financiera",
+          "description": "el gasto sanitario de bolsillo catastrófico o empobrecedor de un hogar, tal como lo siguen la OMS y el Banco Mundial para la meta 3.8 de los ODS"
+        },
+        "zh": {
+          "name": "财务困难",
+          "description": "世卫组织和世界银行为可持续发展目标具体目标 3.8 所追踪的家庭灾难性或致贫性自付卫生支出"
+        },
+        "ar": {
+          "name": "ضائقة مالية",
+          "description": "الإنفاق الصحي الكارثي أو المُفقِر الذي تدفعه الأسرة من جيبها الخاص كما ترصده منظمة الصحة العالمية والبنك الدولي للغاية 3.8 من أهداف التنمية المستدامة"
+        }
+      }
     },
     {
       "name": "catastrophic health spending",
       "from": "health spending",
       "verb": "kind of",
       "to": "catastrophic",
-      "description": "the out-of-pocket health spending of a household that exceeds 10 percent of the household budget (SDG indicator 3.8.2)"
+      "description": "the out-of-pocket health spending of a household that exceeds 10 percent of the household budget (SDG indicator 3.8.2)",
+      "translations": {
+        "de": {
+          "name": "katastrophale Gesundheitsausgaben",
+          "description": "die Gesundheitsausgaben eines Haushalts aus eigener Tasche, die 10 Prozent des Haushaltsbudgets übersteigen (SDG-Indikator 3.8.2)"
+        },
+        "it": {
+          "name": "spesa sanitaria catastrofica",
+          "description": "la spesa sanitaria a carico diretto di una famiglia che supera il 10 per cento del bilancio familiare (indicatore SDG 3.8.2)"
+        },
+        "fr": {
+          "name": "dépenses de santé catastrophiques",
+          "description": "les dépenses de santé directes d'un ménage qui dépassent 10 pour cent du budget du ménage (indicateur ODD 3.8.2)"
+        },
+        "es": {
+          "name": "gasto sanitario catastrófico",
+          "description": "el gasto sanitario de bolsillo de un hogar que supera el 10 por ciento del presupuesto del hogar (indicador ODS 3.8.2)"
+        },
+        "zh": {
+          "name": "灾难性卫生支出",
+          "description": "家庭超过家庭预算 10% 的自付卫生支出（可持续发展目标指标 3.8.2）"
+        },
+        "ar": {
+          "name": "إنفاق صحي كارثي",
+          "description": "إنفاق الأسرة الصحي من جيبها الخاص الذي يتجاوز 10 في المئة من ميزانية الأسرة (مؤشر أهداف التنمية المستدامة 3.8.2)"
+        }
+      }
     },
     {
       "name": "extreme poverty",
@@ -316,110 +820,492 @@
       "name": "2011-2030",
       "from": "2011",
       "verb": "to",
-      "to": "2030"
+      "to": "2030",
+      "translations": {
+        "de": {
+          "name": "2011-2030"
+        },
+        "it": {
+          "name": "2011-2030"
+        },
+        "fr": {
+          "name": "2011-2030"
+        },
+        "es": {
+          "name": "2011-2030"
+        },
+        "zh": {
+          "name": "2011-2030"
+        },
+        "ar": {
+          "name": "2011-2030"
+        }
+      }
     },
     {
       "name": "2020-2050",
       "from": "2020",
       "verb": "to",
-      "to": "2050"
+      "to": "2050",
+      "translations": {
+        "de": {
+          "name": "2020-2050"
+        },
+        "it": {
+          "name": "2020-2050"
+        },
+        "fr": {
+          "name": "2020-2050"
+        },
+        "es": {
+          "name": "2020-2050"
+        },
+        "zh": {
+          "name": "2020-2050"
+        },
+        "ar": {
+          "name": "2020-2050"
+        }
+      }
     },
     {
       "name": "GDP loss due to ill health",
       "from": "ill health",
       "verb": "can cause",
       "to": "GDP loss",
-      "description": "the output that the economy loses because people die early or cannot fully work due to diseases, injuries and mental disorders"
+      "description": "the output that the economy loses because people die early or cannot fully work due to diseases, injuries and mental disorders",
+      "translations": {
+        "de": {
+          "name": "BIP-Verlust durch schlechte Gesundheit",
+          "description": "die Wirtschaftsleistung, die der Volkswirtschaft verloren geht, weil Menschen aufgrund von Krankheiten, Verletzungen und psychischen Störungen früh sterben oder nicht voll arbeiten können"
+        },
+        "it": {
+          "name": "perdita di PIL dovuta alla cattiva salute",
+          "description": "la produzione che l'economia perde perché le persone muoiono precocemente o non possono lavorare pienamente a causa di malattie, lesioni e disturbi mentali"
+        },
+        "fr": {
+          "name": "perte de PIB due à la mauvaise santé",
+          "description": "la production que l'économie perd parce que des personnes meurent prématurément ou ne peuvent pas pleinement travailler en raison de maladies, de blessures et de troubles mentaux"
+        },
+        "es": {
+          "name": "pérdida de PIB debida a la mala salud",
+          "description": "la producción que pierde la economía porque las personas mueren prematuramente o no pueden trabajar plenamente debido a enfermedades, lesiones y trastornos mentales"
+        },
+        "zh": {
+          "name": "健康不佳导致的国内生产总值损失",
+          "description": "由于疾病、伤害和精神障碍使人们过早死亡或无法充分工作而导致经济损失的产出"
+        },
+        "ar": {
+          "name": "خسارة الناتج المحلي الإجمالي بسبب اعتلال الصحة",
+          "description": "الناتج الذي يخسره الاقتصاد لأن الناس يموتون مبكرًا أو لا يستطيعون العمل بشكل كامل بسبب الأمراض والإصابات والاضطرابات النفسية"
+        }
+      }
     },
     {
       "name": "health spending due to ill health",
       "from": "ill health",
       "verb": "can cause",
       "to": "health spending",
-      "description": "the spending on the treatment, care and prevention of diseases, injuries and mental disorders"
+      "description": "the spending on the treatment, care and prevention of diseases, injuries and mental disorders",
+      "translations": {
+        "de": {
+          "name": "Gesundheitsausgaben durch schlechte Gesundheit",
+          "description": "die Ausgaben für die Behandlung, Pflege und Vorbeugung von Krankheiten, Verletzungen und psychischen Störungen"
+        },
+        "it": {
+          "name": "spesa sanitaria dovuta alla cattiva salute",
+          "description": "la spesa per il trattamento, la cura e la prevenzione di malattie, lesioni e disturbi mentali"
+        },
+        "fr": {
+          "name": "dépenses de santé dues à la mauvaise santé",
+          "description": "les dépenses pour le traitement, les soins et la prévention des maladies, des blessures et des troubles mentaux"
+        },
+        "es": {
+          "name": "gasto sanitario debido a la mala salud",
+          "description": "el gasto en el tratamiento, la atención y la prevención de enfermedades, lesiones y trastornos mentales"
+        },
+        "zh": {
+          "name": "健康不佳导致的卫生支出",
+          "description": "用于疾病、伤害和精神障碍的治疗、护理和预防的支出"
+        },
+        "ar": {
+          "name": "إنفاق صحي بسبب اعتلال الصحة",
+          "description": "الإنفاق على علاج الأمراض والإصابات والاضطرابات النفسية ورعايتها والوقاية منها"
+        }
+      }
     },
     {
       "name": "social cost due to ill health",
       "from": "ill health",
       "verb": "can cause",
       "to": "social cost",
-      "description": "the total cost of ill health for the society: the spending on health care, the spending on social security and the lost employment and productivity"
+      "description": "the total cost of ill health for the society: the spending on health care, the spending on social security and the lost employment and productivity",
+      "translations": {
+        "de": {
+          "name": "soziale Kosten durch schlechte Gesundheit",
+          "description": "die Gesamtkosten der schlechten Gesundheit für die Gesellschaft: die Ausgaben für die Gesundheitsversorgung, die Ausgaben für die soziale Sicherheit sowie die verlorene Beschäftigung und Produktivität"
+        },
+        "it": {
+          "name": "costo sociale dovuto alla cattiva salute",
+          "description": "il costo totale della cattiva salute per la società: la spesa per l'assistenza sanitaria, la spesa per la sicurezza sociale e l'occupazione e la produttività perse"
+        },
+        "fr": {
+          "name": "coût social dû à la mauvaise santé",
+          "description": "le coût total de la mauvaise santé pour la société : les dépenses de soins de santé, les dépenses de sécurité sociale et la perte d'emploi et de productivité"
+        },
+        "es": {
+          "name": "coste social debido a la mala salud",
+          "description": "el coste total de la mala salud para la sociedad: el gasto en atención sanitaria, el gasto en seguridad social y el empleo y la productividad perdidos"
+        },
+        "zh": {
+          "name": "健康不佳导致的社会成本",
+          "description": "健康不佳给社会带来的总成本：医疗保健支出、社会保障支出以及损失的就业和生产率"
+        },
+        "ar": {
+          "name": "تكلفة اجتماعية بسبب اعتلال الصحة",
+          "description": "التكلفة الإجمالية لاعتلال الصحة على المجتمع: الإنفاق على الرعاية الصحية والإنفاق على الضمان الاجتماعي وفقدان العمالة والإنتاجية"
+        }
+      }
     },
     {
       "name": "sickness absence due to ill health",
       "from": "ill health",
       "verb": "can cause",
-      "to": "sickness absence"
+      "to": "sickness absence",
+      "translations": {
+        "de": {
+          "name": "krankheitsbedingte Abwesenheit durch schlechte Gesundheit"
+        },
+        "it": {
+          "name": "assenza per malattia dovuta alla cattiva salute"
+        },
+        "fr": {
+          "name": "absence pour maladie due à la mauvaise santé"
+        },
+        "es": {
+          "name": "ausencia por enfermedad debida a la mala salud"
+        },
+        "zh": {
+          "name": "健康不佳导致的因病缺勤"
+        },
+        "ar": {
+          "name": "غياب مرضي بسبب اعتلال الصحة"
+        }
+      }
     },
     {
       "name": "labour productivity loss due to ill health",
       "from": "ill health",
       "verb": "can cause",
       "to": "labour productivity loss",
-      "description": "the value added that is lost when ill workers are absent or work with a reduced productivity"
+      "description": "the value added that is lost when ill workers are absent or work with a reduced productivity",
+      "translations": {
+        "de": {
+          "name": "Arbeitsproduktivitätsverlust durch schlechte Gesundheit",
+          "description": "die Wertschöpfung, die verloren geht, wenn kranke Arbeitnehmer abwesend sind oder mit verminderter Produktivität arbeiten"
+        },
+        "it": {
+          "name": "perdita di produttività del lavoro dovuta alla cattiva salute",
+          "description": "il valore aggiunto che va perso quando i lavoratori malati sono assenti o lavorano con una produttività ridotta"
+        },
+        "fr": {
+          "name": "perte de productivité du travail due à la mauvaise santé",
+          "description": "la valeur ajoutée perdue lorsque des travailleurs malades sont absents ou travaillent avec une productivité réduite"
+        },
+        "es": {
+          "name": "pérdida de productividad laboral debida a la mala salud",
+          "description": "el valor añadido que se pierde cuando los trabajadores enfermos están ausentes o trabajan con una productividad reducida"
+        },
+        "zh": {
+          "name": "健康不佳导致的劳动生产率损失",
+          "description": "患病工人缺勤或以降低的生产率工作时损失的增加值"
+        },
+        "ar": {
+          "name": "خسارة إنتاجية العمل بسبب اعتلال الصحة",
+          "description": "القيمة المضافة التي تُفقد عندما يتغيب العمال المرضى أو يعملون بإنتاجية منخفضة"
+        }
+      }
     },
     {
       "name": "financial hardship due to ill health",
       "from": "ill health",
       "verb": "can cause",
       "to": "financial hardship",
-      "description": "a household that pays for health care out of its own pocket can no longer afford food, housing or education, or is pushed into poverty"
+      "description": "a household that pays for health care out of its own pocket can no longer afford food, housing or education, or is pushed into poverty",
+      "translations": {
+        "de": {
+          "name": "finanzielle Notlage durch schlechte Gesundheit",
+          "description": "ein Haushalt, der die Gesundheitsversorgung aus eigener Tasche bezahlt, kann sich Nahrung, Wohnung oder Bildung nicht mehr leisten oder wird in die Armut gedrängt"
+        },
+        "it": {
+          "name": "difficoltà finanziaria dovuta alla cattiva salute",
+          "description": "una famiglia che paga l'assistenza sanitaria di tasca propria non può più permettersi cibo, alloggio o istruzione, oppure viene spinta nella povertà"
+        },
+        "fr": {
+          "name": "difficulté financière due à la mauvaise santé",
+          "description": "un ménage qui paie les soins de santé de sa poche ne peut plus se permettre la nourriture, le logement ou l'éducation, ou est poussé dans la pauvreté"
+        },
+        "es": {
+          "name": "dificultad financiera debida a la mala salud",
+          "description": "un hogar que paga la atención sanitaria de su propio bolsillo ya no puede permitirse alimentos, vivienda o educación, o se ve empujado a la pobreza"
+        },
+        "zh": {
+          "name": "健康不佳导致的财务困难",
+          "description": "自掏腰包支付医疗保健费用的家庭再也负担不起食物、住房或教育，或被推入贫困"
+        },
+        "ar": {
+          "name": "ضائقة مالية بسبب اعتلال الصحة",
+          "description": "أسرة تدفع تكاليف الرعاية الصحية من جيبها الخاص فلا تعود قادرة على تحمل تكاليف الغذاء أو السكن أو التعليم، أو تُدفع إلى الفقر"
+        }
+      }
     },
     {
       "name": "DALY due to ill health",
       "from": "ill health",
       "verb": "can cause",
       "to": "DALY",
-      "description": "the healthy life years lost by an early death or by living with a disease or a disability"
+      "description": "the healthy life years lost by an early death or by living with a disease or a disability",
+      "translations": {
+        "de": {
+          "name": "DALY durch schlechte Gesundheit",
+          "description": "die gesunden Lebensjahre, die durch einen frühen Tod oder durch ein Leben mit einer Krankheit oder einer Behinderung verloren gehen"
+        },
+        "it": {
+          "name": "DALY dovuti alla cattiva salute",
+          "description": "gli anni di vita in buona salute persi per una morte precoce o per il fatto di vivere con una malattia o una disabilità"
+        },
+        "fr": {
+          "name": "AVCI dues à la mauvaise santé",
+          "description": "les années de vie en bonne santé perdues par un décès précoce ou par la vie avec une maladie ou un handicap"
+        },
+        "es": {
+          "name": "AVAD debidos a la mala salud",
+          "description": "los años de vida sana perdidos por una muerte prematura o por vivir con una enfermedad o una discapacidad"
+        },
+        "zh": {
+          "name": "健康不佳导致的 DALY",
+          "description": "因过早死亡或带着疾病或残疾生活而损失的健康生命年"
+        },
+        "ar": {
+          "name": "DALY بسبب اعتلال الصحة",
+          "description": "سنوات الحياة الصحية المفقودة بسبب الوفاة المبكرة أو العيش مع مرض أو إعاقة"
+        }
+      }
     },
     {
       "name": "health reason",
       "description": "a reason of the potential loss of health; the page of this phrase shows the table of the reasons with the loss that each causes",
       "from": "reason",
       "verb": "of",
-      "to": "health"
+      "to": "health",
+      "translations": {
+        "de": {
+          "name": "Gesundheitsursache",
+          "description": "eine Ursache des potenziellen Verlusts der Gesundheit; die Seite dieser Phrase zeigt die Tabelle der Ursachen mit dem Verlust, den jede verursacht"
+        },
+        "it": {
+          "name": "motivo della salute",
+          "description": "un motivo della perdita potenziale della salute; la pagina di questa frase mostra la tabella dei motivi con la perdita che ciascuno causa"
+        },
+        "fr": {
+          "name": "raison de la santé",
+          "description": "une raison de la perte potentielle de la santé ; la page de cette phrase montre le tableau des raisons avec la perte que chacune cause"
+        },
+        "es": {
+          "name": "motivo de la salud",
+          "description": "un motivo de la pérdida potencial de la salud; la página de esta frase muestra la tabla de los motivos con la pérdida que causa cada uno"
+        },
+        "zh": {
+          "name": "健康成因",
+          "description": "健康潜在损失的一个成因；此短语的页面显示各成因及其各自造成的损失的表格"
+        },
+        "ar": {
+          "name": "مسبب الصحة",
+          "description": "مسبب للخسارة المحتملة للصحة؛ تعرض صفحة هذه العبارة جدول المسببات مع الخسارة التي يسببها كل منها"
+        }
+      }
     },
     {
       "name": "GDP loss (health reason)",
       "from": "GDP loss",
       "verb": "is a",
-      "to": "health reason"
+      "to": "health reason",
+      "translations": {
+        "de": {
+          "name": "BIP-Verlust (Gesundheitsursache)"
+        },
+        "it": {
+          "name": "perdita di PIL (motivo della salute)"
+        },
+        "fr": {
+          "name": "perte de PIB (raison de la santé)"
+        },
+        "es": {
+          "name": "pérdida de PIB (motivo de la salud)"
+        },
+        "zh": {
+          "name": "国内生产总值损失（健康成因）"
+        },
+        "ar": {
+          "name": "خسارة الناتج المحلي الإجمالي (مسبب الصحة)"
+        }
+      }
     },
     {
       "name": "health spending (health reason)",
       "from": "health spending",
       "verb": "is a",
-      "to": "health reason"
+      "to": "health reason",
+      "translations": {
+        "de": {
+          "name": "Gesundheitsausgaben (Gesundheitsursache)"
+        },
+        "it": {
+          "name": "spesa sanitaria (motivo della salute)"
+        },
+        "fr": {
+          "name": "dépenses de santé (raison de la santé)"
+        },
+        "es": {
+          "name": "gasto sanitario (motivo de la salud)"
+        },
+        "zh": {
+          "name": "卫生支出（健康成因）"
+        },
+        "ar": {
+          "name": "إنفاق صحي (مسبب الصحة)"
+        }
+      }
     },
     {
       "name": "social cost (health reason)",
       "from": "social cost",
       "verb": "is a",
-      "to": "health reason"
+      "to": "health reason",
+      "translations": {
+        "de": {
+          "name": "soziale Kosten (Gesundheitsursache)"
+        },
+        "it": {
+          "name": "costo sociale (motivo della salute)"
+        },
+        "fr": {
+          "name": "coût social (raison de la santé)"
+        },
+        "es": {
+          "name": "coste social (motivo de la salud)"
+        },
+        "zh": {
+          "name": "社会成本（健康成因）"
+        },
+        "ar": {
+          "name": "تكلفة اجتماعية (مسبب الصحة)"
+        }
+      }
     },
     {
       "name": "sickness absence (health reason)",
       "from": "sickness absence",
       "verb": "is a",
-      "to": "health reason"
+      "to": "health reason",
+      "translations": {
+        "de": {
+          "name": "krankheitsbedingte Abwesenheit (Gesundheitsursache)"
+        },
+        "it": {
+          "name": "assenza per malattia (motivo della salute)"
+        },
+        "fr": {
+          "name": "absence pour maladie (raison de la santé)"
+        },
+        "es": {
+          "name": "ausencia por enfermedad (motivo de la salud)"
+        },
+        "zh": {
+          "name": "因病缺勤（健康成因）"
+        },
+        "ar": {
+          "name": "غياب مرضي (مسبب الصحة)"
+        }
+      }
     },
     {
       "name": "labour productivity loss (health reason)",
       "from": "labour productivity loss",
       "verb": "is a",
-      "to": "health reason"
+      "to": "health reason",
+      "translations": {
+        "de": {
+          "name": "Arbeitsproduktivitätsverlust (Gesundheitsursache)"
+        },
+        "it": {
+          "name": "perdita di produttività del lavoro (motivo della salute)"
+        },
+        "fr": {
+          "name": "perte de productivité du travail (raison de la santé)"
+        },
+        "es": {
+          "name": "pérdida de productividad laboral (motivo de la salud)"
+        },
+        "zh": {
+          "name": "劳动生产率损失（健康成因）"
+        },
+        "ar": {
+          "name": "خسارة إنتاجية العمل (مسبب الصحة)"
+        }
+      }
     },
     {
       "name": "financial hardship (health reason)",
       "from": "financial hardship",
       "verb": "is a",
-      "to": "health reason"
+      "to": "health reason",
+      "translations": {
+        "de": {
+          "name": "finanzielle Notlage (Gesundheitsursache)"
+        },
+        "it": {
+          "name": "difficoltà finanziaria (motivo della salute)"
+        },
+        "fr": {
+          "name": "difficulté financière (raison de la santé)"
+        },
+        "es": {
+          "name": "dificultad financiera (motivo de la salud)"
+        },
+        "zh": {
+          "name": "财务困难（健康成因）"
+        },
+        "ar": {
+          "name": "ضائقة مالية (مسبب الصحة)"
+        }
+      }
     },
     {
       "name": "DALY (health reason)",
       "from": "DALY",
       "verb": "is a",
-      "to": "health reason"
+      "to": "health reason",
+      "translations": {
+        "de": {
+          "name": "DALY (Gesundheitsursache)"
+        },
+        "it": {
+          "name": "DALY (motivo della salute)"
+        },
+        "fr": {
+          "name": "AVCI (raison de la santé)"
+        },
+        "es": {
+          "name": "AVAD (motivo de la salud)"
+        },
+        "zh": {
+          "name": "DALY（健康成因）"
+        },
+        "ar": {
+          "name": "DALY (مسبب الصحة)"
+        }
+      }
     },
     {
       "name": "potential loss",
@@ -461,19 +1347,85 @@
       "description": "the own columns of the table of the health reasons",
       "from": "health reason",
       "verb": "has a",
-      "to": "table column"
+      "to": "table column",
+      "translations": {
+        "de": {
+          "name": "Spalten der Gesundheitsursachen",
+          "description": "die eigenen Spalten der Tabelle der Gesundheitsursachen"
+        },
+        "it": {
+          "name": "colonne dei motivi della salute",
+          "description": "le colonne proprie della tabella dei motivi della salute"
+        },
+        "fr": {
+          "name": "colonnes des raisons de la santé",
+          "description": "les colonnes propres au tableau des raisons de la santé"
+        },
+        "es": {
+          "name": "columnas de los motivos de la salud",
+          "description": "las columnas propias de la tabla de los motivos de la salud"
+        },
+        "zh": {
+          "name": "健康成因列",
+          "description": "健康成因表格的专属列"
+        },
+        "ar": {
+          "name": "أعمدة مسببات الصحة",
+          "description": "الأعمدة الخاصة بجدول مسببات الصحة"
+        }
+      }
     },
     {
       "name": "health reason columns reason",
       "from": "health reason columns",
       "verb": "has a",
-      "to": "reason"
+      "to": "reason",
+      "translations": {
+        "de": {
+          "name": "Spalte Ursache der Gesundheitsursachen"
+        },
+        "it": {
+          "name": "colonna motivo dei motivi della salute"
+        },
+        "fr": {
+          "name": "colonne raison des raisons de la santé"
+        },
+        "es": {
+          "name": "columna motivo de los motivos de la salud"
+        },
+        "zh": {
+          "name": "健康成因的成因列"
+        },
+        "ar": {
+          "name": "عمود المسبب لمسببات الصحة"
+        }
+      }
     },
     {
       "name": "health reason columns potential loss in EUR",
       "from": "health reason columns",
       "verb": "has a",
-      "to": "potential loss in EUR"
+      "to": "potential loss in EUR",
+      "translations": {
+        "de": {
+          "name": "Spalte potenzieller Verlust in EUR der Gesundheitsursachen"
+        },
+        "it": {
+          "name": "colonna perdita potenziale in EUR dei motivi della salute"
+        },
+        "fr": {
+          "name": "colonne perte potentielle en EUR des raisons de la santé"
+        },
+        "es": {
+          "name": "columna pérdida potencial en EUR de los motivos de la salud"
+        },
+        "zh": {
+          "name": "健康成因的以 EUR 计潜在损失列"
+        },
+        "ar": {
+          "name": "عمود الخسارة المحتملة بـ EUR لمسببات الصحة"
+        }
+      }
     },
     {
       "from": "health reason columns potential loss in EUR",
@@ -490,13 +1442,59 @@
       "description": "the own default sorting of the table of the health reasons, the biggest potential loss on top",
       "from": "health reason",
       "verb": "has a",
-      "to": "table sort"
+      "to": "table sort",
+      "translations": {
+        "de": {
+          "name": "Sortierung der Gesundheitsursachen",
+          "description": "die eigene Standardsortierung der Tabelle der Gesundheitsursachen, der größte potenzielle Verlust oben"
+        },
+        "it": {
+          "name": "ordinamento dei motivi della salute",
+          "description": "l'ordinamento predefinito proprio della tabella dei motivi della salute, con la perdita potenziale maggiore in cima"
+        },
+        "fr": {
+          "name": "tri des raisons de la santé",
+          "description": "le tri par défaut propre au tableau des raisons de la santé, la plus grande perte potentielle en haut"
+        },
+        "es": {
+          "name": "ordenación de los motivos de la salud",
+          "description": "la ordenación predeterminada propia de la tabla de los motivos de la salud, con la mayor pérdida potencial arriba"
+        },
+        "zh": {
+          "name": "健康成因排序",
+          "description": "健康成因表格的专属默认排序，潜在损失最大者位于顶部"
+        },
+        "ar": {
+          "name": "فرز مسببات الصحة",
+          "description": "الفرز الافتراضي الخاص بجدول مسببات الصحة، مع أكبر خسارة محتملة في الأعلى"
+        }
+      }
     },
     {
       "name": "health reason sort numeric descending of potential loss in EUR",
       "from": "health reason sort",
       "verb": "has a",
-      "to": "numeric descending of potential loss in EUR"
+      "to": "numeric descending of potential loss in EUR",
+      "translations": {
+        "de": {
+          "name": "Sortierung der Gesundheitsursachen numerisch absteigend nach potenziellem Verlust in EUR"
+        },
+        "it": {
+          "name": "ordinamento dei motivi della salute numerico decrescente per perdita potenziale in EUR"
+        },
+        "fr": {
+          "name": "tri des raisons de la santé numérique décroissant selon la perte potentielle en EUR"
+        },
+        "es": {
+          "name": "ordenación de los motivos de la salud numérica descendente por pérdida potencial en EUR"
+        },
+        "zh": {
+          "name": "健康成因按以 EUR 计潜在损失数值降序排序"
+        },
+        "ar": {
+          "name": "فرز تنازلي رقمي لمسببات الصحة حسب الخسارة المحتملة بـ EUR"
+        }
+      }
     },
     {
       "name": "union (political)",
@@ -516,39 +1514,221 @@
     {
       "name": "McKinsey Global Institute (2020) Prioritizing health",
       "description": "McKinsey Global Institute (2020): Prioritizing health: A prescription for prosperity, July 2020, summarised by the authors Remes, J. and Linzer, K. in 'Seizing the health opportunity' (Project Syndicate). Each year poor health reduces the global GDP by 15 percent, mostly by early deaths and by people who cannot fully take part in work; better health could add USD 12 trillion or 8 percent to the global GDP in 2040 and reduce the global disease burden by 40 percent over 20 years; proven health interventions return USD 2 to 4 for each dollar invested.",
-      "url": "https://www.mckinsey.com/industries/healthcare/our-insights/prioritizing-health-a-prescription-for-prosperity"
+      "url": "https://www.mckinsey.com/industries/healthcare/our-insights/prioritizing-health-a-prescription-for-prosperity",
+      "translations": {
+        "de": {
+          "name": "McKinsey Global Institute (2020) Prioritizing health",
+          "description": "McKinsey Global Institute (2020): Prioritizing health: A prescription for prosperity, Juli 2020, von den Autoren Remes, J. und Linzer, K. in „Seizing the health opportunity“ (Project Syndicate) zusammengefasst. Jedes Jahr verringert schlechte Gesundheit das globale BIP um 15 Prozent, vor allem durch frühe Todesfälle und durch Menschen, die nicht voll am Arbeitsleben teilnehmen können; bessere Gesundheit könnte dem globalen BIP im Jahr 2040 12 Billionen USD oder 8 Prozent hinzufügen und die globale Krankheitslast über 20 Jahre um 40 Prozent verringern; bewährte Gesundheitsmaßnahmen bringen für jeden investierten Dollar 2 bis 4 USD ein."
+        },
+        "it": {
+          "name": "McKinsey Global Institute (2020) Prioritizing health",
+          "description": "McKinsey Global Institute (2020): Prioritizing health: A prescription for prosperity, luglio 2020, riassunto dagli autori Remes, J. e Linzer, K. in «Seizing the health opportunity» (Project Syndicate). Ogni anno la cattiva salute riduce il PIL mondiale del 15 per cento, soprattutto a causa delle morti precoci e delle persone che non possono partecipare pienamente al lavoro; una salute migliore potrebbe aggiungere al PIL mondiale 12.000 miliardi di USD, ovvero l'8 per cento, nel 2040 e ridurre il carico globale di malattia del 40 per cento in 20 anni; gli interventi sanitari di comprovata efficacia rendono da 2 a 4 USD per ogni dollaro investito."
+        },
+        "fr": {
+          "name": "McKinsey Global Institute (2020) Prioritizing health",
+          "description": "McKinsey Global Institute (2020) : Prioritizing health: A prescription for prosperity, juillet 2020, résumé par les auteurs Remes, J. et Linzer, K. dans « Seizing the health opportunity » (Project Syndicate). Chaque année, la mauvaise santé réduit le PIB mondial de 15 pour cent, principalement par des décès précoces et par des personnes qui ne peuvent pas pleinement participer au travail ; une meilleure santé pourrait ajouter 12 billions d'USD, soit 8 pour cent, au PIB mondial en 2040 et réduire la charge mondiale de morbidité de 40 pour cent sur 20 ans ; les interventions de santé éprouvées rapportent de 2 à 4 USD pour chaque dollar investi."
+        },
+        "es": {
+          "name": "McKinsey Global Institute (2020) Prioritizing health",
+          "description": "McKinsey Global Institute (2020): Prioritizing health: A prescription for prosperity, julio de 2020, resumido por los autores Remes, J. y Linzer, K. en «Seizing the health opportunity» (Project Syndicate). Cada año la mala salud reduce el PIB mundial en un 15 por ciento, sobre todo por muertes prematuras y por personas que no pueden participar plenamente en el trabajo; una mejor salud podría añadir 12 billones de USD, o un 8 por ciento, al PIB mundial en 2040 y reducir la carga mundial de enfermedad en un 40 por ciento en 20 años; las intervenciones sanitarias probadas rinden de 2 a 4 USD por cada dólar invertido."
+        },
+        "zh": {
+          "name": "McKinsey Global Institute (2020) Prioritizing health",
+          "description": "McKinsey Global Institute (2020)：Prioritizing health: A prescription for prosperity，2020 年 7 月，由作者 Remes, J. 和 Linzer, K. 在“Seizing the health opportunity”（Project Syndicate）中总结。健康不佳每年使全球国内生产总值减少 15%，主要原因是过早死亡以及人们无法充分参与工作；更好的健康可在 2040 年为全球国内生产总值增加 12 万亿 USD 即 8%，并在 20 年内将全球疾病负担减少 40%；经过验证的卫生干预措施每投资 1 美元可回报 2 至 4 USD。"
+        },
+        "ar": {
+          "name": "McKinsey Global Institute (2020) Prioritizing health",
+          "description": "McKinsey Global Institute (2020): Prioritizing health: A prescription for prosperity، يوليو 2020، لخّصه المؤلفان Remes, J. وLinzer, K. في «Seizing the health opportunity» (Project Syndicate). يقلل اعتلال الصحة كل عام الناتج المحلي الإجمالي العالمي بنسبة 15 في المئة، ولا سيما بسبب الوفيات المبكرة والأشخاص الذين لا يستطيعون المشاركة الكاملة في العمل؛ ويمكن لصحة أفضل أن تضيف 12 تريليون USD أو 8 في المئة إلى الناتج المحلي الإجمالي العالمي في عام 2040 وأن تخفض العبء العالمي للمرض بنسبة 40 في المئة على مدى 20 عامًا؛ وتحقق التدخلات الصحية المثبتة عائدًا من 2 إلى 4 USD لكل دولار مستثمر."
+        }
+      }
     },
     {
       "name": "Bloom et al. (2011) Global Economic Burden of Non-communicable Diseases",
       "description": "Bloom, D. E., Cafiero, E. T., Jané-Llopis, E., Abrahams-Gessel, S., Bloom, L. R., Fathima, S., Feigl, A. B., Gaziano, T., Mowafi, M., Pandya, A., Prettner, K., Rosenberg, L., Seligman, B., Stein, A. Z., Weinstein, C. (2011): The Global Economic Burden of Noncommunicable Diseases. Geneva: World Economic Forum and Harvard School of Public Health. EPIC macroeconomic model, Table 14: the cumulative output loss of the cardiovascular diseases, the chronic respiratory diseases, the cancers, diabetes and the mental disorders over 2011-2030 is USD 46.7 trillion (of 2010), about 75 percent of the global GDP of 2010 (USD 63 trillion) or 3.75 percent per year; the mental disorders cause USD 16.3 trillion, the cardiovascular diseases USD 15.6 trillion and the cancers USD 8.3 trillion; the executive summary rounds the loss of the mental disorders to USD 16.1 trillion.",
       "url": "https://www3.weforum.org/docs/WEF_Harvard_HE_GlobalEconomicBurdenNonCommunicableDiseases_2011.pdf",
-      "type": "PDF"
+      "type": "PDF",
+      "translations": {
+        "de": {
+          "name": "Bloom et al. (2011) Global Economic Burden of Non-communicable Diseases",
+          "description": "Bloom, D. E., Cafiero, E. T., Jané-Llopis, E., Abrahams-Gessel, S., Bloom, L. R., Fathima, S., Feigl, A. B., Gaziano, T., Mowafi, M., Pandya, A., Prettner, K., Rosenberg, L., Seligman, B., Stein, A. Z., Weinstein, C. (2011): The Global Economic Burden of Noncommunicable Diseases. Genf: World Economic Forum und Harvard School of Public Health. Makroökonomisches EPIC-Modell, Tabelle 14: Der kumulierte Produktionsverlust durch die Herz-Kreislauf-Erkrankungen, die chronischen Atemwegserkrankungen, die Krebserkrankungen, Diabetes und die psychischen Störungen über 2011-2030 beträgt 46,7 Billionen USD (von 2010), etwa 75 Prozent des globalen BIP von 2010 (63 Billionen USD) oder 3,75 Prozent pro Jahr; die psychischen Störungen verursachen 16,3 Billionen USD, die Herz-Kreislauf-Erkrankungen 15,6 Billionen USD und die Krebserkrankungen 8,3 Billionen USD; die Management-Zusammenfassung rundet den Verlust durch die psychischen Störungen auf 16,1 Billionen USD."
+        },
+        "it": {
+          "name": "Bloom et al. (2011) Global Economic Burden of Non-communicable Diseases",
+          "description": "Bloom, D. E., Cafiero, E. T., Jané-Llopis, E., Abrahams-Gessel, S., Bloom, L. R., Fathima, S., Feigl, A. B., Gaziano, T., Mowafi, M., Pandya, A., Prettner, K., Rosenberg, L., Seligman, B., Stein, A. Z., Weinstein, C. (2011): The Global Economic Burden of Noncommunicable Diseases. Ginevra: World Economic Forum e Harvard School of Public Health. Modello macroeconomico EPIC, tabella 14: la perdita di produzione cumulata delle malattie cardiovascolari, delle malattie respiratorie croniche, dei tumori, del diabete e dei disturbi mentali nel periodo 2011-2030 è di 46.700 miliardi di USD (del 2010), circa il 75 per cento del PIL mondiale del 2010 (63.000 miliardi di USD) ovvero il 3,75 per cento all'anno; i disturbi mentali causano 16.300 miliardi di USD, le malattie cardiovascolari 15.600 miliardi di USD e i tumori 8.300 miliardi di USD; la sintesi esecutiva arrotonda la perdita dei disturbi mentali a 16.100 miliardi di USD."
+        },
+        "fr": {
+          "name": "Bloom et al. (2011) Global Economic Burden of Non-communicable Diseases",
+          "description": "Bloom, D. E., Cafiero, E. T., Jané-Llopis, E., Abrahams-Gessel, S., Bloom, L. R., Fathima, S., Feigl, A. B., Gaziano, T., Mowafi, M., Pandya, A., Prettner, K., Rosenberg, L., Seligman, B., Stein, A. Z., Weinstein, C. (2011) : The Global Economic Burden of Noncommunicable Diseases. Genève : World Economic Forum et Harvard School of Public Health. Modèle macroéconomique EPIC, tableau 14 : la perte de production cumulée des maladies cardiovasculaires, des maladies respiratoires chroniques, des cancers, du diabète et des troubles mentaux sur 2011-2030 est de 46,7 billions d'USD (de 2010), environ 75 pour cent du PIB mondial de 2010 (63 billions d'USD) ou 3,75 pour cent par an ; les troubles mentaux causent 16,3 billions d'USD, les maladies cardiovasculaires 15,6 billions d'USD et les cancers 8,3 billions d'USD ; le résumé analytique arrondit la perte des troubles mentaux à 16,1 billions d'USD."
+        },
+        "es": {
+          "name": "Bloom et al. (2011) Global Economic Burden of Non-communicable Diseases",
+          "description": "Bloom, D. E., Cafiero, E. T., Jané-Llopis, E., Abrahams-Gessel, S., Bloom, L. R., Fathima, S., Feigl, A. B., Gaziano, T., Mowafi, M., Pandya, A., Prettner, K., Rosenberg, L., Seligman, B., Stein, A. Z., Weinstein, C. (2011): The Global Economic Burden of Noncommunicable Diseases. Ginebra: World Economic Forum y Harvard School of Public Health. Modelo macroeconómico EPIC, tabla 14: la pérdida de producción acumulada de las enfermedades cardiovasculares, las enfermedades respiratorias crónicas, los cánceres, la diabetes y los trastornos mentales en 2011-2030 es de 46,7 billones de USD (de 2010), cerca del 75 por ciento del PIB mundial de 2010 (63 billones de USD) o el 3,75 por ciento anual; los trastornos mentales causan 16,3 billones de USD, las enfermedades cardiovasculares 15,6 billones de USD y los cánceres 8,3 billones de USD; el resumen ejecutivo redondea la pérdida de los trastornos mentales a 16,1 billones de USD."
+        },
+        "zh": {
+          "name": "Bloom et al. (2011) Global Economic Burden of Non-communicable Diseases",
+          "description": "Bloom, D. E., Cafiero, E. T., Jané-Llopis, E., Abrahams-Gessel, S., Bloom, L. R., Fathima, S., Feigl, A. B., Gaziano, T., Mowafi, M., Pandya, A., Prettner, K., Rosenberg, L., Seligman, B., Stein, A. Z., Weinstein, C. (2011)：The Global Economic Burden of Noncommunicable Diseases。日内瓦：World Economic Forum 和 Harvard School of Public Health。EPIC 宏观经济模型，表 14：心血管疾病、慢性呼吸系统疾病、癌症、糖尿病和精神障碍在 2011-2030 年间造成的累计产出损失为 46.7 万亿 USD（按 2010 年计），约为 2010 年全球国内生产总值（63 万亿 USD）的 75%，即每年 3.75%；精神障碍造成 16.3 万亿 USD，心血管疾病造成 15.6 万亿 USD，癌症造成 8.3 万亿 USD；执行摘要将精神障碍造成的损失取整为 16.1 万亿 USD。"
+        },
+        "ar": {
+          "name": "Bloom et al. (2011) Global Economic Burden of Non-communicable Diseases",
+          "description": "Bloom, D. E., Cafiero, E. T., Jané-Llopis, E., Abrahams-Gessel, S., Bloom, L. R., Fathima, S., Feigl, A. B., Gaziano, T., Mowafi, M., Pandya, A., Prettner, K., Rosenberg, L., Seligman, B., Stein, A. Z., Weinstein, C. (2011): The Global Economic Burden of Noncommunicable Diseases. جنيف: World Economic Forum وHarvard School of Public Health. النموذج الاقتصادي الكلي EPIC، الجدول 14: تبلغ الخسارة التراكمية في الناتج بسبب أمراض القلب والأوعية الدموية وأمراض الجهاز التنفسي المزمنة والسرطانات والسكري والاضطرابات النفسية خلال 2011-2030 ما قيمته 46.7 تريليون USD (بأسعار 2010)، أي نحو 75 في المئة من الناتج المحلي الإجمالي العالمي لعام 2010 (63 تريليون USD) أو 3.75 في المئة سنويًا؛ وتتسبب الاضطرابات النفسية في 16.3 تريليون USD، وأمراض القلب والأوعية الدموية في 15.6 تريليون USD، والسرطانات في 8.3 تريليون USD؛ ويقرّب الملخص التنفيذي خسارة الاضطرابات النفسية إلى 16.1 تريليون USD."
+        }
+      }
     },
     {
       "name": "Chen et al. (2023)",
       "description": "Chen, S., Cao, Z., Prettner, K. et al., with the co-senior authors Wang, C. and Bloom, D. E. (2023): Estimates and Projections of the Global Economic Cost of 29 Cancers in 204 Countries and Territories From 2020 to 2050. JAMA Oncology 9(4), 465-472. The global economic cost of the cancers over 2020-2050 is INT$ 25.2 trillion (95 percent uncertainty interval 18.2 to 35.1 trillion) in 2017 international dollars, equivalent to an annual tax of 0.55 percent (0.397 to 0.766 percent) on the global GDP; China bears INT$ 6.1 trillion or 24.1 percent of the global cost and the United States INT$ 5.3 trillion or 20.8 percent; the lung cancer causes 15.4 percent of the cost.",
-      "doi": "10.1001/jamaoncol.2022.7826"
+      "doi": "10.1001/jamaoncol.2022.7826",
+      "translations": {
+        "de": {
+          "name": "Chen et al. (2023)",
+          "description": "Chen, S., Cao, Z., Prettner, K. et al., mit den gemeinsamen Seniorautoren Wang, C. und Bloom, D. E. (2023): Estimates and Projections of the Global Economic Cost of 29 Cancers in 204 Countries and Territories From 2020 to 2050. JAMA Oncology 9(4), 465-472. Die globalen wirtschaftlichen Kosten der Krebserkrankungen über 2020-2050 betragen 25,2 Billionen INT$ (95-Prozent-Unsicherheitsintervall 18,2 bis 35,1 Billionen) in internationalen Dollar von 2017, was einer jährlichen Steuer von 0,55 Prozent (0,397 bis 0,766 Prozent) auf das globale BIP entspricht; China trägt 6,1 Billionen INT$ oder 24,1 Prozent der globalen Kosten und die Vereinigten Staaten 5,3 Billionen INT$ oder 20,8 Prozent; der Lungenkrebs verursacht 15,4 Prozent der Kosten."
+        },
+        "it": {
+          "name": "Chen et al. (2023)",
+          "description": "Chen, S., Cao, Z., Prettner, K. et al., con gli autori senior congiunti Wang, C. e Bloom, D. E. (2023): Estimates and Projections of the Global Economic Cost of 29 Cancers in 204 Countries and Territories From 2020 to 2050. JAMA Oncology 9(4), 465-472. Il costo economico globale dei tumori nel periodo 2020-2050 è di 25.200 miliardi di INT$ (intervallo di incertezza al 95 per cento da 18.200 a 35.100 miliardi) in dollari internazionali del 2017, pari a un'imposta annua dello 0,55 per cento (da 0,397 a 0,766 per cento) sul PIL mondiale; la Cina sostiene 6.100 miliardi di INT$, ovvero il 24,1 per cento del costo globale, e gli Stati Uniti 5.300 miliardi di INT$, ovvero il 20,8 per cento; il cancro del polmone causa il 15,4 per cento del costo."
+        },
+        "fr": {
+          "name": "Chen et al. (2023)",
+          "description": "Chen, S., Cao, Z., Prettner, K. et al., avec les co-auteurs seniors Wang, C. et Bloom, D. E. (2023) : Estimates and Projections of the Global Economic Cost of 29 Cancers in 204 Countries and Territories From 2020 to 2050. JAMA Oncology 9(4), 465-472. Le coût économique mondial des cancers sur 2020-2050 est de 25,2 billions d'INT$ (intervalle d'incertitude à 95 pour cent de 18,2 à 35,1 billions) en dollars internationaux de 2017, ce qui équivaut à une taxe annuelle de 0,55 pour cent (0,397 à 0,766 pour cent) sur le PIB mondial ; la Chine supporte 6,1 billions d'INT$, soit 24,1 pour cent du coût mondial, et les États-Unis 5,3 billions d'INT$, soit 20,8 pour cent ; le cancer du poumon cause 15,4 pour cent du coût."
+        },
+        "es": {
+          "name": "Chen et al. (2023)",
+          "description": "Chen, S., Cao, Z., Prettner, K. et al., con los coautores sénior Wang, C. y Bloom, D. E. (2023): Estimates and Projections of the Global Economic Cost of 29 Cancers in 204 Countries and Territories From 2020 to 2050. JAMA Oncology 9(4), 465-472. El coste económico mundial de los cánceres en 2020-2050 es de 25,2 billones de INT$ (intervalo de incertidumbre del 95 por ciento de 18,2 a 35,1 billones) en dólares internacionales de 2017, equivalente a un impuesto anual del 0,55 por ciento (del 0,397 al 0,766 por ciento) sobre el PIB mundial; China soporta 6,1 billones de INT$, o el 24,1 por ciento del coste mundial, y los Estados Unidos 5,3 billones de INT$, o el 20,8 por ciento; el cáncer de pulmón causa el 15,4 por ciento del coste."
+        },
+        "zh": {
+          "name": "Chen et al. (2023)",
+          "description": "Chen, S., Cao, Z., Prettner, K. 等，共同资深作者为 Wang, C. 和 Bloom, D. E. (2023)：Estimates and Projections of the Global Economic Cost of 29 Cancers in 204 Countries and Territories From 2020 to 2050。JAMA Oncology 9(4), 465-472。2020-2050 年间癌症造成的全球经济成本为 25.2 万亿 INT$（95% 不确定性区间为 18.2 至 35.1 万亿），按 2017 年国际元计，相当于对全球国内生产总值每年征收 0.55%（0.397% 至 0.766%）的税；中国承担 6.1 万亿 INT$，即全球成本的 24.1%，美国承担 5.3 万亿 INT$，即 20.8%；肺癌造成 15.4% 的成本。"
+        },
+        "ar": {
+          "name": "Chen et al. (2023)",
+          "description": "Chen, S., Cao, Z., Prettner, K. وآخرون، مع المؤلفَين الرئيسيين المشاركين Wang, C. وBloom, D. E. (2023): Estimates and Projections of the Global Economic Cost of 29 Cancers in 204 Countries and Territories From 2020 to 2050. JAMA Oncology 9(4), 465-472. تبلغ التكلفة الاقتصادية العالمية للسرطانات خلال 2020-2050 ما قيمته 25.2 تريليون INT$ (فاصل عدم اليقين 95 في المئة من 18.2 إلى 35.1 تريليون) بالدولار الدولي لعام 2017، أي ما يعادل ضريبة سنوية بنسبة 0.55 في المئة (من 0.397 إلى 0.766 في المئة) على الناتج المحلي الإجمالي العالمي؛ وتتحمل الصين 6.1 تريليون INT$ أو 24.1 في المئة من التكلفة العالمية، والولايات المتحدة 5.3 تريليون INT$ أو 20.8 في المئة؛ ويتسبب سرطان الرئة في 15.4 في المئة من التكلفة."
+        }
+      }
     },
     {
       "name": "WHO (2023) Global spending on health",
       "description": "World Health Organization (2023): news release of 11 December 2023 'WHO calls on governments for urgent action to invest in Universal Health Coverage' on its global health expenditure report: in 2021 the global spending on health reached a new high of USD 9.8 trillion or 10.3 percent of the global GDP.",
-      "url": "https://www.who.int/news/item/11-12-2023-who-calls-on-governments-for-urgent-action-to-invest-in-universal-health-coverage"
+      "url": "https://www.who.int/news/item/11-12-2023-who-calls-on-governments-for-urgent-action-to-invest-in-universal-health-coverage",
+      "translations": {
+        "de": {
+          "name": "WHO (2023) Global spending on health",
+          "description": "Weltgesundheitsorganisation (2023): Pressemitteilung vom 11. Dezember 2023 „WHO calls on governments for urgent action to invest in Universal Health Coverage“ zu ihrem Bericht über die globalen Gesundheitsausgaben: 2021 erreichten die globalen Gesundheitsausgaben mit 9,8 Billionen USD oder 10,3 Prozent des globalen BIP einen neuen Höchststand."
+        },
+        "it": {
+          "name": "WHO (2023) Global spending on health",
+          "description": "Organizzazione mondiale della sanità (2023): comunicato stampa dell'11 dicembre 2023 «WHO calls on governments for urgent action to invest in Universal Health Coverage» sul suo rapporto sulla spesa sanitaria mondiale: nel 2021 la spesa mondiale per la salute ha raggiunto il nuovo massimo di 9.800 miliardi di USD, ovvero il 10,3 per cento del PIL mondiale."
+        },
+        "fr": {
+          "name": "WHO (2023) Global spending on health",
+          "description": "Organisation mondiale de la santé (2023) : communiqué de presse du 11 décembre 2023 « WHO calls on governments for urgent action to invest in Universal Health Coverage » sur son rapport sur les dépenses de santé mondiales : en 2021, les dépenses mondiales de santé ont atteint un nouveau record de 9,8 billions d'USD, soit 10,3 pour cent du PIB mondial."
+        },
+        "es": {
+          "name": "WHO (2023) Global spending on health",
+          "description": "Organización Mundial de la Salud (2023): comunicado de prensa del 11 de diciembre de 2023 «WHO calls on governments for urgent action to invest in Universal Health Coverage» sobre su informe del gasto mundial en salud: en 2021 el gasto mundial en salud alcanzó un nuevo máximo de 9,8 billones de USD, o el 10,3 por ciento del PIB mundial."
+        },
+        "zh": {
+          "name": "WHO (2023) Global spending on health",
+          "description": "世界卫生组织 (2023)：2023 年 12 月 11 日关于其全球卫生支出报告的新闻稿“WHO calls on governments for urgent action to invest in Universal Health Coverage”：2021 年全球卫生支出达到 9.8 万亿 USD 的新高，占全球国内生产总值的 10.3%。"
+        },
+        "ar": {
+          "name": "WHO (2023) Global spending on health",
+          "description": "منظمة الصحة العالمية (2023): بيان صحفي بتاريخ 11 ديسمبر 2023 بعنوان «WHO calls on governments for urgent action to invest in Universal Health Coverage» بشأن تقريرها عن الإنفاق الصحي العالمي: في عام 2021 بلغ الإنفاق العالمي على الصحة مستوى قياسيًا جديدًا قدره 9.8 تريليون USD أو 10.3 في المئة من الناتج المحلي الإجمالي العالمي."
+        }
+      }
     },
     {
       "name": "OECD/EU (2018) Health at a Glance: Europe 2018",
       "description": "OECD, European Union (2018): Health at a Glance: Europe 2018: State of Health in the EU Cycle, chapter 1 Promoting mental health in Europe, Table 1.1: the total cost of the mental health problems in the 28 EU countries in 2015 is EUR 607'074 million or 4.10 percent of the GDP, of which 1.31 percent of the GDP is spent on the health systems, 1.15 percent on the social benefits and 1.64 percent are indirect costs on the labour market by lower employment and productivity; by country 4.81 percent of the GDP in Germany, 3.71 percent in France, 4.07 percent in the United Kingdom, ranging from 2.12 percent in Romania to 5.38 percent in Denmark.",
       "doi": "10.1787/health_glance_eur-2018-en",
-      "url": "https://health.ec.europa.eu/system/files/2020-02/2018_healthatglance_rep_en_0.pdf"
+      "url": "https://health.ec.europa.eu/system/files/2020-02/2018_healthatglance_rep_en_0.pdf",
+      "translations": {
+        "de": {
+          "name": "OECD/EU (2018) Health at a Glance: Europe 2018",
+          "description": "OECD, Europäische Union (2018): Health at a Glance: Europe 2018: State of Health in the EU Cycle, Kapitel 1 Promoting mental health in Europe, Tabelle 1.1: Die Gesamtkosten der psychischen Gesundheitsprobleme in den 28 EU-Ländern betragen 2015 607.074 Millionen EUR oder 4,10 Prozent des BIP, wovon 1,31 Prozent des BIP für die Gesundheitssysteme ausgegeben werden, 1,15 Prozent für die Sozialleistungen und 1,64 Prozent indirekte Kosten auf dem Arbeitsmarkt durch geringere Beschäftigung und Produktivität sind; nach Ländern 4,81 Prozent des BIP in Deutschland, 3,71 Prozent in Frankreich, 4,07 Prozent im Vereinigten Königreich, von 2,12 Prozent in Rumänien bis 5,38 Prozent in Dänemark."
+        },
+        "it": {
+          "name": "OECD/EU (2018) Health at a Glance: Europe 2018",
+          "description": "OCSE, Unione europea (2018): Health at a Glance: Europe 2018: State of Health in the EU Cycle, capitolo 1 Promoting mental health in Europe, tabella 1.1: il costo totale dei problemi di salute mentale nei 28 paesi dell'UE nel 2015 è di 607.074 milioni di EUR, ovvero il 4,10 per cento del PIL, di cui l'1,31 per cento del PIL è speso per i sistemi sanitari, l'1,15 per cento per le prestazioni sociali e l'1,64 per cento sono costi indiretti sul mercato del lavoro dovuti a un'occupazione e una produttività inferiori; per paese il 4,81 per cento del PIL in Germania, il 3,71 per cento in Francia, il 4,07 per cento nel Regno Unito, dal 2,12 per cento in Romania al 5,38 per cento in Danimarca."
+        },
+        "fr": {
+          "name": "OECD/EU (2018) Health at a Glance: Europe 2018",
+          "description": "OCDE, Union européenne (2018) : Health at a Glance: Europe 2018: State of Health in the EU Cycle, chapitre 1 Promoting mental health in Europe, tableau 1.1 : le coût total des problèmes de santé mentale dans les 28 pays de l'UE en 2015 est de 607 074 millions d'EUR, soit 4,10 pour cent du PIB, dont 1,31 pour cent du PIB est consacré aux systèmes de santé, 1,15 pour cent aux prestations sociales et 1,64 pour cent sont des coûts indirects sur le marché du travail dus à un emploi et une productivité plus faibles ; par pays, 4,81 pour cent du PIB en Allemagne, 3,71 pour cent en France, 4,07 pour cent au Royaume-Uni, allant de 2,12 pour cent en Roumanie à 5,38 pour cent au Danemark."
+        },
+        "es": {
+          "name": "OECD/EU (2018) Health at a Glance: Europe 2018",
+          "description": "OCDE, Unión Europea (2018): Health at a Glance: Europe 2018: State of Health in the EU Cycle, capítulo 1 Promoting mental health in Europe, tabla 1.1: el coste total de los problemas de salud mental en los 28 países de la UE en 2015 es de 607 074 millones de EUR, o el 4,10 por ciento del PIB, de los cuales el 1,31 por ciento del PIB se gasta en los sistemas sanitarios, el 1,15 por ciento en las prestaciones sociales y el 1,64 por ciento son costes indirectos en el mercado laboral por un menor empleo y una menor productividad; por país, el 4,81 por ciento del PIB en Alemania, el 3,71 por ciento en Francia, el 4,07 por ciento en el Reino Unido, desde el 2,12 por ciento en Rumanía hasta el 5,38 por ciento en Dinamarca."
+        },
+        "zh": {
+          "name": "OECD/EU (2018) Health at a Glance: Europe 2018",
+          "description": "经合组织、欧洲联盟 (2018)：Health at a Glance: Europe 2018: State of Health in the EU Cycle，第 1 章 Promoting mental health in Europe，表 1.1：2015 年 28 个欧盟国家心理健康问题的总成本为 607,074 百万 EUR，即国内生产总值的 4.10%，其中国内生产总值的 1.31% 用于卫生系统，1.15% 用于社会福利，1.64% 是就业和生产率降低在劳动力市场上造成的间接成本；按国家计，德国为国内生产总值的 4.81%，法国为 3.71%，英国为 4.07%，范围从罗马尼亚的 2.12% 到丹麦的 5.38%。"
+        },
+        "ar": {
+          "name": "OECD/EU (2018) Health at a Glance: Europe 2018",
+          "description": "منظمة التعاون الاقتصادي والتنمية، الاتحاد الأوروبي (2018): Health at a Glance: Europe 2018: State of Health in the EU Cycle، الفصل 1 Promoting mental health in Europe، الجدول 1.1: تبلغ التكلفة الإجمالية لمشكلات الصحة النفسية في بلدان الاتحاد الأوروبي الـ 28 في عام 2015 ما قيمته 607,074 مليون EUR أو 4.10 في المئة من الناتج المحلي الإجمالي، منها 1.31 في المئة من الناتج المحلي الإجمالي تُنفق على النظم الصحية، و1.15 في المئة على المزايا الاجتماعية، و1.64 في المئة تكاليف غير مباشرة في سوق العمل بسبب انخفاض العمالة والإنتاجية؛ وحسب البلد 4.81 في المئة من الناتج المحلي الإجمالي في ألمانيا، و3.71 في المئة في فرنسا، و4.07 في المئة في المملكة المتحدة، وتتراوح بين 2.12 في المئة في رومانيا و5.38 في المئة في الدنمارك."
+        }
+      }
     },
     {
       "name": "BAuA (2025) Volkswirtschaftliche Kosten durch Arbeitsunfähigkeit 2024",
       "description": "Bundesanstalt für Arbeitsschutz und Arbeitsmedizin (2025): Volkswirtschaftliche Kosten durch Arbeitsunfähigkeit 2024. With 20.8 days of incapacity for work per employee there were 881.5 million days of incapacity for work in Germany in 2024; the production loss valued with the labour cost is EUR 134 billion or 3.0 percent of the gross national income and the loss of gross value added (lost labour productivity) EUR 227 billion or 5.1 percent of the gross national income; the mental and behavioural disorders cause a production loss of EUR 22.5 billion and a loss of gross value added of EUR 38.0 billion; only the days certified by a doctor are counted, so the short absences are underestimated.",
-      "url": "https://www.baua.de/DE/Themen/Monitoring-Evaluation/Zahlen-Daten-Fakten/Kosten-der-Arbeitsunfaehigkeit"
+      "url": "https://www.baua.de/DE/Themen/Monitoring-Evaluation/Zahlen-Daten-Fakten/Kosten-der-Arbeitsunfaehigkeit",
+      "translations": {
+        "de": {
+          "name": "BAuA (2025) Volkswirtschaftliche Kosten durch Arbeitsunfähigkeit 2024",
+          "description": "Bundesanstalt für Arbeitsschutz und Arbeitsmedizin (2025): Volkswirtschaftliche Kosten durch Arbeitsunfähigkeit 2024. Mit 20,8 Arbeitsunfähigkeitstagen je Arbeitnehmer gab es in Deutschland im Jahr 2024 881,5 Millionen Arbeitsunfähigkeitstage; der mit den Arbeitskosten bewertete Produktionsausfall beträgt 134 Milliarden EUR oder 3,0 Prozent des Bruttonationaleinkommens und der Ausfall an Bruttowertschöpfung (verlorene Arbeitsproduktivität) 227 Milliarden EUR oder 5,1 Prozent des Bruttonationaleinkommens; die psychischen und Verhaltensstörungen verursachen einen Produktionsausfall von 22,5 Milliarden EUR und einen Ausfall an Bruttowertschöpfung von 38,0 Milliarden EUR; nur die von einem Arzt bescheinigten Tage werden gezählt, daher werden die kurzen Fehlzeiten unterschätzt."
+        },
+        "it": {
+          "name": "BAuA (2025) Volkswirtschaftliche Kosten durch Arbeitsunfähigkeit 2024",
+          "description": "Bundesanstalt für Arbeitsschutz und Arbeitsmedizin (2025): Volkswirtschaftliche Kosten durch Arbeitsunfähigkeit 2024. Con 20,8 giorni di inabilità al lavoro per dipendente, in Germania nel 2024 ci sono stati 881,5 milioni di giorni di inabilità al lavoro; la perdita di produzione valutata con il costo del lavoro è di 134 miliardi di EUR, ovvero il 3,0 per cento del reddito nazionale lordo, e la perdita di valore aggiunto lordo (produttività del lavoro persa) di 227 miliardi di EUR, ovvero il 5,1 per cento del reddito nazionale lordo; i disturbi mentali e comportamentali causano una perdita di produzione di 22,5 miliardi di EUR e una perdita di valore aggiunto lordo di 38,0 miliardi di EUR; sono contati solo i giorni certificati da un medico, per cui le assenze brevi sono sottostimate."
+        },
+        "fr": {
+          "name": "BAuA (2025) Volkswirtschaftliche Kosten durch Arbeitsunfähigkeit 2024",
+          "description": "Bundesanstalt für Arbeitsschutz und Arbeitsmedizin (2025) : Volkswirtschaftliche Kosten durch Arbeitsunfähigkeit 2024. Avec 20,8 jours d'incapacité de travail par salarié, il y a eu 881,5 millions de jours d'incapacité de travail en Allemagne en 2024 ; la perte de production évaluée au coût du travail est de 134 milliards d'EUR, soit 3,0 pour cent du revenu national brut, et la perte de valeur ajoutée brute (productivité du travail perdue) de 227 milliards d'EUR, soit 5,1 pour cent du revenu national brut ; les troubles mentaux et du comportement causent une perte de production de 22,5 milliards d'EUR et une perte de valeur ajoutée brute de 38,0 milliards d'EUR ; seuls les jours certifiés par un médecin sont comptés, de sorte que les absences courtes sont sous-estimées."
+        },
+        "es": {
+          "name": "BAuA (2025) Volkswirtschaftliche Kosten durch Arbeitsunfähigkeit 2024",
+          "description": "Bundesanstalt für Arbeitsschutz und Arbeitsmedizin (2025): Volkswirtschaftliche Kosten durch Arbeitsunfähigkeit 2024. Con 20,8 días de incapacidad laboral por asalariado, en Alemania hubo 881,5 millones de días de incapacidad laboral en 2024; la pérdida de producción valorada al coste laboral es de 134 mil millones de EUR, o el 3,0 por ciento de la renta nacional bruta, y la pérdida de valor añadido bruto (productividad laboral perdida) de 227 mil millones de EUR, o el 5,1 por ciento de la renta nacional bruta; los trastornos mentales y del comportamiento causan una pérdida de producción de 22,5 mil millones de EUR y una pérdida de valor añadido bruto de 38,0 mil millones de EUR; solo se cuentan los días certificados por un médico, por lo que las ausencias cortas se subestiman."
+        },
+        "zh": {
+          "name": "BAuA (2025) Volkswirtschaftliche Kosten durch Arbeitsunfähigkeit 2024",
+          "description": "Bundesanstalt für Arbeitsschutz und Arbeitsmedizin (2025)：Volkswirtschaftliche Kosten durch Arbeitsunfähigkeit 2024。2024 年德国每名雇员有 20.8 个丧失工作能力日，共计 8.815 亿个丧失工作能力日；按劳动力成本计算的生产损失为 1,340 亿 EUR，即国民总收入的 3.0%，总增加值损失（劳动生产率损失）为 2,270 亿 EUR，即国民总收入的 5.1%；精神和行为障碍造成 225 亿 EUR 的生产损失和 380 亿 EUR 的总增加值损失；只统计经医生证明的天数，因此短期缺勤被低估。"
+        },
+        "ar": {
+          "name": "BAuA (2025) Volkswirtschaftliche Kosten durch Arbeitsunfähigkeit 2024",
+          "description": "Bundesanstalt für Arbeitsschutz und Arbeitsmedizin (2025): Volkswirtschaftliche Kosten durch Arbeitsunfähigkeit 2024. مع 20.8 يومًا من العجز عن العمل لكل موظف، بلغ عدد أيام العجز عن العمل في ألمانيا 881.5 مليون يوم في عام 2024؛ وتبلغ خسارة الإنتاج المقدرة بتكلفة العمل 134 مليار EUR أو 3.0 في المئة من الدخل القومي الإجمالي، وخسارة القيمة المضافة الإجمالية (إنتاجية العمل المفقودة) 227 مليار EUR أو 5.1 في المئة من الدخل القومي الإجمالي؛ وتتسبب الاضطرابات النفسية والسلوكية في خسارة إنتاج قدرها 22.5 مليار EUR وخسارة في القيمة المضافة الإجمالية قدرها 38.0 مليار EUR؛ ولا تُحتسب إلا الأيام التي يشهد بها طبيب، ولذلك يُقلَّل من تقدير حالات الغياب القصيرة."
+        }
+      }
     },
     {
       "name": "WHO Mental health at work fact sheet",
       "description": "World Health Organization fact sheet Mental health at work: globally an estimated 12 billion working days are lost every year to depression and anxiety at a cost of USD 1 trillion per year in lost productivity.",
-      "url": "https://www.who.int/news-room/fact-sheets/detail/mental-health-at-work"
+      "url": "https://www.who.int/news-room/fact-sheets/detail/mental-health-at-work",
+      "translations": {
+        "de": {
+          "name": "WHO Mental health at work fact sheet",
+          "description": "Faktenblatt der Weltgesundheitsorganisation Mental health at work: Weltweit gehen jedes Jahr schätzungsweise 12 Milliarden Arbeitstage durch Depressionen und Angstzustände verloren, mit Kosten von 1 Billion USD pro Jahr an verlorener Produktivität."
+        },
+        "it": {
+          "name": "WHO Mental health at work fact sheet",
+          "description": "Scheda informativa dell'Organizzazione mondiale della sanità Mental health at work: a livello mondiale si stima che ogni anno si perdano 12 miliardi di giornate lavorative a causa di depressione e ansia, con un costo di 1.000 miliardi di USD all'anno in produttività persa."
+        },
+        "fr": {
+          "name": "WHO Mental health at work fact sheet",
+          "description": "Aide-mémoire de l'Organisation mondiale de la santé Mental health at work : à l'échelle mondiale, on estime que 12 milliards de journées de travail sont perdues chaque année à cause de la dépression et de l'anxiété, pour un coût de 1 billion d'USD par an en perte de productivité."
+        },
+        "es": {
+          "name": "WHO Mental health at work fact sheet",
+          "description": "Nota descriptiva de la Organización Mundial de la Salud Mental health at work: a nivel mundial se estima que cada año se pierden 12 mil millones de días de trabajo por la depresión y la ansiedad, con un coste de 1 billón de USD al año en productividad perdida."
+        },
+        "zh": {
+          "name": "WHO Mental health at work fact sheet",
+          "description": "世界卫生组织情况说明书 Mental health at work：据估计，全球每年因抑郁症和焦虑而损失 120 亿个工作日，每年造成的生产力损失达 1 万亿 USD。"
+        },
+        "ar": {
+          "name": "WHO Mental health at work fact sheet",
+          "description": "صحيفة وقائع منظمة الصحة العالمية Mental health at work: يُقدَّر أنه يضيع على مستوى العالم كل عام 12 مليار يوم عمل بسبب الاكتئاب والقلق، بتكلفة قدرها 1 تريليون USD سنويًا من الإنتاجية المفقودة."
+        }
+      }
     },
     {
       "name": "WHO World Bank (2023) Tracking universal health coverage",
@@ -558,7 +1738,33 @@
     {
       "name": "GBD 2021 Diseases and Injuries Collaborators (2024)",
       "description": "GBD 2021 Diseases and Injuries Collaborators (2024): Global incidence, prevalence, years lived with disability (YLDs), disability-adjusted life-years (DALYs), and healthy life expectancy (HALE) for 371 diseases and injuries in 204 countries and territories and 811 subnational locations, 1990-2021: a systematic analysis for the Global Burden of Disease Study 2021. The Lancet 403(10440), 2133-2161. The global DALYs of all causes increased from 2.63 billion in 2010 to 2.88 billion (95 percent uncertainty interval 2.64 to 3.15) in 2021; the non-communicable diseases contributed 1.73 billion (1.54 to 1.94) DALYs in 2021; the leading causes were COVID-19 (212.0 million DALYs), the ischaemic heart disease (188.3 million), the neonatal disorders (186.3 million) and the stroke (160.4 million).",
-      "doi": "10.1016/S0140-6736(24)00757-8"
+      "doi": "10.1016/S0140-6736(24)00757-8",
+      "translations": {
+        "de": {
+          "name": "GBD 2021 Diseases and Injuries Collaborators (2024)",
+          "description": "GBD 2021 Diseases and Injuries Collaborators (2024): Global incidence, prevalence, years lived with disability (YLDs), disability-adjusted life-years (DALYs), and healthy life expectancy (HALE) for 371 diseases and injuries in 204 countries and territories and 811 subnational locations, 1990-2021: a systematic analysis for the Global Burden of Disease Study 2021. The Lancet 403(10440), 2133-2161. Die globalen DALYs aller Ursachen stiegen von 2,63 Milliarden im Jahr 2010 auf 2,88 Milliarden (95-Prozent-Unsicherheitsintervall 2,64 bis 3,15) im Jahr 2021; die nichtübertragbaren Krankheiten trugen 2021 1,73 Milliarden (1,54 bis 1,94) DALYs bei; die führenden Ursachen waren COVID-19 (212,0 Millionen DALYs), die ischämische Herzkrankheit (188,3 Millionen), die neonatalen Erkrankungen (186,3 Millionen) und der Schlaganfall (160,4 Millionen)."
+        },
+        "it": {
+          "name": "GBD 2021 Diseases and Injuries Collaborators (2024)",
+          "description": "GBD 2021 Diseases and Injuries Collaborators (2024): Global incidence, prevalence, years lived with disability (YLDs), disability-adjusted life-years (DALYs), and healthy life expectancy (HALE) for 371 diseases and injuries in 204 countries and territories and 811 subnational locations, 1990-2021: a systematic analysis for the Global Burden of Disease Study 2021. The Lancet 403(10440), 2133-2161. I DALY globali di tutte le cause sono aumentati da 2,63 miliardi nel 2010 a 2,88 miliardi (intervallo di incertezza al 95 per cento da 2,64 a 3,15) nel 2021; le malattie non trasmissibili hanno contribuito con 1,73 miliardi (da 1,54 a 1,94) di DALY nel 2021; le cause principali sono state la COVID-19 (212,0 milioni di DALY), la cardiopatia ischemica (188,3 milioni), i disturbi neonatali (186,3 milioni) e l'ictus (160,4 milioni)."
+        },
+        "fr": {
+          "name": "GBD 2021 Diseases and Injuries Collaborators (2024)",
+          "description": "GBD 2021 Diseases and Injuries Collaborators (2024) : Global incidence, prevalence, years lived with disability (YLDs), disability-adjusted life-years (DALYs), and healthy life expectancy (HALE) for 371 diseases and injuries in 204 countries and territories and 811 subnational locations, 1990-2021: a systematic analysis for the Global Burden of Disease Study 2021. The Lancet 403(10440), 2133-2161. Les AVCI mondiales toutes causes confondues sont passées de 2,63 milliards en 2010 à 2,88 milliards (intervalle d'incertitude à 95 pour cent de 2,64 à 3,15) en 2021 ; les maladies non transmissibles ont contribué à hauteur de 1,73 milliard (1,54 à 1,94) d'AVCI en 2021 ; les principales causes étaient la COVID-19 (212,0 millions d'AVCI), la cardiopathie ischémique (188,3 millions), les troubles néonatals (186,3 millions) et l'accident vasculaire cérébral (160,4 millions)."
+        },
+        "es": {
+          "name": "GBD 2021 Diseases and Injuries Collaborators (2024)",
+          "description": "GBD 2021 Diseases and Injuries Collaborators (2024): Global incidence, prevalence, years lived with disability (YLDs), disability-adjusted life-years (DALYs), and healthy life expectancy (HALE) for 371 diseases and injuries in 204 countries and territories and 811 subnational locations, 1990-2021: a systematic analysis for the Global Burden of Disease Study 2021. The Lancet 403(10440), 2133-2161. Los AVAD mundiales de todas las causas aumentaron de 2,63 mil millones en 2010 a 2,88 mil millones (intervalo de incertidumbre del 95 por ciento de 2,64 a 3,15) en 2021; las enfermedades no transmisibles aportaron 1,73 mil millones (1,54 a 1,94) de AVAD en 2021; las principales causas fueron la COVID-19 (212,0 millones de AVAD), la cardiopatía isquémica (188,3 millones), los trastornos neonatales (186,3 millones) y el accidente cerebrovascular (160,4 millones)."
+        },
+        "zh": {
+          "name": "GBD 2021 Diseases and Injuries Collaborators (2024)",
+          "description": "GBD 2021 Diseases and Injuries Collaborators (2024)：Global incidence, prevalence, years lived with disability (YLDs), disability-adjusted life-years (DALYs), and healthy life expectancy (HALE) for 371 diseases and injuries in 204 countries and territories and 811 subnational locations, 1990-2021: a systematic analysis for the Global Burden of Disease Study 2021。The Lancet 403(10440), 2133-2161。全球所有原因造成的 DALY 从 2010 年的 26.3 亿增加到 2021 年的 28.8 亿（95% 不确定性区间为 26.4 亿至 31.5 亿）；2021 年非传染性疾病贡献了 17.3 亿（15.4 亿至 19.4 亿）DALY；主要原因是 COVID-19（2.120 亿 DALY）、缺血性心脏病（1.883 亿）、新生儿疾病（1.863 亿）和脑卒中（1.604 亿）。"
+        },
+        "ar": {
+          "name": "GBD 2021 Diseases and Injuries Collaborators (2024)",
+          "description": "GBD 2021 Diseases and Injuries Collaborators (2024): Global incidence, prevalence, years lived with disability (YLDs), disability-adjusted life-years (DALYs), and healthy life expectancy (HALE) for 371 diseases and injuries in 204 countries and territories and 811 subnational locations, 1990-2021: a systematic analysis for the Global Burden of Disease Study 2021. The Lancet 403(10440), 2133-2161. ارتفعت سنوات DALY العالمية لجميع الأسباب من 2.63 مليار في عام 2010 إلى 2.88 مليار (فاصل عدم اليقين 95 في المئة من 2.64 إلى 3.15) في عام 2021؛ وأسهمت الأمراض غير السارية بـ 1.73 مليار (1.54 إلى 1.94) من سنوات DALY في عام 2021؛ وكانت الأسباب الرئيسية COVID-19 (212.0 مليون من سنوات DALY)، ومرض القلب الإقفاري (188.3 مليون)، واضطرابات حديثي الولادة (186.3 مليون)، والسكتة الدماغية (160.4 مليون)."
+        }
+      }
     }
   ],
   "values": [

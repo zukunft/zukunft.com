@@ -1,5 +1,15 @@
 # pending prio 2
 
+## start page
+
+maybe change the pinned links like 'global problem' to light buttons to make clear that they are clickable
+
+maybe change the pinned links with the explaining text to boxes with a preview picture
+
+### search field
+
+review the suggested search phrases and e.g. remove global problem and translate it to the local language
+
 ## concept
 
 add to docs/concept_paper_long_en.md that the fluid democracy can be used also for small groups e.g. cities, districts and even single families
@@ -628,6 +638,95 @@ hold it, so the developer changes them with their fixtures:
   (the German "Aufwand"), "operating profit" (administration costs, minus), "Vestas SA" (A/S), the two Nestlé sources
   with the same url, the cut url of the Migros source, "company with ratios" (rations), "bid-ask spread absolut",
   "monthly" (yearly averages as higher frequency)
+
+### English texts and objects of the sample data that the translation found wrong
+
+found by the agents of wave T2 (log `docs/llm/log/2026-12-11_data_translation_T2.md`) and translated as written:
+- `base_data`: "pre-industrial" calls 1850-1900 the period before the Industrial Revolution (the IPCC baseline), "YLL"
+  is described as years of potential life lost (YPLL), `poverty.json` has the calc note "692000000 / 8160000000 * 100"
+  for the share 0.0848 and the EU median income in USD (Eurostat reports EUR), `education.json` tags the shares 0.34
+  and 0.75 as "percent", `zh_canton.json` "Maschwanden" names the "Knonau district" (Bezirk Affoltern), the source
+  "Global Financial Centres Index 36" names three cities ahead of Zurich 17th, U+202F narrow no-break spaces in "per
+  100 000" and "May 2026"
+- the reasons files: "a workforce with less skills", "a higher risk to die", "lower secondary education" described
+  as ISCED 0 to 2, "95th percentile interval" (Loomba, twice), "the summary of the cost reasons" (sum), "after the
+  HHS regulatory impact method", "compared to a remaining in the European Union" (OBR), "on page 190.The US"
+  (Gutiérrez & Philippon), "GDP per capita compared to no warming" (Bilal & Känzig), "6971 of all 38455 hospitalized
+  patients" (38455 hospitalisations of 27697 patients), the CSRB url with "2025-03" for a report of 2024, "the own
+  columns" and "the own default sorting", the Swiss thousands separators "11'000" in English descriptions
+- one object with two meanings, so its translation fits only one use: "IT" (information technology, and the country
+  code of Italy in `use_cases/pv_yield_by_country.json`), "link" (a fixed link like a bridge, and a keyword of
+  `calculator_keywords.json`), "second home" built from the word "second", the time unit
+- the English description of a word that a later file writes over the meaning of its first file, so the translated
+  name (of the first file) and the translated description (of the later file) differ: "current" (present; electric
+  current), "fatigue" (tiredness; material fatigue), "limit" (a limitation; the limit of mathematics), "supply" (a
+  delivery; the supply of economics), "fossil" (the adjective; the noun), "y" (the variable; the stereotactic
+  coordinate of the MRI study), "i" (an index; the imaginary unit), "degree" (of temperature; of an angle), "consumer",
+  "elasticity", "erosion", "crime", "union", zh "energy" (能源 the energy source; the energy of physics), zh "line",
+  "consumption", "secondary"; a word with two meanings needs two objects, e.g. with a qualifier in brackets, or the
+  import should not replace a description by the one of a re-declaration
+- English descriptions of the system words: "global problem" (an editor's note "wikipedia does not really match"),
+  "problem" ("is if someone is getting unhappy"), "union" ("the data uses the triple of the meaning"), "favorable"
+  (an adjective described as a count), "profit/loss" (only the code us-gaap:ProfitLoss)
+- two objects of one meaning: "polarization" (`base_data/populism.json`) and "polarisation"
+  (`start_page/theses_complex_simple.json`, the same Wikipedia ref), "wind" and "Wind"
+  (`system_unit_test_data/wind_investment.json`), the sources "Statistik Stadt Zuerich 2025" (`zurich.json`) and
+  "Statistik Stadt Zürich 2025" (`zh_city.json`)
+
+### names of the translation of wave T2 to review
+
+chosen by the agents to avoid a clash or deliberately and correct by the check, but a native speaker may prefer
+another name (log `docs/llm/log/2026-12-11_data_translation_T2.md`):
+- "Black" and "White" are "Schwarz" / "Weiß" in German and "Noir" / "Blanc" in French, which differ from the words
+  "black" and "white" only by the upper case; "Schwarze" / "Weiße" would be clearer in German
+- welfare: the word "welfare" is "Wohlergehen" (and "welfare gap" "Wohlergehenslücke"), but "welfare weight" is
+  "Wohlfahrtsgewicht" and "deadweight loss" and the formula of the "avoided welfare loss" use "Wohlfahrtsverlust"
+- zh "gross domestic product" is "国内生产毛额" (the term of Taiwan), because "GDP" has "国内生产总值"; zh "positive"
+  is "阳性" (a test result), also for its use in `psychology.json`; zh "added" has "增加" and the word "increase"
+  "提高"
+- the German name of a problem reason is a compound for a one-noun problem ("Armutsursache") and a genitive for the
+  others ("Ursache der Marktmacht")
+
+### English texts and objects of the solutions that the translation found wrong
+
+found by the agents of wave T3 (log `docs/llm/log/2026-12-11_data_translation_T3.md`) and translated as written:
+- the description of a word comes from a file of another meaning than its use in the solutions: "salt" (the chemical
+  class of `chemistry.json`; table salt), "regular" (polygons of `math.json`; periodic GDP rebasing), "computer" (the
+  non-human source of information of `conformity_mri_berns.json`; computer-aided instruction), "liability" (the
+  accounting one of `economics.json`; "liability rules"), "feedback" (`engineering.json`; "anonymous feedback"),
+  "recall" (`psychology.json`; the recall election), "account" (`accounting.json`; a platform account), "friction"
+  (`physics.json`; sharing friction), "cloud" (`meteorology.json`; "sovereign cloud"), "identity" and "sphere"
+  (`math.json`; "national identity", "public sphere"), "community" (`biology.json`; "community building"), "step"
+  (an input increment; "step-up in basis"), "basis" (of accounting; "step-up in basis"), "state" (the political state;
+  "oxidation state" and "state (system)"), "common" (math, "common stock", "common ancestor"), "right" (the direction
+  of `solution_prio.json`; the triple "right / to / repair" without name reads wrong), "in" ("in-house")
+- descriptions that describe another object: "strong" and "evidence" (variants of `theses_complex_simple.json`),
+  "direct" ("base modifier for directional properties" of `fermi_internet_pro_contra.json`)
+- two objects of one meaning: "labor" and "labour", "carbon border tariff" and "carbon border adjustment", "open
+  standard" and "open standards", "assessment" and "assessments" (zh "评定" and "评估（复数）"), "accuracy nudges" and
+  "accuracy prompts", the sources "Kanal & Kornegay 2019" and "Kanal & Kornegay (2019) BEA household production"; a
+  plural as a word of its own, e.g. "textbooks", needs a zh name of its own ("教科书（复数）"), so the plural should be
+  the "plural" of the singular word
+- texts: the "tobacco tax" names the WHO benchmark as a price of three quarters of the retail price (the benchmark is
+  a tax share of 75 percent), the url of "Cooper, Craig, Gaynor & Van Reenen 2019" ends with ".", "World Bank (2012)
+  How do we manage revisions to GDP" misses the "?", the word "sanitaire" is French, "antitrust for AI" uses the verb
+  "in", "staged deployment" "widened only when it behaves", "data governance" "how it is documented", the
+  "digital participation platform" lets citizens "vote on proposals of their government", source names "Author Year"
+  next to "Author (Year)", US and UK spelling mixed ("programs", "liberalisation", "judgment", "practising")
+
+### names of the translation of wave T3 to review
+
+chosen by the agents to avoid a clash or deliberately and correct by the check, but a native speaker may prefer
+another name (log `docs/llm/log/2026-12-11_data_translation_T3.md`):
+- the solution of a problem takes "gegen", "a", "à", "a" for a harm and "für", "per", "pour", "para" for education,
+  health and citizen participation ("Lösung gegen Armut", "Lösung für die Bildung"), unlike the reasons ("Armutsursache")
+- a zh plural of its own: "（复数）" (education: assessments, bicycles, libraries, textbooks) next to "各…" (各个市场,
+  各种方法, 各项研究, 各项计算, 各类系统, 各类模型); de "Register (Mehrzahl)" for "registers"
+- "genuine progress indicator" is ar "مؤشر التقدم الأصيل", because the acronym "GPI" has the established
+  "مؤشر التقدم الحقيقي"; the acronym could keep "GPI" as "GDP" does
+- the EU titles of the source "EU 2024" and the UN titles of "UN Statistical Commission 2025" are written from memory
+- source descriptions that are only a citation stay in English (as in T2), but the health agent translated the titles
+  of its 17 sources
 
 ### pinned views of the start page
 
@@ -3788,3 +3887,12 @@ lines and the body), find the web server rule that refuses the request and decid
 must reach the api; then the test expects 401 only again. The positive twin "... and its change passes the session
 check" checks only that the answer has no refusal text of the api, so a 405 of the web server would pass it too, and
 it should also check the status.
+
+## the pod secret on a redirect of the own pod
+
+Added on 2026-12-11 (`docs/llm/log/2026-12-10_pod_secret.md`): `rest_call::frontend_headers` sends the pod secret
+only to the server of `THIS_URL`, but `rest_call::api_call` follows a redirect (`CURLOPT_FOLLOWLOCATION`) with the
+same headers, so a redirect of the own pod to another server would take the secret along. Today the own pod
+redirects only to itself (`server_guard::enforce_tls`), and the secret alone does not name a visitor, because
+`server_guard::from_own_frontend` also needs the ip of the pod. To close it: follow a redirect only to the server of
+`THIS_URL`, e.g. by following it in `api_call` itself instead of by curl.

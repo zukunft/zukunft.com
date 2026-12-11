@@ -1825,6 +1825,7 @@ messages:
   "could not write the file \"z$VarFileName$z\"": "Die Datei \"z$VarFileName$z\" konnte nicht geschrieben werden"
   "could not read the file \"z$VarFileName$z\"": "Die Datei \"z$VarFileName$z\" konnte nicht gelesen werden"
   "could not remove the file \"z$VarFileName$z\"": "Die Datei \"z$VarFileName$z\" konnte nicht gelöscht werden"
+  "no pinned views found in the file \"z$VarFileName$z\"": "Keine angehefteten Ansichten in der Datei \"z$VarFileName$z\" gefunden"
   "formula id is missing in the import message z$VarJsonText$z": "Die Formel-ID fehlt in der Importnachricht z$VarJsonText$z"
   "formula JSON is missing in the import message z$VarJsonText$z": "Das JSON der Formel fehlt in der Importnachricht z$VarJsonText$z"
   "formula expression is missing in z$VarObjFormula$z": "Der Formelausdruck fehlt in z$VarObjFormula$z"
@@ -2387,8 +2388,8 @@ messages:
   translation_name_used: "Die Übersetzung \"z$VarObjName$z\" in z$VarLanguage$z wurde nicht gespeichert, weil \"z$VarObjNameCheck$z\" in z$VarLanguage$z bereits diesen Namen hat; bitte einen anderen Namen verwenden."
   # die Texte der statischen Startseite, deren englischer Text in config.yaml (startup) steht
   startup_welcome_text: "Willkommen bei zukunft.com. Dieses Open-Source- und Open-Data-System könnte helfen, mit strukturierten Daten falsche Entscheidungen zu vermeiden. {intro} Diese frühe Version {version} enthält bereits einige Beispiele:"
-  startup_intro_link: "Lesen Sie, warum Zahlen Wörter brauchen und wie zukunft.com mit ihnen rechnet."
-  startup_search_text: "Nutzen Sie das Feld unten für weitere Stichwortseiten, aber erwarten Sie im Moment noch keine vollständige Datenbank. Wird ein Stichwort nicht gefunden, können Sie es z.B. auf Grundlage von Wikipedia, Wikidata und anderen Systemen zur Datenbank hinzufügen, um mehr Daten für Entscheidungsprozesse zu nutzen. Um Daten ändern zu können, müssen Sie sich anmelden."
+  startup_intro_link: "Hier klicken für weitere Details."
+  startup_search_text: "Nutzen Sie das Feld unten für weitere Stichwortseiten. {search} Erwarten Sie im Moment noch keine vollständige Datenbank. Wird ein Stichwort nicht gefunden, können Sie es z.B. auf Grundlage von Wikipedia, Wikidata und anderen Systemen zur Datenbank hinzufügen, um mehr Daten für Entscheidungsprozesse zu nutzen. Um Daten ändern zu können, müssen Sie sich anmelden."
   startup_login_text: "Um in dieser Version {version} Daten ändern zu können, bitte"
   start_page_title: "zukunft.com - rechnen mit Wörtern"
   start_page_search_placeholder: "z.B. decision, raking, global, problem, solution ..."

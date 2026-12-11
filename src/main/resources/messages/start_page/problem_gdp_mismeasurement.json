@@ -31,16 +31,76 @@
       "name": "free"
     },
     {
-      "name": "good"
+      "name": "good",
+      "translations": {
+        "de": {
+          "name": "Gut"
+        },
+        "it": {
+          "name": "bene"
+        },
+        "fr": {
+          "name": "bien"
+        },
+        "es": {
+          "name": "bien"
+        },
+        "zh": {
+          "name": "物品"
+        },
+        "ar": {
+          "name": "سلعة"
+        }
+      }
     },
     {
       "name": "month"
     },
     {
-      "name": "willingness"
+      "name": "willingness",
+      "translations": {
+        "de": {
+          "name": "Bereitschaft"
+        },
+        "it": {
+          "name": "disponibilità"
+        },
+        "fr": {
+          "name": "consentement"
+        },
+        "es": {
+          "name": "disposición"
+        },
+        "zh": {
+          "name": "意愿（经济学）"
+        },
+        "ar": {
+          "name": "استعداد"
+        }
+      }
     },
     {
-      "name": "acceptance"
+      "name": "acceptance",
+      "translations": {
+        "de": {
+          "name": "Akzeptanz"
+        },
+        "it": {
+          "name": "accettazione"
+        },
+        "fr": {
+          "name": "acceptation"
+        },
+        "es": {
+          "name": "aceptación"
+        },
+        "zh": {
+          "name": "接受"
+        },
+        "ar": {
+          "name": "قبول"
+        }
+      }
     },
     {
       "name": "annual"
@@ -139,7 +199,27 @@
       "from": "USD",
       "verb": "per",
       "to": "month",
-      "type": "measure_unit"
+      "type": "measure_unit",
+      "translations": {
+        "de": {
+          "name": "USD pro Monat"
+        },
+        "it": {
+          "name": "USD al mese"
+        },
+        "fr": {
+          "name": "USD par mois"
+        },
+        "es": {
+          "name": "USD por mes"
+        },
+        "zh": {
+          "name": "USD/月"
+        },
+        "ar": {
+          "name": "USD في الشهر"
+        }
+      }
     },
     {
       "name": "variance low (system)",
@@ -177,7 +257,27 @@
       "name": "free good",
       "from": "good",
       "verb": "can be",
-      "to": "free"
+      "to": "free",
+      "translations": {
+        "de": {
+          "name": "kostenloses Gut"
+        },
+        "it": {
+          "name": "bene gratuito"
+        },
+        "fr": {
+          "name": "bien gratuit"
+        },
+        "es": {
+          "name": "bien gratuito"
+        },
+        "zh": {
+          "name": "免费物品"
+        },
+        "ar": {
+          "name": "سلعة مجانية"
+        }
+      }
     },
     {
       "name": "GDP growth",
@@ -190,7 +290,33 @@
       "description": "the compensation a person demands to give up a free good, measured with incentive compatible choice experiments",
       "from": "willingness",
       "verb": "of",
-      "to": "acceptance"
+      "to": "acceptance",
+      "translations": {
+        "de": {
+          "name": "Akzeptanzbereitschaft",
+          "description": "die Entschädigung, die eine Person verlangt, um auf ein kostenloses Gut zu verzichten, gemessen mit anreizkompatiblen Wahlexperimenten"
+        },
+        "it": {
+          "name": "disponibilità ad accettare",
+          "description": "la compensazione che una persona chiede per rinunciare a un bene gratuito, misurata con esperimenti di scelta compatibili con gli incentivi"
+        },
+        "fr": {
+          "name": "consentement à recevoir",
+          "description": "la compensation qu'une personne exige pour renoncer à un bien gratuit, mesurée par des expériences de choix incitatives"
+        },
+        "es": {
+          "name": "disposición a aceptar",
+          "description": "la compensación que una persona exige para renunciar a un bien gratuito, medida con experimentos de elección compatibles con los incentivos"
+        },
+        "zh": {
+          "name": "受偿意愿",
+          "description": "一个人为放弃一种免费物品而要求的补偿，通过激励相容的选择实验测得"
+        },
+        "ar": {
+          "name": "الاستعداد للقبول",
+          "description": "التعويض الذي يطلبه الشخص للتخلي عن سلعة مجانية، ويُقاس بتجارب اختيار متوافقة مع الحوافز"
+        }
+      }
     },
     {
       "name": "loss reduction",
@@ -306,7 +432,33 @@
       "description": "the share of the potential loss that the solution avoids, the growth that the gross domestic usage captures divided by the upper end of the growth that the GDP misses because free goods count as zero",
       "expression": "\"loss reduction\",\"percent\" = \"gross domestic usage\",\"GDP mismeasurement\" / \"GDP growth\",\"free good\",\"variance high (system)\"",
       "latex": "r = \\frac{u}{m_{high}}",
-      "assigned_word": "usage"
+      "assigned_word": "usage",
+      "translations": {
+        "de": {
+          "name": "Verlustreduktion durch Bruttoinlandsnutzung",
+          "description": "der Anteil des potenziellen Verlusts, den die Lösung vermeidet, das Wachstum, das die Bruttoinlandsnutzung erfasst, geteilt durch das obere Ende des Wachstums, das dem BIP entgeht, weil kostenlose Güter als null zählen"
+        },
+        "it": {
+          "name": "riduzione della perdita tramite utilizzo interno lordo",
+          "description": "la quota della perdita potenziale che la soluzione evita, la crescita che l'utilizzo interno lordo rileva divisa per l'estremo superiore della crescita che il PIL non coglie perché i beni gratuiti contano come zero"
+        },
+        "fr": {
+          "name": "réduction de la perte par l'utilisation intérieure brute",
+          "description": "la part de la perte potentielle que la solution évite, la croissance que l'utilisation intérieure brute saisit divisée par la borne supérieure de la croissance que le PIB manque parce que les biens gratuits comptent pour zéro"
+        },
+        "es": {
+          "name": "reducción de la pérdida mediante el uso interno bruto",
+          "description": "la proporción de la pérdida potencial que evita la solución, el crecimiento que capta el uso interno bruto dividido por el extremo superior del crecimiento que el PIB no recoge porque los bienes gratuitos cuentan como cero"
+        },
+        "zh": {
+          "name": "通过国内使用总值实现的损失削减",
+          "description": "该解决方案所避免的潜在损失份额，即国内使用总值所捕捉到的增长除以国内生产总值因免费物品计为零而遗漏的增长的上限"
+        },
+        "ar": {
+          "name": "تخفيض الخسارة عبر الاستخدام المحلي الإجمالي",
+          "description": "حصة الخسارة المحتملة التي يتجنبها الحل، أي النمو الذي يرصده الاستخدام المحلي الإجمالي مقسومًا على الحد الأعلى للنمو الذي يُغفله الناتج المحلي الإجمالي لأن السلع المجانية تُحتسب صفرًا"
+        }
+      }
     },
     {
       "name": "long run damage share of the GDP",
@@ -349,7 +501,33 @@
       "name": "Brynjolfsson et al. (2019) GDP-B",
       "description": "Brynjolfsson, E., Collis, A., Diewert, W. E., Eggers, F. & Fox, K. J. (2019): GDP-B: Accounting for the Value of New and Free Goods in the Digital Economy. NBER Working Paper 25695.",
       "url": "https://ssrn.com/abstract=3356697",
-      "type": "PDF"
+      "type": "PDF",
+      "translations": {
+        "de": {
+          "name": "Brynjolfsson et al. (2019) GDP-B",
+          "description": "Brynjolfsson, E., Collis, A., Diewert, W. E., Eggers, F. und Fox, K. J. (2019): GDP-B: Accounting for the Value of New and Free Goods in the Digital Economy. NBER Working Paper 25695."
+        },
+        "it": {
+          "name": "Brynjolfsson et al. (2019) GDP-B",
+          "description": "Brynjolfsson, E., Collis, A., Diewert, W. E., Eggers, F. e Fox, K. J. (2019): GDP-B: Accounting for the Value of New and Free Goods in the Digital Economy. NBER Working Paper 25695."
+        },
+        "fr": {
+          "name": "Brynjolfsson et al. (2019) GDP-B",
+          "description": "Brynjolfsson, E., Collis, A., Diewert, W. E., Eggers, F. et Fox, K. J. (2019) : GDP-B: Accounting for the Value of New and Free Goods in the Digital Economy. NBER Working Paper 25695."
+        },
+        "es": {
+          "name": "Brynjolfsson et al. (2019) GDP-B",
+          "description": "Brynjolfsson, E., Collis, A., Diewert, W. E., Eggers, F. y Fox, K. J. (2019): GDP-B: Accounting for the Value of New and Free Goods in the Digital Economy. NBER Working Paper 25695."
+        },
+        "zh": {
+          "name": "Brynjolfsson et al. (2019) GDP-B",
+          "description": "Brynjolfsson, E.、Collis, A.、Diewert, W. E.、Eggers, F. 和 Fox, K. J. (2019)：GDP-B: Accounting for the Value of New and Free Goods in the Digital Economy。NBER Working Paper 25695。"
+        },
+        "ar": {
+          "name": "Brynjolfsson et al. (2019) GDP-B",
+          "description": "Brynjolfsson, E. وCollis, A. وDiewert, W. E. وEggers, F. وFox, K. J. (2019): GDP-B: Accounting for the Value of New and Free Goods in the Digital Economy. NBER Working Paper 25695."
+        }
+      }
     },
     {
       "name": "IMF World Economic Outlook 2024"

@@ -36,7 +36,33 @@
       "name": "financial"
     },
     {
-      "name": "globalization"
+      "name": "globalization",
+      "translations": {
+        "de": {
+          "name": "Globalisierung",
+          "description": "Prozess der internationalen Integration, der aus Weltanschauungen, Produkten, Ideen und anderen Aspekten der Kultur hervorgeht"
+        },
+        "it": {
+          "name": "globalizzazione",
+          "description": "processo di integrazione internazionale derivante da visioni del mondo, prodotti, idee e altri aspetti della cultura"
+        },
+        "fr": {
+          "name": "mondialisation",
+          "description": "processus d'intégration internationale découlant des visions du monde, des produits, des idées et d'autres aspects de la culture"
+        },
+        "es": {
+          "name": "globalización",
+          "description": "proceso de integración internacional que surge de las visiones del mundo, los productos, las ideas y otros aspectos de la cultura"
+        },
+        "zh": {
+          "name": "全球化",
+          "description": "由世界观、产品、思想及文化的其他方面引发的国际一体化进程"
+        },
+        "ar": {
+          "name": "عولمة",
+          "description": "عملية تكامل دولي تنشأ عن الرؤى العالمية والمنتجات والأفكار وجوانب أخرى من الثقافة"
+        }
+      }
     },
     {
       "name": "index"
@@ -49,7 +75,33 @@
     },
     {
       "name": "nationalism",
-      "description": "the policy to put the own nation first and to shield it from foreign goods, firms, capital and people"
+      "description": "the policy to put the own nation first and to shield it from foreign goods, firms, capital and people",
+      "translations": {
+        "de": {
+          "name": "Nationalismus",
+          "description": "die Politik, die eigene Nation an die erste Stelle zu setzen und sie vor ausländischen Waren, Unternehmen, Kapital und Menschen abzuschirmen"
+        },
+        "it": {
+          "name": "nazionalismo",
+          "description": "la politica di mettere al primo posto la propria nazione e di proteggerla da beni, imprese, capitali e persone stranieri"
+        },
+        "fr": {
+          "name": "nationalisme",
+          "description": "la politique consistant à placer sa propre nation en premier et à la protéger des biens, des entreprises, des capitaux et des personnes étrangers"
+        },
+        "es": {
+          "name": "nacionalismo",
+          "description": "la política de poner a la propia nación en primer lugar y de protegerla de los bienes, las empresas, el capital y las personas extranjeros"
+        },
+        "zh": {
+          "name": "民族主义",
+          "description": "将本国置于首位，并使其免受外国商品、企业、资本和人员影响的政策"
+        },
+        "ar": {
+          "name": "قومية",
+          "description": "سياسة وضع الأمة الخاصة في المقام الأول وحمايتها من السلع والشركات ورؤوس الأموال والأشخاص الأجانب"
+        }
+      }
     },
     {
       "name": "tariff"
@@ -67,7 +119,27 @@
       "name": "productivity"
     },
     {
-      "name": "trade"
+      "name": "trade",
+      "translations": {
+        "de": {
+          "name": "Außenhandel"
+        },
+        "it": {
+          "name": "commercio"
+        },
+        "fr": {
+          "name": "commerce"
+        },
+        "es": {
+          "name": "comercio"
+        },
+        "zh": {
+          "name": "贸易"
+        },
+        "ar": {
+          "name": "تجارة"
+        }
+      }
     },
     {
       "name": "Brexit",
@@ -81,26 +153,184 @@
           "name": "Q7888194",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Brexit",
+          "description": "der Austritt des Vereinigten Königreichs aus der Europäischen Union, beschlossen durch das Referendum vom 23. Juni 2016 und vollzogen am 31. Januar 2020"
+        },
+        "it": {
+          "name": "Brexit",
+          "description": "l'uscita del Regno Unito dall'Unione europea, decisa con il referendum del 23 giugno 2016 e avvenuta il 31 gennaio 2020"
+        },
+        "fr": {
+          "name": "Brexit",
+          "description": "le retrait du Royaume-Uni de l'Union européenne, décidé par le référendum du 23 juin 2016 et effectué le 31 janvier 2020"
+        },
+        "es": {
+          "name": "Brexit",
+          "description": "la salida del Reino Unido de la Unión Europea, decidida por el referéndum del 23 de junio de 2016 y realizada el 31 de enero de 2020"
+        },
+        "zh": {
+          "name": "英国脱欧",
+          "description": "英国退出欧洲联盟，由 2016 年 6 月 23 日的全民公投决定，并于 2020 年 1 月 31 日完成"
+        },
+        "ar": {
+          "name": "بريكست",
+          "description": "انسحاب المملكة المتحدة من الاتحاد الأوروبي، الذي تقرر في استفتاء 23 يونيو 2016 وتم في 31 يناير 2020"
+        }
+      }
     },
     {
-      "name": "institutional"
+      "name": "institutional",
+      "translations": {
+        "de": {
+          "name": "institutionell"
+        },
+        "it": {
+          "name": "istituzionale"
+        },
+        "fr": {
+          "name": "institutionnel"
+        },
+        "es": {
+          "name": "institucional"
+        },
+        "zh": {
+          "name": "制度性"
+        },
+        "ar": {
+          "name": "مؤسسي"
+        }
+      }
     },
     {
-      "name": "erosion"
+      "name": "erosion",
+      "translations": {
+        "de": {
+          "name": "Erosion",
+          "description": "Wirkung exogener Prozesse, die Boden und Gestein an einer Stelle der Erdkruste abtragen und dann an eine andere Stelle transportieren, wo sie abgelagert werden"
+        },
+        "it": {
+          "name": "erosione",
+          "description": "azione dei processi esogeni che rimuovono suolo e roccia da un punto della crosta terrestre e poi li trasportano in un altro luogo dove vengono depositati"
+        },
+        "fr": {
+          "name": "érosion",
+          "description": "action des processus exogènes qui enlèvent le sol et la roche d'un endroit de la croûte terrestre, puis les transportent vers un autre endroit où ils se déposent"
+        },
+        "es": {
+          "name": "erosión",
+          "description": "acción de los procesos exógenos que remueven suelo y roca de un lugar de la corteza terrestre y luego los transportan a otro lugar donde se depositan"
+        },
+        "zh": {
+          "name": "侵蚀",
+          "description": "外力作用过程将土壤和岩石从地壳的某处移除，然后搬运到另一处沉积下来的作用"
+        },
+        "ar": {
+          "name": "تآكل",
+          "description": "فعل العمليات الخارجية التي تزيل التربة والصخور من موضع على قشرة الأرض، ثم تنقلها إلى موضع آخر حيث تترسب"
+        }
+      }
     },
     {
-      "name": "democratic"
+      "name": "democratic",
+      "translations": {
+        "de": {
+          "name": "demokratisch"
+        },
+        "it": {
+          "name": "democratico"
+        },
+        "fr": {
+          "name": "démocratique"
+        },
+        "es": {
+          "name": "democrático"
+        },
+        "zh": {
+          "name": "民主的"
+        },
+        "ar": {
+          "name": "ديمقراطي"
+        }
+      }
     },
     {
       "name": "backsliding",
-      "description": "a return to a worse state e.g. the decline of the quality of a democracy"
+      "description": "a return to a worse state e.g. the decline of the quality of a democracy",
+      "translations": {
+        "de": {
+          "name": "Rückschritt",
+          "description": "eine Rückkehr zu einem schlechteren Zustand, z. B. der Rückgang der Qualität einer Demokratie"
+        },
+        "it": {
+          "name": "arretramento",
+          "description": "un ritorno a uno stato peggiore, ad es. il declino della qualità di una democrazia"
+        },
+        "fr": {
+          "name": "recul",
+          "description": "un retour à un état pire, p. ex. le déclin de la qualité d'une démocratie"
+        },
+        "es": {
+          "name": "retroceso",
+          "description": "un retorno a un estado peor, p. ej. el declive de la calidad de una democracia"
+        },
+        "zh": {
+          "name": "倒退",
+          "description": "回到更差的状态，例如民主质量的下降"
+        },
+        "ar": {
+          "name": "انتكاس",
+          "description": "العودة إلى حالة أسوأ، مثل تراجع جودة الديمقراطية"
+        }
+      }
     },
     {
-      "name": "leader"
+      "name": "leader",
+      "translations": {
+        "de": {
+          "name": "Führungsperson"
+        },
+        "it": {
+          "name": "leader"
+        },
+        "fr": {
+          "name": "dirigeant"
+        },
+        "es": {
+          "name": "líder"
+        },
+        "zh": {
+          "name": "领导人"
+        },
+        "ar": {
+          "name": "زعيم"
+        }
+      }
     },
     {
-      "name": "populist"
+      "name": "populist",
+      "translations": {
+        "de": {
+          "name": "populistisch"
+        },
+        "it": {
+          "name": "populista"
+        },
+        "fr": {
+          "name": "populiste"
+        },
+        "es": {
+          "name": "populista"
+        },
+        "zh": {
+          "name": "民粹主义的"
+        },
+        "ar": {
+          "name": "شعبوي"
+        }
+      }
     },
     {
       "name": "non"
@@ -109,7 +339,27 @@
       "name": "probability"
     },
     {
-      "name": "fund"
+      "name": "fund",
+      "translations": {
+        "de": {
+          "name": "Fonds"
+        },
+        "it": {
+          "name": "fondo"
+        },
+        "fr": {
+          "name": "fonds"
+        },
+        "es": {
+          "name": "fondo"
+        },
+        "zh": {
+          "name": "资金"
+        },
+        "ar": {
+          "name": "أموال"
+        }
+      }
     },
     {
       "name": "Europe"
@@ -122,7 +372,33 @@
     },
     {
       "name": "frozen",
-      "description": "blocked so that it cannot be paid out until a condition is met"
+      "description": "blocked so that it cannot be paid out until a condition is met",
+      "translations": {
+        "de": {
+          "name": "eingefroren",
+          "description": "gesperrt, sodass es nicht ausgezahlt werden kann, bis eine Bedingung erfüllt ist"
+        },
+        "it": {
+          "name": "congelato",
+          "description": "bloccato in modo che non possa essere erogato finché non è soddisfatta una condizione"
+        },
+        "fr": {
+          "name": "gelé",
+          "description": "bloqué de sorte qu'il ne puisse pas être versé tant qu'une condition n'est pas remplie"
+        },
+        "es": {
+          "name": "congelado",
+          "description": "bloqueado de modo que no pueda pagarse hasta que se cumpla una condición"
+        },
+        "zh": {
+          "name": "冻结",
+          "description": "被锁定，在满足某项条件之前无法拨付"
+        },
+        "ar": {
+          "name": "مجمد",
+          "description": "محجوب بحيث لا يمكن صرفه حتى يُستوفى شرط ما"
+        }
+      }
     },
     {
       "name": "excess"
@@ -142,10 +418,62 @@
           "name": "Q84263196",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "COVID-19",
+          "description": "die durch das Coronavirus SARS-CoV-2 verursachte Infektionskrankheit, die ab 2020 die Pandemie auslöste"
+        },
+        "it": {
+          "name": "COVID-19",
+          "description": "la malattia infettiva causata dal coronavirus SARS-CoV-2 che ha provocato la pandemia a partire dal 2020"
+        },
+        "fr": {
+          "name": "COVID-19",
+          "description": "la maladie infectieuse causée par le coronavirus SARS-CoV-2 qui a provoqué la pandémie à partir de 2020"
+        },
+        "es": {
+          "name": "COVID-19",
+          "description": "la enfermedad infecciosa causada por el coronavirus SARS-CoV-2 que provocó la pandemia a partir de 2020"
+        },
+        "zh": {
+          "name": "新冠肺炎",
+          "description": "由冠状病毒 SARS-CoV-2 引起的传染病，自 2020 年起导致了大流行"
+        },
+        "ar": {
+          "name": "كوفيد-19",
+          "description": "المرض المعدي الذي يسببه فيروس كورونا SARS-CoV-2 والذي تسبب في الجائحة ابتداءً من عام 2020"
+        }
+      }
     },
     {
-      "name": "inflation"
+      "name": "inflation",
+      "translations": {
+        "de": {
+          "name": "Inflation",
+          "description": "Anstieg des Preisniveaus in einer Volkswirtschaft im Zeitverlauf"
+        },
+        "it": {
+          "name": "inflazione",
+          "description": "aumento del livello dei prezzi in un'economia nel corso del tempo"
+        },
+        "fr": {
+          "name": "inflation",
+          "description": "hausse du niveau des prix dans une économie au fil du temps"
+        },
+        "es": {
+          "name": "inflación",
+          "description": "aumento del nivel de precios en una economía a lo largo del tiempo"
+        },
+        "zh": {
+          "name": "通货膨胀",
+          "description": "一个经济体中物价水平随时间的上涨"
+        },
+        "ar": {
+          "name": "تضخم",
+          "description": "ارتفاع مستوى الأسعار في اقتصاد ما بمرور الوقت"
+        }
+      }
     },
     {
       "name": "migrant"
@@ -198,13 +526,79 @@
           "name": "Q145",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Vereinigtes Königreich",
+          "description": "ein Land in Nordwesteuropa aus England, Schottland, Wales und Nordirland"
+        },
+        "it": {
+          "name": "Regno Unito",
+          "description": "un paese dell'Europa nord-occidentale composto da Inghilterra, Scozia, Galles e Irlanda del Nord"
+        },
+        "fr": {
+          "name": "Royaume-Uni",
+          "description": "un pays d'Europe du Nord-Ouest composé de l'Angleterre, de l'Écosse, du pays de Galles et de l'Irlande du Nord"
+        },
+        "es": {
+          "name": "Reino Unido",
+          "description": "un país del noroeste de Europa formado por Inglaterra, Escocia, Gales e Irlanda del Norte"
+        },
+        "zh": {
+          "name": "英国",
+          "description": "位于欧洲西北部的国家，由英格兰、苏格兰、威尔士和北爱尔兰组成"
+        },
+        "ar": {
+          "name": "المملكة المتحدة",
+          "description": "دولة في شمال غرب أوروبا تتكون من إنجلترا واسكتلندا وويلز وأيرلندا الشمالية"
+        }
+      }
     },
     {
-      "name": "Hungary"
+      "name": "Hungary",
+      "translations": {
+        "de": {
+          "name": "Ungarn"
+        },
+        "it": {
+          "name": "Ungheria"
+        },
+        "fr": {
+          "name": "Hongrie"
+        },
+        "es": {
+          "name": "Hungría"
+        },
+        "zh": {
+          "name": "匈牙利"
+        },
+        "ar": {
+          "name": "المجر"
+        }
+      }
     },
     {
-      "name": "Venezuela"
+      "name": "Venezuela",
+      "translations": {
+        "de": {
+          "name": "Venezuela"
+        },
+        "it": {
+          "name": "Venezuela"
+        },
+        "fr": {
+          "name": "Venezuela"
+        },
+        "es": {
+          "name": "Venezuela"
+        },
+        "zh": {
+          "name": "委内瑞拉"
+        },
+        "ar": {
+          "name": "فنزويلا"
+        }
+      }
     },
     {
       "name": "2013",
@@ -290,69 +684,317 @@
       "from": "change",
       "verb": "of",
       "to": "GDP",
-      "description": "the change of the real gross domestic product over a period; a loss is negative"
+      "description": "the change of the real gross domestic product over a period; a loss is negative",
+      "translations": {
+        "de": {
+          "name": "Veränderung des BIP",
+          "description": "die Veränderung des realen Bruttoinlandsprodukts über einen Zeitraum; ein Verlust ist negativ"
+        },
+        "it": {
+          "name": "variazione del PIL",
+          "description": "la variazione del prodotto interno lordo reale in un periodo; una perdita è negativa"
+        },
+        "fr": {
+          "name": "variation du PIB",
+          "description": "la variation du produit intérieur brut réel sur une période ; une perte est négative"
+        },
+        "es": {
+          "name": "variación del PIB",
+          "description": "la variación del producto interior bruto real en un período; una pérdida es negativa"
+        },
+        "zh": {
+          "name": "国内生产总值变化",
+          "description": "实际国内生产总值在一段时期内的变化；损失为负值"
+        },
+        "ar": {
+          "name": "التغير في الناتج المحلي الإجمالي",
+          "description": "التغير في الناتج المحلي الإجمالي الحقيقي خلال فترة ما؛ والخسارة سالبة"
+        }
+      }
     },
     {
       "name": "consumption change",
       "from": "change",
       "verb": "of",
       "to": "consumption",
-      "description": "the change of the real consumption per person compared to a counterfactual without the cause e.g. without populism; a loss is negative"
+      "description": "the change of the real consumption per person compared to a counterfactual without the cause e.g. without populism; a loss is negative",
+      "translations": {
+        "de": {
+          "name": "Veränderung des Konsums",
+          "description": "die Veränderung des realen Konsums pro Person gegenüber einem Vergleichsfall ohne die Ursache, z. B. ohne Populismus; ein Verlust ist negativ"
+        },
+        "it": {
+          "name": "variazione del consumo",
+          "description": "la variazione del consumo reale per persona rispetto a uno scenario controfattuale senza la causa, ad es. senza populismo; una perdita è negativa"
+        },
+        "fr": {
+          "name": "variation de la consommation",
+          "description": "la variation de la consommation réelle par personne par rapport à un scénario contrefactuel sans la cause, p. ex. sans populisme ; une perte est négative"
+        },
+        "es": {
+          "name": "variación del consumo",
+          "description": "la variación del consumo real por persona en comparación con un escenario contrafactual sin la causa, p. ej. sin populismo; una pérdida es negativa"
+        },
+        "zh": {
+          "name": "消费变化",
+          "description": "与没有该原因（例如没有民粹主义）的反事实情景相比，人均实际消费的变化；损失为负值"
+        },
+        "ar": {
+          "name": "التغير في الاستهلاك",
+          "description": "التغير في الاستهلاك الحقيقي للفرد مقارنةً بسيناريو افتراضي مضاد دون السبب، مثلًا دون الشعبوية؛ والخسارة سالبة"
+        }
+      }
     },
     {
       "name": "debt to GDP ratio",
       "from": "debt",
       "verb": "per",
       "to": "GDP",
-      "description": "the public debt as share of the gross domestic product"
+      "description": "the public debt as share of the gross domestic product",
+      "translations": {
+        "de": {
+          "name": "Schuldenquote",
+          "description": "die Staatsverschuldung als Anteil am Bruttoinlandsprodukt"
+        },
+        "it": {
+          "name": "rapporto debito/PIL",
+          "description": "il debito pubblico come quota del prodotto interno lordo"
+        },
+        "fr": {
+          "name": "ratio dette/PIB",
+          "description": "la dette publique en part du produit intérieur brut"
+        },
+        "es": {
+          "name": "ratio deuda/PIB",
+          "description": "la deuda pública como proporción del producto interior bruto"
+        },
+        "zh": {
+          "name": "债务占国内生产总值比率",
+          "description": "公共债务占国内生产总值的比例"
+        },
+        "ar": {
+          "name": "نسبة الدين إلى الناتج المحلي الإجمالي",
+          "description": "الدين العام كحصة من الناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "debt to GDP ratio change",
       "from": "change",
       "verb": "of",
       "to": "debt to GDP ratio",
-      "description": "the change of the public debt to GDP ratio compared to a counterfactual without the cause; an increase is positive"
+      "description": "the change of the public debt to GDP ratio compared to a counterfactual without the cause; an increase is positive",
+      "translations": {
+        "de": {
+          "name": "Veränderung der Schuldenquote",
+          "description": "die Veränderung der Staatsschuldenquote gegenüber einem Vergleichsfall ohne die Ursache; eine Zunahme ist positiv"
+        },
+        "it": {
+          "name": "variazione del rapporto debito/PIL",
+          "description": "la variazione del rapporto tra debito pubblico e PIL rispetto a uno scenario controfattuale senza la causa; un aumento è positivo"
+        },
+        "fr": {
+          "name": "variation du ratio dette/PIB",
+          "description": "la variation du ratio dette publique/PIB par rapport à un scénario contrefactuel sans la cause ; une hausse est positive"
+        },
+        "es": {
+          "name": "variación del ratio deuda/PIB",
+          "description": "la variación del ratio deuda pública/PIB en comparación con un escenario contrafactual sin la causa; un aumento es positivo"
+        },
+        "zh": {
+          "name": "债务占国内生产总值比率变化",
+          "description": "与没有该原因的反事实情景相比，公共债务占国内生产总值比率的变化；增加为正值"
+        },
+        "ar": {
+          "name": "التغير في نسبة الدين إلى الناتج المحلي الإجمالي",
+          "description": "التغير في نسبة الدين العام إلى الناتج المحلي الإجمالي مقارنةً بسيناريو افتراضي مضاد دون السبب؛ والزيادة موجبة"
+        }
+      }
     },
     {
       "name": "financial globalization",
       "from": "globalization",
       "verb": "kind of",
       "to": "financial",
-      "description": "the integration of a country into the international capital markets measured by the KOF Financial Globalisation Index (foreign direct investment, capital controls, foreign assets and liabilities, international investment agreements)"
+      "description": "the integration of a country into the international capital markets measured by the KOF Financial Globalisation Index (foreign direct investment, capital controls, foreign assets and liabilities, international investment agreements)",
+      "translations": {
+        "de": {
+          "name": "finanzielle Globalisierung",
+          "description": "die Integration eines Landes in die internationalen Kapitalmärkte, gemessen mit dem KOF Financial Globalisation Index (ausländische Direktinvestitionen, Kapitalverkehrskontrollen, ausländische Forderungen und Verbindlichkeiten, internationale Investitionsabkommen)"
+        },
+        "it": {
+          "name": "globalizzazione finanziaria",
+          "description": "l'integrazione di un paese nei mercati internazionali dei capitali misurata dal KOF Financial Globalisation Index (investimenti diretti esteri, controlli sui capitali, attività e passività estere, accordi internazionali di investimento)"
+        },
+        "fr": {
+          "name": "mondialisation financière",
+          "description": "l'intégration d'un pays dans les marchés internationaux des capitaux mesurée par le KOF Financial Globalisation Index (investissements directs étrangers, contrôles des capitaux, actifs et passifs étrangers, accords internationaux d'investissement)"
+        },
+        "es": {
+          "name": "globalización financiera",
+          "description": "la integración de un país en los mercados internacionales de capitales medida por el KOF Financial Globalisation Index (inversión extranjera directa, controles de capital, activos y pasivos exteriores, acuerdos internacionales de inversión)"
+        },
+        "zh": {
+          "name": "金融全球化",
+          "description": "一个国家融入国际资本市场的程度，以 KOF Financial Globalisation Index 衡量（外国直接投资、资本管制、对外资产和负债、国际投资协定）"
+        },
+        "ar": {
+          "name": "عولمة مالية",
+          "description": "اندماج بلد ما في أسواق رأس المال الدولية، مقيسًا بمؤشر KOF Financial Globalisation Index (الاستثمار الأجنبي المباشر، وضوابط رأس المال، والأصول والخصوم الأجنبية، واتفاقيات الاستثمار الدولية)"
+        }
+      }
     },
     {
       "name": "financial globalization change",
       "from": "change",
       "verb": "of",
       "to": "financial globalization",
-      "description": "the change of the KOF Financial Globalisation Index compared to a counterfactual without the cause; a drop is negative"
+      "description": "the change of the KOF Financial Globalisation Index compared to a counterfactual without the cause; a drop is negative",
+      "translations": {
+        "de": {
+          "name": "Veränderung der finanziellen Globalisierung",
+          "description": "die Veränderung des KOF Financial Globalisation Index gegenüber einem Vergleichsfall ohne die Ursache; ein Rückgang ist negativ"
+        },
+        "it": {
+          "name": "variazione della globalizzazione finanziaria",
+          "description": "la variazione del KOF Financial Globalisation Index rispetto a uno scenario controfattuale senza la causa; un calo è negativo"
+        },
+        "fr": {
+          "name": "variation de la mondialisation financière",
+          "description": "la variation du KOF Financial Globalisation Index par rapport à un scénario contrefactuel sans la cause ; une baisse est négative"
+        },
+        "es": {
+          "name": "variación de la globalización financiera",
+          "description": "la variación del KOF Financial Globalisation Index en comparación con un escenario contrafactual sin la causa; una caída es negativa"
+        },
+        "zh": {
+          "name": "金融全球化变化",
+          "description": "与没有该原因的反事实情景相比，KOF Financial Globalisation Index 的变化；下降为负值"
+        },
+        "ar": {
+          "name": "التغير في العولمة المالية",
+          "description": "التغير في مؤشر KOF Financial Globalisation Index مقارنةً بسيناريو افتراضي مضاد دون السبب؛ والانخفاض سالب"
+        }
+      }
     },
     {
       "name": "index point",
       "from": "point",
       "verb": "of",
       "to": "index",
-      "type": "measure_unit"
+      "type": "measure_unit",
+      "translations": {
+        "de": {
+          "name": "Indexpunkt"
+        },
+        "it": {
+          "name": "punto indice"
+        },
+        "fr": {
+          "name": "point d'indice"
+        },
+        "es": {
+          "name": "punto de índice"
+        },
+        "zh": {
+          "name": "指数点"
+        },
+        "ar": {
+          "name": "نقطة مؤشر"
+        }
+      }
     },
     {
       "name": "economic nationalism",
       "from": "nationalism",
       "verb": "kind of",
       "to": "economic",
-      "description": "the 'my country first' policy of higher tariffs, less trade and less foreign capital that populists promise to shield 'the people' from foreign firms, investors and migrants"
+      "description": "the 'my country first' policy of higher tariffs, less trade and less foreign capital that populists promise to shield 'the people' from foreign firms, investors and migrants",
+      "translations": {
+        "de": {
+          "name": "Wirtschaftsnationalismus",
+          "description": "die Politik „mein Land zuerst“ mit höheren Zöllen, weniger Handel und weniger ausländischem Kapital, die Populisten versprechen, um „das Volk“ vor ausländischen Unternehmen, Investoren und Migranten abzuschirmen"
+        },
+        "it": {
+          "name": "nazionalismo economico",
+          "description": "la politica «prima il mio paese» di dazi più alti, meno commercio e meno capitale estero che i populisti promettono per proteggere «il popolo» da imprese, investitori e migranti stranieri"
+        },
+        "fr": {
+          "name": "nationalisme économique",
+          "description": "la politique « mon pays d'abord » de droits de douane plus élevés, de moins de commerce et de moins de capitaux étrangers que les populistes promettent pour protéger « le peuple » des entreprises, des investisseurs et des migrants étrangers"
+        },
+        "es": {
+          "name": "nacionalismo económico",
+          "description": "la política de «mi país primero» con aranceles más altos, menos comercio y menos capital extranjero que los populistas prometen para proteger al «pueblo» de las empresas, los inversores y los migrantes extranjeros"
+        },
+        "zh": {
+          "name": "经济民族主义",
+          "description": "民粹主义者所承诺的“本国优先”政策，即提高关税、减少贸易和减少外国资本，以保护“人民”免受外国企业、投资者和移民的影响"
+        },
+        "ar": {
+          "name": "قومية اقتصادية",
+          "description": "سياسة «بلدي أولًا» القائمة على رسوم جمركية أعلى وتجارة أقل ورأس مال أجنبي أقل، والتي يعد بها الشعبويون لحماية «الشعب» من الشركات والمستثمرين والمهاجرين الأجانب"
+        }
+      }
     },
     {
       "name": "real income",
       "from": "income",
       "verb": "kind of",
-      "to": "real"
+      "to": "real",
+      "translations": {
+        "de": {
+          "name": "Realeinkommen"
+        },
+        "it": {
+          "name": "reddito reale"
+        },
+        "fr": {
+          "name": "revenu réel"
+        },
+        "es": {
+          "name": "ingreso real"
+        },
+        "zh": {
+          "name": "实际收入"
+        },
+        "ar": {
+          "name": "دخل حقيقي"
+        }
+      }
     },
     {
       "name": "real income loss",
       "from": "loss",
       "verb": "of",
       "to": "real income",
-      "description": "the loss of the aggregate real income after the tariff revenue and the gains of the domestic producers are taken into account"
+      "description": "the loss of the aggregate real income after the tariff revenue and the gains of the domestic producers are taken into account",
+      "translations": {
+        "de": {
+          "name": "Realeinkommensverlust",
+          "description": "der Verlust des gesamten Realeinkommens, nachdem die Zolleinnahmen und die Gewinne der inländischen Produzenten berücksichtigt sind"
+        },
+        "it": {
+          "name": "perdita di reddito reale",
+          "description": "la perdita del reddito reale aggregato dopo aver tenuto conto delle entrate tariffarie e dei guadagni dei produttori nazionali"
+        },
+        "fr": {
+          "name": "perte de revenu réel",
+          "description": "la perte du revenu réel agrégé après prise en compte des recettes douanières et des gains des producteurs nationaux"
+        },
+        "es": {
+          "name": "pérdida de ingreso real",
+          "description": "la pérdida del ingreso real agregado una vez tenidos en cuenta los ingresos arancelarios y las ganancias de los productores nacionales"
+        },
+        "zh": {
+          "name": "实际收入损失",
+          "description": "在计入关税收入和国内生产者的收益之后，总实际收入的损失"
+        },
+        "ar": {
+          "name": "خسارة الدخل الحقيقي",
+          "description": "خسارة الدخل الحقيقي الإجمالي بعد احتساب إيرادات الرسوم الجمركية ومكاسب المنتجين المحليين"
+        }
+      }
     },
     {
       "name": "labour productivity",
@@ -371,40 +1013,184 @@
       "from": "change",
       "verb": "of",
       "to": "trade",
-      "description": "the change of the imports and exports compared to a counterfactual without the cause; a drop is negative"
+      "description": "the change of the imports and exports compared to a counterfactual without the cause; a drop is negative",
+      "translations": {
+        "de": {
+          "name": "Veränderung des Außenhandels",
+          "description": "die Veränderung der Importe und Exporte gegenüber einem Vergleichsfall ohne die Ursache; ein Rückgang ist negativ"
+        },
+        "it": {
+          "name": "variazione del commercio",
+          "description": "la variazione delle importazioni e delle esportazioni rispetto a uno scenario controfattuale senza la causa; un calo è negativo"
+        },
+        "fr": {
+          "name": "variation du commerce",
+          "description": "la variation des importations et des exportations par rapport à un scénario contrefactuel sans la cause ; une baisse est négative"
+        },
+        "es": {
+          "name": "variación del comercio",
+          "description": "la variación de las importaciones y las exportaciones en comparación con un escenario contrafactual sin la causa; una caída es negativa"
+        },
+        "zh": {
+          "name": "贸易变化",
+          "description": "与没有该原因的反事实情景相比，进口和出口的变化；下降为负值"
+        },
+        "ar": {
+          "name": "التغير في التجارة",
+          "description": "التغير في الواردات والصادرات مقارنةً بسيناريو افتراضي مضاد دون السبب؛ والانخفاض سالب"
+        }
+      }
     },
     {
       "name": "institutional erosion",
       "from": "erosion",
       "verb": "kind of",
       "to": "institutional",
-      "description": "the weakening of the courts, the elections, the press and the checks and balances that limit the power of the government"
+      "description": "the weakening of the courts, the elections, the press and the checks and balances that limit the power of the government",
+      "translations": {
+        "de": {
+          "name": "institutionelle Erosion",
+          "description": "die Schwächung der Gerichte, der Wahlen, der Presse und der gegenseitigen Kontrollen, die die Macht der Regierung begrenzen"
+        },
+        "it": {
+          "name": "erosione istituzionale",
+          "description": "l'indebolimento dei tribunali, delle elezioni, della stampa e dei pesi e contrappesi che limitano il potere del governo"
+        },
+        "fr": {
+          "name": "érosion institutionnelle",
+          "description": "l'affaiblissement des tribunaux, des élections, de la presse et des contre-pouvoirs qui limitent le pouvoir du gouvernement"
+        },
+        "es": {
+          "name": "erosión institucional",
+          "description": "el debilitamiento de los tribunales, las elecciones, la prensa y los controles y contrapesos que limitan el poder del gobierno"
+        },
+        "zh": {
+          "name": "制度侵蚀",
+          "description": "法院、选举、新闻界以及限制政府权力的制衡机制被削弱"
+        },
+        "ar": {
+          "name": "تآكل مؤسسي",
+          "description": "إضعاف المحاكم والانتخابات والصحافة والضوابط والتوازنات التي تحد من سلطة الحكومة"
+        }
+      }
     },
     {
       "name": "democratic backsliding",
       "from": "backsliding",
       "verb": "kind of",
       "to": "democratic",
-      "description": "a significant decline of the quality of the democracy during the term of a leader (Kyle & Mounk 2018)"
+      "description": "a significant decline of the quality of the democracy during the term of a leader (Kyle & Mounk 2018)",
+      "translations": {
+        "de": {
+          "name": "demokratischer Rückschritt",
+          "description": "ein erheblicher Rückgang der Qualität der Demokratie während der Amtszeit einer Führungsperson (Kyle & Mounk 2018)"
+        },
+        "it": {
+          "name": "arretramento democratico",
+          "description": "un calo significativo della qualità della democrazia durante il mandato di un leader (Kyle & Mounk 2018)"
+        },
+        "fr": {
+          "name": "recul démocratique",
+          "description": "un déclin significatif de la qualité de la démocratie pendant le mandat d'un dirigeant (Kyle & Mounk 2018)"
+        },
+        "es": {
+          "name": "retroceso democrático",
+          "description": "un descenso significativo de la calidad de la democracia durante el mandato de un líder (Kyle & Mounk 2018)"
+        },
+        "zh": {
+          "name": "民主倒退",
+          "description": "在某位领导人任期内民主质量的显著下降（Kyle & Mounk 2018）"
+        },
+        "ar": {
+          "name": "انتكاس ديمقراطي",
+          "description": "انخفاض كبير في جودة الديمقراطية خلال ولاية زعيم ما (Kyle & Mounk 2018)"
+        }
+      }
     },
     {
       "name": "populist leader",
       "from": "leader",
       "verb": "kind of",
-      "to": "populist"
+      "to": "populist",
+      "translations": {
+        "de": {
+          "name": "populistische Führungsperson"
+        },
+        "it": {
+          "name": "leader populista"
+        },
+        "fr": {
+          "name": "dirigeant populiste"
+        },
+        "es": {
+          "name": "líder populista"
+        },
+        "zh": {
+          "name": "民粹主义领导人"
+        },
+        "ar": {
+          "name": "زعيم شعبوي"
+        }
+      }
     },
     {
       "name": "non-populist",
       "from": "populist",
       "verb": "kind of",
-      "to": "non"
+      "to": "non",
+      "translations": {
+        "de": {
+          "name": "nicht populistisch"
+        },
+        "it": {
+          "name": "non populista"
+        },
+        "fr": {
+          "name": "non populiste"
+        },
+        "es": {
+          "name": "no populista"
+        },
+        "zh": {
+          "name": "非民粹主义"
+        },
+        "ar": {
+          "name": "غير شعبوي"
+        }
+      }
     },
     {
       "name": "non-populist leader",
       "from": "leader",
       "verb": "kind of",
       "to": "non-populist",
-      "description": "a democratically elected leader who is not a populist"
+      "description": "a democratically elected leader who is not a populist",
+      "translations": {
+        "de": {
+          "name": "nicht populistische Führungsperson",
+          "description": "eine demokratisch gewählte Führungsperson, die nicht populistisch ist"
+        },
+        "it": {
+          "name": "leader non populista",
+          "description": "un leader eletto democraticamente che non è populista"
+        },
+        "fr": {
+          "name": "dirigeant non populiste",
+          "description": "un dirigeant élu démocratiquement qui n'est pas populiste"
+        },
+        "es": {
+          "name": "líder no populista",
+          "description": "un líder elegido democráticamente que no es populista"
+        },
+        "zh": {
+          "name": "非民粹主义领导人",
+          "description": "不是民粹主义者的民选领导人"
+        },
+        "ar": {
+          "name": "زعيم غير شعبوي",
+          "description": "زعيم منتخب ديمقراطيًا ليس شعبويًا"
+        }
+      }
     },
     {
       "name": "union (political)",
@@ -423,125 +1209,549 @@
       "name": "EU fund",
       "from": "fund",
       "verb": "of",
-      "to": "European Union"
+      "to": "European Union",
+      "translations": {
+        "de": {
+          "name": "EU-Fonds"
+        },
+        "it": {
+          "name": "fondo UE"
+        },
+        "fr": {
+          "name": "fonds de l'UE"
+        },
+        "es": {
+          "name": "fondo de la UE"
+        },
+        "zh": {
+          "name": "欧盟资金"
+        },
+        "ar": {
+          "name": "أموال الاتحاد الأوروبي"
+        }
+      }
     },
     {
       "name": "EU fund loss",
       "from": "loss",
       "verb": "of",
       "to": "EU fund",
-      "description": "the EU funds that a member state cannot get any more, because it did not meet the conditions in time"
+      "description": "the EU funds that a member state cannot get any more, because it did not meet the conditions in time",
+      "translations": {
+        "de": {
+          "name": "Verlust von EU-Fonds",
+          "description": "die EU-Fonds, die ein Mitgliedstaat nicht mehr erhalten kann, weil er die Bedingungen nicht rechtzeitig erfüllt hat"
+        },
+        "it": {
+          "name": "perdita di fondi UE",
+          "description": "i fondi UE che uno Stato membro non può più ottenere perché non ha soddisfatto le condizioni in tempo"
+        },
+        "fr": {
+          "name": "perte de fonds de l'UE",
+          "description": "les fonds de l'UE qu'un État membre ne peut plus obtenir parce qu'il n'a pas rempli les conditions à temps"
+        },
+        "es": {
+          "name": "pérdida de fondos de la UE",
+          "description": "los fondos de la UE que un Estado miembro ya no puede obtener porque no cumplió las condiciones a tiempo"
+        },
+        "zh": {
+          "name": "欧盟资金损失",
+          "description": "成员国因未及时满足条件而无法再获得的欧盟资金"
+        },
+        "ar": {
+          "name": "خسارة أموال الاتحاد الأوروبي",
+          "description": "أموال الاتحاد الأوروبي التي لم يعد بإمكان دولة عضو الحصول عليها لأنها لم تستوفِ الشروط في الوقت المحدد"
+        }
+      }
     },
     {
       "name": "frozen EU fund",
       "from": "EU fund",
       "verb": "kind of",
-      "to": "frozen"
+      "to": "frozen",
+      "translations": {
+        "de": {
+          "name": "eingefrorener EU-Fonds"
+        },
+        "it": {
+          "name": "fondo UE congelato"
+        },
+        "fr": {
+          "name": "fonds de l'UE gelé"
+        },
+        "es": {
+          "name": "fondo de la UE congelado"
+        },
+        "zh": {
+          "name": "冻结的欧盟资金"
+        },
+        "ar": {
+          "name": "أموال الاتحاد الأوروبي المجمدة"
+        }
+      }
     },
     {
       "name": "excess mortality",
       "from": "mortality",
       "verb": "kind of",
       "to": "excess",
-      "description": "the deaths above the number expected from the years before, as share of the expected deaths"
+      "description": "the deaths above the number expected from the years before, as share of the expected deaths",
+      "translations": {
+        "de": {
+          "name": "Übersterblichkeit",
+          "description": "die Todesfälle über der aus den Vorjahren erwarteten Zahl, als Anteil der erwarteten Todesfälle"
+        },
+        "it": {
+          "name": "eccesso di mortalità",
+          "description": "i decessi oltre il numero atteso in base agli anni precedenti, come quota dei decessi attesi"
+        },
+        "fr": {
+          "name": "surmortalité",
+          "description": "les décès au-delà du nombre attendu d'après les années précédentes, en part des décès attendus"
+        },
+        "es": {
+          "name": "exceso de mortalidad",
+          "description": "las muertes por encima del número esperado según los años anteriores, como proporción de las muertes esperadas"
+        },
+        "zh": {
+          "name": "超额死亡率",
+          "description": "超过根据往年预期的死亡人数的死亡，占预期死亡人数的比例"
+        },
+        "ar": {
+          "name": "وفيات زائدة",
+          "description": "الوفيات التي تتجاوز العدد المتوقع بناءً على السنوات السابقة، كحصة من الوفيات المتوقعة"
+        }
+      }
     },
     {
       "name": "2013-2020",
       "from": "2013",
       "verb": "to",
-      "to": "2020"
+      "to": "2020",
+      "translations": {
+        "de": {
+          "name": "2013-2020"
+        },
+        "it": {
+          "name": "2013-2020"
+        },
+        "fr": {
+          "name": "2013-2020"
+        },
+        "es": {
+          "name": "2013-2020"
+        },
+        "zh": {
+          "name": "2013-2020"
+        },
+        "ar": {
+          "name": "2013-2020"
+        }
+      }
     },
     {
       "name": "GDP per capita change due to populism",
       "from": "populism",
       "verb": "can cause",
-      "to": "GDP per capita change"
+      "to": "GDP per capita change",
+      "translations": {
+        "de": {
+          "name": "Veränderung des BIP pro Kopf durch Populismus"
+        },
+        "it": {
+          "name": "variazione del PIL pro capite dovuta al populismo"
+        },
+        "fr": {
+          "name": "variation du PIB par habitant due au populisme"
+        },
+        "es": {
+          "name": "variación del PIB per cápita debida al populismo"
+        },
+        "zh": {
+          "name": "民粹主义导致的人均国内生产总值变化"
+        },
+        "ar": {
+          "name": "التغير في نصيب الفرد من الناتج المحلي الإجمالي بسبب الشعبوية"
+        }
+      }
     },
     {
       "name": "consumption change due to populism",
       "from": "populism",
       "verb": "can cause",
-      "to": "consumption change"
+      "to": "consumption change",
+      "translations": {
+        "de": {
+          "name": "Veränderung des Konsums durch Populismus"
+        },
+        "it": {
+          "name": "variazione del consumo dovuta al populismo"
+        },
+        "fr": {
+          "name": "variation de la consommation due au populisme"
+        },
+        "es": {
+          "name": "variación del consumo debida al populismo"
+        },
+        "zh": {
+          "name": "民粹主义导致的消费变化"
+        },
+        "ar": {
+          "name": "التغير في الاستهلاك بسبب الشعبوية"
+        }
+      }
     },
     {
       "name": "debt to GDP ratio change due to populism",
       "from": "populism",
       "verb": "can cause",
-      "to": "debt to GDP ratio change"
+      "to": "debt to GDP ratio change",
+      "translations": {
+        "de": {
+          "name": "Veränderung der Schuldenquote durch Populismus"
+        },
+        "it": {
+          "name": "variazione del rapporto debito/PIL dovuta al populismo"
+        },
+        "fr": {
+          "name": "variation du ratio dette/PIB due au populisme"
+        },
+        "es": {
+          "name": "variación del ratio deuda/PIB debida al populismo"
+        },
+        "zh": {
+          "name": "民粹主义导致的债务占国内生产总值比率变化"
+        },
+        "ar": {
+          "name": "التغير في نسبة الدين إلى الناتج المحلي الإجمالي بسبب الشعبوية"
+        }
+      }
     },
     {
       "name": "financial globalization change due to populism",
       "from": "populism",
       "verb": "can cause",
-      "to": "financial globalization change"
+      "to": "financial globalization change",
+      "translations": {
+        "de": {
+          "name": "Veränderung der finanziellen Globalisierung durch Populismus"
+        },
+        "it": {
+          "name": "variazione della globalizzazione finanziaria dovuta al populismo"
+        },
+        "fr": {
+          "name": "variation de la mondialisation financière due au populisme"
+        },
+        "es": {
+          "name": "variación de la globalización financiera debida al populismo"
+        },
+        "zh": {
+          "name": "民粹主义导致的金融全球化变化"
+        },
+        "ar": {
+          "name": "التغير في العولمة المالية بسبب الشعبوية"
+        }
+      }
     },
     {
       "name": "economic nationalism due to populism",
       "from": "populism",
       "verb": "can cause",
-      "to": "economic nationalism"
+      "to": "economic nationalism",
+      "translations": {
+        "de": {
+          "name": "Wirtschaftsnationalismus durch Populismus"
+        },
+        "it": {
+          "name": "nazionalismo economico dovuto al populismo"
+        },
+        "fr": {
+          "name": "nationalisme économique dû au populisme"
+        },
+        "es": {
+          "name": "nacionalismo económico debido al populismo"
+        },
+        "zh": {
+          "name": "民粹主义导致的经济民族主义"
+        },
+        "ar": {
+          "name": "قومية اقتصادية بسبب الشعبوية"
+        }
+      }
     },
     {
       "name": "institutional erosion due to populism",
       "from": "populism",
       "verb": "can cause",
-      "to": "institutional erosion"
+      "to": "institutional erosion",
+      "translations": {
+        "de": {
+          "name": "institutionelle Erosion durch Populismus"
+        },
+        "it": {
+          "name": "erosione istituzionale dovuta al populismo"
+        },
+        "fr": {
+          "name": "érosion institutionnelle due au populisme"
+        },
+        "es": {
+          "name": "erosión institucional debida al populismo"
+        },
+        "zh": {
+          "name": "民粹主义导致的制度侵蚀"
+        },
+        "ar": {
+          "name": "تآكل مؤسسي بسبب الشعبوية"
+        }
+      }
     },
     {
       "name": "excess mortality due to populism",
       "from": "populism",
       "verb": "can cause",
       "to": "excess mortality",
-      "description": "populist governments enact weaker measures against a pandemic and lower the effort of the citizens to follow them, e.g. by downplaying the danger and spreading misinformation"
+      "description": "populist governments enact weaker measures against a pandemic and lower the effort of the citizens to follow them, e.g. by downplaying the danger and spreading misinformation",
+      "translations": {
+        "de": {
+          "name": "Übersterblichkeit durch Populismus",
+          "description": "populistische Regierungen beschließen schwächere Maßnahmen gegen eine Pandemie und verringern das Bemühen der Bürger, sie zu befolgen, z. B. indem sie die Gefahr verharmlosen und Falschinformationen verbreiten"
+        },
+        "it": {
+          "name": "eccesso di mortalità dovuto al populismo",
+          "description": "i governi populisti adottano misure più deboli contro una pandemia e riducono l'impegno dei cittadini a rispettarle, ad es. minimizzando il pericolo e diffondendo informazioni errate"
+        },
+        "fr": {
+          "name": "surmortalité due au populisme",
+          "description": "les gouvernements populistes adoptent des mesures plus faibles contre une pandémie et réduisent l'effort des citoyens pour les respecter, p. ex. en minimisant le danger et en diffusant des informations erronées"
+        },
+        "es": {
+          "name": "exceso de mortalidad debido al populismo",
+          "description": "los gobiernos populistas adoptan medidas más débiles contra una pandemia y reducen el esfuerzo de los ciudadanos por cumplirlas, p. ej. restando importancia al peligro y difundiendo información errónea"
+        },
+        "zh": {
+          "name": "民粹主义导致的超额死亡率",
+          "description": "民粹主义政府针对大流行采取较弱的措施，并降低公民遵守这些措施的努力，例如淡化危险和传播错误信息"
+        },
+        "ar": {
+          "name": "وفيات زائدة بسبب الشعبوية",
+          "description": "تتخذ الحكومات الشعبوية تدابير أضعف لمواجهة الجائحة وتُضعف جهد المواطنين في الالتزام بها، مثلًا بالتهوين من الخطر ونشر المعلومات الخاطئة"
+        }
+      }
     },
     {
       "name": "populism reason",
       "description": "a reason of the potential loss of populism; the page of this phrase shows the table of the reasons with the loss that each causes",
       "from": "reason",
       "verb": "of",
-      "to": "populism"
+      "to": "populism",
+      "translations": {
+        "de": {
+          "name": "Populismusursache",
+          "description": "eine Ursache des potenziellen Verlusts des Populismus; die Seite dieser Phrase zeigt die Tabelle der Ursachen mit dem Verlust, den jede bewirkt"
+        },
+        "it": {
+          "name": "motivo del populismo",
+          "description": "un motivo della perdita potenziale del populismo; la pagina di questa frase mostra la tabella dei motivi con la perdita causata da ciascuno"
+        },
+        "fr": {
+          "name": "raison du populisme",
+          "description": "une raison de la perte potentielle du populisme ; la page de cette phrase affiche le tableau des raisons avec la perte que chacune provoque"
+        },
+        "es": {
+          "name": "motivo del populismo",
+          "description": "un motivo de la pérdida potencial del populismo; la página de esta frase muestra la tabla de los motivos con la pérdida que causa cada uno"
+        },
+        "zh": {
+          "name": "民粹主义成因",
+          "description": "民粹主义潜在损失的一个成因；该短语的页面显示各成因及其各自造成的损失的表格"
+        },
+        "ar": {
+          "name": "مسبب الشعبوية",
+          "description": "مسبب للخسارة المحتملة للشعبوية؛ وتعرض صفحة هذه العبارة جدول المسببات مع الخسارة التي يسببها كل منها"
+        }
+      }
     },
     {
       "name": "GDP per capita change (populism reason)",
       "from": "GDP per capita change",
       "verb": "is a",
-      "to": "populism reason"
+      "to": "populism reason",
+      "translations": {
+        "de": {
+          "name": "Veränderung des BIP pro Kopf (Populismusursache)"
+        },
+        "it": {
+          "name": "variazione del PIL pro capite (motivo del populismo)"
+        },
+        "fr": {
+          "name": "variation du PIB par habitant (raison du populisme)"
+        },
+        "es": {
+          "name": "variación del PIB per cápita (motivo del populismo)"
+        },
+        "zh": {
+          "name": "人均国内生产总值变化（民粹主义成因）"
+        },
+        "ar": {
+          "name": "التغير في نصيب الفرد من الناتج المحلي الإجمالي (مسبب الشعبوية)"
+        }
+      }
     },
     {
       "name": "consumption change (populism reason)",
       "from": "consumption change",
       "verb": "is a",
-      "to": "populism reason"
+      "to": "populism reason",
+      "translations": {
+        "de": {
+          "name": "Veränderung des Konsums (Populismusursache)"
+        },
+        "it": {
+          "name": "variazione del consumo (motivo del populismo)"
+        },
+        "fr": {
+          "name": "variation de la consommation (raison du populisme)"
+        },
+        "es": {
+          "name": "variación del consumo (motivo del populismo)"
+        },
+        "zh": {
+          "name": "消费变化（民粹主义成因）"
+        },
+        "ar": {
+          "name": "التغير في الاستهلاك (مسبب الشعبوية)"
+        }
+      }
     },
     {
       "name": "debt to GDP ratio change (populism reason)",
       "from": "debt to GDP ratio change",
       "verb": "is a",
-      "to": "populism reason"
+      "to": "populism reason",
+      "translations": {
+        "de": {
+          "name": "Veränderung der Schuldenquote (Populismusursache)"
+        },
+        "it": {
+          "name": "variazione del rapporto debito/PIL (motivo del populismo)"
+        },
+        "fr": {
+          "name": "variation du ratio dette/PIB (raison du populisme)"
+        },
+        "es": {
+          "name": "variación del ratio deuda/PIB (motivo del populismo)"
+        },
+        "zh": {
+          "name": "债务占国内生产总值比率变化（民粹主义成因）"
+        },
+        "ar": {
+          "name": "التغير في نسبة الدين إلى الناتج المحلي الإجمالي (مسبب الشعبوية)"
+        }
+      }
     },
     {
       "name": "financial globalization change (populism reason)",
       "from": "financial globalization change",
       "verb": "is a",
-      "to": "populism reason"
+      "to": "populism reason",
+      "translations": {
+        "de": {
+          "name": "Veränderung der finanziellen Globalisierung (Populismusursache)"
+        },
+        "it": {
+          "name": "variazione della globalizzazione finanziaria (motivo del populismo)"
+        },
+        "fr": {
+          "name": "variation de la mondialisation financière (raison du populisme)"
+        },
+        "es": {
+          "name": "variación de la globalización financiera (motivo del populismo)"
+        },
+        "zh": {
+          "name": "金融全球化变化（民粹主义成因）"
+        },
+        "ar": {
+          "name": "التغير في العولمة المالية (مسبب الشعبوية)"
+        }
+      }
     },
     {
       "name": "economic nationalism (populism reason)",
       "from": "economic nationalism",
       "verb": "is a",
-      "to": "populism reason"
+      "to": "populism reason",
+      "translations": {
+        "de": {
+          "name": "Wirtschaftsnationalismus (Populismusursache)"
+        },
+        "it": {
+          "name": "nazionalismo economico (motivo del populismo)"
+        },
+        "fr": {
+          "name": "nationalisme économique (raison du populisme)"
+        },
+        "es": {
+          "name": "nacionalismo económico (motivo del populismo)"
+        },
+        "zh": {
+          "name": "经济民族主义（民粹主义成因）"
+        },
+        "ar": {
+          "name": "قومية اقتصادية (مسبب الشعبوية)"
+        }
+      }
     },
     {
       "name": "institutional erosion (populism reason)",
       "from": "institutional erosion",
       "verb": "is a",
-      "to": "populism reason"
+      "to": "populism reason",
+      "translations": {
+        "de": {
+          "name": "institutionelle Erosion (Populismusursache)"
+        },
+        "it": {
+          "name": "erosione istituzionale (motivo del populismo)"
+        },
+        "fr": {
+          "name": "érosion institutionnelle (raison du populisme)"
+        },
+        "es": {
+          "name": "erosión institucional (motivo del populismo)"
+        },
+        "zh": {
+          "name": "制度侵蚀（民粹主义成因）"
+        },
+        "ar": {
+          "name": "تآكل مؤسسي (مسبب الشعبوية)"
+        }
+      }
     },
     {
       "name": "excess mortality (populism reason)",
       "from": "excess mortality",
       "verb": "is a",
-      "to": "populism reason"
+      "to": "populism reason",
+      "translations": {
+        "de": {
+          "name": "Übersterblichkeit (Populismusursache)"
+        },
+        "it": {
+          "name": "eccesso di mortalità (motivo del populismo)"
+        },
+        "fr": {
+          "name": "surmortalité (raison du populisme)"
+        },
+        "es": {
+          "name": "exceso de mortalidad (motivo del populismo)"
+        },
+        "zh": {
+          "name": "超额死亡率（民粹主义成因）"
+        },
+        "ar": {
+          "name": "وفيات زائدة (مسبب الشعبوية)"
+        }
+      }
     },
     {
       "name": "potential loss",
@@ -583,19 +1793,85 @@
       "description": "the own columns of the table of the populism reasons",
       "from": "populism reason",
       "verb": "has a",
-      "to": "table column"
+      "to": "table column",
+      "translations": {
+        "de": {
+          "name": "Spalten der Populismusursachen",
+          "description": "die eigenen Spalten der Tabelle der Populismusursachen"
+        },
+        "it": {
+          "name": "colonne dei motivi del populismo",
+          "description": "le colonne proprie della tabella dei motivi del populismo"
+        },
+        "fr": {
+          "name": "colonnes des raisons du populisme",
+          "description": "les colonnes propres du tableau des raisons du populisme"
+        },
+        "es": {
+          "name": "columnas de los motivos del populismo",
+          "description": "las columnas propias de la tabla de los motivos del populismo"
+        },
+        "zh": {
+          "name": "民粹主义成因列",
+          "description": "民粹主义成因表格的专用列"
+        },
+        "ar": {
+          "name": "أعمدة مسببات الشعبوية",
+          "description": "الأعمدة الخاصة بجدول مسببات الشعبوية"
+        }
+      }
     },
     {
       "name": "populism reason columns reason",
       "from": "populism reason columns",
       "verb": "has a",
-      "to": "reason"
+      "to": "reason",
+      "translations": {
+        "de": {
+          "name": "Spalte Ursache der Populismusursachen"
+        },
+        "it": {
+          "name": "colonna motivo dei motivi del populismo"
+        },
+        "fr": {
+          "name": "colonne raison des raisons du populisme"
+        },
+        "es": {
+          "name": "columna motivo de los motivos del populismo"
+        },
+        "zh": {
+          "name": "民粹主义成因的成因列"
+        },
+        "ar": {
+          "name": "عمود المسبب لمسببات الشعبوية"
+        }
+      }
     },
     {
       "name": "populism reason columns potential loss in EUR",
       "from": "populism reason columns",
       "verb": "has a",
-      "to": "potential loss in EUR"
+      "to": "potential loss in EUR",
+      "translations": {
+        "de": {
+          "name": "Spalte potenzieller Verlust in EUR der Populismusursachen"
+        },
+        "it": {
+          "name": "colonna perdita potenziale in EUR dei motivi del populismo"
+        },
+        "fr": {
+          "name": "colonne perte potentielle en EUR des raisons du populisme"
+        },
+        "es": {
+          "name": "columna pérdida potencial en EUR de los motivos del populismo"
+        },
+        "zh": {
+          "name": "民粹主义成因的以 EUR 计潜在损失列"
+        },
+        "ar": {
+          "name": "عمود الخسارة المحتملة بـ EUR لمسببات الشعبوية"
+        }
+      }
     },
     {
       "from": "populism reason columns potential loss in EUR",
@@ -612,13 +1888,59 @@
       "description": "the own default sorting of the table of the populism reasons, the biggest potential loss on top",
       "from": "populism reason",
       "verb": "has a",
-      "to": "table sort"
+      "to": "table sort",
+      "translations": {
+        "de": {
+          "name": "Sortierung der Populismusursachen",
+          "description": "die eigene Standardsortierung der Tabelle der Populismusursachen, der größte potenzielle Verlust oben"
+        },
+        "it": {
+          "name": "ordinamento dei motivi del populismo",
+          "description": "l'ordinamento predefinito proprio della tabella dei motivi del populismo, la perdita potenziale maggiore in alto"
+        },
+        "fr": {
+          "name": "tri des raisons du populisme",
+          "description": "le tri par défaut propre du tableau des raisons du populisme, la plus grande perte potentielle en haut"
+        },
+        "es": {
+          "name": "ordenación de los motivos del populismo",
+          "description": "la ordenación predeterminada propia de la tabla de los motivos del populismo, la mayor pérdida potencial arriba"
+        },
+        "zh": {
+          "name": "民粹主义成因排序",
+          "description": "民粹主义成因表格专用的默认排序，最大潜在损失排在最上方"
+        },
+        "ar": {
+          "name": "فرز مسببات الشعبوية",
+          "description": "الفرز الافتراضي الخاص بجدول مسببات الشعبوية، مع وضع الخسارة المحتملة الأكبر في الأعلى"
+        }
+      }
     },
     {
       "name": "populism reason sort numeric descending of potential loss in EUR",
       "from": "populism reason sort",
       "verb": "has a",
-      "to": "numeric descending of potential loss in EUR"
+      "to": "numeric descending of potential loss in EUR",
+      "translations": {
+        "de": {
+          "name": "Sortierung der Populismusursachen numerisch absteigend nach potenziellem Verlust in EUR"
+        },
+        "it": {
+          "name": "ordinamento dei motivi del populismo numerico decrescente per perdita potenziale in EUR"
+        },
+        "fr": {
+          "name": "tri des raisons du populisme numérique décroissant selon la perte potentielle en EUR"
+        },
+        "es": {
+          "name": "ordenación de los motivos del populismo numérica descendente por pérdida potencial en EUR"
+        },
+        "zh": {
+          "name": "民粹主义成因按以 EUR 计潜在损失数值降序排序"
+        },
+        "ar": {
+          "name": "فرز تنازلي رقمي لمسببات الشعبوية حسب الخسارة المحتملة بـ EUR"
+        }
+      }
     }
   ],
   "sources": [
@@ -632,55 +1954,315 @@
     {
       "name": "Fajgelbaum et al. (2020)",
       "description": "Fajgelbaum, P. D., Goldberg, P. K., Kennedy, P. J., Khandelwal, A. K. (2020): The Return to Protectionism. Quarterly Journal of Economics 135(1), 1-55. Abstract: the US import tariffs of 2018 were fully passed through to the duty-inclusive prices; the loss of the US buyers of imports is USD 51 billion or 0.27 percent of the GDP; after the tariff revenue and the gains of the domestic producers the aggregate real income loss is USD 7.2 billion or 0.04 percent of the GDP. Trump (2017-) is a populist leader in the list of Funke et al.",
-      "doi": "10.1093/qje/qjz036"
+      "doi": "10.1093/qje/qjz036",
+      "translations": {
+        "de": {
+          "name": "Fajgelbaum et al. (2020)",
+          "description": "Fajgelbaum, P. D., Goldberg, P. K., Kennedy, P. J., Khandelwal, A. K. (2020): The Return to Protectionism. Quarterly Journal of Economics 135(1), 1-55. Zusammenfassung: Die US-Importzölle von 2018 wurden vollständig auf die Preise einschließlich Zoll überwälzt; der Verlust der US-Käufer von Importen beträgt 51 Milliarden USD oder 0,27 Prozent des BIP; nach Berücksichtigung der Zolleinnahmen und der Gewinne der inländischen Produzenten beträgt der gesamte Realeinkommensverlust 7,2 Milliarden USD oder 0,04 Prozent des BIP. Trump (2017-) ist eine populistische Führungsperson in der Liste von Funke et al."
+        },
+        "it": {
+          "name": "Fajgelbaum et al. (2020)",
+          "description": "Fajgelbaum, P. D., Goldberg, P. K., Kennedy, P. J., Khandelwal, A. K. (2020): The Return to Protectionism. Quarterly Journal of Economics 135(1), 1-55. Sintesi: i dazi statunitensi all'importazione del 2018 sono stati interamente trasferiti sui prezzi comprensivi di dazio; la perdita degli acquirenti statunitensi di importazioni è di 51 miliardi di USD, pari allo 0,27 percento del PIL; tenuto conto delle entrate tariffarie e dei guadagni dei produttori nazionali, la perdita aggregata di reddito reale è di 7,2 miliardi di USD, pari allo 0,04 percento del PIL. Trump (2017-) è un leader populista nell'elenco di Funke et al."
+        },
+        "fr": {
+          "name": "Fajgelbaum et al. (2020)",
+          "description": "Fajgelbaum, P. D., Goldberg, P. K., Kennedy, P. J., Khandelwal, A. K. (2020) : The Return to Protectionism. Quarterly Journal of Economics 135(1), 1-55. Résumé : les droits de douane américains à l'importation de 2018 ont été entièrement répercutés sur les prix droits inclus ; la perte des acheteurs américains d'importations est de 51 milliards d'USD, soit 0,27 pour cent du PIB ; après prise en compte des recettes douanières et des gains des producteurs nationaux, la perte agrégée de revenu réel est de 7,2 milliards d'USD, soit 0,04 pour cent du PIB. Trump (2017-) est un dirigeant populiste de la liste de Funke et al."
+        },
+        "es": {
+          "name": "Fajgelbaum et al. (2020)",
+          "description": "Fajgelbaum, P. D., Goldberg, P. K., Kennedy, P. J., Khandelwal, A. K. (2020): The Return to Protectionism. Quarterly Journal of Economics 135(1), 1-55. Resumen: los aranceles estadounidenses a la importación de 2018 se trasladaron íntegramente a los precios con arancel incluido; la pérdida de los compradores estadounidenses de importaciones es de 51 miles de millones de USD o el 0,27 por ciento del PIB; tras los ingresos arancelarios y las ganancias de los productores nacionales, la pérdida agregada de ingreso real es de 7,2 miles de millones de USD o el 0,04 por ciento del PIB. Trump (2017-) es un líder populista de la lista de Funke et al."
+        },
+        "zh": {
+          "name": "Fajgelbaum et al. (2020)",
+          "description": "Fajgelbaum, P. D., Goldberg, P. K., Kennedy, P. J., Khandelwal, A. K.（2020）：The Return to Protectionism。Quarterly Journal of Economics 135(1)，1-55。摘要：2018 年美国进口关税被完全转嫁到含关税价格上；美国进口商品买方的损失为 510 亿美元，即国内生产总值的 0.27%；在计入关税收入和国内生产者的收益之后，总实际收入损失为 72 亿美元，即国内生产总值的 0.04%。特朗普（2017-）是 Funke 等人名单中的民粹主义领导人。"
+        },
+        "ar": {
+          "name": "Fajgelbaum et al. (2020)",
+          "description": "Fajgelbaum, P. D., Goldberg, P. K., Kennedy, P. J., Khandelwal, A. K. (2020): The Return to Protectionism. Quarterly Journal of Economics 135(1)، 1-55. ملخص: نُقلت الرسوم الجمركية الأمريكية على الواردات لعام 2018 بالكامل إلى الأسعار شاملةً الرسوم؛ وتبلغ خسارة المشترين الأمريكيين للواردات 51 مليار دولار أمريكي أو 0.27 في المئة من الناتج المحلي الإجمالي؛ وبعد احتساب إيرادات الرسوم الجمركية ومكاسب المنتجين المحليين تبلغ الخسارة الإجمالية في الدخل الحقيقي 7.2 مليار دولار أمريكي أو 0.04 في المئة من الناتج المحلي الإجمالي. ترامب (2017-) زعيم شعبوي في قائمة Funke وآخرين."
+        }
+      }
     },
     {
       "name": "Born et al. (2019)",
       "description": "Born, B., Müller, G. J., Schularick, M., Sedláček, P. (2019): The Costs of Economic Nationalism: Evidence from the Brexit Experiment. The Economic Journal 129(623), 2722-2744. Abstract: by the end of 2018 the Brexit vote has caused an output loss of 1.7 to 2.5 percent of the GDP compared to a synthetic control without the vote, mainly by a downward revision of the growth expectations.",
-      "doi": "10.1093/ej/uez020"
+      "doi": "10.1093/ej/uez020",
+      "translations": {
+        "de": {
+          "name": "Born et al. (2019)",
+          "description": "Born, B., Müller, G. J., Schularick, M., Sedláček, P. (2019): The Costs of Economic Nationalism: Evidence from the Brexit Experiment. The Economic Journal 129(623), 2722-2744. Zusammenfassung: Bis Ende 2018 hat das Brexit-Votum einen Produktionsverlust von 1,7 bis 2,5 Prozent des BIP gegenüber einer synthetischen Kontrollgruppe ohne das Votum verursacht, hauptsächlich durch eine Abwärtskorrektur der Wachstumserwartungen."
+        },
+        "it": {
+          "name": "Born et al. (2019)",
+          "description": "Born, B., Müller, G. J., Schularick, M., Sedláček, P. (2019): The Costs of Economic Nationalism: Evidence from the Brexit Experiment. The Economic Journal 129(623), 2722-2744. Sintesi: entro la fine del 2018 il voto sulla Brexit ha causato una perdita di produzione dall'1,7 al 2,5 percento del PIL rispetto a un controllo sintetico senza il voto, principalmente a causa di una revisione al ribasso delle aspettative di crescita."
+        },
+        "fr": {
+          "name": "Born et al. (2019)",
+          "description": "Born, B., Müller, G. J., Schularick, M., Sedláček, P. (2019) : The Costs of Economic Nationalism: Evidence from the Brexit Experiment. The Economic Journal 129(623), 2722-2744. Résumé : à la fin de 2018, le vote sur le Brexit a causé une perte de production de 1,7 à 2,5 pour cent du PIB par rapport à un contrôle synthétique sans le vote, principalement par une révision à la baisse des anticipations de croissance."
+        },
+        "es": {
+          "name": "Born et al. (2019)",
+          "description": "Born, B., Müller, G. J., Schularick, M., Sedláček, P. (2019): The Costs of Economic Nationalism: Evidence from the Brexit Experiment. The Economic Journal 129(623), 2722-2744. Resumen: a finales de 2018 el voto del Brexit había causado una pérdida de producción del 1,7 al 2,5 por ciento del PIB en comparación con un control sintético sin el voto, principalmente por una revisión a la baja de las expectativas de crecimiento."
+        },
+        "zh": {
+          "name": "Born et al. (2019)",
+          "description": "Born, B., Müller, G. J., Schularick, M., Sedláček, P.（2019）：The Costs of Economic Nationalism: Evidence from the Brexit Experiment。The Economic Journal 129(623)，2722-2744。摘要：截至 2018 年底，与没有公投的合成对照组相比，英国脱欧公投已造成相当于国内生产总值 1.7% 至 2.5% 的产出损失，主要原因是增长预期的下调。"
+        },
+        "ar": {
+          "name": "Born et al. (2019)",
+          "description": "Born, B., Müller, G. J., Schularick, M., Sedláček, P. (2019): The Costs of Economic Nationalism: Evidence from the Brexit Experiment. The Economic Journal 129(623)، 2722-2744. ملخص: بحلول نهاية عام 2018 تسبب التصويت على بريكست في خسارة في الناتج تتراوح بين 1.7 و2.5 في المئة من الناتج المحلي الإجمالي مقارنةً بمجموعة ضبط اصطناعية دون التصويت، ويرجع ذلك أساسًا إلى خفض توقعات النمو."
+        }
+      }
     },
     {
       "name": "Springford (2022) CER cost of Brexit",
       "description": "Springford, J. (2022): Centre for European Reform, doppelgänger estimate of December 2022: the GDP of the United Kingdom was 5.5 percent lower in the second quarter of 2022 than in a synthetic United Kingdom that stayed in the European Union, i.e. GBP 33 billion in that quarter and about GBP 40 billion of tax revenue per year; there is an estimation error around the number.",
-      "url": "https://www.cer.eu"
+      "url": "https://www.cer.eu",
+      "translations": {
+        "de": {
+          "name": "Springford (2022) CER cost of Brexit",
+          "description": "Springford, J. (2022): Centre for European Reform, Doppelgänger-Schätzung vom Dezember 2022: Das BIP des Vereinigten Königreichs war im zweiten Quartal 2022 um 5,5 Prozent niedriger als in einem synthetischen Vereinigten Königreich, das in der Europäischen Union geblieben ist, d. h. 33 Milliarden GBP in diesem Quartal und rund 40 Milliarden GBP Steuereinnahmen pro Jahr; um die Zahl herum besteht ein Schätzfehler."
+        },
+        "it": {
+          "name": "Springford (2022) CER cost of Brexit",
+          "description": "Springford, J. (2022): Centre for European Reform, stima doppelgänger del dicembre 2022: il PIL del Regno Unito era inferiore del 5,5 percento nel secondo trimestre del 2022 rispetto a un Regno Unito sintetico rimasto nell'Unione europea, ossia 33 miliardi di GBP in quel trimestre e circa 40 miliardi di GBP di entrate fiscali all'anno; attorno al numero c'è un errore di stima."
+        },
+        "fr": {
+          "name": "Springford (2022) CER cost of Brexit",
+          "description": "Springford, J. (2022) : Centre for European Reform, estimation doppelgänger de décembre 2022 : le PIB du Royaume-Uni était inférieur de 5,5 pour cent au deuxième trimestre 2022 à celui d'un Royaume-Uni synthétique resté dans l'Union européenne, soit 33 milliards de GBP sur ce trimestre et environ 40 milliards de GBP de recettes fiscales par an ; il existe une erreur d'estimation autour de ce chiffre."
+        },
+        "es": {
+          "name": "Springford (2022) CER cost of Brexit",
+          "description": "Springford, J. (2022): Centre for European Reform, estimación doppelgänger de diciembre de 2022: el PIB del Reino Unido fue un 5,5 por ciento inferior en el segundo trimestre de 2022 al de un Reino Unido sintético que permaneció en la Unión Europea, es decir, 33 miles de millones de GBP en ese trimestre y unos 40 miles de millones de GBP de ingresos fiscales al año; hay un error de estimación en torno a la cifra."
+        },
+        "zh": {
+          "name": "Springford (2022) CER cost of Brexit",
+          "description": "Springford, J.（2022）：Centre for European Reform，2022 年 12 月的 doppelgänger 估算：2022 年第二季度，英国的国内生产总值比留在欧洲联盟的合成英国低 5.5%，即该季度 330 亿英镑，每年约 400 亿英镑的税收；该数字存在估算误差。"
+        },
+        "ar": {
+          "name": "Springford (2022) CER cost of Brexit",
+          "description": "Springford, J. (2022): Centre for European Reform، تقدير doppelgänger لشهر ديسمبر 2022: كان الناتج المحلي الإجمالي للمملكة المتحدة في الربع الثاني من عام 2022 أقل بنسبة 5.5 في المئة منه في مملكة متحدة اصطناعية بقيت في الاتحاد الأوروبي، أي 33 مليار جنيه إسترليني في ذلك الربع ونحو 40 مليار جنيه إسترليني من الإيرادات الضريبية سنويًا؛ وهناك خطأ تقديري حول هذا الرقم."
+        }
+      }
     },
     {
       "name": "OBR Brexit analysis",
       "description": "Office for Budget Responsibility: the long run assumption of its forecasts, unchanged up to the Spring Budget 2025, that the Brexit lowers the imports and exports of the United Kingdom by 15 percent and the potential productivity by 4 percent compared to a remaining in the European Union, with the full impact after about 15 years; an assumption based on the average of external studies, not a measured loss.",
-      "url": "https://obr.uk/forecasts-in-depth/the-economy-forecast/brexit-analysis/"
+      "url": "https://obr.uk/forecasts-in-depth/the-economy-forecast/brexit-analysis/",
+      "translations": {
+        "de": {
+          "name": "OBR Brexit analysis",
+          "description": "Office for Budget Responsibility: die langfristige Annahme ihrer Prognosen, unverändert bis zum Spring Budget 2025, dass der Brexit die Importe und Exporte des Vereinigten Königreichs um 15 Prozent und die potenzielle Produktivität um 4 Prozent gegenüber einem Verbleib in der Europäischen Union senkt, mit der vollen Wirkung nach rund 15 Jahren; eine Annahme auf Grundlage des Durchschnitts externer Studien, kein gemessener Verlust."
+        },
+        "it": {
+          "name": "OBR Brexit analysis",
+          "description": "Office for Budget Responsibility: l'ipotesi di lungo periodo delle sue previsioni, invariata fino allo Spring Budget 2025, secondo cui la Brexit riduce le importazioni e le esportazioni del Regno Unito del 15 percento e la produttività potenziale del 4 percento rispetto a una permanenza nell'Unione europea, con l'impatto pieno dopo circa 15 anni; un'ipotesi basata sulla media di studi esterni, non una perdita misurata."
+        },
+        "fr": {
+          "name": "OBR Brexit analysis",
+          "description": "Office for Budget Responsibility : l'hypothèse de long terme de ses prévisions, inchangée jusqu'au Spring Budget 2025, selon laquelle le Brexit réduit les importations et les exportations du Royaume-Uni de 15 pour cent et la productivité potentielle de 4 pour cent par rapport à un maintien dans l'Union européenne, avec le plein effet après environ 15 ans ; une hypothèse fondée sur la moyenne d'études externes, et non une perte mesurée."
+        },
+        "es": {
+          "name": "OBR Brexit analysis",
+          "description": "Office for Budget Responsibility: el supuesto a largo plazo de sus previsiones, sin cambios hasta el Spring Budget 2025, de que el Brexit reduce las importaciones y las exportaciones del Reino Unido en un 15 por ciento y la productividad potencial en un 4 por ciento en comparación con una permanencia en la Unión Europea, con el impacto completo tras unos 15 años; un supuesto basado en la media de estudios externos, no una pérdida medida."
+        },
+        "zh": {
+          "name": "OBR Brexit analysis",
+          "description": "Office for Budget Responsibility：其预测的长期假设（直至 Spring Budget 2025 保持不变）为，与留在欧洲联盟相比，英国脱欧使英国的进口和出口减少 15%，使潜在生产率降低 4%，全部影响在约 15 年后显现；这是基于外部研究平均值的假设，而不是实测的损失。"
+        },
+        "ar": {
+          "name": "OBR Brexit analysis",
+          "description": "Office for Budget Responsibility: الافتراض طويل الأجل لتوقعاته، الذي ظل دون تغيير حتى Spring Budget 2025، بأن بريكست يخفض واردات المملكة المتحدة وصادراتها بنسبة 15 في المئة والإنتاجية المحتملة بنسبة 4 في المئة مقارنةً بالبقاء في الاتحاد الأوروبي، مع ظهور الأثر الكامل بعد نحو 15 عامًا؛ وهو افتراض قائم على متوسط دراسات خارجية، وليس خسارة مقيسة."
+        }
+      }
     },
     {
       "name": "Kyle & Mounk (2018) The Populist Harm to Democracy",
       "description": "Kyle, J., Mounk, Y. (2018): The Populist Harm to Democracy: An Empirical Assessment. Tony Blair Institute for Global Change. 46 populist leaders in democracies 1990-2018: 23 percent of the populists cause a significant democratic backsliding compared with 6 percent of the non-populist democratically elected leaders; only 34 percent of the populist leaders leave office after a free and fair election or because they respect the term limits.",
-      "url": "https://institute.global/policy/populist-harm-democracy-empirical-assessment"
+      "url": "https://institute.global/policy/populist-harm-democracy-empirical-assessment",
+      "translations": {
+        "de": {
+          "name": "Kyle & Mounk (2018) The Populist Harm to Democracy",
+          "description": "Kyle, J., Mounk, Y. (2018): The Populist Harm to Democracy: An Empirical Assessment. Tony Blair Institute for Global Change. 46 populistische Führungspersonen in Demokratien 1990-2018: 23 Prozent der Populisten verursachen einen erheblichen demokratischen Rückschritt, verglichen mit 6 Prozent der nicht populistischen demokratisch gewählten Führungspersonen; nur 34 Prozent der populistischen Führungspersonen verlassen ihr Amt nach einer freien und fairen Wahl oder weil sie die Amtszeitbeschränkungen respektieren."
+        },
+        "it": {
+          "name": "Kyle & Mounk (2018) The Populist Harm to Democracy",
+          "description": "Kyle, J., Mounk, Y. (2018): The Populist Harm to Democracy: An Empirical Assessment. Tony Blair Institute for Global Change. 46 leader populisti in democrazie 1990-2018: il 23 percento dei populisti causa un significativo arretramento democratico, rispetto al 6 percento dei leader non populisti eletti democraticamente; solo il 34 percento dei leader populisti lascia l'incarico dopo un'elezione libera e corretta o perché rispetta i limiti di mandato."
+        },
+        "fr": {
+          "name": "Kyle & Mounk (2018) The Populist Harm to Democracy",
+          "description": "Kyle, J., Mounk, Y. (2018) : The Populist Harm to Democracy: An Empirical Assessment. Tony Blair Institute for Global Change. 46 dirigeants populistes dans des démocraties 1990-2018 : 23 pour cent des populistes provoquent un recul démocratique significatif, contre 6 pour cent des dirigeants non populistes élus démocratiquement ; seuls 34 pour cent des dirigeants populistes quittent leurs fonctions après une élection libre et équitable ou parce qu'ils respectent la limitation des mandats."
+        },
+        "es": {
+          "name": "Kyle & Mounk (2018) The Populist Harm to Democracy",
+          "description": "Kyle, J., Mounk, Y. (2018): The Populist Harm to Democracy: An Empirical Assessment. Tony Blair Institute for Global Change. 46 líderes populistas en democracias 1990-2018: el 23 por ciento de los populistas provoca un retroceso democrático significativo, frente al 6 por ciento de los líderes no populistas elegidos democráticamente; solo el 34 por ciento de los líderes populistas deja el cargo tras unas elecciones libres y justas o porque respeta los límites de mandato."
+        },
+        "zh": {
+          "name": "Kyle & Mounk (2018) The Populist Harm to Democracy",
+          "description": "Kyle, J., Mounk, Y.（2018）：The Populist Harm to Democracy: An Empirical Assessment。Tony Blair Institute for Global Change。1990-2018 年民主国家中的 46 位民粹主义领导人：23% 的民粹主义者造成了显著的民主倒退，而非民粹主义的民选领导人中这一比例为 6%；只有 34% 的民粹主义领导人在自由公正的选举后或因遵守任期限制而卸任。"
+        },
+        "ar": {
+          "name": "Kyle & Mounk (2018) The Populist Harm to Democracy",
+          "description": "Kyle, J., Mounk, Y. (2018): The Populist Harm to Democracy: An Empirical Assessment. Tony Blair Institute for Global Change. 46 زعيمًا شعبويًا في ديمقراطيات خلال الفترة 1990-2018: يتسبب 23 في المئة من الشعبويين في انتكاس ديمقراطي كبير مقارنةً بـ 6 في المئة من الزعماء غير الشعبويين المنتخبين ديمقراطيًا؛ ولا يترك منصبه سوى 34 في المئة من الزعماء الشعبويين بعد انتخابات حرة ونزيهة أو لأنهم يحترمون حدود الولاية."
+        }
+      }
     },
     {
       "name": "Bayerlein et al. (2021)",
       "description": "Bayerlein, M., Boese, V. A., Gates, S., Kamin, K., Murshed, S. M. (2021): Populism and COVID-19: How Populist Governments (Mis)Handle the Pandemic. Journal of Political Institutions and Political Economy 2(3), 389-428. 42 countries with weekly data of 2020: the excess mortality of the countries with a populist government exceeds the one of the non-populist countries by 8 percentage points (i.e. 98 percent); a cross-country correlation; the Kiel working paper of July 2021 stated 10 percentage points.",
       "url": "https://nowpublishers.com/article/OpenAccessDownload/PIP-0043",
-      "type": "PDF"
+      "type": "PDF",
+      "translations": {
+        "de": {
+          "name": "Bayerlein et al. (2021)",
+          "description": "Bayerlein, M., Boese, V. A., Gates, S., Kamin, K., Murshed, S. M. (2021): Populism and COVID-19: How Populist Governments (Mis)Handle the Pandemic. Journal of Political Institutions and Political Economy 2(3), 389-428. 42 Länder mit wöchentlichen Daten von 2020: Die Übersterblichkeit der Länder mit einer populistischen Regierung übersteigt diejenige der nicht populistischen Länder um 8 Prozentpunkte (d. h. 98 Prozent); eine länderübergreifende Korrelation; das Kieler Arbeitspapier vom Juli 2021 nannte 10 Prozentpunkte."
+        },
+        "it": {
+          "name": "Bayerlein et al. (2021)",
+          "description": "Bayerlein, M., Boese, V. A., Gates, S., Kamin, K., Murshed, S. M. (2021): Populism and COVID-19: How Populist Governments (Mis)Handle the Pandemic. Journal of Political Institutions and Political Economy 2(3), 389-428. 42 paesi con dati settimanali del 2020: l'eccesso di mortalità dei paesi con un governo populista supera quello dei paesi non populisti di 8 punti percentuali (ossia del 98 percento); una correlazione tra paesi; il working paper di Kiel del luglio 2021 indicava 10 punti percentuali."
+        },
+        "fr": {
+          "name": "Bayerlein et al. (2021)",
+          "description": "Bayerlein, M., Boese, V. A., Gates, S., Kamin, K., Murshed, S. M. (2021) : Populism and COVID-19: How Populist Governments (Mis)Handle the Pandemic. Journal of Political Institutions and Political Economy 2(3), 389-428. 42 pays avec des données hebdomadaires de 2020 : la surmortalité des pays dotés d'un gouvernement populiste dépasse celle des pays non populistes de 8 points de pourcentage (soit 98 pour cent) ; une corrélation entre pays ; le document de travail de Kiel de juillet 2021 indiquait 10 points de pourcentage."
+        },
+        "es": {
+          "name": "Bayerlein et al. (2021)",
+          "description": "Bayerlein, M., Boese, V. A., Gates, S., Kamin, K., Murshed, S. M. (2021): Populism and COVID-19: How Populist Governments (Mis)Handle the Pandemic. Journal of Political Institutions and Political Economy 2(3), 389-428. 42 países con datos semanales de 2020: el exceso de mortalidad de los países con un gobierno populista supera al de los países no populistas en 8 puntos porcentuales (es decir, un 98 por ciento); una correlación entre países; el documento de trabajo de Kiel de julio de 2021 indicaba 10 puntos porcentuales."
+        },
+        "zh": {
+          "name": "Bayerlein et al. (2021)",
+          "description": "Bayerlein, M., Boese, V. A., Gates, S., Kamin, K., Murshed, S. M.（2021）：Populism and COVID-19: How Populist Governments (Mis)Handle the Pandemic。Journal of Political Institutions and Political Economy 2(3)，389-428。42 个国家 2020 年的每周数据：有民粹主义政府的国家的超额死亡率比非民粹主义国家高 8 个百分点（即高 98%）；这是跨国相关性；2021 年 7 月的基尔工作论文给出的是 10 个百分点。"
+        },
+        "ar": {
+          "name": "Bayerlein et al. (2021)",
+          "description": "Bayerlein, M., Boese, V. A., Gates, S., Kamin, K., Murshed, S. M. (2021): Populism and COVID-19: How Populist Governments (Mis)Handle the Pandemic. Journal of Political Institutions and Political Economy 2(3)، 389-428. 42 دولة ببيانات أسبوعية لعام 2020: تتجاوز الوفيات الزائدة في الدول ذات الحكومة الشعبوية نظيرتها في الدول غير الشعبوية بـ 8 نقاط مئوية (أي 98 في المئة)؛ وهو ارتباط بين الدول؛ وذكرت ورقة عمل كيل الصادرة في يوليو 2021 أنها 10 نقاط مئوية."
+        }
+      }
     },
     {
       "name": "EU rule of law conditionality Hungary",
       "description": "Council Implementing Decision of 15 December 2022 under the conditionality regulation (EU) 2020/2092: about EUR 6.3 billion of the cohesion funds of Hungary were frozen because of the corruption, the conflicts of interest and the public procurement; the first tranche of EUR 1.04 billion expired at the end of 2024 without the reforms and is lost for Hungary, as stated by the European Commission; Orbán (2010-) is a populist leader in the list of Funke et al.",
-      "url": "https://kyivindependent.com/hungary-loses-out-on-about-1-billion-in-eu-aid/"
+      "url": "https://kyivindependent.com/hungary-loses-out-on-about-1-billion-in-eu-aid/",
+      "translations": {
+        "de": {
+          "name": "EU-Rechtsstaatskonditionalität für Ungarn",
+          "description": "Durchführungsbeschluss des Rates vom 15. Dezember 2022 nach der Konditionalitätsverordnung (EU) 2020/2092: Rund 6,3 Milliarden EUR der Kohäsionsmittel Ungarns wurden wegen der Korruption, der Interessenkonflikte und der öffentlichen Auftragsvergabe eingefroren; die erste Tranche von 1,04 Milliarden EUR verfiel Ende 2024 ohne die Reformen und ist für Ungarn verloren, wie die Europäische Kommission feststellte; Orbán (2010-) ist eine populistische Führungsperson in der Liste von Funke et al."
+        },
+        "it": {
+          "name": "condizionalità dello Stato di diritto dell'UE per l'Ungheria",
+          "description": "Decisione di esecuzione del Consiglio del 15 dicembre 2022 ai sensi del regolamento sulla condizionalità (UE) 2020/2092: circa 6,3 miliardi di EUR dei fondi di coesione dell'Ungheria sono stati congelati a causa della corruzione, dei conflitti di interesse e degli appalti pubblici; la prima tranche di 1,04 miliardi di EUR è scaduta alla fine del 2024 senza le riforme ed è persa per l'Ungheria, come dichiarato dalla Commissione europea; Orbán (2010-) è un leader populista nell'elenco di Funke et al."
+        },
+        "fr": {
+          "name": "conditionnalité de l'État de droit de l'UE pour la Hongrie",
+          "description": "Décision d'exécution du Conseil du 15 décembre 2022 au titre du règlement relatif à la conditionnalité (UE) 2020/2092 : environ 6,3 milliards d'EUR des fonds de cohésion de la Hongrie ont été gelés en raison de la corruption, des conflits d'intérêts et des marchés publics ; la première tranche de 1,04 milliard d'EUR a expiré fin 2024 sans les réformes et est perdue pour la Hongrie, comme l'a déclaré la Commission européenne ; Orbán (2010-) est un dirigeant populiste de la liste de Funke et al."
+        },
+        "es": {
+          "name": "condicionalidad del Estado de derecho de la UE para Hungría",
+          "description": "Decisión de Ejecución del Consejo de 15 de diciembre de 2022 en virtud del Reglamento de condicionalidad (UE) 2020/2092: unos 6,3 miles de millones de EUR de los fondos de cohesión de Hungría se congelaron debido a la corrupción, los conflictos de intereses y la contratación pública; el primer tramo de 1,04 miles de millones de EUR expiró a finales de 2024 sin las reformas y se ha perdido para Hungría, según declaró la Comisión Europea; Orbán (2010-) es un líder populista de la lista de Funke et al."
+        },
+        "zh": {
+          "name": "欧盟对匈牙利的法治条件机制",
+          "description": "欧盟理事会 2022 年 12 月 15 日根据条件性条例 (EU) 2020/2092 作出的实施决定：由于腐败、利益冲突和公共采购问题，匈牙利约 63 亿欧元的凝聚基金被冻结；第一批 10.4 亿欧元在 2024 年底因未进行改革而到期，匈牙利已失去这笔资金，欧盟委员会如是表示；欧尔班（2010-）是 Funke 等人名单中的民粹主义领导人。"
+        },
+        "ar": {
+          "name": "مشروطية سيادة القانون في الاتحاد الأوروبي بشأن المجر",
+          "description": "قرار تنفيذي صادر عن المجلس في 15 ديسمبر 2022 بموجب لائحة المشروطية (EU) 2020/2092: جُمّد نحو 6.3 مليار يورو من أموال التماسك المخصصة للمجر بسبب الفساد وتضارب المصالح والمشتريات العامة؛ وانتهت صلاحية الشريحة الأولى البالغة 1.04 مليار يورو في نهاية عام 2024 دون تنفيذ الإصلاحات وضاعت على المجر، كما ذكرت المفوضية الأوروبية؛ أوربان (2010-) زعيم شعبوي في قائمة Funke وآخرين."
+        }
+      }
     },
     {
       "name": "ECLAC (2020) Preliminary Overview Venezuela",
       "description": "Economic Commission for Latin America and the Caribbean (2020): Preliminary Overview of the Economies of Latin America and the Caribbean, country note Bolivarian Republic of Venezuela: the economic activity fell by 30 percent in 2020, the seventh year in a row, a cumulative drop of 74 percent since 2013; a preliminary estimate.",
       "url": "https://repositorio.cepal.org/bitstream/handle/11362/46504/79/PO2020_Venezuela_en.pdf",
-      "type": "PDF"
+      "type": "PDF",
+      "translations": {
+        "de": {
+          "name": "ECLAC (2020) Preliminary Overview Venezuela",
+          "description": "Wirtschaftskommission für Lateinamerika und die Karibik (2020): Preliminary Overview of the Economies of Latin America and the Caribbean, Länderbericht Bolivarische Republik Venezuela: Die Wirtschaftstätigkeit ging 2020 um 30 Prozent zurück, im siebten Jahr in Folge, ein kumulierter Rückgang von 74 Prozent seit 2013; eine vorläufige Schätzung."
+        },
+        "it": {
+          "name": "ECLAC (2020) Preliminary Overview Venezuela",
+          "description": "Commissione economica per l'America Latina e i Caraibi (2020): Preliminary Overview of the Economies of Latin America and the Caribbean, nota paese Repubblica Bolivariana del Venezuela: l'attività economica è diminuita del 30 percento nel 2020, per il settimo anno consecutivo, un calo cumulativo del 74 percento dal 2013; una stima preliminare."
+        },
+        "fr": {
+          "name": "ECLAC (2020) Preliminary Overview Venezuela",
+          "description": "Commission économique pour l'Amérique latine et les Caraïbes (2020) : Preliminary Overview of the Economies of Latin America and the Caribbean, note de pays République bolivarienne du Venezuela : l'activité économique a chuté de 30 pour cent en 2020, la septième année consécutive, soit une baisse cumulée de 74 pour cent depuis 2013 ; une estimation préliminaire."
+        },
+        "es": {
+          "name": "ECLAC (2020) Preliminary Overview Venezuela",
+          "description": "Comisión Económica para América Latina y el Caribe (2020): Preliminary Overview of the Economies of Latin America and the Caribbean, nota de país República Bolivariana de Venezuela: la actividad económica cayó un 30 por ciento en 2020, el séptimo año consecutivo, una caída acumulada del 74 por ciento desde 2013; una estimación preliminar."
+        },
+        "zh": {
+          "name": "ECLAC (2020) Preliminary Overview Venezuela",
+          "description": "拉丁美洲和加勒比经济委员会（2020）：Preliminary Overview of the Economies of Latin America and the Caribbean，委内瑞拉玻利瓦尔共和国国别说明：2020 年经济活动下降 30%，连续第七年下降，自 2013 年以来累计下降 74%；这是初步估计。"
+        },
+        "ar": {
+          "name": "ECLAC (2020) Preliminary Overview Venezuela",
+          "description": "اللجنة الاقتصادية لأمريكا اللاتينية ومنطقة البحر الكاريبي (2020): Preliminary Overview of the Economies of Latin America and the Caribbean، المذكرة القُطرية لجمهورية فنزويلا البوليفارية: انخفض النشاط الاقتصادي بنسبة 30 في المئة في عام 2020، وهو العام السابع على التوالي، بانخفاض تراكمي قدره 74 في المئة منذ عام 2013؛ وهو تقدير أولي."
+        }
+      }
     },
     {
       "name": "ECLAC Venezuela inflation 2018",
       "description": "Economic Commission for Latin America and the Caribbean, country note Bolivarian Republic of Venezuela: inflation of 130'060.2 percent in 2018 according to the Banco Central de Venezuela, after hyperinflation had taken hold in November 2017; the IMF estimated about 1'370'000 percent.",
       "url": "https://repositorio.cepal.org/server/api/core/bitstreams/e0b0150e-8f00-4ca8-b276-298f49f207a7/content",
-      "type": "PDF"
+      "type": "PDF",
+      "translations": {
+        "de": {
+          "name": "ECLAC Inflation in Venezuela 2018",
+          "description": "Wirtschaftskommission für Lateinamerika und die Karibik, Länderbericht Bolivarische Republik Venezuela: Inflation von 130.060,2 Prozent im Jahr 2018 laut der Banco Central de Venezuela, nachdem sich im November 2017 die Hyperinflation festgesetzt hatte; der IWF schätzte rund 1.370.000 Prozent."
+        },
+        "it": {
+          "name": "ECLAC inflazione in Venezuela 2018",
+          "description": "Commissione economica per l'America Latina e i Caraibi, nota paese Repubblica Bolivariana del Venezuela: inflazione del 130.060,2 percento nel 2018 secondo il Banco Central de Venezuela, dopo che l'iperinflazione si era affermata nel novembre 2017; il FMI ha stimato circa 1.370.000 percento."
+        },
+        "fr": {
+          "name": "ECLAC inflation au Venezuela 2018",
+          "description": "Commission économique pour l'Amérique latine et les Caraïbes, note de pays République bolivarienne du Venezuela : inflation de 130 060,2 pour cent en 2018 selon la Banco Central de Venezuela, après que l'hyperinflation s'était installée en novembre 2017 ; le FMI a estimé environ 1 370 000 pour cent."
+        },
+        "es": {
+          "name": "ECLAC inflación en Venezuela 2018",
+          "description": "Comisión Económica para América Latina y el Caribe, nota de país República Bolivariana de Venezuela: inflación del 130 060,2 por ciento en 2018 según el Banco Central de Venezuela, después de que la hiperinflación se instalara en noviembre de 2017; el FMI estimó alrededor de 1 370 000 por ciento."
+        },
+        "zh": {
+          "name": "ECLAC 委内瑞拉通货膨胀 2018",
+          "description": "拉丁美洲和加勒比经济委员会，委内瑞拉玻利瓦尔共和国国别说明：根据 Banco Central de Venezuela 的数据，2018 年通货膨胀率为 130,060.2%，此前恶性通货膨胀已于 2017 年 11 月形成；国际货币基金组织估计约为 1,370,000%。"
+        },
+        "ar": {
+          "name": "ECLAC التضخم في فنزويلا 2018",
+          "description": "اللجنة الاقتصادية لأمريكا اللاتينية ومنطقة البحر الكاريبي، المذكرة القُطرية لجمهورية فنزويلا البوليفارية: بلغ التضخم 130,060.2 في المئة في عام 2018 وفقًا لـ Banco Central de Venezuela، بعد أن ترسخ التضخم المفرط في نوفمبر 2017؛ وقدّر صندوق النقد الدولي نحو 1,370,000 في المئة."
+        }
+      }
     },
     {
       "name": "R4V (2024) Refugees and migrants from Venezuela",
       "description": "Inter-Agency Coordination Platform for Refugees and Migrants from Venezuela (R4V), co-led by UNHCR and IOM: 7.77 million refugees and migrants from Venezuela worldwide in May 2024, 6.59 million of them in Latin America and the Caribbean.",
-      "url": "https://www.r4v.info"
+      "url": "https://www.r4v.info",
+      "translations": {
+        "de": {
+          "name": "R4V (2024) Refugees and migrants from Venezuela",
+          "description": "Interinstitutionelle Koordinierungsplattform für Flüchtlinge und Migranten aus Venezuela (R4V), gemeinsam geleitet von UNHCR und IOM: 7,77 Millionen Flüchtlinge und Migranten aus Venezuela weltweit im Mai 2024, davon 6,59 Millionen in Lateinamerika und der Karibik."
+        },
+        "it": {
+          "name": "R4V (2024) Refugees and migrants from Venezuela",
+          "description": "Piattaforma di coordinamento interagenzia per rifugiati e migranti dal Venezuela (R4V), co-diretta da UNHCR e OIM: 7,77 milioni di rifugiati e migranti dal Venezuela nel mondo nel maggio 2024, di cui 6,59 milioni in America Latina e nei Caraibi."
+        },
+        "fr": {
+          "name": "R4V (2024) Refugees and migrants from Venezuela",
+          "description": "Plateforme de coordination interagences pour les réfugiés et migrants du Venezuela (R4V), codirigée par le HCR et l'OIM : 7,77 millions de réfugiés et migrants du Venezuela dans le monde en mai 2024, dont 6,59 millions en Amérique latine et dans les Caraïbes."
+        },
+        "es": {
+          "name": "R4V (2024) Refugees and migrants from Venezuela",
+          "description": "Plataforma de Coordinación Interagencial para Refugiados y Migrantes de Venezuela (R4V), codirigida por ACNUR y la OIM: 7,77 millones de refugiados y migrantes de Venezuela en todo el mundo en mayo de 2024, 6,59 millones de ellos en América Latina y el Caribe."
+        },
+        "zh": {
+          "name": "R4V (2024) Refugees and migrants from Venezuela",
+          "description": "委内瑞拉难民和移民机构间协调平台（R4V），由联合国难民署和国际移民组织共同领导：2024 年 5 月全球共有 777 万委内瑞拉难民和移民，其中 659 万在拉丁美洲和加勒比地区。"
+        },
+        "ar": {
+          "name": "R4V (2024) Refugees and migrants from Venezuela",
+          "description": "منصة التنسيق المشتركة بين الوكالات للاجئين والمهاجرين من فنزويلا (R4V)، التي تشترك في قيادتها المفوضية السامية للأمم المتحدة لشؤون اللاجئين والمنظمة الدولية للهجرة: 7.77 مليون لاجئ ومهاجر من فنزويلا في جميع أنحاء العالم في مايو 2024، منهم 6.59 مليون في أمريكا اللاتينية ومنطقة البحر الكاريبي."
+        }
+      }
     }
   ],
   "values": [

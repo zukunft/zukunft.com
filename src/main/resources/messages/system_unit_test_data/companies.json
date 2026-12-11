@@ -200,22 +200,28 @@
       "name": "scaling",
       "translations": {
         "de": {
-          "name": "Skalierung"
+          "name": "Skalierung",
+          "description": "die Multiplikation einer Größe mit einem konstanten Faktor"
         },
         "it": {
-          "name": "scalatura"
+          "name": "scalatura",
+          "description": "la moltiplicazione di una grandezza per un fattore costante"
         },
         "fr": {
-          "name": "mise à l'échelle"
+          "name": "mise à l'échelle",
+          "description": "la multiplication d'une grandeur par un facteur constant"
         },
         "es": {
-          "name": "escalado"
+          "name": "escalado",
+          "description": "la multiplicación de una magnitud por un factor constante"
         },
         "zh": {
-          "name": "缩放"
+          "name": "缩放",
+          "description": "将某个量乘以一个常数因子"
         },
         "ar": {
-          "name": "تحجيم"
+          "name": "تحجيم",
+          "description": "ضرب كمية في عامل ثابت"
         }
       }
     },
@@ -223,22 +229,28 @@
       "name": "revenue",
       "translations": {
         "de": {
-          "name": "Erlös"
+          "name": "Erlös",
+          "description": "Einnahmen, die ein Unternehmen aus seiner gewöhnlichen Geschäftstätigkeit erzielt"
         },
         "it": {
-          "name": "ricavi"
+          "name": "ricavi",
+          "description": "entrate che un'impresa ottiene dalle sue normali attività commerciali"
         },
         "fr": {
-          "name": "recettes"
+          "name": "recettes",
+          "description": "revenu qu'une entreprise tire de ses activités commerciales normales"
         },
         "es": {
-          "name": "ingresos ordinarios"
+          "name": "ingresos ordinarios",
+          "description": "ingresos que una empresa obtiene de sus actividades comerciales habituales"
         },
         "zh": {
-          "name": "营收"
+          "name": "营收",
+          "description": "企业从其正常经营活动中获得的收入"
         },
         "ar": {
-          "name": "إيرادات"
+          "name": "إيرادات",
+          "description": "الدخل الذي تحققه منشأة تجارية من أنشطتها التجارية المعتادة"
         }
       }
     },
@@ -246,22 +258,28 @@
       "name": "balance",
       "translations": {
         "de": {
-          "name": "Saldo"
+          "name": "Saldo",
+          "description": "die Differenz zwischen dem eingehenden und dem ausgehenden Teil"
         },
         "it": {
-          "name": "saldo"
+          "name": "saldo",
+          "description": "la differenza tra la parte in entrata e quella in uscita"
         },
         "fr": {
-          "name": "solde"
+          "name": "solde",
+          "description": "la différence entre la partie entrante et la partie sortante"
         },
         "es": {
-          "name": "saldo"
+          "name": "saldo",
+          "description": "la diferencia entre la parte entrante y la saliente"
         },
         "zh": {
-          "name": "余额"
+          "name": "余额",
+          "description": "流入部分与流出部分之间的差额"
         },
         "ar": {
-          "name": "رصيد"
+          "name": "رصيد",
+          "description": "الفرق بين الجزء الوارد والجزء الصادر"
         }
       }
     },
@@ -301,22 +319,28 @@
       "name": "forecast",
       "translations": {
         "de": {
-          "name": "Prognose"
+          "name": "Prognose",
+          "description": "eine Schätzung eines zukünftigen Wertes, die vorgenommen wird, bevor er beobachtet wird."
         },
         "it": {
-          "name": "previsione"
+          "name": "previsione",
+          "description": "una stima di un valore futuro fatta prima che venga osservato."
         },
         "fr": {
-          "name": "prévision"
+          "name": "prévision",
+          "description": "une estimation d'une valeur future faite avant qu'elle ne soit observée."
         },
         "es": {
-          "name": "previsión"
+          "name": "previsión",
+          "description": "una estimación de un valor futuro realizada antes de que se observe."
         },
         "zh": {
-          "name": "预测"
+          "name": "预测",
+          "description": "在未来值被观测到之前对其做出的估计。"
         },
         "ar": {
-          "name": "توقعات"
+          "name": "توقعات",
+          "description": "تقدير لقيمة مستقبلية يُجرى قبل رصدها."
         }
       }
     },
@@ -387,22 +411,28 @@
       "name": "energy",
       "translations": {
         "de": {
-          "name": "Energie"
+          "name": "Energie",
+          "description": "Energie ist die quantitative Eigenschaft, die auf einen Körper oder ein System übertragen wird, um Arbeit zu verrichten oder ihn zu erwärmen; die SI-Einheit ist das Joule."
         },
         "it": {
-          "name": "energia"
+          "name": "energia",
+          "description": "L'energia è la proprietà quantitativa che viene trasferita a un corpo o a un sistema per compiere lavoro o per riscaldarlo; l'unità SI è il joule."
         },
         "fr": {
-          "name": "énergie"
+          "name": "énergie",
+          "description": "L'énergie est la propriété quantitative qui est transférée à un corps ou à un système pour effectuer un travail ou pour le chauffer ; l'unité SI est le joule."
         },
         "es": {
-          "name": "energía"
+          "name": "energía",
+          "description": "La energía es la propiedad cuantitativa que se transfiere a un cuerpo o a un sistema para realizar un trabajo o para calentarlo; la unidad del SI es el julio."
         },
         "zh": {
-          "name": "能源"
+          "name": "能源",
+          "description": "能量是为对物体或系统做功或使其升温而传递给它的定量性质；其国际单位制单位是焦耳。"
         },
         "ar": {
-          "name": "طاقة"
+          "name": "طاقة",
+          "description": "الطاقة هي الخاصية الكمية التي تُنقل إلى جسم أو نظام لأداء شغل أو لتسخينه؛ ووحدتها في النظام الدولي للوحدات هي الجول."
         }
       }
     },
@@ -718,22 +748,28 @@
       "name": "distribution",
       "translations": {
         "de": {
-          "name": "Verteilung"
+          "name": "Verteilung",
+          "description": "die Art und Weise, wie etwas auf eine Bevölkerung verteilt ist"
         },
         "it": {
-          "name": "distribuzione"
+          "name": "distribuzione",
+          "description": "il modo in cui qualcosa è ripartito in una popolazione"
         },
         "fr": {
-          "name": "distribution"
+          "name": "distribution",
+          "description": "la manière dont quelque chose est réparti au sein d'une population"
         },
         "es": {
-          "name": "distribución"
+          "name": "distribución",
+          "description": "la forma en que algo se reparte entre una población"
         },
         "zh": {
-          "name": "分配"
+          "name": "分配",
+          "description": "某物在一个人群中的分配方式"
         },
         "ar": {
-          "name": "توزيع"
+          "name": "توزيع",
+          "description": "الطريقة التي يتوزع بها شيء ما على السكان"
         }
       }
     },
@@ -810,22 +846,28 @@
       "name": "financial",
       "translations": {
         "de": {
-          "name": "finanziell"
+          "name": "finanziell",
+          "description": "Kennzeichen: zur Finanzbranche gehörend"
         },
         "it": {
-          "name": "finanziario"
+          "name": "finanziario",
+          "description": "qualificatore: appartenente al settore finanziario"
         },
         "fr": {
-          "name": "financier"
+          "name": "financier",
+          "description": "qualificatif : appartenant au secteur financier"
         },
         "es": {
-          "name": "financiero"
+          "name": "financiero",
+          "description": "calificador: perteneciente al sector financiero"
         },
         "zh": {
-          "name": "财务"
+          "name": "财务",
+          "description": "标记：属于金融业"
         },
         "ar": {
-          "name": "مالي"
+          "name": "مالي",
+          "description": "وسم: ينتمي إلى قطاع المال"
         }
       }
     },
@@ -3563,22 +3605,28 @@
       "to": "loss",
       "translations": {
         "de": {
-          "name": "Gewinn/Verlust"
+          "name": "Gewinn/Verlust",
+          "description": "us-gaap:ProfitLoss"
         },
         "it": {
-          "name": "utile/perdita"
+          "name": "utile/perdita",
+          "description": "us-gaap:ProfitLoss"
         },
         "fr": {
-          "name": "bénéfice/perte"
+          "name": "bénéfice/perte",
+          "description": "us-gaap:ProfitLoss"
         },
         "es": {
-          "name": "beneficio/pérdida"
+          "name": "beneficio/pérdida",
+          "description": "us-gaap:ProfitLoss"
         },
         "zh": {
-          "name": "盈亏"
+          "name": "盈亏",
+          "description": "us-gaap:ProfitLoss"
         },
         "ar": {
-          "name": "الربح/الخسارة"
+          "name": "الربح/الخسارة",
+          "description": "us-gaap:ProfitLoss"
         }
       }
     },
@@ -3931,22 +3979,28 @@
       "to": "price-earnings",
       "translations": {
         "de": {
-          "name": "Kurs-Gewinn-Verhältnis"
+          "name": "Kurs-Gewinn-Verhältnis",
+          "description": "das Verhältnis des Aktienkurses eines Unternehmens zum Gewinn je Aktie des Unternehmens. siehe Wikipedia: Price-earnings ratio (Q127473)"
         },
         "it": {
-          "name": "rapporto prezzo/utili"
+          "name": "rapporto prezzo/utili",
+          "description": "il rapporto tra il prezzo dell'azione di un'azienda e l'utile per azione dell'azienda. vedi Wikipedia: Price-earnings ratio (Q127473)"
         },
         "fr": {
-          "name": "ratio cours/bénéfice"
+          "name": "ratio cours/bénéfice",
+          "description": "le rapport entre le cours de l'action d'une entreprise et le bénéfice par action de l'entreprise. voir Wikipedia : Price-earnings ratio (Q127473)"
         },
         "es": {
-          "name": "relación precio-beneficio"
+          "name": "relación precio-beneficio",
+          "description": "la relación entre el precio de la acción de una empresa y el beneficio por acción de la empresa. véase Wikipedia: Price-earnings ratio (Q127473)"
         },
         "zh": {
-          "name": "市盈率"
+          "name": "市盈率",
+          "description": "公司股价与该公司每股收益之比。参见 Wikipedia: Price-earnings ratio (Q127473)"
         },
         "ar": {
-          "name": "نسبة السعر إلى الأرباح"
+          "name": "نسبة السعر إلى الأرباح",
+          "description": "نسبة سعر سهم الشركة إلى ربحية السهم الواحد للشركة. انظر Wikipedia: Price-earnings ratio (Q127473)"
         }
       }
     },

@@ -258,7 +258,33 @@
       "description": "the share of the potential loss that the solution avoids, the share by which the Delphi method reduces the decisions taken on biased information; the change of the biased decisions is negative, because it is a reduction, while the avoided share of the loss is stated positive",
       "expression": "\"loss reduction\",\"percent\" = 0 - \"Delphi method\",\"biased information\"",
       "latex": "r = -\\Delta b",
-      "assigned_word": "decisions"
+      "assigned_word": "decisions",
+      "translations": {
+        "de": {
+          "name": "Verlustreduktion durch die Delphi-Methode",
+          "description": "der Anteil des potenziellen Verlusts, den die Lösung vermeidet, der Anteil, um den die Delphi-Methode die auf einseitiger Information getroffenen Entscheidungen verringert; die Veränderung der einseitigen Entscheidungen ist negativ, weil sie eine Reduktion ist, während der vermiedene Anteil des Verlusts positiv angegeben wird"
+        },
+        "it": {
+          "name": "riduzione della perdita tramite il metodo Delphi",
+          "description": "la quota della perdita potenziale che la soluzione evita, la quota di cui il metodo Delphi riduce le decisioni prese sulla base di informazioni distorte; la variazione delle decisioni distorte è negativa, perché è una riduzione, mentre la quota evitata della perdita è indicata come positiva"
+        },
+        "fr": {
+          "name": "réduction de la perte par la méthode Delphi",
+          "description": "la part de la perte potentielle que la solution évite, la part dont la méthode Delphi réduit les décisions prises sur la base d'informations biaisées ; la variation des décisions biaisées est négative, car c'est une réduction, tandis que la part évitée de la perte est indiquée positive"
+        },
+        "es": {
+          "name": "reducción de la pérdida mediante el método Delphi",
+          "description": "la proporción de la pérdida potencial que evita la solución, la proporción en que el método Delphi reduce las decisiones tomadas con información sesgada; el cambio de las decisiones sesgadas es negativo, porque es una reducción, mientras que la proporción evitada de la pérdida se indica como positiva"
+        },
+        "zh": {
+          "name": "通过德尔菲法实现的损失削减",
+          "description": "该解决方案所避免的潜在损失份额，即德尔菲法使基于有偏信息作出的决策减少的份额；有偏决策的变化为负值，因为它是一种削减，而所避免的损失份额以正值表示"
+        },
+        "ar": {
+          "name": "تخفيض الخسارة عبر طريقة دلفي",
+          "description": "حصة الخسارة المحتملة التي يتجنبها الحل، أي الحصة التي تخفض بها طريقة دلفي القرارات المتخذة بناءً على معلومات متحيزة؛ والتغير في القرارات المتحيزة سالب لأنه تخفيض، بينما تُذكر الحصة المتجنبة من الخسارة موجبة"
+        }
+      }
     },
     {
       "name": "long run damage share of the GDP",
@@ -301,7 +327,33 @@
       "name": "Linstone & Turoff (1975) Delphi method",
       "description": "Linstone, H. A. & Turoff, M. (Eds.) (1975): The Delphi Method: Techniques and Applications. Addison-Wesley.",
       "url": "https://web.njit.edu/~turoff/pubs/delphibook/index.html",
-      "type": "api"
+      "type": "api",
+      "translations": {
+        "de": {
+          "name": "Linstone & Turoff (1975) Delphi method",
+          "description": "Linstone, H. A. und Turoff, M. (Hrsg.) (1975): The Delphi Method: Techniques and Applications. Addison-Wesley."
+        },
+        "it": {
+          "name": "Linstone & Turoff (1975) Delphi method",
+          "description": "Linstone, H. A. e Turoff, M. (a cura di) (1975): The Delphi Method: Techniques and Applications. Addison-Wesley."
+        },
+        "fr": {
+          "name": "Linstone & Turoff (1975) Delphi method",
+          "description": "Linstone, H. A. et Turoff, M. (dir.) (1975) : The Delphi Method: Techniques and Applications. Addison-Wesley."
+        },
+        "es": {
+          "name": "Linstone & Turoff (1975) Delphi method",
+          "description": "Linstone, H. A. y Turoff, M. (eds.) (1975): The Delphi Method: Techniques and Applications. Addison-Wesley."
+        },
+        "zh": {
+          "name": "Linstone & Turoff (1975) Delphi method",
+          "description": "Linstone, H. A. 和 Turoff, M.（编）(1975)：The Delphi Method: Techniques and Applications。Addison-Wesley。"
+        },
+        "ar": {
+          "name": "Linstone & Turoff (1975) Delphi method",
+          "description": "Linstone, H. A. وTuroff, M. (محرران) (1975): The Delphi Method: Techniques and Applications. Addison-Wesley."
+        }
+      }
     },
     {
       "name": "IMF World Economic Outlook 2024"

@@ -3668,8 +3668,8 @@ class sandbox extends db_object_seq_id_user
             foreach ($this->translated_name_check_objects() as $chk) {
                 // the first object that has the name is reported
                 if ($result) {
-                    $chk_id = $chk->load_by_name_in_language($trl->name, $trl->lan_id, $msg);
-                    if ($chk_id != 0 and ($chk::class != $this::class or $chk_id != $this->id())) {
+                    $chk->load_by_name_in_language($trl->name, $trl->lan_id, $msg);
+                    if ($this->is_other_object_with_name($chk)) {
                         $this->add_translated_name_used($trl, $chk->dsp_id(), $msg);
                         $result = false;
                     }
@@ -3685,6 +3685,19 @@ class sandbox extends db_object_seq_id_user
             }
         }
         return $result;
+    }
+
+    /**
+     * public only so that a unit test can check it without database
+     * @param sandbox $chk the object that has been loaded by the translated name, without id if none has it
+     * @return bool true if the loaded object is another object, so the translated name is already used
+     */
+    function is_other_object_with_name(sandbox $chk): bool
+    {
+        $is_this = ($chk::class == $this::class and $chk->id() == $this->id());
+        // the word of a formula is the formula itself and any other formula with the name is found as a formula
+        $is_frm_wrd = ($chk instanceof word and $chk->is_type(phrase_type_shared::FORMULA_LINK));
+        return ($chk->id() != 0 and !$is_this and !$is_frm_wrd);
     }
 
     /**

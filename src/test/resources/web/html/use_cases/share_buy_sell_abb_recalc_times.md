@@ -9,11 +9,11 @@ browser: firefox, timer resolution: 0.02 ms
 | | sample | generated page |
 |---|---:|---:|
 | html size (kB) | 98 | 686 |
-| load until the test script (ms) | 26.20 | 58.64 |
-| - calc page build (ms) |  | 29.80 |
-| test call of the page load (ms) | 48.65 | 74.19 |
-| test call of the edits (ms) | 413.19 | 419.40 |
-| test call of the parts of an edit (ms) | 81.04 | 134.92 |
+| load until the test script (ms) | 29.04 | 59.60 |
+| - calc page build (ms) |  | 33.36 |
+| test call of the page load (ms) | 42.97 | 75.51 |
+| test call of the edits (ms) | 394.55 | 440.99 |
+| test call of the parts of an edit (ms) | 65.99 | 138.34 |
 | fields measured | 10 | 10 |
 | fields not measured | 14 | 14 |
 
@@ -21,43 +21,43 @@ browser: firefox, timer resolution: 0.02 ms
 
 | field | sample (ms) | generated page (ms) | generated / sample |
 |---|---:|---:|---:|
-| Share price | 0.99 | 8.87 | 9.0 |
-| Earnings per share 2027 (estimate) | 0.96 | 8.15 | 8.5 |
-| Free cash flow 2026 | 1.01 | 7.71 | 7.7 |
-| Fair EV/EBITA multiple | 0.83 | 7.69 | 9.3 |
-| Fair price-earnings ratio | 0.98 | 7.64 | 7.8 |
-| Cash flow growth over the next ten years | 1.01 | 7.57 | 7.5 |
-| Margin of safety (decision threshold) | 0.81 | 7.54 | 9.3 |
-| Required return (discount rate) | 1.21 | 7.43 | 6.2 |
-| Earnings per share 2026 (estimate) | 0.81 | 7.19 | 8.9 |
-| Analyst consensus target | 1.09 | 7.01 | 6.4 |
-| mean | 0.97 | 7.68 | 7.9 |
+| Earnings per share 2026 (estimate) | 0.98 | 10.68 | 11.0 |
+| Share price | 0.98 | 10.06 | 10.3 |
+| Margin of safety (decision threshold) | 0.94 | 9.41 | 10.0 |
+| Earnings per share 2027 (estimate) | 0.91 | 9.13 | 10.0 |
+| Free cash flow 2026 | 1.00 | 8.62 | 8.7 |
+| Fair price-earnings ratio | 0.92 | 8.52 | 9.2 |
+| Cash flow growth over the next ten years | 1.03 | 8.05 | 7.8 |
+| Required return (discount rate) | 1.07 | 7.67 | 7.2 |
+| Fair EV/EBITA multiple | 0.94 | 7.61 | 8.1 |
+| Analyst consensus target | 1.02 | 7.54 | 7.4 |
+| mean | 0.98 | 8.73 | 8.9 |
 
-## Most time consuming parts of the generated page by an edit of Share price
+## Most time consuming parts of the generated page by an edit of Earnings per share 2026 (estimate)
 
 The steps that the page measures, each with the parts that it calls (4):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| calc result panel | step | 2.00 | 11.48 |
-| calc recalculate | step | 2.00 | 1.65 |
-| calc read only fields | step | 2.00 | 0.72 |
-| calc warnings | step | 2.00 | 0.06 |
+| calc result panel | step | 2.00 | 13.74 |
+| calc recalculate | step | 2.00 | 2.04 |
+| calc read only fields | step | 2.00 | 0.64 |
+| calc warnings | step | 2.00 | 0.10 |
 
 The functions and the html by their own time without the functions that they call (10 of 132):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| decimalsOf | function | 98.00 | 1.36 |
-| property | function | 3890.00 | 0.87 |
-| sorted | function | 1114.00 | 0.83 |
-| set outerHTML | html | 4.00 | 0.83 |
-| allKinds | function | 64.00 | 0.77 |
-| lowerChemicalDigits | function | 2.00 | 0.70 |
-| hasFlag | function | 742.00 | 0.52 |
-| hasAll | function | 8774.00 | 0.49 |
-| subItems | function | 1050.00 | 0.46 |
-| hasType | function | 3710.00 | 0.44 |
+| decimalsOf | function | 98.00 | 1.50 |
+| sorted | function | 1114.00 | 1.40 |
+| property | function | 3890.00 | 1.12 |
+| set outerHTML | html | 4.00 | 0.96 |
+| allKinds | function | 64.00 | 0.78 |
+| lowerChemicalDigits | function | 2.00 | 0.64 |
+| hasFlag | function | 742.00 | 0.64 |
+| hintNamesUnit | function | 26.00 | 0.58 |
+| calculated | function | 120.00 | 0.52 |
+| resultTable | function | 2.00 | 0.48 |
 
 ## Most time consuming parts of the sample by an edit of Required return (discount rate)
 
@@ -65,6 +65,6 @@ The functions and the html by their own time without the functions that they cal
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| set innerHTML | html | 38.00 | 0.13 |
+| set innerHTML | html | 38.00 | 0.14 |
 
 ## Measured fields of only one page (0)

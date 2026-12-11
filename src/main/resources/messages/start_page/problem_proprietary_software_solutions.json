@@ -105,10 +105,50 @@
       "name": "share"
     },
     {
-      "name": "API"
+      "name": "API",
+      "translations": {
+        "de": {
+          "name": "API"
+        },
+        "it": {
+          "name": "API"
+        },
+        "fr": {
+          "name": "API"
+        },
+        "es": {
+          "name": "API"
+        },
+        "zh": {
+          "name": "API"
+        },
+        "ar": {
+          "name": "API"
+        }
+      }
     },
     {
-      "name": "SBOM"
+      "name": "SBOM",
+      "translations": {
+        "de": {
+          "name": "SBOM"
+        },
+        "it": {
+          "name": "SBOM"
+        },
+        "fr": {
+          "name": "SBOM"
+        },
+        "es": {
+          "name": "SBOM"
+        },
+        "zh": {
+          "name": "SBOM"
+        },
+        "ar": {
+          "name": "SBOM"
+        }
+      }
     },
     {
       "name": "USD"
@@ -117,28 +157,154 @@
       "name": "antitrust"
     },
     {
-      "name": "assessment"
+      "name": "assessment",
+      "translations": {
+        "de": {
+          "name": "Beurteilung"
+        },
+        "it": {
+          "name": "valutazione (esame)"
+        },
+        "fr": {
+          "name": "évaluation (examen)"
+        },
+        "es": {
+          "name": "evaluación (examen)"
+        },
+        "zh": {
+          "name": "评定"
+        },
+        "ar": {
+          "name": "عملية تقييم"
+        }
+      }
     },
     {
       "name": "audit"
     },
     {
-      "name": "bounty"
+      "name": "bounty",
+      "translations": {
+        "de": {
+          "name": "Prämie"
+        },
+        "it": {
+          "name": "taglia"
+        },
+        "fr": {
+          "name": "prime (récompense)"
+        },
+        "es": {
+          "name": "gratificación"
+        },
+        "zh": {
+          "name": "赏金"
+        },
+        "ar": {
+          "name": "مكافأة"
+        }
+      }
     },
     {
-      "name": "bug"
+      "name": "bug",
+      "translations": {
+        "de": {
+          "name": "Programmfehler"
+        },
+        "it": {
+          "name": "bug"
+        },
+        "fr": {
+          "name": "bogue"
+        },
+        "es": {
+          "name": "error de software"
+        },
+        "zh": {
+          "name": "程序错误"
+        },
+        "ar": {
+          "name": "خلل برمجي"
+        }
+      }
     },
     {
-      "name": "build"
+      "name": "build",
+      "translations": {
+        "de": {
+          "name": "Build"
+        },
+        "it": {
+          "name": "compilazione"
+        },
+        "fr": {
+          "name": "compilation"
+        },
+        "es": {
+          "name": "compilación"
+        },
+        "zh": {
+          "name": "构建"
+        },
+        "ar": {
+          "name": "بناء برمجي"
+        }
+      }
     },
     {
       "name": "certification"
     },
     {
-      "name": "clause"
+      "name": "clause",
+      "translations": {
+        "de": {
+          "name": "Klausel"
+        },
+        "it": {
+          "name": "clausola"
+        },
+        "fr": {
+          "name": "clause"
+        },
+        "es": {
+          "name": "cláusula"
+        },
+        "zh": {
+          "name": "条款"
+        },
+        "ar": {
+          "name": "بند تعاقدي"
+        }
+      }
     },
     {
-      "name": "cloud"
+      "name": "cloud",
+      "translations": {
+        "de": {
+          "name": "Wolke",
+          "description": "sichtbare Masse aus flüssigen Tröpfchen oder gefrorenen Kristallen, die in der Atmosphäre schweben"
+        },
+        "it": {
+          "name": "nuvola",
+          "description": "massa visibile di goccioline liquide o cristalli ghiacciati sospesi nell'atmosfera"
+        },
+        "fr": {
+          "name": "nuage",
+          "description": "masse visible de gouttelettes liquides ou de cristaux gelés en suspension dans l'atmosphère"
+        },
+        "es": {
+          "name": "nube",
+          "description": "masa visible de gotitas líquidas o cristales congelados suspendidos en la atmósfera"
+        },
+        "zh": {
+          "name": "云",
+          "description": "悬浮在大气中的由液态小水滴或冰冻晶体组成的可见团块"
+        },
+        "ar": {
+          "name": "سحابة",
+          "description": "كتلة مرئية من القطيرات السائلة أو البلورات المتجمدة العالقة في الغلاف الجوي"
+        }
+      }
     },
     {
       "name": "code"
@@ -147,10 +313,50 @@
       "name": "column"
     },
     {
-      "name": "contract"
+      "name": "contract",
+      "translations": {
+        "de": {
+          "name": "Vertrag"
+        },
+        "it": {
+          "name": "contratto"
+        },
+        "fr": {
+          "name": "contrat"
+        },
+        "es": {
+          "name": "contrato"
+        },
+        "zh": {
+          "name": "合同"
+        },
+        "ar": {
+          "name": "عقد"
+        }
+      }
     },
     {
-      "name": "costing"
+      "name": "costing",
+      "translations": {
+        "de": {
+          "name": "Kostenrechnung"
+        },
+        "it": {
+          "name": "calcolo dei costi"
+        },
+        "fr": {
+          "name": "calcul des coûts"
+        },
+        "es": {
+          "name": "cálculo de costes"
+        },
+        "zh": {
+          "name": "成本核算"
+        },
+        "ar": {
+          "name": "حساب التكاليف"
+        }
+      }
     },
     {
       "name": "data"
@@ -159,25 +365,125 @@
       "name": "descending"
     },
     {
-      "name": "desktop"
+      "name": "desktop",
+      "translations": {
+        "de": {
+          "name": "Desktop"
+        },
+        "it": {
+          "name": "desktop"
+        },
+        "fr": {
+          "name": "poste de travail"
+        },
+        "es": {
+          "name": "escritorio"
+        },
+        "zh": {
+          "name": "桌面"
+        },
+        "ar": {
+          "name": "سطح المكتب"
+        }
+      }
     },
     {
       "name": "development"
     },
     {
-      "name": "document"
+      "name": "document",
+      "translations": {
+        "de": {
+          "name": "Dokument"
+        },
+        "it": {
+          "name": "documento"
+        },
+        "fr": {
+          "name": "document"
+        },
+        "es": {
+          "name": "documento"
+        },
+        "zh": {
+          "name": "文件"
+        },
+        "ar": {
+          "name": "مستند"
+        }
+      }
     },
     {
       "name": "enforcement"
     },
     {
-      "name": "escrow"
+      "name": "escrow",
+      "translations": {
+        "de": {
+          "name": "Hinterlegung"
+        },
+        "it": {
+          "name": "deposito fiduciario"
+        },
+        "fr": {
+          "name": "séquestre"
+        },
+        "es": {
+          "name": "depósito en garantía"
+        },
+        "zh": {
+          "name": "托管"
+        },
+        "ar": {
+          "name": "إيداع ضماني"
+        }
+      }
     },
     {
-      "name": "exit"
+      "name": "exit",
+      "translations": {
+        "de": {
+          "name": "Austritt"
+        },
+        "it": {
+          "name": "uscita"
+        },
+        "fr": {
+          "name": "sortie"
+        },
+        "es": {
+          "name": "salida"
+        },
+        "zh": {
+          "name": "退出"
+        },
+        "ar": {
+          "name": "خروج"
+        }
+      }
     },
     {
-      "name": "format"
+      "name": "format",
+      "translations": {
+        "de": {
+          "name": "Format"
+        },
+        "it": {
+          "name": "formato"
+        },
+        "fr": {
+          "name": "format"
+        },
+        "es": {
+          "name": "formato"
+        },
+        "zh": {
+          "name": "格式"
+        },
+        "ar": {
+          "name": "صيغة"
+        }
+      }
     },
     {
       "name": "fulfillment"
@@ -186,11 +492,57 @@
       "name": "fund"
     },
     {
-      "name": "guarantee"
+      "name": "guarantee",
+      "translations": {
+        "de": {
+          "name": "Garantie"
+        },
+        "it": {
+          "name": "garanzia"
+        },
+        "fr": {
+          "name": "garantie"
+        },
+        "es": {
+          "name": "garantía"
+        },
+        "zh": {
+          "name": "保证"
+        },
+        "ar": {
+          "name": "ضمان"
+        }
+      }
     },
     {
       "name": "house",
-      "description": "a building where people live or work"
+      "description": "a building where people live or work",
+      "translations": {
+        "de": {
+          "name": "Haus",
+          "description": "ein Gebäude, in dem Menschen wohnen oder arbeiten"
+        },
+        "it": {
+          "name": "casa (edificio)",
+          "description": "un edificio in cui le persone vivono o lavorano"
+        },
+        "fr": {
+          "name": "maison",
+          "description": "un bâtiment où des personnes vivent ou travaillent"
+        },
+        "es": {
+          "name": "casa",
+          "description": "un edificio donde las personas viven o trabajan"
+        },
+        "zh": {
+          "name": "房屋",
+          "description": "供人居住或工作的建筑物"
+        },
+        "ar": {
+          "name": "بيت",
+          "description": "مبنى يسكن فيه الناس أو يعملون"
+        }
+      }
     },
     {
       "name": "in"
@@ -202,7 +554,27 @@
       "name": "joint"
     },
     {
-      "name": "lifecycle"
+      "name": "lifecycle",
+      "translations": {
+        "de": {
+          "name": "Lebenszyklus"
+        },
+        "it": {
+          "name": "ciclo di vita"
+        },
+        "fr": {
+          "name": "cycle de vie"
+        },
+        "es": {
+          "name": "ciclo de vida"
+        },
+        "zh": {
+          "name": "生命周期"
+        },
+        "ar": {
+          "name": "دورة الحياة"
+        }
+      }
     },
     {
       "name": "migration"
@@ -223,7 +595,27 @@
       "name": "portability"
     },
     {
-      "name": "preference"
+      "name": "preference",
+      "translations": {
+        "de": {
+          "name": "Bevorzugung"
+        },
+        "it": {
+          "name": "preferenza"
+        },
+        "fr": {
+          "name": "préférence"
+        },
+        "es": {
+          "name": "preferencia"
+        },
+        "zh": {
+          "name": "偏好"
+        },
+        "ar": {
+          "name": "تفضيل"
+        }
+      }
     },
     {
       "name": "procurement"
@@ -232,16 +624,96 @@
       "name": "program"
     },
     {
-      "name": "repair"
+      "name": "repair",
+      "translations": {
+        "de": {
+          "name": "Reparatur"
+        },
+        "it": {
+          "name": "riparazione"
+        },
+        "fr": {
+          "name": "réparation"
+        },
+        "es": {
+          "name": "reparación"
+        },
+        "zh": {
+          "name": "维修"
+        },
+        "ar": {
+          "name": "تصليح"
+        }
+      }
     },
     {
-      "name": "repository"
+      "name": "repository",
+      "translations": {
+        "de": {
+          "name": "Repository"
+        },
+        "it": {
+          "name": "repository"
+        },
+        "fr": {
+          "name": "dépôt"
+        },
+        "es": {
+          "name": "repositorio"
+        },
+        "zh": {
+          "name": "仓库"
+        },
+        "ar": {
+          "name": "مستودع"
+        }
+      }
     },
     {
-      "name": "reproducible"
+      "name": "reproducible",
+      "translations": {
+        "de": {
+          "name": "reproduzierbar"
+        },
+        "it": {
+          "name": "riproducibile"
+        },
+        "fr": {
+          "name": "reproductible"
+        },
+        "es": {
+          "name": "reproducible"
+        },
+        "zh": {
+          "name": "可重现"
+        },
+        "ar": {
+          "name": "قابل لإعادة الإنتاج"
+        }
+      }
     },
     {
-      "name": "reuse"
+      "name": "reuse",
+      "translations": {
+        "de": {
+          "name": "Wiederverwendung"
+        },
+        "it": {
+          "name": "riuso"
+        },
+        "fr": {
+          "name": "réutilisation"
+        },
+        "es": {
+          "name": "reutilización"
+        },
+        "zh": {
+          "name": "复用"
+        },
+        "ar": {
+          "name": "إعادة الاستخدام"
+        }
+      }
     },
     {
       "name": "right"
@@ -259,10 +731,50 @@
       "name": "source"
     },
     {
-      "name": "sovereign"
+      "name": "sovereign",
+      "translations": {
+        "de": {
+          "name": "souverän"
+        },
+        "it": {
+          "name": "sovrano"
+        },
+        "fr": {
+          "name": "souverain"
+        },
+        "es": {
+          "name": "soberano"
+        },
+        "zh": {
+          "name": "主权"
+        },
+        "ar": {
+          "name": "سيادي"
+        }
+      }
     },
     {
-      "name": "staff"
+      "name": "staff",
+      "translations": {
+        "de": {
+          "name": "Personal"
+        },
+        "it": {
+          "name": "personale"
+        },
+        "fr": {
+          "name": "personnel"
+        },
+        "es": {
+          "name": "personal"
+        },
+        "zh": {
+          "name": "工作人员"
+        },
+        "ar": {
+          "name": "طاقم العمل"
+        }
+      }
     },
     {
       "name": "standard"
@@ -274,7 +786,27 @@
       "name": "table"
     },
     {
-      "name": "tech"
+      "name": "tech",
+      "translations": {
+        "de": {
+          "name": "Technologie"
+        },
+        "it": {
+          "name": "tecnologia"
+        },
+        "fr": {
+          "name": "technologie"
+        },
+        "es": {
+          "name": "tecnología"
+        },
+        "zh": {
+          "name": "技术"
+        },
+        "ar": {
+          "name": "تكنولوجيا"
+        }
+      }
     },
     {
       "name": "training"
@@ -283,7 +815,27 @@
       "name": "transparency"
     },
     {
-      "name": "unbundling"
+      "name": "unbundling",
+      "translations": {
+        "de": {
+          "name": "Entbündelung"
+        },
+        "it": {
+          "name": "disaggregazione"
+        },
+        "fr": {
+          "name": "dégroupage"
+        },
+        "es": {
+          "name": "desagregación"
+        },
+        "zh": {
+          "name": "解除捆绑"
+        },
+        "ar": {
+          "name": "فك الحزم"
+        }
+      }
     },
     {
       "name": "update"
@@ -355,13 +907,59 @@
       "description": "a solution of proprietary software; the page of this phrase shows the table of the solutions with the gain that each reaches",
       "from": "solution",
       "verb": "of",
-      "to": "proprietary software"
+      "to": "proprietary software",
+      "translations": {
+        "de": {
+          "name": "Lösung gegen proprietäre Software",
+          "description": "eine Lösung gegen proprietäre Software; die Seite dieser Phrase zeigt die Tabelle der Lösungen mit dem Gewinn, den jede erreicht"
+        },
+        "it": {
+          "name": "soluzione al software proprietario",
+          "description": "una soluzione al software proprietario; la pagina di questa frase mostra la tabella delle soluzioni con il guadagno raggiunto da ciascuna"
+        },
+        "fr": {
+          "name": "solution au logiciel propriétaire",
+          "description": "une solution au logiciel propriétaire ; la page de cette phrase affiche le tableau des solutions avec le gain que chacune atteint"
+        },
+        "es": {
+          "name": "solución al software propietario",
+          "description": "una solución al software propietario; la página de esta frase muestra la tabla de las soluciones con la ganancia que alcanza cada una"
+        },
+        "zh": {
+          "name": "专有软件解决方案",
+          "description": "专有软件的一个解决方案；此短语的页面显示各解决方案及其各自所达到增益的表格"
+        },
+        "ar": {
+          "name": "حل البرمجيات المملوكة",
+          "description": "حل للبرمجيات المملوكة؛ وتعرض صفحة هذه العبارة جدول الحلول مع الكسب الذي يحققه كل منها"
+        }
+      }
     },
     {
       "from": "proprietary software solution",
       "verb": "is part of",
       "to": "free software",
-      "description": "the proprietary software solutions are the parts of the solution that the start page ranking shows for the proprietary software problem"
+      "description": "the proprietary software solutions are the parts of the solution that the start page ranking shows for the proprietary software problem",
+      "translations": {
+        "de": {
+          "description": "die Lösungen gegen proprietäre Software sind die Teile der Lösung, welche die Rangfolge der Startseite für das Problem der proprietären Software zeigt"
+        },
+        "it": {
+          "description": "le soluzioni al software proprietario sono le parti della soluzione che la classifica della pagina iniziale mostra per il problema del software proprietario"
+        },
+        "fr": {
+          "description": "les solutions au logiciel propriétaire sont les parties de la solution que le classement de la page d'accueil affiche pour le problème du logiciel propriétaire"
+        },
+        "es": {
+          "description": "las soluciones al software propietario son las partes de la solución que la clasificación de la página de inicio muestra para el problema del software propietario"
+        },
+        "zh": {
+          "description": "专有软件解决方案是首页排名针对专有软件问题所显示的解决方案的组成部分"
+        },
+        "ar": {
+          "description": "حلول البرمجيات المملوكة هي أجزاء الحل الذي يعرضه ترتيب الصفحة الرئيسية لمشكلة البرمجيات المملوكة"
+        }
+      }
     },
     {
       "name": "reduction potential",
@@ -380,48 +978,224 @@
       "from": "standard",
       "verb": "kind of",
       "to": "open",
-      "description": "the public sector only buys software that reads and writes openly specified, royalty-free formats and protocols"
+      "description": "the public sector only buys software that reads and writes openly specified, royalty-free formats and protocols",
+      "translations": {
+        "de": {
+          "name": "offener Standard",
+          "description": "der öffentliche Sektor kauft nur Software, die offen spezifizierte, lizenzgebührenfreie Formate und Protokolle liest und schreibt"
+        },
+        "it": {
+          "name": "standard aperto",
+          "description": "il settore pubblico acquista solo software che legge e scrive formati e protocolli specificati apertamente ed esenti da royalty"
+        },
+        "fr": {
+          "name": "standard ouvert",
+          "description": "le secteur public n'achète que des logiciels qui lisent et écrivent des formats et des protocoles spécifiés de manière ouverte et libres de redevances"
+        },
+        "es": {
+          "name": "estándar abierto",
+          "description": "el sector público solo compra software que lee y escribe formatos y protocolos especificados abiertamente y libres de regalías"
+        },
+        "zh": {
+          "name": "开放式标准",
+          "description": "公共部门只购买能够读写公开规范、免版税的格式和协议的软件"
+        },
+        "ar": {
+          "name": "معيار مفتوح",
+          "description": "لا يشتري القطاع العام إلا البرمجيات التي تقرأ وتكتب صيغًا وبروتوكولات ذات مواصفات مفتوحة وخالية من الإتاوات"
+        }
+      }
     },
     {
       "name": "open standard (proprietary software solution)",
       "from": "open standard",
       "verb": "is a",
       "to": "proprietary software solution",
-      "description": "'open standard' is one of the compared proprietary software solutions."
+      "description": "'open standard' is one of the compared proprietary software solutions.",
+      "translations": {
+        "de": {
+          "name": "offener Standard (Lösung gegen proprietäre Software)",
+          "description": "„offener Standard“ ist eine der verglichenen Lösungen gegen proprietäre Software."
+        },
+        "it": {
+          "name": "standard aperto (soluzione al software proprietario)",
+          "description": "«standard aperto» è una delle soluzioni al software proprietario confrontate."
+        },
+        "fr": {
+          "name": "standard ouvert (solution au logiciel propriétaire)",
+          "description": "« standard ouvert » est l'une des solutions au logiciel propriétaire comparées."
+        },
+        "es": {
+          "name": "estándar abierto (solución al software propietario)",
+          "description": "«estándar abierto» es una de las soluciones al software propietario comparadas."
+        },
+        "zh": {
+          "name": "开放式标准（专有软件解决方案）",
+          "description": "“开放式标准”是所比较的专有软件解决方案之一。"
+        },
+        "ar": {
+          "name": "معيار مفتوح (حل البرمجيات المملوكة)",
+          "description": "«معيار مفتوح» هو أحد حلول البرمجيات المملوكة المقارنة."
+        }
+      }
     },
     {
       "name": "document format",
       "from": "format",
       "verb": "of",
-      "to": "document"
+      "to": "document",
+      "translations": {
+        "de": {
+          "name": "Dokumentformat"
+        },
+        "it": {
+          "name": "formato di documento"
+        },
+        "fr": {
+          "name": "format de document"
+        },
+        "es": {
+          "name": "formato de documento"
+        },
+        "zh": {
+          "name": "文档格式"
+        },
+        "ar": {
+          "name": "صيغة المستند"
+        }
+      }
     },
     {
       "name": "open document format",
       "from": "document format",
       "verb": "kind of",
       "to": "open",
-      "description": "the public sector uses an open office document format such as ODF for editing and PDF/A or HTML for publishing"
+      "description": "the public sector uses an open office document format such as ODF for editing and PDF/A or HTML for publishing",
+      "translations": {
+        "de": {
+          "name": "offenes Dokumentformat",
+          "description": "der öffentliche Sektor verwendet ein offenes Office-Dokumentformat wie ODF zum Bearbeiten und PDF/A oder HTML zum Veröffentlichen"
+        },
+        "it": {
+          "name": "formato di documento aperto",
+          "description": "il settore pubblico usa un formato aperto per documenti d'ufficio come ODF per la modifica e PDF/A o HTML per la pubblicazione"
+        },
+        "fr": {
+          "name": "format de document ouvert",
+          "description": "le secteur public utilise un format ouvert de documents bureautiques tel que ODF pour l'édition et PDF/A ou HTML pour la publication"
+        },
+        "es": {
+          "name": "formato de documento abierto",
+          "description": "el sector público usa un formato abierto de documentos ofimáticos como ODF para la edición y PDF/A o HTML para la publicación"
+        },
+        "zh": {
+          "name": "开放文档格式",
+          "description": "公共部门使用开放的办公文档格式，例如用 ODF 进行编辑，用 PDF/A 或 HTML 进行发布"
+        },
+        "ar": {
+          "name": "صيغة مستند مفتوحة",
+          "description": "يستخدم القطاع العام صيغة مفتوحة للمستندات المكتبية مثل ODF للتحرير وPDF/A أو HTML للنشر"
+        }
+      }
     },
     {
       "name": "open document format (proprietary software solution)",
       "from": "open document format",
       "verb": "is a",
       "to": "proprietary software solution",
-      "description": "'open document format' is one of the compared proprietary software solutions."
+      "description": "'open document format' is one of the compared proprietary software solutions.",
+      "translations": {
+        "de": {
+          "name": "offenes Dokumentformat (Lösung gegen proprietäre Software)",
+          "description": "„offenes Dokumentformat“ ist eine der verglichenen Lösungen gegen proprietäre Software."
+        },
+        "it": {
+          "name": "formato di documento aperto (soluzione al software proprietario)",
+          "description": "«formato di documento aperto» è una delle soluzioni al software proprietario confrontate."
+        },
+        "fr": {
+          "name": "format de document ouvert (solution au logiciel propriétaire)",
+          "description": "« format de document ouvert » est l'une des solutions au logiciel propriétaire comparées."
+        },
+        "es": {
+          "name": "formato de documento abierto (solución al software propietario)",
+          "description": "«formato de documento abierto» es una de las soluciones al software propietario comparadas."
+        },
+        "zh": {
+          "name": "开放文档格式（专有软件解决方案）",
+          "description": "“开放文档格式”是所比较的专有软件解决方案之一。"
+        },
+        "ar": {
+          "name": "صيغة مستند مفتوحة (حل البرمجيات المملوكة)",
+          "description": "«صيغة مستند مفتوحة» هو أحد حلول البرمجيات المملوكة المقارنة."
+        }
+      }
     },
     {
       "name": "exit clause",
       "from": "clause",
       "verb": "of",
       "to": "exit",
-      "description": "every public software contract fixes in advance how and at what cost the customer can leave, including the export of all data"
+      "description": "every public software contract fixes in advance how and at what cost the customer can leave, including the export of all data",
+      "translations": {
+        "de": {
+          "name": "Ausstiegsklausel",
+          "description": "jeder öffentliche Softwarevertrag legt im Voraus fest, wie und zu welchen Kosten der Kunde aussteigen kann, einschließlich des Exports aller Daten"
+        },
+        "it": {
+          "name": "clausola di uscita",
+          "description": "ogni contratto pubblico di software stabilisce in anticipo come e a quale costo il cliente può recedere, compresa l'esportazione di tutti i dati"
+        },
+        "fr": {
+          "name": "clause de sortie",
+          "description": "chaque contrat public de logiciel fixe à l'avance comment et à quel coût le client peut partir, y compris l'exportation de toutes les données"
+        },
+        "es": {
+          "name": "cláusula de salida",
+          "description": "cada contrato público de software fija de antemano cómo y a qué coste puede salir el cliente, incluida la exportación de todos los datos"
+        },
+        "zh": {
+          "name": "退出条款",
+          "description": "每份公共软件合同都预先规定客户能以何种方式、以何种成本退出，包括导出全部数据"
+        },
+        "ar": {
+          "name": "بند الخروج",
+          "description": "يحدد كل عقد برمجيات عام مسبقًا كيف يمكن للعميل الخروج وبأي تكلفة، بما في ذلك تصدير جميع البيانات"
+        }
+      }
     },
     {
       "name": "exit clause (proprietary software solution)",
       "from": "exit clause",
       "verb": "is a",
       "to": "proprietary software solution",
-      "description": "'exit clause' is one of the compared proprietary software solutions."
+      "description": "'exit clause' is one of the compared proprietary software solutions.",
+      "translations": {
+        "de": {
+          "name": "Ausstiegsklausel (Lösung gegen proprietäre Software)",
+          "description": "„Ausstiegsklausel“ ist eine der verglichenen Lösungen gegen proprietäre Software."
+        },
+        "it": {
+          "name": "clausola di uscita (soluzione al software proprietario)",
+          "description": "«clausola di uscita» è una delle soluzioni al software proprietario confrontate."
+        },
+        "fr": {
+          "name": "clause de sortie (solution au logiciel propriétaire)",
+          "description": "« clause de sortie » est l'une des solutions au logiciel propriétaire comparées."
+        },
+        "es": {
+          "name": "cláusula de salida (solución al software propietario)",
+          "description": "«cláusula de salida» es una de las soluciones al software propietario comparadas."
+        },
+        "zh": {
+          "name": "退出条款（专有软件解决方案）",
+          "description": "“退出条款”是所比较的专有软件解决方案之一。"
+        },
+        "ar": {
+          "name": "بند الخروج (حل البرمجيات المملوكة)",
+          "description": "«بند الخروج» هو أحد حلول البرمجيات المملوكة المقارنة."
+        }
+      }
     },
     {
       "name": "data portability",
@@ -434,7 +1208,33 @@
       "from": "data portability",
       "verb": "is a",
       "to": "proprietary software solution",
-      "description": "'data portability' is one of the compared proprietary software solutions."
+      "description": "'data portability' is one of the compared proprietary software solutions.",
+      "translations": {
+        "de": {
+          "name": "Datenübertragbarkeit (Lösung gegen proprietäre Software)",
+          "description": "„Datenübertragbarkeit“ ist eine der verglichenen Lösungen gegen proprietäre Software."
+        },
+        "it": {
+          "name": "portabilità dei dati (soluzione al software proprietario)",
+          "description": "«portabilità dei dati» è una delle soluzioni al software proprietario confrontate."
+        },
+        "fr": {
+          "name": "portabilité des données (solution au logiciel propriétaire)",
+          "description": "« portabilité des données » est l'une des solutions au logiciel propriétaire comparées."
+        },
+        "es": {
+          "name": "portabilidad de los datos (solución al software propietario)",
+          "description": "«portabilidad de los datos» es una de las soluciones al software propietario comparadas."
+        },
+        "zh": {
+          "name": "数据可携性（专有软件解决方案）",
+          "description": "“数据可携性”是所比较的专有软件解决方案之一。"
+        },
+        "ar": {
+          "name": "قابلية نقل البيانات (حل البرمجيات المملوكة)",
+          "description": "«قابلية نقل البيانات» هو أحد حلول البرمجيات المملوكة المقارنة."
+        }
+      }
     },
     {
       "name": "open-source",
@@ -447,212 +1247,988 @@
       "from": "preference",
       "verb": "of",
       "to": "open-source",
-      "description": "a procurement rule that the public sector chooses the open-source solution if it is equivalent in function, total cost and security"
+      "description": "a procurement rule that the public sector chooses the open-source solution if it is equivalent in function, total cost and security",
+      "translations": {
+        "de": {
+          "name": "Bevorzugung von Open Source",
+          "description": "eine Beschaffungsregel, nach welcher der öffentliche Sektor die Open-Source-Lösung wählt, wenn sie in Funktion, Gesamtkosten und Sicherheit gleichwertig ist"
+        },
+        "it": {
+          "name": "preferenza per l'open source",
+          "description": "una regola di approvvigionamento secondo cui il settore pubblico sceglie la soluzione open source se è equivalente per funzione, costo totale e sicurezza"
+        },
+        "fr": {
+          "name": "préférence pour l'open source",
+          "description": "une règle d'achat public selon laquelle le secteur public choisit la solution open source si elle est équivalente en fonction, en coût total et en sécurité"
+        },
+        "es": {
+          "name": "preferencia por el código abierto",
+          "description": "una norma de contratación según la cual el sector público elige la solución de código abierto si es equivalente en función, coste total y seguridad"
+        },
+        "zh": {
+          "name": "开源优先",
+          "description": "一项采购规则：若开源解决方案在功能、总成本和安全性方面相当，公共部门即选择该开源解决方案"
+        },
+        "ar": {
+          "name": "تفضيل المصادر المفتوحة",
+          "description": "قاعدة شراء يختار القطاع العام بموجبها الحل مفتوح المصدر إذا كان مكافئًا في الوظيفة والتكلفة الإجمالية والأمن"
+        }
+      }
     },
     {
       "name": "open-source preference (proprietary software solution)",
       "from": "open-source preference",
       "verb": "is a",
       "to": "proprietary software solution",
-      "description": "'open-source preference' is one of the compared proprietary software solutions."
+      "description": "'open-source preference' is one of the compared proprietary software solutions.",
+      "translations": {
+        "de": {
+          "name": "Bevorzugung von Open Source (Lösung gegen proprietäre Software)",
+          "description": "„Bevorzugung von Open Source“ ist eine der verglichenen Lösungen gegen proprietäre Software."
+        },
+        "it": {
+          "name": "preferenza per l'open source (soluzione al software proprietario)",
+          "description": "«preferenza per l'open source» è una delle soluzioni al software proprietario confrontate."
+        },
+        "fr": {
+          "name": "préférence pour l'open source (solution au logiciel propriétaire)",
+          "description": "« préférence pour l'open source » est l'une des solutions au logiciel propriétaire comparées."
+        },
+        "es": {
+          "name": "preferencia por el código abierto (solución al software propietario)",
+          "description": "«preferencia por el código abierto» es una de las soluciones al software propietario comparadas."
+        },
+        "zh": {
+          "name": "开源优先（专有软件解决方案）",
+          "description": "“开源优先”是所比较的专有软件解决方案之一。"
+        },
+        "ar": {
+          "name": "تفضيل المصادر المفتوحة (حل البرمجيات المملوكة)",
+          "description": "«تفضيل المصادر المفتوحة» هو أحد حلول البرمجيات المملوكة المقارنة."
+        }
+      }
     },
     {
       "name": "tech fund",
       "from": "fund",
       "verb": "of",
-      "to": "tech"
+      "to": "tech",
+      "translations": {
+        "de": {
+          "name": "Technologiefonds"
+        },
+        "it": {
+          "name": "fondo tecnologico"
+        },
+        "fr": {
+          "name": "fonds technologique"
+        },
+        "es": {
+          "name": "fondo tecnológico"
+        },
+        "zh": {
+          "name": "技术基金"
+        },
+        "ar": {
+          "name": "صندوق التكنولوجيا"
+        }
+      }
     },
     {
       "name": "sovereign tech fund",
       "from": "tech fund",
       "verb": "kind of",
       "to": "sovereign",
-      "description": "a public fund that pays for the maintenance and security of the open-source components that the public sector depends on"
+      "description": "a public fund that pays for the maintenance and security of the open-source components that the public sector depends on",
+      "translations": {
+        "de": {
+          "name": "souveräner Technologiefonds",
+          "description": "ein öffentlicher Fonds, der die Wartung und Sicherheit der Open-Source-Komponenten bezahlt, von denen der öffentliche Sektor abhängt"
+        },
+        "it": {
+          "name": "fondo tecnologico sovrano",
+          "description": "un fondo pubblico che paga la manutenzione e la sicurezza dei componenti open source da cui dipende il settore pubblico"
+        },
+        "fr": {
+          "name": "fonds technologique souverain",
+          "description": "un fonds public qui paie la maintenance et la sécurité des composants open source dont dépend le secteur public"
+        },
+        "es": {
+          "name": "fondo tecnológico soberano",
+          "description": "un fondo público que paga el mantenimiento y la seguridad de los componentes de código abierto de los que depende el sector público"
+        },
+        "zh": {
+          "name": "主权技术基金",
+          "description": "一个公共基金，为公共部门所依赖的开源组件的维护和安全付费"
+        },
+        "ar": {
+          "name": "صندوق التكنولوجيا السيادي",
+          "description": "صندوق عام يدفع تكاليف صيانة وأمن المكونات مفتوحة المصدر التي يعتمد عليها القطاع العام"
+        }
+      }
     },
     {
       "name": "sovereign tech fund (proprietary software solution)",
       "from": "sovereign tech fund",
       "verb": "is a",
       "to": "proprietary software solution",
-      "description": "'sovereign tech fund' is one of the compared proprietary software solutions."
+      "description": "'sovereign tech fund' is one of the compared proprietary software solutions.",
+      "translations": {
+        "de": {
+          "name": "souveräner Technologiefonds (Lösung gegen proprietäre Software)",
+          "description": "„souveräner Technologiefonds“ ist eine der verglichenen Lösungen gegen proprietäre Software."
+        },
+        "it": {
+          "name": "fondo tecnologico sovrano (soluzione al software proprietario)",
+          "description": "«fondo tecnologico sovrano» è una delle soluzioni al software proprietario confrontate."
+        },
+        "fr": {
+          "name": "fonds technologique souverain (solution au logiciel propriétaire)",
+          "description": "« fonds technologique souverain » est l'une des solutions au logiciel propriétaire comparées."
+        },
+        "es": {
+          "name": "fondo tecnológico soberano (solución al software propietario)",
+          "description": "«fondo tecnológico soberano» es una de las soluciones al software propietario comparadas."
+        },
+        "zh": {
+          "name": "主权技术基金（专有软件解决方案）",
+          "description": "“主权技术基金”是所比较的专有软件解决方案之一。"
+        },
+        "ar": {
+          "name": "صندوق التكنولوجيا السيادي (حل البرمجيات المملوكة)",
+          "description": "«صندوق التكنولوجيا السيادي» هو أحد حلول البرمجيات المملوكة المقارنة."
+        }
+      }
     },
     {
       "name": "program office",
       "from": "office",
       "verb": "of",
-      "to": "program"
+      "to": "program",
+      "translations": {
+        "de": {
+          "name": "Programmbüro"
+        },
+        "it": {
+          "name": "ufficio di programma"
+        },
+        "fr": {
+          "name": "bureau de programme"
+        },
+        "es": {
+          "name": "oficina de programa"
+        },
+        "zh": {
+          "name": "项目办公室"
+        },
+        "ar": {
+          "name": "مكتب البرنامج"
+        }
+      }
     },
     {
       "name": "open-source program office",
       "from": "program office",
       "verb": "of",
       "to": "open-source",
-      "description": "a central office in each administration that advises on, coordinates and publishes the use of open-source software"
+      "description": "a central office in each administration that advises on, coordinates and publishes the use of open-source software",
+      "translations": {
+        "de": {
+          "name": "Open-Source-Programmbüro",
+          "description": "eine zentrale Stelle in jeder Verwaltung, die zum Einsatz von Open-Source-Software berät, ihn koordiniert und veröffentlicht"
+        },
+        "it": {
+          "name": "ufficio del programma open source",
+          "description": "un ufficio centrale in ogni amministrazione che fornisce consulenza sull'uso del software open source, lo coordina e lo pubblica"
+        },
+        "fr": {
+          "name": "bureau du programme open source",
+          "description": "un bureau central dans chaque administration qui conseille sur l'utilisation des logiciels open source, la coordonne et la publie"
+        },
+        "es": {
+          "name": "oficina del programa de código abierto",
+          "description": "una oficina central en cada administración que asesora sobre el uso del software de código abierto, lo coordina y lo publica"
+        },
+        "zh": {
+          "name": "开源项目办公室",
+          "description": "每个行政机构中的一个中央办公室，就开源软件的使用提供咨询，并对其进行协调和公开"
+        },
+        "ar": {
+          "name": "مكتب برنامج المصادر المفتوحة",
+          "description": "مكتب مركزي في كل إدارة يقدم المشورة بشأن استخدام البرمجيات مفتوحة المصدر وينسقه وينشره"
+        }
+      }
     },
     {
       "name": "open-source program office (proprietary software solution)",
       "from": "open-source program office",
       "verb": "is a",
       "to": "proprietary software solution",
-      "description": "'open-source program office' is one of the compared proprietary software solutions."
+      "description": "'open-source program office' is one of the compared proprietary software solutions.",
+      "translations": {
+        "de": {
+          "name": "Open-Source-Programmbüro (Lösung gegen proprietäre Software)",
+          "description": "„Open-Source-Programmbüro“ ist eine der verglichenen Lösungen gegen proprietäre Software."
+        },
+        "it": {
+          "name": "ufficio del programma open source (soluzione al software proprietario)",
+          "description": "«ufficio del programma open source» è una delle soluzioni al software proprietario confrontate."
+        },
+        "fr": {
+          "name": "bureau du programme open source (solution au logiciel propriétaire)",
+          "description": "« bureau du programme open source » est l'une des solutions au logiciel propriétaire comparées."
+        },
+        "es": {
+          "name": "oficina del programa de código abierto (solución al software propietario)",
+          "description": "«oficina del programa de código abierto» es una de las soluciones al software propietario comparadas."
+        },
+        "zh": {
+          "name": "开源项目办公室（专有软件解决方案）",
+          "description": "“开源项目办公室”是所比较的专有软件解决方案之一。"
+        },
+        "ar": {
+          "name": "مكتب برنامج المصادر المفتوحة (حل البرمجيات المملوكة)",
+          "description": "«مكتب برنامج المصادر المفتوحة» هو أحد حلول البرمجيات المملوكة المقارنة."
+        }
+      }
     },
     {
       "name": "code repository",
       "from": "repository",
       "verb": "of",
-      "to": "code"
+      "to": "code",
+      "translations": {
+        "de": {
+          "name": "Code-Repository"
+        },
+        "it": {
+          "name": "repository del codice"
+        },
+        "fr": {
+          "name": "dépôt de code"
+        },
+        "es": {
+          "name": "repositorio de código"
+        },
+        "zh": {
+          "name": "代码仓库"
+        },
+        "ar": {
+          "name": "مستودع الشيفرة"
+        }
+      }
     },
     {
       "name": "public code repository",
       "from": "code repository",
       "verb": "kind of",
       "to": "public",
-      "description": "a public platform where the administrations publish the source code that they develop or commission"
+      "description": "a public platform where the administrations publish the source code that they develop or commission",
+      "translations": {
+        "de": {
+          "name": "öffentliches Code-Repository",
+          "description": "eine öffentliche Plattform, auf der die Verwaltungen den Quellcode veröffentlichen, den sie entwickeln oder in Auftrag geben"
+        },
+        "it": {
+          "name": "repository pubblico del codice",
+          "description": "una piattaforma pubblica su cui le amministrazioni pubblicano il codice sorgente che sviluppano o commissionano"
+        },
+        "fr": {
+          "name": "dépôt de code public",
+          "description": "une plateforme publique où les administrations publient le code source qu'elles développent ou commandent"
+        },
+        "es": {
+          "name": "repositorio de código público",
+          "description": "una plataforma pública donde las administraciones publican el código fuente que desarrollan o encargan"
+        },
+        "zh": {
+          "name": "公共代码仓库",
+          "description": "一个公共平台，各行政机构在其上发布其开发或委托开发的源代码"
+        },
+        "ar": {
+          "name": "مستودع شيفرة عام",
+          "description": "منصة عامة تنشر عليها الإدارات الشيفرة المصدرية التي تطورها أو تكلف بتطويرها"
+        }
+      }
     },
     {
       "name": "public code repository (proprietary software solution)",
       "from": "public code repository",
       "verb": "is a",
       "to": "proprietary software solution",
-      "description": "'public code repository' is one of the compared proprietary software solutions."
+      "description": "'public code repository' is one of the compared proprietary software solutions.",
+      "translations": {
+        "de": {
+          "name": "öffentliches Code-Repository (Lösung gegen proprietäre Software)",
+          "description": "„öffentliches Code-Repository“ ist eine der verglichenen Lösungen gegen proprietäre Software."
+        },
+        "it": {
+          "name": "repository pubblico del codice (soluzione al software proprietario)",
+          "description": "«repository pubblico del codice» è una delle soluzioni al software proprietario confrontate."
+        },
+        "fr": {
+          "name": "dépôt de code public (solution au logiciel propriétaire)",
+          "description": "« dépôt de code public » est l'une des solutions au logiciel propriétaire comparées."
+        },
+        "es": {
+          "name": "repositorio de código público (solución al software propietario)",
+          "description": "«repositorio de código público» es una de las soluciones al software propietario comparadas."
+        },
+        "zh": {
+          "name": "公共代码仓库（专有软件解决方案）",
+          "description": "“公共代码仓库”是所比较的专有软件解决方案之一。"
+        },
+        "ar": {
+          "name": "مستودع شيفرة عام (حل البرمجيات المملوكة)",
+          "description": "«مستودع شيفرة عام» هو أحد حلول البرمجيات المملوكة المقارنة."
+        }
+      }
     },
     {
       "name": "software reuse",
       "from": "reuse",
       "verb": "of",
       "to": "software",
-      "description": "an administration uses the software that another administration has already paid for instead of buying or commissioning it again"
+      "description": "an administration uses the software that another administration has already paid for instead of buying or commissioning it again",
+      "translations": {
+        "de": {
+          "name": "Wiederverwendung von Software",
+          "description": "eine Verwaltung nutzt die Software, die eine andere Verwaltung bereits bezahlt hat, anstatt sie erneut zu kaufen oder in Auftrag zu geben"
+        },
+        "it": {
+          "name": "riuso del software",
+          "description": "un'amministrazione usa il software che un'altra amministrazione ha già pagato invece di acquistarlo o commissionarlo di nuovo"
+        },
+        "fr": {
+          "name": "réutilisation de logiciels",
+          "description": "une administration utilise le logiciel qu'une autre administration a déjà payé au lieu de l'acheter ou de le commander à nouveau"
+        },
+        "es": {
+          "name": "reutilización de software",
+          "description": "una administración usa el software que otra administración ya ha pagado en lugar de comprarlo o encargarlo de nuevo"
+        },
+        "zh": {
+          "name": "软件复用",
+          "description": "一个行政机构使用另一个行政机构已付费的软件，而不是再次购买或委托开发"
+        },
+        "ar": {
+          "name": "إعادة استخدام البرمجيات",
+          "description": "تستخدم إدارة البرمجيات التي دفعت إدارة أخرى ثمنها بالفعل بدلًا من شرائها أو التكليف بتطويرها من جديد"
+        }
+      }
     },
     {
       "name": "software reuse (proprietary software solution)",
       "from": "software reuse",
       "verb": "is a",
       "to": "proprietary software solution",
-      "description": "'software reuse' is one of the compared proprietary software solutions."
+      "description": "'software reuse' is one of the compared proprietary software solutions.",
+      "translations": {
+        "de": {
+          "name": "Wiederverwendung von Software (Lösung gegen proprietäre Software)",
+          "description": "„Wiederverwendung von Software“ ist eine der verglichenen Lösungen gegen proprietäre Software."
+        },
+        "it": {
+          "name": "riuso del software (soluzione al software proprietario)",
+          "description": "«riuso del software» è una delle soluzioni al software proprietario confrontate."
+        },
+        "fr": {
+          "name": "réutilisation de logiciels (solution au logiciel propriétaire)",
+          "description": "« réutilisation de logiciels » est l'une des solutions au logiciel propriétaire comparées."
+        },
+        "es": {
+          "name": "reutilización de software (solución al software propietario)",
+          "description": "«reutilización de software» es una de las soluciones al software propietario comparadas."
+        },
+        "zh": {
+          "name": "软件复用（专有软件解决方案）",
+          "description": "“软件复用”是所比较的专有软件解决方案之一。"
+        },
+        "ar": {
+          "name": "إعادة استخدام البرمجيات (حل البرمجيات المملوكة)",
+          "description": "«إعادة استخدام البرمجيات» هو أحد حلول البرمجيات المملوكة المقارنة."
+        }
+      }
     },
     {
       "name": "joint procurement",
       "from": "procurement",
       "verb": "kind of",
       "to": "joint",
-      "description": "many administrations buy or develop software together, so that they negotiate as one big customer"
+      "description": "many administrations buy or develop software together, so that they negotiate as one big customer",
+      "translations": {
+        "de": {
+          "name": "gemeinsame Beschaffung",
+          "description": "viele Verwaltungen kaufen oder entwickeln Software gemeinsam, sodass sie als ein großer Kunde verhandeln"
+        },
+        "it": {
+          "name": "appalto congiunto",
+          "description": "molte amministrazioni acquistano o sviluppano software insieme, così da negoziare come un unico grande cliente"
+        },
+        "fr": {
+          "name": "achat conjoint",
+          "description": "de nombreuses administrations achètent ou développent des logiciels ensemble, de sorte qu'elles négocient comme un seul gros client"
+        },
+        "es": {
+          "name": "contratación conjunta",
+          "description": "muchas administraciones compran o desarrollan software juntas, de modo que negocian como un único gran cliente"
+        },
+        "zh": {
+          "name": "联合采购",
+          "description": "许多行政机构共同购买或开发软件，从而作为一个大客户进行谈判"
+        },
+        "ar": {
+          "name": "الشراء المشترك",
+          "description": "تشتري إدارات كثيرة البرمجيات أو تطورها معًا، بحيث تتفاوض بوصفها عميلًا كبيرًا واحدًا"
+        }
+      }
     },
     {
       "name": "joint procurement (proprietary software solution)",
       "from": "joint procurement",
       "verb": "is a",
       "to": "proprietary software solution",
-      "description": "'joint procurement' is one of the compared proprietary software solutions."
+      "description": "'joint procurement' is one of the compared proprietary software solutions.",
+      "translations": {
+        "de": {
+          "name": "gemeinsame Beschaffung (Lösung gegen proprietäre Software)",
+          "description": "„gemeinsame Beschaffung“ ist eine der verglichenen Lösungen gegen proprietäre Software."
+        },
+        "it": {
+          "name": "appalto congiunto (soluzione al software proprietario)",
+          "description": "«appalto congiunto» è una delle soluzioni al software proprietario confrontate."
+        },
+        "fr": {
+          "name": "achat conjoint (solution au logiciel propriétaire)",
+          "description": "« achat conjoint » est l'une des solutions au logiciel propriétaire comparées."
+        },
+        "es": {
+          "name": "contratación conjunta (solución al software propietario)",
+          "description": "«contratación conjunta» es una de las soluciones al software propietario comparadas."
+        },
+        "zh": {
+          "name": "联合采购（专有软件解决方案）",
+          "description": "“联合采购”是所比较的专有软件解决方案之一。"
+        },
+        "ar": {
+          "name": "الشراء المشترك (حل البرمجيات المملوكة)",
+          "description": "«الشراء المشترك» هو أحد حلول البرمجيات المملوكة المقارنة."
+        }
+      }
     },
     {
       "name": "lifecycle costing",
       "from": "costing",
       "verb": "of",
       "to": "lifecycle",
-      "description": "a procurement rule that compares the total cost of a product over its life, including the future licences, upgrades and the exit"
+      "description": "a procurement rule that compares the total cost of a product over its life, including the future licences, upgrades and the exit",
+      "translations": {
+        "de": {
+          "name": "Lebenszykluskostenrechnung",
+          "description": "eine Beschaffungsregel, welche die Gesamtkosten eines Produkts über seine Lebensdauer vergleicht, einschließlich der künftigen Lizenzen, Upgrades und des Ausstiegs"
+        },
+        "it": {
+          "name": "calcolo dei costi del ciclo di vita",
+          "description": "una regola di approvvigionamento che confronta il costo totale di un prodotto nell'arco della sua vita, comprese le licenze future, gli aggiornamenti e l'uscita"
+        },
+        "fr": {
+          "name": "calcul du coût du cycle de vie",
+          "description": "une règle d'achat public qui compare le coût total d'un produit sur sa durée de vie, y compris les licences futures, les mises à niveau et la sortie"
+        },
+        "es": {
+          "name": "cálculo del coste del ciclo de vida",
+          "description": "una norma de contratación que compara el coste total de un producto a lo largo de su vida, incluidas las licencias futuras, las actualizaciones y la salida"
+        },
+        "zh": {
+          "name": "生命周期成本核算",
+          "description": "一项采购规则，比较产品在其整个使用寿命内的总成本，包括未来的许可证、升级和退出"
+        },
+        "ar": {
+          "name": "حساب تكاليف دورة الحياة",
+          "description": "قاعدة شراء تقارن التكلفة الإجمالية لمنتج طوال عمره، بما في ذلك التراخيص المستقبلية والترقيات والخروج"
+        }
+      }
     },
     {
       "name": "lifecycle costing (proprietary software solution)",
       "from": "lifecycle costing",
       "verb": "is a",
       "to": "proprietary software solution",
-      "description": "'lifecycle costing' is one of the compared proprietary software solutions."
+      "description": "'lifecycle costing' is one of the compared proprietary software solutions.",
+      "translations": {
+        "de": {
+          "name": "Lebenszykluskostenrechnung (Lösung gegen proprietäre Software)",
+          "description": "„Lebenszykluskostenrechnung“ ist eine der verglichenen Lösungen gegen proprietäre Software."
+        },
+        "it": {
+          "name": "calcolo dei costi del ciclo di vita (soluzione al software proprietario)",
+          "description": "«calcolo dei costi del ciclo di vita» è una delle soluzioni al software proprietario confrontate."
+        },
+        "fr": {
+          "name": "calcul du coût du cycle de vie (solution au logiciel propriétaire)",
+          "description": "« calcul du coût du cycle de vie » est l'une des solutions au logiciel propriétaire comparées."
+        },
+        "es": {
+          "name": "cálculo del coste del ciclo de vida (solución al software propietario)",
+          "description": "«cálculo del coste del ciclo de vida» es una de las soluciones al software propietario comparadas."
+        },
+        "zh": {
+          "name": "生命周期成本核算（专有软件解决方案）",
+          "description": "“生命周期成本核算”是所比较的专有软件解决方案之一。"
+        },
+        "ar": {
+          "name": "حساب تكاليف دورة الحياة (حل البرمجيات المملوكة)",
+          "description": "«حساب تكاليف دورة الحياة» هو أحد حلول البرمجيات المملوكة المقارنة."
+        }
+      }
     },
     {
       "name": "source code",
       "from": "code",
       "verb": "kind of",
-      "to": "source"
+      "to": "source",
+      "translations": {
+        "de": {
+          "name": "Quellcode"
+        },
+        "it": {
+          "name": "codice sorgente"
+        },
+        "fr": {
+          "name": "code source"
+        },
+        "es": {
+          "name": "código fuente"
+        },
+        "zh": {
+          "name": "源代码"
+        },
+        "ar": {
+          "name": "الشيفرة المصدرية"
+        }
+      }
     },
     {
       "name": "source code escrow",
       "from": "escrow",
       "verb": "of",
       "to": "source code",
-      "description": "the vendor deposits the source code with a trustee, who releases it to the customer if the vendor stops support or goes bankrupt"
+      "description": "the vendor deposits the source code with a trustee, who releases it to the customer if the vendor stops support or goes bankrupt",
+      "translations": {
+        "de": {
+          "name": "Quellcode-Hinterlegung",
+          "description": "der Anbieter hinterlegt den Quellcode bei einem Treuhänder, der ihn dem Kunden übergibt, wenn der Anbieter den Support einstellt oder in Konkurs geht"
+        },
+        "it": {
+          "name": "deposito fiduciario del codice sorgente",
+          "description": "il fornitore deposita il codice sorgente presso un fiduciario, che lo consegna al cliente se il fornitore interrompe l'assistenza o fallisce"
+        },
+        "fr": {
+          "name": "séquestre du code source",
+          "description": "le fournisseur dépose le code source auprès d'un tiers de confiance, qui le remet au client si le fournisseur cesse le support ou fait faillite"
+        },
+        "es": {
+          "name": "depósito en garantía del código fuente",
+          "description": "el proveedor deposita el código fuente ante un fideicomisario, que lo entrega al cliente si el proveedor deja de dar soporte o quiebra"
+        },
+        "zh": {
+          "name": "源代码托管",
+          "description": "供应商将源代码交存给受托人，若供应商停止支持或破产，受托人便将其交付给客户"
+        },
+        "ar": {
+          "name": "إيداع ضماني للشيفرة المصدرية",
+          "description": "يودع المورّد الشيفرة المصدرية لدى أمين، يسلمها إلى العميل إذا أوقف المورّد الدعم أو أفلس"
+        }
+      }
     },
     {
       "name": "source code escrow (proprietary software solution)",
       "from": "source code escrow",
       "verb": "is a",
       "to": "proprietary software solution",
-      "description": "'source code escrow' is one of the compared proprietary software solutions."
+      "description": "'source code escrow' is one of the compared proprietary software solutions.",
+      "translations": {
+        "de": {
+          "name": "Quellcode-Hinterlegung (Lösung gegen proprietäre Software)",
+          "description": "„Quellcode-Hinterlegung“ ist eine der verglichenen Lösungen gegen proprietäre Software."
+        },
+        "it": {
+          "name": "deposito fiduciario del codice sorgente (soluzione al software proprietario)",
+          "description": "«deposito fiduciario del codice sorgente» è una delle soluzioni al software proprietario confrontate."
+        },
+        "fr": {
+          "name": "séquestre du code source (solution au logiciel propriétaire)",
+          "description": "« séquestre du code source » est l'une des solutions au logiciel propriétaire comparées."
+        },
+        "es": {
+          "name": "depósito en garantía del código fuente (solución al software propietario)",
+          "description": "«depósito en garantía del código fuente» es una de las soluciones al software propietario comparadas."
+        },
+        "zh": {
+          "name": "源代码托管（专有软件解决方案）",
+          "description": "“源代码托管”是所比较的专有软件解决方案之一。"
+        },
+        "ar": {
+          "name": "إيداع ضماني للشيفرة المصدرية (حل البرمجيات المملوكة)",
+          "description": "«إيداع ضماني للشيفرة المصدرية» هو أحد حلول البرمجيات المملوكة المقارنة."
+        }
+      }
     },
     {
       "name": "source code audit",
       "from": "audit",
       "verb": "of",
       "to": "source code",
-      "description": "independent experts can inspect the source code of the software used for critical public tasks"
+      "description": "independent experts can inspect the source code of the software used for critical public tasks",
+      "translations": {
+        "de": {
+          "name": "Quellcode-Audit",
+          "description": "unabhängige Fachleute können den Quellcode der Software prüfen, die für kritische öffentliche Aufgaben eingesetzt wird"
+        },
+        "it": {
+          "name": "audit del codice sorgente",
+          "description": "esperti indipendenti possono ispezionare il codice sorgente del software usato per compiti pubblici critici"
+        },
+        "fr": {
+          "name": "audit du code source",
+          "description": "des experts indépendants peuvent inspecter le code source des logiciels utilisés pour des tâches publiques critiques"
+        },
+        "es": {
+          "name": "auditoría del código fuente",
+          "description": "expertos independientes pueden inspeccionar el código fuente del software utilizado para tareas públicas críticas"
+        },
+        "zh": {
+          "name": "源代码审计",
+          "description": "独立专家可以检查用于关键公共任务的软件的源代码"
+        },
+        "ar": {
+          "name": "تدقيق الشيفرة المصدرية",
+          "description": "يمكن لخبراء مستقلين فحص الشيفرة المصدرية للبرمجيات المستخدمة في المهام العامة الحساسة"
+        }
+      }
     },
     {
       "name": "source code audit (proprietary software solution)",
       "from": "source code audit",
       "verb": "is a",
       "to": "proprietary software solution",
-      "description": "'source code audit' is one of the compared proprietary software solutions."
+      "description": "'source code audit' is one of the compared proprietary software solutions.",
+      "translations": {
+        "de": {
+          "name": "Quellcode-Audit (Lösung gegen proprietäre Software)",
+          "description": "„Quellcode-Audit“ ist eine der verglichenen Lösungen gegen proprietäre Software."
+        },
+        "it": {
+          "name": "audit del codice sorgente (soluzione al software proprietario)",
+          "description": "«audit del codice sorgente» è una delle soluzioni al software proprietario confrontate."
+        },
+        "fr": {
+          "name": "audit du code source (solution au logiciel propriétaire)",
+          "description": "« audit du code source » est l'une des solutions au logiciel propriétaire comparées."
+        },
+        "es": {
+          "name": "auditoría del código fuente (solución al software propietario)",
+          "description": "«auditoría del código fuente» es una de las soluciones al software propietario comparadas."
+        },
+        "zh": {
+          "name": "源代码审计（专有软件解决方案）",
+          "description": "“源代码审计”是所比较的专有软件解决方案之一。"
+        },
+        "ar": {
+          "name": "تدقيق الشيفرة المصدرية (حل البرمجيات المملوكة)",
+          "description": "«تدقيق الشيفرة المصدرية» هو أحد حلول البرمجيات المملوكة المقارنة."
+        }
+      }
     },
     {
       "name": "reproducible build",
       "from": "build",
       "verb": "kind of",
       "to": "reproducible",
-      "description": "the delivered program can be rebuilt from the published source code bit by bit, so that anyone can verify that nothing was added"
+      "description": "the delivered program can be rebuilt from the published source code bit by bit, so that anyone can verify that nothing was added",
+      "translations": {
+        "de": {
+          "name": "reproduzierbarer Build",
+          "description": "das gelieferte Programm kann aus dem veröffentlichten Quellcode Bit für Bit nachgebaut werden, sodass jeder überprüfen kann, dass nichts hinzugefügt wurde"
+        },
+        "it": {
+          "name": "compilazione riproducibile",
+          "description": "il programma consegnato può essere ricompilato bit per bit dal codice sorgente pubblicato, così che chiunque possa verificare che non è stato aggiunto nulla"
+        },
+        "fr": {
+          "name": "compilation reproductible",
+          "description": "le programme livré peut être reconstruit bit à bit à partir du code source publié, de sorte que chacun peut vérifier que rien n'a été ajouté"
+        },
+        "es": {
+          "name": "compilación reproducible",
+          "description": "el programa entregado puede reconstruirse bit a bit a partir del código fuente publicado, de modo que cualquiera puede verificar que no se añadió nada"
+        },
+        "zh": {
+          "name": "可重现构建",
+          "description": "交付的程序可以从已发布的源代码逐位重新构建，从而任何人都能验证其中没有添加任何内容"
+        },
+        "ar": {
+          "name": "بناء برمجي قابل لإعادة الإنتاج",
+          "description": "يمكن إعادة بناء البرنامج المسلَّم من الشيفرة المصدرية المنشورة بتًّا بتًّا، بحيث يستطيع أي شخص التحقق من أنه لم يُضف إليه شيء"
+        }
+      }
     },
     {
       "name": "reproducible build (proprietary software solution)",
       "from": "reproducible build",
       "verb": "is a",
       "to": "proprietary software solution",
-      "description": "'reproducible build' is one of the compared proprietary software solutions."
+      "description": "'reproducible build' is one of the compared proprietary software solutions.",
+      "translations": {
+        "de": {
+          "name": "reproduzierbarer Build (Lösung gegen proprietäre Software)",
+          "description": "„reproduzierbarer Build“ ist eine der verglichenen Lösungen gegen proprietäre Software."
+        },
+        "it": {
+          "name": "compilazione riproducibile (soluzione al software proprietario)",
+          "description": "«compilazione riproducibile» è una delle soluzioni al software proprietario confrontate."
+        },
+        "fr": {
+          "name": "compilation reproductible (solution au logiciel propriétaire)",
+          "description": "« compilation reproductible » est l'une des solutions au logiciel propriétaire comparées."
+        },
+        "es": {
+          "name": "compilación reproducible (solución al software propietario)",
+          "description": "«compilación reproducible» es una de las soluciones al software propietario comparadas."
+        },
+        "zh": {
+          "name": "可重现构建（专有软件解决方案）",
+          "description": "“可重现构建”是所比较的专有软件解决方案之一。"
+        },
+        "ar": {
+          "name": "بناء برمجي قابل لإعادة الإنتاج (حل البرمجيات المملوكة)",
+          "description": "«بناء برمجي قابل لإعادة الإنتاج» هو أحد حلول البرمجيات المملوكة المقارنة."
+        }
+      }
     },
     {
       "name": "SBOM (proprietary software solution)",
       "from": "SBOM",
       "verb": "is a",
       "to": "proprietary software solution",
-      "description": "'SBOM' is one of the compared proprietary software solutions."
+      "description": "'SBOM' is one of the compared proprietary software solutions.",
+      "translations": {
+        "de": {
+          "name": "SBOM (Lösung gegen proprietäre Software)",
+          "description": "„SBOM“ ist eine der verglichenen Lösungen gegen proprietäre Software."
+        },
+        "it": {
+          "name": "SBOM (soluzione al software proprietario)",
+          "description": "«SBOM» è una delle soluzioni al software proprietario confrontate."
+        },
+        "fr": {
+          "name": "SBOM (solution au logiciel propriétaire)",
+          "description": "« SBOM » est l'une des solutions au logiciel propriétaire comparées."
+        },
+        "es": {
+          "name": "SBOM (solución al software propietario)",
+          "description": "«SBOM» es una de las soluciones al software propietario comparadas."
+        },
+        "zh": {
+          "name": "SBOM（专有软件解决方案）",
+          "description": "“SBOM”是所比较的专有软件解决方案之一。"
+        },
+        "ar": {
+          "name": "SBOM (حل البرمجيات المملوكة)",
+          "description": "«SBOM» هو أحد حلول البرمجيات المملوكة المقارنة."
+        }
+      }
     },
     {
       "name": "update guarantee",
       "from": "guarantee",
       "verb": "of",
       "to": "update",
-      "description": "a legal duty to provide security and operating system updates for a minimum period, so that working hardware is not made obsolete by software"
+      "description": "a legal duty to provide security and operating system updates for a minimum period, so that working hardware is not made obsolete by software",
+      "translations": {
+        "de": {
+          "name": "Update-Garantie",
+          "description": "eine gesetzliche Pflicht, Sicherheits- und Betriebssystem-Updates für eine Mindestdauer bereitzustellen, damit funktionierende Hardware nicht durch Software veraltet"
+        },
+        "it": {
+          "name": "garanzia di aggiornamento",
+          "description": "un obbligo legale di fornire aggiornamenti di sicurezza e del sistema operativo per un periodo minimo, così che l'hardware funzionante non sia reso obsoleto dal software"
+        },
+        "fr": {
+          "name": "garantie de mise à jour",
+          "description": "une obligation légale de fournir des mises à jour de sécurité et du système d'exploitation pendant une durée minimale, afin que du matériel en état de marche ne soit pas rendu obsolète par le logiciel"
+        },
+        "es": {
+          "name": "garantía de actualización",
+          "description": "una obligación legal de proporcionar actualizaciones de seguridad y del sistema operativo durante un período mínimo, para que el hardware que funciona no quede obsoleto por el software"
+        },
+        "zh": {
+          "name": "更新保证",
+          "description": "一项在最短期限内提供安全更新和操作系统更新的法定义务，使仍能正常工作的硬件不会因软件而被淘汰"
+        },
+        "ar": {
+          "name": "ضمان التحديثات",
+          "description": "واجب قانوني بتوفير تحديثات الأمان ونظام التشغيل لمدة دنيا، حتى لا يصبح العتاد العامل متقادمًا بسبب البرمجيات"
+        }
+      }
     },
     {
       "name": "update guarantee (proprietary software solution)",
       "from": "update guarantee",
       "verb": "is a",
       "to": "proprietary software solution",
-      "description": "'update guarantee' is one of the compared proprietary software solutions."
+      "description": "'update guarantee' is one of the compared proprietary software solutions.",
+      "translations": {
+        "de": {
+          "name": "Update-Garantie (Lösung gegen proprietäre Software)",
+          "description": "„Update-Garantie“ ist eine der verglichenen Lösungen gegen proprietäre Software."
+        },
+        "it": {
+          "name": "garanzia di aggiornamento (soluzione al software proprietario)",
+          "description": "«garanzia di aggiornamento» è una delle soluzioni al software proprietario confrontate."
+        },
+        "fr": {
+          "name": "garantie de mise à jour (solution au logiciel propriétaire)",
+          "description": "« garantie de mise à jour » est l'une des solutions au logiciel propriétaire comparées."
+        },
+        "es": {
+          "name": "garantía de actualización (solución al software propietario)",
+          "description": "«garantía de actualización» es una de las soluciones al software propietario comparadas."
+        },
+        "zh": {
+          "name": "更新保证（专有软件解决方案）",
+          "description": "“更新保证”是所比较的专有软件解决方案之一。"
+        },
+        "ar": {
+          "name": "ضمان التحديثات (حل البرمجيات المملوكة)",
+          "description": "«ضمان التحديثات» هو أحد حلول البرمجيات المملوكة المقارنة."
+        }
+      }
     },
     {
       "from": "right",
       "verb": "to",
       "to": "repair",
-      "description": "owners can repair and keep using their devices, including installing another operating system when the vendor ends support"
+      "description": "owners can repair and keep using their devices, including installing another operating system when the vendor ends support",
+      "translations": {
+        "de": {
+          "description": "Eigentümer können ihre Geräte reparieren und weiter nutzen, einschließlich der Installation eines anderen Betriebssystems, wenn der Anbieter den Support beendet"
+        },
+        "it": {
+          "description": "i proprietari possono riparare i loro dispositivi e continuare a usarli, compresa l'installazione di un altro sistema operativo quando il fornitore termina l'assistenza"
+        },
+        "fr": {
+          "description": "les propriétaires peuvent réparer leurs appareils et continuer à les utiliser, y compris en installant un autre système d'exploitation lorsque le fournisseur met fin au support"
+        },
+        "es": {
+          "description": "los propietarios pueden reparar sus dispositivos y seguir usándolos, incluida la instalación de otro sistema operativo cuando el proveedor pone fin al soporte"
+        },
+        "zh": {
+          "description": "所有者可以维修并继续使用其设备，包括在供应商终止支持时安装其他操作系统"
+        },
+        "ar": {
+          "description": "يمكن للمالكين إصلاح أجهزتهم ومواصلة استخدامها، بما في ذلك تثبيت نظام تشغيل آخر عندما ينهي المورّد الدعم"
+        }
+      }
     },
     {
       "name": "right to repair (proprietary software solution)",
       "from": "right to repair",
       "verb": "is a",
       "to": "proprietary software solution",
-      "description": "'right to repair' is one of the compared proprietary software solutions."
+      "description": "'right to repair' is one of the compared proprietary software solutions.",
+      "translations": {
+        "de": {
+          "name": "Recht auf Reparatur (Lösung gegen proprietäre Software)",
+          "description": "„Recht auf Reparatur“ ist eine der verglichenen Lösungen gegen proprietäre Software."
+        },
+        "it": {
+          "name": "diritto alla riparazione (soluzione al software proprietario)",
+          "description": "«diritto alla riparazione» è una delle soluzioni al software proprietario confrontate."
+        },
+        "fr": {
+          "name": "droit à la réparation (solution au logiciel propriétaire)",
+          "description": "« droit à la réparation » est l'une des solutions au logiciel propriétaire comparées."
+        },
+        "es": {
+          "name": "derecho a reparar (solución al software propietario)",
+          "description": "«derecho a reparar» es una de las soluciones al software propietario comparadas."
+        },
+        "zh": {
+          "name": "维修权（专有软件解决方案）",
+          "description": "“维修权”是所比较的专有软件解决方案之一。"
+        },
+        "ar": {
+          "name": "الحق في الإصلاح (حل البرمجيات المملوكة)",
+          "description": "«الحق في الإصلاح» هو أحد حلول البرمجيات المملوكة المقارنة."
+        }
+      }
     },
     {
       "name": "cloud switching",
       "from": "switching",
       "verb": "of",
       "to": "cloud",
-      "description": "a legal right to move from one cloud provider to another without switching or egress charges"
+      "description": "a legal right to move from one cloud provider to another without switching or egress charges",
+      "translations": {
+        "de": {
+          "name": "Cloud-Wechsel",
+          "description": "ein gesetzliches Recht, ohne Wechsel- oder Datenausgangsentgelte von einem Cloud-Anbieter zu einem anderen zu wechseln"
+        },
+        "it": {
+          "name": "cambio di cloud",
+          "description": "un diritto legale di passare da un fornitore cloud a un altro senza costi di cambio o di uscita dei dati"
+        },
+        "fr": {
+          "name": "changement de cloud",
+          "description": "un droit légal de passer d'un fournisseur de cloud à un autre sans frais de changement ni frais de sortie de données"
+        },
+        "es": {
+          "name": "cambio de nube",
+          "description": "un derecho legal a pasar de un proveedor de nube a otro sin tasas de cambio ni de salida de datos"
+        },
+        "zh": {
+          "name": "云服务切换",
+          "description": "一项从一个云服务提供商转换到另一个云服务提供商而无需支付转换费或数据出口费的法定权利"
+        },
+        "ar": {
+          "name": "التحويل بين الخدمات السحابية",
+          "description": "حق قانوني في الانتقال من مزود سحابي إلى آخر دون رسوم تحويل أو رسوم إخراج البيانات"
+        }
+      }
     },
     {
       "name": "cloud switching (proprietary software solution)",
       "from": "cloud switching",
       "verb": "is a",
       "to": "proprietary software solution",
-      "description": "'cloud switching' is one of the compared proprietary software solutions."
+      "description": "'cloud switching' is one of the compared proprietary software solutions.",
+      "translations": {
+        "de": {
+          "name": "Cloud-Wechsel (Lösung gegen proprietäre Software)",
+          "description": "„Cloud-Wechsel“ ist eine der verglichenen Lösungen gegen proprietäre Software."
+        },
+        "it": {
+          "name": "cambio di cloud (soluzione al software proprietario)",
+          "description": "«cambio di cloud» è una delle soluzioni al software proprietario confrontate."
+        },
+        "fr": {
+          "name": "changement de cloud (solution au logiciel propriétaire)",
+          "description": "« changement de cloud » est l'une des solutions au logiciel propriétaire comparées."
+        },
+        "es": {
+          "name": "cambio de nube (solución al software propietario)",
+          "description": "«cambio de nube» es una de las soluciones al software propietario comparadas."
+        },
+        "zh": {
+          "name": "云服务切换（专有软件解决方案）",
+          "description": "“云服务切换”是所比较的专有软件解决方案之一。"
+        },
+        "ar": {
+          "name": "التحويل بين الخدمات السحابية (حل البرمجيات المملوكة)",
+          "description": "«التحويل بين الخدمات السحابية» هو أحد حلول البرمجيات المملوكة المقارنة."
+        }
+      }
     },
     {
       "name": "antitrust enforcement",
@@ -665,160 +2241,752 @@
       "from": "antitrust enforcement",
       "verb": "is a",
       "to": "proprietary software solution",
-      "description": "'antitrust enforcement' is one of the compared proprietary software solutions."
+      "description": "'antitrust enforcement' is one of the compared proprietary software solutions.",
+      "translations": {
+        "de": {
+          "name": "Kartellrechtsdurchsetzung (Lösung gegen proprietäre Software)",
+          "description": "„Kartellrechtsdurchsetzung“ ist eine der verglichenen Lösungen gegen proprietäre Software."
+        },
+        "it": {
+          "name": "applicazione del diritto antitrust (soluzione al software proprietario)",
+          "description": "«applicazione del diritto antitrust» è una delle soluzioni al software proprietario confrontate."
+        },
+        "fr": {
+          "name": "application du droit de la concurrence (solution au logiciel propriétaire)",
+          "description": "« application du droit de la concurrence » est l'une des solutions au logiciel propriétaire comparées."
+        },
+        "es": {
+          "name": "aplicación del derecho de la competencia (solución al software propietario)",
+          "description": "«aplicación del derecho de la competencia» es una de las soluciones al software propietario comparadas."
+        },
+        "zh": {
+          "name": "反垄断执法（专有软件解决方案）",
+          "description": "“反垄断执法”是所比较的专有软件解决方案之一。"
+        },
+        "ar": {
+          "name": "إنفاذ قوانين مكافحة الاحتكار (حل البرمجيات المملوكة)",
+          "description": "«إنفاذ قوانين مكافحة الاحتكار» هو أحد حلول البرمجيات المملوكة المقارنة."
+        }
+      }
     },
     {
       "name": "unbundling (proprietary software solution)",
       "from": "unbundling",
       "verb": "is a",
       "to": "proprietary software solution",
-      "description": "'unbundling' is one of the compared proprietary software solutions."
+      "description": "'unbundling' is one of the compared proprietary software solutions.",
+      "translations": {
+        "de": {
+          "name": "Entbündelung (Lösung gegen proprietäre Software)",
+          "description": "„Entbündelung“ ist eine der verglichenen Lösungen gegen proprietäre Software."
+        },
+        "it": {
+          "name": "disaggregazione (soluzione al software proprietario)",
+          "description": "«disaggregazione» è una delle soluzioni al software proprietario confrontate."
+        },
+        "fr": {
+          "name": "dégroupage (solution au logiciel propriétaire)",
+          "description": "« dégroupage » est l'une des solutions au logiciel propriétaire comparées."
+        },
+        "es": {
+          "name": "desagregación (solución al software propietario)",
+          "description": "«desagregación» es una de las soluciones al software propietario comparadas."
+        },
+        "zh": {
+          "name": "解除捆绑（专有软件解决方案）",
+          "description": "“解除捆绑”是所比较的专有软件解决方案之一。"
+        },
+        "ar": {
+          "name": "فك الحزم (حل البرمجيات المملوكة)",
+          "description": "«فك الحزم» هو أحد حلول البرمجيات المملوكة المقارنة."
+        }
+      }
     },
     {
       "name": "contract transparency",
       "from": "transparency",
       "verb": "of",
       "to": "contract",
-      "description": "every public software contract and its prices are published, so that the administrations and the citizens can compare them"
+      "description": "every public software contract and its prices are published, so that the administrations and the citizens can compare them",
+      "translations": {
+        "de": {
+          "name": "Vertragstransparenz",
+          "description": "jeder öffentliche Softwarevertrag und seine Preise werden veröffentlicht, sodass die Verwaltungen und die Bürger sie vergleichen können"
+        },
+        "it": {
+          "name": "trasparenza dei contratti",
+          "description": "ogni contratto pubblico di software e i suoi prezzi sono pubblicati, così che le amministrazioni e i cittadini possano confrontarli"
+        },
+        "fr": {
+          "name": "transparence des contrats",
+          "description": "chaque contrat public de logiciel et ses prix sont publiés, afin que les administrations et les citoyens puissent les comparer"
+        },
+        "es": {
+          "name": "transparencia de los contratos",
+          "description": "cada contrato público de software y sus precios se publican, para que las administraciones y los ciudadanos puedan compararlos"
+        },
+        "zh": {
+          "name": "合同透明度",
+          "description": "每份公共软件合同及其价格均予以公开，以便各行政机构和公民进行比较"
+        },
+        "ar": {
+          "name": "شفافية العقود",
+          "description": "يُنشر كل عقد برمجيات عام وأسعاره، حتى تتمكن الإدارات والمواطنون من مقارنتها"
+        }
+      }
     },
     {
       "name": "contract transparency (proprietary software solution)",
       "from": "contract transparency",
       "verb": "is a",
       "to": "proprietary software solution",
-      "description": "'contract transparency' is one of the compared proprietary software solutions."
+      "description": "'contract transparency' is one of the compared proprietary software solutions.",
+      "translations": {
+        "de": {
+          "name": "Vertragstransparenz (Lösung gegen proprietäre Software)",
+          "description": "„Vertragstransparenz“ ist eine der verglichenen Lösungen gegen proprietäre Software."
+        },
+        "it": {
+          "name": "trasparenza dei contratti (soluzione al software proprietario)",
+          "description": "«trasparenza dei contratti» è una delle soluzioni al software proprietario confrontate."
+        },
+        "fr": {
+          "name": "transparence des contrats (solution au logiciel propriétaire)",
+          "description": "« transparence des contrats » est l'une des solutions au logiciel propriétaire comparées."
+        },
+        "es": {
+          "name": "transparencia de los contratos (solución al software propietario)",
+          "description": "«transparencia de los contratos» es una de las soluciones al software propietario comparadas."
+        },
+        "zh": {
+          "name": "合同透明度（专有软件解决方案）",
+          "description": "“合同透明度”是所比较的专有软件解决方案之一。"
+        },
+        "ar": {
+          "name": "شفافية العقود (حل البرمجيات المملوكة)",
+          "description": "«شفافية العقود» هو أحد حلول البرمجيات المملوكة المقارنة."
+        }
+      }
     },
     {
       "name": "bug bounty",
       "from": "bounty",
       "verb": "of",
       "to": "bug",
-      "description": "a public reward for finding and reporting security flaws in the software that the public sector uses"
+      "description": "a public reward for finding and reporting security flaws in the software that the public sector uses",
+      "translations": {
+        "de": {
+          "name": "Bug-Bounty",
+          "description": "eine öffentliche Belohnung für das Finden und Melden von Sicherheitslücken in der Software, die der öffentliche Sektor verwendet"
+        },
+        "it": {
+          "name": "bug bounty",
+          "description": "una ricompensa pubblica per la scoperta e la segnalazione di falle di sicurezza nel software usato dal settore pubblico"
+        },
+        "fr": {
+          "name": "prime aux bogues",
+          "description": "une récompense publique pour la découverte et le signalement de failles de sécurité dans les logiciels qu'utilise le secteur public"
+        },
+        "es": {
+          "name": "recompensa por errores",
+          "description": "una recompensa pública por encontrar y notificar fallos de seguridad en el software que usa el sector público"
+        },
+        "zh": {
+          "name": "漏洞赏金",
+          "description": "对发现并报告公共部门所用软件中安全漏洞的公开奖励"
+        },
+        "ar": {
+          "name": "مكافأة اكتشاف الثغرات",
+          "description": "مكافأة عامة على اكتشاف الثغرات الأمنية في البرمجيات التي يستخدمها القطاع العام والإبلاغ عنها"
+        }
+      }
     },
     {
       "name": "bug bounty (proprietary software solution)",
       "from": "bug bounty",
       "verb": "is a",
       "to": "proprietary software solution",
-      "description": "'bug bounty' is one of the compared proprietary software solutions."
+      "description": "'bug bounty' is one of the compared proprietary software solutions.",
+      "translations": {
+        "de": {
+          "name": "Bug-Bounty (Lösung gegen proprietäre Software)",
+          "description": "„Bug-Bounty“ ist eine der verglichenen Lösungen gegen proprietäre Software."
+        },
+        "it": {
+          "name": "bug bounty (soluzione al software proprietario)",
+          "description": "«bug bounty» è una delle soluzioni al software proprietario confrontate."
+        },
+        "fr": {
+          "name": "prime aux bogues (solution au logiciel propriétaire)",
+          "description": "« prime aux bogues » est l'une des solutions au logiciel propriétaire comparées."
+        },
+        "es": {
+          "name": "recompensa por errores (solución al software propietario)",
+          "description": "«recompensa por errores» es una de las soluciones al software propietario comparadas."
+        },
+        "zh": {
+          "name": "漏洞赏金（专有软件解决方案）",
+          "description": "“漏洞赏金”是所比较的专有软件解决方案之一。"
+        },
+        "ar": {
+          "name": "مكافأة اكتشاف الثغرات (حل البرمجيات المملوكة)",
+          "description": "«مكافأة اكتشاف الثغرات» هو أحد حلول البرمجيات المملوكة المقارنة."
+        }
+      }
     },
     {
       "name": "staff training",
       "from": "training",
       "verb": "of",
       "to": "staff",
-      "description": "the IT staff and the users of the administrations are trained in the open-source alternatives"
+      "description": "the IT staff and the users of the administrations are trained in the open-source alternatives",
+      "translations": {
+        "de": {
+          "name": "Personalschulung",
+          "description": "das IT-Personal und die Nutzer der Verwaltungen werden in den Open-Source-Alternativen geschult"
+        },
+        "it": {
+          "name": "formazione del personale",
+          "description": "il personale IT e gli utenti delle amministrazioni vengono formati sulle alternative open source"
+        },
+        "fr": {
+          "name": "formation du personnel",
+          "description": "le personnel informatique et les utilisateurs des administrations sont formés aux alternatives open source"
+        },
+        "es": {
+          "name": "formación del personal",
+          "description": "el personal de TI y los usuarios de las administraciones reciben formación en las alternativas de código abierto"
+        },
+        "zh": {
+          "name": "工作人员培训",
+          "description": "各行政机构的 IT 人员和用户接受开源替代方案的培训"
+        },
+        "ar": {
+          "name": "تدريب طاقم العمل",
+          "description": "يتلقى موظفو تقنية المعلومات ومستخدمو الإدارات تدريبًا على البدائل مفتوحة المصدر"
+        }
+      }
     },
     {
       "name": "staff training (proprietary software solution)",
       "from": "staff training",
       "verb": "is a",
       "to": "proprietary software solution",
-      "description": "'staff training' is one of the compared proprietary software solutions."
+      "description": "'staff training' is one of the compared proprietary software solutions.",
+      "translations": {
+        "de": {
+          "name": "Personalschulung (Lösung gegen proprietäre Software)",
+          "description": "„Personalschulung“ ist eine der verglichenen Lösungen gegen proprietäre Software."
+        },
+        "it": {
+          "name": "formazione del personale (soluzione al software proprietario)",
+          "description": "«formazione del personale» è una delle soluzioni al software proprietario confrontate."
+        },
+        "fr": {
+          "name": "formation du personnel (solution au logiciel propriétaire)",
+          "description": "« formation du personnel » est l'une des solutions au logiciel propriétaire comparées."
+        },
+        "es": {
+          "name": "formación del personal (solución al software propietario)",
+          "description": "«formación del personal» es una de las soluciones al software propietario comparadas."
+        },
+        "zh": {
+          "name": "工作人员培训（专有软件解决方案）",
+          "description": "“工作人员培训”是所比较的专有软件解决方案之一。"
+        },
+        "ar": {
+          "name": "تدريب طاقم العمل (حل البرمجيات المملوكة)",
+          "description": "«تدريب طاقم العمل» هو أحد حلول البرمجيات المملوكة المقارنة."
+        }
+      }
     },
     {
       "name": "in-house",
       "from": "house",
       "verb": "kind of",
-      "to": "in"
+      "to": "in",
+      "translations": {
+        "de": {
+          "name": "hausintern"
+        },
+        "it": {
+          "name": "in house"
+        },
+        "fr": {
+          "name": "interne"
+        },
+        "es": {
+          "name": "interno (de la organización)"
+        },
+        "zh": {
+          "name": "内部"
+        },
+        "ar": {
+          "name": "داخلي"
+        }
+      }
     },
     {
       "name": "in-house development",
       "from": "development",
       "verb": "kind of",
       "to": "in-house",
-      "description": "the public sector builds its own development teams for its core applications instead of buying them"
+      "description": "the public sector builds its own development teams for its core applications instead of buying them",
+      "translations": {
+        "de": {
+          "name": "Eigenentwicklung",
+          "description": "der öffentliche Sektor baut eigene Entwicklungsteams für seine Kernanwendungen auf, anstatt diese zu kaufen"
+        },
+        "it": {
+          "name": "sviluppo interno",
+          "description": "il settore pubblico costituisce propri team di sviluppo per le sue applicazioni principali invece di acquistarle"
+        },
+        "fr": {
+          "name": "développement interne",
+          "description": "le secteur public constitue ses propres équipes de développement pour ses applications essentielles au lieu de les acheter"
+        },
+        "es": {
+          "name": "desarrollo propio",
+          "description": "el sector público forma sus propios equipos de desarrollo para sus aplicaciones básicas en lugar de comprarlas"
+        },
+        "zh": {
+          "name": "内部开发",
+          "description": "公共部门为其核心应用组建自己的开发团队，而不是购买这些应用"
+        },
+        "ar": {
+          "name": "التطوير الداخلي",
+          "description": "يبني القطاع العام فرق تطوير خاصة به لتطبيقاته الأساسية بدلًا من شرائها"
+        }
+      }
     },
     {
       "name": "in-house development (proprietary software solution)",
       "from": "in-house development",
       "verb": "is a",
       "to": "proprietary software solution",
-      "description": "'in-house development' is one of the compared proprietary software solutions."
+      "description": "'in-house development' is one of the compared proprietary software solutions.",
+      "translations": {
+        "de": {
+          "name": "Eigenentwicklung (Lösung gegen proprietäre Software)",
+          "description": "„Eigenentwicklung“ ist eine der verglichenen Lösungen gegen proprietäre Software."
+        },
+        "it": {
+          "name": "sviluppo interno (soluzione al software proprietario)",
+          "description": "«sviluppo interno» è una delle soluzioni al software proprietario confrontate."
+        },
+        "fr": {
+          "name": "développement interne (solution au logiciel propriétaire)",
+          "description": "« développement interne » est l'une des solutions au logiciel propriétaire comparées."
+        },
+        "es": {
+          "name": "desarrollo propio (solución al software propietario)",
+          "description": "«desarrollo propio» es una de las soluciones al software propietario comparadas."
+        },
+        "zh": {
+          "name": "内部开发（专有软件解决方案）",
+          "description": "“内部开发”是所比较的专有软件解决方案之一。"
+        },
+        "ar": {
+          "name": "التطوير الداخلي (حل البرمجيات المملوكة)",
+          "description": "«التطوير الداخلي» هو أحد حلول البرمجيات المملوكة المقارنة."
+        }
+      }
     },
     {
       "name": "desktop migration",
       "from": "migration",
       "verb": "of",
       "to": "desktop",
-      "description": "the administrations move their workplaces from a proprietary operating system and office suite to open-source alternatives"
+      "description": "the administrations move their workplaces from a proprietary operating system and office suite to open-source alternatives",
+      "translations": {
+        "de": {
+          "name": "Desktop-Migration",
+          "description": "die Verwaltungen stellen ihre Arbeitsplätze von einem proprietären Betriebssystem und Office-Paket auf Open-Source-Alternativen um"
+        },
+        "it": {
+          "name": "migrazione dei desktop",
+          "description": "le amministrazioni trasferiscono le loro postazioni di lavoro da un sistema operativo e una suite per ufficio proprietari ad alternative open source"
+        },
+        "fr": {
+          "name": "migration des postes de travail",
+          "description": "les administrations font passer leurs postes de travail d'un système d'exploitation et d'une suite bureautique propriétaires à des alternatives open source"
+        },
+        "es": {
+          "name": "migración de escritorios",
+          "description": "las administraciones trasladan sus puestos de trabajo de un sistema operativo y un paquete ofimático propietarios a alternativas de código abierto"
+        },
+        "zh": {
+          "name": "桌面迁移",
+          "description": "各行政机构将其工作站从专有操作系统和办公套件迁移到开源替代方案"
+        },
+        "ar": {
+          "name": "ترحيل أجهزة سطح المكتب",
+          "description": "تنقل الإدارات محطات عملها من نظام تشغيل وحزمة مكتبية مملوكين إلى بدائل مفتوحة المصدر"
+        }
+      }
     },
     {
       "name": "desktop migration (proprietary software solution)",
       "from": "desktop migration",
       "verb": "is a",
       "to": "proprietary software solution",
-      "description": "'desktop migration' is one of the compared proprietary software solutions."
+      "description": "'desktop migration' is one of the compared proprietary software solutions.",
+      "translations": {
+        "de": {
+          "name": "Desktop-Migration (Lösung gegen proprietäre Software)",
+          "description": "„Desktop-Migration“ ist eine der verglichenen Lösungen gegen proprietäre Software."
+        },
+        "it": {
+          "name": "migrazione dei desktop (soluzione al software proprietario)",
+          "description": "«migrazione dei desktop» è una delle soluzioni al software proprietario confrontate."
+        },
+        "fr": {
+          "name": "migration des postes de travail (solution au logiciel propriétaire)",
+          "description": "« migration des postes de travail » est l'une des solutions au logiciel propriétaire comparées."
+        },
+        "es": {
+          "name": "migración de escritorios (solución al software propietario)",
+          "description": "«migración de escritorios» es una de las soluciones al software propietario comparadas."
+        },
+        "zh": {
+          "name": "桌面迁移（专有软件解决方案）",
+          "description": "“桌面迁移”是所比较的专有软件解决方案之一。"
+        },
+        "ar": {
+          "name": "ترحيل أجهزة سطح المكتب (حل البرمجيات المملوكة)",
+          "description": "«ترحيل أجهزة سطح المكتب» هو أحد حلول البرمجيات المملوكة المقارنة."
+        }
+      }
     },
     {
       "name": "sovereign workplace",
       "from": "workplace",
       "verb": "kind of",
       "to": "sovereign",
-      "description": "a jointly developed open-source office and collaboration suite for the public sector, such as openDesk in Germany"
+      "description": "a jointly developed open-source office and collaboration suite for the public sector, such as openDesk in Germany",
+      "translations": {
+        "de": {
+          "name": "souveräner Arbeitsplatz",
+          "description": "eine gemeinsam entwickelte Open-Source-Office- und Kollaborationssuite für den öffentlichen Sektor, wie openDesk in Deutschland"
+        },
+        "it": {
+          "name": "spazio di lavoro sovrano",
+          "description": "una suite per ufficio e collaborazione open source sviluppata congiuntamente per il settore pubblico, come openDesk in Germania"
+        },
+        "fr": {
+          "name": "espace de travail souverain",
+          "description": "une suite bureautique et collaborative open source développée en commun pour le secteur public, comme openDesk en Allemagne"
+        },
+        "es": {
+          "name": "espacio de trabajo soberano",
+          "description": "un paquete ofimático y de colaboración de código abierto desarrollado conjuntamente para el sector público, como openDesk en Alemania"
+        },
+        "zh": {
+          "name": "主权工作空间",
+          "description": "一套为公共部门共同开发的开源办公与协作套件，例如德国的 openDesk"
+        },
+        "ar": {
+          "name": "مساحة عمل سيادية",
+          "description": "حزمة مكتبية وتعاونية مفتوحة المصدر مطورة بشكل مشترك للقطاع العام، مثل openDesk في ألمانيا"
+        }
+      }
     },
     {
       "name": "sovereign workplace (proprietary software solution)",
       "from": "sovereign workplace",
       "verb": "is a",
       "to": "proprietary software solution",
-      "description": "'sovereign workplace' is one of the compared proprietary software solutions."
+      "description": "'sovereign workplace' is one of the compared proprietary software solutions.",
+      "translations": {
+        "de": {
+          "name": "souveräner Arbeitsplatz (Lösung gegen proprietäre Software)",
+          "description": "„souveräner Arbeitsplatz“ ist eine der verglichenen Lösungen gegen proprietäre Software."
+        },
+        "it": {
+          "name": "spazio di lavoro sovrano (soluzione al software proprietario)",
+          "description": "«spazio di lavoro sovrano» è una delle soluzioni al software proprietario confrontate."
+        },
+        "fr": {
+          "name": "espace de travail souverain (solution au logiciel propriétaire)",
+          "description": "« espace de travail souverain » est l'une des solutions au logiciel propriétaire comparées."
+        },
+        "es": {
+          "name": "espacio de trabajo soberano (solución al software propietario)",
+          "description": "«espacio de trabajo soberano» es una de las soluciones al software propietario comparadas."
+        },
+        "zh": {
+          "name": "主权工作空间（专有软件解决方案）",
+          "description": "“主权工作空间”是所比较的专有软件解决方案之一。"
+        },
+        "ar": {
+          "name": "مساحة عمل سيادية (حل البرمجيات المملوكة)",
+          "description": "«مساحة عمل سيادية» هو أحد حلول البرمجيات المملوكة المقارنة."
+        }
+      }
     },
     {
       "name": "sovereign cloud",
       "from": "cloud",
       "verb": "kind of",
       "to": "sovereign",
-      "description": "a cloud infrastructure for the public sector that runs on open-source software and is operated under the own jurisdiction"
+      "description": "a cloud infrastructure for the public sector that runs on open-source software and is operated under the own jurisdiction",
+      "translations": {
+        "de": {
+          "name": "souveräne Cloud",
+          "description": "eine Cloud-Infrastruktur für den öffentlichen Sektor, die auf Open-Source-Software läuft und unter der eigenen Rechtshoheit betrieben wird"
+        },
+        "it": {
+          "name": "cloud sovrano",
+          "description": "un'infrastruttura cloud per il settore pubblico che funziona con software open source ed è gestita sotto la propria giurisdizione"
+        },
+        "fr": {
+          "name": "cloud souverain",
+          "description": "une infrastructure cloud pour le secteur public qui fonctionne avec des logiciels open source et est exploitée sous la propre juridiction"
+        },
+        "es": {
+          "name": "nube soberana",
+          "description": "una infraestructura de nube para el sector público que funciona con software de código abierto y se opera bajo la propia jurisdicción"
+        },
+        "zh": {
+          "name": "主权云",
+          "description": "一种面向公共部门的云基础设施，运行于开源软件之上，并在自身管辖范围内运营"
+        },
+        "ar": {
+          "name": "سحابة سيادية",
+          "description": "بنية تحتية سحابية للقطاع العام تعمل ببرمجيات مفتوحة المصدر وتُشغَّل في ظل الولاية القضائية الخاصة"
+        }
+      }
     },
     {
       "name": "sovereign cloud (proprietary software solution)",
       "from": "sovereign cloud",
       "verb": "is a",
       "to": "proprietary software solution",
-      "description": "'sovereign cloud' is one of the compared proprietary software solutions."
+      "description": "'sovereign cloud' is one of the compared proprietary software solutions.",
+      "translations": {
+        "de": {
+          "name": "souveräne Cloud (Lösung gegen proprietäre Software)",
+          "description": "„souveräne Cloud“ ist eine der verglichenen Lösungen gegen proprietäre Software."
+        },
+        "it": {
+          "name": "cloud sovrano (soluzione al software proprietario)",
+          "description": "«cloud sovrano» è una delle soluzioni al software proprietario confrontate."
+        },
+        "fr": {
+          "name": "cloud souverain (solution au logiciel propriétaire)",
+          "description": "« cloud souverain » est l'une des solutions au logiciel propriétaire comparées."
+        },
+        "es": {
+          "name": "nube soberana (solución al software propietario)",
+          "description": "«nube soberana» es una de las soluciones al software propietario comparadas."
+        },
+        "zh": {
+          "name": "主权云（专有软件解决方案）",
+          "description": "“主权云”是所比较的专有软件解决方案之一。"
+        },
+        "ar": {
+          "name": "سحابة سيادية (حل البرمجيات المملوكة)",
+          "description": "«سحابة سيادية» هو أحد حلول البرمجيات المملوكة المقارنة."
+        }
+      }
     },
     {
       "name": "open API",
       "from": "API",
       "verb": "kind of",
       "to": "open",
-      "description": "every public software product must offer documented, freely usable programming interfaces, so that other products can connect to it"
+      "description": "every public software product must offer documented, freely usable programming interfaces, so that other products can connect to it",
+      "translations": {
+        "de": {
+          "name": "offene API",
+          "description": "jedes öffentliche Softwareprodukt muss dokumentierte, frei nutzbare Programmierschnittstellen anbieten, damit sich andere Produkte daran anbinden können"
+        },
+        "it": {
+          "name": "API aperta",
+          "description": "ogni prodotto software pubblico deve offrire interfacce di programmazione documentate e liberamente utilizzabili, così che altri prodotti possano collegarsi a esso"
+        },
+        "fr": {
+          "name": "API ouverte",
+          "description": "chaque produit logiciel public doit offrir des interfaces de programmation documentées et librement utilisables, afin que d'autres produits puissent s'y connecter"
+        },
+        "es": {
+          "name": "API abierta",
+          "description": "cada producto de software público debe ofrecer interfaces de programación documentadas y de uso libre, para que otros productos puedan conectarse a él"
+        },
+        "zh": {
+          "name": "开放 API",
+          "description": "每个公共软件产品都必须提供有文档记录、可自由使用的编程接口，以便其他产品能够与之连接"
+        },
+        "ar": {
+          "name": "API مفتوحة",
+          "description": "يجب أن يوفر كل منتج برمجي عام واجهات برمجة موثقة وقابلة للاستخدام بحرية، حتى تتمكن المنتجات الأخرى من الاتصال به"
+        }
+      }
     },
     {
       "name": "open API (proprietary software solution)",
       "from": "open API",
       "verb": "is a",
       "to": "proprietary software solution",
-      "description": "'open API' is one of the compared proprietary software solutions."
+      "description": "'open API' is one of the compared proprietary software solutions.",
+      "translations": {
+        "de": {
+          "name": "offene API (Lösung gegen proprietäre Software)",
+          "description": "„offene API“ ist eine der verglichenen Lösungen gegen proprietäre Software."
+        },
+        "it": {
+          "name": "API aperta (soluzione al software proprietario)",
+          "description": "«API aperta» è una delle soluzioni al software proprietario confrontate."
+        },
+        "fr": {
+          "name": "API ouverte (solution au logiciel propriétaire)",
+          "description": "« API ouverte » est l'une des solutions au logiciel propriétaire comparées."
+        },
+        "es": {
+          "name": "API abierta (solución al software propietario)",
+          "description": "«API abierta» es una de las soluciones al software propietario comparadas."
+        },
+        "zh": {
+          "name": "开放 API（专有软件解决方案）",
+          "description": "“开放 API”是所比较的专有软件解决方案之一。"
+        },
+        "ar": {
+          "name": "API مفتوحة (حل البرمجيات المملوكة)",
+          "description": "«API مفتوحة» هو أحد حلول البرمجيات المملوكة المقارنة."
+        }
+      }
     },
     {
       "name": "interoperability assessment",
       "from": "assessment",
       "verb": "of",
       "to": "interoperability",
-      "description": "a mandatory check before a public IT system is bought or changed whether it can exchange data with the other administrations"
+      "description": "a mandatory check before a public IT system is bought or changed whether it can exchange data with the other administrations",
+      "translations": {
+        "de": {
+          "name": "Interoperabilitätsbewertung",
+          "description": "eine verpflichtende Prüfung vor dem Kauf oder der Änderung eines öffentlichen IT-Systems, ob es Daten mit den anderen Verwaltungen austauschen kann"
+        },
+        "it": {
+          "name": "valutazione dell'interoperabilità",
+          "description": "una verifica obbligatoria, prima dell'acquisto o della modifica di un sistema informatico pubblico, della sua capacità di scambiare dati con le altre amministrazioni"
+        },
+        "fr": {
+          "name": "évaluation de l'interopérabilité",
+          "description": "une vérification obligatoire, avant l'achat ou la modification d'un système informatique public, de sa capacité à échanger des données avec les autres administrations"
+        },
+        "es": {
+          "name": "evaluación de la interoperabilidad",
+          "description": "una comprobación obligatoria, antes de comprar o modificar un sistema informático público, de si puede intercambiar datos con las demás administraciones"
+        },
+        "zh": {
+          "name": "互操作性评估",
+          "description": "在购买或变更公共 IT 系统之前进行的一项强制性检查，检查其能否与其他行政机构交换数据"
+        },
+        "ar": {
+          "name": "تقييم قابلية التشغيل البيني",
+          "description": "فحص إلزامي قبل شراء نظام تقنية معلومات عام أو تغييره للتحقق مما إذا كان قادرًا على تبادل البيانات مع الإدارات الأخرى"
+        }
+      }
     },
     {
       "name": "interoperability assessment (proprietary software solution)",
       "from": "interoperability assessment",
       "verb": "is a",
       "to": "proprietary software solution",
-      "description": "'interoperability assessment' is one of the compared proprietary software solutions."
+      "description": "'interoperability assessment' is one of the compared proprietary software solutions.",
+      "translations": {
+        "de": {
+          "name": "Interoperabilitätsbewertung (Lösung gegen proprietäre Software)",
+          "description": "„Interoperabilitätsbewertung“ ist eine der verglichenen Lösungen gegen proprietäre Software."
+        },
+        "it": {
+          "name": "valutazione dell'interoperabilità (soluzione al software proprietario)",
+          "description": "«valutazione dell'interoperabilità» è una delle soluzioni al software proprietario confrontate."
+        },
+        "fr": {
+          "name": "évaluation de l'interopérabilité (solution au logiciel propriétaire)",
+          "description": "« évaluation de l'interopérabilité » est l'une des solutions au logiciel propriétaire comparées."
+        },
+        "es": {
+          "name": "evaluación de la interoperabilidad (solución al software propietario)",
+          "description": "«evaluación de la interoperabilidad» es una de las soluciones al software propietario comparadas."
+        },
+        "zh": {
+          "name": "互操作性评估（专有软件解决方案）",
+          "description": "“互操作性评估”是所比较的专有软件解决方案之一。"
+        },
+        "ar": {
+          "name": "تقييم قابلية التشغيل البيني (حل البرمجيات المملوكة)",
+          "description": "«تقييم قابلية التشغيل البيني» هو أحد حلول البرمجيات المملوكة المقارنة."
+        }
+      }
     },
     {
       "name": "security certification",
       "from": "certification",
       "verb": "of",
       "to": "security",
-      "description": "a public body certifies the security of the open-source products that the administrations use, so that they can be chosen without own checks"
+      "description": "a public body certifies the security of the open-source products that the administrations use, so that they can be chosen without own checks",
+      "translations": {
+        "de": {
+          "name": "Sicherheitszertifizierung",
+          "description": "eine öffentliche Stelle zertifiziert die Sicherheit der Open-Source-Produkte, welche die Verwaltungen verwenden, sodass diese ohne eigene Prüfungen ausgewählt werden können"
+        },
+        "it": {
+          "name": "certificazione di sicurezza",
+          "description": "un ente pubblico certifica la sicurezza dei prodotti open source usati dalle amministrazioni, così che possano essere scelti senza verifiche proprie"
+        },
+        "fr": {
+          "name": "certification de sécurité",
+          "description": "un organisme public certifie la sécurité des produits open source qu'utilisent les administrations, afin qu'ils puissent être choisis sans vérifications propres"
+        },
+        "es": {
+          "name": "certificación de seguridad",
+          "description": "un organismo público certifica la seguridad de los productos de código abierto que usan las administraciones, para que puedan elegirse sin comprobaciones propias"
+        },
+        "zh": {
+          "name": "安全认证",
+          "description": "由一个公共机构对各行政机构所用开源产品的安全性进行认证，使这些产品无需自行检查即可选用"
+        },
+        "ar": {
+          "name": "شهادة أمنية",
+          "description": "تصادق هيئة عامة على أمن المنتجات مفتوحة المصدر التي تستخدمها الإدارات، حتى يمكن اختيارها دون فحوص خاصة"
+        }
+      }
     },
     {
       "name": "security certification (proprietary software solution)",
       "from": "security certification",
       "verb": "is a",
       "to": "proprietary software solution",
-      "description": "'security certification' is one of the compared proprietary software solutions."
+      "description": "'security certification' is one of the compared proprietary software solutions.",
+      "translations": {
+        "de": {
+          "name": "Sicherheitszertifizierung (Lösung gegen proprietäre Software)",
+          "description": "„Sicherheitszertifizierung“ ist eine der verglichenen Lösungen gegen proprietäre Software."
+        },
+        "it": {
+          "name": "certificazione di sicurezza (soluzione al software proprietario)",
+          "description": "«certificazione di sicurezza» è una delle soluzioni al software proprietario confrontate."
+        },
+        "fr": {
+          "name": "certification de sécurité (solution au logiciel propriétaire)",
+          "description": "« certification de sécurité » est l'une des solutions au logiciel propriétaire comparées."
+        },
+        "es": {
+          "name": "certificación de seguridad (solución al software propietario)",
+          "description": "«certificación de seguridad» es una de las soluciones al software propietario comparadas."
+        },
+        "zh": {
+          "name": "安全认证（专有软件解决方案）",
+          "description": "“安全认证”是所比较的专有软件解决方案之一。"
+        },
+        "ar": {
+          "name": "شهادة أمنية (حل البرمجيات المملوكة)",
+          "description": "«شهادة أمنية» هو أحد حلول البرمجيات المملوكة المقارنة."
+        }
+      }
     },
     {
       "name": "billion USD",
@@ -919,31 +3087,137 @@
       "description": "the own columns of the table of the proprietary software solutions",
       "from": "proprietary software solution",
       "verb": "has a",
-      "to": "table column"
+      "to": "table column",
+      "translations": {
+        "de": {
+          "name": "Spalten der Lösungen gegen proprietäre Software",
+          "description": "die eigenen Spalten der Tabelle der Lösungen gegen proprietäre Software"
+        },
+        "it": {
+          "name": "colonne delle soluzioni al software proprietario",
+          "description": "le colonne proprie della tabella delle soluzioni al software proprietario"
+        },
+        "fr": {
+          "name": "colonnes des solutions au logiciel propriétaire",
+          "description": "les colonnes propres du tableau des solutions au logiciel propriétaire"
+        },
+        "es": {
+          "name": "columnas de las soluciones al software propietario",
+          "description": "las columnas propias de la tabla de las soluciones al software propietario"
+        },
+        "zh": {
+          "name": "专有软件解决方案列",
+          "description": "专有软件解决方案表格的专属列"
+        },
+        "ar": {
+          "name": "أعمدة حلول البرمجيات المملوكة",
+          "description": "الأعمدة الخاصة بجدول حلول البرمجيات المملوكة"
+        }
+      }
     },
     {
       "name": "proprietary software solution columns solution",
       "from": "proprietary software solution columns",
       "verb": "has a",
-      "to": "solution"
+      "to": "solution",
+      "translations": {
+        "de": {
+          "name": "Spalte Lösung der Lösungen gegen proprietäre Software"
+        },
+        "it": {
+          "name": "colonna soluzione delle soluzioni al software proprietario"
+        },
+        "fr": {
+          "name": "colonne solution des solutions au logiciel propriétaire"
+        },
+        "es": {
+          "name": "columna solución de las soluciones al software propietario"
+        },
+        "zh": {
+          "name": "专有软件解决方案的解决方案列"
+        },
+        "ar": {
+          "name": "عمود الحل لحلول البرمجيات المملوكة"
+        }
+      }
     },
     {
       "name": "proprietary software solution columns loss reduction",
       "from": "proprietary software solution columns",
       "verb": "has a",
-      "to": "loss reduction in percent"
+      "to": "loss reduction in percent",
+      "translations": {
+        "de": {
+          "name": "Spalte Verlustreduktion der Lösungen gegen proprietäre Software"
+        },
+        "it": {
+          "name": "colonna riduzione della perdita delle soluzioni al software proprietario"
+        },
+        "fr": {
+          "name": "colonne réduction de la perte des solutions au logiciel propriétaire"
+        },
+        "es": {
+          "name": "columna reducción de la pérdida de las soluciones al software propietario"
+        },
+        "zh": {
+          "name": "专有软件解决方案的损失削减列"
+        },
+        "ar": {
+          "name": "عمود تخفيض الخسارة لحلول البرمجيات المملوكة"
+        }
+      }
     },
     {
       "name": "proprietary software solution columns potential gain in htp",
       "from": "proprietary software solution columns",
       "verb": "has a",
-      "to": "potential gain in htp"
+      "to": "potential gain in htp",
+      "translations": {
+        "de": {
+          "name": "Spalte potenzieller Gewinn in htp der Lösungen gegen proprietäre Software"
+        },
+        "it": {
+          "name": "colonna guadagno potenziale in htp delle soluzioni al software proprietario"
+        },
+        "fr": {
+          "name": "colonne gain potentiel en htp des solutions au logiciel propriétaire"
+        },
+        "es": {
+          "name": "columna ganancia potencial en htp de las soluciones al software propietario"
+        },
+        "zh": {
+          "name": "专有软件解决方案的以 htp 计潜在增益列"
+        },
+        "ar": {
+          "name": "عمود الكسب المحتمل بـ htp لحلول البرمجيات المملوكة"
+        }
+      }
     },
     {
       "name": "proprietary software solution columns initial effort",
       "from": "proprietary software solution columns",
       "verb": "has a",
-      "to": "initial effort in person year"
+      "to": "initial effort in person year",
+      "translations": {
+        "de": {
+          "name": "Spalte Anfangsaufwand der Lösungen gegen proprietäre Software"
+        },
+        "it": {
+          "name": "colonna sforzo iniziale delle soluzioni al software proprietario"
+        },
+        "fr": {
+          "name": "colonne effort initial des solutions au logiciel propriétaire"
+        },
+        "es": {
+          "name": "columna esfuerzo inicial de las soluciones al software propietario"
+        },
+        "zh": {
+          "name": "专有软件解决方案的初始工作量列"
+        },
+        "ar": {
+          "name": "عمود الجهد الأولي لحلول البرمجيات المملوكة"
+        }
+      }
     },
     {
       "from": "proprietary software solution columns loss reduction",
@@ -970,13 +3244,59 @@
       "description": "the own default sorting of the table of the proprietary software solutions, the biggest potential gain on top",
       "from": "proprietary software solution",
       "verb": "has a",
-      "to": "table sort"
+      "to": "table sort",
+      "translations": {
+        "de": {
+          "name": "Sortierung der Lösungen gegen proprietäre Software",
+          "description": "die eigene Standardsortierung der Tabelle der Lösungen gegen proprietäre Software, der größte potenzielle Gewinn oben"
+        },
+        "it": {
+          "name": "ordinamento delle soluzioni al software proprietario",
+          "description": "l'ordinamento predefinito proprio della tabella delle soluzioni al software proprietario, il guadagno potenziale maggiore in alto"
+        },
+        "fr": {
+          "name": "tri des solutions au logiciel propriétaire",
+          "description": "le tri par défaut propre au tableau des solutions au logiciel propriétaire, le plus grand gain potentiel en haut"
+        },
+        "es": {
+          "name": "ordenación de las soluciones al software propietario",
+          "description": "la ordenación predeterminada propia de la tabla de las soluciones al software propietario, la mayor ganancia potencial arriba"
+        },
+        "zh": {
+          "name": "专有软件解决方案排序",
+          "description": "专有软件解决方案表格的专属默认排序，最大的潜在增益排在最上方"
+        },
+        "ar": {
+          "name": "فرز حلول البرمجيات المملوكة",
+          "description": "الفرز الافتراضي الخاص بجدول حلول البرمجيات المملوكة، والكسب المحتمل الأكبر في الأعلى"
+        }
+      }
     },
     {
       "name": "proprietary software solution sort numeric descending of potential gain in htp",
       "from": "proprietary software solution sort",
       "verb": "has a",
-      "to": "numeric descending of potential gain in htp"
+      "to": "numeric descending of potential gain in htp",
+      "translations": {
+        "de": {
+          "name": "Sortierung der Lösungen gegen proprietäre Software numerisch absteigend nach potenziellem Gewinn in htp"
+        },
+        "it": {
+          "name": "ordinamento delle soluzioni al software proprietario numerico decrescente per guadagno potenziale in htp"
+        },
+        "fr": {
+          "name": "tri des solutions au logiciel propriétaire numérique décroissant selon le gain potentiel en htp"
+        },
+        "es": {
+          "name": "ordenación de las soluciones al software propietario numérica descendente por ganancia potencial en htp"
+        },
+        "zh": {
+          "name": "专有软件解决方案按以 htp 计潜在增益数值降序排序"
+        },
+        "ar": {
+          "name": "فرز تنازلي رقمي لحلول البرمجيات المملوكة حسب الكسب المحتمل بـ htp"
+        }
+      }
     }
   ],
   "formulas": [
@@ -1034,62 +3354,374 @@
     {
       "name": "Blind et al. 2021",
       "description": "Blind et al. (2021) The impact of Open Source Software and Hardware on technological independence, competitiveness and innovation in the EU economy",
-      "url": "https://digital-strategy.ec.europa.eu/en/library/study-about-impact-open-source-software-and-hardware-technological-independence-competitiveness-and"
+      "url": "https://digital-strategy.ec.europa.eu/en/library/study-about-impact-open-source-software-and-hardware-technological-independence-competitiveness-and",
+      "translations": {
+        "de": {
+          "name": "Blind et al. 2021",
+          "description": "Blind et al. (2021) The impact of Open Source Software and Hardware on technological independence, competitiveness and innovation in the EU economy"
+        },
+        "it": {
+          "name": "Blind et al. 2021",
+          "description": "Blind et al. (2021) The impact of Open Source Software and Hardware on technological independence, competitiveness and innovation in the EU economy"
+        },
+        "fr": {
+          "name": "Blind et al. 2021",
+          "description": "Blind et al. (2021) The impact of Open Source Software and Hardware on technological independence, competitiveness and innovation in the EU economy"
+        },
+        "es": {
+          "name": "Blind et al. 2021",
+          "description": "Blind et al. (2021) The impact of Open Source Software and Hardware on technological independence, competitiveness and innovation in the EU economy"
+        },
+        "zh": {
+          "name": "Blind et al. 2021",
+          "description": "Blind et al. (2021) The impact of Open Source Software and Hardware on technological independence, competitiveness and innovation in the EU economy"
+        },
+        "ar": {
+          "name": "Blind et al. 2021",
+          "description": "Blind et al. (2021) The impact of Open Source Software and Hardware on technological independence, competitiveness and innovation in the EU economy"
+        }
+      }
     },
     {
       "name": "CSRB 2024",
       "description": "CSRB (2024) Review of the Summer 2023 Microsoft Exchange Online Intrusion",
-      "url": "https://www.cisa.gov/sites/default/files/2025-03/CSRBReviewOfTheSummer2023MEOIntrusion508.pdf"
+      "url": "https://www.cisa.gov/sites/default/files/2025-03/CSRBReviewOfTheSummer2023MEOIntrusion508.pdf",
+      "translations": {
+        "de": {
+          "name": "CSRB 2024",
+          "description": "CSRB (2024) Review of the Summer 2023 Microsoft Exchange Online Intrusion"
+        },
+        "it": {
+          "name": "CSRB 2024",
+          "description": "CSRB (2024) Review of the Summer 2023 Microsoft Exchange Online Intrusion"
+        },
+        "fr": {
+          "name": "CSRB 2024",
+          "description": "CSRB (2024) Review of the Summer 2023 Microsoft Exchange Online Intrusion"
+        },
+        "es": {
+          "name": "CSRB 2024",
+          "description": "CSRB (2024) Review of the Summer 2023 Microsoft Exchange Online Intrusion"
+        },
+        "zh": {
+          "name": "CSRB 2024",
+          "description": "CSRB (2024) Review of the Summer 2023 Microsoft Exchange Online Intrusion"
+        },
+        "ar": {
+          "name": "CSRB 2024",
+          "description": "CSRB (2024) Review of the Summer 2023 Microsoft Exchange Online Intrusion"
+        }
+      }
     },
     {
       "name": "Data Act 2023",
       "description": "Data Act (2023) Regulation (EU) 2023/2854, Article 29",
-      "url": "https://eur-lex.europa.eu/eli/reg/2023/2854/oj"
+      "url": "https://eur-lex.europa.eu/eli/reg/2023/2854/oj",
+      "translations": {
+        "de": {
+          "name": "Data Act 2023",
+          "description": "Data Act (2023) Verordnung (EU) 2023/2854, Artikel 29"
+        },
+        "it": {
+          "name": "Data Act 2023",
+          "description": "Data Act (2023) Regolamento (UE) 2023/2854, articolo 29"
+        },
+        "fr": {
+          "name": "Data Act 2023",
+          "description": "Data Act (2023) Règlement (UE) 2023/2854, article 29"
+        },
+        "es": {
+          "name": "Data Act 2023",
+          "description": "Data Act (2023) Reglamento (UE) 2023/2854, artículo 29"
+        },
+        "zh": {
+          "name": "Data Act 2023",
+          "description": "Data Act (2023) 欧盟第 2023/2854 号条例，第 29 条"
+        },
+        "ar": {
+          "name": "Data Act 2023",
+          "description": "Data Act (2023) اللائحة (الاتحاد الأوروبي) 2023/2854، المادة 29"
+        }
+      }
     },
     {
       "name": "Ecodesign Regulation 2023",
       "description": "Ecodesign Regulation (2023) Commission Regulation (EU) 2023/1670 on ecodesign requirements for smartphones and tablets",
-      "url": "https://eur-lex.europa.eu/eli/reg/2023/1670/oj/eng"
+      "url": "https://eur-lex.europa.eu/eli/reg/2023/1670/oj/eng",
+      "translations": {
+        "de": {
+          "name": "Ecodesign Regulation 2023",
+          "description": "Ecodesign Regulation (2023) Verordnung (EU) 2023/1670 der Kommission über Ökodesign-Anforderungen an Smartphones und Tablets"
+        },
+        "it": {
+          "name": "Ecodesign Regulation 2023",
+          "description": "Ecodesign Regulation (2023) Regolamento (UE) 2023/1670 della Commissione sulle specifiche di progettazione ecocompatibile per smartphone e tablet"
+        },
+        "fr": {
+          "name": "Ecodesign Regulation 2023",
+          "description": "Ecodesign Regulation (2023) Règlement (UE) 2023/1670 de la Commission relatif aux exigences d'écoconception applicables aux smartphones et aux tablettes"
+        },
+        "es": {
+          "name": "Ecodesign Regulation 2023",
+          "description": "Ecodesign Regulation (2023) Reglamento (UE) 2023/1670 de la Comisión sobre los requisitos de diseño ecológico para teléfonos inteligentes y tabletas"
+        },
+        "zh": {
+          "name": "Ecodesign Regulation 2023",
+          "description": "Ecodesign Regulation (2023) 欧盟委员会第 2023/1670 号条例，关于智能手机和平板电脑的生态设计要求"
+        },
+        "ar": {
+          "name": "Ecodesign Regulation 2023",
+          "description": "Ecodesign Regulation (2023) لائحة المفوضية (الاتحاد الأوروبي) 2023/1670 بشأن متطلبات التصميم البيئي للهواتف الذكية والأجهزة اللوحية"
+        }
+      }
     },
     {
       "name": "Elyan 2012",
       "description": "Elyan (2012) Munich économise 11 millions d'euros en passant à Linux, Le Monde Informatique",
-      "url": "https://www.lemondeinformatique.fr/actualites/lire-munich-economise-11-millions-d-euros-en-passant-a-linux-51432.html"
+      "url": "https://www.lemondeinformatique.fr/actualites/lire-munich-economise-11-millions-d-euros-en-passant-a-linux-51432.html",
+      "translations": {
+        "de": {
+          "name": "Elyan 2012",
+          "description": "Elyan (2012) Munich économise 11 millions d'euros en passant à Linux, Le Monde Informatique"
+        },
+        "it": {
+          "name": "Elyan 2012",
+          "description": "Elyan (2012) Munich économise 11 millions d'euros en passant à Linux, Le Monde Informatique"
+        },
+        "fr": {
+          "name": "Elyan 2012",
+          "description": "Elyan (2012) Munich économise 11 millions d'euros en passant à Linux, Le Monde Informatique"
+        },
+        "es": {
+          "name": "Elyan 2012",
+          "description": "Elyan (2012) Munich économise 11 millions d'euros en passant à Linux, Le Monde Informatique"
+        },
+        "zh": {
+          "name": "Elyan 2012",
+          "description": "Elyan (2012) Munich économise 11 millions d'euros en passant à Linux, Le Monde Informatique"
+        },
+        "ar": {
+          "name": "Elyan 2012",
+          "description": "Elyan (2012) Munich économise 11 millions d'euros en passant à Linux, Le Monde Informatique"
+        }
+      }
     },
     {
       "name": "European Commission 2020",
       "description": "European Commission (2020) Open Source Software Strategy 2020-2023 Think Open, C(2020) 7149",
-      "url": "https://commission.europa.eu/departments/informatics/open-source-software-strategy_en"
+      "url": "https://commission.europa.eu/departments/informatics/open-source-software-strategy_en",
+      "translations": {
+        "de": {
+          "name": "European Commission 2020",
+          "description": "Europäische Kommission (2020) Open Source Software Strategy 2020-2023 Think Open, C(2020) 7149"
+        },
+        "it": {
+          "name": "European Commission 2020",
+          "description": "Commissione europea (2020) Open Source Software Strategy 2020-2023 Think Open, C(2020) 7149"
+        },
+        "fr": {
+          "name": "European Commission 2020",
+          "description": "Commission européenne (2020) Open Source Software Strategy 2020-2023 Think Open, C(2020) 7149"
+        },
+        "es": {
+          "name": "European Commission 2020",
+          "description": "Comisión Europea (2020) Open Source Software Strategy 2020-2023 Think Open, C(2020) 7149"
+        },
+        "zh": {
+          "name": "European Commission 2020",
+          "description": "欧盟委员会（2020）Open Source Software Strategy 2020-2023 Think Open，C(2020) 7149"
+        },
+        "ar": {
+          "name": "European Commission 2020",
+          "description": "المفوضية الأوروبية (2020) Open Source Software Strategy 2020-2023 Think Open، C(2020) 7149"
+        }
+      }
     },
     {
       "name": "Interoperable Europe Act 2024",
       "description": "Interoperable Europe Act (2024) Regulation (EU) 2024/903 on a high level of public sector interoperability",
-      "url": "https://eur-lex.europa.eu/eli/reg/2024/903/oj"
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/903/oj",
+      "translations": {
+        "de": {
+          "name": "Interoperable Europe Act 2024",
+          "description": "Interoperable Europe Act (2024) Verordnung (EU) 2024/903 über ein hohes Maß an Interoperabilität des öffentlichen Sektors"
+        },
+        "it": {
+          "name": "Interoperable Europe Act 2024",
+          "description": "Interoperable Europe Act (2024) Regolamento (UE) 2024/903 su un livello elevato di interoperabilità del settore pubblico"
+        },
+        "fr": {
+          "name": "Interoperable Europe Act 2024",
+          "description": "Interoperable Europe Act (2024) Règlement (UE) 2024/903 relatif à un niveau élevé d'interopérabilité du secteur public"
+        },
+        "es": {
+          "name": "Interoperable Europe Act 2024",
+          "description": "Interoperable Europe Act (2024) Reglamento (UE) 2024/903 sobre un alto nivel de interoperabilidad del sector público"
+        },
+        "zh": {
+          "name": "Interoperable Europe Act 2024",
+          "description": "Interoperable Europe Act (2024) 欧盟第 2024/903 号条例，关于公共部门的高水平互操作性"
+        },
+        "ar": {
+          "name": "Interoperable Europe Act 2024",
+          "description": "Interoperable Europe Act (2024) اللائحة (الاتحاد الأوروبي) 2024/903 بشأن مستوى عالٍ من قابلية التشغيل البيني في القطاع العام"
+        }
+      }
     },
     {
       "name": "OMB 2016",
       "description": "OMB (2016) Federal Source Code Policy, Memorandum M-16-21",
-      "url": "https://trumpwhitehouse.archives.gov/sites/whitehouse.gov/files/omb/memoranda/2016/m_16_21.pdf"
+      "url": "https://trumpwhitehouse.archives.gov/sites/whitehouse.gov/files/omb/memoranda/2016/m_16_21.pdf",
+      "translations": {
+        "de": {
+          "name": "OMB 2016",
+          "description": "OMB (2016) Federal Source Code Policy, Memorandum M-16-21"
+        },
+        "it": {
+          "name": "OMB 2016",
+          "description": "OMB (2016) Federal Source Code Policy, memorandum M-16-21"
+        },
+        "fr": {
+          "name": "OMB 2016",
+          "description": "OMB (2016) Federal Source Code Policy, mémorandum M-16-21"
+        },
+        "es": {
+          "name": "OMB 2016",
+          "description": "OMB (2016) Federal Source Code Policy, memorando M-16-21"
+        },
+        "zh": {
+          "name": "OMB 2016",
+          "description": "OMB (2016) Federal Source Code Policy，备忘录 M-16-21"
+        },
+        "ar": {
+          "name": "OMB 2016",
+          "description": "OMB (2016) Federal Source Code Policy، المذكرة M-16-21"
+        }
+      }
     },
     {
       "name": "Open Source Observatory 2025",
       "description": "Open Source Observatory (2025) Funding open source: case study Sovereign Tech Fund",
-      "url": "https://interoperable-europe.ec.europa.eu/collection/open-source-observatory-osor/document/funding-open-source-case-study-sovereign-tech-fund"
+      "url": "https://interoperable-europe.ec.europa.eu/collection/open-source-observatory-osor/document/funding-open-source-case-study-sovereign-tech-fund",
+      "translations": {
+        "de": {
+          "name": "Open Source Observatory 2025",
+          "description": "Open Source Observatory (2025) Funding open source: case study Sovereign Tech Fund"
+        },
+        "it": {
+          "name": "Open Source Observatory 2025",
+          "description": "Open Source Observatory (2025) Funding open source: case study Sovereign Tech Fund"
+        },
+        "fr": {
+          "name": "Open Source Observatory 2025",
+          "description": "Open Source Observatory (2025) Funding open source: case study Sovereign Tech Fund"
+        },
+        "es": {
+          "name": "Open Source Observatory 2025",
+          "description": "Open Source Observatory (2025) Funding open source: case study Sovereign Tech Fund"
+        },
+        "zh": {
+          "name": "Open Source Observatory 2025",
+          "description": "Open Source Observatory (2025) Funding open source: case study Sovereign Tech Fund"
+        },
+        "ar": {
+          "name": "Open Source Observatory 2025",
+          "description": "Open Source Observatory (2025) Funding open source: case study Sovereign Tech Fund"
+        }
+      }
     },
     {
       "name": "State government of Schleswig-Holstein 2025",
       "description": "State government of Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich",
-      "url": "https://www.schleswig-holstein.de/DE/landesregierung/ministerien-behoerden/I/_startseite/Artikel2025/IV/251204_cds_digitale_souveraenitaet"
+      "url": "https://www.schleswig-holstein.de/DE/landesregierung/ministerien-behoerden/I/_startseite/Artikel2025/IV/251204_cds_digitale_souveraenitaet",
+      "translations": {
+        "de": {
+          "name": "State government of Schleswig-Holstein 2025",
+          "description": "Landesregierung Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich"
+        },
+        "it": {
+          "name": "State government of Schleswig-Holstein 2025",
+          "description": "Governo del Land Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich"
+        },
+        "fr": {
+          "name": "State government of Schleswig-Holstein 2025",
+          "description": "Gouvernement du Land de Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich"
+        },
+        "es": {
+          "name": "State government of Schleswig-Holstein 2025",
+          "description": "Gobierno del estado federado de Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich"
+        },
+        "zh": {
+          "name": "State government of Schleswig-Holstein 2025",
+          "description": "石勒苏益格-荷尔斯泰因州政府（2025）Digitale Souveränität ist möglich und wirtschaftlich"
+        },
+        "ar": {
+          "name": "State government of Schleswig-Holstein 2025",
+          "description": "حكومة ولاية شليسفيغ هولشتاين (2025) Digitale Souveränität ist möglich und wirtschaftlich"
+        }
+      }
     },
     {
       "name": "Swiss Federal Chancellery 2024",
       "description": "Swiss Federal Chancellery (2024) Open source software, Article 9 EMBA/EMOTA",
-      "url": "https://www.bk.admin.ch/en/open-source-software-oss-2"
+      "url": "https://www.bk.admin.ch/en/open-source-software-oss-2",
+      "translations": {
+        "de": {
+          "name": "Swiss Federal Chancellery 2024",
+          "description": "Schweizerische Bundeskanzlei (2024) Open source software, Artikel 9 EMBA/EMOTA"
+        },
+        "it": {
+          "name": "Swiss Federal Chancellery 2024",
+          "description": "Cancelleria federale svizzera (2024) Open source software, articolo 9 EMBA/EMOTA"
+        },
+        "fr": {
+          "name": "Swiss Federal Chancellery 2024",
+          "description": "Chancellerie fédérale suisse (2024) Open source software, article 9 EMBA/EMOTA"
+        },
+        "es": {
+          "name": "Swiss Federal Chancellery 2024",
+          "description": "Cancillería Federal de Suiza (2024) Open source software, artículo 9 EMBA/EMOTA"
+        },
+        "zh": {
+          "name": "Swiss Federal Chancellery 2024",
+          "description": "瑞士联邦办公厅（2024）Open source software，第 9 条 EMBA/EMOTA"
+        },
+        "ar": {
+          "name": "Swiss Federal Chancellery 2024",
+          "description": "المستشارية الاتحادية السويسرية (2024) Open source software، المادة 9 EMBA/EMOTA"
+        }
+      }
     },
     {
       "name": "UK Cabinet Office 2014",
       "description": "UK Cabinet Office (2014) Open document formats selected to meet user needs",
-      "url": "https://www.gov.uk/government/news/open-document-formats-selected-to-meet-user-needs"
+      "url": "https://www.gov.uk/government/news/open-document-formats-selected-to-meet-user-needs",
+      "translations": {
+        "de": {
+          "name": "UK Cabinet Office 2014",
+          "description": "Cabinet Office des Vereinigten Königreichs (2014) Open document formats selected to meet user needs"
+        },
+        "it": {
+          "name": "UK Cabinet Office 2014",
+          "description": "Cabinet Office del Regno Unito (2014) Open document formats selected to meet user needs"
+        },
+        "fr": {
+          "name": "UK Cabinet Office 2014",
+          "description": "Cabinet Office du Royaume-Uni (2014) Open document formats selected to meet user needs"
+        },
+        "es": {
+          "name": "UK Cabinet Office 2014",
+          "description": "Cabinet Office del Reino Unido (2014) Open document formats selected to meet user needs"
+        },
+        "zh": {
+          "name": "UK Cabinet Office 2014",
+          "description": "英国内阁办公室（2014）Open document formats selected to meet user needs"
+        },
+        "ar": {
+          "name": "UK Cabinet Office 2014",
+          "description": "مكتب مجلس الوزراء البريطاني (2014) Open document formats selected to meet user needs"
+        }
+      }
     }
   ],
   "values": [

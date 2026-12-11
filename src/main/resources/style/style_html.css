@@ -314,6 +314,13 @@ body {
     margin: 0;
 }
 
+/* the rest of the search text below the search field of the start page, smaller because it only explains the limits */
+.search-hint-section {
+    width: 60%; /* As wide as the search section above */
+    font-size: 0.85rem;
+    margin: 0;
+}
+
 /* signup and login section */
 .cta-section {
     width: 50%; /* Sets the container for the logo to 60% of the screen width */

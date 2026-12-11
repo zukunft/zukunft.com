@@ -76,6 +76,8 @@ class user_tests
     // dummy pod secrets of the unit test, no real secret (see server_guard::is_frontend_call)
     const string POD_SECRET = 'system test dummy pod secret';
     const string POD_SECRET_OTHER = 'system test other dummy pod secret';
+    // the api of another server, which never gets the pod secret (see rest_call::frontend_headers)
+    const string URL_OTHER_SERVER = 'https://system-test.example.com/api/';
 
     function run(test_cleanup $t): void
     {
@@ -803,14 +805,19 @@ class user_tests
         $t->assert_false($test_name, server_guard::is_frontend_call('', '', true));
 
         $test_name = 'the own frontend sends the pod secret and the visitor with each api call';
-        $headers = rest_call::frontend_headers(self::POD_SECRET, users::TEST_USER_ID);
+        $headers = rest_call::frontend_headers(THIS_URL, self::POD_SECRET, users::TEST_USER_ID);
         $expected = [
             api::POD_SECRET_HEADER . ': ' . self::POD_SECRET,
             api::POD_USER_HEADER . ': ' . users::TEST_USER_ID
         ];
         $t->assert($test_name, $headers, $expected);
         $test_name = '... but nothing on a pod without pod secret';
-        $t->assert($test_name, rest_call::frontend_headers('', users::TEST_USER_ID), []);
+        $headers = rest_call::frontend_headers(THIS_URL, '', users::TEST_USER_ID);
+        $t->assert($test_name, $headers, []);
+        // negative: e.g. a call of the api of another pod never gets the secret of this pod
+        $test_name = '... and nothing to another server';
+        $headers = rest_call::frontend_headers(self::URL_OTHER_SERVER, self::POD_SECRET, users::TEST_USER_ID);
+        $t->assert($test_name, $headers, []);
 
 
         $t->subheader($ts . 'profile privilege escalation');

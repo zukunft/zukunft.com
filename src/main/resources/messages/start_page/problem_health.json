@@ -12,7 +12,27 @@
       "name": "health"
     },
     {
-      "name": "happiness"
+      "name": "happiness",
+      "translations": {
+        "de": {
+          "name": "Glück"
+        },
+        "it": {
+          "name": "felicità"
+        },
+        "fr": {
+          "name": "bonheur"
+        },
+        "es": {
+          "name": "felicidad"
+        },
+        "zh": {
+          "name": "幸福"
+        },
+        "ar": {
+          "name": "سعادة"
+        }
+      }
     },
     {
       "name": "factor"
@@ -135,13 +155,59 @@
       "description": "a factor that people name as important for their happiness",
       "from": "factor",
       "verb": "of",
-      "to": "happiness"
+      "to": "happiness",
+      "translations": {
+        "de": {
+          "name": "Glücksfaktor",
+          "description": "ein Faktor, den Menschen als wichtig für ihr Glück nennen"
+        },
+        "it": {
+          "name": "fattore di felicità",
+          "description": "un fattore che le persone indicano come importante per la propria felicità"
+        },
+        "fr": {
+          "name": "facteur de bonheur",
+          "description": "un facteur que les gens citent comme important pour leur bonheur"
+        },
+        "es": {
+          "name": "factor de felicidad",
+          "description": "un factor que las personas mencionan como importante para su felicidad"
+        },
+        "zh": {
+          "name": "幸福因素",
+          "description": "人们认为对自己的幸福很重要的一个因素"
+        },
+        "ar": {
+          "name": "عامل السعادة",
+          "description": "عامل يذكره الناس على أنه مهم لسعادتهم"
+        }
+      }
     },
     {
       "name": "economic capacity",
       "from": "capacity",
       "verb": "can be",
-      "to": "economic"
+      "to": "economic",
+      "translations": {
+        "de": {
+          "name": "wirtschaftliche Leistungsfähigkeit"
+        },
+        "it": {
+          "name": "capacità economica"
+        },
+        "fr": {
+          "name": "capacité économique"
+        },
+        "es": {
+          "name": "capacidad económica"
+        },
+        "zh": {
+          "name": "经济能力"
+        },
+        "ar": {
+          "name": "القدرة الاقتصادية"
+        }
+      }
     },
     {
       "name": "health taxes",
@@ -264,7 +330,33 @@
       "description": "the share of the potential loss that the solution avoids, the share of the household income up to which the health taxes are linked to the economic capacity",
       "expression": "\"loss reduction\",\"percent\" = \"health taxes\",\"economic capacity\"",
       "latex": "r = c",
-      "assigned_word": "economic capacity"
+      "assigned_word": "economic capacity",
+      "translations": {
+        "de": {
+          "name": "Verlustreduktion durch Gesundheitssteuern",
+          "description": "der Anteil des potenziellen Verlusts, den die Lösung vermeidet, der Anteil des Haushaltseinkommens, bis zu dem die Gesundheitssteuern an die wirtschaftliche Leistungsfähigkeit gekoppelt sind"
+        },
+        "it": {
+          "name": "riduzione della perdita tramite imposte sanitarie",
+          "description": "la quota della perdita potenziale che la soluzione evita, la quota del reddito familiare fino alla quale le imposte sanitarie sono legate alla capacità economica"
+        },
+        "fr": {
+          "name": "réduction de la perte par les impôts de santé",
+          "description": "la part de la perte potentielle que la solution évite, la part du revenu du ménage jusqu'à laquelle les impôts de santé sont liés à la capacité économique"
+        },
+        "es": {
+          "name": "reducción de la pérdida mediante los impuestos sanitarios",
+          "description": "la proporción de la pérdida potencial que evita la solución, la proporción de los ingresos del hogar hasta la que los impuestos sanitarios están vinculados a la capacidad económica"
+        },
+        "zh": {
+          "name": "通过健康税实现的损失削减",
+          "description": "该解决方案所避免的潜在损失份额，即家庭收入中健康税与经济能力挂钩的份额上限"
+        },
+        "ar": {
+          "name": "تخفيض الخسارة عبر الضرائب الصحية",
+          "description": "حصة الخسارة المحتملة التي يتجنبها الحل، أي حصة دخل الأسرة التي تبقى الضرائب الصحية حتى بلوغها مرتبطة بالقدرة الاقتصادية"
+        }
+      }
     },
     {
       "name": "long run damage share of the GDP",
@@ -305,13 +397,65 @@
   "sources": [
     {
       "name": "SINUS/YouGov (2024) happiness survey",
-      "description": "SINUS/YouGov (2024): survey cited by the concept paper section 8, in which regularly around 50 percent of the population name health as the most important factor for happiness."
+      "description": "SINUS/YouGov (2024): survey cited by the concept paper section 8, in which regularly around 50 percent of the population name health as the most important factor for happiness.",
+      "translations": {
+        "de": {
+          "name": "SINUS/YouGov (2024) happiness survey",
+          "description": "SINUS/YouGov (2024): im Konzeptpapier Abschnitt 8 zitierte Umfrage, in der regelmäßig rund 50 Prozent der Bevölkerung die Gesundheit als wichtigsten Faktor für das Glück nennen."
+        },
+        "it": {
+          "name": "SINUS/YouGov (2024) happiness survey",
+          "description": "SINUS/YouGov (2024): sondaggio citato dal documento concettuale, sezione 8, in cui regolarmente circa il 50 per cento della popolazione indica la salute come il fattore più importante per la felicità."
+        },
+        "fr": {
+          "name": "SINUS/YouGov (2024) happiness survey",
+          "description": "SINUS/YouGov (2024) : enquête citée par la note conceptuelle, section 8, dans laquelle environ 50 pour cent de la population citent régulièrement la santé comme le facteur le plus important pour le bonheur."
+        },
+        "es": {
+          "name": "SINUS/YouGov (2024) happiness survey",
+          "description": "SINUS/YouGov (2024): encuesta citada por el documento conceptual, sección 8, en la que regularmente alrededor del 50 por ciento de la población menciona la salud como el factor más importante para la felicidad."
+        },
+        "zh": {
+          "name": "SINUS/YouGov (2024) happiness survey",
+          "description": "SINUS/YouGov (2024)：概念文件第 8 节引用的调查，在该调查中通常约有 50% 的人口将健康列为幸福最重要的因素。"
+        },
+        "ar": {
+          "name": "SINUS/YouGov (2024) happiness survey",
+          "description": "SINUS/YouGov (2024): استطلاع تستشهد به الورقة المفاهيمية في القسم 8، يذكر فيه نحو 50 في المئة من السكان بانتظام الصحة بوصفها أهم عامل للسعادة."
+        }
+      }
     },
     {
       "name": "Bloom, Canning & Sevilla (2004)",
       "description": "Bloom, D. E., Canning, D. & Sevilla, J. (2004): The Effect of Health on Economic Growth: A Production Function Approach. World Development, 32(1), 1-13.",
       "doi": "10.1016/j.worlddev.2003.07.002",
-      "type": "PDF"
+      "type": "PDF",
+      "translations": {
+        "de": {
+          "name": "Bloom, Canning & Sevilla (2004)",
+          "description": "Bloom, D. E., Canning, D. und Sevilla, J. (2004): The Effect of Health on Economic Growth: A Production Function Approach. World Development, 32(1), 1-13."
+        },
+        "it": {
+          "name": "Bloom, Canning & Sevilla (2004)",
+          "description": "Bloom, D. E., Canning, D. e Sevilla, J. (2004): The Effect of Health on Economic Growth: A Production Function Approach. World Development, 32(1), 1-13."
+        },
+        "fr": {
+          "name": "Bloom, Canning & Sevilla (2004)",
+          "description": "Bloom, D. E., Canning, D. et Sevilla, J. (2004) : The Effect of Health on Economic Growth: A Production Function Approach. World Development, 32(1), 1-13."
+        },
+        "es": {
+          "name": "Bloom, Canning & Sevilla (2004)",
+          "description": "Bloom, D. E., Canning, D. y Sevilla, J. (2004): The Effect of Health on Economic Growth: A Production Function Approach. World Development, 32(1), 1-13."
+        },
+        "zh": {
+          "name": "Bloom, Canning & Sevilla (2004)",
+          "description": "Bloom, D. E.、Canning, D. 和 Sevilla, J. (2004)：The Effect of Health on Economic Growth: A Production Function Approach。World Development, 32(1), 1-13。"
+        },
+        "ar": {
+          "name": "Bloom, Canning & Sevilla (2004)",
+          "description": "Bloom, D. E. وCanning, D. وSevilla, J. (2004): The Effect of Health on Economic Growth: A Production Function Approach. World Development, 32(1), 1-13."
+        }
+      }
     },
     {
       "name": "IMF World Economic Outlook 2024"

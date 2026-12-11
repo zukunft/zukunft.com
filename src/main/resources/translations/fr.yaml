@@ -1825,6 +1825,7 @@ messages:
   "could not write the file \"z$VarFileName$z\"": "impossible d'écrire le fichier \"z$VarFileName$z\""
   "could not read the file \"z$VarFileName$z\"": "impossible de lire le fichier \"z$VarFileName$z\""
   "could not remove the file \"z$VarFileName$z\"": "impossible de supprimer le fichier \"z$VarFileName$z\""
+  "no pinned views found in the file \"z$VarFileName$z\"": "aucune vue épinglée trouvée dans le fichier \"z$VarFileName$z\""
   "formula id is missing in the import message z$VarJsonText$z": "l'ID de la formule manque dans le message d'import z$VarJsonText$z"
   "formula JSON is missing in the import message z$VarJsonText$z": "le JSON de la formule manque dans le message d'import z$VarJsonText$z"
   "formula expression is missing in z$VarObjFormula$z": "l'expression de la formule manque dans z$VarObjFormula$z"
@@ -2387,8 +2388,8 @@ messages:
   translation_name_used: "La traduction \"z$VarObjName$z\" en z$VarLanguage$z n'est pas enregistrée, car \"z$VarObjNameCheck$z\" a déjà ce nom en z$VarLanguage$z ; veuillez utiliser un autre nom."
   # die Texte der statischen Startseite, deren englischer Text in config.yaml (startup) steht
   startup_welcome_text: "Bienvenue sur zukunft.com. Ce système open source et open data pourrait aider à éviter de mauvaises décisions grâce à des données structurées. {intro} Cette première version {version} contient déjà quelques exemples :"
-  startup_intro_link: "Découvrez pourquoi les nombres ont besoin de mots et comment zukunft.com calcule avec eux."
-  startup_search_text: "Utilisez le champ ci-dessous pour d'autres pages de mots-clés, mais ne vous attendez pas encore à une base de données complète pour le moment. Si un mot-clé est introuvable, vous pouvez l'ajouter à la base de données, p. ex. à partir de Wikipédia, de Wikidata et d'autres systèmes, afin d'utiliser davantage de données pour les processus de décision. Pour pouvoir modifier des données, vous devez vous connecter."
+  startup_intro_link: "Cliquez ici pour plus de détails."
+  startup_search_text: "Utilisez le champ ci-dessous pour d'autres pages de mots-clés. {search} Ne vous attendez pas encore à une base de données complète pour le moment. Si un mot-clé est introuvable, vous pouvez l'ajouter à la base de données, p. ex. à partir de Wikipédia, de Wikidata et d'autres systèmes, afin d'utiliser davantage de données pour les processus de décision. Pour pouvoir modifier des données, vous devez vous connecter."
   startup_login_text: "Pour pouvoir modifier des données dans cette version {version}, il faut"
   start_page_title: "zukunft.com - calculer avec des mots"
   start_page_search_placeholder: "p. ex. decision, raking, global, problem, solution ..."

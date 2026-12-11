@@ -80,6 +80,8 @@ class rest_call
     const string STATUS_START = '{"' . json_fields::API_STATUS . '":';
     // between the step of the frontend and the step that a status line of the backend names
     const string API_STEP_SEP = ': ';
+    // the parts of a url that name its server, so that the pod secret is sent only to the server of this pod
+    const array URL_SERVER_PARTS = [PHP_URL_SCHEME, PHP_URL_HOST, PHP_URL_PORT];
 
     // the step shown below the loading text of a slow page per frontend class of the api call;
     // only the class name is used to get its api route, so the classes are not included here
@@ -587,16 +589,46 @@ class rest_call
     /**
      * the headers with which the own html frontend names the visitor of an api call, because the call comes from the
      * ip of this pod without the session of the visitor (see server_guard::from_own_frontend)
+     * @param string $url the url of the api call; only a url of the server of this pod gets the headers, so that the
+     *                    secret never reaches another server
      * @param string $pod_secret the pod secret of the .env; empty for a pod without secret, which sends no header
      * @param int $usr_id the id of the visitor of the page, 0 for none, which the api ignores
      * @return array the http header lines
      */
-    static function frontend_headers(string $pod_secret, int $usr_id): array
+    static function frontend_headers(string $url, string $pod_secret, int $usr_id): array
     {
         $result = [];
-        if ($pod_secret != '') {
+        if ($pod_secret != '' and self::is_own_pod_url($url)) {
             $result[] = api::POD_SECRET_HEADER . ': ' . $pod_secret;
             $result[] = api::POD_USER_HEADER . ': ' . $usr_id;
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $url the url of an api call
+     * @return bool true if the url has the scheme, the host and the port of THIS_URL; the complete server is compared
+     *              and not the start of the url, because e.g. http://localhost would also start http://localhost.example.com
+     */
+    private static function is_own_pod_url(string $url): bool
+    {
+        $result = false;
+        // a url without a host e.g. a relative or a malformed one is never a url of this pod
+        if (parse_url($url, PHP_URL_HOST) != '') {
+            $result = self::url_server($url) === self::url_server(THIS_URL);
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $url e.g. "http://localhost/api/word/"
+     * @return array the scheme, the host and the port of the url, which name its server e.g. ["http", "localhost", null]
+     */
+    private static function url_server(string $url): array
+    {
+        $result = [];
+        foreach (self::URL_SERVER_PARTS as $part) {
+            $result[] = parse_url($url, $part);
         }
         return $result;
     }
@@ -659,7 +691,7 @@ class rest_call
         }
         // the api acts for the visitor of the page and not for the ip of this pod (see server_guard::from_own_frontend)
         $usr_id = $msg->usr?->id() ?? 0;
-        $headers = array_merge($headers, self::frontend_headers(POD_SECRET, $usr_id));
+        $headers = array_merge($headers, self::frontend_headers($url, POD_SECRET, $usr_id));
         // only a page that shows its loading text asks for the status lines of a slow call, so every other
         // call e.g. of a test gets the answer alone
         $with_status = ($ui_sys?->loading_since ?? 0) > 0;

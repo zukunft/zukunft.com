@@ -19,7 +19,33 @@
           "name": "Knowledge",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Wissen",
+          "description": "ein Bewusstsein von Tatsachen, eine Vertrautheit mit Personen und Situationen oder eine praktische Fertigkeit."
+        },
+        "it": {
+          "name": "conoscenza",
+          "description": "una consapevolezza di fatti, una familiarità con persone e situazioni oppure un'abilità pratica."
+        },
+        "fr": {
+          "name": "connaissance",
+          "description": "une conscience des faits, une familiarité avec des personnes et des situations, ou une compétence pratique."
+        },
+        "es": {
+          "name": "conocimiento",
+          "description": "una conciencia de hechos, una familiaridad con personas y situaciones o una habilidad práctica."
+        },
+        "zh": {
+          "name": "知识",
+          "description": "对事实的认识、对人物和情境的熟悉，或一项实践技能。"
+        },
+        "ar": {
+          "name": "معرفة",
+          "description": "إدراك للحقائق، أو أُلفة بالأشخاص والمواقف، أو مهارة عملية."
+        }
+      }
     },
     {
       "name": "student",
@@ -38,7 +64,33 @@
           "name": "Metacognition",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Metakognition",
+          "description": "das Bewusstsein und Verständnis der eigenen Denkprozesse; das Denken über das Denken."
+        },
+        "it": {
+          "name": "metacognizione",
+          "description": "consapevolezza e comprensione dei propri processi di pensiero; pensare al pensiero."
+        },
+        "fr": {
+          "name": "métacognition",
+          "description": "conscience et compréhension de ses propres processus de pensée ; penser sur la pensée."
+        },
+        "es": {
+          "name": "metacognición",
+          "description": "conciencia y comprensión de los propios procesos de pensamiento; pensar sobre el pensamiento."
+        },
+        "zh": {
+          "name": "元认知",
+          "description": "对自身思维过程的觉察和理解；对思维的思考。"
+        },
+        "ar": {
+          "name": "ما وراء المعرفة",
+          "description": "الوعي بعمليات التفكير الخاصة بالمرء وفهمها؛ التفكير في التفكير."
+        }
+      }
     },
     {
       "name": "constructivism",
@@ -48,7 +100,33 @@
           "name": "Constructivism_(philosophy_of_education)",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Konstruktivismus",
+          "description": "eine Lerntheorie, nach der Lernende Wissen aktiv konstruieren, statt es passiv aufzunehmen."
+        },
+        "it": {
+          "name": "costruttivismo",
+          "description": "una teoria dell'apprendimento secondo cui chi apprende costruisce attivamente la conoscenza anziché riceverla passivamente."
+        },
+        "fr": {
+          "name": "constructivisme",
+          "description": "une théorie de l'apprentissage selon laquelle les apprenants construisent activement les connaissances au lieu de les recevoir passivement."
+        },
+        "es": {
+          "name": "constructivismo",
+          "description": "una teoría del aprendizaje según la cual quienes aprenden construyen activamente el conocimiento en lugar de recibirlo pasivamente."
+        },
+        "zh": {
+          "name": "建构主义",
+          "description": "一种学习理论，认为学习者主动建构知识，而不是被动接受知识。"
+        },
+        "ar": {
+          "name": "بنائية",
+          "description": "نظرية في التعلم ترى أن المتعلمين يبنون المعرفة بنشاط بدلًا من تلقيها بشكل سلبي."
+        }
+      }
     },
     {
       "name": "ZPD",
@@ -58,7 +136,33 @@
           "name": "Zone_of_proximal_development",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "ZPD",
+          "description": "die Zone der nächsten Entwicklung: die Lücke zwischen dem, was ein Lernender ohne Hilfe kann, und dem, was er mit Anleitung kann, in der Theorie von Wygotski."
+        },
+        "it": {
+          "name": "ZSP",
+          "description": "la zona di sviluppo prossimale: il divario tra ciò che chi apprende sa fare da solo e ciò che sa fare con una guida, nella teoria di Vygotskij."
+        },
+        "fr": {
+          "name": "ZPD",
+          "description": "la zone proximale de développement : l'écart entre ce qu'un apprenant peut faire seul et ce qu'il peut faire avec un accompagnement, dans la théorie de Vygotski."
+        },
+        "es": {
+          "name": "ZDP",
+          "description": "la zona de desarrollo próximo: la distancia entre lo que un aprendiz puede hacer sin ayuda y lo que puede hacer con orientación, en la teoría de Vygotsky."
+        },
+        "zh": {
+          "name": "最近发展区",
+          "description": "最近发展区：在维果茨基的理论中，学习者独立能做到的与在指导下能做到的之间的差距。"
+        },
+        "ar": {
+          "name": "منطقة النمو الوشيك",
+          "description": "منطقة النمو الوشيك: الفجوة بين ما يستطيع المتعلم فعله دون مساعدة وما يستطيع فعله بالتوجيه، في نظرية فيغوتسكي."
+        }
+      }
     },
     {
       "name": "chunk",
@@ -68,79 +172,573 @@
           "name": "Chunking_(psychology)",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Chunk",
+          "description": "eine Informationseinheit, die so gruppiert ist, dass sie leichter im Arbeitsgedächtnis gehalten werden kann."
+        },
+        "it": {
+          "name": "chunk",
+          "description": "un'unità di informazione raggruppata in modo da poter essere mantenuta più facilmente nella memoria di lavoro."
+        },
+        "fr": {
+          "name": "chunk",
+          "description": "une unité d'information regroupée de manière à pouvoir être maintenue plus facilement en mémoire de travail."
+        },
+        "es": {
+          "name": "chunk",
+          "description": "una unidad de información agrupada para que pueda retenerse más fácilmente en la memoria de trabajo."
+        },
+        "zh": {
+          "name": "组块",
+          "description": "组合在一起的信息单元，使其更容易保持在工作记忆中。"
+        },
+        "ar": {
+          "name": "وحدة معلومات",
+          "description": "وحدة من المعلومات مجمّعة معًا بحيث يسهل الاحتفاظ بها في الذاكرة العاملة."
+        }
+      }
     },
     {
       "name": "outcome",
-      "description": "a result or effect of an action or process"
+      "description": "a result or effect of an action or process",
+      "translations": {
+        "de": {
+          "name": "Outcome",
+          "description": "ein Ergebnis oder eine Wirkung einer Handlung oder eines Prozesses"
+        },
+        "it": {
+          "name": "esito",
+          "description": "un risultato o un effetto di un'azione o di un processo"
+        },
+        "fr": {
+          "name": "issue",
+          "description": "un résultat ou un effet d'une action ou d'un processus"
+        },
+        "es": {
+          "name": "desenlace",
+          "description": "un resultado o efecto de una acción o de un proceso"
+        },
+        "zh": {
+          "name": "成果",
+          "description": "某一行动或过程的结果或效果"
+        },
+        "ar": {
+          "name": "ناتج",
+          "description": "نتيجة أو أثر لفعل أو عملية"
+        }
+      }
     },
     {
       "name": "retention",
-      "description": "the continued possession or recall of learned information"
+      "description": "the continued possession or recall of learned information",
+      "translations": {
+        "de": {
+          "name": "Retention",
+          "description": "das fortdauernde Behalten oder Abrufen gelernter Informationen"
+        },
+        "it": {
+          "name": "ritenzione",
+          "description": "il possesso continuato o il richiamo di informazioni apprese"
+        },
+        "fr": {
+          "name": "rétention",
+          "description": "la conservation durable ou le rappel d'informations apprises"
+        },
+        "es": {
+          "name": "retención",
+          "description": "la conservación continuada o el recuerdo de información aprendida"
+        },
+        "zh": {
+          "name": "保持",
+          "description": "对所学信息的持续保有或回忆"
+        },
+        "ar": {
+          "name": "احتفاظ",
+          "description": "استمرار الاحتفاظ بالمعلومات المكتسبة أو استرجاعها"
+        }
+      }
     },
     {
       "name": "performance",
-      "description": "how well a task is carried out"
+      "description": "how well a task is carried out",
+      "translations": {
+        "de": {
+          "name": "Aufgabenleistung",
+          "description": "wie gut eine Aufgabe ausgeführt wird"
+        },
+        "it": {
+          "name": "prestazione",
+          "description": "quanto bene viene svolto un compito"
+        },
+        "fr": {
+          "name": "performance",
+          "description": "dans quelle mesure une tâche est bien accomplie"
+        },
+        "es": {
+          "name": "desempeño",
+          "description": "lo bien que se realiza una tarea"
+        },
+        "zh": {
+          "name": "表现",
+          "description": "完成一项任务的好坏程度"
+        },
+        "ar": {
+          "name": "أداء",
+          "description": "مدى جودة تنفيذ مهمة ما"
+        }
+      }
     },
     {
       "name": "capacity",
-      "description": "the maximum amount that something can hold or process"
+      "description": "the maximum amount that something can hold or process",
+      "translations": {
+        "de": {
+          "name": "Kapazität",
+          "description": "die maximale Menge, die etwas aufnehmen oder verarbeiten kann"
+        },
+        "it": {
+          "name": "capacità",
+          "description": "la quantità massima che qualcosa può contenere o elaborare"
+        },
+        "fr": {
+          "name": "capacité",
+          "description": "la quantité maximale que quelque chose peut contenir ou traiter"
+        },
+        "es": {
+          "name": "capacidad",
+          "description": "la cantidad máxima que algo puede contener o procesar"
+        },
+        "zh": {
+          "name": "容量",
+          "description": "某物能够容纳或处理的最大量"
+        },
+        "ar": {
+          "name": "سعة",
+          "description": "أقصى كمية يمكن لشيء ما أن يستوعبها أو يعالجها"
+        }
+      }
     },
     {
       "name": "item",
-      "description": "a single piece of information to be learned"
+      "description": "a single piece of information to be learned",
+      "translations": {
+        "de": {
+          "name": "Item",
+          "description": "eine einzelne zu lernende Informationseinheit"
+        },
+        "it": {
+          "name": "item",
+          "description": "una singola informazione da apprendere"
+        },
+        "fr": {
+          "name": "item",
+          "description": "une information unique à apprendre"
+        },
+        "es": {
+          "name": "ítem",
+          "description": "una sola unidad de información que se debe aprender"
+        },
+        "zh": {
+          "name": "条目",
+          "description": "需要学习的单条信息"
+        },
+        "ar": {
+          "name": "بند",
+          "description": "معلومة واحدة يجب تعلمها"
+        }
+      }
     },
     {
       "name": "tutored",
-      "description": "taught individually by a tutor"
+      "description": "taught individually by a tutor",
+      "translations": {
+        "de": {
+          "name": "Einzelunterricht",
+          "description": "einzeln von einem Tutor unterrichtet"
+        },
+        "it": {
+          "name": "con tutor",
+          "description": "istruito individualmente da un tutor"
+        },
+        "fr": {
+          "name": "avec tuteur",
+          "description": "instruit individuellement par un tuteur"
+        },
+        "es": {
+          "name": "con tutor",
+          "description": "enseñado individualmente por un tutor"
+        },
+        "zh": {
+          "name": "一对一辅导",
+          "description": "由辅导老师单独授课"
+        },
+        "ar": {
+          "name": "تعليم فردي",
+          "description": "يتلقى التعليم بشكل فردي على يد مدرس خصوصي"
+        }
+      }
     },
     {
       "name": "classroom",
-      "description": "taught in a conventional class group"
+      "description": "taught in a conventional class group",
+      "translations": {
+        "de": {
+          "name": "Klassenunterricht",
+          "description": "in einer herkömmlichen Klassengruppe unterrichtet"
+        },
+        "it": {
+          "name": "in classe",
+          "description": "istruito in un gruppo classe tradizionale"
+        },
+        "fr": {
+          "name": "en classe",
+          "description": "instruit dans un groupe-classe classique"
+        },
+        "es": {
+          "name": "en el aula",
+          "description": "enseñado en un grupo de clase convencional"
+        },
+        "zh": {
+          "name": "课堂教学",
+          "description": "在常规班级中授课"
+        },
+        "ar": {
+          "name": "تعليم صفي",
+          "description": "يتلقى التعليم ضمن مجموعة صفية تقليدية"
+        }
+      }
     },
     {
       "name": "trained",
-      "description": "relating to the task on which one was trained"
+      "description": "relating to the task on which one was trained",
+      "translations": {
+        "de": {
+          "name": "trainiert",
+          "description": "bezogen auf die Aufgabe, auf die man trainiert wurde"
+        },
+        "it": {
+          "name": "addestrato",
+          "description": "relativo al compito su cui si è stati addestrati"
+        },
+        "fr": {
+          "name": "entraîné",
+          "description": "relatif à la tâche sur laquelle on a été entraîné"
+        },
+        "es": {
+          "name": "entrenado",
+          "description": "relativo a la tarea en la que uno fue entrenado"
+        },
+        "zh": {
+          "name": "已训练",
+          "description": "与接受过训练的任务相关"
+        },
+        "ar": {
+          "name": "مدرب عليه",
+          "description": "متعلق بالمهمة التي تدرّب عليها المرء"
+        }
+      }
     },
     {
       "name": "learned",
-      "description": "the number of items correctly learned"
+      "description": "the number of items correctly learned",
+      "translations": {
+        "de": {
+          "name": "gelernt",
+          "description": "die Anzahl der richtig gelernten Items"
+        },
+        "it": {
+          "name": "appreso",
+          "description": "il numero di item appresi correttamente"
+        },
+        "fr": {
+          "name": "appris",
+          "description": "le nombre d'items correctement appris"
+        },
+        "es": {
+          "name": "aprendido",
+          "description": "el número de ítems aprendidos correctamente"
+        },
+        "zh": {
+          "name": "已学会",
+          "description": "正确学会的条目数"
+        },
+        "ar": {
+          "name": "تم تعلمه",
+          "description": "عدد البنود التي تم تعلمها بشكل صحيح"
+        }
+      }
     },
     {
       "name": "recalled",
-      "description": "the number of items correctly recalled"
+      "description": "the number of items correctly recalled",
+      "translations": {
+        "de": {
+          "name": "abgerufen",
+          "description": "die Anzahl der richtig abgerufenen Items"
+        },
+        "it": {
+          "name": "ricordato",
+          "description": "il numero di item ricordati correttamente"
+        },
+        "fr": {
+          "name": "rappelé",
+          "description": "le nombre d'items correctement rappelés"
+        },
+        "es": {
+          "name": "recordado",
+          "description": "el número de ítems recordados correctamente"
+        },
+        "zh": {
+          "name": "已回忆起",
+          "description": "正确回忆起的条目数"
+        },
+        "ar": {
+          "name": "تم استرجاعه",
+          "description": "عدد البنود التي تم استرجاعها بشكل صحيح"
+        }
+      }
     },
     {
       "name": "near",
-      "description": "close to the original learning context"
+      "description": "close to the original learning context",
+      "translations": {
+        "de": {
+          "name": "nah",
+          "description": "nah am ursprünglichen Lernkontext"
+        },
+        "it": {
+          "name": "vicino",
+          "description": "vicino al contesto di apprendimento originale"
+        },
+        "fr": {
+          "name": "proche",
+          "description": "proche du contexte d'apprentissage d'origine"
+        },
+        "es": {
+          "name": "cercano",
+          "description": "cercano al contexto de aprendizaje original"
+        },
+        "zh": {
+          "name": "近",
+          "description": "接近原始学习情境"
+        },
+        "ar": {
+          "name": "قريب",
+          "description": "قريب من سياق التعلم الأصلي"
+        }
+      }
     },
     {
       "name": "far",
-      "description": "distant from the original learning context"
+      "description": "distant from the original learning context",
+      "translations": {
+        "de": {
+          "name": "fern",
+          "description": "fern vom ursprünglichen Lernkontext"
+        },
+        "it": {
+          "name": "lontano",
+          "description": "lontano dal contesto di apprendimento originale"
+        },
+        "fr": {
+          "name": "lointain",
+          "description": "éloigné du contexte d'apprentissage d'origine"
+        },
+        "es": {
+          "name": "lejano",
+          "description": "alejado del contexto de aprendizaje original"
+        },
+        "zh": {
+          "name": "远",
+          "description": "远离原始学习情境"
+        },
+        "ar": {
+          "name": "بعيد",
+          "description": "بعيد عن سياق التعلم الأصلي"
+        }
+      }
     },
     {
       "name": "remember",
-      "description": "Bloom level: recall facts and basic concepts"
+      "description": "Bloom level: recall facts and basic concepts",
+      "translations": {
+        "de": {
+          "name": "Erinnern",
+          "description": "Bloom-Stufe: Fakten und Grundbegriffe abrufen"
+        },
+        "it": {
+          "name": "ricordare",
+          "description": "livello di Bloom: richiamare fatti e concetti di base"
+        },
+        "fr": {
+          "name": "se souvenir",
+          "description": "niveau de Bloom : se rappeler des faits et des concepts de base"
+        },
+        "es": {
+          "name": "recordar",
+          "description": "nivel de Bloom: recordar hechos y conceptos básicos"
+        },
+        "zh": {
+          "name": "识记",
+          "description": "布鲁姆层级：回忆事实和基本概念"
+        },
+        "ar": {
+          "name": "تذكر",
+          "description": "مستوى بلوم: استرجاع الحقائق والمفاهيم الأساسية"
+        }
+      }
     },
     {
       "name": "understand",
-      "description": "Bloom level: explain ideas or concepts"
+      "description": "Bloom level: explain ideas or concepts",
+      "translations": {
+        "de": {
+          "name": "Verstehen",
+          "description": "Bloom-Stufe: Ideen oder Konzepte erklären"
+        },
+        "it": {
+          "name": "comprendere",
+          "description": "livello di Bloom: spiegare idee o concetti"
+        },
+        "fr": {
+          "name": "comprendre",
+          "description": "niveau de Bloom : expliquer des idées ou des concepts"
+        },
+        "es": {
+          "name": "comprender",
+          "description": "nivel de Bloom: explicar ideas o conceptos"
+        },
+        "zh": {
+          "name": "理解",
+          "description": "布鲁姆层级：解释观点或概念"
+        },
+        "ar": {
+          "name": "فهم",
+          "description": "مستوى بلوم: شرح الأفكار أو المفاهيم"
+        }
+      }
     },
     {
       "name": "apply",
-      "description": "Bloom level: use information in new situations"
+      "description": "Bloom level: use information in new situations",
+      "translations": {
+        "de": {
+          "name": "Anwenden",
+          "description": "Bloom-Stufe: Informationen in neuen Situationen nutzen"
+        },
+        "it": {
+          "name": "applicare",
+          "description": "livello di Bloom: usare le informazioni in situazioni nuove"
+        },
+        "fr": {
+          "name": "appliquer",
+          "description": "niveau de Bloom : utiliser des informations dans des situations nouvelles"
+        },
+        "es": {
+          "name": "aplicar",
+          "description": "nivel de Bloom: usar la información en situaciones nuevas"
+        },
+        "zh": {
+          "name": "应用",
+          "description": "布鲁姆层级：在新情境中运用信息"
+        },
+        "ar": {
+          "name": "تطبيق",
+          "description": "مستوى بلوم: استخدام المعلومات في مواقف جديدة"
+        }
+      }
     },
     {
       "name": "analyze",
-      "description": "Bloom level: draw connections among ideas"
+      "description": "Bloom level: draw connections among ideas",
+      "translations": {
+        "de": {
+          "name": "Analysieren",
+          "description": "Bloom-Stufe: Verbindungen zwischen Ideen herstellen"
+        },
+        "it": {
+          "name": "analizzare",
+          "description": "livello di Bloom: stabilire collegamenti tra le idee"
+        },
+        "fr": {
+          "name": "analyser",
+          "description": "niveau de Bloom : établir des liens entre les idées"
+        },
+        "es": {
+          "name": "analizar",
+          "description": "nivel de Bloom: establecer conexiones entre ideas"
+        },
+        "zh": {
+          "name": "分析（布鲁姆）",
+          "description": "布鲁姆层级：建立观点之间的联系"
+        },
+        "ar": {
+          "name": "تحليل (بلوم)",
+          "description": "مستوى بلوم: إيجاد الروابط بين الأفكار"
+        }
+      }
     },
     {
       "name": "evaluate",
-      "description": "Bloom level: justify a stand or decision"
+      "description": "Bloom level: justify a stand or decision",
+      "translations": {
+        "de": {
+          "name": "Bewerten",
+          "description": "Bloom-Stufe: einen Standpunkt oder eine Entscheidung begründen"
+        },
+        "it": {
+          "name": "valutare",
+          "description": "livello di Bloom: giustificare una posizione o una decisione"
+        },
+        "fr": {
+          "name": "évaluer",
+          "description": "niveau de Bloom : justifier une position ou une décision"
+        },
+        "es": {
+          "name": "evaluar",
+          "description": "nivel de Bloom: justificar una postura o una decisión"
+        },
+        "zh": {
+          "name": "评价",
+          "description": "布鲁姆层级：为某一立场或决定提供理由"
+        },
+        "ar": {
+          "name": "تقويم",
+          "description": "مستوى بلوم: تبرير موقف أو قرار"
+        }
+      }
     },
     {
       "name": "create",
-      "description": "Bloom level: produce new or original work"
+      "description": "Bloom level: produce new or original work",
+      "translations": {
+        "de": {
+          "name": "Erschaffen",
+          "description": "Bloom-Stufe: neue oder originelle Werke hervorbringen"
+        },
+        "it": {
+          "name": "creare",
+          "description": "livello di Bloom: produrre un lavoro nuovo o originale"
+        },
+        "fr": {
+          "name": "créer",
+          "description": "niveau de Bloom : produire un travail nouveau ou original"
+        },
+        "es": {
+          "name": "crear",
+          "description": "nivel de Bloom: producir un trabajo nuevo u original"
+        },
+        "zh": {
+          "name": "创造",
+          "description": "布鲁姆层级：创作新的或原创的作品"
+        },
+        "ar": {
+          "name": "إبداع",
+          "description": "مستوى بلوم: إنتاج عمل جديد أو أصيل"
+        }
+      }
     },
     {
       "name": "learning",
@@ -154,13 +752,59 @@
           "name": "Q133500",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Lernen",
+          "description": "Prozess des Erwerbs neuen Wissens"
+        },
+        "it": {
+          "name": "apprendimento",
+          "description": "processo di acquisizione di nuove conoscenze"
+        },
+        "fr": {
+          "name": "apprentissage",
+          "description": "processus d'acquisition de nouvelles connaissances"
+        },
+        "es": {
+          "name": "aprendizaje",
+          "description": "proceso de adquisición de nuevos conocimientos"
+        },
+        "zh": {
+          "name": "学习",
+          "description": "获取新知识的过程"
+        },
+        "ar": {
+          "name": "تعلم",
+          "description": "عملية اكتساب معرفة جديدة"
+        }
+      }
     },
     {
       "name": "score"
     },
     {
-      "name": "transfer"
+      "name": "transfer",
+      "translations": {
+        "de": {
+          "name": "Transfer"
+        },
+        "it": {
+          "name": "trasferimento"
+        },
+        "fr": {
+          "name": "transfert"
+        },
+        "es": {
+          "name": "transferencia"
+        },
+        "zh": {
+          "name": "迁移"
+        },
+        "ar": {
+          "name": "نقل"
+        }
+      }
     },
     {
       "name": "point",
@@ -181,32 +825,222 @@
           "name": "Q1034411",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Effizienz",
+          "description": "das Verhältnis der nutzbaren Ausgabe zur gesamten Eingabe eines Systems"
+        },
+        "it": {
+          "name": "efficienza",
+          "description": "il rapporto tra l'output utile e l'input totale di un sistema"
+        },
+        "fr": {
+          "name": "efficience",
+          "description": "le rapport entre la production utile et l'apport total d'un système"
+        },
+        "es": {
+          "name": "eficiencia",
+          "description": "la relación entre la salida útil y la entrada total de un sistema"
+        },
+        "zh": {
+          "name": "效率",
+          "description": "系统的有效输出与总输入之比"
+        },
+        "ar": {
+          "name": "كفاءة",
+          "description": "نسبة المخرجات المفيدة إلى إجمالي المدخلات في نظام ما"
+        }
+      }
     },
     {
-      "name": "memory"
+      "name": "memory",
+      "translations": {
+        "de": {
+          "name": "Gedächtnis",
+          "description": "geistige Fähigkeiten und Prozesse, die am Speichern und Abrufen von Informationen beteiligt sind"
+        },
+        "it": {
+          "name": "memoria",
+          "description": "facoltà e processi mentali coinvolti nella memorizzazione e nel recupero delle informazioni"
+        },
+        "fr": {
+          "name": "mémoire",
+          "description": "facultés et processus mentaux impliqués dans le stockage et la récupération des informations"
+        },
+        "es": {
+          "name": "memoria",
+          "description": "facultades y procesos mentales implicados en el almacenamiento y la recuperación de información"
+        },
+        "zh": {
+          "name": "记忆",
+          "description": "参与存储和提取信息的心理能力和过程"
+        },
+        "ar": {
+          "name": "ذاكرة",
+          "description": "القدرات والعمليات الذهنية المشاركة في تخزين المعلومات واسترجاعها"
+        }
+      }
     },
     {
-      "name": "working"
+      "name": "working",
+      "translations": {
+        "de": {
+          "name": "arbeitend"
+        },
+        "it": {
+          "name": "di lavoro"
+        },
+        "fr": {
+          "name": "de travail"
+        },
+        "es": {
+          "name": "de trabajo"
+        },
+        "zh": {
+          "name": "工作的"
+        },
+        "ar": {
+          "name": "عامل (صفة)"
+        }
+      }
     },
     {
-      "name": "cognitive"
+      "name": "cognitive",
+      "translations": {
+        "de": {
+          "name": "kognitiv"
+        },
+        "it": {
+          "name": "cognitivo"
+        },
+        "fr": {
+          "name": "cognitif"
+        },
+        "es": {
+          "name": "cognitivo"
+        },
+        "zh": {
+          "name": "认知"
+        },
+        "ar": {
+          "name": "معرفي"
+        }
+      }
     },
     {
       "name": "development"
     },
     {
       "name": "Bloom",
-      "description": "Benjamin Bloom, the educational psychologist who chaired the committee of the taxonomy"
+      "description": "Benjamin Bloom, the educational psychologist who chaired the committee of the taxonomy",
+      "translations": {
+        "de": {
+          "name": "Bloom",
+          "description": "Benjamin Bloom, der Bildungspsychologe, der den Vorsitz des Ausschusses der Taxonomie führte"
+        },
+        "it": {
+          "name": "Bloom",
+          "description": "Benjamin Bloom, lo psicologo dell'educazione che presiedette il comitato della tassonomia"
+        },
+        "fr": {
+          "name": "Bloom",
+          "description": "Benjamin Bloom, le psychologue de l'éducation qui présida le comité de la taxonomie"
+        },
+        "es": {
+          "name": "Bloom",
+          "description": "Benjamin Bloom, el psicólogo educativo que presidió el comité de la taxonomía"
+        },
+        "zh": {
+          "name": "布鲁姆",
+          "description": "本杰明·布鲁姆，主持该分类法委员会的教育心理学家"
+        },
+        "ar": {
+          "name": "بلوم",
+          "description": "بنجامين بلوم، عالم النفس التربوي الذي ترأس لجنة التصنيف"
+        }
+      }
     },
     {
-      "name": "taxonomy"
+      "name": "taxonomy",
+      "translations": {
+        "de": {
+          "name": "Taxonomie"
+        },
+        "it": {
+          "name": "tassonomia"
+        },
+        "fr": {
+          "name": "taxonomie"
+        },
+        "es": {
+          "name": "taxonomía"
+        },
+        "zh": {
+          "name": "分类法"
+        },
+        "ar": {
+          "name": "تصنيف هرمي"
+        }
+      }
     },
     {
-      "name": "effect"
+      "name": "effect",
+      "translations": {
+        "de": {
+          "name": "Effekt",
+          "description": "Veränderung, die auf eine Manipulation zurückzuführen ist"
+        },
+        "it": {
+          "name": "effetto",
+          "description": "cambiamento attribuibile a una manipolazione"
+        },
+        "fr": {
+          "name": "effet",
+          "description": "changement attribuable à une manipulation"
+        },
+        "es": {
+          "name": "efecto",
+          "description": "cambio atribuible a una manipulación"
+        },
+        "zh": {
+          "name": "效应",
+          "description": "可归因于某种操纵的变化"
+        },
+        "ar": {
+          "name": "أثر",
+          "description": "تغيّر يُعزى إلى معالجة ما"
+        }
+      }
     },
     {
-      "name": "size"
+      "name": "size",
+      "translations": {
+        "de": {
+          "name": "Größe",
+          "description": "Ausmaß oder Anzahl der Bestandteile einer Menge"
+        },
+        "it": {
+          "name": "dimensione",
+          "description": "estensione o numero degli elementi costitutivi di un insieme"
+        },
+        "fr": {
+          "name": "taille",
+          "description": "étendue ou nombre des éléments constitutifs d'un ensemble"
+        },
+        "es": {
+          "name": "tamaño",
+          "description": "extensión o número de los elementos constitutivos de un conjunto"
+        },
+        "zh": {
+          "name": "大小",
+          "description": "范围，或一个集合的组成部分的数量"
+        },
+        "ar": {
+          "name": "حجم (مقدار)",
+          "description": "مدى أو عدد مكوّنات مجموعة ما"
+        }
+      }
     },
     {
       "name": "deviation"
@@ -224,20 +1058,92 @@
       "from": "outcome",
       "verb": "of",
       "to": "learning",
-      "description": "a measurable result that a learner is expected to achieve"
+      "description": "a measurable result that a learner is expected to achieve",
+      "translations": {
+        "de": {
+          "name": "Lernergebnis",
+          "description": "ein messbares Ergebnis, das ein Lernender erreichen soll"
+        },
+        "it": {
+          "name": "risultato di apprendimento",
+          "description": "un risultato misurabile che chi apprende dovrebbe raggiungere"
+        },
+        "fr": {
+          "name": "résultat d'apprentissage",
+          "description": "un résultat mesurable qu'un apprenant est censé atteindre"
+        },
+        "es": {
+          "name": "resultado de aprendizaje",
+          "description": "un resultado medible que se espera que logre un aprendiz"
+        },
+        "zh": {
+          "name": "学习成果",
+          "description": "学习者预期达到的可衡量的结果"
+        },
+        "ar": {
+          "name": "ناتج التعلم",
+          "description": "نتيجة قابلة للقياس يُتوقع من المتعلم تحقيقها"
+        }
+      }
     },
     {
       "from": "transfer",
       "verb": "of",
       "to": "learning",
-      "description": "the application of skills or knowledge learned in one context to another"
+      "description": "the application of skills or knowledge learned in one context to another",
+      "translations": {
+        "de": {
+          "description": "die Anwendung von Fähigkeiten oder Kenntnissen, die in einem Kontext gelernt wurden, auf einen anderen"
+        },
+        "it": {
+          "description": "l'applicazione di abilità o conoscenze apprese in un contesto a un altro"
+        },
+        "fr": {
+          "description": "l'application de compétences ou de connaissances acquises dans un contexte à un autre"
+        },
+        "es": {
+          "description": "la aplicación de habilidades o conocimientos aprendidos en un contexto a otro"
+        },
+        "zh": {
+          "description": "将在一种情境中学到的技能或知识应用到另一种情境"
+        },
+        "ar": {
+          "description": "تطبيق المهارات أو المعارف المكتسبة في سياق ما على سياق آخر"
+        }
+      }
     },
     {
       "name": "knowledge retention",
       "from": "retention",
       "verb": "of",
       "to": "knowledge",
-      "description": "the proportion of learned knowledge still remembered after a delay"
+      "description": "the proportion of learned knowledge still remembered after a delay",
+      "translations": {
+        "de": {
+          "name": "Wissensretention",
+          "description": "der Anteil des gelernten Wissens, der nach einer Verzögerung noch erinnert wird"
+        },
+        "it": {
+          "name": "ritenzione delle conoscenze",
+          "description": "la quota delle conoscenze apprese che si ricorda ancora dopo un intervallo di tempo"
+        },
+        "fr": {
+          "name": "rétention des connaissances",
+          "description": "la proportion des connaissances acquises dont on se souvient encore après un délai"
+        },
+        "es": {
+          "name": "retención del conocimiento",
+          "description": "la proporción del conocimiento aprendido que aún se recuerda tras un intervalo de tiempo"
+        },
+        "zh": {
+          "name": "知识保持",
+          "description": "经过一段时间后仍被记住的所学知识所占的比例"
+        },
+        "ar": {
+          "name": "احتفاظ بالمعرفة",
+          "description": "نسبة المعرفة المكتسبة التي لا تزال متذكَّرة بعد مرور فترة من الزمن"
+        }
+      }
     },
     {
       "from": "metacognition",
@@ -258,48 +1164,218 @@
       "name": "near transfer",
       "from": "transfer",
       "verb": "kind of",
-      "to": "near"
+      "to": "near",
+      "translations": {
+        "de": {
+          "name": "naher Transfer"
+        },
+        "it": {
+          "name": "trasferimento vicino"
+        },
+        "fr": {
+          "name": "transfert proche"
+        },
+        "es": {
+          "name": "transferencia cercana"
+        },
+        "zh": {
+          "name": "近迁移"
+        },
+        "ar": {
+          "name": "نقل قريب"
+        }
+      }
     },
     {
       "name": "far transfer",
       "from": "transfer",
       "verb": "kind of",
-      "to": "far"
+      "to": "far",
+      "translations": {
+        "de": {
+          "name": "ferner Transfer"
+        },
+        "it": {
+          "name": "trasferimento lontano"
+        },
+        "fr": {
+          "name": "transfert lointain"
+        },
+        "es": {
+          "name": "transferencia lejana"
+        },
+        "zh": {
+          "name": "远迁移"
+        },
+        "ar": {
+          "name": "نقل بعيد"
+        }
+      }
     },
     {
       "name": "tutored score",
       "from": "score",
       "verb": "kind of",
       "to": "tutored",
-      "description": "the test score of students taught one-to-one by a tutor"
+      "description": "the test score of students taught one-to-one by a tutor",
+      "translations": {
+        "de": {
+          "name": "Punktwert bei Einzelunterricht",
+          "description": "der Testpunktwert von Schülern, die von einem Tutor einzeln unterrichtet werden"
+        },
+        "it": {
+          "name": "punteggio con tutor",
+          "description": "il punteggio al test degli studenti seguiti individualmente da un tutor"
+        },
+        "fr": {
+          "name": "score avec tuteur",
+          "description": "le score au test des élèves instruits individuellement par un tuteur"
+        },
+        "es": {
+          "name": "puntuación con tutor",
+          "description": "la puntuación en la prueba de los estudiantes enseñados de forma individual por un tutor"
+        },
+        "zh": {
+          "name": "一对一辅导分数",
+          "description": "由辅导老师一对一授课的学生的测试分数"
+        },
+        "ar": {
+          "name": "درجة التعليم الفردي",
+          "description": "درجة الاختبار للطلاب الذين يتلقون التعليم فرديًا على يد مدرس خصوصي"
+        }
+      }
     },
     {
       "name": "classroom score",
       "from": "score",
       "verb": "kind of",
       "to": "classroom",
-      "description": "the test score of students taught in a conventional class"
+      "description": "the test score of students taught in a conventional class",
+      "translations": {
+        "de": {
+          "name": "Punktwert bei Klassenunterricht",
+          "description": "der Testpunktwert von Schülern, die in einer herkömmlichen Klasse unterrichtet werden"
+        },
+        "it": {
+          "name": "punteggio in classe",
+          "description": "il punteggio al test degli studenti istruiti in una classe tradizionale"
+        },
+        "fr": {
+          "name": "score en classe",
+          "description": "le score au test des élèves instruits dans une classe classique"
+        },
+        "es": {
+          "name": "puntuación en el aula",
+          "description": "la puntuación en la prueba de los estudiantes enseñados en una clase convencional"
+        },
+        "zh": {
+          "name": "课堂教学分数",
+          "description": "在常规班级中授课的学生的测试分数"
+        },
+        "ar": {
+          "name": "درجة التعليم الصفي",
+          "description": "درجة الاختبار للطلاب الذين يتلقون التعليم في فصل دراسي تقليدي"
+        }
+      }
     },
     {
       "name": "trained performance",
       "from": "performance",
       "verb": "kind of",
       "to": "trained",
-      "description": "performance on the task on which the learner was trained"
+      "description": "performance on the task on which the learner was trained",
+      "translations": {
+        "de": {
+          "name": "trainierte Leistung",
+          "description": "die Leistung bei der Aufgabe, auf die der Lernende trainiert wurde"
+        },
+        "it": {
+          "name": "prestazione addestrata",
+          "description": "la prestazione nel compito su cui chi apprende è stato addestrato"
+        },
+        "fr": {
+          "name": "performance entraînée",
+          "description": "la performance sur la tâche pour laquelle l'apprenant a été entraîné"
+        },
+        "es": {
+          "name": "desempeño entrenado",
+          "description": "el desempeño en la tarea en la que el aprendiz fue entrenado"
+        },
+        "zh": {
+          "name": "训练任务表现",
+          "description": "学习者在其接受过训练的任务上的表现"
+        },
+        "ar": {
+          "name": "أداء مدرب عليه",
+          "description": "الأداء في المهمة التي تدرّب عليها المتعلم"
+        }
+      }
     },
     {
       "name": "transfer performance",
       "from": "performance",
       "verb": "kind of",
       "to": "transfer",
-      "description": "performance on a new task that requires transfer of learning"
+      "description": "performance on a new task that requires transfer of learning",
+      "translations": {
+        "de": {
+          "name": "Transferleistung",
+          "description": "die Leistung bei einer neuen Aufgabe, die einen Lerntransfer erfordert"
+        },
+        "it": {
+          "name": "prestazione di trasferimento",
+          "description": "la prestazione in un compito nuovo che richiede il trasferimento dell'apprendimento"
+        },
+        "fr": {
+          "name": "performance de transfert",
+          "description": "la performance sur une nouvelle tâche qui exige un transfert des apprentissages"
+        },
+        "es": {
+          "name": "desempeño de transferencia",
+          "description": "el desempeño en una tarea nueva que requiere transferencia del aprendizaje"
+        },
+        "zh": {
+          "name": "迁移表现",
+          "description": "在需要学习迁移的新任务上的表现"
+        },
+        "ar": {
+          "name": "أداء النقل",
+          "description": "الأداء في مهمة جديدة تتطلب نقل التعلم"
+        }
+      }
     },
     {
       "name": "transfer efficiency",
       "from": "efficiency",
       "verb": "of",
       "to": "transfer",
-      "description": "the transfer performance as a share of the trained performance"
+      "description": "the transfer performance as a share of the trained performance",
+      "translations": {
+        "de": {
+          "name": "Transfereffizienz",
+          "description": "die Transferleistung als Anteil der trainierten Leistung"
+        },
+        "it": {
+          "name": "efficienza del trasferimento",
+          "description": "la prestazione di trasferimento come quota della prestazione addestrata"
+        },
+        "fr": {
+          "name": "efficience du transfert",
+          "description": "la performance de transfert en tant que part de la performance entraînée"
+        },
+        "es": {
+          "name": "eficiencia de la transferencia",
+          "description": "el desempeño de transferencia como proporción del desempeño entrenado"
+        },
+        "zh": {
+          "name": "迁移效率",
+          "description": "迁移表现占训练任务表现的比例"
+        },
+        "ar": {
+          "name": "كفاءة النقل",
+          "description": "أداء النقل بوصفه نسبة من الأداء المدرب عليه"
+        }
+      }
     },
     {
       "name": "working memory",
@@ -312,7 +1388,33 @@
           "name": "Working_memory",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Arbeitsgedächtnis",
+          "description": "ein kognitives System mit begrenzter Kapazität, das Informationen vorübergehend für die Verarbeitung verfügbar hält."
+        },
+        "it": {
+          "name": "memoria di lavoro",
+          "description": "un sistema cognitivo a capacità limitata che mantiene temporaneamente le informazioni disponibili per l'elaborazione."
+        },
+        "fr": {
+          "name": "mémoire de travail",
+          "description": "un système cognitif à capacité limitée qui maintient temporairement des informations disponibles pour leur traitement."
+        },
+        "es": {
+          "name": "memoria de trabajo",
+          "description": "un sistema cognitivo de capacidad limitada que retiene temporalmente información disponible para su procesamiento."
+        },
+        "zh": {
+          "name": "工作记忆",
+          "description": "一种容量有限的认知系统，可暂时保存可供加工的信息。"
+        },
+        "ar": {
+          "name": "ذاكرة عاملة",
+          "description": "نظام معرفي محدود السعة يحتفظ مؤقتًا بالمعلومات المتاحة للمعالجة."
+        }
+      }
     },
     {
       "name": "cognitive development",
@@ -325,7 +1427,33 @@
           "name": "Cognitive_development",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "kognitive Entwicklung",
+          "description": "die Herausbildung der Fähigkeit, bewusst zu denken, zu schlussfolgern und zu verstehen, von der Kindheit bis zum Erwachsenenalter."
+        },
+        "it": {
+          "name": "sviluppo cognitivo",
+          "description": "l'emergere della capacità di pensare, ragionare e comprendere consapevolmente, dall'infanzia all'età adulta."
+        },
+        "fr": {
+          "name": "développement cognitif",
+          "description": "l'émergence de la capacité à penser, raisonner et comprendre consciemment, de l'enfance à l'âge adulte."
+        },
+        "es": {
+          "name": "desarrollo cognitivo",
+          "description": "la aparición de la capacidad de pensar, razonar y comprender conscientemente, desde la infancia hasta la edad adulta."
+        },
+        "zh": {
+          "name": "认知发展",
+          "description": "从童年到成年，有意识地思考、推理和理解的能力的形成。"
+        },
+        "ar": {
+          "name": "نمو معرفي",
+          "description": "نشوء القدرة على التفكير والاستدلال والفهم بوعي، من الطفولة حتى البلوغ."
+        }
+      }
     },
     {
       "name": "Bloom's taxonomy",
@@ -338,7 +1466,33 @@
           "name": "Bloom's_taxonomy",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Bloomsche Taxonomie",
+          "description": "eine Reihe hierarchischer Modelle, mit denen Lernziele im Bildungsbereich nach Komplexitätsstufen klassifiziert werden."
+        },
+        "it": {
+          "name": "tassonomia di Bloom",
+          "description": "un insieme di modelli gerarchici usati per classificare gli obiettivi di apprendimento educativi in livelli di complessità."
+        },
+        "fr": {
+          "name": "taxonomie de Bloom",
+          "description": "un ensemble de modèles hiérarchiques servant à classer les objectifs d'apprentissage pédagogiques en niveaux de complexité."
+        },
+        "es": {
+          "name": "taxonomía de Bloom",
+          "description": "un conjunto de modelos jerárquicos que se usan para clasificar los objetivos educativos de aprendizaje en niveles de complejidad."
+        },
+        "zh": {
+          "name": "布鲁姆分类法",
+          "description": "一组层级模型，用于将教育学习目标按复杂程度划分为不同层级。"
+        },
+        "ar": {
+          "name": "تصنيف بلوم",
+          "description": "مجموعة من النماذج الهرمية المستخدمة لتصنيف أهداف التعلم التربوية إلى مستويات من التعقيد."
+        }
+      }
     },
     {
       "name": "effect size",
@@ -351,7 +1505,33 @@
           "name": "Effect_size",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Effektstärke",
+          "description": "ein quantitatives Maß für die Größe eines Phänomens, etwa die standardisierte Differenz zwischen zwei Mittelwerten."
+        },
+        "it": {
+          "name": "dimensione dell'effetto",
+          "description": "una misura quantitativa dell'entità di un fenomeno, come la differenza standardizzata tra due medie."
+        },
+        "fr": {
+          "name": "taille d'effet",
+          "description": "une mesure quantitative de l'ampleur d'un phénomène, comme la différence standardisée entre deux moyennes."
+        },
+        "es": {
+          "name": "tamaño del efecto",
+          "description": "una medida cuantitativa de la magnitud de un fenómeno, como la diferencia estandarizada entre dos medias."
+        },
+        "zh": {
+          "name": "效应量",
+          "description": "对某一现象大小的定量度量，例如两个均值之间的标准化差异。"
+        },
+        "ar": {
+          "name": "حجم الأثر",
+          "description": "مقياس كمي لحجم ظاهرة ما، مثل الفرق المعياري بين متوسطين."
+        }
+      }
     },
     {
       "name": "standard deviation",
@@ -371,7 +1551,33 @@
       "from": "capacity",
       "verb": "of",
       "to": "working memory",
-      "description": "the number of chunks that working memory can hold, about seven (Miller) or four (Cowan)"
+      "description": "the number of chunks that working memory can hold, about seven (Miller) or four (Cowan)",
+      "translations": {
+        "de": {
+          "name": "Arbeitsgedächtniskapazität",
+          "description": "die Anzahl der Chunks, die das Arbeitsgedächtnis halten kann, etwa sieben (Miller) oder vier (Cowan)"
+        },
+        "it": {
+          "name": "capacità della memoria di lavoro",
+          "description": "il numero di chunk che la memoria di lavoro può contenere, circa sette (Miller) o quattro (Cowan)"
+        },
+        "fr": {
+          "name": "capacité de la mémoire de travail",
+          "description": "le nombre de chunks que la mémoire de travail peut contenir, environ sept (Miller) ou quatre (Cowan)"
+        },
+        "es": {
+          "name": "capacidad de la memoria de trabajo",
+          "description": "el número de chunks que la memoria de trabajo puede retener, unos siete (Miller) o cuatro (Cowan)"
+        },
+        "zh": {
+          "name": "工作记忆容量",
+          "description": "工作记忆能够容纳的组块数量，约为七个（米勒）或四个（考恩）"
+        },
+        "ar": {
+          "name": "سعة الذاكرة العاملة",
+          "description": "عدد وحدات المعلومات التي تستطيع الذاكرة العاملة الاحتفاظ بها، نحو سبع (ميلر) أو أربع (كوان)"
+        }
+      }
     },
     {
       "from": "working memory",
@@ -413,22 +1619,126 @@
     {
       "name": "Ebbinghaus 1885 Murre Dros 2015",
       "description": "Ebbinghaus H (1885) Ueber das Gedaechtnis, replicated by Murre JMJ and Dros J (2015) PLoS ONE 10:e0120644: relearning a list one day after learning it saves about 34 percent of the original learning time (savings, not the share of the items recalled).",
-      "doi": "10.1371/journal.pone.0120644"
+      "doi": "10.1371/journal.pone.0120644",
+      "translations": {
+        "de": {
+          "name": "Ebbinghaus 1885 Murre Dros 2015",
+          "description": "Ebbinghaus H (1885) Ueber das Gedaechtnis, repliziert von Murre JMJ und Dros J (2015) PLoS ONE 10:e0120644: Wer eine Liste einen Tag nach dem Lernen erneut lernt, spart etwa 34 Prozent der ursprünglichen Lernzeit (Ersparnis, nicht der Anteil der abgerufenen Items)."
+        },
+        "it": {
+          "name": "Ebbinghaus 1885 Murre Dros 2015",
+          "description": "Ebbinghaus H (1885) Ueber das Gedaechtnis, replicato da Murre JMJ e Dros J (2015) PLoS ONE 10:e0120644: riapprendere una lista un giorno dopo averla appresa fa risparmiare circa il 34 per cento del tempo di apprendimento originale (risparmio, non la quota degli item ricordati)."
+        },
+        "fr": {
+          "name": "Ebbinghaus 1885 Murre Dros 2015",
+          "description": "Ebbinghaus H (1885) Ueber das Gedaechtnis, répliqué par Murre JMJ et Dros J (2015) PLoS ONE 10:e0120644 : réapprendre une liste un jour après l'avoir apprise fait gagner environ 34 pour cent du temps d'apprentissage initial (économie, et non la part des items rappelés)."
+        },
+        "es": {
+          "name": "Ebbinghaus 1885 Murre Dros 2015",
+          "description": "Ebbinghaus H (1885) Ueber das Gedaechtnis, replicado por Murre JMJ y Dros J (2015) PLoS ONE 10:e0120644: volver a aprender una lista un día después de haberla aprendido ahorra alrededor del 34 por ciento del tiempo de aprendizaje original (ahorro, no la proporción de los ítems recordados)."
+        },
+        "zh": {
+          "name": "Ebbinghaus 1885 Murre Dros 2015",
+          "description": "Ebbinghaus H (1885) Ueber das Gedaechtnis，由 Murre JMJ 和 Dros J (2015) PLoS ONE 10:e0120644 重复验证：在学会一份列表一天后重新学习，可节省原始学习时间的约 34%（这是节省量，而不是回忆起的条目所占的比例）。"
+        },
+        "ar": {
+          "name": "Ebbinghaus 1885 Murre Dros 2015",
+          "description": "Ebbinghaus H (1885) Ueber das Gedaechtnis، وأعاد تكرارها Murre JMJ وDros J (2015) PLoS ONE 10:e0120644: إعادة تعلم قائمة بعد يوم واحد من تعلمها توفر نحو 34 في المئة من وقت التعلم الأصلي (توفير، وليس نسبة البنود المسترجعة)."
+        }
+      }
     },
     {
       "name": "Bloom 1984 two sigma",
       "description": "Bloom BS (1984). The 2 sigma problem. Educational Researcher 13(6):4-16. One-to-one tutored students performed about two standard deviations above conventional class instruction.",
-      "doi": "10.3102/0013189X013006004"
+      "doi": "10.3102/0013189X013006004",
+      "translations": {
+        "de": {
+          "name": "Bloom 1984 two sigma",
+          "description": "Bloom BS (1984). The 2 sigma problem. Educational Researcher 13(6):4-16. Einzeln von einem Tutor unterrichtete Schüler schnitten etwa zwei Standardabweichungen besser ab als bei herkömmlichem Klassenunterricht."
+        },
+        "it": {
+          "name": "Bloom 1984 two sigma",
+          "description": "Bloom BS (1984). The 2 sigma problem. Educational Researcher 13(6):4-16. Gli studenti seguiti individualmente da un tutor hanno ottenuto risultati di circa due deviazioni standard superiori a quelli dell'insegnamento tradizionale in classe."
+        },
+        "fr": {
+          "name": "Bloom 1984 two sigma",
+          "description": "Bloom BS (1984). The 2 sigma problem. Educational Researcher 13(6):4-16. Les élèves suivis individuellement par un tuteur ont obtenu des résultats supérieurs d'environ deux écarts types à ceux de l'enseignement classique en classe."
+        },
+        "es": {
+          "name": "Bloom 1984 two sigma",
+          "description": "Bloom BS (1984). The 2 sigma problem. Educational Researcher 13(6):4-16. Los estudiantes con tutoría individual obtuvieron resultados unas dos desviaciones estándar por encima de la enseñanza convencional en el aula."
+        },
+        "zh": {
+          "name": "Bloom 1984 two sigma",
+          "description": "Bloom BS (1984). The 2 sigma problem. Educational Researcher 13(6):4-16。接受一对一辅导的学生，成绩比常规课堂教学高出约两个标准差。"
+        },
+        "ar": {
+          "name": "Bloom 1984 two sigma",
+          "description": "Bloom BS (1984). The 2 sigma problem. Educational Researcher 13(6):4-16. حقق الطلاب الذين تلقوا تعليمًا فرديًا على يد مدرس خصوصي أداءً أعلى بنحو انحرافين معياريين من التعليم الصفي التقليدي."
+        }
+      }
     },
     {
       "name": "Barnett Ceci 2002",
       "description": "Barnett SM, Ceci SJ (2002). When and where do we apply what we learn? A taxonomy for far transfer. Psychological Bulletin 128:612-637.",
-      "doi": "10.1037/0033-2909.128.4.612"
+      "doi": "10.1037/0033-2909.128.4.612",
+      "translations": {
+        "de": {
+          "name": "Barnett Ceci 2002",
+          "description": "Barnett SM, Ceci SJ (2002). When and where do we apply what we learn? A taxonomy for far transfer. Psychological Bulletin 128:612-637."
+        },
+        "it": {
+          "name": "Barnett Ceci 2002",
+          "description": "Barnett SM, Ceci SJ (2002). When and where do we apply what we learn? A taxonomy for far transfer. Psychological Bulletin 128:612-637."
+        },
+        "fr": {
+          "name": "Barnett Ceci 2002",
+          "description": "Barnett SM, Ceci SJ (2002). When and where do we apply what we learn? A taxonomy for far transfer. Psychological Bulletin 128:612-637."
+        },
+        "es": {
+          "name": "Barnett Ceci 2002",
+          "description": "Barnett SM, Ceci SJ (2002). When and where do we apply what we learn? A taxonomy for far transfer. Psychological Bulletin 128:612-637."
+        },
+        "zh": {
+          "name": "Barnett Ceci 2002",
+          "description": "Barnett SM, Ceci SJ (2002). When and where do we apply what we learn? A taxonomy for far transfer. Psychological Bulletin 128:612-637。"
+        },
+        "ar": {
+          "name": "Barnett Ceci 2002",
+          "description": "Barnett SM, Ceci SJ (2002). When and where do we apply what we learn? A taxonomy for far transfer. Psychological Bulletin 128:612-637."
+        }
+      }
     },
     {
       "name": "Miller 1956",
       "description": "Miller GA (1956). The magical number seven, plus or minus two. Psychological Review 63:81-97. Working memory holds about seven chunks of information.",
-      "doi": "10.1037/h0043158"
+      "doi": "10.1037/h0043158",
+      "translations": {
+        "de": {
+          "name": "Miller 1956",
+          "description": "Miller GA (1956). The magical number seven, plus or minus two. Psychological Review 63:81-97. Das Arbeitsgedächtnis hält etwa sieben Chunks an Information."
+        },
+        "it": {
+          "name": "Miller 1956",
+          "description": "Miller GA (1956). The magical number seven, plus or minus two. Psychological Review 63:81-97. La memoria di lavoro contiene circa sette chunk di informazione."
+        },
+        "fr": {
+          "name": "Miller 1956",
+          "description": "Miller GA (1956). The magical number seven, plus or minus two. Psychological Review 63:81-97. La mémoire de travail retient environ sept chunks d'information."
+        },
+        "es": {
+          "name": "Miller 1956",
+          "description": "Miller GA (1956). The magical number seven, plus or minus two. Psychological Review 63:81-97. La memoria de trabajo retiene unos siete chunks de información."
+        },
+        "zh": {
+          "name": "Miller 1956",
+          "description": "Miller GA (1956). The magical number seven, plus or minus two. Psychological Review 63:81-97。工作记忆大约能容纳七个信息组块。"
+        },
+        "ar": {
+          "name": "Miller 1956",
+          "description": "Miller GA (1956). The magical number seven, plus or minus two. Psychological Review 63:81-97. تحتفظ الذاكرة العاملة بنحو سبع وحدات من المعلومات."
+        }
+      }
     }
   ],
   "values": [
@@ -518,7 +1828,33 @@
       "expression": "\"knowledge retention\" = \"recalled\" / \"learned\"",
       "assigned": [
         "student"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Wissensretention (Formel)",
+          "description": "der Anteil des gelernten Stoffs, den ein Schüler nach einiger Zeit noch abrufen kann, ein Maß dafür, wie dauerhaft das Lernen ist"
+        },
+        "it": {
+          "name": "ritenzione delle conoscenze (formula)",
+          "description": "la quota del contenuto appreso che uno studente riesce ancora a ricordare dopo un certo tempo, una misura di quanto sia duraturo l'apprendimento"
+        },
+        "fr": {
+          "name": "rétention des connaissances (formule)",
+          "description": "la part du contenu appris dont un élève peut encore se souvenir après un certain temps, une mesure de la durabilité de l'apprentissage"
+        },
+        "es": {
+          "name": "retención del conocimiento (fórmula)",
+          "description": "la proporción del contenido aprendido que un estudiante aún puede recordar después de un tiempo, una medida de lo duradero que es el aprendizaje"
+        },
+        "zh": {
+          "name": "知识保持（公式）",
+          "description": "学生在一段时间后仍能回忆起的所学内容所占的比例，用于衡量学习的持久程度"
+        },
+        "ar": {
+          "name": "احتفاظ بالمعرفة (صيغة)",
+          "description": "نسبة المحتوى المُتعلَّم التي لا يزال الطالب قادرًا على تذكرها بعد مرور بعض الوقت، وهي مقياس لمدى ديمومة التعلم"
+        }
+      }
     },
     {
       "name": "effect size (formula)",
@@ -526,7 +1862,33 @@
       "expression": "\"effect size\" = ( \"tutored score\" - \"classroom score\" ) / \"standard deviation\"",
       "assigned": [
         "student"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Effektstärke (Formel)",
+          "description": "der Vorteil des Einzelunterrichts gegenüber dem Klassenunterricht, gemessen in Standardabweichungen der Testpunktwerte, sodass Studien mit unterschiedlichen Tests verglichen werden können, z. B. Blooms Zwei-Sigma-Problem"
+        },
+        "it": {
+          "name": "dimensione dell'effetto (formula)",
+          "description": "il vantaggio del tutoraggio rispetto all'insegnamento in classe misurato in deviazioni standard dei punteggi dei test, così da poter confrontare studi con test diversi, ad es. il problema dei due sigma di Bloom"
+        },
+        "fr": {
+          "name": "taille d'effet (formule)",
+          "description": "l'avantage du tutorat sur l'enseignement en classe mesuré en écarts types des scores aux tests, afin de pouvoir comparer des études utilisant des tests différents, p. ex. le problème des deux sigmas de Bloom"
+        },
+        "es": {
+          "name": "tamaño del efecto (fórmula)",
+          "description": "la ventaja de la tutoría sobre la enseñanza en el aula medida en desviaciones estándar de las puntuaciones de las pruebas, de modo que se puedan comparar estudios con pruebas diferentes, p. ej., el problema de las dos sigmas de Bloom"
+        },
+        "zh": {
+          "name": "效应量（公式）",
+          "description": "辅导相对于课堂教学的优势，以测试分数的标准差来衡量，使采用不同测试的研究可以相互比较，例如布鲁姆的两个西格玛问题"
+        },
+        "ar": {
+          "name": "حجم الأثر (صيغة)",
+          "description": "أفضلية التعليم الفردي على التعليم الصفي مقيسةً بالانحرافات المعيارية لدرجات الاختبار، بحيث يمكن مقارنة الدراسات التي تستخدم اختبارات مختلفة، مثل مشكلة السيغمتين لبلوم"
+        }
+      }
     },
     {
       "name": "transfer efficiency (formula)",
@@ -534,7 +1896,33 @@
       "expression": "\"transfer efficiency\" = \"transfer performance\" / \"trained performance\"",
       "assigned": [
         "student"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Transfereffizienz (Formel)",
+          "description": "wie gut sich eine im Training erlernte Fähigkeit auf eine neue Aufgabe überträgt, die Leistung bei der Transferaufgabe im Verhältnis zur Leistung bei der trainierten Aufgabe"
+        },
+        "it": {
+          "name": "efficienza del trasferimento (formula)",
+          "description": "quanto bene un'abilità appresa durante l'addestramento si trasferisce a un compito nuovo, la prestazione nel compito di trasferimento rispetto alla prestazione nel compito addestrato"
+        },
+        "fr": {
+          "name": "efficience du transfert (formule)",
+          "description": "dans quelle mesure une compétence acquise à l'entraînement se transfère à une nouvelle tâche, la performance sur la tâche de transfert rapportée à la performance sur la tâche entraînée"
+        },
+        "es": {
+          "name": "eficiencia de la transferencia (fórmula)",
+          "description": "en qué medida una habilidad aprendida en el entrenamiento se traslada a una tarea nueva, el desempeño en la tarea de transferencia en relación con el desempeño en la tarea entrenada"
+        },
+        "zh": {
+          "name": "迁移效率（公式）",
+          "description": "在训练中习得的技能迁移到新任务的程度，即迁移任务上的表现相对于训练任务上的表现"
+        },
+        "ar": {
+          "name": "كفاءة النقل (صيغة)",
+          "description": "مدى انتقال مهارة مكتسبة في التدريب إلى مهمة جديدة، أي الأداء في مهمة النقل نسبةً إلى الأداء في المهمة المدرب عليها"
+        }
+      }
     }
   ],
   "calc-validation": [

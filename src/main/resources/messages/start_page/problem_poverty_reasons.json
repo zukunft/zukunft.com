@@ -24,7 +24,33 @@
       "name": "public"
     },
     {
-      "name": "crime"
+      "name": "crime",
+      "translations": {
+        "de": {
+          "name": "Kriminalität",
+          "description": "rechtswidrige Handlung, die von einer Behörde bestraft werden kann"
+        },
+        "it": {
+          "name": "criminalità",
+          "description": "atto illecito punibile da un'autorità"
+        },
+        "fr": {
+          "name": "criminalité",
+          "description": "acte illicite punissable par une autorité"
+        },
+        "es": {
+          "name": "delincuencia",
+          "description": "acto ilícito sancionable por una autoridad"
+        },
+        "zh": {
+          "name": "犯罪",
+          "description": "可由当局予以惩处的违法行为"
+        },
+        "ar": {
+          "name": "جريمة",
+          "description": "فعل غير مشروع تعاقب عليه سلطة ما"
+        }
+      }
     },
     {
       "name": "health"
@@ -76,7 +102,33 @@
           "name": "Stunted_growth",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Wachstumsverzögerung",
+          "description": "das beeinträchtigte Wachstum eines Kindes, erkennbar an einer Körpergröße, die mehr als zwei Standardabweichungen unter dem Median der WHO-Kinderwachstumsstandards für das Alter liegt, verursacht durch chronische Unterernährung und wiederholte Infektionen"
+        },
+        "it": {
+          "name": "arresto della crescita",
+          "description": "la crescita compromessa di un bambino, indicata da un'altezza inferiore di oltre due deviazioni standard alla mediana degli standard di crescita infantile dell'OMS per l'età, causata da denutrizione cronica e infezioni ripetute"
+        },
+        "fr": {
+          "name": "retard de croissance",
+          "description": "la croissance altérée d'un enfant, indiquée par une taille inférieure de plus de deux écarts-types à la médiane des normes de croissance de l'enfant de l'OMS pour l'âge, causée par une dénutrition chronique et des infections répétées"
+        },
+        "es": {
+          "name": "retraso del crecimiento",
+          "description": "el crecimiento deficiente de un niño, indicado por una estatura que está más de dos desviaciones estándar por debajo de la mediana de los patrones de crecimiento infantil de la OMS para la edad, causado por la desnutrición crónica y las infecciones repetidas"
+        },
+        "zh": {
+          "name": "发育迟缓",
+          "description": "儿童生长受损，表现为身高低于世卫组织儿童生长标准中同龄中位数两个标准差以上，由慢性营养不足和反复感染引起"
+        },
+        "ar": {
+          "name": "تقزم",
+          "description": "ضعف نمو الطفل الذي يظهر في طول يقل بأكثر من انحرافين معياريين عن الوسيط في معايير منظمة الصحة العالمية لنمو الطفل بحسب العمر، والناجم عن نقص التغذية المزمن والعدوى المتكررة"
+        }
+      }
     },
     {
       "name": "hunger",
@@ -85,6 +137,26 @@
         "de": {
           "name": "Hunger",
           "description": "die chronische Unterernährung: eine gewohnte Nahrungsaufnahme, die zu gering ist, um die Nahrungsenergie für ein normales, aktives und gesundes Leben zu liefern"
+        },
+        "it": {
+          "name": "fame",
+          "description": "la denutrizione cronica: un'assunzione abituale di cibo troppo bassa per fornire l'energia alimentare per una vita normale, attiva e sana"
+        },
+        "fr": {
+          "name": "faim",
+          "description": "la sous-alimentation chronique : une consommation alimentaire habituelle trop faible pour fournir l'énergie alimentaire nécessaire à une vie normale, active et saine"
+        },
+        "es": {
+          "name": "hambre",
+          "description": "la subalimentación crónica: una ingesta habitual de alimentos demasiado baja para aportar la energía alimentaria para una vida normal, activa y sana"
+        },
+        "zh": {
+          "name": "饥饿",
+          "description": "长期食物不足：习惯性的食物摄入量过低，无法提供正常、积极和健康生活所需的膳食能量"
+        },
+        "ar": {
+          "name": "جوع",
+          "description": "نقص التغذية المزمن: تناول معتاد للغذاء منخفض جدًا بحيث لا يوفر الطاقة الغذائية اللازمة لحياة طبيعية ونشطة وصحية"
         }
       }
     },
@@ -93,24 +165,142 @@
     },
     {
       "name": "pollution",
-      "description": "the introduction of harmful substances into the environment e.g. smoke into the air"
+      "description": "the introduction of harmful substances into the environment e.g. smoke into the air",
+      "translations": {
+        "de": {
+          "name": "Verschmutzung",
+          "description": "das Einbringen schädlicher Stoffe in die Umwelt, z. B. von Rauch in die Luft"
+        },
+        "it": {
+          "name": "inquinamento",
+          "description": "l'immissione di sostanze nocive nell'ambiente, ad es. di fumo nell'aria"
+        },
+        "fr": {
+          "name": "pollution",
+          "description": "l'introduction de substances nocives dans l'environnement, p. ex. de fumée dans l'air"
+        },
+        "es": {
+          "name": "contaminación",
+          "description": "la introducción de sustancias nocivas en el medio ambiente, p. ej. de humo en el aire"
+        },
+        "zh": {
+          "name": "污染",
+          "description": "将有害物质引入环境，例如将烟雾排入空气"
+        },
+        "ar": {
+          "name": "تلوث",
+          "description": "إدخال مواد ضارة إلى البيئة، مثل الدخان إلى الهواء"
+        }
+      }
     },
     {
       "name": "household"
     },
     {
       "name": "cooking",
-      "description": "the preparation of food with heat, which is a source of household air pollution if open fires or inefficient stoves burn wood, coal, dung, crop waste or kerosene"
+      "description": "the preparation of food with heat, which is a source of household air pollution if open fires or inefficient stoves burn wood, coal, dung, crop waste or kerosene",
+      "translations": {
+        "de": {
+          "name": "Kochen",
+          "description": "die Zubereitung von Speisen mit Hitze, die eine Quelle der Luftverschmutzung in Haushalten ist, wenn offene Feuer oder ineffiziente Öfen Holz, Kohle, Dung, Ernterückstände oder Kerosin verbrennen"
+        },
+        "it": {
+          "name": "cottura",
+          "description": "la preparazione del cibo con il calore, che è una fonte di inquinamento atmosferico domestico se fuochi aperti o stufe inefficienti bruciano legna, carbone, sterco, residui colturali o cherosene"
+        },
+        "fr": {
+          "name": "cuisson",
+          "description": "la préparation des aliments par la chaleur, qui est une source de pollution de l'air domestique si des feux ouverts ou des poêles inefficaces brûlent du bois, du charbon, de la bouse, des résidus de récolte ou du kérosène"
+        },
+        "es": {
+          "name": "cocción",
+          "description": "la preparación de alimentos con calor, que es una fuente de contaminación del aire doméstico si fuegos abiertos o estufas ineficientes queman leña, carbón, estiércol, residuos de cosechas o queroseno"
+        },
+        "zh": {
+          "name": "烹饪",
+          "description": "用加热方式制备食物；如果明火或低效炉灶燃烧木柴、煤、粪便、农作物废料或煤油，烹饪就是家庭空气污染的来源"
+        },
+        "ar": {
+          "name": "طهي",
+          "description": "إعداد الطعام بالحرارة، وهو مصدر لتلوث الهواء المنزلي إذا كانت النيران المكشوفة أو المواقد غير الكفؤة تحرق الخشب أو الفحم أو الروث أو مخلفات المحاصيل أو الكيروسين"
+        }
+      }
     },
     {
       "name": "WASH",
-      "description": "drinking water, sanitation and hygiene"
+      "description": "drinking water, sanitation and hygiene",
+      "translations": {
+        "de": {
+          "name": "WASH",
+          "description": "Trinkwasser, Sanitärversorgung und Hygiene"
+        },
+        "it": {
+          "name": "WASH",
+          "description": "acqua potabile, servizi igienico-sanitari e igiene"
+        },
+        "fr": {
+          "name": "WASH",
+          "description": "eau potable, assainissement et hygiène"
+        },
+        "es": {
+          "name": "WASH",
+          "description": "agua potable, saneamiento e higiene"
+        },
+        "zh": {
+          "name": "WASH",
+          "description": "饮用水、环境卫生和个人卫生"
+        },
+        "ar": {
+          "name": "WASH",
+          "description": "مياه الشرب والصرف الصحي والنظافة الصحية"
+        }
+      }
     },
     {
-      "name": "unsafe"
+      "name": "unsafe",
+      "translations": {
+        "de": {
+          "name": "unsicher"
+        },
+        "it": {
+          "name": "non sicuro"
+        },
+        "fr": {
+          "name": "non sûr"
+        },
+        "es": {
+          "name": "inseguro"
+        },
+        "zh": {
+          "name": "不安全"
+        },
+        "ar": {
+          "name": "غير آمن"
+        }
+      }
     },
     {
-      "name": "deaths"
+      "name": "deaths",
+      "translations": {
+        "de": {
+          "name": "Todesfälle"
+        },
+        "it": {
+          "name": "decessi"
+        },
+        "fr": {
+          "name": "décès"
+        },
+        "es": {
+          "name": "muertes"
+        },
+        "zh": {
+          "name": "死亡病例"
+        },
+        "ar": {
+          "name": "وفيات"
+        }
+      }
     },
     {
       "name": "person"
@@ -150,7 +340,27 @@
     },
     {
       "name": "2001",
-      "type": "time"
+      "type": "time",
+      "translations": {
+        "de": {
+          "name": "2001"
+        },
+        "it": {
+          "name": "2001"
+        },
+        "fr": {
+          "name": "2001"
+        },
+        "es": {
+          "name": "2001"
+        },
+        "zh": {
+          "name": "2001"
+        },
+        "ar": {
+          "name": "2001"
+        }
+      }
     },
     {
       "name": "2014"
@@ -218,7 +428,33 @@
       "from": "poverty",
       "verb": "kind of",
       "to": "child",
-      "description": "the poverty of the children e.g. in the United States the children in a family with an income below the official poverty threshold"
+      "description": "the poverty of the children e.g. in the United States the children in a family with an income below the official poverty threshold",
+      "translations": {
+        "de": {
+          "name": "Kinderarmut",
+          "description": "die Armut der Kinder, z. B. in den Vereinigten Staaten die Kinder in einer Familie mit einem Einkommen unter der offiziellen Armutsschwelle"
+        },
+        "it": {
+          "name": "povertà infantile",
+          "description": "la povertà dei bambini, ad es. negli Stati Uniti i bambini in una famiglia con un reddito inferiore alla soglia di povertà ufficiale"
+        },
+        "fr": {
+          "name": "pauvreté infantile",
+          "description": "la pauvreté des enfants, p. ex. aux États-Unis les enfants d'une famille dont le revenu est inférieur au seuil de pauvreté officiel"
+        },
+        "es": {
+          "name": "pobreza infantil",
+          "description": "la pobreza de los niños, p. ej. en los Estados Unidos los niños de una familia con un ingreso por debajo del umbral oficial de pobreza"
+        },
+        "zh": {
+          "name": "儿童贫困",
+          "description": "儿童的贫困，例如在美国指家庭收入低于官方贫困阈值的儿童"
+        },
+        "ar": {
+          "name": "فقر الأطفال",
+          "description": "فقر الأطفال، مثلًا في الولايات المتحدة الأطفال في أسرة يقل دخلها عن عتبة الفقر الرسمية"
+        }
+      }
     },
     {
       "name": "social cost",
@@ -236,7 +472,27 @@
       "name": "health spending",
       "from": "spending",
       "verb": "of",
-      "to": "health"
+      "to": "health",
+      "translations": {
+        "de": {
+          "name": "Gesundheitsausgaben"
+        },
+        "it": {
+          "name": "spesa sanitaria"
+        },
+        "fr": {
+          "name": "dépenses de santé"
+        },
+        "es": {
+          "name": "gasto sanitario"
+        },
+        "zh": {
+          "name": "卫生支出"
+        },
+        "ar": {
+          "name": "إنفاق صحي"
+        }
+      }
     },
     {
       "name": "income loss",
@@ -267,27 +523,125 @@
       "from": "gap",
       "verb": "of",
       "to": "life expectancy",
-      "description": "the difference of the life expectancy between the richest and the poorest people of a country"
+      "description": "the difference of the life expectancy between the richest and the poorest people of a country",
+      "translations": {
+        "de": {
+          "name": "Lebenserwartungslücke",
+          "description": "der Unterschied der Lebenserwartung zwischen den reichsten und den ärmsten Menschen eines Landes"
+        },
+        "it": {
+          "name": "divario di aspettativa di vita",
+          "description": "la differenza dell'aspettativa di vita tra le persone più ricche e quelle più povere di un paese"
+        },
+        "fr": {
+          "name": "écart d'espérance de vie",
+          "description": "la différence d'espérance de vie entre les personnes les plus riches et les plus pauvres d'un pays"
+        },
+        "es": {
+          "name": "brecha de esperanza de vida",
+          "description": "la diferencia de la esperanza de vida entre las personas más ricas y las más pobres de un país"
+        },
+        "zh": {
+          "name": "预期寿命差距",
+          "description": "一个国家最富有的人与最贫穷的人之间预期寿命的差异"
+        },
+        "ar": {
+          "name": "فجوة متوسط العمر المتوقع",
+          "description": "الفرق في متوسط العمر المتوقع بين أغنى الناس وأفقرهم في بلد ما"
+        }
+      }
     },
     {
       "name": "air pollution",
       "from": "pollution",
       "verb": "of",
-      "to": "air"
+      "to": "air",
+      "translations": {
+        "de": {
+          "name": "Luftverschmutzung"
+        },
+        "it": {
+          "name": "inquinamento atmosferico"
+        },
+        "fr": {
+          "name": "pollution de l'air"
+        },
+        "es": {
+          "name": "contaminación del aire"
+        },
+        "zh": {
+          "name": "空气污染"
+        },
+        "ar": {
+          "name": "تلوث الهواء"
+        }
+      }
     },
     {
       "name": "household air pollution",
       "from": "air pollution",
       "verb": "kind of",
       "to": "household",
-      "description": "the air pollution in and around the home caused by cooking, heating and lighting with polluting fuels and technologies"
+      "description": "the air pollution in and around the home caused by cooking, heating and lighting with polluting fuels and technologies",
+      "translations": {
+        "de": {
+          "name": "Luftverschmutzung in Haushalten",
+          "description": "die Luftverschmutzung in und um die Wohnung, verursacht durch Kochen, Heizen und Beleuchten mit umweltschädlichen Brennstoffen und Technologien"
+        },
+        "it": {
+          "name": "inquinamento atmosferico domestico",
+          "description": "l'inquinamento atmosferico dentro e intorno all'abitazione causato dalla cottura, dal riscaldamento e dall'illuminazione con combustibili e tecnologie inquinanti"
+        },
+        "fr": {
+          "name": "pollution de l'air domestique",
+          "description": "la pollution de l'air dans et autour du logement causée par la cuisson, le chauffage et l'éclairage avec des combustibles et des technologies polluants"
+        },
+        "es": {
+          "name": "contaminación del aire doméstico",
+          "description": "la contaminación del aire dentro y alrededor de la vivienda causada por cocinar, calentar e iluminar con combustibles y tecnologías contaminantes"
+        },
+        "zh": {
+          "name": "家庭空气污染",
+          "description": "使用污染性燃料和技术进行烹饪、取暖和照明所造成的住宅内外的空气污染"
+        },
+        "ar": {
+          "name": "تلوث الهواء المنزلي",
+          "description": "تلوث الهواء داخل المنزل وحوله الناجم عن الطهي والتدفئة والإنارة باستخدام أنواع الوقود والتقنيات الملوِّثة"
+        }
+      }
     },
     {
       "name": "unsafe WASH",
       "from": "WASH",
       "verb": "kind of",
       "to": "unsafe",
-      "description": "the lack of safe drinking water, of safe sanitation and of hand hygiene"
+      "description": "the lack of safe drinking water, of safe sanitation and of hand hygiene",
+      "translations": {
+        "de": {
+          "name": "unsicheres WASH",
+          "description": "das Fehlen von sicherem Trinkwasser, von sicherer Sanitärversorgung und von Händehygiene"
+        },
+        "it": {
+          "name": "WASH non sicuro",
+          "description": "la mancanza di acqua potabile sicura, di servizi igienico-sanitari sicuri e di igiene delle mani"
+        },
+        "fr": {
+          "name": "WASH non sûr",
+          "description": "le manque d'eau potable sûre, d'assainissement sûr et d'hygiène des mains"
+        },
+        "es": {
+          "name": "WASH inseguro",
+          "description": "la falta de agua potable segura, de saneamiento seguro y de higiene de manos"
+        },
+        "zh": {
+          "name": "不安全的 WASH",
+          "description": "缺乏安全饮用水、安全环境卫生设施和手部卫生"
+        },
+        "ar": {
+          "name": "WASH غير آمن",
+          "description": "نقص مياه الشرب الآمنة والصرف الصحي الآمن ونظافة اليدين"
+        }
+      }
     },
     {
       "name": "year (unit)",
@@ -300,125 +654,549 @@
       "name": "2001-2014",
       "from": "2001",
       "verb": "to",
-      "to": "2014"
+      "to": "2014",
+      "translations": {
+        "de": {
+          "name": "2001-2014"
+        },
+        "it": {
+          "name": "2001-2014"
+        },
+        "fr": {
+          "name": "2001-2014"
+        },
+        "es": {
+          "name": "2001-2014"
+        },
+        "zh": {
+          "name": "2001-2014"
+        },
+        "ar": {
+          "name": "2001-2014"
+        }
+      }
     },
     {
       "name": "social cost due to poverty",
       "from": "poverty",
       "verb": "can cause",
       "to": "social cost",
-      "description": "the cost of poverty for the whole society, the summary of all cost reasons of poverty"
+      "description": "the cost of poverty for the whole society, the summary of all cost reasons of poverty",
+      "translations": {
+        "de": {
+          "name": "soziale Kosten durch Armut",
+          "description": "die Kosten der Armut für die ganze Gesellschaft, die Zusammenfassung aller Kostenursachen der Armut"
+        },
+        "it": {
+          "name": "costo sociale dovuto alla povertà",
+          "description": "il costo della povertà per l'intera società, la sintesi di tutti i motivi di costo della povertà"
+        },
+        "fr": {
+          "name": "coût social dû à la pauvreté",
+          "description": "le coût de la pauvreté pour l'ensemble de la société, la synthèse de toutes les raisons de coût de la pauvreté"
+        },
+        "es": {
+          "name": "coste social debido a la pobreza",
+          "description": "el coste de la pobreza para toda la sociedad, el resumen de todos los motivos de coste de la pobreza"
+        },
+        "zh": {
+          "name": "贫困导致的社会成本",
+          "description": "贫困给整个社会造成的成本，即贫困所有成本成因的汇总"
+        },
+        "ar": {
+          "name": "تكلفة اجتماعية بسبب الفقر",
+          "description": "تكلفة الفقر على المجتمع بأسره، وهي حصيلة جميع مسببات التكلفة للفقر"
+        }
+      }
     },
     {
       "name": "crime due to poverty",
       "from": "poverty",
       "verb": "can cause",
-      "to": "crime"
+      "to": "crime",
+      "translations": {
+        "de": {
+          "name": "Kriminalität durch Armut"
+        },
+        "it": {
+          "name": "criminalità dovuta alla povertà"
+        },
+        "fr": {
+          "name": "criminalité due à la pauvreté"
+        },
+        "es": {
+          "name": "delincuencia debida a la pobreza"
+        },
+        "zh": {
+          "name": "贫困导致的犯罪"
+        },
+        "ar": {
+          "name": "جريمة بسبب الفقر"
+        }
+      }
     },
     {
       "name": "health cost due to poverty",
       "from": "poverty",
       "verb": "can cause",
-      "to": "health cost"
+      "to": "health cost",
+      "translations": {
+        "de": {
+          "name": "Gesundheitskosten durch Armut"
+        },
+        "it": {
+          "name": "costo sanitario dovuto alla povertà"
+        },
+        "fr": {
+          "name": "coût sanitaire dû à la pauvreté"
+        },
+        "es": {
+          "name": "coste sanitario debido a la pobreza"
+        },
+        "zh": {
+          "name": "贫困导致的健康成本"
+        },
+        "ar": {
+          "name": "تكلفة صحية بسبب الفقر"
+        }
+      }
     },
     {
       "name": "income loss due to poverty",
       "from": "poverty",
       "verb": "can cause",
       "to": "income loss",
-      "description": "a child who grows up poor earns less as adult, e.g. because of less schooling and worse health"
+      "description": "a child who grows up poor earns less as adult, e.g. because of less schooling and worse health",
+      "translations": {
+        "de": {
+          "name": "Einkommensverlust durch Armut",
+          "description": "ein Kind, das arm aufwächst, verdient als Erwachsener weniger, z. B. wegen weniger Schulbildung und schlechterer Gesundheit"
+        },
+        "it": {
+          "name": "perdita di reddito dovuta alla povertà",
+          "description": "un bambino che cresce povero guadagna meno da adulto, ad es. a causa di una minore istruzione scolastica e di una salute peggiore"
+        },
+        "fr": {
+          "name": "perte de revenu due à la pauvreté",
+          "description": "un enfant qui grandit pauvre gagne moins à l'âge adulte, p. ex. en raison d'une scolarité plus courte et d'une moins bonne santé"
+        },
+        "es": {
+          "name": "pérdida de ingresos debida a la pobreza",
+          "description": "un niño que crece pobre gana menos de adulto, p. ej. por una menor escolarización y una peor salud"
+        },
+        "zh": {
+          "name": "贫困导致的收入损失",
+          "description": "在贫困中长大的儿童成年后收入较低，例如因为受教育较少和健康状况较差"
+        },
+        "ar": {
+          "name": "خسارة الدخل بسبب الفقر",
+          "description": "الطفل الذي ينشأ فقيرًا يكسب أقل عندما يصبح بالغًا، مثلًا بسبب قلة التعليم المدرسي وسوء الصحة"
+        }
+      }
     },
     {
       "name": "life expectancy gap due to poverty",
       "from": "poverty",
       "verb": "can cause",
-      "to": "life expectancy gap"
+      "to": "life expectancy gap",
+      "translations": {
+        "de": {
+          "name": "Lebenserwartungslücke durch Armut"
+        },
+        "it": {
+          "name": "divario di aspettativa di vita dovuto alla povertà"
+        },
+        "fr": {
+          "name": "écart d'espérance de vie dû à la pauvreté"
+        },
+        "es": {
+          "name": "brecha de esperanza de vida debida a la pobreza"
+        },
+        "zh": {
+          "name": "贫困导致的预期寿命差距"
+        },
+        "ar": {
+          "name": "فجوة متوسط العمر المتوقع بسبب الفقر"
+        }
+      }
     },
     {
       "name": "stunting due to poverty",
       "from": "poverty",
       "verb": "can cause",
-      "to": "stunting"
+      "to": "stunting",
+      "translations": {
+        "de": {
+          "name": "Wachstumsverzögerung durch Armut"
+        },
+        "it": {
+          "name": "arresto della crescita dovuto alla povertà"
+        },
+        "fr": {
+          "name": "retard de croissance dû à la pauvreté"
+        },
+        "es": {
+          "name": "retraso del crecimiento debido a la pobreza"
+        },
+        "zh": {
+          "name": "贫困导致的发育迟缓"
+        },
+        "ar": {
+          "name": "تقزم بسبب الفقر"
+        }
+      }
     },
     {
       "name": "hunger due to poverty",
       "from": "poverty",
       "verb": "can cause",
-      "to": "hunger"
+      "to": "hunger",
+      "translations": {
+        "de": {
+          "name": "Hunger durch Armut"
+        },
+        "it": {
+          "name": "fame dovuta alla povertà"
+        },
+        "fr": {
+          "name": "faim due à la pauvreté"
+        },
+        "es": {
+          "name": "hambre debida a la pobreza"
+        },
+        "zh": {
+          "name": "贫困导致的饥饿"
+        },
+        "ar": {
+          "name": "جوع بسبب الفقر"
+        }
+      }
     },
     {
       "name": "household air pollution due to poverty",
       "from": "poverty",
       "verb": "can cause",
       "to": "household air pollution",
-      "description": "a poor household cannot afford clean fuels like gas or electricity and cooks on open fires or inefficient stoves"
+      "description": "a poor household cannot afford clean fuels like gas or electricity and cooks on open fires or inefficient stoves",
+      "translations": {
+        "de": {
+          "name": "Luftverschmutzung in Haushalten durch Armut",
+          "description": "ein armer Haushalt kann sich saubere Brennstoffe wie Gas oder Strom nicht leisten und kocht auf offenem Feuer oder ineffizienten Öfen"
+        },
+        "it": {
+          "name": "inquinamento atmosferico domestico dovuto alla povertà",
+          "description": "una famiglia povera non può permettersi combustibili puliti come il gas o l'elettricità e cucina su fuochi aperti o stufe inefficienti"
+        },
+        "fr": {
+          "name": "pollution de l'air domestique due à la pauvreté",
+          "description": "un ménage pauvre ne peut pas se permettre des combustibles propres comme le gaz ou l'électricité et cuisine sur des feux ouverts ou des poêles inefficaces"
+        },
+        "es": {
+          "name": "contaminación del aire doméstico debida a la pobreza",
+          "description": "un hogar pobre no puede permitirse combustibles limpios como el gas o la electricidad y cocina en fuegos abiertos o estufas ineficientes"
+        },
+        "zh": {
+          "name": "贫困导致的家庭空气污染",
+          "description": "贫困家庭负担不起燃气或电力等清洁燃料，只能在明火或低效炉灶上做饭"
+        },
+        "ar": {
+          "name": "تلوث الهواء المنزلي بسبب الفقر",
+          "description": "لا تستطيع الأسرة الفقيرة تحمّل تكلفة الوقود النظيف مثل الغاز أو الكهرباء فتطهو على نيران مكشوفة أو مواقد غير كفؤة"
+        }
+      }
     },
     {
       "name": "unsafe WASH due to poverty",
       "from": "poverty",
       "verb": "can cause",
-      "to": "unsafe WASH"
+      "to": "unsafe WASH",
+      "translations": {
+        "de": {
+          "name": "unsicheres WASH durch Armut"
+        },
+        "it": {
+          "name": "WASH non sicuro dovuto alla povertà"
+        },
+        "fr": {
+          "name": "WASH non sûr dû à la pauvreté"
+        },
+        "es": {
+          "name": "WASH inseguro debido a la pobreza"
+        },
+        "zh": {
+          "name": "贫困导致的不安全的 WASH"
+        },
+        "ar": {
+          "name": "WASH غير آمن بسبب الفقر"
+        }
+      }
     },
     {
       "name": "poverty reason",
       "description": "a reason of the potential loss of poverty; the page of this phrase shows the table of the reasons with the loss that each causes",
       "from": "reason",
       "verb": "of",
-      "to": "poverty"
+      "to": "poverty",
+      "translations": {
+        "de": {
+          "name": "Armutsursache",
+          "description": "eine Ursache des potenziellen Verlusts der Armut; die Seite dieser Phrase zeigt die Tabelle der Ursachen mit dem Verlust, den jede bewirkt"
+        },
+        "it": {
+          "name": "motivo della povertà",
+          "description": "un motivo della perdita potenziale della povertà; la pagina di questa frase mostra la tabella dei motivi con la perdita causata da ciascuno"
+        },
+        "fr": {
+          "name": "raison de la pauvreté",
+          "description": "une raison de la perte potentielle de la pauvreté ; la page de cette phrase affiche le tableau des raisons avec la perte que chacune provoque"
+        },
+        "es": {
+          "name": "motivo de la pobreza",
+          "description": "un motivo de la pérdida potencial de la pobreza; la página de esta frase muestra la tabla de los motivos con la pérdida que causa cada uno"
+        },
+        "zh": {
+          "name": "贫困成因",
+          "description": "贫困潜在损失的一个成因；该短语的页面显示各成因及其各自造成的损失的表格"
+        },
+        "ar": {
+          "name": "مسبب الفقر",
+          "description": "مسبب للخسارة المحتملة للفقر؛ وتعرض صفحة هذه العبارة جدول المسببات مع الخسارة التي يسببها كل منها"
+        }
+      }
     },
     {
       "name": "hunger (poverty reason)",
       "from": "hunger",
       "verb": "is a",
-      "to": "poverty reason"
+      "to": "poverty reason",
+      "translations": {
+        "de": {
+          "name": "Hunger (Armutsursache)"
+        },
+        "it": {
+          "name": "fame (motivo della povertà)"
+        },
+        "fr": {
+          "name": "faim (raison de la pauvreté)"
+        },
+        "es": {
+          "name": "hambre (motivo de la pobreza)"
+        },
+        "zh": {
+          "name": "饥饿（贫困成因）"
+        },
+        "ar": {
+          "name": "جوع (مسبب الفقر)"
+        }
+      }
     },
     {
       "name": "social cost (poverty reason)",
       "from": "social cost",
       "verb": "is a",
-      "to": "poverty reason"
+      "to": "poverty reason",
+      "translations": {
+        "de": {
+          "name": "soziale Kosten (Armutsursache)"
+        },
+        "it": {
+          "name": "costo sociale (motivo della povertà)"
+        },
+        "fr": {
+          "name": "coût social (raison de la pauvreté)"
+        },
+        "es": {
+          "name": "coste social (motivo de la pobreza)"
+        },
+        "zh": {
+          "name": "社会成本（贫困成因）"
+        },
+        "ar": {
+          "name": "تكلفة اجتماعية (مسبب الفقر)"
+        }
+      }
     },
     {
       "name": "crime (poverty reason)",
       "from": "crime",
       "verb": "is a",
-      "to": "poverty reason"
+      "to": "poverty reason",
+      "translations": {
+        "de": {
+          "name": "Kriminalität (Armutsursache)"
+        },
+        "it": {
+          "name": "criminalità (motivo della povertà)"
+        },
+        "fr": {
+          "name": "criminalité (raison de la pauvreté)"
+        },
+        "es": {
+          "name": "delincuencia (motivo de la pobreza)"
+        },
+        "zh": {
+          "name": "犯罪（贫困成因）"
+        },
+        "ar": {
+          "name": "جريمة (مسبب الفقر)"
+        }
+      }
     },
     {
       "name": "health cost (poverty reason)",
       "from": "health cost",
       "verb": "is a",
-      "to": "poverty reason"
+      "to": "poverty reason",
+      "translations": {
+        "de": {
+          "name": "Gesundheitskosten (Armutsursache)"
+        },
+        "it": {
+          "name": "costo sanitario (motivo della povertà)"
+        },
+        "fr": {
+          "name": "coût sanitaire (raison de la pauvreté)"
+        },
+        "es": {
+          "name": "coste sanitario (motivo de la pobreza)"
+        },
+        "zh": {
+          "name": "健康成本（贫困成因）"
+        },
+        "ar": {
+          "name": "تكلفة صحية (مسبب الفقر)"
+        }
+      }
     },
     {
       "name": "income loss (poverty reason)",
       "from": "income loss",
       "verb": "is a",
-      "to": "poverty reason"
+      "to": "poverty reason",
+      "translations": {
+        "de": {
+          "name": "Einkommensverlust (Armutsursache)"
+        },
+        "it": {
+          "name": "perdita di reddito (motivo della povertà)"
+        },
+        "fr": {
+          "name": "perte de revenu (raison de la pauvreté)"
+        },
+        "es": {
+          "name": "pérdida de ingresos (motivo de la pobreza)"
+        },
+        "zh": {
+          "name": "收入损失（贫困成因）"
+        },
+        "ar": {
+          "name": "خسارة الدخل (مسبب الفقر)"
+        }
+      }
     },
     {
       "name": "life expectancy gap (poverty reason)",
       "from": "life expectancy gap",
       "verb": "is a",
-      "to": "poverty reason"
+      "to": "poverty reason",
+      "translations": {
+        "de": {
+          "name": "Lebenserwartungslücke (Armutsursache)"
+        },
+        "it": {
+          "name": "divario di aspettativa di vita (motivo della povertà)"
+        },
+        "fr": {
+          "name": "écart d'espérance de vie (raison de la pauvreté)"
+        },
+        "es": {
+          "name": "brecha de esperanza de vida (motivo de la pobreza)"
+        },
+        "zh": {
+          "name": "预期寿命差距（贫困成因）"
+        },
+        "ar": {
+          "name": "فجوة متوسط العمر المتوقع (مسبب الفقر)"
+        }
+      }
     },
     {
       "name": "stunting (poverty reason)",
       "from": "stunting",
       "verb": "is a",
-      "to": "poverty reason"
+      "to": "poverty reason",
+      "translations": {
+        "de": {
+          "name": "Wachstumsverzögerung (Armutsursache)"
+        },
+        "it": {
+          "name": "arresto della crescita (motivo della povertà)"
+        },
+        "fr": {
+          "name": "retard de croissance (raison de la pauvreté)"
+        },
+        "es": {
+          "name": "retraso del crecimiento (motivo de la pobreza)"
+        },
+        "zh": {
+          "name": "发育迟缓（贫困成因）"
+        },
+        "ar": {
+          "name": "تقزم (مسبب الفقر)"
+        }
+      }
     },
     {
       "name": "household air pollution (poverty reason)",
       "from": "household air pollution",
       "verb": "is a",
-      "to": "poverty reason"
+      "to": "poverty reason",
+      "translations": {
+        "de": {
+          "name": "Luftverschmutzung in Haushalten (Armutsursache)"
+        },
+        "it": {
+          "name": "inquinamento atmosferico domestico (motivo della povertà)"
+        },
+        "fr": {
+          "name": "pollution de l'air domestique (raison de la pauvreté)"
+        },
+        "es": {
+          "name": "contaminación del aire doméstico (motivo de la pobreza)"
+        },
+        "zh": {
+          "name": "家庭空气污染（贫困成因）"
+        },
+        "ar": {
+          "name": "تلوث الهواء المنزلي (مسبب الفقر)"
+        }
+      }
     },
     {
       "name": "unsafe WASH (poverty reason)",
       "from": "unsafe WASH",
       "verb": "is a",
-      "to": "poverty reason"
+      "to": "poverty reason",
+      "translations": {
+        "de": {
+          "name": "unsicheres WASH (Armutsursache)"
+        },
+        "it": {
+          "name": "WASH non sicuro (motivo della povertà)"
+        },
+        "fr": {
+          "name": "WASH non sûr (raison de la pauvreté)"
+        },
+        "es": {
+          "name": "WASH inseguro (motivo de la pobreza)"
+        },
+        "zh": {
+          "name": "不安全的 WASH（贫困成因）"
+        },
+        "ar": {
+          "name": "WASH غير آمن (مسبب الفقر)"
+        }
+      }
     },
     {
       "name": "potential loss",
@@ -460,19 +1238,85 @@
       "description": "the own columns of the table of the poverty reasons",
       "from": "poverty reason",
       "verb": "has a",
-      "to": "table column"
+      "to": "table column",
+      "translations": {
+        "de": {
+          "name": "Spalten der Armutsursachen",
+          "description": "die eigenen Spalten der Tabelle der Armutsursachen"
+        },
+        "it": {
+          "name": "colonne dei motivi della povertà",
+          "description": "le colonne proprie della tabella dei motivi della povertà"
+        },
+        "fr": {
+          "name": "colonnes des raisons de la pauvreté",
+          "description": "les colonnes propres du tableau des raisons de la pauvreté"
+        },
+        "es": {
+          "name": "columnas de los motivos de la pobreza",
+          "description": "las columnas propias de la tabla de los motivos de la pobreza"
+        },
+        "zh": {
+          "name": "贫困成因列",
+          "description": "贫困成因表格的专用列"
+        },
+        "ar": {
+          "name": "أعمدة مسببات الفقر",
+          "description": "الأعمدة الخاصة بجدول مسببات الفقر"
+        }
+      }
     },
     {
       "name": "poverty reason columns reason",
       "from": "poverty reason columns",
       "verb": "has a",
-      "to": "reason"
+      "to": "reason",
+      "translations": {
+        "de": {
+          "name": "Spalte Ursache der Armutsursachen"
+        },
+        "it": {
+          "name": "colonna motivo dei motivi della povertà"
+        },
+        "fr": {
+          "name": "colonne raison des raisons de la pauvreté"
+        },
+        "es": {
+          "name": "columna motivo de los motivos de la pobreza"
+        },
+        "zh": {
+          "name": "贫困成因的成因列"
+        },
+        "ar": {
+          "name": "عمود المسبب لمسببات الفقر"
+        }
+      }
     },
     {
       "name": "poverty reason columns potential loss in EUR",
       "from": "poverty reason columns",
       "verb": "has a",
-      "to": "potential loss in EUR"
+      "to": "potential loss in EUR",
+      "translations": {
+        "de": {
+          "name": "Spalte potenzieller Verlust in EUR der Armutsursachen"
+        },
+        "it": {
+          "name": "colonna perdita potenziale in EUR dei motivi della povertà"
+        },
+        "fr": {
+          "name": "colonne perte potentielle en EUR des raisons de la pauvreté"
+        },
+        "es": {
+          "name": "columna pérdida potencial en EUR de los motivos de la pobreza"
+        },
+        "zh": {
+          "name": "贫困成因的以 EUR 计潜在损失列"
+        },
+        "ar": {
+          "name": "عمود الخسارة المحتملة بـ EUR لمسببات الفقر"
+        }
+      }
     },
     {
       "from": "poverty reason columns potential loss in EUR",
@@ -489,61 +1333,341 @@
       "description": "the own default sorting of the table of the poverty reasons, the biggest potential loss on top",
       "from": "poverty reason",
       "verb": "has a",
-      "to": "table sort"
+      "to": "table sort",
+      "translations": {
+        "de": {
+          "name": "Sortierung der Armutsursachen",
+          "description": "die eigene Standardsortierung der Tabelle der Armutsursachen, der größte potenzielle Verlust oben"
+        },
+        "it": {
+          "name": "ordinamento dei motivi della povertà",
+          "description": "l'ordinamento predefinito proprio della tabella dei motivi della povertà, la perdita potenziale maggiore in alto"
+        },
+        "fr": {
+          "name": "tri des raisons de la pauvreté",
+          "description": "le tri par défaut propre du tableau des raisons de la pauvreté, la plus grande perte potentielle en haut"
+        },
+        "es": {
+          "name": "ordenación de los motivos de la pobreza",
+          "description": "la ordenación predeterminada propia de la tabla de los motivos de la pobreza, la mayor pérdida potencial arriba"
+        },
+        "zh": {
+          "name": "贫困成因排序",
+          "description": "贫困成因表格专用的默认排序，最大潜在损失排在最上方"
+        },
+        "ar": {
+          "name": "فرز مسببات الفقر",
+          "description": "الفرز الافتراضي الخاص بجدول مسببات الفقر، مع وضع الخسارة المحتملة الأكبر في الأعلى"
+        }
+      }
     },
     {
       "name": "poverty reason sort numeric descending of potential loss in EUR",
       "from": "poverty reason sort",
       "verb": "has a",
-      "to": "numeric descending of potential loss in EUR"
+      "to": "numeric descending of potential loss in EUR",
+      "translations": {
+        "de": {
+          "name": "Sortierung der Armutsursachen numerisch absteigend nach potenziellem Verlust in EUR"
+        },
+        "it": {
+          "name": "ordinamento dei motivi della povertà numerico decrescente per perdita potenziale in EUR"
+        },
+        "fr": {
+          "name": "tri des raisons de la pauvreté numérique décroissant selon la perte potentielle en EUR"
+        },
+        "es": {
+          "name": "ordenación de los motivos de la pobreza numérica descendente por pérdida potencial en EUR"
+        },
+        "zh": {
+          "name": "贫困成因按以 EUR 计潜在损失数值降序排序"
+        },
+        "ar": {
+          "name": "فرز تنازلي رقمي لمسببات الفقر حسب الخسارة المحتملة بـ EUR"
+        }
+      }
     }
   ],
   "sources": [
     {
       "name": "McLaughlin & Rank (2018)",
       "description": "McLaughlin, M., Rank, M. R. (2018): Estimating the Economic Cost of Childhood Poverty in the United States. Social Work Research 42(2), 73-83. The annual aggregate cost of the child poverty in the United States in 2015 is USD 1.0298 trillion or 5.4 percent of the GDP; crime and incarceration are 39 percent of the cost, the reduced lifetime earnings 29 percent (USD 294.0 billion) and the ill health 19 percent; every dollar spent on reducing child poverty saves at least seven dollars.",
-      "url": "https://openscholarship.wustl.edu/csd_research/836"
+      "url": "https://openscholarship.wustl.edu/csd_research/836",
+      "translations": {
+        "de": {
+          "name": "McLaughlin & Rank (2018)",
+          "description": "McLaughlin, M., Rank, M. R. (2018): Estimating the Economic Cost of Childhood Poverty in the United States. Social Work Research 42(2), 73-83. Die jährlichen Gesamtkosten der Kinderarmut in den Vereinigten Staaten betragen 2015 1,0298 Billionen USD oder 5,4 Prozent des BIP; Kriminalität und Inhaftierung machen 39 Prozent der Kosten aus, die verringerten Lebenseinkommen 29 Prozent (294,0 Milliarden USD) und die schlechte Gesundheit 19 Prozent; jeder Dollar, der für die Verringerung der Kinderarmut ausgegeben wird, spart mindestens sieben Dollar."
+        },
+        "it": {
+          "name": "McLaughlin & Rank (2018)",
+          "description": "McLaughlin, M., Rank, M. R. (2018): Estimating the Economic Cost of Childhood Poverty in the United States. Social Work Research 42(2), 73-83. Il costo aggregato annuo della povertà infantile negli Stati Uniti nel 2015 è di 1,0298 mila miliardi di USD, pari al 5,4 percento del PIL; criminalità e carcerazione rappresentano il 39 percento del costo, i minori redditi nell'arco della vita il 29 percento (294,0 miliardi di USD) e la cattiva salute il 19 percento; ogni dollaro speso per ridurre la povertà infantile ne fa risparmiare almeno sette."
+        },
+        "fr": {
+          "name": "McLaughlin & Rank (2018)",
+          "description": "McLaughlin, M., Rank, M. R. (2018) : Estimating the Economic Cost of Childhood Poverty in the United States. Social Work Research 42(2), 73-83. Le coût agrégé annuel de la pauvreté infantile aux États-Unis en 2015 est de 1 029,8 milliards d'USD, soit 5,4 pour cent du PIB ; la criminalité et l'incarcération représentent 39 pour cent du coût, la baisse des revenus sur la vie 29 pour cent (294,0 milliards d'USD) et la mauvaise santé 19 pour cent ; chaque dollar dépensé pour réduire la pauvreté infantile en économise au moins sept."
+        },
+        "es": {
+          "name": "McLaughlin & Rank (2018)",
+          "description": "McLaughlin, M., Rank, M. R. (2018): Estimating the Economic Cost of Childhood Poverty in the United States. Social Work Research 42(2), 73-83. El coste agregado anual de la pobreza infantil en los Estados Unidos en 2015 es de 1,0298 billones de USD o el 5,4 por ciento del PIB; la delincuencia y el encarcelamiento suponen el 39 por ciento del coste, la reducción de los ingresos a lo largo de la vida el 29 por ciento (294,0 miles de millones de USD) y la mala salud el 19 por ciento; cada dólar gastado en reducir la pobreza infantil ahorra al menos siete dólares."
+        },
+        "zh": {
+          "name": "McLaughlin & Rank (2018)",
+          "description": "McLaughlin, M., Rank, M. R.（2018）：Estimating the Economic Cost of Childhood Poverty in the United States。Social Work Research 42(2)，73-83。2015 年美国儿童贫困的年度总成本为 1.0298 万亿美元，即国内生产总值的 5.4%；犯罪和监禁占成本的 39%，终生收入减少占 29%（2940 亿美元），健康不良占 19%；用于减少儿童贫困的每一美元至少可节省七美元。"
+        },
+        "ar": {
+          "name": "McLaughlin & Rank (2018)",
+          "description": "McLaughlin, M., Rank, M. R. (2018): Estimating the Economic Cost of Childhood Poverty in the United States. Social Work Research 42(2)، 73-83. تبلغ التكلفة الإجمالية السنوية لفقر الأطفال في الولايات المتحدة في عام 2015 مبلغ 1.0298 تريليون دولار أمريكي أو 5.4 في المئة من الناتج المحلي الإجمالي؛ وتمثل الجريمة والسجن 39 في المئة من التكلفة، وانخفاض الدخل على مدى الحياة 29 في المئة (294.0 مليار دولار أمريكي)، واعتلال الصحة 19 في المئة؛ وكل دولار يُنفق على الحد من فقر الأطفال يوفر سبعة دولارات على الأقل."
+        }
+      }
     },
     {
       "name": "National Academies (2019) A Roadmap to Reducing Child Poverty",
       "description": "National Academies of Sciences, Engineering, and Medicine (2019): A Roadmap to Reducing Child Poverty. Studies estimate that the child poverty costs the United States between USD 800 billion and 1.1 trillion annually in lost adult productivity, increased costs of crime and increased health expenditures; two policy packages would halve the child poverty within ten years for USD 90 to 110 billion per year.",
       "doi": "10.17226/25246",
-      "url": "https://nap.nationalacademies.org/child-poverty/highlights.html"
+      "url": "https://nap.nationalacademies.org/child-poverty/highlights.html",
+      "translations": {
+        "de": {
+          "name": "National Academies (2019) A Roadmap to Reducing Child Poverty",
+          "description": "National Academies of Sciences, Engineering, and Medicine (2019): A Roadmap to Reducing Child Poverty. Studien schätzen, dass die Kinderarmut die Vereinigten Staaten jährlich zwischen 800 Milliarden und 1,1 Billionen USD an verlorener Produktivität im Erwachsenenalter, höheren Kosten der Kriminalität und höheren Gesundheitsausgaben kostet; zwei Maßnahmenpakete würden die Kinderarmut innerhalb von zehn Jahren für 90 bis 110 Milliarden USD pro Jahr halbieren."
+        },
+        "it": {
+          "name": "National Academies (2019) A Roadmap to Reducing Child Poverty",
+          "description": "National Academies of Sciences, Engineering, and Medicine (2019): A Roadmap to Reducing Child Poverty. Gli studi stimano che la povertà infantile costi agli Stati Uniti tra 800 miliardi e 1,1 mila miliardi di USD all'anno in perdita di produttività degli adulti, maggiori costi della criminalità e maggiori spese sanitarie; due pacchetti di misure dimezzerebbero la povertà infantile entro dieci anni con una spesa da 90 a 110 miliardi di USD all'anno."
+        },
+        "fr": {
+          "name": "National Academies (2019) A Roadmap to Reducing Child Poverty",
+          "description": "National Academies of Sciences, Engineering, and Medicine (2019) : A Roadmap to Reducing Child Poverty. Des études estiment que la pauvreté infantile coûte chaque année aux États-Unis entre 800 milliards et 1 100 milliards d'USD en perte de productivité des adultes, en hausse des coûts de la criminalité et en hausse des dépenses de santé ; deux ensembles de mesures réduiraient de moitié la pauvreté infantile en dix ans pour 90 à 110 milliards d'USD par an."
+        },
+        "es": {
+          "name": "National Academies (2019) A Roadmap to Reducing Child Poverty",
+          "description": "National Academies of Sciences, Engineering, and Medicine (2019): A Roadmap to Reducing Child Poverty. Los estudios estiman que la pobreza infantil cuesta a los Estados Unidos entre 800 miles de millones y 1,1 billones de USD al año en pérdida de productividad adulta, mayores costes de la delincuencia y mayores gastos sanitarios; dos paquetes de medidas reducirían a la mitad la pobreza infantil en diez años por 90 a 110 miles de millones de USD al año."
+        },
+        "zh": {
+          "name": "National Academies (2019) A Roadmap to Reducing Child Poverty",
+          "description": "National Academies of Sciences, Engineering, and Medicine（2019）：A Roadmap to Reducing Child Poverty。研究估计，儿童贫困每年使美国在成年人生产力损失、犯罪成本增加和卫生支出增加方面付出 8000 亿至 1.1 万亿美元的代价；两套政策方案每年投入 900 亿至 1100 亿美元，可在十年内使儿童贫困减半。"
+        },
+        "ar": {
+          "name": "National Academies (2019) A Roadmap to Reducing Child Poverty",
+          "description": "National Academies of Sciences, Engineering, and Medicine (2019): A Roadmap to Reducing Child Poverty. تقدّر الدراسات أن فقر الأطفال يكلف الولايات المتحدة سنويًا ما بين 800 مليار و1.1 تريليون دولار أمريكي في صورة إنتاجية مفقودة للبالغين وتكاليف أعلى للجريمة ونفقات صحية أعلى؛ ومن شأن حزمتين من السياسات أن تخفضا فقر الأطفال إلى النصف خلال عشر سنوات بتكلفة تتراوح بين 90 و110 مليارات دولار أمريكي سنويًا."
+        }
+      }
     },
     {
       "name": "Joseph Rowntree Foundation (2016) Counting the cost of UK poverty",
       "description": "Bramley, G., Hirsch, D. et al. (2016): Counting the cost of UK poverty. Joseph Rowntree Foundation, by Loughborough University and Heriot-Watt University. Poverty costs the public purse about GBP 78 billion per year or 4 percent of the GDP: GBP 69 billion of public service spending, of which GBP 29 billion for health (25 percent of all health spending), GBP 10 billion for schools and GBP 9 billion for police and criminal justice, plus GBP 9 billion of lost tax revenue and additional benefits.",
-      "url": "https://lboro.ac.uk/news-events/news/2016/august/uk-poverty-cost.html"
+      "url": "https://lboro.ac.uk/news-events/news/2016/august/uk-poverty-cost.html",
+      "translations": {
+        "de": {
+          "name": "Joseph Rowntree Foundation (2016) Counting the cost of UK poverty",
+          "description": "Bramley, G., Hirsch, D. et al. (2016): Counting the cost of UK poverty. Joseph Rowntree Foundation, erstellt von der Loughborough University und der Heriot-Watt University. Armut kostet die öffentliche Hand rund 78 Milliarden GBP pro Jahr oder 4 Prozent des BIP: 69 Milliarden GBP an Ausgaben für öffentliche Dienstleistungen, davon 29 Milliarden GBP für Gesundheit (25 Prozent aller Gesundheitsausgaben), 10 Milliarden GBP für Schulen und 9 Milliarden GBP für Polizei und Strafjustiz, dazu 9 Milliarden GBP an entgangenen Steuereinnahmen und zusätzlichen Sozialleistungen."
+        },
+        "it": {
+          "name": "Joseph Rowntree Foundation (2016) Counting the cost of UK poverty",
+          "description": "Bramley, G., Hirsch, D. et al. (2016): Counting the cost of UK poverty. Joseph Rowntree Foundation, a cura della Loughborough University e della Heriot-Watt University. La povertà costa alle casse pubbliche circa 78 miliardi di GBP all'anno, pari al 4 percento del PIL: 69 miliardi di GBP di spesa per i servizi pubblici, di cui 29 miliardi di GBP per la sanità (25 percento di tutta la spesa sanitaria), 10 miliardi di GBP per le scuole e 9 miliardi di GBP per la polizia e la giustizia penale, più 9 miliardi di GBP di mancato gettito fiscale e prestazioni aggiuntive."
+        },
+        "fr": {
+          "name": "Joseph Rowntree Foundation (2016) Counting the cost of UK poverty",
+          "description": "Bramley, G., Hirsch, D. et al. (2016) : Counting the cost of UK poverty. Joseph Rowntree Foundation, réalisé par la Loughborough University et la Heriot-Watt University. La pauvreté coûte aux finances publiques environ 78 milliards de GBP par an, soit 4 pour cent du PIB : 69 milliards de GBP de dépenses de services publics, dont 29 milliards de GBP pour la santé (25 pour cent de toutes les dépenses de santé), 10 milliards de GBP pour les écoles et 9 milliards de GBP pour la police et la justice pénale, plus 9 milliards de GBP de recettes fiscales perdues et de prestations supplémentaires."
+        },
+        "es": {
+          "name": "Joseph Rowntree Foundation (2016) Counting the cost of UK poverty",
+          "description": "Bramley, G., Hirsch, D. et al. (2016): Counting the cost of UK poverty. Joseph Rowntree Foundation, elaborado por la Loughborough University y la Heriot-Watt University. La pobreza cuesta al erario público unos 78 miles de millones de GBP al año o el 4 por ciento del PIB: 69 miles de millones de GBP de gasto en servicios públicos, de los cuales 29 miles de millones de GBP para la sanidad (el 25 por ciento de todo el gasto sanitario), 10 miles de millones de GBP para las escuelas y 9 miles de millones de GBP para la policía y la justicia penal, más 9 miles de millones de GBP de ingresos fiscales perdidos y prestaciones adicionales."
+        },
+        "zh": {
+          "name": "Joseph Rowntree Foundation (2016) Counting the cost of UK poverty",
+          "description": "Bramley, G., Hirsch, D. 等（2016）：Counting the cost of UK poverty。Joseph Rowntree Foundation，由 Loughborough University 和 Heriot-Watt University 完成。贫困每年使公共财政付出约 780 亿英镑，即国内生产总值的 4%：其中 690 亿英镑为公共服务支出，包括 290 亿英镑用于卫生（占全部卫生支出的 25%）、100 亿英镑用于学校、90 亿英镑用于警务和刑事司法，另有 90 亿英镑为税收损失和额外福利。"
+        },
+        "ar": {
+          "name": "Joseph Rowntree Foundation (2016) Counting the cost of UK poverty",
+          "description": "Bramley, G., Hirsch, D. et al. (2016): Counting the cost of UK poverty. Joseph Rowntree Foundation، من إعداد Loughborough University وHeriot-Watt University. يكلف الفقر الخزينة العامة نحو 78 مليار جنيه إسترليني سنويًا أو 4 في المئة من الناتج المحلي الإجمالي: 69 مليار جنيه إسترليني من الإنفاق على الخدمات العامة، منها 29 مليار جنيه إسترليني للصحة (25 في المئة من مجمل الإنفاق الصحي) و10 مليارات جنيه إسترليني للمدارس و9 مليارات جنيه إسترليني للشرطة والعدالة الجنائية، إضافةً إلى 9 مليارات جنيه إسترليني من الإيرادات الضريبية المفقودة والإعانات الإضافية."
+        }
+      }
     },
     {
       "name": "Chetty et al. (2016)",
       "description": "Chetty, R., Stepner, M., Abraham, S. et al. (2016): The Association Between Income and Life Expectancy in the United States, 2001-2014. JAMA 315(16), 1750-1766. The gap of the life expectancy at age 40 between the richest 1 percent and the poorest 1 percent of the income distribution is 14.6 years (95 percent confidence interval 14.4 to 14.8) for men and 10.1 years (9.9 to 10.3) for women.",
-      "doi": "10.1001/jama.2016.4226"
+      "doi": "10.1001/jama.2016.4226",
+      "translations": {
+        "de": {
+          "name": "Chetty et al. (2016)",
+          "description": "Chetty, R., Stepner, M., Abraham, S. et al. (2016): The Association Between Income and Life Expectancy in the United States, 2001-2014. JAMA 315(16), 1750-1766. Der Unterschied der Lebenserwartung im Alter von 40 Jahren zwischen dem reichsten 1 Prozent und dem ärmsten 1 Prozent der Einkommensverteilung beträgt 14,6 Jahre (95-Prozent-Konfidenzintervall 14,4 bis 14,8) bei Männern und 10,1 Jahre (9,9 bis 10,3) bei Frauen."
+        },
+        "it": {
+          "name": "Chetty et al. (2016)",
+          "description": "Chetty, R., Stepner, M., Abraham, S. et al. (2016): The Association Between Income and Life Expectancy in the United States, 2001-2014. JAMA 315(16), 1750-1766. Il divario dell'aspettativa di vita a 40 anni tra l'1 percento più ricco e l'1 percento più povero della distribuzione del reddito è di 14,6 anni (intervallo di confidenza al 95 percento da 14,4 a 14,8) per gli uomini e di 10,1 anni (da 9,9 a 10,3) per le donne."
+        },
+        "fr": {
+          "name": "Chetty et al. (2016)",
+          "description": "Chetty, R., Stepner, M., Abraham, S. et al. (2016) : The Association Between Income and Life Expectancy in the United States, 2001-2014. JAMA 315(16), 1750-1766. L'écart d'espérance de vie à 40 ans entre le 1 pour cent le plus riche et le 1 pour cent le plus pauvre de la distribution des revenus est de 14,6 ans (intervalle de confiance à 95 pour cent de 14,4 à 14,8) pour les hommes et de 10,1 ans (9,9 à 10,3) pour les femmes."
+        },
+        "es": {
+          "name": "Chetty et al. (2016)",
+          "description": "Chetty, R., Stepner, M., Abraham, S. et al. (2016): The Association Between Income and Life Expectancy in the United States, 2001-2014. JAMA 315(16), 1750-1766. La brecha de la esperanza de vida a los 40 años entre el 1 por ciento más rico y el 1 por ciento más pobre de la distribución de los ingresos es de 14,6 años (intervalo de confianza del 95 por ciento de 14,4 a 14,8) para los hombres y de 10,1 años (9,9 a 10,3) para las mujeres."
+        },
+        "zh": {
+          "name": "Chetty et al. (2016)",
+          "description": "Chetty, R., Stepner, M., Abraham, S. 等（2016）：The Association Between Income and Life Expectancy in the United States, 2001-2014。JAMA 315(16)，1750-1766。收入分布中最富有的 1% 与最贫穷的 1% 之间 40 岁时预期寿命的差距，男性为 14.6 年（95% 置信区间 14.4 至 14.8），女性为 10.1 年（9.9 至 10.3）。"
+        },
+        "ar": {
+          "name": "Chetty et al. (2016)",
+          "description": "Chetty, R., Stepner, M., Abraham, S. et al. (2016): The Association Between Income and Life Expectancy in the United States, 2001-2014. JAMA 315(16)، 1750-1766. يبلغ الفرق في متوسط العمر المتوقع عند سن 40 بين أغنى 1 في المئة وأفقر 1 في المئة في توزيع الدخل 14.6 سنة (فترة ثقة 95 في المئة من 14.4 إلى 14.8) للرجال و10.1 سنة (من 9.9 إلى 10.3) للنساء."
+        }
+      }
     },
     {
       "name": "UNICEF WHO World Bank (2023) Joint Child Malnutrition Estimates",
       "description": "UNICEF, WHO, World Bank (2023): Levels and trends in child malnutrition, Joint Child Malnutrition Estimates 2023 edition. 148.1 million children under 5 or 22.3 percent were stunted in 2022; more than half of them lived in Asia and two out of five in Africa.",
-      "url": "https://www.who.int/publications/i/item/9789240073791"
+      "url": "https://www.who.int/publications/i/item/9789240073791",
+      "translations": {
+        "de": {
+          "name": "UNICEF WHO World Bank (2023) Joint Child Malnutrition Estimates",
+          "description": "UNICEF, WHO, Weltbank (2023): Levels and trends in child malnutrition, Joint Child Malnutrition Estimates, Ausgabe 2023. 148,1 Millionen Kinder unter 5 Jahren oder 22,3 Prozent hatten 2022 eine Wachstumsverzögerung; mehr als die Hälfte von ihnen lebte in Asien und zwei von fünf in Afrika."
+        },
+        "it": {
+          "name": "UNICEF WHO World Bank (2023) Joint Child Malnutrition Estimates",
+          "description": "UNICEF, OMS, Banca mondiale (2023): Levels and trends in child malnutrition, Joint Child Malnutrition Estimates edizione 2023. 148,1 milioni di bambini sotto i 5 anni, pari al 22,3 percento, presentavano un arresto della crescita nel 2022; più della metà di loro viveva in Asia e due su cinque in Africa."
+        },
+        "fr": {
+          "name": "UNICEF WHO World Bank (2023) Joint Child Malnutrition Estimates",
+          "description": "UNICEF, OMS, Banque mondiale (2023) : Levels and trends in child malnutrition, Joint Child Malnutrition Estimates édition 2023. 148,1 millions d'enfants de moins de 5 ans, soit 22,3 pour cent, présentaient un retard de croissance en 2022 ; plus de la moitié d'entre eux vivaient en Asie et deux sur cinq en Afrique."
+        },
+        "es": {
+          "name": "UNICEF WHO World Bank (2023) Joint Child Malnutrition Estimates",
+          "description": "UNICEF, OMS, Banco Mundial (2023): Levels and trends in child malnutrition, Joint Child Malnutrition Estimates edición 2023. 148,1 millones de niños menores de 5 años, o el 22,3 por ciento, sufrían retraso del crecimiento en 2022; más de la mitad de ellos vivían en Asia y dos de cada cinco en África."
+        },
+        "zh": {
+          "name": "UNICEF WHO World Bank (2023) Joint Child Malnutrition Estimates",
+          "description": "联合国儿童基金会、世卫组织、世界银行（2023）：Levels and trends in child malnutrition，Joint Child Malnutrition Estimates 2023 年版。2022 年有 1.481 亿 5 岁以下儿童（即 22.3%）发育迟缓；其中一半以上生活在亚洲，五分之二生活在非洲。"
+        },
+        "ar": {
+          "name": "UNICEF WHO World Bank (2023) Joint Child Malnutrition Estimates",
+          "description": "اليونيسف ومنظمة الصحة العالمية والبنك الدولي (2023): Levels and trends in child malnutrition، Joint Child Malnutrition Estimates إصدار 2023. كان 148.1 مليون طفل دون سن 5 أو 22.3 في المئة يعانون من التقزم في عام 2022؛ وكان أكثر من نصفهم يعيشون في آسيا واثنان من كل خمسة في أفريقيا."
+        }
+      }
     },
     {
       "name": "Galasso & Wagstaff (2019)",
       "description": "Galasso, E., Wagstaff, A. (2019): The aggregate income losses from childhood stunting and the returns to a nutrition intervention aimed at reducing stunting. Economics and Human Biology 34, 225-238. Development accounting over the channels schooling (-1.6 years), adult height (-6 cm) and cognitive skills (-0.6 standard deviations): on average the income per person is about 7 percent lower because some of the workers were stunted as children.",
-      "doi": "10.1016/j.ehb.2019.01.010"
+      "doi": "10.1016/j.ehb.2019.01.010",
+      "translations": {
+        "de": {
+          "name": "Galasso & Wagstaff (2019)",
+          "description": "Galasso, E., Wagstaff, A. (2019): The aggregate income losses from childhood stunting and the returns to a nutrition intervention aimed at reducing stunting. Economics and Human Biology 34, 225-238. Entwicklungsbilanzierung über die Kanäle Schulbildung (-1,6 Jahre), Körpergröße als Erwachsener (-6 cm) und kognitive Fähigkeiten (-0,6 Standardabweichungen): Im Durchschnitt ist das Einkommen pro Person um rund 7 Prozent niedriger, weil einige der Arbeitskräfte als Kinder eine Wachstumsverzögerung hatten."
+        },
+        "it": {
+          "name": "Galasso & Wagstaff (2019)",
+          "description": "Galasso, E., Wagstaff, A. (2019): The aggregate income losses from childhood stunting and the returns to a nutrition intervention aimed at reducing stunting. Economics and Human Biology 34, 225-238. Contabilità dello sviluppo attraverso i canali istruzione scolastica (-1,6 anni), statura adulta (-6 cm) e abilità cognitive (-0,6 deviazioni standard): in media il reddito per persona è inferiore di circa il 7 percento perché alcuni dei lavoratori hanno subito un arresto della crescita da bambini."
+        },
+        "fr": {
+          "name": "Galasso & Wagstaff (2019)",
+          "description": "Galasso, E., Wagstaff, A. (2019) : The aggregate income losses from childhood stunting and the returns to a nutrition intervention aimed at reducing stunting. Economics and Human Biology 34, 225-238. Comptabilité du développement selon les canaux scolarité (-1,6 an), taille adulte (-6 cm) et compétences cognitives (-0,6 écart-type) : en moyenne, le revenu par personne est inférieur d'environ 7 pour cent parce que certains des travailleurs ont souffert d'un retard de croissance dans leur enfance."
+        },
+        "es": {
+          "name": "Galasso & Wagstaff (2019)",
+          "description": "Galasso, E., Wagstaff, A. (2019): The aggregate income losses from childhood stunting and the returns to a nutrition intervention aimed at reducing stunting. Economics and Human Biology 34, 225-238. Contabilidad del desarrollo a través de los canales escolarización (-1,6 años), estatura adulta (-6 cm) y habilidades cognitivas (-0,6 desviaciones estándar): en promedio, el ingreso por persona es alrededor de un 7 por ciento menor porque algunos de los trabajadores sufrieron retraso del crecimiento en la infancia."
+        },
+        "zh": {
+          "name": "Galasso & Wagstaff (2019)",
+          "description": "Galasso, E., Wagstaff, A.（2019）：The aggregate income losses from childhood stunting and the returns to a nutrition intervention aimed at reducing stunting。Economics and Human Biology 34，225-238。通过受教育程度（-1.6 年）、成年身高（-6 cm）和认知能力（-0.6 个标准差）等渠道进行发展核算：由于部分劳动者在儿童时期发育迟缓，人均收入平均约低 7%。"
+        },
+        "ar": {
+          "name": "Galasso & Wagstaff (2019)",
+          "description": "Galasso, E., Wagstaff, A. (2019): The aggregate income losses from childhood stunting and the returns to a nutrition intervention aimed at reducing stunting. Economics and Human Biology 34، 225-238. محاسبة التنمية عبر قنوات التعليم المدرسي (-1.6 سنة) والطول عند البلوغ (-6 cm) والمهارات الإدراكية (-0.6 انحراف معياري): في المتوسط يكون دخل الفرد أقل بنحو 7 في المئة لأن بعض العاملين عانوا من التقزم في طفولتهم."
+        }
+      }
     },
     {
       "name": "FAO et al. (2024) SOFI 2024",
       "description": "FAO, IFAD, UNICEF, WFP, WHO (2024): The State of Food Security and Nutrition in the World 2024. Between 713 and 757 million people were undernourished in 2023, 733 million at the mid-range, about one in eleven people and 152 million more than in 2019.",
-      "url": "https://data.unicef.org/resources/sofi-2024/"
+      "url": "https://data.unicef.org/resources/sofi-2024/",
+      "translations": {
+        "de": {
+          "name": "FAO et al. (2024) SOFI 2024",
+          "description": "FAO, IFAD, UNICEF, WFP, WHO (2024): The State of Food Security and Nutrition in the World 2024. Zwischen 713 und 757 Millionen Menschen waren 2023 unterernährt, 733 Millionen in der Mitte der Spanne, etwa jeder elfte Mensch und 152 Millionen mehr als 2019."
+        },
+        "it": {
+          "name": "FAO et al. (2024) SOFI 2024",
+          "description": "FAO, IFAD, UNICEF, PAM, OMS (2024): The State of Food Security and Nutrition in the World 2024. Tra 713 e 757 milioni di persone erano denutrite nel 2023, 733 milioni al centro dell'intervallo, circa una persona su undici e 152 milioni in più rispetto al 2019."
+        },
+        "fr": {
+          "name": "FAO et al. (2024) SOFI 2024",
+          "description": "FAO, FIDA, UNICEF, PAM, OMS (2024) : The State of Food Security and Nutrition in the World 2024. Entre 713 et 757 millions de personnes étaient sous-alimentées en 2023, 733 millions au milieu de la fourchette, environ une personne sur onze et 152 millions de plus qu'en 2019."
+        },
+        "es": {
+          "name": "FAO et al. (2024) SOFI 2024",
+          "description": "FAO, FIDA, UNICEF, PMA, OMS (2024): The State of Food Security and Nutrition in the World 2024. Entre 713 y 757 millones de personas estaban subalimentadas en 2023, 733 millones en el punto medio del rango, aproximadamente una de cada once personas y 152 millones más que en 2019."
+        },
+        "zh": {
+          "name": "FAO et al. (2024) SOFI 2024",
+          "description": "粮农组织、农发基金、联合国儿童基金会、粮食署、世卫组织（2024）：The State of Food Security and Nutrition in the World 2024。2023 年有 7.13 亿至 7.57 亿人食物不足，区间中值为 7.33 亿，约每十一人中就有一人，比 2019 年多 1.52 亿。"
+        },
+        "ar": {
+          "name": "FAO et al. (2024) SOFI 2024",
+          "description": "الفاو والصندوق الدولي للتنمية الزراعية واليونيسف وبرنامج الأغذية العالمي ومنظمة الصحة العالمية (2024): The State of Food Security and Nutrition in the World 2024. كان ما بين 713 و757 مليون شخص يعانون من نقص التغذية في عام 2023، و733 مليونًا في منتصف النطاق، أي نحو شخص واحد من كل أحد عشر شخصًا، و152 مليونًا أكثر مما كان عليه في عام 2019."
+        }
+      }
     },
     {
       "name": "WHO Household air pollution fact sheet",
       "description": "World Health Organization fact sheet Household air pollution: around 2.1 billion people cook on open fires or inefficient stoves fuelled by kerosene, biomass or coal; the household air pollution caused 2.9 million deaths in 2021, including over 309'000 deaths of children under the age of 5; an earlier version of the fact sheet stated 3.2 million deaths in 2020.",
-      "url": "https://www.who.int/news-room/fact-sheets/detail/household-air-pollution-and-health"
+      "url": "https://www.who.int/news-room/fact-sheets/detail/household-air-pollution-and-health",
+      "translations": {
+        "de": {
+          "name": "WHO Household air pollution fact sheet",
+          "description": "Faktenblatt der Weltgesundheitsorganisation Household air pollution: Rund 2,1 Milliarden Menschen kochen auf offenem Feuer oder ineffizienten Öfen, die mit Kerosin, Biomasse oder Kohle betrieben werden; die Luftverschmutzung in Haushalten verursachte 2021 2,9 Millionen Todesfälle, darunter über 309.000 Todesfälle von Kindern unter 5 Jahren; eine frühere Fassung des Faktenblatts nannte 3,2 Millionen Todesfälle im Jahr 2020."
+        },
+        "it": {
+          "name": "WHO Household air pollution fact sheet",
+          "description": "Scheda informativa dell'Organizzazione mondiale della sanità Household air pollution: circa 2,1 miliardi di persone cucinano su fuochi aperti o stufe inefficienti alimentati a cherosene, biomassa o carbone; l'inquinamento atmosferico domestico ha causato 2,9 milioni di decessi nel 2021, di cui oltre 309.000 decessi di bambini sotto i 5 anni; una versione precedente della scheda informativa indicava 3,2 milioni di decessi nel 2020."
+        },
+        "fr": {
+          "name": "WHO Household air pollution fact sheet",
+          "description": "Aide-mémoire de l'Organisation mondiale de la santé Household air pollution : environ 2,1 milliards de personnes cuisinent sur des feux ouverts ou des poêles inefficaces alimentés au kérosène, à la biomasse ou au charbon ; la pollution de l'air domestique a causé 2,9 millions de décès en 2021, dont plus de 309 000 décès d'enfants de moins de 5 ans ; une version antérieure de l'aide-mémoire indiquait 3,2 millions de décès en 2020."
+        },
+        "es": {
+          "name": "WHO Household air pollution fact sheet",
+          "description": "Nota descriptiva de la Organización Mundial de la Salud Household air pollution: alrededor de 2,1 miles de millones de personas cocinan en fuegos abiertos o estufas ineficientes alimentados con queroseno, biomasa o carbón; la contaminación del aire doméstico causó 2,9 millones de muertes en 2021, incluidas más de 309 000 muertes de niños menores de 5 años; una versión anterior de la nota descriptiva indicaba 3,2 millones de muertes en 2020."
+        },
+        "zh": {
+          "name": "WHO Household air pollution fact sheet",
+          "description": "世界卫生组织情况说明书 Household air pollution：约 21 亿人使用以煤油、生物质或煤为燃料的明火或低效炉灶做饭；2021 年家庭空气污染造成 290 万人死亡，其中包括超过 309,000 名 5 岁以下儿童死亡；该情况说明书的早期版本称 2020 年有 320 万人死亡。"
+        },
+        "ar": {
+          "name": "WHO Household air pollution fact sheet",
+          "description": "صحيفة وقائع منظمة الصحة العالمية Household air pollution: يطهو نحو 2.1 مليار شخص على نيران مكشوفة أو مواقد غير كفؤة تعمل بالكيروسين أو الكتلة الحيوية أو الفحم؛ وتسبب تلوث الهواء المنزلي في 2.9 مليون وفاة في عام 2021، منها أكثر من 309,000 وفاة لأطفال دون سن 5؛ وذكرت نسخة سابقة من صحيفة الوقائع 3.2 مليون وفاة في عام 2020."
+        }
+      }
     },
     {
       "name": "WHO (2023) Burden of disease attributable to unsafe WASH",
       "description": "World Health Organization (2023): Burden of disease attributable to unsafe drinking-water, sanitation and hygiene: 2019 update. At least 1.4 million deaths and 74 million DALYs in 2019 could have been prevented by safe WASH, including 395'000 deaths of children under 5; 89 percent of the attributable deaths were in low and lower-middle income countries; only four health outcomes are counted, so the true burden is likely higher.",
-      "url": "https://www.who.int/data/gho/data/themes/topics/water-sanitation-and-hygiene-burden-of-disease"
+      "url": "https://www.who.int/data/gho/data/themes/topics/water-sanitation-and-hygiene-burden-of-disease",
+      "translations": {
+        "de": {
+          "name": "WHO (2023) Burden of disease attributable to unsafe WASH",
+          "description": "Weltgesundheitsorganisation (2023): Burden of disease attributable to unsafe drinking-water, sanitation and hygiene: 2019 update. Mindestens 1,4 Millionen Todesfälle und 74 Millionen DALYs im Jahr 2019 hätten durch sicheres WASH verhindert werden können, darunter 395.000 Todesfälle von Kindern unter 5 Jahren; 89 Prozent der zurechenbaren Todesfälle traten in Ländern mit niedrigem und unterem mittlerem Einkommen auf; nur vier Gesundheitsfolgen werden gezählt, daher ist die tatsächliche Last wahrscheinlich höher."
+        },
+        "it": {
+          "name": "WHO (2023) Burden of disease attributable to unsafe WASH",
+          "description": "Organizzazione mondiale della sanità (2023): Burden of disease attributable to unsafe drinking-water, sanitation and hygiene: 2019 update. Almeno 1,4 milioni di decessi e 74 milioni di DALY nel 2019 avrebbero potuto essere evitati con un WASH sicuro, di cui 395.000 decessi di bambini sotto i 5 anni; l'89 percento dei decessi attribuibili si è verificato in paesi a basso reddito e a reddito medio-basso; vengono contati solo quattro esiti sanitari, quindi il carico reale è probabilmente più alto."
+        },
+        "fr": {
+          "name": "WHO (2023) Burden of disease attributable to unsafe WASH",
+          "description": "Organisation mondiale de la santé (2023) : Burden of disease attributable to unsafe drinking-water, sanitation and hygiene: 2019 update. Au moins 1,4 million de décès et 74 millions d'AVCI en 2019 auraient pu être évités par un WASH sûr, dont 395 000 décès d'enfants de moins de 5 ans ; 89 pour cent des décès attribuables sont survenus dans des pays à revenu faible et à revenu intermédiaire de la tranche inférieure ; seuls quatre effets sur la santé sont comptés, de sorte que la charge réelle est probablement plus élevée."
+        },
+        "es": {
+          "name": "WHO (2023) Burden of disease attributable to unsafe WASH",
+          "description": "Organización Mundial de la Salud (2023): Burden of disease attributable to unsafe drinking-water, sanitation and hygiene: 2019 update. Al menos 1,4 millones de muertes y 74 millones de AVAD en 2019 podrían haberse evitado con un WASH seguro, incluidas 395 000 muertes de niños menores de 5 años; el 89 por ciento de las muertes atribuibles se produjo en países de ingreso bajo y mediano bajo; solo se cuentan cuatro resultados de salud, por lo que la carga real es probablemente mayor."
+        },
+        "zh": {
+          "name": "WHO (2023) Burden of disease attributable to unsafe WASH",
+          "description": "世界卫生组织（2023）：Burden of disease attributable to unsafe drinking-water, sanitation and hygiene: 2019 update。2019 年，至少 140 万例死亡和 7400 万伤残调整生命年本可通过安全的 WASH 加以预防，其中包括 395,000 名 5 岁以下儿童死亡；89% 的可归因死亡发生在低收入和中低收入国家；只统计了四种健康结果，因此实际负担可能更高。"
+        },
+        "ar": {
+          "name": "WHO (2023) Burden of disease attributable to unsafe WASH",
+          "description": "منظمة الصحة العالمية (2023): Burden of disease attributable to unsafe drinking-water, sanitation and hygiene: 2019 update. كان من الممكن تجنب ما لا يقل عن 1.4 مليون وفاة و74 مليون سنة من سنوات العمر المعدلة حسب الإعاقة في عام 2019 بفضل WASH آمن، منها 395,000 وفاة لأطفال دون سن 5؛ ووقعت 89 في المئة من الوفيات المنسوبة في البلدان المنخفضة الدخل والبلدان ذات الدخل المتوسط الأدنى؛ ولا تُحتسب سوى أربع نتائج صحية، لذا يُرجح أن يكون العبء الفعلي أعلى."
+        }
+      }
     }
   ],
   "values": [

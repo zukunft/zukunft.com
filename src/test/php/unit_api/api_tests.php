@@ -622,7 +622,8 @@ class api_tests
         $del_url = THIS_URL . url_var::API_PATH . rest_ctrl::WORD . '/' . self::NO_ID;
         // negative: without the pod secret of the .env a call cannot name the visitor
         $test_name = 'a call with another pod secret does not act for the visitor that it names';
-        $headers = rest_call::frontend_headers(self::WRONG_POD_SECRET, users::SYSTEM_TEST_ID);
+        // the headers for the user url are also those of the delete url, because both are on this pod
+        $headers = rest_call::frontend_headers($usr_url, self::WRONG_POD_SECRET, users::SYSTEM_TEST_ID);
         [, $answer] = $t->get_without_session($usr_url, $headers);
         $t->assert_text_not_contains($test_name, $answer, users::SYSTEM_TEST_EMAIL, $t::TIMEOUT_LIMIT_REST);
         $test_name = '... and its change is refused without session';
@@ -634,12 +635,13 @@ class api_tests
             $t->dsp_warning('the api calls of the own frontend as the visitor are not tested, because the .env of this pod has no ' . ENV_POD_SECRET);
         } else {
             $test_name = 'a call with the pod secret acts for the visitor that the own frontend names';
-            $headers = rest_call::frontend_headers(POD_SECRET, users::SYSTEM_TEST_ID);
+            $headers = rest_call::frontend_headers($usr_url, POD_SECRET, users::SYSTEM_TEST_ID);
             [, $answer] = $t->get_without_session($usr_url, $headers);
             $t->assert_text_contains($test_name, $answer, users::SYSTEM_TEST_EMAIL, $t::TIMEOUT_LIMIT_REST);
             $test_name = '... and its change passes the session check, which the frontend has done for the visitor';
             [, $answer] = $t->delete_with_session($del_url, '', false, $headers);
-            $t->assert_text_not_contains($test_name, $answer, msg_id::CHANGE_BLOCKED_SESSION_TOKEN->text());
+            $refused_txt = msg_id::CHANGE_BLOCKED_SESSION_TOKEN->text();
+            $t->assert_text_not_contains($test_name, $answer, $refused_txt, $t::TIMEOUT_LIMIT_REST);
         }
     }
 

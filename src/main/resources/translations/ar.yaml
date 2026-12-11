@@ -1825,6 +1825,7 @@ messages:
   "could not write the file \"z$VarFileName$z\"": "تعذّرت كتابة الملف \"z$VarFileName$z\""
   "could not read the file \"z$VarFileName$z\"": "تعذّرت قراءة الملف \"z$VarFileName$z\""
   "could not remove the file \"z$VarFileName$z\"": "تعذّر حذف الملف \"z$VarFileName$z\""
+  "no pinned views found in the file \"z$VarFileName$z\"": "لم يتم العثور على عروض مثبتة في الملف \"z$VarFileName$z\""
   "formula id is missing in the import message z$VarJsonText$z": "معرّف الصيغة مفقود في رسالة الاستيراد z$VarJsonText$z"
   "formula JSON is missing in the import message z$VarJsonText$z": "JSON الصيغة مفقود في رسالة الاستيراد z$VarJsonText$z"
   "formula expression is missing in z$VarObjFormula$z": "تعبير الصيغة مفقود في z$VarObjFormula$z"
@@ -2387,8 +2388,8 @@ messages:
   translation_name_used: "لم تُحفظ الترجمة \"z$VarObjName$z\" إلى z$VarLanguage$z، لأن \"z$VarObjNameCheck$z\" يحمل هذا الاسم بالفعل في z$VarLanguage$z؛ يرجى استخدام اسم آخر."
   # die Texte der statischen Startseite, deren englischer Text in config.yaml (startup) steht
   startup_welcome_text: "مرحبًا بكم في zukunft.com. يمكن لهذا النظام مفتوح المصدر والبيانات أن يساعد على تجنب القرارات الخاطئة بالاعتماد على البيانات المنظَّمة. {intro} يحتوي هذا الإصدار المبكر {version} بالفعل على بعض الأمثلة:"
-  startup_intro_link: "اقرأ لماذا تحتاج الأرقام إلى كلمات وكيف يحسب zukunft.com بها."
-  startup_search_text: "يمكنك استخدام الحقل أدناه للوصول إلى مزيد من صفحات الكلمات المفتاحية، لكن لا ينبغي توقع قاعدة بيانات كاملة حاليًا. إذا لم يُعثر على كلمة مفتاحية، يمكنك إضافتها إلى قاعدة البيانات استنادًا مثلًا إلى ويكيبيديا وWikidata وأنظمة أخرى، للاستفادة من مزيد من البيانات في عمليات اتخاذ القرار. لتتمكن من تغيير البيانات، يجب عليك تسجيل الدخول."
+  startup_intro_link: "انقر هنا لمزيد من التفاصيل."
+  startup_search_text: "يمكنك استخدام الحقل أدناه للوصول إلى مزيد من صفحات الكلمات المفتاحية. {search} لا ينبغي توقع قاعدة بيانات كاملة حاليًا. إذا لم يُعثر على كلمة مفتاحية، يمكنك إضافتها إلى قاعدة البيانات استنادًا مثلًا إلى ويكيبيديا وWikidata وأنظمة أخرى، للاستفادة من مزيد من البيانات في عمليات اتخاذ القرار. لتتمكن من تغيير البيانات، يجب عليك تسجيل الدخول."
   startup_login_text: "لتتمكن من تغيير البيانات في هذا الإصدار {version}، يرجى"
   start_page_title: "zukunft.com - الحساب بالكلمات"
   start_page_search_placeholder: "مثلًا decision, raking, global, problem, solution ..."

@@ -1825,6 +1825,7 @@ messages:
   "could not write the file \"z$VarFileName$z\"": "无法写入文件 \"z$VarFileName$z\""
   "could not read the file \"z$VarFileName$z\"": "无法读取文件 \"z$VarFileName$z\""
   "could not remove the file \"z$VarFileName$z\"": "无法删除文件 \"z$VarFileName$z\""
+  "no pinned views found in the file \"z$VarFileName$z\"": "在文件 \"z$VarFileName$z\" 中未找到固定视图"
   "formula id is missing in the import message z$VarJsonText$z": "导入消息 z$VarJsonText$z 中缺少公式 ID"
   "formula JSON is missing in the import message z$VarJsonText$z": "导入消息 z$VarJsonText$z 中缺少公式 JSON"
   "formula expression is missing in z$VarObjFormula$z": "z$VarObjFormula$z 中缺少公式表达式"
@@ -2387,8 +2388,8 @@ messages:
   translation_name_used: "z$VarLanguage$z 的翻译 \"z$VarObjName$z\" 未被保存，因为 \"z$VarObjNameCheck$z\" 在 z$VarLanguage$z 中已使用此名称；请使用其他名称。"
   # die Texte der statischen Startseite, deren englischer Text in config.yaml (startup) steht
   startup_welcome_text: "欢迎来到 zukunft.com。这个开源、开放数据的系统可以借助结构化数据帮助避免错误的决策。{intro} 这个早期版本 {version} 已经包含了一些示例："
-  startup_intro_link: "了解为什么数字需要词语，以及 zukunft.com 如何用词语进行计算。"
-  startup_search_text: "请使用下面的输入框查看更多关键词页面，但目前请不要期望数据库已经完整。如果未找到某个关键词，您可以基于维基百科、Wikidata 等系统将其添加到数据库中，以便在决策过程中利用更多数据。如需更改数据，您需要登录。"
+  startup_intro_link: "点击此处查看更多详情。"
+  startup_search_text: "请使用下面的输入框查看更多关键词页面。{search}目前请不要期望数据库已经完整。如果未找到某个关键词，您可以基于维基百科、Wikidata 等系统将其添加到数据库中，以便在决策过程中利用更多数据。如需更改数据，您需要登录。"
   startup_login_text: "要在此版本 {version} 中更改数据，请"
   start_page_title: "zukunft.com - 用词语计算"
   start_page_search_placeholder: "例如 decision, raking, global, problem, solution ..."

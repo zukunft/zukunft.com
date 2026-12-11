@@ -65,7 +65,33 @@
           "name": "Q30",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Vereinigte Staaten",
+          "description": "ein Land, das hauptsächlich in Nordamerika liegt und 50 Bundesstaaten umfasst."
+        },
+        "it": {
+          "name": "Stati Uniti",
+          "description": "un paese situato principalmente in America del Nord, composto da 50 stati."
+        },
+        "fr": {
+          "name": "États-Unis",
+          "description": "un pays situé principalement en Amérique du Nord, composé de 50 États."
+        },
+        "es": {
+          "name": "Estados Unidos",
+          "description": "un país situado principalmente en América del Norte, compuesto por 50 estados."
+        },
+        "zh": {
+          "name": "美国",
+          "description": "一个主要位于北美洲的国家，由50个州组成。"
+        },
+        "ar": {
+          "name": "الولايات المتحدة",
+          "description": "بلد يقع أساسًا في أمريكا الشمالية ويضم 50 ولاية."
+        }
+      }
     },
     {
       "name": "Germany",
@@ -113,7 +139,33 @@
           "name": "Investment",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Investition",
+          "description": "der Einsatz von Geld oder Ressourcen in der Gegenwart, um künftig einen Ertrag oder Nutzen zu erzielen."
+        },
+        "it": {
+          "name": "investimento",
+          "description": "l'impiego di denaro o risorse ora per ottenere un rendimento o un beneficio futuro."
+        },
+        "fr": {
+          "name": "investissement",
+          "description": "l'engagement d'argent ou de ressources aujourd'hui afin d'obtenir un rendement ou un bénéfice futur."
+        },
+        "es": {
+          "name": "inversión",
+          "description": "el compromiso de dinero o recursos ahora para obtener un rendimiento o beneficio futuro."
+        },
+        "zh": {
+          "name": "投资",
+          "description": "现在投入资金或资源，以期在未来获得回报或收益。"
+        },
+        "ar": {
+          "name": "استثمار",
+          "description": "تخصيص المال أو الموارد الآن من أجل الحصول على عائد أو منفعة في المستقبل."
+        }
+      }
     },
     {
       "name": "spending",
@@ -137,7 +189,33 @@
           "name": "Export",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Export",
+          "description": "eine Ware oder Dienstleistung, die in einem Land hergestellt und in ein anderes Land verkauft wird."
+        },
+        "it": {
+          "name": "esportazione",
+          "description": "un bene o servizio prodotto in un paese e venduto in un altro paese."
+        },
+        "fr": {
+          "name": "exportation",
+          "description": "un bien ou un service produit dans un pays et vendu dans un autre pays."
+        },
+        "es": {
+          "name": "exportación",
+          "description": "un bien o servicio producido en un país y vendido a otro país."
+        },
+        "zh": {
+          "name": "出口",
+          "description": "在一个国家生产并销往另一个国家的商品或服务。"
+        },
+        "ar": {
+          "name": "تصدير",
+          "description": "سلعة أو خدمة تُنتج في بلد وتُباع إلى بلد آخر."
+        }
+      }
     },
     {
       "name": "import",
@@ -147,7 +225,33 @@
           "name": "Import",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Import",
+          "description": "eine Ware oder Dienstleistung, die aus einem anderen Land in ein Land eingeführt wird."
+        },
+        "it": {
+          "name": "importazione",
+          "description": "un bene o servizio introdotto in un paese da un altro."
+        },
+        "fr": {
+          "name": "importation",
+          "description": "un bien ou un service introduit dans un pays depuis un autre."
+        },
+        "es": {
+          "name": "importación",
+          "description": "un bien o servicio introducido en un país desde otro."
+        },
+        "zh": {
+          "name": "进口",
+          "description": "从另一个国家输入一个国家的商品或服务。"
+        },
+        "ar": {
+          "name": "استيراد",
+          "description": "سلعة أو خدمة تُجلب إلى بلد من بلد آخر."
+        }
+      }
     },
     {
       "name": "growth",
@@ -160,7 +264,33 @@
     },
     {
       "name": "nominal",
-      "description": "qualifier: measured at current prices, not adjusted for inflation"
+      "description": "qualifier: measured at current prices, not adjusted for inflation",
+      "translations": {
+        "de": {
+          "name": "nominal",
+          "description": "Qualifikator: zu laufenden Preisen gemessen, nicht inflationsbereinigt"
+        },
+        "it": {
+          "name": "nominale",
+          "description": "qualificatore: misurato a prezzi correnti, non corretto per l'inflazione"
+        },
+        "fr": {
+          "name": "nominal",
+          "description": "qualificatif : mesuré aux prix courants, non corrigé de l'inflation"
+        },
+        "es": {
+          "name": "nominal",
+          "description": "calificador: medido a precios corrientes, sin ajustar por la inflación"
+        },
+        "zh": {
+          "name": "名义",
+          "description": "限定词：按现行价格计算，未经通胀调整"
+        },
+        "ar": {
+          "name": "اسمي",
+          "description": "مُحدِّد: مقيس بالأسعار الجارية، غير معدَّل حسب التضخم"
+        }
+      }
     },
     {
       "name": "real",
@@ -246,7 +376,33 @@
           "name": "Government_spending",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Staatsausgaben",
+          "description": "alle Ausgaben des Staates für Konsum, Investitionen und Transferzahlungen."
+        },
+        "it": {
+          "name": "spesa pubblica",
+          "description": "tutta la spesa del governo per consumi, investimenti e pagamenti di trasferimento."
+        },
+        "fr": {
+          "name": "dépenses publiques",
+          "description": "l'ensemble des dépenses du gouvernement en consommation, en investissement et en paiements de transfert."
+        },
+        "es": {
+          "name": "gasto público",
+          "description": "todo el gasto del gobierno en consumo, inversión y pagos de transferencia."
+        },
+        "zh": {
+          "name": "政府支出",
+          "description": "政府在消费、投资和转移支付方面的全部支出。"
+        },
+        "ar": {
+          "name": "الإنفاق الحكومي",
+          "description": "جميع إنفاق الحكومة على الاستهلاك والاستثمار ومدفوعات التحويل."
+        }
+      }
     },
     {
       "name": "net exports",
@@ -259,7 +415,33 @@
           "name": "Balance_of_trade",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Nettoexporte",
+          "description": "Exporte minus Importe von Waren und Dienstleistungen, der Handelsbilanzterm der BIP-Verwendungsidentität."
+        },
+        "it": {
+          "name": "esportazioni nette",
+          "description": "esportazioni meno importazioni di beni e servizi, il termine della bilancia commerciale nell'identità della spesa del PIL."
+        },
+        "fr": {
+          "name": "exportations nettes",
+          "description": "les exportations moins les importations de biens et services, le terme de la balance commerciale dans l'identité du PIB par les dépenses."
+        },
+        "es": {
+          "name": "exportaciones netas",
+          "description": "exportaciones menos importaciones de bienes y servicios, el término de la balanza comercial en la identidad del gasto del PIB."
+        },
+        "zh": {
+          "name": "净出口",
+          "description": "商品和服务的出口减去进口，即国内生产总值支出恒等式中的贸易差额项。"
+        },
+        "ar": {
+          "name": "صافي الصادرات",
+          "description": "الصادرات مطروحًا منها الواردات من السلع والخدمات، وهو حدّ الميزان التجاري في متطابقة الإنفاق للناتج المحلي الإجمالي."
+        }
+      }
     },
     {
       "name": "domestic product",
@@ -296,7 +478,33 @@
           "name": "Gross_domestic_product",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "nominales BIP",
+          "description": "Bruttoinlandsprodukt, zu laufenden Marktpreisen gemessen, nicht inflationsbereinigt."
+        },
+        "it": {
+          "name": "PIL nominale",
+          "description": "prodotto interno lordo misurato a prezzi di mercato correnti, non corretto per l'inflazione."
+        },
+        "fr": {
+          "name": "PIB nominal",
+          "description": "produit intérieur brut mesuré aux prix courants du marché, non corrigé de l'inflation."
+        },
+        "es": {
+          "name": "PIB nominal",
+          "description": "producto interior bruto medido a precios corrientes de mercado, sin ajustar por la inflación."
+        },
+        "zh": {
+          "name": "名义国内生产总值",
+          "description": "按现行市场价格计算、未经通胀调整的国内生产总值。"
+        },
+        "ar": {
+          "name": "الناتج المحلي الإجمالي الاسمي",
+          "description": "الناتج المحلي الإجمالي مقيسًا بأسعار السوق الجارية، غير معدَّل حسب التضخم."
+        }
+      }
     },
     {
       "name": "real GDP",
@@ -309,7 +517,33 @@
           "name": "Real_gross_domestic_product",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "reales BIP",
+          "description": "inflationsbereinigtes Bruttoinlandsprodukt, ausgedrückt in konstanten Preisen eines Basisjahres."
+        },
+        "it": {
+          "name": "PIL reale",
+          "description": "prodotto interno lordo corretto per l'inflazione ed espresso a prezzi costanti dell'anno base."
+        },
+        "fr": {
+          "name": "PIB réel",
+          "description": "produit intérieur brut corrigé de l'inflation et exprimé aux prix constants d'une année de base."
+        },
+        "es": {
+          "name": "PIB real",
+          "description": "producto interior bruto ajustado por la inflación y expresado a precios constantes del año base."
+        },
+        "zh": {
+          "name": "实际国内生产总值",
+          "description": "经通胀调整、以基准年不变价格表示的国内生产总值。"
+        },
+        "ar": {
+          "name": "الناتج المحلي الإجمالي الحقيقي",
+          "description": "الناتج المحلي الإجمالي معدَّلًا حسب التضخم ومعبَّرًا عنه بالأسعار الثابتة لسنة الأساس."
+        }
+      }
     },
     {
       "name": "GDP per capita",
@@ -339,7 +573,33 @@
           "name": "Economic_growth",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "BIP-Wachstum",
+          "description": "die Zunahme des Bruttoinlandsprodukts eines Landes von einer Periode zur nächsten."
+        },
+        "it": {
+          "name": "crescita del PIL",
+          "description": "l'aumento del prodotto interno lordo di un paese da un periodo al successivo."
+        },
+        "fr": {
+          "name": "croissance du PIB",
+          "description": "l'augmentation du produit intérieur brut d'un pays d'une période à la suivante."
+        },
+        "es": {
+          "name": "crecimiento del PIB",
+          "description": "el aumento del producto interior bruto de un país de un período al siguiente."
+        },
+        "zh": {
+          "name": "国内生产总值增长",
+          "description": "一个国家的国内生产总值从一个时期到下一个时期的增长。"
+        },
+        "ar": {
+          "name": "نمو الناتج المحلي الإجمالي",
+          "description": "الزيادة في الناتج المحلي الإجمالي لبلد ما من فترة إلى الفترة التالية."
+        }
+      }
     },
     {
       "from": "2022",
@@ -368,7 +628,33 @@
     {
       "name": "BEA US GDP 2023",
       "description": "US Bureau of Economic Analysis, gross domestic product and its expenditure components 2023 (current US dollars): consumption 18799.6, investment 4945.1, government 4562.6, exports 3051.1, imports 3996.4 (billions).",
-      "url": "https://www.bea.gov/"
+      "url": "https://www.bea.gov/",
+      "translations": {
+        "de": {
+          "name": "BEA US GDP 2023",
+          "description": "US Bureau of Economic Analysis, Bruttoinlandsprodukt und seine Verwendungskomponenten 2023 (in jeweiligen US-Dollar): Konsum 18.799,6; Investitionen 4.945,1; Staat 4.562,6; Exporte 3.051,1; Importe 3.996,4 (Milliarden)."
+        },
+        "it": {
+          "name": "BEA US GDP 2023",
+          "description": "US Bureau of Economic Analysis, prodotto interno lordo e sue componenti della spesa 2023 (dollari USA correnti): consumi 18.799,6; investimenti 4.945,1; governo 4.562,6; esportazioni 3.051,1; importazioni 3.996,4 (miliardi)."
+        },
+        "fr": {
+          "name": "BEA US GDP 2023",
+          "description": "US Bureau of Economic Analysis, produit intérieur brut et ses composantes de dépenses 2023 (dollars américains courants) : consommation 18 799,6 ; investissement 4 945,1 ; gouvernement 4 562,6 ; exportations 3 051,1 ; importations 3 996,4 (milliards)."
+        },
+        "es": {
+          "name": "BEA US GDP 2023",
+          "description": "US Bureau of Economic Analysis, producto interior bruto y sus componentes del gasto 2023 (dólares estadounidenses corrientes): consumo 18 799,6; inversión 4945,1; gobierno 4562,6; exportaciones 3051,1; importaciones 3996,4 (miles de millones)."
+        },
+        "zh": {
+          "name": "BEA US GDP 2023",
+          "description": "美国经济分析局，2023年国内生产总值及其支出构成（现价美元）：消费18,799.6，投资4,945.1，政府4,562.6，出口3,051.1，进口3,996.4（十亿）。"
+        },
+        "ar": {
+          "name": "BEA US GDP 2023",
+          "description": "مكتب التحليل الاقتصادي الأمريكي، الناتج المحلي الإجمالي ومكوّنات الإنفاق فيه لعام 2023 (بالدولار الأمريكي الجاري): الاستهلاك 18,799.6، والاستثمار 4,945.1، والحكومة 4,562.6، والصادرات 3,051.1، والواردات 3,996.4 (بالمليارات)."
+        }
+      }
     },
     {
       "name": "IMF World Economic Outlook 2024",
@@ -381,7 +667,33 @@
     {
       "name": "ECB euro foreign exchange reference rates",
       "description": "the daily euro foreign exchange reference rates of the European Central Bank; the annual averages are taken from the exchange rate statistics of the Deutsche Bundesbank, table 3 'End-of-year rates and annual averages'",
-      "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
+      "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+      "translations": {
+        "de": {
+          "name": "Euro-Referenzkurse der EZB",
+          "description": "die täglichen Euro-Referenzkurse der Europäischen Zentralbank; die Jahresdurchschnitte stammen aus der Devisenkursstatistik der Deutschen Bundesbank, Tabelle 3 „End-of-year rates and annual averages“"
+        },
+        "it": {
+          "name": "tassi di cambio di riferimento dell'euro della BCE",
+          "description": "i tassi di cambio di riferimento giornalieri dell'euro della Banca centrale europea; le medie annuali sono tratte dalle statistiche sui tassi di cambio della Deutsche Bundesbank, tabella 3 «End-of-year rates and annual averages»"
+        },
+        "fr": {
+          "name": "taux de change de référence de l'euro de la BCE",
+          "description": "les taux de change de référence quotidiens de l'euro de la Banque centrale européenne ; les moyennes annuelles sont tirées des statistiques des taux de change de la Deutsche Bundesbank, tableau 3 « End-of-year rates and annual averages »"
+        },
+        "es": {
+          "name": "tipos de cambio de referencia del euro del BCE",
+          "description": "los tipos de cambio de referencia diarios del euro del Banco Central Europeo; las medias anuales se toman de las estadísticas de tipos de cambio del Deutsche Bundesbank, cuadro 3 «End-of-year rates and annual averages»"
+        },
+        "zh": {
+          "name": "欧洲央行欧元外汇参考汇率",
+          "description": "欧洲中央银行每日公布的欧元外汇参考汇率；年平均值取自德意志联邦银行的汇率统计，表3“End-of-year rates and annual averages”"
+        },
+        "ar": {
+          "name": "أسعار الصرف المرجعية لليورو من البنك المركزي الأوروبي",
+          "description": "أسعار الصرف المرجعية اليومية لليورو الصادرة عن البنك المركزي الأوروبي؛ وتؤخذ المتوسطات السنوية من إحصاءات أسعار الصرف الصادرة عن البنك المركزي الألماني، الجدول 3 «End-of-year rates and annual averages»"
+        }
+      }
     }
   ],
   "values": [
@@ -548,7 +860,33 @@
       "expression": "\"net exports\" = \"export\" - \"import\"",
       "assigned": [
         "country"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Nettoexporte (Formel)",
+          "description": "die Handelsbilanz eines Landes, positiv, wenn es mehr Waren und Dienstleistungen ins Ausland verkauft, als es einkauft, negativ bei einem Handelsdefizit"
+        },
+        "it": {
+          "name": "esportazioni nette (formula)",
+          "description": "la bilancia commerciale di un paese, positiva se vende all'estero più beni e servizi di quanti ne acquista, negativa in caso di deficit commerciale"
+        },
+        "fr": {
+          "name": "exportations nettes (formule)",
+          "description": "la balance commerciale d'un pays, positive s'il vend à l'étranger plus de biens et de services qu'il n'en achète, négative en cas de déficit commercial"
+        },
+        "es": {
+          "name": "exportaciones netas (fórmula)",
+          "description": "la balanza comercial de un país, positiva si vende al extranjero más bienes y servicios de los que compra, negativa en caso de déficit comercial"
+        },
+        "zh": {
+          "name": "净出口（公式）",
+          "description": "一个国家的贸易差额，如果其向国外出售的商品和服务多于其购买的，则为正，出现贸易逆差时为负"
+        },
+        "ar": {
+          "name": "صافي الصادرات (صيغة)",
+          "description": "الميزان التجاري لبلد ما، يكون موجبًا إذا باع إلى الخارج سلعًا وخدمات أكثر مما يشتري، وسالبًا في حالة العجز التجاري"
+        }
+      }
     },
     {
       "name": "GDP (expenditure)",
@@ -556,7 +894,33 @@
       "expression": "\"GDP\" = \"consumption\" + \"investment\" + \"government spending\" + \"net exports\"",
       "assigned": [
         "country"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "BIP (Verwendungsrechnung)",
+          "description": "der Verwendungsansatz des Bruttoinlandsprodukts: alles, was in einem Land produziert wird, wird entweder von Haushalten, von Investoren, vom Staat oder von ausländischen Kunden abzüglich der Importe gekauft"
+        },
+        "it": {
+          "name": "PIL (spesa)",
+          "description": "l'approccio della spesa al prodotto interno lordo: tutto ciò che viene prodotto in un paese viene acquistato dalle famiglie, dagli investitori, dal governo oppure dai clienti esteri al netto delle importazioni"
+        },
+        "fr": {
+          "name": "PIB (dépenses)",
+          "description": "l'approche du produit intérieur brut par les dépenses : tout ce qui est produit dans un pays est acheté soit par les ménages, soit par les investisseurs, soit par le gouvernement, soit par les clients étrangers, déduction faite des importations"
+        },
+        "es": {
+          "name": "PIB (gasto)",
+          "description": "el enfoque del gasto del producto interior bruto: todo lo que se produce en un país lo compran los hogares, los inversores, el gobierno o los clientes extranjeros, descontadas las importaciones"
+        },
+        "zh": {
+          "name": "国内生产总值（支出法）",
+          "description": "国内生产总值的支出法：一个国家生产的一切，要么由家庭购买，要么由投资者购买，要么由政府购买，要么由扣除进口后的外国客户购买"
+        },
+        "ar": {
+          "name": "الناتج المحلي الإجمالي (الإنفاق)",
+          "description": "نهج الإنفاق لحساب الناتج المحلي الإجمالي: كل ما يُنتج في بلد ما يشتريه إما الأسر أو المستثمرون أو الحكومة أو العملاء الأجانب بعد خصم الواردات"
+        }
+      }
     },
     {
       "name": "this",

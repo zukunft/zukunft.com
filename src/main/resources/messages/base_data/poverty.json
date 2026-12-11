@@ -29,7 +29,33 @@
           "name": "Purchasing_power_parity",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "KKP",
+          "description": "Kaufkraftparität: eine Methode, Währungen anhand der Menge an Waren und Dienstleistungen zu vergleichen, die man mit ihnen jeweils kaufen kann, verwendet für Einkommensvergleiche zwischen Ländern."
+        },
+        "it": {
+          "name": "PPA",
+          "description": "parità del potere d'acquisto: un modo di confrontare le valute in base alla quantità di beni e servizi che ciascuna può acquistare, usato per confrontare i redditi tra paesi."
+        },
+        "fr": {
+          "name": "PPA",
+          "description": "parité de pouvoir d'achat : une manière de comparer les monnaies selon la quantité de biens et de services que chacune permet d'acheter, utilisée pour comparer les revenus entre pays."
+        },
+        "es": {
+          "name": "PPA",
+          "description": "paridad del poder adquisitivo: una forma de comparar monedas según la cantidad de bienes y servicios que cada una puede comprar, utilizada para comparar ingresos entre países."
+        },
+        "zh": {
+          "name": "PPP",
+          "description": "购买力平价：一种根据各货币能购买的商品和服务数量来比较货币的方法，用于跨国收入比较。"
+        },
+        "ar": {
+          "name": "PPP",
+          "description": "تعادل القوة الشرائية: طريقة لمقارنة العملات بحسب كمية السلع والخدمات التي تستطيع كل منها شراءها، وتُستخدم لإجراء مقارنات الدخل بين البلدان."
+        }
+      }
     },
     {
       "name": "inequality",
@@ -39,7 +65,33 @@
           "name": "Economic_inequality",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Ungleichheit",
+          "description": "die ungleiche Verteilung von Einkommen, Vermögen oder Chancen zwischen Einzelpersonen oder Gruppen innerhalb einer Gesellschaft."
+        },
+        "it": {
+          "name": "disuguaglianza",
+          "description": "la distribuzione diseguale di reddito, ricchezza o opportunità tra individui o gruppi all'interno di una società."
+        },
+        "fr": {
+          "name": "inégalité",
+          "description": "la répartition inégale du revenu, de la richesse ou des chances entre les individus ou les groupes au sein d'une société."
+        },
+        "es": {
+          "name": "desigualdad",
+          "description": "la distribución desigual del ingreso, la riqueza o las oportunidades entre individuos o grupos dentro de una sociedad."
+        },
+        "zh": {
+          "name": "不平等",
+          "description": "收入、财富或机会在社会内部个人或群体之间的不平等分配。"
+        },
+        "ar": {
+          "name": "عدم المساواة",
+          "description": "التوزيع غير المتكافئ للدخل أو الثروة أو الفرص بين الأفراد أو الجماعات داخل المجتمع."
+        }
+      }
     },
     {
       "name": "wealth",
@@ -59,43 +111,297 @@
           "name": "Multidimensional_Poverty_Index",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "MPI",
+          "description": "der mehrdimensionale Armutsindex, ein Maß, das die Deprivationen erfasst, denen Menschen in den Bereichen Gesundheit, Bildung und Lebensstandard ausgesetzt sind."
+        },
+        "it": {
+          "name": "MPI",
+          "description": "l'indice di povertà multidimensionale, una misura che rileva le privazioni che le persone subiscono in salute, istruzione e tenore di vita."
+        },
+        "fr": {
+          "name": "IPM",
+          "description": "l'indice de pauvreté multidimensionnelle, une mesure qui saisit les privations que subissent les personnes en matière de santé, d'éducation et de niveau de vie."
+        },
+        "es": {
+          "name": "IPM",
+          "description": "el índice de pobreza multidimensional, una medida que recoge las privaciones que sufren las personas en salud, educación y nivel de vida."
+        },
+        "zh": {
+          "name": "多维贫困指数",
+          "description": "多维贫困指数，一种反映人们在健康、教育和生活水平方面所面临的剥夺的衡量指标。"
+        },
+        "ar": {
+          "name": "دليل الفقر المتعدد الأبعاد",
+          "description": "دليل الفقر المتعدد الأبعاد، وهو مقياس يرصد أوجه الحرمان التي يواجهها الناس في الصحة والتعليم ومستوى المعيشة."
+        }
+      }
     },
     {
-      "name": "Europe"
+      "name": "Europe",
+      "translations": {
+        "de": {
+          "name": "Europa",
+          "description": "der Kontinent westlich von Asien, nördlich von Afrika und östlich des Atlantischen Ozeans"
+        },
+        "it": {
+          "name": "Europa",
+          "description": "il continente a ovest dell'Asia, a nord dell'Africa e a est dell'Oceano Atlantico"
+        },
+        "fr": {
+          "name": "Europe",
+          "description": "le continent à l'ouest de l'Asie, au nord de l'Afrique et à l'est de l'océan Atlantique"
+        },
+        "es": {
+          "name": "Europa",
+          "description": "el continente al oeste de Asia, al norte de África y al este del océano Atlántico"
+        },
+        "zh": {
+          "name": "欧洲",
+          "description": "位于亚洲以西、非洲以北、大西洋以东的大陆"
+        },
+        "ar": {
+          "name": "أوروبا",
+          "description": "القارة الواقعة غرب آسيا وشمال أفريقيا وشرق المحيط الأطلسي"
+        }
+      }
     },
     {
-      "name": "union"
+      "name": "union",
+      "translations": {
+        "de": {
+          "name": "Union",
+          "description": "die Vereinigung von zwei oder mehr Dingen zu einem, verwendet z. B. für Mengen in der Wahrscheinlichkeitsrechnung und für Staaten in der Politik, deshalb verwenden die Daten das Tripel der jeweiligen Bedeutung"
+        },
+        "it": {
+          "name": "unione",
+          "description": "l'unione di due o più cose in una sola, usata ad es. per gli insiemi nella probabilità e per gli stati in politica, perciò i dati usano la tripla del rispettivo significato"
+        },
+        "fr": {
+          "name": "union",
+          "description": "la réunion de deux choses ou plus en une seule, utilisée p. ex. pour les ensembles en probabilités et pour les États en politique, c'est pourquoi les données utilisent le triplet de la signification concernée"
+        },
+        "es": {
+          "name": "unión",
+          "description": "la unión de dos o más cosas en una sola, usada p. ej. para los conjuntos en probabilidad y para los Estados en política, por eso los datos usan el triple del significado correspondiente"
+        },
+        "zh": {
+          "name": "联盟",
+          "description": "将两个或多个事物合而为一，例如用于概率论中的集合和政治中的国家，因此数据使用相应含义的三元组"
+        },
+        "ar": {
+          "name": "اتحاد",
+          "description": "ضمّ شيئين أو أكثر في شيء واحد، ويُستخدم مثلًا للمجموعات في الاحتمالات وللدول في السياسة، لذلك تستخدم البيانات الثلاثية الخاصة بالمعنى المقصود"
+        }
+      }
     },
     {
-      "name": "political"
+      "name": "political",
+      "translations": {
+        "de": {
+          "name": "politisch"
+        },
+        "it": {
+          "name": "politico"
+        },
+        "fr": {
+          "name": "politique"
+        },
+        "es": {
+          "name": "político"
+        },
+        "zh": {
+          "name": "政治的"
+        },
+        "ar": {
+          "name": "سياسي"
+        }
+      }
     },
     {
       "name": "deprivation",
-      "description": "the lack of resources or conditions regarded as necessary for an adequate standard of living"
+      "description": "the lack of resources or conditions regarded as necessary for an adequate standard of living",
+      "translations": {
+        "de": {
+          "name": "Deprivation",
+          "description": "das Fehlen von Ressourcen oder Bedingungen, die für einen angemessenen Lebensstandard als notwendig gelten"
+        },
+        "it": {
+          "name": "privazione",
+          "description": "la mancanza di risorse o condizioni ritenute necessarie per un tenore di vita adeguato"
+        },
+        "fr": {
+          "name": "privation",
+          "description": "le manque de ressources ou de conditions jugées nécessaires à un niveau de vie suffisant"
+        },
+        "es": {
+          "name": "privación",
+          "description": "la falta de recursos o condiciones que se consideran necesarios para un nivel de vida adecuado"
+        },
+        "zh": {
+          "name": "剥夺",
+          "description": "缺乏被视为维持适当生活水平所必需的资源或条件"
+        },
+        "ar": {
+          "name": "حرمان",
+          "description": "نقص الموارد أو الظروف التي تُعدّ ضرورية لمستوى معيشة لائق"
+        }
+      }
     },
     {
       "name": "absolute",
-      "description": "measured against a fixed standard, not relative to others"
+      "description": "measured against a fixed standard, not relative to others",
+      "translations": {
+        "de": {
+          "name": "absolut",
+          "description": "an einem festen Maßstab gemessen, nicht im Verhältnis zu anderen"
+        },
+        "it": {
+          "name": "assoluto",
+          "description": "misurato rispetto a uno standard fisso, non in relazione agli altri"
+        },
+        "fr": {
+          "name": "absolu",
+          "description": "mesuré par rapport à une norme fixe, et non relativement aux autres"
+        },
+        "es": {
+          "name": "absoluto",
+          "description": "medido con respecto a un estándar fijo, no en relación con los demás"
+        },
+        "zh": {
+          "name": "绝对",
+          "description": "以固定标准衡量，而不是相对于他人"
+        },
+        "ar": {
+          "name": "مطلق",
+          "description": "مقيس وفق معيار ثابت، لا بالنسبة إلى الآخرين"
+        }
+      }
     },
     {
       "name": "relative",
-      "description": "measured in relation to others in the same society"
+      "description": "measured in relation to others in the same society",
+      "translations": {
+        "de": {
+          "name": "relativ",
+          "description": "im Verhältnis zu anderen in derselben Gesellschaft gemessen"
+        },
+        "it": {
+          "name": "relativo",
+          "description": "misurato in relazione agli altri nella stessa società"
+        },
+        "fr": {
+          "name": "relatif",
+          "description": "mesuré par rapport aux autres membres de la même société"
+        },
+        "es": {
+          "name": "relativo",
+          "description": "medido en relación con los demás en la misma sociedad"
+        },
+        "zh": {
+          "name": "相对",
+          "description": "相对于同一社会中的其他人来衡量"
+        },
+        "ar": {
+          "name": "نسبي",
+          "description": "مقيس بالنسبة إلى الآخرين في المجتمع نفسه"
+        }
+      }
     },
     {
       "name": "extreme",
-      "description": "the most severe degree"
+      "description": "the most severe degree",
+      "translations": {
+        "de": {
+          "name": "extrem",
+          "description": "der schwerste Grad"
+        },
+        "it": {
+          "name": "estremo",
+          "description": "il grado più grave"
+        },
+        "fr": {
+          "name": "extrême",
+          "description": "le degré le plus grave"
+        },
+        "es": {
+          "name": "extremo",
+          "description": "el grado más grave"
+        },
+        "zh": {
+          "name": "极端",
+          "description": "最严重的程度"
+        },
+        "ar": {
+          "name": "متطرف",
+          "description": "الدرجة الأشد"
+        }
+      }
     },
     {
       "name": "subjective",
-      "description": "based on personal perception or self-assessment"
+      "description": "based on personal perception or self-assessment",
+      "translations": {
+        "de": {
+          "name": "subjektiv",
+          "description": "auf persönlicher Wahrnehmung oder Selbsteinschätzung beruhend"
+        },
+        "it": {
+          "name": "soggettivo",
+          "description": "basato sulla percezione personale o sull'autovalutazione"
+        },
+        "fr": {
+          "name": "subjectif",
+          "description": "fondé sur la perception personnelle ou l'auto-évaluation"
+        },
+        "es": {
+          "name": "subjetivo",
+          "description": "basado en la percepción personal o la autoevaluación"
+        },
+        "zh": {
+          "name": "主观",
+          "description": "基于个人感知或自我评估"
+        },
+        "ar": {
+          "name": "ذاتي",
+          "description": "قائم على الإدراك الشخصي أو التقييم الذاتي"
+        }
+      }
     },
     {
       "name": "international"
     },
     {
       "name": "multidimensional",
-      "description": "covering several dimensions such as health, education and living standards"
+      "description": "covering several dimensions such as health, education and living standards",
+      "translations": {
+        "de": {
+          "name": "mehrdimensional",
+          "description": "mehrere Dimensionen wie Gesundheit, Bildung und Lebensstandard umfassend"
+        },
+        "it": {
+          "name": "multidimensionale",
+          "description": "che comprende più dimensioni come salute, istruzione e tenore di vita"
+        },
+        "fr": {
+          "name": "multidimensionnel",
+          "description": "couvrant plusieurs dimensions telles que la santé, l'éducation et le niveau de vie"
+        },
+        "es": {
+          "name": "multidimensional",
+          "description": "que abarca varias dimensiones como la salud, la educación y el nivel de vida"
+        },
+        "zh": {
+          "name": "多维",
+          "description": "涵盖健康、教育和生活水平等多个维度"
+        },
+        "ar": {
+          "name": "متعدد الأبعاد",
+          "description": "يشمل عدة أبعاد مثل الصحة والتعليم ومستوى المعيشة"
+        }
+      }
     },
     {
       "name": "median"
@@ -106,11 +412,63 @@
     },
     {
       "name": "threshold",
-      "description": "a level at which something begins or changes"
+      "description": "a level at which something begins or changes",
+      "translations": {
+        "de": {
+          "name": "Schwelle",
+          "description": "ein Niveau, bei dem etwas beginnt oder sich ändert"
+        },
+        "it": {
+          "name": "soglia",
+          "description": "un livello al quale qualcosa inizia o cambia"
+        },
+        "fr": {
+          "name": "seuil",
+          "description": "un niveau à partir duquel quelque chose commence ou change"
+        },
+        "es": {
+          "name": "umbral",
+          "description": "un nivel en el que algo comienza o cambia"
+        },
+        "zh": {
+          "name": "阈值",
+          "description": "某事开始或发生变化的水平"
+        },
+        "ar": {
+          "name": "عتبة",
+          "description": "مستوى يبدأ عنده شيء ما أو يتغير"
+        }
+      }
     },
     {
       "name": "trap",
-      "description": "a situation that is difficult to escape"
+      "description": "a situation that is difficult to escape",
+      "translations": {
+        "de": {
+          "name": "Falle",
+          "description": "eine Situation, aus der man nur schwer herauskommt"
+        },
+        "it": {
+          "name": "trappola",
+          "description": "una situazione da cui è difficile uscire"
+        },
+        "fr": {
+          "name": "piège",
+          "description": "une situation dont il est difficile de sortir"
+        },
+        "es": {
+          "name": "trampa",
+          "description": "una situación de la que es difícil escapar"
+        },
+        "zh": {
+          "name": "陷阱",
+          "description": "难以摆脱的处境"
+        },
+        "ar": {
+          "name": "فخ",
+          "description": "وضع يصعب الخروج منه"
+        }
+      }
     },
     {
       "name": "distribution",
@@ -118,15 +476,93 @@
     },
     {
       "name": "economic",
-      "description": "relating to the economy, income and wealth"
+      "description": "relating to the economy, income and wealth",
+      "translations": {
+        "de": {
+          "name": "wirtschaftlich",
+          "description": "die Wirtschaft, das Einkommen und das Vermögen betreffend"
+        },
+        "it": {
+          "name": "economico",
+          "description": "relativo all'economia, al reddito e alla ricchezza"
+        },
+        "fr": {
+          "name": "économique",
+          "description": "relatif à l'économie, au revenu et à la richesse"
+        },
+        "es": {
+          "name": "económico",
+          "description": "relativo a la economía, el ingreso y la riqueza"
+        },
+        "zh": {
+          "name": "经济的",
+          "description": "与经济、收入和财富有关"
+        },
+        "ar": {
+          "name": "اقتصادي",
+          "description": "متعلق بالاقتصاد والدخل والثروة"
+        }
+      }
     },
     {
       "name": "top",
-      "description": "the highest part or group"
+      "description": "the highest part or group",
+      "translations": {
+        "de": {
+          "name": "oberste Gruppe",
+          "description": "der höchste Teil oder die höchste Gruppe"
+        },
+        "it": {
+          "name": "fascia più alta",
+          "description": "la parte o il gruppo più alto"
+        },
+        "fr": {
+          "name": "tranche supérieure",
+          "description": "la partie ou le groupe le plus élevé"
+        },
+        "es": {
+          "name": "tramo superior",
+          "description": "la parte o el grupo más alto"
+        },
+        "zh": {
+          "name": "顶层",
+          "description": "最高的部分或群体"
+        },
+        "ar": {
+          "name": "فئة عليا",
+          "description": "الجزء أو المجموعة الأعلى"
+        }
+      }
     },
     {
       "name": "bottom",
-      "description": "the lowest part or group"
+      "description": "the lowest part or group",
+      "translations": {
+        "de": {
+          "name": "unterste Gruppe",
+          "description": "der niedrigste Teil oder die niedrigste Gruppe"
+        },
+        "it": {
+          "name": "fascia più bassa",
+          "description": "la parte o il gruppo più basso"
+        },
+        "fr": {
+          "name": "tranche inférieure",
+          "description": "la partie ou le groupe le plus bas"
+        },
+        "es": {
+          "name": "tramo inferior",
+          "description": "la parte o el grupo más bajo"
+        },
+        "zh": {
+          "name": "底层",
+          "description": "最低的部分或群体"
+        },
+        "ar": {
+          "name": "فئة دنيا",
+          "description": "الجزء أو المجموعة الأدنى"
+        }
+      }
     },
     {
       "name": "income"
@@ -148,7 +584,27 @@
       "name": "rate"
     },
     {
-      "name": "mobility"
+      "name": "mobility",
+      "translations": {
+        "de": {
+          "name": "Mobilität"
+        },
+        "it": {
+          "name": "mobilità"
+        },
+        "fr": {
+          "name": "mobilité"
+        },
+        "es": {
+          "name": "movilidad"
+        },
+        "zh": {
+          "name": "流动性"
+        },
+        "ar": {
+          "name": "حراك"
+        }
+      }
     },
     {
       "name": "world"
@@ -181,123 +637,573 @@
       "from": "poverty",
       "verb": "kind of",
       "to": "absolute",
-      "description": "poverty measured against a fixed minimum standard of basic needs"
+      "description": "poverty measured against a fixed minimum standard of basic needs",
+      "translations": {
+        "de": {
+          "name": "absolute Armut",
+          "description": "Armut, gemessen an einem festen Mindeststandard der Grundbedürfnisse"
+        },
+        "it": {
+          "name": "povertà assoluta",
+          "description": "povertà misurata rispetto a uno standard minimo fisso dei bisogni di base"
+        },
+        "fr": {
+          "name": "pauvreté absolue",
+          "description": "pauvreté mesurée par rapport à une norme minimale fixe des besoins essentiels"
+        },
+        "es": {
+          "name": "pobreza absoluta",
+          "description": "pobreza medida con respecto a un estándar mínimo fijo de necesidades básicas"
+        },
+        "zh": {
+          "name": "绝对贫困",
+          "description": "以基本需求的固定最低标准衡量的贫困"
+        },
+        "ar": {
+          "name": "فقر مطلق",
+          "description": "فقر يُقاس وفق حد أدنى ثابت من الاحتياجات الأساسية"
+        }
+      }
     },
     {
       "name": "relative poverty",
       "from": "poverty",
       "verb": "kind of",
       "to": "relative",
-      "description": "poverty measured relative to the typical income of the surrounding society"
+      "description": "poverty measured relative to the typical income of the surrounding society",
+      "translations": {
+        "de": {
+          "name": "relative Armut",
+          "description": "Armut, gemessen im Verhältnis zum typischen Einkommen der umgebenden Gesellschaft"
+        },
+        "it": {
+          "name": "povertà relativa",
+          "description": "povertà misurata in rapporto al reddito tipico della società circostante"
+        },
+        "fr": {
+          "name": "pauvreté relative",
+          "description": "pauvreté mesurée par rapport au revenu typique de la société environnante"
+        },
+        "es": {
+          "name": "pobreza relativa",
+          "description": "pobreza medida en relación con el ingreso típico de la sociedad circundante"
+        },
+        "zh": {
+          "name": "相对贫困",
+          "description": "相对于所处社会的典型收入水平来衡量的贫困"
+        },
+        "ar": {
+          "name": "فقر نسبي",
+          "description": "فقر يُقاس بالنسبة إلى الدخل المعتاد في المجتمع المحيط"
+        }
+      }
     },
     {
       "name": "extreme poverty",
       "from": "poverty",
       "verb": "kind of",
       "to": "extreme",
-      "description": "living below the international poverty line of 2.15 USD per person per day"
+      "description": "living below the international poverty line of 2.15 USD per person per day",
+      "translations": {
+        "de": {
+          "name": "extreme Armut",
+          "description": "das Leben unterhalb der internationalen Armutsgrenze von 2,15 USD pro Person und Tag"
+        },
+        "it": {
+          "name": "povertà estrema",
+          "description": "vivere al di sotto della linea internazionale di povertà di 2,15 USD per persona al giorno"
+        },
+        "fr": {
+          "name": "extrême pauvreté",
+          "description": "vivre en dessous de la ligne internationale de pauvreté de 2,15 USD par personne et par jour"
+        },
+        "es": {
+          "name": "pobreza extrema",
+          "description": "vivir por debajo de la línea internacional de pobreza de 2,15 USD por persona al día"
+        },
+        "zh": {
+          "name": "极端贫困",
+          "description": "生活在每人每天 2.15 USD 的国际贫困线以下"
+        },
+        "ar": {
+          "name": "فقر مدقع",
+          "description": "العيش دون خط الفقر الدولي البالغ 2.15 USD للفرد في اليوم"
+        }
+      }
     },
     {
       "name": "subjective poverty",
       "from": "poverty",
       "verb": "kind of",
       "to": "subjective",
-      "description": "poverty based on people's own assessment of their situation"
+      "description": "poverty based on people's own assessment of their situation",
+      "translations": {
+        "de": {
+          "name": "subjektive Armut",
+          "description": "Armut auf Grundlage der eigenen Einschätzung der Menschen über ihre Lage"
+        },
+        "it": {
+          "name": "povertà soggettiva",
+          "description": "povertà basata sulla valutazione che le persone danno della propria situazione"
+        },
+        "fr": {
+          "name": "pauvreté subjective",
+          "description": "pauvreté fondée sur l'appréciation que les personnes portent sur leur propre situation"
+        },
+        "es": {
+          "name": "pobreza subjetiva",
+          "description": "pobreza basada en la propia valoración que las personas hacen de su situación"
+        },
+        "zh": {
+          "name": "主观贫困",
+          "description": "基于人们对自身状况的评估的贫困"
+        },
+        "ar": {
+          "name": "فقر ذاتي",
+          "description": "فقر قائم على تقييم الناس لأوضاعهم بأنفسهم"
+        }
+      }
     },
     {
       "name": "multidimensional poverty",
       "from": "poverty",
       "verb": "kind of",
       "to": "multidimensional",
-      "description": "poverty measured across health, education and living-standard deprivations"
+      "description": "poverty measured across health, education and living-standard deprivations",
+      "translations": {
+        "de": {
+          "name": "mehrdimensionale Armut",
+          "description": "Armut, gemessen über Deprivationen in Gesundheit, Bildung und Lebensstandard"
+        },
+        "it": {
+          "name": "povertà multidimensionale",
+          "description": "povertà misurata attraverso le privazioni in salute, istruzione e tenore di vita"
+        },
+        "fr": {
+          "name": "pauvreté multidimensionnelle",
+          "description": "pauvreté mesurée à travers les privations en matière de santé, d'éducation et de niveau de vie"
+        },
+        "es": {
+          "name": "pobreza multidimensional",
+          "description": "pobreza medida a través de las privaciones en salud, educación y nivel de vida"
+        },
+        "zh": {
+          "name": "多维贫困",
+          "description": "以健康、教育和生活水平方面的剥夺来衡量的贫困"
+        },
+        "ar": {
+          "name": "فقر متعدد الأبعاد",
+          "description": "فقر يُقاس من خلال أوجه الحرمان في الصحة والتعليم ومستوى المعيشة"
+        }
+      }
     },
     {
       "name": "poverty line",
       "from": "line",
       "verb": "of",
       "to": "poverty",
-      "description": "the income or consumption level below which a person is counted as poor"
+      "description": "the income or consumption level below which a person is counted as poor",
+      "translations": {
+        "de": {
+          "name": "Armutsgrenze",
+          "description": "das Einkommens- oder Konsumniveau, unterhalb dessen eine Person als arm gilt"
+        },
+        "it": {
+          "name": "linea di povertà",
+          "description": "il livello di reddito o di consumo al di sotto del quale una persona è considerata povera"
+        },
+        "fr": {
+          "name": "ligne de pauvreté",
+          "description": "le niveau de revenu ou de consommation en dessous duquel une personne est considérée comme pauvre"
+        },
+        "es": {
+          "name": "línea de pobreza",
+          "description": "el nivel de ingreso o de consumo por debajo del cual una persona se considera pobre"
+        },
+        "zh": {
+          "name": "贫困线",
+          "description": "收入或消费水平的界限，低于此水平的人被视为贫困"
+        },
+        "ar": {
+          "name": "خط الفقر",
+          "description": "مستوى الدخل أو الاستهلاك الذي يُعدّ الشخص فقيرًا إذا كان دونه"
+        }
+      }
     },
     {
       "name": "poverty threshold",
       "from": "threshold",
       "verb": "of",
       "to": "poverty",
-      "description": "the level of income or consumption that marks the boundary of poverty"
+      "description": "the level of income or consumption that marks the boundary of poverty",
+      "translations": {
+        "de": {
+          "name": "Armutsschwelle",
+          "description": "das Einkommens- oder Konsumniveau, das die Grenze der Armut markiert"
+        },
+        "it": {
+          "name": "soglia di povertà",
+          "description": "il livello di reddito o di consumo che segna il confine della povertà"
+        },
+        "fr": {
+          "name": "seuil de pauvreté",
+          "description": "le niveau de revenu ou de consommation qui marque la limite de la pauvreté"
+        },
+        "es": {
+          "name": "umbral de pobreza",
+          "description": "el nivel de ingreso o de consumo que marca el límite de la pobreza"
+        },
+        "zh": {
+          "name": "贫困阈值",
+          "description": "标志贫困界限的收入或消费水平"
+        },
+        "ar": {
+          "name": "عتبة الفقر",
+          "description": "مستوى الدخل أو الاستهلاك الذي يحدد حدود الفقر"
+        }
+      }
     },
     {
       "name": "international poverty line",
       "from": "poverty line",
       "verb": "kind of",
       "to": "international",
-      "description": "the World Bank line for extreme poverty, 2.15 USD per person per day in 2017 PPP"
+      "description": "the World Bank line for extreme poverty, 2.15 USD per person per day in 2017 PPP",
+      "translations": {
+        "de": {
+          "name": "internationale Armutsgrenze",
+          "description": "die Grenze der Weltbank für extreme Armut, 2,15 USD pro Person und Tag in KKP von 2017"
+        },
+        "it": {
+          "name": "linea internazionale di povertà",
+          "description": "la linea della Banca mondiale per la povertà estrema, 2,15 USD per persona al giorno in PPA del 2017"
+        },
+        "fr": {
+          "name": "ligne internationale de pauvreté",
+          "description": "la ligne de la Banque mondiale pour l'extrême pauvreté, 2,15 USD par personne et par jour en PPA de 2017"
+        },
+        "es": {
+          "name": "línea internacional de pobreza",
+          "description": "la línea del Banco Mundial para la pobreza extrema, 2,15 USD por persona al día en PPA de 2017"
+        },
+        "zh": {
+          "name": "国际贫困线",
+          "description": "世界银行的极端贫困线，按2017年购买力平价计算为每人每天 2.15 USD"
+        },
+        "ar": {
+          "name": "خط الفقر الدولي",
+          "description": "خط البنك الدولي للفقر المدقع، 2.15 USD للفرد في اليوم وفق تعادل القوة الشرائية لعام 2017"
+        }
+      }
     },
     {
       "name": "relative poverty line",
       "from": "poverty line",
       "verb": "kind of",
       "to": "relative",
-      "description": "a poverty line set at a fraction, often 60 percent, of the median income"
+      "description": "a poverty line set at a fraction, often 60 percent, of the median income",
+      "translations": {
+        "de": {
+          "name": "relative Armutsgrenze",
+          "description": "eine Armutsgrenze, die bei einem Bruchteil, oft 60 Prozent, des Medianeinkommens festgelegt ist"
+        },
+        "it": {
+          "name": "linea di povertà relativa",
+          "description": "una linea di povertà fissata a una frazione, spesso il 60 per cento, del reddito mediano"
+        },
+        "fr": {
+          "name": "ligne de pauvreté relative",
+          "description": "une ligne de pauvreté fixée à une fraction, souvent 60 pour cent, du revenu médian"
+        },
+        "es": {
+          "name": "línea de pobreza relativa",
+          "description": "una línea de pobreza fijada en una fracción, a menudo el 60 por ciento, del ingreso mediano"
+        },
+        "zh": {
+          "name": "相对贫困线",
+          "description": "设定为收入中位数一定比例（通常为60%）的贫困线"
+        },
+        "ar": {
+          "name": "خط الفقر النسبي",
+          "description": "خط فقر يُحدَّد عند نسبة من الدخل الوسيط، غالبًا 60 في المئة"
+        }
+      }
     },
     {
       "name": "income inequality",
       "from": "inequality",
       "verb": "of",
-      "to": "income"
+      "to": "income",
+      "translations": {
+        "de": {
+          "name": "Einkommensungleichheit"
+        },
+        "it": {
+          "name": "disuguaglianza di reddito"
+        },
+        "fr": {
+          "name": "inégalité de revenu"
+        },
+        "es": {
+          "name": "desigualdad de ingresos"
+        },
+        "zh": {
+          "name": "收入不平等"
+        },
+        "ar": {
+          "name": "عدم المساواة في الدخل"
+        }
+      }
     },
     {
       "name": "wealth distribution",
       "from": "distribution",
       "verb": "of",
-      "to": "wealth"
+      "to": "wealth",
+      "translations": {
+        "de": {
+          "name": "Vermögensverteilung"
+        },
+        "it": {
+          "name": "distribuzione della ricchezza"
+        },
+        "fr": {
+          "name": "répartition de la richesse"
+        },
+        "es": {
+          "name": "distribución de la riqueza"
+        },
+        "zh": {
+          "name": "财富分配"
+        },
+        "ar": {
+          "name": "توزيع الثروة"
+        }
+      }
     },
     {
       "name": "economic mobility",
       "from": "mobility",
       "verb": "kind of",
       "to": "economic",
-      "description": "the ability of a person or family to improve their economic status over time"
+      "description": "the ability of a person or family to improve their economic status over time",
+      "translations": {
+        "de": {
+          "name": "wirtschaftliche Mobilität",
+          "description": "die Fähigkeit einer Person oder Familie, ihre wirtschaftliche Lage im Laufe der Zeit zu verbessern"
+        },
+        "it": {
+          "name": "mobilità economica",
+          "description": "la capacità di una persona o di una famiglia di migliorare la propria condizione economica nel tempo"
+        },
+        "fr": {
+          "name": "mobilité économique",
+          "description": "la capacité d'une personne ou d'une famille à améliorer sa situation économique au fil du temps"
+        },
+        "es": {
+          "name": "movilidad económica",
+          "description": "la capacidad de una persona o una familia de mejorar su situación económica con el tiempo"
+        },
+        "zh": {
+          "name": "经济流动性",
+          "description": "个人或家庭随时间推移改善其经济地位的能力"
+        },
+        "ar": {
+          "name": "حراك اقتصادي",
+          "description": "قدرة الشخص أو الأسرة على تحسين وضعها الاقتصادي بمرور الوقت"
+        }
+      }
     },
     {
       "name": "poverty trap",
       "from": "trap",
       "verb": "of",
       "to": "poverty",
-      "description": "a self-reinforcing mechanism that keeps people in poverty"
+      "description": "a self-reinforcing mechanism that keeps people in poverty",
+      "translations": {
+        "de": {
+          "name": "Armutsfalle",
+          "description": "ein sich selbst verstärkender Mechanismus, der Menschen in Armut hält"
+        },
+        "it": {
+          "name": "trappola della povertà",
+          "description": "un meccanismo che si autoalimenta e mantiene le persone in povertà"
+        },
+        "fr": {
+          "name": "piège de la pauvreté",
+          "description": "un mécanisme auto-entretenu qui maintient les personnes dans la pauvreté"
+        },
+        "es": {
+          "name": "trampa de la pobreza",
+          "description": "un mecanismo que se refuerza a sí mismo y mantiene a las personas en la pobreza"
+        },
+        "zh": {
+          "name": "贫困陷阱",
+          "description": "一种使人们陷于贫困的自我强化机制"
+        },
+        "ar": {
+          "name": "فخ الفقر",
+          "description": "آلية ذاتية التعزيز تُبقي الناس في الفقر"
+        }
+      }
     },
     {
       "name": "median income",
       "from": "income",
       "verb": "kind of",
-      "to": "median"
+      "to": "median",
+      "translations": {
+        "de": {
+          "name": "Medianeinkommen"
+        },
+        "it": {
+          "name": "reddito mediano"
+        },
+        "fr": {
+          "name": "revenu médian"
+        },
+        "es": {
+          "name": "ingreso mediano"
+        },
+        "zh": {
+          "name": "收入中位数"
+        },
+        "ar": {
+          "name": "دخل وسيط"
+        }
+      }
     },
     {
       "name": "poverty rate",
       "from": "rate",
       "verb": "of",
       "to": "poverty",
-      "description": "the share of a population living below the poverty line"
+      "description": "the share of a population living below the poverty line",
+      "translations": {
+        "de": {
+          "name": "Armutsquote",
+          "description": "der Anteil einer Bevölkerung, der unterhalb der Armutsgrenze lebt"
+        },
+        "it": {
+          "name": "tasso di povertà",
+          "description": "la quota di una popolazione che vive al di sotto della linea di povertà"
+        },
+        "fr": {
+          "name": "taux de pauvreté",
+          "description": "la part d'une population vivant en dessous de la ligne de pauvreté"
+        },
+        "es": {
+          "name": "tasa de pobreza",
+          "description": "la proporción de una población que vive por debajo de la línea de pobreza"
+        },
+        "zh": {
+          "name": "贫困率",
+          "description": "生活在贫困线以下的人口所占的比例"
+        },
+        "ar": {
+          "name": "معدل الفقر",
+          "description": "نسبة السكان الذين يعيشون دون خط الفقر"
+        }
+      }
     },
     {
       "name": "top income share",
       "from": "share",
       "verb": "of",
       "to": "top",
-      "description": "the share of total income received by the richest 20 percent"
+      "description": "the share of total income received by the richest 20 percent",
+      "translations": {
+        "de": {
+          "name": "Einkommensanteil der obersten Gruppe",
+          "description": "der Anteil am Gesamteinkommen, den die reichsten 20 Prozent erhalten"
+        },
+        "it": {
+          "name": "quota di reddito della fascia più alta",
+          "description": "la quota del reddito totale percepita dal 20 per cento più ricco"
+        },
+        "fr": {
+          "name": "part de revenu de la tranche supérieure",
+          "description": "la part du revenu total perçue par les 20 pour cent les plus riches"
+        },
+        "es": {
+          "name": "participación en el ingreso del tramo superior",
+          "description": "la proporción del ingreso total que recibe el 20 por ciento más rico"
+        },
+        "zh": {
+          "name": "顶层收入份额",
+          "description": "最富有的20%人口所获得的收入占总收入的比例"
+        },
+        "ar": {
+          "name": "حصة الدخل للفئة العليا",
+          "description": "حصة أغنى 20 في المئة من إجمالي الدخل"
+        }
+      }
     },
     {
       "name": "bottom income share",
       "from": "share",
       "verb": "of",
       "to": "bottom",
-      "description": "the share of total income received by the poorest 20 percent"
+      "description": "the share of total income received by the poorest 20 percent",
+      "translations": {
+        "de": {
+          "name": "Einkommensanteil der untersten Gruppe",
+          "description": "der Anteil am Gesamteinkommen, den die ärmsten 20 Prozent erhalten"
+        },
+        "it": {
+          "name": "quota di reddito della fascia più bassa",
+          "description": "la quota del reddito totale percepita dal 20 per cento più povero"
+        },
+        "fr": {
+          "name": "part de revenu de la tranche inférieure",
+          "description": "la part du revenu total perçue par les 20 pour cent les plus pauvres"
+        },
+        "es": {
+          "name": "participación en el ingreso del tramo inferior",
+          "description": "la proporción del ingreso total que recibe el 20 por ciento más pobre"
+        },
+        "zh": {
+          "name": "底层收入份额",
+          "description": "最贫穷的20%人口所获得的收入占总收入的比例"
+        },
+        "ar": {
+          "name": "حصة الدخل للفئة الدنيا",
+          "description": "حصة أفقر 20 في المئة من إجمالي الدخل"
+        }
+      }
     },
     {
       "name": "income ratio",
       "from": "ratio",
       "verb": "of",
       "to": "income",
-      "description": "the income quintile share ratio S80/S20, the top income share divided by the bottom income share"
+      "description": "the income quintile share ratio S80/S20, the top income share divided by the bottom income share",
+      "translations": {
+        "de": {
+          "name": "Einkommensverhältnis",
+          "description": "das Einkommensquintilverhältnis S80/S20, der Einkommensanteil der obersten Gruppe geteilt durch den Einkommensanteil der untersten Gruppe"
+        },
+        "it": {
+          "name": "rapporto di reddito",
+          "description": "il rapporto tra le quote di reddito dei quintili S80/S20, la quota di reddito della fascia più alta divisa per la quota di reddito della fascia più bassa"
+        },
+        "fr": {
+          "name": "ratio de revenu",
+          "description": "le rapport interquintile de revenu S80/S20, la part de revenu de la tranche supérieure divisée par la part de revenu de la tranche inférieure"
+        },
+        "es": {
+          "name": "razón de ingresos",
+          "description": "la ratio de quintiles de ingreso S80/S20, la participación en el ingreso del tramo superior dividida por la participación en el ingreso del tramo inferior"
+        },
+        "zh": {
+          "name": "收入比率",
+          "description": "收入五分位份额比 S80/S20，即顶层收入份额除以底层收入份额"
+        },
+        "ar": {
+          "name": "نسبة الدخل",
+          "description": "نسبة حصص خُمسيات الدخل S80/S20، أي حصة الدخل للفئة العليا مقسومةً على حصة الدخل للفئة الدنيا"
+        }
+      }
     },
     {
       "from": "deprivation",
@@ -309,20 +1215,86 @@
       "verb": "influences",
       "to": "poverty",
       "description": "a higher inequality of the income raises the poverty at the same average income; the weight says how much of the poverty is explained by the inequality",
-      "weight": 0.6
+      "weight": 0.6,
+      "translations": {
+        "de": {
+          "description": "eine höhere Ungleichheit des Einkommens erhöht die Armut bei gleichem Durchschnittseinkommen; das Gewicht gibt an, wie viel der Armut durch die Ungleichheit erklärt wird"
+        },
+        "it": {
+          "description": "una maggiore disuguaglianza del reddito aumenta la povertà a parità di reddito medio; il peso indica quanta parte della povertà è spiegata dalla disuguaglianza"
+        },
+        "fr": {
+          "description": "une plus forte inégalité du revenu accroît la pauvreté à revenu moyen égal ; le poids indique quelle part de la pauvreté est expliquée par l'inégalité"
+        },
+        "es": {
+          "description": "una mayor desigualdad del ingreso aumenta la pobreza con el mismo ingreso medio; el peso indica qué parte de la pobreza se explica por la desigualdad"
+        },
+        "zh": {
+          "description": "在平均收入相同的情况下，收入不平等程度越高，贫困就越多；权重表示贫困中有多少可由不平等来解释"
+        },
+        "ar": {
+          "description": "يؤدي ارتفاع عدم المساواة في الدخل إلى زيادة الفقر عند المتوسط نفسه للدخل؛ ويبيّن الوزن مقدار ما يفسره عدم المساواة من الفقر"
+        }
+      }
     },
     {
       "from": "poverty trap",
       "verb": "influences",
       "to": "economic mobility",
-      "name": "poverty trap on mobility"
+      "name": "poverty trap on mobility",
+      "translations": {
+        "de": {
+          "name": "Einfluss der Armutsfalle auf die Mobilität"
+        },
+        "it": {
+          "name": "trappola della povertà sulla mobilità"
+        },
+        "fr": {
+          "name": "piège de la pauvreté sur la mobilité"
+        },
+        "es": {
+          "name": "trampa de la pobreza sobre la movilidad"
+        },
+        "zh": {
+          "name": "贫困陷阱对流动性的影响"
+        },
+        "ar": {
+          "name": "أثر فخ الفقر على الحراك"
+        }
+      }
     },
     {
       "name": "union (political)",
       "description": "a political union of states that share institutions and laws",
       "from": "union",
       "verb": "must be one of",
-      "to": "political"
+      "to": "political",
+      "translations": {
+        "de": {
+          "name": "Union (politisch)",
+          "description": "ein politischer Zusammenschluss von Staaten, die Institutionen und Gesetze teilen"
+        },
+        "it": {
+          "name": "unione (politica)",
+          "description": "un'unione politica di Stati che condividono istituzioni e leggi"
+        },
+        "fr": {
+          "name": "union (politique)",
+          "description": "une union politique d'États qui partagent des institutions et des lois"
+        },
+        "es": {
+          "name": "unión (política)",
+          "description": "una unión política de Estados que comparten instituciones y leyes"
+        },
+        "zh": {
+          "name": "联盟（政治）",
+          "description": "由共享机构和法律的国家组成的政治联盟"
+        },
+        "ar": {
+          "name": "اتحاد (سياسي)",
+          "description": "اتحاد سياسي بين دول تتقاسم المؤسسات والقوانين"
+        }
+      }
     },
     {
       "name": "European Union",
@@ -335,24 +1307,128 @@
           "name": "European_Union",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Europäische Union",
+          "description": "eine politische und wirtschaftliche Union von 27 Mitgliedstaaten, die überwiegend in Europa liegen."
+        },
+        "it": {
+          "name": "Unione europea",
+          "description": "un'unione politica ed economica di 27 Stati membri situati principalmente in Europa."
+        },
+        "fr": {
+          "name": "Union européenne",
+          "description": "une union politique et économique de 27 États membres situés principalement en Europe."
+        },
+        "es": {
+          "name": "Unión Europea",
+          "description": "una unión política y económica de 27 Estados miembros situados principalmente en Europa."
+        },
+        "zh": {
+          "name": "欧盟",
+          "description": "由27个主要位于欧洲的成员国组成的政治和经济联盟。"
+        },
+        "ar": {
+          "name": "الاتحاد الأوروبي",
+          "description": "اتحاد سياسي واقتصادي يضم 27 دولة عضوًا تقع أساسًا في أوروبا."
+        }
+      }
     }
   ],
   "sources": [
     {
       "name": "World Bank Poverty and Inequality Platform 2024",
       "description": "World Bank Poverty and Inequality Platform: about 692 million people (around 8.5 percent) lived in extreme poverty below 2.15 USD per day (2017 PPP) in 2024; global Gini coefficient about 0.62.",
-      "url": "https://pip.worldbank.org/"
+      "url": "https://pip.worldbank.org/",
+      "translations": {
+        "de": {
+          "name": "World Bank Poverty and Inequality Platform 2024",
+          "description": "World Bank Poverty and Inequality Platform: Etwa 692 Millionen Menschen (rund 8,5 Prozent) lebten 2024 in extremer Armut unter 2,15 USD pro Tag (KKP von 2017); globaler Gini-Koeffizient etwa 0,62."
+        },
+        "it": {
+          "name": "World Bank Poverty and Inequality Platform 2024",
+          "description": "World Bank Poverty and Inequality Platform: circa 692 milioni di persone (circa l'8,5 per cento) vivevano in povertà estrema sotto i 2,15 USD al giorno (PPA del 2017) nel 2024; coefficiente di Gini globale circa 0,62."
+        },
+        "fr": {
+          "name": "World Bank Poverty and Inequality Platform 2024",
+          "description": "World Bank Poverty and Inequality Platform : environ 692 millions de personnes (environ 8,5 pour cent) vivaient dans l'extrême pauvreté avec moins de 2,15 USD par jour (PPA de 2017) en 2024 ; coefficient de Gini mondial d'environ 0,62."
+        },
+        "es": {
+          "name": "World Bank Poverty and Inequality Platform 2024",
+          "description": "World Bank Poverty and Inequality Platform: unos 692 millones de personas (alrededor del 8,5 por ciento) vivían en pobreza extrema por debajo de 2,15 USD al día (PPA de 2017) en 2024; coeficiente de Gini mundial de alrededor de 0,62."
+        },
+        "zh": {
+          "name": "World Bank Poverty and Inequality Platform 2024",
+          "description": "World Bank Poverty and Inequality Platform：2024年约有6.92亿人（约8.5%）生活在每天 2.15 USD（2017年购买力平价）以下的极端贫困中；全球基尼系数约为0.62。"
+        },
+        "ar": {
+          "name": "World Bank Poverty and Inequality Platform 2024",
+          "description": "World Bank Poverty and Inequality Platform: عاش نحو 692 مليون شخص (قرابة 8.5 في المئة) في فقر مدقع بأقل من 2.15 USD في اليوم (تعادل القوة الشرائية لعام 2017) في عام 2024؛ ومعامل جيني العالمي نحو 0.62."
+        }
+      }
     },
     {
       "name": "UNDP OPHI Global MPI 2024",
       "description": "UNDP and Oxford Poverty and Human Development Initiative, Global Multidimensional Poverty Index 2024: about 1.1 billion people are multidimensionally poor across more than 110 developing countries.",
-      "url": "https://hdr.undp.org/content/2024-global-multidimensional-poverty-index-mpi"
+      "url": "https://hdr.undp.org/content/2024-global-multidimensional-poverty-index-mpi",
+      "translations": {
+        "de": {
+          "name": "UNDP OPHI Global MPI 2024",
+          "description": "UNDP und Oxford Poverty and Human Development Initiative, Global Multidimensional Poverty Index 2024: Etwa 1,1 Milliarden Menschen in mehr als 110 Entwicklungsländern sind mehrdimensional arm."
+        },
+        "it": {
+          "name": "UNDP OPHI Global MPI 2024",
+          "description": "UNDP e Oxford Poverty and Human Development Initiative, Global Multidimensional Poverty Index 2024: circa 1,1 miliardi di persone sono in povertà multidimensionale in più di 110 paesi in via di sviluppo."
+        },
+        "fr": {
+          "name": "UNDP OPHI Global MPI 2024",
+          "description": "PNUD et Oxford Poverty and Human Development Initiative, Global Multidimensional Poverty Index 2024 : environ 1,1 milliard de personnes sont en situation de pauvreté multidimensionnelle dans plus de 110 pays en développement."
+        },
+        "es": {
+          "name": "UNDP OPHI Global MPI 2024",
+          "description": "PNUD y Oxford Poverty and Human Development Initiative, Global Multidimensional Poverty Index 2024: alrededor de 1,1 mil millones de personas viven en pobreza multidimensional en más de 110 países en desarrollo."
+        },
+        "zh": {
+          "name": "UNDP OPHI Global MPI 2024",
+          "description": "联合国开发计划署和 Oxford Poverty and Human Development Initiative，Global Multidimensional Poverty Index 2024：在110多个发展中国家中，约有11亿人处于多维贫困状态。"
+        },
+        "ar": {
+          "name": "UNDP OPHI Global MPI 2024",
+          "description": "برنامج الأمم المتحدة الإنمائي وOxford Poverty and Human Development Initiative، Global Multidimensional Poverty Index 2024: يعيش نحو 1.1 مليار شخص في فقر متعدد الأبعاد في أكثر من 110 بلدان نامية."
+        }
+      }
     },
     {
       "name": "Eurostat Income and Living Conditions 2023",
       "description": "Eurostat, EU Statistics on Income and Living Conditions: the at-risk-of-poverty threshold is set at 60 percent of the national median equivalised income; the income quintile share ratio (S80/S20) is about 5.",
-      "url": "https://ec.europa.eu/eurostat/web/income-and-living-conditions"
+      "url": "https://ec.europa.eu/eurostat/web/income-and-living-conditions",
+      "translations": {
+        "de": {
+          "name": "Eurostat Income and Living Conditions 2023",
+          "description": "Eurostat, EU-Statistik über Einkommen und Lebensbedingungen: Die Armutsgefährdungsschwelle liegt bei 60 Prozent des nationalen medianen Äquivalenzeinkommens; das Einkommensquintilverhältnis (S80/S20) beträgt etwa 5."
+        },
+        "it": {
+          "name": "Eurostat Income and Living Conditions 2023",
+          "description": "Eurostat, statistiche dell'UE sul reddito e sulle condizioni di vita: la soglia di rischio di povertà è fissata al 60 per cento del reddito equivalente mediano nazionale; il rapporto tra le quote di reddito dei quintili (S80/S20) è circa 5."
+        },
+        "fr": {
+          "name": "Eurostat Income and Living Conditions 2023",
+          "description": "Eurostat, statistiques de l'UE sur le revenu et les conditions de vie : le seuil de risque de pauvreté est fixé à 60 pour cent du revenu équivalent médian national ; le rapport interquintile de revenu (S80/S20) est d'environ 5."
+        },
+        "es": {
+          "name": "Eurostat Income and Living Conditions 2023",
+          "description": "Eurostat, estadísticas de la UE sobre ingresos y condiciones de vida: el umbral de riesgo de pobreza se fija en el 60 por ciento del ingreso equivalente mediano nacional; la ratio de quintiles de ingreso (S80/S20) es de alrededor de 5."
+        },
+        "zh": {
+          "name": "Eurostat Income and Living Conditions 2023",
+          "description": "欧盟统计局，欧盟收入与生活条件统计：贫困风险阈值设定为全国等值收入中位数的60%；收入五分位份额比（S80/S20）约为5。"
+        },
+        "ar": {
+          "name": "Eurostat Income and Living Conditions 2023",
+          "description": "يوروستات، إحصاءات الاتحاد الأوروبي بشأن الدخل وظروف المعيشة: تُحدَّد عتبة خطر الفقر عند 60 في المئة من الدخل المكافئ الوسيط الوطني؛ وتبلغ نسبة حصص خُمسيات الدخل (S80/S20) نحو 5."
+        }
+      }
     }
   ],
   "values": [
@@ -442,7 +1518,33 @@
       "expression": "\"poverty rate\" = \"extreme poverty\" / \"population\"",
       "assigned": [
         "world"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Armutsquote (Formel)",
+          "description": "der Anteil der Bevölkerung, der in extremer Armut lebt, unterhalb der internationalen Armutsgrenze der Weltbank"
+        },
+        "it": {
+          "name": "tasso di povertà (formula)",
+          "description": "la quota della popolazione che vive in povertà estrema, al di sotto della linea internazionale di povertà della Banca mondiale"
+        },
+        "fr": {
+          "name": "taux de pauvreté (formule)",
+          "description": "la part de la population vivant dans l'extrême pauvreté, en dessous de la ligne internationale de pauvreté de la Banque mondiale"
+        },
+        "es": {
+          "name": "tasa de pobreza (fórmula)",
+          "description": "la proporción de la población que vive en pobreza extrema, por debajo de la línea internacional de pobreza del Banco Mundial"
+        },
+        "zh": {
+          "name": "贫困率（公式）",
+          "description": "生活在极端贫困中、即低于世界银行国际贫困线的人口所占的比例"
+        },
+        "ar": {
+          "name": "معدل الفقر (صيغة)",
+          "description": "نسبة السكان الذين يعيشون في فقر مدقع، دون خط الفقر الدولي للبنك الدولي"
+        }
+      }
     },
     {
       "name": "relative poverty line (formula)",
@@ -450,7 +1552,33 @@
       "expression": "\"relative poverty line\" = \"median income\" * 0.6",
       "assigned": [
         "European Union"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "relative Armutsgrenze (Formel)",
+          "description": "das Einkommen, unterhalb dessen eine Person im Verhältnis zur umgebenden Gesellschaft als arm gilt, von der Europäischen Union auf 60 % des Medianeinkommens festgelegt"
+        },
+        "it": {
+          "name": "linea di povertà relativa (formula)",
+          "description": "il reddito al di sotto del quale una persona è considerata povera rispetto alla società circostante, fissato dall'Unione europea al 60% del reddito mediano"
+        },
+        "fr": {
+          "name": "ligne de pauvreté relative (formule)",
+          "description": "le revenu en dessous duquel une personne est considérée comme pauvre par rapport à la société environnante, fixé par l'Union européenne à 60 % du revenu médian"
+        },
+        "es": {
+          "name": "línea de pobreza relativa (fórmula)",
+          "description": "el ingreso por debajo del cual una persona se considera pobre en relación con la sociedad circundante, fijado por la Unión Europea en el 60 % del ingreso mediano"
+        },
+        "zh": {
+          "name": "相对贫困线（公式）",
+          "description": "一个人相对于所处社会被视为贫困的收入界限，欧盟将其设定为收入中位数的60%"
+        },
+        "ar": {
+          "name": "خط الفقر النسبي (صيغة)",
+          "description": "الدخل الذي يُعدّ الشخص دونه فقيرًا بالنسبة إلى المجتمع المحيط، وقد حدده الاتحاد الأوروبي عند 60% من الدخل الوسيط"
+        }
+      }
     },
     {
       "name": "income ratio (formula)",
@@ -458,7 +1586,33 @@
       "expression": "\"income ratio\" = \"top income share\" / \"bottom income share\"",
       "assigned": [
         "European Union"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Einkommensverhältnis (Formel)",
+          "description": "ein Maß der Einkommensungleichheit, wie viel Mal mehr Einkommen der reichste Teil der Bevölkerung erhält als der ärmste Teil, hier das Einkommensquintilverhältnis S80/S20 der obersten 20 % im Vergleich zu den untersten 20 %"
+        },
+        "it": {
+          "name": "rapporto di reddito (formula)",
+          "description": "una misura della disuguaglianza di reddito, quante volte più reddito riceve la parte più ricca della popolazione rispetto a quella più povera, qui il rapporto tra le quote di reddito dei quintili S80/S20 del 20% più alto rispetto al 20% più basso"
+        },
+        "fr": {
+          "name": "ratio de revenu (formule)",
+          "description": "une mesure de l'inégalité de revenu, combien de fois plus de revenu la partie la plus riche de la population perçoit par rapport à la plus pauvre, ici le rapport interquintile de revenu S80/S20 des 20 % du haut par rapport aux 20 % du bas"
+        },
+        "es": {
+          "name": "razón de ingresos (fórmula)",
+          "description": "una medida de la desigualdad de ingresos, cuántas veces más ingreso recibe la parte más rica de la población que la más pobre, aquí la ratio de quintiles de ingreso S80/S20 del 20 % superior frente al 20 % inferior"
+        },
+        "zh": {
+          "name": "收入比率（公式）",
+          "description": "衡量收入不平等的指标，即人口中最富有部分获得的收入是最贫穷部分的多少倍，此处为最高20%与最低20%相比的收入五分位份额比 S80/S20"
+        },
+        "ar": {
+          "name": "نسبة الدخل (صيغة)",
+          "description": "مقياس لعدم المساواة في الدخل، يبيّن كم ضعفًا من الدخل يحصل عليه الجزء الأغنى من السكان مقارنةً بالجزء الأفقر، وهو هنا نسبة حصص خُمسيات الدخل S80/S20 لأعلى 20% مقارنةً بأدنى 20%"
+        }
+      }
     }
   ],
   "calc-validation": [

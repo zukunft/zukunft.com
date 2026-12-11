@@ -641,7 +641,8 @@ class base_ui_tests
         $markers = $html::PAGE_LANGUAGE_BEGIN . $html::PAGE_LANGUAGE_END . $html::TITLE_BEGIN . $html::TITLE_END
             . $html::THEME_BEGIN . $html::THEME_END . $html::LOGO_BEGIN . $html::LOGO_END . $html::WELCOME_BEGIN . $html::WELCOME_END
             . $html::PINNED_VIEWS_BEGIN . $html::PINNED_VIEWS_END . $html::SEARCH_TEXT_BEGIN . $html::SEARCH_TEXT_END
-            . $html::SEARCH_FIELD_BEGIN . $html::SEARCH_FIELD_END . $html::PINNED_LINKS_BEGIN . $html::PINNED_LINKS_END
+            . $html::SEARCH_FIELD_BEGIN . $html::SEARCH_FIELD_END . $html::SEARCH_HINT_BEGIN . $html::SEARCH_HINT_END
+            . $html::PINNED_LINKS_BEGIN . $html::PINNED_LINKS_END
             . $html::LOGIN_TEXT_BEGIN . $html::LOGIN_TEXT_END . $html::SIGNUP_LOGIN_BEGIN . $html::SIGNUP_LOGIN_END
             . $html::LANGUAGES_BEGIN . $html::LANGUAGES_END . $html::FOOTER_LINKS_BEGIN . $html::FOOTER_LINKS_END;
         $texts = $pin_pag->start_texts();
@@ -672,17 +673,36 @@ class base_ui_tests
         $pin_no_tip = [array_key_first($pin) => array_merge($pin_fields, [words::TOOLTIP => ''])];
         $page_no_tip = $html->start_page($markers, $pin_no_tip, $texts, $lan_lst, languages::DEFAULT, $msg_ui);
         $t->assert_text_not_contains($test_name, $page_no_tip, '</a>' . $html->br());
-        // the search text of config.yaml above the search field
+        // the search text of config.yaml up to the place of the search field above the search field
         $test_name = 'the start page has the search text of config.yaml';
         // e.g. a moved yaml key would else check an empty text
         $t->assert_greater_zero($test_name, strlen($search));
+        $search_parts = explode($html::SEARCH_PLACEHOLDER, $search);
+        $search_above = trim($search_parts[0]);
         $search_html = $html::SEARCH_TEXT_BEGIN
-            . $html->div($html->p($html->esc($search)), $html::CLASS_SEARCH_TEXT_SECTION) . $html::SEARCH_TEXT_END;
+            . $html->div($html->p($html->esc($search_above)), $html::CLASS_SEARCH_TEXT_SECTION) . $html::SEARCH_TEXT_END;
         $t->assert_text_contains($test_name, $page_one, $search_html);
+        // e.g. "Do not yet expect a complete database …" below the search field in a smaller font
+        $test_name = '... and the rest of it below the search field';
+        $search_below = trim($search_parts[1] ?? '');
+        $t->assert_greater_zero($test_name, strlen($search_below));
+        $hint_html = $html::SEARCH_HINT_BEGIN
+            . $html->div($html->p($html->esc($search_below)), $html::CLASS_SEARCH_HINT_SECTION) . $html::SEARCH_HINT_END;
+        $t->assert_text_contains($test_name, $page_one, $hint_html);
+        // negative: the placeholder only names the place of the search field
+        $test_name = '... but no placeholder of the search field';
+        $t->assert_text_not_contains($test_name, $page_one, $html::SEARCH_PLACEHOLDER);
+        // negative: a search text without the placeholder is shown above the search field as before
+        $test_name = '... and without the placeholder no text below the search field';
+        $texts_no_hint = [triples::SEARCH_TEXT => $search_above] + $texts;
+        $page_no_hint = $html->start_page($markers, $pin, $texts_no_hint, $lan_lst, languages::DEFAULT, $msg_ui);
+        $t->assert_text_not_contains($test_name, $page_no_hint, $html::CLASS_SEARCH_HINT_SECTION);
         // negative: without a search text no empty block
         $test_name = '... but without a search text none';
         $page_no_search = $html->start_page($markers, $pin, [triples::SEARCH_TEXT => ''] + $texts, $lan_lst, languages::DEFAULT, $msg_ui);
         $t->assert_text_not_contains($test_name, $page_no_search, $html::CLASS_SEARCH_TEXT_SECTION);
+        $test_name = '... and none below the search field';
+        $t->assert_text_not_contains($test_name, $page_no_search, $html::CLASS_SEARCH_HINT_SECTION);
         // the footer links the major languages by their local name behind the icon of the language menu
         $test_name = 'the footer of the start page has the icon of the language menu';
         $t->assert_text_contains($test_name, $page_one, $html::LANGUAGES_BEGIN . '<div class="'
@@ -755,8 +775,13 @@ class base_ui_tests
         $test_name = '... and not the one of the template';
         $t->assert_text_not_contains($test_name, $page_de, '<html lang="' . languages::DEFAULT . '"');
         $test_name = '... the German search text';
-        $search_de = $html->div($html->p($html->esc($texts_de[triples::SEARCH_TEXT] ?? '')), $html::CLASS_SEARCH_TEXT_SECTION);
+        $search_de_parts = explode($html::SEARCH_PLACEHOLDER, $texts_de[triples::SEARCH_TEXT] ?? '');
+        $search_de = $html->div($html->p($html->esc(trim($search_de_parts[0]))), $html::CLASS_SEARCH_TEXT_SECTION);
         $t->assert_text_contains($test_name, $page_de, $html::SEARCH_TEXT_BEGIN . $search_de . $html::SEARCH_TEXT_END);
+        // e.g. "Erwarten Sie im Moment noch keine vollständige Datenbank. …", so the translation has the placeholder
+        $test_name = '... and the rest of it below the search field';
+        $hint_de = $html->div($html->p($html->esc(trim($search_de_parts[1] ?? ''))), $html::CLASS_SEARCH_HINT_SECTION);
+        $t->assert_text_contains($test_name, $page_de, $html::SEARCH_HINT_BEGIN . $hint_de . $html::SEARCH_HINT_END);
         // negative: not the English text of config.yaml
         $test_name = '... and not the English one';
         $t->assert_text_not_contains($test_name, $page_de, $search_html);
@@ -792,14 +817,15 @@ class base_ui_tests
         $test_name = '... but not About';
         $t->assert_text_contains($test_name, $page_de, '<a href="' . api::ABOUT_SCRIPT . '">');
         // the order of the hand-written start page: the language and the title in the head, the logo, the welcome
-        // text, the pinned views, the search text, the search, the pinned links of a start page without texts, the
-        // login text above the signup and the login button and in the footer the languages above About
+        // text, the pinned views, the search text, the search, the rest of the search text, the pinned links of a start
+        // page without texts, the login text above the signup and the login button and in the footer the languages
+        // above About
         $test_name = 'the start page has the welcome text, the pinned views and the search text above the search field';
         $index_html = file_get_contents(test_files::START_PAGE);
         $positions = array_map(fn(string $marker) => strpos($index_html, $marker),
             [$html::PAGE_LANGUAGE_BEGIN, $html::TITLE_BEGIN, $html::LOGO_BEGIN, $html::WELCOME_BEGIN,
                 $html::PINNED_VIEWS_BEGIN, $html::SEARCH_TEXT_BEGIN, 'class="' . $html::CLASS_INPUT_SECTION . '"',
-                $html::SEARCH_FIELD_BEGIN, $html::PINNED_LINKS_BEGIN, $html::LOGIN_TEXT_BEGIN,
+                $html::SEARCH_FIELD_BEGIN, $html::SEARCH_HINT_BEGIN, $html::PINNED_LINKS_BEGIN, $html::LOGIN_TEXT_BEGIN,
                 $html::SIGNUP_LOGIN_BEGIN, $html::LANGUAGES_BEGIN, $html::FOOTER_LINKS_BEGIN]);
         $sorted = $positions;
         sort($sorted);
@@ -837,13 +863,14 @@ class base_ui_tests
         $welcome_start = strstr($welcome, $html::INTRO_PLACEHOLDER, true);
         $t->assert_text_contains($test_name, $page_one, $html::WELCOME_BEGIN . '<div class="'
             . $html::CLASS_WELCOME_SECTION . '"><p>' . $html->esc($welcome_start === false ? $welcome : $welcome_start));
-        // e.g. "… based on structured data. Read why numbers need words …" with the link to docs/idea_and_intro.md
-        $test_name = '... with the link to the idea and introduction of zukunft.com';
+        // e.g. "… based on structured data. Click here for more details." with the link to docs/idea_and_intro.md
+        $test_name = '... with the link to the idea and introduction of zukunft.com on a line of its own';
         $intro = $texts[triples::INTRO_LINK];
         $t->assert_greater_zero($test_name, strlen($intro));
         $intro_url = new markdown()->doc_url(markdown::DOC_INTRO);
         $intro_link = '<a href="' . htmlspecialchars($intro_url, ENT_QUOTES) . '">' . $html->esc($intro) . '</a>';
-        $t->assert_text_contains($test_name, $page_one, $html->esc($welcome_start ?: '') . $intro_link);
+        $intro_line = $html->br() . $intro_link . $html->br();
+        $t->assert_text_contains($test_name, $page_one, $html->esc($welcome_start ?: '') . $intro_line);
         // negative: no placeholder of the link is left on the page
         $test_name = '... and no placeholder of the link';
         $t->assert_text_not_contains($test_name, $page_one, $html::INTRO_PLACEHOLDER);
@@ -852,6 +879,8 @@ class base_ui_tests
         $page_no_intro = $html->start_page($markers, $pin, [triples::INTRO_LINK => ''] + $texts, $lan_lst, languages::DEFAULT, $msg_ui);
         $t->assert_text_not_contains($test_name, $page_no_intro, $intro_url);
         $t->assert_text_not_contains($test_name, $page_no_intro, $html::INTRO_PLACEHOLDER);
+        $test_name = '... and no empty line';
+        $t->assert_text_not_contains($test_name, $page_no_intro, $html->esc($welcome_start ?: '') . $html->br());
         // negative: without a welcome text no empty block
         $test_name = '... but without a welcome text none';
         $page_no_welcome = $html->start_page($markers, $pin, [triples::WELCOME_TEXT => ''] + $texts, $lan_lst, languages::DEFAULT, $msg_ui);

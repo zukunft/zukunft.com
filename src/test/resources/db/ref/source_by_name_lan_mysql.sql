@@ -26,7 +26,7 @@ PREPARE source_by_name_lan FROM
                                AND lo.user_id = s.user_id
                                AND lo.language_id = ? WHERE ((lu.source_name = ? OR (lu.source_name IS NULL
                                AND lo.source_name = ?)) OR ((u.source_name = ? OR (s.source_name = ?
-                               AND u.source_name IS NULL))
+                               AND u.source_name IS NULL)) IS TRUE
                                AND NOT EXISTS (SELECT ns.source_id FROM sources ns
      LEFT JOIN user_sources nlu ON ns.source_id = nlu.source_id
                                AND nlu.user_id = ?

@@ -21,19 +21,125 @@
       "name": "democracy"
     },
     {
-      "name": "solidarity"
+      "name": "solidarity",
+      "translations": {
+        "de": {
+          "name": "Solidarität",
+          "description": "Einigkeit im Fühlen oder Handeln für ein gemeinsames Interesse (für die soziale Bewegung siehe Q1003)"
+        },
+        "it": {
+          "name": "solidarietà",
+          "description": "unità di sentimento o di azione su un interesse comune (per il movimento sociale vedi Q1003)"
+        },
+        "fr": {
+          "name": "solidarité",
+          "description": "unité de sentiment ou d'action autour d'un intérêt commun (pour le mouvement social, voir Q1003)"
+        },
+        "es": {
+          "name": "solidaridad",
+          "description": "unidad de sentimiento o de acción en torno a un interés común (para el movimiento social, véase Q1003)"
+        },
+        "zh": {
+          "name": "团结",
+          "description": "在共同利益上感情或行动的一致（关于社会运动参见 Q1003）"
+        },
+        "ar": {
+          "name": "تضامن",
+          "description": "وحدة الشعور أو العمل حول مصلحة مشتركة (للحركة الاجتماعية انظر Q1003)"
+        }
+      }
     },
     {
-      "name": "compass"
+      "name": "compass",
+      "translations": {
+        "de": {
+          "name": "Kompass"
+        },
+        "it": {
+          "name": "bussola"
+        },
+        "fr": {
+          "name": "boussole"
+        },
+        "es": {
+          "name": "brújula"
+        },
+        "zh": {
+          "name": "罗盘"
+        },
+        "ar": {
+          "name": "بوصلة"
+        }
+      }
     },
     {
-      "name": "position"
+      "name": "position",
+      "translations": {
+        "de": {
+          "name": "Position"
+        },
+        "it": {
+          "name": "posizione"
+        },
+        "fr": {
+          "name": "position"
+        },
+        "es": {
+          "name": "posición"
+        },
+        "zh": {
+          "name": "立场"
+        },
+        "ar": {
+          "name": "موقف"
+        }
+      }
     },
     {
-      "name": "referendum"
+      "name": "referendum",
+      "translations": {
+        "de": {
+          "name": "Referendum"
+        },
+        "it": {
+          "name": "referendum"
+        },
+        "fr": {
+          "name": "référendum"
+        },
+        "es": {
+          "name": "referéndum"
+        },
+        "zh": {
+          "name": "全民公投"
+        },
+        "ar": {
+          "name": "استفتاء"
+        }
+      }
     },
     {
-      "name": "argument"
+      "name": "argument",
+      "translations": {
+        "de": {
+          "name": "Argument"
+        },
+        "it": {
+          "name": "argomento"
+        },
+        "fr": {
+          "name": "argument"
+        },
+        "es": {
+          "name": "argumento"
+        },
+        "zh": {
+          "name": "论据"
+        },
+        "ar": {
+          "name": "حجة"
+        }
+      }
     },
     {
       "name": "count"
@@ -164,25 +270,111 @@
       "description": "a voting advice application for initiatives that shows who benefits, who bears the costs and which trade-offs are involved (concept paper section 10)",
       "from": "compass",
       "verb": "of",
-      "to": "solidarity"
+      "to": "solidarity",
+      "translations": {
+        "de": {
+          "name": "Solidaritätskompass",
+          "description": "eine Abstimmungshilfe für Initiativen, die zeigt, wer profitiert, wer die Kosten trägt und welche Zielkonflikte bestehen (Konzeptpapier Abschnitt 10)"
+        },
+        "it": {
+          "name": "bussola della solidarietà",
+          "description": "uno strumento di consulenza di voto per le iniziative che mostra chi ne beneficia, chi ne sostiene i costi e quali compromessi comportano (documento concettuale, sezione 10)"
+        },
+        "fr": {
+          "name": "boussole de solidarité",
+          "description": "une aide au vote pour les initiatives qui montre qui en profite, qui en supporte les coûts et quels arbitrages sont en jeu (note conceptuelle, section 10)"
+        },
+        "es": {
+          "name": "brújula de solidaridad",
+          "description": "una aplicación de orientación del voto para iniciativas que muestra quién se beneficia, quién soporta los costes y qué compromisos implican (documento conceptual, sección 10)"
+        },
+        "zh": {
+          "name": "团结罗盘",
+          "description": "一种针对倡议的投票建议应用，显示谁受益、谁承担成本以及涉及哪些权衡（概念文件第 10 节）"
+        },
+        "ar": {
+          "name": "بوصلة التضامن",
+          "description": "تطبيق لإرشاد الناخبين بشأن المبادرات يبيّن من يستفيد ومن يتحمل التكاليف وما المفاضلات المعنية (الورقة المفاهيمية، القسم 10)"
+        }
+      }
     },
     {
       "name": "position count",
       "from": "count",
       "verb": "of",
-      "to": "position"
+      "to": "position",
+      "translations": {
+        "de": {
+          "name": "Positionsanzahl"
+        },
+        "it": {
+          "name": "numero di posizioni"
+        },
+        "fr": {
+          "name": "nombre de positions"
+        },
+        "es": {
+          "name": "número de posiciones"
+        },
+        "zh": {
+          "name": "立场数"
+        },
+        "ar": {
+          "name": "عدد المواقف"
+        }
+      }
     },
     {
       "name": "referendum position count",
       "from": "position count",
       "verb": "of",
-      "to": "referendum"
+      "to": "referendum",
+      "translations": {
+        "de": {
+          "name": "Positionsanzahl eines Referendums"
+        },
+        "it": {
+          "name": "numero di posizioni del referendum"
+        },
+        "fr": {
+          "name": "nombre de positions du référendum"
+        },
+        "es": {
+          "name": "número de posiciones del referéndum"
+        },
+        "zh": {
+          "name": "公投立场数"
+        },
+        "ar": {
+          "name": "عدد المواقف في الاستفتاء"
+        }
+      }
     },
     {
       "name": "argument position count",
       "from": "position count",
       "verb": "of",
-      "to": "argument"
+      "to": "argument",
+      "translations": {
+        "de": {
+          "name": "Positionsanzahl der Argumente"
+        },
+        "it": {
+          "name": "numero di posizioni degli argomenti"
+        },
+        "fr": {
+          "name": "nombre de positions des arguments"
+        },
+        "es": {
+          "name": "número de posiciones de los argumentos"
+        },
+        "zh": {
+          "name": "论据立场数"
+        },
+        "ar": {
+          "name": "عدد المواقف في الحجج"
+        }
+      }
     },
     {
       "name": "loss reduction",
@@ -298,7 +490,33 @@
       "description": "the share of the potential loss that the solution avoids, the share of the positions lost in a binary referendum that the argument level voting of fluid democracy restores",
       "expression": "\"loss reduction\",\"percent\" = \"fluid democracy\",\"position\",\"percent\"",
       "latex": "r = q",
-      "assigned_word": "position"
+      "assigned_word": "position",
+      "translations": {
+        "de": {
+          "name": "Verlustreduktion durch fließende Demokratie",
+          "description": "der Anteil des potenziellen Verlusts, den die Lösung vermeidet, der Anteil der in einem binären Referendum verlorenen Positionen, den die Abstimmung auf Argumentebene der fließenden Demokratie wiederherstellt"
+        },
+        "it": {
+          "name": "riduzione della perdita tramite democrazia fluida",
+          "description": "la quota della perdita potenziale che la soluzione evita, la quota delle posizioni perse in un referendum binario che il voto a livello di argomenti della democrazia fluida ripristina"
+        },
+        "fr": {
+          "name": "réduction de la perte par la démocratie fluide",
+          "description": "la part de la perte potentielle que la solution évite, la part des positions perdues dans un référendum binaire que le vote au niveau des arguments de la démocratie fluide rétablit"
+        },
+        "es": {
+          "name": "reducción de la pérdida mediante la democracia fluida",
+          "description": "la proporción de la pérdida potencial que evita la solución, la proporción de las posiciones perdidas en un referéndum binario que restablece la votación a nivel de argumentos de la democracia fluida"
+        },
+        "zh": {
+          "name": "通过流动民主实现的损失削减",
+          "description": "该解决方案所避免的潜在损失份额，即流动民主的论据层面投票所恢复的、在二元公投中丧失的立场份额"
+        },
+        "ar": {
+          "name": "تخفيض الخسارة عبر الديمقراطية السائلة",
+          "description": "حصة الخسارة المحتملة التي يتجنبها الحل، أي حصة المواقف المفقودة في استفتاء ثنائي التي يستعيدها التصويت على مستوى الحجج في الديمقراطية السائلة"
+        }
+      }
     },
     {
       "name": "long run damage share of the GDP",
@@ -341,13 +559,65 @@
       "name": "Walder, Fivaz & Schwarz (2026)",
       "description": "Walder, M., Fivaz, J. & Schwarz, D. (2026): Voting Advice Applications and Their Impact on Ideological and Affective Polarization. Politics and Governance, 14.",
       "url": "https://www.cogitatiopress.com/politicsandgovernance/article/view/11236/4917",
-      "type": "PDF"
+      "type": "PDF",
+      "translations": {
+        "de": {
+          "name": "Walder, Fivaz & Schwarz (2026)",
+          "description": "Walder, M., Fivaz, J. und Schwarz, D. (2026): Voting Advice Applications and Their Impact on Ideological and Affective Polarization. Politics and Governance, 14."
+        },
+        "it": {
+          "name": "Walder, Fivaz & Schwarz (2026)",
+          "description": "Walder, M., Fivaz, J. e Schwarz, D. (2026): Voting Advice Applications and Their Impact on Ideological and Affective Polarization. Politics and Governance, 14."
+        },
+        "fr": {
+          "name": "Walder, Fivaz & Schwarz (2026)",
+          "description": "Walder, M., Fivaz, J. et Schwarz, D. (2026) : Voting Advice Applications and Their Impact on Ideological and Affective Polarization. Politics and Governance, 14."
+        },
+        "es": {
+          "name": "Walder, Fivaz & Schwarz (2026)",
+          "description": "Walder, M., Fivaz, J. y Schwarz, D. (2026): Voting Advice Applications and Their Impact on Ideological and Affective Polarization. Politics and Governance, 14."
+        },
+        "zh": {
+          "name": "Walder, Fivaz & Schwarz (2026)",
+          "description": "Walder, M.、Fivaz, J. 和 Schwarz, D. (2026)：Voting Advice Applications and Their Impact on Ideological and Affective Polarization。Politics and Governance, 14。"
+        },
+        "ar": {
+          "name": "Walder, Fivaz & Schwarz (2026)",
+          "description": "Walder, M. وFivaz, J. وSchwarz, D. (2026): Voting Advice Applications and Their Impact on Ideological and Affective Polarization. Politics and Governance, 14."
+        }
+      }
     },
     {
       "name": "Referendum (Wikipedia)",
       "description": "A referendum is a direct vote in which the electorate accepts or rejects one proposal, so a voter can express exactly two positions on it.",
       "url": "https://en.wikipedia.org/wiki/Referendum",
-      "type": "api"
+      "type": "api",
+      "translations": {
+        "de": {
+          "name": "Referendum (Wikipedia)",
+          "description": "Ein Referendum ist eine direkte Abstimmung, in der die Stimmberechtigten einen Vorschlag annehmen oder ablehnen, sodass Stimmende dazu genau zwei Positionen ausdrücken können."
+        },
+        "it": {
+          "name": "Referendum (Wikipedia)",
+          "description": "Un referendum è un voto diretto in cui l'elettorato accetta o respinge una proposta, perciò un elettore può esprimere esattamente due posizioni su di essa."
+        },
+        "fr": {
+          "name": "Referendum (Wikipedia)",
+          "description": "Un référendum est un vote direct dans lequel le corps électoral accepte ou rejette une proposition, de sorte qu'un électeur peut exprimer exactement deux positions à son sujet."
+        },
+        "es": {
+          "name": "Referendum (Wikipedia)",
+          "description": "Un referéndum es una votación directa en la que el electorado acepta o rechaza una propuesta, de modo que un votante puede expresar exactamente dos posiciones sobre ella."
+        },
+        "zh": {
+          "name": "Referendum (Wikipedia)",
+          "description": "全民公投是一种直接投票，由选民接受或否决一项提案，因此选民对此恰好只能表达两种立场。"
+        },
+        "ar": {
+          "name": "Referendum (Wikipedia)",
+          "description": "الاستفتاء تصويت مباشر يقبل فيه الناخبون اقتراحًا واحدًا أو يرفضونه، ولذلك يستطيع الناخب أن يعبّر بشأنه عن موقفين اثنين بالضبط."
+        }
+      }
     },
     {
       "name": "IMF World Economic Outlook 2024"

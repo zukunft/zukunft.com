@@ -25,6 +25,7 @@ include_once test_paths::CONST . 'word_names.php';
 include_once test_paths::CREATE . 'test_phrases.php';
 include_once test_paths::CREATE . 'test_users.php';
 
+use Zukunft\ZukunftCom\main\php\cfg\db\sql;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
@@ -131,6 +132,17 @@ class triple_tests
         $t->assert($test_name, $qp_def->sql, $qp->sql);
         $test_name = '... with the name of today';
         $t->assert($test_name, $qp_def->name, $qp->name);
+        // the default name is NULL and not FALSE for a row without user row, which would run the sub-select of the
+        // translations for every row of the table (docs/llm/log/2026-12-09_language_L4d.md, follow-up 3)
+        $test_name = 'a name in a language reads the translations of a default name only for a row with that name';
+        $sc_lan->reset(sql_db::POSTGRES);
+        $qp = $trp->load_sql_by_name($sc_lan, triple_names::PI);
+        $t->assert_text_contains($test_name, $qp->sql, sql::IS_TRUE . ' ' . sql::AND . ' ' . sql::NOT_EXISTS);
+        // negative: the default language has no translations to read
+        $test_name = '... but a name in the default language reads no translations';
+        $sc_def->reset(sql_db::POSTGRES);
+        $qp_def = $trp->load_sql_by_name($sc_def, triple_names::PI);
+        $t->assert_text_not_contains($test_name, $qp_def->sql, sql::NOT_EXISTS);
 
         $t->subheader($ts . 'sql read standard and user changes by id');
         $trp = new triple($t->usr1);

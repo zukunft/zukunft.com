@@ -1,17 +1,50 @@
 # pending - list of planned llm prompts with prio 1
 
+## install script
+
+add at the end of the installation script execution a message that the script has been finished successfully or with x errors. Similar for the Ansible installation.
+
+## json_validation and translations
+
+add to the json_validation.php script a check that reports if there are contradicting or duplicate translations to other languages of the name or the description. The target is that the translation is include in the json that is first reported
+
+the check should report the translation that in the main languages that are missing
+
+## start page
+
+the world icon before "English · Deutsch · Italiano · Français · Español " on http://localhost/index.html should link to a page that shows all languages with a link to the related index_de.html page
+
 ## update pinned pages
 
 The script exists (2026-12-11, `docs/llm/log/2026-12-11_pinned_pages.md`): `bin/pinned_pages.php` writes the start
 pages and the short url pages of the pinned views, started as root by `script/server_admin.sh update-pinned-pages` and
 at the end of `update-program`. Still to do, each as its own change with its own log, test run and commit:
 
-1. a job type that runs `server_admin.sh update-pinned-pages` as the web user (the job runner runs as the web user,
+1. the pinned views primarily from the database (decision of the developer of 2026-12-11, `docs/llm/frontend.md`):
+   `pinned_pages` reads the pinned views (url name, `url`, `view name`, `phrase name`, `languages` and the texts in
+   each language) from the configuration of the pod in the database via the api, like the description of the start
+   view (`ui_list::START_INTRO_NAMES`), and no longer from `config.yaml`, which is only the default that the setup
+   imports; so a pinned view that an admin changes in the configuration reaches the pages with the next update; the
+   check of `has_pinned_views` then names the configuration of the pod instead of the file; before the button below,
+   because the button is for an admin who has changed the pinned views
+2. a job type that runs `server_admin.sh update-pinned-pages` as the web user (the job runner runs as the web user,
    but the docroot belongs to root), with its sudoers entry next to the two of `script/install.sh` and of the ansible
    role (`program.yml`), and an api that adds the job for an admin only (`api/job` only changes or cancels a job), with
    a positive test and a negative test of a normal user
-2. the button "update the pinned pages" in the admin configuration view `admin_config` (view 125, which still shows
+3. the button "update the pinned pages" in the admin configuration view `admin_config` (view 125, which still shows
    only the placeholder), which adds the job and shows its state like the other jobs
+
+#### Questions to the developer
+
+- "primarily from the database": is `config.yaml` still read for a pinned view or a text that the configuration of
+  the pod does not have (e.g. a new pinned view of a program update before the database is updated), or is the
+  configuration of the pod the only source?
+- do the English texts of the start page (`welcome text`, `intro link`, `search text`, `login text` below `startup`)
+  also come from the database, so that an admin can change them, or do they stay in `config.yaml`?
+
+##### Answer of the developer
+
+-> the config.yaml should be used for the initial setup of the database, but once the config is loaded the database should be used as the prime source
 
 ## the start view in a language: the table and the chart of `view.php?m=1&dla=table_chart&q=de`
 
@@ -287,6 +320,16 @@ use case gets new data). One phase, three agents in parallel:
   check script that every `*_sample.html` has a generated page and is part of the compare and the generation build
 
 #### add costs of CO2-eq reduction to the npp
+
+### add calculators
+
+#### Nvidia
+
+#### interest rates
+
+#### ai max usage
+
+#### china contraction sector
 
 ### add to the calculator a 'Share assumptions and vote' button
 

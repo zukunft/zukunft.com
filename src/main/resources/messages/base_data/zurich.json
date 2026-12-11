@@ -80,7 +80,33 @@
           "name": "Q29539",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Dichte",
+          "description": "Menge pro Flächen- oder Volumeneinheit"
+        },
+        "it": {
+          "name": "densità",
+          "description": "quantità per unità di superficie o di volume"
+        },
+        "fr": {
+          "name": "densité",
+          "description": "quantité par unité de surface ou de volume"
+        },
+        "es": {
+          "name": "densidad",
+          "description": "cantidad por unidad de superficie o de volumen"
+        },
+        "zh": {
+          "name": "密度",
+          "description": "单位面积或单位体积内的数量"
+        },
+        "ar": {
+          "name": "كثافة",
+          "description": "الكمية لكل وحدة مساحة أو حجم"
+        }
+      }
     },
     {
       "name": "GDP",
@@ -110,7 +136,33 @@
           "name": "Q14819852",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Geburt",
+          "description": "Beginn des Lebens"
+        },
+        "it": {
+          "name": "nascita",
+          "description": "inizio della vita"
+        },
+        "fr": {
+          "name": "naissance",
+          "description": "début de la vie"
+        },
+        "es": {
+          "name": "nacimiento",
+          "description": "comienzo de la vida"
+        },
+        "zh": {
+          "name": "出生",
+          "description": "生命的开始"
+        },
+        "ar": {
+          "name": "ولادة",
+          "description": "بداية الحياة"
+        }
+      }
     },
     {
       "name": "death",
@@ -136,11 +188,57 @@
           "name": "Q7981051",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Wohlergehen"
+        },
+        "it": {
+          "name": "benessere"
+        },
+        "fr": {
+          "name": "bien-être"
+        },
+        "es": {
+          "name": "bienestar"
+        },
+        "zh": {
+          "name": "福祉"
+        },
+        "ar": {
+          "name": "رفاه"
+        }
+      }
     },
     {
       "name": "waking",
-      "description": "waking, net-positive part of lived time"
+      "description": "waking, net-positive part of lived time",
+      "translations": {
+        "de": {
+          "name": "Wachzeit",
+          "description": "wacher, netto positiver Teil der gelebten Zeit"
+        },
+        "it": {
+          "name": "veglia",
+          "description": "parte sveglia e netta positiva del tempo vissuto"
+        },
+        "fr": {
+          "name": "éveil",
+          "description": "partie éveillée et nette positive du temps vécu"
+        },
+        "es": {
+          "name": "vigilia",
+          "description": "parte despierta y neta positiva del tiempo vivido"
+        },
+        "zh": {
+          "name": "清醒时间",
+          "description": "所度过时间中清醒且净正面的部分"
+        },
+        "ar": {
+          "name": "يقظة",
+          "description": "جزء اليقظة ذو الحصيلة الإيجابية الصافية من الوقت المُعاش"
+        }
+      }
     },
     {
       "name": "fraction",
@@ -153,7 +251,27 @@
           "name": "Q66055",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Bruchteil"
+        },
+        "it": {
+          "name": "frazione"
+        },
+        "fr": {
+          "name": "fraction"
+        },
+        "es": {
+          "name": "fracción"
+        },
+        "zh": {
+          "name": "分数（数学）"
+        },
+        "ar": {
+          "name": "كسر"
+        }
+      }
     },
     {
       "name": "share",
@@ -228,7 +346,33 @@
     },
     {
       "name": "count",
-      "description": "the number of items of the kind that the count is of"
+      "description": "the number of items of the kind that the count is of",
+      "translations": {
+        "de": {
+          "name": "Anzahl",
+          "description": "die Anzahl der Elemente der Art, auf die sich die Zählung bezieht"
+        },
+        "it": {
+          "name": "conteggio",
+          "description": "il numero di elementi del tipo a cui si riferisce il conteggio"
+        },
+        "fr": {
+          "name": "décompte",
+          "description": "le nombre d'éléments du type auquel se rapporte le décompte"
+        },
+        "es": {
+          "name": "recuento",
+          "description": "el número de elementos del tipo al que se refiere el recuento"
+        },
+        "zh": {
+          "name": "计数",
+          "description": "计数所针对的那类事物的项目数量"
+        },
+        "ar": {
+          "name": "تعداد",
+          "description": "عدد العناصر من النوع الذي يخصه التعداد"
+        }
+      }
     },
     {
       "name": "national",
@@ -238,7 +382,33 @@
           "name": "Nationality",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Staatsangehöriger",
+          "description": "Bürger eines Landes"
+        },
+        "it": {
+          "name": "cittadino (nazionalità)",
+          "description": "cittadino di un paese"
+        },
+        "fr": {
+          "name": "ressortissant",
+          "description": "citoyen d'un pays"
+        },
+        "es": {
+          "name": "nacional",
+          "description": "ciudadano de un país"
+        },
+        "zh": {
+          "name": "国民",
+          "description": "一个国家的公民"
+        },
+        "ar": {
+          "name": "حامل الجنسية",
+          "description": "مواطن دولة ما"
+        }
+      }
     },
     {
       "name": "foreign"
@@ -310,38 +480,158 @@
       "name": "city area",
       "from": "area",
       "verb": "of",
-      "to": "city"
+      "to": "city",
+      "translations": {
+        "de": {
+          "name": "Stadtfläche"
+        },
+        "it": {
+          "name": "area della città"
+        },
+        "fr": {
+          "name": "superficie de la ville"
+        },
+        "es": {
+          "name": "área de la ciudad"
+        },
+        "zh": {
+          "name": "城市面积"
+        },
+        "ar": {
+          "name": "مساحة المدينة"
+        }
+      }
     },
     {
       "name": "canton area",
       "from": "area",
       "verb": "of",
-      "to": "canton"
+      "to": "canton",
+      "translations": {
+        "de": {
+          "name": "Kantonsfläche"
+        },
+        "it": {
+          "name": "area del cantone"
+        },
+        "fr": {
+          "name": "superficie du canton"
+        },
+        "es": {
+          "name": "área del cantón"
+        },
+        "zh": {
+          "name": "州面积"
+        },
+        "ar": {
+          "name": "مساحة الكانتون"
+        }
+      }
     },
     {
       "name": "city density",
       "from": "density",
       "verb": "of",
-      "to": "city"
+      "to": "city",
+      "translations": {
+        "de": {
+          "name": "Stadtdichte"
+        },
+        "it": {
+          "name": "densità della città"
+        },
+        "fr": {
+          "name": "densité de la ville"
+        },
+        "es": {
+          "name": "densidad de la ciudad"
+        },
+        "zh": {
+          "name": "城市密度"
+        },
+        "ar": {
+          "name": "كثافة المدينة"
+        }
+      }
     },
     {
       "name": "canton density",
       "from": "density",
       "verb": "of",
-      "to": "canton"
+      "to": "canton",
+      "translations": {
+        "de": {
+          "name": "Kantonsdichte"
+        },
+        "it": {
+          "name": "densità del cantone"
+        },
+        "fr": {
+          "name": "densité du canton"
+        },
+        "es": {
+          "name": "densidad del cantón"
+        },
+        "zh": {
+          "name": "州密度"
+        },
+        "ar": {
+          "name": "كثافة الكانتون"
+        }
+      }
     },
     {
       "from": "person",
       "verb": "per",
       "to": "km2",
       "type": "measure_unit",
-      "description": "the unit of the population density"
+      "description": "the unit of the population density",
+      "translations": {
+        "de": {
+          "description": "die Einheit der Bevölkerungsdichte"
+        },
+        "it": {
+          "description": "l'unità della densità di popolazione"
+        },
+        "fr": {
+          "description": "l'unité de la densité de population"
+        },
+        "es": {
+          "description": "la unidad de la densidad de población"
+        },
+        "zh": {
+          "description": "人口密度的单位"
+        },
+        "ar": {
+          "description": "وحدة الكثافة السكانية"
+        }
+      }
     },
     {
       "name": "canton GDP",
       "from": "GDP",
       "verb": "of",
-      "to": "canton"
+      "to": "canton",
+      "translations": {
+        "de": {
+          "name": "Kantons-BIP"
+        },
+        "it": {
+          "name": "PIL del cantone"
+        },
+        "fr": {
+          "name": "PIB du canton"
+        },
+        "es": {
+          "name": "PIB del cantón"
+        },
+        "zh": {
+          "name": "州国内生产总值"
+        },
+        "ar": {
+          "name": "الناتج المحلي الإجمالي للكانتون"
+        }
+      }
     },
     {
       "name": "GDP per capita",
@@ -358,27 +648,125 @@
           "name": "Q93392206",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "BIP pro Kopf",
+          "description": "das Bruttoinlandsprodukt eines Landes geteilt durch seine Bevölkerung, verwendet als Maß für die durchschnittliche Wirtschaftsleistung pro Person."
+        },
+        "it": {
+          "name": "PIL pro capite",
+          "description": "il prodotto interno lordo di un paese diviso per la sua popolazione, usato come misura della produzione economica media per persona."
+        },
+        "fr": {
+          "name": "PIB par habitant",
+          "description": "le produit intérieur brut d'un pays divisé par sa population, utilisé comme mesure de la production économique moyenne par personne."
+        },
+        "es": {
+          "name": "PIB per cápita",
+          "description": "el producto interno bruto de un país dividido por su población, utilizado como medida de la producción económica media por persona."
+        },
+        "zh": {
+          "name": "人均国内生产总值",
+          "description": "一个国家的国内生产总值除以其人口，用作衡量每人平均经济产出的指标。"
+        },
+        "ar": {
+          "name": "نصيب الفرد من الناتج المحلي الإجمالي",
+          "description": "الناتج المحلي الإجمالي لبلد ما مقسومًا على عدد سكانه، ويُستخدم مقياسًا لمتوسط الناتج الاقتصادي للفرد."
+        }
+      }
     },
     {
       "name": "canton GDP per capita",
       "from": "GDP per capita",
       "verb": "of",
-      "to": "canton"
+      "to": "canton",
+      "translations": {
+        "de": {
+          "name": "Kantons-BIP pro Kopf"
+        },
+        "it": {
+          "name": "PIL pro capite del cantone"
+        },
+        "fr": {
+          "name": "PIB par habitant du canton"
+        },
+        "es": {
+          "name": "PIB per cápita del cantón"
+        },
+        "zh": {
+          "name": "州人均国内生产总值"
+        },
+        "ar": {
+          "name": "نصيب الفرد من الناتج المحلي الإجمالي للكانتون"
+        }
+      }
     },
     {
       "name": "birth count",
       "from": "count",
       "verb": "of",
       "to": "birth",
-      "description": "number of live births in the period"
+      "description": "number of live births in the period",
+      "translations": {
+        "de": {
+          "name": "Anzahl Geburten",
+          "description": "Anzahl der Lebendgeburten im Zeitraum"
+        },
+        "it": {
+          "name": "numero di nascite",
+          "description": "numero di nati vivi nel periodo"
+        },
+        "fr": {
+          "name": "nombre de naissances",
+          "description": "nombre de naissances vivantes au cours de la période"
+        },
+        "es": {
+          "name": "número de nacimientos",
+          "description": "número de nacidos vivos en el período"
+        },
+        "zh": {
+          "name": "出生人数",
+          "description": "该期间的活产数"
+        },
+        "ar": {
+          "name": "عدد المواليد",
+          "description": "عدد المواليد الأحياء خلال الفترة"
+        }
+      }
     },
     {
       "name": "death count",
       "from": "count",
       "verb": "of",
       "to": "death",
-      "description": "number of deaths in the period"
+      "description": "number of deaths in the period",
+      "translations": {
+        "de": {
+          "name": "Anzahl Todesfälle",
+          "description": "Anzahl der Todesfälle im Zeitraum"
+        },
+        "it": {
+          "name": "numero di decessi",
+          "description": "numero di decessi nel periodo"
+        },
+        "fr": {
+          "name": "nombre de décès",
+          "description": "nombre de décès au cours de la période"
+        },
+        "es": {
+          "name": "número de defunciones",
+          "description": "número de defunciones en el período"
+        },
+        "zh": {
+          "name": "死亡人数",
+          "description": "该期间的死亡人数"
+        },
+        "ar": {
+          "name": "عدد الوفيات",
+          "description": "عدد الوفيات خلال الفترة"
+        }
+      }
     },
     {
       "name": "natural balance",
@@ -390,7 +778,27 @@
           "name": "Rate_of_natural_increase",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "natürlicher Saldo"
+        },
+        "it": {
+          "name": "saldo naturale"
+        },
+        "fr": {
+          "name": "solde naturel"
+        },
+        "es": {
+          "name": "saldo natural"
+        },
+        "zh": {
+          "name": "自然增长"
+        },
+        "ar": {
+          "name": "رصيد طبيعي"
+        }
+      }
     },
     {
       "name": "foreign nationals",
@@ -402,26 +810,118 @@
           "name": "Foreign_national",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "ausländische Staatsangehörige"
+        },
+        "it": {
+          "name": "cittadini stranieri"
+        },
+        "fr": {
+          "name": "ressortissants étrangers"
+        },
+        "es": {
+          "name": "nacionales extranjeros"
+        },
+        "zh": {
+          "name": "外国国民"
+        },
+        "ar": {
+          "name": "رعايا أجانب"
+        }
+      }
     },
     {
       "name": "foreign count",
       "from": "count",
       "verb": "of",
       "to": "foreign nationals",
-      "description": "number of foreign nationals"
+      "description": "number of foreign nationals",
+      "translations": {
+        "de": {
+          "name": "Anzahl Ausländer",
+          "description": "Anzahl der ausländischen Staatsangehörigen"
+        },
+        "it": {
+          "name": "numero di stranieri",
+          "description": "numero di cittadini stranieri"
+        },
+        "fr": {
+          "name": "nombre d'étrangers",
+          "description": "nombre de ressortissants étrangers"
+        },
+        "es": {
+          "name": "número de extranjeros",
+          "description": "número de nacionales extranjeros"
+        },
+        "zh": {
+          "name": "外籍人数",
+          "description": "外国国民的人数"
+        },
+        "ar": {
+          "name": "عدد الأجانب",
+          "description": "عدد الرعايا الأجانب"
+        }
+      }
     },
     {
       "name": "foreign share",
       "from": "share",
       "verb": "of",
-      "to": "foreign nationals"
+      "to": "foreign nationals",
+      "translations": {
+        "de": {
+          "name": "Ausländeranteil"
+        },
+        "it": {
+          "name": "quota di stranieri"
+        },
+        "fr": {
+          "name": "part des étrangers"
+        },
+        "es": {
+          "name": "proporción de extranjeros"
+        },
+        "zh": {
+          "name": "外籍人口比例"
+        },
+        "ar": {
+          "name": "نسبة الأجانب"
+        }
+      }
     },
     {
       "name": "waking welfare fraction",
       "from": "fraction",
       "verb": "of",
-      "to": "waking"
+      "to": "waking",
+      "translations": {
+        "de": {
+          "name": "Wohlergehensanteil der Wachzeit",
+          "description": "Anteil der gelebten Zeit, die wach und netto positiv verbracht wird"
+        },
+        "it": {
+          "name": "frazione di benessere della veglia",
+          "description": "frazione del tempo vissuto trascorsa in veglia e con saldo netto positivo"
+        },
+        "fr": {
+          "name": "fraction de bien-être de l'éveil",
+          "description": "fraction du temps vécu passée en éveil et avec un solde net positif"
+        },
+        "es": {
+          "name": "fracción de bienestar de la vigilia",
+          "description": "fracción del tiempo vivido que transcurre en vigilia y con saldo neto positivo"
+        },
+        "zh": {
+          "name": "清醒时间福祉比例",
+          "description": "生命时间中处于清醒且净值为正的部分所占的比例"
+        },
+        "ar": {
+          "name": "نسبة الرفاه أثناء اليقظة",
+          "description": "نسبة الوقت المَعيش الذي يُقضى في اليقظة ويكون صافيه إيجابيًا"
+        }
+      }
     },
     {
       "from": "2022",
@@ -454,26 +954,156 @@
     {
       "name": "Statistik Stadt Zuerich 2025",
       "description": "Statistik Stadt Zuerich, population 31.12.2025 (definitive): 452421 residents, 33.9% foreign, 4535 births, 3043 deaths.",
-      "url": "https://www.stadt-zuerich.ch/de/aktuell/medienmitteilungen/2026/02/bevoelkerungswachstum-weniger-vorschulkinder.html"
+      "url": "https://www.stadt-zuerich.ch/de/aktuell/medienmitteilungen/2026/02/bevoelkerungswachstum-weniger-vorschulkinder.html",
+      "translations": {
+        "de": {
+          "name": "Statistik Stadt Zuerich 2025",
+          "description": "Statistik Stadt Zuerich, Bevölkerung 31.12.2025 (definitiv): 452.421 Einwohnende, 33,9 % ausländisch, 4535 Geburten, 3043 Todesfälle."
+        },
+        "it": {
+          "name": "Statistik Stadt Zuerich 2025",
+          "description": "Statistik Stadt Zuerich, popolazione al 31.12.2025 (definitiva): 452.421 residenti, 33,9% stranieri, 4535 nascite, 3043 decessi."
+        },
+        "fr": {
+          "name": "Statistik Stadt Zuerich 2025",
+          "description": "Statistik Stadt Zuerich, population au 31.12.2025 (définitive) : 452 421 résidents, 33,9 % d'étrangers, 4535 naissances, 3043 décès."
+        },
+        "es": {
+          "name": "Statistik Stadt Zuerich 2025",
+          "description": "Statistik Stadt Zuerich, población a 31.12.2025 (definitiva): 452 421 residentes, 33,9 % extranjeros, 4535 nacimientos, 3043 defunciones."
+        },
+        "zh": {
+          "name": "Statistik Stadt Zuerich 2025",
+          "description": "Statistik Stadt Zuerich，2025年12月31日人口（最终数据）：452,421 名居民，33.9% 为外国人，4535 例出生，3043 例死亡。"
+        },
+        "ar": {
+          "name": "Statistik Stadt Zuerich 2025",
+          "description": "Statistik Stadt Zuerich، السكان في 31.12.2025 (نهائي): 452,421 مقيمًا، 33.9% أجانب، 4535 ولادة، 3043 وفاة."
+        }
+      }
     },
     {
       "name": "Statistisches Amt Kanton Zuerich 2025",
       "description": "Statistisches Amt des Kantons Zuerich, civil-law population 31.12.2025 (provisional): 1628081 residents, ~29% foreign, +0.8% growth.",
-      "url": "https://www.zh.ch/de/news-uebersicht/medienmitteilungen/2026/02/bevoelkerung-im-kanton-zuerich-waechst-weiter-jedoch-langsamer.html"
+      "url": "https://www.zh.ch/de/news-uebersicht/medienmitteilungen/2026/02/bevoelkerung-im-kanton-zuerich-waechst-weiter-jedoch-langsamer.html",
+      "translations": {
+        "de": {
+          "name": "Statistisches Amt Kanton Zuerich 2025",
+          "description": "Statistisches Amt des Kantons Zuerich, zivilrechtliche Bevölkerung 31.12.2025 (provisorisch): 1.628.081 Einwohnende, ~29 % ausländisch, +0,8 % Wachstum."
+        },
+        "it": {
+          "name": "Statistisches Amt Kanton Zuerich 2025",
+          "description": "Statistisches Amt des Kantons Zuerich, popolazione di diritto civile al 31.12.2025 (provvisoria): 1.628.081 residenti, ~29% stranieri, crescita del +0,8%."
+        },
+        "fr": {
+          "name": "Statistisches Amt Kanton Zuerich 2025",
+          "description": "Statistisches Amt des Kantons Zuerich, population de droit civil au 31.12.2025 (provisoire) : 1 628 081 résidents, ~29 % d'étrangers, croissance de +0,8 %."
+        },
+        "es": {
+          "name": "Statistisches Amt Kanton Zuerich 2025",
+          "description": "Statistisches Amt des Kantons Zuerich, población de derecho civil a 31.12.2025 (provisional): 1 628 081 residentes, ~29 % extranjeros, crecimiento del +0,8 %."
+        },
+        "zh": {
+          "name": "Statistisches Amt Kanton Zuerich 2025",
+          "description": "Statistisches Amt des Kantons Zuerich，2025年12月31日民法意义上的人口（临时数据）：1,628,081 名居民，约 29% 为外国人，增长 +0.8%。"
+        },
+        "ar": {
+          "name": "Statistisches Amt Kanton Zuerich 2025",
+          "description": "Statistisches Amt des Kantons Zuerich، السكان وفق القانون المدني في 31.12.2025 (مؤقت): 1,628,081 مقيمًا، ~29% أجانب، نمو +0.8%."
+        }
+      }
     },
     {
       "name": "BFS cantonal GDP 2022",
       "description": "Bundesamt fuer Statistik, cantonal GDP/gross value added 2022: Kanton Zuerich ~159.8 bn CHF (nominal).",
-      "url": "https://www.bfs.admin.ch/"
+      "url": "https://www.bfs.admin.ch/",
+      "translations": {
+        "de": {
+          "name": "BFS kantonales BIP 2022",
+          "description": "Bundesamt fuer Statistik, kantonales BIP/Bruttowertschöpfung 2022: Kanton Zuerich ~159,8 Mrd. CHF (nominal)."
+        },
+        "it": {
+          "name": "BFS PIL cantonale 2022",
+          "description": "Bundesamt fuer Statistik, PIL cantonale/valore aggiunto lordo 2022: cantone di Zurigo ~159,8 mld CHF (nominale)."
+        },
+        "fr": {
+          "name": "BFS PIB cantonal 2022",
+          "description": "Bundesamt fuer Statistik, PIB cantonal/valeur ajoutée brute 2022 : canton de Zurich ~159,8 Md CHF (nominal)."
+        },
+        "es": {
+          "name": "BFS PIB cantonal 2022",
+          "description": "Bundesamt fuer Statistik, PIB cantonal/valor añadido bruto 2022: cantón de Zúrich ~159,8 mil millones de CHF (nominal)."
+        },
+        "zh": {
+          "name": "BFS 州国内生产总值 2022",
+          "description": "Bundesamt fuer Statistik，2022年州国内生产总值/总增加值：苏黎世州约 1598 亿 CHF（名义值）。"
+        },
+        "ar": {
+          "name": "BFS الناتج المحلي الإجمالي للكانتونات 2022",
+          "description": "Bundesamt fuer Statistik، الناتج المحلي الإجمالي للكانتونات/القيمة المضافة الإجمالية 2022: كانتون زيورخ ~159.8 مليار CHF (اسمي)."
+        }
+      }
     },
     {
       "name": "Wikipedia canton of Zurich",
       "description": "canton of Zurich area ~1729 km2; city of Zurich area ~91.88 km2.",
-      "url": "https://de.wikipedia.org/wiki/Kanton_Z%C3%BCrich"
+      "url": "https://de.wikipedia.org/wiki/Kanton_Z%C3%BCrich",
+      "translations": {
+        "de": {
+          "name": "Wikipedia Kanton Zürich",
+          "description": "Fläche des Kantons Zürich ~1729 km2; Fläche der Stadt Zürich ~91,88 km2."
+        },
+        "it": {
+          "name": "Wikipedia cantone di Zurigo",
+          "description": "area del cantone di Zurigo ~1729 km2; area della città di Zurigo ~91,88 km2."
+        },
+        "fr": {
+          "name": "Wikipédia canton de Zurich",
+          "description": "superficie du canton de Zurich ~1729 km2 ; superficie de la ville de Zurich ~91,88 km2."
+        },
+        "es": {
+          "name": "Wikipedia cantón de Zúrich",
+          "description": "área del cantón de Zúrich ~1729 km2; área de la ciudad de Zúrich ~91,88 km2."
+        },
+        "zh": {
+          "name": "维基百科 苏黎世州",
+          "description": "苏黎世州面积约 1729 km2；苏黎世市面积约 91.88 km2。"
+        },
+        "ar": {
+          "name": "ويكيبيديا كانتون زيورخ",
+          "description": "مساحة كانتون زيورخ ~1729 km2؛ مساحة مدينة زيورخ ~91.88 km2."
+        }
+      }
     },
     {
       "name": "zukunft.com Fermi assumption",
-      "description": "explicit modelling assumption set by the analyst, not a measurement"
+      "description": "explicit modelling assumption set by the analyst, not a measurement",
+      "translations": {
+        "de": {
+          "name": "zukunft.com Fermi-Annahme",
+          "description": "explizite, vom Analysten gesetzte Modellannahme, keine Messung"
+        },
+        "it": {
+          "name": "ipotesi di Fermi di zukunft.com",
+          "description": "ipotesi di modellazione esplicita fissata dall'analista, non una misurazione"
+        },
+        "fr": {
+          "name": "hypothèse de Fermi de zukunft.com",
+          "description": "hypothèse de modélisation explicite fixée par l'analyste, pas une mesure"
+        },
+        "es": {
+          "name": "supuesto de Fermi de zukunft.com",
+          "description": "supuesto de modelización explícito fijado por el analista, no una medición"
+        },
+        "zh": {
+          "name": "zukunft.com 费米假设",
+          "description": "由分析人员设定的明确建模假设，而非测量值"
+        },
+        "ar": {
+          "name": "افتراض فيرمي من zukunft.com",
+          "description": "افتراض نمذجة صريح يضعه المحلل، وليس قياسًا"
+        }
+      }
     }
   ],
   "values": [
@@ -587,7 +1217,33 @@
       "assigned": [
         "Zurich (city)",
         "Zurich (canton)"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Dichte (Formel)",
+          "description": "die Anzahl der Einwohnenden pro Quadratkilometer, um zu vergleichen, wie dicht die Stadt und der Kanton Zürich besiedelt sind; das Ergebnis nennt seine Einheit, weil eine Division die Einheiten der Operanden entfernt"
+        },
+        "it": {
+          "name": "densità (formula)",
+          "description": "il numero di abitanti per chilometro quadrato, per confrontare quanto densamente sono popolati la città e il cantone di Zurigo; il risultato indica la propria unità, perché una divisione rimuove le unità degli operandi"
+        },
+        "fr": {
+          "name": "densité (formule)",
+          "description": "le nombre d'habitants par kilomètre carré, pour comparer la densité de peuplement de la ville et du canton de Zurich ; le résultat nomme son unité, car une division supprime les unités des opérandes"
+        },
+        "es": {
+          "name": "densidad (fórmula)",
+          "description": "el número de habitantes por kilómetro cuadrado, para comparar cuán densamente están poblados la ciudad y el cantón de Zúrich; el resultado indica su unidad, porque una división elimina las unidades de los operandos"
+        },
+        "zh": {
+          "name": "密度（公式）",
+          "description": "每平方公里的居民人数，用于比较苏黎世市和苏黎世州的人口密集程度；结果注明其单位，因为除法会去掉操作数的单位"
+        },
+        "ar": {
+          "name": "كثافة (صيغة)",
+          "description": "عدد السكان لكل كيلومتر مربع، لمقارنة مدى كثافة السكان في مدينة زيورخ وكانتون زيورخ؛ تذكر النتيجة وحدتها، لأن القسمة تزيل وحدات المعاملات"
+        }
+      }
     },
     {
       "name": "share of canton (formula)",
@@ -596,7 +1252,33 @@
       "assigned": [
         "Zurich (city)",
         "Zurich (canton)"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Anteil am Kanton (Formel)",
+          "description": "der Teil des Kantons Zürich, auf den die Stadt Zürich entfällt, z. B. an der Bevölkerung oder an der Fläche, als Verhältnis zwischen 0 und 1"
+        },
+        "it": {
+          "name": "quota del cantone (formula)",
+          "description": "la parte del cantone di Zurigo che spetta alla città di Zurigo, ad es. della popolazione o dell'area, come rapporto tra 0 e 1"
+        },
+        "fr": {
+          "name": "quote-part du canton (formule)",
+          "description": "la partie du canton de Zurich que représente la ville de Zurich, p. ex. de la population ou de la superficie, sous forme de ratio entre 0 et 1"
+        },
+        "es": {
+          "name": "cuota del cantón (fórmula)",
+          "description": "la parte del cantón de Zúrich que corresponde a la ciudad de Zúrich, p. ej. de la población o del área, como razón entre 0 y 1"
+        },
+        "zh": {
+          "name": "占州份额（公式）",
+          "description": "苏黎世市在苏黎世州中所占的部分，例如人口或面积，以 0 到 1 之间的比率表示"
+        },
+        "ar": {
+          "name": "حصة من الكانتون (صيغة)",
+          "description": "الجزء من كانتون زيورخ الذي تمثله مدينة زيورخ، مثلًا من السكان أو من المساحة، كنسبة بين 0 و1"
+        }
+      }
     },
     {
       "name": "this",
@@ -633,14 +1315,66 @@
       "expression": "\"natural balance\" = \"birth count\" - \"death count\"",
       "assigned": [
         "Zurich (city)"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "natürlicher Saldo (Formel)",
+          "description": "die Veränderung der Bevölkerung allein durch Geburten und Todesfälle, ohne Migration; negativ, wenn mehr Menschen sterben als geboren werden"
+        },
+        "it": {
+          "name": "saldo naturale (formula)",
+          "description": "la variazione della popolazione dovuta soltanto a nascite e decessi, senza migrazione; negativa se muoiono più persone di quante ne nascano"
+        },
+        "fr": {
+          "name": "solde naturel (formule)",
+          "description": "la variation de la population due aux seules naissances et aux seuls décès, sans migration ; négative si plus de personnes meurent qu'il n'en naît"
+        },
+        "es": {
+          "name": "saldo natural (fórmula)",
+          "description": "la variación de la población solo por nacimientos y defunciones, sin migración; negativa si mueren más personas de las que nacen"
+        },
+        "zh": {
+          "name": "自然增长（公式）",
+          "description": "仅由出生和死亡引起的人口变化，不含迁移；若死亡人数多于出生人数则为负值"
+        },
+        "ar": {
+          "name": "رصيد طبيعي (صيغة)",
+          "description": "تغير السكان بفعل الولادات والوفيات وحدها، دون الهجرة؛ ويكون سالبًا إذا مات أشخاص أكثر ممن يولدون"
+        }
+      }
     },
     {
       "name": "GDP per capita (formula)",
       "expression": "\"GDP per capita\" = \"GDP\" / \"population\"",
       "assigned": [
         "Zurich (canton)"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "BIP pro Kopf (Formel)",
+          "description": "die Wirtschaftsleistung pro Einwohner, die das BIP von Ländern mit unterschiedlicher Bevölkerungsgröße vergleichbar macht und ein grober Indikator für den durchschnittlichen materiellen Lebensstandard ist"
+        },
+        "it": {
+          "name": "PIL pro capite (formula)",
+          "description": "la produzione economica per abitante, che rende confrontabile il PIL di paesi con popolazioni di dimensioni diverse ed è un indicatore approssimativo del tenore di vita materiale medio"
+        },
+        "fr": {
+          "name": "PIB par habitant (formule)",
+          "description": "la production économique par habitant, qui rend comparable le PIB de pays dont la population est de taille différente et constitue un indicateur approximatif du niveau de vie matériel moyen"
+        },
+        "es": {
+          "name": "PIB per cápita (fórmula)",
+          "description": "la producción económica por habitante, que hace comparable el PIB de países con distintos tamaños de población y es un indicador aproximado del nivel de vida material medio"
+        },
+        "zh": {
+          "name": "人均国内生产总值（公式）",
+          "description": "每位居民的经济产出，它使人口规模不同的国家的国内生产总值具有可比性，并且是平均物质生活水平的粗略指标"
+        },
+        "ar": {
+          "name": "نصيب الفرد من الناتج المحلي الإجمالي (صيغة)",
+          "description": "الناتج الاقتصادي لكل ساكن، وهو يجعل الناتج المحلي الإجمالي للبلدان ذات الأحجام السكانية المختلفة قابلًا للمقارنة، ويُعدّ مؤشرًا تقريبيًا لمتوسط مستوى المعيشة المادي"
+        }
+      }
     },
     {
       "name": "foreign count (formula)",
@@ -649,7 +1383,33 @@
       "assigned": [
         "Zurich (city)",
         "Zurich (canton)"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Anzahl Ausländer (Formel)",
+          "description": "die Anzahl der Einwohnenden ohne Schweizer Staatsbürgerschaft, die Bevölkerung multipliziert mit dem als Verhältnis angegebenen Ausländeranteil"
+        },
+        "it": {
+          "name": "numero di stranieri (formula)",
+          "description": "il numero di abitanti senza cittadinanza svizzera, la popolazione moltiplicata per la quota di stranieri espressa come rapporto"
+        },
+        "fr": {
+          "name": "nombre d'étrangers (formule)",
+          "description": "le nombre d'habitants sans nationalité suisse, la population multipliée par la part des étrangers exprimée sous forme de ratio"
+        },
+        "es": {
+          "name": "número de extranjeros (fórmula)",
+          "description": "el número de habitantes sin ciudadanía suiza, la población multiplicada por la proporción de extranjeros expresada como razón"
+        },
+        "zh": {
+          "name": "外籍人数（公式）",
+          "description": "没有瑞士国籍的居民人数，即人口乘以以比率表示的外籍人口比例"
+        },
+        "ar": {
+          "name": "عدد الأجانب (صيغة)",
+          "description": "عدد السكان الذين لا يحملون الجنسية السويسرية، أي السكان مضروبين في نسبة الأجانب معبرًا عنها كنسبة"
+        }
+      }
     },
     {
       "name": "welfare (formula)",
@@ -657,7 +1417,33 @@
       "expression": "\"welfare\" = \"population\" * \"waking welfare fraction\"",
       "assigned": [
         "Zurich (canton)"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Wohlergehen (Formel)",
+          "description": "das Wohlergehen einer Bevölkerung in zeitgewichteten Glückspunkten, die Anzahl der Menschen multipliziert mit dem Bruchteil ihrer Wachzeit, den sie als gut erleben"
+        },
+        "it": {
+          "name": "benessere (formula)",
+          "description": "il benessere di una popolazione in punti di felicità ponderati nel tempo, il numero di persone moltiplicato per la frazione del loro tempo di veglia che vivono come buona"
+        },
+        "fr": {
+          "name": "bien-être (formule)",
+          "description": "le bien-être d'une population en points de bonheur pondérés par le temps, le nombre de personnes multiplié par la fraction de leur temps d'éveil qu'elles vivent comme bonne"
+        },
+        "es": {
+          "name": "bienestar (fórmula)",
+          "description": "el bienestar de una población en puntos de felicidad ponderados por el tiempo, el número de personas multiplicado por la fracción de su tiempo de vigilia que viven como buena"
+        },
+        "zh": {
+          "name": "福祉（公式）",
+          "description": "以时间加权快乐点计量的人口福祉，即人数乘以他们认为良好的清醒时间所占比例"
+        },
+        "ar": {
+          "name": "رفاه (صيغة)",
+          "description": "رفاه السكان مقيسًا بنقاط السعادة المرجحة زمنيًا، أي عدد الأشخاص مضروبًا في كسر وقت يقظتهم الذي يعيشونه على أنه جيد"
+        }
+      }
     }
   ],
   "calc-validation": [

@@ -4306,17 +4306,19 @@ class sql_creator
      * selects either the objects with a translation of it or the object with it in the default language
      * e.g. a German user who types an English name (docs/llm/log/2026-12-09_language_L4d.md, follow-up)
      *
-     * @param string $sql_where the selection by the user text of the default language
+     * @param string $sql_where the selection by the user text of the default language in brackets e.g. "(u.word_name = $3 OR ...)"
      * @param string $fld the name of the text field e.g. word_name
      * @param string $par_name the placeholder of the text or text list e.g. $3
      * @param sql_par_type $typ TEXT_USR for one text or TEXT_USR_LIST for a list of texts
-     * @return string e.g. "((lu.word_name = $3 OR (lu.word_name IS NULL AND lo.word_name = $3)) OR ((u.word_name = $3 OR ...) AND NOT EXISTS (...)))"
+     * @return string e.g. "((lu.word_name = $3 OR (lu.word_name IS NULL AND lo.word_name = $3)) OR ((u.word_name = $3 OR ...) IS TRUE AND NOT EXISTS (...)))"
      */
     private function where_language(string $sql_where, string $fld, string $par_name, sql_par_type $typ): string
     {
         $is_list = ($typ == sql_par_type::TEXT_USR_LIST);
         $translated = $this->where_translation($fld, $par_name, $is_list, self::LAN_USR_TBL, self::LAN_OWN_TBL);
-        $default_only = $sql_where . ' ' . sql::AND . ' ' . $this->where_no_translation_of_default_name($fld);
+        // the default name is NULL for a row without user row, which would else run the sub-select for every row
+        $default_name = $sql_where . ' ' . sql::IS_TRUE;
+        $default_only = $default_name . ' ' . sql::AND . ' ' . $this->where_no_translation_of_default_name($fld);
         return '(' . $translated . ' ' . sql::OR . ' (' . $default_only . '))';
     }
 

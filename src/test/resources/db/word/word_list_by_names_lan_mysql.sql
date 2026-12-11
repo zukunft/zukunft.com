@@ -25,7 +25,7 @@ PREPARE word_list_by_names_lan FROM
                              AND lo.user_id = s.user_id
                              AND lo.language_id = ? WHERE ((lu.word_name IN (?) OR (lu.word_name IS NULL
                              AND lo.word_name IN (?))) OR ((u.word_name IN (?) OR (s.word_name IN (?)
-                             AND u.word_name IS NULL))
+                             AND u.word_name IS NULL)) IS TRUE
                              AND NOT EXISTS (SELECT ns.word_id FROM words ns
      LEFT JOIN user_words nlu ON ns.word_id = nlu.word_id
                              AND nlu.user_id = ?

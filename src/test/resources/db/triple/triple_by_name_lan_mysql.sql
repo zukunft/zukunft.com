@@ -31,7 +31,7 @@ PREPARE triple_by_name_lan FROM
                                AND lo.user_id = s.user_id
                                AND lo.language_id = ? WHERE ((lu.triple_name = ? OR (lu.triple_name IS NULL
                                AND lo.triple_name = ?)) OR ((u.triple_name = ? OR (s.triple_name = ?
-                               AND u.triple_name IS NULL))
+                               AND u.triple_name IS NULL)) IS TRUE
                                AND NOT EXISTS (SELECT ns.triple_id FROM triples ns
      LEFT JOIN user_triples nlu ON ns.triple_id = nlu.triple_id
                                AND nlu.user_id = ?

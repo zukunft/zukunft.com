@@ -4,8 +4,8 @@
             "pageid": 17326872,
             "ns": 120,
             "title": "Property:P1082",
-            "lastrevid": 2574801881,
-            "modified": "2026-11-25T11:19:56Z",
+            "lastrevid": 2581074749,
+            "modified": "2026-12-11T16:20:10Z",
             "type": "property",
             "datatype": "quantity",
             "id": "P1082",
@@ -3735,6 +3735,27 @@
                             "datatype": "wikibase-item"
                         },
                         "type": "statement",
+                        "qualifiers": {
+                            "P3831": [
+                                {
+                                    "snaktype": "value",
+                                    "property": "P3831",
+                                    "hash": "7a5a27cec40921a803d52a215ebb1d2c75fe8b80",
+                                    "datavalue": {
+                                        "value": {
+                                            "entity-type": "item",
+                                            "numeric-id": 142423881,
+                                            "id": "Q142423881"
+                                        },
+                                        "type": "wikibase-entityid"
+                                    },
+                                    "datatype": "wikibase-item"
+                                }
+                            ]
+                        },
+                        "qualifiers-order": [
+                            "P3831"
+                        ],
                         "id": "P1082$9106d6f4-4756-fba9-7432-da64fbc0486f",
                         "rank": "normal"
                     },
@@ -3755,16 +3776,16 @@
                         },
                         "type": "statement",
                         "qualifiers": {
-                            "P2241": [
+                            "P3831": [
                                 {
                                     "snaktype": "value",
-                                    "property": "P2241",
-                                    "hash": "827b85d92fcdf7a4f6a3dddaa2fdcaf1ca2389d7",
+                                    "property": "P3831",
+                                    "hash": "d7ffa8db29847a405de5505d8d870a56565c709a",
                                     "datavalue": {
                                         "value": {
                                             "entity-type": "item",
-                                            "numeric-id": 41755623,
-                                            "id": "Q41755623"
+                                            "numeric-id": 142423755,
+                                            "id": "Q142423755"
                                         },
                                         "type": "wikibase-entityid"
                                     },
@@ -3773,10 +3794,10 @@
                             ]
                         },
                         "qualifiers-order": [
-                            "P2241"
+                            "P3831"
                         ],
                         "id": "P1082$ebe1e729-4e62-3233-4387-8c7571e73577",
-                        "rank": "deprecated"
+                        "rank": "normal"
                     }
                 ],
                 "P1896": [

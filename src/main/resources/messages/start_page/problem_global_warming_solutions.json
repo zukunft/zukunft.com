@@ -111,7 +111,27 @@
     },
     {
       "name": "2040",
-      "type": "time"
+      "type": "time",
+      "translations": {
+        "de": {
+          "name": "2040"
+        },
+        "it": {
+          "name": "2040"
+        },
+        "fr": {
+          "name": "2040"
+        },
+        "es": {
+          "name": "2040"
+        },
+        "zh": {
+          "name": "2040"
+        },
+        "ar": {
+          "name": "2040"
+        }
+      }
     },
     {
       "name": "2050",
@@ -154,10 +174,56 @@
           "name": "Q23357",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Maslow",
+          "description": "US-amerikanischer Psychologe, der die maslowsche Bedürfnishierarchie begründete."
+        },
+        "it": {
+          "name": "Maslow",
+          "description": "Psicologo statunitense che creò la gerarchia dei bisogni di Maslow."
+        },
+        "fr": {
+          "name": "Maslow",
+          "description": "Psychologue américain qui a créé la hiérarchie des besoins de Maslow."
+        },
+        "es": {
+          "name": "Maslow",
+          "description": "Psicólogo estadounidense que creó la jerarquía de necesidades de Maslow."
+        },
+        "zh": {
+          "name": "马斯洛",
+          "description": "美国心理学家，创立了马斯洛需求层次理论。"
+        },
+        "ar": {
+          "name": "ماسلو",
+          "description": "عالم نفس أمريكي وضع هرم ماسلو للاحتياجات."
+        }
+      }
     },
     {
-      "name": "extension"
+      "name": "extension",
+      "translations": {
+        "de": {
+          "name": "Erweiterung"
+        },
+        "it": {
+          "name": "estensione"
+        },
+        "fr": {
+          "name": "extension"
+        },
+        "es": {
+          "name": "extensión"
+        },
+        "zh": {
+          "name": "扩展"
+        },
+        "ar": {
+          "name": "تمديد"
+        }
+      }
     },
     {
       "name": "death"
@@ -239,37 +305,209 @@
       "name": "rate"
     },
     {
-      "name": "ramp"
+      "name": "ramp",
+      "translations": {
+        "de": {
+          "name": "Hochlauf"
+        },
+        "it": {
+          "name": "rampa"
+        },
+        "fr": {
+          "name": "montée en puissance"
+        },
+        "es": {
+          "name": "rampa"
+        },
+        "zh": {
+          "name": "爬坡"
+        },
+        "ar": {
+          "name": "تصاعد"
+        }
+      }
     },
     {
-      "name": "plateau"
+      "name": "plateau",
+      "translations": {
+        "de": {
+          "name": "Plateau"
+        },
+        "it": {
+          "name": "plateau"
+        },
+        "fr": {
+          "name": "plateau"
+        },
+        "es": {
+          "name": "meseta"
+        },
+        "zh": {
+          "name": "平台期"
+        },
+        "ar": {
+          "name": "هضبة"
+        }
+      }
     },
     {
       "name": "duration"
     },
     {
-      "name": "effective"
+      "name": "effective",
+      "translations": {
+        "de": {
+          "name": "effektiv"
+        },
+        "it": {
+          "name": "effettivo"
+        },
+        "fr": {
+          "name": "effectif"
+        },
+        "es": {
+          "name": "eficaz"
+        },
+        "zh": {
+          "name": "有效"
+        },
+        "ar": {
+          "name": "فعّال"
+        }
+      }
     },
     {
-      "name": "avoided"
+      "name": "avoided",
+      "translations": {
+        "de": {
+          "name": "vermieden",
+          "description": "nicht verursacht, weil etwas anderes an seine Stelle getreten ist"
+        },
+        "it": {
+          "name": "evitato",
+          "description": "non causato, perché qualcos'altro ha preso il suo posto"
+        },
+        "fr": {
+          "name": "évité",
+          "description": "non causé, parce que quelque chose d'autre a pris sa place"
+        },
+        "es": {
+          "name": "evitado",
+          "description": "no causado, porque otra cosa ha ocupado su lugar"
+        },
+        "zh": {
+          "name": "避免的",
+          "description": "未被造成，因为已有其他事物取而代之"
+        },
+        "ar": {
+          "name": "متجنَّب",
+          "description": "لم يُتسبَّب فيه، لأن شيئًا آخر حلّ محله"
+        }
+      }
     },
     {
-      "name": "cumulative"
+      "name": "cumulative",
+      "translations": {
+        "de": {
+          "name": "kumuliert"
+        },
+        "it": {
+          "name": "cumulativo"
+        },
+        "fr": {
+          "name": "cumulé"
+        },
+        "es": {
+          "name": "acumulado"
+        },
+        "zh": {
+          "name": "累计"
+        },
+        "ar": {
+          "name": "تراكمي"
+        }
+      }
     },
     {
       "name": "share"
     },
     {
-      "name": "attribution"
+      "name": "attribution",
+      "translations": {
+        "de": {
+          "name": "Attribution",
+          "description": "Prozess, durch den Individuen die Ursachen von Verhalten und Ereignissen erklären"
+        },
+        "it": {
+          "name": "attribuzione",
+          "description": "processo mediante il quale gli individui spiegano le cause del comportamento e degli eventi"
+        },
+        "fr": {
+          "name": "attribution",
+          "description": "processus par lequel les individus expliquent les causes des comportements et des événements"
+        },
+        "es": {
+          "name": "atribución",
+          "description": "proceso mediante el cual los individuos explican las causas del comportamiento y de los acontecimientos"
+        },
+        "zh": {
+          "name": "归因",
+          "description": "个人解释行为和事件原因的过程"
+        },
+        "ar": {
+          "name": "عزو",
+          "description": "العملية التي يفسر بها الأفراد أسباب السلوك والأحداث"
+        }
+      }
     },
     {
-      "name": "reform"
+      "name": "reform",
+      "translations": {
+        "de": {
+          "name": "Reform"
+        },
+        "it": {
+          "name": "riforma"
+        },
+        "fr": {
+          "name": "réforme"
+        },
+        "es": {
+          "name": "reforma"
+        },
+        "zh": {
+          "name": "改革"
+        },
+        "ar": {
+          "name": "إصلاح"
+        }
+      }
     },
     {
       "name": "fossil"
     },
     {
-      "name": "fuel"
+      "name": "fuel",
+      "translations": {
+        "de": {
+          "name": "Brennstoff"
+        },
+        "it": {
+          "name": "combustibile"
+        },
+        "fr": {
+          "name": "combustible"
+        },
+        "es": {
+          "name": "combustible"
+        },
+        "zh": {
+          "name": "燃料"
+        },
+        "ar": {
+          "name": "وقود"
+        }
+      }
     },
     {
       "name": "subsidy",
@@ -307,20 +545,112 @@
       ]
     },
     {
-      "name": "premature"
+      "name": "premature",
+      "translations": {
+        "de": {
+          "name": "vorzeitig"
+        },
+        "it": {
+          "name": "prematuro"
+        },
+        "fr": {
+          "name": "prématuré"
+        },
+        "es": {
+          "name": "prematuro"
+        },
+        "zh": {
+          "name": "过早"
+        },
+        "ar": {
+          "name": "سابق لأوانه"
+        }
+      }
     },
     {
-      "name": "central"
+      "name": "central",
+      "translations": {
+        "de": {
+          "name": "zentral"
+        },
+        "it": {
+          "name": "centrale"
+        },
+        "fr": {
+          "name": "central"
+        },
+        "es": {
+          "name": "central"
+        },
+        "zh": {
+          "name": "中央"
+        },
+        "ar": {
+          "name": "مركزي"
+        }
+      }
     },
     {
       "name": "base"
     },
     {
       "name": "biogenic",
-      "description": "produced by living organisms; biogenic methane comes from agriculture, waste and wetlands"
+      "description": "produced by living organisms; biogenic methane comes from agriculture, waste and wetlands",
+      "translations": {
+        "de": {
+          "name": "biogen",
+          "description": "von lebenden Organismen erzeugt; biogenes Methan stammt aus der Landwirtschaft, aus Abfällen und aus Feuchtgebieten"
+        },
+        "it": {
+          "name": "biogenico",
+          "description": "prodotto da organismi viventi; il metano biogenico proviene dall'agricoltura, dai rifiuti e dalle zone umide"
+        },
+        "fr": {
+          "name": "biogénique",
+          "description": "produit par des organismes vivants ; le méthane biogénique provient de l'agriculture, des déchets et des zones humides"
+        },
+        "es": {
+          "name": "biogénico",
+          "description": "producido por organismos vivos; el metano biogénico procede de la agricultura, los residuos y los humedales"
+        },
+        "zh": {
+          "name": "生物源",
+          "description": "由生物体产生的；生物源甲烷来自农业、废弃物和湿地"
+        },
+        "ar": {
+          "name": "حيوي المنشأ",
+          "description": "تنتجه الكائنات الحية؛ ويأتي الميثان الحيوي المنشأ من الزراعة والنفايات والأراضي الرطبة"
+        }
+      }
     },
     {
-      "name": "mean"
+      "name": "mean",
+      "translations": {
+        "de": {
+          "name": "Mittelwert",
+          "description": "In der Mathematik, besonders in der Statistik, gibt es mehrere Arten von Mittelwerten; jeder versucht, eine gegebene Gruppe von Daten zusammenzufassen oder zu typisieren."
+        },
+        "it": {
+          "name": "media (statistica)",
+          "description": "In matematica, soprattutto in statistica, esistono diversi tipi di media; ciascuno cerca di riassumere o tipizzare un dato gruppo di dati."
+        },
+        "fr": {
+          "name": "valeur moyenne",
+          "description": "Il existe en mathématiques, notamment en statistique, plusieurs types de moyenne ; chacun tente de résumer ou de caractériser un groupe de données donné."
+        },
+        "es": {
+          "name": "media (estadística)",
+          "description": "En matemáticas, especialmente en estadística, existen varios tipos de media; cada uno intenta resumir o tipificar un grupo de datos dado."
+        },
+        "zh": {
+          "name": "均值",
+          "description": "数学中，尤其是统计学中，有多种均值；每种均值都试图概括或代表一组给定的数据。"
+        },
+        "ar": {
+          "name": "الوسط",
+          "description": "توجد في الرياضيات، ولا سيما في الإحصاء، عدة أنواع من الوسط؛ ويحاول كل منها تلخيص مجموعة معينة من البيانات أو تمثيلها."
+        }
+      }
     },
     {
       "name": "coal",
@@ -396,7 +726,33 @@
           "name": "Q24662",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Nachrüstung",
+          "description": "das Hinzufügen neuer Technik oder Funktionen zu älteren Systemen; hier die energetische Sanierung bestehender Gebäude"
+        },
+        "it": {
+          "name": "ammodernamento",
+          "description": "l'aggiunta di nuove tecnologie o funzionalità a sistemi più vecchi; qui la riqualificazione energetica degli edifici esistenti"
+        },
+        "fr": {
+          "name": "modernisation",
+          "description": "l'ajout de nouvelles technologies ou fonctionnalités à des systèmes plus anciens ; ici la rénovation énergétique des bâtiments existants"
+        },
+        "es": {
+          "name": "modernización",
+          "description": "la incorporación de nueva tecnología o funciones a sistemas más antiguos; aquí la rehabilitación energética de los edificios existentes"
+        },
+        "zh": {
+          "name": "改造",
+          "description": "为旧系统加装新技术或新功能；此处指对既有建筑进行节能改造"
+        },
+        "ar": {
+          "name": "إعادة تأهيل",
+          "description": "إضافة تقنيات أو ميزات جديدة إلى أنظمة أقدم؛ والمقصود هنا التجديد الطاقوي للمباني القائمة"
+        }
+      }
     },
     {
       "name": "heat",
@@ -412,7 +768,33 @@
       ]
     },
     {
-      "name": "pump"
+      "name": "pump",
+      "translations": {
+        "de": {
+          "name": "Pumpe",
+          "description": "ein Gerät, das Fluide durch mechanische Einwirkung bewegt"
+        },
+        "it": {
+          "name": "pompa",
+          "description": "un dispositivo che muove i fluidi mediante un'azione meccanica"
+        },
+        "fr": {
+          "name": "pompe",
+          "description": "un dispositif qui déplace des fluides par une action mécanique"
+        },
+        "es": {
+          "name": "bomba",
+          "description": "un dispositivo que mueve fluidos mediante una acción mecánica"
+        },
+        "zh": {
+          "name": "泵（装置）",
+          "description": "通过机械作用输送流体的装置"
+        },
+        "ar": {
+          "name": "مضخة",
+          "description": "جهاز يحرك الموائع بفعل ميكانيكي"
+        }
+      }
     },
     {
       "name": "district"
@@ -492,7 +874,27 @@
       "name": "public"
     },
     {
-      "name": "transit"
+      "name": "transit",
+      "translations": {
+        "de": {
+          "name": "Nahverkehr"
+        },
+        "it": {
+          "name": "transito"
+        },
+        "fr": {
+          "name": "transit"
+        },
+        "es": {
+          "name": "tránsito"
+        },
+        "zh": {
+          "name": "客运"
+        },
+        "ar": {
+          "name": "نقل الركاب"
+        }
+      }
     },
     {
       "name": "bicycle",
@@ -508,7 +910,27 @@
       ]
     },
     {
-      "name": "traffic"
+      "name": "traffic",
+      "translations": {
+        "de": {
+          "name": "Verkehrsaufkommen"
+        },
+        "it": {
+          "name": "traffico"
+        },
+        "fr": {
+          "name": "trafic"
+        },
+        "es": {
+          "name": "tráfico"
+        },
+        "zh": {
+          "name": "交通"
+        },
+        "ar": {
+          "name": "حركة المرور"
+        }
+      }
     },
     {
       "name": "speed"
@@ -518,7 +940,33 @@
     },
     {
       "name": "allowance",
-      "description": "a per-capita payment that returns the revenue of a carbon price to the population"
+      "description": "a per-capita payment that returns the revenue of a carbon price to the population",
+      "translations": {
+        "de": {
+          "name": "Zulage",
+          "description": "eine Zahlung pro Kopf, die die Einnahmen eines CO2-Preises an die Bevölkerung zurückgibt"
+        },
+        "it": {
+          "name": "indennità",
+          "description": "un pagamento pro capite che restituisce alla popolazione i proventi di un prezzo del carbonio"
+        },
+        "fr": {
+          "name": "allocation (versement)",
+          "description": "un versement par habitant qui reverse à la population les recettes d'un prix du carbone"
+        },
+        "es": {
+          "name": "asignación",
+          "description": "un pago per cápita que devuelve a la población los ingresos de un precio del carbono"
+        },
+        "zh": {
+          "name": "津贴",
+          "description": "按人均发放的款项，将碳价格的收入返还给民众"
+        },
+        "ar": {
+          "name": "بدل",
+          "description": "دفعة للفرد تعيد إيرادات سعر الكربون إلى السكان"
+        }
+      }
     },
     {
       "name": "tariff",
@@ -615,7 +1063,33 @@
           "name": "Q815818",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Wiederaufforstung",
+          "description": "die natürliche oder gezielte Wiederbestockung bestehender Wälder und Gehölze, die dezimiert wurden."
+        },
+        "it": {
+          "name": "rimboschimento",
+          "description": "il ripopolamento naturale o intenzionale di foreste e boschi esistenti che sono stati impoveriti."
+        },
+        "fr": {
+          "name": "reboisement",
+          "description": "le repeuplement naturel ou intentionnel de forêts et de boisements existants qui ont été appauvris."
+        },
+        "es": {
+          "name": "reforestación",
+          "description": "la repoblación natural o intencionada de bosques y arboledas existentes que han sido mermados."
+        },
+        "zh": {
+          "name": "再造林",
+          "description": "对已遭耗减的现有森林和林地进行的自然或人为的重新植林。"
+        },
+        "ar": {
+          "name": "إعادة التحريج",
+          "description": "إعادة تزويد الغابات والأحراج القائمة التي استُنزفت بالأشجار، بشكل طبيعي أو مقصود."
+        }
+      }
     },
     {
       "name": "wetland",
@@ -628,10 +1102,50 @@
           "name": "Q170321",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Feuchtgebiet"
+        },
+        "it": {
+          "name": "zona umida"
+        },
+        "fr": {
+          "name": "zone humide"
+        },
+        "es": {
+          "name": "humedal"
+        },
+        "zh": {
+          "name": "湿地"
+        },
+        "ar": {
+          "name": "أرض رطبة"
+        }
+      }
     },
     {
-      "name": "restoration"
+      "name": "restoration",
+      "translations": {
+        "de": {
+          "name": "Wiederherstellung"
+        },
+        "it": {
+          "name": "ripristino"
+        },
+        "fr": {
+          "name": "restauration"
+        },
+        "es": {
+          "name": "restauración"
+        },
+        "zh": {
+          "name": "恢复"
+        },
+        "ar": {
+          "name": "استعادة"
+        }
+      }
     },
     {
       "name": "humus",
@@ -645,18 +1159,116 @@
           "name": "Q172645",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Humus",
+          "description": "die dunkle organische Substanz im Boden, die durch die Zersetzung von pflanzlichem und tierischem Material entsteht."
+        },
+        "it": {
+          "name": "humus",
+          "description": "la materia organica scura del suolo che si forma dalla decomposizione di materiale vegetale e animale."
+        },
+        "fr": {
+          "name": "humus",
+          "description": "la matière organique sombre du sol qui se forme par la décomposition de matières végétales et animales."
+        },
+        "es": {
+          "name": "humus",
+          "description": "la materia orgánica oscura del suelo que se forma por la descomposición de materia vegetal y animal."
+        },
+        "zh": {
+          "name": "腐殖质",
+          "description": "土壤中由动植物物质分解形成的深色有机质。"
+        },
+        "ar": {
+          "name": "دبال",
+          "description": "المادة العضوية الداكنة في التربة التي تتكون من تحلل المواد النباتية والحيوانية."
+        }
+      }
     },
     {
-      "name": "formation"
+      "name": "formation",
+      "translations": {
+        "de": {
+          "name": "Entstehung"
+        },
+        "it": {
+          "name": "formazione (processo)"
+        },
+        "fr": {
+          "name": "formation"
+        },
+        "es": {
+          "name": "formación (proceso)"
+        },
+        "zh": {
+          "name": "形成"
+        },
+        "ar": {
+          "name": "تكوّن"
+        }
+      }
     },
     {
       "name": "CCS",
-      "description": "acronym for carbon capture and storage"
+      "description": "acronym for carbon capture and storage",
+      "translations": {
+        "de": {
+          "name": "CCS",
+          "description": "Akronym für CO2-Abscheidung und -Speicherung"
+        },
+        "it": {
+          "name": "CCS",
+          "description": "acronimo di cattura e stoccaggio del carbonio"
+        },
+        "fr": {
+          "name": "CSC",
+          "description": "acronyme de captage et stockage du carbone"
+        },
+        "es": {
+          "name": "CAC",
+          "description": "acrónimo de captura y almacenamiento de carbono"
+        },
+        "zh": {
+          "name": "CCS",
+          "description": "碳捕集与封存的首字母缩写"
+        },
+        "ar": {
+          "name": "CCS",
+          "description": "اختصار لاحتجاز الكربون وتخزينه"
+        }
+      }
     },
     {
       "name": "CCU",
-      "description": "acronym for carbon capture and utilization"
+      "description": "acronym for carbon capture and utilization",
+      "translations": {
+        "de": {
+          "name": "CCU",
+          "description": "Akronym für CO2-Abscheidung und -Nutzung"
+        },
+        "it": {
+          "name": "CCU",
+          "description": "acronimo di cattura e utilizzo del carbonio"
+        },
+        "fr": {
+          "name": "CCU",
+          "description": "acronyme de captage et valorisation du carbone"
+        },
+        "es": {
+          "name": "CCU",
+          "description": "acrónimo de captura y utilización de carbono"
+        },
+        "zh": {
+          "name": "CCU",
+          "description": "碳捕集与利用的首字母缩写"
+        },
+        "ar": {
+          "name": "CCU",
+          "description": "اختصار لاحتجاز الكربون واستخدامه"
+        }
+      }
     },
     {
       "name": "capture"
@@ -732,10 +1344,50 @@
       "name": "waste"
     },
     {
-      "name": "air"
+      "name": "air",
+      "translations": {
+        "de": {
+          "name": "Luft"
+        },
+        "it": {
+          "name": "aria"
+        },
+        "fr": {
+          "name": "air"
+        },
+        "es": {
+          "name": "aire"
+        },
+        "zh": {
+          "name": "空气"
+        },
+        "ar": {
+          "name": "هواء"
+        }
+      }
     },
     {
-      "name": "travel"
+      "name": "travel",
+      "translations": {
+        "de": {
+          "name": "Reisen"
+        },
+        "it": {
+          "name": "viaggi"
+        },
+        "fr": {
+          "name": "voyage"
+        },
+        "es": {
+          "name": "viajes"
+        },
+        "zh": {
+          "name": "旅行"
+        },
+        "ar": {
+          "name": "سفر"
+        }
+      }
     },
     {
       "name": "standard"
@@ -776,7 +1428,33 @@
       "name": "chain"
     },
     {
-      "name": "law"
+      "name": "law",
+      "translations": {
+        "de": {
+          "name": "Gesetz",
+          "description": "eine Aussage, die eine allgemeine Beziehung beschreibt, die immer gilt"
+        },
+        "it": {
+          "name": "legge",
+          "description": "un'affermazione che descrive una relazione generale che vale sempre"
+        },
+        "fr": {
+          "name": "loi",
+          "description": "un énoncé qui décrit une relation générale toujours valable"
+        },
+        "es": {
+          "name": "ley",
+          "description": "un enunciado que describe una relación general que siempre se cumple"
+        },
+        "zh": {
+          "name": "定律",
+          "description": "描述一种始终成立的普遍关系的陈述"
+        },
+        "ar": {
+          "name": "قانون",
+          "description": "عبارة تصف علاقة عامة تتحقق دائمًا"
+        }
+      }
     },
     {
       "name": "education",
@@ -808,7 +1486,27 @@
       "name": "international"
     },
     {
-      "name": "agreement"
+      "name": "agreement",
+      "translations": {
+        "de": {
+          "name": "Vereinbarung"
+        },
+        "it": {
+          "name": "accordo"
+        },
+        "fr": {
+          "name": "accord"
+        },
+        "es": {
+          "name": "acuerdo"
+        },
+        "zh": {
+          "name": "协议"
+        },
+        "ar": {
+          "name": "اتفاقية"
+        }
+      }
     },
     {
       "name": "CBAM",
@@ -827,10 +1525,50 @@
       "name": "border"
     },
     {
-      "name": "adjustment"
+      "name": "adjustment",
+      "translations": {
+        "de": {
+          "name": "Ausgleich"
+        },
+        "it": {
+          "name": "adeguamento"
+        },
+        "fr": {
+          "name": "ajustement"
+        },
+        "es": {
+          "name": "ajuste"
+        },
+        "zh": {
+          "name": "调整"
+        },
+        "ar": {
+          "name": "تعديل"
+        }
+      }
     },
     {
-      "name": "mechanism"
+      "name": "mechanism",
+      "translations": {
+        "de": {
+          "name": "Mechanismus"
+        },
+        "it": {
+          "name": "meccanismo"
+        },
+        "fr": {
+          "name": "mécanisme"
+        },
+        "es": {
+          "name": "mecanismo"
+        },
+        "zh": {
+          "name": "机制"
+        },
+        "ar": {
+          "name": "آلية"
+        }
+      }
     },
     {
       "name": "calculation"
@@ -859,7 +1597,27 @@
       "name": "happy time",
       "from": "time",
       "verb": "kind of",
-      "to": "happy"
+      "to": "happy",
+      "translations": {
+        "de": {
+          "name": "glückliche Zeit"
+        },
+        "it": {
+          "name": "tempo felice"
+        },
+        "fr": {
+          "name": "temps heureux"
+        },
+        "es": {
+          "name": "tiempo feliz"
+        },
+        "zh": {
+          "name": "快乐时间"
+        },
+        "ar": {
+          "name": "وقت سعيد"
+        }
+      }
     },
     {
       "name": "time point",
@@ -883,7 +1641,33 @@
       "from": "year",
       "verb": "must be one of",
       "to": "unit",
-      "type": "measure_unit"
+      "type": "measure_unit",
+      "translations": {
+        "de": {
+          "name": "Jahr (Einheit)",
+          "description": "Zeiteinheit, Jahre"
+        },
+        "it": {
+          "name": "anno (unità)",
+          "description": "unità di tempo, anni"
+        },
+        "fr": {
+          "name": "année (unité)",
+          "description": "unité de temps, années"
+        },
+        "es": {
+          "name": "año (unidad)",
+          "description": "unidad de tiempo, años"
+        },
+        "zh": {
+          "name": "年（单位）",
+          "description": "时间单位，年"
+        },
+        "ar": {
+          "name": "سنة (وحدة)",
+          "description": "وحدة زمنية، سنوات"
+        }
+      }
     },
     {
       "name": "person year",
@@ -898,14 +1682,54 @@
       "verb": "per",
       "to": "person year",
       "description": "the unit of the reward ratio",
-      "type": "measure_unit"
+      "type": "measure_unit",
+      "translations": {
+        "de": {
+          "description": "die Einheit des Ertragsverhältnisses"
+        },
+        "it": {
+          "description": "l'unità del rapporto di ricompensa"
+        },
+        "fr": {
+          "description": "l'unité du ratio de récompense"
+        },
+        "es": {
+          "description": "la unidad de la razón de recompensa"
+        },
+        "zh": {
+          "description": "回报比率的单位"
+        },
+        "ar": {
+          "description": "وحدة نسبة المردود"
+        }
+      }
     },
     {
       "from": "htp",
       "verb": "per",
       "to": "person year",
       "description": "welfare gain per person year of initial effort",
-      "type": "measure_unit"
+      "type": "measure_unit",
+      "translations": {
+        "de": {
+          "description": "Wohlfahrtsgewinn pro Personenjahr Anfangsaufwand"
+        },
+        "it": {
+          "description": "guadagno di benessere per anno-persona di sforzo iniziale"
+        },
+        "fr": {
+          "description": "gain de bien-être par année-personne d'effort initial"
+        },
+        "es": {
+          "description": "ganancia de bienestar por año-persona de esfuerzo inicial"
+        },
+        "zh": {
+          "description": "每人年初始工作量带来的福祉增益"
+        },
+        "ar": {
+          "description": "كسب الرفاه لكل شخص-سنة من الجهد الأولي"
+        }
+      }
     },
     {
       "name": "CO2-eq",
@@ -922,7 +1746,33 @@
           "name": "Q901028",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "CO2-eq",
+          "description": "Kohlendioxid-Äquivalent: die Menge CO2, die über 100 Jahre denselben integrierten Strahlungsantrieb verursachen würde wie die gegebene Menge Treibhausgas."
+        },
+        "it": {
+          "name": "CO2-eq",
+          "description": "anidride carbonica equivalente: la quantità di CO2 che causerebbe nell'arco di 100 anni lo stesso forzante radiativo integrato della quantità data di gas serra."
+        },
+        "fr": {
+          "name": "CO2-eq",
+          "description": "équivalent dioxyde de carbone : la quantité de CO2 qui causerait sur 100 ans le même forçage radiatif intégré que la quantité donnée de gaz à effet de serre."
+        },
+        "es": {
+          "name": "CO2-eq",
+          "description": "dióxido de carbono equivalente: la cantidad de CO2 que causaría a lo largo de 100 años el mismo forzamiento radiativo integrado que la cantidad dada de gas de efecto invernadero."
+        },
+        "zh": {
+          "name": "CO2-eq",
+          "description": "二氧化碳当量：在100年内造成与给定数量的温室气体相同的累积辐射强迫的CO2数量。"
+        },
+        "ar": {
+          "name": "CO2-eq",
+          "description": "مكافئ ثاني أكسيد الكربون: كمية CO2 التي من شأنها أن تُحدث على مدى 100 عام التأثير الإشعاعي المتكامل نفسه الذي تُحدثه الكمية المعطاة من غازات الدفيئة."
+        }
+      }
     },
     {
       "name": "gigatonne CO2-eq",
@@ -930,14 +1780,60 @@
       "verb": "of",
       "to": "CO2-eq",
       "description": "one billion tonnes of carbon dioxide equivalent, the unit of cumulative emissions",
-      "type": "measure_unit"
+      "type": "measure_unit",
+      "translations": {
+        "de": {
+          "name": "Gigatonne CO2-eq",
+          "description": "eine Milliarde Tonnen Kohlendioxid-Äquivalent, die Einheit der kumulierten Emissionen"
+        },
+        "it": {
+          "name": "gigatonnellata CO2-eq",
+          "description": "un miliardo di tonnellate di anidride carbonica equivalente, l'unità delle emissioni cumulative"
+        },
+        "fr": {
+          "name": "gigatonne CO2-eq",
+          "description": "un milliard de tonnes d'équivalent dioxyde de carbone, l'unité des émissions cumulées"
+        },
+        "es": {
+          "name": "gigatonelada CO2-eq",
+          "description": "mil millones de toneladas de dióxido de carbono equivalente, la unidad de las emisiones acumuladas"
+        },
+        "zh": {
+          "name": "十亿吨CO2-eq",
+          "description": "十亿吨二氧化碳当量，累计排放量的单位"
+        },
+        "ar": {
+          "name": "غيغاطن CO2-eq",
+          "description": "مليار طن من مكافئ ثاني أكسيد الكربون، وهو وحدة الانبعاثات التراكمية"
+        }
+      }
     },
     {
       "from": "gigatonne CO2-eq",
       "verb": "per",
       "to": "year",
       "description": "the unit of annual greenhouse gas emissions and of annual reduction potentials",
-      "type": "measure_unit"
+      "type": "measure_unit",
+      "translations": {
+        "de": {
+          "description": "die Einheit der jährlichen Treibhausgasemissionen und der jährlichen Reduktionspotenziale"
+        },
+        "it": {
+          "description": "l'unità delle emissioni annuali di gas serra e dei potenziali di riduzione annuali"
+        },
+        "fr": {
+          "description": "l'unité des émissions annuelles de gaz à effet de serre et des potentiels de réduction annuels"
+        },
+        "es": {
+          "description": "la unidad de las emisiones anuales de gases de efecto invernadero y de los potenciales de reducción anuales"
+        },
+        "zh": {
+          "description": "年度温室气体排放量和年度削减潜力的单位"
+        },
+        "ar": {
+          "description": "وحدة انبعاثات غازات الدفيئة السنوية وإمكانات التخفيض السنوية"
+        }
+      }
     },
     {
       "from": "megatonne",
@@ -949,7 +1845,27 @@
       "from": "EUR",
       "verb": "per",
       "to": "tonne",
-      "type": "measure_unit"
+      "type": "measure_unit",
+      "translations": {
+        "de": {
+          "description": "die Einheit der CBAM-Kosten pro Tonne der eingeführten Ware"
+        },
+        "it": {
+          "description": "l'unità del costo del CBAM per tonnellata della merce importata"
+        },
+        "fr": {
+          "description": "l'unité du coût du MACF par tonne du bien importé"
+        },
+        "es": {
+          "description": "la unidad del coste del MAFC por tonelada del bien importado"
+        },
+        "zh": {
+          "description": "每吨进口商品的CBAM成本的单位"
+        },
+        "ar": {
+          "description": "وحدة تكلفة CBAM لكل طن من السلعة المستوردة"
+        }
+      }
     },
     {
       "from": "USD",
@@ -969,14 +1885,54 @@
       "verb": "per",
       "to": "tonne",
       "description": "excess deaths through 2100 caused by one tonne of CO2 emitted in 2020",
-      "type": "measure_unit"
+      "type": "measure_unit",
+      "translations": {
+        "de": {
+          "description": "zusätzliche Todesfälle bis 2100, verursacht durch eine im Jahr 2020 ausgestoßene Tonne CO2"
+        },
+        "it": {
+          "description": "decessi in eccesso fino al 2100 causati da una tonnellata di CO2 emessa nel 2020"
+        },
+        "fr": {
+          "description": "décès excédentaires jusqu'en 2100 causés par une tonne de CO2 émise en 2020"
+        },
+        "es": {
+          "description": "muertes en exceso hasta 2100 causadas por una tonelada de CO2 emitida en 2020"
+        },
+        "zh": {
+          "description": "2020年排放的一吨CO2到2100年造成的超额死亡人数"
+        },
+        "ar": {
+          "description": "الوفيات الزائدة حتى عام 2100 الناجمة عن طن واحد من CO2 انبعث في عام 2020"
+        }
+      }
     },
     {
       "from": "year",
       "verb": "per",
       "to": "death",
       "description": "life years lost per death",
-      "type": "measure_unit"
+      "type": "measure_unit",
+      "translations": {
+        "de": {
+          "description": "verlorene Lebensjahre pro Todesfall"
+        },
+        "it": {
+          "description": "anni di vita persi per decesso"
+        },
+        "fr": {
+          "description": "années de vie perdues par décès"
+        },
+        "es": {
+          "description": "años de vida perdidos por muerte"
+        },
+        "zh": {
+          "description": "每例死亡损失的生命年数"
+        },
+        "ar": {
+          "description": "سنوات العمر المفقودة لكل وفاة"
+        }
+      }
     },
     {
       "from": "DALY",
@@ -1007,7 +1963,27 @@
       "from": "2025",
       "verb": "to",
       "to": "2050",
-      "description": "the deployment period of the climate solutions: linear ramp-up 2025 to 2040, full effect 2040 to 2050"
+      "description": "the deployment period of the climate solutions: linear ramp-up 2025 to 2040, full effect 2040 to 2050",
+      "translations": {
+        "de": {
+          "description": "der Einführungszeitraum der Klimalösungen: linearer Hochlauf 2025 bis 2040, volle Wirkung 2040 bis 2050"
+        },
+        "it": {
+          "description": "il periodo di diffusione delle soluzioni climatiche: crescita lineare dal 2025 al 2040, pieno effetto dal 2040 al 2050"
+        },
+        "fr": {
+          "description": "la période de déploiement des solutions climatiques : montée en puissance linéaire de 2025 à 2040, plein effet de 2040 à 2050"
+        },
+        "es": {
+          "description": "el período de despliegue de las soluciones climáticas: aumento lineal de 2025 a 2040, efecto pleno de 2040 a 2050"
+        },
+        "zh": {
+          "description": "气候解决方案的部署期：2025年至2040年线性爬坡，2040年至2050年全面生效"
+        },
+        "ar": {
+          "description": "فترة نشر الحلول المناخية: تصاعد خطي من 2025 إلى 2040، وأثر كامل من 2040 إلى 2050"
+        }
+      }
     },
     {
       "from": "2020",
@@ -1066,34 +2042,158 @@
       "name": "avoided emission",
       "from": "emission",
       "verb": "can be",
-      "to": "avoided"
+      "to": "avoided",
+      "translations": {
+        "de": {
+          "name": "vermiedene Emission",
+          "description": "die Emission des Referenzmixes minus die Emission der neuen Quelle, also der Klimanutzen einer kWh der neuen Quelle"
+        },
+        "it": {
+          "name": "emissione evitata",
+          "description": "l'emissione del mix di riferimento meno l'emissione della nuova fonte, quindi il beneficio climatico di un kWh della nuova fonte"
+        },
+        "fr": {
+          "name": "émission évitée",
+          "description": "l'émission du mix de référence moins l'émission de la nouvelle source, donc le bénéfice climatique d'un kWh de la nouvelle source"
+        },
+        "es": {
+          "name": "emisión evitada",
+          "description": "la emisión del mix de referencia menos la emisión de la nueva fuente, es decir, el beneficio climático de un kWh de la nueva fuente"
+        },
+        "zh": {
+          "name": "避免的排放量",
+          "description": "参考组合的排放量减去新来源的排放量，即新来源每 kWh 的气候效益"
+        },
+        "ar": {
+          "name": "انبعاث متجنَّب",
+          "description": "انبعاث المزيج المرجعي ناقص انبعاث المصدر الجديد، أي الفائدة المناخية لكل kWh من المصدر الجديد"
+        }
+      }
     },
     {
       "name": "gain per effort",
       "from": "potential gain",
       "verb": "per",
       "to": "initial effort",
-      "description": "the ratio used to sort the solutions: potential gain divided by initial effort"
+      "description": "the ratio used to sort the solutions: potential gain divided by initial effort",
+      "translations": {
+        "de": {
+          "name": "Gewinn pro Aufwand",
+          "description": "das Verhältnis, nach dem die Lösungen sortiert werden: potenzieller Gewinn geteilt durch Anfangsaufwand"
+        },
+        "it": {
+          "name": "guadagno per sforzo",
+          "description": "il rapporto usato per ordinare le soluzioni: guadagno potenziale diviso per sforzo iniziale"
+        },
+        "fr": {
+          "name": "gain par effort",
+          "description": "le ratio utilisé pour trier les solutions : gain potentiel divisé par l'effort initial"
+        },
+        "es": {
+          "name": "ganancia por esfuerzo",
+          "description": "la razón utilizada para ordenar las soluciones: ganancia potencial dividida por el esfuerzo inicial"
+        },
+        "zh": {
+          "name": "单位工作量增益",
+          "description": "用于对解决方案排序的比率：潜在增益除以初始工作量"
+        },
+        "ar": {
+          "name": "الكسب لكل جهد",
+          "description": "النسبة المستخدمة لفرز الحلول: الكسب المحتمل مقسومًا على الجهد الأولي"
+        }
+      }
     },
     {
       "name": "Maslow extension",
       "from": "extension",
       "verb": "of",
       "to": "Maslow",
-      "description": "ratio of the welfare loss in htp (physiological and safety needs: hunger, water, shelter, displacement) to the health loss in DALY from the same tonne of CO2"
+      "description": "ratio of the welfare loss in htp (physiological and safety needs: hunger, water, shelter, displacement) to the health loss in DALY from the same tonne of CO2",
+      "translations": {
+        "de": {
+          "name": "Maslow-Erweiterung",
+          "description": "Verhältnis des Wohlfahrtsverlusts in htp (physiologische Bedürfnisse und Sicherheitsbedürfnisse: Hunger, Wasser, Unterkunft, Vertreibung) zum Gesundheitsverlust in DALY durch dieselbe Tonne CO2"
+        },
+        "it": {
+          "name": "estensione di Maslow",
+          "description": "rapporto tra la perdita di benessere in htp (bisogni fisiologici e di sicurezza: fame, acqua, alloggio, sfollamento) e la perdita di salute in DALY dovute alla stessa tonnellata di CO2"
+        },
+        "fr": {
+          "name": "extension de Maslow",
+          "description": "rapport entre la perte de bien-être en htp (besoins physiologiques et de sécurité : faim, eau, abri, déplacement) et la perte de santé en AVCI dues à la même tonne de CO2"
+        },
+        "es": {
+          "name": "extensión de Maslow",
+          "description": "razón entre la pérdida de bienestar en htp (necesidades fisiológicas y de seguridad: hambre, agua, refugio, desplazamiento) y la pérdida de salud en AVAD causadas por la misma tonelada de CO2"
+        },
+        "zh": {
+          "name": "马斯洛扩展",
+          "description": "同一吨CO2造成的以 htp 计的福祉损失（生理和安全需求：饥饿、水、住所、流离失所）与以 DALY 计的健康损失之比"
+        },
+        "ar": {
+          "name": "تمديد ماسلو",
+          "description": "نسبة خسارة الرفاه بـ htp (الاحتياجات الفسيولوجية واحتياجات الأمان: الجوع والماء والمأوى والنزوح) إلى الخسارة الصحية بـ DALY الناجمتين عن الطن نفسه من CO2"
+        }
+      }
     },
     {
       "name": "temperature death",
       "from": "death",
       "verb": "of",
       "to": "temperature",
-      "description": "a death caused by heat or cold exposure attributable to climate change"
+      "description": "a death caused by heat or cold exposure attributable to climate change",
+      "translations": {
+        "de": {
+          "name": "temperaturbedingter Todesfall",
+          "description": "ein durch Hitze- oder Kälteexposition verursachter Todesfall, der dem Klimawandel zuzuschreiben ist"
+        },
+        "it": {
+          "name": "decesso legato alla temperatura",
+          "description": "un decesso causato dall'esposizione al caldo o al freddo attribuibile al cambiamento climatico"
+        },
+        "fr": {
+          "name": "décès lié à la température",
+          "description": "un décès causé par une exposition à la chaleur ou au froid attribuable au changement climatique"
+        },
+        "es": {
+          "name": "muerte por temperatura",
+          "description": "una muerte causada por la exposición al calor o al frío atribuible al cambio climático"
+        },
+        "zh": {
+          "name": "温度相关死亡",
+          "description": "可归因于气候变化的因暴露于高温或寒冷而导致的死亡"
+        },
+        "ar": {
+          "name": "وفاة مرتبطة بدرجة الحرارة",
+          "description": "وفاة ناجمة عن التعرض للحر أو البرد تُعزى إلى تغير المناخ"
+        }
+      }
     },
     {
       "name": "carbon cost",
       "from": "cost",
       "verb": "of",
-      "to": "carbon"
+      "to": "carbon",
+      "translations": {
+        "de": {
+          "name": "Kohlenstoffkosten"
+        },
+        "it": {
+          "name": "costo del carbonio"
+        },
+        "fr": {
+          "name": "coût du carbone"
+        },
+        "es": {
+          "name": "coste del carbono"
+        },
+        "zh": {
+          "name": "碳成本"
+        },
+        "ar": {
+          "name": "تكلفة الكربون"
+        }
+      }
     },
     {
       "name": "social cost",
@@ -1121,21 +2221,99 @@
       "from": "carbon cost",
       "verb": "kind of",
       "to": "mortality",
-      "description": "the number of excess deaths caused by the emission of one additional tonne of CO2 (Bressler 2021)"
+      "description": "the number of excess deaths caused by the emission of one additional tonne of CO2 (Bressler 2021)",
+      "translations": {
+        "de": {
+          "name": "Sterblichkeitskosten des Kohlenstoffs",
+          "description": "die Zahl der zusätzlichen Todesfälle, die durch die Emission einer zusätzlichen Tonne CO2 verursacht werden (Bressler 2021)"
+        },
+        "it": {
+          "name": "costo di mortalità del carbonio",
+          "description": "il numero di decessi in eccesso causati dall'emissione di una tonnellata aggiuntiva di CO2 (Bressler 2021)"
+        },
+        "fr": {
+          "name": "coût de mortalité du carbone",
+          "description": "le nombre de décès excédentaires causés par l'émission d'une tonne supplémentaire de CO2 (Bressler 2021)"
+        },
+        "es": {
+          "name": "coste de mortalidad del carbono",
+          "description": "el número de muertes en exceso causadas por la emisión de una tonelada adicional de CO2 (Bressler 2021)"
+        },
+        "zh": {
+          "name": "碳的死亡成本",
+          "description": "多排放一吨CO2所造成的超额死亡人数（Bressler 2021）"
+        },
+        "ar": {
+          "name": "تكلفة الوفيات للكربون",
+          "description": "عدد الوفيات الزائدة الناجمة عن انبعاث طن إضافي واحد من CO2 (Bressler 2021)"
+        }
+      }
     },
     {
       "name": "health cost of carbon",
       "from": "carbon cost",
       "verb": "kind of",
       "to": "health",
-      "description": "the mortality cost of carbon expressed in disability-adjusted life years"
+      "description": "the mortality cost of carbon expressed in disability-adjusted life years",
+      "translations": {
+        "de": {
+          "name": "Gesundheitskosten des Kohlenstoffs",
+          "description": "die Sterblichkeitskosten des Kohlenstoffs, ausgedrückt in behinderungsbereinigten Lebensjahren"
+        },
+        "it": {
+          "name": "costo sanitario del carbonio",
+          "description": "il costo di mortalità del carbonio espresso in anni di vita corretti per disabilità"
+        },
+        "fr": {
+          "name": "coût sanitaire du carbone",
+          "description": "le coût de mortalité du carbone exprimé en années de vie corrigées de l'incapacité"
+        },
+        "es": {
+          "name": "coste sanitario del carbono",
+          "description": "el coste de mortalidad del carbono expresado en años de vida ajustados por discapacidad"
+        },
+        "zh": {
+          "name": "碳的健康成本",
+          "description": "以伤残调整生命年表示的碳的死亡成本"
+        },
+        "ar": {
+          "name": "التكلفة الصحية للكربون",
+          "description": "تكلفة الوفيات للكربون معبرًا عنها بسنوات العمر المعدلة حسب الإعاقة"
+        }
+      }
     },
     {
       "name": "welfare cost of carbon",
       "from": "carbon cost",
       "verb": "kind of",
       "to": "welfare",
-      "description": "the health cost of carbon extended to the lowest two Maslow levels, in happy time points"
+      "description": "the health cost of carbon extended to the lowest two Maslow levels, in happy time points",
+      "translations": {
+        "de": {
+          "name": "Wohlfahrtskosten des Kohlenstoffs",
+          "description": "die Gesundheitskosten des Kohlenstoffs, erweitert auf die zwei untersten Maslow-Stufen, in zeitgewichteten Glückspunkten"
+        },
+        "it": {
+          "name": "costo di benessere del carbonio",
+          "description": "il costo sanitario del carbonio esteso ai due livelli più bassi di Maslow, in punti di felicità ponderati nel tempo"
+        },
+        "fr": {
+          "name": "coût en bien-être du carbone",
+          "description": "le coût sanitaire du carbone étendu aux deux niveaux les plus bas de Maslow, en points de bonheur pondérés par le temps"
+        },
+        "es": {
+          "name": "coste de bienestar del carbono",
+          "description": "el coste sanitario del carbono extendido a los dos niveles más bajos de Maslow, en puntos de felicidad ponderados por el tiempo"
+        },
+        "zh": {
+          "name": "碳的福祉成本",
+          "description": "扩展到马斯洛最低两个层次的碳的健康成本，以时间加权快乐点计"
+        },
+        "ar": {
+          "name": "تكلفة الرفاه للكربون",
+          "description": "التكلفة الصحية للكربون موسعةً لتشمل أدنى مستويين من مستويات ماسلو، بنقاط السعادة المرجحة زمنيًا"
+        }
+      }
     },
     {
       "name": "exchange rate",
@@ -1148,21 +2326,99 @@
       "from": "duration",
       "verb": "of",
       "to": "ramp",
-      "description": "years from the start of deployment to full effect, over which the effect is assumed to grow linearly"
+      "description": "years from the start of deployment to full effect, over which the effect is assumed to grow linearly",
+      "translations": {
+        "de": {
+          "name": "Hochlaufdauer",
+          "description": "Jahre vom Beginn der Einführung bis zur vollen Wirkung, über die ein lineares Wachstum der Wirkung angenommen wird"
+        },
+        "it": {
+          "name": "durata della rampa",
+          "description": "anni dall'inizio della diffusione al pieno effetto, durante i quali si assume che l'effetto cresca linearmente"
+        },
+        "fr": {
+          "name": "durée de montée en puissance",
+          "description": "années entre le début du déploiement et le plein effet, pendant lesquelles l'effet est supposé croître linéairement"
+        },
+        "es": {
+          "name": "duración de la rampa",
+          "description": "años desde el inicio del despliegue hasta el efecto pleno, durante los cuales se supone que el efecto crece linealmente"
+        },
+        "zh": {
+          "name": "爬坡持续时间",
+          "description": "从开始部署到全面生效的年数，假定效果在此期间线性增长"
+        },
+        "ar": {
+          "name": "مدة التصاعد",
+          "description": "السنوات من بدء النشر حتى الأثر الكامل، والتي يُفترض أن ينمو الأثر خلالها نموًا خطيًا"
+        }
+      }
     },
     {
       "name": "plateau duration",
       "from": "duration",
       "verb": "of",
       "to": "plateau",
-      "description": "years at full effect until the end of the period"
+      "description": "years at full effect until the end of the period",
+      "translations": {
+        "de": {
+          "name": "Plateaudauer",
+          "description": "Jahre mit voller Wirkung bis zum Ende des Zeitraums"
+        },
+        "it": {
+          "name": "durata del plateau",
+          "description": "anni a pieno effetto fino alla fine del periodo"
+        },
+        "fr": {
+          "name": "durée du plateau",
+          "description": "années à plein effet jusqu'à la fin de la période"
+        },
+        "es": {
+          "name": "duración de la meseta",
+          "description": "años con efecto pleno hasta el final del período"
+        },
+        "zh": {
+          "name": "平台期持续时间",
+          "description": "全面生效直至期末的年数"
+        },
+        "ar": {
+          "name": "مدة الهضبة",
+          "description": "السنوات بالأثر الكامل حتى نهاية الفترة"
+        }
+      }
     },
     {
       "name": "effective year",
       "from": "year",
       "verb": "kind of",
       "to": "effective",
-      "description": "full-effect-equivalent years of the deployment period: half the ramp duration plus the plateau duration"
+      "description": "full-effect-equivalent years of the deployment period: half the ramp duration plus the plateau duration",
+      "translations": {
+        "de": {
+          "name": "effektives Jahr",
+          "description": "auf volle Wirkung umgerechnete Jahre des Einführungszeitraums: die halbe Hochlaufdauer plus die Plateaudauer"
+        },
+        "it": {
+          "name": "anno effettivo",
+          "description": "anni equivalenti a pieno effetto del periodo di diffusione: metà della durata della rampa più la durata del plateau"
+        },
+        "fr": {
+          "name": "année effective",
+          "description": "années équivalentes à plein effet de la période de déploiement : la moitié de la durée de montée en puissance plus la durée du plateau"
+        },
+        "es": {
+          "name": "año efectivo",
+          "description": "años equivalentes a efecto pleno del período de despliegue: la mitad de la duración de la rampa más la duración de la meseta"
+        },
+        "zh": {
+          "name": "有效年",
+          "description": "部署期内折合为全面生效的年数：爬坡持续时间的一半加上平台期持续时间"
+        },
+        "ar": {
+          "name": "سنة فعّالة",
+          "description": "سنوات فترة النشر المكافئة للأثر الكامل: نصف مدة التصاعد مضافًا إليها مدة الهضبة"
+        }
+      }
     },
     {
       "name": "global warming",
@@ -1200,45 +2456,203 @@
       "name": "avoided warming",
       "from": "warming",
       "verb": "kind of",
-      "to": "avoided"
+      "to": "avoided",
+      "translations": {
+        "de": {
+          "name": "vermiedene Erwärmung"
+        },
+        "it": {
+          "name": "riscaldamento evitato"
+        },
+        "fr": {
+          "name": "réchauffement évité"
+        },
+        "es": {
+          "name": "calentamiento evitado"
+        },
+        "zh": {
+          "name": "避免的变暖"
+        },
+        "ar": {
+          "name": "الاحترار المتجنَّب"
+        }
+      }
     },
     {
       "name": "premature death",
       "from": "death",
       "verb": "kind of",
-      "to": "premature"
+      "to": "premature",
+      "translations": {
+        "de": {
+          "name": "vorzeitiger Tod"
+        },
+        "it": {
+          "name": "morte prematura"
+        },
+        "fr": {
+          "name": "décès prématuré"
+        },
+        "es": {
+          "name": "muerte prematura"
+        },
+        "zh": {
+          "name": "过早死亡"
+        },
+        "ar": {
+          "name": "وفاة مبكرة"
+        }
+      }
     },
     {
       "name": "avoided death",
       "from": "death",
       "verb": "kind of",
-      "to": "avoided"
+      "to": "avoided",
+      "translations": {
+        "de": {
+          "name": "vermiedener Todesfall"
+        },
+        "it": {
+          "name": "morte evitata"
+        },
+        "fr": {
+          "name": "décès évité"
+        },
+        "es": {
+          "name": "muerte evitada"
+        },
+        "zh": {
+          "name": "避免的死亡"
+        },
+        "ar": {
+          "name": "وفاة متجنَّبة"
+        }
+      }
     },
     {
       "name": "fossil fuel",
       "from": "fuel",
       "verb": "kind of",
-      "to": "fossil"
+      "to": "fossil",
+      "translations": {
+        "de": {
+          "name": "fossiler Brennstoff",
+          "description": "brennbarer Brennstoff mit Kohlenwasserstoffen, die durch natürliche Prozesse wie die anaerobe Zersetzung begrabener abgestorbener Organismen entstanden sind, zum Beispiel Kohle, Erdöl und Erdgas"
+        },
+        "it": {
+          "name": "combustibile fossile",
+          "description": "combustibile contenente idrocarburi formatisi attraverso processi naturali come la decomposizione anaerobica di organismi morti sepolti, ad esempio carbone, petrolio e gas naturale"
+        },
+        "fr": {
+          "name": "combustible fossile",
+          "description": "combustible contenant des hydrocarbures formés par des processus naturels tels que la décomposition anaérobie d'organismes morts enfouis, par exemple le charbon, le pétrole et le gaz naturel"
+        },
+        "es": {
+          "name": "combustible fósil",
+          "description": "combustible que contiene hidrocarburos formados por procesos naturales como la descomposición anaerobia de organismos muertos enterrados, por ejemplo el carbón, el petróleo y el gas natural"
+        },
+        "zh": {
+          "name": "化石燃料",
+          "description": "含有碳氢化合物的可燃燃料，由埋藏的死亡生物经厌氧分解等自然过程形成，例如煤、石油和天然气"
+        },
+        "ar": {
+          "name": "وقود أحفوري",
+          "description": "وقود قابل للاحتراق يحتوي على هيدروكربونات تكونت بعمليات طبيعية مثل التحلل اللاهوائي للكائنات الميتة المدفونة، ومن أمثلته الفحم والنفط والغاز الطبيعي"
+        }
+      }
     },
     {
       "name": "price reform",
       "from": "reform",
       "verb": "of",
-      "to": "price"
+      "to": "price",
+      "translations": {
+        "de": {
+          "name": "Preisreform"
+        },
+        "it": {
+          "name": "riforma dei prezzi"
+        },
+        "fr": {
+          "name": "réforme des prix"
+        },
+        "es": {
+          "name": "reforma de precios"
+        },
+        "zh": {
+          "name": "价格改革"
+        },
+        "ar": {
+          "name": "إصلاح الأسعار"
+        }
+      }
     },
     {
       "name": "fossil fuel price reform",
       "from": "price reform",
       "verb": "of",
       "to": "fossil fuel",
-      "description": "the IMF reform scenario: removal of explicit subsidies plus efficient fuel taxes that reflect local air pollution and climate damage"
+      "description": "the IMF reform scenario: removal of explicit subsidies plus efficient fuel taxes that reflect local air pollution and climate damage",
+      "translations": {
+        "de": {
+          "name": "Preisreform für fossile Brennstoffe",
+          "description": "das Reformszenario des IWF: Abbau expliziter Subventionen plus effiziente Brennstoffsteuern, welche die lokale Luftverschmutzung und den Klimaschaden widerspiegeln"
+        },
+        "it": {
+          "name": "riforma dei prezzi dei combustibili fossili",
+          "description": "lo scenario di riforma dell'FMI: eliminazione dei sussidi espliciti più imposte efficienti sui combustibili che riflettono l'inquinamento atmosferico locale e il danno climatico"
+        },
+        "fr": {
+          "name": "réforme des prix des combustibles fossiles",
+          "description": "le scénario de réforme du FMI : suppression des subventions explicites plus des taxes efficientes sur les combustibles qui reflètent la pollution atmosphérique locale et les dommages climatiques"
+        },
+        "es": {
+          "name": "reforma de precios de los combustibles fósiles",
+          "description": "el escenario de reforma del FMI: eliminación de las subvenciones explícitas más impuestos eficientes sobre los combustibles que reflejan la contaminación atmosférica local y el daño climático"
+        },
+        "zh": {
+          "name": "化石燃料价格改革",
+          "description": "国际货币基金组织的改革情景：取消显性补贴，并征收反映当地空气污染和气候损害的有效燃料税"
+        },
+        "ar": {
+          "name": "إصلاح أسعار الوقود الأحفوري",
+          "description": "سيناريو الإصلاح لصندوق النقد الدولي: إلغاء الإعانات الصريحة إضافةً إلى ضرائب وقود فعّالة تعكس تلوث الهواء المحلي والضرر المناخي"
+        }
+      }
     },
     {
       "name": "price reform potential",
       "from": "reduction potential",
       "verb": "of",
       "to": "price reform",
-      "description": "the global emission reduction of the full fossil fuel price reform"
+      "description": "the global emission reduction of the full fossil fuel price reform",
+      "translations": {
+        "de": {
+          "name": "Preisreformpotenzial",
+          "description": "die globale Emissionsreduktion der vollständigen Preisreform für fossile Brennstoffe"
+        },
+        "it": {
+          "name": "potenziale della riforma dei prezzi",
+          "description": "la riduzione globale delle emissioni della riforma completa dei prezzi dei combustibili fossili"
+        },
+        "fr": {
+          "name": "potentiel de la réforme des prix",
+          "description": "la réduction mondiale des émissions de la réforme complète des prix des combustibles fossiles"
+        },
+        "es": {
+          "name": "potencial de la reforma de precios",
+          "description": "la reducción global de emisiones de la reforma completa de precios de los combustibles fósiles"
+        },
+        "zh": {
+          "name": "价格改革潜力",
+          "description": "全面的化石燃料价格改革带来的全球排放削减"
+        },
+        "ar": {
+          "name": "إمكانية إصلاح الأسعار",
+          "description": "التخفيض العالمي للانبعاثات الناتج عن الإصلاح الكامل لأسعار الوقود الأحفوري"
+        }
+      }
     },
     {
       "name": "phase-out",
@@ -1252,21 +2666,99 @@
       "from": "share",
       "verb": "of",
       "to": "phase-out",
-      "description": "the share of the 2023 coal emissions that a coal phase-out still avoids in 2040 against the current-policy baseline"
+      "description": "the share of the 2023 coal emissions that a coal phase-out still avoids in 2040 against the current-policy baseline",
+      "translations": {
+        "de": {
+          "name": "Ausstiegsanteil",
+          "description": "der Anteil der Kohleemissionen von 2023, den ein Kohleausstieg im Jahr 2040 gegenüber der Basislinie der aktuellen Politik noch vermeidet"
+        },
+        "it": {
+          "name": "quota di eliminazione graduale",
+          "description": "la quota delle emissioni da carbone del 2023 che un'eliminazione graduale del carbone evita ancora nel 2040 rispetto allo scenario di riferimento delle politiche attuali"
+        },
+        "fr": {
+          "name": "quote-part de sortie progressive",
+          "description": "la quote-part des émissions du charbon de 2023 qu'une sortie progressive du charbon évite encore en 2040 par rapport au scénario de référence des politiques actuelles"
+        },
+        "es": {
+          "name": "cuota de eliminación gradual",
+          "description": "la cuota de las emisiones del carbón de 2023 que una eliminación gradual del carbón aún evita en 2040 frente a la línea de base de las políticas actuales"
+        },
+        "zh": {
+          "name": "逐步淘汰份额",
+          "description": "2023年煤炭排放量中，煤炭逐步淘汰在2040年相对于现行政策基线仍可避免的份额"
+        },
+        "ar": {
+          "name": "حصة التخلص التدريجي",
+          "description": "حصة انبعاثات الفحم لعام 2023 التي لا يزال التخلص التدريجي من الفحم يتجنبها في عام 2040 مقارنةً بخط الأساس للسياسات الحالية"
+        }
+      }
     },
     {
       "name": "reduction share",
       "from": "share",
       "verb": "of",
       "to": "reduction",
-      "description": "the emission reduction of a scenario as a share of the baseline emissions"
+      "description": "the emission reduction of a scenario as a share of the baseline emissions",
+      "translations": {
+        "de": {
+          "name": "Reduktionsanteil",
+          "description": "die Emissionsreduktion eines Szenarios als Anteil an den Emissionen der Basislinie"
+        },
+        "it": {
+          "name": "quota di riduzione",
+          "description": "la riduzione delle emissioni di uno scenario come quota delle emissioni dello scenario di riferimento"
+        },
+        "fr": {
+          "name": "quote-part de réduction",
+          "description": "la réduction des émissions d'un scénario en quote-part des émissions du scénario de référence"
+        },
+        "es": {
+          "name": "cuota de reducción",
+          "description": "la reducción de emisiones de un escenario como cuota de las emisiones de la línea de base"
+        },
+        "zh": {
+          "name": "削减份额",
+          "description": "某一情景的排放削减量占基线排放量的份额"
+        },
+        "ar": {
+          "name": "حصة التخفيض",
+          "description": "تخفيض الانبعاثات في سيناريو ما كحصة من انبعاثات خط الأساس"
+        }
+      }
     },
     {
       "name": "attribution share",
       "from": "share",
       "verb": "of",
       "to": "attribution",
-      "description": "the share of the full price reform effect attributed to one policy instrument"
+      "description": "the share of the full price reform effect attributed to one policy instrument",
+      "translations": {
+        "de": {
+          "name": "Attributionsanteil",
+          "description": "der Anteil der Wirkung der vollständigen Preisreform, der einem einzelnen politischen Instrument zugerechnet wird"
+        },
+        "it": {
+          "name": "quota di attribuzione",
+          "description": "la quota dell'effetto della riforma completa dei prezzi attribuita a un singolo strumento politico"
+        },
+        "fr": {
+          "name": "quote-part d'attribution",
+          "description": "la quote-part de l'effet de la réforme complète des prix attribuée à un seul instrument politique"
+        },
+        "es": {
+          "name": "cuota de atribución",
+          "description": "la cuota del efecto de la reforma completa de precios atribuida a un único instrumento de política"
+        },
+        "zh": {
+          "name": "归因份额",
+          "description": "全面价格改革效果中归于某一项政策工具的份额"
+        },
+        "ar": {
+          "name": "حصة العزو",
+          "description": "حصة أثر الإصلاح الكامل للأسعار المعزوة إلى أداة سياسية واحدة"
+        }
+      }
     },
     {
       "name": "carbon capture",
@@ -1318,19 +2810,79 @@
       "name": "border adjustment",
       "from": "adjustment",
       "verb": "of",
-      "to": "border"
+      "to": "border",
+      "translations": {
+        "de": {
+          "name": "Grenzausgleich"
+        },
+        "it": {
+          "name": "adeguamento alle frontiere"
+        },
+        "fr": {
+          "name": "ajustement aux frontières"
+        },
+        "es": {
+          "name": "ajuste en frontera"
+        },
+        "zh": {
+          "name": "边境调整"
+        },
+        "ar": {
+          "name": "تعديل حدودي"
+        }
+      }
     },
     {
       "name": "carbon border adjustment",
       "from": "border adjustment",
       "verb": "of",
-      "to": "carbon"
+      "to": "carbon",
+      "translations": {
+        "de": {
+          "name": "Kohlenstoff-Grenzausgleich"
+        },
+        "it": {
+          "name": "adeguamento alle frontiere del carbonio"
+        },
+        "fr": {
+          "name": "ajustement aux frontières du carbone"
+        },
+        "es": {
+          "name": "ajuste en frontera del carbono"
+        },
+        "zh": {
+          "name": "碳边境调整"
+        },
+        "ar": {
+          "name": "تعديل حدودي للكربون"
+        }
+      }
     },
     {
       "name": "carbon border adjustment mechanism",
       "from": "mechanism",
       "verb": "of",
-      "to": "carbon border adjustment"
+      "to": "carbon border adjustment",
+      "translations": {
+        "de": {
+          "name": "CO2-Grenzausgleichssystem"
+        },
+        "it": {
+          "name": "meccanismo di adeguamento del carbonio alle frontiere"
+        },
+        "fr": {
+          "name": "mécanisme d'ajustement carbone aux frontières"
+        },
+        "es": {
+          "name": "mecanismo de ajuste en frontera por carbono"
+        },
+        "zh": {
+          "name": "碳边境调节机制"
+        },
+        "ar": {
+          "name": "آلية تعديل الكربون على الحدود"
+        }
+      }
     },
     {
       "from": "CBAM",
@@ -1380,7 +2932,27 @@
       "name": "building retrofit",
       "from": "retrofit",
       "verb": "of",
-      "to": "building"
+      "to": "building",
+      "translations": {
+        "de": {
+          "name": "energetische Gebäudesanierung"
+        },
+        "it": {
+          "name": "riqualificazione energetica degli edifici"
+        },
+        "fr": {
+          "name": "rénovation énergétique des bâtiments"
+        },
+        "es": {
+          "name": "rehabilitación energética de edificios"
+        },
+        "zh": {
+          "name": "建筑节能改造"
+        },
+        "ar": {
+          "name": "إعادة التأهيل الطاقوي للمباني"
+        }
+      }
     },
     {
       "from": "building retrofit",
@@ -1391,7 +2963,27 @@
       "name": "heat pump",
       "from": "pump",
       "verb": "of",
-      "to": "heat"
+      "to": "heat",
+      "translations": {
+        "de": {
+          "name": "Wärmepumpe"
+        },
+        "it": {
+          "name": "pompa di calore"
+        },
+        "fr": {
+          "name": "pompe à chaleur"
+        },
+        "es": {
+          "name": "bomba de calor"
+        },
+        "zh": {
+          "name": "热泵技术"
+        },
+        "ar": {
+          "name": "مضخة حرارية"
+        }
+      }
     },
     {
       "from": "heat pump",
@@ -1489,7 +3081,27 @@
       "name": "public transit",
       "from": "transit",
       "verb": "kind of",
-      "to": "public"
+      "to": "public",
+      "translations": {
+        "de": {
+          "name": "öffentlicher Nahverkehr"
+        },
+        "it": {
+          "name": "trasporto pubblico locale"
+        },
+        "fr": {
+          "name": "transports en commun"
+        },
+        "es": {
+          "name": "transporte colectivo"
+        },
+        "zh": {
+          "name": "公交"
+        },
+        "ar": {
+          "name": "نقل جماعي"
+        }
+      }
     },
     {
       "from": "public transit",
@@ -1500,7 +3112,27 @@
       "name": "bicycle traffic",
       "from": "traffic",
       "verb": "of",
-      "to": "bicycle"
+      "to": "bicycle",
+      "translations": {
+        "de": {
+          "name": "Fahrradverkehr"
+        },
+        "it": {
+          "name": "traffico ciclistico"
+        },
+        "fr": {
+          "name": "trafic cycliste"
+        },
+        "es": {
+          "name": "tráfico de bicicletas"
+        },
+        "zh": {
+          "name": "自行车交通"
+        },
+        "ar": {
+          "name": "حركة الدراجات"
+        }
+      }
     },
     {
       "from": "bicycle traffic",
@@ -1522,7 +3154,27 @@
       "name": "CO2 price",
       "from": "price",
       "verb": "of",
-      "to": "CO2"
+      "to": "CO2",
+      "translations": {
+        "de": {
+          "name": "CO2-Bepreisung"
+        },
+        "it": {
+          "name": "prezzo della CO2"
+        },
+        "fr": {
+          "name": "prix du CO2"
+        },
+        "es": {
+          "name": "precio del CO2"
+        },
+        "zh": {
+          "name": "CO2价格"
+        },
+        "ar": {
+          "name": "سعر CO2"
+        }
+      }
     },
     {
       "from": "CO2 price",
@@ -1533,7 +3185,27 @@
       "name": "climate allowance",
       "from": "allowance",
       "verb": "of",
-      "to": "climate"
+      "to": "climate",
+      "translations": {
+        "de": {
+          "name": "Klimabonus"
+        },
+        "it": {
+          "name": "indennità climatica"
+        },
+        "fr": {
+          "name": "allocation climat"
+        },
+        "es": {
+          "name": "asignación climática"
+        },
+        "zh": {
+          "name": "气候津贴"
+        },
+        "ar": {
+          "name": "بدل مناخي"
+        }
+      }
     },
     {
       "from": "climate allowance",
@@ -1544,7 +3216,27 @@
       "name": "climate tariff",
       "from": "tariff",
       "verb": "of",
-      "to": "climate"
+      "to": "climate",
+      "translations": {
+        "de": {
+          "name": "Klimazoll"
+        },
+        "it": {
+          "name": "dazio climatico"
+        },
+        "fr": {
+          "name": "droit de douane climatique"
+        },
+        "es": {
+          "name": "arancel climático"
+        },
+        "zh": {
+          "name": "气候关税"
+        },
+        "ar": {
+          "name": "تعريفة جمركية مناخية"
+        }
+      }
     },
     {
       "from": "climate tariff",
@@ -1625,7 +3317,27 @@
       "name": "wetland restoration",
       "from": "restoration",
       "verb": "of",
-      "to": "wetland"
+      "to": "wetland",
+      "translations": {
+        "de": {
+          "name": "Wiederherstellung von Feuchtgebieten"
+        },
+        "it": {
+          "name": "ripristino delle zone umide"
+        },
+        "fr": {
+          "name": "restauration des zones humides"
+        },
+        "es": {
+          "name": "restauración de humedales"
+        },
+        "zh": {
+          "name": "湿地恢复"
+        },
+        "ar": {
+          "name": "استعادة الأراضي الرطبة"
+        }
+      }
     },
     {
       "from": "wetland restoration",
@@ -1636,7 +3348,27 @@
       "name": "humus formation",
       "from": "formation",
       "verb": "of",
-      "to": "humus"
+      "to": "humus",
+      "translations": {
+        "de": {
+          "name": "Humusbildung"
+        },
+        "it": {
+          "name": "formazione di humus"
+        },
+        "fr": {
+          "name": "formation d'humus"
+        },
+        "es": {
+          "name": "formación de humus"
+        },
+        "zh": {
+          "name": "腐殖质形成"
+        },
+        "ar": {
+          "name": "تكوّن الدبال"
+        }
+      }
     },
     {
       "from": "humus formation",
@@ -1707,7 +3439,27 @@
       "name": "air travel",
       "from": "travel",
       "verb": "kind of",
-      "to": "air"
+      "to": "air",
+      "translations": {
+        "de": {
+          "name": "Flugreisen"
+        },
+        "it": {
+          "name": "viaggi aerei"
+        },
+        "fr": {
+          "name": "voyages aériens"
+        },
+        "es": {
+          "name": "viajes aéreos"
+        },
+        "zh": {
+          "name": "航空旅行"
+        },
+        "ar": {
+          "name": "السفر الجوي"
+        }
+      }
     },
     {
       "from": "air travel",
@@ -1718,7 +3470,27 @@
       "name": "CO2 standard",
       "from": "standard",
       "verb": "of",
-      "to": "CO2"
+      "to": "CO2",
+      "translations": {
+        "de": {
+          "name": "CO2-Standard"
+        },
+        "it": {
+          "name": "norma sulla CO2"
+        },
+        "fr": {
+          "name": "norme CO2"
+        },
+        "es": {
+          "name": "norma de CO2"
+        },
+        "zh": {
+          "name": "CO2标准"
+        },
+        "ar": {
+          "name": "معيار CO2"
+        }
+      }
     },
     {
       "from": "CO2 standard",
@@ -1729,7 +3501,27 @@
       "name": "climate research",
       "from": "research",
       "verb": "of",
-      "to": "climate"
+      "to": "climate",
+      "translations": {
+        "de": {
+          "name": "Klimaforschung"
+        },
+        "it": {
+          "name": "ricerca sul clima"
+        },
+        "fr": {
+          "name": "recherche climatique"
+        },
+        "es": {
+          "name": "investigación climática"
+        },
+        "zh": {
+          "name": "气候研究"
+        },
+        "ar": {
+          "name": "أبحاث المناخ"
+        }
+      }
     },
     {
       "from": "climate research",
@@ -1762,7 +3554,27 @@
       "name": "supply chain law",
       "from": "law",
       "verb": "of",
-      "to": "supply chain"
+      "to": "supply chain",
+      "translations": {
+        "de": {
+          "name": "Lieferkettengesetz"
+        },
+        "it": {
+          "name": "legge sulla catena di approvvigionamento"
+        },
+        "fr": {
+          "name": "loi sur la chaîne d'approvisionnement"
+        },
+        "es": {
+          "name": "ley de cadena de suministro"
+        },
+        "zh": {
+          "name": "供应链法"
+        },
+        "ar": {
+          "name": "قانون سلسلة الإمداد"
+        }
+      }
     },
     {
       "from": "supply chain law",
@@ -1773,7 +3585,27 @@
       "name": "subsidy reduction",
       "from": "reduction",
       "verb": "of",
-      "to": "subsidy"
+      "to": "subsidy",
+      "translations": {
+        "de": {
+          "name": "Subventionsabbau"
+        },
+        "it": {
+          "name": "riduzione dei sussidi"
+        },
+        "fr": {
+          "name": "réduction des subventions"
+        },
+        "es": {
+          "name": "reducción de subvenciones"
+        },
+        "zh": {
+          "name": "补贴削减"
+        },
+        "ar": {
+          "name": "تخفيض الإعانات"
+        }
+      }
     },
     {
       "from": "subsidy reduction",
@@ -1784,7 +3616,27 @@
       "name": "climate education",
       "from": "education",
       "verb": "of",
-      "to": "climate"
+      "to": "climate",
+      "translations": {
+        "de": {
+          "name": "Klimabildung"
+        },
+        "it": {
+          "name": "educazione climatica"
+        },
+        "fr": {
+          "name": "éducation au climat"
+        },
+        "es": {
+          "name": "educación climática"
+        },
+        "zh": {
+          "name": "气候教育"
+        },
+        "ar": {
+          "name": "التعليم المناخي"
+        }
+      }
     },
     {
       "from": "climate education",
@@ -1800,7 +3652,27 @@
       "name": "international agreement",
       "from": "agreement",
       "verb": "kind of",
-      "to": "international"
+      "to": "international",
+      "translations": {
+        "de": {
+          "name": "internationales Abkommen"
+        },
+        "it": {
+          "name": "accordo internazionale"
+        },
+        "fr": {
+          "name": "accord international"
+        },
+        "es": {
+          "name": "acuerdo internacional"
+        },
+        "zh": {
+          "name": "国际协议"
+        },
+        "ar": {
+          "name": "اتفاقية دولية"
+        }
+      }
     },
     {
       "from": "international agreement",
@@ -1824,53 +3696,1040 @@
       "verb": "of",
       "to": "global warming"
     },
-    {"name": "coal phase-out (global warming solution)", "from": "coal phase-out", "verb": "is a", "to": "global warming solution"},
-    {"name": "methane reduction (global warming solution)", "from": "methane reduction", "verb": "is a", "to": "global warming solution"},
-    {"name": "energy efficiency (global warming solution)", "from": "energy efficiency", "verb": "is a", "to": "global warming solution"},
-    {"name": "building retrofit (global warming solution)", "from": "building retrofit", "verb": "is a", "to": "global warming solution"},
-    {"name": "heat pump (global warming solution)", "from": "heat pump", "verb": "is a", "to": "global warming solution"},
-    {"name": "district heating (global warming solution)", "from": "district heating", "verb": "is a", "to": "global warming solution"},
-    {"name": "solar energy (global warming solution)", "from": "solar energy", "verb": "is a", "to": "global warming solution"},
-    {"name": "wind energy (global warming solution)", "from": "wind energy", "verb": "is a", "to": "global warming solution"},
-    {"name": "hydropower (global warming solution)", "from": "hydropower", "verb": "is a", "to": "global warming solution"},
-    {"name": "nuclear energy (global warming solution)", "from": "nuclear energy", "verb": "is a", "to": "global warming solution"},
-    {"name": "geothermal energy (global warming solution)", "from": "geothermal energy", "verb": "is a", "to": "global warming solution"},
-    {"name": "energy storage (global warming solution)", "from": "energy storage", "verb": "is a", "to": "global warming solution"},
-    {"name": "grid expansion (global warming solution)", "from": "grid expansion", "verb": "is a", "to": "global warming solution"},
-    {"name": "electrification (global warming solution)", "from": "electrification", "verb": "is a", "to": "global warming solution"},
-    {"name": "public transit (global warming solution)", "from": "public transit", "verb": "is a", "to": "global warming solution"},
-    {"name": "bicycle traffic (global warming solution)", "from": "bicycle traffic", "verb": "is a", "to": "global warming solution"},
-    {"name": "speed limit (global warming solution)", "from": "speed limit", "verb": "is a", "to": "global warming solution"},
-    {"name": "CO2 price (global warming solution)", "from": "CO2 price", "verb": "is a", "to": "global warming solution"},
-    {"name": "climate allowance (global warming solution)", "from": "climate allowance", "verb": "is a", "to": "global warming solution"},
-    {"name": "climate tariff (global warming solution)", "from": "climate tariff", "verb": "is a", "to": "global warming solution"},
-    {"name": "emissions trading (global warming solution)", "from": "emissions trading", "verb": "is a", "to": "global warming solution"},
-    {"name": "electric mobility (global warming solution)", "from": "electric mobility", "verb": "is a", "to": "global warming solution"},
-    {"name": "freight transport (global warming solution)", "from": "freight transport", "verb": "is a", "to": "global warming solution"},
-    {"name": "circular economy (global warming solution)", "from": "circular economy", "verb": "is a", "to": "global warming solution"},
-    {"name": "recycling (global warming solution)", "from": "recycling", "verb": "is a", "to": "global warming solution"},
-    {"name": "material efficiency (global warming solution)", "from": "material efficiency", "verb": "is a", "to": "global warming solution"},
-    {"name": "sufficiency (global warming solution)", "from": "sufficiency", "verb": "is a", "to": "global warming solution"},
-    {"name": "reforestation (global warming solution)", "from": "reforestation", "verb": "is a", "to": "global warming solution"},
-    {"name": "wetland restoration (global warming solution)", "from": "wetland restoration", "verb": "is a", "to": "global warming solution"},
-    {"name": "humus formation (global warming solution)", "from": "humus formation", "verb": "is a", "to": "global warming solution"},
-    {"name": "CCS (global warming solution)", "from": "CCS", "verb": "is a", "to": "global warming solution"},
-    {"name": "CCU (global warming solution)", "from": "CCU", "verb": "is a", "to": "global warming solution"},
-    {"name": "green hydrogen (global warming solution)", "from": "green hydrogen", "verb": "is a", "to": "global warming solution"},
-    {"name": "sustainable agriculture (global warming solution)", "from": "sustainable agriculture", "verb": "is a", "to": "global warming solution"},
-    {"name": "reduced meat consumption (global warming solution)", "from": "reduced meat consumption", "verb": "is a", "to": "global warming solution"},
-    {"name": "food waste (global warming solution)", "from": "food waste", "verb": "is a", "to": "global warming solution"},
-    {"name": "air travel (global warming solution)", "from": "air travel", "verb": "is a", "to": "global warming solution"},
-    {"name": "CO2 standard (global warming solution)", "from": "CO2 standard", "verb": "is a", "to": "global warming solution"},
-    {"name": "climate research (global warming solution)", "from": "climate research", "verb": "is a", "to": "global warming solution"},
-    {"name": "innovation (global warming solution)", "from": "innovation", "verb": "is a", "to": "global warming solution"},
-    {"name": "climate finance (global warming solution)", "from": "climate finance", "verb": "is a", "to": "global warming solution"},
-    {"name": "supply chain law (global warming solution)", "from": "supply chain law", "verb": "is a", "to": "global warming solution"},
-    {"name": "subsidy reduction (global warming solution)", "from": "subsidy reduction", "verb": "is a", "to": "global warming solution"},
-    {"name": "climate education (global warming solution)", "from": "climate education", "verb": "is a", "to": "global warming solution"},
-    {"name": "digitalization (global warming solution)", "from": "digitalization", "verb": "is a", "to": "global warming solution"},
-    {"name": "international agreement (global warming solution)", "from": "international agreement", "verb": "is a", "to": "global warming solution"},
-    {"name": "CBAM calculation (global warming solution)", "from": "CBAM calculation", "verb": "is a", "to": "global warming solution"},
+    {"name": "coal phase-out (global warming solution)", "from": "coal phase-out", "verb": "is a", "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "Kohleausstieg (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "eliminazione graduale del carbone (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "sortie progressive du charbon (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "eliminación gradual del carbón (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "煤炭逐步淘汰（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "تخلص تدريجي من الفحم (حل الاحترار العالمي)"
+        }
+      }
+    },
+    {"name": "methane reduction (global warming solution)", "from": "methane reduction", "verb": "is a", "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "Methanreduktion (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "riduzione del metano (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "réduction du méthane (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "reducción del metano (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "甲烷削减（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "تخفيض الميثان (حل الاحترار العالمي)"
+        }
+      }
+    },
+    {"name": "energy efficiency (global warming solution)", "from": "energy efficiency", "verb": "is a", "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "Energieeffizienz (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "efficienza energetica (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "efficacité énergétique (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "eficiencia energética (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "能源效率（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "كفاءة الطاقة (حل الاحترار العالمي)"
+        }
+      }
+    },
+    {"name": "building retrofit (global warming solution)", "from": "building retrofit", "verb": "is a", "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "energetische Gebäudesanierung (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "riqualificazione energetica degli edifici (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "rénovation énergétique des bâtiments (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "rehabilitación energética de edificios (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "建筑节能改造（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "إعادة التأهيل الطاقوي للمباني (حل الاحترار العالمي)"
+        }
+      }
+    },
+    {"name": "heat pump (global warming solution)", "from": "heat pump", "verb": "is a", "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "Wärmepumpe (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "pompa di calore (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "pompe à chaleur (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "bomba de calor (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "热泵技术（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "مضخة حرارية (حل الاحترار العالمي)"
+        }
+      }
+    },
+    {"name": "district heating (global warming solution)", "from": "district heating", "verb": "is a", "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "Fernwärme (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "teleriscaldamento (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "chauffage urbain (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "calefacción urbana (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "区域供暖（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "تدفئة المناطق (حل الاحترار العالمي)"
+        }
+      }
+    },
+    {"name": "solar energy (global warming solution)", "from": "solar energy", "verb": "is a", "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "Solarenergie (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "energia solare (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "énergie solaire (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "energía solar (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "太阳能（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "طاقة شمسية (حل الاحترار العالمي)"
+        }
+      }
+    },
+    {"name": "wind energy (global warming solution)", "from": "wind energy", "verb": "is a", "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "Windenergie (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "energia eolica (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "énergie éolienne (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "energía eólica (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "风能（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "طاقة الرياح (حل الاحترار العالمي)"
+        }
+      }
+    },
+    {"name": "hydropower (global warming solution)", "from": "hydropower", "verb": "is a", "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "Wasserkraft (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "energia idroelettrica (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "hydroélectricité (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "energía hidroeléctrica (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "水电（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "طاقة كهرومائية (حل الاحترار العالمي)"
+        }
+      }
+    },
+    {"name": "nuclear energy (global warming solution)", "from": "nuclear energy", "verb": "is a", "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "Kernenergie (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "energia nucleare (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "énergie nucléaire (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "energía nuclear (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "核能（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "طاقة نووية (حل الاحترار العالمي)"
+        }
+      }
+    },
+    {"name": "geothermal energy (global warming solution)", "from": "geothermal energy", "verb": "is a", "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "Geothermie (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "energia geotermica (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "énergie géothermique (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "energía geotérmica (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "地热能（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "طاقة حرارية أرضية (حل الاحترار العالمي)"
+        }
+      }
+    },
+    {"name": "energy storage (global warming solution)", "from": "energy storage", "verb": "is a", "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "Energiespeicher (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "accumulo di energia (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "stockage d'énergie (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "almacenamiento de energía (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "储能（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "تخزين الطاقة (حل الاحترار العالمي)"
+        }
+      }
+    },
+    {"name": "grid expansion (global warming solution)", "from": "grid expansion", "verb": "is a", "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "Netzausbau (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "espansione della rete (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "extension du réseau (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "expansión de la red eléctrica (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "电网扩建（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "توسيع الشبكة (حل الاحترار العالمي)"
+        }
+      }
+    },
+    {"name": "electrification (global warming solution)", "from": "electrification", "verb": "is a", "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "Elektrifizierung (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "elettrificazione (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "électrification (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "electrificación (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "电气化（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "كهربة (حل الاحترار العالمي)"
+        }
+      }
+    },
+    {"name": "public transit (global warming solution)", "from": "public transit", "verb": "is a", "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "öffentlicher Nahverkehr (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "trasporto pubblico locale (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "transports en commun (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "transporte colectivo (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "公交（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "نقل جماعي (حل الاحترار العالمي)"
+        }
+      }
+    },
+    {"name": "bicycle traffic (global warming solution)", "from": "bicycle traffic", "verb": "is a", "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "Fahrradverkehr (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "traffico ciclistico (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "trafic cycliste (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "tráfico de bicicletas (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "自行车交通（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "حركة الدراجات (حل الاحترار العالمي)"
+        }
+      }
+    },
+    {"name": "speed limit (global warming solution)", "from": "speed limit", "verb": "is a", "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "Tempolimit (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "limite di velocità (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "limitation de vitesse (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "límite de velocidad (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "限速（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "حد السرعة (حل الاحترار العالمي)"
+        }
+      }
+    },
+    {"name": "CO2 price (global warming solution)", "from": "CO2 price", "verb": "is a", "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "CO2-Bepreisung (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "prezzo della CO2 (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "prix du CO2 (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "precio del CO2 (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "CO2价格（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "سعر CO2 (حل الاحترار العالمي)"
+        }
+      }
+    },
+    {"name": "climate allowance (global warming solution)", "from": "climate allowance", "verb": "is a", "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "Klimabonus (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "indennità climatica (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "allocation climat (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "asignación climática (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "气候津贴（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "بدل مناخي (حل الاحترار العالمي)"
+        }
+      }
+    },
+    {"name": "climate tariff (global warming solution)", "from": "climate tariff", "verb": "is a", "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "Klimazoll (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "dazio climatico (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "droit de douane climatique (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "arancel climático (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "气候关税（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "تعريفة جمركية مناخية (حل الاحترار العالمي)"
+        }
+      }
+    },
+    {"name": "emissions trading (global warming solution)", "from": "emissions trading", "verb": "is a", "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "Emissionshandel (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "scambio di quote di emissione (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "échange de quotas d'émission (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "comercio de derechos de emisión (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "排放交易（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "تداول الانبعاثات (حل الاحترار العالمي)"
+        }
+      }
+    },
+    {"name": "electric mobility (global warming solution)", "from": "electric mobility", "verb": "is a", "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "Elektromobilität (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "mobilità elettrica (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "mobilité électrique (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "movilidad eléctrica (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "电动出行（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "تنقل كهربائي (حل الاحترار العالمي)"
+        }
+      }
+    },
+    {"name": "freight transport (global warming solution)", "from": "freight transport", "verb": "is a", "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "Güterverkehr (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "trasporto merci (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "transport de marchandises (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "transporte de mercancías (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "货物运输（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "نقل البضائع (حل الاحترار العالمي)"
+        }
+      }
+    },
+    {"name": "circular economy (global warming solution)", "from": "circular economy", "verb": "is a", "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "Kreislaufwirtschaft (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "economia circolare (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "économie circulaire (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "economía circular (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "循环经济（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "اقتصاد دائري (حل الاحترار العالمي)"
+        }
+      }
+    },
+    {"name": "recycling (global warming solution)", "from": "recycling", "verb": "is a", "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "Recycling (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "riciclaggio (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "recyclage (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "reciclaje (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "回收利用（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "إعادة التدوير (حل الاحترار العالمي)"
+        }
+      }
+    },
+    {"name": "material efficiency (global warming solution)", "from": "material efficiency", "verb": "is a", "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "Materialeffizienz (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "efficienza dei materiali (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "efficacité matérielle (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "eficiencia de materiales (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "材料效率（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "كفاءة المواد (حل الاحترار العالمي)"
+        }
+      }
+    },
+    {"name": "sufficiency (global warming solution)", "from": "sufficiency", "verb": "is a", "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "Suffizienz (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "sufficienza (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "sobriété (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "suficiencia (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "充足性（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "كفاية (حل الاحترار العالمي)"
+        }
+      }
+    },
+    {"name": "reforestation (global warming solution)", "from": "reforestation", "verb": "is a", "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "Wiederaufforstung (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "rimboschimento (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "reboisement (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "reforestación (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "再造林（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "إعادة التحريج (حل الاحترار العالمي)"
+        }
+      }
+    },
+    {"name": "wetland restoration (global warming solution)", "from": "wetland restoration", "verb": "is a", "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "Wiederherstellung von Feuchtgebieten (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "ripristino delle zone umide (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "restauration des zones humides (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "restauración de humedales (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "湿地恢复（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "استعادة الأراضي الرطبة (حل الاحترار العالمي)"
+        }
+      }
+    },
+    {"name": "humus formation (global warming solution)", "from": "humus formation", "verb": "is a", "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "Humusbildung (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "formazione di humus (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "formation d'humus (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "formación de humus (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "腐殖质形成（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "تكوّن الدبال (حل الاحترار العالمي)"
+        }
+      }
+    },
+    {"name": "CCS (global warming solution)", "from": "CCS", "verb": "is a", "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "CCS (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "CCS (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "CSC (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "CAC (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "CCS（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "CCS (حل الاحترار العالمي)"
+        }
+      }
+    },
+    {"name": "CCU (global warming solution)", "from": "CCU", "verb": "is a", "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "CCU (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "CCU (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "CCU (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "CCU (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "CCU（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "CCU (حل الاحترار العالمي)"
+        }
+      }
+    },
+    {"name": "green hydrogen (global warming solution)", "from": "green hydrogen", "verb": "is a", "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "grüner Wasserstoff (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "idrogeno verde (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "hydrogène vert (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "hidrógeno verde (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "绿氢（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "هيدروجين أخضر (حل الاحترار العالمي)"
+        }
+      }
+    },
+    {"name": "sustainable agriculture (global warming solution)", "from": "sustainable agriculture", "verb": "is a", "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "nachhaltige Landwirtschaft (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "agricoltura sostenibile (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "agriculture durable (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "agricultura sostenible (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "可持续农业（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "زراعة مستدامة (حل الاحترار العالمي)"
+        }
+      }
+    },
+    {"name": "reduced meat consumption (global warming solution)", "from": "reduced meat consumption", "verb": "is a", "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "reduzierter Fleischkonsum (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "consumo di carne ridotto (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "consommation de viande réduite (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "consumo de carne reducido (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "减少肉类消费（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "استهلاك لحوم مخفض (حل الاحترار العالمي)"
+        }
+      }
+    },
+    {"name": "food waste (global warming solution)", "from": "food waste", "verb": "is a", "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "Lebensmittelverschwendung (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "spreco alimentare (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "gaspillage alimentaire (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "desperdicio de alimentos (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "食物浪费（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "هدر الطعام (حل الاحترار العالمي)"
+        }
+      }
+    },
+    {"name": "air travel (global warming solution)", "from": "air travel", "verb": "is a", "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "Flugreisen (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "viaggi aerei (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "voyages aériens (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "viajes aéreos (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "航空旅行（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "السفر الجوي (حل الاحترار العالمي)"
+        }
+      }
+    },
+    {"name": "CO2 standard (global warming solution)", "from": "CO2 standard", "verb": "is a", "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "CO2-Standard (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "norma sulla CO2 (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "norme CO2 (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "norma de CO2 (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "CO2标准（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "معيار CO2 (حل الاحترار العالمي)"
+        }
+      }
+    },
+    {"name": "climate research (global warming solution)", "from": "climate research", "verb": "is a", "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "Klimaforschung (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "ricerca sul clima (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "recherche climatique (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "investigación climática (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "气候研究（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "أبحاث المناخ (حل الاحترار العالمي)"
+        }
+      }
+    },
+    {"name": "innovation (global warming solution)", "from": "innovation", "verb": "is a", "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "Innovation (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "innovazione (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "innovation (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "innovación (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "创新（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "ابتكار (حل الاحترار العالمي)"
+        }
+      }
+    },
+    {"name": "climate finance (global warming solution)", "from": "climate finance", "verb": "is a", "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "Klimafinanzierung (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "finanza climatica (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "finance climat (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "financiación climática (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "气候融资（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "تمويل المناخ (حل الاحترار العالمي)"
+        }
+      }
+    },
+    {"name": "supply chain law (global warming solution)", "from": "supply chain law", "verb": "is a", "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "Lieferkettengesetz (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "legge sulla catena di approvvigionamento (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "loi sur la chaîne d'approvisionnement (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "ley de cadena de suministro (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "供应链法（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "قانون سلسلة الإمداد (حل الاحترار العالمي)"
+        }
+      }
+    },
+    {"name": "subsidy reduction (global warming solution)", "from": "subsidy reduction", "verb": "is a", "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "Subventionsabbau (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "riduzione dei sussidi (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "réduction des subventions (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "reducción de subvenciones (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "补贴削减（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "تخفيض الإعانات (حل الاحترار العالمي)"
+        }
+      }
+    },
+    {"name": "climate education (global warming solution)", "from": "climate education", "verb": "is a", "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "Klimabildung (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "educazione climatica (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "éducation au climat (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "educación climática (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "气候教育（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "التعليم المناخي (حل الاحترار العالمي)"
+        }
+      }
+    },
+    {"name": "digitalization (global warming solution)", "from": "digitalization", "verb": "is a", "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "Digitalisierung (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "digitalizzazione (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "numérisation (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "digitalización (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "数字化（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "رقمنة (حل الاحترار العالمي)"
+        }
+      }
+    },
+    {"name": "international agreement (global warming solution)", "from": "international agreement", "verb": "is a", "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "internationales Abkommen (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "accordo internazionale (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "accord international (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "acuerdo internacional (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "国际协议（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "اتفاقية دولية (حل الاحترار العالمي)"
+        }
+      }
+    },
+    {"name": "CBAM calculation (global warming solution)", "from": "CBAM calculation", "verb": "is a", "to": "global warming solution",
+      "translations": {
+        "de": {
+          "name": "CBAM-Berechnung (Lösung gegen die globale Erwärmung)"
+        },
+        "it": {
+          "name": "calcolo del CBAM (soluzione al riscaldamento globale)"
+        },
+        "fr": {
+          "name": "calcul du MACF (solution au réchauffement climatique)"
+        },
+        "es": {
+          "name": "cálculo del MAFC (solución al calentamiento global)"
+        },
+        "zh": {
+          "name": "CBAM计算（全球变暖解决方案）"
+        },
+        "ar": {
+          "name": "حساب CBAM (حل الاحترار العالمي)"
+        }
+      }
+    },
     {
       "name": "sort order",
       "from": "sort",
@@ -1930,49 +4789,215 @@
       "description": "the own columns of the table of the global warming solutions",
       "from": "global warming solution",
       "verb": "has a",
-      "to": "table column"
+      "to": "table column",
+      "translations": {
+        "de": {
+          "name": "Spalten der Lösungen gegen die globale Erwärmung",
+          "description": "die eigenen Spalten der Tabelle der Lösungen gegen die globale Erwärmung"
+        },
+        "it": {
+          "name": "colonne delle soluzioni al riscaldamento globale",
+          "description": "le colonne proprie della tabella delle soluzioni al riscaldamento globale"
+        },
+        "fr": {
+          "name": "colonnes des solutions au réchauffement climatique",
+          "description": "les colonnes propres du tableau des solutions au réchauffement climatique"
+        },
+        "es": {
+          "name": "columnas de las soluciones al calentamiento global",
+          "description": "las columnas propias de la tabla de las soluciones al calentamiento global"
+        },
+        "zh": {
+          "name": "全球变暖解决方案列",
+          "description": "全球变暖解决方案表格的专属列"
+        },
+        "ar": {
+          "name": "أعمدة حلول الاحترار العالمي",
+          "description": "الأعمدة الخاصة بجدول حلول الاحترار العالمي"
+        }
+      }
     },
     {
       "name": "global warming solution columns solution",
       "from": "global warming solution columns",
       "verb": "has a",
-      "to": "solution"
+      "to": "solution",
+      "translations": {
+        "de": {
+          "name": "Spalte Lösung der Lösungen gegen die globale Erwärmung"
+        },
+        "it": {
+          "name": "colonna soluzione delle soluzioni al riscaldamento globale"
+        },
+        "fr": {
+          "name": "colonne solution des solutions au réchauffement climatique"
+        },
+        "es": {
+          "name": "columna solución de las soluciones al calentamiento global"
+        },
+        "zh": {
+          "name": "全球变暖解决方案的解决方案列"
+        },
+        "ar": {
+          "name": "عمود الحل لحلول الاحترار العالمي"
+        }
+      }
     },
     {
       "name": "global warming solution columns reduction potential",
       "from": "global warming solution columns",
       "verb": "has a",
-      "to": "reduction potential in gigatonne CO2-eq per year"
+      "to": "reduction potential in gigatonne CO2-eq per year",
+      "translations": {
+        "de": {
+          "name": "Spalte Reduktionspotenzial der Lösungen gegen die globale Erwärmung"
+        },
+        "it": {
+          "name": "colonna potenziale di riduzione delle soluzioni al riscaldamento globale"
+        },
+        "fr": {
+          "name": "colonne potentiel de réduction des solutions au réchauffement climatique"
+        },
+        "es": {
+          "name": "columna potencial de reducción de las soluciones al calentamiento global"
+        },
+        "zh": {
+          "name": "全球变暖解决方案的削减潜力列"
+        },
+        "ar": {
+          "name": "عمود إمكانية التخفيض لحلول الاحترار العالمي"
+        }
+      }
     },
     {
       "name": "global warming solution columns potential gain in EUR",
       "from": "global warming solution columns",
       "verb": "has a",
-      "to": "potential gain in EUR"
+      "to": "potential gain in EUR",
+      "translations": {
+        "de": {
+          "name": "Spalte potenzieller Gewinn in EUR der Lösungen gegen die globale Erwärmung"
+        },
+        "it": {
+          "name": "colonna guadagno potenziale in EUR delle soluzioni al riscaldamento globale"
+        },
+        "fr": {
+          "name": "colonne gain potentiel en EUR des solutions au réchauffement climatique"
+        },
+        "es": {
+          "name": "columna ganancia potencial en EUR de las soluciones al calentamiento global"
+        },
+        "zh": {
+          "name": "全球变暖解决方案的以 EUR 计潜在增益列"
+        },
+        "ar": {
+          "name": "عمود الكسب المحتمل بـ EUR لحلول الاحترار العالمي"
+        }
+      }
     },
     {
       "name": "global warming solution columns potential gain in htp",
       "from": "global warming solution columns",
       "verb": "has a",
-      "to": "potential gain in htp"
+      "to": "potential gain in htp",
+      "translations": {
+        "de": {
+          "name": "Spalte potenzieller Gewinn in htp der Lösungen gegen die globale Erwärmung"
+        },
+        "it": {
+          "name": "colonna guadagno potenziale in htp delle soluzioni al riscaldamento globale"
+        },
+        "fr": {
+          "name": "colonne gain potentiel en htp des solutions au réchauffement climatique"
+        },
+        "es": {
+          "name": "columna ganancia potencial en htp de las soluciones al calentamiento global"
+        },
+        "zh": {
+          "name": "全球变暖解决方案的以 htp 计潜在增益列"
+        },
+        "ar": {
+          "name": "عمود الكسب المحتمل بـ htp لحلول الاحترار العالمي"
+        }
+      }
     },
     {
       "name": "global warming solution columns initial effort",
       "from": "global warming solution columns",
       "verb": "has a",
-      "to": "initial effort in person year"
+      "to": "initial effort in person year",
+      "translations": {
+        "de": {
+          "name": "Spalte Anfangsaufwand der Lösungen gegen die globale Erwärmung"
+        },
+        "it": {
+          "name": "colonna sforzo iniziale delle soluzioni al riscaldamento globale"
+        },
+        "fr": {
+          "name": "colonne effort initial des solutions au réchauffement climatique"
+        },
+        "es": {
+          "name": "columna esfuerzo inicial de las soluciones al calentamiento global"
+        },
+        "zh": {
+          "name": "全球变暖解决方案的初始工作量列"
+        },
+        "ar": {
+          "name": "عمود الجهد الأولي لحلول الاحترار العالمي"
+        }
+      }
     },
     {
       "name": "global warming solution columns gain per effort in EUR",
       "from": "global warming solution columns",
       "verb": "has a",
-      "to": "gain per effort in EUR per person year"
+      "to": "gain per effort in EUR per person year",
+      "translations": {
+        "de": {
+          "name": "Spalte Gewinn pro Aufwand in EUR der Lösungen gegen die globale Erwärmung"
+        },
+        "it": {
+          "name": "colonna guadagno per sforzo in EUR delle soluzioni al riscaldamento globale"
+        },
+        "fr": {
+          "name": "colonne gain par effort en EUR des solutions au réchauffement climatique"
+        },
+        "es": {
+          "name": "columna ganancia por esfuerzo en EUR de las soluciones al calentamiento global"
+        },
+        "zh": {
+          "name": "全球变暖解决方案的以 EUR 计单位工作量增益列"
+        },
+        "ar": {
+          "name": "عمود الكسب لكل جهد بـ EUR لحلول الاحترار العالمي"
+        }
+      }
     },
     {
       "name": "global warming solution columns gain per effort in htp",
       "from": "global warming solution columns",
       "verb": "has a",
-      "to": "gain per effort in htp per person year"
+      "to": "gain per effort in htp per person year",
+      "translations": {
+        "de": {
+          "name": "Spalte Gewinn pro Aufwand in htp der Lösungen gegen die globale Erwärmung"
+        },
+        "it": {
+          "name": "colonna guadagno per sforzo in htp delle soluzioni al riscaldamento globale"
+        },
+        "fr": {
+          "name": "colonne gain par effort en htp des solutions au réchauffement climatique"
+        },
+        "es": {
+          "name": "columna ganancia por esfuerzo en htp de las soluciones al calentamiento global"
+        },
+        "zh": {
+          "name": "全球变暖解决方案的以 htp 计单位工作量增益列"
+        },
+        "ar": {
+          "name": "عمود الكسب لكل جهد بـ htp لحلول الاحترار العالمي"
+        }
+      }
     },
     {
       "from": "global warming solution columns reduction potential",
@@ -2014,13 +5039,59 @@
       "description": "the own default sorting of the table of the global warming solutions, the biggest gain per effort on top",
       "from": "global warming solution",
       "verb": "has a",
-      "to": "table sort"
+      "to": "table sort",
+      "translations": {
+        "de": {
+          "name": "Sortierung der Lösungen gegen die globale Erwärmung",
+          "description": "die eigene Standardsortierung der Tabelle der Lösungen gegen die globale Erwärmung, der größte Gewinn pro Aufwand oben"
+        },
+        "it": {
+          "name": "ordinamento delle soluzioni al riscaldamento globale",
+          "description": "l'ordinamento predefinito proprio della tabella delle soluzioni al riscaldamento globale, il guadagno per sforzo più grande in cima"
+        },
+        "fr": {
+          "name": "tri des solutions au réchauffement climatique",
+          "description": "le tri par défaut propre du tableau des solutions au réchauffement climatique, le plus grand gain par effort en haut"
+        },
+        "es": {
+          "name": "ordenación de las soluciones al calentamiento global",
+          "description": "la ordenación predeterminada propia de la tabla de las soluciones al calentamiento global, la mayor ganancia por esfuerzo arriba"
+        },
+        "zh": {
+          "name": "全球变暖解决方案排序",
+          "description": "全球变暖解决方案表格的专属默认排序，单位工作量增益最大的排在最上方"
+        },
+        "ar": {
+          "name": "فرز حلول الاحترار العالمي",
+          "description": "الفرز الافتراضي الخاص بجدول حلول الاحترار العالمي، مع أكبر كسب لكل جهد في الأعلى"
+        }
+      }
     },
     {
       "name": "global warming solution sort numeric descending of gain per effort",
       "from": "global warming solution sort",
       "verb": "has a",
-      "to": "numeric descending of gain per effort in EUR per person year"
+      "to": "numeric descending of gain per effort in EUR per person year",
+      "translations": {
+        "de": {
+          "name": "Sortierung der Lösungen gegen die globale Erwärmung numerisch absteigend nach Gewinn pro Aufwand"
+        },
+        "it": {
+          "name": "ordinamento delle soluzioni al riscaldamento globale numerico decrescente per guadagno per sforzo"
+        },
+        "fr": {
+          "name": "tri des solutions au réchauffement climatique numérique décroissant selon le gain par effort"
+        },
+        "es": {
+          "name": "ordenación de las soluciones al calentamiento global numérica descendente por ganancia por esfuerzo"
+        },
+        "zh": {
+          "name": "全球变暖解决方案按单位工作量增益数值降序排序"
+        },
+        "ar": {
+          "name": "فرز تنازلي رقمي لحلول الاحترار العالمي حسب الكسب لكل جهد"
+        }
+      }
     }
   ],
   "formulas": [
@@ -2028,106 +5099,502 @@
       "name": "USD to EUR per tonne",
       "expression": "\"EUR per tonne\" = \"USD per tonne\" / \"USD per EUR\"",
       "latex": "\\text{EUR per tonne} = \\frac{\\text{USD per tonne}}{\\text{USD per EUR}}",
-      "assigned_word": "USD per tonne"
+      "assigned_word": "USD per tonne",
+      "translations": {
+        "de": {
+          "name": "USD in EUR pro Tonne"
+        },
+        "it": {
+          "name": "da USD a EUR per tonnellata"
+        },
+        "fr": {
+          "name": "USD en EUR par tonne"
+        },
+        "es": {
+          "name": "de USD a EUR por tonelada"
+        },
+        "zh": {
+          "name": "每吨 USD 换算为 EUR"
+        },
+        "ar": {
+          "name": "تحويل USD إلى EUR لكل طن"
+        }
+      }
     },
     {
       "name": "health cost of carbon formula",
       "expression": "\"DALY per tonne\" = \"death per tonne\" * \"year per death\"",
       "latex": "\\text{DALY per tonne} = \\text{death per tonne} \\cdot \\text{year per death}",
-      "assigned_word": "death per tonne"
+      "assigned_word": "death per tonne",
+      "translations": {
+        "de": {
+          "name": "Formel für die Gesundheitskosten des Kohlenstoffs"
+        },
+        "it": {
+          "name": "formula del costo sanitario del carbonio"
+        },
+        "fr": {
+          "name": "formule du coût sanitaire du carbone"
+        },
+        "es": {
+          "name": "fórmula del coste sanitario del carbono"
+        },
+        "zh": {
+          "name": "碳的健康成本公式"
+        },
+        "ar": {
+          "name": "صيغة التكلفة الصحية للكربون"
+        }
+      }
     },
     {
       "name": "welfare cost of carbon formula",
       "expression": "\"htp per tonne\" = \"DALY per tonne\" * \"factor\"",
       "latex": "\\text{htp per tonne} = \\text{DALY per tonne} \\cdot \\text{factor}",
-      "assigned_word": "DALY per tonne"
+      "assigned_word": "DALY per tonne",
+      "translations": {
+        "de": {
+          "name": "Formel für die Wohlfahrtskosten des Kohlenstoffs"
+        },
+        "it": {
+          "name": "formula del costo di benessere del carbonio"
+        },
+        "fr": {
+          "name": "formule du coût en bien-être du carbone"
+        },
+        "es": {
+          "name": "fórmula del coste de bienestar del carbono"
+        },
+        "zh": {
+          "name": "碳的福祉成本公式"
+        },
+        "ar": {
+          "name": "صيغة تكلفة الرفاه للكربون"
+        }
+      }
     },
     {
       "name": "effective year formula",
       "expression": "\"effective year\" = \"ramp duration\" / 2 + \"plateau duration\"",
       "latex": "\\text{effective year} = \\frac{\\text{ramp duration}}{2} + \\text{plateau duration}",
-      "assigned_word": "ramp duration"
+      "assigned_word": "ramp duration",
+      "translations": {
+        "de": {
+          "name": "Formel für das effektive Jahr"
+        },
+        "it": {
+          "name": "formula dell'anno effettivo"
+        },
+        "fr": {
+          "name": "formule de l'année effective"
+        },
+        "es": {
+          "name": "fórmula del año efectivo"
+        },
+        "zh": {
+          "name": "有效年公式"
+        },
+        "ar": {
+          "name": "صيغة السنة الفعّالة"
+        }
+      }
     },
     {
       "name": "phase-out potential",
       "expression": "\"reduction potential\" = \"emission\" * \"phase-out share\"",
-      "assigned_word": "phase-out share"
+      "assigned_word": "phase-out share",
+      "translations": {
+        "de": {
+          "name": "Ausstiegspotenzial"
+        },
+        "it": {
+          "name": "potenziale di eliminazione graduale"
+        },
+        "fr": {
+          "name": "potentiel de sortie progressive"
+        },
+        "es": {
+          "name": "potencial de eliminación gradual"
+        },
+        "zh": {
+          "name": "逐步淘汰潜力"
+        },
+        "ar": {
+          "name": "إمكانية التخلص التدريجي"
+        }
+      }
     },
     {
       "name": "methane to CO2 equivalent",
       "expression": "\"gigatonne CO2-eq per year\" = \"megatonne per year\" * \"global warming potential\" / 1000",
       "latex": "\\text{gigatonne CO2-eq per year} = \\frac{\\text{megatonne per year} \\cdot \\text{global warming potential}}{1000}",
-      "assigned_word": "megatonne per year"
+      "assigned_word": "megatonne per year",
+      "translations": {
+        "de": {
+          "name": "Methan in CO2-Äquivalent"
+        },
+        "it": {
+          "name": "da metano a CO2 equivalente"
+        },
+        "fr": {
+          "name": "méthane en équivalent CO2"
+        },
+        "es": {
+          "name": "de metano a CO2 equivalente"
+        },
+        "zh": {
+          "name": "甲烷换算为CO2当量"
+        },
+        "ar": {
+          "name": "تحويل الميثان إلى مكافئ CO2"
+        }
+      }
     },
     {
       "name": "price reform potential formula",
       "expression": "\"price reform potential\" = \"emission\" * \"reduction share\"",
-      "assigned_word": "reduction share"
+      "assigned_word": "reduction share",
+      "translations": {
+        "de": {
+          "name": "Formel für das Preisreformpotenzial"
+        },
+        "it": {
+          "name": "formula del potenziale della riforma dei prezzi"
+        },
+        "fr": {
+          "name": "formule du potentiel de la réforme des prix"
+        },
+        "es": {
+          "name": "fórmula del potencial de la reforma de precios"
+        },
+        "zh": {
+          "name": "价格改革潜力公式"
+        },
+        "ar": {
+          "name": "صيغة إمكانية إصلاح الأسعار"
+        }
+      }
     },
     {
       "name": "attributed potential",
       "expression": "\"reduction potential\" = \"price reform potential\" * \"attribution share\"",
-      "assigned_word": "attribution share"
+      "assigned_word": "attribution share",
+      "translations": {
+        "de": {
+          "name": "zugerechnetes Potenzial"
+        },
+        "it": {
+          "name": "potenziale attribuito"
+        },
+        "fr": {
+          "name": "potentiel attribué"
+        },
+        "es": {
+          "name": "potencial atribuido"
+        },
+        "zh": {
+          "name": "归因潜力"
+        },
+        "ar": {
+          "name": "إمكانية معزوة"
+        }
+      }
     },
     {
       "name": "cumulative avoided emission",
       "expression": "\"avoided emission\" = \"reduction potential\" * \"effective year\"",
       "latex": "\\text{avoided emission} = \\text{reduction potential} \\cdot \\text{effective year}",
-      "assigned_word": "reduction potential"
+      "assigned_word": "reduction potential",
+      "translations": {
+        "de": {
+          "name": "kumulierte vermiedene Emission"
+        },
+        "it": {
+          "name": "emissione evitata cumulativa"
+        },
+        "fr": {
+          "name": "émission évitée cumulée"
+        },
+        "es": {
+          "name": "emisión evitada acumulada"
+        },
+        "zh": {
+          "name": "累计避免的排放量"
+        },
+        "ar": {
+          "name": "انبعاث متجنَّب تراكمي"
+        }
+      }
     },
     {
       "name": "monetary gain",
       "expression": "\"potential gain\" = \"avoided emission\" * \"EUR per tonne\" / 1000",
       "latex": "\\text{potential gain} = \\frac{\\text{avoided emission} \\cdot \\text{EUR per tonne}}{1000}",
-      "assigned_word": "avoided emission"
+      "assigned_word": "avoided emission",
+      "translations": {
+        "de": {
+          "name": "monetärer Gewinn"
+        },
+        "it": {
+          "name": "guadagno monetario"
+        },
+        "fr": {
+          "name": "gain monétaire"
+        },
+        "es": {
+          "name": "ganancia monetaria"
+        },
+        "zh": {
+          "name": "货币增益"
+        },
+        "ar": {
+          "name": "كسب نقدي"
+        }
+      }
     },
     {
       "name": "welfare gain",
       "expression": "\"potential gain\" = \"avoided emission\" * \"htp per tonne\"",
       "latex": "\\text{potential gain} = \\text{avoided emission} \\cdot \\text{htp per tonne}",
-      "assigned_word": "avoided emission"
+      "assigned_word": "avoided emission",
+      "translations": {
+        "de": {
+          "name": "Wohlfahrtsgewinn"
+        },
+        "it": {
+          "name": "guadagno di benessere"
+        },
+        "fr": {
+          "name": "gain de bien-être"
+        },
+        "es": {
+          "name": "ganancia de bienestar"
+        },
+        "zh": {
+          "name": "福祉增益"
+        },
+        "ar": {
+          "name": "كسب الرفاه"
+        }
+      }
     },
     {
       "name": "gain per effort formula",
       "expression": "\"gain per effort\" = \"potential gain\" * 1000 / \"initial effort\"",
       "latex": "\\text{gain per effort} = \\frac{\\text{potential gain} \\cdot 1000}{\\text{initial effort}}",
-      "assigned_word": "initial effort"
+      "assigned_word": "initial effort",
+      "translations": {
+        "de": {
+          "name": "Formel für den Gewinn pro Aufwand"
+        },
+        "it": {
+          "name": "formula del guadagno per sforzo"
+        },
+        "fr": {
+          "name": "formule du gain par effort"
+        },
+        "es": {
+          "name": "fórmula de la ganancia por esfuerzo"
+        },
+        "zh": {
+          "name": "单位工作量增益公式"
+        },
+        "ar": {
+          "name": "صيغة الكسب لكل جهد"
+        }
+      }
     }
   ],
   "sources": [
     {
       "name": "Rennert et al. 2022",
       "description": "Rennert K., Errickson F., Prest B.C. et al. (2022). Comprehensive evidence implies a higher social cost of CO2. Nature 610, 687-692",
-      "doi": "10.1038/s41586-022-05224-9"
+      "doi": "10.1038/s41586-022-05224-9",
+      "translations": {
+        "de": {
+          "name": "Rennert et al. 2022",
+          "description": "Rennert K., Errickson F., Prest B.C. et al. (2022). Comprehensive evidence implies a higher social cost of CO2. Nature 610, 687-692"
+        },
+        "it": {
+          "name": "Rennert et al. 2022",
+          "description": "Rennert K., Errickson F., Prest B.C. et al. (2022). Comprehensive evidence implies a higher social cost of CO2. Nature 610, 687-692"
+        },
+        "fr": {
+          "name": "Rennert et al. 2022",
+          "description": "Rennert K., Errickson F., Prest B.C. et al. (2022). Comprehensive evidence implies a higher social cost of CO2. Nature 610, 687-692"
+        },
+        "es": {
+          "name": "Rennert et al. 2022",
+          "description": "Rennert K., Errickson F., Prest B.C. et al. (2022). Comprehensive evidence implies a higher social cost of CO2. Nature 610, 687-692"
+        },
+        "zh": {
+          "name": "Rennert et al. 2022",
+          "description": "Rennert K., Errickson F., Prest B.C. 等（2022）。Comprehensive evidence implies a higher social cost of CO2。Nature 610, 687-692"
+        },
+        "ar": {
+          "name": "Rennert et al. 2022",
+          "description": "Rennert K., Errickson F., Prest B.C. وآخرون (2022). Comprehensive evidence implies a higher social cost of CO2. Nature 610, 687-692"
+        }
+      }
     },
     {
       "name": "Bressler 2021",
       "description": "Bressler R.D. (2021). The mortality cost of carbon. Nature Communications 12, 4467",
-      "doi": "10.1038/s41467-021-24487-w"
+      "doi": "10.1038/s41467-021-24487-w",
+      "translations": {
+        "de": {
+          "name": "Bressler 2021",
+          "description": "Bressler R.D. (2021). The mortality cost of carbon. Nature Communications 12, 4467"
+        },
+        "it": {
+          "name": "Bressler 2021",
+          "description": "Bressler R.D. (2021). The mortality cost of carbon. Nature Communications 12, 4467"
+        },
+        "fr": {
+          "name": "Bressler 2021",
+          "description": "Bressler R.D. (2021). The mortality cost of carbon. Nature Communications 12, 4467"
+        },
+        "es": {
+          "name": "Bressler 2021",
+          "description": "Bressler R.D. (2021). The mortality cost of carbon. Nature Communications 12, 4467"
+        },
+        "zh": {
+          "name": "Bressler 2021",
+          "description": "Bressler R.D. (2021). The mortality cost of carbon. Nature Communications 12, 4467"
+        },
+        "ar": {
+          "name": "Bressler 2021",
+          "description": "Bressler R.D. (2021). The mortality cost of carbon. Nature Communications 12, 4467"
+        }
+      }
     },
     {
       "name": "IPCC AR6 WG3 Chapter 12 SM",
       "description": "IPCC (2022). Climate Change 2022: Mitigation of Climate Change. Working Group III, Chapter 12 Supplementary Material, section 12.SM.1.3 Construction of Figure SPM.7",
       "doi": "10.1017/9781009157926",
-      "url": "https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Chapter12_SM.pdf"
+      "url": "https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Chapter12_SM.pdf",
+      "translations": {
+        "de": {
+          "name": "IPCC AR6 WG3 Chapter 12 SM",
+          "description": "IPCC (2022). Climate Change 2022: Mitigation of Climate Change. Arbeitsgruppe III, Kapitel 12, Supplementary Material, Abschnitt 12.SM.1.3 Construction of Figure SPM.7"
+        },
+        "it": {
+          "name": "IPCC AR6 WG3 Chapter 12 SM",
+          "description": "IPCC (2022). Climate Change 2022: Mitigation of Climate Change. Gruppo di lavoro III, capitolo 12, Supplementary Material, sezione 12.SM.1.3 Construction of Figure SPM.7"
+        },
+        "fr": {
+          "name": "IPCC AR6 WG3 Chapter 12 SM",
+          "description": "IPCC (2022). Climate Change 2022: Mitigation of Climate Change. Groupe de travail III, chapitre 12, Supplementary Material, section 12.SM.1.3 Construction of Figure SPM.7"
+        },
+        "es": {
+          "name": "IPCC AR6 WG3 Chapter 12 SM",
+          "description": "IPCC (2022). Climate Change 2022: Mitigation of Climate Change. Grupo de trabajo III, capítulo 12, Supplementary Material, sección 12.SM.1.3 Construction of Figure SPM.7"
+        },
+        "zh": {
+          "name": "IPCC AR6 WG3 Chapter 12 SM",
+          "description": "IPCC（2022）。Climate Change 2022: Mitigation of Climate Change。第三工作组，第12章 Supplementary Material，12.SM.1.3节 Construction of Figure SPM.7"
+        },
+        "ar": {
+          "name": "IPCC AR6 WG3 Chapter 12 SM",
+          "description": "IPCC (2022). Climate Change 2022: Mitigation of Climate Change. الفريق العامل الثالث، الفصل 12، Supplementary Material، القسم 12.SM.1.3 Construction of Figure SPM.7"
+        }
+      }
     },
     {
       "name": "IPCC AR6 WG3 Figure SPM.7",
       "description": "IPCC (2022). Summary for Policymakers, Working Group III, Figure SPM.7: Overview of mitigation options and their estimated ranges of costs and potentials in 2030",
       "doi": "10.1017/9781009157926.001",
-      "url": "https://www.ipcc.ch/report/ar6/wg3/figures/summary-for-policymakers/figure-spm-7/"
+      "url": "https://www.ipcc.ch/report/ar6/wg3/figures/summary-for-policymakers/figure-spm-7/",
+      "translations": {
+        "de": {
+          "name": "IPCC AR6 WG3 Figure SPM.7",
+          "description": "IPCC (2022). Summary for Policymakers, Arbeitsgruppe III, Abbildung SPM.7: Overview of mitigation options and their estimated ranges of costs and potentials in 2030"
+        },
+        "it": {
+          "name": "IPCC AR6 WG3 Figure SPM.7",
+          "description": "IPCC (2022). Summary for Policymakers, Gruppo di lavoro III, figura SPM.7: Overview of mitigation options and their estimated ranges of costs and potentials in 2030"
+        },
+        "fr": {
+          "name": "IPCC AR6 WG3 Figure SPM.7",
+          "description": "IPCC (2022). Summary for Policymakers, Groupe de travail III, figure SPM.7 : Overview of mitigation options and their estimated ranges of costs and potentials in 2030"
+        },
+        "es": {
+          "name": "IPCC AR6 WG3 Figure SPM.7",
+          "description": "IPCC (2022). Summary for Policymakers, Grupo de trabajo III, figura SPM.7: Overview of mitigation options and their estimated ranges of costs and potentials in 2030"
+        },
+        "zh": {
+          "name": "IPCC AR6 WG3 Figure SPM.7",
+          "description": "IPCC（2022）。Summary for Policymakers，第三工作组，图 SPM.7：Overview of mitigation options and their estimated ranges of costs and potentials in 2030"
+        },
+        "ar": {
+          "name": "IPCC AR6 WG3 Figure SPM.7",
+          "description": "IPCC (2022). Summary for Policymakers، الفريق العامل الثالث، الشكل SPM.7: Overview of mitigation options and their estimated ranges of costs and potentials in 2030"
+        }
+      }
     },
     {
       "name": "IPCC AR6 WG1 Chapter 7",
       "description": "Forster P. et al. (2021). The Earth's Energy Budget, Climate Feedbacks and Climate Sensitivity. In: Climate Change 2021: The Physical Science Basis, Working Group I, Chapter 7, Table 7.15",
       "doi": "10.1017/9781009157896",
-      "url": "https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-7/"
+      "url": "https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-7/",
+      "translations": {
+        "de": {
+          "name": "IPCC AR6 WG1 Chapter 7",
+          "description": "Forster P. et al. (2021). The Earth's Energy Budget, Climate Feedbacks and Climate Sensitivity. In: Climate Change 2021: The Physical Science Basis, Arbeitsgruppe I, Kapitel 7, Tabelle 7.15"
+        },
+        "it": {
+          "name": "IPCC AR6 WG1 Chapter 7",
+          "description": "Forster P. et al. (2021). The Earth's Energy Budget, Climate Feedbacks and Climate Sensitivity. In: Climate Change 2021: The Physical Science Basis, Gruppo di lavoro I, capitolo 7, tabella 7.15"
+        },
+        "fr": {
+          "name": "IPCC AR6 WG1 Chapter 7",
+          "description": "Forster P. et al. (2021). The Earth's Energy Budget, Climate Feedbacks and Climate Sensitivity. Dans : Climate Change 2021: The Physical Science Basis, Groupe de travail I, chapitre 7, tableau 7.15"
+        },
+        "es": {
+          "name": "IPCC AR6 WG1 Chapter 7",
+          "description": "Forster P. et al. (2021). The Earth's Energy Budget, Climate Feedbacks and Climate Sensitivity. En: Climate Change 2021: The Physical Science Basis, Grupo de trabajo I, capítulo 7, tabla 7.15"
+        },
+        "zh": {
+          "name": "IPCC AR6 WG1 Chapter 7",
+          "description": "Forster P. 等（2021）。The Earth's Energy Budget, Climate Feedbacks and Climate Sensitivity。载于：Climate Change 2021: The Physical Science Basis，第一工作组，第7章，表7.15"
+        },
+        "ar": {
+          "name": "IPCC AR6 WG1 Chapter 7",
+          "description": "Forster P. وآخرون (2021). The Earth's Energy Budget, Climate Feedbacks and Climate Sensitivity. في: Climate Change 2021: The Physical Science Basis، الفريق العامل الأول، الفصل 7، الجدول 7.15"
+        }
+      }
     },
     {
       "name": "Global Carbon Budget 2024",
       "description": "Friedlingstein P. et al. (2025). Global Carbon Budget 2024. Earth System Science Data 17, 965-1039; fossil CO2 by fuel type for 2023",
       "doi": "10.5194/essd-17-965-2025",
-      "url": "https://openclimatedata.net/emissions/global-carbon-budget/2024/global-budget/fossil-emissions"
+      "url": "https://openclimatedata.net/emissions/global-carbon-budget/2024/global-budget/fossil-emissions",
+      "translations": {
+        "de": {
+          "name": "Global Carbon Budget 2024",
+          "description": "Friedlingstein P. et al. (2025). Global Carbon Budget 2024. Earth System Science Data 17, 965-1039; fossiles CO2 nach Brennstoffart für 2023"
+        },
+        "it": {
+          "name": "Global Carbon Budget 2024",
+          "description": "Friedlingstein P. et al. (2025). Global Carbon Budget 2024. Earth System Science Data 17, 965-1039; CO2 fossile per tipo di combustibile per il 2023"
+        },
+        "fr": {
+          "name": "Global Carbon Budget 2024",
+          "description": "Friedlingstein P. et al. (2025). Global Carbon Budget 2024. Earth System Science Data 17, 965-1039 ; CO2 fossile par type de combustible pour 2023"
+        },
+        "es": {
+          "name": "Global Carbon Budget 2024",
+          "description": "Friedlingstein P. et al. (2025). Global Carbon Budget 2024. Earth System Science Data 17, 965-1039; CO2 fósil por tipo de combustible para 2023"
+        },
+        "zh": {
+          "name": "Global Carbon Budget 2024",
+          "description": "Friedlingstein P. 等（2025）。Global Carbon Budget 2024。Earth System Science Data 17, 965-1039；2023年按燃料类型划分的化石CO2"
+        },
+        "ar": {
+          "name": "Global Carbon Budget 2024",
+          "description": "Friedlingstein P. وآخرون (2025). Global Carbon Budget 2024. Earth System Science Data 17, 965-1039؛ CO2 الأحفوري حسب نوع الوقود لعام 2023"
+        }
+      }
     },
     {
       "name": "UNEP CCAC Global Methane Assessment 2021",
@@ -2136,7 +5603,33 @@
     {
       "name": "IMF WP 2023/169",
       "description": "Black S., Liu A.A., Parry I.W.H., Vernon N. (2023). IMF Fossil Fuel Subsidies Data: 2023 Update. IMF Working Paper 2023/169",
-      "url": "https://www.imf.org/en/publications/wp/issues/2023/08/22/imf-fossil-fuel-subsidies-data-2023-update-537281"
+      "url": "https://www.imf.org/en/publications/wp/issues/2023/08/22/imf-fossil-fuel-subsidies-data-2023-update-537281",
+      "translations": {
+        "de": {
+          "name": "IMF WP 2023/169",
+          "description": "Black S., Liu A.A., Parry I.W.H., Vernon N. (2023). IMF Fossil Fuel Subsidies Data: 2023 Update. IMF Working Paper 2023/169"
+        },
+        "it": {
+          "name": "IMF WP 2023/169",
+          "description": "Black S., Liu A.A., Parry I.W.H., Vernon N. (2023). IMF Fossil Fuel Subsidies Data: 2023 Update. IMF Working Paper 2023/169"
+        },
+        "fr": {
+          "name": "IMF WP 2023/169",
+          "description": "Black S., Liu A.A., Parry I.W.H., Vernon N. (2023). IMF Fossil Fuel Subsidies Data: 2023 Update. IMF Working Paper 2023/169"
+        },
+        "es": {
+          "name": "IMF WP 2023/169",
+          "description": "Black S., Liu A.A., Parry I.W.H., Vernon N. (2023). IMF Fossil Fuel Subsidies Data: 2023 Update. IMF Working Paper 2023/169"
+        },
+        "zh": {
+          "name": "IMF WP 2023/169",
+          "description": "Black S., Liu A.A., Parry I.W.H., Vernon N. (2023). IMF Fossil Fuel Subsidies Data: 2023 Update. IMF Working Paper 2023/169"
+        },
+        "ar": {
+          "name": "IMF WP 2023/169",
+          "description": "Black S., Liu A.A., Parry I.W.H., Vernon N. (2023). IMF Fossil Fuel Subsidies Data: 2023 Update. IMF Working Paper 2023/169"
+        }
+      }
     }
   ],
   "values": [

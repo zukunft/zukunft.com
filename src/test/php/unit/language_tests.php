@@ -82,6 +82,9 @@ use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use Zukunft\ZukunftCom\test\php\const\triple_names;
 use Zukunft\ZukunftCom\test\php\create\test_triples;
+use Zukunft\ZukunftCom\test\php\const\formula_names;
+use Zukunft\ZukunftCom\test\php\create\test_formulas;
+use Zukunft\ZukunftCom\main\php\shared\types\phrase_types;
 
 class language_tests
 {
@@ -632,6 +635,20 @@ class language_tests
         $test_name = 'a translated source name is checked only within the sources';
         $chk_classes = array_map(fn($chk) => $chk::class, new source($t->usr1)->translated_name_check_objects());
         $t->assert($test_name, $chk_classes, [source::class]);
+
+        // the word of a formula has the formula name, so the Italian "QALY (formula)" is free for "QALY (formula)"
+        $test_name = 'the word of a formula is no other object with the name of the formula';
+        $frm = new test_formulas($t)->formula();
+        $frm_wrd = new word($t->usr1);
+        $frm_wrd->set(word_names::MATH_ID, formula_names::SCALE_TO_SEC);
+        $frm_wrd->set_type(phrase_types::FORMULA_LINK, $msg);
+        $is_other = $frm->is_other_object_with_name($frm_wrd);
+        $t->assert_false($test_name, $is_other);
+        $msg->reset();
+        // negative: a normal word with the name is another object, so the name is not free
+        $test_name = 'a normal word is another object with the name of a formula';
+        $is_other = $frm->is_other_object_with_name(new test_words($t)->word());
+        $t->assert_true($test_name, $is_other);
 
         // a verb has no user rows, so its name in the language is the text of the translation file
         global $sys;

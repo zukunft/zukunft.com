@@ -41,10 +41,12 @@ include_once html_paths::HTML . 'html_base.php';
 include_once html_paths::HTML . 'pinned_pages.php';
 include_once html_paths::USER . 'user_message.php';
 
+use Zukunft\ZukunftCom\main\php\shared\const\files as files_shared;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
 use Zukunft\ZukunftCom\main\php\web\html\pinned_pages;
 use Zukunft\ZukunftCom\main\php\web\user\user_message;
+use Zukunft\ZukunftCom\test\php\const\files as test_files;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
 class pinned_pages_tests
@@ -100,6 +102,19 @@ class pinned_pages_tests
         $msg->reset();
         unlink($page_path);
         rmdir($folder);
+
+        $t->subheader($ts . 'config.yaml');
+        // e.g. a config.yaml with a merge conflict would else replace every start page by one without pinned views
+        $test_name = 'config.yaml has the pinned views of the start pages';
+        $found = $pin_pag->has_pinned_views(files_shared::CONFIG_YAML, $msg);
+        $t->assert_true($test_name, $found);
+        $msg->reset();
+        // negative: a yaml file without pinned views e.g. the tasks of the ansible role is reported with its name
+        $test_name = '... but a yaml file without them is reported';
+        $pin_pag->has_pinned_views(test_files::ANSIBLE_MAIN_TASKS, $msg);
+        $msg_text = $msg->text();
+        $t->assert_text_contains($test_name, $msg_text, test_files::ANSIBLE_MAIN_TASKS);
+        $msg->reset();
     }
 
 }

@@ -912,6 +912,10 @@ enum messages: string
     case FILE_REMOVE_FAILED = 'could not remove the file "'
         . self::VAR_START . self::VAR_FILE_NAME . self::VAR_END
         . '"';
+    // e.g. a config.yaml that cannot be parsed, so the static start pages are not replaced by pages without pinned views
+    case PINNED_VIEWS_NOT_FOUND = 'no pinned views found in the file "'
+        . self::VAR_START . self::VAR_FILE_NAME . self::VAR_END
+        . '"';
     case FORMULA_ID_MISSING = 'formula id is missing in the import message '
         . self::VAR_START . self::VAR_JSON_TEXT . self::VAR_END;
     case FORMULA_JSON_MISSING = 'formula JSON is missing in the import message '

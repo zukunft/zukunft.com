@@ -117,11 +117,57 @@
       "name": "solution"
     },
     {
-      "name": "hide"
+      "name": "hide",
+      "translations": {
+        "de": {
+          "name": "Ausblenden"
+        },
+        "it": {
+          "name": "occultamento"
+        },
+        "fr": {
+          "name": "masquage"
+        },
+        "es": {
+          "name": "ocultación"
+        },
+        "zh": {
+          "name": "隐藏"
+        },
+        "ar": {
+          "name": "إخفاء"
+        }
+      }
     },
     {
       "name": "click",
-      "description": "a press of a mouse button or a tap on a screen"
+      "description": "a press of a mouse button or a tap on a screen",
+      "translations": {
+        "de": {
+          "name": "Klick",
+          "description": "ein Druck auf eine Maustaste oder ein Tippen auf einen Bildschirm"
+        },
+        "it": {
+          "name": "clic",
+          "description": "una pressione di un tasto del mouse o un tocco su uno schermo"
+        },
+        "fr": {
+          "name": "clic",
+          "description": "une pression sur un bouton de la souris ou un appui sur un écran"
+        },
+        "es": {
+          "name": "clic",
+          "description": "una pulsación de un botón del ratón o un toque en una pantalla"
+        },
+        "zh": {
+          "name": "点击",
+          "description": "按一下鼠标按键或在屏幕上轻触一下"
+        },
+        "ar": {
+          "name": "نقرة",
+          "description": "ضغطة على زر الفأرة أو لمسة على شاشة"
+        }
+      }
     },
     {
       "name": "one"
@@ -224,7 +270,27 @@
       "name": "one-click",
       "from": "click",
       "verb": "kind of",
-      "to": "one"
+      "to": "one",
+      "translations": {
+        "de": {
+          "name": "Ein-Klick"
+        },
+        "it": {
+          "name": "un clic"
+        },
+        "fr": {
+          "name": "un clic"
+        },
+        "es": {
+          "name": "un clic"
+        },
+        "zh": {
+          "name": "一键"
+        },
+        "ar": {
+          "name": "نقرة واحدة"
+        }
+      }
     },
     {
       "name": "one-click hide",
@@ -236,6 +302,26 @@
         "de": {
           "name": "Ausblenden mit einem Klick",
           "description": "eine Schaltfläche, mit der Lesende einen Beitrag oder ein Konto mit einem Klick ausblenden, damit sich emotionale Inhalte weniger weit verbreiten (siehe fermi_internet_pro_contra.json)"
+        },
+        "it": {
+          "name": "occultamento con un clic",
+          "description": "un pulsante che permette a chi legge di nascondere un post o un account con un clic, in modo che i contenuti emotivi si diffondano meno lontano (vedi fermi_internet_pro_contra.json)"
+        },
+        "fr": {
+          "name": "masquage en un clic",
+          "description": "un bouton qui permet à un lecteur de masquer une publication ou un compte en un clic, afin que les contenus émotionnels se propagent moins loin (voir fermi_internet_pro_contra.json)"
+        },
+        "es": {
+          "name": "ocultación con un clic",
+          "description": "un botón que permite a un lector ocultar una publicación o una cuenta con un clic, para que el contenido emocional se difunda menos lejos (véase fermi_internet_pro_contra.json)"
+        },
+        "zh": {
+          "name": "一键隐藏",
+          "description": "一个按钮，让读者一键隐藏一条帖子或一个账户，使情绪化内容传播得没那么远（见 fermi_internet_pro_contra.json）"
+        },
+        "ar": {
+          "name": "الإخفاء بنقرة واحدة",
+          "description": "زر يتيح للقارئ إخفاء منشور أو حساب بنقرة واحدة، حتى ينتشر المحتوى العاطفي على نطاق أضيق (انظر fermi_internet_pro_contra.json)"
         }
       }
     },
@@ -243,7 +329,27 @@
       "from": "one-click hide",
       "verb": "is a",
       "to": "solution",
-      "description": "one-click hide is the populism solution with the biggest gain, so the start page ranking names it as the solution of populism; it is the leading measure of the solution avoid wrong decisions"
+      "description": "one-click hide is the populism solution with the biggest gain, so the start page ranking names it as the solution of populism; it is the leading measure of the solution avoid wrong decisions",
+      "translations": {
+        "de": {
+          "description": "Ausblenden mit einem Klick ist die Lösung des Populismus mit dem größten Gewinn, deshalb nennt die Rangfolge der Startseite es als die Lösung des Populismus; es ist die wichtigste Maßnahme der Lösung falsche Entscheidungen vermeiden"
+        },
+        "it": {
+          "description": "l'occultamento con un clic è la soluzione del populismo con il guadagno maggiore, perciò la classifica della pagina iniziale la indica come la soluzione del populismo; è la misura principale della soluzione evitare decisioni sbagliate"
+        },
+        "fr": {
+          "description": "le masquage en un clic est la solution du populisme au gain le plus élevé, c'est pourquoi le classement de la page d'accueil le cite comme la solution du populisme ; c'est la mesure principale de la solution éviter les décisions erronées"
+        },
+        "es": {
+          "description": "la ocultación con un clic es la solución del populismo con la mayor ganancia, por lo que la clasificación de la página de inicio la nombra como la solución del populismo; es la medida principal de la solución evitar decisiones erróneas"
+        },
+        "zh": {
+          "description": "一键隐藏是民粹主义增益最大的解决方案，因此首页排名将其列为民粹主义的解决方案；它是避免错误决策这一解决方案的首要措施"
+        },
+        "ar": {
+          "description": "الإخفاء بنقرة واحدة هو حل الشعبوية ذو الكسب الأكبر، ولذلك يذكره تصنيف الصفحة الرئيسية بوصفه حل الشعبوية؛ وهو الإجراء الرئيسي للحل «تجنب القرارات الخاطئة»"
+        }
+      }
     },
     {
       "name": "trillion EUR",
@@ -299,7 +405,33 @@
       "description": "the share of the world htp that the gain of a problem uses",
       "from": "share",
       "verb": "kind of",
-      "to": "gain"
+      "to": "gain",
+      "translations": {
+        "de": {
+          "name": "Gewinnanteil",
+          "description": "der Anteil an den htp der Welt, den der Gewinn eines Problems nutzt"
+        },
+        "it": {
+          "name": "quota di guadagno",
+          "description": "la quota degli htp mondiali che il guadagno di un problema utilizza"
+        },
+        "fr": {
+          "name": "quote-part du gain",
+          "description": "la part des htp mondiaux que le gain d'un problème utilise"
+        },
+        "es": {
+          "name": "cuota de ganancia",
+          "description": "la proporción de los htp mundiales que utiliza la ganancia de un problema"
+        },
+        "zh": {
+          "name": "增益份额",
+          "description": "某个问题的增益所占用的世界 htp 的份额"
+        },
+        "ar": {
+          "name": "حصة الكسب",
+          "description": "حصة htp العالمية التي يستخدمها كسب مشكلة ما"
+        }
+      }
     }
   ],
   "formulas": [
@@ -329,7 +461,33 @@
       "description": "the share of the potential loss that one-click hide avoids as the leading measure of the solution avoid wrong decisions, the GDP gain of the solution divided by the measured GDP decline of the problem; the decline is negative, because it is a loss, while the avoided share of the loss is stated positive",
       "expression": "\"loss reduction\",\"percent\" = 0 - \"one-click hide\",\"GDP\",\"annual\" / \"decline\",\"15-year\"",
       "latex": "r = -\\frac{s}{d}",
-      "assigned_word": "decline"
+      "assigned_word": "decline",
+      "translations": {
+        "de": {
+          "name": "Verlustreduktion durch Ausblenden mit einem Klick",
+          "description": "der Anteil des potenziellen Verlusts, den das Ausblenden mit einem Klick als wichtigste Maßnahme der Lösung falsche Entscheidungen vermeiden verhindert, der BIP-Gewinn der Lösung geteilt durch den gemessenen BIP-Rückgang des Problems; der Rückgang ist negativ, weil er ein Verlust ist, während der vermiedene Anteil des Verlusts positiv angegeben wird"
+        },
+        "it": {
+          "name": "riduzione della perdita tramite occultamento con un clic",
+          "description": "la quota della perdita potenziale che l'occultamento con un clic evita come misura principale della soluzione evitare decisioni sbagliate, il guadagno di PIL della soluzione diviso per il calo del PIL misurato del problema; il calo è negativo, perché è una perdita, mentre la quota evitata della perdita è indicata come positiva"
+        },
+        "fr": {
+          "name": "réduction de la perte par le masquage en un clic",
+          "description": "la part de la perte potentielle que le masquage en un clic évite en tant que mesure principale de la solution éviter les décisions erronées, le gain de PIB de la solution divisé par la baisse mesurée du PIB du problème ; la baisse est négative, car c'est une perte, tandis que la part évitée de la perte est indiquée positive"
+        },
+        "es": {
+          "name": "reducción de la pérdida mediante la ocultación con un clic",
+          "description": "la proporción de la pérdida potencial que la ocultación con un clic evita como medida principal de la solución evitar decisiones erróneas, la ganancia de PIB de la solución dividida por el descenso medido del PIB del problema; el descenso es negativo, porque es una pérdida, mientras que la proporción evitada de la pérdida se indica como positiva"
+        },
+        "zh": {
+          "name": "通过一键隐藏实现的损失削减",
+          "description": "一键隐藏作为避免错误决策这一解决方案的首要措施所避免的潜在损失份额，即该解决方案的国内生产总值增益除以所测得的该问题的国内生产总值下降；下降为负值，因为它是损失，而所避免的损失份额以正值表示"
+        },
+        "ar": {
+          "name": "تخفيض الخسارة عبر الإخفاء بنقرة واحدة",
+          "description": "حصة الخسارة المحتملة التي يتجنبها الإخفاء بنقرة واحدة بوصفه الإجراء الرئيسي للحل «تجنب القرارات الخاطئة»، أي كسب الناتج المحلي الإجمالي للحل مقسومًا على تراجع الناتج المحلي الإجمالي المقيس للمشكلة؛ والتراجع سالب لأنه خسارة، بينما تُذكر الحصة المتجنبة من الخسارة موجبة"
+        }
+      }
     },
     {
       "name": "long run damage share of the GDP",
@@ -357,7 +515,33 @@
       "description": "the happy time points that a solution saves, the world htp multiplied by the share of them that the problem costs, by the share of that loss which the solution avoids and by the gain share of the problem, which is 1 for every problem; the result is stated positive, because it is a gain",
       "expression": "\"potential gain\",\"billion\",\"htp\" = 0 - \"potential loss\",\"percent htp\" * \"world\",\"htp\",\"billion\" * \"loss reduction\",\"percent\" * \"gain share\",\"factor\"",
       "latex": "G = -d_{htp} \\cdot HTP_{world} \\cdot r \\cdot k",
-      "assigned_word": "loss reduction"
+      "assigned_word": "loss reduction",
+      "translations": {
+        "de": {
+          "name": "vermiedener Wohlfahrtsverlust mit einem Gewinnfaktor",
+          "description": "die zeitgewichteten Glückspunkte, die eine Lösung einspart, die htp der Welt multipliziert mit dem Anteil davon, den das Problem kostet, mit dem Anteil dieses Verlusts, den die Lösung vermeidet, und mit dem Gewinnanteil des Problems, der für jedes Problem 1 ist; das Ergebnis wird positiv angegeben, weil es ein Gewinn ist"
+        },
+        "it": {
+          "name": "perdita di benessere evitata con un fattore di guadagno",
+          "description": "i punti felicità ponderati nel tempo che una soluzione risparmia, gli htp mondiali moltiplicati per la quota di essi che il problema costa, per la quota di tale perdita che la soluzione evita e per la quota di guadagno del problema, che è 1 per ogni problema; il risultato è indicato come positivo, perché è un guadagno"
+        },
+        "fr": {
+          "name": "perte de bien-être évitée avec un facteur de gain",
+          "description": "les points de bonheur pondérés par le temps qu'une solution épargne, les htp mondiaux multipliés par la part de ceux-ci que coûte le problème, par la part de cette perte que la solution évite et par la quote-part du gain du problème, qui vaut 1 pour chaque problème ; le résultat est indiqué positif, car c'est un gain"
+        },
+        "es": {
+          "name": "pérdida de bienestar evitada con un factor de ganancia",
+          "description": "los puntos de felicidad ponderados por el tiempo que ahorra una solución, los htp mundiales multiplicados por la proporción de ellos que cuesta el problema, por la proporción de esa pérdida que evita la solución y por la cuota de ganancia del problema, que es 1 para cada problema; el resultado se indica como positivo, porque es una ganancia"
+        },
+        "zh": {
+          "name": "带增益系数的已避免福利损失",
+          "description": "一个解决方案所节省的时间加权快乐点数，即世界 htp 乘以该问题所造成的份额、乘以该解决方案所避免的这部分损失的份额，再乘以该问题的增益份额，该份额对每个问题均为 1；结果以正值表示，因为它是增益"
+        },
+        "ar": {
+          "name": "خسارة الرفاه المتجنبة مع عامل كسب",
+          "description": "نقاط السعادة المرجحة زمنيا التي يوفرها حل ما، أي htp العالمية مضروبة في حصتها التي تكلفها المشكلة، وفي حصة تلك الخسارة التي يتجنبها الحل، وفي حصة الكسب للمشكلة، وهي 1 لكل مشكلة؛ وتُذكر النتيجة موجبة لأنها كسب"
+        }
+      }
     },
     {
       "name": "avoided loss in trillion EUR",

@@ -10,7 +10,33 @@
   "words": [
     {
       "name": "propagation",
-      "description": "the spreading of an effect from its source, e.g. of the uncertainty of the inputs to the result of a calculation"
+      "description": "the spreading of an effect from its source, e.g. of the uncertainty of the inputs to the result of a calculation",
+      "translations": {
+        "de": {
+          "name": "Fortpflanzung",
+          "description": "die Ausbreitung einer Wirkung von ihrer Quelle aus, z. B. der Unsicherheit der Eingangsgrößen auf das Ergebnis einer Berechnung"
+        },
+        "it": {
+          "name": "propagazione",
+          "description": "la diffusione di un effetto dalla sua origine, ad es. dell'incertezza delle grandezze d'ingresso al risultato di un calcolo"
+        },
+        "fr": {
+          "name": "propagation",
+          "description": "la diffusion d'un effet à partir de sa source, p. ex. de l'incertitude des grandeurs d'entrée vers le résultat d'un calcul"
+        },
+        "es": {
+          "name": "propagación",
+          "description": "la difusión de un efecto desde su origen, p. ej., de la incertidumbre de las magnitudes de entrada al resultado de un cálculo"
+        },
+        "zh": {
+          "name": "传播",
+          "description": "某种影响从其来源向外扩散，例如输入量的不确定性传递到计算结果"
+        },
+        "ar": {
+          "name": "انتشار الأثر",
+          "description": "انتقال أثر ما من مصدره، مثل انتقال عدم اليقين في المُدخَلات إلى نتيجة عملية حسابية"
+        }
+      }
     },
     {
       "name": "uncertainty",
@@ -20,7 +46,33 @@
           "name": "Uncertainty",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Unsicherheit",
+          "description": "epistemische Situationen mit unvollständigen oder unbekannten Informationen, bei Messungen der Bereich, in dem der wahre Wert erwartet wird"
+        },
+        "it": {
+          "name": "incertezza",
+          "description": "situazioni epistemiche che comportano informazioni imperfette o sconosciute, nelle misurazioni l'intervallo in cui si attende il valore vero"
+        },
+        "fr": {
+          "name": "incertitude",
+          "description": "situations épistémiques impliquant des informations imparfaites ou inconnues, dans les mesures l'intervalle dans lequel on s'attend à trouver la valeur vraie"
+        },
+        "es": {
+          "name": "incertidumbre",
+          "description": "situaciones epistémicas que implican información imperfecta o desconocida, en las mediciones el intervalo en el que se espera el valor verdadero"
+        },
+        "zh": {
+          "name": "不确定性",
+          "description": "涉及不完整或未知信息的认知状况，在测量中指预期真值所在的范围"
+        },
+        "ar": {
+          "name": "عدم اليقين",
+          "description": "حالات معرفية تنطوي على معلومات ناقصة أو مجهولة، وفي القياسات هي النطاق الذي يُتوقع أن تقع فيه القيمة الحقيقية"
+        }
+      }
     },
     {
       "name": "statistics",
@@ -58,7 +110,33 @@
           "name": "Covariance",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kovarianz",
+          "description": "In der Wahrscheinlichkeitstheorie und Statistik ist die Kovarianz ein Maß für die gemeinsame Variabilität zweier Zufallsvariablen."
+        },
+        "it": {
+          "name": "covarianza",
+          "description": "Nella teoria della probabilità e in statistica, la covarianza è una misura della variabilità congiunta di due variabili casuali."
+        },
+        "fr": {
+          "name": "covariance",
+          "description": "En théorie des probabilités et en statistique, la covariance est une mesure de la variabilité conjointe de deux variables aléatoires."
+        },
+        "es": {
+          "name": "covarianza",
+          "description": "En teoría de la probabilidad y estadística, la covarianza es una medida de la variabilidad conjunta de dos variables aleatorias."
+        },
+        "zh": {
+          "name": "协方差",
+          "description": "在概率论和统计学中，协方差是衡量两个随机变量联合变异程度的指标。"
+        },
+        "ar": {
+          "name": "تغاير",
+          "description": "في نظرية الاحتمالات والإحصاء، التغاير مقياس للتباين المشترك بين متغيرين عشوائيين."
+        }
+      }
     },
     {
       "name": "correlation",
@@ -68,7 +146,33 @@
           "name": "Correlation",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Korrelation",
+          "description": "In der Statistik ist Korrelation oder Abhängigkeit jede statistische Beziehung, ob kausal oder nicht, zwischen zwei Zufallsvariablen."
+        },
+        "it": {
+          "name": "correlazione",
+          "description": "In statistica, la correlazione o dipendenza è qualsiasi relazione statistica, causale o no, tra due variabili casuali."
+        },
+        "fr": {
+          "name": "corrélation",
+          "description": "En statistique, la corrélation ou dépendance est toute relation statistique, causale ou non, entre deux variables aléatoires."
+        },
+        "es": {
+          "name": "correlación",
+          "description": "En estadística, la correlación o dependencia es cualquier relación estadística, causal o no, entre dos variables aleatorias."
+        },
+        "zh": {
+          "name": "相关性",
+          "description": "在统计学中，相关性或依赖性是指两个随机变量之间的任何统计关系，无论是否为因果关系。"
+        },
+        "ar": {
+          "name": "ارتباط",
+          "description": "في الإحصاء، الارتباط أو الاعتماد هو أي علاقة إحصائية، سببية كانت أم لا، بين متغيرين عشوائيين."
+        }
+      }
     },
     {
       "name": "coefficient",
@@ -95,7 +199,33 @@
     },
     {
       "name": "sigma",
-      "description": "the symbol of the standard deviation of a quantity"
+      "description": "the symbol of the standard deviation of a quantity",
+      "translations": {
+        "de": {
+          "name": "Sigma",
+          "description": "das Symbol der Standardabweichung einer Größe"
+        },
+        "it": {
+          "name": "sigma",
+          "description": "il simbolo della deviazione standard di una grandezza"
+        },
+        "fr": {
+          "name": "sigma",
+          "description": "le symbole de l'écart type d'une grandeur"
+        },
+        "es": {
+          "name": "sigma",
+          "description": "el símbolo de la desviación estándar de una magnitud"
+        },
+        "zh": {
+          "name": "sigma",
+          "description": "表示某一量的标准差的符号"
+        },
+        "ar": {
+          "name": "sigma",
+          "description": "رمز الانحراف المعياري لكمية ما"
+        }
+      }
     },
     {
       "name": "linear",
@@ -105,11 +235,63 @@
           "name": "Linearity",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "linear",
+          "description": "auf eine Gerade oder eine Funktion ersten Grades bezogen"
+        },
+        "it": {
+          "name": "lineare",
+          "description": "relativo a una retta o a una funzione di primo grado"
+        },
+        "fr": {
+          "name": "linéaire",
+          "description": "relatif à une droite ou à une fonction du premier degré"
+        },
+        "es": {
+          "name": "lineal",
+          "description": "relativo a una recta o a una función de primer grado"
+        },
+        "zh": {
+          "name": "线性",
+          "description": "与直线或一次函数有关的"
+        },
+        "ar": {
+          "name": "خطي",
+          "description": "متعلق بخط مستقيم أو بدالة من الدرجة الأولى"
+        }
+      }
     },
     {
       "name": "combination",
-      "description": "an expression built from a set of terms, e.g. by adding each term multiplied by a coefficient"
+      "description": "an expression built from a set of terms, e.g. by adding each term multiplied by a coefficient",
+      "translations": {
+        "de": {
+          "name": "Kombination",
+          "description": "ein Ausdruck, der aus einer Menge von Termen gebildet wird, z. B. indem jeder mit einem Koeffizienten multiplizierte Term addiert wird"
+        },
+        "it": {
+          "name": "combinazione",
+          "description": "un'espressione costruita a partire da un insieme di termini, ad es. sommando ciascun termine moltiplicato per un coefficiente"
+        },
+        "fr": {
+          "name": "combinaison",
+          "description": "une expression construite à partir d'un ensemble de termes, p. ex. en additionnant chaque terme multiplié par un coefficient"
+        },
+        "es": {
+          "name": "combinación",
+          "description": "una expresión construida a partir de un conjunto de términos, p. ej., sumando cada término multiplicado por un coeficiente"
+        },
+        "zh": {
+          "name": "组合",
+          "description": "由一组项构成的表达式，例如将每一项乘以一个系数后相加"
+        },
+        "ar": {
+          "name": "تركيب",
+          "description": "تعبير مبني من مجموعة من الحدود، مثلًا بجمع كل حد مضروبًا في معامل"
+        }
+      }
     },
     {
       "name": "scaling",
@@ -117,18 +299,96 @@
     },
     {
       "name": "sum",
-      "description": "the result of adding two or more numbers"
+      "description": "the result of adding two or more numbers",
+      "translations": {
+        "de": {
+          "name": "Summe",
+          "description": "das Ergebnis der Addition von zwei oder mehr Zahlen"
+        },
+        "it": {
+          "name": "somma",
+          "description": "il risultato dell'addizione di due o più numeri"
+        },
+        "fr": {
+          "name": "somme",
+          "description": "le résultat de l'addition de deux nombres ou plus"
+        },
+        "es": {
+          "name": "suma",
+          "description": "el resultado de sumar dos o más números"
+        },
+        "zh": {
+          "name": "总和",
+          "description": "两个或多个数相加的结果"
+        },
+        "ar": {
+          "name": "مجموع",
+          "description": "ناتج جمع عددين أو أكثر"
+        }
+      }
     },
     {
       "name": "difference",
-      "description": "arithmetic difference between two values"
+      "description": "arithmetic difference between two values",
+      "translations": {
+        "de": {
+          "name": "Differenz",
+          "description": "arithmetische Differenz zwischen zwei Werten"
+        },
+        "it": {
+          "name": "differenza",
+          "description": "differenza aritmetica tra due valori"
+        },
+        "fr": {
+          "name": "différence",
+          "description": "différence arithmétique entre deux valeurs"
+        },
+        "es": {
+          "name": "diferencia",
+          "description": "diferencia aritmética entre dos valores"
+        },
+        "zh": {
+          "name": "差值",
+          "description": "两个值之间的算术差"
+        },
+        "ar": {
+          "name": "فرق",
+          "description": "الفرق الحسابي بين قيمتين"
+        }
+      }
     },
     {
       "name": "product"
     },
     {
       "name": "quotient",
-      "description": "the result of dividing one number by another"
+      "description": "the result of dividing one number by another",
+      "translations": {
+        "de": {
+          "name": "Quotient",
+          "description": "das Ergebnis der Division einer Zahl durch eine andere"
+        },
+        "it": {
+          "name": "quoziente",
+          "description": "il risultato della divisione di un numero per un altro"
+        },
+        "fr": {
+          "name": "quotient",
+          "description": "le résultat de la division d'un nombre par un autre"
+        },
+        "es": {
+          "name": "cociente",
+          "description": "el resultado de dividir un número entre otro"
+        },
+        "zh": {
+          "name": "商",
+          "description": "一个数除以另一个数的结果"
+        },
+        "ar": {
+          "name": "خارج القسمة",
+          "description": "ناتج قسمة عدد على عدد آخر"
+        }
+      }
     },
     {
       "name": "power"
@@ -141,7 +401,33 @@
           "name": "Exponential_function",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Exponentialfunktion",
+          "description": "eine Funktion, in der die Variable der Exponent ist"
+        },
+        "it": {
+          "name": "esponenziale",
+          "description": "una funzione in cui la variabile è l'esponente"
+        },
+        "fr": {
+          "name": "exponentielle",
+          "description": "une fonction dans laquelle la variable est l'exposant"
+        },
+        "es": {
+          "name": "exponencial",
+          "description": "una función en la que la variable es el exponente"
+        },
+        "zh": {
+          "name": "指数函数",
+          "description": "变量为指数的函数"
+        },
+        "ar": {
+          "name": "دالة أسية",
+          "description": "دالة يكون فيها المتغير هو الأس"
+        }
+      }
     },
     {
       "name": "logarithm",
@@ -151,7 +437,33 @@
           "name": "Logarithm",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Logarithmus",
+          "description": "die Umkehrfunktion der Potenzierung, der Exponent, mit dem eine Basis potenziert werden muss, um eine Zahl zu ergeben"
+        },
+        "it": {
+          "name": "logaritmo",
+          "description": "la funzione inversa dell'elevamento a potenza, l'esponente a cui si deve elevare una base per ottenere un numero"
+        },
+        "fr": {
+          "name": "logarithme",
+          "description": "la fonction réciproque de l'exponentiation, l'exposant auquel il faut élever une base pour obtenir un nombre"
+        },
+        "es": {
+          "name": "logaritmo",
+          "description": "la función inversa de la potenciación, el exponente al que hay que elevar una base para obtener un número"
+        },
+        "zh": {
+          "name": "对数",
+          "description": "幂运算的反函数，即为得到某个数，底数所需乘方的指数"
+        },
+        "ar": {
+          "name": "لوغاريتم",
+          "description": "الدالة العكسية للرفع إلى قوة، أي الأس الذي يجب رفع الأساس إليه للحصول على عدد ما"
+        }
+      }
     },
     {
       "name": "Goodman",
@@ -161,7 +473,33 @@
           "name": "Leo_Goodman",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Goodman",
+          "description": "US-amerikanischer Statistiker, nach dem die exakte Varianz eines Produkts zweier unabhängiger Zufallsvariablen benannt ist"
+        },
+        "it": {
+          "name": "Goodman",
+          "description": "statistico statunitense da cui prende il nome la varianza esatta del prodotto di due variabili casuali indipendenti"
+        },
+        "fr": {
+          "name": "Goodman",
+          "description": "statisticien américain qui a donné son nom à la variance exacte d'un produit de deux variables aléatoires indépendantes"
+        },
+        "es": {
+          "name": "Goodman",
+          "description": "estadístico estadounidense que da nombre a la varianza exacta de un producto de dos variables aleatorias independientes"
+        },
+        "zh": {
+          "name": "古德曼",
+          "description": "美国统计学家，两个独立随机变量乘积的精确方差以其命名"
+        },
+        "ar": {
+          "name": "غودمان",
+          "description": "إحصائي أمريكي سُمّي باسمه التباين الدقيق لحاصل ضرب متغيرين عشوائيين مستقلين"
+        }
+      }
     },
     {
       "name": "assumed"
@@ -170,22 +508,134 @@
       "name": "x"
     },
     {
-      "name": "y"
+      "name": "y",
+      "translations": {
+        "de": {
+          "name": "y",
+          "description": "stereotaktische y-Koordinate"
+        },
+        "it": {
+          "name": "y",
+          "description": "coordinata stereotassica y"
+        },
+        "fr": {
+          "name": "y",
+          "description": "coordonnée stéréotaxique y"
+        },
+        "es": {
+          "name": "y (variable)",
+          "description": "coordenada estereotáctica y"
+        },
+        "zh": {
+          "name": "y",
+          "description": "立体定向坐标 y"
+        },
+        "ar": {
+          "name": "y",
+          "description": "الإحداثي y في التوضيع التجسيمي"
+        }
+      }
     },
     {
-      "name": "f"
+      "name": "f",
+      "translations": {
+        "de": {
+          "name": "f"
+        },
+        "it": {
+          "name": "f"
+        },
+        "fr": {
+          "name": "f"
+        },
+        "es": {
+          "name": "f"
+        },
+        "zh": {
+          "name": "f"
+        },
+        "ar": {
+          "name": "f"
+        }
+      }
     },
     {
-      "name": "a"
+      "name": "a",
+      "translations": {
+        "de": {
+          "name": "a"
+        },
+        "it": {
+          "name": "a (variabile)"
+        },
+        "fr": {
+          "name": "a"
+        },
+        "es": {
+          "name": "a (variable)"
+        },
+        "zh": {
+          "name": "a"
+        },
+        "ar": {
+          "name": "a"
+        }
+      }
     },
     {
       "name": "b"
     },
     {
-      "name": "n"
+      "name": "n",
+      "translations": {
+        "de": {
+          "name": "n"
+        },
+        "it": {
+          "name": "n"
+        },
+        "fr": {
+          "name": "n"
+        },
+        "es": {
+          "name": "n"
+        },
+        "zh": {
+          "name": "n"
+        },
+        "ar": {
+          "name": "n"
+        }
+      }
     },
     {
-      "name": "i"
+      "name": "i",
+      "translations": {
+        "de": {
+          "name": "i",
+          "description": "Die imaginäre Einheit i ist durch ihre Eigenschaft i² = −1 definiert."
+        },
+        "it": {
+          "name": "i",
+          "description": "L'unità immaginaria i è definita dalla sua proprietà che i² = −1."
+        },
+        "fr": {
+          "name": "i",
+          "description": "L'unité imaginaire i est définie par sa propriété i² = −1."
+        },
+        "es": {
+          "name": "i",
+          "description": "La unidad imaginaria i se define por su propiedad de que i² = −1."
+        },
+        "zh": {
+          "name": "i",
+          "description": "虚数单位 i 由其性质 i² = −1 定义。"
+        },
+        "ar": {
+          "name": "i",
+          "description": "تُعرَّف الوحدة التخيلية i بخاصيتها أن i² = −1."
+        }
+      }
     }
   ],
   "triples": [
@@ -199,7 +649,27 @@
           "name": "Propagation_of_uncertainty",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "description": "die Auswirkung der Unsicherheiten der Eingangsgrößen auf die Unsicherheit einer Funktion dieser Eingangsgrößen"
+        },
+        "it": {
+          "description": "l'effetto delle incertezze delle grandezze d'ingresso sull'incertezza di una funzione di queste grandezze d'ingresso"
+        },
+        "fr": {
+          "description": "l'effet des incertitudes des grandeurs d'entrée sur l'incertitude d'une fonction de ces grandeurs d'entrée"
+        },
+        "es": {
+          "description": "el efecto de las incertidumbres de las magnitudes de entrada sobre la incertidumbre de una función de dichas magnitudes de entrada"
+        },
+        "zh": {
+          "description": "输入量的不确定性对这些输入量的函数的不确定性的影响"
+        },
+        "ar": {
+          "description": "أثر حالات عدم اليقين في المُدخَلات على عدم اليقين في دالة لهذه المُدخَلات"
+        }
+      }
     },
     {
       "from": "propagation of uncertainty",
@@ -233,7 +703,33 @@
           "name": "Linear_combination",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Linearkombination",
+          "description": "ein Ausdruck, der aus einer Menge von Termen gebildet wird, indem jeder Term mit einem Koeffizienten multipliziert und die Ergebnisse addiert werden"
+        },
+        "it": {
+          "name": "combinazione lineare",
+          "description": "un'espressione costruita a partire da un insieme di termini moltiplicando ciascun termine per un coefficiente e sommando i risultati"
+        },
+        "fr": {
+          "name": "combinaison linéaire",
+          "description": "une expression construite à partir d'un ensemble de termes en multipliant chaque terme par un coefficient et en additionnant les résultats"
+        },
+        "es": {
+          "name": "combinación lineal",
+          "description": "una expresión construida a partir de un conjunto de términos multiplicando cada término por un coeficiente y sumando los resultados"
+        },
+        "zh": {
+          "name": "线性组合",
+          "description": "由一组项构成的表达式，将每一项乘以一个系数，再将结果相加"
+        },
+        "ar": {
+          "name": "تركيب خطي",
+          "description": "تعبير مبني من مجموعة من الحدود بضرب كل حد في معامل وجمع النتائج"
+        }
+      }
     },
     {
       "name": "correlation coefficient",
@@ -246,7 +742,33 @@
           "name": "Correlation_coefficient",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Korrelationskoeffizient",
+          "description": "ein numerisches Maß für die lineare Korrelation zwischen zwei Zufallsvariablen, zwischen -1 und 1"
+        },
+        "it": {
+          "name": "coefficiente di correlazione",
+          "description": "una misura numerica della correlazione lineare tra due variabili casuali, compresa tra -1 e 1"
+        },
+        "fr": {
+          "name": "coefficient de corrélation",
+          "description": "une mesure numérique de la corrélation linéaire entre deux variables aléatoires, comprise entre -1 et 1"
+        },
+        "es": {
+          "name": "coeficiente de correlación",
+          "description": "una medida numérica de la correlación lineal entre dos variables aleatorias, entre -1 y 1"
+        },
+        "zh": {
+          "name": "相关系数",
+          "description": "衡量两个随机变量之间线性相关程度的数值指标，取值在 -1 到 1 之间"
+        },
+        "ar": {
+          "name": "معامل الارتباط",
+          "description": "مقياس عددي للارتباط الخطي بين متغيرين عشوائيين، تتراوح قيمته بين -1 و1"
+        }
+      }
     },
     {
       "from": "x",
@@ -257,43 +779,183 @@
       "description": "the standard deviation of the input x",
       "from": "sigma",
       "verb": "of",
-      "to": "x"
+      "to": "x",
+      "translations": {
+        "de": {
+          "description": "die Standardabweichung der Eingangsgröße x"
+        },
+        "it": {
+          "description": "la deviazione standard della grandezza d'ingresso x"
+        },
+        "fr": {
+          "description": "l'écart type de la grandeur d'entrée x"
+        },
+        "es": {
+          "description": "la desviación estándar de la magnitud de entrada x"
+        },
+        "zh": {
+          "description": "输入量 x 的标准差"
+        },
+        "ar": {
+          "description": "الانحراف المعياري للمُدخَل x"
+        }
+      }
     },
     {
       "description": "the standard deviation of the input y",
       "from": "sigma",
       "verb": "of",
-      "to": "y"
+      "to": "y",
+      "translations": {
+        "de": {
+          "description": "die Standardabweichung der Eingangsgröße y"
+        },
+        "it": {
+          "description": "la deviazione standard della grandezza d'ingresso y"
+        },
+        "fr": {
+          "description": "l'écart type de la grandeur d'entrée y"
+        },
+        "es": {
+          "description": "la desviación estándar de la magnitud de entrada y"
+        },
+        "zh": {
+          "description": "输入量 y 的标准差"
+        },
+        "ar": {
+          "description": "الانحراف المعياري للمُدخَل y"
+        }
+      }
     },
     {
       "description": "the standard deviation of the result f",
       "from": "sigma",
       "verb": "of",
-      "to": "f"
+      "to": "f",
+      "translations": {
+        "de": {
+          "description": "die Standardabweichung des Ergebnisses f"
+        },
+        "it": {
+          "description": "la deviazione standard del risultato f"
+        },
+        "fr": {
+          "description": "l'écart type du résultat f"
+        },
+        "es": {
+          "description": "la desviación estándar del resultado f"
+        },
+        "zh": {
+          "description": "结果 f 的标准差"
+        },
+        "ar": {
+          "description": "الانحراف المعياري للنتيجة f"
+        }
+      }
     },
     {
       "description": "the variance of the input x, the square of its standard deviation",
       "from": "variance",
       "verb": "of",
-      "to": "x"
+      "to": "x",
+      "translations": {
+        "de": {
+          "description": "die Varianz der Eingangsgröße x, das Quadrat ihrer Standardabweichung"
+        },
+        "it": {
+          "description": "la varianza della grandezza d'ingresso x, il quadrato della sua deviazione standard"
+        },
+        "fr": {
+          "description": "la variance de la grandeur d'entrée x, le carré de son écart type"
+        },
+        "es": {
+          "description": "la varianza de la magnitud de entrada x, el cuadrado de su desviación estándar"
+        },
+        "zh": {
+          "description": "输入量 x 的方差，即其标准差的平方"
+        },
+        "ar": {
+          "description": "تباين المُدخَل x، وهو مربع انحرافه المعياري"
+        }
+      }
     },
     {
       "description": "the variance of the input y, the square of its standard deviation",
       "from": "variance",
       "verb": "of",
-      "to": "y"
+      "to": "y",
+      "translations": {
+        "de": {
+          "description": "die Varianz der Eingangsgröße y, das Quadrat ihrer Standardabweichung"
+        },
+        "it": {
+          "description": "la varianza della grandezza d'ingresso y, il quadrato della sua deviazione standard"
+        },
+        "fr": {
+          "description": "la variance de la grandeur d'entrée y, le carré de son écart type"
+        },
+        "es": {
+          "description": "la varianza de la magnitud de entrada y, el cuadrado de su desviación estándar"
+        },
+        "zh": {
+          "description": "输入量 y 的方差，即其标准差的平方"
+        },
+        "ar": {
+          "description": "تباين المُدخَل y، وهو مربع انحرافه المعياري"
+        }
+      }
     },
     {
       "description": "the variance of the result f, the square of its standard deviation",
       "from": "variance",
       "verb": "of",
-      "to": "f"
+      "to": "f",
+      "translations": {
+        "de": {
+          "description": "die Varianz des Ergebnisses f, das Quadrat seiner Standardabweichung"
+        },
+        "it": {
+          "description": "la varianza del risultato f, il quadrato della sua deviazione standard"
+        },
+        "fr": {
+          "description": "la variance du résultat f, le carré de son écart type"
+        },
+        "es": {
+          "description": "la varianza del resultado f, el cuadrado de su desviación estándar"
+        },
+        "zh": {
+          "description": "结果 f 的方差，即其标准差的平方"
+        },
+        "ar": {
+          "description": "تباين النتيجة f، وهو مربع انحرافها المعياري"
+        }
+      }
     },
     {
       "description": "the covariance of the inputs x and y, zero if the inputs are independent",
       "from": "covariance",
       "verb": "of",
-      "to": "x and y"
+      "to": "x and y",
+      "translations": {
+        "de": {
+          "description": "die Kovarianz der Eingangsgrößen x und y, null, wenn die Eingangsgrößen unabhängig sind"
+        },
+        "it": {
+          "description": "la covarianza delle grandezze d'ingresso x e y, nulla se le grandezze d'ingresso sono indipendenti"
+        },
+        "fr": {
+          "description": "la covariance des grandeurs d'entrée x et y, nulle si les grandeurs d'entrée sont indépendantes"
+        },
+        "es": {
+          "description": "la covarianza de las magnitudes de entrada x e y, nula si las magnitudes de entrada son independientes"
+        },
+        "zh": {
+          "description": "输入量 x 和 y 的协方差，若输入量相互独立则为零"
+        },
+        "ar": {
+          "description": "تغاير المُدخَلين x وy، ويساوي صفرًا إذا كان المُدخَلان مستقلين"
+        }
+      }
     }
   ],
   "values": [
@@ -386,7 +1048,33 @@
       "latex": "\\text{variance of x} = \\text{sigma of x}^2",
       "assigned": [
         "propagation of uncertainty"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Varianz aus der Standardabweichung",
+          "description": "die Varianz einer Größe ist das Quadrat ihrer Standardabweichung, sodass eine als sigma angegebene Messunsicherheit in den varianzbasierten Fortpflanzungsformeln verwendet werden kann"
+        },
+        "it": {
+          "name": "varianza dalla deviazione standard",
+          "description": "la varianza di una grandezza è il quadrato della sua deviazione standard, quindi un'incertezza di misura espressa come sigma può essere usata nelle formule di propagazione basate sulla varianza"
+        },
+        "fr": {
+          "name": "variance à partir de l'écart type",
+          "description": "la variance d'une grandeur est le carré de son écart type, de sorte qu'une incertitude de mesure donnée sous forme de sigma peut être utilisée dans les formules de propagation fondées sur la variance"
+        },
+        "es": {
+          "name": "varianza a partir de la desviación estándar",
+          "description": "la varianza de una magnitud es el cuadrado de su desviación estándar, de modo que una incertidumbre de medida dada como sigma puede usarse en las fórmulas de propagación basadas en la varianza"
+        },
+        "zh": {
+          "name": "由标准差求方差",
+          "description": "某一量的方差是其标准差的平方，因此以 sigma 给出的测量不确定度可用于基于方差的传播公式"
+        },
+        "ar": {
+          "name": "تباين من الانحراف المعياري",
+          "description": "تباين كمية ما هو مربع انحرافها المعياري، لذا يمكن استخدام عدم اليقين في القياس المعطى على شكل sigma في صيغ الانتشار القائمة على التباين"
+        }
+      }
     },
     {
       "name": "covariance from the correlation",
@@ -395,7 +1083,33 @@
       "latex": "\\text{covariance of x and y} = \\text{correlation coefficient} \\cdot \\text{sigma of x} \\cdot \\text{sigma of y}",
       "assigned": [
         "propagation of uncertainty"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kovarianz aus der Korrelation",
+          "description": "die Kovarianz zweier Eingangsgrößen aus ihrem Korrelationskoeffizienten und ihren Standardabweichungen; die Kovarianz ist für unabhängige Eingangsgrößen null und fällt dann aus den Fortpflanzungsformeln heraus"
+        },
+        "it": {
+          "name": "covarianza dalla correlazione",
+          "description": "la covarianza di due grandezze d'ingresso a partire dal loro coefficiente di correlazione e dalle loro deviazioni standard; la covarianza è nulla per grandezze d'ingresso indipendenti e allora scompare dalle formule di propagazione"
+        },
+        "fr": {
+          "name": "covariance à partir de la corrélation",
+          "description": "la covariance de deux grandeurs d'entrée à partir de leur coefficient de corrélation et de leurs écarts types ; la covariance est nulle pour des grandeurs d'entrée indépendantes et disparaît alors des formules de propagation"
+        },
+        "es": {
+          "name": "covarianza a partir de la correlación",
+          "description": "la covarianza de dos magnitudes de entrada a partir de su coeficiente de correlación y sus desviaciones estándar; la covarianza es nula para magnitudes de entrada independientes y entonces desaparece de las fórmulas de propagación"
+        },
+        "zh": {
+          "name": "由相关性求协方差",
+          "description": "由两个输入量的相关系数及其标准差求得的协方差；对于相互独立的输入量，协方差为零，并因此从传播公式中消去"
+        },
+        "ar": {
+          "name": "تغاير من الارتباط",
+          "description": "تغاير مُدخَلين انطلاقًا من معامل الارتباط بينهما وانحرافيهما المعياريين؛ ويساوي التغاير صفرًا للمُدخَلات المستقلة فيسقط عندئذ من صيغ الانتشار"
+        }
+      }
     },
     {
       "name": "propagation for a scaled quantity",
@@ -404,7 +1118,33 @@
       "latex": "\\text{variance of f} = \\text{a}^2 \\cdot \\text{variance of x}",
       "assigned": [
         "propagation of uncertainty"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Fortpflanzung für eine skalierte Größe",
+          "description": "die Unsicherheit eines Ergebnisses, das eine mit einer Konstanten multiplizierte Eingangsgröße ist, f = a x: Die Varianz wird mit dem Quadrat der Konstanten skaliert, die Standardabweichung also mit der Konstanten selbst"
+        },
+        "it": {
+          "name": "propagazione per una grandezza scalata",
+          "description": "l'incertezza di un risultato che è una grandezza d'ingresso moltiplicata per una costante, f = a x: la varianza è scalata del quadrato della costante, quindi la deviazione standard è scalata della costante stessa"
+        },
+        "fr": {
+          "name": "propagation pour une grandeur mise à l'échelle",
+          "description": "l'incertitude d'un résultat qui est une grandeur d'entrée multipliée par une constante, f = a x : la variance est multipliée par le carré de la constante, donc l'écart type est multiplié par la constante elle-même"
+        },
+        "es": {
+          "name": "propagación para una magnitud escalada",
+          "description": "la incertidumbre de un resultado que es una magnitud de entrada multiplicada por una constante, f = a x: la varianza se escala por el cuadrado de la constante, de modo que la desviación estándar se escala por la propia constante"
+        },
+        "zh": {
+          "name": "缩放量的传播",
+          "description": "结果为某一输入量乘以常数时的不确定性，f = a x：方差按该常数的平方缩放，因此标准差按该常数本身缩放"
+        },
+        "ar": {
+          "name": "انتشار لكمية محجّمة",
+          "description": "عدم اليقين في نتيجة هي مُدخَل مضروب في ثابت، f = a x: يُضرب التباين في مربع الثابت، ولذلك يُضرب الانحراف المعياري في الثابت نفسه"
+        }
+      }
     },
     {
       "name": "propagation for a sum",
@@ -413,7 +1153,33 @@
       "latex": "\\text{variance of f} = \\text{variance of x} + \\text{variance of y} + 2 \\cdot \\text{covariance of x and y}",
       "assigned": [
         "propagation of uncertainty"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Fortpflanzung für eine Summe",
+          "description": "die Unsicherheit eines Ergebnisses, das die Summe zweier unsicherer Eingangsgrößen ist, f = x + y: Die Varianzen addieren sich, zuzüglich der doppelten Kovarianz, wenn die Eingangsgrößen korreliert sind; bei unabhängigen Eingangsgrößen addieren sich die Standardabweichungen quadratisch"
+        },
+        "it": {
+          "name": "propagazione per una somma",
+          "description": "l'incertezza di un risultato che è la somma di due grandezze d'ingresso incerte, f = x + y: le varianze si sommano, più il doppio della covarianza se le grandezze d'ingresso sono correlate; per grandezze d'ingresso indipendenti le deviazioni standard si sommano in quadratura"
+        },
+        "fr": {
+          "name": "propagation pour une somme",
+          "description": "l'incertitude d'un résultat qui est la somme de deux grandeurs d'entrée incertaines, f = x + y : les variances s'additionnent, plus deux fois la covariance si les grandeurs d'entrée sont corrélées ; pour des grandeurs d'entrée indépendantes, les écarts types s'additionnent quadratiquement"
+        },
+        "es": {
+          "name": "propagación para una suma",
+          "description": "la incertidumbre de un resultado que es la suma de dos magnitudes de entrada inciertas, f = x + y: las varianzas se suman, más el doble de la covarianza si las magnitudes de entrada están correlacionadas; para magnitudes de entrada independientes las desviaciones estándar se suman en cuadratura"
+        },
+        "zh": {
+          "name": "求和的传播",
+          "description": "结果为两个不确定输入量之和时的不确定性，f = x + y：各方差相加，若输入量相关则再加上两倍的协方差；对于相互独立的输入量，标准差按平方和方式合成"
+        },
+        "ar": {
+          "name": "انتشار لمجموع",
+          "description": "عدم اليقين في نتيجة هي مجموع مُدخَلين غير يقينيين، f = x + y: تُجمع التباينات، مضافًا إليها ضعف التغاير إذا كان المُدخَلان مرتبطين؛ وفي حالة المُدخَلات المستقلة تُجمع الانحرافات المعيارية تربيعيًا"
+        }
+      }
     },
     {
       "name": "propagation for a difference",
@@ -422,7 +1188,33 @@
       "latex": "\\text{variance of f} = \\text{variance of x} + \\text{variance of y} - 2 \\cdot \\text{covariance of x and y}",
       "assigned": [
         "propagation of uncertainty"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Fortpflanzung für eine Differenz",
+          "description": "die Unsicherheit eines Ergebnisses, das die Differenz zweier unsicherer Eingangsgrößen ist, f = x - y: Die Varianzen addieren sich wie bei einer Summe, aber eine positive Korrelation verringert die Unsicherheit, weil sich ein gemeinsamer Fehler in der Differenz aufhebt"
+        },
+        "it": {
+          "name": "propagazione per una differenza",
+          "description": "l'incertezza di un risultato che è la differenza di due grandezze d'ingresso incerte, f = x - y: le varianze si sommano come per una somma, ma una correlazione positiva riduce l'incertezza, perché un errore comune si annulla nella differenza"
+        },
+        "fr": {
+          "name": "propagation pour une différence",
+          "description": "l'incertitude d'un résultat qui est la différence de deux grandeurs d'entrée incertaines, f = x - y : les variances s'additionnent comme pour une somme, mais une corrélation positive réduit l'incertitude, car une erreur commune s'annule dans la différence"
+        },
+        "es": {
+          "name": "propagación para una diferencia",
+          "description": "la incertidumbre de un resultado que es la diferencia de dos magnitudes de entrada inciertas, f = x - y: las varianzas se suman como en una suma, pero una correlación positiva reduce la incertidumbre, porque un error común se cancela en la diferencia"
+        },
+        "zh": {
+          "name": "求差的传播",
+          "description": "结果为两个不确定输入量之差时的不确定性，f = x - y：各方差与求和时一样相加，但正相关会降低不确定性，因为共同误差在差中相互抵消"
+        },
+        "ar": {
+          "name": "انتشار لفرق",
+          "description": "عدم اليقين في نتيجة هي الفرق بين مُدخَلين غير يقينيين، f = x - y: تُجمع التباينات كما في حالة المجموع، لكن الارتباط الموجب يقلل عدم اليقين، لأن الخطأ المشترك يُلغى في الفرق"
+        }
+      }
     },
     {
       "name": "propagation for a linear combination",
@@ -431,7 +1223,33 @@
       "latex": "\\text{variance of f} = \\text{a}^2 \\cdot \\text{variance of x} + \\text{b}^2 \\cdot \\text{variance of y} + 2 \\cdot \\text{a} \\cdot \\text{b} \\cdot \\text{covariance of x and y}",
       "assigned": [
         "propagation of uncertainty"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Fortpflanzung für eine Linearkombination",
+          "description": "die Unsicherheit eines Ergebnisses, das eine gewichtete Summe zweier unsicherer Eingangsgrößen ist, f = a x + b y: Jede Varianz wird mit dem Quadrat ihres Gewichts skaliert und der Kovarianzterm mit dem Produkt der Gewichte"
+        },
+        "it": {
+          "name": "propagazione per una combinazione lineare",
+          "description": "l'incertezza di un risultato che è una somma ponderata di due grandezze d'ingresso incerte, f = a x + b y: ogni varianza è scalata del quadrato del suo peso e il termine di covarianza del prodotto dei pesi"
+        },
+        "fr": {
+          "name": "propagation pour une combinaison linéaire",
+          "description": "l'incertitude d'un résultat qui est une somme pondérée de deux grandeurs d'entrée incertaines, f = a x + b y : chaque variance est multipliée par le carré de son poids et le terme de covariance par le produit des poids"
+        },
+        "es": {
+          "name": "propagación para una combinación lineal",
+          "description": "la incertidumbre de un resultado que es una suma ponderada de dos magnitudes de entrada inciertas, f = a x + b y: cada varianza se escala por el cuadrado de su peso y el término de covarianza por el producto de los pesos"
+        },
+        "zh": {
+          "name": "线性组合的传播",
+          "description": "结果为两个不确定输入量的加权和时的不确定性，f = a x + b y：每个方差按其权重的平方缩放，协方差项按权重之积缩放"
+        },
+        "ar": {
+          "name": "انتشار لتركيب خطي",
+          "description": "عدم اليقين في نتيجة هي مجموع مرجّح لمُدخَلين غير يقينيين، f = a x + b y: يُضرب كل تباين في مربع وزنه، ويُضرب حد التغاير في حاصل ضرب الوزنين"
+        }
+      }
     },
     {
       "name": "propagation for a linear difference",
@@ -440,7 +1258,33 @@
       "latex": "\\text{variance of f} = \\text{a}^2 \\cdot \\text{variance of x} + \\text{b}^2 \\cdot \\text{variance of y} - 2 \\cdot \\text{a} \\cdot \\text{b} \\cdot \\text{covariance of x and y}",
       "assigned": [
         "propagation of uncertainty"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Fortpflanzung für eine lineare Differenz",
+          "description": "die Unsicherheit eines Ergebnisses, das eine gewichtete Differenz zweier unsicherer Eingangsgrößen ist, f = a x - b y: wie bei der Linearkombination, aber der Kovarianzterm wird subtrahiert"
+        },
+        "it": {
+          "name": "propagazione per una differenza lineare",
+          "description": "l'incertezza di un risultato che è una differenza ponderata di due grandezze d'ingresso incerte, f = a x - b y: come per la combinazione lineare, ma il termine di covarianza viene sottratto"
+        },
+        "fr": {
+          "name": "propagation pour une différence linéaire",
+          "description": "l'incertitude d'un résultat qui est une différence pondérée de deux grandeurs d'entrée incertaines, f = a x - b y : comme pour la combinaison linéaire, mais le terme de covariance est soustrait"
+        },
+        "es": {
+          "name": "propagación para una diferencia lineal",
+          "description": "la incertidumbre de un resultado que es una diferencia ponderada de dos magnitudes de entrada inciertas, f = a x - b y: como en la combinación lineal, pero el término de covarianza se resta"
+        },
+        "zh": {
+          "name": "线性差的传播",
+          "description": "结果为两个不确定输入量的加权差时的不确定性，f = a x - b y：与线性组合相同，但减去协方差项"
+        },
+        "ar": {
+          "name": "انتشار لفرق خطي",
+          "description": "عدم اليقين في نتيجة هي فرق مرجّح بين مُدخَلين غير يقينيين، f = a x - b y: كما في التركيب الخطي، لكن مع طرح حد التغاير"
+        }
+      }
     },
     {
       "name": "propagation for a product",
@@ -449,7 +1293,33 @@
       "latex": "\\text{variance of f} \\approx \\left( \\text{x} \\cdot \\text{y} \\right)^2 \\left[ \\frac{\\text{variance of x}}{\\text{x}^2} + \\frac{\\text{variance of y}}{\\text{y}^2} + 2 \\cdot \\frac{\\text{covariance of x and y}}{\\text{x} \\cdot \\text{y}} \\right]",
       "assigned": [
         "propagation of uncertainty"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Fortpflanzung für ein Produkt",
+          "description": "f = x y, Näherung erster Ordnung"
+        },
+        "it": {
+          "name": "propagazione per un prodotto",
+          "description": "f = x y, approssimazione al primo ordine"
+        },
+        "fr": {
+          "name": "propagation pour un produit",
+          "description": "f = x y, approximation au premier ordre"
+        },
+        "es": {
+          "name": "propagación para un producto",
+          "description": "f = x y, aproximación de primer orden"
+        },
+        "zh": {
+          "name": "乘积的传播",
+          "description": "f = x y，一阶近似"
+        },
+        "ar": {
+          "name": "انتشار لحاصل ضرب",
+          "description": "f = x y، تقريب من الرتبة الأولى"
+        }
+      }
     },
     {
       "name": "propagation for a quotient",
@@ -458,7 +1328,33 @@
       "latex": "\\text{variance of f} \\approx \\left( \\frac{\\text{x}}{\\text{y}} \\right)^2 \\left[ \\frac{\\text{variance of x}}{\\text{x}^2} + \\frac{\\text{variance of y}}{\\text{y}^2} - 2 \\cdot \\frac{\\text{covariance of x and y}}{\\text{x} \\cdot \\text{y}} \\right]",
       "assigned": [
         "propagation of uncertainty"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Fortpflanzung für einen Quotienten",
+          "description": "f = x / y, Näherung erster Ordnung"
+        },
+        "it": {
+          "name": "propagazione per un quoziente",
+          "description": "f = x / y, approssimazione al primo ordine"
+        },
+        "fr": {
+          "name": "propagation pour un quotient",
+          "description": "f = x / y, approximation au premier ordre"
+        },
+        "es": {
+          "name": "propagación para un cociente",
+          "description": "f = x / y, aproximación de primer orden"
+        },
+        "zh": {
+          "name": "商的传播",
+          "description": "f = x / y，一阶近似"
+        },
+        "ar": {
+          "name": "انتشار لخارج قسمة",
+          "description": "f = x / y، تقريب من الرتبة الأولى"
+        }
+      }
     },
     {
       "name": "exact variance of a product",
@@ -467,7 +1363,33 @@
       "latex": "\\text{variance of f} = \\text{x}^2 \\cdot \\text{variance of y} + \\text{y}^2 \\cdot \\text{variance of x} + \\text{variance of x} \\cdot \\text{variance of y}",
       "assigned": [
         "propagation of uncertainty"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "exakte Varianz eines Produkts",
+          "description": "f = x y für unabhängige Eingangsgrößen, exakt statt der Näherung erster Ordnung (Goodman)"
+        },
+        "it": {
+          "name": "varianza esatta di un prodotto",
+          "description": "f = x y per grandezze d'ingresso indipendenti, esatta invece dell'approssimazione al primo ordine (Goodman)"
+        },
+        "fr": {
+          "name": "variance exacte d'un produit",
+          "description": "f = x y pour des grandeurs d'entrée indépendantes, exacte au lieu de l'approximation au premier ordre (Goodman)"
+        },
+        "es": {
+          "name": "varianza exacta de un producto",
+          "description": "f = x y para magnitudes de entrada independientes, exacta en lugar de la aproximación de primer orden (Goodman)"
+        },
+        "zh": {
+          "name": "乘积的精确方差",
+          "description": "f = x y，适用于相互独立的输入量，为精确值而非一阶近似（古德曼）"
+        },
+        "ar": {
+          "name": "تباين دقيق لحاصل ضرب",
+          "description": "f = x y للمُدخَلات المستقلة، بشكل دقيق بدلًا من التقريب من الرتبة الأولى (غودمان)"
+        }
+      }
     },
     {
       "name": "standard deviation of the result",
@@ -476,7 +1398,33 @@
       "latex": "\\text{sigma of f} = \\sqrt{\\text{variance of f}}",
       "assigned": [
         "propagation of uncertainty"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Standardabweichung des Ergebnisses",
+          "description": "die Standardabweichung eines Ergebnisses ist die Quadratwurzel seiner Varianz, der letzte Schritt nach einer varianzbasierten Fortpflanzung, um die Unsicherheit in der Einheit des Ergebnisses zu erhalten"
+        },
+        "it": {
+          "name": "deviazione standard del risultato",
+          "description": "la deviazione standard di un risultato è la radice quadrata della sua varianza, l'ultimo passo dopo una propagazione basata sulla varianza per ottenere l'incertezza nell'unità del risultato"
+        },
+        "fr": {
+          "name": "écart type du résultat",
+          "description": "l'écart type d'un résultat est la racine carrée de sa variance, la dernière étape après une propagation fondée sur la variance pour obtenir l'incertitude dans l'unité du résultat"
+        },
+        "es": {
+          "name": "desviación estándar del resultado",
+          "description": "la desviación estándar de un resultado es la raíz cuadrada de su varianza, el último paso tras una propagación basada en la varianza para obtener la incertidumbre en la unidad del resultado"
+        },
+        "zh": {
+          "name": "结果的标准差",
+          "description": "结果的标准差是其方差的平方根，是基于方差的传播之后的最后一步，用于得到以结果单位表示的不确定性"
+        },
+        "ar": {
+          "name": "انحراف معياري للنتيجة",
+          "description": "الانحراف المعياري لنتيجة ما هو الجذر التربيعي لتباينها، وهو الخطوة الأخيرة بعد الانتشار القائم على التباين للحصول على عدم اليقين بوحدة النتيجة"
+        }
+      }
     },
     {
       "name": "propagation for a ratio to the sum",
@@ -485,7 +1433,33 @@
       "latex": "\\text{sigma of f} \\approx \\left| \\frac{\\text{f}}{\\text{x} + \\text{y}} \\right| \\sqrt{\\frac{\\text{y}^2}{\\text{x}^2} \\cdot \\text{variance of x} + \\text{variance of y} - 2 \\cdot \\frac{\\text{y}}{\\text{x}} \\cdot \\text{covariance of x and y}}",
       "assigned": [
         "propagation of uncertainty"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Fortpflanzung für ein Verhältnis zur Summe",
+          "description": "die Unsicherheit eines Anteils, f = x / (x + y), z. B. des Anteils eines Teils an der Summe zweier Teile; dieselbe Eingangsgröße steht im Zähler und im Nenner, daher unterscheidet sich die Formel vom einfachen Quotienten"
+        },
+        "it": {
+          "name": "propagazione per un rapporto sulla somma",
+          "description": "l'incertezza di una quota, f = x / (x + y), ad es. la quota di una parte sul totale di due parti; la stessa grandezza d'ingresso compare al numeratore e al denominatore, quindi la formula differisce dal semplice quoziente"
+        },
+        "fr": {
+          "name": "propagation pour un rapport à la somme",
+          "description": "l'incertitude d'une part, f = x / (x + y), p. ex. la part d'un élément dans le total de deux éléments ; la même grandeur d'entrée apparaît au numérateur et au dénominateur, de sorte que la formule diffère du simple quotient"
+        },
+        "es": {
+          "name": "propagación para una razón respecto a la suma",
+          "description": "la incertidumbre de una proporción, f = x / (x + y), p. ej., la proporción de una parte en el total de dos partes; la misma magnitud de entrada aparece en el numerador y en el denominador, por lo que la fórmula difiere del cociente simple"
+        },
+        "zh": {
+          "name": "与和之比的传播",
+          "description": "份额的不确定性，f = x / (x + y)，例如两部分之和中某一部分所占的份额；同一输入量同时出现在分子和分母中，因此该公式不同于简单的商"
+        },
+        "ar": {
+          "name": "انتشار لنسبة إلى المجموع",
+          "description": "عدم اليقين في حصة، f = x / (x + y)، مثل حصة جزء من مجموع جزأين؛ يظهر المُدخَل نفسه في البسط والمقام، ولذلك تختلف الصيغة عن خارج القسمة البسيط"
+        }
+      }
     },
     {
       "name": "propagation for a power",
@@ -494,7 +1468,33 @@
       "latex": "\\text{sigma of f} \\approx \\left| \\frac{\\text{f} \\cdot \\text{b} \\cdot \\text{sigma of x}}{\\text{x}} \\right|",
       "assigned": [
         "propagation of uncertainty"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Fortpflanzung für eine Potenz",
+          "description": "die Unsicherheit eines Ergebnisses, das eine Potenz einer unsicheren Eingangsgröße ist, f = a x^b: Die relative Unsicherheit des Ergebnisses ist die relative Unsicherheit der Eingangsgröße multipliziert mit dem Betrag des Exponenten, z. B. hat die Fläche eines Quadrats, dessen Seitenlänge mit einer Unsicherheit von 1 % gemessen wurde, eine Unsicherheit von 2 %; eine Näherung erster Ordnung, die eine kleine Unsicherheit der Eingangsgröße voraussetzt"
+        },
+        "it": {
+          "name": "propagazione per una potenza",
+          "description": "l'incertezza di un risultato che è una potenza di una grandezza d'ingresso incerta, f = a x^b: l'incertezza relativa del risultato è l'incertezza relativa della grandezza d'ingresso moltiplicata per il valore assoluto dell'esponente, ad es. l'area di un quadrato misurato con un'incertezza dell'1% sulla lunghezza del lato ha un'incertezza del 2%; un'approssimazione al primo ordine che presuppone una piccola incertezza della grandezza d'ingresso"
+        },
+        "fr": {
+          "name": "propagation pour une puissance",
+          "description": "l'incertitude d'un résultat qui est une puissance d'une grandeur d'entrée incertaine, f = a x^b : l'incertitude relative du résultat est l'incertitude relative de la grandeur d'entrée multipliée par la valeur absolue de l'exposant, p. ex. l'aire d'un carré mesuré avec une incertitude de 1 % sur la longueur du côté a une incertitude de 2 % ; une approximation au premier ordre qui suppose une faible incertitude de la grandeur d'entrée"
+        },
+        "es": {
+          "name": "propagación para una potencia",
+          "description": "la incertidumbre de un resultado que es una potencia de una magnitud de entrada incierta, f = a x^b: la incertidumbre relativa del resultado es la incertidumbre relativa de la magnitud de entrada multiplicada por el valor absoluto del exponente, p. ej., el área de un cuadrado medido con una incertidumbre del 1 % en la longitud del lado tiene una incertidumbre del 2 %; una aproximación de primer orden que supone una incertidumbre pequeña de la magnitud de entrada"
+        },
+        "zh": {
+          "name": "幂的传播",
+          "description": "结果为某一不确定输入量的幂时的不确定性，f = a x^b：结果的相对不确定性等于输入量的相对不确定性乘以指数的绝对值，例如边长测量不确定性为1%的正方形，其面积的不确定性为2%；这是假定输入量不确定性较小的一阶近似"
+        },
+        "ar": {
+          "name": "انتشار لقوة",
+          "description": "عدم اليقين في نتيجة هي قوة لمُدخَل غير يقيني واحد، f = a x^b: عدم اليقين النسبي في النتيجة يساوي عدم اليقين النسبي في المُدخَل مضروبًا في القيمة المطلقة للأس، فمثلًا مساحة مربع قيس طول ضلعه بعدم يقين قدره 1% يكون عدم اليقين فيها 2%؛ وهو تقريب من الرتبة الأولى يفترض أن عدم اليقين في المُدخَل صغير"
+        }
+      }
     },
     {
       "name": "propagation for a natural logarithm",
@@ -503,7 +1503,33 @@
       "latex": "\\text{sigma of f} \\approx \\left| \\frac{\\text{a} \\cdot \\text{sigma of x}}{\\text{x}} \\right|",
       "assigned": [
         "propagation of uncertainty"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Fortpflanzung für einen natürlichen Logarithmus",
+          "description": "die Unsicherheit eines natürlichen Logarithmus einer unsicheren Eingangsgröße, f = a ln(b x): Die absolute Unsicherheit des Ergebnisses ist die relative Unsicherheit der Eingangsgröße mal dem Faktor a, unabhängig von b"
+        },
+        "it": {
+          "name": "propagazione per un logaritmo naturale",
+          "description": "l'incertezza di un logaritmo naturale di una grandezza d'ingresso incerta, f = a ln(b x): l'incertezza assoluta del risultato è l'incertezza relativa della grandezza d'ingresso per il fattore a, indipendentemente da b"
+        },
+        "fr": {
+          "name": "propagation pour un logarithme népérien",
+          "description": "l'incertitude d'un logarithme népérien d'une grandeur d'entrée incertaine, f = a ln(b x) : l'incertitude absolue du résultat est l'incertitude relative de la grandeur d'entrée multipliée par le facteur a, indépendamment de b"
+        },
+        "es": {
+          "name": "propagación para un logaritmo natural",
+          "description": "la incertidumbre de un logaritmo natural de una magnitud de entrada incierta, f = a ln(b x): la incertidumbre absoluta del resultado es la incertidumbre relativa de la magnitud de entrada por el factor a, independientemente de b"
+        },
+        "zh": {
+          "name": "自然对数的传播",
+          "description": "不确定输入量的自然对数的不确定性，f = a ln(b x)：结果的绝对不确定性等于输入量的相对不确定性乘以因子 a，与 b 无关"
+        },
+        "ar": {
+          "name": "انتشار للوغاريتم طبيعي",
+          "description": "عدم اليقين في اللوغاريتم الطبيعي لمُدخَل غير يقيني، f = a ln(b x): عدم اليقين المطلق في النتيجة يساوي عدم اليقين النسبي في المُدخَل مضروبًا في المعامل a، بصرف النظر عن b"
+        }
+      }
     },
     {
       "name": "propagation for a decimal logarithm",
@@ -512,7 +1538,33 @@
       "latex": "\\text{sigma of f} \\approx \\left| \\frac{\\text{a} \\cdot \\text{sigma of x}}{\\text{x} \\cdot \\ln(10)} \\right|",
       "assigned": [
         "propagation of uncertainty"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Fortpflanzung für einen dekadischen Logarithmus",
+          "description": "die Unsicherheit eines dekadischen Logarithmus einer unsicheren Eingangsgröße, f = a log10(b x): wie beim natürlichen Logarithmus, aber die relative Unsicherheit der Eingangsgröße wird durch ln(10) geteilt, z. B. für einen pH-Wert"
+        },
+        "it": {
+          "name": "propagazione per un logaritmo decimale",
+          "description": "l'incertezza di un logaritmo decimale di una grandezza d'ingresso incerta, f = a log10(b x): come per il logaritmo naturale, ma l'incertezza relativa della grandezza d'ingresso è divisa per ln(10), ad es. per un valore di pH"
+        },
+        "fr": {
+          "name": "propagation pour un logarithme décimal",
+          "description": "l'incertitude d'un logarithme décimal d'une grandeur d'entrée incertaine, f = a log10(b x) : comme pour le logarithme népérien, mais l'incertitude relative de la grandeur d'entrée est divisée par ln(10), p. ex. pour une valeur de pH"
+        },
+        "es": {
+          "name": "propagación para un logaritmo decimal",
+          "description": "la incertidumbre de un logaritmo decimal de una magnitud de entrada incierta, f = a log10(b x): como en el logaritmo natural, pero la incertidumbre relativa de la magnitud de entrada se divide entre ln(10), p. ej., para un valor de pH"
+        },
+        "zh": {
+          "name": "常用对数的传播",
+          "description": "不确定输入量的常用对数的不确定性，f = a log10(b x)：与自然对数相同，但输入量的相对不确定性要除以 ln(10)，例如用于 pH 值"
+        },
+        "ar": {
+          "name": "انتشار للوغاريتم عشري",
+          "description": "عدم اليقين في اللوغاريتم العشري لمُدخَل غير يقيني، f = a log10(b x): كما في اللوغاريتم الطبيعي، لكن يُقسم عدم اليقين النسبي في المُدخَل على ln(10)، مثلًا لقيمة pH"
+        }
+      }
     },
     {
       "name": "propagation for an exponential",
@@ -521,7 +1573,33 @@
       "latex": "\\text{sigma of f} \\approx \\left| \\text{f} \\cdot \\text{b} \\cdot \\text{sigma of x} \\right|",
       "assigned": [
         "propagation of uncertainty"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Fortpflanzung für eine Exponentialfunktion",
+          "description": "die Unsicherheit einer Exponentialfunktion einer unsicheren Eingangsgröße, f = a e^(b x): Die relative Unsicherheit des Ergebnisses ist die absolute Unsicherheit der Eingangsgröße mal dem Exponentenfaktor b, z. B. für ein Wachstum oder einen Zerfall über eine unsichere Zeit"
+        },
+        "it": {
+          "name": "propagazione per un esponenziale",
+          "description": "l'incertezza di un esponenziale di una grandezza d'ingresso incerta, f = a e^(b x): l'incertezza relativa del risultato è l'incertezza assoluta della grandezza d'ingresso per il fattore dell'esponente b, ad es. per una crescita o un decadimento su un tempo incerto"
+        },
+        "fr": {
+          "name": "propagation pour une exponentielle",
+          "description": "l'incertitude d'une exponentielle d'une grandeur d'entrée incertaine, f = a e^(b x) : l'incertitude relative du résultat est l'incertitude absolue de la grandeur d'entrée multipliée par le facteur de l'exposant b, p. ex. pour une croissance ou une décroissance sur une durée incertaine"
+        },
+        "es": {
+          "name": "propagación para una exponencial",
+          "description": "la incertidumbre de una exponencial de una magnitud de entrada incierta, f = a e^(b x): la incertidumbre relativa del resultado es la incertidumbre absoluta de la magnitud de entrada por el factor del exponente b, p. ej., para un crecimiento o un decaimiento durante un tiempo incierto"
+        },
+        "zh": {
+          "name": "指数函数的传播",
+          "description": "不确定输入量的指数函数的不确定性，f = a e^(b x)：结果的相对不确定性等于输入量的绝对不确定性乘以指数因子 b，例如用于不确定时间内的增长或衰减"
+        },
+        "ar": {
+          "name": "انتشار لدالة أسية",
+          "description": "عدم اليقين في الدالة الأسية لمُدخَل غير يقيني، f = a e^(b x): عدم اليقين النسبي في النتيجة يساوي عدم اليقين المطلق في المُدخَل مضروبًا في معامل الأس b، مثلًا لنمو أو تحلل خلال زمن غير يقيني"
+        }
+      }
     },
     {
       "name": "propagation for a general exponential",
@@ -530,7 +1608,33 @@
       "latex": "\\text{sigma of f} \\approx \\left| \\text{f} \\cdot \\text{b} \\cdot \\ln(\\text{a}) \\cdot \\text{sigma of x} \\right|",
       "assigned": [
         "propagation of uncertainty"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Fortpflanzung für eine allgemeine Exponentialfunktion",
+          "description": "die Unsicherheit einer Exponentialfunktion mit allgemeiner Basis, f = a^(b x): wie bei der natürlichen Exponentialfunktion, aber der Exponentenfaktor wird mit dem natürlichen Logarithmus der Basis multipliziert"
+        },
+        "it": {
+          "name": "propagazione per un esponenziale generale",
+          "description": "l'incertezza di un esponenziale con base generica, f = a^(b x): come per l'esponenziale naturale, ma il fattore dell'esponente è moltiplicato per il logaritmo naturale della base"
+        },
+        "fr": {
+          "name": "propagation pour une exponentielle générale",
+          "description": "l'incertitude d'une exponentielle de base quelconque, f = a^(b x) : comme pour l'exponentielle naturelle, mais le facteur de l'exposant est multiplié par le logarithme népérien de la base"
+        },
+        "es": {
+          "name": "propagación para una exponencial general",
+          "description": "la incertidumbre de una exponencial con base general, f = a^(b x): como en la exponencial natural, pero el factor del exponente se multiplica por el logaritmo natural de la base"
+        },
+        "zh": {
+          "name": "一般指数函数的传播",
+          "description": "具有一般底数的指数函数的不确定性，f = a^(b x)：与自然指数函数相同，但指数因子要乘以底数的自然对数"
+        },
+        "ar": {
+          "name": "انتشار لدالة أسية عامة",
+          "description": "عدم اليقين في دالة أسية ذات أساس عام، f = a^(b x): كما في الدالة الأسية الطبيعية، لكن يُضرب معامل الأس في اللوغاريتم الطبيعي للأساس"
+        }
+      }
     },
     {
       "name": "propagation for a sine",
@@ -539,7 +1643,33 @@
       "latex": "\\text{sigma of f} \\approx \\left| \\text{a} \\cdot \\text{b} \\cdot \\cos(\\text{b} \\cdot \\text{x}) \\cdot \\text{sigma of x} \\right|",
       "assigned": [
         "propagation of uncertainty"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Fortpflanzung für einen Sinus",
+          "description": "die Unsicherheit eines Sinus einer unsicheren Eingangsgröße, f = a sin(b x): Die Unsicherheit der Eingangsgröße wird mit der Steigung des Sinus skaliert, die dem Kosinus an derselben Stelle entspricht, daher ist sie nahe den Nulldurchgängen am größten und verschwindet an den Scheitelpunkten"
+        },
+        "it": {
+          "name": "propagazione per un seno",
+          "description": "l'incertezza di un seno di una grandezza d'ingresso incerta, f = a sin(b x): l'incertezza della grandezza d'ingresso è scalata della pendenza del seno, che è il coseno nello stesso punto, quindi è massima vicino agli attraversamenti dello zero e si annulla nei picchi"
+        },
+        "fr": {
+          "name": "propagation pour un sinus",
+          "description": "l'incertitude d'un sinus d'une grandeur d'entrée incertaine, f = a sin(b x) : l'incertitude de la grandeur d'entrée est multipliée par la pente du sinus, qui est le cosinus au même point, de sorte qu'elle est maximale près des passages par zéro et s'annule aux pics"
+        },
+        "es": {
+          "name": "propagación para un seno",
+          "description": "la incertidumbre de un seno de una magnitud de entrada incierta, f = a sin(b x): la incertidumbre de la magnitud de entrada se escala por la pendiente del seno, que es el coseno en el mismo punto, por lo que es máxima cerca de los cruces por cero y se anula en los picos"
+        },
+        "zh": {
+          "name": "正弦的传播",
+          "description": "不确定输入量的正弦的不确定性，f = a sin(b x)：输入量的不确定性按正弦的斜率缩放，该斜率即同一点处的余弦，因此在过零点附近最大，在峰值处为零"
+        },
+        "ar": {
+          "name": "انتشار لجيب",
+          "description": "عدم اليقين في جيب مُدخَل غير يقيني، f = a sin(b x): يُضرب عدم اليقين في المُدخَل في ميل دالة الجيب، وهو جيب التمام عند النقطة نفسها، ولذلك يبلغ أقصاه قرب نقاط عبور الصفر وينعدم عند القمم"
+        }
+      }
     },
     {
       "name": "propagation for a cosine",
@@ -548,7 +1678,33 @@
       "latex": "\\text{sigma of f} \\approx \\left| \\text{a} \\cdot \\text{b} \\cdot \\sin(\\text{b} \\cdot \\text{x}) \\cdot \\text{sigma of x} \\right|",
       "assigned": [
         "propagation of uncertainty"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Fortpflanzung für einen Kosinus",
+          "description": "die Unsicherheit eines Kosinus einer unsicheren Eingangsgröße, f = a cos(b x): Die Unsicherheit der Eingangsgröße wird mit der Steigung des Kosinus skaliert, die dem Sinus an derselben Stelle entspricht"
+        },
+        "it": {
+          "name": "propagazione per un coseno",
+          "description": "l'incertezza di un coseno di una grandezza d'ingresso incerta, f = a cos(b x): l'incertezza della grandezza d'ingresso è scalata della pendenza del coseno, che è il seno nello stesso punto"
+        },
+        "fr": {
+          "name": "propagation pour un cosinus",
+          "description": "l'incertitude d'un cosinus d'une grandeur d'entrée incertaine, f = a cos(b x) : l'incertitude de la grandeur d'entrée est multipliée par la pente du cosinus, qui est le sinus au même point"
+        },
+        "es": {
+          "name": "propagación para un coseno",
+          "description": "la incertidumbre de un coseno de una magnitud de entrada incierta, f = a cos(b x): la incertidumbre de la magnitud de entrada se escala por la pendiente del coseno, que es el seno en el mismo punto"
+        },
+        "zh": {
+          "name": "余弦的传播",
+          "description": "不确定输入量的余弦的不确定性，f = a cos(b x)：输入量的不确定性按余弦的斜率缩放，该斜率即同一点处的正弦"
+        },
+        "ar": {
+          "name": "انتشار لجيب التمام",
+          "description": "عدم اليقين في جيب تمام مُدخَل غير يقيني، f = a cos(b x): يُضرب عدم اليقين في المُدخَل في ميل دالة جيب التمام، وهو الجيب عند النقطة نفسها"
+        }
+      }
     },
     {
       "name": "propagation for a tangent",
@@ -557,7 +1713,33 @@
       "latex": "\\text{sigma of f} \\approx \\left| \\text{a} \\cdot \\text{b} \\cdot \\sec^2(\\text{b} \\cdot \\text{x}) \\cdot \\text{sigma of x} \\right|",
       "assigned": [
         "propagation of uncertainty"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Fortpflanzung für einen Tangens",
+          "description": "die Unsicherheit eines Tangens einer unsicheren Eingangsgröße, f = a tan(b x): Die Unsicherheit der Eingangsgröße wird mit der Steigung des Tangens skaliert, dem quadrierten Sekans, der nahe 90 Grad unbegrenzt wächst"
+        },
+        "it": {
+          "name": "propagazione per una tangente",
+          "description": "l'incertezza di una tangente di una grandezza d'ingresso incerta, f = a tan(b x): l'incertezza della grandezza d'ingresso è scalata della pendenza della tangente, la secante al quadrato, che cresce senza limiti vicino a 90 gradi"
+        },
+        "fr": {
+          "name": "propagation pour une tangente",
+          "description": "l'incertitude d'une tangente d'une grandeur d'entrée incertaine, f = a tan(b x) : l'incertitude de la grandeur d'entrée est multipliée par la pente de la tangente, la sécante au carré, qui croît sans limite près de 90 degrés"
+        },
+        "es": {
+          "name": "propagación para una tangente",
+          "description": "la incertidumbre de una tangente de una magnitud de entrada incierta, f = a tan(b x): la incertidumbre de la magnitud de entrada se escala por la pendiente de la tangente, la secante al cuadrado, que crece sin límite cerca de 90 grados"
+        },
+        "zh": {
+          "name": "正切的传播",
+          "description": "不确定输入量的正切的不确定性，f = a tan(b x)：输入量的不确定性按正切的斜率缩放，即正割的平方，在接近90度时无限增大"
+        },
+        "ar": {
+          "name": "انتشار لظل",
+          "description": "عدم اليقين في ظل مُدخَل غير يقيني، f = a tan(b x): يُضرب عدم اليقين في المُدخَل في ميل دالة الظل، وهو مربع القاطع، الذي يتزايد بلا حدود قرب 90 درجة"
+        }
+      }
     },
     {
       "name": "propagation for a general power",
@@ -566,7 +1748,33 @@
       "latex": "\\text{sigma of f} \\approx \\left| \\text{f} \\right| \\sqrt{\\left( \\frac{\\text{y} \\cdot \\text{sigma of x}}{\\text{x}} \\right)^2 + \\left( \\ln(\\text{x}) \\cdot \\text{sigma of y} \\right)^2 + 2 \\cdot \\frac{\\text{y} \\cdot \\ln(\\text{x}) \\cdot \\text{covariance of x and y}}{\\text{x}}}",
       "assigned": [
         "propagation of uncertainty"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Fortpflanzung für eine allgemeine Potenz",
+          "description": "die Unsicherheit einer Potenz, bei der sowohl die Basis als auch der Exponent unsicher sind, f = x^y: Die relative Unsicherheit kombiniert die mit dem Exponenten skalierte relative Unsicherheit der Basis mit der mit dem Logarithmus der Basis skalierten Unsicherheit des Exponenten"
+        },
+        "it": {
+          "name": "propagazione per una potenza generale",
+          "description": "l'incertezza di una potenza in cui sia la base sia l'esponente sono incerti, f = x^y: l'incertezza relativa combina l'incertezza relativa della base scalata dell'esponente con l'incertezza dell'esponente scalata del logaritmo della base"
+        },
+        "fr": {
+          "name": "propagation pour une puissance générale",
+          "description": "l'incertitude d'une puissance dont la base et l'exposant sont tous deux incertains, f = x^y : l'incertitude relative combine l'incertitude relative de la base multipliée par l'exposant avec l'incertitude de l'exposant multipliée par le logarithme de la base"
+        },
+        "es": {
+          "name": "propagación para una potencia general",
+          "description": "la incertidumbre de una potencia en la que tanto la base como el exponente son inciertos, f = x^y: la incertidumbre relativa combina la incertidumbre relativa de la base escalada por el exponente con la incertidumbre del exponente escalada por el logaritmo de la base"
+        },
+        "zh": {
+          "name": "一般幂的传播",
+          "description": "底数和指数均不确定时幂的不确定性，f = x^y：相对不确定性由按指数缩放的底数相对不确定性与按底数对数缩放的指数不确定性合成"
+        },
+        "ar": {
+          "name": "انتشار لقوة عامة",
+          "description": "عدم اليقين في قوة يكون فيها كل من الأساس والأس غير يقينيين، f = x^y: يجمع عدم اليقين النسبي بين عدم اليقين النسبي في الأساس مضروبًا في الأس وعدم اليقين في الأس مضروبًا في لوغاريتم الأساس"
+        }
+      }
     },
     {
       "name": "propagation for a root of a sum of squares",
@@ -575,7 +1783,33 @@
       "latex": "\\text{sigma of f} \\approx \\sqrt{\\left( \\frac{\\text{x}}{\\text{f}} \\right)^2 \\text{a}^2 \\cdot \\text{variance of x} + \\left( \\frac{\\text{y}}{\\text{f}} \\right)^2 \\text{b}^2 \\cdot \\text{variance of y} + 2 \\cdot \\text{a} \\cdot \\text{b} \\cdot \\frac{\\text{x} \\cdot \\text{y} \\cdot \\text{covariance of x and y}}{\\text{f}^2}}",
       "assigned": [
         "propagation of uncertainty"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Fortpflanzung für eine Wurzel aus einer Quadratsumme",
+          "description": "f = sqrt(a x^2 + b y^2), bei einer Differenz der Quadrate kehrt sich das Vorzeichen des Kovarianzterms um"
+        },
+        "it": {
+          "name": "propagazione per una radice di una somma di quadrati",
+          "description": "f = sqrt(a x^2 + b y^2), per una differenza dei quadrati il segno del termine di covarianza si inverte"
+        },
+        "fr": {
+          "name": "propagation pour une racine d'une somme de carrés",
+          "description": "f = sqrt(a x^2 + b y^2), pour une différence des carrés, le signe du terme de covariance s'inverse"
+        },
+        "es": {
+          "name": "propagación para una raíz de una suma de cuadrados",
+          "description": "f = sqrt(a x^2 + b y^2), para una diferencia de los cuadrados el signo del término de covarianza se invierte"
+        },
+        "zh": {
+          "name": "平方和之根的传播",
+          "description": "f = sqrt(a x^2 + b y^2)，若为平方之差，则协方差项的符号取反"
+        },
+        "ar": {
+          "name": "انتشار لجذر مجموع مربعات",
+          "description": "f = sqrt(a x^2 + b y^2)، وفي حالة الفرق بين المربعين تنعكس إشارة حد التغاير"
+        }
+      }
     },
     {
       "name": "propagation to the first order",
@@ -584,7 +1818,33 @@
       "latex": "\\text{variance of f} \\approx \\sum_{i=1}^{n} \\left( \\frac{\\partial \\text{f}}{\\partial \\text{x}_i} \\right)^2 \\text{variance of x}_i",
       "assigned": [
         "propagation of uncertainty"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Fortpflanzung in erster Ordnung",
+          "description": "die Varianz einer beliebigen Funktion f der unabhängigen Eingangsgrößen x_i in erster Ordnung der Taylor-Entwicklung"
+        },
+        "it": {
+          "name": "propagazione al primo ordine",
+          "description": "la varianza di una funzione qualsiasi f delle grandezze d'ingresso indipendenti x_i al primo ordine dello sviluppo di Taylor"
+        },
+        "fr": {
+          "name": "propagation au premier ordre",
+          "description": "la variance d'une fonction quelconque f des grandeurs d'entrée indépendantes x_i au premier ordre du développement de Taylor"
+        },
+        "es": {
+          "name": "propagación de primer orden",
+          "description": "la varianza de cualquier función f de las magnitudes de entrada independientes x_i en el primer orden del desarrollo de Taylor"
+        },
+        "zh": {
+          "name": "一阶传播",
+          "description": "任意函数 f 关于相互独立的输入量 x_i 在泰勒展开一阶下的方差"
+        },
+        "ar": {
+          "name": "انتشار من الرتبة الأولى",
+          "description": "تباين أي دالة f للمُدخَلات المستقلة x_i حتى الرتبة الأولى من مفكوك تايلور"
+        }
+      }
     },
     {
       "name": "standard error of the mean",
@@ -593,7 +1853,33 @@
       "latex": "\\text{sigma of f} = \\frac{\\text{sigma}}{\\sqrt{\\text{n}}}",
       "assigned": [
         "propagation of uncertainty"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Standardfehler des Mittelwerts",
+          "description": "die Standardabweichung des Mittelwerts von n unabhängigen Messungen mit der Standardabweichung sigma"
+        },
+        "it": {
+          "name": "errore standard della media",
+          "description": "la deviazione standard della media di n misurazioni indipendenti con deviazione standard sigma"
+        },
+        "fr": {
+          "name": "erreur type de la moyenne",
+          "description": "l'écart type de la moyenne de n mesures indépendantes d'écart type sigma"
+        },
+        "es": {
+          "name": "error estándar de la media",
+          "description": "la desviación estándar de la media de n mediciones independientes con desviación estándar sigma"
+        },
+        "zh": {
+          "name": "均值的标准误差",
+          "description": "标准差为 sigma 的 n 次独立测量的均值的标准差"
+        },
+        "ar": {
+          "name": "خطأ معياري للمتوسط",
+          "description": "الانحراف المعياري لمتوسط n من القياسات المستقلة ذات الانحراف المعياري sigma"
+        }
+      }
     }
   ],
   "calc-validation": [
