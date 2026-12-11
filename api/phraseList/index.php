@@ -151,6 +151,9 @@ if ($db_con->is_open()) {
             $api_types = [api_types::INCL_PHRASES];
         } elseif ($phr_ids != '') {
             $lst->load_names_by_ids(new phr_ids(explode(",", $phr_ids)), $msg);
+            // e.g. the names of the phrases of the numbers of a table in the language of the page, because
+            // api/valueList sends them in the default language
+            $lst->translate($msg);
         } elseif ($phr_id != '' or $phr_name != '' or $code_id != '') {
             $phr = new phrase($usr);
             if ($phr_id != '') {

@@ -1,0 +1,96 @@
+#!/usr/bin/env php
+<?php
+
+/*
+
+    bin/pinned_pages.php - write the static pages of the pinned views of config.yaml into the docroot
+    --------------------
+
+    the start page of each major language with a translation file e.g. index.html and index_de.html and the short url
+    page of each pinned view e.g. /pv; started as root by script/server_admin.sh update-pinned-pages and at the end of
+    its program update, because the docroot belongs to root and the url of a pinned view needs the ids of the database
+    of this pod
+
+    this entry point only bootstraps the backend for the languages of the database and the frontend for the api calls
+    and hands over to the pinned_pages class, which the test run uses to compare the pages with the repository
+
+
+    This file is part of zukunft.com - calc with words
+
+    zukunft.com is free software: you can redistribute it and/or modify it
+    under the terms of the GNU General Public License as
+    published by the Free Software Foundation, either version 3 of
+    the License, or (at your option) any later version.
+    zukunft.com is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with zukunft.com. If not, see <http://www.gnu.org/licenses/agpl.html>.
+
+    To contact the authors write to:
+    Timon Zielonka <timon@zukunft.com>
+
+    Copyright (c) 1995-2026 zukunft.com AG, Zurich
+    Heang Lor <heang@zukunft.com>
+
+    http://zukunft.com
+
+*/
+
+use Zukunft\ZukunftCom\main\php\cfg\application;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
+use Zukunft\ZukunftCom\main\php\web\html\pinned_pages;
+use Zukunft\ZukunftCom\main\php\web\log_text\text_log;
+use Zukunft\ZukunftCom\main\php\web\user\user_message;
+
+// refuse to run via a web request, because the pages are written with the rights of the caller
+if (PHP_SAPI !== 'cli') {
+    http_response_code(403);
+    exit('pinned_pages.php can only be started from the command line' . PHP_EOL);
+}
+
+// the exit codes for script/server_admin.sh
+const PINNED_PAGES_EXIT_OK = 0;
+const PINNED_PAGES_EXIT_ERROR = 1;
+
+// no interactive debugging on the command line
+global $debug;
+$debug = 0;
+
+// set the path const for the backend and the frontend bootstrap (mirrors test/test_const.php)
+const ROOT_PATH = __DIR__ . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR;
+const PHP_PATH = ROOT_PATH . 'src' . DIRECTORY_SEPARATOR . 'main' . DIRECTORY_SEPARATOR . 'php' . DIRECTORY_SEPARATOR;
+include_once PHP_PATH . 'init.php';
+include_once paths::WEB . 'const' . DIRECTORY_SEPARATOR . 'paths.php';
+
+include_once paths::MODEL . 'application.php';
+include_once html_paths::LOG_TEXT . 'text_log.php';
+include_once html_paths::HTML . 'pinned_pages.php';
+include_once html_paths::USER . 'user_message.php';
+
+// the frontend log object that the frontend classes expect
+global $log_txt;
+$log_txt = new text_log();
+
+// the backend for the local names of the languages, which the api does not map, and for the translator
+global $sys;
+$app = new application();
+$db_con = $app->start('pinned_pages', false, true);
+
+// without a user, because the pages are for a visitor, so the api gives the views and the phrases that everybody sees
+$msg = new user_message();
+$lan_lst = $sys->typ_lst->lan->major_languages();
+new pinned_pages()->update(ROOT_PATH, $lan_lst, $msg);
+if ($msg->is_ok()) {
+    echo 'the static pages of the pinned views are updated' . PHP_EOL;
+    $exit_code = PINNED_PAGES_EXIT_OK;
+} else {
+    fwrite(STDERR, 'the static pages of the pinned views are not updated: ' . $msg->text() . PHP_EOL);
+    $exit_code = PINNED_PAGES_EXIT_ERROR;
+}
+
+$app->end($db_con);
+exit($exit_code);

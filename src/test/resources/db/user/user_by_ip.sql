@@ -24,4 +24,5 @@ PREPARE user_by_ip (text) AS
                verb_id,
                uses_sandbox
           FROM users
-         WHERE ip_address = $1;
+         WHERE ip_address = $1
+      ORDER BY user_id;

@@ -40,6 +40,7 @@ main() {
         installZukunft
         configureServerAdmin
         testZukunft
+        loadZukunft
         installBackendJobScheduler
         #testInstallation
     else
@@ -251,6 +252,13 @@ downloadZukunft() {
     # be served even if the web server ever ignores the .htaccess rules; env.php reads it from there
     # (see env.php). being outside the git working tree it also survives the git-based program update
     cp "$CURRENT_DIR/zukunft.com/.env" "${WWW_ROOT%/}/../.env"
+    # the pod secret with which the own frontend names the visitor of its api calls (see
+    # server_guard::from_own_frontend); created per pod unless the .env sets one, so it is never part of
+    # the repository; hex, because the .env reads everything from a # as a comment
+    if ! grep -qE '^POD_SECRET=[^#[:space:]]' "${WWW_ROOT%/}/../.env"; then
+        sed -i '/^POD_SECRET=/d' "${WWW_ROOT%/}/../.env"
+        printf '\nPOD_SECRET=%s\n' "$(php -r 'echo bin2hex(random_bytes(32));')" >> "${WWW_ROOT%/}/../.env"
+    fi
 
 }
 
@@ -367,6 +375,23 @@ testZukunft() {
 
     # TODO Prio 1 if ENV is prod, remove the test script to avoid database reset by mistake
     # TODO Prio 2 if ENV is release add und use a script to clone the database from prod
+
+    sleep 3
+}
+
+# the same steps as the end of the ansible role (deploy/ansible/roles/zukunft/tasks/main.yml)
+loadZukunft() {
+    echo -e "\n${GREEN}Load the full initial setup data of zukunft.com ...${NC}"
+
+    # the full load runs the tests without the database read and write tests again and imports
+    # the sample data e.g. the base data of the start page, so like the ansible role never on prod
+    if [[ "$ENV" != "prod" ]]; then
+        php "$WWW_ROOT/test/test_full_load.php"
+    fi
+
+    # the last step, because the start pages and the short urls e.g. /pv of the repository link
+    # the ids of the developer pod; the program update writes them again (see bin/pinned_pages.php)
+    "$WWW_ROOT/script/server_admin.sh" update-pinned-pages
 
     sleep 3
 }

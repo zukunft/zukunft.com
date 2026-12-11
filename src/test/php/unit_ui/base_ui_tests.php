@@ -63,6 +63,7 @@ include_once html_paths::COMPONENT . 'component_exe.php';
 include_once html_paths::EXECUTE . 'ui_list.php';
 include_once html_paths::HTML . 'html_selector.php';
 include_once html_paths::HTML . 'button.php';
+include_once html_paths::HTML . 'pinned_pages.php';
 include_once html_paths::RESULT . 'result_list.php';
 include_once html_paths::VERB . 'verb_list.php';
 include_once paths::SHARED_ENUM . 'languages.php';
@@ -96,6 +97,7 @@ use Zukunft\ZukunftCom\main\php\web\component\execute\ui_list;
 use Zukunft\ZukunftCom\main\php\web\const\icons;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
 use Zukunft\ZukunftCom\main\php\web\html\markdown;
+use Zukunft\ZukunftCom\main\php\web\html\pinned_pages;
 use Zukunft\ZukunftCom\main\php\web\html\rest_call;
 use Zukunft\ZukunftCom\main\php\web\formula\formula_list as formula_list_ui;
 use Zukunft\ZukunftCom\main\php\web\types\type_lists;
@@ -562,17 +564,18 @@ class base_ui_tests
 
         // the pinned views of config.yaml are linked on the static start page and each has a static
         // forward page by its url name, which the db read test writes (system_views_read_tests::run_pinned_views)
-        $pin_lst = $t->pinned_views();
+        $pin_pag = new pinned_pages();
+        $pin_lst = $pin_pag->pinned_views();
         // e.g. a moved yaml key would else skip every test of the pinned views silently
         $test_name = 'config.yaml has pinned views';
         $t->assert_greater_zero($test_name, count($pin_lst));
         $test_name = 'a pinned view with a url is active';
-        $t->assert_true($test_name, $t->pin_is_active([words::URL => api::MAIN_SCRIPT, triples::VIEW_NAME => '']));
+        $t->assert_true($test_name, $pin_pag->pin_is_active([words::URL => api::MAIN_SCRIPT, triples::VIEW_NAME => '']));
         $test_name = '... and with a view name';
-        $t->assert_true($test_name, $t->pin_is_active([words::URL => '', triples::VIEW_NAME => views::CALCULATOR_NAME]));
+        $t->assert_true($test_name, $pin_pag->pin_is_active([words::URL => '', triples::VIEW_NAME => views::CALCULATOR_NAME]));
         // negative: a phrase name or a name without a view is no target to open
         $test_name = '... but not without both';
-        $t->assert_false($test_name, $t->pin_is_active([
+        $t->assert_false($test_name, $pin_pag->pin_is_active([
             words::URL => '', triples::VIEW_NAME => '', triples::PHRASE_NAME => triple_names::EXAMPLE_PV_INSTALLATION, words::NAME => views::CALCULATOR_NAME]));
         // a pinned view is linked on the start page of each language that it lists, with its texts in the language
         $test_name = 'a pinned view lists its languages by their code id';
@@ -582,18 +585,18 @@ class base_ui_tests
             words::NAME => views::CALCULATOR_NAME,
             languages::TRANSLATE => [words::NAME => self::PIN_NAME_DE]
         ];
-        $t->assert($test_name, $t->pin_languages($pin_en_de), [languages::DEFAULT, languages::TRANSLATE]);
+        $t->assert($test_name, $pin_pag->pin_languages($pin_en_de), [languages::DEFAULT, languages::TRANSLATE]);
         $test_name = '... so it is on the German start page with its German name';
-        $pin_lst_de = $t->pinned_views_in([triples::PINNED_START_VIEW => $pin_en_de], languages::TRANSLATE);
+        $pin_lst_de = $pin_pag->pinned_views_in([triples::PINNED_START_VIEW => $pin_en_de], languages::TRANSLATE);
         $name_de = $pin_lst_de[triples::PINNED_START_VIEW][words::NAME] ?? '';
         $t->assert($test_name, $name_de, self::PIN_NAME_DE);
         // negative: e.g. a decision of Switzerland is not pinned on the Chinese start page
         $test_name = '... but not on the Italian one';
-        $pin_lst_it = $t->pinned_views_in([triples::PINNED_START_VIEW => $pin_en_de], languages::EMOTIONAL);
+        $pin_lst_it = $pin_pag->pinned_views_in([triples::PINNED_START_VIEW => $pin_en_de], languages::EMOTIONAL);
         $t->assert($test_name, $pin_lst_it, []);
         // the texts of a language are complete, so that a start page is never partly English
         $test_name = 'every pinned view of config.yaml has its texts in each of its languages';
-        $diff_lst = $t->pinned_view_language_diff($t->pinned_views_all());
+        $diff_lst = $t->pinned_view_language_diff($pin_pag->pinned_views_all());
         $t->assert($test_name, $diff_lst, []);
         // negative: a pinned view without a language would be linked on no start page
         $test_name = '... but a pinned view without a language is reported';
@@ -641,7 +644,7 @@ class base_ui_tests
             . $html::SEARCH_FIELD_BEGIN . $html::SEARCH_FIELD_END . $html::PINNED_LINKS_BEGIN . $html::PINNED_LINKS_END
             . $html::LOGIN_TEXT_BEGIN . $html::LOGIN_TEXT_END . $html::SIGNUP_LOGIN_BEGIN . $html::SIGNUP_LOGIN_END
             . $html::LANGUAGES_BEGIN . $html::LANGUAGES_END . $html::FOOTER_LINKS_BEGIN . $html::FOOTER_LINKS_END;
-        $texts = $t->start_texts();
+        $texts = $pin_pag->start_texts();
         $welcome = $texts[triples::WELCOME_TEXT];
         $search = $texts[triples::SEARCH_TEXT];
         $login = $texts[triples::LOGIN_TEXT];
@@ -745,7 +748,7 @@ class base_ui_tests
         $t->assert_text_not_contains($test_name, $page_one, '&amp;' . url_var::LANGUAGE . url_var::EQ);
         // the German start page index_de.html is written from the same template index.html
         $test_name = 'the German start page has the language of the page';
-        $texts_de = $t->start_texts(languages::TRANSLATE);
+        $texts_de = $pin_pag->start_texts(languages::TRANSLATE);
         $page_de = $html->start_page($markers, $pin, $texts_de, $lan_lst, languages::TRANSLATE, $msg_ui);
         $t->assert_text_contains($test_name, $page_de, '<html lang="' . languages::TRANSLATE . '"');
         // negative: not the language of the template
@@ -915,11 +918,12 @@ class base_ui_tests
         $t->assert($test_name, array_values(array_diff($forward_lst, $allow_lst)), []);
         // of every language, because the short url opens the view without the start page
         $test_name = '... and each short url of a pinned view';
-        $pin_active = array_keys($t->pinned_views_active());
+        $pin_active = array_keys($pin_pag->pinned_views_active());
         $t->assert($test_name, array_values(array_diff($pin_active, $allow_lst)), []);
         // negative: an inactive pinned view has no short url
         $test_name = '... but not of an inactive pinned view';
-        $t->assert($test_name, array_values(array_intersect(array_keys($t->pinned_views_inactive()), $allow_lst)), []);
+        $pin_inactive = array_keys($pin_pag->pinned_views_inactive());
+        $t->assert($test_name, array_values(array_intersect($pin_inactive, $allow_lst)), []);
 
         // the login link forwards a '9'-prefixed back target of the current page (the logout
         // page carries the original page as back target, see frontend::action_logout), so after

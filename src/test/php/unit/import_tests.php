@@ -610,6 +610,8 @@ class import_tests
             foreach ($json_array[$key] as $obj_json) {
                 $sys_obj = $sys_lst[$obj_json[json_fields::NAME]] ?? null;
                 unset($obj_json[json_fields::COMPONENTS]);
+                // the translations are in system_views.json only, and the import keeps them for a repeat without
+                unset($sys_obj[json_fields::TRANSLATIONS]);
                 if ($sys_obj !== null and $obj_json != $sys_obj) {
                     $diff[] = $obj_json[json_fields::NAME];
                 }

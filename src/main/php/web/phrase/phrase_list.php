@@ -956,6 +956,8 @@ class phrase_list extends sandbox_list_named
      * the code id of a side of a triple: its own, else the one of the phrase of this list, because a side of a triple
      * may carry only its id and name, else the one of a tier by its name in the default language, because the phrase
      * data answer names the sides only; so a tier with a name in another language is found by its code id only
+     * TODO Prio 2 remove the fallback by the name once the phrase data answer sends the code id of a side
+     *      (docs/llm/pending_prio_2.md "the tier of a phrase data answer by its code id")
      *
      * @param phrase|null $phr a side of a triple e.g. the tier "mayor column (system)" of a column definition
      * @param array $code_ids the code ids of this list keyed by the phrase id (see code_id_map)
@@ -965,7 +967,8 @@ class phrase_list extends sandbox_list_named
     {
         $result = '';
         if ($phr != null) {
-            $result = $phr->obj()?->code_id ?? $code_ids[$phr->id()] ?? triples::SYSTEM_TIER_CODE_IDS[$phr->name()] ?? '';
+            $own = $phr->obj()?->code_id ?? $code_ids[$phr->id()] ?? null;
+            $result = $own ?? triples::SYSTEM_TIER_CODE_IDS[$phr->name()] ?? '';
         }
         return $result;
     }

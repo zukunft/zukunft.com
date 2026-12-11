@@ -4035,7 +4035,7 @@ class frontend
     {
         $lib = new library();
         $class = $lib->class_to_name_pur($class);
-        $url = THIS_URL . url_var::API_PATH . $lib->camelize_ex_1($class);
+        $url = new html_base()->url_api($lib->camelize_ex_1($class));
         if (is_array($ids)) {
             $data = array($id_fld => implode(",", $ids));
         } else {

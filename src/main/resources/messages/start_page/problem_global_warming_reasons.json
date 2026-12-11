@@ -374,14 +374,26 @@
       "from": "loss",
       "verb": "of",
       "to": "GDP",
-      "description": "the gross domestic product that is lost compared to a world without the cause e.g. without global warming; stored as a positive number"
+      "description": "the gross domestic product that is lost compared to a world without the cause e.g. without global warming; stored as a positive number",
+      "translations": {
+        "de": {
+          "name": "BIP-Verlust",
+          "description": "das Bruttoinlandsprodukt, das gegenüber einer Welt ohne die Ursache verloren geht, z. B. ohne die globale Erwärmung; als positive Zahl gespeichert"
+        }
+      }
     },
     {
       "name": "GDP per capita change",
       "from": "change",
       "verb": "of",
       "to": "GDP per capita",
-      "description": "the change of the GDP per person compared to a world without the cause e.g. without global warming; a loss is negative"
+      "description": "the change of the GDP per person compared to a world without the cause e.g. without global warming; a loss is negative",
+      "translations": {
+        "de": {
+          "name": "Veränderung des BIP pro Kopf",
+          "description": "die Veränderung des BIP pro Person gegenüber einer Welt ohne die Ursache, z. B. ohne die globale Erwärmung; ein Verlust ist negativ"
+        }
+      }
     },
     {
       "name": "heat mortality",

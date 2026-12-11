@@ -58,6 +58,9 @@ use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 class word_list_write_tests
 {
 
+    // the German standard name of the seed word "city" (base_phrases.json), which a refused translation keeps
+    const string CITY_DE = 'Stadt';
+
     function run(test_cleanup $t): void
     {
 
@@ -447,10 +450,10 @@ class word_list_write_tests
         // negative: the second word of the list cannot have the same name in the language
         $test_name = '... but a name in the language that another word has already is refused';
         $t->assert_text_contains($test_name, $msg->text(), $canton_de);
-        $test_name = '... so the second word keeps its name';
+        $test_name = '... so the second word keeps its name in the language';
         $wrd_de = new word($t->usr1);
         $wrd_de->load_by_id($wrd_city->id(), $msg_de);
-        $t->assert($test_name, $wrd_de->name(), word_names::CITY);
+        $t->assert($test_name, $wrd_de->name(), self::CITY_DE);
         $msg->reset();
         $msg_de->reset();
 

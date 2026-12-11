@@ -253,6 +253,16 @@ class test_users
     }
 
     /**
+     * @return user the row of the anonymous user of an ip, which carries the ip as its name (see user::get)
+     */
+    function user_anonymous(): user
+    {
+        $usr = $this->user_ip_loaded();
+        $usr->name = users::TEST_USER_IP;
+        return $usr;
+    }
+
+    /**
      * @return user a user that can be used for database write testing and that will be removed after testing
      */
     function user_add(): user

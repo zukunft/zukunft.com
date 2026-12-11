@@ -292,10 +292,11 @@ class controller
             $permitted = false;
             $msg->add(msg_id::CHANGE_BLOCKED_CROSS_ORIGIN, []);
             $this->not_permitted($msg);
-        } elseif (!server_guard::csrf_token_valid()) {
+        } elseif (!server_guard::csrf_token_valid() and !server_guard::from_own_frontend()) {
             // require the per-session csrf token in the X-CSRF-Token header (synchronizer token,
             // closes the same_origin both-headers-absent fail-open); a forged cross-site write
             // cannot supply it. see server_guard::csrf_token_valid
+            // the own frontend calls without the session, but has checked the token of the form of the visitor
             $permitted = false;
             $msg->add(msg_id::CHANGE_BLOCKED_SESSION_TOKEN, []);
             $this->not_permitted($msg);

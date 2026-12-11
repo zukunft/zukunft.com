@@ -454,6 +454,7 @@ the object structure is:
 ├── markdownUi - show a markdown document of /docs/ as html
 ├── pdf_fontUi - a TrueType font that a pdf embeds as a subset with the Identity-H encoding
 ├── pdf_writerUi - a minimal writer for a pdf with text, tables and one jpeg image
+├── pinned_pagesUi - $pin_pag - the static pages of the pinned views of config.yaml in the docroot
 ├── rest_callUi - functions used by the frontend to call the backend api of zukunft.com
 ├── scopesUi - scope constants used for html frontend
 ├── sheetUi - create the html code to display a spreadsheet

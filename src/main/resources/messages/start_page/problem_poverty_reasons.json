@@ -80,7 +80,13 @@
     },
     {
       "name": "hunger",
-      "description": "the chronic undernourishment: a habitual food intake that is too low to provide the dietary energy for a normal, active and healthy life"
+      "description": "the chronic undernourishment: a habitual food intake that is too low to provide the dietary energy for a normal, active and healthy life",
+      "translations": {
+        "de": {
+          "name": "Hunger",
+          "description": "die chronische Unterernährung: eine gewohnte Nahrungsaufnahme, die zu gering ist, um die Nahrungsenergie für ein normales, aktives und gesundes Leben zu liefern"
+        }
+      }
     },
     {
       "name": "air"

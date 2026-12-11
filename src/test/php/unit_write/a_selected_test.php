@@ -160,6 +160,8 @@ use Zukunft\ZukunftCom\test\php\unit\source_list_tests;
 use Zukunft\ZukunftCom\test\php\unit\source_tests;
 use Zukunft\ZukunftCom\test\php\unit\sql_tests;
 use Zukunft\ZukunftCom\test\php\unit\sys_log_tests;
+use Zukunft\ZukunftCom\test\php\unit\pinned_pages_tests;
+use Zukunft\ZukunftCom\test\php\unit\install_steps_tests;
 use Zukunft\ZukunftCom\test\php\unit\term_list_tests;
 use Zukunft\ZukunftCom\test\php\unit\term_tests;
 use Zukunft\ZukunftCom\test\php\unit\term_view_tests;
@@ -381,11 +383,15 @@ class a_selected_test extends all_unit_tests
         //new sql_tests()->run($this);
         // the reset of the sys_log throttle by the db setup
         new sys_log_tests()->run($this);
+        // the write of the static pages of the pinned views and the removal of the outdated ones
+        new pinned_pages_tests()->run($this);
+        // the ansible role and install.sh run the same scripts, ending with the update of the pinned pages
+        new install_steps_tests()->run($this);
         //new change_log_tests()->run($this);
         // the row_id of a job as text
         //new job_tests()->run($this);
         //new pod_tests()->run($this);
-        //new user_tests()->run($this);
+        new user_tests()->run($this);
         //new user_list_tests()->run($this);
         //new base_object_tests()->run($this);
         //new sandbox_tests()->run($this);
@@ -394,7 +400,8 @@ class a_selected_test extends all_unit_tests
         //new db_cache_tests()->run($this);
         //new horizontal_tests()->run($this);
         //new permission_tests()->run($this);
-        //new system_view_ui_tests()->run($this);
+        // the explanation of the start view by the description of its pinned view
+        new system_view_ui_tests()->run($this);
         //new word_tests()->run($this, $ui_unit->dto->typ_lst_cache);
         //new word_list_tests()->run($this);
         //new verb_tests()->run($this);
@@ -878,7 +885,7 @@ class a_selected_test extends all_unit_tests
             //run_db_link_test($all);
             //run_sandbox_test($all);
             //new lib_tests()->run($all);
-            //new user_write_tests()->run($this);
+            new user_write_tests()->run($this);
             //new user_log_write_tests()->run($this);
             //new sys_log_write_tests()->run($this);
             //new db_cache_page_write_tests()->run($this);

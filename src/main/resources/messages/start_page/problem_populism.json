@@ -231,7 +231,13 @@
       "from": "hide",
       "verb": "with",
       "to": "one-click",
-      "description": "a button that lets a reader hide a post or an account with one click, so that emotional content spreads less far (see fermi_internet_pro_contra.json)"
+      "description": "a button that lets a reader hide a post or an account with one click, so that emotional content spreads less far (see fermi_internet_pro_contra.json)",
+      "translations": {
+        "de": {
+          "name": "Ausblenden mit einem Klick",
+          "description": "eine Schaltfläche, mit der Lesende einen Beitrag oder ein Konto mit einem Klick ausblenden, damit sich emotionale Inhalte weniger weit verbreiten (siehe fermi_internet_pro_contra.json)"
+        }
+      }
     },
     {
       "from": "one-click hide",

@@ -143,6 +143,7 @@ use Zukunft\ZukunftCom\main\php\web\component\execute\system_page;
 use Zukunft\ZukunftCom\main\php\web\frontend;
 use Zukunft\ZukunftCom\main\php\web\helper\data_object as data_object_ui;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
+use Zukunft\ZukunftCom\main\php\web\html\pinned_pages;
 use Zukunft\ZukunftCom\main\php\web\sandbox\db_object;
 use Zukunft\ZukunftCom\main\php\web\log\change_log_named as change_log_ui;
 use Zukunft\ZukunftCom\main\php\web\html\rest_call;
@@ -215,6 +216,7 @@ include_once paths::MODEL_USER . 'user_official_type.php';
 include_once paths::MODEL_VIEW . 'view_type.php';
 include_once paths::MODEL_VIEW . 'view_link_type.php';
 include_once html_paths::HTML . 'styles.php';
+include_once html_paths::HTML . 'pinned_pages.php';
 include_once html_paths::REF . 'ref.php';
 include_once html_paths::SANDBOX . 'db_object.php';
 include_once html_paths::EXECUTE . 'system_form.php';
@@ -303,6 +305,8 @@ include_once test_paths::UNIT . 'language_tests.php';
 include_once test_paths::UNIT . 'job_tests.php';
 include_once test_paths::UNIT . 'change_log_tests.php';
 include_once test_paths::UNIT . 'sys_log_tests.php';
+include_once test_paths::UNIT . 'pinned_pages_tests.php';
+include_once test_paths::UNIT . 'install_steps_tests.php';
 include_once test_paths::UNIT . 'import_tests.php';
 include_once test_paths::UNIT . 'json_key_scan_tests.php';
 include_once test_paths::UNIT . 'wikidata_tests.php';
@@ -1122,6 +1126,25 @@ class test_base
         $msg_txt = $usr_msg->text();
         $usr_msg->reset();
         return $this->assert_text_contains($msg, $msg_txt, $expected, $exe_max_time);
+    }
+
+    /**
+     * check that the frontend message does not report the given message id, e.g. no missing chart column
+     *
+     * unlike assert_false the failure shows the text of the message, so that the reported problem can be seen
+     *
+     * @param string $msg (unique) description of the test
+     * @param user_message_ui $usr_msg the frontend message collected during the test
+     * @param msg_id $id the id of the message that must not be reported
+     * @return bool true if the message id has not been reported
+     */
+    function assert_msg_id_not(string $msg, user_message_ui $usr_msg, msg_id $id): bool
+    {
+        $result = true;
+        if ($usr_msg->has_msg_id($id)) {
+            $result = $this->assert_dsp($msg, false, $id->value . ' not reported', $usr_msg->text(), '');
+        }
+        return $result;
     }
 
     /**
@@ -2240,85 +2263,21 @@ class test_base
         return str_replace($relative, $absolute, $html);
     }
 
-    // the fields of a pinned view of config.yaml that the start page or the view shows, so each language of the view
-    // has them, e.g. the description that the start view shows above its table
-    const array PINNED_VIEW_TEXTS = [words::NAME, words::TOOLTIP, words::DESCRIPTION];
-    // the separator of the code ids of the languages of a pinned view e.g. "en, de"
-    const string PIN_LANGUAGE_SEP = ',';
-    // the message id of a text of the start page is its config.yaml key path below startup joined by this char,
-    // which also replaces the spaces of a key e.g. startup_pinned_views_pv_name
-    const string STARTUP_MSG_ID_SEP = '_';
-
     /**
-     * @param string $lan the code id of the language of the start page e.g. "de"
-     * @return array the active pinned views of config.yaml that list the language, by url name, each with the url or the
-     *               view name and the phrase name and with the name and the tooltip in the language (see html_base::start_page)
-     */
-    function pinned_views(string $lan = languages::DEFAULT): array
-    {
-        return $this->pinned_views_in($this->pinned_views_active(), $lan);
-    }
-
-    /**
-     * @param array $pin_lst the pinned views by url name e.g. of pinned_views_active()
-     * @param string $lan the code id of the language of the start page e.g. "de"
-     * @return array the pinned views that list the language, each with its name, its tooltip and its description in
-     *               the language
-     */
-    function pinned_views_in(array $pin_lst, string $lan): array
-    {
-        $result = [];
-        foreach ($pin_lst as $url_name => $pin) {
-            if (in_array($lan, $this->pin_languages($pin), true)) {
-                foreach (self::PINNED_VIEW_TEXTS as $field) {
-                    $pin[$field] = $this->pin_text($pin, $field, $lan);
-                }
-                $result[$url_name] = $pin;
-            }
-        }
-        return $result;
-    }
-
-    /**
-     * @return array the pinned views of config.yaml by url name that have a url or a view name, in any language
-     */
-    function pinned_views_active(): array
-    {
-        return array_filter($this->pinned_views_all(), fn(array $pin) => $this->pin_is_active($pin));
-    }
-
-    /**
-     * @return array the pinned views of config.yaml by url name that have no url and no view name
-     */
-    function pinned_views_inactive(): array
-    {
-        return array_diff_key($this->pinned_views_all(), $this->pinned_views_active());
-    }
-
-    /**
-     * @param array $pin a pinned view of config.yaml
-     * @return array the code ids of the languages whose start page links the pinned view e.g. ["en", "de"]
-     */
-    function pin_languages(array $pin): array
-    {
-        $lan_txt = (string)($pin[words::LANGUAGES] ?? '');
-        $lan_lst = array_map('trim', explode(self::PIN_LANGUAGE_SEP, $lan_txt));
-        return array_values(array_filter($lan_lst, fn(string $lan) => $lan != ''));
-    }
-
-    /**
-     * the check of the languages of the pinned views of config.yaml
+     * the check of the languages of the pinned views of config.yaml; the pinned views themselves are read by
+     * pinned_pages, which bin/pinned_pages.php uses to write the static pages of a pod
      *
-     * @param array $pin_lst the pinned views by url name e.g. of pinned_views_all()
+     * @param array $pin_lst the pinned views by url name e.g. of pinned_pages::pinned_views_all()
      * @return array a line per pinned view without a language, per listed language without its name or without the
      *               tooltip or the description that another listed language has, and per block of texts of a language
      *               that it does not list
      */
     function pinned_view_language_diff(array $pin_lst): array
     {
+        $pin_pag = new pinned_pages();
         $result = [];
         foreach ($pin_lst as $url_name => $pin) {
-            $lan_lst = $this->pin_languages($pin);
+            $lan_lst = $pin_pag->pin_languages($pin);
             if ($lan_lst == []) {
                 $result[] = $url_name . ' lists no language in ' . words::LANGUAGES;
             }
@@ -2354,17 +2313,18 @@ class test_base
 
     /**
      * @param array $pin a pinned view of config.yaml
-     * @param array $lan_lst the code ids of its languages e.g. of pin_languages()
+     * @param array $lan_lst the code ids of its languages e.g. of pinned_pages::pin_languages()
      * @return array per listed language without the name, or without the tooltip or the description that another listed
      *               language has, the field and the language e.g. "name in de"
      */
     private function pin_missing_texts(array $pin, array $lan_lst): array
     {
+        $pin_pag = new pinned_pages();
         $result = [];
-        foreach (self::PINNED_VIEW_TEXTS as $field) {
+        foreach (pinned_pages::PINNED_VIEW_TEXTS as $field) {
             $texts = [];
             foreach ($lan_lst as $lan) {
-                $texts[$lan] = $this->pin_text($pin, $field, $lan);
+                $texts[$lan] = $pin_pag->pin_text($pin, $field, $lan);
             }
             $missing = array_keys($texts, '', true);
             // a link needs its name, but a pinned view may have no tooltip and no description in any language
@@ -2379,7 +2339,7 @@ class test_base
 
     /**
      * @param array $pin a pinned view of config.yaml
-     * @param array $lan_lst the code ids of its languages e.g. of pin_languages()
+     * @param array $lan_lst the code ids of its languages e.g. of pinned_pages::pin_languages()
      * @return array the keys of the blocks of texts that are no listed language other than the default e.g. a typo "dee"
      */
     private function pin_unlisted_languages(array $pin, array $lan_lst): array
@@ -2390,78 +2350,16 @@ class test_base
     }
 
     /**
-     * @param array $pin a pinned view of config.yaml
-     * @param string $field the text e.g. words::NAME
-     * @param string $lan the code id of the language e.g. "de"
-     * @return string the text of the pinned view itself in the default language and else of the block of the language,
-     *                '' if it has none
-     */
-    private function pin_text(array $pin, string $field, string $lan): string
-    {
-        $texts = $pin;
-        if ($lan != languages::DEFAULT) {
-            $texts = $pin[$lan] ?? [];
-        }
-        return (string)($texts[$field] ?? '');
-    }
-
-    /**
-     * @param array $pin a pinned view of config.yaml
-     * @return bool true if the pinned view has a url or a view name, so it has a target to open
-     */
-    function pin_is_active(array $pin): bool
-    {
-        return ($pin[words::URL] ?? '') != '' or ($pin[triples::VIEW_NAME] ?? '') != '';
-    }
-
-    /**
-     * @return array the active and the inactive pinned views of config.yaml by url name
-     */
-    function pinned_views_all(): array
-    {
-        $pin_lst = $this->startup_config()[triples::PINNED_VIEWS] ?? [];
-        unset($pin_lst[words::TOOLTIP_COMMENT]);
-        return $pin_lst;
-    }
-
-    /**
-     * @param string $lan the code id of the language of the texts e.g. "de"
-     * @return array the texts of the start page of config.yaml by their key of triples::START_TEXTS e.g. the welcome
-     *               text below the logo, '' for a text that config.yaml does not have; in another language than the
-     *               default the text of its message id
-     */
-    function start_texts(string $lan = languages::DEFAULT): array
-    {
-        $startup = $this->startup_config();
-        $mtr = new Translator($lan);
-        $result = [];
-        foreach (triples::START_TEXTS as $key) {
-            $text = (string)($startup[$key][words::SYS_CONF_VALUE] ?? '');
-            $result[$key] = $this->startup_text($text, [$key], $mtr, $lan);
-        }
-        return $result;
-    }
-
-    /**
-     * @param array $keys the config.yaml keys of a text of the start page below startup e.g. ["welcome text"]
-     * @return string the message id of the text e.g. "startup_welcome_text"
-     */
-    function startup_msg_id(array $keys): string
-    {
-        $path = implode(self::STARTUP_MSG_ID_SEP, [words::STARTUP, ...$keys]);
-        return str_replace(' ', self::STARTUP_MSG_ID_SEP, $path);
-    }
-
-    /**
      * @return array the English texts of the start page of config.yaml by their message id, which en.yaml repeats and
      *               every other translation file translates; without an empty text, because it is not shown; the texts
-     *               of the pinned views are in config.yaml in each of their languages (see pinned_views)
+     *               of the pinned views are in config.yaml in each of their languages (see pinned_pages::pinned_views)
      */
     function startup_texts_by_msg_id(): array
     {
+        $pin_pag = new pinned_pages();
         $result = [];
-        foreach ($this->start_texts() as $key => $text) {
-            $result[$this->startup_msg_id([$key])] = $text;
+        foreach ($pin_pag->start_texts() as $key => $text) {
+            $result[$pin_pag->startup_msg_id([$key])] = $text;
         }
         return array_filter($result, fn(string $text) => $text != '');
     }
@@ -2493,25 +2391,6 @@ class test_base
     }
 
     /**
-     * @param string $text the English text of config.yaml e.g. the welcome text
-     * @param array $keys the config.yaml keys of the text below startup e.g. ["welcome text"]
-     * @param Translator $mtr the translator of the language, created once for all texts of a page
-     * @param string $lan the code id of the language of the text e.g. "de"
-     * @return string the text of config.yaml in the default language and '' for an empty one, else the text of its
-     *                message id in the language, which is never silently English: the translator shows that the
-     *                message id or its translation is missing and logs a warning
-     */
-    private function startup_text(string $text, array $keys, Translator $mtr, string $lan): string
-    {
-        $result = $text;
-        if ($lan != languages::DEFAULT and $text != '') {
-            $msg_id = $mtr->get($this->startup_msg_id($keys));
-            $result = $mtr->txt($msg_id, $lan);
-        }
-        return $result;
-    }
-
-    /**
      * @param Translator $mtr the translator of the language of a translation file
      * @param string $id_txt the message id of a text of the start page e.g. "startup_welcome_text"
      * @return string the text of the message id in the translation file, '' if the message id or its text is missing
@@ -2524,33 +2403,6 @@ class test_base
             $result = $mtr->txt($msg_id);
         }
         return $result;
-    }
-
-    /**
-     * the major languages for the footer of the start page: every language of the database but a regional variant,
-     * whose code id has a "_" e.g. en_us for US English, in the order of the database
-     *
-     * @return array the local names of the major languages by their code id e.g. ["ar" => "العربية"]
-     */
-    function start_languages(): array
-    {
-        global $sys;
-        $result = [];
-        foreach ($sys->typ_lst->lan->lst() as $lan) {
-            if ($lan->code_id != null and !str_contains($lan->code_id, '_')) {
-                $result[$lan->code_id] = $lan->local_name ?? $lan->name();
-            }
-        }
-        return $result;
-    }
-
-    /**
-     * @return array the config.yaml part of the start page with e.g. the pinned views and the welcome text
-     */
-    private function startup_config(): array
-    {
-        $yaml = yaml_parse_file(files_shared::CONFIG_YAML);
-        return $yaml[words::THIS_SYSTEM][triples::SYSTEM_CONFIG][words::SYSTEM][words::VIEW][words::STARTUP] ?? [];
     }
 
     /**
@@ -7399,20 +7251,50 @@ class test_base
     }
 
     /**
+     * get from an api entry point of this pod without the session cookie of api_login, like the own frontend calls
+     * the api for a visitor, to test the answer of a call that has no session
+     *
+     * @param string $url the complete url of the entry point with its url vars
+     * @param array $extra_headers e.g. the headers of the own frontend (rest_call::frontend_headers)
+     * @return array the http status code as text e.g. "200", which an assert compares, and the answer
+     */
+    function get_without_session(string $url, array $extra_headers = []): array
+    {
+        global $sys;
+
+        $sys->times->switch(system_time_type::LOCALHOST_VIEWS);
+        $curl = curl_init($url);
+        curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+        // as long as the assert of an api call waits, so that e.g. the first call with its config loading is measured
+        curl_setopt($curl, CURLOPT_TIMEOUT, self::TIMEOUT_LIMIT_REST);
+        curl_setopt($curl, CURLOPT_HTTPHEADER, $extra_headers);
+        $answer = curl_exec($curl);
+        if ($answer === false) {
+            $this->dsp_warning('requesting ' . $url . ' failed due to ' . curl_error($curl));
+            $answer = '';
+        }
+        $status = (string)curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
+        curl_close($curl);
+        $sys->times->switch();
+        return [$status, $answer];
+    }
+
+    /**
      * delete by an api entry point of this pod with or without the session cookie of api_login, like a request of
      * another page or program that has no session of this pod, to test the session check of a change
      *
      * @param string $url the complete url of the entry point with the id e.g. api/word/0
      * @param string $token the anti csrf token sent in its header, empty to send none
      * @param bool $with_session false to send the request without the session cookie
+     * @param array $extra_headers e.g. the headers of the own frontend (rest_call::frontend_headers)
      * @return array the http status code as text e.g. "401", which an assert compares, and the answer
      */
-    function delete_with_session(string $url, string $token, bool $with_session = true): array
+    function delete_with_session(string $url, string $token, bool $with_session = true, array $extra_headers = []): array
     {
         global $sys;
 
         $sys->times->switch(system_time_type::LOCALHOST_VIEWS);
-        $headers = [];
+        $headers = $extra_headers;
         if ($token != '') {
             $headers[] = api::CSRF_TOKEN_HEADER . ': ' . $token;
         }
@@ -7421,7 +7303,8 @@ class test_base
         if ($with_session) {
             curl_setopt($curl, CURLOPT_COOKIEFILE, $this->api_login_cookie_file);
         }
-        curl_setopt($curl, CURLOPT_TIMEOUT, self::TIMEOUT_LIMIT_LONG);
+        // as long as the assert of an api call waits (see get_without_session)
+        curl_setopt($curl, CURLOPT_TIMEOUT, self::TIMEOUT_LIMIT_REST);
         curl_setopt($curl, CURLOPT_CUSTOMREQUEST, rest_ctrl::DELETE);
         curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
         $answer = curl_exec($curl);

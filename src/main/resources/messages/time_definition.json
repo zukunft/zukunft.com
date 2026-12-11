@@ -10,7 +10,27 @@
     {
       "name": "Now",
       "type": "time",
-      "protection": "admin_protection"
+      "protection": "admin_protection",
+      "translations": {
+        "de": {
+          "name": "Jetzt"
+        },
+        "it": {
+          "name": "adesso"
+        },
+        "fr": {
+          "name": "maintenant"
+        },
+        "es": {
+          "name": "ahora"
+        },
+        "zh": {
+          "name": "现在"
+        },
+        "ar": {
+          "name": "الآن"
+        }
+      }
     },
     {
       "name": "day"
@@ -33,7 +53,27 @@
           "name": "January",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Januar"
+        },
+        "it": {
+          "name": "gennaio"
+        },
+        "fr": {
+          "name": "janvier"
+        },
+        "es": {
+          "name": "enero"
+        },
+        "zh": {
+          "name": "一月"
+        },
+        "ar": {
+          "name": "يناير"
+        }
+      }
     },
     {
       "name": "February",
@@ -44,7 +84,27 @@
           "name": "February",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Februar"
+        },
+        "it": {
+          "name": "febbraio"
+        },
+        "fr": {
+          "name": "février"
+        },
+        "es": {
+          "name": "febrero"
+        },
+        "zh": {
+          "name": "二月"
+        },
+        "ar": {
+          "name": "فبراير"
+        }
+      }
     },
     {
       "name": "March",
@@ -55,7 +115,27 @@
           "name": "March",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "März"
+        },
+        "it": {
+          "name": "marzo"
+        },
+        "fr": {
+          "name": "mars"
+        },
+        "es": {
+          "name": "marzo"
+        },
+        "zh": {
+          "name": "三月"
+        },
+        "ar": {
+          "name": "مارس"
+        }
+      }
     },
     {
       "name": "April",
@@ -66,7 +146,27 @@
           "name": "April",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "April"
+        },
+        "it": {
+          "name": "aprile"
+        },
+        "fr": {
+          "name": "avril"
+        },
+        "es": {
+          "name": "abril"
+        },
+        "zh": {
+          "name": "四月"
+        },
+        "ar": {
+          "name": "أبريل"
+        }
+      }
     },
     {
       "name": "May",
@@ -77,7 +177,27 @@
           "name": "May",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Mai"
+        },
+        "it": {
+          "name": "maggio"
+        },
+        "fr": {
+          "name": "mai"
+        },
+        "es": {
+          "name": "mayo"
+        },
+        "zh": {
+          "name": "五月"
+        },
+        "ar": {
+          "name": "مايو"
+        }
+      }
     },
     {
       "name": "June",
@@ -88,7 +208,27 @@
           "name": "June",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Juni"
+        },
+        "it": {
+          "name": "giugno"
+        },
+        "fr": {
+          "name": "juin"
+        },
+        "es": {
+          "name": "junio"
+        },
+        "zh": {
+          "name": "六月"
+        },
+        "ar": {
+          "name": "يونيو"
+        }
+      }
     },
     {
       "name": "July",
@@ -99,7 +239,27 @@
           "name": "July",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Juli"
+        },
+        "it": {
+          "name": "luglio"
+        },
+        "fr": {
+          "name": "juillet"
+        },
+        "es": {
+          "name": "julio"
+        },
+        "zh": {
+          "name": "七月"
+        },
+        "ar": {
+          "name": "يوليو"
+        }
+      }
     },
     {
       "name": "August",
@@ -110,7 +270,27 @@
           "name": "August",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "August"
+        },
+        "it": {
+          "name": "agosto"
+        },
+        "fr": {
+          "name": "août"
+        },
+        "es": {
+          "name": "agosto"
+        },
+        "zh": {
+          "name": "八月"
+        },
+        "ar": {
+          "name": "أغسطس"
+        }
+      }
     },
     {
       "name": "September",
@@ -121,7 +301,27 @@
           "name": "September",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "September"
+        },
+        "it": {
+          "name": "settembre"
+        },
+        "fr": {
+          "name": "septembre"
+        },
+        "es": {
+          "name": "septiembre"
+        },
+        "zh": {
+          "name": "九月"
+        },
+        "ar": {
+          "name": "سبتمبر"
+        }
+      }
     },
     {
       "name": "October",
@@ -132,7 +332,27 @@
           "name": "October",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Oktober"
+        },
+        "it": {
+          "name": "ottobre"
+        },
+        "fr": {
+          "name": "octobre"
+        },
+        "es": {
+          "name": "octubre"
+        },
+        "zh": {
+          "name": "十月"
+        },
+        "ar": {
+          "name": "أكتوبر"
+        }
+      }
     },
     {
       "name": "November",
@@ -143,7 +363,27 @@
           "name": "November",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "November"
+        },
+        "it": {
+          "name": "novembre"
+        },
+        "fr": {
+          "name": "novembre"
+        },
+        "es": {
+          "name": "noviembre"
+        },
+        "zh": {
+          "name": "十一月"
+        },
+        "ar": {
+          "name": "نوفمبر"
+        }
+      }
     },
     {
       "name": "December",
@@ -154,45 +394,305 @@
           "name": "December",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Dezember"
+        },
+        "it": {
+          "name": "dicembre"
+        },
+        "fr": {
+          "name": "décembre"
+        },
+        "es": {
+          "name": "diciembre"
+        },
+        "zh": {
+          "name": "十二月"
+        },
+        "ar": {
+          "name": "ديسمبر"
+        }
+      }
     },
     {
-      "name": "Jan"
+      "name": "Jan",
+      "translations": {
+        "de": {
+          "name": "Jan"
+        },
+        "it": {
+          "name": "gen"
+        },
+        "fr": {
+          "name": "jan"
+        },
+        "es": {
+          "name": "ene"
+        },
+        "zh": {
+          "name": "1月"
+        },
+        "ar": {
+          "name": "Jan"
+        }
+      }
     },
     {
-      "name": "Feb"
+      "name": "Feb",
+      "translations": {
+        "de": {
+          "name": "Feb"
+        },
+        "it": {
+          "name": "feb"
+        },
+        "fr": {
+          "name": "fév"
+        },
+        "es": {
+          "name": "feb"
+        },
+        "zh": {
+          "name": "2月"
+        },
+        "ar": {
+          "name": "Feb"
+        }
+      }
     },
     {
-      "name": "Mar"
+      "name": "Mar",
+      "translations": {
+        "de": {
+          "name": "Mär"
+        },
+        "it": {
+          "name": "mar"
+        },
+        "fr": {
+          "name": "mar"
+        },
+        "es": {
+          "name": "mar"
+        },
+        "zh": {
+          "name": "3月"
+        },
+        "ar": {
+          "name": "Mar"
+        }
+      }
     },
     {
-      "name": "Apr"
+      "name": "Apr",
+      "translations": {
+        "de": {
+          "name": "Apr"
+        },
+        "it": {
+          "name": "apr"
+        },
+        "fr": {
+          "name": "avr"
+        },
+        "es": {
+          "name": "abr"
+        },
+        "zh": {
+          "name": "4月"
+        },
+        "ar": {
+          "name": "Apr"
+        }
+      }
     },
     {
-      "name": "Jun"
+      "name": "Jun",
+      "translations": {
+        "de": {
+          "name": "Jun"
+        },
+        "it": {
+          "name": "giu"
+        },
+        "fr": {
+          "name": "jun"
+        },
+        "es": {
+          "name": "jun"
+        },
+        "zh": {
+          "name": "6月"
+        },
+        "ar": {
+          "name": "Jun"
+        }
+      }
     },
     {
-      "name": "Jul"
+      "name": "Jul",
+      "translations": {
+        "de": {
+          "name": "Jul"
+        },
+        "it": {
+          "name": "lug"
+        },
+        "fr": {
+          "name": "jul"
+        },
+        "es": {
+          "name": "jul"
+        },
+        "zh": {
+          "name": "7月"
+        },
+        "ar": {
+          "name": "Jul"
+        }
+      }
     },
     {
-      "name": "Aug"
+      "name": "Aug",
+      "translations": {
+        "de": {
+          "name": "Aug"
+        },
+        "it": {
+          "name": "ago"
+        },
+        "fr": {
+          "name": "aoû"
+        },
+        "es": {
+          "name": "ago"
+        },
+        "zh": {
+          "name": "8月"
+        },
+        "ar": {
+          "name": "Aug"
+        }
+      }
     },
     {
-      "name": "Sep"
+      "name": "Sep",
+      "translations": {
+        "de": {
+          "name": "Sep"
+        },
+        "it": {
+          "name": "set"
+        },
+        "fr": {
+          "name": "sep"
+        },
+        "es": {
+          "name": "sep"
+        },
+        "zh": {
+          "name": "9月"
+        },
+        "ar": {
+          "name": "Sep"
+        }
+      }
     },
     {
-      "name": "Oct"
+      "name": "Oct",
+      "translations": {
+        "de": {
+          "name": "Okt"
+        },
+        "it": {
+          "name": "ott"
+        },
+        "fr": {
+          "name": "oct"
+        },
+        "es": {
+          "name": "oct"
+        },
+        "zh": {
+          "name": "10月"
+        },
+        "ar": {
+          "name": "Oct"
+        }
+      }
     },
     {
-      "name": "Nov"
+      "name": "Nov",
+      "translations": {
+        "de": {
+          "name": "Nov"
+        },
+        "it": {
+          "name": "nov"
+        },
+        "fr": {
+          "name": "nov"
+        },
+        "es": {
+          "name": "nov"
+        },
+        "zh": {
+          "name": "11月"
+        },
+        "ar": {
+          "name": "Nov"
+        }
+      }
     },
     {
-      "name": "Dec"
+      "name": "Dec",
+      "translations": {
+        "de": {
+          "name": "Dez"
+        },
+        "it": {
+          "name": "dic"
+        },
+        "fr": {
+          "name": "déc"
+        },
+        "es": {
+          "name": "dic"
+        },
+        "zh": {
+          "name": "12月"
+        },
+        "ar": {
+          "name": "Dec"
+        }
+      }
     },
     {
       "name": "latest",
       "type": "latest",
-      "protection": "admin_protection"
+      "protection": "admin_protection",
+      "translations": {
+        "de": {
+          "name": "neueste"
+        },
+        "it": {
+          "name": "più recente"
+        },
+        "fr": {
+          "name": "plus récent"
+        },
+        "es": {
+          "name": "más reciente"
+        },
+        "zh": {
+          "name": "最新"
+        },
+        "ar": {
+          "name": "أحدث"
+        }
+      }
     },
     {
       "name": "percent"
@@ -247,7 +747,33 @@
       "type": "time_this",
       "description": "hardcoded formula to select now, today, this year, ...",
       "assigned_word": "year",
-      "protection": "admin_protection"
+      "protection": "admin_protection",
+      "translations": {
+        "de": {
+          "name": "dieses",
+          "description": "fest programmierte Formel, um jetzt, heute, dieses Jahr, ... auszuwählen"
+        },
+        "it": {
+          "name": "questo",
+          "description": "formula fissata nel codice per selezionare adesso, oggi, quest'anno, ..."
+        },
+        "fr": {
+          "name": "actuel",
+          "description": "formule codée en dur pour sélectionner maintenant, aujourd'hui, cette année, ..."
+        },
+        "es": {
+          "name": "este",
+          "description": "fórmula codificada de forma fija para seleccionar ahora, hoy, este año, ..."
+        },
+        "zh": {
+          "name": "本期",
+          "description": "用于选择现在、今天、今年……的硬编码公式"
+        },
+        "ar": {
+          "name": "حالي",
+          "description": "صيغة مبرمجة بشكل ثابت لاختيار الآن، اليوم، هذا العام، ..."
+        }
+      }
     },
     {
       "name": "next",
@@ -255,7 +781,33 @@
       "type": "time_next",
       "description": "hardcoded formula to select tomorrow, next week, next year, ...",
       "assigned_word": "year",
-      "protection": "admin_protection"
+      "protection": "admin_protection",
+      "translations": {
+        "de": {
+          "name": "nächstes",
+          "description": "fest programmierte Formel, um morgen, nächste Woche, nächstes Jahr, ... auszuwählen"
+        },
+        "it": {
+          "name": "prossimo",
+          "description": "formula fissata nel codice per selezionare domani, la prossima settimana, l'anno prossimo, ..."
+        },
+        "fr": {
+          "name": "suivant",
+          "description": "formule codée en dur pour sélectionner demain, la semaine prochaine, l'année prochaine, ..."
+        },
+        "es": {
+          "name": "siguiente",
+          "description": "fórmula codificada de forma fija para seleccionar mañana, la próxima semana, el próximo año, ..."
+        },
+        "zh": {
+          "name": "下期",
+          "description": "用于选择明天、下周、明年……的硬编码公式"
+        },
+        "ar": {
+          "name": "قادم",
+          "description": "صيغة مبرمجة بشكل ثابت لاختيار الغد، الأسبوع القادم، العام القادم، ..."
+        }
+      }
     },
     {
       "name": "prior",
@@ -263,7 +815,33 @@
       "type": "time_prior",
       "description": "hardcoded formula to select yesterday, previous week, last year, ...",
       "assigned_word": "year",
-      "protection": "admin_protection"
+      "protection": "admin_protection",
+      "translations": {
+        "de": {
+          "name": "vorheriges",
+          "description": "fest programmierte Formel, um gestern, die vorherige Woche, letztes Jahr, ... auszuwählen"
+        },
+        "it": {
+          "name": "precedente",
+          "description": "formula fissata nel codice per selezionare ieri, la settimana precedente, l'anno scorso, ..."
+        },
+        "fr": {
+          "name": "précédent",
+          "description": "formule codée en dur pour sélectionner hier, la semaine précédente, l'année dernière, ..."
+        },
+        "es": {
+          "name": "anterior",
+          "description": "fórmula codificada de forma fija para seleccionar ayer, la semana anterior, el año pasado, ..."
+        },
+        "zh": {
+          "name": "上期",
+          "description": "用于选择昨天、上周、去年……的硬编码公式"
+        },
+        "ar": {
+          "name": "سابق",
+          "description": "صيغة مبرمجة بشكل ثابت لاختيار الأمس، الأسبوع السابق، العام الماضي، ..."
+        }
+      }
     },
     {
       "name": "increase",
@@ -271,7 +849,33 @@
       "expression": "\"percent\" = ( \"this\" - \"prior\" ) / \"prior\"",
       "latex": "\\text{percent} = \\frac{ \\text{this} - \\text{prior} }{ \\text{prior} }",
       "assigned_word": "year",
-      "protection": "admin_protection"
+      "protection": "admin_protection",
+      "translations": {
+        "de": {
+          "name": "Zunahme",
+          "description": "die relative Veränderung eines Werts gegenüber der Vorperiode in Prozent, z. B. das Wachstum einer Bevölkerung von einem Jahr zum nächsten"
+        },
+        "it": {
+          "name": "aumento",
+          "description": "la variazione relativa di un valore rispetto al periodo precedente in percentuale, ad es. la crescita di una popolazione da un anno all'altro"
+        },
+        "fr": {
+          "name": "augmentation",
+          "description": "la variation relative d'une valeur par rapport à la période précédente en pourcentage, p. ex. la croissance d'une population d'une année à l'autre"
+        },
+        "es": {
+          "name": "aumento",
+          "description": "el cambio relativo de un valor respecto al período anterior en porcentaje, p. ej. el crecimiento de una población de un año al siguiente"
+        },
+        "zh": {
+          "name": "增幅",
+          "description": "一个数值相对于上一期的相对变化（以百分比表示），例如人口从一年到下一年的增长"
+        },
+        "ar": {
+          "name": "نسبة الزيادة",
+          "description": "التغير النسبي لقيمة ما مقارنةً بالفترة السابقة كنسبة مئوية، مثل نمو عدد السكان من سنة إلى السنة التالية"
+        }
+      }
     },
     {
       "name": "scale by factor",
@@ -279,7 +883,33 @@
       "expression": "\"one\" = \"prior\" * \"factor\"",
       "latex": "\\text{one} = \\text{prior} \\cdot \\text{factor}",
       "assigned_word": "factor",
-      "protection": "admin_protection"
+      "protection": "admin_protection",
+      "translations": {
+        "de": {
+          "name": "mit Faktor skalieren",
+          "description": "ein mit seinem Faktor skalierter Wert, der Wert der Vorperiode multipliziert mit der Zahl, die angibt, wie viel Mal größer dieser Wert ist, z. B. ein langfristiger Verlust, der das 13,2-Fache des Verlusts eines Jahres beträgt"
+        },
+        "it": {
+          "name": "scalare per fattore",
+          "description": "un valore scalato per il suo fattore, il valore del periodo precedente moltiplicato per il numero che indica quante volte questo valore è più grande, ad es. una perdita a lungo termine pari a 13,2 volte la perdita di un anno"
+        },
+        "fr": {
+          "name": "mettre à l'échelle par facteur",
+          "description": "une valeur mise à l'échelle par son facteur, la valeur de la période précédente multipliée par le nombre qui indique combien de fois cette valeur est plus grande, p. ex. une perte à long terme qui représente 13,2 fois la perte d'une année"
+        },
+        "es": {
+          "name": "escalar por factor",
+          "description": "un valor escalado por su factor, el valor del período anterior multiplicado por el número que indica cuántas veces mayor es este valor, p. ej. una pérdida a largo plazo que es 13,2 veces la pérdida de un año"
+        },
+        "zh": {
+          "name": "按倍数缩放",
+          "description": "按其倍数缩放的数值，即上一期的数值乘以表示该数值大多少倍的数，例如长期损失是一年损失的 13.2 倍"
+        },
+        "ar": {
+          "name": "تحجيم بعامل",
+          "description": "قيمة مُحجَّمة بعاملها، أي قيمة الفترة السابقة مضروبة في العدد الذي يبيّن كم مرة تكون هذه القيمة أكبر، مثل خسارة طويلة الأجل تبلغ 13.2 ضعف خسارة سنة واحدة"
+        }
+      }
     }
   ]
 }

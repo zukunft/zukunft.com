@@ -307,7 +307,13 @@
       "from": "loss",
       "verb": "of",
       "to": "growth",
-      "description": "the growth of the GDP per capita that is lost compared to a counterfactual without the cause"
+      "description": "the growth of the GDP per capita that is lost compared to a counterfactual without the cause",
+      "translations": {
+        "de": {
+          "name": "Wachstumsverlust",
+          "description": "das Wachstum des BIP pro Kopf, das gegenüber einem Vergleichsfall ohne die Ursache verloren geht"
+        }
+      }
     },
     {
       "name": "GDP per capita",

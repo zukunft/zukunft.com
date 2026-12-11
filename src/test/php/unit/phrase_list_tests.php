@@ -394,7 +394,7 @@ class phrase_list_tests
         sort($col_keys);
         $t->assert($test_name, $col_keys, $col_ids);
         $test_name = '... and a column built from a triple is the triple';
-        $pot_loss_id = $t_trp->potential_loss()->phrase()->id();
+        $pot_loss_id = -triple_names::POTENTIAL_LOSS_ID;
         $col_phr = $t_phr->list_columns_potential_loss_ui()->column_phrases()[$pot_loss_id] ?? null;
         $t->assert_true($test_name, $col_phr?->is_triple() ?? false);
         // negative: a list without a column definition has no column phrase
@@ -451,7 +451,7 @@ class phrase_list_tests
         // a column can be defined per unit, e.g. the potential gain in EUR as a mayor and in htp
         // as a minor column, where the unit names the measure whatever the scaling
         $phr_lst_ui = $t_phr->list_columns_gain_units_ui();
-        $pot_gain_id = $t_trp->potential_gain()->phrase()->id();
+        $pot_gain_id = -triple_names::POTENTIAL_GAIN_ID;
         $test_name = 'the tier of a column in a unit is the tier of its unit definition';
         $t->assert($test_name, $phr_lst_ui->column_tier($pot_gain_id,
             [word_names::TRILLION_ID, word_names::EUR_ID]), triples::SYSTEM_COLUMN_MAYOR_CODE_ID);
@@ -460,7 +460,7 @@ class phrase_list_tests
             [word_names::BILLION_ID, word_names::HTP_ID]), triples::SYSTEM_COLUMN_MINOR_CODE_ID);
         // negative: a unit that no definition names has no tier, if no definition is for any unit
         $test_name = 'a column in a unit without a definition has no tier';
-        $pct_id = $t_wrd->word_percent()->phrase()->id();
+        $pct_id = words::PCT_ID;
         $t->assert($test_name, $phr_lst_ui->column_tier($pot_gain_id, [$pct_id]), '');
         // negative: a definition for any unit is the fallback for a unit without a definition
         $test_name = 'a column in an undefined unit has the tier of the definition for any unit';
@@ -473,7 +473,9 @@ class phrase_list_tests
         // language, so the table finds the definitions of a phrase of a number by its id
         $test_name = 'a list in another language defines the columns of the default language';
         $ren_lst = $t_phr->list_global_problems_renamed_ui();
-        $t->assert($test_name, $ren_lst->column_ids(), $t_phr->list_global_problems_ui()->column_ids());
+        $col_ids = [word_names::PROBLEM_ID, -triple_names::POTENTIAL_LOSS_ID, word_names::REASON_ID,
+            word_names::SOLUTION_ID, -triple_names::POTENTIAL_GAIN_ID];
+        $t->assert_contains($test_name, $ren_lst->column_ids(), $col_ids);
         $test_name = '... with the same tier';
         $t->assert($test_name, $ren_lst->column_tier($pot_loss_id), triples::SYSTEM_COLUMN_MAYOR_CODE_ID);
         // negative: the name in the default language would select no column, so only the id joins the two answers
@@ -512,7 +514,7 @@ class phrase_list_tests
         // loss of reason" makes "potential loss" no reason, while "climate gas emissions (reason)"
         // links a reason to "reason" (see value_list::phrase_of_column)
         $test_name = 'a triple with the verb "of" names no child';
-        $cge_id = $t_trp->climate_gas_emissions()->phrase()->id();
+        $cge_id = -triple_names::CLIMATE_GAS_EMISSIONS_ID;
         $t->assert($test_name, $phr_lst_ui->child_ids($t_wrd->word_reason_ui()->phrase()), [$cge_id]);
         // the children are found by the id, because a phrase of a number has the name of the default language
         $test_name = 'the children of a list in another language are found by the id';
@@ -523,12 +525,12 @@ class phrase_list_tests
         $test_name = 'the rows of a phrase are the linked phrases and the linking triples';
         $phr_lst_ui = $t_phr->list_global_problems_ui();
         $row_ids = $phr_lst_ui->row_ids($phr);
-        $gw_ids = [$t_trp->global_warming()->phrase()->id(), $t_trp->global_warming_problem()->phrase()->id()];
+        $gw_ids = [-triple_names::GLOBAL_WARMING_ID, -triple_names::GLOBAL_WARMING_PROBLEM_ID];
         $t->assert_contains($test_name, $row_ids, $gw_ids);
         // negative: the link with the verb "of" names no row, like it names no child
         $test_name = '... but not a triple with the verb "of"';
         $reason_rows = $phr_lst_ui->row_ids($t_wrd->word_reason_ui()->phrase());
-        $t->assert_contains_not($test_name, $reason_rows, [$t_trp->potential_loss_of_reason()->phrase()->id()]);
+        $t->assert_contains_not($test_name, $reason_rows, [-triple_names::POTENTIAL_LOSS_OF_REASON_ID]);
         // negative: a list without a triple that links to the given phrase has no child of it
         $test_name = 'a list with no link to the given phrase returns no child';
         $phr_lst_ui = $t_phr->list_columns_loss_ui();

@@ -1,141 +1,53 @@
 # pending - list of planned llm prompts with prio 1
 
+## update pinned pages
+
+The script exists (2026-12-11, `docs/llm/log/2026-12-11_pinned_pages.md`): `bin/pinned_pages.php` writes the start
+pages and the short url pages of the pinned views, started as root by `script/server_admin.sh update-pinned-pages` and
+at the end of `update-program`. Still to do, each as its own change with its own log, test run and commit:
+
+1. a job type that runs `server_admin.sh update-pinned-pages` as the web user (the job runner runs as the web user,
+   but the docroot belongs to root), with its sudoers entry next to the two of `script/install.sh` and of the ansible
+   role (`program.yml`), and an api that adds the job for an admin only (`api/job` only changes or cancels a job), with
+   a positive test and a negative test of a normal user
+2. the button "update the pinned pages" in the admin configuration view `admin_config` (view 125, which still shows
+   only the placeholder), which adds the job and shows its state like the other jobs
+
 ## the start view in a language: the table and the chart of `view.php?m=1&dla=table_chart&q=de`
 
-request (2026-12-10): `http://localhost/http/view.php?m=1&dla=table_chart&q=de` does not yet show the table and the
-chart that the English start view shows; translate e.g. the table (problem, potential loss in trillion EUR, solution,
-potential gain in trillion EUR with the rows populism, health, global warming, poverty, disinformation and "... and 8
-more") or at least plan the steps
+implemented (2026-12-10): the start view finds its phrases by code id (log
+`docs/llm/log/2026-12-10_start_view_code_id.md`), the table joins its two api answers by the phrase id, the explanation
+is in the language of the page and the table and its charts show the names of the phrases of the numbers in the
+language of the page (log `docs/llm/log/2026-12-10_table_join_by_id.md` with the open points); the German names of
+`use_cases/start_page_details_de.html` are regenerated (c907dba2c); still to do: a full `test/test.php` and the check
+with the regenerated `list.csv` that a translation moves no id
 
-the cause, found in the code without opening the page (an open point of
-`docs/llm/log/2026-12-09_language_L4c.md`): the start view finds its phrases by the English names of the consts, but
-with `q=de` every api answer has the German names, and the backend name search in a language matches only the German
-name if the phrase has one, so the German start view has no row and no chart:
+the open steps:
 
-- the loads by name: `ui_list::start_page_phrase` (`load_related_by_name` and `load_by_name` of
-  `triples::GLOBAL_PROBLEM`, which is "globales Problem" in German), `phrase_list::load_column_definitions`
-  (`triples::SYSTEM_COLUMN`, "Spalte (System)") and `phrase_list::load_chart_definitions` (`triples::SYSTEM_CHART_TYPE`)
-- the comparisons with the loaded names: `$dto->phr_lst->get_by_name(triples::GLOBAL_PROBLEM)` in
-  `ui_list::start_page_phrase`, the column tiers `triples::SYSTEM_COLUMN_TIERS` in `phrase_list::column_tier`,
-  `column_definitions` and `column_phrases` and in `value_list::columns_of_tiers` and `tier_level`, the chart tiers in
-  `phrase_list::chart_definitions` (`tier_members`) and `ui_list::add_chart_definitions`
-
-what exists:
-
-- the api sends the code id of a word and of a triple to the frontend (`triple::api_json_array`), and the system
-  triples of the column and chart tiers have code ids (`triples::SYSTEM_COLUMN_CODE_ID`,
-  `SYSTEM_COLUMN_MAYOR_CODE_ID`, …, `SYSTEM_CHART_TYPE_DEFAULT_CODE_ID`, …); `global problem` has none
-- `api/phraseList` selects the related phrases by id (`url_var::PHRASE`) or by name, not by code id
-- the ui texts follow `q` (`$mtr`), e.g. "... and 8 more" and the tooltip of the chart
-- `solution_prio.json` has German names for 183 of 186 words and 116 of 194 triples (e.g. Populismus, potenzieller
-  Verlust, Billion (Skalierung)), but the 45 files of `messages/start_page/` (6437 named words and triples, e.g. the
-  solution "one-click hide" of `problem_populism.json`) have none; no data file has a translation in it, fr, es, zh
-  or ar
-- the German start page snapshot of `language_ui_tests::run_page_language_pod` (`use_cases/`) is expected without rows
-
-### step 1: the start view finds its phrases by code id in every language
-
-implemented (2026-12-10, log `docs/llm/log/2026-12-10_start_view_code_id.md` with the decisions and the open
-points): the `code_id` parameter of `api/phraseList`, the code id `global_problem` in `base_phrases.json` (its home
-file) and the tiers by code id; still to do: `test/reset_db.php` for the code id, then the runs below with
-`AUTO_UPDATE_TEST_FILES` for the new sql files `triple_by_code_id` and `word_by_code_id`
-
-the plan:
-
-- tests first, each with a negative: in a phrase list with German names and the code ids, the page phrase, the column
-  tiers and the chart tiers are found by their code id; an English name is not found by name in that list, and a
-  phrase without the code id is not taken
-- `global problem` gets the code id `triples::GLOBAL_PROBLEM_CODE_ID` in `solution_prio.json`, which is a system data
-  file (`files::SYSTEM_DATA_FILES`), so the code id is allowed and no id moves
-- the loads select by code id; for the developer to decide: a `code_id` parameter of `api/phraseList` for the
-  related load, or the id of the code id from an earlier load with the existing `url_var::PHRASE`
-- the comparisons use `get_by_code_id` and the code ids of the tiers instead of their names (e.g. a list
-  `triples::SYSTEM_COLUMN_TIER_CODE_IDS` next to `SYSTEM_COLUMN_TIERS`)
-- a fallback of the backend name search to the default name would fix the loads but not the comparisons, so it is not
-  enough alone
-- result: the German start view has the table and the chart, with the German names of `solution_prio.json` and the
-  English names of the `start_page/` files; the German start page snapshot changes, which the developer regenerates
-- runs: `test/test_part.php` with `base_ui_tests`, `language_ui_tests` and `run_start`, then `test/test.php`
-
-### step 2: the German names of the table and the chart
-
-- first: one language in all answers of the page; after step 1 the German start view has rows, but
-  `use_cases/start_page_details_de.html` (2026-12-10) shows the German column headers of the column definitions
-  (`api/phraseList`, in German) beside the English phrase names of the values (`api/valueList` reads them with
-  `cfg/phrase/phrase_list::load_names_by_ids`, a statement without language), and the frontend joins both by name: so
-  only "potenzieller Verlust von Ursache" has numbers, the rows are named by the reason ("GDP per capita change ,
-  populism") and three unknown columns appear ("15-year in GDP percent", "1990-2004 in percent", "5-year in GDP
-  percent"); decided by the developer (2026-12-10): the frontend joins the phrases of the table by id; implemented
-  with the log `docs/llm/log/2026-12-10_table_join_by_id.md`, which lists the open points e.g. the checks of a phrase
-  of a number by its English name, which break once the numbers come in the language of the page
-- the names that the table and the chart show: the problem of each row, its solution with the biggest gain (e.g.
-  "one-click hide"), the column headers, the unit and the scaling; first only these names, as `translations` > `de`
-  of the object in its home file (the first imported file, e.g. `start_page/problem_populism.json`)
-- check with the regenerated `list.csv` that a translation moves no id
-- the header "potential loss in trillion EUR": the German name of the scaling is "Billion (Skalierung)" with its
-  disambiguation, so the developer decides how a header names a scaling in a language (the symbol, or a name
-  without the brackets e.g. "Billionen EUR")
-- fix the German description of "solution" in `solution_prio.json`: it is "ein homogenes Gemisch aus einem Stoff, der
-  in einem Lösungsmittel gelöst ist" (the solution of chemistry) instead of the measure that solves a problem
-- test: the German start view shows "Populismus" and not "populism"
-
-### step 3: the other texts of the German start view
-
-- the explanation below the title (`ui_list::START_INTRO_NAMES`, the description of the pinned start view in
-  `config.yaml`) in the language of the page, e.g. like the name and the tooltip of a pinned view below its language;
-  implemented with the log `docs/llm/log/2026-12-10_table_join_by_id.md`
 - the number format: "5.86" follows the separators of the user settings (`config::thousand_sep`, `number_format`),
   not the page language; the developer decides whether a German page without user setting shows "5,86"
-- the labels and the title of the chart follow from step 2 and the translation files; check the svg in German
-
-### step 4, later: the other languages and the rest of `start_page/`
-
-- the about 6400 other names of the `start_page/` files in German, and the data of every file in it, fr, es, zh and
-  ar, e.g. by agents in waves like the ui translations of `docs/llm/log/2026-12-09_four_ui_languages.md`
+- check the labels and the title of the charts in German
+- the header of the table and the chart title name "globales Problem" in the singular, because a triple has no plural
+  and the frontend guesses the plural in the default language only
+- later: the about 6400 other names of the `start_page/` files in German, and the data of every file in it, fr, es,
+  zh and ar, e.g. by agents in waves like the ui translations of `docs/llm/log/2026-12-09_four_ui_languages.md`
 
 ## static start page in the language of the user
 
-done (2026-12-09, log `docs/llm/log/2026-12-09_static_start_page_language.md` with the decisions of the developer):
-the test run writes `index_de.html` from the template `index.html`, every link of the German page keeps the language
-and the search field of the start page searches; still to do: an error free `/test/test.php`, also for the follow-up
-of the log (`sys_log_read_tests` counts only the open entries of the run and finds the entries of the db setup by
-their function; `setup_db` resets the sys_log throttle)
-
-the open points:
+the open points of the log `docs/llm/log/2026-12-09_static_start_page_language.md`:
 
 - the search suggestions of index.html stay English, because the find view searches the names of the default
   language only (`term_list::load_like`); "raking" in the suggestions and in `start_page_search_placeholder` is
   probably a typo of "ranking" and finds nothing
 - the intro link of the German welcome text opens the English `idea_and_intro`; `docs.csv` has `idee_und_einstieg`,
   but `http/docs.php` does not read `q`
-- the German name of the NPP pin is "neues CH-AKW" instead of "neues CH-KKW" (`docs/todo.md`: "NPP -> de: AKW"); the
-  name is in `config.yaml` now (`pinned views > nnp > de`)
 - the check that en.yaml repeats the texts of config.yaml moves from `system_views_read_tests` to `coding_rule_tests`,
   because it needs no database (`coding.md`: pure → `unit/`), next to `config_yaml_word_triple_tests` and
   `translation_file_tests`
 - for the developer to decide: the German texts "Unternehmensblatt", "Handelseinheiten", "CO2-Grenzausgleich" and the
   tooltip of "Globale Probleme" (in `config.yaml` now, below `de` of each pinned view)
 
-### pinned views in config.yaml
-
-done (2026-12-09, log `docs/llm/log/2026-12-09_pinned_view_languages.md`): each pinned view lists its `languages`
-and has its name and tooltip of each other language below the code id of the language; the NPP vote is linked by
-`akw` in German, `nucleaire` in French, `nucleare` in Italian and `nnp` in the other languages; still to do:
-`test/reset_db.php`, `test/test_re_pin.php` and an error free `/test/test.php`
-
-the prompt was: create new entries for de e.g.
-'
-akw:
-url: ""
-view name: "Calculator"
-phrase name: "new NPP vote 2027"
-name: "neues CH-KKW"
-'
-
-
-if done remove this prompt from pending.md
-
-#### open points of the review of the uncommitted changes (2026-12-10)
+### open points of the review of the pinned views in config.yaml (2026-12-10)
 
 - the static search uses a numeric view id (`html_base::start_search`, `html_base.php:531`): the search field of the
   static pages is written with `views::WORD_FIND_ID` (`m=107`); signup and login use the code id instead, because, as
@@ -155,14 +67,8 @@ if done remove this prompt from pending.md
 - outdated comments that still mention message ids for pinned views, which they no longer have:
   `test_base.php:2248` ("e.g. startup_pinned_views_pv_name") and `system_views_read_tests.php:731` ("so the id of a
   new pinned view follows from config.yaml")
-- the open point above of the German NPP name "neues CH-AKW" below `nnp > de` is outdated: `nnp` no longer lists
-  German, and `akw` already has "neues CH-KKW"
 - `pending_prio_2.md` "the Arabic pages are written left to right" says `view.php?l=ar`, but the url var is `q`; that
   section and "the English title of the confirm forms of a change and a delete" also leave out `ar.yaml`
-
-**next prompt**
-
-**full test run: /test/test.php**
 
 ## language
 
@@ -222,7 +128,9 @@ the translation plan is done: waves 1 to 4 (commits 39766b8d8 to 65117609d, logs
 - five explicit English triple names in `solution_prio.json` repeat their generated name (`EUR per person year`,
   `range bars of potential loss`, `potential gain and initial effort`, `scatter plot of potential gain and initial
   effort`, `numeric descending of potential loss`); an explicit name never repeats `<from> <verb> <to>`, so their
-  `name` is removed and the import derives it (L3d)
+  `name` is removed and the import derives it (L3d); the `name` of their six translations goes with it, because a
+  triple without explicit name gets its name in a language from its translated parts (log
+  `docs/llm/log/2026-12-10_data_translation_T1.md`)
 - the test word "System Test Measure Word e.g. CHF" (id 3575) was left over by one test run of wave 4, which rewrote
   `type_lists.json` (`system_phrases`) and the phrase selectors of 15 html snapshots; these were not committed and the
   cause is not found, so a file rewritten with this word is not committed
@@ -315,14 +223,6 @@ create a script that checks if the value in a table matches the result of the li
 `portfolio_split_calculator.json` is added). The remaining steps fix
 src/test/resources/web/html/use_cases/portfolio_split_calculator_js.html and the related reports.
 
-**Decisions of the developer (2026-11-25)**, no open question:
-1. the rounding of a tie: keep the stored numbers, which are just below the tie (e.g. 420.499999), and avoid the
-   rounding noise in the calculation (12 decimals), so that a tie is a tie in all five evaluators
-2. the position of the "Import" button: keep it below Save, as the generated page has it; the sample is not followed
-3. the font of the diagram scale: a monospace font, as in the sample
-4. a deviation that rounds to zero: shown as `0.00`, never as `-0.00`, so without the sign and without the style of
-   a negative number; the sample is not followed in this point
-
 The open tasks in the suggested order, each with its own log section and a run before the next one:
 
 #### 3. the rows of the import of a bank report (step 7 (13))
@@ -357,8 +257,8 @@ use case has it yet.
 #### 5. save FX rates to the database without a full reload and import FX rates
 
 Decisions of the developer (2026-11-29 and 2026-11-30):
-- "Save FX rates" saves the rates to the database and updates the page without a complete reload, if possible;
-  "Download FX" gives the csv of the page without a save
+- "Save FX rates" saves the rates to the database and updates the page without a complete reload, if possible (the
+  save with a reload and "Download FX" are done)
 - "Import FX" reads a csv file in the format of "Download FX",
   `src/test/resources/export/use_cases/portfolio_split_fx_rates_pip.csv`
   (`from_ccy,to_ccy,pip,number,timestamp,source`, the number as the rate per pip units of the foreign currency), on
@@ -778,10 +678,9 @@ adding or changing a verb is at the moment a code change which requires a full t
 
 ## api security
 
-the test that an api change outside of a session is refused and the login link of the calculator editor are done
-(`docs/llm/log/2026-11-28_api_session_relogin.md`); open: a session can only be created either via a proper session
-start via gui or using a predefined api session login that uses e.g. a public / private key pair and other extra
-security
+a session can only be created either via a proper session start via gui or using a predefined api session login that
+uses e.g. a public / private key pair and other extra security (the refused api change outside of a session is done,
+`docs/llm/log/2026-11-28_api_session_relogin.md`)
 
 if done remove this prompt from pending.md
 
@@ -1177,8 +1076,8 @@ the lead checks "view edit" for the "... more" limit only. One phase, three agen
 
 ## view edit
 
-move the entries like 'main + variance' from the '...' menu in the table component to the 'edit icon' menu in the navbar
-if there are more than 5 (config.yaml value) entries in one group show a '... more' entry in the menu
+if there are more than 5 (config.yaml value) entries in one group of the 'edit icon' menu in the navbar show a
+'... more' entry in the menu
 
 ## import / export
 
@@ -1286,8 +1185,8 @@ an old change: the lead fixes it if still open. One phase, five agents in parall
 
 ## use cases
 
-add the company sheet use case and pin it and the CBAM calculation (`use_cases/cbam_calculator.json`) on the start
-page; the two pins of `config.yaml` (startup > pinned views) have an empty view and phrase name
+pin the CBAM calculation (`use_cases/cbam_calculator.json`) on the start page; its pin `cbam` in `config.yaml`
+(startup > pinned views) has an empty view and phrase name
 
 ## clean up
 
@@ -1810,10 +1709,6 @@ add group add, change and del workflows
 
 check if the views_by_id are 'useful'
 
-## admin
-
-add to the admin menu a page that shows the system errors
-
 ## main pages
 
 in the logout page (`system_page::logout_body`) label the back button 'OK' instead of `FORM_FIELD_BACK` and make the
@@ -1950,8 +1845,6 @@ Unused additions in tests: graph_tests.php:60-62 adds $base_url, $
 lan, $url_arr — none used in the file; languages is imported unused in both graph_tests.php and horizontal_ui_tests.php.
 Tooltip regression, visible in base_ui_tests.php:512: the delete title went from delete this formula of scale minute to sec to delete this formula — the object name dropped out of the button title. Intentional?
 Nit: shared/const/words.php:335 inserts SOLUTION after STATEMENT, breaking the alphabetical order of that list.
-docs/llm/pending.md drops the self:: vs $this:: item (correctly — db_object::btn_add
-uses $this::VIEW_ADD_ID) but keeps the AUTO_UPDATE_TEST_FILES item, which is still open per point 1.              
 horizontal_ui_tests:106-111 calls these for many classes but only asserts the icon is present, not the url — so nothing catches it.
 dsp_list () drops the add button on an empty list. $vrb is assigned inside the foreach, so it stays null when there are
 no verbs and the if
@@ -1969,22 +1862,6 @@ sort_by_name ()'s docblock is now false (type_list.php:403). It justifies return
 text_h4 () breaks the pattern of its siblings. text_h1/2/3 pass the matching level as the non-bootstrap tag (H2,H1 / H4,H2 / H5,H3); text_h4 passes self::H6, self::H3, so with UI_USE_BOOTSTRAP = false an h4 renders as <h3>. Invisible today because bootstrap is on — the snapshot correctly shows <h6>.
 The snapshot does not actually exercise sort_by_impact (). Every verb from load_dummy () has impact 0.0, so the short and more versions fall through to the name tie-break and render alphabetically — identical to what sort_by_name () would produce. The new sort is unproven by the committed test; a fixture with distinct impacts (or an assert on sort_by_impact () directly) would close that.
 $url_arr is unused in both verb_list_ui_tests.php:64 and word_list_ui_tests.php:57. Nothing on either page takes one.
-word_list_ui_tests.php / word_list.html are unrelated to this change. The only effect is that the three stylesheet hrefs
-became absolute (http://localhost/…) because $base_url, $lan were added to its html_page_test call. Fine in itself, but
-it is a separate concern riding along — worth a glance that you want it in this commit.
-The component insertion point causes ~1,600 lines of avoidable churn. I placed system title user directly after system
-title user settings, which lands it at component id 98 and shifts every later component id by one:
-unit/component/list.csv 450 changed lines, unit/component_link/list.csv 1,866. Appending both new components at the end
-of their components blocks would have given the same result with a two-line fixture diff. I checked the pinned consts in
-shared/const/components.php — the highest is FORM_PLURAL_ID = 92, below the insertion point, so nothing is silently
-mis-pinned. But if you would rather not carry that renumbering, moving the two definitions to the end of their blocks
-and re-running is cheap now and awkward later.
-Seven user snapshots were renamed, not edited — 74_user.html → 74_user_9.html, and likewise 49, 50, 62, 85, 87, 89. The
-filename carries the dbo id, which is now 9 instead of 0. Correct consequence of user_filled_loaded, but it makes the
-diff read as delete+add; worth confirming the deletions are the paired old files and that the runner's "remove test
-files not used any more" pass did not drop anything else.
-component_types.csv gains a seeded row, so the database needs the new type. I read that as data rather than structure
-and left version.txt alone — your call if it should carry the minor bump plus a db_check step.
 The new component is not wrapped in the row col-md-12 column div — visible in 74_user_9.html: the first four components
 each sit in <div class="row col-md-12">, the fifth does not. Since the request was specifically "in a fixed column",
 this defeats the point of the placement.
@@ -1993,8 +1870,6 @@ The cause is pre-existing, not introduced here: view_exe::show () wraps a row on
 bare $result .= $row; with no div_row (). So the last component of any view has always been unwrapped — in the committed
 snapshot it was user system errors that lacked the div, and now it is the new one. Fixing the flush to use div_row ()
 with the same style resolution would wrap both, and would change the tail of many view snapshots.
-The files also switched from 2-space to 4-space indentation, confirming a different writer than whatever produced the
-committed versions.
 rest_call::api_call ()
 gained $extra_headers for a test-only need. The parameter exists solely so assert_api_get_not_permitted () can send X-Forwarded-For and reach the rejection arm — no production caller passes it. Defensible (the local test runner is an own-pod call, so there is no other way to exercise that branch), but it is production API surface added for a test.
 The two skip-guards in assert_api_get / assert_api_get_by_text got looser. They now also skip when the response lacks an email field. That correctly absorbs the new core-json response when the admin login fails — but it also means a genuine regression that drops the email from the admin response would be silently skipped rather than failing. Narrower would be to check for the msg key or an explicit core-shape match rather than "email missing".
@@ -2015,42 +1890,24 @@ everything — silently correct-looking, easy to get wrong. A
 The per-group cap re-reads the config per section. time_groups () and relevant_phrase_groups () each call configured_limit () for $
 per_group, and group_block () calls it again per group. Correct, just repeated work on a hot path; passing it down with
 the budget would do.
-The word pages moved too — word.html, word_api.html, word_default_word_1/197, word_del, word_edit, value_list.html all
-changed. Expected (the same renderer), but they are the pages to eyeball for over-truncation, since the fixtures there
-are small and now render against a limit of 6 in tests.
 The owner is still not rendered — the task is incomplete. No snapshot anywhere contains ow=. url_mapper::url_par ()
 drops null values,
 so $obj->get_user ()->name () is null when the test url is built, and the system show field owner component renders nothing on both 116_formula_link_1.html and 115_component_1.html. The transport chain exists end to end; the test fixture just never supplies the name.
 view_relation start position is now an empty field. Removing the 'position missing missing' placeholder was right, but test_mappers::view_relation_url doesn't carry url_var::POSITION (and view_relation has no to_url_array override), so 43_view_relation_update_1.html renders the field with no value. Component link works (value="1"), formula link is fully wired. That is exactly the "unexplained asymmetry" the fix-the-pattern rule warns about — one of the three is wired, one reads from an existing url var, one can't.
 Empty "Changes" tab on the formula link page. change_log_table_pure returns a table with when / who / what headers even with zero rows, so tab_box doesn't drop it. 116_formula_link_1.html shows a Changes tab containing only headers.
-Seed component ids shifted. The three new components in base_views.json pushed Cash Flow Statement 344→347 and company with ratios 345→348. list.csv is regenerated and no *_ID const pins either, so nothing broke — reporting it rather than absorbing it silently, as the json rules require.
 Two include_once lines commented out (yours): sandbox_named.php no longer includes its own parent sandbox.php, and type_list.php drops change_table_field.php. Same shape in web/sandbox/sandbox.php, where change_log_list.php is commented out while api_mapper does new change_log_list (). All load today, but each now depends on some other file loading the class first — the same class of fragility as the sandbox_link fatal.
-Minor: $url_arr is declared but unused in source_ui_tests.php and user_ui_tests.php (used 4× in component_ui_tests.php).
+Minor: $url_arr is declared but unused in source_ui_tests.php (used 4× in component_ui_tests.php).
 And code_object_name_exceptions.md grew for formula_link — my test vars $lnk_fld_url, $
 lnk_plain, $lnk_tab — against the rule that the list stays short.
-Not a defect: the coverage doc lists show_link_type, show_order_nbr and link_type as "0 unit test calls". They are tested, but in unit_ui/, which that generator doesn't count.     
-api/ui_config/ui_config.json — timestamp-only diff. Only the header timestamp changed. Consider reverting; it's pure churn.
 load_sql_by_user_value () is public but has no external caller. load_by_user () is the only user. Its sibling load_sql_by_user () is public too, and the test calls it directly, so this matches the local convention — just noting it.
 sort_by_time_and_cut () duplicates the web twin. The frontend web/log/change_log_list already has sort_by_time_and_what () + head (). The two apps are deliberately independent (docs/llm/frontend.md), so this is the accepted pattern rather than a DRY violation — but the backend now sorts and the frontend re-sorts the same list.
 The changes table comment is the load contract. load_by_user () reading 13 tables rests entirely on that comment ("all tables except value and link changes"). If a value change ever lands in changes, it would be listed twice. Not currently possible, but nothing asserts it.
-version.txt correctly untouched — no json format or db structure change.
-Generated docs: code_user_message_exceptions.md only shifts a line number, doesn't grow. code_test_coverage.md adds the three new functions.
 The fold is duplicated verbatim in the backend and the frontend std_table* function. That mirrors the existing prefix-strip duplication rather than adding a new pattern, so it is consistent, but both copies now have to move together.
-Verification: start page and user page render without a fatal; a script replaying both std_table* functions over every row of change_tables.csv shows all fifteen user_values* folding to values while user_value_links, value_ts_data, the change_values_* log tables and the *_standard* tables stay untouched; and a text group id round-trips through the api mapper into …?m=19&id=PmS%2BXk9wQzR0dGVzdA&n=&8n=123456&z=1. No sql fixtures need regenerating — the l2.table_id  filter travels as a bound parameter (= ANY ($
-2) / IN (?)), so the longer list does not change the prepared-statement text. No secrets in the diff.
-A caller I missed, already fixed by you: test_words::zh_full_ui () calls the web word's set_type, so it needed
-user_message_ui not user_message. My caller scan mis-classified it because zh_ui () returns a word_ui. I re-checked —
-that was the only one; every other set_type call is on a backend word, a component, element or sql_db.
-The fixtures are now coherent: component 352 = the new field, link 1013 = verb view position 7, sub-title 8, triples 9 —
-exactly as computed; the api type-list fixtures carry only the new system_show_field_name_in_formulas, none of the old
-colliding name. The verb snapshot's triples are in ascending id order, confirming the tie-break landed.
 change_log_list_word_1.json shifted by +3 (ids 6885→6888 …) — the re-import wrote three more change rows. That fixture
 pins absolute change-log ids, so it will drift on every re-import; not caused by this change, but worth knowing.
 docs/code_user_message_exceptions.md now reports db_object_seq_id.php:350 - user_message $msg = new user_message (),
 instead of the full signature — the generator matches a single line and your reformat of api_json split the signature
 across lines. Cosmetic, but the entry is now less readable than its siblings.
-Checked and clean: no &&/|| in added code, no secrets, includes and use blocks alphabetically placed, log_err only on
-genuine programming-error paths.
 
 Worth deciding
 Button tooltips lost their object detail. formula::btn_edit ()/btn_del () were renamed to *_back, so the formula page
@@ -2059,7 +1916,6 @@ no $explain. Visible in formula.html: title="change formula for scale minute to 
 explain path too.
 api/.htaccess — <FilesMatch
 "^[A-Za-z0-9_]+$"> re-allows every extensionless name under /api, which is what the routes need. Worth noting it also re-allows any other dot-free file that lands there; a tighter alternative is listing the route names, at the cost of maintenance. Your call — the current form is the one I proposed.
-src/test/resources/unit/user/list.csv and api/ui_config/ui_config.json changed too — presumably from a reset_db run; worth a glance that they belong in this commit.
 code_object_name_exceptions.md grows by two: $lst_dbl
 and $lst_empty are added to the verb_list line. Three instances in one scope is a legitimate deviation, but the file is supposed to shrink — $
 vrb_lst, $vrb_lst_dbl, $vrb_lst_empty in the test would keep it flat.
@@ -2159,19 +2015,6 @@ fields impact and inactive as display-only info in the edit view next to the exi
 **next prompt**
 
 **full test run with re-pin: first /test/reset_db.php, then at least twice /test/test.php**
-
-**Prompt:** the word splitter (size S). One agent: "later", the word splitter in `convert_wikipedia_table.php` with a
-positive and a negative test.
-
-## later
-
-add the word splitter to convert_wikipedia_table.php
-
-if done remove this prompt from pending.md
-
-**next prompt**
-
-**full test run: /test/test.php**
 
 **Prompt:** the error limit for independent import entries (size M; re-pin, because the new `config.yaml` key
 becomes a seed word and shifts the ids after it). One agent: "error limit", see `docs/llm/dependent-errors.md` and

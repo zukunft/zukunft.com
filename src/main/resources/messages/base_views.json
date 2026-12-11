@@ -10,17 +10,95 @@
     {
       "name": "phrase",
       "description": "simply show the name of a word or triple",
-      "type": "phrase_name"
+      "type": "phrase_name",
+      "translations": {
+        "de": {
+          "name": "Phrase",
+          "description": "einfach den Namen eines Worts oder Tripels anzeigen"
+        },
+        "it": {
+          "name": "frase",
+          "description": "mostra semplicemente il nome di una parola o di una tripla"
+        },
+        "fr": {
+          "name": "phrase",
+          "description": "afficher simplement le nom d'un mot ou d'un triplet"
+        },
+        "es": {
+          "name": "frase",
+          "description": "mostrar simplemente el nombre de una palabra o de un triple"
+        },
+        "zh": {
+          "name": "短语",
+          "description": "仅显示词或三元组的名称"
+        },
+        "ar": {
+          "name": "عبارة",
+          "description": "إظهار اسم الكلمة أو الثلاثية فحسب"
+        }
+      }
     },
     {
       "name": "ranking parameters",
       "description": "the parameters used to calculate a ranking",
-      "type": "ranking_parameters"
+      "type": "ranking_parameters",
+      "translations": {
+        "de": {
+          "name": "Ranking-Parameter",
+          "description": "die Parameter, die zur Berechnung eines Rankings verwendet werden"
+        },
+        "it": {
+          "name": "parametri della classifica",
+          "description": "i parametri usati per calcolare una classifica"
+        },
+        "fr": {
+          "name": "paramètres de classement",
+          "description": "les paramètres utilisés pour calculer un classement"
+        },
+        "es": {
+          "name": "parámetros de clasificación",
+          "description": "los parámetros utilizados para calcular una clasificación"
+        },
+        "zh": {
+          "name": "排名参数",
+          "description": "用于计算排名的参数"
+        },
+        "ar": {
+          "name": "معلمات الترتيب",
+          "description": "المعلمات المستخدمة لحساب الترتيب"
+        }
+      }
     },
     {
       "name": "ranking list",
       "description": "list sorted by the calculated ranking",
-      "type": "ranking_list"
+      "type": "ranking_list",
+      "translations": {
+        "de": {
+          "name": "Rangliste",
+          "description": "nach dem berechneten Ranking sortierte Liste"
+        },
+        "it": {
+          "name": "elenco della classifica",
+          "description": "elenco ordinato in base alla classifica calcolata"
+        },
+        "fr": {
+          "name": "liste de classement",
+          "description": "liste triée selon le classement calculé"
+        },
+        "es": {
+          "name": "lista de clasificación",
+          "description": "lista ordenada según la clasificación calculada"
+        },
+        "zh": {
+          "name": "排名列表",
+          "description": "按计算出的排名排序的列表"
+        },
+        "ar": {
+          "name": "قائمة الترتيب",
+          "description": "قائمة مرتبة حسب الترتيب المحسوب"
+        }
+      }
     },
     {
       "name": "system sub title description",
@@ -59,7 +137,33 @@
       "name": "change log table pure",
       "description": "show the change log of this word or triple as a borderless table with the columns when, who and what",
       "type": "invisible_change_log_table",
-      "code_id": "invisible_change_log_table_word"
+      "code_id": "invisible_change_log_table_word",
+      "translations": {
+        "de": {
+          "name": "Änderungsprotokoll reine Tabelle",
+          "description": "das Änderungsprotokoll dieses Worts oder Tripels als rahmenlose Tabelle mit den Spalten wann, wer und was anzeigen"
+        },
+        "it": {
+          "name": "registro modifiche tabella semplice",
+          "description": "mostra il registro delle modifiche di questa parola o tripla come tabella senza bordi con le colonne quando, chi e cosa"
+        },
+        "fr": {
+          "name": "journal des modifications tableau simple",
+          "description": "afficher le journal des modifications de ce mot ou triplet sous forme de tableau sans bordure avec les colonnes quand, qui et quoi"
+        },
+        "es": {
+          "name": "registro de cambios tabla simple",
+          "description": "mostrar el registro de cambios de esta palabra o triple como una tabla sin bordes con las columnas cuándo, quién y qué"
+        },
+        "zh": {
+          "name": "更改日志纯表格",
+          "description": "将此词或三元组的更改日志显示为无边框表格，包含何时、何人和何事三列"
+        },
+        "ar": {
+          "name": "سجل التغييرات جدول بسيط",
+          "description": "إظهار سجل التغييرات لهذه الكلمة أو الثلاثية كجدول بلا حدود يضم الأعمدة متى ومن وماذا"
+        }
+      }
     },
     {
       "name": "Word",
@@ -69,68 +173,406 @@
     {
       "name": "Term",
       "description": "simply show the name of a word, triple, verb or formula",
-      "type": "term_name"
+      "type": "term_name",
+      "translations": {
+        "de": {
+          "name": "Begriff",
+          "description": "einfach den Namen eines Worts, Tripels, Verbs oder einer Formel anzeigen"
+        },
+        "it": {
+          "name": "termine",
+          "description": "mostra semplicemente il nome di una parola, tripla, verbo o formula"
+        },
+        "fr": {
+          "name": "terme",
+          "description": "afficher simplement le nom d'un mot, d'un triplet, d'un verbe ou d'une formule"
+        },
+        "es": {
+          "name": "término",
+          "description": "mostrar simplemente el nombre de una palabra, triple, verbo o fórmula"
+        },
+        "zh": {
+          "name": "术语",
+          "description": "仅显示词、三元组、动词或公式的名称"
+        },
+        "ar": {
+          "name": "مصطلح",
+          "description": "إظهار اسم الكلمة أو الثلاثية أو الفعل أو الصيغة فحسب"
+        }
+      }
     },
     {
       "name": "triple name",
       "description": "simply show the name of a triple",
-      "type": "triple_name"
+      "type": "triple_name",
+      "translations": {
+        "de": {
+          "name": "Tripelname",
+          "description": "einfach den Namen eines Tripels anzeigen"
+        },
+        "it": {
+          "name": "nome della tripla",
+          "description": "mostra semplicemente il nome di una tripla"
+        },
+        "fr": {
+          "name": "nom du triplet",
+          "description": "afficher simplement le nom d'un triplet"
+        },
+        "es": {
+          "name": "nombre del triple",
+          "description": "mostrar simplemente el nombre de un triple"
+        },
+        "zh": {
+          "name": "三元组名称",
+          "description": "仅显示三元组的名称"
+        },
+        "ar": {
+          "name": "اسم الثلاثية",
+          "description": "إظهار اسم الثلاثية فحسب"
+        }
+      }
     },
     {
       "name": "Verb",
       "description": "simply show the verb name",
-      "type": "verb_name"
+      "type": "verb_name",
+      "translations": {
+        "de": {
+          "name": "Verb",
+          "description": "einfach den Namen des Verbs anzeigen"
+        },
+        "it": {
+          "name": "verbo",
+          "description": "mostra semplicemente il nome del verbo"
+        },
+        "fr": {
+          "name": "verbe",
+          "description": "afficher simplement le nom du verbe"
+        },
+        "es": {
+          "name": "verbo",
+          "description": "mostrar simplemente el nombre del verbo"
+        },
+        "zh": {
+          "name": "动词",
+          "description": "仅显示动词的名称"
+        },
+        "ar": {
+          "name": "فعل",
+          "description": "إظهار اسم الفعل فحسب"
+        }
+      }
     },
     {
       "name": "source name",
       "description": "simply show the name of a source",
-      "type": "source_name"
+      "type": "source_name",
+      "translations": {
+        "de": {
+          "name": "Quellenname",
+          "description": "einfach den Namen einer Quelle anzeigen"
+        },
+        "it": {
+          "name": "nome della fonte",
+          "description": "mostra semplicemente il nome di una fonte"
+        },
+        "fr": {
+          "name": "nom de la source",
+          "description": "afficher simplement le nom d'une source"
+        },
+        "es": {
+          "name": "nombre de la fuente",
+          "description": "mostrar simplemente el nombre de una fuente"
+        },
+        "zh": {
+          "name": "来源名称",
+          "description": "仅显示来源的名称"
+        },
+        "ar": {
+          "name": "اسم المصدر",
+          "description": "إظهار اسم المصدر فحسب"
+        }
+      }
     },
     {
       "name": "reference name",
       "description": "simply show the name of a reference",
-      "type": "reference_name"
+      "type": "reference_name",
+      "translations": {
+        "de": {
+          "name": "Referenzname",
+          "description": "einfach den Namen einer Referenz anzeigen"
+        },
+        "it": {
+          "name": "nome del riferimento",
+          "description": "mostra semplicemente il nome di un riferimento"
+        },
+        "fr": {
+          "name": "nom de la référence",
+          "description": "afficher simplement le nom d'une référence"
+        },
+        "es": {
+          "name": "nombre de la referencia",
+          "description": "mostrar simplemente el nombre de una referencia"
+        },
+        "zh": {
+          "name": "引用名称",
+          "description": "仅显示引用的名称"
+        },
+        "ar": {
+          "name": "اسم المرجع",
+          "description": "إظهار اسم المرجع فحسب"
+        }
+      }
     },
     {
       "name": "problem definition",
       "description": "show the most relevant definitions related to a problem",
-      "type": "phrases_related"
+      "type": "phrases_related",
+      "translations": {
+        "de": {
+          "name": "Problemdefinition",
+          "description": "die relevantesten Definitionen zu einem Problem anzeigen"
+        },
+        "it": {
+          "name": "definizione del problema",
+          "description": "mostra le definizioni più rilevanti relative a un problema"
+        },
+        "fr": {
+          "name": "définition du problème",
+          "description": "afficher les définitions les plus pertinentes liées à un problème"
+        },
+        "es": {
+          "name": "definición del problema",
+          "description": "mostrar las definiciones más relevantes relacionadas con un problema"
+        },
+        "zh": {
+          "name": "问题定义",
+          "description": "显示与问题相关的最重要的定义"
+        },
+        "ar": {
+          "name": "تعريف المشكلة",
+          "description": "إظهار التعريفات الأكثر صلة بمشكلة ما"
+        }
+      }
     },
     {
       "name": "problem size",
       "description": "show the estimations of the size of a problem",
-      "type": "phrases_related"
+      "type": "phrases_related",
+      "translations": {
+        "de": {
+          "name": "Problemgröße",
+          "description": "die Schätzungen der Größe eines Problems anzeigen"
+        },
+        "it": {
+          "name": "dimensione del problema",
+          "description": "mostra le stime della dimensione di un problema"
+        },
+        "fr": {
+          "name": "ampleur du problème",
+          "description": "afficher les estimations de l'ampleur d'un problème"
+        },
+        "es": {
+          "name": "magnitud del problema",
+          "description": "mostrar las estimaciones de la magnitud de un problema"
+        },
+        "zh": {
+          "name": "问题规模",
+          "description": "显示对问题规模的估计"
+        },
+        "ar": {
+          "name": "حجم المشكلة",
+          "description": "إظهار تقديرات حجم المشكلة"
+        }
+      }
     },
     {
       "name": "problem solutions",
       "description": "show the most fastest or most sustainable or most efficient solutions to the problem",
-      "type": "phrases_related"
+      "type": "phrases_related",
+      "translations": {
+        "de": {
+          "name": "Problemlösungen",
+          "description": "die schnellsten, nachhaltigsten oder effizientesten Lösungen für das Problem anzeigen"
+        },
+        "it": {
+          "name": "soluzioni del problema",
+          "description": "mostra le soluzioni più rapide, più sostenibili o più efficienti al problema"
+        },
+        "fr": {
+          "name": "solutions du problème",
+          "description": "afficher les solutions les plus rapides, les plus durables ou les plus efficaces au problème"
+        },
+        "es": {
+          "name": "soluciones del problema",
+          "description": "mostrar las soluciones más rápidas, más sostenibles o más eficientes al problema"
+        },
+        "zh": {
+          "name": "问题解决方案",
+          "description": "显示该问题最快、最可持续或最高效的解决方案"
+        },
+        "ar": {
+          "name": "حلول المشكلة",
+          "description": "إظهار أسرع الحلول للمشكلة أو أكثرها استدامة أو أكثرها كفاءة"
+        }
+      }
     },
     {
       "name": "exchange rates",
       "description": "show the most relevant exchange rates",
-      "type": "phrases_related"
+      "type": "phrases_related",
+      "translations": {
+        "de": {
+          "name": "Wechselkurse",
+          "description": "die relevantesten Wechselkurse anzeigen"
+        },
+        "it": {
+          "name": "tassi di cambio",
+          "description": "mostra i tassi di cambio più rilevanti"
+        },
+        "fr": {
+          "name": "taux de change",
+          "description": "afficher les taux de change les plus pertinents"
+        },
+        "es": {
+          "name": "tipos de cambio",
+          "description": "mostrar los tipos de cambio más relevantes"
+        },
+        "zh": {
+          "name": "汇率",
+          "description": "显示最相关的汇率"
+        },
+        "ar": {
+          "name": "أسعار الصرف",
+          "description": "إظهار أسعار الصرف الأكثر صلة"
+        }
+      }
     },
     {
       "name": "currency formulas",
       "description": "show the formulas related to a currency",
-      "type": "phrases_related"
+      "type": "phrases_related",
+      "translations": {
+        "de": {
+          "name": "Währungsformeln",
+          "description": "die Formeln zu einer Währung anzeigen"
+        },
+        "it": {
+          "name": "formule della valuta",
+          "description": "mostra le formule relative a una valuta"
+        },
+        "fr": {
+          "name": "formules de devise",
+          "description": "afficher les formules liées à une devise"
+        },
+        "es": {
+          "name": "fórmulas de moneda",
+          "description": "mostrar las fórmulas relacionadas con una moneda"
+        },
+        "zh": {
+          "name": "货币公式",
+          "description": "显示与货币相关的公式"
+        },
+        "ar": {
+          "name": "صيغ العملة",
+          "description": "إظهار الصيغ المتعلقة بعملة"
+        }
+      }
     },
     {
       "name": "related triples",
       "description": "show the triples that are a this phrase e.g. Swiss franc and US Dollar for currency",
-      "type": "list_child_triples"
+      "type": "list_child_triples",
+      "translations": {
+        "de": {
+          "name": "verwandte Tripel",
+          "description": "die Tripel anzeigen, die eine Art dieser Phrase sind, z. B. Schweizer Franken und US-Dollar für Währung"
+        },
+        "it": {
+          "name": "triple correlate",
+          "description": "mostra le triple che sono un tipo di questa frase, ad es. franco svizzero e dollaro USA per valuta"
+        },
+        "fr": {
+          "name": "triplets liés",
+          "description": "afficher les triplets qui sont une sorte de cette phrase, p. ex. franc suisse et dollar américain pour devise"
+        },
+        "es": {
+          "name": "triples relacionados",
+          "description": "mostrar los triples que son un tipo de esta frase, p. ej. franco suizo y dólar estadounidense para moneda"
+        },
+        "zh": {
+          "name": "相关三元组",
+          "description": "显示属于此短语的一种的三元组，例如货币的瑞士法郎和美元"
+        },
+        "ar": {
+          "name": "ثلاثيات ذات صلة",
+          "description": "إظهار الثلاثيات التي هي نوع من هذه العبارة، مثل الفرنك السويسري والدولار الأمريكي للعملة"
+        }
+      }
     },
     {
       "name": "related phrases without symbols",
       "description": "list of phrases related to this phrase excluding the alias and symbol entries",
       "type": "list_phrases_related_ex_symbols",
-      "code_id": "list_phrases_related_ex_symbols"
+      "code_id": "list_phrases_related_ex_symbols",
+      "translations": {
+        "de": {
+          "name": "verwandte Phrasen ohne Symbole",
+          "description": "Liste der Phrasen, die mit dieser Phrase verwandt sind, ohne die Alias- und Symboleinträge"
+        },
+        "it": {
+          "name": "frasi correlate senza simboli",
+          "description": "elenco delle frasi correlate a questa frase, escluse le voci di alias e di simbolo"
+        },
+        "fr": {
+          "name": "phrases liées sans symboles",
+          "description": "liste des phrases liées à cette phrase, sans les entrées d'alias et de symbole"
+        },
+        "es": {
+          "name": "frases relacionadas sin símbolos",
+          "description": "lista de frases relacionadas con esta frase, excluidas las entradas de alias y de símbolo"
+        },
+        "zh": {
+          "name": "不含符号的相关短语",
+          "description": "与此短语相关的短语列表，不包括别名和符号条目"
+        },
+        "ar": {
+          "name": "عبارات ذات صلة دون رموز",
+          "description": "قائمة العبارات المرتبطة بهذه العبارة باستثناء إدخالات الأسماء البديلة والرموز"
+        }
+      }
     },
     {
       "name": "related words",
       "description": "show the words that are a this phrase e.g. Euro for currency",
-      "type": "word_list_down"
+      "type": "word_list_down",
+      "translations": {
+        "de": {
+          "name": "verwandte Wörter",
+          "description": "die Wörter anzeigen, die eine Art dieser Phrase sind, z. B. Euro für Währung"
+        },
+        "it": {
+          "name": "parole correlate",
+          "description": "mostra le parole che sono un tipo di questa frase, ad es. euro per valuta"
+        },
+        "fr": {
+          "name": "mots liés",
+          "description": "afficher les mots qui sont une sorte de cette phrase, p. ex. euro pour devise"
+        },
+        "es": {
+          "name": "palabras relacionadas",
+          "description": "mostrar las palabras que son un tipo de esta frase, p. ej. euro para moneda"
+        },
+        "zh": {
+          "name": "相关词",
+          "description": "显示属于此短语的一种的词，例如货币的欧元"
+        },
+        "ar": {
+          "name": "كلمات ذات صلة",
+          "description": "إظهار الكلمات التي هي نوع من هذه العبارة، مثل اليورو للعملة"
+        }
+      }
     },
     {
       "name": "related values",
@@ -150,7 +592,33 @@
     {
       "name": "formulas",
       "description": "simply show all related formulas",
-      "type": "formula_list"
+      "type": "formula_list",
+      "translations": {
+        "de": {
+          "name": "Formeln",
+          "description": "einfach alle zugehörigen Formeln anzeigen"
+        },
+        "it": {
+          "name": "formule",
+          "description": "mostra semplicemente tutte le formule correlate"
+        },
+        "fr": {
+          "name": "formules",
+          "description": "afficher simplement toutes les formules liées"
+        },
+        "es": {
+          "name": "fórmulas",
+          "description": "mostrar simplemente todas las fórmulas relacionadas"
+        },
+        "zh": {
+          "name": "公式",
+          "description": "仅显示所有相关公式"
+        },
+        "ar": {
+          "name": "صيغ",
+          "description": "إظهار جميع الصيغ ذات الصلة فحسب"
+        }
+      }
     },
     {
       "name": "system show field description",
@@ -162,7 +630,33 @@
       "name": "system show field phrase type",
       "description": "show the phrase type of a word as read only text",
       "type": "system_show_field_phrase_type",
-      "code_id": "show_field_phrase_type"
+      "code_id": "show_field_phrase_type",
+      "translations": {
+        "de": {
+          "name": "Systemanzeigefeld Phrasentyp",
+          "description": "den Phrasentyp eines Worts als schreibgeschützten Text anzeigen"
+        },
+        "it": {
+          "name": "campo di visualizzazione di sistema tipo di frase",
+          "description": "mostra il tipo di frase di una parola come testo di sola lettura"
+        },
+        "fr": {
+          "name": "champ d'affichage système type de phrase",
+          "description": "afficher le type de phrase d'un mot sous forme de texte en lecture seule"
+        },
+        "es": {
+          "name": "campo de visualización del sistema tipo de frase",
+          "description": "mostrar el tipo de frase de una palabra como texto de solo lectura"
+        },
+        "zh": {
+          "name": "短语类型系统显示字段",
+          "description": "以只读文本显示词的短语类型"
+        },
+        "ar": {
+          "name": "حقل عرض النظام لنوع العبارة",
+          "description": "إظهار نوع العبارة لكلمة كنص للقراءة فقط"
+        }
+      }
     },
     {
       "name": "system show field last update",
@@ -174,30 +668,160 @@
       "name": "system show field row phrase",
       "description": "the name of the row phrase of a component with a link to the phrase",
       "type": "system_show_field_phrase_row",
-      "code_id": "show_field_phrase_row"
+      "code_id": "show_field_phrase_row",
+      "translations": {
+        "de": {
+          "name": "Systemanzeigefeld Zeilenbegriff",
+          "description": "der Name des Zeilenbegriffs einer Komponente mit einem Link zum Begriff"
+        },
+        "it": {
+          "name": "campo di visualizzazione di sistema frase della riga",
+          "description": "il nome della frase della riga di un componente con un link alla frase"
+        },
+        "fr": {
+          "name": "champ d'affichage système phrase de ligne",
+          "description": "le nom de la phrase de ligne d'un composant avec un lien vers la phrase"
+        },
+        "es": {
+          "name": "campo de visualización del sistema frase de la fila",
+          "description": "el nombre de la frase de la fila de un componente con un enlace a la frase"
+        },
+        "zh": {
+          "name": "行短语系统显示字段",
+          "description": "组件的行短语名称，带有指向该短语的链接"
+        },
+        "ar": {
+          "name": "حقل عرض النظام لعبارة الصف",
+          "description": "اسم عبارة الصف لمكوّن مع رابط إلى العبارة"
+        }
+      }
     },
     {
       "name": "system show field column phrase",
       "description": "the name of the column phrase of a component with a link to the phrase",
       "type": "system_show_field_phrase_col",
-      "code_id": "show_field_phrase_col"
+      "code_id": "show_field_phrase_col",
+      "translations": {
+        "de": {
+          "name": "Systemanzeigefeld Spaltenbegriff",
+          "description": "der Name des Spaltenbegriffs einer Komponente mit einem Link zum Begriff"
+        },
+        "it": {
+          "name": "campo di visualizzazione di sistema frase della colonna",
+          "description": "il nome della frase della colonna di un componente con un link alla frase"
+        },
+        "fr": {
+          "name": "champ d'affichage système phrase de colonne",
+          "description": "le nom de la phrase de colonne d'un composant avec un lien vers la phrase"
+        },
+        "es": {
+          "name": "campo de visualización del sistema frase de la columna",
+          "description": "el nombre de la frase de la columna de un componente con un enlace a la frase"
+        },
+        "zh": {
+          "name": "列短语系统显示字段",
+          "description": "组件的列短语名称，带有指向该短语的链接"
+        },
+        "ar": {
+          "name": "حقل عرض النظام لعبارة العمود",
+          "description": "اسم عبارة العمود لمكوّن مع رابط إلى العبارة"
+        }
+      }
     },
     {
       "name": "system show field sub column phrase",
       "description": "the name of the sub column phrase of a component with a link to the phrase",
       "type": "system_show_field_phrase_col_sub",
-      "code_id": "show_field_phrase_col_sub"
+      "code_id": "show_field_phrase_col_sub",
+      "translations": {
+        "de": {
+          "name": "Systemanzeigefeld Unterspaltenbegriff",
+          "description": "der Name des Unterspaltenbegriffs einer Komponente mit einem Link zum Begriff"
+        },
+        "it": {
+          "name": "campo di visualizzazione di sistema frase della sottocolonna",
+          "description": "il nome della frase della sottocolonna di un componente con un link alla frase"
+        },
+        "fr": {
+          "name": "champ d'affichage système phrase de sous-colonne",
+          "description": "le nom de la phrase de sous-colonne d'un composant avec un lien vers la phrase"
+        },
+        "es": {
+          "name": "campo de visualización del sistema frase de la subcolumna",
+          "description": "el nombre de la frase de la subcolumna de un componente con un enlace a la frase"
+        },
+        "zh": {
+          "name": "子列短语系统显示字段",
+          "description": "组件的子列短语名称，带有指向该短语的链接"
+        },
+        "ar": {
+          "name": "حقل عرض النظام لعبارة العمود الفرعي",
+          "description": "اسم عبارة العمود الفرعي لمكوّن مع رابط إلى العبارة"
+        }
+      }
     },
     {
       "name": "view list word",
       "description": "show the default view of this word and of its parent words",
       "type": "view_list",
-      "code_id": "view_list_word"
+      "code_id": "view_list_word",
+      "translations": {
+        "de": {
+          "name": "Ansichtsliste Wort",
+          "description": "die Standardansicht dieses Worts und seiner übergeordneten Wörter anzeigen"
+        },
+        "it": {
+          "name": "elenco viste parola",
+          "description": "mostra la vista predefinita di questa parola e delle sue parole superiori"
+        },
+        "fr": {
+          "name": "liste des vues du mot",
+          "description": "afficher la vue par défaut de ce mot et de ses mots parents"
+        },
+        "es": {
+          "name": "lista de vistas de la palabra",
+          "description": "mostrar la vista predeterminada de esta palabra y de sus palabras superiores"
+        },
+        "zh": {
+          "name": "词的视图列表",
+          "description": "显示此词及其上级词的默认视图"
+        },
+        "ar": {
+          "name": "قائمة عروض الكلمة",
+          "description": "إظهار العرض الافتراضي لهذه الكلمة وللكلمات الأعلى منها"
+        }
+      }
     },
     {
       "name": "related phrases",
       "description": "show all words and triples that are a this phrase e.g. all mathematical constants",
-      "type": "list_children_of_word"
+      "type": "list_children_of_word",
+      "translations": {
+        "de": {
+          "name": "verwandte Phrasen",
+          "description": "alle Wörter und Tripel anzeigen, die eine Art dieser Phrase sind, z. B. alle mathematischen Konstanten"
+        },
+        "it": {
+          "name": "frasi correlate",
+          "description": "mostra tutte le parole e le triple che sono un tipo di questa frase, ad es. tutte le costanti matematiche"
+        },
+        "fr": {
+          "name": "phrases liées",
+          "description": "afficher tous les mots et triplets qui sont une sorte de cette phrase, p. ex. toutes les constantes mathématiques"
+        },
+        "es": {
+          "name": "frases relacionadas",
+          "description": "mostrar todas las palabras y triples que son un tipo de esta frase, p. ej. todas las constantes matemáticas"
+        },
+        "zh": {
+          "name": "相关短语",
+          "description": "显示属于此短语的一种的所有词和三元组，例如所有数学常数"
+        },
+        "ar": {
+          "name": "عبارات ذات صلة",
+          "description": "إظهار جميع الكلمات والثلاثيات التي هي نوع من هذه العبارة، مثل جميع الثوابت الرياضية"
+        }
+      }
     }
   ],
   "views": [
@@ -222,7 +846,33 @@
       ],
       "assigned": [
         "country"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Rangfolge",
+          "description": "die Standardansicht für alle Phrasen, bei denen eine bessere ausgewählt werden könnte"
+        },
+        "it": {
+          "name": "classifica",
+          "description": "la vista predefinita per tutte le frasi per le quali se ne potrebbe selezionare una migliore"
+        },
+        "fr": {
+          "name": "classement",
+          "description": "la vue par défaut pour toutes les phrases pour lesquelles une meilleure pourrait être sélectionnée"
+        },
+        "es": {
+          "name": "clasificación",
+          "description": "la vista predeterminada para todas las frases en las que se podría seleccionar una mejor"
+        },
+        "zh": {
+          "name": "排名",
+          "description": "所有可以从中选出更好一项的短语的默认视图"
+        },
+        "ar": {
+          "name": "ترتيب",
+          "description": "العرض الافتراضي لجميع العبارات التي يمكن فيها اختيار ما هو أفضل"
+        }
+      }
     },
     {
       "name": "Science",
@@ -231,7 +881,33 @@
       "type": "phrase",
       "assigned": [
         "mathematics"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Wissenschaft",
+          "description": "hauptsächlich verwandte Wörter anzeigen, die in den Wissenschaften relevant sind"
+        },
+        "it": {
+          "name": "scienza",
+          "description": "mostra principalmente le parole correlate che sono rilevanti nelle scienze"
+        },
+        "fr": {
+          "name": "science",
+          "description": "afficher principalement les mots liés qui sont pertinents dans les sciences"
+        },
+        "es": {
+          "name": "ciencia",
+          "description": "mostrar principalmente las palabras relacionadas que son relevantes en las ciencias"
+        },
+        "zh": {
+          "name": "科学",
+          "description": "主要显示在各门科学中重要的相关词"
+        },
+        "ar": {
+          "name": "علوم",
+          "description": "إظهار الكلمات ذات الصلة المهمة في العلوم بشكل أساسي"
+        }
+      }
     },
     {
       "name": "Historic",
@@ -240,7 +916,33 @@
       "type": "phrase",
       "assigned": [
         "mathematics"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "historisch",
+          "description": "die verwandten Wörter in historischer Reihenfolge anzeigen"
+        },
+        "it": {
+          "name": "storico",
+          "description": "mostra le parole correlate in ordine storico"
+        },
+        "fr": {
+          "name": "historique",
+          "description": "afficher les mots liés dans l'ordre historique"
+        },
+        "es": {
+          "name": "histórico",
+          "description": "mostrar las palabras relacionadas en orden histórico"
+        },
+        "zh": {
+          "name": "历史",
+          "description": "按历史顺序显示相关词"
+        },
+        "ar": {
+          "name": "تاريخي",
+          "description": "إظهار الكلمات ذات الصلة بترتيب تاريخي"
+        }
+      }
     },
     {
       "name": "Biological",
@@ -249,7 +951,33 @@
       "type": "phrase",
       "assigned": [
         "Tomatoes"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "biologisch",
+          "description": "anzeigen, was aus biologischer Sicht relevant ist"
+        },
+        "it": {
+          "name": "biologico",
+          "description": "mostra ciò che è rilevante dal punto di vista biologico"
+        },
+        "fr": {
+          "name": "biologique",
+          "description": "afficher ce qui est pertinent du point de vue biologique"
+        },
+        "es": {
+          "name": "biológico",
+          "description": "mostrar lo que es relevante desde el punto de vista biológico"
+        },
+        "zh": {
+          "name": "生物学",
+          "description": "显示从生物学角度看重要的内容"
+        },
+        "ar": {
+          "name": "بيولوجي",
+          "description": "إظهار ما هو مهم من الناحية البيولوجية"
+        }
+      }
     },
     {
       "name": "Education",
@@ -258,7 +986,33 @@
       "type": "phrase",
       "assigned": [
         "mathematics"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Bildung",
+          "description": "verwandte Themen nach Schwierigkeit sortieren"
+        },
+        "it": {
+          "name": "istruzione",
+          "description": "ordina gli argomenti correlati per difficoltà"
+        },
+        "fr": {
+          "name": "éducation",
+          "description": "trier les sujets liés par difficulté"
+        },
+        "es": {
+          "name": "educación",
+          "description": "ordenar los temas relacionados por dificultad"
+        },
+        "zh": {
+          "name": "教育",
+          "description": "按难度对相关主题排序"
+        },
+        "ar": {
+          "name": "تعليم",
+          "description": "ترتيب المواضيع ذات الصلة حسب الصعوبة"
+        }
+      }
     },
     {
       "name": "Touristic",
@@ -267,7 +1021,33 @@
       "type": "phrase",
       "assigned": [
         "mathematics"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "touristisch",
+          "description": "Sehenswürdigkeiten anzeigen"
+        },
+        "it": {
+          "name": "turistico",
+          "description": "mostra le cose da vedere"
+        },
+        "fr": {
+          "name": "touristique",
+          "description": "afficher les choses à voir"
+        },
+        "es": {
+          "name": "turístico",
+          "description": "mostrar cosas que ver"
+        },
+        "zh": {
+          "name": "旅游",
+          "description": "显示值得一看的事物"
+        },
+        "ar": {
+          "name": "سياحي",
+          "description": "إظهار الأشياء التي تستحق المشاهدة"
+        }
+      }
     },
     {
       "name": "Graph",
@@ -276,7 +1056,33 @@
       "type": "phrase",
       "assigned": [
         "mathematics"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Graph",
+          "description": "die verwandten Themen als visuellen Graphen anzeigen"
+        },
+        "it": {
+          "name": "grafo",
+          "description": "mostra gli argomenti correlati come grafo visivo"
+        },
+        "fr": {
+          "name": "graphe",
+          "description": "afficher les sujets liés sous forme de graphe visuel"
+        },
+        "es": {
+          "name": "grafo",
+          "description": "mostrar los temas relacionados como un grafo visual"
+        },
+        "zh": {
+          "name": "图谱",
+          "description": "以可视化图谱显示相关主题"
+        },
+        "ar": {
+          "name": "رسم بياني",
+          "description": "إظهار المواضيع ذات الصلة كرسم بياني مرئي"
+        }
+      }
     },
     {
       "name": "Simple",
@@ -285,7 +1091,33 @@
       "type": "phrase",
       "assigned": [
         "mathematics"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "einfach",
+          "description": "nur die relevantesten Fakten anzeigen"
+        },
+        "it": {
+          "name": "semplice",
+          "description": "mostra solo i fatti più rilevanti"
+        },
+        "fr": {
+          "name": "simple",
+          "description": "afficher uniquement les faits les plus pertinents"
+        },
+        "es": {
+          "name": "simple",
+          "description": "mostrar solo los hechos más relevantes"
+        },
+        "zh": {
+          "name": "简洁",
+          "description": "仅显示最相关的事实"
+        },
+        "ar": {
+          "name": "بسيط",
+          "description": "إظهار أهم الحقائق فقط"
+        }
+      }
     },
     {
       "name": "Mathematical constant",
@@ -313,7 +1145,33 @@
       "assigned": [
         "Pi",
         "Euler's constant"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "mathematische Konstante",
+          "description": "Alle mathematischen Konstanten mit ihrer Beschreibung und den wichtigsten Formeln anzeigen"
+        },
+        "it": {
+          "name": "costante matematica",
+          "description": "Mostra tutte le costanti matematiche con la loro descrizione e le formule principali"
+        },
+        "fr": {
+          "name": "constante mathématique",
+          "description": "Afficher toutes les constantes mathématiques avec leur description et les principales formules"
+        },
+        "es": {
+          "name": "constante matemática",
+          "description": "Mostrar todas las constantes matemáticas con su descripción y las fórmulas principales"
+        },
+        "zh": {
+          "name": "数学常数",
+          "description": "显示所有数学常数及其描述和主要公式"
+        },
+        "ar": {
+          "name": "ثابت رياضي",
+          "description": "إظهار جميع الثوابت الرياضية مع وصفها والصيغ الرئيسية"
+        }
+      }
     },
     {
       "name": "problem with solutions",
@@ -340,7 +1198,33 @@
       ],
       "assigned": [
         "problem"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Problem mit Lösungen",
+          "description": "Ein Problem erklären und die möglichen Lösungen anzeigen"
+        },
+        "it": {
+          "name": "problema con soluzioni",
+          "description": "Spiega un problema e mostra le possibili soluzioni"
+        },
+        "fr": {
+          "name": "problème avec solutions",
+          "description": "Expliquer un problème et afficher les solutions possibles"
+        },
+        "es": {
+          "name": "problema con soluciones",
+          "description": "Explicar un problema y mostrar las posibles soluciones"
+        },
+        "zh": {
+          "name": "问题及解决方案",
+          "description": "解释问题并显示可能的解决方案"
+        },
+        "ar": {
+          "name": "مشكلة وحلولها",
+          "description": "شرح مشكلة وإظهار الحلول الممكنة"
+        }
+      }
     },
     {
       "name": "Currency",
@@ -367,7 +1251,33 @@
       ],
       "assigned": [
         "currency"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Währung",
+          "description": "Eine Währung mit den relevantesten Wechselkursen und den zugehörigen Formeln anzeigen"
+        },
+        "it": {
+          "name": "valuta",
+          "description": "Mostra una valuta con i tassi di cambio più rilevanti e le formule correlate"
+        },
+        "fr": {
+          "name": "devise",
+          "description": "Afficher une devise avec les taux de change les plus pertinents et les formules liées"
+        },
+        "es": {
+          "name": "moneda",
+          "description": "Mostrar una moneda con los tipos de cambio más relevantes y las fórmulas relacionadas"
+        },
+        "zh": {
+          "name": "货币",
+          "description": "显示货币及其最相关的汇率和相关公式"
+        },
+        "ar": {
+          "name": "عملة",
+          "description": "إظهار عملة مع أسعار الصرف الأكثر صلة والصيغ ذات الصلة"
+        }
+      }
     }
   ]
 }

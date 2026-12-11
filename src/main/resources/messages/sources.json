@@ -12,19 +12,97 @@
       "description": "Bureau International des Poids et Mesures - The intergovernmental organization through which Member States act together on matters related to measurement science and measurement standards",
       "code_id": "BIPM",
       "url": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9.pdf",
-      "type": "PDF"
+      "type": "PDF",
+      "translations": {
+        "de": {
+          "name": "Internationales Einheitensystem",
+          "description": "Bureau International des Poids et Mesures - die zwischenstaatliche Organisation, über die die Mitgliedstaaten in Fragen der Messwissenschaft und der Messnormen gemeinsam handeln"
+        },
+        "it": {
+          "name": "Sistema internazionale di unità di misura",
+          "description": "Bureau International des Poids et Mesures - l'organizzazione intergovernativa attraverso la quale gli Stati membri agiscono insieme nelle questioni relative alla scienza della misura e agli standard di misura"
+        },
+        "fr": {
+          "name": "Système international d'unités",
+          "description": "Bureau International des Poids et Mesures - l'organisation intergouvernementale par laquelle les États membres agissent ensemble dans les questions relatives à la science de la mesure et aux étalons de mesure"
+        },
+        "es": {
+          "name": "Sistema Internacional de Unidades",
+          "description": "Bureau International des Poids et Mesures - la organización intergubernamental a través de la cual los Estados miembros actúan conjuntamente en los asuntos relacionados con la ciencia de la medición y los patrones de medida"
+        },
+        "zh": {
+          "name": "国际单位制",
+          "description": "Bureau International des Poids et Mesures - 成员国借以在计量科学和计量标准相关事务上共同行动的政府间组织"
+        },
+        "ar": {
+          "name": "النظام الدولي للوحدات",
+          "description": "Bureau International des Poids et Mesures - المنظمة الحكومية الدولية التي تعمل الدول الأعضاء من خلالها معًا في المسائل المتعلقة بعلم القياس ومعايير القياس"
+        }
+      }
     },
     {
       "name": "wikidata",
       "description": "the base API link to wikidata",
       "type": "api",
       "code_id": "wikidata",
-      "url": "https://www.wikidata.org/wiki/"
+      "url": "https://www.wikidata.org/wiki/",
+      "translations": {
+        "de": {
+          "name": "Wikidata",
+          "description": "der Basis-API-Link zu Wikidata"
+        },
+        "it": {
+          "name": "Wikidata",
+          "description": "il link API di base a Wikidata"
+        },
+        "fr": {
+          "name": "Wikidata",
+          "description": "le lien API de base vers Wikidata"
+        },
+        "es": {
+          "name": "Wikidata",
+          "description": "el enlace API base a Wikidata"
+        },
+        "zh": {
+          "name": "维基数据",
+          "description": "维基数据的基础 API 链接"
+        },
+        "ar": {
+          "name": "ويكي بيانات",
+          "description": "رابط واجهة برمجة التطبيقات (API) الأساسي إلى ويكي بيانات"
+        }
+      }
     },
     {
       "name": "my estimates",
       "description": "user value without external source",
-      "code_id": "user_value"
+      "code_id": "user_value",
+      "translations": {
+        "de": {
+          "name": "meine Schätzungen",
+          "description": "Benutzerwert ohne externe Quelle"
+        },
+        "it": {
+          "name": "stime personali",
+          "description": "valore dell'utente senza fonte esterna"
+        },
+        "fr": {
+          "name": "mes estimations",
+          "description": "valeur de l'utilisateur sans source externe"
+        },
+        "es": {
+          "name": "mis estimaciones",
+          "description": "valor del usuario sin fuente externa"
+        },
+        "zh": {
+          "name": "我的估计",
+          "description": "没有外部来源的用户数值"
+        },
+        "ar": {
+          "name": "تقديراتي",
+          "description": "قيمة المستخدم دون مصدر خارجي"
+        }
+      }
     }
   ]
 }

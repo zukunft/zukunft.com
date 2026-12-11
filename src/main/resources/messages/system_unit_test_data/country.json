@@ -8,28 +8,277 @@
   ],
   "description": "preloaded sample data to demonstrate how countries can be handled in zukunft.com",
   "words": [
-    { "name": "country", "description": "a distinct part of the world, such as a state, nation, or other political entity."},
+    { "name": "country", "description": "a distinct part of the world, such as a state, nation, or other political entity.",
+      "translations": {
+        "de": {
+          "name": "Land",
+          "description": "ein abgegrenzter Teil der Welt, wie ein Staat, eine Nation oder eine andere politische Einheit."
+        },
+        "it": {
+          "name": "paese",
+          "description": "una parte distinta del mondo, come uno Stato, una nazione o un'altra entità politica."
+        },
+        "fr": {
+          "name": "pays",
+          "description": "une partie distincte du monde, comme un État, une nation ou une autre entité politique."
+        },
+        "es": {
+          "name": "país",
+          "description": "una parte diferenciada del mundo, como un Estado, una nación u otra entidad política."
+        },
+        "zh": {
+          "name": "国家",
+          "description": "世界上一个独立的部分，例如一个国家、民族或其他政治实体。"
+        },
+        "ar": {
+          "name": "بلد",
+          "description": "جزء متميز من العالم، مثل دولة أو أمة أو كيان سياسي آخر."
+        }
+      }
+    },
     { "name": "Switzerland", "description": "a landlocked country at the confluence of Western, Central and Southern Europe.", "refs": [ { "name": "Switzerland", "type": "wikipedia" } ] },
     { "name": "canton"},
     { "name": "city"},
     { "name": "Zurich"},
     { "name": "Bern"},
     { "name": "Geneva"},
-    { "name": "Germany", "description": "a country in Central Europe, between the Baltic and North seas and the Alps.", "refs": [ { "name": "Germany", "type": "wikipedia" } ] },
+    { "name": "Germany", "description": "a country in Central Europe, between the Baltic and North seas and the Alps.", "refs": [ { "name": "Germany", "type": "wikipedia" } ],
+      "translations": {
+        "de": {
+          "name": "Deutschland",
+          "description": "ein Land in Mitteleuropa zwischen Ostsee, Nordsee und den Alpen."
+        },
+        "it": {
+          "name": "Germania",
+          "description": "un paese dell'Europa centrale, tra il Mar Baltico, il Mare del Nord e le Alpi."
+        },
+        "fr": {
+          "name": "Allemagne",
+          "description": "un pays d'Europe centrale, entre la mer Baltique, la mer du Nord et les Alpes."
+        },
+        "es": {
+          "name": "Alemania",
+          "description": "un país de Europa Central, entre el mar Báltico, el mar del Norte y los Alpes."
+        },
+        "zh": {
+          "name": "德国",
+          "description": "位于中欧的国家，介于波罗的海、北海和阿尔卑斯山之间。"
+        },
+        "ar": {
+          "name": "ألمانيا",
+          "description": "بلد في أوروبا الوسطى، يقع بين بحر البلطيق وبحر الشمال وجبال الألب."
+        }
+      }
+    },
     { "name": "inhabitants"},
     { "name": "company"},
-    { "name": "2013", "type": "time"},
-    { "name": "2014", "type": "time"},
-    { "name": "2015", "type": "time"},
-    { "name": "2016", "type": "time"},
-    { "name": "2017", "type": "time"},
-    { "name": "2018", "type": "time"},
+    { "name": "2013", "type": "time",
+      "translations": {
+        "de": {
+          "name": "2013"
+        },
+        "it": {
+          "name": "2013"
+        },
+        "fr": {
+          "name": "2013"
+        },
+        "es": {
+          "name": "2013"
+        },
+        "zh": {
+          "name": "2013"
+        },
+        "ar": {
+          "name": "2013"
+        }
+      }
+    },
+    { "name": "2014", "type": "time",
+      "translations": {
+        "de": {
+          "name": "2014"
+        },
+        "it": {
+          "name": "2014"
+        },
+        "fr": {
+          "name": "2014"
+        },
+        "es": {
+          "name": "2014"
+        },
+        "zh": {
+          "name": "2014"
+        },
+        "ar": {
+          "name": "2014"
+        }
+      }
+    },
+    { "name": "2015", "type": "time",
+      "translations": {
+        "de": {
+          "name": "2015"
+        },
+        "it": {
+          "name": "2015"
+        },
+        "fr": {
+          "name": "2015"
+        },
+        "es": {
+          "name": "2015"
+        },
+        "zh": {
+          "name": "2015"
+        },
+        "ar": {
+          "name": "2015"
+        }
+      }
+    },
+    { "name": "2016", "type": "time",
+      "translations": {
+        "de": {
+          "name": "2016"
+        },
+        "it": {
+          "name": "2016"
+        },
+        "fr": {
+          "name": "2016"
+        },
+        "es": {
+          "name": "2016"
+        },
+        "zh": {
+          "name": "2016"
+        },
+        "ar": {
+          "name": "2016"
+        }
+      }
+    },
+    { "name": "2017", "type": "time",
+      "translations": {
+        "de": {
+          "name": "2017"
+        },
+        "it": {
+          "name": "2017"
+        },
+        "fr": {
+          "name": "2017"
+        },
+        "es": {
+          "name": "2017"
+        },
+        "zh": {
+          "name": "2017"
+        },
+        "ar": {
+          "name": "2017"
+        }
+      }
+    },
+    { "name": "2018", "type": "time",
+      "translations": {
+        "de": {
+          "name": "2018"
+        },
+        "it": {
+          "name": "2018"
+        },
+        "fr": {
+          "name": "2018"
+        },
+        "es": {
+          "name": "2018"
+        },
+        "zh": {
+          "name": "2018"
+        },
+        "ar": {
+          "name": "2018"
+        }
+      }
+    },
     { "name": "2019", "type": "time"},
     { "name": "2020", "type": "time"},
     { "name": "year", "type": "time"},
-    { "name": "countryside"},
-    { "name": "suburb"},
-    { "name": "total", "description": "the whole amount or count, e.g. the total number of possible outcomes"},
+    { "name": "countryside",
+      "translations": {
+        "de": {
+          "name": "ländlicher Raum"
+        },
+        "it": {
+          "name": "campagna"
+        },
+        "fr": {
+          "name": "campagne"
+        },
+        "es": {
+          "name": "campo"
+        },
+        "zh": {
+          "name": "乡村"
+        },
+        "ar": {
+          "name": "الريف"
+        }
+      }
+    },
+    { "name": "suburb",
+      "translations": {
+        "de": {
+          "name": "Vorort"
+        },
+        "it": {
+          "name": "sobborgo"
+        },
+        "fr": {
+          "name": "banlieue"
+        },
+        "es": {
+          "name": "suburbio"
+        },
+        "zh": {
+          "name": "郊区"
+        },
+        "ar": {
+          "name": "ضاحية"
+        }
+      }
+    },
+    { "name": "total", "description": "the whole amount or count, e.g. the total number of possible outcomes",
+      "translations": {
+        "de": {
+          "name": "Gesamtsumme",
+          "description": "die ganze Menge oder Anzahl, z. B. die Gesamtzahl der möglichen Ergebnisse"
+        },
+        "it": {
+          "name": "totale",
+          "description": "l'intera quantità o l'intero conteggio, ad es. il numero totale dei possibili esiti"
+        },
+        "fr": {
+          "name": "total",
+          "description": "la quantité ou le nombre dans sa totalité, p. ex. le nombre total d'issues possibles"
+        },
+        "es": {
+          "name": "total",
+          "description": "la cantidad o el recuento completo, p. ej., el número total de resultados posibles"
+        },
+        "zh": {
+          "name": "总计",
+          "description": "全部的数量或计数，例如可能结果的总数"
+        },
+        "ar": {
+          "name": "الإجمالي",
+          "description": "الكمية أو العدد بالكامل، مثل العدد الإجمالي للنتائج الممكنة"
+        }
+      }
+    },
     {
       "name": "one"
     },
@@ -45,9 +294,51 @@
     {
       "name": "ranking"
     },
-    { "name": "k" },
+    { "name": "k",
+      "translations": {
+        "de": {
+          "name": "k"
+        },
+        "it": {
+          "name": "k"
+        },
+        "fr": {
+          "name": "k"
+        },
+        "es": {
+          "name": "k"
+        },
+        "zh": {
+          "name": "k"
+        },
+        "ar": {
+          "name": "k"
+        }
+      }
+    },
     { "name": "Now" },
-    { "name": "ZU" }
+    { "name": "ZU",
+      "translations": {
+        "de": {
+          "name": "ZU"
+        },
+        "it": {
+          "name": "ZU"
+        },
+        "fr": {
+          "name": "ZU"
+        },
+        "es": {
+          "name": "ZU"
+        },
+        "zh": {
+          "name": "ZU"
+        },
+        "ar": {
+          "name": "ZU"
+        }
+      }
+    }
   ],
   "triples": [
     {"from": "country", "verb": "can use", "to": "ranking"},
@@ -65,8 +356,56 @@
                 { "name": "geneva", "type": "conceptnet" } ]
     },
     {"from": "Zurich (canton)", "verb": "is part of", "to": "Switzerland"},
-    {"name": "Zurich (city) share of Zurich (canton)", "from": "Zurich (city)", "verb": "is part of", "to": "Zurich (canton)"},
-    {"name": "Zurich Insurance", "from": "Zurich", "verb": "is a", "to": "company", "description": "Zurich Insurance Group, a global multi-line insurer headquartered in Zurich"},
+    {"name": "Zurich (city) share of Zurich (canton)", "from": "Zurich (city)", "verb": "is part of", "to": "Zurich (canton)",
+      "translations": {
+        "de": {
+          "name": "Anteil von Zürich (Stadt) an Zürich (Kanton)"
+        },
+        "it": {
+          "name": "quota di Zurigo (città) in Zurigo (cantone)"
+        },
+        "fr": {
+          "name": "part de Zurich (ville) dans Zurich (canton)"
+        },
+        "es": {
+          "name": "proporción de Zúrich (ciudad) en Zúrich (cantón)"
+        },
+        "zh": {
+          "name": "苏黎世（城市）占苏黎世（州）的份额"
+        },
+        "ar": {
+          "name": "حصة زيورخ (مدينة) من زيورخ (كانتون)"
+        }
+      }
+    },
+    {"name": "Zurich Insurance", "from": "Zurich", "verb": "is a", "to": "company", "description": "Zurich Insurance Group, a global multi-line insurer headquartered in Zurich",
+      "translations": {
+        "de": {
+          "name": "Zurich Insurance",
+          "description": "Zurich Insurance Group, ein weltweit tätiger Mehrspartenversicherer mit Hauptsitz in Zürich"
+        },
+        "it": {
+          "name": "Zurich Insurance",
+          "description": "Zurich Insurance Group, un assicuratore multiramo globale con sede a Zurigo"
+        },
+        "fr": {
+          "name": "Zurich Insurance",
+          "description": "Zurich Insurance Group, un assureur multibranche mondial dont le siège est à Zurich"
+        },
+        "es": {
+          "name": "Zurich Insurance",
+          "description": "Zurich Insurance Group, una aseguradora multirramo global con sede en Zúrich"
+        },
+        "zh": {
+          "name": "Zurich Insurance",
+          "description": "Zurich Insurance Group，一家总部位于苏黎世的全球多险种保险公司"
+        },
+        "ar": {
+          "name": "Zurich Insurance",
+          "description": "Zurich Insurance Group، شركة تأمين عالمية متعددة الفروع يقع مقرها الرئيسي في زيورخ"
+        }
+      }
+    },
     {"from": "ZU", "verb": "is an acronym for", "to": "Zurich"},
     {"from": "2013", "verb": "is a", "to": "year"},
     {"from": "2014", "verb": "is a", "to": "year"},
@@ -170,43 +509,225 @@
       "name": "city population",
       "description": "the number of people living in cities, the sum of the inhabitants of all phrases that are a city, e.g. of a country",
       "expression": "\"total\" = sum( \"inhabitants\" \"of all\" \"city\" )",
-      "assigned_word": "country"
+      "assigned_word": "country",
+      "translations": {
+        "de": {
+          "name": "Stadtbevölkerung",
+          "description": "die Anzahl der Menschen, die in Städten leben, die Summe der Einwohner aller Phrasen, die eine Stadt sind, z. B. eines Landes"
+        },
+        "it": {
+          "name": "popolazione urbana",
+          "description": "il numero di persone che vivono nelle città, la somma degli abitanti di tutte le frasi che sono una città, ad es. di un paese"
+        },
+        "fr": {
+          "name": "population urbaine",
+          "description": "le nombre de personnes vivant dans les villes, la somme des habitants de toutes les phrases qui sont une ville, p. ex. d'un pays"
+        },
+        "es": {
+          "name": "población urbana",
+          "description": "el número de personas que viven en ciudades, la suma de los habitantes de todas las frases que son una ciudad, p. ej., de un país"
+        },
+        "zh": {
+          "name": "城市人口",
+          "description": "居住在城市中的人数，即所有作为城市的短语的居民之和，例如某个国家的城市"
+        },
+        "ar": {
+          "name": "سكان المدن",
+          "description": "عدد الأشخاص الذين يعيشون في المدن، وهو مجموع سكان جميع العبارات التي هي مدينة، مثلًا في بلد ما"
+        }
+      }
     },
     {
       "name": "countryside population",
       "description": "the number of people living outside the cities, the total inhabitants minus the city population",
       "expression": "\"total\" = \"total\" \"inhabitants\" - \"city population\"",
-      "assigned_word": "country"
+      "assigned_word": "country",
+      "translations": {
+        "de": {
+          "name": "Landbevölkerung",
+          "description": "die Anzahl der Menschen, die außerhalb der Städte leben, die Gesamtzahl der Einwohner abzüglich der Stadtbevölkerung"
+        },
+        "it": {
+          "name": "popolazione rurale",
+          "description": "il numero di persone che vivono fuori dalle città, il totale degli abitanti meno la popolazione urbana"
+        },
+        "fr": {
+          "name": "population rurale",
+          "description": "le nombre de personnes vivant en dehors des villes, le total des habitants moins la population urbaine"
+        },
+        "es": {
+          "name": "población rural",
+          "description": "el número de personas que viven fuera de las ciudades, el total de habitantes menos la población urbana"
+        },
+        "zh": {
+          "name": "农村人口",
+          "description": "居住在城市以外的人数，即居民总数减去城市人口"
+        },
+        "ar": {
+          "name": "سكان الريف",
+          "description": "عدد الأشخاص الذين يعيشون خارج المدن، وهو إجمالي السكان مطروحًا منه سكان المدن"
+        }
+      }
     },
     {
       "name": "suburb population",
       "description": "the number of people living in the suburbs, the sum of the inhabitants of all phrases that are a suburb",
       "expression": "\"total\" = sum( \"inhabitants\" \"of all\" \"suburb\" )",
-      "assigned_word": "country"
+      "assigned_word": "country",
+      "translations": {
+        "de": {
+          "name": "Vorortbevölkerung",
+          "description": "die Anzahl der Menschen, die in den Vororten leben, die Summe der Einwohner aller Phrasen, die ein Vorort sind"
+        },
+        "it": {
+          "name": "popolazione suburbana",
+          "description": "il numero di persone che vivono nei sobborghi, la somma degli abitanti di tutte le frasi che sono un sobborgo"
+        },
+        "fr": {
+          "name": "population des banlieues",
+          "description": "le nombre de personnes vivant dans les banlieues, la somme des habitants de toutes les phrases qui sont une banlieue"
+        },
+        "es": {
+          "name": "población suburbana",
+          "description": "el número de personas que viven en los suburbios, la suma de los habitantes de todas las frases que son un suburbio"
+        },
+        "zh": {
+          "name": "郊区人口",
+          "description": "居住在郊区的人数，即所有作为郊区的短语的居民之和"
+        },
+        "ar": {
+          "name": "سكان الضواحي",
+          "description": "عدد الأشخاص الذين يعيشون في الضواحي، وهو مجموع سكان جميع العبارات التي هي ضاحية"
+        }
+      }
     },
     {
       "name": "countryside population without suburb",
       "description": "the number of people living in rural areas, the countryside population minus the people living in the suburbs of the cities",
       "expression": "\"total\" = \"countryside population\" - \"suburb population\"",
-      "assigned_word": "country"
+      "assigned_word": "country",
+      "translations": {
+        "de": {
+          "name": "Landbevölkerung ohne Vororte",
+          "description": "die Anzahl der Menschen, die in ländlichen Gebieten leben, die Landbevölkerung abzüglich der Menschen, die in den Vororten der Städte leben"
+        },
+        "it": {
+          "name": "popolazione rurale senza sobborghi",
+          "description": "il numero di persone che vivono nelle zone rurali, la popolazione rurale meno le persone che vivono nei sobborghi delle città"
+        },
+        "fr": {
+          "name": "population rurale sans banlieue",
+          "description": "le nombre de personnes vivant dans les zones rurales, la population rurale moins les personnes vivant dans les banlieues des villes"
+        },
+        "es": {
+          "name": "población rural sin suburbios",
+          "description": "el número de personas que viven en zonas rurales, la población rural menos las personas que viven en los suburbios de las ciudades"
+        },
+        "zh": {
+          "name": "不含郊区的农村人口",
+          "description": "居住在农村地区的人数，即农村人口减去居住在城市郊区的人数"
+        },
+        "ar": {
+          "name": "سكان الريف دون الضواحي",
+          "description": "عدد الأشخاص الذين يعيشون في المناطق الريفية، وهو سكان الريف مطروحًا منهم الأشخاص الذين يعيشون في ضواحي المدن"
+        }
+      }
     },
     {
       "name": "population in the city of Zurich in percent of Switzerland",
       "description": "the share of the Swiss population that lives in the city of Zurich, a sample ratio of the inhabitants of a city to the inhabitants of its country",
       "expression": "\"percent\" = \"inhabitants\" \"Zurich (city)\" / \"inhabitants\" \"Switzerland\"",
-      "assigned_word": "Switzerland"
+      "assigned_word": "Switzerland",
+      "translations": {
+        "de": {
+          "name": "Bevölkerung der Stadt Zürich in Prozent der Schweiz",
+          "description": "der Anteil der Schweizer Bevölkerung, der in der Stadt Zürich lebt, ein Beispiel für das Verhältnis der Einwohner einer Stadt zu den Einwohnern ihres Landes"
+        },
+        "it": {
+          "name": "popolazione della città di Zurigo in percentuale della Svizzera",
+          "description": "la quota della popolazione svizzera che vive nella città di Zurigo, un esempio di rapporto tra gli abitanti di una città e gli abitanti del suo paese"
+        },
+        "fr": {
+          "name": "population de la ville de Zurich en pourcentage de la Suisse",
+          "description": "la part de la population suisse qui vit dans la ville de Zurich, un exemple de ratio entre les habitants d'une ville et les habitants de son pays"
+        },
+        "es": {
+          "name": "población de la ciudad de Zúrich en porcentaje de Suiza",
+          "description": "la proporción de la población suiza que vive en la ciudad de Zúrich, un ejemplo de relación entre los habitantes de una ciudad y los habitantes de su país"
+        },
+        "zh": {
+          "name": "苏黎世市人口占瑞士的百分比",
+          "description": "居住在苏黎世市的瑞士人口所占的比例，是城市居民与其所在国家居民之比的一个示例"
+        },
+        "ar": {
+          "name": "سكان مدينة زيورخ كنسبة مئوية من سويسرا",
+          "description": "حصة سكان سويسرا الذين يعيشون في مدينة زيورخ، وهي مثال على نسبة سكان مدينة إلى سكان بلدها"
+        }
+      }
     }
   ],
   "sources": [
     {
       "name": "Federal Statistical Office",
       "description": "Federal Statistical Office",
-      "url": "https://www.bfs.admin.ch/bfs/en/home.html"
+      "url": "https://www.bfs.admin.ch/bfs/en/home.html",
+      "translations": {
+        "de": {
+          "name": "Bundesamt für Statistik",
+          "description": "Bundesamt für Statistik"
+        },
+        "it": {
+          "name": "Ufficio federale di statistica",
+          "description": "Ufficio federale di statistica"
+        },
+        "fr": {
+          "name": "Office fédéral de la statistique",
+          "description": "Office fédéral de la statistique"
+        },
+        "es": {
+          "name": "Oficina Federal de Estadística",
+          "description": "Oficina Federal de Estadística"
+        },
+        "zh": {
+          "name": "联邦统计局",
+          "description": "联邦统计局"
+        },
+        "ar": {
+          "name": "المكتب الفدرالي للإحصاء",
+          "description": "المكتب الفدرالي للإحصاء"
+        }
+      }
     },
     {
       "name": "Federal Statistical Office - Key population figures, 1950-2024",
       "description": "Key population figures of Switzerland, 1950-2024 (Federal Statistical Office)",
-      "url": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/36142064/master"
+      "url": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/36142064/master",
+      "translations": {
+        "de": {
+          "name": "Bundesamt für Statistik - Kennzahlen der Bevölkerung, 1950-2024",
+          "description": "Kennzahlen der Bevölkerung der Schweiz, 1950-2024 (Bundesamt für Statistik)"
+        },
+        "it": {
+          "name": "Ufficio federale di statistica - Cifre chiave della popolazione, 1950-2024",
+          "description": "Cifre chiave della popolazione della Svizzera, 1950-2024 (Ufficio federale di statistica)"
+        },
+        "fr": {
+          "name": "Office fédéral de la statistique - Chiffres clés de la population, 1950-2024",
+          "description": "Chiffres clés de la population de la Suisse, 1950-2024 (Office fédéral de la statistique)"
+        },
+        "es": {
+          "name": "Oficina Federal de Estadística - Cifras clave de la población, 1950-2024",
+          "description": "Cifras clave de la población de Suiza, 1950-2024 (Oficina Federal de Estadística)"
+        },
+        "zh": {
+          "name": "联邦统计局 - 人口关键数据，1950-2024",
+          "description": "瑞士人口关键数据，1950-2024（联邦统计局）"
+        },
+        "ar": {
+          "name": "المكتب الفدرالي للإحصاء - الأرقام الرئيسية للسكان، 1950-2024",
+          "description": "الأرقام الرئيسية لسكان سويسرا، 1950-2024 (المكتب الفدرالي للإحصاء)"
+        }
+      }
     }
   ],
   "components": [
@@ -226,7 +747,33 @@
           "position": "1",
           "name": "Word"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Länderkennzahlen",
+          "description": "Alle Länder mit den wichtigsten Kennzahlen auflisten"
+        },
+        "it": {
+          "name": "indici dei paesi",
+          "description": "Elencare tutti i paesi con gli indici principali"
+        },
+        "fr": {
+          "name": "ratios par pays",
+          "description": "Lister tous les pays avec les principaux ratios"
+        },
+        "es": {
+          "name": "ratios por país",
+          "description": "Listar todos los países con los principales ratios"
+        },
+        "zh": {
+          "name": "国家比率",
+          "description": "列出所有国家及其主要比率"
+        },
+        "ar": {
+          "name": "نسب البلدان",
+          "description": "سرد جميع البلدان مع النسب الرئيسية"
+        }
+      }
     }
   ]
 }
