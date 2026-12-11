@@ -48,6 +48,7 @@ Set a `zukunft_manage_*` setting to false for a part that the provider manages i
 | `zukunft_manage_packages` | `tasks/packages.yml` | install the packages of `zukunft_packages` and PHP 8.4 |
 | `zukunft_manage_database` | `tasks/database.yml` | create the database user and the database of `zukunft_db` |
 | `zukunft_manage_apache` | `tasks/apache.yml` | add the rules of `templates/apache_zukunft.conf.j2` and the headers module |
+| `zukunft_manage_certbot` | `tasks/certbot.yml` (off by default) | get the https certificate and the https vhost |
 | `zukunft_manage_jobs` | `tasks/jobs.yml` | run `bin/job_runner.php` every minute as the web user |
 
 A single part can also be called on its own, e.g. after the provider has set up its own vhost:
@@ -59,11 +60,23 @@ A single part can also be called on its own, e.g. after the provider has set up 
 ```
 
 or a run can be limited with the tags `zukunft_packages`, `zukunft_database`, `zukunft_program`,
-`zukunft_apache`, `zukunft_setup`, `zukunft_jobs` and `zukunft_tests`.
+`zukunft_apache`, `zukunft_certbot`, `zukunft_setup`, `zukunft_jobs` and `zukunft_tests`.
 
 The apache rules go to `conf-available/zukunft.conf`, so they apply to every vhost that serves
 `zukunft_www_root`, also to an https vhost of the provider; the docroot of that vhost must be
 `zukunft_www_root`, because the program uses absolute urls.
+
+## https certificate with certbot
+
+With `zukunft_manage_certbot: true` (e.g. in the inventory) the role installs `certbot` with the apache plugin,
+sets the `ServerName` of the default vhost and gets a Let's Encrypt certificate, which adds the https vhost and
+the redirect from http. The domain is the host of `zukunft_this_url` (set it to `https://...`) or
+`zukunft_certbot_domains`; the contact mail is `zukunft_certbot_email` (default `zukunft_admin_mail`).
+The dns name must point to the server and the ports 80 and 443 must be open, otherwise certbot fails.
+`zukunft_certbot_redirect` (default `true`) redirects every http request to https with a rewrite rule that the role adds to `000-default.conf`.
+Try it first with `-e zukunft_certbot_staging=true`; then remove `/etc/letsencrypt/live/<domain>` (or run
+`certbot delete --cert-name <domain>`) before the run for the real certificate. The renewal runs with the
+systemd `certbot.timer` of the Debian package.
 
 ## preparation
 
@@ -112,5 +125,5 @@ writes the pages of the pinned views.
 
 ## not included
 
-- os upgrades, firewall, https certificate and backups: the job of the provider playbook
+- os upgrades, firewall and backups: the job of the provider playbook
 - MySQL of Oracle: MariaDB is used instead
