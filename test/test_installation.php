@@ -9,6 +9,8 @@
     row, and shows at the end each fixed row that a test of the run has changed; without an api or a page call,
     because a login writes a session and the type list api writes the type cache
     checks that only developers and local admin can start the tests
+    the last step of script/install.sh and of the ansible role, which count the errors of its summary and an exit
+    code other than 0, which it gives if the check could not run e.g. without the admin
 
 
     This file is part of zukunft.com - calc with words
@@ -55,9 +57,15 @@ include_once test_paths::UTILS . 'test_base.php';
 include_once test_paths::UTILS . 'all_tests.php';
 include_once test_paths::CREATE . 'test_db_load.php';
 
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
+
+include_once paths::MODEL_SYSTEM . 'job_runner.php';
+
 use Zukunft\ZukunftCom\main\php\cfg\log_text\text_log_format;
+use Zukunft\ZukunftCom\main\php\cfg\system\job_runner;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\main\php\web\frontend;
 use Zukunft\ZukunftCom\main\php\web\user\user as user_ui;
 use Zukunft\ZukunftCom\main\php\web\user\user_message as user_message_ui;
@@ -74,16 +82,21 @@ global $sys;
 $app = new test_app();
 $msg = new user_message();
 $db_con = $app->start("installation tests", $msg);
+// an error for the install if the check could not run, because then no summary names the errors
+$exit_code = job_runner::EXIT_OK;
 
 if ($db_con->is_open()) {
 
-    // load the session user parameters
+    // the admin of the command line by its ip, the user that user::get finds, but without adding a missing one
     $start_usr = new user;
-    $result = $start_usr->get($msg);
+    $start_usr->load_by_ip(users::SYSTEM_ADMIN_IP, $msg);
     $cac->set_user($start_usr);
 
     // check if the user is permitted (e.g. to exclude crawlers from doing stupid stuff)
-    if ($start_usr->id() > 0) {
+    if ($start_usr->id() <= 0) {
+        echo 'The system admin is missing, so the installation is not complete. ' . $msg->all_message_text() . "\n";
+        $exit_code = job_runner::EXIT_ERROR;
+    } else {
         if ($start_usr->is_admin()) {
 
             // init tests
@@ -121,10 +134,18 @@ if ($db_con->is_open()) {
         } else {
             echo 'Only admin users are allowed to start the system testing. '
                 . 'Login as an admin for system testing.' . "\n";
+            $exit_code = job_runner::EXIT_ERROR;
         }
     }
 
     // closed without test_app::end, because it writes the time of a run longer than two seconds to the database
     $db_con->close();
 
+} else {
+    // never end silently, because the install would else end with "finished successfully" without any check
+    echo 'The installation check has not been started, because the database connection could not be opened: '
+        . $msg->all_message_text() . "\n";
+    $exit_code = job_runner::EXIT_ERROR;
 }
+
+exit($exit_code);

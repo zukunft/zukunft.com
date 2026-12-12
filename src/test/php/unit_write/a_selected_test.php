@@ -386,7 +386,7 @@ class a_selected_test extends all_unit_tests
         new sys_log_tests()->run($this);
         // the write of the static pages of the pinned views and the removal of the outdated ones
         new pinned_pages_tests()->run($this);
-        // the ansible role and install.sh run the same scripts, ending with the update of the pinned pages
+        // the ansible role and install.sh run the same scripts, ending with the check of the installed pod
         new install_steps_tests()->run($this);
         //new change_log_tests()->run($this);
         // the row_id of a job as text
@@ -771,7 +771,8 @@ class a_selected_test extends all_unit_tests
             // the digits of a chemical formula as subscript and the end of the status lines with the api answer
             new base_ui_tests()->run($this);
             //new user_ui_tests()->run($this);
-            //new horizontal_ui_tests()->run($this, $ui);
+            // the snapshot of every component type, whose list of all languages is in up to three columns now
+            new horizontal_ui_tests()->run($this, $ui);
             //new word_ui_tests()->run($this, $ui->dto->typ_lst_cache);
             //new word_list_ui_tests()->run($this);
             //new verb_ui_tests()->run($this);

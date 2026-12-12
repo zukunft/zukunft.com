@@ -8,7 +8,9 @@
     the tests pin the seed database id of many objects as *_ID consts, which shift as soon as
     an object is added to or removed from a seed import; this check takes the name or the code id
     of each pinned object and compares the pinned id with the id in the list.csv of the class
-    and in the database, so that a shift is reported with the new id
+    and in the database, so that a shift is reported with the new id;
+    the check of an installed pod (test/test_installation.php) compares the pinned ids only with
+    the database and the id and the name of each row with a code id with the list.csv
 
 
     This file is part of zukunft.com - calc with words
@@ -773,6 +775,11 @@ class test_pinned_ids
         change_field::class => self::CHANGE_FIELDS,
     ];
 
+    // between the rows of a code id that has more than one row, because the database has no unique index on the
+    // code id e.g. of a view, and what is named for a code id that the list.csv repeats too
+    const string ROWS_AND = ' and ';
+    const string CODE_ID_ONE_ROW = ', but the code selects only one of them';
+
     // the classes that define the pinned id consts of each class, which a re-pin may rewrite
     const array CONST_CLASSES = [
         word::class => [word_names::class, words::class],
@@ -842,14 +849,14 @@ class test_pinned_ids
      * re-pin, so that an installed pod is checked without any change
      *
      * @param test_cleanup $t the test environment that collects the results
-     * @param array $db_rows the csv lines of each class as just read from the database
+     * @param array $db_rows the csv lines of each class of PINNED_IDS as just read from the database
      * @return bool true if all pinned ids match the database
      */
     function check_db(test_cleanup $t, array $db_rows): bool
     {
         $result = true;
         foreach (self::PINNED_IDS as $class => $pinned) {
-            $db_ids = $this->key_ids($db_rows[$class] ?? [], $class);
+            $db_ids = $this->key_ids($db_rows[$class], $class);
             if (!$this->assert_db_ids($t, $class, $pinned, $db_ids)) {
                 $result = false;
             }
@@ -859,7 +866,7 @@ class test_pinned_ids
 
     /**
      * compare the id and the name of each row with a code id, because the code selects these rows by the code id,
-     * so each row that has moved, is renamed, is missing or is not expected is named
+     * so each row that has moved, is renamed, is missing, is not expected or is a second row of its code id is named
      *
      * @param array $expected the csv lines of one class as the list.csv has them, starting with the header line
      * @param array $actual the csv lines of the same class as read from the database, starting with the header line
@@ -871,16 +878,21 @@ class test_pinned_ids
         $result = '';
         $expected_rows = $this->code_id_rows($expected, $class);
         $actual_rows = $this->code_id_rows($actual, $class);
-        foreach ($expected_rows as $code_id => $row) {
+        foreach ($expected_rows as $code_id => $rows) {
+            $expected_txt = implode(self::ROWS_AND, $rows);
             if (!array_key_exists($code_id, $actual_rows)) {
-                $result .= $code_id . ' is missing, expected ' . $row . '; ';
-            } elseif ($actual_rows[$code_id] !== $row) {
-                $result .= $code_id . ' is ' . $actual_rows[$code_id] . ' not ' . $row . '; ';
+                $result .= $code_id . ' is missing, expected ' . $expected_txt . '; ';
+            } elseif ($actual_rows[$code_id] !== $rows) {
+                $actual_txt = implode(self::ROWS_AND, $actual_rows[$code_id]);
+                $result .= $code_id . ' is ' . $actual_txt . ' not ' . $expected_txt . '; ';
+            } elseif (count($rows) > 1) {
+                // the same rows as in the list.csv, but the code selects only one of them
+                $result .= $code_id . ' is ' . $expected_txt . self::CODE_ID_ONE_ROW . '; ';
             }
         }
         $unexpected_rows = array_diff_key($actual_rows, $expected_rows);
-        foreach ($unexpected_rows as $code_id => $row) {
-            $result .= $code_id . ' is ' . $row . ', but not expected; ';
+        foreach ($unexpected_rows as $code_id => $rows) {
+            $result .= $code_id . ' is ' . implode(self::ROWS_AND, $rows) . ', but not expected; ';
         }
         return $result;
     }
@@ -1109,7 +1121,8 @@ class test_pinned_ids
     /**
      * @param array $csv the csv lines of one class starting with the header line
      * @param string $class the class of the rows e.g. view
-     * @return array the id and the name of each row with a code id e.g. "16 Calculator" for the code id calculator;
+     * @return array the id and the name of each row of a code id e.g. ["16 Calculator"] for the code id calculator,
+     *               a list, because the database has no unique index on the code id e.g. of a view;
      *               the name is the field of the class e.g. view_name or the type name of a type
      */
     private function code_id_rows(array $csv, string $class): array
@@ -1127,10 +1140,12 @@ class test_pinned_ids
         if ($code_col !== false) {
             foreach (array_slice($csv, 1) as $line) {
                 $fields = $lib->csv_line_to_array($line);
-                $code_id = $fields[$code_col] ?? '';
+                // a line shorter than the header has empty fields at its end
+                $fields = array_pad($fields, count($header), '');
+                $code_id = $fields[$code_col];
                 $names = array_intersect_key($fields, array_flip($name_cols));
                 if ($code_id != '') {
-                    $result[$code_id] = $fields[0] . ' ' . implode(' ', $names);
+                    $result[$code_id][] = $fields[0] . ' ' . implode(' ', $names);
                 }
             }
         }

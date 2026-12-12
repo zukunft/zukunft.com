@@ -376,6 +376,8 @@ class html_base
     const string LANGUAGES_END = '<!-- languages end -->';
     // the line of the links to the major languages in the footer of the start page
     const string CLASS_LANGUAGE_LINKS = 'language-links';
+    // a list of links in up to three columns without dots e.g. the list of all languages
+    const string CLASS_LIST_COLUMNS = 'list-columns';
     // the placeholder in a text of the start page of config.yaml for the link to the idea and introduction of
     // zukunft.com (docs/idea_and_intro.md), whose text is the intro link of config.yaml
     const string INTRO_PLACEHOLDER = '{intro}';

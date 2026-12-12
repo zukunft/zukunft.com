@@ -52,11 +52,11 @@ main() {
         testZukunft
         loadZukunft
         installBackendJobScheduler
-        #testInstallation
+        testInstallation
     else
         if [[ "$OS" == "docker" ]]; then
             installZukunftInDocker
-            #testInstallation
+            testInstallation
         fi
     fi
 
@@ -459,7 +459,7 @@ loadZukunft() {
         runAndCountErrors php "$WWW_ROOT/test/test_full_load.php"
     fi
 
-    # the last step, because the start pages and the short urls e.g. /pv of the repository link
+    # the last step that changes the pod, because the start pages and the short urls e.g. /pv of the repository link
     # the ids of the developer pod; the program update writes them again (see bin/pinned_pages.php)
     "$WWW_ROOT/script/server_admin.sh" update-pinned-pages
 
@@ -497,6 +497,19 @@ installBackendJobScheduler() {
     echo -e "${GREEN}zukunft-jobs.timer enabled; check with 'systemctl status zukunft-jobs.timer' and 'journalctl -u zukunft-jobs'${NC}"
 
     sleep 3
+}
+
+# the last step, like the end of the ansible role: the check of the installed pod without a change of its database,
+# so that the result of the install names e.g. a view with another id than the pinned one
+testInstallation() {
+    echo -e "\n${GREEN}Check the installed zukunft.com ...${NC}"
+
+    # in docker like the reset of the database; installZukunftInDocker has changed to the web root for docker compose
+    if [[ "$OS" == "docker" ]]; then
+        runAndCountErrors docker compose exec app php test/test_installation.php
+    else
+        runAndCountErrors php "$WWW_ROOT/test/test_installation.php"
+    fi
 }
 
 installZukunftInDocker() {

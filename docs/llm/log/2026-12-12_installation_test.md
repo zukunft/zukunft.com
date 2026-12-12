@@ -57,6 +57,67 @@ the code_id db rows match the expected object names."
 - what stays a write and is not avoided: the database check of `open_db`, which upgrades an outdated database like
   every request of the pod, and the system log entry of an error that a test finds
 
+### Follow-up request of 2026-12-12
+
+"fix the issues 2 to 7" of the review of the uncommitted changes; for this feature:
+
+- issue 2: `test_pinned_ids::code_id_rows` kept only the last row of a code id, and the database has no unique index
+  on the code id e.g. of a view, so a second row e.g. of the login was hidden
+- issue 5: `user::get` adds the system user or an ip user if the admin is missing, which is a write on the pod that
+  the script should only check, and a missing user ended the script without a message
+- issue 6: the "Unexpected changes" missed the regenerated reports of the test run
+- issue 7: `$pin` is not the `$t_…` name of a test helper, the docblocks of `csv_leftover_check`, of
+  `test_pinned_ids` and of `install_steps_tests` did not name the new checks, the comment of the missing file in
+  `code_id_check_of_class` named the wrong reason, one line had four logical elements and the new code used `??`
+
+Decisions of the lead:
+
+- the rows of a code id are a list: a row that the database has twice, but the list.csv once, is named like a moved
+  row e.g. "login is 11 Login and 12 Login not 11 Login", and a code id that both repeat is named on its own,
+  because the comparison passes, but the code selects only one of the rows
+- the script loads the admin of the command line by its ip (`user::load_by_ip` with `users::SYSTEM_ADMIN_IP`, the
+  same row that `user::get` finds on the command line), which only reads, and names a missing admin as an
+  installation that is not complete
+- `check_db` reads the rows of each class without a fallback, because `installation_check` reads every class of
+  `PINNED_IDS`, and a missing class shows up as an error instead of as missing rows
+- not changed: `test_app::open_db` creates the database if the connection fails (`sql_db::setup`); that is the start
+  of every script of the pod, the gap is added to `docs/llm/pending_prio_2.md`
+
+### Follow-up request of 2026-12-12 (the check at the end of the install)
+
+"check that the test/test_installation.php is executed with the install.sh and ansible installation at the end"
+
+What was found:
+
+- `script/install.sh` does not run it: `main` has the call `#testInstallation` in the debian and in the docker
+  branch, both switched off, and there is no function `testInstallation`
+- the ansible role (`deploy/ansible/roles/zukunft/tasks/main.yml`) has no task for it
+- `unit/install_steps_tests.php` did not notice it, because it reads the scripts of install.sh from the lines of the
+  whole file, not from the calls of `main`, so a function whose call is switched off still counts as a step; and it
+  expects the update of the pinned pages as the last step
+- `test/test_installation.php` ends without a message if the database cannot be opened, and with the exit code 0
+  also if the admin is missing, so the install would end with "finished successfully" without any check
+
+Decisions of the lead and the developer:
+
+- the developer has chosen that the role runs the check at the end of every run, also on prod and after an update,
+  because it changes no row of the database; `prod.yml` keeps `zukunft_run_tests: false` for `test.php`
+- the check is the last step of both installs, after the update of the pinned pages, which stays the last step that
+  changes the pod, so that the check sees the pod as it is after the install
+- install.sh: a new function `testInstallation`, called at the end of the debian and of the docker branch; in docker
+  by `docker compose exec app` like the reset of the database; its errors are counted (`runAndCountErrors`)
+- the role: a task after the update of the pinned pages without a `when`, its output is counted like the other php
+  scripts (`zukunft_php_runs`), with `changed_when: false`, because it only checks; the tag `zukunft_check` so that
+  it can be started alone e.g. after a program update via the server admin page
+- `test_installation.php` ends with the exit code `job_runner::EXIT_ERROR` (the exit code for the shell that the
+  program has) if the check could not run: no database connection (now with a message, like `test_full_load.php`),
+  no admin or a user that is no admin; the errors that the check finds stay in its summary, which both installs count
+- tests first in `install_steps_tests`: the check of the installed pod is the last step, directly after the update
+  of the pinned pages; and every function of install.sh that runs a script of the program is called by `main`, a
+  call switched off by a comment is found (negative)
+- not tested: the exit code of `test_installation.php`, because the script needs a database; the developer sees it
+  in the result line of the next install
+
 ## Expected changes
 
 | # | change | files | result |
@@ -82,6 +143,17 @@ the code_id db rows match the expected object names."
 | file | old | new | reason |
 | --- | --- | --- | --- |
 | `create/test_pinned_ids.php` (the include of `sql_db`) | `paths::MODEL_DB . 'sql_db.php'` | `paths::DB . 'sql_db.php'` | the include check of the coding rule tests expects for the namespace `cfg\db` the path `paths::DB` (`library::php_path_convert`), like every other include of `sql_db.php`; both consts name the same folder |
+| `docs/code_object_name_exceptions.md` | — | `test_pinned_ids: $pin` | regenerated by the test run; follow-up issue 7 |
+| `create/test_pinned_ids.php` (`code_id_rows`, `code_id_diff`, `check_db`, the class docblock) | one row per code id, `??` | the rows of each code id as a list, a repeated code id named, no `??`, the docblock names the check of an installed pod | follow-up issues 2 and 7 |
+| `unit/install_steps_tests.php` | `$pin`, no test of a repeated code id | `$t_pin`, a code id that the database repeats and one that both repeat named, two rows without code id not; the class docblock names the check of an installed pod | follow-up issues 2 and 7, tests first |
+| `create/test_db_load.php` (`code_id_check_of_class`, the docblock of `csv_leftover_check`) | the comment of a sys_log write, the read of the file in the line of the diff, only the write tests named | the comment of the `false` of `file`, the read in a line of its own, the installation tests named too | follow-up issue 7 |
+| `test/test_installation.php` | `user::get`, no message for a missing user | `user::load_by_ip` of the admin of the command line, a message for a missing admin | follow-up issue 5 |
+| `docs/llm/pending_prio_2.md` | — | `open_db` creates a missing database also for the installation check | follow-up issue 5 |
+| `unit/install_steps_tests.php` | the update of the pinned pages as the last step, the steps of install.sh from all its lines | the check of the installed pod as the last step after the update of the pinned pages; each function of install.sh with a step called by `main`, a call switched off found | follow-up: the check at the end of the install, tests first |
+| `script/install.sh` | `#testInstallation` switched off, no such function | `testInstallation` (debian and docker) as the last step, its errors counted | follow-up: the check at the end of the install |
+| `deploy/ansible/roles/zukunft/tasks/main.yml` | the update of the pinned pages as the last task | the check of the installed pod as the last task of every run, its errors counted | follow-up: the check at the end of the install |
+| `test/test_installation.php` | no message without a database, exit code 0 without admin | a message without a database, `job_runner::EXIT_ERROR` if the check could not run | follow-up: the install counts a check that has not run |
+| `deploy/ansible/README.md`, `docs/llm/pending.md` ("How the installation is tested"), the comment in `unit_write/a_selected_test.php` | the update of the pinned pages as the last step | the check of the installed pod as the last step | follow-up: the docs of the install |
 
 ### Lessons learned
 

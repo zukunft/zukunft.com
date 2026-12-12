@@ -59,6 +59,9 @@ enum languages: string
     // a regional variant of English without a translation file, so e.g. its footer link opens the start view
     const string US_ENGLISH = "en_us";
     const string US_ENGLISH_LOCAL_NAME = "US English";
+    // the languages of the world menu of the navbar and of the footer of the start pages; another language of the
+    // database e.g. Hindi is shown only in the view of all languages (views::LANGUAGE_SELECT) until it is translated
+    const array MENU_LANGUAGES = [languages::DEFAULT, languages::US_ENGLISH, ...languages::DATA_LANGUAGES];
 
     const string TRANSLATE = "de";
     const string TRANSLATE_WIKI = "de";
@@ -94,5 +97,11 @@ enum languages: string
     const string REVERSE_NAME = "Arabic";
     const string REVERSE_COM = "ٱللُّغَةُ ٱلْعَرَبِيَّة هي أكثر اللغات السامية تحدثًا، وإحدى أكثر اللغات انتشاراً في العالم، يتحدثها أكثر من 467 مليون نسمة.";
     const string REVERSE_LOCAL_NAME = "العربية";
+
+    // a language of the database that is not in MENU_LANGUAGES, because nothing is translated into it yet
+    const string EXTRA = "hi";
+    const int EXTRA_ID = 9;
+    const string EXTRA_NAME = "Hindi";
+    const string EXTRA_LOCAL_NAME = "हिन्दी";
 
 }

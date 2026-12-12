@@ -176,7 +176,7 @@ job_type_list: $job_typ_cac, $lst
 json_io: $json_export
 json_validation: $chk
 language_form: $lan_for, $lan_typ
-language_list: $lst, $ui_lst
+language_list: $lst, $ui_extra, $ui_lst, $ui_no_local, $ui_rev
 list_sort: $lst
 log: $log_ui
 markdown: $md
@@ -258,7 +258,7 @@ test_mappers: $t_map, $url_test
 test_object_overview: $ovw
 test_objects: $t_obj
 test_phrases: $t_phr, $t_phr2
-test_pinned_ids: $pin
+test_pinned_ids: $t_pin
 test_refs: $t_ref
 test_results: $t_res
 test_sources: $t_src

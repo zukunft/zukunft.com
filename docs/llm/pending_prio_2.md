@@ -16,10 +16,13 @@ the open points of `docs/llm/log/2026-12-12_language_select_link.md`:
 
 - the list of all languages of the view "Language selection" (`web/types/language_list::start_page_links`) shows
   every language without the short (5), the more (20) and the paged all version of a frontend list
-  (`docs/llm/frontend.md`) and without the paging that the description of its component asks for; the eight
-  languages of the database fit on one page
+  (`docs/llm/frontend.md`) and without the paging that the description of its component asks for; since the 29
+  languages of Wikipedia with at least 50 million speakers and the 111 languages of Europe (log
+  `2026-12-12_more_languages.md`) the 148 languages of the database are more than the 20 of the more version, and
+  even in three columns about 50 lines, which no longer fit on one screen
 - `ui_select::list_select` has no caller since the component type `SELECT_LIST` shows the list of links; removing it
   is the decision of the developer
+- show the languages in up to 5 columns and allow to sort the langagues by default by the number of speakers as it is now, but alternative alphabethic or grouped by region
 
 ## concept
 
@@ -226,6 +229,19 @@ make sure that the test log is updated more or less within the time period defin
 
 If the time period between two log entries is much longer more log entry calls are needed. there is probably no good reason, why the developer should wait for the next log entry longer, so this should be fixed with priority. 
 
+## the diff of a test names the neighbours of a grown list
+
+`library::diff_msg` explains the difference of two arrays with the same keys by `array_diff_msg`, which sorts both
+with `sort()` if a key or a value differs; `sort()` drops the keys, and PHP sorts arrays first by their number of
+entries. So if one list of a message grows, it moves to another place, each list between its old and its new place is
+compared with its neighbour, and the message names the place after the sort instead of the key. E.g. the error
+"ui_config API GET" of the test run of 2026-12-12 named eleven lists of the body ("pos 3: pos 18" to "pos 28", with
+"pos 3" for `body`), but only the languages had grown from 8 to 148 entries (log `2026-12-12_more_languages.md`).
+Next step: compare an array with keys by its keys and sort only a list without keys, so that the message names e.g.
+`body: languages:` and the added entries; tests first: one grown list in a message with keys names only this list,
+and two lists that differ name both. The expected message of the test "json in json files" of `lib_tests.php`
+("pos  5: pos  20: …") changes with it.
+
 ## the test runs reach the sys_log throttle
 
 A test run writes more than `text_log::INSERT_LIMIT` (200) sys_log entries within `text_log::INSERT_WINDOW_SEC`
@@ -265,6 +281,10 @@ need no test row and write nothing; these are left out (code audit of 2026-12-12
   for the rest of the process, the second loads the parents and children by an api call
 - `phrase_data_read_tests`: the German export writes sys_log entries of missing translations on purpose and closes
   them, and the `*_actual` api files are written on each difference
+
+and the start of the script itself: `test_app::open_db` creates the database (`sql_db::setup`) if the connection
+fails, like at the start of every script of the pod, so the check of a pod without its database creates one instead
+of naming it as missing
 
 ## sql name of an old value 0, '' or false
 

@@ -61,6 +61,18 @@ class language extends type_object
 
     public ?string $wiki_code = null; // the language code from Wikimedia for synchronisation
     public ?string $local_name = null; // the name in the language
+    // the local name or the English name if the language has none, so that a link to the language always shows a
+    // text; a property of its own, because the export needs the null of a missing local name
+    public string $shown_name {
+        get {
+            $result = $this->local_name;
+            // also for an empty local name
+            if ($result == null) {
+                $result = $this->name;
+            }
+            return $result;
+        }
+    }
     public ?int $usage = null; // estimation how many users the language has for sorting
 
 
@@ -94,28 +106,9 @@ class language extends type_object
 
     function select_list_item(string $url, string $field = url_var::LANGUAGE, ?string $name = null, ?string $tip = null): string
     {
-        return parent::select_list_item($url, $field, $this->get_local_name(), $this->name);
+        return parent::select_list_item($url, $field, $this->shown_name, $this->name);
     }
 
-
-    /*
-     * internal
-     */
-
-    /**
-     * @return string the name of the language in the language itself, its English name if it has none, so that a
-     *                link to the language always shows a text
-     */
-    function get_local_name(): string
-    {
-        if ($this->local_name == null) {
-            return $this->name;
-        } elseif ($this->local_name == '') {
-            return $this->name;
-        } else {
-            return $this->local_name;
-        }
-    }
 
     /*
      * base

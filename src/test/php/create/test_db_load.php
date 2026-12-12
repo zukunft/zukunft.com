@@ -1610,14 +1610,14 @@ class test_db_load
     }
 
     /**
-     * check that the write tests have removed every row they have added and have undone every
-     * change, by comparing the fixed rows with the rows that csv_recreate has read before the
-     * write tests, so that a row left behind is reported with its content e.g. the group that
-     * a test value has created
+     * check that the tests have removed every row they have added and have undone every change, by
+     * comparing the fixed rows with the rows that csv_recreate has read before the write tests or
+     * installation_check before the installation tests, so that a row left behind is reported with
+     * its content e.g. the group that a test value has created
      *
      * @param user_message $msg to collect a problem of the database read
      * @param string $tests the tests since the read of the rows, which the message of a changed row names
-     * @return bool true if no write test has left a row behind or changed a fixed row
+     * @return bool true if no test has left a row behind or changed a fixed row
      */
     function csv_leftover_check(user_message $msg, string $tests = self::TESTS_WRITE): bool
     {
@@ -1764,10 +1764,11 @@ class test_db_load
         $test_name = 'the ' . $lib->class_to_name($class) . 's with a code id match ' . $csv_file_path . ':';
         $exists = file_exists($csv_file_path);
         if ($exists) {
-            $diff = new test_pinned_ids()->code_id_diff(file($csv_file_path), $csv_db, $class);
+            $csv_file = file($csv_file_path);
+            $diff = new test_pinned_ids()->code_id_diff($csv_file, $csv_db, $class);
             $result = $this->env->assert_empty($test_name, $diff);
         } else {
-            // reading the missing file would log a system error, which is a write to the database
+            // file() of a missing file gives false instead of the lines, which code_id_diff cannot compare
             $result = $this->env->assert_true($test_name . ' and the expected file exists', $exists);
         }
         return $result;

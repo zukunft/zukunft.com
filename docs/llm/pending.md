@@ -52,7 +52,9 @@ About, the docs and the language switch with `q`
   cheaper by a `reset_db.php` that also drops the sql functions of the program (question of task 3)
 - `test/test_installation.php` runs on the pod itself without a database change: the pinned ids and the rows with a
   code id compared with the database (e.g. "login is 12 Login not 11 Login"), the unit tests and the db read tests
-  that need no test row, and at the end each fixed row that a test has changed (log `2026-12-12_installation_test.md`)
+  that need no test row, and at the end each fixed row that a test has changed (log `2026-12-12_installation_test.md`);
+  it is the last step of `script/install.sh` and of every run of the ansible role, also on prod, and its errors count
+  in the result of the install
 - `bin/pod_check.php <url>` (task 3) calls the pages of a pod read-only and names each wrong page: the developer runs
   it on localhost and on the local test pod, the llm on zukunft.com after each installation, and the install runs it
   as its last step, so that its errors count in the result of the install

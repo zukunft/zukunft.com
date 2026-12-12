@@ -9,10 +9,10 @@ browser: firefox, timer resolution: 0.02 ms
 | | sample | generated page |
 |---|---:|---:|
 | html size (kB) | 61 | 17 |
-| load until the test script (ms) | 87.06 | 17.24 |
-| test call of the page load (ms) | 145.57 | 28.77 |
-| test call of the edits (ms) | 94.98 | 32.12 |
-| test call of the parts of an edit (ms) | 61.42 |  |
+| load until the test script (ms) | 140.26 | 28.40 |
+| test call of the page load (ms) | 218.44 | 43.79 |
+| test call of the edits (ms) | 92.01 | 42.93 |
+| test call of the parts of an edit (ms) | 74.97 |  |
 | fields measured | 5 | 0 |
 | fields not measured | 0 | 0 |
 
@@ -26,8 +26,8 @@ The functions and the html by their own time without the functions that they cal
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| fmt | function | 2.00 | 0.03 |
-| persist | function | 1.00 | 0.02 |
+| fmt | function | 2.00 | 0.05 |
+| persist | function | 1.00 | 0.03 |
 | renderYearHint | function | 1.00 | 0.01 |
 | numOf | function | 1.00 | 0.00 |
 

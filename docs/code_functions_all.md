@@ -4896,8 +4896,8 @@
         \-- json_key_scan - report each key that is used twice in one object of a json text,
                  so that the text is not imported
     \-- major_languages
-        \-- language_list - the major languages for the footer of the static start page: every language but a regional v
-                ariant e.g. en_us
+        \-- language_list - the major languages for the footer of the static start page: the languages of the language m
+                enu
     \-- has_table_ids
         \-- change_field_list - @return bool true if each change field names its table,
                  which the table of a change log row is taken from
@@ -9215,7 +9215,6 @@
     \-- url_mapper - section for function url_mapper not yet defined that it should be api in /system/language.php
     \-- select_list_item - section for function select_list_item not yet defined that it should be selectors in /system/
             language.php
-    \-- get_local_name - section for function get_local_name is expected to be set and get in /system/language.php
     \-- name_tip - section for function name_tip not yet defined that it should be base in /system/language.php
     \-- name_link - section for function name_link not yet defined that it should be base in /system/language.php
     \-- order error - order of section base has difference at name_link should be before name_tip

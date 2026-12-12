@@ -590,6 +590,20 @@ a:hover {
     margin-bottom: 0.5rem;
 }
 
+/* a list of links in up to three columns e.g. the list of all languages (language_list::start_page_links); */
+/* without the dots, because each entry is a link */
+.list-columns {
+    width: 40rem; /* room for three columns */
+    max-width: 100%; /* a narrow screen shows two or one column */
+    columns: 12rem 3; /* each column at least 12rem wide */
+    list-style: none;
+    margin-inline: auto; /* centred also in the flex row of bootstrap e.g. <div class="row col-md-12"> */
+    padding-inline: 0; /* without the indent of a list and the padding of a bootstrap row child */
+}
+.list-columns > li {
+    break-inside: avoid; /* a long name that wraps stays in one column */
+}
+
 /* formula fraction: render a latex \frac as the numerator over the denominator */
 .frac {
     display: inline-block;

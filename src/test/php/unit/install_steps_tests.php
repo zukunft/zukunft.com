@@ -7,6 +7,8 @@
 
     script/install.sh installs a pod on the server itself and the ansible role of deploy/ansible from another computer,
     so both run the same scripts of the program in the same order e.g. the update of the pinned pages as the last step
+    that changes the pod and the check of the installed pod (test/test_installation.php) as the last step; the check
+    names each row with a code id that differs from the list.csv of its class
 
 
     This file is part of zukunft.com - calc with words
@@ -87,12 +89,26 @@ class install_steps_tests
     const int SAMPLE_INTERNAL_ERRORS = 2;
     // a line of the output that names a number of errors within the text of an error, so no line of the summary
     const string SAMPLE_ERROR_TEXT = 'ERROR internal the import has stopped after 3 test errors';
-    // the last step of an install, because the reset, the tests and the full load may change the ids of the views
+    // the last step of an install that changes the pod, because the reset, the tests and the full load may change the
+    // ids of the views
     const string PINNED_PAGES_STEP = 'script/server_admin.sh update-pinned-pages';
+    // the last step of an install, because it checks the pod as the install has left it without changing it
+    const string INSTALLATION_CHECK_STEP = 'test/test_installation.php';
     const string TEST_STEP = 'test/test.php';
     const string FULL_LOAD_STEP = 'test/test_full_load.php';
     // a call in install.sh that is switched off
     const string INSTALL_CALL_COMMENTED = '# php "$WWW_ROOT/test/test.php"';
+    // a function of install.sh e.g. "testZukunft() {" with its lines up to the "}" at the start of a line
+    const string INSTALL_FUNCTION_PATTERN = '/^(\w+)\(\) \{\n(.*?)^\}/ms';
+    // a line that only calls a function e.g. "    testZukunft", so neither a comment nor a command with arguments
+    const string INSTALL_CALL_PATTERN = '/^\s*(\w+)\s*$/m';
+    // the function of install.sh that calls the steps of the install
+    const string INSTALL_MAIN = 'main';
+    // a function of install.sh that runs a script of the program, whose call in main is switched off by a comment
+    const string INSTALL_FUNCTION_UNCALLED = 'testInstallation';
+    const string INSTALL_FUNCTION_COMMENTED = "main() {\n    #" . self::INSTALL_FUNCTION_UNCALLED . "\n}\n\n"
+        . self::INSTALL_FUNCTION_UNCALLED . "() {\n"
+        . '    runAndCountErrors php "$WWW_ROOT/' . self::INSTALLATION_CHECK_STEP . '"' . "\n}\n";
     // a command of the role that runs no script of the program
     const string ROLE_COMMAND_COMPOSER = 'composer install --no-dev --no-interaction';
     // the question of install.sh for the database user and its creation, because a second install keeps the user,
@@ -135,6 +151,13 @@ class install_steps_tests
     const string CODE_ID_TYPE_RENAMED = component_types::SYSTEM_TITLE . ' is ' . component_types::SYSTEM_TITLE_ID
         . ' ' . component_types::SYSTEM_TITLE_OBJECT_NAMED . ' not ' . component_types::SYSTEM_TITLE_ID . ' '
         . component_types::SYSTEM_TITLE . '; ';
+    // the two rows of a code id, which the database allows, because it has no unique index on the code id of a view
+    const string CODE_ID_REPEATED_ROWS = views::WORD_ID . ' ' . views::CALCULATOR_NAME . test_pinned_ids::ROWS_AND
+        . views::CALCULATOR_ID . ' ' . views::CALCULATOR_NAME;
+    const string CODE_ID_REPEATED = views::CALCULATOR . ' is ' . self::CODE_ID_REPEATED_ROWS . ' not '
+        . views::CALCULATOR_ID . ' ' . views::CALCULATOR_NAME . '; ';
+    const string CODE_ID_REPEATED_BOTH = views::CALCULATOR . ' is ' . self::CODE_ID_REPEATED_ROWS
+        . test_pinned_ids::CODE_ID_ONE_ROW . '; ';
 
     function run(test_cleanup $t): void
     {
@@ -153,11 +176,23 @@ class install_steps_tests
         $test_pos = array_search(self::TEST_STEP, $role_steps, true);
         $load_pos = array_search(self::FULL_LOAD_STEP, $role_steps, true);
         $t->assert_true($test_name, $test_pos !== false and $load_pos > $test_pos);
-        $test_name = '... and the update of the pinned pages as the last step';
+        $test_name = '... and the update of the pinned pages as the last step that changes the pod';
+        $steps_before_check = array_slice($role_steps, 0, -1);
+        $last_change = (string)end($steps_before_check);
+        $t->assert($test_name, $last_change, self::PINNED_PAGES_STEP);
+        // e.g. the ids of the views, which the update of the pinned pages has used, are checked after it
+        $test_name = '... followed by the check of the installed pod as the last step';
         $last_step = (string)end($role_steps);
-        $t->assert($test_name, $last_step, self::PINNED_PAGES_STEP);
+        $t->assert($test_name, $last_step, self::INSTALLATION_CHECK_STEP);
+        // e.g. the check of the installed pod, whose call was switched off, still counted as a step of install.sh
+        $test_name = 'main of install.sh calls each function that runs a script of the program';
+        $uncalled = $this->uncalled_step_functions($install_text);
+        $t->assert($test_name, $uncalled, []);
         // negative: e.g. a test run that is switched off is not run on a new pod
-        $test_name = '... but a commented call in install.sh is no step';
+        $test_name = '... but a function whose call in main is switched off by a comment is found';
+        $uncalled = $this->uncalled_step_functions(self::INSTALL_FUNCTION_COMMENTED);
+        $t->assert($test_name, $uncalled, [self::INSTALL_FUNCTION_UNCALLED]);
+        $test_name = '... and a commented call in install.sh is no step';
         $commented_steps = $this->install_steps(self::INSTALL_CALL_COMMENTED);
         $t->assert($test_name, $commented_steps, []);
         $test_name = '... and a command of the role without a script of the program e.g. the composer install';
@@ -196,40 +231,53 @@ class install_steps_tests
         $t->assert($test_name, $this->reported_errors(self::SAMPLE_ERROR_TEXT), 0);
 
         $t->subheader($ts . 'check of an installed pod');
-        $pin = new test_pinned_ids();
+        $t_pin = new test_pinned_ids();
         $seed = $this->csv_sample(self::SAMPLE_VIEW_HEADER, [self::SAMPLE_VIEW_ROW]);
         // e.g. on zukunft.com the calculator has the id of the word view, so each link with the pinned id fails
         $test_name = 'a row with a code id and another id than in the list.csv is named';
         $moved = $this->csv_sample(self::SAMPLE_VIEW_HEADER, [self::SAMPLE_VIEW_ROW_MOVED]);
-        $diff = $pin->code_id_diff($seed, $moved, view::class);
+        $diff = $t_pin->code_id_diff($seed, $moved, view::class);
         $t->assert($test_name, $diff, self::CODE_ID_MOVED);
         $test_name = '... also with another name';
         $renamed = $this->csv_sample(self::SAMPLE_VIEW_HEADER, [self::SAMPLE_VIEW_ROW_RENAMED]);
-        $diff = $pin->code_id_diff($seed, $renamed, view::class);
+        $diff = $t_pin->code_id_diff($seed, $renamed, view::class);
         $t->assert($test_name, $diff, self::CODE_ID_RENAMED);
         $test_name = '... and a missing row';
         $empty = $this->csv_sample(self::SAMPLE_VIEW_HEADER, []);
-        $diff = $pin->code_id_diff($seed, $empty, view::class);
+        $diff = $t_pin->code_id_diff($seed, $empty, view::class);
         $t->assert($test_name, $diff, self::CODE_ID_MISSING);
         $test_name = '... and a row that the list.csv does not have';
-        $diff = $pin->code_id_diff($empty, $seed, view::class);
+        $diff = $t_pin->code_id_diff($empty, $seed, view::class);
         $t->assert($test_name, $diff, self::CODE_ID_UNEXPECTED);
         $test_name = '... and a type with another name';
         $type_seed = $this->csv_sample(self::SAMPLE_TYPE_HEADER, [self::SAMPLE_TYPE_ROW]);
         $type_renamed = $this->csv_sample(self::SAMPLE_TYPE_HEADER, [self::SAMPLE_TYPE_ROW_RENAMED]);
-        $diff = $pin->code_id_diff($type_seed, $type_renamed, component_type::class);
+        $diff = $t_pin->code_id_diff($type_seed, $type_renamed, component_type::class);
         $t->assert($test_name, $diff, self::CODE_ID_TYPE_RENAMED);
+        // e.g. a second calculator view, of which the code selects one by chance
+        $test_name = '... and a second row of a code id';
+        $repeated = $this->csv_sample(self::SAMPLE_VIEW_HEADER, [self::SAMPLE_VIEW_ROW_MOVED, self::SAMPLE_VIEW_ROW]);
+        $diff = $t_pin->code_id_diff($seed, $repeated, view::class);
+        $t->assert($test_name, $diff, self::CODE_ID_REPEATED);
+        $test_name = '... also if the list.csv has the second row too';
+        $diff = $t_pin->code_id_diff($repeated, $repeated, view::class);
+        $t->assert($test_name, $diff, self::CODE_ID_REPEATED_BOTH);
         // negative: the same rows are no difference, also with the fields in another order
         $test_name = 'the same rows with a code id are no difference';
-        $diff = $pin->code_id_diff($seed, $seed, view::class);
+        $diff = $t_pin->code_id_diff($seed, $seed, view::class);
         $t->assert($test_name, $diff, '');
         $test_name = '... also with the fields in another order';
         $swapped = $this->csv_sample(self::SAMPLE_VIEW_HEADER_SWAPPED, [self::SAMPLE_VIEW_ROW_SWAPPED]);
-        $diff = $pin->code_id_diff($seed, $swapped, view::class);
+        $diff = $t_pin->code_id_diff($seed, $swapped, view::class);
         $t->assert($test_name, $diff, '');
         $test_name = '... and a row without code id is not compared, because the code selects no such row';
         $no_code = $this->csv_sample(self::SAMPLE_VIEW_HEADER, [self::SAMPLE_VIEW_ROW_NO_CODE]);
-        $diff = $pin->code_id_diff($no_code, $empty, view::class);
+        $diff = $t_pin->code_id_diff($no_code, $empty, view::class);
+        $t->assert($test_name, $diff, '');
+        $test_name = '... and two rows without code id are no second row of a code id';
+        $no_code_rows = [self::SAMPLE_VIEW_ROW_NO_CODE, self::SAMPLE_VIEW_ROW_NO_CODE];
+        $no_code_twice = $this->csv_sample(self::SAMPLE_VIEW_HEADER, $no_code_rows);
+        $diff = $t_pin->code_id_diff($no_code_twice, $no_code_twice, view::class);
         $t->assert($test_name, $diff, '');
     }
 
@@ -377,6 +425,30 @@ class install_steps_tests
         $steps = array_map(fn(array $match) => $match[1] . ($match[2] ?? ''), $matches);
         // install.sh runs the tests twice until the errors of the first run are fixed (testZukunft), which is one step
         return array_values(array_unique($steps));
+    }
+
+    /**
+     * @param string $script the text of install.sh
+     * @return array the names of the functions of install.sh that run a script of the program, but that main does not
+     *               call e.g. because the call is switched off by a comment
+     */
+    private function uncalled_step_functions(string $script): array
+    {
+        preg_match_all(self::INSTALL_FUNCTION_PATTERN, $script, $matches, PREG_SET_ORDER);
+        // the lines of each function by its name
+        $bodies = array_column($matches, 2, 1);
+        $main = '';
+        if (array_key_exists(self::INSTALL_MAIN, $bodies)) {
+            $main = $bodies[self::INSTALL_MAIN];
+        }
+        preg_match_all(self::INSTALL_CALL_PATTERN, $main, $calls);
+        $result = [];
+        foreach ($bodies as $name => $body) {
+            if ($this->install_steps($body) != [] and !in_array($name, $calls[1])) {
+                $result[] = $name;
+            }
+        }
+        return $result;
     }
 
 }
