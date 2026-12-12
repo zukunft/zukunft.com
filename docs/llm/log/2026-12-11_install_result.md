@@ -57,6 +57,15 @@ that the script has been finished successfully or with x errors. Similar for the
 - issue 4: the comment of the first test run of `install.sh` said "the errors are not counted", but only the errors of
   its summary are not counted, an exit code other than 0 is counted by the `ERR` trap
 
+### Second follow-up request of 2026-12-12
+
+"fix the issues 1 to 9" of the second review of the uncommitted changes; for this feature:
+
+- issue 7: `install_steps_tests::creates_user_unchecked` compared only the first `CREATE USER` with the first question
+  (coding.md rule 3), so a second creation without its own question passed; the `ALTER USER` of a second install had
+  no test
+- issue 8: the question of `install.sh` for the database user was a line of 127 chars
+
 ## Expected changes
 
 | # | change | files | result |
@@ -84,3 +93,5 @@ that the script has been finished successfully or with x errors. Similar for the
 | `unit/install_steps_tests.php` (`run`, new `creates_user_unchecked`, `INSTALL_USER_CHECK`, `INSTALL_USER_CREATE`, `SAMPLE_USER_CREATE`) | — | `install.sh` asks for the database user before it creates it, and a script that creates the user without asking is found | follow-up of 2026-12-12, issue 1, tests first |
 | `script/install.sh` (`installAndConfigurePostgresql`) | `CREATE USER` on every install | `CREATE USER` only if `pg_roles` has no user of the name, else `ALTER USER` with the password of the `.env` | follow-up of 2026-12-12, issue 1 |
 | `script/install.sh` (`testZukunft`) | "the errors are not counted" | "the errors of its summary are not counted" | follow-up of 2026-12-12, issue 4 |
+| `unit/install_steps_tests.php` (`creates_user_unchecked`, new `updates_user_password`, `INSTALL_USER_PASSWORD`, `SAMPLE_USER_CREATE_TWICE`) | the first `CREATE USER` compared with the first question | every `CREATE USER` with a question of its own since the creation before it, and the `ALTER USER` after the question tested | second follow-up of 2026-12-12, issue 7, tests first |
+| `script/install.sh` (`installAndConfigurePostgresql`) | the question in a line of 127 chars | the query in the local `user_query` | second follow-up of 2026-12-12, issue 8 |

@@ -828,9 +828,11 @@ class json_validation
     private function translation_text(mixed $trl, string $field): string
     {
         $result = '';
-        if (is_array($trl)) {
-            $text = $trl[$field] ?? '';
-            $result = is_string($text) ? $text : '';
+        if (is_array($trl) and array_key_exists($field, $trl)) {
+            $text = $trl[$field];
+            if (is_string($text)) {
+                $result = $text;
+            }
         }
         return $result;
     }

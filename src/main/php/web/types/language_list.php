@@ -53,11 +53,15 @@ class language_list extends type_list
     const string NAME = url_var::LANGUAGE;
 
 
+    /*
+     * selectors
+     */
+
     function select_list_item(string $url): string
     {
         $html = new html_base();
         $txt = '';
-        foreach ($this->lst as $lan) {
+        foreach ($this->sort_by_id() as $lan) {
             $txt .= $lan->select_list_item($url, self::NAME, $lan->local_name, $lan->name);
         }
         $txt .= $this->select_list_item_more();
@@ -69,17 +73,15 @@ class language_list extends type_list
      *
      * @return string the html code of the list of all languages, also of a regional variant e.g. US English, each by
      *                its local name with its English name as the title, linked to its start page e.g. /index_de.html
-     *                (see html_base::start_page_url)
+     *                (see html_base::start_page_url), in the order of the database id
      */
     function start_page_links(): string
     {
         $html = new html_base();
         $txt = '';
-        foreach ($this->lst as $lan) {
+        foreach ($this->sort_by_id() as $lan) {
             $url = html_base::start_page_url($lan->code_id);
-            // e.g. a language without local name in the database by its English name
-            $name = $lan->local_name ?? $lan->name();
-            $link = $html->ref($url, $name, $lan->name(), with_user: false);
+            $link = $html->ref($url, $lan->get_local_name(), $lan->name(), with_user: false);
             $txt .= $html->list_item($link);
         }
         $result = $html->list_unsorted($txt);

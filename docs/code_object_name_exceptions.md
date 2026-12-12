@@ -258,6 +258,7 @@ test_mappers: $t_map, $url_test
 test_object_overview: $ovw
 test_objects: $t_obj
 test_phrases: $t_phr, $t_phr2
+test_pinned_ids: $pin
 test_refs: $t_ref
 test_results: $t_res
 test_sources: $t_src

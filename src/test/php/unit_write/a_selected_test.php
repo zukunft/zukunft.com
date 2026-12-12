@@ -711,8 +711,8 @@ class a_selected_test extends all_unit_tests
             //new word_read_tests()->run($this);
             //new word_list_read_tests()->run($this);
             //new verb_read_tests()->run($this);
-            // the keywords of the add view and their use for a new global problem
-            //new triple_read_tests()->run($this);
+            // the seed word company only loaded, so that the test never writes (test_installation.php)
+            new triple_read_tests()->run($this);
             //new triple_list_read_tests()->run($this);
             // the metre is a SI base unit and a base unit, no physical constant
             //new phrase_read_tests()->run($this);
@@ -721,7 +721,8 @@ class a_selected_test extends all_unit_tests
             //new group_read_tests()->run($this);
             //new term_read_tests()->run($this);
             //new term_list_read_tests()->run($this);
-            //new value_read_tests()->run($this);
+            // the seed value of Switzerland only loaded, so that the test never writes (test_installation.php)
+            new value_read_tests()->run($this);
             // the inhabitants of all years, which needs the seed values without an exclusion of the test user
             //new value_list_read_tests()->run($this);
             //new formula_read_tests()->run($this);

@@ -13,7 +13,7 @@ src/main/php, api, http or src/test/php calls, for the developer to decide per
 function whether it is removed or kept; a function whose name appears as a quoted
 text may be called by name e.g. as a callable or a property hook and is marked
 
-1938 of 6801 public functions have at least 2 unit test calls; the 4653 functions below do not; the 210 functions of the last section are called nowhere
+1941 of 6803 public functions have at least 2 unit test calls; the 4652 functions below do not; the 210 functions of the last section are called nowhere
 
 ## 1799 functions of main backend have no test at all
 
@@ -2077,7 +2077,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- id_to_code_id - 0 unit test calls
 ```
 
-## 895 functions of frontend have no test at all
+## 902 functions of frontend have no test at all
 
 ```
 \-- ListBase
@@ -2439,6 +2439,8 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- load_by_user - 0 unit test calls shared by 6 classes
     \-- max_delay - 0 unit test calls
     \-- open_oldest_first - 0 unit test calls
+\-- language
+    \-- get_local_name - 0 unit test calls
 \-- list_named
     \-- names_linked - 0 unit test calls shared by 3 classes
 \-- list_sort
@@ -2644,6 +2646,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- get_html_navbar - 0 unit test calls
     \-- get_html_page - 0 unit test calls
     \-- load_by_user - 0 unit test calls shared by 6 classes
+    \-- set_from_json_array - 0 unit test calls shared by 6 classes
 \-- system_form
     \-- admin_form_user_email - 0 unit test calls
     \-- admin_form_user_password - 0 unit test calls
@@ -2749,6 +2752,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
 \-- system_time_list
     \-- critical - 0 unit test calls shared by 3 classes
     \-- critical_limit - 0 unit test calls
+    \-- set_from_json_array - 0 unit test calls shared by 6 classes
     \-- slowest_first - 0 unit test calls
 \-- table
     \-- add_column - 0 unit test calls shared by 2 classes
@@ -2841,6 +2845,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
 \-- type_list
     \-- lst_key - 0 unit test calls shared by 3 classes
     \-- lst_key_sort_by_name - 0 unit test calls shared by 2 classes
+    \-- set_from_json_array - 0 unit test calls shared by 6 classes
     \-- type_selector - 0 unit test calls shared by 2 classes
 \-- type_lists
     \-- field_to_type_list - 0 unit test calls
@@ -2853,6 +2858,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- set_component_types - 0 unit test calls
     \-- set_formula_link_types - 0 unit test calls
     \-- set_formula_types - 0 unit test calls
+    \-- set_from_json_array - 0 unit test calls shared by 6 classes
     \-- set_job_statuum - 0 unit test calls
     \-- set_job_types - 0 unit test calls
     \-- set_language_forms - 0 unit test calls
@@ -2971,6 +2977,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
 \-- user_log_sum_list
     \-- critical - 0 unit test calls shared by 3 classes
     \-- most_first - 0 unit test calls
+    \-- set_from_json_array - 0 unit test calls shared by 6 classes
 \-- user_message
     \-- add_err_with_vars - 0 unit test calls
     \-- add_error_text - 0 unit test calls
@@ -3001,6 +3008,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- reverse - 0 unit test calls shared by 2 classes
 \-- verb_list
     \-- dsp_list - 0 unit test calls
+    \-- set_from_json_array - 0 unit test calls shared by 6 classes
 \-- view
     \-- dsp_hist - 0 unit test calls shared by 4 classes
     \-- dsp_hist_links - 0 unit test calls shared by 4 classes
@@ -4581,7 +4589,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- table_extension - 5 unit test calls shared by 7 classes
 ```
 
-## 578 functions of frontend have incomplete tests
+## 570 functions of frontend have incomplete tests
 
 ```
 \-- ListBase
@@ -4779,7 +4787,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- line_diagram - 1 unit test calls
     \-- link_style - 1 unit test calls
     \-- list - 8 unit test calls shared by 7 classes
-    \-- list_item - 1 unit test calls
     \-- loading_step - 1 unit test calls
     \-- logo_flex - 1 unit test calls
     \-- refresh - 1 unit test calls
@@ -4810,14 +4817,13 @@ text may be called by name e.g. as a callable or a property hook and is marked
 \-- language
     \-- name_link - 15 unit test calls shared by 22 classes
     \-- name_tip - 3 unit test calls shared by 15 classes
-    \-- select_list_item - 1 unit test calls shared by 3 classes
+    \-- select_list_item - 2 unit test calls shared by 3 classes
     \-- url_mapper - 44 unit test calls shared by 27 classes
 \-- language_form_list
     \-- selector - 3 unit test calls shared by 24 classes
 \-- language_list
-    \-- select_list_item - 1 unit test calls shared by 3 classes
+    \-- select_list_item - 2 unit test calls shared by 3 classes
     \-- selector - 3 unit test calls shared by 24 classes
-    \-- start_page_links - 1 unit test calls
 \-- list_named
     \-- name_link - 15 unit test calls shared by 22 classes
     \-- name_tip - 3 unit test calls shared by 15 classes
@@ -5012,7 +5018,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- get_html - 1 unit test calls shared by 3 classes
     \-- head - 3 unit test calls shared by 3 classes
     \-- set_from_json - 9 unit test calls shared by 9 classes
-    \-- set_from_json_array - 1 unit test calls shared by 6 classes
 \-- system_form
     \-- form_end - 2 unit test calls shared by 2 classes
     \-- form_name - 1 unit test calls
@@ -5033,7 +5038,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- display - 9 unit test calls shared by 24 classes
     \-- head - 3 unit test calls shared by 3 classes
     \-- load - 6 unit test calls shared by 18 classes
-    \-- set_from_json_array - 1 unit test calls shared by 6 classes
 \-- term
     \-- api_array - 21 unit test calls shared by 37 classes
     \-- display - 9 unit test calls shared by 24 classes
@@ -5093,7 +5097,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- name_link - 15 unit test calls shared by 22 classes
     \-- name_tip - 3 unit test calls shared by 15 classes
     \-- selector - 3 unit test calls shared by 24 classes
-    \-- set_from_json_array - 1 unit test calls shared by 6 classes
     \-- sort_by_impact - 2 unit test calls shared by 7 classes
     \-- sort_by_name - 3 unit test calls shared by 4 classes
 \-- type_lists
@@ -5101,14 +5104,13 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- get_view - 10 unit test calls shared by 7 classes
     \-- get_view_by_id - 3 unit test calls shared by 2 classes
     \-- set_from_json - 9 unit test calls shared by 9 classes
-    \-- set_from_json_array - 1 unit test calls shared by 6 classes
 \-- type_object
     \-- api_array - 21 unit test calls shared by 37 classes
     \-- get_code_id - 11 unit test calls shared by 12 classes
     \-- get_description - 40 unit test calls shared by 21 classes
     \-- name_link - 15 unit test calls shared by 22 classes
     \-- name_tip - 3 unit test calls shared by 15 classes
-    \-- select_list_item - 1 unit test calls shared by 3 classes
+    \-- select_list_item - 2 unit test calls shared by 3 classes
     \-- set_code_id - 3 unit test calls shared by 8 classes
     \-- set_description - 15 unit test calls shared by 10 classes
     \-- url_mapper - 44 unit test calls shared by 27 classes
@@ -5151,7 +5153,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
 \-- user_log_sum_list
     \-- display - 9 unit test calls shared by 24 classes
     \-- load - 6 unit test calls shared by 18 classes
-    \-- set_from_json_array - 1 unit test calls shared by 6 classes
 \-- user_message
     \-- add_id - 7 unit test calls shared by 4 classes
     \-- add_message - 3 unit test calls shared by 2 classes
@@ -5203,7 +5204,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
 \-- verb_list
     \-- list - 8 unit test calls shared by 7 classes
     \-- set_from_json - 9 unit test calls shared by 9 classes
-    \-- set_from_json_array - 1 unit test calls shared by 6 classes
 \-- verbs
     \-- default_id - 1 unit test calls shared by 46 classes
     \-- selector - 3 unit test calls shared by 24 classes

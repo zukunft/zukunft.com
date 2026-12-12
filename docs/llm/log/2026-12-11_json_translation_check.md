@@ -76,6 +76,13 @@ Decisions of the lead:
   condition; now split into named steps, the translations and their texts behind the new `translation_list` and
   `translation_text`, without a change of the result
 
+### Second follow-up request of 2026-12-12
+
+"fix the issues 1 to 9" of the second review of the uncommitted changes; for this feature:
+
+- issue 8: `translation_text` still had a ternary and a `??` (coding.md rule 2); now a condition per step, and the
+  report of a read-only run of the check in the scratchpad is byte-identical before and after
+
 ## Expected changes
 
 | # | change | files | result |
@@ -104,3 +111,4 @@ Decisions of the lead:
 | `utils/json_validation.php` (the docblocks of `cross_translation_hits` and `translation_hits`) | three checks | also the missing translations | follow-up of 2026-12-12, issue 3 |
 | `unit/coding_rule_tests.php` (the docblock of `json_translation_tests`) | three checks | also the missing translations | follow-up of 2026-12-12, issue 3 |
 | `utils/json_validation.php` (`translation_object`, `add_translation_texts`, `missing_languages`, new `translation_list`, `translation_text`) | five lines with a condition and a ternary, a `??` or a second condition | named steps and two helpers, the same result | follow-up of 2026-12-12, issue 5 |
+| `utils/json_validation.php` (`translation_text`) | a ternary and a `??` | one condition per step, the same result | second follow-up of 2026-12-12, issue 8 |

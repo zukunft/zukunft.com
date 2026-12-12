@@ -10,6 +10,17 @@ maybe change the pinned links with the explaining text to boxes with a preview p
 
 review the suggested search phrases and e.g. remove global problem and translate it to the local language
 
+### the view of all languages
+
+the open points of `docs/llm/log/2026-12-12_language_select_link.md`:
+
+- the list of all languages of the view "Language selection" (`web/types/language_list::start_page_links`) shows
+  every language without the short (5), the more (20) and the paged all version of a frontend list
+  (`docs/llm/frontend.md`) and without the paging that the description of its component asks for; the eight
+  languages of the database fit on one page
+- `ui_select::list_select` has no caller since the component type `SELECT_LIST` shows the list of links; removing it
+  is the decision of the developer
+
 ## concept
 
 add to docs/concept_paper_long_en.md that the fluid democracy can be used also for small groups e.g. cities, districts and even single families
@@ -235,6 +246,25 @@ the test rows of all others, e.g. a word page lists the test values of a word.
 Target: each test group creates only the test rows it needs at its start and removes them with the logged
 delete at its end, so that the database is again as it was when the group started.
 The view snapshots of `system_views_read_tests` already run before `create_test_db_entries`.
+
+## the read tests that the installation check leaves out
+
+`test/test_installation.php` (`all_unit_read_tests::run_installation_db_tests`) runs only the db read tests that
+need no test row and write nothing; these are left out (code audit of 2026-12-12, log
+`2026-12-12_installation_test.md`), each until its writing part moves to a write test or a function of its own:
+
+- `system_read_tests`: the config load writes the config cache if it is missing or outdated, the types api message
+  writes the types `db_cache` row and `db_check_missing_owner` updates a row without owner
+- `system_views_read_tests`: the pages call the api and `view.php` without a session, delete unused snapshots and
+  write reports without the auto update flag e.g. the recalc times
+- `sql_db_read_tests`: `change_column_name` renames `user_values.user_value` if a pod still has it
+- `user_read_tests`: the login test writes a sys_log entry and deletes it again
+- `horizontal_read_tests`: the base objects of the value (the group of the word π) and of the result (`group_16`) may
+  exist only after the test rows; to be checked whether they are seed rows
+- `type_lists_ui_tests` and `word_ui_read_tests`: the api based ui tests; the first replaces the verbs of `$sys`
+  for the rest of the process, the second loads the parents and children by an api call
+- `phrase_data_read_tests`: the German export writes sys_log entries of missing translations on purpose and closes
+  them, and the `*_actual` api files are written on each difference
 
 ## sql name of an old value 0, '' or false
 

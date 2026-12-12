@@ -102,7 +102,11 @@ class language extends type_object
      * internal
      */
 
-    private function get_local_name(): string
+    /**
+     * @return string the name of the language in the language itself, its English name if it has none, so that a
+     *                link to the language always shows a text
+     */
+    function get_local_name(): string
     {
         if ($this->local_name == null) {
             return $this->name;

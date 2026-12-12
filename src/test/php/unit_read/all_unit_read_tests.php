@@ -104,6 +104,76 @@ class all_unit_read_tests extends all_unit_tests
         (new horizontal_read_tests)->run($this);
 
         $t->subheader($ts . 'objects');
+        $this->run_object_read_tests();
+
+        $t->subheader($ts . 'api based ui tests');
+        global $sys;
+        $ui = new frontend('api based ui tests');
+        $ui->load_cache($msg_ui);
+        (new type_lists_ui_tests)->run($t, $ui);
+        (new word_ui_read_tests)->run($this, $ui);
+        (new start_ui_read_tests)->run($t, $ui);
+
+        $t->subheader($ts . 'export');
+        new export_read_tests()->run($this);
+        new phrase_data_read_tests()->run($this);
+
+        // cleanup also before testing to remove any leftovers
+        $this->clean_up_unit_db_tests();
+
+    }
+
+    /**
+     * the db read tests that need no test row and write nothing, so that an installed pod is checked without a
+     * change of its database (test/test_installation.php); the read tests that are left out write or need a test
+     * row (see docs/llm/log/2026-12-12_installation_test.md)
+     *
+     * @param all_tests $t the test object to collect the errors and calculate the execution times
+     * @param frontend $ui with the types of the test resources, because the types api writes the type cache
+     * @return void
+     */
+    function run_installation_db_tests(all_tests $t, frontend $ui): void
+    {
+        global $db_con;
+
+        // init
+        $msg = new user_message();
+
+        // start the test section (ts)
+        $ts = 'db read installation ';
+        $t->header($ts);
+
+        // reload the setting lists after using dummy list for the unit tests
+        $db_con->close();
+        $app = new application();
+        $db_con = $app->open_db("reload cache after unit testing");
+
+        $t->subheader($ts . 'prepare');
+        $this->set_users();
+        $this->usr1->load_usr_data($msg);
+
+        $t->subheader($ts . 'general');
+        (new protection_read_tests)->run($this);
+        (new share_read_tests)->run($this);
+
+        $t->subheader($ts . 'objects');
+        $this->run_object_read_tests();
+
+        $t->subheader($ts . 'ui');
+        (new start_ui_read_tests)->run($t, $ui);
+
+        $t->subheader($ts . 'export');
+        new export_read_tests()->run($this);
+    }
+
+    /**
+     * the read tests of the objects, which are also run on an installed pod by run_installation_db_tests,
+     * so each of them reads only seed rows and never writes, also not by a load that creates a missing row
+     *
+     * @return void
+     */
+    private function run_object_read_tests(): void
+    {
         (new word_read_tests)->run($this);
         (new word_list_read_tests)->run($this);
         (new verb_read_tests)->run($this);
@@ -133,22 +203,6 @@ class all_unit_read_tests extends all_unit_tests
         (new change_log_read_tests)->run($this);
         (new sys_log_read_tests)->run($this);
         (new job_read_tests)->run($this);
-
-        $t->subheader($ts . 'api based ui tests');
-        global $sys;
-        $ui = new frontend('api based ui tests');
-        $ui->load_cache($msg_ui);
-        (new type_lists_ui_tests)->run($t, $ui);
-        (new word_ui_read_tests)->run($this, $ui);
-        (new start_ui_read_tests)->run($t, $ui);
-
-        $t->subheader($ts . 'export');
-        new export_read_tests()->run($this);
-        new phrase_data_read_tests()->run($this);
-
-        // cleanup also before testing to remove any leftovers
-        $this->clean_up_unit_db_tests();
-
     }
 
     private function init_unit_db_tests(all_tests $t, user_message $msg): void

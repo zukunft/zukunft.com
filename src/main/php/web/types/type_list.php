@@ -467,6 +467,19 @@ class type_list
     }
 
     /**
+     * the entries of this list ordered by their database id, e.g. the languages as the database has them, so that the
+     * html does not depend on the order of the api answer; returned like sort_by_name and not sorted in place
+     *
+     * @return array the list entries ordered by id
+     */
+    function sort_by_id(): array
+    {
+        $lst = $this->lst();
+        usort($lst, fn(verb|type_object $one, verb|type_object $two) => $one->id() <=> $two->id());
+        return $lst;
+    }
+
+    /**
      * the entries of this list ordered by the system calculated relevance, highest first,
      * so that a shortened list shows the entries that matter most to the user
      *

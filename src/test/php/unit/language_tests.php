@@ -276,24 +276,69 @@ class language_tests
         $test_name = 'header language select list';
         $lst = $t_lan->language_list();
         $api_json = $lst->api_json_array([], $msg);
-        $ui_lst = new language_list();
-        $ui_lst->set_from_json_array($api_json, $msg_ui, ui_language::class);
+        $ui_lst = $this->language_list_ui($api_json, $msg_ui);
         $html = new html_base();
         $url = $html->url_back(views::START_ID);
         $target = $t->file('unit/language/header_select_list.html');
         $t->assert_html($test_name, $ui_lst->select_list_item($url), $target);
+        // e.g. the api answers in another order, so that the menu does not depend on it (coding.md)
+        $test_name = '... sorted by id e.g. English first also if the api answer starts with German';
+        $api_json = $t_lan->language_list_reversed()->api_json_array([], $msg);
+        $ui_rev = $this->language_list_ui($api_json, $msg_ui);
+        $menu_rev = $ui_rev->select_list_item($url);
+        $first_entry = explode('</li>', $menu_rev)[0];
+        $en_entry = url_var::LANGUAGE . url_var::EQ . languages::DEFAULT . '">' . languages::DEFAULT_LOCAL_NAME;
+        $t->assert_text_contains($test_name, $first_entry, $en_entry);
+        // negative: not in the order of the api answer
+        $test_name = '... and not German first';
+        $de_entry = url_var::LANGUAGE . url_var::EQ . languages::TRANSLATE . '"';
+        $t->assert_text_not_contains($test_name, $first_entry, $de_entry);
         // e.g. the view "Language selection", which the world icon of the static start page opens
         $test_name = 'the list of all languages links a language to its start page e.g. Deutsch to index_de.html';
         $links = $ui_lst->start_page_links();
         $de_url = html_base::start_page_url(languages::TRANSLATE);
-        $de_link = '<a href="' . $de_url . '" title="' . languages::TRANSLATE_NAME . '">';
-        $t->assert_text_contains($test_name, $links, $de_link . languages::TRANSLATE_LOCAL_NAME . '</a>');
+        $de_tag = '<a href="' . $de_url . '" title="' . languages::TRANSLATE_NAME . '">';
+        $de_link = $de_tag . languages::TRANSLATE_LOCAL_NAME . '</a>';
+        $t->assert_text_contains($test_name, $links, $de_link);
         $test_name = '... and English to the static start page of the docroot';
         $en_url = html_base::start_page_url(languages::DEFAULT);
-        $t->assert_text_contains($test_name, $links, '<a href="' . $en_url . '">' . languages::DEFAULT_LOCAL_NAME . '</a>');
+        $en_link = '<a href="' . $en_url . '">' . languages::DEFAULT_LOCAL_NAME . '</a>';
+        $t->assert_text_contains($test_name, $links, $en_link);
         // negative: by its local name, which the speakers of the language can read
         $test_name = '... by its local name and not by its English name';
-        $t->assert_text_not_contains($test_name, $links, '>' . languages::TRANSLATE_NAME . '</a>');
+        $de_by_name = '>' . languages::TRANSLATE_NAME . '</a>';
+        $t->assert_text_not_contains($test_name, $links, $de_by_name);
+        // e.g. a language that the database has without its name in the language
+        $test_name = 'a language without local name is linked by its English name e.g. Spanish';
+        $api_json = $t_lan->language_list_without_local_name()->api_json_array([], $msg);
+        $links_no_local = $this->language_list_ui($api_json, $msg_ui)->start_page_links();
+        $es_url = html_base::start_page_url(languages::OFTEN);
+        $es_link = '<a href="' . $es_url . '">' . languages::OFTEN_NAME . '</a>';
+        $t->assert_text_contains($test_name, $links_no_local, $es_link);
+        $test_name = '... also with an empty local name e.g. French';
+        $fr_url = html_base::start_page_url(languages::NICE);
+        $fr_link = '<a href="' . $fr_url . '">' . languages::NICE_NAME . '</a>';
+        $t->assert_text_contains($test_name, $links_no_local, $fr_link);
+        // negative: a link always shows a text (coding.md)
+        $test_name = '... and never as a link without text';
+        $t->assert_text_not_contains($test_name, $links_no_local, '"></a>');
+        // e.g. the api answers in another order, so that the page does not depend on it (coding.md)
+        $test_name = 'the list of all languages is sorted by id e.g. English before German';
+        $links_rev = $ui_rev->start_page_links();
+        $en_de = $html->list_item($en_link) . $html->list_item($de_link);
+        $t->assert_text_contains($test_name, $links_rev, $en_de);
+        // negative: not in the order of the api answer
+        $test_name = '... and not in the order of the api answer';
+        $de_en = $html->list_item($de_link) . $html->list_item($en_link);
+        $t->assert_text_not_contains($test_name, $links_rev, $de_en);
+        $test_name = 'a frontend type list sorted by id starts with the lowest id e.g. English';
+        $sorted = $ui_rev->sort_by_id();
+        $first_name = $sorted[0]->name();
+        $t->assert($test_name, $first_name, languages::DEFAULT_NAME);
+        // negative: an empty list
+        $test_name = '... and an empty list sorted is empty';
+        $no_sorted = new language_list()->sort_by_id();
+        $t->assert($test_name, $no_sorted, []);
         // e.g. to leave out the texts of the languages of a config value (ui_list::start_intro_text)
         $test_name = 'the frontend language list has the code ids of its languages';
         $code_ids = $ui_lst->code_ids();
@@ -688,6 +733,18 @@ class language_tests
         $trl = new translation(languages::TRANSLATE_ID);
         $trl->name = $name;
         return $trl;
+    }
+
+    /**
+     * @param array $api_json the api json of a language list of the test factory e.g. language_list_reversed
+     * @param user_message_ui $msg_ui to collect the problems of the mapping
+     * @return language_list the frontend list of the languages in the order of the api json
+     */
+    private function language_list_ui(array $api_json, user_message_ui $msg_ui): language_list
+    {
+        $ui_lst = new language_list();
+        $ui_lst->set_from_json_array($api_json, $msg_ui, ui_language::class);
+        return $ui_lst;
     }
 
 }

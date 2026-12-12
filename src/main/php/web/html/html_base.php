@@ -595,12 +595,13 @@ class html_base
     private function start_view_button(string $msk_code_id, string $name, string $lan): string
     {
         $url = $this->start_view_url($msk_code_id, $lan);
-        return $this->ref($url, $name, css_class: self::CLASS_BUTTON, with_user: false);
+        $result = $this->ref($url, $name, css_class: self::CLASS_BUTTON, with_user: false);
+        return $result;
     }
 
     /**
-     * @param string $msk_code_id the code id of the view e.g. views::LOGIN, because the view id changes if the views are
-     *                            re-pinned, but the static start page is written only by the next test run
+     * @param string $msk_code_id the code id of the view e.g. views::LOGIN, because the view id changes if the views
+     *                            are re-pinned, but the static start page is written only by the next test run
      * @param string $lan the code id of the language of the page e.g. languages::TRANSLATE
      * @return string the url of the view in the language of the page with the static start page as its back target
      */

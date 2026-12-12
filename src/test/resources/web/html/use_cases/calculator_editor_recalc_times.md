@@ -9,10 +9,10 @@ browser: firefox, timer resolution: 0.02 ms
 | | sample | generated page |
 |---|---:|---:|
 | html size (kB) | 550 | 829 |
-| load until the test script (ms) | 74.40 | 116.32 |
-| test call of the page load (ms) | 86.89 | 133.34 |
-| test call of the edits (ms) | 66.95 | 455.00 |
-| test call of the parts of an edit (ms) |  | 236.17 |
+| load until the test script (ms) | 77.10 | 118.72 |
+| test call of the page load (ms) | 91.36 | 133.43 |
+| test call of the edits (ms) | 58.18 | 455.08 |
+| test call of the parts of an edit (ms) |  | 237.03 |
 | fields measured | 0 | 10 |
 | fields not measured | 0 | 6 |
 
@@ -24,25 +24,25 @@ The steps that the page measures, each with the parts that it calls (4):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| calc result panel | step | 2.00 | 31.58 |
-| calc recalculate | step | 2.00 | 6.16 |
-| calc read only fields | step | 2.00 | 0.26 |
-| calc warnings | step | 2.00 | 0.10 |
+| calc result panel | step | 2.00 | 27.48 |
+| calc recalculate | step | 2.00 | 3.88 |
+| calc read only fields | step | 2.00 | 0.18 |
+| calc warnings | step | 2.00 | 0.04 |
 
 The functions and the html by their own time without the functions that they call (10 of 138):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| decimalsOf | function | 490.00 | 2.86 |
-| allKinds | function | 240.00 | 2.80 |
-| calculated | function | 890.00 | 1.86 |
-| sorted | function | 1740.00 | 1.82 |
-| isPercent | function | 8608.00 | 1.76 |
+| allKinds | function | 240.00 | 2.92 |
+| decimalsOf | function | 490.00 | 2.56 |
 | hasType | function | 21194.00 | 1.66 |
-| unitOf | function | 1152.00 | 1.66 |
-| property | function | 4920.00 | 1.54 |
-| scaledUnit | function | 1328.00 | 1.18 |
-| hasFlag | function | 936.00 | 1.00 |
+| unitOf | function | 1152.00 | 1.52 |
+| sorted | function | 1740.00 | 1.42 |
+| isPercent | function | 8608.00 | 1.36 |
+| calculated | function | 890.00 | 1.04 |
+| property | function | 4920.00 | 0.98 |
+| scaledUnit | function | 1328.00 | 0.96 |
+| generalEntry | function | 24.00 | 0.92 |
 
 ## Most time consuming parts of the sample
 

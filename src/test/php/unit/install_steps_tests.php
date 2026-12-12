@@ -35,7 +35,29 @@
 
 namespace Zukunft\ZukunftCom\test\php\unit;
 
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
+use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
+
+include_once paths::MODEL_COMPONENT . 'component_type.php';
+include_once paths::MODEL_VIEW . 'view.php';
+include_once paths::SHARED_CONST . 'views.php';
+include_once paths::SHARED_CONST_FIELDS . 'component_fields.php';
+include_once paths::SHARED_CONST_FIELDS . 'fields.php';
+include_once paths::SHARED_CONST_FIELDS . 'view_fields.php';
+include_once paths::SHARED_TYPES . 'component_types.php';
+include_once paths::SHARED . 'library.php';
+include_once test_paths::CREATE . 'test_pinned_ids.php';
+
+use Zukunft\ZukunftCom\main\php\cfg\component\component_type;
+use Zukunft\ZukunftCom\main\php\cfg\view\view;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\component_fields;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\view_fields;
+use Zukunft\ZukunftCom\main\php\shared\const\views;
+use Zukunft\ZukunftCom\main\php\shared\library;
+use Zukunft\ZukunftCom\main\php\shared\types\component_types;
 use Zukunft\ZukunftCom\test\php\const\files as test_files;
+use Zukunft\ZukunftCom\test\php\create\test_pinned_ids;
 use Zukunft\ZukunftCom\test\php\utils\test_base;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
@@ -77,8 +99,42 @@ class install_steps_tests
     // so creating it again fails and counts as an error, while the role ensures the user (postgresql_user)
     const string INSTALL_USER_CHECK = 'SELECT 1 FROM pg_roles WHERE rolname';
     const string INSTALL_USER_CREATE = 'CREATE USER';
+    // the password of the .env for a user of an earlier install, so that the pod can log in after a change
+    const string INSTALL_USER_PASSWORD = 'ALTER USER';
     // a creation of the database user without the question whether it exists
     const string SAMPLE_USER_CREATE = 'sudo -u postgres psql -c "CREATE USER zukunft_user;"';
+    // a second creation of the user that the first question does not cover
+    const string SAMPLE_USER_CREATE_TWICE = self::INSTALL_USER_CHECK . "\n" . self::SAMPLE_USER_CREATE . "\n"
+        . self::SAMPLE_USER_CREATE;
+    // the fields of a view that the check of the rows with a code id reads, as a list.csv names them, and the same
+    // fields in another order, because the check finds the name and the code id by the header
+    const array SAMPLE_VIEW_HEADER = [view_fields::FLD_ID, view_fields::FLD_NAME, fields::FLD_CODE_ID];
+    const array SAMPLE_VIEW_HEADER_SWAPPED = [view_fields::FLD_ID, fields::FLD_CODE_ID, view_fields::FLD_NAME];
+    // the calculator view of the seed, the same view with the id of the word view as on zukunft.com, renamed, in the
+    // order of the swapped header and without its code id
+    const array SAMPLE_VIEW_ROW = [views::CALCULATOR_ID, views::CALCULATOR_NAME, views::CALCULATOR];
+    const array SAMPLE_VIEW_ROW_MOVED = [views::WORD_ID, views::CALCULATOR_NAME, views::CALCULATOR];
+    const array SAMPLE_VIEW_ROW_RENAMED = [views::CALCULATOR_ID, views::CALCULATOR_EDITOR_NAME, views::CALCULATOR];
+    const array SAMPLE_VIEW_ROW_SWAPPED = [views::CALCULATOR_ID, views::CALCULATOR, views::CALCULATOR_NAME];
+    const array SAMPLE_VIEW_ROW_NO_CODE = [views::CALCULATOR_ID, views::CALCULATOR_NAME, ''];
+    // the fields of a type, whose name is the type name, and the system title type with the name of another type
+    const array SAMPLE_TYPE_HEADER = [component_fields::FLD_TYPE, fields::FLD_TYPE_NAME, fields::FLD_CODE_ID];
+    const array SAMPLE_TYPE_ROW = [
+        component_types::SYSTEM_TITLE_ID, component_types::SYSTEM_TITLE, component_types::SYSTEM_TITLE];
+    const array SAMPLE_TYPE_ROW_RENAMED = [
+        component_types::SYSTEM_TITLE_ID, component_types::SYSTEM_TITLE_OBJECT_NAMED, component_types::SYSTEM_TITLE];
+    // what the check of the rows with a code id names for each difference of the samples
+    const string CODE_ID_MOVED = views::CALCULATOR . ' is ' . views::WORD_ID . ' ' . views::CALCULATOR_NAME
+        . ' not ' . views::CALCULATOR_ID . ' ' . views::CALCULATOR_NAME . '; ';
+    const string CODE_ID_RENAMED = views::CALCULATOR . ' is ' . views::CALCULATOR_ID . ' '
+        . views::CALCULATOR_EDITOR_NAME . ' not ' . views::CALCULATOR_ID . ' ' . views::CALCULATOR_NAME . '; ';
+    const string CODE_ID_MISSING = views::CALCULATOR . ' is missing, expected ' . views::CALCULATOR_ID . ' '
+        . views::CALCULATOR_NAME . '; ';
+    const string CODE_ID_UNEXPECTED = views::CALCULATOR . ' is ' . views::CALCULATOR_ID . ' '
+        . views::CALCULATOR_NAME . ', but not expected; ';
+    const string CODE_ID_TYPE_RENAMED = component_types::SYSTEM_TITLE . ' is ' . component_types::SYSTEM_TITLE_ID
+        . ' ' . component_types::SYSTEM_TITLE_OBJECT_NAMED . ' not ' . component_types::SYSTEM_TITLE_ID . ' '
+        . component_types::SYSTEM_TITLE . '; ';
 
     function run(test_cleanup $t): void
     {
@@ -115,6 +171,14 @@ class install_steps_tests
         // negative: a creation without the question is found
         $test_name = '... but a script that creates the user without asking is found';
         $t->assert($test_name, $this->creates_user_unchecked(self::SAMPLE_USER_CREATE), true);
+        $test_name = '... also a second creation that the question of the first does not cover';
+        $t->assert($test_name, $this->creates_user_unchecked(self::SAMPLE_USER_CREATE_TWICE), true);
+        // e.g. a pod of an earlier install would else not log in with the password of a new .env
+        $test_name = 'install.sh sets the password of the .env for the user of an earlier install';
+        $t->assert($test_name, $this->updates_user_password($install_text), true);
+        // negative: a script that only creates the user keeps the old password
+        $test_name = '... but a script that only creates the user does not';
+        $t->assert($test_name, $this->updates_user_password(self::SAMPLE_USER_CREATE), false);
 
         $t->subheader($ts . 'result of the install');
         // e.g. a renamed summary line of the test run would else let every install end with "finished successfully"
@@ -130,19 +194,90 @@ class install_steps_tests
         // negative: only a line of the summary is counted, not a number of errors that the text of an error names
         $test_name = '... but not the errors named within the text of an error';
         $t->assert($test_name, $this->reported_errors(self::SAMPLE_ERROR_TEXT), 0);
+
+        $t->subheader($ts . 'check of an installed pod');
+        $pin = new test_pinned_ids();
+        $seed = $this->csv_sample(self::SAMPLE_VIEW_HEADER, [self::SAMPLE_VIEW_ROW]);
+        // e.g. on zukunft.com the calculator has the id of the word view, so each link with the pinned id fails
+        $test_name = 'a row with a code id and another id than in the list.csv is named';
+        $moved = $this->csv_sample(self::SAMPLE_VIEW_HEADER, [self::SAMPLE_VIEW_ROW_MOVED]);
+        $diff = $pin->code_id_diff($seed, $moved, view::class);
+        $t->assert($test_name, $diff, self::CODE_ID_MOVED);
+        $test_name = '... also with another name';
+        $renamed = $this->csv_sample(self::SAMPLE_VIEW_HEADER, [self::SAMPLE_VIEW_ROW_RENAMED]);
+        $diff = $pin->code_id_diff($seed, $renamed, view::class);
+        $t->assert($test_name, $diff, self::CODE_ID_RENAMED);
+        $test_name = '... and a missing row';
+        $empty = $this->csv_sample(self::SAMPLE_VIEW_HEADER, []);
+        $diff = $pin->code_id_diff($seed, $empty, view::class);
+        $t->assert($test_name, $diff, self::CODE_ID_MISSING);
+        $test_name = '... and a row that the list.csv does not have';
+        $diff = $pin->code_id_diff($empty, $seed, view::class);
+        $t->assert($test_name, $diff, self::CODE_ID_UNEXPECTED);
+        $test_name = '... and a type with another name';
+        $type_seed = $this->csv_sample(self::SAMPLE_TYPE_HEADER, [self::SAMPLE_TYPE_ROW]);
+        $type_renamed = $this->csv_sample(self::SAMPLE_TYPE_HEADER, [self::SAMPLE_TYPE_ROW_RENAMED]);
+        $diff = $pin->code_id_diff($type_seed, $type_renamed, component_type::class);
+        $t->assert($test_name, $diff, self::CODE_ID_TYPE_RENAMED);
+        // negative: the same rows are no difference, also with the fields in another order
+        $test_name = 'the same rows with a code id are no difference';
+        $diff = $pin->code_id_diff($seed, $seed, view::class);
+        $t->assert($test_name, $diff, '');
+        $test_name = '... also with the fields in another order';
+        $swapped = $this->csv_sample(self::SAMPLE_VIEW_HEADER_SWAPPED, [self::SAMPLE_VIEW_ROW_SWAPPED]);
+        $diff = $pin->code_id_diff($seed, $swapped, view::class);
+        $t->assert($test_name, $diff, '');
+        $test_name = '... and a row without code id is not compared, because the code selects no such row';
+        $no_code = $this->csv_sample(self::SAMPLE_VIEW_HEADER, [self::SAMPLE_VIEW_ROW_NO_CODE]);
+        $diff = $pin->code_id_diff($no_code, $empty, view::class);
+        $t->assert($test_name, $diff, '');
+    }
+
+    /**
+     * @param array $header the field names of the rows e.g. the id, the name and the code id of a view
+     * @param array $rows the fields of each row in the order of the header
+     * @return array the csv lines starting with the header line, as a list.csv or the read of the database gives them
+     */
+    private function csv_sample(array $header, array $rows): array
+    {
+        $lib = new library();
+        $result = [$lib->csv_line($header) . "\n"];
+        foreach ($rows as $row) {
+            $result[] = $lib->csv_line($row) . "\n";
+        }
+        return $result;
     }
 
     /**
      * @param string $script the text of an install script e.g. of install.sh
-     * @return bool true if the script creates the database user without asking first whether it exists, which fails
-     *              on a second install
+     * @return bool true if the script creates the database user once without asking first whether it exists, which
+     *              fails on a second install
      */
     private function creates_user_unchecked(string $script): bool
     {
+        $result = false;
+        $parts = explode(self::INSTALL_USER_CREATE, $script);
+        // each creation asks on its own: the text back to the creation before it has the question
+        $before_lst = array_slice($parts, 0, -1);
+        foreach ($before_lst as $before) {
+            if (!str_contains($before, self::INSTALL_USER_CHECK)) {
+                $result = true;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $script the text of an install script e.g. of install.sh
+     * @return bool true if the script sets the password of the database user after asking whether it exists, so that
+     *              a user of an earlier install gets the password of the .env
+     */
+    private function updates_user_password(string $script): bool
+    {
         $check_pos = strpos($script, self::INSTALL_USER_CHECK);
-        $create_pos = strpos($script, self::INSTALL_USER_CREATE);
-        $checked = ($check_pos !== false and $check_pos < $create_pos);
-        $result = ($create_pos !== false and !$checked);
+        // the last, because any of them after the question sets the password
+        $password_pos = strrpos($script, self::INSTALL_USER_PASSWORD);
+        $result = ($check_pos !== false and $password_pos > $check_pos);
         return $result;
     }
 

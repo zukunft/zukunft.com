@@ -9215,6 +9215,7 @@
     \-- url_mapper - section for function url_mapper not yet defined that it should be api in /system/language.php
     \-- select_list_item - section for function select_list_item not yet defined that it should be selectors in /system/
             language.php
+    \-- get_local_name - section for function get_local_name is expected to be set and get in /system/language.php
     \-- name_tip - section for function name_tip not yet defined that it should be base in /system/language.php
     \-- name_link - section for function name_link not yet defined that it should be base in /system/language.php
     \-- order error - order of section base has difference at name_link should be before name_tip
@@ -9287,9 +9288,11 @@
     \-- html - section for function html not yet defined that it should be html in /system/wikidata_import.php
     \-- key_form - section for function key_form not yet defined that it should be html in /system/wikidata_import.php
 \-- language_list
-    \-- select_list_item - section for function select_list_item missing in /types/language_list.php
-    \-- start_page_links - section for function start_page_links missing in /types/language_list.php
-    \-- selector - section for function selector missing in /types/language_list.php
+    \-- select_list_item - section for function select_list_item not yet defined that it should be selectors in /types/l
+            anguage_list.php
+    \-- start_page_links - section for function start_page_links not yet defined that it should be selectors in /types/l
+            anguage_list.php
+    \-- selector - section for function selector not yet defined that it should be selectors in /types/language_list.php
 \-- type_list
     \-- reset - section for function reset is expected to be construct and map in /types/type_list.php
     \-- set_from_json_array - section for function set_from_json_array is expected to be set and get in /types/type_list
@@ -9311,6 +9314,7 @@
     \-- name_link - section for function name_link not yet defined that it should be display in /types/type_list.php
     \-- sort_by_name - section for function sort_by_name not yet defined that it should be display in /types/type_list.p
             hp
+    \-- sort_by_id - section for function sort_by_id not yet defined that it should be display in /types/type_list.php
     \-- sort_by_impact - section for function sort_by_impact not yet defined that it should be display in /types/type_li
             st.php
     \-- default_id - section for function default_id not yet defined that it should be display in /types/type_list.php
@@ -11059,9 +11063,6 @@
         \-- phrase_data - the answer of the phraseData api is the export json without the api message header, so it
     \-- fill
         \-- phrase_data - fill the request cache of a page from one answer of the phraseData api, so that the page
-    \-- 2
-        \-- language_list - the list of the view "Language selection",
-                 which the world icon of the static start page opens
     \-- 1
         \-- view_link_type_list - @return int the database id of the default view link type
         \-- user_type_list - 
@@ -11072,7 +11073,6 @@
         \-- formula_type_list - create the HTML code to select a formula type
         \-- job_type_list - create the HTML code to select a job type
         \-- language_form_list - create the HTML code to select a language form
-        \-- language_list - create the HTML code to select a language
         \-- phrase_type_list - create the HTML code to select a phrase type
         \-- position_type_list - create the HTML code to select a position type
         \-- protection - create the HTML code to select a protection type
@@ -12473,6 +12473,14 @@
         \-- sandbox_list - to show the list name to the user in the most simple form (without any ids)
     \-- names
         \-- sandbox_list - @param ?int $limit the max number of ids to show
+\-- selectors
+    \-- select_list_item
+        \-- language_list - 
+    \-- start_page_links
+        \-- language_list - the list of the view "Language selection",
+                 which the world icon of the static start page opens
+    \-- selector
+        \-- language_list - create the HTML code to select a language
 \-- chart
     \-- svg
         \-- table_chart - the table as a chart of the given type

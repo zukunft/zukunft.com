@@ -40,6 +40,7 @@ namespace Zukunft\ZukunftCom\test\php\create;
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
+include_once paths::DB . 'sql_db.php';
 include_once paths::MODEL_COMPONENT . 'component.php';
 include_once paths::MODEL_FORMULA . 'formula.php';
 include_once paths::MODEL_LOG . 'change_field.php';
@@ -59,6 +60,7 @@ include_once paths::SHARED_CONST . 'triples.php';
 include_once paths::SHARED_CONST . 'users.php';
 include_once paths::SHARED_CONST . 'views.php';
 include_once paths::SHARED_CONST . 'words.php';
+include_once paths::SHARED_CONST_FIELDS . 'fields.php';
 include_once paths::SHARED_ENUM . 'change_fields.php';
 include_once paths::SHARED_ENUM . 'change_tables.php';
 include_once paths::SHARED_TYPES . 'verbs.php';
@@ -70,6 +72,7 @@ include_once test_paths::CONST . 'word_names.php';
 include_once test_paths::UTILS . 'test_cleanup.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\component\component;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_field;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_table;
@@ -81,6 +84,7 @@ use Zukunft\ZukunftCom\main\php\cfg\view\view;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\shared\const\components;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
 use Zukunft\ZukunftCom\main\php\shared\const\formulas;
 use Zukunft\ZukunftCom\main\php\shared\const\refs;
 use Zukunft\ZukunftCom\main\php\shared\const\sources;
@@ -811,8 +815,7 @@ class test_pinned_ids
             if (!$t->assert_empty($test_name, $this->id_diff($pinned, $file_ids))) {
                 $result = false;
             }
-            $test_name = 'the pinned ' . $name . ' ids match the database:';
-            if (!$t->assert_empty($test_name, $this->id_diff($pinned, $db_ids))) {
+            if (!$this->assert_db_ids($t, $class, $pinned, $db_ids)) {
                 $result = false;
             }
             $re_pin_lst = $this->re_pin_list($class, $pinned, $file_ids, $db_ids);
@@ -830,6 +833,54 @@ class test_pinned_ids
             if ($this->findings_changed($md_txt)) {
                 $t->update_path_file(test_files::DOCS_PINNED_ID_FINDINGS, $md_txt);
             }
+        }
+        return $result;
+    }
+
+    /**
+     * compare the pinned id of each object only with the database, without the list.csv, the report file and a
+     * re-pin, so that an installed pod is checked without any change
+     *
+     * @param test_cleanup $t the test environment that collects the results
+     * @param array $db_rows the csv lines of each class as just read from the database
+     * @return bool true if all pinned ids match the database
+     */
+    function check_db(test_cleanup $t, array $db_rows): bool
+    {
+        $result = true;
+        foreach (self::PINNED_IDS as $class => $pinned) {
+            $db_ids = $this->key_ids($db_rows[$class] ?? [], $class);
+            if (!$this->assert_db_ids($t, $class, $pinned, $db_ids)) {
+                $result = false;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * compare the id and the name of each row with a code id, because the code selects these rows by the code id,
+     * so each row that has moved, is renamed, is missing or is not expected is named
+     *
+     * @param array $expected the csv lines of one class as the list.csv has them, starting with the header line
+     * @param array $actual the csv lines of the same class as read from the database, starting with the header line
+     * @param string $class the class of the rows e.g. view, which names the field of the name e.g. view_name
+     * @return string each difference e.g. "calculator is 3 Calculator not 16 Calculator; " or an empty text
+     */
+    function code_id_diff(array $expected, array $actual, string $class): string
+    {
+        $result = '';
+        $expected_rows = $this->code_id_rows($expected, $class);
+        $actual_rows = $this->code_id_rows($actual, $class);
+        foreach ($expected_rows as $code_id => $row) {
+            if (!array_key_exists($code_id, $actual_rows)) {
+                $result .= $code_id . ' is missing, expected ' . $row . '; ';
+            } elseif ($actual_rows[$code_id] !== $row) {
+                $result .= $code_id . ' is ' . $actual_rows[$code_id] . ' not ' . $row . '; ';
+            }
+        }
+        $unexpected_rows = array_diff_key($actual_rows, $expected_rows);
+        foreach ($unexpected_rows as $code_id => $row) {
+            $result .= $code_id . ' is ' . $row . ', but not expected; ';
         }
         return $result;
     }
@@ -1034,6 +1085,52 @@ class test_pinned_ids
                     if ($key != '') {
                         $result[$key][] = (int)$fields[0];
                     }
+                }
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param test_cleanup $t the test environment that collects the result
+     * @param string $class the class of the pinned objects e.g. view
+     * @param array $pinned the pairs of the name or code id and the pinned id
+     * @param array $db_ids the ids of each name and code id in the database
+     * @return bool true if each pinned id is one of the ids of its name or code id in the database
+     */
+    private function assert_db_ids(test_cleanup $t, string $class, array $pinned, array $db_ids): bool
+    {
+        $lib = new library();
+        $test_name = 'the pinned ' . $lib->class_to_name($class) . ' ids match the database:';
+        $result = $t->assert_empty($test_name, $this->id_diff($pinned, $db_ids));
+        return $result;
+    }
+
+    /**
+     * @param array $csv the csv lines of one class starting with the header line
+     * @param string $class the class of the rows e.g. view
+     * @return array the id and the name of each row with a code id e.g. "16 Calculator" for the code id calculator;
+     *               the name is the field of the class e.g. view_name or the type name of a type
+     */
+    private function code_id_rows(array $csv, string $class): array
+    {
+        $lib = new library();
+        $result = [];
+        $header = [];
+        if (count($csv) > 0) {
+            $header = $lib->csv_line_to_array($csv[0]);
+        }
+        $code_col = array_search(fields::FLD_CODE_ID, $header);
+        $name_fields = [$lib->class_to_name($class) . sql_db::FLD_EXT_NAME, fields::FLD_TYPE_NAME];
+        $name_cols = array_keys(array_intersect($header, $name_fields));
+        // a class without code id has no row that the code selects
+        if ($code_col !== false) {
+            foreach (array_slice($csv, 1) as $line) {
+                $fields = $lib->csv_line_to_array($line);
+                $code_id = $fields[$code_col] ?? '';
+                $names = array_intersect_key($fields, array_flip($name_cols));
+                if ($code_id != '') {
+                    $result[$code_id] = $fields[0] . ' ' . implode(' ', $names);
                 }
             }
         }

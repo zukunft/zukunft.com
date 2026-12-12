@@ -182,7 +182,12 @@ class test_db_load
 
     // the fixed rows of each class as read by csv_recreate after the database reset,
     // so that csv_leftover_check can name the rows that the write tests have left behind
+    // (also read by installation_check before the tests of an installed pod)
     private array $rows_after_reset = [];
+
+    // the tests that the message of csv_leftover_check names
+    const string TESTS_WRITE = 'write tests';
+    const string TESTS_INSTALLATION = 'installation tests';
 
     // the classes whose rows have a change log that the leftover check can show
     // (see change_log_list::table_field_to_query_name)
@@ -1581,15 +1586,40 @@ class test_db_load
     }
 
     /**
+     * check an installed pod without a change of its database or of a file: the pinned ids and the id and the name
+     * of each row with a code id are compared with the database, and the rows are kept, so that csv_leftover_check
+     * can name each row that a test of the run has changed
+     *
+     * @param user_message $msg to collect a problem of the database read
+     * @return bool true if the pinned ids and the rows with a code id match the database
+     */
+    function installation_check(user_message $msg): bool
+    {
+        $result = true;
+        foreach ($this->fixed_row_files() as $class => $csv_file_path) {
+            $csv_db = $this->csv_of_class($class, $msg);
+            $this->rows_after_reset[$class] = $csv_db;
+            if (!$this->code_id_check_of_class($class, $csv_db, $csv_file_path)) {
+                $result = false;
+            }
+        }
+        if (!new test_pinned_ids()->check_db($this->env, $this->rows_after_reset)) {
+            $result = false;
+        }
+        return $result;
+    }
+
+    /**
      * check that the write tests have removed every row they have added and have undone every
      * change, by comparing the fixed rows with the rows that csv_recreate has read before the
      * write tests, so that a row left behind is reported with its content e.g. the group that
      * a test value has created
      *
      * @param user_message $msg to collect a problem of the database read
+     * @param string $tests the tests since the read of the rows, which the message of a changed row names
      * @return bool true if no write test has left a row behind or changed a fixed row
      */
-    function csv_leftover_check(user_message $msg): bool
+    function csv_leftover_check(user_message $msg, string $tests = self::TESTS_WRITE): bool
     {
         $lib = new library();
         $result = true;
@@ -1604,7 +1634,7 @@ class test_db_load
                 $leftover .= 'changed or removed: ' . rtrim($row) . $this->row_changes($class, $row, $msg) . "\n";
             }
             // shown only on failure, followed by the rows e.g. "... as they were: left behind: 13,::1,..."
-            $test_name = 'the write tests have not left the ' . $lib->class_to_name($class) . 's as they were:';
+            $test_name = 'the ' . $tests . ' have not left the ' . $lib->class_to_name($class) . 's as they were:';
             if (!$this->env->assert_empty($test_name, $leftover)) {
                 $result = false;
             }
@@ -1714,6 +1744,31 @@ class test_db_load
             if (test_files::AUTO_UPDATE_TEST_FILES) {
                 $this->env->update_path_file($csv_file_path, $csv_text);
             }
+        }
+        return $result;
+    }
+
+    /**
+     * compare the id and the name of each row with a code id with the expected csv resource file, but not the other
+     * rows, because a user of an installed pod may have added e.g. a word, and not the other fields, because e.g.
+     * the usage of a word changes with each use
+     *
+     * @param string $class the class whose rows are checked e.g. view
+     * @param array $csv_db the csv lines of the class as read from the database
+     * @param string $csv_file_path the resource file with the expected rows
+     * @return bool true if each row with a code id has the id and the name of the resource file
+     */
+    private function code_id_check_of_class(string $class, array $csv_db, string $csv_file_path): bool
+    {
+        $lib = new library();
+        $test_name = 'the ' . $lib->class_to_name($class) . 's with a code id match ' . $csv_file_path . ':';
+        $exists = file_exists($csv_file_path);
+        if ($exists) {
+            $diff = new test_pinned_ids()->code_id_diff(file($csv_file_path), $csv_db, $class);
+            $result = $this->env->assert_empty($test_name, $diff);
+        } else {
+            // reading the missing file would log a system error, which is a write to the database
+            $result = $this->env->assert_true($test_name . ' and the expected file exists', $exists);
         }
         return $result;
     }

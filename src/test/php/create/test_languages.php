@@ -136,4 +136,30 @@ class test_languages
         return $lst;
     }
 
+    /**
+     * @return language_list Spanish without and French with an empty name in the language, as a database may have them
+     */
+    function language_list_without_local_name(): language_list
+    {
+        $often = $this->language_often();
+        $often->local_name = null;
+        $nice = $this->language_nice();
+        $nice->local_name = '';
+        $lst = new language_list();
+        $lst->add($often);
+        $lst->add($nice);
+        return $lst;
+    }
+
+    /**
+     * @return language_list German before English, so not in the order of the database id
+     */
+    function language_list_reversed(): language_list
+    {
+        $lst = new language_list();
+        $lst->add($this->language_translate());
+        $lst->add($this->language());
+        return $lst;
+    }
+
 }

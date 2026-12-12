@@ -718,8 +718,9 @@ class base_ui_tests
         // e.g. for a language that the line does not show, and the view returns to the start page like the login
         $test_name = '... as the link to the view of all languages with its title, because the icon has no text';
         $start_back = url_var::ADD . url_var::BACK . url_var::START_PAGE . url_var::EQ . url_var::TRUE;
-        $lan_view_url = api::MAIN_SCRIPT . url_var::PAR . url_var::MASK . url_var::EQ . views::LANGUAGE_SELECT . $start_back;
-        $lan_view_link = '<a href="' . htmlspecialchars($lan_view_url, ENT_QUOTES) . '" title="' . self::START_PAGE_LANGUAGES . '">';
+        $lan_view = url_var::MASK . url_var::EQ . views::LANGUAGE_SELECT . $start_back;
+        $lan_view_url = htmlspecialchars(api::MAIN_SCRIPT . url_var::PAR . $lan_view, ENT_QUOTES);
+        $lan_view_link = '<a href="' . $lan_view_url . '" title="' . self::START_PAGE_LANGUAGES . '">';
         // the space behind the icon outside the link, so that it is not underlined
         $t->assert_text_contains($test_name, $page_one, $lan_view_link . '<i class="' . icons::GLOBE . '"></i></a> ');
         $test_name = '... and a link to each language of the list by its local name e.g. US English';

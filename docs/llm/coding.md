@@ -85,7 +85,8 @@ composer dump-autoload        # refresh PSR-4 autoloader
 
 The test scripts are in `test/`: `test_unit.php` (unit, no DB), `test.php` (all),
 `test_part.php` (the tests that `a_selected_test::run` switches on),
-`test_coding_rules.php` (consistency checks) and `test_horizontal.php`.
+`test_coding_rules.php` (consistency checks), `test_horizontal.php` and
+`test_installation.php` (an installed pod checked without a database change).
 
 **An LLM never runs the predefined test scripts in `/test/*` — especially not
 `test/test.php`.** They need a local deployment (served checkout, database,

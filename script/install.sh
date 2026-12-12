@@ -264,8 +264,9 @@ installAndConfigurePostgresql() {
     # TODO Prio 1 secure the standard postgres user name after install
     # create the user only on the first install, because a second install keeps it, so creating it again would fail;
     # else the password of the .env, so that the pod can log in also if it has changed, like the ansible role does
+    local user_query="SELECT 1 FROM pg_roles WHERE rolname = '$PGSQL_USERNAME'"
     local user_found
-    user_found=$(sudo -u postgres psql -d postgres -U postgres -tAc "SELECT 1 FROM pg_roles WHERE rolname = '$PGSQL_USERNAME'")
+    user_found=$(sudo -u postgres psql -d postgres -U postgres -tAc "$user_query")
     if [[ "$user_found" != "1" ]]; then
         sudo -u postgres psql -d postgres -U postgres -c "CREATE USER $PGSQL_USERNAME WITH PASSWORD '$PGSQL_PASSWORD';"
     else

@@ -166,13 +166,13 @@ class value_read_tests
         //    $val->number(), values::TV_CANTON_ZH_INHABITANTS_2020_IN_MIO);
 
         // test load by phrase list first to get the value id
-        $ch_inhabitants = $t_db->test_value(array(
+        // only loaded, because it is a seed value of country.json and a read test never writes
+        $ch_inhabitants = $t_db->load_value(array(
             words::CH,
             word_names::INHABITANTS,
             word_names::MIO,
             word_names::YEAR_2019
-        ),
-            values::CH_INHABITANTS_2019_IN_MIO);
+        ));
 
         if (!$ch_inhabitants->is_id_set()) {
             log_err('Loading of test value ' . $ch_inhabitants->dsp_id() . ' failed');

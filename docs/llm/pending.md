@@ -7,9 +7,7 @@ An ansible based installation is online at https://www.zukunft.com. It is based 
 https://www.zukunft.com/http/view.php?m=signup&9ix=1. The main task is to fix as many bugs as possible for the next
 full installation.
 
-### what the calls of zukunft.com show (2026-12-12)
-
-read-only calls of the pages, no form sent:
+**What the calls of zukunft.com show** (2026-12-12, read-only calls of the pages, no form sent):
 
 1. **the view ids differ from the development pod**, which is the cause of most failures: on zukunft.com view 3 is
    the Calculator and the views 3 to 15 of the development pod have the next id, e.g. login 12 instead of
@@ -46,23 +44,21 @@ read-only calls of the pages, no form sent:
 works: the start view and its table, the static start pages, the four calculators of the pinned views, the search,
 About, the docs and the language switch with `q`
 
-### how the installation is tested
+**How the installation is tested:**
 
 - each fix is tested first with `test/test_part.php` and before its commit with `test/test.php` (developer)
 - a new database is the case that the development pod never has (finding 1), so a new pod is installed before the
   next installation on zukunft.com: by `test.yml` with `zukunft_initial_install=true` on a local Debian 13 vm, or
-  cheaper by a `reset_db.php` that also drops the sql functions of the program (question below)
+  cheaper by a `reset_db.php` that also drops the sql functions of the program (question of task 3)
+- `test/test_installation.php` runs on the pod itself without a database change: the pinned ids and the rows with a
+  code id compared with the database (e.g. "login is 12 Login not 11 Login"), the unit tests and the db read tests
+  that need no test row, and at the end each fixed row that a test has changed (log `2026-12-12_installation_test.md`)
 - `bin/pod_check.php <url>` (task 3) calls the pages of a pod read-only and names each wrong page: the developer runs
   it on localhost and on the local test pod, the llm on zukunft.com after each installation, and the install runs it
   as its last step, so that its errors count in the result of the install
 - what the check finds on zukunft.com is added to the findings above and fixed in the order of the tasks below; the
   tasks 1 to 3 are needed for the next installation, which starts with an empty database
   (`zukunft_reset_existing_db=true`), because the ids of a pod are given by its first import
-
-#### questions to the developer
-
-- a local Debian 13 vm for `test.yml`, or `sql_db::reset_db_core` drops the sql functions too, so that every local
-  reset is a new database (slower, because each function is created again), or both?
 
 ### 1. the same ids on every new pod (finding 1, "## login page" and "## bug fixing" below)
 
@@ -98,6 +94,12 @@ About, the docs and the language switch with `q`
 - check whether `main.yml` needs `zukunft_run_tests` to write the pages of the pinned views (prod never sets it); the
   calculators of the pinned views exist on zukunft.com without the full load
 
+#### questions to the developer
+
+- a new pod before the next installation: a local Debian 13 vm for `test.yml`, or `sql_db::reset_db_core` drops the
+  sql functions too, so that every local reset is a new database (slower, because each function is created again),
+  or both?
+
 ### 4. no internal error text and no secret for the visitor (finding 3, "## login page" below)
 
 #### questions to the developer
@@ -122,7 +124,7 @@ Mandatory field id missing in form url array {"un":"timon","um":"timon@zukunft.c
 
 ## bug fixing
 
-try to fix this bug:
+try to fix this bug from zukunft.com (not the test installtion):
 
 000.9268 ERROR internal system_form: Zukunft\ZukunftCom\main\php\web\formula\formula is not expected to link a single phrase 000.9268
 000.9269 FATAL ERROR! fallback system users can be called in development for recovery 000.9270 ERROR internal user_list: User id not found for system in 000.9270
