@@ -1,15 +1,5 @@
 # pending - list of planned llm prompts with prio 1
 
-## install script
-
-add at the end of the installation script execution a message that the script has been finished successfully or with x errors. Similar for the Ansible installation.
-
-## json_validation and translations
-
-add to the json_validation.php script a check that reports if there are contradicting or duplicate translations to other languages of the name or the description. The target is that the translation is include in the json that is first reported
-
-the check should report the translation that in the main languages that are missing
-
 ## start page
 
 the world icon before "English · Deutsch · Italiano · Français · Español " on http://localhost/index.html should link to a page that shows all languages with a link to the related index_de.html page

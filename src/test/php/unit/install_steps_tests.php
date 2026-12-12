@@ -36,6 +36,7 @@
 namespace Zukunft\ZukunftCom\test\php\unit;
 
 use Zukunft\ZukunftCom\test\php\const\files as test_files;
+use Zukunft\ZukunftCom\test\php\utils\test_base;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
 class install_steps_tests
@@ -43,14 +44,27 @@ class install_steps_tests
     // the keys of an ansible task that runs a command or that imports the tasks of another file of the role
     const string ANSIBLE_COMMAND = 'ansible.builtin.command';
     const string ANSIBLE_IMPORT = 'ansible.builtin.import_tasks';
+    // the key of the tasks of a block e.g. the one whose rescue names the task that has stopped the install
+    const string ANSIBLE_BLOCK = 'block';
     // the key of the command of a task with arguments e.g. the composer install with its folder
     const string ANSIBLE_CMD = 'cmd';
     // a script of the program in a command of the role e.g. "php {{ zukunft_www_root }}/test/test.php" with its
     // sub-command e.g. "update-pinned-pages" of server_admin.sh
     const string ROLE_SCRIPT_PATTERN = '/\{\{ zukunft_www_root \}\}\/(\S+)( [a-z-]+)?/';
-    // a call of a script of the program at the start of a line of install.sh e.g. php "$WWW_ROOT/test/test.php" or
-    // "$WWW_ROOT/script/server_admin.sh" update-pinned-pages, so that a comment or the path of the sudoers entry is no step
-    const string INSTALL_SCRIPT_PATTERN = '/^\s*(?:php )?"\$WWW_ROOT\/([^"]+)"( [a-z-]+)?/m';
+    // a call of a script of the program at the start of a line of install.sh e.g. php "$WWW_ROOT/test/test.php",
+    // the same call whose errors are counted (runAndCountErrors) or "$WWW_ROOT/script/server_admin.sh"
+    // update-pinned-pages, so that a comment or the path of the sudoers entry is no step
+    const string INSTALL_SCRIPT_PATTERN = '/^\s*(?:runAndCountErrors )?(?:php )?"\$WWW_ROOT\/([^"]+)"( [a-z-]+)?/m';
+    // the line of the summary of a php script that names its errors e.g. "3 test errors", as the role counts it,
+    // because the php scripts end with the exit code 0 also after an error
+    const string ROLE_ERRORS_PATTERN = '^([0-9]+) (?:test|internal) errors$';
+    // the same line as install.sh counts it with awk, which has no group without capture
+    const string INSTALL_ERRORS_PATTERN = '^[0-9]+ (test|internal) errors';
+    // the errors of the summary of a php script for the test of the count
+    const int SAMPLE_TEST_ERRORS = 3;
+    const int SAMPLE_INTERNAL_ERRORS = 2;
+    // a line of the output that names a number of errors within the text of an error, so no line of the summary
+    const string SAMPLE_ERROR_TEXT = 'ERROR internal the import has stopped after 3 test errors';
     // the last step of an install, because the reset, the tests and the full load may change the ids of the views
     const string PINNED_PAGES_STEP = 'script/server_admin.sh update-pinned-pages';
     const string TEST_STEP = 'test/test.php';
@@ -87,6 +101,45 @@ class install_steps_tests
         $test_name = '... and a command of the role without a script of the program e.g. the composer install';
         $composer_steps = $this->role_command_steps(self::ROLE_COMMAND_COMPOSER);
         $t->assert($test_name, $composer_steps, []);
+
+        $t->subheader($ts . 'result of the install');
+        // e.g. a renamed summary line of the test run would else let every install end with "finished successfully"
+        $test_name = 'the install counts the test and the internal errors of the summary of a php script';
+        $summary = $this->summary_sample();
+        $expected = self::SAMPLE_TEST_ERRORS + self::SAMPLE_INTERNAL_ERRORS;
+        $t->assert($test_name, $this->reported_errors($summary), $expected);
+        $test_name = '... with the pattern of the ansible role';
+        $role_text = (string)file_get_contents(test_files::ANSIBLE_MAIN_TASKS);
+        $t->assert_text_contains($test_name, $role_text, self::ROLE_ERRORS_PATTERN);
+        $test_name = '... and of install.sh';
+        $t->assert_text_contains($test_name, $install_text, self::INSTALL_ERRORS_PATTERN);
+        // negative: only a line of the summary is counted, not a number of errors that the text of an error names
+        $test_name = '... but not the errors named within the text of an error';
+        $t->assert($test_name, $this->reported_errors(self::SAMPLE_ERROR_TEXT), 0);
+    }
+
+    /**
+     * @return string the end of the summary of a php script of the install e.g. of test.php with its two error lines
+     */
+    private function summary_sample(): string
+    {
+        $lines = [
+            self::SAMPLE_TEST_ERRORS . test_base::SUMMARY_TEST_ERRORS,
+            self::SAMPLE_INTERNAL_ERRORS . test_base::SUMMARY_INTERNAL_ERRORS,
+        ];
+        $result = implode("\n", $lines) . "\n";
+        return $result;
+    }
+
+    /**
+     * @param string $output the output of a php script of the install e.g. of test.php
+     * @return int the errors that the summary in the output names, counted like the ansible role counts them
+     */
+    private function reported_errors(string $output): int
+    {
+        preg_match_all('/' . self::ROLE_ERRORS_PATTERN . '/m', $output, $matches);
+        $result = array_sum(array_map('intval', $matches[1]));
+        return $result;
     }
 
     /**
@@ -97,12 +150,27 @@ class install_steps_tests
     private function role_steps(string $task_file): array
     {
         $tasks = yaml_parse_file($task_file);
+        $result = $this->tasks_steps(is_array($tasks) ? $tasks : [], dirname($task_file));
+        return $result;
+    }
+
+    /**
+     * @param array $tasks the tasks of a task file of the role or of a block
+     * @param string $task_dir the folder of the task file, which has the files that the tasks import
+     * @return array the scripts of the program that the tasks run, in the order of the tasks
+     */
+    private function tasks_steps(array $tasks, string $task_dir): array
+    {
         $result = [];
-        foreach (is_array($tasks) ? $tasks : [] as $task) {
+        foreach ($tasks as $task) {
             $import = (string)($task[self::ANSIBLE_IMPORT] ?? '');
+            $block = $task[self::ANSIBLE_BLOCK] ?? [];
             if ($import != '') {
-                $import_file = dirname($task_file) . DIRECTORY_SEPARATOR . $import;
+                $import_file = $task_dir . DIRECTORY_SEPARATOR . $import;
                 $result = array_merge($result, $this->role_steps($import_file));
+            } elseif ($block != []) {
+                // only the tasks of the block, because its rescue only names the task that has stopped the install
+                $result = array_merge($result, $this->tasks_steps($block, $task_dir));
             } else {
                 $command = $this->task_command($task);
                 $result = array_merge($result, $this->role_command_steps($command));

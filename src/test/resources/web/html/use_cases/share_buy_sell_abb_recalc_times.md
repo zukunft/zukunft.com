@@ -9,11 +9,11 @@ browser: firefox, timer resolution: 0.02 ms
 | | sample | generated page |
 |---|---:|---:|
 | html size (kB) | 98 | 686 |
-| load until the test script (ms) | 29.04 | 59.60 |
-| - calc page build (ms) |  | 33.36 |
-| test call of the page load (ms) | 42.97 | 75.51 |
-| test call of the edits (ms) | 394.55 | 440.99 |
-| test call of the parts of an edit (ms) | 65.99 | 138.34 |
+| load until the test script (ms) | 30.28 | 69.18 |
+| - calc page build (ms) |  | 30.40 |
+| test call of the page load (ms) | 58.04 | 90.40 |
+| test call of the edits (ms) | 365.74 | 442.77 |
+| test call of the parts of an edit (ms) | 88.95 | 139.19 |
 | fields measured | 10 | 10 |
 | fields not measured | 14 | 14 |
 
@@ -21,50 +21,50 @@ browser: firefox, timer resolution: 0.02 ms
 
 | field | sample (ms) | generated page (ms) | generated / sample |
 |---|---:|---:|---:|
-| Earnings per share 2026 (estimate) | 0.98 | 10.68 | 11.0 |
-| Share price | 0.98 | 10.06 | 10.3 |
-| Margin of safety (decision threshold) | 0.94 | 9.41 | 10.0 |
-| Earnings per share 2027 (estimate) | 0.91 | 9.13 | 10.0 |
-| Free cash flow 2026 | 1.00 | 8.62 | 8.7 |
-| Fair price-earnings ratio | 0.92 | 8.52 | 9.2 |
-| Cash flow growth over the next ten years | 1.03 | 8.05 | 7.8 |
-| Required return (discount rate) | 1.07 | 7.67 | 7.2 |
-| Fair EV/EBITA multiple | 0.94 | 7.61 | 8.1 |
-| Analyst consensus target | 1.02 | 7.54 | 7.4 |
-| mean | 0.98 | 8.73 | 8.9 |
+| Earnings per share 2027 (estimate) | 0.96 | 11.05 | 11.5 |
+| Share price | 1.34 | 9.47 | 7.1 |
+| Fair price-earnings ratio | 0.97 | 8.65 | 8.9 |
+| Free cash flow 2026 | 1.07 | 8.50 | 7.9 |
+| Cash flow growth over the next ten years | 1.04 | 8.21 | 7.9 |
+| Earnings per share 2026 (estimate) | 0.89 | 8.17 | 9.2 |
+| Required return (discount rate) | 1.06 | 8.04 | 7.6 |
+| Analyst consensus target | 0.90 | 7.47 | 8.3 |
+| Margin of safety (decision threshold) | 0.88 | 7.47 | 8.5 |
+| Fair EV/EBITA multiple | 0.87 | 6.91 | 8.0 |
+| mean | 1.00 | 8.39 | 8.4 |
 
-## Most time consuming parts of the generated page by an edit of Earnings per share 2026 (estimate)
+## Most time consuming parts of the generated page by an edit of Earnings per share 2027 (estimate)
 
 The steps that the page measures, each with the parts that it calls (4):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| calc result panel | step | 2.00 | 13.74 |
-| calc recalculate | step | 2.00 | 2.04 |
-| calc read only fields | step | 2.00 | 0.64 |
+| calc result panel | step | 2.00 | 14.86 |
+| calc recalculate | step | 2.00 | 1.78 |
+| calc read only fields | step | 2.00 | 0.80 |
 | calc warnings | step | 2.00 | 0.10 |
 
 The functions and the html by their own time without the functions that they call (10 of 132):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| decimalsOf | function | 98.00 | 1.50 |
-| sorted | function | 1114.00 | 1.40 |
-| property | function | 3890.00 | 1.12 |
-| set outerHTML | html | 4.00 | 0.96 |
-| allKinds | function | 64.00 | 0.78 |
-| lowerChemicalDigits | function | 2.00 | 0.64 |
+| decimalsOf | function | 98.00 | 1.52 |
+| sorted | function | 1114.00 | 1.12 |
+| set outerHTML | html | 4.00 | 1.04 |
+| lowerChemicalDigits | function | 2.00 | 0.98 |
+| property | function | 3890.00 | 0.98 |
+| allKinds | function | 64.00 | 0.96 |
+| subItems | function | 1050.00 | 0.66 |
 | hasFlag | function | 742.00 | 0.64 |
-| hintNamesUnit | function | 26.00 | 0.58 |
-| calculated | function | 120.00 | 0.52 |
-| resultTable | function | 2.00 | 0.48 |
+| hintNamesUnit | function | 26.00 | 0.64 |
+| resultTable | function | 2.00 | 0.62 |
 
-## Most time consuming parts of the sample by an edit of Required return (discount rate)
+## Most time consuming parts of the sample by an edit of Share price
 
 The functions and the html by their own time without the functions that they call (1 of 1):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| set innerHTML | html | 38.00 | 0.14 |
+| set innerHTML | html | 38.00 | 0.13 |
 
 ## Measured fields of only one page (0)

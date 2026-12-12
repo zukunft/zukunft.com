@@ -51,6 +51,8 @@
 
 - name: Create the database tables and the initial users, which the db check fills with the system data
   ansible.builtin.command: php {{ zukunft_www_root }}/test/reset_db.php
+  # the errors of its summary are counted at the end of the install (main.yml)
+  register: zukunft_reset_db_run
   when: zukunft_initial_install
 
 # the initial users are stored with a bcrypt hash, so the cleartext passwords are not needed any more

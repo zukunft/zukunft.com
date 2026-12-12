@@ -52,6 +52,7 @@ include_once paths::SHARED_CONST . 'def.php';
 include_once paths::SHARED_CONST . 'files.php';
 include_once paths::SHARED_CONST . 'triples.php';
 include_once paths::SHARED_CONST . 'words.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED . 'json_fields.php';
 include_once paths::SHARED . 'library.php';
 include_once paths::SHARED_TYPES . 'phrase_types.php';
@@ -70,6 +71,7 @@ use Zukunft\ZukunftCom\main\php\shared\const\def as shared_def;
 use Zukunft\ZukunftCom\main\php\shared\const\files;
 use Zukunft\ZukunftCom\main\php\shared\const\triples;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\types\phrase_types;
@@ -240,6 +242,39 @@ class json_validation
     const string CHK_CROSS_SOURCE = 'source with different links across the main data';
     // the fields of a source that link to the publication and must be the same in every file
     const array SOURCE_LINK_FIELDS = [json_fields::URL, json_fields::DOI];
+    const string CHK_TRL_DIFF = 'translation differs across the main data';
+    const string CHK_TRL_REPEAT = 'translation given by more than one file';
+    const string CHK_TRL_CLASH = 'name of two objects in one language';
+    const string CHK_TRL_MISSING = 'translation missing in a main language';
+    // the texts of a translation that the translation checks compare (docs/llm/json_structure.md "Translations")
+    const array TRL_FIELDS = [json_fields::NAME, json_fields::DESCRIPTION];
+    // the keys of an object of the translation checks: its home, the first file that declares it, true if it shows its
+    // English name in a language without translation, true if one of its files gives an English description, and per
+    // language and field the files of each text
+    const string OBJ_HOME = 'home';
+    const string OBJ_PLAIN = 'plain';
+    const string OBJ_DESC = 'description';
+    const string OBJ_TEXTS = 'texts';
+    // the objects named per home file in the finding of the missing translations, because the file has thousands
+    const int MISSING_SAMPLES = 3;
+    // in front of the home file of the object in a finding of the translation checks
+    const string HOME_FILE_TEXT = '; home ';
+    // the import lists of the main data in the order of the db setup (sql_db::setup_db) and of the full load, so that
+    // the first file that declares an object is its home (docs/llm/json_structure.md "The home file is the one imported
+    // first"); a file of no list is imported last if at all
+    const array IMPORT_ORDER = [
+        cfg_files::SYSTEM_DATA_FILES,
+        cfg_files::SAMPLE_VIEW_DATA_FILES,
+        cfg_files::POD_CONFIG_FILES_DIRECT,
+        cfg_files::USE_CASE_FILES,
+        cfg_files::SYSTEM_DATA_APPENDED_FILES,
+        cfg_files::USE_CASE_FILES_APPENDED,
+        [cfg_files::XBRL_ABB_2013_FILE],
+        cfg_files::USE_CASE_FILES_AFTER_XBRL,
+        cfg_files::BASE_DATA_FILES,
+        cfg_files::BASE_DATA_PATH_FILES,
+        cfg_files::FULL_LOAD_FILES,
+    ];
     const string CHK_CMP_PHRASE = 'component uses a phrase that no main data file defines';
     const string CHK_NOT_LOADED = 'json file that neither an import nor a test reads';
     const string CHK_SECTION = 'import section not covered by this check';
@@ -470,6 +505,31 @@ class json_validation
             . ' descriptions and stops the whole file with "description is ... instead of ...";'
             . ' the description belongs in the home file (the one imported first, see'
             . ' docs/llm/json_structure.md) and every other file repeats the name without it');
+        $md_txt .= $this->section_md(self::CHK_TRL_DIFF, $find_lst,
+            'the import merges an object by its name, so two files that give one object another name or description'
+            . ' in a language leave it to the import order which text the pod shows; the translation belongs in the'
+            . ' home file of the object (the one imported first, see docs/llm/json_structure.md), which each line'
+            . ' names behind the texts and their files, and every other file repeats the object without it');
+        $md_txt .= $this->section_md(self::CHK_TRL_REPEAT, $find_lst,
+            'a translation that more than one file gives has to be changed in each of them, and a change of only one'
+            . ' turns the copies into differing translations; keep it only in the home file of the object, which'
+            . ' each line names behind the files, also if the home file does not have it yet');
+        $md_txt .= $this->section_md(self::CHK_TRL_CLASH, $find_lst,
+            'a name is unique within its language like the English name within its namespace (a word and a triple'
+            . ' are one phrase), so the import refuses a translated name that another object already has in the'
+            . ' language with "already has this name" and the import of its file fails, and if the other object'
+            . ' comes later, a page in the language shows two objects with one name; an object without a translation'
+            . ' shows its English name in the'
+            . ' language, while a triple without an explicit name is not compared, because its name in a language is'
+            . ' generated from the translated from and to and the verb; the names are compared as they are, and the'
+            . ' words of config.yaml are no json file, so a clash with them is not found here');
+        $md_txt .= $this->section_md(self::CHK_TRL_MISSING, $find_lst,
+            'the json data is translated into the main languages besides English (' . implode(', ', languages::DATA_LANGUAGES)
+            . '), the languages of the start pages, and an object without a translation shows its English name or'
+            . ' description in a language; each line names a home file, the objects of the file that miss the name or,'
+            . ' if one of their files gives an English description, the description in at least one of these'
+            . ' languages, the number per language and the first ' . self::MISSING_SAMPLES . ' of them; a triple'
+            . ' without an explicit name needs only the description, because its name in a language is generated');
         $md_txt .= $this->section_md(self::CHK_CROSS_SOURCE, $find_lst,
             'the import merges a source by its name, so a second url or doi for the same name'
             . ' is either rejected by the system import (no_upd) or silently replaces the first'
@@ -518,6 +578,7 @@ class json_validation
         }
         $this->cross_file_hits($result);
         $this->cross_description_hits($result);
+        $this->cross_translation_hits($result);
         $this->cross_source_hits($result);
         $this->cross_number_type_hits($result);
         $this->cross_word_combined_hits($exceptions, $result);
@@ -617,6 +678,345 @@ class json_validation
                 }
             }
         }
+    }
+
+    /**
+     * check that the main data gives each translation once and the same, and that no two objects have the same name
+     * in a language
+     *
+     * only the main data, because these files are all imported into the same pod, while the
+     * test data contains alternative versions of the same scenario on purpose
+     *
+     * @param array $find_lst (in/out) map of the check name and the folder to the findings
+     * @return void
+     */
+    private function cross_translation_hits(array &$find_lst): void
+    {
+        $sec = array_key_first(self::SCAN_PATHS);
+        $json_by_file = [];
+        foreach ($this->main_files_in_import_order() as $file_path) {
+            $json_array = json_decode(file_get_contents($file_path), true);
+            // the path below the message folder, so that two files with the same name in two folders stay apart
+            $file_name = substr($file_path, strlen(files::MESSAGE_PATH));
+            if (is_array($json_array)) {
+                $json_by_file[$file_name] = $json_array;
+            }
+        }
+        foreach ($this->translation_hits($json_by_file) as $chk => $hits) {
+            foreach ($hits as $hit) {
+                $find_lst[$chk][$sec][] = $hit;
+            }
+        }
+    }
+
+    /**
+     * @param array $json_by_file map of the file name to the decoded json file in the order of the import, so that the
+     *                            first file that declares an object is its home
+     * @return array map of the check e.g. self::CHK_TRL_DIFF to its findings: the translations that two files give
+     *               differently, the ones that more than one file gives and the names that two objects have in a language
+     */
+    function translation_hits(array $json_by_file): array
+    {
+        $obj_lst = [];
+        foreach ($json_by_file as $file_name => $json_array) {
+            $this->add_translations($json_array, (string)$file_name, $obj_lst);
+        }
+        $result = [
+            self::CHK_TRL_DIFF => $this->translation_diff_hits($obj_lst),
+            self::CHK_TRL_REPEAT => $this->translation_repeat_hits($obj_lst),
+            self::CHK_TRL_CLASH => $this->translation_clash_hits($obj_lst),
+            self::CHK_TRL_MISSING => $this->translation_missing_hits($obj_lst),
+        ];
+        return $result;
+    }
+
+    /**
+     * @param array $json_array a decoded json file of the main data
+     * @param string $file_name the name of the file for the findings
+     * @param array $obj_lst (in/out) per namespace and name of an object its home, whether it shows its English name
+     *                       in a language without translation and its texts per language and field (OBJ_* keys)
+     * @return void
+     */
+    private function add_translations(array $json_array, string $file_name, array &$obj_lst): void
+    {
+        foreach (self::NAMED_SECTIONS as $sec_name => $space) {
+            foreach ($json_array[$sec_name] ?? [] as $entry) {
+                $name = is_array($entry) ? $this->entry_name($sec_name, $entry) : '';
+                if ($name != '') {
+                    $obj_lst[$space][$name] ??= $this->translation_object($sec_name, $entry, $file_name);
+                    $this->add_translation_texts($entry, $file_name, $obj_lst[$space][$name]);
+                }
+            }
+        }
+    }
+
+    /**
+     * @param string $sec_name the top level list of the entry e.g. json_fields::TRIPLES
+     * @param array $entry a named object of a json file e.g. a word
+     * @return string the name by which the import merges the object, of a triple without a name its from, verb and to
+     */
+    private function entry_name(string $sec_name, array $entry): string
+    {
+        $result = (string)($entry[json_fields::NAME] ?? '');
+        if ($sec_name == json_fields::TRIPLES) {
+            $result = $this->triple_name($entry);
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $sec_name the top level list of the entry e.g. json_fields::TRIPLES
+     * @param array $entry the first declaration of the object in import order
+     * @param string $file_name the file of the declaration, which is the home of the object
+     * @return array the object of the translation checks without texts
+     */
+    private function translation_object(string $sec_name, array $entry, string $file_name): array
+    {
+        // the name of a triple without an explicit name is generated in a language from the translated from and to
+        $generated = ($sec_name == json_fields::TRIPLES and ($entry[json_fields::NAME] ?? '') == '');
+        $result = [
+            self::OBJ_HOME => $file_name,
+            self::OBJ_PLAIN => !$generated,
+            self::OBJ_DESC => false,
+            self::OBJ_TEXTS => []
+        ];
+        return $result;
+    }
+
+    /**
+     * @param array $entry a named object of a json file e.g. a word
+     * @param string $file_name the name of the file for the findings
+     * @param array $obj (in/out) the object of the translation checks that gets the texts of the entry
+     * @return void
+     */
+    private function add_translation_texts(array $entry, string $file_name, array &$obj): void
+    {
+        // a description is missing in a language only if a file gives the English one, also a later file
+        $desc = $entry[json_fields::DESCRIPTION] ?? '';
+        if (is_string($desc) and trim($desc) != '') {
+            $obj[self::OBJ_DESC] = true;
+        }
+        $trl_lst = $entry[json_fields::TRANSLATIONS] ?? [];
+        foreach (is_array($trl_lst) ? $trl_lst : [] as $lan => $trl) {
+            foreach (self::TRL_FIELDS as $field) {
+                $text = is_array($trl) ? ($trl[$field] ?? '') : '';
+                // the file as key, because an object declared twice in one file is no second file
+                if (is_string($text) and $text != '') {
+                    $obj[self::OBJ_TEXTS][$lan][$field][$text][$file_name] = true;
+                }
+            }
+        }
+    }
+
+    /**
+     * @param array $obj_lst the objects of add_translations
+     * @return array per object, language and field e.g. 'phrase "health" de description' the files of each text and
+     *               the home of the object
+     */
+    private function translation_slots(array $obj_lst): array
+    {
+        $result = [];
+        foreach ($obj_lst as $space => $name_lst) {
+            foreach ($name_lst as $name => $obj) {
+                foreach ($obj[self::OBJ_TEXTS] as $lan => $field_lst) {
+                    foreach ($field_lst as $field => $text_lst) {
+                        $slot = $space . ' "' . $name . '" ' . $lan . ' ' . $field;
+                        $result[$slot] = [$text_lst, $obj[self::OBJ_HOME]];
+                    }
+                }
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $obj_lst the objects of add_translations
+     * @return array the findings of a translation that two files give differently, with the files of each text
+     */
+    private function translation_diff_hits(array $obj_lst): array
+    {
+        $result = [];
+        foreach ($this->translation_slots($obj_lst) as $slot => [$text_lst, $home]) {
+            if (count($text_lst) > 1) {
+                $dsp = [];
+                foreach ($text_lst as $text => $files) {
+                    $file_txt = implode(', ', array_keys($files));
+                    $dsp[] = '"' . $this->cut((string)$text) . '" (' . $file_txt . ')';
+                }
+                $result[] = $slot . ' - ' . implode(' vs ', $dsp) . self::HOME_FILE_TEXT . $home;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $obj_lst the objects of add_translations
+     * @return array the findings of a translation that more than one file gives, with these files
+     */
+    private function translation_repeat_hits(array $obj_lst): array
+    {
+        $result = [];
+        foreach ($this->translation_slots($obj_lst) as $slot => [$text_lst, $home]) {
+            foreach ($text_lst as $text => $files) {
+                if (count($files) > 1) {
+                    $file_txt = implode(', ', array_keys($files));
+                    $result[] = $slot . ' "' . $this->cut((string)$text) . '" - in ' . $file_txt
+                        . self::HOME_FILE_TEXT . $home;
+                }
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $obj_lst the objects of add_translations
+     * @return array the findings of a name that two objects of one namespace have in a language
+     */
+    private function translation_clash_hits(array $obj_lst): array
+    {
+        $result = [];
+        foreach ($obj_lst as $space => $name_lst) {
+            foreach ($this->names_in_languages($name_lst) as $lan => $lan_names) {
+                foreach ($lan_names as $lan_name => $obj_dsp) {
+                    if (count($obj_dsp) > 1) {
+                        $result[] = $space . ' ' . $lan . ' "' . $lan_name . '" - ' . implode(' and ', $obj_dsp);
+                    }
+                }
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $obj_lst the objects of add_translations
+     * @return array per home file the number of its objects without a translation in a main language besides English,
+     *               the number per language and the first of these objects, because a line per object would be
+     *               thousands e.g. of the XBRL fileset
+     */
+    private function translation_missing_hits(array $obj_lst): array
+    {
+        $obj_cnt = [];
+        $miss_cnt = [];
+        $lan_cnt = [];
+        $samples = [];
+        foreach ($obj_lst as $space => $name_lst) {
+            foreach ($name_lst as $name => $obj) {
+                $home = $obj[self::OBJ_HOME];
+                $obj_cnt[$home] = ($obj_cnt[$home] ?? 0) + 1;
+                $missing = $this->missing_languages($obj);
+                foreach ($missing as $lan) {
+                    $lan_cnt[$home][$lan] = ($lan_cnt[$home][$lan] ?? 0) + 1;
+                }
+                if ($missing != []) {
+                    $miss_cnt[$home] = ($miss_cnt[$home] ?? 0) + 1;
+                    $samples[$home][] = $space . ' "' . $name . '"';
+                }
+            }
+        }
+        $result = [];
+        foreach ($miss_cnt as $home => $cnt) {
+            $lan_txt = [];
+            // in the order of the languages and not of the first object that misses one
+            foreach (array_intersect(languages::DATA_LANGUAGES, array_keys($lan_cnt[$home])) as $lan) {
+                $lan_txt[] = $lan . ' ' . $lan_cnt[$home][$lan];
+            }
+            $cnt_txt = $cnt . ' of ' . $obj_cnt[$home] . ' objects: ' . implode(', ', $lan_txt);
+            $sample_txt = implode(', ', array_slice($samples[$home], 0, self::MISSING_SAMPLES));
+            $result[] = $home . ' - ' . $cnt_txt . '; e.g. ' . $sample_txt;
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $obj an object of add_translations
+     * @return array the main languages besides English in which the object has no name or, if one of its files gives
+     *               an English description, no description
+     */
+    private function missing_languages(array $obj): array
+    {
+        $result = [];
+        foreach (languages::DATA_LANGUAGES as $lan) {
+            $texts = $obj[self::OBJ_TEXTS][$lan] ?? [];
+            // a triple without an explicit name gets its name in the language from the translated from and to
+            $no_name = ($obj[self::OBJ_PLAIN] and !array_key_exists(json_fields::NAME, $texts));
+            $no_desc = ($obj[self::OBJ_DESC] and !array_key_exists(json_fields::DESCRIPTION, $texts));
+            if ($no_name or $no_desc) {
+                $result[] = $lan;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $name_lst the objects of one namespace of add_translations by their English name
+     * @return array per language with a translated name and per name in the language the objects with this name and
+     *               the files that give it, also an object without a translated name, which shows its English name
+     */
+    private function names_in_languages(array $name_lst): array
+    {
+        $result = [];
+        $languages = $this->name_languages($name_lst);
+        foreach ($name_lst as $name => $obj) {
+            foreach ($languages as $lan) {
+                $trl_names = $obj[self::OBJ_TEXTS][$lan][json_fields::NAME] ?? [];
+                foreach ($trl_names as $trl_name => $files) {
+                    $file_txt = implode(', ', array_keys($files));
+                    $result[$lan][$trl_name][$name] = '"' . $name . '" (' . $file_txt . ')';
+                }
+                // e.g. the word "nucleare" without an Italian name next to the Italian name "nucleare" of "nuclear"
+                if ($trl_names == [] and $obj[self::OBJ_PLAIN]) {
+                    $home = $obj[self::OBJ_HOME];
+                    $result[$lan][$name][$name] = '"' . $name . '" without translation (' . $home . ')';
+                }
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $name_lst the objects of one namespace of add_translations by their English name
+     * @return array the languages of the translated names of the objects, because in another language every object
+     *               shows its English name, which is unique
+     */
+    private function name_languages(array $name_lst): array
+    {
+        $result = [];
+        foreach ($name_lst as $obj) {
+            foreach ($obj[self::OBJ_TEXTS] as $lan => $field_lst) {
+                if (array_key_exists(json_fields::NAME, $field_lst)) {
+                    $result[$lan] = $lan;
+                }
+            }
+        }
+        return array_values($result);
+    }
+
+    /**
+     * @return array the json files of the main data in the order of their import, the files of no import list at the
+     *               end, so that the first file that declares an object is its home
+     */
+    private function main_files_in_import_order(): array
+    {
+        $scanned = $this->json_file_list(files::MESSAGE_PATH);
+        $listed = array_intersect($this->import_order(), $scanned);
+        $result = array_values(array_unique(array_merge($listed, $scanned)));
+        return $result;
+    }
+
+    /**
+     * @return array the paths of the files of the import lists in the order of the import (IMPORT_ORDER)
+     */
+    private function import_order(): array
+    {
+        $result = [];
+        foreach (self::IMPORT_ORDER as $file_lst) {
+            // e.g. files::SYSTEM_DATA_FILES names the file only, to which the import adds the message path
+            $prefix = in_array($file_lst, self::LOAD_LISTS_MESSAGE, true) ? files::MESSAGE_PATH : '';
+            foreach ($file_lst as $file_name) {
+                $result[] = $prefix . $file_name;
+            }
+        }
+        return $result;
     }
 
     /**

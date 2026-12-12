@@ -10,6 +10,14 @@ RED="\033[0;31m"
 GREEN="\033[0;32m"
 NC="\033[0m"
 
+# the errors of the install, which its last message names, so that an error in the long output is not missed
+ERRORS=0
+# set by the last step, so that the last message tells a finished install from a stopped one
+FINISHED=false
+# the last counted failed command and the depth of its function, so that it is counted only once
+FAILED_COMMAND=""
+FAILED_DEPTH=0
+
 
 # ------------------------------------------
 ##  START Main
@@ -23,6 +31,8 @@ main() {
     cd zukunft.com || exit
 
     displayIntro
+    # from the confirm of the intro on, because the CTRL+C of the intro keeps the database and is no error
+    countErrors
     parseArguments "$@"
     initEnvironment
     readVar
@@ -50,6 +60,7 @@ main() {
         fi
     fi
 
+    FINISHED=true
 }
 # ------------------------------------------
 # END Main
@@ -83,6 +94,62 @@ displayIntro() {
     read -rp "Press enter to continue or CTRL+C to exit and keep the database named zukunft"
 }
 
+# count each failed command, also within the functions (errtrace), and name the result as the last message
+countErrors() {
+    set -o errtrace
+    trap countFailedCommand ERR
+    trap showResult EXIT
+}
+
+# a failed command is counted once: if it is the last command of a step, bash reports the same command again for the
+# call of the step one level higher, which is not counted again
+countFailedCommand() {
+    local depth=${#FUNCNAME[@]}
+    if [[ "$BASH_COMMAND" != "$FAILED_COMMAND" ]] || [[ "$depth" -ge "$FAILED_DEPTH" ]]; then
+        ERRORS=$((ERRORS + 1))
+    fi
+    FAILED_COMMAND=$BASH_COMMAND
+    FAILED_DEPTH=$depth
+}
+
+# a red message after which the install goes on, so the result counts it; a message before an exit stays a plain
+# echo, because showResult counts the stop
+showError() {
+    echo -e "${RED}$1${NC}"
+    ERRORS=$((ERRORS + 1))
+}
+
+# run a php script of the program e.g. test.php and add the errors that its summary names e.g. "3 test errors",
+# because the scripts end with the exit code 0 also after an error; the output is still shown while the script runs
+runAndCountErrors() {
+    local php_log
+    php_log=$(mktemp)
+    "$@" | tee "$php_log"
+    # the exit code of the script and not of tee, e.g. 1 if the full load cannot open the database
+    local exit_code=${PIPESTATUS[0]}
+    if [[ "$exit_code" -ne 0 ]]; then
+        ERRORS=$((ERRORS + 1))
+    fi
+    local reported
+    # [[:space:]] also for the \r of the terminal of docker compose exec
+    reported=$(awk '/^[0-9]+ (test|internal) errors[[:space:]]*$/ {sum += $1} END {print sum + 0}' "$php_log")
+    ERRORS=$((ERRORS + reported))
+    rm -f "$php_log"
+}
+
+# the last message of the install, also after a stop, so that the admin knows whether to look for an error above
+showResult() {
+    if [[ "$FINISHED" != true ]]; then
+        # e.g. the exit without PHP 8.4 or a CTRL+C
+        ERRORS=$((ERRORS + 1))
+        echo -e "\n${RED}zukunft.com installation stopped with $ERRORS error(s)${NC}"
+    elif [[ "$ERRORS" -eq 0 ]]; then
+        echo -e "\n${GREEN}zukunft.com installation finished successfully${NC}"
+    else
+        echo -e "\n${RED}zukunft.com installation finished with $ERRORS error(s)${NC}"
+    fi
+}
+
 # Parse arguments
 parseArguments() {
     while [[ "$#" -gt 0 ]]; do
@@ -103,7 +170,7 @@ initEnvironment() {
             cp .env.example .env
             echo -e "\n${GREEN}Environment created ...${NC}"
         else
-            echo -e "\n${RED}Sample environment .env.example file does not exist.${NC}"
+            showError "\nSample environment .env.example file does not exist."
         fi
     else
         echo -e "\n${GREEN}Environment already exists.${NC}"
@@ -123,22 +190,22 @@ checkEnv() {
     if [[ "$ENV" == "prod" ]]; then
         echo -e "${GREEN}install a production instance of zukunft.com${NC}"
         if [[ "$BRANCH" != "master" ]]; then
-            echo -e "${RED}branch $BRANCH not expected for a production instance${NC}"
+            showError "branch $BRANCH not expected for a production instance"
         fi
     else
         if [[ "$ENV" == "test" ]]; then
             echo -e "${GREEN}install a zukunft.com for user acceptance testing${NC}"
             if [[ "$BRANCH" != "release" ]]; then
-               echo -e "${RED}branch $BRANCH not expected for a production instance${NC}"
+               showError "branch $BRANCH not expected for a production instance"
             fi
         else
             if [[ "$ENV" == "dev" ]]; then
                 echo -e "${GREEN}install a zukunft.com for development${NC}"
                 if [[ "$BRANCH" != "develop" ]]; then
-                    echo -e "${RED}branch $BRANCH not expected for a production instance${NC}"
+                    showError "branch $BRANCH not expected for a production instance"
                 fi
             else
-                echo -e "\n${RED}environment $ENV not yet supported by zukunft.com${NC}"
+                showError "\nenvironment $ENV not yet supported by zukunft.com"
             fi
         fi
     fi
@@ -152,7 +219,7 @@ checkOs() {
         if [[ "$OS" == "docker" ]]; then
             echo -e "${GREEN}install using docker${NC}"
         else
-            echo -e "\n${RED}install for $OS not yet possible.${NC}"
+            showError "\ninstall for $OS not yet possible."
         fi
     fi
 }
@@ -166,7 +233,7 @@ checkDb() {
         if [[ "$DB" == "MySQL" ]]; then
         echo -e "${GREEN}using mysql database${NC}"
         else
-            echo -e "\n${RED}database $DB not yet possible.${NC}"
+            showError "\ndatabase $DB not yet possible."
         fi
     fi
 }
@@ -175,8 +242,9 @@ checkDb() {
 updateDebian() {
     echo -e "\n${GREEN}Updating debian...${NC}"
 
-    # Update Debian
-    apt-get update && apt-get upgrade
+    # Update Debian; two commands, because bash counts no failed command before &&
+    apt-get update
+    apt-get upgrade
 
     # make sure that git is installed
     apt-get install -y git
@@ -196,8 +264,8 @@ installAndConfigurePostgresql() {
     # TODO Prio 1 secure the standard postgres user name after install
     # create the user
     sudo -u postgres psql -d postgres -U postgres -c "CREATE USER $PGSQL_USERNAME WITH PASSWORD '$PGSQL_PASSWORD';"
-    # drop any old database with the same name
-    sudo -u postgres psql -d postgres -U postgres -c "DROP DATABASE $PGSQL_DATABASE"
+    # drop any old database with the same name; if exists, because a new server has none, which is no error
+    sudo -u postgres psql -d postgres -U postgres -c "DROP DATABASE IF EXISTS $PGSQL_DATABASE"
     # create the database
     sudo -u postgres psql -d postgres -U postgres -c "CREATE DATABASE $PGSQL_DATABASE WITH OWNER $PGSQL_USERNAME ENCODING 'UTF8';"
     # TODO Prio 2 if the database existed change the owner of the tables or drop all tables
@@ -270,7 +338,7 @@ installZukunft() {
 
     # create the zukunft.com database tables
     # TODO Prio 1 remove or deactivate the reset_db.php script in prod after successful install
-    php "$WWW_ROOT/test/reset_db.php"
+    runAndCountErrors php "$WWW_ROOT/test/reset_db.php"
 
     # the initial users now exist in the database with a bcrypt-hashed password, so the cleartext
     # login passwords in the deployed .env are no longer needed; blank them so that reading the .env
@@ -278,10 +346,7 @@ installZukunft() {
     # ZUKUNFT_ALLOW_SETUP is blanked too so that http/setup.php refuses after the initial setup
     sed -i -E 's/^(ADMIN_PW|CO_ADMIN_PW|USER_PW|CO_USER_PW|ZUKUNFT_ALLOW_SETUP)=.*/\1=/' "${WWW_ROOT%/}/../.env"
 
-    # TODO Prio 1 check result and create warning if it does not end with
     # TODO Prio 1 fix the errors on the first run that are caused e.g. by the missing db rows
-    #      0 test errors
-    #      0 internal errors
 
     cd "$CURRENT_DIR" || exit
 
@@ -326,7 +391,7 @@ EOF
         echo -e "${GREEN}$WEB_USER may now run $ADMIN_SCRIPT as root${NC}"
     else
         rm -f "$SUDOERS_FILE"
-        echo -e "\n${RED}invalid sudo rule removed again: $SUDOERS_FILE${NC}"
+        showError "\ninvalid sudo rule removed again: $SUDOERS_FILE"
     fi
 
     # the "activate whitelist" buttons on http/server_admin.php write only server_admin/state.json;
@@ -363,15 +428,11 @@ EOF
 testZukunft() {
     echo -e "\n${GREEN}Test zukunft.com ...${NC}"
 
-    # test the zukunft.com
+    # test the zukunft.com; the errors are not counted, because the first run on a new pod has errors
     php "$WWW_ROOT/test/test.php"
 
     # TODO Prio 2 remove the test again the zukunft.com by fixing the errors in the first run
-    php "$WWW_ROOT/test/test.php"
-
-    # TODO Prio 1 check result and create warning if it does not end with
-    #      0 test errors
-    #      0 internal errors
+    runAndCountErrors php "$WWW_ROOT/test/test.php"
 
     # TODO Prio 1 if ENV is prod, remove the test script to avoid database reset by mistake
     # TODO Prio 2 if ENV is release add und use a script to clone the database from prod
@@ -386,7 +447,7 @@ loadZukunft() {
     # the full load runs the tests without the database read and write tests again and imports
     # the sample data e.g. the base data of the start page, so like the ansible role never on prod
     if [[ "$ENV" != "prod" ]]; then
-        php "$WWW_ROOT/test/test_full_load.php"
+        runAndCountErrors php "$WWW_ROOT/test/test_full_load.php"
     fi
 
     # the last step, because the start pages and the short urls e.g. /pv of the repository link
@@ -444,7 +505,7 @@ installZukunftInDocker() {
 
     echo -e "\n${GREEN}Resetting database ...${NC}"
 
-    docker compose exec app php test/reset_db.php
+    runAndCountErrors docker compose exec app php test/reset_db.php
 
 }
 

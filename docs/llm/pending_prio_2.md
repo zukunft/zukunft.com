@@ -3896,3 +3896,13 @@ same headers, so a redirect of the own pod to another server would take the secr
 redirects only to itself (`server_guard::enforce_tls`), and the secret alone does not name a visitor, because
 `server_guard::from_own_frontend` also needs the ip of the pod. To close it: follow a redirect only to the server of
 `THIS_URL`, e.g. by following it in `api_call` itself instead of by curl.
+
+## the errors of the install that no summary line names
+
+Added on 2026-12-11 (`docs/llm/log/2026-12-11_install_result.md`): `script/install.sh` and the ansible role count the
+"test errors" and "internal errors" of the summary of the php scripts, because the scripts end with the exit code 0
+also after an error. Not counted: `reset_db.php` writes the summary only on a dev pod, so on a test or prod pod an
+error of the reset is only in its output e.g. "Only admin users are allowed to reset the database"; and
+`test_full_load.php` writes the errors of the import of the base and the test data after its summary as text without
+a count. To close it: let the php scripts end with an exit code other than 0 after an error, which both installs
+already count, or write a summary line also for these errors.

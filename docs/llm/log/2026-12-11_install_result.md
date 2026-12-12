@@ -1,0 +1,66 @@
+# the result at the end of the install (2026-12-11)
+
+Started on branch `feature/267-add-sample-data-for-the-start-page` before the first edit, so the tables below are the
+plan; "Unexpected changes" stays empty until the developer has run the tests.
+
+## Request
+
+The task "install script" of `docs/llm/pending.md`: "add at the end of the installation script execution a message
+that the script has been finished successfully or with x errors. Similar for the Ansible installation."
+
+### What exists already
+
+- `script/install.sh` runs its steps one after the other and shows a failed step only in its own output, in red if the
+  script names it; nothing counts the errors, so after the long output of the tests the admin cannot see whether the
+  install worked. A missing PHP 8.4 and a missing systemd stop the script with `exit 1`.
+- The php scripts of the install (`test/reset_db.php`, `test/test.php`, `test/test_full_load.php`) end with the exit
+  code 0 also after an error; only their summary names the errors, e.g. "3 test errors" and "2 internal errors"
+  (`test_base::dsp_result`). `install.sh` has two TODOs "check result and create warning if it does not end with 0 test
+  errors 0 internal errors". `reset_db.php` writes the summary only on a dev pod.
+- `install.sh` runs `test.php` twice, because the first run has errors (TODO Prio 2 in `testZukunft`).
+- The ansible role (`deploy/ansible/roles/zukunft/tasks/main.yml`) stops at the first failed task and ends with the
+  recap of ansible (`failed=1`), which does not name the errors of the summary of the php scripts.
+- `unit/install_steps_tests.php` compares the scripts of the program that the role and `install.sh` run: it reads the
+  top level tasks of the role and the lines of `install.sh` that start with a call of a script of the program.
+
+### Decisions of the developer (2026-12-11)
+
+1. the errors are the failed commands, the red messages and a stop of the install, plus the "N test errors" and
+   "N internal errors" of the summary of the php scripts, but of `test.php` only of the last run, because the first
+   run is known to have errors
+2. the ansible role also ends with the message if a task fails: the tasks go into one block, whose rescue names the
+   failed task and fails the play as before
+
+### Decisions of the lead
+
+- `install.sh` counts from the confirm of the intro on, because the CTRL+C of the intro keeps the database and is no
+  error; a failed command is counted by an `ERR` trap, once also if it is the last command of a step, which bash
+  reports again for the call of the step (`countFailedCommand`); a red message after which the install goes on by the new
+  `showError`, and a stop (e.g. `exit 1` or a CTRL+C) once by the `EXIT` trap, which writes the last message: "finished
+  successfully", "finished with x error(s)" or "stopped with x error(s)"
+- a php script of the install runs via the new `runAndCountErrors`, which shows its output while it runs, keeps it in a
+  temporary file and adds the errors of its summary and its exit code
+- `DROP DATABASE IF EXISTS` and `apt-get update` and `apt-get upgrade` as two commands, because else every first install
+  counts the failed drop of a database that does not exist yet, and bash does not count a failed command before `&&`
+- the role reads the summary of the three php scripts from their registered output with the same pattern as the unit
+  test, so a renamed summary line fails the test instead of letting every install end "finished successfully"
+
+## Expected changes
+
+| # | change | files | result |
+| --- | --- | --- | --- |
+| 1 | the result at the end of `install.sh` | `script/install.sh` | the last line says "finished successfully", "finished with x error(s)" or "stopped with x error(s)" |
+| 2 | the result at the end of the ansible role | `deploy/ansible/roles/zukunft/tasks/main.yml`, `tasks/setup.yml` | the last task says "finished successfully" or "finished with x error(s)", a failed task "stopped with x error(s) in the task …" |
+| 3 | the tests and the docs | `unit/install_steps_tests.php`, `utils/test_base.php`, `docs/install.md`, `deploy/ansible/README.md` | the summary lines that the install reads are fixed by a test |
+
+## Changes that the expected changes might cause
+
+| file | old | new | reason |
+| --- | --- | --- | --- |
+| the tests (written first) | — | `install_steps_tests`: the errors of a summary are counted, a timeout line and an error text with a number are not, and `install.sh` and the role use the pattern | coding.md |
+| `utils/test_base.php` (`dsp_result`) | the texts " test errors" and " internal errors" | the consts `SUMMARY_TEST_ERRORS` and `SUMMARY_INTERNAL_ERRORS` | the test builds the summary with them |
+| `unit/install_steps_tests.php` (`role_steps`, `INSTALL_SCRIPT_PATTERN`) | the top level tasks of the role, a line that starts with the call of the script | also the tasks of a block, and a call via `runAndCountErrors` | else the role and `install.sh` have no steps any more |
+| `deploy/ansible/roles/zukunft/tasks/main.yml` | the tasks at the top level | the same tasks indented in one block | the rescue of the block |
+| the first install with `install.sh` | ends after the job scheduler without a message | ends with the result, on a dev pod often "finished with x error(s)" until the errors of the tests on a new pod are fixed | decision 1 |
+| `docs/llm/pending.md` | the task "install script" | unchanged | the developer removes the item |
+| `docs/llm/pending_prio_2.md` | — | the errors of the install that no summary line names: the reset on a test or prod pod and the import of the full load | coding.md rule 3, the gap of the count |

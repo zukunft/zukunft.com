@@ -41,7 +41,9 @@ A pod with many users runs on several layers of servers, see [server structure](
 
 To install a test pod (release branch) or a prod pod (master branch) on Debian 13 from another
 computer, use the ansible playbooks in [deploy/ansible](../deploy/ansible/README.md); on the server
-itself `script/install.sh` does the same steps.
+itself `script/install.sh` does the same steps. Both end with the result e.g. "zukunft.com installation finished
+with 3 error(s)", which counts the failed steps and the "test errors" and "internal errors" of the summary of
+the tests, because the test scripts end without an error code; the lines with ERROR or in red above name them.
 
 To install this version 0.0.3 use a LAPP or (LAMP for MySQL) server (https://wiki.debian.org/LaMp) and
 1) copy all files to the www root path (e.g. /var/www/html/)

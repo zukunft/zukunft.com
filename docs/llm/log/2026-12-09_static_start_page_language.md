@@ -167,6 +167,7 @@ samples:' add a 'next line' before and after 'Click here for more details.'". De
 | `web/html/html_base.php` (`start_text`) | the link instead of `{intro}` | the link with a line break before and after it | follow-up of 2026-12-11 (4), decision 1 |
 | `docs/llm/frontend.md` (the start page) | `{intro}` is the link | the link on a line of its own | follow-up of 2026-12-11 (4) |
 | `index.html`, `index_*.html` | the link within the welcome text | the link on a line of its own | written by the next test run: follow-up of 2026-12-11 (4) |
+| `unit_ui/base_ui_tests.php` (`run`: "… but without a tooltip only the link") | no `</a><br>` in the whole page | no `</a><br>` in the pinned views block, which ends the paragraph with the link | the test run of 2026-12-12 failed: the intro link of follow-up (4) is followed by a line break in the welcome text, which the negative test of the pinned views found |
 
 Lessons: a German start page makes the German views one click away, so every look at them writes open warnings to the
 database of the tests; a read check that runs on that database counts only what the run itself has written. The id

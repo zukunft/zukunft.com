@@ -106,6 +106,10 @@ short urls e.g. `/pv` of the pinned views with the ids of the new database
 (`script/server_admin.sh update-pinned-pages`); a program update via the server admin page
 writes them again. `script/install.sh` does the same steps on the server itself.
 
+The run ends with the result of the install: "zukunft.com installation finished successfully", "finished with x
+error(s)", which are the "test errors" and "internal errors" of the summary of `reset_db.php`, `test.php` and
+`test_full_load.php`, or, if a task fails, "stopped with x error(s)" with the name of the failed task.
+
 ## later runs
 
 ```bash

@@ -477,6 +477,10 @@ class test_base
     // of a run can be told from an earlier run e.g. '6656 test cases at 12:13:14 2026-08-27'
     const string RESULT_TIME_FORMAT = 'H:i:s Y-m-d';
     const string RESULT_TIME_SEP = ' at ';
+    // behind the number of errors in the summary of a run, which the install counts (script/install.sh and the
+    // ansible role), because the test scripts end with the exit code 0 also after an error
+    const string SUMMARY_TEST_ERRORS = ' test errors';
+    const string SUMMARY_INTERNAL_ERRORS = ' internal errors';
 
     // max time expected for each function execution
     const float TIMEOUT_LIMIT = 0.03; // time limit for normal functions
@@ -7375,9 +7379,9 @@ class test_base
         echo "\n";
         echo $this->timeout_counter . ' timeouts';
         echo "\n";
-        echo $this->error_counter . ' test errors';
+        echo $this->error_counter . self::SUMMARY_TEST_ERRORS;
         echo "\n";
-        echo $sys->errors . ' internal errors';
+        echo $sys->errors . self::SUMMARY_INTERNAL_ERRORS;
         echo "\n";
         // the system log rows are removed by the database recreation of the run, so the texts are listed here,
         // each with the keyword of the test errors, so that a search of the run output for ERROR finds them all

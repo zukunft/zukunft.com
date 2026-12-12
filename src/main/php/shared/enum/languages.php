@@ -46,6 +46,15 @@ enum languages: string
     const string DEFAULT_PLURAL_SUFFIX = "s";
     // the code ids of the languages for which every translation must exist e.g. the translation file and the docs
     const array MAIN_LANGUAGES = [languages::DEFAULT, languages::TRANSLATE];
+    // the languages besides English into which the json data of the pod is translated, the languages of the start pages
+    const array DATA_LANGUAGES = [
+        languages::TRANSLATE,
+        languages::EMOTIONAL,
+        languages::NICE,
+        languages::OFTEN,
+        languages::LONG_CHAR,
+        languages::REVERSE
+    ];
 
     // a regional variant of English without a translation file, so e.g. its footer link opens the start view
     const string US_ENGLISH = "en_us";

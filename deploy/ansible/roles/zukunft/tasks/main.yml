@@ -2,68 +2,100 @@
 # the zukunft.com specific steps of script/install.sh, so a change of the install process goes into both;
 # a provider playbook can switch off the parts it manages itself or call one part with tasks_from
 
-- name: Check that the branch matches the environment
-  ansible.builtin.assert:
-    that:
-      - "zukunft_branch == {'prod': 'master', 'test': 'release', 'dev': 'develop'}[zukunft_env]"
-      - not (zukunft_env == 'prod' and zukunft_run_tests)
-      - zukunft_db in ['postgres', 'mariadb']
-    fail_msg: "{{ zukunft_env }} expects another branch than {{ zukunft_branch }}, prod is never tested and the database must be postgres or mariadb"
-  tags: [zukunft]
+# one block, so that the install ends with its result also if a task fails (see the rescue)
+- name: Install zukunft.com
+  vars:
+    # the php scripts end with the exit code 0 also after an error, so the errors that their summary names
+    # e.g. "3 test errors" are counted; unit/install_steps_tests.php checks the pattern
+    zukunft_php_runs:
+      - "{{ zukunft_reset_db_run | default({}) }}"
+      - "{{ zukunft_test_run | default({}) }}"
+      - "{{ zukunft_full_load_run | default({}) }}"
+    zukunft_php_outputs: "{{ zukunft_php_runs | map(attribute='stdout', default='') }}"
+    zukunft_php_found: "{{ zukunft_php_outputs | map('regex_findall', '^([0-9]+) (?:test|internal) errors$', multiline=True) }}"
+    zukunft_php_errors: "{{ zukunft_php_found | flatten | map('int') | sum }}"
+  block:
+    - name: Check that the branch matches the environment
+      ansible.builtin.assert:
+        that:
+          - "zukunft_branch == {'prod': 'master', 'test': 'release', 'dev': 'develop'}[zukunft_env]"
+          - not (zukunft_env == 'prod' and zukunft_run_tests)
+          - zukunft_db in ['postgres', 'mariadb']
+        fail_msg: "{{ zukunft_env }} expects another branch than {{ zukunft_branch }}, prod is never tested and the database must be postgres or mariadb"
+      tags: [zukunft]
 
-- name: Install the packages
-  ansible.builtin.import_tasks: packages.yml
-  when: zukunft_manage_packages
-  tags: [zukunft, zukunft_packages]
+    - name: Install the packages
+      ansible.builtin.import_tasks: packages.yml
+      when: zukunft_manage_packages
+      tags: [zukunft, zukunft_packages]
 
-- name: Create the database user and the database
-  ansible.builtin.import_tasks: database.yml
-  when: zukunft_manage_database
-  tags: [zukunft, zukunft_database]
+    - name: Create the database user and the database
+      ansible.builtin.import_tasks: database.yml
+      when: zukunft_manage_database
+      tags: [zukunft, zukunft_database]
 
-- name: Install the program and its configuration
-  ansible.builtin.import_tasks: program.yml
-  tags: [zukunft, zukunft_program]
+    - name: Install the program and its configuration
+      ansible.builtin.import_tasks: program.yml
+      tags: [zukunft, zukunft_program]
 
-- name: Add the zukunft.com rules to apache
-  ansible.builtin.import_tasks: apache.yml
-  when: zukunft_manage_apache
-  tags: [zukunft, zukunft_apache]
+    - name: Add the zukunft.com rules to apache
+      ansible.builtin.import_tasks: apache.yml
+      when: zukunft_manage_apache
+      tags: [zukunft, zukunft_apache]
 
-- name: Get the https certificate with certbot
-  ansible.builtin.import_tasks: certbot.yml
-  when: zukunft_manage_certbot
-  tags: [zukunft, zukunft_certbot]
+    - name: Get the https certificate with certbot
+      ansible.builtin.import_tasks: certbot.yml
+      when: zukunft_manage_certbot
+      tags: [zukunft, zukunft_certbot]
 
-- name: Create the tables and the initial users
-  ansible.builtin.import_tasks: setup.yml
-  tags: [zukunft, zukunft_setup]
+    - name: Create the tables and the initial users
+      ansible.builtin.import_tasks: setup.yml
+      tags: [zukunft, zukunft_setup]
 
-- name: Install the backend job scheduler
-  ansible.builtin.import_tasks: jobs.yml
-  when: zukunft_manage_jobs
-  tags: [zukunft, zukunft_jobs]
+    - name: Install the backend job scheduler
+      ansible.builtin.import_tasks: jobs.yml
+      when: zukunft_manage_jobs
+      tags: [zukunft, zukunft_jobs]
 
-- name: Run all tests, which recreates the database and takes about an hour
-  ansible.builtin.command: php {{ zukunft_www_root }}/test/test.php
-  async: 7200
-  poll: 60
-  when: zukunft_run_tests
-  tags: [zukunft, zukunft_tests]
+    - name: Run all tests, which recreates the database and takes about an hour
+      ansible.builtin.command: php {{ zukunft_www_root }}/test/test.php
+      async: 7200
+      poll: 60
+      register: zukunft_test_run
+      when: zukunft_run_tests
+      tags: [zukunft, zukunft_tests]
 
-# the full load runs the tests without the database read and write tests again and imports the sample data
-# e.g. the base data of the start page, so only once on a new pod that is tested and never on prod
-- name: Load the full initial setup data, which takes about an hour
-  ansible.builtin.command: php {{ zukunft_www_root }}/test/test_full_load.php
-  async: 7200
-  poll: 60
-  when: zukunft_initial_install and zukunft_run_tests
-  tags: [zukunft, zukunft_tests]
+    # the full load runs the tests without the database read and write tests again and imports the sample data
+    # e.g. the base data of the start page, so only once on a new pod that is tested and never on prod
+    - name: Load the full initial setup data, which takes about an hour
+      ansible.builtin.command: php {{ zukunft_www_root }}/test/test_full_load.php
+      async: 7200
+      poll: 60
+      register: zukunft_full_load_run
+      when: zukunft_initial_install and zukunft_run_tests
+      tags: [zukunft, zukunft_tests]
 
-# the last step, because the start pages and the short urls e.g. /pv of the repository link the ids of the
-# developer pod; the program update writes them again (see bin/pinned_pages.php)
-# needs the config and the sample data of the full load, which is only imported if the tests are run
-- name: Write the pages of the pinned views with the ids of this pod
-  ansible.builtin.command: "{{ zukunft_www_root }}/script/server_admin.sh update-pinned-pages"
-  when: zukunft_initial_install and zukunft_run_tests
-  tags: [zukunft, zukunft_setup]
+    # the last step, because the start pages and the short urls e.g. /pv of the repository link the ids of the
+    # developer pod; the program update writes them again (see bin/pinned_pages.php)
+    # needs the config and the sample data of the full load, which is only imported if the tests are run
+    - name: Write the pages of the pinned views with the ids of this pod
+      ansible.builtin.command: "{{ zukunft_www_root }}/script/server_admin.sh update-pinned-pages"
+      when: zukunft_initial_install and zukunft_run_tests
+      tags: [zukunft, zukunft_setup]
+
+    # the last message, so that an error in the long output of the tests is not missed
+    - name: Show the result of the install
+      ansible.builtin.debug:
+        msg: >-
+          zukunft.com installation finished
+          {{ 'successfully' if zukunft_php_errors | int == 0 else 'with ' ~ zukunft_php_errors ~ ' error(s)' }}
+      tags: [always]
+
+  rescue:
+    # the failed task counts as one error, like a stop of script/install.sh; fails the play as before the rescue
+    - name: Name the task that has stopped the install
+      ansible.builtin.fail:
+        msg: >-
+          zukunft.com installation stopped with {{ zukunft_php_errors | int + 1 }} error(s),
+          the last in the task "{{ ansible_failed_task.name }}": {{ ansible_failed_result.msg | default('') }}
+      tags: [always]

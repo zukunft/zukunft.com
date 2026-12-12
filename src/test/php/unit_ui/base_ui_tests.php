@@ -672,7 +672,11 @@ class base_ui_tests
         $test_name = '... but without a tooltip only the link';
         $pin_no_tip = [array_key_first($pin) => array_merge($pin_fields, [words::TOOLTIP => ''])];
         $page_no_tip = $html->start_page($markers, $pin_no_tip, $texts, $lan_lst, languages::DEFAULT, $msg_ui);
-        $t->assert_text_not_contains($test_name, $page_no_tip, '</a>' . $html->br());
+        // only the pinned views, because the intro link of the welcome text is followed by a line break
+        $after_begin = explode($html::PINNED_VIEWS_BEGIN, $page_no_tip)[1] ?? '';
+        $pinned_no_tip = explode($html::PINNED_VIEWS_END, $after_begin)[0];
+        $t->assert_text_contains($test_name, $pinned_no_tip, '</a></p>');
+        $t->assert_text_not_contains($test_name, $pinned_no_tip, '</a>' . $html->br());
         // the search text of config.yaml up to the place of the search field above the search field
         $test_name = 'the start page has the search text of config.yaml';
         // e.g. a moved yaml key would else check an empty text

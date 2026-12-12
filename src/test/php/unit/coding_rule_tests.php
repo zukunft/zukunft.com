@@ -171,6 +171,11 @@ class coding_rule_tests
         . 'except in the system language, which shows the message id itself, and each document of the about page '
         . 'needs a translation with the same headings per level, which src/main/resources/translations/docs.csv names' . "\n\n";
     const string TRANSLATION_FINDINGS_NONE = 'no findings';
+    // the German names of the word "percent" for the tests of the translation checks of json_validation
+    const string TRL_NAME_DE = 'Prozent';
+    const string TRL_NAME_DE_OTHER = 'Prozentsatz';
+    // the English description of the word "percent", which each main language needs a translation of
+    const string TRL_DESCRIPTION = 'a number of hundredths';
     // word names for the tests of the joined word checks of json_validation
     const string WORD_HYPHEN = 'smoke-free';
     const string WORD_HYPHEN_PROPER = 'Guinea-Bissau';
@@ -619,6 +624,7 @@ class coding_rule_tests
         $this->json_mandatory_value_tests($t);
         $this->json_value_number_type_tests($t);
         $this->json_source_link_tests($t);
+        $this->json_translation_tests($t);
         $this->json_view_component_defined_tests($t);
         $this->json_section_covered_tests($t);
         $this->json_file_loaded_tests($t);
@@ -1401,6 +1407,108 @@ class coding_rule_tests
             }
         }
         $t->assert($test_name, implode(', ', $chk->source_link_conflicts($json_by_file)), '');
+    }
+
+    /**
+     * verify that the translation checks of json_validation list a translation that two files give differently or
+     * both, with the home file of the object, and a name that two objects have in one language, because the import
+     * refuses the name for the second object; the files are in import order, so the first is the home
+     *
+     * @param test_cleanup $t the test environment
+     * @return void
+     */
+    function json_translation_tests(test_cleanup $t): void
+    {
+        $chk = new json_validation();
+        $home = files::SYSTEM_VIEWS_FILE;
+        $later = files::BASE_VIEWS_FILE;
+        $pct_de = $this->word_de(words::PERCENT, self::TRL_NAME_DE);
+        $pct_de_other = $this->word_de(words::PERCENT, self::TRL_NAME_DE_OTHER);
+        $pct_only = [json_fields::NAME => words::PERCENT];
+
+        $test_name = 'a translation that two files give differently is listed';
+        $hits = $chk->translation_hits([
+            $home => [json_fields::WORDS => [$pct_de]],
+            $later => [json_fields::WORDS => [$pct_de_other]],
+        ]);
+        $t->assert($test_name, count($hits[json_validation::CHK_TRL_DIFF]), 1);
+        $test_name = 'a translation that two files give is listed with the home file of the object';
+        $hits = $chk->translation_hits([
+            $home => [json_fields::WORDS => [$pct_de]],
+            $later => [json_fields::WORDS => [$pct_de]],
+        ]);
+        $repeat_txt = implode(', ', $hits[json_validation::CHK_TRL_REPEAT]);
+        $t->assert_text_contains($test_name, $repeat_txt, json_validation::HOME_FILE_TEXT . $home);
+        // negative: e.g. the translation in the home file, which every other file repeats by the name only
+        $test_name = 'a translation that only one file gives is neither listed as differing nor as repeated';
+        $hits = $chk->translation_hits([
+            $home => [json_fields::WORDS => [$pct_de]],
+            $later => [json_fields::WORDS => [$pct_only]],
+        ]);
+        $diff_and_repeat = array_merge($hits[json_validation::CHK_TRL_DIFF], $hits[json_validation::CHK_TRL_REPEAT]);
+        $t->assert($test_name, $diff_and_repeat, []);
+
+        $test_name = 'two objects with the same name in a language are listed';
+        $fac_de = $this->word_de(words::FACTOR, self::TRL_NAME_DE);
+        $hits = $chk->translation_hits([$home => [json_fields::WORDS => [$pct_de, $fac_de]]]);
+        $t->assert($test_name, count($hits[json_validation::CHK_TRL_CLASH]), 1);
+        // e.g. the Italian "nucleare" of "nuclear" next to the word "nucleare" without translation
+        $test_name = '... also if the name of one object is its English name, because it has no translation';
+        $fac_pct = $this->word_de(words::FACTOR, words::PERCENT);
+        $hits = $chk->translation_hits([$home => [json_fields::WORDS => [$pct_only, $fac_pct]]]);
+        $t->assert($test_name, count($hits[json_validation::CHK_TRL_CLASH]), 1);
+        // negative: e.g. a source that keeps its citation in every language
+        $test_name = '... but not an object whose translation is its own English name';
+        $pct_pct = $this->word_de(words::PERCENT, words::PERCENT);
+        $hits = $chk->translation_hits([$home => [json_fields::WORDS => [$pct_pct, $fac_de]]]);
+        $t->assert($test_name, $hits[json_validation::CHK_TRL_CLASH], []);
+
+        // e.g. a word with only its German name misses the name in the other five main languages
+        $test_name = 'an object without a name in a main language is listed by its home file';
+        $hits = $chk->translation_hits([$home => [json_fields::WORDS => [$pct_de]]]);
+        $missing_txt = implode(', ', $hits[json_validation::CHK_TRL_MISSING]);
+        $t->assert_text_contains($test_name, $missing_txt, $home);
+        $test_name = '... also without a description in a main language if it has an English description';
+        $pct_all = $this->word_all_languages(words::PERCENT);
+        $pct_all_desc = $pct_all + [json_fields::DESCRIPTION => self::TRL_DESCRIPTION];
+        $hits = $chk->translation_hits([$home => [json_fields::WORDS => [$pct_all_desc]]]);
+        $t->assert($test_name, count($hits[json_validation::CHK_TRL_MISSING]), 1);
+        // negative: an object with a name in each main language and no description misses nothing
+        $test_name = '... but not an object with a name in each main language';
+        $hits = $chk->translation_hits([$home => [json_fields::WORDS => [$pct_all]]]);
+        $t->assert($test_name, $hits[json_validation::CHK_TRL_MISSING], []);
+        // negative: the name of a triple without an explicit name is generated in a language
+        $test_name = '... and not a triple without an explicit name and without a description';
+        $trp = [json_fields::EX_FROM => words::PERCENT, json_fields::EX_VERB => verbs::IS_NAME,
+            json_fields::EX_TO => words::FACTOR];
+        $hits = $chk->translation_hits([$home => [json_fields::TRIPLES => [$trp]]]);
+        $t->assert($test_name, $hits[json_validation::CHK_TRL_MISSING], []);
+    }
+
+    /**
+     * @param string $name the English name of the word e.g. "percent"
+     * @return array the json of the word with a name in each main language besides English e.g. "percent de"
+     */
+    private function word_all_languages(string $name): array
+    {
+        $trl = [];
+        foreach (languages::DATA_LANGUAGES as $lan) {
+            $trl[$lan] = [json_fields::NAME => $name . ' ' . $lan];
+        }
+        $result = [json_fields::NAME => $name, json_fields::TRANSLATIONS => $trl];
+        return $result;
+    }
+
+    /**
+     * @param string $name the English name of the word e.g. "percent"
+     * @param string $name_de the German name of the word e.g. "Prozent"
+     * @return array the json of the word with its German name
+     */
+    private function word_de(string $name, string $name_de): array
+    {
+        $trl = [language_codes::DE => [json_fields::NAME => $name_de]];
+        $result = [json_fields::NAME => $name, json_fields::TRANSLATIONS => $trl];
+        return $result;
     }
 
     /**
