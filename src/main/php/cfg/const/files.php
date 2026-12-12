@@ -79,6 +79,9 @@ class files
     const string DB_SETUP_PATH = self::DB_PATH . 'setup' . DIRECTORY_SEPARATOR;
     const string DB_SETUP_PG_PATH = self::DB_SETUP_PATH . 'postgres' . DIRECTORY_SEPARATOR;
     const string DB_SETUP_MYSQL_PATH = self::DB_SETUP_PATH . 'mysql' . DIRECTORY_SEPARATOR;
+    const string DB_SELECT_PATH = self::DB_PATH . 'select' . DIRECTORY_SEPARATOR;
+    const string DB_SELECT_PG_PATH = self::DB_SELECT_PATH . 'postgres' . DIRECTORY_SEPARATOR;
+    const string DB_SELECT_MYSQL_PATH = self::DB_SELECT_PATH . 'mysql' . DIRECTORY_SEPARATOR;
 
     // TODO Prio 2 make the csv file list based on the class name
     const string CODE_LINK_PATH = self::RESOURCE_PATH . 'db_code_links' . DIRECTORY_SEPARATOR;
@@ -123,6 +126,8 @@ class files
     const string DB_STRUCTURE_FILE = 'zukunft_structure' . self::SQL;
     const string DB_UPGRADE_POSTGRES = 'upgrade_postgres' . self::SQL;
     const string DB_UPGRADE_MYSQL = 'upgrade_mysql' . self::SQL;
+    // the sql functions of the program, which the setup drops with the tables (sql_db::drop_functions)
+    const string DB_FUNCTIONS_TO_DROP = 'functions_to_drop' . self::SQL;
 
 
     /*

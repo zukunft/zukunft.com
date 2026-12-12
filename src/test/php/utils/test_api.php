@@ -1180,9 +1180,12 @@ class test_api extends test_base
         }
 
         // remove the change time
+        $actual_file = $actual;
         if ($actual != null) {
-            $actual = $this->json_remove_volatile($actual, $ignore_id);
-            $actual = $this->json_remove_fields_only_to_ui($actual);
+            $actual_file = $this->json_remove_volatile($actual, $ignore_id);
+            // only the compare leaves out the fields that only the frontend gets e.g. the usage, because the ui tests
+            // read them e.g. from the type list cache, which is the expected file of the type lists
+            $actual = $this->json_remove_fields_only_to_ui($actual_file);
         }
         if ($expected != null) {
             $expected = $this->json_remove_volatile($expected, $ignore_id);
@@ -1196,14 +1199,14 @@ class test_api extends test_base
         }
         $path = test_paths::RESOURCE . self::API_PATH . DIRECTORY_SEPARATOR . $class_for_file
             . DIRECTORY_SEPARATOR . $file . self::JSON_EXT;
-        $this->write_api_actual_file($path, $actual);
+        $this->write_api_actual_file($path, $actual_file);
 
         if ($expected === null) {
             // an expected file that does not exist yet is created from the api answer if the auto
             // update of the test files is on, like a missing csv or html expected file, and the
             // missing file is reported, so that the created file is checked before it is committed
             if (test_files::AUTO_UPDATE_TEST_FILES and $this->api_json_usable($actual)) {
-                $this->update_path_file($path, library::json_for_humans($actual) . "\n");
+                $this->update_path_file($path, library::json_for_humans($actual_file) . "\n");
             }
             $result = $this->assert_true($class . ' API GET and the expected file ' . $file
                 . ' for ' . $class_for_file . ' exists', false);
@@ -1228,7 +1231,7 @@ class test_api extends test_base
                 // only the exact compare of a file may do this, because a "contains" file is a
                 // subset of the api answer on purpose and writing the answer would lose that
                 if (!$result and $from_file and test_files::AUTO_UPDATE_TEST_FILES and $this->api_json_usable($actual)) {
-                    $this->update_path_file($path, library::json_for_humans($actual) . "\n");
+                    $this->update_path_file($path, library::json_for_humans($actual_file) . "\n");
                 }
             }
         }

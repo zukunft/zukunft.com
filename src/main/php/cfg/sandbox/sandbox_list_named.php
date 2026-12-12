@@ -1181,27 +1181,16 @@ class sandbox_list_named extends sandbox_list
             $db_func_lst = $this->db_functions($msg, $imp, $class);
             if ($db_func_lst !== null) {
 
-                // get the sql functions that have not yet been created
-                $func_to_create = $ins_calls->sql_functions_missing($db_func_lst);
+                // the first object of a missing sql function creates it at its own place, so that the database
+                // ids do not depend on the functions that the database already has (log 2026-12-12_insert_order.md)
+                $ins_lst = $add_lst->sql_insert_in_order($sc, $ins_calls, $db_func_lst, $msg);
+                $imp->step_end($ins_lst->count());
 
-                // get the first object that have requested the missing function
-                $func_create_obj = clone $this;
-                $func_create_obj_names = $func_to_create->object_names();
-                $func_create_obj = $func_create_obj->select_by_name($func_create_obj_names, $msg);
-
-                // create the missing sql functions and add the first missing word
-                // the sql_message returned by exe carries the name to database id map of the inserted objects
-                $func_to_create = $func_create_obj->sql_insert($sc);
-                $sql_msg = $func_to_create->exe($msg, $class);
-                $imp->step_end($func_to_create->count());
-
-                // add the remaining missing words or triples
+                // add the missing words or triples
                 $step_time = $this->count() / $save_per_sec;
                 $imp->step_start(msg_id::ADD, $class, $add_lst->count(), $step_time);
-                $add_lst = $add_lst->filter_by_name($func_create_obj_names);
-                $ins_calls = $add_lst->sql_insert_call_with_par($sc, $msg);
-                // collect the database ids of the remaining inserted objects from the sql_message
-                $sql_msg->merge($ins_calls->exe($msg, $class));
+                // the sql_message returned by exe carries the name to database id map of the inserted objects
+                $sql_msg = $ins_lst->exe($msg, $class);
 
                 // TODO Prio 1 create a loop to add depending triples
                 // set the just added database id in this list by the object name
@@ -1287,6 +1276,8 @@ class sandbox_list_named extends sandbox_list
             if ($db_func_lst !== null) {
 
                 // get the sql functions that have not yet been created
+                // unlike the insert, the first object of a missing function is updated first, because the order of
+                // the updates gives no database id
                 $func_to_create = $upd_calls->sql_functions_missing($db_func_lst);
 
                 // get the first object that have requested the missing function
@@ -1409,6 +1400,45 @@ class sandbox_list_named extends sandbox_list
             }
         }
         return $sql_list;
+    }
+
+    /**
+     * the statements to insert the objects of this list in its order, so that the database ids follow the order of
+     * the list also in a new database, which has no sql function yet: the call of each object, but for the first
+     * object of a function that the database does not have the statement that creates the function and inserts it
+     *
+     * @param sql_creator $sc with the target db_type set
+     * @param sql_par_list $ins_calls the calls with the parameters that insert the objects of this list
+     * @param array $db_func_lst the names of the sql functions that the database has
+     * @param user_message $msg to report an object that is twice in the list of the objects that create a function
+     * @return sql_par_list the statements in the order of the objects of this list
+     */
+    function sql_insert_in_order(
+        sql_creator  $sc,
+        sql_par_list $ins_calls,
+        array        $db_func_lst,
+        user_message $msg
+    ): sql_par_list
+    {
+        $result = $ins_calls;
+        $func_to_create = $ins_calls->sql_functions_missing($db_func_lst);
+        if (!$func_to_create->is_empty()) {
+            // the statements that create the missing functions, each with the insert of its first object
+            $func_create_obj = $this->select_by_name($func_to_create->object_names(), $msg);
+            $creates = [];
+            foreach ($func_create_obj->sql_insert($sc)->lst as $qp) {
+                $creates[$qp->obj_name] = $qp;
+            }
+            $result = new sql_par_list();
+            foreach ($ins_calls->lst as $qp) {
+                if (array_key_exists($qp->obj_name, $creates)) {
+                    $result->add($creates[$qp->obj_name]);
+                } else {
+                    $result->add($qp);
+                }
+            }
+        }
+        return $result;
     }
 
     /**

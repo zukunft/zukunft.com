@@ -373,7 +373,8 @@ class a_selected_test extends all_unit_tests
         $ui_unit->load_dummy_cache_from_test_resources($msg_ui, file_get_contents(test_files::TYPE_LISTS_CACHE));
         // the sql formatter keeps the statement after two table headers out of the comment (result_index_mysql.sql)
         // and the markdown of a page keeps the space between two links e.g. of the unit CO2-eq kg
-        //new lib_tests()->run($this);
+        // and the type list cache of the ui tests keeps the usage and the ref text, which the compare leaves out
+        new lib_tests()->run($this);
         //new math_tests()->run($this);
         //new system_tests()->run($this);
         //new config_tests()->run($this);
@@ -441,7 +442,8 @@ class a_selected_test extends all_unit_tests
         //new figure_tests()->run($this);
         //new figure_list_tests()->run($this);
         new view_tests()->run($this);
-        //new view_list_tests()->run($this);
+        // the views inserted in the order of system_views.json also without any sql function in the database
+        new view_list_tests()->run($this);
         //new term_view_tests()->run($this);
         new component_tests()->run($this);
         //new component_list_tests()->run($this);
@@ -896,7 +898,9 @@ class a_selected_test extends all_unit_tests
             //new sys_log_write_tests()->run($this);
             //new db_cache_page_write_tests()->run($this);
             //new horizontal_write_tests()->run($this);
-            //$t_db->create_test_db_entries($this);
+            // like test.php, so that the cleanup check of a write test skips the test rows that it shares e.g. the
+            // test words of the formula write test; the cleanup at the end removes them
+            $t_db->create_test_db_entries($this);
 
             //new word_write_tests()->run($this);
             //new word_list_write_tests()->run($this);

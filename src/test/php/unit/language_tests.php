@@ -277,10 +277,10 @@ class language_tests
         $t->subheader($ts . 'major languages');
         $test_name = 'the major languages include a language of the menu e.g. Arabic';
         $major_lst = $sys->typ_lst->lan->major_languages();
-        $t->assert_true($test_name, array_key_exists(languages::REVERSE, $major_lst));
+        $t->assert_key_exists($test_name, languages::REVERSE, $major_lst);
         // negative: e.g. Hindi, which only the view of all languages lists, until its translation has started
         $test_name = '... but not a language without translation e.g. Hindi';
-        $t->assert_false($test_name, array_key_exists(languages::EXTRA, $major_lst));
+        $t->assert_key_not_exists($test_name, languages::EXTRA, $major_lst);
 
         $t->subheader($ts . 'ui');
         // the end of a link and of a list entry, which the expected texts below use
@@ -321,9 +321,9 @@ class language_tests
         // e.g. a language that the database has without its name in the language
         $test_name = 'a language without local name is linked by its English name e.g. Spanish';
         $api_json = $t_lan->list_without_local_name()->api_json_array([], $msg);
-        $ui_no_local = new language_list();
-        $ui_no_local->set_from_json_array($api_json, $msg_ui, ui_language::class);
-        $links_no_local = $ui_no_local->start_page_links();
+        $ui_lst = new language_list();
+        $ui_lst->set_from_json_array($api_json, $msg_ui, ui_language::class);
+        $links_no_local = $ui_lst->start_page_links();
         $es_url = html_base::start_page_url(languages::OFTEN);
         $es_link = '<a href="' . $es_url . '">' . languages::OFTEN_NAME . $a_end;
         $t->assert_text_contains($test_name, $links_no_local, $es_link);
@@ -339,9 +339,9 @@ class language_tests
         // not depend on it (coding.md)
         $test_name = 'the language menu is sorted by id e.g. English first also if the api answer starts with German';
         $api_json = $t_lan->list_reversed()->api_json_array([], $msg);
-        $ui_rev = new language_list();
-        $ui_rev->set_from_json_array($api_json, $msg_ui, ui_language::class);
-        $menu_rev = $ui_rev->select_list_item($url);
+        $ui_lst = new language_list();
+        $ui_lst->set_from_json_array($api_json, $msg_ui, ui_language::class);
+        $menu_rev = $ui_lst->select_list_item($url);
         $menu_entries = explode($li_end, $menu_rev);
         $first_entry = $menu_entries[0];
         $en_entry = url_var::LANGUAGE . url_var::EQ . languages::DEFAULT . '">' . languages::DEFAULT_LOCAL_NAME;
@@ -351,7 +351,7 @@ class language_tests
         $de_entry = url_var::LANGUAGE . url_var::EQ . languages::TRANSLATE . '"';
         $t->assert_text_not_contains($test_name, $first_entry, $de_entry);
         $test_name = 'the list of all languages is sorted by id e.g. English before German';
-        $links_rev = $ui_rev->start_page_links();
+        $links_rev = $ui_lst->start_page_links();
         $en_de = $html->list_item($en_link) . $html->list_item($de_link);
         $t->assert_text_contains($test_name, $links_rev, $en_de);
         // negative: not in the order of the api answer
@@ -359,7 +359,7 @@ class language_tests
         $de_en = $html->list_item($de_link) . $html->list_item($en_link);
         $t->assert_text_not_contains($test_name, $links_rev, $de_en);
         $test_name = 'a frontend type list sorted by id starts with the lowest id e.g. English';
-        $sorted = $ui_rev->sort_by_id();
+        $sorted = $ui_lst->sort_by_id();
         $first_name = $sorted[0]->name();
         $t->assert($test_name, $first_name, languages::DEFAULT_NAME);
         // negative: an empty list
@@ -369,22 +369,25 @@ class language_tests
         // e.g. German, which is translated (languages::MENU_LANGUAGES)
         $test_name = 'the language menu shows the languages of the menu e.g. German';
         $api_json = $t_lan->list_with_extra()->api_json_array([], $msg);
-        $ui_extra = new language_list();
-        $ui_extra->set_from_json_array($api_json, $msg_ui, ui_language::class);
-        $menu_extra = $ui_extra->select_list_item($url);
+        $ui_lst = new language_list();
+        $ui_lst->set_from_json_array($api_json, $msg_ui, ui_language::class);
+        $menu_extra = $ui_lst->select_list_item($url);
         $t->assert_text_contains($test_name, $menu_extra, $de_entry);
         // negative: e.g. Hindi, which the database has, but into which nothing is translated yet
         $test_name = '... but not a language without translation e.g. Hindi';
         $hi_entry = url_var::LANGUAGE . url_var::EQ . languages::EXTRA . '"';
         $t->assert_text_not_contains($test_name, $menu_extra, $hi_entry);
         $test_name = 'the list of all languages shows also a language without translation e.g. Hindi by its local name';
-        $links_extra = $ui_extra->start_page_links();
+        $links_extra = $ui_lst->start_page_links();
         $hi_url = html_base::start_page_url(languages::EXTRA);
         $hi_tag = '<a href="' . $hi_url . '" title="' . languages::EXTRA_NAME . '">';
         $hi_link = $hi_tag . languages::EXTRA_LOCAL_NAME . $a_end;
         $t->assert_text_contains($test_name, $links_extra, $hi_link);
         // e.g. to leave out the texts of the languages of a config value (ui_list::start_intro_text)
         $test_name = 'the frontend language list has the code ids of its languages';
+        $api_json = $t_lan->language_list()->api_json_array([], $msg);
+        $ui_lst = new language_list();
+        $ui_lst->set_from_json_array($api_json, $msg_ui, ui_language::class);
         $code_ids = $ui_lst->code_ids();
         $t->assert_contains($test_name, $code_ids, [languages::DEFAULT, languages::TRANSLATE]);
         $test_name = '... and an empty list has none';

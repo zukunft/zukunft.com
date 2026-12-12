@@ -47,9 +47,10 @@ About, the docs and the language switch with `q`
 **How the installation is tested:**
 
 - each fix is tested first with `test/test_part.php` and before its commit with `test/test.php` (developer)
-- a new database is the case that the development pod never has (finding 1), so a new pod is installed before the
-  next installation on zukunft.com: by `test.yml` with `zukunft_initial_install=true` on a local Debian 13 vm, or
-  cheaper by a `reset_db.php` that also drops the sql functions of the program (question of task 3)
+- a new database is the case that the development pod never has (finding 1), so `reset_db.php` drops also the sql
+  functions of the program (task 1) and every `test.php` starts with a new database; a new pod by `test.yml` with
+  `zukunft_initial_install=true` on a local Debian 13 vm would also test the packages, apache, the `.env` and the
+  ansible steps (question of task 3)
 - `test/test_installation.php` runs on the pod itself without a database change: the pinned ids and the rows with a
   code id compared with the database (e.g. "login is 12 Login not 11 Login"), the unit tests and the db read tests
   that need no test row, and at the end each fixed row that a test has changed (log `2026-12-12_installation_test.md`);
@@ -64,14 +65,23 @@ About, the docs and the language switch with `q`
 
 ### 1. the same ids on every new pod (finding 1, "## login page" and "## bug fixing" below)
 
+- done, to be confirmed by the next `reset_db.php` and `test_part.php` (log `2026-12-12_insert_order.md`)
 - tests first: the insert calls of a list keep the order of the list without any sql function in the database
   (positive: the Calculator stays the 16th view of `system_views.json`) and with all functions (negative: no object
   moves)
 - `sandbox_list_named::insert` inserts in the order of the list: the first object of a missing sql function creates
   the function at its own place, not before the others
-- a check at the end of the db setup that every view of `views::TEST_VIEW_IDS` has this id in the database, each
-  difference an internal error, so that the install counts it
+- left out, decision of the developer of 2026-12-12: a check at the end of the db setup that every view of
+  `views::TEST_VIEW_IDS` has this id, because `test_installation.php` compares the pinned ids and every row with a
+  code id at the end of every install, and with the reset without functions every `test.php` checks the order of a
+  new database
 - the development pod keeps its ids, so no `list.csv` and no snapshot should change
+- then, decision of the developer of 2026-12-12 (both, the order of the insert first): `sql_db::reset_db_core` drops
+  also the sql functions of the program, so that every `reset_db.php` and `test.php` starts with a new database like
+  a new pod and a moved id is named by `test_re_pin.php`, the pinned id checks and `test_installation.php`; with the
+  order of the insert fixed first no id changes; only the functions of the program are dropped, not e.g. those of
+  an extension in the schema `public`, for mariadb with `sql::DROP_MYSQL`; the reset gets slower by the creation of
+  the functions, which the next run shows
 
 ### 2. the log writer without fallback users (finding 2)
 
@@ -82,7 +92,7 @@ About, the docs and the language switch with `q`
 #### questions to the developer
 
 - the log writer takes the virtual system user `user::system()` like `sql_db::setup_db` (recommended, no database
-  read), or the backend and the frontend load the system users at their start (`load_system_users`)?
+  read), or the backend and the frontend load the system users at their start (`load_system_users`)? -> use a virtual system user for log write so that it still wirks without database
 - does `set_fallback_users` stay for `dev`? it hides the missing load in every local test
 
 ### 3. the check of a pod (`bin/pod_check.php`)
@@ -98,9 +108,9 @@ About, the docs and the language switch with `q`
 
 #### questions to the developer
 
-- a new pod before the next installation: a local Debian 13 vm for `test.yml`, or `sql_db::reset_db_core` drops the
-  sql functions too, so that every local reset is a new database (slower, because each function is created again),
-  or both?
+- a local Debian 13 vm for `test.yml` before the next installation too, for what a reset does not test: the
+  packages, apache, the `.env` and the ansible steps? (that `sql_db::reset_db_core` drops the sql functions too is
+  decided, see task 1)
 
 ### 4. no internal error text and no secret for the visitor (finding 3, "## login page" below)
 

@@ -47,6 +47,7 @@ include_once 'test_const.php';
 // load the main test class to get the test environment
 include_once TEST_PHP_PATH . 'test_app.php';
 
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 use Zukunft\ZukunftCom\test\php\const\files as test_files;
 
@@ -56,9 +57,6 @@ include_once test_paths::UTILS . 'test_base.php';
 // load the main test control class
 include_once test_paths::UTILS . 'all_tests.php';
 include_once test_paths::CREATE . 'test_db_load.php';
-
-use Zukunft\ZukunftCom\main\php\cfg\const\paths;
-
 include_once paths::MODEL_SYSTEM . 'job_runner.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\log_text\text_log_format;
@@ -89,14 +87,16 @@ if ($db_con->is_open()) {
 
     // the admin of the command line by its ip, the user that user::get finds, but without adding a missing one
     $start_usr = new user;
-    $start_usr->load_by_ip(users::SYSTEM_ADMIN_IP, $msg);
+    $admin_found = $start_usr->load_by_ip(users::SYSTEM_ADMIN_IP, $msg);
     $cac->set_user($start_usr);
 
     // check if the user is permitted (e.g. to exclude crawlers from doing stupid stuff)
-    if ($start_usr->id() <= 0) {
+    if (!$admin_found) {
         echo 'The system admin is missing, so the installation is not complete. ' . $msg->all_message_text() . "\n";
         $exit_code = job_runner::EXIT_ERROR;
     } else {
+        // the user of each query, as user::get sets it, so that the read tests read as in test.php
+        $db_con->usr_req = $start_usr;
         if ($start_usr->is_admin()) {
 
             // init tests

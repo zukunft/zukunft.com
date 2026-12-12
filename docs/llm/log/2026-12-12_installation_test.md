@@ -118,6 +118,24 @@ Decisions of the lead and the developer:
 - not tested: the exit code of `test_installation.php`, because the script needs a database; the developer sees it
   in the result line of the next install
 
+### Follow-up request of 2026-12-12 (the review of the uncommitted changes)
+
+"fix the issues 2 to 7" of the review; of this feature:
+
+- issue 3: `test_installation.php` loads the admin by `user::load_by_ip`, which, unlike `user::get`, does not set
+  the requesting user of the database connection (`sql_db::$usr_req`), so each query of the check takes the system
+  user (id 1) as its default user (`sql_db::set_class`, `sql_creator::set_class`) instead of the admin (id 2) of
+  `test.php`; and the branch is decided by the id instead of the bool of `load_by_ip`
+- issue 6: the `use` of `cfg\const\paths` and the include of `job_runner.php` are a fourth block between the
+  includes and the class `use` lines instead of being in the first and the second block
+
+Decisions of the lead:
+
+- the admin found decides by the bool of `load_by_ip`, and the found admin is set as the requesting user of the
+  connection like `user::get` does it, so that the read tests read as the same user as in `test.php`; still without
+  `user::get`, because it adds a missing admin, which is a write
+- not tested, like the exit code: the script needs a database
+
 ## Expected changes
 
 | # | change | files | result |
@@ -154,9 +172,13 @@ Decisions of the lead and the developer:
 | `deploy/ansible/roles/zukunft/tasks/main.yml` | the update of the pinned pages as the last task | the check of the installed pod as the last task of every run, its errors counted | follow-up: the check at the end of the install |
 | `test/test_installation.php` | no message without a database, exit code 0 without admin | a message without a database, `job_runner::EXIT_ERROR` if the check could not run | follow-up: the install counts a check that has not run |
 | `deploy/ansible/README.md`, `docs/llm/pending.md` ("How the installation is tested"), the comment in `unit_write/a_selected_test.php` | the update of the pinned pages as the last step | the check of the installed pod as the last step | follow-up: the docs of the install |
+| `test/test_installation.php` (the load of the admin) | the id decides, the requesting user of the connection not set | the bool of `load_by_ip` decides, the found admin is the requesting user of the connection | follow-up review issue 3 |
+| `test/test_installation.php` (the includes) | the `use` of `cfg\const\paths` and the include of `job_runner.php` between the includes and the class `use` lines | the `use` with the other path `use` lines, the include with the other includes | follow-up review issue 6 |
 
 ### Lessons learned
 
 - a new include takes the path const that `library::php_path_convert` gives for the namespace of the class, not
   any const of the same folder: `paths::DB` and `paths::MODEL_DB` name the same folder, but only the first passes
   `coding_rule_tests::php_include_tests`
+- follow-up: a replaced call is compared for every side effect, not only for its result: `user::get` also set the
+  requesting user of the connection, which `load_by_ip` does not

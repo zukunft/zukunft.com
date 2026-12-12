@@ -7770,6 +7770,7 @@
                 "description": "the system language, so each word must be unique for all users in this language",
                 "wiki_code": "en",
                 "local_name": "English",
+                "usage": 2000000000,
                 "wikimedia_code": "en"
             },
             {
@@ -7779,6 +7780,7 @@
                 "description": "the users can use this (and the other) languages to create its own namespace. So one user may use \"Zurich\" in US English for \"Kanton Zurich\" and another user may use \"Zurich\" in UK English for \"Zurich AG\".",
                 "wiki_code": "en",
                 "local_name": "US English",
+                "usage": 350000000,
                 "wikimedia_code": "en"
             },
             {
@@ -7788,6 +7790,7 @@
                 "description": "a translation to standard German",
                 "wiki_code": "de",
                 "local_name": "Deutsch",
+                "usage": 120000000,
                 "wikimedia_code": "de"
             },
             {
@@ -7797,6 +7800,7 @@
                 "description": "La lingua italiana è una lingua romanza della famiglia delle lingue indoeuropee, parlata principalmente in Italia e in Svizzera",
                 "wiki_code": "it",
                 "local_name": "Italiano",
+                "usage": 85000000,
                 "wikimedia_code": "it"
             },
             {
@@ -7806,6 +7810,7 @@
                 "description": "Le français est une langue indo-européenne de la famille des langues romanes dont les locuteurs sont appelés francophones",
                 "wiki_code": "fr",
                 "local_name": "Français",
+                "usage": 320000000,
                 "wikimedia_code": "fr"
             },
             {
@@ -7815,6 +7820,7 @@
                 "description": "El español o castellano es una lengua romance procedente del latín hablado, perteneciente a la familia de lenguas indoeuropeas",
                 "wiki_code": "es",
                 "local_name": "Español",
+                "usage": 500000000,
                 "wikimedia_code": "es"
             },
             {
@@ -7824,6 +7830,7 @@
                 "description": "漢語又稱中文 是源自东亚的一类分析语，为汉民族的母语",
                 "wiki_code": "zh",
                 "local_name": "漢語",
+                "usage": 1300000000,
                 "wikimedia_code": "zh"
             },
             {
@@ -7833,6 +7840,7 @@
                 "description": "ٱللُّغَةُ ٱلْعَرَبِيَّة هي أكثر اللغات السامية تحدثًا، وإحدى أكثر اللغات انتشاراً في العالم، يتحدثها أكثر من 467 مليون نسمة.",
                 "wiki_code": "ar",
                 "local_name": "العربية",
+                "usage": 380000000,
                 "wikimedia_code": "ar"
             },
             {
@@ -7842,6 +7850,7 @@
                 "description": "",
                 "wiki_code": "hi",
                 "local_name": "हिन्दी",
+                "usage": 611000000,
                 "wikimedia_code": "hi"
             },
             {
@@ -7851,6 +7860,7 @@
                 "description": "",
                 "wiki_code": "bn",
                 "local_name": "বাংলা",
+                "usage": 274000000,
                 "wikimedia_code": "bn"
             },
             {
@@ -7860,6 +7870,7 @@
                 "description": "",
                 "wiki_code": "pt",
                 "local_name": "Português",
+                "usage": 269000000,
                 "wikimedia_code": "pt"
             },
             {
@@ -7869,6 +7880,7 @@
                 "description": "",
                 "wiki_code": "id",
                 "local_name": "Bahasa Indonesia",
+                "usage": 255000000,
                 "wikimedia_code": "id"
             },
             {
@@ -7878,6 +7890,7 @@
                 "description": "",
                 "wiki_code": "ur",
                 "local_name": "اردو",
+                "usage": 246000000,
                 "wikimedia_code": "ur"
             },
             {
@@ -7887,6 +7900,7 @@
                 "description": "",
                 "wiki_code": "ru",
                 "local_name": "Русский",
+                "usage": 210000000,
                 "wikimedia_code": "ru"
             },
             {
@@ -7896,6 +7910,7 @@
                 "description": "",
                 "wiki_code": "ja",
                 "local_name": "日本語",
+                "usage": 126000000,
                 "wikimedia_code": "ja"
             },
             {
@@ -7905,6 +7920,7 @@
                 "description": "",
                 "wiki_code": "pcm",
                 "local_name": "Naijá",
+                "usage": 121000000,
                 "wikimedia_code": "pcm"
             },
             {
@@ -7914,6 +7930,7 @@
                 "description": "",
                 "wiki_code": "arz",
                 "local_name": "مصرى",
+                "usage": 118000000,
                 "wikimedia_code": "arz"
             },
             {
@@ -7923,6 +7940,7 @@
                 "description": "",
                 "wiki_code": "mr",
                 "local_name": "मराठी",
+                "usage": 99000000,
                 "wikimedia_code": "mr"
             },
             {
@@ -7932,6 +7950,7 @@
                 "description": "",
                 "wiki_code": "vi",
                 "local_name": "Tiếng Việt",
+                "usage": 97000000,
                 "wikimedia_code": "vi"
             },
             {
@@ -7941,6 +7960,7 @@
                 "description": "",
                 "wiki_code": "te",
                 "local_name": "తెలుగు",
+                "usage": 96000000,
                 "wikimedia_code": "te"
             },
             {
@@ -7950,6 +7970,7 @@
                 "description": "",
                 "wiki_code": "sw",
                 "local_name": "Kiswahili",
+                "usage": 95000000,
                 "wikimedia_code": "sw"
             },
             {
@@ -7959,6 +7980,7 @@
                 "description": "",
                 "wiki_code": "ha",
                 "local_name": "Hausa",
+                "usage": 94000000,
                 "wikimedia_code": "ha"
             },
             {
@@ -7968,6 +7990,7 @@
                 "description": "",
                 "wiki_code": "tr",
                 "local_name": "Türkçe",
+                "usage": 94000000,
                 "wikimedia_code": "tr"
             },
             {
@@ -7977,6 +8000,7 @@
                 "description": "",
                 "wiki_code": "pnb",
                 "local_name": "پنجابی",
+                "usage": 90000000,
                 "wikimedia_code": "pnb"
             },
             {
@@ -7986,6 +8010,7 @@
                 "description": "",
                 "wiki_code": "tl",
                 "local_name": "Tagalog",
+                "usage": 87000000,
                 "wikimedia_code": "tl"
             },
             {
@@ -7995,6 +8020,7 @@
                 "description": "",
                 "wiki_code": "ta",
                 "local_name": "தமிழ்",
+                "usage": 86000000,
                 "wikimedia_code": "ta"
             },
             {
@@ -8004,6 +8030,7 @@
                 "description": "",
                 "wiki_code": "zh-yue",
                 "local_name": "粵語",
+                "usage": 86000000,
                 "wikimedia_code": "zh-yue"
             },
             {
@@ -8013,6 +8040,7 @@
                 "description": "",
                 "wiki_code": "wuu",
                 "local_name": "吴语",
+                "usage": 83000000,
                 "wikimedia_code": "wuu"
             },
             {
@@ -8022,6 +8050,7 @@
                 "description": "",
                 "wiki_code": "fa",
                 "local_name": "فارسی",
+                "usage": 82000000,
                 "wikimedia_code": "fa"
             },
             {
@@ -8031,6 +8060,7 @@
                 "description": "",
                 "wiki_code": "ko",
                 "local_name": "한국어",
+                "usage": 82000000,
                 "wikimedia_code": "ko"
             },
             {
@@ -8040,6 +8070,7 @@
                 "description": "",
                 "wiki_code": "am",
                 "local_name": "አማርኛ",
+                "usage": 78000000,
                 "wikimedia_code": "am"
             },
             {
@@ -8049,6 +8080,7 @@
                 "description": "",
                 "wiki_code": "th",
                 "local_name": "ไทย",
+                "usage": 71000000,
                 "wikimedia_code": "th"
             },
             {
@@ -8058,6 +8090,7 @@
                 "description": "",
                 "wiki_code": "jv",
                 "local_name": "Jawa",
+                "usage": 69000000,
                 "wikimedia_code": "jv"
             },
             {
@@ -8067,6 +8100,7 @@
                 "description": "",
                 "wiki_code": "gu",
                 "local_name": "ગુજરાતી",
+                "usage": 62000000,
                 "wikimedia_code": "gu"
             },
             {
@@ -8076,6 +8110,7 @@
                 "description": "",
                 "wiki_code": "kn",
                 "local_name": "ಕನ್ನಡ",
+                "usage": 59000000,
                 "wikimedia_code": "kn"
             },
             {
@@ -8085,6 +8120,7 @@
                 "description": "",
                 "wiki_code": "yo",
                 "local_name": "Yorùbá",
+                "usage": 53000000,
                 "wikimedia_code": "yo"
             },
             {
@@ -8094,6 +8130,7 @@
                 "description": "",
                 "wiki_code": "bh",
                 "local_name": "भोजपुरी",
+                "usage": 53000000,
                 "wikimedia_code": "bh"
             },
             {
@@ -8103,6 +8140,7 @@
                 "description": "",
                 "wiki_code": "pl",
                 "local_name": "Polski",
+                "usage": 39700000,
                 "wikimedia_code": "pl"
             },
             {
@@ -8112,6 +8150,7 @@
                 "description": "",
                 "wiki_code": "uk",
                 "local_name": "Українська",
+                "usage": 32600000,
                 "wikimedia_code": "uk"
             },
             {
@@ -8121,6 +8160,7 @@
                 "description": "",
                 "wiki_code": "ro",
                 "local_name": "Română",
+                "usage": 28000000,
                 "wikimedia_code": "ro"
             },
             {
@@ -8130,6 +8170,7 @@
                 "description": "",
                 "wiki_code": "nl",
                 "local_name": "Nederlands",
+                "usage": 24000000,
                 "wikimedia_code": "nl"
             },
             {
@@ -8139,6 +8180,7 @@
                 "description": "",
                 "wiki_code": "az",
                 "local_name": "Azərbaycanca",
+                "usage": 23000000,
                 "wikimedia_code": "az"
             },
             {
@@ -8148,6 +8190,7 @@
                 "description": "",
                 "wiki_code": "ku",
                 "local_name": "Kurdî",
+                "usage": 21000000,
                 "wikimedia_code": "ku"
             },
             {
@@ -8157,6 +8200,7 @@
                 "description": "",
                 "wiki_code": "el",
                 "local_name": "Ελληνικά",
+                "usage": 15000000,
                 "wikimedia_code": "el"
             },
             {
@@ -8166,6 +8210,7 @@
                 "description": "",
                 "wiki_code": "bar",
                 "local_name": "Boarisch",
+                "usage": 14100000,
                 "wikimedia_code": "bar"
             },
             {
@@ -8175,6 +8220,7 @@
                 "description": "",
                 "wiki_code": "sv",
                 "local_name": "Svenska",
+                "usage": 13280000,
                 "wikimedia_code": "sv"
             },
             {
@@ -8184,6 +8230,7 @@
                 "description": "",
                 "wiki_code": "hu",
                 "local_name": "Magyar",
+                "usage": 13000000,
                 "wikimedia_code": "hu"
             },
             {
@@ -8193,6 +8240,7 @@
                 "description": "",
                 "wiki_code": "kk",
                 "local_name": "Қазақша",
+                "usage": 12900000,
                 "wikimedia_code": "kk"
             },
             {
@@ -8202,6 +8250,7 @@
                 "description": "",
                 "wiki_code": "cs",
                 "local_name": "Čeština",
+                "usage": 10700000,
                 "wikimedia_code": "cs"
             },
             {
@@ -8211,6 +8260,7 @@
                 "description": "",
                 "wiki_code": "ca",
                 "local_name": "Català",
+                "usage": 10000000,
                 "wikimedia_code": "ca"
             },
             {
@@ -8220,6 +8270,7 @@
                 "description": "",
                 "wiki_code": "als",
                 "local_name": "Alemannisch",
+                "usage": 10000000,
                 "wikimedia_code": "als"
             },
             {
@@ -8229,6 +8280,7 @@
                 "description": "",
                 "wiki_code": "bg",
                 "local_name": "Български",
+                "usage": 9000000,
                 "wikimedia_code": "bg"
             },
             {
@@ -8238,6 +8290,7 @@
                 "description": "",
                 "wiki_code": "sr",
                 "local_name": "Српски / srpski",
+                "usage": 9000000,
                 "wikimedia_code": "sr"
             },
             {
@@ -8247,6 +8300,7 @@
                 "description": "",
                 "wiki_code": "be",
                 "local_name": "Беларуская",
+                "usage": 7600000,
                 "wikimedia_code": "be"
             },
             {
@@ -8256,6 +8310,7 @@
                 "description": "",
                 "wiki_code": "nap",
                 "local_name": "Napulitano",
+                "usage": 7500000,
                 "wikimedia_code": "nap"
             },
             {
@@ -8265,6 +8320,7 @@
                 "description": "",
                 "wiki_code": "hr",
                 "local_name": "Hrvatski",
+                "usage": 7000000,
                 "wikimedia_code": "hr"
             },
             {
@@ -8274,6 +8330,7 @@
                 "description": "",
                 "wiki_code": "sq",
                 "local_name": "Shqip",
+                "usage": 6200000,
                 "wikimedia_code": "sq"
             },
             {
@@ -8283,6 +8340,7 @@
                 "description": "",
                 "wiki_code": "sk",
                 "local_name": "Slovenčina",
+                "usage": 6000000,
                 "wikimedia_code": "sk"
             },
             {
@@ -8292,6 +8350,7 @@
                 "description": "",
                 "wiki_code": "da",
                 "local_name": "Dansk",
+                "usage": 5621380,
                 "wikimedia_code": "da"
             },
             {
@@ -8301,6 +8360,7 @@
                 "description": "",
                 "wiki_code": "fi",
                 "local_name": "Suomi",
+                "usage": 5413380,
                 "wikimedia_code": "fi"
             },
             {
@@ -8310,6 +8370,7 @@
                 "description": "",
                 "wiki_code": "no",
                 "local_name": "Norsk",
+                "usage": 5200000,
                 "wikimedia_code": "no"
             },
             {
@@ -8319,6 +8380,7 @@
                 "description": "",
                 "wiki_code": "tt",
                 "local_name": "Татарча / tatarça",
+                "usage": 5200000,
                 "wikimedia_code": "tt"
             },
             {
@@ -8328,6 +8390,7 @@
                 "description": "",
                 "wiki_code": "nds",
                 "local_name": "Plattdüütsch",
+                "usage": 5000000,
                 "wikimedia_code": "nds"
             },
             {
@@ -8337,6 +8400,7 @@
                 "description": "",
                 "wiki_code": "scn",
                 "local_name": "Sicilianu",
+                "usage": 4700000,
                 "wikimedia_code": "scn"
             },
             {
@@ -8346,6 +8410,7 @@
                 "description": "",
                 "wiki_code": "lt",
                 "local_name": "Lietuvių",
+                "usage": 4000000,
                 "wikimedia_code": "lt"
             },
             {
@@ -8355,6 +8420,7 @@
                 "description": "",
                 "wiki_code": "lmo",
                 "local_name": "Lombard",
+                "usage": 3900000,
                 "wikimedia_code": "lmo"
             },
             {
@@ -8364,6 +8430,7 @@
                 "description": "",
                 "wiki_code": "vec",
                 "local_name": "Vèneto",
+                "usage": 3800000,
                 "wikimedia_code": "vec"
             },
             {
@@ -8373,6 +8440,7 @@
                 "description": "",
                 "wiki_code": "ka",
                 "local_name": "ქართული",
+                "usage": 3700000,
                 "wikimedia_code": "ka"
             },
             {
@@ -8382,6 +8450,7 @@
                 "description": "",
                 "wiki_code": "bs",
                 "local_name": "Bosanski",
+                "usage": 3500000,
                 "wikimedia_code": "bs"
             },
             {
@@ -8391,6 +8460,7 @@
                 "description": "",
                 "wiki_code": "diq",
                 "local_name": "Zazaki",
+                "usage": 3500000,
                 "wikimedia_code": "diq"
             },
             {
@@ -8400,6 +8470,7 @@
                 "description": "",
                 "wiki_code": "hy",
                 "local_name": "Հայերեն",
+                "usage": 3406668,
                 "wikimedia_code": "hy"
             },
             {
@@ -8409,6 +8480,7 @@
                 "description": "",
                 "wiki_code": "gl",
                 "local_name": "Galego",
+                "usage": 2400000,
                 "wikimedia_code": "gl"
             },
             {
@@ -8418,6 +8490,7 @@
                 "description": "",
                 "wiki_code": "sl",
                 "local_name": "Slovenščina",
+                "usage": 2400000,
                 "wikimedia_code": "sl"
             },
             {
@@ -8427,6 +8500,7 @@
                 "description": "",
                 "wiki_code": "ga",
                 "local_name": "Gaeilge",
+                "usage": 2000000,
                 "wikimedia_code": "ga"
             },
             {
@@ -8436,6 +8510,7 @@
                 "description": "",
                 "wiki_code": "mk",
                 "local_name": "Македонски",
+                "usage": 2000000,
                 "wikimedia_code": "mk"
             },
             {
@@ -8445,6 +8520,7 @@
                 "description": "",
                 "wiki_code": "pms",
                 "local_name": "Piemontèis",
+                "usage": 2000000,
                 "wikimedia_code": "pms"
             },
             {
@@ -8454,6 +8530,7 @@
                 "description": "",
                 "wiki_code": "lv",
                 "local_name": "Latviešu",
+                "usage": 1750000,
                 "wikimedia_code": "lv"
             },
             {
@@ -8463,6 +8540,7 @@
                 "description": "",
                 "wiki_code": "kbd",
                 "local_name": "Адыгэбзэ",
+                "usage": 1600000,
                 "wikimedia_code": "kbd"
             },
             {
@@ -8472,6 +8550,7 @@
                 "description": "",
                 "wiki_code": "li",
                 "local_name": "Limburgs",
+                "usage": 1600000,
                 "wikimedia_code": "li"
             },
             {
@@ -8481,6 +8560,7 @@
                 "description": "",
                 "wiki_code": "ce",
                 "local_name": "Нохчийн",
+                "usage": 1400000,
                 "wikimedia_code": "ce"
             },
             {
@@ -8490,6 +8570,7 @@
                 "description": "",
                 "wiki_code": "sc",
                 "local_name": "Sardu",
+                "usage": 1350000,
                 "wikimedia_code": "sc"
             },
             {
@@ -8499,6 +8580,7 @@
                 "description": "",
                 "wiki_code": "et",
                 "local_name": "Eesti",
+                "usage": 1251770,
                 "wikimedia_code": "et"
             },
             {
@@ -8508,6 +8590,7 @@
                 "description": "",
                 "wiki_code": "ba",
                 "local_name": "Башҡортса",
+                "usage": 1221000,
                 "wikimedia_code": "ba"
             },
             {
@@ -8517,6 +8600,7 @@
                 "description": "",
                 "wiki_code": "cv",
                 "local_name": "Чӑвашла",
+                "usage": 1100000,
                 "wikimedia_code": "cv"
             },
             {
@@ -8526,6 +8610,7 @@
                 "description": "",
                 "wiki_code": "pfl",
                 "local_name": "Pälzisch",
+                "usage": 1000000,
                 "wikimedia_code": "pfl"
             },
             {
@@ -8535,6 +8620,7 @@
                 "description": "",
                 "wiki_code": "yi",
                 "local_name": "ייִדיש",
+                "usage": 1000000,
                 "wikimedia_code": "yi"
             },
             {
@@ -8544,6 +8630,7 @@
                 "description": "",
                 "wiki_code": "ksh",
                 "local_name": "Ripoarisch",
+                "usage": 900000,
                 "wikimedia_code": "ksh"
             },
             {
@@ -8553,6 +8640,7 @@
                 "description": "",
                 "wiki_code": "fy",
                 "local_name": "Frysk",
+                "usage": 845100,
                 "wikimedia_code": "fy"
             },
             {
@@ -8562,6 +8650,7 @@
                 "description": "",
                 "wiki_code": "pnt",
                 "local_name": "Ποντιακά",
+                "usage": 778000,
                 "wikimedia_code": "pnt"
             },
             {
@@ -8571,6 +8660,7 @@
                 "description": "",
                 "wiki_code": "av",
                 "local_name": "Авар",
+                "usage": 766500,
                 "wikimedia_code": "av"
             },
             {
@@ -8580,6 +8670,7 @@
                 "description": "",
                 "wiki_code": "eu",
                 "local_name": "Euskara",
+                "usage": 750000,
                 "wikimedia_code": "eu"
             },
             {
@@ -8589,6 +8680,7 @@
                 "description": "",
                 "wiki_code": "cy",
                 "local_name": "Cymraeg",
+                "usage": 750000,
                 "wikimedia_code": "cy"
             },
             {
@@ -8598,6 +8690,7 @@
                 "description": "",
                 "wiki_code": "pcd",
                 "local_name": "Picard",
+                "usage": 700000,
                 "wikimedia_code": "pcd"
             },
             {
@@ -8607,6 +8700,7 @@
                 "description": "",
                 "wiki_code": "ast",
                 "local_name": "Asturianu",
+                "usage": 641502,
                 "wikimedia_code": "ast"
             },
             {
@@ -8616,6 +8710,7 @@
                 "description": "",
                 "wiki_code": "lez",
                 "local_name": "Лезги",
+                "usage": 633610,
                 "wikimedia_code": "lez"
             },
             {
@@ -8625,6 +8720,7 @@
                 "description": "",
                 "wiki_code": "rue",
                 "local_name": "Русиньскый",
+                "usage": 610000,
                 "wikimedia_code": "rue"
             },
             {
@@ -8634,6 +8730,7 @@
                 "description": "",
                 "wiki_code": "fur",
                 "local_name": "Furlan",
+                "usage": 600000,
                 "wikimedia_code": "fur"
             },
             {
@@ -8643,6 +8740,7 @@
                 "description": "",
                 "wiki_code": "wa",
                 "local_name": "Walon",
+                "usage": 600000,
                 "wikimedia_code": "wa"
             },
             {
@@ -8652,6 +8750,7 @@
                 "description": "",
                 "wiki_code": "crh",
                 "local_name": "Qırımtatarca",
+                "usage": 580000,
                 "wikimedia_code": "crh"
             },
             {
@@ -8661,6 +8760,7 @@
                 "description": "",
                 "wiki_code": "ady",
                 "local_name": "Адыгабзэ",
+                "usage": 575900,
                 "wikimedia_code": "ady"
             },
             {
@@ -8670,6 +8770,7 @@
                 "description": "",
                 "wiki_code": "mt",
                 "local_name": "Malti",
+                "usage": 570000,
                 "wikimedia_code": "mt"
             },
             {
@@ -8679,6 +8780,7 @@
                 "description": "",
                 "wiki_code": "oc",
                 "local_name": "Occitan",
+                "usage": 542000,
                 "wikimedia_code": "oc"
             },
             {
@@ -8688,6 +8790,7 @@
                 "description": "",
                 "wiki_code": "szl",
                 "local_name": "Ślůnski",
+                "usage": 522000,
                 "wikimedia_code": "szl"
             },
             {
@@ -8697,6 +8800,7 @@
                 "description": "",
                 "wiki_code": "lij",
                 "local_name": "Ligure",
+                "usage": 500000,
                 "wikimedia_code": "lij"
             },
             {
@@ -8706,6 +8810,7 @@
                 "description": "",
                 "wiki_code": "mhr",
                 "local_name": "Олык марий",
+                "usage": 482000,
                 "wikimedia_code": "mhr"
             },
             {
@@ -8715,6 +8820,7 @@
                 "description": "",
                 "wiki_code": "os",
                 "local_name": "Ирон",
+                "usage": 450000,
                 "wikimedia_code": "os"
             },
             {
@@ -8724,6 +8830,7 @@
                 "description": "",
                 "wiki_code": "xal",
                 "local_name": "Хальмг",
+                "usage": 431800,
                 "wikimedia_code": "xal"
             },
             {
@@ -8733,6 +8840,7 @@
                 "description": "",
                 "wiki_code": "lb",
                 "local_name": "Lëtzebuergesch",
+                "usage": 391200,
                 "wikimedia_code": "lb"
             },
             {
@@ -8742,6 +8850,7 @@
                 "description": "",
                 "wiki_code": "xmf",
                 "local_name": "მარგალური",
+                "usage": 345530,
                 "wikimedia_code": "xmf"
             },
             {
@@ -8751,6 +8860,7 @@
                 "description": "",
                 "wiki_code": "udm",
                 "local_name": "Удмурт",
+                "usage": 340000,
                 "wikimedia_code": "udm"
             },
             {
@@ -8760,6 +8870,7 @@
                 "description": "",
                 "wiki_code": "is",
                 "local_name": "Íslenska",
+                "usage": 330000,
                 "wikimedia_code": "is"
             },
             {
@@ -8769,6 +8880,7 @@
                 "description": "",
                 "wiki_code": "inh",
                 "local_name": "ГӀалгӀай",
+                "usage": 322900,
                 "wikimedia_code": "inh"
             },
             {
@@ -8778,6 +8890,7 @@
                 "description": "",
                 "wiki_code": "lad",
                 "local_name": "Ladino",
+                "usage": 320000,
                 "wikimedia_code": "lad"
             },
             {
@@ -8787,6 +8900,7 @@
                 "description": "",
                 "wiki_code": "krc",
                 "local_name": "Къарачай-малкъар",
+                "usage": 310400,
                 "wikimedia_code": "krc"
             },
             {
@@ -8796,6 +8910,7 @@
                 "description": "",
                 "wiki_code": "",
                 "local_name": "Crnogorski / црногорски",
+                "usage": 240700,
                 "wikimedia_code": ""
             },
             {
@@ -8805,6 +8920,7 @@
                 "description": "",
                 "wiki_code": "ab",
                 "local_name": "Аԥсшәа",
+                "usage": 235000,
                 "wikimedia_code": "ab"
             },
             {
@@ -8814,6 +8930,7 @@
                 "description": "",
                 "wiki_code": "frp",
                 "local_name": "Arpetan",
+                "usage": 227000,
                 "wikimedia_code": "frp"
             },
             {
@@ -8823,6 +8940,7 @@
                 "description": "",
                 "wiki_code": "kv",
                 "local_name": "Коми",
+                "usage": 220000,
                 "wikimedia_code": "kv"
             },
             {
@@ -8832,6 +8950,7 @@
                 "description": "",
                 "wiki_code": "zea",
                 "local_name": "Zeêuws",
+                "usage": 220000,
                 "wikimedia_code": "zea"
             },
             {
@@ -8841,6 +8960,7 @@
                 "description": "",
                 "wiki_code": "br",
                 "local_name": "Brezhoneg",
+                "usage": 206000,
                 "wikimedia_code": "br"
             },
             {
@@ -8850,6 +8970,7 @@
                 "description": "",
                 "wiki_code": "ext",
                 "local_name": "Estremeñu",
+                "usage": 200000,
                 "wikimedia_code": "ext"
             },
             {
@@ -8859,6 +8980,7 @@
                 "description": "",
                 "wiki_code": "lbe",
                 "local_name": "Лакку",
+                "usage": 154820,
                 "wikimedia_code": "lbe"
             },
             {
@@ -8868,6 +8990,7 @@
                 "description": "",
                 "wiki_code": "co",
                 "local_name": "Corsu",
+                "usage": 151000,
                 "wikimedia_code": "co"
             },
             {
@@ -8877,6 +9000,7 @@
                 "description": "",
                 "wiki_code": "gag",
                 "local_name": "Gagauz",
+                "usage": 148720,
                 "wikimedia_code": "gag"
             },
             {
@@ -8886,6 +9010,7 @@
                 "description": "",
                 "wiki_code": "myv",
                 "local_name": "Эрзянь",
+                "usage": 120000,
                 "wikimedia_code": "myv"
             },
             {
@@ -8895,6 +9020,7 @@
                 "description": "",
                 "wiki_code": "roa-rup",
                 "local_name": "Armãneashti",
+                "usage": 114000,
                 "wikimedia_code": "roa-rup"
             },
             {
@@ -8904,6 +9030,7 @@
                 "description": "",
                 "wiki_code": "sco",
                 "local_name": "Scots",
+                "usage": 110000,
                 "wikimedia_code": "sco"
             },
             {
@@ -8913,6 +9040,7 @@
                 "description": "",
                 "wiki_code": "csb",
                 "local_name": "Kaszëbsczi",
+                "usage": 108000,
                 "wikimedia_code": "csb"
             },
             {
@@ -8922,6 +9050,7 @@
                 "description": "",
                 "wiki_code": "rm",
                 "local_name": "Rumantsch",
+                "usage": 104000,
                 "wikimedia_code": "rm"
             },
             {
@@ -8931,6 +9060,7 @@
                 "description": "",
                 "wiki_code": "nrm",
                 "local_name": "Nouormand",
+                "usage": 100000,
                 "wikimedia_code": "nrm"
             },
             {
@@ -8940,6 +9070,7 @@
                 "description": "",
                 "wiki_code": "fiu-vro",
                 "local_name": "Võro",
+                "usage": 87000,
                 "wikimedia_code": "fiu-vro"
             },
             {
@@ -8949,6 +9080,7 @@
                 "description": "",
                 "wiki_code": "fo",
                 "local_name": "Føroyskt",
+                "usage": 69150,
                 "wikimedia_code": "fo"
             },
             {
@@ -8958,6 +9090,7 @@
                 "description": "",
                 "wiki_code": "gd",
                 "local_name": "Gàidhlig",
+                "usage": 60130,
                 "wikimedia_code": "gd"
             },
             {
@@ -8967,6 +9100,7 @@
                 "description": "",
                 "wiki_code": "an",
                 "local_name": "Aragonés",
+                "usage": 55000,
                 "wikimedia_code": "an"
             },
             {
@@ -8976,6 +9110,7 @@
                 "description": "",
                 "wiki_code": "lld",
                 "local_name": "Ladin",
+                "usage": 41129,
                 "wikimedia_code": "lld"
             },
             {
@@ -8985,6 +9120,7 @@
                 "description": "",
                 "wiki_code": "mrj",
                 "local_name": "Кырык мары",
+                "usage": 30000,
                 "wikimedia_code": "mrj"
             },
             {
@@ -8994,6 +9130,7 @@
                 "description": "",
                 "wiki_code": "se",
                 "local_name": "Davvisámegiella",
+                "usage": 25700,
                 "wikimedia_code": "se"
             },
             {
@@ -9003,6 +9140,7 @@
                 "description": "",
                 "wiki_code": "mwl",
                 "local_name": "Mirandés",
+                "usage": 15000,
                 "wikimedia_code": "mwl"
             },
             {
@@ -9012,6 +9150,7 @@
                 "description": "",
                 "wiki_code": "hsb",
                 "local_name": "Hornjoserbsce",
+                "usage": 13300,
                 "wikimedia_code": "hsb"
             },
             {
@@ -9021,6 +9160,7 @@
                 "description": "",
                 "wiki_code": "frr",
                 "local_name": "Nordfriisk",
+                "usage": 10000,
                 "wikimedia_code": "frr"
             },
             {
@@ -9030,6 +9170,7 @@
                 "description": "",
                 "wiki_code": "dsb",
                 "local_name": "Dolnoserbski",
+                "usage": 6670,
                 "wikimedia_code": "dsb"
             },
             {
@@ -9039,6 +9180,7 @@
                 "description": "",
                 "wiki_code": "gv",
                 "local_name": "Gaelg",
+                "usage": 2300,
                 "wikimedia_code": "gv"
             },
             {
@@ -9048,6 +9190,7 @@
                 "description": "",
                 "wiki_code": "mdf",
                 "local_name": "Мокшень",
+                "usage": 2025,
                 "wikimedia_code": "mdf"
             },
             {
@@ -9057,6 +9200,7 @@
                 "description": "",
                 "wiki_code": "stq",
                 "local_name": "Seeltersk",
+                "usage": 2000,
                 "wikimedia_code": "stq"
             },
             {
@@ -9066,6 +9210,7 @@
                 "description": "",
                 "wiki_code": "vep",
                 "local_name": "Vepsän kel’",
+                "usage": 1640,
                 "wikimedia_code": "vep"
             },
             {
@@ -9075,6 +9220,7 @@
                 "description": "",
                 "wiki_code": "kw",
                 "local_name": "Kernowek",
+                "usage": 563,
                 "wikimedia_code": "kw"
             },
             {
@@ -9084,6 +9230,7 @@
                 "description": "",
                 "wiki_code": "",
                 "local_name": "Līvõ kēļ",
+                "usage": 210,
                 "wikimedia_code": ""
             },
             {
@@ -9093,6 +9240,7 @@
                 "description": "",
                 "wiki_code": "la",
                 "local_name": "Latina",
+                "usage": 100,
                 "wikimedia_code": "la"
             }
         ],
@@ -9189,6 +9337,7 @@
                 "reverse": null,
                 "rev_plural": null,
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 1
             },
@@ -9200,6 +9349,7 @@
                 "reverse": "are",
                 "rev_plural": "are",
                 "name_in_formula": "of all",
+                "usage": null,
                 "impact": null,
                 "id": 2
             },
@@ -9211,6 +9361,7 @@
                 "reverse": "contains",
                 "rev_plural": "contain",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 3
             },
@@ -9222,6 +9373,7 @@
                 "reverse": "has the kind",
                 "rev_plural": "have the kinds",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 4
             },
@@ -9233,6 +9385,7 @@
                 "reverse": "is named",
                 "rev_plural": "are named",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 5
             },
@@ -9244,6 +9397,7 @@
                 "reverse": "",
                 "rev_plural": "",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 6
             },
@@ -9255,6 +9409,7 @@
                 "reverse": "contains",
                 "rev_plural": "can contain",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 7
             },
@@ -9266,6 +9421,7 @@
                 "reverse": "can be differentiated by",
                 "rev_plural": "can be differentiated by",
                 "name_in_formula": "differentiator",
+                "usage": null,
                 "impact": null,
                 "id": 8
             },
@@ -9277,6 +9433,7 @@
                 "reverse": "is grouped by",
                 "rev_plural": "are grouped by",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 9
             },
@@ -9288,6 +9445,7 @@
                 "reverse": "of",
                 "rev_plural": "of",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 10
             },
@@ -9299,6 +9457,7 @@
                 "reverse": "",
                 "rev_plural": "",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 11
             },
@@ -9310,6 +9469,7 @@
                 "reverse": "and",
                 "rev_plural": "and",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 12
             },
@@ -9321,6 +9481,7 @@
                 "reverse": "",
                 "rev_plural": "",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 13
             },
@@ -9332,6 +9493,7 @@
                 "reverse": "distribute to",
                 "rev_plural": "distribute to",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 14
             },
@@ -9343,6 +9505,7 @@
                 "reverse": "",
                 "rev_plural": "",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 15
             },
@@ -9354,6 +9517,7 @@
                 "reverse": "",
                 "rev_plural": "",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 16
             },
@@ -9365,6 +9529,7 @@
                 "reverse": "",
                 "rev_plural": "",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 17
             },
@@ -9376,6 +9541,7 @@
                 "reverse": "can have symbol",
                 "rev_plural": "can have symbols",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 18
             },
@@ -9387,6 +9553,7 @@
                 "reverse": "is alias of",
                 "rev_plural": "are aliases of",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 19
             },
@@ -9398,6 +9565,7 @@
                 "reverse": "has acronym",
                 "rev_plural": "have acronyms",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 20
             },
@@ -9409,6 +9577,7 @@
                 "reverse": "has the ambiguous symbol",
                 "rev_plural": "have the ambiguous symbol",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 21
             },
@@ -9420,6 +9589,7 @@
                 "reverse": "can be",
                 "rev_plural": "can be",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 22
             },
@@ -9431,6 +9601,7 @@
                 "reverse": "is used for",
                 "rev_plural": "are used for",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 23
             },
@@ -9442,6 +9613,7 @@
                 "reverse": null,
                 "rev_plural": null,
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 24
             },
@@ -9453,6 +9625,7 @@
                 "reverse": null,
                 "rev_plural": null,
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 25
             },
@@ -9464,6 +9637,7 @@
                 "reverse": null,
                 "rev_plural": null,
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 26
             },
@@ -9475,6 +9649,7 @@
                 "reverse": "",
                 "rev_plural": "",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 27
             },
@@ -9486,6 +9661,7 @@
                 "reverse": "times",
                 "rev_plural": "times",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 28
             },
@@ -9497,6 +9673,7 @@
                 "reverse": "has the measure type",
                 "rev_plural": "have the measure type",
                 "name_in_formula": "measure type",
+                "usage": null,
                 "impact": null,
                 "id": 29
             },
@@ -9508,6 +9685,7 @@
                 "reverse": "is scaling for",
                 "rev_plural": "are scaling for",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 30
             },
@@ -9519,6 +9697,7 @@
                 "reverse": "is weight of",
                 "rev_plural": "are weights of",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 31
             },
@@ -9530,6 +9709,7 @@
                 "reverse": "has the expected",
                 "rev_plural": "have the expected",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 32
             },
@@ -9541,6 +9721,7 @@
                 "reverse": "is followed by",
                 "rev_plural": "are followed by",
                 "name_in_formula": "follower",
+                "usage": null,
                 "impact": null,
                 "id": 33
             },
@@ -9552,6 +9733,7 @@
                 "reverse": "is explained by column",
                 "rev_plural": "are explained by columns",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 34
             },
@@ -9563,6 +9745,7 @@
                 "reverse": "is main column before",
                 "rev_plural": "are main columns before",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 35
             },
@@ -9574,6 +9757,7 @@
                 "reverse": "is sort phrases for",
                 "rev_plural": "are sort phrases for",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 36
             },
@@ -9585,6 +9769,7 @@
                 "reverse": "has the default time jump",
                 "rev_plural": "have the default time jump",
                 "name_in_formula": "time jump",
+                "usage": null,
                 "impact": null,
                 "id": 37
             },
@@ -9596,6 +9781,7 @@
                 "reverse": null,
                 "rev_plural": null,
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 38
             },
@@ -9607,6 +9793,7 @@
                 "reverse": "can be caused by",
                 "rev_plural": "can be caused by",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 39
             },
@@ -9618,6 +9805,7 @@
                 "reverse": "is influenced by",
                 "rev_plural": "are influenced by",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 40
             },
@@ -9629,6 +9817,7 @@
                 "reverse": "is reduced by",
                 "rev_plural": "are reduced by",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 41
             },
@@ -9640,6 +9829,7 @@
                 "reverse": "is limited by",
                 "rev_plural": "are limited by",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 42
             },
@@ -9651,6 +9841,7 @@
                 "reverse": "is enabled by",
                 "rev_plural": "are enabled by",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 43
             },
@@ -9662,6 +9853,7 @@
                 "reverse": "is increased by",
                 "rev_plural": "are increased by",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 44
             },
@@ -9673,6 +9865,7 @@
                 "reverse": "competes with",
                 "rev_plural": "compete with",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 45
             },
@@ -9684,6 +9877,7 @@
                 "reverse": "is aimed to be triggered by",
                 "rev_plural": "are aimed to be triggered by",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 46
             },
@@ -9695,6 +9889,7 @@
                 "reverse": "has a barrier lowered by",
                 "rev_plural": "have a barrier lowered by",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 47
             },
@@ -9706,6 +9901,7 @@
                 "reverse": "can be used by",
                 "rev_plural": "can be used by",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 48
             },
@@ -9717,6 +9913,7 @@
                 "reverse": "is used by",
                 "rev_plural": "are used by",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 49
             },
@@ -9728,6 +9925,7 @@
                 "reverse": "uses",
                 "rev_plural": "use",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 50
             },
@@ -9739,6 +9937,7 @@
                 "reverse": "uses",
                 "rev_plural": "use",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 51
             },
@@ -9750,6 +9949,7 @@
                 "reverse": "is issued by",
                 "rev_plural": "are issued by",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 52
             },
@@ -9761,6 +9961,7 @@
                 "reverse": "can make",
                 "rev_plural": "can make",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 53
             },
@@ -9772,6 +9973,7 @@
                 "reverse": "can pack",
                 "rev_plural": "can pack",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 54
             },
@@ -9783,6 +9985,7 @@
                 "reverse": "is supported by",
                 "rev_plural": "are supported by",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 55
             },
@@ -9794,6 +9997,7 @@
                 "reverse": "is explained by",
                 "rev_plural": "are explained by",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 56
             },
@@ -9805,6 +10009,7 @@
                 "reverse": "is refined by",
                 "rev_plural": "are refined by",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 57
             },
@@ -9816,6 +10021,7 @@
                 "reverse": "is evidenced by",
                 "rev_plural": "are evidenced by",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 58
             },
@@ -9827,6 +10033,7 @@
                 "reverse": "is analogous to",
                 "rev_plural": "are analogous to",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 59
             },
@@ -9838,6 +10045,7 @@
                 "reverse": "has the single attempt",
                 "rev_plural": "have the single attempts",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 60
             },
@@ -9849,6 +10057,7 @@
                 "reverse": null,
                 "rev_plural": null,
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 61
             },
@@ -9860,6 +10069,7 @@
                 "reverse": "is alternatively followed by",
                 "rev_plural": "are alternatively followed by",
                 "name_in_formula": null,
+                "usage": null,
                 "impact": null,
                 "id": 62
             }
@@ -31289,6 +31499,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -31298,6 +31509,7 @@
                     "name": "US dollar",
                     "description": "The United States dollar (symbol: $; currency code: USD) is the official currency of the United States and several other countries. It is the world's primary reserve currency and the most-traded currency on the foreign exchange market. The dollar is divided into 100 cents.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -31324,6 +31536,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -31333,6 +31546,7 @@
                     "name": "Pound (sterling)",
                     "description": "Pound sterling (symbol: £; currency code: GBP) is the official currency of the United Kingdom and several British overseas territories and Crown Dependencies. It is the oldest currency still in continuous use and the fourth most-traded currency on the foreign exchange market. One pound is divided into 100 pence.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -31360,6 +31574,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -31369,6 +31584,7 @@
                     "name": "Japanese yen",
                     "description": "The Japanese yen (symbol: ¥; currency code: JPY) is the official currency of Japan, issued by the Bank of Japan. It is the third most-traded currency in the world after the US dollar and the euro, and serves as a major global reserve currency.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -31383,6 +31599,7 @@
                     "name": "¥ / 元",
                     "description": "The yuan sign (¥) and the Chinese character 元, both used as symbols for the renminbi.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -31394,6 +31611,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -31418,6 +31636,7 @@
                     "name": "¥ / 円",
                     "description": "The yen sign (¥) and the Japanese kanji 円, both used as symbols for the Japanese yen.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -31429,6 +31648,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -31438,6 +31658,7 @@
                     "name": "Japanese yen",
                     "description": "The Japanese yen (symbol: ¥; currency code: JPY) is the official currency of Japan, issued by the Bank of Japan. It is the third most-traded currency in the world after the US dollar and the euro, and serves as a major global reserve currency.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -31464,6 +31685,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -31473,6 +31695,7 @@
                     "name": "Thai baht",
                     "description": "The Thai baht (symbol: ฿; currency code: THB) is the official currency of Thailand. It is divided into 100 satang and is issued by the Bank of Thailand. The baht traces its origins to a traditional unit of weight used for measuring silver.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -31487,6 +31710,7 @@
                     "name": "₩ / 원",
                     "description": "The won sign (₩) and the Korean hangul 원, both used as symbols for the South Korean won.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -31498,6 +31722,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -31507,6 +31732,7 @@
                     "name": "South Korean won",
                     "description": "The South Korean won (symbol: ₩; currency code: KRW) is the official currency of South Korea. It is issued by the Bank of Korea. Although a subunit called the jeon exists in theory (1/100 of a won), it is not used in everyday transactions due to its negligible value.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -31533,6 +31759,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -31542,6 +31769,7 @@
                     "name": "Israeli new shekel",
                     "description": "The Israeli new shekel (symbol: ₪; currency code: ILS) is the official currency of Israel and is also used in the Palestinian territories. It is divided into 100 agorot (singular: agora) and is issued by the Bank of Israel. It replaced the old shekel in 1985.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -31568,6 +31796,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -31604,6 +31833,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -31613,6 +31843,7 @@
                     "name": "Philippine peso",
                     "description": "The Philippine peso (symbol: ₱; currency code: PHP) is the official currency of the Philippines. It is divided into 100 sentimos (also called centavos) and is issued by the Bangko Sentral ng Pilipinas. The peso symbol ₱ was officially adopted in 1967.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -31639,6 +31870,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -31648,6 +31880,7 @@
                     "name": "Indian rupee",
                     "description": "The Indian rupee (symbol: ₹; currency code: INR) is the official currency of India. It is divided into 100 paise (singular: paisa) and is issued by the Reserve Bank of India. The rupee symbol ₹ was officially adopted in 2010.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -31674,6 +31907,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -31683,6 +31917,7 @@
                     "name": "Turkish lira",
                     "description": "The Turkish lira (symbol: ₺; currency code: TRY) is the official currency of Turkey and Northern Cyprus. It is divided into 100 kuruş and is issued by the Central Bank of the Republic of Turkey. The current lira replaced the old lira in 2005 at a ratio of 1,000,000 old lira to 1 new lira.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -31709,6 +31944,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -31718,6 +31954,7 @@
                     "name": "Russian ruble",
                     "description": "The Russian ruble (symbol: ₽; currency code: RUB) is the official currency of the Russian Federation. It is divided into 100 kopecks and is issued by the Central Bank of Russia. The ruble is one of the world's oldest national currencies, with origins traced to the 13th century.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -31744,6 +31981,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -31753,6 +31991,7 @@
                     "name": "A Theory of Justice, revised edition",
                     "description": "the revised edition of 1999 of the book by John Rawls, first published by the Belknap Press of Harvard University Press in 1971",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -31779,6 +32018,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -31788,6 +32028,7 @@
                     "name": "A Theory of Justice, revised edition",
                     "description": "the revised edition of 1999 of the book by John Rawls, first published by the Belknap Press of Harvard University Press in 1971",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -31814,6 +32055,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -31850,6 +32092,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -31886,6 +32129,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -31895,6 +32139,7 @@
                     "name": "Australian dollar",
                     "description": "The Australian dollar (symbol: $ or A$; currency code: AUD) is the official currency of the Commonwealth of Australia, including its external territories, as well as the independent Pacific states of Kiribati, Nauru, and Tuvalu. It is divided into 100 cents and was introduced in 1966, replacing the Australian pound.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -31922,6 +32167,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -31958,6 +32204,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -31967,6 +32214,7 @@
                     "name": "UAE dirham",
                     "description": "The United Arab Emirates dirham (symbol: د.إ; currency code: AED) is the official currency of the United Arab Emirates. It is divided into 100 fils and is issued by the Central Bank of the United Arab Emirates. It has been pegged to the US dollar since 1997.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -32239,6 +32487,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -32248,6 +32497,7 @@
                     "name": "artificial intelligence",
                     "description": "Artificial intelligence is the capability of computational systems to perform tasks typically associated with human intelligence, such as learning, reasoning and decision-making.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -32274,6 +32524,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -32310,6 +32561,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -32319,6 +32571,7 @@
                     "name": "year (duration unit)",
                     "description": "the year as the unit of a duration e.g. the lifetime of a PV system or the payback time, in contrast to a year as a period of time",
                     "type_id": 2,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -32345,6 +32598,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -32354,6 +32608,7 @@
                     "name": "Argentine peso",
                     "description": "The Argentine peso (symbol: $ or ARG$; currency code: ARS) is the official currency of Argentina. It is divided into 100 centavos and is issued by the Central Bank of Argentina (Banco Central de la República Argentina). It is one of the most volatile major currencies, having been subject to repeated devaluations.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -32380,6 +32635,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -32389,6 +32645,7 @@
                     "name": "Argentine peso",
                     "description": "The Argentine peso (symbol: $ or ARG$; currency code: ARS) is the official currency of Argentina. It is divided into 100 centavos and is issued by the Central Bank of Argentina (Banco Central de la República Argentina). It is one of the most volatile major currencies, having been subject to repeated devaluations.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -32415,6 +32672,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -32424,6 +32682,7 @@
                     "name": "Australian dollar",
                     "description": "The Australian dollar (symbol: $ or A$; currency code: AUD) is the official currency of the Commonwealth of Australia, including its external territories, as well as the independent Pacific states of Kiribati, Nauru, and Tuvalu. It is divided into 100 cents and was introduced in 1966, replacing the Australian pound.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -32451,6 +32710,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -32489,6 +32749,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -32526,6 +32787,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -32535,6 +32797,7 @@
                     "name": "Bulgarian lev",
                     "description": "The Bulgarian lev (currency code: BGN) is the official currency of Bulgaria. It is divided into 100 stotinki and is issued by the Bulgarian National Bank. The lev has been pegged to the euro since 1999 as part of a currency board arrangement.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -32561,6 +32824,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -32570,6 +32834,7 @@
                     "name": "Bahraini dinar",
                     "description": "The Bahraini dinar (symbol: .د.ب; currency code: BHD) is the official currency of Bahrain. It is divided into 1,000 fils and is issued by the Central Bank of Bahrain. The dinar has been pegged to the US dollar since 2001 at a rate of approximately 0.376 BHD per USD.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -32596,6 +32861,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -32633,6 +32899,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -32671,6 +32938,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -32708,6 +32976,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -32717,6 +32986,7 @@
                     "name": "Brazilian real",
                     "description": "The Brazilian real (symbol: R$; currency code: BRL) is the official currency of Brazil. It is divided into 100 centavos and is issued by the Banco Central do Brasil. The current real was introduced in 1994 as part of the Plano Real economic stabilisation program.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -32743,6 +33013,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -32752,6 +33023,7 @@
                     "name": "Canadian dollar",
                     "description": "The Canadian dollar (symbol: $ or C$; currency code: CAD) is the official currency of Canada. It is issued by the Bank of Canada and is one of the world's most-traded currencies. The Canadian dollar is divided into 100 cents and is often regarded as a commodity currency due to Canada's substantial natural-resource exports.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -32778,6 +33050,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -32787,6 +33060,7 @@
                     "name": "Canadian dollar",
                     "description": "The Canadian dollar (symbol: $ or C$; currency code: CAD) is the official currency of Canada. It is issued by the Bank of Canada and is one of the world's most-traded currencies. The Canadian dollar is divided into 100 cents and is often regarded as a commodity currency due to Canada's substantial natural-resource exports.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -32814,6 +33088,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -32851,6 +33126,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -32860,6 +33136,7 @@
                     "name": "Nestlé registered share",
                     "description": "the registered share of Nestlé S.A.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -32886,6 +33163,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -32895,6 +33173,7 @@
                     "name": "Swiss franc",
                     "description": "The Swiss franc (symbol: Fr. or CHF; currency code: CHF) is the official currency and legal tender of Switzerland and Liechtenstein, and is also used in the Italian exclave of Campione d'Italia. Issued by the Swiss National Bank, it is widely regarded as a safe-haven currency due to Switzerland's political stability and low inflation.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -32921,6 +33200,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -32930,6 +33210,7 @@
                     "name": "Chilean peso",
                     "description": "The Chilean peso (symbol: $ or CLP$; currency code: CLP) is the official currency of Chile. It is issued by the Central Bank of Chile. The peso is divided in theory into 100 centavos, but centavos are no longer used due to their negligible value.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -33198,6 +33479,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -33207,6 +33489,7 @@
                     "name": "Chilean peso",
                     "description": "The Chilean peso (symbol: $ or CLP$; currency code: CLP) is the official currency of Chile. It is issued by the Central Bank of Chile. The peso is divided in theory into 100 centavos, but centavos are no longer used due to their negligible value.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -33234,6 +33517,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -33271,6 +33555,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -33307,6 +33592,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -33316,6 +33602,7 @@
                     "name": "Colombian peso",
                     "description": "The Colombian peso (symbol: $ or COL$; currency code: COP) is the official currency of Colombia. It is divided into 100 centavos and is issued by the Banco de la República. Centavos are no longer used in practice due to their negligible value.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -33342,6 +33629,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -33351,6 +33639,7 @@
                     "name": "Colombian peso",
                     "description": "The Colombian peso (symbol: $ or COL$; currency code: COP) is the official currency of Colombia. It is divided into 100 centavos and is issued by the Banco de la República. Centavos are no longer used in practice due to their negligible value.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -33378,6 +33667,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -33416,6 +33706,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -33453,6 +33744,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -33462,6 +33754,7 @@
                     "name": "Czech koruna",
                     "description": "The Czech koruna (symbol: Kč; currency code: CZK) is the official currency of the Czech Republic. It is divided into 100 haléř (singular: haléř), although hellers are no longer in circulation. It is issued by the Czech National Bank. The word 'koruna' means 'crown'.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -33488,6 +33781,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -33497,6 +33791,7 @@
                     "name": "Mercedes-Benz Group share",
                     "description": "the registered share of Mercedes-Benz Group AG",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -33523,6 +33818,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -33532,6 +33828,7 @@
                     "name": "Danish krone",
                     "description": "The Danish krone (symbol: kr; currency code: DKK) is the official currency of Denmark, Greenland, and the Faroe Islands. It is divided into 100 øre and is issued by Danmarks Nationalbank. The krone is pegged to the euro through the European Exchange Rate Mechanism II.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -33559,6 +33856,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -33597,6 +33895,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -33634,6 +33933,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -33673,6 +33973,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -33683,6 +33984,7 @@
                     "name": "Euler's number",
                     "description": "The number e is a mathematical constant approximately equal to 2.71828 that is the base of the natural logarithm and exponential function.",
                     "type_id": 20,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -33709,6 +34011,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -33745,6 +34048,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -33754,6 +34058,7 @@
                     "name": "Hungarian forint",
                     "description": "The Hungarian forint (symbol: Ft; currency code: HUF) is the official currency of Hungary. It was historically divided into 100 fillér, although fillér coins are no longer in use. It is issued by the Hungarian National Bank (Magyar Nemzeti Bank).",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -33781,6 +34086,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -33818,6 +34124,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -33827,6 +34134,7 @@
                     "name": "Pound (sterling)",
                     "description": "Pound sterling (symbol: £; currency code: GBP) is the official currency of the United Kingdom and several British overseas territories and Crown Dependencies. It is the oldest currency still in continuous use and the fourth most-traded currency on the foreign exchange market. One pound is divided into 100 pence.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -33853,6 +34161,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -33862,6 +34171,7 @@
                     "name": "gross domestic product",
                     "description": "total market value of goods and services produced",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -33889,6 +34199,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -34170,6 +34481,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -34208,6 +34520,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -34246,6 +34559,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -34256,6 +34570,7 @@
                     "name": "gigawatt hour",
                     "description": "A gigawatt hour is a unit of energy equal to 1000 megawatt hours, e.g. used for the annual production of a power plant.",
                     "type_id": 2,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -34283,6 +34598,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -34321,6 +34637,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -34359,6 +34676,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -34397,6 +34715,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -34406,6 +34725,7 @@
                     "name": "variance high (system)",
                     "description": "keyword for the upper bound of the variance of a value; the width of the range is defined by the file that states it",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -34432,6 +34752,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -34441,6 +34762,7 @@
                     "name": "Hong Kong dollar",
                     "description": "The Hong Kong dollar (symbol: HK$; currency code: HKD) is the official currency of Hong Kong. It is divided into 100 cents and has been pegged to the United States dollar since 1983 at a rate of approximately 7.80 HKD per USD. It is issued by three commercial note-issuing banks under the authority of the Hong Kong Monetary Authority.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -34467,6 +34789,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -34476,6 +34799,7 @@
                     "name": "Hong Kong dollar",
                     "description": "The Hong Kong dollar (symbol: HK$; currency code: HKD) is the official currency of Hong Kong. It is divided into 100 cents and has been pegged to the United States dollar since 1983 at a rate of approximately 7.80 HKD per USD. It is issued by three commercial note-issuing banks under the authority of the Hong Kong Monetary Authority.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -34502,6 +34826,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -34511,6 +34836,7 @@
                     "name": "happy time points",
                     "description": "To measure the \"happy points\" ask the person how happy he feels let's say on a scale from 1 (least happy) to 10 (most happy). If you sum the number of happy points over a period, you get the \"happy time points\".",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -34537,6 +34863,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -34546,6 +34873,7 @@
                     "name": "Hungarian forint",
                     "description": "The Hungarian forint (symbol: Ft; currency code: HUF) is the official currency of Hungary. It was historically divided into 100 fillér, although fillér coins are no longer in use. It is issued by the Hungarian National Bank (Magyar Nemzeti Bank).",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -34573,6 +34901,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -34611,6 +34940,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -34648,6 +34978,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -34657,6 +34988,7 @@
                     "name": "Indonesian rupiah",
                     "description": "The Indonesian rupiah (symbol: Rp; currency code: IDR) is the official currency of Indonesia. It is issued by Bank Indonesia, the central bank. The rupiah is one of the most heavily denominated currencies in the world, with banknotes commonly ranging up to 100,000 rupiah.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -34683,6 +35015,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -34692,6 +35025,7 @@
                     "name": "Israeli new shekel",
                     "description": "The Israeli new shekel (symbol: ₪; currency code: ILS) is the official currency of Israel and is also used in the Palestinian territories. It is divided into 100 agorot (singular: agora) and is issued by the Bank of Israel. It replaced the old shekel in 1985.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -34718,6 +35052,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -34727,6 +35062,7 @@
                     "name": "Indian rupee",
                     "description": "The Indian rupee (symbol: ₹; currency code: INR) is the official currency of India. It is divided into 100 paise (singular: paisa) and is issued by the Reserve Bank of India. The rupee symbol ₹ was officially adopted in 2010.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -34753,6 +35089,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -34790,6 +35127,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -34799,6 +35137,7 @@
                     "name": "Japanese yen",
                     "description": "The Japanese yen (symbol: ¥; currency code: JPY) is the official currency of Japan, issued by the Bank of Japan. It is the third most-traded currency in the world after the US dollar and the euro, and serves as a major global reserve currency.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -34826,6 +35165,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -34864,6 +35204,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -35163,6 +35504,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -35172,6 +35514,7 @@
                     "name": "Czech koruna",
                     "description": "The Czech koruna (symbol: Kč; currency code: CZK) is the official currency of the Czech Republic. It is divided into 100 haléř (singular: haléř), although hellers are no longer in circulation. It is issued by the Czech National Bank. The word 'koruna' means 'crown'.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -35199,6 +35542,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -35237,6 +35581,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -35275,6 +35620,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -35313,6 +35659,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -35323,6 +35670,7 @@
                     "name": "square kilometre",
                     "description": "A square kilometre is a unit of area equal to the area of a square with sides of one kilometre, which is 100 hectares.",
                     "type_id": 2,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -35350,6 +35698,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -35387,6 +35736,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -35396,6 +35746,7 @@
                     "name": "Danish krone",
                     "description": "The Danish krone (symbol: kr; currency code: DKK) is the official currency of Denmark, Greenland, and the Faroe Islands. It is divided into 100 øre and is issued by Danmarks Nationalbank. The krone is pegged to the euro through the European Exchange Rate Mechanism II.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -35422,6 +35773,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -35431,6 +35783,7 @@
                     "name": "Norwegian krone",
                     "description": "The Norwegian krone (symbol: kr; currency code: NOK) is the official currency of Norway and its dependent territories. It is divided into 100 øre and is issued by Norges Bank, the central bank of Norway. The plural form in Norwegian is kroner.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -35457,6 +35810,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -35466,6 +35820,7 @@
                     "name": "Swedish krona",
                     "description": "The Swedish krona (symbol: kr; currency code: SEK) is the official currency of Sweden. It is divided into 100 öre and is issued by the Sveriges Riksbank, the central bank of Sweden. The plural form in Swedish is kronor.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -35492,6 +35847,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -35501,6 +35857,7 @@
                     "name": "South Korean won",
                     "description": "The South Korean won (symbol: ₩; currency code: KRW) is the official currency of South Korea. It is issued by the Bank of Korea. Although a subunit called the jeon exists in theory (1/100 of a won), it is not used in everyday transactions due to its negligible value.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -35528,6 +35885,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -35566,6 +35924,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -35604,6 +35963,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -35614,6 +35974,7 @@
                     "name": "kilowatt hour",
                     "description": "A kilowatt hour is a unit of energy equal to 1000 watt hours or 3.6 megajoules, the unit of most electricity bills.",
                     "type_id": 2,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -35641,6 +36002,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -35678,6 +36040,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -35687,6 +36050,7 @@
                     "name": "Romanian leu",
                     "description": "The Romanian leu (symbol: L; currency code: RON) is the official currency of Romania. It is divided into 100 bani (singular: ban) and is issued by the National Bank of Romania. The word 'leu' is Romanian for 'lion'. The current leu was introduced in 2005 to replace the old leu at a ratio of 10,000 to 1.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -35714,6 +36078,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -35752,6 +36117,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -35761,6 +36127,7 @@
                     "name": "variance low (system)",
                     "description": "keyword for the lower bound of the variance of a value; the width of the range is defined by the file that states it",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -35788,6 +36155,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -35826,6 +36194,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -35864,6 +36233,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -35874,6 +36244,7 @@
                     "name": "square metre",
                     "description": "The square metre is the unit of area in the International System of Units (SI). It is the area of a square with sides measuring one metre in length.",
                     "type_id": 2,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -36166,6 +36537,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -36176,6 +36548,7 @@
                     "name": "cubic metre",
                     "description": "The cubic metre is the unit of volume in the International System of Units (SI). It is the volume of a cube with edges measuring one metre in length.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -36203,6 +36576,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -36240,6 +36614,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -36278,6 +36653,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -36316,6 +36692,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -36354,6 +36731,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -36392,6 +36770,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -36422,6 +36801,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -36432,6 +36812,7 @@
                     "name": "metre per second",
                     "description": "The metre per second is the SI unit of both speed and velocity, representing the distance of one metre covered in one second.",
                     "type_id": 2,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -36459,6 +36840,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -36497,6 +36879,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -36535,6 +36918,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -36545,6 +36929,7 @@
                     "name": "megawatt hour",
                     "description": "A megawatt hour is a unit of energy equal to 1000 kilowatt hours, e.g. used for the price of electricity on the wholesale market.",
                     "type_id": 2,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -36572,6 +36957,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -36609,6 +36995,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -36618,6 +37005,7 @@
                     "name": "Mexican peso",
                     "description": "The Mexican peso (symbol: $ or MX$; currency code: MXN) is the official currency of Mexico. It is divided into 100 centavos and is issued by the Banco de México. The peso is one of the most-traded currencies in Latin America and serves as a common proxy for emerging-market sentiment.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -36644,6 +37032,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -36653,6 +37042,7 @@
                     "name": "Mexican peso",
                     "description": "The Mexican peso (symbol: $ or MX$; currency code: MXN) is the official currency of Mexico. It is divided into 100 centavos and is issued by the Banco de México. The peso is one of the most-traded currencies in Latin America and serves as a common proxy for emerging-market sentiment.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -36679,6 +37069,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -36688,6 +37079,7 @@
                     "name": "Malaysian ringgit",
                     "description": "The Malaysian ringgit (symbol: RM; currency code: MYR) is the official currency of Malaysia. It is divided into 100 sen and is issued by Bank Negara Malaysia, the country's central bank. The word 'ringgit' originally meant 'jagged' in Malay, referring to the milled edges of Spanish silver dollars used in colonial-era trade.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -36714,6 +37106,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -36723,6 +37116,7 @@
                     "name": "Norwegian krone",
                     "description": "The Norwegian krone (symbol: kr; currency code: NOK) is the official currency of Norway and its dependent territories. It is divided into 100 øre and is issued by Norges Bank, the central bank of Norway. The plural form in Norwegian is kroner.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -36749,6 +37143,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -36758,6 +37153,7 @@
                     "name": "New Taiwan dollar",
                     "description": "The New Taiwan dollar (symbol: NT$; currency code: TWD) is the official currency of the Republic of China (Taiwan). It is divided into 100 cents and is issued by the Central Bank of the Republic of China. It replaced the old Taiwan dollar in 1949.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -36785,6 +37181,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -36822,6 +37219,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -36831,6 +37229,7 @@
                     "name": "New Zealand dollar",
                     "description": "The New Zealand dollar (symbol: NZ$; currency code: NZD) is the official currency of New Zealand and several Pacific island states (Cook Islands, Niue, Tokelau, Pitcairn Islands). It is divided into 100 cents and is informally known as the 'Kiwi dollar'. It is issued by the Reserve Bank of New Zealand.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -36857,6 +37256,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -36866,6 +37266,7 @@
                     "name": "New Zealand dollar",
                     "description": "The New Zealand dollar (symbol: NZ$; currency code: NZD) is the official currency of New Zealand and several Pacific island states (Cook Islands, Niue, Tokelau, Pitcairn Islands). It is divided into 100 cents and is informally known as the 'Kiwi dollar'. It is issued by the Reserve Bank of New Zealand.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -37147,6 +37548,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -37156,6 +37558,7 @@
                     "name": "ordinary least squares",
                     "description": "Ordinary least squares is a type of linear least squares method for choosing the unknown parameters in a linear regression model.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -37183,6 +37586,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -37220,6 +37624,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -37229,6 +37634,7 @@
                     "name": "Peruvian sol",
                     "description": "The Peruvian sol (symbol: S/; currency code: PEN) is the official currency of Peru. It is divided into 100 céntimos and is issued by the Central Reserve Bank of Peru. The current sol replaced the nuevo sol in 2015, though it has the same value.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -37255,6 +37661,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -37264,6 +37671,7 @@
                     "name": "Philippine peso",
                     "description": "The Philippine peso (symbol: ₱; currency code: PHP) is the official currency of the Philippines. It is divided into 100 sentimos (also called centavos) and is issued by the Bangko Sentral ng Pilipinas. The peso symbol ₱ was officially adopted in 1967.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -37290,6 +37698,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -37327,6 +37736,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -37364,6 +37774,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -37373,6 +37784,7 @@
                     "name": "Polish złoty",
                     "description": "The Polish złoty (symbol: zł; currency code: PLN) is the official currency of Poland. It is divided into 100 groszy (singular: grosz) and is issued by the Narodowy Bank Polski. The word 'złoty' is the masculine form of the Polish adjective meaning 'golden'.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -37400,6 +37812,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -37410,6 +37823,7 @@
                     "name": "petawatt hour",
                     "description": "A petawatt hour is a unit of energy equal to 1000 terawatt hours, e.g. used for the annual energy consumption of the world.",
                     "type_id": 2,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -37436,6 +37850,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -37445,6 +37860,7 @@
                     "name": "Brazilian real",
                     "description": "The Brazilian real (symbol: R$; currency code: BRL) is the official currency of Brazil. It is divided into 100 centavos and is issued by the Banco Central do Brasil. The current real was introduced in 1994 as part of the Plano Real economic stabilisation program.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -37472,6 +37888,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -37509,6 +37926,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -37518,6 +37936,7 @@
                     "name": "South African rand",
                     "description": "The South African rand (symbol: R; currency code: ZAR) is the official currency of South Africa and is also legal tender in the Common Monetary Area together with the currencies of Lesotho, Namibia, and Eswatini. It is divided into 100 cents and is issued by the South African Reserve Bank.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -37544,6 +37963,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -37553,6 +37973,7 @@
                     "name": "Malaysian ringgit",
                     "description": "The Malaysian ringgit (symbol: RM; currency code: MYR) is the official currency of Malaysia. It is divided into 100 sen and is issued by Bank Negara Malaysia, the country's central bank. The word 'ringgit' originally meant 'jagged' in Malay, referring to the milled edges of Spanish silver dollars used in colonial-era trade.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -37579,6 +38000,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -37588,6 +38010,7 @@
                     "name": "Romanian leu",
                     "description": "The Romanian leu (symbol: L; currency code: RON) is the official currency of Romania. It is divided into 100 bani (singular: ban) and is issued by the National Bank of Romania. The word 'leu' is Romanian for 'lion'. The current leu was introduced in 2005 to replace the old leu at a ratio of 10,000 to 1.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -37615,6 +38038,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -37624,6 +38048,7 @@
                     "name": "Indonesian rupiah",
                     "description": "The Indonesian rupiah (symbol: Rp; currency code: IDR) is the official currency of Indonesia. It is issued by Bank Indonesia, the central bank. The rupiah is one of the most heavily denominated currencies in the world, with banknotes commonly ranging up to 100,000 rupiah.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -37651,6 +38076,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -37687,6 +38113,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -37696,6 +38123,7 @@
                     "name": "Russian ruble",
                     "description": "The Russian ruble (symbol: ₽; currency code: RUB) is the official currency of the Russian Federation. It is divided into 100 kopecks and is issued by the Central Bank of Russia. The ruble is one of the world's oldest national currencies, with origins traced to the 13th century.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -37722,6 +38150,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -37731,6 +38160,7 @@
                     "name": "Singapore dollar",
                     "description": "The Singapore dollar (symbol: S$; currency code: SGD) is the official currency of Singapore. It is divided into 100 cents and is issued by the Monetary Authority of Singapore. It is interchangeable with the Brunei dollar at par under a Currency Interchangeability Agreement.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -37757,6 +38187,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -37766,6 +38197,7 @@
                     "name": "Saudi riyal",
                     "description": "The Saudi riyal (symbol: ﷼; currency code: SAR) is the official currency of Saudi Arabia. It is divided into 100 halalas and is issued by the Saudi Central Bank. The riyal has been pegged to the US dollar since 1986 at a rate of 3.75 SAR per USD.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -37792,6 +38224,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -37801,6 +38234,7 @@
                     "name": "Swedish krona",
                     "description": "The Swedish krona (symbol: kr; currency code: SEK) is the official currency of Sweden. It is divided into 100 öre and is issued by the Sveriges Riksbank, the central bank of Sweden. The plural form in Swedish is kronor.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -37827,6 +38261,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -37836,6 +38271,7 @@
                     "name": "Singapore dollar",
                     "description": "The Singapore dollar (symbol: S$; currency code: SGD) is the official currency of Singapore. It is divided into 100 cents and is issued by the Monetary Authority of Singapore. It is interchangeable with the Brunei dollar at par under a Currency Interchangeability Agreement.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -38080,6 +38516,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -38089,6 +38526,7 @@
                     "name": "share (ratio)",
                     "description": "a part of a whole as the ratio from 0 to 1 e.g. the day share of the consumption or the efficiency of the battery, stored like a percent",
                     "type_id": 9,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -38115,6 +38553,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -38124,6 +38563,7 @@
                     "name": "Peruvian sol",
                     "description": "The Peruvian sol (symbol: S/; currency code: PEN) is the official currency of Peru. It is divided into 100 céntimos and is issued by the Central Reserve Bank of Peru. The current sol replaced the nuevo sol in 2015, though it has the same value.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -38151,6 +38591,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -38189,6 +38630,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -38226,6 +38668,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -38264,6 +38707,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -38301,6 +38745,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -38310,6 +38755,7 @@
                     "name": "Thai baht",
                     "description": "The Thai baht (symbol: ฿; currency code: THB) is the official currency of Thailand. It is divided into 100 satang and is issued by the Bank of Thailand. The baht traces its origins to a traditional unit of weight used for measuring silver.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -38337,6 +38783,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -38375,6 +38822,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -38412,6 +38860,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -38449,6 +38898,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -38458,6 +38908,7 @@
                     "name": "Turkish lira",
                     "description": "The Turkish lira (symbol: ₺; currency code: TRY) is the official currency of Turkey and Northern Cyprus. It is divided into 100 kuruş and is issued by the Central Bank of the Republic of Turkey. The current lira replaced the old lira in 2005 at a ratio of 1,000,000 old lira to 1 new lira.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -38485,6 +38936,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -38523,6 +38975,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -38560,6 +39013,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -38569,6 +39023,7 @@
                     "name": "New Taiwan dollar",
                     "description": "The New Taiwan dollar (symbol: NT$; currency code: TWD) is the official currency of the Republic of China (Taiwan). It is divided into 100 cents and is issued by the Central Bank of the Republic of China. It replaced the old Taiwan dollar in 1949.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -38596,6 +39051,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -38606,6 +39062,7 @@
                     "name": "terawatt hour",
                     "description": "A terawatt hour is a unit of energy equal to 1000 gigawatt hours, e.g. used for the annual electricity consumption of a country.",
                     "type_id": 2,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -38633,6 +39090,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -38670,6 +39128,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -38679,6 +39138,7 @@
                     "name": "US dollar",
                     "description": "The United States dollar (symbol: $; currency code: USD) is the official currency of the United States and several other countries. It is the world's primary reserve currency and the most-traded currency on the foreign exchange market. The dollar is divided into 100 cents.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -38705,6 +39165,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -38714,6 +39175,7 @@
                     "name": "US dollar",
                     "description": "The United States dollar (symbol: $; currency code: USD) is the official currency of the United States and several other countries. It is the world's primary reserve currency and the most-traded currency on the foreign exchange market. The dollar is divided into 100 cents.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -38741,6 +39203,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -38779,6 +39242,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -39062,6 +39526,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -39072,6 +39537,7 @@
                     "name": "watt hour",
                     "description": "A watt hour is a unit of energy equal to the energy of one watt of power for one hour, which is 3600 joules.",
                     "type_id": 2,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -39099,6 +39565,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -39136,6 +39603,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -39172,6 +39640,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -39181,6 +39650,7 @@
                     "name": "South African rand",
                     "description": "The South African rand (symbol: R; currency code: ZAR) is the official currency of South Africa and is also legal tender in the Common Monetary Area together with the currencies of Lesotho, Namibia, and Eswatini. It is divided into 100 cents and is issued by the South African Reserve Bank.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -39207,6 +39677,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -39216,6 +39687,7 @@
                     "name": "Polish złoty",
                     "description": "The Polish złoty (symbol: zł; currency code: PLN) is the official currency of Poland. It is divided into 100 groszy (singular: grosz) and is issued by the Narodowy Bank Polski. The word 'złoty' is the masculine form of the Polish adjective meaning 'golden'.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -39244,6 +39716,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -39282,6 +39755,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -39319,6 +39793,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -39328,6 +39803,7 @@
                     "name": "UAE dirham",
                     "description": "The United Arab Emirates dirham (symbol: د.إ; currency code: AED) is the official currency of the United Arab Emirates. It is divided into 100 fils and is issued by the Central Bank of the United Arab Emirates. It has been pegged to the US dollar since 1997.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -39354,6 +39830,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -39363,6 +39840,7 @@
                     "name": "Bahraini dinar",
                     "description": "The Bahraini dinar (symbol: .د.ب; currency code: BHD) is the official currency of Bahrain. It is divided into 1,000 fils and is issued by the Central Bank of Bahrain. The dinar has been pegged to the US dollar since 2001 at a rate of approximately 0.376 BHD per USD.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -39389,6 +39867,7 @@
                     "reverse": "can have symbol",
                     "rev_plural": "can have symbols",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 18
                 },
@@ -39398,6 +39877,7 @@
                     "name": "Saudi riyal",
                     "description": "The Saudi riyal (symbol: ﷼; currency code: SAR) is the official currency of Saudi Arabia. It is divided into 100 halalas and is issued by the Saudi Central Bank. The riyal has been pegged to the US dollar since 1986 at a rate of 3.75 SAR per USD.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -39538,6 +40018,7 @@
                     "reverse": "is alias of",
                     "rev_plural": "are aliases of",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 19
                 },
@@ -39547,6 +40028,7 @@
                     "name": "US dollar",
                     "description": "The United States dollar (symbol: $; currency code: USD) is the official currency of the United States and several other countries. It is the world's primary reserve currency and the most-traded currency on the foreign exchange market. The dollar is divided into 100 cents.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -39574,6 +40056,7 @@
                     "reverse": "is alias of",
                     "rev_plural": "are aliases of",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 19
                 },
@@ -39598,6 +40081,7 @@
                     "name": "global warming",
                     "description": "the long-term rise in Earth's average surface temperature, driven mainly by human greenhouse-gas emissions, measured relative to the 1850-1900 pre-industrial baseline.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -39609,6 +40093,7 @@
                     "reverse": "is alias of",
                     "rev_plural": "are aliases of",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 19
                 },
@@ -39618,6 +40103,7 @@
                     "name": "climate change",
                     "description": "the long-term shifts in temperatures and weather patterns, caused since the 1800s mainly by the burning of fossil fuels.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -39636,6 +40122,7 @@
                     "reverse": "is alias of",
                     "rev_plural": "are aliases of",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 19
                 },
@@ -39646,6 +40133,7 @@
                     "name": "hertz per second",
                     "description": null,
                     "type_id": 2,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -39662,6 +40150,7 @@
                     "reverse": "is alias of",
                     "rev_plural": "are aliases of",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 19
                 },
@@ -39672,6 +40161,7 @@
                     "name": "cubic metre per second",
                     "description": "The cubic metre per second is the unit of volumetric flow rate in the International System of Units, measuring the movement of the volume of a one-metre cube each second.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -39699,6 +40189,7 @@
                     "reverse": "is alias of",
                     "rev_plural": "are aliases of",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 19
                 },
@@ -39728,6 +40219,7 @@
                     "reverse": "is alias of",
                     "rev_plural": "are aliases of",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 19
                 },
@@ -39738,6 +40230,7 @@
                     "name": "metre per second squared",
                     "description": "The metre per second squared is the SI unit of acceleration, composed from the base units of metre and second.",
                     "type_id": 2,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -39756,6 +40249,7 @@
                     "reverse": "is alias of",
                     "rev_plural": "are aliases of",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 19
                 },
@@ -39766,6 +40260,7 @@
                     "name": "metre per second cubed",
                     "description": "The metre per second cubed is the SI unit of jerk, the rate of change of acceleration over time.",
                     "type_id": 2,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -39792,6 +40287,7 @@
                     "reverse": "is alias of",
                     "rev_plural": "are aliases of",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 19
                 },
@@ -39820,6 +40316,7 @@
                     "reverse": "is alias of",
                     "rev_plural": "are aliases of",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 19
                 },
@@ -39830,6 +40327,7 @@
                     "name": "radian per second",
                     "description": "The radian per second is the unit of angular velocity in the International System of Units (SI).",
                     "type_id": 2,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -39848,6 +40346,7 @@
                     "reverse": "is alias of",
                     "rev_plural": "are aliases of",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 19
                 },
@@ -39858,6 +40357,7 @@
                     "name": "radian per second squared",
                     "description": null,
                     "type_id": 2,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -39884,6 +40384,7 @@
                     "reverse": "is alias of",
                     "rev_plural": "are aliases of",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 19
                 },
@@ -39909,6 +40410,7 @@
                     "name": "U.S. dollar",
                     "description": "The United States dollar (symbol: $; currency code: USD) is the official currency of the United States and several other countries. It is the world's primary reserve currency and the most-traded currency on the foreign exchange market. The dollar is divided into 100 cents.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -39920,6 +40422,7 @@
                     "reverse": "is alias of",
                     "rev_plural": "are aliases of",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 19
                 },
@@ -39929,6 +40432,7 @@
                     "name": "US dollar",
                     "description": "The United States dollar (symbol: $; currency code: USD) is the official currency of the United States and several other countries. It is the world's primary reserve currency and the most-traded currency on the foreign exchange market. The dollar is divided into 100 cents.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -39956,6 +40460,7 @@
                     "reverse": "is alias of",
                     "rev_plural": "are aliases of",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 19
                 },
@@ -39965,6 +40470,7 @@
                     "name": "US dollar",
                     "description": "The United States dollar (symbol: $; currency code: USD) is the official currency of the United States and several other countries. It is the world's primary reserve currency and the most-traded currency on the foreign exchange market. The dollar is divided into 100 cents.",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -40095,6 +40601,7 @@
                     "reverse": "has the ambiguous symbol",
                     "rev_plural": "have the ambiguous symbol",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 21
                 },
@@ -40104,6 +40611,7 @@
                     "name": "ETH (Ethiopia)",
                     "description": "ETH as the ISO 3166 alpha-3 code of Ethiopia",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -40130,6 +40638,7 @@
                     "reverse": "has the ambiguous symbol",
                     "rev_plural": "have the ambiguous symbol",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 21
                 },
@@ -40139,6 +40648,7 @@
                     "name": "ETH (university)",
                     "description": "ETH as the abbreviation of the Eidgenössische Technische Hochschule",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -40165,6 +40675,7 @@
                     "reverse": "has the ambiguous symbol",
                     "rev_plural": "have the ambiguous symbol",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 21
                 },
@@ -40174,6 +40685,7 @@
                     "name": "Rp (Indonesian rupiah)",
                     "description": "Rp as the symbol for the Indonesian rupiah",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -40200,6 +40712,7 @@
                     "reverse": "has the ambiguous symbol",
                     "rev_plural": "have the ambiguous symbol",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 21
                 },
@@ -40209,6 +40722,7 @@
                     "name": "Rp (Swiss Rappen)",
                     "description": "Rp as the symbol for the Swiss Rappen",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -40235,6 +40749,7 @@
                     "reverse": "has the ambiguous symbol",
                     "rev_plural": "have the ambiguous symbol",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 21
                 },
@@ -40244,6 +40759,7 @@
                     "name": "tn (scaling)",
                     "description": "tn as the symbol for trillion",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -40270,6 +40786,7 @@
                     "reverse": "has the ambiguous symbol",
                     "rev_plural": "have the ambiguous symbol",
                     "name_in_formula": null,
+                    "usage": null,
                     "impact": null,
                     "id": 21
                 },
@@ -40279,6 +40796,7 @@
                     "name": "tn (weight)",
                     "description": "tn as the symbol for tonne",
                     "type_id": null,
+                    "usage": null,
                     "impact": null,
                     "class": "triple"
                 },
@@ -40370,6 +40888,7 @@
                 "description": "to convert volumes in litres to cubic metres and the other way round; a cubic metre holds 1000 litres",
                 "type_id": 1,
                 "user_text": "\"m3\" = \"litre\" / 1000",
+                "ref_text": "{w120}={w121}/1000",
                 "latex": "\\text{m}^3 = \\text{L} / 1000"
             },
             {
@@ -40378,6 +40897,7 @@
                 "description": "to convert masses in grams to kilograms and the other way round",
                 "type_id": 1,
                 "user_text": "\"kg\" = \"gram\" / 1000",
+                "ref_text": "{w28}={w124}/1000",
                 "latex": "\\text{kg} = \\text{g} / 1000"
             },
             {
@@ -40386,6 +40906,7 @@
                 "description": "to convert masses in metric tonnes to kilograms and the other way round",
                 "type_id": 1,
                 "user_text": "\"kg\" = \"tonne\" * 1000",
+                "ref_text": "{w28}={w126}*1000",
                 "latex": "\\text{kg} = 1000 \\cdot \\text{t}"
             },
             {
@@ -40394,6 +40915,7 @@
                 "description": "to convert energies in kilowatt hours, the unit of electricity bills, to joules, the SI unit, and the other way round",
                 "type_id": 1,
                 "user_text": "\"joule\" = \"kWh\" * 3600000",
+                "ref_text": "{w49}={w123}*3600000",
                 "latex": "\\text{J} = 3600000 \\cdot \\text{kWh}"
             },
             {
@@ -40402,6 +40924,7 @@
                 "description": "to convert distances in kilometres to metres and the other way round",
                 "type_id": 1,
                 "user_text": "\"metre\" = \"km\" * 1000",
+                "ref_text": "{w25}={w113}*1000",
                 "latex": "\\text{m} = 1000 \\cdot \\text{km}"
             },
             {
@@ -40410,6 +40933,7 @@
                 "description": "the SI definition of the unit joule",
                 "type_id": 1,
                 "user_text": "\"joule\" = ( \"kg\" * \"metre\" * \"metre\" ) / ( \"second (time)\" * \"second (time)\" )",
+                "ref_text": "{w49}=({w28}*{w25}*{w25})/({t115}*{t115})",
                 "latex": "\\text{J} = \\dfrac{\\text{kg} \\cdot \\text{m}^2}{\\text{s}^2}"
             },
             {
@@ -40418,6 +40942,7 @@
                 "description": "to convert energies in watt hours to kilowatt hours and the other way round",
                 "type_id": 1,
                 "user_text": "\"kilowatt hour\" = \"watt hour\" / 1000",
+                "ref_text": "{t78}={t77}/1000",
                 "latex": "\\text{kWh} = \\text{Wh} / 1000"
             },
             {
@@ -40426,6 +40951,7 @@
                 "description": "to convert energies in megawatt hours to kilowatt hours and the other way round",
                 "type_id": 1,
                 "user_text": "\"kilowatt hour\" = \"megawatt hour\" * 1000",
+                "ref_text": "{t78}={t79}*1000",
                 "latex": "\\text{kWh} = 1000 \\cdot \\text{MWh}"
             },
             {
@@ -40434,6 +40960,7 @@
                 "description": "to convert energies in gigawatt hours to megawatt hours and the other way round",
                 "type_id": 1,
                 "user_text": "\"megawatt hour\" = \"gigawatt hour\" * 1000",
+                "ref_text": "{t79}={t80}*1000",
                 "latex": "\\text{MWh} = 1000 \\cdot \\text{GWh}"
             },
             {
@@ -40442,6 +40969,7 @@
                 "description": "to convert energies in terawatt hours to gigawatt hours and the other way round",
                 "type_id": 1,
                 "user_text": "\"gigawatt hour\" = \"terawatt hour\" * 1000",
+                "ref_text": "{t80}={t81}*1000",
                 "latex": "\\text{GWh} = 1000 \\cdot \\text{TWh}"
             },
             {
@@ -40450,6 +40978,7 @@
                 "description": "to convert energies in petawatt hours to terawatt hours and the other way round",
                 "type_id": 1,
                 "user_text": "\"terawatt hour\" = \"petawatt hour\" * 1000",
+                "ref_text": "{t81}={t82}*1000",
                 "latex": "\\text{TWh} = 1000 \\cdot \\text{PWh}"
             },
             {
@@ -40458,6 +40987,7 @@
                 "description": "to convert energies in kilojoules to joules and the other way round",
                 "type_id": 1,
                 "user_text": "\"joule\" = \"kilojoule\" * 1000",
+                "ref_text": "{w49}={w149}*1000",
                 "latex": "\\text{J} = 1000 \\cdot \\text{kJ}"
             },
             {
@@ -40466,6 +40996,7 @@
                 "description": "to convert energies in megajoules to kilojoules and the other way round",
                 "type_id": 1,
                 "user_text": "\"kilojoule\" = \"megajoule\" * 1000",
+                "ref_text": "{w149}={w151}*1000",
                 "latex": "\\text{kJ} = 1000 \\cdot \\text{MJ}"
             },
             {
@@ -40474,6 +41005,7 @@
                 "description": "to convert energies in gigajoules to megajoules and the other way round",
                 "type_id": 1,
                 "user_text": "\"megajoule\" = \"gigajoule\" * 1000",
+                "ref_text": "{w151}={w153}*1000",
                 "latex": "\\text{MJ} = 1000 \\cdot \\text{GJ}"
             },
             {
@@ -40482,6 +41014,7 @@
                 "description": "to convert energies in terajoules to gigajoules and the other way round",
                 "type_id": 1,
                 "user_text": "\"gigajoule\" = \"terajoule\" * 1000",
+                "ref_text": "{w153}={w155}*1000",
                 "latex": "\\text{GJ} = 1000 \\cdot \\text{TJ}"
             },
             {
@@ -40490,6 +41023,7 @@
                 "description": "to convert energies in petajoules to terajoules and the other way round",
                 "type_id": 1,
                 "user_text": "\"terajoule\" = \"petajoule\" * 1000",
+                "ref_text": "{w155}={w157}*1000",
                 "latex": "\\text{TJ} = 1000 \\cdot \\text{PJ}"
             },
             {
@@ -40498,6 +41032,7 @@
                 "description": "to convert energies in exajoules to petajoules and the other way round",
                 "type_id": 1,
                 "user_text": "\"petajoule\" = \"exajoule\" * 1000",
+                "ref_text": "{w157}={w159}*1000",
                 "latex": "\\text{PJ} = 1000 \\cdot \\text{EJ}"
             },
             {
@@ -40506,6 +41041,7 @@
                 "description": "to convert powers in kilowatts to watts and the other way round",
                 "type_id": 1,
                 "user_text": "\"watt\" = \"kilowatt\" * 1000",
+                "ref_text": "{w51}={w161}*1000",
                 "latex": "\\text{W} = 1000 \\cdot \\text{kW}"
             },
             {
@@ -40514,6 +41050,7 @@
                 "description": "to convert powers in megawatts to kilowatts and the other way round",
                 "type_id": 1,
                 "user_text": "\"kilowatt\" = \"megawatt\" * 1000",
+                "ref_text": "{w161}={w163}*1000",
                 "latex": "\\text{kW} = 1000 \\cdot \\text{MW}"
             },
             {
@@ -40522,6 +41059,7 @@
                 "description": "to convert powers in gigawatts to megawatts and the other way round",
                 "type_id": 1,
                 "user_text": "\"megawatt\" = \"gigawatt\" * 1000",
+                "ref_text": "{w163}={w165}*1000",
                 "latex": "\\text{MW} = 1000 \\cdot \\text{GW}"
             },
             {
@@ -40530,6 +41068,7 @@
                 "description": "to convert powers in terawatts to gigawatts and the other way round",
                 "type_id": 1,
                 "user_text": "\"gigawatt\" = \"terawatt\" * 1000",
+                "ref_text": "{w165}={w167}*1000",
                 "latex": "\\text{GW} = 1000 \\cdot \\text{TW}"
             },
             {
@@ -40538,6 +41077,7 @@
                 "description": "to convert masses in milligrams to grams and the other way round",
                 "type_id": 1,
                 "user_text": "\"gram\" = \"milligram\" / 1000",
+                "ref_text": "{w124}={w170}/1000",
                 "latex": "\\text{g} = \\text{mg} / 1000"
             },
             {
@@ -40546,6 +41086,7 @@
                 "description": "to convert masses in kilotonnes to metric tonnes and the other way round",
                 "type_id": 1,
                 "user_text": "\"tonne\" = \"kilotonne\" * 1000",
+                "ref_text": "{w126}={w172}*1000",
                 "latex": "\\text{t} = 1000 \\cdot \\text{kt}"
             },
             {
@@ -40554,6 +41095,7 @@
                 "description": "to convert masses in megatonnes to kilotonnes and the other way round",
                 "type_id": 1,
                 "user_text": "\"kilotonne\" = \"megatonne\" * 1000",
+                "ref_text": "{w172}={w174}*1000",
                 "latex": "\\text{kt} = 1000 \\cdot \\text{Mt}"
             },
             {
@@ -40562,6 +41104,7 @@
                 "description": "to convert masses in gigatonnes to megatonnes and the other way round",
                 "type_id": 1,
                 "user_text": "\"megatonne\" = \"gigatonne\" * 1000",
+                "ref_text": "{w174}={w176}*1000",
                 "latex": "\\text{Mt} = 1000 \\cdot \\text{Gt}"
             },
             {
@@ -40570,6 +41113,7 @@
                 "description": "to convert lengths in millimetres to centimetres and the other way round",
                 "type_id": 1,
                 "user_text": "\"centimetre\" = \"millimetre\" / 10",
+                "ref_text": "{w180}={w178}/10",
                 "latex": "\\text{cm} = \\text{mm} / 10"
             },
             {
@@ -40578,6 +41122,7 @@
                 "description": "to convert lengths in centimetres to metres and the other way round",
                 "type_id": 1,
                 "user_text": "\"metre\" = \"centimetre\" / 100",
+                "ref_text": "{w25}={w180}/100",
                 "latex": "\\text{m} = \\text{cm} / 100"
             },
             {
@@ -40586,6 +41131,7 @@
                 "description": "to convert volumes in millilitres to litres and the other way round",
                 "type_id": 1,
                 "user_text": "\"litre\" = \"millilitre\" / 1000",
+                "ref_text": "{w121}={w182}/1000",
                 "latex": "\\text{L} = \\text{mL} / 1000"
             },
             {
@@ -40594,6 +41140,7 @@
                 "description": "to convert areas in ares to square metres and the other way round; an are is 100 square metres",
                 "type_id": 1,
                 "user_text": "\"m2\" = \"are\" * 100",
+                "ref_text": "{w116}={v2}*100",
                 "latex": "\\text{m}^2 = 100 \\cdot \\text{a}"
             },
             {
@@ -40602,6 +41149,7 @@
                 "description": "to convert areas in hectares to ares and the other way round; a hectare is 100 ares",
                 "type_id": 1,
                 "user_text": "\"are\" = \"hectare\" * 100",
+                "ref_text": "{v2}={w117}*100",
                 "latex": "\\text{a} = 100 \\cdot \\text{ha}"
             },
             {
@@ -40610,6 +41158,7 @@
                 "description": "to convert areas in square kilometres to hectares and the other way round; a square kilometre is 100 hectares",
                 "type_id": 1,
                 "user_text": "\"hectare\" = \"square kilometre\" * 100",
+                "ref_text": "{w117}={t105}*100",
                 "latex": "\\text{ha} = 100 \\cdot \\text{km}^2"
             },
             {
@@ -40618,6 +41167,7 @@
                 "description": "convert numbers in thousands to one and back, so that a value given in thousands can be compared and calculated with values given in ones",
                 "type_id": 1,
                 "user_text": "\"one\" = \"thousand\" * 1000",
+                "ref_text": "{w4}={w224}*1000",
                 "latex": "\\text{one} = \\text{thousand} \\cdot 1000"
             },
             {
@@ -40627,6 +41177,7 @@
                 "description": "convert numbers in millions to one and back",
                 "type_id": 1,
                 "user_text": "\"one\" = \"million\" * 1000000",
+                "ref_text": "{w4}={w225}*1000000",
                 "latex": "\\text{one} = \\text{m} \\cdot 1000000"
             },
             {
@@ -40635,6 +41186,7 @@
                 "description": "convert numbers in billions (thousand millions) to one and back, so that a value given in billions can be compared and calculated with values given in ones",
                 "type_id": 1,
                 "user_text": "\"one\" = \"billion\" * 1000000000",
+                "ref_text": "{w4}={w226}*1000000000",
                 "latex": "\\text{one} = \\text{b} \\cdot 1000000000"
             },
             {
@@ -40643,6 +41195,7 @@
                 "description": "convert numbers in trillions (million millions) to one and back, so that a value given in trillions can be compared and calculated with values given in ones",
                 "type_id": 1,
                 "user_text": "\"one\" = \"trillion\" * 1000000000000",
+                "ref_text": "{w4}={w365}*1000000000000",
                 "latex": "\\text{one} = \\text{tn} \\cdot 1000000000000"
             }
         ]

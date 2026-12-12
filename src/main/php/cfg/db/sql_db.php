@@ -1190,7 +1190,7 @@ class sql_db
         global $cac;
         $log_txt = $sys->log_txt;
 
-        // remove all tables and views remaining from an outdated or incomplete setup
+        // remove all tables, views and sql functions remaining from an outdated or incomplete setup
         // to avoid conflicts with the index and constraint creation of the setup script
         // dropping the remaining tables never causes a loss of user data
         // because this function is only called if the config table is missing
@@ -1198,7 +1198,7 @@ class sql_db
         $dropped_objects = $this->reset_db_core($msg);
         if ($dropped_objects > 0) {
             $log_txt->echo_text_log('Removed ' . $dropped_objects
-                . ' tables and views of an outdated or incomplete database setup');
+                . ' tables, views and functions of an outdated or incomplete database setup');
         }
 
         // create the tables, db indexes and foreign keys
@@ -1348,7 +1348,7 @@ class sql_db
      * TODO Prio 1 remove or deactivate this before prod deployment
      *
      * @param user_message $msg to collect the messages that should be shown to the user immediately
-     * @return int the number of dropped tables
+     * @return int the number of dropped views, tables and sql functions
      */
     function reset_db_core(user_message $msg): int
     {
@@ -1378,6 +1378,10 @@ class sql_db
                 $dropped_objects++;
             }
         }
+
+        // the functions last, after the tables that might use them, so that the setup creates them again like
+        // on a new pod and the ids follow the order of the import files (docs/llm/log/2026-12-12_insert_order.md)
+        $dropped_objects += $this->drop_functions($msg);
 
         // load the core db rows to have at least the profile id of the system user
         // TODO Prio 2 check if this is called at the correct step
@@ -5872,6 +5876,52 @@ class sql_db
             //log_info('Cannot drop view ' . $view_name . ' with "' . $sql . '" because: ' . $e->getMessage());
         }
         $sys->times->switch();
+    }
+
+    /**
+     * drop the sql functions of the program, but not those of an extension, and forget their names,
+     * so that this connection creates them again with the first insert or update that needs them
+     *
+     * @param user_message $msg to collect the messages that should be shown to the user immediately
+     * @return int the number of dropped sql functions
+     */
+    function drop_functions(user_message $msg): int
+    {
+        global $sys;
+
+        $sys->times->switch(system_time_type::DB_WRITE);
+
+        $dropped = 0;
+        if ($this->db_type == sql_db::MYSQL) {
+            $sql_file = files::DB_SELECT_MYSQL_PATH . files::DB_FUNCTIONS_TO_DROP;
+            $sql_drop = sql::DROP_MYSQL;
+        } else {
+            $sql_file = files::DB_SELECT_PG_PATH . files::DB_FUNCTIONS_TO_DROP;
+            $sql_drop = sql::DROP_FUNCTION;
+        }
+        $sql_select = file_get_contents($sql_file);
+        if ($sql_select === false) {
+            log_err_msg('Cannot drop the sql functions, because ' . $sql_file . ' is missing', $msg);
+        } else {
+            // the name and the target of the drop, which in postgres is the signature
+            $func_lst = $this->get_internal($sql_select, $msg);
+            foreach ($func_lst as $func) {
+                $sql = $sql_drop . ' ' . $func[1] . ';';
+                $sys->log_txt->echo_log($sql);
+                try {
+                    $this->exe($sql);
+                    $dropped++;
+                } catch (Exception $e) {
+                    log_err_msg('Cannot drop the sql function with "' . $sql . '" because: ' . $e->getMessage(), $msg);
+                }
+            }
+            // the prepared calls stay, because the database prepares them again for the new function
+            $func_names = array_column($func_lst, 0);
+            $sql_names = array_diff($this->prepared_sql_names, $func_names);
+            $this->prepared_sql_names = array_values($sql_names);
+        }
+        $sys->times->switch();
+        return $dropped;
     }
 
     function reset_seq_all(): void

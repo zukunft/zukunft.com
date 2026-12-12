@@ -9,11 +9,11 @@ browser: firefox, timer resolution: 0.02 ms
 | | sample | generated page |
 |---|---:|---:|
 | html size (kB) | 39 | 670 |
-| load until the test script (ms) | 32.14 | 114.52 |
-| - calc page build (ms) |  | 80.34 |
-| test call of the page load (ms) | 60.52 | 134.49 |
-| test call of the edits (ms) | 375.22 | 789.37 |
-| test call of the parts of an edit (ms) | 92.73 | 404.91 |
+| load until the test script (ms) | 27.36 | 187.56 |
+| - calc page build (ms) |  | 124.96 |
+| test call of the page load (ms) | 46.10 | 238.43 |
+| test call of the edits (ms) | 438.99 | 905.27 |
+| test call of the parts of an edit (ms) | 105.18 | 379.76 |
 | fields measured | 10 | 10 |
 | fields not measured | 7 | 6 |
 
@@ -21,59 +21,59 @@ browser: firefox, timer resolution: 0.02 ms
 
 | field | sample (ms) | generated page (ms) | generated / sample |
 |---|---:|---:|---:|
-| System size | 3.01 | 49.80 | 16.5 |
-| Orientation | 3.49 | 35.96 | 10.3 |
-| Battery capacity (usable) | 3.29 | 33.22 | 10.1 |
-| Specific yield, south 30° | 3.09 | 30.78 | 10.0 |
-| Swiss consumer mix, annual | 3.30 | 24.88 | 7.5 |
-| Replacement mix | 3.46 | 24.84 | 7.2 |
-| Swiss hydropower | 3.05 | 24.40 | 8.0 |
-| PV life-cycle emissions | 3.00 | 23.92 | 8.0 |
-| Local electricity consumption | 3.26 | 23.46 | 7.2 |
-| Lifetime | 2.70 | 22.14 | 8.2 |
-| mean | 3.16 | 29.34 | 9.3 |
+| Battery capacity (usable) | 5.82 | 34.46 | 5.9 |
+| Lifetime | 7.96 | 33.16 | 4.2 |
+| Orientation | 3.08 | 29.82 | 9.7 |
+| PV life-cycle emissions | 10.20 | 29.78 | 2.9 |
+| Replacement mix | 9.42 | 29.76 | 3.2 |
+| System size | 2.54 | 29.48 | 11.6 |
+| Specific yield, south 30° | 8.57 | 29.42 | 3.4 |
+| Swiss consumer mix, annual | 7.12 | 28.16 | 4.0 |
+| Local electricity consumption | 8.77 | 27.68 | 3.2 |
+| Swiss hydropower | 8.95 | 27.54 | 3.1 |
+| mean | 7.24 | 29.93 | 4.1 |
 
-## Most time consuming parts of the generated page by an edit of System size
+## Most time consuming parts of the generated page by an edit of Battery capacity (usable)
 
 The steps that the page measures, each with the parts that it calls (4):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| calc result panel | step | 2.00 | 70.10 |
-| calc recalculate | step | 2.00 | 10.74 |
-| calc read only fields | step | 2.00 | 0.42 |
+| calc result panel | step | 2.00 | 54.60 |
+| calc recalculate | step | 2.00 | 6.86 |
+| calc read only fields | step | 2.00 | 0.40 |
 | calc warnings | step | 2.00 | 0.16 |
 
 The functions and the html by their own time without the functions that they call (10 of 137):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| decimalsOf | function | 490.00 | 6.88 |
-| allKinds | function | 240.00 | 6.06 |
-| sorted | function | 1740.00 | 3.88 |
-| hasType | function | 21194.00 | 3.50 |
-| unitOf | function | 1152.00 | 3.40 |
-| isPercent | function | 8608.00 | 3.00 |
-| calculated | function | 890.00 | 2.94 |
-| scaledUnit | function | 1328.00 | 2.68 |
-| property | function | 4920.00 | 2.68 |
-| hasAll | function | 14690.00 | 2.10 |
+| decimalsOf | function | 490.00 | 5.18 |
+| allKinds | function | 240.00 | 4.34 |
+| hasType | function | 21194.00 | 3.28 |
+| unitOf | function | 1152.00 | 3.00 |
+| isPercent | function | 8608.00 | 2.42 |
+| sorted | function | 1740.00 | 2.36 |
+| set outerHTML | html | 2.00 | 2.00 |
+| property | function | 4920.00 | 1.92 |
+| scaledUnit | function | 1328.00 | 1.86 |
+| calculated | function | 890.00 | 1.84 |
 
-## Most time consuming parts of the sample by an edit of Orientation
+## Most time consuming parts of the sample by an edit of PV life-cycle emissions
 
 The functions and the html by their own time without the functions that they call (10 of 12):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| fmt | function | 135.00 | 1.53 |
-| set innerHTML | html | 2.00 | 0.29 |
-| num | function | 14.00 | 0.03 |
-| energy | function | 12.00 | 0.02 |
-| energyFormat | function | 2.00 | 0.02 |
-| simulate | function | 2.00 | 0.02 |
-| readParams | function | 1.00 | 0.02 |
-| row | function | 15.00 | 0.01 |
-| tonnes | function | 7.00 | 0.01 |
-| columnDecimals | function | 4.00 | 0.01 |
+| fmt | function | 135.00 | 3.72 |
+| set innerHTML | html | 2.00 | 0.68 |
+| num | function | 14.00 | 0.06 |
+| simulate | function | 2.00 | 0.06 |
+| energyFormat | function | 2.00 | 0.05 |
+| readParams | function | 1.00 | 0.04 |
+| energy | function | 12.00 | 0.03 |
+| columnDecimals | function | 4.00 | 0.03 |
+| section | function | 3.00 | 0.01 |
+| signed | function | 10.00 | 0.01 |
 
 ## Measured fields of only one page (0)

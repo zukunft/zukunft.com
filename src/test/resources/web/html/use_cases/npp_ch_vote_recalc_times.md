@@ -9,11 +9,11 @@ browser: firefox, timer resolution: 0.02 ms
 | | sample | generated page |
 |---|---:|---:|
 | html size (kB) | 108 | 622 |
-| load until the test script (ms) | 29.04 | 66.48 |
-| - calc page build (ms) |  | 30.86 |
-| test call of the page load (ms) | 44.09 | 83.54 |
-| test call of the edits (ms) | 357.72 | 457.44 |
-| test call of the parts of an edit (ms) | 86.71 | 148.76 |
+| load until the test script (ms) | 22.42 | 55.48 |
+| - calc page build (ms) |  | 29.66 |
+| test call of the page load (ms) | 38.21 | 69.24 |
+| test call of the edits (ms) | 352.46 | 371.22 |
+| test call of the parts of an edit (ms) | 66.00 | 129.79 |
 | fields measured | 10 | 10 |
 | fields not measured | 24 | 24 |
 
@@ -21,43 +21,43 @@ browser: firefox, timer resolution: 0.02 ms
 
 | field | sample (ms) | generated page (ms) | generated / sample |
 |---|---:|---:|---:|
-| Interest-during-construction factor | 0.96 | 9.07 | 9.4 |
-| Operating cost incl. fuel, decommissioning, waste | 1.08 | 8.53 | 7.9 |
-| Economic lifetime | 0.99 | 8.51 | 8.6 |
-| Construction cost (overnight) | 0.96 | 8.43 | 8.8 |
-| Cost of capital (WACC, real) | 1.25 | 8.08 | 6.5 |
-| Winter share of nuclear output | 0.95 | 8.04 | 8.5 |
-| Capacity factor | 1.02 | 7.99 | 7.9 |
-| Electricity demand 2050 | 0.94 | 7.78 | 8.2 |
-| Winter share of the renewable alternative | 1.01 | 7.73 | 7.6 |
-| Construction time | 1.20 | 7.31 | 6.1 |
-| mean | 1.04 | 8.15 | 7.9 |
+| Construction cost (overnight) | 0.84 | 7.43 | 8.8 |
+| Cost of capital (WACC, real) | 0.87 | 6.69 | 7.7 |
+| Capacity factor | 0.86 | 6.19 | 7.2 |
+| Construction time | 0.85 | 5.98 | 7.0 |
+| Operating cost incl. fuel, decommissioning, waste | 0.78 | 5.77 | 7.4 |
+| Economic lifetime | 0.81 | 5.74 | 7.1 |
+| Interest-during-construction factor | 0.75 | 5.65 | 7.5 |
+| Winter share of nuclear output | 0.69 | 5.61 | 8.1 |
+| Winter share of the renewable alternative | 0.64 | 5.59 | 8.7 |
+| Electricity demand 2050 | 0.75 | 5.54 | 7.3 |
+| mean | 0.79 | 6.02 | 7.7 |
 
-## Most time consuming parts of the generated page by an edit of Interest-during-construction factor
+## Most time consuming parts of the generated page by an edit of Construction cost (overnight)
 
 The steps that the page measures, each with the parts that it calls (4):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| calc result panel | step | 2.00 | 15.06 |
-| calc recalculate | step | 2.00 | 1.86 |
-| calc read only fields | step | 2.00 | 0.52 |
-| calc warnings | step | 2.00 | 0.08 |
+| calc result panel | step | 2.00 | 10.05 |
+| calc recalculate | step | 2.00 | 1.87 |
+| calc read only fields | step | 2.00 | 0.39 |
+| calc warnings | step | 2.00 | 0.05 |
 
 The functions and the html by their own time without the functions that they call (10 of 117):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| sorted | function | 944.00 | 1.20 |
-| lowerChemicalDigits | function | 2.00 | 1.16 |
-| property | function | 3284.00 | 0.98 |
-| set outerHTML | html | 2.00 | 0.90 |
-| allKinds | function | 48.00 | 0.74 |
-| unitOf | function | 364.00 | 0.70 |
-| decimalsOf | function | 24.00 | 0.66 |
-| isPercent | function | 2026.00 | 0.64 |
-| hasFlag | function | 606.00 | 0.54 |
-| symbolOf | function | 982.00 | 0.54 |
+| lowerChemicalDigits | function | 2.00 | 0.81 |
+| property | function | 3284.00 | 0.73 |
+| set outerHTML | html | 2.00 | 0.69 |
+| sorted | function | 944.00 | 0.67 |
+| evaluate | function | 62.00 | 0.64 |
+| allKinds | function | 48.00 | 0.55 |
+| unitOf | function | 364.00 | 0.55 |
+| hasFlag | function | 606.00 | 0.48 |
+| hasType | function | 4854.00 | 0.46 |
+| triplesFrom | function | 4620.00 | 0.44 |
 
 ## Most time consuming parts of the sample by an edit of Cost of capital (WACC, real)
 
@@ -65,6 +65,6 @@ The functions and the html by their own time without the functions that they cal
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| set innerHTML | html | 29.00 | 0.11 |
+| set innerHTML | html | 29.00 | 0.09 |
 
 ## Measured fields of only one page (0)

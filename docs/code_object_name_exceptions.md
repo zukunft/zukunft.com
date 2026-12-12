@@ -176,7 +176,7 @@ job_type_list: $job_typ_cac, $lst
 json_io: $json_export
 json_validation: $chk
 language_form: $lan_for, $lan_typ
-language_list: $lst, $ui_extra, $ui_lst, $ui_no_local, $ui_rev
+language_list: $lst, $ui_lst
 list_sort: $lst
 log: $log_ui
 markdown: $md

@@ -22,7 +22,9 @@ the open points of `docs/llm/log/2026-12-12_language_select_link.md`:
   even in three columns about 50 lines, which no longer fit on one screen
 - `ui_select::list_select` has no caller since the component type `SELECT_LIST` shows the list of links; removing it
   is the decision of the developer
-- show the languages in up to 5 columns and allow to sort the langagues by default by the number of speakers as it is now, but alternative alphabethic or grouped by region
+- show the languages in up to 5 columns and allow to sort the languages by default by the number of speakers, but
+  alternatively alphabetically or grouped by region; now the list is sorted by the id, which follows the number of
+  speakers only from the id 9 on, e.g. German (id 3, 120 million) is before Hindi (id 9, 611 million)
 
 ## concept
 
@@ -241,6 +243,24 @@ Next step: compare an array with keys by its keys and sort only a list without k
 `body: languages:` and the added entries; tests first: one grown list in a message with keys names only this list,
 and two lists that differ name both. The expected message of the test "json in json files" of `lib_tests.php`
 ("pos  5: pos  20: …") changes with it.
+
+## the update of a list with a missing sql function
+
+`sandbox_list_named::update` first updates the first object of each missing sql function with the statement that
+creates the function, but then calls `sql_update_call_with_par` for the whole `$upd_lst`, so this object is updated a
+second time and the change is probably also logged twice; `insert` removed these objects with `filter_by_name` before
+(log `2026-12-12_insert_order.md`, which changed only the insert, because the order of the updates gives no id).
+Next step: tests first, the statements of an update with one missing function update each object once (positive) and
+with all functions too (negative); then like `insert` one list of statements with the create statement in the place
+of the first call.
+
+## the routines of mariadb
+
+`db/select/mysql/routines.sql`, which `sql_db::get_functions` reads, selects the routines with
+`specific_schema = 'public'`; the routines of mariadb probably have no `specific_schema`, but `routine_schema`, which
+is the name of the database, so for mariadb the select fails or finds no function and every insert of a list tries to
+create its functions again. `db/select/mysql/functions_to_drop.sql` uses `routine_schema = DATABASE()`. Next step:
+check with a mariadb pod and use `routine_schema = DATABASE()` also in `routines.sql`.
 
 ## the test runs reach the sys_log throttle
 

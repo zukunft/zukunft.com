@@ -77,6 +77,8 @@ class sql
     // not yet checked in sql_creator
     const string NULL_VALUE = 'NULL';
     const string DROP_MYSQL = 'DROP PROCEDURE IF EXISTS';
+    // followed by the signature, because the drop of a name used with other parameters too fails without it
+    const string DROP_FUNCTION = 'DROP FUNCTION IF EXISTS';
     const string TRUNCATE = 'TRUNCATE';
     const string CASCADE = 'CASCADE';
     const string FUNCTION = 'FUNCTION';

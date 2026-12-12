@@ -1690,6 +1690,8 @@
             db/sql_db.php
     \-- drop_view - section for function drop_view not yet defined that it should be private supporting functions in /db
             /sql_db.php
+    \-- drop_functions - section for function drop_functions not yet defined that it should be private supporting functi
+            ons in /db/sql_db.php
     \-- reset_seq_all - section for function reset_seq_all not yet defined that it should be private supporting function
             s in /db/sql_db.php
     \-- reset_seq - section for function reset_seq not yet defined that it should be private supporting functions in /db
@@ -3739,6 +3741,8 @@
     \-- update - section for function update not yet defined that it should be save in /sandbox/sandbox_list_named.php
     \-- delete - section for function delete is expected to be del in /sandbox/sandbox_list_named.php
     \-- sql_insert - section for function sql_insert is expected to be sql write in /sandbox/sandbox_list_named.php
+    \-- sql_insert_in_order - section for function sql_insert_in_order not yet defined that it should be save in /sandbo
+            x/sandbox_list_named.php
     \-- sql_update - section for function sql_update not yet defined that it should be save in /sandbox/sandbox_list_nam
             ed.php
     \-- sql_update_call_with_par - section for function sql_update_call_with_par not yet defined that it should be save 
