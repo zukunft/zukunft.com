@@ -45,6 +45,18 @@ that the script has been finished successfully or with x errors. Similar for the
 - the role reads the summary of the three php scripts from their registered output with the same pattern as the unit
   test, so a renamed summary line fails the test instead of letting every install end "finished successfully"
 
+### Follow-up request of 2026-12-12
+
+"fix the issues 1 to 5" of the review of the uncommitted changes; for this feature:
+
+- issue 1: a second install of `install.sh` failed on `CREATE USER` of the existing database user, which the new error
+  count counts, so every second install ended with "finished with 1 error(s)"; now `install.sh` asks `pg_roles` first
+  and creates the user only if it does not exist, else it sets the password of the `.env`, like the role does with
+  `community.postgresql.postgresql_user` (`database.yml`), so that the pod can log in also with a changed password
+- issue 2: both log files are staged in an older version; `git add` is a step of the developer (coding.md)
+- issue 4: the comment of the first test run of `install.sh` said "the errors are not counted", but only the errors of
+  its summary are not counted, an exit code other than 0 is counted by the `ERR` trap
+
 ## Expected changes
 
 | # | change | files | result |
@@ -64,3 +76,11 @@ that the script has been finished successfully or with x errors. Similar for the
 | the first install with `install.sh` | ends after the job scheduler without a message | ends with the result, on a dev pod often "finished with x error(s)" until the errors of the tests on a new pod are fixed | decision 1 |
 | `docs/llm/pending.md` | the task "install script" | unchanged | the developer removes the item |
 | `docs/llm/pending_prio_2.md` | — | the errors of the install that no summary line names: the reset on a test or prod pod and the import of the full load | coding.md rule 3, the gap of the count |
+
+## Unexpected changes
+
+| file | old | new | reason |
+| --- | --- | --- | --- |
+| `unit/install_steps_tests.php` (`run`, new `creates_user_unchecked`, `INSTALL_USER_CHECK`, `INSTALL_USER_CREATE`, `SAMPLE_USER_CREATE`) | — | `install.sh` asks for the database user before it creates it, and a script that creates the user without asking is found | follow-up of 2026-12-12, issue 1, tests first |
+| `script/install.sh` (`installAndConfigurePostgresql`) | `CREATE USER` on every install | `CREATE USER` only if `pg_roles` has no user of the name, else `ALTER USER` with the password of the `.env` | follow-up of 2026-12-12, issue 1 |
+| `script/install.sh` (`testZukunft`) | "the errors are not counted" | "the errors of its summary are not counted" | follow-up of 2026-12-12, issue 4 |

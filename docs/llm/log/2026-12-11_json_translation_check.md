@@ -66,6 +66,16 @@ Decisions of the lead:
 - a line names the home file, the objects without translation in at least one language of all objects of the file,
   the number per language and the first three of them
 
+### Follow-up request of 2026-12-12
+
+"fix the issues 1 to 5" of the review of the uncommitted changes; for this feature:
+
+- issue 3: the docblocks of `json_validation::cross_translation_hits`, `translation_hits` and
+  `coding_rule_tests::json_translation_tests` named three checks, not the missing translations
+- issue 5: coding.md rule 2, five lines of `json_validation` packed a condition with a ternary, a `??` or a second
+  condition; now split into named steps, the translations and their texts behind the new `translation_list` and
+  `translation_text`, without a change of the result
+
 ## Expected changes
 
 | # | change | files | result |
@@ -91,3 +101,6 @@ Decisions of the lead:
 | `utils/json_validation.php` (`translation_hits`, `add_translation_texts`, `translation_object`, new `translation_missing_hits`, `missing_languages`, `CHK_TRL_MISSING`, `OBJ_DESC`, `MISSING_SAMPLES`, the section of the report) | three checks | four, the missing translations per home file | follow-up of 2026-12-11, decision 2 |
 | `docs/llm/json_structure.md` (Translations) | the differing, repeated and clashing translations | also the missing ones per home file | follow-up of 2026-12-11 |
 | `docs/json_findings.md` | — | about 70 lines of missing translations, written by the next run of `test/json_validation.php` | generated |
+| `utils/json_validation.php` (the docblocks of `cross_translation_hits` and `translation_hits`) | three checks | also the missing translations | follow-up of 2026-12-12, issue 3 |
+| `unit/coding_rule_tests.php` (the docblock of `json_translation_tests`) | three checks | also the missing translations | follow-up of 2026-12-12, issue 3 |
+| `utils/json_validation.php` (`translation_object`, `add_translation_texts`, `missing_languages`, new `translation_list`, `translation_text`) | five lines with a condition and a ternary, a `??` or a second condition | named steps and two helpers, the same result | follow-up of 2026-12-12, issue 5 |

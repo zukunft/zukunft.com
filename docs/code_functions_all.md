@@ -9286,6 +9286,10 @@
     \-- checksum - section for function checksum not yet defined that it should be api in /system/wikidata_import.php
     \-- html - section for function html not yet defined that it should be html in /system/wikidata_import.php
     \-- key_form - section for function key_form not yet defined that it should be html in /system/wikidata_import.php
+\-- language_list
+    \-- select_list_item - section for function select_list_item missing in /types/language_list.php
+    \-- start_page_links - section for function start_page_links missing in /types/language_list.php
+    \-- selector - section for function selector missing in /types/language_list.php
 \-- type_list
     \-- reset - section for function reset is expected to be construct and map in /types/type_list.php
     \-- set_from_json_array - section for function set_from_json_array is expected to be set and get in /types/type_list
@@ -11055,8 +11059,10 @@
         \-- phrase_data - the answer of the phraseData api is the export json without the api message header, so it
     \-- fill
         \-- phrase_data - fill the request cache of a page from one answer of the phraseData api, so that the page
+    \-- 2
+        \-- language_list - the list of the view "Language selection",
+                 which the world icon of the static start page opens
     \-- 1
-        \-- language_list - 
         \-- view_link_type_list - @return int the database id of the default view link type
         \-- user_type_list - 
     \-- selector

@@ -1,5 +1,139 @@
 # pending - list of planned llm prompts with prio 1
 
+## the installation on zukunft.com
+
+An ansible based installation is online at https://www.zukunft.com. It is based on master of the afternoon of
+2026-12-11, but parts that work in the local test do not work there, e.g. the signup
+https://www.zukunft.com/http/view.php?m=signup&9ix=1. The main task is to fix as many bugs as possible for the next
+full installation.
+
+### what the calls of zukunft.com show (2026-12-12)
+
+read-only calls of the pages, no form sent:
+
+1. **the view ids differ from the development pod**, which is the cause of most failures: on zukunft.com view 3 is
+   the Calculator and the views 3 to 15 of the development pod have the next id, e.g. login 12 instead of
+   `views::LOGIN_ID` 11 and signup 14 instead of `views::SIGNUP_ID` 13 (the views from 17 on keep their id); the
+   triples have other ids too, e.g. the PV triple -3846 instead of -3848; so every link and form with a pinned id
+   opens the wrong view:
+   - the signup form posts `m=13`, which is the logout view there: the error of "## login page" below
+   - the user menu links "Log in" to `m=11` (the verb view there) and "Signup" to `m=13`; the short urls `/signup`,
+     `/login`, `/logout` and `/login_activate` of the docroot redirect to the same wrong ids
+   - the start page links a word with `m=3` (`views::WORD_ID`, the Calculator there), a triple with `m=4` (the word
+     view there) and a result with `m=9` (the formula view there)
+   - `m=8` is the ref view there, but the frontend builds a formula for it (`views::FORMULA_ID`): the error of
+     "## bug fixing" below; also `m=word_default&id=288` shows the triple 288 and `m=result_default` builds a verb
+   - cause: `sandbox_list_named::insert` first inserts the first object of each sql function that the database does
+     not have yet, together with the function, and only then the others; a new database has no function, so e.g. the
+     Calculator, the first view with a `style`, gets id 3; the development database keeps its functions, because
+     `sql_db::reset_db_core` drops only the tables and the views, so there the ids follow the order of the files
+2. **an error is lost instead of logged**: a new function name of `sys_log_function` is saved with
+   `$sys->system_user()`, but `system_object::load_system_users` has no caller, so the list of the system users is
+   empty and only filled by `set_fallback_users` in `dev`; on zukunft.com this gives "fallback system users can be
+   called in development for recovery", "User id not found for system" and the failed insert of the sys_log entry
+   (null `sys_log_function_id`), so the admin never sees the error; `translation.php` and `system_object.php:306`
+   use the same getter
+3. **the internal error with its sql is shown to the visitor**, e.g. https://www.zukunft.com/http/view.php?m=8, which
+   `system_object::echo_errors_default` prevents only for `ENV=prod`; the signup error shows the password and the
+   token (see "## login page")
+4. **the guest page cache ignores the language**: https://www.zukunft.com/http/view.php?m=158 shows the German page in
+   every call without `q`, `m=language_select` the English one (see "whether `db_cache_page::api_key` gets a required
+   language parameter" of "#### for the developer to decide" below)
+5. **the table view without a phrase stops**: https://www.zukunft.com/http/view.php?m=2 shows only the "Collecting
+   data" part and the page never follows
+6. the first call of a page that is not cached takes up to 30 s (`?q=de` 32 s, `m=2&id=-1333` 24 s), the next 0.5 s
+
+works: the start view and its table, the static start pages, the four calculators of the pinned views, the search,
+About, the docs and the language switch with `q`
+
+### how the installation is tested
+
+- each fix is tested first with `test/test_part.php` and before its commit with `test/test.php` (developer)
+- a new database is the case that the development pod never has (finding 1), so a new pod is installed before the
+  next installation on zukunft.com: by `test.yml` with `zukunft_initial_install=true` on a local Debian 13 vm, or
+  cheaper by a `reset_db.php` that also drops the sql functions of the program (question below)
+- `bin/pod_check.php <url>` (task 3) calls the pages of a pod read-only and names each wrong page: the developer runs
+  it on localhost and on the local test pod, the llm on zukunft.com after each installation, and the install runs it
+  as its last step, so that its errors count in the result of the install
+- what the check finds on zukunft.com is added to the findings above and fixed in the order of the tasks below; the
+  tasks 1 to 3 are needed for the next installation, which starts with an empty database
+  (`zukunft_reset_existing_db=true`), because the ids of a pod are given by its first import
+
+#### questions to the developer
+
+- a local Debian 13 vm for `test.yml`, or `sql_db::reset_db_core` drops the sql functions too, so that every local
+  reset is a new database (slower, because each function is created again), or both?
+
+### 1. the same ids on every new pod (finding 1, "## login page" and "## bug fixing" below)
+
+- tests first: the insert calls of a list keep the order of the list without any sql function in the database
+  (positive: the Calculator stays the 16th view of `system_views.json`) and with all functions (negative: no object
+  moves)
+- `sandbox_list_named::insert` inserts in the order of the list: the first object of a missing sql function creates
+  the function at its own place, not before the others
+- a check at the end of the db setup that every view of `views::TEST_VIEW_IDS` has this id in the database, each
+  difference an internal error, so that the install counts it
+- the development pod keeps its ids, so no `list.csv` and no snapshot should change
+
+### 2. the log writer without fallback users (finding 2)
+
+- tests first: a new function name is logged with the system user also outside of `dev`, and a log entry is never
+  inserted without its function
+- the getter of the system user of `text_log_functions`, `translation.php` and `system_object.php:306`
+
+#### questions to the developer
+
+- the log writer takes the virtual system user `user::system()` like `sql_db::setup_db` (recommended, no database
+  read), or the backend and the frontend load the system users at their start (`load_system_users`)?
+- does `set_fallback_users` stay for `dev`? it hides the missing load in every local test
+
+### 3. the check of a pod (`bin/pod_check.php`)
+
+- the pages and what each must show: http 200, the page after the "Collecting data" part, no internal error text,
+  the title of the view; signup, login and every view of `views::TEST_VIEW_IDS` by its code id and by its id (so a
+  moved id is found), the start pages in all languages, the short urls and the calculators of the pinned views
+- only GET and no form, so that it is safe on a production pod
+- tests first: the check of one answer is a pure function with a positive and a negative test in `unit/`
+- the ansible role and `script/install.sh` run it as their last step and count its errors in the result
+- check whether `main.yml` needs `zukunft_run_tests` to write the pages of the pinned views (prod never sets it); the
+  calculators of the pinned views exist on zukunft.com without the full load
+
+### 4. no internal error text and no secret for the visitor (finding 3, "## login page" below)
+
+#### questions to the developer
+
+- which `ENV` has the `.env` of zukunft.com? with `prod` the "ERROR internal" lines of finding 3 should not be shown
+
+### 5. the guest page cache in the language of the page (finding 4)
+
+### 6. the table view without a phrase (finding 5)
+
+### 7. later: code ids instead of pinned ids in the production code
+
+`src/main` uses `views::*_ID` 262 times (49 in `frontend.php`), `verbs::*_ID` 109 times and `triples::*_ID` 35 times;
+after task 1 they match on a new pod, but not on a pod whose data has changed before an upgrade; part of "### id usage"
+below, file by file, with the short urls `/signup`, `/login`, `/logout`, `/login_activate`, `/find` and `/settings`
+written with the code id (`m=signup`)
+
+## login page
+
+in case of an error on https://www.zukunft.com/http/view.php?m=signup&9ix=1 do not show the password and the token e.g. :
+Mandatory field id missing in form url array {"un":"timon","um":"timon@zukunft.com","uw":"jaewohWuex7c","uwr":"QuahwahR5IeR","token":"31040a82c0c005693111b3f341c9c3164182013195a8985d304567cf8fc22932","m":"13","9ix":"1","z":0}
+
+## bug fixing
+
+try to fix this bug:
+
+000.9268 ERROR internal system_form: Zukunft\ZukunftCom\main\php\web\formula\formula is not expected to link a single phrase 000.9268
+000.9269 FATAL ERROR! fallback system users can be called in development for recovery 000.9270 ERROR internal user_list: User id not found for system in 000.9270
+000.9270 ERROR internal text_log_functions: user missing while adding of sys_log_function 000.9270
+000.9270 ERROR internal type_list: Type id system_form (Zukunft\ZukunftCom\main\php\cfg\system\sys_log_function 0) not expected 000.9270
+000.9284 ERROR internal text_log_functions: Insert of add syslog failed. failed due using "PREPARE sys_log_insert_01101501100 (timestamp, bigint, text, smallint, text, text) AS INSERT INTO sys_log (sys_log_time,user_id,sys_log_trace,sys_log_level_id,sys_log_text,sys_log_description) VALUES ( $1,$2,$3,$4,$5,$6 ) RETURNING sys_log_id;" because: Database error ERROR: null value in column "sys_log_function_id" of relation "sys_log" violates not-null constraint 000.9284 DETAIL: Failing row contains (15409, 2026-12-12 06:26:56, 1, null, #0 /var/www/html/src/main/php/web/component/execute/system_form...., 5, 2026-12-12 07:26:56.667404, Zukunft\ZukunftCom\main\php\web\formula\formula is not expected ..., Zukunft\ZukunftCom\main\php\web\formula\formula is not expected ..., null, 1). when querying PREPARE sys_log_insert_01101501100 (timestamp, bigint, text, smallint, text, text) AS INSERT INTO sys_log (sys_log_time,user_id,sys_log_trace,sys_log_level_id,sys_log_text,sys_log_description) VALUES ( $1,$2,$3,$4,$5,$6 ) RETURNING sys_log_id; 000.9284
+000.9284 Zukunft.com has detected a critical internal error:
+000.9284
+000.9284 Zukunft\ZukunftCom\main\php\web\formula\formula is not expected to link a single phrase.
+000.9284
+
 ## start page
 
 the world icon before "English · Deutsch · Italiano · Français · Español " on http://localhost/index.html should link to a page that shows all languages with a link to the related index_de.html page

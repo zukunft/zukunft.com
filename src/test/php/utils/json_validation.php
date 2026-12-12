@@ -681,8 +681,8 @@ class json_validation
     }
 
     /**
-     * check that the main data gives each translation once and the same, and that no two objects have the same name
-     * in a language
+     * check that the main data gives each translation once and the same, that no two objects have the same name
+     * in a language and which objects miss a translation in a main language
      *
      * only the main data, because these files are all imported into the same pod, while the
      * test data contains alternative versions of the same scenario on purpose
@@ -713,7 +713,8 @@ class json_validation
      * @param array $json_by_file map of the file name to the decoded json file in the order of the import, so that the
      *                            first file that declares an object is its home
      * @return array map of the check e.g. self::CHK_TRL_DIFF to its findings: the translations that two files give
-     *               differently, the ones that more than one file gives and the names that two objects have in a language
+     *               differently, the ones that more than one file gives, the names that two objects have in a language
+     *               and per home file the objects without a translation in a main language
      */
     function translation_hits(array $json_by_file): array
     {
@@ -773,7 +774,8 @@ class json_validation
     private function translation_object(string $sec_name, array $entry, string $file_name): array
     {
         // the name of a triple without an explicit name is generated in a language from the translated from and to
-        $generated = ($sec_name == json_fields::TRIPLES and ($entry[json_fields::NAME] ?? '') == '');
+        $explicit_name = $entry[json_fields::NAME] ?? '';
+        $generated = ($sec_name == json_fields::TRIPLES and $explicit_name == '');
         $result = [
             self::OBJ_HOME => $file_name,
             self::OBJ_PLAIN => !$generated,
@@ -796,16 +798,41 @@ class json_validation
         if (is_string($desc) and trim($desc) != '') {
             $obj[self::OBJ_DESC] = true;
         }
-        $trl_lst = $entry[json_fields::TRANSLATIONS] ?? [];
-        foreach (is_array($trl_lst) ? $trl_lst : [] as $lan => $trl) {
+        foreach ($this->translation_list($entry) as $lan => $trl) {
             foreach (self::TRL_FIELDS as $field) {
-                $text = is_array($trl) ? ($trl[$field] ?? '') : '';
+                $text = $this->translation_text($trl, $field);
                 // the file as key, because an object declared twice in one file is no second file
-                if (is_string($text) and $text != '') {
+                if ($text != '') {
                     $obj[self::OBJ_TEXTS][$lan][$field][$text][$file_name] = true;
                 }
             }
         }
+    }
+
+    /**
+     * @param array $entry a named object of a json file e.g. a word
+     * @return array the translations of the entry per language, empty also if its translations are no list
+     */
+    private function translation_list(array $entry): array
+    {
+        $trl_lst = $entry[json_fields::TRANSLATIONS] ?? [];
+        $result = is_array($trl_lst) ? $trl_lst : [];
+        return $result;
+    }
+
+    /**
+     * @param mixed $trl the translation of one language e.g. ["name" => "Prozent"]
+     * @param string $field the text of the translation e.g. json_fields::NAME
+     * @return string the text, empty if the translation does not have it or it is no text e.g. a number
+     */
+    private function translation_text(mixed $trl, string $field): string
+    {
+        $result = '';
+        if (is_array($trl)) {
+            $text = $trl[$field] ?? '';
+            $result = is_string($text) ? $text : '';
+        }
+        return $result;
     }
 
     /**
@@ -937,9 +964,11 @@ class json_validation
         $result = [];
         foreach (languages::DATA_LANGUAGES as $lan) {
             $texts = $obj[self::OBJ_TEXTS][$lan] ?? [];
+            $has_name = array_key_exists(json_fields::NAME, $texts);
+            $has_desc = array_key_exists(json_fields::DESCRIPTION, $texts);
             // a triple without an explicit name gets its name in the language from the translated from and to
-            $no_name = ($obj[self::OBJ_PLAIN] and !array_key_exists(json_fields::NAME, $texts));
-            $no_desc = ($obj[self::OBJ_DESC] and !array_key_exists(json_fields::DESCRIPTION, $texts));
+            $no_name = ($obj[self::OBJ_PLAIN] and !$has_name);
+            $no_desc = ($obj[self::OBJ_DESC] and !$has_desc);
             if ($no_name or $no_desc) {
                 $result[] = $lan;
             }

@@ -163,6 +163,9 @@ class base_ui_tests
     const string START_PAGE_SEARCH_DE = 'Suchen';
     const string START_PAGE_LOGIN = 'login';
     const string START_PAGE_LOGIN_DE = 'Anmelden';
+    // the title of the world icon of the start page, which has no text, e.g. title_language_select of de.yaml
+    const string START_PAGE_LANGUAGES = 'Select language';
+    const string START_PAGE_LANGUAGES_DE = 'Sprache auswählen';
     const string START_PAGE_LICENCE = 'Licence unless otherwise stated and the';
     // the home page that the logo links to as config.yaml sets it and a url with a script that must not be linked
     const string LOGO_URL_START_PAGE = '/index.html';
@@ -707,10 +710,18 @@ class base_ui_tests
         $t->assert_text_not_contains($test_name, $page_no_search, $html::CLASS_SEARCH_TEXT_SECTION);
         $test_name = '... and none below the search field';
         $t->assert_text_not_contains($test_name, $page_no_search, $html::CLASS_SEARCH_HINT_SECTION);
-        // the footer links the major languages by their local name behind the icon of the language menu
+        // the footer links the major languages by their local name behind the icon of the language menu, which opens
+        // the view of all languages
         $test_name = 'the footer of the start page has the icon of the language menu';
         $t->assert_text_contains($test_name, $page_one, $html::LANGUAGES_BEGIN . '<div class="'
-            . $html::CLASS_LANGUAGE_LINKS . '"><i class="' . icons::GLOBE . '"></i> ');
+            . $html::CLASS_LANGUAGE_LINKS . '"><a href="');
+        // e.g. for a language that the line does not show, and the view returns to the start page like the login
+        $test_name = '... as the link to the view of all languages with its title, because the icon has no text';
+        $start_back = url_var::ADD . url_var::BACK . url_var::START_PAGE . url_var::EQ . url_var::TRUE;
+        $lan_view_url = api::MAIN_SCRIPT . url_var::PAR . url_var::MASK . url_var::EQ . views::LANGUAGE_SELECT . $start_back;
+        $lan_view_link = '<a href="' . htmlspecialchars($lan_view_url, ENT_QUOTES) . '" title="' . self::START_PAGE_LANGUAGES . '">';
+        // the space behind the icon outside the link, so that it is not underlined
+        $t->assert_text_contains($test_name, $page_one, $lan_view_link . '<i class="' . icons::GLOBE . '"></i></a> ');
         $test_name = '... and a link to each language of the list by its local name e.g. US English';
         $no_file_url = api::MAIN_SCRIPT . url_var::PAR . url_var::LANGUAGE . url_var::EQ . languages::US_ENGLISH;
         $t->assert_text_contains($test_name, $page_one,
@@ -731,6 +742,8 @@ class base_ui_tests
         $test_name = '... but without a language no line';
         $page_no_lan = $html->start_page($markers, $pin, $texts, [], languages::DEFAULT, $msg_ui);
         $t->assert_text_not_contains($test_name, $page_no_lan, $html::CLASS_LANGUAGE_LINKS);
+        $test_name = '... and no link to the view of all languages';
+        $t->assert_text_not_contains($test_name, $page_no_lan, url_var::MASK . url_var::EQ . views::LANGUAGE_SELECT);
         // the one place of the naming rule of the static start pages in the docroot
         $test_name = 'the static start page of German is index_de.html';
         $t->assert($test_name, html_base::start_page_file_name(languages::TRANSLATE), self::START_PAGE_FILE_DE);
@@ -813,6 +826,15 @@ class base_ui_tests
         $t->assert_text_contains($test_name, $page_de, url_var::MASK . url_var::EQ . views::SIGNUP . $start_back_de);
         $test_name = '... the login';
         $t->assert_text_contains($test_name, $page_de, url_var::MASK . url_var::EQ . views::LOGIN . $start_back_de);
+        $test_name = '... and the view of all languages';
+        $lan_view_de = url_var::MASK . url_var::EQ . views::LANGUAGE_SELECT . $start_back_de;
+        $t->assert_text_contains($test_name, $page_de, $lan_view_de);
+        $test_name = '... with the German title of the world icon';
+        $title_de = 'title="' . self::START_PAGE_LANGUAGES_DE . '"><i class="' . icons::GLOBE . '"';
+        $t->assert_text_contains($test_name, $page_de, $title_de);
+        // negative: no English title of the template is left
+        $test_name = '... and not the English one';
+        $t->assert_text_not_contains($test_name, $page_de, 'title="' . self::START_PAGE_LANGUAGES . '"');
         $test_name = '... the start view of the logo';
         $t->assert_text_contains($test_name, $page_de, '<a href="' . api::MAIN_SCRIPT . url_var::PAR . $lan_de . '">');
         $test_name = '... and the search';

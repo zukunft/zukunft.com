@@ -73,6 +73,12 @@ class install_steps_tests
     const string INSTALL_CALL_COMMENTED = '# php "$WWW_ROOT/test/test.php"';
     // a command of the role that runs no script of the program
     const string ROLE_COMMAND_COMPOSER = 'composer install --no-dev --no-interaction';
+    // the question of install.sh for the database user and its creation, because a second install keeps the user,
+    // so creating it again fails and counts as an error, while the role ensures the user (postgresql_user)
+    const string INSTALL_USER_CHECK = 'SELECT 1 FROM pg_roles WHERE rolname';
+    const string INSTALL_USER_CREATE = 'CREATE USER';
+    // a creation of the database user without the question whether it exists
+    const string SAMPLE_USER_CREATE = 'sudo -u postgres psql -c "CREATE USER zukunft_user;"';
 
     function run(test_cleanup $t): void
     {
@@ -102,6 +108,14 @@ class install_steps_tests
         $composer_steps = $this->role_command_steps(self::ROLE_COMMAND_COMPOSER);
         $t->assert($test_name, $composer_steps, []);
 
+        $t->subheader($ts . 'second install');
+        // e.g. a second install would else end with "finished with 1 error(s)" by the existing database user
+        $test_name = 'install.sh asks for the database user before it creates it, like the role ensures the user';
+        $t->assert($test_name, $this->creates_user_unchecked($install_text), false);
+        // negative: a creation without the question is found
+        $test_name = '... but a script that creates the user without asking is found';
+        $t->assert($test_name, $this->creates_user_unchecked(self::SAMPLE_USER_CREATE), true);
+
         $t->subheader($ts . 'result of the install');
         // e.g. a renamed summary line of the test run would else let every install end with "finished successfully"
         $test_name = 'the install counts the test and the internal errors of the summary of a php script';
@@ -116,6 +130,20 @@ class install_steps_tests
         // negative: only a line of the summary is counted, not a number of errors that the text of an error names
         $test_name = '... but not the errors named within the text of an error';
         $t->assert($test_name, $this->reported_errors(self::SAMPLE_ERROR_TEXT), 0);
+    }
+
+    /**
+     * @param string $script the text of an install script e.g. of install.sh
+     * @return bool true if the script creates the database user without asking first whether it exists, which fails
+     *              on a second install
+     */
+    private function creates_user_unchecked(string $script): bool
+    {
+        $check_pos = strpos($script, self::INSTALL_USER_CHECK);
+        $create_pos = strpos($script, self::INSTALL_USER_CREATE);
+        $checked = ($check_pos !== false and $check_pos < $create_pos);
+        $result = ($create_pos !== false and !$checked);
+        return $result;
     }
 
     /**

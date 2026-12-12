@@ -493,7 +493,10 @@ only as the title of the link. In these texts `{version}`
 version, and `{intro}` (`html_base::INTRO_PLACEHOLDER`) is the link to
 `docs/idea_and_intro.md` (`markdown::DOC_INTRO`) with the `intro link` of
 `startup` as its text, on a line of its own. The footer has above About and Privacy Policy the icon
-of the language menu and a link per major language by its local name e.g.
+of the language menu, which opens the view "Language selection" (`views::LANGUAGE_SELECT`) in the language of the
+page; its list of all languages of the database (`web/types/language_list::start_page_links`), also of a regional
+variant, links each language by its local name to its start page (`html_base::start_page_url`). Behind the icon
+follows a link per major language by its local name e.g.
 "العربية", which opens the main script with the language; the major languages
 are those of the database without a regional variant e.g. US English
 (`language_list::major_languages`), and the page loads the icon font for the icon.

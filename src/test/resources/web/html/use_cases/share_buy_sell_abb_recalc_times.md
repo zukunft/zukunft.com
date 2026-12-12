@@ -9,11 +9,11 @@ browser: firefox, timer resolution: 0.02 ms
 | | sample | generated page |
 |---|---:|---:|
 | html size (kB) | 98 | 686 |
-| load until the test script (ms) | 30.28 | 69.18 |
-| - calc page build (ms) |  | 30.40 |
-| test call of the page load (ms) | 58.04 | 90.40 |
-| test call of the edits (ms) | 365.74 | 442.77 |
-| test call of the parts of an edit (ms) | 88.95 | 139.19 |
+| load until the test script (ms) | 30.78 | 57.96 |
+| - calc page build (ms) |  | 27.96 |
+| test call of the page load (ms) | 45.98 | 71.97 |
+| test call of the edits (ms) | 357.45 | 436.67 |
+| test call of the parts of an edit (ms) | 69.37 | 137.41 |
 | fields measured | 10 | 10 |
 | fields not measured | 14 | 14 |
 
@@ -21,43 +21,43 @@ browser: firefox, timer resolution: 0.02 ms
 
 | field | sample (ms) | generated page (ms) | generated / sample |
 |---|---:|---:|---:|
-| Earnings per share 2027 (estimate) | 0.96 | 11.05 | 11.5 |
-| Share price | 1.34 | 9.47 | 7.1 |
-| Fair price-earnings ratio | 0.97 | 8.65 | 8.9 |
-| Free cash flow 2026 | 1.07 | 8.50 | 7.9 |
-| Cash flow growth over the next ten years | 1.04 | 8.21 | 7.9 |
-| Earnings per share 2026 (estimate) | 0.89 | 8.17 | 9.2 |
-| Required return (discount rate) | 1.06 | 8.04 | 7.6 |
-| Analyst consensus target | 0.90 | 7.47 | 8.3 |
-| Margin of safety (decision threshold) | 0.88 | 7.47 | 8.5 |
-| Fair EV/EBITA multiple | 0.87 | 6.91 | 8.0 |
-| mean | 1.00 | 8.39 | 8.4 |
+| Share price | 1.15 | 8.45 | 7.3 |
+| Free cash flow 2026 | 0.95 | 8.28 | 8.7 |
+| Fair price-earnings ratio | 0.95 | 8.19 | 8.6 |
+| Earnings per share 2027 (estimate) | 1.04 | 8.09 | 7.8 |
+| Cash flow growth over the next ten years | 0.89 | 7.97 | 9.0 |
+| Fair EV/EBITA multiple | 0.90 | 7.45 | 8.3 |
+| Margin of safety (decision threshold) | 0.89 | 7.41 | 8.3 |
+| Analyst consensus target | 0.92 | 7.37 | 8.0 |
+| Required return (discount rate) | 0.92 | 6.96 | 7.6 |
+| Earnings per share 2026 (estimate) | 0.85 | 6.77 | 7.9 |
+| mean | 0.95 | 7.70 | 8.1 |
 
-## Most time consuming parts of the generated page by an edit of Earnings per share 2027 (estimate)
+## Most time consuming parts of the generated page by an edit of Share price
 
 The steps that the page measures, each with the parts that it calls (4):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| calc result panel | step | 2.00 | 14.86 |
-| calc recalculate | step | 2.00 | 1.78 |
-| calc read only fields | step | 2.00 | 0.80 |
-| calc warnings | step | 2.00 | 0.10 |
+| calc result panel | step | 2.00 | 13.74 |
+| calc recalculate | step | 2.00 | 1.82 |
+| calc read only fields | step | 2.00 | 0.66 |
+| calc warnings | step | 2.00 | 0.08 |
 
 The functions and the html by their own time without the functions that they call (10 of 132):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| decimalsOf | function | 98.00 | 1.52 |
-| sorted | function | 1114.00 | 1.12 |
-| set outerHTML | html | 4.00 | 1.04 |
-| lowerChemicalDigits | function | 2.00 | 0.98 |
-| property | function | 3890.00 | 0.98 |
-| allKinds | function | 64.00 | 0.96 |
-| subItems | function | 1050.00 | 0.66 |
-| hasFlag | function | 742.00 | 0.64 |
-| hintNamesUnit | function | 26.00 | 0.64 |
-| resultTable | function | 2.00 | 0.62 |
+| decimalsOf | function | 98.00 | 1.86 |
+| sorted | function | 1114.00 | 0.96 |
+| allKinds | function | 64.00 | 0.90 |
+| set outerHTML | html | 4.00 | 0.84 |
+| property | function | 3890.00 | 0.82 |
+| lowerChemicalDigits | function | 2.00 | 0.68 |
+| subItems | function | 1050.00 | 0.62 |
+| hasFlag | function | 742.00 | 0.62 |
+| hintNamesUnit | function | 26.00 | 0.58 |
+| calculated | function | 120.00 | 0.50 |
 
 ## Most time consuming parts of the sample by an edit of Share price
 
@@ -65,6 +65,6 @@ The functions and the html by their own time without the functions that they cal
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| set innerHTML | html | 38.00 | 0.13 |
+| set innerHTML | html | 38.00 | 0.10 |
 
 ## Measured fields of only one page (0)

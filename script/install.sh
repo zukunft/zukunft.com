@@ -262,8 +262,15 @@ installAndConfigurePostgresql() {
     # TODO Prio 1 use the generated or give db password in the php code
     # TODO Prio 2 add postgres admin username and password if postgres is ready running and the standard user name is changed
     # TODO Prio 1 secure the standard postgres user name after install
-    # create the user
-    sudo -u postgres psql -d postgres -U postgres -c "CREATE USER $PGSQL_USERNAME WITH PASSWORD '$PGSQL_PASSWORD';"
+    # create the user only on the first install, because a second install keeps it, so creating it again would fail;
+    # else the password of the .env, so that the pod can log in also if it has changed, like the ansible role does
+    local user_found
+    user_found=$(sudo -u postgres psql -d postgres -U postgres -tAc "SELECT 1 FROM pg_roles WHERE rolname = '$PGSQL_USERNAME'")
+    if [[ "$user_found" != "1" ]]; then
+        sudo -u postgres psql -d postgres -U postgres -c "CREATE USER $PGSQL_USERNAME WITH PASSWORD '$PGSQL_PASSWORD';"
+    else
+        sudo -u postgres psql -d postgres -U postgres -c "ALTER USER $PGSQL_USERNAME WITH PASSWORD '$PGSQL_PASSWORD';"
+    fi
     # drop any old database with the same name; if exists, because a new server has none, which is no error
     sudo -u postgres psql -d postgres -U postgres -c "DROP DATABASE IF EXISTS $PGSQL_DATABASE"
     # create the database
@@ -428,7 +435,8 @@ EOF
 testZukunft() {
     echo -e "\n${GREEN}Test zukunft.com ...${NC}"
 
-    # test the zukunft.com; the errors are not counted, because the first run on a new pod has errors
+    # test the zukunft.com; the errors of its summary are not counted, because the first run on a new pod has errors,
+    # but an exit code other than 0 is, by the ERR trap
     php "$WWW_ROOT/test/test.php"
 
     # TODO Prio 2 remove the test again the zukunft.com by fixing the errors in the first run

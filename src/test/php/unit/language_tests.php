@@ -282,6 +282,18 @@ class language_tests
         $url = $html->url_back(views::START_ID);
         $target = $t->file('unit/language/header_select_list.html');
         $t->assert_html($test_name, $ui_lst->select_list_item($url), $target);
+        // e.g. the view "Language selection", which the world icon of the static start page opens
+        $test_name = 'the list of all languages links a language to its start page e.g. Deutsch to index_de.html';
+        $links = $ui_lst->start_page_links();
+        $de_url = html_base::start_page_url(languages::TRANSLATE);
+        $de_link = '<a href="' . $de_url . '" title="' . languages::TRANSLATE_NAME . '">';
+        $t->assert_text_contains($test_name, $links, $de_link . languages::TRANSLATE_LOCAL_NAME . '</a>');
+        $test_name = '... and English to the static start page of the docroot';
+        $en_url = html_base::start_page_url(languages::DEFAULT);
+        $t->assert_text_contains($test_name, $links, '<a href="' . $en_url . '">' . languages::DEFAULT_LOCAL_NAME . '</a>');
+        // negative: by its local name, which the speakers of the language can read
+        $test_name = '... by its local name and not by its English name';
+        $t->assert_text_not_contains($test_name, $links, '>' . languages::TRANSLATE_NAME . '</a>');
         // e.g. to leave out the texts of the languages of a config value (ui_list::start_intro_text)
         $test_name = 'the frontend language list has the code ids of its languages';
         $code_ids = $ui_lst->code_ids();

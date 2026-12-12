@@ -594,9 +594,22 @@ class html_base
      */
     private function start_view_button(string $msk_code_id, string $name, string $lan): string
     {
+        $url = $this->start_view_url($msk_code_id, $lan);
+        return $this->ref($url, $name, css_class: self::CLASS_BUTTON, with_user: false);
+    }
+
+    /**
+     * @param string $msk_code_id the code id of the view e.g. views::LOGIN, because the view id changes if the views are
+     *                            re-pinned, but the static start page is written only by the next test run
+     * @param string $lan the code id of the language of the page e.g. languages::TRANSLATE
+     * @return string the url of the view in the language of the page with the static start page as its back target
+     */
+    private function start_view_url(string $msk_code_id, string $lan): string
+    {
         $url = api::MAIN_SCRIPT . url_var::PAR . url_var::MASK . url_var::EQ . $msk_code_id
             . url_var::ADD . url_var::BACK . url_var::START_PAGE . url_var::EQ . url_var::TRUE;
-        return $this->ref($this->start_link_url($url, $lan), $name, css_class: self::CLASS_BUTTON, with_user: false);
+        $result = $this->start_link_url($url, $lan);
+        return $result;
     }
 
     /**
@@ -651,12 +664,13 @@ class html_base
     /**
      * @param array $lan_lst the local names of the major languages by their code id e.g. ["ar" => "العربية"]
      * @param string $lan the code id of the language of the page e.g. languages::TRANSLATE
-     * @return string the html code of the line with the icon of the language menu and per language its local name,
-     *                linked to the start page of the language and for the language of the page marked as the current
-     *                one without a link, '' without a language
+     * @return string the html code of the line with the icon of the language menu, linked to the view of all
+     *                languages, and per language its local name, linked to the start page of the language and for the
+     *                language of the page marked as the current one without a link, '' without a language
      */
     private function start_languages(array $lan_lst, string $lan): string
     {
+        global $mtr;
         $links = [];
         foreach ($lan_lst as $code_id => $local_name) {
             if ($code_id == $lan) {
@@ -666,8 +680,18 @@ class html_base
                 $links[] = $this->ref(self::start_page_url($code_id), $local_name, with_user: false);
             }
         }
-        $icon = '<' . self::I . ' ' . self::CLASS_HTML . '="' . icons::GLOBE . '"></' . self::I . '> ';
-        return $links == [] ? '' : $this->div($icon . implode(' &middot; ', $links), self::CLASS_LANGUAGE_LINKS);
+        $icon = '<' . self::I . ' ' . self::CLASS_HTML . '="' . icons::GLOBE . '"></' . self::I . '>';
+        // e.g. for a language that the line does not show; the title, because the icon has no text
+        $url = $this->start_view_url(views::LANGUAGE_SELECT, $lan);
+        $title = $mtr->txt(msg_id::TITLE_LANGUAGE_SELECT, $lan);
+        $icon_link = $this->ref($url, $icon, $title, name_is_html: true, with_user: false);
+        $result = '';
+        if ($links != []) {
+            // the space outside the link, so that it is not underlined
+            $line = $icon_link . ' ' . implode(' &middot; ', $links);
+            $result = $this->div($line, self::CLASS_LANGUAGE_LINKS);
+        }
+        return $result;
     }
 
     /**

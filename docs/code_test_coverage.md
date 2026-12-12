@@ -13,7 +13,7 @@ src/main/php, api, http or src/test/php calls, for the developer to decide per
 function whether it is removed or kept; a function whose name appears as a quoted
 text may be called by name e.g. as a callable or a property hook and is marked
 
-1938 of 6800 public functions have at least 2 unit test calls; the 4653 functions below do not; the 209 functions of the last section are called nowhere
+1938 of 6801 public functions have at least 2 unit test calls; the 4653 functions below do not; the 210 functions of the last section are called nowhere
 
 ## 1799 functions of main backend have no test at all
 
@@ -2077,7 +2077,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- id_to_code_id - 0 unit test calls
 ```
 
-## 896 functions of frontend have no test at all
+## 895 functions of frontend have no test at all
 
 ```
 \-- ListBase
@@ -2945,7 +2945,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
 \-- ui_rank
     \-- system_phrases - 0 unit test calls
 \-- ui_select
-    \-- list_select - 0 unit test calls
     \-- phrase_select - 0 unit test calls
     \-- view_list_for - 0 unit test calls
     \-- view_select - 0 unit test calls
@@ -4582,7 +4581,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- table_extension - 5 unit test calls shared by 7 classes
 ```
 
-## 577 functions of frontend have incomplete tests
+## 578 functions of frontend have incomplete tests
 
 ```
 \-- ListBase
@@ -4818,6 +4817,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
 \-- language_list
     \-- select_list_item - 1 unit test calls shared by 3 classes
     \-- selector - 3 unit test calls shared by 24 classes
+    \-- start_page_links - 1 unit test calls
 \-- list_named
     \-- name_link - 15 unit test calls shared by 22 classes
     \-- name_tip - 3 unit test calls shared by 15 classes
@@ -5541,6 +5541,8 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- results_by_word
 \-- ui_log
     \-- user_overwrites_table_pure
+\-- ui_select
+    \-- list_select
 \-- user
     \-- can_see_code_id
     \-- dsp_changes

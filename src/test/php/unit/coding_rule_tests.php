@@ -1411,8 +1411,9 @@ class coding_rule_tests
 
     /**
      * verify that the translation checks of json_validation list a translation that two files give differently or
-     * both, with the home file of the object, and a name that two objects have in one language, because the import
-     * refuses the name for the second object; the files are in import order, so the first is the home
+     * both, with the home file of the object, a name that two objects have in one language, because the import
+     * refuses the name for the second object, and per home file the objects without a name or description in a main
+     * language; the files are in import order, so the first is the home
      *
      * @param test_cleanup $t the test environment
      * @return void
