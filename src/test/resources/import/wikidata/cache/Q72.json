@@ -4,8 +4,8 @@
             "pageid": 200,
             "ns": 0,
             "title": "Q72",
-            "lastrevid": 2575398886,
-            "modified": "2026-11-27T06:01:11Z",
+            "lastrevid": 2581824797,
+            "modified": "2026-12-13T01:57:34Z",
             "type": "item",
             "id": "Q72",
             "labels": {
@@ -816,6 +816,10 @@
                 "to": {
                     "language": "to",
                     "value": "Sūliki"
+                },
+                "mi": {
+                    "language": "mi",
+                    "value": "Hūrika"
                 }
             },
             "descriptions": {

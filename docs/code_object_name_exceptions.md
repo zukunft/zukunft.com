@@ -223,7 +223,7 @@ sql_sync_sequences: $sql_seq
 sql_type_list: $log_lst, $par_lst, $sc_par_lst, $sc_par_lst_sub, $sc_par_lst_upd, $sc_par_typ
 sql_where: $pwh, $whr
 sql_where_list: $whr_lst
-sys_log_function: $fnc, $log_fnc, $log_fuc, $sys_log, $sys_log_fnc, $typ
+sys_log_function: $fnc, $fnc_new, $log_fnc, $log_fuc, $sys_log, $typ
 sys_log_level: $log_typ
 sys_log_list: $answer_lst, $err_lst, $err_lst_ui, $errors, $log_lst, $log_lst_ui, $lst, $lst_ui, $refused_lst, $result, $slg_lst, $sys_lst
 sys_log_status: $log_sta
@@ -321,5 +321,5 @@ views: $msk, $msk_c, $msk_const, $views
 wikidata_import: $imp, $imp_ui
 wikidata_ref_check: $chk
 word_dsp: $wrd_pi
-word_list: $added_wrd_lst, $additional_added, $db_lst, $del_wrd_lst, $dest_wrd_lst, $imp_lst, $lan_wrd_lst, $lst, $lst_long, $new_lst, $no_lst, $parents, $result, $sector_lst, $time_lst, $trl_wrd_lst, $wrd_lst, $wrd_lst2, $wrd_lst_filter, $wrd_lst_map, $wrd_lst_percent, $wrd_lst_scale, $wrd_lst_time
+word_list: $added_wrd_lst, $additional_added, $db_lst, $del_wrd_lst, $dest_wrd_lst, $imp_lst, $lan_wrd_lst, $lst, $lst_long, $new_lst, $no_lst, $parents, $result, $sector_lst, $time_lst, $trl_wrd_lst, $upd_lst, $wrd_lst, $wrd_lst2, $wrd_lst_filter, $wrd_lst_map, $wrd_lst_percent, $wrd_lst_scale, $wrd_lst_time
 xml: $xml_exp, $xml_export

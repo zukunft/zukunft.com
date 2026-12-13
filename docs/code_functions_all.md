@@ -1837,6 +1837,8 @@
     \-- exe_delete - section for function exe_delete missing in /db/sql_par_list.php
     \-- sql_functions_missing - section for function sql_functions_missing not yet defined that it should be filter in /
             db/sql_par_list.php
+    \-- with_functions_created - section for function with_functions_created not yet defined that it should be filter in
+             /db/sql_par_list.php
     \-- order error - order of section  has difference at names should be before add_by_name
 \-- 
     \-- echo_timestamped - section for function echo_timestamped missing in /log_text/text_log_functions.php
@@ -3742,6 +3744,8 @@
     \-- delete - section for function delete is expected to be del in /sandbox/sandbox_list_named.php
     \-- sql_insert - section for function sql_insert is expected to be sql write in /sandbox/sandbox_list_named.php
     \-- sql_insert_in_order - section for function sql_insert_in_order not yet defined that it should be save in /sandbo
+            x/sandbox_list_named.php
+    \-- sql_update_in_order - section for function sql_update_in_order not yet defined that it should be save in /sandbo
             x/sandbox_list_named.php
     \-- sql_update - section for function sql_update not yet defined that it should be save in /sandbox/sandbox_list_nam
             ed.php

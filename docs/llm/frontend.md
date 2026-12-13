@@ -508,7 +508,9 @@ whose negative phrase id names the triple, because the ids differ by pod.
 A pinned view with an empty `url` and an empty `view name` is inactive: it has
 no link on the start page, no short url page and no entry in the `.htaccess`.
 `pinned_pages` (`web/html/pinned_pages.php`) reads the pinned views of
-`config.yaml`, loads these ids via the api and builds the pages; on a pod
+`config.yaml`, loads these ids via the api and builds the pages with the
+languages of the type lists of the database, never with the test files
+`type_lists.json` or `ui_config.json` (`docs/llm/testing.md`); on a pod
 `bin/pinned_pages.php` writes them, started as root by
 `script/server_admin.sh update-pinned-pages` and at the end of its
 `update-program`, because the docroot belongs to root and the pages of the
@@ -523,7 +525,11 @@ Decision of the developer (2026-12-11): the pinned views of the pages are taken
 primarily from the configuration of the pod in the database, which the setup
 imports from `config.yaml` and which an admin can change, read via the api like
 the description of the start view (`ui_list::START_INTRO_NAMES`); `config.yaml`
-is only the default. Until this is done `pinned_pages` reads `config.yaml`
+is only the default, used for the initial setup only (2026-12-13). A change of
+a pinned config value adds a job that writes the pages again and reads the
+database directly, without the api and the config cache, because the update is
+rare and may take longer (2026-12-13); the read is backend code, because `web/`
+never reads the database. Until this is done `pinned_pages` reads `config.yaml`
 (task "update pinned pages" of `docs/llm/pending.md`).
 `system_views_read_tests::run_pinned_views` compares the same pages with the
 files of the repository, which `AUTO_UPDATE_TEST_FILES` writes;

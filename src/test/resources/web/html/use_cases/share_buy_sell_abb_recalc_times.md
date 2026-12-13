@@ -9,11 +9,11 @@ browser: firefox, timer resolution: 0.02 ms
 | | sample | generated page |
 |---|---:|---:|
 | html size (kB) | 98 | 686 |
-| load until the test script (ms) | 74.46 | 162.74 |
-| - calc page build (ms) |  | 59.30 |
-| test call of the page load (ms) | 119.60 | 238.27 |
-| test call of the edits (ms) | 420.82 | 532.60 |
-| test call of the parts of an edit (ms) | 170.31 | 206.58 |
+| load until the test script (ms) | 22.00 | 55.02 |
+| - calc page build (ms) |  | 28.52 |
+| test call of the page load (ms) | 36.21 | 70.14 |
+| test call of the edits (ms) | 392.22 | 440.89 |
+| test call of the parts of an edit (ms) | 60.69 | 149.15 |
 | fields measured | 10 | 10 |
 | fields not measured | 14 | 14 |
 
@@ -21,17 +21,17 @@ browser: firefox, timer resolution: 0.02 ms
 
 | field | sample (ms) | generated page (ms) | generated / sample |
 |---|---:|---:|---:|
-| Share price | 3.39 | 21.02 | 6.2 |
-| Cash flow growth over the next ten years | 1.75 | 15.19 | 8.7 |
-| Fair EV/EBITA multiple | 2.76 | 14.77 | 5.4 |
-| Earnings per share 2027 (estimate) | 3.55 | 14.33 | 4.0 |
-| Fair price-earnings ratio | 3.04 | 14.18 | 4.7 |
-| Free cash flow 2026 | 2.63 | 13.93 | 5.3 |
-| Required return (discount rate) | 1.72 | 12.95 | 7.5 |
-| Earnings per share 2026 (estimate) | 2.53 | 11.26 | 4.4 |
-| Analyst consensus target | 2.12 | 10.69 | 5.0 |
-| Margin of safety (decision threshold) | 3.21 | 10.60 | 3.3 |
-| mean | 2.67 | 13.89 | 5.2 |
+| Share price | 1.04 | 11.15 | 10.7 |
+| Earnings per share 2027 (estimate) | 1.01 | 9.06 | 8.9 |
+| Free cash flow 2026 | 1.02 | 8.91 | 8.7 |
+| Fair price-earnings ratio | 1.04 | 8.77 | 8.4 |
+| Fair EV/EBITA multiple | 0.95 | 8.75 | 9.2 |
+| Cash flow growth over the next ten years | 1.07 | 8.15 | 7.6 |
+| Analyst consensus target | 1.03 | 7.73 | 7.5 |
+| Required return (discount rate) | 0.89 | 7.67 | 8.6 |
+| Earnings per share 2026 (estimate) | 0.86 | 7.59 | 8.8 |
+| Margin of safety (decision threshold) | 0.95 | 7.41 | 7.8 |
+| mean | 0.99 | 8.52 | 8.6 |
 
 ## Most time consuming parts of the generated page by an edit of Share price
 
@@ -39,32 +39,32 @@ The steps that the page measures, each with the parts that it calls (4):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| calc result panel | step | 2.00 | 34.70 |
-| calc recalculate | step | 2.00 | 2.96 |
-| calc read only fields | step | 2.00 | 2.66 |
-| calc warnings | step | 2.00 | 0.36 |
+| calc result panel | step | 2.00 | 12.40 |
+| calc recalculate | step | 2.00 | 1.55 |
+| calc read only fields | step | 2.00 | 0.70 |
+| calc warnings | step | 2.00 | 0.07 |
 
 The functions and the html by their own time without the functions that they call (10 of 132):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| decimalsOf | function | 98.00 | 3.28 |
-| sorted | function | 1114.00 | 3.12 |
-| set outerHTML | html | 4.00 | 2.92 |
-| allKinds | function | 64.00 | 2.20 |
-| property | function | 3890.00 | 2.14 |
-| hintNamesUnit | function | 26.00 | 2.08 |
-| lowerChemicalDigits | function | 2.00 | 2.00 |
-| resultTable | function | 2.00 | 1.70 |
-| hasAll | function | 8774.00 | 1.46 |
-| subItems | function | 1050.00 | 1.34 |
+| decimalsOf | function | 98.00 | 1.29 |
+| property | function | 3890.00 | 1.04 |
+| allKinds | function | 64.00 | 0.86 |
+| sorted | function | 1114.00 | 0.84 |
+| set outerHTML | html | 4.00 | 0.76 |
+| hasAll | function | 8774.00 | 0.74 |
+| lowerChemicalDigits | function | 2.00 | 0.72 |
+| hasFlag | function | 742.00 | 0.55 |
+| triplesFrom | function | 5396.00 | 0.51 |
+| subItems | function | 1050.00 | 0.51 |
 
-## Most time consuming parts of the sample by an edit of Earnings per share 2027 (estimate)
+## Most time consuming parts of the sample by an edit of Cash flow growth over the next ten years
 
 The functions and the html by their own time without the functions that they call (1 of 1):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| set innerHTML | html | 38.00 | 0.58 |
+| set innerHTML | html | 38.00 | 0.13 |
 
 ## Measured fields of only one page (0)

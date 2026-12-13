@@ -861,6 +861,18 @@ edit the file:
 An LLM patching the generated line by hand masks the signal, and the next run
 overwrites the edit anyway.
 
+### `type_lists.json` and `ui_config.json` are for the test run, never a source of a pod
+
+The main use of `src/test/resources/api/type_lists/type_lists.json` is the prepared frontend
+type cache of the tests (`frontend::load_dummy_cache_from_test_resources`,
+`test_lib::ui_test_cache`), so that the unit and ui tests run faster and without api calls.
+`src/test/resources/api/ui_config/ui_config.json` is no cache: it is only the expected answer
+of `api/typeLists`, which `test_db_load::type_list_check` compares like `type_lists.json`.
+The code of a pod reads the types of its database instead, e.g. the rebuild of the pinned
+start pages by `bin/pinned_pages.php`: a script loads them from the tables
+(`application::open_db`), an api script from the `types` row of `db_cache`
+(`type_lists::load_cached`), which a change of the types drops (`db_cache::del_types`).
+
 ### No other database call during a `test/test.php` run
 
 A call that reaches the database while `test/test.php` runs interferes with the run: e.g. a page

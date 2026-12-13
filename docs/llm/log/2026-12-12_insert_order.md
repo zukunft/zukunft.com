@@ -68,6 +68,29 @@ test words in all; then "yes, do option 1"
 - decision of the developer (option 1): `a_selected_test` creates the test rows with `create_test_db_entries` before
   its write tests like `test.php`, which takes a few seconds more; the final cleanup of `a_selected_test` removes them
 
+### Follow-up request of 2026-12-12 (the view of a triple logged twice)
+
+the review of the uncommitted changes, item 1: the snapshots of triple 1
+(`views_by_object/triple/triple_default_triple_1.html`, `..._del_...`, `..._edit_...`) list
+`added view id "Mathematical constant"` twice, but each other field once; then "yes, fix item 1"
+
+- cause: `sandbox_list_named::update` executes for the first object of each missing sql function the statement that
+  creates the function and updates the object, and then the calls of all objects of the list, so this object is
+  updated and logged a second time; the development database had all functions, so it was not seen, but it happens on
+  every new pod, and since the reset drops the functions also after every reset (`pending_prio_2.md` "## the update
+  of a list with a missing sql function", where it was named as probable)
+- the same structure as the insert (coding.md, defects travel): new `sandbox_list_named::sql_update_in_order`, which
+  takes the calls of all objects and replaces the call of the first object of each missing function by the statement
+  that creates the function and updates this object; `update` executes only this list
+- the replacement of both moves to `sql_par_list::with_functions_created`, which matches the create statement by the
+  function name and the object, so that the create statement of one object never takes the place of another object
+  with the same function (review item 3)
+- tests first in `unit/word_list_tests.php` (switched on in `a_selected_test`): the update of two words with the same
+  changed field and without any sql function gives one statement per word, in the order of the list, the first one
+  creates the function (positive); with all functions the same two calls without a create statement (negative)
+- the three snapshots are written again by the next run with one row; the item of `pending_prio_2.md` moves to task 1
+  of `pending.md` as done
+
 ## Expected changes
 
 | # | change | files | result |
@@ -92,6 +115,12 @@ test words in all; then "yes, do option 1"
 | file | old | new | reason |
 | --- | --- | --- | --- |
 | `src/test/php/unit_write/a_selected_test.php` (the db write tests) | `create_test_db_entries` switched off, the formula write test on | switched on before the write tests | follow-up: the formula write test named its own test words as leftovers |
+| `src/test/resources/web/html/views_by_object/triple/triple_{default,del,edit}_triple_1.html` | `added view id "Mathematical constant"` once | twice, written by the run after the reset without functions; again once after the next run | follow-up: the update of the first object of a missing function was executed twice |
+| `src/main/php/cfg/sandbox/sandbox_list_named.php` (`update`, new `sql_update_in_order`, `sql_insert_in_order`) | the create statements first, then the calls of all objects | one list with each object once | follow-up: the view of a triple logged twice |
+| `src/main/php/cfg/db/sql_par_list.php` (new `with_functions_created`) | — | the replacement of the first call of a missing function for the insert and the update | follow-up: the view of a triple logged twice |
+| `src/test/php/unit/word_list_tests.php` (update of the database) | — | the update in the order of the list with and without functions | follow-up, tests first |
+| `docs/llm/pending_prio_2.md`, `docs/llm/pending.md` (task 1) | the double update as a gap of prio 2 | done in task 1 | follow-up |
+| `src/test/php/unit/word_list_tests.php` (update of the database) | "... and only the first word creates the function", "... and no word creates a function" | removed; each word once in the order of the list is still asserted with and without functions | the first run failed: unlike `sandbox::sql_insert`, `sandbox::sql_update_switch` and `sql_delete` ignore `CALL_AND_PAR_ONLY`, so each update statement carries the create of its function, which `sql_db::exe_postgres` runs only while the function is not yet prepared (`has_query`); the code is right, the delete list even needs it, because it has no create step of its own; the test had assumed the insert |
 
 ### Lessons learned
 
@@ -99,3 +128,7 @@ test words in all; then "yes, do option 1"
   the list, because the place gives the id; a test of the order needs the state of a new pod, here no sql function
 - a cache of what the database has (`prepared_sql_names`) is cleared for what a reset drops, otherwise the same
   connection skips the creation
+- follow-up: a counterpart with the same structure is fixed with the defect, unless every effect of the structure is
+  harmless; "the order of the updates gives no id" was true, but the same structure also wrote one object twice
+- a test of a counterpart checks what the counterpart builds, not what the original builds: a call statement of an
+  insert has no sql, but one of an update or a delete has the create of its function

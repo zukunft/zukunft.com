@@ -1267,34 +1267,25 @@ class sandbox_list_named extends sandbox_list
 
         if (!$upd_lst->is_empty()) {
 
-            // get the sql call to add the missing objects
-            $upd_calls = $upd_lst->sql_update($sc, $db_lst, $msg);
-            $imp->step_start(msg_id::PREPARE, $class, $upd_calls->count());
+            // one statement per sql function for the progress of the preparation and to report an object that
+            // cannot be updated
+            $upd_funcs = $upd_lst->sql_update($sc, $db_lst, $msg);
+            $imp->step_start(msg_id::PREPARE, $class, $upd_funcs->count());
 
             // get the functions that are already in the database
             $db_func_lst = $this->db_functions($msg, $imp, $class);
             if ($db_func_lst !== null) {
 
-                // get the sql functions that have not yet been created
-                // unlike the insert, the first object of a missing function is updated first, because the order of
-                // the updates gives no database id
-                $func_to_create = $upd_calls->sql_functions_missing($db_func_lst);
+                // like the insert, the first object of a missing sql function creates it with its own update and
+                // is not updated a second time by its call (log 2026-12-12_insert_order.md)
+                $upd_calls = $upd_lst->sql_update_call_with_par($sc, $db_lst, $imp->usr);
+                $upd_ordered = $upd_lst->sql_update_in_order($sc, $upd_calls, $db_func_lst, $db_lst, $msg);
+                $imp->step_end($upd_ordered->count());
 
-                // get the first object that have requested the missing function
-                $func_create_obj = clone $upd_lst;
-                $func_create_obj_names = $func_to_create->object_names();
-                $func_create_obj = $func_create_obj->select_by_name($func_create_obj_names, $msg);
-
-                // create the missing sql functions and add the first missing object
-                $func_to_create = $func_create_obj->sql_update($sc, $db_lst, $msg);
-                $func_to_create->exe_update($msg, $class);
-                $imp->step_end($func_to_create->count());
-
-                // add the remaining missing words or triples
+                // update the words or triples
                 $step_time = $db_lst->count() / $upd_per_sec;
                 $imp->step_start(msg_id::SAVE, $class, $db_lst->count(), $step_time);
-                $upd_calls = $upd_lst->sql_update_call_with_par($sc, $db_lst, $imp->usr);
-                $upd_calls->exe_update($msg, $class);
+                $upd_ordered->exe_update($msg, $class);
 
                 $imp->step_end($db_lst->count(), $upd_per_sec);
             }
@@ -1410,7 +1401,7 @@ class sandbox_list_named extends sandbox_list
      * @param sql_creator $sc with the target db_type set
      * @param sql_par_list $ins_calls the calls with the parameters that insert the objects of this list
      * @param array $db_func_lst the names of the sql functions that the database has
-     * @param user_message $msg to report an object that is twice in the list of the objects that create a function
+     * @param user_message $msg to collect the problems of the selection of the objects that create a function
      * @return sql_par_list the statements in the order of the objects of this list
      */
     function sql_insert_in_order(
@@ -1425,18 +1416,37 @@ class sandbox_list_named extends sandbox_list
         if (!$func_to_create->is_empty()) {
             // the statements that create the missing functions, each with the insert of its first object
             $func_create_obj = $this->select_by_name($func_to_create->object_names(), $msg);
-            $creates = [];
-            foreach ($func_create_obj->sql_insert($sc)->lst as $qp) {
-                $creates[$qp->obj_name] = $qp;
-            }
-            $result = new sql_par_list();
-            foreach ($ins_calls->lst as $qp) {
-                if (array_key_exists($qp->obj_name, $creates)) {
-                    $result->add($creates[$qp->obj_name]);
-                } else {
-                    $result->add($qp);
-                }
-            }
+            $result = $ins_calls->with_functions_created($func_create_obj->sql_insert($sc));
+        }
+        return $result;
+    }
+
+    /**
+     * the statements to update the objects of this list each once: the call of each object, but for the first object
+     * of a function that the database does not have the statement that creates the function and updates it
+     * e.g. a new pod updated the first object of a new function twice and logged the change twice
+     *
+     * @param sql_creator $sc with the target db_type set
+     * @param sql_par_list $upd_calls the calls with the parameters that update the objects of this list
+     * @param array $db_func_lst the names of the sql functions that the database has
+     * @param sandbox_list_named $db_lst the objects as they are in the database
+     * @param user_message $msg to collect the problems of the update statements that create a function
+     * @return sql_par_list the statements in the order of the objects of this list
+     */
+    function sql_update_in_order(
+        sql_creator        $sc,
+        sql_par_list       $upd_calls,
+        array              $db_func_lst,
+        sandbox_list_named $db_lst,
+        user_message       $msg
+    ): sql_par_list
+    {
+        $result = $upd_calls;
+        $func_to_create = $upd_calls->sql_functions_missing($db_func_lst);
+        if (!$func_to_create->is_empty()) {
+            // the statements that create the missing functions, each with the update of its first object
+            $func_create_obj = $this->select_by_name($func_to_create->object_names(), $msg);
+            $result = $upd_calls->with_functions_created($func_create_obj->sql_update($sc, $db_lst, $msg));
         }
         return $result;
     }

@@ -51,6 +51,8 @@ include_once paths::DB . 'sql_par_type.php';
 include_once paths::MODEL_SYSTEM . 'sys_log_db.php';
 // sys_log_status.php extends type_object, which may still be in the include chain here, like language.php
 //include_once paths::MODEL_SYSTEM . 'sys_log_status.php';
+// user.php includes user_profile.php, which extends type_object, so like sys_log_status.php only its class name is used
+//include_once paths::MODEL_USER . 'user.php';
 include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_ENUM . 'sys_log_levels.php';
@@ -65,6 +67,7 @@ use Zukunft\ZukunftCom\main\php\cfg\db\sql_par_type;
 use Zukunft\ZukunftCom\main\php\cfg\system\sys_log;
 use Zukunft\ZukunftCom\main\php\cfg\system\sys_log_db;
 use Zukunft\ZukunftCom\main\php\cfg\system\sys_log_status;
+use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\enum\sys_log_levels;
@@ -220,7 +223,8 @@ class translation
             // forced, because a warning is not written to the system log by default (text_log::LOG_LEVEL);
             // with the system user, because the gap is in the data and not caused by the user of the request, who
             // would be referenced by the log entry, so that e.g. the guest user of an ip could not be removed
-            log_msg($txt, '', sys_log_levels::WARNING_ID, self::LOG_MISSING_FUNCTION, '', $sys->system_user(), true);
+            // the virtual system user, because it needs no database read (log 2026-12-12_log_function_user.md)
+            log_msg($txt, '', sys_log_levels::WARNING_ID, self::LOG_MISSING_FUNCTION, '', user::system(), true);
         }
     }
 

@@ -1,5 +1,19 @@
 # pending prio 2
 
+## the changes of config.yaml in the database of an existing pod
+
+`update-program` and `upgrade-database` of `script/server_admin.sh` should check `config.yaml` for changes and apply
+them to the database (developer, 2026-12-13), because `config.yaml` is imported only when the database is created
+(`sql_db` setup → `import_file::import_config_yaml`), so e.g. a new pinned view of a program update never reaches an
+existing pod:
+
+- `config_tree` already compares each setting of `config.yaml` with its value in the database and adds the
+  `config.yaml` value if it differs or the database has none, which can be the base of the check
+- the import drops the config cache (`import_file::drop_config_cache`), so `api/config` reads the changed config; the
+  pinned pages read the database directly and are written at the end of `update-program` anyway (task "update pinned
+  pages" of `pending.md`)
+- to decide when it is done: whether a value that an admin has changed in the database keeps the change of the admin
+
 ## start page
 
 maybe change the pinned links like 'global problem' to light buttons to make clear that they are clickable
@@ -244,15 +258,14 @@ Next step: compare an array with keys by its keys and sort only a list without k
 and two lists that differ name both. The expected message of the test "json in json files" of `lib_tests.php`
 ("pos  5: pos  20: …") changes with it.
 
-## the update of a list with a missing sql function
+## the getters of the system users without caller
 
-`sandbox_list_named::update` first updates the first object of each missing sql function with the statement that
-creates the function, but then calls `sql_update_call_with_par` for the whole `$upd_lst`, so this object is updated a
-second time and the change is probably also logged twice; `insert` removed these objects with `filter_by_name` before
-(log `2026-12-12_insert_order.md`, which changed only the insert, because the order of the updates gives no id).
-Next step: tests first, the statements of an update with one missing function update each object once (positive) and
-with all functions too (negative); then like `insert` one list of statements with the create statement in the place
-of the first call.
+Since the log writer, the warning of a missing translation and the source "my estimates" use the virtual system user
+`user::system()` (log `2026-12-12_log_function_user.md`), `system_object::system_user()` and `admin_user()` have no
+caller in `src/main`, and with them `get_system_user`, `set_fallback_users`, `user_list::load_fallback` for the
+system users and `load_system_users`, which never had a caller. Question to the developer: remove them, or load the
+system users at the start of the backend for a later use? `set_fallback_users` no longer hides a missing load in a
+local test, because nothing calls it.
 
 ## the routines of mariadb
 

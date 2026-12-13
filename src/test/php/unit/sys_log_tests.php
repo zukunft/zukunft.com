@@ -33,6 +33,7 @@
 namespace Zukunft\ZukunftCom\test\php\unit;
 
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
+use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
 include_once paths::SHARED_TYPES . 'component_types.php';
 include_once paths::SHARED_TYPES . 'system_time_type.php';
@@ -42,9 +43,12 @@ include_once paths::MODEL_LOG_TEXT . 'text_log.php';
 include_once paths::MODEL_SYSTEM . 'system_time.php';
 include_once paths::MODEL_SYSTEM . 'system_time_list.php';
 include_once paths::MODEL_SYSTEM . 'system_time_slow_list.php';
+include_once paths::MODEL_SYSTEM . 'sys_log_function.php';
+include_once paths::MODEL_USER . 'user.php';
 include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::SHARED . 'json_fields.php';
 include_once paths::SHARED_CONST . 'def.php';
+include_once test_paths::CREATE . 'test_users.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\const\def;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
@@ -56,16 +60,19 @@ use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
 use Zukunft\ZukunftCom\main\php\cfg\helper\system_object;
 use Zukunft\ZukunftCom\main\php\cfg\log_text\text_log;
 use Zukunft\ZukunftCom\main\php\cfg\system\sys_log;
+use Zukunft\ZukunftCom\main\php\cfg\system\sys_log_function;
 use Zukunft\ZukunftCom\main\php\cfg\system\sys_log_list;
 use Zukunft\ZukunftCom\main\php\cfg\system\system_time;
 use Zukunft\ZukunftCom\main\php\cfg\system\system_time_list;
 use Zukunft\ZukunftCom\main\php\cfg\system\system_time_slow_list;
+use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
 use Zukunft\ZukunftCom\main\php\shared\types\component_types;
 use Zukunft\ZukunftCom\main\php\shared\types\system_time_type;
 use Zukunft\ZukunftCom\test\php\create\test_sys_log;
+use Zukunft\ZukunftCom\test\php\create\test_users;
 use Zukunft\ZukunftCom\test\php\utils\test_base;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 use DateTime;
@@ -282,6 +289,24 @@ class sys_log_tests
         $test_name = 'delete the failed logins of a typed name (mysql)';
         $t->assert_sql($test_name, $qp->sql,
             "PREPARE sys_log_del_login_fails FROM 'DELETE FROM sys_log WHERE sys_log_text = ? AND sys_log_description = ?';");
+
+        // e.g. zukunft.com, which has no loaded system users, lost an error instead of logging it
+        $t->subheader($ts . 'the function of a log entry');
+        $t_usr = new test_users($t);
+        $fnc_new = new sys_log_function(sys_log_functions::TEST_NAME, sys_log_functions::TEST_NAME);
+        $test_name = 'a new log function can be added by the virtual system user, which needs no loaded system users';
+        $t->assert_true($test_name, $fnc_new->can_be_added_by(new user_message(user::system())));
+        // negative: e.g. a user without login, whom the pod does not permit a change
+        $test_name = '... but not by an ip user';
+        $t->assert_false($test_name, $fnc_new->can_be_added_by(new user_message($t_usr->user_ip_loaded())));
+        $test_name = 'a log entry whose function cannot be added gets the fallback function, which is preloaded';
+        $t->assert_greater_zero($test_name, $sys->typ_lst->sys_log_fnc->default_id());
+        // negative: e.g. the function of the import of the system configuration
+        $test_name = '... but a log entry of a preloaded function keeps it';
+        $slg = new sys_log();
+        $slg->set_function_by_name(sys_log_functions::IMPORT_BASE_CONFIG_NAME, $msg);
+        $fnc_id = $sys->typ_lst->sys_log_fnc->id(sys_log_functions::IMPORT_BASE_CONFIG);
+        $t->assert($test_name, $slg->function_id, $fnc_id);
 
 
         $t->subheader($ts . 'api');

@@ -57,7 +57,6 @@ include_once paths::SHARED . 'url_var.php';
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\log_text\text_log;
 use Zukunft\ZukunftCom\main\php\cfg\system\sys_log;
-use Zukunft\ZukunftCom\main\php\cfg\system\sys_log_function;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\view\view;
@@ -859,19 +858,8 @@ function log_msg(string  $msg_text,
                 // that stays switched off would hide all following errors of this request
                 $sys->log_writing = true;
                 try {
-                    $fnc = $sys->typ_lst->sys_log_fnc->get_by_name($function_name);
-                    if ($fnc == null) {
-                        $sys_log_fnc = new sys_log_function();
-                        $sys_log_fnc->name = $function_name;
-                        $sys_log_fnc->code_id = $function_name;
-                        // saving a new function name is a system action, so use a local message
-                        // with the system user instead of touching the user of the log message
-                        $sys_msg = new user_message($sys->system_user());
-                        $sys_log_fnc->save($sys_msg);
-                        $msg->merge($sys_msg);
-                        $sys->typ_lst->sys_log_fnc->add($sys_log_fnc, false);
-                    }
-
+                    // a new function name is added by set with the virtual system user or replaced by the fallback
+                    // function, so that the entry is never lost (log 2026-12-12_log_function_user.md)
                     $sys_log->set($user_id, $function_name, $trace, $msg_log_level, $msg_text, $msg_description, $msg);
                     $sys_log->insert($msg);
                 } finally {

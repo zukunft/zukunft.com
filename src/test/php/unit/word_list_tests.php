@@ -37,6 +37,7 @@ use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
+include_once paths::DB . 'sql_par_list.php';
 include_once paths::MODEL_WORD . 'word_list.php';
 include_once html_paths::WORD . 'word_list.php';
 include_once paths::SHARED_TYPES . 'phrase_types.php';
@@ -49,6 +50,7 @@ include_once test_paths::CONST . 'files.php';
 use Zukunft\ZukunftCom\main\php\cfg\db\sql;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_par_list;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\word_fields;
 use Zukunft\ZukunftCom\main\php\cfg\verb\verb;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
@@ -427,6 +429,31 @@ class word_list_tests
         $new_lst->sql_update($sc, $db_lst, $msg);
         $t->assert($test_name, $wrd_new->description, word_names::TEST_RENAMED);
 
+        // e.g. a new pod updated the first object of a new sql function twice and logged the change twice
+        $test_name = 'without any sql function each word of an update is written once in the order of the list';
+        $db_lst = new word_list($t->usr1);
+        $db_lst->add($t_wrd->word_cf());
+        $db_lst->add($t_wrd->word_diameter());
+        // the same changed field, so that both words use the same sql function
+        $upd_lst = new word_list($t->usr1);
+        $wrd_cf = $t_wrd->word_cf();
+        $wrd_cf->description = word_names::TEST_RENAMED;
+        $upd_lst->add($wrd_cf);
+        $wrd_dia = $t_wrd->word_diameter();
+        $wrd_dia->description = word_names::TEST_RENAMED;
+        $upd_lst->add($wrd_dia);
+        $upd_names = [word_names::CIRCUMFERENCE, word_names::DIAMETER];
+        $sc->reset(sql_db::POSTGRES);
+        $upd_calls = $upd_lst->sql_update_call_with_par($sc, $db_lst, $t->usr1);
+        $upd_ordered = $upd_lst->sql_update_in_order($sc, $upd_calls, [], $db_lst, $msg);
+        // only the names, because unlike an insert each update statement carries the create of its function, which
+        // sql_db::exe_postgres runs only while the function is not yet prepared
+        $t->assert($test_name, $this->obj_names($upd_ordered), $upd_names);
+        // negative: e.g. the development pod, which has every function
+        $test_name = 'with all sql functions each word of an update is written once by its call';
+        $upd_ordered = $upd_lst->sql_update_in_order($sc, $upd_calls, $upd_calls->names(), $db_lst, $msg);
+        $t->assert($test_name, $this->obj_names($upd_ordered), $upd_names);
+
         $t->subheader($ts . 'im- and export');
         $json_file = 'unit/word/word_list.json';
         $t->assert_json_file(new word_list($t->usr1), $json_file);
@@ -452,6 +479,19 @@ class word_list_tests
         $wrd_lst = $t_wrd->word_list();
         $t->assert_api_to_ui($wrd_lst, new word_list_ui());
 
+    }
+
+    /**
+     * @param sql_par_list $lst the statements e.g. of an update in the order of the list
+     * @return array the object name of each statement, also twice for an object written twice, which object_names hides
+     */
+    private function obj_names(sql_par_list $lst): array
+    {
+        $result = [];
+        foreach ($lst->lst as $qp) {
+            $result[] = $qp->obj_name;
+        }
+        return $result;
     }
 
     /**

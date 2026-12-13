@@ -268,6 +268,13 @@ class sys_log extends db_object_seq_id
         return $this->usr;
     }
 
+    /**
+     * set the function of this log entry and add a new function name with the system user
+     *
+     * @param string $func_name the name of the program function that has caused the log entry
+     * @param user_message $msg the message of the log writer, which only collects the problems of the entry
+     * @return bool true if no problem has been found
+     */
     function set_function_by_name(string $func_name, user_message $msg): bool
     {
         global $sys;
@@ -275,10 +282,17 @@ class sys_log extends db_object_seq_id
         $fnc = $sys->typ_lst->sys_log_fnc->get_by_name($func_name);
         if ($fnc == null) {
             $fnc = new sys_log_function($func_name, $func_name, '', 0);
-            if ($fnc->save($msg)) {
+            // a system action with the virtual system user, which needs no database read, so that an error is
+            // logged also on a pod without loaded system users (log 2026-12-12_log_function_user.md)
+            // not merged into $msg, because the entry is still written with the fallback function
+            $sys_msg = new user_message(user::system());
+            if ($fnc->save($sys_msg)) {
                 $sys->typ_lst->sys_log_fnc->add($fnc);
                 // TODO Prio 2 trigger update of the types in frontend
                 $this->function_id = $fnc->id;
+            } else {
+                // the entry is never written without its function, because the insert would fail
+                $this->function_id = $sys->typ_lst->sys_log_fnc->default_id();
             }
         } else {
             $this->function_id = $fnc->id;

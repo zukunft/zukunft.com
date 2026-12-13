@@ -57,7 +57,9 @@ class sys_log_function extends type_object
      */
 
     // list predefined function groups e.g. to group the execution times to find possible improvements
-    const string UNDEFINED = "undefined";
+    // the code id of the fallback function of the code links (sys_log_functions.csv), e.g. for a log entry whose
+    // function cannot be added
+    const string UNDEFINED = "no function name detected";
     const string DB_READ = "db_read";
     const string DB_WRITE = "db_write";
 

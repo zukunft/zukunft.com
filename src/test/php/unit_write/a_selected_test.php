@@ -384,6 +384,7 @@ class a_selected_test extends all_unit_tests
         //new change_link_validation_tests()->run($this);
         //new sql_tests()->run($this);
         // the reset of the sys_log throttle by the db setup
+        // an error is logged also without loaded system users, never without its function
         new sys_log_tests()->run($this);
         // the write of the static pages of the pinned views and the removal of the outdated ones
         new pinned_pages_tests()->run($this);
@@ -407,6 +408,7 @@ class a_selected_test extends all_unit_tests
         new system_view_ui_tests()->run($this);
         // the sql of a name in a language with IS TRUE before the sub-select of the translations (L4d follow-up 3)
         new word_tests()->run($this, $ui_unit->dto->typ_lst_cache);
+        // each word of an update written once, also without any sql function in the database
         new word_list_tests()->run($this);
         //new verb_tests()->run($this);
         new triple_tests()->run($this);

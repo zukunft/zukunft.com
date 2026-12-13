@@ -8,6 +8,7 @@ A proper issue ticket should be created for these TODOs notes:
     TODO target approche to finish frontend: small commits and final solution
 
     TODO create and use the translation e.g. for new_ch_npp
+    TODO apply ' estimates for system costs on top of the base prices are ~80 €/MWh for 99% renewables and ~30 €/MWh for 99% nuclear. That assumes a German cost base in the coming decade. So you might be ~60% more expensive? That's a system cost gap of ~75 CHF/MWh? Please apply your best estimates here. The renewable scenario is mostly based on Fraunhofer ISE Technologieoffen with ~2/3 wind and ~1/3 PV (run-off-river is miniscule). The system cost include overbuild, storage (batteries and synthgas), backup plants (mostly run with synthgas) and a very rough grid cost estimate. ' to the new_ch_npp calculator configuration
     TODO create a converter for the 0.0.2 production database to a json for import
 
     ->  launch
