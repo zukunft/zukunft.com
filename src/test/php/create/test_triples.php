@@ -1734,7 +1734,7 @@ class test_triples extends test_objects
         $assumptions = $this->calc_triple($id, 'Zurich assumptions', $zh, $has, $trp_kw);
         return [
             $trp_kw, $assumptions,
-            $this->calc_triple($id, 'Zurich assumption inhabitants', $assumptions->phrase(), $has, $t_wrd->word_inhabitant()->phrase()),
+            $this->calc_triple($id, triple_names::CALC_ZH_ASSUMPTION_INHABITANTS, $assumptions->phrase(), $has, $t_wrd->word_inhabitant()->phrase()),
             $this->calc_triple($id, 'field canton', $t_wrd->word_canton()->phrase(), $t_vrb->verb_can_be(), $this->field_phrase_selector_type()),
             $this->calc_triple($id, 'Zurich (city) uses 2020', $this->zh_city()->phrase(), $t_vrb->verb_uses(), $t_wrd->word_2020()->phrase()),
         ];

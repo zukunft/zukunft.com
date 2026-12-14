@@ -284,9 +284,11 @@ class sys_log extends db_object_seq_id
             $fnc = new sys_log_function($func_name, $func_name, '', 0);
             // a system action with the virtual system user, which needs no database read, so that an error is
             // logged also on a pod without loaded system users (log 2026-12-12_log_function_user.md)
-            // not merged into $msg, because the entry is still written with the fallback function
-            $sys_msg = new user_message(user::system());
-            if ($fnc->save($sys_msg)) {
+            $sys_msg = new user_message(user::system()); // merged below
+            $is_saved = $fnc->save($sys_msg);
+            // the insert of the entry does not read the message, so the entry is still written
+            $msg->merge($sys_msg);
+            if ($is_saved) {
                 $sys->typ_lst->sys_log_fnc->add($fnc);
                 // TODO Prio 2 trigger update of the types in frontend
                 $this->function_id = $fnc->id;

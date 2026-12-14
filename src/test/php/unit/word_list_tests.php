@@ -429,8 +429,9 @@ class word_list_tests
         $new_lst->sql_update($sc, $db_lst, $msg);
         $t->assert($test_name, $wrd_new->description, word_names::TEST_RENAMED);
 
-        // e.g. a new pod updated the first object of a new sql function twice and logged the change twice
-        $test_name = 'without any sql function each word of an update is written once in the order of the list';
+        // e.g. a new pod updated the first object of a new sql function twice and logged the change twice, because the
+        // update executed the statement that creates the function before the calls of all words
+        $test_name = 'each changed word of an update is written once by its call in the order of the list';
         $db_lst = new word_list($t->usr1);
         $db_lst->add($t_wrd->word_cf());
         $db_lst->add($t_wrd->word_diameter());
@@ -445,14 +446,19 @@ class word_list_tests
         $upd_names = [word_names::CIRCUMFERENCE, word_names::DIAMETER];
         $sc->reset(sql_db::POSTGRES);
         $upd_calls = $upd_lst->sql_update_call_with_par($sc, $db_lst, $t->usr1);
-        $upd_ordered = $upd_lst->sql_update_in_order($sc, $upd_calls, [], $db_lst, $msg);
-        // only the names, because unlike an insert each update statement carries the create of its function, which
-        // sql_db::exe_postgres runs only while the function is not yet prepared
-        $t->assert($test_name, $this->obj_names($upd_ordered), $upd_names);
-        // negative: e.g. the development pod, which has every function
-        $test_name = 'with all sql functions each word of an update is written once by its call';
-        $upd_ordered = $upd_lst->sql_update_in_order($sc, $upd_calls, $upd_calls->names(), $db_lst, $msg);
-        $t->assert($test_name, $this->obj_names($upd_ordered), $upd_names);
+        $t->assert($test_name, $this->obj_names($upd_calls), $upd_names);
+        // so the update needs no separate create step, unlike the insert, whose call only calls its function
+        // (view_list_tests "... and the Calculator only calls its function")
+        $test_name = '... and the call of the first word creates the missing sql function';
+        $upd_sql = $upd_calls->lst[0]->sql;
+        $t->assert_text_contains($test_name, $upd_sql, sql::CREATE);
+        // negative: e.g. a word that another import file only repeats
+        $test_name = '... but a word without a change gets no call';
+        $upd_lst = new word_list($t->usr1);
+        $upd_lst->add($wrd_cf);
+        $upd_lst->add($t_wrd->word_diameter());
+        $upd_calls = $upd_lst->sql_update_call_with_par($sc, $db_lst, $t->usr1);
+        $t->assert($test_name, $this->obj_names($upd_calls), [word_names::CIRCUMFERENCE]);
 
         $t->subheader($ts . 'im- and export');
         $json_file = 'unit/word/word_list.json';

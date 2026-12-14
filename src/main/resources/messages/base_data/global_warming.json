@@ -614,7 +614,27 @@
     {
       "from": "parts",
       "verb": "per",
-      "to": "million"
+      "to": "million",
+      "translations": {
+        "de": {
+          "description": "eine Konzentration von einem Teil gelöstem Stoff pro Million Teile Lösung"
+        },
+        "it": {
+          "description": "una concentrazione di una parte di soluto per milione di parti di soluzione"
+        },
+        "fr": {
+          "description": "une concentration d'une partie de soluté par million de parties de solution"
+        },
+        "es": {
+          "description": "una concentración de una parte de soluto por millón de partes de disolución"
+        },
+        "zh": {
+          "description": "每百万份溶液中含一份溶质的浓度"
+        },
+        "ar": {
+          "description": "تركيز جزء واحد من المذاب لكل مليون جزء من المحلول"
+        }
+      }
     },
     {
       "from": "global warming",

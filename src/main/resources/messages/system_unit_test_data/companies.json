@@ -3475,22 +3475,28 @@
       "to": "goods sold",
       "translations": {
         "de": {
-          "name": "Kosten der verkauften Waren"
+          "name": "Kosten der verkauften Waren",
+          "description": "Buchwert der in einem bestimmten Zeitraum verkauften Waren. siehe Wikipedia: Cost of goods sold (Q12154181)"
         },
         "it": {
-          "name": "costo delle merci vendute"
+          "name": "costo delle merci vendute",
+          "description": "valore contabile delle merci vendute in un determinato periodo. vedi Wikipedia: Cost of goods sold (Q12154181)"
         },
         "fr": {
-          "name": "coût des marchandises vendues"
+          "name": "coût des marchandises vendues",
+          "description": "valeur comptable des marchandises vendues au cours d'une période donnée. voir Wikipedia : Cost of goods sold (Q12154181)"
         },
         "es": {
-          "name": "coste de los bienes vendidos"
+          "name": "coste de los bienes vendidos",
+          "description": "valor contable de los bienes vendidos durante un período determinado. véase Wikipedia: Cost of goods sold (Q12154181)"
         },
         "zh": {
-          "name": "已售商品成本"
+          "name": "已售商品成本",
+          "description": "特定期间内已售商品的账面价值。参见 Wikipedia: Cost of goods sold (Q12154181)"
         },
         "ar": {
-          "name": "تكلفة السلع المباعة"
+          "name": "تكلفة السلع المباعة",
+          "description": "القيمة الدفترية للسلع المباعة خلال فترة معينة. انظر Wikipedia: Cost of goods sold (Q12154181)"
         }
       }
     },

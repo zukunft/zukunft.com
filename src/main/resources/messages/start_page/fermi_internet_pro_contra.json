@@ -15,7 +15,27 @@
       "name": "assumed"
     },
     {
-      "name": "harm"
+      "name": "harm",
+      "translations": {
+        "de": {
+          "name": "Schädigung"
+        },
+        "it": {
+          "name": "nocumento"
+        },
+        "fr": {
+          "name": "préjudice"
+        },
+        "es": {
+          "name": "perjuicio"
+        },
+        "zh": {
+          "name": "危害"
+        },
+        "ar": {
+          "name": "أذى"
+        }
+      }
     },
     {
       "name": "weight"
@@ -80,14 +100,80 @@
       "description": "as in status quo: the present-day un-intervened state"
     },
     {
-      "name": "quo"
+      "name": "quo",
+      "translations": {
+        "de": {
+          "name": "quo"
+        },
+        "it": {
+          "name": "quo"
+        },
+        "fr": {
+          "name": "quo"
+        },
+        "es": {
+          "name": "quo"
+        },
+        "zh": {
+          "name": "quo"
+        },
+        "ar": {
+          "name": "quo"
+        }
+      }
     },
     {
       "name": "rollback",
-      "description": "reduction of digital overstimulation, e.g. via content regulation / press-code enforcement"
+      "description": "reduction of digital overstimulation, e.g. via content regulation / press-code enforcement",
+      "translations": {
+        "de": {
+          "name": "Rückbau",
+          "description": "Verringerung der digitalen Überstimulation, z. B. durch Inhaltsregulierung / Durchsetzung des Pressekodex"
+        },
+        "it": {
+          "name": "ridimensionamento",
+          "description": "riduzione della sovrastimolazione digitale, ad es. tramite la regolamentazione dei contenuti / l'applicazione del codice della stampa"
+        },
+        "fr": {
+          "name": "retour en arrière",
+          "description": "réduction de la surstimulation numérique, p. ex. par la régulation des contenus / l'application du code de la presse"
+        },
+        "es": {
+          "name": "reversión",
+          "description": "reducción de la sobreestimulación digital, p. ej. mediante la regulación de contenidos / la aplicación del código de prensa"
+        },
+        "zh": {
+          "name": "回退",
+          "description": "减少数字过度刺激，例如通过内容监管/执行新闻准则"
+        },
+        "ar": {
+          "name": "تقليص",
+          "description": "الحد من فرط التحفيز الرقمي، مثلاً عبر تنظيم المحتوى / إنفاذ ميثاق الصحافة"
+        }
+      }
     },
     {
-      "name": "intervention"
+      "name": "intervention",
+      "translations": {
+        "de": {
+          "name": "Intervention"
+        },
+        "it": {
+          "name": "intervento"
+        },
+        "fr": {
+          "name": "intervention"
+        },
+        "es": {
+          "name": "intervención"
+        },
+        "zh": {
+          "name": "干预措施"
+        },
+        "ar": {
+          "name": "تدخل (إجراء)"
+        }
+      }
     },
     {
       "name": "measurement"
@@ -102,7 +188,27 @@
       "name": "decision"
     },
     {
-      "name": "overstimulation"
+      "name": "overstimulation",
+      "translations": {
+        "de": {
+          "name": "Überstimulation"
+        },
+        "it": {
+          "name": "sovrastimolazione"
+        },
+        "fr": {
+          "name": "surstimulation"
+        },
+        "es": {
+          "name": "sobreestimulación"
+        },
+        "zh": {
+          "name": "过度刺激"
+        },
+        "ar": {
+          "name": "فرط التحفيز"
+        }
+      }
     },
     {
       "name": "cognition"
@@ -111,7 +217,27 @@
       "name": "model"
     },
     {
-      "name": "mouse"
+      "name": "mouse",
+      "translations": {
+        "de": {
+          "name": "Maus"
+        },
+        "it": {
+          "name": "topo"
+        },
+        "fr": {
+          "name": "souris"
+        },
+        "es": {
+          "name": "ratón"
+        },
+        "zh": {
+          "name": "小鼠"
+        },
+        "ar": {
+          "name": "فأر"
+        }
+      }
     },
     {
       "name": "human"
@@ -121,10 +247,56 @@
     },
     {
       "name": "neonatal",
-      "description": "during the critical developmental window; the mouse study used p10 pups"
+      "description": "during the critical developmental window; the mouse study used p10 pups",
+      "translations": {
+        "de": {
+          "name": "neonatal",
+          "description": "während des kritischen Entwicklungsfensters; die Mausstudie verwendete p10-Jungtiere"
+        },
+        "it": {
+          "name": "neonatale",
+          "description": "durante la finestra critica dello sviluppo; lo studio sui topi ha utilizzato cuccioli p10"
+        },
+        "fr": {
+          "name": "néonatal",
+          "description": "pendant la fenêtre critique du développement ; l'étude sur les souris a utilisé des souriceaux p10"
+        },
+        "es": {
+          "name": "neonatal",
+          "description": "durante la ventana crítica del desarrollo; el estudio con ratones utilizó crías p10"
+        },
+        "zh": {
+          "name": "新生期",
+          "description": "处于关键发育窗口期；该小鼠研究使用了p10幼鼠"
+        },
+        "ar": {
+          "name": "حديث الولادة",
+          "description": "خلال نافذة النمو الحرجة؛ استخدمت دراسة الفئران صغاراً بعمر p10"
+        }
+      }
     },
     {
-      "name": "coercion"
+      "name": "coercion",
+      "translations": {
+        "de": {
+          "name": "Zwang"
+        },
+        "it": {
+          "name": "coercizione"
+        },
+        "fr": {
+          "name": "coercition"
+        },
+        "es": {
+          "name": "coerción"
+        },
+        "zh": {
+          "name": "胁迫"
+        },
+        "ar": {
+          "name": "إكراه"
+        }
+      }
     },
     {
       "name": "structure"
@@ -143,13 +315,79 @@
     },
     {
       "name": "readiness",
-      "description": "willingness to subject oneself to the effort of checking, as opposed to the ability to do so"
+      "description": "willingness to subject oneself to the effort of checking, as opposed to the ability to do so",
+      "translations": {
+        "de": {
+          "name": "Prüfbereitschaft",
+          "description": "die Bereitschaft, sich der Mühe des Prüfens zu unterziehen, im Gegensatz zur Fähigkeit dazu"
+        },
+        "it": {
+          "name": "disponibilità alla verifica",
+          "description": "la disponibilità a sottoporsi allo sforzo della verifica, in contrapposizione alla capacità di farlo"
+        },
+        "fr": {
+          "name": "disposition à vérifier",
+          "description": "la volonté de se soumettre à l'effort de vérification, par opposition à la capacité de le faire"
+        },
+        "es": {
+          "name": "disposición a verificar",
+          "description": "la disposición a someterse al esfuerzo de verificar, en contraposición a la capacidad de hacerlo"
+        },
+        "zh": {
+          "name": "核查意愿",
+          "description": "愿意让自己付出核查的努力，而非具备核查的能力"
+        },
+        "ar": {
+          "name": "استعداد للتحقق",
+          "description": "الاستعداد لتحمّل عناء التحقق، في مقابل القدرة على القيام به"
+        }
+      }
     },
     {
-      "name": "autonomy"
+      "name": "autonomy",
+      "translations": {
+        "de": {
+          "name": "Autonomie"
+        },
+        "it": {
+          "name": "autonomia"
+        },
+        "fr": {
+          "name": "autonomie"
+        },
+        "es": {
+          "name": "autonomía"
+        },
+        "zh": {
+          "name": "自主权"
+        },
+        "ar": {
+          "name": "استقلالية"
+        }
+      }
     },
     {
-      "name": "misuse"
+      "name": "misuse",
+      "translations": {
+        "de": {
+          "name": "Missbrauch"
+        },
+        "it": {
+          "name": "abuso"
+        },
+        "fr": {
+          "name": "abus"
+        },
+        "es": {
+          "name": "abuso"
+        },
+        "zh": {
+          "name": "滥用"
+        },
+        "ar": {
+          "name": "إساءة الاستخدام"
+        }
+      }
     },
     {
       "name": "DALY",
@@ -166,11 +404,63 @@
     {
       "name": "dB",
       "type": "measure_unit",
-      "description": "decibel, sound pressure level"
+      "description": "decibel, sound pressure level",
+      "translations": {
+        "de": {
+          "name": "dB",
+          "description": "Dezibel, Schalldruckpegel"
+        },
+        "it": {
+          "name": "dB",
+          "description": "decibel, livello di pressione sonora"
+        },
+        "fr": {
+          "name": "dB",
+          "description": "décibel, niveau de pression acoustique"
+        },
+        "es": {
+          "name": "dB",
+          "description": "decibelio, nivel de presión sonora"
+        },
+        "zh": {
+          "name": "dB",
+          "description": "分贝，声压级"
+        },
+        "ar": {
+          "name": "dB",
+          "description": "ديسيبل، مستوى ضغط الصوت"
+        }
+      }
     },
     {
       "name": "RSI",
-      "description": "recursive self-improvement: AI that builds the next, better AI generation - distinct from intra-task self-verification"
+      "description": "recursive self-improvement: AI that builds the next, better AI generation - distinct from intra-task self-verification",
+      "translations": {
+        "de": {
+          "name": "RSI",
+          "description": "rekursive Selbstverbesserung: KI, die die nächste, bessere KI-Generation baut - zu unterscheiden von der Selbstüberprüfung innerhalb einer Aufgabe"
+        },
+        "it": {
+          "name": "RSI",
+          "description": "auto-miglioramento ricorsivo: IA che costruisce la generazione successiva e migliore di IA - distinto dall'autoverifica all'interno di un compito"
+        },
+        "fr": {
+          "name": "RSI",
+          "description": "auto-amélioration récursive : IA qui construit la génération d'IA suivante, meilleure - à distinguer de l'autovérification au sein d'une tâche"
+        },
+        "es": {
+          "name": "RSI",
+          "description": "automejora recursiva: IA que construye la siguiente y mejor generación de IA - distinta de la autoverificación dentro de una tarea"
+        },
+        "zh": {
+          "name": "RSI",
+          "description": "递归自我改进：构建下一代更好人工智能的人工智能——不同于任务内的自我核查"
+        },
+        "ar": {
+          "name": "RSI",
+          "description": "التحسين الذاتي التكراري: ذكاء اصطناعي يبني الجيل التالي الأفضل من الذكاء الاصطناعي - وهو متميز عن التحقق الذاتي داخل المهمة"
+        }
+      }
     },
     {
       "name": "verification",
@@ -185,18 +475,96 @@
     },
     {
       "name": "runaway",
-      "description": "uncontrolled compounding feedback loop"
+      "description": "uncontrolled compounding feedback loop",
+      "translations": {
+        "de": {
+          "name": "Kontrollverlust",
+          "description": "unkontrollierte, sich selbst verstärkende Rückkopplungsschleife"
+        },
+        "it": {
+          "name": "perdita di controllo",
+          "description": "ciclo di retroazione incontrollato che si autoamplifica"
+        },
+        "fr": {
+          "name": "emballement",
+          "description": "boucle de rétroaction incontrôlée qui s'amplifie d'elle-même"
+        },
+        "es": {
+          "name": "descontrol",
+          "description": "bucle de retroalimentación descontrolado que se amplifica a sí mismo"
+        },
+        "zh": {
+          "name": "失控",
+          "description": "不受控制、不断叠加的反馈循环"
+        },
+        "ar": {
+          "name": "خروج عن السيطرة",
+          "description": "حلقة تغذية راجعة متضاعفة خارجة عن السيطرة"
+        }
+      }
     },
     {
       "name": "mitigation",
-      "description": "actions taken to reduce the severity or probability of a negative event"
+      "description": "actions taken to reduce the severity or probability of a negative event",
+      "translations": {
+        "de": {
+          "name": "Minderung",
+          "description": "Maßnahmen, die ergriffen werden, um die Schwere oder die Wahrscheinlichkeit eines negativen Ereignisses zu verringern"
+        },
+        "it": {
+          "name": "mitigazione",
+          "description": "azioni intraprese per ridurre la gravità o la probabilità di un evento negativo"
+        },
+        "fr": {
+          "name": "atténuation",
+          "description": "mesures prises pour réduire la gravité ou la probabilité d'un événement négatif"
+        },
+        "es": {
+          "name": "mitigación",
+          "description": "acciones adoptadas para reducir la gravedad o la probabilidad de un suceso negativo"
+        },
+        "zh": {
+          "name": "缓解",
+          "description": "为降低负面事件的严重程度或概率而采取的行动"
+        },
+        "ar": {
+          "name": "تخفيف",
+          "description": "إجراءات تُتخذ للحد من شدة حدث سلبي أو من احتمال وقوعه"
+        }
+      }
     },
     {
       "name": "efficacy"
     },
     {
       "name": "audio",
-      "description": "sound-related metric components"
+      "description": "sound-related metric components",
+      "translations": {
+        "de": {
+          "name": "Audio",
+          "description": "schallbezogene Bestandteile von Messgrößen"
+        },
+        "it": {
+          "name": "audio",
+          "description": "componenti di metriche relative al suono"
+        },
+        "fr": {
+          "name": "audio",
+          "description": "composantes de mesures liées au son"
+        },
+        "es": {
+          "name": "audio",
+          "description": "componentes de métricas relacionados con el sonido"
+        },
+        "zh": {
+          "name": "音频",
+          "description": "与声音相关的指标组成部分"
+        },
+        "ar": {
+          "name": "صوتيات",
+          "description": "مكونات القياس المتعلقة بالصوت"
+        }
+      }
     },
     {
       "name": "uncertainty"
@@ -224,14 +592,60 @@
     },
     {
       "name": "normative",
-      "description": "value judgement rather than empirical observation"
+      "description": "value judgement rather than empirical observation",
+      "translations": {
+        "de": {
+          "name": "normativ",
+          "description": "Werturteil statt empirischer Beobachtung"
+        },
+        "it": {
+          "name": "normativo",
+          "description": "giudizio di valore anziché osservazione empirica"
+        },
+        "fr": {
+          "name": "normatif",
+          "description": "jugement de valeur plutôt qu'observation empirique"
+        },
+        "es": {
+          "name": "normativo",
+          "description": "juicio de valor en lugar de observación empírica"
+        },
+        "zh": {
+          "name": "规范性",
+          "description": "价值判断而非经验观察"
+        },
+        "ar": {
+          "name": "معياري (قيمي)",
+          "description": "حكم قيمي لا ملاحظة تجريبية"
+        }
+      }
     },
     {
       "name": "empirical",
       "description": "derived from observation or experiment"
     },
     {
-      "name": "vulnerability"
+      "name": "vulnerability",
+      "translations": {
+        "de": {
+          "name": "Vulnerabilität"
+        },
+        "it": {
+          "name": "vulnerabilità"
+        },
+        "fr": {
+          "name": "vulnérabilité"
+        },
+        "es": {
+          "name": "vulnerabilidad"
+        },
+        "zh": {
+          "name": "脆弱性"
+        },
+        "ar": {
+          "name": "هشاشة"
+        }
+      }
     },
     {
       "name": "bound"
@@ -241,7 +655,33 @@
     },
     {
       "name": "overblocking",
-      "description": "enforcement false positive: legitimate content wrongly hidden by press-code / one-click-hide enforcement"
+      "description": "enforcement false positive: legitimate content wrongly hidden by press-code / one-click-hide enforcement",
+      "translations": {
+        "de": {
+          "name": "Overblocking",
+          "description": "falsch positives Ergebnis der Durchsetzung: legitime Inhalte, die durch die Durchsetzung des Pressekodex / des Ein-Klick-Verbergens fälschlich ausgeblendet werden"
+        },
+        "it": {
+          "name": "blocco eccessivo",
+          "description": "falso positivo dell'applicazione: contenuti legittimi nascosti erroneamente dall'applicazione del codice della stampa / del nascondimento con un clic"
+        },
+        "fr": {
+          "name": "surblocage",
+          "description": "faux positif de l'application : contenus légitimes masqués à tort par l'application du code de la presse / du masquage en un clic"
+        },
+        "es": {
+          "name": "bloqueo excesivo",
+          "description": "falso positivo de la aplicación: contenido legítimo ocultado erróneamente por la aplicación del código de prensa / de la ocultación con un clic"
+        },
+        "zh": {
+          "name": "过度屏蔽",
+          "description": "执行中的误报：合法内容因执行新闻准则/一键隐藏而被错误隐藏"
+        },
+        "ar": {
+          "name": "حجب مفرط",
+          "description": "إيجابية كاذبة في الإنفاذ: محتوى مشروع يُخفى خطأً بسبب إنفاذ ميثاق الصحافة / الإخفاء بنقرة واحدة"
+        }
+      }
     },
     {
       "name": "news"
@@ -253,7 +693,27 @@
       "name": "market"
     },
     {
-      "name": "respondent"
+      "name": "respondent",
+      "translations": {
+        "de": {
+          "name": "Befragter"
+        },
+        "it": {
+          "name": "intervistato"
+        },
+        "fr": {
+          "name": "répondant"
+        },
+        "es": {
+          "name": "encuestado"
+        },
+        "zh": {
+          "name": "受访者"
+        },
+        "ar": {
+          "name": "مشارك في الاستطلاع"
+        }
+      }
     },
     {
       "name": "trust"
@@ -268,19 +728,99 @@
       "name": "main"
     },
     {
-      "name": "app"
+      "name": "app",
+      "translations": {
+        "de": {
+          "name": "App"
+        },
+        "it": {
+          "name": "app"
+        },
+        "fr": {
+          "name": "application mobile"
+        },
+        "es": {
+          "name": "aplicación"
+        },
+        "zh": {
+          "name": "应用程序"
+        },
+        "ar": {
+          "name": "تطبيق برمجي"
+        }
+      }
     },
     {
-      "name": "video"
+      "name": "video",
+      "translations": {
+        "de": {
+          "name": "Video"
+        },
+        "it": {
+          "name": "video"
+        },
+        "fr": {
+          "name": "vidéo"
+        },
+        "es": {
+          "name": "vídeo"
+        },
+        "zh": {
+          "name": "视频"
+        },
+        "ar": {
+          "name": "فيديو"
+        }
+      }
     },
     {
-      "name": "website"
+      "name": "website",
+      "translations": {
+        "de": {
+          "name": "Website"
+        },
+        "it": {
+          "name": "sito web"
+        },
+        "fr": {
+          "name": "site web"
+        },
+        "es": {
+          "name": "sitio web"
+        },
+        "zh": {
+          "name": "网站"
+        },
+        "ar": {
+          "name": "موقع إلكتروني"
+        }
+      }
     },
     {
       "name": "AI"
     },
     {
-      "name": "chatbot"
+      "name": "chatbot",
+      "translations": {
+        "de": {
+          "name": "Chatbot"
+        },
+        "it": {
+          "name": "chatbot"
+        },
+        "fr": {
+          "name": "chatbot"
+        },
+        "es": {
+          "name": "chatbot"
+        },
+        "zh": {
+          "name": "聊天机器人"
+        },
+        "ar": {
+          "name": "روبوت محادثة"
+        }
+      }
     },
     {
       "name": "media"
@@ -307,124 +847,542 @@
       "from": "CHF",
       "verb": "per",
       "to": "DALY",
-      "type": "measure_unit"
+      "type": "measure_unit",
+      "translations": {
+        "de": {
+          "name": "CHF pro DALY"
+        },
+        "it": {
+          "name": "CHF per DALY"
+        },
+        "fr": {
+          "name": "CHF par AVCI"
+        },
+        "es": {
+          "name": "CHF por AVAD"
+        },
+        "zh": {
+          "name": "CHF每DALY"
+        },
+        "ar": {
+          "name": "CHF لكل DALY"
+        }
+      }
     },
     {
       "name": "status quo",
       "from": "status",
       "verb": "of",
-      "to": "quo"
+      "to": "quo",
+      "translations": {
+        "de": {
+          "name": "Status quo"
+        },
+        "it": {
+          "name": "status quo"
+        },
+        "fr": {
+          "name": "statu quo"
+        },
+        "es": {
+          "name": "statu quo"
+        },
+        "zh": {
+          "name": "现状"
+        },
+        "ar": {
+          "name": "الوضع الراهن"
+        }
+      }
     },
     {
       "name": "harm weight",
       "from": "weight",
       "verb": "of",
-      "to": "harm"
+      "to": "harm",
+      "translations": {
+        "de": {
+          "name": "Gewichtung der Schädigung"
+        },
+        "it": {
+          "name": "ponderazione del nocumento"
+        },
+        "fr": {
+          "name": "pondération du préjudice"
+        },
+        "es": {
+          "name": "ponderación del perjuicio"
+        },
+        "zh": {
+          "name": "危害权重"
+        },
+        "ar": {
+          "name": "وزن الأذى"
+        }
+      }
     },
     {
       "name": "harm per person",
       "from": "harm",
       "verb": "of",
-      "to": "person"
+      "to": "person",
+      "translations": {
+        "de": {
+          "name": "Schädigung pro Person"
+        },
+        "it": {
+          "name": "nocumento per persona"
+        },
+        "fr": {
+          "name": "préjudice par personne"
+        },
+        "es": {
+          "name": "perjuicio por persona"
+        },
+        "zh": {
+          "name": "人均危害"
+        },
+        "ar": {
+          "name": "الأذى لكل شخص"
+        }
+      }
     },
     {
       "name": "exposure duration",
       "from": "duration",
       "verb": "of",
-      "to": "exposure"
+      "to": "exposure",
+      "translations": {
+        "de": {
+          "name": "Expositionsdauer"
+        },
+        "it": {
+          "name": "durata dell'esposizione"
+        },
+        "fr": {
+          "name": "durée d'exposition"
+        },
+        "es": {
+          "name": "duración de la exposición"
+        },
+        "zh": {
+          "name": "接触持续时间"
+        },
+        "ar": {
+          "name": "مدة التعرض"
+        }
+      }
     },
     {
       "name": "status quo harm weight",
       "from": "harm weight",
       "verb": "of",
-      "to": "status quo"
+      "to": "status quo",
+      "translations": {
+        "de": {
+          "name": "Gewichtung der Schädigung im Status quo"
+        },
+        "it": {
+          "name": "ponderazione del nocumento nello status quo"
+        },
+        "fr": {
+          "name": "pondération du préjudice dans le statu quo"
+        },
+        "es": {
+          "name": "ponderación del perjuicio en el statu quo"
+        },
+        "zh": {
+          "name": "现状危害权重"
+        },
+        "ar": {
+          "name": "وزن الأذى في الوضع الراهن"
+        }
+      }
     },
     {
       "name": "status quo harm per person",
       "from": "harm per person",
       "verb": "of",
-      "to": "status quo"
+      "to": "status quo",
+      "translations": {
+        "de": {
+          "name": "Schädigung pro Person im Status quo"
+        },
+        "it": {
+          "name": "nocumento per persona nello status quo"
+        },
+        "fr": {
+          "name": "préjudice par personne dans le statu quo"
+        },
+        "es": {
+          "name": "perjuicio por persona en el statu quo"
+        },
+        "zh": {
+          "name": "现状人均危害"
+        },
+        "ar": {
+          "name": "الأذى لكل شخص في الوضع الراهن"
+        }
+      }
     },
     {
       "name": "status quo total harm",
       "from": "harm",
       "verb": "of",
-      "to": "status quo"
+      "to": "status quo",
+      "translations": {
+        "de": {
+          "name": "Gesamtschädigung im Status quo"
+        },
+        "it": {
+          "name": "nocumento totale nello status quo"
+        },
+        "fr": {
+          "name": "préjudice total dans le statu quo"
+        },
+        "es": {
+          "name": "perjuicio total en el statu quo"
+        },
+        "zh": {
+          "name": "现状总危害"
+        },
+        "ar": {
+          "name": "إجمالي الأذى في الوضع الراهن"
+        }
+      }
     },
     {
       "name": "model harm weight",
       "from": "harm weight",
       "verb": "of",
-      "to": "model"
+      "to": "model",
+      "translations": {
+        "de": {
+          "name": "Gewichtung der Schädigung im Modell"
+        },
+        "it": {
+          "name": "ponderazione del nocumento nel modello"
+        },
+        "fr": {
+          "name": "pondération du préjudice dans le modèle"
+        },
+        "es": {
+          "name": "ponderación del perjuicio en el modelo"
+        },
+        "zh": {
+          "name": "模型危害权重"
+        },
+        "ar": {
+          "name": "وزن الأذى في النموذج"
+        }
+      }
     },
     {
       "name": "overstimulation gap",
       "from": "gap",
       "verb": "of",
       "to": "overstimulation",
-      "description": "orders-of-magnitude gap in intensity x vulnerability between the neonatal-mouse model dose and adult status-quo media use"
+      "description": "orders-of-magnitude gap in intensity x vulnerability between the neonatal-mouse model dose and adult status-quo media use",
+      "translations": {
+        "de": {
+          "name": "Überstimulationslücke",
+          "description": "Lücke von Größenordnungen in Intensität x Vulnerabilität zwischen der Dosis des Modells mit neonatalen Mäusen und der Mediennutzung Erwachsener im Status quo"
+        },
+        "it": {
+          "name": "divario di sovrastimolazione",
+          "description": "divario di ordini di grandezza in intensità x vulnerabilità tra la dose del modello con topi neonati e l'uso dei media degli adulti nello status quo"
+        },
+        "fr": {
+          "name": "écart de surstimulation",
+          "description": "écart de plusieurs ordres de grandeur en intensité x vulnérabilité entre la dose du modèle de souris néonatales et l'usage des médias par les adultes dans le statu quo"
+        },
+        "es": {
+          "name": "brecha de sobreestimulación",
+          "description": "brecha de órdenes de magnitud en intensidad x vulnerabilidad entre la dosis del modelo de ratones neonatales y el uso de medios de los adultos en el statu quo"
+        },
+        "zh": {
+          "name": "过度刺激差距",
+          "description": "新生小鼠模型剂量与成年人现状媒体使用之间在强度x脆弱性上相差若干数量级的差距"
+        },
+        "ar": {
+          "name": "فجوة فرط التحفيز",
+          "description": "فجوة بمقدار رتب عددية في الشدة x الهشاشة بين جرعة نموذج الفئران حديثة الولادة واستخدام البالغين للوسائط في الوضع الراهن"
+        }
+      }
     },
     {
       "name": "rollback intervention",
       "from": "intervention",
       "verb": "kind of",
-      "to": "rollback"
+      "to": "rollback",
+      "translations": {
+        "de": {
+          "name": "Rückbauintervention"
+        },
+        "it": {
+          "name": "intervento di ridimensionamento"
+        },
+        "fr": {
+          "name": "intervention de retour en arrière"
+        },
+        "es": {
+          "name": "intervención de reversión"
+        },
+        "zh": {
+          "name": "回退干预"
+        },
+        "ar": {
+          "name": "تدخل التقليص"
+        }
+      }
     },
     {
       "name": "rollback cost",
       "from": "cost",
       "verb": "of",
-      "to": "rollback intervention"
+      "to": "rollback intervention",
+      "translations": {
+        "de": {
+          "name": "Rückbaukosten"
+        },
+        "it": {
+          "name": "costo del ridimensionamento"
+        },
+        "fr": {
+          "name": "coût du retour en arrière"
+        },
+        "es": {
+          "name": "coste de la reversión"
+        },
+        "zh": {
+          "name": "回退成本"
+        },
+        "ar": {
+          "name": "تكلفة التقليص"
+        }
+      }
     },
     {
       "name": "autonomy cost",
       "from": "cost",
       "verb": "of",
-      "to": "autonomy"
+      "to": "autonomy",
+      "translations": {
+        "de": {
+          "name": "Autonomiekosten"
+        },
+        "it": {
+          "name": "costo dell'autonomia"
+        },
+        "fr": {
+          "name": "coût de l'autonomie"
+        },
+        "es": {
+          "name": "coste de la autonomía"
+        },
+        "zh": {
+          "name": "自主权成本"
+        },
+        "ar": {
+          "name": "تكلفة الاستقلالية"
+        }
+      }
     },
     {
       "name": "misuse probability",
       "from": "probability",
       "verb": "of",
-      "to": "misuse"
+      "to": "misuse",
+      "translations": {
+        "de": {
+          "name": "Missbrauchswahrscheinlichkeit"
+        },
+        "it": {
+          "name": "probabilità di abuso"
+        },
+        "fr": {
+          "name": "probabilité d'abus"
+        },
+        "es": {
+          "name": "probabilidad de abuso"
+        },
+        "zh": {
+          "name": "滥用概率"
+        },
+        "ar": {
+          "name": "احتمال إساءة الاستخدام"
+        }
+      }
     },
     {
       "name": "misuse harm",
       "from": "harm",
       "verb": "of",
-      "to": "misuse"
+      "to": "misuse",
+      "translations": {
+        "de": {
+          "name": "Schädigung durch Missbrauch"
+        },
+        "it": {
+          "name": "nocumento da abuso"
+        },
+        "fr": {
+          "name": "préjudice dû aux abus"
+        },
+        "es": {
+          "name": "perjuicio por abuso"
+        },
+        "zh": {
+          "name": "滥用危害"
+        },
+        "ar": {
+          "name": "أذى إساءة الاستخدام"
+        }
+      }
     },
     {
       "name": "misuse expected value",
       "from": "misuse harm",
       "verb": "of",
       "to": "misuse probability",
-      "description": "probability-weighted misuse harm"
+      "description": "probability-weighted misuse harm",
+      "translations": {
+        "de": {
+          "name": "Erwartungswert des Missbrauchs",
+          "description": "mit der Wahrscheinlichkeit gewichtete Schädigung durch Missbrauch"
+        },
+        "it": {
+          "name": "valore atteso dell'abuso",
+          "description": "nocumento da abuso ponderato per la probabilità"
+        },
+        "fr": {
+          "name": "valeur espérée de l'abus",
+          "description": "préjudice dû aux abus pondéré par la probabilité"
+        },
+        "es": {
+          "name": "valor esperado del abuso",
+          "description": "perjuicio por abuso ponderado por la probabilidad"
+        },
+        "zh": {
+          "name": "滥用期望值",
+          "description": "按概率加权的滥用危害"
+        },
+        "ar": {
+          "name": "القيمة المتوقعة لإساءة الاستخدام",
+          "description": "أذى إساءة الاستخدام مرجحاً بالاحتمال"
+        }
+      }
     },
     {
       "name": "rollback net balance",
       "from": "net",
       "verb": "of",
-      "to": "rollback intervention"
+      "to": "rollback intervention",
+      "translations": {
+        "de": {
+          "name": "Nettobilanz des Rückbaus"
+        },
+        "it": {
+          "name": "bilancio netto del ridimensionamento"
+        },
+        "fr": {
+          "name": "bilan net du retour en arrière"
+        },
+        "es": {
+          "name": "balance neto de la reversión"
+        },
+        "zh": {
+          "name": "回退净效益"
+        },
+        "ar": {
+          "name": "الرصيد الصافي للتقليص"
+        }
+      }
     },
     {
       "name": "study cost",
       "from": "cost",
       "verb": "of",
-      "to": "study"
+      "to": "study",
+      "translations": {
+        "de": {
+          "name": "Studienkosten"
+        },
+        "it": {
+          "name": "costo dello studio"
+        },
+        "fr": {
+          "name": "coût de l'étude"
+        },
+        "es": {
+          "name": "coste del estudio"
+        },
+        "zh": {
+          "name": "研究项目成本"
+        },
+        "ar": {
+          "name": "تكلفة الدراسة"
+        }
+      }
     },
     {
       "name": "financial study cost",
       "from": "study cost",
       "verb": "in",
-      "to": "CHF"
+      "to": "CHF",
+      "translations": {
+        "de": {
+          "name": "finanzielle Studienkosten"
+        },
+        "it": {
+          "name": "costo finanziario dello studio"
+        },
+        "fr": {
+          "name": "coût financier de l'étude"
+        },
+        "es": {
+          "name": "coste financiero del estudio"
+        },
+        "zh": {
+          "name": "研究项目财务成本"
+        },
+        "ar": {
+          "name": "التكلفة المالية للدراسة"
+        }
+      }
     },
     {
       "name": "conversion ratio",
       "from": "ratio",
       "verb": "of",
       "to": "CHF",
-      "description": "WHO budget conversion factor to HTP"
+      "description": "WHO budget conversion factor to HTP",
+      "translations": {
+        "de": {
+          "name": "Umrechnungsverhältnis",
+          "description": "Umrechnungsfaktor des WHO-Budgets in HTP"
+        },
+        "it": {
+          "name": "rapporto di conversione",
+          "description": "fattore di conversione del bilancio dell'OMS in HTP"
+        },
+        "fr": {
+          "name": "ratio de conversion",
+          "description": "facteur de conversion du budget de l'OMS en HTP"
+        },
+        "es": {
+          "name": "razón de conversión",
+          "description": "factor de conversión del presupuesto de la OMS a HTP"
+        },
+        "zh": {
+          "name": "换算比率",
+          "description": "世卫组织预算换算为HTP的换算系数"
+        },
+        "ar": {
+          "name": "نسبة التحويل",
+          "description": "معامل تحويل ميزانية منظمة الصحة العالمية إلى HTP"
+        }
+      }
     },
     {
       "from": "value",
@@ -436,151 +1394,673 @@
       "from": "probability",
       "verb": "of",
       "to": "decision",
-      "description": "probability that the measurement actually flips the decision sign"
+      "description": "probability that the measurement actually flips the decision sign",
+      "translations": {
+        "de": {
+          "name": "Umkehrwahrscheinlichkeit",
+          "description": "Wahrscheinlichkeit, dass die Messung das Vorzeichen der Entscheidung tatsächlich umkehrt"
+        },
+        "it": {
+          "name": "probabilità di inversione",
+          "description": "probabilità che la misurazione inverta effettivamente il segno della decisione"
+        },
+        "fr": {
+          "name": "probabilité de basculement",
+          "description": "probabilité que la mesure inverse effectivement le signe de la décision"
+        },
+        "es": {
+          "name": "probabilidad de inversión",
+          "description": "probabilidad de que la medición invierta realmente el signo de la decisión"
+        },
+        "zh": {
+          "name": "翻转概率",
+          "description": "测量实际翻转决策符号的概率"
+        },
+        "ar": {
+          "name": "احتمال قلب القرار",
+          "description": "احتمال أن يقلب القياس فعلاً إشارة القرار"
+        }
+      }
     },
     {
       "name": "avoided wrong decision",
       "from": "harm",
       "verb": "of",
       "to": "decision",
-      "description": "harm of the wrong decision that the measurement avoids"
+      "description": "harm of the wrong decision that the measurement avoids",
+      "translations": {
+        "de": {
+          "name": "vermiedene Fehlentscheidung",
+          "description": "Schädigung durch die falsche Entscheidung, die die Messung vermeidet"
+        },
+        "it": {
+          "name": "decisione errata evitata",
+          "description": "nocumento della decisione errata che la misurazione evita"
+        },
+        "fr": {
+          "name": "décision erronée évitée",
+          "description": "préjudice de la décision erronée que la mesure évite"
+        },
+        "es": {
+          "name": "decisión errónea evitada",
+          "description": "perjuicio de la decisión errónea que la medición evita"
+        },
+        "zh": {
+          "name": "避免的错误决策",
+          "description": "测量所避免的错误决策的危害"
+        },
+        "ar": {
+          "name": "القرار الخاطئ المتجنب",
+          "description": "أذى القرار الخاطئ الذي يتجنبه القياس"
+        }
+      }
     },
     {
       "name": "value of information ratio",
       "from": "ratio",
       "verb": "of",
-      "to": "value of information"
+      "to": "value of information",
+      "translations": {
+        "de": {
+          "name": "Verhältnis des Informationswerts"
+        },
+        "it": {
+          "name": "rapporto del valore dell'informazione"
+        },
+        "fr": {
+          "name": "ratio de la valeur de l'information"
+        },
+        "es": {
+          "name": "razón del valor de la información"
+        },
+        "zh": {
+          "name": "信息价值比率"
+        },
+        "ar": {
+          "name": "نسبة قيمة المعلومات"
+        }
+      }
     },
     {
       "name": "overstimulated mouse",
       "from": "mouse",
       "verb": "kind of",
-      "to": "overstimulation"
+      "to": "overstimulation",
+      "translations": {
+        "de": {
+          "name": "überstimulierte Maus"
+        },
+        "it": {
+          "name": "topo sovrastimolato"
+        },
+        "fr": {
+          "name": "souris surstimulée"
+        },
+        "es": {
+          "name": "ratón sobreestimulado"
+        },
+        "zh": {
+          "name": "过度刺激小鼠"
+        },
+        "ar": {
+          "name": "فأر مفرط التحفيز"
+        }
+      }
     },
     {
       "name": "neonatal mouse",
       "from": "mouse",
       "verb": "kind of",
-      "to": "neonatal"
+      "to": "neonatal",
+      "translations": {
+        "de": {
+          "name": "neonatale Maus"
+        },
+        "it": {
+          "name": "topo neonato"
+        },
+        "fr": {
+          "name": "souris néonatale"
+        },
+        "es": {
+          "name": "ratón neonatal"
+        },
+        "zh": {
+          "name": "新生小鼠"
+        },
+        "ar": {
+          "name": "فأر حديث الولادة"
+        }
+      }
     },
     {
       "name": "exposure hours",
       "from": "hour",
       "verb": "of",
-      "to": "exposure"
+      "to": "exposure",
+      "translations": {
+        "de": {
+          "name": "Expositionsstunden"
+        },
+        "it": {
+          "name": "ore di esposizione"
+        },
+        "fr": {
+          "name": "heures d'exposition"
+        },
+        "es": {
+          "name": "horas de exposición"
+        },
+        "zh": {
+          "name": "接触小时数"
+        },
+        "ar": {
+          "name": "ساعات التعرض"
+        }
+      }
     },
     {
       "name": "exposure days",
       "from": "day",
       "verb": "of",
-      "to": "exposure"
+      "to": "exposure",
+      "translations": {
+        "de": {
+          "name": "Expositionstage"
+        },
+        "it": {
+          "name": "giorni di esposizione"
+        },
+        "fr": {
+          "name": "jours d'exposition"
+        },
+        "es": {
+          "name": "días de exposición"
+        },
+        "zh": {
+          "name": "接触天数"
+        },
+        "ar": {
+          "name": "أيام التعرض"
+        }
+      }
     },
     {
       "name": "total exposure hours",
       "from": "exposure hours",
       "verb": "of",
-      "to": "overstimulated mouse"
+      "to": "overstimulated mouse",
+      "translations": {
+        "de": {
+          "name": "Gesamtexpositionsstunden"
+        },
+        "it": {
+          "name": "ore totali di esposizione"
+        },
+        "fr": {
+          "name": "heures d'exposition totales"
+        },
+        "es": {
+          "name": "horas totales de exposición"
+        },
+        "zh": {
+          "name": "总接触小时数"
+        },
+        "ar": {
+          "name": "إجمالي ساعات التعرض"
+        }
+      }
     },
     {
       "name": "audio level",
       "from": "audio",
       "verb": "in",
-      "to": "dB"
+      "to": "dB",
+      "translations": {
+        "de": {
+          "name": "Audiopegel"
+        },
+        "it": {
+          "name": "livello audio"
+        },
+        "fr": {
+          "name": "niveau audio"
+        },
+        "es": {
+          "name": "nivel de audio"
+        },
+        "zh": {
+          "name": "音频电平"
+        },
+        "ar": {
+          "name": "مستوى الصوت"
+        }
+      }
     },
     {
       "name": "coercion structure",
       "from": "coercion",
       "verb": "and",
       "to": "structure",
-      "description": "lever: mandatory justification before voting; forces checking instead of inviting it"
+      "description": "lever: mandatory justification before voting; forces checking instead of inviting it",
+      "translations": {
+        "de": {
+          "name": "Zwangsstruktur",
+          "description": "Hebel: verpflichtende Begründung vor der Abstimmung; erzwingt die Prüfung, statt zu ihr einzuladen"
+        },
+        "it": {
+          "name": "struttura coercitiva",
+          "description": "leva: motivazione obbligatoria prima del voto; impone la verifica invece di invitarvi"
+        },
+        "fr": {
+          "name": "structure coercitive",
+          "description": "levier : justification obligatoire avant le vote ; impose la vérification au lieu d'y inviter"
+        },
+        "es": {
+          "name": "estructura coercitiva",
+          "description": "palanca: justificación obligatoria antes de votar; obliga a verificar en lugar de invitar a hacerlo"
+        },
+        "zh": {
+          "name": "强制结构",
+          "description": "杠杆：投票前必须说明理由；强制核查而不是邀请核查"
+        },
+        "ar": {
+          "name": "هيكل الإكراه",
+          "description": "رافعة: تبرير إلزامي قبل التصويت؛ يفرض التحقق بدلاً من الدعوة إليه"
+        }
+      }
     },
     {
       "name": "identity group",
       "from": "identity",
       "verb": "and",
       "to": "group",
-      "description": "lever: peer norm makes checking a status marker"
+      "description": "lever: peer norm makes checking a status marker",
+      "translations": {
+        "de": {
+          "name": "Identitätsgruppe",
+          "description": "Hebel: die Peer-Norm macht das Prüfen zu einem Statusmerkmal"
+        },
+        "it": {
+          "name": "gruppo identitario",
+          "description": "leva: la norma tra pari rende la verifica un segno di status"
+        },
+        "fr": {
+          "name": "groupe identitaire",
+          "description": "levier : la norme entre pairs fait de la vérification un marqueur de statut"
+        },
+        "es": {
+          "name": "grupo identitario",
+          "description": "palanca: la norma entre pares convierte la verificación en un signo de estatus"
+        },
+        "zh": {
+          "name": "身份群体",
+          "description": "杠杆：同伴规范使核查成为一种身份标志"
+        },
+        "ar": {
+          "name": "جماعة الهوية",
+          "description": "رافعة: معيار الأقران يجعل التحقق علامة على المكانة"
+        }
+      }
     },
     {
       "name": "direct incentive",
       "from": "direct",
       "verb": "of",
       "to": "incentive",
-      "description": "lever: ranking / reputation / money reward for rare-but-right"
+      "description": "lever: ranking / reputation / money reward for rare-but-right",
+      "translations": {
+        "de": {
+          "name": "direkter Anreiz",
+          "description": "Hebel: Rangliste / Reputation / Geldbelohnung für seltene, aber richtige Positionen"
+        },
+        "it": {
+          "name": "incentivo diretto",
+          "description": "leva: classifica / reputazione / ricompensa in denaro per le posizioni rare ma giuste"
+        },
+        "fr": {
+          "name": "incitation directe",
+          "description": "levier : classement / réputation / récompense financière pour les positions rares mais justes"
+        },
+        "es": {
+          "name": "incentivo directo",
+          "description": "palanca: clasificación / reputación / recompensa económica por las posiciones poco comunes pero acertadas"
+        },
+        "zh": {
+          "name": "直接激励",
+          "description": "杠杆：排名/声誉/金钱奖励，奖励少见但正确的判断"
+        },
+        "ar": {
+          "name": "حافز مباشر",
+          "description": "رافعة: ترتيب / سمعة / مكافأة مالية للرأي النادر لكن الصحيح"
+        }
+      }
     },
     {
       "name": "friction reduction",
       "from": "reduction",
       "verb": "of",
       "to": "friction",
-      "description": "lever: remove distraction; acts on opportunity not motivation - the petition's mechanism"
+      "description": "lever: remove distraction; acts on opportunity not motivation - the petition's mechanism",
+      "translations": {
+        "de": {
+          "name": "Reibungsreduktion",
+          "description": "Hebel: Ablenkung beseitigen; wirkt auf die Gelegenheit, nicht auf die Motivation - der Mechanismus der Petition"
+        },
+        "it": {
+          "name": "riduzione dell'attrito",
+          "description": "leva: eliminare le distrazioni; agisce sull'opportunità, non sulla motivazione - il meccanismo della petizione"
+        },
+        "fr": {
+          "name": "réduction des frictions",
+          "description": "levier : supprimer les distractions ; agit sur l'occasion et non sur la motivation - le mécanisme de la pétition"
+        },
+        "es": {
+          "name": "reducción de la fricción",
+          "description": "palanca: eliminar la distracción; actúa sobre la oportunidad, no sobre la motivación - el mecanismo de la petición"
+        },
+        "zh": {
+          "name": "减少摩擦",
+          "description": "杠杆：消除干扰；作用于机会而非动机——这是请愿的机制"
+        },
+        "ar": {
+          "name": "تقليل الاحتكاك",
+          "description": "رافعة: إزالة المشتتات؛ تؤثر في الفرصة لا في الدافع - وهي آلية العريضة"
+        }
+      }
     },
     {
       "name": "readiness effect",
       "from": "effect",
       "verb": "of",
-      "to": "readiness"
+      "to": "readiness",
+      "translations": {
+        "de": {
+          "name": "Effekt auf die Prüfbereitschaft"
+        },
+        "it": {
+          "name": "effetto sulla disponibilità alla verifica"
+        },
+        "fr": {
+          "name": "effet sur la disposition à vérifier"
+        },
+        "es": {
+          "name": "efecto sobre la disposición a verificar"
+        },
+        "zh": {
+          "name": "核查意愿效应"
+        },
+        "ar": {
+          "name": "أثر الاستعداد للتحقق"
+        }
+      }
     },
     {
       "name": "readiness reach",
       "from": "reach",
       "verb": "of",
-      "to": "readiness"
+      "to": "readiness",
+      "translations": {
+        "de": {
+          "name": "Reichweite der Prüfbereitschaft"
+        },
+        "it": {
+          "name": "copertura della disponibilità alla verifica"
+        },
+        "fr": {
+          "name": "portée de la disposition à vérifier"
+        },
+        "es": {
+          "name": "alcance de la disposición a verificar"
+        },
+        "zh": {
+          "name": "核查意愿覆盖面"
+        },
+        "ar": {
+          "name": "مدى الوصول للاستعداد للتحقق"
+        }
+      }
     },
     {
       "name": "lever score",
       "from": "score",
       "verb": "of",
       "to": "readiness",
-      "description": "effect x reach product, ordinal, for ranking the levers only"
+      "description": "effect x reach product, ordinal, for ranking the levers only",
+      "translations": {
+        "de": {
+          "name": "Hebelpunktwert",
+          "description": "Produkt aus Effekt x Reichweite, ordinal, nur für die Rangfolge der Hebel"
+        },
+        "it": {
+          "name": "punteggio della leva",
+          "description": "prodotto effetto x copertura, ordinale, solo per classificare le leve"
+        },
+        "fr": {
+          "name": "score du levier",
+          "description": "produit effet x portée, ordinal, uniquement pour classer les leviers"
+        },
+        "es": {
+          "name": "puntuación de la palanca",
+          "description": "producto efecto x alcance, ordinal, solo para clasificar las palancas"
+        },
+        "zh": {
+          "name": "杠杆分数",
+          "description": "效应x覆盖面的乘积，序数值，仅用于杠杆排序"
+        },
+        "ar": {
+          "name": "درجة الرافعة",
+          "description": "حاصل ضرب الأثر x مدى الوصول، ترتيبي، لترتيب الروافع فقط"
+        }
+      }
     },
     {
       "name": "coercion structure score",
       "from": "lever score",
       "verb": "of",
-      "to": "coercion structure"
+      "to": "coercion structure",
+      "translations": {
+        "de": {
+          "name": "Punktwert der Zwangsstruktur"
+        },
+        "it": {
+          "name": "punteggio della struttura coercitiva"
+        },
+        "fr": {
+          "name": "score de la structure coercitive"
+        },
+        "es": {
+          "name": "puntuación de la estructura coercitiva"
+        },
+        "zh": {
+          "name": "强制结构分数"
+        },
+        "ar": {
+          "name": "درجة هيكل الإكراه"
+        }
+      }
     },
     {
       "name": "identity group score",
       "from": "lever score",
       "verb": "of",
-      "to": "identity group"
+      "to": "identity group",
+      "translations": {
+        "de": {
+          "name": "Punktwert der Identitätsgruppe"
+        },
+        "it": {
+          "name": "punteggio del gruppo identitario"
+        },
+        "fr": {
+          "name": "score du groupe identitaire"
+        },
+        "es": {
+          "name": "puntuación del grupo identitario"
+        },
+        "zh": {
+          "name": "身份群体分数"
+        },
+        "ar": {
+          "name": "درجة جماعة الهوية"
+        }
+      }
     },
     {
       "name": "direct incentive score",
       "from": "lever score",
       "verb": "of",
-      "to": "direct incentive"
+      "to": "direct incentive",
+      "translations": {
+        "de": {
+          "name": "Punktwert des direkten Anreizes"
+        },
+        "it": {
+          "name": "punteggio dell'incentivo diretto"
+        },
+        "fr": {
+          "name": "score de l'incitation directe"
+        },
+        "es": {
+          "name": "puntuación del incentivo directo"
+        },
+        "zh": {
+          "name": "直接激励分数"
+        },
+        "ar": {
+          "name": "درجة الحافز المباشر"
+        }
+      }
     },
     {
       "name": "friction reduction score",
       "from": "lever score",
       "verb": "of",
-      "to": "friction reduction"
+      "to": "friction reduction",
+      "translations": {
+        "de": {
+          "name": "Punktwert der Reibungsreduktion"
+        },
+        "it": {
+          "name": "punteggio della riduzione dell'attrito"
+        },
+        "fr": {
+          "name": "score de la réduction des frictions"
+        },
+        "es": {
+          "name": "puntuación de la reducción de la fricción"
+        },
+        "zh": {
+          "name": "减少摩擦分数"
+        },
+        "ar": {
+          "name": "درجة تقليل الاحتكاك"
+        }
+      }
     },
     {
       "name": "RSI runaway",
       "from": "RSI",
       "verb": "can cause",
-      "to": "runaway"
+      "to": "runaway",
+      "translations": {
+        "de": {
+          "name": "RSI-Kontrollverlust"
+        },
+        "it": {
+          "name": "perdita di controllo dell'RSI"
+        },
+        "fr": {
+          "name": "emballement de la RSI"
+        },
+        "es": {
+          "name": "descontrol de la RSI"
+        },
+        "zh": {
+          "name": "RSI失控"
+        },
+        "ar": {
+          "name": "خروج RSI عن السيطرة"
+        }
+      }
     },
     {
       "name": "runaway probability",
       "from": "probability",
       "verb": "of",
-      "to": "RSI runaway"
+      "to": "RSI runaway",
+      "translations": {
+        "de": {
+          "name": "Wahrscheinlichkeit des Kontrollverlusts"
+        },
+        "it": {
+          "name": "probabilità di perdita di controllo"
+        },
+        "fr": {
+          "name": "probabilité d'emballement"
+        },
+        "es": {
+          "name": "probabilidad de descontrol"
+        },
+        "zh": {
+          "name": "失控概率"
+        },
+        "ar": {
+          "name": "احتمال الخروج عن السيطرة"
+        }
+      }
     },
     {
       "name": "runaway harm",
       "from": "harm",
       "verb": "of",
-      "to": "RSI runaway"
+      "to": "RSI runaway",
+      "translations": {
+        "de": {
+          "name": "Schädigung durch Kontrollverlust"
+        },
+        "it": {
+          "name": "nocumento da perdita di controllo"
+        },
+        "fr": {
+          "name": "préjudice dû à l'emballement"
+        },
+        "es": {
+          "name": "perjuicio por descontrol"
+        },
+        "zh": {
+          "name": "失控危害"
+        },
+        "ar": {
+          "name": "أذى الخروج عن السيطرة"
+        }
+      }
     },
     {
       "name": "RSI expected harm",
       "from": "harm",
       "verb": "expected from",
-      "to": "RSI runaway"
+      "to": "RSI runaway",
+      "translations": {
+        "de": {
+          "name": "erwartete RSI-Schädigung"
+        },
+        "it": {
+          "name": "nocumento atteso dell'RSI"
+        },
+        "fr": {
+          "name": "préjudice attendu de la RSI"
+        },
+        "es": {
+          "name": "perjuicio esperado de la RSI"
+        },
+        "zh": {
+          "name": "RSI预期危害"
+        },
+        "ar": {
+          "name": "الأذى المتوقع من RSI"
+        }
+      }
     },
     {
       "name": "verification cost",
@@ -592,126 +2072,556 @@
       "name": "verification mitigation efficacy",
       "from": "efficacy",
       "verb": "of",
-      "to": "verification"
+      "to": "verification",
+      "translations": {
+        "de": {
+          "name": "Minderungswirksamkeit der Überprüfung"
+        },
+        "it": {
+          "name": "efficacia di mitigazione della verifica"
+        },
+        "fr": {
+          "name": "efficacité d'atténuation de la vérification"
+        },
+        "es": {
+          "name": "eficacia de mitigación de la verificación"
+        },
+        "zh": {
+          "name": "核查缓解功效"
+        },
+        "ar": {
+          "name": "فعالية التخفيف للتدقيق"
+        }
+      }
     },
     {
       "name": "verification net balance",
       "from": "net",
       "verb": "of",
-      "to": "verification"
+      "to": "verification",
+      "translations": {
+        "de": {
+          "name": "Nettobilanz der Überprüfung"
+        },
+        "it": {
+          "name": "bilancio netto della verifica"
+        },
+        "fr": {
+          "name": "bilan net de la vérification"
+        },
+        "es": {
+          "name": "balance neto de la verificación"
+        },
+        "zh": {
+          "name": "核查净效益"
+        },
+        "ar": {
+          "name": "الرصيد الصافي للتدقيق"
+        }
+      }
     },
     {
       "name": "empirical value",
       "from": "value",
       "verb": "kind of",
-      "to": "empirical"
+      "to": "empirical",
+      "translations": {
+        "de": {
+          "name": "empirischer Wert"
+        },
+        "it": {
+          "name": "valore empirico"
+        },
+        "fr": {
+          "name": "valeur empirique"
+        },
+        "es": {
+          "name": "valor empírico"
+        },
+        "zh": {
+          "name": "实证数值"
+        },
+        "ar": {
+          "name": "قيمة تجريبية"
+        }
+      }
     },
     {
       "name": "normative value",
       "from": "value",
       "verb": "kind of",
-      "to": "normative"
+      "to": "normative",
+      "translations": {
+        "de": {
+          "name": "normativer Wert"
+        },
+        "it": {
+          "name": "valore normativo"
+        },
+        "fr": {
+          "name": "valeur normative"
+        },
+        "es": {
+          "name": "valor normativo"
+        },
+        "zh": {
+          "name": "规范性数值"
+        },
+        "ar": {
+          "name": "قيمة معيارية"
+        }
+      }
     },
     {
       "name": "decision option",
       "from": "option",
       "verb": "of",
-      "to": "decision"
+      "to": "decision",
+      "translations": {
+        "de": {
+          "name": "Entscheidungsoption"
+        },
+        "it": {
+          "name": "opzione decisionale"
+        },
+        "fr": {
+          "name": "option de décision"
+        },
+        "es": {
+          "name": "opción de decisión"
+        },
+        "zh": {
+          "name": "决策选项"
+        },
+        "ar": {
+          "name": "خيار القرار"
+        }
+      }
     },
     {
       "name": "critical sensitivity",
       "from": "sensitivity",
       "verb": "of",
-      "to": "decision"
+      "to": "decision",
+      "translations": {
+        "de": {
+          "name": "kritische Sensitivität"
+        },
+        "it": {
+          "name": "sensibilità critica"
+        },
+        "fr": {
+          "name": "sensibilité critique"
+        },
+        "es": {
+          "name": "sensibilidad crítica"
+        },
+        "zh": {
+          "name": "临界敏感度"
+        },
+        "ar": {
+          "name": "الحساسية الحرجة"
+        }
+      }
     },
     {
       "name": "formula dependency",
       "from": "dependency",
       "verb": "of",
-      "to": "formula"
+      "to": "formula",
+      "translations": {
+        "de": {
+          "name": "Formelabhängigkeit"
+        },
+        "it": {
+          "name": "dipendenza della formula"
+        },
+        "fr": {
+          "name": "dépendance de formule"
+        },
+        "es": {
+          "name": "dependencia de fórmula"
+        },
+        "zh": {
+          "name": "公式依赖"
+        },
+        "ar": {
+          "name": "تبعية الصيغة"
+        }
+      }
     },
     {
       "name": "intensity gap",
       "from": "gap",
       "verb": "of",
       "to": "exposure",
-      "description": "dose ratio: neonatal-mouse model intensity (70 dB + flashing light, 6h/day) vs adult status-quo media exposure"
+      "description": "dose ratio: neonatal-mouse model intensity (70 dB + flashing light, 6h/day) vs adult status-quo media exposure",
+      "translations": {
+        "de": {
+          "name": "Intensitätslücke",
+          "description": "Dosisverhältnis: Intensität des Modells mit neonatalen Mäusen (70 dB + Blinklicht, 6h/Tag) gegenüber der Medienexposition Erwachsener im Status quo"
+        },
+        "it": {
+          "name": "divario di intensità",
+          "description": "rapporto di dose: intensità del modello con topi neonati (70 dB + luce lampeggiante, 6h/giorno) rispetto all'esposizione ai media degli adulti nello status quo"
+        },
+        "fr": {
+          "name": "écart d'intensité",
+          "description": "rapport de dose : intensité du modèle de souris néonatales (70 dB + lumière clignotante, 6h/jour) par rapport à l'exposition aux médias des adultes dans le statu quo"
+        },
+        "es": {
+          "name": "brecha de intensidad",
+          "description": "razón de dosis: intensidad del modelo de ratones neonatales (70 dB + luz intermitente, 6h/día) frente a la exposición a los medios de los adultos en el statu quo"
+        },
+        "zh": {
+          "name": "强度差距",
+          "description": "剂量比：新生小鼠模型强度（70 dB + 闪光，每天6小时）与成年人现状媒体接触之比"
+        },
+        "ar": {
+          "name": "فجوة الشدة",
+          "description": "نسبة الجرعة: شدة نموذج الفئران حديثة الولادة (70 dB + ضوء وامض، 6 ساعات/يوم) مقابل تعرض البالغين للوسائط في الوضع الراهن"
+        }
+      }
     },
     {
       "name": "vulnerability gap",
       "from": "gap",
       "verb": "of",
       "to": "vulnerability",
-      "description": "developmental-window ratio: neonatal (p10) critical-period plasticity vs adult susceptibility"
+      "description": "developmental-window ratio: neonatal (p10) critical-period plasticity vs adult susceptibility",
+      "translations": {
+        "de": {
+          "name": "Vulnerabilitätslücke",
+          "description": "Verhältnis der Entwicklungsfenster: Plastizität der kritischen Phase neonatal (p10) gegenüber der Anfälligkeit Erwachsener"
+        },
+        "it": {
+          "name": "divario di vulnerabilità",
+          "description": "rapporto della finestra di sviluppo: plasticità del periodo critico neonatale (p10) rispetto alla suscettibilità degli adulti"
+        },
+        "fr": {
+          "name": "écart de vulnérabilité",
+          "description": "rapport de fenêtre développementale : plasticité de la période critique néonatale (p10) par rapport à la susceptibilité des adultes"
+        },
+        "es": {
+          "name": "brecha de vulnerabilidad",
+          "description": "razón de la ventana de desarrollo: plasticidad del periodo crítico neonatal (p10) frente a la susceptibilidad de los adultos"
+        },
+        "zh": {
+          "name": "脆弱性差距",
+          "description": "发育窗口比：新生期（p10）关键期可塑性与成年人易感性之比"
+        },
+        "ar": {
+          "name": "فجوة الهشاشة",
+          "description": "نسبة نافذة النمو: لدونة الفترة الحرجة لحديثي الولادة (p10) مقابل قابلية تأثر البالغين"
+        }
+      }
     },
     {
       "name": "upper bound",
       "from": "bound",
       "verb": "kind of",
       "to": "upper",
-      "description": "optimistic-for-rollback gap scenario: overstimulation gap = 10 instead of 100"
+      "description": "optimistic-for-rollback gap scenario: overstimulation gap = 10 instead of 100",
+      "translations": {
+        "de": {
+          "name": "Obergrenze",
+          "description": "für den Rückbau optimistisches Lückenszenario: Überstimulationslücke = 10 statt 100"
+        },
+        "it": {
+          "name": "limite superiore",
+          "description": "scenario di divario ottimistico per il ridimensionamento: divario di sovrastimolazione = 10 invece di 100"
+        },
+        "fr": {
+          "name": "borne supérieure",
+          "description": "scénario d'écart optimiste pour le retour en arrière : écart de surstimulation = 10 au lieu de 100"
+        },
+        "es": {
+          "name": "límite superior",
+          "description": "escenario de brecha optimista para la reversión: brecha de sobreestimulación = 10 en lugar de 100"
+        },
+        "zh": {
+          "name": "上界",
+          "description": "对回退有利的乐观差距情景：过度刺激差距 = 10 而非 100"
+        },
+        "ar": {
+          "name": "الحد الأعلى",
+          "description": "سيناريو فجوة متفائل بالنسبة للتقليص: فجوة فرط التحفيز = 10 بدلاً من 100"
+        }
+      }
     },
     {
       "name": "confidence discounted RSI harm",
       "from": "RSI expected harm",
       "verb": "weighted by",
       "to": "confidence",
-      "description": "RSI expected harm multiplied by the confidence in its source, so a low-confidence risk figure does not dominate the ledger at face value"
+      "description": "RSI expected harm multiplied by the confidence in its source, so a low-confidence risk figure does not dominate the ledger at face value",
+      "translations": {
+        "de": {
+          "name": "konfidenzgewichtete RSI-Schädigung",
+          "description": "erwartete RSI-Schädigung multipliziert mit der Konfidenz in ihre Quelle, damit eine Risikozahl mit geringer Konfidenz die Bilanz nicht zum Nennwert dominiert"
+        },
+        "it": {
+          "name": "nocumento RSI ponderato per la confidenza",
+          "description": "nocumento atteso dell'RSI moltiplicato per la confidenza nella sua fonte, così che una cifra di rischio a bassa confidenza non domini il bilancio al valore nominale"
+        },
+        "fr": {
+          "name": "préjudice RSI pondéré par la confiance",
+          "description": "préjudice attendu de la RSI multiplié par la confiance dans sa source, afin qu'un chiffre de risque à faible confiance ne domine pas le bilan à sa valeur nominale"
+        },
+        "es": {
+          "name": "perjuicio RSI ponderado por la confianza",
+          "description": "perjuicio esperado de la RSI multiplicado por la confianza en su fuente, para que una cifra de riesgo de baja confianza no domine el balance por su valor nominal"
+        },
+        "zh": {
+          "name": "置信度折减RSI危害",
+          "description": "RSI预期危害乘以对其来源的置信度，使低置信度的风险数字不会按其表面值主导整个账目"
+        },
+        "ar": {
+          "name": "أذى RSI المخصوم بالثقة",
+          "description": "الأذى المتوقع من RSI مضروباً في الثقة بمصدره، كي لا يهيمن رقم مخاطر منخفض الثقة على الحساب بقيمته الظاهرية"
+        }
+      }
     },
     {
       "name": "overblocking cost",
       "from": "cost",
       "verb": "of",
       "to": "overblocking",
-      "description": "expected HTP cost of legitimate speech/information wrongly suppressed by the rollback's enforcement mechanism (e.g. Ein-Klick-Verbergen over-application)"
+      "description": "expected HTP cost of legitimate speech/information wrongly suppressed by the rollback's enforcement mechanism (e.g. Ein-Klick-Verbergen over-application)",
+      "translations": {
+        "de": {
+          "name": "Overblocking-Kosten",
+          "description": "erwartete HTP-Kosten legitimer Äußerungen/Informationen, die durch den Durchsetzungsmechanismus des Rückbaus fälschlich unterdrückt werden (z. B. übermäßige Anwendung des Ein-Klick-Verbergens)"
+        },
+        "it": {
+          "name": "costo del blocco eccessivo",
+          "description": "costo atteso in HTP di espressioni/informazioni legittime soppresse erroneamente dal meccanismo di applicazione del ridimensionamento (ad es. applicazione eccessiva di Ein-Klick-Verbergen)"
+        },
+        "fr": {
+          "name": "coût du surblocage",
+          "description": "coût attendu en HTP de propos/informations légitimes supprimés à tort par le mécanisme d'application du retour en arrière (p. ex. application excessive de Ein-Klick-Verbergen)"
+        },
+        "es": {
+          "name": "coste del bloqueo excesivo",
+          "description": "coste esperado en HTP de expresiones/información legítimas suprimidas erróneamente por el mecanismo de aplicación de la reversión (p. ej. aplicación excesiva de Ein-Klick-Verbergen)"
+        },
+        "zh": {
+          "name": "过度屏蔽成本",
+          "description": "因回退的执行机制而被错误压制的合法言论/信息的预期HTP成本（例如过度使用Ein-Klick-Verbergen）"
+        },
+        "ar": {
+          "name": "تكلفة الحجب المفرط",
+          "description": "تكلفة HTP المتوقعة للتعبير/المعلومات المشروعة التي تُكبت خطأً بفعل آلية إنفاذ التقليص (مثلاً الإفراط في تطبيق Ein-Klick-Verbergen)"
+        }
+      }
     },
     {
       "name": "overblocking probability",
       "from": "probability",
       "verb": "of",
-      "to": "overblocking"
+      "to": "overblocking",
+      "translations": {
+        "de": {
+          "name": "Overblocking-Wahrscheinlichkeit"
+        },
+        "it": {
+          "name": "probabilità di blocco eccessivo"
+        },
+        "fr": {
+          "name": "probabilité de surblocage"
+        },
+        "es": {
+          "name": "probabilidad de bloqueo excesivo"
+        },
+        "zh": {
+          "name": "过度屏蔽概率"
+        },
+        "ar": {
+          "name": "احتمال الحجب المفرط"
+        }
+      }
     },
     {
       "name": "overblocking harm",
       "from": "harm",
       "verb": "of",
-      "to": "overblocking"
+      "to": "overblocking",
+      "translations": {
+        "de": {
+          "name": "Schädigung durch Overblocking"
+        },
+        "it": {
+          "name": "nocumento da blocco eccessivo"
+        },
+        "fr": {
+          "name": "préjudice dû au surblocage"
+        },
+        "es": {
+          "name": "perjuicio por bloqueo excesivo"
+        },
+        "zh": {
+          "name": "过度屏蔽危害"
+        },
+        "ar": {
+          "name": "أذى الحجب المفرط"
+        }
+      }
     },
     {
       "name": "news source",
       "from": "source",
       "verb": "of",
-      "to": "news"
+      "to": "news",
+      "translations": {
+        "de": {
+          "name": "Nachrichtenquelle"
+        },
+        "it": {
+          "name": "fonte di notizie"
+        },
+        "fr": {
+          "name": "source d'information"
+        },
+        "es": {
+          "name": "fuente de noticias"
+        },
+        "zh": {
+          "name": "新闻来源"
+        },
+        "ar": {
+          "name": "مصدر الأخبار"
+        }
+      }
     },
     {
       "name": "main source",
       "from": "source",
       "verb": "kind of",
-      "to": "main"
+      "to": "main",
+      "translations": {
+        "de": {
+          "name": "Hauptquelle"
+        },
+        "it": {
+          "name": "fonte principale"
+        },
+        "fr": {
+          "name": "source principale"
+        },
+        "es": {
+          "name": "fuente principal"
+        },
+        "zh": {
+          "name": "主要来源"
+        },
+        "ar": {
+          "name": "المصدر الرئيسي"
+        }
+      }
     },
     {
       "name": "news app",
       "from": "app",
       "verb": "of",
-      "to": "news"
+      "to": "news",
+      "translations": {
+        "de": {
+          "name": "Nachrichten-App"
+        },
+        "it": {
+          "name": "app di notizie"
+        },
+        "fr": {
+          "name": "application d'information"
+        },
+        "es": {
+          "name": "aplicación de noticias"
+        },
+        "zh": {
+          "name": "新闻应用"
+        },
+        "ar": {
+          "name": "تطبيق الأخبار"
+        }
+      }
     },
     {
       "name": "news video",
       "from": "video",
       "verb": "of",
-      "to": "news"
+      "to": "news",
+      "translations": {
+        "de": {
+          "name": "Nachrichtenvideo"
+        },
+        "it": {
+          "name": "video di notizie"
+        },
+        "fr": {
+          "name": "vidéo d'information"
+        },
+        "es": {
+          "name": "vídeo de noticias"
+        },
+        "zh": {
+          "name": "新闻视频"
+        },
+        "ar": {
+          "name": "فيديو الأخبار"
+        }
+      }
     },
     {
       "name": "news website",
       "from": "website",
       "verb": "of",
-      "to": "news"
+      "to": "news",
+      "translations": {
+        "de": {
+          "name": "Nachrichten-Website"
+        },
+        "it": {
+          "name": "sito web di notizie"
+        },
+        "fr": {
+          "name": "site web d'information"
+        },
+        "es": {
+          "name": "sitio web de noticias"
+        },
+        "zh": {
+          "name": "新闻网站"
+        },
+        "ar": {
+          "name": "موقع الأخبار الإلكتروني"
+        }
+      }
     },
     {
       "name": "AI chatbot",
       "from": "chatbot",
       "verb": "kind of",
-      "to": "AI"
+      "to": "AI",
+      "translations": {
+        "de": {
+          "name": "KI-Chatbot"
+        },
+        "it": {
+          "name": "chatbot di IA"
+        },
+        "fr": {
+          "name": "chatbot d'IA"
+        },
+        "es": {
+          "name": "chatbot de IA"
+        },
+        "zh": {
+          "name": "人工智能聊天机器人"
+        },
+        "ar": {
+          "name": "روبوت محادثة بالذكاء الاصطناعي"
+        }
+      }
     },
     {
       "name": "social media",
@@ -729,68 +2639,342 @@
       "name": "third-party platform",
       "from": "platform",
       "verb": "kind of",
-      "to": "third-party"
+      "to": "third-party",
+      "translations": {
+        "de": {
+          "name": "Drittplattform"
+        },
+        "it": {
+          "name": "piattaforma di terze parti"
+        },
+        "fr": {
+          "name": "plateforme tierce"
+        },
+        "es": {
+          "name": "plataforma de terceros"
+        },
+        "zh": {
+          "name": "第三方平台"
+        },
+        "ar": {
+          "name": "منصة طرف ثالث"
+        }
+      }
     },
     {
       "name": "video network",
       "from": "network",
       "verb": "of",
-      "to": "video"
+      "to": "video",
+      "translations": {
+        "de": {
+          "name": "Videonetzwerk"
+        },
+        "it": {
+          "name": "rete video"
+        },
+        "fr": {
+          "name": "réseau vidéo"
+        },
+        "es": {
+          "name": "red de vídeo"
+        },
+        "zh": {
+          "name": "视频网络"
+        },
+        "ar": {
+          "name": "شبكة فيديو"
+        }
+      }
     },
     {
       "name": "social video news source",
       "from": "news source",
       "verb": "kind of",
       "to": "social media",
-      "description": "DNR 2026 groups social media and video networks as a source of news."
+      "description": "DNR 2026 groups social media and video networks as a source of news.",
+      "translations": {
+        "de": {
+          "name": "Nachrichtenquelle soziale Medien und Video",
+          "description": "Der DNR 2026 fasst soziale Medien und Videonetzwerke als eine Nachrichtenquelle zusammen."
+        },
+        "it": {
+          "name": "fonte di notizie social e video",
+          "description": "Il DNR 2026 raggruppa i social media e le reti video come fonte di notizie."
+        },
+        "fr": {
+          "name": "source d'information sociale et vidéo",
+          "description": "Le DNR 2026 regroupe les réseaux sociaux et les réseaux vidéo comme une source d'information."
+        },
+        "es": {
+          "name": "fuente de noticias social y de vídeo",
+          "description": "El DNR 2026 agrupa las redes sociales y las redes de vídeo como fuente de noticias."
+        },
+        "zh": {
+          "name": "社交与视频新闻来源",
+          "description": "DNR 2026将社交媒体和视频网络归为一种新闻来源。"
+        },
+        "ar": {
+          "name": "مصدر أخبار اجتماعي ومرئي",
+          "description": "يجمع DNR 2026 وسائل التواصل الاجتماعي وشبكات الفيديو بوصفها مصدراً للأخبار."
+        }
+      }
     },
     {
       "name": "third-party news platform",
       "from": "social media",
       "verb": "is part of",
       "to": "third-party platform",
-      "description": "DNR 2026 uses third-party platforms to describe social media, video networks and, more recently, AI chatbots."
+      "description": "DNR 2026 uses third-party platforms to describe social media, video networks and, more recently, AI chatbots.",
+      "translations": {
+        "de": {
+          "name": "Nachrichtenplattform Dritter",
+          "description": "Der DNR 2026 bezeichnet mit Drittplattformen soziale Medien, Videonetzwerke und, seit Kurzem, KI-Chatbots."
+        },
+        "it": {
+          "name": "piattaforma di notizie di terze parti",
+          "description": "Il DNR 2026 indica con piattaforme di terze parti i social media, le reti video e, più di recente, i chatbot di IA."
+        },
+        "fr": {
+          "name": "plateforme d'information tierce",
+          "description": "Le DNR 2026 désigne par plateformes tierces les réseaux sociaux, les réseaux vidéo et, plus récemment, les chatbots d'IA."
+        },
+        "es": {
+          "name": "plataforma de noticias de terceros",
+          "description": "El DNR 2026 designa con plataformas de terceros las redes sociales, las redes de vídeo y, más recientemente, los chatbots de IA."
+        },
+        "zh": {
+          "name": "第三方新闻平台",
+          "description": "DNR 2026用第三方平台指代社交媒体、视频网络以及近来的人工智能聊天机器人。"
+        },
+        "ar": {
+          "name": "منصة أخبار تابعة لطرف ثالث",
+          "description": "يستخدم DNR 2026 تسمية منصات الأطراف الثالثة لوصف وسائل التواصل الاجتماعي وشبكات الفيديو، ومؤخراً روبوتات المحادثة بالذكاء الاصطناعي."
+        }
+      }
     },
     {
       "name": "news source decline",
       "from": "news",
       "verb": "influences",
       "to": "news website",
-      "description": "Use of news organisations' websites and apps fell by 12 percentage points since 2020."
+      "description": "Use of news organisations' websites and apps fell by 12 percentage points since 2020.",
+      "translations": {
+        "de": {
+          "name": "Rückgang der Nachrichtenquellen",
+          "description": "Die Nutzung der Websites und Apps von Nachrichtenorganisationen ist seit 2020 um 12 Prozentpunkte gesunken."
+        },
+        "it": {
+          "name": "calo delle fonti di notizie",
+          "description": "L'uso dei siti web e delle app delle testate giornalistiche è calato di 12 punti percentuali dal 2020."
+        },
+        "fr": {
+          "name": "déclin des sources d'information",
+          "description": "L'utilisation des sites web et des applications des organes de presse a baissé de 12 points de pourcentage depuis 2020."
+        },
+        "es": {
+          "name": "declive de las fuentes de noticias",
+          "description": "El uso de los sitios web y las aplicaciones de las organizaciones de noticias ha caído 12 puntos porcentuales desde 2020."
+        },
+        "zh": {
+          "name": "新闻来源衰退",
+          "description": "自2020年以来，新闻机构网站和应用程序的使用率下降了12个百分点。"
+        },
+        "ar": {
+          "name": "تراجع مصادر الأخبار",
+          "description": "انخفض استخدام المواقع الإلكترونية وتطبيقات المؤسسات الإخبارية بمقدار 12 نقطة مئوية منذ عام 2020."
+        }
+      }
     },
     {
       "name": "tv news decline",
       "from": "third-party platform",
       "verb": "influences",
       "to": "news",
-      "description": "TV news use fell by 13 percentage points since 2020 while third-party platform use became more prominent."
+      "description": "TV news use fell by 13 percentage points since 2020 while third-party platform use became more prominent.",
+      "translations": {
+        "de": {
+          "name": "Rückgang der TV-Nachrichten",
+          "description": "Die Nutzung von TV-Nachrichten ist seit 2020 um 13 Prozentpunkte gesunken, während die Nutzung von Drittplattformen an Bedeutung gewann."
+        },
+        "it": {
+          "name": "calo dei telegiornali",
+          "description": "L'uso dei telegiornali è calato di 13 punti percentuali dal 2020, mentre l'uso delle piattaforme di terze parti è diventato più rilevante."
+        },
+        "fr": {
+          "name": "déclin des journaux télévisés",
+          "description": "L'utilisation des journaux télévisés a baissé de 13 points de pourcentage depuis 2020, tandis que l'utilisation des plateformes tierces a pris de l'importance."
+        },
+        "es": {
+          "name": "declive de los informativos de televisión",
+          "description": "El uso de los informativos de televisión ha caído 13 puntos porcentuales desde 2020, mientras que el uso de las plataformas de terceros ha ganado protagonismo."
+        },
+        "zh": {
+          "name": "电视新闻衰退",
+          "description": "自2020年以来，电视新闻的使用率下降了13个百分点，而第三方平台的使用则变得更加突出。"
+        },
+        "ar": {
+          "name": "تراجع الأخبار التلفزيونية",
+          "description": "انخفض استخدام الأخبار التلفزيونية بمقدار 13 نقطة مئوية منذ عام 2020، في حين أصبح استخدام منصات الأطراف الثالثة أكثر بروزاً."
+        }
+      }
     }
   ],
   "sources": [
     {
       "name": "Christakis 2012 mouse overstimulation",
       "description": "Christakis DA, Ramirez JSB, Ramirez JM (2012). Overstimulation of newborn mice leads to behavioral differences and deficits in cognitive performance. Scientific Reports 2:546. p10 mice, 70 dB audio + flashing lights, 6 h/day, 42 days; overstimulated mice performed significantly worse on Light-Dark Latency, Elevated Plus Maze, Novel Object Recognition and Barnes Maze.",
-      "doi": "10.1038/srep00546"
+      "doi": "10.1038/srep00546",
+      "translations": {
+        "de": {
+          "name": "Christakis 2012 mouse overstimulation",
+          "description": "Christakis DA, Ramirez JSB, Ramirez JM (2012). Overstimulation of newborn mice leads to behavioral differences and deficits in cognitive performance. Scientific Reports 2:546. p10-Mäuse, 70 dB Audio + Blinklichter, 6 h/Tag, 42 Tage; überstimulierte Mäuse schnitten bei Light-Dark Latency, Elevated Plus Maze, Novel Object Recognition und Barnes Maze signifikant schlechter ab."
+        },
+        "it": {
+          "name": "Christakis 2012 mouse overstimulation",
+          "description": "Christakis DA, Ramirez JSB, Ramirez JM (2012). Overstimulation of newborn mice leads to behavioral differences and deficits in cognitive performance. Scientific Reports 2:546. Topi p10, audio a 70 dB + luci lampeggianti, 6 h/giorno, 42 giorni; i topi sovrastimolati hanno ottenuto risultati significativamente peggiori in Light-Dark Latency, Elevated Plus Maze, Novel Object Recognition e Barnes Maze."
+        },
+        "fr": {
+          "name": "Christakis 2012 mouse overstimulation",
+          "description": "Christakis DA, Ramirez JSB, Ramirez JM (2012). Overstimulation of newborn mice leads to behavioral differences and deficits in cognitive performance. Scientific Reports 2:546. Souris p10, audio de 70 dB + lumières clignotantes, 6 h/jour, 42 jours ; les souris surstimulées ont eu des performances significativement inférieures en Light-Dark Latency, Elevated Plus Maze, Novel Object Recognition et Barnes Maze."
+        },
+        "es": {
+          "name": "Christakis 2012 mouse overstimulation",
+          "description": "Christakis DA, Ramirez JSB, Ramirez JM (2012). Overstimulation of newborn mice leads to behavioral differences and deficits in cognitive performance. Scientific Reports 2:546. Ratones p10, audio de 70 dB + luces intermitentes, 6 h/día, 42 días; los ratones sobreestimulados obtuvieron resultados significativamente peores en Light-Dark Latency, Elevated Plus Maze, Novel Object Recognition y Barnes Maze."
+        },
+        "zh": {
+          "name": "Christakis 2012 mouse overstimulation",
+          "description": "Christakis DA, Ramirez JSB, Ramirez JM (2012). Overstimulation of newborn mice leads to behavioral differences and deficits in cognitive performance. Scientific Reports 2:546. p10小鼠，70 dB音频 + 闪光灯，每天6小时，持续42天；过度刺激的小鼠在Light-Dark Latency、Elevated Plus Maze、Novel Object Recognition和Barnes Maze中的表现显著较差。"
+        },
+        "ar": {
+          "name": "Christakis 2012 mouse overstimulation",
+          "description": "Christakis DA, Ramirez JSB, Ramirez JM (2012). Overstimulation of newborn mice leads to behavioral differences and deficits in cognitive performance. Scientific Reports 2:546. فئران بعمر p10، صوت بشدة 70 dB + أضواء وامضة، 6 ساعات/يوم، 42 يوماً؛ كان أداء الفئران المفرطة التحفيز أسوأ بشكل ملحوظ في Light-Dark Latency وElevated Plus Maze وNovel Object Recognition وBarnes Maze."
+        }
+      }
     },
     {
       "name": "Anthropic RSI warning (heise 2026)",
       "description": "heise online: Skynet-Szenario - Anthropic warnt vor KI, die sich selbst entwickelt. Source of the RSI definition used to separate recursive self-improvement from intra-task self-verification.",
-      "url": "https://www.heise.de/news/Skynet-Szenario-Anthropic-warnt-vor-KI-die-sich-selbst-entwickelt-11319846.html"
+      "url": "https://www.heise.de/news/Skynet-Szenario-Anthropic-warnt-vor-KI-die-sich-selbst-entwickelt-11319846.html",
+      "translations": {
+        "de": {
+          "name": "Anthropic RSI warning (heise 2026)",
+          "description": "heise online: Skynet-Szenario - Anthropic warnt vor KI, die sich selbst entwickelt. Quelle der RSI-Definition, mit der die rekursive Selbstverbesserung von der Selbstüberprüfung innerhalb einer Aufgabe unterschieden wird."
+        },
+        "it": {
+          "name": "Anthropic RSI warning (heise 2026)",
+          "description": "heise online: Skynet-Szenario - Anthropic warnt vor KI, die sich selbst entwickelt. Fonte della definizione di RSI usata per distinguere l'auto-miglioramento ricorsivo dall'autoverifica all'interno di un compito."
+        },
+        "fr": {
+          "name": "Anthropic RSI warning (heise 2026)",
+          "description": "heise online: Skynet-Szenario - Anthropic warnt vor KI, die sich selbst entwickelt. Source de la définition de la RSI utilisée pour distinguer l'auto-amélioration récursive de l'autovérification au sein d'une tâche."
+        },
+        "es": {
+          "name": "Anthropic RSI warning (heise 2026)",
+          "description": "heise online: Skynet-Szenario - Anthropic warnt vor KI, die sich selbst entwickelt. Fuente de la definición de RSI utilizada para distinguir la automejora recursiva de la autoverificación dentro de una tarea."
+        },
+        "zh": {
+          "name": "Anthropic RSI warning (heise 2026)",
+          "description": "heise online: Skynet-Szenario - Anthropic warnt vor KI, die sich selbst entwickelt. RSI定义的来源，该定义用于区分递归自我改进与任务内的自我核查。"
+        },
+        "ar": {
+          "name": "Anthropic RSI warning (heise 2026)",
+          "description": "heise online: Skynet-Szenario - Anthropic warnt vor KI, die sich selbst entwickelt. مصدر تعريف RSI المستخدم للتمييز بين التحسين الذاتي التكراري والتحقق الذاتي داخل المهمة."
+        }
+      }
     },
     {
       "name": "WHO cost-effectiveness threshold",
       "description": "Health-economic convention: an intervention's cost per DALY averted, here a set ~50000 CHF/DALY threshold used only to convert study cost into HTP.",
-      "url": "https://www.who.int/data/gho"
+      "url": "https://www.who.int/data/gho",
+      "translations": {
+        "de": {
+          "name": "WHO-Kosteneffektivitätsschwelle",
+          "description": "Gesundheitsökonomische Konvention: die Kosten einer Intervention pro vermiedenem DALY, hier eine festgelegte Schwelle von ~50.000 CHF/DALY, die nur zur Umrechnung der Studienkosten in HTP verwendet wird."
+        },
+        "it": {
+          "name": "soglia di costo-efficacia dell'OMS",
+          "description": "Convenzione dell'economia sanitaria: il costo di un intervento per DALY evitato, qui una soglia fissata di ~50.000 CHF/DALY usata solo per convertire il costo dello studio in HTP."
+        },
+        "fr": {
+          "name": "seuil coût-efficacité de l'OMS",
+          "description": "Convention de l'économie de la santé : le coût d'une intervention par AVCI évitée, ici un seuil fixé à ~50 000 CHF/AVCI utilisé uniquement pour convertir le coût de l'étude en HTP."
+        },
+        "es": {
+          "name": "umbral de coste-efectividad de la OMS",
+          "description": "Convención de la economía de la salud: el coste de una intervención por AVAD evitado, aquí un umbral fijado de ~50 000 CHF/AVAD utilizado solo para convertir el coste del estudio en HTP."
+        },
+        "zh": {
+          "name": "世卫组织成本效益阈值",
+          "description": "卫生经济学惯例：一项干预措施每避免一个DALY的成本，此处为设定的~50,000 CHF/DALY阈值，仅用于将研究项目成本换算为HTP。"
+        },
+        "ar": {
+          "name": "عتبة فعالية التكلفة لمنظمة الصحة العالمية",
+          "description": "عرف في اقتصاديات الصحة: تكلفة التدخل لكل DALY يُتجنب، وهنا عتبة محددة قدرها ~50,000 CHF/DALY تُستخدم فقط لتحويل تكلفة الدراسة إلى HTP."
+        }
+      }
     },
     {
       "name": "Decision analysis convention",
       "description": "General decision-analysis practice: identify sign-determining assumptions and prioritise measuring them.",
-      "url": "https://en.wikipedia.org/wiki/Decision_analysis"
+      "url": "https://en.wikipedia.org/wiki/Decision_analysis",
+      "translations": {
+        "de": {
+          "name": "Konvention der Entscheidungsanalyse",
+          "description": "Allgemeine Praxis der Entscheidungsanalyse: die vorzeichenbestimmenden Annahmen identifizieren und ihre Messung priorisieren."
+        },
+        "it": {
+          "name": "convenzione dell'analisi decisionale",
+          "description": "Pratica generale dell'analisi decisionale: individuare le ipotesi che determinano il segno e dare priorità alla loro misurazione."
+        },
+        "fr": {
+          "name": "convention de l'analyse décisionnelle",
+          "description": "Pratique générale de l'analyse décisionnelle : identifier les hypothèses qui déterminent le signe et donner la priorité à leur mesure."
+        },
+        "es": {
+          "name": "convención del análisis de decisiones",
+          "description": "Práctica general del análisis de decisiones: identificar los supuestos que determinan el signo y priorizar su medición."
+        },
+        "zh": {
+          "name": "决策分析惯例",
+          "description": "决策分析的通用做法：识别决定符号的假设，并优先对其进行测量。"
+        },
+        "ar": {
+          "name": "عرف تحليل القرار",
+          "description": "ممارسة عامة في تحليل القرار: تحديد الافتراضات التي تحدد الإشارة وإعطاء الأولوية لقياسها."
+        }
+      }
     },
     {
       "name": "Digital News Report 2026",
       "description": "Reuters Institute for the Study of Journalism, Digital News Report 2026. Global survey of news consumption across 48 markets. The report measures self-reported weekly use of news sources and main source of news; it does not measure the number or journalistic quality of all information on the internet.",
-      "url": "https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2026/dnr-executive-summary"
+      "url": "https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2026/dnr-executive-summary",
+      "translations": {
+        "de": {
+          "name": "Digital News Report 2026",
+          "description": "Reuters Institute for the Study of Journalism, Digital News Report 2026. Weltweite Umfrage zum Nachrichtenkonsum in 48 Märkten. Der Bericht misst die selbst angegebene wöchentliche Nutzung von Nachrichtenquellen und die Hauptquelle für Nachrichten; er misst weder die Anzahl noch die journalistische Qualität aller Informationen im Internet."
+        },
+        "it": {
+          "name": "Digital News Report 2026",
+          "description": "Reuters Institute for the Study of Journalism, Digital News Report 2026. Indagine globale sul consumo di notizie in 48 mercati. Il rapporto misura l'uso settimanale dichiarato delle fonti di notizie e la fonte principale di notizie; non misura il numero né la qualità giornalistica di tutte le informazioni su internet."
+        },
+        "fr": {
+          "name": "Digital News Report 2026",
+          "description": "Reuters Institute for the Study of Journalism, Digital News Report 2026. Enquête mondiale sur la consommation d'information dans 48 marchés. Le rapport mesure l'utilisation hebdomadaire déclarée des sources d'information et la source principale d'information ; il ne mesure ni le nombre ni la qualité journalistique de toutes les informations sur Internet."
+        },
+        "es": {
+          "name": "Digital News Report 2026",
+          "description": "Reuters Institute for the Study of Journalism, Digital News Report 2026. Encuesta mundial sobre el consumo de noticias en 48 mercados. El informe mide el uso semanal declarado de las fuentes de noticias y la fuente principal de noticias; no mide el número ni la calidad periodística de toda la información en internet."
+        },
+        "zh": {
+          "name": "Digital News Report 2026",
+          "description": "Reuters Institute for the Study of Journalism, Digital News Report 2026。一项覆盖48个市场的全球新闻消费调查。该报告衡量的是自我报告的每周新闻来源使用情况和主要新闻来源；它不衡量互联网上全部信息的数量或新闻质量。"
+        },
+        "ar": {
+          "name": "Digital News Report 2026",
+          "description": "Reuters Institute for the Study of Journalism, Digital News Report 2026. مسح عالمي لاستهلاك الأخبار في 48 سوقاً. يقيس التقرير الاستخدام الأسبوعي المُبلغ عنه ذاتياً لمصادر الأخبار والمصدر الرئيسي للأخبار؛ ولا يقيس عدد جميع المعلومات على الإنترنت ولا جودتها الصحفية."
+        }
+      }
     }
   ],
   "formulas": [
@@ -801,7 +2985,33 @@
       "assigned": [
         "model harm weight",
         "overstimulation gap"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für die Gewichtung der Schädigung im Status quo",
+          "description": "die Gewichtung der Schädigung der heutigen Internetnutzung, die Gewichtung der Schädigung im Modell, herunterskaliert um die Überstimulationslücke zwischen dem Modell und der realen Exposition"
+        },
+        "it": {
+          "name": "formula della ponderazione del nocumento nello status quo",
+          "description": "la ponderazione del nocumento dell'attuale uso di internet, la ponderazione del nocumento del modello ridotta del divario di sovrastimolazione tra il modello e l'esposizione reale"
+        },
+        "fr": {
+          "name": "formule de la pondération du préjudice dans le statu quo",
+          "description": "la pondération du préjudice de l'usage actuel d'Internet, la pondération du préjudice du modèle réduite par l'écart de surstimulation entre le modèle et l'exposition réelle"
+        },
+        "es": {
+          "name": "fórmula de la ponderación del perjuicio en el statu quo",
+          "description": "la ponderación del perjuicio del uso actual de internet, la ponderación del perjuicio del modelo reducida por la brecha de sobreestimulación entre el modelo y la exposición real"
+        },
+        "zh": {
+          "name": "现状危害权重公式",
+          "description": "当前互联网使用的危害权重，即模型的危害权重按模型与真实接触之间的过度刺激差距缩小后的值"
+        },
+        "ar": {
+          "name": "صيغة وزن الأذى في الوضع الراهن",
+          "description": "وزن الأذى لاستخدام الإنترنت الحالي، أي وزن الأذى في النموذج مخفَّضاً بفجوة فرط التحفيز بين النموذج والتعرض الفعلي"
+        }
+      }
     },
     {
       "name": "status quo harm per person formula",
@@ -810,7 +3020,33 @@
       "assigned": [
         "status quo harm weight",
         "exposure duration"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für die Schädigung pro Person im Status quo",
+          "description": "die Schädigung durch die heutige Internetnutzung für eine Person in zeitgewichteten Glückspunkten, die Gewichtung der Schädigung multipliziert mit der Expositionszeit"
+        },
+        "it": {
+          "name": "formula del nocumento per persona nello status quo",
+          "description": "il nocumento dell'attuale uso di internet per una persona in punti felicità ponderati nel tempo, la ponderazione del nocumento moltiplicata per il tempo di esposizione"
+        },
+        "fr": {
+          "name": "formule du préjudice par personne dans le statu quo",
+          "description": "le préjudice de l'usage actuel d'Internet pour une personne en points de bonheur pondérés par le temps, la pondération du préjudice multipliée par la durée d'exposition"
+        },
+        "es": {
+          "name": "fórmula del perjuicio por persona en el statu quo",
+          "description": "el perjuicio del uso actual de internet para una persona en puntos de felicidad ponderados por el tiempo, la ponderación del perjuicio multiplicada por el tiempo de exposición"
+        },
+        "zh": {
+          "name": "现状人均危害公式",
+          "description": "当前互联网使用对一个人造成的危害，以时间加权快乐点数计，即危害权重乘以接触时间"
+        },
+        "ar": {
+          "name": "صيغة الأذى لكل شخص في الوضع الراهن",
+          "description": "الأذى الناجم عن استخدام الإنترنت الحالي لشخص واحد بنقاط سعادة مرجحة زمنيا، أي وزن الأذى مضروباً في مدة التعرض"
+        }
+      }
     },
     {
       "name": "status quo total harm formula",
@@ -819,7 +3055,33 @@
       "assigned": [
         "status quo harm per person",
         "population"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für die Gesamtschädigung im Status quo",
+          "description": "die Schädigung durch die heutige Internetnutzung für die gesamte Bevölkerung in zeitgewichteten Glückspunkten, die Schädigung pro Person multipliziert mit der Anzahl der Menschen"
+        },
+        "it": {
+          "name": "formula del nocumento totale nello status quo",
+          "description": "il nocumento dell'attuale uso di internet per l'intera popolazione in punti felicità ponderati nel tempo, il nocumento per persona moltiplicato per il numero di persone"
+        },
+        "fr": {
+          "name": "formule du préjudice total dans le statu quo",
+          "description": "le préjudice de l'usage actuel d'Internet pour l'ensemble de la population en points de bonheur pondérés par le temps, le préjudice par personne multiplié par le nombre de personnes"
+        },
+        "es": {
+          "name": "fórmula del perjuicio total en el statu quo",
+          "description": "el perjuicio del uso actual de internet para toda la población en puntos de felicidad ponderados por el tiempo, el perjuicio por persona multiplicado por el número de personas"
+        },
+        "zh": {
+          "name": "现状总危害公式",
+          "description": "当前互联网使用对整个人口造成的危害，以时间加权快乐点数计，即人均危害乘以人数"
+        },
+        "ar": {
+          "name": "صيغة إجمالي الأذى في الوضع الراهن",
+          "description": "الأذى الناجم عن استخدام الإنترنت الحالي للسكان كافة بنقاط سعادة مرجحة زمنيا، أي الأذى لكل شخص مضروباً في عدد الأشخاص"
+        }
+      }
     },
     {
       "name": "autonomy cost formula",
@@ -829,7 +3091,33 @@
         "harm weight",
         "population",
         "exposure duration"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für die Autonomiekosten",
+          "description": "die Wohlfahrt, die verloren geht, wenn Menschen in ihrer Internetnutzung eingeschränkt werden, die Gewichtung der Schädigung durch die Einschränkung multipliziert mit der Anzahl der Menschen und der betroffenen Zeit"
+        },
+        "it": {
+          "name": "formula del costo dell'autonomia",
+          "description": "il benessere perso quando le persone sono limitate nel loro uso di internet, la ponderazione del nocumento della restrizione moltiplicata per il numero di persone e per il tempo interessato"
+        },
+        "fr": {
+          "name": "formule du coût de l'autonomie",
+          "description": "le bien-être perdu lorsque les personnes sont restreintes dans leur usage d'Internet, la pondération du préjudice de la restriction multipliée par le nombre de personnes et par la durée concernée"
+        },
+        "es": {
+          "name": "fórmula del coste de la autonomía",
+          "description": "el bienestar perdido cuando las personas ven restringido su uso de internet, la ponderación del perjuicio de la restricción multiplicada por el número de personas y por el tiempo afectado"
+        },
+        "zh": {
+          "name": "自主权成本公式",
+          "description": "人们的互联网使用受到限制时损失的福祉，即限制的危害权重乘以人数和受影响的时间"
+        },
+        "ar": {
+          "name": "صيغة تكلفة الاستقلالية",
+          "description": "الرفاه المفقود عندما يُقيَّد الناس في استخدامهم للإنترنت، أي وزن أذى التقييد مضروباً في عدد الأشخاص وفي المدة المتأثرة"
+        }
+      }
     },
     {
       "name": "misuse expected value formula",
@@ -838,7 +3126,33 @@
       "assigned": [
         "misuse probability",
         "misuse harm"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für den Erwartungswert des Missbrauchs",
+          "description": "die erwartete Schädigung durch einen Missbrauch der Einschränkung, z. B. zur Zensur, die Wahrscheinlichkeit des Missbrauchs multipliziert mit der Schädigung, falls er eintritt"
+        },
+        "it": {
+          "name": "formula del valore atteso dell'abuso",
+          "description": "il nocumento atteso di un abuso della restrizione, ad es. per la censura, la probabilità dell'abuso moltiplicata per il nocumento se si verifica"
+        },
+        "fr": {
+          "name": "formule de la valeur espérée de l'abus",
+          "description": "le préjudice attendu d'un abus de la restriction, p. ex. à des fins de censure, la probabilité de l'abus multipliée par le préjudice s'il se produit"
+        },
+        "es": {
+          "name": "fórmula del valor esperado del abuso",
+          "description": "el perjuicio esperado de un abuso de la restricción, p. ej. para la censura, la probabilidad del abuso multiplicada por el perjuicio si se produce"
+        },
+        "zh": {
+          "name": "滥用期望值公式",
+          "description": "滥用该限制（例如用于审查）的预期危害，即滥用概率乘以发生滥用时的危害"
+        },
+        "ar": {
+          "name": "صيغة القيمة المتوقعة لإساءة الاستخدام",
+          "description": "الأذى المتوقع من إساءة استخدام التقييد، مثلاً للرقابة، أي احتمال إساءة الاستخدام مضروباً في الأذى إن وقعت"
+        }
+      }
     },
     {
       "name": "rollback cost formula",
@@ -848,7 +3162,33 @@
         "autonomy cost",
         "misuse expected value",
         "overblocking cost"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für die Rückbaukosten",
+          "description": "die Gesamtkosten des Rückbaus der Internetnutzung, die verlorene Autonomie plus die erwartete Schädigung durch Missbrauch plus die Kosten für das Sperren von Inhalten, die nicht gesperrt werden sollten"
+        },
+        "it": {
+          "name": "formula del costo del ridimensionamento",
+          "description": "il costo totale del ridimensionamento dell'uso di internet, l'autonomia persa più il nocumento atteso dell'abuso più il costo del blocco di contenuti che non dovrebbero essere bloccati"
+        },
+        "fr": {
+          "name": "formule du coût du retour en arrière",
+          "description": "le coût total du retour en arrière de l'usage d'Internet, l'autonomie perdue plus le préjudice attendu des abus plus le coût du blocage de contenus qui ne devraient pas être bloqués"
+        },
+        "es": {
+          "name": "fórmula del coste de la reversión",
+          "description": "el coste total de la reversión del uso de internet, la autonomía perdida más el perjuicio esperado del abuso más el coste de bloquear contenidos que no deberían bloquearse"
+        },
+        "zh": {
+          "name": "回退成本公式",
+          "description": "回退互联网使用的总成本，即损失的自主权加上滥用的预期危害，再加上屏蔽本不应屏蔽内容的成本"
+        },
+        "ar": {
+          "name": "صيغة تكلفة التقليص",
+          "description": "التكلفة الإجمالية لتقليص استخدام الإنترنت، أي الاستقلالية المفقودة زائد الأذى المتوقع من إساءة الاستخدام زائد تكلفة حجب محتوى لا ينبغي حجبه"
+        }
+      }
     },
     {
       "name": "rollback net balance formula",
@@ -857,7 +3197,33 @@
       "assigned": [
         "status quo total harm",
         "rollback cost"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für die Nettobilanz des Rückbaus",
+          "description": "der Nettonutzen des Rückbaus der Internetnutzung, die vermiedene Schädigung minus die Kosten des Rückbaus; positiv, wenn sich der Rückbau lohnt"
+        },
+        "it": {
+          "name": "formula del bilancio netto del ridimensionamento",
+          "description": "il beneficio netto del ridimensionamento dell'uso di internet, il nocumento evitato meno il costo del ridimensionamento; positivo se il ridimensionamento conviene"
+        },
+        "fr": {
+          "name": "formule du bilan net du retour en arrière",
+          "description": "le bénéfice net du retour en arrière de l'usage d'Internet, le préjudice évité moins le coût du retour en arrière ; positif si le retour en arrière est rentable"
+        },
+        "es": {
+          "name": "fórmula del balance neto de la reversión",
+          "description": "el beneficio neto de la reversión del uso de internet, el perjuicio evitado menos el coste de la reversión; positivo si la reversión compensa"
+        },
+        "zh": {
+          "name": "回退净效益公式",
+          "description": "回退互联网使用的净效益，即避免的危害减去回退的成本；若回退值得，则为正值"
+        },
+        "ar": {
+          "name": "صيغة الرصيد الصافي للتقليص",
+          "description": "المنفعة الصافية لتقليص استخدام الإنترنت، أي الأذى المتجنب ناقص تكلفة التقليص؛ موجبة إذا كان التقليص مجدياً"
+        }
+      }
     },
     {
       "name": "study cost in HTP formula",
@@ -866,7 +3232,33 @@
       "assigned": [
         "financial study cost",
         "conversion ratio"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für die Studienkosten in HTP",
+          "description": "die Kosten einer Studie zur Verringerung der Unsicherheit, umgerechnet von Geld in zeitgewichtete Glückspunkte, damit sie mit dem Wert der Information verglichen werden können"
+        },
+        "it": {
+          "name": "formula del costo dello studio in HTP",
+          "description": "il costo di uno studio per ridurre l'incertezza convertito dal denaro in punti felicità ponderati nel tempo, così da poterlo confrontare con il valore dell'informazione"
+        },
+        "fr": {
+          "name": "formule du coût de l'étude en HTP",
+          "description": "le coût d'une étude visant à réduire l'incertitude, converti de l'argent en points de bonheur pondérés par le temps, afin de pouvoir le comparer à la valeur de l'information"
+        },
+        "es": {
+          "name": "fórmula del coste del estudio en HTP",
+          "description": "el coste de un estudio para reducir la incertidumbre convertido de dinero a puntos de felicidad ponderados por el tiempo, para poder compararlo con el valor de la información"
+        },
+        "zh": {
+          "name": "以HTP计的研究项目成本公式",
+          "description": "为降低不确定性而开展研究的成本，由金钱换算为时间加权快乐点数，以便与信息的价值进行比较"
+        },
+        "ar": {
+          "name": "صيغة تكلفة الدراسة بوحدة HTP",
+          "description": "تكلفة دراسة لتقليل عدم اليقين محوَّلة من المال إلى نقاط سعادة مرجحة زمنيا، كي يمكن مقارنتها بقيمة المعلومات"
+        }
+      }
     },
     {
       "name": "value of information formula",
@@ -875,7 +3267,33 @@
       "assigned": [
         "flip probability",
         "avoided wrong decision"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für den Informationswert",
+          "description": "der erwartete Nutzen besserer Information, die Wahrscheinlichkeit, dass die Information die Entscheidung ändert, multipliziert mit der vermiedenen Schädigung durch die falsche Entscheidung"
+        },
+        "it": {
+          "name": "formula del valore dell'informazione",
+          "description": "il beneficio atteso di un'informazione migliore, la probabilità che l'informazione cambi la decisione moltiplicata per il nocumento della decisione errata che viene evitato"
+        },
+        "fr": {
+          "name": "formule de la valeur de l'information",
+          "description": "le bénéfice attendu d'une meilleure information, la probabilité que l'information change la décision multipliée par le préjudice de la décision erronée qui est évité"
+        },
+        "es": {
+          "name": "fórmula del valor de la información",
+          "description": "el beneficio esperado de una mejor información, la probabilidad de que la información cambie la decisión multiplicada por el perjuicio de la decisión errónea que se evita"
+        },
+        "zh": {
+          "name": "信息价值公式",
+          "description": "更好信息的预期效益，即信息改变决策的概率乘以所避免的错误决策的危害"
+        },
+        "ar": {
+          "name": "صيغة قيمة المعلومات",
+          "description": "المنفعة المتوقعة من معلومات أفضل، أي احتمال أن تغيّر المعلومات القرار مضروباً في أذى القرار الخاطئ الذي يُتجنب"
+        }
+      }
     },
     {
       "name": "value of information ratio formula",
@@ -884,7 +3302,33 @@
       "assigned": [
         "value of information",
         "study cost"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für das Verhältnis des Informationswerts",
+          "description": "der Nutzen einer Studie pro Einheit ihrer Kosten; ein Verhältnis über eins bedeutet, dass sich die Studie vor der Entscheidung lohnt"
+        },
+        "it": {
+          "name": "formula del rapporto del valore dell'informazione",
+          "description": "il beneficio di uno studio per unità del suo costo; un rapporto superiore a uno significa che vale la pena svolgere lo studio prima della decisione"
+        },
+        "fr": {
+          "name": "formule du ratio de la valeur de l'information",
+          "description": "le bénéfice d'une étude par unité de son coût ; un ratio supérieur à un signifie que l'étude vaut la peine d'être menée avant la décision"
+        },
+        "es": {
+          "name": "fórmula de la razón del valor de la información",
+          "description": "el beneficio de un estudio por unidad de su coste; una razón superior a uno significa que merece la pena realizar el estudio antes de la decisión"
+        },
+        "zh": {
+          "name": "信息价值比率公式",
+          "description": "研究每单位成本带来的效益；比率大于1表示值得在决策前开展该研究"
+        },
+        "ar": {
+          "name": "صيغة نسبة قيمة المعلومات",
+          "description": "منفعة الدراسة لكل وحدة من تكلفتها؛ وتعني نسبة أكبر من واحد أن الدراسة تستحق الإجراء قبل القرار"
+        }
+      }
     },
     {
       "name": "lever score formula",
@@ -893,7 +3337,33 @@
       "assigned": [
         "readiness effect",
         "readiness reach"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für den Hebelpunktwert",
+          "description": "wie viel eine Maßnahme zur Erhöhung der Bereitschaft für eine Entscheidung wert ist, der Effekt der Maßnahme auf die Bereitschaft multipliziert mit der Anzahl der Menschen, die sie erreicht"
+        },
+        "it": {
+          "name": "formula del punteggio della leva",
+          "description": "quanto vale una misura per aumentare la disponibilità per una decisione, l'effetto della misura sulla disponibilità moltiplicato per il numero di persone che raggiunge"
+        },
+        "fr": {
+          "name": "formule du score du levier",
+          "description": "ce que vaut une mesure visant à accroître la disposition à une décision, l'effet de la mesure sur la disposition multiplié par le nombre de personnes qu'elle atteint"
+        },
+        "es": {
+          "name": "fórmula de la puntuación de la palanca",
+          "description": "cuánto vale una medida para aumentar la disposición para una decisión, el efecto de la medida sobre la disposición multiplicado por el número de personas a las que llega"
+        },
+        "zh": {
+          "name": "杠杆分数公式",
+          "description": "一项提高决策意愿的措施有多少价值，即该措施对意愿的效应乘以其覆盖的人数"
+        },
+        "ar": {
+          "name": "صيغة درجة الرافعة",
+          "description": "مقدار قيمة إجراء لزيادة الاستعداد لاتخاذ قرار، أي أثر الإجراء على الاستعداد مضروباً في عدد الأشخاص الذين يصل إليهم"
+        }
+      }
     },
     {
       "name": "total exposure hours formula",
@@ -902,7 +3372,33 @@
       "assigned": [
         "exposure hours",
         "exposure days"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für die Gesamtexpositionsstunden",
+          "description": "die gesamte Zeit, die eine Person dem Internet ausgesetzt ist, die Stunden pro Tag multipliziert mit der Anzahl der Tage"
+        },
+        "it": {
+          "name": "formula delle ore totali di esposizione",
+          "description": "il tempo totale in cui una persona è esposta a internet, le ore al giorno moltiplicate per il numero di giorni"
+        },
+        "fr": {
+          "name": "formule des heures d'exposition totales",
+          "description": "la durée totale pendant laquelle une personne est exposée à Internet, les heures par jour multipliées par le nombre de jours"
+        },
+        "es": {
+          "name": "fórmula de las horas totales de exposición",
+          "description": "el tiempo total que una persona está expuesta a internet, las horas por día multiplicadas por el número de días"
+        },
+        "zh": {
+          "name": "总接触小时数公式",
+          "description": "一个人接触互联网的总时间，即每天的小时数乘以天数"
+        },
+        "ar": {
+          "name": "صيغة إجمالي ساعات التعرض",
+          "description": "إجمالي الوقت الذي يتعرض فيه الشخص للإنترنت، أي عدد الساعات في اليوم مضروباً في عدد الأيام"
+        }
+      }
     },
     {
       "name": "RSI expected harm formula",
@@ -911,7 +3407,33 @@
       "assigned": [
         "runaway probability",
         "runaway harm"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für die erwartete RSI-Schädigung",
+          "description": "die erwartete Schädigung durch eine außer Kontrolle geratene rekursive Selbstverbesserung einer künstlichen Intelligenz, die Wahrscheinlichkeit des Kontrollverlusts multipliziert mit der Schädigung, falls er eintritt"
+        },
+        "it": {
+          "name": "formula del nocumento atteso dell'RSI",
+          "description": "il nocumento atteso di un auto-miglioramento ricorsivo fuori controllo di un'intelligenza artificiale, la probabilità della perdita di controllo moltiplicata per il nocumento se si verifica"
+        },
+        "fr": {
+          "name": "formule du préjudice attendu de la RSI",
+          "description": "le préjudice attendu d'un emballement de l'auto-amélioration récursive d'une intelligence artificielle, la probabilité de l'emballement multipliée par le préjudice s'il se produit"
+        },
+        "es": {
+          "name": "fórmula del perjuicio esperado de la RSI",
+          "description": "el perjuicio esperado de una automejora recursiva descontrolada de una inteligencia artificial, la probabilidad del descontrol multiplicada por el perjuicio si se produce"
+        },
+        "zh": {
+          "name": "RSI预期危害公式",
+          "description": "人工智能递归自我改进失控的预期危害，即失控概率乘以发生失控时的危害"
+        },
+        "ar": {
+          "name": "صيغة الأذى المتوقع من RSI",
+          "description": "الأذى المتوقع من خروج التحسين الذاتي التكراري لذكاء اصطناعي عن السيطرة، أي احتمال الخروج عن السيطرة مضروباً في الأذى إن وقع"
+        }
+      }
     },
     {
       "name": "verification net balance formula",
@@ -921,7 +3443,33 @@
         "RSI expected harm",
         "verification mitigation efficacy",
         "verification cost"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für die Nettobilanz der Überprüfung",
+          "description": "der Nettonutzen der Überprüfung von Systemen künstlicher Intelligenz, die durch die Überprüfung vermiedene erwartete Schädigung minus die Kosten der Überprüfung"
+        },
+        "it": {
+          "name": "formula del bilancio netto della verifica",
+          "description": "il beneficio netto della verifica dei sistemi di intelligenza artificiale, il nocumento atteso evitato dalla verifica meno il costo della verifica"
+        },
+        "fr": {
+          "name": "formule du bilan net de la vérification",
+          "description": "le bénéfice net de la vérification des systèmes d'intelligence artificielle, le préjudice attendu évité par la vérification moins le coût de la vérification"
+        },
+        "es": {
+          "name": "fórmula del balance neto de la verificación",
+          "description": "el beneficio neto de verificar los sistemas de inteligencia artificial, el perjuicio esperado evitado por la verificación menos el coste de la verificación"
+        },
+        "zh": {
+          "name": "核查净效益公式",
+          "description": "核查人工智能系统的净效益，即核查所避免的预期危害减去核查成本"
+        },
+        "ar": {
+          "name": "صيغة الرصيد الصافي للتدقيق",
+          "description": "المنفعة الصافية لتدقيق أنظمة الذكاء الاصطناعي، أي الأذى المتوقع الذي يتجنبه التدقيق ناقص تكلفة التدقيق"
+        }
+      }
     },
     {
       "name": "decision sensitivity formula",
@@ -930,7 +3478,33 @@
       "assigned": [
         "uncertainty",
         "effect"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für die Entscheidungssensitivität",
+          "description": "wie stark eine Eingangsgröße für die Entscheidung zählt, die Unsicherheit der Eingangsgröße multipliziert mit ihrem Effekt auf das Ergebnis, um die Eingangsgrößen zu finden, deren Untersuchung sich zuerst lohnt"
+        },
+        "it": {
+          "name": "formula della sensibilità decisionale",
+          "description": "quanto conta un input per la decisione, l'incertezza dell'input moltiplicata per il suo effetto sul risultato, per trovare gli input che vale la pena esaminare per primi"
+        },
+        "fr": {
+          "name": "formule de la sensibilité décisionnelle",
+          "description": "l'importance d'une donnée d'entrée pour la décision, l'incertitude de la donnée d'entrée multipliée par son effet sur le résultat, afin de trouver les données d'entrée qui méritent d'être examinées en premier"
+        },
+        "es": {
+          "name": "fórmula de la sensibilidad de la decisión",
+          "description": "cuánto importa un dato de entrada para la decisión, la incertidumbre del dato de entrada multiplicada por su efecto en el resultado, para encontrar los datos de entrada que merece la pena investigar primero"
+        },
+        "zh": {
+          "name": "决策敏感度公式",
+          "description": "某项输入对决策有多重要，即该输入的不确定性乘以其对结果的效应，用于找出最值得优先研究的输入"
+        },
+        "ar": {
+          "name": "صيغة حساسية القرار",
+          "description": "مدى أهمية مُدخل ما للقرار، أي عدم يقين المُدخل مضروباً في أثره على النتيجة، لإيجاد المُدخلات الأجدر بالبحث أولاً"
+        }
+      }
     },
     {
       "name": "overstimulation gap formula",
@@ -939,7 +3513,33 @@
       "assigned": [
         "intensity gap",
         "vulnerability gap"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für die Überstimulationslücke",
+          "description": "um wie viel weniger schädlich die reale Internetnutzung ist als das Überstimulationsmodell, die Lücke in der Intensität multipliziert mit der Lücke in der Vulnerabilität der Nutzer"
+        },
+        "it": {
+          "name": "formula del divario di sovrastimolazione",
+          "description": "quanto meno dannoso è l'uso reale di internet rispetto al modello di sovrastimolazione, il divario di intensità moltiplicato per il divario di vulnerabilità degli utenti"
+        },
+        "fr": {
+          "name": "formule de l'écart de surstimulation",
+          "description": "à quel point l'usage réel d'Internet est moins préjudiciable que le modèle de surstimulation, l'écart d'intensité multiplié par l'écart de vulnérabilité des utilisateurs"
+        },
+        "es": {
+          "name": "fórmula de la brecha de sobreestimulación",
+          "description": "cuánto menos perjudicial es el uso real de internet que el modelo de sobreestimulación, la brecha de intensidad multiplicada por la brecha de vulnerabilidad de los usuarios"
+        },
+        "zh": {
+          "name": "过度刺激差距公式",
+          "description": "真实互联网使用的危害比过度刺激模型低多少，即强度差距乘以用户的脆弱性差距"
+        },
+        "ar": {
+          "name": "صيغة فجوة فرط التحفيز",
+          "description": "مقدار ما يقل به أذى الاستخدام الفعلي للإنترنت عن نموذج فرط التحفيز، أي فجوة الشدة مضروبة في فجوة هشاشة المستخدمين"
+        }
+      }
     },
     {
       "name": "confidence discounted RSI harm formula",
@@ -948,7 +3548,33 @@
       "assigned": [
         "RSI expected harm",
         "confidence"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für die konfidenzgewichtete RSI-Schädigung",
+          "description": "die erwartete Schädigung durch eine außer Kontrolle geratene Selbstverbesserung, gewichtet mit der Konfidenz in die Schätzung, damit eine spekulative Schädigung weniger zählt als eine gut begründete"
+        },
+        "it": {
+          "name": "formula del nocumento RSI ponderato per la confidenza",
+          "description": "il nocumento atteso di un auto-miglioramento fuori controllo ponderato per la confidenza nella stima, così che un nocumento speculativo conti meno di uno ben fondato"
+        },
+        "fr": {
+          "name": "formule du préjudice RSI pondéré par la confiance",
+          "description": "le préjudice attendu d'un emballement de l'auto-amélioration pondéré par la confiance dans l'estimation, afin qu'un préjudice spéculatif compte moins qu'un préjudice bien fondé"
+        },
+        "es": {
+          "name": "fórmula del perjuicio RSI ponderado por la confianza",
+          "description": "el perjuicio esperado de una automejora descontrolada ponderado por la confianza en la estimación, para que un perjuicio especulativo cuente menos que uno bien fundado"
+        },
+        "zh": {
+          "name": "置信度折减RSI危害公式",
+          "description": "自我改进失控的预期危害按对估计的置信度加权，使推测性的危害比有充分依据的危害计得更少"
+        },
+        "ar": {
+          "name": "صيغة أذى RSI المخصوم بالثقة",
+          "description": "الأذى المتوقع من خروج التحسين الذاتي عن السيطرة مرجحاً بالثقة في التقدير، كي يُحتسب الأذى التخميني أقل من الأذى المبني على أساس متين"
+        }
+      }
     },
     {
       "name": "overblocking cost formula",
@@ -957,7 +3583,33 @@
       "assigned": [
         "overblocking probability",
         "overblocking harm"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für die Overblocking-Kosten",
+          "description": "die erwartete Schädigung durch das Sperren von Inhalten, die verfügbar bleiben sollten, die Wahrscheinlichkeit eines solchen Overblockings multipliziert mit der Schädigung, die es verursacht"
+        },
+        "it": {
+          "name": "formula del costo del blocco eccessivo",
+          "description": "il nocumento atteso del blocco di contenuti che dovrebbero restare disponibili, la probabilità di tale blocco eccessivo moltiplicata per il nocumento che causa"
+        },
+        "fr": {
+          "name": "formule du coût du surblocage",
+          "description": "le préjudice attendu du blocage de contenus qui devraient rester disponibles, la probabilité d'un tel surblocage multipliée par le préjudice qu'il cause"
+        },
+        "es": {
+          "name": "fórmula del coste del bloqueo excesivo",
+          "description": "el perjuicio esperado de bloquear contenidos que deberían seguir disponibles, la probabilidad de dicho bloqueo excesivo multiplicada por el perjuicio que causa"
+        },
+        "zh": {
+          "name": "过度屏蔽成本公式",
+          "description": "屏蔽本应保持可用的内容的预期危害，即此类过度屏蔽的概率乘以其造成的危害"
+        },
+        "ar": {
+          "name": "صيغة تكلفة الحجب المفرط",
+          "description": "الأذى المتوقع من حجب محتوى ينبغي أن يبقى متاحاً، أي احتمال هذا الحجب المفرط مضروباً في الأذى الذي يسببه"
+        }
+      }
     }
   ],
   "values": [

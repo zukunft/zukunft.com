@@ -717,6 +717,12 @@ order (see cross-file), so the home of a phrase is confirmed by the import order
   the ETH table uses 10 for all; `Academies pessimistic scenario, overnight construction cost` 19500 has no description
   (19'500 CHF/kW × 1.63 GW = 31.8 bn plus interest ≈ 42.6 bn); `annual production formula` writes `"annual production"
   "TWh"` without the comma; the `household bill` formulas hard code 4500 kWh instead of the ElCom H4 value
+- [info] slider ranges that an extreme scenario may exceed ("in doubt the range is the bigger one",
+  `docs/json_structure.md`, log `2026-12-13_npp_optimistic_system_cost.md`, which has widened only the system cost,
+  the reserve cost and the wind share): `overnight construction cost` ends at 20'000 and the Academies preset sets
+  19'500, `construction time` ends at 20 and the same preset sets 17, `export price` starts at 0, while the summer
+  price of a PV surplus can be negative, and `WACC` (up to 0.12), `capacity factor` (0.6 to 0.95), `operating cost`
+  (20 to 70), `market price` (30 to 150) and the two winter shares are narrow → the developer decides each range
 - [info] numbers stored twice under two groups: `renewable alternative, system cost` / `new NPP vote 2027, system cost`,
   `NPP vote 2027, threshold` / `new NPP vote 2027, threshold`, the import / export price and the security value
 - [warning] values that do not follow "every number has an external source" (`docs/llm/json_values.md`), changing

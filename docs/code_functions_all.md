@@ -3745,8 +3745,6 @@
     \-- sql_insert - section for function sql_insert is expected to be sql write in /sandbox/sandbox_list_named.php
     \-- sql_insert_in_order - section for function sql_insert_in_order not yet defined that it should be save in /sandbo
             x/sandbox_list_named.php
-    \-- sql_update_in_order - section for function sql_update_in_order not yet defined that it should be save in /sandbo
-            x/sandbox_list_named.php
     \-- sql_update - section for function sql_update not yet defined that it should be save in /sandbox/sandbox_list_nam
             ed.php
     \-- sql_update_call_with_par - section for function sql_update_call_with_par not yet defined that it should be save 
@@ -6669,8 +6667,8 @@
     \-- verb_by_id
         \-- system_object - get a preloaded verb by its database id e.g. the verb that an api request names by id
     \-- no_source_id
-        \-- system_object - the id of the source "my estimates" of a value without external source,
-                 which a user value row
+        \-- system_object - TODO Prio 1 use the user of $msg if it is set and make sure that it is set by the calling fu
+                nktion if possible
     \-- set_no_source_id
         \-- system_object - set the id of the source "my estimates" e.g. for a unit test without database
     \-- system_user

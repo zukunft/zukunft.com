@@ -9,10 +9,10 @@ browser: firefox, timer resolution: 0.02 ms
 | | sample | generated page |
 |---|---:|---:|
 | html size (kB) | 550 | 829 |
-| load until the test script (ms) | 81.60 | 118.32 |
-| test call of the page load (ms) | 97.38 | 131.59 |
-| test call of the edits (ms) | 73.35 | 533.57 |
-| test call of the parts of an edit (ms) |  | 260.80 |
+| load until the test script (ms) | 69.16 | 107.84 |
+| test call of the page load (ms) | 82.77 | 120.68 |
+| test call of the edits (ms) | 65.57 | 434.13 |
+| test call of the parts of an edit (ms) |  | 210.50 |
 | fields measured | 0 | 10 |
 | fields not measured | 0 | 6 |
 
@@ -24,25 +24,25 @@ The steps that the page measures, each with the parts that it calls (4):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| calc result panel | step | 2.00 | 29.68 |
-| calc recalculate | step | 2.00 | 4.26 |
+| calc result panel | step | 2.00 | 25.90 |
+| calc recalculate | step | 2.00 | 3.48 |
 | calc read only fields | step | 2.00 | 0.16 |
-| calc warnings | step | 2.00 | 0.08 |
+| calc warnings | step | 2.00 | 0.06 |
 
 The functions and the html by their own time without the functions that they call (10 of 138):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| decimalsOf | function | 490.00 | 2.66 |
-| allKinds | function | 240.00 | 2.52 |
-| hasType | function | 21194.00 | 1.70 |
-| unitOf | function | 1152.00 | 1.62 |
-| isPercent | function | 8608.00 | 1.42 |
-| scaledUnit | function | 1328.00 | 1.32 |
-| calculated | function | 890.00 | 1.32 |
-| sorted | function | 1740.00 | 1.22 |
-| property | function | 4920.00 | 1.16 |
-| isPercentEntry | function | 1172.00 | 1.10 |
+| decimalsOf | function | 490.00 | 2.50 |
+| allKinds | function | 240.00 | 2.02 |
+| hasType | function | 21194.00 | 1.50 |
+| isPercent | function | 8608.00 | 1.44 |
+| unitOf | function | 1152.00 | 1.42 |
+| calculated | function | 890.00 | 1.22 |
+| property | function | 4920.00 | 1.12 |
+| sorted | function | 1740.00 | 1.06 |
+| generalEntry | function | 24.00 | 0.98 |
+| isMeasure | function | 2862.00 | 0.88 |
 
 ## Most time consuming parts of the sample
 

@@ -50,6 +50,24 @@ database"
 - `pending.md`: the tasks 1 and 2 and the section "## bug fixing" (its errors are the findings 1 and 2) are removed,
   the findings 1 and 2 shortened to their log, so that the numbers of the other findings stay
 
+### Follow-up request of 2026-12-13 (the failed save of a new function not reported)
+
+the review of the uncommitted changes, item 1: the problem of a failed save of a new log function is no longer merged
+into the message of the log writer, which the removed save of `log_msg` did, so `docs/code_user_message_exceptions.md`
+lists one more message that never reaches the caller; then "fix item 1 and 2 and add the smaller issues to
+pending_prio_2"
+
+- the decision above "not merged ..., so that the entry is still written" was based on a wrong assumption: neither
+  `sys_log::insert` nor the insert sql (`db_object_seq_id::sql_insert`, `sql_db::insert`) reads the message, so the
+  entry is written also with the merged problem
+- `set_function_by_name` merges the message of the save again, like `log_msg` did before, so that its result says
+  whether the function has been added, as its docblock promises
+- the message of the log writer is itself a local message that is not reported (`log_msg`), so the reason still
+  reaches nobody, as before this task; that and the lost function name of an entry with the fallback function go to
+  `pending_prio_2.md` with the smaller review items
+- tests first: a log entry of a preloaded function reports no problem (negative); the positive, a failed save that is
+  reported, needs a save that fails and so a database, and goes to `pending_prio_2.md` with the test of the fallback
+
 ## Expected changes
 
 | # | change | files | result |
@@ -70,8 +88,13 @@ database"
 | file | old | new | reason |
 | --- | --- | --- | --- |
 | `src/main/php/cfg/language/translation.php` | `use ...\cfg\user\user` without an include line | `//include_once paths::MODEL_USER . 'user.php'` with the reason | the code rule test "includes missing in …\user\user" of the first run; the include is commented, because `user.php` includes `user_profile.php`, which extends `type_object`, which may still be in the include chain here (like `sys_log_status.php` in the same file) |
+| `src/test/php/unit/sys_log_tests.php` (the function of a log entry) | — | "... and reports no problem" | follow-up of 2026-12-13, tests first: the negative of the merged problem |
+| `src/main/php/cfg/system/sys_log.php` (`set_function_by_name`) | the message of the failed save dropped | merged into the message of the log writer | follow-up of 2026-12-13: reported like before, and the result is true only if the function has been added |
+| `docs/llm/pending_prio_2.md` | — | the reason of a failed save that reaches nobody, the lost function name, the test of the fallback and the TODO of `no_source_id` | follow-up of 2026-12-13, the smaller review items, coding.md rule 3 |
 
 ### Lessons learned
 
 - a new `use` needs its include line in the same edit, also where only the class name is used: then as a commented
   `//include_once` with the reason, because `coding_rule_tests` counts the commented include too
+- follow-up: a decision that a merged problem would stop the next step is checked in the code of that step first;
+  here the insert of the log entry never reads the message, so dropping the problem had no reason

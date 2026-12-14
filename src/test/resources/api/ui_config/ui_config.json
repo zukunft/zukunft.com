@@ -32146,12 +32146,12 @@
                 "class": "triple"
             },
             {
-                "id": 5461,
+                "id": 5494,
                 "name": "ABBN (ticker)",
                 "description": "the ticker symbol under which the ABB share is traded on SIX",
-                "from_id": 2648,
+                "from_id": 2650,
                 "from_phrase": {
-                    "id": 2648,
+                    "id": 2650,
                     "name": "ABBN",
                     "description": "the SIX ticker of the share of ABB Ltd",
                     "type_id": 1,
@@ -32440,7 +32440,7 @@
                 "class": "triple"
             },
             {
-                "id": 2648,
+                "id": 2650,
                 "name": "ABBN",
                 "description": "the SIX ticker of the share of ABB Ltd",
                 "type_id": 1,
@@ -32504,11 +32504,11 @@
                 "class": "triple"
             },
             {
-                "id": 5537,
+                "id": 5570,
                 "name": "%\/a is symbol for percent per year",
-                "from_id": 2836,
+                "from_id": 2838,
                 "from_phrase": {
-                    "id": 2836,
+                    "id": 2838,
                     "name": "%\/a",
                     "description": "the symbol shown behind a number that is a percentage per year",
                     "type_id": 1,
@@ -32528,9 +32528,9 @@
                     "impact": null,
                     "id": 18
                 },
-                "to_id": 2835,
+                "to_id": 2837,
                 "to_phrase": {
-                    "id": 2835,
+                    "id": 2837,
                     "name": "percent per year",
                     "description": "a growth or a return as a share of the number per year, stored as the ratio like percent and shown times 100 with the symbol %\/a; a word, because a percent typed triple is a ratio unit, which is never shown times 100",
                     "type_id": 9,
@@ -33230,14 +33230,14 @@
                 "class": "triple"
             },
             {
-                "id": 2836,
+                "id": 2838,
                 "name": "%\/a",
                 "description": "the symbol shown behind a number that is a percentage per year",
                 "type_id": 1,
                 "class": "word"
             },
             {
-                "id": 2835,
+                "id": 2837,
                 "name": "percent per year",
                 "description": "a growth or a return as a share of the number per year, stored as the ratio like percent and shown times 100 with the symbol %\/a; a word, because a percent typed triple is a ratio unit, which is never shown times 100",
                 "type_id": 9,
@@ -40581,7 +40581,7 @@
                 "class": "word"
             },
             {
-                "id": 4128,
+                "id": 4130,
                 "name": "ETH can be symbol for ETH (Ethiopia)",
                 "from_id": 2521,
                 "from_phrase": {
@@ -40618,7 +40618,7 @@
                 "class": "triple"
             },
             {
-                "id": 4129,
+                "id": 4131,
                 "name": "ETH can be symbol for ETH (university)",
                 "from_id": 2521,
                 "from_phrase": {
@@ -40692,7 +40692,7 @@
                 "class": "triple"
             },
             {
-                "id": 4104,
+                "id": 4106,
                 "name": "Rp can be symbol for Rp (Swiss Rappen)",
                 "from_id": 585,
                 "from_phrase": {

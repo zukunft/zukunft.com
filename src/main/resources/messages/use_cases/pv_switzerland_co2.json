@@ -9,14 +9,60 @@
   "description": "Use case: the climate benefit of one kWh of photovoltaic electricity in Switzerland compared with two reference mixes. Without the displacement concept the benefit is the difference to the average Swiss consumption mix; with the FfE displacement concept the benefit is the difference to the marginal EU displacement mix, the fossil generation that an additional kWh pushes out of the European market. All figures are in gram CO2-eq per kWh over the life cycle: the Swiss mixes and the PV emission of 2018 are the KBOB/treeze figures per MJ converted to kWh, the EU displacement mix is the FfE key finding for the generation shares of 2015, and the two avoided emission values are derived by subtraction (see the note of each value).",
   "words": [
     {
-      "name": "photovoltaic"
+      "name": "photovoltaic",
+      "translations": {
+        "de": {
+          "name": "Photovoltaik"
+        },
+        "it": {
+          "name": "fotovoltaico"
+        },
+        "fr": {
+          "name": "photovoltaïque"
+        },
+        "es": {
+          "name": "fotovoltaico"
+        },
+        "zh": {
+          "name": "光伏"
+        },
+        "ar": {
+          "name": "كهروضوئي"
+        }
+      }
     },
     {
       "name": "calculated"
     },
     {
       "name": "PV",
-      "description": "the usual acronym for photovoltaic"
+      "description": "the usual acronym for photovoltaic",
+      "translations": {
+        "de": {
+          "name": "PV",
+          "description": "die übliche Abkürzung für Photovoltaik"
+        },
+        "it": {
+          "name": "PV",
+          "description": "l'acronimo usuale di fotovoltaico"
+        },
+        "fr": {
+          "name": "PV",
+          "description": "l'acronyme usuel de photovoltaïque"
+        },
+        "es": {
+          "name": "PV",
+          "description": "el acrónimo habitual de fotovoltaico"
+        },
+        "zh": {
+          "name": "PV",
+          "description": "光伏的常用缩写"
+        },
+        "ar": {
+          "name": "PV",
+          "description": "الاختصار المعتاد لكلمة كهروضوئي"
+        }
+      }
     },
     {
       "name": "Switzerland"
@@ -29,7 +75,33 @@
     },
     {
       "name": "rounded",
-      "description": "stated with fewer digits than the claim has, e.g. a figure per MJ rounded to three decimals; the reason phrase of a value that differs from a more precise value of the same claim only by the rounding"
+      "description": "stated with fewer digits than the claim has, e.g. a figure per MJ rounded to three decimals; the reason phrase of a value that differs from a more precise value of the same claim only by the rounding",
+      "translations": {
+        "de": {
+          "name": "gerundet",
+          "description": "mit weniger Stellen angegeben, als die Aussage hat, z. B. eine Zahl pro MJ, gerundet auf drei Dezimalstellen; die Phrase des Grundes eines Werts, der sich von einem genaueren Wert derselben Aussage nur durch die Rundung unterscheidet"
+        },
+        "it": {
+          "name": "arrotondato",
+          "description": "indicato con meno cifre di quelle dell'affermazione, ad es. un dato per MJ arrotondato a tre decimali; la frase della motivazione di un valore che differisce da un valore più preciso della stessa affermazione solo per l'arrotondamento"
+        },
+        "fr": {
+          "name": "arrondi",
+          "description": "indiqué avec moins de chiffres que n'en a l'affirmation, p. ex. un chiffre par MJ arrondi à trois décimales ; la phrase de la raison d'une valeur qui ne diffère d'une valeur plus précise de la même affirmation que par l'arrondi"
+        },
+        "es": {
+          "name": "redondeado",
+          "description": "indicado con menos cifras de las que tiene la afirmación, p. ej. una cifra por MJ redondeada a tres decimales; la frase del motivo de un valor que difiere de un valor más preciso de la misma afirmación solo por el redondeo"
+        },
+        "zh": {
+          "name": "四舍五入的",
+          "description": "以少于该声明所含位数的数字表示，例如每 MJ 的数值四舍五入到三位小数；某个值的理由短语，该值与同一声明的更精确值仅因四舍五入而不同"
+        },
+        "ar": {
+          "name": "مقرَّب",
+          "description": "مذكور بعدد أرقام أقل مما في الادعاء، مثلًا رقم لكل MJ مقرَّب إلى ثلاث خانات عشرية؛ عبارة السبب لقيمة لا تختلف عن قيمة أدق للادعاء نفسه إلا بالتقريب"
+        }
+      }
     },
     {
       "name": "political"
@@ -40,7 +112,33 @@
     },
     {
       "name": "mix",
-      "description": "the combination of generation technologies behind one kWh of electricity, weighted by their share"
+      "description": "the combination of generation technologies behind one kWh of electricity, weighted by their share",
+      "translations": {
+        "de": {
+          "name": "Mix",
+          "description": "die Kombination der Erzeugungstechnologien hinter einer kWh Elektrizität, gewichtet nach ihrem Anteil"
+        },
+        "it": {
+          "name": "mix",
+          "description": "la combinazione delle tecnologie di generazione alla base di un kWh di elettricità, ponderate in base alla loro quota"
+        },
+        "fr": {
+          "name": "mix",
+          "description": "la combinaison des technologies de production derrière un kWh d'électricité, pondérées selon leur part"
+        },
+        "es": {
+          "name": "mix",
+          "description": "la combinación de las tecnologías de generación detrás de un kWh de electricidad, ponderadas según su cuota"
+        },
+        "zh": {
+          "name": "电力结构",
+          "description": "一 kWh 电力背后各种发电技术的组合，按其份额加权"
+        },
+        "ar": {
+          "name": "مزيج",
+          "description": "مجموعة تقنيات التوليد التي تقف وراء kWh واحدة من الكهرباء، مرجَّحة بحصة كل منها"
+        }
+      }
     },
     {
       "name": "consumption"
@@ -51,7 +149,33 @@
     },
     {
       "name": "displacement",
-      "description": "the pushing out of one thing by another; for electricity the generation that an additional kWh of a new source removes from the market"
+      "description": "the pushing out of one thing by another; for electricity the generation that an additional kWh of a new source removes from the market",
+      "translations": {
+        "de": {
+          "name": "Verdrängung",
+          "description": "das Hinausdrängen einer Sache durch eine andere; bei Elektrizität die Erzeugung, die eine zusätzliche kWh einer neuen Quelle aus dem Markt nimmt"
+        },
+        "it": {
+          "name": "spiazzamento",
+          "description": "l'espulsione di una cosa da parte di un'altra; per l'elettricità la generazione che un kWh aggiuntivo di una nuova fonte toglie dal mercato"
+        },
+        "fr": {
+          "name": "éviction",
+          "description": "l'éviction d'une chose par une autre ; pour l'électricité, la production qu'un kWh supplémentaire d'une nouvelle source retire du marché"
+        },
+        "es": {
+          "name": "desplazamiento",
+          "description": "el desplazamiento de una cosa por otra; en la electricidad, la generación que un kWh adicional de una nueva fuente retira del mercado"
+        },
+        "zh": {
+          "name": "替代",
+          "description": "一物被另一物挤出；就电力而言，指新电源每增加一 kWh 而从市场上挤出的发电量"
+        },
+        "ar": {
+          "name": "إزاحة",
+          "description": "إخراج شيء بشيء آخر؛ وفي الكهرباء التوليد الذي تُخرجه من السوق kWh إضافية واحدة من مصدر جديد"
+        }
+      }
     },
     {
       "name": "emission"
@@ -67,7 +191,27 @@
       "name": "CO2"
     },
     {
-      "name": "cycle"
+      "name": "cycle",
+      "translations": {
+        "de": {
+          "name": "Zyklus"
+        },
+        "it": {
+          "name": "ciclo"
+        },
+        "fr": {
+          "name": "cycle"
+        },
+        "es": {
+          "name": "ciclo"
+        },
+        "zh": {
+          "name": "周期"
+        },
+        "ar": {
+          "name": "دورة"
+        }
+      }
     },
     {
       "name": "life"
@@ -159,28 +303,126 @@
       "from": "PV",
       "verb": "in",
       "to": "Switzerland",
-      "description": "photovoltaic electricity generated in Switzerland, the subject of this use case; the table of this phrase compares its climate benefit with and without the displacement concept"
+      "description": "photovoltaic electricity generated in Switzerland, the subject of this use case; the table of this phrase compares its climate benefit with and without the displacement concept",
+      "translations": {
+        "de": {
+          "description": "in der Schweiz erzeugter Photovoltaikstrom, das Thema dieses Anwendungsfalls; die Tabelle dieser Phrase vergleicht seinen Klimanutzen mit und ohne das Verdrängungskonzept"
+        },
+        "it": {
+          "description": "elettricità fotovoltaica prodotta in Svizzera, l'oggetto di questo caso d'uso; la tabella di questa frase confronta il suo beneficio climatico con e senza il concetto di spiazzamento"
+        },
+        "fr": {
+          "description": "électricité photovoltaïque produite en Suisse, l'objet de ce cas d'utilisation ; le tableau de cette phrase compare son bénéfice climatique avec et sans le concept d'éviction"
+        },
+        "es": {
+          "description": "electricidad fotovoltaica generada en Suiza, el tema de este caso de uso; la tabla de esta frase compara su beneficio climático con y sin el concepto de desplazamiento"
+        },
+        "zh": {
+          "description": "在瑞士生产的光伏电力，即本用例的主题；该短语的表格比较了采用和不采用替代概念时它的气候效益"
+        },
+        "ar": {
+          "description": "الكهرباء الكهروضوئية المولَّدة في سويسرا، وهي موضوع حالة الاستخدام هذه؛ ويقارن جدول هذه العبارة فائدتها المناخية مع مفهوم الإزاحة ومن دونه"
+        }
+      }
     },
     {
       "name": "consumption mix",
       "from": "mix",
       "verb": "of",
       "to": "consumption",
-      "description": "the average mix of the electricity consumed in a country including the imports; the reference of the classic comparison without the displacement concept"
+      "description": "the average mix of the electricity consumed in a country including the imports; the reference of the classic comparison without the displacement concept",
+      "translations": {
+        "de": {
+          "name": "Verbrauchermix",
+          "description": "der durchschnittliche Mix der in einem Land verbrauchten Elektrizität einschließlich der Importe; die Referenz des klassischen Vergleichs ohne das Verdrängungskonzept"
+        },
+        "it": {
+          "name": "mix di consumo",
+          "description": "il mix medio dell'elettricità consumata in un paese, comprese le importazioni; il riferimento del confronto classico senza il concetto di spiazzamento"
+        },
+        "fr": {
+          "name": "mix de consommation",
+          "description": "le mix moyen de l'électricité consommée dans un pays, importations comprises ; la référence de la comparaison classique sans le concept d'éviction"
+        },
+        "es": {
+          "name": "mix de consumo",
+          "description": "el mix medio de la electricidad consumida en un país, incluidas las importaciones; la referencia de la comparación clásica sin el concepto de desplazamiento"
+        },
+        "zh": {
+          "name": "电力消费结构",
+          "description": "一个国家所消费电力（包括进口）的平均电力结构；不采用替代概念的传统比较的参照"
+        },
+        "ar": {
+          "name": "مزيج الاستهلاك",
+          "description": "المزيج المتوسط للكهرباء المستهلكة في بلد ما بما في ذلك الواردات؛ وهو مرجع المقارنة التقليدية من دون مفهوم الإزاحة"
+        }
+      }
     },
     {
       "name": "production mix",
       "from": "mix",
       "verb": "of",
       "to": "production",
-      "description": "the average mix of the electricity generated within a country, without imports and exports"
+      "description": "the average mix of the electricity generated within a country, without imports and exports",
+      "translations": {
+        "de": {
+          "name": "Produktionsmix",
+          "description": "der durchschnittliche Mix der innerhalb eines Landes erzeugten Elektrizität, ohne Importe und Exporte"
+        },
+        "it": {
+          "name": "mix di produzione",
+          "description": "il mix medio dell'elettricità generata all'interno di un paese, senza importazioni ed esportazioni"
+        },
+        "fr": {
+          "name": "mix de production",
+          "description": "le mix moyen de l'électricité produite à l'intérieur d'un pays, sans les importations ni les exportations"
+        },
+        "es": {
+          "name": "mix de producción",
+          "description": "el mix medio de la electricidad generada dentro de un país, sin importaciones ni exportaciones"
+        },
+        "zh": {
+          "name": "电力生产结构",
+          "description": "一个国家境内所发电力的平均电力结构，不含进口和出口"
+        },
+        "ar": {
+          "name": "مزيج الإنتاج",
+          "description": "المزيج المتوسط للكهرباء المولَّدة داخل بلد ما، من دون الواردات والصادرات"
+        }
+      }
     },
     {
       "name": "displacement mix",
       "from": "mix",
       "verb": "of",
       "to": "displacement",
-      "description": "the FfE concept 'EU-Verdrängungsmix': a simplified marginal approach that takes the generation an additional kWh displaces in the coupled European market, mostly fossil plants, as the reference for the environmental effect of a new source instead of the average mix"
+      "description": "the FfE concept 'EU-Verdrängungsmix': a simplified marginal approach that takes the generation an additional kWh displaces in the coupled European market, mostly fossil plants, as the reference for the environmental effect of a new source instead of the average mix",
+      "translations": {
+        "de": {
+          "name": "Verdrängungsmix",
+          "description": "das FfE-Konzept „EU-Verdrängungsmix“: ein vereinfachter marginaler Ansatz, der die Erzeugung, die eine zusätzliche kWh im gekoppelten europäischen Markt verdrängt, meist fossile Kraftwerke, statt des durchschnittlichen Mixes als Referenz für die Umweltwirkung einer neuen Quelle nimmt"
+        },
+        "it": {
+          "name": "mix di spiazzamento",
+          "description": "il concetto FfE «EU-Verdrängungsmix»: un approccio marginale semplificato che prende come riferimento per l'effetto ambientale di una nuova fonte, invece del mix medio, la generazione che un kWh aggiuntivo spiazza nel mercato europeo accoppiato, per lo più centrali fossili"
+        },
+        "fr": {
+          "name": "mix d'éviction",
+          "description": "le concept FfE « EU-Verdrängungsmix » : une approche marginale simplifiée qui prend comme référence pour l'effet environnemental d'une nouvelle source, au lieu du mix moyen, la production qu'un kWh supplémentaire évince sur le marché européen couplé, surtout des centrales fossiles"
+        },
+        "es": {
+          "name": "mix de desplazamiento",
+          "description": "el concepto de FfE «EU-Verdrängungsmix»: un enfoque marginal simplificado que toma como referencia para el efecto ambiental de una nueva fuente, en lugar del mix medio, la generación que un kWh adicional desplaza en el mercado europeo acoplado, sobre todo centrales fósiles"
+        },
+        "zh": {
+          "name": "被替代电力结构",
+          "description": "FfE 的“EU-Verdrängungsmix”概念：一种简化的边际方法，以额外一 kWh 在耦合的欧洲市场中挤出的发电（主要是化石电厂）而非平均电力结构，作为新电源环境影响的参照"
+        },
+        "ar": {
+          "name": "مزيج الإزاحة",
+          "description": "مفهوم FfE «EU-Verdrängungsmix»: نهج حدّي مبسَّط يتخذ التوليد الذي تُزيحه kWh إضافية في السوق الأوروبية المترابطة، ومعظمه محطات أحفورية، مرجعًا للأثر البيئي لمصدر جديد بدلًا من المزيج المتوسط"
+        }
+      }
     },
     {
       "name": "avoided emission",
@@ -200,7 +442,33 @@
           "name": "Life-cycle_assessment",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Lebenszyklus (Ökobilanz)",
+          "description": "das gesamte Leben eines Produkts von den Rohstoffen über die Nutzung bis zur Entsorgung, der Rahmen einer Ökobilanz"
+        },
+        "it": {
+          "name": "ciclo di vita (LCA)",
+          "description": "l'intera vita di un prodotto dalle materie prime all'uso fino allo smaltimento, l'ambito di una valutazione del ciclo di vita"
+        },
+        "fr": {
+          "name": "cycle de vie (ACV)",
+          "description": "toute la vie d'un produit, des matières premières à l'élimination en passant par l'utilisation, le périmètre d'une analyse du cycle de vie"
+        },
+        "es": {
+          "name": "ciclo de vida (ACV)",
+          "description": "toda la vida de un producto, desde las materias primas pasando por el uso hasta la eliminación, el alcance de un análisis del ciclo de vida"
+        },
+        "zh": {
+          "name": "全生命周期",
+          "description": "产品从原材料经使用到处置的整个生命，即生命周期评价的范围"
+        },
+        "ar": {
+          "name": "دورة الحياة الكاملة",
+          "description": "الحياة الكاملة لمنتج من المواد الخام مرورًا بالاستخدام وحتى التخلص منه، وهي نطاق تقييم دورة الحياة"
+        }
+      }
     },
     {
       "from": "gram",
@@ -214,14 +482,66 @@
       "description": "the table column 'consumption mix' with the figures of the comparison without the displacement concept, shown on every screen",
       "from": "consumption mix",
       "verb": "can be",
-      "to": "mayor column (system)"
+      "to": "mayor column (system)",
+      "translations": {
+        "de": {
+          "name": "Spalte Verbrauchermix",
+          "description": "die Tabellenspalte „Verbrauchermix“ mit den Zahlen des Vergleichs ohne das Verdrängungskonzept, auf jedem Bildschirm angezeigt"
+        },
+        "it": {
+          "name": "colonna mix di consumo",
+          "description": "la colonna della tabella «mix di consumo» con i dati del confronto senza il concetto di spiazzamento, mostrata su ogni schermo"
+        },
+        "fr": {
+          "name": "colonne mix de consommation",
+          "description": "la colonne du tableau « mix de consommation » avec les chiffres de la comparaison sans le concept d'éviction, affichée sur chaque écran"
+        },
+        "es": {
+          "name": "columna mix de consumo",
+          "description": "la columna de la tabla «mix de consumo» con las cifras de la comparación sin el concepto de desplazamiento, mostrada en cada pantalla"
+        },
+        "zh": {
+          "name": "电力消费结构列",
+          "description": "表格列“电力消费结构”，含不采用替代概念的比较数据，在每个屏幕上显示"
+        },
+        "ar": {
+          "name": "عمود مزيج الاستهلاك",
+          "description": "عمود الجدول «مزيج الاستهلاك» بأرقام المقارنة من دون مفهوم الإزاحة، ويُعرض على كل شاشة"
+        }
+      }
     },
     {
       "name": "column displacement mix",
       "description": "the table column 'displacement mix' with the figures of the comparison with the displacement concept, shown on every screen",
       "from": "displacement mix",
       "verb": "can be",
-      "to": "mayor column (system)"
+      "to": "mayor column (system)",
+      "translations": {
+        "de": {
+          "name": "Spalte Verdrängungsmix",
+          "description": "die Tabellenspalte „Verdrängungsmix“ mit den Zahlen des Vergleichs mit dem Verdrängungskonzept, auf jedem Bildschirm angezeigt"
+        },
+        "it": {
+          "name": "colonna mix di spiazzamento",
+          "description": "la colonna della tabella «mix di spiazzamento» con i dati del confronto con il concetto di spiazzamento, mostrata su ogni schermo"
+        },
+        "fr": {
+          "name": "colonne mix d'éviction",
+          "description": "la colonne du tableau « mix d'éviction » avec les chiffres de la comparaison avec le concept d'éviction, affichée sur chaque écran"
+        },
+        "es": {
+          "name": "columna mix de desplazamiento",
+          "description": "la columna de la tabla «mix de desplazamiento» con las cifras de la comparación con el concepto de desplazamiento, mostrada en cada pantalla"
+        },
+        "zh": {
+          "name": "被替代电力结构列",
+          "description": "表格列“被替代电力结构”，含采用替代概念的比较数据，在每个屏幕上显示"
+        },
+        "ar": {
+          "name": "عمود مزيج الإزاحة",
+          "description": "عمود الجدول «مزيج الإزاحة» بأرقام المقارنة مع مفهوم الإزاحة، ويُعرض على كل شاشة"
+        }
+      }
     },
     {
       "from": "column displacement mix",
@@ -237,7 +557,33 @@
       "assigned": [
         "consumption mix",
         "PV in Switzerland"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "vermiedene Emission nach Verbrauchermix",
+          "description": "der Klimanutzen einer kWh einer neuen Quelle ohne das Verdrängungskonzept: die Emission des durchschnittlichen Verbrauchermixes minus die Lebenszyklus-Emission der neuen Quelle; eine Formel pro Referenzmix, weil der Mix der Operand ist und keine Phrase beiden Mixen und der Quelle gemeinsam ist"
+        },
+        "it": {
+          "name": "emissione evitata secondo il mix di consumo",
+          "description": "il beneficio climatico di un kWh di una nuova fonte senza il concetto di spiazzamento: l'emissione del mix di consumo medio meno l'emissione sul ciclo di vita della nuova fonte; una formula per ogni mix di riferimento, perché il mix è l'operando e nessuna frase è comune a entrambi i mix e alla fonte"
+        },
+        "fr": {
+          "name": "émission évitée selon le mix de consommation",
+          "description": "le bénéfice climatique d'un kWh d'une nouvelle source sans le concept d'éviction : l'émission du mix de consommation moyen moins l'émission sur le cycle de vie de la nouvelle source ; une formule par mix de référence, parce que le mix est l'opérande et qu'aucune phrase n'est commune aux deux mix et à la source"
+        },
+        "es": {
+          "name": "emisión evitada según el mix de consumo",
+          "description": "el beneficio climático de un kWh de una nueva fuente sin el concepto de desplazamiento: la emisión del mix de consumo medio menos la emisión del ciclo de vida de la nueva fuente; una fórmula por cada mix de referencia, porque el mix es el operando y ninguna frase es común a ambos mix y a la fuente"
+        },
+        "zh": {
+          "name": "避免的排放量（按电力消费结构）",
+          "description": "不采用替代概念时新电源每 kWh 的气候效益：平均电力消费结构的排放量减去新电源的全生命周期排放量；每种参照电力结构一个公式，因为电力结构是运算对象，而且没有任何短语为两种电力结构和该电源所共有"
+        },
+        "ar": {
+          "name": "انبعاث متجنَّب حسب مزيج الاستهلاك",
+          "description": "الفائدة المناخية لكل kWh من مصدر جديد من دون مفهوم الإزاحة: انبعاث مزيج الاستهلاك المتوسط ناقص انبعاث دورة الحياة للمصدر الجديد؛ صيغة واحدة لكل مزيج مرجعي، لأن المزيج هو المعامَل ولا توجد عبارة مشتركة بين المزيجين والمصدر"
+        }
+      }
     },
     {
       "name": "avoided emission by displacement mix",
@@ -246,24 +592,128 @@
       "assigned": [
         "displacement mix",
         "PV in Switzerland"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "vermiedene Emission nach Verdrängungsmix",
+          "description": "der Klimanutzen einer kWh einer neuen Quelle mit dem FfE-Verdrängungskonzept: die Emission des marginalen Verdrängungsmixes minus die Lebenszyklus-Emission der neuen Quelle"
+        },
+        "it": {
+          "name": "emissione evitata secondo il mix di spiazzamento",
+          "description": "il beneficio climatico di un kWh di una nuova fonte con il concetto di spiazzamento FfE: l'emissione del mix di spiazzamento marginale meno l'emissione sul ciclo di vita della nuova fonte"
+        },
+        "fr": {
+          "name": "émission évitée selon le mix d'éviction",
+          "description": "le bénéfice climatique d'un kWh d'une nouvelle source avec le concept d'éviction FfE : l'émission du mix d'éviction marginal moins l'émission sur le cycle de vie de la nouvelle source"
+        },
+        "es": {
+          "name": "emisión evitada según el mix de desplazamiento",
+          "description": "el beneficio climático de un kWh de una nueva fuente con el concepto de desplazamiento de FfE: la emisión del mix de desplazamiento marginal menos la emisión del ciclo de vida de la nueva fuente"
+        },
+        "zh": {
+          "name": "避免的排放量（按被替代电力结构）",
+          "description": "采用 FfE 替代概念时新电源每 kWh 的气候效益：边际被替代电力结构的排放量减去新电源的全生命周期排放量"
+        },
+        "ar": {
+          "name": "انبعاث متجنَّب حسب مزيج الإزاحة",
+          "description": "الفائدة المناخية لكل kWh من مصدر جديد مع مفهوم الإزاحة لدى FfE: انبعاث مزيج الإزاحة الحدّي ناقص انبعاث دورة الحياة للمصدر الجديد"
+        }
+      }
     }
   ],
   "sources": [
     {
       "name": "FfE EU displacement mix",
       "description": "Kleinertz B., Pellinger C., von Roon S., Hübner T. (FfE Research Center for Energy Economics), Kaestle G.: EU Displacement Mix - A Simplified Marginal Method to Determine Environmental Factors for Technologies Coupling Heat and Power in the European Union. Final report for COGEN Europe, Munich, May 2018, ISBN 978-3-941802-39-1. Key finding (executive summary): the marginal CO2 equivalent emission factor of the EU-28 displacement mix incl. the upstream chain and 5 percent grid losses is 986 g CO2/kWh excluding nuclear power plants and 446 g CO2/kWh if nuclear power plants are included as must-run; generation shares from the Eurostat data of 2015.",
-      "url": "https://www.ffe.de/wp-content/uploads/2020/04/EU-Displacement-Mix.pdf"
+      "url": "https://www.ffe.de/wp-content/uploads/2020/04/EU-Displacement-Mix.pdf",
+      "translations": {
+        "de": {
+          "name": "FfE EU displacement mix",
+          "description": "Kleinertz B., Pellinger C., von Roon S., Hübner T. (FfE Research Center for Energy Economics), Kaestle G.: EU Displacement Mix - A Simplified Marginal Method to Determine Environmental Factors for Technologies Coupling Heat and Power in the European Union. Abschlussbericht für COGEN Europe, München, Mai 2018, ISBN 978-3-941802-39-1. Kernergebnis (Zusammenfassung): Der marginale CO2-Äquivalent-Emissionsfaktor des EU-28-Verdrängungsmixes inkl. der Vorkette und 5 Prozent Netzverlusten beträgt 986 g CO2/kWh ohne Kernkraftwerke und 446 g CO2/kWh, wenn Kernkraftwerke als Must-Run einbezogen werden; Erzeugungsanteile aus den Eurostat-Daten von 2015."
+        },
+        "it": {
+          "name": "FfE EU displacement mix",
+          "description": "Kleinertz B., Pellinger C., von Roon S., Hübner T. (FfE Research Center for Energy Economics), Kaestle G.: EU Displacement Mix - A Simplified Marginal Method to Determine Environmental Factors for Technologies Coupling Heat and Power in the European Union. Rapporto finale per COGEN Europe, Monaco di Baviera, maggio 2018, ISBN 978-3-941802-39-1. Risultato chiave (sintesi): il fattore di emissione marginale in CO2 equivalente del mix di spiazzamento UE-28, inclusa la catena a monte e il 5 per cento di perdite di rete, è di 986 g CO2/kWh escluse le centrali nucleari e di 446 g CO2/kWh se le centrali nucleari sono incluse come must-run; quote di generazione dai dati Eurostat del 2015."
+        },
+        "fr": {
+          "name": "FfE EU displacement mix",
+          "description": "Kleinertz B., Pellinger C., von Roon S., Hübner T. (FfE Research Center for Energy Economics), Kaestle G.: EU Displacement Mix - A Simplified Marginal Method to Determine Environmental Factors for Technologies Coupling Heat and Power in the European Union. Rapport final pour COGEN Europe, Munich, mai 2018, ISBN 978-3-941802-39-1. Résultat clé (résumé) : le facteur d'émission marginal en équivalent CO2 du mix d'éviction de l'UE-28, chaîne amont et 5 pour cent de pertes de réseau compris, est de 986 g CO2/kWh hors centrales nucléaires et de 446 g CO2/kWh si les centrales nucléaires sont incluses comme must-run ; parts de production issues des données Eurostat de 2015."
+        },
+        "es": {
+          "name": "FfE EU displacement mix",
+          "description": "Kleinertz B., Pellinger C., von Roon S., Hübner T. (FfE Research Center for Energy Economics), Kaestle G.: EU Displacement Mix - A Simplified Marginal Method to Determine Environmental Factors for Technologies Coupling Heat and Power in the European Union. Informe final para COGEN Europe, Múnich, mayo de 2018, ISBN 978-3-941802-39-1. Hallazgo clave (resumen ejecutivo): el factor de emisión marginal en CO2 equivalente del mix de desplazamiento de la UE-28, incluida la cadena previa y un 5 por ciento de pérdidas de red, es de 986 g CO2/kWh sin las centrales nucleares y de 446 g CO2/kWh si las centrales nucleares se incluyen como must-run; cuotas de generación a partir de los datos de Eurostat de 2015."
+        },
+        "zh": {
+          "name": "FfE EU displacement mix",
+          "description": "Kleinertz B., Pellinger C., von Roon S., Hübner T. (FfE Research Center for Energy Economics), Kaestle G.: EU Displacement Mix - A Simplified Marginal Method to Determine Environmental Factors for Technologies Coupling Heat and Power in the European Union。为 COGEN Europe 撰写的最终报告，慕尼黑，2018年5月，ISBN 978-3-941802-39-1。主要结论（执行摘要）：欧盟28国被替代电力结构的边际 CO2 当量排放因子（包括上游链和百分之5的电网损耗）在不含核电站时为 986 g CO2/kWh，若将核电站作为必须运行机组纳入则为 446 g CO2/kWh；发电份额来自 2015 年的 Eurostat 数据。"
+        },
+        "ar": {
+          "name": "FfE EU displacement mix",
+          "description": "Kleinertz B., Pellinger C., von Roon S., Hübner T. (FfE Research Center for Energy Economics), Kaestle G.: EU Displacement Mix - A Simplified Marginal Method to Determine Environmental Factors for Technologies Coupling Heat and Power in the European Union. التقرير النهائي لصالح COGEN Europe، ميونيخ، مايو 2018، ISBN 978-3-941802-39-1. النتيجة الرئيسية (الملخص التنفيذي): يبلغ عامل الانبعاث الحدّي بمكافئ CO2 لمزيج الإزاحة في الاتحاد الأوروبي (EU-28)، شاملًا سلسلة المنبع و5 بالمئة من فواقد الشبكة، 986 g CO2/kWh من دون محطات الطاقة النووية و446 g CO2/kWh إذا أُدرجت محطات الطاقة النووية كمحطات تشغيل إلزامي (must-run)؛ وحصص التوليد مأخوذة من بيانات Eurostat لعام 2015."
+        }
+      }
     },
     {
       "name": "KBOB energy systems 2022",
       "description": "Ramseier L., Frischknecht R. (treeze Ltd.): Umweltkennwerte und Primärenergiefaktoren von Energiesystemen, UVEK Ökobilanzdatenbestand DQRv2:2022, for KBOB, BAFU and AHB, Uster, 9 March 2022. Table 'Elektrizität, Bezug via Netz' gives the greenhouse gas emissions per MJ of electricity for the Swiss mixes of 2018 (CH-Verbrauchermix 0.035, CH-Produktionsmix 0.009, CH-Lieferantenmix HKN 0.015 kg CO2-eq/MJ) and for photovoltaic electricity (Fotovoltaik 0.013 kg CO2-eq/MJ); the mixes are documented in Krebs & Frischknecht (2020) and Frischknecht et al. (2020), Umweltbilanz Strommixe Schweiz 2018, BAFU.",
-      "url": "https://www.ecobau.ch/resources/uploads/Oekobilanzdaten/Hintergrundberichte/KBOB_BAFU_AHB_2022_Energiesysteme_v1_0.pdf"
+      "url": "https://www.ecobau.ch/resources/uploads/Oekobilanzdaten/Hintergrundberichte/KBOB_BAFU_AHB_2022_Energiesysteme_v1_0.pdf",
+      "translations": {
+        "de": {
+          "name": "KBOB energy systems 2022",
+          "description": "Ramseier L., Frischknecht R. (treeze Ltd.): Umweltkennwerte und Primärenergiefaktoren von Energiesystemen, UVEK Ökobilanzdatenbestand DQRv2:2022, für KBOB, BAFU und AHB, Uster, 9. März 2022. Die Tabelle „Elektrizität, Bezug via Netz“ gibt die Treibhausgasemissionen pro MJ Elektrizität für die Schweizer Mixe von 2018 (CH-Verbrauchermix 0,035, CH-Produktionsmix 0,009, CH-Lieferantenmix HKN 0,015 kg CO2-eq/MJ) und für Photovoltaikstrom (Fotovoltaik 0,013 kg CO2-eq/MJ) an; die Mixe sind in Krebs & Frischknecht (2020) und Frischknecht et al. (2020), Umweltbilanz Strommixe Schweiz 2018, BAFU, dokumentiert."
+        },
+        "it": {
+          "name": "KBOB energy systems 2022",
+          "description": "Ramseier L., Frischknecht R. (treeze Ltd.): Umweltkennwerte und Primärenergiefaktoren von Energiesystemen, UVEK Ökobilanzdatenbestand DQRv2:2022, per KBOB, BAFU e AHB, Uster, 9 marzo 2022. La tabella «Elektrizität, Bezug via Netz» riporta le emissioni di gas serra per MJ di elettricità per i mix svizzeri del 2018 (CH-Verbrauchermix 0,035, CH-Produktionsmix 0,009, CH-Lieferantenmix HKN 0,015 kg CO2-eq/MJ) e per l'elettricità fotovoltaica (Fotovoltaik 0,013 kg CO2-eq/MJ); i mix sono documentati in Krebs & Frischknecht (2020) e Frischknecht et al. (2020), Umweltbilanz Strommixe Schweiz 2018, BAFU."
+        },
+        "fr": {
+          "name": "KBOB energy systems 2022",
+          "description": "Ramseier L., Frischknecht R. (treeze Ltd.) : Umweltkennwerte und Primärenergiefaktoren von Energiesystemen, UVEK Ökobilanzdatenbestand DQRv2:2022, pour KBOB, BAFU et AHB, Uster, 9 mars 2022. Le tableau « Elektrizität, Bezug via Netz » indique les émissions de gaz à effet de serre par MJ d'électricité pour les mix suisses de 2018 (CH-Verbrauchermix 0,035, CH-Produktionsmix 0,009, CH-Lieferantenmix HKN 0,015 kg CO2-eq/MJ) et pour l'électricité photovoltaïque (Fotovoltaik 0,013 kg CO2-eq/MJ) ; les mix sont documentés dans Krebs & Frischknecht (2020) et Frischknecht et al. (2020), Umweltbilanz Strommixe Schweiz 2018, BAFU."
+        },
+        "es": {
+          "name": "KBOB energy systems 2022",
+          "description": "Ramseier L., Frischknecht R. (treeze Ltd.): Umweltkennwerte und Primärenergiefaktoren von Energiesystemen, UVEK Ökobilanzdatenbestand DQRv2:2022, para KBOB, BAFU y AHB, Uster, 9 de marzo de 2022. La tabla «Elektrizität, Bezug via Netz» indica las emisiones de gases de efecto invernadero por MJ de electricidad para los mix suizos de 2018 (CH-Verbrauchermix 0,035, CH-Produktionsmix 0,009, CH-Lieferantenmix HKN 0,015 kg CO2-eq/MJ) y para la electricidad fotovoltaica (Fotovoltaik 0,013 kg CO2-eq/MJ); los mix están documentados en Krebs & Frischknecht (2020) y Frischknecht et al. (2020), Umweltbilanz Strommixe Schweiz 2018, BAFU."
+        },
+        "zh": {
+          "name": "KBOB energy systems 2022",
+          "description": "Ramseier L., Frischknecht R. (treeze Ltd.): Umweltkennwerte und Primärenergiefaktoren von Energiesystemen, UVEK Ökobilanzdatenbestand DQRv2:2022，为 KBOB、BAFU 和 AHB 编写，乌斯特，2022年3月9日。表格“Elektrizität, Bezug via Netz”给出了 2018 年瑞士各电力结构每 MJ 电力的温室气体排放量（CH-Verbrauchermix 0.035、CH-Produktionsmix 0.009、CH-Lieferantenmix HKN 0.015 kg CO2-eq/MJ）以及光伏电力的排放量（Fotovoltaik 0.013 kg CO2-eq/MJ）；这些电力结构记载于 Krebs & Frischknecht (2020) 和 Frischknecht et al. (2020)，Umweltbilanz Strommixe Schweiz 2018，BAFU。"
+        },
+        "ar": {
+          "name": "KBOB energy systems 2022",
+          "description": "Ramseier L., Frischknecht R. (treeze Ltd.): Umweltkennwerte und Primärenergiefaktoren von Energiesystemen, UVEK Ökobilanzdatenbestand DQRv2:2022، لصالح KBOB وBAFU وAHB، أوستر، 9 مارس 2022. يعرض الجدول «Elektrizität, Bezug via Netz» انبعاثات غازات الدفيئة لكل MJ من الكهرباء لمزائج الكهرباء السويسرية لعام 2018 (CH-Verbrauchermix 0.035، CH-Produktionsmix 0.009، CH-Lieferantenmix HKN 0.015 kg CO2-eq/MJ) وللكهرباء الكهروضوئية (Fotovoltaik 0.013 kg CO2-eq/MJ)؛ والمزائج موثَّقة في Krebs & Frischknecht (2020) وFrischknecht et al. (2020)، Umweltbilanz Strommixe Schweiz 2018، BAFU."
+        }
+      }
     },
     {
       "name": "Krebs & Frischknecht (treeze): Umweltbilanz Strommixe Schweiz 2018, for BAFU",
       "description": "Krebs L., Frischknecht R. (treeze Ltd.): Umweltbilanz Strommixe Schweiz 2018, v2.01, for the Federal Office for the Environment (FOEN/BAFU), Uster, 27 April 2021. The life cycle inventories of the Swiss production mix, the supplier mix based on guarantees of origin (HKN, 54.7 g CO2-eq/kWh) and the consumption mix of 2018.",
-      "url": "https://www.bafu.admin.ch/dam/bafu/de/dokumente/klima/fachinfo-daten/Umweltbilanz-Strommix-Schweiz-2018-v2.01.pdf.download.pdf/Umweltbilanz-Strommix-Schweiz-2018-v2.01.pdf"
+      "url": "https://www.bafu.admin.ch/dam/bafu/de/dokumente/klima/fachinfo-daten/Umweltbilanz-Strommix-Schweiz-2018-v2.01.pdf.download.pdf/Umweltbilanz-Strommix-Schweiz-2018-v2.01.pdf",
+      "translations": {
+        "de": {
+          "name": "Krebs & Frischknecht (treeze): Umweltbilanz Strommixe Schweiz 2018, for BAFU",
+          "description": "Krebs L., Frischknecht R. (treeze Ltd.): Umweltbilanz Strommixe Schweiz 2018, v2.01, für das Bundesamt für Umwelt (FOEN/BAFU), Uster, 27. April 2021. Die Sachbilanzen des Schweizer Produktionsmixes, des Lieferantenmixes auf Basis von Herkunftsnachweisen (HKN, 54,7 g CO2-eq/kWh) und des Verbrauchermixes von 2018."
+        },
+        "it": {
+          "name": "Krebs & Frischknecht (treeze): Umweltbilanz Strommixe Schweiz 2018, for BAFU",
+          "description": "Krebs L., Frischknecht R. (treeze Ltd.): Umweltbilanz Strommixe Schweiz 2018, v2.01, per l'Ufficio federale dell'ambiente (FOEN/BAFU), Uster, 27 aprile 2021. Gli inventari del ciclo di vita del mix di produzione svizzero, del mix dei fornitori basato sulle garanzie di origine (HKN, 54,7 g CO2-eq/kWh) e del mix di consumo del 2018."
+        },
+        "fr": {
+          "name": "Krebs & Frischknecht (treeze): Umweltbilanz Strommixe Schweiz 2018, for BAFU",
+          "description": "Krebs L., Frischknecht R. (treeze Ltd.) : Umweltbilanz Strommixe Schweiz 2018, v2.01, pour l'Office fédéral de l'environnement (FOEN/BAFU), Uster, 27 avril 2021. Les inventaires du cycle de vie du mix de production suisse, du mix des fournisseurs fondé sur les garanties d'origine (HKN, 54,7 g CO2-eq/kWh) et du mix de consommation de 2018."
+        },
+        "es": {
+          "name": "Krebs & Frischknecht (treeze): Umweltbilanz Strommixe Schweiz 2018, for BAFU",
+          "description": "Krebs L., Frischknecht R. (treeze Ltd.): Umweltbilanz Strommixe Schweiz 2018, v2.01, para la Oficina Federal de Medio Ambiente (FOEN/BAFU), Uster, 27 de abril de 2021. Los inventarios del ciclo de vida del mix de producción suizo, del mix de proveedores basado en garantías de origen (HKN, 54,7 g CO2-eq/kWh) y del mix de consumo de 2018."
+        },
+        "zh": {
+          "name": "Krebs & Frischknecht (treeze): Umweltbilanz Strommixe Schweiz 2018, for BAFU",
+          "description": "Krebs L., Frischknecht R. (treeze Ltd.): Umweltbilanz Strommixe Schweiz 2018, v2.01，为瑞士联邦环境办公室（FOEN/BAFU）编写，乌斯特，2021年4月27日。2018 年瑞士电力生产结构、基于来源担保的供应商电力结构（HKN，54.7 g CO2-eq/kWh）以及电力消费结构的生命周期清单。"
+        },
+        "ar": {
+          "name": "Krebs & Frischknecht (treeze): Umweltbilanz Strommixe Schweiz 2018, for BAFU",
+          "description": "Krebs L., Frischknecht R. (treeze Ltd.): Umweltbilanz Strommixe Schweiz 2018, v2.01، لصالح المكتب الاتحادي للبيئة (FOEN/BAFU)، أوستر، 27 أبريل 2021. قوائم جرد دورة الحياة لمزيج الإنتاج السويسري ولمزيج الموردين القائم على ضمانات المنشأ (HKN، 54.7 g CO2-eq/kWh) ولمزيج الاستهلاك لعام 2018."
+        }
+      }
     }
   ],
   "values": [
@@ -412,12 +862,64 @@
     {
       "name": "Title PV in Switzerland",
       "type": "phrase_title",
-      "description": "page title: the phrase PV in Switzerland with its from, verb and to"
+      "description": "page title: the phrase PV in Switzerland with its from, verb and to",
+      "translations": {
+        "de": {
+          "name": "Titel PV in der Schweiz",
+          "description": "Seitentitel: die Phrase PV in der Schweiz mit ihrer Ausgangsphrase, ihrem Verb und ihrer Zielphrase"
+        },
+        "it": {
+          "name": "titolo PV in Svizzera",
+          "description": "titolo della pagina: la frase PV in Svizzera con la sua frase di partenza, il suo verbo e la sua frase di arrivo"
+        },
+        "fr": {
+          "name": "titre PV en Suisse",
+          "description": "titre de la page : la phrase PV en Suisse avec sa phrase de départ, son verbe et sa phrase d'arrivée"
+        },
+        "es": {
+          "name": "título PV en Suiza",
+          "description": "título de la página: la frase PV en Suiza con su frase de origen, su verbo y su frase de destino"
+        },
+        "zh": {
+          "name": "瑞士PV标题",
+          "description": "页面标题：短语“瑞士PV”及其起始短语、动词和目标短语"
+        },
+        "ar": {
+          "name": "عنوان PV في سويسرا",
+          "description": "عنوان الصفحة: العبارة PV في سويسرا مع عبارة البداية والفعل وعبارة النهاية الخاصة بها"
+        }
+      }
     },
     {
       "name": "table PV in Switzerland emission comparison",
       "type": "table_with_related_columns",
-      "description": "the values of PV in Switzerland as a table with the column 'consumption mix' for the comparison without and the column 'displacement mix' for the comparison with the FfE displacement concept; one row per remaining phrase combination, e.g. the avoided emission"
+      "description": "the values of PV in Switzerland as a table with the column 'consumption mix' for the comparison without and the column 'displacement mix' for the comparison with the FfE displacement concept; one row per remaining phrase combination, e.g. the avoided emission",
+      "translations": {
+        "de": {
+          "name": "Tabelle Emissionsvergleich PV in der Schweiz",
+          "description": "die Werte von PV in der Schweiz als Tabelle mit der Spalte „Verbrauchermix“ für den Vergleich ohne und der Spalte „Verdrängungsmix“ für den Vergleich mit dem FfE-Verdrängungskonzept; eine Zeile pro verbleibender Phrasenkombination, z. B. die vermiedene Emission"
+        },
+        "it": {
+          "name": "tabella confronto delle emissioni PV in Svizzera",
+          "description": "i valori di PV in Svizzera come tabella con la colonna «mix di consumo» per il confronto senza e la colonna «mix di spiazzamento» per il confronto con il concetto di spiazzamento FfE; una riga per ogni combinazione di frasi rimanente, ad es. l'emissione evitata"
+        },
+        "fr": {
+          "name": "tableau comparaison des émissions PV en Suisse",
+          "description": "les valeurs de PV en Suisse sous forme de tableau avec la colonne « mix de consommation » pour la comparaison sans et la colonne « mix d'éviction » pour la comparaison avec le concept d'éviction FfE ; une ligne par combinaison de phrases restante, p. ex. l'émission évitée"
+        },
+        "es": {
+          "name": "tabla comparación de emisiones PV en Suiza",
+          "description": "los valores de PV en Suiza como tabla con la columna «mix de consumo» para la comparación sin y la columna «mix de desplazamiento» para la comparación con el concepto de desplazamiento de FfE; una fila por cada combinación de frases restante, p. ej. la emisión evitada"
+        },
+        "zh": {
+          "name": "瑞士PV排放比较表",
+          "description": "以表格显示瑞士PV的值，其中“电力消费结构”列用于不采用 FfE 替代概念的比较，“被替代电力结构”列用于采用该概念的比较；每个剩余的短语组合一行，例如避免的排放量"
+        },
+        "ar": {
+          "name": "جدول مقارنة انبعاثات PV في سويسرا",
+          "description": "قيم PV في سويسرا في جدول يضم العمود «مزيج الاستهلاك» للمقارنة من دون مفهوم الإزاحة لدى FfE والعمود «مزيج الإزاحة» للمقارنة معه؛ صف واحد لكل تركيبة متبقية من العبارات، مثل الانبعاث المتجنَّب"
+        }
+      }
     }
   ],
   "views": [
@@ -434,7 +936,33 @@
           "position": "2",
           "name": "table PV in Switzerland emission comparison"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Emissionsvergleich PV in der Schweiz",
+          "description": "der Klimanutzen von Photovoltaikstrom in der Schweiz mit und ohne das Verdrängungskonzept"
+        },
+        "it": {
+          "name": "confronto delle emissioni PV in Svizzera",
+          "description": "il beneficio climatico dell'elettricità fotovoltaica in Svizzera con e senza il concetto di spiazzamento"
+        },
+        "fr": {
+          "name": "comparaison des émissions PV en Suisse",
+          "description": "le bénéfice climatique de l'électricité photovoltaïque en Suisse avec et sans le concept d'éviction"
+        },
+        "es": {
+          "name": "comparación de emisiones PV en Suiza",
+          "description": "el beneficio climático de la electricidad fotovoltaica en Suiza con y sin el concepto de desplazamiento"
+        },
+        "zh": {
+          "name": "瑞士PV排放比较",
+          "description": "采用和不采用替代概念时瑞士光伏电力的气候效益"
+        },
+        "ar": {
+          "name": "مقارنة انبعاثات PV في سويسرا",
+          "description": "الفائدة المناخية للكهرباء الكهروضوئية في سويسرا مع مفهوم الإزاحة ومن دونه"
+        }
+      }
     }
   ],
   "view-validation": [

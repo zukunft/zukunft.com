@@ -91,6 +91,26 @@ the review of the uncommitted changes, item 1: the snapshots of triple 1
 - the three snapshots are written again by the next run with one row; the item of `pending_prio_2.md` moves to task 1
   of `pending.md` as done
 
+### Follow-up request of 2026-12-13 (the update test that cannot fail)
+
+the review of the uncommitted changes, item 2: because each update call carries the create of its function,
+`sql_update_in_order` replaces a call by a statement with the same content, so its positive and its negative test
+assert the same and would pass also with `return $upd_calls;`, and no unit test fails if `update` executes the create
+statements before the calls again; then "fix item 1 and 2 and add the smaller issues to pending_prio_2"
+
+- `update` executes only the calls of all objects, because each call creates its sql function while the connection
+  has not yet prepared it (`sql_db::exe_postgres`); so the update no longer needs `sql_update_in_order` and the read of
+  the functions of the database (`db_functions`), which are removed from it; `with_functions_created` stays for the
+  insert
+- with it the progress of the preparation starts and ends with the number of the sql functions, and the first object
+  of a missing function is checked once, so that its problem is reported once (smaller review item 5)
+- tests first in `unit/word_list_tests.php`, of what `update` relies on: each changed word once by its call in the
+  order of the list, and the call of the first word creates the missing function (positive); a word without a change
+  gets no call (negative); that the call of an insert creates no function is the negative of `view_list_tests`
+  ("... and the Calculator only calls its function")
+- that `update` itself writes each object once is checked by the snapshots of triple 1 of the next run, which then
+  list `added view id` once (the committed snapshots still list it twice)
+
 ## Expected changes
 
 | # | change | files | result |
@@ -121,6 +141,9 @@ the review of the uncommitted changes, item 1: the snapshots of triple 1
 | `src/test/php/unit/word_list_tests.php` (update of the database) | — | the update in the order of the list with and without functions | follow-up, tests first |
 | `docs/llm/pending_prio_2.md`, `docs/llm/pending.md` (task 1) | the double update as a gap of prio 2 | done in task 1 | follow-up |
 | `src/test/php/unit/word_list_tests.php` (update of the database) | "... and only the first word creates the function", "... and no word creates a function" | removed; each word once in the order of the list is still asserted with and without functions | the first run failed: unlike `sandbox::sql_insert`, `sandbox::sql_update_switch` and `sql_delete` ignore `CALL_AND_PAR_ONLY`, so each update statement carries the create of its function, which `sql_db::exe_postgres` runs only while the function is not yet prepared (`has_query`); the code is right, the delete list even needs it, because it has no create step of its own; the test had assumed the insert |
+| `src/test/php/unit/word_list_tests.php` (update of the database) | each word once by `sql_update_in_order` with and without functions | each changed word once by its call, and its call creates the missing function; a word without a change gets no call | follow-up of 2026-12-13, tests first: the test could not fail |
+| `src/main/php/cfg/sandbox/sandbox_list_named.php` (`update`, `sql_update_in_order` removed) | the list of `sql_update_in_order` after the read of the functions of the database | the calls of all objects | follow-up of 2026-12-13: each update call creates its function, so the replacement had no effect |
+| `docs/llm/pending_prio_2.md` | — | the create statement that `with_functions_created` drops without a report and its missing test | follow-up of 2026-12-13, the smaller review items, coding.md rule 3 |
 
 ### Lessons learned
 
@@ -132,3 +155,7 @@ the review of the uncommitted changes, item 1: the snapshots of triple 1
   harmless; "the order of the updates gives no id" was true, but the same structure also wrote one object twice
 - a test of a counterpart checks what the counterpart builds, not what the original builds: a call statement of an
   insert has no sql, but one of an update or a delete has the create of its function
+- follow-up: before a counterpart gets the structure of the original, check that the reason of the structure exists
+  there too; the insert needs the create statement at the place of the first call, because its call has no create,
+  but the update call has it, so only the double execution was the defect of the update
+- a positive and a negative test that assert the same value show that the tested code has no effect

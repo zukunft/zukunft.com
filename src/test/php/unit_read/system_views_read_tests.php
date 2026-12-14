@@ -54,6 +54,7 @@ include_once html_paths::EXECUTE . 'calculator_definition_report.php';
 include_once html_paths::EXECUTE . 'system_page.php';
 include_once html_paths::PHRASE . 'phrase_data.php';
 include_once html_paths::HTML . 'pinned_pages.php';
+include_once html_paths::HTML . 'styles.php';
 include_once paths::SHARED_TYPES . 'api_type_list.php';
 include_once paths::SHARED . 'json_fields.php';
 include_once test_paths::UTILS . 'headless_browser.php';
@@ -81,6 +82,7 @@ use Zukunft\ZukunftCom\main\php\web\frontend;
 use Zukunft\ZukunftCom\main\php\web\helper\data_object as data_object_ui;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
 use Zukunft\ZukunftCom\main\php\web\html\pinned_pages;
+use Zukunft\ZukunftCom\main\php\web\html\styles;
 use Zukunft\ZukunftCom\main\php\shared\const\components;
 use Zukunft\ZukunftCom\main\php\shared\const\refs;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
@@ -128,14 +130,20 @@ class system_views_read_tests
     // two cells of the sensitivity table of the Swiss NPP vote: the levelised cost without the reserve and the change
     // of the average electricity cost in Rp/kWh incl. the reserve, of the construction cost and the cost of capital of
     // the inputs (8'826 CHF/kW, 5 %) and of 5'000 CHF/kW at 3 %
-    const string NPP_SENSITIVITY_INPUT_CELL = '114 (+0.27)';
-    const string NPP_SENSITIVITY_OTHER_CELL = '66 (-0.50)';
+    const string NPP_SENSITIVITY_INPUT_CELL = '114 (+0.18)';
+    const string NPP_SENSITIVITY_OTHER_CELL = '66 (-0.59)';
     // the change of the average electricity cost of the inputs in the text of the verdict undecided of the Swiss NPP
-    // vote, just within the threshold of 0.3 Rp/kWh, so the BAK base case is at the border of undecided and no
-    const string NPP_VERDICT_TEXT = 'The difference of 0.27 Rp/kWh is within your threshold of 0.30 Rp/kWh';
+    // vote, within the threshold of 0.3 Rp/kWh
+    const string NPP_VERDICT_TEXT = 'The difference of 0.18 Rp/kWh is within your threshold of 0.30 Rp/kWh';
+    // the system cost of the renewable alternative of the Swiss NPP vote as the sum of its four parts in CHF/MWh, and
+    // the first part, the battery, whose 9 must stay a field (log 2026-12-13_npp_system_cost_split.md)
+    const string NPP_SYSTEM_COST_SUM = '25.6';
+    const string NPP_SYSTEM_COST_PART = '9';
     // the verdict items of the Swiss NPP vote (html_page_diff::add_verdict_items)
     const string NPP_VERDICT_YES = html_page_diff::KIND_VERDICT . ': Yes - under your assumptions a new plant lowers the cost';
     const string NPP_VERDICT_UNDECIDED = html_page_diff::KIND_VERDICT . ': Undecided on cost - decide on the other arguments';
+    // the case of npp_ch_vote_sensitivity_cases.js that presses the base case after the optimistic preset
+    const string NPP_CASE_OPTIMISTIC_THEN_BASE = 'optimistic_then_base';
     // the fixed time of the editor pdf of the Swiss NPP vote, so that the same data gives the same file
     const string NPP_PDF_TIME = '2026-12-01 12:00';
     // the element of use_case_cases.js with the result of a case as json and its two fields
@@ -289,6 +297,7 @@ class system_views_read_tests
         $this->run_npp_ch_vote_cases($t);
         $this->run_npp_ch_vote_editor($t);
         $this->run_npp_sensitivity($t);
+        $this->run_npp_system_cost($t);
         $this->run_npp_ch_vote_pdf($t);
         $this->run_recalc_times($t);
         $this->run_global_warming_solutions_csv($t);
@@ -1709,7 +1718,7 @@ class system_views_read_tests
                 $page_rows[$case] = $this->row_items($page_items);
                 $page_cases[$case] = $page_items;
             }
-            // the optimistic preset is on the yes side of the scale and the BAK base case just within the threshold
+            // the optimistic preset is on the yes side of the scale and the BAK base case within the threshold
             // (NPP_VERDICT_TEXT)
             $test_name = 'the optimistic preset of the NPP vote says yes';
             $t->assert_key_exists($test_name, self::NPP_VERDICT_YES, $page_cases[test_files::NPP_CASE_OPTIMISTIC]);
@@ -1729,6 +1738,12 @@ class system_views_read_tests
             $test_name = '... but the base case changes none of them';
             $base = $this->differing_items($unchanged, $page_rows[test_files::NPP_CASE_BASE]);
             $t->assert($test_name, $base, []);
+            // negative: e.g. the system cost of the group behind the optimistic preset, which no other preset sets
+            $test_name = '... also after the optimistic preset';
+            $reset_html = $this->page_case($brw, $page, self::NPP_CASE_OPTIMISTIC_THEN_BASE)[self::CASE_PAGE];
+            $reset_rows = $this->row_items($hpd->page_items($reset_html));
+            $reset = $this->differing_items($unchanged, $reset_rows);
+            $t->assert($test_name, $reset, []);
             unlink($sample);
             unlink($page);
         }
@@ -1865,6 +1880,32 @@ class system_views_read_tests
         // a placeholder is empty if its number is ambiguous or hidden by a value, which the page reports as a warning
         $test_name = 'the page of the phrase data walk reports no problem';
         $t->assert($test_name, $msg->text(), '');
+    }
+
+    /**
+     * the system cost of the renewable alternative of the Swiss NPP vote is the sum of its four parts, so the input
+     * panel of the server shows it as a read only number and each part as a field
+     * (log 2026-12-13_npp_system_cost_split.md)
+     *
+     * @param test_cleanup $t the test environment with the test users
+     * @return void
+     */
+    function run_npp_system_cost(test_cleanup $t): void
+    {
+        $msg = new user_message();
+        $trp = new triple_ui();
+        $trp->load_by_name(triple_names::NEW_NPP_VOTE, $msg);
+        $json = new phrase_data_ui()->load_from_walk($trp->phrase(), $msg);
+        $dto = new calculator_definition_report()->page_cache($json, $msg);
+        $dbo = $dto->phr_lst->get_by_name(triple_names::NEW_NPP_VOTE, $msg)?->obj();
+        $html = new system_page()->calculator_input($dbo, $msg, $dto, '', '', []);
+        // the start of a read only number, which the server writes as a div of its own e.g. <div class="ro">25.6
+        $read_only = '<' . html_base::DIV . ' ' . html_base::CLASS_HTML . '="' . styles::INPUT_READ_ONLY . '">';
+        $test_name = 'the NPP vote page shows the system cost as the sum of its parts that the user cannot change';
+        $t->assert_text_contains($test_name, $html, $read_only . self::NPP_SYSTEM_COST_SUM);
+        // negative: e.g. the battery, which the user changes like the other inputs
+        $test_name = '... but each part of it is a field';
+        $t->assert_text_not_contains($test_name, $html, $read_only . self::NPP_SYSTEM_COST_PART);
     }
 
     /**

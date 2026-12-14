@@ -1471,6 +1471,18 @@ class use_case_ui_tests
         $ro_two_html = $page->calculator_input($zh_city, $msg, $dto_ro_res, $form, views::CALCULATOR, []);
         $ro_two_number = $this->read_only_number($ro_two_html);
         $t->assert($test_name, $ro_two_number, '');
+        // the result before a value of the phrase, which may belong to another context of the data e.g. the value of
+        // the system cost of the BAK chain on the NPP vote page, which no result of the page uses
+        $test_name = 'a read only field shows the one result of its phrase also if the phrase has a value';
+        $dto_ro_both = clone $dto_fld;
+        $dto_ro_both->set_result_list($ro_res_lst);
+        $ro_both_html = $page->calculator_input($zh_city, $msg, $dto_ro_both, $form, views::CALCULATOR, []);
+        $t->assert($test_name, $this->read_only_number($ro_both_html), '1');
+        // negative: without the one result the field shows the value, as without a result
+        $test_name = '... but the value if two results have its phrase';
+        $dto_ro_both->set_result_list($ro_two_lst);
+        $ro_val_html = $page->calculator_input($zh_city, $msg, $dto_ro_both, $form, views::CALCULATOR, []);
+        $t->assert($test_name, $this->read_only_number($ro_val_html), $ro_number);
         $test_name = 'a checkbox sends 0 by its hidden field if it is unchecked';
         $chk_name = url_var::NUMERIC_VALUE . $dto_fld->phr_lst->get_by_name(word_names::YEAR_2019, $msg)->id();
         $chk_html = $html->input_checkbox($chk_name, true, $form);
@@ -2201,6 +2213,26 @@ class use_case_ui_tests
         // negative: a phrase selector selects a phrase and is never saved as a number
         $test_name = '... but no save vars of a phrase selector';
         $t->assert_key_not_exists($test_name, ui_list::CALC_FIELD_SAVE, $canton_fld);
+        // a read only field sets no number and saves none, so the script data has no field of it, also if its phrase
+        // has a value e.g. the system cost of the NPP vote page, whose value of 20 belongs to the BAK chain of the data;
+        // both calculators without the assumption of the inhabitants, whose number field has the same key
+        $test_name = '... and the field of the inhabitants as a number input';
+        $asm_lst = new phrase_list_ui();
+        $asm_lst->add_phrase($dto_in->phr_lst->get_by_name(triple_names::CALC_ZH_ASSUMPTION_INHABITANTS, $msg));
+        $num_lst = clone $dto_in->phr_lst;
+        $num_lst->remove($asm_lst);
+        $num_calc = new calculator($num_lst->get_by_name(triple_names::CITY_ZH_NAME, $msg), $num_lst);
+        $num_script = new ui_list()->calculator_script($num_calc, $zh_city, $js_lst, $dto_res, $msg);
+        $num_plan = json_decode($lib->str_left_of($lib->str_right_of($num_script, ui_list::CALC_DATA_ID . '">'), '</script>'), true);
+        $t->assert_key_exists($test_name, $inh_name, $num_plan[ui_list::CALC_FIELDS] ?? []);
+        // negative: the same input read only
+        $test_name = '... but no field of the inhabitants as a read only input';
+        $ro_lst = clone $dto_fld->phr_lst;
+        $ro_lst->remove($asm_lst);
+        $ro_calc = new calculator($ro_lst->get_by_name(triple_names::CITY_ZH_NAME, $msg), $ro_lst);
+        $ro_script = new ui_list()->calculator_script($ro_calc, $zh_city, $js_lst, $dto_res, $msg);
+        $ro_plan = json_decode($lib->str_left_of($lib->str_right_of($ro_script, ui_list::CALC_DATA_ID . '">'), '</script>'), true);
+        $t->assert_key_not_exists($test_name, $inh_name, $ro_plan[ui_list::CALC_FIELDS] ?? []);
         // negative: the browser reads only the numbers that a result, an input or a cell uses, so a
         // value of the request cache that the page does not use e.g. a value of a related phrase
         // that another test has added is not written into the page and the page does not change

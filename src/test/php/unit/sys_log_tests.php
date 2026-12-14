@@ -304,9 +304,12 @@ class sys_log_tests
         // negative: e.g. the function of the import of the system configuration
         $test_name = '... but a log entry of a preloaded function keeps it';
         $slg = new sys_log();
-        $slg->set_function_by_name(sys_log_functions::IMPORT_BASE_CONFIG_NAME, $msg);
+        $is_fnc_ok = $slg->set_function_by_name(sys_log_functions::IMPORT_BASE_CONFIG_NAME, $msg);
         $fnc_id = $sys->typ_lst->sys_log_fnc->id(sys_log_functions::IMPORT_BASE_CONFIG);
         $t->assert($test_name, $slg->function_id, $fnc_id);
+        // negative: only the failed save of a new function is reported, which needs a database (pending_prio_2.md)
+        $test_name = '... and reports no problem';
+        $t->assert_true($test_name, $is_fnc_ok);
 
 
         $t->subheader($ts . 'api');

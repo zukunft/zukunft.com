@@ -3933,10 +3933,12 @@ class ui_list extends ui_base
     ): string
     {
         $html = new html_base();
-        $val = $this->calculator_value($phr, $dbo, $dto, $msg);
-        // a number that the page calculates e.g. the target weight of the parent as what the children leave
+        // a number that the page calculates e.g. the target weight of the parent as what the children leave, before a
+        // value of the phrase, which may belong to another context of the data e.g. the system cost of the BAK chain
+        // on the NPP vote page
+        $val = $this->calculator_read_only_result($phr, $dto, $msg);
         if ($val == null) {
-            $val = $this->calculator_read_only_result($phr, $dto, $msg);
+            $val = $this->calculator_value($phr, $dbo, $dto, $msg);
         }
         $number = $val == null ? '' : $this->calculator_rough_text($val, $msg, 1);
         $text = $html->esc($calc->label($item));
@@ -7053,7 +7055,7 @@ class ui_list extends ui_base
     /**
      * the number and the format of each input and assumption field, so that a page that the script
      * builds shows and saves each field like the page of the server (see calculator_number and
-     * calculator_selector)
+     * calculator_selector); none of a read only field, which shows a number but sets none
      *
      * @param calculator $calc the calculator reader of the page
      * @param word|triple $dbo the phrase of the page
@@ -7068,7 +7070,8 @@ class ui_list extends ui_base
             $phr = $calc->item_phrase($item);
             $val = null;
             $unit_vals = [];
-            if ($phr != null) {
+            // a read only field sets no number and saves none (see calculator_read_only)
+            if ($phr != null and !$calc->has_flag($item, triples::CALCULATOR_READ_ONLY)) {
                 $val = $this->calculator_field_value($calc, $phr, $dbo, $dto, $msg);
                 $unit_vals = $this->calculator_unit_values($phr, $dbo, $dto, $msg);
             }

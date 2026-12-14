@@ -344,6 +344,8 @@ class triple_names
     const string CALC_ZH_INPUTS = 'Zurich inputs';
     const string CALC_ZH_INPUT_INHABITANTS = 'Zurich input inhabitants';
     const string CALC_ZH_INPUT_CANTON = 'Zurich input canton';
+    // the only assumption of Zurich, which has the phrase of an input (test_triples::calculator_zh_input)
+    const string CALC_ZH_ASSUMPTION_INHABITANTS = 'Zurich assumption inhabitants';
     const string CALC_ZH_INPUT_YEAR = 'Zurich input 2019';
     const string CALC_ZH_ROW_BE = 'Zurich row Bern';
     const string CALC_ZH_ROW_INHABITANTS = 'Zurich row inhabitants';

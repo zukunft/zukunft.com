@@ -8,56 +8,56 @@ browser: firefox, timer resolution: 0.02 ms
 
 | | sample | generated page |
 |---|---:|---:|
-| html size (kB) | 108 | 622 |
-| load until the test script (ms) | 21.00 | 57.86 |
-| - calc page build (ms) |  | 27.36 |
-| test call of the page load (ms) | 35.84 | 69.48 |
-| test call of the edits (ms) | 359.79 | 410.96 |
-| test call of the parts of an edit (ms) | 82.24 | 147.94 |
+| html size (kB) | 113 | 664 |
+| load until the test script (ms) | 44.30 | 75.96 |
+| - calc page build (ms) |  | 35.80 |
+| test call of the page load (ms) | 62.87 | 90.50 |
+| test call of the edits (ms) | 385.97 | 445.81 |
+| test call of the parts of an edit (ms) | 74.85 | 197.25 |
 | fields measured | 10 | 10 |
-| fields not measured | 24 | 24 |
+| fields not measured | 27 | 27 |
 
 ## Time of an edit (10 fields of both pages)
 
 | field | sample (ms) | generated page (ms) | generated / sample |
 |---|---:|---:|---:|
-| Cost of capital (WACC, real) | 0.95 | 8.65 | 9.1 |
-| Construction cost (overnight) | 0.86 | 8.01 | 9.3 |
-| Construction time | 0.92 | 7.47 | 8.1 |
-| Winter share of nuclear output | 0.79 | 7.36 | 9.3 |
-| Operating cost incl. fuel, decommissioning, waste | 0.78 | 7.13 | 9.1 |
-| Capacity factor | 0.86 | 7.04 | 8.2 |
-| Economic lifetime | 0.86 | 6.91 | 8.0 |
-| Electricity demand 2050 | 0.78 | 6.89 | 8.9 |
-| Interest-during-construction factor | 0.83 | 6.77 | 8.1 |
-| Winter share of the renewable alternative | 0.81 | 5.77 | 7.1 |
-| mean | 0.84 | 7.20 | 8.5 |
+| Winter share of the renewable alternative | 0.89 | 13.42 | 15.2 |
+| Winter share of nuclear output | 1.01 | 13.35 | 13.2 |
+| Electricity demand 2050 | 1.26 | 13.29 | 10.5 |
+| Interest-during-construction factor | 1.21 | 11.55 | 9.6 |
+| Operating cost incl. fuel, decommissioning, waste | 0.90 | 9.23 | 10.2 |
+| Construction cost (overnight) | 1.47 | 8.50 | 5.8 |
+| Cost of capital (WACC, real) | 1.73 | 7.69 | 4.4 |
+| Economic lifetime | 1.03 | 7.67 | 7.4 |
+| Capacity factor | 1.02 | 7.66 | 7.5 |
+| Construction time | 1.11 | 7.31 | 6.6 |
+| mean | 1.16 | 9.97 | 8.6 |
 
-## Most time consuming parts of the generated page by an edit of Cost of capital (WACC, real)
+## Most time consuming parts of the generated page by an edit of Winter share of the renewable alternative
 
 The steps that the page measures, each with the parts that it calls (4):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| calc result panel | step | 2.00 | 11.14 |
-| calc recalculate | step | 2.00 | 1.37 |
-| calc read only fields | step | 2.00 | 0.40 |
-| calc warnings | step | 2.00 | 0.06 |
+| calc result panel | step | 2.00 | 11.34 |
+| calc recalculate | step | 2.00 | 1.52 |
+| calc read only fields | step | 2.00 | 0.88 |
+| calc warnings | step | 2.00 | 0.08 |
 
-The functions and the html by their own time without the functions that they call (10 of 118):
+The functions and the html by their own time without the functions that they call (10 of 125):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| property | function | 3284.00 | 0.89 |
-| lowerChemicalDigits | function | 2.00 | 0.85 |
-| sorted | function | 944.00 | 0.83 |
-| set outerHTML | html | 2.00 | 0.73 |
-| unitOf | function | 364.00 | 0.53 |
-| isPercent | function | 2021.00 | 0.53 |
-| resultTable | function | 2.00 | 0.49 |
-| hasFlag | function | 606.00 | 0.46 |
-| hasType | function | 4855.00 | 0.45 |
-| symbolOf | function | 982.00 | 0.39 |
+| set outerHTML | html | 4.00 | 1.22 |
+| lowerChemicalDigits | function | 2.00 | 0.88 |
+| sorted | function | 952.00 | 0.84 |
+| property | function | 3318.00 | 0.72 |
+| unitOf | function | 370.00 | 0.58 |
+| allKinds | function | 48.00 | 0.58 |
+| hasType | function | 4896.00 | 0.46 |
+| calculated | function | 148.00 | 0.46 |
+| hasFlag | function | 614.00 | 0.42 |
+| subItems | function | 904.00 | 0.42 |
 
 ## Most time consuming parts of the sample by an edit of Cost of capital (WACC, real)
 
@@ -65,6 +65,6 @@ The functions and the html by their own time without the functions that they cal
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| set innerHTML | html | 29.00 | 0.10 |
+| set innerHTML | html | 30.00 | 0.11 |
 
 ## Measured fields of only one page (0)

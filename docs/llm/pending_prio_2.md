@@ -1,5 +1,31 @@
 # pending prio 2
 
+## new ch npp
+
+add the costs for the power network adjustments to the new_ch_npp calculator and add a few sample calculators based on concrete location what the additional network cost are and based on these samples estimate an average
+
+add the option to calculate for 99%, 99.5% 99.9% or 100% garantied supply
+
+the gaps of the split of the system cost into battery, pumped storage, power-to-x and other (log
+`docs/llm/log/2026-12-13_npp_system_cost_split.md`), each part an `assumed` default until a source fits:
+- no study gives the parts per MWh of wind and PV for Switzerland: battery, pumped storage and the backup plants come
+  from a European model with 88 % wind and PV (Schlachtberger et al. 2017), the grid from the OECD NEA at 50 %; a
+  Swiss source, e.g. the two storage papers of the Forum Energiespeicher Schweiz, which the research could not read
+  (the site blocks automated access), would replace them
+- the pumped storage of 0.3 CHF/MWh is the cost of the existing plants of the model, while the BFE energy
+  perspectives 2050+ pump 8.5 TWh in 2050 (ZERO Basis, table 13); a cost per MWh shifted of the Swiss plants is missing
+- the backup plants of power-to-x partly overlap the security value of the new plant, and its hydrogen storage
+  (5.7 CHF/MWh in the model) is left out because of the winter trade: one of the two terms should name the overlap
+- the grid stays in the other part until the network cost above is added
+- the server page shows the read only system cost of its stored result, which `calculator.js` does not calculate again
+  when the user changes a part (the read only number has no html id of its result, `ui_list::calculator_read_only`),
+  while the page of `calculator_json.js` draws it again (`redrawReadOnlyFields`); the same for the parent of the
+  portfolio split and the trailing EPS of the ABB page
+- the sources of a page in the order of their first use take the value of the phrase of a read only field, also if the
+  field shows the result (`ui_list::calculator_source_ids` with `calculator_value`, `calculator_json.js` `sourceNames`
+  with `fieldEntry`), so a source that only such a value has would get a number that no field cites; no page shows it
+  yet: the value of 20 of the system cost has the source OECD NEA, which seven hints of the NPP page cite
+
 ## the changes of config.yaml in the database of an existing pod
 
 `update-program` and `upgrade-database` of `script/server_admin.sh` should check `config.yaml` for changes and apply
@@ -266,6 +292,40 @@ caller in `src/main`, and with them `get_system_user`, `set_fallback_users`, `us
 system users and `load_system_users`, which never had a caller. Question to the developer: remove them, or load the
 system users at the start of the backend for a later use? `set_fallback_users` no longer hides a missing load in a
 local test, because nothing calls it.
+
+## the failed save of a new log function
+
+Found by the review of 2026-12-13 (log `2026-12-12_log_function_user.md`):
+
+- `sys_log::set_function_by_name` merges the problem of a failed save into the message of the log writer, but
+  `log_msg` creates that message locally and never reports it, so the reason reaches nobody, as before the log; the
+  entry then gets the fallback function "no function name detected", whose description in `sys_log_functions.csv`
+  says that the name was missing, although it was known and is lost from the entry. Next step: the entry keeps the
+  function name, e.g. at the start of its description, so that the admin sees which function could not be added.
+- `unit/sys_log_tests.php` ("the function of a log entry"): no test reaches the fallback branch and the merge of the
+  failed save, because both need a save that fails and so a database; "a log entry whose function cannot be added gets
+  the fallback function" only asserts that `default_id()` is greater than zero, so its name claims more than it
+  checks; `$msg->reset()` is missing after the last assert, and the test users and the new function are created
+  before the first `$test_name`. Next step: a write test with a save that fails, e.g. a name that the database
+  refuses, with the fallback function and the reported problem (positive) and an added function (negative).
+
+## the create statement that `with_functions_created` drops
+
+`sql_par_list::with_functions_created`, which the insert of a list uses (`sandbox_list_named::sql_insert_in_order`),
+keeps a create statement that finds no call of the same function and the same object in `$create_by_func` and drops
+it without a report; the function is then never created and each call of it fails with a database error far from the
+cause (coding.md: an unexpected fall-through calls `log_err`). The function has no own unit test, only the one of
+`sql_insert_in_order` in `view_list_tests`, so the branch of another object with the same function is never tested.
+Next step: tests first, a create statement without its call is reported (positive) and one with its call is not
+(negative); then a `log_err` for each create statement that is left. Found by the review of 2026-12-13.
+
+## the TODO of the source "my estimates"
+
+`system_object::no_source_id` has the new `TODO Prio 1 use the user of $msg ...` above its description, with the typo
+"funktion", while the code below it uses the virtual system user `user::system()` (log
+`2026-12-12_log_function_user.md`); the source is read by its code id, so its id is the same for every user and the
+cached `no_src_id` holds for every user of the request. Question to the developer: keep the virtual system user and
+drop the TODO, or use the user of `$msg`? Found by the review of 2026-12-13.
 
 ## the routines of mariadb
 
@@ -693,6 +753,22 @@ the import files of `src/main/resources/messages` get their translations in de, 
 - the descriptions of the values (about 3,800), because a value has no `translations` in the json and its user table
   has no language; a translated value description needs the language in the key of the user value tables
 
+### the keywords that a script finds by their English name
+
+the names of `calculator_keywords.json`, `process_catch_fields.json` and `csv_keywords.json` have an entry with the
+unchanged English name in every main language (decision 1 of `docs/llm/log/2026-12-13_data_translation_T4.md`),
+because the process catch page compares the field type with the English const in the names that the api sends in the
+language of the page (`ui_list::field_type`, `add_field_definitions`, `has_field_value_phrases`), so a German name
+would hide the input fields; once these scripts compare the code id like `phrase_list::chart_definitions`, which
+needs the code id of a triple ("code id of a triple"), the keywords get real translations, with a test of the
+process catch page in German as the positive and the English page as the negative
+
+to check with the same structure (found by the lead of wave T4, not tested): `ui_list` compares a phrase with
+`words::VALUE_MARKERS` ("assumed", "confidence" and the two variance triples) and `words::EXPECTED` by the name;
+wave T1 translated "assumed", "confidence" and "expected" (`solution_prio.json`), and `phrase_data::FIXED_NAMES`
+keeps "confidence", "converted" and "expected" in English, but not "assumed" and the variance triples, so a German
+page with an assumed value may show "angenommen" as a phrase where the English page shows a marker
+
 ### English texts of the system data that the translation found wrong
 
 found by the agents of wave T1 and translated as written; a change of an English text changes the api fixtures that
@@ -810,6 +886,140 @@ another name (log `docs/llm/log/2026-12-11_data_translation_T3.md`):
 - the EU titles of the source "EU 2024" and the UN titles of "UN Statistical Commission 2025" are written from memory
 - source descriptions that are only a citation stay in English (as in T2), but the health agent translated the titles
   of its 17 sources
+
+### English texts and objects of wave T4 that the translation found wrong
+
+found by the agents of wave T4 (log `docs/llm/log/2026-12-13_data_translation_T4.md`) and translated as written:
+- one English word with two meanings, so the description of the last declaration fits only one use: "cell" (a
+  calculator table cell, with the living cell of `biology.json`), "origin" (the country of origin of
+  `cbam_calculator.json`, with the coordinate origin of `conformity_mri_berns.json`), "post" ("after" in
+  `conformity_mri_berns.json`, a forum post in the forum files), "interaction" (the ANOVA effect) and "page" (a
+  journal page number) for their table editor use in `editor_views.json`
+- two spellings as two objects: "polarisation" (`theses_complex_simple.json`) and "polarization" (`populism.json`),
+  "life cycle" (the PV files) and "lifecycle" (`problem_proprietary_software_solutions.json`)
+- "mayor" for "major" in the tier names e.g. "mayor column (system)" and "mayor chart type (system)", also in the
+  code ids (`triples::SYSTEM_CHART_TYPE_MAYOR_CODE_ID`), while the description of "level table column (system)"
+  writes "major"
+- grammar: "calculator row group" ("a row has with filters"), "calculator copy" (the number of the verbs),
+  "calculator repeat" ("the phrases that is a the item phrase"), "calculator alternative order" ("the operand
+  prior"), "main column (system)" and "minor column (system)" (without "is"), "csv (system)" ("written once per
+  phrases"), "csv kind" ("is a it"), "example zinc coating" ("zinc is no CBAM good"), the source "GLEC Framework"
+  ("an order of magnitude after it")
+- facts: the UPC "is an EAN with a leading zero" (`unique_keys.json`; the EAN is the UPC with a leading zero), the
+  source "Tsfati misinformation review 2023" cites Ognyanova et al., the doi of "Nieuwenhuis inequality trust 2017" is
+  of 2018, "zeit.de zukunftcom post 2026-06-20" says 19 June 2026, "Die Zeit" keeps the Wikipedia markers "[3][4]",
+  "total exposure hours formula" describes a person while its triple counts the hours of the overstimulated mouse,
+  "Hall-Heroult" without the accent of Héroult, "tonne CO2e" in a CBAM source next to "CO2-eq" in the rest of the file
+- structure: "calculator colour" is the only calculator keyword triple without a code id; "mean disparity angle" is
+  "kind of" "same" and "run trial count" is "kind of" "stimulus"; "smoothing kernel" writes "full width" for FWHM;
+  "social conformity neurobiological mental rotation study" leaves out the "independence" of its "to"; the word
+  "Fermi" is described as the estimation problem
+
+### names of the translation of wave T4 to review
+
+chosen by the agents to avoid a clash or deliberately and correct by the check, but a native speaker may prefer
+another name (log `docs/llm/log/2026-12-13_data_translation_T4.md`):
+- the coined "process catch": de "geführte Erfassung", it "acquisizione guidata", fr "saisie guidée", es "captura
+  guiada", zh "引导式录入", ar "الإدخال الموجَّه"
+- CBAM is fr "MACF" and es "MAFC" in the names of `cbam_calculator.json`, as wave T2 translated the word "CBAM"
+- the 12 words of `editor_views.json` that the keywords are built from keep their English name (decision 4 of T4)
+- "version" zh 版本 and "edition" zh 版次; ar "نسخة" for "version", because إصدار is "publication"; zh "rotate"
+  转动 next to "rotation" 旋转
+- de "Wien (Stadt)", because "Wien" is the physicist of `physics.json`; the 17 countries of
+  `pv_yield_by_country.json` have their first translations there, before the later wave of `country-ISO-3166.json`
+- de "Fehler (Urteil)" for "error", "Schädigung" for "harm", "Evidenzgrad" for "grade", "Ursache (Kausalität)" for
+  "cause"; the source name "Berns paper" is translated as a description ("Artikel von Berns")
+- the zh plural with "（复数）": "groups" 组（复数）, "formats" 格式（复数）
+
+### English texts and objects of wave T5 that the translation found wrong
+
+found by the agents of wave T5 and translated as written (log `docs/llm/log/2026-12-13_data_translation_T5.md`):
+- `npp_ch_vote.json`: the word "cluster" has only the description of the MRI study (`conformity_mri_berns.json`),
+  while the file means the cluster risk; the "BAK base case" description says "the word" of a triple; "new NPP input
+  capacity", "new NPP input system cost" and "new NPP input security value" are named input but are "from" "new NPP
+  assumptions"; the "net zero argument label" "Net zero is reachable without" ends without its object; the "new NPP
+  sensitivity hint" says "as set on the left", which is the right side of an Arabic page
+- `zh_city.json` declares "full‑time" and "full‑time equivalent" with a non-breaking hyphen (U+2011), a second object
+  next to "full-time" and "full-time equivalent" of `npp_ch_vote.json`
+- `pv_lifetime_balance.json`: the word "discharge" has only the description of `geology.json` (a flow rate), while
+  the file means the discharge of a battery; "PV installation rows production emissions" points to "embodied
+  emission"
+- `portfolio_split_calculator.json`: the word "split" has only the description of the MRI study; the "child
+  portfolio" description says "every child portfolio is a child portfolio"; "mayor column (system)" probably means
+  "major"
+- `share_buy_sell_abb.json`: "net debt to EBITA" is modelled as EBITA per net debt, the inverse ratio, as its
+  description says; "third quarter" is the same concept as the word "Q3" of `cbam_calculator.json`
+- the words "VAT" and "GLP" are the acronyms of `ahv_vat_vote.json` and the Alpha-3 codes of the Vatican and
+  Guadeloupe in `country-ISO-3166.json`, so they keep their English name in every language (decision 7 of T5); a
+  qualifier triple per meaning (the json_structure rule for an ambiguous symbol) would let the tax take MWST, IVA,
+  TVA and the party PVL, but adds objects and shifts ids
+- more words with two meanings, whose one translation fits only one of them: "generation" is the electricity
+  generation of `npp_ch_vote.json` (Erzeugung, 发电) and the age generation of `ahv_vat_vote.json`; "share" is the
+  portion of `solution_prio.json` (Anteil, quota, quote-part) and the stock of `share_buy_sell_abb.json`, so the
+  generated names of "free cash flow per share" and "net debt per share" say portion; "child" of `base_phrases.json`
+  (bambino, niño, 儿童) next to the heirs of `portfolio_split_calculator.json` (figlio, hijo, 子女)
+- `npp_ch_vote.json`: the description of "other system cost" leaves open whether "whose curtailed energy" is the
+  overbuild or the alternative; the url of the BAK source contains "ecnoomiesuisse"; the end of the ZHAW source
+  description ("whose jobs the scenarios lose by the end of the building programme in 2030") is ambiguous
+- `pv_lifetime_balance.json`: the description of the source "Orientation yield table, 30° tilt ..." says "with 30
+  degree tilt at 30 degree tilt"
+- `portfolio_split_calculator.json`: the "portfolio split inputs import hint" says "Import the portfolio of the Spot
+  rates"; the lot size of the JPY cash is 0.01 without source, while the SIX ISO 4217 source gives JPY 0 decimals
+- `ahv_vat_vote.json`: the expenditure hint says the 53 billion CHF of 2025 are "including the pay-as-you-go
+  surplus of 1.8 billion"; the description of the source "BFS household scenarios 2025-2055" has the German word
+  "knapp" ("knapp 4.5 million in ten years", meant: just under); the source "BSV vote page 13th AHV pension" writes
+  "AHV2030", the rest of the file "AHV 2030"
+- `share_buy_sell_abb.json`: the buy and sell verdict labels say the share trades "{result:upside:0} % below its
+  target", while the upside is measured from the price (with 30 % upside the price is about 23 % below the target);
+  the label of the free cash flow growth says "over the next ten years", while the length of this stage is an input;
+  the order book argument says the revenue of 2027 is in the books "before it is sold"; the description of the "free
+  cash flow per share formula" lacks a verb ("..., times the exchange rate CHF per share"); the source of the Swiss
+  franc rate of Trading Economics links the page of Liechtenstein
+
+### names of the translation of wave T5 to review
+
+chosen by the agents to avoid a clash or deliberately and correct by the check, but a native speaker may prefer
+another name (log `docs/llm/log/2026-12-13_data_translation_T5.md`):
+- the NPP calculator: NPP is de "KKW" and the full noun in the other languages; verdict is de "Fazit"; "with" and
+  "without" of the scenarios are "mit (Szenario)", "con (scenario)", "avec (scénario)", "con (escenario)",
+  "有（情景）", "مع (سيناريو)"; zh writes the large numbers in 亿; zh "赞成结论" and "反对结论" for the verdicts yes and
+  no; ETH is it "PF" and fr "EPF" in texts
+- the AHV calculator: es takes the French and Italian acronyms of the Swiss institutions and parties, zh and ar the
+  German ones
+- the ABB share calculator: P/E is de "KGV (Kennzahl)" and fr, es "PER (ratio)", because "KGV" is a test formula and
+  "PER" the code of Peru; the texts of "EV" add the English term in brackets, e.g. "Unternehmenswert (Enterprise
+  Value)", which the English text does not have
+- the PV lifetime balance: "embodied" is de "grau (Ökobilanz)", it "grigio (LCA)", fr "gris (ACV)"
+- the portfolio split: "holding" is "Depotposition", "posizione in portafoglio", "position en portefeuille",
+  "posición en cartera"; the bond is fr "obligation (finance)", while the plain word "bond" takes the general meaning
+  (Bindung, legame, lien, vínculo, 纽带, رابطة)
+- the keyword parts of the calculator names differ slightly between the files: "section" zh 部分 (NPP) and 分区
+  (portfolio split), "row groups" ar with and without article, "detail tables" ar جداول تفصيلية and جداول التفاصيل,
+  "filter" ar مرشّح (PV lifetime) and تصفية (portfolio split); the calculator names translate the keyword parts (e.g.
+  "read only" Schreibschutz), while the keyword triples of `calculator_keywords.json` keep their English names
+  (decision 1 of T4)
+- the AHV calculator: the zh "wage" is 劳动报酬 in "field wage" and 工资 in the input name; the texts write UVEK as
+  DATEC and DETEC and "Art. 71a EnG" as "art. 71a LEne" in it and fr (also in the NPP sources)
+- the ABB share calculator: "field price" is de "Feld Preis" and fr "champ prix" (the word "price"), while the input
+  is "Eingabe Kurs" and "saisie cours"; "dividend" is zh 股息 and ar توزيعات الأرباح in the compounds and 红利 and عائد
+  موزع as the word of `start_page/problem_global_warming.json`; the zh and ar texts of the "portfolio argument" write
+  "Mitsubishi Electric" in Latin letters, the word and the sources 三菱电机 and ميتسوبيشي إلكتريك
+- the placeholders of a triple without explicit name take its generated name in the language, which reads oddly,
+  e.g. zh "{result:边际 属于 安全（免受伤害）:0}" for "margin of safety"; the page never shows it
+
+### a placeholder of a text names its phrase in the language of the text
+
+the page fills `{result:<phrase>:<decimals>}` and `{source:<name>}` of a description with the phrase or source that
+it finds by the name in the language of the page (`ui_list::calculator_text_value` with `phr_lst->get_by_name`,
+`calculator_json.js` `textHtml` with `cellEntry` and `pageSources`), so a translated text names the phrase by its
+translation, or by its English name while the phrase has none (decision 2 of
+`docs/llm/log/2026-12-13_data_translation_T5.md`); the text breaks without any message when a later wave translates
+that phrase or a user renames it: the number of the placeholder is then empty. The page should find the phrase of a
+placeholder independent of the language, e.g. by the name of the default language that the api sends next to the
+name of the page language, with a test of a German text that names its phrase in English as the positive and an
+unknown phrase as the negative. Until then the read-only check `ph_check.php` in the session scratchpad of the
+translation waves reports a broken placeholder, and each wave runs it over all files, not only its own; a section of
+`docs/json_findings.md` with the placeholders that a page of a language would not find would make the check durable
 
 ### pinned views of the start page
 
