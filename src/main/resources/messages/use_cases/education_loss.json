@@ -393,7 +393,33 @@
       "description": "the earnings that the people lose per year because they learned too little at school, plus the cost of the crime that comes with the missing education; the base phrase of the loss calculator of education with its lists and texts",
       "from": "loss",
       "verb": "of",
-      "to": "education"
+      "to": "education",
+      "translations": {
+        "de": {
+          "name": "Verlust durch Bildungsmangel",
+          "description": "das Einkommen, das die Menschen pro Jahr verlieren, weil sie in der Schule zu wenig gelernt haben, plus die Kosten der Kriminalität, die mit der fehlenden Bildung einhergeht; die Basisphrase des Rechners für den Verlust durch Bildungsmangel mit seinen Listen und Texten"
+        },
+        "it": {
+          "name": "perdita da carenza di istruzione",
+          "description": "i redditi che le persone perdono ogni anno perché a scuola hanno imparato troppo poco, più il costo della criminalità che accompagna la mancanza di istruzione; la frase base del calcolatore della perdita da carenza di istruzione con i suoi elenchi e testi"
+        },
+        "fr": {
+          "name": "perte due au manque d'éducation",
+          "description": "les revenus que les personnes perdent chaque année parce qu'elles ont trop peu appris à l'école, plus le coût de la criminalité qui accompagne le manque d'éducation ; la phrase de base du calculateur de la perte due au manque d'éducation avec ses listes et ses textes"
+        },
+        "es": {
+          "name": "pérdida por falta de educación",
+          "description": "los ingresos que las personas pierden cada año porque aprendieron demasiado poco en la escuela, más el coste de la delincuencia que acompaña a la falta de educación; la frase base de la calculadora de la pérdida por falta de educación con sus listas y textos"
+        },
+        "zh": {
+          "name": "教育不足损失",
+          "description": "人们因在学校学得太少而每年损失的收入，加上伴随教育缺失而来的犯罪成本；教育不足损失计算器的基础短语，包含其列表和文本"
+        },
+        "ar": {
+          "name": "خسارة بسبب نقص التعليم",
+          "description": "الدخل الذي يخسره الناس سنويًا لأنهم تعلّموا القليل جدًا في المدرسة، مضافًا إليه تكلفة الجريمة المصاحبة لنقص التعليم؛ العبارة الأساسية لحاسبة الخسارة بسبب نقص التعليم مع قوائمها ونصوصها"
+        }
+      }
     },
     {
       "name": "education loss 2026",
@@ -401,553 +427,2527 @@
       "from": "education loss",
       "verb": "kind of",
       "to": "example",
-      "view": "Calculator"
+      "view": "Calculator",
+      "translations": {
+        "de": {
+          "name": "Verlust durch Bildungsmangel 2026",
+          "description": "die Seitenphrase des Rechners für den Verlust durch Bildungsmangel, die die Listen und die Texte der Seite über den Verlust durch Bildungsmangel findet"
+        },
+        "it": {
+          "name": "perdita da carenza di istruzione 2026",
+          "description": "la frase della pagina del calcolatore della perdita da carenza di istruzione, che trova gli elenchi e i testi della pagina tramite la perdita da carenza di istruzione"
+        },
+        "fr": {
+          "name": "perte due au manque d'éducation 2026",
+          "description": "la phrase de page du calculateur de la perte due au manque d'éducation, qui trouve les listes et les textes de la page par la perte due au manque d'éducation"
+        },
+        "es": {
+          "name": "pérdida por falta de educación 2026",
+          "description": "la frase de página de la calculadora de la pérdida por falta de educación, que encuentra las listas y los textos de la página a través de la pérdida por falta de educación"
+        },
+        "zh": {
+          "name": "教育不足损失 2026",
+          "description": "教育不足损失计算器的页面短语，通过教育不足损失查找页面的列表和文本"
+        },
+        "ar": {
+          "name": "خسارة بسبب نقص التعليم 2026",
+          "description": "عبارة صفحة حاسبة الخسارة بسبب نقص التعليم، التي تجد قوائم الصفحة ونصوصها عبر الخسارة بسبب نقص التعليم"
+        }
+      }
     },
     {
       "name": "education loss calculator",
       "description": "the loss calculator makes the education row of the start page more precise by the potential loss of education",
       "from": "education loss 2026",
       "verb": "refines",
-      "to": "education"
+      "to": "education",
+      "translations": {
+        "de": {
+          "name": "Rechner für den Verlust durch Bildungsmangel",
+          "description": "der Verlustrechner präzisiert die Zeile Bildung der Startseite durch den potenziellen Verlust durch Bildungsmangel"
+        },
+        "it": {
+          "name": "calcolatore della perdita da carenza di istruzione",
+          "description": "il calcolatore della perdita precisa la riga istruzione della pagina iniziale con la perdita potenziale da carenza di istruzione"
+        },
+        "fr": {
+          "name": "calculateur de la perte due au manque d'éducation",
+          "description": "le calculateur de perte précise la ligne éducation de la page d'accueil par la perte potentielle due au manque d'éducation"
+        },
+        "es": {
+          "name": "calculadora de la pérdida por falta de educación",
+          "description": "la calculadora de pérdida precisa la fila educación de la página de inicio mediante la pérdida potencial por falta de educación"
+        },
+        "zh": {
+          "name": "教育不足损失计算器",
+          "description": "损失计算器通过教育的潜在损失使首页的教育行更加精确"
+        },
+        "ar": {
+          "name": "حاسبة الخسارة بسبب نقص التعليم",
+          "description": "تجعل حاسبة الخسارة صف التعليم في الصفحة الرئيسية أكثر دقة من خلال الخسارة المحتملة بسبب نقص التعليم"
+        }
+      }
     },
     {
       "name": "education loss calculator measure",
       "description": "the loss calculator explains the potential loss of the education row of the start page and not its potential gain",
       "from": "education loss 2026",
       "verb": "refines",
-      "to": "potential loss"
+      "to": "potential loss",
+      "translations": {
+        "de": {
+          "name": "Messgröße des Rechners für den Verlust durch Bildungsmangel",
+          "description": "der Verlustrechner erklärt den potenziellen Verlust der Zeile Bildung der Startseite und nicht ihren potenziellen Gewinn"
+        },
+        "it": {
+          "name": "grandezza del calcolatore della perdita da carenza di istruzione",
+          "description": "il calcolatore della perdita spiega la perdita potenziale della riga istruzione della pagina iniziale e non il suo guadagno potenziale"
+        },
+        "fr": {
+          "name": "grandeur du calculateur de la perte due au manque d'éducation",
+          "description": "le calculateur de perte explique la perte potentielle de la ligne éducation de la page d'accueil et non son gain potentiel"
+        },
+        "es": {
+          "name": "magnitud de la calculadora de la pérdida por falta de educación",
+          "description": "la calculadora de pérdida explica la pérdida potencial de la fila educación de la página de inicio y no su ganancia potencial"
+        },
+        "zh": {
+          "name": "教育不足损失计算器度量",
+          "description": "损失计算器解释首页教育行的潜在损失，而非其潜在增益"
+        },
+        "ar": {
+          "name": "مقياس حاسبة الخسارة بسبب نقص التعليم",
+          "description": "تشرح حاسبة الخسارة الخسارة المحتملة لصف التعليم في الصفحة الرئيسية وليس مكسبها المحتمل"
+        }
+      }
     },
     {
       "name": "education loss lifetime earnings",
       "description": "the present value of the lifetime earnings that the current generation of students loses because it learns too little at school, mainly by the learning losses of the COVID-19 school closures",
       "from": "income loss due to lack of education",
       "verb": "kind of",
-      "to": "present value"
+      "to": "present value",
+      "translations": {
+        "de": {
+          "name": "Lebenseinkommen des Verlusts durch Bildungsmangel",
+          "description": "der Barwert des Lebenseinkommens, das die heutige Schülergeneration verliert, weil sie in der Schule zu wenig lernt, vor allem durch die Lernverluste der Schulschließungen in der COVID-19-Pandemie"
+        },
+        "it": {
+          "name": "redditi nell'arco della vita della perdita da carenza di istruzione",
+          "description": "il valore attuale dei redditi nell'arco della vita che l'attuale generazione di studenti perde perché impara troppo poco a scuola, soprattutto a causa delle perdite di apprendimento dovute alla chiusura delle scuole per il COVID-19"
+        },
+        "fr": {
+          "name": "revenus à vie de la perte due au manque d'éducation",
+          "description": "la valeur actuelle des revenus à vie que la génération actuelle d'élèves perd parce qu'elle apprend trop peu à l'école, surtout du fait des pertes d'apprentissage dues aux fermetures d'écoles pendant la COVID-19"
+        },
+        "es": {
+          "name": "ingresos a lo largo de la vida de la pérdida por falta de educación",
+          "description": "el valor actual de los ingresos a lo largo de la vida que la generación actual de estudiantes pierde porque aprende demasiado poco en la escuela, sobre todo por las pérdidas de aprendizaje de los cierres de escuelas por la COVID-19"
+        },
+        "zh": {
+          "name": "教育不足损失终身收入",
+          "description": "当前这一代学生因在学校学得太少而损失的终身收入的现值，主要源于新冠疫情期间学校停课造成的学习损失"
+        },
+        "ar": {
+          "name": "الدخل مدى الحياة للخسارة بسبب نقص التعليم",
+          "description": "القيمة الحالية للدخل مدى الحياة الذي يخسره الجيل الحالي من الطلاب لأنه يتعلّم القليل جدًا في المدرسة، ويرجع ذلك أساسًا إلى خسائر التعلّم الناجمة عن إغلاق المدارس بسبب جائحة كوفيد-19"
+        }
+      }
     },
     {
       "name": "education loss working life",
       "description": "the years of the working life over which the lost lifetime earnings of the current generation of students are spread to get the loss per year",
       "from": "year",
       "verb": "of",
-      "to": "education loss lifetime earnings"
+      "to": "education loss lifetime earnings",
+      "translations": {
+        "de": {
+          "name": "Erwerbsleben des Verlusts durch Bildungsmangel",
+          "description": "die Jahre des Erwerbslebens, auf die das verlorene Lebenseinkommen der heutigen Schülergeneration verteilt wird, um den Verlust pro Jahr zu erhalten"
+        },
+        "it": {
+          "name": "vita lavorativa della perdita da carenza di istruzione",
+          "description": "gli anni della vita lavorativa su cui si ripartiscono i redditi persi nell'arco della vita dell'attuale generazione di studenti per ottenere la perdita all'anno"
+        },
+        "fr": {
+          "name": "vie active de la perte due au manque d'éducation",
+          "description": "les années de vie active sur lesquelles les revenus à vie perdus de la génération actuelle d'élèves sont répartis pour obtenir la perte par an"
+        },
+        "es": {
+          "name": "vida laboral de la pérdida por falta de educación",
+          "description": "los años de la vida laboral entre los que se reparten los ingresos a lo largo de la vida perdidos de la generación actual de estudiantes para obtener la pérdida al año"
+        },
+        "zh": {
+          "name": "教育不足损失工作年限",
+          "description": "将当前这一代学生损失的终身收入分摊到其上以得出每年损失的工作年数"
+        },
+        "ar": {
+          "name": "الحياة العملية للخسارة بسبب نقص التعليم",
+          "description": "سنوات الحياة العملية التي يُوزَّع عليها الدخل مدى الحياة المفقود للجيل الحالي من الطلاب للحصول على الخسارة السنوية"
+        }
+      }
     },
     {
       "name": "education loss crime share",
       "description": "the cost of the crime that comes with the missing education as share of the lost earnings: the social savings from the crime reduction of more schooling per unit of private return",
       "from": "crime due to lack of education",
       "verb": "per",
-      "to": "income loss due to lack of education"
+      "to": "income loss due to lack of education",
+      "translations": {
+        "de": {
+          "name": "Kriminalitätsanteil des Verlusts durch Bildungsmangel",
+          "description": "die Kosten der Kriminalität, die mit der fehlenden Bildung einhergeht, als Anteil am verlorenen Einkommen: die gesellschaftlichen Einsparungen durch den Rückgang der Kriminalität dank mehr Schulbildung je Einheit privaten Ertrags"
+        },
+        "it": {
+          "name": "quota della criminalità della perdita da carenza di istruzione",
+          "description": "il costo della criminalità che accompagna la mancanza di istruzione come quota dei redditi persi: i risparmi sociali derivanti dalla riduzione della criminalità grazie a una maggiore istruzione per unità di rendimento privato"
+        },
+        "fr": {
+          "name": "part de la criminalité de la perte due au manque d'éducation",
+          "description": "le coût de la criminalité qui accompagne le manque d'éducation en part des revenus perdus : les économies sociales issues de la baisse de la criminalité grâce à une scolarité plus longue par unité de rendement privé"
+        },
+        "es": {
+          "name": "cuota de delincuencia de la pérdida por falta de educación",
+          "description": "el coste de la delincuencia que acompaña a la falta de educación como cuota de los ingresos perdidos: el ahorro social de la reducción de la delincuencia gracias a más escolarización por unidad de rendimiento privado"
+        },
+        "zh": {
+          "name": "教育不足损失犯罪份额",
+          "description": "伴随教育缺失而来的犯罪成本占损失收入的份额：更多学校教育减少犯罪所带来的社会节约与私人回报之比"
+        },
+        "ar": {
+          "name": "حصة الجريمة للخسارة بسبب نقص التعليم",
+          "description": "تكلفة الجريمة المصاحبة لنقص التعليم كحصة من الدخل المفقود: الوفورات الاجتماعية الناتجة عن انخفاض الجريمة بفضل مزيد من التعليم المدرسي لكل وحدة من العائد الخاص"
+        }
+      }
     },
     {
       "name": "education loss earnings per year",
       "description": "the lost lifetime earnings of the current generation of students spread over the working life, in trillion EUR per year",
       "from": "education loss lifetime earnings",
       "verb": "kind of",
-      "to": "annual"
+      "to": "annual",
+      "translations": {
+        "de": {
+          "name": "Einkommen pro Jahr des Verlusts durch Bildungsmangel",
+          "description": "das verlorene Lebenseinkommen der heutigen Schülergeneration, verteilt auf das Erwerbsleben, in Billionen EUR pro Jahr"
+        },
+        "it": {
+          "name": "redditi all'anno della perdita da carenza di istruzione",
+          "description": "i redditi persi nell'arco della vita dell'attuale generazione di studenti ripartiti sulla vita lavorativa, in mila miliardi di EUR all'anno"
+        },
+        "fr": {
+          "name": "revenus par an de la perte due au manque d'éducation",
+          "description": "les revenus à vie perdus de la génération actuelle d'élèves répartis sur la vie active, en billions d'EUR par an"
+        },
+        "es": {
+          "name": "ingresos al año de la pérdida por falta de educación",
+          "description": "los ingresos a lo largo de la vida perdidos de la generación actual de estudiantes repartidos a lo largo de la vida laboral, en billones de EUR al año"
+        },
+        "zh": {
+          "name": "教育不足损失年度收入",
+          "description": "当前这一代学生损失的终身收入分摊到工作年限上，单位为每年万亿 EUR"
+        },
+        "ar": {
+          "name": "الدخل السنوي للخسارة بسبب نقص التعليم",
+          "description": "الدخل مدى الحياة المفقود للجيل الحالي من الطلاب موزَّعًا على الحياة العملية، بتريليون EUR سنويًا"
+        }
+      }
     },
     {
       "name": "education loss crime per year",
       "description": "the cost of the crime that comes with the missing education in trillion EUR per year: the lost earnings per year times the crime share",
       "from": "crime due to lack of education",
       "verb": "of",
-      "to": "education loss"
+      "to": "education loss",
+      "translations": {
+        "de": {
+          "name": "Kriminalität pro Jahr des Verlusts durch Bildungsmangel",
+          "description": "die Kosten der Kriminalität, die mit der fehlenden Bildung einhergeht, in Billionen EUR pro Jahr: das verlorene Einkommen pro Jahr mal der Kriminalitätsanteil"
+        },
+        "it": {
+          "name": "criminalità all'anno della perdita da carenza di istruzione",
+          "description": "il costo della criminalità che accompagna la mancanza di istruzione in mila miliardi di EUR all'anno: i redditi persi all'anno per la quota della criminalità"
+        },
+        "fr": {
+          "name": "criminalité par an de la perte due au manque d'éducation",
+          "description": "le coût de la criminalité qui accompagne le manque d'éducation en billions d'EUR par an : les revenus perdus par an multipliés par la part de la criminalité"
+        },
+        "es": {
+          "name": "delincuencia al año de la pérdida por falta de educación",
+          "description": "el coste de la delincuencia que acompaña a la falta de educación en billones de EUR al año: los ingresos perdidos al año multiplicados por la cuota de delincuencia"
+        },
+        "zh": {
+          "name": "教育不足损失年度犯罪",
+          "description": "伴随教育缺失而来的犯罪成本，单位为每年万亿 EUR：每年损失的收入乘以犯罪份额"
+        },
+        "ar": {
+          "name": "الجريمة السنوية للخسارة بسبب نقص التعليم",
+          "description": "تكلفة الجريمة المصاحبة لنقص التعليم بتريليون EUR سنويًا: الدخل المفقود سنويًا مضروبًا في حصة الجريمة"
+        }
+      }
     },
     {
       "name": "education loss per year",
       "description": "the potential loss of education in trillion EUR per year: the lost earnings per year plus the cost of the crime",
       "from": "education loss",
       "verb": "kind of",
-      "to": "annual"
+      "to": "annual",
+      "translations": {
+        "de": {
+          "name": "Verlust durch Bildungsmangel pro Jahr",
+          "description": "der potenzielle Verlust durch Bildungsmangel in Billionen EUR pro Jahr: das verlorene Einkommen pro Jahr plus die Kosten der Kriminalität"
+        },
+        "it": {
+          "name": "perdita da carenza di istruzione all'anno",
+          "description": "la perdita potenziale da carenza di istruzione in mila miliardi di EUR all'anno: i redditi persi all'anno più il costo della criminalità"
+        },
+        "fr": {
+          "name": "perte due au manque d'éducation par an",
+          "description": "la perte potentielle due au manque d'éducation en billions d'EUR par an : les revenus perdus par an plus le coût de la criminalité"
+        },
+        "es": {
+          "name": "pérdida por falta de educación al año",
+          "description": "la pérdida potencial por falta de educación en billones de EUR al año: los ingresos perdidos al año más el coste de la delincuencia"
+        },
+        "zh": {
+          "name": "教育不足年度损失",
+          "description": "以每年万亿 EUR 计的教育潜在损失：每年损失的收入加上犯罪成本"
+        },
+        "ar": {
+          "name": "خسارة سنوية بسبب نقص التعليم",
+          "description": "الخسارة المحتملة بسبب نقص التعليم بتريليون EUR سنويًا: الدخل المفقود سنويًا مضافًا إليه تكلفة الجريمة"
+        }
+      }
     },
     {
       "name": "education loss GDP share",
       "description": "the education loss per year as share of the world GDP",
       "from": "education loss",
       "verb": "per",
-      "to": "world GDP"
+      "to": "world GDP",
+      "translations": {
+        "de": {
+          "name": "BIP-Anteil des Verlusts durch Bildungsmangel",
+          "description": "der Verlust durch Bildungsmangel pro Jahr als Anteil am Welt-BIP"
+        },
+        "it": {
+          "name": "quota di PIL della perdita da carenza di istruzione",
+          "description": "la perdita da carenza di istruzione all'anno come quota del PIL mondiale"
+        },
+        "fr": {
+          "name": "part du PIB de la perte due au manque d'éducation",
+          "description": "la perte due au manque d'éducation par an en part du PIB mondial"
+        },
+        "es": {
+          "name": "cuota del PIB de la pérdida por falta de educación",
+          "description": "la pérdida por falta de educación al año como cuota del PIB mundial"
+        },
+        "zh": {
+          "name": "教育不足损失国内生产总值份额",
+          "description": "每年教育不足损失占世界国内生产总值的份额"
+        },
+        "ar": {
+          "name": "حصة الناتج المحلي الإجمالي للخسارة بسبب نقص التعليم",
+          "description": "الخسارة السنوية بسبب نقص التعليم كحصة من الناتج المحلي الإجمالي العالمي"
+        }
+      }
     },
     {
       "name": "field education loss lifetime earnings",
       "from": "education loss lifetime earnings",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Lebenseinkommen des Verlusts durch Bildungsmangel"
+        },
+        "it": {
+          "name": "campo redditi nell'arco della vita della perdita da carenza di istruzione"
+        },
+        "fr": {
+          "name": "champ revenus à vie de la perte due au manque d'éducation"
+        },
+        "es": {
+          "name": "campo ingresos a lo largo de la vida de la pérdida por falta de educación"
+        },
+        "zh": {
+          "name": "教育不足损失终身收入字段"
+        },
+        "ar": {
+          "name": "حقل الدخل مدى الحياة للخسارة بسبب نقص التعليم"
+        }
+      }
     },
     {
       "name": "field education loss working life",
       "from": "education loss working life",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Erwerbsleben des Verlusts durch Bildungsmangel"
+        },
+        "it": {
+          "name": "campo vita lavorativa della perdita da carenza di istruzione"
+        },
+        "fr": {
+          "name": "champ vie active de la perte due au manque d'éducation"
+        },
+        "es": {
+          "name": "campo vida laboral de la pérdida por falta de educación"
+        },
+        "zh": {
+          "name": "教育不足损失工作年限字段"
+        },
+        "ar": {
+          "name": "حقل الحياة العملية للخسارة بسبب نقص التعليم"
+        }
+      }
     },
     {
       "name": "field education loss crime share",
       "from": "education loss crime share",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Kriminalitätsanteil des Verlusts durch Bildungsmangel"
+        },
+        "it": {
+          "name": "campo quota della criminalità della perdita da carenza di istruzione"
+        },
+        "fr": {
+          "name": "champ part de la criminalité de la perte due au manque d'éducation"
+        },
+        "es": {
+          "name": "campo cuota de delincuencia de la pérdida por falta de educación"
+        },
+        "zh": {
+          "name": "教育不足损失犯罪份额字段"
+        },
+        "ar": {
+          "name": "حقل حصة الجريمة للخسارة بسبب نقص التعليم"
+        }
+      }
     },
     {
       "name": "education loss label",
       "description": "Global loss caused by the lack of education",
       "from": "education loss",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung des Verlusts durch Bildungsmangel",
+          "description": "Globaler Verlust durch Bildungsmangel"
+        },
+        "it": {
+          "name": "etichetta della perdita da carenza di istruzione",
+          "description": "Perdita globale causata dalla carenza di istruzione"
+        },
+        "fr": {
+          "name": "libellé de la perte due au manque d'éducation",
+          "description": "Perte mondiale causée par le manque d'éducation"
+        },
+        "es": {
+          "name": "etiqueta de la pérdida por falta de educación",
+          "description": "Pérdida global causada por la falta de educación"
+        },
+        "zh": {
+          "name": "教育不足损失标签",
+          "description": "教育缺乏造成的全球损失"
+        },
+        "ar": {
+          "name": "تسمية الخسارة بسبب نقص التعليم",
+          "description": "الخسارة العالمية الناجمة عن نقص التعليم"
+        }
+      }
     },
     {
       "name": "education loss hint",
       "description": "The education row of the start page shows a potential loss of 0.55 trillion EUR per year: the world GDP of 110.05 trillion EUR times the 0.5 % that the lack of education costs. This page shows how the 0.55 trillion EUR follow from the lifetime earnings that the current generation of students loses and lets you change the drivers.",
       "from": "education loss",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis des Verlusts durch Bildungsmangel",
+          "description": "Die Zeile Bildung der Startseite zeigt einen potenziellen Verlust von 0,55 Billionen EUR pro Jahr: das Welt-BIP von 110,05 Billionen EUR mal die 0,5 %, die der Bildungsmangel kostet. Diese Seite zeigt, wie sich die 0,55 Billionen EUR aus dem Lebenseinkommen ergeben, das die heutige Schülergeneration verliert, und lässt Sie die Treiber ändern."
+        },
+        "it": {
+          "name": "suggerimento della perdita da carenza di istruzione",
+          "description": "La riga istruzione della pagina iniziale mostra una perdita potenziale di 0,55 mila miliardi di EUR all'anno: il PIL mondiale di 110,05 mila miliardi di EUR per lo 0,5 % che costa la carenza di istruzione. Questa pagina mostra come la cifra di 0,55 mila miliardi di EUR derivi dai redditi nell'arco della vita che l'attuale generazione di studenti perde e Le permette di modificare i fattori determinanti."
+        },
+        "fr": {
+          "name": "indication de la perte due au manque d'éducation",
+          "description": "La ligne éducation de la page d'accueil affiche une perte potentielle de 0,55 billion d'EUR par an : le PIB mondial de 110,05 billions d'EUR multiplié par les 0,5 % que coûte le manque d'éducation. Cette page montre comment les 0,55 billion d'EUR découlent des revenus à vie que perd la génération actuelle d'élèves et vous permet de modifier les facteurs déterminants."
+        },
+        "es": {
+          "name": "indicación de la pérdida por falta de educación",
+          "description": "La fila educación de la página de inicio muestra una pérdida potencial de 0,55 billones de EUR al año: el PIB mundial de 110,05 billones de EUR por el 0,5 % que cuesta la falta de educación. Esta página muestra cómo los 0,55 billones de EUR se derivan de los ingresos a lo largo de la vida que pierde la generación actual de estudiantes y le permite cambiar los factores determinantes."
+        },
+        "zh": {
+          "name": "教育不足损失提示",
+          "description": "首页的教育行显示每年 0.55 万亿 EUR 的潜在损失：110.05 万亿 EUR 的世界国内生产总值乘以教育缺乏造成的 0.5% 成本。本页展示这 0.55 万亿 EUR 如何由当前这一代学生损失的终身收入得出，并让您调整各驱动因素。"
+        },
+        "ar": {
+          "name": "تلميح الخسارة بسبب نقص التعليم",
+          "description": "يعرض صف التعليم في الصفحة الرئيسية خسارة محتملة قدرها 0.55 تريليون EUR سنويًا: الناتج المحلي الإجمالي العالمي البالغ 110.05 تريليون EUR مضروبًا في نسبة 0.5 % التي يكلّفها نقص التعليم. وتبيّن هذه الصفحة كيف تنتج الـ0.55 تريليون EUR عن الدخل مدى الحياة الذي يخسره الجيل الحالي من الطلاب، وتتيح لك تغيير العوامل المحرّكة."
+        }
+      }
     },
     {
       "name": "education loss more",
       "description": "How much does the lack of education cost the world each year? Seven in ten ten year olds in the low and middle income countries cannot read and understand a simple text, and the current generation of students is at risk of losing 21 trillion USD of lifetime earnings in present value, 17 % of the global GDP of today {source:World Bank (2022) press release 70 percent of 10-year-olds in learning poverty}; one year earlier the estimate was 17 trillion USD {source:World Bank UNESCO UNICEF (2021) The State of the Global Education Crisis}. Spread over a working life of 40 years and converted to euro {source:ECB euro foreign exchange reference rates} this is the loss of earnings per year. A person with less schooling also commits more crime: the social savings from the crime reduction of a high school graduation are 14 to 26 % of the private return {source:Lochner & Moretti (2004)}, so the lower bound is added as the cost of the crime. Divided by the world GDP of 2024 {source:IMF World Economic Outlook 2024} the sum is the share of the start page table. Change the lost earnings, the working life and the crime share with the sliders.",
       "from": "education loss",
       "verb": "has a",
-      "to": "calculator more"
+      "to": "calculator more",
+      "translations": {
+        "de": {
+          "name": "Mehr zum Verlust durch Bildungsmangel",
+          "description": "Wie viel kostet der Bildungsmangel die Welt jedes Jahr? Sieben von zehn Zehnjährigen in den Ländern mit niedrigem und mittlerem Einkommen können einen einfachen Text nicht lesen und verstehen, und der heutigen Schülergeneration droht ein Verlust von 21 Billionen USD an Lebenseinkommen im Barwert, 17 % des heutigen globalen BIP {source:World Bank (2022) press release 70 percent of 10-year-olds in learning poverty}; ein Jahr zuvor lag die Schätzung bei 17 Billionen USD {source:World Bank UNESCO UNICEF (2021) The State of the Global Education Crisis}. Verteilt auf ein Erwerbsleben von 40 Jahren und in Euro umgerechnet {source:Euro-Referenzkurse der EZB} ist dies der Einkommensverlust pro Jahr. Ein Mensch mit weniger Schulbildung begeht zudem mehr Straftaten: Die gesellschaftlichen Einsparungen durch den Rückgang der Kriminalität dank eines Highschool-Abschlusses betragen 14 bis 26 % des privaten Ertrags {source:Lochner & Moretti (2004)}, daher wird die Untergrenze als Kosten der Kriminalität addiert. Geteilt durch das Welt-BIP von 2024 {source:IWF-Weltwirtschaftsausblick 2024} ist die Summe der Anteil der Tabelle der Startseite. Ändern Sie mit den Schiebereglern das verlorene Einkommen, das Erwerbsleben und den Kriminalitätsanteil."
+        },
+        "it": {
+          "name": "approfondimento sulla perdita da carenza di istruzione",
+          "description": "Quanto costa ogni anno al mondo la carenza di istruzione? Sette bambini di dieci anni su dieci nei paesi a reddito basso e medio non sanno leggere e comprendere un testo semplice, e l'attuale generazione di studenti rischia di perdere 21 mila miliardi di USD di redditi nell'arco della vita in valore attuale, il 17 % del PIL mondiale di oggi {source:World Bank (2022) press release 70 percent of 10-year-olds in learning poverty}; un anno prima la stima era di 17 mila miliardi di USD {source:World Bank UNESCO UNICEF (2021) The State of the Global Education Crisis}. Ripartita su una vita lavorativa di 40 anni e convertita in euro {source:tassi di cambio di riferimento dell'euro della BCE}, questa è la perdita di reddito all'anno. Una persona con meno istruzione commette anche più reati: i risparmi sociali derivanti dalla riduzione della criminalità grazie al diploma di scuola superiore sono pari al 14-26 % del rendimento privato {source:Lochner & Moretti (2004)}, perciò il limite inferiore viene aggiunto come costo della criminalità. Divisa per il PIL mondiale del 2024 {source:FMI Prospettive dell'economia mondiale 2024}, la somma dà la quota della tabella della pagina iniziale. Modifichi con i cursori i redditi persi, la vita lavorativa e la quota della criminalità."
+        },
+        "fr": {
+          "name": "en savoir plus sur la perte due au manque d'éducation",
+          "description": "Combien le manque d'éducation coûte-t-il au monde chaque année ? Sept enfants de dix ans sur dix dans les pays à revenu faible et intermédiaire ne savent pas lire et comprendre un texte simple, et la génération actuelle d'élèves risque de perdre 21 billions d'USD de revenus à vie en valeur actuelle, 17 % du PIB mondial actuel {source:World Bank (2022) press release 70 percent of 10-year-olds in learning poverty} ; un an plus tôt, l'estimation était de 17 billions d'USD {source:World Bank UNESCO UNICEF (2021) The State of the Global Education Crisis}. Répartie sur une vie active de 40 ans et convertie en euros {source:taux de change de référence de l'euro de la BCE}, c'est la perte de revenus par an. Une personne moins scolarisée commet aussi plus de délits : les économies sociales issues de la baisse de la criminalité grâce à l'obtention du diplôme de fin d'études secondaires représentent 14 à 26 % du rendement privé {source:Lochner & Moretti (2004)}, c'est pourquoi la borne inférieure est ajoutée comme coût de la criminalité. Divisée par le PIB mondial de 2024 {source:FMI Perspectives de l'économie mondiale 2024}, la somme donne la part du tableau de la page d'accueil. Modifiez avec les curseurs les revenus perdus, la vie active et la part de la criminalité."
+        },
+        "es": {
+          "name": "más sobre la pérdida por falta de educación",
+          "description": "¿Cuánto le cuesta al mundo cada año la falta de educación? Siete de cada diez niños de diez años de los países de ingreso bajo y mediano no pueden leer y comprender un texto sencillo, y la generación actual de estudiantes corre el riesgo de perder 21 billones de USD de ingresos a lo largo de la vida en valor actual, el 17 % del PIB mundial actual {source:World Bank (2022) press release 70 percent of 10-year-olds in learning poverty}; un año antes la estimación era de 17 billones de USD {source:World Bank UNESCO UNICEF (2021) The State of the Global Education Crisis}. Repartida a lo largo de una vida laboral de 40 años y convertida a euros {source:tipos de cambio de referencia del euro del BCE}, esta es la pérdida de ingresos al año. Una persona con menos escolarización también comete más delitos: el ahorro social de la reducción de la delincuencia que aporta terminar la educación secundaria es del 14 al 26 % del rendimiento privado {source:Lochner & Moretti (2004)}, por lo que se suma el límite inferior como coste de la delincuencia. Dividida por el PIB mundial de 2024 {source:FMI Perspectivas de la economía mundial 2024}, la suma es la cuota de la tabla de la página de inicio. Cambie con los controles deslizantes los ingresos perdidos, la vida laboral y la cuota de delincuencia."
+        },
+        "zh": {
+          "name": "教育不足损失详情",
+          "description": "教育缺乏每年让世界付出多少代价？在低收入和中等收入国家，十个十岁儿童中有七个无法阅读和理解一篇简单的文章，当前这一代学生面临损失现值 21 万亿 USD 终身收入的风险，相当于当今全球国内生产总值的 17% {source:World Bank (2022) press release 70 percent of 10-year-olds in learning poverty}；一年前的估计为 17 万亿 USD {source:World Bank UNESCO UNICEF (2021) The State of the Global Education Crisis}。将其分摊到 40 年的工作年限上并换算为欧元 {source:欧洲央行欧元外汇参考汇率}，就是每年的收入损失。受教育较少的人犯罪也更多：高中毕业带来的犯罪减少所产生的社会节约相当于私人回报的 14% 至 26% {source:Lochner & Moretti (2004)}，因此将下限作为犯罪成本加入。再除以 2024 年的世界国内生产总值 {source:国际货币基金组织《世界经济展望》2024}，总和就是首页表格中的份额。请用滑块调整损失的收入、工作年限和犯罪份额。"
+        },
+        "ar": {
+          "name": "المزيد عن الخسارة بسبب نقص التعليم",
+          "description": "كم يكلّف نقص التعليم العالم كل عام؟ لا يستطيع سبعة من كل عشرة أطفال في العاشرة من العمر في البلدان المنخفضة والمتوسطة الدخل قراءة نص بسيط وفهمه، ويواجه الجيل الحالي من الطلاب خطر خسارة 21 تريليون USD من الدخل مدى الحياة بالقيمة الحالية، أي 17 % من الناتج المحلي الإجمالي العالمي اليوم {source:World Bank (2022) press release 70 percent of 10-year-olds in learning poverty}؛ وقبل عام كان التقدير 17 تريليون USD {source:World Bank UNESCO UNICEF (2021) The State of the Global Education Crisis}. وبتوزيعها على حياة عملية مدتها 40 عامًا وتحويلها إلى اليورو {source:أسعار الصرف المرجعية لليورو من البنك المركزي الأوروبي} تكون هذه خسارة الدخل السنوية. كما يرتكب الشخص الأقل تعليمًا مزيدًا من الجرائم: إذ تبلغ الوفورات الاجتماعية الناتجة عن انخفاض الجريمة بفضل إتمام التعليم الثانوي 14 إلى 26 % من العائد الخاص {source:Lochner & Moretti (2004)}، لذا يُضاف الحد الأدنى بوصفه تكلفة الجريمة. وبقسمة المجموع على الناتج المحلي الإجمالي العالمي لعام 2024 {source:صندوق النقد الدولي - آفاق الاقتصاد العالمي 2024} يُعطي الحصة الواردة في جدول الصفحة الرئيسية. غيّر باستخدام المنزلقات الدخل المفقود والحياة العملية وحصة الجريمة."
+        }
+      }
     },
     {
       "name": "education loss sources",
       "description": "{source:World Bank (2022) press release 70 percent of 10-year-olds in learning poverty}{source:World Bank UNESCO UNICEF (2021) The State of the Global Education Crisis}{source:ECB euro foreign exchange reference rates}{source:Lochner & Moretti (2004)}{source:IMF World Economic Outlook 2024}{source:Gust, Hanushek & Woessmann (2024)}",
       "from": "education loss",
       "verb": "has a",
-      "to": "calculator sources"
+      "to": "calculator sources",
+      "translations": {
+        "de": {
+          "name": "Quellen des Verlusts durch Bildungsmangel",
+          "description": "{source:World Bank (2022) press release 70 percent of 10-year-olds in learning poverty}{source:World Bank UNESCO UNICEF (2021) The State of the Global Education Crisis}{source:Euro-Referenzkurse der EZB}{source:Lochner & Moretti (2004)}{source:IWF-Weltwirtschaftsausblick 2024}{source:Gust, Hanushek & Woessmann (2024)}"
+        },
+        "it": {
+          "name": "fonti della perdita da carenza di istruzione",
+          "description": "{source:World Bank (2022) press release 70 percent of 10-year-olds in learning poverty}{source:World Bank UNESCO UNICEF (2021) The State of the Global Education Crisis}{source:tassi di cambio di riferimento dell'euro della BCE}{source:Lochner & Moretti (2004)}{source:FMI Prospettive dell'economia mondiale 2024}{source:Gust, Hanushek & Woessmann (2024)}"
+        },
+        "fr": {
+          "name": "sources de la perte due au manque d'éducation",
+          "description": "{source:World Bank (2022) press release 70 percent of 10-year-olds in learning poverty}{source:World Bank UNESCO UNICEF (2021) The State of the Global Education Crisis}{source:taux de change de référence de l'euro de la BCE}{source:Lochner & Moretti (2004)}{source:FMI Perspectives de l'économie mondiale 2024}{source:Gust, Hanushek & Woessmann (2024)}"
+        },
+        "es": {
+          "name": "fuentes de la pérdida por falta de educación",
+          "description": "{source:World Bank (2022) press release 70 percent of 10-year-olds in learning poverty}{source:World Bank UNESCO UNICEF (2021) The State of the Global Education Crisis}{source:tipos de cambio de referencia del euro del BCE}{source:Lochner & Moretti (2004)}{source:FMI Perspectivas de la economía mundial 2024}{source:Gust, Hanushek & Woessmann (2024)}"
+        },
+        "zh": {
+          "name": "教育不足损失来源",
+          "description": "{source:World Bank (2022) press release 70 percent of 10-year-olds in learning poverty}{source:World Bank UNESCO UNICEF (2021) The State of the Global Education Crisis}{source:欧洲央行欧元外汇参考汇率}{source:Lochner & Moretti (2004)}{source:国际货币基金组织《世界经济展望》2024}{source:Gust, Hanushek & Woessmann (2024)}"
+        },
+        "ar": {
+          "name": "مصادر الخسارة بسبب نقص التعليم",
+          "description": "{source:World Bank (2022) press release 70 percent of 10-year-olds in learning poverty}{source:World Bank UNESCO UNICEF (2021) The State of the Global Education Crisis}{source:أسعار الصرف المرجعية لليورو من البنك المركزي الأوروبي}{source:Lochner & Moretti (2004)}{source:صندوق النقد الدولي - آفاق الاقتصاد العالمي 2024}{source:Gust, Hanushek & Woessmann (2024)}"
+        }
+      }
     },
     {
       "name": "education loss inputs",
       "from": "education loss",
       "verb": "has a",
-      "to": "calculator input"
+      "to": "calculator input",
+      "translations": {
+        "de": {
+          "name": "Eingaben des Verlusts durch Bildungsmangel"
+        },
+        "it": {
+          "name": "input della perdita da carenza di istruzione"
+        },
+        "fr": {
+          "name": "saisies de la perte due au manque d'éducation"
+        },
+        "es": {
+          "name": "entradas de la pérdida por falta de educación"
+        },
+        "zh": {
+          "name": "教育不足损失输入项"
+        },
+        "ar": {
+          "name": "مدخلات الخسارة بسبب نقص التعليم"
+        }
+      }
     },
     {
       "name": "education loss inputs label",
       "description": "Your assumptions",
       "from": "education loss inputs",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingaben des Verlusts durch Bildungsmangel",
+          "description": "Ihre Annahmen"
+        },
+        "it": {
+          "name": "etichetta degli input della perdita da carenza di istruzione",
+          "description": "Le Sue ipotesi"
+        },
+        "fr": {
+          "name": "libellé des saisies de la perte due au manque d'éducation",
+          "description": "Vos hypothèses"
+        },
+        "es": {
+          "name": "etiqueta de las entradas de la pérdida por falta de educación",
+          "description": "Sus supuestos"
+        },
+        "zh": {
+          "name": "教育不足损失输入项标签",
+          "description": "您的假设"
+        },
+        "ar": {
+          "name": "تسمية مدخلات الخسارة بسبب نقص التعليم",
+          "description": "افتراضاتك"
+        }
+      }
     },
     {
       "name": "education loss input lifetime earnings",
       "from": "education loss inputs",
       "verb": "has a",
-      "to": "education loss lifetime earnings"
+      "to": "education loss lifetime earnings",
+      "translations": {
+        "de": {
+          "name": "Eingabe Lebenseinkommen des Verlusts durch Bildungsmangel"
+        },
+        "it": {
+          "name": "input redditi nell'arco della vita della perdita da carenza di istruzione"
+        },
+        "fr": {
+          "name": "saisie revenus à vie de la perte due au manque d'éducation"
+        },
+        "es": {
+          "name": "entrada ingresos a lo largo de la vida de la pérdida por falta de educación"
+        },
+        "zh": {
+          "name": "教育不足损失终身收入输入项"
+        },
+        "ar": {
+          "name": "مدخل الدخل مدى الحياة للخسارة بسبب نقص التعليم"
+        }
+      }
     },
     {
       "name": "education loss input lifetime earnings label",
       "description": "Lost lifetime earnings of the students of today",
       "from": "education loss input lifetime earnings",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Lebenseinkommen des Verlusts durch Bildungsmangel",
+          "description": "Verlorenes Lebenseinkommen der heutigen Schülerinnen und Schüler"
+        },
+        "it": {
+          "name": "etichetta dell'input redditi nell'arco della vita della perdita da carenza di istruzione",
+          "description": "Redditi persi nell'arco della vita degli studenti di oggi"
+        },
+        "fr": {
+          "name": "libellé de la saisie revenus à vie de la perte due au manque d'éducation",
+          "description": "Revenus à vie perdus des élèves d'aujourd'hui"
+        },
+        "es": {
+          "name": "etiqueta de la entrada ingresos a lo largo de la vida de la pérdida por falta de educación",
+          "description": "Ingresos a lo largo de la vida perdidos de los estudiantes de hoy"
+        },
+        "zh": {
+          "name": "教育不足损失终身收入输入项标签",
+          "description": "当今学生损失的终身收入"
+        },
+        "ar": {
+          "name": "تسمية مدخل الدخل مدى الحياة للخسارة بسبب نقص التعليم",
+          "description": "الدخل مدى الحياة المفقود لطلاب اليوم"
+        }
+      }
     },
     {
       "name": "education loss input lifetime earnings hint",
       "description": "Trillion USD in present value: 21 in the estimate of 2022, 17 % of the global GDP of today {source:World Bank (2022) press release 70 percent of 10-year-olds in learning poverty}, up from 17 in the estimate of 2021 {source:World Bank UNESCO UNICEF (2021) The State of the Global Education Crisis}",
       "from": "education loss input lifetime earnings",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Lebenseinkommen des Verlusts durch Bildungsmangel",
+          "description": "Billionen USD im Barwert: 21 in der Schätzung von 2022, 17 % des heutigen globalen BIP {source:World Bank (2022) press release 70 percent of 10-year-olds in learning poverty}, nach 17 in der Schätzung von 2021 {source:World Bank UNESCO UNICEF (2021) The State of the Global Education Crisis}"
+        },
+        "it": {
+          "name": "suggerimento dell'input redditi nell'arco della vita della perdita da carenza di istruzione",
+          "description": "Mila miliardi di USD in valore attuale: 21 nella stima del 2022, il 17 % del PIL mondiale di oggi {source:World Bank (2022) press release 70 percent of 10-year-olds in learning poverty}, in aumento rispetto ai 17 della stima del 2021 {source:World Bank UNESCO UNICEF (2021) The State of the Global Education Crisis}"
+        },
+        "fr": {
+          "name": "indication de la saisie revenus à vie de la perte due au manque d'éducation",
+          "description": "Billions d'USD en valeur actuelle : 21 dans l'estimation de 2022, 17 % du PIB mondial actuel {source:World Bank (2022) press release 70 percent of 10-year-olds in learning poverty}, contre 17 dans l'estimation de 2021 {source:World Bank UNESCO UNICEF (2021) The State of the Global Education Crisis}"
+        },
+        "es": {
+          "name": "indicación de la entrada ingresos a lo largo de la vida de la pérdida por falta de educación",
+          "description": "Billones de USD en valor actual: 21 en la estimación de 2022, el 17 % del PIB mundial actual {source:World Bank (2022) press release 70 percent of 10-year-olds in learning poverty}, frente a 17 en la estimación de 2021 {source:World Bank UNESCO UNICEF (2021) The State of the Global Education Crisis}"
+        },
+        "zh": {
+          "name": "教育不足损失终身收入输入项提示",
+          "description": "以现值计的万亿 USD：2022 年的估计为 21，相当于当今全球国内生产总值的 17% {source:World Bank (2022) press release 70 percent of 10-year-olds in learning poverty}，高于 2021 年估计的 17 {source:World Bank UNESCO UNICEF (2021) The State of the Global Education Crisis}"
+        },
+        "ar": {
+          "name": "تلميح مدخل الدخل مدى الحياة للخسارة بسبب نقص التعليم",
+          "description": "تريليون USD بالقيمة الحالية: 21 في تقدير عام 2022، أي 17 % من الناتج المحلي الإجمالي العالمي اليوم {source:World Bank (2022) press release 70 percent of 10-year-olds in learning poverty}، ارتفاعًا من 17 في تقدير عام 2021 {source:World Bank UNESCO UNICEF (2021) The State of the Global Education Crisis}"
+        }
+      }
     },
     {
       "name": "education loss input lifetime earnings slider",
       "from": "education loss input lifetime earnings",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Lebenseinkommen des Verlusts durch Bildungsmangel"
+        },
+        "it": {
+          "name": "cursore dell'input redditi nell'arco della vita della perdita da carenza di istruzione"
+        },
+        "fr": {
+          "name": "curseur de la saisie revenus à vie de la perte due au manque d'éducation"
+        },
+        "es": {
+          "name": "control deslizante de la entrada ingresos a lo largo de la vida de la pérdida por falta de educación"
+        },
+        "zh": {
+          "name": "教育不足损失终身收入输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل الدخل مدى الحياة للخسارة بسبب نقص التعليم"
+        }
+      }
     },
     {
       "name": "education loss input working life",
       "from": "education loss inputs",
       "verb": "has a",
-      "to": "education loss working life"
+      "to": "education loss working life",
+      "translations": {
+        "de": {
+          "name": "Eingabe Erwerbsleben des Verlusts durch Bildungsmangel"
+        },
+        "it": {
+          "name": "input vita lavorativa della perdita da carenza di istruzione"
+        },
+        "fr": {
+          "name": "saisie vie active de la perte due au manque d'éducation"
+        },
+        "es": {
+          "name": "entrada vida laboral de la pérdida por falta de educación"
+        },
+        "zh": {
+          "name": "教育不足损失工作年限输入项"
+        },
+        "ar": {
+          "name": "مدخل الحياة العملية للخسارة بسبب نقص التعليم"
+        }
+      }
     },
     {
       "name": "education loss input working life label",
       "description": "Working life",
       "from": "education loss input working life",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Erwerbsleben des Verlusts durch Bildungsmangel",
+          "description": "Erwerbsleben"
+        },
+        "it": {
+          "name": "etichetta dell'input vita lavorativa della perdita da carenza di istruzione",
+          "description": "Vita lavorativa"
+        },
+        "fr": {
+          "name": "libellé de la saisie vie active de la perte due au manque d'éducation",
+          "description": "Vie active"
+        },
+        "es": {
+          "name": "etiqueta de la entrada vida laboral de la pérdida por falta de educación",
+          "description": "Vida laboral"
+        },
+        "zh": {
+          "name": "教育不足损失工作年限输入项标签",
+          "description": "工作年限"
+        },
+        "ar": {
+          "name": "تسمية مدخل الحياة العملية للخسارة بسبب نقص التعليم",
+          "description": "الحياة العملية"
+        }
+      }
     },
     {
       "name": "education loss input working life hint",
       "description": "Years over which the lost lifetime earnings are spread; assumed at 40 years, the working life with which the start page annualises the lost earnings; a shorter working life gives a higher loss per year",
       "from": "education loss input working life",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Erwerbsleben des Verlusts durch Bildungsmangel",
+          "description": "Jahre, auf die das verlorene Lebenseinkommen verteilt wird; angenommen mit 40 Jahren, dem Erwerbsleben, mit dem die Startseite das verlorene Einkommen auf ein Jahr umrechnet; ein kürzeres Erwerbsleben ergibt einen höheren Verlust pro Jahr"
+        },
+        "it": {
+          "name": "suggerimento dell'input vita lavorativa della perdita da carenza di istruzione",
+          "description": "Anni su cui si ripartiscono i redditi persi nell'arco della vita; ipotizzati in 40 anni, la vita lavorativa con cui la pagina iniziale annualizza i redditi persi; una vita lavorativa più breve dà una perdita all'anno più alta"
+        },
+        "fr": {
+          "name": "indication de la saisie vie active de la perte due au manque d'éducation",
+          "description": "Années sur lesquelles les revenus à vie perdus sont répartis ; supposées à 40 ans, la vie active avec laquelle la page d'accueil annualise les revenus perdus ; une vie active plus courte donne une perte par an plus élevée"
+        },
+        "es": {
+          "name": "indicación de la entrada vida laboral de la pérdida por falta de educación",
+          "description": "Años entre los que se reparten los ingresos a lo largo de la vida perdidos; se suponen 40 años, la vida laboral con la que la página de inicio anualiza los ingresos perdidos; una vida laboral más corta da una pérdida al año mayor"
+        },
+        "zh": {
+          "name": "教育不足损失工作年限输入项提示",
+          "description": "损失的终身收入所分摊的年数；假设为 40 年，即首页将损失的收入折算为年度值时所用的工作年限；工作年限越短，每年损失越高"
+        },
+        "ar": {
+          "name": "تلميح مدخل الحياة العملية للخسارة بسبب نقص التعليم",
+          "description": "السنوات التي يُوزَّع عليها الدخل مدى الحياة المفقود؛ مفترضة بـ 40 عامًا، وهي الحياة العملية التي تحوّل بها الصفحة الرئيسية الدخل المفقود إلى قيمة سنوية؛ وتعطي حياة عملية أقصر خسارة سنوية أعلى"
+        }
+      }
     },
     {
       "name": "education loss input working life slider",
       "from": "education loss input working life",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Erwerbsleben des Verlusts durch Bildungsmangel"
+        },
+        "it": {
+          "name": "cursore dell'input vita lavorativa della perdita da carenza di istruzione"
+        },
+        "fr": {
+          "name": "curseur de la saisie vie active de la perte due au manque d'éducation"
+        },
+        "es": {
+          "name": "control deslizante de la entrada vida laboral de la pérdida por falta de educación"
+        },
+        "zh": {
+          "name": "教育不足损失工作年限输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل الحياة العملية للخسارة بسبب نقص التعليم"
+        }
+      }
     },
     {
       "name": "education loss input working life tag",
       "description": "assumed",
       "from": "education loss input working life",
       "verb": "has a",
-      "to": "calculator tag"
+      "to": "calculator tag",
+      "translations": {
+        "de": {
+          "name": "Markierung der Eingabe Erwerbsleben des Verlusts durch Bildungsmangel",
+          "description": "angenommen"
+        },
+        "it": {
+          "name": "contrassegno dell'input vita lavorativa della perdita da carenza di istruzione",
+          "description": "ipotizzato"
+        },
+        "fr": {
+          "name": "étiquette de la saisie vie active de la perte due au manque d'éducation",
+          "description": "supposé"
+        },
+        "es": {
+          "name": "marca de la entrada vida laboral de la pérdida por falta de educación",
+          "description": "supuesto"
+        },
+        "zh": {
+          "name": "教育不足损失工作年限输入项标记",
+          "description": "假定"
+        },
+        "ar": {
+          "name": "وسم مدخل الحياة العملية للخسارة بسبب نقص التعليم",
+          "description": "مفترض"
+        }
+      }
     },
     {
       "name": "education loss input working life order",
       "from": "education loss input working life",
       "verb": "is follower of",
-      "to": "education loss input lifetime earnings"
+      "to": "education loss input lifetime earnings",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Eingabe Erwerbsleben des Verlusts durch Bildungsmangel"
+        },
+        "it": {
+          "name": "ordine dell'input vita lavorativa della perdita da carenza di istruzione"
+        },
+        "fr": {
+          "name": "ordre de la saisie vie active de la perte due au manque d'éducation"
+        },
+        "es": {
+          "name": "orden de la entrada vida laboral de la pérdida por falta de educación"
+        },
+        "zh": {
+          "name": "教育不足损失工作年限输入项顺序"
+        },
+        "ar": {
+          "name": "ترتيب مدخل الحياة العملية للخسارة بسبب نقص التعليم"
+        }
+      }
     },
     {
       "name": "education loss input crime share",
       "from": "education loss inputs",
       "verb": "has a",
-      "to": "education loss crime share"
+      "to": "education loss crime share",
+      "translations": {
+        "de": {
+          "name": "Eingabe Kriminalitätsanteil des Verlusts durch Bildungsmangel"
+        },
+        "it": {
+          "name": "input quota della criminalità della perdita da carenza di istruzione"
+        },
+        "fr": {
+          "name": "saisie part de la criminalité de la perte due au manque d'éducation"
+        },
+        "es": {
+          "name": "entrada cuota de delincuencia de la pérdida por falta de educación"
+        },
+        "zh": {
+          "name": "教育不足损失犯罪份额输入项"
+        },
+        "ar": {
+          "name": "مدخل حصة الجريمة للخسارة بسبب نقص التعليم"
+        }
+      }
     },
     {
       "name": "education loss input crime share label",
       "description": "Cost of crime per lost earnings",
       "from": "education loss input crime share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Kriminalitätsanteil des Verlusts durch Bildungsmangel",
+          "description": "Kosten der Kriminalität je verlorenem Einkommen"
+        },
+        "it": {
+          "name": "etichetta dell'input quota della criminalità della perdita da carenza di istruzione",
+          "description": "Costo della criminalità per reddito perso"
+        },
+        "fr": {
+          "name": "libellé de la saisie part de la criminalité de la perte due au manque d'éducation",
+          "description": "Coût de la criminalité par revenu perdu"
+        },
+        "es": {
+          "name": "etiqueta de la entrada cuota de delincuencia de la pérdida por falta de educación",
+          "description": "Coste de la delincuencia por ingreso perdido"
+        },
+        "zh": {
+          "name": "教育不足损失犯罪份额输入项标签",
+          "description": "每单位损失收入的犯罪成本"
+        },
+        "ar": {
+          "name": "تسمية مدخل حصة الجريمة للخسارة بسبب نقص التعليم",
+          "description": "تكلفة الجريمة لكل وحدة من الدخل المفقود"
+        }
+      }
     },
     {
       "name": "education loss input crime share hint",
       "description": "The social savings from the crime reduction of a high school graduation of a man in the United States are 14 to 26 % of his private return {source:Lochner & Moretti (2004)}; the default takes the lower bound and applies it to the world",
       "from": "education loss input crime share",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Kriminalitätsanteil des Verlusts durch Bildungsmangel",
+          "description": "Die gesellschaftlichen Einsparungen durch den Rückgang der Kriminalität dank des Highschool-Abschlusses eines Mannes in den Vereinigten Staaten betragen 14 bis 26 % seines privaten Ertrags {source:Lochner & Moretti (2004)}; der Standardwert nimmt die Untergrenze und überträgt sie auf die Welt"
+        },
+        "it": {
+          "name": "suggerimento dell'input quota della criminalità della perdita da carenza di istruzione",
+          "description": "I risparmi sociali derivanti dalla riduzione della criminalità grazie al diploma di scuola superiore di un uomo negli Stati Uniti sono pari al 14-26 % del suo rendimento privato {source:Lochner & Moretti (2004)}; il valore predefinito prende il limite inferiore e lo applica al mondo"
+        },
+        "fr": {
+          "name": "indication de la saisie part de la criminalité de la perte due au manque d'éducation",
+          "description": "Les économies sociales issues de la baisse de la criminalité grâce à l'obtention du diplôme de fin d'études secondaires par un homme aux États-Unis représentent 14 à 26 % de son rendement privé {source:Lochner & Moretti (2004)} ; la valeur par défaut retient la borne inférieure et l'applique au monde"
+        },
+        "es": {
+          "name": "indicación de la entrada cuota de delincuencia de la pérdida por falta de educación",
+          "description": "El ahorro social de la reducción de la delincuencia que aporta la graduación de secundaria de un hombre en Estados Unidos es del 14 al 26 % de su rendimiento privado {source:Lochner & Moretti (2004)}; el valor predeterminado toma el límite inferior y lo aplica al mundo"
+        },
+        "zh": {
+          "name": "教育不足损失犯罪份额输入项提示",
+          "description": "在美国，一名男性高中毕业带来的犯罪减少所产生的社会节约相当于其私人回报的 14% 至 26% {source:Lochner & Moretti (2004)}；默认值取下限并将其应用于全世界"
+        },
+        "ar": {
+          "name": "تلميح مدخل حصة الجريمة للخسارة بسبب نقص التعليم",
+          "description": "تبلغ الوفورات الاجتماعية الناتجة عن انخفاض الجريمة بفضل تخرّج رجل من المدرسة الثانوية في الولايات المتحدة 14 إلى 26 % من عائده الخاص {source:Lochner & Moretti (2004)}؛ وتأخذ القيمة الافتراضية الحد الأدنى وتطبّقه على العالم"
+        }
+      }
     },
     {
       "name": "education loss input crime share slider",
       "from": "education loss input crime share",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Kriminalitätsanteil des Verlusts durch Bildungsmangel"
+        },
+        "it": {
+          "name": "cursore dell'input quota della criminalità della perdita da carenza di istruzione"
+        },
+        "fr": {
+          "name": "curseur de la saisie part de la criminalité de la perte due au manque d'éducation"
+        },
+        "es": {
+          "name": "control deslizante de la entrada cuota de delincuencia de la pérdida por falta de educación"
+        },
+        "zh": {
+          "name": "教育不足损失犯罪份额输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل حصة الجريمة للخسارة بسبب نقص التعليم"
+        }
+      }
     },
     {
       "name": "education loss input crime share tag",
       "description": "measured 14-26 % in the United States",
       "from": "education loss input crime share",
       "verb": "has a",
-      "to": "calculator tag"
+      "to": "calculator tag",
+      "translations": {
+        "de": {
+          "name": "Markierung der Eingabe Kriminalitätsanteil des Verlusts durch Bildungsmangel",
+          "description": "gemessen 14-26 % in den Vereinigten Staaten"
+        },
+        "it": {
+          "name": "contrassegno dell'input quota della criminalità della perdita da carenza di istruzione",
+          "description": "misurato 14-26 % negli Stati Uniti"
+        },
+        "fr": {
+          "name": "étiquette de la saisie part de la criminalité de la perte due au manque d'éducation",
+          "description": "mesuré 14-26 % aux États-Unis"
+        },
+        "es": {
+          "name": "marca de la entrada cuota de delincuencia de la pérdida por falta de educación",
+          "description": "medido 14-26 % en Estados Unidos"
+        },
+        "zh": {
+          "name": "教育不足损失犯罪份额输入项标记",
+          "description": "美国实测 14-26%"
+        },
+        "ar": {
+          "name": "وسم مدخل حصة الجريمة للخسارة بسبب نقص التعليم",
+          "description": "مقيس 14-26 % في الولايات المتحدة"
+        }
+      }
     },
     {
       "name": "education loss input crime share order",
       "from": "education loss input crime share",
       "verb": "is follower of",
-      "to": "education loss input working life"
+      "to": "education loss input working life",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Eingabe Kriminalitätsanteil des Verlusts durch Bildungsmangel"
+        },
+        "it": {
+          "name": "ordine dell'input quota della criminalità della perdita da carenza di istruzione"
+        },
+        "fr": {
+          "name": "ordre de la saisie part de la criminalité de la perte due au manque d'éducation"
+        },
+        "es": {
+          "name": "orden de la entrada cuota de delincuencia de la pérdida por falta de educación"
+        },
+        "zh": {
+          "name": "教育不足损失犯罪份额输入项顺序"
+        },
+        "ar": {
+          "name": "ترتيب مدخل حصة الجريمة للخسارة بسبب نقص التعليم"
+        }
+      }
     },
     {
       "name": "education loss assumptions",
       "from": "education loss",
       "verb": "has a",
-      "to": "calculator assumption"
+      "to": "calculator assumption",
+      "translations": {
+        "de": {
+          "name": "Annahmen des Verlusts durch Bildungsmangel"
+        },
+        "it": {
+          "name": "ipotesi della perdita da carenza di istruzione"
+        },
+        "fr": {
+          "name": "hypothèses de la perte due au manque d'éducation"
+        },
+        "es": {
+          "name": "supuestos de la pérdida por falta de educación"
+        },
+        "zh": {
+          "name": "教育不足损失假设"
+        },
+        "ar": {
+          "name": "افتراضات الخسارة بسبب نقص التعليم"
+        }
+      }
     },
     {
       "name": "education loss assumptions label",
       "description": "Assumptions",
       "from": "education loss assumptions",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Annahmen des Verlusts durch Bildungsmangel",
+          "description": "Annahmen"
+        },
+        "it": {
+          "name": "etichetta delle ipotesi della perdita da carenza di istruzione",
+          "description": "Ipotesi"
+        },
+        "fr": {
+          "name": "libellé des hypothèses de la perte due au manque d'éducation",
+          "description": "Hypothèses"
+        },
+        "es": {
+          "name": "etiqueta de los supuestos de la pérdida por falta de educación",
+          "description": "Supuestos"
+        },
+        "zh": {
+          "name": "教育不足损失假设标签",
+          "description": "假设"
+        },
+        "ar": {
+          "name": "تسمية افتراضات الخسارة بسبب نقص التعليم",
+          "description": "الافتراضات"
+        }
+      }
     },
     {
       "name": "education loss assumption USD per EUR",
       "from": "education loss assumptions",
       "verb": "has a",
-      "to": "USD per EUR"
+      "to": "USD per EUR",
+      "translations": {
+        "de": {
+          "name": "Annahme USD pro EUR des Verlusts durch Bildungsmangel"
+        },
+        "it": {
+          "name": "ipotesi USD per EUR della perdita da carenza di istruzione"
+        },
+        "fr": {
+          "name": "hypothèse USD par EUR de la perte due au manque d'éducation"
+        },
+        "es": {
+          "name": "supuesto USD por EUR de la pérdida por falta de educación"
+        },
+        "zh": {
+          "name": "教育不足损失 USD/EUR 假设"
+        },
+        "ar": {
+          "name": "افتراض USD لكل EUR للخسارة بسبب نقص التعليم"
+        }
+      }
     },
     {
       "name": "education loss assumption USD per EUR label",
       "description": "Exchange rate",
       "from": "education loss assumption USD per EUR",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Annahme USD pro EUR des Verlusts durch Bildungsmangel",
+          "description": "Wechselkurs"
+        },
+        "it": {
+          "name": "etichetta dell'ipotesi USD per EUR della perdita da carenza di istruzione",
+          "description": "Tasso di cambio"
+        },
+        "fr": {
+          "name": "libellé de l'hypothèse USD par EUR de la perte due au manque d'éducation",
+          "description": "Taux de change"
+        },
+        "es": {
+          "name": "etiqueta del supuesto USD por EUR de la pérdida por falta de educación",
+          "description": "Tipo de cambio"
+        },
+        "zh": {
+          "name": "教育不足损失 USD/EUR 假设标签",
+          "description": "汇率"
+        },
+        "ar": {
+          "name": "تسمية افتراض USD لكل EUR للخسارة بسبب نقص التعليم",
+          "description": "سعر الصرف"
+        }
+      }
     },
     {
       "name": "education loss assumption USD per EUR hint",
       "description": "USD per EUR, the ECB annual average of 2023 that the start page files use to convert US dollars {source:ECB euro foreign exchange reference rates}",
       "from": "education loss assumption USD per EUR",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Annahme USD pro EUR des Verlusts durch Bildungsmangel",
+          "description": "USD pro EUR, der EZB-Jahresdurchschnitt 2023, mit dem die Dateien der Startseite US-Dollar umrechnen {source:Euro-Referenzkurse der EZB}"
+        },
+        "it": {
+          "name": "suggerimento dell'ipotesi USD per EUR della perdita da carenza di istruzione",
+          "description": "USD per EUR, la media annua 2023 della BCE che i file della pagina iniziale usano per convertire i dollari USA {source:tassi di cambio di riferimento dell'euro della BCE}"
+        },
+        "fr": {
+          "name": "indication de l'hypothèse USD par EUR de la perte due au manque d'éducation",
+          "description": "USD par EUR, la moyenne annuelle 2023 de la BCE que les fichiers de la page d'accueil utilisent pour convertir les dollars américains {source:taux de change de référence de l'euro de la BCE}"
+        },
+        "es": {
+          "name": "indicación del supuesto USD por EUR de la pérdida por falta de educación",
+          "description": "USD por EUR, la media anual de 2023 del BCE que los archivos de la página de inicio usan para convertir los dólares estadounidenses {source:tipos de cambio de referencia del euro del BCE}"
+        },
+        "zh": {
+          "name": "教育不足损失 USD/EUR 假设提示",
+          "description": "USD/EUR，首页文件用于换算美元的欧洲央行 2023 年年均汇率 {source:欧洲央行欧元外汇参考汇率}"
+        },
+        "ar": {
+          "name": "تلميح افتراض USD لكل EUR للخسارة بسبب نقص التعليم",
+          "description": "USD لكل EUR، المتوسط السنوي للبنك المركزي الأوروبي لعام 2023 الذي تستخدمه ملفات الصفحة الرئيسية لتحويل الدولار الأمريكي {source:أسعار الصرف المرجعية لليورو من البنك المركزي الأوروبي}"
+        }
+      }
     },
     {
       "name": "education loss assumption world GDP",
       "from": "education loss assumptions",
       "verb": "has a",
-      "to": "world GDP"
+      "to": "world GDP",
+      "translations": {
+        "de": {
+          "name": "Annahme Welt-BIP des Verlusts durch Bildungsmangel"
+        },
+        "it": {
+          "name": "ipotesi PIL mondiale della perdita da carenza di istruzione"
+        },
+        "fr": {
+          "name": "hypothèse PIB mondial de la perte due au manque d'éducation"
+        },
+        "es": {
+          "name": "supuesto PIB mundial de la pérdida por falta de educación"
+        },
+        "zh": {
+          "name": "教育不足损失世界国内生产总值假设"
+        },
+        "ar": {
+          "name": "افتراض الناتج المحلي الإجمالي العالمي للخسارة بسبب نقص التعليم"
+        }
+      }
     },
     {
       "name": "education loss assumption world GDP label",
       "description": "World GDP 2024",
       "from": "education loss assumption world GDP",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Annahme Welt-BIP des Verlusts durch Bildungsmangel",
+          "description": "Welt-BIP 2024"
+        },
+        "it": {
+          "name": "etichetta dell'ipotesi PIL mondiale della perdita da carenza di istruzione",
+          "description": "PIL mondiale 2024"
+        },
+        "fr": {
+          "name": "libellé de l'hypothèse PIB mondial de la perte due au manque d'éducation",
+          "description": "PIB mondial 2024"
+        },
+        "es": {
+          "name": "etiqueta del supuesto PIB mundial de la pérdida por falta de educación",
+          "description": "PIB mundial 2024"
+        },
+        "zh": {
+          "name": "教育不足损失世界国内生产总值假设标签",
+          "description": "2024 年世界国内生产总值"
+        },
+        "ar": {
+          "name": "تسمية افتراض الناتج المحلي الإجمالي العالمي للخسارة بسبب نقص التعليم",
+          "description": "الناتج المحلي الإجمالي العالمي 2024"
+        }
+      }
     },
     {
       "name": "education loss assumption world GDP hint",
       "description": "Trillion EUR; the IMF value of 2024 that the start page uses for every problem, which the IMF states in US dollars {source:IMF World Economic Outlook 2024}",
       "from": "education loss assumption world GDP",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Annahme Welt-BIP des Verlusts durch Bildungsmangel",
+          "description": "Billionen EUR; der IWF-Wert von 2024, den die Startseite für jedes Problem verwendet und den der IWF in US-Dollar angibt {source:IWF-Weltwirtschaftsausblick 2024}"
+        },
+        "it": {
+          "name": "suggerimento dell'ipotesi PIL mondiale della perdita da carenza di istruzione",
+          "description": "Mila miliardi di EUR; il valore del FMI del 2024 che la pagina iniziale usa per ogni problema e che il FMI indica in dollari USA {source:FMI Prospettive dell'economia mondiale 2024}"
+        },
+        "fr": {
+          "name": "indication de l'hypothèse PIB mondial de la perte due au manque d'éducation",
+          "description": "Billions d'EUR ; la valeur du FMI de 2024 que la page d'accueil utilise pour chaque problème et que le FMI indique en dollars américains {source:FMI Perspectives de l'économie mondiale 2024}"
+        },
+        "es": {
+          "name": "indicación del supuesto PIB mundial de la pérdida por falta de educación",
+          "description": "Billones de EUR; el valor del FMI de 2024 que la página de inicio usa para cada problema y que el FMI expresa en dólares estadounidenses {source:FMI Perspectivas de la economía mundial 2024}"
+        },
+        "zh": {
+          "name": "教育不足损失世界国内生产总值假设提示",
+          "description": "万亿 EUR；首页对每个问题都使用的国际货币基金组织 2024 年数值，国际货币基金组织以美元公布该数值 {source:国际货币基金组织《世界经济展望》2024}"
+        },
+        "ar": {
+          "name": "تلميح افتراض الناتج المحلي الإجمالي العالمي للخسارة بسبب نقص التعليم",
+          "description": "تريليون EUR؛ قيمة صندوق النقد الدولي لعام 2024 التي تستخدمها الصفحة الرئيسية لكل مشكلة، والتي يذكرها صندوق النقد الدولي بالدولار الأمريكي {source:صندوق النقد الدولي - آفاق الاقتصاد العالمي 2024}"
+        }
+      }
     },
     {
       "name": "education loss assumption world GDP order",
       "from": "education loss assumption world GDP",
       "verb": "is follower of",
-      "to": "education loss assumption USD per EUR"
+      "to": "education loss assumption USD per EUR",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Annahme Welt-BIP des Verlusts durch Bildungsmangel"
+        },
+        "it": {
+          "name": "ordine dell'ipotesi PIL mondiale della perdita da carenza di istruzione"
+        },
+        "fr": {
+          "name": "ordre de l'hypothèse PIB mondial de la perte due au manque d'éducation"
+        },
+        "es": {
+          "name": "orden del supuesto PIB mundial de la pérdida por falta de educación"
+        },
+        "zh": {
+          "name": "教育不足损失世界国内生产总值假设顺序"
+        },
+        "ar": {
+          "name": "ترتيب افتراض الناتج المحلي الإجمالي العالمي للخسارة بسبب نقص التعليم"
+        }
+      }
     },
     {
       "name": "education loss headline",
       "from": "education loss",
       "verb": "has a",
-      "to": "calculator headline"
+      "to": "calculator headline",
+      "translations": {
+        "de": {
+          "name": "Überschrift des Verlusts durch Bildungsmangel"
+        },
+        "it": {
+          "name": "titolo della perdita da carenza di istruzione"
+        },
+        "fr": {
+          "name": "titre de la perte due au manque d'éducation"
+        },
+        "es": {
+          "name": "titular de la pérdida por falta de educación"
+        },
+        "zh": {
+          "name": "教育不足损失标题"
+        },
+        "ar": {
+          "name": "العنوان الرئيسي للخسارة بسبب نقص التعليم"
+        }
+      }
     },
     {
       "name": "education loss headline label",
       "description": "Potential loss of the lack of education per year",
       "from": "education loss headline",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift des Verlusts durch Bildungsmangel",
+          "description": "Potenzieller Verlust durch Bildungsmangel pro Jahr"
+        },
+        "it": {
+          "name": "etichetta del titolo della perdita da carenza di istruzione",
+          "description": "Perdita potenziale da carenza di istruzione all'anno"
+        },
+        "fr": {
+          "name": "libellé du titre de la perte due au manque d'éducation",
+          "description": "Perte potentielle due au manque d'éducation par an"
+        },
+        "es": {
+          "name": "etiqueta del titular de la pérdida por falta de educación",
+          "description": "Pérdida potencial por falta de educación al año"
+        },
+        "zh": {
+          "name": "教育不足损失标题标签",
+          "description": "每年教育缺乏的潜在损失"
+        },
+        "ar": {
+          "name": "تسمية العنوان الرئيسي للخسارة بسبب نقص التعليم",
+          "description": "الخسارة المحتملة بسبب نقص التعليم سنويًا"
+        }
+      }
     },
     {
       "name": "education loss headline hint",
       "description": "The students of today lose {result:education loss lifetime earnings:1} trillion USD of lifetime earnings because they learn too little. Spread over a working life of {result:education loss working life:0} years this is {result:education loss earnings per year:2} trillion EUR per year, and the crime that comes with the missing education adds {result:education loss crime per year:2} trillion EUR, together {result:education loss per year:2} trillion EUR per year or {result:education loss GDP share:2} % of the world GDP. The start page table shows 0.55 trillion EUR per year, the world GDP of 110.05 trillion EUR times 0.5 %.",
       "from": "education loss headline",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Überschrift des Verlusts durch Bildungsmangel",
+          "description": "Die Schülerinnen und Schüler von heute verlieren {result:Lebenseinkommen des Verlusts durch Bildungsmangel:1} Billionen USD an Lebenseinkommen, weil sie zu wenig lernen. Verteilt auf ein Erwerbsleben von {result:Erwerbsleben des Verlusts durch Bildungsmangel:0} Jahren sind das {result:Einkommen pro Jahr des Verlusts durch Bildungsmangel:2} Billionen EUR pro Jahr, und die Kriminalität, die mit der fehlenden Bildung einhergeht, fügt {result:Kriminalität pro Jahr des Verlusts durch Bildungsmangel:2} Billionen EUR hinzu, zusammen {result:Verlust durch Bildungsmangel pro Jahr:2} Billionen EUR pro Jahr oder {result:BIP-Anteil des Verlusts durch Bildungsmangel:2} % des Welt-BIP. Die Tabelle der Startseite zeigt 0,55 Billionen EUR pro Jahr, das Welt-BIP von 110,05 Billionen EUR mal 0,5 %."
+        },
+        "it": {
+          "name": "suggerimento del titolo della perdita da carenza di istruzione",
+          "description": "Gli studenti di oggi perdono {result:redditi nell'arco della vita della perdita da carenza di istruzione:1} mila miliardi di USD di redditi nell'arco della vita perché imparano troppo poco. Ripartiti su una vita lavorativa di {result:vita lavorativa della perdita da carenza di istruzione:0} anni, sono {result:redditi all'anno della perdita da carenza di istruzione:2} mila miliardi di EUR all'anno, e la criminalità che accompagna la mancanza di istruzione aggiunge {result:criminalità all'anno della perdita da carenza di istruzione:2} mila miliardi di EUR, in totale {result:perdita da carenza di istruzione all'anno:2} mila miliardi di EUR all'anno o il {result:quota di PIL della perdita da carenza di istruzione:2} % del PIL mondiale. La tabella della pagina iniziale mostra 0,55 mila miliardi di EUR all'anno, il PIL mondiale di 110,05 mila miliardi di EUR per lo 0,5 %."
+        },
+        "fr": {
+          "name": "indication du titre de la perte due au manque d'éducation",
+          "description": "Les élèves d'aujourd'hui perdent {result:revenus à vie de la perte due au manque d'éducation:1} billions d'USD de revenus à vie parce qu'ils apprennent trop peu. Répartis sur une vie active de {result:vie active de la perte due au manque d'éducation:0} ans, cela fait {result:revenus par an de la perte due au manque d'éducation:2} billions d'EUR par an, et la criminalité qui accompagne le manque d'éducation ajoute {result:criminalité par an de la perte due au manque d'éducation:2} billions d'EUR, soit au total {result:perte due au manque d'éducation par an:2} billions d'EUR par an ou {result:part du PIB de la perte due au manque d'éducation:2} % du PIB mondial. Le tableau de la page d'accueil affiche 0,55 billion d'EUR par an, le PIB mondial de 110,05 billions d'EUR multiplié par 0,5 %."
+        },
+        "es": {
+          "name": "indicación del titular de la pérdida por falta de educación",
+          "description": "Los estudiantes de hoy pierden {result:ingresos a lo largo de la vida de la pérdida por falta de educación:1} billones de USD de ingresos a lo largo de la vida porque aprenden demasiado poco. Repartidos a lo largo de una vida laboral de {result:vida laboral de la pérdida por falta de educación:0} años, son {result:ingresos al año de la pérdida por falta de educación:2} billones de EUR al año, y la delincuencia que acompaña a la falta de educación añade {result:delincuencia al año de la pérdida por falta de educación:2} billones de EUR, en total {result:pérdida por falta de educación al año:2} billones de EUR al año o el {result:cuota del PIB de la pérdida por falta de educación:2} % del PIB mundial. La tabla de la página de inicio muestra 0,55 billones de EUR al año, el PIB mundial de 110,05 billones de EUR por el 0,5 %."
+        },
+        "zh": {
+          "name": "教育不足损失标题提示",
+          "description": "当今学生因学得太少而损失 {result:教育不足损失终身收入:1} 万亿 USD 的终身收入。分摊到 {result:教育不足损失工作年限:0} 年的工作年限上，即每年 {result:教育不足损失年度收入:2} 万亿 EUR，伴随教育缺失而来的犯罪又增加 {result:教育不足损失年度犯罪:2} 万亿 EUR，合计每年 {result:教育不足年度损失:2} 万亿 EUR，即世界国内生产总值的 {result:教育不足损失国内生产总值份额:2}%。首页表格显示每年 0.55 万亿 EUR，即 110.05 万亿 EUR 的世界国内生产总值乘以 0.5%。"
+        },
+        "ar": {
+          "name": "تلميح العنوان الرئيسي للخسارة بسبب نقص التعليم",
+          "description": "يخسر طلاب اليوم {result:الدخل مدى الحياة للخسارة بسبب نقص التعليم:1} تريليون USD من الدخل مدى الحياة لأنهم يتعلّمون القليل جدًا. وبتوزيعها على حياة عملية مدتها {result:الحياة العملية للخسارة بسبب نقص التعليم:0} عامًا تبلغ {result:الدخل السنوي للخسارة بسبب نقص التعليم:2} تريليون EUR سنويًا، وتضيف الجريمة المصاحبة لنقص التعليم {result:الجريمة السنوية للخسارة بسبب نقص التعليم:2} تريليون EUR، أي ما مجموعه {result:خسارة سنوية بسبب نقص التعليم:2} تريليون EUR سنويًا أو {result:حصة الناتج المحلي الإجمالي للخسارة بسبب نقص التعليم:2} % من الناتج المحلي الإجمالي العالمي. ويعرض جدول الصفحة الرئيسية 0.55 تريليون EUR سنويًا، أي الناتج المحلي الإجمالي العالمي البالغ 110.05 تريليون EUR مضروبًا في 0.5 %."
+        }
+      }
     },
     {
       "name": "education loss headline per year",
       "from": "education loss headline",
       "verb": "with",
-      "to": "education loss per year"
+      "to": "education loss per year",
+      "translations": {
+        "de": {
+          "name": "Überschrift Jahreswert des Verlusts durch Bildungsmangel"
+        },
+        "it": {
+          "name": "titolo valore annuo della perdita da carenza di istruzione"
+        },
+        "fr": {
+          "name": "titre valeur annuelle de la perte due au manque d'éducation"
+        },
+        "es": {
+          "name": "titular valor anual de la pérdida por falta de educación"
+        },
+        "zh": {
+          "name": "教育不足损失标题年度值"
+        },
+        "ar": {
+          "name": "العنوان الرئيسي للقيمة السنوية للخسارة بسبب نقص التعليم"
+        }
+      }
     },
     {
       "name": "education loss headline per year label",
       "description": "Trillion EUR per year",
       "from": "education loss headline per year",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift Jahreswert des Verlusts durch Bildungsmangel",
+          "description": "Billionen EUR pro Jahr"
+        },
+        "it": {
+          "name": "etichetta del titolo valore annuo della perdita da carenza di istruzione",
+          "description": "Mila miliardi di EUR all'anno"
+        },
+        "fr": {
+          "name": "libellé du titre valeur annuelle de la perte due au manque d'éducation",
+          "description": "Billions d'EUR par an"
+        },
+        "es": {
+          "name": "etiqueta del titular valor anual de la pérdida por falta de educación",
+          "description": "Billones de EUR al año"
+        },
+        "zh": {
+          "name": "教育不足损失标题年度值标签",
+          "description": "每年万亿 EUR"
+        },
+        "ar": {
+          "name": "تسمية العنوان الرئيسي للقيمة السنوية للخسارة بسبب نقص التعليم",
+          "description": "تريليون EUR سنويًا"
+        }
+      }
     },
     {
       "name": "education loss headline GDP share",
       "from": "education loss headline",
       "verb": "with",
-      "to": "education loss GDP share"
+      "to": "education loss GDP share",
+      "translations": {
+        "de": {
+          "name": "Überschrift BIP-Anteil des Verlusts durch Bildungsmangel"
+        },
+        "it": {
+          "name": "titolo quota di PIL della perdita da carenza di istruzione"
+        },
+        "fr": {
+          "name": "titre part du PIB de la perte due au manque d'éducation"
+        },
+        "es": {
+          "name": "titular cuota del PIB de la pérdida por falta de educación"
+        },
+        "zh": {
+          "name": "教育不足损失标题国内生产总值份额"
+        },
+        "ar": {
+          "name": "العنوان الرئيسي لحصة الناتج المحلي الإجمالي للخسارة بسبب نقص التعليم"
+        }
+      }
     },
     {
       "name": "education loss headline GDP share label",
       "description": "Share of the world GDP",
       "from": "education loss headline GDP share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift BIP-Anteil des Verlusts durch Bildungsmangel",
+          "description": "Anteil am Welt-BIP"
+        },
+        "it": {
+          "name": "etichetta del titolo quota di PIL della perdita da carenza di istruzione",
+          "description": "Quota del PIL mondiale"
+        },
+        "fr": {
+          "name": "libellé du titre part du PIB de la perte due au manque d'éducation",
+          "description": "Part du PIB mondial"
+        },
+        "es": {
+          "name": "etiqueta del titular cuota del PIB de la pérdida por falta de educación",
+          "description": "Cuota del PIB mundial"
+        },
+        "zh": {
+          "name": "教育不足损失标题国内生产总值份额标签",
+          "description": "占世界国内生产总值的份额"
+        },
+        "ar": {
+          "name": "تسمية العنوان الرئيسي لحصة الناتج المحلي الإجمالي للخسارة بسبب نقص التعليم",
+          "description": "الحصة من الناتج المحلي الإجمالي العالمي"
+        }
+      }
     },
     {
       "name": "education loss headline GDP share order",
       "from": "education loss headline GDP share",
       "verb": "is follower of",
-      "to": "education loss headline per year"
+      "to": "education loss headline per year",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Überschrift BIP-Anteil des Verlusts durch Bildungsmangel"
+        },
+        "it": {
+          "name": "ordine del titolo quota di PIL della perdita da carenza di istruzione"
+        },
+        "fr": {
+          "name": "ordre du titre part du PIB de la perte due au manque d'éducation"
+        },
+        "es": {
+          "name": "orden del titular cuota del PIB de la pérdida por falta de educación"
+        },
+        "zh": {
+          "name": "教育不足损失标题国内生产总值份额顺序"
+        },
+        "ar": {
+          "name": "ترتيب العنوان الرئيسي لحصة الناتج المحلي الإجمالي للخسارة بسبب نقص التعليم"
+        }
+      }
     },
     {
       "name": "education loss columns",
       "from": "education loss",
       "verb": "has a",
-      "to": "calculator result column"
+      "to": "calculator result column",
+      "translations": {
+        "de": {
+          "name": "Spalten des Verlusts durch Bildungsmangel"
+        },
+        "it": {
+          "name": "colonne della perdita da carenza di istruzione"
+        },
+        "fr": {
+          "name": "colonnes de la perte due au manque d'éducation"
+        },
+        "es": {
+          "name": "columnas de la pérdida por falta de educación"
+        },
+        "zh": {
+          "name": "教育不足损失列"
+        },
+        "ar": {
+          "name": "أعمدة الخسارة بسبب نقص التعليم"
+        }
+      }
     },
     {
       "name": "education loss columns label",
       "description": "How the loss is built",
       "from": "education loss columns",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Spalten des Verlusts durch Bildungsmangel",
+          "description": "Wie sich der Verlust zusammensetzt"
+        },
+        "it": {
+          "name": "etichetta delle colonne della perdita da carenza di istruzione",
+          "description": "Come si compone la perdita"
+        },
+        "fr": {
+          "name": "libellé des colonnes de la perte due au manque d'éducation",
+          "description": "Comment se compose la perte"
+        },
+        "es": {
+          "name": "etiqueta de las columnas de la pérdida por falta de educación",
+          "description": "Cómo se compone la pérdida"
+        },
+        "zh": {
+          "name": "教育不足损失列标签",
+          "description": "损失的构成"
+        },
+        "ar": {
+          "name": "تسمية أعمدة الخسارة بسبب نقص التعليم",
+          "description": "كيف تتكوّن الخسارة"
+        }
+      }
     },
     {
       "name": "education loss column value",
       "from": "education loss columns",
       "verb": "has a",
-      "to": "value"
+      "to": "value",
+      "translations": {
+        "de": {
+          "name": "Spalte Wert des Verlusts durch Bildungsmangel"
+        },
+        "it": {
+          "name": "colonna valore della perdita da carenza di istruzione"
+        },
+        "fr": {
+          "name": "colonne valeur de la perte due au manque d'éducation"
+        },
+        "es": {
+          "name": "columna valor de la pérdida por falta de educación"
+        },
+        "zh": {
+          "name": "教育不足损失数值列"
+        },
+        "ar": {
+          "name": "عمود القيمة للخسارة بسبب نقص التعليم"
+        }
+      }
     },
     {
       "name": "education loss column value label",
       "description": "Your case",
       "from": "education loss column value",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Spalte Wert des Verlusts durch Bildungsmangel",
+          "description": "Ihr Fall"
+        },
+        "it": {
+          "name": "etichetta della colonna valore della perdita da carenza di istruzione",
+          "description": "Il Suo caso"
+        },
+        "fr": {
+          "name": "libellé de la colonne valeur de la perte due au manque d'éducation",
+          "description": "Votre cas"
+        },
+        "es": {
+          "name": "etiqueta de la columna valor de la pérdida por falta de educación",
+          "description": "Su caso"
+        },
+        "zh": {
+          "name": "教育不足损失数值列标签",
+          "description": "您的情况"
+        },
+        "ar": {
+          "name": "تسمية عمود القيمة للخسارة بسبب نقص التعليم",
+          "description": "حالتك"
+        }
+      }
     },
     {
       "name": "education loss row groups",
       "from": "education loss",
       "verb": "has a",
-      "to": "calculator row group"
+      "to": "calculator row group",
+      "translations": {
+        "de": {
+          "name": "Zeilengruppen des Verlusts durch Bildungsmangel"
+        },
+        "it": {
+          "name": "gruppi di righe della perdita da carenza di istruzione"
+        },
+        "fr": {
+          "name": "groupes de lignes de la perte due au manque d'éducation"
+        },
+        "es": {
+          "name": "grupos de filas de la pérdida por falta de educación"
+        },
+        "zh": {
+          "name": "教育不足损失行组"
+        },
+        "ar": {
+          "name": "مجموعات الصفوف للخسارة بسبب نقص التعليم"
+        }
+      }
     },
     {
       "name": "education loss rows loss",
       "from": "education loss row groups",
       "verb": "has a",
-      "to": "loss"
+      "to": "loss",
+      "translations": {
+        "de": {
+          "name": "Zeilen Verlust des Verlusts durch Bildungsmangel"
+        },
+        "it": {
+          "name": "righe perdita della perdita da carenza di istruzione"
+        },
+        "fr": {
+          "name": "lignes perte de la perte due au manque d'éducation"
+        },
+        "es": {
+          "name": "filas pérdida de la pérdida por falta de educación"
+        },
+        "zh": {
+          "name": "教育不足损失的损失行"
+        },
+        "ar": {
+          "name": "صفوف الخسارة للخسارة بسبب نقص التعليم"
+        }
+      }
     },
     {
       "name": "education loss rows loss label",
       "description": "From the lost lifetime earnings to the world",
       "from": "education loss rows loss",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeilen Verlust des Verlusts durch Bildungsmangel",
+          "description": "Vom verlorenen Lebenseinkommen zur ganzen Welt"
+        },
+        "it": {
+          "name": "etichetta delle righe perdita della perdita da carenza di istruzione",
+          "description": "Dai redditi persi nell'arco della vita al mondo intero"
+        },
+        "fr": {
+          "name": "libellé des lignes perte de la perte due au manque d'éducation",
+          "description": "Des revenus à vie perdus au monde entier"
+        },
+        "es": {
+          "name": "etiqueta de las filas pérdida de la pérdida por falta de educación",
+          "description": "De los ingresos a lo largo de la vida perdidos al mundo entero"
+        },
+        "zh": {
+          "name": "教育不足损失的损失行标签",
+          "description": "从损失的终身收入到全世界"
+        },
+        "ar": {
+          "name": "تسمية صفوف الخسارة للخسارة بسبب نقص التعليم",
+          "description": "من الدخل مدى الحياة المفقود إلى العالم بأسره"
+        }
+      }
     },
     {
       "name": "education loss row earnings per year",
       "from": "education loss rows loss",
       "verb": "has a",
-      "to": "education loss earnings per year"
+      "to": "education loss earnings per year",
+      "translations": {
+        "de": {
+          "name": "Zeile Einkommen pro Jahr des Verlusts durch Bildungsmangel"
+        },
+        "it": {
+          "name": "riga redditi all'anno della perdita da carenza di istruzione"
+        },
+        "fr": {
+          "name": "ligne revenus par an de la perte due au manque d'éducation"
+        },
+        "es": {
+          "name": "fila ingresos al año de la pérdida por falta de educación"
+        },
+        "zh": {
+          "name": "教育不足损失年度收入行"
+        },
+        "ar": {
+          "name": "صف الدخل السنوي للخسارة بسبب نقص التعليم"
+        }
+      }
     },
     {
       "name": "education loss row earnings per year label",
       "description": "Lost earnings",
       "from": "education loss row earnings per year",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile Einkommen pro Jahr des Verlusts durch Bildungsmangel",
+          "description": "Verlorenes Einkommen"
+        },
+        "it": {
+          "name": "etichetta della riga redditi all'anno della perdita da carenza di istruzione",
+          "description": "Redditi persi"
+        },
+        "fr": {
+          "name": "libellé de la ligne revenus par an de la perte due au manque d'éducation",
+          "description": "Revenus perdus"
+        },
+        "es": {
+          "name": "etiqueta de la fila ingresos al año de la pérdida por falta de educación",
+          "description": "Ingresos perdidos"
+        },
+        "zh": {
+          "name": "教育不足损失年度收入行标签",
+          "description": "损失的收入"
+        },
+        "ar": {
+          "name": "تسمية صف الدخل السنوي للخسارة بسبب نقص التعليم",
+          "description": "الدخل المفقود"
+        }
+      }
     },
     {
       "name": "education loss row earnings per year hint",
       "description": "trillion EUR per year: the lost lifetime earnings divided by the working life and converted to euro",
       "from": "education loss row earnings per year",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile Einkommen pro Jahr des Verlusts durch Bildungsmangel",
+          "description": "Billionen EUR pro Jahr: das verlorene Lebenseinkommen geteilt durch das Erwerbsleben und in Euro umgerechnet"
+        },
+        "it": {
+          "name": "suggerimento della riga redditi all'anno della perdita da carenza di istruzione",
+          "description": "mila miliardi di EUR all'anno: i redditi persi nell'arco della vita divisi per la vita lavorativa e convertiti in euro"
+        },
+        "fr": {
+          "name": "indication de la ligne revenus par an de la perte due au manque d'éducation",
+          "description": "billions d'EUR par an : les revenus à vie perdus divisés par la vie active et convertis en euros"
+        },
+        "es": {
+          "name": "indicación de la fila ingresos al año de la pérdida por falta de educación",
+          "description": "billones de EUR al año: los ingresos a lo largo de la vida perdidos divididos por la vida laboral y convertidos a euros"
+        },
+        "zh": {
+          "name": "教育不足损失年度收入行提示",
+          "description": "每年万亿 EUR：损失的终身收入除以工作年限并换算为欧元"
+        },
+        "ar": {
+          "name": "تلميح صف الدخل السنوي للخسارة بسبب نقص التعليم",
+          "description": "تريليون EUR سنويًا: الدخل مدى الحياة المفقود مقسومًا على الحياة العملية ومحوَّلًا إلى اليورو"
+        }
+      }
     },
     {
       "name": "education loss row crime per year",
       "from": "education loss rows loss",
       "verb": "has a",
-      "to": "education loss crime per year"
+      "to": "education loss crime per year",
+      "translations": {
+        "de": {
+          "name": "Zeile Kriminalität pro Jahr des Verlusts durch Bildungsmangel"
+        },
+        "it": {
+          "name": "riga criminalità all'anno della perdita da carenza di istruzione"
+        },
+        "fr": {
+          "name": "ligne criminalité par an de la perte due au manque d'éducation"
+        },
+        "es": {
+          "name": "fila delincuencia al año de la pérdida por falta de educación"
+        },
+        "zh": {
+          "name": "教育不足损失年度犯罪行"
+        },
+        "ar": {
+          "name": "صف الجريمة السنوية للخسارة بسبب نقص التعليم"
+        }
+      }
     },
     {
       "name": "education loss row crime per year label",
       "description": "Cost of crime",
       "from": "education loss row crime per year",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile Kriminalität pro Jahr des Verlusts durch Bildungsmangel",
+          "description": "Kosten der Kriminalität"
+        },
+        "it": {
+          "name": "etichetta della riga criminalità all'anno della perdita da carenza di istruzione",
+          "description": "Costo della criminalità"
+        },
+        "fr": {
+          "name": "libellé de la ligne criminalité par an de la perte due au manque d'éducation",
+          "description": "Coût de la criminalité"
+        },
+        "es": {
+          "name": "etiqueta de la fila delincuencia al año de la pérdida por falta de educación",
+          "description": "Coste de la delincuencia"
+        },
+        "zh": {
+          "name": "教育不足损失年度犯罪行标签",
+          "description": "犯罪成本"
+        },
+        "ar": {
+          "name": "تسمية صف الجريمة السنوية للخسارة بسبب نقص التعليم",
+          "description": "تكلفة الجريمة"
+        }
+      }
     },
     {
       "name": "education loss row crime per year hint",
       "description": "trillion EUR per year: the lost earnings times the cost of crime per lost earnings",
       "from": "education loss row crime per year",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile Kriminalität pro Jahr des Verlusts durch Bildungsmangel",
+          "description": "Billionen EUR pro Jahr: das verlorene Einkommen mal die Kosten der Kriminalität je verlorenem Einkommen"
+        },
+        "it": {
+          "name": "suggerimento della riga criminalità all'anno della perdita da carenza di istruzione",
+          "description": "mila miliardi di EUR all'anno: i redditi persi per il costo della criminalità per reddito perso"
+        },
+        "fr": {
+          "name": "indication de la ligne criminalité par an de la perte due au manque d'éducation",
+          "description": "billions d'EUR par an : les revenus perdus multipliés par le coût de la criminalité par revenu perdu"
+        },
+        "es": {
+          "name": "indicación de la fila delincuencia al año de la pérdida por falta de educación",
+          "description": "billones de EUR al año: los ingresos perdidos multiplicados por el coste de la delincuencia por ingreso perdido"
+        },
+        "zh": {
+          "name": "教育不足损失年度犯罪行提示",
+          "description": "每年万亿 EUR：损失的收入乘以每单位损失收入的犯罪成本"
+        },
+        "ar": {
+          "name": "تلميح صف الجريمة السنوية للخسارة بسبب نقص التعليم",
+          "description": "تريليون EUR سنويًا: الدخل المفقود مضروبًا في تكلفة الجريمة لكل وحدة من الدخل المفقود"
+        }
+      }
     },
     {
       "name": "education loss row crime per year order",
       "from": "education loss row crime per year",
       "verb": "is follower of",
-      "to": "education loss row earnings per year"
+      "to": "education loss row earnings per year",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeile Kriminalität pro Jahr des Verlusts durch Bildungsmangel"
+        },
+        "it": {
+          "name": "ordine della riga criminalità all'anno della perdita da carenza di istruzione"
+        },
+        "fr": {
+          "name": "ordre de la ligne criminalité par an de la perte due au manque d'éducation"
+        },
+        "es": {
+          "name": "orden de la fila delincuencia al año de la pérdida por falta de educación"
+        },
+        "zh": {
+          "name": "教育不足损失年度犯罪行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صف الجريمة السنوية للخسارة بسبب نقص التعليم"
+        }
+      }
     },
     {
       "name": "education loss row per year",
       "from": "education loss rows loss",
       "verb": "has a",
-      "to": "education loss per year"
+      "to": "education loss per year",
+      "translations": {
+        "de": {
+          "name": "Zeile Jahreswert des Verlusts durch Bildungsmangel"
+        },
+        "it": {
+          "name": "riga valore annuo della perdita da carenza di istruzione"
+        },
+        "fr": {
+          "name": "ligne valeur annuelle de la perte due au manque d'éducation"
+        },
+        "es": {
+          "name": "fila valor anual de la pérdida por falta de educación"
+        },
+        "zh": {
+          "name": "教育不足损失年度值行"
+        },
+        "ar": {
+          "name": "صف القيمة السنوية للخسارة بسبب نقص التعليم"
+        }
+      }
     },
     {
       "name": "education loss row per year label",
       "description": "Potential loss of the lack of education",
       "from": "education loss row per year",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile Jahreswert des Verlusts durch Bildungsmangel",
+          "description": "Potenzieller Verlust durch Bildungsmangel"
+        },
+        "it": {
+          "name": "etichetta della riga valore annuo della perdita da carenza di istruzione",
+          "description": "Perdita potenziale da carenza di istruzione"
+        },
+        "fr": {
+          "name": "libellé de la ligne valeur annuelle de la perte due au manque d'éducation",
+          "description": "Perte potentielle due au manque d'éducation"
+        },
+        "es": {
+          "name": "etiqueta de la fila valor anual de la pérdida por falta de educación",
+          "description": "Pérdida potencial por falta de educación"
+        },
+        "zh": {
+          "name": "教育不足损失年度值行标签",
+          "description": "教育缺乏的潜在损失"
+        },
+        "ar": {
+          "name": "تسمية صف القيمة السنوية للخسارة بسبب نقص التعليم",
+          "description": "الخسارة المحتملة بسبب نقص التعليم"
+        }
+      }
     },
     {
       "name": "education loss row per year hint",
       "description": "trillion EUR per year: the lost earnings plus the cost of crime; the start page table shows 0.55, the world GDP of 110.05 trillion EUR times 0.5 %",
       "from": "education loss row per year",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile Jahreswert des Verlusts durch Bildungsmangel",
+          "description": "Billionen EUR pro Jahr: das verlorene Einkommen plus die Kosten der Kriminalität; die Tabelle der Startseite zeigt 0,55, das Welt-BIP von 110,05 Billionen EUR mal 0,5 %"
+        },
+        "it": {
+          "name": "suggerimento della riga valore annuo della perdita da carenza di istruzione",
+          "description": "mila miliardi di EUR all'anno: i redditi persi più il costo della criminalità; la tabella della pagina iniziale mostra 0,55, il PIL mondiale di 110,05 mila miliardi di EUR per lo 0,5 %"
+        },
+        "fr": {
+          "name": "indication de la ligne valeur annuelle de la perte due au manque d'éducation",
+          "description": "billions d'EUR par an : les revenus perdus plus le coût de la criminalité ; le tableau de la page d'accueil affiche 0,55, le PIB mondial de 110,05 billions d'EUR multiplié par 0,5 %"
+        },
+        "es": {
+          "name": "indicación de la fila valor anual de la pérdida por falta de educación",
+          "description": "billones de EUR al año: los ingresos perdidos más el coste de la delincuencia; la tabla de la página de inicio muestra 0,55, el PIB mundial de 110,05 billones de EUR por el 0,5 %"
+        },
+        "zh": {
+          "name": "教育不足损失年度值行提示",
+          "description": "每年万亿 EUR：损失的收入加上犯罪成本；首页表格显示 0.55，即 110.05 万亿 EUR 的世界国内生产总值乘以 0.5%"
+        },
+        "ar": {
+          "name": "تلميح صف القيمة السنوية للخسارة بسبب نقص التعليم",
+          "description": "تريليون EUR سنويًا: الدخل المفقود مضافًا إليه تكلفة الجريمة؛ ويعرض جدول الصفحة الرئيسية 0.55، أي الناتج المحلي الإجمالي العالمي البالغ 110.05 تريليون EUR مضروبًا في 0.5 %"
+        }
+      }
     },
     {
       "name": "education loss row per year highlight",
       "from": "education loss row per year",
       "verb": "has a",
-      "to": "calculator highlight"
+      "to": "calculator highlight",
+      "translations": {
+        "de": {
+          "name": "Hervorhebung der Zeile Jahreswert des Verlusts durch Bildungsmangel"
+        },
+        "it": {
+          "name": "evidenziazione della riga valore annuo della perdita da carenza di istruzione"
+        },
+        "fr": {
+          "name": "mise en évidence de la ligne valeur annuelle de la perte due au manque d'éducation"
+        },
+        "es": {
+          "name": "resaltado de la fila valor anual de la pérdida por falta de educación"
+        },
+        "zh": {
+          "name": "教育不足损失年度值行突出显示"
+        },
+        "ar": {
+          "name": "إبراز صف القيمة السنوية للخسارة بسبب نقص التعليم"
+        }
+      }
     },
     {
       "name": "education loss row per year order",
       "from": "education loss row per year",
       "verb": "is follower of",
-      "to": "education loss row crime per year"
+      "to": "education loss row crime per year",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeile Jahreswert des Verlusts durch Bildungsmangel"
+        },
+        "it": {
+          "name": "ordine della riga valore annuo della perdita da carenza di istruzione"
+        },
+        "fr": {
+          "name": "ordre de la ligne valeur annuelle de la perte due au manque d'éducation"
+        },
+        "es": {
+          "name": "orden de la fila valor anual de la pérdida por falta de educación"
+        },
+        "zh": {
+          "name": "教育不足损失年度值行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صف القيمة السنوية للخسارة بسبب نقص التعليم"
+        }
+      }
     },
     {
       "name": "education loss row GDP share",
       "from": "education loss rows loss",
       "verb": "has a",
-      "to": "education loss GDP share"
+      "to": "education loss GDP share",
+      "translations": {
+        "de": {
+          "name": "Zeile BIP-Anteil des Verlusts durch Bildungsmangel"
+        },
+        "it": {
+          "name": "riga quota di PIL della perdita da carenza di istruzione"
+        },
+        "fr": {
+          "name": "ligne part du PIB de la perte due au manque d'éducation"
+        },
+        "es": {
+          "name": "fila cuota del PIB de la pérdida por falta de educación"
+        },
+        "zh": {
+          "name": "教育不足损失国内生产总值份额行"
+        },
+        "ar": {
+          "name": "صف حصة الناتج المحلي الإجمالي للخسارة بسبب نقص التعليم"
+        }
+      }
     },
     {
       "name": "education loss row GDP share label",
       "description": "Share of the world GDP",
       "from": "education loss row GDP share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile BIP-Anteil des Verlusts durch Bildungsmangel",
+          "description": "Anteil am Welt-BIP"
+        },
+        "it": {
+          "name": "etichetta della riga quota di PIL della perdita da carenza di istruzione",
+          "description": "Quota del PIL mondiale"
+        },
+        "fr": {
+          "name": "libellé de la ligne part du PIB de la perte due au manque d'éducation",
+          "description": "Part du PIB mondial"
+        },
+        "es": {
+          "name": "etiqueta de la fila cuota del PIB de la pérdida por falta de educación",
+          "description": "Cuota del PIB mundial"
+        },
+        "zh": {
+          "name": "教育不足损失国内生产总值份额行标签",
+          "description": "占世界国内生产总值的份额"
+        },
+        "ar": {
+          "name": "تسمية صف حصة الناتج المحلي الإجمالي للخسارة بسبب نقص التعليم",
+          "description": "الحصة من الناتج المحلي الإجمالي العالمي"
+        }
+      }
     },
     {
       "name": "education loss row GDP share hint",
       "description": "the loss divided by the world GDP of 110.05 trillion EUR; the start page table shows 0.5 %",
       "from": "education loss row GDP share",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile BIP-Anteil des Verlusts durch Bildungsmangel",
+          "description": "der Verlust geteilt durch das Welt-BIP von 110,05 Billionen EUR; die Tabelle der Startseite zeigt 0,5 %"
+        },
+        "it": {
+          "name": "suggerimento della riga quota di PIL della perdita da carenza di istruzione",
+          "description": "la perdita divisa per il PIL mondiale di 110,05 mila miliardi di EUR; la tabella della pagina iniziale mostra lo 0,5 %"
+        },
+        "fr": {
+          "name": "indication de la ligne part du PIB de la perte due au manque d'éducation",
+          "description": "la perte divisée par le PIB mondial de 110,05 billions d'EUR ; le tableau de la page d'accueil affiche 0,5 %"
+        },
+        "es": {
+          "name": "indicación de la fila cuota del PIB de la pérdida por falta de educación",
+          "description": "la pérdida dividida por el PIB mundial de 110,05 billones de EUR; la tabla de la página de inicio muestra el 0,5 %"
+        },
+        "zh": {
+          "name": "教育不足损失国内生产总值份额行提示",
+          "description": "损失除以 110.05 万亿 EUR 的世界国内生产总值；首页表格显示 0.5%"
+        },
+        "ar": {
+          "name": "تلميح صف حصة الناتج المحلي الإجمالي للخسارة بسبب نقص التعليم",
+          "description": "الخسارة مقسومة على الناتج المحلي الإجمالي العالمي البالغ 110.05 تريليون EUR؛ ويعرض جدول الصفحة الرئيسية 0.5 %"
+        }
+      }
     },
     {
       "name": "education loss row GDP share order",
       "from": "education loss row GDP share",
       "verb": "is follower of",
-      "to": "education loss row per year"
+      "to": "education loss row per year",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeile BIP-Anteil des Verlusts durch Bildungsmangel"
+        },
+        "it": {
+          "name": "ordine della riga quota di PIL della perdita da carenza di istruzione"
+        },
+        "fr": {
+          "name": "ordre de la ligne part du PIB de la perte due au manque d'éducation"
+        },
+        "es": {
+          "name": "orden de la fila cuota del PIB de la pérdida por falta de educación"
+        },
+        "zh": {
+          "name": "教育不足损失国内生产总值份额行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صف حصة الناتج المحلي الإجمالي للخسارة بسبب نقص التعليم"
+        }
+      }
     },
     {
       "name": "education loss detail tables",
       "from": "education loss",
       "verb": "has a",
-      "to": "calculator detail table"
+      "to": "calculator detail table",
+      "translations": {
+        "de": {
+          "name": "Detailtabellen des Verlusts durch Bildungsmangel"
+        },
+        "it": {
+          "name": "tabelle di dettaglio della perdita da carenza di istruzione"
+        },
+        "fr": {
+          "name": "tableaux de détail de la perte due au manque d'éducation"
+        },
+        "es": {
+          "name": "tablas de detalle de la pérdida por falta de educación"
+        },
+        "zh": {
+          "name": "教育不足损失明细表"
+        },
+        "ar": {
+          "name": "جداول التفاصيل للخسارة بسبب نقص التعليم"
+        }
+      }
     },
     {
       "name": "education loss detail tables label",
       "description": "Formulas and sources",
       "from": "education loss detail tables",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Detailtabellen des Verlusts durch Bildungsmangel",
+          "description": "Formeln und Quellen"
+        },
+        "it": {
+          "name": "etichetta delle tabelle di dettaglio della perdita da carenza di istruzione",
+          "description": "Formule e fonti"
+        },
+        "fr": {
+          "name": "libellé des tableaux de détail de la perte due au manque d'éducation",
+          "description": "Formules et sources"
+        },
+        "es": {
+          "name": "etiqueta de las tablas de detalle de la pérdida por falta de educación",
+          "description": "Fórmulas y fuentes"
+        },
+        "zh": {
+          "name": "教育不足损失明细表标签",
+          "description": "公式和来源"
+        },
+        "ar": {
+          "name": "تسمية جداول التفاصيل للخسارة بسبب نقص التعليم",
+          "description": "الصيغ والمصادر"
+        }
+      }
     },
     {
       "name": "education loss notes",
       "from": "education loss",
       "verb": "has a",
-      "to": "calculator note"
+      "to": "calculator note",
+      "translations": {
+        "de": {
+          "name": "Anmerkungen des Verlusts durch Bildungsmangel"
+        },
+        "it": {
+          "name": "note della perdita da carenza di istruzione"
+        },
+        "fr": {
+          "name": "notes de la perte due au manque d'éducation"
+        },
+        "es": {
+          "name": "notas de la pérdida por falta de educación"
+        },
+        "zh": {
+          "name": "教育不足损失注释"
+        },
+        "ar": {
+          "name": "ملاحظات الخسارة بسبب نقص التعليم"
+        }
+      }
     },
     {
       "name": "education loss notes label",
       "description": "Notes",
       "from": "education loss notes",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkungen des Verlusts durch Bildungsmangel",
+          "description": "Anmerkungen"
+        },
+        "it": {
+          "name": "etichetta delle note della perdita da carenza di istruzione",
+          "description": "Note"
+        },
+        "fr": {
+          "name": "libellé des notes de la perte due au manque d'éducation",
+          "description": "Notes"
+        },
+        "es": {
+          "name": "etiqueta de las notas de la pérdida por falta de educación",
+          "description": "Notas"
+        },
+        "zh": {
+          "name": "教育不足损失注释标签",
+          "description": "注释"
+        },
+        "ar": {
+          "name": "تسمية ملاحظات الخسارة بسبب نقص التعليم",
+          "description": "ملاحظات"
+        }
+      }
     },
     {
       "name": "education loss note other estimates",
       "description": "The start page table assumes that the lack of education costs 0.5 % of the world GDP or 0.55 trillion EUR per year. The page reproduces this number with the 21 trillion USD of 2022, a working life of 40 years, which is an assumption, and the lower bound of the crime share. Without the crime the lost earnings alone are 0.49 trillion EUR per year, and with the estimate of 2021 of 17 trillion USD {source:World Bank UNESCO UNICEF (2021) The State of the Global Education Crisis} the loss is 0.45 trillion EUR. A much bigger loss follows if all the youth who do not reach basic skills are counted and not only the students of today: two thirds of the youth of the world do not reach basic skills, and the world GDP lost until 2100 is 543 % of the current world GDP in present value {source:Gust, Hanushek & Woessmann (2024)}, about 7 % of the GDP per year if it is spread evenly over the 76 years to 2100, fourteen times the share of the start page.",
       "from": "education loss notes",
       "verb": "has a",
-      "to": "education loss lifetime earnings"
+      "to": "education loss lifetime earnings",
+      "translations": {
+        "de": {
+          "name": "Anmerkung andere Schätzungen des Verlusts durch Bildungsmangel",
+          "description": "Die Tabelle der Startseite nimmt an, dass der Bildungsmangel 0,5 % des Welt-BIP oder 0,55 Billionen EUR pro Jahr kostet. Die Seite reproduziert diese Zahl mit den 21 Billionen USD von 2022, einem Erwerbsleben von 40 Jahren, was eine Annahme ist, und der Untergrenze des Kriminalitätsanteils. Ohne die Kriminalität beträgt allein das verlorene Einkommen 0,49 Billionen EUR pro Jahr, und mit der Schätzung von 2021 von 17 Billionen USD {source:World Bank UNESCO UNICEF (2021) The State of the Global Education Crisis} beträgt der Verlust 0,45 Billionen EUR. Ein viel größerer Verlust ergibt sich, wenn alle Jugendlichen gezählt werden, die keine Grundkompetenzen erreichen, und nicht nur die heutigen Schülerinnen und Schüler: zwei Drittel der Jugendlichen der Welt erreichen keine Grundkompetenzen, und das bis 2100 verlorene Welt-BIP beträgt im Barwert 543 % des heutigen Welt-BIP {source:Gust, Hanushek & Woessmann (2024)}, rund 7 % des BIP pro Jahr, wenn es gleichmäßig auf die 76 Jahre bis 2100 verteilt wird, das Vierzehnfache des Anteils der Startseite."
+        },
+        "it": {
+          "name": "nota altre stime della perdita da carenza di istruzione",
+          "description": "La tabella della pagina iniziale ipotizza che la carenza di istruzione costi lo 0,5 % del PIL mondiale o 0,55 mila miliardi di EUR all'anno. La pagina riproduce questo numero con i 21 mila miliardi di USD del 2022, una vita lavorativa di 40 anni, che è un'ipotesi, e il limite inferiore della quota della criminalità. Senza la criminalità i soli redditi persi sono 0,49 mila miliardi di EUR all'anno, e con la stima del 2021 di 17 mila miliardi di USD {source:World Bank UNESCO UNICEF (2021) The State of the Global Education Crisis} la perdita è di 0,45 mila miliardi di EUR. Una perdita molto più grande risulta se si contano tutti i giovani che non raggiungono le competenze di base e non solo gli studenti di oggi: due terzi dei giovani del mondo non raggiungono le competenze di base, e il PIL mondiale perso fino al 2100 è pari in valore attuale al 543 % del PIL mondiale attuale {source:Gust, Hanushek & Woessmann (2024)}, circa il 7 % del PIL all'anno se ripartito uniformemente sui 76 anni fino al 2100, quattordici volte la quota della pagina iniziale."
+        },
+        "fr": {
+          "name": "note autres estimations de la perte due au manque d'éducation",
+          "description": "Le tableau de la page d'accueil suppose que le manque d'éducation coûte 0,5 % du PIB mondial, soit 0,55 billion d'EUR par an. La page reproduit ce nombre avec les 21 billions d'USD de 2022, une vie active de 40 ans, qui est une hypothèse, et la borne inférieure de la part de la criminalité. Sans la criminalité, les seuls revenus perdus s'élèvent à 0,49 billion d'EUR par an, et avec l'estimation de 2021 de 17 billions d'USD {source:World Bank UNESCO UNICEF (2021) The State of the Global Education Crisis}, la perte est de 0,45 billion d'EUR. Une perte bien plus grande résulte si l'on compte tous les jeunes qui n'atteignent pas les compétences de base et pas seulement les élèves d'aujourd'hui : deux tiers des jeunes du monde n'atteignent pas les compétences de base, et le PIB mondial perdu jusqu'en 2100 représente en valeur actuelle 543 % du PIB mondial actuel {source:Gust, Hanushek & Woessmann (2024)}, environ 7 % du PIB par an s'il est réparti uniformément sur les 76 années jusqu'en 2100, quatorze fois la part de la page d'accueil."
+        },
+        "es": {
+          "name": "nota otras estimaciones de la pérdida por falta de educación",
+          "description": "La tabla de la página de inicio supone que la falta de educación cuesta el 0,5 % del PIB mundial o 0,55 billones de EUR al año. La página reproduce esta cifra con los 21 billones de USD de 2022, una vida laboral de 40 años, que es un supuesto, y el límite inferior de la cuota de delincuencia. Sin la delincuencia, los ingresos perdidos por sí solos son 0,49 billones de EUR al año, y con la estimación de 2021 de 17 billones de USD {source:World Bank UNESCO UNICEF (2021) The State of the Global Education Crisis} la pérdida es de 0,45 billones de EUR. Una pérdida mucho mayor resulta si se cuentan todos los jóvenes que no alcanzan las competencias básicas y no solo los estudiantes de hoy: dos tercios de los jóvenes del mundo no alcanzan las competencias básicas, y el PIB mundial perdido hasta 2100 equivale en valor actual al 543 % del PIB mundial actual {source:Gust, Hanushek & Woessmann (2024)}, alrededor del 7 % del PIB al año si se reparte uniformemente entre los 76 años hasta 2100, catorce veces la cuota de la página de inicio."
+        },
+        "zh": {
+          "name": "教育不足损失其他估计注释",
+          "description": "首页表格假定教育缺乏造成的成本为世界国内生产总值的 0.5%，即每年 0.55 万亿 EUR。本页以 2022 年的 21 万亿 USD、40 年的工作年限（这是一个假设）以及犯罪份额的下限重现这一数字。不计犯罪，仅损失的收入就为每年 0.49 万亿 EUR；若采用 2021 年 17 万亿 USD 的估计 {source:World Bank UNESCO UNICEF (2021) The State of the Global Education Crisis}，损失为 0.45 万亿 EUR。如果计入所有未达到基本技能的青年，而不仅是当今的学生，损失会大得多：全世界三分之二的青年未达到基本技能，到 2100 年损失的世界国内生产总值按现值计为当前世界国内生产总值的 543% {source:Gust, Hanushek & Woessmann (2024)}，若平均分摊到截至 2100 年的 76 年中，约为每年国内生产总值的 7%，是首页份额的十四倍。"
+        },
+        "ar": {
+          "name": "ملاحظة التقديرات الأخرى للخسارة بسبب نقص التعليم",
+          "description": "يفترض جدول الصفحة الرئيسية أن نقص التعليم يكلّف 0.5 % من الناتج المحلي الإجمالي العالمي أو 0.55 تريليون EUR سنويًا. وتعيد الصفحة إنتاج هذا الرقم بمبلغ 21 تريليون USD لعام 2022، وحياة عملية مدتها 40 عامًا، وهو افتراض، والحد الأدنى لحصة الجريمة. ومن دون الجريمة يبلغ الدخل المفقود وحده 0.49 تريليون EUR سنويًا، ومع تقدير عام 2021 البالغ 17 تريليون USD {source:World Bank UNESCO UNICEF (2021) The State of the Global Education Crisis} تبلغ الخسارة 0.45 تريليون EUR. وتنتج خسارة أكبر بكثير إذا احتُسب جميع الشباب الذين لا يبلغون المهارات الأساسية وليس طلاب اليوم فقط: فثلثا شباب العالم لا يبلغون المهارات الأساسية، ويبلغ الناتج المحلي الإجمالي العالمي المفقود حتى عام 2100 بالقيمة الحالية 543 % من الناتج المحلي الإجمالي العالمي الحالي {source:Gust, Hanushek & Woessmann (2024)}، أي نحو 7 % من الناتج المحلي الإجمالي سنويًا إذا وُزّع بالتساوي على السنوات الـ76 حتى عام 2100، وهو أربعة عشر ضعف حصة الصفحة الرئيسية."
+        }
+      }
     },
     {
       "name": "education loss note other estimates label",
       "description": "Why the start page number is a lower bound",
       "from": "education loss note other estimates",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkung andere Schätzungen des Verlusts durch Bildungsmangel",
+          "description": "Warum die Zahl der Startseite eine Untergrenze ist"
+        },
+        "it": {
+          "name": "etichetta della nota altre stime della perdita da carenza di istruzione",
+          "description": "Perché il dato della pagina iniziale è un limite inferiore"
+        },
+        "fr": {
+          "name": "libellé de la note autres estimations de la perte due au manque d'éducation",
+          "description": "Pourquoi le chiffre de la page d'accueil est une borne inférieure"
+        },
+        "es": {
+          "name": "etiqueta de la nota otras estimaciones de la pérdida por falta de educación",
+          "description": "Por qué la cifra de la página de inicio es un límite inferior"
+        },
+        "zh": {
+          "name": "教育不足损失其他估计注释标签",
+          "description": "为何首页数字是下限"
+        },
+        "ar": {
+          "name": "تسمية ملاحظة التقديرات الأخرى للخسارة بسبب نقص التعليم",
+          "description": "لماذا يُعدّ رقم الصفحة الرئيسية حدًا أدنى"
+        }
+      }
     },
     {
       "name": "education loss note model limits",
       "description": "the 21 trillion USD count the earnings that the current generation of students loses, mainly by the learning losses of the COVID-19 school closures, and not the earnings that the following generations lose; the lost earnings are spread evenly over the working life without discounting; the crime share is measured for the high school graduation of men in the United States and applied to the world; the lower mortality of better educated adults and their children is not counted; the US dollars are converted to euro at the market exchange rate of 2023; the world GDP is the IMF number in US dollars that the start page uses with the EUR label {source:World Bank (2022) press release 70 percent of 10-year-olds in learning poverty}{source:Lochner & Moretti (2004)}",
       "from": "education loss notes",
       "verb": "has a",
-      "to": "model limits"
+      "to": "model limits",
+      "translations": {
+        "de": {
+          "name": "Anmerkung Grenzen des Modells des Verlusts durch Bildungsmangel",
+          "description": "die 21 Billionen USD zählen das Einkommen, das die heutige Schülergeneration verliert, vor allem durch die Lernverluste der Schulschließungen in der COVID-19-Pandemie, und nicht das Einkommen, das die folgenden Generationen verlieren; das verlorene Einkommen wird ohne Abzinsung gleichmäßig auf das Erwerbsleben verteilt; der Kriminalitätsanteil ist für den Highschool-Abschluss von Männern in den Vereinigten Staaten gemessen und auf die Welt übertragen; die geringere Sterblichkeit besser gebildeter Erwachsener und ihrer Kinder wird nicht gezählt; die US-Dollar werden zum Marktwechselkurs von 2023 in Euro umgerechnet; das Welt-BIP ist die IWF-Zahl in US-Dollar, die die Startseite mit der Bezeichnung EUR verwendet {source:World Bank (2022) press release 70 percent of 10-year-olds in learning poverty}{source:Lochner & Moretti (2004)}"
+        },
+        "it": {
+          "name": "nota limiti del modello della perdita da carenza di istruzione",
+          "description": "i 21 mila miliardi di USD contano i redditi che l'attuale generazione di studenti perde, soprattutto a causa delle perdite di apprendimento dovute alla chiusura delle scuole per il COVID-19, e non i redditi che perdono le generazioni successive; i redditi persi sono ripartiti uniformemente sulla vita lavorativa senza attualizzazione; la quota della criminalità è misurata per il diploma di scuola superiore degli uomini negli Stati Uniti e applicata al mondo; la minore mortalità degli adulti più istruiti e dei loro figli non è conteggiata; i dollari USA sono convertiti in euro al tasso di cambio di mercato del 2023; il PIL mondiale è il dato del FMI in dollari USA che la pagina iniziale usa con l'etichetta EUR {source:World Bank (2022) press release 70 percent of 10-year-olds in learning poverty}{source:Lochner & Moretti (2004)}"
+        },
+        "fr": {
+          "name": "note limites du modèle de la perte due au manque d'éducation",
+          "description": "les 21 billions d'USD comptent les revenus que perd la génération actuelle d'élèves, surtout du fait des pertes d'apprentissage dues aux fermetures d'écoles pendant la COVID-19, et non les revenus que perdent les générations suivantes ; les revenus perdus sont répartis uniformément sur la vie active sans actualisation ; la part de la criminalité est mesurée pour l'obtention du diplôme de fin d'études secondaires par les hommes aux États-Unis et appliquée au monde ; la mortalité plus faible des adultes plus instruits et de leurs enfants n'est pas comptée ; les dollars américains sont convertis en euros au taux de change du marché de 2023 ; le PIB mondial est le chiffre du FMI en dollars américains que la page d'accueil utilise avec l'étiquette EUR {source:World Bank (2022) press release 70 percent of 10-year-olds in learning poverty}{source:Lochner & Moretti (2004)}"
+        },
+        "es": {
+          "name": "nota límites del modelo de la pérdida por falta de educación",
+          "description": "los 21 billones de USD cuentan los ingresos que pierde la generación actual de estudiantes, sobre todo por las pérdidas de aprendizaje de los cierres de escuelas por la COVID-19, y no los ingresos que pierden las generaciones siguientes; los ingresos perdidos se reparten uniformemente a lo largo de la vida laboral sin descuento; la cuota de delincuencia está medida para la graduación de secundaria de los hombres en Estados Unidos y se aplica al mundo; no se cuenta la menor mortalidad de los adultos con más educación y de sus hijos; los dólares estadounidenses se convierten a euros al tipo de cambio de mercado de 2023; el PIB mundial es la cifra del FMI en dólares estadounidenses que la página de inicio usa con la etiqueta EUR {source:World Bank (2022) press release 70 percent of 10-year-olds in learning poverty}{source:Lochner & Moretti (2004)}"
+        },
+        "zh": {
+          "name": "教育不足损失模型局限注释",
+          "description": "这 21 万亿 USD 计入的是当前这一代学生损失的收入，主要源于新冠疫情期间学校停课造成的学习损失，而不包括后续几代人损失的收入；损失的收入在工作年限内平均分摊，未作贴现；犯罪份额是针对美国男性高中毕业测得并应用于全世界；受教育程度较高的成年人及其子女较低的死亡率未计入；美元按 2023 年的市场汇率换算为欧元；世界国内生产总值是首页以 EUR 标注使用的国际货币基金组织美元数字 {source:World Bank (2022) press release 70 percent of 10-year-olds in learning poverty}{source:Lochner & Moretti (2004)}"
+        },
+        "ar": {
+          "name": "ملاحظة حدود النموذج للخسارة بسبب نقص التعليم",
+          "description": "تحتسب الـ21 تريليون USD الدخل الذي يخسره الجيل الحالي من الطلاب، ويرجع ذلك أساسًا إلى خسائر التعلّم الناجمة عن إغلاق المدارس بسبب جائحة كوفيد-19، ولا تحتسب الدخل الذي تخسره الأجيال اللاحقة؛ ويُوزَّع الدخل المفقود بالتساوي على الحياة العملية من دون خصم؛ وحصة الجريمة مقيسة لتخرّج الرجال من المدرسة الثانوية في الولايات المتحدة ومطبّقة على العالم؛ ولا يُحتسب انخفاض معدل الوفيات لدى البالغين الأفضل تعليمًا وأطفالهم؛ وتُحوَّل الدولارات الأمريكية إلى اليورو بسعر صرف السوق لعام 2023؛ والناتج المحلي الإجمالي العالمي هو رقم صندوق النقد الدولي بالدولار الأمريكي الذي تستخدمه الصفحة الرئيسية بوحدة EUR {source:World Bank (2022) press release 70 percent of 10-year-olds in learning poverty}{source:Lochner & Moretti (2004)}"
+        }
+      }
     },
     {
       "name": "education loss note model limits label",
       "description": "Model limits",
       "from": "education loss note model limits",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkung Grenzen des Modells des Verlusts durch Bildungsmangel",
+          "description": "Grenzen des Modells"
+        },
+        "it": {
+          "name": "etichetta della nota limiti del modello della perdita da carenza di istruzione",
+          "description": "Limiti del modello"
+        },
+        "fr": {
+          "name": "libellé de la note limites du modèle de la perte due au manque d'éducation",
+          "description": "Limites du modèle"
+        },
+        "es": {
+          "name": "etiqueta de la nota límites del modelo de la pérdida por falta de educación",
+          "description": "Límites del modelo"
+        },
+        "zh": {
+          "name": "教育不足损失模型局限注释标签",
+          "description": "模型局限"
+        },
+        "ar": {
+          "name": "تسمية ملاحظة حدود النموذج للخسارة بسبب نقص التعليم",
+          "description": "حدود النموذج"
+        }
+      }
     },
     {
       "name": "education loss note model limits order",
       "from": "education loss note model limits",
       "verb": "is follower of",
-      "to": "education loss note other estimates"
+      "to": "education loss note other estimates",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Anmerkung Grenzen des Modells des Verlusts durch Bildungsmangel"
+        },
+        "it": {
+          "name": "ordine della nota limiti del modello della perdita da carenza di istruzione"
+        },
+        "fr": {
+          "name": "ordre de la note limites du modèle de la perte due au manque d'éducation"
+        },
+        "es": {
+          "name": "orden de la nota límites del modelo de la pérdida por falta de educación"
+        },
+        "zh": {
+          "name": "教育不足损失模型局限注释顺序"
+        },
+        "ar": {
+          "name": "ترتيب ملاحظة حدود النموذج للخسارة بسبب نقص التعليم"
+        }
+      }
     }
   ],
   "formulas": [
@@ -959,7 +2959,33 @@
       "assigned": [
         "education loss lifetime earnings",
         "education loss working life"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für das Einkommen pro Jahr des Verlusts durch Bildungsmangel",
+          "description": "das verlorene Lebenseinkommen der heutigen Schülergeneration in Billionen USD geteilt durch die Jahre des Erwerbslebens und mit dem Wechselkurs von US-Dollar in Euro umgerechnet"
+        },
+        "it": {
+          "name": "formula dei redditi all'anno della perdita da carenza di istruzione",
+          "description": "i redditi persi nell'arco della vita dell'attuale generazione di studenti in mila miliardi di USD divisi per gli anni della vita lavorativa e convertiti da dollari USA in euro con il tasso di cambio"
+        },
+        "fr": {
+          "name": "formule des revenus par an de la perte due au manque d'éducation",
+          "description": "les revenus à vie perdus de la génération actuelle d'élèves en billions d'USD divisés par les années de vie active et convertis de dollars américains en euros au taux de change"
+        },
+        "es": {
+          "name": "fórmula de los ingresos al año de la pérdida por falta de educación",
+          "description": "los ingresos a lo largo de la vida perdidos de la generación actual de estudiantes en billones de USD divididos por los años de la vida laboral y convertidos de dólares estadounidenses a euros con el tipo de cambio"
+        },
+        "zh": {
+          "name": "教育不足损失年度收入公式",
+          "description": "当前这一代学生损失的终身收入（万亿 USD）除以工作年数，并按汇率从美元换算为欧元"
+        },
+        "ar": {
+          "name": "صيغة الدخل السنوي للخسارة بسبب نقص التعليم",
+          "description": "الدخل مدى الحياة المفقود للجيل الحالي من الطلاب بتريليون USD مقسومًا على سنوات الحياة العملية ومحوَّلًا من الدولار الأمريكي إلى اليورو بسعر الصرف"
+        }
+      }
     },
     {
       "name": "education loss crime per year formula",
@@ -969,7 +2995,33 @@
       "assigned": [
         "education loss crime share",
         "education loss earnings per year"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für die Kriminalität pro Jahr des Verlusts durch Bildungsmangel",
+          "description": "das verlorene Einkommen pro Jahr mal die Kosten der Kriminalität je verlorenem Einkommen"
+        },
+        "it": {
+          "name": "formula della criminalità all'anno della perdita da carenza di istruzione",
+          "description": "i redditi persi all'anno per il costo della criminalità per reddito perso"
+        },
+        "fr": {
+          "name": "formule de la criminalité par an de la perte due au manque d'éducation",
+          "description": "les revenus perdus par an multipliés par le coût de la criminalité par revenu perdu"
+        },
+        "es": {
+          "name": "fórmula de la delincuencia al año de la pérdida por falta de educación",
+          "description": "los ingresos perdidos al año multiplicados por el coste de la delincuencia por ingreso perdido"
+        },
+        "zh": {
+          "name": "教育不足损失年度犯罪公式",
+          "description": "每年损失的收入乘以每单位损失收入的犯罪成本"
+        },
+        "ar": {
+          "name": "صيغة الجريمة السنوية للخسارة بسبب نقص التعليم",
+          "description": "الدخل المفقود سنويًا مضروبًا في تكلفة الجريمة لكل وحدة من الدخل المفقود"
+        }
+      }
     },
     {
       "name": "education loss per year formula",
@@ -979,14 +3031,66 @@
       "assigned": [
         "education loss crime per year",
         "education loss earnings per year"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für den Verlust durch Bildungsmangel pro Jahr",
+          "description": "der potenzielle Verlust durch Bildungsmangel in Billionen EUR pro Jahr: das verlorene Einkommen pro Jahr plus die Kosten der Kriminalität pro Jahr"
+        },
+        "it": {
+          "name": "formula della perdita da carenza di istruzione all'anno",
+          "description": "la perdita potenziale da carenza di istruzione in mila miliardi di EUR all'anno: i redditi persi all'anno più il costo della criminalità all'anno"
+        },
+        "fr": {
+          "name": "formule de la perte due au manque d'éducation par an",
+          "description": "la perte potentielle due au manque d'éducation en billions d'EUR par an : les revenus perdus par an plus le coût de la criminalité par an"
+        },
+        "es": {
+          "name": "fórmula de la pérdida por falta de educación al año",
+          "description": "la pérdida potencial por falta de educación en billones de EUR al año: los ingresos perdidos al año más el coste de la delincuencia al año"
+        },
+        "zh": {
+          "name": "教育不足年度损失公式",
+          "description": "以每年万亿 EUR 计的教育潜在损失：每年损失的收入加上每年的犯罪成本"
+        },
+        "ar": {
+          "name": "صيغة الخسارة السنوية بسبب نقص التعليم",
+          "description": "الخسارة المحتملة بسبب نقص التعليم بتريليون EUR سنويًا: الدخل المفقود سنويًا مضافًا إليه تكلفة الجريمة سنويًا"
+        }
+      }
     },
     {
       "name": "education loss GDP share formula",
       "description": "the potential loss of education divided by the world GDP, both in trillion EUR",
       "expression": "\"education loss GDP share\",\"percent\" = \"education loss per year\" / \"world GDP\"",
       "latex": "s = L / Y",
-      "assigned_word": "education loss per year"
+      "assigned_word": "education loss per year",
+      "translations": {
+        "de": {
+          "name": "Formel für den BIP-Anteil des Verlusts durch Bildungsmangel",
+          "description": "der potenzielle Verlust durch Bildungsmangel geteilt durch das Welt-BIP, beide in Billionen EUR"
+        },
+        "it": {
+          "name": "formula della quota di PIL della perdita da carenza di istruzione",
+          "description": "la perdita potenziale da carenza di istruzione divisa per il PIL mondiale, entrambi in mila miliardi di EUR"
+        },
+        "fr": {
+          "name": "formule de la part du PIB de la perte due au manque d'éducation",
+          "description": "la perte potentielle due au manque d'éducation divisée par le PIB mondial, tous deux en billions d'EUR"
+        },
+        "es": {
+          "name": "fórmula de la cuota del PIB de la pérdida por falta de educación",
+          "description": "la pérdida potencial por falta de educación dividida por el PIB mundial, ambos en billones de EUR"
+        },
+        "zh": {
+          "name": "教育不足损失国内生产总值份额公式",
+          "description": "教育的潜在损失除以世界国内生产总值，两者均以万亿 EUR 计"
+        },
+        "ar": {
+          "name": "صيغة حصة الناتج المحلي الإجمالي للخسارة بسبب نقص التعليم",
+          "description": "الخسارة المحتملة بسبب نقص التعليم مقسومة على الناتج المحلي الإجمالي العالمي، وكلاهما بتريليون EUR"
+        }
+      }
     }
   ],
   "sources": [

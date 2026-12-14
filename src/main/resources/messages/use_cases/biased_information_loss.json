@@ -355,7 +355,33 @@
       "description": "the world GDP lost per year because public spending is decided on biased information; the base phrase of the loss calculator of biased information with its lists and texts",
       "from": "loss",
       "verb": "of",
-      "to": "biased information"
+      "to": "biased information",
+      "translations": {
+        "de": {
+          "name": "Verlust durch einseitige Information",
+          "description": "das Welt-BIP, das pro Jahr verloren geht, weil öffentliche Ausgaben auf der Grundlage einseitiger Information beschlossen werden; die Basisphrase des Verlustrechners für einseitige Information mit seinen Listen und Texten"
+        },
+        "it": {
+          "name": "perdita da informazione distorta",
+          "description": "il PIL mondiale perso ogni anno perché la spesa pubblica viene decisa sulla base di informazione distorta; la frase base del calcolatore della perdita da informazione distorta con i suoi elenchi e testi"
+        },
+        "fr": {
+          "name": "perte due à l'information biaisée",
+          "description": "le PIB mondial perdu chaque année parce que les dépenses publiques sont décidées sur la base d'une information biaisée ; la phrase de base du calculateur de perte de l'information biaisée avec ses listes et ses textes"
+        },
+        "es": {
+          "name": "pérdida por información sesgada",
+          "description": "el PIB mundial perdido cada año porque el gasto público se decide sobre la base de información sesgada; la frase base de la calculadora de pérdidas de la información sesgada con sus listas y textos"
+        },
+        "zh": {
+          "name": "有偏信息损失",
+          "description": "因公共支出依据有偏信息作出决定而每年损失的世界国内生产总值；有偏信息损失计算器的基础短语，包含其列表和文本"
+        },
+        "ar": {
+          "name": "خسارة بسبب المعلومات المتحيزة",
+          "description": "الناتج المحلي الإجمالي العالمي الذي يُفقد سنويًا لأن الإنفاق العام يُقرَّر على أساس معلومات متحيزة؛ العبارة الأساسية لحاسبة الخسارة بسبب المعلومات المتحيزة مع قوائمها ونصوصها"
+        }
+      }
     },
     {
       "name": "biased information loss 2026",
@@ -363,538 +389,2454 @@
       "from": "biased information loss",
       "verb": "kind of",
       "to": "example",
-      "view": "Calculator"
+      "view": "Calculator",
+      "translations": {
+        "de": {
+          "name": "Verlust durch einseitige Information 2026",
+          "description": "die Seitenphrase des Verlustrechners für einseitige Information, die die Listen und die Texte der Seite über den Verlust durch einseitige Information findet"
+        },
+        "it": {
+          "name": "perdita da informazione distorta 2026",
+          "description": "la frase della pagina del calcolatore della perdita da informazione distorta, che trova gli elenchi e i testi della pagina tramite la perdita da informazione distorta"
+        },
+        "fr": {
+          "name": "perte due à l'information biaisée 2026",
+          "description": "la phrase de la page du calculateur de perte de l'information biaisée, qui trouve les listes et les textes de la page par la perte due à l'information biaisée"
+        },
+        "es": {
+          "name": "pérdida por información sesgada 2026",
+          "description": "la frase de la página de la calculadora de pérdidas de la información sesgada, que encuentra las listas y los textos de la página a través de la pérdida por información sesgada"
+        },
+        "zh": {
+          "name": "有偏信息损失 2026",
+          "description": "有偏信息损失计算器的页面短语，通过有偏信息损失找到页面的列表和文本"
+        },
+        "ar": {
+          "name": "خسارة بسبب المعلومات المتحيزة 2026",
+          "description": "عبارة الصفحة لحاسبة الخسارة بسبب المعلومات المتحيزة، التي تجد قوائم الصفحة ونصوصها عبر الخسارة بسبب المعلومات المتحيزة"
+        }
+      }
     },
     {
       "name": "biased information loss calculator",
       "description": "the loss calculator makes the biased information row of the start page more precise by the potential loss of biased information",
       "from": "biased information loss 2026",
       "verb": "refines",
-      "to": "biased information"
+      "to": "biased information",
+      "translations": {
+        "de": {
+          "name": "Rechner für den Verlust durch einseitige Information",
+          "description": "der Verlustrechner präzisiert die Zeile einseitige Information der Startseite durch den potenziellen Verlust durch einseitige Information"
+        },
+        "it": {
+          "name": "calcolatore della perdita da informazione distorta",
+          "description": "il calcolatore della perdita precisa la riga informazione distorta della pagina iniziale con la perdita potenziale da informazione distorta"
+        },
+        "fr": {
+          "name": "calculateur de la perte due à l'information biaisée",
+          "description": "le calculateur de perte précise la ligne information biaisée de la page d'accueil par la perte potentielle due à l'information biaisée"
+        },
+        "es": {
+          "name": "calculadora de la pérdida por información sesgada",
+          "description": "la calculadora de pérdidas precisa la fila de información sesgada de la página de inicio mediante la pérdida potencial por información sesgada"
+        },
+        "zh": {
+          "name": "有偏信息损失计算器",
+          "description": "损失计算器通过有偏信息的潜在损失使首页的有偏信息行更加精确"
+        },
+        "ar": {
+          "name": "حاسبة الخسارة بسبب المعلومات المتحيزة",
+          "description": "تجعل حاسبة الخسارة صف المعلومات المتحيزة في الصفحة الرئيسية أكثر دقة من خلال الخسارة المحتملة بسبب المعلومات المتحيزة"
+        }
+      }
     },
     {
       "name": "biased information loss calculator measure",
       "description": "the loss calculator explains the potential loss of the biased information row of the start page and not its potential gain",
       "from": "biased information loss 2026",
       "verb": "refines",
-      "to": "potential loss"
+      "to": "potential loss",
+      "translations": {
+        "de": {
+          "name": "Messgröße des Rechners für den Verlust durch einseitige Information",
+          "description": "der Verlustrechner erklärt den potenziellen Verlust der Zeile einseitige Information der Startseite und nicht ihren potenziellen Gewinn"
+        },
+        "it": {
+          "name": "grandezza del calcolatore della perdita da informazione distorta",
+          "description": "il calcolatore della perdita spiega la perdita potenziale della riga informazione distorta della pagina iniziale e non il suo guadagno potenziale"
+        },
+        "fr": {
+          "name": "grandeur du calculateur de la perte due à l'information biaisée",
+          "description": "le calculateur de perte explique la perte potentielle de la ligne information biaisée de la page d'accueil et non son gain potentiel"
+        },
+        "es": {
+          "name": "magnitud de la calculadora de la pérdida por información sesgada",
+          "description": "la calculadora de pérdidas explica la pérdida potencial de la fila de información sesgada de la página de inicio y no su ganancia potencial"
+        },
+        "zh": {
+          "name": "有偏信息损失计算器度量",
+          "description": "损失计算器解释首页有偏信息行的潜在损失，而不是其潜在增益"
+        },
+        "ar": {
+          "name": "مقياس حاسبة الخسارة بسبب المعلومات المتحيزة",
+          "description": "تشرح حاسبة الخسارة الخسارة المحتملة لصف المعلومات المتحيزة في الصفحة الرئيسية لا كسبه المحتمل"
+        }
+      }
     },
     {
       "name": "biased information loss procurement share",
       "description": "the public procurement, the goods, works and services that governments and state-owned enterprises buy, as share of the world GDP",
       "from": "procurement",
       "verb": "per",
-      "to": "world GDP"
+      "to": "world GDP",
+      "translations": {
+        "de": {
+          "name": "Beschaffungsanteil des Verlusts durch einseitige Information",
+          "description": "die öffentliche Beschaffung, also die Waren, Bauleistungen und Dienstleistungen, die Regierungen und staatseigene Unternehmen kaufen, als Anteil am Welt-BIP"
+        },
+        "it": {
+          "name": "quota degli appalti della perdita da informazione distorta",
+          "description": "gli appalti pubblici, ossia i beni, i lavori e i servizi che i governi e le imprese statali acquistano, come quota del PIL mondiale"
+        },
+        "fr": {
+          "name": "part des marchés publics de la perte due à l'information biaisée",
+          "description": "les marchés publics, c'est-à-dire les biens, les travaux et les services que les gouvernements et les entreprises publiques achètent, en part du PIB mondial"
+        },
+        "es": {
+          "name": "cuota de contratación pública de la pérdida por información sesgada",
+          "description": "la contratación pública, es decir, los bienes, las obras y los servicios que compran los gobiernos y las empresas estatales, como cuota del PIB mundial"
+        },
+        "zh": {
+          "name": "有偏信息损失采购份额",
+          "description": "公共采购，即政府和国有企业购买的货物、工程和服务，占世界国内生产总值的份额"
+        },
+        "ar": {
+          "name": "حصة المشتريات للخسارة بسبب المعلومات المتحيزة",
+          "description": "المشتريات العامة، أي السلع والأشغال والخدمات التي تشتريها الحكومات والمؤسسات المملوكة للدولة، كحصة من الناتج المحلي الإجمالي العالمي"
+        }
+      }
     },
     {
       "name": "biased information loss decision share",
       "description": "the share of the public procurement spending that is decided on incomplete or one sided information, e.g. on a cost estimate that is too low or on a benefit that is overstated",
       "from": "biased information",
       "verb": "can cause",
-      "to": "wrong decisions"
+      "to": "wrong decisions",
+      "translations": {
+        "de": {
+          "name": "Entscheidungsanteil des Verlusts durch einseitige Information",
+          "description": "der Anteil der Ausgaben der öffentlichen Beschaffung, der auf der Grundlage unvollständiger oder einseitiger Information beschlossen wird, z. B. anhand einer zu niedrigen Kostenschätzung oder eines überzeichneten Nutzens"
+        },
+        "it": {
+          "name": "quota delle decisioni della perdita da informazione distorta",
+          "description": "la quota della spesa per appalti pubblici decisa sulla base di informazioni incomplete o parziali, ad es. su una stima dei costi troppo bassa o su un beneficio sopravvalutato"
+        },
+        "fr": {
+          "name": "part des décisions de la perte due à l'information biaisée",
+          "description": "la part des dépenses de marchés publics décidée sur la base d'informations incomplètes ou partiales, p. ex. sur une estimation des coûts trop basse ou sur un bénéfice surestimé"
+        },
+        "es": {
+          "name": "cuota de decisiones de la pérdida por información sesgada",
+          "description": "la cuota del gasto en contratación pública que se decide sobre la base de información incompleta o parcial, p. ej., sobre una estimación de costes demasiado baja o sobre un beneficio exagerado"
+        },
+        "zh": {
+          "name": "有偏信息损失决策份额",
+          "description": "依据不完整或片面的信息作出决定的公共采购支出份额，例如依据过低的成本估算或被夸大的效益"
+        },
+        "ar": {
+          "name": "حصة القرارات للخسارة بسبب المعلومات المتحيزة",
+          "description": "حصة إنفاق المشتريات العامة التي تُقرَّر على أساس معلومات ناقصة أو أحادية الجانب، مثل تقدير للتكاليف منخفض أكثر من اللازم أو منفعة مبالغ فيها"
+        }
+      }
     },
     {
       "name": "biased information loss waste share",
       "description": "the share of the spending of a decision taken on biased information that is lost: the money that buys no value because the project would have been rejected, built smaller or built otherwise with the full information",
       "from": "waste",
       "verb": "of",
-      "to": "wrong decisions"
+      "to": "wrong decisions",
+      "translations": {
+        "de": {
+          "name": "Verschwendungsanteil des Verlusts durch einseitige Information",
+          "description": "der Anteil der Ausgaben einer auf einseitiger Information getroffenen Entscheidung, der verloren ist: das Geld, das keinen Wert kauft, weil das Projekt mit der vollständigen Information abgelehnt, kleiner oder anders gebaut worden wäre"
+        },
+        "it": {
+          "name": "quota di spreco della perdita da informazione distorta",
+          "description": "la quota della spesa di una decisione presa sulla base di informazione distorta che va persa: il denaro che non compra alcun valore perché con l'informazione completa il progetto sarebbe stato respinto, realizzato più piccolo o realizzato diversamente"
+        },
+        "fr": {
+          "name": "part du gaspillage de la perte due à l'information biaisée",
+          "description": "la part des dépenses d'une décision prise sur la base d'une information biaisée qui est perdue : l'argent qui n'achète aucune valeur, parce que le projet aurait été rejeté, construit plus petit ou construit autrement avec l'information complète"
+        },
+        "es": {
+          "name": "cuota de despilfarro de la pérdida por información sesgada",
+          "description": "la cuota del gasto de una decisión tomada sobre información sesgada que se pierde: el dinero que no compra ningún valor porque, con la información completa, el proyecto se habría rechazado, construido más pequeño o construido de otra manera"
+        },
+        "zh": {
+          "name": "有偏信息损失浪费份额",
+          "description": "依据有偏信息作出的决策中损失掉的支出份额：即没有买到任何价值的资金，因为在信息完整的情况下，该项目会被否决、建得更小或以其他方式建设"
+        },
+        "ar": {
+          "name": "حصة الهدر للخسارة بسبب المعلومات المتحيزة",
+          "description": "حصة الإنفاق الناتج عن قرار اتُّخذ على أساس معلومات متحيزة التي تضيع: المال الذي لا يشتري أي قيمة لأن المشروع كان سيُرفض أو يُبنى أصغر أو يُبنى بطريقة أخرى لو توفرت المعلومات الكاملة"
+        }
+      }
     },
     {
       "name": "biased information loss biased spending share",
       "description": "the public spending decided on biased information as share of the world GDP: the procurement share times the biased share",
       "from": "wrong decisions",
       "verb": "per",
-      "to": "world GDP"
+      "to": "world GDP",
+      "translations": {
+        "de": {
+          "name": "Anteil der einseitig begründeten Ausgaben des Verlusts durch einseitige Information",
+          "description": "die auf einseitiger Information beschlossenen öffentlichen Ausgaben als Anteil am Welt-BIP: der Beschaffungsanteil mal der Anteil, der auf einseitiger Information beruht"
+        },
+        "it": {
+          "name": "quota della spesa distorta della perdita da informazione distorta",
+          "description": "la spesa pubblica decisa sulla base di informazione distorta come quota del PIL mondiale: la quota degli appalti per la quota distorta"
+        },
+        "fr": {
+          "name": "part des dépenses biaisées de la perte due à l'information biaisée",
+          "description": "les dépenses publiques décidées sur la base d'une information biaisée en part du PIB mondial : la part des marchés publics multipliée par la part biaisée"
+        },
+        "es": {
+          "name": "cuota del gasto sesgado de la pérdida por información sesgada",
+          "description": "el gasto público decidido sobre información sesgada como cuota del PIB mundial: la cuota de contratación pública por la cuota sesgada"
+        },
+        "zh": {
+          "name": "有偏信息损失有偏支出份额",
+          "description": "依据有偏信息决定的公共支出占世界国内生产总值的份额：采购份额乘以有偏份额"
+        },
+        "ar": {
+          "name": "حصة الإنفاق المتحيز للخسارة بسبب المعلومات المتحيزة",
+          "description": "الإنفاق العام المقرَّر على أساس معلومات متحيزة كحصة من الناتج المحلي الإجمالي العالمي: حصة المشتريات مضروبة في الحصة المتحيزة"
+        }
+      }
     },
     {
       "name": "biased information loss GDP share",
       "description": "the biased information loss as share of the world GDP: the spending decided on biased information times the share of it that is wasted",
       "from": "biased information loss",
       "verb": "per",
-      "to": "world GDP"
+      "to": "world GDP",
+      "translations": {
+        "de": {
+          "name": "BIP-Anteil des Verlusts durch einseitige Information",
+          "description": "der Verlust durch einseitige Information als Anteil am Welt-BIP: die auf einseitiger Information beschlossenen Ausgaben mal deren verschwendeter Anteil"
+        },
+        "it": {
+          "name": "quota di PIL della perdita da informazione distorta",
+          "description": "la perdita da informazione distorta come quota del PIL mondiale: la spesa decisa sulla base di informazione distorta per la sua quota sprecata"
+        },
+        "fr": {
+          "name": "part du PIB de la perte due à l'information biaisée",
+          "description": "la perte due à l'information biaisée en part du PIB mondial : les dépenses décidées sur la base d'une information biaisée multipliées par la part gaspillée de celles-ci"
+        },
+        "es": {
+          "name": "cuota del PIB de la pérdida por información sesgada",
+          "description": "la pérdida por información sesgada como cuota del PIB mundial: el gasto decidido sobre información sesgada por la cuota de él que se despilfarra"
+        },
+        "zh": {
+          "name": "有偏信息损失国内生产总值份额",
+          "description": "有偏信息损失占世界国内生产总值的份额：依据有偏信息决定的支出乘以其中被浪费的份额"
+        },
+        "ar": {
+          "name": "حصة الناتج المحلي الإجمالي للخسارة بسبب المعلومات المتحيزة",
+          "description": "الخسارة بسبب المعلومات المتحيزة كحصة من الناتج المحلي الإجمالي العالمي: الإنفاق المقرَّر على أساس معلومات متحيزة مضروبًا في الحصة المهدرة منه"
+        }
+      }
     },
     {
       "name": "biased information loss per year",
       "description": "the potential loss of biased information in trillion EUR per year: the share of the world GDP lost times the world GDP",
       "from": "biased information loss",
       "verb": "kind of",
-      "to": "annual"
+      "to": "annual",
+      "translations": {
+        "de": {
+          "name": "Verlust durch einseitige Information pro Jahr",
+          "description": "der potenzielle Verlust durch einseitige Information in Billionen EUR pro Jahr: der verlorene Anteil des Welt-BIP mal das Welt-BIP"
+        },
+        "it": {
+          "name": "perdita da informazione distorta all'anno",
+          "description": "la perdita potenziale da informazione distorta in mila miliardi di EUR all'anno: la quota del PIL mondiale persa per il PIL mondiale"
+        },
+        "fr": {
+          "name": "perte due à l'information biaisée par an",
+          "description": "la perte potentielle due à l'information biaisée en billions d'EUR par an : la part du PIB mondial perdue multipliée par le PIB mondial"
+        },
+        "es": {
+          "name": "pérdida por información sesgada al año",
+          "description": "la pérdida potencial por información sesgada en billones de EUR al año: la cuota del PIB mundial perdida por el PIB mundial"
+        },
+        "zh": {
+          "name": "有偏信息年度损失",
+          "description": "以每年万亿 EUR 计的有偏信息潜在损失：损失的世界国内生产总值份额乘以世界国内生产总值"
+        },
+        "ar": {
+          "name": "خسارة سنوية بسبب المعلومات المتحيزة",
+          "description": "الخسارة المحتملة بسبب المعلومات المتحيزة بتريليون EUR سنويًا: الحصة المفقودة من الناتج المحلي الإجمالي العالمي مضروبة في الناتج المحلي الإجمالي العالمي"
+        }
+      }
     },
     {
       "name": "field biased information loss procurement share",
       "from": "biased information loss procurement share",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Beschaffungsanteil des Verlusts durch einseitige Information"
+        },
+        "it": {
+          "name": "campo quota degli appalti della perdita da informazione distorta"
+        },
+        "fr": {
+          "name": "champ part des marchés publics de la perte due à l'information biaisée"
+        },
+        "es": {
+          "name": "campo cuota de contratación pública de la pérdida por información sesgada"
+        },
+        "zh": {
+          "name": "有偏信息损失采购份额字段"
+        },
+        "ar": {
+          "name": "حقل حصة المشتريات للخسارة بسبب المعلومات المتحيزة"
+        }
+      }
     },
     {
       "name": "field biased information loss decision share",
       "from": "biased information loss decision share",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Entscheidungsanteil des Verlusts durch einseitige Information"
+        },
+        "it": {
+          "name": "campo quota delle decisioni della perdita da informazione distorta"
+        },
+        "fr": {
+          "name": "champ part des décisions de la perte due à l'information biaisée"
+        },
+        "es": {
+          "name": "campo cuota de decisiones de la pérdida por información sesgada"
+        },
+        "zh": {
+          "name": "有偏信息损失决策份额字段"
+        },
+        "ar": {
+          "name": "حقل حصة القرارات للخسارة بسبب المعلومات المتحيزة"
+        }
+      }
     },
     {
       "name": "field biased information loss waste share",
       "from": "biased information loss waste share",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Verschwendungsanteil des Verlusts durch einseitige Information"
+        },
+        "it": {
+          "name": "campo quota di spreco della perdita da informazione distorta"
+        },
+        "fr": {
+          "name": "champ part du gaspillage de la perte due à l'information biaisée"
+        },
+        "es": {
+          "name": "campo cuota de despilfarro de la pérdida por información sesgada"
+        },
+        "zh": {
+          "name": "有偏信息损失浪费份额字段"
+        },
+        "ar": {
+          "name": "حقل حصة الهدر للخسارة بسبب المعلومات المتحيزة"
+        }
+      }
     },
     {
       "name": "biased information loss label",
       "description": "Potential loss of biased information",
       "from": "biased information loss",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung des Verlusts durch einseitige Information",
+          "description": "Potenzieller Verlust durch einseitige Information"
+        },
+        "it": {
+          "name": "etichetta della perdita da informazione distorta",
+          "description": "Perdita potenziale da informazione distorta"
+        },
+        "fr": {
+          "name": "libellé de la perte due à l'information biaisée",
+          "description": "Perte potentielle due à l'information biaisée"
+        },
+        "es": {
+          "name": "etiqueta de la pérdida por información sesgada",
+          "description": "Pérdida potencial por información sesgada"
+        },
+        "zh": {
+          "name": "有偏信息损失标签",
+          "description": "有偏信息的潜在损失"
+        },
+        "ar": {
+          "name": "تسمية الخسارة بسبب المعلومات المتحيزة",
+          "description": "الخسارة المحتملة بسبب المعلومات المتحيزة"
+        }
+      }
     },
     {
       "name": "biased information loss hint",
       "description": "The biased information row of the start page shows a potential loss of 0.87 trillion EUR per year: the world GDP of 110.05 trillion EUR times the 0.79 % that biased information costs. This page shows how the 0.79 % are built and lets you change the drivers.",
       "from": "biased information loss",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis des Verlusts durch einseitige Information",
+          "description": "Die Zeile einseitige Information der Startseite zeigt einen potenziellen Verlust von 0,87 Billionen EUR pro Jahr: das Welt-BIP von 110,05 Billionen EUR mal die 0,79 %, die einseitige Information kostet. Diese Seite zeigt, wie sich die 0,79 % zusammensetzen, und lässt Sie die Treiber ändern."
+        },
+        "it": {
+          "name": "suggerimento della perdita da informazione distorta",
+          "description": "La riga informazione distorta della pagina iniziale mostra una perdita potenziale di 0,87 mila miliardi di EUR all'anno: il PIL mondiale di 110,05 mila miliardi di EUR per lo 0,79 % che costa l'informazione distorta. Questa pagina mostra come si compone lo 0,79 % e Le permette di modificare i fattori determinanti."
+        },
+        "fr": {
+          "name": "indication de la perte due à l'information biaisée",
+          "description": "La ligne information biaisée de la page d'accueil affiche une perte potentielle de 0,87 billion d'EUR par an : le PIB mondial de 110,05 billions d'EUR multiplié par les 0,79 % que coûte l'information biaisée. Cette page montre comment se composent les 0,79 % et vous permet de modifier les facteurs déterminants."
+        },
+        "es": {
+          "name": "indicación de la pérdida por información sesgada",
+          "description": "La fila de información sesgada de la página de inicio muestra una pérdida potencial de 0,87 billones de EUR al año: el PIB mundial de 110,05 billones de EUR por el 0,79 % que cuesta la información sesgada. Esta página muestra cómo se compone el 0,79 % y le permite cambiar los factores determinantes."
+        },
+        "zh": {
+          "name": "有偏信息损失提示",
+          "description": "首页的有偏信息行显示每年 0.87 万亿 EUR 的潜在损失：110.05 万亿 EUR 的世界国内生产总值乘以有偏信息造成的 0.79 % 成本。本页展示这 0.79 % 如何构成，并让您调整各驱动因素。"
+        },
+        "ar": {
+          "name": "تلميح الخسارة بسبب المعلومات المتحيزة",
+          "description": "يعرض صف المعلومات المتحيزة في الصفحة الرئيسية خسارة محتملة قدرها 0.87 تريليون EUR سنويًا: الناتج المحلي الإجمالي العالمي البالغ 110.05 تريليون EUR مضروبًا في نسبة 0.79 % التي تكلّفها المعلومات المتحيزة. وتبيّن هذه الصفحة كيف تتكوّن نسبة 0.79 %، وتتيح لك تغيير العوامل المحرّكة."
+        }
+      }
     },
     {
       "name": "biased information loss more",
       "description": "How much does biased information cost the world economy each year? The calculator looks at the public spending, where a decision taken on incomplete or one sided information is paid by everybody. Governments spend about 12 % of the world GDP on public procurement {source:Bosio & Djankov (2020) How large is public procurement}. The start page assumes that 30 % of these decisions rest on biased information. A decision taken on biased information is not lost as a whole, because the bridge or the drug is still delivered; lost is the money that buys no value, e.g. the cost overrun of a project that would not have been approved with an honest estimate: the transport projects studied by Flyvbjerg, Holm and Buhl cost on average 28 % more than estimated, best explained by strategic misrepresentation {source:Flyvbjerg, Holm & Buhl (2002)}. Times the world GDP of 2024 {source:IMF World Economic Outlook 2024} this gives the potential loss of biased information in trillion EUR per year, the number of the start page table. Change the three shares with the sliders.",
       "from": "biased information loss",
       "verb": "has a",
-      "to": "calculator more"
+      "to": "calculator more",
+      "translations": {
+        "de": {
+          "name": "Mehr zum Verlust durch einseitige Information",
+          "description": "Wie viel kostet einseitige Information die Weltwirtschaft jedes Jahr? Der Rechner betrachtet die öffentlichen Ausgaben, bei denen eine auf unvollständiger oder einseitiger Information getroffene Entscheidung von allen bezahlt wird. Regierungen geben etwa 12 % des Welt-BIP für die öffentliche Beschaffung aus {source:Bosio & Djankov (2020) How large is public procurement}. Die Startseite nimmt an, dass 30 % dieser Entscheidungen auf einseitiger Information beruhen. Eine auf einseitiger Information getroffene Entscheidung ist nicht als Ganzes verloren, weil die Brücke oder das Medikament trotzdem geliefert wird; verloren ist das Geld, das keinen Wert kauft, z. B. die Kostenüberschreitung eines Projekts, das mit einer ehrlichen Schätzung nicht bewilligt worden wäre: Die von Flyvbjerg, Holm und Buhl untersuchten Verkehrsprojekte kosten im Durchschnitt 28 % mehr als geschätzt, was am besten durch strategische Falschdarstellung erklärt wird {source:Flyvbjerg, Holm & Buhl (2002)}. Mal das Welt-BIP von 2024 {source:IWF-Weltwirtschaftsausblick 2024} ergibt dies den potenziellen Verlust durch einseitige Information in Billionen EUR pro Jahr, die Zahl der Tabelle der Startseite. Ändern Sie die drei Anteile mit den Schiebereglern."
+        },
+        "it": {
+          "name": "approfondimento sulla perdita da informazione distorta",
+          "description": "Quanto costa ogni anno l'informazione distorta all'economia mondiale? Il calcolatore considera la spesa pubblica, dove una decisione presa sulla base di informazioni incomplete o parziali viene pagata da tutti. I governi spendono circa il 12 % del PIL mondiale in appalti pubblici {source:Bosio & Djankov (2020) How large is public procurement}. La pagina iniziale ipotizza che il 30 % di queste decisioni si basi su informazione distorta. Una decisione presa sulla base di informazione distorta non va persa interamente, perché il ponte o il farmaco viene comunque fornito; perso è il denaro che non compra alcun valore, ad es. lo sforamento dei costi di un progetto che con una stima onesta non sarebbe stato approvato: i progetti di trasporto studiati da Flyvbjerg, Holm e Buhl costano in media il 28 % in più del previsto, il che si spiega al meglio con una rappresentazione strategicamente falsata {source:Flyvbjerg, Holm & Buhl (2002)}. Moltiplicato per il PIL mondiale del 2024 {source:FMI Prospettive dell'economia mondiale 2024}, ciò dà la perdita potenziale da informazione distorta in mila miliardi di EUR all'anno, il numero della tabella della pagina iniziale. Modifichi le tre quote con i cursori."
+        },
+        "fr": {
+          "name": "en savoir plus sur la perte due à l'information biaisée",
+          "description": "Combien l'information biaisée coûte-t-elle chaque année à l'économie mondiale ? Le calculateur examine les dépenses publiques, où une décision prise sur la base d'informations incomplètes ou partiales est payée par tout le monde. Les gouvernements consacrent environ 12 % du PIB mondial aux marchés publics {source:Bosio & Djankov (2020) How large is public procurement}. La page d'accueil suppose que 30 % de ces décisions reposent sur une information biaisée. Une décision prise sur la base d'une information biaisée n'est pas perdue en totalité, car le pont ou le médicament est tout de même livré ; ce qui est perdu, c'est l'argent qui n'achète aucune valeur, p. ex. le dépassement des coûts d'un projet qui n'aurait pas été approuvé avec une estimation honnête : les projets de transport étudiés par Flyvbjerg, Holm et Buhl coûtent en moyenne 28 % de plus que prévu, ce qui s'explique le mieux par une présentation stratégiquement trompeuse {source:Flyvbjerg, Holm & Buhl (2002)}. Multiplié par le PIB mondial de 2024 {source:FMI Perspectives de l'économie mondiale 2024}, cela donne la perte potentielle due à l'information biaisée en billions d'EUR par an, le chiffre du tableau de la page d'accueil. Modifiez les trois parts avec les curseurs."
+        },
+        "es": {
+          "name": "más sobre la pérdida por información sesgada",
+          "description": "¿Cuánto le cuesta cada año la información sesgada a la economía mundial? La calculadora examina el gasto público, donde una decisión tomada sobre información incompleta o parcial la pagan todos. Los gobiernos gastan alrededor del 12 % del PIB mundial en contratación pública {source:Bosio & Djankov (2020) How large is public procurement}. La página de inicio supone que el 30 % de estas decisiones se basan en información sesgada. Una decisión tomada sobre información sesgada no se pierde en su totalidad, porque el puente o el medicamento se entregan de todos modos; lo que se pierde es el dinero que no compra ningún valor, p. ej., el sobrecoste de un proyecto que no se habría aprobado con una estimación honesta: los proyectos de transporte estudiados por Flyvbjerg, Holm y Buhl cuestan en promedio un 28 % más de lo estimado, lo que se explica mejor por una tergiversación estratégica {source:Flyvbjerg, Holm & Buhl (2002)}. Multiplicado por el PIB mundial de 2024 {source:FMI Perspectivas de la economía mundial 2024}, esto da la pérdida potencial por información sesgada en billones de EUR al año, la cifra de la tabla de la página de inicio. Cambie las tres cuotas con los controles deslizantes."
+        },
+        "zh": {
+          "name": "有偏信息损失详情",
+          "description": "有偏信息每年让世界经济付出多少代价？本计算器考察公共支出，在这一领域，依据不完整或片面信息作出的决策由所有人买单。各国政府将世界国内生产总值的约 12 % 用于公共采购 {source:Bosio & Djankov (2020) How large is public procurement}。首页假设其中 30 % 的决策基于有偏信息。依据有偏信息作出的决策并不会全部损失，因为桥梁或药品仍会交付；损失的是没有买到任何价值的资金，例如一个在诚实估算下不会获批的项目的成本超支：Flyvbjerg、Holm 和 Buhl 研究的交通项目平均比估算多花 28 %，最好的解释是策略性虚报 {source:Flyvbjerg, Holm & Buhl (2002)}。再乘以 2024 年的世界国内生产总值 {source:国际货币基金组织《世界经济展望》2024}，即得出以每年万亿 EUR 计的有偏信息潜在损失，也就是首页表格中的数字。请您用滑块调整这三个份额。"
+        },
+        "ar": {
+          "name": "المزيد عن الخسارة بسبب المعلومات المتحيزة",
+          "description": "كم تكلّف المعلومات المتحيزة الاقتصاد العالمي كل عام؟ تنظر الحاسبة في الإنفاق العام، حيث يدفع الجميع ثمن قرار اتُّخذ على أساس معلومات ناقصة أو أحادية الجانب. تنفق الحكومات نحو 12 % من الناتج المحلي الإجمالي العالمي على المشتريات العامة {source:Bosio & Djankov (2020) How large is public procurement}. وتفترض الصفحة الرئيسية أن 30 % من هذه القرارات تستند إلى معلومات متحيزة. ولا يضيع القرار المتخذ على أساس معلومات متحيزة بأكمله، لأن الجسر أو الدواء يُسلَّم رغم ذلك؛ وإنما يضيع المال الذي لا يشتري أي قيمة، مثل تجاوز التكلفة في مشروع ما كان ليُعتمد لو قُدِّم تقدير صادق: فمشاريع النقل التي درسها Flyvbjerg وHolm وBuhl تكلّف في المتوسط 28 % أكثر من المقدَّر، وأفضل تفسير لذلك هو التضليل الاستراتيجي {source:Flyvbjerg, Holm & Buhl (2002)}. وبضرب ذلك في الناتج المحلي الإجمالي العالمي لعام 2024 {source:صندوق النقد الدولي - آفاق الاقتصاد العالمي 2024} نحصل على الخسارة المحتملة بسبب المعلومات المتحيزة بتريليون EUR سنويًا، وهو الرقم الوارد في جدول الصفحة الرئيسية. غيّر الحصص الثلاث بالمنزلقات."
+        }
+      }
     },
     {
       "name": "biased information loss sources",
       "description": "{source:Bosio & Djankov (2020) How large is public procurement}{source:Flyvbjerg, Holm & Buhl (2002)}{source:IMF World Economic Outlook 2024}{source:Glasziou & Chalmers (2016) Is 85% of health research really wasted}{source:CEA (2015) The Effects of Conflicted Investment Advice on Retirement Savings}",
       "from": "biased information loss",
       "verb": "has a",
-      "to": "calculator sources"
+      "to": "calculator sources",
+      "translations": {
+        "de": {
+          "name": "Quellen des Verlusts durch einseitige Information",
+          "description": "{source:Bosio & Djankov (2020) How large is public procurement}{source:Flyvbjerg, Holm & Buhl (2002)}{source:IWF-Weltwirtschaftsausblick 2024}{source:Glasziou & Chalmers (2016) Is 85% of health research really wasted}{source:CEA (2015) The Effects of Conflicted Investment Advice on Retirement Savings}"
+        },
+        "it": {
+          "name": "fonti della perdita da informazione distorta",
+          "description": "{source:Bosio & Djankov (2020) How large is public procurement}{source:Flyvbjerg, Holm & Buhl (2002)}{source:FMI Prospettive dell'economia mondiale 2024}{source:Glasziou & Chalmers (2016) Is 85% of health research really wasted}{source:CEA (2015) The Effects of Conflicted Investment Advice on Retirement Savings}"
+        },
+        "fr": {
+          "name": "sources de la perte due à l'information biaisée",
+          "description": "{source:Bosio & Djankov (2020) How large is public procurement}{source:Flyvbjerg, Holm & Buhl (2002)}{source:FMI Perspectives de l'économie mondiale 2024}{source:Glasziou & Chalmers (2016) Is 85% of health research really wasted}{source:CEA (2015) The Effects of Conflicted Investment Advice on Retirement Savings}"
+        },
+        "es": {
+          "name": "fuentes de la pérdida por información sesgada",
+          "description": "{source:Bosio & Djankov (2020) How large is public procurement}{source:Flyvbjerg, Holm & Buhl (2002)}{source:FMI Perspectivas de la economía mundial 2024}{source:Glasziou & Chalmers (2016) Is 85% of health research really wasted}{source:CEA (2015) The Effects of Conflicted Investment Advice on Retirement Savings}"
+        },
+        "zh": {
+          "name": "有偏信息损失来源",
+          "description": "{source:Bosio & Djankov (2020) How large is public procurement}{source:Flyvbjerg, Holm & Buhl (2002)}{source:国际货币基金组织《世界经济展望》2024}{source:Glasziou & Chalmers (2016) Is 85% of health research really wasted}{source:CEA (2015) The Effects of Conflicted Investment Advice on Retirement Savings}"
+        },
+        "ar": {
+          "name": "مصادر الخسارة بسبب المعلومات المتحيزة",
+          "description": "{source:Bosio & Djankov (2020) How large is public procurement}{source:Flyvbjerg, Holm & Buhl (2002)}{source:صندوق النقد الدولي - آفاق الاقتصاد العالمي 2024}{source:Glasziou & Chalmers (2016) Is 85% of health research really wasted}{source:CEA (2015) The Effects of Conflicted Investment Advice on Retirement Savings}"
+        }
+      }
     },
     {
       "name": "biased information loss inputs",
       "from": "biased information loss",
       "verb": "has a",
-      "to": "calculator input"
+      "to": "calculator input",
+      "translations": {
+        "de": {
+          "name": "Eingaben des Verlusts durch einseitige Information"
+        },
+        "it": {
+          "name": "input della perdita da informazione distorta"
+        },
+        "fr": {
+          "name": "saisies de la perte due à l'information biaisée"
+        },
+        "es": {
+          "name": "entradas de la pérdida por información sesgada"
+        },
+        "zh": {
+          "name": "有偏信息损失输入项"
+        },
+        "ar": {
+          "name": "مدخلات الخسارة بسبب المعلومات المتحيزة"
+        }
+      }
     },
     {
       "name": "biased information loss inputs label",
       "description": "Your assumptions",
       "from": "biased information loss inputs",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingaben des Verlusts durch einseitige Information",
+          "description": "Ihre Annahmen"
+        },
+        "it": {
+          "name": "etichetta degli input della perdita da informazione distorta",
+          "description": "Le Sue ipotesi"
+        },
+        "fr": {
+          "name": "libellé des saisies de la perte due à l'information biaisée",
+          "description": "Vos hypothèses"
+        },
+        "es": {
+          "name": "etiqueta de las entradas de la pérdida por información sesgada",
+          "description": "Sus supuestos"
+        },
+        "zh": {
+          "name": "有偏信息损失输入项标签",
+          "description": "您的假设"
+        },
+        "ar": {
+          "name": "تسمية مدخلات الخسارة بسبب المعلومات المتحيزة",
+          "description": "افتراضاتك"
+        }
+      }
     },
     {
       "name": "biased information loss input procurement share",
       "from": "biased information loss inputs",
       "verb": "has a",
-      "to": "biased information loss procurement share"
+      "to": "biased information loss procurement share",
+      "translations": {
+        "de": {
+          "name": "Eingabe Beschaffungsanteil des Verlusts durch einseitige Information"
+        },
+        "it": {
+          "name": "input quota degli appalti della perdita da informazione distorta"
+        },
+        "fr": {
+          "name": "saisie part des marchés publics de la perte due à l'information biaisée"
+        },
+        "es": {
+          "name": "entrada cuota de contratación pública de la pérdida por información sesgada"
+        },
+        "zh": {
+          "name": "有偏信息损失采购份额输入项"
+        },
+        "ar": {
+          "name": "مدخل حصة المشتريات للخسارة بسبب المعلومات المتحيزة"
+        }
+      }
     },
     {
       "name": "biased information loss input procurement share label",
       "description": "Public procurement as share of the world GDP",
       "from": "biased information loss input procurement share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Beschaffungsanteil des Verlusts durch einseitige Information",
+          "description": "Öffentliche Beschaffung als Anteil am Welt-BIP"
+        },
+        "it": {
+          "name": "etichetta dell'input quota degli appalti della perdita da informazione distorta",
+          "description": "Appalti pubblici come quota del PIL mondiale"
+        },
+        "fr": {
+          "name": "libellé de la saisie part des marchés publics de la perte due à l'information biaisée",
+          "description": "Marchés publics en part du PIB mondial"
+        },
+        "es": {
+          "name": "etiqueta de la entrada cuota de contratación pública de la pérdida por información sesgada",
+          "description": "Contratación pública como cuota del PIB mundial"
+        },
+        "zh": {
+          "name": "有偏信息损失采购份额输入项标签",
+          "description": "公共采购占世界国内生产总值的份额"
+        },
+        "ar": {
+          "name": "تسمية مدخل حصة المشتريات للخسارة بسبب المعلومات المتحيزة",
+          "description": "المشتريات العامة كحصة من الناتج المحلي الإجمالي العالمي"
+        }
+      }
     },
     {
       "name": "biased information loss input procurement share hint",
       "description": "USD 11 trillion out of a world GDP of nearly USD 90 trillion in 2018 are spent following the procurement rules, from 25 % of the GDP in Switzerland to much less in other countries {source:Bosio & Djankov (2020) How large is public procurement}",
       "from": "biased information loss input procurement share",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Beschaffungsanteil des Verlusts durch einseitige Information",
+          "description": "11 Billionen USD von einem Welt-BIP von fast 90 Billionen USD wurden 2018 nach den Beschaffungsregeln ausgegeben, von 25 % des BIP in der Schweiz bis zu viel weniger in anderen Ländern {source:Bosio & Djankov (2020) How large is public procurement}"
+        },
+        "it": {
+          "name": "suggerimento dell'input quota degli appalti della perdita da informazione distorta",
+          "description": "11 mila miliardi di USD su un PIL mondiale di quasi 90 mila miliardi di USD nel 2018 sono spesi secondo le regole degli appalti, dal 25 % del PIL in Svizzera a molto meno in altri paesi {source:Bosio & Djankov (2020) How large is public procurement}"
+        },
+        "fr": {
+          "name": "indication de la saisie part des marchés publics de la perte due à l'information biaisée",
+          "description": "11 billions d'USD sur un PIB mondial de près de 90 billions d'USD en 2018 sont dépensés selon les règles des marchés publics, de 25 % du PIB en Suisse à beaucoup moins dans d'autres pays {source:Bosio & Djankov (2020) How large is public procurement}"
+        },
+        "es": {
+          "name": "indicación de la entrada cuota de contratación pública de la pérdida por información sesgada",
+          "description": "11 billones de USD de un PIB mundial de casi 90 billones de USD en 2018 se gastan siguiendo las normas de contratación pública, desde el 25 % del PIB en Suiza hasta mucho menos en otros países {source:Bosio & Djankov (2020) How large is public procurement}"
+        },
+        "zh": {
+          "name": "有偏信息损失采购份额输入项提示",
+          "description": "2018 年，在近 90 万亿 USD 的世界国内生产总值中，有 11 万亿 USD 按照采购规则支出，从瑞士占国内生产总值的 25 % 到其他国家低得多的比例不等 {source:Bosio & Djankov (2020) How large is public procurement}"
+        },
+        "ar": {
+          "name": "تلميح مدخل حصة المشتريات للخسارة بسبب المعلومات المتحيزة",
+          "description": "أُنفق 11 تريليون USD من ناتج محلي إجمالي عالمي يقارب 90 تريليون USD في عام 2018 وفقًا لقواعد المشتريات، من 25 % من الناتج المحلي الإجمالي في سويسرا إلى أقل من ذلك بكثير في بلدان أخرى {source:Bosio & Djankov (2020) How large is public procurement}"
+        }
+      }
     },
     {
       "name": "biased information loss input procurement share slider",
       "from": "biased information loss input procurement share",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Beschaffungsanteil des Verlusts durch einseitige Information"
+        },
+        "it": {
+          "name": "cursore dell'input quota degli appalti della perdita da informazione distorta"
+        },
+        "fr": {
+          "name": "curseur de la saisie part des marchés publics de la perte due à l'information biaisée"
+        },
+        "es": {
+          "name": "control deslizante de la entrada cuota de contratación pública de la pérdida por información sesgada"
+        },
+        "zh": {
+          "name": "有偏信息损失采购份额输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل حصة المشتريات للخسارة بسبب المعلومات المتحيزة"
+        }
+      }
     },
     {
       "name": "biased information loss input decision share",
       "from": "biased information loss inputs",
       "verb": "has a",
-      "to": "biased information loss decision share"
+      "to": "biased information loss decision share",
+      "translations": {
+        "de": {
+          "name": "Eingabe Entscheidungsanteil des Verlusts durch einseitige Information"
+        },
+        "it": {
+          "name": "input quota delle decisioni della perdita da informazione distorta"
+        },
+        "fr": {
+          "name": "saisie part des décisions de la perte due à l'information biaisée"
+        },
+        "es": {
+          "name": "entrada cuota de decisiones de la pérdida por información sesgada"
+        },
+        "zh": {
+          "name": "有偏信息损失决策份额输入项"
+        },
+        "ar": {
+          "name": "مدخل حصة القرارات للخسارة بسبب المعلومات المتحيزة"
+        }
+      }
     },
     {
       "name": "biased information loss input decision share label",
       "description": "Share of the spending decided on biased information",
       "from": "biased information loss input decision share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Entscheidungsanteil des Verlusts durch einseitige Information",
+          "description": "Anteil der Ausgaben, die auf einseitiger Information beschlossen werden"
+        },
+        "it": {
+          "name": "etichetta dell'input quota delle decisioni della perdita da informazione distorta",
+          "description": "Quota della spesa decisa sulla base di informazione distorta"
+        },
+        "fr": {
+          "name": "libellé de la saisie part des décisions de la perte due à l'information biaisée",
+          "description": "Part des dépenses décidées sur la base d'une information biaisée"
+        },
+        "es": {
+          "name": "etiqueta de la entrada cuota de decisiones de la pérdida por información sesgada",
+          "description": "Cuota del gasto decidido sobre información sesgada"
+        },
+        "zh": {
+          "name": "有偏信息损失决策份额输入项标签",
+          "description": "依据有偏信息决定的支出份额"
+        },
+        "ar": {
+          "name": "تسمية مدخل حصة القرارات للخسارة بسبب المعلومات المتحيزة",
+          "description": "حصة الإنفاق المقرَّر على أساس معلومات متحيزة"
+        }
+      }
     },
     {
       "name": "biased information loss input decision share hint",
       "description": "The assumed 30 % of the decisions taken on incomplete or one sided information of the start page; no study measures this share. As a hint of the size: the costs are underestimated in almost 9 out of 10 transport projects {source:Flyvbjerg, Holm & Buhl (2002)}",
       "from": "biased information loss input decision share",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Entscheidungsanteil des Verlusts durch einseitige Information",
+          "description": "Die angenommenen 30 % der Entscheidungen der Startseite, die auf unvollständiger oder einseitiger Information getroffen werden; keine Studie misst diesen Anteil. Als Hinweis auf die Größenordnung: Die Kosten werden in fast 9 von 10 Verkehrsprojekten unterschätzt {source:Flyvbjerg, Holm & Buhl (2002)}"
+        },
+        "it": {
+          "name": "suggerimento dell'input quota delle decisioni della perdita da informazione distorta",
+          "description": "Il 30 % ipotizzato dalla pagina iniziale delle decisioni prese sulla base di informazioni incomplete o parziali; nessuno studio misura questa quota. Come indicazione dell'ordine di grandezza: i costi sono sottostimati in quasi 9 progetti di trasporto su 10 {source:Flyvbjerg, Holm & Buhl (2002)}"
+        },
+        "fr": {
+          "name": "indication de la saisie part des décisions de la perte due à l'information biaisée",
+          "description": "Les 30 % supposés par la page d'accueil de décisions prises sur la base d'informations incomplètes ou partiales ; aucune étude ne mesure cette part. À titre d'indication de l'ordre de grandeur : les coûts sont sous-estimés dans près de 9 projets de transport sur 10 {source:Flyvbjerg, Holm & Buhl (2002)}"
+        },
+        "es": {
+          "name": "indicación de la entrada cuota de decisiones de la pérdida por información sesgada",
+          "description": "El 30 % supuesto por la página de inicio de las decisiones tomadas sobre información incompleta o parcial; ningún estudio mide esta cuota. Como indicio del orden de magnitud: los costes se subestiman en casi 9 de cada 10 proyectos de transporte {source:Flyvbjerg, Holm & Buhl (2002)}"
+        },
+        "zh": {
+          "name": "有偏信息损失决策份额输入项提示",
+          "description": "首页假定的 30 % 依据不完整或片面信息作出的决策；没有研究测量这一份额。作为规模的提示：近 9/10 的交通项目低估了成本 {source:Flyvbjerg, Holm & Buhl (2002)}"
+        },
+        "ar": {
+          "name": "تلميح مدخل حصة القرارات للخسارة بسبب المعلومات المتحيزة",
+          "description": "نسبة 30 % المفترضة في الصفحة الرئيسية من القرارات المتخذة على أساس معلومات ناقصة أو أحادية الجانب؛ ولا توجد دراسة تقيس هذه الحصة. وللإشارة إلى الحجم: التكاليف مقدرة بأقل من حقيقتها في نحو 9 من كل 10 مشاريع نقل {source:Flyvbjerg, Holm & Buhl (2002)}"
+        }
+      }
     },
     {
       "name": "biased information loss input decision share slider",
       "from": "biased information loss input decision share",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Entscheidungsanteil des Verlusts durch einseitige Information"
+        },
+        "it": {
+          "name": "cursore dell'input quota delle decisioni della perdita da informazione distorta"
+        },
+        "fr": {
+          "name": "curseur de la saisie part des décisions de la perte due à l'information biaisée"
+        },
+        "es": {
+          "name": "control deslizante de la entrada cuota de decisiones de la pérdida por información sesgada"
+        },
+        "zh": {
+          "name": "有偏信息损失决策份额输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل حصة القرارات للخسارة بسبب المعلومات المتحيزة"
+        }
+      }
     },
     {
       "name": "biased information loss input decision share order",
       "from": "biased information loss input decision share",
       "verb": "is follower of",
-      "to": "biased information loss input procurement share"
+      "to": "biased information loss input procurement share",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Eingabe Entscheidungsanteil des Verlusts durch einseitige Information"
+        },
+        "it": {
+          "name": "ordine dell'input quota delle decisioni della perdita da informazione distorta"
+        },
+        "fr": {
+          "name": "ordre de la saisie part des décisions de la perte due à l'information biaisée"
+        },
+        "es": {
+          "name": "orden de la entrada cuota de decisiones de la pérdida por información sesgada"
+        },
+        "zh": {
+          "name": "有偏信息损失决策份额输入项顺序"
+        },
+        "ar": {
+          "name": "ترتيب مدخل حصة القرارات للخسارة بسبب المعلومات المتحيزة"
+        }
+      }
     },
     {
       "name": "biased information loss input waste share",
       "from": "biased information loss inputs",
       "verb": "has a",
-      "to": "biased information loss waste share"
+      "to": "biased information loss waste share",
+      "translations": {
+        "de": {
+          "name": "Eingabe Verschwendungsanteil des Verlusts durch einseitige Information"
+        },
+        "it": {
+          "name": "input quota di spreco della perdita da informazione distorta"
+        },
+        "fr": {
+          "name": "saisie part du gaspillage de la perte due à l'information biaisée"
+        },
+        "es": {
+          "name": "entrada cuota de despilfarro de la pérdida por información sesgada"
+        },
+        "zh": {
+          "name": "有偏信息损失浪费份额输入项"
+        },
+        "ar": {
+          "name": "مدخل حصة الهدر للخسارة بسبب المعلومات المتحيزة"
+        }
+      }
     },
     {
       "name": "biased information loss input waste share label",
       "description": "Share of a biased decision that is wasted",
       "from": "biased information loss input waste share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Verschwendungsanteil des Verlusts durch einseitige Information",
+          "description": "Verschwendeter Anteil einer einseitig begründeten Entscheidung"
+        },
+        "it": {
+          "name": "etichetta dell'input quota di spreco della perdita da informazione distorta",
+          "description": "Quota di una decisione distorta che viene sprecata"
+        },
+        "fr": {
+          "name": "libellé de la saisie part du gaspillage de la perte due à l'information biaisée",
+          "description": "Part d'une décision biaisée qui est gaspillée"
+        },
+        "es": {
+          "name": "etiqueta de la entrada cuota de despilfarro de la pérdida por información sesgada",
+          "description": "Cuota de una decisión sesgada que se despilfarra"
+        },
+        "zh": {
+          "name": "有偏信息损失浪费份额输入项标签",
+          "description": "有偏决策中被浪费的份额"
+        },
+        "ar": {
+          "name": "تسمية مدخل حصة الهدر للخسارة بسبب المعلومات المتحيزة",
+          "description": "حصة القرار المتحيز التي تُهدر"
+        }
+      }
     },
     {
       "name": "biased information loss input waste share hint",
       "description": "The 21.9 % of the actual cost that the average cost overrun of 28 % of the estimate is; the rail projects overrun by 44.7 %, the roads by 20.4 % {source:Flyvbjerg, Holm & Buhl (2002)}",
       "from": "biased information loss input waste share",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Verschwendungsanteil des Verlusts durch einseitige Information",
+          "description": "Die 21,9 % der tatsächlichen Kosten, die die durchschnittliche Kostenüberschreitung von 28 % der Schätzung ausmacht; die Eisenbahnprojekte überschreiten ihre Kosten um 44,7 %, die Straßen um 20,4 % {source:Flyvbjerg, Holm & Buhl (2002)}"
+        },
+        "it": {
+          "name": "suggerimento dell'input quota di spreco della perdita da informazione distorta",
+          "description": "Il 21,9 % del costo effettivo a cui corrisponde lo sforamento medio dei costi del 28 % della stima; i progetti ferroviari sforano del 44,7 %, le strade del 20,4 % {source:Flyvbjerg, Holm & Buhl (2002)}"
+        },
+        "fr": {
+          "name": "indication de la saisie part du gaspillage de la perte due à l'information biaisée",
+          "description": "Les 21,9 % du coût réel que représente le dépassement moyen des coûts de 28 % de l'estimation ; les projets ferroviaires dépassent leurs coûts de 44,7 %, les routes de 20,4 % {source:Flyvbjerg, Holm & Buhl (2002)}"
+        },
+        "es": {
+          "name": "indicación de la entrada cuota de despilfarro de la pérdida por información sesgada",
+          "description": "El 21,9 % del coste real que supone el sobrecoste medio del 28 % de la estimación; los proyectos ferroviarios se exceden en un 44,7 %, las carreteras en un 20,4 % {source:Flyvbjerg, Holm & Buhl (2002)}"
+        },
+        "zh": {
+          "name": "有偏信息损失浪费份额输入项提示",
+          "description": "平均成本超支为估算的 28 %，相当于实际成本的 21.9 %；铁路项目超支 44.7 %，公路超支 20.4 % {source:Flyvbjerg, Holm & Buhl (2002)}"
+        },
+        "ar": {
+          "name": "تلميح مدخل حصة الهدر للخسارة بسبب المعلومات المتحيزة",
+          "description": "نسبة 21.9 % من التكلفة الفعلية التي يمثّلها متوسط تجاوز التكلفة البالغ 28 % من التقدير؛ وتتجاوز مشاريع السكك الحديدية تكاليفها بنسبة 44.7 %، والطرق بنسبة 20.4 % {source:Flyvbjerg, Holm & Buhl (2002)}"
+        }
+      }
     },
     {
       "name": "biased information loss input waste share slider",
       "from": "biased information loss input waste share",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Verschwendungsanteil des Verlusts durch einseitige Information"
+        },
+        "it": {
+          "name": "cursore dell'input quota di spreco della perdita da informazione distorta"
+        },
+        "fr": {
+          "name": "curseur de la saisie part du gaspillage de la perte due à l'information biaisée"
+        },
+        "es": {
+          "name": "control deslizante de la entrada cuota de despilfarro de la pérdida por información sesgada"
+        },
+        "zh": {
+          "name": "有偏信息损失浪费份额输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل حصة الهدر للخسارة بسبب المعلومات المتحيزة"
+        }
+      }
     },
     {
       "name": "biased information loss input waste share order",
       "from": "biased information loss input waste share",
       "verb": "is follower of",
-      "to": "biased information loss input decision share"
+      "to": "biased information loss input decision share",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Eingabe Verschwendungsanteil des Verlusts durch einseitige Information"
+        },
+        "it": {
+          "name": "ordine dell'input quota di spreco della perdita da informazione distorta"
+        },
+        "fr": {
+          "name": "ordre de la saisie part du gaspillage de la perte due à l'information biaisée"
+        },
+        "es": {
+          "name": "orden de la entrada cuota de despilfarro de la pérdida por información sesgada"
+        },
+        "zh": {
+          "name": "有偏信息损失浪费份额输入项顺序"
+        },
+        "ar": {
+          "name": "ترتيب مدخل حصة الهدر للخسارة بسبب المعلومات المتحيزة"
+        }
+      }
     },
     {
       "name": "biased information loss assumptions",
       "from": "biased information loss",
       "verb": "has a",
-      "to": "calculator assumption"
+      "to": "calculator assumption",
+      "translations": {
+        "de": {
+          "name": "Annahmen des Verlusts durch einseitige Information"
+        },
+        "it": {
+          "name": "ipotesi della perdita da informazione distorta"
+        },
+        "fr": {
+          "name": "hypothèses de la perte due à l'information biaisée"
+        },
+        "es": {
+          "name": "supuestos de la pérdida por información sesgada"
+        },
+        "zh": {
+          "name": "有偏信息损失假设"
+        },
+        "ar": {
+          "name": "افتراضات الخسارة بسبب المعلومات المتحيزة"
+        }
+      }
     },
     {
       "name": "biased information loss assumptions label",
       "description": "Assumptions",
       "from": "biased information loss assumptions",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Annahmen des Verlusts durch einseitige Information",
+          "description": "Annahmen"
+        },
+        "it": {
+          "name": "etichetta delle ipotesi della perdita da informazione distorta",
+          "description": "Ipotesi"
+        },
+        "fr": {
+          "name": "libellé des hypothèses de la perte due à l'information biaisée",
+          "description": "Hypothèses"
+        },
+        "es": {
+          "name": "etiqueta de los supuestos de la pérdida por información sesgada",
+          "description": "Supuestos"
+        },
+        "zh": {
+          "name": "有偏信息损失假设标签",
+          "description": "假设"
+        },
+        "ar": {
+          "name": "تسمية افتراضات الخسارة بسبب المعلومات المتحيزة",
+          "description": "الافتراضات"
+        }
+      }
     },
     {
       "name": "biased information loss assumption world GDP",
       "from": "biased information loss assumptions",
       "verb": "has a",
-      "to": "world GDP"
+      "to": "world GDP",
+      "translations": {
+        "de": {
+          "name": "Annahme Welt-BIP des Verlusts durch einseitige Information"
+        },
+        "it": {
+          "name": "ipotesi PIL mondiale della perdita da informazione distorta"
+        },
+        "fr": {
+          "name": "hypothèse PIB mondial de la perte due à l'information biaisée"
+        },
+        "es": {
+          "name": "supuesto PIB mundial de la pérdida por información sesgada"
+        },
+        "zh": {
+          "name": "有偏信息损失世界国内生产总值假设"
+        },
+        "ar": {
+          "name": "افتراض الناتج المحلي الإجمالي العالمي للخسارة بسبب المعلومات المتحيزة"
+        }
+      }
     },
     {
       "name": "biased information loss assumption world GDP label",
       "description": "World GDP 2024",
       "from": "biased information loss assumption world GDP",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Annahme Welt-BIP des Verlusts durch einseitige Information",
+          "description": "Welt-BIP 2024"
+        },
+        "it": {
+          "name": "etichetta dell'ipotesi PIL mondiale della perdita da informazione distorta",
+          "description": "PIL mondiale 2024"
+        },
+        "fr": {
+          "name": "libellé de l'hypothèse PIB mondial de la perte due à l'information biaisée",
+          "description": "PIB mondial 2024"
+        },
+        "es": {
+          "name": "etiqueta del supuesto PIB mundial de la pérdida por información sesgada",
+          "description": "PIB mundial 2024"
+        },
+        "zh": {
+          "name": "有偏信息损失世界国内生产总值假设标签",
+          "description": "2024 年世界国内生产总值"
+        },
+        "ar": {
+          "name": "تسمية افتراض الناتج المحلي الإجمالي العالمي للخسارة بسبب المعلومات المتحيزة",
+          "description": "الناتج المحلي الإجمالي العالمي 2024"
+        }
+      }
     },
     {
       "name": "biased information loss assumption world GDP hint",
       "description": "Trillion EUR; the IMF value of 2024 that the start page uses for every problem, which the IMF states in US dollars {source:IMF World Economic Outlook 2024}",
       "from": "biased information loss assumption world GDP",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Annahme Welt-BIP des Verlusts durch einseitige Information",
+          "description": "Billionen EUR; der IWF-Wert von 2024, den die Startseite für jedes Problem verwendet und den der IWF in US-Dollar angibt {source:IWF-Weltwirtschaftsausblick 2024}"
+        },
+        "it": {
+          "name": "suggerimento dell'ipotesi PIL mondiale della perdita da informazione distorta",
+          "description": "Mila miliardi di EUR; il valore del FMI del 2024 che la pagina iniziale usa per ogni problema e che il FMI indica in dollari USA {source:FMI Prospettive dell'economia mondiale 2024}"
+        },
+        "fr": {
+          "name": "indication de l'hypothèse PIB mondial de la perte due à l'information biaisée",
+          "description": "Billions d'EUR ; la valeur du FMI de 2024 que la page d'accueil utilise pour chaque problème et que le FMI indique en dollars américains {source:FMI Perspectives de l'économie mondiale 2024}"
+        },
+        "es": {
+          "name": "indicación del supuesto PIB mundial de la pérdida por información sesgada",
+          "description": "Billones de EUR; el valor del FMI de 2024 que la página de inicio usa para cada problema y que el FMI expresa en dólares estadounidenses {source:FMI Perspectivas de la economía mundial 2024}"
+        },
+        "zh": {
+          "name": "有偏信息损失世界国内生产总值假设提示",
+          "description": "万亿 EUR；首页对每个问题都使用的国际货币基金组织 2024 年数值，国际货币基金组织以美元公布该数值 {source:国际货币基金组织《世界经济展望》2024}"
+        },
+        "ar": {
+          "name": "تلميح افتراض الناتج المحلي الإجمالي العالمي للخسارة بسبب المعلومات المتحيزة",
+          "description": "تريليون EUR؛ قيمة صندوق النقد الدولي لعام 2024 التي تستخدمها الصفحة الرئيسية لكل مشكلة، والتي يذكرها صندوق النقد الدولي بالدولار الأمريكي {source:صندوق النقد الدولي - آفاق الاقتصاد العالمي 2024}"
+        }
+      }
     },
     {
       "name": "biased information loss headline",
       "from": "biased information loss",
       "verb": "has a",
-      "to": "calculator headline"
+      "to": "calculator headline",
+      "translations": {
+        "de": {
+          "name": "Überschrift des Verlusts durch einseitige Information"
+        },
+        "it": {
+          "name": "titolo della perdita da informazione distorta"
+        },
+        "fr": {
+          "name": "titre de la perte due à l'information biaisée"
+        },
+        "es": {
+          "name": "titular de la pérdida por información sesgada"
+        },
+        "zh": {
+          "name": "有偏信息损失标题"
+        },
+        "ar": {
+          "name": "العنوان الرئيسي للخسارة بسبب المعلومات المتحيزة"
+        }
+      }
     },
     {
       "name": "biased information loss headline label",
       "description": "Potential loss of biased information per year",
       "from": "biased information loss headline",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift des Verlusts durch einseitige Information",
+          "description": "Potenzieller Verlust durch einseitige Information pro Jahr"
+        },
+        "it": {
+          "name": "etichetta del titolo della perdita da informazione distorta",
+          "description": "Perdita potenziale da informazione distorta all'anno"
+        },
+        "fr": {
+          "name": "libellé du titre de la perte due à l'information biaisée",
+          "description": "Perte potentielle due à l'information biaisée par an"
+        },
+        "es": {
+          "name": "etiqueta del titular de la pérdida por información sesgada",
+          "description": "Pérdida potencial por información sesgada al año"
+        },
+        "zh": {
+          "name": "有偏信息损失标题标签",
+          "description": "每年有偏信息的潜在损失"
+        },
+        "ar": {
+          "name": "تسمية العنوان الرئيسي للخسارة بسبب المعلومات المتحيزة",
+          "description": "الخسارة المحتملة بسبب المعلومات المتحيزة سنويًا"
+        }
+      }
     },
     {
       "name": "biased information loss headline hint",
       "description": "Governments spend {result:biased information loss procurement share:0} % of the world GDP on public procurement; with {result:biased information loss decision share:0} % of it decided on biased information {result:biased information loss biased spending share:1} % of the world GDP are spent on biased decisions. If {result:biased information loss waste share:1} % of this spending buys no value, the world loses {result:biased information loss GDP share:2} % of its GDP or {result:biased information loss per year:2} trillion EUR per year. The start page table shows 0.87 trillion EUR per year, the world GDP of 110.05 trillion EUR times 0.79 %.",
       "from": "biased information loss headline",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Überschrift des Verlusts durch einseitige Information",
+          "description": "Regierungen geben {result:Beschaffungsanteil des Verlusts durch einseitige Information:0} % des Welt-BIP für die öffentliche Beschaffung aus; werden {result:Entscheidungsanteil des Verlusts durch einseitige Information:0} % davon auf einseitiger Information beschlossen, so werden {result:Anteil der einseitig begründeten Ausgaben des Verlusts durch einseitige Information:1} % des Welt-BIP für einseitig begründete Entscheidungen ausgegeben. Wenn {result:Verschwendungsanteil des Verlusts durch einseitige Information:1} % dieser Ausgaben keinen Wert kaufen, verliert die Welt {result:BIP-Anteil des Verlusts durch einseitige Information:2} % ihres BIP oder {result:Verlust durch einseitige Information pro Jahr:2} Billionen EUR pro Jahr. Die Tabelle der Startseite zeigt 0,87 Billionen EUR pro Jahr, das Welt-BIP von 110,05 Billionen EUR mal 0,79 %."
+        },
+        "it": {
+          "name": "suggerimento del titolo della perdita da informazione distorta",
+          "description": "I governi spendono il {result:quota degli appalti della perdita da informazione distorta:0} % del PIL mondiale in appalti pubblici; con il {result:quota delle decisioni della perdita da informazione distorta:0} % di essi deciso sulla base di informazione distorta, il {result:quota della spesa distorta della perdita da informazione distorta:1} % del PIL mondiale viene speso in decisioni distorte. Se il {result:quota di spreco della perdita da informazione distorta:1} % di questa spesa non compra alcun valore, il mondo perde il {result:quota di PIL della perdita da informazione distorta:2} % del suo PIL, ovvero {result:perdita da informazione distorta all'anno:2} mila miliardi di EUR all'anno. La tabella della pagina iniziale mostra 0,87 mila miliardi di EUR all'anno, il PIL mondiale di 110,05 mila miliardi di EUR per lo 0,79 %."
+        },
+        "fr": {
+          "name": "indication du titre de la perte due à l'information biaisée",
+          "description": "Les gouvernements consacrent {result:part des marchés publics de la perte due à l'information biaisée:0} % du PIB mondial aux marchés publics ; si {result:part des décisions de la perte due à l'information biaisée:0} % de ceux-ci sont décidés sur la base d'une information biaisée, {result:part des dépenses biaisées de la perte due à l'information biaisée:1} % du PIB mondial sont dépensés pour des décisions biaisées. Si {result:part du gaspillage de la perte due à l'information biaisée:1} % de ces dépenses n'achètent aucune valeur, le monde perd {result:part du PIB de la perte due à l'information biaisée:2} % de son PIB, soit {result:perte due à l'information biaisée par an:2} billions d'EUR par an. Le tableau de la page d'accueil affiche 0,87 billion d'EUR par an, le PIB mondial de 110,05 billions d'EUR multiplié par 0,79 %."
+        },
+        "es": {
+          "name": "indicación del titular de la pérdida por información sesgada",
+          "description": "Los gobiernos gastan el {result:cuota de contratación pública de la pérdida por información sesgada:0} % del PIB mundial en contratación pública; si el {result:cuota de decisiones de la pérdida por información sesgada:0} % de ella se decide sobre información sesgada, el {result:cuota del gasto sesgado de la pérdida por información sesgada:1} % del PIB mundial se gasta en decisiones sesgadas. Si el {result:cuota de despilfarro de la pérdida por información sesgada:1} % de este gasto no compra ningún valor, el mundo pierde el {result:cuota del PIB de la pérdida por información sesgada:2} % de su PIB o {result:pérdida por información sesgada al año:2} billones de EUR al año. La tabla de la página de inicio muestra 0,87 billones de EUR al año, el PIB mundial de 110,05 billones de EUR por el 0,79 %."
+        },
+        "zh": {
+          "name": "有偏信息损失标题提示",
+          "description": "各国政府将世界国内生产总值的 {result:有偏信息损失采购份额:0} % 用于公共采购；其中 {result:有偏信息损失决策份额:0} % 依据有偏信息作出决定，因此世界国内生产总值的 {result:有偏信息损失有偏支出份额:1} % 花在有偏决策上。如果这些支出中有 {result:有偏信息损失浪费份额:1} % 没有买到任何价值，世界就损失其国内生产总值的 {result:有偏信息损失国内生产总值份额:2} %，即每年 {result:有偏信息年度损失:2} 万亿 EUR。首页表格显示每年 0.87 万亿 EUR，即 110.05 万亿 EUR 的世界国内生产总值乘以 0.79 %。"
+        },
+        "ar": {
+          "name": "تلميح العنوان الرئيسي للخسارة بسبب المعلومات المتحيزة",
+          "description": "تنفق الحكومات {result:حصة المشتريات للخسارة بسبب المعلومات المتحيزة:0} % من الناتج المحلي الإجمالي العالمي على المشتريات العامة؛ ومع تقرير {result:حصة القرارات للخسارة بسبب المعلومات المتحيزة:0} % منها على أساس معلومات متحيزة، يُنفَق {result:حصة الإنفاق المتحيز للخسارة بسبب المعلومات المتحيزة:1} % من الناتج المحلي الإجمالي العالمي على قرارات متحيزة. وإذا كان {result:حصة الهدر للخسارة بسبب المعلومات المتحيزة:1} % من هذا الإنفاق لا يشتري أي قيمة، يخسر العالم {result:حصة الناتج المحلي الإجمالي للخسارة بسبب المعلومات المتحيزة:2} % من ناتجه المحلي الإجمالي أو {result:خسارة سنوية بسبب المعلومات المتحيزة:2} تريليون EUR سنويًا. ويعرض جدول الصفحة الرئيسية 0.87 تريليون EUR سنويًا، أي الناتج المحلي الإجمالي العالمي البالغ 110.05 تريليون EUR مضروبًا في 0.79 %."
+        }
+      }
     },
     {
       "name": "biased information loss headline per year",
       "from": "biased information loss headline",
       "verb": "with",
-      "to": "biased information loss per year"
+      "to": "biased information loss per year",
+      "translations": {
+        "de": {
+          "name": "Überschrift Jahreswert des Verlusts durch einseitige Information"
+        },
+        "it": {
+          "name": "titolo valore annuo della perdita da informazione distorta"
+        },
+        "fr": {
+          "name": "titre valeur annuelle de la perte due à l'information biaisée"
+        },
+        "es": {
+          "name": "titular valor anual de la pérdida por información sesgada"
+        },
+        "zh": {
+          "name": "有偏信息损失标题年度值"
+        },
+        "ar": {
+          "name": "العنوان الرئيسي للقيمة السنوية للخسارة بسبب المعلومات المتحيزة"
+        }
+      }
     },
     {
       "name": "biased information loss headline per year label",
       "description": "Trillion EUR per year",
       "from": "biased information loss headline per year",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift Jahreswert des Verlusts durch einseitige Information",
+          "description": "Billionen EUR pro Jahr"
+        },
+        "it": {
+          "name": "etichetta del titolo valore annuo della perdita da informazione distorta",
+          "description": "Mila miliardi di EUR all'anno"
+        },
+        "fr": {
+          "name": "libellé du titre valeur annuelle de la perte due à l'information biaisée",
+          "description": "Billions d'EUR par an"
+        },
+        "es": {
+          "name": "etiqueta del titular valor anual de la pérdida por información sesgada",
+          "description": "Billones de EUR al año"
+        },
+        "zh": {
+          "name": "有偏信息损失标题年度值标签",
+          "description": "每年万亿 EUR"
+        },
+        "ar": {
+          "name": "تسمية العنوان الرئيسي للقيمة السنوية للخسارة بسبب المعلومات المتحيزة",
+          "description": "تريليون EUR سنويًا"
+        }
+      }
     },
     {
       "name": "biased information loss headline GDP share",
       "from": "biased information loss headline",
       "verb": "with",
-      "to": "biased information loss GDP share"
+      "to": "biased information loss GDP share",
+      "translations": {
+        "de": {
+          "name": "Überschrift BIP-Anteil des Verlusts durch einseitige Information"
+        },
+        "it": {
+          "name": "titolo quota di PIL della perdita da informazione distorta"
+        },
+        "fr": {
+          "name": "titre part du PIB de la perte due à l'information biaisée"
+        },
+        "es": {
+          "name": "titular cuota del PIB de la pérdida por información sesgada"
+        },
+        "zh": {
+          "name": "有偏信息损失标题国内生产总值份额"
+        },
+        "ar": {
+          "name": "العنوان الرئيسي لحصة الناتج المحلي الإجمالي للخسارة بسبب المعلومات المتحيزة"
+        }
+      }
     },
     {
       "name": "biased information loss headline GDP share label",
       "description": "Share of the world GDP",
       "from": "biased information loss headline GDP share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift BIP-Anteil des Verlusts durch einseitige Information",
+          "description": "Anteil am Welt-BIP"
+        },
+        "it": {
+          "name": "etichetta del titolo quota di PIL della perdita da informazione distorta",
+          "description": "Quota del PIL mondiale"
+        },
+        "fr": {
+          "name": "libellé du titre part du PIB de la perte due à l'information biaisée",
+          "description": "Part du PIB mondial"
+        },
+        "es": {
+          "name": "etiqueta del titular cuota del PIB de la pérdida por información sesgada",
+          "description": "Cuota del PIB mundial"
+        },
+        "zh": {
+          "name": "有偏信息损失标题国内生产总值份额标签",
+          "description": "占世界国内生产总值的份额"
+        },
+        "ar": {
+          "name": "تسمية العنوان الرئيسي لحصة الناتج المحلي الإجمالي للخسارة بسبب المعلومات المتحيزة",
+          "description": "الحصة من الناتج المحلي الإجمالي العالمي"
+        }
+      }
     },
     {
       "name": "biased information loss headline GDP share order",
       "from": "biased information loss headline GDP share",
       "verb": "is follower of",
-      "to": "biased information loss headline per year"
+      "to": "biased information loss headline per year",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Überschrift BIP-Anteil des Verlusts durch einseitige Information"
+        },
+        "it": {
+          "name": "ordine del titolo quota di PIL della perdita da informazione distorta"
+        },
+        "fr": {
+          "name": "ordre du titre part du PIB de la perte due à l'information biaisée"
+        },
+        "es": {
+          "name": "orden del titular cuota del PIB de la pérdida por información sesgada"
+        },
+        "zh": {
+          "name": "有偏信息损失标题国内生产总值份额顺序"
+        },
+        "ar": {
+          "name": "ترتيب العنوان الرئيسي لحصة الناتج المحلي الإجمالي للخسارة بسبب المعلومات المتحيزة"
+        }
+      }
     },
     {
       "name": "biased information loss headline biased spending share",
       "from": "biased information loss headline",
       "verb": "with",
-      "to": "biased information loss biased spending share"
+      "to": "biased information loss biased spending share",
+      "translations": {
+        "de": {
+          "name": "Überschrift Anteil der einseitig begründeten Ausgaben des Verlusts durch einseitige Information"
+        },
+        "it": {
+          "name": "titolo quota della spesa distorta della perdita da informazione distorta"
+        },
+        "fr": {
+          "name": "titre part des dépenses biaisées de la perte due à l'information biaisée"
+        },
+        "es": {
+          "name": "titular cuota del gasto sesgado de la pérdida por información sesgada"
+        },
+        "zh": {
+          "name": "有偏信息损失标题有偏支出份额"
+        },
+        "ar": {
+          "name": "العنوان الرئيسي لحصة الإنفاق المتحيز للخسارة بسبب المعلومات المتحيزة"
+        }
+      }
     },
     {
       "name": "biased information loss headline biased spending share label",
       "description": "Spending decided on biased information",
       "from": "biased information loss headline biased spending share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift Anteil der einseitig begründeten Ausgaben des Verlusts durch einseitige Information",
+          "description": "Auf einseitiger Information beschlossene Ausgaben"
+        },
+        "it": {
+          "name": "etichetta del titolo quota della spesa distorta della perdita da informazione distorta",
+          "description": "Spesa decisa sulla base di informazione distorta"
+        },
+        "fr": {
+          "name": "libellé du titre part des dépenses biaisées de la perte due à l'information biaisée",
+          "description": "Dépenses décidées sur la base d'une information biaisée"
+        },
+        "es": {
+          "name": "etiqueta del titular cuota del gasto sesgado de la pérdida por información sesgada",
+          "description": "Gasto decidido sobre información sesgada"
+        },
+        "zh": {
+          "name": "有偏信息损失标题有偏支出份额标签",
+          "description": "依据有偏信息决定的支出"
+        },
+        "ar": {
+          "name": "تسمية العنوان الرئيسي لحصة الإنفاق المتحيز للخسارة بسبب المعلومات المتحيزة",
+          "description": "الإنفاق المقرَّر على أساس معلومات متحيزة"
+        }
+      }
     },
     {
       "name": "biased information loss headline biased spending share order",
       "from": "biased information loss headline biased spending share",
       "verb": "is follower of",
-      "to": "biased information loss headline GDP share"
+      "to": "biased information loss headline GDP share",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Überschrift Anteil der einseitig begründeten Ausgaben des Verlusts durch einseitige Information"
+        },
+        "it": {
+          "name": "ordine del titolo quota della spesa distorta della perdita da informazione distorta"
+        },
+        "fr": {
+          "name": "ordre du titre part des dépenses biaisées de la perte due à l'information biaisée"
+        },
+        "es": {
+          "name": "orden del titular cuota del gasto sesgado de la pérdida por información sesgada"
+        },
+        "zh": {
+          "name": "有偏信息损失标题有偏支出份额顺序"
+        },
+        "ar": {
+          "name": "ترتيب العنوان الرئيسي لحصة الإنفاق المتحيز للخسارة بسبب المعلومات المتحيزة"
+        }
+      }
     },
     {
       "name": "biased information loss columns",
       "from": "biased information loss",
       "verb": "has a",
-      "to": "calculator result column"
+      "to": "calculator result column",
+      "translations": {
+        "de": {
+          "name": "Spalten des Verlusts durch einseitige Information"
+        },
+        "it": {
+          "name": "colonne della perdita da informazione distorta"
+        },
+        "fr": {
+          "name": "colonnes de la perte due à l'information biaisée"
+        },
+        "es": {
+          "name": "columnas de la pérdida por información sesgada"
+        },
+        "zh": {
+          "name": "有偏信息损失列"
+        },
+        "ar": {
+          "name": "أعمدة الخسارة بسبب المعلومات المتحيزة"
+        }
+      }
     },
     {
       "name": "biased information loss columns label",
       "description": "How the loss is built",
       "from": "biased information loss columns",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Spalten des Verlusts durch einseitige Information",
+          "description": "Wie sich der Verlust zusammensetzt"
+        },
+        "it": {
+          "name": "etichetta delle colonne della perdita da informazione distorta",
+          "description": "Come si compone la perdita"
+        },
+        "fr": {
+          "name": "libellé des colonnes de la perte due à l'information biaisée",
+          "description": "Comment se compose la perte"
+        },
+        "es": {
+          "name": "etiqueta de las columnas de la pérdida por información sesgada",
+          "description": "Cómo se compone la pérdida"
+        },
+        "zh": {
+          "name": "有偏信息损失列标签",
+          "description": "损失的构成"
+        },
+        "ar": {
+          "name": "تسمية أعمدة الخسارة بسبب المعلومات المتحيزة",
+          "description": "كيف تتكوّن الخسارة"
+        }
+      }
     },
     {
       "name": "biased information loss column value",
       "from": "biased information loss columns",
       "verb": "has a",
-      "to": "value"
+      "to": "value",
+      "translations": {
+        "de": {
+          "name": "Spalte Wert des Verlusts durch einseitige Information"
+        },
+        "it": {
+          "name": "colonna valore della perdita da informazione distorta"
+        },
+        "fr": {
+          "name": "colonne valeur de la perte due à l'information biaisée"
+        },
+        "es": {
+          "name": "columna valor de la pérdida por información sesgada"
+        },
+        "zh": {
+          "name": "有偏信息损失数值列"
+        },
+        "ar": {
+          "name": "عمود القيمة للخسارة بسبب المعلومات المتحيزة"
+        }
+      }
     },
     {
       "name": "biased information loss column value label",
       "description": "Your case",
       "from": "biased information loss column value",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Spalte Wert des Verlusts durch einseitige Information",
+          "description": "Ihr Fall"
+        },
+        "it": {
+          "name": "etichetta della colonna valore della perdita da informazione distorta",
+          "description": "Il Suo caso"
+        },
+        "fr": {
+          "name": "libellé de la colonne valeur de la perte due à l'information biaisée",
+          "description": "Votre cas"
+        },
+        "es": {
+          "name": "etiqueta de la columna valor de la pérdida por información sesgada",
+          "description": "Su caso"
+        },
+        "zh": {
+          "name": "有偏信息损失数值列标签",
+          "description": "您的情况"
+        },
+        "ar": {
+          "name": "تسمية عمود القيمة للخسارة بسبب المعلومات المتحيزة",
+          "description": "حالتك"
+        }
+      }
     },
     {
       "name": "biased information loss row groups",
       "from": "biased information loss",
       "verb": "has a",
-      "to": "calculator row group"
+      "to": "calculator row group",
+      "translations": {
+        "de": {
+          "name": "Zeilengruppen des Verlusts durch einseitige Information"
+        },
+        "it": {
+          "name": "gruppi di righe della perdita da informazione distorta"
+        },
+        "fr": {
+          "name": "groupes de lignes de la perte due à l'information biaisée"
+        },
+        "es": {
+          "name": "grupos de filas de la pérdida por información sesgada"
+        },
+        "zh": {
+          "name": "有偏信息损失行组"
+        },
+        "ar": {
+          "name": "مجموعات الصفوف للخسارة بسبب المعلومات المتحيزة"
+        }
+      }
     },
     {
       "name": "biased information loss rows share",
       "from": "biased information loss row groups",
       "verb": "has a",
-      "to": "share"
+      "to": "share",
+      "translations": {
+        "de": {
+          "name": "Zeilen Anteil des Verlusts durch einseitige Information"
+        },
+        "it": {
+          "name": "righe quota della perdita da informazione distorta"
+        },
+        "fr": {
+          "name": "lignes part de la perte due à l'information biaisée"
+        },
+        "es": {
+          "name": "filas cuota de la pérdida por información sesgada"
+        },
+        "zh": {
+          "name": "有偏信息损失份额行"
+        },
+        "ar": {
+          "name": "صفوف الحصة للخسارة بسبب المعلومات المتحيزة"
+        }
+      }
     },
     {
       "name": "biased information loss rows share label",
       "description": "Share of the GDP lost",
       "from": "biased information loss rows share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeilen Anteil des Verlusts durch einseitige Information",
+          "description": "Verlorener Anteil des BIP"
+        },
+        "it": {
+          "name": "etichetta delle righe quota della perdita da informazione distorta",
+          "description": "Quota del PIL persa"
+        },
+        "fr": {
+          "name": "libellé des lignes part de la perte due à l'information biaisée",
+          "description": "Part du PIB perdue"
+        },
+        "es": {
+          "name": "etiqueta de las filas cuota de la pérdida por información sesgada",
+          "description": "Cuota del PIB perdida"
+        },
+        "zh": {
+          "name": "有偏信息损失份额行标签",
+          "description": "损失的国内生产总值份额"
+        },
+        "ar": {
+          "name": "تسمية صفوف الحصة للخسارة بسبب المعلومات المتحيزة",
+          "description": "حصة الناتج المحلي الإجمالي المفقودة"
+        }
+      }
     },
     {
       "name": "biased information loss row biased spending share",
       "from": "biased information loss rows share",
       "verb": "has a",
-      "to": "biased information loss biased spending share"
+      "to": "biased information loss biased spending share",
+      "translations": {
+        "de": {
+          "name": "Zeile Anteil der einseitig begründeten Ausgaben des Verlusts durch einseitige Information"
+        },
+        "it": {
+          "name": "riga quota della spesa distorta della perdita da informazione distorta"
+        },
+        "fr": {
+          "name": "ligne part des dépenses biaisées de la perte due à l'information biaisée"
+        },
+        "es": {
+          "name": "fila cuota del gasto sesgado de la pérdida por información sesgada"
+        },
+        "zh": {
+          "name": "有偏信息损失有偏支出份额行"
+        },
+        "ar": {
+          "name": "صف حصة الإنفاق المتحيز للخسارة بسبب المعلومات المتحيزة"
+        }
+      }
     },
     {
       "name": "biased information loss row biased spending share label",
       "description": "Spending decided on biased information",
       "from": "biased information loss row biased spending share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile Anteil der einseitig begründeten Ausgaben des Verlusts durch einseitige Information",
+          "description": "Auf einseitiger Information beschlossene Ausgaben"
+        },
+        "it": {
+          "name": "etichetta della riga quota della spesa distorta della perdita da informazione distorta",
+          "description": "Spesa decisa sulla base di informazione distorta"
+        },
+        "fr": {
+          "name": "libellé de la ligne part des dépenses biaisées de la perte due à l'information biaisée",
+          "description": "Dépenses décidées sur la base d'une information biaisée"
+        },
+        "es": {
+          "name": "etiqueta de la fila cuota del gasto sesgado de la pérdida por información sesgada",
+          "description": "Gasto decidido sobre información sesgada"
+        },
+        "zh": {
+          "name": "有偏信息损失有偏支出份额行标签",
+          "description": "依据有偏信息决定的支出"
+        },
+        "ar": {
+          "name": "تسمية صف حصة الإنفاق المتحيز للخسارة بسبب المعلومات المتحيزة",
+          "description": "الإنفاق المقرَّر على أساس معلومات متحيزة"
+        }
+      }
     },
     {
       "name": "biased information loss row biased spending share hint",
       "description": "share of the world GDP: the procurement share times the share decided on biased information",
       "from": "biased information loss row biased spending share",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile Anteil der einseitig begründeten Ausgaben des Verlusts durch einseitige Information",
+          "description": "Anteil am Welt-BIP: der Beschaffungsanteil mal der Anteil, der auf einseitiger Information beschlossen wird"
+        },
+        "it": {
+          "name": "suggerimento della riga quota della spesa distorta della perdita da informazione distorta",
+          "description": "quota del PIL mondiale: la quota degli appalti per la quota decisa sulla base di informazione distorta"
+        },
+        "fr": {
+          "name": "indication de la ligne part des dépenses biaisées de la perte due à l'information biaisée",
+          "description": "part du PIB mondial : la part des marchés publics multipliée par la part décidée sur la base d'une information biaisée"
+        },
+        "es": {
+          "name": "indicación de la fila cuota del gasto sesgado de la pérdida por información sesgada",
+          "description": "cuota del PIB mundial: la cuota de contratación pública por la cuota decidida sobre información sesgada"
+        },
+        "zh": {
+          "name": "有偏信息损失有偏支出份额行提示",
+          "description": "占世界国内生产总值的份额：采购份额乘以依据有偏信息决定的份额"
+        },
+        "ar": {
+          "name": "تلميح صف حصة الإنفاق المتحيز للخسارة بسبب المعلومات المتحيزة",
+          "description": "حصة من الناتج المحلي الإجمالي العالمي: حصة المشتريات مضروبة في الحصة المقرَّرة على أساس معلومات متحيزة"
+        }
+      }
     },
     {
       "name": "biased information loss row GDP share",
       "from": "biased information loss rows share",
       "verb": "has a",
-      "to": "biased information loss GDP share"
+      "to": "biased information loss GDP share",
+      "translations": {
+        "de": {
+          "name": "Zeile BIP-Anteil des Verlusts durch einseitige Information"
+        },
+        "it": {
+          "name": "riga quota di PIL della perdita da informazione distorta"
+        },
+        "fr": {
+          "name": "ligne part du PIB de la perte due à l'information biaisée"
+        },
+        "es": {
+          "name": "fila cuota del PIB de la pérdida por información sesgada"
+        },
+        "zh": {
+          "name": "有偏信息损失国内生产总值份额行"
+        },
+        "ar": {
+          "name": "صف حصة الناتج المحلي الإجمالي للخسارة بسبب المعلومات المتحيزة"
+        }
+      }
     },
     {
       "name": "biased information loss row GDP share label",
       "description": "Share of the world GDP lost per year",
       "from": "biased information loss row GDP share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile BIP-Anteil des Verlusts durch einseitige Information",
+          "description": "Pro Jahr verlorener Anteil am Welt-BIP"
+        },
+        "it": {
+          "name": "etichetta della riga quota di PIL della perdita da informazione distorta",
+          "description": "Quota del PIL mondiale persa all'anno"
+        },
+        "fr": {
+          "name": "libellé de la ligne part du PIB de la perte due à l'information biaisée",
+          "description": "Part du PIB mondial perdue par an"
+        },
+        "es": {
+          "name": "etiqueta de la fila cuota del PIB de la pérdida por información sesgada",
+          "description": "Cuota del PIB mundial perdida al año"
+        },
+        "zh": {
+          "name": "有偏信息损失国内生产总值份额行标签",
+          "description": "每年损失的世界国内生产总值份额"
+        },
+        "ar": {
+          "name": "تسمية صف حصة الناتج المحلي الإجمالي للخسارة بسبب المعلومات المتحيزة",
+          "description": "حصة الناتج المحلي الإجمالي العالمي المفقودة سنويًا"
+        }
+      }
     },
     {
       "name": "biased information loss row GDP share hint",
       "description": "the spending decided on biased information times the share of it that is wasted",
       "from": "biased information loss row GDP share",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile BIP-Anteil des Verlusts durch einseitige Information",
+          "description": "die auf einseitiger Information beschlossenen Ausgaben mal deren verschwendeter Anteil"
+        },
+        "it": {
+          "name": "suggerimento della riga quota di PIL della perdita da informazione distorta",
+          "description": "la spesa decisa sulla base di informazione distorta per la sua quota sprecata"
+        },
+        "fr": {
+          "name": "indication de la ligne part du PIB de la perte due à l'information biaisée",
+          "description": "les dépenses décidées sur la base d'une information biaisée multipliées par la part gaspillée de celles-ci"
+        },
+        "es": {
+          "name": "indicación de la fila cuota del PIB de la pérdida por información sesgada",
+          "description": "el gasto decidido sobre información sesgada por la cuota de él que se despilfarra"
+        },
+        "zh": {
+          "name": "有偏信息损失国内生产总值份额行提示",
+          "description": "依据有偏信息决定的支出乘以其中被浪费的份额"
+        },
+        "ar": {
+          "name": "تلميح صف حصة الناتج المحلي الإجمالي للخسارة بسبب المعلومات المتحيزة",
+          "description": "الإنفاق المقرَّر على أساس معلومات متحيزة مضروبًا في الحصة المهدرة منه"
+        }
+      }
     },
     {
       "name": "biased information loss row GDP share order",
       "from": "biased information loss row GDP share",
       "verb": "is follower of",
-      "to": "biased information loss row biased spending share"
+      "to": "biased information loss row biased spending share",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeile BIP-Anteil des Verlusts durch einseitige Information"
+        },
+        "it": {
+          "name": "ordine della riga quota di PIL della perdita da informazione distorta"
+        },
+        "fr": {
+          "name": "ordre de la ligne part du PIB de la perte due à l'information biaisée"
+        },
+        "es": {
+          "name": "orden de la fila cuota del PIB de la pérdida por información sesgada"
+        },
+        "zh": {
+          "name": "有偏信息损失国内生产总值份额行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صف حصة الناتج المحلي الإجمالي للخسارة بسبب المعلومات المتحيزة"
+        }
+      }
     },
     {
       "name": "biased information loss rows loss",
       "from": "biased information loss row groups",
       "verb": "has a",
-      "to": "loss"
+      "to": "loss",
+      "translations": {
+        "de": {
+          "name": "Zeilen Verlust des Verlusts durch einseitige Information"
+        },
+        "it": {
+          "name": "righe perdita della perdita da informazione distorta"
+        },
+        "fr": {
+          "name": "lignes perte de la perte due à l'information biaisée"
+        },
+        "es": {
+          "name": "filas pérdida de la pérdida por información sesgada"
+        },
+        "zh": {
+          "name": "有偏信息损失的损失行"
+        },
+        "ar": {
+          "name": "صفوف الخسارة للخسارة بسبب المعلومات المتحيزة"
+        }
+      }
     },
     {
       "name": "biased information loss rows loss label",
       "description": "Loss in money",
       "from": "biased information loss rows loss",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeilen Verlust des Verlusts durch einseitige Information",
+          "description": "Verlust in Geld"
+        },
+        "it": {
+          "name": "etichetta delle righe perdita della perdita da informazione distorta",
+          "description": "Perdita in denaro"
+        },
+        "fr": {
+          "name": "libellé des lignes perte de la perte due à l'information biaisée",
+          "description": "Perte en argent"
+        },
+        "es": {
+          "name": "etiqueta de las filas pérdida de la pérdida por información sesgada",
+          "description": "Pérdida en dinero"
+        },
+        "zh": {
+          "name": "有偏信息损失的损失行标签",
+          "description": "以货币计的损失"
+        },
+        "ar": {
+          "name": "تسمية صفوف الخسارة للخسارة بسبب المعلومات المتحيزة",
+          "description": "الخسارة نقدًا"
+        }
+      }
     },
     {
       "name": "biased information loss rows loss order",
       "from": "biased information loss rows loss",
       "verb": "is follower of",
-      "to": "biased information loss rows share"
+      "to": "biased information loss rows share",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeilen Verlust des Verlusts durch einseitige Information"
+        },
+        "it": {
+          "name": "ordine delle righe perdita della perdita da informazione distorta"
+        },
+        "fr": {
+          "name": "ordre des lignes perte de la perte due à l'information biaisée"
+        },
+        "es": {
+          "name": "orden de las filas pérdida de la pérdida por información sesgada"
+        },
+        "zh": {
+          "name": "有偏信息损失的损失行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صفوف الخسارة للخسارة بسبب المعلومات المتحيزة"
+        }
+      }
     },
     {
       "name": "biased information loss row world GDP",
       "from": "biased information loss rows loss",
       "verb": "has a",
-      "to": "world GDP"
+      "to": "world GDP",
+      "translations": {
+        "de": {
+          "name": "Zeile Welt-BIP des Verlusts durch einseitige Information"
+        },
+        "it": {
+          "name": "riga PIL mondiale della perdita da informazione distorta"
+        },
+        "fr": {
+          "name": "ligne PIB mondial de la perte due à l'information biaisée"
+        },
+        "es": {
+          "name": "fila PIB mundial de la pérdida por información sesgada"
+        },
+        "zh": {
+          "name": "有偏信息损失世界国内生产总值行"
+        },
+        "ar": {
+          "name": "صف الناتج المحلي الإجمالي العالمي للخسارة بسبب المعلومات المتحيزة"
+        }
+      }
     },
     {
       "name": "biased information loss row world GDP label",
       "description": "World GDP 2024",
       "from": "biased information loss row world GDP",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile Welt-BIP des Verlusts durch einseitige Information",
+          "description": "Welt-BIP 2024"
+        },
+        "it": {
+          "name": "etichetta della riga PIL mondiale della perdita da informazione distorta",
+          "description": "PIL mondiale 2024"
+        },
+        "fr": {
+          "name": "libellé de la ligne PIB mondial de la perte due à l'information biaisée",
+          "description": "PIB mondial 2024"
+        },
+        "es": {
+          "name": "etiqueta de la fila PIB mundial de la pérdida por información sesgada",
+          "description": "PIB mundial 2024"
+        },
+        "zh": {
+          "name": "有偏信息损失世界国内生产总值行标签",
+          "description": "2024 年世界国内生产总值"
+        },
+        "ar": {
+          "name": "تسمية صف الناتج المحلي الإجمالي العالمي للخسارة بسبب المعلومات المتحيزة",
+          "description": "الناتج المحلي الإجمالي العالمي 2024"
+        }
+      }
     },
     {
       "name": "biased information loss row world GDP hint",
       "description": "trillion EUR",
       "from": "biased information loss row world GDP",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile Welt-BIP des Verlusts durch einseitige Information",
+          "description": "Billionen EUR"
+        },
+        "it": {
+          "name": "suggerimento della riga PIL mondiale della perdita da informazione distorta",
+          "description": "mila miliardi di EUR"
+        },
+        "fr": {
+          "name": "indication de la ligne PIB mondial de la perte due à l'information biaisée",
+          "description": "billions d'EUR"
+        },
+        "es": {
+          "name": "indicación de la fila PIB mundial de la pérdida por información sesgada",
+          "description": "billones de EUR"
+        },
+        "zh": {
+          "name": "有偏信息损失世界国内生产总值行提示",
+          "description": "万亿 EUR"
+        },
+        "ar": {
+          "name": "تلميح صف الناتج المحلي الإجمالي العالمي للخسارة بسبب المعلومات المتحيزة",
+          "description": "تريليون EUR"
+        }
+      }
     },
     {
       "name": "biased information loss row per year",
       "from": "biased information loss rows loss",
       "verb": "has a",
-      "to": "biased information loss per year"
+      "to": "biased information loss per year",
+      "translations": {
+        "de": {
+          "name": "Zeile Jahreswert des Verlusts durch einseitige Information"
+        },
+        "it": {
+          "name": "riga valore annuo della perdita da informazione distorta"
+        },
+        "fr": {
+          "name": "ligne valeur annuelle de la perte due à l'information biaisée"
+        },
+        "es": {
+          "name": "fila valor anual de la pérdida por información sesgada"
+        },
+        "zh": {
+          "name": "有偏信息损失年度值行"
+        },
+        "ar": {
+          "name": "صف القيمة السنوية للخسارة بسبب المعلومات المتحيزة"
+        }
+      }
     },
     {
       "name": "biased information loss row per year label",
       "description": "Potential loss of biased information",
       "from": "biased information loss row per year",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile Jahreswert des Verlusts durch einseitige Information",
+          "description": "Potenzieller Verlust durch einseitige Information"
+        },
+        "it": {
+          "name": "etichetta della riga valore annuo della perdita da informazione distorta",
+          "description": "Perdita potenziale da informazione distorta"
+        },
+        "fr": {
+          "name": "libellé de la ligne valeur annuelle de la perte due à l'information biaisée",
+          "description": "Perte potentielle due à l'information biaisée"
+        },
+        "es": {
+          "name": "etiqueta de la fila valor anual de la pérdida por información sesgada",
+          "description": "Pérdida potencial por información sesgada"
+        },
+        "zh": {
+          "name": "有偏信息损失年度值行标签",
+          "description": "有偏信息的潜在损失"
+        },
+        "ar": {
+          "name": "تسمية صف القيمة السنوية للخسارة بسبب المعلومات المتحيزة",
+          "description": "الخسارة المحتملة بسبب المعلومات المتحيزة"
+        }
+      }
     },
     {
       "name": "biased information loss row per year hint",
       "description": "trillion EUR per year; the start page table shows 0.87, the world GDP of 110.05 trillion EUR times 0.79 %",
       "from": "biased information loss row per year",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile Jahreswert des Verlusts durch einseitige Information",
+          "description": "Billionen EUR pro Jahr; die Tabelle der Startseite zeigt 0,87, das Welt-BIP von 110,05 Billionen EUR mal 0,79 %"
+        },
+        "it": {
+          "name": "suggerimento della riga valore annuo della perdita da informazione distorta",
+          "description": "mila miliardi di EUR all'anno; la tabella della pagina iniziale mostra 0,87, il PIL mondiale di 110,05 mila miliardi di EUR per lo 0,79 %"
+        },
+        "fr": {
+          "name": "indication de la ligne valeur annuelle de la perte due à l'information biaisée",
+          "description": "billions d'EUR par an ; le tableau de la page d'accueil affiche 0,87, le PIB mondial de 110,05 billions d'EUR multiplié par 0,79 %"
+        },
+        "es": {
+          "name": "indicación de la fila valor anual de la pérdida por información sesgada",
+          "description": "billones de EUR al año; la tabla de la página de inicio muestra 0,87, el PIB mundial de 110,05 billones de EUR por el 0,79 %"
+        },
+        "zh": {
+          "name": "有偏信息损失年度值行提示",
+          "description": "每年万亿 EUR；首页表格显示 0.87，即 110.05 万亿 EUR 的世界国内生产总值乘以 0.79 %"
+        },
+        "ar": {
+          "name": "تلميح صف القيمة السنوية للخسارة بسبب المعلومات المتحيزة",
+          "description": "تريليون EUR سنويًا؛ ويعرض جدول الصفحة الرئيسية 0.87، أي الناتج المحلي الإجمالي العالمي البالغ 110.05 تريليون EUR مضروبًا في 0.79 %"
+        }
+      }
     },
     {
       "name": "biased information loss row per year highlight",
       "from": "biased information loss row per year",
       "verb": "has a",
-      "to": "calculator highlight"
+      "to": "calculator highlight",
+      "translations": {
+        "de": {
+          "name": "Hervorhebung der Zeile Jahreswert des Verlusts durch einseitige Information"
+        },
+        "it": {
+          "name": "evidenziazione della riga valore annuo della perdita da informazione distorta"
+        },
+        "fr": {
+          "name": "mise en évidence de la ligne valeur annuelle de la perte due à l'information biaisée"
+        },
+        "es": {
+          "name": "resaltado de la fila valor anual de la pérdida por información sesgada"
+        },
+        "zh": {
+          "name": "有偏信息损失年度值行突出显示"
+        },
+        "ar": {
+          "name": "إبراز صف القيمة السنوية للخسارة بسبب المعلومات المتحيزة"
+        }
+      }
     },
     {
       "name": "biased information loss row per year order",
       "from": "biased information loss row per year",
       "verb": "is follower of",
-      "to": "biased information loss row world GDP"
+      "to": "biased information loss row world GDP",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeile Jahreswert des Verlusts durch einseitige Information"
+        },
+        "it": {
+          "name": "ordine della riga valore annuo della perdita da informazione distorta"
+        },
+        "fr": {
+          "name": "ordre de la ligne valeur annuelle de la perte due à l'information biaisée"
+        },
+        "es": {
+          "name": "orden de la fila valor anual de la pérdida por información sesgada"
+        },
+        "zh": {
+          "name": "有偏信息损失年度值行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صف القيمة السنوية للخسارة بسبب المعلومات المتحيزة"
+        }
+      }
     },
     {
       "name": "biased information loss detail tables",
       "from": "biased information loss",
       "verb": "has a",
-      "to": "calculator detail table"
+      "to": "calculator detail table",
+      "translations": {
+        "de": {
+          "name": "Detailtabellen des Verlusts durch einseitige Information"
+        },
+        "it": {
+          "name": "tabelle di dettaglio della perdita da informazione distorta"
+        },
+        "fr": {
+          "name": "tableaux de détail de la perte due à l'information biaisée"
+        },
+        "es": {
+          "name": "tablas de detalle de la pérdida por información sesgada"
+        },
+        "zh": {
+          "name": "有偏信息损失明细表"
+        },
+        "ar": {
+          "name": "جداول التفاصيل للخسارة بسبب المعلومات المتحيزة"
+        }
+      }
     },
     {
       "name": "biased information loss detail tables label",
       "description": "Formulas and sources",
       "from": "biased information loss detail tables",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Detailtabellen des Verlusts durch einseitige Information",
+          "description": "Formeln und Quellen"
+        },
+        "it": {
+          "name": "etichetta delle tabelle di dettaglio della perdita da informazione distorta",
+          "description": "Formule e fonti"
+        },
+        "fr": {
+          "name": "libellé des tableaux de détail de la perte due à l'information biaisée",
+          "description": "Formules et sources"
+        },
+        "es": {
+          "name": "etiqueta de las tablas de detalle de la pérdida por información sesgada",
+          "description": "Fórmulas y fuentes"
+        },
+        "zh": {
+          "name": "有偏信息损失明细表标签",
+          "description": "公式与来源"
+        },
+        "ar": {
+          "name": "تسمية جداول التفاصيل للخسارة بسبب المعلومات المتحيزة",
+          "description": "الصيغ والمصادر"
+        }
+      }
     },
     {
       "name": "biased information loss notes",
       "from": "biased information loss",
       "verb": "has a",
-      "to": "calculator note"
+      "to": "calculator note",
+      "translations": {
+        "de": {
+          "name": "Anmerkungen des Verlusts durch einseitige Information"
+        },
+        "it": {
+          "name": "note della perdita da informazione distorta"
+        },
+        "fr": {
+          "name": "notes de la perte due à l'information biaisée"
+        },
+        "es": {
+          "name": "notas de la pérdida por información sesgada"
+        },
+        "zh": {
+          "name": "有偏信息损失注释"
+        },
+        "ar": {
+          "name": "ملاحظات الخسارة بسبب المعلومات المتحيزة"
+        }
+      }
     },
     {
       "name": "biased information loss notes label",
       "description": "Notes",
       "from": "biased information loss notes",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkungen des Verlusts durch einseitige Information",
+          "description": "Anmerkungen"
+        },
+        "it": {
+          "name": "etichetta delle note della perdita da informazione distorta",
+          "description": "Note"
+        },
+        "fr": {
+          "name": "libellé des notes de la perte due à l'information biaisée",
+          "description": "Notes"
+        },
+        "es": {
+          "name": "etiqueta de las notas de la pérdida por información sesgada",
+          "description": "Notas"
+        },
+        "zh": {
+          "name": "有偏信息损失注释标签",
+          "description": "注释"
+        },
+        "ar": {
+          "name": "تسمية ملاحظات الخسارة بسبب المعلومات المتحيزة",
+          "description": "ملاحظات"
+        }
+      }
     },
     {
       "name": "biased information loss note waste share",
       "description": "Flyvbjerg, Holm and Buhl compare the estimated and the actual cost of 258 transport infrastructure projects worth USD 90 billion: the costs are underestimated in almost 9 out of 10 projects and the actual costs are on average 28 % higher than estimated, which cannot be explained by error and is best explained by strategic misrepresentation {source:Flyvbjerg, Holm & Buhl (2002)}. The overrun of 28 % of the estimate is 21.9 % of the actual cost; the calculator assumes that about half of it, 11.4 %, buys no value, because a part of the projects would have been built anyway. With the whole 21.9 % and the other inputs unchanged the loss would be about 0.87 trillion EUR per year. The reasons of the start page show single losses of the same kind: about 157 billion EUR per year of wasted health research, of which the unpublished trials are only a part {source:Glasziou & Chalmers (2016) Is 85% of health research really wasted}, and about 16 billion EUR per year of lower returns of the retirement savers in the United States by conflicted investment advice {source:CEA (2015) The Effects of Conflicted Investment Advice on Retirement Savings}.",
       "from": "biased information loss notes",
       "verb": "has a",
-      "to": "biased information loss waste share"
+      "to": "biased information loss waste share",
+      "translations": {
+        "de": {
+          "name": "Anmerkung Verschwendungsanteil des Verlusts durch einseitige Information",
+          "description": "Flyvbjerg, Holm und Buhl vergleichen die geschätzten und die tatsächlichen Kosten von 258 Verkehrsinfrastrukturprojekten im Wert von 90 Milliarden USD: Die Kosten werden in fast 9 von 10 Projekten unterschätzt, und die tatsächlichen Kosten liegen im Durchschnitt 28 % über der Schätzung, was sich nicht durch Irrtum erklären lässt und am besten durch strategische Falschdarstellung erklärt wird {source:Flyvbjerg, Holm & Buhl (2002)}. Die Überschreitung von 28 % der Schätzung entspricht 21,9 % der tatsächlichen Kosten; der Rechner nimmt an, dass etwa die Hälfte davon, 11,4 %, keinen Wert kauft, weil ein Teil der Projekte ohnehin gebaut worden wäre. Mit den ganzen 21,9 % und den übrigen Eingaben unverändert läge der Verlust bei etwa 0,87 Billionen EUR pro Jahr. Die Ursachen der Startseite zeigen einzelne Verluste derselben Art: etwa 157 Milliarden EUR pro Jahr an verschwendeter Gesundheitsforschung, von der die unveröffentlichten klinischen Studien nur ein Teil sind {source:Glasziou & Chalmers (2016) Is 85% of health research really wasted}, und etwa 16 Milliarden EUR pro Jahr an geringeren Renditen der Altersvorsorgesparer in den Vereinigten Staaten durch Anlageberatung mit Interessenkonflikten {source:CEA (2015) The Effects of Conflicted Investment Advice on Retirement Savings}."
+        },
+        "it": {
+          "name": "nota quota di spreco della perdita da informazione distorta",
+          "description": "Flyvbjerg, Holm e Buhl confrontano il costo stimato e il costo effettivo di 258 progetti di infrastruttura di trasporto per un valore di 90 miliardi di USD: i costi sono sottostimati in quasi 9 progetti su 10 e i costi effettivi sono in media superiori del 28 % a quelli stimati, il che non può essere spiegato da un errore ed è spiegato al meglio da una rappresentazione strategicamente falsata {source:Flyvbjerg, Holm & Buhl (2002)}. Lo sforamento del 28 % della stima corrisponde al 21,9 % del costo effettivo; il calcolatore ipotizza che circa la metà di esso, l'11,4 %, non compri alcun valore, perché una parte dei progetti sarebbe stata realizzata comunque. Con l'intero 21,9 % e gli altri input invariati la perdita sarebbe di circa 0,87 mila miliardi di EUR all'anno. Le cause della pagina iniziale mostrano singole perdite dello stesso tipo: circa 157 miliardi di EUR all'anno di ricerca sanitaria sprecata, di cui le sperimentazioni non pubblicate sono solo una parte {source:Glasziou & Chalmers (2016) Is 85% of health research really wasted}, e circa 16 miliardi di EUR all'anno di minori rendimenti per i risparmiatori previdenziali negli Stati Uniti a causa di una consulenza sugli investimenti in conflitto di interessi {source:CEA (2015) The Effects of Conflicted Investment Advice on Retirement Savings}."
+        },
+        "fr": {
+          "name": "note part du gaspillage de la perte due à l'information biaisée",
+          "description": "Flyvbjerg, Holm et Buhl comparent le coût estimé et le coût réel de 258 projets d'infrastructure de transport d'une valeur de 90 milliards d'USD : les coûts sont sous-estimés dans près de 9 projets sur 10 et les coûts réels sont en moyenne supérieurs de 28 % aux estimations, ce qui ne peut pas s'expliquer par l'erreur et s'explique le mieux par une présentation stratégiquement trompeuse {source:Flyvbjerg, Holm & Buhl (2002)}. Le dépassement de 28 % de l'estimation représente 21,9 % du coût réel ; le calculateur suppose qu'environ la moitié de celui-ci, 11,4 %, n'achète aucune valeur, car une partie des projets aurait été construite de toute façon. Avec la totalité des 21,9 % et les autres saisies inchangées, la perte serait d'environ 0,87 billion d'EUR par an. Les causes de la page d'accueil montrent des pertes isolées du même type : environ 157 milliards d'EUR par an de recherche en santé gaspillée, dont les essais non publiés ne sont qu'une partie {source:Glasziou & Chalmers (2016) Is 85% of health research really wasted}, et environ 16 milliards d'EUR par an de rendements plus faibles pour les épargnants-retraite aux États-Unis en raison de conseils en placement entachés de conflits d'intérêts {source:CEA (2015) The Effects of Conflicted Investment Advice on Retirement Savings}."
+        },
+        "es": {
+          "name": "nota cuota de despilfarro de la pérdida por información sesgada",
+          "description": "Flyvbjerg, Holm y Buhl comparan el coste estimado y el coste real de 258 proyectos de infraestructura de transporte por valor de 90 mil millones de USD: los costes se subestiman en casi 9 de cada 10 proyectos y los costes reales son en promedio un 28 % superiores a los estimados, lo que no puede explicarse por error y se explica mejor por una tergiversación estratégica {source:Flyvbjerg, Holm & Buhl (2002)}. El sobrecoste del 28 % de la estimación equivale al 21,9 % del coste real; la calculadora supone que aproximadamente la mitad, el 11,4 %, no compra ningún valor, porque una parte de los proyectos se habría construido de todos modos. Con el 21,9 % completo y las demás entradas sin cambios, la pérdida sería de unos 0,87 billones de EUR al año. Los motivos de la página de inicio muestran pérdidas individuales del mismo tipo: unos 157 mil millones de EUR al año de investigación sanitaria desperdiciada, de la que los ensayos no publicados son solo una parte {source:Glasziou & Chalmers (2016) Is 85% of health research really wasted}, y unos 16 mil millones de EUR al año de menores rendimientos de los ahorradores para la jubilación en los Estados Unidos por un asesoramiento de inversión con conflictos de intereses {source:CEA (2015) The Effects of Conflicted Investment Advice on Retirement Savings}."
+        },
+        "zh": {
+          "name": "有偏信息损失浪费份额注释",
+          "description": "Flyvbjerg、Holm 和 Buhl 比较了总值 900 亿 USD 的 258 个交通基础设施项目的估算成本和实际成本：近 9/10 的项目低估了成本，实际成本平均比估算高 28 %，这无法用误差解释，最好的解释是策略性虚报 {source:Flyvbjerg, Holm & Buhl (2002)}。超出估算 28 % 相当于实际成本的 21.9 %；本计算器假定其中约一半，即 11.4 %，没有买到任何价值，因为部分项目无论如何都会建设。若采用全部 21.9 % 且其他输入项不变，损失约为每年 0.87 万亿 EUR。首页的成因展示了同类的单项损失：每年约 1570 亿 EUR 被浪费的卫生研究，未发表的试验只是其中一部分 {source:Glasziou & Chalmers (2016) Is 85% of health research really wasted}；以及美国退休储蓄者因存在利益冲突的投资建议而每年少得约 160 亿 EUR 的收益 {source:CEA (2015) The Effects of Conflicted Investment Advice on Retirement Savings}。"
+        },
+        "ar": {
+          "name": "ملاحظة حصة الهدر للخسارة بسبب المعلومات المتحيزة",
+          "description": "يقارن Flyvbjerg وHolm وBuhl التكلفة المقدَّرة والتكلفة الفعلية لـ258 مشروعًا للبنية التحتية للنقل بقيمة 90 مليار USD: التكاليف مقدرة بأقل من حقيقتها في نحو 9 من كل 10 مشاريع، والتكاليف الفعلية أعلى من المقدَّرة بنسبة 28 % في المتوسط، وهو ما لا يمكن تفسيره بالخطأ وأفضل تفسير له هو التضليل الاستراتيجي {source:Flyvbjerg, Holm & Buhl (2002)}. ويعادل التجاوز البالغ 28 % من التقدير 21.9 % من التكلفة الفعلية؛ وتفترض الحاسبة أن نحو نصفه، أي 11.4 %، لا يشتري أي قيمة، لأن جزءًا من المشاريع كان سيُبنى على أي حال. ومع كامل نسبة 21.9 % وبقاء المدخلات الأخرى دون تغيير لكانت الخسارة نحو 0.87 تريليون EUR سنويًا. وتُظهر أسباب الصفحة الرئيسية خسائر منفردة من النوع نفسه: نحو 157 مليار EUR سنويًا من البحوث الصحية المهدرة، لا تمثّل التجارب غير المنشورة سوى جزء منها {source:Glasziou & Chalmers (2016) Is 85% of health research really wasted}، ونحو 16 مليار EUR سنويًا من العوائد الأدنى للمدخرين للتقاعد في الولايات المتحدة بسبب المشورة الاستثمارية المشوبة بتضارب المصالح {source:CEA (2015) The Effects of Conflicted Investment Advice on Retirement Savings}."
+        }
+      }
     },
     {
       "name": "biased information loss note waste share label",
       "description": "What the studies measure",
       "from": "biased information loss note waste share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkung Verschwendungsanteil des Verlusts durch einseitige Information",
+          "description": "Was die Studien messen"
+        },
+        "it": {
+          "name": "etichetta della nota quota di spreco della perdita da informazione distorta",
+          "description": "Che cosa misurano gli studi"
+        },
+        "fr": {
+          "name": "libellé de la note part du gaspillage de la perte due à l'information biaisée",
+          "description": "Ce que mesurent les études"
+        },
+        "es": {
+          "name": "etiqueta de la nota cuota de despilfarro de la pérdida por información sesgada",
+          "description": "Lo que miden los estudios"
+        },
+        "zh": {
+          "name": "有偏信息损失浪费份额注释标签",
+          "description": "研究测量的内容"
+        },
+        "ar": {
+          "name": "تسمية ملاحظة حصة الهدر للخسارة بسبب المعلومات المتحيزة",
+          "description": "ما تقيسه الدراسات"
+        }
+      }
     },
     {
       "name": "biased information loss note model limits",
       "description": "only the public procurement is counted; the private decisions taken on biased information, e.g. of patients, voters or investors, and the costs beyond the money, e.g. the deaths of a misjudged risk, are not counted, so the loss is a lower bound; the share of the spending decided on biased information is the assumption of the start page and not measured; the wasted share of the transport projects is applied to all public procurement, although goods and services may overrun less than large projects; the procurement share of 2018 is applied to the world GDP of 2024",
       "from": "biased information loss notes",
       "verb": "has a",
-      "to": "model limits"
+      "to": "model limits",
+      "translations": {
+        "de": {
+          "name": "Anmerkung Grenzen des Modells des Verlusts durch einseitige Information",
+          "description": "nur die öffentliche Beschaffung wird gezählt; die privaten Entscheidungen auf Grundlage einseitiger Information, z. B. von Patienten, Wählern oder Anlegern, und die Kosten jenseits des Geldes, z. B. die Todesfälle eines falsch eingeschätzten Risikos, werden nicht gezählt, daher ist der Verlust eine Untergrenze; der Anteil der auf einseitiger Information beschlossenen Ausgaben ist die Annahme der Startseite und nicht gemessen; der verschwendete Anteil der Verkehrsprojekte wird auf die gesamte öffentliche Beschaffung übertragen, obwohl Waren und Dienstleistungen ihre Kosten weniger überschreiten dürften als große Projekte; der Beschaffungsanteil von 2018 wird auf das Welt-BIP von 2024 angewendet"
+        },
+        "it": {
+          "name": "nota limiti del modello della perdita da informazione distorta",
+          "description": "sono conteggiati solo gli appalti pubblici; le decisioni private prese sulla base di informazione distorta, ad es. di pazienti, elettori o investitori, e i costi che vanno oltre il denaro, ad es. i decessi dovuti a un rischio mal valutato, non sono conteggiati, quindi la perdita è un limite inferiore; la quota della spesa decisa sulla base di informazione distorta è l'ipotesi della pagina iniziale e non è misurata; la quota sprecata dei progetti di trasporto è applicata a tutti gli appalti pubblici, sebbene beni e servizi possano sforare meno dei grandi progetti; la quota degli appalti del 2018 è applicata al PIL mondiale del 2024"
+        },
+        "fr": {
+          "name": "note limites du modèle de la perte due à l'information biaisée",
+          "description": "seuls les marchés publics sont comptés ; les décisions privées prises sur la base d'une information biaisée, p. ex. de patients, d'électeurs ou d'investisseurs, et les coûts au-delà de l'argent, p. ex. les décès dus à un risque mal évalué, ne sont pas comptés, de sorte que la perte est une borne inférieure ; la part des dépenses décidées sur la base d'une information biaisée est l'hypothèse de la page d'accueil et n'est pas mesurée ; la part gaspillée des projets de transport est appliquée à l'ensemble des marchés publics, bien que les biens et les services puissent dépasser moins leurs coûts que les grands projets ; la part des marchés publics de 2018 est appliquée au PIB mondial de 2024"
+        },
+        "es": {
+          "name": "nota límites del modelo de la pérdida por información sesgada",
+          "description": "solo se cuenta la contratación pública; no se cuentan las decisiones privadas tomadas sobre información sesgada, p. ej., de pacientes, votantes o inversores, ni los costes más allá del dinero, p. ej., las muertes por un riesgo mal evaluado, por lo que la pérdida es un límite inferior; la cuota del gasto decidido sobre información sesgada es el supuesto de la página de inicio y no está medida; la cuota despilfarrada de los proyectos de transporte se aplica a toda la contratación pública, aunque los bienes y servicios pueden tener menos sobrecostes que los grandes proyectos; la cuota de contratación pública de 2018 se aplica al PIB mundial de 2024"
+        },
+        "zh": {
+          "name": "有偏信息损失模型局限注释",
+          "description": "仅计入公共采购；依据有偏信息作出的私人决策（例如患者、选民或投资者的决策）以及金钱以外的成本（例如误判风险导致的死亡）均未计入，因此该损失是一个下限；依据有偏信息决定的支出份额是首页的假设，并未经过测量；交通项目的浪费份额被应用于全部公共采购，尽管货物和服务的超支可能少于大型项目；2018 年的采购份额被应用于 2024 年的世界国内生产总值"
+        },
+        "ar": {
+          "name": "ملاحظة حدود النموذج للخسارة بسبب المعلومات المتحيزة",
+          "description": "تُحتسب المشتريات العامة فقط؛ ولا تُحتسب القرارات الخاصة المتخذة على أساس معلومات متحيزة، مثل قرارات المرضى أو الناخبين أو المستثمرين، ولا التكاليف التي تتجاوز المال، مثل الوفيات الناجمة عن خطر أسيء تقديره، لذا فإن الخسارة حدّ أدنى؛ حصة الإنفاق المقرَّر على أساس معلومات متحيزة هي افتراض الصفحة الرئيسية وليست مقيسة؛ تُطبَّق الحصة المهدرة من مشاريع النقل على جميع المشتريات العامة، مع أن السلع والخدمات قد تتجاوز تكاليفها أقل من المشاريع الكبيرة؛ تُطبَّق حصة المشتريات لعام 2018 على الناتج المحلي الإجمالي العالمي لعام 2024"
+        }
+      }
     },
     {
       "name": "biased information loss note model limits label",
       "description": "Model limits",
       "from": "biased information loss note model limits",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkung Grenzen des Modells des Verlusts durch einseitige Information",
+          "description": "Grenzen des Modells"
+        },
+        "it": {
+          "name": "etichetta della nota limiti del modello della perdita da informazione distorta",
+          "description": "Limiti del modello"
+        },
+        "fr": {
+          "name": "libellé de la note limites du modèle de la perte due à l'information biaisée",
+          "description": "Limites du modèle"
+        },
+        "es": {
+          "name": "etiqueta de la nota límites del modelo de la pérdida por información sesgada",
+          "description": "Límites del modelo"
+        },
+        "zh": {
+          "name": "有偏信息损失模型局限注释标签",
+          "description": "模型局限"
+        },
+        "ar": {
+          "name": "تسمية ملاحظة حدود النموذج للخسارة بسبب المعلومات المتحيزة",
+          "description": "حدود النموذج"
+        }
+      }
     },
     {
       "name": "biased information loss note model limits order",
       "from": "biased information loss note model limits",
       "verb": "is follower of",
-      "to": "biased information loss note waste share"
+      "to": "biased information loss note waste share",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Anmerkung Grenzen des Modells des Verlusts durch einseitige Information"
+        },
+        "it": {
+          "name": "ordine della nota limiti del modello della perdita da informazione distorta"
+        },
+        "fr": {
+          "name": "ordre de la note limites du modèle de la perte due à l'information biaisée"
+        },
+        "es": {
+          "name": "orden de la nota límites del modelo de la pérdida por información sesgada"
+        },
+        "zh": {
+          "name": "有偏信息损失模型局限注释顺序"
+        },
+        "ar": {
+          "name": "ترتيب ملاحظة حدود النموذج للخسارة بسبب المعلومات المتحيزة"
+        }
+      }
     }
   ],
   "formulas": [
@@ -906,7 +2848,33 @@
       "assigned": [
         "biased information loss decision share",
         "biased information loss procurement share"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für den Anteil der einseitig begründeten Ausgaben des Verlusts durch einseitige Information",
+          "description": "die auf einseitiger Information beschlossenen öffentlichen Ausgaben als Anteil am Welt-BIP: der Anteil der öffentlichen Beschaffung am Welt-BIP mal deren Anteil, der auf einseitiger Information beschlossen wird"
+        },
+        "it": {
+          "name": "formula della quota della spesa distorta della perdita da informazione distorta",
+          "description": "la spesa pubblica decisa sulla base di informazione distorta come quota del PIL mondiale: la quota degli appalti pubblici nel PIL mondiale per la loro quota decisa sulla base di informazione distorta"
+        },
+        "fr": {
+          "name": "formule de la part des dépenses biaisées de la perte due à l'information biaisée",
+          "description": "les dépenses publiques décidées sur la base d'une information biaisée en part du PIB mondial : la part des marchés publics dans le PIB mondial multipliée par la part de ceux-ci décidée sur la base d'une information biaisée"
+        },
+        "es": {
+          "name": "fórmula de la cuota del gasto sesgado de la pérdida por información sesgada",
+          "description": "el gasto público decidido sobre información sesgada como cuota del PIB mundial: la cuota de la contratación pública en el PIB mundial por la cuota de ella decidida sobre información sesgada"
+        },
+        "zh": {
+          "name": "有偏信息损失有偏支出份额公式",
+          "description": "依据有偏信息决定的公共支出占世界国内生产总值的份额：公共采购占世界国内生产总值的份额乘以其中依据有偏信息决定的份额"
+        },
+        "ar": {
+          "name": "صيغة حصة الإنفاق المتحيز للخسارة بسبب المعلومات المتحيزة",
+          "description": "الإنفاق العام المقرَّر على أساس معلومات متحيزة كحصة من الناتج المحلي الإجمالي العالمي: حصة المشتريات العامة من الناتج المحلي الإجمالي العالمي مضروبة في الحصة المقرَّرة منها على أساس معلومات متحيزة"
+        }
+      }
     },
     {
       "name": "biased information loss GDP share formula",
@@ -916,21 +2884,99 @@
       "assigned": [
         "biased information loss biased spending share",
         "biased information loss waste share"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für den BIP-Anteil des Verlusts durch einseitige Information",
+          "description": "der pro Jahr verlorene Anteil des Welt-BIP: die auf einseitiger Information beschlossenen Ausgaben mal deren verschwendeter Anteil"
+        },
+        "it": {
+          "name": "formula della quota di PIL della perdita da informazione distorta",
+          "description": "la quota del PIL mondiale persa ogni anno: la spesa decisa sulla base di informazione distorta per la sua quota sprecata"
+        },
+        "fr": {
+          "name": "formule de la part du PIB de la perte due à l'information biaisée",
+          "description": "la part du PIB mondial perdue chaque année : les dépenses décidées sur la base d'une information biaisée multipliées par la part gaspillée de celles-ci"
+        },
+        "es": {
+          "name": "fórmula de la cuota del PIB de la pérdida por información sesgada",
+          "description": "la cuota del PIB mundial perdida cada año: el gasto decidido sobre información sesgada por la cuota de él que se despilfarra"
+        },
+        "zh": {
+          "name": "有偏信息损失国内生产总值份额公式",
+          "description": "每年损失的世界国内生产总值份额：依据有偏信息决定的支出乘以其中被浪费的份额"
+        },
+        "ar": {
+          "name": "صيغة حصة الناتج المحلي الإجمالي للخسارة بسبب المعلومات المتحيزة",
+          "description": "الحصة المفقودة سنويًا من الناتج المحلي الإجمالي العالمي: الإنفاق المقرَّر على أساس معلومات متحيزة مضروبًا في الحصة المهدرة منه"
+        }
+      }
     },
     {
       "name": "biased information loss per year formula",
       "description": "the potential loss of biased information in trillion EUR per year: the share of the world GDP lost times the world GDP",
       "expression": "\"biased information loss per year\",\"trillion\",\"EUR\" = \"biased information loss GDP share\" * \"world GDP\"",
       "latex": "\\text{biased information loss per year} = \\text{GDP share} \\cdot \\text{world GDP}",
-      "assigned_word": "biased information loss GDP share"
+      "assigned_word": "biased information loss GDP share",
+      "translations": {
+        "de": {
+          "name": "Formel für den Verlust durch einseitige Information pro Jahr",
+          "description": "der potenzielle Verlust durch einseitige Information in Billionen EUR pro Jahr: der verlorene Anteil des Welt-BIP mal das Welt-BIP"
+        },
+        "it": {
+          "name": "formula della perdita da informazione distorta all'anno",
+          "description": "la perdita potenziale da informazione distorta in mila miliardi di EUR all'anno: la quota del PIL mondiale persa per il PIL mondiale"
+        },
+        "fr": {
+          "name": "formule de la perte due à l'information biaisée par an",
+          "description": "la perte potentielle due à l'information biaisée en billions d'EUR par an : la part du PIB mondial perdue multipliée par le PIB mondial"
+        },
+        "es": {
+          "name": "fórmula de la pérdida por información sesgada al año",
+          "description": "la pérdida potencial por información sesgada en billones de EUR al año: la cuota del PIB mundial perdida por el PIB mundial"
+        },
+        "zh": {
+          "name": "有偏信息年度损失公式",
+          "description": "以每年万亿 EUR 计的有偏信息潜在损失：损失的世界国内生产总值份额乘以世界国内生产总值"
+        },
+        "ar": {
+          "name": "صيغة الخسارة السنوية بسبب المعلومات المتحيزة",
+          "description": "الخسارة المحتملة بسبب المعلومات المتحيزة بتريليون EUR سنويًا: الحصة المفقودة من الناتج المحلي الإجمالي العالمي مضروبة في الناتج المحلي الإجمالي العالمي"
+        }
+      }
     }
   ],
   "sources": [
     {
       "name": "Bosio & Djankov (2020) How large is public procurement",
       "description": "Bosio, E., Djankov, S. (2020): How large is public procurement? World Bank blog Let's Talk Development, 5 February 2020. Public procurement amounted to USD 11 trillion out of a global GDP of nearly USD 90 trillion in 2018, so 12 percent of the global GDP is spent following procurement regulation; the share differs by country, e.g. 25 percent of the GDP in Switzerland and 20 percent in the Netherlands.",
-      "url": "https://blogs.worldbank.org/developmenttalk/how-large-public-procurement"
+      "url": "https://blogs.worldbank.org/developmenttalk/how-large-public-procurement",
+      "translations": {
+        "de": {
+          "name": "Bosio & Djankov (2020) How large is public procurement",
+          "description": "Bosio, E., Djankov, S. (2020): How large is public procurement? Weltbank-Blog Let's Talk Development, 5. Februar 2020. Die öffentliche Beschaffung belief sich 2018 auf 11 Billionen USD von einem globalen BIP von fast 90 Billionen USD, also werden 12 Prozent des globalen BIP nach den Beschaffungsvorschriften ausgegeben; der Anteil unterscheidet sich je nach Land, z. B. 25 Prozent des BIP in der Schweiz und 20 Prozent in den Niederlanden."
+        },
+        "it": {
+          "name": "Bosio & Djankov (2020) How large is public procurement",
+          "description": "Bosio, E., Djankov, S. (2020): How large is public procurement? Blog della Banca Mondiale Let's Talk Development, 5 febbraio 2020. Gli appalti pubblici ammontavano nel 2018 a 11 mila miliardi di USD su un PIL globale di quasi 90 mila miliardi di USD, quindi il 12 per cento del PIL globale è speso secondo la normativa sugli appalti; la quota varia da paese a paese, ad es. il 25 per cento del PIL in Svizzera e il 20 per cento nei Paesi Bassi."
+        },
+        "fr": {
+          "name": "Bosio & Djankov (2020) How large is public procurement",
+          "description": "Bosio, E., Djankov, S. (2020): How large is public procurement? Blog de la Banque mondiale Let's Talk Development, 5 février 2020. Les marchés publics s'élevaient en 2018 à 11 billions d'USD sur un PIB mondial de près de 90 billions d'USD, donc 12 pour cent du PIB mondial sont dépensés selon la réglementation des marchés publics ; la part diffère selon les pays, p. ex. 25 pour cent du PIB en Suisse et 20 pour cent aux Pays-Bas."
+        },
+        "es": {
+          "name": "Bosio & Djankov (2020) How large is public procurement",
+          "description": "Bosio, E., Djankov, S. (2020): How large is public procurement? Blog del Banco Mundial Let's Talk Development, 5 de febrero de 2020. La contratación pública ascendió en 2018 a 11 billones de USD de un PIB mundial de casi 90 billones de USD, por lo que el 12 por ciento del PIB mundial se gasta siguiendo la normativa de contratación pública; la cuota difiere según el país, p. ej., el 25 por ciento del PIB en Suiza y el 20 por ciento en los Países Bajos."
+        },
+        "zh": {
+          "name": "Bosio & Djankov (2020) How large is public procurement",
+          "description": "Bosio, E., Djankov, S. (2020): How large is public procurement? 世界银行博客 Let's Talk Development，2020年2月5日。2018 年公共采购达 11 万亿 USD，而全球国内生产总值近 90 万亿 USD，因此全球国内生产总值的 12% 按照采购法规支出；该份额因国家而异，例如瑞士为国内生产总值的 25%，荷兰为 20%。"
+        },
+        "ar": {
+          "name": "Bosio & Djankov (2020) How large is public procurement",
+          "description": "Bosio, E., Djankov, S. (2020): How large is public procurement? مدونة البنك الدولي Let's Talk Development، 5 فبراير 2020. بلغت المشتريات العامة 11 تريليون USD من ناتج محلي إجمالي عالمي يقارب 90 تريليون USD في عام 2018، لذا يُنفَق 12 في المئة من الناتج المحلي الإجمالي العالمي وفقًا لأنظمة المشتريات؛ وتختلف الحصة من بلد إلى آخر، مثل 25 في المئة من الناتج المحلي الإجمالي في سويسرا و20 في المئة في هولندا."
+        }
+      }
     },
     {
       "name": "Flyvbjerg, Holm & Buhl (2002)",

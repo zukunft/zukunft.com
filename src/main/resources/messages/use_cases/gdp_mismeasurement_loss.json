@@ -394,7 +394,33 @@
       "description": "the world GDP lost per year because the policy steers by a GDP that does not count the unpaid care work and the free digital goods and does not deduct the depletion of the natural capital; the base phrase of the loss calculator of GDP mismeasurement with its lists and texts",
       "from": "loss",
       "verb": "of",
-      "to": "GDP mismeasurement"
+      "to": "GDP mismeasurement",
+      "translations": {
+        "de": {
+          "name": "Verlust durch BIP-Fehlmessung",
+          "description": "das Welt-BIP, das pro Jahr verloren geht, weil die Politik nach einem BIP steuert, das die unbezahlte Sorgearbeit und die kostenlosen digitalen Güter nicht erfasst und die Erschöpfung des Naturkapitals nicht abzieht; die Basisphrase des Verlustrechners für BIP-Fehlmessung mit seinen Listen und Texten"
+        },
+        "it": {
+          "name": "perdita da misurazione errata del PIL",
+          "description": "il PIL mondiale perso ogni anno perché la politica si orienta a un PIL che non conteggia il lavoro di cura non retribuito e i beni digitali gratuiti e non deduce l'esaurimento del capitale naturale; la frase base del calcolatore della perdita da misurazione errata del PIL con i suoi elenchi e testi"
+        },
+        "fr": {
+          "name": "perte due à la mauvaise mesure du PIB",
+          "description": "le PIB mondial perdu chaque année parce que la politique se pilote par un PIB qui ne compte pas le travail de soin non rémunéré et les biens numériques gratuits et ne déduit pas l'épuisement du capital naturel ; la phrase de base du calculateur de perte de la mauvaise mesure du PIB avec ses listes et ses textes"
+        },
+        "es": {
+          "name": "pérdida por medición errónea del PIB",
+          "description": "el PIB mundial perdido cada año porque la política se orienta por un PIB que no contabiliza el trabajo de cuidados no remunerado ni los bienes digitales gratuitos y no deduce el agotamiento del capital natural; la frase base de la calculadora de pérdidas de la medición errónea del PIB con sus listas y textos"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失",
+          "description": "由于政策以一个不计入无偿照料工作和免费数字商品、也不扣除自然资本耗减的国内生产总值为导向而每年损失的世界国内生产总值；国内生产总值误测损失计算器的基础短语，包含其列表和文本"
+        },
+        "ar": {
+          "name": "خسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "الناتج المحلي الإجمالي العالمي المفقود سنويًا لأن السياسة تُوجَّه وفق ناتج محلي إجمالي لا يحتسب عمل الرعاية غير المدفوع الأجر ولا السلع الرقمية المجانية ولا يخصم استنزاف رأس المال الطبيعي؛ العبارة الأساسية لحاسبة الخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي مع قوائمها ونصوصها"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss 2026",
@@ -402,603 +428,2749 @@
       "from": "GDP mismeasurement loss",
       "verb": "kind of",
       "to": "example",
-      "view": "Calculator"
+      "view": "Calculator",
+      "translations": {
+        "de": {
+          "name": "Verlust durch BIP-Fehlmessung 2026",
+          "description": "die Seitenphrase des Verlustrechners für BIP-Fehlmessung, die die Listen und die Texte der Seite über den Verlust durch BIP-Fehlmessung findet"
+        },
+        "it": {
+          "name": "perdita da misurazione errata del PIL 2026",
+          "description": "la frase della pagina del calcolatore della perdita da misurazione errata del PIL, che trova gli elenchi e i testi della pagina tramite la perdita da misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "perte due à la mauvaise mesure du PIB 2026",
+          "description": "la phrase de la page du calculateur de perte de la mauvaise mesure du PIB, qui trouve les listes et les textes de la page par la perte due à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "pérdida por medición errónea del PIB 2026",
+          "description": "la frase de la página de la calculadora de pérdidas de la medición errónea del PIB, que encuentra las listas y los textos de la página a través de la pérdida por medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失 2026",
+          "description": "国内生产总值误测损失计算器的页面短语，通过国内生产总值误测损失找到页面的列表和文本"
+        },
+        "ar": {
+          "name": "خسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي 2026",
+          "description": "عبارة الصفحة لحاسبة الخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي، التي تجد قوائم الصفحة ونصوصها عبر الخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss calculator",
       "description": "the loss calculator makes the GDP mismeasurement row of the start page more precise by the potential loss of GDP mismeasurement",
       "from": "GDP mismeasurement loss 2026",
       "verb": "refines",
-      "to": "GDP mismeasurement"
+      "to": "GDP mismeasurement",
+      "translations": {
+        "de": {
+          "name": "Rechner für den Verlust durch BIP-Fehlmessung",
+          "description": "der Verlustrechner präzisiert die Zeile BIP-Fehlmessung der Startseite durch den potenziellen Verlust durch BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "calcolatore della perdita da misurazione errata del PIL",
+          "description": "il calcolatore della perdita precisa la riga misurazione errata del PIL della pagina iniziale con la perdita potenziale da misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "calculateur de la perte due à la mauvaise mesure du PIB",
+          "description": "le calculateur de perte précise la ligne mauvaise mesure du PIB de la page d'accueil par la perte potentielle due à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "calculadora de la pérdida por medición errónea del PIB",
+          "description": "la calculadora de pérdidas precisa la fila de medición errónea del PIB de la página de inicio mediante la pérdida potencial por medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失计算器",
+          "description": "损失计算器通过国内生产总值误测的潜在损失使首页的国内生产总值误测行更加精确"
+        },
+        "ar": {
+          "name": "حاسبة الخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "تجعل حاسبة الخسارة صف القياس الخاطئ للناتج المحلي الإجمالي في الصفحة الرئيسية أكثر دقة من خلال الخسارة المحتملة بسبب القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss calculator measure",
       "description": "the loss calculator explains the potential loss of the GDP mismeasurement row of the start page and not its potential gain",
       "from": "GDP mismeasurement loss 2026",
       "verb": "refines",
-      "to": "potential loss"
+      "to": "potential loss",
+      "translations": {
+        "de": {
+          "name": "Messgröße des Rechners für den Verlust durch BIP-Fehlmessung",
+          "description": "der Verlustrechner erklärt den potenziellen Verlust der Zeile BIP-Fehlmessung der Startseite und nicht ihren potenziellen Gewinn"
+        },
+        "it": {
+          "name": "grandezza del calcolatore della perdita da misurazione errata del PIL",
+          "description": "il calcolatore della perdita spiega la perdita potenziale della riga misurazione errata del PIL della pagina iniziale e non il suo guadagno potenziale"
+        },
+        "fr": {
+          "name": "grandeur du calculateur de la perte due à la mauvaise mesure du PIB",
+          "description": "le calculateur de perte explique la perte potentielle de la ligne mauvaise mesure du PIB de la page d'accueil et non son gain potentiel"
+        },
+        "es": {
+          "name": "magnitud de la calculadora de la pérdida por medición errónea del PIB",
+          "description": "la calculadora de pérdidas explica la pérdida potencial de la fila de medición errónea del PIB de la página de inicio y no su ganancia potencial"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失计算器度量",
+          "description": "损失计算器解释首页国内生产总值误测行的潜在损失，而不是其潜在增益"
+        },
+        "ar": {
+          "name": "مقياس حاسبة الخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "تشرح حاسبة الخسارة الخسارة المحتملة لصف القياس الخاطئ للناتج المحلي الإجمالي في الصفحة الرئيسية لا كسبه المحتمل"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss care work share",
       "description": "the value of the unpaid care work as share of the world GDP, valued at an hourly minimum wage; the GDP does not count it",
       "from": "care work",
       "verb": "per",
-      "to": "world GDP"
+      "to": "world GDP",
+      "translations": {
+        "de": {
+          "name": "Sorgearbeitsanteil des Verlusts durch BIP-Fehlmessung",
+          "description": "der Wert der unbezahlten Sorgearbeit als Anteil am Welt-BIP, bewertet mit einem stündlichen Mindestlohn; das BIP erfasst sie nicht"
+        },
+        "it": {
+          "name": "quota di lavoro di cura della perdita da misurazione errata del PIL",
+          "description": "il valore del lavoro di cura non retribuito come quota del PIL mondiale, valutato a un salario minimo orario; il PIL non lo conteggia"
+        },
+        "fr": {
+          "name": "part du travail de soin de la perte due à la mauvaise mesure du PIB",
+          "description": "la valeur du travail de soin non rémunéré en part du PIB mondial, évaluée à un salaire minimum horaire ; le PIB ne la compte pas"
+        },
+        "es": {
+          "name": "cuota de trabajo de cuidados de la pérdida por medición errónea del PIB",
+          "description": "el valor del trabajo de cuidados no remunerado como cuota del PIB mundial, valorado a un salario mínimo por hora; el PIB no lo contabiliza"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失照料工作份额",
+          "description": "无偿照料工作的价值占世界国内生产总值的份额，按每小时最低工资估值；国内生产总值不计入这部分价值"
+        },
+        "ar": {
+          "name": "حصة عمل الرعاية للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "قيمة عمل الرعاية غير المدفوع الأجر كحصة من الناتج المحلي الإجمالي العالمي، مقيَّمةً بالحد الأدنى للأجر بالساعة؛ ولا يحتسبها الناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss depletion share",
       "description": "the value of the natural capital used up in a year as share of the world GDP; the GDP counts the extraction as income without deducting the loss of the asset",
       "from": "natural capital depletion",
       "verb": "per",
-      "to": "world GDP"
+      "to": "world GDP",
+      "translations": {
+        "de": {
+          "name": "Erschöpfungsanteil des Verlusts durch BIP-Fehlmessung",
+          "description": "der Wert des in einem Jahr verbrauchten Naturkapitals als Anteil am Welt-BIP; das BIP zählt die Förderung als Einkommen, ohne den Verlust des Vermögenswerts abzuziehen"
+        },
+        "it": {
+          "name": "quota di esaurimento della perdita da misurazione errata del PIL",
+          "description": "il valore del capitale naturale consumato in un anno come quota del PIL mondiale; il PIL conta l'estrazione come reddito senza dedurre la perdita dell'attività"
+        },
+        "fr": {
+          "name": "part de l'épuisement de la perte due à la mauvaise mesure du PIB",
+          "description": "la valeur du capital naturel consommé en une année en part du PIB mondial ; le PIB compte l'extraction comme un revenu sans déduire la perte de l'actif"
+        },
+        "es": {
+          "name": "cuota de agotamiento de la pérdida por medición errónea del PIB",
+          "description": "el valor del capital natural consumido en un año como cuota del PIB mundial; el PIB cuenta la extracción como ingreso sin deducir la pérdida del activo"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失耗减份额",
+          "description": "一年内耗用的自然资本的价值占世界国内生产总值的份额；国内生产总值将开采计为收入，却不扣除资产的损失"
+        },
+        "ar": {
+          "name": "حصة الاستنزاف للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "قيمة رأس المال الطبيعي المستهلك في سنة كحصة من الناتج المحلي الإجمالي العالمي؛ ويحتسب الناتج المحلي الإجمالي الاستخراج دخلًا دون خصم خسارة الأصل"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss free good share",
       "description": "the value of the free digital goods as share of the world GDP, valued by the willingness of the users to accept a compensation; the GDP counts them as zero",
       "from": "free good",
       "verb": "per",
-      "to": "world GDP"
+      "to": "world GDP",
+      "translations": {
+        "de": {
+          "name": "Anteil kostenloser Güter des Verlusts durch BIP-Fehlmessung",
+          "description": "der Wert der kostenlosen digitalen Güter als Anteil am Welt-BIP, bewertet nach der Bereitschaft der Nutzer, eine Entschädigung anzunehmen; das BIP zählt sie als null"
+        },
+        "it": {
+          "name": "quota di beni gratuiti della perdita da misurazione errata del PIL",
+          "description": "il valore dei beni digitali gratuiti come quota del PIL mondiale, valutato in base alla disponibilità degli utenti ad accettare una compensazione; il PIL li conta come zero"
+        },
+        "fr": {
+          "name": "part des biens gratuits de la perte due à la mauvaise mesure du PIB",
+          "description": "la valeur des biens numériques gratuits en part du PIB mondial, évaluée par le consentement des utilisateurs à recevoir une compensation ; le PIB les compte pour zéro"
+        },
+        "es": {
+          "name": "cuota de bienes gratuitos de la pérdida por medición errónea del PIB",
+          "description": "el valor de los bienes digitales gratuitos como cuota del PIB mundial, valorado por la disposición de los usuarios a aceptar una compensación; el PIB los cuenta como cero"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失免费物品份额",
+          "description": "免费数字商品的价值占世界国内生产总值的份额，按用户接受补偿的意愿估值；国内生产总值将其计为零"
+        },
+        "ar": {
+          "name": "حصة السلع المجانية للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "قيمة السلع الرقمية المجانية كحصة من الناتج المحلي الإجمالي العالمي، مقيَّمةً بحسب استعداد المستخدمين لقبول تعويض؛ ويحتسبها الناتج المحلي الإجمالي صفرًا"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss unseen share",
       "description": "the value that the GDP does not count correctly as share of the world GDP: the unpaid care work plus the depletion of the natural capital plus the free digital goods",
       "from": "GDP mismeasurement",
       "verb": "per",
-      "to": "world GDP"
+      "to": "world GDP",
+      "translations": {
+        "de": {
+          "name": "unsichtbarer Anteil des Verlusts durch BIP-Fehlmessung",
+          "description": "der Wert, den das BIP nicht richtig erfasst, als Anteil am Welt-BIP: die unbezahlte Sorgearbeit plus die Erschöpfung des Naturkapitals plus die kostenlosen digitalen Güter"
+        },
+        "it": {
+          "name": "quota invisibile della perdita da misurazione errata del PIL",
+          "description": "il valore che il PIL non conteggia correttamente come quota del PIL mondiale: il lavoro di cura non retribuito più l'esaurimento del capitale naturale più i beni digitali gratuiti"
+        },
+        "fr": {
+          "name": "part invisible de la perte due à la mauvaise mesure du PIB",
+          "description": "la valeur que le PIB ne compte pas correctement en part du PIB mondial : le travail de soin non rémunéré plus l'épuisement du capital naturel plus les biens numériques gratuits"
+        },
+        "es": {
+          "name": "cuota invisible de la pérdida por medición errónea del PIB",
+          "description": "el valor que el PIB no contabiliza correctamente como cuota del PIB mundial: el trabajo de cuidados no remunerado más el agotamiento del capital natural más los bienes digitales gratuitos"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失隐性份额",
+          "description": "国内生产总值未正确计入的价值占世界国内生产总值的份额：无偿照料工作加上自然资本耗减再加上免费数字商品"
+        },
+        "ar": {
+          "name": "الحصة غير المرئية للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "القيمة التي لا يحتسبها الناتج المحلي الإجمالي بشكل صحيح كحصة من الناتج المحلي الإجمالي العالمي: عمل الرعاية غير المدفوع الأجر مضافًا إليه استنزاف رأس المال الطبيعي والسلع الرقمية المجانية"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss misallocation share",
       "description": "the part of the value that the GDP does not count correctly that a policy steering by the GDP wastes each year, e.g. by too little care infrastructure or by subsidising the depletion of the natural capital",
       "from": "GDP mismeasurement",
       "verb": "can cause",
-      "to": "misallocation"
+      "to": "misallocation",
+      "translations": {
+        "de": {
+          "name": "Fehlallokationsanteil des Verlusts durch BIP-Fehlmessung",
+          "description": "der Teil des Werts, den das BIP nicht richtig erfasst, den eine Politik, die nach dem BIP steuert, jedes Jahr verschwendet, z. B. durch zu wenig Betreuungsinfrastruktur oder durch die Subventionierung der Erschöpfung des Naturkapitals"
+        },
+        "it": {
+          "name": "quota di allocazione errata della perdita da misurazione errata del PIL",
+          "description": "la parte del valore che il PIL non conteggia correttamente che una politica orientata al PIL spreca ogni anno, ad es. con troppo poche infrastrutture di cura o sovvenzionando l'esaurimento del capitale naturale"
+        },
+        "fr": {
+          "name": "part de mauvaise allocation de la perte due à la mauvaise mesure du PIB",
+          "description": "la partie de la valeur que le PIB ne compte pas correctement qu'une politique pilotée par le PIB gaspille chaque année, p. ex. par trop peu d'infrastructures de soin ou en subventionnant l'épuisement du capital naturel"
+        },
+        "es": {
+          "name": "cuota de mala asignación de la pérdida por medición errónea del PIB",
+          "description": "la parte del valor que el PIB no contabiliza correctamente que una política orientada por el PIB desperdicia cada año, p. ej. con muy poca infraestructura de cuidados o subvencionando el agotamiento del capital natural"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失错配份额",
+          "description": "以国内生产总值为导向的政策每年浪费的、国内生产总值未正确计入的价值部分，例如照料基础设施过少，或对自然资本耗减给予补贴"
+        },
+        "ar": {
+          "name": "حصة سوء التخصيص للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "الجزء من القيمة التي لا يحتسبها الناتج المحلي الإجمالي بشكل صحيح الذي تهدره كل عام سياسة تُوجَّه وفق الناتج المحلي الإجمالي، مثلًا بقلة البنية التحتية للرعاية أو بدعم استنزاف رأس المال الطبيعي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss GDP share",
       "description": "the GDP mismeasurement loss as share of the world GDP: the value that the GDP does not count correctly times the part of it that the wrong steering wastes",
       "from": "GDP mismeasurement loss",
       "verb": "per",
-      "to": "world GDP"
+      "to": "world GDP",
+      "translations": {
+        "de": {
+          "name": "BIP-Anteil des Verlusts durch BIP-Fehlmessung",
+          "description": "der Verlust durch BIP-Fehlmessung als Anteil am Welt-BIP: der Wert, den das BIP nicht richtig erfasst, mal der Teil davon, den die falsche Steuerung verschwendet"
+        },
+        "it": {
+          "name": "quota di PIL della perdita da misurazione errata del PIL",
+          "description": "la perdita da misurazione errata del PIL come quota del PIL mondiale: il valore che il PIL non conteggia correttamente moltiplicato per la parte di esso che l'orientamento sbagliato spreca"
+        },
+        "fr": {
+          "name": "part du PIB de la perte due à la mauvaise mesure du PIB",
+          "description": "la perte due à la mauvaise mesure du PIB en part du PIB mondial : la valeur que le PIB ne compte pas correctement multipliée par la partie de celle-ci que le mauvais pilotage gaspille"
+        },
+        "es": {
+          "name": "cuota del PIB de la pérdida por medición errónea del PIB",
+          "description": "la pérdida por medición errónea del PIB como cuota del PIB mundial: el valor que el PIB no contabiliza correctamente multiplicado por la parte de él que desperdicia la orientación equivocada"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失国内生产总值份额",
+          "description": "国内生产总值误测损失占世界国内生产总值的份额：国内生产总值未正确计入的价值乘以错误调控所浪费的部分"
+        },
+        "ar": {
+          "name": "حصة الناتج المحلي الإجمالي للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "الخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي كحصة من الناتج المحلي الإجمالي العالمي: القيمة التي لا يحتسبها الناتج المحلي الإجمالي بشكل صحيح مضروبة في الجزء منها الذي يهدره التوجيه الخاطئ"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss per year",
       "description": "the potential loss of GDP mismeasurement in trillion EUR per year: the share of the world GDP lost times the world GDP",
       "from": "GDP mismeasurement loss",
       "verb": "kind of",
-      "to": "annual"
+      "to": "annual",
+      "translations": {
+        "de": {
+          "name": "Verlust durch BIP-Fehlmessung pro Jahr",
+          "description": "der potenzielle Verlust durch BIP-Fehlmessung in Billionen EUR pro Jahr: der Anteil des verlorenen Welt-BIP mal das Welt-BIP"
+        },
+        "it": {
+          "name": "perdita da misurazione errata del PIL all'anno",
+          "description": "la perdita potenziale da misurazione errata del PIL in mila miliardi di EUR all'anno: la quota del PIL mondiale persa moltiplicata per il PIL mondiale"
+        },
+        "fr": {
+          "name": "perte due à la mauvaise mesure du PIB par an",
+          "description": "la perte potentielle due à la mauvaise mesure du PIB en billions d'EUR par an : la part du PIB mondial perdue multipliée par le PIB mondial"
+        },
+        "es": {
+          "name": "pérdida por medición errónea del PIB al año",
+          "description": "la pérdida potencial por medición errónea del PIB en billones de EUR al año: la cuota del PIB mundial perdida multiplicada por el PIB mundial"
+        },
+        "zh": {
+          "name": "国内生产总值误测年度损失",
+          "description": "以每年万亿 EUR 计的国内生产总值误测潜在损失：损失的世界国内生产总值份额乘以世界国内生产总值"
+        },
+        "ar": {
+          "name": "خسارة سنوية بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "الخسارة المحتملة بسبب القياس الخاطئ للناتج المحلي الإجمالي بتريليون EUR سنويًا: حصة الناتج المحلي الإجمالي العالمي المفقودة مضروبة في الناتج المحلي الإجمالي العالمي"
+        }
+      }
     },
     {
       "name": "field GDP mismeasurement loss care work share",
       "from": "GDP mismeasurement loss care work share",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Sorgearbeitsanteil des Verlusts durch BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "campo quota di lavoro di cura della perdita da misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "champ part du travail de soin de la perte due à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "campo cuota de trabajo de cuidados de la pérdida por medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失照料工作份额字段"
+        },
+        "ar": {
+          "name": "حقل حصة عمل الرعاية للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "field GDP mismeasurement loss depletion share",
       "from": "GDP mismeasurement loss depletion share",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Erschöpfungsanteil des Verlusts durch BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "campo quota di esaurimento della perdita da misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "champ part de l'épuisement de la perte due à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "campo cuota de agotamiento de la pérdida por medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失耗减份额字段"
+        },
+        "ar": {
+          "name": "حقل حصة الاستنزاف للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "field GDP mismeasurement loss free good share",
       "from": "GDP mismeasurement loss free good share",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Anteil kostenloser Güter des Verlusts durch BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "campo quota di beni gratuiti della perdita da misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "champ part des biens gratuits de la perte due à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "campo cuota de bienes gratuitos de la pérdida por medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失免费物品份额字段"
+        },
+        "ar": {
+          "name": "حقل حصة السلع المجانية للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "field GDP mismeasurement loss misallocation share",
       "from": "GDP mismeasurement loss misallocation share",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Fehlallokationsanteil des Verlusts durch BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "campo quota di allocazione errata della perdita da misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "champ part de mauvaise allocation de la perte due à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "campo cuota de mala asignación de la pérdida por medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失错配份额字段"
+        },
+        "ar": {
+          "name": "حقل حصة سوء التخصيص للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss label",
       "description": "Potential loss of GDP mismeasurement",
       "from": "GDP mismeasurement loss",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung des Verlusts durch BIP-Fehlmessung",
+          "description": "Potenzieller Verlust durch BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "etichetta della perdita da misurazione errata del PIL",
+          "description": "Perdita potenziale da misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "libellé de la perte due à la mauvaise mesure du PIB",
+          "description": "Perte potentielle due à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "etiqueta de la pérdida por medición errónea del PIB",
+          "description": "Pérdida potencial por medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失标签",
+          "description": "国内生产总值误测的潜在损失"
+        },
+        "ar": {
+          "name": "تسمية الخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "الخسارة المحتملة بسبب القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss hint",
       "description": "The GDP mismeasurement row of the start page shows a potential loss of 0.28 trillion EUR per year: the world GDP of 110.05 trillion EUR times the 0.26 % that the GDP mismeasurement costs. This page shows how the 0.26 % are built and lets you change the drivers.",
       "from": "GDP mismeasurement loss",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis des Verlusts durch BIP-Fehlmessung",
+          "description": "Die Zeile BIP-Fehlmessung der Startseite zeigt einen potenziellen Verlust von 0,28 Billionen EUR pro Jahr: das Welt-BIP von 110,05 Billionen EUR mal die 0,26 %, die die BIP-Fehlmessung kostet. Diese Seite zeigt, wie sich die 0,26 % zusammensetzen, und lässt Sie die Treiber ändern."
+        },
+        "it": {
+          "name": "suggerimento della perdita da misurazione errata del PIL",
+          "description": "La riga misurazione errata del PIL della pagina iniziale mostra una perdita potenziale di 0,28 mila miliardi di EUR all'anno: il PIL mondiale di 110,05 mila miliardi di EUR per lo 0,26 % che costa la misurazione errata del PIL. Questa pagina mostra come si compone lo 0,26 % e Le permette di modificarne i fattori determinanti."
+        },
+        "fr": {
+          "name": "indication de la perte due à la mauvaise mesure du PIB",
+          "description": "La ligne mauvaise mesure du PIB de la page d'accueil affiche une perte potentielle de 0,28 billion d'EUR par an : le PIB mondial de 110,05 billions d'EUR multiplié par les 0,26 % que coûte la mauvaise mesure du PIB. Cette page montre comment se composent les 0,26 % et vous permet d'en modifier les facteurs déterminants."
+        },
+        "es": {
+          "name": "indicación de la pérdida por medición errónea del PIB",
+          "description": "La fila de medición errónea del PIB de la página de inicio muestra una pérdida potencial de 0,28 billones de EUR al año: el PIB mundial de 110,05 billones de EUR por el 0,26 % que cuesta la medición errónea del PIB. Esta página muestra cómo se compone el 0,26 % y le permite cambiar los factores determinantes."
+        },
+        "zh": {
+          "name": "国内生产总值误测损失提示",
+          "description": "首页的国内生产总值误测行显示每年 0.28 万亿 EUR 的潜在损失：110.05 万亿 EUR 的世界国内生产总值乘以国内生产总值误测造成的 0.26 % 成本。本页展示这 0.26 % 是如何构成的，并让您调整各驱动因素。"
+        },
+        "ar": {
+          "name": "تلميح الخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "يعرض صف القياس الخاطئ للناتج المحلي الإجمالي في الصفحة الرئيسية خسارة محتملة قدرها 0.28 تريليون EUR سنويًا: الناتج المحلي الإجمالي العالمي البالغ 110.05 تريليون EUR مضروبًا في نسبة 0.26 % التي يكلّفها القياس الخاطئ للناتج المحلي الإجمالي. وتبيّن هذه الصفحة كيف تتكوّن نسبة 0.26 % وتتيح لك تغيير العوامل المحرّكة."
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss more",
       "description": "What does it cost the world that the policy steers by the GDP? The GDP counts the market production and not the benefit. It leaves out the unpaid care work, which valued at an hourly minimum wage is worth 9 % of the global GDP {source:ILO (2018) Care work and care jobs}, and it does not deduct the natural capital used up in a year, 1.52 % of the world GNI in 2021 {source:World Bank WDI Adjusted savings natural resources depletion}, and it counts the free digital goods as zero, although one single free service would have added up to 0.11 percentage points of growth per year {source:Brynjolfsson et al. (2019) GDP-B}. A policy that steers by the GDP does not see this value and wastes a part of it each year, e.g. by too little care infrastructure or by subsidising the extraction of resources. The calculator adds up the unseen value as share of the world GDP, takes the assumed part of it that the wrong steering wastes each year and multiplies the result with the world GDP of 2024 {source:IMF World Economic Outlook 2024}: the potential loss of GDP mismeasurement in trillion EUR per year, the number of the start page table. Change the shares with the sliders.",
       "from": "GDP mismeasurement loss",
       "verb": "has a",
-      "to": "calculator more"
+      "to": "calculator more",
+      "translations": {
+        "de": {
+          "name": "Mehr zum Verlust durch BIP-Fehlmessung",
+          "description": "Was kostet es die Welt, dass die Politik nach dem BIP steuert? Das BIP zählt die Marktproduktion und nicht den Nutzen. Es lässt die unbezahlte Sorgearbeit weg, die, mit einem stündlichen Mindestlohn bewertet, 9 % des globalen BIP wert ist {source:ILO (2018) Care work and care jobs}, es zieht das in einem Jahr verbrauchte Naturkapital nicht ab, 1,52 % des Welt-BNE im Jahr 2021 {source:World Bank WDI Adjusted savings natural resources depletion}, und es zählt die kostenlosen digitalen Güter als null, obwohl ein einziger kostenloser Dienst bis zu 0,11 Prozentpunkte Wachstum pro Jahr hinzugefügt hätte {source:Brynjolfsson et al. (2019) GDP-B}. Eine Politik, die nach dem BIP steuert, sieht diesen Wert nicht und verschwendet jedes Jahr einen Teil davon, z. B. durch zu wenig Betreuungsinfrastruktur oder durch die Subventionierung der Rohstoffförderung. Der Rechner addiert den unsichtbaren Wert als Anteil am Welt-BIP, nimmt den angenommenen Teil davon, den die falsche Steuerung jedes Jahr verschwendet, und multipliziert das Ergebnis mit dem Welt-BIP von 2024 {source:IWF-Weltwirtschaftsausblick 2024}: der potenzielle Verlust durch BIP-Fehlmessung in Billionen EUR pro Jahr, die Zahl der Tabelle der Startseite. Ändern Sie die Anteile mit den Schiebereglern."
+        },
+        "it": {
+          "name": "approfondimento sulla perdita da misurazione errata del PIL",
+          "description": "Quanto costa al mondo il fatto che la politica si orienti al PIL? Il PIL conta la produzione di mercato e non il beneficio. Esclude il lavoro di cura non retribuito, che valutato a un salario minimo orario vale il 9 % del PIL globale {source:ILO (2018) Care work and care jobs}, non deduce il capitale naturale consumato in un anno, l'1,52 % dell'RNL mondiale nel 2021 {source:World Bank WDI Adjusted savings natural resources depletion}, e conta come zero i beni digitali gratuiti, sebbene un solo servizio gratuito avrebbe aggiunto fino a 0,11 punti percentuali di crescita all'anno {source:Brynjolfsson et al. (2019) GDP-B}. Una politica orientata al PIL non vede questo valore e ne spreca una parte ogni anno, ad es. con troppo poche infrastrutture di cura o sovvenzionando l'estrazione delle risorse. Il calcolatore somma il valore invisibile come quota del PIL mondiale, prende la parte ipotizzata che l'orientamento sbagliato spreca ogni anno e moltiplica il risultato per il PIL mondiale del 2024 {source:FMI Prospettive dell'economia mondiale 2024}: la perdita potenziale da misurazione errata del PIL in mila miliardi di EUR all'anno, il numero della tabella della pagina iniziale. Modifichi le quote con i cursori."
+        },
+        "fr": {
+          "name": "en savoir plus sur la perte due à la mauvaise mesure du PIB",
+          "description": "Que coûte au monde le fait que la politique se pilote par le PIB ? Le PIB compte la production marchande et non l'avantage. Il laisse de côté le travail de soin non rémunéré, qui, évalué à un salaire minimum horaire, vaut 9 % du PIB mondial {source:ILO (2018) Care work and care jobs}, il ne déduit pas le capital naturel consommé en une année, 1,52 % du RNB mondial en 2021 {source:World Bank WDI Adjusted savings natural resources depletion}, et il compte pour zéro les biens numériques gratuits, alors qu'un seul service gratuit aurait ajouté jusqu'à 0,11 point de pourcentage de croissance par an {source:Brynjolfsson et al. (2019) GDP-B}. Une politique pilotée par le PIB ne voit pas cette valeur et en gaspille une partie chaque année, p. ex. par trop peu d'infrastructures de soin ou en subventionnant l'extraction des ressources. Le calculateur additionne la valeur invisible en part du PIB mondial, prend la partie supposée que le mauvais pilotage gaspille chaque année et multiplie le résultat par le PIB mondial de 2024 {source:FMI Perspectives de l'économie mondiale 2024} : la perte potentielle due à la mauvaise mesure du PIB en billions d'EUR par an, le nombre du tableau de la page d'accueil. Modifiez les parts avec les curseurs."
+        },
+        "es": {
+          "name": "más sobre la pérdida por medición errónea del PIB",
+          "description": "¿Cuánto le cuesta al mundo que la política se oriente por el PIB? El PIB cuenta la producción de mercado y no el beneficio. Deja fuera el trabajo de cuidados no remunerado, que valorado a un salario mínimo por hora vale el 9 % del PIB mundial {source:ILO (2018) Care work and care jobs}, no deduce el capital natural consumido en un año, el 1,52 % del INB mundial en 2021 {source:World Bank WDI Adjusted savings natural resources depletion}, y cuenta como cero los bienes digitales gratuitos, aunque un solo servicio gratuito habría añadido hasta 0,11 puntos porcentuales de crecimiento al año {source:Brynjolfsson et al. (2019) GDP-B}. Una política orientada por el PIB no ve este valor y desperdicia una parte de él cada año, p. ej. con muy poca infraestructura de cuidados o subvencionando la extracción de recursos. La calculadora suma el valor invisible como cuota del PIB mundial, toma la parte supuesta que la orientación equivocada desperdicia cada año y multiplica el resultado por el PIB mundial de 2024 {source:FMI Perspectivas de la economía mundial 2024}: la pérdida potencial por medición errónea del PIB en billones de EUR al año, la cifra de la tabla de la página de inicio. Cambie las cuotas con los controles deslizantes."
+        },
+        "zh": {
+          "name": "国内生产总值误测损失详情",
+          "description": "政策以国内生产总值为导向，会让世界付出多少代价？国内生产总值计算的是市场生产，而不是收益。它遗漏了无偿照料工作，按每小时最低工资估值，其价值相当于全球国内生产总值的 9 % {source:ILO (2018) Care work and care jobs}；它不扣除一年内耗用的自然资本，2021 年为世界国民总收入的 1.52 % {source:World Bank WDI Adjusted savings natural resources depletion}；它还将免费数字商品计为零，尽管仅一项免费服务每年就会增加多达 0.11 个百分点的增长 {source:Brynjolfsson et al. (2019) GDP-B}。以国内生产总值为导向的政策看不到这部分价值，每年都会浪费其中一部分，例如照料基础设施过少，或对资源开采给予补贴。计算器将隐性价值作为占世界国内生产总值的份额相加，取错误调控每年浪费的假设部分，再将结果乘以 2024 年的世界国内生产总值 {source:国际货币基金组织《世界经济展望》2024}：即以每年万亿 EUR 计的国内生产总值误测潜在损失，也就是首页表格中的数字。请用滑块调整各份额。"
+        },
+        "ar": {
+          "name": "المزيد عن الخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "كم يكلّف العالمَ أن تُوجَّه السياسة وفق الناتج المحلي الإجمالي؟ يحتسب الناتج المحلي الإجمالي إنتاج السوق لا المنفعة. فهو يُغفل عمل الرعاية غير المدفوع الأجر، الذي تبلغ قيمته، إذا قُيِّم بالحد الأدنى للأجر بالساعة، 9 % من الناتج المحلي الإجمالي العالمي {source:ILO (2018) Care work and care jobs}، ولا يخصم رأس المال الطبيعي المستهلك في سنة، البالغ 1.52 % من الدخل القومي الإجمالي العالمي في عام 2021 {source:World Bank WDI Adjusted savings natural resources depletion}، ويحتسب السلع الرقمية المجانية صفرًا، مع أن خدمة مجانية واحدة كانت ستضيف ما يصل إلى 0.11 نقطة مئوية من النمو سنويًا {source:Brynjolfsson et al. (2019) GDP-B}. والسياسة التي تُوجَّه وفق الناتج المحلي الإجمالي لا ترى هذه القيمة وتهدر جزءًا منها كل عام، مثلًا بقلة البنية التحتية للرعاية أو بدعم استخراج الموارد. وتجمع الحاسبة القيمة غير المرئية كحصة من الناتج المحلي الإجمالي العالمي، وتأخذ الجزء المفترض منها الذي يهدره التوجيه الخاطئ كل عام، وتضرب النتيجة في الناتج المحلي الإجمالي العالمي لعام 2024 {source:صندوق النقد الدولي - آفاق الاقتصاد العالمي 2024}: أي الخسارة المحتملة بسبب القياس الخاطئ للناتج المحلي الإجمالي بتريليون EUR سنويًا، وهو رقم جدول الصفحة الرئيسية. غيّر الحصص باستخدام المنزلقات."
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss sources",
       "description": "{source:ILO (2018) Care work and care jobs}{source:World Bank WDI Adjusted savings natural resources depletion}{source:IMF World Economic Outlook 2024}{source:Brynjolfsson et al. (2019) GDP-B}",
       "from": "GDP mismeasurement loss",
       "verb": "has a",
-      "to": "calculator sources"
+      "to": "calculator sources",
+      "translations": {
+        "de": {
+          "name": "Quellen des Verlusts durch BIP-Fehlmessung",
+          "description": "{source:ILO (2018) Care work and care jobs}{source:World Bank WDI Adjusted savings natural resources depletion}{source:IWF-Weltwirtschaftsausblick 2024}{source:Brynjolfsson et al. (2019) GDP-B}"
+        },
+        "it": {
+          "name": "fonti della perdita da misurazione errata del PIL",
+          "description": "{source:ILO (2018) Care work and care jobs}{source:World Bank WDI Adjusted savings natural resources depletion}{source:FMI Prospettive dell'economia mondiale 2024}{source:Brynjolfsson et al. (2019) GDP-B}"
+        },
+        "fr": {
+          "name": "sources de la perte due à la mauvaise mesure du PIB",
+          "description": "{source:ILO (2018) Care work and care jobs}{source:World Bank WDI Adjusted savings natural resources depletion}{source:FMI Perspectives de l'économie mondiale 2024}{source:Brynjolfsson et al. (2019) GDP-B}"
+        },
+        "es": {
+          "name": "fuentes de la pérdida por medición errónea del PIB",
+          "description": "{source:ILO (2018) Care work and care jobs}{source:World Bank WDI Adjusted savings natural resources depletion}{source:FMI Perspectivas de la economía mundial 2024}{source:Brynjolfsson et al. (2019) GDP-B}"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失来源",
+          "description": "{source:ILO (2018) Care work and care jobs}{source:World Bank WDI Adjusted savings natural resources depletion}{source:国际货币基金组织《世界经济展望》2024}{source:Brynjolfsson et al. (2019) GDP-B}"
+        },
+        "ar": {
+          "name": "مصادر الخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "{source:ILO (2018) Care work and care jobs}{source:World Bank WDI Adjusted savings natural resources depletion}{source:صندوق النقد الدولي - آفاق الاقتصاد العالمي 2024}{source:Brynjolfsson et al. (2019) GDP-B}"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss inputs",
       "from": "GDP mismeasurement loss",
       "verb": "has a",
-      "to": "calculator input"
+      "to": "calculator input",
+      "translations": {
+        "de": {
+          "name": "Eingaben des Verlusts durch BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "input della perdita da misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "saisies de la perte due à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "entradas de la pérdida por medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失输入项"
+        },
+        "ar": {
+          "name": "مدخلات الخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss inputs label",
       "description": "Your assumptions",
       "from": "GDP mismeasurement loss inputs",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingaben des Verlusts durch BIP-Fehlmessung",
+          "description": "Ihre Annahmen"
+        },
+        "it": {
+          "name": "etichetta degli input della perdita da misurazione errata del PIL",
+          "description": "Le Sue ipotesi"
+        },
+        "fr": {
+          "name": "libellé des saisies de la perte due à la mauvaise mesure du PIB",
+          "description": "Vos hypothèses"
+        },
+        "es": {
+          "name": "etiqueta de las entradas de la pérdida por medición errónea del PIB",
+          "description": "Sus supuestos"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失输入项标签",
+          "description": "您的假设"
+        },
+        "ar": {
+          "name": "تسمية مدخلات الخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "افتراضاتك"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss input care work share",
       "from": "GDP mismeasurement loss inputs",
       "verb": "has a",
-      "to": "GDP mismeasurement loss care work share"
+      "to": "GDP mismeasurement loss care work share",
+      "translations": {
+        "de": {
+          "name": "Eingabe Sorgearbeitsanteil des Verlusts durch BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "input quota di lavoro di cura della perdita da misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "saisie part du travail de soin de la perte due à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "entrada cuota de trabajo de cuidados de la pérdida por medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失照料工作份额输入项"
+        },
+        "ar": {
+          "name": "مدخل حصة عمل الرعاية للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss input care work share label",
       "description": "Unpaid care work in percent of the world GDP",
       "from": "GDP mismeasurement loss input care work share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Sorgearbeitsanteil des Verlusts durch BIP-Fehlmessung",
+          "description": "Unbezahlte Sorgearbeit in Prozent des Welt-BIP"
+        },
+        "it": {
+          "name": "etichetta dell'input quota di lavoro di cura della perdita da misurazione errata del PIL",
+          "description": "Lavoro di cura non retribuito in percentuale del PIL mondiale"
+        },
+        "fr": {
+          "name": "libellé de la saisie part du travail de soin de la perte due à la mauvaise mesure du PIB",
+          "description": "Travail de soin non rémunéré en pourcentage du PIB mondial"
+        },
+        "es": {
+          "name": "etiqueta de la entrada cuota de trabajo de cuidados de la pérdida por medición errónea del PIB",
+          "description": "Trabajo de cuidados no remunerado en porcentaje del PIB mundial"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失照料工作份额输入项标签",
+          "description": "无偿照料工作占世界国内生产总值的百分比"
+        },
+        "ar": {
+          "name": "تسمية مدخل حصة عمل الرعاية للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "عمل الرعاية غير المدفوع الأجر كنسبة مئوية من الناتج المحلي الإجمالي العالمي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss input care work share hint",
       "description": "16.4 billion hours of unpaid care work per day in 64 countries with two thirds of the working age population, valued at an hourly minimum wage, are 9 % of the global GDP or 11 trillion USD at the purchasing power parity of 2011 {source:ILO (2018) Care work and care jobs}",
       "from": "GDP mismeasurement loss input care work share",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Sorgearbeitsanteil des Verlusts durch BIP-Fehlmessung",
+          "description": "16,4 Milliarden Stunden unbezahlte Sorgearbeit pro Tag in 64 Ländern mit zwei Dritteln der Bevölkerung im erwerbsfähigen Alter, bewertet mit einem stündlichen Mindestlohn, sind 9 % des globalen BIP oder 11 Billionen USD zur Kaufkraftparität von 2011 {source:ILO (2018) Care work and care jobs}"
+        },
+        "it": {
+          "name": "suggerimento dell'input quota di lavoro di cura della perdita da misurazione errata del PIL",
+          "description": "16,4 miliardi di ore di lavoro di cura non retribuito al giorno in 64 paesi con due terzi della popolazione in età lavorativa, valutate a un salario minimo orario, sono il 9 % del PIL globale o 11 mila miliardi di USD alla parità del potere d'acquisto del 2011 {source:ILO (2018) Care work and care jobs}"
+        },
+        "fr": {
+          "name": "indication de la saisie part du travail de soin de la perte due à la mauvaise mesure du PIB",
+          "description": "16,4 milliards d'heures de travail de soin non rémunéré par jour dans 64 pays représentant deux tiers de la population en âge de travailler, évaluées à un salaire minimum horaire, représentent 9 % du PIB mondial, soit 11 billions d'USD à la parité de pouvoir d'achat de 2011 {source:ILO (2018) Care work and care jobs}"
+        },
+        "es": {
+          "name": "indicación de la entrada cuota de trabajo de cuidados de la pérdida por medición errónea del PIB",
+          "description": "16,4 mil millones de horas de trabajo de cuidados no remunerado al día en 64 países con dos tercios de la población en edad de trabajar, valoradas a un salario mínimo por hora, son el 9 % del PIB mundial u 11 billones de USD a la paridad del poder adquisitivo de 2011 {source:ILO (2018) Care work and care jobs}"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失照料工作份额输入项提示",
+          "description": "在涵盖三分之二劳动年龄人口的 64 个国家，每天有 164 亿小时的无偿照料工作，按每小时最低工资估值，相当于全球国内生产总值的 9 %，即按 2011 年购买力平价计的 11 万亿 USD {source:ILO (2018) Care work and care jobs}"
+        },
+        "ar": {
+          "name": "تلميح مدخل حصة عمل الرعاية للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "16.4 مليار ساعة من عمل الرعاية غير المدفوع الأجر يوميًا في 64 بلدًا تضم ثلثي السكان في سن العمل، مقيَّمةً بالحد الأدنى للأجر بالساعة، تعادل 9 % من الناتج المحلي الإجمالي العالمي أو 11 تريليون USD وفق تعادل القوة الشرائية لعام 2011 {source:ILO (2018) Care work and care jobs}"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss input care work share slider",
       "from": "GDP mismeasurement loss input care work share",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Sorgearbeitsanteil des Verlusts durch BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "cursore dell'input quota di lavoro di cura della perdita da misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "curseur de la saisie part du travail de soin de la perte due à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "control deslizante de la entrada cuota de trabajo de cuidados de la pérdida por medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失照料工作份额输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل حصة عمل الرعاية للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss input depletion share",
       "from": "GDP mismeasurement loss inputs",
       "verb": "has a",
-      "to": "GDP mismeasurement loss depletion share"
+      "to": "GDP mismeasurement loss depletion share",
+      "translations": {
+        "de": {
+          "name": "Eingabe Erschöpfungsanteil des Verlusts durch BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "input quota di esaurimento della perdita da misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "saisie part de l'épuisement de la perte due à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "entrada cuota de agotamiento de la pérdida por medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失耗减份额输入项"
+        },
+        "ar": {
+          "name": "مدخل حصة الاستنزاف للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss input depletion share label",
       "description": "Natural capital used up in percent of the world GDP",
       "from": "GDP mismeasurement loss input depletion share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Erschöpfungsanteil des Verlusts durch BIP-Fehlmessung",
+          "description": "Verbrauchtes Naturkapital in Prozent des Welt-BIP"
+        },
+        "it": {
+          "name": "etichetta dell'input quota di esaurimento della perdita da misurazione errata del PIL",
+          "description": "Capitale naturale consumato in percentuale del PIL mondiale"
+        },
+        "fr": {
+          "name": "libellé de la saisie part de l'épuisement de la perte due à la mauvaise mesure du PIB",
+          "description": "Capital naturel consommé en pourcentage du PIB mondial"
+        },
+        "es": {
+          "name": "etiqueta de la entrada cuota de agotamiento de la pérdida por medición errónea del PIB",
+          "description": "Capital natural consumido en porcentaje del PIB mundial"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失耗减份额输入项标签",
+          "description": "耗用的自然资本占世界国内生产总值的百分比"
+        },
+        "ar": {
+          "name": "تسمية مدخل حصة الاستنزاف للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "رأس المال الطبيعي المستهلك كنسبة مئوية من الناتج المحلي الإجمالي العالمي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss input depletion share hint",
       "description": "The net forest, energy and mineral depletion of the world in 2021 is 1.52 % of the world GNI {source:World Bank WDI Adjusted savings natural resources depletion}; for the whole world the GNI equals the GDP up to the statistical discrepancy",
       "from": "GDP mismeasurement loss input depletion share",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Erschöpfungsanteil des Verlusts durch BIP-Fehlmessung",
+          "description": "Die Nettoerschöpfung von Wald, Energie und Mineralien der Welt beträgt 2021 1,52 % des Welt-BNE {source:World Bank WDI Adjusted savings natural resources depletion}; für die ganze Welt ist das BNE bis auf die statistische Differenz gleich dem BIP"
+        },
+        "it": {
+          "name": "suggerimento dell'input quota di esaurimento della perdita da misurazione errata del PIL",
+          "description": "L'esaurimento netto di foreste, energia e minerali del mondo nel 2021 è l'1,52 % dell'RNL mondiale {source:World Bank WDI Adjusted savings natural resources depletion}; per il mondo intero l'RNL è uguale al PIL a meno della discrepanza statistica"
+        },
+        "fr": {
+          "name": "indication de la saisie part de l'épuisement de la perte due à la mauvaise mesure du PIB",
+          "description": "L'épuisement net des forêts, de l'énergie et des minerais du monde en 2021 représente 1,52 % du RNB mondial {source:World Bank WDI Adjusted savings natural resources depletion} ; pour le monde entier, le RNB est égal au PIB à l'écart statistique près"
+        },
+        "es": {
+          "name": "indicación de la entrada cuota de agotamiento de la pérdida por medición errónea del PIB",
+          "description": "El agotamiento neto forestal, energético y mineral del mundo en 2021 es el 1,52 % del INB mundial {source:World Bank WDI Adjusted savings natural resources depletion}; para el mundo entero el INB es igual al PIB salvo la discrepancia estadística"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失耗减份额输入项提示",
+          "description": "2021 年世界森林净耗减、能源耗减和矿产耗减合计为世界国民总收入的 1.52 % {source:World Bank WDI Adjusted savings natural resources depletion}；就全世界而言，除统计误差外，国民总收入等于国内生产总值"
+        },
+        "ar": {
+          "name": "تلميح مدخل حصة الاستنزاف للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "يبلغ صافي استنزاف الغابات والطاقة والمعادن في العالم في عام 2021 نسبة 1.52 % من الدخل القومي الإجمالي العالمي {source:World Bank WDI Adjusted savings natural resources depletion}؛ وبالنسبة إلى العالم كله يساوي الدخل القومي الإجمالي الناتجَ المحلي الإجمالي باستثناء الفرق الإحصائي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss input depletion share slider",
       "from": "GDP mismeasurement loss input depletion share",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Erschöpfungsanteil des Verlusts durch BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "cursore dell'input quota di esaurimento della perdita da misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "curseur de la saisie part de l'épuisement de la perte due à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "control deslizante de la entrada cuota de agotamiento de la pérdida por medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失耗减份额输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل حصة الاستنزاف للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss input depletion share order",
       "from": "GDP mismeasurement loss input depletion share",
       "verb": "is follower of",
-      "to": "GDP mismeasurement loss input care work share"
+      "to": "GDP mismeasurement loss input care work share",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Eingabe Erschöpfungsanteil des Verlusts durch BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "ordine dell'input quota di esaurimento della perdita da misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "ordre de la saisie part de l'épuisement de la perte due à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "orden de la entrada cuota de agotamiento de la pérdida por medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失耗减份额输入项顺序"
+        },
+        "ar": {
+          "name": "ترتيب مدخل حصة الاستنزاف للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss input free good share",
       "from": "GDP mismeasurement loss inputs",
       "verb": "has a",
-      "to": "GDP mismeasurement loss free good share"
+      "to": "GDP mismeasurement loss free good share",
+      "translations": {
+        "de": {
+          "name": "Eingabe Anteil kostenloser Güter des Verlusts durch BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "input quota di beni gratuiti della perdita da misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "saisie part des biens gratuits de la perte due à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "entrada cuota de bienes gratuitos de la pérdida por medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失免费物品份额输入项"
+        },
+        "ar": {
+          "name": "مدخل حصة السلع المجانية للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss input free good share label",
       "description": "Free digital goods in percent of the world GDP",
       "from": "GDP mismeasurement loss input free good share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Anteil kostenloser Güter des Verlusts durch BIP-Fehlmessung",
+          "description": "Kostenlose digitale Güter in Prozent des Welt-BIP"
+        },
+        "it": {
+          "name": "etichetta dell'input quota di beni gratuiti della perdita da misurazione errata del PIL",
+          "description": "Beni digitali gratuiti in percentuale del PIL mondiale"
+        },
+        "fr": {
+          "name": "libellé de la saisie part des biens gratuits de la perte due à la mauvaise mesure du PIB",
+          "description": "Biens numériques gratuits en pourcentage du PIB mondial"
+        },
+        "es": {
+          "name": "etiqueta de la entrada cuota de bienes gratuitos de la pérdida por medición errónea del PIB",
+          "description": "Bienes digitales gratuitos en porcentaje del PIB mundial"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失免费物品份额输入项标签",
+          "description": "免费数字商品占世界国内生产总值的百分比"
+        },
+        "ar": {
+          "name": "تسمية مدخل حصة السلع المجانية للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "السلع الرقمية المجانية كنسبة مئوية من الناتج المحلي الإجمالي العالمي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss input free good share hint",
       "description": "Valued by the willingness of the users to accept a compensation, one single free service, Facebook, would have raised the measured US growth by 0.05 to 0.11 percentage points per year {source:Brynjolfsson et al. (2019) GDP-B}; assumed: the upper end over the 13 years 2004 to 2017 of the study gives 1.43 % of the GDP, applied to the world GDP",
       "from": "GDP mismeasurement loss input free good share",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Anteil kostenloser Güter des Verlusts durch BIP-Fehlmessung",
+          "description": "Bewertet nach der Bereitschaft der Nutzer, eine Entschädigung anzunehmen, hätte ein einziger kostenloser Dienst, Facebook, das gemessene Wachstum der USA um 0,05 bis 0,11 Prozentpunkte pro Jahr erhöht {source:Brynjolfsson et al. (2019) GDP-B}; angenommen: Das obere Ende über die 13 Jahre 2004 bis 2017 der Studie ergibt 1,43 % des BIP, auf das Welt-BIP angewendet"
+        },
+        "it": {
+          "name": "suggerimento dell'input quota di beni gratuiti della perdita da misurazione errata del PIL",
+          "description": "Valutato in base alla disponibilità degli utenti ad accettare una compensazione, un solo servizio gratuito, Facebook, avrebbe aumentato la crescita misurata degli Stati Uniti di 0,05-0,11 punti percentuali all'anno {source:Brynjolfsson et al. (2019) GDP-B}; ipotizzato: il limite superiore nei 13 anni dal 2004 al 2017 dello studio dà l'1,43 % del PIL, applicato al PIL mondiale"
+        },
+        "fr": {
+          "name": "indication de la saisie part des biens gratuits de la perte due à la mauvaise mesure du PIB",
+          "description": "Évalué par le consentement des utilisateurs à recevoir une compensation, un seul service gratuit, Facebook, aurait augmenté la croissance mesurée des États-Unis de 0,05 à 0,11 point de pourcentage par an {source:Brynjolfsson et al. (2019) GDP-B} ; supposé : la limite supérieure sur les 13 années 2004 à 2017 de l'étude donne 1,43 % du PIB, appliqué au PIB mondial"
+        },
+        "es": {
+          "name": "indicación de la entrada cuota de bienes gratuitos de la pérdida por medición errónea del PIB",
+          "description": "Valorado por la disposición de los usuarios a aceptar una compensación, un solo servicio gratuito, Facebook, habría elevado el crecimiento medido de Estados Unidos entre 0,05 y 0,11 puntos porcentuales al año {source:Brynjolfsson et al. (2019) GDP-B}; supuesto: el extremo superior durante los 13 años de 2004 a 2017 del estudio da el 1,43 % del PIB, aplicado al PIB mundial"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失免费物品份额输入项提示",
+          "description": "按用户接受补偿的意愿估值，仅一项免费服务 Facebook 就会使美国测得的增长每年提高 0.05 至 0.11 个百分点 {source:Brynjolfsson et al. (2019) GDP-B}；假设：研究涵盖的 2004 至 2017 年这 13 年间的上限得出国内生产总值的 1.43 %，并套用到世界国内生产总值"
+        },
+        "ar": {
+          "name": "تلميح مدخل حصة السلع المجانية للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "بالتقييم بحسب استعداد المستخدمين لقبول تعويض، كانت خدمة مجانية واحدة، هي Facebook، سترفع النمو المقيس في الولايات المتحدة بمقدار 0.05 إلى 0.11 نقطة مئوية سنويًا {source:Brynjolfsson et al. (2019) GDP-B}؛ مفترض: يعطي الحد الأعلى على مدى السنوات الـ13 من 2004 إلى 2017 التي تغطيها الدراسة 1.43 % من الناتج المحلي الإجمالي، مطبَّقًا على الناتج المحلي الإجمالي العالمي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss input free good share slider",
       "from": "GDP mismeasurement loss input free good share",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Anteil kostenloser Güter des Verlusts durch BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "cursore dell'input quota di beni gratuiti della perdita da misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "curseur de la saisie part des biens gratuits de la perte due à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "control deslizante de la entrada cuota de bienes gratuitos de la pérdida por medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失免费物品份额输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل حصة السلع المجانية للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss input free good share order",
       "from": "GDP mismeasurement loss input free good share",
       "verb": "is follower of",
-      "to": "GDP mismeasurement loss input depletion share"
+      "to": "GDP mismeasurement loss input depletion share",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Eingabe Anteil kostenloser Güter des Verlusts durch BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "ordine dell'input quota di beni gratuiti della perdita da misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "ordre de la saisie part des biens gratuits de la perte due à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "orden de la entrada cuota de bienes gratuitos de la pérdida por medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失免费物品份额输入项顺序"
+        },
+        "ar": {
+          "name": "ترتيب مدخل حصة السلع المجانية للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss input misallocation share",
       "from": "GDP mismeasurement loss inputs",
       "verb": "has a",
-      "to": "GDP mismeasurement loss misallocation share"
+      "to": "GDP mismeasurement loss misallocation share",
+      "translations": {
+        "de": {
+          "name": "Eingabe Fehlallokationsanteil des Verlusts durch BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "input quota di allocazione errata della perdita da misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "saisie part de mauvaise allocation de la perte due à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "entrada cuota de mala asignación de la pérdida por medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失错配份额输入项"
+        },
+        "ar": {
+          "name": "مدخل حصة سوء التخصيص للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss input misallocation share label",
       "description": "Part of the unseen value wasted per year by steering by the GDP",
       "from": "GDP mismeasurement loss input misallocation share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Fehlallokationsanteil des Verlusts durch BIP-Fehlmessung",
+          "description": "Teil des unsichtbaren Werts, der pro Jahr durch die Steuerung nach dem BIP verschwendet wird"
+        },
+        "it": {
+          "name": "etichetta dell'input quota di allocazione errata della perdita da misurazione errata del PIL",
+          "description": "Parte del valore invisibile sprecata ogni anno dall'orientamento al PIL"
+        },
+        "fr": {
+          "name": "libellé de la saisie part de mauvaise allocation de la perte due à la mauvaise mesure du PIB",
+          "description": "Partie de la valeur invisible gaspillée chaque année par le pilotage par le PIB"
+        },
+        "es": {
+          "name": "etiqueta de la entrada cuota de mala asignación de la pérdida por medición errónea del PIB",
+          "description": "Parte del valor invisible desperdiciada cada año por la orientación por el PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失错配份额输入项标签",
+          "description": "以国内生产总值为导向的调控每年浪费的隐性价值部分"
+        },
+        "ar": {
+          "name": "تسمية مدخل حصة سوء التخصيص للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "الجزء من القيمة غير المرئية الذي يُهدَر سنويًا بسبب التوجيه وفق الناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss input misallocation share hint",
       "description": "Assumed: no study measures how much of the value that the GDP does not count is lost by the wrong steering",
       "from": "GDP mismeasurement loss input misallocation share",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Fehlallokationsanteil des Verlusts durch BIP-Fehlmessung",
+          "description": "Angenommen: Keine Studie misst, wie viel des Werts, den das BIP nicht erfasst, durch die falsche Steuerung verloren geht"
+        },
+        "it": {
+          "name": "suggerimento dell'input quota di allocazione errata della perdita da misurazione errata del PIL",
+          "description": "Ipotizzato: nessuno studio misura quanta parte del valore che il PIL non conteggia vada persa a causa dell'orientamento sbagliato"
+        },
+        "fr": {
+          "name": "indication de la saisie part de mauvaise allocation de la perte due à la mauvaise mesure du PIB",
+          "description": "Supposé : aucune étude ne mesure quelle part de la valeur que le PIB ne compte pas est perdue par le mauvais pilotage"
+        },
+        "es": {
+          "name": "indicación de la entrada cuota de mala asignación de la pérdida por medición errónea del PIB",
+          "description": "Supuesto: ningún estudio mide cuánto del valor que el PIB no contabiliza se pierde por la orientación equivocada"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失错配份额输入项提示",
+          "description": "假设：没有研究测量国内生产总值未计入的价值中有多少因错误的调控而损失"
+        },
+        "ar": {
+          "name": "تلميح مدخل حصة سوء التخصيص للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "مفترض: لا تقيس أي دراسة مقدار ما يضيع بسبب التوجيه الخاطئ من القيمة التي لا يحتسبها الناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss input misallocation share slider",
       "from": "GDP mismeasurement loss input misallocation share",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Fehlallokationsanteil des Verlusts durch BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "cursore dell'input quota di allocazione errata della perdita da misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "curseur de la saisie part de mauvaise allocation de la perte due à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "control deslizante de la entrada cuota de mala asignación de la pérdida por medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失错配份额输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل حصة سوء التخصيص للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss input misallocation share order",
       "from": "GDP mismeasurement loss input misallocation share",
       "verb": "is follower of",
-      "to": "GDP mismeasurement loss input free good share"
+      "to": "GDP mismeasurement loss input free good share",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Eingabe Fehlallokationsanteil des Verlusts durch BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "ordine dell'input quota di allocazione errata della perdita da misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "ordre de la saisie part de mauvaise allocation de la perte due à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "orden de la entrada cuota de mala asignación de la pérdida por medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失错配份额输入项顺序"
+        },
+        "ar": {
+          "name": "ترتيب مدخل حصة سوء التخصيص للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss assumptions",
       "from": "GDP mismeasurement loss",
       "verb": "has a",
-      "to": "calculator assumption"
+      "to": "calculator assumption",
+      "translations": {
+        "de": {
+          "name": "Annahmen des Verlusts durch BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "ipotesi della perdita da misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "hypothèses de la perte due à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "supuestos de la pérdida por medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失假设"
+        },
+        "ar": {
+          "name": "افتراضات الخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss assumptions label",
       "description": "Assumptions",
       "from": "GDP mismeasurement loss assumptions",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Annahmen des Verlusts durch BIP-Fehlmessung",
+          "description": "Annahmen"
+        },
+        "it": {
+          "name": "etichetta delle ipotesi della perdita da misurazione errata del PIL",
+          "description": "Ipotesi"
+        },
+        "fr": {
+          "name": "libellé des hypothèses de la perte due à la mauvaise mesure du PIB",
+          "description": "Hypothèses"
+        },
+        "es": {
+          "name": "etiqueta de los supuestos de la pérdida por medición errónea del PIB",
+          "description": "Supuestos"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失假设标签",
+          "description": "假设"
+        },
+        "ar": {
+          "name": "تسمية افتراضات الخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "الافتراضات"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss assumption world GDP",
       "from": "GDP mismeasurement loss assumptions",
       "verb": "has a",
-      "to": "world GDP"
+      "to": "world GDP",
+      "translations": {
+        "de": {
+          "name": "Annahme Welt-BIP des Verlusts durch BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "ipotesi PIL mondiale della perdita da misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "hypothèse PIB mondial de la perte due à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "supuesto PIB mundial de la pérdida por medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失世界国内生产总值假设"
+        },
+        "ar": {
+          "name": "افتراض الناتج المحلي الإجمالي العالمي للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss assumption world GDP label",
       "description": "World GDP 2024",
       "from": "GDP mismeasurement loss assumption world GDP",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Annahme Welt-BIP des Verlusts durch BIP-Fehlmessung",
+          "description": "Welt-BIP 2024"
+        },
+        "it": {
+          "name": "etichetta dell'ipotesi PIL mondiale della perdita da misurazione errata del PIL",
+          "description": "PIL mondiale 2024"
+        },
+        "fr": {
+          "name": "libellé de l'hypothèse PIB mondial de la perte due à la mauvaise mesure du PIB",
+          "description": "PIB mondial 2024"
+        },
+        "es": {
+          "name": "etiqueta del supuesto PIB mundial de la pérdida por medición errónea del PIB",
+          "description": "PIB mundial 2024"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失世界国内生产总值假设标签",
+          "description": "2024 年世界国内生产总值"
+        },
+        "ar": {
+          "name": "تسمية افتراض الناتج المحلي الإجمالي العالمي للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "الناتج المحلي الإجمالي العالمي 2024"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss assumption world GDP hint",
       "description": "Trillion EUR; the IMF value of 2024 that the start page uses for every problem, which the IMF states in US dollars {source:IMF World Economic Outlook 2024}",
       "from": "GDP mismeasurement loss assumption world GDP",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Annahme Welt-BIP des Verlusts durch BIP-Fehlmessung",
+          "description": "Billionen EUR; der IWF-Wert von 2024, den die Startseite für jedes Problem verwendet und den der IWF in US-Dollar angibt {source:IWF-Weltwirtschaftsausblick 2024}"
+        },
+        "it": {
+          "name": "suggerimento dell'ipotesi PIL mondiale della perdita da misurazione errata del PIL",
+          "description": "Mila miliardi di EUR; il valore del FMI del 2024 che la pagina iniziale usa per ogni problema e che il FMI indica in dollari USA {source:FMI Prospettive dell'economia mondiale 2024}"
+        },
+        "fr": {
+          "name": "indication de l'hypothèse PIB mondial de la perte due à la mauvaise mesure du PIB",
+          "description": "Billions d'EUR ; la valeur du FMI de 2024 que la page d'accueil utilise pour chaque problème et que le FMI indique en dollars américains {source:FMI Perspectives de l'économie mondiale 2024}"
+        },
+        "es": {
+          "name": "indicación del supuesto PIB mundial de la pérdida por medición errónea del PIB",
+          "description": "Billones de EUR; el valor del FMI de 2024 que la página de inicio usa para cada problema y que el FMI expresa en dólares estadounidenses {source:FMI Perspectivas de la economía mundial 2024}"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失世界国内生产总值假设提示",
+          "description": "万亿 EUR；首页对每个问题都使用的国际货币基金组织 2024 年数值，国际货币基金组织以美元公布该数值 {source:国际货币基金组织《世界经济展望》2024}"
+        },
+        "ar": {
+          "name": "تلميح افتراض الناتج المحلي الإجمالي العالمي للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "تريليون EUR؛ قيمة صندوق النقد الدولي لعام 2024 التي تستخدمها الصفحة الرئيسية لكل مشكلة، والتي يذكرها صندوق النقد الدولي بالدولار الأمريكي {source:صندوق النقد الدولي - آفاق الاقتصاد العالمي 2024}"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss headline",
       "from": "GDP mismeasurement loss",
       "verb": "has a",
-      "to": "calculator headline"
+      "to": "calculator headline",
+      "translations": {
+        "de": {
+          "name": "Überschrift des Verlusts durch BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "titolo della perdita da misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "titre de la perte due à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "titular de la pérdida por medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失标题"
+        },
+        "ar": {
+          "name": "العنوان الرئيسي للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss headline label",
       "description": "Potential loss of GDP mismeasurement per year",
       "from": "GDP mismeasurement loss headline",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift des Verlusts durch BIP-Fehlmessung",
+          "description": "Potenzieller Verlust durch BIP-Fehlmessung pro Jahr"
+        },
+        "it": {
+          "name": "etichetta del titolo della perdita da misurazione errata del PIL",
+          "description": "Perdita potenziale da misurazione errata del PIL all'anno"
+        },
+        "fr": {
+          "name": "libellé du titre de la perte due à la mauvaise mesure du PIB",
+          "description": "Perte potentielle due à la mauvaise mesure du PIB par an"
+        },
+        "es": {
+          "name": "etiqueta del titular de la pérdida por medición errónea del PIB",
+          "description": "Pérdida potencial por medición errónea del PIB al año"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失标题标签",
+          "description": "国内生产总值误测每年的潜在损失"
+        },
+        "ar": {
+          "name": "تسمية العنوان الرئيسي للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "الخسارة المحتملة بسبب القياس الخاطئ للناتج المحلي الإجمالي سنويًا"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss headline hint",
       "description": "The GDP does not count the unpaid care work of {result:GDP mismeasurement loss care work share:1} % of the world GDP and does not deduct the natural capital used up of {result:GDP mismeasurement loss depletion share:2} % and counts the free digital goods of {result:GDP mismeasurement loss free good share:2} % as zero, together {result:GDP mismeasurement loss unseen share:1} % of the world GDP. If a policy that steers by the GDP wastes {result:GDP mismeasurement loss misallocation share:2} % of this unseen value each year, the world loses {result:GDP mismeasurement loss GDP share:2} % of its GDP or {result:GDP mismeasurement loss per year:2} trillion EUR per year. The start page table shows 0.28 trillion EUR per year, the world GDP of 110.05 trillion EUR times 0.26 %.",
       "from": "GDP mismeasurement loss headline",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Überschrift des Verlusts durch BIP-Fehlmessung",
+          "description": "Das BIP erfasst die unbezahlte Sorgearbeit von {result:Sorgearbeitsanteil des Verlusts durch BIP-Fehlmessung:1} % des Welt-BIP nicht, zieht das verbrauchte Naturkapital von {result:Erschöpfungsanteil des Verlusts durch BIP-Fehlmessung:2} % nicht ab und zählt die kostenlosen digitalen Güter von {result:Anteil kostenloser Güter des Verlusts durch BIP-Fehlmessung:2} % als null, zusammen {result:unsichtbarer Anteil des Verlusts durch BIP-Fehlmessung:1} % des Welt-BIP. Wenn eine Politik, die nach dem BIP steuert, jedes Jahr {result:Fehlallokationsanteil des Verlusts durch BIP-Fehlmessung:2} % dieses unsichtbaren Werts verschwendet, verliert die Welt {result:BIP-Anteil des Verlusts durch BIP-Fehlmessung:2} % ihres BIP oder {result:Verlust durch BIP-Fehlmessung pro Jahr:2} Billionen EUR pro Jahr. Die Tabelle der Startseite zeigt 0,28 Billionen EUR pro Jahr, das Welt-BIP von 110,05 Billionen EUR mal 0,26 %."
+        },
+        "it": {
+          "name": "suggerimento del titolo della perdita da misurazione errata del PIL",
+          "description": "Il PIL non conteggia il lavoro di cura non retribuito pari al {result:quota di lavoro di cura della perdita da misurazione errata del PIL:1} % del PIL mondiale, non deduce il capitale naturale consumato pari al {result:quota di esaurimento della perdita da misurazione errata del PIL:2} % e conta come zero i beni digitali gratuiti pari al {result:quota di beni gratuiti della perdita da misurazione errata del PIL:2} %, in totale il {result:quota invisibile della perdita da misurazione errata del PIL:1} % del PIL mondiale. Se una politica orientata al PIL spreca ogni anno il {result:quota di allocazione errata della perdita da misurazione errata del PIL:2} % di questo valore invisibile, il mondo perde il {result:quota di PIL della perdita da misurazione errata del PIL:2} % del suo PIL o {result:perdita da misurazione errata del PIL all'anno:2} mila miliardi di EUR all'anno. La tabella della pagina iniziale mostra 0,28 mila miliardi di EUR all'anno, il PIL mondiale di 110,05 mila miliardi di EUR per lo 0,26 %."
+        },
+        "fr": {
+          "name": "indication du titre de la perte due à la mauvaise mesure du PIB",
+          "description": "Le PIB ne compte pas le travail de soin non rémunéré de {result:part du travail de soin de la perte due à la mauvaise mesure du PIB:1} % du PIB mondial, ne déduit pas le capital naturel consommé de {result:part de l'épuisement de la perte due à la mauvaise mesure du PIB:2} % et compte pour zéro les biens numériques gratuits de {result:part des biens gratuits de la perte due à la mauvaise mesure du PIB:2} %, soit au total {result:part invisible de la perte due à la mauvaise mesure du PIB:1} % du PIB mondial. Si une politique pilotée par le PIB gaspille chaque année {result:part de mauvaise allocation de la perte due à la mauvaise mesure du PIB:2} % de cette valeur invisible, le monde perd {result:part du PIB de la perte due à la mauvaise mesure du PIB:2} % de son PIB, soit {result:perte due à la mauvaise mesure du PIB par an:2} billions d'EUR par an. Le tableau de la page d'accueil affiche 0,28 billion d'EUR par an, le PIB mondial de 110,05 billions d'EUR multiplié par 0,26 %."
+        },
+        "es": {
+          "name": "indicación del titular de la pérdida por medición errónea del PIB",
+          "description": "El PIB no contabiliza el trabajo de cuidados no remunerado del {result:cuota de trabajo de cuidados de la pérdida por medición errónea del PIB:1} % del PIB mundial, no deduce el capital natural consumido del {result:cuota de agotamiento de la pérdida por medición errónea del PIB:2} % y cuenta como cero los bienes digitales gratuitos del {result:cuota de bienes gratuitos de la pérdida por medición errónea del PIB:2} %, en total el {result:cuota invisible de la pérdida por medición errónea del PIB:1} % del PIB mundial. Si una política orientada por el PIB desperdicia cada año el {result:cuota de mala asignación de la pérdida por medición errónea del PIB:2} % de este valor invisible, el mundo pierde el {result:cuota del PIB de la pérdida por medición errónea del PIB:2} % de su PIB o {result:pérdida por medición errónea del PIB al año:2} billones de EUR al año. La tabla de la página de inicio muestra 0,28 billones de EUR al año, el PIB mundial de 110,05 billones de EUR por el 0,26 %."
+        },
+        "zh": {
+          "name": "国内生产总值误测损失标题提示",
+          "description": "国内生产总值未计入占世界国内生产总值 {result:国内生产总值误测损失照料工作份额:1} % 的无偿照料工作，未扣除 {result:国内生产总值误测损失耗减份额:2} % 的耗用自然资本，并将 {result:国内生产总值误测损失免费物品份额:2} % 的免费数字商品计为零，合计占世界国内生产总值的 {result:国内生产总值误测损失隐性份额:1} %。如果以国内生产总值为导向的政策每年浪费这部分隐性价值的 {result:国内生产总值误测损失错配份额:2} %，世界就会损失其国内生产总值的 {result:国内生产总值误测损失国内生产总值份额:2} %，即每年 {result:国内生产总值误测年度损失:2} 万亿 EUR。首页表格显示每年 0.28 万亿 EUR，即 110.05 万亿 EUR 的世界国内生产总值乘以 0.26 %。"
+        },
+        "ar": {
+          "name": "تلميح العنوان الرئيسي للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "لا يحتسب الناتج المحلي الإجمالي عمل الرعاية غير المدفوع الأجر البالغ {result:حصة عمل الرعاية للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي:1} % من الناتج المحلي الإجمالي العالمي، ولا يخصم رأس المال الطبيعي المستهلك البالغ {result:حصة الاستنزاف للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي:2} %، ويحتسب السلع الرقمية المجانية البالغة {result:حصة السلع المجانية للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي:2} % صفرًا، أي ما مجموعه {result:الحصة غير المرئية للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي:1} % من الناتج المحلي الإجمالي العالمي. وإذا أهدرت سياسة تُوجَّه وفق الناتج المحلي الإجمالي كل عام {result:حصة سوء التخصيص للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي:2} % من هذه القيمة غير المرئية، يخسر العالم {result:حصة الناتج المحلي الإجمالي للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي:2} % من ناتجه المحلي الإجمالي أو {result:خسارة سنوية بسبب القياس الخاطئ للناتج المحلي الإجمالي:2} تريليون EUR سنويًا. ويعرض جدول الصفحة الرئيسية 0.28 تريليون EUR سنويًا، أي الناتج المحلي الإجمالي العالمي البالغ 110.05 تريليون EUR مضروبًا في 0.26 %."
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss headline per year",
       "from": "GDP mismeasurement loss headline",
       "verb": "with",
-      "to": "GDP mismeasurement loss per year"
+      "to": "GDP mismeasurement loss per year",
+      "translations": {
+        "de": {
+          "name": "Überschrift Jahreswert des Verlusts durch BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "titolo valore annuo della perdita da misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "titre valeur annuelle de la perte due à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "titular valor anual de la pérdida por medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失标题年度值"
+        },
+        "ar": {
+          "name": "العنوان الرئيسي للقيمة السنوية للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss headline per year label",
       "description": "Trillion EUR per year",
       "from": "GDP mismeasurement loss headline per year",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift Jahreswert des Verlusts durch BIP-Fehlmessung",
+          "description": "Billionen EUR pro Jahr"
+        },
+        "it": {
+          "name": "etichetta del titolo valore annuo della perdita da misurazione errata del PIL",
+          "description": "Mila miliardi di EUR all'anno"
+        },
+        "fr": {
+          "name": "libellé du titre valeur annuelle de la perte due à la mauvaise mesure du PIB",
+          "description": "Billions d'EUR par an"
+        },
+        "es": {
+          "name": "etiqueta del titular valor anual de la pérdida por medición errónea del PIB",
+          "description": "Billones de EUR al año"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失标题年度值标签",
+          "description": "每年万亿 EUR"
+        },
+        "ar": {
+          "name": "تسمية العنوان الرئيسي للقيمة السنوية للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "تريليون EUR سنويًا"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss headline GDP share",
       "from": "GDP mismeasurement loss headline",
       "verb": "with",
-      "to": "GDP mismeasurement loss GDP share"
+      "to": "GDP mismeasurement loss GDP share",
+      "translations": {
+        "de": {
+          "name": "Überschrift BIP-Anteil des Verlusts durch BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "titolo quota di PIL della perdita da misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "titre part du PIB de la perte due à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "titular cuota del PIB de la pérdida por medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失标题国内生产总值份额"
+        },
+        "ar": {
+          "name": "العنوان الرئيسي لحصة الناتج المحلي الإجمالي للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss headline GDP share label",
       "description": "Share of the world GDP",
       "from": "GDP mismeasurement loss headline GDP share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift BIP-Anteil des Verlusts durch BIP-Fehlmessung",
+          "description": "Anteil am Welt-BIP"
+        },
+        "it": {
+          "name": "etichetta del titolo quota di PIL della perdita da misurazione errata del PIL",
+          "description": "Quota del PIL mondiale"
+        },
+        "fr": {
+          "name": "libellé du titre part du PIB de la perte due à la mauvaise mesure du PIB",
+          "description": "Part du PIB mondial"
+        },
+        "es": {
+          "name": "etiqueta del titular cuota del PIB de la pérdida por medición errónea del PIB",
+          "description": "Cuota del PIB mundial"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失标题国内生产总值份额标签",
+          "description": "占世界国内生产总值的份额"
+        },
+        "ar": {
+          "name": "تسمية العنوان الرئيسي لحصة الناتج المحلي الإجمالي للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "الحصة من الناتج المحلي الإجمالي العالمي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss headline GDP share order",
       "from": "GDP mismeasurement loss headline GDP share",
       "verb": "is follower of",
-      "to": "GDP mismeasurement loss headline per year"
+      "to": "GDP mismeasurement loss headline per year",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Überschrift BIP-Anteil des Verlusts durch BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "ordine del titolo quota di PIL della perdita da misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "ordre du titre part du PIB de la perte due à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "orden del titular cuota del PIB de la pérdida por medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失标题国内生产总值份额顺序"
+        },
+        "ar": {
+          "name": "ترتيب العنوان الرئيسي لحصة الناتج المحلي الإجمالي للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss headline unseen share",
       "from": "GDP mismeasurement loss headline",
       "verb": "with",
-      "to": "GDP mismeasurement loss unseen share"
+      "to": "GDP mismeasurement loss unseen share",
+      "translations": {
+        "de": {
+          "name": "Überschrift unsichtbarer Anteil des Verlusts durch BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "titolo quota invisibile della perdita da misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "titre part invisible de la perte due à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "titular cuota invisible de la pérdida por medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失标题隐性份额"
+        },
+        "ar": {
+          "name": "العنوان الرئيسي للحصة غير المرئية للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss headline unseen share label",
       "description": "Value the GDP does not count",
       "from": "GDP mismeasurement loss headline unseen share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift unsichtbarer Anteil des Verlusts durch BIP-Fehlmessung",
+          "description": "Wert, den das BIP nicht erfasst"
+        },
+        "it": {
+          "name": "etichetta del titolo quota invisibile della perdita da misurazione errata del PIL",
+          "description": "Valore che il PIL non conteggia"
+        },
+        "fr": {
+          "name": "libellé du titre part invisible de la perte due à la mauvaise mesure du PIB",
+          "description": "Valeur que le PIB ne compte pas"
+        },
+        "es": {
+          "name": "etiqueta del titular cuota invisible de la pérdida por medición errónea del PIB",
+          "description": "Valor que el PIB no contabiliza"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失标题隐性份额标签",
+          "description": "国内生产总值未计入的价值"
+        },
+        "ar": {
+          "name": "تسمية العنوان الرئيسي للحصة غير المرئية للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "القيمة التي لا يحتسبها الناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss headline unseen share order",
       "from": "GDP mismeasurement loss headline unseen share",
       "verb": "is follower of",
-      "to": "GDP mismeasurement loss headline GDP share"
+      "to": "GDP mismeasurement loss headline GDP share",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Überschrift unsichtbarer Anteil des Verlusts durch BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "ordine del titolo quota invisibile della perdita da misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "ordre du titre part invisible de la perte due à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "orden del titular cuota invisible de la pérdida por medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失标题隐性份额顺序"
+        },
+        "ar": {
+          "name": "ترتيب العنوان الرئيسي للحصة غير المرئية للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss columns",
       "from": "GDP mismeasurement loss",
       "verb": "has a",
-      "to": "calculator result column"
+      "to": "calculator result column",
+      "translations": {
+        "de": {
+          "name": "Spalten des Verlusts durch BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "colonne della perdita da misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "colonnes de la perte due à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "columnas de la pérdida por medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失列"
+        },
+        "ar": {
+          "name": "أعمدة الخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss columns label",
       "description": "How the loss is built",
       "from": "GDP mismeasurement loss columns",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Spalten des Verlusts durch BIP-Fehlmessung",
+          "description": "Wie sich der Verlust zusammensetzt"
+        },
+        "it": {
+          "name": "etichetta delle colonne della perdita da misurazione errata del PIL",
+          "description": "Come si compone la perdita"
+        },
+        "fr": {
+          "name": "libellé des colonnes de la perte due à la mauvaise mesure du PIB",
+          "description": "Comment la perte se construit"
+        },
+        "es": {
+          "name": "etiqueta de las columnas de la pérdida por medición errónea del PIB",
+          "description": "Cómo se compone la pérdida"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失列标签",
+          "description": "损失的构成"
+        },
+        "ar": {
+          "name": "تسمية أعمدة الخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "كيف تتكوّن الخسارة"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss column value",
       "from": "GDP mismeasurement loss columns",
       "verb": "has a",
-      "to": "value"
+      "to": "value",
+      "translations": {
+        "de": {
+          "name": "Spalte Wert des Verlusts durch BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "colonna valore della perdita da misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "colonne valeur de la perte due à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "columna valor de la pérdida por medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失数值列"
+        },
+        "ar": {
+          "name": "عمود القيمة للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss column value label",
       "description": "Your case",
       "from": "GDP mismeasurement loss column value",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Spalte Wert des Verlusts durch BIP-Fehlmessung",
+          "description": "Ihr Fall"
+        },
+        "it": {
+          "name": "etichetta della colonna valore della perdita da misurazione errata del PIL",
+          "description": "Il Suo caso"
+        },
+        "fr": {
+          "name": "libellé de la colonne valeur de la perte due à la mauvaise mesure du PIB",
+          "description": "Votre cas"
+        },
+        "es": {
+          "name": "etiqueta de la columna valor de la pérdida por medición errónea del PIB",
+          "description": "Su caso"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失数值列标签",
+          "description": "您的情况"
+        },
+        "ar": {
+          "name": "تسمية عمود القيمة للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "حالتك"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss row groups",
       "from": "GDP mismeasurement loss",
       "verb": "has a",
-      "to": "calculator row group"
+      "to": "calculator row group",
+      "translations": {
+        "de": {
+          "name": "Zeilengruppen des Verlusts durch BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "gruppi di righe della perdita da misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "groupes de lignes de la perte due à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "grupos de filas de la pérdida por medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失行组"
+        },
+        "ar": {
+          "name": "مجموعات الصفوف للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss rows share",
       "from": "GDP mismeasurement loss row groups",
       "verb": "has a",
-      "to": "share"
+      "to": "share",
+      "translations": {
+        "de": {
+          "name": "Zeilen Anteil des Verlusts durch BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "righe quota della perdita da misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "lignes part de la perte due à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "filas cuota de la pérdida por medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失份额行"
+        },
+        "ar": {
+          "name": "صفوف الحصة للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss rows share label",
       "description": "Share of the GDP",
       "from": "GDP mismeasurement loss rows share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeilen Anteil des Verlusts durch BIP-Fehlmessung",
+          "description": "Anteil am BIP"
+        },
+        "it": {
+          "name": "etichetta delle righe quota della perdita da misurazione errata del PIL",
+          "description": "Quota del PIL"
+        },
+        "fr": {
+          "name": "libellé des lignes part de la perte due à la mauvaise mesure du PIB",
+          "description": "Part du PIB"
+        },
+        "es": {
+          "name": "etiqueta de las filas cuota de la pérdida por medición errónea del PIB",
+          "description": "Cuota del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失份额行标签",
+          "description": "国内生产总值份额"
+        },
+        "ar": {
+          "name": "تسمية صفوف الحصة للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "الحصة من الناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss row unseen share",
       "from": "GDP mismeasurement loss rows share",
       "verb": "has a",
-      "to": "GDP mismeasurement loss unseen share"
+      "to": "GDP mismeasurement loss unseen share",
+      "translations": {
+        "de": {
+          "name": "Zeile unsichtbarer Anteil des Verlusts durch BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "riga quota invisibile della perdita da misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "ligne part invisible de la perte due à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "fila cuota invisible de la pérdida por medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失隐性份额行"
+        },
+        "ar": {
+          "name": "صف الحصة غير المرئية للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss row unseen share label",
       "description": "Value the GDP does not count",
       "from": "GDP mismeasurement loss row unseen share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile unsichtbarer Anteil des Verlusts durch BIP-Fehlmessung",
+          "description": "Wert, den das BIP nicht erfasst"
+        },
+        "it": {
+          "name": "etichetta della riga quota invisibile della perdita da misurazione errata del PIL",
+          "description": "Valore che il PIL non conteggia"
+        },
+        "fr": {
+          "name": "libellé de la ligne part invisible de la perte due à la mauvaise mesure du PIB",
+          "description": "Valeur que le PIB ne compte pas"
+        },
+        "es": {
+          "name": "etiqueta de la fila cuota invisible de la pérdida por medición errónea del PIB",
+          "description": "Valor que el PIB no contabiliza"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失隐性份额行标签",
+          "description": "国内生产总值未计入的价值"
+        },
+        "ar": {
+          "name": "تسمية صف الحصة غير المرئية للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "القيمة التي لا يحتسبها الناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss row unseen share hint",
       "description": "the unpaid care work plus the natural capital used up plus the free digital goods, in percent of the world GDP",
       "from": "GDP mismeasurement loss row unseen share",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile unsichtbarer Anteil des Verlusts durch BIP-Fehlmessung",
+          "description": "die unbezahlte Sorgearbeit plus das verbrauchte Naturkapital plus die kostenlosen digitalen Güter, in Prozent des Welt-BIP"
+        },
+        "it": {
+          "name": "suggerimento della riga quota invisibile della perdita da misurazione errata del PIL",
+          "description": "il lavoro di cura non retribuito più il capitale naturale consumato più i beni digitali gratuiti, in percentuale del PIL mondiale"
+        },
+        "fr": {
+          "name": "indication de la ligne part invisible de la perte due à la mauvaise mesure du PIB",
+          "description": "le travail de soin non rémunéré plus le capital naturel consommé plus les biens numériques gratuits, en pourcentage du PIB mondial"
+        },
+        "es": {
+          "name": "indicación de la fila cuota invisible de la pérdida por medición errónea del PIB",
+          "description": "el trabajo de cuidados no remunerado más el capital natural consumido más los bienes digitales gratuitos, en porcentaje del PIB mundial"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失隐性份额行提示",
+          "description": "无偿照料工作加上耗用的自然资本再加上免费数字商品，以占世界国内生产总值的百分比计"
+        },
+        "ar": {
+          "name": "تلميح صف الحصة غير المرئية للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "عمل الرعاية غير المدفوع الأجر مضافًا إليه رأس المال الطبيعي المستهلك والسلع الرقمية المجانية، كنسبة مئوية من الناتج المحلي الإجمالي العالمي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss row GDP share",
       "from": "GDP mismeasurement loss rows share",
       "verb": "has a",
-      "to": "GDP mismeasurement loss GDP share"
+      "to": "GDP mismeasurement loss GDP share",
+      "translations": {
+        "de": {
+          "name": "Zeile BIP-Anteil des Verlusts durch BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "riga quota di PIL della perdita da misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "ligne part du PIB de la perte due à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "fila cuota del PIB de la pérdida por medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失国内生产总值份额行"
+        },
+        "ar": {
+          "name": "صف حصة الناتج المحلي الإجمالي للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss row GDP share label",
       "description": "Share of the world GDP lost per year",
       "from": "GDP mismeasurement loss row GDP share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile BIP-Anteil des Verlusts durch BIP-Fehlmessung",
+          "description": "Pro Jahr verlorener Anteil am Welt-BIP"
+        },
+        "it": {
+          "name": "etichetta della riga quota di PIL della perdita da misurazione errata del PIL",
+          "description": "Quota del PIL mondiale persa ogni anno"
+        },
+        "fr": {
+          "name": "libellé de la ligne part du PIB de la perte due à la mauvaise mesure du PIB",
+          "description": "Part du PIB mondial perdue par an"
+        },
+        "es": {
+          "name": "etiqueta de la fila cuota del PIB de la pérdida por medición errónea del PIB",
+          "description": "Cuota del PIB mundial perdida al año"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失国内生产总值份额行标签",
+          "description": "每年损失的世界国内生产总值份额"
+        },
+        "ar": {
+          "name": "تسمية صف حصة الناتج المحلي الإجمالي للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "حصة الناتج المحلي الإجمالي العالمي المفقودة سنويًا"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss row GDP share hint",
       "description": "the value the GDP does not count times the part of it that the steering by the GDP wastes",
       "from": "GDP mismeasurement loss row GDP share",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile BIP-Anteil des Verlusts durch BIP-Fehlmessung",
+          "description": "der Wert, den das BIP nicht erfasst, mal der Teil davon, den die Steuerung nach dem BIP verschwendet"
+        },
+        "it": {
+          "name": "suggerimento della riga quota di PIL della perdita da misurazione errata del PIL",
+          "description": "il valore che il PIL non conteggia moltiplicato per la parte di esso che l'orientamento al PIL spreca"
+        },
+        "fr": {
+          "name": "indication de la ligne part du PIB de la perte due à la mauvaise mesure du PIB",
+          "description": "la valeur que le PIB ne compte pas multipliée par la partie de celle-ci que le pilotage par le PIB gaspille"
+        },
+        "es": {
+          "name": "indicación de la fila cuota del PIB de la pérdida por medición errónea del PIB",
+          "description": "el valor que el PIB no contabiliza multiplicado por la parte de él que desperdicia la orientación por el PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失国内生产总值份额行提示",
+          "description": "国内生产总值未计入的价值乘以以国内生产总值为导向的调控所浪费的部分"
+        },
+        "ar": {
+          "name": "تلميح صف حصة الناتج المحلي الإجمالي للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "القيمة التي لا يحتسبها الناتج المحلي الإجمالي مضروبة في الجزء منها الذي يهدره التوجيه وفق الناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss row GDP share order",
       "from": "GDP mismeasurement loss row GDP share",
       "verb": "is follower of",
-      "to": "GDP mismeasurement loss row unseen share"
+      "to": "GDP mismeasurement loss row unseen share",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeile BIP-Anteil des Verlusts durch BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "ordine della riga quota di PIL della perdita da misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "ordre de la ligne part du PIB de la perte due à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "orden de la fila cuota del PIB de la pérdida por medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失国内生产总值份额行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صف حصة الناتج المحلي الإجمالي للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss rows loss",
       "from": "GDP mismeasurement loss row groups",
       "verb": "has a",
-      "to": "loss"
+      "to": "loss",
+      "translations": {
+        "de": {
+          "name": "Zeilen Verlust des Verlusts durch BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "righe perdita della perdita da misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "lignes perte de la perte due à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "filas pérdida de la pérdida por medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失的损失行"
+        },
+        "ar": {
+          "name": "صفوف الخسارة للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss rows loss label",
       "description": "Loss in money",
       "from": "GDP mismeasurement loss rows loss",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeilen Verlust des Verlusts durch BIP-Fehlmessung",
+          "description": "Verlust in Geld"
+        },
+        "it": {
+          "name": "etichetta delle righe perdita della perdita da misurazione errata del PIL",
+          "description": "Perdita in denaro"
+        },
+        "fr": {
+          "name": "libellé des lignes perte de la perte due à la mauvaise mesure du PIB",
+          "description": "Perte en argent"
+        },
+        "es": {
+          "name": "etiqueta de las filas pérdida de la pérdida por medición errónea del PIB",
+          "description": "Pérdida en dinero"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失的损失行标签",
+          "description": "以货币计的损失"
+        },
+        "ar": {
+          "name": "تسمية صفوف الخسارة للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "الخسارة نقدًا"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss rows loss order",
       "from": "GDP mismeasurement loss rows loss",
       "verb": "is follower of",
-      "to": "GDP mismeasurement loss rows share"
+      "to": "GDP mismeasurement loss rows share",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeilen Verlust des Verlusts durch BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "ordine delle righe perdita della perdita da misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "ordre des lignes perte de la perte due à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "orden de las filas pérdida de la pérdida por medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失的损失行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صفوف الخسارة للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss row world GDP",
       "from": "GDP mismeasurement loss rows loss",
       "verb": "has a",
-      "to": "world GDP"
+      "to": "world GDP",
+      "translations": {
+        "de": {
+          "name": "Zeile Welt-BIP des Verlusts durch BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "riga PIL mondiale della perdita da misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "ligne PIB mondial de la perte due à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "fila PIB mundial de la pérdida por medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失世界国内生产总值行"
+        },
+        "ar": {
+          "name": "صف الناتج المحلي الإجمالي العالمي للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss row world GDP label",
       "description": "World GDP 2024",
       "from": "GDP mismeasurement loss row world GDP",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile Welt-BIP des Verlusts durch BIP-Fehlmessung",
+          "description": "Welt-BIP 2024"
+        },
+        "it": {
+          "name": "etichetta della riga PIL mondiale della perdita da misurazione errata del PIL",
+          "description": "PIL mondiale 2024"
+        },
+        "fr": {
+          "name": "libellé de la ligne PIB mondial de la perte due à la mauvaise mesure du PIB",
+          "description": "PIB mondial 2024"
+        },
+        "es": {
+          "name": "etiqueta de la fila PIB mundial de la pérdida por medición errónea del PIB",
+          "description": "PIB mundial 2024"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失世界国内生产总值行标签",
+          "description": "2024 年世界国内生产总值"
+        },
+        "ar": {
+          "name": "تسمية صف الناتج المحلي الإجمالي العالمي للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "الناتج المحلي الإجمالي العالمي 2024"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss row world GDP hint",
       "description": "trillion EUR",
       "from": "GDP mismeasurement loss row world GDP",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile Welt-BIP des Verlusts durch BIP-Fehlmessung",
+          "description": "Billionen EUR"
+        },
+        "it": {
+          "name": "suggerimento della riga PIL mondiale della perdita da misurazione errata del PIL",
+          "description": "mila miliardi di EUR"
+        },
+        "fr": {
+          "name": "indication de la ligne PIB mondial de la perte due à la mauvaise mesure du PIB",
+          "description": "billions d'EUR"
+        },
+        "es": {
+          "name": "indicación de la fila PIB mundial de la pérdida por medición errónea del PIB",
+          "description": "billones de EUR"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失世界国内生产总值行提示",
+          "description": "万亿 EUR"
+        },
+        "ar": {
+          "name": "تلميح صف الناتج المحلي الإجمالي العالمي للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "تريليون EUR"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss row per year",
       "from": "GDP mismeasurement loss rows loss",
       "verb": "has a",
-      "to": "GDP mismeasurement loss per year"
+      "to": "GDP mismeasurement loss per year",
+      "translations": {
+        "de": {
+          "name": "Zeile Jahreswert des Verlusts durch BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "riga valore annuo della perdita da misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "ligne valeur annuelle de la perte due à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "fila valor anual de la pérdida por medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失年度值行"
+        },
+        "ar": {
+          "name": "صف القيمة السنوية للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss row per year label",
       "description": "Potential loss of GDP mismeasurement",
       "from": "GDP mismeasurement loss row per year",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile Jahreswert des Verlusts durch BIP-Fehlmessung",
+          "description": "Potenzieller Verlust durch BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "etichetta della riga valore annuo della perdita da misurazione errata del PIL",
+          "description": "Perdita potenziale da misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "libellé de la ligne valeur annuelle de la perte due à la mauvaise mesure du PIB",
+          "description": "Perte potentielle due à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "etiqueta de la fila valor anual de la pérdida por medición errónea del PIB",
+          "description": "Pérdida potencial por medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失年度值行标签",
+          "description": "国内生产总值误测的潜在损失"
+        },
+        "ar": {
+          "name": "تسمية صف القيمة السنوية للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "الخسارة المحتملة بسبب القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss row per year hint",
       "description": "trillion EUR per year; the start page table shows 0.28, the world GDP of 110.05 trillion EUR times 0.26 %",
       "from": "GDP mismeasurement loss row per year",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile Jahreswert des Verlusts durch BIP-Fehlmessung",
+          "description": "Billionen EUR pro Jahr; die Tabelle der Startseite zeigt 0,28, das Welt-BIP von 110,05 Billionen EUR mal 0,26 %"
+        },
+        "it": {
+          "name": "suggerimento della riga valore annuo della perdita da misurazione errata del PIL",
+          "description": "mila miliardi di EUR all'anno; la tabella della pagina iniziale mostra 0,28, il PIL mondiale di 110,05 mila miliardi di EUR per lo 0,26 %"
+        },
+        "fr": {
+          "name": "indication de la ligne valeur annuelle de la perte due à la mauvaise mesure du PIB",
+          "description": "billions d'EUR par an ; le tableau de la page d'accueil affiche 0,28, le PIB mondial de 110,05 billions d'EUR multiplié par 0,26 %"
+        },
+        "es": {
+          "name": "indicación de la fila valor anual de la pérdida por medición errónea del PIB",
+          "description": "billones de EUR al año; la tabla de la página de inicio muestra 0,28, el PIB mundial de 110,05 billones de EUR por el 0,26 %"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失年度值行提示",
+          "description": "每年万亿 EUR；首页表格显示 0.28，即 110.05 万亿 EUR 的世界国内生产总值乘以 0.26 %"
+        },
+        "ar": {
+          "name": "تلميح صف القيمة السنوية للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "تريليون EUR سنويًا؛ ويعرض جدول الصفحة الرئيسية 0.28، أي الناتج المحلي الإجمالي العالمي البالغ 110.05 تريليون EUR مضروبًا في 0.26 %"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss row per year highlight",
       "from": "GDP mismeasurement loss row per year",
       "verb": "has a",
-      "to": "calculator highlight"
+      "to": "calculator highlight",
+      "translations": {
+        "de": {
+          "name": "Hervorhebung der Zeile Jahreswert des Verlusts durch BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "evidenziazione della riga valore annuo della perdita da misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "mise en évidence de la ligne valeur annuelle de la perte due à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "resaltado de la fila valor anual de la pérdida por medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失年度值行突出显示"
+        },
+        "ar": {
+          "name": "إبراز صف القيمة السنوية للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss row per year order",
       "from": "GDP mismeasurement loss row per year",
       "verb": "is follower of",
-      "to": "GDP mismeasurement loss row world GDP"
+      "to": "GDP mismeasurement loss row world GDP",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeile Jahreswert des Verlusts durch BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "ordine della riga valore annuo della perdita da misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "ordre de la ligne valeur annuelle de la perte due à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "orden de la fila valor anual de la pérdida por medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失年度值行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صف القيمة السنوية للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss detail tables",
       "from": "GDP mismeasurement loss",
       "verb": "has a",
-      "to": "calculator detail table"
+      "to": "calculator detail table",
+      "translations": {
+        "de": {
+          "name": "Detailtabellen des Verlusts durch BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "tabelle di dettaglio della perdita da misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "tableaux de détail de la perte due à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "tablas de detalle de la pérdida por medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失明细表"
+        },
+        "ar": {
+          "name": "جداول التفاصيل للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss detail tables label",
       "description": "Formulas and sources",
       "from": "GDP mismeasurement loss detail tables",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Detailtabellen des Verlusts durch BIP-Fehlmessung",
+          "description": "Formeln und Quellen"
+        },
+        "it": {
+          "name": "etichetta delle tabelle di dettaglio della perdita da misurazione errata del PIL",
+          "description": "Formule e fonti"
+        },
+        "fr": {
+          "name": "libellé des tableaux de détail de la perte due à la mauvaise mesure du PIB",
+          "description": "Formules et sources"
+        },
+        "es": {
+          "name": "etiqueta de las tablas de detalle de la pérdida por medición errónea del PIB",
+          "description": "Fórmulas y fuentes"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失明细表标签",
+          "description": "公式与来源"
+        },
+        "ar": {
+          "name": "تسمية جداول التفاصيل للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "الصيغ والمصادر"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss notes",
       "from": "GDP mismeasurement loss",
       "verb": "has a",
-      "to": "calculator note"
+      "to": "calculator note",
+      "translations": {
+        "de": {
+          "name": "Anmerkungen des Verlusts durch BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "note della perdita da misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "notes de la perte due à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "notas de la pérdida por medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失注释"
+        },
+        "ar": {
+          "name": "ملاحظات الخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss notes label",
       "description": "Notes",
       "from": "GDP mismeasurement loss notes",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkungen des Verlusts durch BIP-Fehlmessung",
+          "description": "Anmerkungen"
+        },
+        "it": {
+          "name": "etichetta delle note della perdita da misurazione errata del PIL",
+          "description": "Note"
+        },
+        "fr": {
+          "name": "libellé des notes de la perte due à la mauvaise mesure du PIB",
+          "description": "Notes"
+        },
+        "es": {
+          "name": "etiqueta de las notas de la pérdida por medición errónea del PIB",
+          "description": "Notas"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失注释标签",
+          "description": "注释"
+        },
+        "ar": {
+          "name": "تسمية ملاحظات الخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "ملاحظات"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss note depletion share",
       "description": "The natural capital used up in a year is a real loss of wealth that the GDP counts as income: 1.52 % of the world GNI in 2021 {source:World Bank WDI Adjusted savings natural resources depletion}, about 1.7 trillion EUR per year at the world GDP of 2024. If the whole depletion were counted as the loss, the potential loss would be almost seven times the number of the start page; the calculator counts only the part that the steering by the GDP wastes, because a part of the extraction would also happen with a correct measure.",
       "from": "GDP mismeasurement loss notes",
       "verb": "has a",
-      "to": "GDP mismeasurement loss depletion share"
+      "to": "GDP mismeasurement loss depletion share",
+      "translations": {
+        "de": {
+          "name": "Anmerkung Erschöpfungsanteil des Verlusts durch BIP-Fehlmessung",
+          "description": "Das in einem Jahr verbrauchte Naturkapital ist ein echter Vermögensverlust, den das BIP als Einkommen zählt: 1,52 % des Welt-BNE im Jahr 2021 {source:World Bank WDI Adjusted savings natural resources depletion}, rund 1,7 Billionen EUR pro Jahr beim Welt-BIP von 2024. Würde die gesamte Erschöpfung als Verlust gezählt, wäre der potenzielle Verlust fast siebenmal so hoch wie die Zahl der Startseite; der Rechner zählt nur den Teil, den die Steuerung nach dem BIP verschwendet, weil ein Teil der Förderung auch mit einem richtigen Maß stattfände."
+        },
+        "it": {
+          "name": "nota quota di esaurimento della perdita da misurazione errata del PIL",
+          "description": "Il capitale naturale consumato in un anno è una perdita reale di ricchezza che il PIL conta come reddito: l'1,52 % dell'RNL mondiale nel 2021 {source:World Bank WDI Adjusted savings natural resources depletion}, circa 1,7 mila miliardi di EUR all'anno al PIL mondiale del 2024. Se l'intero esaurimento fosse contato come perdita, la perdita potenziale sarebbe quasi sette volte il numero della pagina iniziale; il calcolatore conta solo la parte che l'orientamento al PIL spreca, perché una parte dell'estrazione avverrebbe anche con una misura corretta."
+        },
+        "fr": {
+          "name": "note part de l'épuisement de la perte due à la mauvaise mesure du PIB",
+          "description": "Le capital naturel consommé en une année est une perte réelle de richesse que le PIB compte comme un revenu : 1,52 % du RNB mondial en 2021 {source:World Bank WDI Adjusted savings natural resources depletion}, environ 1,7 billion d'EUR par an au PIB mondial de 2024. Si tout l'épuisement était compté comme perte, la perte potentielle serait presque sept fois le nombre de la page d'accueil ; le calculateur ne compte que la partie que le pilotage par le PIB gaspille, car une partie de l'extraction aurait lieu aussi avec une mesure correcte."
+        },
+        "es": {
+          "name": "nota cuota de agotamiento de la pérdida por medición errónea del PIB",
+          "description": "El capital natural consumido en un año es una pérdida real de riqueza que el PIB cuenta como ingreso: el 1,52 % del INB mundial en 2021 {source:World Bank WDI Adjusted savings natural resources depletion}, unos 1,7 billones de EUR al año con el PIB mundial de 2024. Si todo el agotamiento se contara como pérdida, la pérdida potencial sería casi siete veces la cifra de la página de inicio; la calculadora solo cuenta la parte que desperdicia la orientación por el PIB, porque una parte de la extracción también se produciría con una medida correcta."
+        },
+        "zh": {
+          "name": "国内生产总值误测损失耗减份额注释",
+          "description": "一年内耗用的自然资本是真实的财富损失，而国内生产总值却将其计为收入：2021 年为世界国民总收入的 1.52 % {source:World Bank WDI Adjusted savings natural resources depletion}，按 2024 年的世界国内生产总值计约为每年 1.7 万亿 EUR。如果将全部耗减都计为损失，潜在损失将几乎是首页数字的七倍；计算器只计入以国内生产总值为导向的调控所浪费的部分，因为即使采用正确的衡量方法，部分开采也仍会发生。"
+        },
+        "ar": {
+          "name": "ملاحظة حصة الاستنزاف للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "رأس المال الطبيعي المستهلك في سنة خسارة حقيقية في الثروة يحتسبها الناتج المحلي الإجمالي دخلًا: 1.52 % من الدخل القومي الإجمالي العالمي في عام 2021 {source:World Bank WDI Adjusted savings natural resources depletion}، أي نحو 1.7 تريليون EUR سنويًا بالناتج المحلي الإجمالي العالمي لعام 2024. ولو احتُسب الاستنزاف كله خسارةً، لكانت الخسارة المحتملة نحو سبعة أضعاف رقم الصفحة الرئيسية؛ ولا تحتسب الحاسبة إلا الجزء الذي يهدره التوجيه وفق الناتج المحلي الإجمالي، لأن جزءًا من الاستخراج كان سيحدث أيضًا مع مقياس صحيح."
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss note depletion share label",
       "description": "The depletion as upper bound",
       "from": "GDP mismeasurement loss note depletion share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkung Erschöpfungsanteil des Verlusts durch BIP-Fehlmessung",
+          "description": "Die Erschöpfung als Obergrenze"
+        },
+        "it": {
+          "name": "etichetta della nota quota di esaurimento della perdita da misurazione errata del PIL",
+          "description": "L'esaurimento come limite superiore"
+        },
+        "fr": {
+          "name": "libellé de la note part de l'épuisement de la perte due à la mauvaise mesure du PIB",
+          "description": "L'épuisement comme limite supérieure"
+        },
+        "es": {
+          "name": "etiqueta de la nota cuota de agotamiento de la pérdida por medición errónea del PIB",
+          "description": "El agotamiento como límite superior"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失耗减份额注释标签",
+          "description": "以耗减作为上限"
+        },
+        "ar": {
+          "name": "تسمية ملاحظة حصة الاستنزاف للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "الاستنزاف حدًّا أعلى"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss note free good",
       "description": "The key figure of the start page row: if the free digital goods are valued by the willingness of the users to accept a compensation, one single free service, Facebook, would have raised the measured US growth by 0.05 to 0.11 percentage points per year {source:Brynjolfsson et al. (2019) GDP-B}. No study states the value of the free goods for the world as share of the GDP, so the calculator adds the upper end of this growth over the 13 years 2004 to 2017 of the study, 1.43 % of the GDP, to the unseen value; one service stands for all free goods, and the US value for the world.",
       "from": "GDP mismeasurement loss notes",
       "verb": "has a",
-      "to": "free good"
+      "to": "free good",
+      "translations": {
+        "de": {
+          "name": "Anmerkung kostenloses Gut des Verlusts durch BIP-Fehlmessung",
+          "description": "Die Schlüsselzahl der Zeile der Startseite: Werden die kostenlosen digitalen Güter nach der Bereitschaft der Nutzer bewertet, eine Entschädigung anzunehmen, hätte ein einziger kostenloser Dienst, Facebook, das gemessene Wachstum der USA um 0,05 bis 0,11 Prozentpunkte pro Jahr erhöht {source:Brynjolfsson et al. (2019) GDP-B}. Keine Studie gibt den Wert der kostenlosen Güter für die Welt als Anteil am BIP an, daher addiert der Rechner das obere Ende dieses Wachstums über die 13 Jahre 2004 bis 2017 der Studie, 1,43 % des BIP, zum unsichtbaren Wert; ein Dienst steht für alle kostenlosen Güter und der Wert der USA für die Welt."
+        },
+        "it": {
+          "name": "nota bene gratuito della perdita da misurazione errata del PIL",
+          "description": "Il dato chiave della riga della pagina iniziale: se i beni digitali gratuiti sono valutati in base alla disponibilità degli utenti ad accettare una compensazione, un solo servizio gratuito, Facebook, avrebbe aumentato la crescita misurata degli Stati Uniti di 0,05-0,11 punti percentuali all'anno {source:Brynjolfsson et al. (2019) GDP-B}. Nessuno studio indica il valore dei beni gratuiti per il mondo come quota del PIL, quindi il calcolatore aggiunge al valore invisibile il limite superiore di questa crescita nei 13 anni dal 2004 al 2017 dello studio, l'1,43 % del PIL; un servizio rappresenta tutti i beni gratuiti e il valore degli Stati Uniti il mondo."
+        },
+        "fr": {
+          "name": "note bien gratuit de la perte due à la mauvaise mesure du PIB",
+          "description": "Le chiffre clé de la ligne de la page d'accueil : si les biens numériques gratuits sont évalués par le consentement des utilisateurs à recevoir une compensation, un seul service gratuit, Facebook, aurait augmenté la croissance mesurée des États-Unis de 0,05 à 0,11 point de pourcentage par an {source:Brynjolfsson et al. (2019) GDP-B}. Aucune étude n'indique la valeur des biens gratuits pour le monde en part du PIB, si bien que le calculateur ajoute à la valeur invisible la limite supérieure de cette croissance sur les 13 années 2004 à 2017 de l'étude, soit 1,43 % du PIB ; un service représente tous les biens gratuits, et la valeur des États-Unis le monde."
+        },
+        "es": {
+          "name": "nota bien gratuito de la pérdida por medición errónea del PIB",
+          "description": "La cifra clave de la fila de la página de inicio: si los bienes digitales gratuitos se valoran por la disposición de los usuarios a aceptar una compensación, un solo servicio gratuito, Facebook, habría elevado el crecimiento medido de Estados Unidos entre 0,05 y 0,11 puntos porcentuales al año {source:Brynjolfsson et al. (2019) GDP-B}. Ningún estudio indica el valor de los bienes gratuitos para el mundo como cuota del PIB, por lo que la calculadora suma al valor invisible el extremo superior de este crecimiento durante los 13 años de 2004 a 2017 del estudio, el 1,43 % del PIB; un servicio representa a todos los bienes gratuitos, y el valor de Estados Unidos al mundo."
+        },
+        "zh": {
+          "name": "国内生产总值误测损失免费物品注释",
+          "description": "首页该行的关键数字：如果按用户接受补偿的意愿对免费数字商品估值，仅一项免费服务 Facebook 就会使美国测得的增长每年提高 0.05 至 0.11 个百分点 {source:Brynjolfsson et al. (2019) GDP-B}。没有研究给出免费物品对全世界的价值占国内生产总值的份额，因此计算器将该增长在研究涵盖的 2004 至 2017 年这 13 年间的上限，即国内生产总值的 1.43 %，计入隐性价值；一项服务代表所有免费物品，美国的数值代表全世界。"
+        },
+        "ar": {
+          "name": "ملاحظة السلعة المجانية للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "الرقم الرئيسي لصف الصفحة الرئيسية: إذا قُيِّمت السلع الرقمية المجانية بحسب استعداد المستخدمين لقبول تعويض، فإن خدمة مجانية واحدة، هي Facebook، كانت سترفع النمو المقيس في الولايات المتحدة بمقدار 0.05 إلى 0.11 نقطة مئوية سنويًا {source:Brynjolfsson et al. (2019) GDP-B}. ولا تذكر أي دراسة قيمة السلع المجانية للعالم كحصة من الناتج المحلي الإجمالي، لذا تضيف الحاسبة إلى القيمة غير المرئية الحد الأعلى لهذا النمو على مدى السنوات الـ13 من 2004 إلى 2017 التي تغطيها الدراسة، أي 1.43 % من الناتج المحلي الإجمالي؛ فخدمة واحدة تمثّل جميع السلع المجانية، وقيمة الولايات المتحدة تمثّل العالم."
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss note free good label",
       "description": "Free digital goods",
       "from": "GDP mismeasurement loss note free good",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkung kostenloses Gut des Verlusts durch BIP-Fehlmessung",
+          "description": "Kostenlose digitale Güter"
+        },
+        "it": {
+          "name": "etichetta della nota bene gratuito della perdita da misurazione errata del PIL",
+          "description": "Beni digitali gratuiti"
+        },
+        "fr": {
+          "name": "libellé de la note bien gratuit de la perte due à la mauvaise mesure du PIB",
+          "description": "Biens numériques gratuits"
+        },
+        "es": {
+          "name": "etiqueta de la nota bien gratuito de la pérdida por medición errónea del PIB",
+          "description": "Bienes digitales gratuitos"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失免费物品注释标签",
+          "description": "免费数字商品"
+        },
+        "ar": {
+          "name": "تسمية ملاحظة السلعة المجانية للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "السلع الرقمية المجانية"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss note free good order",
       "from": "GDP mismeasurement loss note free good",
       "verb": "is follower of",
-      "to": "GDP mismeasurement loss note depletion share"
+      "to": "GDP mismeasurement loss note depletion share",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Anmerkung kostenloses Gut des Verlusts durch BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "ordine della nota bene gratuito della perdita da misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "ordre de la note bien gratuit de la perte due à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "orden de la nota bien gratuito de la pérdida por medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失免费物品注释顺序"
+        },
+        "ar": {
+          "name": "ترتيب ملاحظة السلعة المجانية للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss note model limits",
       "description": "the unpaid care work is valued at an hourly minimum wage in USD at the purchasing power parity of 2011 and its share is applied to the world GDP of 2024 at market exchange rates; the depletion is a share of the GNI and not of the GDP; the free digital goods are the growth that one US service added over 13 years, applied to the world; the three shares are simply added, although a policy can steer wrongly on the one and correctly on the other; the part of the unseen value that the steering by the GDP wastes is assumed, no study measures it; the informal economy and the air pollution damage that the GDP also misses are not counted",
       "from": "GDP mismeasurement loss notes",
       "verb": "has a",
-      "to": "model limits"
+      "to": "model limits",
+      "translations": {
+        "de": {
+          "name": "Anmerkung Grenzen des Modells des Verlusts durch BIP-Fehlmessung",
+          "description": "die unbezahlte Sorgearbeit wird mit einem stündlichen Mindestlohn in USD zur Kaufkraftparität von 2011 bewertet und ihr Anteil zu Marktwechselkursen auf das Welt-BIP von 2024 angewendet; die Erschöpfung ist ein Anteil am BNE und nicht am BIP; die kostenlosen digitalen Güter sind das Wachstum, das ein einziger US-Dienst über 13 Jahre hinzufügte, auf die Welt übertragen; die drei Anteile werden einfach addiert, obwohl eine Politik beim einen falsch und beim anderen richtig steuern kann; der Teil des unsichtbaren Werts, den die Steuerung nach dem BIP verschwendet, ist angenommen, keine Studie misst ihn; die informelle Wirtschaft und die Schäden der Luftverschmutzung, die das BIP ebenfalls nicht erfasst, werden nicht gezählt"
+        },
+        "it": {
+          "name": "nota limiti del modello della perdita da misurazione errata del PIL",
+          "description": "il lavoro di cura non retribuito è valutato a un salario minimo orario in USD alla parità del potere d'acquisto del 2011 e la sua quota è applicata al PIL mondiale del 2024 ai tassi di cambio di mercato; l'esaurimento è una quota dell'RNL e non del PIL; i beni digitali gratuiti sono la crescita che un solo servizio statunitense ha aggiunto in 13 anni, applicata al mondo; le tre quote sono semplicemente sommate, sebbene una politica possa orientarsi in modo errato sull'una e in modo corretto sull'altra; la parte del valore invisibile che l'orientamento al PIL spreca è ipotizzata, nessuno studio la misura; l'economia informale e i danni dell'inquinamento atmosferico, che sfuggono anch'essi al PIL, non sono conteggiati"
+        },
+        "fr": {
+          "name": "note limites du modèle de la perte due à la mauvaise mesure du PIB",
+          "description": "le travail de soin non rémunéré est évalué à un salaire minimum horaire en USD à la parité de pouvoir d'achat de 2011 et sa part est appliquée au PIB mondial de 2024 aux taux de change du marché ; l'épuisement est une part du RNB et non du PIB ; les biens numériques gratuits sont la croissance qu'un seul service américain a ajoutée en 13 ans, appliquée au monde ; les trois parts sont simplement additionnées, bien qu'une politique puisse mal piloter sur l'une et bien sur l'autre ; la partie de la valeur invisible que le pilotage par le PIB gaspille est supposée, aucune étude ne la mesure ; l'économie informelle et les dommages de la pollution de l'air, que le PIB ne saisit pas non plus, ne sont pas comptés"
+        },
+        "es": {
+          "name": "nota límites del modelo de la pérdida por medición errónea del PIB",
+          "description": "el trabajo de cuidados no remunerado se valora a un salario mínimo por hora en USD a la paridad del poder adquisitivo de 2011 y su cuota se aplica al PIB mundial de 2024 a tipos de cambio de mercado; el agotamiento es una cuota del INB y no del PIB; los bienes digitales gratuitos son el crecimiento que un solo servicio estadounidense añadió en 13 años, aplicado al mundo; las tres cuotas simplemente se suman, aunque una política puede orientarse mal en una y bien en otra; la parte del valor invisible que desperdicia la orientación por el PIB es un supuesto, ningún estudio la mide; la economía informal y los daños de la contaminación del aire, que el PIB tampoco recoge, no se cuentan"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失模型局限注释",
+          "description": "无偿照料工作按 2011 年购买力平价下以 USD 计的每小时最低工资估值，其份额按市场汇率应用于 2024 年的世界国内生产总值；耗减是国民总收入而非国内生产总值的份额；免费数字商品是一项美国服务在 13 年内增加的增长，并套用到全世界；三个份额只是简单相加，尽管一项政策可能在一个方面调控错误而在另一个方面调控正确；以国内生产总值为导向的调控所浪费的隐性价值部分是假设的，没有研究对其进行测量；国内生产总值同样遗漏的非正规经济和空气污染损害未被计入"
+        },
+        "ar": {
+          "name": "ملاحظة حدود النموذج للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "يُقيَّم عمل الرعاية غير المدفوع الأجر بالحد الأدنى للأجر بالساعة مقدَّرًا بـ USD وفق تعادل القوة الشرائية لعام 2011، وتُطبَّق حصته على الناتج المحلي الإجمالي العالمي لعام 2024 بأسعار صرف السوق؛ والاستنزاف حصة من الدخل القومي الإجمالي لا من الناتج المحلي الإجمالي؛ والسلع الرقمية المجانية هي النمو الذي أضافته خدمة أمريكية واحدة على مدى 13 عامًا، مطبَّقًا على العالم؛ وتُجمع الحصص الثلاث جمعًا بسيطًا، مع أن السياسة قد تُوجَّه بشكل خاطئ في إحداها وبشكل صحيح في الأخرى؛ والجزء من القيمة غير المرئية الذي يهدره التوجيه وفق الناتج المحلي الإجمالي مفترض، إذ لا تقيسه أي دراسة؛ ولا يُحتسب الاقتصاد غير الرسمي ولا أضرار تلوث الهواء التي يغفلها الناتج المحلي الإجمالي أيضًا"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss note model limits label",
       "description": "Model limits",
       "from": "GDP mismeasurement loss note model limits",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkung Grenzen des Modells des Verlusts durch BIP-Fehlmessung",
+          "description": "Grenzen des Modells"
+        },
+        "it": {
+          "name": "etichetta della nota limiti del modello della perdita da misurazione errata del PIL",
+          "description": "Limiti del modello"
+        },
+        "fr": {
+          "name": "libellé de la note limites du modèle de la perte due à la mauvaise mesure du PIB",
+          "description": "Limites du modèle"
+        },
+        "es": {
+          "name": "etiqueta de la nota límites del modelo de la pérdida por medición errónea del PIB",
+          "description": "Límites del modelo"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失模型局限注释标签",
+          "description": "模型局限"
+        },
+        "ar": {
+          "name": "تسمية ملاحظة حدود النموذج للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "حدود النموذج"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss note model limits order",
       "from": "GDP mismeasurement loss note model limits",
       "verb": "is follower of",
-      "to": "GDP mismeasurement loss note free good"
+      "to": "GDP mismeasurement loss note free good",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Anmerkung Grenzen des Modells des Verlusts durch BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "ordine della nota limiti del modello della perdita da misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "ordre de la note limites du modèle de la perte due à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "orden de la nota límites del modelo de la pérdida por medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失模型局限注释顺序"
+        },
+        "ar": {
+          "name": "ترتيب ملاحظة حدود النموذج للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     }
   ],
   "formulas": [
@@ -1011,7 +3183,33 @@
         "GDP mismeasurement loss care work share",
         "GDP mismeasurement loss depletion share",
         "GDP mismeasurement loss free good share"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für den unsichtbaren Anteil des Verlusts durch BIP-Fehlmessung",
+          "description": "der Wert, den das BIP nicht richtig erfasst, als Anteil am Welt-BIP: die unbezahlte Sorgearbeit plus das verbrauchte Naturkapital plus die kostenlosen digitalen Güter"
+        },
+        "it": {
+          "name": "formula della quota invisibile della perdita da misurazione errata del PIL",
+          "description": "il valore che il PIL non conteggia correttamente come quota del PIL mondiale: il lavoro di cura non retribuito più il capitale naturale consumato più i beni digitali gratuiti"
+        },
+        "fr": {
+          "name": "formule de la part invisible de la perte due à la mauvaise mesure du PIB",
+          "description": "la valeur que le PIB ne compte pas correctement en part du PIB mondial : le travail de soin non rémunéré plus le capital naturel consommé plus les biens numériques gratuits"
+        },
+        "es": {
+          "name": "fórmula de la cuota invisible de la pérdida por medición errónea del PIB",
+          "description": "el valor que el PIB no contabiliza correctamente como cuota del PIB mundial: el trabajo de cuidados no remunerado más el capital natural consumido más los bienes digitales gratuitos"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失隐性份额公式",
+          "description": "国内生产总值未正确计入的价值占世界国内生产总值的份额：无偿照料工作加上耗用的自然资本再加上免费数字商品"
+        },
+        "ar": {
+          "name": "صيغة الحصة غير المرئية للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "القيمة التي لا يحتسبها الناتج المحلي الإجمالي بشكل صحيح كحصة من الناتج المحلي الإجمالي العالمي: عمل الرعاية غير المدفوع الأجر مضافًا إليه رأس المال الطبيعي المستهلك والسلع الرقمية المجانية"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss GDP share formula",
@@ -1021,14 +3219,66 @@
       "assigned": [
         "GDP mismeasurement loss misallocation share",
         "GDP mismeasurement loss unseen share"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für den BIP-Anteil des Verlusts durch BIP-Fehlmessung",
+          "description": "der pro Jahr verlorene Anteil am Welt-BIP: der Wert, den das BIP nicht richtig erfasst, mal der Teil davon, den die Steuerung nach dem BIP verschwendet"
+        },
+        "it": {
+          "name": "formula della quota di PIL della perdita da misurazione errata del PIL",
+          "description": "la quota del PIL mondiale persa ogni anno: il valore che il PIL non conteggia correttamente moltiplicato per la parte di esso che l'orientamento al PIL spreca"
+        },
+        "fr": {
+          "name": "formule de la part du PIB de la perte due à la mauvaise mesure du PIB",
+          "description": "la part du PIB mondial perdue chaque année : la valeur que le PIB ne compte pas correctement multipliée par la partie de celle-ci que le pilotage par le PIB gaspille"
+        },
+        "es": {
+          "name": "fórmula de la cuota del PIB de la pérdida por medición errónea del PIB",
+          "description": "la cuota del PIB mundial perdida cada año: el valor que el PIB no contabiliza correctamente multiplicado por la parte de él que desperdicia la orientación por el PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测损失国内生产总值份额公式",
+          "description": "每年损失的世界国内生产总值份额：国内生产总值未正确计入的价值乘以以国内生产总值为导向的调控所浪费的部分"
+        },
+        "ar": {
+          "name": "صيغة حصة الناتج المحلي الإجمالي للخسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "حصة الناتج المحلي الإجمالي العالمي المفقودة سنويًا: القيمة التي لا يحتسبها الناتج المحلي الإجمالي بشكل صحيح مضروبة في الجزء منها الذي يهدره التوجيه وفق الناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement loss per year formula",
       "description": "the potential loss of GDP mismeasurement in trillion EUR per year: the share of the world GDP lost times the world GDP",
       "expression": "\"GDP mismeasurement loss per year\",\"trillion\",\"EUR\" = \"GDP mismeasurement loss GDP share\" * \"world GDP\"",
       "latex": "\\text{GDP mismeasurement loss per year} = \\text{GDP mismeasurement loss GDP share} \\cdot \\text{world GDP}",
-      "assigned_word": "GDP mismeasurement loss GDP share"
+      "assigned_word": "GDP mismeasurement loss GDP share",
+      "translations": {
+        "de": {
+          "name": "Formel für den Verlust durch BIP-Fehlmessung pro Jahr",
+          "description": "der potenzielle Verlust durch BIP-Fehlmessung in Billionen EUR pro Jahr: der Anteil des verlorenen Welt-BIP mal das Welt-BIP"
+        },
+        "it": {
+          "name": "formula della perdita da misurazione errata del PIL all'anno",
+          "description": "la perdita potenziale da misurazione errata del PIL in mila miliardi di EUR all'anno: la quota del PIL mondiale persa moltiplicata per il PIL mondiale"
+        },
+        "fr": {
+          "name": "formule de la perte due à la mauvaise mesure du PIB par an",
+          "description": "la perte potentielle due à la mauvaise mesure du PIB en billions d'EUR par an : la part du PIB mondial perdue multipliée par le PIB mondial"
+        },
+        "es": {
+          "name": "fórmula de la pérdida por medición errónea del PIB al año",
+          "description": "la pérdida potencial por medición errónea del PIB en billones de EUR al año: la cuota del PIB mundial perdida multiplicada por el PIB mundial"
+        },
+        "zh": {
+          "name": "国内生产总值误测年度损失公式",
+          "description": "以每年万亿 EUR 计的国内生产总值误测潜在损失：损失的世界国内生产总值份额乘以世界国内生产总值"
+        },
+        "ar": {
+          "name": "صيغة الخسارة السنوية بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "الخسارة المحتملة بسبب القياس الخاطئ للناتج المحلي الإجمالي بتريليون EUR سنويًا: حصة الناتج المحلي الإجمالي العالمي المفقودة مضروبة في الناتج المحلي الإجمالي العالمي"
+        }
+      }
     }
   ],
   "sources": [

@@ -758,7 +758,8 @@ class a_selected_test extends all_unit_tests
             //new export_read_tests()->run($this);
             // the data of a phrase for api/phraseData, checked against the hand made sample, with the joined words as
             // triples e.g. CO2-eq and the unit symbols built from their parts
-            //new phrase_data_read_tests()->run($this);
+            // the bank csv converted with the context "parent portfolio", a triple of the main data
+            new phrase_data_read_tests()->run($this);
             //$msk_tests->run_web_frontend($this);
             // the new api formulaLinkList with its fixture formula_link_list_by_formula
             new api_tests()->run($this);
@@ -953,7 +954,8 @@ class a_selected_test extends all_unit_tests
             //new import_write_tests()->run_api_json($this);
             // the XBRL unit of a quotient as a triple e.g. USD per share, and the plain unit Shares as the word share,
             // which also renews the XBRL json of the db setup
-            //new xbrl_write_tests()->run($this);
+            // the XBRL unit Tonne as the word tonne of units.json, so the json of the db setup equals the converted fileset
+            new xbrl_write_tests()->run($this);
             // regenerates refresh_Q72.json, refresh_Q4917.json and import_Q4917.json with the source wikidata
             //new wikidata_write_tests()->run($this);
             //new update_put_write_tests()->run($this);

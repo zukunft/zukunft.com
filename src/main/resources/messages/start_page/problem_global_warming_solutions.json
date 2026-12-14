@@ -1682,27 +1682,7 @@
       "verb": "per",
       "to": "person year",
       "description": "the unit of the reward ratio",
-      "type": "measure_unit",
-      "translations": {
-        "de": {
-          "description": "die Einheit des Ertragsverhältnisses"
-        },
-        "it": {
-          "description": "l'unità del rapporto di ricompensa"
-        },
-        "fr": {
-          "description": "l'unité du ratio de récompense"
-        },
-        "es": {
-          "description": "la unidad de la razón de recompensa"
-        },
-        "zh": {
-          "description": "回报比率的单位"
-        },
-        "ar": {
-          "description": "وحدة نسبة المردود"
-        }
-      }
+      "type": "measure_unit"
     },
     {
       "from": "htp",

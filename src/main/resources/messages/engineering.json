@@ -20,7 +20,33 @@
           "name": "Q11023",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Ingenieurwesen",
+          "description": "die Anwendung wissenschaftlicher und mathematischer Prinzipien, um Systeme und Bauwerke zu entwerfen und zu bauen"
+        },
+        "it": {
+          "name": "ingegneria",
+          "description": "l'uso di principi scientifici e matematici per progettare e costruire sistemi e strutture"
+        },
+        "fr": {
+          "name": "ingénierie",
+          "description": "l'utilisation de principes scientifiques et mathématiques pour concevoir et construire des systèmes et des structures"
+        },
+        "es": {
+          "name": "ingeniería",
+          "description": "el uso de principios científicos y matemáticos para diseñar y construir sistemas y estructuras"
+        },
+        "zh": {
+          "name": "工程学",
+          "description": "运用科学和数学原理设计和建造系统与结构"
+        },
+        "ar": {
+          "name": "هندسة",
+          "description": "استخدام المبادئ العلمية والرياضية لتصميم الأنظمة والمنشآت وبنائها"
+        }
+      }
     },
     {
       "name": "science"
@@ -37,7 +63,33 @@
           "name": "Q1990546",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Dehnung",
+          "description": "die relative Verformung eines Körpers unter Spannung"
+        },
+        "it": {
+          "name": "deformazione",
+          "description": "la deformazione relativa di un corpo sotto sollecitazione"
+        },
+        "fr": {
+          "name": "déformation",
+          "description": "la déformation relative d'un corps sous contrainte"
+        },
+        "es": {
+          "name": "deformación",
+          "description": "la deformación relativa de un cuerpo bajo esfuerzo"
+        },
+        "zh": {
+          "name": "应变",
+          "description": "物体在应力作用下的相对变形"
+        },
+        "ar": {
+          "name": "انفعال",
+          "description": "التشوه النسبي لجسم تحت الإجهاد"
+        }
+      }
     },
     {
       "name": "elasticity",
@@ -65,7 +117,33 @@
           "name": "Q472074",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Plastizität",
+          "description": "die bleibende Verformung eines Werkstoffs unter Spannung"
+        },
+        "it": {
+          "name": "plasticità",
+          "description": "la deformazione permanente di un materiale sotto sollecitazione"
+        },
+        "fr": {
+          "name": "plasticité",
+          "description": "la déformation permanente d'un matériau sous contrainte"
+        },
+        "es": {
+          "name": "plasticidad",
+          "description": "la deformación permanente de un material bajo esfuerzo"
+        },
+        "zh": {
+          "name": "塑性",
+          "description": "材料在应力作用下的永久变形"
+        },
+        "ar": {
+          "name": "لدونة",
+          "description": "التشوه الدائم للمادة تحت الإجهاد"
+        }
+      }
     },
     {
       "name": "hardness",
@@ -79,7 +157,33 @@
           "name": "Q3236003",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Härte",
+          "description": "der Widerstand eines Werkstoffs gegen örtliche Verformung"
+        },
+        "it": {
+          "name": "durezza",
+          "description": "la resistenza di un materiale alla deformazione localizzata"
+        },
+        "fr": {
+          "name": "dureté",
+          "description": "la résistance d'un matériau à une déformation localisée"
+        },
+        "es": {
+          "name": "dureza",
+          "description": "la resistencia de un material a la deformación localizada"
+        },
+        "zh": {
+          "name": "硬度",
+          "description": "材料抵抗局部变形的能力"
+        },
+        "ar": {
+          "name": "صلادة",
+          "description": "مقاومة المادة للتشوه الموضعي"
+        }
+      }
     },
     {
       "name": "ductility",
@@ -93,7 +197,33 @@
           "name": "Q211702",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Duktilität",
+          "description": "die Fähigkeit eines Werkstoffs, sich unter Zugspannung zu verformen"
+        },
+        "it": {
+          "name": "duttilità",
+          "description": "la capacità di un materiale di deformarsi sotto una tensione di trazione"
+        },
+        "fr": {
+          "name": "ductilité",
+          "description": "la capacité d'un matériau à se déformer sous une contrainte de traction"
+        },
+        "es": {
+          "name": "ductilidad",
+          "description": "la capacidad de un material de deformarse bajo un esfuerzo de tracción"
+        },
+        "zh": {
+          "name": "延性",
+          "description": "材料在拉应力作用下变形的能力"
+        },
+        "ar": {
+          "name": "مطيلية",
+          "description": "قدرة المادة على التشوه تحت إجهاد الشد"
+        }
+      }
     },
     {
       "name": "brittleness",
@@ -107,7 +237,33 @@
           "name": "Q898288",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Sprödigkeit",
+          "description": "die Neigung eines Werkstoffs, ohne plastische Verformung zu brechen"
+        },
+        "it": {
+          "name": "fragilità",
+          "description": "la tendenza di un materiale a rompersi senza deformazione plastica"
+        },
+        "fr": {
+          "name": "fragilité",
+          "description": "la tendance d'un matériau à se rompre sans déformation plastique"
+        },
+        "es": {
+          "name": "fragilidad",
+          "description": "la tendencia de un material a fracturarse sin deformación plástica"
+        },
+        "zh": {
+          "name": "脆性",
+          "description": "材料在无塑性变形的情况下断裂的倾向"
+        },
+        "ar": {
+          "name": "قصافة",
+          "description": "ميل المادة إلى الانكسار دون تشوه لدن"
+        }
+      }
     },
     {
       "name": "toughness",
@@ -121,7 +277,33 @@
           "name": "Q486802",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Zähigkeit",
+          "description": "die Fähigkeit eines Werkstoffs, vor dem Bruch Energie aufzunehmen"
+        },
+        "it": {
+          "name": "tenacità",
+          "description": "la capacità di un materiale di assorbire energia prima di rompersi"
+        },
+        "fr": {
+          "name": "ténacité",
+          "description": "la capacité d'un matériau à absorber de l'énergie avant de se rompre"
+        },
+        "es": {
+          "name": "tenacidad",
+          "description": "la capacidad de un material de absorber energía antes de fracturarse"
+        },
+        "zh": {
+          "name": "韧性",
+          "description": "材料在断裂前吸收能量的能力"
+        },
+        "ar": {
+          "name": "متانة",
+          "description": "قدرة المادة على امتصاص الطاقة قبل أن تنكسر"
+        }
+      }
     },
     {
       "name": "stiffness",
@@ -135,7 +317,33 @@
           "name": "Q569057",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Steifigkeit",
+          "description": "der Widerstand eines elastischen Körpers gegen Verformung"
+        },
+        "it": {
+          "name": "rigidezza",
+          "description": "la resistenza di un corpo elastico alla deformazione"
+        },
+        "fr": {
+          "name": "rigidité",
+          "description": "la résistance d'un corps élastique à la déformation"
+        },
+        "es": {
+          "name": "rigidez",
+          "description": "la resistencia de un cuerpo elástico a la deformación"
+        },
+        "zh": {
+          "name": "刚度",
+          "description": "弹性体抵抗变形的能力"
+        },
+        "ar": {
+          "name": "جساءة",
+          "description": "مقاومة الجسم المرن للتشوه"
+        }
+      }
     },
     {
       "name": "fatigue",
@@ -163,7 +371,33 @@
           "name": "Q143873",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Zahnrad",
+          "description": "ein rotierendes Maschinenteil mit Zähnen, das ein Drehmoment überträgt"
+        },
+        "it": {
+          "name": "ruota dentata",
+          "description": "un organo di macchina rotante dotato di denti che trasmette una coppia"
+        },
+        "fr": {
+          "name": "roue dentée",
+          "description": "une pièce de machine rotative munie de dents qui transmet un couple"
+        },
+        "es": {
+          "name": "rueda dentada",
+          "description": "una pieza de máquina giratoria con dientes que transmite un par"
+        },
+        "zh": {
+          "name": "齿轮",
+          "description": "带齿的旋转机械零件，用于传递转矩"
+        },
+        "ar": {
+          "name": "ترس",
+          "description": "جزء آلي دوّار ذو أسنان ينقل عزم الدوران"
+        }
+      }
     },
     {
       "name": "bearing",
@@ -177,7 +411,33 @@
           "name": "Q190100",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Lager",
+          "description": "ein Maschinenelement, das Bewegungen führt und die Reibung verringert"
+        },
+        "it": {
+          "name": "cuscinetto",
+          "description": "un elemento di macchina che vincola il moto e riduce l'attrito"
+        },
+        "fr": {
+          "name": "palier",
+          "description": "un élément de machine qui guide le mouvement et réduit le frottement"
+        },
+        "es": {
+          "name": "cojinete",
+          "description": "un elemento de máquina que restringe el movimiento y reduce la fricción"
+        },
+        "zh": {
+          "name": "轴承",
+          "description": "约束运动并减少摩擦的机械元件"
+        },
+        "ar": {
+          "name": "محمل",
+          "description": "عنصر آلي يقيّد الحركة ويقلل الاحتكاك"
+        }
+      }
     },
     {
       "name": "lever",
@@ -191,7 +451,33 @@
           "name": "Q40164",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Hebel",
+          "description": "eine starre Stange, die sich um einen Drehpunkt bewegt, um Kraft zu übertragen"
+        },
+        "it": {
+          "name": "leva",
+          "description": "un'asta rigida che ruota attorno a un fulcro per trasmettere una forza"
+        },
+        "fr": {
+          "name": "levier",
+          "description": "une barre rigide qui pivote pour transmettre une force"
+        },
+        "es": {
+          "name": "palanca",
+          "description": "una barra rígida que pivota para transmitir fuerza"
+        },
+        "zh": {
+          "name": "杠杆（机械）",
+          "description": "绕支点转动以传递力的刚性杆"
+        },
+        "ar": {
+          "name": "رافعة",
+          "description": "قضيب صلب يدور حول نقطة ارتكاز لنقل القوة"
+        }
+      }
     },
     {
       "name": "pulley",
@@ -205,7 +491,33 @@
           "name": "Q48378",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Seilrolle",
+          "description": "ein Rad auf einer Achse, mit dem die Richtung einer Kraft geändert wird"
+        },
+        "it": {
+          "name": "puleggia",
+          "description": "una ruota su un asse usata per cambiare la direzione di una forza"
+        },
+        "fr": {
+          "name": "poulie",
+          "description": "une roue sur un axe utilisée pour changer la direction d'une force"
+        },
+        "es": {
+          "name": "polea",
+          "description": "una rueda sobre un eje que se usa para cambiar la dirección de una fuerza"
+        },
+        "zh": {
+          "name": "滑轮",
+          "description": "装在轴上、用于改变力的方向的轮子"
+        },
+        "ar": {
+          "name": "بكرة",
+          "description": "عجلة على محور تُستخدم لتغيير اتجاه القوة"
+        }
+      }
     },
     {
       "name": "flywheel",
@@ -219,7 +531,33 @@
           "name": "Q183576",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Schwungrad",
+          "description": "eine rotierende Masse zur Speicherung von Rotationsenergie"
+        },
+        "it": {
+          "name": "volano",
+          "description": "una massa rotante usata per immagazzinare energia di rotazione"
+        },
+        "fr": {
+          "name": "volant d'inertie",
+          "description": "une masse en rotation utilisée pour stocker de l'énergie de rotation"
+        },
+        "es": {
+          "name": "volante de inercia",
+          "description": "una masa giratoria que se usa para almacenar energía de rotación"
+        },
+        "zh": {
+          "name": "飞轮",
+          "description": "用于储存转动能量的旋转质量体"
+        },
+        "ar": {
+          "name": "حدافة",
+          "description": "كتلة دوارة تُستخدم لتخزين طاقة الدوران"
+        }
+      }
     },
     {
       "name": "piston",
@@ -233,7 +571,33 @@
           "name": "Q45227",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kolben",
+          "description": "ein Bauteil, das sich in einem Zylinder bewegt, um Kraft zu übertragen"
+        },
+        "it": {
+          "name": "pistone",
+          "description": "un componente che si muove all'interno di un cilindro per trasmettere una forza"
+        },
+        "fr": {
+          "name": "piston",
+          "description": "une pièce qui se déplace dans un cylindre pour transmettre une force"
+        },
+        "es": {
+          "name": "pistón",
+          "description": "una pieza que se mueve dentro de un cilindro para transmitir fuerza"
+        },
+        "zh": {
+          "name": "活塞",
+          "description": "在气缸内运动以传递力的部件"
+        },
+        "ar": {
+          "name": "مكبس",
+          "description": "جزء يتحرك داخل أسطوانة لنقل القوة"
+        }
+      }
     },
     {
       "name": "circuit",
@@ -247,7 +611,33 @@
           "name": "Q132629",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Stromkreis",
+          "description": "ein geschlossener Weg, durch den elektrischer Strom fließt"
+        },
+        "it": {
+          "name": "circuito elettrico",
+          "description": "un percorso chiuso attraverso il quale scorre la corrente elettrica"
+        },
+        "fr": {
+          "name": "circuit électrique",
+          "description": "un chemin fermé dans lequel circule le courant électrique"
+        },
+        "es": {
+          "name": "circuito eléctrico",
+          "description": "un camino cerrado por el que circula la corriente eléctrica"
+        },
+        "zh": {
+          "name": "电路",
+          "description": "电流流经的闭合路径"
+        },
+        "ar": {
+          "name": "دائرة كهربائية",
+          "description": "مسار مغلق يسري فيه التيار الكهربائي"
+        }
+      }
     },
     {
       "name": "resistor",
@@ -261,7 +651,33 @@
           "name": "Q5321",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Widerstand (Bauelement)",
+          "description": "ein Bauelement, das den elektrischen Strom begrenzt"
+        },
+        "it": {
+          "name": "resistore",
+          "description": "un componente che limita la corrente elettrica"
+        },
+        "fr": {
+          "name": "résistor",
+          "description": "un composant qui limite le courant électrique"
+        },
+        "es": {
+          "name": "resistor",
+          "description": "un componente que limita la corriente eléctrica"
+        },
+        "zh": {
+          "name": "电阻器",
+          "description": "限制电流的元件"
+        },
+        "ar": {
+          "name": "مقاوم",
+          "description": "مكوّن يحدّ من التيار الكهربائي"
+        }
+      }
     },
     {
       "name": "capacitor",
@@ -275,7 +691,33 @@
           "name": "Q5322",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kondensator",
+          "description": "ein Bauelement, das Energie in einem elektrischen Feld speichert"
+        },
+        "it": {
+          "name": "condensatore",
+          "description": "un componente che immagazzina energia in un campo elettrico"
+        },
+        "fr": {
+          "name": "condensateur",
+          "description": "un composant qui stocke de l'énergie dans un champ électrique"
+        },
+        "es": {
+          "name": "condensador",
+          "description": "un componente que almacena energía en un campo eléctrico"
+        },
+        "zh": {
+          "name": "电容器",
+          "description": "在电场中储存能量的元件"
+        },
+        "ar": {
+          "name": "مكثف",
+          "description": "مكوّن يخزن الطاقة في مجال كهربائي"
+        }
+      }
     },
     {
       "name": "inductor",
@@ -289,7 +731,33 @@
           "name": "Q5325",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Spule",
+          "description": "ein Bauelement, das Energie in einem Magnetfeld speichert"
+        },
+        "it": {
+          "name": "induttore",
+          "description": "un componente che immagazzina energia in un campo magnetico"
+        },
+        "fr": {
+          "name": "inducteur",
+          "description": "un composant qui stocke de l'énergie dans un champ magnétique"
+        },
+        "es": {
+          "name": "inductor",
+          "description": "un componente que almacena energía en un campo magnético"
+        },
+        "zh": {
+          "name": "电感器",
+          "description": "在磁场中储存能量的元件"
+        },
+        "ar": {
+          "name": "محث",
+          "description": "مكوّن يخزن الطاقة في مجال مغناطيسي"
+        }
+      }
     },
     {
       "name": "transistor",
@@ -303,7 +771,33 @@
           "name": "Q5339",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Transistor",
+          "description": "ein Halbleiterbauelement zum Schalten oder Verstärken von Signalen"
+        },
+        "it": {
+          "name": "transistor",
+          "description": "un dispositivo a semiconduttore usato per commutare o amplificare segnali"
+        },
+        "fr": {
+          "name": "transistor",
+          "description": "un dispositif à semi-conducteur utilisé pour commuter ou amplifier des signaux"
+        },
+        "es": {
+          "name": "transistor",
+          "description": "un dispositivo semiconductor que se usa para conmutar o amplificar señales"
+        },
+        "zh": {
+          "name": "晶体管",
+          "description": "用于开关或放大信号的半导体器件"
+        },
+        "ar": {
+          "name": "ترانزستور",
+          "description": "نبيطة شبه موصلة تُستخدم لتبديل الإشارات أو تضخيمها"
+        }
+      }
     },
     {
       "name": "diode",
@@ -317,7 +811,33 @@
           "name": "Q11656",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Diode",
+          "description": "ein Bauelement, das Strom hauptsächlich in eine Richtung leitet"
+        },
+        "it": {
+          "name": "diodo",
+          "description": "un componente che conduce la corrente principalmente in una direzione"
+        },
+        "fr": {
+          "name": "diode",
+          "description": "un composant qui conduit le courant principalement dans un seul sens"
+        },
+        "es": {
+          "name": "diodo",
+          "description": "un componente que conduce la corriente principalmente en un sentido"
+        },
+        "zh": {
+          "name": "二极管",
+          "description": "主要沿一个方向导电的元件"
+        },
+        "ar": {
+          "name": "صمام ثنائي",
+          "description": "مكوّن يوصل التيار في اتجاه واحد أساسًا"
+        }
+      }
     },
     {
       "name": "impedance",
@@ -331,7 +851,33 @@
           "name": "Q179043",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Impedanz",
+          "description": "der Widerstand eines Stromkreises gegen Wechselstrom"
+        },
+        "it": {
+          "name": "impedenza",
+          "description": "l'opposizione di un circuito alla corrente alternata"
+        },
+        "fr": {
+          "name": "impédance",
+          "description": "l'opposition d'un circuit au courant alternatif"
+        },
+        "es": {
+          "name": "impedancia",
+          "description": "la oposición de un circuito a la corriente alterna"
+        },
+        "zh": {
+          "name": "阻抗",
+          "description": "电路对交流电的阻碍作用"
+        },
+        "ar": {
+          "name": "ممانعة",
+          "description": "معارضة الدائرة للتيار المتردد"
+        }
+      }
     },
     {
       "name": "reactance",
@@ -345,7 +891,33 @@
           "name": "Q193972",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Blindwiderstand",
+          "description": "der Widerstand gegen eine Stromänderung aufgrund von Kapazität oder Induktivität"
+        },
+        "it": {
+          "name": "reattanza",
+          "description": "l'opposizione alla variazione della corrente dovuta a capacità o induttanza"
+        },
+        "fr": {
+          "name": "réactance",
+          "description": "l'opposition à la variation du courant due à une capacité ou à une inductance"
+        },
+        "es": {
+          "name": "reactancia",
+          "description": "la oposición al cambio de la corriente debida a la capacidad o a la inductancia"
+        },
+        "zh": {
+          "name": "电抗",
+          "description": "由电容或电感引起的对电流变化的阻碍"
+        },
+        "ar": {
+          "name": "مفاعلة",
+          "description": "معارضة تغيّر التيار الناتجة عن السعة أو المحاثة"
+        }
+      }
     },
     {
       "name": "transformer",
@@ -359,7 +931,33 @@
           "name": "Q11658",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Transformator",
+          "description": "ein Gerät, das Energie durch Induktion zwischen Stromkreisen überträgt"
+        },
+        "it": {
+          "name": "trasformatore",
+          "description": "un dispositivo che trasferisce energia tra circuiti per induzione"
+        },
+        "fr": {
+          "name": "transformateur",
+          "description": "un appareil qui transfère de l'énergie entre des circuits par induction"
+        },
+        "es": {
+          "name": "transformador",
+          "description": "un dispositivo que transfiere energía entre circuitos por inducción"
+        },
+        "zh": {
+          "name": "变压器",
+          "description": "通过感应在电路之间传递能量的装置"
+        },
+        "ar": {
+          "name": "محول كهربائي",
+          "description": "جهاز ينقل الطاقة بين الدوائر بالحث"
+        }
+      }
     },
     {
       "name": "semiconductor",
@@ -373,7 +971,33 @@
           "name": "Q11456",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Halbleiter",
+          "description": "ein Material mit einer Leitfähigkeit zwischen der eines Leiters und der eines Isolators"
+        },
+        "it": {
+          "name": "semiconduttore",
+          "description": "un materiale con una conducibilità intermedia tra quella di un conduttore e quella di un isolante"
+        },
+        "fr": {
+          "name": "semi-conducteur",
+          "description": "un matériau dont la conductivité se situe entre celle d'un conducteur et celle d'un isolant"
+        },
+        "es": {
+          "name": "semiconductor",
+          "description": "un material con una conductividad intermedia entre la de un conductor y la de un aislante"
+        },
+        "zh": {
+          "name": "半导体",
+          "description": "导电性介于导体和绝缘体之间的材料"
+        },
+        "ar": {
+          "name": "شبه موصل",
+          "description": "مادة تقع موصليتها بين موصلية الموصل وموصلية العازل"
+        }
+      }
     },
     {
       "name": "conductor",
@@ -387,7 +1011,33 @@
           "name": "Q124291",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "elektrischer Leiter",
+          "description": "ein Material, das den Fluss von elektrischem Strom ermöglicht"
+        },
+        "it": {
+          "name": "conduttore",
+          "description": "un materiale che permette il passaggio della corrente elettrica"
+        },
+        "fr": {
+          "name": "conducteur",
+          "description": "un matériau qui permet le passage du courant électrique"
+        },
+        "es": {
+          "name": "conductor eléctrico",
+          "description": "un material que permite el paso de la corriente eléctrica"
+        },
+        "zh": {
+          "name": "导体",
+          "description": "允许电流通过的材料"
+        },
+        "ar": {
+          "name": "موصل",
+          "description": "مادة تسمح بسريان التيار الكهربائي"
+        }
+      }
     },
     {
       "name": "insulator",
@@ -401,7 +1051,33 @@
           "name": "Q178150",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Isolator",
+          "description": "ein Material, das dem Fluss von elektrischem Strom widersteht"
+        },
+        "it": {
+          "name": "isolante",
+          "description": "un materiale che si oppone al passaggio della corrente elettrica"
+        },
+        "fr": {
+          "name": "isolant",
+          "description": "un matériau qui s'oppose au passage du courant électrique"
+        },
+        "es": {
+          "name": "aislante",
+          "description": "un material que se opone al paso de la corriente eléctrica"
+        },
+        "zh": {
+          "name": "绝缘体",
+          "description": "阻碍电流通过的材料"
+        },
+        "ar": {
+          "name": "عازل",
+          "description": "مادة تقاوم سريان التيار الكهربائي"
+        }
+      }
     },
     {
       "name": "amplifier",
@@ -415,7 +1091,33 @@
           "name": "Q211554",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Verstärker",
+          "description": "ein Gerät, das die Leistung eines Signals erhöht"
+        },
+        "it": {
+          "name": "amplificatore",
+          "description": "un dispositivo che aumenta la potenza di un segnale"
+        },
+        "fr": {
+          "name": "amplificateur",
+          "description": "un dispositif qui augmente la puissance d'un signal"
+        },
+        "es": {
+          "name": "amplificador",
+          "description": "un dispositivo que aumenta la potencia de una señal"
+        },
+        "zh": {
+          "name": "放大器",
+          "description": "增大信号功率的装置"
+        },
+        "ar": {
+          "name": "مضخم",
+          "description": "جهاز يزيد قدرة الإشارة"
+        }
+      }
     },
     {
       "name": "beam",
@@ -429,7 +1131,33 @@
           "name": "Q3705329",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Träger",
+          "description": "ein Bauteil, das Lasten aufnimmt, die senkrecht zu seiner Achse wirken"
+        },
+        "it": {
+          "name": "trave",
+          "description": "un elemento strutturale che resiste a carichi applicati perpendicolarmente al suo asse"
+        },
+        "fr": {
+          "name": "poutre",
+          "description": "un élément de structure qui résiste aux charges appliquées perpendiculairement à son axe"
+        },
+        "es": {
+          "name": "viga",
+          "description": "un elemento estructural que resiste cargas aplicadas perpendicularmente a su eje"
+        },
+        "zh": {
+          "name": "梁",
+          "description": "承受垂直于其轴线的荷载的结构构件"
+        },
+        "ar": {
+          "name": "جائز",
+          "description": "عنصر إنشائي يقاوم الأحمال المؤثرة عموديًا على محوره"
+        }
+      }
     },
     {
       "name": "column"
@@ -446,7 +1174,33 @@
           "name": "Q1328068",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Fachwerk",
+          "description": "ein Tragwerk aus Stäben, die dreieckige Einheiten bilden"
+        },
+        "it": {
+          "name": "travatura reticolare",
+          "description": "una struttura di aste che formano unità triangolari"
+        },
+        "fr": {
+          "name": "treillis",
+          "description": "une structure de barres formant des unités triangulaires"
+        },
+        "es": {
+          "name": "cercha",
+          "description": "una estructura de barras que forman unidades triangulares"
+        },
+        "zh": {
+          "name": "桁架",
+          "description": "由杆件组成三角形单元的结构"
+        },
+        "ar": {
+          "name": "جملون",
+          "description": "منشأ من أعضاء تشكّل وحدات مثلثية"
+        }
+      }
     },
     {
       "name": "span",
@@ -460,7 +1214,33 @@
           "name": "Q1960395",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Spannweite",
+          "description": "der Abstand zwischen zwei Auflagern eines Tragwerks"
+        },
+        "it": {
+          "name": "campata",
+          "description": "la distanza tra due appoggi strutturali"
+        },
+        "fr": {
+          "name": "portée (structure)",
+          "description": "la distance entre deux appuis d'une structure"
+        },
+        "es": {
+          "name": "vano",
+          "description": "la distancia entre dos apoyos estructurales"
+        },
+        "zh": {
+          "name": "跨度",
+          "description": "两个结构支座之间的距离"
+        },
+        "ar": {
+          "name": "بحر (إنشاءات)",
+          "description": "المسافة بين ركيزتين إنشائيتين"
+        }
+      }
     },
     {
       "name": "foundation",
@@ -474,7 +1254,33 @@
           "name": "Q191360",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Fundament",
+          "description": "der unterste Teil eines Bauwerks, der die Lasten in den Baugrund ableitet"
+        },
+        "it": {
+          "name": "fondazione",
+          "description": "la parte più bassa di una struttura che trasmette i carichi al terreno"
+        },
+        "fr": {
+          "name": "fondation",
+          "description": "la partie la plus basse d'un ouvrage qui transmet les charges au sol"
+        },
+        "es": {
+          "name": "cimentación",
+          "description": "la parte más baja de una estructura que transmite las cargas al terreno"
+        },
+        "zh": {
+          "name": "建筑基础",
+          "description": "结构最下部、将荷载传递到地基的部分"
+        },
+        "ar": {
+          "name": "أساسات",
+          "description": "الجزء الأدنى من المنشأ الذي ينقل الأحمال إلى التربة"
+        }
+      }
     },
     {
       "name": "concrete",
@@ -488,7 +1294,33 @@
           "name": "Q22657",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Beton",
+          "description": "ein Verbundbaustoff aus Zement, Gesteinskörnung und Wasser"
+        },
+        "it": {
+          "name": "calcestruzzo",
+          "description": "un materiale da costruzione composito di cemento, inerti e acqua"
+        },
+        "fr": {
+          "name": "béton",
+          "description": "un matériau de construction composite fait de ciment, de granulats et d'eau"
+        },
+        "es": {
+          "name": "hormigón",
+          "description": "un material de construcción compuesto de cemento, áridos y agua"
+        },
+        "zh": {
+          "name": "混凝土",
+          "description": "由水泥、骨料和水组成的复合建筑材料"
+        },
+        "ar": {
+          "name": "خرسانة",
+          "description": "مادة بناء مركبة من الإسمنت والركام والماء"
+        }
+      }
     },
     {
       "name": "deflection",
@@ -502,7 +1334,33 @@
           "name": "Q3074663",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Durchbiegung",
+          "description": "die Verschiebung eines Bauteils unter Last"
+        },
+        "it": {
+          "name": "freccia",
+          "description": "lo spostamento di un elemento strutturale sotto carico"
+        },
+        "fr": {
+          "name": "flèche",
+          "description": "le déplacement d'un élément de structure sous charge"
+        },
+        "es": {
+          "name": "deflexión",
+          "description": "el desplazamiento de un elemento estructural bajo carga"
+        },
+        "zh": {
+          "name": "挠度",
+          "description": "结构构件在荷载作用下的位移"
+        },
+        "ar": {
+          "name": "انحراف إنشائي",
+          "description": "إزاحة عنصر إنشائي تحت تأثير الحمل"
+        }
+      }
     },
     {
       "name": "cantilever",
@@ -516,7 +1374,33 @@
           "name": "Q17227",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kragträger",
+          "description": "ein Träger, der nur an einem Ende gestützt ist"
+        },
+        "it": {
+          "name": "trave a sbalzo",
+          "description": "una trave sostenuta a una sola estremità"
+        },
+        "fr": {
+          "name": "poutre en porte-à-faux",
+          "description": "une poutre soutenue à une seule extrémité"
+        },
+        "es": {
+          "name": "viga en voladizo",
+          "description": "una viga apoyada en un solo extremo"
+        },
+        "zh": {
+          "name": "悬臂梁",
+          "description": "仅一端支承的梁"
+        },
+        "ar": {
+          "name": "جائز كابولي",
+          "description": "جائز مرتكز عند طرف واحد فقط"
+        }
+      }
     },
     {
       "name": "reactor",
@@ -530,7 +1414,33 @@
           "name": "Q557573",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Reaktor",
+          "description": "ein Behälter, in dem eine chemische Reaktion durchgeführt wird"
+        },
+        "it": {
+          "name": "reattore",
+          "description": "un recipiente in cui si svolge una reazione chimica"
+        },
+        "fr": {
+          "name": "réacteur",
+          "description": "une enceinte dans laquelle on réalise une réaction chimique"
+        },
+        "es": {
+          "name": "reactor",
+          "description": "un recipiente en el que se lleva a cabo una reacción química"
+        },
+        "zh": {
+          "name": "反应器",
+          "description": "进行化学反应的容器"
+        },
+        "ar": {
+          "name": "مفاعل",
+          "description": "وعاء يُجرى فيه تفاعل كيميائي"
+        }
+      }
     },
     {
       "name": "distillation",
@@ -544,7 +1454,33 @@
           "name": "Q101017",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Destillation",
+          "description": "Trennung von Bestandteilen aufgrund unterschiedlicher Siedepunkte"
+        },
+        "it": {
+          "name": "distillazione",
+          "description": "separazione dei componenti in base alle differenze del punto di ebollizione"
+        },
+        "fr": {
+          "name": "distillation",
+          "description": "séparation de constituants selon leurs différences de point d'ébullition"
+        },
+        "es": {
+          "name": "destilación",
+          "description": "separación de componentes por diferencias en el punto de ebullición"
+        },
+        "zh": {
+          "name": "蒸馏",
+          "description": "利用沸点差异分离组分"
+        },
+        "ar": {
+          "name": "تقطير",
+          "description": "فصل المكونات بناءً على اختلاف درجات غليانها"
+        }
+      }
     },
     {
       "name": "viscosity",
@@ -558,7 +1494,33 @@
           "name": "Q128709",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Viskosität",
+          "description": "ein Maß für den Widerstand eines Fluids gegen das Fließen"
+        },
+        "it": {
+          "name": "viscosità",
+          "description": "una misura della resistenza di un fluido allo scorrimento"
+        },
+        "fr": {
+          "name": "viscosité",
+          "description": "une mesure de la résistance d'un fluide à l'écoulement"
+        },
+        "es": {
+          "name": "viscosidad",
+          "description": "una medida de la resistencia de un fluido a fluir"
+        },
+        "zh": {
+          "name": "黏度",
+          "description": "流体抵抗流动能力的量度"
+        },
+        "ar": {
+          "name": "لزوجة",
+          "description": "مقياس لمقاومة المائع للتدفق"
+        }
+      }
     },
     {
       "name": "pump",
@@ -586,7 +1548,33 @@
           "name": "Q208443",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Ventil",
+          "description": "eine Vorrichtung, die die Strömung eines Fluids steuert"
+        },
+        "it": {
+          "name": "valvola",
+          "description": "un dispositivo che regola il flusso di un fluido"
+        },
+        "fr": {
+          "name": "vanne",
+          "description": "un dispositif qui règle l'écoulement d'un fluide"
+        },
+        "es": {
+          "name": "válvula",
+          "description": "un dispositivo que controla el flujo de un fluido"
+        },
+        "zh": {
+          "name": "阀门",
+          "description": "控制流体流动的装置"
+        },
+        "ar": {
+          "name": "صمام",
+          "description": "أداة تتحكم في تدفق مائع"
+        }
+      }
     },
     {
       "name": "alloy",
@@ -600,7 +1588,33 @@
           "name": "Q37756",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Legierung",
+          "description": "eine Mischung eines Metalls mit anderen Elementen"
+        },
+        "it": {
+          "name": "lega",
+          "description": "una miscela di un metallo con altri elementi"
+        },
+        "fr": {
+          "name": "alliage",
+          "description": "un mélange d'un métal avec d'autres éléments"
+        },
+        "es": {
+          "name": "aleación",
+          "description": "una mezcla de un metal con otros elementos"
+        },
+        "zh": {
+          "name": "合金",
+          "description": "金属与其他元素的混合物"
+        },
+        "ar": {
+          "name": "سبيكة",
+          "description": "خليط من فلز وعناصر أخرى"
+        }
+      }
     },
     {
       "name": "ceramic",
@@ -614,7 +1628,33 @@
           "name": "Q45621",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Keramik",
+          "description": "ein anorganischer, nichtmetallischer fester Werkstoff"
+        },
+        "it": {
+          "name": "ceramica",
+          "description": "un materiale solido inorganico non metallico"
+        },
+        "fr": {
+          "name": "céramique",
+          "description": "un matériau solide inorganique non métallique"
+        },
+        "es": {
+          "name": "cerámica",
+          "description": "un material sólido inorgánico no metálico"
+        },
+        "zh": {
+          "name": "陶瓷",
+          "description": "一种无机非金属固体材料"
+        },
+        "ar": {
+          "name": "سيراميك",
+          "description": "مادة صلبة غير عضوية وغير فلزية"
+        }
+      }
     },
     {
       "name": "corrosion",
@@ -628,7 +1668,33 @@
           "name": "Q137056",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Korrosion",
+          "description": "die allmähliche Zerstörung von Werkstoffen durch chemische Reaktion"
+        },
+        "it": {
+          "name": "corrosione",
+          "description": "la distruzione graduale dei materiali per reazione chimica"
+        },
+        "fr": {
+          "name": "corrosion",
+          "description": "la destruction progressive des matériaux par réaction chimique"
+        },
+        "es": {
+          "name": "corrosión",
+          "description": "la destrucción gradual de los materiales por reacción química"
+        },
+        "zh": {
+          "name": "腐蚀",
+          "description": "材料因化学反应而逐渐被破坏"
+        },
+        "ar": {
+          "name": "تآكل كيميائي",
+          "description": "التلف التدريجي للمواد بفعل تفاعل كيميائي"
+        }
+      }
     },
     {
       "name": "annealing",
@@ -642,7 +1708,33 @@
           "name": "Q187360",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Glühen",
+          "description": "eine Wärmebehandlung, die die Eigenschaften eines Werkstoffs verändert"
+        },
+        "it": {
+          "name": "ricottura",
+          "description": "un trattamento termico che modifica le proprietà di un materiale"
+        },
+        "fr": {
+          "name": "recuit",
+          "description": "un traitement thermique qui modifie les propriétés d'un matériau"
+        },
+        "es": {
+          "name": "recocido",
+          "description": "un tratamiento térmico que modifica las propiedades de un material"
+        },
+        "zh": {
+          "name": "退火",
+          "description": "改变材料性能的热处理"
+        },
+        "ar": {
+          "name": "تلدين",
+          "description": "معالجة حرارية تغيّر خواص المادة"
+        }
+      }
     },
     {
       "name": "fracture",
@@ -656,7 +1748,33 @@
           "name": "Q5120022",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Bruch (Werkstoff)",
+          "description": "die Trennung eines Werkstoffs in Stücke unter Spannung"
+        },
+        "it": {
+          "name": "frattura",
+          "description": "la separazione di un materiale in pezzi sotto sollecitazione"
+        },
+        "fr": {
+          "name": "rupture (matériau)",
+          "description": "la séparation d'un matériau en morceaux sous l'effet d'une contrainte"
+        },
+        "es": {
+          "name": "fractura",
+          "description": "la separación de un material en trozos bajo esfuerzo"
+        },
+        "zh": {
+          "name": "断裂",
+          "description": "材料在应力作用下分离成碎块"
+        },
+        "ar": {
+          "name": "كسر (مواد)",
+          "description": "انفصال مادة إلى قطع تحت تأثير الإجهاد"
+        }
+      }
     },
     {
       "name": "weld",
@@ -670,7 +1788,33 @@
           "name": "Q131172",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Schweißnaht",
+          "description": "eine Verbindung, die durch das Verschmelzen von Werkstoffen entsteht"
+        },
+        "it": {
+          "name": "saldatura",
+          "description": "un giunto formato fondendo insieme dei materiali"
+        },
+        "fr": {
+          "name": "soudure",
+          "description": "un assemblage formé par la fusion de matériaux entre eux"
+        },
+        "es": {
+          "name": "soldadura",
+          "description": "una unión formada al fundir materiales entre sí"
+        },
+        "zh": {
+          "name": "焊缝",
+          "description": "通过将材料熔合在一起形成的接头"
+        },
+        "ar": {
+          "name": "لحام",
+          "description": "وصلة تتكوّن بصهر المواد معًا"
+        }
+      }
     },
     {
       "name": "feedback",
@@ -712,7 +1856,33 @@
           "name": "Q167676",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Sensor",
+          "description": "ein Gerät, das eine physikalische Größe erfasst und misst"
+        },
+        "it": {
+          "name": "sensore",
+          "description": "un dispositivo che rileva e misura una grandezza fisica"
+        },
+        "fr": {
+          "name": "capteur",
+          "description": "un dispositif qui détecte et mesure une grandeur physique"
+        },
+        "es": {
+          "name": "sensor",
+          "description": "un dispositivo que detecta y mide una magnitud física"
+        },
+        "zh": {
+          "name": "传感器",
+          "description": "检测并测量物理量的装置"
+        },
+        "ar": {
+          "name": "مستشعر",
+          "description": "جهاز يكشف كمية فيزيائية ويقيسها"
+        }
+      }
     },
     {
       "name": "actuator",
@@ -726,7 +1896,33 @@
           "name": "Q423488",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Aktor",
+          "description": "ein Gerät, das ein Steuersignal in eine physische Bewegung umsetzt"
+        },
+        "it": {
+          "name": "attuatore",
+          "description": "un dispositivo che converte un segnale di comando in un movimento fisico"
+        },
+        "fr": {
+          "name": "actionneur",
+          "description": "un dispositif qui convertit un signal de commande en mouvement physique"
+        },
+        "es": {
+          "name": "actuador",
+          "description": "un dispositivo que convierte una señal de control en movimiento físico"
+        },
+        "zh": {
+          "name": "执行器",
+          "description": "将控制信号转换为物理运动的装置"
+        },
+        "ar": {
+          "name": "مشغل",
+          "description": "جهاز يحوّل إشارة التحكم إلى حركة فيزيائية"
+        }
+      }
     },
     {
       "name": "stability",
@@ -754,7 +1950,33 @@
           "name": "Q174984",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Signal",
+          "description": "eine Funktion, die Informationen über ein System übermittelt"
+        },
+        "it": {
+          "name": "segnale",
+          "description": "una funzione che trasmette informazioni su un sistema"
+        },
+        "fr": {
+          "name": "signal",
+          "description": "une fonction qui transmet des informations sur un système"
+        },
+        "es": {
+          "name": "señal",
+          "description": "una función que transmite información sobre un sistema"
+        },
+        "zh": {
+          "name": "信号",
+          "description": "传递系统信息的函数"
+        },
+        "ar": {
+          "name": "إشارة (هندسة)",
+          "description": "دالة تنقل معلومات عن نظام"
+        }
+      }
     },
     {
       "name": "setpoint",
@@ -768,7 +1990,33 @@
           "name": "Q1752097",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Sollwert",
+          "description": "der gewünschte Wert, den ein Regelungssystem einzuhalten versucht"
+        },
+        "it": {
+          "name": "valore di riferimento",
+          "description": "il valore desiderato che un sistema di controllo cerca di mantenere"
+        },
+        "fr": {
+          "name": "valeur de consigne",
+          "description": "la valeur souhaitée qu'un système de commande cherche à maintenir"
+        },
+        "es": {
+          "name": "punto de consigna",
+          "description": "el valor deseado que un sistema de control intenta mantener"
+        },
+        "zh": {
+          "name": "设定值",
+          "description": "控制系统力图维持的期望值"
+        },
+        "ar": {
+          "name": "نقطة الضبط",
+          "description": "القيمة المرغوبة التي يسعى نظام التحكم إلى الحفاظ عليها"
+        }
+      }
     },
     {
       "name": "efficiency",
@@ -785,10 +2033,50 @@
       ]
     },
     {
-      "name": "mechanical"
+      "name": "mechanical",
+      "translations": {
+        "de": {
+          "name": "mechanisch"
+        },
+        "it": {
+          "name": "meccanico"
+        },
+        "fr": {
+          "name": "mécanique (adjectif)"
+        },
+        "es": {
+          "name": "mecánico"
+        },
+        "zh": {
+          "name": "机械"
+        },
+        "ar": {
+          "name": "ميكانيكي (هندسة)"
+        }
+      }
     },
     {
-      "name": "electrical"
+      "name": "electrical",
+      "translations": {
+        "de": {
+          "name": "elektrotechnisch"
+        },
+        "it": {
+          "name": "elettrotecnico"
+        },
+        "fr": {
+          "name": "électrotechnique"
+        },
+        "es": {
+          "name": "electrotécnico"
+        },
+        "zh": {
+          "name": "电气"
+        },
+        "ar": {
+          "name": "كهربي"
+        }
+      }
     },
     {
       "name": "civil"
@@ -804,31 +2092,177 @@
     },
     {
       "name": "stress",
-      "description": "the internal force per unit area that acts within a body under load; in psychology also the feeling of strain and pressure of a person, which is the qualifier triple stress (psychology)"
+      "description": "the internal force per unit area that acts within a body under load; in psychology also the feeling of strain and pressure of a person, which is the qualifier triple stress (psychology)",
+      "translations": {
+        "de": {
+          "name": "Spannung (Mechanik)",
+          "description": "die innere Kraft je Flächeneinheit, die in einem belasteten Körper wirkt; in der Psychologie auch das Gefühl von Belastung und Druck eines Menschen, das ist das qualifizierende Tripel „Stress (Psychologie)“"
+        },
+        "it": {
+          "name": "tensione (meccanica)",
+          "description": "la forza interna per unità di area che agisce all'interno di un corpo sotto carico; in psicologia anche la sensazione di tensione e pressione di una persona, che è la tripla qualificante «stress (psicologia)»"
+        },
+        "fr": {
+          "name": "contrainte",
+          "description": "la force interne par unité de surface qui agit à l'intérieur d'un corps sous charge ; en psychologie aussi le sentiment de tension et de pression d'une personne, qui est le triplet qualificatif « stress (psychologie) »"
+        },
+        "es": {
+          "name": "esfuerzo (mecánica)",
+          "description": "la fuerza interna por unidad de área que actúa dentro de un cuerpo sometido a carga; en psicología también la sensación de tensión y presión de una persona, que es el triple calificador «estrés (psicología)»"
+        },
+        "zh": {
+          "name": "应力",
+          "description": "受载物体内部单位面积上作用的内力；在心理学中也指人的紧张和压力感，即限定三元组“压力（心理学）”"
+        },
+        "ar": {
+          "name": "إجهاد",
+          "description": "القوة الداخلية لكل وحدة مساحة التي تؤثر داخل جسم واقع تحت حمل؛ وفي علم النفس أيضًا شعور الشخص بالتوتر والضغط، وهو الثلاثية المقيِّدة «إجهاد (علم النفس)»"
+        }
+      }
     },
     {
       "name": "yield"
     },
     {
-      "name": "strength"
+      "name": "strength",
+      "translations": {
+        "de": {
+          "name": "Festigkeit"
+        },
+        "it": {
+          "name": "resistenza meccanica"
+        },
+        "fr": {
+          "name": "résistance mécanique"
+        },
+        "es": {
+          "name": "resistencia mecánica"
+        },
+        "zh": {
+          "name": "强度（材料）"
+        },
+        "ar": {
+          "name": "مقاومة ميكانيكية"
+        }
+      }
     },
     {
-      "name": "tensile"
+      "name": "tensile",
+      "translations": {
+        "de": {
+          "name": "Zug (Mechanik)"
+        },
+        "it": {
+          "name": "trazione"
+        },
+        "fr": {
+          "name": "traction"
+        },
+        "es": {
+          "name": "tracción"
+        },
+        "zh": {
+          "name": "拉伸"
+        },
+        "ar": {
+          "name": "شد"
+        }
+      }
     },
     {
       "name": "ultimate"
     },
     {
-      "name": "shear"
+      "name": "shear",
+      "translations": {
+        "de": {
+          "name": "Scherung"
+        },
+        "it": {
+          "name": "taglio (meccanica)"
+        },
+        "fr": {
+          "name": "cisaillement"
+        },
+        "es": {
+          "name": "cizalladura"
+        },
+        "zh": {
+          "name": "剪切"
+        },
+        "ar": {
+          "name": "قص"
+        }
+      }
     },
     {
-      "name": "modulus"
+      "name": "modulus",
+      "translations": {
+        "de": {
+          "name": "Modul"
+        },
+        "it": {
+          "name": "modulo"
+        },
+        "fr": {
+          "name": "module"
+        },
+        "es": {
+          "name": "módulo"
+        },
+        "zh": {
+          "name": "模量"
+        },
+        "ar": {
+          "name": "معامل (ميكانيكا)"
+        }
+      }
     },
     {
-      "name": "Young's"
+      "name": "Young's",
+      "translations": {
+        "de": {
+          "name": "Young"
+        },
+        "it": {
+          "name": "di Young"
+        },
+        "fr": {
+          "name": "de Young"
+        },
+        "es": {
+          "name": "de Young"
+        },
+        "zh": {
+          "name": "杨氏"
+        },
+        "ar": {
+          "name": "يونغ"
+        }
+      }
     },
     {
-      "name": "Poisson's"
+      "name": "Poisson's",
+      "translations": {
+        "de": {
+          "name": "Poisson"
+        },
+        "it": {
+          "name": "di Poisson"
+        },
+        "fr": {
+          "name": "de Poisson"
+        },
+        "es": {
+          "name": "de Poisson"
+        },
+        "zh": {
+          "name": "泊松"
+        },
+        "ar": {
+          "name": "بواسون"
+        }
+      }
     },
     {
       "name": "ratio"
@@ -843,7 +2277,27 @@
       "name": "current"
     },
     {
-      "name": "alternating"
+      "name": "alternating",
+      "translations": {
+        "de": {
+          "name": "wechselnd"
+        },
+        "it": {
+          "name": "alternato"
+        },
+        "fr": {
+          "name": "alternatif"
+        },
+        "es": {
+          "name": "alterno"
+        },
+        "zh": {
+          "name": "交变"
+        },
+        "ar": {
+          "name": "متناوب"
+        }
+      }
     },
     {
       "name": "direct"
@@ -855,13 +2309,73 @@
       "name": "structural"
     },
     {
-      "name": "load"
+      "name": "load",
+      "translations": {
+        "de": {
+          "name": "Last (Mechanik)"
+        },
+        "it": {
+          "name": "carico (meccanica)"
+        },
+        "fr": {
+          "name": "charge (mécanique)"
+        },
+        "es": {
+          "name": "carga (mecánica)"
+        },
+        "zh": {
+          "name": "荷载"
+        },
+        "ar": {
+          "name": "حمل"
+        }
+      }
     },
     {
-      "name": "reinforced"
+      "name": "reinforced",
+      "translations": {
+        "de": {
+          "name": "bewehrt"
+        },
+        "it": {
+          "name": "armato"
+        },
+        "fr": {
+          "name": "armé"
+        },
+        "es": {
+          "name": "armado"
+        },
+        "zh": {
+          "name": "配筋"
+        },
+        "ar": {
+          "name": "مسلح"
+        }
+      }
     },
     {
-      "name": "bending"
+      "name": "bending",
+      "translations": {
+        "de": {
+          "name": "Biegung"
+        },
+        "it": {
+          "name": "flessione"
+        },
+        "fr": {
+          "name": "flexion"
+        },
+        "es": {
+          "name": "flexión"
+        },
+        "zh": {
+          "name": "弯曲"
+        },
+        "ar": {
+          "name": "انحناء"
+        }
+      }
     },
     {
       "name": "moment"
@@ -873,7 +2387,27 @@
       "name": "heat"
     },
     {
-      "name": "exchanger"
+      "name": "exchanger",
+      "translations": {
+        "de": {
+          "name": "Tauscher"
+        },
+        "it": {
+          "name": "scambiatore"
+        },
+        "fr": {
+          "name": "échangeur"
+        },
+        "es": {
+          "name": "intercambiador"
+        },
+        "zh": {
+          "name": "交换器"
+        },
+        "ar": {
+          "name": "مبادل"
+        }
+      }
     },
     {
       "name": "fluid"
@@ -882,22 +2416,102 @@
       "name": "flow"
     },
     {
-      "name": "Reynolds"
+      "name": "Reynolds",
+      "translations": {
+        "de": {
+          "name": "Reynolds"
+        },
+        "it": {
+          "name": "Reynolds"
+        },
+        "fr": {
+          "name": "Reynolds"
+        },
+        "es": {
+          "name": "Reynolds"
+        },
+        "zh": {
+          "name": "雷诺"
+        },
+        "ar": {
+          "name": "رينولدز"
+        }
+      }
     },
     {
       "name": "number"
     },
     {
-      "name": "laminar"
+      "name": "laminar",
+      "translations": {
+        "de": {
+          "name": "laminar"
+        },
+        "it": {
+          "name": "laminare"
+        },
+        "fr": {
+          "name": "laminaire"
+        },
+        "es": {
+          "name": "laminar"
+        },
+        "zh": {
+          "name": "层流的"
+        },
+        "ar": {
+          "name": "صفائحي"
+        }
+      }
     },
     {
-      "name": "turbulent"
+      "name": "turbulent",
+      "translations": {
+        "de": {
+          "name": "turbulent"
+        },
+        "it": {
+          "name": "turbolento"
+        },
+        "fr": {
+          "name": "turbulent"
+        },
+        "es": {
+          "name": "turbulento"
+        },
+        "zh": {
+          "name": "湍流的"
+        },
+        "ar": {
+          "name": "مضطرب"
+        }
+      }
     },
     {
       "name": "rate"
     },
     {
-      "name": "composite"
+      "name": "composite",
+      "translations": {
+        "de": {
+          "name": "Verbund"
+        },
+        "it": {
+          "name": "composito"
+        },
+        "fr": {
+          "name": "composite"
+        },
+        "es": {
+          "name": "compósito"
+        },
+        "zh": {
+          "name": "复合"
+        },
+        "ar": {
+          "name": "متراكب"
+        }
+      }
     },
     {
       "name": "material"
@@ -914,10 +2528,56 @@
           "name": "Q43533",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kristall",
+          "description": "fester Stoff, dessen Atome, Moleküle oder Ionen in einem geordneten Gitter angeordnet sind, das sich in alle drei Raumrichtungen erstreckt"
+        },
+        "it": {
+          "name": "cristallo",
+          "description": "materiale solido i cui atomi, molecole o ioni costituenti sono disposti in un reticolo ordinato che si estende in tutte e tre le dimensioni spaziali"
+        },
+        "fr": {
+          "name": "cristal",
+          "description": "matériau solide dont les atomes, molécules ou ions constitutifs sont disposés selon un réseau ordonné qui s'étend dans les trois dimensions de l'espace"
+        },
+        "es": {
+          "name": "cristal",
+          "description": "material sólido cuyos átomos, moléculas o iones constituyentes están dispuestos en una red ordenada que se extiende en las tres dimensiones espaciales"
+        },
+        "zh": {
+          "name": "晶体",
+          "description": "组成原子、分子或离子在三个空间维度上按有序晶格排列的固体物质"
+        },
+        "ar": {
+          "name": "بلورة",
+          "description": "مادة صلبة تترتب ذراتها أو جزيئاتها أو أيوناتها المكوِّنة في شبكة منتظمة تمتد في الأبعاد المكانية الثلاثة"
+        }
+      }
     },
     {
-      "name": "structure"
+      "name": "structure",
+      "translations": {
+        "de": {
+          "name": "Struktur"
+        },
+        "it": {
+          "name": "struttura"
+        },
+        "fr": {
+          "name": "structure"
+        },
+        "es": {
+          "name": "estructura"
+        },
+        "zh": {
+          "name": "结构"
+        },
+        "ar": {
+          "name": "بنية"
+        }
+      }
     },
     {
       "name": "system"
@@ -929,10 +2589,50 @@
       "name": "function"
     },
     {
-      "name": "PID"
+      "name": "PID",
+      "translations": {
+        "de": {
+          "name": "PID"
+        },
+        "it": {
+          "name": "PID"
+        },
+        "fr": {
+          "name": "PID"
+        },
+        "es": {
+          "name": "PID"
+        },
+        "zh": {
+          "name": "PID"
+        },
+        "ar": {
+          "name": "PID"
+        }
+      }
     },
     {
-      "name": "controller"
+      "name": "controller",
+      "translations": {
+        "de": {
+          "name": "Regler"
+        },
+        "it": {
+          "name": "regolatore"
+        },
+        "fr": {
+          "name": "régulateur"
+        },
+        "es": {
+          "name": "regulador"
+        },
+        "zh": {
+          "name": "控制器"
+        },
+        "ar": {
+          "name": "متحكم"
+        }
+      }
     },
     {
       "name": "standard"
@@ -952,7 +2652,33 @@
           "name": "Q3230",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Atmosphäre",
+          "description": "Gashülle, die die Erde umgibt"
+        },
+        "it": {
+          "name": "atmosfera",
+          "description": "strato di gas che circonda la Terra"
+        },
+        "fr": {
+          "name": "atmosphère",
+          "description": "couche de gaz entourant la Terre"
+        },
+        "es": {
+          "name": "atmósfera",
+          "description": "capa de gas que rodea la Tierra"
+        },
+        "zh": {
+          "name": "大气层",
+          "description": "环绕地球的气体层"
+        },
+        "ar": {
+          "name": "غلاف جوي",
+          "description": "طبقة الغازات المحيطة بالأرض"
+        }
+      }
     },
     {
       "name": "voltage"
@@ -992,7 +2718,33 @@
           "name": "Q101333",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Maschinenbau",
+          "description": "der Zweig des Ingenieurwesens, der sich mit dem Entwurf und der Analyse mechanischer Systeme, Kräfte und Bewegungen befasst"
+        },
+        "it": {
+          "name": "ingegneria meccanica",
+          "description": "il ramo dell'ingegneria che si occupa della progettazione e dell'analisi di sistemi meccanici, forze e moto"
+        },
+        "fr": {
+          "name": "génie mécanique",
+          "description": "la branche de l'ingénierie qui traite de la conception et de l'analyse de systèmes mécaniques, des forces et du mouvement"
+        },
+        "es": {
+          "name": "ingeniería mecánica",
+          "description": "la rama de la ingeniería que se ocupa del diseño y el análisis de sistemas mecánicos, fuerzas y movimiento"
+        },
+        "zh": {
+          "name": "机械工程",
+          "description": "工程学中研究机械系统、力和运动的设计与分析的分支"
+        },
+        "ar": {
+          "name": "هندسة ميكانيكية",
+          "description": "فرع الهندسة الذي يتناول تصميم الأنظمة الميكانيكية والقوى والحركة وتحليلها"
+        }
+      }
     },
     {
       "name": "electrical engineering",
@@ -1009,7 +2761,33 @@
           "name": "Q43035",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Elektrotechnik",
+          "description": "der Zweig des Ingenieurwesens, der sich mit der Erforschung und Anwendung von Elektrizität, Elektronik und Elektromagnetismus befasst"
+        },
+        "it": {
+          "name": "ingegneria elettrica",
+          "description": "il ramo dell'ingegneria che si occupa dello studio e dell'applicazione dell'elettricità, dell'elettronica e dell'elettromagnetismo"
+        },
+        "fr": {
+          "name": "génie électrique",
+          "description": "la branche de l'ingénierie qui traite de l'étude et de l'application de l'électricité, de l'électronique et de l'électromagnétisme"
+        },
+        "es": {
+          "name": "ingeniería eléctrica",
+          "description": "la rama de la ingeniería que se ocupa del estudio y la aplicación de la electricidad, la electrónica y el electromagnetismo"
+        },
+        "zh": {
+          "name": "电气工程",
+          "description": "工程学中研究电、电子学和电磁学及其应用的分支"
+        },
+        "ar": {
+          "name": "هندسة كهربائية",
+          "description": "فرع الهندسة الذي يتناول دراسة الكهرباء والإلكترونيات والكهرومغناطيسية وتطبيقها"
+        }
+      }
     },
     {
       "name": "civil engineering",
@@ -1026,7 +2804,33 @@
           "name": "Q77590",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Bauingenieurwesen",
+          "description": "der Zweig des Ingenieurwesens, der sich mit dem Entwurf und dem Bau von Bauwerken und Infrastruktur befasst"
+        },
+        "it": {
+          "name": "ingegneria civile",
+          "description": "il ramo dell'ingegneria che si occupa della progettazione e della costruzione di strutture e infrastrutture"
+        },
+        "fr": {
+          "name": "génie civil",
+          "description": "la branche de l'ingénierie qui traite de la conception et de la construction d'ouvrages et d'infrastructures"
+        },
+        "es": {
+          "name": "ingeniería civil",
+          "description": "la rama de la ingeniería que se ocupa del diseño y la construcción de estructuras e infraestructuras"
+        },
+        "zh": {
+          "name": "土木工程",
+          "description": "工程学中研究结构物和基础设施的设计与建造的分支"
+        },
+        "ar": {
+          "name": "هندسة مدنية",
+          "description": "فرع الهندسة الذي يتناول تصميم المنشآت والبنية التحتية وتشييدها"
+        }
+      }
     },
     {
       "name": "chemical engineering",
@@ -1043,7 +2847,33 @@
           "name": "Q83588",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Chemieingenieurwesen",
+          "description": "der Zweig des Ingenieurwesens, der sich mit der Anwendung von Chemie und Physik auf industrielle Prozesse befasst"
+        },
+        "it": {
+          "name": "ingegneria chimica",
+          "description": "il ramo dell'ingegneria che si occupa dell'applicazione della chimica e della fisica ai processi industriali"
+        },
+        "fr": {
+          "name": "génie chimique",
+          "description": "la branche de l'ingénierie qui traite de l'application de la chimie et de la physique aux procédés industriels"
+        },
+        "es": {
+          "name": "ingeniería química",
+          "description": "la rama de la ingeniería que se ocupa de la aplicación de la química y la física a los procesos industriales"
+        },
+        "zh": {
+          "name": "化学工程",
+          "description": "工程学中研究将化学和物理学应用于工业过程的分支"
+        },
+        "ar": {
+          "name": "هندسة كيميائية",
+          "description": "فرع الهندسة الذي يتناول تطبيق الكيمياء والفيزياء على العمليات الصناعية"
+        }
+      }
     },
     {
       "name": "materials engineering",
@@ -1060,7 +2890,33 @@
           "name": "Q228736",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Werkstofftechnik",
+          "description": "der Zweig des Ingenieurwesens, der sich mit den Eigenschaften, der Verarbeitung und der Auswahl von Werkstoffen befasst"
+        },
+        "it": {
+          "name": "ingegneria dei materiali",
+          "description": "il ramo dell'ingegneria che si occupa delle proprietà, della lavorazione e della scelta dei materiali"
+        },
+        "fr": {
+          "name": "génie des matériaux",
+          "description": "la branche de l'ingénierie qui traite des propriétés, de la mise en œuvre et du choix des matériaux"
+        },
+        "es": {
+          "name": "ingeniería de materiales",
+          "description": "la rama de la ingeniería que se ocupa de las propiedades, el procesamiento y la selección de los materiales"
+        },
+        "zh": {
+          "name": "材料工程",
+          "description": "工程学中研究材料的性能、加工和选用的分支"
+        },
+        "ar": {
+          "name": "هندسة المواد",
+          "description": "فرع الهندسة الذي يتناول خواص المواد ومعالجتها واختيارها"
+        }
+      }
     },
     {
       "name": "control engineering",
@@ -1077,7 +2933,33 @@
           "name": "Q4917288",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Regelungstechnik",
+          "description": "der Zweig des Ingenieurwesens, der sich mit dem Entwurf von Systemen befasst, die das Verhalten anderer Systeme regeln"
+        },
+        "it": {
+          "name": "ingegneria dei controlli",
+          "description": "il ramo dell'ingegneria che si occupa della progettazione di sistemi che regolano il comportamento di altri sistemi"
+        },
+        "fr": {
+          "name": "automatique (discipline)",
+          "description": "la branche de l'ingénierie qui traite de la conception de systèmes régulant le comportement d'autres systèmes"
+        },
+        "es": {
+          "name": "ingeniería de control",
+          "description": "la rama de la ingeniería que se ocupa del diseño de sistemas que regulan el comportamiento de otros sistemas"
+        },
+        "zh": {
+          "name": "控制工程",
+          "description": "工程学中研究设计调节其他系统行为的系统的分支"
+        },
+        "ar": {
+          "name": "هندسة التحكم",
+          "description": "فرع الهندسة الذي يتناول تصميم أنظمة تنظّم سلوك أنظمة أخرى"
+        }
+      }
     },
     {
       "name": "mechanical stress",
@@ -1094,7 +2976,33 @@
           "name": "Q206175",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "mechanische Spannung",
+          "description": "die innere Kraft je Flächeneinheit in einem verformbaren Körper"
+        },
+        "it": {
+          "name": "tensione meccanica",
+          "description": "la forza interna per unità di area in un corpo deformabile"
+        },
+        "fr": {
+          "name": "contrainte mécanique",
+          "description": "la force interne par unité de surface dans un corps déformable"
+        },
+        "es": {
+          "name": "esfuerzo mecánico",
+          "description": "la fuerza interna por unidad de área en un cuerpo deformable"
+        },
+        "zh": {
+          "name": "机械应力",
+          "description": "可变形物体内部单位面积上的内力"
+        },
+        "ar": {
+          "name": "إجهاد ميكانيكي",
+          "description": "القوة الداخلية لكل وحدة مساحة داخل جسم قابل للتشوه"
+        }
+      }
     },
     {
       "name": "yield strength",
@@ -1111,7 +3019,33 @@
           "name": "Q899301",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Streckgrenze",
+          "description": "die Spannung, bei der sich ein Werkstoff plastisch zu verformen beginnt"
+        },
+        "it": {
+          "name": "limite di snervamento",
+          "description": "la tensione alla quale un materiale inizia a deformarsi plasticamente"
+        },
+        "fr": {
+          "name": "limite d'élasticité",
+          "description": "la contrainte à partir de laquelle un matériau commence à se déformer plastiquement"
+        },
+        "es": {
+          "name": "límite de fluencia",
+          "description": "el esfuerzo al que un material comienza a deformarse plásticamente"
+        },
+        "zh": {
+          "name": "屈服强度",
+          "description": "材料开始发生塑性变形时的应力"
+        },
+        "ar": {
+          "name": "مقاومة الخضوع",
+          "description": "الإجهاد الذي تبدأ عنده المادة بالتشوه اللدن"
+        }
+      }
     },
     {
       "name": "tensile strength",
@@ -1128,7 +3062,33 @@
           "name": "Q76005",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Zugfestigkeit",
+          "description": "die höchste Zugspannung, die ein Werkstoff aushält"
+        },
+        "it": {
+          "name": "resistenza a trazione",
+          "description": "la massima tensione di trazione che un materiale può sopportare"
+        },
+        "fr": {
+          "name": "résistance à la traction",
+          "description": "la contrainte de traction maximale qu'un matériau peut supporter"
+        },
+        "es": {
+          "name": "resistencia a la tracción",
+          "description": "el esfuerzo de tracción máximo que un material puede soportar"
+        },
+        "zh": {
+          "name": "抗拉强度",
+          "description": "材料能承受的最大拉应力"
+        },
+        "ar": {
+          "name": "مقاومة الشد",
+          "description": "أقصى إجهاد شد تستطيع المادة تحمّله"
+        }
+      }
     },
     {
       "name": "ultimate strength",
@@ -1145,7 +3105,33 @@
           "name": "Q76005",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Bruchfestigkeit",
+          "description": "die höchste Spannung, die ein Werkstoff vor dem Versagen aushält"
+        },
+        "it": {
+          "name": "resistenza ultima",
+          "description": "la tensione massima che un materiale può sopportare prima della rottura"
+        },
+        "fr": {
+          "name": "résistance ultime",
+          "description": "la contrainte maximale qu'un matériau peut supporter avant la rupture"
+        },
+        "es": {
+          "name": "resistencia última",
+          "description": "el esfuerzo máximo que un material puede soportar antes de fallar"
+        },
+        "zh": {
+          "name": "极限强度",
+          "description": "材料在破坏前能承受的最大应力"
+        },
+        "ar": {
+          "name": "مقاومة قصوى",
+          "description": "أقصى إجهاد تستطيع المادة تحمّله قبل الانهيار"
+        }
+      }
     },
     {
       "name": "shear stress",
@@ -1162,7 +3148,33 @@
           "name": "Q657936",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Schubspannung",
+          "description": "die Spannungskomponente parallel zu einem Querschnitt des Werkstoffs"
+        },
+        "it": {
+          "name": "tensione tangenziale",
+          "description": "la componente della tensione parallela a una sezione trasversale del materiale"
+        },
+        "fr": {
+          "name": "contrainte de cisaillement",
+          "description": "la composante de la contrainte parallèle à une section transversale du matériau"
+        },
+        "es": {
+          "name": "esfuerzo cortante",
+          "description": "la componente del esfuerzo paralela a una sección transversal del material"
+        },
+        "zh": {
+          "name": "切应力",
+          "description": "平行于材料横截面的应力分量"
+        },
+        "ar": {
+          "name": "إجهاد القص",
+          "description": "مركّبة الإجهاد الموازية لمقطع عرضي من المادة"
+        }
+      }
     },
     {
       "name": "Young's modulus",
@@ -1179,7 +3191,33 @@
           "name": "Q2091584",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Elastizitätsmodul",
+          "description": "das Verhältnis von Zugspannung zu Dehnung eines Werkstoffs"
+        },
+        "it": {
+          "name": "modulo di Young",
+          "description": "il rapporto tra la tensione di trazione e la deformazione di trazione di un materiale"
+        },
+        "fr": {
+          "name": "module de Young",
+          "description": "le rapport entre la contrainte de traction et la déformation de traction d'un matériau"
+        },
+        "es": {
+          "name": "módulo de Young",
+          "description": "la razón entre el esfuerzo de tracción y la deformación por tracción de un material"
+        },
+        "zh": {
+          "name": "杨氏模量",
+          "description": "材料的拉应力与拉应变之比"
+        },
+        "ar": {
+          "name": "معامل يونغ",
+          "description": "نسبة إجهاد الشد إلى انفعال الشد في مادة"
+        }
+      }
     },
     {
       "name": "shear modulus",
@@ -1196,7 +3234,33 @@
           "name": "Q461466",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Schubmodul",
+          "description": "das Verhältnis der Schubspannung zur Schubverzerrung"
+        },
+        "it": {
+          "name": "modulo di taglio",
+          "description": "il rapporto tra la tensione tangenziale e la deformazione di taglio"
+        },
+        "fr": {
+          "name": "module de cisaillement",
+          "description": "le rapport entre la contrainte de cisaillement et la déformation de cisaillement"
+        },
+        "es": {
+          "name": "módulo de cizalladura",
+          "description": "la razón entre el esfuerzo cortante y la deformación por cizalladura"
+        },
+        "zh": {
+          "name": "剪切模量",
+          "description": "切应力与切应变之比"
+        },
+        "ar": {
+          "name": "معامل القص",
+          "description": "نسبة إجهاد القص إلى انفعال القص"
+        }
+      }
     },
     {
       "name": "Poisson's ratio",
@@ -1213,7 +3277,33 @@
           "name": "Q190453",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Poissonzahl",
+          "description": "das Verhältnis der Querdehnung zur Längsdehnung"
+        },
+        "it": {
+          "name": "coefficiente di Poisson",
+          "description": "il rapporto tra la deformazione trasversale e quella assiale"
+        },
+        "fr": {
+          "name": "coefficient de Poisson",
+          "description": "le rapport entre la déformation transversale et la déformation axiale"
+        },
+        "es": {
+          "name": "coeficiente de Poisson",
+          "description": "la razón entre la deformación transversal y la deformación axial"
+        },
+        "zh": {
+          "name": "泊松比",
+          "description": "横向应变与轴向应变之比"
+        },
+        "ar": {
+          "name": "نسبة بواسون",
+          "description": "نسبة الانفعال العرضي إلى الانفعال المحوري"
+        }
+      }
     },
     {
       "description": "the ratio of a material strength to the expected load",
@@ -1229,7 +3319,27 @@
           "name": "Q2034862",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "description": "das Verhältnis der Festigkeit eines Werkstoffs zur erwarteten Last"
+        },
+        "it": {
+          "description": "il rapporto tra la resistenza di un materiale e il carico previsto"
+        },
+        "fr": {
+          "description": "le rapport entre la résistance d'un matériau et la charge prévue"
+        },
+        "es": {
+          "description": "la razón entre la resistencia de un material y la carga prevista"
+        },
+        "zh": {
+          "description": "材料强度与预期荷载之比"
+        },
+        "ar": {
+          "description": "نسبة مقاومة المادة إلى الحمل المتوقع"
+        }
+      }
     },
     {
       "name": "alternating current",
@@ -1246,7 +3356,33 @@
           "name": "Q124164",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Wechselstrom",
+          "description": "ein elektrischer Strom, der periodisch seine Richtung umkehrt"
+        },
+        "it": {
+          "name": "corrente alternata",
+          "description": "una corrente elettrica che inverte periodicamente la direzione"
+        },
+        "fr": {
+          "name": "courant alternatif",
+          "description": "un courant électrique qui change périodiquement de sens"
+        },
+        "es": {
+          "name": "corriente alterna",
+          "description": "una corriente eléctrica que invierte periódicamente su sentido"
+        },
+        "zh": {
+          "name": "交流电",
+          "description": "方向周期性反转的电流"
+        },
+        "ar": {
+          "name": "تيار متردد",
+          "description": "تيار كهربائي يعكس اتجاهه دوريًا"
+        }
+      }
     },
     {
       "name": "direct current",
@@ -1263,7 +3399,33 @@
           "name": "Q159241",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Gleichstrom",
+          "description": "ein elektrischer Strom, der in eine Richtung fließt"
+        },
+        "it": {
+          "name": "corrente continua",
+          "description": "una corrente elettrica che scorre in una sola direzione"
+        },
+        "fr": {
+          "name": "courant continu",
+          "description": "un courant électrique qui circule dans un seul sens"
+        },
+        "es": {
+          "name": "corriente continua",
+          "description": "una corriente eléctrica que fluye en un solo sentido"
+        },
+        "zh": {
+          "name": "直流电",
+          "description": "沿一个方向流动的电流"
+        },
+        "ar": {
+          "name": "تيار مستمر",
+          "description": "تيار كهربائي يسري في اتجاه واحد"
+        }
+      }
     },
     {
       "name": "power factor",
@@ -1280,7 +3442,33 @@
           "name": "Q750454",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Leistungsfaktor",
+          "description": "das Verhältnis von Wirkleistung zu Scheinleistung in einem Stromkreis"
+        },
+        "it": {
+          "name": "fattore di potenza",
+          "description": "il rapporto tra potenza attiva e potenza apparente in un circuito"
+        },
+        "fr": {
+          "name": "facteur de puissance",
+          "description": "le rapport entre la puissance active et la puissance apparente dans un circuit"
+        },
+        "es": {
+          "name": "factor de potencia",
+          "description": "la razón entre la potencia activa y la potencia aparente en un circuito"
+        },
+        "zh": {
+          "name": "功率因数",
+          "description": "电路中有功功率与视在功率之比"
+        },
+        "ar": {
+          "name": "معامل القدرة",
+          "description": "نسبة القدرة الفعلية إلى القدرة الظاهرية في دائرة كهربائية"
+        }
+      }
     },
     {
       "name": "structural load",
@@ -1297,7 +3485,33 @@
           "name": "Q7964839",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Tragwerkslast",
+          "description": "eine Kraft oder andere Einwirkung auf ein Tragwerk"
+        },
+        "it": {
+          "name": "carico strutturale",
+          "description": "una forza o un'altra azione applicata a una struttura"
+        },
+        "fr": {
+          "name": "charge structurale",
+          "description": "une force ou une autre action appliquée à une structure"
+        },
+        "es": {
+          "name": "carga estructural",
+          "description": "una fuerza u otra acción aplicada a una estructura"
+        },
+        "zh": {
+          "name": "结构荷载",
+          "description": "作用在结构上的力或其他作用"
+        },
+        "ar": {
+          "name": "حمل إنشائي",
+          "description": "قوة أو تأثير آخر يُطبَّق على منشأ"
+        }
+      }
     },
     {
       "name": "column (structure)",
@@ -1314,7 +3528,33 @@
           "name": "Q4817",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Säule (Tragwerk)",
+          "description": "ein senkrechtes Bauteil, das Drucklasten trägt; die Lesart als Tragwerksteil des mehrdeutigen Wortes „Säule“, angezeigt als „Säule“, wobei „Tragwerk“ nur im Tooltip erscheint"
+        },
+        "it": {
+          "name": "colonna (struttura)",
+          "description": "un elemento strutturale verticale che sostiene carichi di compressione; l'accezione strutturale della parola ambigua «colonna», visualizzata come «colonna», con «struttura» mostrato solo nel tooltip"
+        },
+        "fr": {
+          "name": "colonne (structure)",
+          "description": "un élément structurel vertical qui supporte des charges de compression ; le sens structurel du mot ambigu « colonne », affiché comme « colonne », « structure » n'apparaissant que dans l'infobulle"
+        },
+        "es": {
+          "name": "columna (estructura)",
+          "description": "un elemento estructural vertical que soporta cargas de compresión; la acepción estructural de la palabra ambigua «columna», mostrada como «columna» con «estructura» visible solo en el tooltip"
+        },
+        "zh": {
+          "name": "柱（结构）",
+          "description": "承受压力荷载的竖向结构构件；歧义词“柱”在结构上的含义，显示为“柱”，“结构”仅在工具提示中显示"
+        },
+        "ar": {
+          "name": "عمود (إنشاءات)",
+          "description": "عنصر إنشائي رأسي يحمل أحمال الضغط؛ القراءة الإنشائية للكلمة الملتبسة «عمود»، تُعرض بوصفها «عمود»، ولا يظهر «إنشاءات» إلا في تلميح الأداة"
+        }
+      }
     },
     {
       "name": "reinforced concrete",
@@ -1331,7 +3571,33 @@
           "name": "Q184190",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Stahlbeton",
+          "description": "Beton mit eingebettetem Stahl, der Zugkräfte aufnimmt"
+        },
+        "it": {
+          "name": "cemento armato",
+          "description": "calcestruzzo con acciaio annegato per resistere alla trazione"
+        },
+        "fr": {
+          "name": "béton armé",
+          "description": "béton avec de l'acier noyé pour résister à la traction"
+        },
+        "es": {
+          "name": "hormigón armado",
+          "description": "hormigón con acero embebido para resistir la tracción"
+        },
+        "zh": {
+          "name": "钢筋混凝土",
+          "description": "内嵌钢筋以承受拉力的混凝土"
+        },
+        "ar": {
+          "name": "خرسانة مسلحة",
+          "description": "خرسانة يُدمج فيها الصلب لمقاومة الشد"
+        }
+      }
     },
     {
       "name": "bending moment",
@@ -1348,7 +3614,33 @@
           "name": "Q857244",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Biegemoment",
+          "description": "das innere Moment, das einen Balken biegt"
+        },
+        "it": {
+          "name": "momento flettente",
+          "description": "il momento interno che fa flettere una trave"
+        },
+        "fr": {
+          "name": "moment fléchissant",
+          "description": "le moment interne qui fait fléchir une poutre"
+        },
+        "es": {
+          "name": "momento flector",
+          "description": "el momento interno que hace que una viga se flexione"
+        },
+        "zh": {
+          "name": "弯矩",
+          "description": "使梁弯曲的内力矩"
+        },
+        "ar": {
+          "name": "عزم الانحناء",
+          "description": "العزم الداخلي الذي يسبب انحناء الجائز"
+        }
+      }
     },
     {
       "name": "shear force",
@@ -1365,7 +3657,33 @@
           "name": "Q7492174",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Querkraft",
+          "description": "die innere Kraft, die parallel zu einem Querschnitt wirkt"
+        },
+        "it": {
+          "name": "forza di taglio",
+          "description": "la forza interna che agisce parallelamente a una sezione trasversale"
+        },
+        "fr": {
+          "name": "effort tranchant",
+          "description": "la force interne qui agit parallèlement à une section transversale"
+        },
+        "es": {
+          "name": "fuerza cortante",
+          "description": "la fuerza interna que actúa paralelamente a una sección transversal"
+        },
+        "zh": {
+          "name": "剪力",
+          "description": "平行于横截面作用的内力"
+        },
+        "ar": {
+          "name": "قوة القص",
+          "description": "القوة الداخلية المؤثرة موازيةً لمقطع عرضي"
+        }
+      }
     },
     {
       "name": "heat exchanger",
@@ -1382,7 +3700,33 @@
           "name": "Q189124",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Wärmetauscher",
+          "description": "ein Apparat, der Wärme zwischen Fluiden überträgt"
+        },
+        "it": {
+          "name": "scambiatore di calore",
+          "description": "un dispositivo che trasferisce calore tra fluidi"
+        },
+        "fr": {
+          "name": "échangeur de chaleur",
+          "description": "un appareil qui transfère de la chaleur entre des fluides"
+        },
+        "es": {
+          "name": "intercambiador de calor",
+          "description": "un dispositivo que transfiere calor entre fluidos"
+        },
+        "zh": {
+          "name": "换热器",
+          "description": "在流体之间传递热量的设备"
+        },
+        "ar": {
+          "name": "مبادل حراري",
+          "description": "جهاز ينقل الحرارة بين الموائع"
+        }
+      }
     },
     {
       "name": "fluid flow",
@@ -1399,7 +3743,33 @@
           "name": "Q216320",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Fluidströmung",
+          "description": "die Bewegung einer Flüssigkeit oder eines Gases"
+        },
+        "it": {
+          "name": "flusso di fluido",
+          "description": "il movimento di un liquido o di un gas"
+        },
+        "fr": {
+          "name": "écoulement de fluide",
+          "description": "le mouvement d'un liquide ou d'un gaz"
+        },
+        "es": {
+          "name": "flujo de fluido",
+          "description": "el movimiento de un líquido o un gas"
+        },
+        "zh": {
+          "name": "流体运动",
+          "description": "液体或气体的运动"
+        },
+        "ar": {
+          "name": "تدفق الموائع",
+          "description": "حركة سائل أو غاز"
+        }
+      }
     },
     {
       "name": "Reynolds number",
@@ -1416,7 +3786,33 @@
           "name": "Q178932",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Reynolds-Zahl",
+          "description": "eine dimensionslose Zahl, die Strömungsformen vorhersagt"
+        },
+        "it": {
+          "name": "numero di Reynolds",
+          "description": "un numero adimensionale che prevede il regime di flusso"
+        },
+        "fr": {
+          "name": "nombre de Reynolds",
+          "description": "un nombre sans dimension qui prédit les régimes d'écoulement"
+        },
+        "es": {
+          "name": "número de Reynolds",
+          "description": "un número adimensional que predice los patrones de flujo"
+        },
+        "zh": {
+          "name": "雷诺数",
+          "description": "预测流动形态的无量纲数"
+        },
+        "ar": {
+          "name": "عدد رينولدز",
+          "description": "عدد عديم الأبعاد يتنبأ بأنماط التدفق"
+        }
+      }
     },
     {
       "name": "laminar flow",
@@ -1433,7 +3829,33 @@
           "name": "Q189452",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "laminare Strömung",
+          "description": "gleichmäßige Strömung eines Fluids in parallelen Schichten"
+        },
+        "it": {
+          "name": "flusso laminare",
+          "description": "flusso regolare di un fluido in strati paralleli"
+        },
+        "fr": {
+          "name": "écoulement laminaire",
+          "description": "écoulement régulier d'un fluide en couches parallèles"
+        },
+        "es": {
+          "name": "flujo laminar",
+          "description": "flujo uniforme de un fluido en capas paralelas"
+        },
+        "zh": {
+          "name": "层流",
+          "description": "流体分层平行的平稳流动"
+        },
+        "ar": {
+          "name": "تدفق صفائحي",
+          "description": "تدفق منتظم لمائع في طبقات متوازية"
+        }
+      }
     },
     {
       "name": "turbulent flow",
@@ -1450,7 +3872,33 @@
           "name": "Q190132",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "turbulente Strömung",
+          "description": "chaotische Strömung eines Fluids mit Durchmischung und Wirbeln"
+        },
+        "it": {
+          "name": "flusso turbolento",
+          "description": "flusso caotico di un fluido con mescolamento e vortici"
+        },
+        "fr": {
+          "name": "écoulement turbulent",
+          "description": "écoulement chaotique d'un fluide avec mélange et tourbillons"
+        },
+        "es": {
+          "name": "flujo turbulento",
+          "description": "flujo caótico de un fluido con mezcla y remolinos"
+        },
+        "zh": {
+          "name": "湍流",
+          "description": "伴有混合和涡旋的混乱流体流动"
+        },
+        "ar": {
+          "name": "تدفق مضطرب",
+          "description": "تدفق فوضوي لمائع مع اختلاط ودوامات"
+        }
+      }
     },
     {
       "name": "flow rate",
@@ -1484,7 +3932,33 @@
           "name": "Q181790",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Verbundwerkstoff",
+          "description": "ein Werkstoff, der aus zwei oder mehr Ausgangsmaterialien besteht"
+        },
+        "it": {
+          "name": "materiale composito",
+          "description": "un materiale composto da due o più materiali costituenti"
+        },
+        "fr": {
+          "name": "matériau composite",
+          "description": "un matériau constitué de deux matériaux constitutifs ou plus"
+        },
+        "es": {
+          "name": "material compuesto",
+          "description": "un material formado por dos o más materiales constituyentes"
+        },
+        "zh": {
+          "name": "复合材料",
+          "description": "由两种或多种组分材料制成的材料"
+        },
+        "ar": {
+          "name": "مادة مركبة",
+          "description": "مادة مصنوعة من مادتين مكونتين أو أكثر"
+        }
+      }
     },
     {
       "name": "crystal structure",
@@ -1501,7 +3975,33 @@
           "name": "Q895901",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kristallstruktur",
+          "description": "die geordnete Anordnung der Atome in einem kristallinen Material"
+        },
+        "it": {
+          "name": "struttura cristallina",
+          "description": "la disposizione ordinata degli atomi in un materiale cristallino"
+        },
+        "fr": {
+          "name": "structure cristalline",
+          "description": "l'arrangement ordonné des atomes dans un matériau cristallin"
+        },
+        "es": {
+          "name": "estructura cristalina",
+          "description": "la disposición ordenada de los átomos en un material cristalino"
+        },
+        "zh": {
+          "name": "晶体结构",
+          "description": "晶态材料中原子的有序排列"
+        },
+        "ar": {
+          "name": "بنية بلورية",
+          "description": "الترتيب المنتظم للذرات في مادة بلورية"
+        }
+      }
     },
     {
       "name": "control system",
@@ -1518,7 +4018,33 @@
           "name": "Q959968",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Regelungssystem",
+          "description": "ein System, das das Verhalten anderer Systeme steuert"
+        },
+        "it": {
+          "name": "sistema di controllo",
+          "description": "un sistema che gestisce il comportamento di altri sistemi"
+        },
+        "fr": {
+          "name": "système de commande",
+          "description": "un système qui gère le comportement d'autres systèmes"
+        },
+        "es": {
+          "name": "sistema de control",
+          "description": "un sistema que gestiona el comportamiento de otros sistemas"
+        },
+        "zh": {
+          "name": "控制系统",
+          "description": "管理其他系统行为的系统"
+        },
+        "ar": {
+          "name": "نظام تحكم",
+          "description": "نظام يدير سلوك أنظمة أخرى"
+        }
+      }
     },
     {
       "name": "transfer function",
@@ -1535,7 +4061,33 @@
           "name": "Q334269",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Übertragungsfunktion",
+          "description": "das Verhältnis von Ausgang zu Eingang eines Systems im Frequenzbereich"
+        },
+        "it": {
+          "name": "funzione di trasferimento",
+          "description": "il rapporto tra uscita e ingresso di un sistema nel dominio della frequenza"
+        },
+        "fr": {
+          "name": "fonction de transfert",
+          "description": "le rapport entre la sortie et l'entrée d'un système dans le domaine fréquentiel"
+        },
+        "es": {
+          "name": "función de transferencia",
+          "description": "la razón entre la salida y la entrada de un sistema en el dominio de la frecuencia"
+        },
+        "zh": {
+          "name": "传递函数",
+          "description": "系统在频域中输出与输入之比"
+        },
+        "ar": {
+          "name": "دالة التحويل",
+          "description": "نسبة خرج النظام إلى دخله في المجال الترددي"
+        }
+      }
     },
     {
       "name": "PID controller",
@@ -1552,7 +4104,33 @@
           "name": "Q716829",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "PID-Regler",
+          "description": "ein Regelkreis mit proportionalem, integralem und differenzierendem Anteil"
+        },
+        "it": {
+          "name": "regolatore PID",
+          "description": "un anello di controllo che usa termini proporzionale, integrale e derivativo"
+        },
+        "fr": {
+          "name": "régulateur PID",
+          "description": "une boucle de régulation utilisant des termes proportionnel, intégral et dérivé"
+        },
+        "es": {
+          "name": "controlador PID",
+          "description": "un lazo de control que usa términos proporcional, integral y derivativo"
+        },
+        "zh": {
+          "name": "PID控制器",
+          "description": "使用比例、积分和微分项的控制回路"
+        },
+        "ar": {
+          "name": "متحكم PID",
+          "description": "حلقة تحكم تستخدم حدودًا تناسبية وتكاملية وتفاضلية"
+        }
+      }
     },
     {
       "name": "standard gravity",
@@ -1566,7 +4144,33 @@
       "description": "the standard reference air pressure, 101325 pascal",
       "from": "atmosphere",
       "verb": "kind of",
-      "to": "standard"
+      "to": "standard",
+      "translations": {
+        "de": {
+          "name": "physikalische Atmosphäre",
+          "description": "der genormte Bezugsluftdruck, 101325 Pascal"
+        },
+        "it": {
+          "name": "atmosfera standard",
+          "description": "la pressione dell'aria di riferimento normalizzata, 101325 pascal"
+        },
+        "fr": {
+          "name": "atmosphère normale",
+          "description": "la pression de l'air de référence normalisée, 101325 pascals"
+        },
+        "es": {
+          "name": "atmósfera estándar",
+          "description": "la presión del aire de referencia normalizada, 101325 pascales"
+        },
+        "zh": {
+          "name": "标准大气压",
+          "description": "标准参考气压，101325帕斯卡"
+        },
+        "ar": {
+          "name": "ضغط جوي معياري",
+          "description": "ضغط الهواء المرجعي المعياري، 101325 باسكال"
+        }
+      }
     },
     {
       "from": "engineering",
@@ -2030,35 +4634,165 @@
       "description": "the internal force per unit of area in a loaded material, e.g. in pascal, which decides whether a part deforms or breaks",
       "expression": "\"mechanical stress\" = \"force\" / \"area\"",
       "latex": "\\sigma = \\frac{F}{A}",
-      "assigned_word": "mechanical stress"
+      "assigned_word": "mechanical stress",
+      "translations": {
+        "de": {
+          "name": "Definition der mechanischen Spannung",
+          "description": "die innere Kraft je Flächeneinheit in einem belasteten Werkstoff, z. B. in Pascal, die entscheidet, ob sich ein Bauteil verformt oder bricht"
+        },
+        "it": {
+          "name": "definizione della tensione meccanica",
+          "description": "la forza interna per unità di area in un materiale sollecitato, ad esempio in pascal, che decide se un componente si deforma o si rompe"
+        },
+        "fr": {
+          "name": "définition de la contrainte mécanique",
+          "description": "la force interne par unité de surface dans un matériau chargé, p. ex. en pascals, qui décide si une pièce se déforme ou se rompt"
+        },
+        "es": {
+          "name": "definición del esfuerzo mecánico",
+          "description": "la fuerza interna por unidad de área en un material cargado, p. ej. en pascales, que decide si una pieza se deforma o se rompe"
+        },
+        "zh": {
+          "name": "机械应力的定义",
+          "description": "受载材料中单位面积上的内力，例如以帕斯卡计，它决定零件是变形还是断裂"
+        },
+        "ar": {
+          "name": "تعريف الإجهاد الميكانيكي",
+          "description": "القوة الداخلية لكل وحدة مساحة في مادة محمّلة، مثلًا بالباسكال، وهي التي تحدد ما إذا كان الجزء يتشوه أو ينكسر"
+        }
+      }
     },
     {
       "name": "definition of Young's modulus",
       "description": "the stiffness of a material, the stress needed per unit of relative elongation in the elastic range, e.g. about 200 gigapascal for steel",
       "expression": "\"Young's modulus\" = \"mechanical stress\" / \"strain\"",
       "latex": "E = \\frac{\\sigma}{\\varepsilon}",
-      "assigned_word": "Young's modulus"
+      "assigned_word": "Young's modulus",
+      "translations": {
+        "de": {
+          "name": "Definition des Elastizitätsmoduls",
+          "description": "die Steifigkeit eines Werkstoffs, die Spannung, die je Einheit der relativen Dehnung im elastischen Bereich nötig ist, z. B. etwa 200 Gigapascal für Stahl"
+        },
+        "it": {
+          "name": "definizione del modulo di Young",
+          "description": "la rigidezza di un materiale, la tensione necessaria per unità di allungamento relativo nel campo elastico, ad esempio circa 200 gigapascal per l'acciaio"
+        },
+        "fr": {
+          "name": "définition du module de Young",
+          "description": "la rigidité d'un matériau, la contrainte nécessaire par unité d'allongement relatif dans le domaine élastique, p. ex. environ 200 gigapascals pour l'acier"
+        },
+        "es": {
+          "name": "definición del módulo de Young",
+          "description": "la rigidez de un material, el esfuerzo necesario por unidad de alargamiento relativo en el rango elástico, p. ej. unos 200 gigapascales para el acero"
+        },
+        "zh": {
+          "name": "杨氏模量的定义",
+          "description": "材料的刚度，即在弹性范围内单位相对伸长所需的应力，例如钢约为200吉帕斯卡"
+        },
+        "ar": {
+          "name": "تعريف معامل يونغ",
+          "description": "جساءة المادة، أي الإجهاد اللازم لكل وحدة من الاستطالة النسبية في نطاق المرونة، مثلًا نحو 200 غيغاباسكال للصلب"
+        }
+      }
     },
     {
       "name": "definition of the factor of safety",
       "description": "how many times stronger a structure is than it needs to be for the expected load, the strength of the material divided by the actual stress",
       "expression": "\"factor of safety\" = \"ultimate strength\" / \"mechanical stress\"",
       "latex": "\\mathrm{FoS} = \\frac{\\sigma_u}{\\sigma}",
-      "assigned_word": "factor of safety"
+      "assigned_word": "factor of safety",
+      "translations": {
+        "de": {
+          "name": "Definition des Sicherheitsfaktors",
+          "description": "wie viele Male stärker ein Tragwerk ist, als es für die erwartete Last sein muss, die Festigkeit des Werkstoffs geteilt durch die tatsächliche Spannung"
+        },
+        "it": {
+          "name": "definizione del fattore di sicurezza",
+          "description": "quante volte una struttura è più resistente di quanto sia necessario per il carico previsto, la resistenza del materiale divisa per la tensione effettiva"
+        },
+        "fr": {
+          "name": "définition du coefficient de sécurité",
+          "description": "combien de fois une structure est plus résistante que nécessaire pour la charge prévue, la résistance du matériau divisée par la contrainte réelle"
+        },
+        "es": {
+          "name": "definición del factor de seguridad",
+          "description": "cuántas veces es más resistente una estructura de lo necesario para la carga prevista, la resistencia del material dividida por el esfuerzo real"
+        },
+        "zh": {
+          "name": "安全系数的定义",
+          "description": "结构的强度是预期荷载所需强度的多少倍，即材料的强度除以实际应力"
+        },
+        "ar": {
+          "name": "تعريف معامل الأمان",
+          "description": "عدد المرات التي يكون فيها الهيكل أقوى مما يلزم للحمل المتوقع، وهو مقاومة المادة مقسومة على الإجهاد الفعلي"
+        }
+      }
     },
     {
       "name": "definition of the Reynolds number",
       "description": "a dimensionless number that tells whether a flow is smooth (laminar) or turbulent, the ratio of the inertial forces to the viscous forces in the fluid",
       "expression": "\"Reynolds number\" = ( \"density\" * \"velocity\" * \"length\" ) / \"viscosity\"",
       "latex": "\\mathrm{Re} = \\frac{\\rho\\, v\\, L}{\\mu}",
-      "assigned_word": "Reynolds number"
+      "assigned_word": "Reynolds number",
+      "translations": {
+        "de": {
+          "name": "Definition der Reynolds-Zahl",
+          "description": "eine dimensionslose Zahl, die angibt, ob eine Strömung gleichmäßig (laminar) oder turbulent ist, das Verhältnis der Trägheitskräfte zu den Zähigkeitskräften im Fluid"
+        },
+        "it": {
+          "name": "definizione del numero di Reynolds",
+          "description": "un numero adimensionale che indica se un flusso è regolare (laminare) o turbolento, il rapporto tra le forze d'inerzia e le forze viscose nel fluido"
+        },
+        "fr": {
+          "name": "définition du nombre de Reynolds",
+          "description": "un nombre sans dimension qui indique si un écoulement est régulier (laminaire) ou turbulent, le rapport entre les forces d'inertie et les forces visqueuses dans le fluide"
+        },
+        "es": {
+          "name": "definición del número de Reynolds",
+          "description": "un número adimensional que indica si un flujo es uniforme (laminar) o turbulento, la razón entre las fuerzas de inercia y las fuerzas viscosas en el fluido"
+        },
+        "zh": {
+          "name": "雷诺数的定义",
+          "description": "一个无量纲数，用于判断流动是平稳的（层流）还是湍流，即流体中惯性力与黏性力之比"
+        },
+        "ar": {
+          "name": "تعريف عدد رينولدز",
+          "description": "عدد عديم الأبعاد يبيّن ما إذا كان التدفق منتظمًا (صفائحيًا) أو مضطربًا، وهو نسبة قوى القصور الذاتي إلى قوى اللزوجة في المائع"
+        }
+      }
     },
     {
       "name": "energy stored in a capacitor",
       "description": "the energy held in the electric field of a charged capacitor, half the capacitance multiplied by the square of the voltage",
       "expression": "\"energy\" = \"capacitance\" * \"voltage\"^2 / 2",
       "latex": "E = \\tfrac{1}{2} C V^2",
-      "assigned_word": "capacitor"
+      "assigned_word": "capacitor",
+      "translations": {
+        "de": {
+          "name": "in einem Kondensator gespeicherte Energie",
+          "description": "die im elektrischen Feld eines geladenen Kondensators gespeicherte Energie, die halbe Kapazität multipliziert mit dem Quadrat der Spannung"
+        },
+        "it": {
+          "name": "energia immagazzinata in un condensatore",
+          "description": "l'energia contenuta nel campo elettrico di un condensatore carico, metà della capacità moltiplicata per il quadrato della tensione"
+        },
+        "fr": {
+          "name": "énergie stockée dans un condensateur",
+          "description": "l'énergie contenue dans le champ électrique d'un condensateur chargé, la moitié de la capacité multipliée par le carré de la tension"
+        },
+        "es": {
+          "name": "energía almacenada en un condensador",
+          "description": "la energía contenida en el campo eléctrico de un condensador cargado, la mitad de la capacidad multiplicada por el cuadrado de la tensión"
+        },
+        "zh": {
+          "name": "电容器储存的能量",
+          "description": "带电电容器的电场中储存的能量，等于电容的一半乘以电压的平方"
+        },
+        "ar": {
+          "name": "الطاقة المخزنة في مكثف",
+          "description": "الطاقة المختزنة في المجال الكهربائي لمكثف مشحون، وهي نصف السعة مضروبًا في مربع الجهد"
+        }
+      }
     }
   ],
   "sources": [

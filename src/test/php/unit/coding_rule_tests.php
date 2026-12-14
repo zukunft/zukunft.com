@@ -194,6 +194,9 @@ class coding_rule_tests
     const array WORD_PROPER_COMBINED_PARTS = ['south', 'africa'];
     const string WORD_PROPER_BRACKET = 'Saint Martin (French part)';
     const string WORD_PROPER_LOWER_PART = 'Saint Martin french part';
+    // the label of a wikidata item with a lower case part and its key, as the wikidata import of the dollar writes it
+    const string WORD_WIKIDATA = 'United States dollar';
+    const string WORD_WIKIDATA_KEY = 'Q4917';
     const string WORD_ISIN = 'DE000BASF111';
     const string WORD_ISIN_WRONG_CHECK_DIGIT = 'DE000BASF112';
     const string WORD_ISIN_COMBINED = 'US02209S1033';
@@ -1631,7 +1634,7 @@ class coding_rule_tests
      * verify that no word of the main data has a space, because a composition belongs in a triple of the single
      * words, and that the check of json_validation lists a word with a space or an abbreviation, but neither a proper
      * noun nor a percent typed word, which stays a word, because a percent typed triple is a ratio unit that is never
-     * shown times 100 (phrase::is_ratio_unit)
+     * shown times 100 (phrase::is_ratio_unit), nor the label of a wikidata item nor a test word
      *
      * @param test_cleanup $t the test environment
      * @return void
@@ -1676,12 +1679,43 @@ class coding_rule_tests
         $hits = $chk->word_space_hits([json_fields::WORDS => [[json_fields::NAME => self::WORD_PROPER_LOWER_PART]]]);
         $t->assert($test_name, array_keys($hits), ['"' . self::WORD_PROPER_LOWER_PART . '"']);
 
+        // the label of a wikidata item names one external concept like a proper noun
+        $test_name = 'a word with a wikidata ref is not listed';
+        $wiki_ref = [json_fields::NAME => self::WORD_WIKIDATA_KEY, json_fields::TYPE_NAME => ref_types::WIKIDATA];
+        $wrd = [json_fields::NAME => self::WORD_WIKIDATA, json_fields::REFS => [$wiki_ref]];
+        $hits = $chk->word_space_hits([json_fields::WORDS => [$wrd]]);
+        $t->assert($test_name, array_keys($hits), []);
+        // negative: a ref of another type names no wikidata item
+        $test_name = '... but a word with a wikipedia ref is listed';
+        $wiki_ref[json_fields::TYPE_NAME] = ref_types::WIKIPEDIA;
+        $wrd[json_fields::REFS] = [$wiki_ref];
+        $hits = $chk->word_space_hits([json_fields::WORDS => [$wrd]]);
+        $t->assert($test_name, array_keys($hits), ['"' . self::WORD_WIKIDATA . '"']);
+
+        // a reserved test word is no domain concept
+        $test_name = 'a test word is not listed';
+        $test_wrd = [json_fields::NAME => word_names::TEST_ONLY_TRANSLATED];
+        $hits = $chk->word_space_hits([json_fields::WORDS => [$test_wrd]]);
+        $t->assert($test_name, array_keys($hits), []);
+        // negative: the complete name is compared, so a name that only starts like a test word is listed
+        $test_name = '... but a name that only starts like a test word is listed';
+        $test_like = word_names::TEST_ONLY_TRANSLATED . ' ' . words::YEAR;
+        $hits = $chk->word_space_hits([json_fields::WORDS => [[json_fields::NAME => $test_like]]]);
+        $t->assert($test_name, array_keys($hits), ['"' . $test_like . '"']);
+
         $test_name = 'a converter input is no import file, so it is not checked';
         $wiki_files = $chk->json_file_list(test_paths::IMPORT_WIKIPEDIA);
         $t->assert_contains_not($test_name, $wiki_files, test_files::IMPORT_CURRENCY_WIKI);
         // negative: the converted json of the same folder is checked
         $test_name = '... but the converter output is';
         $t->assert_contains($test_name, $wiki_files, test_files::IMPORT_CURRENCY_CONVERT);
+        // the warning test file has an unknown section on purpose, which import_tests expects as a warning
+        $test_name = 'a file that breaks a rule on purpose is not checked';
+        $import_files = $chk->json_file_list(test_paths::IMPORT);
+        $t->assert_contains_not($test_name, $import_files, test_files::IMPORT_WARNING);
+        // negative: the other files of its folder are checked
+        $test_name = '... but the other files of its folder are';
+        $t->assert_contains($test_name, $import_files, test_files::IMPORT_ELECTRICITY_PRICES);
     }
 
     /**

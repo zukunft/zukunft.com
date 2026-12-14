@@ -25,6 +25,11 @@ the gaps of the split of the system cost into battery, pumped storage, power-to-
   field shows the result (`ui_list::calculator_source_ids` with `calculator_value`, `calculator_json.js` `sourceNames`
   with `fieldEntry`), so a source that only such a value has would get a number that no field cites; no page shows it
   yet: the value of 20 of the system cost has the source OECD NEA, which seven hints of the NPP page cite
+- the entry "slider ranges that an extreme scenario may exceed" of `pending_data.md` says that the optimistic preset
+  (log `2026-12-13_npp_optimistic_system_cost.md`) has widened the range of the system cost, whose slider and limits
+  the split has removed: the system cost is a read only sum, and each part has its own limits (battery, power-to-x
+  and other 0 to 100, pumped storage 0 to 50, which hold the 34, 1, 39 and 46 of the optimistic preset); the entry
+  should name the parts instead (found by the review of 2026-12-14)
 
 ## the changes of config.yaml in the database of an existing pod
 
@@ -747,9 +752,13 @@ the measure that solves a problem; the api fixtures `api/phrase_list/phrase_list
 
 the import files of `src/main/resources/messages` get their translations in de, it, fr, es, zh and ar in waves
 (log `docs/llm/log/2026-12-10_data_translation_T1.md`), but two parts stay English:
-- the XBRL fileset `base_data/abb-2013-xbrl_fileset-20131231.json` (about 2,700 names), because
+- the XBRL fileset `base_data/abb-2013-xbrl_fileset-20131231.json` (2,977 objects on 2026-12-14), because
   `import_convert_xbrl` writes it: the converter can take the names of the other languages from the label linkbase
-  of a fileset and write them as `translations`, with a positive and a negative test of the conversion
+  of a fileset and write them as `translations`, with a positive and a negative test of the conversion; the fileset
+  is also the home of 51 words that the base data of the sciences re-declares (wave T8,
+  `docs/llm/log/2026-12-14_data_translation_T8.md`), 28 of them in `accounting.json` e.g. "goodwill", "retained
+  earnings" and "net income", which therefore stay English too; the words of a concept name that the main data has
+  translated already can take the translation of the main data
 - the descriptions of the values (about 3,800), because a value has no `translations` in the json and its user table
   has no language; a translated value description needs the language in the key of the user value tables
 
@@ -762,6 +771,13 @@ language of the page (`ui_list::field_type`, `add_field_definitions`, `has_field
 would hide the input fields; once these scripts compare the code id like `phrase_list::chart_definitions`, which
 needs the code id of a triple ("code id of a triple"), the keywords get real translations, with a test of the
 process catch page in German as the positive and the English page as the negative
+
+the csv format `use_cases/bank_position_csv.json` keeps its names and the csv texts of its "bank position csv ..."
+descriptions in English for the same reason (decision 3 of `docs/llm/log/2026-12-14_data_translation_T6.md`):
+`convert_csv` finds the header, the columns and the kinds of a csv by these texts, and the import json that it writes
+names the phrases of the value templates by name, so a definition read in another language would no longer find the
+columns; once `convert_csv` reads the definition always in the default language, the names get real translations,
+with a test of the conversion with a definition read in German
 
 to check with the same structure (found by the lead of wave T4, not tested): `ui_list` compares a phrase with
 `words::VALUE_MARKERS` ("assumed", "confidence" and the two variance triples) and `words::EXPECTED` by the name;
@@ -1007,6 +1023,170 @@ another name (log `docs/llm/log/2026-12-13_data_translation_T5.md`):
 - the placeholders of a triple without explicit name take its generated name in the language, which reads oddly,
   e.g. zh "{result:边际 属于 安全（免受伤害）:0}" for "margin of safety"; the page never shows it
 
+### English texts and objects of wave T6 that the translation found wrong
+
+found by the agents of wave T6 and translated as written (log `docs/llm/log/2026-12-14_data_translation_T6.md`):
+- the loss and gain calculators give the world GDP of the IMF (110.05 trillion) with the unit EUR, while the IMF World
+  Economic Outlook gives it in USD (110,047 billion USD), e.g. "populism loss assumption world GDP hint" and "research
+  gain for poverty assumption loss hint"; the same point as the calc validation of `pending_data.md` ("divides EUR
+  costs ... by the world GDP in USD labelled EUR")
+- `populism_loss.json`: "populism loss GDP share" starts like "populism loss total share" ("the populism loss as share
+  of the world GDP"), but is only the part of the lower growth; the growth gap hint and its value say the OLS sample is
+  "60 countries since 1945", while the "more" text and the growth gap note say the leaders are identified from 1900
+- `populism_gain.json`: the "row potential gain hint" says "4 in the start page table", every other text 5.86; the
+  "assumption potential loss hint" says "3.6 % of the world GDP of 110 trillion EUR", which is about 3.96 and not the
+  5.86 of the table (the value description uses 5.321 %)
+- `global_warming_gain.json`: the description of the base phrase calls the gain "the share of its potential loss that
+  the solution avoids", which is the loss reduction, while the gain is an amount in trillion EUR; "global carbon price
+  coverage" has the apposition "a carbon tax or an emissions trading system" at the wrong place; the value
+  description says a loss reduction of 72.73 percent, while the calc validation gives 0.7274 (0.71 + 0.29 × 0.06)
+- `health_gain.json`: the "input avoidable share hint" says "are used more closely" (meant: followed more closely);
+  the file repeats the triple "reduction potential" of `start_page/problem_global_warming.json` with its description
+  of a greenhouse gas reduction in Gt CO2-eq, while the health gain uses it for a health reduction
+- `health_loss.json`: the "note model limits" calls the labour income share "the marginal product of labour of a
+  production function with constant shares" (it is the output elasticity); the "more" text says the share "was
+  52.3 % in 2024", while the ILO gives it for 2022 and estimates the same level for 2023 and 2024
+- `market_power_loss.json`: the description "the potential loss of market power" reads as losing market power; the
+  "more" text "the price is then the markup divided by the base markup minus one above the price without market
+  power" is garbled; the "row share hint" says "the square of the price above the level" for the square of the price
+  distortion
+- `poverty_loss.json`: the "more" text and the "input income hint" give the 311 billion as USD, while the source gives
+  international dollars at the prices of 2021 (purchasing power parity), as the model limits note says
+- `wealth_concentration_gain.json`: the "Gini reduction formula" and the "row Gini reduction hint" say the payout
+  lowers the Gini index "by the tax rate", while the expression lowers it in proportion to the rate (rate × Gini)
+- `climate_change_costs.json`: the "assumption GDP growth tag" says "assumed 0.4", which is the confidence and not the
+  growth of 2 %; the "rows cost label" and the "row annual cost label" both say "Cost of climate change"; the
+  "total climate change cost formula", the "climate change cost present value formula" and the "cumulative world GDP
+  formula" say "over the period by Simpson's rule over the period"; the three "damage share at period ... formula"
+  say "the square of the warming divided by the reference warming" for (warming / reference warming)²
+- `fx_rate_convention.json`: the upper case word "Sterling" is a second object next to "sterling" and "Pound
+  (sterling)" of `currencies.json`; "Sterling as major currency" and the priority value probably mean "Pound
+  (sterling)"
+
+### names of the translation of wave T6 to review
+
+chosen by the agents to avoid a clash or deliberately and correct by the check, but a native speaker may prefer
+another name (log `docs/llm/log/2026-12-14_data_translation_T6.md`):
+- the gain pattern "<measure> gain for <problem>" of the brief has no article, which reads stiffly in it, fr, es and
+  ar (e.g. "gain par recherche pour pauvreté", "كسب ضرائب في صحة"); `populism_gain.json` adds the article in it, fr
+  and es ("pour le populisme") and `poverty_gain.json` in ar, so the gain files differ
+- the part names repeat the base name and get long (de up to about 110 characters) and double a word: "rows loss" de
+  "Zeilen Verlust des Verlusts durch …", zh "…损失损失行" or "…的损失行"; "rows gain" zh 增益行, 增益行组 and 的增益行组
+  differ between the gain files; zh writes "rows" 行组 where "row" and "rows" would give one name
+- "row per year" and "headline per year" are de "Jahreswert" (poverty and populism loss) and "pro Jahr" (market power
+  and wealth concentration loss), with other words in it, fr, es and zh too; "<base> per year" is es "al año" and
+  "por año", and zh and ar differ per file
+- "calculator measure" was aligned by the lead to de Messgröße, it grandezza, fr grandeur, es magnitud, zh 度量, ar
+  مقياس (the agents had chosen Kennzahl, metrica, Maßnahme, 指标 and 衡量指标 too); "global warming cost calculator
+  loss" of `climate_change_costs.json` is the same structure with another English name
+- "health loss" is named after its cause: de "Verlust durch Krankheit", it "perdita da malattia", fr "perte due à la
+  maladie", es "pérdida por enfermedad", zh "疾病损失", ar "خسارة بسبب المرض"; the start page phrase "ill health" (de
+  "schlechte Gesundheit") would be closer to the English, but longer in every part
+- `climate_change_costs.json`: the bare word "headline" is it "titolo principale", fr "titre principal", es "titular
+  principal", zh "主标题", because "titolo", "titre" and "标题" are "title" and "titular" is "owner"; "overshoot" is de
+  "vorübergehende Überschreitung", fr "dépassement temporaire", es "rebasamiento temporal", ar "تجاوز مؤقت", because
+  the plain words are "overrun"; "calculator headline" keeps its English name as a proposed calculator keyword; "rows
+  cost" is de "Zeilen Kosten der Kosten des Klimawandels"; "note period total" is de "Anmerkung Periodensumme" after
+  its phrase "period sum"; "detail tables" is fr "tableaux de détail" (the table of the brief), while `npp_ch_vote.json`
+  writes "tableaux détaillés"
+- "Gini excess" is fr "excès de Gini" in `wealth_concentration_loss.json` and "excédent de Gini" in
+  `wealth_concentration_gain.json`
+- `global_warming_gain.json`: "reach" is it "portata", because "copertura" is the coverage of the same calculator; the
+  Arabic name of "global warming" without article (احترار عالمي) makes every Arabic part name stiff
+- `fx_rate_convention.json`: fr and es use the words of the currency market (devise, divisa) instead of monnaie and
+  moneda of the word "currency"; "quotation" is de "Quotierung", it "quotazione di un prezzo", because the plain
+  words are the word "quote"; "pair" is de "Paar (zwei Dinge)" and es "par (dos cosas)"; "pip" is zh "外汇点"; the upper
+  case "Sterling" is "britisches Pfund", zh "英国英镑", because "Pfund Sterling" and its translations are taken
+- `populism_loss.json`: de "regierter Anteil", "Niveaulücke" and "Klimareduktion" are literal; "aid cut" is de
+  "Hilfskürzung" and not built from the word "aid" (de "Beihilfe", state aid)
+- `health_gain.json`: "barrier" is zh 壁垒, because 障碍 is "disorder"
+- "time share" is fr "part temporelle", es "cuota temporal" in `poverty_gain.json` and "part de temps", "cuota de
+  tiempo" in `wealth_concentration_gain.json`
+- `wealth_concentration_loss.json`: de "Wachstumsbremse", zh "基尼超额"; it keeps the Swiss thousands separator
+  ("110'047") in de, it and fr like decision 4 of T5, while `market_power_loss.json` writes "110.047" and "110 047"
+- zh and ar write EUR as the code in most files, but 欧元 and يورو in `health_gain.json` and `poverty_gain.json`
+
+### English texts and objects of wave T7 that the translation found wrong
+
+found by the agents of wave T7 and translated as written (log `docs/llm/log/2026-12-14_data_translation_T7.md`):
+- the gain files repeat the triples "reduction potential" and "fulfillment probability" of
+  `start_page/problem_global_warming.json` with their descriptions of the climate criteria (Gt CO2-eq per year), while
+  they use them for the reduction potential of their measure: `education_gain.json`, `black_box_ai_gain.json` and
+  `health_gain.json` of T6
+- the loss texts say "the potential loss of <problem>" (e.g. "of education", "of proprietary software"), which reads
+  as a loss of the problem itself; the translations name the loss by its cause, as the base names do
+- `education_loss.json`: "education loss more" writes "ten year olds" without hyphens; the "note other estimates" has
+  the label "Why the start page number is a lower bound" and points to "education loss lifetime earnings"
+- `education_gain.json`: the label of the "note learning poverty" says "Why 5 percent", while the note explains the
+  10 % loss reduction of the start page
+- `biased_information_loss.json`: the "note waste share" says that the calculator assumes about half of the 21.9 %,
+  "11.4 %", and that the whole 21.9 % would give about 0.87 trillion EUR, while the default is the whole 0.219 (the
+  value, the input hint and the calc validation with 0.867611) and half of 21.9 % is 10.95 %
+- `biased_information_gain.json`: the "note literature" says that the Delphi method reduces "the decisions taken on
+  biased information by 15 %", while the 15 % is the loss reduction
+- `disinformation_loss.json`: the "input spending share tag" says "measured 31.8-41.3 %", the 2023 averages of the
+  IMF Fiscal Monitor April 2023, while the hint and the "more" text give the values of October 2025 (40.8, 32.0 and
+  17.9 %), and no placeholder cites the April 2023 source; "public transport projects" means the transport
+  infrastructure projects of Flyvbjerg
+- `disinformation_gain.json`: the "note today" gives about 0.006 trillion EUR per year, while 1.78 × 0.5 × 0.4 ×
+  0.08 is about 0.028; the "input fulfillment probability hint" explains the coverage of the European Union by the
+  threshold of 45 million users; the source "Digital Services Act (EU) 2022/2065" writes "For" upper case and leaves
+  out the end of the official title
+- `gdp_mismeasurement_loss.json`: the "note depletion share" says "almost seven times the number of the start page",
+  while 1.52 % of 110.05 is 1.68 trillion EUR, about six times the 0.28
+- `gdp_mismeasurement_gain.json`: the "input coverage share hint" says "the world GDP whose official statistics
+  publish" for the GDP of the countries whose statistics publish the gross domestic usage; the "note model limits"
+  calls the loss the steering error of the missed growth only, while the "more" text builds it from the unpaid care
+  work, the free goods and the natural capital
+- `black_box_ai_loss.json`: the "note model limits" says "the AI used in the open" (openly used or open source AI);
+  the source "ILO (2024) World Employment and Social Outlook September 2024 Update" is a second object next to "ILO
+  (2024) World Employment and Social Outlook: September 2024 Update" of `health_loss.json`
+- `black_box_ai_gain.json`: the "more" text says that 66 % "rely on" the AI output, the source "have relied"
+- `citizen_participation_loss.json`: the description of the triple "citizen participation" ("the missing overview of
+  the solidarity effects of an initiative ... (concept paper section 10)") does not describe the citizen
+  participation; the "note model limits" says that the lost value share has no source, while the input hint takes
+  the 24 % of Olken (2007)
+- `citizen_participation_gain.json`: the preset labels put the loss reduction in brackets after the usage ("Usage as
+  on LiquidFeedback (7.5 %)" with a usage of 15 %); the headline hint gives 0.018 and the "note evidence" 0.02
+  trillion EUR for the same case
+- `proprietary_software_loss.json`: the "row per year hint" says "the locked spending times the price premium", while
+  its example "0.1 = 110.05 times 0.09 %" is the world GDP times the share; the "more" text migrates "the trained
+  staff"
+
+### names of the translation of wave T7 to review
+
+chosen by the agents to avoid a clash or deliberately and correct by the check, but a native speaker may prefer
+another name (log `docs/llm/log/2026-12-14_data_translation_T7.md`):
+- the two loss bases that name the lack: "education loss" de "Verlust durch Bildungsmangel", it "perdita da carenza
+  di istruzione", zh "教育不足损失" and "citizen participation loss" de "Verlust durch fehlende Bürgerbeteiligung",
+  it "perdita da mancata partecipazione dei cittadini", zh "公民参与不足损失", while the gain files name the problem
+  (Bildung, Bürgerbeteiligung)
+- the gain bases without article in it, fr, es and ar as in T6, e.g. ar "كسب إنفاق في تعليم"
+- the measure's loss reduction: "Delphi method loss reduction" is de "Verlustreduktion der Delphi-Methode", it
+  "riduzione della perdita del metodo Delphi", fr "réduction de la perte de la méthode Delphi" (the pattern of the
+  one-click hide of T6) and "fluid democracy loss reduction" fr "réduction de la perte grâce à la démocratie fluide",
+  because the pattern of the market share tax ("durch die", "par la") is the name of the formulas "loss reduction by
+  the Delphi method" and "loss reduction by fluid democracy" of the start page
+- "reach" has two words in it, zh and ar in `biased_information_gain.json` and `citizen_participation_gain.json`: the
+  measure "portata", "实施范围", "نطاق تطبيق" (as the market share tax) and the input reach "copertura", "覆盖面",
+  "مدى الوصول" (as the table of T6)
+- "spending" is it "spesa", es "gasto" in the names and texts of the T7 files, while the word "spending" of
+  `solution_prio.json` is "esborso", "desembolso", which `proprietary_software_loss.json` keeps in "esborso per
+  software" of the existing phrase "software spending"
+- "frontier" is de "Grenzlinie", it "linea di confine", fr "ligne de démarcation", es "línea divisoria", zh "分界线",
+  ar "خط فاصل", because the plain words are the word "border"; "AI frontier" de "Leistungsgrenze der KI", zh
+  "人工智能能力边界"
+- "X GDP share" of `gdp_mismeasurement_loss.json` repeats GDP in it and zh ("quota di PIL della perdita da
+  misurazione errata del PIL"); zh "rows gain" repeats 增益 in `proprietary_software_gain.json` ("…的增益增益行")
+- the Digital Services Act is it "legge sui servizi digitali" in the texts (the name of an earlier wave) and
+  "regolamento sui servizi digitali" in the official title of its source
+- new terms of the calculators: de "Diskursanteil", "Entscheidungsschaden", "fehlallokiert", "gebundene Ausgaben",
+  "Erwerbsleben", "unsichtbarer Anteil", "Anteil der einseitig begründeten Ausgaben" (long), "Anteil außerhalb der
+  Leistungsgrenze des Verlusts durch Blackbox-KI" (genitive chain); it "quota rilevata", "redditi nell'arco della
+  vita", "evidenze"; fr "part sous verrouillage", "dépenses captives", "quote-part captée", "données probantes"; es
+  "cuota de dependencia", "desembolso cautivo", "gasto influido", "daño decisional"; zh "受影响支出", "捕捉份额",
+  "隐性份额", "价值流失份额", "工作年限"; ar "الحصة المرصودة", "المخصص خطأً", "الدخل مدى الحياة"
+
 ### a placeholder of a text names its phrase in the language of the text
 
 the page fills `{result:<phrase>:<decimals>}` and `{source:<name>}` of a description with the phrase or source that
@@ -1019,7 +1199,10 @@ placeholder independent of the language, e.g. by the name of the default languag
 name of the page language, with a test of a German text that names its phrase in English as the positive and an
 unknown phrase as the negative. Until then the read-only check `ph_check.php` in the session scratchpad of the
 translation waves reports a broken placeholder, and each wave runs it over all files, not only its own; a section of
-`docs/json_findings.md` with the placeholders that a page of a language would not find would make the check durable
+`docs/json_findings.md` with the placeholders that a page of a language would not find would make the check durable;
+wave T6 found the same for `{source:...}`: three sources of earlier waves have translated names, so their
+placeholders take the name of the language (decision 6 of `docs/llm/log/2026-12-14_data_translation_T6.md`), and its
+`trl_check.py` replaces `ph_check.php`
 
 ### pinned views of the start page
 
@@ -4199,3 +4382,26 @@ error of the reset is only in its output e.g. "Only admin users are allowed to r
 `test_full_load.php` writes the errors of the import of the base and the test data after its summary as text without
 a count. To close it: let the php scripts end with an exit code other than 0 after an error, which both installs
 already count, or write a summary line also for these errors.
+
+## the fields of the test data that the import does not read
+
+Added on 2026-12-14 from the section "field not read by the import" of `docs/json_findings.md`; the developer
+decided to keep these four as pending (the fifth, `warning_and_error_test.json`, breaks the rule on purpose and is
+skipped by `json_validation::SKIP_PATHS`). The full load imports these files (`TEST_DATA_FILES_NOT_REVIEWED`), so
+their data is silently dropped there:
+
+- `unit_tests/verbs_undo.json` sets `"excluded": true` for "System Test Verb", but `verb::import_mapper` does not
+  read it, because a verb has no exclusion; so the undo import of `import_write_tests` leaves the verb, and the test
+  skips that check with a TODO. To close it: `"excluded": true` on a verb is its logged `del()`, like for the other
+  objects: an unused verb is deleted, a used one is refused with a message, and the TODO becomes a check.
+- `electricity_prices.json` uses `value-time-series`, which `docs/exchange_json.md` documents, but no import code
+  reads it, although `value_time_series` has `add()` and `save()`. To close it, as a task of its own: the json
+  fields, the list of the data object, the mapper, the save of the series and its points, the export and the tests.
+- `v_dem/v_dem_sample.json` has its own `time_series` format with nine numbers per year (the model estimate with its
+  interval and sd, the 0..4 value with its interval and the number of coders) for Switzerland and Senegal. To close
+  it: convert it to `value-time-series` together with the import above.
+- `heat_and_climate_politics.json` has all its content inside a "zukunft.com" key, and its 17 values are claims in a
+  format of their own: `"value": true` or `false` with a `predicate` and a `triple` instead of a number, and
+  `notes_replaced_by_words`. Removing the wrapper alone would let the full load import its words and triples and
+  fail at each value. To close it: model each claim as a triple of the main data verbs (e.g. "is increased by") and
+  each confidence as a value with a number, then remove the wrapper.

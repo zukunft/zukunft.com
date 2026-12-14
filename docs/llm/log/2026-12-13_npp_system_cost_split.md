@@ -96,6 +96,27 @@ its translations and the existing words "storage", "power" and "x" without descr
 uses. The two triples come before "battery system cost", because no triple of the file refers to a triple that the
 file defines later.
 
+### Follow-up request of 2026-12-14, the review
+
+"see /docs/llm/coding.md and review the uncommited changes ..." and then "fix item 2 to 5 and add 7 to pending_prio_2
+and fix 1 (the npp_ch_vote_diff_optimistic.md diff) in the sample as an exception if this not cause differences on
+other places"
+
+Decisions of the developer and the lead:
+- item 1: the sample shows the read only system cost like the generated page, with three significant digits, a whole
+  number with one decimal at most and no zero behind the last decimal (`ui_list::calculator_rough_text`,
+  `calculator_json.js` `roughText`), so 120 in the optimistic case; a second exception for the sample, which changes
+  only the format of `ro-sys`: the other cases and the static page keep 25.6, which both formats write alike
+- item 2: the number of the read only field that the url and the second result must not change is the number of the
+  value of the inhabitants (`values::CITY_ZH_INHABITANTS_2019` with the thousands separator, as in the hint test), not
+  a number read from the page under test, so that a field without a number fails the tests
+- item 3: the assert lines of the tests of the read only field compare two plain values
+- item 4: the json data of the calculator script is read by one helper of the test class instead of five copies of
+  the same line
+- item 5: `run_npp_system_cost` names its test first and gets the phrase object of the page by a named helper instead
+  of `?->obj()`
+- item 7: the outdated range note of `pending_data.md` goes to `pending_prio_2.md`
+
 ## Expected changes
 
 | # | change | files | result |
@@ -129,6 +150,11 @@ file defines later.
 | `src/main/resources/messages/use_cases/npp_ch_vote.json` | the words "pumped storage" and "power-to-x" with their descriptions and translations | the words "storage", "pumped" (with its translations gepumpt, pompato, pompé, bombeado, 泵送, مضخوخ), "power" and "x"; the triples "pumped storage" = {storage kind of pumped} and "power-to-x" = {power to x} with the descriptions and translations of the words, before "battery system cost" | the follow-up request of 2026-12-14 on the names of the words: `coding_rule_tests::json_word_space_tests` and `json_word_join_tests` |
 | `src/test/php/unit_ui/use_case_ui_tests.php`, `src/test/php/const/triple_names.php`, `src/test/php/create/test_triples.php` | the test of the script data of a read only item with the calculator of the field types, whose inhabitants are also the only assumption of Zurich, so that the assumption field puts the key of the inhabitants into the script data and the test failed (`... but no field of the inhabitants as a read only item: key "n279" found`) | both calculators of the test without the assumption of the inhabitants: the inhabitants as a number input have a field in the script data, as a read only input none; the name of the assumption triple as `CALC_ZH_ASSUMPTION_INHABITANTS` | the test of the follow-up request of 2026-12-14 on the read only field was wrong, not the fix: a field of the script data is keyed by its phrase, so the read only input and the assumption of the same phrase share the key |
 | the `list.csv` files of words and triples, the pinned `*_ID` consts, the api fixtures and the snapshots with a phrase dropdown | | one word less and two triples more than after the split: the ids after them move again, so a re-pin run (`test/reset_db.php`, `test/test_re_pin.php`) before `test/test_part.php` if a pinned const lies in a moved range | the follow-up request of 2026-12-14 on the names of the words |
+| `src/test/resources/web/html/use_cases/npp_ch_vote_sample.html` (the lead, follow-up request of the review) | `ro-sys` always with one decimal (`fmt_unit(r.sys, 1, ...)`), "120.0 CHF/MWh" in the optimistic case | `fmt_rough` with the rule of the page (three significant digits, a whole number with one decimal at most), "120 CHF/MWh"; 25.6 in the other cases and on the static page as before | the one difference of `npp_ch_vote_diff_optimistic.md` after the read only fix; the row above expected no difference, because the lead expected 120.0, but the page writes three significant digits; a node check of `fmt_rough` against the rule of the page gives the same text for both sums and eight other numbers, except a half like 25.65, which JS rounds down and PHP up, as the other numbers of the sample |
+| `src/test/php/unit_ui/use_case_ui_tests.php` (read only field) | the number that the url and the second result must not change read from the page under test | the number of the value of the inhabitants, `values::CITY_ZH_INHABITANTS_2019` with the thousands separator; the read only numbers and the fields of the script data read into a variable before their assert | review items 2 and 3: with a number read from the page, a field without a number passed both tests |
+| `src/test/php/unit_ui/use_case_ui_tests.php` (calculator script) | five copies of the line that reads the json data of the script, with `$lib` | the new helper `script_data`; `$lib` of the block removed | review item 4 |
+| `src/test/php/unit_read/system_views_read_tests.php` `run_npp_system_cost` | the test name after the render; the triple of the page by `get_by_name(...)?->obj()` | the test name first; the new helper `npp_page_triple`, which returns null if the page cache has no triple of the page | review item 5; `run_npp_sensitivity` keeps its own `?->obj()`, because an improvement does not travel |
+| `docs/llm/pending_prio_2.md` "new ch npp" | | the range note of `pending_data.md` that names the system cost, whose slider the split removed | review item 7 |
 
 ## Lessons learned
 
@@ -140,3 +166,6 @@ file defines later.
   before the first edit
 - a negative test of a key that two items of the test data can write proves nothing: the test data of a test is read
   for every item with the same phrase before the test is written
+- the expected text of a number on a page comes from the format rule of the page, checked with the number of each
+  case, not from the format of the sample: 25.6 looks the same in both formats, 120 does not
+- a test that compares two numbers read from the page under test passes also if both are empty: one side is a const

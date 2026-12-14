@@ -2076,7 +2076,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- id_to_code_id - 0 unit test calls
 ```
 
-## 895 functions of frontend have no test at all
+## 894 functions of frontend have no test at all
 
 ```
 \-- ListBase
@@ -2495,8 +2495,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- tooltip - 0 unit test calls shared by 2 classes
     \-- wikipedia_confirm_url - 0 unit test calls
     \-- wrd_lst - 0 unit test calls shared by 6 classes
-\-- phrase_data
-    \-- load_from_walk - 0 unit test calls
 \-- phrase_list
     \-- assigned_subtitle - 0 unit test calls
     \-- assume_time - 0 unit test calls shared by 4 classes
@@ -4580,7 +4578,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- table_extension - 5 unit test calls shared by 7 classes
 ```
 
-## 576 functions of frontend have incomplete tests
+## 577 functions of frontend have incomplete tests
 
 ```
 \-- ListBase
@@ -4852,6 +4850,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- view_id - 5 unit test calls shared by 3 classes
 \-- phrase_data
     \-- fill - 17 unit test calls shared by 37 classes
+    \-- load_from_walk - 1 unit test calls
 \-- phrase_list
     \-- chemical_formula_names - 1 unit test calls
     \-- ex_time - 2 unit test calls shared by 5 classes

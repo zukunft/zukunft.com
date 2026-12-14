@@ -1892,20 +1892,35 @@ class system_views_read_tests
      */
     function run_npp_system_cost(test_cleanup $t): void
     {
+        $test_name = 'the NPP vote page shows the system cost as the sum of its parts that the user cannot change';
         $msg = new user_message();
         $trp = new triple_ui();
         $trp->load_by_name(triple_names::NEW_NPP_VOTE, $msg);
         $json = new phrase_data_ui()->load_from_walk($trp->phrase(), $msg);
         $dto = new calculator_definition_report()->page_cache($json, $msg);
-        $dbo = $dto->phr_lst->get_by_name(triple_names::NEW_NPP_VOTE, $msg)?->obj();
+        $dbo = $this->npp_page_triple($dto, $msg);
         $html = new system_page()->calculator_input($dbo, $msg, $dto, '', '', []);
         // the start of a read only number, which the server writes as a div of its own e.g. <div class="ro">25.6
         $read_only = '<' . html_base::DIV . ' ' . html_base::CLASS_HTML . '="' . styles::INPUT_READ_ONLY . '">';
-        $test_name = 'the NPP vote page shows the system cost as the sum of its parts that the user cannot change';
         $t->assert_text_contains($test_name, $html, $read_only . self::NPP_SYSTEM_COST_SUM);
         // negative: e.g. the battery, which the user changes like the other inputs
         $test_name = '... but each part of it is a field';
         $t->assert_text_not_contains($test_name, $html, $read_only . self::NPP_SYSTEM_COST_PART);
+    }
+
+    /**
+     * @param data_object_ui $dto the page cache of the Swiss NPP vote (calculator_definition_report::page_cache)
+     * @param user_message $msg to report a problem of the phrase lookup
+     * @return triple_ui|null the triple of the Swiss NPP vote page in the page cache, null if the cache has none
+     */
+    private function npp_page_triple(data_object_ui $dto, user_message $msg): ?triple_ui
+    {
+        $result = null;
+        $phr = $dto->phr_lst->get_by_name(triple_names::NEW_NPP_VOTE, $msg);
+        if ($phr != null and $phr->obj() instanceof triple_ui) {
+            $result = $phr->obj();
+        }
+        return $result;
     }
 
     /**

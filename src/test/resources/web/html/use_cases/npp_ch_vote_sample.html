@@ -1910,6 +1910,25 @@
                             return result;
                         }
 
+                        // a read only number like the page writes it: three significant digits, a whole number with one
+                        // decimal at most and no zero behind the last decimal (ui_list::calculator_rough_text)
+                        function fmt_rough(number, unit) {
+                            var abs = Math.abs(number);
+                            var decimals = abs > 0 ? Math.max(0, 3 - (Math.floor(Math.log10(abs)) + 1)) : 0;
+                            if (Number.isInteger(number)) {
+                                decimals = Math.min(decimals, 1);
+                            } else {
+                                var exact = Number(number.toFixed(8));
+                                var shown = 0;
+                                while (shown < decimals && Number(exact.toFixed(shown)) !== exact) {
+                                    shown++;
+                                }
+                                decimals = shown;
+                            }
+                            var result = fmt_unit(number, decimals, unit);
+                            return result;
+                        }
+
                         function fmt_signed(number, decimals, unit) {
                             var cls = format.positive;
                             var sign = "+";
@@ -1927,7 +1946,7 @@
                         }
 
                         function render(inp, r) {
-                            set_text("ro-sys", fmt_unit(r.sys, 1, "CHF/MWh"));
+                            set_text("ro-sys", fmt_rough(r.sys, "CHF/MWh"));
                             set_text("res-production", fmt_unit(r.production, 2, "TWh"));
                             set_text("res-production-diff", fmt_signed(r.production, 2, "TWh"));
                             set_text("res-capex", fmt_unit(r.capex, 1, "billion CHF"));

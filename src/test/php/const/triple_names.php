@@ -720,6 +720,8 @@ class triple_names
     const string LOW_AND_VOLTAGE = 'low voltage';
     // a country of the main data that is a triple, which the converter of the wikipedia country list writes as triple
     const string SOUTH_AFRICA = 'South Africa';
+    // the portfolio that portfolio_split_calculator.json splits, which is the context of the positions of a bank csv
+    const string PARENT_PORTFOLIO = 'parent portfolio';
     // the beneficiary whose allocation the use case portfolio_split_calculator.json models
     const string FIRST_CHILD_PORTFOLIO = 'first child portfolio';
     const string FIRST_CHILD_PORTFOLIO_INSTANCE = 'first child portfolio instance';

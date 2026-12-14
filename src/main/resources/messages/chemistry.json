@@ -20,7 +20,33 @@
           "name": "Q2329",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Chemie",
+          "description": "die Naturwissenschaft, die die Zusammensetzung, den Aufbau, die Eigenschaften und die Reaktionen der Materie untersucht"
+        },
+        "it": {
+          "name": "chimica",
+          "description": "la scienza naturale che studia la composizione, la struttura, le proprietà e le reazioni della materia"
+        },
+        "fr": {
+          "name": "chimie",
+          "description": "la science naturelle qui étudie la composition, la structure, les propriétés et les réactions de la matière"
+        },
+        "es": {
+          "name": "química",
+          "description": "la ciencia natural que estudia la composición, la estructura, las propiedades y las reacciones de la materia"
+        },
+        "zh": {
+          "name": "化学",
+          "description": "研究物质的组成、结构、性质及其反应的自然科学"
+        },
+        "ar": {
+          "name": "كيمياء",
+          "description": "العلم الطبيعي الذي يدرس تركيب المادة وبنيتها وخواصها وتفاعلاتها"
+        }
+      }
     },
     {
       "name": "science"
@@ -52,7 +78,33 @@
           "name": "Q7877",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Elektrochemie",
+          "description": "das Teilgebiet der Chemie, das sich mit dem Zusammenhang zwischen Elektrizität und chemischen Reaktionen befasst"
+        },
+        "it": {
+          "name": "elettrochimica",
+          "description": "la branca della chimica che si occupa del rapporto tra elettricità e reazioni chimiche"
+        },
+        "fr": {
+          "name": "électrochimie",
+          "description": "la branche de la chimie qui traite de la relation entre l'électricité et les réactions chimiques"
+        },
+        "es": {
+          "name": "electroquímica",
+          "description": "la rama de la química que se ocupa de la relación entre la electricidad y las reacciones químicas"
+        },
+        "zh": {
+          "name": "电化学",
+          "description": "研究电与化学反应之间关系的化学分支"
+        },
+        "ar": {
+          "name": "كيمياء كهربائية",
+          "description": "فرع الكيمياء الذي يعنى بالعلاقة بين الكهرباء والتفاعلات الكيميائية"
+        }
+      }
     },
     {
       "name": "biochemistry",
@@ -66,7 +118,33 @@
           "name": "Q7094",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Biochemie",
+          "description": "das Teilgebiet der Chemie, das sich mit den chemischen Vorgängen in lebenden Organismen befasst"
+        },
+        "it": {
+          "name": "biochimica",
+          "description": "la branca della chimica che si occupa dei processi chimici negli organismi viventi"
+        },
+        "fr": {
+          "name": "biochimie",
+          "description": "la branche de la chimie qui traite des processus chimiques au sein des organismes vivants"
+        },
+        "es": {
+          "name": "bioquímica",
+          "description": "la rama de la química que se ocupa de los procesos químicos de los organismos vivos"
+        },
+        "zh": {
+          "name": "生物化学",
+          "description": "研究生物体内化学过程的化学分支"
+        },
+        "ar": {
+          "name": "كيمياء حيوية",
+          "description": "فرع الكيمياء الذي يعنى بالعمليات الكيميائية داخل الكائنات الحية"
+        }
+      }
     },
     {
       "name": "molecule",
@@ -80,7 +158,33 @@
           "name": "Q11369",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Molekül",
+          "description": "eine Gruppe von zwei oder mehr Atomen, die durch chemische Bindungen zusammengehalten werden"
+        },
+        "it": {
+          "name": "molecola",
+          "description": "un gruppo di due o più atomi tenuti insieme da legami chimici"
+        },
+        "fr": {
+          "name": "molécule",
+          "description": "un groupe de deux atomes ou plus maintenus ensemble par des liaisons chimiques"
+        },
+        "es": {
+          "name": "molécula",
+          "description": "un grupo de dos o más átomos unidos por enlaces químicos"
+        },
+        "zh": {
+          "name": "分子",
+          "description": "由两个或两个以上原子通过化学键结合而成的原子组合"
+        },
+        "ar": {
+          "name": "جزيء",
+          "description": "مجموعة من ذرتين أو أكثر مترابطة بروابط كيميائية"
+        }
+      }
     },
     {
       "name": "ion",
@@ -98,11 +202,63 @@
     },
     {
       "name": "cation",
-      "description": "a positively charged ion"
+      "description": "a positively charged ion",
+      "translations": {
+        "de": {
+          "name": "Kation",
+          "description": "ein positiv geladenes Ion"
+        },
+        "it": {
+          "name": "catione",
+          "description": "uno ione con carica positiva"
+        },
+        "fr": {
+          "name": "cation",
+          "description": "un ion chargé positivement"
+        },
+        "es": {
+          "name": "catión",
+          "description": "un ion con carga positiva"
+        },
+        "zh": {
+          "name": "阳离子",
+          "description": "带正电荷的离子"
+        },
+        "ar": {
+          "name": "كاتيون",
+          "description": "أيون موجب الشحنة"
+        }
+      }
     },
     {
       "name": "anion",
-      "description": "a negatively charged ion"
+      "description": "a negatively charged ion",
+      "translations": {
+        "de": {
+          "name": "Anion",
+          "description": "ein negativ geladenes Ion"
+        },
+        "it": {
+          "name": "anione",
+          "description": "uno ione con carica negativa"
+        },
+        "fr": {
+          "name": "anion",
+          "description": "un ion chargé négativement"
+        },
+        "es": {
+          "name": "anión",
+          "description": "un ion con carga negativa"
+        },
+        "zh": {
+          "name": "阴离子",
+          "description": "带负电荷的离子"
+        },
+        "ar": {
+          "name": "أنيون",
+          "description": "أيون سالب الشحنة"
+        }
+      }
     },
     {
       "name": "mixture",
@@ -116,7 +272,33 @@
           "name": "Q169336",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Gemisch",
+          "description": "ein Material aus zwei oder mehr Stoffen, die nicht chemisch gebunden sind"
+        },
+        "it": {
+          "name": "miscela",
+          "description": "un materiale composto da due o più sostanze non legate chimicamente"
+        },
+        "fr": {
+          "name": "mélange",
+          "description": "une matière composée de deux substances ou plus qui ne sont pas liées chimiquement"
+        },
+        "es": {
+          "name": "mezcla",
+          "description": "un material formado por dos o más sustancias que no están unidas químicamente"
+        },
+        "zh": {
+          "name": "混合物",
+          "description": "由两种或两种以上未发生化学结合的物质组成的材料"
+        },
+        "ar": {
+          "name": "خليط",
+          "description": "مادة مكونة من مادتين أو أكثر غير مرتبطة كيميائيًا"
+        }
+      }
     },
     {
       "name": "isotope",
@@ -130,7 +312,33 @@
           "name": "Q25276",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Isotop",
+          "description": "Atome desselben Elements mit unterschiedlicher Neutronenzahl"
+        },
+        "it": {
+          "name": "isotopo",
+          "description": "atomi dello stesso elemento con un diverso numero di neutroni"
+        },
+        "fr": {
+          "name": "isotope",
+          "description": "atomes d'un même élément ayant des nombres de neutrons différents"
+        },
+        "es": {
+          "name": "isótopo",
+          "description": "átomos del mismo elemento con distinto número de neutrones"
+        },
+        "zh": {
+          "name": "同位素",
+          "description": "同一元素中中子数不同的原子"
+        },
+        "ar": {
+          "name": "نظير (كيمياء)",
+          "description": "ذرات العنصر نفسه التي تختلف في عدد النيوترونات"
+        }
+      }
     },
     {
       "name": "allotrope",
@@ -144,7 +352,33 @@
           "name": "Q81915",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Allotrop",
+          "description": "eine andere Strukturform desselben chemischen Elements"
+        },
+        "it": {
+          "name": "allotropo",
+          "description": "una diversa forma strutturale dello stesso elemento chimico"
+        },
+        "fr": {
+          "name": "allotrope",
+          "description": "une forme structurale différente d'un même élément chimique"
+        },
+        "es": {
+          "name": "alótropo",
+          "description": "una forma estructural distinta del mismo elemento químico"
+        },
+        "zh": {
+          "name": "同素异形体",
+          "description": "同一化学元素的不同结构形式"
+        },
+        "ar": {
+          "name": "متآصل",
+          "description": "شكل بنيوي مختلف للعنصر الكيميائي نفسه"
+        }
+      }
     },
     {
       "name": "electronegativity",
@@ -158,7 +392,33 @@
           "name": "Q78974",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Elektronegativität",
+          "description": "das Bestreben eines Atoms, ein gemeinsames Elektronenpaar anzuziehen"
+        },
+        "it": {
+          "name": "elettronegatività",
+          "description": "la tendenza di un atomo ad attrarre una coppia di elettroni condivisa"
+        },
+        "fr": {
+          "name": "électronégativité",
+          "description": "la tendance d'un atome à attirer une paire d'électrons partagée"
+        },
+        "es": {
+          "name": "electronegatividad",
+          "description": "la tendencia de un átomo a atraer un par de electrones compartido"
+        },
+        "zh": {
+          "name": "电负性",
+          "description": "原子吸引共用电子对的能力"
+        },
+        "ar": {
+          "name": "كهرسلبية",
+          "description": "ميل الذرة إلى جذب زوج إلكترونات مشترك"
+        }
+      }
     },
     {
       "name": "valence",
@@ -172,7 +432,33 @@
           "name": "Q171407",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Valenz",
+          "description": "das Bindungsvermögen eines Atoms, gegeben durch die Zahl der Bindungen, die es eingeht"
+        },
+        "it": {
+          "name": "valenza",
+          "description": "la capacità di combinazione di un atomo, data dal numero di legami che forma"
+        },
+        "fr": {
+          "name": "valence",
+          "description": "la capacité de combinaison d'un atome, donnée par le nombre de liaisons qu'il forme"
+        },
+        "es": {
+          "name": "valencia",
+          "description": "la capacidad de combinación de un átomo, dada por el número de enlaces que forma"
+        },
+        "zh": {
+          "name": "化合价",
+          "description": "原子的化合能力，由其形成的化学键数目表示"
+        },
+        "ar": {
+          "name": "تكافؤ",
+          "description": "قدرة الذرة على الاتحاد، ويُعبَّر عنها بعدد الروابط التي تكوّنها"
+        }
+      }
     },
     {
       "name": "orbital",
@@ -186,7 +472,33 @@
           "name": "Q53860",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Orbital",
+          "description": "ein Bereich um den Atomkern, in dem sich ein Elektron wahrscheinlich aufhält"
+        },
+        "it": {
+          "name": "orbitale",
+          "description": "una regione attorno al nucleo in cui è probabile trovare un elettrone"
+        },
+        "fr": {
+          "name": "orbitale",
+          "description": "une région autour du noyau où un électron a de fortes chances de se trouver"
+        },
+        "es": {
+          "name": "orbital",
+          "description": "una región alrededor del núcleo donde es probable encontrar un electrón"
+        },
+        "zh": {
+          "name": "原子轨道",
+          "description": "原子核周围电子可能出现的区域"
+        },
+        "ar": {
+          "name": "مدار ذري",
+          "description": "منطقة حول النواة يُرجَّح وجود الإلكترون فيها"
+        }
+      }
     },
     {
       "name": "reactant",
@@ -200,11 +512,63 @@
           "name": "Q2356542",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Edukt",
+          "description": "ein Stoff, der bei einer chemischen Reaktion verbraucht wird"
+        },
+        "it": {
+          "name": "reagente",
+          "description": "una sostanza che si consuma durante una reazione chimica"
+        },
+        "fr": {
+          "name": "réactif",
+          "description": "une substance consommée au cours d'une réaction chimique"
+        },
+        "es": {
+          "name": "reactivo",
+          "description": "una sustancia que se consume durante una reacción química"
+        },
+        "zh": {
+          "name": "反应物",
+          "description": "化学反应中被消耗的物质"
+        },
+        "ar": {
+          "name": "متفاعل",
+          "description": "مادة تُستهلك أثناء تفاعل كيميائي"
+        }
+      }
     },
     {
       "name": "half",
-      "description": "one of two equal parts of a whole"
+      "description": "one of two equal parts of a whole",
+      "translations": {
+        "de": {
+          "name": "Hälfte",
+          "description": "einer von zwei gleichen Teilen eines Ganzen"
+        },
+        "it": {
+          "name": "metà",
+          "description": "una delle due parti uguali di un intero"
+        },
+        "fr": {
+          "name": "moitié",
+          "description": "l'une des deux parties égales d'un tout"
+        },
+        "es": {
+          "name": "mitad",
+          "description": "una de las dos partes iguales de un todo"
+        },
+        "zh": {
+          "name": "一半",
+          "description": "整体的两个相等部分之一"
+        },
+        "ar": {
+          "name": "نصف",
+          "description": "أحد جزأين متساويين من كل"
+        }
+      }
     },
     {
       "name": "life"
@@ -221,7 +585,33 @@
           "name": "Q82264",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Katalysator",
+          "description": "ein Stoff, der die Geschwindigkeit einer Reaktion erhöht, ohne dabei verbraucht zu werden"
+        },
+        "it": {
+          "name": "catalizzatore",
+          "description": "una sostanza che aumenta la velocità di una reazione senza essere consumata"
+        },
+        "fr": {
+          "name": "catalyseur",
+          "description": "une substance qui augmente la vitesse d'une réaction sans être consommée"
+        },
+        "es": {
+          "name": "catalizador",
+          "description": "una sustancia que aumenta la velocidad de una reacción sin consumirse"
+        },
+        "zh": {
+          "name": "催化剂",
+          "description": "能提高反应速率而自身不被消耗的物质"
+        },
+        "ar": {
+          "name": "عامل حفاز",
+          "description": "مادة تزيد سرعة التفاعل دون أن تُستهلك"
+        }
+      }
     },
     {
       "name": "exothermic",
@@ -235,7 +625,33 @@
           "name": "Q60661",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "exotherm",
+          "description": "bezeichnet eine Reaktion, die Energie in Form von Wärme abgibt"
+        },
+        "it": {
+          "name": "esotermico",
+          "description": "che descrive una reazione che libera energia sotto forma di calore"
+        },
+        "fr": {
+          "name": "exothermique",
+          "description": "qualifie une réaction qui libère de l'énergie sous forme de chaleur"
+        },
+        "es": {
+          "name": "exotérmico",
+          "description": "que describe una reacción que libera energía en forma de calor"
+        },
+        "zh": {
+          "name": "放热",
+          "description": "描述以热的形式释放能量的反应"
+        },
+        "ar": {
+          "name": "طارد للحرارة",
+          "description": "يصف تفاعلًا يطلق الطاقة على شكل حرارة"
+        }
+      }
     },
     {
       "name": "endothermic",
@@ -249,7 +665,33 @@
           "name": "Q12571883",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "endotherm",
+          "description": "bezeichnet eine Reaktion, die Energie in Form von Wärme aufnimmt"
+        },
+        "it": {
+          "name": "endotermico",
+          "description": "che descrive una reazione che assorbe energia sotto forma di calore"
+        },
+        "fr": {
+          "name": "endothermique",
+          "description": "qualifie une réaction qui absorbe de l'énergie sous forme de chaleur"
+        },
+        "es": {
+          "name": "endotérmico",
+          "description": "que describe una reacción que absorbe energía en forma de calor"
+        },
+        "zh": {
+          "name": "吸热",
+          "description": "描述以热的形式吸收能量的反应"
+        },
+        "ar": {
+          "name": "ماص للحرارة",
+          "description": "يصف تفاعلًا يمتص الطاقة على شكل حرارة"
+        }
+      }
     },
     {
       "name": "solution",
@@ -277,11 +719,63 @@
           "name": "Q146505",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Lösungsmittel",
+          "description": "der Stoff, der einen gelösten Stoff löst und so eine Lösung bildet"
+        },
+        "it": {
+          "name": "solvente",
+          "description": "la sostanza che scioglie un soluto formando una soluzione"
+        },
+        "fr": {
+          "name": "solvant",
+          "description": "la substance qui dissout un soluté pour former une solution"
+        },
+        "es": {
+          "name": "disolvente",
+          "description": "la sustancia que disuelve un soluto para formar una disolución"
+        },
+        "zh": {
+          "name": "溶剂",
+          "description": "溶解溶质而形成溶液的物质"
+        },
+        "ar": {
+          "name": "مذيب",
+          "description": "المادة التي تذيب المذاب لتكوين محلول"
+        }
+      }
     },
     {
       "name": "solute",
-      "description": "the substance that is dissolved in a solvent"
+      "description": "the substance that is dissolved in a solvent",
+      "translations": {
+        "de": {
+          "name": "gelöster Stoff",
+          "description": "der Stoff, der in einem Lösungsmittel gelöst ist"
+        },
+        "it": {
+          "name": "soluto",
+          "description": "la sostanza disciolta in un solvente"
+        },
+        "fr": {
+          "name": "soluté",
+          "description": "la substance dissoute dans un solvant"
+        },
+        "es": {
+          "name": "soluto",
+          "description": "la sustancia disuelta en un disolvente"
+        },
+        "zh": {
+          "name": "溶质",
+          "description": "溶解在溶剂中的物质"
+        },
+        "ar": {
+          "name": "مذاب",
+          "description": "المادة المذابة في مذيب"
+        }
+      }
     },
     {
       "name": "concentration"
@@ -298,7 +792,33 @@
           "name": "Q672821",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Molarität",
+          "description": "die Stoffmenge des gelösten Stoffes in Mol pro Liter Lösung"
+        },
+        "it": {
+          "name": "molarità",
+          "description": "la quantità di soluto in moli per litro di soluzione"
+        },
+        "fr": {
+          "name": "molarité",
+          "description": "la quantité de soluté en moles par litre de solution"
+        },
+        "es": {
+          "name": "molaridad",
+          "description": "la cantidad de soluto en moles por litro de disolución"
+        },
+        "zh": {
+          "name": "物质的量浓度",
+          "description": "每升溶液中所含溶质的摩尔数"
+        },
+        "ar": {
+          "name": "مولارية",
+          "description": "كمية المذاب بالمول لكل لتر من المحلول"
+        }
+      }
     },
     {
       "name": "molality",
@@ -312,7 +832,33 @@
           "name": "Q172623",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Molalität",
+          "description": "die Stoffmenge des gelösten Stoffes in Mol pro Kilogramm Lösungsmittel"
+        },
+        "it": {
+          "name": "molalità",
+          "description": "la quantità di soluto in moli per chilogrammo di solvente"
+        },
+        "fr": {
+          "name": "molalité",
+          "description": "la quantité de soluté en moles par kilogramme de solvant"
+        },
+        "es": {
+          "name": "molalidad",
+          "description": "la cantidad de soluto en moles por kilogramo de disolvente"
+        },
+        "zh": {
+          "name": "质量摩尔浓度",
+          "description": "每千克溶剂中所含溶质的摩尔数"
+        },
+        "ar": {
+          "name": "مولالية",
+          "description": "كمية المذاب بالمول لكل كيلوغرام من المذيب"
+        }
+      }
     },
     {
       "name": "dilution",
@@ -326,7 +872,33 @@
           "name": "Q3028008",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Verdünnung",
+          "description": "der Vorgang, die Konzentration eines gelösten Stoffes zu verringern"
+        },
+        "it": {
+          "name": "diluizione",
+          "description": "il processo di riduzione della concentrazione di un soluto"
+        },
+        "fr": {
+          "name": "dilution",
+          "description": "le processus de diminution de la concentration d'un soluté"
+        },
+        "es": {
+          "name": "dilución",
+          "description": "el proceso de reducir la concentración de un soluto"
+        },
+        "zh": {
+          "name": "稀释",
+          "description": "降低溶质浓度的过程"
+        },
+        "ar": {
+          "name": "تخفيف (كيمياء)",
+          "description": "عملية خفض تركيز المذاب"
+        }
+      }
     },
     {
       "name": "solubility",
@@ -340,7 +912,33 @@
           "name": "Q170731",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Löslichkeit",
+          "description": "die größte Menge eines gelösten Stoffes, die sich in einem bestimmten Lösungsmittel löst"
+        },
+        "it": {
+          "name": "solubilità",
+          "description": "la quantità massima di un soluto che si scioglie in un dato solvente"
+        },
+        "fr": {
+          "name": "solubilité",
+          "description": "la quantité maximale d'un soluté qui se dissout dans un solvant donné"
+        },
+        "es": {
+          "name": "solubilidad",
+          "description": "la cantidad máxima de un soluto que se disuelve en un disolvente dado"
+        },
+        "zh": {
+          "name": "溶解度",
+          "description": "一定溶剂中所能溶解的溶质的最大量"
+        },
+        "ar": {
+          "name": "ذوبانية",
+          "description": "أقصى كمية من المذاب تذوب في مذيب معين"
+        }
+      }
     },
     {
       "name": "titration",
@@ -354,7 +952,33 @@
           "name": "Q191010",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Titration",
+          "description": "ein Verfahren zur Bestimmung einer Konzentration durch kontrollierte Zugabe eines Reagenzes"
+        },
+        "it": {
+          "name": "titolazione (chimica)",
+          "description": "un metodo per determinare la concentrazione mediante l'aggiunta controllata di un reagente"
+        },
+        "fr": {
+          "name": "titrage",
+          "description": "une méthode de détermination de la concentration par l'ajout contrôlé d'un réactif"
+        },
+        "es": {
+          "name": "valoración (química)",
+          "description": "un método para determinar la concentración mediante la adición controlada de un reactivo"
+        },
+        "zh": {
+          "name": "滴定",
+          "description": "通过控制试剂的加入量来测定浓度的方法"
+        },
+        "ar": {
+          "name": "معايرة (كيمياء)",
+          "description": "طريقة لتعيين التركيز بإضافة كاشف بصورة مضبوطة"
+        }
+      }
     },
     {
       "name": "pH",
@@ -368,11 +992,63 @@
           "name": "Q40936",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "pH",
+          "description": "ein Maß für die Acidität, gegeben durch den negativen Logarithmus der Wasserstoffionenkonzentration"
+        },
+        "it": {
+          "name": "pH",
+          "description": "una misura dell'acidità data dal logaritmo negativo della concentrazione degli ioni idrogeno"
+        },
+        "fr": {
+          "name": "pH",
+          "description": "une mesure de l'acidité donnée par le logarithme négatif de la concentration en ions hydrogène"
+        },
+        "es": {
+          "name": "pH",
+          "description": "una medida de la acidez dada por el logaritmo negativo de la concentración de iones hidrógeno"
+        },
+        "zh": {
+          "name": "pH",
+          "description": "以氢离子浓度的负对数表示的酸度量度"
+        },
+        "ar": {
+          "name": "pH",
+          "description": "مقياس للحموضة يُعطى بسالب لوغاريتم تركيز أيونات الهيدروجين"
+        }
+      }
     },
     {
       "name": "pOH",
-      "description": "a measure of basicity given by the negative logarithm of the hydroxide ion concentration"
+      "description": "a measure of basicity given by the negative logarithm of the hydroxide ion concentration",
+      "translations": {
+        "de": {
+          "name": "pOH",
+          "description": "ein Maß für die Basizität, gegeben durch den negativen Logarithmus der Hydroxidionenkonzentration"
+        },
+        "it": {
+          "name": "pOH",
+          "description": "una misura della basicità data dal logaritmo negativo della concentrazione degli ioni idrossido"
+        },
+        "fr": {
+          "name": "pOH",
+          "description": "une mesure de la basicité donnée par le logarithme négatif de la concentration en ions hydroxyde"
+        },
+        "es": {
+          "name": "pOH",
+          "description": "una medida de la basicidad dada por el logaritmo negativo de la concentración de iones hidróxido"
+        },
+        "zh": {
+          "name": "pOH",
+          "description": "以氢氧根离子浓度的负对数表示的碱度量度"
+        },
+        "ar": {
+          "name": "pOH",
+          "description": "مقياس للقاعدية يُعطى بسالب لوغاريتم تركيز أيونات الهيدروكسيد"
+        }
+      }
     },
     {
       "name": "pKa",
@@ -386,7 +1062,33 @@
           "name": "Q325519",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "pKa",
+          "description": "der negative Logarithmus der Säurekonstante"
+        },
+        "it": {
+          "name": "pKa",
+          "description": "il logaritmo negativo della costante di dissociazione acida"
+        },
+        "fr": {
+          "name": "pKa",
+          "description": "le logarithme négatif de la constante d'acidité"
+        },
+        "es": {
+          "name": "pKa",
+          "description": "el logaritmo negativo de la constante de disociación ácida"
+        },
+        "zh": {
+          "name": "pKa",
+          "description": "酸解离常数的负对数"
+        },
+        "ar": {
+          "name": "pKa",
+          "description": "سالب لوغاريتم ثابت تفكك الحمض"
+        }
+      }
     },
     {
       "name": "acid",
@@ -414,7 +1116,33 @@
           "name": "Q485742",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Alkali",
+          "description": "eine lösliche Base, die in Wasser Hydroxidionen freisetzt"
+        },
+        "it": {
+          "name": "alcali",
+          "description": "una base solubile che libera ioni idrossido in acqua"
+        },
+        "fr": {
+          "name": "alcali",
+          "description": "une base soluble qui libère des ions hydroxyde dans l'eau"
+        },
+        "es": {
+          "name": "álcali",
+          "description": "una base soluble que libera iones hidróxido en el agua"
+        },
+        "zh": {
+          "name": "碱",
+          "description": "在水中释放氢氧根离子的可溶性碱"
+        },
+        "ar": {
+          "name": "قلوي",
+          "description": "قاعدة ذوابة تطلق أيونات الهيدروكسيد في الماء"
+        }
+      }
     },
     {
       "name": "salt",
@@ -442,7 +1170,33 @@
           "name": "Q208465",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Puffer",
+          "description": "eine Lösung, die Änderungen des pH-Werts bei Zugabe von Säure oder Base entgegenwirkt"
+        },
+        "it": {
+          "name": "tampone",
+          "description": "una soluzione che si oppone alle variazioni di pH quando si aggiunge un acido o una base"
+        },
+        "fr": {
+          "name": "tampon",
+          "description": "une solution qui résiste aux variations de pH lors de l'ajout d'un acide ou d'une base"
+        },
+        "es": {
+          "name": "tampón",
+          "description": "una disolución que resiste los cambios de pH al añadir un ácido o una base"
+        },
+        "zh": {
+          "name": "缓冲溶液",
+          "description": "加入酸或碱时能抵抗pH变化的溶液"
+        },
+        "ar": {
+          "name": "محلول منظم",
+          "description": "محلول يقاوم تغيرات pH عند إضافة حمض أو قاعدة"
+        }
+      }
     },
     {
       "name": "neutralization",
@@ -456,7 +1210,33 @@
           "name": "Q337120",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Neutralisation",
+          "description": "die Reaktion einer Säure mit einer Base zu einem Salz und Wasser"
+        },
+        "it": {
+          "name": "neutralizzazione",
+          "description": "la reazione di un acido con una base che forma un sale e acqua"
+        },
+        "fr": {
+          "name": "neutralisation",
+          "description": "la réaction d'un acide et d'une base qui forme un sel et de l'eau"
+        },
+        "es": {
+          "name": "neutralización",
+          "description": "la reacción de un ácido y una base que forma una sal y agua"
+        },
+        "zh": {
+          "name": "中和",
+          "description": "酸与碱反应生成盐和水的过程"
+        },
+        "ar": {
+          "name": "تعادل",
+          "description": "تفاعل حمض مع قاعدة لتكوين ملح وماء"
+        }
+      }
     },
     {
       "name": "oxidation",
@@ -466,7 +1246,33 @@
           "name": "Redox",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Oxidation",
+          "description": "die Abgabe von Elektronen durch ein Teilchen während einer Reaktion"
+        },
+        "it": {
+          "name": "ossidazione",
+          "description": "la perdita di elettroni da parte di una specie chimica durante una reazione"
+        },
+        "fr": {
+          "name": "oxydation",
+          "description": "la perte d'électrons par une espèce chimique au cours d'une réaction"
+        },
+        "es": {
+          "name": "oxidación",
+          "description": "la pérdida de electrones por una especie química durante una reacción"
+        },
+        "zh": {
+          "name": "氧化",
+          "description": "反应过程中某一物种失去电子"
+        },
+        "ar": {
+          "name": "أكسدة",
+          "description": "فقدان نوع كيميائي للإلكترونات أثناء تفاعل"
+        }
+      }
     },
     {
       "name": "reduction"
@@ -483,7 +1289,33 @@
           "name": "Q176140",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Elektrode",
+          "description": "ein Leiter, durch den Strom in einen Elektrolyten eintritt oder ihn verlässt"
+        },
+        "it": {
+          "name": "elettrodo",
+          "description": "un conduttore attraverso il quale la corrente entra in un elettrolita o ne esce"
+        },
+        "fr": {
+          "name": "électrode",
+          "description": "un conducteur par lequel le courant entre dans un électrolyte ou en sort"
+        },
+        "es": {
+          "name": "electrodo",
+          "description": "un conductor a través del cual la corriente entra en un electrolito o sale de él"
+        },
+        "zh": {
+          "name": "电极",
+          "description": "电流进入或离开电解质所经过的导体"
+        },
+        "ar": {
+          "name": "قطب كهربائي",
+          "description": "موصل يدخل عبره التيار إلى إلكتروليت أو يخرج منه"
+        }
+      }
     },
     {
       "name": "anode",
@@ -497,7 +1329,33 @@
           "name": "Q181232",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Anode",
+          "description": "die Elektrode, an der die Oxidation stattfindet"
+        },
+        "it": {
+          "name": "anodo",
+          "description": "l'elettrodo in cui avviene l'ossidazione"
+        },
+        "fr": {
+          "name": "anode",
+          "description": "l'électrode où se produit l'oxydation"
+        },
+        "es": {
+          "name": "ánodo",
+          "description": "el electrodo en el que se produce la oxidación"
+        },
+        "zh": {
+          "name": "阳极",
+          "description": "发生氧化反应的电极"
+        },
+        "ar": {
+          "name": "مصعد",
+          "description": "القطب الذي تحدث عنده الأكسدة"
+        }
+      }
     },
     {
       "name": "cathode",
@@ -511,7 +1369,33 @@
           "name": "Q175233",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kathode",
+          "description": "die Elektrode, an der die Reduktion stattfindet"
+        },
+        "it": {
+          "name": "catodo",
+          "description": "l'elettrodo in cui avviene la riduzione"
+        },
+        "fr": {
+          "name": "cathode",
+          "description": "l'électrode où se produit la réduction"
+        },
+        "es": {
+          "name": "cátodo",
+          "description": "el electrodo en el que se produce la reducción"
+        },
+        "zh": {
+          "name": "阴极",
+          "description": "发生还原反应的电极"
+        },
+        "ar": {
+          "name": "مهبط",
+          "description": "القطب الذي يحدث عنده الاختزال"
+        }
+      }
     },
     {
       "name": "electrolysis",
@@ -525,7 +1409,33 @@
           "name": "Q64403",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Elektrolyse",
+          "description": "das Erzwingen einer nicht freiwillig ablaufenden Reaktion mit elektrischem Strom"
+        },
+        "it": {
+          "name": "elettrolisi",
+          "description": "lo svolgimento di una reazione non spontanea per mezzo della corrente elettrica"
+        },
+        "fr": {
+          "name": "électrolyse",
+          "description": "le fait de provoquer une réaction non spontanée à l'aide d'un courant électrique"
+        },
+        "es": {
+          "name": "electrólisis",
+          "description": "la realización de una reacción no espontánea mediante corriente eléctrica"
+        },
+        "zh": {
+          "name": "电解",
+          "description": "利用电流驱动非自发反应的过程"
+        },
+        "ar": {
+          "name": "تحليل كهربائي",
+          "description": "إحداث تفاعل غير تلقائي باستخدام التيار الكهربائي"
+        }
+      }
     },
     {
       "name": "hydrocarbon",
@@ -539,7 +1449,33 @@
           "name": "Q43648",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kohlenwasserstoff",
+          "description": "eine organische Verbindung, die nur aus Wasserstoff und Kohlenstoff besteht"
+        },
+        "it": {
+          "name": "idrocarburo",
+          "description": "un composto organico costituito solo da idrogeno e carbonio"
+        },
+        "fr": {
+          "name": "hydrocarbure",
+          "description": "un composé organique constitué uniquement d'hydrogène et de carbone"
+        },
+        "es": {
+          "name": "hidrocarburo",
+          "description": "un compuesto orgánico formado solo por hidrógeno y carbono"
+        },
+        "zh": {
+          "name": "烃",
+          "description": "仅由氢和碳组成的有机化合物"
+        },
+        "ar": {
+          "name": "هيدروكربون",
+          "description": "مركب عضوي يتكون من الهيدروجين والكربون فقط"
+        }
+      }
     },
     {
       "name": "isomer",
@@ -553,7 +1489,33 @@
           "name": "Q127950",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Isomer",
+          "description": "eine von mehreren Verbindungen mit derselben Formel, aber unterschiedlicher Struktur"
+        },
+        "it": {
+          "name": "isomero",
+          "description": "uno di più composti con la stessa formula ma struttura diversa"
+        },
+        "fr": {
+          "name": "isomère",
+          "description": "l'un de plusieurs composés de même formule mais de structure différente"
+        },
+        "es": {
+          "name": "isómero",
+          "description": "uno de varios compuestos con la misma fórmula pero distinta estructura"
+        },
+        "zh": {
+          "name": "同分异构体",
+          "description": "分子式相同而结构不同的几种化合物之一"
+        },
+        "ar": {
+          "name": "أيزومر",
+          "description": "أحد عدة مركبات لها الصيغة نفسها وتختلف في البنية"
+        }
+      }
     },
     {
       "name": "polymer",
@@ -567,7 +1529,33 @@
           "name": "Q81163",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Polymer",
+          "description": "ein großes Molekül aus vielen sich wiederholenden Monomereinheiten"
+        },
+        "it": {
+          "name": "polimero",
+          "description": "una grande molecola costituita da molte unità monomeriche ripetute"
+        },
+        "fr": {
+          "name": "polymère",
+          "description": "une grande molécule formée de nombreuses unités monomères répétées"
+        },
+        "es": {
+          "name": "polímero",
+          "description": "una molécula grande formada por muchas unidades monoméricas repetidas"
+        },
+        "zh": {
+          "name": "聚合物",
+          "description": "由许多重复的单体单元构成的大分子"
+        },
+        "ar": {
+          "name": "بوليمر",
+          "description": "جزيء كبير يتكون من وحدات مونومرية متكررة كثيرة"
+        }
+      }
     },
     {
       "name": "monomer",
@@ -581,7 +1569,33 @@
           "name": "Q178827",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Monomer",
+          "description": "ein kleines Molekül, das sich mit anderen zu einem Polymer verbinden kann"
+        },
+        "it": {
+          "name": "monomero",
+          "description": "una piccola molecola che può legarsi ad altre per formare un polimero"
+        },
+        "fr": {
+          "name": "monomère",
+          "description": "une petite molécule qui peut se lier à d'autres pour former un polymère"
+        },
+        "es": {
+          "name": "monómero",
+          "description": "una molécula pequeña que puede enlazarse con otras para formar un polímero"
+        },
+        "zh": {
+          "name": "单体",
+          "description": "可相互结合形成聚合物的小分子"
+        },
+        "ar": {
+          "name": "مونومر",
+          "description": "جزيء صغير يمكن أن يرتبط بغيره لتكوين بوليمر"
+        }
+      }
     },
     {
       "name": "enzyme",
@@ -595,7 +1609,33 @@
           "name": "Q8047",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Enzym",
+          "description": "ein Protein, das eine biochemische Reaktion katalysiert"
+        },
+        "it": {
+          "name": "enzima",
+          "description": "una proteina che catalizza una reazione biochimica"
+        },
+        "fr": {
+          "name": "enzyme",
+          "description": "une protéine qui catalyse une réaction biochimique"
+        },
+        "es": {
+          "name": "enzima",
+          "description": "una proteína que cataliza una reacción bioquímica"
+        },
+        "zh": {
+          "name": "酶",
+          "description": "催化生化反应的蛋白质"
+        },
+        "ar": {
+          "name": "إنزيم",
+          "description": "بروتين يحفز تفاعلًا كيميائيًا حيويًا"
+        }
+      }
     },
     {
       "name": "metabolism",
@@ -609,7 +1649,33 @@
           "name": "Q1057",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Stoffwechsel",
+          "description": "die Gesamtheit der chemischen Reaktionen, die das Leben eines Organismus erhalten"
+        },
+        "it": {
+          "name": "metabolismo",
+          "description": "l'insieme delle reazioni chimiche che mantengono in vita un organismo"
+        },
+        "fr": {
+          "name": "métabolisme",
+          "description": "l'ensemble des réactions chimiques qui entretiennent la vie dans un organisme"
+        },
+        "es": {
+          "name": "metabolismo",
+          "description": "el conjunto de reacciones químicas que mantienen la vida en un organismo"
+        },
+        "zh": {
+          "name": "新陈代谢",
+          "description": "维持生物体生命的一系列化学反应"
+        },
+        "ar": {
+          "name": "أيض",
+          "description": "مجموعة التفاعلات الكيميائية التي تحفظ الحياة في الكائن الحي"
+        }
+      }
     },
     {
       "name": "Arrhenius",
@@ -623,7 +1689,33 @@
           "name": "Q80956",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Arrhenius",
+          "description": "Wissenschaftler, nach dem ein Gesetz oder eine Gleichung der Chemie benannt ist"
+        },
+        "it": {
+          "name": "Arrhenius",
+          "description": "scienziato da cui prende il nome una legge o un'equazione della chimica"
+        },
+        "fr": {
+          "name": "Arrhenius",
+          "description": "scientifique qui a donné son nom à une loi ou à une équation de la chimie"
+        },
+        "es": {
+          "name": "Arrhenius",
+          "description": "científico que da nombre a una ley o ecuación de la química"
+        },
+        "zh": {
+          "name": "阿伦尼乌斯",
+          "description": "某一化学定律或方程以其命名的科学家"
+        },
+        "ar": {
+          "name": "أرهينيوس",
+          "description": "عالم سُمّي باسمه قانون أو معادلة في الكيمياء"
+        }
+      }
     },
     {
       "name": "Boyle",
@@ -637,7 +1729,33 @@
           "name": "Q43393",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Boyle",
+          "description": "Wissenschaftler, nach dem ein Gesetz oder eine Gleichung der Chemie benannt ist"
+        },
+        "it": {
+          "name": "Boyle",
+          "description": "scienziato da cui prende il nome una legge o un'equazione della chimica"
+        },
+        "fr": {
+          "name": "Boyle",
+          "description": "scientifique qui a donné son nom à une loi ou à une équation de la chimie"
+        },
+        "es": {
+          "name": "Boyle",
+          "description": "científico que da nombre a una ley o ecuación de la química"
+        },
+        "zh": {
+          "name": "玻意耳",
+          "description": "某一化学定律或方程以其命名的科学家"
+        },
+        "ar": {
+          "name": "بويل",
+          "description": "عالم سُمّي باسمه قانون أو معادلة في الكيمياء"
+        }
+      }
     },
     {
       "name": "Charles",
@@ -651,7 +1769,33 @@
           "name": "Q332105",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Charles",
+          "description": "Wissenschaftler, nach dem ein Gesetz oder eine Gleichung der Chemie benannt ist"
+        },
+        "it": {
+          "name": "Charles",
+          "description": "scienziato da cui prende il nome una legge o un'equazione della chimica"
+        },
+        "fr": {
+          "name": "Charles",
+          "description": "scientifique qui a donné son nom à une loi ou à une équation de la chimie"
+        },
+        "es": {
+          "name": "Charles",
+          "description": "científico que da nombre a una ley o ecuación de la química"
+        },
+        "zh": {
+          "name": "查理",
+          "description": "某一化学定律或方程以其命名的科学家"
+        },
+        "ar": {
+          "name": "شارل",
+          "description": "عالم سُمّي باسمه قانون أو معادلة في الكيمياء"
+        }
+      }
     },
     {
       "name": "Dalton",
@@ -665,7 +1809,33 @@
           "name": "Q41284",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Dalton",
+          "description": "Wissenschaftler, nach dem ein Gesetz oder eine Gleichung der Chemie benannt ist"
+        },
+        "it": {
+          "name": "Dalton",
+          "description": "scienziato da cui prende il nome una legge o un'equazione della chimica"
+        },
+        "fr": {
+          "name": "Dalton",
+          "description": "scientifique qui a donné son nom à une loi ou à une équation de la chimie"
+        },
+        "es": {
+          "name": "Dalton",
+          "description": "científico que da nombre a una ley o ecuación de la química"
+        },
+        "zh": {
+          "name": "道尔顿",
+          "description": "某一化学定律或方程以其命名的科学家"
+        },
+        "ar": {
+          "name": "دالتون",
+          "description": "عالم سُمّي باسمه قانون أو معادلة في الكيمياء"
+        }
+      }
     },
     {
       "name": "Hess",
@@ -679,7 +1849,33 @@
           "name": "Q115669",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Hess",
+          "description": "Wissenschaftler, nach dem ein Gesetz oder eine Gleichung der Chemie benannt ist"
+        },
+        "it": {
+          "name": "Hess",
+          "description": "scienziato da cui prende il nome una legge o un'equazione della chimica"
+        },
+        "fr": {
+          "name": "Hess",
+          "description": "scientifique qui a donné son nom à une loi ou à une équation de la chimie"
+        },
+        "es": {
+          "name": "Hess",
+          "description": "científico que da nombre a una ley o ecuación de la química"
+        },
+        "zh": {
+          "name": "盖斯",
+          "description": "某一化学定律或方程以其命名的科学家"
+        },
+        "ar": {
+          "name": "هس",
+          "description": "عالم سُمّي باسمه قانون أو معادلة في الكيمياء"
+        }
+      }
     },
     {
       "name": "Le Chatelier",
@@ -693,7 +1889,33 @@
           "name": "Q121926",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Le Chatelier",
+          "description": "Wissenschaftler, nach dem ein Gesetz oder eine Gleichung der Chemie benannt ist"
+        },
+        "it": {
+          "name": "Le Chatelier",
+          "description": "scienziato da cui prende il nome una legge o un'equazione della chimica"
+        },
+        "fr": {
+          "name": "Le Chatelier",
+          "description": "scientifique qui a donné son nom à une loi ou à une équation de la chimie"
+        },
+        "es": {
+          "name": "Le Chatelier",
+          "description": "científico que da nombre a una ley o ecuación de la química"
+        },
+        "zh": {
+          "name": "勒夏特列",
+          "description": "某一化学定律或方程以其命名的科学家"
+        },
+        "ar": {
+          "name": "لو شاتلييه",
+          "description": "عالم سُمّي باسمه قانون أو معادلة في الكيمياء"
+        }
+      }
     },
     {
       "name": "Nernst",
@@ -707,7 +1929,33 @@
           "name": "Q57125",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Nernst",
+          "description": "Wissenschaftler, nach dem ein Gesetz oder eine Gleichung der Chemie benannt ist"
+        },
+        "it": {
+          "name": "Nernst",
+          "description": "scienziato da cui prende il nome una legge o un'equazione della chimica"
+        },
+        "fr": {
+          "name": "Nernst",
+          "description": "scientifique qui a donné son nom à une loi ou à une équation de la chimie"
+        },
+        "es": {
+          "name": "Nernst",
+          "description": "científico que da nombre a una ley o ecuación de la química"
+        },
+        "zh": {
+          "name": "能斯特",
+          "description": "某一化学定律或方程以其命名的科学家"
+        },
+        "ar": {
+          "name": "نيرنست",
+          "description": "عالم سُمّي باسمه قانون أو معادلة في الكيمياء"
+        }
+      }
     },
     {
       "name": "Raoult",
@@ -721,10 +1969,56 @@
           "name": "Q379506",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Raoult",
+          "description": "Wissenschaftler, nach dem ein Gesetz oder eine Gleichung der Chemie benannt ist"
+        },
+        "it": {
+          "name": "Raoult",
+          "description": "scienziato da cui prende il nome una legge o un'equazione della chimica"
+        },
+        "fr": {
+          "name": "Raoult",
+          "description": "scientifique qui a donné son nom à une loi ou à une équation de la chimie"
+        },
+        "es": {
+          "name": "Raoult",
+          "description": "científico que da nombre a una ley o ecuación de la química"
+        },
+        "zh": {
+          "name": "拉乌尔",
+          "description": "某一化学定律或方程以其命名的科学家"
+        },
+        "ar": {
+          "name": "راؤول",
+          "description": "عالم سُمّي باسمه قانون أو معادلة في الكيمياء"
+        }
+      }
     },
     {
-      "name": "Gibbs"
+      "name": "Gibbs",
+      "translations": {
+        "de": {
+          "name": "Gibbs"
+        },
+        "it": {
+          "name": "Gibbs"
+        },
+        "fr": {
+          "name": "Gibbs"
+        },
+        "es": {
+          "name": "Gibbs"
+        },
+        "zh": {
+          "name": "吉布斯"
+        },
+        "ar": {
+          "name": "غيبس"
+        }
+      }
     },
     {
       "name": "general"
@@ -733,22 +2027,122 @@
       "name": "physical"
     },
     {
-      "name": "organic"
+      "name": "organic",
+      "translations": {
+        "de": {
+          "name": "organisch"
+        },
+        "it": {
+          "name": "organico"
+        },
+        "fr": {
+          "name": "organique"
+        },
+        "es": {
+          "name": "orgánico"
+        },
+        "zh": {
+          "name": "有机"
+        },
+        "ar": {
+          "name": "عضوي"
+        }
+      }
     },
     {
-      "name": "analytical"
+      "name": "analytical",
+      "translations": {
+        "de": {
+          "name": "analytisch"
+        },
+        "it": {
+          "name": "analitico"
+        },
+        "fr": {
+          "name": "analytique"
+        },
+        "es": {
+          "name": "analítico"
+        },
+        "zh": {
+          "name": "分析的"
+        },
+        "ar": {
+          "name": "تحليلي"
+        }
+      }
     },
     {
-      "name": "chemical"
+      "name": "chemical",
+      "translations": {
+        "de": {
+          "name": "chemisch"
+        },
+        "it": {
+          "name": "chimico"
+        },
+        "fr": {
+          "name": "chimique"
+        },
+        "es": {
+          "name": "químico"
+        },
+        "zh": {
+          "name": "化学的"
+        },
+        "ar": {
+          "name": "كيميائي"
+        }
+      }
     },
     {
-      "name": "element"
+      "name": "element",
+      "translations": {
+        "de": {
+          "name": "Element"
+        },
+        "it": {
+          "name": "elemento"
+        },
+        "fr": {
+          "name": "élément"
+        },
+        "es": {
+          "name": "elemento"
+        },
+        "zh": {
+          "name": "元素"
+        },
+        "ar": {
+          "name": "عنصر"
+        }
+      }
     },
     {
       "name": "compound"
     },
     {
-      "name": "atomic"
+      "name": "atomic",
+      "translations": {
+        "de": {
+          "name": "atomar"
+        },
+        "it": {
+          "name": "atomico"
+        },
+        "fr": {
+          "name": "atomique"
+        },
+        "es": {
+          "name": "atómico"
+        },
+        "zh": {
+          "name": "原子的"
+        },
+        "ar": {
+          "name": "ذري"
+        }
+      }
     },
     {
       "name": "number"
@@ -763,25 +2157,131 @@
       "name": "molar"
     },
     {
-      "name": "molecular"
+      "name": "molecular",
+      "translations": {
+        "de": {
+          "name": "molekular"
+        },
+        "it": {
+          "name": "molecolare"
+        },
+        "fr": {
+          "name": "moléculaire"
+        },
+        "es": {
+          "name": "molecular"
+        },
+        "zh": {
+          "name": "分子的"
+        },
+        "ar": {
+          "name": "جزيئي"
+        }
+      }
     },
     {
       "name": "formula"
     },
     {
-      "name": "empirical"
+      "name": "empirical",
+      "translations": {
+        "de": {
+          "name": "empirisch",
+          "description": "aus Beobachtung oder Experiment gewonnen"
+        },
+        "it": {
+          "name": "empirico",
+          "description": "derivato dall'osservazione o dall'esperimento"
+        },
+        "fr": {
+          "name": "empirique",
+          "description": "issu de l'observation ou de l'expérience"
+        },
+        "es": {
+          "name": "empírico",
+          "description": "derivado de la observación o del experimento"
+        },
+        "zh": {
+          "name": "经验的",
+          "description": "源自观察或实验的"
+        },
+        "ar": {
+          "name": "تجريبي",
+          "description": "مستمد من الملاحظة أو التجربة"
+        }
+      }
     },
     {
       "name": "bond"
     },
     {
-      "name": "covalent"
+      "name": "covalent",
+      "translations": {
+        "de": {
+          "name": "kovalent"
+        },
+        "it": {
+          "name": "covalente"
+        },
+        "fr": {
+          "name": "covalent"
+        },
+        "es": {
+          "name": "covalente"
+        },
+        "zh": {
+          "name": "共价"
+        },
+        "ar": {
+          "name": "تساهمي"
+        }
+      }
     },
     {
-      "name": "ionic"
+      "name": "ionic",
+      "translations": {
+        "de": {
+          "name": "ionisch"
+        },
+        "it": {
+          "name": "ionico"
+        },
+        "fr": {
+          "name": "ionique"
+        },
+        "es": {
+          "name": "iónico"
+        },
+        "zh": {
+          "name": "离子的"
+        },
+        "ar": {
+          "name": "أيوني"
+        }
+      }
     },
     {
-      "name": "metallic"
+      "name": "metallic",
+      "translations": {
+        "de": {
+          "name": "metallisch"
+        },
+        "it": {
+          "name": "metallico"
+        },
+        "fr": {
+          "name": "métallique"
+        },
+        "es": {
+          "name": "metálico"
+        },
+        "zh": {
+          "name": "金属的"
+        },
+        "ar": {
+          "name": "فلزي"
+        }
+      }
     },
     {
       "name": "hydrogen"
@@ -809,7 +2309,33 @@
     },
     {
       "name": "reaction",
-      "description": "a change that follows an action or a stimulus, e.g. the transformation of substances into other substances in a chemical reaction or the response of a person to a stimulus"
+      "description": "a change that follows an action or a stimulus, e.g. the transformation of substances into other substances in a chemical reaction or the response of a person to a stimulus",
+      "translations": {
+        "de": {
+          "name": "Reaktion",
+          "description": "eine Veränderung, die auf eine Handlung oder einen Reiz folgt, z. B. die Umwandlung von Stoffen in andere Stoffe bei einer chemischen Reaktion oder die Antwort eines Menschen auf einen Reiz"
+        },
+        "it": {
+          "name": "reazione",
+          "description": "un cambiamento che segue un'azione o uno stimolo, ad esempio la trasformazione di sostanze in altre sostanze in una reazione chimica o la risposta di una persona a uno stimolo"
+        },
+        "fr": {
+          "name": "réaction",
+          "description": "un changement qui suit une action ou un stimulus, par exemple la transformation de substances en d'autres substances lors d'une réaction chimique ou la réponse d'une personne à un stimulus"
+        },
+        "es": {
+          "name": "reacción",
+          "description": "un cambio que sigue a una acción o a un estímulo, por ejemplo la transformación de unas sustancias en otras en una reacción química o la respuesta de una persona a un estímulo"
+        },
+        "zh": {
+          "name": "反应",
+          "description": "随某一作用或刺激而发生的变化，例如化学反应中物质转化为其他物质，或人对刺激的回应"
+        },
+        "ar": {
+          "name": "رد فعل",
+          "description": "تغير يعقب فعلًا أو منبهًا، مثل تحول مواد إلى مواد أخرى في تفاعل كيميائي أو استجابة شخص لمنبه"
+        }
+      }
     },
     {
       "name": "product"
@@ -822,13 +2348,59 @@
     },
     {
       "name": "activation",
-      "description": "the process of making something active, e.g. the energy input that starts a chemical reaction or the rise of the activity of a brain region"
+      "description": "the process of making something active, e.g. the energy input that starts a chemical reaction or the rise of the activity of a brain region",
+      "translations": {
+        "de": {
+          "name": "Aktivierung",
+          "description": "der Vorgang, etwas zu aktivieren, z. B. die Energiezufuhr, die eine chemische Reaktion in Gang setzt, oder der Anstieg der Aktivität einer Hirnregion"
+        },
+        "it": {
+          "name": "attivazione",
+          "description": "il processo di rendere attivo qualcosa, ad esempio l'apporto di energia che avvia una reazione chimica o l'aumento dell'attività di una regione cerebrale"
+        },
+        "fr": {
+          "name": "activation",
+          "description": "le processus qui rend quelque chose actif, par exemple l'apport d'énergie qui déclenche une réaction chimique ou l'augmentation de l'activité d'une région du cerveau"
+        },
+        "es": {
+          "name": "activación",
+          "description": "el proceso de hacer activo algo, por ejemplo el aporte de energía que inicia una reacción química o el aumento de la actividad de una región cerebral"
+        },
+        "zh": {
+          "name": "激活",
+          "description": "使某物变得活跃的过程，例如引发化学反应的能量输入，或某一脑区活动的增强"
+        },
+        "ar": {
+          "name": "تنشيط",
+          "description": "عملية جعل الشيء نشطًا، مثل مدخل الطاقة الذي يبدأ تفاعلًا كيميائيًا أو ازدياد نشاط منطقة من الدماغ"
+        }
+      }
     },
     {
       "name": "energy"
     },
     {
-      "name": "equilibrium"
+      "name": "equilibrium",
+      "translations": {
+        "de": {
+          "name": "Gleichgewicht"
+        },
+        "it": {
+          "name": "equilibrio"
+        },
+        "fr": {
+          "name": "équilibre"
+        },
+        "es": {
+          "name": "equilibrio"
+        },
+        "zh": {
+          "name": "平衡"
+        },
+        "ar": {
+          "name": "اتزان"
+        }
+      }
     },
     {
       "name": "free"
@@ -846,7 +2418,27 @@
       "name": "standard"
     },
     {
-      "name": "partial"
+      "name": "partial",
+      "translations": {
+        "de": {
+          "name": "teilweise"
+        },
+        "it": {
+          "name": "parziale"
+        },
+        "fr": {
+          "name": "partiel"
+        },
+        "es": {
+          "name": "parcial"
+        },
+        "zh": {
+          "name": "部分的"
+        },
+        "ar": {
+          "name": "جزئي"
+        }
+      }
     },
     {
       "name": "pressure"
@@ -864,13 +2456,73 @@
       "name": "million"
     },
     {
-      "name": "dissociation"
+      "name": "dissociation",
+      "translations": {
+        "de": {
+          "name": "Dissoziation"
+        },
+        "it": {
+          "name": "dissociazione"
+        },
+        "fr": {
+          "name": "dissociation"
+        },
+        "es": {
+          "name": "disociación"
+        },
+        "zh": {
+          "name": "解离"
+        },
+        "ar": {
+          "name": "تفكك"
+        }
+      }
     },
     {
-      "name": "hydroxide"
+      "name": "hydroxide",
+      "translations": {
+        "de": {
+          "name": "Hydroxid"
+        },
+        "it": {
+          "name": "idrossido"
+        },
+        "fr": {
+          "name": "hydroxyde"
+        },
+        "es": {
+          "name": "hidróxido"
+        },
+        "zh": {
+          "name": "氢氧化物"
+        },
+        "ar": {
+          "name": "هيدروكسيد"
+        }
+      }
     },
     {
-      "name": "redox"
+      "name": "redox",
+      "translations": {
+        "de": {
+          "name": "Redox"
+        },
+        "it": {
+          "name": "redox"
+        },
+        "fr": {
+          "name": "redox"
+        },
+        "es": {
+          "name": "redox"
+        },
+        "zh": {
+          "name": "氧化还原"
+        },
+        "ar": {
+          "name": "أكسدة واختزال"
+        }
+      }
     },
     {
       "name": "cell",
@@ -890,7 +2542,27 @@
       "name": "potential"
     },
     {
-      "name": "functional"
+      "name": "functional",
+      "translations": {
+        "de": {
+          "name": "funktionell"
+        },
+        "it": {
+          "name": "funzionale"
+        },
+        "fr": {
+          "name": "fonctionnel"
+        },
+        "es": {
+          "name": "funcional"
+        },
+        "zh": {
+          "name": "功能性"
+        },
+        "ar": {
+          "name": "وظيفي"
+        }
+      }
     },
     {
       "name": "volume"
@@ -912,7 +2584,33 @@
           "name": "Q129156415",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "allgemeine Chemie",
+          "description": "das Teilgebiet der Chemie, das sich mit Materie, Atomen, Molekülen, Bindungen und chemischen Reaktionen befasst"
+        },
+        "it": {
+          "name": "chimica generale",
+          "description": "la branca della chimica che si occupa di materia, atomi, molecole, legami e reazioni chimiche"
+        },
+        "fr": {
+          "name": "chimie générale",
+          "description": "la branche de la chimie qui traite de la matière, des atomes, des molécules, des liaisons et des réactions chimiques"
+        },
+        "es": {
+          "name": "química general",
+          "description": "la rama de la química que se ocupa de la materia, los átomos, las moléculas, los enlaces y las reacciones químicas"
+        },
+        "zh": {
+          "name": "普通化学",
+          "description": "研究物质、原子、分子、化学键和化学反应的化学分支"
+        },
+        "ar": {
+          "name": "كيمياء عامة",
+          "description": "فرع الكيمياء الذي يعنى بالمادة والذرات والجزيئات والروابط والتفاعلات الكيميائية"
+        }
+      }
     },
     {
       "name": "physical chemistry",
@@ -929,7 +2627,33 @@
           "name": "Q11372",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "physikalische Chemie",
+          "description": "das Teilgebiet der Chemie, das sich mit Energie, Gleichgewicht, Kinetik und den physikalischen Grundlagen chemischer Systeme befasst"
+        },
+        "it": {
+          "name": "chimica fisica",
+          "description": "la branca della chimica che si occupa di energia, equilibrio, cinetica e delle basi fisiche dei sistemi chimici"
+        },
+        "fr": {
+          "name": "chimie physique",
+          "description": "la branche de la chimie qui traite de l'énergie, de l'équilibre, de la cinétique et des fondements physiques des systèmes chimiques"
+        },
+        "es": {
+          "name": "química física",
+          "description": "la rama de la química que se ocupa de la energía, el equilibrio, la cinética y las bases físicas de los sistemas químicos"
+        },
+        "zh": {
+          "name": "物理化学",
+          "description": "研究化学系统的能量、平衡、动力学及其物理基础的化学分支"
+        },
+        "ar": {
+          "name": "كيمياء فيزيائية",
+          "description": "فرع الكيمياء الذي يعنى بالطاقة والاتزان والحركية والأسس الفيزيائية للأنظمة الكيميائية"
+        }
+      }
     },
     {
       "name": "organic chemistry",
@@ -946,7 +2670,33 @@
           "name": "Q11351",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "organische Chemie",
+          "description": "das Teilgebiet der Chemie, das sich mit dem Aufbau und den Reaktionen der Kohlenstoffverbindungen befasst"
+        },
+        "it": {
+          "name": "chimica organica",
+          "description": "la branca della chimica che si occupa della struttura e delle reazioni dei composti del carbonio"
+        },
+        "fr": {
+          "name": "chimie organique",
+          "description": "la branche de la chimie qui traite de la structure et des réactions des composés du carbone"
+        },
+        "es": {
+          "name": "química orgánica",
+          "description": "la rama de la química que se ocupa de la estructura y las reacciones de los compuestos del carbono"
+        },
+        "zh": {
+          "name": "有机化学",
+          "description": "研究碳基化合物的结构与反应的化学分支"
+        },
+        "ar": {
+          "name": "كيمياء عضوية",
+          "description": "فرع الكيمياء الذي يعنى ببنية المركبات القائمة على الكربون وتفاعلاتها"
+        }
+      }
     },
     {
       "name": "analytical chemistry",
@@ -963,7 +2713,33 @@
           "name": "Q2346",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "analytische Chemie",
+          "description": "das Teilgebiet der Chemie, das sich mit der Identifizierung und der Mengenbestimmung chemischer Stoffe befasst"
+        },
+        "it": {
+          "name": "chimica analitica",
+          "description": "la branca della chimica che si occupa dell'identificazione e della quantificazione delle sostanze chimiche"
+        },
+        "fr": {
+          "name": "chimie analytique",
+          "description": "la branche de la chimie qui traite de l'identification et de la quantification des substances chimiques"
+        },
+        "es": {
+          "name": "química analítica",
+          "description": "la rama de la química que se ocupa de la identificación y la cuantificación de las sustancias químicas"
+        },
+        "zh": {
+          "name": "分析化学",
+          "description": "研究化学物质的鉴定与定量的化学分支"
+        },
+        "ar": {
+          "name": "كيمياء تحليلية",
+          "description": "فرع الكيمياء الذي يعنى بتحديد المواد الكيميائية وتقدير كمياتها"
+        }
+      }
     },
     {
       "name": "chemical element",
@@ -980,7 +2756,33 @@
           "name": "Q11344",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "chemisches Element",
+          "description": "ein Reinstoff aus Atomen mit derselben Protonenzahl"
+        },
+        "it": {
+          "name": "elemento chimico",
+          "description": "una sostanza pura costituita da atomi con lo stesso numero di protoni"
+        },
+        "fr": {
+          "name": "élément chimique",
+          "description": "une substance pure constituée d'atomes ayant le même nombre de protons"
+        },
+        "es": {
+          "name": "elemento químico",
+          "description": "una sustancia pura formada por átomos con el mismo número de protones"
+        },
+        "zh": {
+          "name": "化学元素",
+          "description": "由质子数相同的原子组成的纯净物"
+        },
+        "ar": {
+          "name": "عنصر كيميائي",
+          "description": "مادة نقية تتكون من ذرات لها العدد نفسه من البروتونات"
+        }
+      }
     },
     {
       "name": "chemical compound",
@@ -997,7 +2799,33 @@
           "name": "Q11173",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "chemische Verbindung",
+          "description": "ein Stoff aus zwei oder mehr chemisch miteinander verbundenen Elementen"
+        },
+        "it": {
+          "name": "composto chimico",
+          "description": "una sostanza formata da due o più elementi chimici legati tra loro"
+        },
+        "fr": {
+          "name": "composé chimique",
+          "description": "une substance formée de deux éléments chimiques ou plus liés entre eux"
+        },
+        "es": {
+          "name": "compuesto químico",
+          "description": "una sustancia formada por dos o más elementos químicos enlazados entre sí"
+        },
+        "zh": {
+          "name": "化合物",
+          "description": "由两种或两种以上化学元素结合而成的物质"
+        },
+        "ar": {
+          "name": "مركب كيميائي",
+          "description": "مادة تتكون من عنصرين كيميائيين أو أكثر مرتبطة معًا"
+        }
+      }
     },
     {
       "name": "atomic number",
@@ -1014,7 +2842,33 @@
           "name": "Q23809",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Ordnungszahl",
+          "description": "die Anzahl der Protonen im Kern eines Atoms"
+        },
+        "it": {
+          "name": "numero atomico",
+          "description": "il numero di protoni nel nucleo di un atomo"
+        },
+        "fr": {
+          "name": "numéro atomique",
+          "description": "le nombre de protons dans le noyau d'un atome"
+        },
+        "es": {
+          "name": "número atómico",
+          "description": "el número de protones del núcleo de un átomo"
+        },
+        "zh": {
+          "name": "原子序数",
+          "description": "原子核中质子的数目"
+        },
+        "ar": {
+          "name": "عدد ذري",
+          "description": "عدد البروتونات في نواة الذرة"
+        }
+      }
     },
     {
       "name": "mass number",
@@ -1031,7 +2885,33 @@
           "name": "Q101395",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Massenzahl",
+          "description": "die Gesamtzahl der Protonen und Neutronen in einem Atomkern"
+        },
+        "it": {
+          "name": "numero di massa",
+          "description": "il numero totale di protoni e neutroni in un nucleo atomico"
+        },
+        "fr": {
+          "name": "nombre de masse",
+          "description": "le nombre total de protons et de neutrons dans un noyau atomique"
+        },
+        "es": {
+          "name": "número másico",
+          "description": "el número total de protones y neutrones de un núcleo atómico"
+        },
+        "zh": {
+          "name": "质量数",
+          "description": "原子核中质子和中子的总数"
+        },
+        "ar": {
+          "name": "عدد كتلي",
+          "description": "العدد الكلي للبروتونات والنيوترونات في نواة الذرة"
+        }
+      }
     },
     {
       "name": "neutron number",
@@ -1044,7 +2924,33 @@
           "name": "Neutron_number",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Neutronenzahl",
+          "description": "die Anzahl der Neutronen in einem Nuklid"
+        },
+        "it": {
+          "name": "numero neutronico",
+          "description": "il numero di neutroni in un nuclide"
+        },
+        "fr": {
+          "name": "nombre de neutrons",
+          "description": "le nombre de neutrons d'un nucléide"
+        },
+        "es": {
+          "name": "número neutrónico",
+          "description": "el número de neutrones de un núclido"
+        },
+        "zh": {
+          "name": "中子数",
+          "description": "核素中中子的数目"
+        },
+        "ar": {
+          "name": "عدد النيوترونات",
+          "description": "عدد النيوترونات في نويدة"
+        }
+      }
     },
     {
       "name": "atomic mass",
@@ -1061,7 +2967,33 @@
           "name": "Q3840065",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Atommasse",
+          "description": "die Masse eines Atoms, meist in atomaren Masseneinheiten angegeben"
+        },
+        "it": {
+          "name": "massa atomica",
+          "description": "la massa di un atomo, espressa per lo più in unità di massa atomica unificate"
+        },
+        "fr": {
+          "name": "masse atomique",
+          "description": "la masse d'un atome, généralement exprimée en unités de masse atomique unifiées"
+        },
+        "es": {
+          "name": "masa atómica",
+          "description": "la masa de un átomo, expresada generalmente en unidades de masa atómica unificadas"
+        },
+        "zh": {
+          "name": "原子质量",
+          "description": "一个原子的质量，通常以统一原子质量单位表示"
+        },
+        "ar": {
+          "name": "كتلة ذرية",
+          "description": "كتلة الذرة، ويُعبَّر عنها غالبًا بوحدات الكتل الذرية الموحدة"
+        }
+      }
     },
     {
       "name": "molar mass",
@@ -1078,7 +3010,33 @@
           "name": "Q145623",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "molare Masse",
+          "description": "die Masse eines Mols eines Stoffes"
+        },
+        "it": {
+          "name": "massa molare",
+          "description": "la massa di una mole di una sostanza"
+        },
+        "fr": {
+          "name": "masse molaire",
+          "description": "la masse d'une mole d'une substance"
+        },
+        "es": {
+          "name": "masa molar",
+          "description": "la masa de un mol de una sustancia"
+        },
+        "zh": {
+          "name": "摩尔质量",
+          "description": "1摩尔物质的质量"
+        },
+        "ar": {
+          "name": "كتلة مولية",
+          "description": "كتلة مول واحد من المادة"
+        }
+      }
     },
     {
       "name": "molecular mass",
@@ -1095,7 +3053,33 @@
           "name": "Q182854",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Molekülmasse",
+          "description": "die Masse eines Moleküls bezogen auf die atomare Masseneinheit"
+        },
+        "it": {
+          "name": "massa molecolare",
+          "description": "la massa di una molecola rispetto all'unità di massa atomica unificata"
+        },
+        "fr": {
+          "name": "masse moléculaire",
+          "description": "la masse d'une molécule rapportée à l'unité de masse atomique unifiée"
+        },
+        "es": {
+          "name": "masa molecular",
+          "description": "la masa de una molécula referida a la unidad de masa atómica unificada"
+        },
+        "zh": {
+          "name": "分子质量",
+          "description": "以统一原子质量单位为基准表示的一个分子的质量"
+        },
+        "ar": {
+          "name": "كتلة جزيئية",
+          "description": "كتلة الجزيء منسوبة إلى وحدة الكتل الذرية الموحدة"
+        }
+      }
     },
     {
       "name": "chemical formula",
@@ -1112,7 +3096,33 @@
           "name": "Q83147",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "chemische Formel",
+          "description": "eine Schreibweise, die die Elemente einer Verbindung und ihre Mengenverhältnisse angibt"
+        },
+        "it": {
+          "name": "formula chimica",
+          "description": "notazione che indica gli elementi di un composto e le loro proporzioni"
+        },
+        "fr": {
+          "name": "formule chimique",
+          "description": "notation qui indique les éléments d'un composé et leurs proportions"
+        },
+        "es": {
+          "name": "fórmula química",
+          "description": "notación que muestra los elementos de un compuesto y sus proporciones"
+        },
+        "zh": {
+          "name": "化学式",
+          "description": "表示化合物所含元素及其比例的式子"
+        },
+        "ar": {
+          "name": "صيغة كيميائية",
+          "description": "تدوين يبين العناصر في مركب ونسبها"
+        }
+      }
     },
     {
       "name": "empirical formula",
@@ -1129,7 +3139,33 @@
           "name": "Q272477",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Verhältnisformel",
+          "description": "das einfachste ganzzahlige Verhältnis der Atome in einer Verbindung"
+        },
+        "it": {
+          "name": "formula minima",
+          "description": "il più semplice rapporto in numeri interi tra gli atomi di un composto"
+        },
+        "fr": {
+          "name": "formule empirique",
+          "description": "le rapport le plus simple en nombres entiers entre les atomes d'un composé"
+        },
+        "es": {
+          "name": "fórmula empírica",
+          "description": "la relación más sencilla en números enteros entre los átomos de un compuesto"
+        },
+        "zh": {
+          "name": "实验式",
+          "description": "化合物中各原子数目的最简整数比"
+        },
+        "ar": {
+          "name": "صيغة أولية",
+          "description": "أبسط نسبة عددية صحيحة بين الذرات في مركب"
+        }
+      }
     },
     {
       "name": "molecular formula",
@@ -1146,7 +3182,33 @@
           "name": "Q83147",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Molekülformel",
+          "description": "die tatsächliche Anzahl der Atome jedes Elements in einem Molekül"
+        },
+        "it": {
+          "name": "formula molecolare",
+          "description": "il numero effettivo di atomi di ciascun elemento in una molecola"
+        },
+        "fr": {
+          "name": "formule moléculaire",
+          "description": "le nombre réel d'atomes de chaque élément dans une molécule"
+        },
+        "es": {
+          "name": "fórmula molecular",
+          "description": "el número real de átomos de cada elemento en una molécula"
+        },
+        "zh": {
+          "name": "分子式",
+          "description": "分子中各元素原子的实际数目"
+        },
+        "ar": {
+          "name": "صيغة جزيئية",
+          "description": "العدد الفعلي لذرات كل عنصر في الجزيء"
+        }
+      }
     },
     {
       "name": "chemical bond",
@@ -1163,7 +3225,33 @@
           "name": "Q44424",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "chemische Bindung",
+          "description": "eine dauerhafte Anziehung zwischen Atomen, die Moleküle oder Verbindungen bildet"
+        },
+        "it": {
+          "name": "legame chimico",
+          "description": "un'attrazione duratura tra atomi che forma molecole o composti"
+        },
+        "fr": {
+          "name": "liaison chimique",
+          "description": "une attraction durable entre des atomes qui forme des molécules ou des composés"
+        },
+        "es": {
+          "name": "enlace químico",
+          "description": "una atracción duradera entre átomos que forma moléculas o compuestos"
+        },
+        "zh": {
+          "name": "化学键",
+          "description": "原子之间形成分子或化合物的持久吸引作用"
+        },
+        "ar": {
+          "name": "رابطة كيميائية",
+          "description": "تجاذب دائم بين الذرات يكوّن الجزيئات أو المركبات"
+        }
+      }
     },
     {
       "name": "covalent bond",
@@ -1180,7 +3268,33 @@
           "name": "Q127920",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "kovalente Bindung",
+          "description": "eine chemische Bindung, die durch gemeinsame Elektronenpaare zwischen Atomen entsteht"
+        },
+        "it": {
+          "name": "legame covalente",
+          "description": "un legame chimico formato dalla condivisione di coppie di elettroni tra atomi"
+        },
+        "fr": {
+          "name": "liaison covalente",
+          "description": "une liaison chimique formée par la mise en commun de paires d'électrons entre des atomes"
+        },
+        "es": {
+          "name": "enlace covalente",
+          "description": "un enlace químico formado al compartir pares de electrones entre átomos"
+        },
+        "zh": {
+          "name": "共价键",
+          "description": "原子之间通过共用电子对形成的化学键"
+        },
+        "ar": {
+          "name": "رابطة تساهمية",
+          "description": "رابطة كيميائية تنشأ عن تشارك الذرات في أزواج من الإلكترونات"
+        }
+      }
     },
     {
       "name": "ionic bond",
@@ -1197,7 +3311,33 @@
           "name": "Q62500",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Ionenbindung",
+          "description": "eine chemische Bindung, die durch elektrostatische Anziehung zwischen entgegengesetzt geladenen Ionen entsteht"
+        },
+        "it": {
+          "name": "legame ionico",
+          "description": "un legame chimico formato dall'attrazione elettrostatica tra ioni di carica opposta"
+        },
+        "fr": {
+          "name": "liaison ionique",
+          "description": "une liaison chimique formée par l'attraction électrostatique entre des ions de charges opposées"
+        },
+        "es": {
+          "name": "enlace iónico",
+          "description": "un enlace químico formado por la atracción electrostática entre iones de carga opuesta"
+        },
+        "zh": {
+          "name": "离子键",
+          "description": "带相反电荷的离子之间通过静电吸引形成的化学键"
+        },
+        "ar": {
+          "name": "رابطة أيونية",
+          "description": "رابطة كيميائية تنشأ عن التجاذب الكهروستاتيكي بين أيونات مختلفة الشحنة"
+        }
+      }
     },
     {
       "name": "metallic bond",
@@ -1214,7 +3354,33 @@
           "name": "Q191390",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Metallbindung",
+          "description": "eine chemische Bindung, die durch freie Elektronen entsteht, die sich die Metallkationen teilen"
+        },
+        "it": {
+          "name": "legame metallico",
+          "description": "un legame chimico formato dalla condivisione di elettroni liberi tra cationi metallici"
+        },
+        "fr": {
+          "name": "liaison métallique",
+          "description": "une liaison chimique formée par la mise en commun d'électrons libres entre des cations métalliques"
+        },
+        "es": {
+          "name": "enlace metálico",
+          "description": "un enlace químico formado por la compartición de electrones libres entre cationes metálicos"
+        },
+        "zh": {
+          "name": "金属键",
+          "description": "金属阳离子之间共享自由电子而形成的化学键"
+        },
+        "ar": {
+          "name": "رابطة فلزية",
+          "description": "رابطة كيميائية تنشأ عن مشاركة الإلكترونات الحرة بين الكاتيونات الفلزية"
+        }
+      }
     },
     {
       "name": "hydrogen bond",
@@ -1231,7 +3397,33 @@
           "name": "Q169324",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Wasserstoffbrückenbindung",
+          "description": "eine schwache Anziehung zwischen einem Wasserstoffatom und einem elektronegativen Atom"
+        },
+        "it": {
+          "name": "legame a idrogeno",
+          "description": "una debole attrazione tra un atomo di idrogeno e un atomo elettronegativo"
+        },
+        "fr": {
+          "name": "liaison hydrogène",
+          "description": "une faible attraction entre un atome d'hydrogène et un atome électronégatif"
+        },
+        "es": {
+          "name": "enlace de hidrógeno",
+          "description": "una atracción débil entre un átomo de hidrógeno y un átomo electronegativo"
+        },
+        "zh": {
+          "name": "氢键",
+          "description": "氢原子与电负性原子之间的弱吸引作用"
+        },
+        "ar": {
+          "name": "رابطة هيدروجينية",
+          "description": "تجاذب ضعيف بين ذرة هيدروجين وذرة كهرسلبية"
+        }
+      }
     },
     {
       "name": "oxidation state",
@@ -1248,7 +3440,33 @@
           "name": "Q484152",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Oxidationszahl",
+          "description": "die hypothetische Ladung eines Atoms, wenn alle Bindungen vollständig ionisch wären"
+        },
+        "it": {
+          "name": "stato di ossidazione",
+          "description": "la carica ipotetica di un atomo se tutti i legami fossero completamente ionici"
+        },
+        "fr": {
+          "name": "nombre d'oxydation",
+          "description": "la charge hypothétique d'un atome si toutes ses liaisons étaient entièrement ioniques"
+        },
+        "es": {
+          "name": "estado de oxidación",
+          "description": "la carga hipotética de un átomo si todos sus enlaces fueran completamente iónicos"
+        },
+        "zh": {
+          "name": "氧化态",
+          "description": "假设所有化学键都是完全离子键时原子所带的电荷"
+        },
+        "ar": {
+          "name": "حالة الأكسدة",
+          "description": "الشحنة الافتراضية للذرة لو كانت جميع روابطها أيونية تمامًا"
+        }
+      }
     },
     {
       "name": "electron configuration",
@@ -1265,7 +3483,33 @@
           "name": "Q53859",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Elektronenkonfiguration",
+          "description": "die Verteilung der Elektronen eines Atoms auf die Atomorbitale"
+        },
+        "it": {
+          "name": "configurazione elettronica",
+          "description": "la distribuzione degli elettroni di un atomo negli orbitali atomici"
+        },
+        "fr": {
+          "name": "configuration électronique",
+          "description": "la répartition des électrons d'un atome dans les orbitales atomiques"
+        },
+        "es": {
+          "name": "configuración electrónica",
+          "description": "la distribución de los electrones de un átomo en los orbitales atómicos"
+        },
+        "zh": {
+          "name": "电子构型",
+          "description": "原子中电子在各原子轨道上的分布"
+        },
+        "ar": {
+          "name": "توزيع إلكتروني",
+          "description": "توزيع إلكترونات الذرة على المدارات الذرية"
+        }
+      }
     },
     {
       "name": "valence electron",
@@ -1282,7 +3526,33 @@
           "name": "Q107414",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Valenzelektron",
+          "description": "ein Elektron der äußersten Schale, das an Bindungen beteiligt sein kann"
+        },
+        "it": {
+          "name": "elettrone di valenza",
+          "description": "un elettrone del guscio più esterno che può partecipare ai legami"
+        },
+        "fr": {
+          "name": "électron de valence",
+          "description": "un électron de la couche la plus externe qui peut participer aux liaisons"
+        },
+        "es": {
+          "name": "electrón de valencia",
+          "description": "un electrón de la capa más externa que puede participar en los enlaces"
+        },
+        "zh": {
+          "name": "价电子",
+          "description": "位于最外层、能够参与成键的电子"
+        },
+        "ar": {
+          "name": "إلكترون التكافؤ",
+          "description": "إلكترون في الغلاف الخارجي يمكنه المشاركة في تكوين الروابط"
+        }
+      }
     },
     {
       "name": "periodic table",
@@ -1299,7 +3569,33 @@
           "name": "Q10693",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Periodensystem",
+          "description": "die tabellarische Anordnung der chemischen Elemente nach ihrer Ordnungszahl"
+        },
+        "it": {
+          "name": "tavola periodica",
+          "description": "la disposizione in tabella degli elementi chimici secondo il numero atomico"
+        },
+        "fr": {
+          "name": "tableau périodique",
+          "description": "la disposition en tableau des éléments chimiques selon leur numéro atomique"
+        },
+        "es": {
+          "name": "tabla periódica",
+          "description": "la disposición en forma de tabla de los elementos químicos según su número atómico"
+        },
+        "zh": {
+          "name": "元素周期表",
+          "description": "按原子序数排列化学元素的表格"
+        },
+        "ar": {
+          "name": "جدول دوري",
+          "description": "ترتيب العناصر الكيميائية في جدول حسب العدد الذري"
+        }
+      }
     },
     {
       "name": "chemical period",
@@ -1316,7 +3612,33 @@
           "name": "Q101843",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Periode des Periodensystems",
+          "description": "eine waagerechte Zeile des Periodensystems"
+        },
+        "it": {
+          "name": "periodo della tavola periodica",
+          "description": "una riga orizzontale della tavola periodica"
+        },
+        "fr": {
+          "name": "période du tableau périodique",
+          "description": "une ligne horizontale du tableau périodique"
+        },
+        "es": {
+          "name": "período de la tabla periódica",
+          "description": "una fila horizontal de la tabla periódica"
+        },
+        "zh": {
+          "name": "周期（元素周期表）",
+          "description": "元素周期表中的一个横行"
+        },
+        "ar": {
+          "name": "دورة في الجدول الدوري",
+          "description": "صف أفقي في الجدول الدوري"
+        }
+      }
     },
     {
       "name": "chemical group",
@@ -1333,7 +3655,33 @@
           "name": "Q83306",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Gruppe des Periodensystems",
+          "description": "eine senkrechte Spalte des Periodensystems"
+        },
+        "it": {
+          "name": "gruppo della tavola periodica",
+          "description": "una colonna verticale della tavola periodica"
+        },
+        "fr": {
+          "name": "groupe du tableau périodique",
+          "description": "une colonne verticale du tableau périodique"
+        },
+        "es": {
+          "name": "grupo de la tabla periódica",
+          "description": "una columna vertical de la tabla periódica"
+        },
+        "zh": {
+          "name": "族（元素周期表）",
+          "description": "元素周期表中的一个纵列"
+        },
+        "ar": {
+          "name": "مجموعة في الجدول الدوري",
+          "description": "عمود رأسي في الجدول الدوري"
+        }
+      }
     },
     {
       "name": "chemical reaction",
@@ -1350,7 +3698,33 @@
           "name": "Q36534",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "chemische Reaktion",
+          "description": "ein Vorgang, der Edukte durch Umordnung von Atomen in Produkte umwandelt"
+        },
+        "it": {
+          "name": "reazione chimica",
+          "description": "un processo che trasforma i reagenti in prodotti riorganizzando gli atomi"
+        },
+        "fr": {
+          "name": "réaction chimique",
+          "description": "un processus qui transforme des réactifs en produits par réarrangement des atomes"
+        },
+        "es": {
+          "name": "reacción química",
+          "description": "un proceso que transforma reactivos en productos mediante la reorganización de los átomos"
+        },
+        "zh": {
+          "name": "化学反应",
+          "description": "通过原子重新组合使反应物转化为产物的过程"
+        },
+        "ar": {
+          "name": "تفاعل كيميائي",
+          "description": "عملية تحول المتفاعلات إلى نواتج بإعادة ترتيب الذرات"
+        }
+      }
     },
     {
       "name": "reaction product",
@@ -1367,7 +3741,33 @@
           "name": "Q542929",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Reaktionsprodukt",
+          "description": "ein Stoff, der durch eine chemische Reaktion entsteht"
+        },
+        "it": {
+          "name": "prodotto di reazione",
+          "description": "una sostanza che si forma in una reazione chimica"
+        },
+        "fr": {
+          "name": "produit de réaction",
+          "description": "une substance formée par une réaction chimique"
+        },
+        "es": {
+          "name": "producto de reacción",
+          "description": "una sustancia formada en una reacción química"
+        },
+        "zh": {
+          "name": "反应产物",
+          "description": "化学反应生成的物质"
+        },
+        "ar": {
+          "name": "ناتج التفاعل",
+          "description": "مادة تتكون نتيجة تفاعل كيميائي"
+        }
+      }
     },
     {
       "name": "reaction rate",
@@ -1384,7 +3784,33 @@
           "name": "Q3394849",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Reaktionsgeschwindigkeit",
+          "description": "die Geschwindigkeit, mit der Edukte in Produkte umgewandelt werden"
+        },
+        "it": {
+          "name": "velocità di reazione",
+          "description": "la velocità con cui i reagenti si trasformano in prodotti"
+        },
+        "fr": {
+          "name": "vitesse de réaction",
+          "description": "la vitesse à laquelle les réactifs sont transformés en produits"
+        },
+        "es": {
+          "name": "velocidad de reacción",
+          "description": "la rapidez con la que los reactivos se transforman en productos"
+        },
+        "zh": {
+          "name": "反应速率",
+          "description": "反应物转化为产物的快慢"
+        },
+        "ar": {
+          "name": "سرعة التفاعل",
+          "description": "السرعة التي تتحول بها المتفاعلات إلى نواتج"
+        }
+      }
     },
     {
       "name": "rate constant",
@@ -1401,7 +3827,33 @@
           "name": "Q658700",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Geschwindigkeitskonstante",
+          "description": "die Proportionalitätskonstante im Geschwindigkeitsgesetz einer Reaktion"
+        },
+        "it": {
+          "name": "costante di velocità",
+          "description": "la costante di proporzionalità nella legge cinetica di una reazione"
+        },
+        "fr": {
+          "name": "constante de vitesse",
+          "description": "la constante de proportionnalité dans la loi de vitesse d'une réaction"
+        },
+        "es": {
+          "name": "constante de velocidad",
+          "description": "la constante de proporcionalidad en la ley de velocidad de una reacción"
+        },
+        "zh": {
+          "name": "速率常数",
+          "description": "反应速率方程中的比例常数"
+        },
+        "ar": {
+          "name": "ثابت السرعة",
+          "description": "ثابت التناسب في قانون سرعة التفاعل"
+        }
+      }
     },
     {
       "name": "activation energy",
@@ -1418,7 +3870,33 @@
           "name": "Q190474",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Aktivierungsenergie",
+          "description": "die Mindestenergie, die für den Ablauf einer chemischen Reaktion nötig ist"
+        },
+        "it": {
+          "name": "energia di attivazione",
+          "description": "l'energia minima necessaria perché avvenga una reazione chimica"
+        },
+        "fr": {
+          "name": "énergie d'activation",
+          "description": "l'énergie minimale nécessaire pour qu'une réaction chimique ait lieu"
+        },
+        "es": {
+          "name": "energía de activación",
+          "description": "la energía mínima necesaria para que se produzca una reacción química"
+        },
+        "zh": {
+          "name": "活化能",
+          "description": "发生化学反应所需的最低能量"
+        },
+        "ar": {
+          "name": "طاقة التنشيط",
+          "description": "أدنى طاقة لازمة لحدوث تفاعل كيميائي"
+        }
+      }
     },
     {
       "name": "chemical equilibrium",
@@ -1435,7 +3913,33 @@
           "name": "Q189520",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "chemisches Gleichgewicht",
+          "description": "der Zustand, in dem die Geschwindigkeiten der Hin- und der Rückreaktion gleich sind"
+        },
+        "it": {
+          "name": "equilibrio chimico",
+          "description": "lo stato in cui le velocità della reazione diretta e di quella inversa sono uguali"
+        },
+        "fr": {
+          "name": "équilibre chimique",
+          "description": "l'état dans lequel les vitesses des réactions directe et inverse sont égales"
+        },
+        "es": {
+          "name": "equilibrio químico",
+          "description": "el estado en el que las velocidades de la reacción directa y de la inversa son iguales"
+        },
+        "zh": {
+          "name": "化学平衡",
+          "description": "正反应速率与逆反应速率相等的状态"
+        },
+        "ar": {
+          "name": "اتزان كيميائي",
+          "description": "الحالة التي تتساوى فيها سرعتا التفاعل الأمامي والعكسي"
+        }
+      }
     },
     {
       "name": "equilibrium constant",
@@ -1452,13 +3956,59 @@
           "name": "Q857809",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Gleichgewichtskonstante",
+          "description": "das Verhältnis der Aktivitäten der Produkte zu denen der Edukte im Gleichgewicht"
+        },
+        "it": {
+          "name": "costante di equilibrio",
+          "description": "il rapporto tra le attività dei prodotti e quelle dei reagenti all'equilibrio"
+        },
+        "fr": {
+          "name": "constante d'équilibre",
+          "description": "le rapport des activités des produits à celles des réactifs à l'équilibre"
+        },
+        "es": {
+          "name": "constante de equilibrio",
+          "description": "la razón entre las actividades de los productos y las de los reactivos en el equilibrio"
+        },
+        "zh": {
+          "name": "平衡常数",
+          "description": "平衡时产物活度与反应物活度之比"
+        },
+        "ar": {
+          "name": "ثابت الاتزان",
+          "description": "نسبة نشاطية النواتج إلى نشاطية المتفاعلات عند الاتزان"
+        }
+      }
     },
     {
       "name": "free energy",
       "from": "energy",
       "verb": "kind of",
-      "to": "free"
+      "to": "free",
+      "translations": {
+        "de": {
+          "name": "freie Energie"
+        },
+        "it": {
+          "name": "energia libera"
+        },
+        "fr": {
+          "name": "énergie libre"
+        },
+        "es": {
+          "name": "energía libre"
+        },
+        "zh": {
+          "name": "自由能"
+        },
+        "ar": {
+          "name": "طاقة حرة"
+        }
+      }
     },
     {
       "name": "Gibbs free energy",
@@ -1475,7 +4025,33 @@
           "name": "Q334631",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Gibbs-Energie",
+          "description": "das thermodynamische Potential, das die nutzbare Arbeit bei konstanter Temperatur und konstantem Druck misst"
+        },
+        "it": {
+          "name": "energia libera di Gibbs",
+          "description": "il potenziale termodinamico che misura il lavoro utilizzabile a temperatura e pressione costanti"
+        },
+        "fr": {
+          "name": "enthalpie libre",
+          "description": "le potentiel thermodynamique qui mesure le travail utilisable à température et pression constantes"
+        },
+        "es": {
+          "name": "energía libre de Gibbs",
+          "description": "el potencial termodinámico que mide el trabajo útil a temperatura y presión constantes"
+        },
+        "zh": {
+          "name": "吉布斯自由能",
+          "description": "衡量恒温恒压下可用功的热力学势"
+        },
+        "ar": {
+          "name": "طاقة غيبس الحرة",
+          "description": "الجهد الديناميكي الحراري الذي يقيس الشغل المفيد عند ثبات درجة الحرارة والضغط"
+        }
+      }
     },
     {
       "name": "standard enthalpy",
@@ -1492,7 +4068,33 @@
           "name": "Q911664",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Standardenthalpie",
+          "description": "die unter Standardbedingungen gemessene Enthalpieänderung"
+        },
+        "it": {
+          "name": "entalpia standard",
+          "description": "la variazione di entalpia misurata in condizioni standard"
+        },
+        "fr": {
+          "name": "enthalpie standard",
+          "description": "la variation d'enthalpie mesurée dans les conditions standard"
+        },
+        "es": {
+          "name": "entalpía estándar",
+          "description": "el cambio de entalpía medido en condiciones estándar"
+        },
+        "zh": {
+          "name": "标准焓",
+          "description": "在标准状态下测得的焓变"
+        },
+        "ar": {
+          "name": "إنثالبي قياسي",
+          "description": "التغير في الإنثالبي المقيس في الظروف القياسية"
+        }
+      }
     },
     {
       "name": "partial pressure",
@@ -1509,7 +4111,33 @@
           "name": "Q27165",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Partialdruck",
+          "description": "der Druck, den ein Gas in einem Gemisch ausüben würde, wenn es das Volumen allein ausfüllte"
+        },
+        "it": {
+          "name": "pressione parziale",
+          "description": "la pressione che un gas in una miscela eserciterebbe se occupasse da solo il volume"
+        },
+        "fr": {
+          "name": "pression partielle",
+          "description": "la pression qu'exercerait un gaz d'un mélange s'il occupait seul le volume"
+        },
+        "es": {
+          "name": "presión parcial",
+          "description": "la presión que ejercería un gas de una mezcla si ocupara él solo el volumen"
+        },
+        "zh": {
+          "name": "分压",
+          "description": "混合气体中某一气体单独占据整个体积时所产生的压强"
+        },
+        "ar": {
+          "name": "ضغط جزئي",
+          "description": "الضغط الذي يحدثه غاز في خليط لو شغل الحجم وحده"
+        }
+      }
     },
     {
       "name": "mole fraction",
@@ -1526,7 +4154,33 @@
           "name": "Q125264",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Stoffmengenanteil",
+          "description": "das Verhältnis der Stoffmenge einer Komponente zur gesamten Stoffmenge"
+        },
+        "it": {
+          "name": "frazione molare",
+          "description": "il rapporto tra le moli di un componente e le moli totali"
+        },
+        "fr": {
+          "name": "fraction molaire",
+          "description": "le rapport entre le nombre de moles d'un constituant et le nombre total de moles"
+        },
+        "es": {
+          "name": "fracción molar",
+          "description": "la razón entre los moles de un componente y los moles totales"
+        },
+        "zh": {
+          "name": "摩尔分数",
+          "description": "某一组分的物质的量与总物质的量之比"
+        },
+        "ar": {
+          "name": "كسر مولي",
+          "description": "نسبة عدد مولات أحد المكونات إلى العدد الكلي للمولات"
+        }
+      }
     },
     {
       "description": "a concentration of one part of solute per million parts of solution",
@@ -1548,7 +4202,27 @@
       "name": "acid dissociation",
       "from": "dissociation",
       "verb": "of",
-      "to": "acid"
+      "to": "acid",
+      "translations": {
+        "de": {
+          "name": "Säuredissoziation"
+        },
+        "it": {
+          "name": "dissociazione acida"
+        },
+        "fr": {
+          "name": "dissociation acide"
+        },
+        "es": {
+          "name": "disociación ácida"
+        },
+        "zh": {
+          "name": "酸解离"
+        },
+        "ar": {
+          "name": "تفكك الحمض"
+        }
+      }
     },
     {
       "name": "acid dissociation constant",
@@ -1565,13 +4239,59 @@
           "name": "Q325519",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Säurekonstante",
+          "description": "die Gleichgewichtskonstante der Dissoziation einer Säure"
+        },
+        "it": {
+          "name": "costante di dissociazione acida",
+          "description": "la costante di equilibrio della dissociazione di un acido"
+        },
+        "fr": {
+          "name": "constante d'acidité",
+          "description": "la constante d'équilibre de la dissociation d'un acide"
+        },
+        "es": {
+          "name": "constante de disociación ácida",
+          "description": "la constante de equilibrio de la disociación de un ácido"
+        },
+        "zh": {
+          "name": "酸解离常数",
+          "description": "酸解离反应的平衡常数"
+        },
+        "ar": {
+          "name": "ثابت تفكك الحمض",
+          "description": "ثابت الاتزان لتفكك حمض"
+        }
+      }
     },
     {
       "name": "hydrogen ion",
       "from": "ion",
       "verb": "of",
-      "to": "hydrogen"
+      "to": "hydrogen",
+      "translations": {
+        "de": {
+          "name": "Wasserstoffion"
+        },
+        "it": {
+          "name": "ione idrogeno"
+        },
+        "fr": {
+          "name": "ion hydrogène"
+        },
+        "es": {
+          "name": "ion hidrógeno"
+        },
+        "zh": {
+          "name": "氢离子"
+        },
+        "ar": {
+          "name": "أيون الهيدروجين"
+        }
+      }
     },
     {
       "name": "concentration (chemistry)",
@@ -1588,27 +4308,125 @@
           "name": "Q3686031",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Konzentration (Chemie)",
+          "description": "die Menge eines Stoffes in einem bestimmten Volumen oder einer bestimmten Masse eines Gemisches; die chemische Lesart des mehrdeutigen Wortes „Konzentration“, angezeigt als „Konzentration“, wobei „Chemie“ nur im Tooltip erscheint"
+        },
+        "it": {
+          "name": "concentrazione (chimica)",
+          "description": "la quantità di una sostanza in un determinato volume o in una determinata massa di una miscela; l'accezione chimica della parola ambigua «concentrazione», visualizzata come «concentrazione» con «chimica» mostrato solo nel tooltip"
+        },
+        "fr": {
+          "name": "concentration (chimie)",
+          "description": "la quantité d'une substance dans un volume ou une masse donnés d'un mélange ; le sens chimique du mot ambigu « concentration », affiché comme « concentration » avec « chimie » affiché uniquement dans l'infobulle"
+        },
+        "es": {
+          "name": "concentración (química)",
+          "description": "la cantidad de una sustancia en un volumen o una masa determinados de una mezcla; la acepción química de la palabra ambigua «concentración», mostrada como «concentración» con «química» visible solo en el tooltip"
+        },
+        "zh": {
+          "name": "浓度（化学）",
+          "description": "混合物的一定体积或质量中所含某物质的量；歧义词“浓度”的化学含义，显示为“浓度”，“化学”仅在工具提示中显示"
+        },
+        "ar": {
+          "name": "تركيز (كيمياء)",
+          "description": "كمية مادة في حجم أو كتلة محددة من خليط؛ القراءة الكيميائية للكلمة الملتبسة «تركيز»، تُعرض بوصفها «تركيز»، ولا يظهر «كيمياء» إلا في تلميح الأداة"
+        }
+      }
     },
     {
       "name": "hydrogen ion concentration",
       "description": "the molar concentration of hydrogen ions in a solution",
       "from": "concentration (chemistry)",
       "verb": "of",
-      "to": "hydrogen ion"
+      "to": "hydrogen ion",
+      "translations": {
+        "de": {
+          "name": "Wasserstoffionenkonzentration",
+          "description": "die molare Konzentration der Wasserstoffionen in einer Lösung"
+        },
+        "it": {
+          "name": "concentrazione degli ioni idrogeno",
+          "description": "la concentrazione molare degli ioni idrogeno in una soluzione"
+        },
+        "fr": {
+          "name": "concentration en ions hydrogène",
+          "description": "la concentration molaire des ions hydrogène dans une solution"
+        },
+        "es": {
+          "name": "concentración de iones hidrógeno",
+          "description": "la concentración molar de iones hidrógeno en una disolución"
+        },
+        "zh": {
+          "name": "氢离子浓度",
+          "description": "溶液中氢离子的物质的量浓度"
+        },
+        "ar": {
+          "name": "تركيز أيونات الهيدروجين",
+          "description": "التركيز المولي لأيونات الهيدروجين في محلول"
+        }
+      }
     },
     {
       "name": "hydroxide ion",
       "from": "ion",
       "verb": "of",
-      "to": "hydroxide"
+      "to": "hydroxide",
+      "translations": {
+        "de": {
+          "name": "Hydroxidion"
+        },
+        "it": {
+          "name": "ione idrossido"
+        },
+        "fr": {
+          "name": "ion hydroxyde"
+        },
+        "es": {
+          "name": "ion hidróxido"
+        },
+        "zh": {
+          "name": "氢氧根离子"
+        },
+        "ar": {
+          "name": "أيون الهيدروكسيد"
+        }
+      }
     },
     {
       "name": "hydroxide ion concentration",
       "description": "the molar concentration of hydroxide ions in a solution",
       "from": "concentration (chemistry)",
       "verb": "of",
-      "to": "hydroxide ion"
+      "to": "hydroxide ion",
+      "translations": {
+        "de": {
+          "name": "Hydroxidionenkonzentration",
+          "description": "die molare Konzentration der Hydroxidionen in einer Lösung"
+        },
+        "it": {
+          "name": "concentrazione degli ioni idrossido",
+          "description": "la concentrazione molare degli ioni idrossido in una soluzione"
+        },
+        "fr": {
+          "name": "concentration en ions hydroxyde",
+          "description": "la concentration molaire des ions hydroxyde dans une solution"
+        },
+        "es": {
+          "name": "concentración de iones hidróxido",
+          "description": "la concentración molar de iones hidróxido en una disolución"
+        },
+        "zh": {
+          "name": "氢氧根离子浓度",
+          "description": "溶液中氢氧根离子的物质的量浓度"
+        },
+        "ar": {
+          "name": "تركيز أيونات الهيدروكسيد",
+          "description": "التركيز المولي لأيونات الهيدروكسيد في محلول"
+        }
+      }
     },
     {
       "name": "redox reaction",
@@ -1625,14 +4443,66 @@
           "name": "Q82682",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Redoxreaktion",
+          "description": "eine Reaktion, bei der Oxidation und Reduktion gleichzeitig ablaufen"
+        },
+        "it": {
+          "name": "reazione redox",
+          "description": "una reazione in cui ossidazione e riduzione avvengono insieme"
+        },
+        "fr": {
+          "name": "réaction d'oxydoréduction",
+          "description": "une réaction au cours de laquelle l'oxydation et la réduction se produisent simultanément"
+        },
+        "es": {
+          "name": "reacción redox",
+          "description": "una reacción en la que la oxidación y la reducción ocurren a la vez"
+        },
+        "zh": {
+          "name": "氧化还原反应",
+          "description": "氧化和还原同时发生的反应"
+        },
+        "ar": {
+          "name": "تفاعل أكسدة واختزال",
+          "description": "تفاعل تحدث فيه الأكسدة والاختزال معًا"
+        }
+      }
     },
     {
       "name": "reduction (redox)",
       "description": "the gain of electrons by a species during a reaction; the redox reading of the ambiguous word 'reduction', displayed as 'reduction' with 'redox' shown only in the tooltip",
       "from": "reduction",
       "verb": "must be one of",
-      "to": "redox"
+      "to": "redox",
+      "translations": {
+        "de": {
+          "name": "Reduktion (Redox)",
+          "description": "die Aufnahme von Elektronen durch ein Teilchen während einer Reaktion; die Redox-Lesart des mehrdeutigen Wortes „Reduktion“, angezeigt als „Reduktion“, wobei „Redox“ nur im Tooltip erscheint"
+        },
+        "it": {
+          "name": "riduzione (redox)",
+          "description": "l'acquisto di elettroni da parte di una specie chimica durante una reazione; l'accezione redox della parola ambigua «riduzione», visualizzata come «riduzione», con «redox» mostrato solo nel tooltip"
+        },
+        "fr": {
+          "name": "réduction (redox)",
+          "description": "le gain d'électrons par une espèce chimique au cours d'une réaction ; le sens redox du mot ambigu « réduction », affiché comme « réduction », « redox » n'apparaissant que dans l'infobulle"
+        },
+        "es": {
+          "name": "reducción (redox)",
+          "description": "la ganancia de electrones por una especie química durante una reacción; la acepción redox de la palabra ambigua «reducción», mostrada como «reducción» con «redox» visible solo en el tooltip"
+        },
+        "zh": {
+          "name": "还原（氧化还原）",
+          "description": "反应过程中某一物种获得电子；歧义词“还原”在氧化还原中的含义，显示为“还原”，“氧化还原”仅在工具提示中显示"
+        },
+        "ar": {
+          "name": "اختزال (أكسدة واختزال)",
+          "description": "اكتساب نوع كيميائي للإلكترونات أثناء تفاعل؛ قراءة الأكسدة والاختزال للكلمة الملتبسة «اختزال»، تُعرض بوصفها «اختزال»، ولا يظهر «أكسدة واختزال» إلا في تلميح الأداة"
+        }
+      }
     },
     {
       "name": "cell potential",
@@ -1649,7 +4519,33 @@
           "name": "Q11025104",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Zellspannung",
+          "description": "die Spannung einer elektrochemischen Zelle"
+        },
+        "it": {
+          "name": "potenziale di cella",
+          "description": "la tensione di una cella elettrochimica"
+        },
+        "fr": {
+          "name": "potentiel de cellule",
+          "description": "la tension d'une cellule électrochimique"
+        },
+        "es": {
+          "name": "potencial de celda",
+          "description": "el voltaje de una celda electroquímica"
+        },
+        "zh": {
+          "name": "电池电势",
+          "description": "电化学电池的电压"
+        },
+        "ar": {
+          "name": "جهد الخلية",
+          "description": "الجهد الكهربائي لخلية كهروكيميائية"
+        }
+      }
     },
     {
       "name": "functional group",
@@ -1666,27 +4562,125 @@
           "name": "Q170409",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "funktionelle Gruppe",
+          "description": "eine bestimmte Atomgruppe, die für charakteristische Reaktionen verantwortlich ist"
+        },
+        "it": {
+          "name": "gruppo funzionale",
+          "description": "un gruppo specifico di atomi responsabile di reazioni caratteristiche"
+        },
+        "fr": {
+          "name": "groupe fonctionnel",
+          "description": "un groupe spécifique d'atomes responsable de réactions caractéristiques"
+        },
+        "es": {
+          "name": "grupo funcional",
+          "description": "un grupo específico de átomos responsable de reacciones características"
+        },
+        "zh": {
+          "name": "官能团",
+          "description": "决定特征反应的特定原子团"
+        },
+        "ar": {
+          "name": "مجموعة وظيفية",
+          "description": "مجموعة محددة من الذرات مسؤولة عن تفاعلات مميزة"
+        }
+      }
     },
     {
       "name": "Faraday constant",
       "description": "the electric charge per mole of electrons, about 96485 C/mol",
       "from": "constant",
       "verb": "of",
-      "to": "Faraday"
+      "to": "Faraday",
+      "translations": {
+        "de": {
+          "name": "Faraday-Konstante",
+          "description": "die elektrische Ladung pro Mol Elektronen, etwa 96485 C/mol"
+        },
+        "it": {
+          "name": "costante di Faraday",
+          "description": "la carica elettrica per mole di elettroni, circa 96485 C/mol"
+        },
+        "fr": {
+          "name": "constante de Faraday",
+          "description": "la charge électrique par mole d'électrons, environ 96485 C/mol"
+        },
+        "es": {
+          "name": "constante de Faraday",
+          "description": "la carga eléctrica por mol de electrones, aproximadamente 96485 C/mol"
+        },
+        "zh": {
+          "name": "法拉第常数",
+          "description": "每摩尔电子所带的电荷量，约为96485 C/mol"
+        },
+        "ar": {
+          "name": "ثابت فاراداي",
+          "description": "الشحنة الكهربائية لكل مول من الإلكترونات، وتبلغ نحو 96485 C/mol"
+        }
+      }
     },
     {
       "name": "molar volume",
       "from": "volume",
       "verb": "kind of",
-      "to": "molar"
+      "to": "molar",
+      "translations": {
+        "de": {
+          "name": "molares Volumen"
+        },
+        "it": {
+          "name": "volume molare"
+        },
+        "fr": {
+          "name": "volume molaire"
+        },
+        "es": {
+          "name": "volumen molar"
+        },
+        "zh": {
+          "name": "摩尔体积"
+        },
+        "ar": {
+          "name": "حجم مولي"
+        }
+      }
     },
     {
       "name": "standard molar volume",
       "description": "the volume of one mole of an ideal gas at standard temperature and pressure, about 22.4 litre per mole",
       "from": "molar volume",
       "verb": "kind of",
-      "to": "standard"
+      "to": "standard",
+      "translations": {
+        "de": {
+          "name": "molares Normvolumen",
+          "description": "das Volumen eines Mols eines idealen Gases bei Normtemperatur und Normdruck, etwa 22,4 Liter pro Mol"
+        },
+        "it": {
+          "name": "volume molare standard",
+          "description": "il volume di una mole di gas ideale a temperatura e pressione standard, circa 22,4 litri per mole"
+        },
+        "fr": {
+          "name": "volume molaire normal",
+          "description": "le volume d'une mole de gaz parfait dans les conditions normales de température et de pression, environ 22,4 litres par mole"
+        },
+        "es": {
+          "name": "volumen molar estándar",
+          "description": "el volumen de un mol de gas ideal a temperatura y presión estándar, aproximadamente 22,4 litros por mol"
+        },
+        "zh": {
+          "name": "标准摩尔体积",
+          "description": "1摩尔理想气体在标准温度和压强下的体积，约为22.4升每摩尔"
+        },
+        "ar": {
+          "name": "حجم مولي قياسي",
+          "description": "حجم مول واحد من غاز مثالي عند درجة الحرارة والضغط القياسيين، ويبلغ نحو 22.4 لتر لكل مول"
+        }
+      }
     },
     {
       "from": "chemistry",
@@ -1933,7 +4927,33 @@
           "name": "Q47270",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Halbwertszeit",
+          "description": "die Zeit, in der die Hälfte einer Menge reagiert oder zerfällt"
+        },
+        "it": {
+          "name": "tempo di dimezzamento",
+          "description": "il tempo necessario perché metà di una quantità reagisca o decada"
+        },
+        "fr": {
+          "name": "demi-vie",
+          "description": "le temps nécessaire pour que la moitié d'une quantité réagisse ou se désintègre"
+        },
+        "es": {
+          "name": "semivida",
+          "description": "el tiempo necesario para que la mitad de una cantidad reaccione o se desintegre"
+        },
+        "zh": {
+          "name": "半衰期",
+          "description": "某一数量的一半发生反应或衰变所需的时间"
+        },
+        "ar": {
+          "name": "عمر النصف",
+          "description": "الزمن اللازم لتفاعل نصف كمية ما أو اضمحلاله"
+        }
+      }
     },
     {
       "from": "half-life",
@@ -2169,7 +5189,27 @@
           "name": "Q170431",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Gesetz von Avogadro"
+        },
+        "it": {
+          "name": "legge di Avogadro"
+        },
+        "fr": {
+          "name": "loi d'Avogadro"
+        },
+        "es": {
+          "name": "ley de Avogadro"
+        },
+        "zh": {
+          "name": "阿伏伽德罗定律"
+        },
+        "ar": {
+          "name": "قانون أفوغادرو"
+        }
+      }
     },
     {
       "from": "Avogadro's law",
@@ -2190,7 +5230,27 @@
           "name": "Q220089",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "daltonsches Gesetz"
+        },
+        "it": {
+          "name": "legge di Dalton"
+        },
+        "fr": {
+          "name": "loi de Dalton"
+        },
+        "es": {
+          "name": "ley de Dalton"
+        },
+        "zh": {
+          "name": "道尔顿分压定律"
+        },
+        "ar": {
+          "name": "قانون دالتون"
+        }
+      }
     },
     {
       "from": "Dalton's law",
@@ -2211,7 +5271,27 @@
           "name": "Q175974",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Gesetz von Boyle-Mariotte"
+        },
+        "it": {
+          "name": "legge di Boyle-Mariotte"
+        },
+        "fr": {
+          "name": "loi de Boyle-Mariotte"
+        },
+        "es": {
+          "name": "ley de Boyle-Mariotte"
+        },
+        "zh": {
+          "name": "玻意耳定律"
+        },
+        "ar": {
+          "name": "قانون بويل"
+        }
+      }
     },
     {
       "from": "Boyle's law",
@@ -2232,7 +5312,27 @@
           "name": "Q193523",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Gesetz von Charles"
+        },
+        "it": {
+          "name": "legge di Charles"
+        },
+        "fr": {
+          "name": "loi de Charles"
+        },
+        "es": {
+          "name": "ley de Charles"
+        },
+        "zh": {
+          "name": "查理定律"
+        },
+        "ar": {
+          "name": "قانون شارل"
+        }
+      }
     },
     {
       "from": "Charles's law",
@@ -2253,7 +5353,27 @@
           "name": "Q220060",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Satz von Hess"
+        },
+        "it": {
+          "name": "legge di Hess"
+        },
+        "fr": {
+          "name": "loi de Hess"
+        },
+        "es": {
+          "name": "ley de Hess"
+        },
+        "zh": {
+          "name": "盖斯定律"
+        },
+        "ar": {
+          "name": "قانون هس"
+        }
+      }
     },
     {
       "from": "Hess's law",
@@ -2274,7 +5394,27 @@
           "name": "Q192690",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Prinzip von Le Chatelier"
+        },
+        "it": {
+          "name": "principio di Le Chatelier"
+        },
+        "fr": {
+          "name": "principe de Le Chatelier"
+        },
+        "es": {
+          "name": "principio de Le Chatelier"
+        },
+        "zh": {
+          "name": "勒夏特列原理"
+        },
+        "ar": {
+          "name": "مبدأ لو شاتلييه"
+        }
+      }
     },
     {
       "from": "Le Chatelier's principle",
@@ -2295,7 +5435,27 @@
           "name": "Q507505",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Arrhenius-Gleichung"
+        },
+        "it": {
+          "name": "equazione di Arrhenius"
+        },
+        "fr": {
+          "name": "équation d'Arrhenius"
+        },
+        "es": {
+          "name": "ecuación de Arrhenius"
+        },
+        "zh": {
+          "name": "阿伦尼乌斯方程"
+        },
+        "ar": {
+          "name": "معادلة أرهينيوس"
+        }
+      }
     },
     {
       "from": "Arrhenius equation",
@@ -2316,7 +5476,27 @@
           "name": "Q751124",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Nernst-Gleichung"
+        },
+        "it": {
+          "name": "equazione di Nernst"
+        },
+        "fr": {
+          "name": "équation de Nernst"
+        },
+        "es": {
+          "name": "ecuación de Nernst"
+        },
+        "zh": {
+          "name": "能斯特方程"
+        },
+        "ar": {
+          "name": "معادلة نيرنست"
+        }
+      }
     },
     {
       "from": "Nernst equation",
@@ -2337,7 +5517,27 @@
           "name": "Q241687",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "raoultsches Gesetz"
+        },
+        "it": {
+          "name": "legge di Raoult"
+        },
+        "fr": {
+          "name": "loi de Raoult"
+        },
+        "es": {
+          "name": "ley de Raoult"
+        },
+        "zh": {
+          "name": "拉乌尔定律"
+        },
+        "ar": {
+          "name": "قانون راؤول"
+        }
+      }
     },
     {
       "from": "Raoult's law",
@@ -2354,7 +5554,27 @@
       "name": "Faraday's law of electrolysis",
       "from": "Faraday's law",
       "verb": "is part of",
-      "to": "electrochemistry"
+      "to": "electrochemistry",
+      "translations": {
+        "de": {
+          "name": "faradaysches Gesetz der Elektrolyse"
+        },
+        "it": {
+          "name": "legge di Faraday dell'elettrolisi"
+        },
+        "fr": {
+          "name": "loi de Faraday sur l'électrolyse"
+        },
+        "es": {
+          "name": "ley de Faraday de la electrólisis"
+        },
+        "zh": {
+          "name": "法拉第电解定律"
+        },
+        "ar": {
+          "name": "قانون فاراداي للتحليل الكهربائي"
+        }
+      }
     },
     {
       "from": "Faraday constant",
@@ -2372,46 +5592,228 @@
       "name": "definition of molar mass",
       "description": "the mass of one mole of a substance in grams per mole, the link between the mass that is weighed and the number of particles that react",
       "expression": "\"molar mass\" = \"mass\" / \"mole\"",
-      "latex": "M = \\frac{m}{n}"
+      "latex": "M = \\frac{m}{n}",
+      "translations": {
+        "de": {
+          "name": "Definition der molaren Masse",
+          "description": "die Masse eines Mols eines Stoffes in Gramm pro Mol, die Verbindung zwischen der gewogenen Masse und der Zahl der reagierenden Teilchen"
+        },
+        "it": {
+          "name": "definizione della massa molare",
+          "description": "la massa di una mole di una sostanza in grammi per mole, il collegamento tra la massa che si pesa e il numero di particelle che reagiscono"
+        },
+        "fr": {
+          "name": "définition de la masse molaire",
+          "description": "la masse d'une mole d'une substance en grammes par mole, le lien entre la masse pesée et le nombre de particules qui réagissent"
+        },
+        "es": {
+          "name": "definición de la masa molar",
+          "description": "la masa de un mol de una sustancia en gramos por mol, el vínculo entre la masa que se pesa y el número de partículas que reaccionan"
+        },
+        "zh": {
+          "name": "摩尔质量的定义",
+          "description": "1摩尔物质的质量，以克每摩尔计，是称得的质量与参加反应的粒子数之间的联系"
+        },
+        "ar": {
+          "name": "تعريف الكتلة المولية",
+          "description": "كتلة مول واحد من المادة بالغرام لكل مول، وهي الصلة بين الكتلة الموزونة وعدد الجسيمات المتفاعلة"
+        }
+      }
     },
     {
       "name": "definition of molarity",
       "description": "the concentration of a solution as the amount of dissolved substance in moles per litre of solution, the most common concentration measure in the laboratory",
       "expression": "\"molarity\" = \"mole\" / \"volume\"",
-      "latex": "c = \\frac{n}{V}"
+      "latex": "c = \\frac{n}{V}",
+      "translations": {
+        "de": {
+          "name": "Definition der Molarität",
+          "description": "die Konzentration einer Lösung als Stoffmenge des gelösten Stoffes in Mol pro Liter Lösung, das gebräuchlichste Konzentrationsmaß im Labor"
+        },
+        "it": {
+          "name": "definizione della molarità",
+          "description": "la concentrazione di una soluzione come quantità di sostanza disciolta in moli per litro di soluzione, la misura di concentrazione più comune in laboratorio"
+        },
+        "fr": {
+          "name": "définition de la molarité",
+          "description": "la concentration d'une solution comme quantité de substance dissoute en moles par litre de solution, la mesure de concentration la plus courante au laboratoire"
+        },
+        "es": {
+          "name": "definición de la molaridad",
+          "description": "la concentración de una disolución como cantidad de sustancia disuelta en moles por litro de disolución, la medida de concentración más habitual en el laboratorio"
+        },
+        "zh": {
+          "name": "物质的量浓度的定义",
+          "description": "以每升溶液中溶质的摩尔数表示的溶液浓度，是实验室中最常用的浓度量度"
+        },
+        "ar": {
+          "name": "تعريف المولارية",
+          "description": "تركيز المحلول معبرًا عنه بكمية المادة المذابة بالمول لكل لتر من المحلول، وهو أكثر مقاييس التركيز شيوعًا في المختبر"
+        }
+      }
     },
     {
       "name": "definition of molality",
       "description": "the concentration of a solution as the amount of dissolved substance in moles per kilogram of solvent, which unlike the molarity does not change with the temperature",
       "expression": "\"molality\" = \"mole\" / \"mass\"",
-      "latex": "b = \\frac{n}{m}"
+      "latex": "b = \\frac{n}{m}",
+      "translations": {
+        "de": {
+          "name": "Definition der Molalität",
+          "description": "die Konzentration einer Lösung als Stoffmenge des gelösten Stoffes in Mol pro Kilogramm Lösungsmittel, die sich anders als die Molarität nicht mit der Temperatur ändert"
+        },
+        "it": {
+          "name": "definizione della molalità",
+          "description": "la concentrazione di una soluzione come quantità di sostanza disciolta in moli per chilogrammo di solvente, che a differenza della molarità non varia con la temperatura"
+        },
+        "fr": {
+          "name": "définition de la molalité",
+          "description": "la concentration d'une solution comme quantité de substance dissoute en moles par kilogramme de solvant, qui, contrairement à la molarité, ne varie pas avec la température"
+        },
+        "es": {
+          "name": "definición de la molalidad",
+          "description": "la concentración de una disolución como cantidad de sustancia disuelta en moles por kilogramo de disolvente, que a diferencia de la molaridad no cambia con la temperatura"
+        },
+        "zh": {
+          "name": "质量摩尔浓度的定义",
+          "description": "以每千克溶剂中溶质的摩尔数表示的溶液浓度，与物质的量浓度不同，它不随温度变化"
+        },
+        "ar": {
+          "name": "تعريف المولالية",
+          "description": "تركيز المحلول معبرًا عنه بكمية المادة المذابة بالمول لكل كيلوغرام من المذيب، وهو على خلاف المولارية لا يتغير بتغير درجة الحرارة"
+        }
+      }
     },
     {
       "name": "definition of Gibbs free energy",
       "description": "the energy of a system that is available to do work at constant temperature and pressure; a reaction runs by itself if its Gibbs free energy decreases",
       "expression": "\"Gibbs free energy\" = \"enthalpy\" - \"temperature\" * \"entropy\"",
-      "latex": "G = H - T \\cdot S"
+      "latex": "G = H - T \\cdot S",
+      "translations": {
+        "de": {
+          "name": "Definition der Gibbs-Energie",
+          "description": "die Energie eines Systems, die bei konstanter Temperatur und konstantem Druck für Arbeit verfügbar ist; eine Reaktion läuft von selbst ab, wenn ihre Gibbs-Energie abnimmt"
+        },
+        "it": {
+          "name": "definizione dell'energia libera di Gibbs",
+          "description": "l'energia di un sistema disponibile per compiere lavoro a temperatura e pressione costanti; una reazione avviene spontaneamente se la sua energia libera di Gibbs diminuisce"
+        },
+        "fr": {
+          "name": "définition de l'enthalpie libre",
+          "description": "l'énergie d'un système disponible pour fournir un travail à température et pression constantes ; une réaction se produit spontanément si son enthalpie libre diminue"
+        },
+        "es": {
+          "name": "definición de la energía libre de Gibbs",
+          "description": "la energía de un sistema disponible para realizar trabajo a temperatura y presión constantes; una reacción ocurre por sí sola si su energía libre de Gibbs disminuye"
+        },
+        "zh": {
+          "name": "吉布斯自由能的定义",
+          "description": "在恒温恒压下系统可用于做功的能量；若反应的吉布斯自由能减少，该反应便自发进行"
+        },
+        "ar": {
+          "name": "تعريف طاقة غيبس الحرة",
+          "description": "طاقة النظام المتاحة لبذل شغل عند ثبات درجة الحرارة والضغط؛ ويحدث التفاعل تلقائيًا إذا تناقصت طاقة غيبس الحرة الخاصة به"
+        }
+      }
     },
     {
       "name": "definition of pH",
       "description": "the acidity of a solution as the negative decimal logarithm of the hydrogen ion concentration in moles per litre, so one pH step means ten times more or less acid",
       "expression": "\"pH\" = - log(\"hydrogen ion concentration\")",
       "latex": "\\text{pH} = -\\log_{10}[\\text{H}^+]",
-      "assigned_word": "hydrogen ion concentration"
+      "assigned_word": "hydrogen ion concentration",
+      "translations": {
+        "de": {
+          "name": "Definition des pH-Werts",
+          "description": "die Acidität einer Lösung als negativer dekadischer Logarithmus der Wasserstoffionenkonzentration in Mol pro Liter, sodass eine pH-Stufe zehnmal mehr oder weniger Säure bedeutet"
+        },
+        "it": {
+          "name": "definizione del pH",
+          "description": "l'acidità di una soluzione come logaritmo decimale negativo della concentrazione degli ioni idrogeno in moli per litro, per cui un'unità di pH significa dieci volte più o meno acido"
+        },
+        "fr": {
+          "name": "définition du pH",
+          "description": "l'acidité d'une solution comme logarithme décimal négatif de la concentration en ions hydrogène en moles par litre, de sorte qu'une unité de pH signifie dix fois plus ou moins d'acide"
+        },
+        "es": {
+          "name": "definición del pH",
+          "description": "la acidez de una disolución como logaritmo decimal negativo de la concentración de iones hidrógeno en moles por litro, de modo que un paso de pH significa diez veces más o menos ácido"
+        },
+        "zh": {
+          "name": "pH的定义",
+          "description": "以每升摩尔数计的氢离子浓度的负常用对数表示的溶液酸度，因此pH每相差一个单位，酸的量就相差十倍"
+        },
+        "ar": {
+          "name": "تعريف pH",
+          "description": "حموضة المحلول معبرًا عنها بسالب اللوغاريتم العشري لتركيز أيونات الهيدروجين بالمول لكل لتر، فكل درجة واحدة من pH تعني حمضًا أكثر أو أقل بعشرة أضعاف"
+        }
+      }
     },
     {
       "name": "definition of pOH",
       "description": "the basicity of a solution as the negative decimal logarithm of the hydroxide ion concentration, the counterpart of the pH",
       "expression": "\"pOH\" = - log(\"hydroxide ion concentration\")",
       "latex": "\\text{pOH} = -\\log_{10}[\\text{OH}^-]",
-      "assigned_word": "hydroxide ion concentration"
+      "assigned_word": "hydroxide ion concentration",
+      "translations": {
+        "de": {
+          "name": "Definition des pOH-Werts",
+          "description": "die Basizität einer Lösung als negativer dekadischer Logarithmus der Hydroxidionenkonzentration, das Gegenstück zum pH-Wert"
+        },
+        "it": {
+          "name": "definizione del pOH",
+          "description": "la basicità di una soluzione come logaritmo decimale negativo della concentrazione degli ioni idrossido, il corrispettivo del pH"
+        },
+        "fr": {
+          "name": "définition du pOH",
+          "description": "la basicité d'une solution comme logarithme décimal négatif de la concentration en ions hydroxyde, le pendant du pH"
+        },
+        "es": {
+          "name": "definición del pOH",
+          "description": "la basicidad de una disolución como logaritmo decimal negativo de la concentración de iones hidróxido, la contrapartida del pH"
+        },
+        "zh": {
+          "name": "pOH的定义",
+          "description": "以氢氧根离子浓度的负常用对数表示的溶液碱度，与pH相对应"
+        },
+        "ar": {
+          "name": "تعريف pOH",
+          "description": "قاعدية المحلول معبرًا عنها بسالب اللوغاريتم العشري لتركيز أيونات الهيدروكسيد، وهي مقابل pH"
+        }
+      }
     },
     {
       "name": "definition of pKa",
       "description": "the strength of an acid as the negative decimal logarithm of its dissociation constant; the lower the pKa the stronger the acid",
       "expression": "\"pKa\" = - log(\"acid dissociation constant\")",
       "latex": "\\mathrm{p}K_a = -\\log_{10} K_a",
-      "assigned_word": "acid dissociation constant"
+      "assigned_word": "acid dissociation constant",
+      "translations": {
+        "de": {
+          "name": "Definition des pKa-Werts",
+          "description": "die Stärke einer Säure als negativer dekadischer Logarithmus ihrer Dissoziationskonstante; je niedriger der pKa-Wert, desto stärker die Säure"
+        },
+        "it": {
+          "name": "definizione del pKa",
+          "description": "la forza di un acido come logaritmo decimale negativo della sua costante di dissociazione; più basso è il pKa, più forte è l'acido"
+        },
+        "fr": {
+          "name": "définition du pKa",
+          "description": "la force d'un acide comme logarithme décimal négatif de sa constante de dissociation ; plus le pKa est bas, plus l'acide est fort"
+        },
+        "es": {
+          "name": "definición del pKa",
+          "description": "la fuerza de un ácido como logaritmo decimal negativo de su constante de disociación; cuanto menor es el pKa, más fuerte es el ácido"
+        },
+        "zh": {
+          "name": "pKa的定义",
+          "description": "以酸的解离常数的负常用对数表示的酸的强度；pKa越小，酸越强"
+        },
+        "ar": {
+          "name": "تعريف pKa",
+          "description": "قوة الحمض معبرًا عنها بسالب اللوغاريتم العشري لثابت تفككه؛ فكلما انخفض pKa ازدادت قوة الحمض"
+        }
+      }
     },
     {
       "name": "self-ionization of water",
@@ -2421,14 +5823,66 @@
       "assigned": [
         "pH",
         "pOH"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Autoprotolyse des Wassers",
+          "description": "in Wasser bei 25 Grad Celsius ergeben der pH-Wert und der pOH-Wert zusammen immer 14, weil das Produkt der Wasserstoff- und der Hydroxidionenkonzentration konstant ist"
+        },
+        "it": {
+          "name": "autoionizzazione dell'acqua",
+          "description": "nell'acqua a 25 gradi Celsius la somma del pH e del pOH è sempre 14, perché il prodotto delle concentrazioni degli ioni idrogeno e degli ioni idrossido è costante"
+        },
+        "fr": {
+          "name": "autoprotolyse de l'eau",
+          "description": "dans l'eau à 25 degrés Celsius, la somme du pH et du pOH vaut toujours 14, car le produit des concentrations en ions hydrogène et en ions hydroxyde est constant"
+        },
+        "es": {
+          "name": "autoionización del agua",
+          "description": "en el agua a 25 grados Celsius el pH y el pOH siempre suman 14, porque el producto de las concentraciones de iones hidrógeno y de iones hidróxido es constante"
+        },
+        "zh": {
+          "name": "水的自电离",
+          "description": "在25摄氏度的水中，pH与pOH之和总是14，因为氢离子浓度与氢氧根离子浓度的乘积是常数"
+        },
+        "ar": {
+          "name": "التأين الذاتي للماء",
+          "description": "في الماء عند 25 درجة مئوية يكون مجموع pH وpOH دائمًا 14، لأن حاصل ضرب تركيزي أيونات الهيدروجين وأيونات الهيدروكسيد ثابت"
+        }
+      }
     },
     {
       "name": "definition of mass number",
       "description": "the number of nucleons in an atomic nucleus, the protons given by the atomic number plus the neutrons, which distinguishes the isotopes of an element",
       "expression": "\"mass number\" = \"atomic number\" + \"neutron number\"",
       "latex": "A = Z + N",
-      "assigned_word": "atomic number"
+      "assigned_word": "atomic number",
+      "translations": {
+        "de": {
+          "name": "Definition der Massenzahl",
+          "description": "die Zahl der Nukleonen in einem Atomkern, die Protonen, die die Ordnungszahl angibt, plus die Neutronen, wodurch sich die Isotope eines Elements unterscheiden"
+        },
+        "it": {
+          "name": "definizione del numero di massa",
+          "description": "il numero di nucleoni in un nucleo atomico, i protoni dati dal numero atomico più i neutroni, che distingue gli isotopi di un elemento"
+        },
+        "fr": {
+          "name": "définition du nombre de masse",
+          "description": "le nombre de nucléons dans un noyau atomique, les protons donnés par le numéro atomique plus les neutrons, qui distingue les isotopes d'un élément"
+        },
+        "es": {
+          "name": "definición del número másico",
+          "description": "el número de nucleones de un núcleo atómico, los protones dados por el número atómico más los neutrones, que distingue los isótopos de un elemento"
+        },
+        "zh": {
+          "name": "质量数的定义",
+          "description": "原子核中核子的数目，即由原子序数给出的质子数加上中子数，它区分同一元素的各种同位素"
+        },
+        "ar": {
+          "name": "تعريف العدد الكتلي",
+          "description": "عدد النويات في نواة الذرة، أي البروتونات التي يحددها العدد الذري مضافًا إليها النيوترونات، وهو ما يميز نظائر العنصر الواحد"
+        }
+      }
     }
   ],
   "sources": [

@@ -4,9 +4,7 @@ Change the generated page npp_ch_vote_js.html#optimistic so that it shows what t
 
 ## Missing in the generated page (0)
 
-## Different (1)
-
-- field: System cost of intermittent supply, value: the sample shows "120.0 CHF/MWh" and the generated page "120 CHF/MWh"
+## Different (0)
 
 ## Only in the generated page (0)
 

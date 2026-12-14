@@ -1020,7 +1020,33 @@
           "name": "Q161598",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Grundwasser",
+          "description": "Wasser unter der Erdoberfläche"
+        },
+        "it": {
+          "name": "acqua sotterranea",
+          "description": "acqua che si trova sotto la superficie del suolo"
+        },
+        "fr": {
+          "name": "eau souterraine",
+          "description": "eau située sous la surface du sol"
+        },
+        "es": {
+          "name": "agua subterránea",
+          "description": "agua situada bajo la superficie del terreno"
+        },
+        "zh": {
+          "name": "地下水",
+          "description": "位于地表以下的水"
+        },
+        "ar": {
+          "name": "مياه جوفية",
+          "description": "مياه توجد تحت سطح الأرض"
+        }
+      }
     },
     {
       "name": "aquifer",
@@ -1034,7 +1060,33 @@
           "name": "Q208791",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Grundwasserleiter",
+          "description": "durchlässiges Gestein, das Grundwasser enthält"
+        },
+        "it": {
+          "name": "acquifero",
+          "description": "roccia permeabile che contiene acqua sotterranea"
+        },
+        "fr": {
+          "name": "aquifère",
+          "description": "roche perméable contenant de l'eau souterraine"
+        },
+        "es": {
+          "name": "acuífero",
+          "description": "roca permeable que contiene agua subterránea"
+        },
+        "zh": {
+          "name": "含水层",
+          "description": "含有地下水的透水岩层"
+        },
+        "ar": {
+          "name": "خزان جوفي",
+          "description": "صخر منفذ يحتوي على المياه الجوفية"
+        }
+      }
     },
     {
       "name": "porosity",
@@ -1048,7 +1100,33 @@
           "name": "Q622669",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Porosität",
+          "description": "Verhältnis von Porenvolumen zu Gesamtvolumen eines porösen Materials"
+        },
+        "it": {
+          "name": "porosità",
+          "description": "rapporto tra il volume dei vuoti e il volume totale di un materiale poroso"
+        },
+        "fr": {
+          "name": "porosité",
+          "description": "rapport entre le volume des vides et le volume total d'un matériau poreux"
+        },
+        "es": {
+          "name": "porosidad",
+          "description": "relación entre el volumen de vacíos y el volumen total de un material poroso"
+        },
+        "zh": {
+          "name": "孔隙度",
+          "description": "多孔材料的孔隙体积与总体积之比"
+        },
+        "ar": {
+          "name": "مسامية",
+          "description": "نسبة حجم الفراغات إلى الحجم الكلي لمادة مسامية"
+        }
+      }
     },
     {
       "name": "discharge",
@@ -1090,7 +1168,33 @@
           "name": "Q35666",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Gletscher",
+          "description": "große, dauerhafte Eismasse"
+        },
+        "it": {
+          "name": "ghiacciaio",
+          "description": "grande massa di ghiaccio persistente"
+        },
+        "fr": {
+          "name": "glacier",
+          "description": "grande masse de glace persistante"
+        },
+        "es": {
+          "name": "glaciar",
+          "description": "gran masa de hielo persistente"
+        },
+        "zh": {
+          "name": "冰川",
+          "description": "长期存在的巨大冰体"
+        },
+        "ar": {
+          "name": "نهر جليدي",
+          "description": "كتلة كبيرة دائمة من الجليد"
+        }
+      }
     },
     {
       "name": "moraine",
@@ -1104,7 +1208,33 @@
           "name": "Q2610088",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Moräne",
+          "description": "von Gletschern gebildete Ablagerung aus unverfestigtem Gletscherschutt"
+        },
+        "it": {
+          "name": "morena",
+          "description": "accumulo di detriti glaciali non consolidati formato da un ghiacciaio"
+        },
+        "fr": {
+          "name": "moraine",
+          "description": "accumulation de débris glaciaires non consolidés formée par un glacier"
+        },
+        "es": {
+          "name": "morrena",
+          "description": "acumulación de derrubios glaciares no consolidados formada por un glaciar"
+        },
+        "zh": {
+          "name": "冰碛",
+          "description": "由冰川形成的松散冰川碎屑堆积体"
+        },
+        "ar": {
+          "name": "ركام جليدي",
+          "description": "تراكم من الحطام الجليدي غير المتماسك تكوّن بفعل الأنهار الجليدية"
+        }
+      }
     },
     {
       "name": "coal",
@@ -1132,7 +1262,33 @@
           "name": "Q22656",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Erdöl",
+          "description": "natürlich vorkommende brennbare Flüssigkeit"
+        },
+        "it": {
+          "name": "petrolio",
+          "description": "liquido infiammabile presente in natura"
+        },
+        "fr": {
+          "name": "pétrole",
+          "description": "liquide inflammable d'origine naturelle"
+        },
+        "es": {
+          "name": "petróleo",
+          "description": "líquido inflamable de origen natural"
+        },
+        "zh": {
+          "name": "石油",
+          "description": "天然存在的易燃液体"
+        },
+        "ar": {
+          "name": "نفط",
+          "description": "سائل قابل للاشتعال يوجد في الطبيعة"
+        }
+      }
     },
     {
       "name": "structural"
@@ -1141,10 +1297,50 @@
       "name": "economic"
     },
     {
-      "name": "silicate"
+      "name": "silicate",
+      "translations": {
+        "de": {
+          "name": "Silikat"
+        },
+        "it": {
+          "name": "silicato"
+        },
+        "fr": {
+          "name": "silicate"
+        },
+        "es": {
+          "name": "silicato"
+        },
+        "zh": {
+          "name": "硅酸盐"
+        },
+        "ar": {
+          "name": "سيليكات"
+        }
+      }
     },
     {
-      "name": "Mohs"
+      "name": "Mohs",
+      "translations": {
+        "de": {
+          "name": "Mohs"
+        },
+        "it": {
+          "name": "Mohs"
+        },
+        "fr": {
+          "name": "Mohs"
+        },
+        "es": {
+          "name": "Mohs"
+        },
+        "zh": {
+          "name": "莫氏"
+        },
+        "ar": {
+          "name": "موس"
+        }
+      }
     },
     {
       "name": "scale"
@@ -1156,13 +1352,73 @@
       "name": "gravity"
     },
     {
-      "name": "igneous"
+      "name": "igneous",
+      "translations": {
+        "de": {
+          "name": "magmatisch"
+        },
+        "it": {
+          "name": "igneo"
+        },
+        "fr": {
+          "name": "igné"
+        },
+        "es": {
+          "name": "ígneo"
+        },
+        "zh": {
+          "name": "火成的"
+        },
+        "ar": {
+          "name": "ناري"
+        }
+      }
     },
     {
-      "name": "sedimentary"
+      "name": "sedimentary",
+      "translations": {
+        "de": {
+          "name": "sedimentär"
+        },
+        "it": {
+          "name": "sedimentario"
+        },
+        "fr": {
+          "name": "sédimentaire"
+        },
+        "es": {
+          "name": "sedimentario"
+        },
+        "zh": {
+          "name": "沉积的"
+        },
+        "ar": {
+          "name": "رسوبي"
+        }
+      }
     },
     {
-      "name": "metamorphic"
+      "name": "metamorphic",
+      "translations": {
+        "de": {
+          "name": "metamorph"
+        },
+        "it": {
+          "name": "metamorfico"
+        },
+        "fr": {
+          "name": "métamorphique"
+        },
+        "es": {
+          "name": "metamórfico"
+        },
+        "zh": {
+          "name": "变质的"
+        },
+        "ar": {
+          "name": "تحولي"
+        }
+      }
     },
     {
       "name": "cycle"
@@ -1171,28 +1427,148 @@
       "name": "strike"
     },
     {
-      "name": "dip"
+      "name": "dip",
+      "translations": {
+        "de": {
+          "name": "Einfallen"
+        },
+        "it": {
+          "name": "inclinazione"
+        },
+        "fr": {
+          "name": "pendage"
+        },
+        "es": {
+          "name": "buzamiento"
+        },
+        "zh": {
+          "name": "倾角"
+        },
+        "ar": {
+          "name": "ميل (جيولوجيا)"
+        }
+      }
     },
     {
-      "name": "transform"
+      "name": "transform",
+      "translations": {
+        "de": {
+          "name": "transformierend"
+        },
+        "it": {
+          "name": "trasforme"
+        },
+        "fr": {
+          "name": "transformant"
+        },
+        "es": {
+          "name": "transformante"
+        },
+        "zh": {
+          "name": "转换型"
+        },
+        "ar": {
+          "name": "تحويلي"
+        }
+      }
     },
     {
       "name": "time"
     },
     {
-      "name": "geologic"
+      "name": "geologic",
+      "translations": {
+        "de": {
+          "name": "geologisch"
+        },
+        "it": {
+          "name": "geologico"
+        },
+        "fr": {
+          "name": "géologique"
+        },
+        "es": {
+          "name": "geológico"
+        },
+        "zh": {
+          "name": "地质的"
+        },
+        "ar": {
+          "name": "جيولوجي"
+        }
+      }
     },
     {
-      "name": "volcanic"
+      "name": "volcanic",
+      "translations": {
+        "de": {
+          "name": "vulkanisch"
+        },
+        "it": {
+          "name": "vulcanico"
+        },
+        "fr": {
+          "name": "volcanique"
+        },
+        "es": {
+          "name": "volcánico"
+        },
+        "zh": {
+          "name": "火山的"
+        },
+        "ar": {
+          "name": "بركاني"
+        }
+      }
     },
     {
-      "name": "eruption"
+      "name": "eruption",
+      "translations": {
+        "de": {
+          "name": "Ausbruch"
+        },
+        "it": {
+          "name": "eruzione"
+        },
+        "fr": {
+          "name": "éruption"
+        },
+        "es": {
+          "name": "erupción"
+        },
+        "zh": {
+          "name": "喷发"
+        },
+        "ar": {
+          "name": "ثوران"
+        }
+      }
     },
     {
       "name": "chamber"
     },
     {
-      "name": "seismic"
+      "name": "seismic",
+      "translations": {
+        "de": {
+          "name": "seismisch"
+        },
+        "it": {
+          "name": "sismico"
+        },
+        "fr": {
+          "name": "sismique"
+        },
+        "es": {
+          "name": "sísmico"
+        },
+        "zh": {
+          "name": "地震的"
+        },
+        "ar": {
+          "name": "زلزالي"
+        }
+      }
     },
     {
       "name": "wave"
@@ -1207,55 +1583,355 @@
       "name": "moment"
     },
     {
-      "name": "magnitude"
+      "name": "magnitude",
+      "translations": {
+        "de": {
+          "name": "Magnitude"
+        },
+        "it": {
+          "name": "magnitudo"
+        },
+        "fr": {
+          "name": "magnitude"
+        },
+        "es": {
+          "name": "magnitud"
+        },
+        "zh": {
+          "name": "震级"
+        },
+        "ar": {
+          "name": "مقدار"
+        }
+      }
     },
     {
-      "name": "Richter"
+      "name": "Richter",
+      "translations": {
+        "de": {
+          "name": "Richter"
+        },
+        "it": {
+          "name": "Richter"
+        },
+        "fr": {
+          "name": "Richter"
+        },
+        "es": {
+          "name": "Richter"
+        },
+        "zh": {
+          "name": "里克特"
+        },
+        "ar": {
+          "name": "ريختر"
+        }
+      }
     },
     {
-      "name": "oceanic"
+      "name": "oceanic",
+      "translations": {
+        "de": {
+          "name": "ozeanisch"
+        },
+        "it": {
+          "name": "oceanico"
+        },
+        "fr": {
+          "name": "océanique"
+        },
+        "es": {
+          "name": "oceánico"
+        },
+        "zh": {
+          "name": "大洋的"
+        },
+        "ar": {
+          "name": "محيطي"
+        }
+      }
     },
     {
-      "name": "continental"
+      "name": "continental",
+      "translations": {
+        "de": {
+          "name": "kontinental"
+        },
+        "it": {
+          "name": "continentale"
+        },
+        "fr": {
+          "name": "continental"
+        },
+        "es": {
+          "name": "continental"
+        },
+        "zh": {
+          "name": "大陆的"
+        },
+        "ar": {
+          "name": "قاري"
+        }
+      }
     },
     {
-      "name": "inner"
+      "name": "inner",
+      "translations": {
+        "de": {
+          "name": "innere"
+        },
+        "it": {
+          "name": "interno (strato)"
+        },
+        "fr": {
+          "name": "interne (couche)"
+        },
+        "es": {
+          "name": "interno (capa)"
+        },
+        "zh": {
+          "name": "内层"
+        },
+        "ar": {
+          "name": "داخلي (طبقة)"
+        }
+      }
     },
     {
-      "name": "outer"
+      "name": "outer",
+      "translations": {
+        "de": {
+          "name": "äußere"
+        },
+        "it": {
+          "name": "esterno"
+        },
+        "fr": {
+          "name": "externe"
+        },
+        "es": {
+          "name": "externo"
+        },
+        "zh": {
+          "name": "外层"
+        },
+        "ar": {
+          "name": "خارجي (طبقة)"
+        }
+      }
     },
     {
-      "name": "core"
+      "name": "core",
+      "translations": {
+        "de": {
+          "name": "Kern"
+        },
+        "it": {
+          "name": "nucleo"
+        },
+        "fr": {
+          "name": "noyau"
+        },
+        "es": {
+          "name": "núcleo"
+        },
+        "zh": {
+          "name": "地核"
+        },
+        "ar": {
+          "name": "لب"
+        }
+      }
     },
     {
       "name": "geothermal"
     },
     {
-      "name": "gradient"
+      "name": "gradient",
+      "translations": {
+        "de": {
+          "name": "Gradient"
+        },
+        "it": {
+          "name": "gradiente"
+        },
+        "fr": {
+          "name": "gradient"
+        },
+        "es": {
+          "name": "gradiente"
+        },
+        "zh": {
+          "name": "梯度"
+        },
+        "ar": {
+          "name": "تدرج"
+        }
+      }
     },
     {
-      "name": "plate"
+      "name": "plate",
+      "translations": {
+        "de": {
+          "name": "Platte"
+        },
+        "it": {
+          "name": "placca"
+        },
+        "fr": {
+          "name": "plaque"
+        },
+        "es": {
+          "name": "placa"
+        },
+        "zh": {
+          "name": "板块"
+        },
+        "ar": {
+          "name": "صفيحة"
+        }
+      }
     },
     {
-      "name": "tectonics"
+      "name": "tectonics",
+      "translations": {
+        "de": {
+          "name": "Tektonik"
+        },
+        "it": {
+          "name": "tettonica"
+        },
+        "fr": {
+          "name": "tectonique"
+        },
+        "es": {
+          "name": "tectónica"
+        },
+        "zh": {
+          "name": "构造学"
+        },
+        "ar": {
+          "name": "تكتونية"
+        }
+      }
     },
     {
       "name": "drift"
     },
     {
-      "name": "seafloor"
+      "name": "seafloor",
+      "translations": {
+        "de": {
+          "name": "Meeresboden"
+        },
+        "it": {
+          "name": "fondale marino"
+        },
+        "fr": {
+          "name": "fond marin"
+        },
+        "es": {
+          "name": "fondo marino"
+        },
+        "zh": {
+          "name": "海底"
+        },
+        "ar": {
+          "name": "قاع البحر"
+        }
+      }
     },
     {
-      "name": "spreading"
+      "name": "spreading",
+      "translations": {
+        "de": {
+          "name": "Spreizung"
+        },
+        "it": {
+          "name": "espansione (geologia)"
+        },
+        "fr": {
+          "name": "expansion (géologie)"
+        },
+        "es": {
+          "name": "expansión (geología)"
+        },
+        "zh": {
+          "name": "扩张"
+        },
+        "ar": {
+          "name": "توسع"
+        }
+      }
     },
     {
-      "name": "convergent"
+      "name": "convergent",
+      "translations": {
+        "de": {
+          "name": "konvergent"
+        },
+        "it": {
+          "name": "convergente"
+        },
+        "fr": {
+          "name": "convergent"
+        },
+        "es": {
+          "name": "convergente"
+        },
+        "zh": {
+          "name": "汇聚的"
+        },
+        "ar": {
+          "name": "متقارب"
+        }
+      }
     },
     {
-      "name": "divergent"
+      "name": "divergent",
+      "translations": {
+        "de": {
+          "name": "divergent"
+        },
+        "it": {
+          "name": "divergente"
+        },
+        "fr": {
+          "name": "divergent"
+        },
+        "es": {
+          "name": "divergente"
+        },
+        "zh": {
+          "name": "离散的"
+        },
+        "ar": {
+          "name": "متباعد"
+        }
+      }
     },
     {
-      "name": "boundary"
+      "name": "boundary",
+      "translations": {
+        "de": {
+          "name": "Grenze (Geologie)"
+        },
+        "it": {
+          "name": "confine"
+        },
+        "fr": {
+          "name": "limite (géologie)"
+        },
+        "es": {
+          "name": "borde"
+        },
+        "zh": {
+          "name": "边界"
+        },
+        "ar": {
+          "name": "حد فاصل"
+        }
+      }
     },
     {
       "name": "bulk"
@@ -1276,20 +1952,126 @@
       "name": "permeability"
     },
     {
-      "name": "hydraulic"
+      "name": "hydraulic",
+      "translations": {
+        "de": {
+          "name": "hydraulisch"
+        },
+        "it": {
+          "name": "idraulico"
+        },
+        "fr": {
+          "name": "hydraulique"
+        },
+        "es": {
+          "name": "hidráulico"
+        },
+        "zh": {
+          "name": "水力的"
+        },
+        "ar": {
+          "name": "هيدروليكي"
+        }
+      }
     },
     {
-      "name": "conductivity"
+      "name": "conductivity",
+      "translations": {
+        "de": {
+          "name": "Leitfähigkeit"
+        },
+        "it": {
+          "name": "conducibilità"
+        },
+        "fr": {
+          "name": "conductivité"
+        },
+        "es": {
+          "name": "conductividad"
+        },
+        "zh": {
+          "name": "传导率"
+        },
+        "ar": {
+          "name": "موصلية"
+        }
+      }
     },
     {
       "name": "head",
-      "description": "the upper or front part of something, e.g. in hydraulics the height of a water column above a reference level or in anatomy the front part of an organ"
+      "description": "the upper or front part of something, e.g. in hydraulics the height of a water column above a reference level or in anatomy the front part of an organ",
+      "translations": {
+        "de": {
+          "name": "Kopf",
+          "description": "der obere oder vordere Teil von etwas, z. B. in der Hydraulik die Höhe einer Wassersäule über einem Bezugsniveau oder in der Anatomie der vordere Teil eines Organs"
+        },
+        "it": {
+          "name": "testa",
+          "description": "la parte superiore o anteriore di qualcosa, ad es. in idraulica l'altezza di una colonna d'acqua sopra un livello di riferimento o in anatomia la parte anteriore di un organo"
+        },
+        "fr": {
+          "name": "tête",
+          "description": "la partie supérieure ou avant de quelque chose, p. ex. en hydraulique la hauteur d'une colonne d'eau au-dessus d'un niveau de référence ou en anatomie la partie antérieure d'un organe"
+        },
+        "es": {
+          "name": "cabeza",
+          "description": "la parte superior o delantera de algo, p. ej. en hidráulica la altura de una columna de agua sobre un nivel de referencia o en anatomía la parte anterior de un órgano"
+        },
+        "zh": {
+          "name": "头部",
+          "description": "某物的上部或前部，例如在水力学中指高于基准面的水柱高度，在解剖学中指器官的前部"
+        },
+        "ar": {
+          "name": "رأس",
+          "description": "الجزء العلوي أو الأمامي من شيء ما، مثل ارتفاع عمود الماء فوق مستوى مرجعي في الهيدروليكا، أو الجزء الأمامي من عضو في علم التشريح"
+        }
+      }
     },
     {
-      "name": "radiometric"
+      "name": "radiometric",
+      "translations": {
+        "de": {
+          "name": "radiometrisch"
+        },
+        "it": {
+          "name": "radiometrico"
+        },
+        "fr": {
+          "name": "radiométrique"
+        },
+        "es": {
+          "name": "radiométrico"
+        },
+        "zh": {
+          "name": "放射性测定的"
+        },
+        "ar": {
+          "name": "إشعاعي القياس"
+        }
+      }
     },
     {
-      "name": "dating"
+      "name": "dating",
+      "translations": {
+        "de": {
+          "name": "Datierung"
+        },
+        "it": {
+          "name": "datazione"
+        },
+        "fr": {
+          "name": "datation"
+        },
+        "es": {
+          "name": "datación"
+        },
+        "zh": {
+          "name": "测年"
+        },
+        "ar": {
+          "name": "تأريخ"
+        }
+      }
     },
     {
       "name": "fuel"
@@ -1301,7 +2083,27 @@
       "name": "gas"
     },
     {
-      "name": "void"
+      "name": "void",
+      "translations": {
+        "de": {
+          "name": "Hohlraum"
+        },
+        "it": {
+          "name": "spazio vuoto"
+        },
+        "fr": {
+          "name": "espace vide"
+        },
+        "es": {
+          "name": "espacio vacío"
+        },
+        "zh": {
+          "name": "空隙"
+        },
+        "ar": {
+          "name": "حيز فارغ"
+        }
+      }
     },
     {
       "name": "volume"
@@ -1323,14 +2125,60 @@
       "name": "depth"
     },
     {
-      "name": "interval"
+      "name": "interval",
+      "translations": {
+        "de": {
+          "name": "Intervall"
+        },
+        "it": {
+          "name": "intervallo (distanza)"
+        },
+        "fr": {
+          "name": "intervalle (distance)"
+        },
+        "es": {
+          "name": "intervalo"
+        },
+        "zh": {
+          "name": "区间"
+        },
+        "ar": {
+          "name": "فاصل"
+        }
+      }
     },
     {
       "name": "cross"
     },
     {
       "name": "sectional",
-      "description": "relating to a section, the surface of a cut through an object"
+      "description": "relating to a section, the surface of a cut through an object",
+      "translations": {
+        "de": {
+          "name": "sektional",
+          "description": "einen Schnitt betreffend, die Fläche eines Schnitts durch einen Gegenstand"
+        },
+        "it": {
+          "name": "sezionale",
+          "description": "relativo a una sezione, la superficie di un taglio attraverso un oggetto"
+        },
+        "fr": {
+          "name": "sectionnel",
+          "description": "relatif à une section, la surface d'une coupe à travers un objet"
+        },
+        "es": {
+          "name": "seccional",
+          "description": "relativo a una sección, la superficie de un corte a través de un objeto"
+        },
+        "zh": {
+          "name": "截面的",
+          "description": "与截面有关的；截面即穿过物体的切口的表面"
+        },
+        "ar": {
+          "name": "مقطعي",
+          "description": "متعلق بالمقطع، أي سطح قطع يمر عبر جسم ما"
+        }
+      }
     },
     {
       "name": "area"
@@ -1342,7 +2190,27 @@
       "name": "ratio"
     },
     {
-      "name": "solid"
+      "name": "solid",
+      "translations": {
+        "de": {
+          "name": "Feststoff"
+        },
+        "it": {
+          "name": "solido"
+        },
+        "fr": {
+          "name": "solide"
+        },
+        "es": {
+          "name": "sólido"
+        },
+        "zh": {
+          "name": "固体"
+        },
+        "ar": {
+          "name": "مادة صلبة"
+        }
+      }
     },
     {
       "name": "difference"
@@ -1382,7 +2250,33 @@
           "name": "Q334823",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Strukturgeologie",
+          "description": "Wissenschaft von der Beschreibung und Deutung der Verformung der Erdkruste unabhängig von ihrer Ausdehnung"
+        },
+        "it": {
+          "name": "geologia strutturale",
+          "description": "scienza della descrizione e dell'interpretazione della deformazione della crosta terrestre, indipendentemente dalla sua estensione"
+        },
+        "fr": {
+          "name": "géologie structurale",
+          "description": "science de la description et de l'interprétation de la déformation de la croûte terrestre, quelle que soit son étendue"
+        },
+        "es": {
+          "name": "geología estructural",
+          "description": "ciencia de la descripción e interpretación de la deformación de la corteza terrestre, independientemente de su extensión"
+        },
+        "zh": {
+          "name": "构造地质学",
+          "description": "描述和解释地壳变形的科学，不论变形规模大小"
+        },
+        "ar": {
+          "name": "جيولوجيا تركيبية",
+          "description": "علم وصف التشوه في القشرة الأرضية وتفسيره بصرف النظر عن امتداده"
+        }
+      }
     },
     {
       "name": "economic geology",
@@ -1399,7 +2293,33 @@
           "name": "Q853915",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Lagerstättenkunde",
+          "description": "Teilgebiet der Geologie, das sich mit der wissenschaftlichen Untersuchung der Entstehung, des Vorkommens und der Nutzung wirtschaftlich verwertbarer geologischer Rohstoffe befasst, darunter Brennstoffe, Metalle, Minerale und Wasser."
+        },
+        "it": {
+          "name": "geologia economica",
+          "description": "ramo della geologia che si occupa dello studio scientifico della formazione, della localizzazione e dell'uso dei materiali geologici commerciabili, tra cui combustibili, metalli, minerali e acqua."
+        },
+        "fr": {
+          "name": "géologie économique",
+          "description": "branche de la géologie consacrée à l'étude scientifique de la formation, de la localisation et de l'utilisation des matériaux géologiques commercialisables, dont les combustibles, les métaux, les minéraux et l'eau."
+        },
+        "es": {
+          "name": "geología económica",
+          "description": "rama de la geología que se ocupa del estudio científico de la formación, la localización y el uso de los materiales geológicos comercializables, entre ellos combustibles, metales, minerales y agua."
+        },
+        "zh": {
+          "name": "经济地质学",
+          "description": "地质学的分支，研究可供市场利用的地质材料（包括燃料、金属、矿物和水）的形成、分布和利用。"
+        },
+        "ar": {
+          "name": "جيولوجيا اقتصادية",
+          "description": "فرع من الجيولوجيا يُعنى بالدراسة العلمية لتكوّن المواد الجيولوجية القابلة للتسويق وأماكن وجودها واستخدامها، ومنها الوقود والفلزات والمعادن والمياه."
+        }
+      }
     },
     {
       "name": "silicate mineral",
@@ -1416,7 +2336,33 @@
           "name": "Q178977",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Silikatmineral",
+          "description": "gesteinsbildende Minerale mit überwiegend Silikat-Anionen"
+        },
+        "it": {
+          "name": "minerale silicatico",
+          "description": "minerali che formano le rocce con anioni prevalentemente silicatici"
+        },
+        "fr": {
+          "name": "minéral silicaté",
+          "description": "minéraux constitutifs des roches à anions principalement silicatés"
+        },
+        "es": {
+          "name": "mineral silicatado",
+          "description": "minerales formadores de rocas con aniones predominantemente de silicato"
+        },
+        "zh": {
+          "name": "硅酸盐矿物",
+          "description": "以硅酸根阴离子为主的造岩矿物"
+        },
+        "ar": {
+          "name": "معدن سيليكاتي",
+          "description": "معادن مكونة للصخور تغلب فيها أنيونات السيليكات"
+        }
+      }
     },
     {
       "name": "Mohs scale",
@@ -1433,7 +2379,33 @@
           "name": "Q41472",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Mohs-Härteskala",
+          "description": "qualitative Ordinalskala, die die Ritzhärte verschiedener Minerale kennzeichnet"
+        },
+        "it": {
+          "name": "scala di Mohs",
+          "description": "scala ordinale qualitativa che caratterizza la resistenza alla scalfittura di vari minerali"
+        },
+        "fr": {
+          "name": "échelle de Mohs",
+          "description": "échelle ordinale qualitative qui caractérise la résistance à la rayure de divers minéraux"
+        },
+        "es": {
+          "name": "escala de Mohs",
+          "description": "escala ordinal cualitativa que caracteriza la resistencia al rayado de diversos minerales"
+        },
+        "zh": {
+          "name": "莫氏硬度",
+          "description": "表征各种矿物抗刻划能力的定性序数标度"
+        },
+        "ar": {
+          "name": "مقياس موس",
+          "description": "مقياس ترتيبي نوعي يصف مقاومة المعادن المختلفة للخدش"
+        }
+      }
     },
     {
       "name": "specific gravity",
@@ -1450,7 +2422,33 @@
           "name": "Q11027905",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "relative Dichte",
+          "description": "Verhältnis der Dichte (Masse pro Volumen) eines Stoffes zur Dichte eines vorgegebenen Referenzstoffes"
+        },
+        "it": {
+          "name": "densità relativa",
+          "description": "rapporto tra la densità (massa per volume) di una sostanza e la densità di un dato materiale di riferimento"
+        },
+        "fr": {
+          "name": "densité relative",
+          "description": "rapport entre la masse volumique (masse par volume) d'une substance et celle d'un matériau de référence donné"
+        },
+        "es": {
+          "name": "gravedad específica",
+          "description": "razón entre la densidad (masa por volumen) de una sustancia y la densidad de un material de referencia dado"
+        },
+        "zh": {
+          "name": "比重",
+          "description": "物质的密度（单位体积的质量）与给定参考物质密度之比"
+        },
+        "ar": {
+          "name": "ثقل نوعي",
+          "description": "نسبة كثافة مادة (الكتلة لكل حجم) إلى كثافة مادة مرجعية معينة"
+        }
+      }
     },
     {
       "name": "igneous rock",
@@ -1467,7 +2465,33 @@
           "name": "Q42045",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "magmatisches Gestein",
+          "description": "eine der drei Hauptgesteinsarten; entsteht durch Abkühlung und Erstarrung von Magma oder Lava"
+        },
+        "it": {
+          "name": "roccia ignea",
+          "description": "uno dei tre principali tipi di roccia; si forma per raffreddamento e solidificazione di magma o lava"
+        },
+        "fr": {
+          "name": "roche ignée",
+          "description": "l'un des trois principaux types de roches ; formée par le refroidissement et la solidification du magma ou de la lave"
+        },
+        "es": {
+          "name": "roca ígnea",
+          "description": "uno de los tres tipos principales de roca; se forma por el enfriamiento y la solidificación del magma o la lava"
+        },
+        "zh": {
+          "name": "火成岩",
+          "description": "三大类岩石之一，由岩浆或熔岩冷却凝固而成"
+        },
+        "ar": {
+          "name": "صخر ناري",
+          "description": "أحد الأنواع الرئيسية الثلاثة للصخور؛ يتكون بتبريد الصهارة أو الحمم وتصلبها"
+        }
+      }
     },
     {
       "name": "sedimentary rock",
@@ -1484,7 +2508,33 @@
           "name": "Q82480",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Sedimentgestein",
+          "description": "Gestein, das durch die Ablagerung von Material entsteht"
+        },
+        "it": {
+          "name": "roccia sedimentaria",
+          "description": "roccia formata dalla deposizione di materiale"
+        },
+        "fr": {
+          "name": "roche sédimentaire",
+          "description": "roche formée par le dépôt de matériaux"
+        },
+        "es": {
+          "name": "roca sedimentaria",
+          "description": "roca formada por la deposición de material"
+        },
+        "zh": {
+          "name": "沉积岩",
+          "description": "由物质沉积形成的岩石"
+        },
+        "ar": {
+          "name": "صخر رسوبي",
+          "description": "صخر يتكون بإرساب المواد"
+        }
+      }
     },
     {
       "name": "metamorphic rock",
@@ -1501,7 +2551,33 @@
           "name": "Q47069",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "metamorphes Gestein",
+          "description": "Gestein, das durch Metamorphose eines Ausgangsgesteins unter hoher Temperatur und hohem Druck entsteht"
+        },
+        "it": {
+          "name": "roccia metamorfica",
+          "description": "roccia che si forma per metamorfismo di una roccia originaria ad alta temperatura e pressione"
+        },
+        "fr": {
+          "name": "roche métamorphique",
+          "description": "roche issue du métamorphisme d'une roche d'origine sous l'effet d'une chaleur et d'une pression élevées"
+        },
+        "es": {
+          "name": "roca metamórfica",
+          "description": "roca que se origina por metamorfismo de una roca original bajo altas temperaturas y presiones"
+        },
+        "zh": {
+          "name": "变质岩",
+          "description": "原岩在高温高压下经变质作用形成的岩石"
+        },
+        "ar": {
+          "name": "صخر متحول",
+          "description": "صخر ينشأ من تحول صخر أصلي تحت حرارة وضغط مرتفعين"
+        }
+      }
     },
     {
       "name": "rock cycle",
@@ -1518,7 +2594,33 @@
           "name": "Q1164398",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Gesteinskreislauf",
+          "description": "langwierige Übergänge im Lauf der geologischen Zeit zwischen den drei Hauptgesteinsarten: Sedimentgestein, metamorphes Gestein und magmatisches Gestein"
+        },
+        "it": {
+          "name": "ciclo delle rocce",
+          "description": "lente transizioni nel corso del tempo geologico tra i tre principali tipi di roccia: sedimentaria, metamorfica e ignea"
+        },
+        "fr": {
+          "name": "cycle des roches",
+          "description": "transitions lentes au fil des temps géologiques entre les trois principaux types de roches : sédimentaires, métamorphiques et ignées"
+        },
+        "es": {
+          "name": "ciclo de las rocas",
+          "description": "transiciones lentas a lo largo del tiempo geológico entre los tres tipos principales de roca: sedimentaria, metamórfica e ígnea"
+        },
+        "zh": {
+          "name": "岩石循环",
+          "description": "在地质时间中三大类岩石（沉积岩、变质岩和火成岩）之间漫长的相互转化"
+        },
+        "ar": {
+          "name": "دورة الصخور",
+          "description": "تحولات تستغرق زمنًا طويلًا عبر الزمن الجيولوجي بين الأنواع الرئيسية الثلاثة للصخور: الرسوبية والمتحولة والنارية"
+        }
+      }
     },
     {
       "description": "terms used to denote the orientation of a geologic feature",
@@ -1534,7 +2636,27 @@
           "name": "Q5988006",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "description": "Begriffe zur Angabe der Orientierung einer geologischen Struktur"
+        },
+        "it": {
+          "description": "termini usati per indicare l'orientamento di una struttura geologica"
+        },
+        "fr": {
+          "description": "termes utilisés pour indiquer l'orientation d'une structure géologique"
+        },
+        "es": {
+          "description": "términos usados para indicar la orientación de una estructura geológica"
+        },
+        "zh": {
+          "description": "用于表示地质构造产状的术语"
+        },
+        "ar": {
+          "description": "مصطلحات تُستخدم للدلالة على اتجاه معلم جيولوجي"
+        }
+      }
     },
     {
       "name": "transform fault",
@@ -1551,13 +2673,59 @@
           "name": "Q664573",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Transformstörung",
+          "description": "Plattengrenze, an der die Bewegung überwiegend horizontal verläuft"
+        },
+        "it": {
+          "name": "faglia trasforme",
+          "description": "margine di placca in cui il movimento è prevalentemente orizzontale"
+        },
+        "fr": {
+          "name": "faille transformante",
+          "description": "limite de plaques où le mouvement est principalement horizontal"
+        },
+        "es": {
+          "name": "falla transformante",
+          "description": "límite de placas donde el movimiento es predominantemente horizontal"
+        },
+        "zh": {
+          "name": "转换断层",
+          "description": "以水平运动为主的板块边界"
+        },
+        "ar": {
+          "name": "صدع تحويلي",
+          "description": "حد بين الصفائح تكون فيه الحركة أفقية في الغالب"
+        }
+      }
     },
     {
       "name": "time scale",
       "from": "scale",
       "verb": "of",
-      "to": "time"
+      "to": "time",
+      "translations": {
+        "de": {
+          "name": "Zeitskala"
+        },
+        "it": {
+          "name": "scala temporale"
+        },
+        "fr": {
+          "name": "échelle de temps"
+        },
+        "es": {
+          "name": "escala temporal"
+        },
+        "zh": {
+          "name": "时间尺度"
+        },
+        "ar": {
+          "name": "مقياس زمني"
+        }
+      }
     },
     {
       "name": "geologic time scale",
@@ -1574,7 +2742,33 @@
           "name": "Q43521",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "geologische Zeitskala",
+          "description": "ein System der chronologischen Datierung, das geologische Schichten (Stratigraphie) zeitlich einordnet"
+        },
+        "it": {
+          "name": "scala dei tempi geologici",
+          "description": "un sistema di datazione cronologica che classifica gli strati geologici (stratigrafia) nel tempo"
+        },
+        "fr": {
+          "name": "échelle des temps géologiques",
+          "description": "un système de datation chronologique qui classe les strates géologiques (stratigraphie) dans le temps"
+        },
+        "es": {
+          "name": "escala temporal geológica",
+          "description": "un sistema de datación cronológica que clasifica los estratos geológicos (estratigrafía) en el tiempo"
+        },
+        "zh": {
+          "name": "地质年代表",
+          "description": "按时间对地质地层（地层学）进行划分的年代测定体系"
+        },
+        "ar": {
+          "name": "مقياس الزمن الجيولوجي",
+          "description": "نظام للتأريخ الزمني يصنف الطبقات الجيولوجية (علم طبقات الأرض) زمنيًا"
+        }
+      }
     },
     {
       "name": "volcanic eruption",
@@ -1591,7 +2785,33 @@
           "name": "Q7692360",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Vulkanausbruch",
+          "description": "Naturphänomen, bei dem Lava, heiße Gase oder andere Stoffe plötzlich aus einer geologischen Struktur austreten"
+        },
+        "it": {
+          "name": "eruzione vulcanica",
+          "description": "fenomeno naturale in cui lava, gas caldi o altre sostanze vengono emessi improvvisamente da una struttura geologica"
+        },
+        "fr": {
+          "name": "éruption volcanique",
+          "description": "phénomène naturel au cours duquel de la lave, des gaz chauds ou d'autres substances sont émis soudainement par une structure géologique"
+        },
+        "es": {
+          "name": "erupción volcánica",
+          "description": "fenómeno natural en el que lava, gases calientes u otras sustancias se emiten de forma repentina desde una estructura geológica"
+        },
+        "zh": {
+          "name": "火山喷发",
+          "description": "熔岩、高温气体或其他物质从某一地质构造中突然喷出的自然现象"
+        },
+        "ar": {
+          "name": "ثوران بركاني",
+          "description": "ظاهرة طبيعية تنبعث فيها الحمم أو الغازات الساخنة أو مواد أخرى فجأة من معلم جيولوجي"
+        }
+      }
     },
     {
       "name": "magma chamber",
@@ -1608,7 +2828,33 @@
           "name": "Q488634",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Magmakammer",
+          "description": "unterirdische Ansammlung von geschmolzenem Gestein"
+        },
+        "it": {
+          "name": "camera magmatica",
+          "description": "accumulo sotterraneo di roccia fusa"
+        },
+        "fr": {
+          "name": "chambre magmatique",
+          "description": "accumulation souterraine de roche en fusion"
+        },
+        "es": {
+          "name": "cámara magmática",
+          "description": "acumulación subterránea de roca fundida"
+        },
+        "zh": {
+          "name": "岩浆房",
+          "description": "地下熔融岩石的聚集体"
+        },
+        "ar": {
+          "name": "حجرة الصهارة",
+          "description": "تجمع جوفي للصخور المنصهرة"
+        }
+      }
     },
     {
       "name": "seismic wave",
@@ -1625,7 +2871,33 @@
           "name": "Q186167",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "seismische Welle",
+          "description": "seismische, vulkanische oder explosive Energie, die sich durch die Schichten der Erde ausbreitet"
+        },
+        "it": {
+          "name": "onda sismica",
+          "description": "energia sismica, vulcanica o esplosiva che si propaga attraverso gli strati della Terra"
+        },
+        "fr": {
+          "name": "onde sismique",
+          "description": "énergie sismique, volcanique ou explosive qui se propage à travers les couches de la Terre"
+        },
+        "es": {
+          "name": "onda sísmica",
+          "description": "energía sísmica, volcánica o explosiva que se propaga a través de las capas de la Tierra"
+        },
+        "zh": {
+          "name": "地震波",
+          "description": "在地球各圈层中传播的地震、火山或爆炸能量"
+        },
+        "ar": {
+          "name": "موجة زلزالية",
+          "description": "طاقة زلزالية أو بركانية أو انفجارية تنتقل عبر طبقات الأرض"
+        }
+      }
     },
     {
       "name": "P wave",
@@ -1642,7 +2914,33 @@
           "name": "Q1208908",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "P-Welle",
+          "description": "longitudinale seismische Welle"
+        },
+        "it": {
+          "name": "onda P",
+          "description": "onda sismica longitudinale"
+        },
+        "fr": {
+          "name": "onde P",
+          "description": "onde sismique longitudinale"
+        },
+        "es": {
+          "name": "onda P",
+          "description": "onda sísmica longitudinal"
+        },
+        "zh": {
+          "name": "P波",
+          "description": "纵向传播振动的地震波（纵波）"
+        },
+        "ar": {
+          "name": "موجة P",
+          "description": "موجة زلزالية طولية"
+        }
+      }
     },
     {
       "name": "S wave",
@@ -1659,14 +2957,66 @@
           "name": "Q2053186",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "S-Welle",
+          "description": "transversale seismische Welle"
+        },
+        "it": {
+          "name": "onda S",
+          "description": "onda sismica trasversale"
+        },
+        "fr": {
+          "name": "onde S",
+          "description": "onde sismique transversale"
+        },
+        "es": {
+          "name": "onda S",
+          "description": "onda sísmica transversal"
+        },
+        "zh": {
+          "name": "S波",
+          "description": "横向传播振动的地震波（横波）"
+        },
+        "ar": {
+          "name": "موجة S",
+          "description": "موجة زلزالية مستعرضة"
+        }
+      }
     },
     {
       "name": "moment magnitude",
       "description": "a measure of the size of an earthquake based on the seismic moment released",
       "from": "magnitude",
       "verb": "of",
-      "to": "moment"
+      "to": "moment",
+      "translations": {
+        "de": {
+          "name": "Momenten-Magnitude",
+          "description": "ein Maß für die Stärke eines Erdbebens auf der Grundlage des freigesetzten seismischen Moments"
+        },
+        "it": {
+          "name": "magnitudo momento",
+          "description": "una misura dell'entità di un terremoto basata sul momento sismico rilasciato"
+        },
+        "fr": {
+          "name": "magnitude de moment",
+          "description": "une mesure de la taille d'un séisme fondée sur le moment sismique libéré"
+        },
+        "es": {
+          "name": "magnitud de momento",
+          "description": "una medida del tamaño de un terremoto basada en el momento sísmico liberado"
+        },
+        "zh": {
+          "name": "矩震级",
+          "description": "根据释放的地震矩衡量地震大小的量"
+        },
+        "ar": {
+          "name": "مقدار العزم",
+          "description": "مقياس لحجم الزلزال يستند إلى العزم الزلزالي المنطلق"
+        }
+      }
     },
     {
       "name": "moment magnitude scale",
@@ -1683,7 +3033,33 @@
           "name": "Q201605",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Momenten-Magnituden-Skala",
+          "description": "Maß für die Stärke eines Erdbebens anhand der freigesetzten Energie"
+        },
+        "it": {
+          "name": "scala di magnitudo momento",
+          "description": "misura dell'entità di un terremoto in termini di energia liberata"
+        },
+        "fr": {
+          "name": "échelle de magnitude de moment",
+          "description": "mesure de la taille d'un séisme en fonction de l'énergie libérée"
+        },
+        "es": {
+          "name": "escala de magnitud de momento",
+          "description": "medida del tamaño de un terremoto en función de la energía liberada"
+        },
+        "zh": {
+          "name": "矩震级标度",
+          "description": "以释放的能量衡量地震大小的标度"
+        },
+        "ar": {
+          "name": "مقياس مقدار العزم",
+          "description": "مقياس لحجم الزلزال من حيث الطاقة المنطلقة"
+        }
+      }
     },
     {
       "name": "Richter scale",
@@ -1700,7 +3076,33 @@
           "name": "Q38768",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Richterskala",
+          "description": "Messung der Stärke („Größe“) von Erdbeben"
+        },
+        "it": {
+          "name": "scala Richter",
+          "description": "misura della forza («dimensione») dei terremoti"
+        },
+        "fr": {
+          "name": "échelle de Richter",
+          "description": "mesure de la force (« taille ») des séismes"
+        },
+        "es": {
+          "name": "escala de Richter",
+          "description": "medición de la fuerza («tamaño») de los terremotos"
+        },
+        "zh": {
+          "name": "里氏震级",
+          "description": "测量地震强度（“大小”）的标度"
+        },
+        "ar": {
+          "name": "مقياس ريختر",
+          "description": "قياس قوة («حجم») الزلازل"
+        }
+      }
     },
     {
       "name": "seismic moment",
@@ -1717,7 +3119,33 @@
           "name": "Q1481983",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "seismisches Moment",
+          "description": "Produkt aus dem Schubmodul, der Bruchfläche entlang der Verwerfung und dem mittleren Versatz"
+        },
+        "it": {
+          "name": "momento sismico",
+          "description": "prodotto del modulo di taglio, dell'area di rottura lungo la faglia e dello scorrimento medio"
+        },
+        "fr": {
+          "name": "moment sismique",
+          "description": "produit du module de cisaillement, de la surface de rupture le long de la faille et du glissement moyen"
+        },
+        "es": {
+          "name": "momento sísmico",
+          "description": "producto del módulo de cizalladura, el área de ruptura a lo largo de la falla y el deslizamiento medio"
+        },
+        "zh": {
+          "name": "地震矩",
+          "description": "剪切模量、沿断层的破裂面积与平均滑动量的乘积"
+        },
+        "ar": {
+          "name": "عزم زلزالي",
+          "description": "حاصل ضرب معامل القص ومساحة التمزق على طول الصدع ومتوسط الانزلاق"
+        }
+      }
     },
     {
       "name": "oceanic crust",
@@ -1734,7 +3162,33 @@
           "name": "Q238851",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "ozeanische Kruste",
+          "description": "Teil der Lithosphäre der Erde"
+        },
+        "it": {
+          "name": "crosta oceanica",
+          "description": "parte della litosfera terrestre"
+        },
+        "fr": {
+          "name": "croûte océanique",
+          "description": "partie de la lithosphère terrestre"
+        },
+        "es": {
+          "name": "corteza oceánica",
+          "description": "parte de la litosfera terrestre"
+        },
+        "zh": {
+          "name": "大洋地壳",
+          "description": "地球岩石圈的一部分"
+        },
+        "ar": {
+          "name": "قشرة محيطية",
+          "description": "جزء من الغلاف الصخري للأرض"
+        }
+      }
     },
     {
       "name": "continental crust",
@@ -1751,7 +3205,33 @@
           "name": "Q858571",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "kontinentale Kruste",
+          "description": "Schicht aus Gesteinen, die die Kontinente und die Kontinentalschelfe bildet"
+        },
+        "it": {
+          "name": "crosta continentale",
+          "description": "strato di rocce che forma i continenti e le piattaforme continentali"
+        },
+        "fr": {
+          "name": "croûte continentale",
+          "description": "couche de roches qui forme les continents et les plateaux continentaux"
+        },
+        "es": {
+          "name": "corteza continental",
+          "description": "capa de rocas que forma los continentes y las plataformas continentales"
+        },
+        "zh": {
+          "name": "大陆地壳",
+          "description": "构成大陆和大陆架的岩石层"
+        },
+        "ar": {
+          "name": "قشرة قارية",
+          "description": "طبقة من الصخور تشكل القارات والأرصفة القارية"
+        }
+      }
     },
     {
       "name": "inner core",
@@ -1768,7 +3248,33 @@
           "name": "Q394352",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "innerer Kern",
+          "description": "innerste geologische Schicht der Erde"
+        },
+        "it": {
+          "name": "nucleo interno",
+          "description": "strato geologico più interno della Terra"
+        },
+        "fr": {
+          "name": "noyau interne",
+          "description": "couche géologique la plus interne de la Terre"
+        },
+        "es": {
+          "name": "núcleo interno",
+          "description": "capa geológica más interna de la Tierra"
+        },
+        "zh": {
+          "name": "内核",
+          "description": "地球最内部的地质圈层"
+        },
+        "ar": {
+          "name": "لب داخلي",
+          "description": "أعمق طبقة جيولوجية في الأرض"
+        }
+      }
     },
     {
       "name": "outer core",
@@ -1785,7 +3291,33 @@
           "name": "Q857867",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "äußerer Kern",
+          "description": "flüssige Schicht aus überwiegend Eisen und Nickel zwischen dem festen inneren Kern der Erde und ihrem Mantel"
+        },
+        "it": {
+          "name": "nucleo esterno",
+          "description": "strato fluido composto principalmente da ferro e nichel, situato tra il nucleo interno solido della Terra e il suo mantello"
+        },
+        "fr": {
+          "name": "noyau externe",
+          "description": "couche fluide composée principalement de fer et de nickel, située entre le noyau interne solide de la Terre et son manteau"
+        },
+        "es": {
+          "name": "núcleo externo",
+          "description": "capa fluida compuesta principalmente de hierro y níquel, situada entre el núcleo interno sólido de la Tierra y su manto"
+        },
+        "zh": {
+          "name": "外核",
+          "description": "位于地球固态内核与地幔之间、主要由铁和镍组成的流体层"
+        },
+        "ar": {
+          "name": "لب خارجي",
+          "description": "طبقة مائعة تتكون في معظمها من الحديد والنيكل، تقع بين اللب الداخلي الصلب للأرض ووشاحها"
+        }
+      }
     },
     {
       "name": "geothermal gradient",
@@ -1802,7 +3334,33 @@
           "name": "Q636340",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "geothermischer Gradient",
+          "description": "Änderung der Temperatur der Erde in unterschiedlichen Tiefen"
+        },
+        "it": {
+          "name": "gradiente geotermico",
+          "description": "variazione della temperatura della Terra a diverse profondità"
+        },
+        "fr": {
+          "name": "gradient géothermique",
+          "description": "variation de la température de la Terre à différentes profondeurs"
+        },
+        "es": {
+          "name": "gradiente geotérmico",
+          "description": "variación de la temperatura de la Tierra a diferentes profundidades"
+        },
+        "zh": {
+          "name": "地温梯度",
+          "description": "地球内部温度随深度的变化"
+        },
+        "ar": {
+          "name": "تدرج حراري أرضي",
+          "description": "تغير درجة حرارة الأرض عند أعماق مختلفة"
+        }
+      }
     },
     {
       "name": "plate tectonics",
@@ -1819,7 +3377,33 @@
           "name": "Q7950",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Plattentektonik",
+          "description": "wissenschaftliche Theorie, die die großräumigen Bewegungen der Lithosphäre der Erde beschreibt"
+        },
+        "it": {
+          "name": "tettonica delle placche",
+          "description": "teoria scientifica che descrive i movimenti su larga scala della litosfera terrestre"
+        },
+        "fr": {
+          "name": "tectonique des plaques",
+          "description": "théorie scientifique qui décrit les mouvements à grande échelle de la lithosphère terrestre"
+        },
+        "es": {
+          "name": "tectónica de placas",
+          "description": "teoría científica que describe los movimientos a gran escala de la litosfera terrestre"
+        },
+        "zh": {
+          "name": "板块构造",
+          "description": "描述地球岩石圈大尺度运动的科学理论"
+        },
+        "ar": {
+          "name": "تكتونية الصفائح",
+          "description": "نظرية علمية تصف الحركات الواسعة النطاق للغلاف الصخري للأرض"
+        }
+      }
     },
     {
       "name": "continental drift",
@@ -1836,7 +3420,33 @@
           "name": "Q178605",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kontinentaldrift",
+          "description": "Bewegung der Kontinente der Erde relativ zueinander"
+        },
+        "it": {
+          "name": "deriva dei continenti",
+          "description": "movimento dei continenti della Terra l'uno rispetto all'altro"
+        },
+        "fr": {
+          "name": "dérive des continents",
+          "description": "mouvement des continents de la Terre les uns par rapport aux autres"
+        },
+        "es": {
+          "name": "deriva continental",
+          "description": "movimiento de los continentes de la Tierra unos respecto de otros"
+        },
+        "zh": {
+          "name": "大陆漂移",
+          "description": "地球各大陆之间的相对运动"
+        },
+        "ar": {
+          "name": "انجراف القارات",
+          "description": "حركة قارات الأرض بعضها بالنسبة إلى بعض"
+        }
+      }
     },
     {
       "name": "seafloor spreading",
@@ -1853,7 +3463,33 @@
           "name": "Q215920",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Ozeanbodenspreizung",
+          "description": "Vorgang an mittelozeanischen Rücken, bei dem durch vulkanische Aktivität neue ozeanische Kruste entsteht, die sich dann allmählich vom Rücken entfernt"
+        },
+        "it": {
+          "name": "espansione dei fondali oceanici",
+          "description": "processo presso le dorsali medio-oceaniche, dove si forma nuova crosta oceanica per attività vulcanica che poi si allontana gradualmente dalla dorsale"
+        },
+        "fr": {
+          "name": "expansion des fonds océaniques",
+          "description": "processus au niveau des dorsales médio-océaniques, où une nouvelle croûte océanique se forme par activité volcanique puis s'éloigne progressivement de la dorsale"
+        },
+        "es": {
+          "name": "expansión del fondo oceánico",
+          "description": "proceso en las dorsales mesoceánicas, donde se forma nueva corteza oceánica por actividad volcánica que luego se aleja gradualmente de la dorsal"
+        },
+        "zh": {
+          "name": "海底扩张",
+          "description": "发生在洋中脊的过程，新的大洋地壳通过火山活动形成，然后逐渐远离洋脊"
+        },
+        "ar": {
+          "name": "توسع قاع البحر",
+          "description": "عملية تحدث عند الحيود وسط المحيطية، تتكون فيها قشرة محيطية جديدة بفعل النشاط البركاني ثم تبتعد تدريجيًا عن الحيد"
+        }
+      }
     },
     {
       "name": "convergent boundary",
@@ -1870,7 +3506,33 @@
           "name": "Q1255282",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "konvergente Plattengrenze",
+          "description": "Bereich, in dem zwei tektonische Platten kollidieren"
+        },
+        "it": {
+          "name": "margine convergente",
+          "description": "zona in cui due placche tettoniche si scontrano"
+        },
+        "fr": {
+          "name": "limite convergente",
+          "description": "zone où deux plaques tectoniques entrent en collision"
+        },
+        "es": {
+          "name": "límite convergente",
+          "description": "zona donde chocan dos placas tectónicas"
+        },
+        "zh": {
+          "name": "汇聚型板块边界",
+          "description": "两个构造板块相互碰撞的区域"
+        },
+        "ar": {
+          "name": "حدود متقاربة",
+          "description": "منطقة تتصادم فيها صفيحتان تكتونيتان"
+        }
+      }
     },
     {
       "name": "divergent boundary",
@@ -1887,7 +3549,33 @@
           "name": "Q3150308",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "divergente Plattengrenze",
+          "description": "lineare Struktur zwischen zwei tektonischen Platten, die sich voneinander wegbewegen"
+        },
+        "it": {
+          "name": "margine divergente",
+          "description": "struttura lineare che si trova tra due placche tettoniche che si allontanano l'una dall'altra"
+        },
+        "fr": {
+          "name": "limite divergente",
+          "description": "structure linéaire située entre deux plaques tectoniques qui s'éloignent l'une de l'autre"
+        },
+        "es": {
+          "name": "límite divergente",
+          "description": "estructura lineal que existe entre dos placas tectónicas que se alejan una de otra"
+        },
+        "zh": {
+          "name": "离散型板块边界",
+          "description": "两个相互远离的构造板块之间的线状构造"
+        },
+        "ar": {
+          "name": "حدود متباعدة",
+          "description": "معلم خطي يوجد بين صفيحتين تكتونيتين تبتعدان إحداهما عن الأخرى"
+        }
+      }
     },
     {
       "name": "bulk modulus",
@@ -1904,7 +3592,33 @@
           "name": "Q900371",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kompressionsmodul",
+          "description": "Maß dafür, wie inkompressibel / widerstandsfähig gegen Kompression ein Stoff ist"
+        },
+        "it": {
+          "name": "modulo di compressibilità",
+          "description": "misura di quanto una sostanza sia incomprimibile / resistente alla compressione"
+        },
+        "fr": {
+          "name": "module d'incompressibilité",
+          "description": "mesure du degré auquel une substance est incompressible / résiste à la compression"
+        },
+        "es": {
+          "name": "módulo de compresibilidad",
+          "description": "medida de lo incompresible / resistente a la compresión que es una sustancia"
+        },
+        "zh": {
+          "name": "体积模量",
+          "description": "衡量物质不可压缩程度（抵抗压缩的能力）的量"
+        },
+        "ar": {
+          "name": "معامل الحجم",
+          "description": "مقياس لمدى عدم قابلية المادة للانضغاط / مقاومتها للانضغاط"
+        }
+      }
     },
     {
       "name": "shear modulus",
@@ -1937,7 +3651,33 @@
           "name": "Q3342272",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Grundwasserspiegel",
+          "description": "Obergrenze eines gesättigten Grundwasserleiters oder die Fläche, an der der Wasserdruck dem atmosphärischen Druck entspricht"
+        },
+        "it": {
+          "name": "superficie freatica",
+          "description": "limite superiore di un acquifero saturo, ovvero il livello in cui la pressione dell'acqua è uguale alla pressione atmosferica"
+        },
+        "fr": {
+          "name": "niveau phréatique",
+          "description": "limite supérieure d'un aquifère saturé, ou niveau où la pression de l'eau est égale à la pression atmosphérique"
+        },
+        "es": {
+          "name": "nivel freático",
+          "description": "límite superior de un acuífero saturado, o nivel en el que la presión del agua es igual a la presión atmosférica"
+        },
+        "zh": {
+          "name": "地下水位",
+          "description": "饱和含水层的顶面，即水压等于大气压的位置"
+        },
+        "ar": {
+          "name": "منسوب المياه الجوفية",
+          "description": "السطح العلوي لخزان جوفي مشبع، أو المستوى الذي يساوي فيه ضغط الماء الضغط الجوي"
+        }
+      }
     },
     {
       "name": "permeability (geology)",
@@ -1954,7 +3694,33 @@
           "name": "Q256699",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Permeabilität (Geologie)",
+          "description": "Maß für die Fähigkeit eines porösen Materials, Fluide durchzulassen"
+        },
+        "it": {
+          "name": "permeabilità (geologia)",
+          "description": "misura della capacità di un materiale poroso di lasciarsi attraversare dai fluidi"
+        },
+        "fr": {
+          "name": "perméabilité (géologie)",
+          "description": "mesure de la capacité d'un matériau poreux à laisser passer les fluides"
+        },
+        "es": {
+          "name": "permeabilidad (geología)",
+          "description": "medida de la capacidad de un material poroso de dejar pasar los fluidos"
+        },
+        "zh": {
+          "name": "渗透率（地质学）",
+          "description": "衡量多孔材料允许流体通过的能力的量"
+        },
+        "ar": {
+          "name": "نفاذية (جيولوجيا)",
+          "description": "مقياس لقدرة مادة مسامية على السماح للموائع بالمرور خلالها"
+        }
+      }
     },
     {
       "name": "hydraulic conductivity",
@@ -1971,7 +3737,33 @@
           "name": "Q2783041",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "hydraulische Leitfähigkeit",
+          "description": "Maß für die Fähigkeit eines porösen Materials, Wasser durchzulassen"
+        },
+        "it": {
+          "name": "conducibilità idraulica",
+          "description": "misura della capacità di un materiale poroso di lasciarsi attraversare dall'acqua"
+        },
+        "fr": {
+          "name": "conductivité hydraulique",
+          "description": "mesure de la capacité d'un matériau poreux à laisser passer l'eau"
+        },
+        "es": {
+          "name": "conductividad hidráulica",
+          "description": "medida de la capacidad de un material poroso de dejar pasar el agua"
+        },
+        "zh": {
+          "name": "水力传导系数",
+          "description": "衡量多孔材料允许水通过的能力的量"
+        },
+        "ar": {
+          "name": "موصلية هيدروليكية",
+          "description": "مقياس لقدرة مادة مسامية على السماح للماء بالمرور خلالها"
+        }
+      }
     },
     {
       "name": "hydraulic head",
@@ -1988,7 +3780,33 @@
           "name": "Q369743",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "hydraulische Druckhöhe",
+          "description": "spezifisches Maß des Flüssigkeitsdrucks über einem vertikalen Bezugsniveau"
+        },
+        "it": {
+          "name": "carico idraulico",
+          "description": "misura specifica della pressione di un liquido al di sopra di un riferimento verticale"
+        },
+        "fr": {
+          "name": "charge hydraulique",
+          "description": "mesure spécifique de la pression d'un liquide au-dessus d'un niveau de référence vertical"
+        },
+        "es": {
+          "name": "carga hidráulica",
+          "description": "medida específica de la presión de un líquido sobre un nivel de referencia vertical"
+        },
+        "zh": {
+          "name": "水头",
+          "description": "相对于垂直基准面的液体压强的特定量度"
+        },
+        "ar": {
+          "name": "ضاغط هيدروليكي",
+          "description": "قياس محدد لضغط السائل فوق مستوى مرجعي رأسي"
+        }
+      }
     },
     {
       "name": "radiometric dating",
@@ -2005,7 +3823,33 @@
           "name": "Q214753",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "radiometrische Datierung",
+          "description": "ein Verfahren zur Datierung von Materialien wie Gesteinen oder Kohlenstoff"
+        },
+        "it": {
+          "name": "datazione radiometrica",
+          "description": "una tecnica usata per datare materiali come rocce o carbonio"
+        },
+        "fr": {
+          "name": "datation radiométrique",
+          "description": "une technique utilisée pour dater des matériaux tels que les roches ou le carbone"
+        },
+        "es": {
+          "name": "datación radiométrica",
+          "description": "una técnica que se usa para datar materiales como rocas o carbono"
+        },
+        "zh": {
+          "name": "放射性测年",
+          "description": "一种用于测定岩石或碳等材料年龄的技术"
+        },
+        "ar": {
+          "name": "تأريخ إشعاعي",
+          "description": "تقنية تُستخدم لتأريخ مواد مثل الصخور أو الكربون"
+        }
+      }
     },
     {
       "name": "fossil fuel",
@@ -2039,116 +3883,540 @@
           "name": "Q40858",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Erdgas",
+          "description": "fossiler Brennstoff"
+        },
+        "it": {
+          "name": "gas naturale",
+          "description": "combustibile fossile"
+        },
+        "fr": {
+          "name": "gaz naturel",
+          "description": "combustible fossile"
+        },
+        "es": {
+          "name": "gas natural",
+          "description": "combustible fósil"
+        },
+        "zh": {
+          "name": "天然气",
+          "description": "化石燃料"
+        },
+        "ar": {
+          "name": "غاز طبيعي",
+          "description": "وقود أحفوري"
+        }
+      }
     },
     {
       "name": "void volume",
       "description": "the volume of the void (pore) spaces within a material",
       "from": "volume",
       "verb": "of",
-      "to": "void"
+      "to": "void",
+      "translations": {
+        "de": {
+          "name": "Porenvolumen",
+          "description": "das Volumen der Hohlräume (Poren) in einem Material"
+        },
+        "it": {
+          "name": "volume dei vuoti",
+          "description": "il volume degli spazi vuoti (pori) all'interno di un materiale"
+        },
+        "fr": {
+          "name": "volume des vides",
+          "description": "le volume des espaces vides (pores) à l'intérieur d'un matériau"
+        },
+        "es": {
+          "name": "volumen de vacíos",
+          "description": "el volumen de los espacios vacíos (poros) dentro de un material"
+        },
+        "zh": {
+          "name": "孔隙体积",
+          "description": "材料内部空隙（孔隙）的体积"
+        },
+        "ar": {
+          "name": "حجم الفراغات",
+          "description": "حجم الفراغات (المسام) داخل مادة ما"
+        }
+      }
     },
     {
       "name": "total volume",
       "description": "the total bulk volume of a material including solids and voids",
       "from": "volume",
       "verb": "kind of",
-      "to": "total"
+      "to": "total",
+      "translations": {
+        "de": {
+          "name": "Gesamtvolumen",
+          "description": "das gesamte Volumen eines Materials einschließlich der Feststoffe und Hohlräume"
+        },
+        "it": {
+          "name": "volume totale",
+          "description": "il volume apparente totale di un materiale, compresi solidi e vuoti"
+        },
+        "fr": {
+          "name": "volume total",
+          "description": "le volume apparent total d'un matériau, solides et vides compris"
+        },
+        "es": {
+          "name": "volumen total",
+          "description": "el volumen aparente total de un material, incluidos los sólidos y los vacíos"
+        },
+        "zh": {
+          "name": "总体积",
+          "description": "材料包括固体和孔隙在内的总体积"
+        },
+        "ar": {
+          "name": "حجم كلي",
+          "description": "الحجم الظاهري الكلي لمادة ما بما في ذلك المواد الصلبة والفراغات"
+        }
+      }
     },
     {
       "description": "the mass per unit volume of the substance being measured",
       "from": "density",
       "verb": "of",
-      "to": "substance"
+      "to": "substance",
+      "translations": {
+        "de": {
+          "description": "die Masse pro Volumeneinheit des gemessenen Stoffes"
+        },
+        "it": {
+          "description": "la massa per unità di volume della sostanza misurata"
+        },
+        "fr": {
+          "description": "la masse par unité de volume de la substance mesurée"
+        },
+        "es": {
+          "description": "la masa por unidad de volumen de la sustancia que se mide"
+        },
+        "zh": {
+          "description": "被测物质单位体积的质量"
+        },
+        "ar": {
+          "description": "كتلة وحدة الحجم من المادة المقيسة"
+        }
+      }
     },
     {
       "description": "the mass per unit volume of pure water, about 1000 kg per cubic metre",
       "from": "density",
       "verb": "of",
-      "to": "water"
+      "to": "water",
+      "translations": {
+        "de": {
+          "description": "die Masse pro Volumeneinheit von reinem Wasser, etwa 1000 kg pro Kubikmeter"
+        },
+        "it": {
+          "description": "la massa per unità di volume dell'acqua pura, circa 1000 kg per metro cubo"
+        },
+        "fr": {
+          "description": "la masse par unité de volume de l'eau pure, environ 1000 kg par mètre cube"
+        },
+        "es": {
+          "description": "la masa por unidad de volumen del agua pura, unos 1000 kg por metro cúbico"
+        },
+        "zh": {
+          "description": "纯水单位体积的质量，约为每立方米 1000 千克"
+        },
+        "ar": {
+          "description": "كتلة وحدة الحجم من الماء النقي، نحو 1000 كغ لكل متر مكعب"
+        }
+      }
     },
     {
       "name": "temperature change",
       "description": "the difference in temperature between two points",
       "from": "change",
       "verb": "of",
-      "to": "temperature"
+      "to": "temperature",
+      "translations": {
+        "de": {
+          "name": "Temperaturänderung",
+          "description": "der Temperaturunterschied zwischen zwei Punkten"
+        },
+        "it": {
+          "name": "variazione di temperatura",
+          "description": "la differenza di temperatura tra due punti"
+        },
+        "fr": {
+          "name": "variation de température",
+          "description": "la différence de température entre deux points"
+        },
+        "es": {
+          "name": "variación de temperatura",
+          "description": "la diferencia de temperatura entre dos puntos"
+        },
+        "zh": {
+          "name": "温度变化",
+          "description": "两点之间的温度差"
+        },
+        "ar": {
+          "name": "تغير درجة الحرارة",
+          "description": "الفرق في درجة الحرارة بين نقطتين"
+        }
+      }
     },
     {
       "name": "depth interval",
       "description": "the vertical distance between two points below the surface",
       "from": "interval",
       "verb": "of",
-      "to": "depth"
+      "to": "depth",
+      "translations": {
+        "de": {
+          "name": "Tiefenintervall",
+          "description": "der senkrechte Abstand zwischen zwei Punkten unter der Oberfläche"
+        },
+        "it": {
+          "name": "intervallo di profondità",
+          "description": "la distanza verticale tra due punti sotto la superficie"
+        },
+        "fr": {
+          "name": "intervalle de profondeur",
+          "description": "la distance verticale entre deux points sous la surface"
+        },
+        "es": {
+          "name": "intervalo de profundidad",
+          "description": "la distancia vertical entre dos puntos bajo la superficie"
+        },
+        "zh": {
+          "name": "深度区间",
+          "description": "地表以下两点之间的垂直距离"
+        },
+        "ar": {
+          "name": "مدى العمق",
+          "description": "المسافة الرأسية بين نقطتين تحت السطح"
+        }
+      }
     },
     {
       "name": "cross-sectional",
       "from": "sectional",
       "verb": "kind of",
-      "to": "cross"
+      "to": "cross",
+      "translations": {
+        "de": {
+          "name": "im Querschnitt"
+        },
+        "it": {
+          "name": "a sezione trasversale"
+        },
+        "fr": {
+          "name": "en section transversale"
+        },
+        "es": {
+          "name": "de sección transversal"
+        },
+        "zh": {
+          "name": "横截面的"
+        },
+        "ar": {
+          "name": "مقطعي عرضي"
+        }
+      }
     },
     {
       "name": "cross-sectional area",
       "description": "the area of a cross-section taken perpendicular to the direction of flow",
       "from": "area",
       "verb": "kind of",
-      "to": "cross-sectional"
+      "to": "cross-sectional",
+      "translations": {
+        "de": {
+          "name": "Querschnittsfläche",
+          "description": "die Fläche eines Querschnitts senkrecht zur Fließrichtung"
+        },
+        "it": {
+          "name": "area della sezione trasversale",
+          "description": "l'area di una sezione trasversale presa perpendicolarmente alla direzione del flusso"
+        },
+        "fr": {
+          "name": "aire de la section transversale",
+          "description": "l'aire d'une section transversale prise perpendiculairement à la direction de l'écoulement"
+        },
+        "es": {
+          "name": "área de la sección transversal",
+          "description": "el área de una sección transversal tomada perpendicularmente a la dirección del flujo"
+        },
+        "zh": {
+          "name": "横截面积",
+          "description": "垂直于流动方向所取横截面的面积"
+        },
+        "ar": {
+          "name": "مساحة المقطع العرضي",
+          "description": "مساحة مقطع عرضي مأخوذ عموديًا على اتجاه التدفق"
+        }
+      }
     },
     {
       "name": "hydraulic gradient",
       "description": "the change in hydraulic head per unit distance along the flow path",
       "from": "gradient",
       "verb": "kind of",
-      "to": "hydraulic"
+      "to": "hydraulic",
+      "translations": {
+        "de": {
+          "name": "hydraulischer Gradient",
+          "description": "die Änderung der hydraulischen Druckhöhe pro Längeneinheit entlang des Fließwegs"
+        },
+        "it": {
+          "name": "gradiente idraulico",
+          "description": "la variazione del carico idraulico per unità di distanza lungo il percorso del flusso"
+        },
+        "fr": {
+          "name": "gradient hydraulique",
+          "description": "la variation de la charge hydraulique par unité de distance le long du trajet d'écoulement"
+        },
+        "es": {
+          "name": "gradiente hidráulico",
+          "description": "la variación de la carga hidráulica por unidad de distancia a lo largo de la trayectoria del flujo"
+        },
+        "zh": {
+          "name": "水力梯度",
+          "description": "沿流动路径单位距离上的水头变化"
+        },
+        "ar": {
+          "name": "تدرج هيدروليكي",
+          "description": "تغير الضاغط الهيدروليكي لكل وحدة مسافة على طول مسار التدفق"
+        }
+      }
     },
     {
       "name": "rock density",
       "description": "the mass per unit volume of a rock",
       "from": "density",
       "verb": "of",
-      "to": "rock"
+      "to": "rock",
+      "translations": {
+        "de": {
+          "name": "Gesteinsdichte",
+          "description": "die Masse pro Volumeneinheit eines Gesteins"
+        },
+        "it": {
+          "name": "densità della roccia",
+          "description": "la massa per unità di volume di una roccia"
+        },
+        "fr": {
+          "name": "densité de la roche",
+          "description": "la masse par unité de volume d'une roche"
+        },
+        "es": {
+          "name": "densidad de la roca",
+          "description": "la masa por unidad de volumen de una roca"
+        },
+        "zh": {
+          "name": "岩石密度",
+          "description": "岩石单位体积的质量"
+        },
+        "ar": {
+          "name": "كثافة الصخر",
+          "description": "كتلة وحدة الحجم من الصخر"
+        }
+      }
     },
     {
       "name": "P wave velocity",
       "description": "the propagation speed of a P wave through a medium",
       "from": "velocity",
       "verb": "of",
-      "to": "P wave"
+      "to": "P wave",
+      "translations": {
+        "de": {
+          "name": "P-Wellen-Geschwindigkeit",
+          "description": "die Ausbreitungsgeschwindigkeit einer P-Welle in einem Medium"
+        },
+        "it": {
+          "name": "velocità delle onde P",
+          "description": "la velocità di propagazione di un'onda P attraverso un mezzo"
+        },
+        "fr": {
+          "name": "vitesse des ondes P",
+          "description": "la vitesse de propagation d'une onde P dans un milieu"
+        },
+        "es": {
+          "name": "velocidad de las ondas P",
+          "description": "la velocidad de propagación de una onda P a través de un medio"
+        },
+        "zh": {
+          "name": "P波速度",
+          "description": "P波在介质中的传播速度"
+        },
+        "ar": {
+          "name": "سرعة موجة P",
+          "description": "سرعة انتشار موجة P عبر وسط ما"
+        }
+      }
     },
     {
       "name": "S wave velocity",
       "description": "the propagation speed of an S wave through a medium",
       "from": "velocity",
       "verb": "of",
-      "to": "S wave"
+      "to": "S wave",
+      "translations": {
+        "de": {
+          "name": "S-Wellen-Geschwindigkeit",
+          "description": "die Ausbreitungsgeschwindigkeit einer S-Welle in einem Medium"
+        },
+        "it": {
+          "name": "velocità delle onde S",
+          "description": "la velocità di propagazione di un'onda S attraverso un mezzo"
+        },
+        "fr": {
+          "name": "vitesse des ondes S",
+          "description": "la vitesse de propagation d'une onde S dans un milieu"
+        },
+        "es": {
+          "name": "velocidad de las ondas S",
+          "description": "la velocidad de propagación de una onda S a través de un medio"
+        },
+        "zh": {
+          "name": "S波速度",
+          "description": "S波在介质中的传播速度"
+        },
+        "ar": {
+          "name": "سرعة موجة S",
+          "description": "سرعة انتشار موجة S عبر وسط ما"
+        }
+      }
     },
     {
       "name": "void ratio",
       "description": "the ratio of the volume of voids to the volume of solids in a material",
       "from": "ratio",
       "verb": "of",
-      "to": "void"
+      "to": "void",
+      "translations": {
+        "de": {
+          "name": "Porenzahl",
+          "description": "das Verhältnis des Hohlraumvolumens zum Feststoffvolumen in einem Material"
+        },
+        "it": {
+          "name": "indice dei vuoti",
+          "description": "il rapporto tra il volume dei vuoti e il volume dei solidi in un materiale"
+        },
+        "fr": {
+          "name": "indice des vides",
+          "description": "le rapport entre le volume des vides et le volume des solides d'un matériau"
+        },
+        "es": {
+          "name": "relación de vacíos",
+          "description": "la relación entre el volumen de vacíos y el volumen de sólidos de un material"
+        },
+        "zh": {
+          "name": "孔隙比",
+          "description": "材料中孔隙体积与固体体积之比"
+        },
+        "ar": {
+          "name": "نسبة الفراغات",
+          "description": "نسبة حجم الفراغات إلى حجم المواد الصلبة في مادة ما"
+        }
+      }
     },
     {
       "name": "solid volume",
       "description": "the volume occupied by the solid particles of a material",
       "from": "volume",
       "verb": "kind of",
-      "to": "solid"
+      "to": "solid",
+      "translations": {
+        "de": {
+          "name": "Feststoffvolumen",
+          "description": "das Volumen, das die festen Teilchen eines Materials einnehmen"
+        },
+        "it": {
+          "name": "volume dei solidi",
+          "description": "il volume occupato dalle particelle solide di un materiale"
+        },
+        "fr": {
+          "name": "volume des solides",
+          "description": "le volume occupé par les particules solides d'un matériau"
+        },
+        "es": {
+          "name": "volumen de sólidos",
+          "description": "el volumen que ocupan las partículas sólidas de un material"
+        },
+        "zh": {
+          "name": "固体体积",
+          "description": "材料中固体颗粒所占的体积"
+        },
+        "ar": {
+          "name": "حجم المواد الصلبة",
+          "description": "الحجم الذي تشغله الجسيمات الصلبة في مادة ما"
+        }
+      }
     },
     {
       "name": "head difference",
       "description": "the difference in hydraulic head between two points",
       "from": "difference",
       "verb": "of",
-      "to": "head"
+      "to": "head",
+      "translations": {
+        "de": {
+          "name": "Druckhöhenunterschied",
+          "description": "der Unterschied der hydraulischen Druckhöhe zwischen zwei Punkten"
+        },
+        "it": {
+          "name": "differenza di carico idraulico",
+          "description": "la differenza di carico idraulico tra due punti"
+        },
+        "fr": {
+          "name": "différence de charge hydraulique",
+          "description": "la différence de charge hydraulique entre deux points"
+        },
+        "es": {
+          "name": "diferencia de carga hidráulica",
+          "description": "la diferencia de carga hidráulica entre dos puntos"
+        },
+        "zh": {
+          "name": "水头差",
+          "description": "两点之间的水头差值"
+        },
+        "ar": {
+          "name": "فرق الضاغط الهيدروليكي",
+          "description": "الفرق في الضاغط الهيدروليكي بين نقطتين"
+        }
+      }
     },
     {
       "name": "flow length",
       "description": "the distance along the flow path between two points",
       "from": "length",
       "verb": "of",
-      "to": "flow"
+      "to": "flow",
+      "translations": {
+        "de": {
+          "name": "Fließlänge",
+          "description": "die Strecke entlang des Fließwegs zwischen zwei Punkten"
+        },
+        "it": {
+          "name": "lunghezza del percorso di flusso",
+          "description": "la distanza lungo il percorso del flusso tra due punti"
+        },
+        "fr": {
+          "name": "longueur d'écoulement",
+          "description": "la distance le long du trajet d'écoulement entre deux points"
+        },
+        "es": {
+          "name": "longitud de flujo",
+          "description": "la distancia a lo largo de la trayectoria del flujo entre dos puntos"
+        },
+        "zh": {
+          "name": "流动长度",
+          "description": "两点之间沿流动路径的距离"
+        },
+        "ar": {
+          "name": "طول التدفق",
+          "description": "المسافة على طول مسار التدفق بين نقطتين"
+        }
+      }
     },
     {
       "from": "geology",
@@ -2778,7 +5046,33 @@
           "name": "Kilogram_per_cubic_metre",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kilogramm pro Kubikmeter",
+          "description": "die SI-Einheit der Dichte, die Masse eines Kubikmeters eines Stoffes in Kilogramm"
+        },
+        "it": {
+          "name": "chilogrammo al metro cubo",
+          "description": "l'unità SI della densità, la massa in chilogrammi di un metro cubo di una sostanza"
+        },
+        "fr": {
+          "name": "kilogramme par mètre cube",
+          "description": "l'unité SI de la masse volumique, la masse en kilogrammes d'un mètre cube d'une substance"
+        },
+        "es": {
+          "name": "kilogramo por metro cúbico",
+          "description": "la unidad del SI de la densidad, la masa en kilogramos de un metro cúbico de una sustancia"
+        },
+        "zh": {
+          "name": "千克每立方米",
+          "description": "密度的国际单位制单位，即一立方米物质以千克计的质量"
+        },
+        "ar": {
+          "name": "كيلوغرام لكل متر مكعب",
+          "description": "وحدة النظام الدولي للكثافة، أي كتلة متر مكعب واحد من مادة ما بالكيلوغرام"
+        }
+      }
     },
     {
       "name": "kelvin per metre",
@@ -2786,7 +5080,33 @@
       "from": "kelvin",
       "verb": "per",
       "to": "metre",
-      "type": "measure_unit"
+      "type": "measure_unit",
+      "translations": {
+        "de": {
+          "name": "Kelvin pro Meter",
+          "description": "die SI-Einheit eines Temperaturgradienten, die Änderung der Temperatur in Kelvin über einen Meter"
+        },
+        "it": {
+          "name": "kelvin al metro",
+          "description": "l'unità SI di un gradiente di temperatura, la variazione della temperatura in kelvin su un metro"
+        },
+        "fr": {
+          "name": "kelvin par mètre",
+          "description": "l'unité SI d'un gradient de température, la variation de la température en kelvins sur un mètre"
+        },
+        "es": {
+          "name": "kelvin por metro",
+          "description": "la unidad del SI de un gradiente de temperatura, la variación de la temperatura en kelvin a lo largo de un metro"
+        },
+        "zh": {
+          "name": "开尔文每米",
+          "description": "温度梯度的国际单位制单位，即每米距离上以开尔文计的温度变化"
+        },
+        "ar": {
+          "name": "كلفن لكل متر",
+          "description": "وحدة النظام الدولي لتدرج درجة الحرارة، أي تغير درجة الحرارة بالكلفن على مسافة متر واحد"
+        }
+      }
     }
   ],
   "formulas": [
@@ -2798,7 +5118,33 @@
       "assigned": [
         "void volume",
         "total volume"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition der Porosität",
+          "description": "der Anteil des Volumens eines Gesteins oder Bodens, der aus Hohlräumen besteht und bestimmt, wie viel Wasser, Öl oder Gas er aufnehmen kann"
+        },
+        "it": {
+          "name": "definizione della porosità",
+          "description": "la quota del volume di una roccia o di un terreno costituita da spazi vuoti, che determina quanta acqua, petrolio o gas può contenere"
+        },
+        "fr": {
+          "name": "définition de la porosité",
+          "description": "la part du volume d'une roche ou d'un sol occupée par des vides, qui détermine la quantité d'eau, de pétrole ou de gaz qu'il peut contenir"
+        },
+        "es": {
+          "name": "definición de la porosidad",
+          "description": "la proporción del volumen de una roca o de un suelo que es espacio vacío, que determina cuánta agua, petróleo o gas puede contener"
+        },
+        "zh": {
+          "name": "孔隙度的定义",
+          "description": "岩石或土壤体积中空隙所占的比例，它决定岩石或土壤能容纳多少水、石油或天然气"
+        },
+        "ar": {
+          "name": "تعريف المسامية",
+          "description": "نسبة حجم الصخر أو التربة التي تشغلها الفراغات، وهي تحدد كمية الماء أو النفط أو الغاز التي يمكن أن يحتويها"
+        }
+      }
     },
     {
       "name": "definition of specific gravity",
@@ -2808,7 +5154,33 @@
       "assigned": [
         "density of substance",
         "density of water"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition der relativen Dichte",
+          "description": "die Dichte eines Minerals oder Gesteins im Verhältnis zur Dichte von Wasser, eine dimensionslose Zahl, die zur Bestimmung von Mineralen dient"
+        },
+        "it": {
+          "name": "definizione della densità relativa",
+          "description": "la densità di un minerale o di una roccia rispetto alla densità dell'acqua, un numero adimensionale usato per identificare i minerali"
+        },
+        "fr": {
+          "name": "définition de la densité relative",
+          "description": "la masse volumique d'un minéral ou d'une roche rapportée à celle de l'eau, un nombre sans dimension utilisé pour identifier les minéraux"
+        },
+        "es": {
+          "name": "definición de la gravedad específica",
+          "description": "la densidad de un mineral o una roca en relación con la densidad del agua, un número adimensional que se usa para identificar minerales"
+        },
+        "zh": {
+          "name": "比重的定义",
+          "description": "矿物或岩石的密度与水的密度之比，是用于鉴定矿物的无量纲数"
+        },
+        "ar": {
+          "name": "تعريف الثقل النوعي",
+          "description": "كثافة المعدن أو الصخر منسوبة إلى كثافة الماء، وهي عدد بلا أبعاد يُستخدم لتحديد المعادن"
+        }
+      }
     },
     {
       "name": "definition of geothermal gradient",
@@ -2818,7 +5190,33 @@
       "assigned": [
         "temperature change",
         "depth interval"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition des geothermischen Gradienten",
+          "description": "wie schnell die Temperatur in der Erdkruste mit der Tiefe zunimmt, im Mittel etwa 25 bis 30 Grad Celsius pro Kilometer"
+        },
+        "it": {
+          "name": "definizione del gradiente geotermico",
+          "description": "quanto rapidamente la temperatura aumenta con la profondità nella crosta terrestre, in media circa da 25 a 30 gradi Celsius per chilometro"
+        },
+        "fr": {
+          "name": "définition du gradient géothermique",
+          "description": "la rapidité avec laquelle la température augmente avec la profondeur dans la croûte terrestre, en moyenne environ 25 à 30 degrés Celsius par kilomètre"
+        },
+        "es": {
+          "name": "definición del gradiente geotérmico",
+          "description": "la rapidez con la que la temperatura aumenta con la profundidad en la corteza terrestre, en promedio unos 25 a 30 grados Celsius por kilómetro"
+        },
+        "zh": {
+          "name": "地温梯度的定义",
+          "description": "地壳中温度随深度升高的快慢，平均约为每千米 25 至 30 摄氏度"
+        },
+        "ar": {
+          "name": "تعريف التدرج الحراري الأرضي",
+          "description": "مدى سرعة ارتفاع درجة الحرارة مع العمق في القشرة الأرضية، ويبلغ في المتوسط نحو 25 إلى 30 درجة مئوية لكل كيلومتر"
+        }
+      }
     },
     {
       "name": "Darcy's law",
@@ -2829,7 +5227,33 @@
         "hydraulic conductivity",
         "cross-sectional area",
         "hydraulic gradient"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Gesetz von Darcy",
+          "description": "der Durchfluss von Grundwasser durch ein poröses Medium ist proportional zur Durchlässigkeit des Mediums, zum Querschnitt und zum Gefälle des Wasserdrucks"
+        },
+        "it": {
+          "name": "legge di Darcy",
+          "description": "il flusso dell'acqua sotterranea attraverso un mezzo poroso è proporzionale alla permeabilità del mezzo, alla sezione trasversale e alla pendenza della pressione dell'acqua"
+        },
+        "fr": {
+          "name": "loi de Darcy",
+          "description": "le débit de l'eau souterraine à travers un milieu poreux est proportionnel à la perméabilité du milieu, à la section et à la pente de la pression de l'eau"
+        },
+        "es": {
+          "name": "ley de Darcy",
+          "description": "el flujo del agua subterránea a través de un medio poroso es proporcional a la permeabilidad del medio, a la sección transversal y a la pendiente de la presión del agua"
+        },
+        "zh": {
+          "name": "达西定律",
+          "description": "地下水通过多孔介质的流量与介质的渗透率、横截面积和水压的坡度成正比"
+        },
+        "ar": {
+          "name": "قانون دارسي",
+          "description": "تدفق المياه الجوفية عبر وسط مسامي يتناسب طرديًا مع نفاذية الوسط ومساحة المقطع العرضي وميل ضغط الماء"
+        }
+      }
     },
     {
       "name": "definition of moment magnitude",
@@ -2838,7 +5262,33 @@
       "latex": "M_w = \\frac{2}{3} \\left( \\log_{10} M_0 - 9.1 \\right)",
       "assigned": [
         "seismic moment"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition der Momenten-Magnitude",
+          "description": "die Stärke eines Erdbebens auf der logarithmischen Momenten-Magnituden-Skala, abgeleitet aus dem seismischen Moment in Newtonmeter, der durch den Versatz an der Verwerfung freigesetzten Energie; die Standardform der IASPEI nach Hanks und Kanamori 1979, deren Konstante 10,7 für das seismische Moment in Dyn-Zentimeter gilt"
+        },
+        "it": {
+          "name": "definizione della magnitudo momento",
+          "description": "l'entità di un terremoto sulla scala logaritmica di magnitudo momento, derivata dal momento sismico in newton metro, l'energia liberata dallo scorrimento lungo la faglia; la forma standard IASPEI di Hanks e Kanamori 1979, la cui costante 10,7 vale per il momento sismico in dina centimetro"
+        },
+        "fr": {
+          "name": "définition de la magnitude de moment",
+          "description": "la taille d'un séisme sur l'échelle logarithmique de magnitude de moment, dérivée du moment sismique en newton-mètre, l'énergie libérée par le glissement sur la faille ; la forme standard de l'IASPEI d'après Hanks et Kanamori 1979, dont la constante 10,7 vaut pour le moment sismique en dyne-centimètre"
+        },
+        "es": {
+          "name": "definición de la magnitud de momento",
+          "description": "el tamaño de un terremoto en la escala logarítmica de magnitud de momento, derivado del momento sísmico en newton metro, la energía liberada por el deslizamiento en la falla; la forma estándar de la IASPEI de Hanks y Kanamori 1979, cuya constante 10,7 vale para el momento sísmico en dina centímetro"
+        },
+        "zh": {
+          "name": "矩震级的定义",
+          "description": "地震在对数矩震级标度上的大小，由以牛顿米为单位的地震矩（断层滑动释放的能量）导出；采用 Hanks 和 Kanamori 1979 年的 IASPEI 标准形式，其常数 10.7 适用于以达因厘米为单位的地震矩"
+        },
+        "ar": {
+          "name": "تعريف مقدار العزم",
+          "description": "حجم الزلزال على مقياس مقدار العزم اللوغاريتمي، مشتقًا من العزم الزلزالي بوحدة نيوتن متر، وهو الطاقة المنطلقة من الانزلاق على الصدع؛ الصيغة القياسية للرابطة الدولية لعلم الزلازل وفيزياء باطن الأرض (IASPEI) وفق هانكس وكاناموري 1979، التي يصح ثابتها 10.7 للعزم الزلزالي بوحدة داين سنتيمتر"
+        }
+      }
     },
     {
       "name": "definition of P wave velocity",
@@ -2849,7 +5299,33 @@
         "bulk modulus",
         "shear modulus",
         "rock density"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition der P-Wellen-Geschwindigkeit",
+          "description": "die Geschwindigkeit der primären seismischen Welle, der schnellsten Erdbebenwelle, die das Gestein in Ausbreitungsrichtung zusammendrückt, aus den elastischen Moduln und der Dichte des Gesteins"
+        },
+        "it": {
+          "name": "definizione della velocità delle onde P",
+          "description": "la velocità dell'onda sismica primaria, l'onda sismica più veloce, che comprime la roccia nella direzione di propagazione, dai moduli elastici e dalla densità della roccia"
+        },
+        "fr": {
+          "name": "définition de la vitesse des ondes P",
+          "description": "la vitesse de l'onde sismique primaire, l'onde sismique la plus rapide, qui comprime la roche dans la direction de propagation, à partir des modules d'élasticité et de la masse volumique de la roche"
+        },
+        "es": {
+          "name": "definición de la velocidad de las ondas P",
+          "description": "la velocidad de la onda sísmica primaria, la onda sísmica más rápida, que comprime la roca en la dirección de propagación, a partir de los módulos elásticos y de la densidad de la roca"
+        },
+        "zh": {
+          "name": "P波速度的定义",
+          "description": "初级地震波的速度，它是最快的地震波，沿传播方向压缩岩石，由弹性模量和岩石密度求得"
+        },
+        "ar": {
+          "name": "تعريف سرعة موجة P",
+          "description": "سرعة الموجة الزلزالية الأولية، وهي أسرع موجات الزلازل وتضغط الصخر في اتجاه انتشارها، محسوبة من معاملات المرونة وكثافة الصخر"
+        }
+      }
     },
     {
       "name": "definition of S wave velocity",
@@ -2859,7 +5335,33 @@
       "assigned": [
         "shear modulus",
         "rock density"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition der S-Wellen-Geschwindigkeit",
+          "description": "die Geschwindigkeit der sekundären seismischen Welle, die das Gestein seitlich bewegt und sich nicht durch Flüssigkeiten ausbreiten kann, aus dem Schubmodul und der Dichte des Gesteins"
+        },
+        "it": {
+          "name": "definizione della velocità delle onde S",
+          "description": "la velocità dell'onda sismica secondaria, che scuote la roccia lateralmente e non si propaga nei liquidi, dal modulo di taglio e dalla densità della roccia"
+        },
+        "fr": {
+          "name": "définition de la vitesse des ondes S",
+          "description": "la vitesse de l'onde sismique secondaire, qui secoue la roche latéralement et ne peut pas traverser les liquides, à partir du module de cisaillement et de la masse volumique de la roche"
+        },
+        "es": {
+          "name": "definición de la velocidad de las ondas S",
+          "description": "la velocidad de la onda sísmica secundaria, que sacude la roca lateralmente y no puede propagarse a través de los líquidos, a partir del módulo de cizalladura y de la densidad de la roca"
+        },
+        "zh": {
+          "name": "S波速度的定义",
+          "description": "次级地震波的速度，该波使岩石横向振动，不能在液体中传播，由剪切模量和岩石密度求得"
+        },
+        "ar": {
+          "name": "تعريف سرعة موجة S",
+          "description": "سرعة الموجة الزلزالية الثانوية، التي تهز الصخر جانبيًا ولا تنتقل عبر السوائل، محسوبة من معامل القص وكثافة الصخر"
+        }
+      }
     },
     {
       "name": "definition of void ratio",
@@ -2869,7 +5371,33 @@
       "assigned": [
         "void volume",
         "solid volume"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition der Porenzahl",
+          "description": "das Volumen der Hohlräume in einem Boden im Verhältnis zum Volumen der festen Körner, das in der Bodenmechanik anstelle der Porosität verwendet wird"
+        },
+        "it": {
+          "name": "definizione dell'indice dei vuoti",
+          "description": "il volume degli spazi vuoti in un terreno rispetto al volume dei grani solidi, usato in meccanica delle terre al posto della porosità"
+        },
+        "fr": {
+          "name": "définition de l'indice des vides",
+          "description": "le volume des vides d'un sol rapporté au volume des grains solides, utilisé en mécanique des sols à la place de la porosité"
+        },
+        "es": {
+          "name": "definición de la relación de vacíos",
+          "description": "el volumen de los espacios vacíos de un suelo en relación con el volumen de los granos sólidos, que se usa en mecánica de suelos en lugar de la porosidad"
+        },
+        "zh": {
+          "name": "孔隙比的定义",
+          "description": "土中孔隙的体积与固体颗粒体积之比，在土力学中代替孔隙度使用"
+        },
+        "ar": {
+          "name": "تعريف نسبة الفراغات",
+          "description": "حجم الفراغات في التربة منسوبًا إلى حجم الحبيبات الصلبة، ويُستخدم في ميكانيكا التربة بدلًا من المسامية"
+        }
+      }
     },
     {
       "name": "definition of hydraulic gradient",
@@ -2879,13 +5407,65 @@
       "assigned": [
         "head difference",
         "flow length"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition des hydraulischen Gradienten",
+          "description": "das Gefälle des Grundwasserdrucks, die Abnahme der Druckhöhe des Wassers über die Fließstrecke, das die Strömung im Gesetz von Darcy antreibt"
+        },
+        "it": {
+          "name": "definizione del gradiente idraulico",
+          "description": "la pendenza della pressione dell'acqua sotterranea, la diminuzione del carico idraulico lungo il percorso del flusso, che determina il flusso nella legge di Darcy"
+        },
+        "fr": {
+          "name": "définition du gradient hydraulique",
+          "description": "la pente de la pression de l'eau souterraine, la baisse de la charge hydraulique sur la distance d'écoulement, qui entraîne l'écoulement dans la loi de Darcy"
+        },
+        "es": {
+          "name": "definición del gradiente hidráulico",
+          "description": "la pendiente de la presión del agua subterránea, la caída de la carga hidráulica a lo largo de la distancia del flujo, que impulsa el flujo en la ley de Darcy"
+        },
+        "zh": {
+          "name": "水力梯度的定义",
+          "description": "地下水压强的坡度，即水头沿渗流距离的下降，它驱动达西定律中的渗流"
+        },
+        "ar": {
+          "name": "تعريف التدرج الهيدروليكي",
+          "description": "ميل ضغط المياه الجوفية، أي انخفاض الضاغط المائي على مسافة التدفق، وهو ما يدفع التدفق في قانون دارسي"
+        }
+      }
     }
   ],
   "sources": [
     {
       "name": "geology reference data",
-      "description": "typical reference values for common rocks and the Earth's interior, as cited in geology textbooks"
+      "description": "typical reference values for common rocks and the Earth's interior, as cited in geology textbooks",
+      "translations": {
+        "de": {
+          "name": "Referenzdaten der Geologie",
+          "description": "typische Referenzwerte für häufige Gesteine und das Erdinnere, wie sie in Lehrbüchern der Geologie angegeben werden"
+        },
+        "it": {
+          "name": "dati di riferimento di geologia",
+          "description": "valori di riferimento tipici per le rocce comuni e l'interno della Terra, come riportati nei manuali di geologia"
+        },
+        "fr": {
+          "name": "données de référence de géologie",
+          "description": "valeurs de référence typiques pour les roches courantes et l'intérieur de la Terre, telles qu'elles sont citées dans les manuels de géologie"
+        },
+        "es": {
+          "name": "datos de referencia de geología",
+          "description": "valores de referencia típicos de las rocas comunes y del interior de la Tierra, tal como se citan en los libros de texto de geología"
+        },
+        "zh": {
+          "name": "地质学参考数据",
+          "description": "常见岩石和地球内部的典型参考值，引自地质学教科书"
+        },
+        "ar": {
+          "name": "بيانات مرجعية في الجيولوجيا",
+          "description": "قيم مرجعية نموذجية للصخور الشائعة ولباطن الأرض، كما ترد في كتب الجيولوجيا الدراسية"
+        }
+      }
     }
   ],
   "values": [

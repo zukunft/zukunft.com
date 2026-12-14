@@ -86,7 +86,7 @@ class phrase_data_read_tests
     // the separator of the parts of a triple or value key e.g. "PV|is an acronym for|photovoltaic"
     const string KEY_SEP = '|';
     // the context and the source of the conversion of the sample csv of a bank statement (import_tests)
-    const string CSV_CONTEXT = 'portfolio 040270501213';
+    const string CSV_CONTEXT = triple_names::PARENT_PORTFOLIO;
     const string CSV_SOURCE = 'bank statement 040270501213 of 06.02.26';
     // the json fields of the objects that the phrase data contains without the results
     const array OBJECT_FIELDS = [

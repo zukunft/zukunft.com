@@ -354,7 +354,33 @@
       "description": "the potential loss of wealth concentration, the growth of the GDP that is lost each year because the inequality is above a reference level; the base phrase of the loss calculator with its lists and texts",
       "from": "potential loss",
       "verb": "of",
-      "to": "wealth concentration"
+      "to": "wealth concentration",
+      "translations": {
+        "de": {
+          "name": "Verlust durch Vermögenskonzentration",
+          "description": "der potenzielle Verlust durch Vermögenskonzentration, das Wachstum des BIP, das jedes Jahr verloren geht, weil die Ungleichheit über einem Referenzniveau liegt; die Basisphrase des Verlustrechners mit seinen Listen und Texten"
+        },
+        "it": {
+          "name": "perdita da concentrazione della ricchezza",
+          "description": "la perdita potenziale da concentrazione della ricchezza, la crescita del PIL che si perde ogni anno perché la disuguaglianza è sopra un livello di riferimento; la frase di base del calcolatore della perdita con le sue liste e i suoi testi"
+        },
+        "fr": {
+          "name": "perte due à la concentration de la richesse",
+          "description": "la perte potentielle due à la concentration de la richesse, la croissance du PIB perdue chaque année parce que l'inégalité est au-dessus d'un niveau de référence ; la phrase de base du calculateur de perte avec ses listes et ses textes"
+        },
+        "es": {
+          "name": "pérdida por concentración de la riqueza",
+          "description": "la pérdida potencial por concentración de la riqueza, el crecimiento del PIB que se pierde cada año porque la desigualdad está por encima de un nivel de referencia; la frase base de la calculadora de pérdida con sus listas y textos"
+        },
+        "zh": {
+          "name": "财富集中损失",
+          "description": "财富集中造成的潜在损失，即由于不平等高于参考水平而每年损失的国内生产总值增长；损失计算器的基础短语，带有其列表和文本"
+        },
+        "ar": {
+          "name": "خسارة بسبب تركز الثروة",
+          "description": "الخسارة المحتملة بسبب تركز الثروة، أي نمو الناتج المحلي الإجمالي الذي يُفقد كل عام لأن عدم المساواة فوق مستوى مرجعي؛ العبارة الأساسية لحاسبة الخسارة بقوائمها ونصوصها"
+        }
+      }
     },
     {
       "name": "wealth concentration loss 2026",
@@ -362,407 +388,1857 @@
       "from": "wealth concentration loss",
       "verb": "kind of",
       "to": "example",
-      "view": "Calculator"
+      "view": "Calculator",
+      "translations": {
+        "de": {
+          "name": "Verlust durch Vermögenskonzentration 2026",
+          "description": "die Seitenphrase des Verlustrechners der Vermögenskonzentration, die die Listen und die Texte der Seite über Verlust durch Vermögenskonzentration findet"
+        },
+        "it": {
+          "name": "perdita da concentrazione della ricchezza 2026",
+          "description": "la frase della pagina del calcolatore della perdita da concentrazione della ricchezza, che trova le liste e i testi della pagina tramite perdita da concentrazione della ricchezza"
+        },
+        "fr": {
+          "name": "perte due à la concentration de la richesse 2026",
+          "description": "la phrase de page du calculateur de perte de la concentration de la richesse, qui trouve les listes et les textes de la page par perte due à la concentration de la richesse"
+        },
+        "es": {
+          "name": "pérdida por concentración de la riqueza 2026",
+          "description": "la frase de página de la calculadora de pérdida de la concentración de la riqueza, que encuentra las listas y los textos de la página a través de pérdida por concentración de la riqueza"
+        },
+        "zh": {
+          "name": "财富集中损失 2026",
+          "description": "财富集中损失计算器的页面短语，通过财富集中损失查找页面的列表和文本"
+        },
+        "ar": {
+          "name": "خسارة بسبب تركز الثروة 2026",
+          "description": "عبارة صفحة حاسبة الخسارة لتركز الثروة، التي تجد قوائم الصفحة ونصوصها عبر خسارة بسبب تركز الثروة"
+        }
+      }
     },
     {
       "name": "wealth concentration loss calculator",
       "description": "the loss calculator makes the wealth concentration row of the start page more precise by the growth that the inequality costs",
       "from": "wealth concentration loss 2026",
       "verb": "refines",
-      "to": "wealth concentration"
+      "to": "wealth concentration",
+      "translations": {
+        "de": {
+          "name": "Rechner für den Verlust durch Vermögenskonzentration",
+          "description": "der Verlustrechner präzisiert die Zeile Vermögenskonzentration der Startseite durch das Wachstum, das die Ungleichheit kostet"
+        },
+        "it": {
+          "name": "calcolatore della perdita da concentrazione della ricchezza",
+          "description": "il calcolatore della perdita precisa la riga concentrazione della ricchezza della pagina iniziale con la crescita che la disuguaglianza costa"
+        },
+        "fr": {
+          "name": "calculateur de la perte due à la concentration de la richesse",
+          "description": "le calculateur de perte précise la ligne concentration de la richesse de la page d'accueil par la croissance que coûte l'inégalité"
+        },
+        "es": {
+          "name": "calculadora de la pérdida por concentración de la riqueza",
+          "description": "la calculadora de pérdida precisa la fila concentración de la riqueza de la página de inicio mediante el crecimiento que cuesta la desigualdad"
+        },
+        "zh": {
+          "name": "财富集中损失计算器",
+          "description": "损失计算器通过不平等所造成的增长损失，使首页财富集中一行更加精确"
+        },
+        "ar": {
+          "name": "حاسبة الخسارة بسبب تركز الثروة",
+          "description": "تجعل حاسبة الخسارة صف تركز الثروة في الصفحة الرئيسية أكثر دقة من خلال النمو الذي يكلفه عدم المساواة"
+        }
+      }
     },
     {
       "name": "wealth concentration loss calculator measure",
       "description": "the loss calculator explains the potential loss of the wealth concentration row of the start page and not its potential gain",
       "from": "wealth concentration loss 2026",
       "verb": "refines",
-      "to": "potential loss"
+      "to": "potential loss",
+      "translations": {
+        "de": {
+          "name": "Messgröße des Rechners für den Verlust durch Vermögenskonzentration",
+          "description": "der Verlustrechner erklärt den potenziellen Verlust der Zeile Vermögenskonzentration der Startseite und nicht ihren potenziellen Gewinn"
+        },
+        "it": {
+          "name": "grandezza del calcolatore della perdita da concentrazione della ricchezza",
+          "description": "il calcolatore della perdita spiega la perdita potenziale della riga concentrazione della ricchezza della pagina iniziale e non il suo guadagno potenziale"
+        },
+        "fr": {
+          "name": "grandeur du calculateur de la perte due à la concentration de la richesse",
+          "description": "le calculateur de perte explique la perte potentielle de la ligne concentration de la richesse de la page d'accueil et non son gain potentiel"
+        },
+        "es": {
+          "name": "magnitud de la calculadora de la pérdida por concentración de la riqueza",
+          "description": "la calculadora de pérdida explica la pérdida potencial de la fila concentración de la riqueza de la página de inicio y no su ganancia potencial"
+        },
+        "zh": {
+          "name": "财富集中损失计算器度量",
+          "description": "损失计算器解释首页财富集中一行的潜在损失，而非其潜在增益"
+        },
+        "ar": {
+          "name": "مقياس حاسبة الخسارة بسبب تركز الثروة",
+          "description": "تشرح حاسبة الخسارة الخسارة المحتملة لصف تركز الثروة في الصفحة الرئيسية وليس كسبه المحتمل"
+        }
+      }
     },
     {
       "name": "wealth concentration loss Gini coefficient",
       "description": "the average net income Gini index of the countries on the scale from 0, everybody has the same, to 100, one person has everything; the measured proxy of the wealth concentration",
       "from": "Gini coefficient",
       "verb": "of",
-      "to": "wealth concentration loss"
+      "to": "wealth concentration loss",
+      "translations": {
+        "de": {
+          "name": "Gini-Koeffizient des Verlusts durch Vermögenskonzentration",
+          "description": "der durchschnittliche Gini-Index der Nettoeinkommen der Länder auf der Skala von 0, alle haben gleich viel, bis 100, eine Person hat alles; der gemessene Näherungswert der Vermögenskonzentration"
+        },
+        "it": {
+          "name": "coefficiente di Gini della perdita da concentrazione della ricchezza",
+          "description": "l'indice di Gini medio del reddito netto dei paesi sulla scala da 0, tutti hanno lo stesso, a 100, una persona ha tutto; l'indicatore misurato della concentrazione della ricchezza"
+        },
+        "fr": {
+          "name": "coefficient de Gini de la perte due à la concentration de la richesse",
+          "description": "l'indice de Gini moyen du revenu net des pays sur l'échelle de 0, tout le monde a autant, à 100, une personne a tout ; l'approximation mesurée de la concentration de la richesse"
+        },
+        "es": {
+          "name": "coeficiente de Gini de la pérdida por concentración de la riqueza",
+          "description": "el índice de Gini medio del ingreso neto de los países en la escala de 0, todos tienen lo mismo, a 100, una persona lo tiene todo; la aproximación medida de la concentración de la riqueza"
+        },
+        "zh": {
+          "name": "财富集中损失基尼系数",
+          "description": "各国净收入基尼指数的平均值，范围从 0（人人拥有相同）到 100（一人拥有一切）；财富集中的可测代理指标"
+        },
+        "ar": {
+          "name": "معامل جيني للخسارة بسبب تركز الثروة",
+          "description": "متوسط مؤشر جيني للدخل الصافي في البلدان على مقياس من 0، حيث يملك الجميع القدر نفسه، إلى 100، حيث يملك شخص واحد كل شيء؛ وهو المؤشر المقيس البديل لتركز الثروة"
+        }
+      }
     },
     {
       "name": "wealth concentration loss reference Gini coefficient",
       "description": "the Gini index of a low inequality that costs no growth; the loss calculator counts only the inequality above it",
       "from": "wealth concentration loss Gini coefficient",
       "verb": "kind of",
-      "to": "reference"
+      "to": "reference",
+      "translations": {
+        "de": {
+          "name": "Referenz-Gini-Koeffizient des Verlusts durch Vermögenskonzentration",
+          "description": "der Gini-Index einer geringen Ungleichheit, die kein Wachstum kostet; der Verlustrechner zählt nur die Ungleichheit darüber"
+        },
+        "it": {
+          "name": "coefficiente di Gini di riferimento della perdita da concentrazione della ricchezza",
+          "description": "l'indice di Gini di una bassa disuguaglianza che non costa crescita; il calcolatore della perdita conta solo la disuguaglianza al di sopra"
+        },
+        "fr": {
+          "name": "coefficient de Gini de référence de la perte due à la concentration de la richesse",
+          "description": "l'indice de Gini d'une faible inégalité qui ne coûte pas de croissance ; le calculateur de perte ne compte que l'inégalité au-dessus"
+        },
+        "es": {
+          "name": "coeficiente de Gini de referencia de la pérdida por concentración de la riqueza",
+          "description": "el índice de Gini de una baja desigualdad que no cuesta crecimiento; la calculadora de pérdida solo cuenta la desigualdad por encima"
+        },
+        "zh": {
+          "name": "财富集中损失参考基尼系数",
+          "description": "不造成增长损失的低不平等水平的基尼指数；损失计算器只计算高于该值的不平等"
+        },
+        "ar": {
+          "name": "معامل جيني المرجعي للخسارة بسبب تركز الثروة",
+          "description": "مؤشر جيني لعدم مساواة منخفض لا يكلف نموًا؛ ولا تحسب حاسبة الخسارة إلا عدم المساواة فوقه"
+        }
+      }
     },
     {
       "name": "wealth concentration loss growth drag",
       "description": "the share of the GDP growth of one year that is lost per Gini point of more inequality",
       "from": "growth loss",
       "verb": "of",
-      "to": "wealth concentration loss"
+      "to": "wealth concentration loss",
+      "translations": {
+        "de": {
+          "name": "Wachstumsbremse des Verlusts durch Vermögenskonzentration",
+          "description": "der Anteil des BIP-Wachstums eines Jahres, der pro Gini-Punkt mehr Ungleichheit verloren geht"
+        },
+        "it": {
+          "name": "freno alla crescita della perdita da concentrazione della ricchezza",
+          "description": "la quota della crescita del PIL di un anno che si perde per ogni punto di Gini di maggiore disuguaglianza"
+        },
+        "fr": {
+          "name": "frein à la croissance de la perte due à la concentration de la richesse",
+          "description": "la part de la croissance du PIB d'une année qui est perdue par point de Gini d'inégalité supplémentaire"
+        },
+        "es": {
+          "name": "lastre al crecimiento de la pérdida por concentración de la riqueza",
+          "description": "la cuota del crecimiento del PIB de un año que se pierde por cada punto de Gini de mayor desigualdad"
+        },
+        "zh": {
+          "name": "财富集中损失增长拖累",
+          "description": "不平等每增加一个基尼点所损失的一年国内生产总值增长的份额"
+        },
+        "ar": {
+          "name": "كبح النمو للخسارة بسبب تركز الثروة",
+          "description": "حصة نمو الناتج المحلي الإجمالي في سنة واحدة التي تُفقد لكل نقطة جيني إضافية من عدم المساواة"
+        }
+      }
     },
     {
       "name": "wealth concentration loss Gini excess",
       "description": "the Gini points of the inequality above the reference level",
       "from": "excess",
       "verb": "of",
-      "to": "wealth concentration loss Gini coefficient"
+      "to": "wealth concentration loss Gini coefficient",
+      "translations": {
+        "de": {
+          "name": "Gini-Überschuss des Verlusts durch Vermögenskonzentration",
+          "description": "die Gini-Punkte der Ungleichheit über dem Referenzniveau"
+        },
+        "it": {
+          "name": "eccesso di Gini della perdita da concentrazione della ricchezza",
+          "description": "i punti di Gini della disuguaglianza sopra il livello di riferimento"
+        },
+        "fr": {
+          "name": "excès de Gini de la perte due à la concentration de la richesse",
+          "description": "les points de Gini de l'inégalité au-dessus du niveau de référence"
+        },
+        "es": {
+          "name": "exceso de Gini de la pérdida por concentración de la riqueza",
+          "description": "los puntos de Gini de la desigualdad por encima del nivel de referencia"
+        },
+        "zh": {
+          "name": "财富集中损失基尼超额",
+          "description": "不平等高于参考水平的基尼点数"
+        },
+        "ar": {
+          "name": "فائض جيني للخسارة بسبب تركز الثروة",
+          "description": "نقاط جيني لعدم المساواة فوق المستوى المرجعي"
+        }
+      }
     },
     {
       "name": "wealth concentration loss share",
       "description": "the potential loss of wealth concentration as share of the world GDP",
       "from": "share",
       "verb": "of",
-      "to": "wealth concentration loss"
+      "to": "wealth concentration loss",
+      "translations": {
+        "de": {
+          "name": "Anteil des Verlusts durch Vermögenskonzentration",
+          "description": "der potenzielle Verlust durch Vermögenskonzentration als Anteil am Welt-BIP"
+        },
+        "it": {
+          "name": "quota della perdita da concentrazione della ricchezza",
+          "description": "la perdita potenziale da concentrazione della ricchezza come quota del PIL mondiale"
+        },
+        "fr": {
+          "name": "quote-part de la perte due à la concentration de la richesse",
+          "description": "la perte potentielle due à la concentration de la richesse en part du PIB mondial"
+        },
+        "es": {
+          "name": "cuota de la pérdida por concentración de la riqueza",
+          "description": "la pérdida potencial por concentración de la riqueza como cuota del PIB mundial"
+        },
+        "zh": {
+          "name": "财富集中损失份额",
+          "description": "财富集中造成的潜在损失占世界国内生产总值的份额"
+        },
+        "ar": {
+          "name": "حصة الخسارة بسبب تركز الثروة",
+          "description": "الخسارة المحتملة بسبب تركز الثروة كحصة من الناتج المحلي الإجمالي العالمي"
+        }
+      }
     },
     {
       "name": "wealth concentration loss per year",
       "description": "the potential loss of wealth concentration in one year: the loss share times the world GDP",
       "from": "wealth concentration loss",
       "verb": "kind of",
-      "to": "annual"
+      "to": "annual",
+      "translations": {
+        "de": {
+          "name": "Verlust durch Vermögenskonzentration pro Jahr",
+          "description": "der potenzielle Verlust durch Vermögenskonzentration in einem Jahr: der Verlustanteil mal das Welt-BIP"
+        },
+        "it": {
+          "name": "perdita da concentrazione della ricchezza all'anno",
+          "description": "la perdita potenziale da concentrazione della ricchezza in un anno: la quota di perdita per il PIL mondiale"
+        },
+        "fr": {
+          "name": "perte due à la concentration de la richesse par an",
+          "description": "la perte potentielle due à la concentration de la richesse en une année : la quote-part de perte multipliée par le PIB mondial"
+        },
+        "es": {
+          "name": "pérdida por concentración de la riqueza por año",
+          "description": "la pérdida potencial por concentración de la riqueza en un año: la cuota de pérdida por el PIB mundial"
+        },
+        "zh": {
+          "name": "财富集中每年损失",
+          "description": "财富集中在一年内造成的潜在损失：损失份额乘以世界国内生产总值"
+        },
+        "ar": {
+          "name": "خسارة سنوية بسبب تركز الثروة",
+          "description": "الخسارة المحتملة بسبب تركز الثروة في سنة واحدة: حصة الخسارة مضروبة في الناتج المحلي الإجمالي العالمي"
+        }
+      }
     },
     {
       "name": "field wealth concentration loss Gini coefficient",
       "from": "wealth concentration loss Gini coefficient",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Gini-Koeffizient des Verlusts durch Vermögenskonzentration"
+        },
+        "it": {
+          "name": "campo coefficiente di Gini della perdita da concentrazione della ricchezza"
+        },
+        "fr": {
+          "name": "champ coefficient de Gini de la perte due à la concentration de la richesse"
+        },
+        "es": {
+          "name": "campo coeficiente de Gini de la pérdida por concentración de la riqueza"
+        },
+        "zh": {
+          "name": "财富集中损失基尼系数字段"
+        },
+        "ar": {
+          "name": "حقل معامل جيني للخسارة بسبب تركز الثروة"
+        }
+      }
     },
     {
       "name": "field wealth concentration loss reference Gini coefficient",
       "from": "wealth concentration loss reference Gini coefficient",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Referenz-Gini-Koeffizient des Verlusts durch Vermögenskonzentration"
+        },
+        "it": {
+          "name": "campo coefficiente di Gini di riferimento della perdita da concentrazione della ricchezza"
+        },
+        "fr": {
+          "name": "champ coefficient de Gini de référence de la perte due à la concentration de la richesse"
+        },
+        "es": {
+          "name": "campo coeficiente de Gini de referencia de la pérdida por concentración de la riqueza"
+        },
+        "zh": {
+          "name": "财富集中损失参考基尼系数字段"
+        },
+        "ar": {
+          "name": "حقل معامل جيني المرجعي للخسارة بسبب تركز الثروة"
+        }
+      }
     },
     {
       "name": "field wealth concentration loss growth drag",
       "from": "wealth concentration loss growth drag",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Wachstumsbremse des Verlusts durch Vermögenskonzentration"
+        },
+        "it": {
+          "name": "campo freno alla crescita della perdita da concentrazione della ricchezza"
+        },
+        "fr": {
+          "name": "champ frein à la croissance de la perte due à la concentration de la richesse"
+        },
+        "es": {
+          "name": "campo lastre al crecimiento de la pérdida por concentración de la riqueza"
+        },
+        "zh": {
+          "name": "财富集中损失增长拖累字段"
+        },
+        "ar": {
+          "name": "حقل كبح النمو للخسارة بسبب تركز الثروة"
+        }
+      }
     },
     {
       "name": "wealth concentration loss label",
       "description": "Potential loss of wealth concentration",
       "from": "wealth concentration loss",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung des Verlusts durch Vermögenskonzentration",
+          "description": "Potenzieller Verlust durch Vermögenskonzentration"
+        },
+        "it": {
+          "name": "etichetta della perdita da concentrazione della ricchezza",
+          "description": "Perdita potenziale da concentrazione della ricchezza"
+        },
+        "fr": {
+          "name": "libellé de la perte due à la concentration de la richesse",
+          "description": "Perte potentielle due à la concentration de la richesse"
+        },
+        "es": {
+          "name": "etiqueta de la pérdida por concentración de la riqueza",
+          "description": "Pérdida potencial por la concentración de la riqueza"
+        },
+        "zh": {
+          "name": "财富集中损失标签",
+          "description": "财富集中的潜在损失"
+        },
+        "ar": {
+          "name": "تسمية الخسارة بسبب تركز الثروة",
+          "description": "الخسارة المحتملة بسبب تركز الثروة"
+        }
+      }
     },
     {
       "name": "wealth concentration loss hint",
       "description": "A high inequality lowers the growth of the economy, because the poorer families invest less in the education of their children and the periods of growth end sooner. The page estimates the growth lost each year from the Gini points above the level from which more inequality lowers the GDP. With the default inputs it gives the 1.21 trillion EUR per year of the wealth concentration row of the start page: 1.1 % of the world GDP of 110.05 trillion EUR.",
       "from": "wealth concentration loss",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis des Verlusts durch Vermögenskonzentration",
+          "description": "Eine hohe Ungleichheit senkt das Wachstum der Wirtschaft, weil die ärmeren Familien weniger in die Bildung ihrer Kinder investieren und die Wachstumsphasen früher enden. Die Seite schätzt das jedes Jahr verlorene Wachstum aus den Gini-Punkten über dem Niveau, ab dem mehr Ungleichheit das BIP senkt. Mit den Standardeingaben ergibt sie die 1,21 Billionen EUR pro Jahr der Zeile Vermögenskonzentration der Startseite: 1,1 % des Welt-BIP von 110,05 Billionen EUR."
+        },
+        "it": {
+          "name": "suggerimento della perdita da concentrazione della ricchezza",
+          "description": "Un'elevata disuguaglianza riduce la crescita dell'economia, perché le famiglie più povere investono meno nell'istruzione dei figli e i periodi di crescita finiscono prima. La pagina stima la crescita persa ogni anno dai punti di Gini sopra il livello oltre il quale una maggiore disuguaglianza riduce il PIL. Con gli input predefiniti dà 1,21 mila miliardi di EUR all'anno, il valore della riga concentrazione della ricchezza della pagina iniziale: l'1,1 % del PIL mondiale di 110,05 mila miliardi di EUR."
+        },
+        "fr": {
+          "name": "indication de la perte due à la concentration de la richesse",
+          "description": "Une forte inégalité réduit la croissance de l'économie, car les familles les plus pauvres investissent moins dans l'éducation de leurs enfants et les périodes de croissance se terminent plus tôt. La page estime la croissance perdue chaque année à partir des points de Gini au-dessus du niveau à partir duquel davantage d'inégalité réduit le PIB. Avec les saisies par défaut, elle donne les 1,21 billion d'EUR par an de la ligne concentration de la richesse de la page d'accueil : 1,1 % du PIB mondial de 110,05 billions d'EUR."
+        },
+        "es": {
+          "name": "indicación de la pérdida por concentración de la riqueza",
+          "description": "Una alta desigualdad reduce el crecimiento de la economía, porque las familias más pobres invierten menos en la educación de sus hijos y los periodos de crecimiento terminan antes. La página estima el crecimiento perdido cada año a partir de los puntos de Gini por encima del nivel a partir del cual más desigualdad reduce el PIB. Con las entradas predeterminadas da los 1,21 billones de EUR por año de la fila concentración de la riqueza de la página de inicio: el 1,1 % del PIB mundial de 110,05 billones de EUR."
+        },
+        "zh": {
+          "name": "财富集中损失提示",
+          "description": "高度不平等会降低经济增长，因为较贫困的家庭对子女教育的投入更少，而且增长期结束得更早。本页根据高于某一水平的基尼点数估算每年损失的增长，超过该水平后不平等加剧会降低国内生产总值。按默认输入，得出首页财富集中一行的每年 1.21 万亿 EUR：即 110.05 万亿 EUR 世界国内生产总值的 1.1%。"
+        },
+        "ar": {
+          "name": "تلميح الخسارة بسبب تركز الثروة",
+          "description": "يؤدي ارتفاع عدم المساواة إلى خفض نمو الاقتصاد، لأن الأسر الأفقر تستثمر أقل في تعليم أطفالها وتنتهي فترات النمو في وقت أبكر. وتقدّر الصفحة النمو المفقود كل عام انطلاقًا من نقاط جيني فوق المستوى الذي يبدأ عنده مزيد من عدم المساواة بخفض الناتج المحلي الإجمالي. وبالمدخلات الافتراضية تعطي 1.21 تريليون EUR سنويًا الواردة في صف تركز الثروة في الصفحة الرئيسية: أي 1.1 % من الناتج المحلي الإجمالي العالمي البالغ 110.05 تريليون EUR."
+        }
+      }
     },
     {
       "name": "wealth concentration loss more",
       "description": "The studies that link the inequality to the growth measure the income inequality, which is the closest measured proxy of the wealth concentration. In a panel of countries an increase of the net Gini by 5 points, from 37 to 42, lowers the growth on average by 0.5 percentage points per year, so 0.1 percentage points per Gini point {source:Ostry, Berg & Tsangarides (2014)}; the OECD finds 0.35 percentage points per year for a rise of 3 Gini points, 0.12 per point, driven by the gap between the bottom four deciles and the rest {source:OECD (2014) Focus on Inequality and Growth}. The average Gini index of the countries was 38 in 2013 {source:Lakner, Cuesta, Negre & Silwal (2016) World Bank blog}. The page counts the Gini points above a reference level of low inequality, multiplies them by the growth lost per point and applies the share to the world GDP {source:IMF World Economic Outlook 2024}; the result is the GDP that one year of lower growth does not create. The lost growth adds up over the years, so the loss of a later year is bigger; set the reference to 30, the Gini above which the mortality rises faster {source:Kondo et al. (2009)}, to see a more cautious estimate.",
       "from": "wealth concentration loss",
       "verb": "has a",
-      "to": "calculator more"
+      "to": "calculator more",
+      "translations": {
+        "de": {
+          "name": "Mehr zum Verlust durch Vermögenskonzentration",
+          "description": "Die Studien, die die Ungleichheit mit dem Wachstum verknüpfen, messen die Einkommensungleichheit, die der nächstliegende gemessene Näherungswert der Vermögenskonzentration ist. In einem Panel von Ländern senkt ein Anstieg des Netto-Gini um 5 Punkte, von 37 auf 42, das Wachstum im Durchschnitt um 0,5 Prozentpunkte pro Jahr, also 0,1 Prozentpunkte pro Gini-Punkt {source:Ostry, Berg & Tsangarides (2014)}; die OECD findet 0,35 Prozentpunkte pro Jahr für einen Anstieg um 3 Gini-Punkte, 0,12 pro Punkt, getrieben von der Lücke zwischen den unteren vier Dezilen und dem Rest {source:OECD (2014) Focus on Inequality and Growth}. Der durchschnittliche Gini-Index der Länder lag 2013 bei 38 {source:Lakner, Cuesta, Negre & Silwal (2016) World Bank blog}. Die Seite zählt die Gini-Punkte über einem Referenzniveau geringer Ungleichheit, multipliziert sie mit dem verlorenen Wachstum pro Punkt und wendet den Anteil auf das Welt-BIP an {source:IWF-Weltwirtschaftsausblick 2024}; das Ergebnis ist das BIP, das ein Jahr mit geringerem Wachstum nicht schafft. Das verlorene Wachstum summiert sich über die Jahre, sodass der Verlust eines späteren Jahres größer ist; setzen Sie die Referenz auf 30, den Gini, oberhalb dessen die Sterblichkeit schneller steigt {source:Kondo et al. (2009)}, um eine vorsichtigere Schätzung zu sehen."
+        },
+        "it": {
+          "name": "approfondimento sulla perdita da concentrazione della ricchezza",
+          "description": "Gli studi che collegano la disuguaglianza alla crescita misurano la disuguaglianza di reddito, che è l'indicatore misurato più vicino alla concentrazione della ricchezza. In un panel di paesi un aumento del Gini netto di 5 punti, da 37 a 42, riduce la crescita in media di 0,5 punti percentuali all'anno, quindi 0,1 punti percentuali per punto di Gini {source:Ostry, Berg & Tsangarides (2014)}; l'OCSE trova 0,35 punti percentuali all'anno per un aumento di 3 punti di Gini, 0,12 per punto, determinato dal divario tra i quattro decili inferiori e il resto {source:OECD (2014) Focus on Inequality and Growth}. L'indice di Gini medio dei paesi era 38 nel 2013 {source:Lakner, Cuesta, Negre & Silwal (2016) World Bank blog}. La pagina conta i punti di Gini sopra un livello di riferimento di bassa disuguaglianza, li moltiplica per la crescita persa per punto e applica la quota al PIL mondiale {source:FMI Prospettive dell'economia mondiale 2024}; il risultato è il PIL che un anno di crescita più bassa non crea. La crescita persa si somma nel corso degli anni, quindi la perdita di un anno successivo è maggiore; imposti il riferimento a 30, il Gini sopra il quale la mortalità aumenta più rapidamente {source:Kondo et al. (2009)}, per vedere una stima più prudente."
+        },
+        "fr": {
+          "name": "en savoir plus sur la perte due à la concentration de la richesse",
+          "description": "Les études qui relient l'inégalité à la croissance mesurent l'inégalité de revenu, qui est l'approximation mesurée la plus proche de la concentration de la richesse. Dans un panel de pays, une hausse du Gini net de 5 points, de 37 à 42, réduit la croissance en moyenne de 0,5 point de pourcentage par an, soit 0,1 point de pourcentage par point de Gini {source:Ostry, Berg & Tsangarides (2014)} ; l'OCDE trouve 0,35 point de pourcentage par an pour une hausse de 3 points de Gini, soit 0,12 par point, due à l'écart entre les quatre déciles inférieurs et le reste {source:OECD (2014) Focus on Inequality and Growth}. L'indice de Gini moyen des pays était de 38 en 2013 {source:Lakner, Cuesta, Negre & Silwal (2016) World Bank blog}. La page compte les points de Gini au-dessus d'un niveau de référence de faible inégalité, les multiplie par la croissance perdue par point et applique la part au PIB mondial {source:FMI Perspectives de l'économie mondiale 2024} ; le résultat est le PIB qu'une année de croissance plus faible ne crée pas. La croissance perdue s'additionne au fil des années, de sorte que la perte d'une année ultérieure est plus grande ; fixez la référence à 30, le Gini au-dessus duquel la mortalité augmente plus vite {source:Kondo et al. (2009)}, pour voir une estimation plus prudente."
+        },
+        "es": {
+          "name": "más sobre la pérdida por concentración de la riqueza",
+          "description": "Los estudios que vinculan la desigualdad con el crecimiento miden la desigualdad de ingresos, que es la aproximación medida más cercana de la concentración de la riqueza. En un panel de países, un aumento del Gini neto de 5 puntos, de 37 a 42, reduce el crecimiento en promedio en 0,5 puntos porcentuales por año, es decir, 0,1 puntos porcentuales por punto de Gini {source:Ostry, Berg & Tsangarides (2014)}; la OCDE encuentra 0,35 puntos porcentuales por año para un aumento de 3 puntos de Gini, 0,12 por punto, impulsado por la brecha entre los cuatro deciles inferiores y el resto {source:OECD (2014) Focus on Inequality and Growth}. El índice de Gini medio de los países era 38 en 2013 {source:Lakner, Cuesta, Negre & Silwal (2016) World Bank blog}. La página cuenta los puntos de Gini por encima de un nivel de referencia de baja desigualdad, los multiplica por el crecimiento perdido por punto y aplica la cuota al PIB mundial {source:FMI Perspectivas de la economía mundial 2024}; el resultado es el PIB que un año de menor crecimiento no crea. El crecimiento perdido se acumula a lo largo de los años, por lo que la pérdida de un año posterior es mayor; fije la referencia en 30, el Gini por encima del cual la mortalidad aumenta más rápido {source:Kondo et al. (2009)}, para ver una estimación más prudente."
+        },
+        "zh": {
+          "name": "财富集中损失详情",
+          "description": "将不平等与增长联系起来的研究衡量的是收入不平等，它是财富集中最接近的可测代理指标。在一个国家面板中，净基尼系数上升 5 个点，从 37 升至 42，平均使增长每年降低 0.5 个百分点，即每个基尼点 0.1 个百分点 {source:Ostry, Berg & Tsangarides (2014)}；经合组织得出基尼系数上升 3 个点使增长每年降低 0.35 个百分点，即每点 0.12，其驱动因素是最低四个十分位与其他人之间的差距 {source:OECD (2014) Focus on Inequality and Growth}。2013 年各国的平均基尼指数为 38 {source:Lakner, Cuesta, Negre & Silwal (2016) World Bank blog}。本页计算高于低不平等参考水平的基尼点数，乘以每点损失的增长，并将该份额应用于世界国内生产总值 {source:国际货币基金组织《世界经济展望》2024}；结果是一年较低增长所未能创造的国内生产总值。损失的增长会逐年累积，因此后续年份的损失更大；请将参考值设为 30，即死亡率加速上升的基尼阈值 {source:Kondo et al. (2009)}，以查看更谨慎的估算。"
+        },
+        "ar": {
+          "name": "المزيد عن الخسارة بسبب تركز الثروة",
+          "description": "تقيس الدراسات التي تربط عدم المساواة بالنمو عدمَ المساواة في الدخل، وهو أقرب مؤشر مقيس بديل لتركز الثروة. ففي عينة من البلدان يؤدي ارتفاع معامل جيني الصافي بمقدار 5 نقاط، من 37 إلى 42، إلى خفض النمو في المتوسط بمقدار 0.5 نقطة مئوية سنويًا، أي 0.1 نقطة مئوية لكل نقطة جيني {source:Ostry, Berg & Tsangarides (2014)}؛ وتجد منظمة التعاون الاقتصادي والتنمية 0.35 نقطة مئوية سنويًا لارتفاع قدره 3 نقاط جيني، أي 0.12 لكل نقطة، مدفوعًا بالفجوة بين العُشيرات الأربعة الدنيا والبقية {source:OECD (2014) Focus on Inequality and Growth}. وبلغ متوسط مؤشر جيني للبلدان 38 في 2013 {source:Lakner, Cuesta, Negre & Silwal (2016) World Bank blog}. وتحسب الصفحة نقاط جيني فوق مستوى مرجعي لعدم مساواة منخفض، وتضربها في النمو المفقود لكل نقطة وتطبق الحصة على الناتج المحلي الإجمالي العالمي {source:صندوق النقد الدولي - آفاق الاقتصاد العالمي 2024}؛ والنتيجة هي الناتج المحلي الإجمالي الذي لا تُنشئه سنة واحدة من النمو الأدنى. ويتراكم النمو المفقود على مر السنين، لذا تكون خسارة سنة لاحقة أكبر؛ اضبط المرجع على 30، وهو معامل جيني الذي ترتفع فوقه الوفيات بوتيرة أسرع {source:Kondo et al. (2009)}، لرؤية تقدير أكثر حذرًا."
+        }
+      }
     },
     {
       "name": "wealth concentration loss inputs",
       "from": "wealth concentration loss",
       "verb": "has a",
-      "to": "calculator input"
+      "to": "calculator input",
+      "translations": {
+        "de": {
+          "name": "Eingaben des Verlusts durch Vermögenskonzentration"
+        },
+        "it": {
+          "name": "input della perdita da concentrazione della ricchezza"
+        },
+        "fr": {
+          "name": "saisies de la perte due à la concentration de la richesse"
+        },
+        "es": {
+          "name": "entradas de la pérdida por concentración de la riqueza"
+        },
+        "zh": {
+          "name": "财富集中损失输入项"
+        },
+        "ar": {
+          "name": "مدخلات الخسارة بسبب تركز الثروة"
+        }
+      }
     },
     {
       "name": "wealth concentration loss input Gini coefficient",
       "from": "wealth concentration loss inputs",
       "verb": "has a",
-      "to": "wealth concentration loss Gini coefficient"
+      "to": "wealth concentration loss Gini coefficient",
+      "translations": {
+        "de": {
+          "name": "Eingabe Gini-Koeffizient des Verlusts durch Vermögenskonzentration"
+        },
+        "it": {
+          "name": "input coefficiente di Gini della perdita da concentrazione della ricchezza"
+        },
+        "fr": {
+          "name": "saisie coefficient de Gini de la perte due à la concentration de la richesse"
+        },
+        "es": {
+          "name": "entrada coeficiente de Gini de la pérdida por concentración de la riqueza"
+        },
+        "zh": {
+          "name": "财富集中损失基尼系数输入项"
+        },
+        "ar": {
+          "name": "مدخل معامل جيني للخسارة بسبب تركز الثروة"
+        }
+      }
     },
     {
       "name": "wealth concentration loss input Gini coefficient label",
       "description": "Average Gini index of the countries",
       "from": "wealth concentration loss input Gini coefficient",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Gini-Koeffizient des Verlusts durch Vermögenskonzentration",
+          "description": "Durchschnittlicher Gini-Index der Länder"
+        },
+        "it": {
+          "name": "etichetta dell'input coefficiente di Gini della perdita da concentrazione della ricchezza",
+          "description": "Indice di Gini medio dei paesi"
+        },
+        "fr": {
+          "name": "libellé de la saisie coefficient de Gini de la perte due à la concentration de la richesse",
+          "description": "Indice de Gini moyen des pays"
+        },
+        "es": {
+          "name": "etiqueta de la entrada coeficiente de Gini de la pérdida por concentración de la riqueza",
+          "description": "Índice de Gini medio de los países"
+        },
+        "zh": {
+          "name": "财富集中损失基尼系数输入项标签",
+          "description": "各国平均基尼指数"
+        },
+        "ar": {
+          "name": "تسمية مدخل معامل جيني للخسارة بسبب تركز الثروة",
+          "description": "متوسط مؤشر جيني للبلدان"
+        }
+      }
     },
     {
       "name": "wealth concentration loss input Gini coefficient hint",
       "description": "Unweighted average of the income Gini index of all countries, 0 to 100: 36 in 1988, 41 in 1998 and 38 in 2013 {source:Lakner, Cuesta, Negre & Silwal (2016) World Bank blog}",
       "from": "wealth concentration loss input Gini coefficient",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Gini-Koeffizient des Verlusts durch Vermögenskonzentration",
+          "description": "Ungewichteter Durchschnitt des Einkommens-Gini-Index aller Länder, 0 bis 100: 36 im Jahr 1988, 41 im Jahr 1998 und 38 im Jahr 2013 {source:Lakner, Cuesta, Negre & Silwal (2016) World Bank blog}"
+        },
+        "it": {
+          "name": "suggerimento dell'input coefficiente di Gini della perdita da concentrazione della ricchezza",
+          "description": "Media non ponderata dell'indice di Gini del reddito di tutti i paesi, da 0 a 100: 36 nel 1988, 41 nel 1998 e 38 nel 2013 {source:Lakner, Cuesta, Negre & Silwal (2016) World Bank blog}"
+        },
+        "fr": {
+          "name": "indication de la saisie coefficient de Gini de la perte due à la concentration de la richesse",
+          "description": "Moyenne non pondérée de l'indice de Gini des revenus de tous les pays, de 0 à 100 : 36 en 1988, 41 en 1998 et 38 en 2013 {source:Lakner, Cuesta, Negre & Silwal (2016) World Bank blog}"
+        },
+        "es": {
+          "name": "indicación de la entrada coeficiente de Gini de la pérdida por concentración de la riqueza",
+          "description": "Media no ponderada del índice de Gini de ingresos de todos los países, de 0 a 100: 36 en 1988, 41 en 1998 y 38 en 2013 {source:Lakner, Cuesta, Negre & Silwal (2016) World Bank blog}"
+        },
+        "zh": {
+          "name": "财富集中损失基尼系数输入项提示",
+          "description": "所有国家收入基尼指数的未加权平均值，范围 0 至 100：1988 年为 36，1998 年为 41，2013 年为 38 {source:Lakner, Cuesta, Negre & Silwal (2016) World Bank blog}"
+        },
+        "ar": {
+          "name": "تلميح مدخل معامل جيني للخسارة بسبب تركز الثروة",
+          "description": "المتوسط غير المرجّح لمؤشر جيني للدخل في جميع البلدان، من 0 إلى 100: 36 في 1988، و41 في 1998، و38 في 2013 {source:Lakner, Cuesta, Negre & Silwal (2016) World Bank blog}"
+        }
+      }
     },
     {
       "name": "wealth concentration loss input Gini coefficient slider",
       "from": "wealth concentration loss input Gini coefficient",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Gini-Koeffizient des Verlusts durch Vermögenskonzentration"
+        },
+        "it": {
+          "name": "cursore dell'input coefficiente di Gini della perdita da concentrazione della ricchezza"
+        },
+        "fr": {
+          "name": "curseur de la saisie coefficient de Gini de la perte due à la concentration de la richesse"
+        },
+        "es": {
+          "name": "control deslizante de la entrada coeficiente de Gini de la pérdida por concentración de la riqueza"
+        },
+        "zh": {
+          "name": "财富集中损失基尼系数输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل معامل جيني للخسارة بسبب تركز الثروة"
+        }
+      }
     },
     {
       "name": "wealth concentration loss input reference Gini coefficient",
       "from": "wealth concentration loss inputs",
       "verb": "has a",
-      "to": "wealth concentration loss reference Gini coefficient"
+      "to": "wealth concentration loss reference Gini coefficient",
+      "translations": {
+        "de": {
+          "name": "Eingabe Referenz-Gini-Koeffizient des Verlusts durch Vermögenskonzentration"
+        },
+        "it": {
+          "name": "input coefficiente di Gini di riferimento della perdita da concentrazione della ricchezza"
+        },
+        "fr": {
+          "name": "saisie coefficient de Gini de référence de la perte due à la concentration de la richesse"
+        },
+        "es": {
+          "name": "entrada coeficiente de Gini de referencia de la pérdida por concentración de la riqueza"
+        },
+        "zh": {
+          "name": "财富集中损失参考基尼系数输入项"
+        },
+        "ar": {
+          "name": "مدخل معامل جيني المرجعي للخسارة بسبب تركز الثروة"
+        }
+      }
     },
     {
       "name": "wealth concentration loss input reference Gini coefficient label",
       "description": "Gini index without growth loss",
       "from": "wealth concentration loss input reference Gini coefficient",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Referenz-Gini-Koeffizient des Verlusts durch Vermögenskonzentration",
+          "description": "Gini-Index ohne Wachstumsverlust"
+        },
+        "it": {
+          "name": "etichetta dell'input coefficiente di Gini di riferimento della perdita da concentrazione della ricchezza",
+          "description": "Indice di Gini senza perdita di crescita"
+        },
+        "fr": {
+          "name": "libellé de la saisie coefficient de Gini de référence de la perte due à la concentration de la richesse",
+          "description": "Indice de Gini sans perte de croissance"
+        },
+        "es": {
+          "name": "etiqueta de la entrada coeficiente de Gini de referencia de la pérdida por concentración de la riqueza",
+          "description": "Índice de Gini sin pérdida de crecimiento"
+        },
+        "zh": {
+          "name": "财富集中损失参考基尼系数输入项标签",
+          "description": "无增长损失的基尼指数"
+        },
+        "ar": {
+          "name": "تسمية مدخل معامل جيني المرجعي للخسارة بسبب تركز الثروة",
+          "description": "مؤشر جيني دون خسارة في النمو"
+        }
+      }
     },
     {
       "name": "wealth concentration loss input reference Gini coefficient hint",
       "description": "The inequality that costs no growth: 27, the net Gini above which more inequality lowers the GDP per capita {source:Grigoli & Robles (2017)}, gives the 1.21 trillion EUR per year of the start page; 30, the Gini above which the mortality rises faster {source:Kondo et al. (2009)}, gives 0.88 trillion EUR; 25.28, about the level of the most equal countries, gives 1.4 trillion EUR",
       "from": "wealth concentration loss input reference Gini coefficient",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Referenz-Gini-Koeffizient des Verlusts durch Vermögenskonzentration",
+          "description": "Die Ungleichheit, die kein Wachstum kostet: 27, der Netto-Gini, oberhalb dessen mehr Ungleichheit das BIP pro Kopf senkt {source:Grigoli & Robles (2017)}, ergibt die 1,21 Billionen EUR pro Jahr der Startseite; 30, der Gini, oberhalb dessen die Sterblichkeit schneller steigt {source:Kondo et al. (2009)}, ergibt 0,88 Billionen EUR; 25,28, etwa das Niveau der egalitärsten Länder, ergibt 1,4 Billionen EUR"
+        },
+        "it": {
+          "name": "suggerimento dell'input coefficiente di Gini di riferimento della perdita da concentrazione della ricchezza",
+          "description": "La disuguaglianza che non costa crescita: 27, il Gini netto sopra il quale una maggiore disuguaglianza riduce il PIL pro capite {source:Grigoli & Robles (2017)}, dà 1,21 mila miliardi di EUR all'anno, il valore della pagina iniziale; 30, il Gini sopra il quale la mortalità aumenta più rapidamente {source:Kondo et al. (2009)}, dà 0,88 mila miliardi di EUR; 25,28, circa il livello dei paesi più egualitari, dà 1,4 mila miliardi di EUR"
+        },
+        "fr": {
+          "name": "indication de la saisie coefficient de Gini de référence de la perte due à la concentration de la richesse",
+          "description": "L'inégalité qui ne coûte pas de croissance : 27, le Gini net au-dessus duquel davantage d'inégalité réduit le PIB par habitant {source:Grigoli & Robles (2017)}, donne les 1,21 billion d'EUR par an de la page d'accueil ; 30, le Gini au-dessus duquel la mortalité augmente plus vite {source:Kondo et al. (2009)}, donne 0,88 billion d'EUR ; 25,28, à peu près le niveau des pays les plus égalitaires, donne 1,4 billion d'EUR"
+        },
+        "es": {
+          "name": "indicación de la entrada coeficiente de Gini de referencia de la pérdida por concentración de la riqueza",
+          "description": "La desigualdad que no cuesta crecimiento: 27, el Gini neto por encima del cual más desigualdad reduce el PIB per cápita {source:Grigoli & Robles (2017)}, da los 1,21 billones de EUR por año de la página de inicio; 30, el Gini por encima del cual la mortalidad aumenta más rápido {source:Kondo et al. (2009)}, da 0,88 billones de EUR; 25,28, aproximadamente el nivel de los países más igualitarios, da 1,4 billones de EUR"
+        },
+        "zh": {
+          "name": "财富集中损失参考基尼系数输入项提示",
+          "description": "不造成增长损失的不平等程度：27 为净基尼系数阈值，高于此值时不平等加剧会降低人均国内生产总值 {source:Grigoli & Robles (2017)}，得出首页的每年 1.21 万亿 EUR；30 为死亡率加速上升的基尼阈值 {source:Kondo et al. (2009)}，得出 0.88 万亿 EUR；25.28 约为最平等国家的水平，得出 1.4 万亿 EUR"
+        },
+        "ar": {
+          "name": "تلميح مدخل معامل جيني المرجعي للخسارة بسبب تركز الثروة",
+          "description": "عدم المساواة الذي لا يكلف نموًا: 27، وهو معامل جيني الصافي الذي يؤدي فوقه مزيد من عدم المساواة إلى خفض الناتج المحلي الإجمالي للفرد {source:Grigoli & Robles (2017)}، يعطي 1.21 تريليون EUR سنويًا الواردة في الصفحة الرئيسية؛ و30، وهو معامل جيني الذي ترتفع فوقه الوفيات بوتيرة أسرع {source:Kondo et al. (2009)}، يعطي 0.88 تريليون EUR؛ و25.28، وهو نحو مستوى أكثر البلدان مساواة، يعطي 1.4 تريليون EUR"
+        }
+      }
     },
     {
       "name": "wealth concentration loss input reference Gini coefficient slider",
       "from": "wealth concentration loss input reference Gini coefficient",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Referenz-Gini-Koeffizient des Verlusts durch Vermögenskonzentration"
+        },
+        "it": {
+          "name": "cursore dell'input coefficiente di Gini di riferimento della perdita da concentrazione della ricchezza"
+        },
+        "fr": {
+          "name": "curseur de la saisie coefficient de Gini de référence de la perte due à la concentration de la richesse"
+        },
+        "es": {
+          "name": "control deslizante de la entrada coeficiente de Gini de referencia de la pérdida por concentración de la riqueza"
+        },
+        "zh": {
+          "name": "财富集中损失参考基尼系数输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل معامل جيني المرجعي للخسارة بسبب تركز الثروة"
+        }
+      }
     },
     {
       "name": "wealth concentration loss input reference Gini coefficient order",
       "from": "wealth concentration loss input reference Gini coefficient",
       "verb": "is follower of",
-      "to": "wealth concentration loss input Gini coefficient"
+      "to": "wealth concentration loss input Gini coefficient",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Eingabe Referenz-Gini-Koeffizient des Verlusts durch Vermögenskonzentration"
+        },
+        "it": {
+          "name": "ordine dell'input coefficiente di Gini di riferimento della perdita da concentrazione della ricchezza"
+        },
+        "fr": {
+          "name": "ordre de la saisie coefficient de Gini de référence de la perte due à la concentration de la richesse"
+        },
+        "es": {
+          "name": "orden de la entrada coeficiente de Gini de referencia de la pérdida por concentración de la riqueza"
+        },
+        "zh": {
+          "name": "财富集中损失参考基尼系数输入项顺序"
+        },
+        "ar": {
+          "name": "ترتيب مدخل معامل جيني المرجعي للخسارة بسبب تركز الثروة"
+        }
+      }
     },
     {
       "name": "wealth concentration loss input growth drag",
       "from": "wealth concentration loss inputs",
       "verb": "has a",
-      "to": "wealth concentration loss growth drag"
+      "to": "wealth concentration loss growth drag",
+      "translations": {
+        "de": {
+          "name": "Eingabe Wachstumsbremse des Verlusts durch Vermögenskonzentration"
+        },
+        "it": {
+          "name": "input freno alla crescita della perdita da concentrazione della ricchezza"
+        },
+        "fr": {
+          "name": "saisie frein à la croissance de la perte due à la concentration de la richesse"
+        },
+        "es": {
+          "name": "entrada lastre al crecimiento de la pérdida por concentración de la riqueza"
+        },
+        "zh": {
+          "name": "财富集中损失增长拖累输入项"
+        },
+        "ar": {
+          "name": "مدخل كبح النمو للخسارة بسبب تركز الثروة"
+        }
+      }
     },
     {
       "name": "wealth concentration loss input growth drag label",
       "description": "Growth lost per Gini point",
       "from": "wealth concentration loss input growth drag",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Wachstumsbremse des Verlusts durch Vermögenskonzentration",
+          "description": "Verlorenes Wachstum pro Gini-Punkt"
+        },
+        "it": {
+          "name": "etichetta dell'input freno alla crescita della perdita da concentrazione della ricchezza",
+          "description": "Crescita persa per punto di Gini"
+        },
+        "fr": {
+          "name": "libellé de la saisie frein à la croissance de la perte due à la concentration de la richesse",
+          "description": "Croissance perdue par point de Gini"
+        },
+        "es": {
+          "name": "etiqueta de la entrada lastre al crecimiento de la pérdida por concentración de la riqueza",
+          "description": "Crecimiento perdido por punto de Gini"
+        },
+        "zh": {
+          "name": "财富集中损失增长拖累输入项标签",
+          "description": "每个基尼点损失的增长"
+        },
+        "ar": {
+          "name": "تسمية مدخل كبح النمو للخسارة بسبب تركز الثروة",
+          "description": "النمو المفقود لكل نقطة جيني"
+        }
+      }
     },
     {
       "name": "wealth concentration loss input growth drag hint",
       "description": "Percentage points of the yearly GDP growth: 0.5 for 5 Gini points more {source:Ostry, Berg & Tsangarides (2014)}; the OECD finds 0.35 for 3 Gini points, 0.12 per point {source:OECD (2014) Focus on Inequality and Growth}",
       "from": "wealth concentration loss input growth drag",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Wachstumsbremse des Verlusts durch Vermögenskonzentration",
+          "description": "Prozentpunkte des jährlichen BIP-Wachstums: 0,5 für 5 Gini-Punkte mehr {source:Ostry, Berg & Tsangarides (2014)}; die OECD findet 0,35 für 3 Gini-Punkte, 0,12 pro Punkt {source:OECD (2014) Focus on Inequality and Growth}"
+        },
+        "it": {
+          "name": "suggerimento dell'input freno alla crescita della perdita da concentrazione della ricchezza",
+          "description": "Punti percentuali della crescita annua del PIL: 0,5 per 5 punti di Gini in più {source:Ostry, Berg & Tsangarides (2014)}; l'OCSE trova 0,35 per 3 punti di Gini, 0,12 per punto {source:OECD (2014) Focus on Inequality and Growth}"
+        },
+        "fr": {
+          "name": "indication de la saisie frein à la croissance de la perte due à la concentration de la richesse",
+          "description": "Points de pourcentage de la croissance annuelle du PIB : 0,5 pour 5 points de Gini de plus {source:Ostry, Berg & Tsangarides (2014)} ; l'OCDE trouve 0,35 pour 3 points de Gini, soit 0,12 par point {source:OECD (2014) Focus on Inequality and Growth}"
+        },
+        "es": {
+          "name": "indicación de la entrada lastre al crecimiento de la pérdida por concentración de la riqueza",
+          "description": "Puntos porcentuales del crecimiento anual del PIB: 0,5 por 5 puntos de Gini más {source:Ostry, Berg & Tsangarides (2014)}; la OCDE encuentra 0,35 por 3 puntos de Gini, 0,12 por punto {source:OECD (2014) Focus on Inequality and Growth}"
+        },
+        "zh": {
+          "name": "财富集中损失增长拖累输入项提示",
+          "description": "年度国内生产总值增长的百分点：基尼系数高 5 个点为 0.5 {source:Ostry, Berg & Tsangarides (2014)}；经合组织得出 3 个基尼点为 0.35，即每点 0.12 {source:OECD (2014) Focus on Inequality and Growth}"
+        },
+        "ar": {
+          "name": "تلميح مدخل كبح النمو للخسارة بسبب تركز الثروة",
+          "description": "نقاط مئوية من النمو السنوي للناتج المحلي الإجمالي: 0.5 لكل 5 نقاط جيني إضافية {source:Ostry, Berg & Tsangarides (2014)}؛ وتجد منظمة التعاون الاقتصادي والتنمية 0.35 لـ 3 نقاط جيني، أي 0.12 لكل نقطة {source:OECD (2014) Focus on Inequality and Growth}"
+        }
+      }
     },
     {
       "name": "wealth concentration loss input growth drag slider",
       "from": "wealth concentration loss input growth drag",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Wachstumsbremse des Verlusts durch Vermögenskonzentration"
+        },
+        "it": {
+          "name": "cursore dell'input freno alla crescita della perdita da concentrazione della ricchezza"
+        },
+        "fr": {
+          "name": "curseur de la saisie frein à la croissance de la perte due à la concentration de la richesse"
+        },
+        "es": {
+          "name": "control deslizante de la entrada lastre al crecimiento de la pérdida por concentración de la riqueza"
+        },
+        "zh": {
+          "name": "财富集中损失增长拖累输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل كبح النمو للخسارة بسبب تركز الثروة"
+        }
+      }
     },
     {
       "name": "wealth concentration loss input growth drag order",
       "from": "wealth concentration loss input growth drag",
       "verb": "is follower of",
-      "to": "wealth concentration loss input reference Gini coefficient"
+      "to": "wealth concentration loss input reference Gini coefficient",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Eingabe Wachstumsbremse des Verlusts durch Vermögenskonzentration"
+        },
+        "it": {
+          "name": "ordine dell'input freno alla crescita della perdita da concentrazione della ricchezza"
+        },
+        "fr": {
+          "name": "ordre de la saisie frein à la croissance de la perte due à la concentration de la richesse"
+        },
+        "es": {
+          "name": "orden de la entrada lastre al crecimiento de la pérdida por concentración de la riqueza"
+        },
+        "zh": {
+          "name": "财富集中损失增长拖累输入项顺序"
+        },
+        "ar": {
+          "name": "ترتيب مدخل كبح النمو للخسارة بسبب تركز الثروة"
+        }
+      }
     },
     {
       "name": "wealth concentration loss assumptions",
       "from": "wealth concentration loss",
       "verb": "has a",
-      "to": "calculator assumption"
+      "to": "calculator assumption",
+      "translations": {
+        "de": {
+          "name": "Annahmen des Verlusts durch Vermögenskonzentration"
+        },
+        "it": {
+          "name": "ipotesi della perdita da concentrazione della ricchezza"
+        },
+        "fr": {
+          "name": "hypothèses de la perte due à la concentration de la richesse"
+        },
+        "es": {
+          "name": "supuestos de la pérdida por concentración de la riqueza"
+        },
+        "zh": {
+          "name": "财富集中损失假设"
+        },
+        "ar": {
+          "name": "افتراضات الخسارة بسبب تركز الثروة"
+        }
+      }
     },
     {
       "name": "wealth concentration loss assumption world GDP",
       "from": "wealth concentration loss assumptions",
       "verb": "has a",
-      "to": "world GDP"
+      "to": "world GDP",
+      "translations": {
+        "de": {
+          "name": "Annahme Welt-BIP des Verlusts durch Vermögenskonzentration"
+        },
+        "it": {
+          "name": "ipotesi PIL mondiale della perdita da concentrazione della ricchezza"
+        },
+        "fr": {
+          "name": "hypothèse PIB mondial de la perte due à la concentration de la richesse"
+        },
+        "es": {
+          "name": "supuesto PIB mundial de la pérdida por concentración de la riqueza"
+        },
+        "zh": {
+          "name": "财富集中损失世界国内生产总值假设"
+        },
+        "ar": {
+          "name": "افتراض الناتج المحلي الإجمالي العالمي للخسارة بسبب تركز الثروة"
+        }
+      }
     },
     {
       "name": "wealth concentration loss assumption world GDP label",
       "description": "World GDP 2024",
       "from": "wealth concentration loss assumption world GDP",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Annahme Welt-BIP des Verlusts durch Vermögenskonzentration",
+          "description": "Welt-BIP 2024"
+        },
+        "it": {
+          "name": "etichetta dell'ipotesi PIL mondiale della perdita da concentrazione della ricchezza",
+          "description": "PIL mondiale 2024"
+        },
+        "fr": {
+          "name": "libellé de l'hypothèse PIB mondial de la perte due à la concentration de la richesse",
+          "description": "PIB mondial 2024"
+        },
+        "es": {
+          "name": "etiqueta del supuesto PIB mundial de la pérdida por concentración de la riqueza",
+          "description": "PIB mundial 2024"
+        },
+        "zh": {
+          "name": "财富集中损失世界国内生产总值假设标签",
+          "description": "2024 年世界国内生产总值"
+        },
+        "ar": {
+          "name": "تسمية افتراض الناتج المحلي الإجمالي العالمي للخسارة بسبب تركز الثروة",
+          "description": "الناتج المحلي الإجمالي العالمي 2024"
+        }
+      }
     },
     {
       "name": "wealth concentration loss assumption world GDP hint",
       "description": "Trillion EUR as on the start page; the IMF states the 110'047 billion in US dollars {source:IMF World Economic Outlook 2024}",
       "from": "wealth concentration loss assumption world GDP",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Annahme Welt-BIP des Verlusts durch Vermögenskonzentration",
+          "description": "Billionen EUR wie auf der Startseite; der IWF gibt die 110'047 Milliarden in US-Dollar an {source:IWF-Weltwirtschaftsausblick 2024}"
+        },
+        "it": {
+          "name": "suggerimento dell'ipotesi PIL mondiale della perdita da concentrazione della ricchezza",
+          "description": "Mila miliardi di EUR come nella pagina iniziale; l'FMI indica i 110'047 miliardi in dollari statunitensi {source:FMI Prospettive dell'economia mondiale 2024}"
+        },
+        "fr": {
+          "name": "indication de l'hypothèse PIB mondial de la perte due à la concentration de la richesse",
+          "description": "Billions d'EUR comme sur la page d'accueil ; le FMI indique les 110'047 milliards en dollars américains {source:FMI Perspectives de l'économie mondiale 2024}"
+        },
+        "es": {
+          "name": "indicación del supuesto PIB mundial de la pérdida por concentración de la riqueza",
+          "description": "Billones de EUR como en la página de inicio; el FMI indica los 110 047 mil millones en dólares estadounidenses {source:FMI Perspectivas de la economía mundial 2024}"
+        },
+        "zh": {
+          "name": "财富集中损失世界国内生产总值假设提示",
+          "description": "万亿 EUR，与首页相同；国际货币基金组织以美元给出该数值，即 110,047 十亿美元 {source:国际货币基金组织《世界经济展望》2024}"
+        },
+        "ar": {
+          "name": "تلميح افتراض الناتج المحلي الإجمالي العالمي للخسارة بسبب تركز الثروة",
+          "description": "تريليون EUR كما في الصفحة الرئيسية؛ ويذكر صندوق النقد الدولي مبلغ 110,047 مليار بالدولار الأمريكي {source:صندوق النقد الدولي - آفاق الاقتصاد العالمي 2024}"
+        }
+      }
     },
     {
       "name": "wealth concentration loss columns",
       "from": "wealth concentration loss",
       "verb": "has a",
-      "to": "calculator result column"
+      "to": "calculator result column",
+      "translations": {
+        "de": {
+          "name": "Spalten des Verlusts durch Vermögenskonzentration"
+        },
+        "it": {
+          "name": "colonne della perdita da concentrazione della ricchezza"
+        },
+        "fr": {
+          "name": "colonnes de la perte due à la concentration de la richesse"
+        },
+        "es": {
+          "name": "columnas de la pérdida por concentración de la riqueza"
+        },
+        "zh": {
+          "name": "财富集中损失列"
+        },
+        "ar": {
+          "name": "أعمدة الخسارة بسبب تركز الثروة"
+        }
+      }
     },
     {
       "name": "wealth concentration loss columns label",
       "description": "Growth lost to the inequality",
       "from": "wealth concentration loss columns",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Spalten des Verlusts durch Vermögenskonzentration",
+          "description": "Durch die Ungleichheit verlorenes Wachstum"
+        },
+        "it": {
+          "name": "etichetta delle colonne della perdita da concentrazione della ricchezza",
+          "description": "Crescita persa a causa della disuguaglianza"
+        },
+        "fr": {
+          "name": "libellé des colonnes de la perte due à la concentration de la richesse",
+          "description": "Croissance perdue à cause de l'inégalité"
+        },
+        "es": {
+          "name": "etiqueta de las columnas de la pérdida por concentración de la riqueza",
+          "description": "Crecimiento perdido por la desigualdad"
+        },
+        "zh": {
+          "name": "财富集中损失列标签",
+          "description": "因不平等而损失的增长"
+        },
+        "ar": {
+          "name": "تسمية أعمدة الخسارة بسبب تركز الثروة",
+          "description": "النمو المفقود بسبب عدم المساواة"
+        }
+      }
     },
     {
       "name": "wealth concentration loss column world",
       "from": "wealth concentration loss columns",
       "verb": "has a",
-      "to": "world"
+      "to": "world",
+      "translations": {
+        "de": {
+          "name": "Spalte Welt des Verlusts durch Vermögenskonzentration"
+        },
+        "it": {
+          "name": "colonna mondo della perdita da concentrazione della ricchezza"
+        },
+        "fr": {
+          "name": "colonne monde de la perte due à la concentration de la richesse"
+        },
+        "es": {
+          "name": "columna mundo de la pérdida por concentración de la riqueza"
+        },
+        "zh": {
+          "name": "财富集中损失世界列"
+        },
+        "ar": {
+          "name": "عمود العالم للخسارة بسبب تركز الثروة"
+        }
+      }
     },
     {
       "name": "wealth concentration loss column world label",
       "description": "World",
       "from": "wealth concentration loss column world",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Spalte Welt des Verlusts durch Vermögenskonzentration",
+          "description": "Welt"
+        },
+        "it": {
+          "name": "etichetta della colonna mondo della perdita da concentrazione della ricchezza",
+          "description": "Mondo"
+        },
+        "fr": {
+          "name": "libellé de la colonne monde de la perte due à la concentration de la richesse",
+          "description": "Monde"
+        },
+        "es": {
+          "name": "etiqueta de la columna mundo de la pérdida por concentración de la riqueza",
+          "description": "Mundo"
+        },
+        "zh": {
+          "name": "财富集中损失世界列标签",
+          "description": "世界"
+        },
+        "ar": {
+          "name": "تسمية عمود العالم للخسارة بسبب تركز الثروة",
+          "description": "العالم"
+        }
+      }
     },
     {
       "name": "wealth concentration loss row groups",
       "from": "wealth concentration loss",
       "verb": "has a",
-      "to": "calculator row group"
+      "to": "calculator row group",
+      "translations": {
+        "de": {
+          "name": "Zeilengruppen des Verlusts durch Vermögenskonzentration"
+        },
+        "it": {
+          "name": "gruppi di righe della perdita da concentrazione della ricchezza"
+        },
+        "fr": {
+          "name": "groupes de lignes de la perte due à la concentration de la richesse"
+        },
+        "es": {
+          "name": "grupos de filas de la pérdida por concentración de la riqueza"
+        },
+        "zh": {
+          "name": "财富集中损失行组"
+        },
+        "ar": {
+          "name": "مجموعات صفوف الخسارة بسبب تركز الثروة"
+        }
+      }
     },
     {
       "name": "wealth concentration loss rows growth loss",
       "from": "wealth concentration loss row groups",
       "verb": "has a",
-      "to": "growth loss"
+      "to": "growth loss",
+      "translations": {
+        "de": {
+          "name": "Zeilen Wachstumsverlust des Verlusts durch Vermögenskonzentration"
+        },
+        "it": {
+          "name": "righe perdita di crescita della perdita da concentrazione della ricchezza"
+        },
+        "fr": {
+          "name": "lignes perte de croissance de la perte due à la concentration de la richesse"
+        },
+        "es": {
+          "name": "filas pérdida de crecimiento de la pérdida por concentración de la riqueza"
+        },
+        "zh": {
+          "name": "财富集中损失增长损失行"
+        },
+        "ar": {
+          "name": "صفوف خسارة النمو للخسارة بسبب تركز الثروة"
+        }
+      }
     },
     {
       "name": "wealth concentration loss rows growth loss label",
       "description": "Lower growth by the inequality",
       "from": "wealth concentration loss rows growth loss",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeilen Wachstumsverlust des Verlusts durch Vermögenskonzentration",
+          "description": "Geringeres Wachstum durch die Ungleichheit"
+        },
+        "it": {
+          "name": "etichetta delle righe perdita di crescita della perdita da concentrazione della ricchezza",
+          "description": "Crescita più bassa a causa della disuguaglianza"
+        },
+        "fr": {
+          "name": "libellé des lignes perte de croissance de la perte due à la concentration de la richesse",
+          "description": "Croissance plus faible due à l'inégalité"
+        },
+        "es": {
+          "name": "etiqueta de las filas pérdida de crecimiento de la pérdida por concentración de la riqueza",
+          "description": "Menor crecimiento por la desigualdad"
+        },
+        "zh": {
+          "name": "财富集中损失增长损失行标签",
+          "description": "不平等导致的增长放缓"
+        },
+        "ar": {
+          "name": "تسمية صفوف خسارة النمو للخسارة بسبب تركز الثروة",
+          "description": "انخفاض النمو بسبب عدم المساواة"
+        }
+      }
     },
     {
       "name": "wealth concentration loss row Gini excess",
       "from": "wealth concentration loss rows growth loss",
       "verb": "has a",
-      "to": "wealth concentration loss Gini excess"
+      "to": "wealth concentration loss Gini excess",
+      "translations": {
+        "de": {
+          "name": "Zeile Gini-Überschuss des Verlusts durch Vermögenskonzentration"
+        },
+        "it": {
+          "name": "riga eccesso di Gini della perdita da concentrazione della ricchezza"
+        },
+        "fr": {
+          "name": "ligne excès de Gini de la perte due à la concentration de la richesse"
+        },
+        "es": {
+          "name": "fila exceso de Gini de la pérdida por concentración de la riqueza"
+        },
+        "zh": {
+          "name": "财富集中损失基尼超额行"
+        },
+        "ar": {
+          "name": "صف فائض جيني للخسارة بسبب تركز الثروة"
+        }
+      }
     },
     {
       "name": "wealth concentration loss row Gini excess label",
       "description": "Gini points above the reference",
       "from": "wealth concentration loss row Gini excess",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile Gini-Überschuss des Verlusts durch Vermögenskonzentration",
+          "description": "Gini-Punkte über der Referenz"
+        },
+        "it": {
+          "name": "etichetta della riga eccesso di Gini della perdita da concentrazione della ricchezza",
+          "description": "Punti di Gini sopra il riferimento"
+        },
+        "fr": {
+          "name": "libellé de la ligne excès de Gini de la perte due à la concentration de la richesse",
+          "description": "Points de Gini au-dessus de la référence"
+        },
+        "es": {
+          "name": "etiqueta de la fila exceso de Gini de la pérdida por concentración de la riqueza",
+          "description": "Puntos de Gini por encima de la referencia"
+        },
+        "zh": {
+          "name": "财富集中损失基尼超额行标签",
+          "description": "高于参考值的基尼点数"
+        },
+        "ar": {
+          "name": "تسمية صف فائض جيني للخسارة بسبب تركز الثروة",
+          "description": "نقاط جيني فوق المرجع"
+        }
+      }
     },
     {
       "name": "wealth concentration loss row Gini excess hint",
       "description": "average Gini index minus the Gini index without growth loss",
       "from": "wealth concentration loss row Gini excess",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile Gini-Überschuss des Verlusts durch Vermögenskonzentration",
+          "description": "durchschnittlicher Gini-Index minus der Gini-Index ohne Wachstumsverlust"
+        },
+        "it": {
+          "name": "suggerimento della riga eccesso di Gini della perdita da concentrazione della ricchezza",
+          "description": "indice di Gini medio meno l'indice di Gini senza perdita di crescita"
+        },
+        "fr": {
+          "name": "indication de la ligne excès de Gini de la perte due à la concentration de la richesse",
+          "description": "indice de Gini moyen moins l'indice de Gini sans perte de croissance"
+        },
+        "es": {
+          "name": "indicación de la fila exceso de Gini de la pérdida por concentración de la riqueza",
+          "description": "índice de Gini medio menos el índice de Gini sin pérdida de crecimiento"
+        },
+        "zh": {
+          "name": "财富集中损失基尼超额行提示",
+          "description": "平均基尼指数减去无增长损失的基尼指数"
+        },
+        "ar": {
+          "name": "تلميح صف فائض جيني للخسارة بسبب تركز الثروة",
+          "description": "متوسط مؤشر جيني مطروحًا منه مؤشر جيني دون خسارة في النمو"
+        }
+      }
     },
     {
       "name": "wealth concentration loss row share",
       "from": "wealth concentration loss rows growth loss",
       "verb": "has a",
-      "to": "wealth concentration loss share"
+      "to": "wealth concentration loss share",
+      "translations": {
+        "de": {
+          "name": "Zeile Anteil des Verlusts durch Vermögenskonzentration"
+        },
+        "it": {
+          "name": "riga quota della perdita da concentrazione della ricchezza"
+        },
+        "fr": {
+          "name": "ligne quote-part de la perte due à la concentration de la richesse"
+        },
+        "es": {
+          "name": "fila cuota de la pérdida por concentración de la riqueza"
+        },
+        "zh": {
+          "name": "财富集中损失份额行"
+        },
+        "ar": {
+          "name": "صف الحصة للخسارة بسبب تركز الثروة"
+        }
+      }
     },
     {
       "name": "wealth concentration loss row share label",
       "description": "Loss in percent of the world GDP",
       "from": "wealth concentration loss row share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile Anteil des Verlusts durch Vermögenskonzentration",
+          "description": "Verlust in Prozent des Welt-BIP"
+        },
+        "it": {
+          "name": "etichetta della riga quota della perdita da concentrazione della ricchezza",
+          "description": "Perdita in percentuale del PIL mondiale"
+        },
+        "fr": {
+          "name": "libellé de la ligne quote-part de la perte due à la concentration de la richesse",
+          "description": "Perte en pourcentage du PIB mondial"
+        },
+        "es": {
+          "name": "etiqueta de la fila cuota de la pérdida por concentración de la riqueza",
+          "description": "Pérdida en porcentaje del PIB mundial"
+        },
+        "zh": {
+          "name": "财富集中损失份额行标签",
+          "description": "损失占世界国内生产总值的百分比"
+        },
+        "ar": {
+          "name": "تسمية صف الحصة للخسارة بسبب تركز الثروة",
+          "description": "الخسارة كنسبة مئوية من الناتج المحلي الإجمالي العالمي"
+        }
+      }
     },
     {
       "name": "wealth concentration loss row share hint",
       "description": "the growth lost per Gini point times the Gini points above the reference",
       "from": "wealth concentration loss row share",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile Anteil des Verlusts durch Vermögenskonzentration",
+          "description": "das verlorene Wachstum pro Gini-Punkt mal die Gini-Punkte über der Referenz"
+        },
+        "it": {
+          "name": "suggerimento della riga quota della perdita da concentrazione della ricchezza",
+          "description": "la crescita persa per punto di Gini per i punti di Gini sopra il riferimento"
+        },
+        "fr": {
+          "name": "indication de la ligne quote-part de la perte due à la concentration de la richesse",
+          "description": "la croissance perdue par point de Gini multipliée par les points de Gini au-dessus de la référence"
+        },
+        "es": {
+          "name": "indicación de la fila cuota de la pérdida por concentración de la riqueza",
+          "description": "el crecimiento perdido por punto de Gini por los puntos de Gini por encima de la referencia"
+        },
+        "zh": {
+          "name": "财富集中损失份额行提示",
+          "description": "每个基尼点损失的增长乘以高于参考值的基尼点数"
+        },
+        "ar": {
+          "name": "تلميح صف الحصة للخسارة بسبب تركز الثروة",
+          "description": "النمو المفقود لكل نقطة جيني مضروبًا في نقاط جيني فوق المرجع"
+        }
+      }
     },
     {
       "name": "wealth concentration loss row share order",
       "from": "wealth concentration loss row share",
       "verb": "is follower of",
-      "to": "wealth concentration loss row Gini excess"
+      "to": "wealth concentration loss row Gini excess",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeile Anteil des Verlusts durch Vermögenskonzentration"
+        },
+        "it": {
+          "name": "ordine della riga quota della perdita da concentrazione della ricchezza"
+        },
+        "fr": {
+          "name": "ordre de la ligne quote-part de la perte due à la concentration de la richesse"
+        },
+        "es": {
+          "name": "orden de la fila cuota de la pérdida por concentración de la riqueza"
+        },
+        "zh": {
+          "name": "财富集中损失份额行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صف الحصة للخسارة بسبب تركز الثروة"
+        }
+      }
     },
     {
       "name": "wealth concentration loss row per year",
       "from": "wealth concentration loss rows growth loss",
       "verb": "has a",
-      "to": "wealth concentration loss per year"
+      "to": "wealth concentration loss per year",
+      "translations": {
+        "de": {
+          "name": "Zeile pro Jahr des Verlusts durch Vermögenskonzentration"
+        },
+        "it": {
+          "name": "riga per anno della perdita da concentrazione della ricchezza"
+        },
+        "fr": {
+          "name": "ligne par an de la perte due à la concentration de la richesse"
+        },
+        "es": {
+          "name": "fila por año de la pérdida por concentración de la riqueza"
+        },
+        "zh": {
+          "name": "财富集中损失每年行"
+        },
+        "ar": {
+          "name": "الصف السنوي للخسارة بسبب تركز الثروة"
+        }
+      }
     },
     {
       "name": "wealth concentration loss row per year label",
       "description": "Potential loss per year",
       "from": "wealth concentration loss row per year",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile pro Jahr des Verlusts durch Vermögenskonzentration",
+          "description": "Potenzieller Verlust pro Jahr"
+        },
+        "it": {
+          "name": "etichetta della riga per anno della perdita da concentrazione della ricchezza",
+          "description": "Perdita potenziale all'anno"
+        },
+        "fr": {
+          "name": "libellé de la ligne par an de la perte due à la concentration de la richesse",
+          "description": "Perte potentielle par an"
+        },
+        "es": {
+          "name": "etiqueta de la fila por año de la pérdida por concentración de la riqueza",
+          "description": "Pérdida potencial por año"
+        },
+        "zh": {
+          "name": "财富集中损失每年行标签",
+          "description": "每年潜在损失"
+        },
+        "ar": {
+          "name": "تسمية الصف السنوي للخسارة بسبب تركز الثروة",
+          "description": "الخسارة المحتملة سنويًا"
+        }
+      }
     },
     {
       "name": "wealth concentration loss row per year hint",
       "description": "trillion EUR: the world GDP times the loss share; with the default inputs 1.21 = 110.05 times 1.1 %, the number of the wealth concentration row of the start page",
       "from": "wealth concentration loss row per year",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile pro Jahr des Verlusts durch Vermögenskonzentration",
+          "description": "Billionen EUR: das Welt-BIP mal der Verlustanteil; mit den Standardeingaben 1,21 = 110,05 mal 1,1 %, die Zahl der Zeile Vermögenskonzentration der Startseite"
+        },
+        "it": {
+          "name": "suggerimento della riga per anno della perdita da concentrazione della ricchezza",
+          "description": "mila miliardi di EUR: il PIL mondiale per la quota di perdita; con gli input predefiniti 1,21 = 110,05 per 1,1 %, il numero della riga concentrazione della ricchezza della pagina iniziale"
+        },
+        "fr": {
+          "name": "indication de la ligne par an de la perte due à la concentration de la richesse",
+          "description": "billions d'EUR : le PIB mondial multiplié par la quote-part de perte ; avec les saisies par défaut 1,21 = 110,05 fois 1,1 %, le nombre de la ligne concentration de la richesse de la page d'accueil"
+        },
+        "es": {
+          "name": "indicación de la fila por año de la pérdida por concentración de la riqueza",
+          "description": "billones de EUR: el PIB mundial por la cuota de pérdida; con las entradas predeterminadas 1,21 = 110,05 por 1,1 %, la cifra de la fila concentración de la riqueza de la página de inicio"
+        },
+        "zh": {
+          "name": "财富集中损失每年行提示",
+          "description": "万亿 EUR：世界国内生产总值乘以损失份额；按默认输入为 1.21 = 110.05 乘以 1.1%，即首页财富集中一行的数字"
+        },
+        "ar": {
+          "name": "تلميح الصف السنوي للخسارة بسبب تركز الثروة",
+          "description": "تريليون EUR: الناتج المحلي الإجمالي العالمي مضروبًا في حصة الخسارة؛ وبالمدخلات الافتراضية 1.21 = 110.05 مضروبًا في 1.1 %، وهو رقم صف تركز الثروة في الصفحة الرئيسية"
+        }
+      }
     },
     {
       "name": "wealth concentration loss row per year highlight",
       "from": "wealth concentration loss row per year",
       "verb": "has a",
-      "to": "calculator highlight"
+      "to": "calculator highlight",
+      "translations": {
+        "de": {
+          "name": "Hervorhebung der Zeile pro Jahr des Verlusts durch Vermögenskonzentration"
+        },
+        "it": {
+          "name": "evidenziazione della riga per anno della perdita da concentrazione della ricchezza"
+        },
+        "fr": {
+          "name": "mise en évidence de la ligne par an de la perte due à la concentration de la richesse"
+        },
+        "es": {
+          "name": "resaltado de la fila por año de la pérdida por concentración de la riqueza"
+        },
+        "zh": {
+          "name": "财富集中损失每年行突出显示"
+        },
+        "ar": {
+          "name": "إبراز الصف السنوي للخسارة بسبب تركز الثروة"
+        }
+      }
     },
     {
       "name": "wealth concentration loss row per year order",
       "from": "wealth concentration loss row per year",
       "verb": "is follower of",
-      "to": "wealth concentration loss row share"
+      "to": "wealth concentration loss row share",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeile pro Jahr des Verlusts durch Vermögenskonzentration"
+        },
+        "it": {
+          "name": "ordine della riga per anno della perdita da concentrazione della ricchezza"
+        },
+        "fr": {
+          "name": "ordre de la ligne par an de la perte due à la concentration de la richesse"
+        },
+        "es": {
+          "name": "orden de la fila por año de la pérdida por concentración de la riqueza"
+        },
+        "zh": {
+          "name": "财富集中损失每年行顺序"
+        },
+        "ar": {
+          "name": "ترتيب الصف السنوي للخسارة بسبب تركز الثروة"
+        }
+      }
     },
     {
       "name": "wealth concentration loss detail tables",
       "from": "wealth concentration loss",
       "verb": "has a",
-      "to": "calculator detail table"
+      "to": "calculator detail table",
+      "translations": {
+        "de": {
+          "name": "Detailtabellen des Verlusts durch Vermögenskonzentration"
+        },
+        "it": {
+          "name": "tabelle di dettaglio della perdita da concentrazione della ricchezza"
+        },
+        "fr": {
+          "name": "tableaux de détail de la perte due à la concentration de la richesse"
+        },
+        "es": {
+          "name": "tablas de detalle de la pérdida por concentración de la riqueza"
+        },
+        "zh": {
+          "name": "财富集中损失明细表"
+        },
+        "ar": {
+          "name": "جداول التفاصيل للخسارة بسبب تركز الثروة"
+        }
+      }
     },
     {
       "name": "wealth concentration loss detail tables label",
       "description": "Notes and sources",
       "from": "wealth concentration loss detail tables",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Detailtabellen des Verlusts durch Vermögenskonzentration",
+          "description": "Anmerkungen und Quellen"
+        },
+        "it": {
+          "name": "etichetta delle tabelle di dettaglio della perdita da concentrazione della ricchezza",
+          "description": "Note e fonti"
+        },
+        "fr": {
+          "name": "libellé des tableaux de détail de la perte due à la concentration de la richesse",
+          "description": "Notes et sources"
+        },
+        "es": {
+          "name": "etiqueta de las tablas de detalle de la pérdida por concentración de la riqueza",
+          "description": "Notas y fuentes"
+        },
+        "zh": {
+          "name": "财富集中损失明细表标签",
+          "description": "注释和来源"
+        },
+        "ar": {
+          "name": "تسمية جداول التفاصيل للخسارة بسبب تركز الثروة",
+          "description": "ملاحظات ومصادر"
+        }
+      }
     },
     {
       "name": "wealth concentration loss notes",
       "from": "wealth concentration loss",
       "verb": "has a",
-      "to": "calculator note"
+      "to": "calculator note",
+      "translations": {
+        "de": {
+          "name": "Anmerkungen des Verlusts durch Vermögenskonzentration"
+        },
+        "it": {
+          "name": "note della perdita da concentrazione della ricchezza"
+        },
+        "fr": {
+          "name": "notes de la perte due à la concentration de la richesse"
+        },
+        "es": {
+          "name": "notas de la pérdida por concentración de la riqueza"
+        },
+        "zh": {
+          "name": "财富集中损失注释"
+        },
+        "ar": {
+          "name": "ملاحظات الخسارة بسبب تركز الثروة"
+        }
+      }
     },
     {
       "name": "wealth concentration loss notes label",
       "description": "Notes",
       "from": "wealth concentration loss notes",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkungen des Verlusts durch Vermögenskonzentration",
+          "description": "Anmerkungen"
+        },
+        "it": {
+          "name": "etichetta delle note della perdita da concentrazione della ricchezza",
+          "description": "Note"
+        },
+        "fr": {
+          "name": "libellé des notes de la perte due à la concentration de la richesse",
+          "description": "Notes"
+        },
+        "es": {
+          "name": "etiqueta de las notas de la pérdida por concentración de la riqueza",
+          "description": "Notas"
+        },
+        "zh": {
+          "name": "财富集中损失注释标签",
+          "description": "注释"
+        },
+        "ar": {
+          "name": "تسمية ملاحظات الخسارة بسبب تركز الثروة",
+          "description": "ملاحظات"
+        }
+      }
     },
     {
       "name": "wealth concentration loss note estimates",
       "description": "The growth lost per Gini point differs between the studies: 0.1 percentage points per year in a panel of rich and poor countries {source:Ostry, Berg & Tsangarides (2014)} and about 0.12 in the OECD countries, where the rise of the inequality 1985-2005 cost between 6 and 10 percentage points of the cumulative growth 1990-2010 {source:OECD (2014) Focus on Inequality and Growth}. The OECD finds no evidence that the pulling away of the high incomes harms the growth; the loss comes from the gap between the low incomes and the rest. The 1.1 % of the world GDP of the start page use the reference of 27, which lies between the cautious reference of 30 and the low inequality of the most equal countries.",
       "from": "wealth concentration loss notes",
       "verb": "has a",
-      "to": "growth loss"
+      "to": "growth loss",
+      "translations": {
+        "de": {
+          "name": "Anmerkung Schätzungen des Verlusts durch Vermögenskonzentration",
+          "description": "Das verlorene Wachstum pro Gini-Punkt unterscheidet sich zwischen den Studien: 0,1 Prozentpunkte pro Jahr in einem Panel reicher und armer Länder {source:Ostry, Berg & Tsangarides (2014)} und etwa 0,12 in den OECD-Ländern, wo der Anstieg der Ungleichheit 1985-2005 zwischen 6 und 10 Prozentpunkte des kumulierten Wachstums 1990-2010 kostete {source:OECD (2014) Focus on Inequality and Growth}. Die OECD findet keinen Beleg dafür, dass das Davonziehen der hohen Einkommen dem Wachstum schadet; der Verlust kommt von der Lücke zwischen den niedrigen Einkommen und dem Rest. Die 1,1 % des Welt-BIP der Startseite verwenden die Referenz von 27, die zwischen der vorsichtigen Referenz von 30 und der geringen Ungleichheit der egalitärsten Länder liegt."
+        },
+        "it": {
+          "name": "nota stime della perdita da concentrazione della ricchezza",
+          "description": "La crescita persa per punto di Gini varia tra gli studi: 0,1 punti percentuali all'anno in un panel di paesi ricchi e poveri {source:Ostry, Berg & Tsangarides (2014)} e circa 0,12 nei paesi OCSE, dove l'aumento della disuguaglianza 1985-2005 è costato tra 6 e 10 punti percentuali della crescita cumulata 1990-2010 {source:OECD (2014) Focus on Inequality and Growth}. L'OCSE non trova prove che il distacco dei redditi alti danneggi la crescita; la perdita deriva dal divario tra i redditi bassi e il resto. L'1,1 % del PIL mondiale della pagina iniziale usa il riferimento di 27, che si colloca tra il riferimento prudente di 30 e la bassa disuguaglianza dei paesi più egualitari."
+        },
+        "fr": {
+          "name": "note estimations de la perte due à la concentration de la richesse",
+          "description": "La croissance perdue par point de Gini diffère selon les études : 0,1 point de pourcentage par an dans un panel de pays riches et pauvres {source:Ostry, Berg & Tsangarides (2014)} et environ 0,12 dans les pays de l'OCDE, où la hausse de l'inégalité 1985-2005 a coûté entre 6 et 10 points de pourcentage de la croissance cumulée 1990-2010 {source:OECD (2014) Focus on Inequality and Growth}. L'OCDE ne trouve aucune preuve que l'envolée des hauts revenus nuise à la croissance ; la perte vient de l'écart entre les bas revenus et le reste. Les 1,1 % du PIB mondial de la page d'accueil utilisent la référence de 27, qui se situe entre la référence prudente de 30 et la faible inégalité des pays les plus égalitaires."
+        },
+        "es": {
+          "name": "nota estimaciones de la pérdida por concentración de la riqueza",
+          "description": "El crecimiento perdido por punto de Gini difiere entre los estudios: 0,1 puntos porcentuales por año en un panel de países ricos y pobres {source:Ostry, Berg & Tsangarides (2014)} y alrededor de 0,12 en los países de la OCDE, donde el aumento de la desigualdad 1985-2005 costó entre 6 y 10 puntos porcentuales del crecimiento acumulado 1990-2010 {source:OECD (2014) Focus on Inequality and Growth}. La OCDE no encuentra evidencia de que el despegue de los ingresos altos perjudique el crecimiento; la pérdida proviene de la brecha entre los ingresos bajos y el resto. El 1,1 % del PIB mundial de la página de inicio usa la referencia de 27, que se sitúa entre la referencia prudente de 30 y la baja desigualdad de los países más igualitarios."
+        },
+        "zh": {
+          "name": "财富集中损失估算注释",
+          "description": "各项研究得出的每个基尼点损失的增长不同：在富国和穷国的面板中为每年 0.1 个百分点 {source:Ostry, Berg & Tsangarides (2014)}，在经合组织国家约为 0.12，1985-2005 年不平等的加剧使这些国家 1990-2010 年的累计增长损失了 6 至 10 个百分点 {source:OECD (2014) Focus on Inequality and Growth}。经合组织没有发现高收入群体拉开差距会损害增长的证据；损失来自低收入群体与其他人之间的差距。首页的世界国内生产总值的 1.1% 采用 27 作为参考值，它介于谨慎的参考值 30 与最平等国家的低不平等水平之间。"
+        },
+        "ar": {
+          "name": "ملاحظة التقديرات للخسارة بسبب تركز الثروة",
+          "description": "يختلف النمو المفقود لكل نقطة جيني بين الدراسات: 0.1 نقطة مئوية سنويًا في عينة من البلدان الغنية والفقيرة {source:Ostry, Berg & Tsangarides (2014)} ونحو 0.12 في بلدان منظمة التعاون الاقتصادي والتنمية، حيث كلّف ارتفاع عدم المساواة في الفترة 1985-2005 ما بين 6 و10 نقاط مئوية من النمو التراكمي في الفترة 1990-2010 {source:OECD (2014) Focus on Inequality and Growth}. ولا تجد منظمة التعاون الاقتصادي والتنمية دليلًا على أن ابتعاد الدخول المرتفعة عن البقية يضر بالنمو؛ فالخسارة تأتي من الفجوة بين الدخول المنخفضة والبقية. وتستخدم نسبة 1.1 % من الناتج المحلي الإجمالي العالمي في الصفحة الرئيسية المرجعَ 27، الذي يقع بين المرجع الحذر 30 وعدم المساواة المنخفض في أكثر البلدان مساواة."
+        }
+      }
     },
     {
       "name": "wealth concentration loss note estimates label",
       "description": "Why the estimates differ",
       "from": "wealth concentration loss note estimates",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkung Schätzungen des Verlusts durch Vermögenskonzentration",
+          "description": "Warum die Schätzungen abweichen"
+        },
+        "it": {
+          "name": "etichetta della nota stime della perdita da concentrazione della ricchezza",
+          "description": "Perché le stime differiscono"
+        },
+        "fr": {
+          "name": "libellé de la note estimations de la perte due à la concentration de la richesse",
+          "description": "Pourquoi les estimations diffèrent"
+        },
+        "es": {
+          "name": "etiqueta de la nota estimaciones de la pérdida por concentración de la riqueza",
+          "description": "Por qué difieren las estimaciones"
+        },
+        "zh": {
+          "name": "财富集中损失估算注释标签",
+          "description": "为何估算结果不同"
+        },
+        "ar": {
+          "name": "تسمية ملاحظة التقديرات للخسارة بسبب تركز الثروة",
+          "description": "لماذا تختلف التقديرات"
+        }
+      }
     },
     {
       "name": "wealth concentration loss note model limits",
       "description": "the income Gini stands for the wealth concentration, which is much higher than the income inequality; the unweighted average of the countries stands for the world and ignores the inequality between the countries; one linear growth loss per Gini point for all countries and all levels of inequality; the loss counts the growth lost in one year only and not the gap that the lower growth leaves over the years; no tax evasion, no political capture, no lower mobility and no excess mortality (see the reasons of wealth concentration); the world GDP of 2024, which the IMF states in US dollars, is used as EUR like on the start page",
       "from": "wealth concentration loss notes",
       "verb": "has a",
-      "to": "model limits"
+      "to": "model limits",
+      "translations": {
+        "de": {
+          "name": "Anmerkung Grenzen des Modells des Verlusts durch Vermögenskonzentration",
+          "description": "der Einkommens-Gini steht für die Vermögenskonzentration, die viel höher ist als die Einkommensungleichheit; der ungewichtete Durchschnitt der Länder steht für die Welt und lässt die Ungleichheit zwischen den Ländern außer Acht; ein linearer Wachstumsverlust pro Gini-Punkt für alle Länder und alle Ungleichheitsniveaus; der Verlust zählt nur das in einem Jahr verlorene Wachstum und nicht die Lücke, die das geringere Wachstum über die Jahre hinterlässt; keine Steuerhinterziehung, keine politische Vereinnahmung, keine geringere Mobilität und keine Übersterblichkeit (siehe die Ursachen der Vermögenskonzentration); das Welt-BIP von 2024, das der IWF in US-Dollar angibt, wird wie auf der Startseite als EUR verwendet"
+        },
+        "it": {
+          "name": "nota limiti del modello della perdita da concentrazione della ricchezza",
+          "description": "il Gini del reddito sta per la concentrazione della ricchezza, che è molto più alta della disuguaglianza di reddito; la media non ponderata dei paesi sta per il mondo e ignora la disuguaglianza tra i paesi; una sola perdita di crescita lineare per punto di Gini per tutti i paesi e tutti i livelli di disuguaglianza; la perdita conta solo la crescita persa in un anno e non il divario che la crescita più bassa lascia nel corso degli anni; nessuna evasione fiscale, nessuna cattura politica, nessuna mobilità ridotta e nessuna mortalità in eccesso (vedi i motivi della concentrazione della ricchezza); il PIL mondiale del 2024, che l'FMI indica in dollari statunitensi, è usato come EUR come nella pagina iniziale"
+        },
+        "fr": {
+          "name": "note limites du modèle de la perte due à la concentration de la richesse",
+          "description": "le Gini des revenus représente la concentration de la richesse, qui est bien plus élevée que l'inégalité de revenu ; la moyenne non pondérée des pays représente le monde et ignore l'inégalité entre les pays ; une seule perte de croissance linéaire par point de Gini pour tous les pays et tous les niveaux d'inégalité ; la perte ne compte que la croissance perdue en une année et non l'écart que la croissance plus faible laisse au fil des années ; pas d'évasion fiscale, pas de capture politique, pas de mobilité réduite et pas de surmortalité (voir les raisons de la concentration de la richesse) ; le PIB mondial de 2024, que le FMI indique en dollars américains, est utilisé comme EUR comme sur la page d'accueil"
+        },
+        "es": {
+          "name": "nota límites del modelo de la pérdida por concentración de la riqueza",
+          "description": "el Gini de ingresos representa la concentración de la riqueza, que es mucho mayor que la desigualdad de ingresos; la media no ponderada de los países representa el mundo e ignora la desigualdad entre los países; una sola pérdida de crecimiento lineal por punto de Gini para todos los países y todos los niveles de desigualdad; la pérdida cuenta solo el crecimiento perdido en un año y no la brecha que el menor crecimiento deja a lo largo de los años; sin evasión fiscal, sin captura política, sin menor movilidad y sin exceso de mortalidad (véanse los motivos de la concentración de la riqueza); el PIB mundial de 2024, que el FMI indica en dólares estadounidenses, se usa como EUR como en la página de inicio"
+        },
+        "zh": {
+          "name": "财富集中损失模型局限注释",
+          "description": "收入基尼系数代表财富集中，而财富集中远高于收入不平等；各国的未加权平均值代表世界，忽略了国家之间的不平等；所有国家和所有不平等水平采用同一个每基尼点的线性增长损失；损失只计算一年内损失的增长，不计较低增长多年来留下的差距；不含逃税、政治俘获、流动性下降和超额死亡（见财富集中成因）；国际货币基金组织以美元列出的 2024 年世界国内生产总值，与首页一样按 EUR 使用"
+        },
+        "ar": {
+          "name": "ملاحظة حدود النموذج للخسارة بسبب تركز الثروة",
+          "description": "يمثل معامل جيني للدخل تركز الثروة، وهو أعلى بكثير من عدم المساواة في الدخل؛ ويمثل المتوسط غير المرجّح للبلدان العالمَ ويتجاهل عدم المساواة بين البلدان؛ خسارة نمو خطية واحدة لكل نقطة جيني لجميع البلدان وجميع مستويات عدم المساواة؛ ولا تحسب الخسارة إلا النمو المفقود في سنة واحدة وليس الفجوة التي يتركها النمو الأدنى على مر السنين؛ لا تهرب ضريبي ولا استحواذ سياسي ولا تراجع في الحراك ولا وفيات زائدة (انظر مسببات تركز الثروة)؛ ويُستخدم الناتج المحلي الإجمالي العالمي لعام 2024، الذي يذكره صندوق النقد الدولي بالدولار الأمريكي، بوحدة EUR كما في الصفحة الرئيسية"
+        }
+      }
     },
     {
       "name": "wealth concentration loss note model limits label",
       "description": "Model limits",
       "from": "wealth concentration loss note model limits",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkung Grenzen des Modells des Verlusts durch Vermögenskonzentration",
+          "description": "Grenzen des Modells"
+        },
+        "it": {
+          "name": "etichetta della nota limiti del modello della perdita da concentrazione della ricchezza",
+          "description": "Limiti del modello"
+        },
+        "fr": {
+          "name": "libellé de la note limites du modèle de la perte due à la concentration de la richesse",
+          "description": "Limites du modèle"
+        },
+        "es": {
+          "name": "etiqueta de la nota límites del modelo de la pérdida por concentración de la riqueza",
+          "description": "Límites del modelo"
+        },
+        "zh": {
+          "name": "财富集中损失模型局限注释标签",
+          "description": "模型局限"
+        },
+        "ar": {
+          "name": "تسمية ملاحظة حدود النموذج للخسارة بسبب تركز الثروة",
+          "description": "حدود النموذج"
+        }
+      }
     },
     {
       "name": "wealth concentration loss note model limits order",
       "from": "wealth concentration loss note model limits",
       "verb": "is follower of",
-      "to": "wealth concentration loss note estimates"
+      "to": "wealth concentration loss note estimates",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Anmerkung Grenzen des Modells des Verlusts durch Vermögenskonzentration"
+        },
+        "it": {
+          "name": "ordine della nota limiti del modello della perdita da concentrazione della ricchezza"
+        },
+        "fr": {
+          "name": "ordre de la note limites du modèle de la perte due à la concentration de la richesse"
+        },
+        "es": {
+          "name": "orden de la nota límites del modelo de la pérdida por concentración de la riqueza"
+        },
+        "zh": {
+          "name": "财富集中损失模型局限注释顺序"
+        },
+        "ar": {
+          "name": "ترتيب ملاحظة حدود النموذج للخسارة بسبب تركز الثروة"
+        }
+      }
     }
   ],
   "formulas": [
@@ -773,7 +2249,33 @@
       "assigned": [
         "wealth concentration loss Gini coefficient",
         "wealth concentration loss reference Gini coefficient"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für den Gini-Überschuss des Verlusts durch Vermögenskonzentration",
+          "description": "die Gini-Punkte der Ungleichheit über dem Referenzniveau: der durchschnittliche Gini-Index minus der Gini-Index ohne Wachstumsverlust; nie unter null"
+        },
+        "it": {
+          "name": "formula dell'eccesso di Gini della perdita da concentrazione della ricchezza",
+          "description": "i punti di Gini della disuguaglianza sopra il livello di riferimento: l'indice di Gini medio meno l'indice di Gini senza perdita di crescita; mai sotto zero"
+        },
+        "fr": {
+          "name": "formule de l'excès de Gini de la perte due à la concentration de la richesse",
+          "description": "les points de Gini de l'inégalité au-dessus du niveau de référence : l'indice de Gini moyen moins l'indice de Gini sans perte de croissance ; jamais en dessous de zéro"
+        },
+        "es": {
+          "name": "fórmula del exceso de Gini de la pérdida por concentración de la riqueza",
+          "description": "los puntos de Gini de la desigualdad por encima del nivel de referencia: el índice de Gini medio menos el índice de Gini sin pérdida de crecimiento; nunca por debajo de cero"
+        },
+        "zh": {
+          "name": "财富集中损失基尼超额公式",
+          "description": "不平等高于参考水平的基尼点数：平均基尼指数减去无增长损失的基尼指数；不低于零"
+        },
+        "ar": {
+          "name": "صيغة فائض جيني للخسارة بسبب تركز الثروة",
+          "description": "نقاط جيني لعدم المساواة فوق المستوى المرجعي: متوسط مؤشر جيني مطروحًا منه مؤشر جيني دون خسارة في النمو؛ ولا تقل أبدًا عن الصفر"
+        }
+      }
     },
     {
       "name": "wealth concentration loss share formula",
@@ -781,13 +2283,65 @@
       "expression": "\"wealth concentration loss share\",\"percent\" = \"wealth concentration loss growth drag\" * \"wealth concentration loss Gini excess\"",
       "assigned": [
         "wealth concentration loss growth drag"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für den Anteil des Verlusts durch Vermögenskonzentration",
+          "description": "das verlorene Wachstum pro Gini-Punkt mal die Gini-Punkte über der Referenz ergibt den Anteil des BIP, den ein Jahr mit geringerem Wachstum nicht schafft"
+        },
+        "it": {
+          "name": "formula della quota della perdita da concentrazione della ricchezza",
+          "description": "la crescita persa per punto di Gini per i punti di Gini sopra il riferimento dà la quota del PIL che un anno di crescita più bassa non crea"
+        },
+        "fr": {
+          "name": "formule de la quote-part de la perte due à la concentration de la richesse",
+          "description": "la croissance perdue par point de Gini multipliée par les points de Gini au-dessus de la référence donne la part du PIB qu'une année de croissance plus faible ne crée pas"
+        },
+        "es": {
+          "name": "fórmula de la cuota de la pérdida por concentración de la riqueza",
+          "description": "el crecimiento perdido por punto de Gini por los puntos de Gini por encima de la referencia da la cuota del PIB que un año de menor crecimiento no crea"
+        },
+        "zh": {
+          "name": "财富集中损失份额公式",
+          "description": "每个基尼点损失的增长乘以高于参考值的基尼点数，得出一年较低增长所未能创造的国内生产总值份额"
+        },
+        "ar": {
+          "name": "صيغة حصة الخسارة بسبب تركز الثروة",
+          "description": "النمو المفقود لكل نقطة جيني مضروبًا في نقاط جيني فوق المرجع يعطي حصة الناتج المحلي الإجمالي التي لا تُنشئها سنة واحدة من النمو الأدنى"
+        }
+      }
     },
     {
       "name": "wealth concentration loss per year formula",
       "description": "the loss share times the world GDP gives the potential loss of wealth concentration per year",
       "expression": "\"wealth concentration loss per year\",\"trillion\",\"EUR\" = \"world GDP\" * \"wealth concentration loss share\"",
-      "assigned_word": "wealth concentration loss share"
+      "assigned_word": "wealth concentration loss share",
+      "translations": {
+        "de": {
+          "name": "Formel für den Verlust durch Vermögenskonzentration pro Jahr",
+          "description": "der Verlustanteil mal das Welt-BIP ergibt den potenziellen Verlust durch Vermögenskonzentration pro Jahr"
+        },
+        "it": {
+          "name": "formula della perdita da concentrazione della ricchezza all'anno",
+          "description": "la quota di perdita per il PIL mondiale dà la perdita potenziale da concentrazione della ricchezza all'anno"
+        },
+        "fr": {
+          "name": "formule de la perte due à la concentration de la richesse par an",
+          "description": "la quote-part de perte multipliée par le PIB mondial donne la perte potentielle due à la concentration de la richesse par an"
+        },
+        "es": {
+          "name": "fórmula de la pérdida por concentración de la riqueza por año",
+          "description": "la cuota de pérdida por el PIB mundial da la pérdida potencial por concentración de la riqueza por año"
+        },
+        "zh": {
+          "name": "财富集中每年损失公式",
+          "description": "损失份额乘以世界国内生产总值，得出财富集中每年造成的潜在损失"
+        },
+        "ar": {
+          "name": "صيغة الخسارة السنوية بسبب تركز الثروة",
+          "description": "حصة الخسارة مضروبة في الناتج المحلي الإجمالي العالمي تعطي الخسارة المحتملة بسبب تركز الثروة سنويًا"
+        }
+      }
     }
   ],
   "sources": [
@@ -804,7 +2358,33 @@
     {
       "name": "Lakner, Cuesta, Negre & Silwal (2016) World Bank blog",
       "description": "Lakner, C., Cuesta, J., Negre, M., Silwal, A. (2016): Inequality in the typical country in the last 25 years: a strong increase followed by a recent decline. World Bank blog Let's Talk Development, 17 October 2016, based on the Poverty and Shared Prosperity 2016 report: the unweighted average Gini index of all countries increased during the 1990s by around 5 points, from 36 in 1988 to 41 ten years later, and declined thereafter, reaching 38 in 2013; the population-weighted average also rose sharply between 1988 and 1998 and remains at a higher level than 25 years ago.",
-      "url": "https://blogs.worldbank.org/en/developmenttalk/inequality-typical-country-last-25-years-strong-increase-followed-recent-decline"
+      "url": "https://blogs.worldbank.org/en/developmenttalk/inequality-typical-country-last-25-years-strong-increase-followed-recent-decline",
+      "translations": {
+        "de": {
+          "name": "Lakner, Cuesta, Negre & Silwal (2016) World Bank blog",
+          "description": "Lakner, C., Cuesta, J., Negre, M., Silwal, A. (2016): Inequality in the typical country in the last 25 years: a strong increase followed by a recent decline. World Bank blog Let's Talk Development, 17. Oktober 2016, auf der Grundlage des Berichts Poverty and Shared Prosperity 2016: Der ungewichtete durchschnittliche Gini-Index aller Länder stieg in den 1990er-Jahren um rund 5 Punkte, von 36 im Jahr 1988 auf 41 zehn Jahre später, und sank danach auf 38 im Jahr 2013; auch der bevölkerungsgewichtete Durchschnitt stieg zwischen 1988 und 1998 stark an und liegt weiterhin höher als vor 25 Jahren."
+        },
+        "it": {
+          "name": "Lakner, Cuesta, Negre & Silwal (2016) World Bank blog",
+          "description": "Lakner, C., Cuesta, J., Negre, M., Silwal, A. (2016): Inequality in the typical country in the last 25 years: a strong increase followed by a recent decline. World Bank blog Let's Talk Development, 17 ottobre 2016, sulla base del rapporto Poverty and Shared Prosperity 2016: l'indice di Gini medio non ponderato di tutti i paesi è aumentato negli anni '90 di circa 5 punti, da 36 nel 1988 a 41 dieci anni dopo, ed è poi diminuito, raggiungendo 38 nel 2013; anche la media ponderata per la popolazione è aumentata nettamente tra il 1988 e il 1998 e resta a un livello più alto di 25 anni fa."
+        },
+        "fr": {
+          "name": "Lakner, Cuesta, Negre & Silwal (2016) World Bank blog",
+          "description": "Lakner, C., Cuesta, J., Negre, M., Silwal, A. (2016) : Inequality in the typical country in the last 25 years: a strong increase followed by a recent decline. World Bank blog Let's Talk Development, 17 octobre 2016, sur la base du rapport Poverty and Shared Prosperity 2016 : l'indice de Gini moyen non pondéré de tous les pays a augmenté d'environ 5 points au cours des années 1990, de 36 en 1988 à 41 dix ans plus tard, puis a diminué pour atteindre 38 en 2013 ; la moyenne pondérée par la population a également fortement augmenté entre 1988 et 1998 et reste à un niveau plus élevé qu'il y a 25 ans."
+        },
+        "es": {
+          "name": "Lakner, Cuesta, Negre & Silwal (2016) World Bank blog",
+          "description": "Lakner, C., Cuesta, J., Negre, M., Silwal, A. (2016): Inequality in the typical country in the last 25 years: a strong increase followed by a recent decline. World Bank blog Let's Talk Development, 17 de octubre de 2016, basado en el informe Poverty and Shared Prosperity 2016: el índice de Gini medio no ponderado de todos los países aumentó durante la década de 1990 en unos 5 puntos, de 36 en 1988 a 41 diez años después, y disminuyó a continuación hasta alcanzar 38 en 2013; la media ponderada por la población también aumentó fuertemente entre 1988 y 1998 y se mantiene en un nivel más alto que hace 25 años."
+        },
+        "zh": {
+          "name": "Lakner, Cuesta, Negre & Silwal (2016) World Bank blog",
+          "description": "Lakner, C., Cuesta, J., Negre, M., Silwal, A. (2016)：Inequality in the typical country in the last 25 years: a strong increase followed by a recent decline. World Bank blog Let's Talk Development，2016 年 10 月 17 日，基于 Poverty and Shared Prosperity 2016 报告：所有国家的未加权平均基尼指数在 20 世纪 90 年代上升了约 5 个点，从 1988 年的 36 升至十年后的 41，此后回落，2013 年降至 38；按人口加权的平均值在 1988 年至 1998 年间也大幅上升，目前仍高于 25 年前的水平。"
+        },
+        "ar": {
+          "name": "Lakner, Cuesta, Negre & Silwal (2016) World Bank blog",
+          "description": "Lakner, C., Cuesta, J., Negre, M., Silwal, A. (2016): Inequality in the typical country in the last 25 years: a strong increase followed by a recent decline. World Bank blog Let's Talk Development، 17 أكتوبر 2016، استنادًا إلى تقرير Poverty and Shared Prosperity 2016: ارتفع متوسط مؤشر جيني غير المرجّح لجميع البلدان خلال التسعينيات بنحو 5 نقاط، من 36 في 1988 إلى 41 بعد عشر سنوات، ثم انخفض بعد ذلك ليبلغ 38 في 2013؛ كما ارتفع المتوسط المرجّح بعدد السكان ارتفاعًا حادًا بين 1988 و1998 ولا يزال عند مستوى أعلى مما كان عليه قبل 25 عامًا."
+        }
+      }
     },
     {
       "name": "Kondo et al. (2009)",
@@ -815,7 +2395,33 @@
       "name": "Grigoli & Robles (2017)",
       "description": "Grigoli, F., Robles, A. (2017): Inequality Overhang. IMF Working Paper WP/17/76. Above a net Gini of about 27 more inequality lowers the real GDP per capita, below it the effect can be positive; the paper states the threshold of a level relationship and no growth loss per Gini point.",
       "doi": "10.5089/9781475589634.001",
-      "url": "https://www.imf.org/en/publications/wp/issues/2017/03/28/inequality-overhang-44774"
+      "url": "https://www.imf.org/en/publications/wp/issues/2017/03/28/inequality-overhang-44774",
+      "translations": {
+        "de": {
+          "name": "Grigoli & Robles (2017)",
+          "description": "Grigoli, F., Robles, A. (2017): Inequality Overhang. IMF Working Paper WP/17/76. Oberhalb eines Netto-Gini von etwa 27 senkt mehr Ungleichheit das reale BIP pro Kopf, darunter kann der Effekt positiv sein; das Papier nennt die Schwelle einer Niveaubeziehung und keinen Wachstumsverlust pro Gini-Punkt."
+        },
+        "it": {
+          "name": "Grigoli & Robles (2017)",
+          "description": "Grigoli, F., Robles, A. (2017): Inequality Overhang. IMF Working Paper WP/17/76. Al di sopra di un Gini netto di circa 27 una maggiore disuguaglianza riduce il PIL reale pro capite, al di sotto l'effetto può essere positivo; lo studio indica la soglia di una relazione di livello e nessuna perdita di crescita per punto di Gini."
+        },
+        "fr": {
+          "name": "Grigoli & Robles (2017)",
+          "description": "Grigoli, F., Robles, A. (2017) : Inequality Overhang. IMF Working Paper WP/17/76. Au-dessus d'un Gini net d'environ 27, davantage d'inégalité réduit le PIB réel par habitant, en dessous l'effet peut être positif ; l'étude indique le seuil d'une relation de niveau et aucune perte de croissance par point de Gini."
+        },
+        "es": {
+          "name": "Grigoli & Robles (2017)",
+          "description": "Grigoli, F., Robles, A. (2017): Inequality Overhang. IMF Working Paper WP/17/76. Por encima de un Gini neto de alrededor de 27, más desigualdad reduce el PIB real per cápita, por debajo el efecto puede ser positivo; el documento indica el umbral de una relación de nivel y ninguna pérdida de crecimiento por punto de Gini."
+        },
+        "zh": {
+          "name": "Grigoli & Robles (2017)",
+          "description": "Grigoli, F., Robles, A. (2017)：Inequality Overhang. IMF Working Paper WP/17/76。净基尼系数高于约 27 时，不平等加剧会降低实际人均国内生产总值，低于该值时影响可能为正；该论文给出的是水平关系的阈值，而非每个基尼点的增长损失。"
+        },
+        "ar": {
+          "name": "Grigoli & Robles (2017)",
+          "description": "Grigoli, F., Robles, A. (2017): Inequality Overhang. IMF Working Paper WP/17/76. فوق معامل جيني صافٍ يبلغ نحو 27 يؤدي مزيد من عدم المساواة إلى خفض الناتج المحلي الإجمالي الحقيقي للفرد، ودونه قد يكون الأثر إيجابيًا؛ وتحدد الورقة عتبة علاقة مستوى ولا تحدد خسارة في النمو لكل نقطة جيني."
+        }
+      }
     },
     {
       "name": "IMF World Economic Outlook 2024",

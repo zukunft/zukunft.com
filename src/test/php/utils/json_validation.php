@@ -56,8 +56,10 @@ include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED . 'json_fields.php';
 include_once paths::SHARED . 'library.php';
 include_once paths::SHARED_TYPES . 'phrase_types.php';
+include_once paths::SHARED_TYPES . 'ref_types.php';
 include_once paths::SHARED_TYPES . 'verbs.php';
 include_once test_paths::CONST . 'files.php';
+include_once test_paths::CONST . 'word_names.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\const\def;
 use Zukunft\ZukunftCom\main\php\cfg\const\files as cfg_files;
@@ -75,7 +77,9 @@ use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\types\phrase_types;
+use Zukunft\ZukunftCom\main\php\shared\types\ref_types;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
+use Zukunft\ZukunftCom\test\php\const\word_names;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 use ReflectionClass;
@@ -106,9 +110,11 @@ class json_validation
     // import error handling and the wikidata and wikipedia caches hold the json as received from them;
     // the converted json of test_paths::IMPORT_WIKIDATA_TO_IMPORT is checked as any other file;
     // a wikipedia table and its context are the input of convert_wikipedia_table, whose words name the
-    // columns of the external table, and the format test files are compared byte by byte and never imported
+    // columns of the external table, and the format test files are compared byte by byte and never imported;
+    // the warning test file has the unknown section "test" on purpose, which import_tests expects as a warning
     const array SKIP_PATHS = [
         test_paths::IMPORT_INCONSISTENCY,
+        test_files::IMPORT_WARNING,
         test_paths::IMPORT_WIKIDATA_CACHE,
         test_paths::IMPORT_WIKIPEDIA_CACHE,
         test_files::IMPORT_COUNTRY_ISO_WIKI,
@@ -411,7 +417,7 @@ class json_validation
         $md_txt .= $file_cnt . ' json files checked, '
             . $this->hit_count($find_lst) . ' findings'
             . ' (' . implode(' and ', self::SKIP_PATHS) . ' are not checked, because these files'
-            . ' are no zukunft.com import json)' . "\n";
+            . ' are no zukunft.com import json or break a rule on purpose)' . "\n";
 
         $md_txt .= $this->section_md(self::CHK_SYNTAX, $find_lst,
             'a file that cannot be decoded is skipped by every other check,'
@@ -464,8 +470,10 @@ class json_validation
             'a word is the smallest reusable unit of meaning, so a name with a space usually'
             . ' hides a composition that belongs in a triple: define the single word atoms and'
             . ' join them e.g. {from: "textbook", verb: "of", to: "economics"}; an external'
-            . ' proper noun (Burkina Faso) keeps its space and is not listed here, like a percent typed word'
-            . ' (percent per year), because a percent typed triple is a ratio unit, which is never shown times 100;'
+            . ' proper noun (Burkina Faso) keeps its space and is not listed here, like the label of a wikidata item'
+            . ' (pound sterling with the ref Q25224), a test word (System Test Word only translated) and a percent'
+            . ' typed word (percent per year), because a percent typed triple is a ratio unit, which is never shown'
+            . ' times 100;'
             . ' an abbreviation (St. Gallen) is a word of its own, so its name is listed;'
             . ' a hyphen (smoke-free, pre-carriage, half-life), a slash or a dot of a unit (CHF/MWh) or a number'
             . ' followed by letters (CO2eq) joins two words like a space, except a hyphen in a proper noun'
@@ -1587,16 +1595,31 @@ class json_validation
         foreach ($json_array[json_fields::WORDS] ?? [] as $wrd) {
             if (is_array($wrd)) {
                 $name = $wrd[json_fields::NAME] ?? '';
-                if (is_string($name) and str_contains(trim($name), ' ')) {
-                    // a percent typed triple is a ratio unit, which is never shown times 100 (phrase::is_ratio_unit)
-                    $is_percent = ($wrd[json_fields::TYPE_NAME] ?? '') == phrase_types::PERCENT;
-                    if (!$this->is_proper_noun($name) and !$is_percent) {
-                        $hits['"' . $name . '"'] ??= $this->sample($wrd);
-                    }
+                if (is_string($name) and str_contains(trim($name), ' ') and !$this->keeps_space($wrd, $name)) {
+                    $hits['"' . $name . '"'] ??= $this->sample($wrd);
                 }
             }
         }
         return $hits;
+    }
+
+    /**
+     * a word that stays one word although its name has a space: a proper noun e.g. "Burkina Faso", the label of a
+     * wikidata item e.g. "pound sterling", a percent typed word, because a percent typed triple is a ratio unit that
+     * is never shown times 100 (phrase::is_ratio_unit), and a test word, which is no domain concept
+     *
+     * @param array $wrd the word entry of the json file
+     * @param string $name the name of the word with a space
+     * @return bool true if the word is no composition that belongs in a triple
+     */
+    private function keeps_space(array $wrd, string $name): bool
+    {
+        $refs = (array)($wrd[json_fields::REFS] ?? []);
+        $ref_types = array_column($refs, json_fields::TYPE_NAME);
+        $is_external = (in_array(ref_types::WIKIDATA, $ref_types) or $this->is_proper_noun($name));
+        $is_percent = ($wrd[json_fields::TYPE_NAME] ?? '') == phrase_types::PERCENT;
+        $is_test = in_array($name, word_names::TEST_WORDS);
+        return $is_external or $is_percent or $is_test;
     }
 
     /**

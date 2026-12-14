@@ -1162,7 +1162,33 @@
       "from": "life",
       "verb": "kind of",
       "to": "useful",
-      "description": "the estimated period over which a fixed asset is expected to be usable by a business"
+      "description": "the estimated period over which a fixed asset is expected to be usable by a business",
+      "translations": {
+        "de": {
+          "name": "Nutzungsdauer",
+          "description": "der geschätzte Zeitraum, über den ein Gegenstand des Anlagevermögens für ein Unternehmen voraussichtlich nutzbar ist"
+        },
+        "it": {
+          "name": "vita utile",
+          "description": "il periodo stimato durante il quale un'immobilizzazione dovrebbe essere utilizzabile da un'impresa"
+        },
+        "fr": {
+          "name": "durée d'utilité",
+          "description": "la période estimée pendant laquelle une immobilisation devrait être utilisable par une entreprise"
+        },
+        "es": {
+          "name": "vida útil (contabilidad)",
+          "description": "el periodo estimado durante el cual se espera que un activo fijo sea utilizable por una empresa"
+        },
+        "zh": {
+          "name": "使用寿命",
+          "description": "企业预计可使用某项固定资产的估计期间"
+        },
+        "ar": {
+          "name": "العمر الإنتاجي",
+          "description": "الفترة المقدَّرة التي يُتوقع أن يكون الأصل الثابت خلالها صالحاً للاستخدام من قبل المنشأة"
+        }
+      }
     },
     {
       "name": "number of shares",
@@ -1176,272 +1202,1184 @@
       "from": "retained earnings",
       "verb": "kind of",
       "to": "beginning",
-      "description": "the balance of retained earnings at the start of an accounting period"
+      "description": "the balance of retained earnings at the start of an accounting period",
+      "translations": {
+        "de": {
+          "name": "Gewinnrücklagen zu Periodenbeginn",
+          "description": "der Stand der Gewinnrücklagen zu Beginn einer Rechnungsperiode"
+        },
+        "it": {
+          "name": "utili non distribuiti iniziali",
+          "description": "il saldo degli utili non distribuiti all'inizio di un periodo contabile"
+        },
+        "fr": {
+          "name": "bénéfices non distribués d'ouverture",
+          "description": "le solde des bénéfices non distribués au début d'une période comptable"
+        },
+        "es": {
+          "name": "ganancias retenidas iniciales",
+          "description": "el saldo de las ganancias retenidas al inicio de un periodo contable"
+        },
+        "zh": {
+          "name": "期初留存收益",
+          "description": "会计期间开始时的留存收益余额"
+        },
+        "ar": {
+          "name": "الأرباح المحتجزة في بداية الفترة",
+          "description": "رصيد الأرباح المحتجزة في بداية الفترة المحاسبية"
+        }
+      }
     },
     {
       "name": "commercial year",
       "from": "year",
       "verb": "kind of",
       "to": "commercial",
-      "description": "a year of 360 days (twelve 30-day months) used by convention in interest and accounting calculations"
+      "description": "a year of 360 days (twelve 30-day months) used by convention in interest and accounting calculations",
+      "translations": {
+        "de": {
+          "name": "kaufmännisches Jahr",
+          "description": "ein Jahr mit 360 Tagen (zwölf Monate zu 30 Tagen), das nach Konvention in Zins- und Buchhaltungsberechnungen verwendet wird"
+        },
+        "it": {
+          "name": "anno commerciale",
+          "description": "un anno di 360 giorni (dodici mesi di 30 giorni) usato per convenzione nei calcoli degli interessi e nei calcoli contabili"
+        },
+        "fr": {
+          "name": "année commerciale",
+          "description": "une année de 360 jours (douze mois de 30 jours) utilisée par convention dans les calculs d'intérêts et les calculs comptables"
+        },
+        "es": {
+          "name": "año comercial",
+          "description": "un año de 360 días (doce meses de 30 días) usado por convención en los cálculos de intereses y en los cálculos contables"
+        },
+        "zh": {
+          "name": "商业年",
+          "description": "按惯例在利息和会计计算中使用的360天的年（十二个月，每月30天）"
+        },
+        "ar": {
+          "name": "السنة التجارية",
+          "description": "سنة من 360 يوماً (اثنا عشر شهراً كل منها 30 يوماً) تُستخدم اصطلاحاً في حسابات الفائدة والحسابات المحاسبية"
+        }
+      }
     },
     {
       "name": "accounting is part of social science",
       "from": "accounting",
       "verb": "is part of",
-      "to": "social science"
+      "to": "social science",
+      "translations": {
+        "de": {
+          "name": "Rechnungswesen ist Teil der Sozialwissenschaften"
+        },
+        "it": {
+          "name": "contabilità è parte delle scienze sociali"
+        },
+        "fr": {
+          "name": "comptabilité fait partie des sciences sociales"
+        },
+        "es": {
+          "name": "contabilidad es parte de las ciencias sociales"
+        },
+        "zh": {
+          "name": "会计隶属于社会科学"
+        },
+        "ar": {
+          "name": "المحاسبة جزء من العلوم الاجتماعية"
+        }
+      }
     },
     {
       "name": "financial accounting is part of accounting",
       "from": "financial accounting",
       "verb": "is part of",
-      "to": "accounting"
+      "to": "accounting",
+      "translations": {
+        "de": {
+          "name": "Finanzbuchhaltung ist Teil des Rechnungswesens"
+        },
+        "it": {
+          "name": "contabilità generale è parte della contabilità"
+        },
+        "fr": {
+          "name": "comptabilité financière fait partie de la comptabilité"
+        },
+        "es": {
+          "name": "contabilidad financiera es parte de la contabilidad"
+        },
+        "zh": {
+          "name": "财务会计隶属于会计"
+        },
+        "ar": {
+          "name": "المحاسبة المالية جزء من المحاسبة"
+        }
+      }
     },
     {
       "name": "management accounting is part of accounting",
       "from": "management accounting",
       "verb": "is part of",
-      "to": "accounting"
+      "to": "accounting",
+      "translations": {
+        "de": {
+          "name": "Controlling ist Teil des Rechnungswesens"
+        },
+        "it": {
+          "name": "contabilità direzionale è parte della contabilità"
+        },
+        "fr": {
+          "name": "comptabilité de gestion fait partie de la comptabilité"
+        },
+        "es": {
+          "name": "contabilidad de gestión es parte de la contabilidad"
+        },
+        "zh": {
+          "name": "管理会计隶属于会计"
+        },
+        "ar": {
+          "name": "المحاسبة الإدارية جزء من المحاسبة"
+        }
+      }
     },
     {
       "name": "cost accounting is part of accounting",
       "from": "cost accounting",
       "verb": "is part of",
-      "to": "accounting"
+      "to": "accounting",
+      "translations": {
+        "de": {
+          "name": "Kosten- und Leistungsrechnung ist Teil des Rechnungswesens"
+        },
+        "it": {
+          "name": "contabilità analitica è parte della contabilità"
+        },
+        "fr": {
+          "name": "comptabilité analytique fait partie de la comptabilité"
+        },
+        "es": {
+          "name": "contabilidad de costes es parte de la contabilidad"
+        },
+        "zh": {
+          "name": "成本会计隶属于会计"
+        },
+        "ar": {
+          "name": "محاسبة التكاليف جزء من المحاسبة"
+        }
+      }
     },
     {
       "name": "auditing is part of accounting",
       "from": "auditing",
       "verb": "is part of",
-      "to": "accounting"
+      "to": "accounting",
+      "translations": {
+        "de": {
+          "name": "Wirtschaftsprüfung ist Teil des Rechnungswesens"
+        },
+        "it": {
+          "name": "revisione contabile è parte della contabilità"
+        },
+        "fr": {
+          "name": "révision comptable fait partie de la comptabilité"
+        },
+        "es": {
+          "name": "auditoría contable es parte de la contabilidad"
+        },
+        "zh": {
+          "name": "审计（会计）隶属于会计"
+        },
+        "ar": {
+          "name": "تدقيق الحسابات جزء من المحاسبة"
+        }
+      }
     },
     {
       "name": "bookkeeping is part of accounting",
       "from": "bookkeeping",
       "verb": "is part of",
-      "to": "accounting"
+      "to": "accounting",
+      "translations": {
+        "de": {
+          "name": "Buchführung ist Teil des Rechnungswesens"
+        },
+        "it": {
+          "name": "tenuta della contabilità è parte della contabilità"
+        },
+        "fr": {
+          "name": "tenue de livres fait partie de la comptabilité"
+        },
+        "es": {
+          "name": "teneduría de libros es parte de la contabilidad"
+        },
+        "zh": {
+          "name": "簿记隶属于会计"
+        },
+        "ar": {
+          "name": "مسك الدفاتر جزء من المحاسبة"
+        }
+      }
     },
     {
       "name": "forensic accounting is part of accounting",
       "from": "forensic accounting",
       "verb": "is part of",
-      "to": "accounting"
+      "to": "accounting",
+      "translations": {
+        "de": {
+          "name": "forensische Buchhaltung ist Teil des Rechnungswesens"
+        },
+        "it": {
+          "name": "contabilità forense è parte della contabilità"
+        },
+        "fr": {
+          "name": "juricomptabilité fait partie de la comptabilité"
+        },
+        "es": {
+          "name": "contabilidad forense es parte de la contabilidad"
+        },
+        "zh": {
+          "name": "法务会计隶属于会计"
+        },
+        "ar": {
+          "name": "المحاسبة القضائية جزء من المحاسبة"
+        }
+      }
     },
     {
       "name": "balance sheet is part of financial accounting",
       "from": "balance sheet",
       "verb": "is part of",
-      "to": "financial accounting"
+      "to": "financial accounting",
+      "translations": {
+        "de": {
+          "name": "Bilanz ist Teil der Finanzbuchhaltung"
+        },
+        "it": {
+          "name": "stato patrimoniale è parte della contabilità generale"
+        },
+        "fr": {
+          "name": "bilan fait partie de la comptabilité financière"
+        },
+        "es": {
+          "name": "balance general es parte de la contabilidad financiera"
+        },
+        "zh": {
+          "name": "资产负债表隶属于财务会计"
+        },
+        "ar": {
+          "name": "الميزانية العمومية جزء من المحاسبة المالية"
+        }
+      }
     },
     {
       "name": "income statement is part of financial accounting",
       "from": "income statement",
       "verb": "is part of",
-      "to": "financial accounting"
+      "to": "financial accounting",
+      "translations": {
+        "de": {
+          "name": "Gewinn- und Verlustrechnung ist Teil der Finanzbuchhaltung"
+        },
+        "it": {
+          "name": "conto economico è parte della contabilità generale"
+        },
+        "fr": {
+          "name": "compte de résultat fait partie de la comptabilité financière"
+        },
+        "es": {
+          "name": "cuenta de resultados es parte de la contabilidad financiera"
+        },
+        "zh": {
+          "name": "利润表隶属于财务会计"
+        },
+        "ar": {
+          "name": "قائمة الدخل جزء من المحاسبة المالية"
+        }
+      }
     },
     {
       "name": "cash flow statement is part of financial accounting",
       "from": "cash flow statement",
       "verb": "is part of",
-      "to": "financial accounting"
+      "to": "financial accounting",
+      "translations": {
+        "de": {
+          "name": "Kapitalflussrechnung ist Teil der Finanzbuchhaltung"
+        },
+        "it": {
+          "name": "rendiconto finanziario è parte della contabilità generale"
+        },
+        "fr": {
+          "name": "tableau des flux de trésorerie fait partie de la comptabilité financière"
+        },
+        "es": {
+          "name": "estado de flujos de efectivo es parte de la contabilidad financiera"
+        },
+        "zh": {
+          "name": "现金流量表隶属于财务会计"
+        },
+        "ar": {
+          "name": "بيان التدفقات النقدية جزء من المحاسبة المالية"
+        }
+      }
     },
     {
       "name": "financial statement is part of financial accounting",
       "from": "financial statement",
       "verb": "is part of",
-      "to": "financial accounting"
+      "to": "financial accounting",
+      "translations": {
+        "de": {
+          "name": "Jahresabschluss ist Teil der Finanzbuchhaltung"
+        },
+        "it": {
+          "name": "bilancio d'esercizio è parte della contabilità generale"
+        },
+        "fr": {
+          "name": "état financier fait partie de la comptabilité financière"
+        },
+        "es": {
+          "name": "estado financiero es parte de la contabilidad financiera"
+        },
+        "zh": {
+          "name": "财务报表隶属于财务会计"
+        },
+        "ar": {
+          "name": "القائمة المالية جزء من المحاسبة المالية"
+        }
+      }
     },
     {
       "name": "accounting equation is part of financial accounting",
       "from": "accounting equation",
       "verb": "is part of",
-      "to": "financial accounting"
+      "to": "financial accounting",
+      "translations": {
+        "de": {
+          "name": "Bilanzgleichung ist Teil der Finanzbuchhaltung"
+        },
+        "it": {
+          "name": "equazione contabile è parte della contabilità generale"
+        },
+        "fr": {
+          "name": "équation comptable fait partie de la comptabilité financière"
+        },
+        "es": {
+          "name": "ecuación contable es parte de la contabilidad financiera"
+        },
+        "zh": {
+          "name": "会计恒等式隶属于财务会计"
+        },
+        "ar": {
+          "name": "المعادلة المحاسبية جزء من المحاسبة المالية"
+        }
+      }
     },
     {
       "name": "accrual is part of financial accounting",
       "from": "accrual",
       "verb": "is part of",
-      "to": "financial accounting"
+      "to": "financial accounting",
+      "translations": {
+        "de": {
+          "name": "Periodenabgrenzung ist Teil der Finanzbuchhaltung"
+        },
+        "it": {
+          "name": "rateo è parte della contabilità generale"
+        },
+        "fr": {
+          "name": "régularisation fait partie de la comptabilité financière"
+        },
+        "es": {
+          "name": "devengo es parte de la contabilidad financiera"
+        },
+        "zh": {
+          "name": "应计隶属于财务会计"
+        },
+        "ar": {
+          "name": "الاستحقاق جزء من المحاسبة المالية"
+        }
+      }
     },
     {
       "name": "basis of accounting is part of financial accounting",
       "from": "basis of accounting",
       "verb": "is part of",
-      "to": "financial accounting"
+      "to": "financial accounting",
+      "translations": {
+        "de": {
+          "name": "Rechnungslegungsgrundlage ist Teil der Finanzbuchhaltung"
+        },
+        "it": {
+          "name": "base contabile è parte della contabilità generale"
+        },
+        "fr": {
+          "name": "base de comptabilisation fait partie de la comptabilité financière"
+        },
+        "es": {
+          "name": "base contable es parte de la contabilidad financiera"
+        },
+        "zh": {
+          "name": "会计基础隶属于财务会计"
+        },
+        "ar": {
+          "name": "أساس المحاسبة جزء من المحاسبة المالية"
+        }
+      }
     },
     {
       "name": "matching principle is part of financial accounting",
       "from": "matching principle",
       "verb": "is part of",
-      "to": "financial accounting"
+      "to": "financial accounting",
+      "translations": {
+        "de": {
+          "name": "Prinzip der sachlichen Abgrenzung ist Teil der Finanzbuchhaltung"
+        },
+        "it": {
+          "name": "principio di correlazione è parte della contabilità generale"
+        },
+        "fr": {
+          "name": "principe de rattachement fait partie de la comptabilité financière"
+        },
+        "es": {
+          "name": "principio de correlación es parte de la contabilidad financiera"
+        },
+        "zh": {
+          "name": "配比原则隶属于财务会计"
+        },
+        "ar": {
+          "name": "مبدأ المقابلة جزء من المحاسبة المالية"
+        }
+      }
     },
     {
       "name": "revenue recognition is part of financial accounting",
       "from": "revenue recognition",
       "verb": "is part of",
-      "to": "financial accounting"
+      "to": "financial accounting",
+      "translations": {
+        "de": {
+          "name": "Erlösrealisierung ist Teil der Finanzbuchhaltung"
+        },
+        "it": {
+          "name": "riconoscimento dei ricavi è parte della contabilità generale"
+        },
+        "fr": {
+          "name": "comptabilisation des produits fait partie de la comptabilité financière"
+        },
+        "es": {
+          "name": "reconocimiento de ingresos es parte de la contabilidad financiera"
+        },
+        "zh": {
+          "name": "收入确认隶属于财务会计"
+        },
+        "ar": {
+          "name": "الاعتراف بالإيرادات جزء من المحاسبة المالية"
+        }
+      }
     },
     {
       "name": "going concern is part of financial accounting",
       "from": "going concern",
       "verb": "is part of",
-      "to": "financial accounting"
+      "to": "financial accounting",
+      "translations": {
+        "de": {
+          "name": "Unternehmensfortführung ist Teil der Finanzbuchhaltung"
+        },
+        "it": {
+          "name": "continuità aziendale è parte della contabilità generale"
+        },
+        "fr": {
+          "name": "continuité d'exploitation fait partie de la comptabilité financière"
+        },
+        "es": {
+          "name": "empresa en funcionamiento es parte de la contabilidad financiera"
+        },
+        "zh": {
+          "name": "持续经营隶属于财务会计"
+        },
+        "ar": {
+          "name": "المنشأة المستمرة جزء من المحاسبة المالية"
+        }
+      }
     },
     {
       "name": "accounting period is part of financial accounting",
       "from": "accounting period",
       "verb": "is part of",
-      "to": "financial accounting"
+      "to": "financial accounting",
+      "translations": {
+        "de": {
+          "name": "Rechnungsperiode ist Teil der Finanzbuchhaltung"
+        },
+        "it": {
+          "name": "periodo contabile è parte della contabilità generale"
+        },
+        "fr": {
+          "name": "période comptable fait partie de la comptabilité financière"
+        },
+        "es": {
+          "name": "periodo contable es parte de la contabilidad financiera"
+        },
+        "zh": {
+          "name": "会计期间隶属于财务会计"
+        },
+        "ar": {
+          "name": "الفترة المحاسبية جزء من المحاسبة المالية"
+        }
+      }
     },
     {
       "name": "fiscal year is part of financial accounting",
       "from": "fiscal year",
       "verb": "is part of",
-      "to": "financial accounting"
+      "to": "financial accounting",
+      "translations": {
+        "de": {
+          "name": "Geschäftsjahr ist Teil der Finanzbuchhaltung"
+        },
+        "it": {
+          "name": "esercizio finanziario è parte della contabilità generale"
+        },
+        "fr": {
+          "name": "exercice comptable fait partie de la comptabilité financière"
+        },
+        "es": {
+          "name": "ejercicio fiscal es parte de la contabilidad financiera"
+        },
+        "zh": {
+          "name": "财政年度隶属于财务会计"
+        },
+        "ar": {
+          "name": "السنة المالية جزء من المحاسبة المالية"
+        }
+      }
     },
     {
       "name": "retained earnings is part of financial accounting",
       "from": "retained earnings",
       "verb": "is part of",
-      "to": "financial accounting"
+      "to": "financial accounting",
+      "translations": {
+        "de": {
+          "name": "Gewinnrücklagen sind Teil der Finanzbuchhaltung"
+        },
+        "it": {
+          "name": "utili non distribuiti sono parte della contabilità generale"
+        },
+        "fr": {
+          "name": "bénéfices non distribués font partie de la comptabilité financière"
+        },
+        "es": {
+          "name": "ganancias retenidas son parte de la contabilidad financiera"
+        },
+        "zh": {
+          "name": "留存收益隶属于财务会计"
+        },
+        "ar": {
+          "name": "الأرباح المحتجزة جزء من المحاسبة المالية"
+        }
+      }
     },
     {
       "name": "dividend is part of financial accounting",
       "from": "dividend",
       "verb": "is part of",
-      "to": "financial accounting"
+      "to": "financial accounting",
+      "translations": {
+        "de": {
+          "name": "Dividende ist Teil der Finanzbuchhaltung"
+        },
+        "it": {
+          "name": "dividendo è parte della contabilità generale"
+        },
+        "fr": {
+          "name": "dividende fait partie de la comptabilité financière"
+        },
+        "es": {
+          "name": "dividendo es parte de la contabilidad financiera"
+        },
+        "zh": {
+          "name": "红利隶属于财务会计"
+        },
+        "ar": {
+          "name": "العائد الموزع جزء من المحاسبة المالية"
+        }
+      }
     },
     {
       "name": "share capital is part of financial accounting",
       "from": "share capital",
       "verb": "is part of",
-      "to": "financial accounting"
+      "to": "financial accounting",
+      "translations": {
+        "de": {
+          "name": "Aktienkapital ist Teil der Finanzbuchhaltung"
+        },
+        "it": {
+          "name": "capitale sociale è parte della contabilità generale"
+        },
+        "fr": {
+          "name": "capital social fait partie de la comptabilité financière"
+        },
+        "es": {
+          "name": "capital social es parte de la contabilidad financiera"
+        },
+        "zh": {
+          "name": "股本隶属于财务会计"
+        },
+        "ar": {
+          "name": "رأس مال الأسهم جزء من المحاسبة المالية"
+        }
+      }
     },
     {
       "name": "common stock is part of financial accounting",
       "from": "common stock",
       "verb": "is part of",
-      "to": "financial accounting"
+      "to": "financial accounting",
+      "translations": {
+        "de": {
+          "name": "Stammaktie ist Teil der Finanzbuchhaltung"
+        },
+        "it": {
+          "name": "azione ordinaria è parte della contabilità generale"
+        },
+        "fr": {
+          "name": "action ordinaire fait partie de la comptabilité financière"
+        },
+        "es": {
+          "name": "acción ordinaria es parte de la contabilidad financiera"
+        },
+        "zh": {
+          "name": "普通股隶属于财务会计"
+        },
+        "ar": {
+          "name": "السهم العادي جزء من المحاسبة المالية"
+        }
+      }
     },
     {
       "name": "book value is part of financial accounting",
       "from": "book value",
       "verb": "is part of",
-      "to": "financial accounting"
+      "to": "financial accounting",
+      "translations": {
+        "de": {
+          "name": "Buchwert ist Teil der Finanzbuchhaltung"
+        },
+        "it": {
+          "name": "valore contabile è parte della contabilità generale"
+        },
+        "fr": {
+          "name": "valeur comptable fait partie de la comptabilité financière"
+        },
+        "es": {
+          "name": "valor contable es parte de la contabilidad financiera"
+        },
+        "zh": {
+          "name": "账面价值隶属于财务会计"
+        },
+        "ar": {
+          "name": "القيمة الدفترية جزء من المحاسبة المالية"
+        }
+      }
     },
     {
       "name": "accounts payable is part of financial accounting",
       "from": "accounts payable",
       "verb": "is part of",
-      "to": "financial accounting"
+      "to": "financial accounting",
+      "translations": {
+        "de": {
+          "name": "Verbindlichkeiten aus Lieferungen und Leistungen sind Teil der Finanzbuchhaltung"
+        },
+        "it": {
+          "name": "debiti verso fornitori sono parte della contabilità generale"
+        },
+        "fr": {
+          "name": "dettes fournisseurs font partie de la comptabilité financière"
+        },
+        "es": {
+          "name": "cuentas por pagar son parte de la contabilidad financiera"
+        },
+        "zh": {
+          "name": "应付账款隶属于财务会计"
+        },
+        "ar": {
+          "name": "الحسابات الدائنة جزء من المحاسبة المالية"
+        }
+      }
     },
     {
       "name": "accounts receivable is part of financial accounting",
       "from": "accounts receivable",
       "verb": "is part of",
-      "to": "financial accounting"
+      "to": "financial accounting",
+      "translations": {
+        "de": {
+          "name": "Forderungen aus Lieferungen und Leistungen sind Teil der Finanzbuchhaltung"
+        },
+        "it": {
+          "name": "crediti verso clienti sono parte della contabilità generale"
+        },
+        "fr": {
+          "name": "créances clients font partie de la comptabilité financière"
+        },
+        "es": {
+          "name": "cuentas por cobrar son parte de la contabilidad financiera"
+        },
+        "zh": {
+          "name": "应收账款隶属于财务会计"
+        },
+        "ar": {
+          "name": "الحسابات المدينة جزء من المحاسبة المالية"
+        }
+      }
     },
     {
       "name": "inventory is part of financial accounting",
       "from": "inventory",
       "verb": "is part of",
-      "to": "financial accounting"
+      "to": "financial accounting",
+      "translations": {
+        "de": {
+          "name": "Vorräte sind Teil der Finanzbuchhaltung"
+        },
+        "it": {
+          "name": "rimanenze sono parte della contabilità generale"
+        },
+        "fr": {
+          "name": "stocks font partie de la comptabilité financière"
+        },
+        "es": {
+          "name": "existencias son parte de la contabilidad financiera"
+        },
+        "zh": {
+          "name": "存货隶属于财务会计"
+        },
+        "ar": {
+          "name": "المخزون جزء من المحاسبة المالية"
+        }
+      }
     },
     {
       "name": "fixed asset is part of financial accounting",
       "from": "fixed asset",
       "verb": "is part of",
-      "to": "financial accounting"
+      "to": "financial accounting",
+      "translations": {
+        "de": {
+          "name": "Anlagevermögen ist Teil der Finanzbuchhaltung"
+        },
+        "it": {
+          "name": "immobilizzazione è parte della contabilità generale"
+        },
+        "fr": {
+          "name": "immobilisation fait partie de la comptabilité financière"
+        },
+        "es": {
+          "name": "activo fijo es parte de la contabilidad financiera"
+        },
+        "zh": {
+          "name": "固定资产隶属于财务会计"
+        },
+        "ar": {
+          "name": "الأصل الثابت جزء من المحاسبة المالية"
+        }
+      }
     },
     {
       "name": "current asset is part of financial accounting",
       "from": "current asset",
       "verb": "is part of",
-      "to": "financial accounting"
+      "to": "financial accounting",
+      "translations": {
+        "de": {
+          "name": "Umlaufvermögen ist Teil der Finanzbuchhaltung"
+        },
+        "it": {
+          "name": "attività corrente è parte della contabilità generale"
+        },
+        "fr": {
+          "name": "actif courant fait partie de la comptabilité financière"
+        },
+        "es": {
+          "name": "activo corriente es parte de la contabilidad financiera"
+        },
+        "zh": {
+          "name": "流动资产隶属于财务会计"
+        },
+        "ar": {
+          "name": "الأصل المتداول جزء من المحاسبة المالية"
+        }
+      }
     },
     {
       "name": "current liability is part of financial accounting",
       "from": "current liability",
       "verb": "is part of",
-      "to": "financial accounting"
+      "to": "financial accounting",
+      "translations": {
+        "de": {
+          "name": "kurzfristige Verbindlichkeit ist Teil der Finanzbuchhaltung"
+        },
+        "it": {
+          "name": "passività corrente è parte della contabilità generale"
+        },
+        "fr": {
+          "name": "passif courant fait partie de la comptabilité financière"
+        },
+        "es": {
+          "name": "pasivo corriente es parte de la contabilidad financiera"
+        },
+        "zh": {
+          "name": "流动负债隶属于财务会计"
+        },
+        "ar": {
+          "name": "الالتزام المتداول جزء من المحاسبة المالية"
+        }
+      }
     },
     {
       "name": "intangible asset is part of financial accounting",
       "from": "intangible asset",
       "verb": "is part of",
-      "to": "financial accounting"
+      "to": "financial accounting",
+      "translations": {
+        "de": {
+          "name": "immaterieller Vermögenswert ist Teil der Finanzbuchhaltung"
+        },
+        "it": {
+          "name": "immobilizzazione immateriale è parte della contabilità generale"
+        },
+        "fr": {
+          "name": "immobilisation incorporelle fait partie de la comptabilité financière"
+        },
+        "es": {
+          "name": "activo intangible es parte de la contabilidad financiera"
+        },
+        "zh": {
+          "name": "无形资产隶属于财务会计"
+        },
+        "ar": {
+          "name": "الأصل غير الملموس جزء من المحاسبة المالية"
+        }
+      }
     },
     {
       "name": "goodwill is part of financial accounting",
       "from": "goodwill",
       "verb": "is part of",
-      "to": "financial accounting"
+      "to": "financial accounting",
+      "translations": {
+        "de": {
+          "name": "Firmenwert ist Teil der Finanzbuchhaltung"
+        },
+        "it": {
+          "name": "avviamento è parte della contabilità generale"
+        },
+        "fr": {
+          "name": "goodwill fait partie de la comptabilité financière"
+        },
+        "es": {
+          "name": "fondo de comercio es parte de la contabilidad financiera"
+        },
+        "zh": {
+          "name": "商誉隶属于财务会计"
+        },
+        "ar": {
+          "name": "الشهرة جزء من المحاسبة المالية"
+        }
+      }
     },
     {
       "name": "net income is part of financial accounting",
       "from": "net income",
       "verb": "is part of",
-      "to": "financial accounting"
+      "to": "financial accounting",
+      "translations": {
+        "de": {
+          "name": "Jahresüberschuss ist Teil der Finanzbuchhaltung"
+        },
+        "it": {
+          "name": "utile netto è parte della contabilità generale"
+        },
+        "fr": {
+          "name": "résultat net fait partie de la comptabilité financière"
+        },
+        "es": {
+          "name": "beneficio neto es parte de la contabilidad financiera"
+        },
+        "zh": {
+          "name": "净利润隶属于财务会计"
+        },
+        "ar": {
+          "name": "صافي الدخل جزء من المحاسبة المالية"
+        }
+      }
     },
     {
       "name": "gross profit is part of financial accounting",
       "from": "gross profit",
       "verb": "is part of",
-      "to": "financial accounting"
+      "to": "financial accounting",
+      "translations": {
+        "de": {
+          "name": "Bruttogewinn ist Teil der Finanzbuchhaltung"
+        },
+        "it": {
+          "name": "utile lordo è parte della contabilità generale"
+        },
+        "fr": {
+          "name": "bénéfice brut fait partie de la comptabilité financière"
+        },
+        "es": {
+          "name": "beneficio bruto es parte de la contabilidad financiera"
+        },
+        "zh": {
+          "name": "毛利隶属于财务会计"
+        },
+        "ar": {
+          "name": "مجمل الربح جزء من المحاسبة المالية"
+        }
+      }
     },
     {
       "name": "expense is part of financial accounting",
       "from": "expense",
       "verb": "is part of",
-      "to": "financial accounting"
+      "to": "financial accounting",
+      "translations": {
+        "de": {
+          "name": "Aufwendung ist Teil der Finanzbuchhaltung"
+        },
+        "it": {
+          "name": "spesa è parte della contabilità generale"
+        },
+        "fr": {
+          "name": "charge fait partie de la comptabilité financière"
+        },
+        "es": {
+          "name": "gasto es parte de la contabilidad financiera"
+        },
+        "zh": {
+          "name": "费用隶属于财务会计"
+        },
+        "ar": {
+          "name": "المصروف جزء من المحاسبة المالية"
+        }
+      }
     },
     {
       "name": "operating expense is part of financial accounting",
       "from": "operating expense",
       "verb": "is part of",
-      "to": "financial accounting"
+      "to": "financial accounting",
+      "translations": {
+        "de": {
+          "name": "Betriebsaufwand ist Teil der Finanzbuchhaltung"
+        },
+        "it": {
+          "name": "spesa operativa è parte della contabilità generale"
+        },
+        "fr": {
+          "name": "charge d'exploitation fait partie de la comptabilité financière"
+        },
+        "es": {
+          "name": "gasto operativo es parte de la contabilidad financiera"
+        },
+        "zh": {
+          "name": "经营费用隶属于财务会计"
+        },
+        "ar": {
+          "name": "المصروف التشغيلي جزء من المحاسبة المالية"
+        }
+      }
     },
     {
       "name": "EBITDA is part of financial accounting",
       "from": "EBITDA",
       "verb": "is part of",
-      "to": "financial accounting"
+      "to": "financial accounting",
+      "translations": {
+        "de": {
+          "name": "EBITDA ist Teil der Finanzbuchhaltung"
+        },
+        "it": {
+          "name": "EBITDA è parte della contabilità generale"
+        },
+        "fr": {
+          "name": "EBITDA fait partie de la comptabilité financière"
+        },
+        "es": {
+          "name": "EBITDA es parte de la contabilidad financiera"
+        },
+        "zh": {
+          "name": "EBITDA隶属于财务会计"
+        },
+        "ar": {
+          "name": "EBITDA جزء من المحاسبة المالية"
+        }
+      }
     },
     {
       "name": "earnings before interest and taxes is part of financial accounting",
       "from": "earnings before interest and taxes",
       "verb": "is part of",
-      "to": "financial accounting"
+      "to": "financial accounting",
+      "translations": {
+        "de": {
+          "name": "Ergebnis vor Zinsen und Steuern ist Teil der Finanzbuchhaltung"
+        },
+        "it": {
+          "name": "utile prima degli interessi e delle imposte è parte della contabilità generale"
+        },
+        "fr": {
+          "name": "bénéfice avant intérêts et impôts fait partie de la comptabilité financière"
+        },
+        "es": {
+          "name": "beneficio antes de intereses e impuestos es parte de la contabilidad financiera"
+        },
+        "zh": {
+          "name": "息税前利润隶属于财务会计"
+        },
+        "ar": {
+          "name": "الأرباح قبل الفوائد والضرائب جزء من المحاسبة المالية"
+        }
+      }
     },
     {
       "name": "accumulated depreciation is part of financial accounting",
       "from": "accumulated depreciation",
       "verb": "is part of",
-      "to": "financial accounting"
+      "to": "financial accounting",
+      "translations": {
+        "de": {
+          "name": "kumulierte Abschreibungen sind Teil der Finanzbuchhaltung"
+        },
+        "it": {
+          "name": "fondo ammortamento è parte della contabilità generale"
+        },
+        "fr": {
+          "name": "amortissements cumulés font partie de la comptabilité financière"
+        },
+        "es": {
+          "name": "amortización acumulada es parte de la contabilidad financiera"
+        },
+        "zh": {
+          "name": "累计折旧隶属于财务会计"
+        },
+        "ar": {
+          "name": "الاستهلاك المتراكم جزء من المحاسبة المالية"
+        }
+      }
     },
     {
       "name": "amortization is part of financial accounting",
       "from": "amortization",
       "verb": "is part of",
-      "to": "financial accounting"
+      "to": "financial accounting",
+      "translations": {
+        "de": {
+          "name": "Amortisation ist Teil der Finanzbuchhaltung"
+        },
+        "it": {
+          "name": "ammortamento è parte della contabilità generale"
+        },
+        "fr": {
+          "name": "amortissement fait partie de la comptabilité financière"
+        },
+        "es": {
+          "name": "amortización es parte de la contabilidad financiera"
+        },
+        "zh": {
+          "name": "摊销隶属于财务会计"
+        },
+        "ar": {
+          "name": "الإطفاء جزء من المحاسبة المالية"
+        }
+      }
     },
     {
       "name": "salvage value is part of financial accounting",
       "from": "salvage value",
       "verb": "is part of",
-      "to": "financial accounting"
+      "to": "financial accounting",
+      "translations": {
+        "de": {
+          "name": "Restwert ist Teil der Finanzbuchhaltung"
+        },
+        "it": {
+          "name": "valore residuo è parte della contabilità generale"
+        },
+        "fr": {
+          "name": "valeur résiduelle fait partie de la comptabilité financière"
+        },
+        "es": {
+          "name": "valor residual es parte de la contabilidad financiera"
+        },
+        "zh": {
+          "name": "残值隶属于财务会计"
+        },
+        "ar": {
+          "name": "القيمة المتبقية جزء من المحاسبة المالية"
+        }
+      }
     },
     {
       "name": "deferred income is part of financial accounting",
       "from": "deferred income",
       "verb": "is part of",
-      "to": "financial accounting"
+      "to": "financial accounting",
+      "translations": {
+        "de": {
+          "name": "passive Rechnungsabgrenzung ist Teil der Finanzbuchhaltung"
+        },
+        "it": {
+          "name": "risconto passivo è parte della contabilità generale"
+        },
+        "fr": {
+          "name": "produits constatés d'avance font partie de la comptabilité financière"
+        },
+        "es": {
+          "name": "ingresos diferidos son parte de la contabilidad financiera"
+        },
+        "zh": {
+          "name": "递延收益隶属于财务会计"
+        },
+        "ar": {
+          "name": "الإيرادات المؤجلة جزء من المحاسبة المالية"
+        }
+      }
     },
     {
       "name": "bad debt is part of financial accounting",
       "from": "bad debt",
       "verb": "is part of",
-      "to": "financial accounting"
+      "to": "financial accounting",
+      "translations": {
+        "de": {
+          "name": "uneinbringliche Forderung ist Teil der Finanzbuchhaltung"
+        },
+        "it": {
+          "name": "credito inesigibile è parte della contabilità generale"
+        },
+        "fr": {
+          "name": "créance irrécouvrable fait partie de la comptabilité financière"
+        },
+        "es": {
+          "name": "deuda incobrable es parte de la contabilidad financiera"
+        },
+        "zh": {
+          "name": "坏账隶属于财务会计"
+        },
+        "ar": {
+          "name": "الدين المعدوم جزء من المحاسبة المالية"
+        }
+      }
     },
     {
       "name": "write-off",
@@ -1458,247 +2396,1073 @@
           "name": "Q5551716",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Ausbuchung",
+          "description": "Minderung des erfassten Werts eines Gegenstands"
+        },
+        "it": {
+          "name": "cancellazione contabile",
+          "description": "riduzione del valore contabilizzato di un elemento"
+        },
+        "fr": {
+          "name": "passage en pertes",
+          "description": "réduction de la valeur comptabilisée d'un élément"
+        },
+        "es": {
+          "name": "cancelación contable",
+          "description": "reducción del valor reconocido de un elemento"
+        },
+        "zh": {
+          "name": "核销",
+          "description": "已确认的某一项目价值的减少"
+        },
+        "ar": {
+          "name": "شطب",
+          "description": "تخفيض القيمة المعترف بها لبند ما"
+        }
+      }
     },
     {
       "name": "write-off is part of financial accounting",
       "from": "write-off",
       "verb": "is part of",
-      "to": "financial accounting"
+      "to": "financial accounting",
+      "translations": {
+        "de": {
+          "name": "Ausbuchung ist Teil der Finanzbuchhaltung"
+        },
+        "it": {
+          "name": "cancellazione contabile è parte della contabilità generale"
+        },
+        "fr": {
+          "name": "passage en pertes fait partie de la comptabilité financière"
+        },
+        "es": {
+          "name": "cancelación contable es parte de la contabilidad financiera"
+        },
+        "zh": {
+          "name": "核销隶属于财务会计"
+        },
+        "ar": {
+          "name": "الشطب جزء من المحاسبة المالية"
+        }
+      }
     },
     {
       "name": "capital expenditure is part of financial accounting",
       "from": "capital expenditure",
       "verb": "is part of",
-      "to": "financial accounting"
+      "to": "financial accounting",
+      "translations": {
+        "de": {
+          "name": "Investitionsausgaben sind Teil der Finanzbuchhaltung"
+        },
+        "it": {
+          "name": "spese in conto capitale sono parte della contabilità generale"
+        },
+        "fr": {
+          "name": "dépenses d'investissement font partie de la comptabilité financière"
+        },
+        "es": {
+          "name": "gastos de capital son parte de la contabilidad financiera"
+        },
+        "zh": {
+          "name": "资本支出隶属于财务会计"
+        },
+        "ar": {
+          "name": "النفقات الرأسمالية جزء من المحاسبة المالية"
+        }
+      }
     },
     {
       "name": "earnings per share is part of financial accounting",
       "from": "earnings per share",
       "verb": "is part of",
-      "to": "financial accounting"
+      "to": "financial accounting",
+      "translations": {
+        "de": {
+          "name": "Gewinn je Aktie ist Teil der Finanzbuchhaltung"
+        },
+        "it": {
+          "name": "utile per azione è parte della contabilità generale"
+        },
+        "fr": {
+          "name": "bénéfice par action fait partie de la comptabilité financière"
+        },
+        "es": {
+          "name": "beneficio por acción es parte de la contabilidad financiera"
+        },
+        "zh": {
+          "name": "每股收益隶属于财务会计"
+        },
+        "ar": {
+          "name": "ربحية السهم جزء من المحاسبة المالية"
+        }
+      }
     },
     {
       "name": "accrued liability is part of financial accounting",
       "from": "accrued liability",
       "verb": "is part of",
-      "to": "financial accounting"
+      "to": "financial accounting",
+      "translations": {
+        "de": {
+          "name": "abgegrenzte Verbindlichkeit ist Teil der Finanzbuchhaltung"
+        },
+        "it": {
+          "name": "rateo passivo è parte della contabilità generale"
+        },
+        "fr": {
+          "name": "charge à payer fait partie de la comptabilité financière"
+        },
+        "es": {
+          "name": "pasivo devengado es parte de la contabilidad financiera"
+        },
+        "zh": {
+          "name": "应计负债隶属于财务会计"
+        },
+        "ar": {
+          "name": "الالتزام المستحق جزء من المحاسبة المالية"
+        }
+      }
     },
     {
       "name": "provision is part of financial accounting",
       "from": "provision",
       "verb": "is part of",
-      "to": "financial accounting"
+      "to": "financial accounting",
+      "translations": {
+        "de": {
+          "name": "Rückstellung ist Teil der Finanzbuchhaltung"
+        },
+        "it": {
+          "name": "accantonamento è parte della contabilità generale"
+        },
+        "fr": {
+          "name": "provision fait partie de la comptabilité financière"
+        },
+        "es": {
+          "name": "provisión es parte de la contabilidad financiera"
+        },
+        "zh": {
+          "name": "准备金隶属于财务会计"
+        },
+        "ar": {
+          "name": "المخصص جزء من المحاسبة المالية"
+        }
+      }
     },
     {
       "name": "historical cost is part of financial accounting",
       "from": "historical cost",
       "verb": "is part of",
-      "to": "financial accounting"
+      "to": "financial accounting",
+      "translations": {
+        "de": {
+          "name": "historische Kosten sind Teil der Finanzbuchhaltung"
+        },
+        "it": {
+          "name": "costo storico è parte della contabilità generale"
+        },
+        "fr": {
+          "name": "coût historique fait partie de la comptabilité financière"
+        },
+        "es": {
+          "name": "coste histórico es parte de la contabilidad financiera"
+        },
+        "zh": {
+          "name": "历史成本隶属于财务会计"
+        },
+        "ar": {
+          "name": "التكلفة التاريخية جزء من المحاسبة المالية"
+        }
+      }
     },
     {
       "name": "tangible property is part of financial accounting",
       "from": "tangible property",
       "verb": "is part of",
-      "to": "financial accounting"
+      "to": "financial accounting",
+      "translations": {
+        "de": {
+          "name": "materielles Vermögen ist Teil der Finanzbuchhaltung"
+        },
+        "it": {
+          "name": "beni materiali sono parte della contabilità generale"
+        },
+        "fr": {
+          "name": "biens corporels font partie de la comptabilité financière"
+        },
+        "es": {
+          "name": "bienes tangibles son parte de la contabilidad financiera"
+        },
+        "zh": {
+          "name": "有形财产隶属于财务会计"
+        },
+        "ar": {
+          "name": "الممتلكات الملموسة جزء من المحاسبة المالية"
+        }
+      }
     },
     {
       "name": "price-earnings ratio is part of financial accounting",
       "from": "price-earnings ratio",
       "verb": "is part of",
-      "to": "financial accounting"
+      "to": "financial accounting",
+      "translations": {
+        "de": {
+          "name": "Kurs-Gewinn-Verhältnis ist Teil der Finanzbuchhaltung"
+        },
+        "it": {
+          "name": "rapporto prezzo/utili è parte della contabilità generale"
+        },
+        "fr": {
+          "name": "ratio cours/bénéfice fait partie de la comptabilité financière"
+        },
+        "es": {
+          "name": "relación precio-beneficio es parte de la contabilidad financiera"
+        },
+        "zh": {
+          "name": "市盈率隶属于财务会计"
+        },
+        "ar": {
+          "name": "نسبة السعر إلى الأرباح جزء من المحاسبة المالية"
+        }
+      }
     },
     {
       "name": "account is part of bookkeeping",
       "from": "account",
       "verb": "is part of",
-      "to": "bookkeeping"
+      "to": "bookkeeping",
+      "translations": {
+        "de": {
+          "name": "Konto ist Teil der Buchführung"
+        },
+        "it": {
+          "name": "conto è parte della tenuta della contabilità"
+        },
+        "fr": {
+          "name": "compte fait partie de la tenue de livres"
+        },
+        "es": {
+          "name": "cuenta es parte de la teneduría de libros"
+        },
+        "zh": {
+          "name": "账户隶属于簿记"
+        },
+        "ar": {
+          "name": "الحساب المحاسبي جزء من مسك الدفاتر"
+        }
+      }
     },
     {
       "name": "ledger is part of bookkeeping",
       "from": "ledger",
       "verb": "is part of",
-      "to": "bookkeeping"
+      "to": "bookkeeping",
+      "translations": {
+        "de": {
+          "name": "Geschäftsbuch ist Teil der Buchführung"
+        },
+        "it": {
+          "name": "registro contabile è parte della tenuta della contabilità"
+        },
+        "fr": {
+          "name": "registre comptable fait partie de la tenue de livres"
+        },
+        "es": {
+          "name": "libro de contabilidad es parte de la teneduría de libros"
+        },
+        "zh": {
+          "name": "分类账隶属于簿记"
+        },
+        "ar": {
+          "name": "دفتر الأستاذ جزء من مسك الدفاتر"
+        }
+      }
     },
     {
       "name": "general ledger is part of bookkeeping",
       "from": "general ledger",
       "verb": "is part of",
-      "to": "bookkeeping"
+      "to": "bookkeeping",
+      "translations": {
+        "de": {
+          "name": "Hauptbuch ist Teil der Buchführung"
+        },
+        "it": {
+          "name": "libro mastro è parte della tenuta della contabilità"
+        },
+        "fr": {
+          "name": "grand livre fait partie de la tenue de livres"
+        },
+        "es": {
+          "name": "libro mayor es parte de la teneduría de libros"
+        },
+        "zh": {
+          "name": "总分类账隶属于簿记"
+        },
+        "ar": {
+          "name": "دفتر الأستاذ العام جزء من مسك الدفاتر"
+        }
+      }
     },
     {
       "name": "general journal is part of bookkeeping",
       "from": "general journal",
       "verb": "is part of",
-      "to": "bookkeeping"
+      "to": "bookkeeping",
+      "translations": {
+        "de": {
+          "name": "allgemeines Journal ist Teil der Buchführung"
+        },
+        "it": {
+          "name": "libro giornale è parte della tenuta della contabilità"
+        },
+        "fr": {
+          "name": "journal général fait partie de la tenue de livres"
+        },
+        "es": {
+          "name": "libro diario es parte de la teneduría de libros"
+        },
+        "zh": {
+          "name": "普通日记账隶属于簿记"
+        },
+        "ar": {
+          "name": "دفتر اليومية العامة جزء من مسك الدفاتر"
+        }
+      }
     },
     {
       "name": "journal entry is part of bookkeeping",
       "from": "journal entry",
       "verb": "is part of",
-      "to": "bookkeeping"
+      "to": "bookkeeping",
+      "translations": {
+        "de": {
+          "name": "Buchungssatz ist Teil der Buchführung"
+        },
+        "it": {
+          "name": "scrittura contabile è parte della tenuta della contabilità"
+        },
+        "fr": {
+          "name": "écriture comptable fait partie de la tenue de livres"
+        },
+        "es": {
+          "name": "asiento contable es parte de la teneduría de libros"
+        },
+        "zh": {
+          "name": "会计分录隶属于簿记"
+        },
+        "ar": {
+          "name": "قيد اليومية جزء من مسك الدفاتر"
+        }
+      }
     },
     {
       "name": "double-entry bookkeeping is part of bookkeeping",
       "from": "double-entry bookkeeping",
       "verb": "is part of",
-      "to": "bookkeeping"
+      "to": "bookkeeping",
+      "translations": {
+        "de": {
+          "name": "doppelte Buchführung ist Teil der Buchführung"
+        },
+        "it": {
+          "name": "contabilità in partita doppia è parte della tenuta della contabilità"
+        },
+        "fr": {
+          "name": "comptabilité en partie double fait partie de la tenue de livres"
+        },
+        "es": {
+          "name": "contabilidad por partida doble es parte de la teneduría de libros"
+        },
+        "zh": {
+          "name": "复式记账法隶属于簿记"
+        },
+        "ar": {
+          "name": "مسك الدفاتر بالقيد المزدوج جزء من مسك الدفاتر"
+        }
+      }
     },
     {
       "name": "debits and credits is part of bookkeeping",
       "from": "debits and credits",
       "verb": "is part of",
-      "to": "bookkeeping"
+      "to": "bookkeeping",
+      "translations": {
+        "de": {
+          "name": "Soll und Haben sind Teil der Buchführung"
+        },
+        "it": {
+          "name": "dare e avere sono parte della tenuta della contabilità"
+        },
+        "fr": {
+          "name": "débit et crédit font partie de la tenue de livres"
+        },
+        "es": {
+          "name": "debe y haber son parte de la teneduría de libros"
+        },
+        "zh": {
+          "name": "借方和贷方隶属于簿记"
+        },
+        "ar": {
+          "name": "المدين والدائن جزء من مسك الدفاتر"
+        }
+      }
     },
     {
       "name": "chart of accounts is part of bookkeeping",
       "from": "chart of accounts",
       "verb": "is part of",
-      "to": "bookkeeping"
+      "to": "bookkeeping",
+      "translations": {
+        "de": {
+          "name": "Kontenplan ist Teil der Buchführung"
+        },
+        "it": {
+          "name": "piano dei conti è parte della tenuta della contabilità"
+        },
+        "fr": {
+          "name": "plan comptable fait partie de la tenue de livres"
+        },
+        "es": {
+          "name": "plan de cuentas es parte de la teneduría de libros"
+        },
+        "zh": {
+          "name": "会计科目表隶属于簿记"
+        },
+        "ar": {
+          "name": "دليل الحسابات جزء من مسك الدفاتر"
+        }
+      }
     },
     {
       "name": "trial balance is part of bookkeeping",
       "from": "trial balance",
       "verb": "is part of",
-      "to": "bookkeeping"
+      "to": "bookkeeping",
+      "translations": {
+        "de": {
+          "name": "Saldenbilanz ist Teil der Buchführung"
+        },
+        "it": {
+          "name": "bilancio di verifica è parte della tenuta della contabilità"
+        },
+        "fr": {
+          "name": "balance de vérification fait partie de la tenue de livres"
+        },
+        "es": {
+          "name": "balance de comprobación es parte de la teneduría de libros"
+        },
+        "zh": {
+          "name": "试算表隶属于簿记"
+        },
+        "ar": {
+          "name": "ميزان المراجعة جزء من مسك الدفاتر"
+        }
+      }
     },
     {
       "name": "financial transaction is part of bookkeeping",
       "from": "financial transaction",
       "verb": "is part of",
-      "to": "bookkeeping"
+      "to": "bookkeeping",
+      "translations": {
+        "de": {
+          "name": "Finanztransaktion ist Teil der Buchführung"
+        },
+        "it": {
+          "name": "transazione finanziaria è parte della tenuta della contabilità"
+        },
+        "fr": {
+          "name": "transaction financière fait partie de la tenue de livres"
+        },
+        "es": {
+          "name": "transacción financiera es parte de la teneduría de libros"
+        },
+        "zh": {
+          "name": "金融交易隶属于簿记"
+        },
+        "ar": {
+          "name": "المعاملة المالية جزء من مسك الدفاتر"
+        }
+      }
     },
     {
       "name": "invoice is part of bookkeeping",
       "from": "invoice",
       "verb": "is part of",
-      "to": "bookkeeping"
+      "to": "bookkeeping",
+      "translations": {
+        "de": {
+          "name": "Faktura ist Teil der Buchführung"
+        },
+        "it": {
+          "name": "fattura è parte della tenuta della contabilità"
+        },
+        "fr": {
+          "name": "facture commerciale fait partie de la tenue de livres"
+        },
+        "es": {
+          "name": "factura comercial es parte de la teneduría de libros"
+        },
+        "zh": {
+          "name": "发票隶属于簿记"
+        },
+        "ar": {
+          "name": "الفاتورة التجارية جزء من مسك الدفاتر"
+        }
+      }
     },
     {
       "name": "petty cash is part of bookkeeping",
       "from": "petty cash",
       "verb": "is part of",
-      "to": "bookkeeping"
+      "to": "bookkeeping",
+      "translations": {
+        "de": {
+          "name": "Handkasse ist Teil der Buchführung"
+        },
+        "it": {
+          "name": "piccola cassa è parte della tenuta della contabilità"
+        },
+        "fr": {
+          "name": "petite caisse fait partie de la tenue de livres"
+        },
+        "es": {
+          "name": "caja chica es parte de la teneduría de libros"
+        },
+        "zh": {
+          "name": "零用现金隶属于簿记"
+        },
+        "ar": {
+          "name": "صندوق النثريات جزء من مسك الدفاتر"
+        }
+      }
     },
     {
       "name": "bank reconciliation is part of bookkeeping",
       "from": "bank reconciliation",
       "verb": "is part of",
-      "to": "bookkeeping"
+      "to": "bookkeeping",
+      "translations": {
+        "de": {
+          "name": "Bankabstimmung ist Teil der Buchführung"
+        },
+        "it": {
+          "name": "riconciliazione bancaria è parte della tenuta della contabilità"
+        },
+        "fr": {
+          "name": "rapprochement bancaire fait partie de la tenue de livres"
+        },
+        "es": {
+          "name": "conciliación bancaria es parte de la teneduría de libros"
+        },
+        "zh": {
+          "name": "银行对账隶属于簿记"
+        },
+        "ar": {
+          "name": "التسوية البنكية جزء من مسك الدفاتر"
+        }
+      }
     },
     {
       "name": "operating margin is part of management accounting",
       "from": "operating margin",
       "verb": "is part of",
-      "to": "management accounting"
+      "to": "management accounting",
+      "translations": {
+        "de": {
+          "name": "operative Marge ist Teil des Controllings"
+        },
+        "it": {
+          "name": "margine operativo è parte della contabilità direzionale"
+        },
+        "fr": {
+          "name": "marge opérationnelle fait partie de la comptabilité de gestion"
+        },
+        "es": {
+          "name": "margen operativo es parte de la contabilidad de gestión"
+        },
+        "zh": {
+          "name": "营业利润率隶属于管理会计"
+        },
+        "ar": {
+          "name": "هامش الربح التشغيلي جزء من المحاسبة الإدارية"
+        }
+      }
     },
     {
       "name": "working capital is part of management accounting",
       "from": "working capital",
       "verb": "is part of",
-      "to": "management accounting"
+      "to": "management accounting",
+      "translations": {
+        "de": {
+          "name": "Nettoumlaufvermögen ist Teil des Controllings"
+        },
+        "it": {
+          "name": "capitale circolante netto è parte della contabilità direzionale"
+        },
+        "fr": {
+          "name": "fonds de roulement fait partie de la comptabilité de gestion"
+        },
+        "es": {
+          "name": "capital de trabajo es parte de la contabilidad de gestión"
+        },
+        "zh": {
+          "name": "营运资本隶属于管理会计"
+        },
+        "ar": {
+          "name": "رأس المال العامل جزء من المحاسبة الإدارية"
+        }
+      }
     },
     {
       "name": "current ratio is part of management accounting",
       "from": "current ratio",
       "verb": "is part of",
-      "to": "management accounting"
+      "to": "management accounting",
+      "translations": {
+        "de": {
+          "name": "Liquidität dritten Grades ist Teil des Controllings"
+        },
+        "it": {
+          "name": "indice di liquidità corrente è parte della contabilità direzionale"
+        },
+        "fr": {
+          "name": "ratio de liquidité générale fait partie de la comptabilité de gestion"
+        },
+        "es": {
+          "name": "ratio de liquidez general es parte de la contabilidad de gestión"
+        },
+        "zh": {
+          "name": "流动比率隶属于管理会计"
+        },
+        "ar": {
+          "name": "نسبة التداول جزء من المحاسبة الإدارية"
+        }
+      }
     },
     {
       "name": "quick ratio is part of management accounting",
       "from": "quick ratio",
       "verb": "is part of",
-      "to": "management accounting"
+      "to": "management accounting",
+      "translations": {
+        "de": {
+          "name": "Liquidität zweiten Grades ist Teil des Controllings"
+        },
+        "it": {
+          "name": "indice di liquidità secca è parte della contabilità direzionale"
+        },
+        "fr": {
+          "name": "ratio de liquidité réduite fait partie de la comptabilité de gestion"
+        },
+        "es": {
+          "name": "prueba ácida es parte de la contabilidad de gestión"
+        },
+        "zh": {
+          "name": "速动比率隶属于管理会计"
+        },
+        "ar": {
+          "name": "نسبة السيولة السريعة جزء من المحاسبة الإدارية"
+        }
+      }
     },
     {
       "name": "debt-to-equity ratio is part of management accounting",
       "from": "debt-to-equity ratio",
       "verb": "is part of",
-      "to": "management accounting"
+      "to": "management accounting",
+      "translations": {
+        "de": {
+          "name": "Verschuldungsgrad ist Teil des Controllings"
+        },
+        "it": {
+          "name": "rapporto di indebitamento è parte della contabilità direzionale"
+        },
+        "fr": {
+          "name": "ratio d'endettement fait partie de la comptabilité de gestion"
+        },
+        "es": {
+          "name": "ratio de endeudamiento es parte de la contabilidad de gestión"
+        },
+        "zh": {
+          "name": "产权比率隶属于管理会计"
+        },
+        "ar": {
+          "name": "نسبة الدين إلى حقوق الملكية جزء من المحاسبة الإدارية"
+        }
+      }
     },
     {
       "name": "accounting liquidity is part of management accounting",
       "from": "accounting liquidity",
       "verb": "is part of",
-      "to": "management accounting"
+      "to": "management accounting",
+      "translations": {
+        "de": {
+          "name": "bilanzielle Liquidität ist Teil des Controllings"
+        },
+        "it": {
+          "name": "liquidità contabile è parte della contabilità direzionale"
+        },
+        "fr": {
+          "name": "liquidité comptable fait partie de la comptabilité de gestion"
+        },
+        "es": {
+          "name": "liquidez contable es parte de la contabilidad de gestión"
+        },
+        "zh": {
+          "name": "会计流动性隶属于管理会计"
+        },
+        "ar": {
+          "name": "السيولة المحاسبية جزء من المحاسبة الإدارية"
+        }
+      }
     },
     {
       "name": "solvency is part of management accounting",
       "from": "solvency",
       "verb": "is part of",
-      "to": "management accounting"
+      "to": "management accounting",
+      "translations": {
+        "de": {
+          "name": "Solvenz ist Teil des Controllings"
+        },
+        "it": {
+          "name": "solvibilità è parte della contabilità direzionale"
+        },
+        "fr": {
+          "name": "solvabilité fait partie de la comptabilité de gestion"
+        },
+        "es": {
+          "name": "solvencia es parte de la contabilidad de gestión"
+        },
+        "zh": {
+          "name": "偿付能力隶属于管理会计"
+        },
+        "ar": {
+          "name": "الملاءة المالية جزء من المحاسبة الإدارية"
+        }
+      }
     },
     {
       "name": "leverage is part of management accounting",
       "from": "leverage",
       "verb": "is part of",
-      "to": "management accounting"
+      "to": "management accounting",
+      "translations": {
+        "de": {
+          "name": "Hebelwirkung ist Teil des Controllings"
+        },
+        "it": {
+          "name": "leva finanziaria è parte della contabilità direzionale"
+        },
+        "fr": {
+          "name": "effet de levier fait partie de la comptabilité de gestion"
+        },
+        "es": {
+          "name": "apalancamiento es parte de la contabilidad de gestión"
+        },
+        "zh": {
+          "name": "杠杆隶属于管理会计"
+        },
+        "ar": {
+          "name": "الرافعة المالية جزء من المحاسبة الإدارية"
+        }
+      }
     },
     {
       "name": "asset turnover is part of management accounting",
       "from": "asset turnover",
       "verb": "is part of",
-      "to": "management accounting"
+      "to": "management accounting",
+      "translations": {
+        "de": {
+          "name": "Kapitalumschlag ist Teil des Controllings"
+        },
+        "it": {
+          "name": "rotazione dell'attivo è parte della contabilità direzionale"
+        },
+        "fr": {
+          "name": "rotation de l'actif fait partie de la comptabilité de gestion"
+        },
+        "es": {
+          "name": "rotación de activos es parte de la contabilidad de gestión"
+        },
+        "zh": {
+          "name": "资产周转率隶属于管理会计"
+        },
+        "ar": {
+          "name": "معدل دوران الأصول جزء من المحاسبة الإدارية"
+        }
+      }
     },
     {
       "name": "budget is part of management accounting",
       "from": "budget",
       "verb": "is part of",
-      "to": "management accounting"
+      "to": "management accounting",
+      "translations": {
+        "de": {
+          "name": "Budget ist Teil des Controllings"
+        },
+        "it": {
+          "name": "bilancio preventivo è parte della contabilità direzionale"
+        },
+        "fr": {
+          "name": "budget fait partie de la comptabilité de gestion"
+        },
+        "es": {
+          "name": "presupuesto es parte de la contabilidad de gestión"
+        },
+        "zh": {
+          "name": "预算隶属于管理会计"
+        },
+        "ar": {
+          "name": "الميزانية جزء من المحاسبة الإدارية"
+        }
+      }
     },
     {
       "name": "overhead is part of management accounting",
       "from": "overhead",
       "verb": "is part of",
-      "to": "management accounting"
+      "to": "management accounting",
+      "translations": {
+        "de": {
+          "name": "Gemeinkosten sind Teil des Controllings"
+        },
+        "it": {
+          "name": "spese generali sono parte della contabilità direzionale"
+        },
+        "fr": {
+          "name": "frais généraux font partie de la comptabilité de gestion"
+        },
+        "es": {
+          "name": "gastos generales son parte de la contabilidad de gestión"
+        },
+        "zh": {
+          "name": "间接费用隶属于管理会计"
+        },
+        "ar": {
+          "name": "التكاليف غير المباشرة جزء من المحاسبة الإدارية"
+        }
+      }
     },
     {
       "name": "cost center is part of management accounting",
       "from": "cost center",
       "verb": "is part of",
-      "to": "management accounting"
+      "to": "management accounting",
+      "translations": {
+        "de": {
+          "name": "Kostenstelle ist Teil des Controllings"
+        },
+        "it": {
+          "name": "centro di costo è parte della contabilità direzionale"
+        },
+        "fr": {
+          "name": "centre de coûts fait partie de la comptabilité de gestion"
+        },
+        "es": {
+          "name": "centro de costes es parte de la contabilidad de gestión"
+        },
+        "zh": {
+          "name": "成本中心隶属于管理会计"
+        },
+        "ar": {
+          "name": "مركز التكلفة جزء من المحاسبة الإدارية"
+        }
+      }
     },
     {
       "name": "payroll is part of management accounting",
       "from": "payroll",
       "verb": "is part of",
-      "to": "management accounting"
+      "to": "management accounting",
+      "translations": {
+        "de": {
+          "name": "Lohnliste ist Teil des Controllings"
+        },
+        "it": {
+          "name": "libro paga è parte della contabilità direzionale"
+        },
+        "fr": {
+          "name": "livre de paie fait partie de la comptabilité de gestion"
+        },
+        "es": {
+          "name": "nómina es parte de la contabilidad de gestión"
+        },
+        "zh": {
+          "name": "工资单隶属于管理会计"
+        },
+        "ar": {
+          "name": "كشف الرواتب جزء من المحاسبة الإدارية"
+        }
+      }
     },
     {
       "name": "internal control is part of auditing",
       "from": "internal control",
       "verb": "is part of",
-      "to": "auditing"
+      "to": "auditing",
+      "translations": {
+        "de": {
+          "name": "internes Kontrollsystem ist Teil der Wirtschaftsprüfung"
+        },
+        "it": {
+          "name": "controllo interno è parte della revisione contabile"
+        },
+        "fr": {
+          "name": "contrôle interne fait partie de la révision comptable"
+        },
+        "es": {
+          "name": "control interno es parte de la auditoría contable"
+        },
+        "zh": {
+          "name": "内部控制隶属于审计（会计）"
+        },
+        "ar": {
+          "name": "الرقابة الداخلية جزء من تدقيق الحسابات"
+        }
+      }
     },
     {
       "name": "accounting standard is part of auditing",
       "from": "accounting standard",
       "verb": "is part of",
-      "to": "auditing"
+      "to": "auditing",
+      "translations": {
+        "de": {
+          "name": "Rechnungslegungsstandard ist Teil der Wirtschaftsprüfung"
+        },
+        "it": {
+          "name": "principio contabile è parte della revisione contabile"
+        },
+        "fr": {
+          "name": "norme comptable fait partie de la révision comptable"
+        },
+        "es": {
+          "name": "norma contable es parte de la auditoría contable"
+        },
+        "zh": {
+          "name": "会计准则隶属于审计（会计）"
+        },
+        "ar": {
+          "name": "المعيار المحاسبي جزء من تدقيق الحسابات"
+        }
+      }
     },
     {
       "name": "International Financial Reporting Standards is part of auditing",
       "from": "International Financial Reporting Standards",
       "verb": "is part of",
-      "to": "auditing"
+      "to": "auditing",
+      "translations": {
+        "de": {
+          "name": "International Financial Reporting Standards sind Teil der Wirtschaftsprüfung"
+        },
+        "it": {
+          "name": "International Financial Reporting Standards sono parte della revisione contabile"
+        },
+        "fr": {
+          "name": "Normes internationales d'information financière font partie de la révision comptable"
+        },
+        "es": {
+          "name": "Normas Internacionales de Información Financiera son parte de la auditoría contable"
+        },
+        "zh": {
+          "name": "国际财务报告准则隶属于审计（会计）"
+        },
+        "ar": {
+          "name": "المعايير الدولية لإعداد التقارير المالية جزء من تدقيق الحسابات"
+        }
+      }
     },
     {
       "name": "financial audit is part of auditing",
       "from": "financial audit",
       "verb": "is part of",
-      "to": "auditing"
+      "to": "auditing",
+      "translations": {
+        "de": {
+          "name": "Abschlussprüfung ist Teil der Wirtschaftsprüfung"
+        },
+        "it": {
+          "name": "revisione del bilancio è parte della revisione contabile"
+        },
+        "fr": {
+          "name": "audit financier fait partie de la révision comptable"
+        },
+        "es": {
+          "name": "auditoría financiera es parte de la auditoría contable"
+        },
+        "zh": {
+          "name": "财务审计隶属于审计（会计）"
+        },
+        "ar": {
+          "name": "التدقيق المالي جزء من تدقيق الحسابات"
+        }
+      }
     },
     {
       "name": "FIFO and LIFO accounting is part of cost accounting",
       "from": "FIFO and LIFO accounting",
       "verb": "is part of",
-      "to": "cost accounting"
+      "to": "cost accounting",
+      "translations": {
+        "de": {
+          "name": "FIFO- und LIFO-Verfahren sind Teil der Kosten- und Leistungsrechnung"
+        },
+        "it": {
+          "name": "metodi FIFO e LIFO sono parte della contabilità analitica"
+        },
+        "fr": {
+          "name": "méthodes FIFO et LIFO font partie de la comptabilité analytique"
+        },
+        "es": {
+          "name": "métodos FIFO y LIFO son parte de la contabilidad de costes"
+        },
+        "zh": {
+          "name": "FIFO和LIFO存货计价法隶属于成本会计"
+        },
+        "ar": {
+          "name": "طريقتا FIFO و LIFO جزء من محاسبة التكاليف"
+        }
+      }
     },
     {
       "name": "months in a fiscal year",
       "from": "month",
       "verb": "in",
-      "to": "fiscal year"
+      "to": "fiscal year",
+      "translations": {
+        "de": {
+          "name": "Monate in einem Geschäftsjahr"
+        },
+        "it": {
+          "name": "mesi in un esercizio finanziario"
+        },
+        "fr": {
+          "name": "mois dans un exercice comptable"
+        },
+        "es": {
+          "name": "meses en un ejercicio fiscal"
+        },
+        "zh": {
+          "name": "财政年度的月数"
+        },
+        "ar": {
+          "name": "أشهر السنة المالية"
+        }
+      }
     }
   ],
   "formulas": [
@@ -1710,7 +3474,33 @@
       "assigned": [
         "liability",
         "equity"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition der Bilanzgleichung",
+          "description": "die Bilanzidentität, nach der das Vermögen eines Unternehmens entweder durch Fremdkapital (Verbindlichkeiten) oder durch die Eigentümer (Eigenkapital) finanziert ist, sodass beide Seiten einer Bilanz stets übereinstimmen"
+        },
+        "it": {
+          "name": "definizione dell'equazione contabile",
+          "description": "l'identità di bilancio secondo cui le attività di un'impresa sono finanziate o con debiti (passività) o dai proprietari (patrimonio netto), per cui i due lati di uno stato patrimoniale coincidono sempre"
+        },
+        "fr": {
+          "name": "définition de l'équation comptable",
+          "description": "l'identité du bilan selon laquelle les actifs d'une entreprise sont financés soit par des dettes (passif), soit par les propriétaires (capitaux propres), de sorte que les deux côtés d'un bilan sont toujours égaux"
+        },
+        "es": {
+          "name": "definición de la ecuación contable",
+          "description": "la identidad del balance según la cual los activos de una empresa se financian o con deuda (pasivos) o por los propietarios (patrimonio neto), de modo que los dos lados de un balance siempre coinciden"
+        },
+        "zh": {
+          "name": "会计恒等式的定义",
+          "description": "资产负债表恒等式：公司的资产要么由债务（负债）融资，要么由所有者（所有者权益）融资，因此资产负债表的两边总是相等"
+        },
+        "ar": {
+          "name": "تعريف المعادلة المحاسبية",
+          "description": "متطابقة الميزانية العمومية التي تنص على أن أصول الشركة تُموَّل إما بالدين (الالتزامات) وإما من المالكين (حقوق الملكية)، ولذلك يتساوى جانبا الميزانية العمومية دائماً"
+        }
+      }
     },
     {
       "name": "definition of net income",
@@ -1720,7 +3510,33 @@
       "assigned": [
         "revenue",
         "expense"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition des Jahresüberschusses",
+          "description": "der Gewinn einer Periode, der übrig bleibt, nachdem alle Aufwendungen einschließlich Zinsen und Steuern vom Erlös abgezogen sind"
+        },
+        "it": {
+          "name": "definizione dell'utile netto",
+          "description": "l'utile di un periodo che rimane dopo che tutte le spese, compresi interessi e imposte, sono state dedotte dai ricavi"
+        },
+        "fr": {
+          "name": "définition du résultat net",
+          "description": "le bénéfice d'une période qui reste après déduction de toutes les charges, y compris les intérêts et les impôts, du chiffre d'affaires"
+        },
+        "es": {
+          "name": "definición del beneficio neto",
+          "description": "el beneficio de un periodo que queda después de deducir de los ingresos todos los gastos, incluidos los intereses y los impuestos"
+        },
+        "zh": {
+          "name": "净利润的定义",
+          "description": "从收入中扣除包括利息和税费在内的所有费用后剩余的当期利润"
+        },
+        "ar": {
+          "name": "تعريف صافي الدخل",
+          "description": "ربح الفترة المتبقي بعد خصم جميع المصروفات، بما فيها الفوائد والضرائب، من الإيرادات"
+        }
+      }
     },
     {
       "name": "definition of gross profit",
@@ -1730,7 +3546,33 @@
       "assigned": [
         "revenue",
         "cost of goods sold"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition des Bruttogewinns",
+          "description": "der Gewinn nach den direkten Kosten der Herstellung der verkauften Waren, vor den betrieblichen Aufwendungen wie Vertrieb, Verwaltung, Zinsen und Steuern"
+        },
+        "it": {
+          "name": "definizione dell'utile lordo",
+          "description": "l'utile dopo i costi diretti di produzione dei beni venduti, prima delle spese operative come vendita, amministrazione, interessi e imposte"
+        },
+        "fr": {
+          "name": "définition du bénéfice brut",
+          "description": "le bénéfice après les coûts directs de production des biens vendus, avant les charges d'exploitation telles que la vente, l'administration, les intérêts et les impôts"
+        },
+        "es": {
+          "name": "definición del beneficio bruto",
+          "description": "el beneficio después de los costes directos de producción de los bienes vendidos, antes de los gastos operativos como ventas, administración, intereses e impuestos"
+        },
+        "zh": {
+          "name": "毛利的定义",
+          "description": "扣除生产已售商品的直接成本之后、扣除销售、管理、利息和税费等经营费用之前的利润"
+        },
+        "ar": {
+          "name": "تعريف مجمل الربح",
+          "description": "الربح بعد خصم التكاليف المباشرة لإنتاج السلع المباعة وقبل خصم المصروفات التشغيلية مثل البيع والإدارة والفوائد والضرائب"
+        }
+      }
     },
     {
       "name": "definition of working capital",
@@ -1740,7 +3582,33 @@
       "assigned": [
         "current asset",
         "current liability"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition des Nettoumlaufvermögens",
+          "description": "die für das Tagesgeschäft verfügbaren Mittel, der Teil des Umlaufvermögens, der nicht zur Begleichung der innerhalb eines Jahres fälligen Schulden benötigt wird"
+        },
+        "it": {
+          "name": "definizione del capitale circolante netto",
+          "description": "i fondi disponibili per le operazioni quotidiane, la parte dell'attivo corrente che non serve a pagare i debiti in scadenza entro un anno"
+        },
+        "fr": {
+          "name": "définition du fonds de roulement",
+          "description": "les fonds disponibles pour les opérations courantes, la part de l'actif courant qui n'est pas nécessaire pour payer les dettes exigibles dans l'année"
+        },
+        "es": {
+          "name": "definición del capital de trabajo",
+          "description": "los fondos disponibles para las operaciones diarias, la parte del activo corriente que no se necesita para pagar las deudas que vencen en un año"
+        },
+        "zh": {
+          "name": "营运资本的定义",
+          "description": "可用于日常经营的资金，即流动资产中不需要用来偿还一年内到期债务的部分"
+        },
+        "ar": {
+          "name": "تعريف رأس المال العامل",
+          "description": "الأموال المتاحة للعمليات اليومية، وهي جزء الأصول المتداولة الذي لا يلزم لسداد الديون المستحقة خلال سنة"
+        }
+      }
     },
     {
       "name": "definition of current ratio",
@@ -1750,7 +3618,33 @@
       "assigned": [
         "current asset",
         "current liability"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition der Liquidität dritten Grades",
+          "description": "eine Liquiditätskennzahl, die zeigt, wie oft die innerhalb eines Jahres fälligen Schulden durch die Vermögenswerte gedeckt sind, die sich innerhalb eines Jahres in Barmittel umwandeln lassen; z. B. weist ein Wert unter 1 auf einen möglichen Liquiditätsengpass hin"
+        },
+        "it": {
+          "name": "definizione dell'indice di liquidità corrente",
+          "description": "una misura di liquidità che mostra quante volte i debiti in scadenza entro un anno sono coperti dalle attività che possono essere convertite in liquidità entro un anno; ad es. un indice inferiore a 1 segnala una possibile carenza di liquidità"
+        },
+        "fr": {
+          "name": "définition du ratio de liquidité générale",
+          "description": "une mesure de liquidité qui montre combien de fois les dettes exigibles dans l'année sont couvertes par les actifs convertibles en trésorerie dans l'année ; p. ex. un ratio inférieur à 1 signale un possible manque de trésorerie"
+        },
+        "es": {
+          "name": "definición de la ratio de liquidez general",
+          "description": "una medida de liquidez que muestra cuántas veces las deudas que vencen en un año están cubiertas por los activos que pueden convertirse en efectivo en un año; p. ej., una ratio inferior a 1 indica una posible falta de liquidez"
+        },
+        "zh": {
+          "name": "流动比率的定义",
+          "description": "一种流动性指标，表示一年内到期的债务能被一年内可变现的资产覆盖多少倍；例如比率低于1表明可能出现现金短缺"
+        },
+        "ar": {
+          "name": "تعريف نسبة التداول",
+          "description": "مقياس للسيولة يبين كم مرة تغطي الأصولُ القابلة للتحويل إلى نقد خلال سنة الديونَ المستحقة خلال سنة؛ فمثلاً تشير نسبة أقل من 1 إلى نقص محتمل في النقد"
+        }
+      }
     },
     {
       "name": "definition of quick ratio",
@@ -1761,7 +3655,33 @@
         "current asset",
         "inventory",
         "current liability"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition der Liquidität zweiten Grades",
+          "description": "eine strengere Liquiditätskennzahl als die Liquidität dritten Grades, die die Vorräte weglässt, weil der Verkauf von Lagerbeständen lange dauern kann, sodass nur die Vermögenswerte zählen, die Barmittel oder nahezu Barmittel sind"
+        },
+        "it": {
+          "name": "definizione dell'indice di liquidità secca",
+          "description": "una misura di liquidità più severa dell'indice di liquidità corrente che esclude le rimanenze, perché la vendita delle scorte può richiedere molto tempo, così contano solo le attività che sono liquidità o quasi liquidità"
+        },
+        "fr": {
+          "name": "définition du ratio de liquidité réduite",
+          "description": "une mesure de liquidité plus stricte que le ratio de liquidité générale, qui exclut les stocks, car leur vente peut prendre du temps, de sorte que seuls comptent les actifs qui sont de la trésorerie ou presque"
+        },
+        "es": {
+          "name": "definición de la prueba ácida",
+          "description": "una medida de liquidez más estricta que la ratio de liquidez general que deja fuera las existencias, porque su venta puede tardar mucho, de modo que solo cuentan los activos que son efectivo o casi efectivo"
+        },
+        "zh": {
+          "name": "速动比率的定义",
+          "description": "比流动比率更严格的流动性指标，它不计存货，因为存货可能需要很长时间才能售出，所以只计算现金或接近现金的资产"
+        },
+        "ar": {
+          "name": "تعريف نسبة السيولة السريعة",
+          "description": "مقياس للسيولة أكثر صرامة من نسبة التداول، يستبعد المخزون لأن بيعه قد يستغرق وقتاً طويلاً، فلا تُحتسب إلا الأصول النقدية أو شبه النقدية"
+        }
+      }
     },
     {
       "name": "definition of debt-to-equity ratio",
@@ -1771,7 +3691,33 @@
       "assigned": [
         "liability",
         "equity"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition des Verschuldungsgrads",
+          "description": "die Hebelwirkung eines Unternehmens, wie viel der Finanzierung von Gläubigern im Vergleich zu den Eigentümern stammt; ein hoher Verschuldungsgrad bedeutet mehr finanzielles Risiko, aber potenziell eine höhere Eigenkapitalrendite"
+        },
+        "it": {
+          "name": "definizione del rapporto di indebitamento",
+          "description": "la leva finanziaria di un'impresa, quanta parte del finanziamento proviene dai creditori rispetto ai proprietari; un rapporto elevato significa più rischio finanziario ma potenzialmente un rendimento del capitale proprio più alto"
+        },
+        "fr": {
+          "name": "définition du ratio d'endettement",
+          "description": "l'effet de levier d'une entreprise, la part du financement qui provient des créanciers par rapport aux propriétaires ; un ratio élevé signifie plus de risque financier, mais potentiellement une rentabilité des capitaux propres plus élevée"
+        },
+        "es": {
+          "name": "definición de la ratio de endeudamiento",
+          "description": "el apalancamiento de una empresa, cuánto de la financiación procede de los acreedores en comparación con los propietarios; una ratio alta significa más riesgo financiero, pero potencialmente una mayor rentabilidad sobre el patrimonio neto"
+        },
+        "zh": {
+          "name": "产权比率的定义",
+          "description": "公司的杠杆，即融资中来自债权人的部分与来自所有者的部分之比；比率高意味着财务风险更大，但可能带来更高的净资产收益率"
+        },
+        "ar": {
+          "name": "تعريف نسبة الدين إلى حقوق الملكية",
+          "description": "الرافعة المالية للشركة، أي مقدار التمويل الآتي من الدائنين مقارنةً بالمالكين؛ وتعني النسبة المرتفعة مخاطر مالية أكبر، لكنها قد تعني عائداً أعلى على حقوق الملكية"
+        }
+      }
     },
     {
       "name": "straight-line depreciation",
@@ -1782,7 +3728,33 @@
         "cost",
         "salvage value",
         "useful life"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "lineare Abschreibung",
+          "description": "die einfachste Art, die Kosten eines Vermögenswerts über seine Nutzungsdauer zu verteilen: Jedes Jahr wird derselbe Betrag als Aufwand gebucht, bis nur noch der Restwert übrig ist"
+        },
+        "it": {
+          "name": "ammortamento a quote costanti",
+          "description": "il modo più semplice di ripartire il costo di un bene sulla sua vita utile: ogni anno viene imputato a costo lo stesso importo finché rimane solo il valore residuo"
+        },
+        "fr": {
+          "name": "amortissement linéaire",
+          "description": "la manière la plus simple de répartir le coût d'un actif sur sa durée d'utilité : le même montant est passé en charges chaque année jusqu'à ce qu'il ne reste que la valeur résiduelle"
+        },
+        "es": {
+          "name": "amortización lineal",
+          "description": "la forma más sencilla de repartir el coste de un activo a lo largo de su vida útil: cada año se lleva a gastos el mismo importe hasta que solo queda el valor residual"
+        },
+        "zh": {
+          "name": "直线折旧法",
+          "description": "将资产成本分摊到其使用寿命内的最简单方法：每年计入相同金额的费用，直到只剩下残值"
+        },
+        "ar": {
+          "name": "الاستهلاك بالقسط الثابت",
+          "description": "أبسط طريقة لتوزيع تكلفة الأصل على عمره الإنتاجي: يُحمَّل المبلغ نفسه مصروفاً كل سنة حتى لا يتبقى سوى القيمة المتبقية"
+        }
+      }
     },
     {
       "name": "definition of book value",
@@ -1792,7 +3764,33 @@
       "assigned": [
         "cost",
         "accumulated depreciation"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition des Buchwerts",
+          "description": "der Wert eines Vermögenswerts in der Buchhaltung, die Anschaffungskosten abzüglich der bisher gebuchten Abschreibungen, der stark vom Marktwert abweichen kann"
+        },
+        "it": {
+          "name": "definizione del valore contabile",
+          "description": "il valore di un bene nei conti, il costo originario meno gli ammortamenti contabilizzati finora, che può differire molto dal valore di mercato"
+        },
+        "fr": {
+          "name": "définition de la valeur comptable",
+          "description": "la valeur d'un actif dans les comptes, le coût d'origine diminué des amortissements comptabilisés jusqu'ici, qui peut s'écarter fortement de la valeur de marché"
+        },
+        "es": {
+          "name": "definición del valor contable",
+          "description": "el valor de un activo en las cuentas, el coste original menos la amortización contabilizada hasta la fecha, que puede diferir mucho del valor de mercado"
+        },
+        "zh": {
+          "name": "账面价值的定义",
+          "description": "资产在账簿中的价值，即原始成本减去迄今已计提的折旧，可能与市场价值相差很大"
+        },
+        "ar": {
+          "name": "تعريف القيمة الدفترية",
+          "description": "قيمة الأصل في الحسابات، أي التكلفة الأصلية مطروحاً منها الاستهلاك المسجل حتى الآن، وقد تختلف كثيراً عن القيمة السوقية"
+        }
+      }
     },
     {
       "name": "definition of earnings per share",
@@ -1802,7 +3800,33 @@
       "assigned": [
         "net income",
         "number of shares"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition des Gewinns je Aktie",
+          "description": "der Teil des Jahresüberschusses, der auf eine Aktie entfällt, die meistgenutzte Kennzahl zum Vergleich der Rentabilität börsennotierter Unternehmen und die Grundlage des Kurs-Gewinn-Verhältnisses"
+        },
+        "it": {
+          "name": "definizione dell'utile per azione",
+          "description": "la parte dell'utile netto che spetta a un'azione, la misura più usata per confrontare la redditività delle società quotate e la base del rapporto prezzo/utili"
+        },
+        "fr": {
+          "name": "définition du bénéfice par action",
+          "description": "la part du résultat net qui revient à une action, la mesure la plus utilisée pour comparer la rentabilité des sociétés cotées et la base du ratio cours/bénéfice"
+        },
+        "es": {
+          "name": "definición del beneficio por acción",
+          "description": "la parte del beneficio neto que corresponde a una acción, la medida más usada para comparar la rentabilidad de las empresas cotizadas y la base de la relación precio-beneficio"
+        },
+        "zh": {
+          "name": "每股收益的定义",
+          "description": "净利润中归属于每一股的部分，是比较上市公司盈利能力最常用的指标，也是市盈率的基础"
+        },
+        "ar": {
+          "name": "تعريف ربحية السهم",
+          "description": "الجزء من صافي الدخل الذي يخص سهماً واحداً، وهو المقياس الأكثر استخداماً لمقارنة ربحية الشركات المدرجة في البورصة وأساس نسبة السعر إلى الأرباح"
+        }
+      }
     },
     {
       "name": "definition of retained earnings",
@@ -1813,7 +3837,33 @@
         "beginning retained earnings",
         "net income",
         "dividend"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition der Gewinnrücklagen",
+          "description": "der aufgelaufene Gewinn, den ein Unternehmen einbehalten hat, statt ihn als Dividende auszuschütten, von Periode zu Periode als Teil des Eigenkapitals fortgeschrieben"
+        },
+        "it": {
+          "name": "definizione degli utili non distribuiti",
+          "description": "l'utile accumulato che un'impresa ha trattenuto invece di distribuirlo come dividendi, riportato di periodo in periodo come parte del patrimonio netto"
+        },
+        "fr": {
+          "name": "définition des bénéfices non distribués",
+          "description": "le bénéfice accumulé qu'une entreprise a conservé au lieu de le verser sous forme de dividendes, reporté de période en période comme partie des capitaux propres"
+        },
+        "es": {
+          "name": "definición de las ganancias retenidas",
+          "description": "el beneficio acumulado que una empresa ha conservado en lugar de repartirlo como dividendos, trasladado de periodo en periodo como parte del patrimonio neto"
+        },
+        "zh": {
+          "name": "留存收益的定义",
+          "description": "公司保留下来而未作为股利分配的累计利润，作为所有者权益的一部分逐期结转"
+        },
+        "ar": {
+          "name": "تعريف الأرباح المحتجزة",
+          "description": "الربح المتراكم الذي احتفظت به الشركة بدلاً من توزيعه على المساهمين، ويُرحَّل من فترة إلى أخرى جزءاً من حقوق الملكية"
+        }
+      }
     },
     {
       "name": "definition of asset turnover",
@@ -1823,7 +3873,33 @@
       "assigned": [
         "revenue",
         "asset"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition des Kapitalumschlags",
+          "description": "eine Effizienzkennzahl dafür, wie viel Umsatz ein Unternehmen je Einheit Vermögen erzielt; ein Einzelhändler hat einen hohen Umschlag, ein Versorger mit schweren Anlagen einen niedrigen"
+        },
+        "it": {
+          "name": "definizione della rotazione dell'attivo",
+          "description": "una misura di efficienza di quanti ricavi un'impresa genera per unità di attivo; un dettagliante ha una rotazione alta, un'azienda di servizi pubblici con impianti pesanti una bassa"
+        },
+        "fr": {
+          "name": "définition de la rotation de l'actif",
+          "description": "une mesure d'efficience du chiffre d'affaires qu'une entreprise génère par unité d'actif ; un détaillant a une rotation élevée, un service public aux lourdes installations une rotation faible"
+        },
+        "es": {
+          "name": "definición de la rotación de activos",
+          "description": "una medida de eficiencia de cuántos ingresos genera una empresa por unidad de activos; un minorista tiene una rotación alta, una empresa de servicios públicos con grandes instalaciones, una baja"
+        },
+        "zh": {
+          "name": "资产周转率的定义",
+          "description": "衡量公司每单位资产产生多少收入的效率指标；零售商的周转率高，拥有大型设施的公用事业公司的周转率低"
+        },
+        "ar": {
+          "name": "تعريف معدل دوران الأصول",
+          "description": "مقياس للكفاءة يبين مقدار الإيرادات التي تحققها الشركة لكل وحدة من الأصول؛ لتاجر التجزئة معدل دوران مرتفع، ولشركة المرافق ذات المنشآت الثقيلة معدل منخفض"
+        }
+      }
     }
   ],
   "sources": [

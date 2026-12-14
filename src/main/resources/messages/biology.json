@@ -20,7 +20,33 @@
           "name": "Q420",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Biologie",
+          "description": "die Naturwissenschaft, die das Leben und die Lebewesen untersucht"
+        },
+        "it": {
+          "name": "biologia",
+          "description": "la scienza naturale che studia la vita e gli organismi viventi"
+        },
+        "fr": {
+          "name": "biologie",
+          "description": "la science naturelle qui étudie la vie et les organismes vivants"
+        },
+        "es": {
+          "name": "biología",
+          "description": "la ciencia natural que estudia la vida y los organismos vivos"
+        },
+        "zh": {
+          "name": "生物学",
+          "description": "研究生命和生物的自然科学"
+        },
+        "ar": {
+          "name": "علم الأحياء",
+          "description": "العلم الطبيعي الذي يدرس الحياة والكائنات الحية"
+        }
+      }
     },
     {
       "name": "science"
@@ -37,7 +63,33 @@
           "name": "Q7162",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Genetik",
+          "description": "das Teilgebiet der Biologie, das Gene, Vererbung und Variation untersucht"
+        },
+        "it": {
+          "name": "genetica",
+          "description": "la branca della biologia che studia i geni, l'ereditarietà e la variabilità"
+        },
+        "fr": {
+          "name": "génétique",
+          "description": "la branche de la biologie qui étudie les gènes, l'hérédité et la variation"
+        },
+        "es": {
+          "name": "genética",
+          "description": "la rama de la biología que estudia los genes, la herencia y la variación"
+        },
+        "zh": {
+          "name": "遗传学",
+          "description": "研究基因、遗传和变异的生物学分支"
+        },
+        "ar": {
+          "name": "علم الوراثة",
+          "description": "فرع علم الأحياء الذي يدرس الجينات والوراثة والتباين"
+        }
+      }
     },
     {
       "name": "ecology",
@@ -51,7 +103,33 @@
           "name": "Q7150",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Ökologie",
+          "description": "das Teilgebiet der Biologie, das Organismen und ihre Beziehungen zur Umwelt untersucht"
+        },
+        "it": {
+          "name": "ecologia",
+          "description": "la branca della biologia che studia gli organismi e il loro rapporto con l'ambiente"
+        },
+        "fr": {
+          "name": "écologie",
+          "description": "la branche de la biologie qui étudie les organismes et leurs relations avec l'environnement"
+        },
+        "es": {
+          "name": "ecología",
+          "description": "la rama de la biología que estudia los organismos y su relación con el entorno"
+        },
+        "zh": {
+          "name": "生态学",
+          "description": "研究生物及其与环境关系的生物学分支"
+        },
+        "ar": {
+          "name": "علم البيئة",
+          "description": "فرع علم الأحياء الذي يدرس الكائنات الحية وعلاقتها بالبيئة"
+        }
+      }
     },
     {
       "name": "physiology",
@@ -65,7 +143,33 @@
           "name": "Q521",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Physiologie",
+          "description": "das Teilgebiet der Biologie, das die Funktionen und Mechanismen lebender Systeme untersucht"
+        },
+        "it": {
+          "name": "fisiologia",
+          "description": "la branca della biologia che studia le funzioni e i meccanismi dei sistemi viventi"
+        },
+        "fr": {
+          "name": "physiologie",
+          "description": "la branche de la biologie qui étudie les fonctions et les mécanismes des systèmes vivants"
+        },
+        "es": {
+          "name": "fisiología",
+          "description": "la rama de la biología que estudia las funciones y los mecanismos de los sistemas vivos"
+        },
+        "zh": {
+          "name": "生理学",
+          "description": "研究生命系统功能和机制的生物学分支"
+        },
+        "ar": {
+          "name": "علم وظائف الأعضاء",
+          "description": "فرع علم الأحياء الذي يدرس وظائف الأنظمة الحية وآلياتها"
+        }
+      }
     },
     {
       "name": "microbiology",
@@ -79,7 +183,33 @@
           "name": "Q7193",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Mikrobiologie",
+          "description": "das Teilgebiet der Biologie, das mikroskopisch kleine Organismen untersucht"
+        },
+        "it": {
+          "name": "microbiologia",
+          "description": "la branca della biologia che studia gli organismi microscopici"
+        },
+        "fr": {
+          "name": "microbiologie",
+          "description": "la branche de la biologie qui étudie les organismes microscopiques"
+        },
+        "es": {
+          "name": "microbiología",
+          "description": "la rama de la biología que estudia los organismos microscópicos"
+        },
+        "zh": {
+          "name": "微生物学",
+          "description": "研究微生物的生物学分支"
+        },
+        "ar": {
+          "name": "علم الأحياء الدقيقة",
+          "description": "فرع علم الأحياء الذي يدرس الكائنات الحية المجهرية"
+        }
+      }
     },
     {
       "name": "cell",
@@ -107,7 +237,33 @@
           "name": "Q79899",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Zytoplasma",
+          "description": "das Material innerhalb einer Zelle ohne den Zellkern"
+        },
+        "it": {
+          "name": "citoplasma",
+          "description": "il materiale all'interno di una cellula, escluso il nucleo"
+        },
+        "fr": {
+          "name": "cytoplasme",
+          "description": "la matière contenue dans une cellule, à l'exclusion du noyau"
+        },
+        "es": {
+          "name": "citoplasma",
+          "description": "el material del interior de una célula, excluido el núcleo"
+        },
+        "zh": {
+          "name": "细胞质",
+          "description": "细胞内除细胞核以外的物质"
+        },
+        "ar": {
+          "name": "سيتوبلازم",
+          "description": "المادة الموجودة داخل الخلية باستثناء النواة"
+        }
+      }
     },
     {
       "name": "organelle",
@@ -121,7 +277,33 @@
           "name": "Q45948",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Organell",
+          "description": "eine spezialisierte Untereinheit innerhalb einer Zelle mit einer bestimmten Funktion"
+        },
+        "it": {
+          "name": "organello",
+          "description": "una subunità specializzata all'interno di una cellula che ha una funzione specifica"
+        },
+        "fr": {
+          "name": "organite",
+          "description": "une sous-unité spécialisée d'une cellule qui remplit une fonction précise"
+        },
+        "es": {
+          "name": "orgánulo",
+          "description": "una subunidad especializada dentro de una célula que tiene una función específica"
+        },
+        "zh": {
+          "name": "细胞器",
+          "description": "细胞内具有特定功能的特化亚单位"
+        },
+        "ar": {
+          "name": "عضية",
+          "description": "وحدة فرعية متخصصة داخل الخلية لها وظيفة محددة"
+        }
+      }
     },
     {
       "name": "mitochondrion",
@@ -135,7 +317,33 @@
           "name": "Q39572",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Mitochondrium",
+          "description": "das Organell, das den größten Teil des ATP der Zelle erzeugt"
+        },
+        "it": {
+          "name": "mitocondrio",
+          "description": "l'organello che produce la maggior parte dell'ATP della cellula"
+        },
+        "fr": {
+          "name": "mitochondrie",
+          "description": "l'organite qui produit la majeure partie de l'ATP de la cellule"
+        },
+        "es": {
+          "name": "mitocondria",
+          "description": "el orgánulo que produce la mayor parte del ATP de la célula"
+        },
+        "zh": {
+          "name": "线粒体",
+          "description": "产生细胞所需大部分 ATP 的细胞器"
+        },
+        "ar": {
+          "name": "متقدرة",
+          "description": "العضية التي تنتج معظم ما تحتاجه الخلية من ATP"
+        }
+      }
     },
     {
       "name": "chloroplast",
@@ -149,7 +357,33 @@
           "name": "Q47263",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Chloroplast",
+          "description": "das Organell, das in Pflanzenzellen die Photosynthese durchführt"
+        },
+        "it": {
+          "name": "cloroplasto",
+          "description": "l'organello che svolge la fotosintesi nelle cellule vegetali"
+        },
+        "fr": {
+          "name": "chloroplaste",
+          "description": "l'organite qui réalise la photosynthèse dans les cellules végétales"
+        },
+        "es": {
+          "name": "cloroplasto",
+          "description": "el orgánulo que realiza la fotosíntesis en las células vegetales"
+        },
+        "zh": {
+          "name": "叶绿体",
+          "description": "植物细胞中进行光合作用的细胞器"
+        },
+        "ar": {
+          "name": "بلاستيدة خضراء",
+          "description": "العضية التي تقوم بالتمثيل الضوئي في الخلايا النباتية"
+        }
+      }
     },
     {
       "name": "ribosome",
@@ -163,7 +397,33 @@
           "name": "Q42244",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Ribosom",
+          "description": "die Zellstruktur, die Proteine synthetisiert"
+        },
+        "it": {
+          "name": "ribosoma",
+          "description": "la struttura cellulare che sintetizza le proteine"
+        },
+        "fr": {
+          "name": "ribosome",
+          "description": "la structure cellulaire qui synthétise les protéines"
+        },
+        "es": {
+          "name": "ribosoma",
+          "description": "la estructura celular que sintetiza las proteínas"
+        },
+        "zh": {
+          "name": "核糖体",
+          "description": "合成蛋白质的细胞结构"
+        },
+        "ar": {
+          "name": "ريبوسوم",
+          "description": "البنية الخلوية التي تصنع البروتينات"
+        }
+      }
     },
     {
       "name": "cytoskeleton",
@@ -177,7 +437,33 @@
           "name": "Q154626",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Zytoskelett",
+          "description": "das Netz aus Filamenten, das einer Zelle ihre Form und innere Ordnung gibt"
+        },
+        "it": {
+          "name": "citoscheletro",
+          "description": "la rete di filamenti che conferisce alla cellula la sua forma e la sua organizzazione interna"
+        },
+        "fr": {
+          "name": "cytosquelette",
+          "description": "le réseau de filaments qui donne à la cellule sa forme et son organisation interne"
+        },
+        "es": {
+          "name": "citoesqueleto",
+          "description": "la red de filamentos que da a la célula su forma y su organización interna"
+        },
+        "zh": {
+          "name": "细胞骨架",
+          "description": "赋予细胞形状和内部组织的纤维网络"
+        },
+        "ar": {
+          "name": "هيكل خلوي",
+          "description": "شبكة الخيوط التي تمنح الخلية شكلها وتنظيمها الداخلي"
+        }
+      }
     },
     {
       "name": "mitosis",
@@ -191,7 +477,33 @@
           "name": "Q14763008",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Mitose",
+          "description": "Zellteilung, die zwei genetisch identische Tochterzellen hervorbringt"
+        },
+        "it": {
+          "name": "mitosi",
+          "description": "divisione cellulare che produce due cellule figlie geneticamente identiche"
+        },
+        "fr": {
+          "name": "mitose",
+          "description": "division cellulaire produisant deux cellules filles génétiquement identiques"
+        },
+        "es": {
+          "name": "mitosis",
+          "description": "división celular que produce dos células hijas genéticamente idénticas"
+        },
+        "zh": {
+          "name": "有丝分裂",
+          "description": "产生两个遗传上相同的子细胞的细胞分裂"
+        },
+        "ar": {
+          "name": "انقسام فتيلي",
+          "description": "انقسام خلوي ينتج خليتين بنويتين متطابقتين وراثيًا"
+        }
+      }
     },
     {
       "name": "meiosis",
@@ -205,7 +517,33 @@
           "name": "Q16424695",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Meiose",
+          "description": "Zellteilung, die vier genetisch unterschiedliche Keimzellen hervorbringt"
+        },
+        "it": {
+          "name": "meiosi",
+          "description": "divisione cellulare che produce quattro gameti geneticamente diversi"
+        },
+        "fr": {
+          "name": "méiose",
+          "description": "division cellulaire produisant quatre gamètes génétiquement différents"
+        },
+        "es": {
+          "name": "meiosis",
+          "description": "división celular que produce cuatro gametos genéticamente distintos"
+        },
+        "zh": {
+          "name": "减数分裂",
+          "description": "产生四个遗传上各不相同的配子的细胞分裂"
+        },
+        "ar": {
+          "name": "انقسام منصف",
+          "description": "انقسام خلوي ينتج أربعة أمشاج متنوعة وراثيًا"
+        }
+      }
     },
     {
       "name": "prokaryote",
@@ -219,7 +557,33 @@
           "name": "Q19081",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Prokaryot",
+          "description": "ein einzelliger Organismus ohne von einer Membran umschlossenen Zellkern"
+        },
+        "it": {
+          "name": "procariote",
+          "description": "un organismo unicellulare privo di un nucleo delimitato da membrana"
+        },
+        "fr": {
+          "name": "procaryote",
+          "description": "un organisme unicellulaire dépourvu de noyau entouré d'une membrane"
+        },
+        "es": {
+          "name": "procariota",
+          "description": "un organismo unicelular que carece de un núcleo rodeado de membrana"
+        },
+        "zh": {
+          "name": "原核生物",
+          "description": "缺乏膜包被细胞核的单细胞生物"
+        },
+        "ar": {
+          "name": "بدائي النواة",
+          "description": "كائن حي وحيد الخلية يفتقر إلى نواة محاطة بغشاء"
+        }
+      }
     },
     {
       "name": "eukaryote",
@@ -233,7 +597,33 @@
           "name": "Q19088",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Eukaryot",
+          "description": "ein Organismus, dessen Zellen einen von einer Membran umschlossenen Zellkern enthalten"
+        },
+        "it": {
+          "name": "eucariote",
+          "description": "un organismo le cui cellule contengono un nucleo delimitato da membrana"
+        },
+        "fr": {
+          "name": "eucaryote",
+          "description": "un organisme dont les cellules contiennent un noyau entouré d'une membrane"
+        },
+        "es": {
+          "name": "eucariota",
+          "description": "un organismo cuyas células contienen un núcleo rodeado de membrana"
+        },
+        "zh": {
+          "name": "真核生物",
+          "description": "细胞含有膜包被细胞核的生物"
+        },
+        "ar": {
+          "name": "حقيقي النواة",
+          "description": "كائن حي تحتوي خلاياه على نواة محاطة بغشاء"
+        }
+      }
     },
     {
       "name": "DNA",
@@ -247,7 +637,33 @@
           "name": "Q7430",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "DNA",
+          "description": "das Molekül, das die genetischen Anweisungen eines Organismus trägt"
+        },
+        "it": {
+          "name": "DNA",
+          "description": "la molecola che porta le istruzioni genetiche di un organismo"
+        },
+        "fr": {
+          "name": "ADN",
+          "description": "la molécule qui porte les instructions génétiques d'un organisme"
+        },
+        "es": {
+          "name": "ADN",
+          "description": "la molécula que porta las instrucciones genéticas de un organismo"
+        },
+        "zh": {
+          "name": "DNA",
+          "description": "携带生物遗传指令的分子"
+        },
+        "ar": {
+          "name": "DNA",
+          "description": "الجزيء الذي يحمل التعليمات الوراثية لكائن حي"
+        }
+      }
     },
     {
       "name": "RNA",
@@ -261,7 +677,33 @@
           "name": "Q11053",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "RNA",
+          "description": "das Molekül, das genetische Information von der DNA zu den Ribosomen überträgt"
+        },
+        "it": {
+          "name": "RNA",
+          "description": "la molecola che trasporta l'informazione genetica dal DNA ai ribosomi"
+        },
+        "fr": {
+          "name": "ARN",
+          "description": "la molécule qui transmet l'information génétique de l'ADN aux ribosomes"
+        },
+        "es": {
+          "name": "ARN",
+          "description": "la molécula que transmite la información genética del ADN a los ribosomas"
+        },
+        "zh": {
+          "name": "RNA",
+          "description": "将遗传信息从 DNA 传递到核糖体的分子"
+        },
+        "ar": {
+          "name": "RNA",
+          "description": "الجزيء الذي ينقل المعلومات الوراثية من DNA إلى الريبوسومات"
+        }
+      }
     },
     {
       "name": "gene",
@@ -275,7 +717,33 @@
           "name": "Q7187",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Gen",
+          "description": "eine Erbeinheit, die ein DNA-Abschnitt ist und für eine Funktion codiert"
+        },
+        "it": {
+          "name": "gene",
+          "description": "un'unità ereditaria costituita da un segmento di DNA che codifica una funzione"
+        },
+        "fr": {
+          "name": "gène",
+          "description": "une unité d'hérédité constituée d'un segment d'ADN codant une fonction"
+        },
+        "es": {
+          "name": "gen",
+          "description": "una unidad de herencia que es un segmento de ADN que codifica una función"
+        },
+        "zh": {
+          "name": "基因",
+          "description": "编码某种功能的一段 DNA，是遗传的基本单位"
+        },
+        "ar": {
+          "name": "جين",
+          "description": "وحدة وراثية هي قطعة من DNA ترمّز وظيفة ما"
+        }
+      }
     },
     {
       "name": "genome",
@@ -289,7 +757,33 @@
           "name": "Q7020",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Genom",
+          "description": "die Gesamtheit des Erbmaterials eines Organismus"
+        },
+        "it": {
+          "name": "genoma",
+          "description": "l'insieme completo del materiale genetico di un organismo"
+        },
+        "fr": {
+          "name": "génome",
+          "description": "l'ensemble complet du matériel génétique d'un organisme"
+        },
+        "es": {
+          "name": "genoma",
+          "description": "el conjunto completo del material genético de un organismo"
+        },
+        "zh": {
+          "name": "基因组",
+          "description": "生物全部遗传物质的总和"
+        },
+        "ar": {
+          "name": "جينوم",
+          "description": "المجموعة الكاملة للمادة الوراثية لكائن حي"
+        }
+      }
     },
     {
       "name": "chromosome",
@@ -303,7 +797,33 @@
           "name": "Q37748",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Chromosom",
+          "description": "eine fadenförmige Struktur aus DNA, die Gene trägt"
+        },
+        "it": {
+          "name": "cromosoma",
+          "description": "una struttura filamentosa di DNA che porta i geni"
+        },
+        "fr": {
+          "name": "chromosome",
+          "description": "une structure filamenteuse d'ADN portant des gènes"
+        },
+        "es": {
+          "name": "cromosoma",
+          "description": "una estructura filamentosa de ADN que porta genes"
+        },
+        "zh": {
+          "name": "染色体",
+          "description": "携带基因的丝状 DNA 结构"
+        },
+        "ar": {
+          "name": "كروموسوم",
+          "description": "بنية خيطية من DNA تحمل الجينات"
+        }
+      }
     },
     {
       "name": "nucleotide",
@@ -317,7 +837,33 @@
           "name": "Q28745",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Nukleotid",
+          "description": "der Baustein von Nukleinsäuren wie DNA und RNA"
+        },
+        "it": {
+          "name": "nucleotide",
+          "description": "il mattone degli acidi nucleici come il DNA e l'RNA"
+        },
+        "fr": {
+          "name": "nucléotide",
+          "description": "l'élément constitutif des acides nucléiques tels que l'ADN et l'ARN"
+        },
+        "es": {
+          "name": "nucleótido",
+          "description": "la unidad básica de los ácidos nucleicos como el ADN y el ARN"
+        },
+        "zh": {
+          "name": "核苷酸",
+          "description": "DNA 和 RNA 等核酸的基本组成单位"
+        },
+        "ar": {
+          "name": "نوكليوتيد",
+          "description": "وحدة بناء الأحماض النووية مثل DNA وRNA"
+        }
+      }
     },
     {
       "name": "codon",
@@ -331,7 +877,33 @@
           "name": "Q180618",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Codon",
+          "description": "eine Folge von drei Nukleotiden, die für eine Aminosäure codiert"
+        },
+        "it": {
+          "name": "codone",
+          "description": "una sequenza di tre nucleotidi che codifica un amminoacido"
+        },
+        "fr": {
+          "name": "codon",
+          "description": "une séquence de trois nucléotides qui code un acide aminé"
+        },
+        "es": {
+          "name": "codón",
+          "description": "una secuencia de tres nucleótidos que codifica un aminoácido"
+        },
+        "zh": {
+          "name": "密码子",
+          "description": "编码一种氨基酸的三个核苷酸序列"
+        },
+        "ar": {
+          "name": "كودون",
+          "description": "تسلسل من ثلاثة نوكليوتيدات يرمّز حمضًا أمينيًا"
+        }
+      }
     },
     {
       "name": "transcription",
@@ -345,7 +917,33 @@
           "name": "Q177900",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Transkription",
+          "description": "der Prozess, bei dem eine DNA-Sequenz in Boten-RNA umgeschrieben wird"
+        },
+        "it": {
+          "name": "trascrizione",
+          "description": "il processo di copia di una sequenza di DNA in RNA messaggero"
+        },
+        "fr": {
+          "name": "transcription",
+          "description": "le processus de copie d'une séquence d'ADN en ARN messager"
+        },
+        "es": {
+          "name": "transcripción",
+          "description": "el proceso de copia de una secuencia de ADN en ARN mensajero"
+        },
+        "zh": {
+          "name": "转录",
+          "description": "将 DNA 序列复制为信使 RNA 的过程"
+        },
+        "ar": {
+          "name": "نسخ",
+          "description": "عملية نسخ تسلسل من DNA إلى RNA مرسال"
+        }
+      }
     },
     {
       "name": "translation",
@@ -373,7 +971,33 @@
           "name": "Q8054",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Protein",
+          "description": "ein großes Biomolekül aus Ketten von Aminosäuren"
+        },
+        "it": {
+          "name": "proteina",
+          "description": "una grande biomolecola formata da catene di amminoacidi"
+        },
+        "fr": {
+          "name": "protéine",
+          "description": "une grosse biomolécule formée de chaînes d'acides aminés"
+        },
+        "es": {
+          "name": "proteína",
+          "description": "una biomolécula grande formada por cadenas de aminoácidos"
+        },
+        "zh": {
+          "name": "蛋白质",
+          "description": "由氨基酸链构成的大型生物分子"
+        },
+        "ar": {
+          "name": "بروتين",
+          "description": "جزيء حيوي كبير مكون من سلاسل من الأحماض الأمينية"
+        }
+      }
     },
     {
       "name": "heredity",
@@ -387,7 +1011,33 @@
           "name": "Q178694",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Vererbung",
+          "description": "die Weitergabe von Merkmalen von den Eltern an die Nachkommen"
+        },
+        "it": {
+          "name": "ereditarietà",
+          "description": "la trasmissione dei caratteri dai genitori alla prole"
+        },
+        "fr": {
+          "name": "hérédité",
+          "description": "la transmission des caractères des parents à la descendance"
+        },
+        "es": {
+          "name": "herencia biológica",
+          "description": "la transmisión de rasgos de los progenitores a la descendencia"
+        },
+        "zh": {
+          "name": "遗传",
+          "description": "性状由亲代传给子代的过程"
+        },
+        "ar": {
+          "name": "وراثة",
+          "description": "انتقال الصفات من الآباء إلى النسل"
+        }
+      }
     },
     {
       "name": "genotype",
@@ -401,7 +1051,33 @@
           "name": "Q106016",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Genotyp",
+          "description": "die genetische Ausstattung eines Organismus"
+        },
+        "it": {
+          "name": "genotipo",
+          "description": "la costituzione genetica di un organismo"
+        },
+        "fr": {
+          "name": "génotype",
+          "description": "la constitution génétique d'un organisme"
+        },
+        "es": {
+          "name": "genotipo",
+          "description": "la constitución genética de un organismo"
+        },
+        "zh": {
+          "name": "基因型",
+          "description": "生物的遗传组成"
+        },
+        "ar": {
+          "name": "نمط جيني",
+          "description": "التركيب الوراثي لكائن حي"
+        }
+      }
     },
     {
       "name": "phenotype",
@@ -415,7 +1091,33 @@
           "name": "Q104053",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Phänotyp",
+          "description": "die beobachtbaren Merkmale eines Organismus"
+        },
+        "it": {
+          "name": "fenotipo",
+          "description": "le caratteristiche osservabili di un organismo"
+        },
+        "fr": {
+          "name": "phénotype",
+          "description": "les caractéristiques observables d'un organisme"
+        },
+        "es": {
+          "name": "fenotipo",
+          "description": "las características observables de un organismo"
+        },
+        "zh": {
+          "name": "表型",
+          "description": "生物可观察到的特征"
+        },
+        "ar": {
+          "name": "نمط ظاهري",
+          "description": "الخصائص الملحوظة لكائن حي"
+        }
+      }
     },
     {
       "name": "allele",
@@ -429,7 +1131,33 @@
           "name": "Q80726",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Allel",
+          "description": "eine von zwei oder mehr alternativen Formen eines Gens"
+        },
+        "it": {
+          "name": "allele",
+          "description": "una di due o più forme alternative di un gene"
+        },
+        "fr": {
+          "name": "allèle",
+          "description": "l'une de deux formes alternatives ou plus d'un gène"
+        },
+        "es": {
+          "name": "alelo",
+          "description": "una de dos o más formas alternativas de un gen"
+        },
+        "zh": {
+          "name": "等位基因",
+          "description": "一个基因的两种或多种可替代形式之一"
+        },
+        "ar": {
+          "name": "أليل",
+          "description": "أحد شكلين بديلين أو أكثر للجين"
+        }
+      }
     },
     {
       "name": "homozygous",
@@ -443,7 +1171,33 @@
           "name": "Q13048280",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "homozygot",
+          "description": "mit zwei identischen Allelen eines Gens"
+        },
+        "it": {
+          "name": "omozigote",
+          "description": "che possiede due alleli identici di un gene"
+        },
+        "fr": {
+          "name": "homozygote",
+          "description": "qui possède deux allèles identiques d'un gène"
+        },
+        "es": {
+          "name": "homocigoto",
+          "description": "que tiene dos alelos idénticos de un gen"
+        },
+        "zh": {
+          "name": "纯合",
+          "description": "某基因具有两个相同的等位基因"
+        },
+        "ar": {
+          "name": "متماثل الزيجوت",
+          "description": "يحمل أليلين متطابقين لجين ما"
+        }
+      }
     },
     {
       "name": "heterozygous",
@@ -457,7 +1211,33 @@
           "name": "Q13048280",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "heterozygot",
+          "description": "mit zwei verschiedenen Allelen eines Gens"
+        },
+        "it": {
+          "name": "eterozigote",
+          "description": "che possiede due alleli diversi di un gene"
+        },
+        "fr": {
+          "name": "hétérozygote",
+          "description": "qui possède deux allèles différents d'un gène"
+        },
+        "es": {
+          "name": "heterocigoto",
+          "description": "que tiene dos alelos distintos de un gen"
+        },
+        "zh": {
+          "name": "杂合",
+          "description": "某基因具有两个不同的等位基因"
+        },
+        "ar": {
+          "name": "متغاير الزيجوت",
+          "description": "يحمل أليلين مختلفين لجين ما"
+        }
+      }
     },
     {
       "name": "trait",
@@ -471,7 +1251,33 @@
           "name": "Q1211967",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Merkmal",
+          "description": "eine bestimmte Ausprägung einer Eigenschaft eines Organismus"
+        },
+        "it": {
+          "name": "carattere",
+          "description": "una variante distinta di una caratteristica di un organismo"
+        },
+        "fr": {
+          "name": "caractère",
+          "description": "une variante distincte d'une caractéristique d'un organisme"
+        },
+        "es": {
+          "name": "rasgo",
+          "description": "una variante concreta de una característica de un organismo"
+        },
+        "zh": {
+          "name": "性状",
+          "description": "生物某一特征的一种特定表现形式"
+        },
+        "ar": {
+          "name": "صفة",
+          "description": "شكل متميز من خاصية من خصائص كائن حي"
+        }
+      }
     },
     {
       "name": "mutation",
@@ -485,7 +1291,33 @@
           "name": "Q42918",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Mutation",
+          "description": "eine Veränderung der Nukleotidsequenz des Genoms"
+        },
+        "it": {
+          "name": "mutazione",
+          "description": "una modifica della sequenza nucleotidica del genoma"
+        },
+        "fr": {
+          "name": "mutation",
+          "description": "une modification de la séquence nucléotidique du génome"
+        },
+        "es": {
+          "name": "mutación",
+          "description": "un cambio en la secuencia de nucleótidos del genoma"
+        },
+        "zh": {
+          "name": "突变",
+          "description": "基因组核苷酸序列的改变"
+        },
+        "ar": {
+          "name": "طفرة",
+          "description": "تغير في تسلسل النوكليوتيدات في الجينوم"
+        }
+      }
     },
     {
       "name": "evolution",
@@ -499,7 +1331,33 @@
           "name": "Q1063",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Evolution",
+          "description": "die Veränderung der vererbbaren Merkmale von Populationen über Generationen"
+        },
+        "it": {
+          "name": "evoluzione",
+          "description": "il cambiamento dei caratteri ereditari delle popolazioni nel corso delle generazioni"
+        },
+        "fr": {
+          "name": "évolution",
+          "description": "la modification des caractères héréditaires des populations au fil des générations"
+        },
+        "es": {
+          "name": "evolución",
+          "description": "el cambio de las características hereditarias de las poblaciones a lo largo de las generaciones"
+        },
+        "zh": {
+          "name": "进化",
+          "description": "种群的可遗传特征在世代间的变化"
+        },
+        "ar": {
+          "name": "تطور",
+          "description": "التغير في الصفات الوراثية للجماعات عبر الأجيال"
+        }
+      }
     },
     {
       "name": "adaptation",
@@ -526,7 +1384,33 @@
           "name": "Q7432",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Art",
+          "description": "eine Gruppe von Organismen, die sich untereinander kreuzen und fruchtbare Nachkommen hervorbringen können"
+        },
+        "it": {
+          "name": "specie",
+          "description": "un gruppo di organismi in grado di incrociarsi tra loro e generare prole fertile"
+        },
+        "fr": {
+          "name": "espèce",
+          "description": "un groupe d'organismes capables de se reproduire entre eux et de produire une descendance fertile"
+        },
+        "es": {
+          "name": "especie",
+          "description": "un grupo de organismos capaces de cruzarse entre sí y producir descendencia fértil"
+        },
+        "zh": {
+          "name": "物种",
+          "description": "能够相互交配并产生可育后代的一群生物"
+        },
+        "ar": {
+          "name": "نوع (أحياء)",
+          "description": "مجموعة من الكائنات الحية قادرة على التزاوج فيما بينها وإنجاب نسل خصب"
+        }
+      }
     },
     {
       "name": "speciation",
@@ -540,7 +1424,33 @@
           "name": "Q39350",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Artbildung",
+          "description": "der evolutionäre Prozess, durch den neue Arten entstehen"
+        },
+        "it": {
+          "name": "speciazione",
+          "description": "il processo evolutivo attraverso il quale nascono nuove specie"
+        },
+        "fr": {
+          "name": "spéciation",
+          "description": "le processus évolutif par lequel de nouvelles espèces apparaissent"
+        },
+        "es": {
+          "name": "especiación",
+          "description": "el proceso evolutivo por el que surgen nuevas especies"
+        },
+        "zh": {
+          "name": "物种形成",
+          "description": "新物种产生的进化过程"
+        },
+        "ar": {
+          "name": "انتواع",
+          "description": "العملية التطورية التي تنشأ بها أنواع جديدة"
+        }
+      }
     },
     {
       "name": "fitness",
@@ -554,7 +1464,33 @@
           "name": "Q331710",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Fitness",
+          "description": "der Fortpflanzungserfolg eines Organismus in einer gegebenen Umwelt"
+        },
+        "it": {
+          "name": "fitness",
+          "description": "il successo riproduttivo di un organismo in un determinato ambiente"
+        },
+        "fr": {
+          "name": "valeur sélective",
+          "description": "le succès reproducteur d'un organisme dans un environnement donné"
+        },
+        "es": {
+          "name": "eficacia biológica",
+          "description": "el éxito reproductivo de un organismo en un entorno determinado"
+        },
+        "zh": {
+          "name": "适合度",
+          "description": "生物在特定环境中的繁殖成功率"
+        },
+        "ar": {
+          "name": "لياقة تطورية",
+          "description": "النجاح التكاثري لكائن حي في بيئة معينة"
+        }
+      }
     },
     {
       "name": "phylogeny",
@@ -568,7 +1504,33 @@
           "name": "Q171184",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Phylogenese",
+          "description": "die Stammesgeschichte und die Verwandtschaftsbeziehungen einer Gruppe von Organismen"
+        },
+        "it": {
+          "name": "filogenesi",
+          "description": "la storia evolutiva e le relazioni di parentela di un gruppo di organismi"
+        },
+        "fr": {
+          "name": "phylogénie",
+          "description": "l'histoire évolutive et les relations de parenté d'un groupe d'organismes"
+        },
+        "es": {
+          "name": "filogenia",
+          "description": "la historia evolutiva y las relaciones de parentesco de un grupo de organismos"
+        },
+        "zh": {
+          "name": "系统发育",
+          "description": "一类生物的进化历史及亲缘关系"
+        },
+        "ar": {
+          "name": "تطور السلالات",
+          "description": "التاريخ التطوري لمجموعة من الكائنات الحية وعلاقات القرابة بينها"
+        }
+      }
     },
     {
       "name": "biodiversity",
@@ -582,7 +1544,33 @@
           "name": "Q47041",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Biodiversität",
+          "description": "die Vielfalt des Lebens in einem Lebensraum oder Ökosystem"
+        },
+        "it": {
+          "name": "biodiversità",
+          "description": "la varietà della vita in un habitat o ecosistema"
+        },
+        "fr": {
+          "name": "biodiversité",
+          "description": "la variété du vivant dans un habitat ou un écosystème"
+        },
+        "es": {
+          "name": "biodiversidad",
+          "description": "la variedad de la vida en un hábitat o ecosistema"
+        },
+        "zh": {
+          "name": "生物多样性",
+          "description": "一个栖息地或生态系统中生命的多样性"
+        },
+        "ar": {
+          "name": "تنوع حيوي",
+          "description": "تنوع الحياة في موطن أو نظام بيئي"
+        }
+      }
     },
     {
       "name": "ecosystem",
@@ -638,7 +1626,33 @@
           "name": "Q52105",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Lebensraum",
+          "description": "die natürliche Umgebung, in der ein Organismus lebt"
+        },
+        "it": {
+          "name": "habitat",
+          "description": "l'ambiente naturale in cui vive un organismo"
+        },
+        "fr": {
+          "name": "habitat",
+          "description": "le milieu naturel dans lequel vit un organisme"
+        },
+        "es": {
+          "name": "hábitat",
+          "description": "el entorno natural en el que vive un organismo"
+        },
+        "zh": {
+          "name": "栖息地",
+          "description": "生物生活的自然环境"
+        },
+        "ar": {
+          "name": "موطن",
+          "description": "البيئة الطبيعية التي يعيش فيها كائن حي"
+        }
+      }
     },
     {
       "name": "producer",
@@ -652,7 +1666,33 @@
           "name": "Q131427",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Produzent",
+          "description": "ein Organismus, der seine Nahrung selbst herstellt, meist durch Photosynthese"
+        },
+        "it": {
+          "name": "produttore",
+          "description": "un organismo che produce da sé il proprio nutrimento, di solito mediante la fotosintesi"
+        },
+        "fr": {
+          "name": "producteur",
+          "description": "un organisme qui fabrique sa propre nourriture, généralement par photosynthèse"
+        },
+        "es": {
+          "name": "productor",
+          "description": "un organismo que fabrica su propio alimento, normalmente mediante la fotosíntesis"
+        },
+        "zh": {
+          "name": "生产者",
+          "description": "通常通过光合作用自己制造食物的生物"
+        },
+        "ar": {
+          "name": "كائن منتج",
+          "description": "كائن حي يصنع غذاءه بنفسه، عادةً بالتمثيل الضوئي"
+        }
+      }
     },
     {
       "name": "consumer",
@@ -680,7 +1720,33 @@
           "name": "Q842391",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Destruent",
+          "description": "ein Organismus, der tote organische Substanz in einfachere Stoffe zerlegt"
+        },
+        "it": {
+          "name": "decompositore",
+          "description": "un organismo che decompone la materia morta in sostanze più semplici"
+        },
+        "fr": {
+          "name": "décomposeur",
+          "description": "un organisme qui décompose la matière morte en substances plus simples"
+        },
+        "es": {
+          "name": "descomponedor",
+          "description": "un organismo que descompone la materia muerta en sustancias más simples"
+        },
+        "zh": {
+          "name": "分解者",
+          "description": "将死亡有机物分解为较简单物质的生物"
+        },
+        "ar": {
+          "name": "كائن محلل",
+          "description": "كائن حي يحلل المادة الميتة إلى مواد أبسط"
+        }
+      }
     },
     {
       "name": "biome",
@@ -694,7 +1760,33 @@
           "name": "Q101998",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Biom",
+          "description": "eine große Gemeinschaft von Pflanzen und Tieren, die einen bedeutenden Lebensraum besiedelt"
+        },
+        "it": {
+          "name": "bioma",
+          "description": "una grande comunità di piante e animali che occupa un habitat principale"
+        },
+        "fr": {
+          "name": "biome",
+          "description": "une vaste communauté de plantes et d'animaux occupant un grand habitat"
+        },
+        "es": {
+          "name": "bioma",
+          "description": "una gran comunidad de plantas y animales que ocupa un hábitat importante"
+        },
+        "zh": {
+          "name": "生物群系",
+          "description": "占据一个主要栖息地的大型动植物群落"
+        },
+        "ar": {
+          "name": "منطقة أحيائية",
+          "description": "مجتمع كبير من النباتات والحيوانات يشغل موطنًا رئيسيًا"
+        }
+      }
     },
     {
       "name": "symbiosis",
@@ -708,7 +1800,33 @@
           "name": "Q121610",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Symbiose",
+          "description": "eine enge und langfristige biologische Wechselbeziehung zwischen zwei Arten"
+        },
+        "it": {
+          "name": "simbiosi",
+          "description": "un'interazione biologica stretta e duratura tra due specie"
+        },
+        "fr": {
+          "name": "symbiose",
+          "description": "une interaction biologique étroite et durable entre deux espèces"
+        },
+        "es": {
+          "name": "simbiosis",
+          "description": "una interacción biológica estrecha y duradera entre dos especies"
+        },
+        "zh": {
+          "name": "共生",
+          "description": "两个物种之间密切而长期的生物相互作用"
+        },
+        "ar": {
+          "name": "تكافل",
+          "description": "تفاعل حيوي وثيق وطويل الأمد بين نوعين"
+        }
+      }
     },
     {
       "name": "organ",
@@ -722,7 +1840,33 @@
           "name": "Q712378",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Organ",
+          "description": "eine Gruppe von Geweben, die eine bestimmte Funktion erfüllen"
+        },
+        "it": {
+          "name": "organo",
+          "description": "un gruppo di tessuti che svolgono una funzione specifica"
+        },
+        "fr": {
+          "name": "organe",
+          "description": "un ensemble de tissus qui remplissent une fonction précise"
+        },
+        "es": {
+          "name": "órgano",
+          "description": "un grupo de tejidos que desempeñan una función específica"
+        },
+        "zh": {
+          "name": "器官",
+          "description": "执行特定功能的一组组织"
+        },
+        "ar": {
+          "name": "عضو",
+          "description": "مجموعة من الأنسجة تؤدي وظيفة محددة"
+        }
+      }
     },
     {
       "name": "tissue",
@@ -736,7 +1880,33 @@
           "name": "Q40397",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Gewebe",
+          "description": "eine Gruppe gleichartiger Zellen, die eine bestimmte Funktion erfüllen"
+        },
+        "it": {
+          "name": "tessuto",
+          "description": "un gruppo di cellule simili che svolgono una funzione specifica"
+        },
+        "fr": {
+          "name": "tissu",
+          "description": "un ensemble de cellules semblables qui remplissent une fonction précise"
+        },
+        "es": {
+          "name": "tejido",
+          "description": "un grupo de células similares que desempeñan una función específica"
+        },
+        "zh": {
+          "name": "组织（生物学）",
+          "description": "执行特定功能的一群相似细胞"
+        },
+        "ar": {
+          "name": "نسيج",
+          "description": "مجموعة من الخلايا المتشابهة تؤدي وظيفة محددة"
+        }
+      }
     },
     {
       "name": "homeostasis",
@@ -750,7 +1920,33 @@
           "name": "Q103191",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Homöostase",
+          "description": "die Aufrechterhaltung eines stabilen inneren Milieus"
+        },
+        "it": {
+          "name": "omeostasi",
+          "description": "il mantenimento di un ambiente interno stabile"
+        },
+        "fr": {
+          "name": "homéostasie",
+          "description": "le maintien d'un milieu intérieur stable"
+        },
+        "es": {
+          "name": "homeostasis",
+          "description": "el mantenimiento de un medio interno estable"
+        },
+        "zh": {
+          "name": "稳态",
+          "description": "维持稳定的内环境"
+        },
+        "ar": {
+          "name": "استتباب",
+          "description": "الحفاظ على بيئة داخلية مستقرة"
+        }
+      }
     },
     {
       "name": "hormone",
@@ -764,7 +1960,33 @@
           "name": "Q11364",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Hormon",
+          "description": "ein Signalmolekül, das Körperfunktionen und Verhalten reguliert"
+        },
+        "it": {
+          "name": "ormone",
+          "description": "una molecola di segnalazione che regola la fisiologia e il comportamento"
+        },
+        "fr": {
+          "name": "hormone",
+          "description": "une molécule de signalisation qui régule la physiologie et le comportement"
+        },
+        "es": {
+          "name": "hormona",
+          "description": "una molécula señalizadora que regula la fisiología y el comportamiento"
+        },
+        "zh": {
+          "name": "激素",
+          "description": "调节生理和行为的信号分子"
+        },
+        "ar": {
+          "name": "هرمون",
+          "description": "جزيء إشارة ينظم وظائف الجسم والسلوك"
+        }
+      }
     },
     {
       "name": "neuron",
@@ -778,7 +2000,33 @@
           "name": "Q43054",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Neuron",
+          "description": "eine elektrisch erregbare Zelle, die Nervenimpulse weiterleitet"
+        },
+        "it": {
+          "name": "neurone",
+          "description": "una cellula elettricamente eccitabile che trasmette impulsi nervosi"
+        },
+        "fr": {
+          "name": "neurone",
+          "description": "une cellule électriquement excitable qui transmet les influx nerveux"
+        },
+        "es": {
+          "name": "neurona",
+          "description": "una célula eléctricamente excitable que transmite impulsos nerviosos"
+        },
+        "zh": {
+          "name": "神经元",
+          "description": "能传递神经冲动的电可兴奋细胞"
+        },
+        "ar": {
+          "name": "عصبون",
+          "description": "خلية قابلة للاستثارة كهربائيًا تنقل النبضات العصبية"
+        }
+      }
     },
     {
       "name": "photosynthesis",
@@ -792,7 +2040,33 @@
           "name": "Q11982",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Photosynthese",
+          "description": "der Prozess, durch den Pflanzen Lichtenergie in chemische Energie umwandeln"
+        },
+        "it": {
+          "name": "fotosintesi",
+          "description": "il processo con cui le piante convertono l'energia luminosa in energia chimica"
+        },
+        "fr": {
+          "name": "photosynthèse",
+          "description": "le processus par lequel les plantes convertissent l'énergie lumineuse en énergie chimique"
+        },
+        "es": {
+          "name": "fotosíntesis",
+          "description": "el proceso por el que las plantas convierten la energía luminosa en energía química"
+        },
+        "zh": {
+          "name": "光合作用",
+          "description": "植物将光能转化为化学能的过程"
+        },
+        "ar": {
+          "name": "تمثيل ضوئي",
+          "description": "العملية التي تحول بها النباتات الطاقة الضوئية إلى طاقة كيميائية"
+        }
+      }
     },
     {
       "name": "fermentation",
@@ -806,7 +2080,33 @@
           "name": "Q41760",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Gärung",
+          "description": "der anaerobe Abbau von Glucose zur Freisetzung von Energie"
+        },
+        "it": {
+          "name": "fermentazione",
+          "description": "la degradazione anaerobica del glucosio per liberare energia"
+        },
+        "fr": {
+          "name": "fermentation",
+          "description": "la dégradation anaérobie du glucose pour libérer de l'énergie"
+        },
+        "es": {
+          "name": "fermentación",
+          "description": "la degradación anaerobia de la glucosa para liberar energía"
+        },
+        "zh": {
+          "name": "发酵",
+          "description": "在无氧条件下分解葡萄糖以释放能量的过程"
+        },
+        "ar": {
+          "name": "تخمر",
+          "description": "التحلل اللاهوائي للغلوكوز لتحرير الطاقة"
+        }
+      }
     },
     {
       "name": "magnification",
@@ -834,7 +2134,33 @@
           "name": "Q39833",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Mikroorganismus",
+          "description": "ein mikroskopisch kleiner Organismus wie ein Bakterium oder ein Virus"
+        },
+        "it": {
+          "name": "microrganismo",
+          "description": "un organismo microscopico come un batterio o un virus"
+        },
+        "fr": {
+          "name": "micro-organisme",
+          "description": "un organisme microscopique tel qu'une bactérie ou un virus"
+        },
+        "es": {
+          "name": "microorganismo",
+          "description": "un organismo microscópico como una bacteria o un virus"
+        },
+        "zh": {
+          "name": "微生物",
+          "description": "细菌或病毒等微小的生物"
+        },
+        "ar": {
+          "name": "كائن حي دقيق",
+          "description": "كائن حي مجهري مثل البكتيريا أو الفيروس"
+        }
+      }
     },
     {
       "name": "bacterium",
@@ -848,7 +2174,33 @@
           "name": "Q10876",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Bakterium",
+          "description": "ein einzelliger prokaryotischer Mikroorganismus"
+        },
+        "it": {
+          "name": "batterio",
+          "description": "un microrganismo procariote unicellulare"
+        },
+        "fr": {
+          "name": "bactérie",
+          "description": "un micro-organisme procaryote unicellulaire"
+        },
+        "es": {
+          "name": "bacteria",
+          "description": "un microorganismo procariota unicelular"
+        },
+        "zh": {
+          "name": "细菌",
+          "description": "单细胞原核微生物"
+        },
+        "ar": {
+          "name": "بكتيريا",
+          "description": "كائن حي دقيق وحيد الخلية بدائي النواة"
+        }
+      }
     },
     {
       "name": "virus",
@@ -862,7 +2214,33 @@
           "name": "Q808",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Virus",
+          "description": "ein infektiöses Partikel, das sich nur in lebenden Zellen vermehrt"
+        },
+        "it": {
+          "name": "virus",
+          "description": "un agente infettivo che si replica solo all'interno di cellule viventi"
+        },
+        "fr": {
+          "name": "virus",
+          "description": "un agent infectieux qui ne se réplique qu'à l'intérieur de cellules vivantes"
+        },
+        "es": {
+          "name": "virus",
+          "description": "un agente infeccioso que solo se replica dentro de células vivas"
+        },
+        "zh": {
+          "name": "病毒",
+          "description": "只能在活细胞内复制的感染因子"
+        },
+        "ar": {
+          "name": "فيروس",
+          "description": "عامل معدٍ لا يتكاثر إلا داخل الخلايا الحية"
+        }
+      }
     },
     {
       "name": "pathogen",
@@ -876,7 +2254,33 @@
           "name": "Q170065",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Krankheitserreger",
+          "description": "ein Organismus, der eine Krankheit verursacht"
+        },
+        "it": {
+          "name": "patogeno",
+          "description": "un organismo che causa malattie"
+        },
+        "fr": {
+          "name": "pathogène",
+          "description": "un organisme qui provoque une maladie"
+        },
+        "es": {
+          "name": "patógeno",
+          "description": "un organismo que causa enfermedades"
+        },
+        "zh": {
+          "name": "病原体",
+          "description": "引起疾病的生物"
+        },
+        "ar": {
+          "name": "عامل ممرض",
+          "description": "كائن حي يسبب المرض"
+        }
+      }
     },
     {
       "name": "antibiotic",
@@ -904,7 +2308,33 @@
           "name": "Q79460",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Antikörper",
+          "description": "ein vom Immunsystem gebildetes Protein, das Krankheitserreger neutralisiert"
+        },
+        "it": {
+          "name": "anticorpo",
+          "description": "una proteina prodotta dal sistema immunitario per neutralizzare i patogeni"
+        },
+        "fr": {
+          "name": "anticorps",
+          "description": "une protéine produite par le système immunitaire pour neutraliser les agents pathogènes"
+        },
+        "es": {
+          "name": "anticuerpo",
+          "description": "una proteína producida por el sistema inmunitario para neutralizar patógenos"
+        },
+        "zh": {
+          "name": "抗体",
+          "description": "免疫系统产生的用于中和病原体的蛋白质"
+        },
+        "ar": {
+          "name": "جسم مضاد",
+          "description": "بروتين ينتجه الجهاز المناعي لتحييد العوامل الممرضة"
+        }
+      }
     },
     {
       "name": "antigen",
@@ -918,31 +2348,157 @@
           "name": "Q103537",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Antigen",
+          "description": "ein Molekül, das eine Immunantwort auslöst"
+        },
+        "it": {
+          "name": "antigene",
+          "description": "una molecola che innesca una risposta immunitaria"
+        },
+        "fr": {
+          "name": "antigène",
+          "description": "une molécule qui déclenche une réponse immunitaire"
+        },
+        "es": {
+          "name": "antígeno",
+          "description": "una molécula que desencadena una respuesta inmunitaria"
+        },
+        "zh": {
+          "name": "抗原",
+          "description": "能引发免疫反应的分子"
+        },
+        "ar": {
+          "name": "مستضد",
+          "description": "جزيء يحفز استجابة مناعية"
+        }
+      }
     },
     {
       "name": "molecular"
     },
     {
-      "name": "evolutionary"
+      "name": "evolutionary",
+      "translations": {
+        "de": {
+          "name": "evolutionär"
+        },
+        "it": {
+          "name": "evolutivo"
+        },
+        "fr": {
+          "name": "évolutif"
+        },
+        "es": {
+          "name": "evolutivo"
+        },
+        "zh": {
+          "name": "进化的"
+        },
+        "ar": {
+          "name": "تطوري"
+        }
+      }
     },
     {
-      "name": "membrane"
+      "name": "membrane",
+      "translations": {
+        "de": {
+          "name": "Membran"
+        },
+        "it": {
+          "name": "membrana"
+        },
+        "fr": {
+          "name": "membrane"
+        },
+        "es": {
+          "name": "membrana"
+        },
+        "zh": {
+          "name": "膜"
+        },
+        "ar": {
+          "name": "غشاء"
+        }
+      }
     },
     {
       "name": "nucleus"
     },
     {
-      "name": "wall"
+      "name": "wall",
+      "translations": {
+        "de": {
+          "name": "Wand"
+        },
+        "it": {
+          "name": "parete"
+        },
+        "fr": {
+          "name": "paroi"
+        },
+        "es": {
+          "name": "pared"
+        },
+        "zh": {
+          "name": "壁"
+        },
+        "ar": {
+          "name": "جدار"
+        }
+      }
     },
     {
-      "name": "division"
+      "name": "division",
+      "translations": {
+        "de": {
+          "name": "Teilung"
+        },
+        "it": {
+          "name": "divisione"
+        },
+        "fr": {
+          "name": "division"
+        },
+        "es": {
+          "name": "división"
+        },
+        "zh": {
+          "name": "分裂"
+        },
+        "ar": {
+          "name": "انقسام"
+        }
+      }
     },
     {
       "name": "cycle"
     },
     {
-      "name": "stem"
+      "name": "stem",
+      "translations": {
+        "de": {
+          "name": "Stamm"
+        },
+        "it": {
+          "name": "stelo"
+        },
+        "fr": {
+          "name": "tige"
+        },
+        "es": {
+          "name": "tallo"
+        },
+        "zh": {
+          "name": "主干"
+        },
+        "ar": {
+          "name": "جذع"
+        }
+      }
     },
     {
       "name": "base"
@@ -951,25 +2507,145 @@
       "name": "pair"
     },
     {
-      "name": "expression"
+      "name": "expression",
+      "translations": {
+        "de": {
+          "name": "Expression"
+        },
+        "it": {
+          "name": "espressione"
+        },
+        "fr": {
+          "name": "expression"
+        },
+        "es": {
+          "name": "expresión"
+        },
+        "zh": {
+          "name": "表达"
+        },
+        "ar": {
+          "name": "تعبير"
+        }
+      }
     },
     {
-      "name": "amino"
+      "name": "amino",
+      "translations": {
+        "de": {
+          "name": "Amino"
+        },
+        "it": {
+          "name": "ammino"
+        },
+        "fr": {
+          "name": "aminé"
+        },
+        "es": {
+          "name": "amino"
+        },
+        "zh": {
+          "name": "氨基"
+        },
+        "ar": {
+          "name": "أميني"
+        }
+      }
     },
     {
       "name": "acid"
     },
     {
-      "name": "nucleic"
+      "name": "nucleic",
+      "translations": {
+        "de": {
+          "name": "Nuklein"
+        },
+        "it": {
+          "name": "nucleico"
+        },
+        "fr": {
+          "name": "nucléique"
+        },
+        "es": {
+          "name": "nucleico"
+        },
+        "zh": {
+          "name": "核的"
+        },
+        "ar": {
+          "name": "نووي (أحياء)"
+        }
+      }
     },
     {
-      "name": "dominant"
+      "name": "dominant",
+      "translations": {
+        "de": {
+          "name": "dominant"
+        },
+        "it": {
+          "name": "dominante"
+        },
+        "fr": {
+          "name": "dominant"
+        },
+        "es": {
+          "name": "dominante"
+        },
+        "zh": {
+          "name": "显性"
+        },
+        "ar": {
+          "name": "سائد (وراثة)"
+        }
+      }
     },
     {
-      "name": "recessive"
+      "name": "recessive",
+      "translations": {
+        "de": {
+          "name": "rezessiv"
+        },
+        "it": {
+          "name": "recessivo"
+        },
+        "fr": {
+          "name": "récessif"
+        },
+        "es": {
+          "name": "recesivo"
+        },
+        "zh": {
+          "name": "隐性"
+        },
+        "ar": {
+          "name": "متنح"
+        }
+      }
     },
     {
-      "name": "genetic"
+      "name": "genetic",
+      "translations": {
+        "de": {
+          "name": "genetisch"
+        },
+        "it": {
+          "name": "genetico"
+        },
+        "fr": {
+          "name": "génétique (adjectif)"
+        },
+        "es": {
+          "name": "genético"
+        },
+        "zh": {
+          "name": "遗传的"
+        },
+        "ar": {
+          "name": "وراثي"
+        }
+      }
     },
     {
       "name": "code"
@@ -978,19 +2654,99 @@
       "name": "frequency"
     },
     {
-      "name": "pool"
+      "name": "pool",
+      "translations": {
+        "de": {
+          "name": "Pool"
+        },
+        "it": {
+          "name": "pool"
+        },
+        "fr": {
+          "name": "pool"
+        },
+        "es": {
+          "name": "acervo"
+        },
+        "zh": {
+          "name": "池"
+        },
+        "ar": {
+          "name": "تجمع"
+        }
+      }
     },
     {
-      "name": "Mendelian"
+      "name": "Mendelian",
+      "translations": {
+        "de": {
+          "name": "mendelsch"
+        },
+        "it": {
+          "name": "mendeliano"
+        },
+        "fr": {
+          "name": "mendélien"
+        },
+        "es": {
+          "name": "mendeliano"
+        },
+        "zh": {
+          "name": "孟德尔式"
+        },
+        "ar": {
+          "name": "مندلي"
+        }
+      }
     },
     {
       "name": "inheritance"
     },
     {
-      "name": "Hardy"
+      "name": "Hardy",
+      "translations": {
+        "de": {
+          "name": "Hardy"
+        },
+        "it": {
+          "name": "Hardy"
+        },
+        "fr": {
+          "name": "Hardy"
+        },
+        "es": {
+          "name": "Hardy"
+        },
+        "zh": {
+          "name": "哈迪"
+        },
+        "ar": {
+          "name": "هاردي"
+        }
+      }
     },
     {
-      "name": "Weinberg"
+      "name": "Weinberg",
+      "translations": {
+        "de": {
+          "name": "Weinberg"
+        },
+        "it": {
+          "name": "Weinberg"
+        },
+        "fr": {
+          "name": "Weinberg"
+        },
+        "es": {
+          "name": "Weinberg"
+        },
+        "zh": {
+          "name": "温伯格"
+        },
+        "ar": {
+          "name": "واينبرغ"
+        }
+      }
     },
     {
       "name": "principle"
@@ -999,22 +2755,102 @@
       "name": "natural"
     },
     {
-      "name": "selection"
+      "name": "selection",
+      "translations": {
+        "de": {
+          "name": "Selektion"
+        },
+        "it": {
+          "name": "selezione"
+        },
+        "fr": {
+          "name": "sélection"
+        },
+        "es": {
+          "name": "selección"
+        },
+        "zh": {
+          "name": "选择"
+        },
+        "ar": {
+          "name": "انتقاء"
+        }
+      }
     },
     {
       "name": "common"
     },
     {
-      "name": "ancestor"
+      "name": "ancestor",
+      "translations": {
+        "de": {
+          "name": "Vorfahre"
+        },
+        "it": {
+          "name": "antenato"
+        },
+        "fr": {
+          "name": "ancêtre"
+        },
+        "es": {
+          "name": "ancestro"
+        },
+        "zh": {
+          "name": "祖先"
+        },
+        "ar": {
+          "name": "سلف"
+        }
+      }
     },
     {
       "name": "drift"
     },
     {
-      "name": "ecological"
+      "name": "ecological",
+      "translations": {
+        "de": {
+          "name": "ökologisch"
+        },
+        "it": {
+          "name": "ecologico"
+        },
+        "fr": {
+          "name": "écologique"
+        },
+        "es": {
+          "name": "ecológico"
+        },
+        "zh": {
+          "name": "生态的"
+        },
+        "ar": {
+          "name": "إيكولوجي"
+        }
+      }
     },
     {
-      "name": "niche"
+      "name": "niche",
+      "translations": {
+        "de": {
+          "name": "Nische"
+        },
+        "it": {
+          "name": "nicchia"
+        },
+        "fr": {
+          "name": "niche"
+        },
+        "es": {
+          "name": "nicho"
+        },
+        "zh": {
+          "name": "小生境"
+        },
+        "ar": {
+          "name": "مكانة"
+        }
+      }
     },
     {
       "name": "food"
@@ -1023,10 +2859,50 @@
       "name": "chain"
     },
     {
-      "name": "web"
+      "name": "web",
+      "translations": {
+        "de": {
+          "name": "Netz (Geflecht)"
+        },
+        "it": {
+          "name": "rete (intreccio)"
+        },
+        "fr": {
+          "name": "réseau (maillage)"
+        },
+        "es": {
+          "name": "red"
+        },
+        "zh": {
+          "name": "网络"
+        },
+        "ar": {
+          "name": "شبكة (ترابط)"
+        }
+      }
     },
     {
-      "name": "trophic"
+      "name": "trophic",
+      "translations": {
+        "de": {
+          "name": "trophisch"
+        },
+        "it": {
+          "name": "trofico"
+        },
+        "fr": {
+          "name": "trophique"
+        },
+        "es": {
+          "name": "trófico"
+        },
+        "zh": {
+          "name": "营养的"
+        },
+        "ar": {
+          "name": "غذائي"
+        }
+      }
     },
     {
       "name": "level"
@@ -1050,31 +2926,151 @@
       "name": "net"
     },
     {
-      "name": "cellular"
+      "name": "cellular",
+      "translations": {
+        "de": {
+          "name": "zellulär"
+        },
+        "it": {
+          "name": "cellulare"
+        },
+        "fr": {
+          "name": "cellulaire"
+        },
+        "es": {
+          "name": "celular"
+        },
+        "zh": {
+          "name": "细胞的"
+        },
+        "ar": {
+          "name": "خلوي"
+        }
+      }
     },
     {
-      "name": "respiration"
+      "name": "respiration",
+      "translations": {
+        "de": {
+          "name": "Atmung"
+        },
+        "it": {
+          "name": "respirazione"
+        },
+        "fr": {
+          "name": "respiration"
+        },
+        "es": {
+          "name": "respiración"
+        },
+        "zh": {
+          "name": "呼吸"
+        },
+        "ar": {
+          "name": "تنفس"
+        }
+      }
     },
     {
-      "name": "heart"
+      "name": "heart",
+      "translations": {
+        "de": {
+          "name": "Herz"
+        },
+        "it": {
+          "name": "cuore"
+        },
+        "fr": {
+          "name": "cœur"
+        },
+        "es": {
+          "name": "corazón"
+        },
+        "zh": {
+          "name": "心脏"
+        },
+        "ar": {
+          "name": "قلب"
+        }
+      }
     },
     {
       "name": "rate"
     },
     {
-      "name": "stroke"
+      "name": "stroke",
+      "translations": {
+        "de": {
+          "name": "Schlag"
+        },
+        "it": {
+          "name": "battito"
+        },
+        "fr": {
+          "name": "battement"
+        },
+        "es": {
+          "name": "latido"
+        },
+        "zh": {
+          "name": "搏动"
+        },
+        "ar": {
+          "name": "ضربة"
+        }
+      }
     },
     {
       "name": "volume"
     },
     {
-      "name": "cardiac"
+      "name": "cardiac",
+      "translations": {
+        "de": {
+          "name": "kardial"
+        },
+        "it": {
+          "name": "cardiaco"
+        },
+        "fr": {
+          "name": "cardiaque"
+        },
+        "es": {
+          "name": "cardíaco"
+        },
+        "zh": {
+          "name": "心脏的"
+        },
+        "ar": {
+          "name": "قلبي"
+        }
+      }
     },
     {
       "name": "output"
     },
     {
-      "name": "body"
+      "name": "body",
+      "translations": {
+        "de": {
+          "name": "Körper"
+        },
+        "it": {
+          "name": "corpo"
+        },
+        "fr": {
+          "name": "corps"
+        },
+        "es": {
+          "name": "cuerpo"
+        },
+        "zh": {
+          "name": "躯体"
+        },
+        "ar": {
+          "name": "جسم"
+        }
+      }
     },
     {
       "name": "mass"
@@ -1093,7 +3089,27 @@
       "name": "growth"
     },
     {
-      "name": "image"
+      "name": "image",
+      "translations": {
+        "de": {
+          "name": "Bild"
+        },
+        "it": {
+          "name": "immagine"
+        },
+        "fr": {
+          "name": "image"
+        },
+        "es": {
+          "name": "imagen"
+        },
+        "zh": {
+          "name": "图像"
+        },
+        "ar": {
+          "name": "صورة"
+        }
+      }
     },
     {
       "name": "size",
@@ -1143,7 +3159,33 @@
           "name": "Q7141",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Zellbiologie",
+          "description": "das Teilgebiet der Biologie, das Aufbau und Funktion von Zellen untersucht"
+        },
+        "it": {
+          "name": "biologia cellulare",
+          "description": "la branca della biologia che studia la struttura e la funzione delle cellule"
+        },
+        "fr": {
+          "name": "biologie cellulaire",
+          "description": "la branche de la biologie qui étudie la structure et la fonction des cellules"
+        },
+        "es": {
+          "name": "biología celular",
+          "description": "la rama de la biología que estudia la estructura y la función de las células"
+        },
+        "zh": {
+          "name": "细胞生物学",
+          "description": "研究细胞结构和功能的生物学分支"
+        },
+        "ar": {
+          "name": "علم الأحياء الخلوي",
+          "description": "فرع علم الأحياء الذي يدرس بنية الخلايا ووظيفتها"
+        }
+      }
     },
     {
       "name": "molecular biology",
@@ -1160,7 +3202,33 @@
           "name": "Q7202",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Molekularbiologie",
+          "description": "das Teilgebiet der Biologie, das biologische Vorgänge auf molekularer Ebene untersucht"
+        },
+        "it": {
+          "name": "biologia molecolare",
+          "description": "la branca della biologia che studia l'attività biologica a livello molecolare"
+        },
+        "fr": {
+          "name": "biologie moléculaire",
+          "description": "la branche de la biologie qui étudie l'activité biologique au niveau moléculaire"
+        },
+        "es": {
+          "name": "biología molecular",
+          "description": "la rama de la biología que estudia la actividad biológica a nivel molecular"
+        },
+        "zh": {
+          "name": "分子生物学",
+          "description": "在分子水平上研究生物活动的生物学分支"
+        },
+        "ar": {
+          "name": "علم الأحياء الجزيئي",
+          "description": "فرع علم الأحياء الذي يدرس النشاط الحيوي على المستوى الجزيئي"
+        }
+      }
     },
     {
       "name": "evolutionary biology",
@@ -1177,7 +3245,33 @@
           "name": "Q840400",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Evolutionsbiologie",
+          "description": "das Teilgebiet der Biologie, das untersucht, wie sich Populationen von Organismen über Generationen verändern"
+        },
+        "it": {
+          "name": "biologia evolutiva",
+          "description": "la branca della biologia che studia come le popolazioni di organismi cambiano nel corso delle generazioni"
+        },
+        "fr": {
+          "name": "biologie de l'évolution",
+          "description": "la branche de la biologie qui étudie comment les populations d'organismes changent au fil des générations"
+        },
+        "es": {
+          "name": "biología evolutiva",
+          "description": "la rama de la biología que estudia cómo cambian las poblaciones de organismos a lo largo de las generaciones"
+        },
+        "zh": {
+          "name": "进化生物学",
+          "description": "研究生物种群如何随世代变化的生物学分支"
+        },
+        "ar": {
+          "name": "علم الأحياء التطوري",
+          "description": "فرع علم الأحياء الذي يدرس كيف تتغير جماعات الكائنات الحية عبر الأجيال"
+        }
+      }
     },
     {
       "name": "cell membrane",
@@ -1194,7 +3288,33 @@
           "name": "Q29548",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Zellmembran",
+          "description": "die semipermeable Membran, die das Zytoplasma einer Zelle umgibt"
+        },
+        "it": {
+          "name": "membrana cellulare",
+          "description": "la membrana semipermeabile che circonda il citoplasma di una cellula"
+        },
+        "fr": {
+          "name": "membrane cellulaire",
+          "description": "la membrane semi-perméable qui entoure le cytoplasme d'une cellule"
+        },
+        "es": {
+          "name": "membrana celular",
+          "description": "la membrana semipermeable que rodea el citoplasma de una célula"
+        },
+        "zh": {
+          "name": "细胞膜",
+          "description": "包裹细胞的细胞质的半透膜"
+        },
+        "ar": {
+          "name": "غشاء خلوي",
+          "description": "الغشاء شبه المنفذ الذي يحيط بسيتوبلازم الخلية"
+        }
+      }
     },
     {
       "name": "cell nucleus",
@@ -1211,7 +3331,33 @@
           "name": "Q40260",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Zellkern",
+          "description": "das von einer Membran umschlossene Organell, das das Erbgut der Zelle enthält"
+        },
+        "it": {
+          "name": "nucleo cellulare",
+          "description": "l'organello delimitato da membrana che contiene il materiale genetico della cellula"
+        },
+        "fr": {
+          "name": "noyau cellulaire",
+          "description": "l'organite entouré d'une membrane qui contient le matériel génétique de la cellule"
+        },
+        "es": {
+          "name": "núcleo celular",
+          "description": "el orgánulo rodeado de membrana que contiene el material genético de la célula"
+        },
+        "zh": {
+          "name": "细胞核",
+          "description": "含有细胞遗传物质的有膜细胞器"
+        },
+        "ar": {
+          "name": "نواة الخلية",
+          "description": "العضية المحاطة بغشاء التي تحتوي على المادة الوراثية للخلية"
+        }
+      }
     },
     {
       "name": "cell wall",
@@ -1228,7 +3374,33 @@
           "name": "Q128700",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Zellwand",
+          "description": "die starre Schicht außerhalb der Zellmembran bei Pflanzen, Pilzen und Bakterien"
+        },
+        "it": {
+          "name": "parete cellulare",
+          "description": "lo strato rigido all'esterno della membrana cellulare in piante, funghi e batteri"
+        },
+        "fr": {
+          "name": "paroi cellulaire",
+          "description": "la couche rigide à l'extérieur de la membrane cellulaire chez les plantes, les champignons et les bactéries"
+        },
+        "es": {
+          "name": "pared celular",
+          "description": "la capa rígida situada fuera de la membrana celular en plantas, hongos y bacterias"
+        },
+        "zh": {
+          "name": "细胞壁",
+          "description": "植物、真菌和细菌细胞膜外的坚硬层"
+        },
+        "ar": {
+          "name": "جدار خلوي",
+          "description": "الطبقة الصلبة خارج الغشاء الخلوي في النباتات والفطريات والبكتيريا"
+        }
+      }
     },
     {
       "name": "cell division",
@@ -1245,7 +3417,33 @@
           "name": "Q188909",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Zellteilung",
+          "description": "der Prozess, bei dem sich eine Mutterzelle in Tochterzellen teilt"
+        },
+        "it": {
+          "name": "divisione cellulare",
+          "description": "il processo con cui una cellula madre si divide in cellule figlie"
+        },
+        "fr": {
+          "name": "division cellulaire",
+          "description": "le processus par lequel une cellule mère se divise en cellules filles"
+        },
+        "es": {
+          "name": "división celular",
+          "description": "el proceso por el que una célula progenitora se divide en células hijas"
+        },
+        "zh": {
+          "name": "细胞分裂",
+          "description": "母细胞分裂为子细胞的过程"
+        },
+        "ar": {
+          "name": "انقسام خلوي",
+          "description": "العملية التي تنقسم بها الخلية الأم إلى خلايا بنوية"
+        }
+      }
     },
     {
       "name": "cell cycle",
@@ -1262,7 +3460,33 @@
           "name": "Q188941",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Zellzyklus",
+          "description": "die Abfolge von Vorgängen, die zur Teilung und Verdopplung der Zelle führen"
+        },
+        "it": {
+          "name": "ciclo cellulare",
+          "description": "la serie di eventi che portano alla divisione e alla duplicazione della cellula"
+        },
+        "fr": {
+          "name": "cycle cellulaire",
+          "description": "la série d'événements qui conduisent à la division et à la duplication de la cellule"
+        },
+        "es": {
+          "name": "ciclo celular",
+          "description": "la serie de acontecimientos que conducen a la división y duplicación de la célula"
+        },
+        "zh": {
+          "name": "细胞周期",
+          "description": "导致细胞分裂和复制的一系列事件"
+        },
+        "ar": {
+          "name": "دورة الخلية",
+          "description": "سلسلة الأحداث التي تؤدي إلى انقسام الخلية وتضاعفها"
+        }
+      }
     },
     {
       "name": "stem cell",
@@ -1279,7 +3503,33 @@
           "name": "Q48196",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Stammzelle",
+          "description": "eine undifferenzierte Zelle, die sich zu spezialisierten Zellen differenzieren kann"
+        },
+        "it": {
+          "name": "cellula staminale",
+          "description": "una cellula indifferenziata che può differenziarsi in cellule specializzate"
+        },
+        "fr": {
+          "name": "cellule souche",
+          "description": "une cellule indifférenciée capable de se différencier en cellules spécialisées"
+        },
+        "es": {
+          "name": "célula madre",
+          "description": "una célula indiferenciada que puede diferenciarse en células especializadas"
+        },
+        "zh": {
+          "name": "干细胞",
+          "description": "能够分化为特化细胞的未分化细胞"
+        },
+        "ar": {
+          "name": "خلية جذعية",
+          "description": "خلية غير متمايزة يمكن أن تتمايز إلى خلايا متخصصة"
+        }
+      }
     },
     {
       "name": "base pair",
@@ -1296,7 +3546,33 @@
           "name": "Q145911",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Basenpaar",
+          "description": "zwei komplementäre Nukleinbasen, die über die DNA-Doppelhelix hinweg miteinander verbunden sind"
+        },
+        "it": {
+          "name": "coppia di basi",
+          "description": "due basi azotate complementari legate tra i due filamenti della doppia elica del DNA"
+        },
+        "fr": {
+          "name": "paire de bases",
+          "description": "deux bases azotées complémentaires liées d'un brin à l'autre de la double hélice d'ADN"
+        },
+        "es": {
+          "name": "par de bases",
+          "description": "dos bases nitrogenadas complementarias unidas a través de la doble hélice del ADN"
+        },
+        "zh": {
+          "name": "碱基对",
+          "description": "在 DNA 双螺旋两条链之间相互结合的两个互补碱基"
+        },
+        "ar": {
+          "name": "زوج قاعدي",
+          "description": "قاعدتان نيتروجينيتان متكاملتان مترابطتان عبر لولب DNA المزدوج"
+        }
+      }
     },
     {
       "name": "gene expression",
@@ -1313,7 +3589,33 @@
           "name": "Q26972",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Genexpression",
+          "description": "der Prozess, bei dem die Information eines Gens zur Herstellung eines Produkts genutzt wird"
+        },
+        "it": {
+          "name": "espressione genica",
+          "description": "il processo con cui l'informazione di un gene viene usata per produrre un prodotto"
+        },
+        "fr": {
+          "name": "expression génique",
+          "description": "le processus par lequel l'information d'un gène est utilisée pour fabriquer un produit"
+        },
+        "es": {
+          "name": "expresión génica",
+          "description": "el proceso por el que la información de un gen se utiliza para fabricar un producto"
+        },
+        "zh": {
+          "name": "基因表达",
+          "description": "利用基因中的信息合成产物的过程"
+        },
+        "ar": {
+          "name": "تعبير جيني",
+          "description": "العملية التي تُستخدم بها المعلومات الموجودة في جين لصنع منتَج"
+        }
+      }
     },
     {
       "name": "amino acid",
@@ -1330,7 +3632,33 @@
           "name": "Q8066",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Aminosäure",
+          "description": "ein organisches Molekül, das der Baustein der Proteine ist"
+        },
+        "it": {
+          "name": "amminoacido",
+          "description": "una molecola organica che è il mattone delle proteine"
+        },
+        "fr": {
+          "name": "acide aminé",
+          "description": "une molécule organique qui est l'élément constitutif des protéines"
+        },
+        "es": {
+          "name": "aminoácido",
+          "description": "una molécula orgánica que es la unidad básica de las proteínas"
+        },
+        "zh": {
+          "name": "氨基酸",
+          "description": "构成蛋白质基本单位的有机分子"
+        },
+        "ar": {
+          "name": "حمض أميني",
+          "description": "جزيء عضوي هو وحدة بناء البروتينات"
+        }
+      }
     },
     {
       "name": "nucleic acid",
@@ -1347,7 +3675,33 @@
           "name": "Q123619",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Nukleinsäure",
+          "description": "ein aus Nukleotiden aufgebautes Biopolymer wie DNA oder RNA"
+        },
+        "it": {
+          "name": "acido nucleico",
+          "description": "un biopolimero come il DNA o l'RNA costituito da nucleotidi"
+        },
+        "fr": {
+          "name": "acide nucléique",
+          "description": "un biopolymère tel que l'ADN ou l'ARN, constitué de nucléotides"
+        },
+        "es": {
+          "name": "ácido nucleico",
+          "description": "un biopolímero como el ADN o el ARN formado por nucleótidos"
+        },
+        "zh": {
+          "name": "核酸",
+          "description": "由核苷酸构成的生物聚合物，如 DNA 或 RNA"
+        },
+        "ar": {
+          "name": "حمض نووي",
+          "description": "بوليمر حيوي مثل DNA أو RNA يتكون من النوكليوتيدات"
+        }
+      }
     },
     {
       "name": "dominant allele",
@@ -1364,7 +3718,33 @@
           "name": "Q12360908",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "dominantes Allel",
+          "description": "ein Allel, das die Wirkung eines rezessiven Allels überdeckt"
+        },
+        "it": {
+          "name": "allele dominante",
+          "description": "un allele che maschera l'effetto di un allele recessivo"
+        },
+        "fr": {
+          "name": "allèle dominant",
+          "description": "un allèle qui masque l'effet d'un allèle récessif"
+        },
+        "es": {
+          "name": "alelo dominante",
+          "description": "un alelo que enmascara el efecto de un alelo recesivo"
+        },
+        "zh": {
+          "name": "显性等位基因",
+          "description": "能掩盖隐性等位基因效应的等位基因"
+        },
+        "ar": {
+          "name": "أليل سائد",
+          "description": "أليل يحجب تأثير الأليل المتنحي"
+        }
+      }
     },
     {
       "name": "recessive allele",
@@ -1381,7 +3761,33 @@
           "name": "Q12360908",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "rezessives Allel",
+          "description": "ein Allel, dessen Wirkung von einem dominanten Allel überdeckt wird"
+        },
+        "it": {
+          "name": "allele recessivo",
+          "description": "un allele il cui effetto è mascherato da un allele dominante"
+        },
+        "fr": {
+          "name": "allèle récessif",
+          "description": "un allèle dont l'effet est masqué par un allèle dominant"
+        },
+        "es": {
+          "name": "alelo recesivo",
+          "description": "un alelo cuyo efecto queda enmascarado por un alelo dominante"
+        },
+        "zh": {
+          "name": "隐性等位基因",
+          "description": "其效应被显性等位基因掩盖的等位基因"
+        },
+        "ar": {
+          "name": "أليل متنح",
+          "description": "أليل يحجب الأليل السائد تأثيره"
+        }
+      }
     },
     {
       "name": "genetic code",
@@ -1398,7 +3804,33 @@
           "name": "Q180618",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "genetischer Code",
+          "description": "die Gesamtheit der Regeln, nach denen Codons in Aminosäuren übersetzt werden"
+        },
+        "it": {
+          "name": "codice genetico",
+          "description": "l'insieme delle regole con cui i codoni vengono tradotti in amminoacidi"
+        },
+        "fr": {
+          "name": "code génétique",
+          "description": "l'ensemble des règles selon lesquelles les codons sont traduits en acides aminés"
+        },
+        "es": {
+          "name": "código genético",
+          "description": "el conjunto de reglas por las que los codones se traducen en aminoácidos"
+        },
+        "zh": {
+          "name": "遗传密码",
+          "description": "密码子被翻译成氨基酸所遵循的一套规则"
+        },
+        "ar": {
+          "name": "شفرة وراثية",
+          "description": "مجموعة القواعد التي تُترجم بها الكودونات إلى أحماض أمينية"
+        }
+      }
     },
     {
       "name": "allele frequency",
@@ -1415,28 +3847,132 @@
           "name": "Q387981",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Allelfrequenz",
+          "description": "die relative Häufigkeit eines Allels in einer Population"
+        },
+        "it": {
+          "name": "frequenza allelica",
+          "description": "la frequenza relativa di un allele in una popolazione"
+        },
+        "fr": {
+          "name": "fréquence allélique",
+          "description": "la fréquence relative d'un allèle dans une population"
+        },
+        "es": {
+          "name": "frecuencia alélica",
+          "description": "la frecuencia relativa de un alelo en una población"
+        },
+        "zh": {
+          "name": "等位基因频率",
+          "description": "某个等位基因在种群中的相对频率"
+        },
+        "ar": {
+          "name": "تكرار الأليل",
+          "description": "التكرار النسبي لأليل في جماعة"
+        }
+      }
     },
     {
       "name": "p (allele frequency)",
       "description": "the frequency of the first of the two alleles of a gene in a population, by convention the dominant allele; the allele frequency reading of the ambiguous symbol 'p', displayed as 'p' with 'allele frequency' shown only in the tooltip",
       "from": "p",
       "verb": "must be one of",
-      "to": "allele frequency"
+      "to": "allele frequency",
+      "translations": {
+        "de": {
+          "name": "p (Allelfrequenz)",
+          "description": "die Häufigkeit des ersten der beiden Allele eines Gens in einer Population, nach Konvention das dominante Allel; die Lesart als Allelfrequenz des mehrdeutigen Symbols „p“, angezeigt als „p“, wobei „Allelfrequenz“ nur im Tooltip erscheint"
+        },
+        "it": {
+          "name": "p (frequenza allelica)",
+          "description": "la frequenza del primo dei due alleli di un gene in una popolazione, per convenzione l'allele dominante; la lettura come frequenza allelica del simbolo ambiguo «p», visualizzato come «p» con «frequenza allelica» mostrato solo nel tooltip"
+        },
+        "fr": {
+          "name": "p (fréquence allélique)",
+          "description": "la fréquence du premier des deux allèles d'un gène dans une population, par convention l'allèle dominant ; la lecture comme fréquence allélique du symbole ambigu « p », affiché comme « p », avec « fréquence allélique » indiqué uniquement dans l'infobulle"
+        },
+        "es": {
+          "name": "p (frecuencia alélica)",
+          "description": "la frecuencia del primero de los dos alelos de un gen en una población, por convención el alelo dominante; la lectura como frecuencia alélica del símbolo ambiguo «p», mostrado como «p» con «frecuencia alélica» visible solo en la información emergente"
+        },
+        "zh": {
+          "name": "p（等位基因频率）",
+          "description": "种群中一个基因的两个等位基因中第一个的频率，按惯例为显性等位基因；是有歧义的符号“p”作为等位基因频率的含义，显示为“p”，“等位基因频率”仅在提示框中显示"
+        },
+        "ar": {
+          "name": "p (تكرار الأليل)",
+          "description": "تكرار الأليل الأول من أليلي الجين في جماعة، وهو اصطلاحًا الأليل السائد؛ قراءة الرمز الملتبس «p» بمعنى تكرار الأليل، ويُعرض بالشكل «p» مع إظهار «تكرار الأليل» في التلميح فقط"
+        }
+      }
     },
     {
       "name": "q (allele frequency)",
       "description": "the frequency of the second of the two alleles of a gene in a population, by convention the recessive allele; the allele frequency reading of the ambiguous symbol 'q', displayed as 'q' with 'allele frequency' shown only in the tooltip",
       "from": "q",
       "verb": "must be one of",
-      "to": "allele frequency"
+      "to": "allele frequency",
+      "translations": {
+        "de": {
+          "name": "q (Allelfrequenz)",
+          "description": "die Häufigkeit des zweiten der beiden Allele eines Gens in einer Population, nach Konvention das rezessive Allel; die Lesart als Allelfrequenz des mehrdeutigen Symbols „q“, angezeigt als „q“, wobei „Allelfrequenz“ nur im Tooltip erscheint"
+        },
+        "it": {
+          "name": "q (frequenza allelica)",
+          "description": "la frequenza del secondo dei due alleli di un gene in una popolazione, per convenzione l'allele recessivo; la lettura come frequenza allelica del simbolo ambiguo «q», visualizzato come «q» con «frequenza allelica» mostrato solo nel tooltip"
+        },
+        "fr": {
+          "name": "q (fréquence allélique)",
+          "description": "la fréquence du second des deux allèles d'un gène dans une population, par convention l'allèle récessif ; la lecture comme fréquence allélique du symbole ambigu « q », affiché comme « q », avec « fréquence allélique » indiqué uniquement dans l'infobulle"
+        },
+        "es": {
+          "name": "q (frecuencia alélica)",
+          "description": "la frecuencia del segundo de los dos alelos de un gen en una población, por convención el alelo recesivo; la lectura como frecuencia alélica del símbolo ambiguo «q», mostrado como «q» con «frecuencia alélica» visible solo en la información emergente"
+        },
+        "zh": {
+          "name": "q（等位基因频率）",
+          "description": "种群中一个基因的两个等位基因中第二个的频率，按惯例为隐性等位基因；是有歧义的符号“q”作为等位基因频率的含义，显示为“q”，“等位基因频率”仅在提示框中显示"
+        },
+        "ar": {
+          "name": "q (تكرار الأليل)",
+          "description": "تكرار الأليل الثاني من أليلي الجين في جماعة، وهو اصطلاحًا الأليل المتنحي؛ قراءة الرمز الملتبس «q» بمعنى تكرار الأليل، ويُعرض بالشكل «q» مع إظهار «تكرار الأليل» في التلميح فقط"
+        }
+      }
     },
     {
       "name": "genotype frequency",
       "description": "the relative frequency of a genotype in a population",
       "from": "frequency",
       "verb": "of",
-      "to": "genotype"
+      "to": "genotype",
+      "translations": {
+        "de": {
+          "name": "Genotypfrequenz",
+          "description": "die relative Häufigkeit eines Genotyps in einer Population"
+        },
+        "it": {
+          "name": "frequenza genotipica",
+          "description": "la frequenza relativa di un genotipo in una popolazione"
+        },
+        "fr": {
+          "name": "fréquence génotypique",
+          "description": "la fréquence relative d'un génotype dans une population"
+        },
+        "es": {
+          "name": "frecuencia genotípica",
+          "description": "la frecuencia relativa de un genotipo en una población"
+        },
+        "zh": {
+          "name": "基因型频率",
+          "description": "某种基因型在种群中的相对频率"
+        },
+        "ar": {
+          "name": "تكرار النمط الجيني",
+          "description": "التكرار النسبي لنمط جيني في جماعة"
+        }
+      }
     },
     {
       "name": "gene pool",
@@ -1453,7 +3989,33 @@
           "name": "Q189800",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Genpool",
+          "description": "die Gesamtheit der Gene in einer Population"
+        },
+        "it": {
+          "name": "pool genico",
+          "description": "l'insieme completo dei geni di una popolazione"
+        },
+        "fr": {
+          "name": "pool génique",
+          "description": "l'ensemble complet des gènes d'une population"
+        },
+        "es": {
+          "name": "acervo génico",
+          "description": "el conjunto completo de los genes de una población"
+        },
+        "zh": {
+          "name": "基因库",
+          "description": "一个种群中全部基因的总和"
+        },
+        "ar": {
+          "name": "مستودع جيني",
+          "description": "مجموع الجينات الكامل في جماعة"
+        }
+      }
     },
     {
       "name": "Mendelian inheritance",
@@ -1470,13 +4032,59 @@
           "name": "Q185055",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "mendelsche Vererbung",
+          "description": "Vererbung nach den von Gregor Mendel formulierten Gesetzen"
+        },
+        "it": {
+          "name": "ereditarietà mendeliana",
+          "description": "ereditarietà secondo le leggi formulate da Gregor Mendel"
+        },
+        "fr": {
+          "name": "hérédité mendélienne",
+          "description": "hérédité suivant les lois formulées par Gregor Mendel"
+        },
+        "es": {
+          "name": "herencia mendeliana",
+          "description": "herencia que sigue las leyes formuladas por Gregor Mendel"
+        },
+        "zh": {
+          "name": "孟德尔遗传",
+          "description": "遵循格雷戈尔·孟德尔所提出定律的遗传"
+        },
+        "ar": {
+          "name": "وراثة مندلية",
+          "description": "وراثة تتبع القوانين التي صاغها غريغور مندل"
+        }
+      }
     },
     {
       "name": "Hardy-Weinberg",
       "from": "Hardy",
       "verb": "and",
-      "to": "Weinberg"
+      "to": "Weinberg",
+      "translations": {
+        "de": {
+          "name": "Hardy-Weinberg"
+        },
+        "it": {
+          "name": "Hardy-Weinberg"
+        },
+        "fr": {
+          "name": "Hardy-Weinberg"
+        },
+        "es": {
+          "name": "Hardy-Weinberg"
+        },
+        "zh": {
+          "name": "哈迪-温伯格"
+        },
+        "ar": {
+          "name": "هاردي-واينبرغ"
+        }
+      }
     },
     {
       "name": "Hardy-Weinberg principle",
@@ -1493,7 +4101,33 @@
           "name": "Q49974",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Hardy-Weinberg-Gleichgewicht",
+          "description": "das Prinzip, dass Allel- und Genotypfrequenzen ohne evolutionäre Einflüsse konstant bleiben"
+        },
+        "it": {
+          "name": "principio di Hardy-Weinberg",
+          "description": "il principio secondo cui le frequenze alleliche e genotipiche restano costanti in assenza di influenze evolutive"
+        },
+        "fr": {
+          "name": "principe de Hardy-Weinberg",
+          "description": "le principe selon lequel les fréquences alléliques et génotypiques restent constantes en l'absence d'influences évolutives"
+        },
+        "es": {
+          "name": "principio de Hardy-Weinberg",
+          "description": "el principio según el cual las frecuencias alélicas y genotípicas permanecen constantes sin influencias evolutivas"
+        },
+        "zh": {
+          "name": "哈迪-温伯格定律",
+          "description": "在没有进化因素影响时等位基因频率和基因型频率保持不变的定律"
+        },
+        "ar": {
+          "name": "مبدأ هاردي-واينبرغ",
+          "description": "المبدأ القائل إن تكرارات الأليلات والأنماط الجينية تبقى ثابتة في غياب المؤثرات التطورية"
+        }
+      }
     },
     {
       "name": "natural selection",
@@ -1510,7 +4144,33 @@
           "name": "Q43478",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "natürliche Selektion",
+          "description": "das unterschiedliche Überleben und die unterschiedliche Fortpflanzung von Individuen aufgrund ihrer Merkmale"
+        },
+        "it": {
+          "name": "selezione naturale",
+          "description": "la sopravvivenza e la riproduzione differenziali degli individui dovute ai loro caratteri"
+        },
+        "fr": {
+          "name": "sélection naturelle",
+          "description": "la survie et la reproduction différentielles des individus en raison de leurs caractères"
+        },
+        "es": {
+          "name": "selección natural",
+          "description": "la supervivencia y la reproducción diferenciales de los individuos debidas a sus rasgos"
+        },
+        "zh": {
+          "name": "自然选择",
+          "description": "个体因性状不同而在生存和繁殖上产生的差异"
+        },
+        "ar": {
+          "name": "انتقاء طبيعي",
+          "description": "تفاوت بقاء الأفراد وتكاثرهم بسبب صفاتهم"
+        }
+      }
     },
     {
       "name": "common ancestor",
@@ -1527,7 +4187,33 @@
           "name": "Q333018",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "gemeinsamer Vorfahre",
+          "description": "ein Vorfahrenorganismus, den zwei oder mehr Nachkommengruppen gemeinsam haben"
+        },
+        "it": {
+          "name": "antenato comune",
+          "description": "un organismo ancestrale condiviso da due o più gruppi discendenti"
+        },
+        "fr": {
+          "name": "ancêtre commun",
+          "description": "un organisme ancestral partagé par deux groupes descendants ou plus"
+        },
+        "es": {
+          "name": "ancestro común",
+          "description": "un organismo ancestral compartido por dos o más grupos descendientes"
+        },
+        "zh": {
+          "name": "共同祖先",
+          "description": "两个或多个后代类群所共有的祖先生物"
+        },
+        "ar": {
+          "name": "سلف مشترك",
+          "description": "كائن سلفي تشترك فيه مجموعتان منحدرتان أو أكثر"
+        }
+      }
     },
     {
       "name": "genetic drift",
@@ -1544,7 +4230,33 @@
           "name": "Q486420",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Gendrift",
+          "description": "die Änderung der Allelfrequenzen durch Zufall"
+        },
+        "it": {
+          "name": "deriva genetica",
+          "description": "la variazione delle frequenze alleliche dovuta al caso"
+        },
+        "fr": {
+          "name": "dérive génétique",
+          "description": "la variation des fréquences alléliques due au hasard"
+        },
+        "es": {
+          "name": "deriva genética",
+          "description": "el cambio de las frecuencias alélicas debido al azar"
+        },
+        "zh": {
+          "name": "遗传漂变",
+          "description": "由随机因素引起的等位基因频率变化"
+        },
+        "ar": {
+          "name": "انجراف وراثي",
+          "description": "التغير في تكرارات الأليلات بفعل الصدفة"
+        }
+      }
     },
     {
       "name": "ecological niche",
@@ -1561,7 +4273,33 @@
           "name": "Q172861",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "ökologische Nische",
+          "description": "die Rolle und Stellung, die eine Art in ihrer Umwelt hat"
+        },
+        "it": {
+          "name": "nicchia ecologica",
+          "description": "il ruolo e la posizione che una specie ha nel suo ambiente"
+        },
+        "fr": {
+          "name": "niche écologique",
+          "description": "le rôle et la position qu'une espèce occupe dans son environnement"
+        },
+        "es": {
+          "name": "nicho ecológico",
+          "description": "el papel y la posición que una especie tiene en su entorno"
+        },
+        "zh": {
+          "name": "生态位",
+          "description": "一个物种在其环境中的作用和地位"
+        },
+        "ar": {
+          "name": "مكانة بيئية",
+          "description": "الدور والموقع اللذان يشغلهما نوع في بيئته"
+        }
+      }
     },
     {
       "name": "food chain",
@@ -1578,7 +4316,33 @@
           "name": "Q159462",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Nahrungskette",
+          "description": "eine lineare Abfolge von Organismen, durch die Energie und Nährstoffe weitergegeben werden"
+        },
+        "it": {
+          "name": "catena alimentare",
+          "description": "una sequenza lineare di organismi attraverso cui passano energia e nutrienti"
+        },
+        "fr": {
+          "name": "chaîne alimentaire",
+          "description": "une séquence linéaire d'organismes par laquelle passent l'énergie et les nutriments"
+        },
+        "es": {
+          "name": "cadena alimentaria",
+          "description": "una secuencia lineal de organismos a través de la cual pasan la energía y los nutrientes"
+        },
+        "zh": {
+          "name": "食物链",
+          "description": "能量和营养物质依次传递所经过的线性生物序列"
+        },
+        "ar": {
+          "name": "سلسلة غذائية",
+          "description": "تسلسل خطي من الكائنات الحية تنتقل عبره الطاقة والمغذيات"
+        }
+      }
     },
     {
       "name": "food web",
@@ -1595,7 +4359,33 @@
           "name": "Q1775153",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Nahrungsnetz",
+          "description": "ein Netz miteinander verknüpfter Nahrungsketten in einem Ökosystem"
+        },
+        "it": {
+          "name": "rete alimentare",
+          "description": "una rete di catene alimentari interconnesse in un ecosistema"
+        },
+        "fr": {
+          "name": "réseau trophique",
+          "description": "un réseau de chaînes alimentaires interconnectées dans un écosystème"
+        },
+        "es": {
+          "name": "red trófica",
+          "description": "una red de cadenas alimentarias interconectadas en un ecosistema"
+        },
+        "zh": {
+          "name": "食物网",
+          "description": "生态系统中相互交织的食物链所构成的网络"
+        },
+        "ar": {
+          "name": "شبكة غذائية",
+          "description": "شبكة من السلاسل الغذائية المترابطة في نظام بيئي"
+        }
+      }
     },
     {
       "name": "trophic level",
@@ -1612,7 +4402,33 @@
           "name": "Q1053008",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Trophieebene",
+          "description": "eine durch Ernährungsbeziehungen bestimmte Stufe in einer Nahrungskette"
+        },
+        "it": {
+          "name": "livello trofico",
+          "description": "una posizione in una catena alimentare definita dalle relazioni alimentari"
+        },
+        "fr": {
+          "name": "niveau trophique",
+          "description": "une position dans une chaîne alimentaire définie par les relations alimentaires"
+        },
+        "es": {
+          "name": "nivel trófico",
+          "description": "una posición en una cadena alimentaria definida por las relaciones de alimentación"
+        },
+        "zh": {
+          "name": "营养级",
+          "description": "食物链中由取食关系确定的位置"
+        },
+        "ar": {
+          "name": "مستوى غذائي",
+          "description": "موقع في السلسلة الغذائية تحدده علاقات التغذي"
+        }
+      }
     },
     {
       "name": "carrying capacity",
@@ -1629,13 +4445,59 @@
           "name": "Q866283",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Umweltkapazität",
+          "description": "die maximale Populationsgröße, die eine Umwelt dauerhaft tragen kann"
+        },
+        "it": {
+          "name": "capacità portante",
+          "description": "la dimensione massima di popolazione che un ambiente può sostenere"
+        },
+        "fr": {
+          "name": "capacité de charge",
+          "description": "la taille maximale de population qu'un environnement peut supporter durablement"
+        },
+        "es": {
+          "name": "capacidad de carga",
+          "description": "el tamaño máximo de población que un entorno puede sostener"
+        },
+        "zh": {
+          "name": "环境容纳量",
+          "description": "环境所能维持的最大种群数量"
+        },
+        "ar": {
+          "name": "قدرة استيعابية",
+          "description": "أقصى حجم للجماعة يمكن أن تعيله البيئة"
+        }
+      }
     },
     {
       "name": "primary production",
       "from": "production",
       "verb": "kind of",
-      "to": "primary"
+      "to": "primary",
+      "translations": {
+        "de": {
+          "name": "Primärproduktion"
+        },
+        "it": {
+          "name": "produzione primaria"
+        },
+        "fr": {
+          "name": "production primaire"
+        },
+        "es": {
+          "name": "producción primaria"
+        },
+        "zh": {
+          "name": "初级生产量"
+        },
+        "ar": {
+          "name": "إنتاج أولي"
+        }
+      }
     },
     {
       "name": "gross primary production",
@@ -1652,7 +4514,33 @@
           "name": "Q515905",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Bruttoprimärproduktion",
+          "description": "die gesamte von den Produzenten in einem Ökosystem gebundene Energiemenge"
+        },
+        "it": {
+          "name": "produzione primaria lorda",
+          "description": "la quantità totale di energia fissata dai produttori in un ecosistema"
+        },
+        "fr": {
+          "name": "production primaire brute",
+          "description": "la quantité totale d'énergie fixée par les producteurs dans un écosystème"
+        },
+        "es": {
+          "name": "producción primaria bruta",
+          "description": "la cantidad total de energía fijada por los productores en un ecosistema"
+        },
+        "zh": {
+          "name": "总初级生产量",
+          "description": "生态系统中生产者固定的能量总量"
+        },
+        "ar": {
+          "name": "إنتاج أولي إجمالي",
+          "description": "إجمالي كمية الطاقة التي تثبتها الكائنات المنتجة في نظام بيئي"
+        }
+      }
     },
     {
       "name": "net primary production",
@@ -1669,7 +4557,33 @@
           "name": "Q515905",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Nettoprimärproduktion",
+          "description": "die von den Produzenten gebundene Energie abzüglich ihrer Atmung"
+        },
+        "it": {
+          "name": "produzione primaria netta",
+          "description": "l'energia fissata dai produttori meno la loro respirazione"
+        },
+        "fr": {
+          "name": "production primaire nette",
+          "description": "l'énergie fixée par les producteurs moins leur respiration"
+        },
+        "es": {
+          "name": "producción primaria neta",
+          "description": "la energía fijada por los productores menos su respiración"
+        },
+        "zh": {
+          "name": "净初级生产量",
+          "description": "生产者固定的能量减去其呼吸消耗"
+        },
+        "ar": {
+          "name": "إنتاج أولي صاف",
+          "description": "الطاقة التي تثبتها الكائنات المنتجة مطروحًا منها تنفسها"
+        }
+      }
     },
     {
       "name": "cellular respiration",
@@ -1686,7 +4600,33 @@
           "name": "Q912751",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Zellatmung",
+          "description": "der Prozess, durch den Zellen Energie aus Glucose freisetzen"
+        },
+        "it": {
+          "name": "respirazione cellulare",
+          "description": "il processo con cui le cellule liberano energia dal glucosio"
+        },
+        "fr": {
+          "name": "respiration cellulaire",
+          "description": "le processus par lequel les cellules libèrent l'énergie du glucose"
+        },
+        "es": {
+          "name": "respiración celular",
+          "description": "el proceso por el que las células liberan energía de la glucosa"
+        },
+        "zh": {
+          "name": "细胞呼吸",
+          "description": "细胞从葡萄糖中释放能量的过程"
+        },
+        "ar": {
+          "name": "تنفس خلوي",
+          "description": "العملية التي تحرر بها الخلايا الطاقة من الغلوكوز"
+        }
+      }
     },
     {
       "name": "heart rate",
@@ -1703,7 +4643,33 @@
           "name": "Q1073121",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Herzfrequenz",
+          "description": "die Zahl der Herzschläge pro Zeiteinheit"
+        },
+        "it": {
+          "name": "frequenza cardiaca",
+          "description": "il numero di battiti cardiaci per unità di tempo"
+        },
+        "fr": {
+          "name": "fréquence cardiaque",
+          "description": "le nombre de battements cardiaques par unité de temps"
+        },
+        "es": {
+          "name": "frecuencia cardíaca",
+          "description": "el número de latidos cardíacos por unidad de tiempo"
+        },
+        "zh": {
+          "name": "心率",
+          "description": "单位时间内的心跳次数"
+        },
+        "ar": {
+          "name": "معدل ضربات القلب",
+          "description": "عدد نبضات القلب في وحدة الزمن"
+        }
+      }
     },
     {
       "name": "stroke volume",
@@ -1720,7 +4686,33 @@
           "name": "Q1698533",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Schlagvolumen",
+          "description": "das vom Herzen bei einem Schlag gepumpte Blutvolumen"
+        },
+        "it": {
+          "name": "gittata sistolica",
+          "description": "il volume di sangue pompato dal cuore in un battito"
+        },
+        "fr": {
+          "name": "volume d'éjection systolique",
+          "description": "le volume de sang éjecté par le cœur en un battement"
+        },
+        "es": {
+          "name": "volumen sistólico",
+          "description": "el volumen de sangre bombeado por el corazón en un latido"
+        },
+        "zh": {
+          "name": "每搏输出量",
+          "description": "心脏每搏动一次泵出的血量"
+        },
+        "ar": {
+          "name": "حجم الضربة",
+          "description": "حجم الدم الذي يضخه القلب في نبضة واحدة"
+        }
+      }
     },
     {
       "name": "cardiac output",
@@ -1737,13 +4729,59 @@
           "name": "Q596579",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Herzzeitvolumen",
+          "description": "das Blutvolumen, das das Herz pro Minute pumpt"
+        },
+        "it": {
+          "name": "gittata cardiaca",
+          "description": "il volume di sangue che il cuore pompa al minuto"
+        },
+        "fr": {
+          "name": "débit cardiaque",
+          "description": "le volume de sang que le cœur pompe par minute"
+        },
+        "es": {
+          "name": "gasto cardíaco",
+          "description": "el volumen de sangre que el corazón bombea por minuto"
+        },
+        "zh": {
+          "name": "心输出量",
+          "description": "心脏每分钟泵出的血量"
+        },
+        "ar": {
+          "name": "النتاج القلبي",
+          "description": "حجم الدم الذي يضخه القلب في الدقيقة"
+        }
+      }
     },
     {
       "name": "body mass",
       "from": "mass",
       "verb": "of",
-      "to": "body"
+      "to": "body",
+      "translations": {
+        "de": {
+          "name": "Körpermasse"
+        },
+        "it": {
+          "name": "massa corporea"
+        },
+        "fr": {
+          "name": "masse corporelle"
+        },
+        "es": {
+          "name": "masa corporal"
+        },
+        "zh": {
+          "name": "体重"
+        },
+        "ar": {
+          "name": "كتلة الجسم"
+        }
+      }
     },
     {
       "name": "body mass index",
@@ -1760,7 +4798,33 @@
           "name": "Q131191",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Body-Mass-Index",
+          "description": "ein Maß für das Körperfett auf der Grundlage von Masse und Körpergröße"
+        },
+        "it": {
+          "name": "indice di massa corporea",
+          "description": "una misura del grasso corporeo basata su massa e altezza"
+        },
+        "fr": {
+          "name": "indice de masse corporelle",
+          "description": "une mesure de la graisse corporelle fondée sur la masse et la taille"
+        },
+        "es": {
+          "name": "índice de masa corporal",
+          "description": "una medida de la grasa corporal basada en la masa y la estatura"
+        },
+        "zh": {
+          "name": "身体质量指数",
+          "description": "基于体重和身高衡量体脂的指标"
+        },
+        "ar": {
+          "name": "مؤشر كتلة الجسم",
+          "description": "مقياس لدهون الجسم يستند إلى الكتلة والطول"
+        }
+      }
     },
     {
       "name": "birth rate",
@@ -1777,7 +4841,33 @@
           "name": "Q203516",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Geburtenrate",
+          "description": "die Zahl der Geburten pro Bevölkerungs- und Zeiteinheit"
+        },
+        "it": {
+          "name": "tasso di natalità",
+          "description": "il numero di nascite per unità di popolazione e di tempo"
+        },
+        "fr": {
+          "name": "taux de natalité",
+          "description": "le nombre de naissances par unité de population et de temps"
+        },
+        "es": {
+          "name": "tasa de natalidad",
+          "description": "el número de nacimientos por unidad de población y de tiempo"
+        },
+        "zh": {
+          "name": "出生率",
+          "description": "单位人口和单位时间内的出生人数"
+        },
+        "ar": {
+          "name": "معدل المواليد",
+          "description": "عدد المواليد لكل وحدة من السكان والزمن"
+        }
+      }
     },
     {
       "name": "death rate",
@@ -1794,7 +4884,33 @@
           "name": "Q58702",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Sterberate",
+          "description": "die Zahl der Todesfälle pro Bevölkerungs- und Zeiteinheit"
+        },
+        "it": {
+          "name": "tasso di mortalità",
+          "description": "il numero di decessi per unità di popolazione e di tempo"
+        },
+        "fr": {
+          "name": "taux de mortalité",
+          "description": "le nombre de décès par unité de population et de temps"
+        },
+        "es": {
+          "name": "tasa de mortalidad",
+          "description": "el número de defunciones por unidad de población y de tiempo"
+        },
+        "zh": {
+          "name": "粗死亡率",
+          "description": "单位人口和单位时间内的死亡人数"
+        },
+        "ar": {
+          "name": "معدل الوفيات الخام",
+          "description": "عدد الوفيات لكل وحدة من السكان والزمن"
+        }
+      }
     },
     {
       "name": "population growth",
@@ -1817,53 +4933,243 @@
           "name": "Q386191",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Bevölkerungswachstumsrate",
+          "description": "die Änderung der Bevölkerungsgröße pro Zeiteinheit"
+        },
+        "it": {
+          "name": "tasso di crescita della popolazione",
+          "description": "la variazione della dimensione della popolazione per unità di tempo"
+        },
+        "fr": {
+          "name": "taux de croissance de la population",
+          "description": "la variation de la taille de la population par unité de temps"
+        },
+        "es": {
+          "name": "tasa de crecimiento de la población",
+          "description": "el cambio del tamaño de la población por unidad de tiempo"
+        },
+        "zh": {
+          "name": "人口增长率",
+          "description": "单位时间内人口规模的变化"
+        },
+        "ar": {
+          "name": "معدل نمو السكان",
+          "description": "التغير في حجم السكان في وحدة الزمن"
+        }
+      }
     },
     {
       "name": "image size",
       "description": "the measured size of a magnified image",
       "from": "size",
       "verb": "of",
-      "to": "image"
+      "to": "image",
+      "translations": {
+        "de": {
+          "name": "Bildgröße",
+          "description": "die gemessene Größe eines vergrößerten Bildes"
+        },
+        "it": {
+          "name": "dimensione dell'immagine",
+          "description": "la dimensione misurata di un'immagine ingrandita"
+        },
+        "fr": {
+          "name": "taille de l'image",
+          "description": "la taille mesurée d'une image agrandie"
+        },
+        "es": {
+          "name": "tamaño de la imagen",
+          "description": "el tamaño medido de una imagen ampliada"
+        },
+        "zh": {
+          "name": "图像大小",
+          "description": "放大图像的测量大小"
+        },
+        "ar": {
+          "name": "حجم الصورة",
+          "description": "الحجم المقيس لصورة مكبّرة"
+        }
+      }
     },
     {
       "name": "object size",
       "description": "the real size of an observed object",
       "from": "size",
       "verb": "of",
-      "to": "object"
+      "to": "object",
+      "translations": {
+        "de": {
+          "name": "Objektgröße",
+          "description": "die tatsächliche Größe eines beobachteten Objekts"
+        },
+        "it": {
+          "name": "dimensione dell'oggetto",
+          "description": "la dimensione reale di un oggetto osservato"
+        },
+        "fr": {
+          "name": "taille de l'objet",
+          "description": "la taille réelle d'un objet observé"
+        },
+        "es": {
+          "name": "tamaño del objeto",
+          "description": "el tamaño real de un objeto observado"
+        },
+        "zh": {
+          "name": "物体大小",
+          "description": "被观察物体的实际大小"
+        },
+        "ar": {
+          "name": "حجم الجسم",
+          "description": "الحجم الحقيقي لجسم مرصود"
+        }
+      }
     },
     {
       "name": "human body",
       "from": "body",
       "verb": "of",
-      "to": "human"
+      "to": "human",
+      "translations": {
+        "de": {
+          "name": "menschlicher Körper"
+        },
+        "it": {
+          "name": "corpo umano"
+        },
+        "fr": {
+          "name": "corps humain"
+        },
+        "es": {
+          "name": "cuerpo humano"
+        },
+        "zh": {
+          "name": "人体"
+        },
+        "ar": {
+          "name": "جسم الإنسان"
+        }
+      }
     },
     {
       "name": "human body temperature",
       "from": "temperature",
       "verb": "of",
-      "to": "human body"
+      "to": "human body",
+      "translations": {
+        "de": {
+          "name": "Körpertemperatur des Menschen"
+        },
+        "it": {
+          "name": "temperatura corporea umana"
+        },
+        "fr": {
+          "name": "température corporelle humaine"
+        },
+        "es": {
+          "name": "temperatura corporal humana"
+        },
+        "zh": {
+          "name": "人体体温"
+        },
+        "ar": {
+          "name": "درجة حرارة جسم الإنسان"
+        }
+      }
     },
     {
       "name": "normal human body temperature",
       "description": "the typical core body temperature of a healthy human, about 37 degree Celsius",
       "from": "human body temperature",
       "verb": "kind of",
-      "to": "normal"
+      "to": "normal",
+      "translations": {
+        "de": {
+          "name": "normale Körpertemperatur des Menschen",
+          "description": "die typische Körperkerntemperatur eines gesunden Menschen, etwa 37 Grad Celsius"
+        },
+        "it": {
+          "name": "temperatura corporea umana normale",
+          "description": "la tipica temperatura corporea interna di un essere umano sano, circa 37 gradi Celsius"
+        },
+        "fr": {
+          "name": "température corporelle humaine normale",
+          "description": "la température corporelle centrale typique d'un être humain en bonne santé, environ 37 degrés Celsius"
+        },
+        "es": {
+          "name": "temperatura corporal humana normal",
+          "description": "la temperatura corporal central típica de un ser humano sano, unos 37 grados Celsius"
+        },
+        "zh": {
+          "name": "人体正常体温",
+          "description": "健康人的典型核心体温，约 37 摄氏度"
+        },
+        "ar": {
+          "name": "درجة حرارة جسم الإنسان الطبيعية",
+          "description": "درجة حرارة الجسم الداخلية المعتادة لدى الإنسان السليم، نحو 37 درجة مئوية"
+        }
+      }
     },
     {
       "name": "human chromosome",
       "from": "chromosome",
       "verb": "of",
-      "to": "human"
+      "to": "human",
+      "translations": {
+        "de": {
+          "name": "menschliches Chromosom"
+        },
+        "it": {
+          "name": "cromosoma umano"
+        },
+        "fr": {
+          "name": "chromosome humain"
+        },
+        "es": {
+          "name": "cromosoma humano"
+        },
+        "zh": {
+          "name": "人类染色体"
+        },
+        "ar": {
+          "name": "كروموسوم بشري"
+        }
+      }
     },
     {
       "name": "human chromosome number",
       "description": "the number of chromosomes in a typical human somatic cell",
       "from": "number",
       "verb": "of",
-      "to": "human chromosome"
+      "to": "human chromosome",
+      "translations": {
+        "de": {
+          "name": "Chromosomenzahl des Menschen",
+          "description": "die Zahl der Chromosomen in einer typischen menschlichen Körperzelle"
+        },
+        "it": {
+          "name": "numero di cromosomi umani",
+          "description": "il numero di cromosomi in una tipica cellula somatica umana"
+        },
+        "fr": {
+          "name": "nombre de chromosomes humains",
+          "description": "le nombre de chromosomes dans une cellule somatique humaine typique"
+        },
+        "es": {
+          "name": "número de cromosomas humanos",
+          "description": "el número de cromosomas en una célula somática humana típica"
+        },
+        "zh": {
+          "name": "人类染色体数目",
+          "description": "典型人类体细胞中的染色体数目"
+        },
+        "ar": {
+          "name": "عدد الكروموسومات البشرية",
+          "description": "عدد الكروموسومات في خلية جسدية بشرية نموذجية"
+        }
+      }
     },
     {
       "from": "biology",
@@ -2412,14 +5718,66 @@
       "description": "the frequencies of the two alleles of a gene in a population add up to one, the starting point of the Hardy-Weinberg principle for a population without evolution",
       "expression": "\"p (allele frequency)\" + \"q (allele frequency)\" = 1",
       "latex": "p + q = 1",
-      "assigned_word": "allele frequency"
+      "assigned_word": "allele frequency",
+      "translations": {
+        "de": {
+          "name": "Hardy-Weinberg-Allelfrequenzen",
+          "description": "die Häufigkeiten der beiden Allele eines Gens in einer Population ergeben zusammen eins, der Ausgangspunkt des Hardy-Weinberg-Gleichgewichts für eine Population ohne Evolution"
+        },
+        "it": {
+          "name": "frequenze alleliche di Hardy-Weinberg",
+          "description": "le frequenze dei due alleli di un gene in una popolazione sommate danno uno, il punto di partenza del principio di Hardy-Weinberg per una popolazione senza evoluzione"
+        },
+        "fr": {
+          "name": "fréquences alléliques de Hardy-Weinberg",
+          "description": "les fréquences des deux allèles d'un gène dans une population ont pour somme un, le point de départ du principe de Hardy-Weinberg pour une population sans évolution"
+        },
+        "es": {
+          "name": "frecuencias alélicas de Hardy-Weinberg",
+          "description": "las frecuencias de los dos alelos de un gen en una población suman uno, el punto de partida del principio de Hardy-Weinberg para una población sin evolución"
+        },
+        "zh": {
+          "name": "哈迪-温伯格等位基因频率",
+          "description": "种群中一个基因的两个等位基因频率之和为一，这是无进化种群的哈迪-温伯格定律的出发点"
+        },
+        "ar": {
+          "name": "تكرارات الأليلات لهاردي-واينبرغ",
+          "description": "مجموع تكراري أليلي الجين في جماعة يساوي واحدًا، وهو منطلق مبدأ هاردي-واينبرغ لجماعة لا يحدث فيها تطور"
+        }
+      }
     },
     {
       "name": "Hardy-Weinberg genotype frequencies",
       "description": "the expected frequencies of the three genotypes of a gene with two alleles in a large randomly mating population: the two homozygotes p squared and q squared and the heterozygote 2pq",
       "expression": "\"p (allele frequency)\"^2 + 2*\"p (allele frequency)\"*\"q (allele frequency)\" + \"q (allele frequency)\"^2 = 1",
       "latex": "p^2 + 2pq + q^2 = 1",
-      "assigned_word": "genotype frequency"
+      "assigned_word": "genotype frequency",
+      "translations": {
+        "de": {
+          "name": "Hardy-Weinberg-Genotypfrequenzen",
+          "description": "die erwarteten Häufigkeiten der drei Genotypen eines Gens mit zwei Allelen in einer großen Population mit zufälliger Paarung: die beiden Homozygoten p Quadrat und q Quadrat und die Heterozygoten 2pq"
+        },
+        "it": {
+          "name": "frequenze genotipiche di Hardy-Weinberg",
+          "description": "le frequenze attese dei tre genotipi di un gene con due alleli in una grande popolazione ad accoppiamento casuale: i due omozigoti p al quadrato e q al quadrato e l'eterozigote 2pq"
+        },
+        "fr": {
+          "name": "fréquences génotypiques de Hardy-Weinberg",
+          "description": "les fréquences attendues des trois génotypes d'un gène à deux allèles dans une grande population à accouplements aléatoires : les deux homozygotes p au carré et q au carré et l'hétérozygote 2pq"
+        },
+        "es": {
+          "name": "frecuencias genotípicas de Hardy-Weinberg",
+          "description": "las frecuencias esperadas de los tres genotipos de un gen con dos alelos en una población grande con apareamiento aleatorio: los dos homocigotos p al cuadrado y q al cuadrado y el heterocigoto 2pq"
+        },
+        "zh": {
+          "name": "哈迪-温伯格基因型频率",
+          "description": "在随机交配的大种群中，具有两个等位基因的基因的三种基因型的预期频率：两种纯合子 p 的平方和 q 的平方，以及杂合子 2pq"
+        },
+        "ar": {
+          "name": "تكرارات الأنماط الجينية لهاردي-واينبرغ",
+          "description": "التكرارات المتوقعة للأنماط الجينية الثلاثة لجين ذي أليلين في جماعة كبيرة تتزاوج عشوائيًا: متماثلا الزيجوت p تربيع وq تربيع، ومتغاير الزيجوت 2pq"
+        }
+      }
     },
     {
       "name": "definition of body mass index",
@@ -2429,7 +5787,33 @@
       "assigned": [
         "body mass",
         "height"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition des Body-Mass-Index",
+          "description": "die Körpermasse in Kilogramm geteilt durch das Quadrat der Körpergröße in Metern, ein einfaches Screeningmaß für Untergewicht, Normalgewicht und Adipositas bei Erwachsenen"
+        },
+        "it": {
+          "name": "definizione dell'indice di massa corporea",
+          "description": "la massa corporea in chilogrammi divisa per il quadrato dell'altezza in metri, una semplice misura di screening per sottopeso, normopeso e obesità negli adulti"
+        },
+        "fr": {
+          "name": "définition de l'indice de masse corporelle",
+          "description": "la masse corporelle en kilogrammes divisée par le carré de la taille en mètres, une mesure de dépistage simple de l'insuffisance pondérale, du poids normal et de l'obésité chez l'adulte"
+        },
+        "es": {
+          "name": "definición del índice de masa corporal",
+          "description": "la masa corporal en kilogramos dividida por el cuadrado de la estatura en metros, una medida de cribado sencilla del bajo peso, el peso normal y la obesidad en adultos"
+        },
+        "zh": {
+          "name": "身体质量指数的定义",
+          "description": "以千克为单位的体重除以以米为单位的身高的平方，是筛查成人体重过轻、体重正常和肥胖的简单指标"
+        },
+        "ar": {
+          "name": "تعريف مؤشر كتلة الجسم",
+          "description": "كتلة الجسم بالكيلوغرام مقسومة على مربع الطول بالمتر، وهي مقياس فحص بسيط لنقص الوزن والوزن الطبيعي والسمنة لدى البالغين"
+        }
+      }
     },
     {
       "name": "definition of cardiac output",
@@ -2439,7 +5823,33 @@
       "assigned": [
         "heart rate",
         "stroke volume"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition des Herzzeitvolumens",
+          "description": "das Blutvolumen, das das Herz pro Minute pumpt, die Zahl der Schläge pro Minute multipliziert mit dem bei jedem Schlag gepumpten Volumen, in Ruhe etwa 5 Liter pro Minute"
+        },
+        "it": {
+          "name": "definizione della gittata cardiaca",
+          "description": "il volume di sangue che il cuore pompa al minuto, il numero di battiti al minuto moltiplicato per il volume pompato a ogni battito, circa 5 litri al minuto a riposo"
+        },
+        "fr": {
+          "name": "définition du débit cardiaque",
+          "description": "le volume de sang que le cœur pompe par minute, le nombre de battements par minute multiplié par le volume éjecté à chaque battement, environ 5 litres par minute au repos"
+        },
+        "es": {
+          "name": "definición del gasto cardíaco",
+          "description": "el volumen de sangre que el corazón bombea por minuto, el número de latidos por minuto multiplicado por el volumen bombeado en cada latido, unos 5 litros por minuto en reposo"
+        },
+        "zh": {
+          "name": "心输出量的定义",
+          "description": "心脏每分钟泵出的血量，即每分钟心跳次数乘以每次心跳泵出的血量，静息时约每分钟 5 升"
+        },
+        "ar": {
+          "name": "تعريف النتاج القلبي",
+          "description": "حجم الدم الذي يضخه القلب في الدقيقة، أي عدد النبضات في الدقيقة مضروبًا في الحجم المضخوخ مع كل نبضة، ونحو 5 لترات في الدقيقة في أثناء الراحة"
+        }
+      }
     },
     {
       "name": "definition of population growth rate",
@@ -2449,7 +5859,33 @@
       "assigned": [
         "birth rate",
         "death rate"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition der Bevölkerungswachstumsrate",
+          "description": "das Wachstum einer geschlossenen Bevölkerung pro Zeiteinheit, die Geburtenrate minus die Sterberate, ohne Ein- und Auswanderung"
+        },
+        "it": {
+          "name": "definizione del tasso di crescita della popolazione",
+          "description": "la crescita di una popolazione chiusa per unità di tempo, il tasso di natalità meno il tasso di mortalità, senza immigrazione ed emigrazione"
+        },
+        "fr": {
+          "name": "définition du taux de croissance de la population",
+          "description": "la croissance d'une population fermée par unité de temps, le taux de natalité moins le taux de mortalité, sans immigration ni émigration"
+        },
+        "es": {
+          "name": "definición de la tasa de crecimiento de la población",
+          "description": "el crecimiento de una población cerrada por unidad de tiempo, la tasa de natalidad menos la tasa de mortalidad, sin inmigración ni emigración"
+        },
+        "zh": {
+          "name": "人口增长率的定义",
+          "description": "封闭人口在单位时间内的增长，即出生率减去死亡率，不计迁入和迁出"
+        },
+        "ar": {
+          "name": "تعريف معدل نمو السكان",
+          "description": "نمو مجتمع سكاني مغلق في وحدة الزمن، أي معدل المواليد مطروحًا منه معدل الوفيات، دون هجرة إليه أو منه"
+        }
+      }
     },
     {
       "name": "definition of magnification",
@@ -2469,18 +5905,96 @@
       "assigned": [
         "gross primary production",
         "cellular respiration"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition der Nettoprimärproduktion",
+          "description": "die Biomasse, die Pflanzen einem Ökosystem hinzufügen, die durch Photosynthese gebundene Energie abzüglich der Energie, die die Pflanzen selbst durch Atmung verbrauchen"
+        },
+        "it": {
+          "name": "definizione della produzione primaria netta",
+          "description": "la biomassa che le piante aggiungono a un ecosistema, l'energia catturata dalla fotosintesi meno l'energia che le piante stesse consumano con la respirazione"
+        },
+        "fr": {
+          "name": "définition de la production primaire nette",
+          "description": "la biomasse que les plantes ajoutent à un écosystème, l'énergie captée par la photosynthèse moins l'énergie que les plantes consomment elles-mêmes par la respiration"
+        },
+        "es": {
+          "name": "definición de la producción primaria neta",
+          "description": "la biomasa que las plantas añaden a un ecosistema, la energía captada por la fotosíntesis menos la energía que las propias plantas consumen en la respiración"
+        },
+        "zh": {
+          "name": "净初级生产量的定义",
+          "description": "植物为生态系统增加的生物量，即通过光合作用固定的能量减去植物自身呼吸作用消耗的能量"
+        },
+        "ar": {
+          "name": "تعريف الإنتاج الأولي الصافي",
+          "description": "الكتلة الحيوية التي تضيفها النباتات إلى النظام البيئي، أي الطاقة التي يلتقطها التمثيل الضوئي مطروحًا منها الطاقة التي تستهلكها النباتات نفسها في التنفس"
+        }
+      }
     }
   ],
   "sources": [
     {
       "name": "Wunderlich 1868",
-      "description": "Carl Reinhold August Wunderlich: Das Verhalten der Eigenwärme in Krankheiten, Leipzig 1868; set 37 degree Celsius as the mean temperature of a healthy adult from about a million axillary readings; later studies find a slightly lower mean of about 36.6 degree Celsius"
+      "description": "Carl Reinhold August Wunderlich: Das Verhalten der Eigenwärme in Krankheiten, Leipzig 1868; set 37 degree Celsius as the mean temperature of a healthy adult from about a million axillary readings; later studies find a slightly lower mean of about 36.6 degree Celsius",
+      "translations": {
+        "de": {
+          "name": "Wunderlich 1868",
+          "description": "Carl Reinhold August Wunderlich: Das Verhalten der Eigenwärme in Krankheiten, Leipzig 1868; legte aus etwa einer Million axillärer Messungen 37 Grad Celsius als mittlere Temperatur eines gesunden Erwachsenen fest; spätere Studien finden einen etwas niedrigeren Mittelwert von etwa 36,6 Grad Celsius"
+        },
+        "it": {
+          "name": "Wunderlich 1868",
+          "description": "Carl Reinhold August Wunderlich: Das Verhalten der Eigenwärme in Krankheiten, Leipzig 1868; fissò in 37 gradi Celsius la temperatura media di un adulto sano sulla base di circa un milione di misurazioni ascellari; studi successivi trovano una media leggermente inferiore, di circa 36,6 gradi Celsius"
+        },
+        "fr": {
+          "name": "Wunderlich 1868",
+          "description": "Carl Reinhold August Wunderlich : Das Verhalten der Eigenwärme in Krankheiten, Leipzig 1868 ; a fixé à 37 degrés Celsius la température moyenne d'un adulte en bonne santé à partir d'environ un million de mesures axillaires ; des études ultérieures trouvent une moyenne légèrement plus basse, d'environ 36,6 degrés Celsius"
+        },
+        "es": {
+          "name": "Wunderlich 1868",
+          "description": "Carl Reinhold August Wunderlich: Das Verhalten der Eigenwärme in Krankheiten, Leipzig 1868; fijó en 37 grados Celsius la temperatura media de un adulto sano a partir de alrededor de un millón de mediciones axilares; estudios posteriores encuentran una media ligeramente inferior, de unos 36,6 grados Celsius"
+        },
+        "zh": {
+          "name": "Wunderlich 1868",
+          "description": "Carl Reinhold August Wunderlich：Das Verhalten der Eigenwärme in Krankheiten, Leipzig 1868；根据约一百万次腋下测量，将 37 摄氏度定为健康成年人的平均体温；后来的研究得出略低的平均值，约为 36.6 摄氏度"
+        },
+        "ar": {
+          "name": "Wunderlich 1868",
+          "description": "Carl Reinhold August Wunderlich: Das Verhalten der Eigenwärme in Krankheiten, Leipzig 1868؛ حدّد 37 درجة مئوية متوسطًا لحرارة جسم البالغ السليم استنادًا إلى نحو مليون قياس إبطي؛ وتجد دراسات لاحقة متوسطًا أدنى قليلًا يبلغ نحو 36.6 درجة مئوية"
+        }
+      }
     },
     {
       "name": "Tjio and Levan 1956",
       "description": "Joe Hin Tjio and Albert Levan: The chromosome number of man, Hereditas 42 (1-2), 1-6, 1956; the first count of 46 chromosomes in human somatic cells",
-      "url": "https://doi.org/10.1111/j.1601-5223.1956.tb03010.x"
+      "url": "https://doi.org/10.1111/j.1601-5223.1956.tb03010.x",
+      "translations": {
+        "de": {
+          "name": "Tjio and Levan 1956",
+          "description": "Joe Hin Tjio und Albert Levan: The chromosome number of man, Hereditas 42 (1-2), 1-6, 1956; die erste Zählung von 46 Chromosomen in menschlichen Körperzellen"
+        },
+        "it": {
+          "name": "Tjio and Levan 1956",
+          "description": "Joe Hin Tjio e Albert Levan: The chromosome number of man, Hereditas 42 (1-2), 1-6, 1956; il primo conteggio di 46 cromosomi nelle cellule somatiche umane"
+        },
+        "fr": {
+          "name": "Tjio and Levan 1956",
+          "description": "Joe Hin Tjio et Albert Levan : The chromosome number of man, Hereditas 42 (1-2), 1-6, 1956 ; le premier dénombrement de 46 chromosomes dans les cellules somatiques humaines"
+        },
+        "es": {
+          "name": "Tjio and Levan 1956",
+          "description": "Joe Hin Tjio y Albert Levan: The chromosome number of man, Hereditas 42 (1-2), 1-6, 1956; el primer recuento de 46 cromosomas en las células somáticas humanas"
+        },
+        "zh": {
+          "name": "Tjio and Levan 1956",
+          "description": "Joe Hin Tjio 和 Albert Levan：The chromosome number of man, Hereditas 42 (1-2), 1-6, 1956；首次在人类体细胞中计数出 46 条染色体"
+        },
+        "ar": {
+          "name": "Tjio and Levan 1956",
+          "description": "Joe Hin Tjio وAlbert Levan: The chromosome number of man, Hereditas 42 (1-2), 1-6, 1956؛ أول عدّ لـ 46 كروموسومًا في الخلايا الجسدية البشرية"
+        }
+      }
     }
   ],
   "values": [

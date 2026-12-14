@@ -376,7 +376,8 @@ order (see cross-file), so the home of a phrase is confirmed by the import order
   `us dollar`, abb, euro, asia, americas, june / march / may / november, ch / cn / at / be / se; acronyms and dates split
   or merged (`do j`, `cash settled wa rs`, `ltip 20132012`, `finitelived`)
 - [warning] XBRL unit ids become upper case words: `Pure` (128 values, a ratio), `Instrument`, `Entity`, `Program`,
-  `Plan`, `Number`, `Barrel`, `Ounce`, `Component`, `Tonne` (next to `tonne` of `units.json`); `days` / `months` / `years`
+  `Plan`, `Number`, `Barrel`, `Ounce`, `Component` (`Tonne` is the `tonne` of `units.json` by
+  `import_convert_xbrl::MEASURE_WORDS`); `days` / `months` / `years`
   as words although `units.json` has them as plurals; `us-gaap:CostOfGoodsSold` as the description of the seed triple
   `cost of goods sold` → map them to the existing unit and scaling phrases
 

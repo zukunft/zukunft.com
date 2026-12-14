@@ -388,7 +388,33 @@
       "description": "the gain of free software: the part of the potential loss of proprietary software that the principle public money, public code avoids; the base phrase of the gain calculator with its lists and texts",
       "from": "free software",
       "verb": "reduces",
-      "to": "proprietary software"
+      "to": "proprietary software",
+      "translations": {
+        "de": {
+          "name": "Gewinn durch freie Software bei proprietärer Software",
+          "description": "der Gewinn durch freie Software: der Teil des potenziellen Verlusts durch proprietäre Software, den der Grundsatz „öffentliches Geld, öffentlicher Code“ vermeidet; die Basisphrase des Gewinnrechners mit seinen Listen und Texten"
+        },
+        "it": {
+          "name": "guadagno da software libero per software proprietario",
+          "description": "il guadagno del software libero: la parte della perdita potenziale da software proprietario che il principio «denaro pubblico, codice pubblico» evita; la frase di base del calcolatore del guadagno con i suoi elenchi e testi"
+        },
+        "fr": {
+          "name": "gain par logiciel libre pour logiciel propriétaire",
+          "description": "le gain du logiciel libre : la partie de la perte potentielle due au logiciel propriétaire que le principe « argent public, code public » évite ; la phrase de base du calculateur de gain avec ses listes et ses textes"
+        },
+        "es": {
+          "name": "ganancia por software libre para software propietario",
+          "description": "la ganancia del software libre: la parte de la pérdida potencial por software propietario que evita el principio «dinero público, código público»; la frase base de la calculadora de ganancia con sus listas y textos"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益",
+          "description": "自由软件的增益：“公共资金，公共代码”原则所避免的那部分专有软件潜在损失；增益计算器的基础短语，带有其列表和文本"
+        },
+        "ar": {
+          "name": "كسب برمجيات حرة في برمجيات مملوكة",
+          "description": "كسب البرمجيات الحرة: الجزء من الخسارة المحتملة بسبب البرمجيات المملوكة الذي يتجنبه مبدأ «مال عام، شفرة عامة»؛ العبارة الأساسية لحاسبة الكسب مع قوائمها ونصوصها"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software 2026",
@@ -396,544 +422,2480 @@
       "from": "free software gain for proprietary software",
       "verb": "kind of",
       "to": "example",
-      "view": "Calculator"
+      "view": "Calculator",
+      "translations": {
+        "de": {
+          "name": "Gewinn durch freie Software bei proprietärer Software 2026",
+          "description": "die Seitenphrase des Gewinnrechners der Lösung freie Software der Zeile proprietäre Software der Startseite, die die Listen und die Texte der Seite über „Gewinn durch freie Software bei proprietärer Software“ findet"
+        },
+        "it": {
+          "name": "guadagno da software libero per software proprietario 2026",
+          "description": "la frase della pagina del calcolatore del guadagno della soluzione software libero della riga software proprietario della pagina iniziale, che trova gli elenchi e i testi della pagina tramite «guadagno da software libero per software proprietario»"
+        },
+        "fr": {
+          "name": "gain par logiciel libre pour logiciel propriétaire 2026",
+          "description": "la phrase de page du calculateur de gain de la solution logiciel libre de la ligne logiciel propriétaire de la page d'accueil, qui trouve les listes et les textes de la page par « gain par logiciel libre pour logiciel propriétaire »"
+        },
+        "es": {
+          "name": "ganancia por software libre para software propietario 2026",
+          "description": "la frase de página de la calculadora de ganancia de la solución software libre de la fila software propietario de la página de inicio, que encuentra las listas y los textos de la página a través de «ganancia por software libre para software propietario»"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益 2026",
+          "description": "首页专有软件一行的解决方案自由软件的增益计算器的页面短语，它通过“自由软件对专有软件的增益”查找页面的列表和文本"
+        },
+        "ar": {
+          "name": "كسب برمجيات حرة في برمجيات مملوكة 2026",
+          "description": "عبارة صفحة حاسبة الكسب لحل البرمجيات الحرة في صف البرمجيات المملوكة في الصفحة الرئيسية، التي تجد قوائم الصفحة ونصوصها عبر «كسب برمجيات حرة في برمجيات مملوكة»"
+        }
+      }
     },
     {
       "name": "proprietary software gain calculator",
       "description": "the gain calculator makes the proprietary software row of the start page more precise by the gain of its solution free software",
       "from": "free software gain for proprietary software 2026",
       "verb": "refines",
-      "to": "proprietary software"
+      "to": "proprietary software",
+      "translations": {
+        "de": {
+          "name": "Rechner für den Gewinn bei proprietärer Software",
+          "description": "der Gewinnrechner präzisiert die Zeile proprietäre Software der Startseite durch den Gewinn ihrer Lösung freie Software"
+        },
+        "it": {
+          "name": "calcolatore del guadagno per software proprietario",
+          "description": "il calcolatore del guadagno precisa la riga software proprietario della pagina iniziale con il guadagno della sua soluzione software libero"
+        },
+        "fr": {
+          "name": "calculateur du gain pour logiciel propriétaire",
+          "description": "le calculateur de gain précise la ligne logiciel propriétaire de la page d'accueil par le gain de sa solution logiciel libre"
+        },
+        "es": {
+          "name": "calculadora de la ganancia para software propietario",
+          "description": "la calculadora de ganancia precisa la fila software propietario de la página de inicio mediante la ganancia de su solución software libre"
+        },
+        "zh": {
+          "name": "专有软件增益计算器",
+          "description": "增益计算器通过其解决方案自由软件的增益使首页专有软件一行更为精确"
+        },
+        "ar": {
+          "name": "حاسبة الكسب في برمجيات مملوكة",
+          "description": "تجعل حاسبة الكسب صف البرمجيات المملوكة في الصفحة الرئيسية أكثر دقة من خلال كسب حلها البرمجيات الحرة"
+        }
+      }
     },
     {
       "name": "proprietary software gain calculator measure",
       "description": "the gain calculator explains the potential gain of the proprietary software row of the start page and not its potential loss",
       "from": "free software gain for proprietary software 2026",
       "verb": "refines",
-      "to": "potential gain"
+      "to": "potential gain",
+      "translations": {
+        "de": {
+          "name": "Messgröße des Rechners für den Gewinn bei proprietärer Software",
+          "description": "der Gewinnrechner erklärt den potenziellen Gewinn der Zeile proprietäre Software der Startseite und nicht ihren potenziellen Verlust"
+        },
+        "it": {
+          "name": "grandezza del calcolatore del guadagno per software proprietario",
+          "description": "il calcolatore del guadagno spiega il guadagno potenziale della riga software proprietario della pagina iniziale e non la sua perdita potenziale"
+        },
+        "fr": {
+          "name": "grandeur du calculateur du gain pour logiciel propriétaire",
+          "description": "le calculateur de gain explique le gain potentiel de la ligne logiciel propriétaire de la page d'accueil et non sa perte potentielle"
+        },
+        "es": {
+          "name": "magnitud de la calculadora de la ganancia para software propietario",
+          "description": "la calculadora de ganancia explica la ganancia potencial de la fila software propietario de la página de inicio y no su pérdida potencial"
+        },
+        "zh": {
+          "name": "专有软件增益计算器度量",
+          "description": "增益计算器解释首页专有软件一行的潜在增益，而不是其潜在损失"
+        },
+        "ar": {
+          "name": "مقياس حاسبة الكسب في برمجيات مملوكة",
+          "description": "تشرح حاسبة الكسب الكسب المحتمل لصف البرمجيات المملوكة في الصفحة الرئيسية وليس خسارته المحتملة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software reach",
       "description": "the share of the workplaces of the public and the private sector that switch from proprietary software to free software once the principle public money, public code is in place",
       "from": "reach",
       "verb": "of",
-      "to": "free software gain for proprietary software"
+      "to": "free software gain for proprietary software",
+      "translations": {
+        "de": {
+          "name": "Reichweite des Gewinns durch freie Software bei proprietärer Software",
+          "description": "der Anteil der Arbeitsplätze des öffentlichen und des privaten Sektors, die von proprietärer Software auf freie Software umsteigen, sobald der Grundsatz „öffentliches Geld, öffentlicher Code“ gilt"
+        },
+        "it": {
+          "name": "copertura del guadagno da software libero per software proprietario",
+          "description": "la quota delle postazioni di lavoro del settore pubblico e di quello privato che passano dal software proprietario al software libero una volta in vigore il principio «denaro pubblico, codice pubblico»"
+        },
+        "fr": {
+          "name": "portée du gain par logiciel libre pour logiciel propriétaire",
+          "description": "la part des postes de travail du secteur public et du secteur privé qui migrent du logiciel propriétaire vers le logiciel libre une fois le principe « argent public, code public » en place"
+        },
+        "es": {
+          "name": "alcance de la ganancia por software libre para software propietario",
+          "description": "la parte de los puestos de trabajo del sector público y del privado que migran del software propietario al software libre una vez implantado el principio «dinero público, código público»"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益覆盖面",
+          "description": "“公共资金，公共代码”原则实施后，公共部门和私营部门中从专有软件转用自由软件的工作岗位份额"
+        },
+        "ar": {
+          "name": "مدى الوصول لكسب برمجيات حرة في برمجيات مملوكة",
+          "description": "حصة أماكن العمل في القطاعين العام والخاص التي تتحول من البرمجيات المملوكة إلى البرمجيات الحرة بعد تطبيق مبدأ «مال عام، شفرة عامة»"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software effect",
       "description": "the share of the cost of the proprietary software, the licences, the forced upgrades and the vendor dependency, that a switched workplace saves after paying the support, the development and the migration of the free software",
       "from": "effect",
       "verb": "of",
-      "to": "free software gain for proprietary software"
+      "to": "free software gain for proprietary software",
+      "translations": {
+        "de": {
+          "name": "Effekt des Gewinns durch freie Software bei proprietärer Software",
+          "description": "der Anteil der Kosten der proprietären Software, also der Lizenzen, der erzwungenen Aufrüstungen und der Anbieterabhängigkeit, den ein umgestellter Arbeitsplatz spart, nachdem der Support, die Entwicklung und die Migration der freien Software bezahlt sind"
+        },
+        "it": {
+          "name": "effetto del guadagno da software libero per software proprietario",
+          "description": "la quota del costo del software proprietario, ossia le licenze, gli aggiornamenti forzati e la dipendenza dal fornitore, che una postazione convertita risparmia dopo aver pagato l'assistenza, lo sviluppo e la migrazione del software libero"
+        },
+        "fr": {
+          "name": "effet du gain par logiciel libre pour logiciel propriétaire",
+          "description": "la part du coût du logiciel propriétaire, à savoir les licences, les mises à niveau forcées et la dépendance envers le fournisseur, qu'un poste migré économise après avoir payé le support, le développement et la migration du logiciel libre"
+        },
+        "es": {
+          "name": "efecto de la ganancia por software libre para software propietario",
+          "description": "la parte del coste del software propietario, es decir, las licencias, las actualizaciones forzadas y la dependencia del proveedor, que ahorra un puesto migrado tras pagar el soporte, el desarrollo y la migración del software libre"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益效应",
+          "description": "一个已转换的工作岗位在支付自由软件的支持、开发和迁移费用后所节省的专有软件成本份额，这些成本包括许可费、被迫升级和对供应商的依赖"
+        },
+        "ar": {
+          "name": "الأثر لكسب برمجيات حرة في برمجيات مملوكة",
+          "description": "حصة تكلفة البرمجيات المملوكة، أي التراخيص والترقيات الإجبارية والاعتماد على المورّد، التي يوفرها مكان عمل متحوّل بعد دفع تكاليف الدعم والتطوير والترحيل للبرمجيات الحرة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software fulfillment probability",
       "description": "the probability that the public sector follows the principle public money, public code, so that the switch reaches the workplaces of the reach",
       "from": "fulfillment probability",
       "verb": "of",
-      "to": "free software gain for proprietary software"
+      "to": "free software gain for proprietary software",
+      "translations": {
+        "de": {
+          "name": "Erfüllungswahrscheinlichkeit des Gewinns durch freie Software bei proprietärer Software",
+          "description": "die Wahrscheinlichkeit, dass der öffentliche Sektor den Grundsatz „öffentliches Geld, öffentlicher Code“ befolgt, sodass der Umstieg die Arbeitsplätze der Reichweite erreicht"
+        },
+        "it": {
+          "name": "probabilità di realizzazione del guadagno da software libero per software proprietario",
+          "description": "la probabilità che il settore pubblico segua il principio «denaro pubblico, codice pubblico», così che il passaggio raggiunga le postazioni di lavoro della copertura"
+        },
+        "fr": {
+          "name": "probabilité de réalisation du gain par logiciel libre pour logiciel propriétaire",
+          "description": "la probabilité que le secteur public suive le principe « argent public, code public », de sorte que la migration atteigne les postes de travail de la portée"
+        },
+        "es": {
+          "name": "probabilidad de realización de la ganancia por software libre para software propietario",
+          "description": "la probabilidad de que el sector público siga el principio «dinero público, código público», de modo que el cambio llegue a los puestos de trabajo del alcance"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益实现概率",
+          "description": "公共部门遵循“公共资金，公共代码”原则、从而使转换覆盖到覆盖面所含工作岗位的概率"
+        },
+        "ar": {
+          "name": "احتمال التحقيق لكسب برمجيات حرة في برمجيات مملوكة",
+          "description": "احتمال أن يتبع القطاع العام مبدأ «مال عام، شفرة عامة»، بحيث يصل التحول إلى أماكن العمل المشمولة بمدى الوصول"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software reduction potential",
       "description": "the share of the potential loss of proprietary software that free software avoids once the principle is in place: the reach times the effect",
       "from": "reduction potential",
       "verb": "of",
-      "to": "free software gain for proprietary software"
+      "to": "free software gain for proprietary software",
+      "translations": {
+        "de": {
+          "name": "Reduktionspotenzial des Gewinns durch freie Software bei proprietärer Software",
+          "description": "der Anteil des potenziellen Verlusts durch proprietäre Software, den freie Software vermeidet, sobald der Grundsatz gilt: die Reichweite mal der Effekt"
+        },
+        "it": {
+          "name": "potenziale di riduzione del guadagno da software libero per software proprietario",
+          "description": "la quota della perdita potenziale da software proprietario che il software libero evita una volta in vigore il principio: la copertura moltiplicata per l'effetto"
+        },
+        "fr": {
+          "name": "potentiel de réduction du gain par logiciel libre pour logiciel propriétaire",
+          "description": "la part de la perte potentielle due au logiciel propriétaire que le logiciel libre évite une fois le principe en place : la portée multipliée par l'effet"
+        },
+        "es": {
+          "name": "potencial de reducción de la ganancia por software libre para software propietario",
+          "description": "la parte de la pérdida potencial por software propietario que evita el software libre una vez implantado el principio: el alcance multiplicado por el efecto"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益削减潜力",
+          "description": "该原则实施后自由软件所避免的专有软件潜在损失的份额：覆盖面乘以效应"
+        },
+        "ar": {
+          "name": "إمكانية التخفيض لكسب برمجيات حرة في برمجيات مملوكة",
+          "description": "حصة الخسارة المحتملة بسبب البرمجيات المملوكة التي تتجنبها البرمجيات الحرة بعد تطبيق المبدأ: مدى الوصول مضروبًا في الأثر"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software loss reduction",
       "description": "the share of the potential loss of proprietary software that free software avoids: the reduction potential times the fulfillment probability",
       "from": "loss reduction",
       "verb": "of",
-      "to": "free software gain for proprietary software"
+      "to": "free software gain for proprietary software",
+      "translations": {
+        "de": {
+          "name": "Verlustreduktion des Gewinns durch freie Software bei proprietärer Software",
+          "description": "der Anteil des potenziellen Verlusts durch proprietäre Software, den freie Software vermeidet: das Reduktionspotenzial mal die Erfüllungswahrscheinlichkeit"
+        },
+        "it": {
+          "name": "riduzione della perdita del guadagno da software libero per software proprietario",
+          "description": "la quota della perdita potenziale da software proprietario che il software libero evita: il potenziale di riduzione moltiplicato per la probabilità di realizzazione"
+        },
+        "fr": {
+          "name": "réduction de la perte du gain par logiciel libre pour logiciel propriétaire",
+          "description": "la part de la perte potentielle due au logiciel propriétaire que le logiciel libre évite : le potentiel de réduction multiplié par la probabilité de réalisation"
+        },
+        "es": {
+          "name": "reducción de la pérdida de la ganancia por software libre para software propietario",
+          "description": "la parte de la pérdida potencial por software propietario que evita el software libre: el potencial de reducción multiplicado por la probabilidad de realización"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益损失削减",
+          "description": "自由软件所避免的专有软件潜在损失的份额：削减潜力乘以实现概率"
+        },
+        "ar": {
+          "name": "تخفيض الخسارة لكسب برمجيات حرة في برمجيات مملوكة",
+          "description": "حصة الخسارة المحتملة بسبب البرمجيات المملوكة التي تتجنبها البرمجيات الحرة: إمكانية التخفيض مضروبة في احتمال التحقيق"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software potential loss",
       "description": "the potential loss of proprietary software per year of the start page table, the loss that free software reduces",
       "from": "potential loss",
       "verb": "of",
-      "to": "free software gain for proprietary software"
+      "to": "free software gain for proprietary software",
+      "translations": {
+        "de": {
+          "name": "potenzieller Verlust des Gewinns durch freie Software bei proprietärer Software",
+          "description": "der potenzielle Verlust durch proprietäre Software pro Jahr aus der Tabelle der Startseite, der Verlust, den freie Software verringert"
+        },
+        "it": {
+          "name": "perdita potenziale del guadagno da software libero per software proprietario",
+          "description": "la perdita potenziale da software proprietario all'anno della tabella della pagina iniziale, la perdita che il software libero riduce"
+        },
+        "fr": {
+          "name": "perte potentielle du gain par logiciel libre pour logiciel propriétaire",
+          "description": "la perte potentielle due au logiciel propriétaire par an du tableau de la page d'accueil, la perte que le logiciel libre réduit"
+        },
+        "es": {
+          "name": "pérdida potencial de la ganancia por software libre para software propietario",
+          "description": "la pérdida potencial por software propietario al año de la tabla de la página de inicio, la pérdida que reduce el software libre"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益潜在损失",
+          "description": "首页表格中专有软件每年的潜在损失，即自由软件所减少的损失"
+        },
+        "ar": {
+          "name": "الخسارة المحتملة لكسب برمجيات حرة في برمجيات مملوكة",
+          "description": "الخسارة المحتملة بسبب البرمجيات المملوكة سنويًا في جدول الصفحة الرئيسية، وهي الخسارة التي تخفضها البرمجيات الحرة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software potential gain",
       "description": "the potential gain of free software per year: the potential loss of proprietary software times the loss reduction",
       "from": "potential gain",
       "verb": "of",
-      "to": "free software gain for proprietary software"
+      "to": "free software gain for proprietary software",
+      "translations": {
+        "de": {
+          "name": "potenzieller Gewinn des Gewinns durch freie Software bei proprietärer Software",
+          "description": "der potenzielle Gewinn durch freie Software pro Jahr: der potenzielle Verlust durch proprietäre Software mal die Verlustreduktion"
+        },
+        "it": {
+          "name": "guadagno potenziale del guadagno da software libero per software proprietario",
+          "description": "il guadagno potenziale del software libero all'anno: la perdita potenziale da software proprietario moltiplicata per la riduzione della perdita"
+        },
+        "fr": {
+          "name": "gain potentiel du gain par logiciel libre pour logiciel propriétaire",
+          "description": "le gain potentiel du logiciel libre par an : la perte potentielle due au logiciel propriétaire multipliée par la réduction de la perte"
+        },
+        "es": {
+          "name": "ganancia potencial de la ganancia por software libre para software propietario",
+          "description": "la ganancia potencial del software libre al año: la pérdida potencial por software propietario multiplicada por la reducción de la pérdida"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益潜在增益",
+          "description": "自由软件每年的潜在增益：专有软件的潜在损失乘以损失削减"
+        },
+        "ar": {
+          "name": "الكسب المحتمل لكسب برمجيات حرة في برمجيات مملوكة",
+          "description": "الكسب المحتمل للبرمجيات الحرة سنويًا: الخسارة المحتملة بسبب البرمجيات المملوكة مضروبة في تخفيض الخسارة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software field reach",
       "from": "free software gain for proprietary software reach",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Reichweite des Gewinns durch freie Software bei proprietärer Software"
+        },
+        "it": {
+          "name": "campo copertura del guadagno da software libero per software proprietario"
+        },
+        "fr": {
+          "name": "champ portée du gain par logiciel libre pour logiciel propriétaire"
+        },
+        "es": {
+          "name": "campo alcance de la ganancia por software libre para software propietario"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益覆盖面字段"
+        },
+        "ar": {
+          "name": "حقل مدى الوصول لكسب برمجيات حرة في برمجيات مملوكة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software field effect",
       "from": "free software gain for proprietary software effect",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Effekt des Gewinns durch freie Software bei proprietärer Software"
+        },
+        "it": {
+          "name": "campo effetto del guadagno da software libero per software proprietario"
+        },
+        "fr": {
+          "name": "champ effet du gain par logiciel libre pour logiciel propriétaire"
+        },
+        "es": {
+          "name": "campo efecto de la ganancia por software libre para software propietario"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益效应字段"
+        },
+        "ar": {
+          "name": "حقل الأثر لكسب برمجيات حرة في برمجيات مملوكة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software field fulfillment probability",
       "from": "free software gain for proprietary software fulfillment probability",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Erfüllungswahrscheinlichkeit des Gewinns durch freie Software bei proprietärer Software"
+        },
+        "it": {
+          "name": "campo probabilità di realizzazione del guadagno da software libero per software proprietario"
+        },
+        "fr": {
+          "name": "champ probabilité de réalisation du gain par logiciel libre pour logiciel propriétaire"
+        },
+        "es": {
+          "name": "campo probabilidad de realización de la ganancia por software libre para software propietario"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益实现概率字段"
+        },
+        "ar": {
+          "name": "حقل احتمال التحقيق لكسب برمجيات حرة في برمجيات مملوكة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software field potential loss",
       "from": "free software gain for proprietary software potential loss",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld potenzieller Verlust des Gewinns durch freie Software bei proprietärer Software"
+        },
+        "it": {
+          "name": "campo perdita potenziale del guadagno da software libero per software proprietario"
+        },
+        "fr": {
+          "name": "champ perte potentielle du gain par logiciel libre pour logiciel propriétaire"
+        },
+        "es": {
+          "name": "campo pérdida potencial de la ganancia por software libre para software propietario"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益潜在损失字段"
+        },
+        "ar": {
+          "name": "حقل الخسارة المحتملة لكسب برمجيات حرة في برمجيات مملوكة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software label",
       "description": "Gain of free software in the public sector",
       "from": "free software gain for proprietary software",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung des Gewinns durch freie Software bei proprietärer Software",
+          "description": "Gewinn durch freie Software im öffentlichen Sektor"
+        },
+        "it": {
+          "name": "etichetta del guadagno da software libero per software proprietario",
+          "description": "Guadagno del software libero nel settore pubblico"
+        },
+        "fr": {
+          "name": "libellé du gain par logiciel libre pour logiciel propriétaire",
+          "description": "Gain du logiciel libre dans le secteur public"
+        },
+        "es": {
+          "name": "etiqueta de la ganancia por software libre para software propietario",
+          "description": "Ganancia del software libre en el sector público"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益标签",
+          "description": "公共部门中自由软件的增益"
+        },
+        "ar": {
+          "name": "تسمية كسب برمجيات حرة في برمجيات مملوكة",
+          "description": "كسب البرمجيات الحرة في القطاع العام"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software hint",
       "description": "How much of the yearly loss of proprietary software does free software avoid? Set the three drivers of the loss reduction; the default reproduces the gain of the start page.",
       "from": "free software gain for proprietary software",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis des Gewinns durch freie Software bei proprietärer Software",
+          "description": "Wie viel des jährlichen Verlusts durch proprietäre Software vermeidet freie Software? Stellen Sie die drei Treiber der Verlustreduktion ein; die Voreinstellung gibt den Gewinn der Startseite wieder."
+        },
+        "it": {
+          "name": "suggerimento del guadagno da software libero per software proprietario",
+          "description": "Quanta parte della perdita annua da software proprietario evita il software libero? Imposti i tre fattori della riduzione della perdita; il valore predefinito riproduce il guadagno della pagina iniziale."
+        },
+        "fr": {
+          "name": "indication du gain par logiciel libre pour logiciel propriétaire",
+          "description": "Quelle part de la perte annuelle due au logiciel propriétaire le logiciel libre évite-t-il ? Réglez les trois facteurs de la réduction de la perte ; la valeur par défaut reproduit le gain de la page d'accueil."
+        },
+        "es": {
+          "name": "indicación de la ganancia por software libre para software propietario",
+          "description": "¿Cuánto de la pérdida anual por software propietario evita el software libre? Ajuste los tres factores de la reducción de la pérdida; el valor predeterminado reproduce la ganancia de la página de inicio."
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益提示",
+          "description": "自由软件能避免多少专有软件造成的年度损失？请设置损失削减的三个驱动因素；默认值再现首页的增益。"
+        },
+        "ar": {
+          "name": "تلميح كسب برمجيات حرة في برمجيات مملوكة",
+          "description": "ما مقدار الخسارة السنوية بسبب البرمجيات المملوكة الذي تتجنبه البرمجيات الحرة؟ اضبط المحركات الثلاثة لتخفيض الخسارة؛ وتعيد القيمة الافتراضية إنتاج كسب الصفحة الرئيسية."
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software more",
       "description": "The start page counts the potential loss of proprietary software at about 0.09 % of the world GDP, 0.1 trillion EUR per year: the licence spending of the public sector, extended to the lock-in cost of the wider public and private sector. Its solution is free software under the principle that software paid by the public is published as free software {source:FSFE (2017) Public Money, Public Code}. This page builds the share of the loss that the solution avoids from three drivers. The workplaces have to switch: the state of Schleswig-Holstein runs LibreOffice on nearly 80 % of its workplaces outside the tax administration {source:Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich}. A switched workplace saves the licences and the forced hardware upgrades, but pays for the support and the development: Munich's migration to LiMux cost 22.8 million EUR against a little over 34 million EUR for Windows 7 and Office 2010 {source:Le Monde Informatique (2012) Munich LiMux cost comparison}. And the public sector has to follow the principle. Set the drivers with the sliders; the result is the potential gain in trillion EUR per year.",
       "from": "free software gain for proprietary software",
       "verb": "has a",
-      "to": "calculator more"
+      "to": "calculator more",
+      "translations": {
+        "de": {
+          "name": "Mehr zum Gewinn durch freie Software bei proprietärer Software",
+          "description": "Die Startseite beziffert den potenziellen Verlust durch proprietäre Software auf etwa 0,09 % des Welt-BIP, 0,1 Billionen EUR pro Jahr: die Lizenzausgaben des öffentlichen Sektors, erweitert um die Lock-in-Kosten des weiteren öffentlichen und des privaten Sektors. Ihre Lösung ist freie Software nach dem Grundsatz, dass von der Allgemeinheit bezahlte Software als freie Software veröffentlicht wird {source:FSFE (2017) Public Money, Public Code}. Diese Seite bildet den Anteil des Verlusts, den die Lösung vermeidet, aus drei Treibern. Die Arbeitsplätze müssen umsteigen: Das Land Schleswig-Holstein betreibt LibreOffice auf fast 80 % seiner Arbeitsplätze außerhalb der Steuerverwaltung {source:Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich}. Ein umgestellter Arbeitsplatz spart die Lizenzen und die erzwungenen Hardware-Aufrüstungen, bezahlt aber den Support und die Entwicklung: Die Münchner Migration zu LiMux kostete 22,8 Millionen EUR gegenüber etwas mehr als 34 Millionen EUR für Windows 7 und Office 2010 {source:Le Monde Informatique (2012) Kostenvergleich LiMux München}. Und der öffentliche Sektor muss den Grundsatz befolgen. Stellen Sie die Treiber mit den Schiebereglern ein; das Ergebnis ist der potenzielle Gewinn in Billionen EUR pro Jahr."
+        },
+        "it": {
+          "name": "approfondimento sul guadagno da software libero per software proprietario",
+          "description": "La pagina iniziale stima la perdita potenziale da software proprietario in circa lo 0,09 % del PIL mondiale, 0,1 migliaia di miliardi di EUR all'anno: la spesa per licenze del settore pubblico, estesa ai costi di lock-in del settore pubblico allargato e del settore privato. La sua soluzione è il software libero secondo il principio che il software pagato dalla collettività sia pubblicato come software libero {source:FSFE (2017) Public Money, Public Code}. Questa pagina costruisce la quota della perdita che la soluzione evita a partire da tre fattori. Le postazioni di lavoro devono effettuare il passaggio: il Land Schleswig-Holstein usa LibreOffice su quasi l'80 % delle sue postazioni di lavoro al di fuori dell'amministrazione fiscale {source:Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich}. Una postazione convertita risparmia le licenze e gli aggiornamenti hardware forzati, ma paga l'assistenza e lo sviluppo: la migrazione di Monaco di Baviera a LiMux è costata 22,8 milioni di EUR contro poco più di 34 milioni di EUR per Windows 7 e Office 2010 {source:Le Monde Informatique (2012) confronto dei costi LiMux di Monaco di Baviera}. E il settore pubblico deve seguire il principio. Imposti i fattori con i cursori; il risultato è il guadagno potenziale in migliaia di miliardi di EUR all'anno."
+        },
+        "fr": {
+          "name": "en savoir plus sur le gain par logiciel libre pour logiciel propriétaire",
+          "description": "La page d'accueil évalue la perte potentielle due au logiciel propriétaire à environ 0,09 % du PIB mondial, soit 0,1 billion d'EUR par an : les dépenses de licences du secteur public, étendues aux coûts de verrouillage de l'ensemble du secteur public et du secteur privé. Sa solution est le logiciel libre selon le principe que les logiciels payés par la collectivité sont publiés comme logiciels libres {source:FSFE (2017) Public Money, Public Code}. Cette page construit la part de la perte que la solution évite à partir de trois facteurs. Les postes de travail doivent migrer : le Land de Schleswig-Holstein utilise LibreOffice sur près de 80 % de ses postes de travail hors de l'administration fiscale {source:Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich}. Un poste migré économise les licences et les mises à niveau forcées du matériel, mais paie le support et le développement : la migration de Munich vers LiMux a coûté 22,8 millions d'EUR contre un peu plus de 34 millions d'EUR pour Windows 7 et Office 2010 {source:Le Monde Informatique (2012) comparaison des coûts LiMux de Munich}. Et le secteur public doit suivre le principe. Réglez les facteurs avec les curseurs ; le résultat est le gain potentiel en billions d'EUR par an."
+        },
+        "es": {
+          "name": "más sobre la ganancia por software libre para software propietario",
+          "description": "La página de inicio cifra la pérdida potencial por software propietario en alrededor del 0,09 % del PIB mundial, 0,1 billones de EUR al año: el gasto en licencias del sector público, ampliado a los costes de lock-in del sector público en sentido amplio y del sector privado. Su solución es el software libre según el principio de que el software pagado por la ciudadanía se publique como software libre {source:FSFE (2017) Public Money, Public Code}. Esta página construye la parte de la pérdida que evita la solución a partir de tres factores. Los puestos de trabajo tienen que migrar: el estado federado de Schleswig-Holstein usa LibreOffice en casi el 80 % de sus puestos de trabajo fuera de la administración tributaria {source:Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich}. Un puesto migrado ahorra las licencias y las actualizaciones forzadas de hardware, pero paga el soporte y el desarrollo: la migración de Múnich a LiMux costó 22,8 millones de EUR frente a algo más de 34 millones de EUR para Windows 7 y Office 2010 {source:Le Monde Informatique (2012) comparación de costes de LiMux en Múnich}. Y el sector público tiene que seguir el principio. Ajuste los factores con los controles deslizantes; el resultado es la ganancia potencial en billones de EUR al año."
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益详情",
+          "description": "首页将专有软件的潜在损失估计为世界国内生产总值的约0.09%，即每年0.1万亿 EUR：公共部门的许可证支出，并扩展到更广泛的公共部门和私营部门的锁定成本。其解决方案是遵循公众出资的软件作为自由软件发布这一原则的自由软件{source:FSFE (2017) Public Money, Public Code}。本页由三个驱动因素构建该解决方案所避免的损失份额。工作岗位必须完成转换：石勒苏益格-荷尔斯泰因州在其税务管理部门以外近80%的工作岗位上运行LibreOffice{source:Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich}。已转换的工作岗位节省了许可费和被迫的硬件升级费用，但要支付支持和开发费用：慕尼黑迁移到LiMux花费了2280万 EUR，而迁移到Windows 7和Office 2010则需要略高于3400万 EUR{source:Le Monde Informatique (2012) 慕尼黑 LiMux 成本比较}。此外，公共部门必须遵循该原则。请用滑块设置驱动因素；结果为以万亿 EUR/年计的潜在增益。"
+        },
+        "ar": {
+          "name": "المزيد عن كسب برمجيات حرة في برمجيات مملوكة",
+          "description": "تقدّر الصفحة الرئيسية الخسارة المحتملة بسبب البرمجيات المملوكة بنحو 0.09 % من الناتج المحلي الإجمالي العالمي، أي 0.1 تريليون EUR سنويًا: الإنفاق على التراخيص في القطاع العام، موسَّعًا ليشمل تكاليف الارتباط القسري في القطاع العام الأوسع والقطاع الخاص. وحلها هو البرمجيات الحرة وفق مبدأ أن البرمجيات التي يدفع ثمنها الجمهور تُنشر بوصفها برمجيات حرة {source:FSFE (2017) Public Money, Public Code}. تبني هذه الصفحة حصة الخسارة التي يتجنبها الحل من ثلاثة محركات. يجب أن تتحول أماكن العمل: تشغّل ولاية شليسفيغ هولشتاين LibreOffice على ما يقرب من 80 % من أماكن العمل فيها خارج الإدارة الضريبية {source:Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich}. ويوفر مكان العمل المتحوّل التراخيص وترقيات العتاد الإجبارية، لكنه يدفع تكاليف الدعم والتطوير: كلّف ترحيل ميونخ إلى LiMux مبلغ 22.8 مليون EUR مقابل ما يزيد قليلًا على 34 مليون EUR لـ Windows 7 وOffice 2010 {source:Le Monde Informatique (2012) مقارنة تكاليف LiMux في ميونخ}. ويجب على القطاع العام أن يتبع المبدأ. اضبط المحركات بالمنزلقات؛ والنتيجة هي الكسب المحتمل بالتريليون EUR سنويًا."
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software sources",
       "description": "{source:FSFE (2017) Public Money, Public Code}{source:Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich}{source:Le Monde Informatique (2012) Munich LiMux cost comparison}{source:IMF World Economic Outlook 2024}",
       "from": "free software gain for proprietary software",
       "verb": "has a",
-      "to": "calculator sources"
+      "to": "calculator sources",
+      "translations": {
+        "de": {
+          "name": "Quellen des Gewinns durch freie Software bei proprietärer Software",
+          "description": "{source:FSFE (2017) Public Money, Public Code}{source:Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich}{source:Le Monde Informatique (2012) Kostenvergleich LiMux München}{source:IWF-Weltwirtschaftsausblick 2024}"
+        },
+        "it": {
+          "name": "fonti del guadagno da software libero per software proprietario",
+          "description": "{source:FSFE (2017) Public Money, Public Code}{source:Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich}{source:Le Monde Informatique (2012) confronto dei costi LiMux di Monaco di Baviera}{source:FMI Prospettive dell'economia mondiale 2024}"
+        },
+        "fr": {
+          "name": "sources du gain par logiciel libre pour logiciel propriétaire",
+          "description": "{source:FSFE (2017) Public Money, Public Code}{source:Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich}{source:Le Monde Informatique (2012) comparaison des coûts LiMux de Munich}{source:FMI Perspectives de l'économie mondiale 2024}"
+        },
+        "es": {
+          "name": "fuentes de la ganancia por software libre para software propietario",
+          "description": "{source:FSFE (2017) Public Money, Public Code}{source:Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich}{source:Le Monde Informatique (2012) comparación de costes de LiMux en Múnich}{source:FMI Perspectivas de la economía mundial 2024}"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益来源",
+          "description": "{source:FSFE (2017) Public Money, Public Code}{source:Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich}{source:Le Monde Informatique (2012) 慕尼黑 LiMux 成本比较}{source:国际货币基金组织《世界经济展望》2024}"
+        },
+        "ar": {
+          "name": "مصادر كسب برمجيات حرة في برمجيات مملوكة",
+          "description": "{source:FSFE (2017) Public Money, Public Code}{source:Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich}{source:Le Monde Informatique (2012) مقارنة تكاليف LiMux في ميونخ}{source:صندوق النقد الدولي - آفاق الاقتصاد العالمي 2024}"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software inputs",
       "from": "free software gain for proprietary software",
       "verb": "has a",
-      "to": "calculator input"
+      "to": "calculator input",
+      "translations": {
+        "de": {
+          "name": "Eingaben des Gewinns durch freie Software bei proprietärer Software"
+        },
+        "it": {
+          "name": "input del guadagno da software libero per software proprietario"
+        },
+        "fr": {
+          "name": "saisies du gain par logiciel libre pour logiciel propriétaire"
+        },
+        "es": {
+          "name": "entradas de la ganancia por software libre para software propietario"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益输入项"
+        },
+        "ar": {
+          "name": "مدخلات كسب برمجيات حرة في برمجيات مملوكة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software inputs label",
       "description": "Drivers of the loss reduction",
       "from": "free software gain for proprietary software inputs",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingaben des Gewinns durch freie Software bei proprietärer Software",
+          "description": "Treiber der Verlustreduktion"
+        },
+        "it": {
+          "name": "etichetta degli input del guadagno da software libero per software proprietario",
+          "description": "Fattori della riduzione della perdita"
+        },
+        "fr": {
+          "name": "libellé des saisies du gain par logiciel libre pour logiciel propriétaire",
+          "description": "Facteurs de la réduction de la perte"
+        },
+        "es": {
+          "name": "etiqueta de las entradas de la ganancia por software libre para software propietario",
+          "description": "Factores de la reducción de la pérdida"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益输入项标签",
+          "description": "损失削减的驱动因素"
+        },
+        "ar": {
+          "name": "تسمية مدخلات كسب برمجيات حرة في برمجيات مملوكة",
+          "description": "محركات تخفيض الخسارة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software input reach",
       "from": "free software gain for proprietary software inputs",
       "verb": "has a",
-      "to": "free software gain for proprietary software reach"
+      "to": "free software gain for proprietary software reach",
+      "translations": {
+        "de": {
+          "name": "Eingabe Reichweite des Gewinns durch freie Software bei proprietärer Software"
+        },
+        "it": {
+          "name": "input copertura del guadagno da software libero per software proprietario"
+        },
+        "fr": {
+          "name": "saisie portée du gain par logiciel libre pour logiciel propriétaire"
+        },
+        "es": {
+          "name": "entrada alcance de la ganancia por software libre para software propietario"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益覆盖面输入项"
+        },
+        "ar": {
+          "name": "مدخل مدى الوصول لكسب برمجيات حرة في برمجيات مملوكة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software input reach label",
       "description": "Share of the workplaces that switch",
       "from": "free software gain for proprietary software input reach",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Reichweite des Gewinns durch freie Software bei proprietärer Software",
+          "description": "Anteil der Arbeitsplätze, die umsteigen"
+        },
+        "it": {
+          "name": "etichetta dell'input copertura del guadagno da software libero per software proprietario",
+          "description": "Quota delle postazioni di lavoro che effettuano il passaggio"
+        },
+        "fr": {
+          "name": "libellé de la saisie portée du gain par logiciel libre pour logiciel propriétaire",
+          "description": "Part des postes de travail qui migrent"
+        },
+        "es": {
+          "name": "etiqueta de la entrada alcance de la ganancia por software libre para software propietario",
+          "description": "Parte de los puestos de trabajo que migran"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益覆盖面输入项标签",
+          "description": "完成转换的工作岗位份额"
+        },
+        "ar": {
+          "name": "تسمية مدخل مدى الوصول لكسب برمجيات حرة في برمجيات مملوكة",
+          "description": "حصة أماكن العمل التي تتحول"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software input reach hint",
       "description": "Share of the workplaces of the public and the private sector that switch to free software once the principle is in place; assumed at 80 %, the share that Schleswig-Holstein has reached: LibreOffice runs on nearly 80 % of its workplaces outside the tax administration {source:Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich}",
       "from": "free software gain for proprietary software input reach",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Reichweite des Gewinns durch freie Software bei proprietärer Software",
+          "description": "Anteil der Arbeitsplätze des öffentlichen und des privaten Sektors, die auf freie Software umsteigen, sobald der Grundsatz gilt; angenommen mit 80 %, dem Anteil, den Schleswig-Holstein erreicht hat: LibreOffice läuft auf fast 80 % seiner Arbeitsplätze außerhalb der Steuerverwaltung {source:Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich}"
+        },
+        "it": {
+          "name": "suggerimento dell'input copertura del guadagno da software libero per software proprietario",
+          "description": "Quota delle postazioni di lavoro del settore pubblico e di quello privato che passano al software libero una volta in vigore il principio; ipotizzata all'80 %, la quota che lo Schleswig-Holstein ha raggiunto: LibreOffice funziona su quasi l'80 % delle sue postazioni di lavoro al di fuori dell'amministrazione fiscale {source:Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich}"
+        },
+        "fr": {
+          "name": "indication de la saisie portée du gain par logiciel libre pour logiciel propriétaire",
+          "description": "Part des postes de travail du secteur public et du secteur privé qui migrent vers le logiciel libre une fois le principe en place ; supposée à 80 %, la part que le Schleswig-Holstein a atteinte : LibreOffice tourne sur près de 80 % de ses postes de travail hors de l'administration fiscale {source:Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich}"
+        },
+        "es": {
+          "name": "indicación de la entrada alcance de la ganancia por software libre para software propietario",
+          "description": "Parte de los puestos de trabajo del sector público y del privado que migran al software libre una vez implantado el principio; se supone del 80 %, la parte que ha alcanzado Schleswig-Holstein: LibreOffice funciona en casi el 80 % de sus puestos de trabajo fuera de la administración tributaria {source:Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich}"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益覆盖面输入项提示",
+          "description": "该原则实施后，公共部门和私营部门中转用自由软件的工作岗位份额；假定为80%，即石勒苏益格-荷尔斯泰因州已达到的份额：该州税务管理部门以外近80%的工作岗位运行LibreOffice{source:Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich}"
+        },
+        "ar": {
+          "name": "تلميح مدخل مدى الوصول لكسب برمجيات حرة في برمجيات مملوكة",
+          "description": "حصة أماكن العمل في القطاعين العام والخاص التي تتحول إلى البرمجيات الحرة بعد تطبيق المبدأ؛ يُفترض أنها 80 %، وهي الحصة التي بلغتها شليسفيغ هولشتاين: يعمل LibreOffice على ما يقرب من 80 % من أماكن العمل فيها خارج الإدارة الضريبية {source:Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich}"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software input reach slider",
       "from": "free software gain for proprietary software input reach",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Reichweite des Gewinns durch freie Software bei proprietärer Software"
+        },
+        "it": {
+          "name": "cursore dell'input copertura del guadagno da software libero per software proprietario"
+        },
+        "fr": {
+          "name": "curseur de la saisie portée du gain par logiciel libre pour logiciel propriétaire"
+        },
+        "es": {
+          "name": "control deslizante de la entrada alcance de la ganancia por software libre para software propietario"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益覆盖面输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل مدى الوصول لكسب برمجيات حرة في برمجيات مملوكة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software input effect",
       "from": "free software gain for proprietary software inputs",
       "verb": "has a",
-      "to": "free software gain for proprietary software effect"
+      "to": "free software gain for proprietary software effect",
+      "translations": {
+        "de": {
+          "name": "Eingabe Effekt des Gewinns durch freie Software bei proprietärer Software"
+        },
+        "it": {
+          "name": "input effetto del guadagno da software libero per software proprietario"
+        },
+        "fr": {
+          "name": "saisie effet du gain par logiciel libre pour logiciel propriétaire"
+        },
+        "es": {
+          "name": "entrada efecto de la ganancia por software libre para software propietario"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益效应输入项"
+        },
+        "ar": {
+          "name": "مدخل الأثر لكسب برمجيات حرة في برمجيات مملوكة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software input effect label",
       "description": "Net saving per switched workplace",
       "from": "free software gain for proprietary software input effect",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Effekt des Gewinns durch freie Software bei proprietärer Software",
+          "description": "Nettoeinsparung pro umgestelltem Arbeitsplatz"
+        },
+        "it": {
+          "name": "etichetta dell'input effetto del guadagno da software libero per software proprietario",
+          "description": "Risparmio netto per postazione convertita"
+        },
+        "fr": {
+          "name": "libellé de la saisie effet du gain par logiciel libre pour logiciel propriétaire",
+          "description": "Économie nette par poste migré"
+        },
+        "es": {
+          "name": "etiqueta de la entrada efecto de la ganancia por software libre para software propietario",
+          "description": "Ahorro neto por puesto migrado"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益效应输入项标签",
+          "description": "每个已转换工作岗位的净节省"
+        },
+        "ar": {
+          "name": "تسمية مدخل الأثر لكسب برمجيات حرة في برمجيات مملوكة",
+          "description": "الوفر الصافي لكل مكان عمل متحوّل"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software input effect hint",
       "description": "Share of the cost of the proprietary software that a switched workplace saves after paying the support, the development and the migration of the free software; assumed at 90 %: Schleswig-Holstein saves more than 15 million EUR of licence costs against nine million EUR of one-time investments for the migration and the development {source:Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich}, so that the one-time cost is soon paid back",
       "from": "free software gain for proprietary software input effect",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Effekt des Gewinns durch freie Software bei proprietärer Software",
+          "description": "Anteil der Kosten der proprietären Software, den ein umgestellter Arbeitsplatz spart, nachdem der Support, die Entwicklung und die Migration der freien Software bezahlt sind; angenommen mit 90 %: Schleswig-Holstein spart mehr als 15 Millionen EUR an Lizenzkosten, denen neun Millionen EUR an einmaligen Investitionen für die Migration und die Entwicklung gegenüberstehen {source:Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich}, sodass sich die einmaligen Kosten bald amortisieren"
+        },
+        "it": {
+          "name": "suggerimento dell'input effetto del guadagno da software libero per software proprietario",
+          "description": "Quota del costo del software proprietario che una postazione convertita risparmia dopo aver pagato l'assistenza, lo sviluppo e la migrazione del software libero; ipotizzata al 90 %: lo Schleswig-Holstein risparmia più di 15 milioni di EUR di costi di licenza a fronte di nove milioni di EUR di investimenti una tantum per la migrazione e lo sviluppo {source:Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich}, così che il costo una tantum viene presto recuperato"
+        },
+        "fr": {
+          "name": "indication de la saisie effet du gain par logiciel libre pour logiciel propriétaire",
+          "description": "Part du coût du logiciel propriétaire qu'un poste migré économise après avoir payé le support, le développement et la migration du logiciel libre ; supposée à 90 % : le Schleswig-Holstein économise plus de 15 millions d'EUR de coûts de licence contre neuf millions d'EUR d'investissements ponctuels pour la migration et le développement {source:Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich}, de sorte que le coût ponctuel est vite amorti"
+        },
+        "es": {
+          "name": "indicación de la entrada efecto de la ganancia por software libre para software propietario",
+          "description": "Parte del coste del software propietario que ahorra un puesto migrado tras pagar el soporte, el desarrollo y la migración del software libre; se supone del 90 %: Schleswig-Holstein ahorra más de 15 millones de EUR en costes de licencia frente a nueve millones de EUR de inversiones únicas para la migración y el desarrollo {source:Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich}, de modo que el coste único se amortiza pronto"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益效应输入项提示",
+          "description": "一个已转换的工作岗位在支付自由软件的支持、开发和迁移费用后所节省的专有软件成本份额；假定为90%：石勒苏益格-荷尔斯泰因州节省了超过1500万 EUR的许可费用，而用于迁移和开发的一次性投资为900万 EUR{source:Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich}，因此一次性成本很快就能收回"
+        },
+        "ar": {
+          "name": "تلميح مدخل الأثر لكسب برمجيات حرة في برمجيات مملوكة",
+          "description": "حصة تكلفة البرمجيات المملوكة التي يوفرها مكان عمل متحوّل بعد دفع تكاليف الدعم والتطوير والترحيل للبرمجيات الحرة؛ يُفترض أنها 90 %: توفر شليسفيغ هولشتاين أكثر من 15 مليون EUR من تكاليف التراخيص مقابل تسعة ملايين EUR من الاستثمارات لمرة واحدة للترحيل والتطوير {source:Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich}، بحيث تُسترد التكلفة لمرة واحدة سريعًا"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software input effect slider",
       "from": "free software gain for proprietary software input effect",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Effekt des Gewinns durch freie Software bei proprietärer Software"
+        },
+        "it": {
+          "name": "cursore dell'input effetto del guadagno da software libero per software proprietario"
+        },
+        "fr": {
+          "name": "curseur de la saisie effet du gain par logiciel libre pour logiciel propriétaire"
+        },
+        "es": {
+          "name": "control deslizante de la entrada efecto de la ganancia por software libre para software propietario"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益效应输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل الأثر لكسب برمجيات حرة في برمجيات مملوكة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software input effect order",
       "from": "free software gain for proprietary software input effect",
       "verb": "is follower of",
-      "to": "free software gain for proprietary software input reach"
+      "to": "free software gain for proprietary software input reach",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Eingabe Effekt des Gewinns durch freie Software bei proprietärer Software"
+        },
+        "it": {
+          "name": "ordine dell'input effetto del guadagno da software libero per software proprietario"
+        },
+        "fr": {
+          "name": "ordre de la saisie effet du gain par logiciel libre pour logiciel propriétaire"
+        },
+        "es": {
+          "name": "orden de la entrada efecto de la ganancia por software libre para software propietario"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益效应输入项顺序"
+        },
+        "ar": {
+          "name": "ترتيب مدخل الأثر لكسب برمجيات حرة في برمجيات مملوكة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software input fulfillment probability",
       "from": "free software gain for proprietary software inputs",
       "verb": "has a",
-      "to": "free software gain for proprietary software fulfillment probability"
+      "to": "free software gain for proprietary software fulfillment probability",
+      "translations": {
+        "de": {
+          "name": "Eingabe Erfüllungswahrscheinlichkeit des Gewinns durch freie Software bei proprietärer Software"
+        },
+        "it": {
+          "name": "input probabilità di realizzazione del guadagno da software libero per software proprietario"
+        },
+        "fr": {
+          "name": "saisie probabilité de réalisation du gain par logiciel libre pour logiciel propriétaire"
+        },
+        "es": {
+          "name": "entrada probabilidad de realización de la ganancia por software libre para software propietario"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益实现概率输入项"
+        },
+        "ar": {
+          "name": "مدخل احتمال التحقيق لكسب برمجيات حرة في برمجيات مملوكة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software input fulfillment probability label",
       "description": "Probability that the principle is followed",
       "from": "free software gain for proprietary software input fulfillment probability",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Erfüllungswahrscheinlichkeit des Gewinns durch freie Software bei proprietärer Software",
+          "description": "Wahrscheinlichkeit, dass der Grundsatz befolgt wird"
+        },
+        "it": {
+          "name": "etichetta dell'input probabilità di realizzazione del guadagno da software libero per software proprietario",
+          "description": "Probabilità che il principio sia seguito"
+        },
+        "fr": {
+          "name": "libellé de la saisie probabilité de réalisation du gain par logiciel libre pour logiciel propriétaire",
+          "description": "Probabilité que le principe soit suivi"
+        },
+        "es": {
+          "name": "etiqueta de la entrada probabilidad de realización de la ganancia por software libre para software propietario",
+          "description": "Probabilidad de que se siga el principio"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益实现概率输入项标签",
+          "description": "该原则得到遵循的概率"
+        },
+        "ar": {
+          "name": "تسمية مدخل احتمال التحقيق لكسب برمجيات حرة في برمجيات مملوكة",
+          "description": "احتمال اتباع المبدأ"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software input fulfillment probability hint",
       "description": "Probability that the public sector follows the principle public money, public code {source:FSFE (2017) Public Money, Public Code}, so that software paid by the public is published as free software; assumed at 70 %, because the switch needs political will against the vendors and own development teams",
       "from": "free software gain for proprietary software input fulfillment probability",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Erfüllungswahrscheinlichkeit des Gewinns durch freie Software bei proprietärer Software",
+          "description": "Wahrscheinlichkeit, dass der öffentliche Sektor den Grundsatz „öffentliches Geld, öffentlicher Code“ befolgt {source:FSFE (2017) Public Money, Public Code}, sodass von der Allgemeinheit bezahlte Software als freie Software veröffentlicht wird; angenommen mit 70 %, weil der Umstieg politischen Willen gegen die Anbieter und eigene Entwicklungsteams braucht"
+        },
+        "it": {
+          "name": "suggerimento dell'input probabilità di realizzazione del guadagno da software libero per software proprietario",
+          "description": "Probabilità che il settore pubblico segua il principio «denaro pubblico, codice pubblico» {source:FSFE (2017) Public Money, Public Code}, così che il software pagato dalla collettività sia pubblicato come software libero; ipotizzata al 70 %, perché il passaggio richiede volontà politica contro i fornitori e propri team di sviluppo"
+        },
+        "fr": {
+          "name": "indication de la saisie probabilité de réalisation du gain par logiciel libre pour logiciel propriétaire",
+          "description": "Probabilité que le secteur public suive le principe « argent public, code public » {source:FSFE (2017) Public Money, Public Code}, de sorte que les logiciels payés par la collectivité soient publiés comme logiciels libres ; supposée à 70 %, car la migration exige une volonté politique face aux fournisseurs et des équipes de développement propres"
+        },
+        "es": {
+          "name": "indicación de la entrada probabilidad de realización de la ganancia por software libre para software propietario",
+          "description": "Probabilidad de que el sector público siga el principio «dinero público, código público» {source:FSFE (2017) Public Money, Public Code}, de modo que el software pagado por la ciudadanía se publique como software libre; se supone del 70 %, porque el cambio requiere voluntad política frente a los proveedores y equipos de desarrollo propios"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益实现概率输入项提示",
+          "description": "公共部门遵循“公共资金，公共代码”原则{source:FSFE (2017) Public Money, Public Code}、从而使公众出资的软件作为自由软件发布的概率；假定为70%，因为转换需要对抗供应商的政治意愿和自己的开发团队"
+        },
+        "ar": {
+          "name": "تلميح مدخل احتمال التحقيق لكسب برمجيات حرة في برمجيات مملوكة",
+          "description": "احتمال أن يتبع القطاع العام مبدأ «مال عام، شفرة عامة» {source:FSFE (2017) Public Money, Public Code}، بحيث تُنشر البرمجيات التي يدفع ثمنها الجمهور بوصفها برمجيات حرة؛ يُفترض أنه 70 %، لأن التحول يحتاج إلى إرادة سياسية في مواجهة المورّدين وإلى فرق تطوير خاصة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software input fulfillment probability slider",
       "from": "free software gain for proprietary software input fulfillment probability",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Erfüllungswahrscheinlichkeit des Gewinns durch freie Software bei proprietärer Software"
+        },
+        "it": {
+          "name": "cursore dell'input probabilità di realizzazione del guadagno da software libero per software proprietario"
+        },
+        "fr": {
+          "name": "curseur de la saisie probabilité de réalisation du gain par logiciel libre pour logiciel propriétaire"
+        },
+        "es": {
+          "name": "control deslizante de la entrada probabilidad de realización de la ganancia por software libre para software propietario"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益实现概率输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل احتمال التحقيق لكسب برمجيات حرة في برمجيات مملوكة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software input fulfillment probability order",
       "from": "free software gain for proprietary software input fulfillment probability",
       "verb": "is follower of",
-      "to": "free software gain for proprietary software input effect"
+      "to": "free software gain for proprietary software input effect",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Eingabe Erfüllungswahrscheinlichkeit des Gewinns durch freie Software bei proprietärer Software"
+        },
+        "it": {
+          "name": "ordine dell'input probabilità di realizzazione del guadagno da software libero per software proprietario"
+        },
+        "fr": {
+          "name": "ordre de la saisie probabilité de réalisation du gain par logiciel libre pour logiciel propriétaire"
+        },
+        "es": {
+          "name": "orden de la entrada probabilidad de realización de la ganancia por software libre para software propietario"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益实现概率输入项顺序"
+        },
+        "ar": {
+          "name": "ترتيب مدخل احتمال التحقيق لكسب برمجيات حرة في برمجيات مملوكة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software assumptions",
       "from": "free software gain for proprietary software",
       "verb": "has a",
-      "to": "calculator assumption"
+      "to": "calculator assumption",
+      "translations": {
+        "de": {
+          "name": "Annahmen des Gewinns durch freie Software bei proprietärer Software"
+        },
+        "it": {
+          "name": "ipotesi del guadagno da software libero per software proprietario"
+        },
+        "fr": {
+          "name": "hypothèses du gain par logiciel libre pour logiciel propriétaire"
+        },
+        "es": {
+          "name": "supuestos de la ganancia por software libre para software propietario"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益假设"
+        },
+        "ar": {
+          "name": "افتراضات كسب برمجيات حرة في برمجيات مملوكة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software assumptions label",
       "description": "Assumptions",
       "from": "free software gain for proprietary software assumptions",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Annahmen des Gewinns durch freie Software bei proprietärer Software",
+          "description": "Annahmen"
+        },
+        "it": {
+          "name": "etichetta delle ipotesi del guadagno da software libero per software proprietario",
+          "description": "Ipotesi"
+        },
+        "fr": {
+          "name": "libellé des hypothèses du gain par logiciel libre pour logiciel propriétaire",
+          "description": "Hypothèses"
+        },
+        "es": {
+          "name": "etiqueta de los supuestos de la ganancia por software libre para software propietario",
+          "description": "Supuestos"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益假设标签",
+          "description": "假设"
+        },
+        "ar": {
+          "name": "تسمية افتراضات كسب برمجيات حرة في برمجيات مملوكة",
+          "description": "الافتراضات"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software assumption potential loss",
       "from": "free software gain for proprietary software assumptions",
       "verb": "has a",
-      "to": "free software gain for proprietary software potential loss"
+      "to": "free software gain for proprietary software potential loss",
+      "translations": {
+        "de": {
+          "name": "Annahme potenzieller Verlust des Gewinns durch freie Software bei proprietärer Software"
+        },
+        "it": {
+          "name": "ipotesi perdita potenziale del guadagno da software libero per software proprietario"
+        },
+        "fr": {
+          "name": "hypothèse perte potentielle du gain par logiciel libre pour logiciel propriétaire"
+        },
+        "es": {
+          "name": "supuesto pérdida potencial de la ganancia por software libre para software propietario"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益潜在损失假设"
+        },
+        "ar": {
+          "name": "افتراض الخسارة المحتملة لكسب برمجيات حرة في برمجيات مملوكة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software assumption potential loss label",
       "description": "Potential loss of proprietary software per year",
       "from": "free software gain for proprietary software assumption potential loss",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Annahme potenzieller Verlust des Gewinns durch freie Software bei proprietärer Software",
+          "description": "Potenzieller Verlust durch proprietäre Software pro Jahr"
+        },
+        "it": {
+          "name": "etichetta dell'ipotesi perdita potenziale del guadagno da software libero per software proprietario",
+          "description": "Perdita potenziale da software proprietario all'anno"
+        },
+        "fr": {
+          "name": "libellé de l'hypothèse perte potentielle du gain par logiciel libre pour logiciel propriétaire",
+          "description": "Perte potentielle due au logiciel propriétaire par an"
+        },
+        "es": {
+          "name": "etiqueta del supuesto pérdida potencial de la ganancia por software libre para software propietario",
+          "description": "Pérdida potencial por software propietario al año"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益潜在损失假设标签",
+          "description": "每年专有软件的潜在损失"
+        },
+        "ar": {
+          "name": "تسمية افتراض الخسارة المحتملة لكسب برمجيات حرة في برمجيات مملوكة",
+          "description": "الخسارة المحتملة بسبب البرمجيات المملوكة سنويًا"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software assumption potential loss hint",
       "description": "Trillion EUR per year, the number of the start page table: the world GDP of 110.05 trillion {source:IMF World Economic Outlook 2024} times the 0.09 % of it that proprietary software is assumed to cost per year; its own calculator, proprietary software loss 2026, explains it",
       "from": "free software gain for proprietary software assumption potential loss",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Annahme potenzieller Verlust des Gewinns durch freie Software bei proprietärer Software",
+          "description": "Billionen EUR pro Jahr, die Zahl der Tabelle der Startseite: das Welt-BIP von 110,05 Billionen {source:IWF-Weltwirtschaftsausblick 2024} mal die 0,09 % davon, die proprietäre Software annahmegemäß pro Jahr kostet; ihr eigener Rechner, Verlust durch proprietäre Software 2026, erklärt sie"
+        },
+        "it": {
+          "name": "suggerimento dell'ipotesi perdita potenziale del guadagno da software libero per software proprietario",
+          "description": "Migliaia di miliardi di EUR all'anno, il numero della tabella della pagina iniziale: il PIL mondiale di 110,05 migliaia di miliardi {source:FMI Prospettive dell'economia mondiale 2024} moltiplicato per lo 0,09 % di esso che si ipotizza costi ogni anno il software proprietario; lo spiega il suo calcolatore, perdita da software proprietario 2026"
+        },
+        "fr": {
+          "name": "indication de l'hypothèse perte potentielle du gain par logiciel libre pour logiciel propriétaire",
+          "description": "Billions d'EUR par an, le nombre du tableau de la page d'accueil : le PIB mondial de 110,05 billions {source:FMI Perspectives de l'économie mondiale 2024} multiplié par les 0,09 % de celui-ci que le logiciel propriétaire est supposé coûter chaque année ; son propre calculateur, perte due au logiciel propriétaire 2026, l'explique"
+        },
+        "es": {
+          "name": "indicación del supuesto pérdida potencial de la ganancia por software libre para software propietario",
+          "description": "Billones de EUR al año, el número de la tabla de la página de inicio: el PIB mundial de 110,05 billones {source:FMI Perspectivas de la economía mundial 2024} multiplicado por el 0,09 % de él que se supone que cuesta cada año el software propietario; lo explica su propia calculadora, pérdida por software propietario 2026"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益潜在损失假设提示",
+          "description": "万亿 EUR/年，首页表格中的数字：世界国内生产总值110.05万亿{source:国际货币基金组织《世界经济展望》2024}乘以假定专有软件每年造成的其中0.09%；其自己的计算器——专有软件损失 2026——对此作了解释"
+        },
+        "ar": {
+          "name": "تلميح افتراض الخسارة المحتملة لكسب برمجيات حرة في برمجيات مملوكة",
+          "description": "تريليون EUR سنويًا، رقم جدول الصفحة الرئيسية: الناتج المحلي الإجمالي العالمي البالغ 110.05 تريليون {source:صندوق النقد الدولي - آفاق الاقتصاد العالمي 2024} مضروبًا في نسبة 0.09 % منه التي يُفترض أن تكلفها البرمجيات المملوكة سنويًا؛ وتشرحه حاسبته الخاصة، خسارة بسبب البرمجيات المملوكة 2026"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software headline",
       "from": "free software gain for proprietary software",
       "verb": "has a",
-      "to": "calculator headline"
+      "to": "calculator headline",
+      "translations": {
+        "de": {
+          "name": "Überschrift des Gewinns durch freie Software bei proprietärer Software"
+        },
+        "it": {
+          "name": "titolo del guadagno da software libero per software proprietario"
+        },
+        "fr": {
+          "name": "titre du gain par logiciel libre pour logiciel propriétaire"
+        },
+        "es": {
+          "name": "titular de la ganancia por software libre para software propietario"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益标题"
+        },
+        "ar": {
+          "name": "العنوان الرئيسي لكسب برمجيات حرة في برمجيات مملوكة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software headline label",
       "description": "Potential gain of free software",
       "from": "free software gain for proprietary software headline",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift des Gewinns durch freie Software bei proprietärer Software",
+          "description": "Potenzieller Gewinn durch freie Software"
+        },
+        "it": {
+          "name": "etichetta del titolo del guadagno da software libero per software proprietario",
+          "description": "Guadagno potenziale del software libero"
+        },
+        "fr": {
+          "name": "libellé du titre du gain par logiciel libre pour logiciel propriétaire",
+          "description": "Gain potentiel du logiciel libre"
+        },
+        "es": {
+          "name": "etiqueta del titular de la ganancia por software libre para software propietario",
+          "description": "Ganancia potencial del software libre"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益标题标签",
+          "description": "自由软件的潜在增益"
+        },
+        "ar": {
+          "name": "تسمية العنوان الرئيسي لكسب برمجيات حرة في برمجيات مملوكة",
+          "description": "الكسب المحتمل للبرمجيات الحرة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software headline hint",
       "description": "Free software avoids {result:free software gain for proprietary software loss reduction:0} % of the potential loss of proprietary software of {result:free software gain for proprietary software potential loss:2} trillion EUR per year, a potential gain of {result:free software gain for proprietary software potential gain:2} trillion EUR per year: {result:free software gain for proprietary software reach:0} % of the workplaces switch, each saves {result:free software gain for proprietary software effect:0} % of the cost, and the principle public money, public code is followed with a probability of {result:free software gain for proprietary software fulfillment probability:0} %. With the default drivers the gain is the 0.05 trillion EUR per year of the start page table.",
       "from": "free software gain for proprietary software headline",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Überschrift des Gewinns durch freie Software bei proprietärer Software",
+          "description": "Freie Software vermeidet {result:Verlustreduktion des Gewinns durch freie Software bei proprietärer Software:0} % des potenziellen Verlusts durch proprietäre Software von {result:potenzieller Verlust des Gewinns durch freie Software bei proprietärer Software:2} Billionen EUR pro Jahr, ein potenzieller Gewinn von {result:potenzieller Gewinn des Gewinns durch freie Software bei proprietärer Software:2} Billionen EUR pro Jahr: {result:Reichweite des Gewinns durch freie Software bei proprietärer Software:0} % der Arbeitsplätze steigen um, jeder spart {result:Effekt des Gewinns durch freie Software bei proprietärer Software:0} % der Kosten, und der Grundsatz „öffentliches Geld, öffentlicher Code“ wird mit einer Wahrscheinlichkeit von {result:Erfüllungswahrscheinlichkeit des Gewinns durch freie Software bei proprietärer Software:0} % befolgt. Mit den voreingestellten Treibern entspricht der Gewinn den 0,05 Billionen EUR pro Jahr der Tabelle der Startseite."
+        },
+        "it": {
+          "name": "suggerimento del titolo del guadagno da software libero per software proprietario",
+          "description": "Il software libero evita il {result:riduzione della perdita del guadagno da software libero per software proprietario:0} % della perdita potenziale da software proprietario di {result:perdita potenziale del guadagno da software libero per software proprietario:2} migliaia di miliardi di EUR all'anno, un guadagno potenziale di {result:guadagno potenziale del guadagno da software libero per software proprietario:2} migliaia di miliardi di EUR all'anno: il {result:copertura del guadagno da software libero per software proprietario:0} % delle postazioni di lavoro effettua il passaggio, ognuna risparmia il {result:effetto del guadagno da software libero per software proprietario:0} % del costo e il principio «denaro pubblico, codice pubblico» è seguito con una probabilità del {result:probabilità di realizzazione del guadagno da software libero per software proprietario:0} %. Con i fattori predefiniti il guadagno corrisponde agli 0,05 migliaia di miliardi di EUR all'anno della tabella della pagina iniziale."
+        },
+        "fr": {
+          "name": "indication du titre du gain par logiciel libre pour logiciel propriétaire",
+          "description": "Le logiciel libre évite {result:réduction de la perte du gain par logiciel libre pour logiciel propriétaire:0} % de la perte potentielle due au logiciel propriétaire de {result:perte potentielle du gain par logiciel libre pour logiciel propriétaire:2} billions d'EUR par an, soit un gain potentiel de {result:gain potentiel du gain par logiciel libre pour logiciel propriétaire:2} billions d'EUR par an : {result:portée du gain par logiciel libre pour logiciel propriétaire:0} % des postes de travail migrent, chacun économise {result:effet du gain par logiciel libre pour logiciel propriétaire:0} % du coût, et le principe « argent public, code public » est suivi avec une probabilité de {result:probabilité de réalisation du gain par logiciel libre pour logiciel propriétaire:0} %. Avec les facteurs par défaut, le gain correspond aux 0,05 billion d'EUR par an du tableau de la page d'accueil."
+        },
+        "es": {
+          "name": "indicación del titular de la ganancia por software libre para software propietario",
+          "description": "El software libre evita el {result:reducción de la pérdida de la ganancia por software libre para software propietario:0} % de la pérdida potencial por software propietario de {result:pérdida potencial de la ganancia por software libre para software propietario:2} billones de EUR al año, una ganancia potencial de {result:ganancia potencial de la ganancia por software libre para software propietario:2} billones de EUR al año: el {result:alcance de la ganancia por software libre para software propietario:0} % de los puestos de trabajo migra, cada uno ahorra el {result:efecto de la ganancia por software libre para software propietario:0} % del coste, y el principio «dinero público, código público» se sigue con una probabilidad del {result:probabilidad de realización de la ganancia por software libre para software propietario:0} %. Con los factores predeterminados, la ganancia corresponde a los 0,05 billones de EUR al año de la tabla de la página de inicio."
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益标题提示",
+          "description": "自由软件避免了每年{result:自由软件对专有软件的增益潜在损失:2}万亿 EUR的专有软件潜在损失中的{result:自由软件对专有软件的增益损失削减:0}%，即每年{result:自由软件对专有软件的增益潜在增益:2}万亿 EUR的潜在增益：{result:自由软件对专有软件的增益覆盖面:0}%的工作岗位完成转换，每个岗位节省{result:自由软件对专有软件的增益效应:0}%的成本，而“公共资金，公共代码”原则得到遵循的概率为{result:自由软件对专有软件的增益实现概率:0}%。在默认驱动因素下，增益即为首页表格中的每年0.05万亿 EUR。"
+        },
+        "ar": {
+          "name": "تلميح العنوان الرئيسي لكسب برمجيات حرة في برمجيات مملوكة",
+          "description": "تتجنب البرمجيات الحرة {result:تخفيض الخسارة لكسب برمجيات حرة في برمجيات مملوكة:0} % من الخسارة المحتملة بسبب البرمجيات المملوكة البالغة {result:الخسارة المحتملة لكسب برمجيات حرة في برمجيات مملوكة:2} تريليون EUR سنويًا، أي كسبًا محتملًا قدره {result:الكسب المحتمل لكسب برمجيات حرة في برمجيات مملوكة:2} تريليون EUR سنويًا: تتحول {result:مدى الوصول لكسب برمجيات حرة في برمجيات مملوكة:0} % من أماكن العمل، ويوفر كل منها {result:الأثر لكسب برمجيات حرة في برمجيات مملوكة:0} % من التكلفة، ويُتَّبع مبدأ «مال عام، شفرة عامة» باحتمال قدره {result:احتمال التحقيق لكسب برمجيات حرة في برمجيات مملوكة:0} %. ومع المحركات الافتراضية يبلغ الكسب 0.05 تريليون EUR سنويًا كما في جدول الصفحة الرئيسية."
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software headline gain",
       "from": "free software gain for proprietary software headline",
       "verb": "with",
-      "to": "free software gain for proprietary software potential gain"
+      "to": "free software gain for proprietary software potential gain",
+      "translations": {
+        "de": {
+          "name": "Überschrift Gewinn des Gewinns durch freie Software bei proprietärer Software"
+        },
+        "it": {
+          "name": "titolo guadagno del guadagno da software libero per software proprietario"
+        },
+        "fr": {
+          "name": "titre gain du gain par logiciel libre pour logiciel propriétaire"
+        },
+        "es": {
+          "name": "titular ganancia de la ganancia por software libre para software propietario"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益标题增益"
+        },
+        "ar": {
+          "name": "الكسب في العنوان الرئيسي لكسب برمجيات حرة في برمجيات مملوكة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software headline gain label",
       "description": "Potential gain, trillion EUR per year",
       "from": "free software gain for proprietary software headline gain",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift Gewinn des Gewinns durch freie Software bei proprietärer Software",
+          "description": "Potenzieller Gewinn, Billionen EUR pro Jahr"
+        },
+        "it": {
+          "name": "etichetta del titolo guadagno del guadagno da software libero per software proprietario",
+          "description": "Guadagno potenziale, migliaia di miliardi di EUR all'anno"
+        },
+        "fr": {
+          "name": "libellé du titre gain du gain par logiciel libre pour logiciel propriétaire",
+          "description": "Gain potentiel, billions d'EUR par an"
+        },
+        "es": {
+          "name": "etiqueta del titular ganancia de la ganancia por software libre para software propietario",
+          "description": "Ganancia potencial, billones de EUR al año"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益标题增益标签",
+          "description": "潜在增益，万亿 EUR/年"
+        },
+        "ar": {
+          "name": "تسمية الكسب في العنوان الرئيسي لكسب برمجيات حرة في برمجيات مملوكة",
+          "description": "الكسب المحتمل، تريليون EUR سنويًا"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software headline loss reduction",
       "from": "free software gain for proprietary software headline",
       "verb": "with",
-      "to": "free software gain for proprietary software loss reduction"
+      "to": "free software gain for proprietary software loss reduction",
+      "translations": {
+        "de": {
+          "name": "Überschrift Verlustreduktion des Gewinns durch freie Software bei proprietärer Software"
+        },
+        "it": {
+          "name": "titolo riduzione della perdita del guadagno da software libero per software proprietario"
+        },
+        "fr": {
+          "name": "titre réduction de la perte du gain par logiciel libre pour logiciel propriétaire"
+        },
+        "es": {
+          "name": "titular reducción de la pérdida de la ganancia por software libre para software propietario"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益标题损失削减"
+        },
+        "ar": {
+          "name": "تخفيض الخسارة في العنوان الرئيسي لكسب برمجيات حرة في برمجيات مملوكة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software headline loss reduction label",
       "description": "Share of the loss avoided",
       "from": "free software gain for proprietary software headline loss reduction",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift Verlustreduktion des Gewinns durch freie Software bei proprietärer Software",
+          "description": "Vermiedener Anteil des Verlusts"
+        },
+        "it": {
+          "name": "etichetta del titolo riduzione della perdita del guadagno da software libero per software proprietario",
+          "description": "Quota della perdita evitata"
+        },
+        "fr": {
+          "name": "libellé du titre réduction de la perte du gain par logiciel libre pour logiciel propriétaire",
+          "description": "Part de la perte évitée"
+        },
+        "es": {
+          "name": "etiqueta del titular reducción de la pérdida de la ganancia por software libre para software propietario",
+          "description": "Parte de la pérdida evitada"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益标题损失削减标签",
+          "description": "所避免的损失份额"
+        },
+        "ar": {
+          "name": "تسمية تخفيض الخسارة في العنوان الرئيسي لكسب برمجيات حرة في برمجيات مملوكة",
+          "description": "حصة الخسارة المتجنَّبة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software headline loss reduction order",
       "from": "free software gain for proprietary software headline loss reduction",
       "verb": "is follower of",
-      "to": "free software gain for proprietary software headline gain"
+      "to": "free software gain for proprietary software headline gain",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Überschrift Verlustreduktion des Gewinns durch freie Software bei proprietärer Software"
+        },
+        "it": {
+          "name": "ordine del titolo riduzione della perdita del guadagno da software libero per software proprietario"
+        },
+        "fr": {
+          "name": "ordre du titre réduction de la perte du gain par logiciel libre pour logiciel propriétaire"
+        },
+        "es": {
+          "name": "orden del titular reducción de la pérdida de la ganancia por software libre para software propietario"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益标题损失削减顺序"
+        },
+        "ar": {
+          "name": "ترتيب تخفيض الخسارة في العنوان الرئيسي لكسب برمجيات حرة في برمجيات مملوكة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software headline potential loss",
       "from": "free software gain for proprietary software headline",
       "verb": "with",
-      "to": "free software gain for proprietary software potential loss"
+      "to": "free software gain for proprietary software potential loss",
+      "translations": {
+        "de": {
+          "name": "Überschrift potenzieller Verlust des Gewinns durch freie Software bei proprietärer Software"
+        },
+        "it": {
+          "name": "titolo perdita potenziale del guadagno da software libero per software proprietario"
+        },
+        "fr": {
+          "name": "titre perte potentielle du gain par logiciel libre pour logiciel propriétaire"
+        },
+        "es": {
+          "name": "titular pérdida potencial de la ganancia por software libre para software propietario"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益标题潜在损失"
+        },
+        "ar": {
+          "name": "الخسارة المحتملة في العنوان الرئيسي لكسب برمجيات حرة في برمجيات مملوكة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software headline potential loss label",
       "description": "Potential loss of proprietary software per year",
       "from": "free software gain for proprietary software headline potential loss",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift potenzieller Verlust des Gewinns durch freie Software bei proprietärer Software",
+          "description": "Potenzieller Verlust durch proprietäre Software pro Jahr"
+        },
+        "it": {
+          "name": "etichetta del titolo perdita potenziale del guadagno da software libero per software proprietario",
+          "description": "Perdita potenziale da software proprietario all'anno"
+        },
+        "fr": {
+          "name": "libellé du titre perte potentielle du gain par logiciel libre pour logiciel propriétaire",
+          "description": "Perte potentielle due au logiciel propriétaire par an"
+        },
+        "es": {
+          "name": "etiqueta del titular pérdida potencial de la ganancia por software libre para software propietario",
+          "description": "Pérdida potencial por software propietario al año"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益标题潜在损失标签",
+          "description": "每年专有软件的潜在损失"
+        },
+        "ar": {
+          "name": "تسمية الخسارة المحتملة في العنوان الرئيسي لكسب برمجيات حرة في برمجيات مملوكة",
+          "description": "الخسارة المحتملة بسبب البرمجيات المملوكة سنويًا"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software headline potential loss order",
       "from": "free software gain for proprietary software headline potential loss",
       "verb": "is follower of",
-      "to": "free software gain for proprietary software headline loss reduction"
+      "to": "free software gain for proprietary software headline loss reduction",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Überschrift potenzieller Verlust des Gewinns durch freie Software bei proprietärer Software"
+        },
+        "it": {
+          "name": "ordine del titolo perdita potenziale del guadagno da software libero per software proprietario"
+        },
+        "fr": {
+          "name": "ordre du titre perte potentielle du gain par logiciel libre pour logiciel propriétaire"
+        },
+        "es": {
+          "name": "orden del titular pérdida potencial de la ganancia por software libre para software propietario"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益标题潜在损失顺序"
+        },
+        "ar": {
+          "name": "ترتيب الخسارة المحتملة في العنوان الرئيسي لكسب برمجيات حرة في برمجيات مملوكة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software columns",
       "from": "free software gain for proprietary software",
       "verb": "has a",
-      "to": "calculator result column"
+      "to": "calculator result column",
+      "translations": {
+        "de": {
+          "name": "Spalten des Gewinns durch freie Software bei proprietärer Software"
+        },
+        "it": {
+          "name": "colonne del guadagno da software libero per software proprietario"
+        },
+        "fr": {
+          "name": "colonnes du gain par logiciel libre pour logiciel propriétaire"
+        },
+        "es": {
+          "name": "columnas de la ganancia por software libre para software propietario"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益列"
+        },
+        "ar": {
+          "name": "أعمدة كسب برمجيات حرة في برمجيات مملوكة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software columns label",
       "description": "How the gain is built",
       "from": "free software gain for proprietary software columns",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Spalten des Gewinns durch freie Software bei proprietärer Software",
+          "description": "Wie der Gewinn entsteht"
+        },
+        "it": {
+          "name": "etichetta delle colonne del guadagno da software libero per software proprietario",
+          "description": "Come si forma il guadagno"
+        },
+        "fr": {
+          "name": "libellé des colonnes du gain par logiciel libre pour logiciel propriétaire",
+          "description": "Comment le gain se construit"
+        },
+        "es": {
+          "name": "etiqueta de las columnas de la ganancia por software libre para software propietario",
+          "description": "Cómo se forma la ganancia"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益列标签",
+          "description": "增益的构成"
+        },
+        "ar": {
+          "name": "تسمية أعمدة كسب برمجيات حرة في برمجيات مملوكة",
+          "description": "كيف يتكوّن الكسب"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software column annual",
       "from": "free software gain for proprietary software columns",
       "verb": "has a",
-      "to": "annual"
+      "to": "annual",
+      "translations": {
+        "de": {
+          "name": "Spalte jährlich des Gewinns durch freie Software bei proprietärer Software"
+        },
+        "it": {
+          "name": "colonna annuale del guadagno da software libero per software proprietario"
+        },
+        "fr": {
+          "name": "colonne annuelle du gain par logiciel libre pour logiciel propriétaire"
+        },
+        "es": {
+          "name": "columna anual de la ganancia por software libre para software propietario"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益年度列"
+        },
+        "ar": {
+          "name": "العمود السنوي لكسب برمجيات حرة في برمجيات مملوكة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software column annual label",
       "description": "Per year",
       "from": "free software gain for proprietary software column annual",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Spalte jährlich des Gewinns durch freie Software bei proprietärer Software",
+          "description": "Pro Jahr"
+        },
+        "it": {
+          "name": "etichetta della colonna annuale del guadagno da software libero per software proprietario",
+          "description": "All'anno"
+        },
+        "fr": {
+          "name": "libellé de la colonne annuelle du gain par logiciel libre pour logiciel propriétaire",
+          "description": "Par an"
+        },
+        "es": {
+          "name": "etiqueta de la columna anual de la ganancia por software libre para software propietario",
+          "description": "Al año"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益年度列标签",
+          "description": "每年"
+        },
+        "ar": {
+          "name": "تسمية العمود السنوي لكسب برمجيات حرة في برمجيات مملوكة",
+          "description": "سنويًا"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software row groups",
       "from": "free software gain for proprietary software",
       "verb": "has a",
-      "to": "calculator row group"
+      "to": "calculator row group",
+      "translations": {
+        "de": {
+          "name": "Zeilengruppen des Gewinns durch freie Software bei proprietärer Software"
+        },
+        "it": {
+          "name": "gruppi di righe del guadagno da software libero per software proprietario"
+        },
+        "fr": {
+          "name": "groupes de lignes du gain par logiciel libre pour logiciel propriétaire"
+        },
+        "es": {
+          "name": "grupos de filas de la ganancia por software libre para software propietario"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益行组"
+        },
+        "ar": {
+          "name": "مجموعات الصفوف لكسب برمجيات حرة في برمجيات مملوكة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software rows loss reduction",
       "from": "free software gain for proprietary software row groups",
       "verb": "has a",
-      "to": "loss reduction"
+      "to": "loss reduction",
+      "translations": {
+        "de": {
+          "name": "Zeilen Verlustreduktion des Gewinns durch freie Software bei proprietärer Software"
+        },
+        "it": {
+          "name": "righe riduzione della perdita del guadagno da software libero per software proprietario"
+        },
+        "fr": {
+          "name": "lignes réduction de la perte du gain par logiciel libre pour logiciel propriétaire"
+        },
+        "es": {
+          "name": "filas reducción de la pérdida de la ganancia por software libre para software propietario"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益损失削减行组"
+        },
+        "ar": {
+          "name": "صفوف تخفيض الخسارة لكسب برمجيات حرة في برمجيات مملوكة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software rows loss reduction label",
       "description": "Share of the loss avoided",
       "from": "free software gain for proprietary software rows loss reduction",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeilen Verlustreduktion des Gewinns durch freie Software bei proprietärer Software",
+          "description": "Vermiedener Anteil des Verlusts"
+        },
+        "it": {
+          "name": "etichetta delle righe riduzione della perdita del guadagno da software libero per software proprietario",
+          "description": "Quota della perdita evitata"
+        },
+        "fr": {
+          "name": "libellé des lignes réduction de la perte du gain par logiciel libre pour logiciel propriétaire",
+          "description": "Part de la perte évitée"
+        },
+        "es": {
+          "name": "etiqueta de las filas reducción de la pérdida de la ganancia por software libre para software propietario",
+          "description": "Parte de la pérdida evitada"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益损失削减行组标签",
+          "description": "所避免的损失份额"
+        },
+        "ar": {
+          "name": "تسمية صفوف تخفيض الخسارة لكسب برمجيات حرة في برمجيات مملوكة",
+          "description": "حصة الخسارة المتجنَّبة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software row reduction potential",
       "from": "free software gain for proprietary software rows loss reduction",
       "verb": "has a",
-      "to": "free software gain for proprietary software reduction potential"
+      "to": "free software gain for proprietary software reduction potential",
+      "translations": {
+        "de": {
+          "name": "Zeile Reduktionspotenzial des Gewinns durch freie Software bei proprietärer Software"
+        },
+        "it": {
+          "name": "riga potenziale di riduzione del guadagno da software libero per software proprietario"
+        },
+        "fr": {
+          "name": "ligne potentiel de réduction du gain par logiciel libre pour logiciel propriétaire"
+        },
+        "es": {
+          "name": "fila potencial de reducción de la ganancia por software libre para software propietario"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益削减潜力行"
+        },
+        "ar": {
+          "name": "صف إمكانية التخفيض لكسب برمجيات حرة في برمجيات مملوكة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software row reduction potential label",
       "description": "Reduction potential once the principle is in place",
       "from": "free software gain for proprietary software row reduction potential",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile Reduktionspotenzial des Gewinns durch freie Software bei proprietärer Software",
+          "description": "Reduktionspotenzial, sobald der Grundsatz gilt"
+        },
+        "it": {
+          "name": "etichetta della riga potenziale di riduzione del guadagno da software libero per software proprietario",
+          "description": "Potenziale di riduzione una volta in vigore il principio"
+        },
+        "fr": {
+          "name": "libellé de la ligne potentiel de réduction du gain par logiciel libre pour logiciel propriétaire",
+          "description": "Potentiel de réduction une fois le principe en place"
+        },
+        "es": {
+          "name": "etiqueta de la fila potencial de reducción de la ganancia por software libre para software propietario",
+          "description": "Potencial de reducción una vez implantado el principio"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益削减潜力行标签",
+          "description": "该原则实施后的削减潜力"
+        },
+        "ar": {
+          "name": "تسمية صف إمكانية التخفيض لكسب برمجيات حرة في برمجيات مملوكة",
+          "description": "إمكانية التخفيض بعد تطبيق المبدأ"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software row reduction potential hint",
       "description": "{result:free software gain for proprietary software reach:0} % of the workplaces switch times {result:free software gain for proprietary software effect:0} % net saving per workplace",
       "from": "free software gain for proprietary software row reduction potential",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile Reduktionspotenzial des Gewinns durch freie Software bei proprietärer Software",
+          "description": "{result:Reichweite des Gewinns durch freie Software bei proprietärer Software:0} % der Arbeitsplätze steigen um, mal {result:Effekt des Gewinns durch freie Software bei proprietärer Software:0} % Nettoeinsparung pro Arbeitsplatz"
+        },
+        "it": {
+          "name": "suggerimento della riga potenziale di riduzione del guadagno da software libero per software proprietario",
+          "description": "il {result:copertura del guadagno da software libero per software proprietario:0} % delle postazioni di lavoro effettua il passaggio, moltiplicato per il {result:effetto del guadagno da software libero per software proprietario:0} % di risparmio netto per postazione"
+        },
+        "fr": {
+          "name": "indication de la ligne potentiel de réduction du gain par logiciel libre pour logiciel propriétaire",
+          "description": "{result:portée du gain par logiciel libre pour logiciel propriétaire:0} % des postes de travail migrent, multipliés par {result:effet du gain par logiciel libre pour logiciel propriétaire:0} % d'économie nette par poste"
+        },
+        "es": {
+          "name": "indicación de la fila potencial de reducción de la ganancia por software libre para software propietario",
+          "description": "el {result:alcance de la ganancia por software libre para software propietario:0} % de los puestos de trabajo migra, multiplicado por el {result:efecto de la ganancia por software libre para software propietario:0} % de ahorro neto por puesto"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益削减潜力行提示",
+          "description": "{result:自由软件对专有软件的增益覆盖面:0}%的工作岗位完成转换，乘以每个岗位{result:自由软件对专有软件的增益效应:0}%的净节省"
+        },
+        "ar": {
+          "name": "تلميح صف إمكانية التخفيض لكسب برمجيات حرة في برمجيات مملوكة",
+          "description": "تتحول {result:مدى الوصول لكسب برمجيات حرة في برمجيات مملوكة:0} % من أماكن العمل، مضروبة في وفر صافٍ قدره {result:الأثر لكسب برمجيات حرة في برمجيات مملوكة:0} % لكل مكان عمل"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software row loss reduction",
       "from": "free software gain for proprietary software rows loss reduction",
       "verb": "has a",
-      "to": "free software gain for proprietary software loss reduction"
+      "to": "free software gain for proprietary software loss reduction",
+      "translations": {
+        "de": {
+          "name": "Zeile Verlustreduktion des Gewinns durch freie Software bei proprietärer Software"
+        },
+        "it": {
+          "name": "riga riduzione della perdita del guadagno da software libero per software proprietario"
+        },
+        "fr": {
+          "name": "ligne réduction de la perte du gain par logiciel libre pour logiciel propriétaire"
+        },
+        "es": {
+          "name": "fila reducción de la pérdida de la ganancia por software libre para software propietario"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益损失削减行"
+        },
+        "ar": {
+          "name": "صف تخفيض الخسارة لكسب برمجيات حرة في برمجيات مملوكة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software row loss reduction label",
       "description": "Loss reduction",
       "from": "free software gain for proprietary software row loss reduction",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile Verlustreduktion des Gewinns durch freie Software bei proprietärer Software",
+          "description": "Verlustreduktion"
+        },
+        "it": {
+          "name": "etichetta della riga riduzione della perdita del guadagno da software libero per software proprietario",
+          "description": "Riduzione della perdita"
+        },
+        "fr": {
+          "name": "libellé de la ligne réduction de la perte du gain par logiciel libre pour logiciel propriétaire",
+          "description": "Réduction de la perte"
+        },
+        "es": {
+          "name": "etiqueta de la fila reducción de la pérdida de la ganancia por software libre para software propietario",
+          "description": "Reducción de la pérdida"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益损失削减行标签",
+          "description": "损失削减"
+        },
+        "ar": {
+          "name": "تسمية صف تخفيض الخسارة لكسب برمجيات حرة في برمجيات مملوكة",
+          "description": "تخفيض الخسارة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software row loss reduction hint",
       "description": "the reduction potential times the probability of {result:free software gain for proprietary software fulfillment probability:0} % that the principle is followed",
       "from": "free software gain for proprietary software row loss reduction",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile Verlustreduktion des Gewinns durch freie Software bei proprietärer Software",
+          "description": "das Reduktionspotenzial mal die Wahrscheinlichkeit von {result:Erfüllungswahrscheinlichkeit des Gewinns durch freie Software bei proprietärer Software:0} %, dass der Grundsatz befolgt wird"
+        },
+        "it": {
+          "name": "suggerimento della riga riduzione della perdita del guadagno da software libero per software proprietario",
+          "description": "il potenziale di riduzione moltiplicato per la probabilità del {result:probabilità di realizzazione del guadagno da software libero per software proprietario:0} % che il principio sia seguito"
+        },
+        "fr": {
+          "name": "indication de la ligne réduction de la perte du gain par logiciel libre pour logiciel propriétaire",
+          "description": "le potentiel de réduction multiplié par la probabilité de {result:probabilité de réalisation du gain par logiciel libre pour logiciel propriétaire:0} % que le principe soit suivi"
+        },
+        "es": {
+          "name": "indicación de la fila reducción de la pérdida de la ganancia por software libre para software propietario",
+          "description": "el potencial de reducción multiplicado por la probabilidad del {result:probabilidad de realización de la ganancia por software libre para software propietario:0} % de que se siga el principio"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益损失削减行提示",
+          "description": "削减潜力乘以该原则得到遵循的概率{result:自由软件对专有软件的增益实现概率:0}%"
+        },
+        "ar": {
+          "name": "تلميح صف تخفيض الخسارة لكسب برمجيات حرة في برمجيات مملوكة",
+          "description": "إمكانية التخفيض مضروبة في احتمال اتباع المبدأ البالغ {result:احتمال التحقيق لكسب برمجيات حرة في برمجيات مملوكة:0} %"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software row loss reduction highlight",
       "from": "free software gain for proprietary software row loss reduction",
       "verb": "has a",
-      "to": "calculator highlight"
+      "to": "calculator highlight",
+      "translations": {
+        "de": {
+          "name": "Hervorhebung der Zeile Verlustreduktion des Gewinns durch freie Software bei proprietärer Software"
+        },
+        "it": {
+          "name": "evidenziazione della riga riduzione della perdita del guadagno da software libero per software proprietario"
+        },
+        "fr": {
+          "name": "mise en évidence de la ligne réduction de la perte du gain par logiciel libre pour logiciel propriétaire"
+        },
+        "es": {
+          "name": "resaltado de la fila reducción de la pérdida de la ganancia por software libre para software propietario"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益损失削减行突出显示"
+        },
+        "ar": {
+          "name": "إبراز صف تخفيض الخسارة لكسب برمجيات حرة في برمجيات مملوكة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software row loss reduction order",
       "from": "free software gain for proprietary software row loss reduction",
       "verb": "is follower of",
-      "to": "free software gain for proprietary software row reduction potential"
+      "to": "free software gain for proprietary software row reduction potential",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeile Verlustreduktion des Gewinns durch freie Software bei proprietärer Software"
+        },
+        "it": {
+          "name": "ordine della riga riduzione della perdita del guadagno da software libero per software proprietario"
+        },
+        "fr": {
+          "name": "ordre de la ligne réduction de la perte du gain par logiciel libre pour logiciel propriétaire"
+        },
+        "es": {
+          "name": "orden de la fila reducción de la pérdida de la ganancia por software libre para software propietario"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益损失削减行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صف تخفيض الخسارة لكسب برمجيات حرة في برمجيات مملوكة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software rows gain",
       "from": "free software gain for proprietary software row groups",
       "verb": "has a",
-      "to": "gain"
+      "to": "gain",
+      "translations": {
+        "de": {
+          "name": "Zeilen Gewinn des Gewinns durch freie Software bei proprietärer Software"
+        },
+        "it": {
+          "name": "righe guadagno del guadagno da software libero per software proprietario"
+        },
+        "fr": {
+          "name": "lignes gain du gain par logiciel libre pour logiciel propriétaire"
+        },
+        "es": {
+          "name": "filas ganancia de la ganancia por software libre para software propietario"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益增益行"
+        },
+        "ar": {
+          "name": "صفوف الكسب لكسب برمجيات حرة في برمجيات مملوكة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software rows gain label",
       "description": "Gain in trillion EUR per year",
       "from": "free software gain for proprietary software rows gain",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeilen Gewinn des Gewinns durch freie Software bei proprietärer Software",
+          "description": "Gewinn in Billionen EUR pro Jahr"
+        },
+        "it": {
+          "name": "etichetta delle righe guadagno del guadagno da software libero per software proprietario",
+          "description": "Guadagno in migliaia di miliardi di EUR all'anno"
+        },
+        "fr": {
+          "name": "libellé des lignes gain du gain par logiciel libre pour logiciel propriétaire",
+          "description": "Gain en billions d'EUR par an"
+        },
+        "es": {
+          "name": "etiqueta de las filas ganancia de la ganancia por software libre para software propietario",
+          "description": "Ganancia en billones de EUR al año"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益增益行标签",
+          "description": "增益（万亿 EUR/年）"
+        },
+        "ar": {
+          "name": "تسمية صفوف الكسب لكسب برمجيات حرة في برمجيات مملوكة",
+          "description": "الكسب بالتريليون EUR سنويًا"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software rows gain order",
       "from": "free software gain for proprietary software rows gain",
       "verb": "is follower of",
-      "to": "free software gain for proprietary software rows loss reduction"
+      "to": "free software gain for proprietary software rows loss reduction",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeilen Gewinn des Gewinns durch freie Software bei proprietärer Software"
+        },
+        "it": {
+          "name": "ordine delle righe guadagno del guadagno da software libero per software proprietario"
+        },
+        "fr": {
+          "name": "ordre des lignes gain du gain par logiciel libre pour logiciel propriétaire"
+        },
+        "es": {
+          "name": "orden de las filas ganancia de la ganancia por software libre para software propietario"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益增益行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صفوف الكسب لكسب برمجيات حرة في برمجيات مملوكة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software row potential loss",
       "from": "free software gain for proprietary software rows gain",
       "verb": "has a",
-      "to": "free software gain for proprietary software potential loss"
+      "to": "free software gain for proprietary software potential loss",
+      "translations": {
+        "de": {
+          "name": "Zeile potenzieller Verlust des Gewinns durch freie Software bei proprietärer Software"
+        },
+        "it": {
+          "name": "riga perdita potenziale del guadagno da software libero per software proprietario"
+        },
+        "fr": {
+          "name": "ligne perte potentielle du gain par logiciel libre pour logiciel propriétaire"
+        },
+        "es": {
+          "name": "fila pérdida potencial de la ganancia por software libre para software propietario"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益潜在损失行"
+        },
+        "ar": {
+          "name": "صف الخسارة المحتملة لكسب برمجيات حرة في برمجيات مملوكة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software row potential loss label",
       "description": "Potential loss of proprietary software",
       "from": "free software gain for proprietary software row potential loss",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile potenzieller Verlust des Gewinns durch freie Software bei proprietärer Software",
+          "description": "Potenzieller Verlust durch proprietäre Software"
+        },
+        "it": {
+          "name": "etichetta della riga perdita potenziale del guadagno da software libero per software proprietario",
+          "description": "Perdita potenziale da software proprietario"
+        },
+        "fr": {
+          "name": "libellé de la ligne perte potentielle du gain par logiciel libre pour logiciel propriétaire",
+          "description": "Perte potentielle due au logiciel propriétaire"
+        },
+        "es": {
+          "name": "etiqueta de la fila pérdida potencial de la ganancia por software libre para software propietario",
+          "description": "Pérdida potencial por software propietario"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益潜在损失行标签",
+          "description": "专有软件的潜在损失"
+        },
+        "ar": {
+          "name": "تسمية صف الخسارة المحتملة لكسب برمجيات حرة في برمجيات مملوكة",
+          "description": "الخسارة المحتملة بسبب البرمجيات المملوكة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software row potential loss hint",
       "description": "the number of the start page table, explained by its own calculator",
       "from": "free software gain for proprietary software row potential loss",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile potenzieller Verlust des Gewinns durch freie Software bei proprietärer Software",
+          "description": "die Zahl der Tabelle der Startseite, erklärt durch ihren eigenen Rechner"
+        },
+        "it": {
+          "name": "suggerimento della riga perdita potenziale del guadagno da software libero per software proprietario",
+          "description": "il numero della tabella della pagina iniziale, spiegato dal suo calcolatore"
+        },
+        "fr": {
+          "name": "indication de la ligne perte potentielle du gain par logiciel libre pour logiciel propriétaire",
+          "description": "le nombre du tableau de la page d'accueil, expliqué par son propre calculateur"
+        },
+        "es": {
+          "name": "indicación de la fila pérdida potencial de la ganancia por software libre para software propietario",
+          "description": "el número de la tabla de la página de inicio, explicado por su propia calculadora"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益潜在损失行提示",
+          "description": "首页表格中的数字，由其自己的计算器解释"
+        },
+        "ar": {
+          "name": "تلميح صف الخسارة المحتملة لكسب برمجيات حرة في برمجيات مملوكة",
+          "description": "رقم جدول الصفحة الرئيسية، الذي تشرحه حاسبته الخاصة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software row potential gain",
       "from": "free software gain for proprietary software rows gain",
       "verb": "has a",
-      "to": "free software gain for proprietary software potential gain"
+      "to": "free software gain for proprietary software potential gain",
+      "translations": {
+        "de": {
+          "name": "Zeile potenzieller Gewinn des Gewinns durch freie Software bei proprietärer Software"
+        },
+        "it": {
+          "name": "riga guadagno potenziale del guadagno da software libero per software proprietario"
+        },
+        "fr": {
+          "name": "ligne gain potentiel du gain par logiciel libre pour logiciel propriétaire"
+        },
+        "es": {
+          "name": "fila ganancia potencial de la ganancia por software libre para software propietario"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益潜在增益行"
+        },
+        "ar": {
+          "name": "صف الكسب المحتمل لكسب برمجيات حرة في برمجيات مملوكة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software row potential gain label",
       "description": "Potential gain",
       "from": "free software gain for proprietary software row potential gain",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile potenzieller Gewinn des Gewinns durch freie Software bei proprietärer Software",
+          "description": "Potenzieller Gewinn"
+        },
+        "it": {
+          "name": "etichetta della riga guadagno potenziale del guadagno da software libero per software proprietario",
+          "description": "Guadagno potenziale"
+        },
+        "fr": {
+          "name": "libellé de la ligne gain potentiel du gain par logiciel libre pour logiciel propriétaire",
+          "description": "Gain potentiel"
+        },
+        "es": {
+          "name": "etiqueta de la fila ganancia potencial de la ganancia por software libre para software propietario",
+          "description": "Ganancia potencial"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益潜在增益行标签",
+          "description": "潜在增益"
+        },
+        "ar": {
+          "name": "تسمية صف الكسب المحتمل لكسب برمجيات حرة في برمجيات مملوكة",
+          "description": "الكسب المحتمل"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software row potential gain hint",
       "description": "the potential loss times the loss reduction of {result:free software gain for proprietary software loss reduction:1} %",
       "from": "free software gain for proprietary software row potential gain",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile potenzieller Gewinn des Gewinns durch freie Software bei proprietärer Software",
+          "description": "der potenzielle Verlust mal die Verlustreduktion von {result:Verlustreduktion des Gewinns durch freie Software bei proprietärer Software:1} %"
+        },
+        "it": {
+          "name": "suggerimento della riga guadagno potenziale del guadagno da software libero per software proprietario",
+          "description": "la perdita potenziale moltiplicata per la riduzione della perdita del {result:riduzione della perdita del guadagno da software libero per software proprietario:1} %"
+        },
+        "fr": {
+          "name": "indication de la ligne gain potentiel du gain par logiciel libre pour logiciel propriétaire",
+          "description": "la perte potentielle multipliée par la réduction de la perte de {result:réduction de la perte du gain par logiciel libre pour logiciel propriétaire:1} %"
+        },
+        "es": {
+          "name": "indicación de la fila ganancia potencial de la ganancia por software libre para software propietario",
+          "description": "la pérdida potencial multiplicada por la reducción de la pérdida del {result:reducción de la pérdida de la ganancia por software libre para software propietario:1} %"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益潜在增益行提示",
+          "description": "潜在损失乘以{result:自由软件对专有软件的增益损失削减:1}%的损失削减"
+        },
+        "ar": {
+          "name": "تلميح صف الكسب المحتمل لكسب برمجيات حرة في برمجيات مملوكة",
+          "description": "الخسارة المحتملة مضروبة في تخفيض الخسارة البالغ {result:تخفيض الخسارة لكسب برمجيات حرة في برمجيات مملوكة:1} %"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software row potential gain highlight",
       "from": "free software gain for proprietary software row potential gain",
       "verb": "has a",
-      "to": "calculator highlight"
+      "to": "calculator highlight",
+      "translations": {
+        "de": {
+          "name": "Hervorhebung der Zeile potenzieller Gewinn des Gewinns durch freie Software bei proprietärer Software"
+        },
+        "it": {
+          "name": "evidenziazione della riga guadagno potenziale del guadagno da software libero per software proprietario"
+        },
+        "fr": {
+          "name": "mise en évidence de la ligne gain potentiel du gain par logiciel libre pour logiciel propriétaire"
+        },
+        "es": {
+          "name": "resaltado de la fila ganancia potencial de la ganancia por software libre para software propietario"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益潜在增益行突出显示"
+        },
+        "ar": {
+          "name": "إبراز صف الكسب المحتمل لكسب برمجيات حرة في برمجيات مملوكة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software row potential gain order",
       "from": "free software gain for proprietary software row potential gain",
       "verb": "is follower of",
-      "to": "free software gain for proprietary software row potential loss"
+      "to": "free software gain for proprietary software row potential loss",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeile potenzieller Gewinn des Gewinns durch freie Software bei proprietärer Software"
+        },
+        "it": {
+          "name": "ordine della riga guadagno potenziale del guadagno da software libero per software proprietario"
+        },
+        "fr": {
+          "name": "ordre de la ligne gain potentiel du gain par logiciel libre pour logiciel propriétaire"
+        },
+        "es": {
+          "name": "orden de la fila ganancia potencial de la ganancia por software libre para software propietario"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益潜在增益行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صف الكسب المحتمل لكسب برمجيات حرة في برمجيات مملوكة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software notes",
       "from": "free software gain for proprietary software",
       "verb": "has a",
-      "to": "calculator note"
+      "to": "calculator note",
+      "translations": {
+        "de": {
+          "name": "Anmerkungen des Gewinns durch freie Software bei proprietärer Software"
+        },
+        "it": {
+          "name": "note del guadagno da software libero per software proprietario"
+        },
+        "fr": {
+          "name": "notes du gain par logiciel libre pour logiciel propriétaire"
+        },
+        "es": {
+          "name": "notas de la ganancia por software libre para software propietario"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益注释"
+        },
+        "ar": {
+          "name": "ملاحظات كسب برمجيات حرة في برمجيات مملوكة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software notes label",
       "description": "Notes",
       "from": "free software gain for proprietary software notes",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkungen des Gewinns durch freie Software bei proprietärer Software",
+          "description": "Anmerkungen"
+        },
+        "it": {
+          "name": "etichetta delle note del guadagno da software libero per software proprietario",
+          "description": "Note"
+        },
+        "fr": {
+          "name": "libellé des notes du gain par logiciel libre pour logiciel propriétaire",
+          "description": "Notes"
+        },
+        "es": {
+          "name": "etiqueta de las notas de la ganancia por software libre para software propietario",
+          "description": "Notas"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益注释标签",
+          "description": "注释"
+        },
+        "ar": {
+          "name": "تسمية ملاحظات كسب برمجيات حرة في برمجيات مملوكة",
+          "description": "ملاحظات"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software note licence spending",
       "description": "The start page sets the loss reduction of free software equal to the assumed 50 % by which free software reduces the licence spending. This page keeps the 50 % as the default result and builds it from the three drivers above: 80 % of the workplaces switch, each saves 90 % of the cost and the principle is followed with a probability of 70 %, which gives 50.4 % and a gain that rounds to the 0.05 trillion EUR per year of the table. The Munich comparison shows that even the migration year can be cheaper: LiMux saved 6.8 million EUR of software licences and 4.7 million EUR of hardware upgrades compared to Windows 7 and Office {source:Le Monde Informatique (2012) Munich LiMux cost comparison}.",
       "from": "free software gain for proprietary software notes",
       "verb": "has a",
-      "to": "licence spending"
+      "to": "licence spending",
+      "translations": {
+        "de": {
+          "name": "Anmerkung Lizenzausgaben des Gewinns durch freie Software bei proprietärer Software",
+          "description": "Die Startseite setzt die Verlustreduktion durch freie Software gleich den angenommenen 50 %, um die freie Software die Lizenzausgaben senkt. Diese Seite behält die 50 % als voreingestelltes Ergebnis bei und bildet sie aus den drei Treibern oben: 80 % der Arbeitsplätze steigen um, jeder spart 90 % der Kosten, und der Grundsatz wird mit einer Wahrscheinlichkeit von 70 % befolgt, was 50,4 % ergibt und einen Gewinn, der gerundet den 0,05 Billionen EUR pro Jahr der Tabelle entspricht. Der Münchner Vergleich zeigt, dass sogar das Jahr der Migration günstiger sein kann: LiMux sparte 6,8 Millionen EUR an Softwarelizenzen und 4,7 Millionen EUR an Hardware-Aufrüstungen im Vergleich zu Windows 7 und Office {source:Le Monde Informatique (2012) Kostenvergleich LiMux München}."
+        },
+        "it": {
+          "name": "nota spesa per licenze del guadagno da software libero per software proprietario",
+          "description": "La pagina iniziale pone la riduzione della perdita del software libero pari al 50 % ipotizzato di cui il software libero riduce la spesa per licenze. Questa pagina mantiene il 50 % come risultato predefinito e lo costruisce dai tre fattori sopra: l'80 % delle postazioni di lavoro effettua il passaggio, ognuna risparmia il 90 % del costo e il principio è seguito con una probabilità del 70 %, il che dà il 50,4 % e un guadagno che, arrotondato, corrisponde agli 0,05 migliaia di miliardi di EUR all'anno della tabella. Il confronto di Monaco di Baviera mostra che persino l'anno della migrazione può essere più economico: LiMux ha fatto risparmiare 6,8 milioni di EUR di licenze software e 4,7 milioni di EUR di aggiornamenti hardware rispetto a Windows 7 e Office {source:Le Monde Informatique (2012) confronto dei costi LiMux di Monaco di Baviera}."
+        },
+        "fr": {
+          "name": "note dépenses de licences du gain par logiciel libre pour logiciel propriétaire",
+          "description": "La page d'accueil pose la réduction de la perte du logiciel libre égale aux 50 % supposés dont le logiciel libre réduit les dépenses de licences. Cette page conserve les 50 % comme résultat par défaut et les construit à partir des trois facteurs ci-dessus : 80 % des postes de travail migrent, chacun économise 90 % du coût et le principe est suivi avec une probabilité de 70 %, ce qui donne 50,4 % et un gain qui, arrondi, correspond aux 0,05 billion d'EUR par an du tableau. La comparaison de Munich montre que même l'année de la migration peut être moins chère : LiMux a économisé 6,8 millions d'EUR de licences logicielles et 4,7 millions d'EUR de mises à niveau du matériel par rapport à Windows 7 et Office {source:Le Monde Informatique (2012) comparaison des coûts LiMux de Munich}."
+        },
+        "es": {
+          "name": "nota gasto en licencias de la ganancia por software libre para software propietario",
+          "description": "La página de inicio iguala la reducción de la pérdida del software libre al 50 % supuesto en que el software libre reduce el gasto en licencias. Esta página mantiene el 50 % como resultado predeterminado y lo construye a partir de los tres factores de arriba: el 80 % de los puestos de trabajo migra, cada uno ahorra el 90 % del coste y el principio se sigue con una probabilidad del 70 %, lo que da el 50,4 % y una ganancia que, redondeada, corresponde a los 0,05 billones de EUR al año de la tabla. La comparación de Múnich muestra que incluso el año de la migración puede ser más barato: LiMux ahorró 6,8 millones de EUR en licencias de software y 4,7 millones de EUR en actualizaciones de hardware en comparación con Windows 7 y Office {source:Le Monde Informatique (2012) comparación de costes de LiMux en Múnich}."
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益许可证支出注释",
+          "description": "首页将自由软件的损失削减设定为等于假定的自由软件使许可证支出减少的50%。本页面保留50%作为默认结果，并由上述三个驱动因素构成：80%的工作岗位完成转换，每个岗位节省90%的成本，且该原则得到遵循的概率为70%，由此得出50.4%，增益四舍五入后即为表格中的每年0.05万亿 EUR。慕尼黑的比较表明，即使是迁移当年也可能更便宜：与Windows 7和Office相比，LiMux节省了680万 EUR的软件许可费和470万 EUR的硬件升级费用{source:Le Monde Informatique (2012) 慕尼黑 LiMux 成本比较}。"
+        },
+        "ar": {
+          "name": "ملاحظة الإنفاق على التراخيص لكسب برمجيات حرة في برمجيات مملوكة",
+          "description": "تجعل الصفحة الرئيسية تخفيض الخسارة للبرمجيات الحرة مساويًا لنسبة 50 % المفترضة التي تخفض بها البرمجيات الحرة الإنفاق على التراخيص. وتحتفظ هذه الصفحة بنسبة 50 % نتيجةً افتراضية وتبنيها من المحركات الثلاثة أعلاه: تتحول 80 % من أماكن العمل، ويوفر كل منها 90 % من التكلفة، ويُتَّبع المبدأ باحتمال قدره 70 %، مما يعطي 50.4 % وكسبًا يُقرَّب إلى 0.05 تريليون EUR سنويًا كما في الجدول. وتُظهر مقارنة ميونخ أن سنة الترحيل نفسها قد تكون أرخص: فقد وفّر LiMux مبلغ 6.8 مليون EUR من تراخيص البرمجيات و4.7 مليون EUR من ترقيات العتاد مقارنةً بـ Windows 7 وOffice {source:Le Monde Informatique (2012) مقارنة تكاليف LiMux في ميونخ}."
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software note licence spending label",
       "description": "Why 50 percent",
       "from": "free software gain for proprietary software note licence spending",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkung Lizenzausgaben des Gewinns durch freie Software bei proprietärer Software",
+          "description": "Warum 50 Prozent"
+        },
+        "it": {
+          "name": "etichetta della nota spesa per licenze del guadagno da software libero per software proprietario",
+          "description": "Perché il 50 per cento"
+        },
+        "fr": {
+          "name": "libellé de la note dépenses de licences du gain par logiciel libre pour logiciel propriétaire",
+          "description": "Pourquoi 50 pour cent"
+        },
+        "es": {
+          "name": "etiqueta de la nota gasto en licencias de la ganancia por software libre para software propietario",
+          "description": "Por qué el 50 por ciento"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益许可证支出注释标签",
+          "description": "为什么是50%"
+        },
+        "ar": {
+          "name": "تسمية ملاحظة الإنفاق على التراخيص لكسب برمجيات حرة في برمجيات مملوكة",
+          "description": "لماذا 50 في المئة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software note model limits",
       "description": "one yearly loss times three shares that are independent of each other, of the country and of the time; the years until the workplaces have switched are not counted; the effect is taken from the licence costs and the one-time investments of two German public administrations and applied to the whole loss, also to the lock-in cost of the private sector; the reach of one state is assumed for the world; the 30 compared solutions of proprietary software on the start page, which are parts of the solution free software, are not added, because they act on the same loss",
       "from": "free software gain for proprietary software notes",
       "verb": "has a",
-      "to": "model limits"
+      "to": "model limits",
+      "translations": {
+        "de": {
+          "name": "Anmerkung Grenzen des Modells des Gewinns durch freie Software bei proprietärer Software",
+          "description": "ein jährlicher Verlust mal drei Anteile, die voneinander, vom Land und von der Zeit unabhängig sind; die Jahre, bis die Arbeitsplätze umgestellt sind, werden nicht gezählt; der Effekt wird aus den Lizenzkosten und den einmaligen Investitionen zweier deutscher öffentlicher Verwaltungen abgeleitet und auf den ganzen Verlust angewendet, auch auf die Lock-in-Kosten des privaten Sektors; die Reichweite eines Bundeslandes wird für die Welt angenommen; die 30 verglichenen Lösungen für proprietäre Software auf der Startseite, die Teile der Lösung freie Software sind, werden nicht addiert, weil sie auf denselben Verlust wirken"
+        },
+        "it": {
+          "name": "nota limiti del modello del guadagno da software libero per software proprietario",
+          "description": "una perdita annua moltiplicata per tre quote indipendenti l'una dall'altra, dal paese e dal tempo; gli anni fino al passaggio delle postazioni di lavoro non sono contati; l'effetto è ricavato dai costi di licenza e dagli investimenti una tantum di due amministrazioni pubbliche tedesche ed è applicato all'intera perdita, anche ai costi di lock-in del settore privato; la copertura di un Land è ipotizzata per il mondo; le 30 soluzioni confrontate per il software proprietario della pagina iniziale, che sono parti della soluzione software libero, non sono sommate, perché agiscono sulla stessa perdita"
+        },
+        "fr": {
+          "name": "note limites du modèle du gain par logiciel libre pour logiciel propriétaire",
+          "description": "une perte annuelle multipliée par trois parts indépendantes les unes des autres, du pays et du temps ; les années jusqu'à la migration des postes de travail ne sont pas comptées ; l'effet est tiré des coûts de licence et des investissements ponctuels de deux administrations publiques allemandes et appliqué à la perte entière, y compris aux coûts de verrouillage du secteur privé ; la portée d'un Land est supposée pour le monde ; les 30 solutions comparées pour le logiciel propriétaire de la page d'accueil, qui font partie de la solution logiciel libre, ne sont pas additionnées, car elles agissent sur la même perte"
+        },
+        "es": {
+          "name": "nota límites del modelo de la ganancia por software libre para software propietario",
+          "description": "una pérdida anual multiplicada por tres partes independientes entre sí, del país y del tiempo; no se cuentan los años hasta que los puestos de trabajo hayan migrado; el efecto se toma de los costes de licencia y de las inversiones únicas de dos administraciones públicas alemanas y se aplica a toda la pérdida, también a los costes de lock-in del sector privado; el alcance de un estado federado se supone para el mundo; las 30 soluciones comparadas para el software propietario de la página de inicio, que son partes de la solución software libre, no se suman, porque actúan sobre la misma pérdida"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益模型局限注释",
+          "description": "一个年度损失乘以三个份额，这三个份额彼此独立，也与国家和时间无关；工作岗位完成转换之前的年份未计入；效应取自德国两个公共行政机构的许可费用和一次性投资，并应用于整个损失，也应用于私营部门的锁定成本；一个州的覆盖面被假定适用于全世界；首页上比较的30项专有软件解决方案是自由软件这一解决方案的组成部分，未被累加，因为它们作用于同一损失"
+        },
+        "ar": {
+          "name": "ملاحظة حدود النموذج لكسب برمجيات حرة في برمجيات مملوكة",
+          "description": "خسارة سنوية واحدة مضروبة في ثلاث حصص مستقلة بعضها عن بعض وعن البلد وعن الزمن؛ لا تُحتسب السنوات حتى تتحول أماكن العمل؛ يُستمد الأثر من تكاليف التراخيص والاستثمارات لمرة واحدة لإدارتين عامتين ألمانيتين ويُطبَّق على الخسارة كلها، وكذلك على تكاليف الارتباط القسري في القطاع الخاص؛ يُفترض مدى الوصول لولاية واحدة للعالم كله؛ لا تُضاف حلول البرمجيات المملوكة الـ30 المقارنة في الصفحة الرئيسية، وهي أجزاء من حل البرمجيات الحرة، لأنها تؤثر في الخسارة نفسها"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software note model limits label",
       "description": "Model limits",
       "from": "free software gain for proprietary software note model limits",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkung Grenzen des Modells des Gewinns durch freie Software bei proprietärer Software",
+          "description": "Grenzen des Modells"
+        },
+        "it": {
+          "name": "etichetta della nota limiti del modello del guadagno da software libero per software proprietario",
+          "description": "Limiti del modello"
+        },
+        "fr": {
+          "name": "libellé de la note limites du modèle du gain par logiciel libre pour logiciel propriétaire",
+          "description": "Limites du modèle"
+        },
+        "es": {
+          "name": "etiqueta de la nota límites del modelo de la ganancia por software libre para software propietario",
+          "description": "Límites del modelo"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益模型局限注释标签",
+          "description": "模型局限"
+        },
+        "ar": {
+          "name": "تسمية ملاحظة حدود النموذج لكسب برمجيات حرة في برمجيات مملوكة",
+          "description": "حدود النموذج"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software note model limits order",
       "from": "free software gain for proprietary software note model limits",
       "verb": "is follower of",
-      "to": "free software gain for proprietary software note licence spending"
+      "to": "free software gain for proprietary software note licence spending",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Anmerkung Grenzen des Modells des Gewinns durch freie Software bei proprietärer Software"
+        },
+        "it": {
+          "name": "ordine della nota limiti del modello del guadagno da software libero per software proprietario"
+        },
+        "fr": {
+          "name": "ordre de la note limites du modèle du gain par logiciel libre pour logiciel propriétaire"
+        },
+        "es": {
+          "name": "orden de la nota límites del modelo de la ganancia por software libre para software propietario"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益模型局限注释顺序"
+        },
+        "ar": {
+          "name": "ترتيب ملاحظة حدود النموذج لكسب برمجيات حرة في برمجيات مملوكة"
+        }
+      }
     }
   ],
   "formulas": [
@@ -944,7 +2906,33 @@
       "assigned": [
         "free software gain for proprietary software effect",
         "free software gain for proprietary software reach"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für das Reduktionspotenzial des Gewinns durch freie Software bei proprietärer Software",
+          "description": "der Anteil des potenziellen Verlusts durch proprietäre Software, den freie Software vermeidet, sobald der Grundsatz „öffentliches Geld, öffentlicher Code“ gilt: der Anteil der Arbeitsplätze, die umsteigen, mal die Nettoeinsparung eines umgestellten Arbeitsplatzes"
+        },
+        "it": {
+          "name": "formula del potenziale di riduzione del guadagno da software libero per software proprietario",
+          "description": "la quota della perdita potenziale da software proprietario che il software libero evita una volta in vigore il principio «denaro pubblico, codice pubblico»: la quota delle postazioni di lavoro che passano al software libero moltiplicata per il risparmio netto di una postazione convertita"
+        },
+        "fr": {
+          "name": "formule du potentiel de réduction du gain par logiciel libre pour logiciel propriétaire",
+          "description": "la part de la perte potentielle due au logiciel propriétaire que le logiciel libre évite une fois le principe « argent public, code public » en place : la part des postes de travail qui migrent multipliée par l'économie nette d'un poste migré"
+        },
+        "es": {
+          "name": "fórmula del potencial de reducción de la ganancia por software libre para software propietario",
+          "description": "la parte de la pérdida potencial por software propietario que evita el software libre una vez implantado el principio «dinero público, código público»: la parte de los puestos de trabajo que migran multiplicada por el ahorro neto de un puesto migrado"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益削减潜力公式",
+          "description": "“公共资金，公共代码”原则实施后自由软件所避免的专有软件潜在损失的份额：转换的工作岗位份额乘以一个已转换工作岗位的净节省"
+        },
+        "ar": {
+          "name": "صيغة إمكانية التخفيض لكسب برمجيات حرة في برمجيات مملوكة",
+          "description": "حصة الخسارة المحتملة بسبب البرمجيات المملوكة التي تتجنبها البرمجيات الحرة بعد تطبيق مبدأ «مال عام، شفرة عامة»: حصة أماكن العمل التي تتحول مضروبة في الوفر الصافي لمكان عمل متحوّل"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software loss reduction formula",
@@ -953,7 +2941,33 @@
       "assigned": [
         "free software gain for proprietary software fulfillment probability",
         "free software gain for proprietary software reduction potential"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für die Verlustreduktion des Gewinns durch freie Software bei proprietärer Software",
+          "description": "der Anteil des potenziellen Verlusts durch proprietäre Software, den freie Software vermeidet: das Reduktionspotenzial mal die Wahrscheinlichkeit, dass der öffentliche Sektor den Grundsatz befolgt, dieselbe Kette wie bei der Verlustreduktion der verglichenen Lösungen für proprietäre Software"
+        },
+        "it": {
+          "name": "formula della riduzione della perdita del guadagno da software libero per software proprietario",
+          "description": "la quota della perdita potenziale da software proprietario che il software libero evita: il potenziale di riduzione moltiplicato per la probabilità che il settore pubblico segua il principio, la stessa catena della riduzione della perdita delle soluzioni confrontate per il software proprietario"
+        },
+        "fr": {
+          "name": "formule de la réduction de la perte du gain par logiciel libre pour logiciel propriétaire",
+          "description": "la part de la perte potentielle due au logiciel propriétaire que le logiciel libre évite : le potentiel de réduction multiplié par la probabilité que le secteur public suive le principe, la même chaîne que pour la réduction de la perte des solutions comparées pour le logiciel propriétaire"
+        },
+        "es": {
+          "name": "fórmula de la reducción de la pérdida de la ganancia por software libre para software propietario",
+          "description": "la parte de la pérdida potencial por software propietario que evita el software libre: el potencial de reducción multiplicado por la probabilidad de que el sector público siga el principio, la misma cadena que la reducción de la pérdida de las soluciones comparadas para el software propietario"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益损失削减公式",
+          "description": "自由软件所避免的专有软件潜在损失的份额：削减潜力乘以公共部门遵循该原则的概率，与所比较的专有软件解决方案的损失削减为同一链条"
+        },
+        "ar": {
+          "name": "صيغة تخفيض الخسارة لكسب برمجيات حرة في برمجيات مملوكة",
+          "description": "حصة الخسارة المحتملة بسبب البرمجيات المملوكة التي تتجنبها البرمجيات الحرة: إمكانية التخفيض مضروبة في احتمال أن يتبع القطاع العام المبدأ، وهي السلسلة نفسها المستخدمة في تخفيض الخسارة لحلول البرمجيات المملوكة المقارنة"
+        }
+      }
     },
     {
       "name": "free software gain for proprietary software potential gain formula",
@@ -962,7 +2976,33 @@
       "assigned": [
         "free software gain for proprietary software loss reduction",
         "free software gain for proprietary software potential loss"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für den potenziellen Gewinn des Gewinns durch freie Software bei proprietärer Software",
+          "description": "der potenzielle Gewinn durch freie Software in Billionen EUR pro Jahr: der potenzielle Verlust durch proprietäre Software mal die Verlustreduktion, sodass der Gewinn nie größer ist als der Verlust"
+        },
+        "it": {
+          "name": "formula del guadagno potenziale del guadagno da software libero per software proprietario",
+          "description": "il guadagno potenziale del software libero in migliaia di miliardi di EUR all'anno: la perdita potenziale da software proprietario moltiplicata per la riduzione della perdita, così che il guadagno non sia mai maggiore della perdita"
+        },
+        "fr": {
+          "name": "formule du gain potentiel du gain par logiciel libre pour logiciel propriétaire",
+          "description": "le gain potentiel du logiciel libre en billions d'EUR par an : la perte potentielle due au logiciel propriétaire multipliée par la réduction de la perte, de sorte que le gain ne soit jamais supérieur à la perte"
+        },
+        "es": {
+          "name": "fórmula de la ganancia potencial de la ganancia por software libre para software propietario",
+          "description": "la ganancia potencial del software libre en billones de EUR al año: la pérdida potencial por software propietario multiplicada por la reducción de la pérdida, de modo que la ganancia nunca sea mayor que la pérdida"
+        },
+        "zh": {
+          "name": "自由软件对专有软件的增益潜在增益公式",
+          "description": "自由软件每年的潜在增益，单位为万亿 EUR：专有软件的潜在损失乘以损失削减，因此增益永远不会大于损失"
+        },
+        "ar": {
+          "name": "صيغة الكسب المحتمل لكسب برمجيات حرة في برمجيات مملوكة",
+          "description": "الكسب المحتمل للبرمجيات الحرة بالتريليون EUR سنويًا: الخسارة المحتملة بسبب البرمجيات المملوكة مضروبة في تخفيض الخسارة، بحيث لا يكون الكسب أكبر من الخسارة أبدًا"
+        }
+      }
     }
   ],
   "sources": [

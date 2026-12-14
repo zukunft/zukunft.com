@@ -363,7 +363,33 @@
       "description": "the gain of the education spending: the part of the potential loss of education that a higher and better targeted public spending on education avoids; the base phrase of the gain calculator with its lists and texts",
       "from": "gain",
       "verb": "of",
-      "to": "education spending"
+      "to": "education spending",
+      "translations": {
+        "de": {
+          "name": "Gewinn durch Ausgaben bei Bildung",
+          "description": "der Gewinn der Bildungsausgaben: der Teil des potenziellen Verlusts der Bildung, den höhere und zielgenauere öffentliche Ausgaben für Bildung vermeiden; die Basisphrase des Gewinnrechners mit seinen Listen und Texten"
+        },
+        "it": {
+          "name": "guadagno da spesa per istruzione",
+          "description": "il guadagno della spesa per l'istruzione: la parte della perdita potenziale dell'istruzione che una spesa pubblica per l'istruzione più elevata e meglio mirata evita; la frase di base del calcolatore del guadagno con i suoi elenchi e testi"
+        },
+        "fr": {
+          "name": "gain par dépenses pour éducation",
+          "description": "le gain des dépenses d'éducation : la partie de la perte potentielle de l'éducation que des dépenses publiques d'éducation plus élevées et mieux ciblées évitent ; la phrase de base du calculateur de gain avec ses listes et ses textes"
+        },
+        "es": {
+          "name": "ganancia por gasto para educación",
+          "description": "la ganancia del gasto en educación: la parte de la pérdida potencial de la educación que evita un gasto público en educación más alto y mejor focalizado; la frase base de la calculadora de ganancia con sus listas y textos"
+        },
+        "zh": {
+          "name": "支出对教育的增益",
+          "description": "教育支出的增益：更高且更有针对性的公共教育支出所避免的那部分教育潜在损失；增益计算器的基础短语，带有其列表和文本"
+        },
+        "ar": {
+          "name": "كسب إنفاق في تعليم",
+          "description": "كسب الإنفاق على التعليم: الجزء من الخسارة المحتملة للتعليم الذي يتجنبه إنفاق عام على التعليم أعلى وأفضل استهدافًا؛ العبارة الأساسية لحاسبة الكسب مع قوائمها ونصوصها"
+        }
+      }
     },
     {
       "name": "spending gain for education 2026",
@@ -371,544 +397,2480 @@
       "from": "spending gain for education",
       "verb": "kind of",
       "to": "example",
-      "view": "Calculator"
+      "view": "Calculator",
+      "translations": {
+        "de": {
+          "name": "Gewinn durch Ausgaben bei Bildung 2026",
+          "description": "die Seitenphrase des Gewinnrechners der Lösung Ausgaben der Zeile Bildung der Startseite, die die Listen und die Texte der Seite über „Gewinn durch Ausgaben bei Bildung“ findet"
+        },
+        "it": {
+          "name": "guadagno da spesa per istruzione 2026",
+          "description": "la frase della pagina del calcolatore del guadagno della soluzione spesa della riga istruzione della pagina iniziale, che trova gli elenchi e i testi della pagina tramite «guadagno da spesa per istruzione»"
+        },
+        "fr": {
+          "name": "gain par dépenses pour éducation 2026",
+          "description": "la phrase de page du calculateur de gain de la solution dépenses de la ligne éducation de la page d'accueil, qui trouve les listes et les textes de la page par « gain par dépenses pour éducation »"
+        },
+        "es": {
+          "name": "ganancia por gasto para educación 2026",
+          "description": "la frase de página de la calculadora de ganancia de la solución gasto de la fila educación de la página de inicio, que encuentra las listas y los textos de la página a través de «ganancia por gasto para educación»"
+        },
+        "zh": {
+          "name": "支出对教育的增益 2026",
+          "description": "首页教育一行的解决方案支出的增益计算器的页面短语，它通过“支出对教育的增益”查找页面的列表和文本"
+        },
+        "ar": {
+          "name": "كسب إنفاق في تعليم 2026",
+          "description": "عبارة صفحة حاسبة الكسب لحل الإنفاق في صف التعليم في الصفحة الرئيسية، التي تجد قوائم الصفحة ونصوصها عبر «كسب إنفاق في تعليم»"
+        }
+      }
     },
     {
       "name": "education gain calculator",
       "description": "the gain calculator makes the education row of the start page more precise by the gain of its solution spending",
       "from": "spending gain for education 2026",
       "verb": "refines",
-      "to": "education"
+      "to": "education",
+      "translations": {
+        "de": {
+          "name": "Rechner für den Gewinn bei Bildung",
+          "description": "der Gewinnrechner präzisiert die Zeile Bildung der Startseite durch den Gewinn ihrer Lösung Ausgaben"
+        },
+        "it": {
+          "name": "calcolatore del guadagno per istruzione",
+          "description": "il calcolatore del guadagno precisa la riga istruzione della pagina iniziale con il guadagno della sua soluzione spesa"
+        },
+        "fr": {
+          "name": "calculateur du gain pour éducation",
+          "description": "le calculateur de gain précise la ligne éducation de la page d'accueil par le gain de sa solution dépenses"
+        },
+        "es": {
+          "name": "calculadora de la ganancia para educación",
+          "description": "la calculadora de ganancia precisa la fila educación de la página de inicio mediante la ganancia de su solución gasto"
+        },
+        "zh": {
+          "name": "教育增益计算器",
+          "description": "增益计算器通过其解决方案支出的增益使首页教育一行更为精确"
+        },
+        "ar": {
+          "name": "حاسبة الكسب في تعليم",
+          "description": "تجعل حاسبة الكسب صف التعليم في الصفحة الرئيسية أكثر دقة من خلال كسب حلها الإنفاق"
+        }
+      }
     },
     {
       "name": "education gain calculator measure",
       "description": "the gain calculator explains the potential gain of the education row of the start page and not its potential loss",
       "from": "spending gain for education 2026",
       "verb": "refines",
-      "to": "potential gain"
+      "to": "potential gain",
+      "translations": {
+        "de": {
+          "name": "Messgröße des Rechners für den Gewinn bei Bildung",
+          "description": "der Gewinnrechner erklärt den potenziellen Gewinn der Zeile Bildung der Startseite und nicht ihren potenziellen Verlust"
+        },
+        "it": {
+          "name": "grandezza del calcolatore del guadagno per istruzione",
+          "description": "il calcolatore del guadagno spiega il guadagno potenziale della riga istruzione della pagina iniziale e non la sua perdita potenziale"
+        },
+        "fr": {
+          "name": "grandeur du calculateur du gain pour éducation",
+          "description": "le calculateur de gain explique le gain potentiel de la ligne éducation de la page d'accueil et non sa perte potentielle"
+        },
+        "es": {
+          "name": "magnitud de la calculadora de la ganancia para educación",
+          "description": "la calculadora de ganancia explica la ganancia potencial de la fila educación de la página de inicio y no su pérdida potencial"
+        },
+        "zh": {
+          "name": "教育增益计算器度量",
+          "description": "增益计算器解释首页教育一行的潜在增益，而不是其潜在损失"
+        },
+        "ar": {
+          "name": "مقياس حاسبة الكسب في تعليم",
+          "description": "تشرح حاسبة الكسب الكسب المحتمل لصف التعليم في الصفحة الرئيسية وليس خسارته المحتملة"
+        }
+      }
     },
     {
       "name": "spending gain for education avoidable share",
       "description": "the share of the learning poverty, and so of the potential loss of education, that can be avoided by 2030 if every low and middle income country makes the progress of the best performing countries",
       "from": "avoidable",
       "verb": "of",
-      "to": "spending gain for education"
+      "to": "spending gain for education",
+      "translations": {
+        "de": {
+          "name": "vermeidbarer Anteil des Gewinns durch Ausgaben bei Bildung",
+          "description": "der Anteil der Lernarmut und damit des potenziellen Verlusts der Bildung, der bis 2030 vermieden werden kann, wenn jedes Land mit niedrigem und mittlerem Einkommen die Fortschritte der leistungsstärksten Länder macht"
+        },
+        "it": {
+          "name": "quota evitabile del guadagno da spesa per istruzione",
+          "description": "la quota della povertà di apprendimento, e quindi della perdita potenziale dell'istruzione, che può essere evitata entro il 2030 se ogni paese a basso e medio reddito compie i progressi dei paesi con i migliori risultati"
+        },
+        "fr": {
+          "name": "quote-part évitable du gain par dépenses pour éducation",
+          "description": "la part de la pauvreté des apprentissages, et donc de la perte potentielle de l'éducation, qui peut être évitée d'ici 2030 si chaque pays à revenu faible et intermédiaire réalise les progrès des pays les plus performants"
+        },
+        "es": {
+          "name": "cuota evitable de la ganancia por gasto para educación",
+          "description": "la parte de la pobreza de aprendizajes, y por tanto de la pérdida potencial de la educación, que puede evitarse para 2030 si cada país de ingresos bajos y medianos logra el progreso de los países con mejores resultados"
+        },
+        "zh": {
+          "name": "支出对教育的增益可避免份额",
+          "description": "如果每个低收入和中等收入国家都取得表现最好国家的进步，到2030年可以避免的学习贫困份额，也即教育潜在损失的份额"
+        },
+        "ar": {
+          "name": "الحصة القابلة للتجنب لكسب إنفاق في تعليم",
+          "description": "حصة فقر التعلم، ومن ثم حصة الخسارة المحتملة للتعليم، التي يمكن تجنبها بحلول عام 2030 إذا حقق كل بلد منخفض ومتوسط الدخل تقدم البلدان الأفضل أداءً"
+        }
+      }
     },
     {
       "name": "spending gain for education funding share",
       "description": "the share of the avoidable reduction of the learning poverty that needs additional money, e.g. for teachers, classrooms and books, and that a better use of the existing education budgets cannot reach",
       "from": "funding",
       "verb": "of",
-      "to": "spending gain for education"
+      "to": "spending gain for education",
+      "translations": {
+        "de": {
+          "name": "Finanzierungsanteil des Gewinns durch Ausgaben bei Bildung",
+          "description": "der Anteil der vermeidbaren Reduktion der Lernarmut, der zusätzliches Geld braucht, z. B. für Lehrkräfte, Klassenzimmer und Bücher, und den eine bessere Nutzung der bestehenden Bildungsbudgets nicht erreichen kann"
+        },
+        "it": {
+          "name": "quota di finanziamento del guadagno da spesa per istruzione",
+          "description": "la quota della riduzione evitabile della povertà di apprendimento che richiede denaro aggiuntivo, ad es. per insegnanti, aule e libri, e che un uso migliore dei bilanci esistenti per l'istruzione non può raggiungere"
+        },
+        "fr": {
+          "name": "quote-part de financement du gain par dépenses pour éducation",
+          "description": "la part de la réduction évitable de la pauvreté des apprentissages qui nécessite de l'argent supplémentaire, p. ex. pour les enseignants, les salles de classe et les livres, et qu'une meilleure utilisation des budgets d'éducation existants ne peut pas atteindre"
+        },
+        "es": {
+          "name": "cuota de financiamiento de la ganancia por gasto para educación",
+          "description": "la parte de la reducción evitable de la pobreza de aprendizajes que necesita dinero adicional, p. ej. para docentes, aulas y libros, y que un mejor uso de los presupuestos educativos existentes no puede alcanzar"
+        },
+        "zh": {
+          "name": "支出对教育的增益资金需求份额",
+          "description": "学习贫困可避免的减少中需要额外资金（例如用于教师、教室和书籍）、且无法通过更好地利用现有教育预算实现的份额"
+        },
+        "ar": {
+          "name": "حصة التمويل لكسب إنفاق في تعليم",
+          "description": "حصة التخفيض القابل للتجنب لفقر التعلم التي تحتاج إلى أموال إضافية، مثلًا للمعلمين والفصول الدراسية والكتب، والتي لا يمكن أن يبلغها استخدام أفضل لميزانيات التعليم القائمة"
+        }
+      }
     },
     {
       "name": "spending gain for education fulfillment probability",
       "description": "the probability that the public spending on education rises to the needed level and goes to cost-effective approaches in every low and middle income country",
       "from": "fulfillment probability",
       "verb": "of",
-      "to": "spending gain for education"
+      "to": "spending gain for education",
+      "translations": {
+        "de": {
+          "name": "Erfüllungswahrscheinlichkeit des Gewinns durch Ausgaben bei Bildung",
+          "description": "die Wahrscheinlichkeit, dass die öffentlichen Ausgaben für Bildung in jedem Land mit niedrigem und mittlerem Einkommen auf das nötige Niveau steigen und in kosteneffektive Ansätze fließen"
+        },
+        "it": {
+          "name": "probabilità di realizzazione del guadagno da spesa per istruzione",
+          "description": "la probabilità che la spesa pubblica per l'istruzione salga al livello necessario e vada ad approcci efficaci in termini di costi in ogni paese a basso e medio reddito"
+        },
+        "fr": {
+          "name": "probabilité de réalisation du gain par dépenses pour éducation",
+          "description": "la probabilité que les dépenses publiques d'éducation atteignent le niveau nécessaire et aillent à des approches d'un bon rapport coût-efficacité dans chaque pays à revenu faible et intermédiaire"
+        },
+        "es": {
+          "name": "probabilidad de realización de la ganancia por gasto para educación",
+          "description": "la probabilidad de que el gasto público en educación suba al nivel necesario y se destine a enfoques costo-efectivos en cada país de ingresos bajos y medianos"
+        },
+        "zh": {
+          "name": "支出对教育的增益实现概率",
+          "description": "每个低收入和中等收入国家的公共教育支出都提高到所需水平并用于具有成本效益的方法的概率"
+        },
+        "ar": {
+          "name": "احتمال التحقيق لكسب إنفاق في تعليم",
+          "description": "احتمال أن يرتفع الإنفاق العام على التعليم إلى المستوى المطلوب وأن يذهب إلى نُهج فعالة من حيث التكلفة في كل بلد منخفض ومتوسط الدخل"
+        }
+      }
     },
     {
       "name": "spending gain for education reduction potential",
       "description": "the share of the potential loss of education that the education spending avoids once it is in place everywhere: the avoidable share times the funding share",
       "from": "reduction potential",
       "verb": "of",
-      "to": "spending gain for education"
+      "to": "spending gain for education",
+      "translations": {
+        "de": {
+          "name": "Reduktionspotenzial des Gewinns durch Ausgaben bei Bildung",
+          "description": "der Anteil des potenziellen Verlusts der Bildung, den die Bildungsausgaben vermeiden, sobald sie überall eingeführt sind: der vermeidbare Anteil mal der Finanzierungsanteil"
+        },
+        "it": {
+          "name": "potenziale di riduzione del guadagno da spesa per istruzione",
+          "description": "la quota della perdita potenziale dell'istruzione che la spesa per l'istruzione evita una volta in vigore ovunque: la quota evitabile moltiplicata per la quota di finanziamento"
+        },
+        "fr": {
+          "name": "potentiel de réduction du gain par dépenses pour éducation",
+          "description": "la part de la perte potentielle de l'éducation que les dépenses d'éducation évitent une fois qu'elles sont en place partout : la part évitable multipliée par la part de financement"
+        },
+        "es": {
+          "name": "potencial de reducción de la ganancia por gasto para educación",
+          "description": "la parte de la pérdida potencial de la educación que evita el gasto en educación una vez implantado en todas partes: la parte evitable multiplicada por la parte de financiamiento"
+        },
+        "zh": {
+          "name": "支出对教育的增益削减潜力",
+          "description": "教育支出在各地实施后所避免的教育潜在损失的份额：可避免份额乘以资金需求份额"
+        },
+        "ar": {
+          "name": "إمكانية التخفيض لكسب إنفاق في تعليم",
+          "description": "حصة الخسارة المحتملة للتعليم التي يتجنبها الإنفاق على التعليم بعد تطبيقه في كل مكان: الحصة القابلة للتجنب مضروبة في حصة التمويل"
+        }
+      }
     },
     {
       "name": "spending gain for education loss reduction",
       "description": "the share of the potential loss of education that the education spending avoids: the reduction potential times the fulfillment probability",
       "from": "loss reduction",
       "verb": "of",
-      "to": "spending gain for education"
+      "to": "spending gain for education",
+      "translations": {
+        "de": {
+          "name": "Verlustreduktion des Gewinns durch Ausgaben bei Bildung",
+          "description": "der Anteil des potenziellen Verlusts der Bildung, den die Bildungsausgaben vermeiden: das Reduktionspotenzial mal die Erfüllungswahrscheinlichkeit"
+        },
+        "it": {
+          "name": "riduzione della perdita del guadagno da spesa per istruzione",
+          "description": "la quota della perdita potenziale dell'istruzione che la spesa per l'istruzione evita: il potenziale di riduzione moltiplicato per la probabilità di realizzazione"
+        },
+        "fr": {
+          "name": "réduction de la perte du gain par dépenses pour éducation",
+          "description": "la part de la perte potentielle de l'éducation que les dépenses d'éducation évitent : le potentiel de réduction multiplié par la probabilité de réalisation"
+        },
+        "es": {
+          "name": "reducción de la pérdida de la ganancia por gasto para educación",
+          "description": "la parte de la pérdida potencial de la educación que evita el gasto en educación: el potencial de reducción multiplicado por la probabilidad de realización"
+        },
+        "zh": {
+          "name": "支出对教育的增益损失削减",
+          "description": "教育支出所避免的教育潜在损失的份额：削减潜力乘以实现概率"
+        },
+        "ar": {
+          "name": "تخفيض الخسارة لكسب إنفاق في تعليم",
+          "description": "حصة الخسارة المحتملة للتعليم التي يتجنبها الإنفاق على التعليم: إمكانية التخفيض مضروبة في احتمال التحقيق"
+        }
+      }
     },
     {
       "name": "spending gain for education potential loss",
       "description": "the potential loss of education per year of the start page table, the loss that the education spending reduces",
       "from": "potential loss",
       "verb": "of",
-      "to": "spending gain for education"
+      "to": "spending gain for education",
+      "translations": {
+        "de": {
+          "name": "potenzieller Verlust des Gewinns durch Ausgaben bei Bildung",
+          "description": "der potenzielle Verlust der Bildung pro Jahr aus der Tabelle der Startseite, der Verlust, den die Bildungsausgaben verringern"
+        },
+        "it": {
+          "name": "perdita potenziale del guadagno da spesa per istruzione",
+          "description": "la perdita potenziale dell'istruzione all'anno della tabella della pagina iniziale, la perdita che la spesa per l'istruzione riduce"
+        },
+        "fr": {
+          "name": "perte potentielle du gain par dépenses pour éducation",
+          "description": "la perte potentielle de l'éducation par an du tableau de la page d'accueil, la perte que les dépenses d'éducation réduisent"
+        },
+        "es": {
+          "name": "pérdida potencial de la ganancia por gasto para educación",
+          "description": "la pérdida potencial de la educación al año de la tabla de la página de inicio, la pérdida que reduce el gasto en educación"
+        },
+        "zh": {
+          "name": "支出对教育的增益潜在损失",
+          "description": "首页表格中教育每年的潜在损失，即教育支出所减少的损失"
+        },
+        "ar": {
+          "name": "الخسارة المحتملة لكسب إنفاق في تعليم",
+          "description": "الخسارة المحتملة للتعليم سنويًا في جدول الصفحة الرئيسية، وهي الخسارة التي يخفضها الإنفاق على التعليم"
+        }
+      }
     },
     {
       "name": "spending gain for education potential gain",
       "description": "the potential gain of the education spending per year: the potential loss of education times the loss reduction",
       "from": "potential gain",
       "verb": "of",
-      "to": "spending gain for education"
+      "to": "spending gain for education",
+      "translations": {
+        "de": {
+          "name": "potenzieller Gewinn des Gewinns durch Ausgaben bei Bildung",
+          "description": "der potenzielle Gewinn der Bildungsausgaben pro Jahr: der potenzielle Verlust der Bildung mal die Verlustreduktion"
+        },
+        "it": {
+          "name": "guadagno potenziale del guadagno da spesa per istruzione",
+          "description": "il guadagno potenziale della spesa per l'istruzione all'anno: la perdita potenziale dell'istruzione moltiplicata per la riduzione della perdita"
+        },
+        "fr": {
+          "name": "gain potentiel du gain par dépenses pour éducation",
+          "description": "le gain potentiel des dépenses d'éducation par an : la perte potentielle de l'éducation multipliée par la réduction de la perte"
+        },
+        "es": {
+          "name": "ganancia potencial de la ganancia por gasto para educación",
+          "description": "la ganancia potencial del gasto en educación al año: la pérdida potencial de la educación multiplicada por la reducción de la pérdida"
+        },
+        "zh": {
+          "name": "支出对教育的增益潜在增益",
+          "description": "教育支出每年的潜在增益：教育的潜在损失乘以损失削减"
+        },
+        "ar": {
+          "name": "الكسب المحتمل لكسب إنفاق في تعليم",
+          "description": "الكسب المحتمل للإنفاق على التعليم سنويًا: الخسارة المحتملة للتعليم مضروبة في تخفيض الخسارة"
+        }
+      }
     },
     {
       "name": "spending gain for education field avoidable share",
       "from": "spending gain for education avoidable share",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld vermeidbarer Anteil des Gewinns durch Ausgaben bei Bildung"
+        },
+        "it": {
+          "name": "campo quota evitabile del guadagno da spesa per istruzione"
+        },
+        "fr": {
+          "name": "champ quote-part évitable du gain par dépenses pour éducation"
+        },
+        "es": {
+          "name": "campo cuota evitable de la ganancia por gasto para educación"
+        },
+        "zh": {
+          "name": "支出对教育的增益可避免份额字段"
+        },
+        "ar": {
+          "name": "حقل الحصة القابلة للتجنب لكسب إنفاق في تعليم"
+        }
+      }
     },
     {
       "name": "spending gain for education field funding share",
       "from": "spending gain for education funding share",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Finanzierungsanteil des Gewinns durch Ausgaben bei Bildung"
+        },
+        "it": {
+          "name": "campo quota di finanziamento del guadagno da spesa per istruzione"
+        },
+        "fr": {
+          "name": "champ quote-part de financement du gain par dépenses pour éducation"
+        },
+        "es": {
+          "name": "campo cuota de financiamiento de la ganancia por gasto para educación"
+        },
+        "zh": {
+          "name": "支出对教育的增益资金需求份额字段"
+        },
+        "ar": {
+          "name": "حقل حصة التمويل لكسب إنفاق في تعليم"
+        }
+      }
     },
     {
       "name": "spending gain for education field fulfillment probability",
       "from": "spending gain for education fulfillment probability",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Erfüllungswahrscheinlichkeit des Gewinns durch Ausgaben bei Bildung"
+        },
+        "it": {
+          "name": "campo probabilità di realizzazione del guadagno da spesa per istruzione"
+        },
+        "fr": {
+          "name": "champ probabilité de réalisation du gain par dépenses pour éducation"
+        },
+        "es": {
+          "name": "campo probabilidad de realización de la ganancia por gasto para educación"
+        },
+        "zh": {
+          "name": "支出对教育的增益实现概率字段"
+        },
+        "ar": {
+          "name": "حقل احتمال التحقيق لكسب إنفاق في تعليم"
+        }
+      }
     },
     {
       "name": "spending gain for education field potential loss",
       "from": "spending gain for education potential loss",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld potenzieller Verlust des Gewinns durch Ausgaben bei Bildung"
+        },
+        "it": {
+          "name": "campo perdita potenziale del guadagno da spesa per istruzione"
+        },
+        "fr": {
+          "name": "champ perte potentielle du gain par dépenses pour éducation"
+        },
+        "es": {
+          "name": "campo pérdida potencial de la ganancia por gasto para educación"
+        },
+        "zh": {
+          "name": "支出对教育的增益潜在损失字段"
+        },
+        "ar": {
+          "name": "حقل الخسارة المحتملة لكسب إنفاق في تعليم"
+        }
+      }
     },
     {
       "name": "spending gain for education label",
       "description": "Gain of a higher and better targeted education spending",
       "from": "spending gain for education",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung des Gewinns durch Ausgaben bei Bildung",
+          "description": "Gewinn durch höhere und zielgenauere Bildungsausgaben"
+        },
+        "it": {
+          "name": "etichetta del guadagno da spesa per istruzione",
+          "description": "Guadagno di una spesa per l'istruzione più elevata e meglio mirata"
+        },
+        "fr": {
+          "name": "libellé du gain par dépenses pour éducation",
+          "description": "Gain de dépenses d'éducation plus élevées et mieux ciblées"
+        },
+        "es": {
+          "name": "etiqueta de la ganancia por gasto para educación",
+          "description": "Ganancia de un gasto en educación más alto y mejor focalizado"
+        },
+        "zh": {
+          "name": "支出对教育的增益标签",
+          "description": "更高且更有针对性的教育支出的增益"
+        },
+        "ar": {
+          "name": "تسمية كسب إنفاق في تعليم",
+          "description": "كسب إنفاق على التعليم أعلى وأفضل استهدافًا"
+        }
+      }
     },
     {
       "name": "spending gain for education hint",
       "description": "How much of the yearly loss of the learning poverty does a higher and better targeted education spending avoid? Set the three drivers of the loss reduction; the default reproduces the gain of the start page.",
       "from": "spending gain for education",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis des Gewinns durch Ausgaben bei Bildung",
+          "description": "Wie viel des jährlichen Verlusts durch die Lernarmut vermeiden höhere und zielgenauere Bildungsausgaben? Stellen Sie die drei Treiber der Verlustreduktion ein; die Voreinstellung gibt den Gewinn der Startseite wieder."
+        },
+        "it": {
+          "name": "suggerimento del guadagno da spesa per istruzione",
+          "description": "Quanta parte della perdita annua dovuta alla povertà di apprendimento evita una spesa per l'istruzione più elevata e meglio mirata? Imposti i tre fattori della riduzione della perdita; il valore predefinito riproduce il guadagno della pagina iniziale."
+        },
+        "fr": {
+          "name": "indication du gain par dépenses pour éducation",
+          "description": "Quelle part de la perte annuelle due à la pauvreté des apprentissages des dépenses d'éducation plus élevées et mieux ciblées évitent-elles ? Réglez les trois facteurs de la réduction de la perte ; la valeur par défaut reproduit le gain de la page d'accueil."
+        },
+        "es": {
+          "name": "indicación de la ganancia por gasto para educación",
+          "description": "¿Cuánto de la pérdida anual por la pobreza de aprendizajes evita un gasto en educación más alto y mejor focalizado? Ajuste los tres factores de la reducción de la pérdida; el valor predeterminado reproduce la ganancia de la página de inicio."
+        },
+        "zh": {
+          "name": "支出对教育的增益提示",
+          "description": "更高且更有针对性的教育支出能避免每年因学习贫困造成的损失中的多少？请设置损失削减的三个驱动因素；默认值再现首页的增益。"
+        },
+        "ar": {
+          "name": "تلميح كسب إنفاق في تعليم",
+          "description": "ما مقدار الخسارة السنوية الناجمة عن فقر التعلم الذي يتجنبه إنفاق على التعليم أعلى وأفضل استهدافًا؟ اضبط المحركات الثلاثة لتخفيض الخسارة؛ وتعيد القيمة الافتراضية إنتاج كسب الصفحة الرئيسية."
+        }
+      }
     },
     {
       "name": "spending gain for education more",
       "description": "The start page counts the potential loss of education at about 0.5 % of the world GDP, 0.55 trillion EUR per year: the earnings lost because children cannot read and understand a simple text at the age of ten. Its solution is a higher and better targeted public spending on education. This page builds the share of the loss that the solution avoids from three drivers. The World Bank target is to cut the learning poverty by at least half by 2030; even if every country made the progress of the top performers, the rate would fall from 53 % in 2015 only to 27 % in 2030 {source:Azevedo et al. (2021) Will every child be able to read by 2030}. A part of this reduction needs more money, because low and lower-middle income countries lack about USD 97 billion per year to reach their national education targets {source:UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks}; the other part comes from a better use of the existing budgets, e.g. by the smart buys that support teachers and parents {source:Akyeampong et al. 2023}. And the money has to arrive in every country. Set the drivers with the sliders; the result is the potential gain in trillion EUR per year.",
       "from": "spending gain for education",
       "verb": "has a",
-      "to": "calculator more"
+      "to": "calculator more",
+      "translations": {
+        "de": {
+          "name": "Mehr zum Gewinn durch Ausgaben bei Bildung",
+          "description": "Die Startseite beziffert den potenziellen Verlust der Bildung auf etwa 0,5 % des Welt-BIP, 0,55 Billionen EUR pro Jahr: die Einkommen, die verloren gehen, weil Kinder im Alter von zehn Jahren einen einfachen Text nicht lesen und verstehen können. Ihre Lösung sind höhere und zielgenauere öffentliche Ausgaben für Bildung. Diese Seite bildet den Anteil des Verlusts, den die Lösung vermeidet, aus drei Treibern. Das Ziel der Weltbank ist, die Lernarmut bis 2030 mindestens zu halbieren; selbst wenn jedes Land die Fortschritte der Spitzenreiter machte, fiele die Rate nur von 53 % im Jahr 2015 auf 27 % im Jahr 2030 {source:Azevedo et al. (2021) Will every child be able to read by 2030}. Ein Teil dieser Reduktion braucht mehr Geld, weil den Ländern mit niedrigem und niedrigerem mittlerem Einkommen etwa 97 Milliarden USD pro Jahr fehlen, um ihre nationalen Bildungsziele zu erreichen {source:UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks}; der andere Teil kommt aus einer besseren Nutzung der bestehenden Budgets, z. B. durch die kosteneffektiven „Smart Buys“, die Lehrkräfte und Eltern unterstützen {source:Akyeampong et al. 2023}. Und das Geld muss in jedem Land ankommen. Stellen Sie die Treiber mit den Schiebereglern ein; das Ergebnis ist der potenzielle Gewinn in Billionen EUR pro Jahr."
+        },
+        "it": {
+          "name": "approfondimento sul guadagno da spesa per istruzione",
+          "description": "La pagina iniziale stima la perdita potenziale dell'istruzione in circa lo 0,5 % del PIL mondiale, 0,55 migliaia di miliardi di EUR all'anno: i redditi persi perché i bambini a dieci anni non sanno leggere e comprendere un testo semplice. La sua soluzione è una spesa pubblica per l'istruzione più elevata e meglio mirata. Questa pagina costruisce la quota della perdita che la soluzione evita a partire da tre fattori. L'obiettivo della Banca Mondiale è almeno dimezzare la povertà di apprendimento entro il 2030; anche se ogni paese facesse i progressi dei migliori, il tasso scenderebbe solo dal 53 % del 2015 al 27 % del 2030 {source:Azevedo et al. (2021) Will every child be able to read by 2030}. Una parte di questa riduzione richiede più denaro, perché ai paesi a basso reddito e a reddito medio-basso mancano circa 97 miliardi di USD all'anno per raggiungere i loro obiettivi nazionali di istruzione {source:UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks}; l'altra parte deriva da un uso migliore dei bilanci esistenti, ad es. con gli «smart buys» che sostengono insegnanti e genitori {source:Akyeampong et al. 2023}. E il denaro deve arrivare in ogni paese. Imposti i fattori con i cursori; il risultato è il guadagno potenziale in migliaia di miliardi di EUR all'anno."
+        },
+        "fr": {
+          "name": "en savoir plus sur le gain par dépenses pour éducation",
+          "description": "La page d'accueil évalue la perte potentielle de l'éducation à environ 0,5 % du PIB mondial, soit 0,55 billion d'EUR par an : les revenus perdus parce que des enfants ne savent pas lire et comprendre un texte simple à l'âge de dix ans. Sa solution consiste en des dépenses publiques d'éducation plus élevées et mieux ciblées. Cette page construit la part de la perte que la solution évite à partir de trois facteurs. L'objectif de la Banque mondiale est de réduire au moins de moitié la pauvreté des apprentissages d'ici 2030 ; même si chaque pays faisait les progrès des plus performants, le taux ne baisserait que de 53 % en 2015 à 27 % en 2030 {source:Azevedo et al. (2021) Will every child be able to read by 2030}. Une partie de cette réduction nécessite plus d'argent, car il manque aux pays à faible revenu et à revenu intermédiaire de la tranche inférieure environ 97 milliards d'USD par an pour atteindre leurs objectifs nationaux d'éducation {source:UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks} ; l'autre partie vient d'une meilleure utilisation des budgets existants, p. ex. par les « smart buys » qui soutiennent les enseignants et les parents {source:Akyeampong et al. 2023}. Et l'argent doit arriver dans chaque pays. Réglez les facteurs avec les curseurs ; le résultat est le gain potentiel en billions d'EUR par an."
+        },
+        "es": {
+          "name": "más sobre la ganancia por gasto para educación",
+          "description": "La página de inicio cifra la pérdida potencial de la educación en alrededor del 0,5 % del PIB mundial, 0,55 billones de EUR al año: los ingresos perdidos porque los niños no pueden leer y comprender un texto sencillo a los diez años. Su solución es un gasto público en educación más alto y mejor focalizado. Esta página construye la parte de la pérdida que la solución evita a partir de tres factores. La meta del Banco Mundial es reducir al menos a la mitad la pobreza de aprendizajes para 2030; aunque cada país hiciera el progreso de los mejores, la tasa solo bajaría del 53 % en 2015 al 27 % en 2030 {source:Azevedo et al. (2021) Will every child be able to read by 2030}. Una parte de esta reducción necesita más dinero, porque a los países de ingresos bajos y medianos bajos les faltan unos 97 mil millones de USD al año para alcanzar sus metas educativas nacionales {source:UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks}; la otra parte proviene de un mejor uso de los presupuestos existentes, p. ej. mediante las «smart buys» que apoyan a docentes y padres {source:Akyeampong et al. 2023}. Y el dinero tiene que llegar a todos los países. Ajuste los factores con los controles deslizantes; el resultado es la ganancia potencial en billones de EUR al año."
+        },
+        "zh": {
+          "name": "支出对教育的增益详情",
+          "description": "首页将教育的潜在损失估计为世界国内生产总值的约0.5%，即每年0.55万亿 EUR：因儿童在十岁时无法阅读并理解一篇简单文本而损失的收入。其解决方案是更高且更有针对性的公共教育支出。本页由三个驱动因素构建该解决方案所避免的损失份额。世界银行的目标是到2030年将学习贫困至少减半；即使每个国家都取得表现最佳者的进步，该比率也只会从2015年的53%降至2030年的27%{source:Azevedo et al. (2021) Will every child be able to read by 2030}。这一减少的一部分需要更多资金，因为低收入和中低收入国家每年缺少约970亿 USD来实现其国家教育目标{source:UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks}；另一部分来自更好地利用现有预算，例如通过支持教师和家长的“明智投资”（smart buys）{source:Akyeampong et al. 2023}。而且资金必须到达每个国家。请用滑块设置驱动因素；结果为以万亿 EUR/年计的潜在增益。"
+        },
+        "ar": {
+          "name": "المزيد عن كسب إنفاق في تعليم",
+          "description": "تقدّر الصفحة الرئيسية الخسارة المحتملة للتعليم بنحو 0.5 % من الناتج المحلي الإجمالي العالمي، أي 0.55 تريليون EUR سنويًا: الدخل الضائع لأن الأطفال لا يستطيعون قراءة نص بسيط وفهمه في سن العاشرة. وحلها إنفاق عام على التعليم أعلى وأفضل استهدافًا. تبني هذه الصفحة حصة الخسارة التي يتجنبها الحل من ثلاثة محركات. هدف البنك الدولي هو خفض فقر التعلم إلى النصف على الأقل بحلول عام 2030؛ وحتى لو حقق كل بلد تقدم البلدان الأفضل أداءً، لما انخفض المعدل إلا من 53 % في عام 2015 إلى 27 % في عام 2030 {source:Azevedo et al. (2021) Will every child be able to read by 2030}. ويحتاج جزء من هذا التخفيض إلى مزيد من المال، لأن البلدان المنخفضة الدخل والشريحة الدنيا من البلدان المتوسطة الدخل تفتقر إلى نحو 97 مليار USD سنويًا لبلوغ أهدافها الوطنية في التعليم {source:UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks}؛ ويأتي الجزء الآخر من استخدام أفضل للميزانيات القائمة، مثلًا عبر «الاستثمارات الذكية» (smart buys) التي تدعم المعلمين والآباء {source:Akyeampong et al. 2023}. ويجب أن يصل المال إلى كل بلد. اضبط المحركات بالمنزلقات؛ والنتيجة هي الكسب المحتمل بتريليون EUR سنويًا."
+        }
+      }
     },
     {
       "name": "spending gain for education sources",
       "description": "{source:Azevedo et al. (2021) Will every child be able to read by 2030}{source:UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks}{source:Akyeampong et al. 2023}{source:IMF World Economic Outlook 2024}",
       "from": "spending gain for education",
       "verb": "has a",
-      "to": "calculator sources"
+      "to": "calculator sources",
+      "translations": {
+        "de": {
+          "name": "Quellen des Gewinns durch Ausgaben bei Bildung",
+          "description": "{source:Azevedo et al. (2021) Will every child be able to read by 2030}{source:UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks}{source:Akyeampong et al. 2023}{source:IWF-Weltwirtschaftsausblick 2024}"
+        },
+        "it": {
+          "name": "fonti del guadagno da spesa per istruzione",
+          "description": "{source:Azevedo et al. (2021) Will every child be able to read by 2030}{source:UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks}{source:Akyeampong et al. 2023}{source:FMI Prospettive dell'economia mondiale 2024}"
+        },
+        "fr": {
+          "name": "sources du gain par dépenses pour éducation",
+          "description": "{source:Azevedo et al. (2021) Will every child be able to read by 2030}{source:UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks}{source:Akyeampong et al. 2023}{source:FMI Perspectives de l'économie mondiale 2024}"
+        },
+        "es": {
+          "name": "fuentes de la ganancia por gasto para educación",
+          "description": "{source:Azevedo et al. (2021) Will every child be able to read by 2030}{source:UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks}{source:Akyeampong et al. 2023}{source:FMI Perspectivas de la economía mundial 2024}"
+        },
+        "zh": {
+          "name": "支出对教育的增益来源",
+          "description": "{source:Azevedo et al. (2021) Will every child be able to read by 2030}{source:UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks}{source:Akyeampong et al. 2023}{source:国际货币基金组织《世界经济展望》2024}"
+        },
+        "ar": {
+          "name": "مصادر كسب إنفاق في تعليم",
+          "description": "{source:Azevedo et al. (2021) Will every child be able to read by 2030}{source:UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks}{source:Akyeampong et al. 2023}{source:صندوق النقد الدولي - آفاق الاقتصاد العالمي 2024}"
+        }
+      }
     },
     {
       "name": "spending gain for education inputs",
       "from": "spending gain for education",
       "verb": "has a",
-      "to": "calculator input"
+      "to": "calculator input",
+      "translations": {
+        "de": {
+          "name": "Eingaben des Gewinns durch Ausgaben bei Bildung"
+        },
+        "it": {
+          "name": "input del guadagno da spesa per istruzione"
+        },
+        "fr": {
+          "name": "saisies du gain par dépenses pour éducation"
+        },
+        "es": {
+          "name": "entradas de la ganancia por gasto para educación"
+        },
+        "zh": {
+          "name": "支出对教育的增益输入项"
+        },
+        "ar": {
+          "name": "مدخلات كسب إنفاق في تعليم"
+        }
+      }
     },
     {
       "name": "spending gain for education inputs label",
       "description": "Drivers of the loss reduction",
       "from": "spending gain for education inputs",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingaben des Gewinns durch Ausgaben bei Bildung",
+          "description": "Treiber der Verlustreduktion"
+        },
+        "it": {
+          "name": "etichetta degli input del guadagno da spesa per istruzione",
+          "description": "Fattori della riduzione della perdita"
+        },
+        "fr": {
+          "name": "libellé des saisies du gain par dépenses pour éducation",
+          "description": "Facteurs de la réduction de la perte"
+        },
+        "es": {
+          "name": "etiqueta de las entradas de la ganancia por gasto para educación",
+          "description": "Factores de la reducción de la pérdida"
+        },
+        "zh": {
+          "name": "支出对教育的增益输入项标签",
+          "description": "损失削减的驱动因素"
+        },
+        "ar": {
+          "name": "تسمية مدخلات كسب إنفاق في تعليم",
+          "description": "محركات تخفيض الخسارة"
+        }
+      }
     },
     {
       "name": "spending gain for education input avoidable share",
       "from": "spending gain for education inputs",
       "verb": "has a",
-      "to": "spending gain for education avoidable share"
+      "to": "spending gain for education avoidable share",
+      "translations": {
+        "de": {
+          "name": "Eingabe vermeidbarer Anteil des Gewinns durch Ausgaben bei Bildung"
+        },
+        "it": {
+          "name": "input quota evitabile del guadagno da spesa per istruzione"
+        },
+        "fr": {
+          "name": "saisie quote-part évitable du gain par dépenses pour éducation"
+        },
+        "es": {
+          "name": "entrada cuota evitable de la ganancia por gasto para educación"
+        },
+        "zh": {
+          "name": "支出对教育的增益可避免份额输入项"
+        },
+        "ar": {
+          "name": "مدخل الحصة القابلة للتجنب لكسب إنفاق في تعليم"
+        }
+      }
     },
     {
       "name": "spending gain for education input avoidable share label",
       "description": "Avoidable share of the learning poverty",
       "from": "spending gain for education input avoidable share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe vermeidbarer Anteil des Gewinns durch Ausgaben bei Bildung",
+          "description": "Vermeidbarer Anteil der Lernarmut"
+        },
+        "it": {
+          "name": "etichetta dell'input quota evitabile del guadagno da spesa per istruzione",
+          "description": "Quota evitabile della povertà di apprendimento"
+        },
+        "fr": {
+          "name": "libellé de la saisie quote-part évitable du gain par dépenses pour éducation",
+          "description": "Part évitable de la pauvreté des apprentissages"
+        },
+        "es": {
+          "name": "etiqueta de la entrada cuota evitable de la ganancia por gasto para educación",
+          "description": "Parte evitable de la pobreza de aprendizajes"
+        },
+        "zh": {
+          "name": "支出对教育的增益可避免份额输入项标签",
+          "description": "学习贫困中可避免的份额"
+        },
+        "ar": {
+          "name": "تسمية مدخل الحصة القابلة للتجنب لكسب إنفاق في تعليم",
+          "description": "الحصة القابلة للتجنب من فقر التعلم"
+        }
+      }
     },
     {
       "name": "spending gain for education input avoidable share hint",
       "description": "Share of the learning poverty, and so of its loss, that can be avoided by 2030: the World Bank target is to cut it by at least half; if every country reduced it like the top performers of 2000 to 2015, it would fall from 53 % to 27 %, a cut of about one half {source:Azevedo et al. (2021) Will every child be able to read by 2030}",
       "from": "spending gain for education input avoidable share",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe vermeidbarer Anteil des Gewinns durch Ausgaben bei Bildung",
+          "description": "Anteil der Lernarmut und damit ihres Verlusts, der bis 2030 vermieden werden kann: Das Ziel der Weltbank ist, sie mindestens zu halbieren; würde jedes Land sie wie die Spitzenreiter von 2000 bis 2015 verringern, fiele sie von 53 % auf 27 %, eine Senkung um etwa die Hälfte {source:Azevedo et al. (2021) Will every child be able to read by 2030}"
+        },
+        "it": {
+          "name": "suggerimento dell'input quota evitabile del guadagno da spesa per istruzione",
+          "description": "Quota della povertà di apprendimento, e quindi della sua perdita, che può essere evitata entro il 2030: l'obiettivo della Banca Mondiale è almeno dimezzarla; se ogni paese la riducesse come i migliori del periodo dal 2000 al 2015, scenderebbe dal 53 % al 27 %, un taglio di circa la metà {source:Azevedo et al. (2021) Will every child be able to read by 2030}"
+        },
+        "fr": {
+          "name": "indication de la saisie quote-part évitable du gain par dépenses pour éducation",
+          "description": "Part de la pauvreté des apprentissages, et donc de sa perte, qui peut être évitée d'ici 2030 : l'objectif de la Banque mondiale est de la réduire au moins de moitié ; si chaque pays la réduisait comme les plus performants de 2000 à 2015, elle baisserait de 53 % à 27 %, soit une réduction d'environ la moitié {source:Azevedo et al. (2021) Will every child be able to read by 2030}"
+        },
+        "es": {
+          "name": "indicación de la entrada cuota evitable de la ganancia por gasto para educación",
+          "description": "Parte de la pobreza de aprendizajes, y por tanto de su pérdida, que puede evitarse para 2030: la meta del Banco Mundial es reducirla al menos a la mitad; si cada país la redujera como los mejores de 2000 a 2015, bajaría del 53 % al 27 %, un recorte de alrededor de la mitad {source:Azevedo et al. (2021) Will every child be able to read by 2030}"
+        },
+        "zh": {
+          "name": "支出对教育的增益可避免份额输入项提示",
+          "description": "到2030年可以避免的学习贫困份额，也即其损失的份额：世界银行的目标是将其至少减半；如果每个国家都像2000年至2015年表现最佳者那样减少学习贫困，它将从53%降至27%，即减少约一半{source:Azevedo et al. (2021) Will every child be able to read by 2030}"
+        },
+        "ar": {
+          "name": "تلميح مدخل الحصة القابلة للتجنب لكسب إنفاق في تعليم",
+          "description": "حصة فقر التعلم، ومن ثم حصة خسارته، التي يمكن تجنبها بحلول عام 2030: هدف البنك الدولي هو خفضه إلى النصف على الأقل؛ ولو خفضه كل بلد كما فعلت البلدان الأفضل أداءً بين عامي 2000 و2015 لانخفض من 53 % إلى 27 %، أي خفض بنحو النصف {source:Azevedo et al. (2021) Will every child be able to read by 2030}"
+        }
+      }
     },
     {
       "name": "spending gain for education input avoidable share slider",
       "from": "spending gain for education input avoidable share",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe vermeidbarer Anteil des Gewinns durch Ausgaben bei Bildung"
+        },
+        "it": {
+          "name": "cursore dell'input quota evitabile del guadagno da spesa per istruzione"
+        },
+        "fr": {
+          "name": "curseur de la saisie quote-part évitable du gain par dépenses pour éducation"
+        },
+        "es": {
+          "name": "control deslizante de la entrada cuota evitable de la ganancia por gasto para educación"
+        },
+        "zh": {
+          "name": "支出对教育的增益可避免份额输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل الحصة القابلة للتجنب لكسب إنفاق في تعليم"
+        }
+      }
     },
     {
       "name": "spending gain for education input funding share",
       "from": "spending gain for education inputs",
       "verb": "has a",
-      "to": "spending gain for education funding share"
+      "to": "spending gain for education funding share",
+      "translations": {
+        "de": {
+          "name": "Eingabe Finanzierungsanteil des Gewinns durch Ausgaben bei Bildung"
+        },
+        "it": {
+          "name": "input quota di finanziamento del guadagno da spesa per istruzione"
+        },
+        "fr": {
+          "name": "saisie quote-part de financement du gain par dépenses pour éducation"
+        },
+        "es": {
+          "name": "entrada cuota de financiamiento de la ganancia por gasto para educación"
+        },
+        "zh": {
+          "name": "支出对教育的增益资金需求份额输入项"
+        },
+        "ar": {
+          "name": "مدخل حصة التمويل لكسب إنفاق في تعليم"
+        }
+      }
     },
     {
       "name": "spending gain for education input funding share label",
       "description": "Share that needs additional money",
       "from": "spending gain for education input funding share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Finanzierungsanteil des Gewinns durch Ausgaben bei Bildung",
+          "description": "Anteil, der zusätzliches Geld braucht"
+        },
+        "it": {
+          "name": "etichetta dell'input quota di finanziamento del guadagno da spesa per istruzione",
+          "description": "Quota che richiede denaro aggiuntivo"
+        },
+        "fr": {
+          "name": "libellé de la saisie quote-part de financement du gain par dépenses pour éducation",
+          "description": "Part qui nécessite de l'argent supplémentaire"
+        },
+        "es": {
+          "name": "etiqueta de la entrada cuota de financiamiento de la ganancia por gasto para educación",
+          "description": "Parte que necesita dinero adicional"
+        },
+        "zh": {
+          "name": "支出对教育的增益资金需求份额输入项标签",
+          "description": "需要额外资金的份额"
+        },
+        "ar": {
+          "name": "تسمية مدخل حصة التمويل لكسب إنفاق في تعليم",
+          "description": "الحصة التي تحتاج إلى أموال إضافية"
+        }
+      }
     },
     {
       "name": "spending gain for education input funding share hint",
       "description": "Share of the avoidable reduction that needs more money for teachers, classrooms and books and that a better use of the existing budgets cannot reach. Assumed at one half: low and lower-middle income countries lack about USD 97 billion per year to reach their national education targets {source:UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks}, while inputs without addressing the underlying problems are rated a bad buy and several cost-effective approaches need little money {source:Akyeampong et al. 2023}",
       "from": "spending gain for education input funding share",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Finanzierungsanteil des Gewinns durch Ausgaben bei Bildung",
+          "description": "Anteil der vermeidbaren Reduktion, der mehr Geld für Lehrkräfte, Klassenzimmer und Bücher braucht und den eine bessere Nutzung der bestehenden Budgets nicht erreichen kann. Angenommen mit der Hälfte: Den Ländern mit niedrigem und niedrigerem mittlerem Einkommen fehlen etwa 97 Milliarden USD pro Jahr, um ihre nationalen Bildungsziele zu erreichen {source:UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks}, während zusätzliche Mittel ohne Behebung der zugrunde liegenden Probleme als schlechte Investition („Bad Buy“) eingestuft werden und mehrere kosteneffektive Ansätze wenig Geld brauchen {source:Akyeampong et al. 2023}"
+        },
+        "it": {
+          "name": "suggerimento dell'input quota di finanziamento del guadagno da spesa per istruzione",
+          "description": "Quota della riduzione evitabile che richiede più denaro per insegnanti, aule e libri e che un uso migliore dei bilanci esistenti non può raggiungere. Ipotizzata pari alla metà: ai paesi a basso reddito e a reddito medio-basso mancano circa 97 miliardi di USD all'anno per raggiungere i loro obiettivi nazionali di istruzione {source:UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks}, mentre le risorse fornite senza affrontare i problemi di fondo sono giudicate un cattivo investimento («bad buy») e diversi approcci efficaci in termini di costi richiedono poco denaro {source:Akyeampong et al. 2023}"
+        },
+        "fr": {
+          "name": "indication de la saisie quote-part de financement du gain par dépenses pour éducation",
+          "description": "Part de la réduction évitable qui nécessite plus d'argent pour les enseignants, les salles de classe et les livres et qu'une meilleure utilisation des budgets existants ne peut pas atteindre. Supposée à la moitié : il manque aux pays à faible revenu et à revenu intermédiaire de la tranche inférieure environ 97 milliards d'USD par an pour atteindre leurs objectifs nationaux d'éducation {source:UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks}, tandis que des moyens fournis sans traiter les problèmes sous-jacents sont jugés un mauvais investissement (« bad buy ») et que plusieurs approches d'un bon rapport coût-efficacité nécessitent peu d'argent {source:Akyeampong et al. 2023}"
+        },
+        "es": {
+          "name": "indicación de la entrada cuota de financiamiento de la ganancia por gasto para educación",
+          "description": "Parte de la reducción evitable que necesita más dinero para docentes, aulas y libros y que un mejor uso de los presupuestos existentes no puede alcanzar. Se supone la mitad: a los países de ingresos bajos y medianos bajos les faltan unos 97 mil millones de USD al año para alcanzar sus metas educativas nacionales {source:UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks}, mientras que los insumos sin abordar los problemas de fondo se califican como una mala inversión («bad buy») y varios enfoques costo-efectivos necesitan poco dinero {source:Akyeampong et al. 2023}"
+        },
+        "zh": {
+          "name": "支出对教育的增益资金需求份额输入项提示",
+          "description": "可避免的减少中需要更多资金用于教师、教室和书籍、且无法通过更好地利用现有预算实现的份额。假定为一半：低收入和中低收入国家每年缺少约970亿 USD来实现其国家教育目标{source:UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks}，而不解决根本问题的投入被评为“不明智投资”（bad buy），且若干具有成本效益的方法所需资金很少{source:Akyeampong et al. 2023}"
+        },
+        "ar": {
+          "name": "تلميح مدخل حصة التمويل لكسب إنفاق في تعليم",
+          "description": "حصة التخفيض القابل للتجنب التي تحتاج إلى مزيد من المال للمعلمين والفصول الدراسية والكتب والتي لا يمكن أن يبلغها استخدام أفضل للميزانيات القائمة. يُفترض أنها النصف: تفتقر البلدان المنخفضة الدخل والشريحة الدنيا من البلدان المتوسطة الدخل إلى نحو 97 مليار USD سنويًا لبلوغ أهدافها الوطنية في التعليم {source:UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks}، بينما تُصنَّف المدخلات التي لا تعالج المشكلات الكامنة استثمارًا سيئًا، وتحتاج عدة نُهج فعالة من حيث التكلفة إلى قليل من المال {source:Akyeampong et al. 2023}"
+        }
+      }
     },
     {
       "name": "spending gain for education input funding share slider",
       "from": "spending gain for education input funding share",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Finanzierungsanteil des Gewinns durch Ausgaben bei Bildung"
+        },
+        "it": {
+          "name": "cursore dell'input quota di finanziamento del guadagno da spesa per istruzione"
+        },
+        "fr": {
+          "name": "curseur de la saisie quote-part de financement du gain par dépenses pour éducation"
+        },
+        "es": {
+          "name": "control deslizante de la entrada cuota de financiamiento de la ganancia por gasto para educación"
+        },
+        "zh": {
+          "name": "支出对教育的增益资金需求份额输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل حصة التمويل لكسب إنفاق في تعليم"
+        }
+      }
     },
     {
       "name": "spending gain for education input funding share order",
       "from": "spending gain for education input funding share",
       "verb": "is follower of",
-      "to": "spending gain for education input avoidable share"
+      "to": "spending gain for education input avoidable share",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Eingabe Finanzierungsanteil des Gewinns durch Ausgaben bei Bildung"
+        },
+        "it": {
+          "name": "ordine dell'input quota di finanziamento del guadagno da spesa per istruzione"
+        },
+        "fr": {
+          "name": "ordre de la saisie quote-part de financement du gain par dépenses pour éducation"
+        },
+        "es": {
+          "name": "orden de la entrada cuota de financiamiento de la ganancia por gasto para educación"
+        },
+        "zh": {
+          "name": "支出对教育的增益资金需求份额输入项顺序"
+        },
+        "ar": {
+          "name": "ترتيب مدخل حصة التمويل لكسب إنفاق في تعليم"
+        }
+      }
     },
     {
       "name": "spending gain for education input fulfillment probability",
       "from": "spending gain for education inputs",
       "verb": "has a",
-      "to": "spending gain for education fulfillment probability"
+      "to": "spending gain for education fulfillment probability",
+      "translations": {
+        "de": {
+          "name": "Eingabe Erfüllungswahrscheinlichkeit des Gewinns durch Ausgaben bei Bildung"
+        },
+        "it": {
+          "name": "input probabilità di realizzazione del guadagno da spesa per istruzione"
+        },
+        "fr": {
+          "name": "saisie probabilité de réalisation du gain par dépenses pour éducation"
+        },
+        "es": {
+          "name": "entrada probabilidad de realización de la ganancia por gasto para educación"
+        },
+        "zh": {
+          "name": "支出对教育的增益实现概率输入项"
+        },
+        "ar": {
+          "name": "مدخل احتمال التحقيق لكسب إنفاق في تعليم"
+        }
+      }
     },
     {
       "name": "spending gain for education input fulfillment probability label",
       "description": "Probability that the spending is in place",
       "from": "spending gain for education input fulfillment probability",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Erfüllungswahrscheinlichkeit des Gewinns durch Ausgaben bei Bildung",
+          "description": "Wahrscheinlichkeit, dass die Ausgaben umgesetzt sind"
+        },
+        "it": {
+          "name": "etichetta dell'input probabilità di realizzazione del guadagno da spesa per istruzione",
+          "description": "Probabilità che la spesa sia attuata"
+        },
+        "fr": {
+          "name": "libellé de la saisie probabilité de réalisation du gain par dépenses pour éducation",
+          "description": "Probabilité que les dépenses soient en place"
+        },
+        "es": {
+          "name": "etiqueta de la entrada probabilidad de realización de la ganancia por gasto para educación",
+          "description": "Probabilidad de que el gasto esté implantado"
+        },
+        "zh": {
+          "name": "支出对教育的增益实现概率输入项标签",
+          "description": "支出得以落实的概率"
+        },
+        "ar": {
+          "name": "تسمية مدخل احتمال التحقيق لكسب إنفاق في تعليم",
+          "description": "احتمال تطبيق الإنفاق"
+        }
+      }
     },
     {
       "name": "spending gain for education input fulfillment probability hint",
       "description": "Probability that every low and middle income country raises its public spending on education to the needed level and uses it for cost-effective approaches; assumed at two in five, below even odds because two thirds of the low and lower-middle income countries cut their public education spending after the onset of the pandemic {source:UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks}",
       "from": "spending gain for education input fulfillment probability",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Erfüllungswahrscheinlichkeit des Gewinns durch Ausgaben bei Bildung",
+          "description": "Wahrscheinlichkeit, dass jedes Land mit niedrigem und mittlerem Einkommen seine öffentlichen Ausgaben für Bildung auf das nötige Niveau anhebt und sie für kosteneffektive Ansätze verwendet; angenommen mit zwei Fünfteln, weniger als eine 50:50-Chance, weil zwei Drittel der Länder mit niedrigem und niedrigerem mittlerem Einkommen ihre öffentlichen Bildungsausgaben nach Beginn der Pandemie gekürzt haben {source:UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks}"
+        },
+        "it": {
+          "name": "suggerimento dell'input probabilità di realizzazione del guadagno da spesa per istruzione",
+          "description": "Probabilità che ogni paese a basso e medio reddito aumenti la propria spesa pubblica per l'istruzione al livello necessario e la utilizzi per approcci efficaci in termini di costi; ipotizzata pari a due su cinque, sotto le pari probabilità, perché due terzi dei paesi a basso reddito e a reddito medio-basso hanno tagliato la loro spesa pubblica per l'istruzione dopo l'inizio della pandemia {source:UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks}"
+        },
+        "fr": {
+          "name": "indication de la saisie probabilité de réalisation du gain par dépenses pour éducation",
+          "description": "Probabilité que chaque pays à revenu faible et intermédiaire porte ses dépenses publiques d'éducation au niveau nécessaire et les utilise pour des approches d'un bon rapport coût-efficacité ; supposée à deux sur cinq, en dessous d'une chance sur deux, car deux tiers des pays à faible revenu et à revenu intermédiaire de la tranche inférieure ont réduit leurs dépenses publiques d'éducation après le début de la pandémie {source:UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks}"
+        },
+        "es": {
+          "name": "indicación de la entrada probabilidad de realización de la ganancia por gasto para educación",
+          "description": "Probabilidad de que cada país de ingresos bajos y medianos eleve su gasto público en educación al nivel necesario y lo utilice para enfoques costo-efectivos; se suponen dos de cada cinco, por debajo de probabilidades parejas, porque dos tercios de los países de ingresos bajos y medianos bajos recortaron su gasto público en educación tras el inicio de la pandemia {source:UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks}"
+        },
+        "zh": {
+          "name": "支出对教育的增益实现概率输入项提示",
+          "description": "每个低收入和中等收入国家都将其公共教育支出提高到所需水平并将其用于具有成本效益的方法的概率；假定为五分之二，低于五五开，因为三分之二的低收入和中低收入国家在疫情暴发后削减了公共教育支出{source:UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks}"
+        },
+        "ar": {
+          "name": "تلميح مدخل احتمال التحقيق لكسب إنفاق في تعليم",
+          "description": "احتمال أن يرفع كل بلد منخفض ومتوسط الدخل إنفاقه العام على التعليم إلى المستوى المطلوب وأن يستخدمه في نُهج فعالة من حيث التكلفة؛ يُفترض أنه اثنان من خمسة، أي أقل من الاحتمالات المتساوية، لأن ثلثي البلدان المنخفضة الدخل والشريحة الدنيا من البلدان المتوسطة الدخل خفّضت إنفاقها العام على التعليم بعد بداية الجائحة {source:UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks}"
+        }
+      }
     },
     {
       "name": "spending gain for education input fulfillment probability slider",
       "from": "spending gain for education input fulfillment probability",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Erfüllungswahrscheinlichkeit des Gewinns durch Ausgaben bei Bildung"
+        },
+        "it": {
+          "name": "cursore dell'input probabilità di realizzazione del guadagno da spesa per istruzione"
+        },
+        "fr": {
+          "name": "curseur de la saisie probabilité de réalisation du gain par dépenses pour éducation"
+        },
+        "es": {
+          "name": "control deslizante de la entrada probabilidad de realización de la ganancia por gasto para educación"
+        },
+        "zh": {
+          "name": "支出对教育的增益实现概率输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل احتمال التحقيق لكسب إنفاق في تعليم"
+        }
+      }
     },
     {
       "name": "spending gain for education input fulfillment probability order",
       "from": "spending gain for education input fulfillment probability",
       "verb": "is follower of",
-      "to": "spending gain for education input funding share"
+      "to": "spending gain for education input funding share",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Eingabe Erfüllungswahrscheinlichkeit des Gewinns durch Ausgaben bei Bildung"
+        },
+        "it": {
+          "name": "ordine dell'input probabilità di realizzazione del guadagno da spesa per istruzione"
+        },
+        "fr": {
+          "name": "ordre de la saisie probabilité de réalisation du gain par dépenses pour éducation"
+        },
+        "es": {
+          "name": "orden de la entrada probabilidad de realización de la ganancia por gasto para educación"
+        },
+        "zh": {
+          "name": "支出对教育的增益实现概率输入项顺序"
+        },
+        "ar": {
+          "name": "ترتيب مدخل احتمال التحقيق لكسب إنفاق في تعليم"
+        }
+      }
     },
     {
       "name": "spending gain for education assumptions",
       "from": "spending gain for education",
       "verb": "has a",
-      "to": "calculator assumption"
+      "to": "calculator assumption",
+      "translations": {
+        "de": {
+          "name": "Annahmen des Gewinns durch Ausgaben bei Bildung"
+        },
+        "it": {
+          "name": "ipotesi del guadagno da spesa per istruzione"
+        },
+        "fr": {
+          "name": "hypothèses du gain par dépenses pour éducation"
+        },
+        "es": {
+          "name": "supuestos de la ganancia por gasto para educación"
+        },
+        "zh": {
+          "name": "支出对教育的增益假设"
+        },
+        "ar": {
+          "name": "افتراضات كسب إنفاق في تعليم"
+        }
+      }
     },
     {
       "name": "spending gain for education assumptions label",
       "description": "Assumptions",
       "from": "spending gain for education assumptions",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Annahmen des Gewinns durch Ausgaben bei Bildung",
+          "description": "Annahmen"
+        },
+        "it": {
+          "name": "etichetta delle ipotesi del guadagno da spesa per istruzione",
+          "description": "Ipotesi"
+        },
+        "fr": {
+          "name": "libellé des hypothèses du gain par dépenses pour éducation",
+          "description": "Hypothèses"
+        },
+        "es": {
+          "name": "etiqueta de los supuestos de la ganancia por gasto para educación",
+          "description": "Supuestos"
+        },
+        "zh": {
+          "name": "支出对教育的增益假设标签",
+          "description": "假设"
+        },
+        "ar": {
+          "name": "تسمية افتراضات كسب إنفاق في تعليم",
+          "description": "الافتراضات"
+        }
+      }
     },
     {
       "name": "spending gain for education assumption potential loss",
       "from": "spending gain for education assumptions",
       "verb": "has a",
-      "to": "spending gain for education potential loss"
+      "to": "spending gain for education potential loss",
+      "translations": {
+        "de": {
+          "name": "Annahme potenzieller Verlust des Gewinns durch Ausgaben bei Bildung"
+        },
+        "it": {
+          "name": "ipotesi perdita potenziale del guadagno da spesa per istruzione"
+        },
+        "fr": {
+          "name": "hypothèse perte potentielle du gain par dépenses pour éducation"
+        },
+        "es": {
+          "name": "supuesto pérdida potencial de la ganancia por gasto para educación"
+        },
+        "zh": {
+          "name": "支出对教育的增益潜在损失假设"
+        },
+        "ar": {
+          "name": "افتراض الخسارة المحتملة لكسب إنفاق في تعليم"
+        }
+      }
     },
     {
       "name": "spending gain for education assumption potential loss label",
       "description": "Potential loss of education per year",
       "from": "spending gain for education assumption potential loss",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Annahme potenzieller Verlust des Gewinns durch Ausgaben bei Bildung",
+          "description": "Potenzieller Verlust der Bildung pro Jahr"
+        },
+        "it": {
+          "name": "etichetta dell'ipotesi perdita potenziale del guadagno da spesa per istruzione",
+          "description": "Perdita potenziale dell'istruzione all'anno"
+        },
+        "fr": {
+          "name": "libellé de l'hypothèse perte potentielle du gain par dépenses pour éducation",
+          "description": "Perte potentielle de l'éducation par an"
+        },
+        "es": {
+          "name": "etiqueta del supuesto pérdida potencial de la ganancia por gasto para educación",
+          "description": "Pérdida potencial de la educación al año"
+        },
+        "zh": {
+          "name": "支出对教育的增益潜在损失假设标签",
+          "description": "每年教育的潜在损失"
+        },
+        "ar": {
+          "name": "تسمية افتراض الخسارة المحتملة لكسب إنفاق في تعليم",
+          "description": "الخسارة المحتملة للتعليم سنويًا"
+        }
+      }
     },
     {
       "name": "spending gain for education assumption potential loss hint",
       "description": "Trillion EUR per year, the number of the start page table: the world GDP of 110.05 trillion {source:IMF World Economic Outlook 2024} times the 0.5 % of it that the learning poverty is assumed to cost per year; its own calculator, education loss 2026, explains it",
       "from": "spending gain for education assumption potential loss",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Annahme potenzieller Verlust des Gewinns durch Ausgaben bei Bildung",
+          "description": "Billionen EUR pro Jahr, die Zahl der Tabelle der Startseite: das Welt-BIP von 110,05 Billionen {source:IWF-Weltwirtschaftsausblick 2024} mal die 0,5 % davon, die die Lernarmut annahmegemäß pro Jahr kostet; ihr eigener Rechner, Verlust durch Bildungsmangel 2026, erklärt sie"
+        },
+        "it": {
+          "name": "suggerimento dell'ipotesi perdita potenziale del guadagno da spesa per istruzione",
+          "description": "Migliaia di miliardi di EUR all'anno, il numero della tabella della pagina iniziale: il PIL mondiale di 110,05 migliaia di miliardi {source:FMI Prospettive dell'economia mondiale 2024} moltiplicato per lo 0,5 % di esso che si ipotizza costi ogni anno la povertà di apprendimento; lo spiega il suo calcolatore, perdita da carenza di istruzione 2026"
+        },
+        "fr": {
+          "name": "indication de l'hypothèse perte potentielle du gain par dépenses pour éducation",
+          "description": "Billions d'EUR par an, le nombre du tableau de la page d'accueil : le PIB mondial de 110,05 billions {source:FMI Perspectives de l'économie mondiale 2024} multiplié par les 0,5 % de celui-ci que la pauvreté des apprentissages est supposée coûter chaque année ; son propre calculateur, perte due au manque d'éducation 2026, l'explique"
+        },
+        "es": {
+          "name": "indicación del supuesto pérdida potencial de la ganancia por gasto para educación",
+          "description": "Billones de EUR al año, el número de la tabla de la página de inicio: el PIB mundial de 110,05 billones {source:FMI Perspectivas de la economía mundial 2024} multiplicado por el 0,5 % de él que se supone que cuesta cada año la pobreza de aprendizajes; lo explica su propia calculadora, pérdida por falta de educación 2026"
+        },
+        "zh": {
+          "name": "支出对教育的增益潜在损失假设提示",
+          "description": "万亿 EUR/年，首页表格中的数字：世界国内生产总值110.05万亿{source:国际货币基金组织《世界经济展望》2024}乘以假定学习贫困每年造成的其中0.5%；其自己的计算器——教育不足损失 2026——对此作了解释"
+        },
+        "ar": {
+          "name": "تلميح افتراض الخسارة المحتملة لكسب إنفاق في تعليم",
+          "description": "تريليون EUR سنويًا، رقم جدول الصفحة الرئيسية: الناتج المحلي الإجمالي العالمي البالغ 110.05 تريليون {source:صندوق النقد الدولي - آفاق الاقتصاد العالمي 2024} مضروبًا في نسبة 0.5 % منه التي يُفترض أن يكلفها فقر التعلم سنويًا؛ وتشرحه حاسبته الخاصة، خسارة بسبب نقص التعليم 2026"
+        }
+      }
     },
     {
       "name": "spending gain for education headline",
       "from": "spending gain for education",
       "verb": "has a",
-      "to": "calculator headline"
+      "to": "calculator headline",
+      "translations": {
+        "de": {
+          "name": "Überschrift des Gewinns durch Ausgaben bei Bildung"
+        },
+        "it": {
+          "name": "titolo del guadagno da spesa per istruzione"
+        },
+        "fr": {
+          "name": "titre du gain par dépenses pour éducation"
+        },
+        "es": {
+          "name": "titular de la ganancia por gasto para educación"
+        },
+        "zh": {
+          "name": "支出对教育的增益标题"
+        },
+        "ar": {
+          "name": "العنوان الرئيسي لكسب إنفاق في تعليم"
+        }
+      }
     },
     {
       "name": "spending gain for education headline label",
       "description": "Potential gain of the education spending",
       "from": "spending gain for education headline",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift des Gewinns durch Ausgaben bei Bildung",
+          "description": "Potenzieller Gewinn der Bildungsausgaben"
+        },
+        "it": {
+          "name": "etichetta del titolo del guadagno da spesa per istruzione",
+          "description": "Guadagno potenziale della spesa per l'istruzione"
+        },
+        "fr": {
+          "name": "libellé du titre du gain par dépenses pour éducation",
+          "description": "Gain potentiel des dépenses d'éducation"
+        },
+        "es": {
+          "name": "etiqueta del titular de la ganancia por gasto para educación",
+          "description": "Ganancia potencial del gasto en educación"
+        },
+        "zh": {
+          "name": "支出对教育的增益标题标签",
+          "description": "教育支出的潜在增益"
+        },
+        "ar": {
+          "name": "تسمية العنوان الرئيسي لكسب إنفاق في تعليم",
+          "description": "الكسب المحتمل للإنفاق على التعليم"
+        }
+      }
     },
     {
       "name": "spending gain for education headline hint",
       "description": "A higher and better targeted education spending avoids {result:spending gain for education loss reduction:1} % of the potential loss of education of {result:spending gain for education potential loss:2} trillion EUR per year, a potential gain of {result:spending gain for education potential gain:4} trillion EUR per year: {result:spending gain for education avoidable share:0} % of the learning poverty is avoidable, {result:spending gain for education funding share:0} % of that needs additional money, and the spending is in place with a probability of {result:spending gain for education fulfillment probability:0} %. With the default drivers the gain is 0.055 trillion EUR per year, the 0.06 trillion EUR per year of the start page table.",
       "from": "spending gain for education headline",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Überschrift des Gewinns durch Ausgaben bei Bildung",
+          "description": "Höhere und zielgenauere Bildungsausgaben vermeiden {result:Verlustreduktion des Gewinns durch Ausgaben bei Bildung:1} % des potenziellen Verlusts der Bildung von {result:potenzieller Verlust des Gewinns durch Ausgaben bei Bildung:2} Billionen EUR pro Jahr, ein potenzieller Gewinn von {result:potenzieller Gewinn des Gewinns durch Ausgaben bei Bildung:4} Billionen EUR pro Jahr: {result:vermeidbarer Anteil des Gewinns durch Ausgaben bei Bildung:0} % der Lernarmut sind vermeidbar, {result:Finanzierungsanteil des Gewinns durch Ausgaben bei Bildung:0} % davon brauchen zusätzliches Geld, und die Ausgaben sind mit einer Wahrscheinlichkeit von {result:Erfüllungswahrscheinlichkeit des Gewinns durch Ausgaben bei Bildung:0} % umgesetzt. Mit den voreingestellten Treibern beträgt der Gewinn 0,055 Billionen EUR pro Jahr, die 0,06 Billionen EUR pro Jahr der Tabelle der Startseite."
+        },
+        "it": {
+          "name": "suggerimento del titolo del guadagno da spesa per istruzione",
+          "description": "Una spesa per l'istruzione più elevata e meglio mirata evita il {result:riduzione della perdita del guadagno da spesa per istruzione:1} % della perdita potenziale dell'istruzione di {result:perdita potenziale del guadagno da spesa per istruzione:2} migliaia di miliardi di EUR all'anno, un guadagno potenziale di {result:guadagno potenziale del guadagno da spesa per istruzione:4} migliaia di miliardi di EUR all'anno: il {result:quota evitabile del guadagno da spesa per istruzione:0} % della povertà di apprendimento è evitabile, il {result:quota di finanziamento del guadagno da spesa per istruzione:0} % di questa richiede denaro aggiuntivo e la spesa è attuata con una probabilità del {result:probabilità di realizzazione del guadagno da spesa per istruzione:0} %. Con i fattori predefiniti il guadagno è di 0,055 migliaia di miliardi di EUR all'anno, gli 0,06 migliaia di miliardi di EUR all'anno della tabella della pagina iniziale."
+        },
+        "fr": {
+          "name": "indication du titre du gain par dépenses pour éducation",
+          "description": "Des dépenses d'éducation plus élevées et mieux ciblées évitent {result:réduction de la perte du gain par dépenses pour éducation:1} % de la perte potentielle de l'éducation de {result:perte potentielle du gain par dépenses pour éducation:2} billions d'EUR par an, soit un gain potentiel de {result:gain potentiel du gain par dépenses pour éducation:4} billions d'EUR par an : {result:quote-part évitable du gain par dépenses pour éducation:0} % de la pauvreté des apprentissages sont évitables, {result:quote-part de financement du gain par dépenses pour éducation:0} % de celle-ci nécessitent de l'argent supplémentaire, et les dépenses sont en place avec une probabilité de {result:probabilité de réalisation du gain par dépenses pour éducation:0} %. Avec les facteurs par défaut, le gain est de 0,055 billion d'EUR par an, les 0,06 billion d'EUR par an du tableau de la page d'accueil."
+        },
+        "es": {
+          "name": "indicación del titular de la ganancia por gasto para educación",
+          "description": "Un gasto en educación más alto y mejor focalizado evita el {result:reducción de la pérdida de la ganancia por gasto para educación:1} % de la pérdida potencial de la educación de {result:pérdida potencial de la ganancia por gasto para educación:2} billones de EUR al año, una ganancia potencial de {result:ganancia potencial de la ganancia por gasto para educación:4} billones de EUR al año: el {result:cuota evitable de la ganancia por gasto para educación:0} % de la pobreza de aprendizajes es evitable, el {result:cuota de financiamiento de la ganancia por gasto para educación:0} % de ella necesita dinero adicional, y el gasto está implantado con una probabilidad del {result:probabilidad de realización de la ganancia por gasto para educación:0} %. Con los factores predeterminados, la ganancia es de 0,055 billones de EUR al año, los 0,06 billones de EUR al año de la tabla de la página de inicio."
+        },
+        "zh": {
+          "name": "支出对教育的增益标题提示",
+          "description": "更高且更有针对性的教育支出避免了每年{result:支出对教育的增益潜在损失:2}万亿 EUR的教育潜在损失中的{result:支出对教育的增益损失削减:1}%，即每年{result:支出对教育的增益潜在增益:4}万亿 EUR的潜在增益：学习贫困中有{result:支出对教育的增益可避免份额:0}%可以避免，其中{result:支出对教育的增益资金需求份额:0}%需要额外资金，而支出得以落实的概率为{result:支出对教育的增益实现概率:0}%。在默认驱动因素下，增益为每年0.055万亿 EUR，即首页表格中的每年0.06万亿 EUR。"
+        },
+        "ar": {
+          "name": "تلميح العنوان الرئيسي لكسب إنفاق في تعليم",
+          "description": "يتجنب إنفاق على التعليم أعلى وأفضل استهدافًا {result:تخفيض الخسارة لكسب إنفاق في تعليم:1} % من الخسارة المحتملة للتعليم البالغة {result:الخسارة المحتملة لكسب إنفاق في تعليم:2} تريليون EUR سنويًا، أي كسبًا محتملًا قدره {result:الكسب المحتمل لكسب إنفاق في تعليم:4} تريليون EUR سنويًا: {result:الحصة القابلة للتجنب لكسب إنفاق في تعليم:0} % من فقر التعلم قابلة للتجنب، و{result:حصة التمويل لكسب إنفاق في تعليم:0} % منها تحتاج إلى أموال إضافية، ويُطبَّق الإنفاق باحتمال قدره {result:احتمال التحقيق لكسب إنفاق في تعليم:0} %. ومع المحركات الافتراضية يبلغ الكسب 0.055 تريليون EUR سنويًا، أي 0.06 تريليون EUR سنويًا كما في جدول الصفحة الرئيسية."
+        }
+      }
     },
     {
       "name": "spending gain for education headline gain",
       "from": "spending gain for education headline",
       "verb": "with",
-      "to": "spending gain for education potential gain"
+      "to": "spending gain for education potential gain",
+      "translations": {
+        "de": {
+          "name": "Überschrift Gewinn des Gewinns durch Ausgaben bei Bildung"
+        },
+        "it": {
+          "name": "titolo guadagno del guadagno da spesa per istruzione"
+        },
+        "fr": {
+          "name": "titre gain du gain par dépenses pour éducation"
+        },
+        "es": {
+          "name": "titular ganancia de la ganancia por gasto para educación"
+        },
+        "zh": {
+          "name": "支出对教育的增益标题增益"
+        },
+        "ar": {
+          "name": "الكسب في العنوان الرئيسي لكسب إنفاق في تعليم"
+        }
+      }
     },
     {
       "name": "spending gain for education headline gain label",
       "description": "Potential gain, trillion EUR per year",
       "from": "spending gain for education headline gain",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift Gewinn des Gewinns durch Ausgaben bei Bildung",
+          "description": "Potenzieller Gewinn, Billionen EUR pro Jahr"
+        },
+        "it": {
+          "name": "etichetta del titolo guadagno del guadagno da spesa per istruzione",
+          "description": "Guadagno potenziale, migliaia di miliardi di EUR all'anno"
+        },
+        "fr": {
+          "name": "libellé du titre gain du gain par dépenses pour éducation",
+          "description": "Gain potentiel, billions d'EUR par an"
+        },
+        "es": {
+          "name": "etiqueta del titular ganancia de la ganancia por gasto para educación",
+          "description": "Ganancia potencial, billones de EUR al año"
+        },
+        "zh": {
+          "name": "支出对教育的增益标题增益标签",
+          "description": "潜在增益，万亿 EUR/年"
+        },
+        "ar": {
+          "name": "تسمية الكسب في العنوان الرئيسي لكسب إنفاق في تعليم",
+          "description": "الكسب المحتمل، تريليون EUR سنويًا"
+        }
+      }
     },
     {
       "name": "spending gain for education headline loss reduction",
       "from": "spending gain for education headline",
       "verb": "with",
-      "to": "spending gain for education loss reduction"
+      "to": "spending gain for education loss reduction",
+      "translations": {
+        "de": {
+          "name": "Überschrift Verlustreduktion des Gewinns durch Ausgaben bei Bildung"
+        },
+        "it": {
+          "name": "titolo riduzione della perdita del guadagno da spesa per istruzione"
+        },
+        "fr": {
+          "name": "titre réduction de la perte du gain par dépenses pour éducation"
+        },
+        "es": {
+          "name": "titular reducción de la pérdida de la ganancia por gasto para educación"
+        },
+        "zh": {
+          "name": "支出对教育的增益标题损失削减"
+        },
+        "ar": {
+          "name": "تخفيض الخسارة في العنوان الرئيسي لكسب إنفاق في تعليم"
+        }
+      }
     },
     {
       "name": "spending gain for education headline loss reduction label",
       "description": "Share of the loss avoided",
       "from": "spending gain for education headline loss reduction",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift Verlustreduktion des Gewinns durch Ausgaben bei Bildung",
+          "description": "Vermiedener Anteil des Verlusts"
+        },
+        "it": {
+          "name": "etichetta del titolo riduzione della perdita del guadagno da spesa per istruzione",
+          "description": "Quota della perdita evitata"
+        },
+        "fr": {
+          "name": "libellé du titre réduction de la perte du gain par dépenses pour éducation",
+          "description": "Part de la perte évitée"
+        },
+        "es": {
+          "name": "etiqueta del titular reducción de la pérdida de la ganancia por gasto para educación",
+          "description": "Parte de la pérdida evitada"
+        },
+        "zh": {
+          "name": "支出对教育的增益标题损失削减标签",
+          "description": "所避免的损失份额"
+        },
+        "ar": {
+          "name": "تسمية تخفيض الخسارة في العنوان الرئيسي لكسب إنفاق في تعليم",
+          "description": "حصة الخسارة المتجنَّبة"
+        }
+      }
     },
     {
       "name": "spending gain for education headline loss reduction order",
       "from": "spending gain for education headline loss reduction",
       "verb": "is follower of",
-      "to": "spending gain for education headline gain"
+      "to": "spending gain for education headline gain",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Überschrift Verlustreduktion des Gewinns durch Ausgaben bei Bildung"
+        },
+        "it": {
+          "name": "ordine del titolo riduzione della perdita del guadagno da spesa per istruzione"
+        },
+        "fr": {
+          "name": "ordre du titre réduction de la perte du gain par dépenses pour éducation"
+        },
+        "es": {
+          "name": "orden del titular reducción de la pérdida de la ganancia por gasto para educación"
+        },
+        "zh": {
+          "name": "支出对教育的增益标题损失削减顺序"
+        },
+        "ar": {
+          "name": "ترتيب تخفيض الخسارة في العنوان الرئيسي لكسب إنفاق في تعليم"
+        }
+      }
     },
     {
       "name": "spending gain for education headline potential loss",
       "from": "spending gain for education headline",
       "verb": "with",
-      "to": "spending gain for education potential loss"
+      "to": "spending gain for education potential loss",
+      "translations": {
+        "de": {
+          "name": "Überschrift potenzieller Verlust des Gewinns durch Ausgaben bei Bildung"
+        },
+        "it": {
+          "name": "titolo perdita potenziale del guadagno da spesa per istruzione"
+        },
+        "fr": {
+          "name": "titre perte potentielle du gain par dépenses pour éducation"
+        },
+        "es": {
+          "name": "titular pérdida potencial de la ganancia por gasto para educación"
+        },
+        "zh": {
+          "name": "支出对教育的增益标题潜在损失"
+        },
+        "ar": {
+          "name": "الخسارة المحتملة في العنوان الرئيسي لكسب إنفاق في تعليم"
+        }
+      }
     },
     {
       "name": "spending gain for education headline potential loss label",
       "description": "Potential loss of education per year",
       "from": "spending gain for education headline potential loss",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift potenzieller Verlust des Gewinns durch Ausgaben bei Bildung",
+          "description": "Potenzieller Verlust der Bildung pro Jahr"
+        },
+        "it": {
+          "name": "etichetta del titolo perdita potenziale del guadagno da spesa per istruzione",
+          "description": "Perdita potenziale dell'istruzione all'anno"
+        },
+        "fr": {
+          "name": "libellé du titre perte potentielle du gain par dépenses pour éducation",
+          "description": "Perte potentielle de l'éducation par an"
+        },
+        "es": {
+          "name": "etiqueta del titular pérdida potencial de la ganancia por gasto para educación",
+          "description": "Pérdida potencial de la educación al año"
+        },
+        "zh": {
+          "name": "支出对教育的增益标题潜在损失标签",
+          "description": "每年教育的潜在损失"
+        },
+        "ar": {
+          "name": "تسمية الخسارة المحتملة في العنوان الرئيسي لكسب إنفاق في تعليم",
+          "description": "الخسارة المحتملة للتعليم سنويًا"
+        }
+      }
     },
     {
       "name": "spending gain for education headline potential loss order",
       "from": "spending gain for education headline potential loss",
       "verb": "is follower of",
-      "to": "spending gain for education headline loss reduction"
+      "to": "spending gain for education headline loss reduction",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Überschrift potenzieller Verlust des Gewinns durch Ausgaben bei Bildung"
+        },
+        "it": {
+          "name": "ordine del titolo perdita potenziale del guadagno da spesa per istruzione"
+        },
+        "fr": {
+          "name": "ordre du titre perte potentielle du gain par dépenses pour éducation"
+        },
+        "es": {
+          "name": "orden del titular pérdida potencial de la ganancia por gasto para educación"
+        },
+        "zh": {
+          "name": "支出对教育的增益标题潜在损失顺序"
+        },
+        "ar": {
+          "name": "ترتيب الخسارة المحتملة في العنوان الرئيسي لكسب إنفاق في تعليم"
+        }
+      }
     },
     {
       "name": "spending gain for education columns",
       "from": "spending gain for education",
       "verb": "has a",
-      "to": "calculator result column"
+      "to": "calculator result column",
+      "translations": {
+        "de": {
+          "name": "Spalten des Gewinns durch Ausgaben bei Bildung"
+        },
+        "it": {
+          "name": "colonne del guadagno da spesa per istruzione"
+        },
+        "fr": {
+          "name": "colonnes du gain par dépenses pour éducation"
+        },
+        "es": {
+          "name": "columnas de la ganancia por gasto para educación"
+        },
+        "zh": {
+          "name": "支出对教育的增益列"
+        },
+        "ar": {
+          "name": "أعمدة كسب إنفاق في تعليم"
+        }
+      }
     },
     {
       "name": "spending gain for education columns label",
       "description": "How the gain is built",
       "from": "spending gain for education columns",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Spalten des Gewinns durch Ausgaben bei Bildung",
+          "description": "Wie der Gewinn entsteht"
+        },
+        "it": {
+          "name": "etichetta delle colonne del guadagno da spesa per istruzione",
+          "description": "Come si forma il guadagno"
+        },
+        "fr": {
+          "name": "libellé des colonnes du gain par dépenses pour éducation",
+          "description": "Comment le gain se construit"
+        },
+        "es": {
+          "name": "etiqueta de las columnas de la ganancia por gasto para educación",
+          "description": "Cómo se forma la ganancia"
+        },
+        "zh": {
+          "name": "支出对教育的增益列标签",
+          "description": "增益的构成"
+        },
+        "ar": {
+          "name": "تسمية أعمدة كسب إنفاق في تعليم",
+          "description": "كيف يتكوّن الكسب"
+        }
+      }
     },
     {
       "name": "spending gain for education column annual",
       "from": "spending gain for education columns",
       "verb": "has a",
-      "to": "annual"
+      "to": "annual",
+      "translations": {
+        "de": {
+          "name": "Spalte jährlich des Gewinns durch Ausgaben bei Bildung"
+        },
+        "it": {
+          "name": "colonna annuale del guadagno da spesa per istruzione"
+        },
+        "fr": {
+          "name": "colonne annuelle du gain par dépenses pour éducation"
+        },
+        "es": {
+          "name": "columna anual de la ganancia por gasto para educación"
+        },
+        "zh": {
+          "name": "支出对教育的增益年度列"
+        },
+        "ar": {
+          "name": "العمود السنوي لكسب إنفاق في تعليم"
+        }
+      }
     },
     {
       "name": "spending gain for education column annual label",
       "description": "Per year",
       "from": "spending gain for education column annual",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Spalte jährlich des Gewinns durch Ausgaben bei Bildung",
+          "description": "Pro Jahr"
+        },
+        "it": {
+          "name": "etichetta della colonna annuale del guadagno da spesa per istruzione",
+          "description": "All'anno"
+        },
+        "fr": {
+          "name": "libellé de la colonne annuelle du gain par dépenses pour éducation",
+          "description": "Par an"
+        },
+        "es": {
+          "name": "etiqueta de la columna anual de la ganancia por gasto para educación",
+          "description": "Al año"
+        },
+        "zh": {
+          "name": "支出对教育的增益年度列标签",
+          "description": "每年"
+        },
+        "ar": {
+          "name": "تسمية العمود السنوي لكسب إنفاق في تعليم",
+          "description": "سنويًا"
+        }
+      }
     },
     {
       "name": "spending gain for education row groups",
       "from": "spending gain for education",
       "verb": "has a",
-      "to": "calculator row group"
+      "to": "calculator row group",
+      "translations": {
+        "de": {
+          "name": "Zeilengruppen des Gewinns durch Ausgaben bei Bildung"
+        },
+        "it": {
+          "name": "gruppi di righe del guadagno da spesa per istruzione"
+        },
+        "fr": {
+          "name": "groupes de lignes du gain par dépenses pour éducation"
+        },
+        "es": {
+          "name": "grupos de filas de la ganancia por gasto para educación"
+        },
+        "zh": {
+          "name": "支出对教育的增益行组"
+        },
+        "ar": {
+          "name": "مجموعات الصفوف لكسب إنفاق في تعليم"
+        }
+      }
     },
     {
       "name": "spending gain for education rows loss reduction",
       "from": "spending gain for education row groups",
       "verb": "has a",
-      "to": "loss reduction"
+      "to": "loss reduction",
+      "translations": {
+        "de": {
+          "name": "Zeilen Verlustreduktion des Gewinns durch Ausgaben bei Bildung"
+        },
+        "it": {
+          "name": "righe riduzione della perdita del guadagno da spesa per istruzione"
+        },
+        "fr": {
+          "name": "lignes réduction de la perte du gain par dépenses pour éducation"
+        },
+        "es": {
+          "name": "filas reducción de la pérdida de la ganancia por gasto para educación"
+        },
+        "zh": {
+          "name": "支出对教育的增益损失削减行组"
+        },
+        "ar": {
+          "name": "صفوف تخفيض الخسارة لكسب إنفاق في تعليم"
+        }
+      }
     },
     {
       "name": "spending gain for education rows loss reduction label",
       "description": "Share of the loss avoided",
       "from": "spending gain for education rows loss reduction",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeilen Verlustreduktion des Gewinns durch Ausgaben bei Bildung",
+          "description": "Vermiedener Anteil des Verlusts"
+        },
+        "it": {
+          "name": "etichetta delle righe riduzione della perdita del guadagno da spesa per istruzione",
+          "description": "Quota della perdita evitata"
+        },
+        "fr": {
+          "name": "libellé des lignes réduction de la perte du gain par dépenses pour éducation",
+          "description": "Part de la perte évitée"
+        },
+        "es": {
+          "name": "etiqueta de las filas reducción de la pérdida de la ganancia por gasto para educación",
+          "description": "Parte de la pérdida evitada"
+        },
+        "zh": {
+          "name": "支出对教育的增益损失削减行组标签",
+          "description": "所避免的损失份额"
+        },
+        "ar": {
+          "name": "تسمية صفوف تخفيض الخسارة لكسب إنفاق في تعليم",
+          "description": "حصة الخسارة المتجنَّبة"
+        }
+      }
     },
     {
       "name": "spending gain for education row reduction potential",
       "from": "spending gain for education rows loss reduction",
       "verb": "has a",
-      "to": "spending gain for education reduction potential"
+      "to": "spending gain for education reduction potential",
+      "translations": {
+        "de": {
+          "name": "Zeile Reduktionspotenzial des Gewinns durch Ausgaben bei Bildung"
+        },
+        "it": {
+          "name": "riga potenziale di riduzione del guadagno da spesa per istruzione"
+        },
+        "fr": {
+          "name": "ligne potentiel de réduction du gain par dépenses pour éducation"
+        },
+        "es": {
+          "name": "fila potencial de reducción de la ganancia por gasto para educación"
+        },
+        "zh": {
+          "name": "支出对教育的增益削减潜力行"
+        },
+        "ar": {
+          "name": "صف إمكانية التخفيض لكسب إنفاق في تعليم"
+        }
+      }
     },
     {
       "name": "spending gain for education row reduction potential label",
       "description": "Reduction potential once in place everywhere",
       "from": "spending gain for education row reduction potential",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile Reduktionspotenzial des Gewinns durch Ausgaben bei Bildung",
+          "description": "Reduktionspotenzial, sobald überall eingeführt"
+        },
+        "it": {
+          "name": "etichetta della riga potenziale di riduzione del guadagno da spesa per istruzione",
+          "description": "Potenziale di riduzione una volta in vigore ovunque"
+        },
+        "fr": {
+          "name": "libellé de la ligne potentiel de réduction du gain par dépenses pour éducation",
+          "description": "Potentiel de réduction une fois en place partout"
+        },
+        "es": {
+          "name": "etiqueta de la fila potencial de reducción de la ganancia por gasto para educación",
+          "description": "Potencial de reducción una vez implantado en todas partes"
+        },
+        "zh": {
+          "name": "支出对教育的增益削减潜力行标签",
+          "description": "在各地实施后的削减潜力"
+        },
+        "ar": {
+          "name": "تسمية صف إمكانية التخفيض لكسب إنفاق في تعليم",
+          "description": "إمكانية التخفيض بعد التطبيق في كل مكان"
+        }
+      }
     },
     {
       "name": "spending gain for education row reduction potential hint",
       "description": "{result:spending gain for education avoidable share:0} % avoidable times {result:spending gain for education funding share:0} % that needs additional money",
       "from": "spending gain for education row reduction potential",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile Reduktionspotenzial des Gewinns durch Ausgaben bei Bildung",
+          "description": "{result:vermeidbarer Anteil des Gewinns durch Ausgaben bei Bildung:0} % vermeidbar mal {result:Finanzierungsanteil des Gewinns durch Ausgaben bei Bildung:0} %, die zusätzliches Geld brauchen"
+        },
+        "it": {
+          "name": "suggerimento della riga potenziale di riduzione del guadagno da spesa per istruzione",
+          "description": "{result:quota evitabile del guadagno da spesa per istruzione:0} % evitabile moltiplicato per {result:quota di finanziamento del guadagno da spesa per istruzione:0} % che richiede denaro aggiuntivo"
+        },
+        "fr": {
+          "name": "indication de la ligne potentiel de réduction du gain par dépenses pour éducation",
+          "description": "{result:quote-part évitable du gain par dépenses pour éducation:0} % évitables multipliés par {result:quote-part de financement du gain par dépenses pour éducation:0} % qui nécessitent de l'argent supplémentaire"
+        },
+        "es": {
+          "name": "indicación de la fila potencial de reducción de la ganancia por gasto para educación",
+          "description": "{result:cuota evitable de la ganancia por gasto para educación:0} % evitable multiplicado por {result:cuota de financiamiento de la ganancia por gasto para educación:0} % que necesita dinero adicional"
+        },
+        "zh": {
+          "name": "支出对教育的增益削减潜力行提示",
+          "description": "{result:支出对教育的增益可避免份额:0}%可避免，乘以{result:支出对教育的增益资金需求份额:0}%需要额外资金"
+        },
+        "ar": {
+          "name": "تلميح صف إمكانية التخفيض لكسب إنفاق في تعليم",
+          "description": "{result:الحصة القابلة للتجنب لكسب إنفاق في تعليم:0} % قابلة للتجنب مضروبة في {result:حصة التمويل لكسب إنفاق في تعليم:0} % تحتاج إلى أموال إضافية"
+        }
+      }
     },
     {
       "name": "spending gain for education row loss reduction",
       "from": "spending gain for education rows loss reduction",
       "verb": "has a",
-      "to": "spending gain for education loss reduction"
+      "to": "spending gain for education loss reduction",
+      "translations": {
+        "de": {
+          "name": "Zeile Verlustreduktion des Gewinns durch Ausgaben bei Bildung"
+        },
+        "it": {
+          "name": "riga riduzione della perdita del guadagno da spesa per istruzione"
+        },
+        "fr": {
+          "name": "ligne réduction de la perte du gain par dépenses pour éducation"
+        },
+        "es": {
+          "name": "fila reducción de la pérdida de la ganancia por gasto para educación"
+        },
+        "zh": {
+          "name": "支出对教育的增益损失削减行"
+        },
+        "ar": {
+          "name": "صف تخفيض الخسارة لكسب إنفاق في تعليم"
+        }
+      }
     },
     {
       "name": "spending gain for education row loss reduction label",
       "description": "Loss reduction",
       "from": "spending gain for education row loss reduction",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile Verlustreduktion des Gewinns durch Ausgaben bei Bildung",
+          "description": "Verlustreduktion"
+        },
+        "it": {
+          "name": "etichetta della riga riduzione della perdita del guadagno da spesa per istruzione",
+          "description": "Riduzione della perdita"
+        },
+        "fr": {
+          "name": "libellé de la ligne réduction de la perte du gain par dépenses pour éducation",
+          "description": "Réduction de la perte"
+        },
+        "es": {
+          "name": "etiqueta de la fila reducción de la pérdida de la ganancia por gasto para educación",
+          "description": "Reducción de la pérdida"
+        },
+        "zh": {
+          "name": "支出对教育的增益损失削减行标签",
+          "description": "损失削减"
+        },
+        "ar": {
+          "name": "تسمية صف تخفيض الخسارة لكسب إنفاق في تعليم",
+          "description": "تخفيض الخسارة"
+        }
+      }
     },
     {
       "name": "spending gain for education row loss reduction hint",
       "description": "the reduction potential times the probability of {result:spending gain for education fulfillment probability:0} % that the spending is in place",
       "from": "spending gain for education row loss reduction",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile Verlustreduktion des Gewinns durch Ausgaben bei Bildung",
+          "description": "das Reduktionspotenzial mal die Wahrscheinlichkeit von {result:Erfüllungswahrscheinlichkeit des Gewinns durch Ausgaben bei Bildung:0} %, dass die Ausgaben umgesetzt sind"
+        },
+        "it": {
+          "name": "suggerimento della riga riduzione della perdita del guadagno da spesa per istruzione",
+          "description": "il potenziale di riduzione moltiplicato per la probabilità del {result:probabilità di realizzazione del guadagno da spesa per istruzione:0} % che la spesa sia attuata"
+        },
+        "fr": {
+          "name": "indication de la ligne réduction de la perte du gain par dépenses pour éducation",
+          "description": "le potentiel de réduction multiplié par la probabilité de {result:probabilité de réalisation du gain par dépenses pour éducation:0} % que les dépenses soient en place"
+        },
+        "es": {
+          "name": "indicación de la fila reducción de la pérdida de la ganancia por gasto para educación",
+          "description": "el potencial de reducción multiplicado por la probabilidad del {result:probabilidad de realización de la ganancia por gasto para educación:0} % de que el gasto esté implantado"
+        },
+        "zh": {
+          "name": "支出对教育的增益损失削减行提示",
+          "description": "削减潜力乘以支出得以落实的概率{result:支出对教育的增益实现概率:0}%"
+        },
+        "ar": {
+          "name": "تلميح صف تخفيض الخسارة لكسب إنفاق في تعليم",
+          "description": "إمكانية التخفيض مضروبة في احتمال تطبيق الإنفاق البالغ {result:احتمال التحقيق لكسب إنفاق في تعليم:0} %"
+        }
+      }
     },
     {
       "name": "spending gain for education row loss reduction highlight",
       "from": "spending gain for education row loss reduction",
       "verb": "has a",
-      "to": "calculator highlight"
+      "to": "calculator highlight",
+      "translations": {
+        "de": {
+          "name": "Hervorhebung der Zeile Verlustreduktion des Gewinns durch Ausgaben bei Bildung"
+        },
+        "it": {
+          "name": "evidenziazione della riga riduzione della perdita del guadagno da spesa per istruzione"
+        },
+        "fr": {
+          "name": "mise en évidence de la ligne réduction de la perte du gain par dépenses pour éducation"
+        },
+        "es": {
+          "name": "resaltado de la fila reducción de la pérdida de la ganancia por gasto para educación"
+        },
+        "zh": {
+          "name": "支出对教育的增益损失削减行突出显示"
+        },
+        "ar": {
+          "name": "إبراز صف تخفيض الخسارة لكسب إنفاق في تعليم"
+        }
+      }
     },
     {
       "name": "spending gain for education row loss reduction order",
       "from": "spending gain for education row loss reduction",
       "verb": "is follower of",
-      "to": "spending gain for education row reduction potential"
+      "to": "spending gain for education row reduction potential",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeile Verlustreduktion des Gewinns durch Ausgaben bei Bildung"
+        },
+        "it": {
+          "name": "ordine della riga riduzione della perdita del guadagno da spesa per istruzione"
+        },
+        "fr": {
+          "name": "ordre de la ligne réduction de la perte du gain par dépenses pour éducation"
+        },
+        "es": {
+          "name": "orden de la fila reducción de la pérdida de la ganancia por gasto para educación"
+        },
+        "zh": {
+          "name": "支出对教育的增益损失削减行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صف تخفيض الخسارة لكسب إنفاق في تعليم"
+        }
+      }
     },
     {
       "name": "spending gain for education rows gain",
       "from": "spending gain for education row groups",
       "verb": "has a",
-      "to": "gain"
+      "to": "gain",
+      "translations": {
+        "de": {
+          "name": "Zeilen Gewinn des Gewinns durch Ausgaben bei Bildung"
+        },
+        "it": {
+          "name": "righe guadagno del guadagno da spesa per istruzione"
+        },
+        "fr": {
+          "name": "lignes gain du gain par dépenses pour éducation"
+        },
+        "es": {
+          "name": "filas ganancia de la ganancia por gasto para educación"
+        },
+        "zh": {
+          "name": "支出对教育的增益增益行"
+        },
+        "ar": {
+          "name": "صفوف الكسب لكسب إنفاق في تعليم"
+        }
+      }
     },
     {
       "name": "spending gain for education rows gain label",
       "description": "Gain in trillion EUR per year",
       "from": "spending gain for education rows gain",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeilen Gewinn des Gewinns durch Ausgaben bei Bildung",
+          "description": "Gewinn in Billionen EUR pro Jahr"
+        },
+        "it": {
+          "name": "etichetta delle righe guadagno del guadagno da spesa per istruzione",
+          "description": "Guadagno in migliaia di miliardi di EUR all'anno"
+        },
+        "fr": {
+          "name": "libellé des lignes gain du gain par dépenses pour éducation",
+          "description": "Gain en billions d'EUR par an"
+        },
+        "es": {
+          "name": "etiqueta de las filas ganancia de la ganancia por gasto para educación",
+          "description": "Ganancia en billones de EUR al año"
+        },
+        "zh": {
+          "name": "支出对教育的增益增益行标签",
+          "description": "增益（万亿 EUR/年）"
+        },
+        "ar": {
+          "name": "تسمية صفوف الكسب لكسب إنفاق في تعليم",
+          "description": "الكسب بتريليون EUR سنويًا"
+        }
+      }
     },
     {
       "name": "spending gain for education rows gain order",
       "from": "spending gain for education rows gain",
       "verb": "is follower of",
-      "to": "spending gain for education rows loss reduction"
+      "to": "spending gain for education rows loss reduction",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeilen Gewinn des Gewinns durch Ausgaben bei Bildung"
+        },
+        "it": {
+          "name": "ordine delle righe guadagno del guadagno da spesa per istruzione"
+        },
+        "fr": {
+          "name": "ordre des lignes gain du gain par dépenses pour éducation"
+        },
+        "es": {
+          "name": "orden de las filas ganancia de la ganancia por gasto para educación"
+        },
+        "zh": {
+          "name": "支出对教育的增益增益行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صفوف الكسب لكسب إنفاق في تعليم"
+        }
+      }
     },
     {
       "name": "spending gain for education row potential loss",
       "from": "spending gain for education rows gain",
       "verb": "has a",
-      "to": "spending gain for education potential loss"
+      "to": "spending gain for education potential loss",
+      "translations": {
+        "de": {
+          "name": "Zeile potenzieller Verlust des Gewinns durch Ausgaben bei Bildung"
+        },
+        "it": {
+          "name": "riga perdita potenziale del guadagno da spesa per istruzione"
+        },
+        "fr": {
+          "name": "ligne perte potentielle du gain par dépenses pour éducation"
+        },
+        "es": {
+          "name": "fila pérdida potencial de la ganancia por gasto para educación"
+        },
+        "zh": {
+          "name": "支出对教育的增益潜在损失行"
+        },
+        "ar": {
+          "name": "صف الخسارة المحتملة لكسب إنفاق في تعليم"
+        }
+      }
     },
     {
       "name": "spending gain for education row potential loss label",
       "description": "Potential loss of education",
       "from": "spending gain for education row potential loss",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile potenzieller Verlust des Gewinns durch Ausgaben bei Bildung",
+          "description": "Potenzieller Verlust der Bildung"
+        },
+        "it": {
+          "name": "etichetta della riga perdita potenziale del guadagno da spesa per istruzione",
+          "description": "Perdita potenziale dell'istruzione"
+        },
+        "fr": {
+          "name": "libellé de la ligne perte potentielle du gain par dépenses pour éducation",
+          "description": "Perte potentielle de l'éducation"
+        },
+        "es": {
+          "name": "etiqueta de la fila pérdida potencial de la ganancia por gasto para educación",
+          "description": "Pérdida potencial de la educación"
+        },
+        "zh": {
+          "name": "支出对教育的增益潜在损失行标签",
+          "description": "教育的潜在损失"
+        },
+        "ar": {
+          "name": "تسمية صف الخسارة المحتملة لكسب إنفاق في تعليم",
+          "description": "الخسارة المحتملة للتعليم"
+        }
+      }
     },
     {
       "name": "spending gain for education row potential loss hint",
       "description": "the number of the start page table, explained by its own calculator",
       "from": "spending gain for education row potential loss",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile potenzieller Verlust des Gewinns durch Ausgaben bei Bildung",
+          "description": "die Zahl der Tabelle der Startseite, erklärt durch ihren eigenen Rechner"
+        },
+        "it": {
+          "name": "suggerimento della riga perdita potenziale del guadagno da spesa per istruzione",
+          "description": "il numero della tabella della pagina iniziale, spiegato dal suo calcolatore"
+        },
+        "fr": {
+          "name": "indication de la ligne perte potentielle du gain par dépenses pour éducation",
+          "description": "le nombre du tableau de la page d'accueil, expliqué par son propre calculateur"
+        },
+        "es": {
+          "name": "indicación de la fila pérdida potencial de la ganancia por gasto para educación",
+          "description": "el número de la tabla de la página de inicio, explicado por su propia calculadora"
+        },
+        "zh": {
+          "name": "支出对教育的增益潜在损失行提示",
+          "description": "首页表格中的数字，由其自己的计算器解释"
+        },
+        "ar": {
+          "name": "تلميح صف الخسارة المحتملة لكسب إنفاق في تعليم",
+          "description": "رقم جدول الصفحة الرئيسية، الذي تشرحه حاسبته الخاصة"
+        }
+      }
     },
     {
       "name": "spending gain for education row potential gain",
       "from": "spending gain for education rows gain",
       "verb": "has a",
-      "to": "spending gain for education potential gain"
+      "to": "spending gain for education potential gain",
+      "translations": {
+        "de": {
+          "name": "Zeile potenzieller Gewinn des Gewinns durch Ausgaben bei Bildung"
+        },
+        "it": {
+          "name": "riga guadagno potenziale del guadagno da spesa per istruzione"
+        },
+        "fr": {
+          "name": "ligne gain potentiel du gain par dépenses pour éducation"
+        },
+        "es": {
+          "name": "fila ganancia potencial de la ganancia por gasto para educación"
+        },
+        "zh": {
+          "name": "支出对教育的增益潜在增益行"
+        },
+        "ar": {
+          "name": "صف الكسب المحتمل لكسب إنفاق في تعليم"
+        }
+      }
     },
     {
       "name": "spending gain for education row potential gain label",
       "description": "Potential gain",
       "from": "spending gain for education row potential gain",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile potenzieller Gewinn des Gewinns durch Ausgaben bei Bildung",
+          "description": "Potenzieller Gewinn"
+        },
+        "it": {
+          "name": "etichetta della riga guadagno potenziale del guadagno da spesa per istruzione",
+          "description": "Guadagno potenziale"
+        },
+        "fr": {
+          "name": "libellé de la ligne gain potentiel du gain par dépenses pour éducation",
+          "description": "Gain potentiel"
+        },
+        "es": {
+          "name": "etiqueta de la fila ganancia potencial de la ganancia por gasto para educación",
+          "description": "Ganancia potencial"
+        },
+        "zh": {
+          "name": "支出对教育的增益潜在增益行标签",
+          "description": "潜在增益"
+        },
+        "ar": {
+          "name": "تسمية صف الكسب المحتمل لكسب إنفاق في تعليم",
+          "description": "الكسب المحتمل"
+        }
+      }
     },
     {
       "name": "spending gain for education row potential gain hint",
       "description": "the potential loss times the loss reduction of {result:spending gain for education loss reduction:1} %",
       "from": "spending gain for education row potential gain",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile potenzieller Gewinn des Gewinns durch Ausgaben bei Bildung",
+          "description": "der potenzielle Verlust mal die Verlustreduktion von {result:Verlustreduktion des Gewinns durch Ausgaben bei Bildung:1} %"
+        },
+        "it": {
+          "name": "suggerimento della riga guadagno potenziale del guadagno da spesa per istruzione",
+          "description": "la perdita potenziale moltiplicata per la riduzione della perdita del {result:riduzione della perdita del guadagno da spesa per istruzione:1} %"
+        },
+        "fr": {
+          "name": "indication de la ligne gain potentiel du gain par dépenses pour éducation",
+          "description": "la perte potentielle multipliée par la réduction de la perte de {result:réduction de la perte du gain par dépenses pour éducation:1} %"
+        },
+        "es": {
+          "name": "indicación de la fila ganancia potencial de la ganancia por gasto para educación",
+          "description": "la pérdida potencial multiplicada por la reducción de la pérdida del {result:reducción de la pérdida de la ganancia por gasto para educación:1} %"
+        },
+        "zh": {
+          "name": "支出对教育的增益潜在增益行提示",
+          "description": "潜在损失乘以{result:支出对教育的增益损失削减:1}%的损失削减"
+        },
+        "ar": {
+          "name": "تلميح صف الكسب المحتمل لكسب إنفاق في تعليم",
+          "description": "الخسارة المحتملة مضروبة في تخفيض الخسارة البالغ {result:تخفيض الخسارة لكسب إنفاق في تعليم:1} %"
+        }
+      }
     },
     {
       "name": "spending gain for education row potential gain highlight",
       "from": "spending gain for education row potential gain",
       "verb": "has a",
-      "to": "calculator highlight"
+      "to": "calculator highlight",
+      "translations": {
+        "de": {
+          "name": "Hervorhebung der Zeile potenzieller Gewinn des Gewinns durch Ausgaben bei Bildung"
+        },
+        "it": {
+          "name": "evidenziazione della riga guadagno potenziale del guadagno da spesa per istruzione"
+        },
+        "fr": {
+          "name": "mise en évidence de la ligne gain potentiel du gain par dépenses pour éducation"
+        },
+        "es": {
+          "name": "resaltado de la fila ganancia potencial de la ganancia por gasto para educación"
+        },
+        "zh": {
+          "name": "支出对教育的增益潜在增益行突出显示"
+        },
+        "ar": {
+          "name": "إبراز صف الكسب المحتمل لكسب إنفاق في تعليم"
+        }
+      }
     },
     {
       "name": "spending gain for education row potential gain order",
       "from": "spending gain for education row potential gain",
       "verb": "is follower of",
-      "to": "spending gain for education row potential loss"
+      "to": "spending gain for education row potential loss",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeile potenzieller Gewinn des Gewinns durch Ausgaben bei Bildung"
+        },
+        "it": {
+          "name": "ordine della riga guadagno potenziale del guadagno da spesa per istruzione"
+        },
+        "fr": {
+          "name": "ordre de la ligne gain potentiel du gain par dépenses pour éducation"
+        },
+        "es": {
+          "name": "orden de la fila ganancia potencial de la ganancia por gasto para educación"
+        },
+        "zh": {
+          "name": "支出对教育的增益潜在增益行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صف الكسب المحتمل لكسب إنفاق في تعليم"
+        }
+      }
     },
     {
       "name": "spending gain for education notes",
       "from": "spending gain for education",
       "verb": "has a",
-      "to": "calculator note"
+      "to": "calculator note",
+      "translations": {
+        "de": {
+          "name": "Anmerkungen des Gewinns durch Ausgaben bei Bildung"
+        },
+        "it": {
+          "name": "note del guadagno da spesa per istruzione"
+        },
+        "fr": {
+          "name": "notes du gain par dépenses pour éducation"
+        },
+        "es": {
+          "name": "notas de la ganancia por gasto para educación"
+        },
+        "zh": {
+          "name": "支出对教育的增益注释"
+        },
+        "ar": {
+          "name": "ملاحظات كسب إنفاق في تعليم"
+        }
+      }
     },
     {
       "name": "spending gain for education notes label",
       "description": "Notes",
       "from": "spending gain for education notes",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkungen des Gewinns durch Ausgaben bei Bildung",
+          "description": "Anmerkungen"
+        },
+        "it": {
+          "name": "etichetta delle note del guadagno da spesa per istruzione",
+          "description": "Note"
+        },
+        "fr": {
+          "name": "libellé des notes du gain par dépenses pour éducation",
+          "description": "Notes"
+        },
+        "es": {
+          "name": "etiqueta de las notas de la ganancia por gasto para educación",
+          "description": "Notas"
+        },
+        "zh": {
+          "name": "支出对教育的增益注释标签",
+          "description": "注释"
+        },
+        "ar": {
+          "name": "تسمية ملاحظات كسب إنفاق في تعليم",
+          "description": "ملاحظات"
+        }
+      }
     },
     {
       "name": "spending gain for education note learning poverty",
       "description": "The start page sets the loss reduction of the education spending equal to an assumed fall of the learning poverty by 10 %, at least the loss reduction of structured pedagogy, the biggest of its parts. This page keeps the 10 % only as the default result and builds it from the three drivers above: one half avoidable times one half that needs additional money times a probability of two in five that the spending is in place. The learning poverty has risen since the target was set: from 57 % before the pandemic to an estimated 70 % of the ten year olds in low and middle income countries {source:World Bank (2022) press release 70 percent of 10-year-olds in learning poverty}, so the avoidable share is a share of a larger rate. The money gap is about USD 97 billion, about 0.09 trillion EUR, per year {source:UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks}, more than the 0.06 trillion EUR of yearly gain counted here, because the gain of a child who learns to read shows in the earnings of a whole working life, while this page counts only the yearly share of the loss.",
       "from": "spending gain for education notes",
       "verb": "has a",
-      "to": "learning poverty"
+      "to": "learning poverty",
+      "translations": {
+        "de": {
+          "name": "Anmerkung Lernarmut des Gewinns durch Ausgaben bei Bildung",
+          "description": "Die Startseite setzt die Verlustreduktion der Bildungsausgaben gleich einem angenommenen Rückgang der Lernarmut um 10 %, mindestens der Verlustreduktion der strukturierten Pädagogik, des größten ihrer Teile. Diese Seite behält die 10 % nur als Standardergebnis bei und bildet es aus den drei Treibern oben: die Hälfte vermeidbar mal die Hälfte, die zusätzliches Geld braucht, mal eine Wahrscheinlichkeit von zwei Fünfteln, dass die Ausgaben umgesetzt sind. Die Lernarmut ist gestiegen, seit das Ziel gesetzt wurde: von 57 % vor der Pandemie auf geschätzte 70 % der Zehnjährigen in Ländern mit niedrigem und mittlerem Einkommen {source:World Bank (2022) press release 70 percent of 10-year-olds in learning poverty}, daher ist der vermeidbare Anteil ein Anteil einer höheren Rate. Die Finanzierungslücke beträgt etwa 97 Milliarden USD, etwa 0,09 Billionen EUR, pro Jahr {source:UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks}, mehr als die hier gezählten 0,06 Billionen EUR jährlichen Gewinns, weil sich der Gewinn eines Kindes, das lesen lernt, in den Einkommen eines ganzen Erwerbslebens zeigt, während diese Seite nur den jährlichen Anteil des Verlusts zählt."
+        },
+        "it": {
+          "name": "nota povertà di apprendimento del guadagno da spesa per istruzione",
+          "description": "La pagina iniziale pone la riduzione della perdita della spesa per l'istruzione pari a un calo ipotizzato della povertà di apprendimento del 10 %, almeno la riduzione della perdita della pedagogia strutturata, la più grande delle sue parti. Questa pagina mantiene il 10 % solo come risultato predefinito e lo costruisce dai tre fattori sopra indicati: metà evitabile, moltiplicata per la metà che richiede denaro aggiuntivo e per una probabilità di due su cinque che la spesa sia attuata. La povertà di apprendimento è aumentata da quando è stato fissato l'obiettivo: dal 57 % prima della pandemia a una stima del 70 % dei bambini di dieci anni nei paesi a basso e medio reddito {source:World Bank (2022) press release 70 percent of 10-year-olds in learning poverty}, quindi la quota evitabile è una quota di un tasso più elevato. Il divario di finanziamento è di circa 97 miliardi di USD, circa 0,09 migliaia di miliardi di EUR, all'anno {source:UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks}, più degli 0,06 migliaia di miliardi di EUR di guadagno annuo qui contati, perché il guadagno di un bambino che impara a leggere si manifesta nei redditi di un'intera vita lavorativa, mentre questa pagina conta solo la quota annua della perdita."
+        },
+        "fr": {
+          "name": "note pauvreté des apprentissages du gain par dépenses pour éducation",
+          "description": "La page d'accueil fixe la réduction de la perte des dépenses d'éducation à hauteur d'une baisse supposée de la pauvreté des apprentissages de 10 %, au moins la réduction de la perte de la pédagogie structurée, la plus grande de ses parties. Cette page ne garde les 10 % que comme résultat par défaut et les construit à partir des trois facteurs ci-dessus : une moitié évitable, multipliée par une moitié qui nécessite de l'argent supplémentaire et par une probabilité de deux sur cinq que les dépenses soient en place. La pauvreté des apprentissages a augmenté depuis que l'objectif a été fixé : de 57 % avant la pandémie à un taux estimé de 70 % des enfants de dix ans dans les pays à revenu faible et intermédiaire {source:World Bank (2022) press release 70 percent of 10-year-olds in learning poverty}, de sorte que la part évitable est une part d'un taux plus élevé. Le déficit de financement est d'environ 97 milliards d'USD, soit environ 0,09 billion d'EUR, par an {source:UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks}, plus que les 0,06 billion d'EUR de gain annuel comptés ici, car le gain d'un enfant qui apprend à lire se manifeste dans les revenus de toute une vie active, alors que cette page ne compte que la part annuelle de la perte."
+        },
+        "es": {
+          "name": "nota pobreza de aprendizajes de la ganancia por gasto para educación",
+          "description": "La página de inicio iguala la reducción de la pérdida del gasto en educación a una caída supuesta de la pobreza de aprendizajes del 10 %, al menos la reducción de la pérdida de la pedagogía estructurada, la mayor de sus partes. Esta página mantiene el 10 % solo como resultado predeterminado y lo construye a partir de los tres factores anteriores: la mitad evitable, multiplicada por la mitad que necesita dinero adicional y por una probabilidad de dos de cada cinco de que el gasto esté implantado. La pobreza de aprendizajes ha aumentado desde que se fijó la meta: del 57 % antes de la pandemia a un 70 % estimado de los niños de diez años en los países de ingresos bajos y medianos {source:World Bank (2022) press release 70 percent of 10-year-olds in learning poverty}, por lo que la parte evitable es una parte de una tasa mayor. La brecha de financiamiento es de unos 97 mil millones de USD, unos 0,09 billones de EUR, al año {source:UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks}, más que los 0,06 billones de EUR de ganancia anual contados aquí, porque la ganancia de un niño que aprende a leer se refleja en los ingresos de toda una vida laboral, mientras que esta página cuenta solo la parte anual de la pérdida."
+        },
+        "zh": {
+          "name": "支出对教育的增益学习贫困注释",
+          "description": "首页将教育支出的损失削减设定为等于假定的学习贫困下降10%，至少相当于其最大组成部分——结构化教学法——的损失削减。本页仅将10%保留为默认结果，并由上述三个驱动因素构建：一半可避免，乘以需要额外资金的一半，再乘以支出得以落实的五分之二的概率。自目标设定以来，学习贫困有所上升：低收入和中等收入国家的十岁儿童中，这一比例从疫情前的57%上升到估计的70%{source:World Bank (2022) press release 70 percent of 10-year-olds in learning poverty}，因此可避免份额是一个更高比率的份额。资金缺口约为每年970亿 USD，约合0.09万亿 EUR{source:UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks}，高于此处计算的每年0.06万亿 EUR的增益，因为一个学会阅读的儿童所带来的增益体现在其整个职业生涯的收入中，而本页只计算损失的年度份额。"
+        },
+        "ar": {
+          "name": "ملاحظة فقر التعلم لكسب إنفاق في تعليم",
+          "description": "تجعل الصفحة الرئيسية تخفيض الخسارة للإنفاق على التعليم مساويًا لانخفاض مفترض في فقر التعلم بنسبة 10 %، وهو على الأقل تخفيض الخسارة لأصول التدريس المنظمة، أكبر أجزائه. لا تحتفظ هذه الصفحة بنسبة 10 % إلا كنتيجة افتراضية وتبنيها من المحركات الثلاثة أعلاه: نصف قابل للتجنب، مضروب في نصف يحتاج إلى أموال إضافية وفي احتمال قدره اثنان من خمسة لتطبيق الإنفاق. وقد ارتفع فقر التعلم منذ تحديد الهدف: من 57 % قبل الجائحة إلى ما يُقدَّر بنحو 70 % من الأطفال في سن العاشرة في البلدان المنخفضة والمتوسطة الدخل {source:World Bank (2022) press release 70 percent of 10-year-olds in learning poverty}، لذا فإن الحصة القابلة للتجنب هي حصة من معدل أعلى. وتبلغ فجوة التمويل نحو 97 مليار USD، أي نحو 0.09 تريليون EUR، سنويًا {source:UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks}، وهي أكثر من الكسب السنوي البالغ 0.06 تريليون EUR المحتسب هنا، لأن كسب الطفل الذي يتعلم القراءة يظهر في دخل حياة عمل كاملة، بينما لا تحتسب هذه الصفحة إلا الحصة السنوية من الخسارة."
+        }
+      }
     },
     {
       "name": "spending gain for education note learning poverty label",
       "description": "Why 5 percent",
       "from": "spending gain for education note learning poverty",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkung Lernarmut des Gewinns durch Ausgaben bei Bildung",
+          "description": "Warum 5 Prozent"
+        },
+        "it": {
+          "name": "etichetta della nota povertà di apprendimento del guadagno da spesa per istruzione",
+          "description": "Perché il 5 per cento"
+        },
+        "fr": {
+          "name": "libellé de la note pauvreté des apprentissages du gain par dépenses pour éducation",
+          "description": "Pourquoi 5 pour cent"
+        },
+        "es": {
+          "name": "etiqueta de la nota pobreza de aprendizajes de la ganancia por gasto para educación",
+          "description": "Por qué el 5 por ciento"
+        },
+        "zh": {
+          "name": "支出对教育的增益学习贫困注释标签",
+          "description": "为什么是百分之五"
+        },
+        "ar": {
+          "name": "تسمية ملاحظة فقر التعلم لكسب إنفاق في تعليم",
+          "description": "لماذا 5 في المئة"
+        }
+      }
     },
     {
       "name": "spending gain for education note model limits",
       "description": "one yearly loss times three shares that are independent of each other, of the country and of the time; the years until the spending is raised and until the children who learn to read earn more are not counted; the avoidable share is a reduction of the learning poverty and is applied to the loss in GDP unchanged; the funding share and the fulfillment probability are assumed for all low and middle income countries together without a split by income or region; the 32 compared education solutions of the start page, which are parts of the solution spending, are not added, because they act on the same avoidable loss",
       "from": "spending gain for education notes",
       "verb": "has a",
-      "to": "model limits"
+      "to": "model limits",
+      "translations": {
+        "de": {
+          "name": "Anmerkung Grenzen des Modells des Gewinns durch Ausgaben bei Bildung",
+          "description": "ein jährlicher Verlust mal drei Anteile, die voneinander, vom Land und von der Zeit unabhängig sind; die Jahre, bis die Ausgaben erhöht sind und bis die Kinder, die lesen lernen, mehr verdienen, werden nicht gezählt; der vermeidbare Anteil ist eine Reduktion der Lernarmut und wird unverändert auf den Verlust im BIP angewendet; der Finanzierungsanteil und die Erfüllungswahrscheinlichkeit werden für alle Länder mit niedrigem und mittlerem Einkommen zusammen ohne Aufteilung nach Einkommen oder Region angenommen; die 32 verglichenen Bildungslösungen der Startseite, die Teile der Lösung Ausgaben sind, werden nicht addiert, weil sie auf denselben vermeidbaren Verlust wirken"
+        },
+        "it": {
+          "name": "nota limiti del modello del guadagno da spesa per istruzione",
+          "description": "una perdita annua moltiplicata per tre quote indipendenti l'una dall'altra, dal paese e dal tempo; gli anni fino all'aumento della spesa e fino a quando i bambini che imparano a leggere guadagnano di più non sono contati; la quota evitabile è una riduzione della povertà di apprendimento ed è applicata invariata alla perdita di PIL; la quota di finanziamento e la probabilità di realizzazione sono ipotizzate per tutti i paesi a basso e medio reddito insieme senza suddivisione per reddito o regione; le 32 soluzioni per l'istruzione confrontate della pagina iniziale, che sono parti della soluzione spesa, non sono sommate, perché agiscono sulla stessa perdita evitabile"
+        },
+        "fr": {
+          "name": "note limites du modèle du gain par dépenses pour éducation",
+          "description": "une perte annuelle multipliée par trois parts indépendantes les unes des autres, du pays et du temps ; les années jusqu'à la hausse des dépenses et jusqu'à ce que les enfants qui apprennent à lire gagnent davantage ne sont pas comptées ; la part évitable est une réduction de la pauvreté des apprentissages et est appliquée telle quelle à la perte de PIB ; la part de financement et la probabilité de réalisation sont supposées pour l'ensemble des pays à revenu faible et intermédiaire sans ventilation par revenu ou par région ; les 32 solutions d'éducation comparées de la page d'accueil, qui font partie de la solution dépenses, ne sont pas additionnées, car elles agissent sur la même perte évitable"
+        },
+        "es": {
+          "name": "nota límites del modelo de la ganancia por gasto para educación",
+          "description": "una pérdida anual multiplicada por tres partes independientes entre sí, del país y del tiempo; no se cuentan los años hasta que se eleve el gasto ni hasta que los niños que aprenden a leer ganen más; la parte evitable es una reducción de la pobreza de aprendizajes y se aplica sin cambios a la pérdida de PIB; la parte de financiamiento y la probabilidad de realización se suponen para todos los países de ingresos bajos y medianos en conjunto sin desglose por ingresos ni región; las 32 soluciones educativas comparadas de la página de inicio, que son partes de la solución gasto, no se suman, porque actúan sobre la misma pérdida evitable"
+        },
+        "zh": {
+          "name": "支出对教育的增益模型局限注释",
+          "description": "一个年度损失乘以三个份额，这三个份额彼此独立，也与国家和时间无关；支出提高之前的年份以及学会阅读的儿童收入增加之前的年份未计入；可避免份额是学习贫困的削减，并被原样应用于国内生产总值的损失；资金需求份额和实现概率是针对所有低收入和中等收入国家整体假设的，未按收入或地区划分；首页上比较的32项教育解决方案是支出这一解决方案的组成部分，未被累加，因为它们作用于同一可避免损失"
+        },
+        "ar": {
+          "name": "ملاحظة حدود النموذج لكسب إنفاق في تعليم",
+          "description": "خسارة سنوية واحدة مضروبة في ثلاث حصص مستقلة بعضها عن بعض وعن البلد وعن الزمن؛ لا تُحتسب السنوات حتى يُرفع الإنفاق وحتى يكسب الأطفال الذين يتعلمون القراءة أكثر؛ الحصة القابلة للتجنب هي تخفيض لفقر التعلم وتُطبَّق على الخسارة في الناتج المحلي الإجمالي دون تغيير؛ تُفترض حصة التمويل واحتمال التحقيق لجميع البلدان المنخفضة والمتوسطة الدخل معًا دون تقسيم حسب الدخل أو المنطقة؛ لا تُضاف حلول التعليم الـ32 المقارنة في الصفحة الرئيسية، وهي أجزاء من حل الإنفاق، لأنها تؤثر في الخسارة القابلة للتجنب نفسها"
+        }
+      }
     },
     {
       "name": "spending gain for education note model limits label",
       "description": "Model limits",
       "from": "spending gain for education note model limits",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkung Grenzen des Modells des Gewinns durch Ausgaben bei Bildung",
+          "description": "Grenzen des Modells"
+        },
+        "it": {
+          "name": "etichetta della nota limiti del modello del guadagno da spesa per istruzione",
+          "description": "Limiti del modello"
+        },
+        "fr": {
+          "name": "libellé de la note limites du modèle du gain par dépenses pour éducation",
+          "description": "Limites du modèle"
+        },
+        "es": {
+          "name": "etiqueta de la nota límites del modelo de la ganancia por gasto para educación",
+          "description": "Límites del modelo"
+        },
+        "zh": {
+          "name": "支出对教育的增益模型局限注释标签",
+          "description": "模型局限"
+        },
+        "ar": {
+          "name": "تسمية ملاحظة حدود النموذج لكسب إنفاق في تعليم",
+          "description": "حدود النموذج"
+        }
+      }
     },
     {
       "name": "spending gain for education note model limits order",
       "from": "spending gain for education note model limits",
       "verb": "is follower of",
-      "to": "spending gain for education note learning poverty"
+      "to": "spending gain for education note learning poverty",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Anmerkung Grenzen des Modells des Gewinns durch Ausgaben bei Bildung"
+        },
+        "it": {
+          "name": "ordine della nota limiti del modello del guadagno da spesa per istruzione"
+        },
+        "fr": {
+          "name": "ordre de la note limites du modèle du gain par dépenses pour éducation"
+        },
+        "es": {
+          "name": "orden de la nota límites del modelo de la ganancia por gasto para educación"
+        },
+        "zh": {
+          "name": "支出对教育的增益模型局限注释顺序"
+        },
+        "ar": {
+          "name": "ترتيب ملاحظة حدود النموذج لكسب إنفاق في تعليم"
+        }
+      }
     }
   ],
   "formulas": [
@@ -919,7 +2881,33 @@
       "assigned": [
         "spending gain for education avoidable share",
         "spending gain for education funding share"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für das Reduktionspotenzial des Gewinns durch Ausgaben bei Bildung",
+          "description": "der Anteil des potenziellen Verlusts der Bildung, den die Bildungsausgaben vermeiden, sobald sie überall eingeführt sind: der vermeidbare Anteil der Lernarmut mal der Anteil davon, der zusätzliches Geld braucht"
+        },
+        "it": {
+          "name": "formula del potenziale di riduzione del guadagno da spesa per istruzione",
+          "description": "la quota della perdita potenziale dell'istruzione che la spesa per l'istruzione evita una volta in vigore ovunque: la quota evitabile della povertà di apprendimento moltiplicata per la quota di essa che richiede denaro aggiuntivo"
+        },
+        "fr": {
+          "name": "formule du potentiel de réduction du gain par dépenses pour éducation",
+          "description": "la part de la perte potentielle de l'éducation que les dépenses d'éducation évitent une fois qu'elles sont en place partout : la part évitable de la pauvreté des apprentissages multipliée par la part de celle-ci qui nécessite de l'argent supplémentaire"
+        },
+        "es": {
+          "name": "fórmula del potencial de reducción de la ganancia por gasto para educación",
+          "description": "la parte de la pérdida potencial de la educación que evita el gasto en educación una vez implantado en todas partes: la parte evitable de la pobreza de aprendizajes multiplicada por la parte de ella que necesita dinero adicional"
+        },
+        "zh": {
+          "name": "支出对教育的增益削减潜力公式",
+          "description": "教育支出在各地实施后所避免的教育潜在损失的份额：学习贫困中可避免的份额乘以其中需要额外资金的份额"
+        },
+        "ar": {
+          "name": "صيغة إمكانية التخفيض لكسب إنفاق في تعليم",
+          "description": "حصة الخسارة المحتملة للتعليم التي يتجنبها الإنفاق على التعليم بعد تطبيقه في كل مكان: الحصة القابلة للتجنب من فقر التعلم مضروبة في الحصة منها التي تحتاج إلى أموال إضافية"
+        }
+      }
     },
     {
       "name": "spending gain for education loss reduction formula",
@@ -928,7 +2916,33 @@
       "assigned": [
         "spending gain for education fulfillment probability",
         "spending gain for education reduction potential"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für die Verlustreduktion des Gewinns durch Ausgaben bei Bildung",
+          "description": "der Anteil des potenziellen Verlusts der Bildung, den die Bildungsausgaben vermeiden: das Reduktionspotenzial mal die Wahrscheinlichkeit, dass die Ausgaben überall auf das nötige Niveau steigen und in kosteneffektive Ansätze fließen, dieselbe Kette wie bei der Verlustreduktion der verglichenen Bildungslösungen"
+        },
+        "it": {
+          "name": "formula della riduzione della perdita del guadagno da spesa per istruzione",
+          "description": "la quota della perdita potenziale dell'istruzione che la spesa per l'istruzione evita: il potenziale di riduzione moltiplicato per la probabilità che la spesa salga ovunque al livello necessario e vada ad approcci efficaci in termini di costi, la stessa catena della riduzione della perdita delle soluzioni per l'istruzione confrontate"
+        },
+        "fr": {
+          "name": "formule de la réduction de la perte du gain par dépenses pour éducation",
+          "description": "la part de la perte potentielle de l'éducation que les dépenses d'éducation évitent : le potentiel de réduction multiplié par la probabilité que les dépenses atteignent partout le niveau nécessaire et aillent à des approches d'un bon rapport coût-efficacité, la même chaîne que pour la réduction de la perte des solutions d'éducation comparées"
+        },
+        "es": {
+          "name": "fórmula de la reducción de la pérdida de la ganancia por gasto para educación",
+          "description": "la parte de la pérdida potencial de la educación que evita el gasto en educación: el potencial de reducción multiplicado por la probabilidad de que el gasto suba en todas partes al nivel necesario y se destine a enfoques costo-efectivos, la misma cadena que la reducción de la pérdida de las soluciones educativas comparadas"
+        },
+        "zh": {
+          "name": "支出对教育的增益损失削减公式",
+          "description": "教育支出所避免的教育潜在损失的份额：削减潜力乘以支出在各地都提高到所需水平并用于具有成本效益的方法的概率，与所比较的教育解决方案的损失削减为同一链条"
+        },
+        "ar": {
+          "name": "صيغة تخفيض الخسارة لكسب إنفاق في تعليم",
+          "description": "حصة الخسارة المحتملة للتعليم التي يتجنبها الإنفاق على التعليم: إمكانية التخفيض مضروبة في احتمال أن يرتفع الإنفاق في كل مكان إلى المستوى المطلوب وأن يذهب إلى نُهج فعالة من حيث التكلفة، وهي السلسلة نفسها المستخدمة في تخفيض الخسارة لحلول التعليم المقارنة"
+        }
+      }
     },
     {
       "name": "spending gain for education potential gain formula",
@@ -937,19 +2951,97 @@
       "assigned": [
         "spending gain for education loss reduction",
         "spending gain for education potential loss"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für den potenziellen Gewinn des Gewinns durch Ausgaben bei Bildung",
+          "description": "der potenzielle Gewinn der Bildungsausgaben in Billionen EUR pro Jahr: der potenzielle Verlust der Bildung mal die Verlustreduktion, sodass der Gewinn nie größer ist als der Verlust"
+        },
+        "it": {
+          "name": "formula del guadagno potenziale del guadagno da spesa per istruzione",
+          "description": "il guadagno potenziale della spesa per l'istruzione in migliaia di miliardi di EUR all'anno: la perdita potenziale dell'istruzione moltiplicata per la riduzione della perdita, così che il guadagno non sia mai maggiore della perdita"
+        },
+        "fr": {
+          "name": "formule du gain potentiel du gain par dépenses pour éducation",
+          "description": "le gain potentiel des dépenses d'éducation en billions d'EUR par an : la perte potentielle de l'éducation multipliée par la réduction de la perte, de sorte que le gain ne soit jamais supérieur à la perte"
+        },
+        "es": {
+          "name": "fórmula de la ganancia potencial de la ganancia por gasto para educación",
+          "description": "la ganancia potencial del gasto en educación en billones de EUR al año: la pérdida potencial de la educación multiplicada por la reducción de la pérdida, de modo que la ganancia nunca sea mayor que la pérdida"
+        },
+        "zh": {
+          "name": "支出对教育的增益潜在增益公式",
+          "description": "教育支出每年的潜在增益，单位为万亿 EUR：教育的潜在损失乘以损失削减，因此增益永远不会大于损失"
+        },
+        "ar": {
+          "name": "صيغة الكسب المحتمل لكسب إنفاق في تعليم",
+          "description": "الكسب المحتمل للإنفاق على التعليم بتريليون EUR سنويًا: الخسارة المحتملة للتعليم مضروبة في تخفيض الخسارة، بحيث لا يكون الكسب أكبر من الخسارة أبدًا"
+        }
+      }
     }
   ],
   "sources": [
     {
       "name": "Azevedo et al. (2021) Will every child be able to read by 2030",
       "description": "Azevedo, J. P., Goldemberg, D., Montoya, S., Nayar, R., Rogers, H., Saavedra, J., Stacy, B. (2021): Will every child be able to read by 2030? World Bank blog Let's Talk Development, 3 May 2021. The World Bank target is by 2030 to reduce by at least half the share of children in low and middle income countries who cannot read by age 10; with the progress rate of 2000 to 2017, 44 percent of the children in 2030 will still be unable to read at age 10; if every country reduced the learning poverty like the top performers over the 2000 to 2015 period, the global learning poverty rate could be reduced from 53 percent in 2015 only to 27 percent in 2030.",
-      "url": "https://blogs.worldbank.org/en/developmenttalk/will-every-child-be-able-read-2030"
+      "url": "https://blogs.worldbank.org/en/developmenttalk/will-every-child-be-able-read-2030",
+      "translations": {
+        "de": {
+          "name": "Azevedo et al. (2021) Will every child be able to read by 2030",
+          "description": "Azevedo, J. P., Goldemberg, D., Montoya, S., Nayar, R., Rogers, H., Saavedra, J., Stacy, B. (2021): Will every child be able to read by 2030? Blog der Weltbank Let's Talk Development, 3. Mai 2021. Das Ziel der Weltbank ist, bis 2030 den Anteil der Kinder in Ländern mit niedrigem und mittlerem Einkommen, die mit 10 Jahren nicht lesen können, mindestens zu halbieren; mit der Fortschrittsrate von 2000 bis 2017 werden 2030 noch 44 Prozent der Kinder mit 10 Jahren nicht lesen können; würde jedes Land die Lernarmut wie die Spitzenreiter im Zeitraum 2000 bis 2015 verringern, könnte die globale Lernarmutsrate nur von 53 Prozent im Jahr 2015 auf 27 Prozent im Jahr 2030 gesenkt werden."
+        },
+        "it": {
+          "name": "Azevedo et al. (2021) Will every child be able to read by 2030",
+          "description": "Azevedo, J. P., Goldemberg, D., Montoya, S., Nayar, R., Rogers, H., Saavedra, J., Stacy, B. (2021): Will every child be able to read by 2030? Blog della Banca Mondiale Let's Talk Development, 3 maggio 2021. L'obiettivo della Banca Mondiale è ridurre entro il 2030 almeno della metà la quota di bambini nei paesi a basso e medio reddito che non sanno leggere a 10 anni; con il ritmo di progresso dal 2000 al 2017, nel 2030 il 44 percento dei bambini non saprà ancora leggere a 10 anni; se ogni paese riducesse la povertà di apprendimento come i migliori nel periodo dal 2000 al 2015, il tasso globale di povertà di apprendimento potrebbe essere ridotto solo dal 53 percento del 2015 al 27 percento del 2030."
+        },
+        "fr": {
+          "name": "Azevedo et al. (2021) Will every child be able to read by 2030",
+          "description": "Azevedo, J. P., Goldemberg, D., Montoya, S., Nayar, R., Rogers, H., Saavedra, J., Stacy, B. (2021): Will every child be able to read by 2030? Blog de la Banque mondiale Let's Talk Development, 3 mai 2021. L'objectif de la Banque mondiale est de réduire d'ici 2030 au moins de moitié la part des enfants des pays à revenu faible et intermédiaire qui ne savent pas lire à 10 ans ; au rythme de progrès de 2000 à 2017, 44 pour cent des enfants ne sauront toujours pas lire à 10 ans en 2030 ; si chaque pays réduisait la pauvreté des apprentissages comme les plus performants sur la période de 2000 à 2015, le taux mondial de pauvreté des apprentissages ne pourrait être réduit que de 53 pour cent en 2015 à 27 pour cent en 2030."
+        },
+        "es": {
+          "name": "Azevedo et al. (2021) Will every child be able to read by 2030",
+          "description": "Azevedo, J. P., Goldemberg, D., Montoya, S., Nayar, R., Rogers, H., Saavedra, J., Stacy, B. (2021): Will every child be able to read by 2030? Blog del Banco Mundial Let's Talk Development, 3 de mayo de 2021. La meta del Banco Mundial es reducir para 2030 al menos a la mitad la proporción de niños de los países de ingresos bajos y medianos que no saben leer a los 10 años; con el ritmo de progreso de 2000 a 2017, en 2030 el 44 por ciento de los niños seguirá sin saber leer a los 10 años; si cada país redujera la pobreza de aprendizajes como los mejores en el período de 2000 a 2015, la tasa mundial de pobreza de aprendizajes solo podría reducirse del 53 por ciento en 2015 al 27 por ciento en 2030."
+        },
+        "zh": {
+          "name": "Azevedo et al. (2021) Will every child be able to read by 2030",
+          "description": "Azevedo, J. P., Goldemberg, D., Montoya, S., Nayar, R., Rogers, H., Saavedra, J., Stacy, B. (2021): Will every child be able to read by 2030? 世界银行博客Let's Talk Development，2021年5月3日。世界银行的目标是到2030年将低收入和中等收入国家中10岁时无法阅读的儿童比例至少减半；按照2000年至2017年的进步速度，2030年仍将有44%的儿童在10岁时无法阅读；如果每个国家都像2000年至2015年期间表现最佳者那样减少学习贫困，全球学习贫困率也只能从2015年的53%降至2030年的27%。"
+        },
+        "ar": {
+          "name": "Azevedo et al. (2021) Will every child be able to read by 2030",
+          "description": "Azevedo, J. P., Goldemberg, D., Montoya, S., Nayar, R., Rogers, H., Saavedra, J., Stacy, B. (2021): Will every child be able to read by 2030? مدونة البنك الدولي Let's Talk Development، 3 مايو 2021. هدف البنك الدولي هو أن يخفض بحلول عام 2030 إلى النصف على الأقل حصة الأطفال في البلدان المنخفضة والمتوسطة الدخل الذين لا يستطيعون القراءة في سن العاشرة؛ وبمعدل التقدم في الفترة من 2000 إلى 2017 سيظل 44 في المئة من الأطفال في عام 2030 غير قادرين على القراءة في سن العاشرة؛ ولو خفض كل بلد فقر التعلم كما فعلت البلدان الأفضل أداءً خلال الفترة من 2000 إلى 2015، لأمكن خفض معدل فقر التعلم العالمي من 53 في المئة في عام 2015 إلى 27 في المئة فقط في عام 2030."
+        }
+      }
     },
     {
       "name": "UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks",
       "description": "UNESCO Global Education Monitoring Report (2023): Can countries afford their national SDG 4 benchmarks? Policy paper, reported by UN News on 14 April 2023 as 'New UNESCO report reveals $97 billion barrier to reaching education targets'. Without USD 97 billion of extra funding per year, low and lower-middle income countries will fail to meet their 2030 national education targets; the largest gap is in sub-Saharan Africa with USD 70 billion per year; around one third of the gap could be filled if donors fulfilled their aid commitments; two thirds of the low and lower-middle income countries cut their public education spending in the first year after the onset of the pandemic.",
-      "url": "https://news.un.org/en/node/1135697"
+      "url": "https://news.un.org/en/node/1135697",
+      "translations": {
+        "de": {
+          "name": "UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks",
+          "description": "UNESCO Global Education Monitoring Report (2023): Can countries afford their national SDG 4 benchmarks? Grundsatzpapier, von UN News am 14. April 2023 gemeldet als „New UNESCO report reveals $97 billion barrier to reaching education targets“. Ohne zusätzliche Finanzmittel von 97 Milliarden USD pro Jahr werden die Länder mit niedrigem und niedrigerem mittlerem Einkommen ihre nationalen Bildungsziele für 2030 verfehlen; die größte Lücke besteht in Subsahara-Afrika mit 70 Milliarden USD pro Jahr; rund ein Drittel der Lücke könnte geschlossen werden, wenn die Geber ihre Hilfszusagen erfüllten; zwei Drittel der Länder mit niedrigem und niedrigerem mittlerem Einkommen kürzten ihre öffentlichen Bildungsausgaben im ersten Jahr nach Beginn der Pandemie."
+        },
+        "it": {
+          "name": "UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks",
+          "description": "UNESCO Global Education Monitoring Report (2023): Can countries afford their national SDG 4 benchmarks? Documento di policy, riportato da UN News il 14 aprile 2023 come «New UNESCO report reveals $97 billion barrier to reaching education targets». Senza 97 miliardi di USD di finanziamenti aggiuntivi all'anno, i paesi a basso reddito e a reddito medio-basso non raggiungeranno i loro obiettivi nazionali di istruzione per il 2030; il divario maggiore si trova nell'Africa subsahariana con 70 miliardi di USD all'anno; circa un terzo del divario potrebbe essere colmato se i donatori rispettassero i loro impegni di aiuto; due terzi dei paesi a basso reddito e a reddito medio-basso hanno tagliato la loro spesa pubblica per l'istruzione nel primo anno dopo l'inizio della pandemia."
+        },
+        "fr": {
+          "name": "UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks",
+          "description": "UNESCO Global Education Monitoring Report (2023): Can countries afford their national SDG 4 benchmarks? Document d'orientation, relayé par UN News le 14 avril 2023 sous le titre « New UNESCO report reveals $97 billion barrier to reaching education targets ». Sans 97 milliards d'USD de financement supplémentaire par an, les pays à faible revenu et à revenu intermédiaire de la tranche inférieure ne parviendront pas à atteindre leurs objectifs nationaux d'éducation pour 2030 ; le plus grand déficit se trouve en Afrique subsaharienne avec 70 milliards d'USD par an ; environ un tiers du déficit pourrait être comblé si les donateurs tenaient leurs engagements d'aide ; deux tiers des pays à faible revenu et à revenu intermédiaire de la tranche inférieure ont réduit leurs dépenses publiques d'éducation au cours de la première année suivant le début de la pandémie."
+        },
+        "es": {
+          "name": "UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks",
+          "description": "UNESCO Global Education Monitoring Report (2023): Can countries afford their national SDG 4 benchmarks? Documento de política, publicado por UN News el 14 de abril de 2023 como «New UNESCO report reveals $97 billion barrier to reaching education targets». Sin 97 mil millones de USD de financiamiento adicional al año, los países de ingresos bajos y medianos bajos no alcanzarán sus metas educativas nacionales para 2030; la mayor brecha está en África subsahariana, con 70 mil millones de USD al año; alrededor de un tercio de la brecha podría cubrirse si los donantes cumplieran sus compromisos de ayuda; dos tercios de los países de ingresos bajos y medianos bajos recortaron su gasto público en educación en el primer año tras el inicio de la pandemia."
+        },
+        "zh": {
+          "name": "UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks",
+          "description": "UNESCO Global Education Monitoring Report (2023): Can countries afford their national SDG 4 benchmarks? 政策文件，UN News于2023年4月14日以“New UNESCO report reveals $97 billion barrier to reaching education targets”为题作了报道。如果每年没有970亿 USD的额外资金，低收入和中低收入国家将无法实现其2030年国家教育目标；最大的缺口在撒哈拉以南非洲，每年700亿 USD；如果捐助方履行其援助承诺，约三分之一的缺口可以填补；三分之二的低收入和中低收入国家在疫情暴发后的第一年削减了公共教育支出。"
+        },
+        "ar": {
+          "name": "UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks",
+          "description": "UNESCO Global Education Monitoring Report (2023): Can countries afford their national SDG 4 benchmarks? ورقة سياسات، أوردتها UN News في 14 أبريل 2023 بعنوان «New UNESCO report reveals $97 billion barrier to reaching education targets». من دون تمويل إضافي قدره 97 مليار USD سنويًا، ستفشل البلدان المنخفضة الدخل والشريحة الدنيا من البلدان المتوسطة الدخل في بلوغ أهدافها الوطنية للتعليم لعام 2030؛ وأكبر فجوة في أفريقيا جنوب الصحراء الكبرى بمقدار 70 مليار USD سنويًا؛ ويمكن سد نحو ثلث الفجوة لو وفى المانحون بالتزاماتهم بالمساعدة؛ وقد خفّض ثلثا البلدان المنخفضة الدخل والشريحة الدنيا من البلدان المتوسطة الدخل إنفاقها العام على التعليم في السنة الأولى بعد بداية الجائحة."
+        }
+      }
     },
     {
       "name": "Akyeampong et al. 2023",
