@@ -187,7 +187,8 @@ class db_object extends TextIdObject
                 $is_del_by_name = (($url_array[url_var::ACTION] ?? '') == url_var::CRUD_DELETE
                     and ($url_array[url_var::NAME] ?? '') != '');
                 if (!$is_del_by_name) {
-                    $msg->add_error_text('Mandatory field id missing in form url array ' . json_encode($url_array));
+                    $url_txt = json_encode(url_var::without_secrets($url_array));
+                    $msg->add_error_text('Mandatory field id missing in form url array ' . $url_txt);
                 }
             }
         }

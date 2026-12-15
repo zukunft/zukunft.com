@@ -186,6 +186,16 @@ class phrase_list_tests
         $wrd_lst = $phr_lst->wrd_lst_all($msg);
         $t->assert($test_name, $wrd_lst->count(), 4);
 
+        // the phrases of a list selected by their ids e.g. to set the phrases of a group from the loaded phrases
+        $test_name = 'get the phrases of a list by their ids';
+        $phr_lst = $t_phr->phrase_list();
+        $sel_lst = $phr_lst->get_by_ids(new phr_ids([word_names::MATH_ID]));
+        $t->assert($test_name, $sel_lst->names(), [word_names::MATH]);
+        // negative: an id that is not in the list selects nothing
+        $test_name = '... but not a phrase that is not in the list';
+        $sel_lst = $phr_lst->get_by_ids(new phr_ids([word_names::TEST_ADD_ID]));
+        $t->assert($test_name, $sel_lst->names(), []);
+
         // TODO Prio 2 add assume time sql statement test
 
         // the year is the time word e.g. "2022" and not the triple "2022 (year)", which has no phrase type,

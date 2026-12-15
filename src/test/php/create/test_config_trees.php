@@ -126,6 +126,8 @@ class test_config_trees
     const string STARTUP = 'startup';
     const string PV = 'pv';
     const string CBAM = 'cbam';
+    // the pinned view of config.yaml for the German speakers only, which opens the NPP vote in German
+    const string AKW = 'akw';
     const string URL = 'url';
     const string URL_VALUE = '/http/view.php?m=4&id=1954';
     const string VIEW_NAME = 'view name';

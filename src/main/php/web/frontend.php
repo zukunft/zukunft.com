@@ -518,12 +518,14 @@ class frontend
      *
      * @param string|null $url_lan the code id of the language of the page url; null if the url names none
      * @param string $cfg_lan the code id of the configured ui language
-     * @return string the language of the url if the ui texts exist in it (languages::MAIN_LANGUAGES), else the configured one
+     * @return string the language of the url if it is a language of the start pages with a translation file e.g. "zh",
+     *                else the configured one; only a language of the list, because the url is never part of a file path
      */
     static function ui_language(?string $url_lan, string $cfg_lan): string
     {
         $result = $cfg_lan;
-        if (in_array($url_lan, languages::MAIN_LANGUAGES, true)) {
+        $is_page_lan = in_array($url_lan, [languages::DEFAULT, ...languages::DATA_LANGUAGES], true);
+        if ($is_page_lan and Translator::has_language_file($url_lan)) {
             $result = $url_lan;
         }
         return $result;
@@ -599,7 +601,7 @@ class frontend
      */
     static function redirect_url(array $url_array, user_message_ui $msg_ui): string
     {
-        $drop = array_merge([url_var::POST_SUBMIT, url_var::SESSION_TOKEN, url_var::USER], url_var::SECRET_VARS);
+        $drop = array_merge([url_var::POST_SUBMIT, url_var::USER], url_var::SECRET_VARS);
         $next_url = array_diff_key($url_array, array_flip($drop));
         // the user of the next page, which differs from the posted one after a login or logout
         $usr_id = $msg_ui->usr?->id_for_url() ?? 0;

@@ -74,7 +74,7 @@ class pinned_pages
     // the separator of the code ids of the languages of a pinned view e.g. "en, de"
     const string PIN_LANGUAGE_SEP = ',';
     // the message id of a text of the start page is its config.yaml key path below startup joined by this char,
-    // which also replaces the spaces of a key e.g. startup_pinned_views_pv_name
+    // which also replaces the spaces of a key e.g. startup_welcome_text
     const string STARTUP_MSG_ID_SEP = '_';
 
 
@@ -105,7 +105,8 @@ class pinned_pages
     }
 
     /**
-     * the url of a pinned view is the same in every language, only its name and tooltip are translated
+     * the url of a pinned view is the same in every language, only its name and tooltip are translated,
+     * except the url of a pinned view of one language, which opens the view in this language
      *
      * @param user_message $msg to report a view or a phrase that the api cannot find
      * @return array the url of each active pinned view by its url name e.g. ["pv" => ["url" => "/http/view.php?m=…"]]
@@ -114,7 +115,40 @@ class pinned_pages
     {
         $result = [];
         foreach ($this->pinned_views_active() as $url_name => $pin) {
-            $result[$url_name] = [words::URL => $this->pinned_url($pin, $msg)];
+            $url = $this->pinned_url($pin, $msg);
+            $result[$url_name] = [words::URL => $this->url_in_own_language($url, $pin)];
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $url the url of the pinned view e.g. of pinned_url()
+     * @param array $pin the pinned view of config.yaml with its languages
+     * @return string the url with the language of the pinned view if it lists only one language that is not the
+     *                default e.g. "/http/view.php?m=16&id=-4108&q=de" for akw, because its short url belongs to the
+     *                speakers of this language, and else unchanged, so the view opens in the language of the session
+     */
+    function url_in_own_language(string $url, array $pin): string
+    {
+        $result = $url;
+        $lan = $this->own_language($pin);
+        if ($lan != '') {
+            $result = html_base::url_set_par($url, url_var::LANGUAGE, $lan);
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $pin the pinned view of config.yaml with its languages
+     * @return string the code id of the only language of the pinned view if it is not the default e.g. "de" for akw,
+     *                in which its short url opens the view, else ''
+     */
+    function own_language(array $pin): string
+    {
+        $result = '';
+        $lan_lst = $this->pin_languages($pin);
+        if (count($lan_lst) == 1 and $lan_lst[0] != languages::DEFAULT) {
+            $result = $lan_lst[0];
         }
         return $result;
     }

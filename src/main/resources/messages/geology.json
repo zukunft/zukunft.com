@@ -20,7 +20,33 @@
           "name": "Q1069",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Geologie",
+          "description": "Wissenschaft von der Zusammensetzung, dem Aufbau, den physikalischen Eigenschaften und der Geschichte der Bestandteile der Erde sowie den Vorgängen, die sie formen"
+        },
+        "it": {
+          "name": "geologia",
+          "description": "studio della composizione, della struttura, delle proprietà fisiche e della storia dei componenti della Terra, e dei processi che li modellano"
+        },
+        "fr": {
+          "name": "géologie",
+          "description": "étude de la composition, de la structure, des propriétés physiques et de l'histoire des constituants de la Terre, ainsi que des processus qui les façonnent"
+        },
+        "es": {
+          "name": "geología",
+          "description": "estudio de la composición, la estructura, las propiedades físicas y la historia de los componentes de la Tierra, y de los procesos que los modelan"
+        },
+        "zh": {
+          "name": "地质学",
+          "description": "研究地球组成物质的成分、结构、物理性质和历史及其形成过程的学科"
+        },
+        "ar": {
+          "name": "جيولوجيا",
+          "description": "دراسة تركيب مكونات الأرض وبنيتها وخصائصها الفيزيائية وتاريخها، والعمليات التي تشكلها"
+        }
+      }
     },
     {
       "name": "science"
@@ -41,7 +67,33 @@
           "name": "Q83353",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Mineralogie",
+          "description": "wissenschaftliche Erforschung der Minerale"
+        },
+        "it": {
+          "name": "mineralogia",
+          "description": "studio scientifico dei minerali"
+        },
+        "fr": {
+          "name": "minéralogie",
+          "description": "étude scientifique des minéraux"
+        },
+        "es": {
+          "name": "mineralogía",
+          "description": "estudio científico de los minerales"
+        },
+        "zh": {
+          "name": "矿物学",
+          "description": "研究矿物的科学"
+        },
+        "ar": {
+          "name": "علم المعادن",
+          "description": "الدراسة العلمية للمعادن"
+        }
+      }
     },
     {
       "name": "petrology",
@@ -55,7 +107,33 @@
           "name": "Q163082",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Petrologie",
+          "description": "Teilgebiet der Geologie, das Entstehung, Zusammensetzung, Verbreitung und Gefüge der Gesteine untersucht"
+        },
+        "it": {
+          "name": "petrologia",
+          "description": "ramo della geologia che studia l'origine, la composizione, la distribuzione e la struttura delle rocce"
+        },
+        "fr": {
+          "name": "pétrologie",
+          "description": "branche de la géologie qui étudie l'origine, la composition, la répartition et la structure des roches"
+        },
+        "es": {
+          "name": "petrología",
+          "description": "rama de la geología que estudia el origen, la composición, la distribución y la estructura de las rocas"
+        },
+        "zh": {
+          "name": "岩石学",
+          "description": "研究岩石的成因、成分、分布和结构的地质学分支"
+        },
+        "ar": {
+          "name": "علم الصخور",
+          "description": "فرع من الجيولوجيا يدرس أصل الصخور وتركيبها وتوزعها وبنيتها"
+        }
+      }
     },
     {
       "name": "geomorphology",
@@ -69,7 +147,33 @@
           "name": "Q52109",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Geomorphologie",
+          "description": "wissenschaftliche Erforschung der Landformen und der Vorgänge, die sie formen"
+        },
+        "it": {
+          "name": "geomorfologia",
+          "description": "studio scientifico delle forme del rilievo e dei processi che le modellano"
+        },
+        "fr": {
+          "name": "géomorphologie",
+          "description": "étude scientifique des formes du relief et des processus qui les façonnent"
+        },
+        "es": {
+          "name": "geomorfología",
+          "description": "estudio científico de las formas del relieve y de los procesos que las modelan"
+        },
+        "zh": {
+          "name": "地貌学",
+          "description": "研究地貌及其塑造过程的科学"
+        },
+        "ar": {
+          "name": "جيومورفولوجيا",
+          "description": "الدراسة العلمية لأشكال سطح الأرض والعمليات التي تشكلها"
+        }
+      }
     },
     {
       "name": "sedimentology",
@@ -83,7 +187,33 @@
           "name": "Q205768",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Sedimentologie",
+          "description": "Wissenschaft von den natürlichen Sedimenten und den Vorgängen ihrer Entstehung"
+        },
+        "it": {
+          "name": "sedimentologia",
+          "description": "studio dei sedimenti naturali e dei processi con cui si formano"
+        },
+        "fr": {
+          "name": "sédimentologie",
+          "description": "étude des sédiments naturels et des processus de leur formation"
+        },
+        "es": {
+          "name": "sedimentología",
+          "description": "estudio de los sedimentos naturales y de los procesos por los que se forman"
+        },
+        "zh": {
+          "name": "沉积学",
+          "description": "研究天然沉积物及其形成过程的学科"
+        },
+        "ar": {
+          "name": "علم الرسوبيات",
+          "description": "دراسة الرواسب الطبيعية والعمليات التي تتكون بها"
+        }
+      }
     },
     {
       "name": "stratigraphy",
@@ -97,7 +227,33 @@
           "name": "Q134783",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Stratigraphie",
+          "description": "Wissenschaft von den Gesteinsschichten und ihrer Schichtbildung"
+        },
+        "it": {
+          "name": "stratigrafia",
+          "description": "studio degli strati rocciosi e del processo di stratificazione"
+        },
+        "fr": {
+          "name": "stratigraphie",
+          "description": "étude des couches de roches et du processus de stratification"
+        },
+        "es": {
+          "name": "estratigrafía",
+          "description": "estudio de las capas de roca y del proceso de estratificación"
+        },
+        "zh": {
+          "name": "地层学",
+          "description": "研究岩层及其成层过程的学科"
+        },
+        "ar": {
+          "name": "علم طبقات الأرض",
+          "description": "دراسة طبقات الصخور وعملية تكوّن الطبقات"
+        }
+      }
     },
     {
       "name": "volcanology",
@@ -111,7 +267,33 @@
           "name": "Q102904",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Vulkanologie",
+          "description": "Teilgebiet der Geologie, das sich der Erforschung der Vulkane widmet"
+        },
+        "it": {
+          "name": "vulcanologia",
+          "description": "campo della geologia dedicato alla ricerca sui vulcani"
+        },
+        "fr": {
+          "name": "volcanologie",
+          "description": "domaine de la géologie consacré à l'étude des volcans"
+        },
+        "es": {
+          "name": "vulcanología",
+          "description": "campo de la geología dedicado a la investigación de los volcanes"
+        },
+        "zh": {
+          "name": "火山学",
+          "description": "致力于研究火山的地质学领域"
+        },
+        "ar": {
+          "name": "علم البراكين",
+          "description": "مجال من الجيولوجيا مخصص لدراسة البراكين"
+        }
+      }
     },
     {
       "name": "seismology",
@@ -125,7 +307,33 @@
           "name": "Q83371",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Seismologie",
+          "description": "wissenschaftliche Erforschung der Erdbeben"
+        },
+        "it": {
+          "name": "sismologia",
+          "description": "studio scientifico dei terremoti"
+        },
+        "fr": {
+          "name": "sismologie",
+          "description": "étude scientifique des séismes"
+        },
+        "es": {
+          "name": "sismología",
+          "description": "estudio científico de los terremotos"
+        },
+        "zh": {
+          "name": "地震学",
+          "description": "研究地震的科学"
+        },
+        "ar": {
+          "name": "علم الزلازل",
+          "description": "الدراسة العلمية للزلازل"
+        }
+      }
     },
     {
       "name": "geochemistry",
@@ -139,7 +347,33 @@
           "name": "Q161764",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Geochemie",
+          "description": "Wissenschaft, die die Chemie auf geologische Systeme anwendet"
+        },
+        "it": {
+          "name": "geochimica",
+          "description": "scienza che applica la chimica ai sistemi geologici"
+        },
+        "fr": {
+          "name": "géochimie",
+          "description": "science qui applique la chimie aux systèmes géologiques"
+        },
+        "es": {
+          "name": "geoquímica",
+          "description": "ciencia que aplica la química a los sistemas geológicos"
+        },
+        "zh": {
+          "name": "地球化学",
+          "description": "将化学应用于地质系统的科学"
+        },
+        "ar": {
+          "name": "كيمياء جيولوجية",
+          "description": "علم يطبق الكيمياء على الأنظمة الجيولوجية"
+        }
+      }
     },
     {
       "name": "geophysics",
@@ -153,7 +387,33 @@
           "name": "Q46255",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Geophysik",
+          "description": "Erforschung der physikalischen Vorgänge und Erscheinungen in der Erde und in ihrer Umgebung sowie ihrer Eigenschaften"
+        },
+        "it": {
+          "name": "geofisica",
+          "description": "studio dei processi e dei fenomeni fisici che avvengono nella Terra e nelle sue vicinanze, e delle loro caratteristiche"
+        },
+        "fr": {
+          "name": "géophysique",
+          "description": "étude des processus et phénomènes physiques qui se produisent dans la Terre et à son voisinage, ainsi que de leurs caractéristiques"
+        },
+        "es": {
+          "name": "geofísica",
+          "description": "estudio de los procesos y fenómenos físicos que ocurren en la Tierra y en sus proximidades, y de sus características"
+        },
+        "zh": {
+          "name": "地球物理学",
+          "description": "研究发生在地球内部及其周围的物理过程和现象及其特征的学科"
+        },
+        "ar": {
+          "name": "جيوفيزياء",
+          "description": "دراسة العمليات والظواهر الفيزيائية التي تحدث في الأرض وفي محيطها، ودراسة خصائصها"
+        }
+      }
     },
     {
       "name": "hydrogeology",
@@ -167,7 +427,33 @@
           "name": "Q179509",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Hydrogeologie",
+          "description": "Wissenschaftszweig, der die Verteilung und Bewegung des Grundwassers untersucht"
+        },
+        "it": {
+          "name": "idrogeologia",
+          "description": "ramo della scienza che studia la distribuzione e il movimento delle acque sotterranee"
+        },
+        "fr": {
+          "name": "hydrogéologie",
+          "description": "branche de la science qui étudie la répartition et le mouvement des eaux souterraines"
+        },
+        "es": {
+          "name": "hidrogeología",
+          "description": "rama de la ciencia que estudia la distribución y el movimiento de las aguas subterráneas"
+        },
+        "zh": {
+          "name": "水文地质学",
+          "description": "研究地下水分布和运动的科学分支"
+        },
+        "ar": {
+          "name": "جيولوجيا المياه",
+          "description": "فرع من العلوم يدرس توزع المياه الجوفية وحركتها"
+        }
+      }
     },
     {
       "name": "paleontology",
@@ -181,7 +467,33 @@
           "name": "Q7205",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Paläontologie",
+          "description": "wissenschaftliche Erforschung der Vergangenheit des Lebens auf der Erde anhand von Fossilien"
+        },
+        "it": {
+          "name": "paleontologia",
+          "description": "studio scientifico del passato della vita sulla Terra attraverso i fossili"
+        },
+        "fr": {
+          "name": "paléontologie",
+          "description": "étude scientifique du passé de la vie sur Terre à travers les fossiles"
+        },
+        "es": {
+          "name": "paleontología",
+          "description": "estudio científico del pasado de la vida en la Tierra a través de los fósiles"
+        },
+        "zh": {
+          "name": "古生物学",
+          "description": "通过化石研究地球生命历史的科学"
+        },
+        "ar": {
+          "name": "علم الأحافير",
+          "description": "الدراسة العلمية لماضي الحياة على الأرض من خلال الأحافير"
+        }
+      }
     },
     {
       "name": "geochronology",
@@ -195,7 +507,33 @@
           "name": "Q213891",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Geochronologie",
+          "description": "Wissenschaft von der Bestimmung des Alters von Gesteinen, Sedimenten und Fossilien"
+        },
+        "it": {
+          "name": "geocronologia",
+          "description": "scienza che determina l'età di rocce, sedimenti e fossili"
+        },
+        "fr": {
+          "name": "géochronologie",
+          "description": "science de la détermination de l'âge des roches, des sédiments et des fossiles"
+        },
+        "es": {
+          "name": "geocronología",
+          "description": "ciencia que determina la edad de las rocas, los sedimentos y los fósiles"
+        },
+        "zh": {
+          "name": "地质年代学",
+          "description": "测定岩石、沉积物和化石年龄的科学"
+        },
+        "ar": {
+          "name": "علم التأريخ الجيولوجي",
+          "description": "علم تحديد أعمار الصخور والرواسب والأحافير"
+        }
+      }
     },
     {
       "name": "glaciology",
@@ -209,7 +547,33 @@
           "name": "Q52120",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Glaziologie",
+          "description": "Wissenschaft von den Gletschern"
+        },
+        "it": {
+          "name": "glaciologia",
+          "description": "studio dei ghiacciai"
+        },
+        "fr": {
+          "name": "glaciologie",
+          "description": "étude des glaciers"
+        },
+        "es": {
+          "name": "glaciología",
+          "description": "estudio de los glaciares"
+        },
+        "zh": {
+          "name": "冰川学",
+          "description": "研究冰川的学科"
+        },
+        "ar": {
+          "name": "علم الجليد",
+          "description": "دراسة الأنهار الجليدية"
+        }
+      }
     },
     {
       "name": "mineral",
@@ -223,7 +587,33 @@
           "name": "Q7946",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Mineral",
+          "description": "natürlich vorkommender, meist anorganischer Stoff mit einer (mehr oder weniger) bestimmten chemischen Zusammensetzung und einer Kristallstruktur"
+        },
+        "it": {
+          "name": "minerale",
+          "description": "sostanza naturale, di solito inorganica, con una composizione chimica (più o meno) definita e una struttura cristallina"
+        },
+        "fr": {
+          "name": "minéral",
+          "description": "substance naturelle, généralement inorganique, ayant une composition chimique (plus ou moins) définie et une structure cristalline"
+        },
+        "es": {
+          "name": "mineral",
+          "description": "sustancia natural, normalmente inorgánica, con una composición química (más o menos) definida y una estructura cristalina"
+        },
+        "zh": {
+          "name": "矿物",
+          "description": "天然存在的、通常为无机的物质，具有（大致）确定的化学成分和晶体结构"
+        },
+        "ar": {
+          "name": "معدن (جيولوجيا)",
+          "description": "مادة طبيعية غير عضوية عادةً، لها تركيب كيميائي محدد (إلى حد ما) وبنية بلورية"
+        }
+      }
     },
     {
       "name": "crystal",
@@ -251,7 +641,33 @@
           "name": "Q43010",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Quarz",
+          "description": "Mineral aus Silicium und Sauerstoff"
+        },
+        "it": {
+          "name": "quarzo",
+          "description": "minerale composto da silicio e ossigeno"
+        },
+        "fr": {
+          "name": "quartz",
+          "description": "minéral composé de silicium et d'oxygène"
+        },
+        "es": {
+          "name": "cuarzo",
+          "description": "mineral compuesto de silicio y oxígeno"
+        },
+        "zh": {
+          "name": "石英",
+          "description": "由硅和氧组成的矿物"
+        },
+        "ar": {
+          "name": "كوارتز",
+          "description": "معدن مكون من السيليكون والأكسجين"
+        }
+      }
     },
     {
       "name": "feldspar",
@@ -265,7 +681,33 @@
           "name": "Q170258",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Feldspat",
+          "description": "Mineralgruppe"
+        },
+        "it": {
+          "name": "feldspato",
+          "description": "gruppo di minerali"
+        },
+        "fr": {
+          "name": "feldspath",
+          "description": "groupe de minéraux"
+        },
+        "es": {
+          "name": "feldespato",
+          "description": "grupo de minerales"
+        },
+        "zh": {
+          "name": "长石",
+          "description": "矿物族"
+        },
+        "ar": {
+          "name": "فلسبار",
+          "description": "مجموعة معدنية"
+        }
+      }
     },
     {
       "name": "mica",
@@ -279,7 +721,33 @@
           "name": "Q114675",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Glimmer",
+          "description": "Gruppe von Phyllosilikat-Mineralen"
+        },
+        "it": {
+          "name": "mica",
+          "description": "gruppo di minerali fillosilicati"
+        },
+        "fr": {
+          "name": "mica",
+          "description": "groupe de minéraux phyllosilicates"
+        },
+        "es": {
+          "name": "mica",
+          "description": "grupo de minerales filosilicatos"
+        },
+        "zh": {
+          "name": "云母",
+          "description": "层状硅酸盐矿物族"
+        },
+        "ar": {
+          "name": "ميكا",
+          "description": "مجموعة من معادن السيليكات الصفائحية"
+        }
+      }
     },
     {
       "name": "calcite",
@@ -293,7 +761,33 @@
           "name": "Q171917",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Calcit",
+          "description": "Carbonatmineral"
+        },
+        "it": {
+          "name": "calcite",
+          "description": "minerale carbonatico"
+        },
+        "fr": {
+          "name": "calcite",
+          "description": "minéral carbonaté"
+        },
+        "es": {
+          "name": "calcita",
+          "description": "mineral carbonatado"
+        },
+        "zh": {
+          "name": "方解石",
+          "description": "碳酸盐矿物"
+        },
+        "ar": {
+          "name": "كالسيت",
+          "description": "معدن كربوناتي"
+        }
+      }
     },
     {
       "name": "olivine",
@@ -307,7 +801,33 @@
           "name": "Q22693",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Olivin",
+          "description": "Mischkristallreihe"
+        },
+        "it": {
+          "name": "olivina",
+          "description": "serie di soluzioni solide"
+        },
+        "fr": {
+          "name": "olivine",
+          "description": "série de solutions solides"
+        },
+        "es": {
+          "name": "olivino",
+          "description": "serie de solución sólida"
+        },
+        "zh": {
+          "name": "橄榄石",
+          "description": "固溶体系列"
+        },
+        "ar": {
+          "name": "أوليفين",
+          "description": "سلسلة محاليل صلبة"
+        }
+      }
     },
     {
       "name": "pyroxene",
@@ -321,7 +841,33 @@
           "name": "Q192880",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Pyroxen",
+          "description": "Gruppe von Inosilikat-Mineralen mit Einfachketten aus Silikattetraedern"
+        },
+        "it": {
+          "name": "pirosseno",
+          "description": "gruppo di minerali inosilicati con catene singole di tetraedri di silice"
+        },
+        "fr": {
+          "name": "pyroxène",
+          "description": "groupe de minéraux inosilicates à chaînes simples de tétraèdres de silice"
+        },
+        "es": {
+          "name": "piroxeno",
+          "description": "grupo de minerales inosilicatos con cadenas simples de tetraedros de sílice"
+        },
+        "zh": {
+          "name": "辉石",
+          "description": "具有硅氧四面体单链的链硅酸盐矿物族"
+        },
+        "ar": {
+          "name": "بيروكسين",
+          "description": "مجموعة من معادن السيليكات السلسلية ذات سلاسل مفردة من رباعيات أوجه السيليكا"
+        }
+      }
     },
     {
       "name": "amphibole",
@@ -335,7 +881,33 @@
           "name": "Q17159",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Amphibol",
+          "description": "jedes Mineral einer Gruppe von Doppelketten-Inosilikaten (Mineralogie)"
+        },
+        "it": {
+          "name": "anfibolo",
+          "description": "qualsiasi minerale di un gruppo di inosilicati a doppia catena (mineralogia)"
+        },
+        "fr": {
+          "name": "amphibole",
+          "description": "tout minéral d'un groupe d'inosilicates à chaîne double (minéralogie)"
+        },
+        "es": {
+          "name": "anfíbol",
+          "description": "cualquier mineral de un grupo de inosilicatos de cadena doble (mineralogía)"
+        },
+        "zh": {
+          "name": "角闪石",
+          "description": "双链状链硅酸盐矿物族中的任一矿物（矿物学）"
+        },
+        "ar": {
+          "name": "أمفيبول",
+          "description": "أي معدن من مجموعة السيليكات السلسلية مزدوجة السلسلة (علم المعادن)"
+        }
+      }
     },
     {
       "name": "hardness",
@@ -362,7 +934,33 @@
           "name": "Q107400",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Spaltbarkeit",
+          "description": "Neigung kristalliner Stoffe, entlang bestimmter kristallographischer Strukturebenen zu spalten"
+        },
+        "it": {
+          "name": "sfaldatura",
+          "description": "tendenza dei materiali cristallini a dividersi lungo piani strutturali cristallografici definiti"
+        },
+        "fr": {
+          "name": "clivage",
+          "description": "tendance des matériaux cristallins à se fendre selon des plans structuraux cristallographiques définis"
+        },
+        "es": {
+          "name": "exfoliación",
+          "description": "tendencia de los materiales cristalinos a romperse a lo largo de planos estructurales cristalográficos definidos"
+        },
+        "zh": {
+          "name": "解理",
+          "description": "晶体材料沿一定晶体学结构面裂开的性质"
+        },
+        "ar": {
+          "name": "انفصام",
+          "description": "ميل المواد البلورية إلى الانشقاق على امتداد مستويات بنيوية بلورية محددة"
+        }
+      }
     },
     {
       "name": "lustre",
@@ -376,7 +974,33 @@
           "name": "Q11998326",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Glanz",
+          "description": "Art und Weise, wie Licht mit der Oberfläche eines Kristalls, Gesteins oder Minerals wechselwirkt"
+        },
+        "it": {
+          "name": "lucentezza",
+          "description": "modo in cui la luce interagisce con la superficie di un cristallo, di una roccia o di un minerale"
+        },
+        "fr": {
+          "name": "éclat",
+          "description": "manière dont la lumière interagit avec la surface d'un cristal, d'une roche ou d'un minéral"
+        },
+        "es": {
+          "name": "brillo",
+          "description": "forma en que la luz interactúa con la superficie de un cristal, una roca o un mineral"
+        },
+        "zh": {
+          "name": "光泽",
+          "description": "光与晶体、岩石或矿物表面相互作用的方式"
+        },
+        "ar": {
+          "name": "بريق",
+          "description": "الطريقة التي يتفاعل بها الضوء مع سطح بلورة أو صخر أو معدن"
+        }
+      }
     },
     {
       "name": "streak",
@@ -390,7 +1014,33 @@
           "name": "Q107775",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Strichfarbe",
+          "description": "Farbe des Pulvers, das entsteht, wenn eine Mineralprobe über eine unverwitterte Fläche gezogen wird"
+        },
+        "it": {
+          "name": "striscio",
+          "description": "colore della polvere prodotta quando un campione di minerale viene strisciato su una superficie non alterata"
+        },
+        "fr": {
+          "name": "couleur du trait",
+          "description": "couleur de la poudre produite lorsqu'on frotte un échantillon de minéral sur une surface non altérée"
+        },
+        "es": {
+          "name": "raya",
+          "description": "color del polvo que se produce cuando una muestra de mineral se arrastra sobre una superficie no meteorizada"
+        },
+        "zh": {
+          "name": "条痕",
+          "description": "矿物标本在未风化的表面上刻划时留下的粉末的颜色"
+        },
+        "ar": {
+          "name": "مخدش",
+          "description": "لون المسحوق الناتج عند حك عينة معدنية على سطح غير مُجوّى"
+        }
+      }
     },
     {
       "name": "ore",
@@ -418,7 +1068,33 @@
           "name": "Q8063",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Gestein",
+          "description": "natürlich vorkommendes festes Aggregat aus einem oder mehreren Mineralen oder Mineraloiden"
+        },
+        "it": {
+          "name": "roccia",
+          "description": "aggregato solido naturale di uno o più minerali o mineraloidi"
+        },
+        "fr": {
+          "name": "roche",
+          "description": "agrégat solide naturel d'un ou de plusieurs minéraux ou minéraloïdes"
+        },
+        "es": {
+          "name": "roca",
+          "description": "agregado sólido natural de uno o más minerales o mineraloides"
+        },
+        "zh": {
+          "name": "岩石",
+          "description": "由一种或多种矿物或准矿物组成的天然固体集合体"
+        },
+        "ar": {
+          "name": "صخر",
+          "description": "تجمع صلب طبيعي من معدن واحد أو أكثر أو من أشباه المعادن"
+        }
+      }
     },
     {
       "name": "magma",
@@ -432,7 +1108,33 @@
           "name": "Q42278",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Magma",
+          "description": "Gemisch aus geschmolzenem oder teilweise geschmolzenem Gestein, flüchtigen Bestandteilen und Feststoffen unter der Erdoberfläche"
+        },
+        "it": {
+          "name": "magma",
+          "description": "miscela di roccia fusa o semifusa, sostanze volatili e solidi che si trova sotto la superficie terrestre"
+        },
+        "fr": {
+          "name": "magma",
+          "description": "mélange de roche fondue ou semi-fondue, de composés volatils et de solides présent sous la surface de la Terre"
+        },
+        "es": {
+          "name": "magma",
+          "description": "mezcla de roca fundida o semifundida, volátiles y sólidos que se encuentra bajo la superficie de la Tierra"
+        },
+        "zh": {
+          "name": "岩浆",
+          "description": "存在于地表以下的由熔融或半熔融岩石、挥发分和固体组成的混合物"
+        },
+        "ar": {
+          "name": "صهارة",
+          "description": "خليط من الصخور المنصهرة أو شبه المنصهرة والمواد المتطايرة والمواد الصلبة يوجد تحت سطح الأرض"
+        }
+      }
     },
     {
       "name": "lava",
@@ -446,7 +1148,33 @@
           "name": "Q40157",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Lava",
+          "description": "geschmolzenes Gestein, das ein Vulkan bei einem Ausbruch ausstößt"
+        },
+        "it": {
+          "name": "lava",
+          "description": "roccia fusa espulsa da un vulcano durante un'eruzione"
+        },
+        "fr": {
+          "name": "lave",
+          "description": "roche en fusion expulsée par un volcan lors d'une éruption"
+        },
+        "es": {
+          "name": "lava",
+          "description": "roca fundida expulsada por un volcán durante una erupción"
+        },
+        "zh": {
+          "name": "熔岩",
+          "description": "火山喷发时喷出的熔融岩石"
+        },
+        "ar": {
+          "name": "حمم بركانية",
+          "description": "صخر منصهر يقذفه البركان أثناء الثوران"
+        }
+      }
     },
     {
       "name": "granite",
@@ -460,7 +1188,33 @@
           "name": "Q41177",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Granit",
+          "description": "häufige Art von intrusivem, felsischem, magmatischem Gestein mit körnigem Gefüge"
+        },
+        "it": {
+          "name": "granito",
+          "description": "tipo comune di roccia ignea intrusiva e felsica a struttura granulare"
+        },
+        "fr": {
+          "name": "granite",
+          "description": "type courant de roche ignée intrusive et felsique à texture grenue"
+        },
+        "es": {
+          "name": "granito",
+          "description": "tipo común de roca ígnea intrusiva y félsica de textura granular"
+        },
+        "zh": {
+          "name": "花岗岩",
+          "description": "常见的一种具粒状结构的侵入性长英质火成岩"
+        },
+        "ar": {
+          "name": "غرانيت",
+          "description": "نوع شائع من الصخور النارية المتداخلة الفلسية ذات نسيج حبيبي"
+        }
+      }
     },
     {
       "name": "basalt",
@@ -474,7 +1228,33 @@
           "name": "Q43338",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Basalt",
+          "description": "mafisches magmatisches Gestein"
+        },
+        "it": {
+          "name": "basalto",
+          "description": "roccia ignea mafica"
+        },
+        "fr": {
+          "name": "basalte",
+          "description": "roche ignée mafique"
+        },
+        "es": {
+          "name": "basalto",
+          "description": "roca ígnea máfica"
+        },
+        "zh": {
+          "name": "玄武岩",
+          "description": "镁铁质火成岩"
+        },
+        "ar": {
+          "name": "بازلت",
+          "description": "صخر ناري مافي"
+        }
+      }
     },
     {
       "name": "limestone",
@@ -488,7 +1268,33 @@
           "name": "Q23757",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kalkstein",
+          "description": "Sedimentgesteine aus der chemischen Verbindung Calciumcarbonat"
+        },
+        "it": {
+          "name": "calcare",
+          "description": "rocce sedimentarie costituite dalla sostanza chimica carbonato di calcio"
+        },
+        "fr": {
+          "name": "calcaire",
+          "description": "roches sédimentaires constituées de la substance chimique carbonate de calcium"
+        },
+        "es": {
+          "name": "caliza",
+          "description": "rocas sedimentarias formadas por la sustancia química carbonato de calcio"
+        },
+        "zh": {
+          "name": "石灰岩",
+          "description": "由化学物质碳酸钙构成的沉积岩"
+        },
+        "ar": {
+          "name": "حجر جيري",
+          "description": "صخور رسوبية مكونة من المادة الكيميائية كربونات الكالسيوم"
+        }
+      }
     },
     {
       "name": "sandstone",
@@ -502,7 +1308,33 @@
           "name": "Q13085",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Sandstein",
+          "description": "Art von Sedimentgestein"
+        },
+        "it": {
+          "name": "arenaria",
+          "description": "tipo di roccia sedimentaria"
+        },
+        "fr": {
+          "name": "grès",
+          "description": "type de roche sédimentaire"
+        },
+        "es": {
+          "name": "arenisca",
+          "description": "tipo de roca sedimentaria"
+        },
+        "zh": {
+          "name": "砂岩",
+          "description": "一种沉积岩"
+        },
+        "ar": {
+          "name": "حجر رملي",
+          "description": "نوع من الصخور الرسوبية"
+        }
+      }
     },
     {
       "name": "shale",
@@ -516,7 +1348,33 @@
           "name": "Q751300",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Schieferton",
+          "description": "feinkörniges, klastisches Sedimentgestein"
+        },
+        "it": {
+          "name": "scisto argilloso",
+          "description": "roccia sedimentaria clastica a grana fine"
+        },
+        "fr": {
+          "name": "schiste argileux",
+          "description": "roche sédimentaire clastique à grain fin"
+        },
+        "es": {
+          "name": "lutita",
+          "description": "roca sedimentaria clástica de grano fino"
+        },
+        "zh": {
+          "name": "页岩",
+          "description": "细粒碎屑沉积岩"
+        },
+        "ar": {
+          "name": "طفل صفحي",
+          "description": "صخر رسوبي فتاتي دقيق الحبيبات"
+        }
+      }
     },
     {
       "name": "marble",
@@ -530,7 +1388,33 @@
           "name": "Q40861",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Marmor",
+          "description": "nicht geschiefertes metamorphes Gestein, das häufig für Skulpturen und als Baumaterial verwendet wird"
+        },
+        "it": {
+          "name": "marmo",
+          "description": "roccia metamorfica non foliata, usata comunemente per la scultura e come materiale da costruzione"
+        },
+        "fr": {
+          "name": "marbre",
+          "description": "roche métamorphique non foliée, couramment utilisée en sculpture et comme matériau de construction"
+        },
+        "es": {
+          "name": "mármol",
+          "description": "roca metamórfica no foliada, de uso común en escultura y como material de construcción"
+        },
+        "zh": {
+          "name": "大理岩",
+          "description": "无叶理的变质岩，常用于雕塑和建筑材料"
+        },
+        "ar": {
+          "name": "رخام",
+          "description": "صخر متحول غير متورق، يُستخدم عادة في النحت وكمادة بناء"
+        }
+      }
     },
     {
       "name": "gneiss",
@@ -544,7 +1428,33 @@
           "name": "Q166409",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Gneis",
+          "description": "häufige und weit verbreitete Gesteinsart"
+        },
+        "it": {
+          "name": "gneiss",
+          "description": "tipo di roccia comune e ampiamente diffuso"
+        },
+        "fr": {
+          "name": "gneiss",
+          "description": "type de roche courant et largement répandu"
+        },
+        "es": {
+          "name": "gneis",
+          "description": "tipo de roca común y ampliamente distribuido"
+        },
+        "zh": {
+          "name": "片麻岩",
+          "description": "常见且分布广泛的一种岩石"
+        },
+        "ar": {
+          "name": "نايس",
+          "description": "نوع شائع وواسع الانتشار من الصخور"
+        }
+      }
     },
     {
       "name": "schist",
@@ -558,7 +1468,33 @@
           "name": "Q15315",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "kristalliner Schiefer",
+          "description": "mittelgradig metamorphes Gestein"
+        },
+        "it": {
+          "name": "scisto",
+          "description": "roccia metamorfica di medio grado"
+        },
+        "fr": {
+          "name": "schiste",
+          "description": "roche métamorphique de degré moyen"
+        },
+        "es": {
+          "name": "esquisto",
+          "description": "roca metamórfica de grado medio"
+        },
+        "zh": {
+          "name": "片岩",
+          "description": "中级变质岩"
+        },
+        "ar": {
+          "name": "شست",
+          "description": "صخر متحول متوسط الدرجة"
+        }
+      }
     },
     {
       "name": "slate",
@@ -572,7 +1508,33 @@
           "name": "Q207079",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Tonschiefer",
+          "description": "feinkörniges, geschiefertes, homogenes, schwach metamorphes Gestein"
+        },
+        "it": {
+          "name": "ardesia",
+          "description": "roccia metamorfica di basso grado, a grana fine, foliata e omogenea"
+        },
+        "fr": {
+          "name": "ardoise",
+          "description": "roche métamorphique de faible degré, à grain fin, foliée et homogène"
+        },
+        "es": {
+          "name": "pizarra",
+          "description": "roca metamórfica de bajo grado, de grano fino, foliada y homogénea"
+        },
+        "zh": {
+          "name": "板岩",
+          "description": "细粒、具叶理、均质的低级变质岩"
+        },
+        "ar": {
+          "name": "أردواز",
+          "description": "صخر متحول منخفض الدرجة، دقيق الحبيبات ومتورق ومتجانس"
+        }
+      }
     },
     {
       "name": "metamorphism",
@@ -586,7 +1548,33 @@
           "name": "Q380971",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Gesteinsmetamorphose",
+          "description": "Umwandlung der Minerale in Gesteinen ohne Aufschmelzen zu Magma, verursacht durch Wärme, Druck und chemisch aktive Fluide"
+        },
+        "it": {
+          "name": "metamorfismo",
+          "description": "trasformazione dei minerali nelle rocce senza fusione in magma, dovuta a calore, pressione e fluidi chimicamente attivi"
+        },
+        "fr": {
+          "name": "métamorphisme",
+          "description": "transformation des minéraux des roches sans fusion en magma, sous l'effet de la chaleur, de la pression et de fluides chimiquement actifs"
+        },
+        "es": {
+          "name": "metamorfismo",
+          "description": "transformación de los minerales de las rocas sin fundirse en magma, debida al calor, la presión y los fluidos químicamente activos"
+        },
+        "zh": {
+          "name": "变质作用",
+          "description": "岩石中的矿物在未熔融成岩浆的情况下，因热、压力和化学活性流体而发生的变化"
+        },
+        "ar": {
+          "name": "تحول صخري",
+          "description": "تغير المعادن في الصخور دون انصهارها إلى صهارة، ويحدث بفعل الحرارة والضغط والموائع النشطة كيميائيًا"
+        }
+      }
     },
     {
       "name": "crystallization",
@@ -600,7 +1588,33 @@
           "name": "Q284256",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kristallisation",
+          "description": "Vorgang, bei dem ein Festkörper mit hochgeordneter atomarer oder molekularer Struktur entsteht"
+        },
+        "it": {
+          "name": "cristallizzazione",
+          "description": "processo con cui si forma un solido dalla struttura atomica o molecolare altamente ordinata"
+        },
+        "fr": {
+          "name": "cristallisation",
+          "description": "processus par lequel se forme un solide à la structure atomique ou moléculaire hautement organisée"
+        },
+        "es": {
+          "name": "cristalización",
+          "description": "proceso por el cual se forma un sólido con una estructura atómica o molecular muy ordenada"
+        },
+        "zh": {
+          "name": "结晶",
+          "description": "形成具有高度有序原子或分子结构的固体的过程"
+        },
+        "ar": {
+          "name": "تبلور",
+          "description": "عملية تتكون بها مادة صلبة ذات بنية ذرية أو جزيئية عالية الانتظام"
+        }
+      }
     },
     {
       "name": "fault",
@@ -614,7 +1628,33 @@
           "name": "Q47089",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Verwerfung",
+          "description": "Bruch oder Unstetigkeit im Gestein, an der eine Verschiebung stattgefunden hat"
+        },
+        "it": {
+          "name": "faglia",
+          "description": "frattura o discontinuità nella roccia lungo la quale si è verificato uno spostamento"
+        },
+        "fr": {
+          "name": "faille",
+          "description": "fracture ou discontinuité dans la roche le long de laquelle il y a eu un déplacement"
+        },
+        "es": {
+          "name": "falla",
+          "description": "fractura o discontinuidad en la roca a lo largo de la cual se ha producido un desplazamiento"
+        },
+        "zh": {
+          "name": "断层",
+          "description": "岩石中两侧发生位移的破裂或不连续面"
+        },
+        "ar": {
+          "name": "صدع",
+          "description": "كسر أو انقطاع في الصخر حدثت على جانبيه إزاحة"
+        }
+      }
     },
     {
       "name": "fold",
@@ -628,7 +1668,33 @@
           "name": "Q81659",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Falte",
+          "description": "geologische Struktur"
+        },
+        "it": {
+          "name": "piega",
+          "description": "struttura geologica"
+        },
+        "fr": {
+          "name": "pli",
+          "description": "structure géologique"
+        },
+        "es": {
+          "name": "pliegue",
+          "description": "estructura geológica"
+        },
+        "zh": {
+          "name": "褶皱",
+          "description": "地质构造"
+        },
+        "ar": {
+          "name": "طية",
+          "description": "بنية جيولوجية"
+        }
+      }
     },
     {
       "name": "anticline",
@@ -642,7 +1708,33 @@
           "name": "Q190147",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Antiklinale",
+          "description": "in der Geologie ist eine Antiklinale eine Art von Falte mit bogenförmiger Gestalt"
+        },
+        "it": {
+          "name": "anticlinale",
+          "description": "in geologia, un'anticlinale è un tipo di piega a forma di arco"
+        },
+        "fr": {
+          "name": "anticlinal",
+          "description": "en géologie, un anticlinal est un type de pli en forme d'arche"
+        },
+        "es": {
+          "name": "anticlinal",
+          "description": "en geología, un anticlinal es un tipo de pliegue con forma de arco"
+        },
+        "zh": {
+          "name": "背斜",
+          "description": "在地质学中，背斜是一种呈拱形的褶皱"
+        },
+        "ar": {
+          "name": "طية محدبة",
+          "description": "في الجيولوجيا، الطية المحدبة نوع من الطيات ذو شكل مقوس"
+        }
+      }
     },
     {
       "name": "syncline",
@@ -656,7 +1748,33 @@
           "name": "Q319440",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Synklinale",
+          "description": "Art einer geologischen Falte"
+        },
+        "it": {
+          "name": "sinclinale",
+          "description": "tipo di piega geologica"
+        },
+        "fr": {
+          "name": "synclinal",
+          "description": "type de pli géologique"
+        },
+        "es": {
+          "name": "sinclinal",
+          "description": "tipo de pliegue geológico"
+        },
+        "zh": {
+          "name": "向斜",
+          "description": "一种地质褶皱"
+        },
+        "ar": {
+          "name": "طية مقعرة",
+          "description": "نوع من الطيات الجيولوجية"
+        }
+      }
     },
     {
       "name": "weathering",
@@ -670,7 +1788,33 @@
           "name": "Q179177",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Verwitterung",
+          "description": "Zerfall von Gesteinen, Böden und Mineralen sowie von künstlichen Materialien durch den Kontakt mit der Atmosphäre, den Lebewesen und den Gewässern der Erde"
+        },
+        "it": {
+          "name": "degradazione meteorica",
+          "description": "disgregazione di rocce, suoli e minerali nonché di materiali artificiali per contatto con l'atmosfera, il biota e le acque della Terra"
+        },
+        "fr": {
+          "name": "altération météorique",
+          "description": "désagrégation des roches, des sols et des minéraux ainsi que des matériaux artificiels au contact de l'atmosphère, du biote et des eaux de la Terre"
+        },
+        "es": {
+          "name": "meteorización",
+          "description": "descomposición de rocas, suelos y minerales, así como de materiales artificiales, por el contacto con la atmósfera, la biota y las aguas de la Tierra"
+        },
+        "zh": {
+          "name": "风化",
+          "description": "岩石、土壤、矿物以及人造材料因与地球大气、生物群和水体接触而发生的破坏分解"
+        },
+        "ar": {
+          "name": "تجوية",
+          "description": "تفتت الصخور والتربة والمعادن والمواد الاصطناعية بفعل ملامستها لغلاف الأرض الجوي وكائناتها الحية ومياهها"
+        }
+      }
     },
     {
       "name": "erosion",
@@ -698,7 +1842,33 @@
           "name": "Q1987070",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Ablagerung",
+          "description": "geologischer Vorgang, bei dem Sedimente, Boden und Gestein einer Landform oder Landmasse hinzugefügt werden"
+        },
+        "it": {
+          "name": "deposizione",
+          "description": "processo geologico in cui sedimenti, suolo e rocce si aggiungono a una forma del rilievo o a una massa continentale"
+        },
+        "fr": {
+          "name": "dépôt (géologie)",
+          "description": "processus géologique par lequel des sédiments, du sol et des roches s'ajoutent à un relief ou à une masse continentale"
+        },
+        "es": {
+          "name": "deposición",
+          "description": "proceso geológico en el que sedimentos, suelo y rocas se añaden a un relieve o a una masa continental"
+        },
+        "zh": {
+          "name": "沉积作用",
+          "description": "沉积物、土壤和岩石被添加到地形或陆块上的地质过程"
+        },
+        "ar": {
+          "name": "إرساب",
+          "description": "عملية جيولوجية تُضاف فيها الرواسب والتربة والصخور إلى تضريس أو كتلة أرضية"
+        }
+      }
     },
     {
       "name": "landslide",
@@ -712,7 +1882,33 @@
           "name": "Q167903",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Erdrutsch",
+          "description": "Art von Naturkatastrophe mit Bodenbewegungen, oft verursacht durch eine Hanginstabilität, die von einem bestimmten Ereignis ausgelöst wird"
+        },
+        "it": {
+          "name": "frana",
+          "description": "tipo di catastrofe naturale che comporta movimenti del terreno, spesso causati dall'instabilità di un pendio innescata da un evento specifico"
+        },
+        "fr": {
+          "name": "glissement de terrain",
+          "description": "type de catastrophe naturelle impliquant des mouvements du sol, souvent causés par une instabilité de pente déclenchée par un événement particulier"
+        },
+        "es": {
+          "name": "deslizamiento de tierra",
+          "description": "tipo de desastre natural que implica movimientos del terreno, a menudo causados por la inestabilidad de una ladera desencadenada por un evento concreto"
+        },
+        "zh": {
+          "name": "滑坡",
+          "description": "一类涉及地面移动的自然灾害，通常由特定事件引发的斜坡失稳造成"
+        },
+        "ar": {
+          "name": "انزلاق أرضي",
+          "description": "نوع من الكوارث الطبيعية يتضمن حركات أرضية، وكثيرًا ما ينتج عن عدم استقرار المنحدرات بسبب حدث معين"
+        }
+      }
     },
     {
       "name": "soil",
@@ -740,7 +1936,33 @@
           "name": "Q180184",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Sediment",
+          "description": "Partikelmaterial, das auf der Landoberfläche abgelagert wird"
+        },
+        "it": {
+          "name": "sedimento",
+          "description": "materiale particellare che si deposita sulla superficie del terreno"
+        },
+        "fr": {
+          "name": "sédiment",
+          "description": "matière particulaire déposée à la surface des terres"
+        },
+        "es": {
+          "name": "sedimento",
+          "description": "material particulado que se deposita sobre la superficie del terreno"
+        },
+        "zh": {
+          "name": "沉积物",
+          "description": "沉积在陆地表面的颗粒物质"
+        },
+        "ar": {
+          "name": "رواسب",
+          "description": "مادة جسيمية تترسب على سطح اليابسة"
+        }
+      }
     },
     {
       "name": "sedimentation",
@@ -754,7 +1976,33 @@
           "name": "Q635485",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Sedimentation",
+          "description": "Ablagerung / Abscheidung von Teilchen aus Fluiden oder Gasen unter dem Einfluss der Schwerkraft oder der Zentrifugalkraft"
+        },
+        "it": {
+          "name": "sedimentazione",
+          "description": "deposito / separazione di particelle da fluidi o gas sotto l'effetto della gravità o della forza centrifuga"
+        },
+        "fr": {
+          "name": "sédimentation",
+          "description": "dépôt / séparation de particules à partir de fluides ou de gaz sous l'effet de la gravité ou de la force centrifuge"
+        },
+        "es": {
+          "name": "sedimentación",
+          "description": "depósito / separación de partículas de fluidos o gases por efecto de la gravedad o de la fuerza centrífuga"
+        },
+        "zh": {
+          "name": "沉降",
+          "description": "颗粒在重力或离心力作用下从流体或气体中沉积 / 分离出来"
+        },
+        "ar": {
+          "name": "ترسيب",
+          "description": "ترسب الجسيمات / انفصالها عن الموائع أو الغازات بتأثير الجاذبية أو القوة الطاردة المركزية"
+        }
+      }
     },
     {
       "name": "lithification",
@@ -768,7 +2016,33 @@
           "name": "Q1191052",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Lithifizierung",
+          "description": "geologischer Vorgang"
+        },
+        "it": {
+          "name": "litificazione",
+          "description": "processo geologico"
+        },
+        "fr": {
+          "name": "lithification",
+          "description": "processus géologique"
+        },
+        "es": {
+          "name": "litificación",
+          "description": "proceso geológico"
+        },
+        "zh": {
+          "name": "岩化作用",
+          "description": "地质过程"
+        },
+        "ar": {
+          "name": "تصخر",
+          "description": "عملية جيولوجية"
+        }
+      }
     },
     {
       "name": "compaction",
@@ -782,7 +2056,33 @@
           "name": "Q1414356",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kompaktion",
+          "description": "geologischer Vorgang, bei dem ein Sediment durch den Auflastdruck nach und nach seine Porosität verliert"
+        },
+        "it": {
+          "name": "compattazione",
+          "description": "processo geologico per cui un sedimento perde progressivamente la sua porosità per effetto della pressione del carico"
+        },
+        "fr": {
+          "name": "compaction",
+          "description": "processus géologique par lequel un sédiment perd progressivement sa porosité sous l'effet de la pression due à la charge"
+        },
+        "es": {
+          "name": "compactación",
+          "description": "proceso geológico por el cual un sedimento pierde progresivamente su porosidad por efecto de la presión de la carga"
+        },
+        "zh": {
+          "name": "压实作用",
+          "description": "沉积物在上覆荷载压力作用下逐渐失去孔隙度的地质过程"
+        },
+        "ar": {
+          "name": "تراص",
+          "description": "عملية جيولوجية يفقد فيها الراسب مساميته تدريجيًا بفعل الضغط الناتج عن الحمل"
+        }
+      }
     },
     {
       "name": "cementation",
@@ -796,7 +2096,33 @@
           "name": "Q189315",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Zementation",
+          "description": "Begriff der Geologie"
+        },
+        "it": {
+          "name": "cementazione",
+          "description": "termine della geologia"
+        },
+        "fr": {
+          "name": "cimentation",
+          "description": "terme de géologie"
+        },
+        "es": {
+          "name": "cementación",
+          "description": "término de geología"
+        },
+        "zh": {
+          "name": "胶结作用",
+          "description": "地质学术语"
+        },
+        "ar": {
+          "name": "سمنتة",
+          "description": "مصطلح في الجيولوجيا"
+        }
+      }
     },
     {
       "name": "stratum",
@@ -810,7 +2136,33 @@
           "name": "Q12758989",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Gesteinsschicht",
+          "description": "Schicht aus Sedimentgestein oder Boden mit in sich einheitlichen Eigenschaften"
+        },
+        "it": {
+          "name": "strato roccioso",
+          "description": "strato di roccia sedimentaria o di suolo con caratteristiche internamente omogenee"
+        },
+        "fr": {
+          "name": "strate",
+          "description": "couche de roche sédimentaire ou de sol aux caractéristiques internes homogènes"
+        },
+        "es": {
+          "name": "estrato (geología)",
+          "description": "capa de roca sedimentaria o de suelo con características internamente homogéneas"
+        },
+        "zh": {
+          "name": "岩层",
+          "description": "内部特征一致的沉积岩层或土层"
+        },
+        "ar": {
+          "name": "طبقة صخرية",
+          "description": "طبقة من الصخر الرسوبي أو التربة ذات خصائص متجانسة داخليًا"
+        }
+      }
     },
     {
       "name": "unconformity",
@@ -824,7 +2176,33 @@
           "name": "Q876798",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Diskordanz",
+          "description": "gestörte Ablagerung von Sedimenten"
+        },
+        "it": {
+          "name": "discordanza",
+          "description": "deposizione alterata di sedimenti"
+        },
+        "fr": {
+          "name": "discordance",
+          "description": "dépôt de sédiments perturbé"
+        },
+        "es": {
+          "name": "discordancia",
+          "description": "deposición de sedimentos alterada"
+        },
+        "zh": {
+          "name": "不整合",
+          "description": "受扰动的沉积物沉积"
+        },
+        "ar": {
+          "name": "عدم توافق",
+          "description": "إرساب مضطرب للرواسب"
+        }
+      }
     },
     {
       "name": "volcano",
@@ -838,7 +2216,33 @@
           "name": "Q8072",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Vulkan",
+          "description": "natürliche Öffnung oder Spalte an der Oberfläche, meist in Form eines Berges"
+        },
+        "it": {
+          "name": "vulcano",
+          "description": "apertura o fessura naturale della superficie, di solito a forma di montagna"
+        },
+        "fr": {
+          "name": "volcan",
+          "description": "ouverture ou fissure naturelle de la surface, généralement en forme de montagne"
+        },
+        "es": {
+          "name": "volcán",
+          "description": "abertura o fisura natural de la superficie, normalmente con forma de montaña"
+        },
+        "zh": {
+          "name": "火山",
+          "description": "地表的天然喷口或裂隙，通常呈山体形态"
+        },
+        "ar": {
+          "name": "بركان",
+          "description": "فتحة أو شق طبيعي في سطح الأرض، يتخذ عادة شكل جبل"
+        }
+      }
     },
     {
       "name": "caldera",
@@ -852,7 +2256,33 @@
           "name": "Q159954",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Caldera",
+          "description": "kesselförmige vulkanische Struktur, die meist durch den Einsturz des Bodens nach einem Vulkanausbruch entsteht"
+        },
+        "it": {
+          "name": "caldera",
+          "description": "struttura vulcanica a forma di calderone, di solito formata dal collasso del terreno dopo un'eruzione vulcanica"
+        },
+        "fr": {
+          "name": "caldeira",
+          "description": "structure volcanique en forme de chaudron, généralement formée par l'effondrement du sol à la suite d'une éruption volcanique"
+        },
+        "es": {
+          "name": "caldera",
+          "description": "estructura volcánica en forma de caldero, formada normalmente por el hundimiento del terreno tras una erupción volcánica"
+        },
+        "zh": {
+          "name": "破火山口",
+          "description": "通常因火山喷发后地面塌陷而形成的锅状火山地貌"
+        },
+        "ar": {
+          "name": "كالديرا",
+          "description": "معلم بركاني يشبه المرجل، يتكون عادة بانهيار الأرض عقب ثوران بركاني"
+        }
+      }
     },
     {
       "name": "hotspot",
@@ -866,7 +2296,33 @@
           "name": "Q105131",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Hotspot",
+          "description": "vulkanische Region"
+        },
+        "it": {
+          "name": "punto caldo",
+          "description": "regione vulcanica"
+        },
+        "fr": {
+          "name": "point chaud",
+          "description": "région volcanique"
+        },
+        "es": {
+          "name": "punto caliente",
+          "description": "región volcánica"
+        },
+        "zh": {
+          "name": "热点",
+          "description": "火山活动区域"
+        },
+        "ar": {
+          "name": "نقطة ساخنة",
+          "description": "منطقة بركانية"
+        }
+      }
     },
     {
       "name": "earthquake",
@@ -880,7 +2336,33 @@
           "name": "Q7944",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Erdbeben",
+          "description": "Folge einer plötzlichen Freisetzung von Energie in der Erdkruste, die seismische Wellen erzeugt"
+        },
+        "it": {
+          "name": "terremoto",
+          "description": "risultato di un improvviso rilascio di energia nella crosta terrestre che genera onde sismiche"
+        },
+        "fr": {
+          "name": "séisme",
+          "description": "résultat d'une libération soudaine d'énergie dans la croûte terrestre qui produit des ondes sismiques"
+        },
+        "es": {
+          "name": "terremoto",
+          "description": "resultado de una liberación repentina de energía en la corteza terrestre que genera ondas sísmicas"
+        },
+        "zh": {
+          "name": "地震",
+          "description": "地壳中能量突然释放并产生地震波的结果"
+        },
+        "ar": {
+          "name": "زلزال",
+          "description": "نتيجة انطلاق مفاجئ للطاقة في القشرة الأرضية يولّد موجات زلزالية"
+        }
+      }
     },
     {
       "name": "epicenter",
@@ -894,7 +2376,33 @@
           "name": "Q106032",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Epizentrum",
+          "description": "Punkt auf der Erdoberfläche, der bei einem Erdbeben direkt über dem Hypozentrum liegt"
+        },
+        "it": {
+          "name": "epicentro",
+          "description": "punto della superficie terrestre situato direttamente sopra l'ipocentro di un terremoto"
+        },
+        "fr": {
+          "name": "épicentre",
+          "description": "point de la surface de la Terre situé directement au-dessus de l'hypocentre d'un séisme"
+        },
+        "es": {
+          "name": "epicentro",
+          "description": "punto de la superficie terrestre situado directamente sobre el hipocentro de un terremoto"
+        },
+        "zh": {
+          "name": "震中",
+          "description": "地震中位于震源正上方的地表点"
+        },
+        "ar": {
+          "name": "مركز سطحي",
+          "description": "نقطة على سطح الأرض تقع مباشرة فوق بؤرة الزلزال"
+        }
+      }
     },
     {
       "name": "hypocenter",
@@ -908,7 +2416,33 @@
           "name": "Q107410",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Hypozentrum",
+          "description": "Ort eines Erdbebens oder einer Kernexplosion"
+        },
+        "it": {
+          "name": "ipocentro",
+          "description": "luogo di origine di un terremoto o di un'esplosione nucleare"
+        },
+        "fr": {
+          "name": "hypocentre",
+          "description": "lieu d'origine d'un séisme ou d'une explosion nucléaire"
+        },
+        "es": {
+          "name": "hipocentro",
+          "description": "lugar de origen de un terremoto o de una explosión nuclear"
+        },
+        "zh": {
+          "name": "震源",
+          "description": "地震或核爆炸的发生位置"
+        },
+        "ar": {
+          "name": "بؤرة زلزالية",
+          "description": "موضع حدوث زلزال أو انفجار نووي"
+        }
+      }
     },
     {
       "name": "tsunami",
@@ -922,7 +2456,33 @@
           "name": "Q8070",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Tsunami",
+          "description": "Folge von Wasserwellen, die durch die Verdrängung eines großen Volumens eines Gewässers ausgelöst wird"
+        },
+        "it": {
+          "name": "tsunami",
+          "description": "serie di onde d'acqua causate dallo spostamento di un grande volume di una massa d'acqua"
+        },
+        "fr": {
+          "name": "tsunami",
+          "description": "série de vagues provoquées par le déplacement d'un grand volume d'une masse d'eau"
+        },
+        "es": {
+          "name": "tsunami",
+          "description": "serie de olas causadas por el desplazamiento de un gran volumen de una masa de agua"
+        },
+        "zh": {
+          "name": "海啸",
+          "description": "由大量水体位移引起的一系列水波"
+        },
+        "ar": {
+          "name": "تسونامي",
+          "description": "سلسلة من موجات الماء تنتج عن إزاحة حجم كبير من مسطح مائي"
+        }
+      }
     },
     {
       "name": "crust",
@@ -936,7 +2496,33 @@
           "name": "Q4232578",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kruste",
+          "description": "äußerste feste Schale eines Gesteinsplaneten, Zwergplaneten oder natürlichen Satelliten, die sich chemisch vom darunterliegenden Mantel unterscheidet"
+        },
+        "it": {
+          "name": "crosta",
+          "description": "involucro solido più esterno di un pianeta roccioso, di un pianeta nano o di un satellite naturale, chimicamente distinto dal mantello sottostante"
+        },
+        "fr": {
+          "name": "croûte",
+          "description": "enveloppe solide la plus externe d'une planète rocheuse, d'une planète naine ou d'un satellite naturel, chimiquement distincte du manteau sous-jacent"
+        },
+        "es": {
+          "name": "corteza",
+          "description": "capa sólida más externa de un planeta rocoso, un planeta enano o un satélite natural, químicamente distinta del manto subyacente"
+        },
+        "zh": {
+          "name": "地壳",
+          "description": "岩质行星、矮行星或天然卫星最外层的固体壳层，其化学成分与下伏地幔不同"
+        },
+        "ar": {
+          "name": "قشرة",
+          "description": "الغلاف الصلب الخارجي لكوكب صخري أو كوكب قزم أو قمر طبيعي، ويختلف كيميائيًا عن الوشاح الواقع تحته"
+        }
+      }
     },
     {
       "name": "mantle",
@@ -950,7 +2536,33 @@
           "name": "Q4364434",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Mantel (Geologie)",
+          "description": "Schicht im Inneren eines Planetenkörpers"
+        },
+        "it": {
+          "name": "mantello",
+          "description": "strato all'interno di un corpo planetario"
+        },
+        "fr": {
+          "name": "manteau",
+          "description": "couche à l'intérieur d'un corps planétaire"
+        },
+        "es": {
+          "name": "manto",
+          "description": "capa del interior de un cuerpo planetario"
+        },
+        "zh": {
+          "name": "地幔",
+          "description": "行星体内部的一个圈层"
+        },
+        "ar": {
+          "name": "وشاح",
+          "description": "طبقة داخل جرم كوكبي"
+        }
+      }
     },
     {
       "name": "lithosphere",
@@ -964,7 +2576,33 @@
           "name": "Q83296",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Lithosphäre",
+          "description": "starre, äußerste Schale eines erdähnlichen Planeten oder natürlichen Satelliten, die durch ihre starren mechanischen Eigenschaften bestimmt ist"
+        },
+        "it": {
+          "name": "litosfera",
+          "description": "involucro rigido più esterno di un pianeta di tipo terrestre o di un satellite naturale, definito dalle sue proprietà meccaniche rigide"
+        },
+        "fr": {
+          "name": "lithosphère",
+          "description": "enveloppe rigide la plus externe d'une planète de type terrestre ou d'un satellite naturel, définie par ses propriétés mécaniques rigides"
+        },
+        "es": {
+          "name": "litosfera",
+          "description": "capa rígida más externa de un planeta de tipo terrestre o de un satélite natural, definida por sus propiedades mecánicas rígidas"
+        },
+        "zh": {
+          "name": "岩石圈",
+          "description": "类地行星或天然卫星最外层的刚性圈层，以其刚性力学性质界定"
+        },
+        "ar": {
+          "name": "غلاف صخري",
+          "description": "الغلاف الخارجي الصلب لكوكب من النوع الأرضي أو لقمر طبيعي، ويُعرَّف بخصائصه الميكانيكية الصلبة"
+        }
+      }
     },
     {
       "name": "asthenosphere",
@@ -978,7 +2616,33 @@
           "name": "Q166257",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Asthenosphäre",
+          "description": "hochviskoser, mechanisch schwacher und duktiler Bereich des Erdmantels"
+        },
+        "it": {
+          "name": "astenosfera",
+          "description": "regione del mantello terrestre altamente viscosa, meccanicamente debole e duttile"
+        },
+        "fr": {
+          "name": "asthénosphère",
+          "description": "région très visqueuse, mécaniquement faible et ductile du manteau terrestre"
+        },
+        "es": {
+          "name": "astenosfera",
+          "description": "región del manto terrestre muy viscosa, mecánicamente débil y dúctil"
+        },
+        "zh": {
+          "name": "软流圈",
+          "description": "地幔中高黏度、力学强度低且具延展性的区域"
+        },
+        "ar": {
+          "name": "غلاف موري",
+          "description": "منطقة شديدة اللزوجة وضعيفة ميكانيكيًا ولدنة من وشاح الأرض"
+        }
+      }
     },
     {
       "name": "isostasy",
@@ -992,7 +2656,33 @@
           "name": "Q188719",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Isostasie",
+          "description": "Zustand des Schweregleichgewichts zwischen Erdkruste und Erdmantel"
+        },
+        "it": {
+          "name": "isostasia",
+          "description": "stato di equilibrio gravitazionale tra la crosta e il mantello terrestri"
+        },
+        "fr": {
+          "name": "isostasie",
+          "description": "état d'équilibre gravitationnel entre la croûte et le manteau terrestres"
+        },
+        "es": {
+          "name": "isostasia",
+          "description": "estado de equilibrio gravitacional entre la corteza y el manto terrestres"
+        },
+        "zh": {
+          "name": "地壳均衡",
+          "description": "地壳与地幔之间的重力平衡状态"
+        },
+        "ar": {
+          "name": "توازن إيزوستاتي",
+          "description": "حالة من التوازن التثاقلي بين قشرة الأرض ووشاحها"
+        }
+      }
     },
     {
       "name": "subduction",
@@ -1006,7 +2696,33 @@
           "name": "Q176318",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Subduktion",
+          "description": "geologischer Vorgang an den Grenzen tektonischer Platten"
+        },
+        "it": {
+          "name": "subduzione",
+          "description": "processo geologico ai margini delle placche tettoniche"
+        },
+        "fr": {
+          "name": "subduction",
+          "description": "processus géologique aux limites des plaques tectoniques"
+        },
+        "es": {
+          "name": "subducción",
+          "description": "proceso geológico en los límites de las placas tectónicas"
+        },
+        "zh": {
+          "name": "俯冲",
+          "description": "发生在构造板块边界的地质过程"
+        },
+        "ar": {
+          "name": "اندساس",
+          "description": "عملية جيولوجية عند حدود الصفائح التكتونية"
+        }
+      }
     },
     {
       "name": "groundwater",

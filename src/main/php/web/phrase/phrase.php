@@ -126,7 +126,7 @@ class phrase extends combine_named
         } elseif ($obj instanceof word) {
             $obj->url_mapper($url_array, $msg, $dto);
         } else {
-            $msg->add_error_text('Phrase class missing in url ' . json_encode($url_array));
+            $msg->add_error_text('Phrase class missing in url ' . json_encode(url_var::without_secrets($url_array)));
         }
         return $msg;
     }

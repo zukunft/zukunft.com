@@ -12,6 +12,7 @@
       - "{{ zukunft_test_run | default({}) }}"
       - "{{ zukunft_full_load_run | default({}) }}"
       - "{{ zukunft_installation_run | default({}) }}"
+      - "{{ zukunft_pod_check_run | default({}) }}"
     zukunft_php_outputs: "{{ zukunft_php_runs | map(attribute='stdout', default='') }}"
     zukunft_php_found: "{{ zukunft_php_outputs | map('regex_findall', '^([0-9]+) (?:test|internal) errors$', multiline=True) }}"
     zukunft_php_errors: "{{ zukunft_php_found | flatten | map('int') | sum }}"
@@ -90,6 +91,15 @@
     - name: Check the installed pod without a change of its database
       ansible.builtin.command: php {{ zukunft_www_root }}/test/test_installation.php
       register: zukunft_installation_run
+      changed_when: false
+      tags: [zukunft, zukunft_check]
+
+    # the last step, like the end of script/install.sh, and in every run, also on prod, because it only reads the pages
+    # by http GET without a form: the views, the start pages and the short urls of the pinned views; after the check
+    # of the database, because a page call may write e.g. the page cache; its errors are counted in the result
+    - name: Check the pages of the pod by http without a form
+      ansible.builtin.command: php {{ zukunft_www_root }}/bin/pod_check.php {{ zukunft_this_url }}
+      register: zukunft_pod_check_run
       changed_when: false
       tags: [zukunft, zukunft_check]
 

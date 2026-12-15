@@ -4,8 +4,8 @@
             "pageid": 305,
             "ns": 0,
             "title": "Q167",
-            "lastrevid": 2582092809,
-            "modified": "2026-12-13T18:07:30Z",
+            "lastrevid": 2582947636,
+            "modified": "2026-12-15T10:25:26Z",
             "type": "item",
             "id": "Q167",
             "labels": {
@@ -1654,15 +1654,15 @@
                 "mul": [
                     {
                         "language": "mul",
-                        "value": "3.14"
-                    },
-                    {
-                        "language": "mul",
                         "value": "τ/2"
                     },
                     {
                         "language": "mul",
                         "value": "3.1415926535897932384"
+                    },
+                    {
+                        "language": "mul",
+                        "value": "3.14..."
                     }
                 ],
                 "mag": [

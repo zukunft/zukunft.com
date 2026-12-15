@@ -91,6 +91,8 @@ class language_tests
 
     // a language code that languages.csv does not name
     const string LANGUAGE_CODE_UNKNOWN = 'xx';
+    // a language code of a url that points from the folder of the translation files to config.yaml
+    const string LANGUAGE_CODE_PATH = '..' . DIRECTORY_SEPARATOR . 'config';
 
     function run(test_cleanup $t): void
     {
@@ -310,8 +312,8 @@ class language_tests
         $test_name = '... by its local name and not by its English name';
         $de_by_name = '>' . languages::TRANSLATE_NAME . $a_end;
         $t->assert_text_not_contains($test_name, $links, $de_by_name);
-        // e.g. the eight languages of the database in three columns on a wide screen, without dots (style_html.css)
-        $test_name = '... in up to three columns';
+        // e.g. all languages of the database in up to seven columns on a wide screen, without dots (style_html.css)
+        $test_name = '... in up to seven columns';
         $columns_class = html_base::CLASS_HTML . '="' . html_base::CLASS_LIST_COLUMNS . '"';
         $t->assert_text_contains($test_name, $links, $columns_class);
         // negative: the language menu of the header is a drop-down list in one column
@@ -458,8 +460,19 @@ class language_tests
         $ui_lan = frontend::ui_language(null, language_codes::SYS);
         $t->assert($test_name, $ui_lan, language_codes::SYS);
 
+        // e.g. the loading text "Collecting data …" of view.php?m=1&q=zh, because zh.yaml has every ui text
+        $test_name = 'the ui texts of a language of the start pages follow the page url e.g. Chinese';
+        $ui_lan = frontend::ui_language(languages::LONG_CHAR, language_codes::SYS);
+        $t->assert($test_name, $ui_lan, languages::LONG_CHAR);
+
+        // negative: e.g. Hindi, which has no translation file
         $test_name = 'the ui texts of a language without ui translation keep the configured language';
-        $ui_lan = frontend::ui_language(languages::NICE, language_codes::SYS);
+        $ui_lan = frontend::ui_language(languages::EXTRA, language_codes::SYS);
+        $t->assert($test_name, $ui_lan, language_codes::SYS);
+
+        // negative: the language of the url is never part of the path of a file, e.g. not of config.yaml
+        $test_name = 'the ui texts of a page url with a path as language keep the configured language';
+        $ui_lan = frontend::ui_language(self::LANGUAGE_CODE_PATH, language_codes::SYS);
         $t->assert($test_name, $ui_lan, language_codes::SYS);
 
         $t->subheader($ts . 'api call');

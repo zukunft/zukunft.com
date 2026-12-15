@@ -195,6 +195,17 @@
     \-- renamed - section for function renamed not yet defined that it should be set and get in /group/group.php
     \-- name_field - section for function name_field is expected to be sql fields in /group/group.php
     \-- grp - section for function grp not yet defined that it should be set and get in /group/group.php
+    \-- translation_fields - section for function translation_fields not yet defined that it should be translation in /g
+            roup/group.php
+    \-- set_translation - section for function set_translation is expected to be set and get in /group/group.php
+    \-- translation_from_row - section for function translation_from_row not yet defined that it should be translation i
+            n /group/group.php
+    \-- translation_db_fields - section for function translation_db_fields not yet defined that it should be translation
+             in /group/group.php
+    \-- translation_log_field - section for function translation_log_field not yet defined that it should be translation
+             in /group/group.php
+    \-- translation_log_text - section for function translation_log_text not yet defined that it should be translation i
+            n /group/group.php
     \-- set_saved - section for function set_saved is expected to be set and get in /group/group.php
     \-- can_be_ready - section for function can_be_ready is expected to be check in /group/group.php
     \-- delta - section for function delta is expected to be del in /group/group.php
@@ -3853,6 +3864,25 @@
             elds in /sandbox/sandbox_multi.php
     \-- sql_delete - section for function sql_delete not yet defined that it should be save helper - save fields in /san
             dbox/sandbox_multi.php
+    \-- is_translation - section for function is_translation is expected to be info in /sandbox/sandbox_multi.php
+    \-- translation_fields - section for function translation_fields not yet defined that it should be translation in /s
+            andbox/sandbox_multi.php
+    \-- is_translatable - section for function is_translatable is expected to be info in /sandbox/sandbox_multi.php
+    \-- load_sql_translations - section for function load_sql_translations is expected to be load sql in /sandbox/sandbo
+            x_multi.php
+    \-- save_translations - section for function save_translations is expected to be save in /sandbox/sandbox_multi.php
+    \-- translation_object - section for function translation_object not yet defined that it should be translation in /s
+            andbox/sandbox_multi.php
+    \-- set_translation - section for function set_translation is expected to be set and get in /sandbox/sandbox_multi.p
+            hp
+    \-- translation_from_row - section for function translation_from_row not yet defined that it should be translation i
+            n /sandbox/sandbox_multi.php
+    \-- translation_db_fields - section for function translation_db_fields not yet defined that it should be translation
+             in /sandbox/sandbox_multi.php
+    \-- translation_log_field - section for function translation_log_field not yet defined that it should be translation
+             in /sandbox/sandbox_multi.php
+    \-- translation_log_text - section for function translation_log_text not yet defined that it should be translation i
+            n /sandbox/sandbox_multi.php
     \-- name_field - section for function name_field is expected to be sql fields in /sandbox/sandbox_multi.php
     \-- save_set_log_id - section for function save_set_log_id is expected to be save in /sandbox/sandbox_multi.php
     \-- is_id_updated - section for function is_id_updated is expected to be info in /sandbox/sandbox_multi.php
@@ -4001,6 +4031,17 @@
             _related.php
     \-- other_overwrites - section for function other_overwrites not yet defined that it should be api in /sandbox/sandb
             ox_related.php
+\-- sandbox_translation
+    \-- import - section for function import not yet defined that it should be im- and export in /sandbox/sandbox_transl
+            ation.php
+    \-- export_list - section for function export_list not yet defined that it should be im- and export in /sandbox/sand
+            box_translation.php
+    \-- load_sql - section for function load_sql is expected to be load sql in /sandbox/sandbox_translation.php
+    \-- owner_id_loaded - section for function owner_id_loaded not yet defined that it should be load in /sandbox/sandbo
+            x_translation.php
+    \-- move - section for function move is expected to be modify in /sandbox/sandbox_translation.php
+    \-- translation_object - section for function translation_object not yet defined that it should be object in /sandbo
+            x/sandbox_translation.php
 \-- sandbox_typed
     \-- type_id - section for function type_id not yet defined that it should be set and get in /sandbox/sandbox_typed.p
             hp
@@ -5048,6 +5089,7 @@
                 e log
         \-- change_value_time - create the common part of an SQL statement to retrieve the parameters of the value chang
                 e log
+        \-- sandbox_translation - create the sql statement to load the translations of the object of all users,
     \-- load_obj_by_id
         \-- element - get the related object (term?) from the database
     \-- load_sql_by_id
@@ -5221,6 +5263,10 @@
                 y parameters
     \-- load_user_changes
         \-- sandbox_list - load the changes that the given user has done compared to the standard
+    \-- load_rows
+        \-- sandbox_translation - the translations of all users of the object as they are in the database
+    \-- owner_id_loaded
+        \-- sandbox_translation - @param sandbox|sandbox_multi $sbx the object whose owner is needed
     \-- api_json_array
         \-- sandbox_value_list - the api message of the list with the phrases of all entries loaded upfront with one que
                 ry,
@@ -5302,6 +5348,11 @@
         \-- type_list - return a user-specific type name based on the database row id
     \-- code_id
         \-- type_list - return a user-specific type name based on the database row id
+    \-- import
+        \-- sandbox_translation - set the translations of the object from the json of an import
+    \-- export_list
+        \-- sandbox_translation - the translations of the export: from the database per language the row that the user s
+                ees, because the
 \-- modify
     \-- add_by_key
         \-- component_link_list - add a view component link to the list without saving it to the database
@@ -5470,6 +5521,8 @@
         \-- change - create an array for the api json message
     \-- first_msg
         \-- change_log_list - @return string with the first change description of this list
+    \-- is_translatable
+        \-- sandbox_translation - @param sandbox|sandbox_multi $sbx the object that is checked
     \-- id_lst
         \-- sandbox_value_list - @return array with the sorted value ids
     \-- term_lst_of_names
@@ -5481,6 +5534,8 @@
         \-- component_link_list - simple but slow function to add of update all list items in the database
         \-- ref_list - store all references from this list in the database using grouped calls of predefined sql functio
                 ns
+        \-- sandbox_translation - save the translations of the object e.g. of the import: the owner writes the standard 
+                translation,
         \-- ip_range - update an ip range in the database or update the existing
         \-- ip_range_list - store all ip ranges from this list in the database using grouped calls of predefined sql fun
                 ctions
@@ -6889,6 +6944,13 @@
 \-- preloaded
     \-- predicate_name
         \-- sandbox_predicated_link - dummy function that should be overwritten by the child object
+\-- owner
+    \-- move
+        \-- sandbox_translation - move the standard translations to the new owner: a language of the old owner that the 
+                new owner has not
+\-- object
+    \-- translation_object
+        \-- sandbox_translation - @param sandbox|sandbox_multi $sbx the object that is translated
 \-- object vars
     \-- __construct
         \-- user_service - set the user that has requested service process
@@ -7631,6 +7693,7 @@
     \-- kind_names - section for function kind_names missing in /component/execute/ui_list.php
     \-- value_input_fields - section for function value_input_fields missing in /component/execute/ui_list.php
     \-- input_fields - section for function input_fields missing in /component/execute/ui_list.php
+    \-- field_value_phrases - section for function field_value_phrases missing in /component/execute/ui_list.php
     \-- unit_name - section for function unit_name missing in /component/execute/ui_list.php
     \-- formula_notes - section for function formula_notes missing in /component/execute/ui_list.php
     \-- assumption_fields - section for function assumption_fields missing in /component/execute/ui_list.php
@@ -8499,6 +8562,10 @@
 \-- pinned_pages
     \-- update - section for function update not yet defined that it should be update in /html/pinned_pages.php
     \-- urls - section for function urls not yet defined that it should be update in /html/pinned_pages.php
+    \-- url_in_own_language - section for function url_in_own_language not yet defined that it should be update in /html
+            /pinned_pages.php
+    \-- own_language - section for function own_language not yet defined that it should be update in /html/pinned_pages.
+            php
     \-- pinned_url - section for function pinned_url not yet defined that it should be update in /html/pinned_pages.php
     \-- pages - section for function pages not yet defined that it should be update in /html/pinned_pages.php
     \-- outdated_pages - section for function outdated_pages not yet defined that it should be update in /html/pinned_pa
@@ -10721,6 +10788,9 @@
         \-- ui_list - the values of the page phrase as number input fields, e.g. the inputs of a use case page: the
     \-- input_fields
         \-- ui_list - the input fields of a page (process_catch_fields.json): a phrase of the values of the page
+    \-- field_value_phrases
+        \-- ui_list - the field value phrases of a field phrase, found once for all values of the field,
+                 because each search scans
     \-- unit_name
         \-- ui_list - @param sandbox_value $val a value of the page
     \-- formula_notes
@@ -12334,7 +12404,11 @@
                  remove the
     \-- urls
         \-- pinned_pages - the url of a pinned view is the same in every language,
-                 only its name and tooltip are translated
+                 only its name and tooltip are translated,
+    \-- url_in_own_language
+        \-- pinned_pages - @param string $url the url of the pinned view e.g. of pinned_url()
+    \-- own_language
+        \-- pinned_pages - @param array $pin the pinned view of config.yaml with its languages
     \-- pinned_url
         \-- pinned_pages - @param array $pin the url or the view name and the phrase name of a pinned view of config.yam
                 l

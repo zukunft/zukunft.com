@@ -93,7 +93,7 @@ if (!empty($_POST)) {
 // TODO Prio 3 remove overwrite suggestion for online debugging
 //$url_array = [url_var::MASK => views::ERROR_UPDATE_ID, url_var::ID => views::START_ID];
 if ($debug > 10) {
-    log_debug('url array: ' . library::dsp_array($url_array, true));
+    log_debug('url array: ' . library::dsp_array(url_var::without_secrets($url_array), true));
 }
 
 // TODO Prio 2 llm: if the request is a static page (views::STATIC_VIEWS), just show it e.g. from the html file stored in the root folder /login or /start and skip the database opening and closing

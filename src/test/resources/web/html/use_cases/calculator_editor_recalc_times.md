@@ -9,10 +9,10 @@ browser: firefox, timer resolution: 0.02 ms
 | | sample | generated page |
 |---|---:|---:|
 | html size (kB) | 550 | 829 |
-| load until the test script (ms) | 76.18 | 106.52 |
-| test call of the page load (ms) | 89.15 | 119.27 |
-| test call of the edits (ms) | 51.87 | 428.56 |
-| test call of the parts of an edit (ms) |  | 210.34 |
+| load until the test script (ms) | 74.80 | 114.22 |
+| test call of the page load (ms) | 89.37 | 130.36 |
+| test call of the edits (ms) | 64.35 | 456.51 |
+| test call of the parts of an edit (ms) |  | 231.84 |
 | fields measured | 0 | 10 |
 | fields not measured | 0 | 6 |
 
@@ -24,8 +24,8 @@ The steps that the page measures, each with the parts that it calls (4):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| calc result panel | step | 2.00 | 27.64 |
-| calc recalculate | step | 2.00 | 5.32 |
+| calc result panel | step | 2.00 | 27.42 |
+| calc recalculate | step | 2.00 | 3.98 |
 | calc read only fields | step | 2.00 | 0.16 |
 | calc warnings | step | 2.00 | 0.06 |
 
@@ -33,16 +33,16 @@ The functions and the html by their own time without the functions that they cal
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| decimalsOf | function | 490.00 | 2.80 |
-| allKinds | function | 240.00 | 2.70 |
-| hasType | function | 21194.00 | 1.62 |
-| sorted | function | 1740.00 | 1.60 |
-| calculated | function | 890.00 | 1.60 |
-| unitOf | function | 1152.00 | 1.38 |
-| isPercent | function | 8608.00 | 1.26 |
-| scaledUnit | function | 1328.00 | 1.10 |
-| generalEntry | function | 24.00 | 1.06 |
-| property | function | 4920.00 | 0.86 |
+| decimalsOf | function | 490.00 | 3.00 |
+| allKinds | function | 240.00 | 2.58 |
+| unitOf | function | 1152.00 | 1.66 |
+| sorted | function | 1740.00 | 1.58 |
+| isPercent | function | 8608.00 | 1.54 |
+| hasType | function | 21194.00 | 1.36 |
+| scaledUnit | function | 1328.00 | 1.06 |
+| property | function | 4920.00 | 1.04 |
+| calculated | function | 890.00 | 1.02 |
+| hasAll | function | 14690.00 | 1.02 |
 
 ## Most time consuming parts of the sample
 

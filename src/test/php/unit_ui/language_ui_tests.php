@@ -47,6 +47,7 @@ include_once html_paths::SYSTEM . 'language.php';
 include_once html_paths::VALUE . 'value_list.php';
 include_once paths::MODEL_HELPER . 'data_object.php';
 include_once paths::MODEL_HELPER . 'db_cache_page.php';
+include_once paths::MODEL_PHRASE . 'phrase.php';
 include_once paths::MODEL_PHRASE . 'phrase_list.php';
 include_once paths::SHARED_CONST . 'rest_ctrl.php';
 include_once paths::SHARED . 'api.php';
@@ -59,6 +60,7 @@ include_once test_paths::UTILS . 'test_base.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\helper\data_object as data_object_backend;
 use Zukunft\ZukunftCom\main\php\cfg\helper\db_cache_page;
+use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\shared\api;
@@ -76,8 +78,12 @@ use Zukunft\ZukunftCom\main\php\web\value\value_list;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
+use Zukunft\ZukunftCom\test\php\const\files as test_files;
+use Zukunft\ZukunftCom\test\php\const\triple_names;
 use Zukunft\ZukunftCom\test\php\const\word_names;
+use Zukunft\ZukunftCom\test\php\create\test_const;
 use Zukunft\ZukunftCom\test\php\create\test_languages;
 use Zukunft\ZukunftCom\test\php\unit\language_tests;
 use Zukunft\ZukunftCom\test\php\utils\test_base;
@@ -93,6 +99,13 @@ class language_ui_tests
     const string START_PAGE_DETAILS_DE_FILE = test_paths::HTML . test_paths::USE_CASES
         . system_view_ui_tests::START_PAGE_FILE_NAME . system_view_ui_tests::DETAILS_LIST_FILE_POSTFIX
         . '_' . languages::TRANSLATE;
+    // the Swiss NPP vote page in German without javascript, next to the English snapshot of
+    // system_views_read_tests::run_npp_ch_vote
+    const string NPP_CH_VOTE_DE_FILE = test_paths::HTML . test_paths::USE_CASES
+        . test_files::NPP_CH_VOTE_NO_JS . '_' . languages::TRANSLATE;
+    // the label of the NPP vote page in English and in German (use_cases/npp_ch_vote.json)
+    const string NPP_LABEL = 'New nuclear power plants in Switzerland: the vote of 28 February 2027';
+    const string NPP_LABEL_DE = 'Neue Kernkraftwerke in der Schweiz: die Abstimmung vom 28. Februar 2027';
 
     function run(test_cleanup $t): void
     {
@@ -186,6 +199,7 @@ class language_ui_tests
 
         $this->run_page_language($t);
         $this->run_page_language_pod($t);
+        $this->run_npp_ch_vote_pod($t);
     }
 
     /**
@@ -419,6 +433,54 @@ class language_ui_tests
         $t->close_missing_since($log_id_before, $msg_adm);
         $open_cnt = count($t->open_missing_since($log_id_before, $msg_adm));
         $t->assert($test_name, $open_cnt, 0, $t::TIMEOUT_LIMIT_DB, $msg_adm->text());
+        $msg_adm->reset();
+    }
+
+    /**
+     * the Swiss NPP vote page in German without javascript fetched from the pod, which writes a warning for each
+     * name of the page without German translation (translation::log_missing), so the page is fully translated if
+     * it has written none; after run_page_language_pod, which has closed the warnings of the start page, because
+     * an open warning of the same name would hide the new one
+     *
+     * @param test_cleanup $t the test environment
+     */
+    private function run_npp_ch_vote_pod(test_cleanup $t): void
+    {
+        global $sys;
+
+        // start the test section (ts)
+        $ts = 'unit ui NPP vote page in German ';
+        $t->header($ts);
+        $msg_adm = new user_message($t->usr_admin); // the admin who reads and closes the warnings
+        $log_id_before = $t->newest_open_log_id($msg_adm);
+        // the phrase id of the triple, which is negative, like the short urls of the NPP vote (config.yaml)
+        $phr = new phrase($t->usr1);
+        $phr->load_by_name(triple_names::NEW_NPP_VOTE, new user_message($t->usr1));
+        // without javascript like the English snapshot of system_views_read_tests::run_npp_ch_vote
+        $url = api::URL_DEV . views::CALCULATOR_ID
+            . url_var::ADD . url_var::ID . url_var::EQ . $phr->id()
+            . url_var::ADD . url_var::JAVASCRIPT . url_var::EQ . url_var::FALSE
+            . url_var::ADD . url_var::LANGUAGE . url_var::EQ . languages::TRANSLATE;
+        $t->step('NPP vote page in German fetch from ' . $url);
+        $sys->times->switch(system_time_type::LOCALHOST_VIEWS);
+        $page = $t->link_to_pod((string)file_get_contents($url), THIS_URL);
+        $sys->times->switch();
+        // the token of the form and the time of the phrase data differ with each call of the pod
+        $page = new library()->fix_volatile_in_html($page, test_const::DUMMY_SESSION_TOKEN);
+        $page = $t->fix_volatile_phrase_data_time($page);
+        $test_name = 'the NPP vote page in German matches the snapshot';
+        $t->assert_html_page($test_name, $page, self::NPP_CH_VOTE_DE_FILE, test_base::TIMEOUT_LIMIT_IMPORT);
+        $test_name = '... and shows the label in German';
+        $t->assert_text_contains($test_name, $page, self::NPP_LABEL_DE);
+        // negative: the English label is replaced, also in the json data of the page
+        $test_name = '... but not the label in English';
+        $t->assert_text_not_contains($test_name, $page, self::NPP_LABEL);
+        $test_name = '... and every name of the page has a German translation';
+        $missing = $t->open_missing_since($log_id_before, $msg_adm);
+        $log_texts = implode(', ', array_column($missing, 'log_text'));
+        $t->assert($test_name, count($missing), 0, $t::TIMEOUT_LIMIT_DB, $log_texts);
+        // the read tests of the next run would find the open warnings as leftovers (sys_log_read_tests)
+        $t->close_missing_since($log_id_before, $msg_adm);
         $msg_adm->reset();
     }
 

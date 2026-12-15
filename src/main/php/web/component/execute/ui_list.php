@@ -2394,6 +2394,7 @@ class ui_list extends ui_base
             $this->add_field_definitions($dto, $msg);
             $field_phr = [];
             $field_val = [];
+            $field_val_phr = [];
             $linked = [];
             foreach ($this->phrase_values($dbo, $msg, $dto) as $val) {
                 foreach ($val->phr_lst()->lst() as $phr) {
@@ -2402,8 +2403,10 @@ class ui_list extends ui_base
                         if (!in_array($name, $linked)) {
                             $this->add_field_links($phr, $dto, $msg);
                             $linked[] = $name;
+                            // after the links, because they add the field value phrases to the cache
+                            $field_val_phr[$name] = $this->field_value_phrases($phr, $dto, $msg);
                         }
-                        if ($this->has_field_value_phrases($phr, $val, $dto, $msg)
+                        if ($this->has_field_value_phrases($val, $field_val_phr[$name], $msg)
                             and (!array_key_exists($name, $field_val)
                                 or count($val->phr_lst()->lst()) < count($field_val[$name]->phr_lst()->lst()))) {
                             $field_phr[$name] = $phr;
@@ -2505,26 +2508,45 @@ class ui_list extends ui_base
     }
 
     /**
-     * true if the value has all field value phrases of the field phrase, so that a field shows
-     * the input value e.g. 4500 kWh annual and not a monthly value of the same field phrase;
-     * a field value phrase is the "to" of a triple of the field phrase that "can be" a field value phrase
+     * the field value phrases of a field phrase, found once for all values of the field, because each search scans
+     * the whole request cache twice; a field value phrase is the "to" of a triple of the field phrase that "can be"
+     * a field value phrase
      *
      * @param phrase $phr the field phrase e.g. "household consumption"
-     * @param sandbox_value $val a value of the page with the field phrase
      * @param data_object $dto the request cache with the field triples
      * @param user_message $msg to report a problem of the cache
-     * @return bool true if the value has every field value phrase or if the field has none
+     * @return phrase[] the phrases that a value of the field must have e.g. "annual", none if the field has none
      */
-    private function has_field_value_phrases(phrase $phr, sandbox_value $val, data_object $dto, user_message $msg): bool
+    function field_value_phrases(phrase $phr, data_object $dto, user_message $msg): array
     {
-        $result = true;
+        $result = [];
         foreach ($dto->phr_lst->children($phr, $msg)->lst() as $trp) {
             foreach ($dto->phr_lst->children($trp, $msg)->lst() as $prop) {
                 $to_name = $prop->obj()?->get_to()?->name() ?? '';
                 $val_phr = $trp->obj()?->get_to();
-                if ($to_name == triples::FIELD_VALUE_PHRASES and $val_phr != null and !$val->has_phrase($val_phr, $msg)) {
-                    $result = false;
+                if ($to_name == triples::FIELD_VALUE_PHRASES and $val_phr != null) {
+                    $result[] = $val_phr;
                 }
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * true if the value has all field value phrases of the field phrase, so that a field shows
+     * the input value e.g. 4500 kWh annual and not a monthly value of the same field phrase
+     *
+     * @param sandbox_value $val a value of the page with the field phrase
+     * @param phrase[] $field_val_phr the field value phrases of the field phrase (field_value_phrases)
+     * @param user_message $msg to report a problem of a phrase type
+     * @return bool true if the value has every field value phrase or if the field has none
+     */
+    private function has_field_value_phrases(sandbox_value $val, array $field_val_phr, user_message $msg): bool
+    {
+        $result = true;
+        foreach ($field_val_phr as $val_phr) {
+            if (!$val->has_phrase($val_phr, $msg)) {
+                $result = false;
             }
         }
         return $result;
@@ -3977,8 +3999,9 @@ class ui_list extends ui_base
     private function calculator_read_only_result(phrase $phr, data_object $dto, user_message $msg): ?result
     {
         $found = [];
+        $field_val_phr = $this->field_value_phrases($phr, $dto, $msg);
         foreach ($dto->res_lst->lst() as $res) {
-            if ($res->has_phrase($phr, $msg) and $this->has_field_value_phrases($phr, $res, $dto, $msg)) {
+            if ($res->has_phrase($phr, $msg) and $this->has_field_value_phrases($res, $field_val_phr, $msg)) {
                 $found[] = $res;
             }
         }
@@ -4572,12 +4595,13 @@ class ui_list extends ui_base
         $page_parts = array_filter([$page_phr->get_from(), $page_phr->get_to()]);
         // before the loop, because the operands may add the values of the result context to the cache
         $operands = $this->page_operands($dbo, $dto, $msg);
+        $field_val_phr = $this->field_value_phrases($phr, $dto, $msg);
         $best_vals = [];
         $best = null;
         foreach ($dto->val_lst->lst() as $val) {
             $names = $val->phr_lst()->names();
             if ($val->has_phrase($phr, $msg) and array_intersect($names, $properties) == []
-                and $this->has_field_value_phrases($phr, $val, $dto, $msg)) {
+                and $this->has_field_value_phrases($val, $field_val_phr, $msg)) {
                 $page_rank = 2;
                 if ($val->has_phrase($page_phr, $msg)) {
                     $page_rank = 0;

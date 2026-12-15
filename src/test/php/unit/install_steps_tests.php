@@ -7,8 +7,9 @@
 
     script/install.sh installs a pod on the server itself and the ansible role of deploy/ansible from another computer,
     so both run the same scripts of the program in the same order e.g. the update of the pinned pages as the last step
-    that changes the pod and the check of the installed pod (test/test_installation.php) as the last step; the check
-    names each row with a code id that differs from the list.csv of its class
+    that changes the pod and the check of the installed pod (test/test_installation.php) and of its pages
+    (bin/pod_check.php) as the last steps; the check names each row with a code id that differs from the list.csv of
+    its class
 
 
     This file is part of zukunft.com - calc with words
@@ -92,8 +93,12 @@ class install_steps_tests
     // the last step of an install that changes the pod, because the reset, the tests and the full load may change the
     // ids of the views
     const string PINNED_PAGES_STEP = 'script/server_admin.sh update-pinned-pages';
-    // the last step of an install, because it checks the pod as the install has left it without changing it
+    // the check of the installed pod without a change of its database and the check of its pages by http
     const string INSTALLATION_CHECK_STEP = 'test/test_installation.php';
+    const string POD_CHECK_STEP = 'bin/pod_check.php';
+    // the last steps of an install, because they check the pod as the install has left it: first its database, then
+    // its pages, whose call may write e.g. a session or the page cache
+    const array CHECK_STEPS = [self::INSTALLATION_CHECK_STEP, self::POD_CHECK_STEP];
     const string TEST_STEP = 'test/test.php';
     const string FULL_LOAD_STEP = 'test/test_full_load.php';
     // a call in install.sh that is switched off
@@ -177,13 +182,13 @@ class install_steps_tests
         $load_pos = array_search(self::FULL_LOAD_STEP, $role_steps, true);
         $t->assert_true($test_name, $test_pos !== false and $load_pos > $test_pos);
         $test_name = '... and the update of the pinned pages as the last step that changes the pod';
-        $steps_before_check = array_slice($role_steps, 0, -1);
+        $steps_before_check = array_slice($role_steps, 0, -count(self::CHECK_STEPS));
         $last_change = (string)end($steps_before_check);
         $t->assert($test_name, $last_change, self::PINNED_PAGES_STEP);
-        // e.g. the ids of the views, which the update of the pinned pages has used, are checked after it
-        $test_name = '... followed by the check of the installed pod as the last step';
-        $last_step = (string)end($role_steps);
-        $t->assert($test_name, $last_step, self::INSTALLATION_CHECK_STEP);
+        // e.g. the ids of the views and the pages that the update of the pinned pages has written are checked after it
+        $test_name = '... followed by the check of the installed pod and of its pages as the last steps';
+        $check_steps = array_slice($role_steps, -count(self::CHECK_STEPS));
+        $t->assert($test_name, $check_steps, self::CHECK_STEPS);
         // e.g. the check of the installed pod, whose call was switched off, still counted as a step of install.sh
         $test_name = 'main of install.sh calls each function that runs a script of the program';
         $uncalled = $this->uncalled_step_functions($install_text);

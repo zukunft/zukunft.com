@@ -644,6 +644,24 @@ class user_ui_tests
         $edit_usr->url_mapper([url_var::USER => users::DEV_ID, url_var::ID => users::SYSTEM_ADMIN_ID], $msg);
         $t->assert($test_name, $edit_usr->id(), users::SYSTEM_ADMIN_ID);
         $msg->reset();
+        // a typed password and the session token are secrets, so the error about a posted form never repeats them
+        $test_name = 'the error of a user form without id names no typed password';
+        $dummy_pw = 'dummy unhashed password of a user form without id';
+        $dummy_token = 'dummy session token of a user form without id';
+        $secret_url = [
+            url_var::MASK => views::USER_ADMIN_EDIT_ID,
+            url_var::USER_PASSWORD => $dummy_pw,
+            url_var::SESSION_TOKEN => $dummy_token];
+        $edit_usr = new user_ui();
+        $edit_usr->url_mapper($secret_url, $msg);
+        $err_txt = $msg->get_last_message();
+        $t->assert_text_not_contains($test_name, $err_txt, $dummy_pw);
+        $test_name = '... and no session token';
+        $t->assert_text_not_contains($test_name, $err_txt, $dummy_token);
+        // negative: the secret field is still named, so the error shows what the form has posted
+        $test_name = '... but the masked secret';
+        $t->assert_text_contains($test_name, $err_txt, url_var::SECRET_MASK);
+        $msg->reset();
 
         // the signup and the reset mail open the activation page for the user of the mail
         $test_name = 'the activation link names the user by user_to_edit';

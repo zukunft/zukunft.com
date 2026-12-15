@@ -59,6 +59,7 @@ include_once test_paths::CREATE . 'unit_env.php';
 include_once test_paths::UNIT . 'coding_rule_tests.php';
 include_once test_paths::UNIT . 'formula_tests.php';
 include_once test_paths::UNIT . 'formula_list_tests.php';
+include_once test_paths::UNIT . 'pod_check_tests.php';
 include_once test_paths::UNIT . 'result_list_tests.php';
 include_once test_paths::UNIT . 'triple_tests.php';
 include_once test_paths::UNIT . 'user_tests.php';
@@ -103,6 +104,7 @@ include_once test_paths::UNIT_UI . 'start_page_ui_tests.php';
 include_once test_paths::UNIT_UI . 'system_view_ui_tests.php';
 include_once test_paths::UNIT_UI . 'triple_ui_tests.php';
 include_once test_paths::UNIT_UI . 'use_case_ui_tests.php';
+include_once test_paths::UNIT_UI . 'user_ui_tests.php';
 include_once test_paths::UNIT_UI . 'value_list_ui_tests.php';
 include_once test_paths::UNIT_UI . 'value_ui_tests.php';
 include_once test_paths::UNIT_UI . 'verb_ui_tests.php';
@@ -162,6 +164,7 @@ use Zukunft\ZukunftCom\test\php\unit\sql_tests;
 use Zukunft\ZukunftCom\test\php\unit\sys_log_tests;
 use Zukunft\ZukunftCom\test\php\unit\pinned_pages_tests;
 use Zukunft\ZukunftCom\test\php\unit\install_steps_tests;
+use Zukunft\ZukunftCom\test\php\unit\pod_check_tests;
 use Zukunft\ZukunftCom\test\php\unit\term_list_tests;
 use Zukunft\ZukunftCom\test\php\unit\term_tests;
 use Zukunft\ZukunftCom\test\php\unit\term_view_tests;
@@ -234,6 +237,7 @@ use Zukunft\ZukunftCom\test\php\unit_ui\start_page_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\system_view_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\triple_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\use_case_ui_tests;
+use Zukunft\ZukunftCom\test\php\unit_ui\user_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\value_list_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\value_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\verb_ui_tests;
@@ -388,16 +392,20 @@ class a_selected_test extends all_unit_tests
         new sys_log_tests()->run($this);
         // the write of the static pages of the pinned views and the removal of the outdated ones
         new pinned_pages_tests()->run($this);
-        // the ansible role and install.sh run the same scripts, ending with the check of the installed pod
+        // the ansible role and install.sh run the same scripts, ending with the check of the installed pod and its pages
         new install_steps_tests()->run($this);
-        //new change_log_tests()->run($this);
+        // the check of one answer of a page and the pages that bin/pod_check.php calls
+        new pod_check_tests()->run($this);
+        // the language in changes_norm and changes_big (group translation wave 1)
+        new change_log_tests()->run($this);
         // the row_id of a job as text
         //new job_tests()->run($this);
         //new pod_tests()->run($this);
         new user_tests()->run($this);
         //new user_list_tests()->run($this);
         //new base_object_tests()->run($this);
-        //new sandbox_tests()->run($this);
+        // the translation code of sandbox moved to sandbox_translation (group translation wave 1)
+        new sandbox_tests()->run($this);
         // the word of a formula is no other object with the translated name of the formula (T2 follow-up)
         new language_tests()->run($this);
         //new type_tests()->run($this);
@@ -416,16 +424,21 @@ class a_selected_test extends all_unit_tests
         //new phrase_tests()->run($this);
         // the selection by type of a triple that is known by its id, name and type only
         // and the phrases that the add view asks for or offers for a new global problem
-        //new phrase_list_tests()->run($this);
-        //new group_tests()->run($this);
+        // and the phrases of a list selected by their ids
+        new phrase_list_tests()->run($this);
+        // the name and the description of a group in every language (group translation wave 1)
+        new group_tests()->run($this);
         //new group_list_tests()->run($this);
         //new term_tests()->run($this);
-        //new term_list_tests()->run($this);
+        // the terms of a list selected by their ids
+        new term_list_tests()->run($this);
         new source_tests()->run($this);
         //new source_list_tests()->run($this);
-        //new ref_tests()->run($this);
+        // the translations of a reference via sandbox_translation (group translation wave 1)
+        new ref_tests()->run($this);
         //new wikipedia_tests()->run($this);
-        //new value_tests()->run($this);
+        // the logged writes of sandbox_multi with the language of a translation (group translation wave 1)
+        new value_tests()->run($this);
         //new value_list_tests()->run($this);
         // a result of several figures is one of the user only for a figure of the user
         new formula_tests()->run($this);
@@ -456,7 +469,8 @@ class a_selected_test extends all_unit_tests
         new import_tests()->run($this);
         // every converted wikidata value names the source wikidata
         //new wikidata_tests()->run($this);
-        //new db_setup_tests()->run($this);
+        // the language in changes_norm and changes_big of both zukunft_structure.sql (group translation wave 1)
+        new db_setup_tests()->run($this);
         //new api_tests()->run_openapi_test($this);
         // the static start page in the language of the page and its links e.g. "Deutsch" to index_de.html
         new base_ui_tests()->run($this);
@@ -724,7 +738,8 @@ class a_selected_test extends all_unit_tests
             //new phrase_read_tests()->run($this);
             // the phrases starting with "mathemat" without a leftover test triple
             //new phrase_list_read_tests()->run($this);
-            //new group_read_tests()->run($this);
+            // a group read by the phrases of its words and the phrase links of a group
+            new group_read_tests()->run($this);
             //new term_read_tests()->run($this);
             //new term_list_read_tests()->run($this);
             // the seed value of Switzerland only loaded, so that the test never writes (test_installation.php)
@@ -747,7 +762,8 @@ class a_selected_test extends all_unit_tests
             //new ref_read_tests()->run($this);
             // the unit targets of the wikidata import with the source wikidata
             //new wikidata_read_tests()->run($this);
-            //new language_read_tests()->run($this);
+            // the languages and the language forms read from the database
+            new language_read_tests()->run($this);
             //new change_log_read_tests()->run($this);
             // only the open entries of this run count, and the entries of the db setup are loaded by their id
             new sys_log_read_tests()->run($this);
@@ -777,7 +793,8 @@ class a_selected_test extends all_unit_tests
             $u_env->init_unit_tests($this->usr1);
             // the digits of a chemical formula as subscript and the end of the status lines with the api answer
             new base_ui_tests()->run($this);
-            //new user_ui_tests()->run($this);
+            // the error of a user form without id names no typed password and no session token
+            new user_ui_tests()->run($this);
             // the snapshot of every component type, whose list of all languages is in up to three columns now
             new horizontal_ui_tests()->run($this, $ui);
             //new word_ui_tests()->run($this, $ui->dto->typ_lst_cache);
@@ -914,7 +931,8 @@ class a_selected_test extends all_unit_tests
             //new triple_write_tests()->run_del_owner_change($this);
             //new phrase_write_tests()->run($t);
             //new phrase_list_write_tests()->run($t);
-            //new group_write_tests()->run($this);
+            // with the translations of a group saved, taken over and removed (group translation wave 1)
+            new group_write_tests()->run($this);
             //new group_list_write_tests()->run($t);
             //new graph_tests()->run($t);
             //new term_write_tests()->run($t);

@@ -20,7 +20,33 @@
           "name": "Q21201",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Soziologie",
+          "description": "Sozialwissenschaft, die die menschliche Gesellschaft und ihre Entwicklung untersucht"
+        },
+        "it": {
+          "name": "sociologia",
+          "description": "scienza sociale che studia la società umana e il suo sviluppo"
+        },
+        "fr": {
+          "name": "sociologie",
+          "description": "science sociale qui étudie la société humaine et son développement"
+        },
+        "es": {
+          "name": "sociología",
+          "description": "ciencia social que estudia la sociedad humana y su desarrollo"
+        },
+        "zh": {
+          "name": "社会学",
+          "description": "研究人类社会及其发展的社会科学"
+        },
+        "ar": {
+          "name": "علم الاجتماع",
+          "description": "علم اجتماعي يدرس المجتمع البشري وتطوره"
+        }
+      }
     },
     {
       "name": "criminology",
@@ -34,7 +60,33 @@
           "name": "Q161733",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kriminologie",
+          "description": "Lehre von den Ursachen und Erscheinungsformen der Kriminalität"
+        },
+        "it": {
+          "name": "criminologia",
+          "description": "studio delle cause e delle manifestazioni della criminalità"
+        },
+        "fr": {
+          "name": "criminologie",
+          "description": "étude des causes et des manifestations de la criminalité"
+        },
+        "es": {
+          "name": "criminología",
+          "description": "estudio de las causas y las manifestaciones de la delincuencia"
+        },
+        "zh": {
+          "name": "犯罪学",
+          "description": "研究犯罪原因和表现形式的学科"
+        },
+        "ar": {
+          "name": "علم الجريمة",
+          "description": "دراسة أسباب الجريمة ومظاهرها"
+        }
+      }
     },
     {
       "name": "demography",
@@ -48,7 +100,33 @@
           "name": "Q37732",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Demografie",
+          "description": "Wissenschaft, die sich statistisch und theoretisch mit Bevölkerungen und ihren Strukturen befasst"
+        },
+        "it": {
+          "name": "demografia",
+          "description": "scienza che studia le popolazioni e le loro strutture dal punto di vista statistico e teorico"
+        },
+        "fr": {
+          "name": "démographie",
+          "description": "science qui étudie les populations et leurs structures de manière statistique et théorique"
+        },
+        "es": {
+          "name": "demografía",
+          "description": "ciencia que estudia las poblaciones y sus estructuras de forma estadística y teórica"
+        },
+        "zh": {
+          "name": "人口学",
+          "description": "从统计和理论上研究人口及其结构的科学"
+        },
+        "ar": {
+          "name": "علم السكان",
+          "description": "علم يتناول السكان وبنياتهم من الناحيتين الإحصائية والنظرية"
+        }
+      }
     },
     {
       "name": "fertility",
@@ -62,7 +140,33 @@
           "name": "Q964401",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Fertilität",
+          "description": "natürliche Fähigkeit, Nachkommen hervorzubringen"
+        },
+        "it": {
+          "name": "fertilità",
+          "description": "capacità naturale di generare prole"
+        },
+        "fr": {
+          "name": "fertilité",
+          "description": "capacité naturelle à produire une descendance"
+        },
+        "es": {
+          "name": "fertilidad",
+          "description": "capacidad natural de producir descendencia"
+        },
+        "zh": {
+          "name": "生育力",
+          "description": "产生后代的自然能力"
+        },
+        "ar": {
+          "name": "خصوبة",
+          "description": "القدرة الطبيعية على إنجاب الذرية"
+        }
+      }
     },
     {
       "name": "emigration",
@@ -76,7 +180,33 @@
           "name": "Q187668",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Auswanderung",
+          "description": "das Verlassen des eigenen Landes oder der eigenen Region mit der Absicht, sich dauerhaft oder vorübergehend in einem anderen niederzulassen"
+        },
+        "it": {
+          "name": "emigrazione",
+          "description": "atto di lasciare il proprio paese o la propria regione con l'intenzione di stabilirsi in modo permanente o temporaneo in un altro"
+        },
+        "fr": {
+          "name": "émigration",
+          "description": "fait de quitter son pays ou sa région avec l'intention de s'installer de façon permanente ou temporaire dans un autre"
+        },
+        "es": {
+          "name": "emigración",
+          "description": "acto de abandonar el propio país o región con la intención de establecerse de forma permanente o temporal en otro"
+        },
+        "zh": {
+          "name": "出境移民",
+          "description": "离开本国或本地区、意图永久或暂时定居于另一国家或地区的行为"
+        },
+        "ar": {
+          "name": "هجرة إلى الخارج",
+          "description": "مغادرة الشخص بلده أو منطقته بنية الاستقرار في بلد أو منطقة أخرى بصفة دائمة أو مؤقتة"
+        }
+      }
     },
     {
       "name": "immigration",
@@ -90,7 +220,33 @@
           "name": "Q131288",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Einwanderung",
+          "description": "Zuzug von Menschen in ein anderes Land oder eine andere Region, aus dem bzw. der sie nicht stammen"
+        },
+        "it": {
+          "name": "immigrazione",
+          "description": "spostamento di persone verso un altro paese o regione di cui non sono originarie"
+        },
+        "fr": {
+          "name": "immigration",
+          "description": "déplacement de personnes vers un autre pays ou une autre région dont elles ne sont pas originaires"
+        },
+        "es": {
+          "name": "inmigración",
+          "description": "desplazamiento de personas hacia otro país o región del que no son originarias"
+        },
+        "zh": {
+          "name": "入境移民",
+          "description": "人们迁入非其原籍的另一国家或地区"
+        },
+        "ar": {
+          "name": "هجرة وافدة",
+          "description": "انتقال الناس إلى بلد أو منطقة أخرى ليسوا من سكانها الأصليين"
+        }
+      }
     },
     {
       "name": "crime",
@@ -118,7 +274,33 @@
           "name": "Q623184",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Devianz",
+          "description": "Handlung oder Verhalten, das gegen soziale Normen verstößt"
+        },
+        "it": {
+          "name": "devianza",
+          "description": "azione o comportamento che viola le norme sociali"
+        },
+        "fr": {
+          "name": "déviance",
+          "description": "action ou comportement qui enfreint les normes sociales"
+        },
+        "es": {
+          "name": "desviación social",
+          "description": "acción o comportamiento que viola las normas sociales"
+        },
+        "zh": {
+          "name": "越轨",
+          "description": "违反社会规范的行动或行为"
+        },
+        "ar": {
+          "name": "انحراف اجتماعي",
+          "description": "فعل أو سلوك ينتهك المعايير الاجتماعية"
+        }
+      }
     },
     {
       "name": "anomie",
@@ -132,7 +314,33 @@
           "name": "Q17930",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Anomie",
+          "description": "Normlosigkeit: das Fehlen sozialer Normen"
+        },
+        "it": {
+          "name": "anomia",
+          "description": "assenza di norme: la mancanza di norme sociali"
+        },
+        "fr": {
+          "name": "anomie",
+          "description": "absence de normes : le manque de normes sociales"
+        },
+        "es": {
+          "name": "anomia",
+          "description": "ausencia de normas: la falta de normas sociales"
+        },
+        "zh": {
+          "name": "失范",
+          "description": "无规范状态：社会规范的缺失"
+        },
+        "ar": {
+          "name": "لامعيارية",
+          "description": "انعدام المعايير: غياب المعايير الاجتماعية"
+        }
+      }
     },
     {
       "name": "conformity",
@@ -146,7 +354,33 @@
           "name": "Q221284",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Konformität",
+          "description": "die Anpassung von Einstellungen, Überzeugungen und Verhaltensweisen an Gruppennormen"
+        },
+        "it": {
+          "name": "conformismo",
+          "description": "l'atto di adeguare atteggiamenti, convinzioni e comportamenti alle norme del gruppo"
+        },
+        "fr": {
+          "name": "conformisme",
+          "description": "le fait d'aligner ses attitudes, ses croyances et ses comportements sur les normes du groupe"
+        },
+        "es": {
+          "name": "conformidad",
+          "description": "el acto de ajustar las actitudes, las creencias y los comportamientos a las normas del grupo"
+        },
+        "zh": {
+          "name": "从众",
+          "description": "使态度、信念和行为与群体规范保持一致的行为"
+        },
+        "ar": {
+          "name": "مسايرة",
+          "description": "مواءمة المواقف والمعتقدات والسلوكيات مع معايير الجماعة"
+        }
+      }
     },
     {
       "name": "urbanization",
@@ -160,7 +394,33 @@
           "name": "Q161078",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Urbanisierung",
+          "description": "langfristige Bevölkerungsbewegungen (Verlagerung) von ländlichen in städtische Gebiete"
+        },
+        "it": {
+          "name": "urbanizzazione",
+          "description": "spostamenti di popolazione a lungo termine (trasferimento) dalle aree rurali a quelle urbane"
+        },
+        "fr": {
+          "name": "urbanisation",
+          "description": "mouvements de population à long terme (déplacement) des zones rurales vers les zones urbaines"
+        },
+        "es": {
+          "name": "urbanización",
+          "description": "movimientos de población a largo plazo (desplazamiento) de las zonas rurales a las urbanas"
+        },
+        "zh": {
+          "name": "城市化",
+          "description": "人口从农村地区向城市地区的长期流动（转移）"
+        },
+        "ar": {
+          "name": "تحضر",
+          "description": "تحركات سكانية طويلة الأمد (انتقال) من المناطق الريفية إلى المناطق الحضرية"
+        }
+      }
     },
     {
       "name": "suburbanization",
@@ -174,7 +434,33 @@
           "name": "Q1091971",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Suburbanisierung",
+          "description": "Wachstum der Vororte und ihrer Gebiete am Rand der Städte"
+        },
+        "it": {
+          "name": "suburbanizzazione",
+          "description": "crescita dei sobborghi e delle loro aree ai margini delle città"
+        },
+        "fr": {
+          "name": "périurbanisation",
+          "description": "croissance des banlieues et de leurs zones en périphérie des villes"
+        },
+        "es": {
+          "name": "suburbanización",
+          "description": "crecimiento de los suburbios y sus zonas en las afueras de las ciudades"
+        },
+        "zh": {
+          "name": "郊区化",
+          "description": "城市边缘郊区及其区域的增长"
+        },
+        "ar": {
+          "name": "نمو الضواحي",
+          "description": "توسع الضواحي ومناطقها على أطراف المدن"
+        }
+      }
     },
     {
       "name": "gentrification",
@@ -188,7 +474,33 @@
           "name": "Q119380",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Gentrifizierung",
+          "description": "sozioökonomischer Prozess in Städten"
+        },
+        "it": {
+          "name": "gentrificazione",
+          "description": "processo socioeconomico urbano"
+        },
+        "fr": {
+          "name": "gentrification",
+          "description": "processus socio-économique urbain"
+        },
+        "es": {
+          "name": "gentrificación",
+          "description": "proceso socioeconómico urbano"
+        },
+        "zh": {
+          "name": "绅士化",
+          "description": "城市中的社会经济过程"
+        },
+        "ar": {
+          "name": "استطباق",
+          "description": "عملية اجتماعية واقتصادية حضرية"
+        }
+      }
     },
     {
       "name": "authority",
@@ -216,7 +528,33 @@
           "name": "Q207982",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Legitimität",
+          "description": "Recht und Anerkennung einer Autorität"
+        },
+        "it": {
+          "name": "legittimità",
+          "description": "diritto e accettazione di un'autorità"
+        },
+        "fr": {
+          "name": "légitimité",
+          "description": "droit et acceptation d'une autorité"
+        },
+        "es": {
+          "name": "legitimidad",
+          "description": "derecho y aceptación de una autoridad"
+        },
+        "zh": {
+          "name": "正当性",
+          "description": "权威的权利及其被接受的程度"
+        },
+        "ar": {
+          "name": "شرعية",
+          "description": "حق السلطة وقبولها"
+        }
+      }
     },
     {
       "name": "bureaucracy",
@@ -230,7 +568,33 @@
           "name": "Q72468",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Bürokratie",
+          "description": "Verwaltungssystem, das eine große Institution lenkt"
+        },
+        "it": {
+          "name": "burocrazia",
+          "description": "sistema amministrativo che governa una grande istituzione"
+        },
+        "fr": {
+          "name": "bureaucratie",
+          "description": "système administratif qui régit toute grande institution"
+        },
+        "es": {
+          "name": "burocracia",
+          "description": "sistema administrativo que rige cualquier gran institución"
+        },
+        "zh": {
+          "name": "官僚制",
+          "description": "管理任何大型机构的行政体系"
+        },
+        "ar": {
+          "name": "بيروقراطية",
+          "description": "نظام إداري يدير أي مؤسسة كبيرة"
+        }
+      }
     },
     {
       "name": "patriarchy",
@@ -244,7 +608,33 @@
           "name": "Q181339",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Patriarchat",
+          "description": "von Männern dominiertes Gesellschaftssystem"
+        },
+        "it": {
+          "name": "patriarcato",
+          "description": "sistema sociale dominato dagli uomini"
+        },
+        "fr": {
+          "name": "patriarcat",
+          "description": "système social dominé par les hommes"
+        },
+        "es": {
+          "name": "patriarcado",
+          "description": "sistema social dominado por los hombres"
+        },
+        "zh": {
+          "name": "父权制",
+          "description": "由男性主导的社会制度"
+        },
+        "ar": {
+          "name": "نظام أبوي",
+          "description": "نظام اجتماعي يهيمن عليه الرجال"
+        }
+      }
     },
     {
       "name": "caste",
@@ -258,7 +648,33 @@
           "name": "Q484416",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kaste",
+          "description": "feste soziale Gruppe, in die ein Individuum innerhalb eines bestimmten Systems sozialer Schichtung hineingeboren wird"
+        },
+        "it": {
+          "name": "casta",
+          "description": "gruppo sociale fisso in cui un individuo nasce all'interno di un determinato sistema di stratificazione sociale"
+        },
+        "fr": {
+          "name": "caste",
+          "description": "groupe social fixe dans lequel un individu naît au sein d'un système particulier de stratification sociale"
+        },
+        "es": {
+          "name": "casta",
+          "description": "grupo social fijo en el que nace un individuo dentro de un determinado sistema de estratificación social"
+        },
+        "zh": {
+          "name": "种姓",
+          "description": "在特定社会分层体系中个人生来所属的固定社会群体"
+        },
+        "ar": {
+          "name": "طبقة مغلقة",
+          "description": "جماعة اجتماعية ثابتة يولد فيها الفرد ضمن نظام معين من التدرج الاجتماعي"
+        }
+      }
     },
     {
       "name": "religion",
@@ -272,7 +688,33 @@
           "name": "Q9174",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Religion",
+          "description": "soziokulturelles System"
+        },
+        "it": {
+          "name": "religione",
+          "description": "sistema socioculturale"
+        },
+        "fr": {
+          "name": "religion",
+          "description": "système socioculturel"
+        },
+        "es": {
+          "name": "religión",
+          "description": "sistema sociocultural"
+        },
+        "zh": {
+          "name": "宗教",
+          "description": "社会文化体系"
+        },
+        "ar": {
+          "name": "ديانة",
+          "description": "نظام اجتماعي ثقافي"
+        }
+      }
     },
     {
       "name": "secularization",
@@ -286,7 +728,33 @@
           "name": "Q85502",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Säkularisierung",
+          "description": "Prozess, durch den sich eine Gesellschaft zur Säkularität hin entwickelt"
+        },
+        "it": {
+          "name": "secolarizzazione",
+          "description": "processo attraverso il quale la società evolve verso la secolarità"
+        },
+        "fr": {
+          "name": "sécularisation",
+          "description": "processus par lequel la société évolue vers la sécularité"
+        },
+        "es": {
+          "name": "secularización",
+          "description": "proceso por el cual la sociedad evoluciona hacia la secularidad"
+        },
+        "zh": {
+          "name": "世俗化",
+          "description": "社会向世俗性演变的过程"
+        },
+        "ar": {
+          "name": "علمنة",
+          "description": "العملية التي يتطور بها المجتمع نحو العلمانية"
+        }
+      }
     },
     {
       "name": "sect",
@@ -300,7 +768,33 @@
           "name": "Q19097",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Sekte",
+          "description": "Untergruppe einer bestimmten religiösen oder ideologischen Lehre"
+        },
+        "it": {
+          "name": "setta",
+          "description": "sottogruppo di una determinata dottrina religiosa o ideologica"
+        },
+        "fr": {
+          "name": "secte",
+          "description": "sous-groupe d'une doctrine religieuse ou idéologique particulière"
+        },
+        "es": {
+          "name": "secta",
+          "description": "subgrupo de una determinada doctrina religiosa o ideológica"
+        },
+        "zh": {
+          "name": "教派",
+          "description": "某一宗教或意识形态学说中的分支群体"
+        },
+        "ar": {
+          "name": "فرقة",
+          "description": "مجموعة فرعية من عقيدة دينية أو أيديولوجية معينة"
+        }
+      }
     },
     {
       "name": "cult",
@@ -314,7 +808,33 @@
           "name": "Q11038979",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kult",
+          "description": "soziale Gruppe mit gesellschaftlich abweichenden oder neuartigen religiösen, philosophischen oder spirituellen Überzeugungen und Praktiken"
+        },
+        "it": {
+          "name": "culto",
+          "description": "gruppo sociale con credenze e pratiche religiose, filosofiche o spirituali socialmente devianti o nuove"
+        },
+        "fr": {
+          "name": "culte",
+          "description": "groupe social aux croyances et pratiques religieuses, philosophiques ou spirituelles socialement déviantes ou nouvelles"
+        },
+        "es": {
+          "name": "culto",
+          "description": "grupo social con creencias y prácticas religiosas, filosóficas o espirituales socialmente desviadas o novedosas"
+        },
+        "zh": {
+          "name": "膜拜团体",
+          "description": "持有在社会上离经叛道或新奇的宗教、哲学或精神信仰与实践的社会群体"
+        },
+        "ar": {
+          "name": "طائفة",
+          "description": "جماعة اجتماعية ذات معتقدات وممارسات دينية أو فلسفية أو روحية منحرفة اجتماعياً أو مستحدثة"
+        }
+      }
     },
     {
       "name": "society",
@@ -356,7 +876,33 @@
           "name": "Q856122",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Modernisierung",
+          "description": "Erklärung für den Prozess der Modernisierung innerhalb von Gesellschaften"
+        },
+        "it": {
+          "name": "modernizzazione",
+          "description": "spiegazione del processo di modernizzazione all'interno delle società"
+        },
+        "fr": {
+          "name": "modernisation (sociologie)",
+          "description": "explication du processus de modernisation au sein des sociétés"
+        },
+        "es": {
+          "name": "modernización (sociología)",
+          "description": "explicación del proceso de modernización dentro de las sociedades"
+        },
+        "zh": {
+          "name": "现代化",
+          "description": "对社会内部现代化进程的解释"
+        },
+        "ar": {
+          "name": "عصرنة",
+          "description": "تفسير لعملية التحديث داخل المجتمعات"
+        }
+      }
     },
     {
       "name": "globalization",
@@ -384,7 +930,33 @@
           "name": "Q11042",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kultur",
+          "description": "gemeinsame Aspekte der Lebensweise einer Gesellschaft"
+        },
+        "it": {
+          "name": "cultura",
+          "description": "aspetti condivisi del modo di vivere di una società"
+        },
+        "fr": {
+          "name": "culture",
+          "description": "aspects partagés du mode de vie d'une société"
+        },
+        "es": {
+          "name": "cultura",
+          "description": "aspectos compartidos del modo de vida de una sociedad"
+        },
+        "zh": {
+          "name": "文化",
+          "description": "一个社会生活方式中共有的方面"
+        },
+        "ar": {
+          "name": "ثقافة",
+          "description": "الجوانب المشتركة من أسلوب حياة مجتمع ما"
+        }
+      }
     },
     {
       "name": "subculture",
@@ -398,7 +970,33 @@
           "name": "Q264965",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Subkultur",
+          "description": "soziale Kultur innerhalb einer größeren Kultur"
+        },
+        "it": {
+          "name": "sottocultura",
+          "description": "cultura sociale all'interno di una cultura più ampia"
+        },
+        "fr": {
+          "name": "sous-culture",
+          "description": "culture sociale au sein d'une culture plus large"
+        },
+        "es": {
+          "name": "subcultura",
+          "description": "cultura social dentro de una cultura más amplia"
+        },
+        "zh": {
+          "name": "亚文化",
+          "description": "存在于更大文化之中的社会文化"
+        },
+        "ar": {
+          "name": "ثقافة فرعية",
+          "description": "ثقافة اجتماعية داخل ثقافة أوسع"
+        }
+      }
     },
     {
       "name": "counterculture",
@@ -412,7 +1010,33 @@
           "name": "Q188976",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Gegenkultur",
+          "description": "Subkultur, deren Werte und Verhaltensnormen von denen der Mehrheitsgesellschaft abweichen"
+        },
+        "it": {
+          "name": "controcultura",
+          "description": "sottocultura i cui valori e le cui norme di comportamento si discostano da quelli della società dominante"
+        },
+        "fr": {
+          "name": "contre-culture",
+          "description": "sous-culture dont les valeurs et les normes de comportement s'écartent de celles de la société dominante"
+        },
+        "es": {
+          "name": "contracultura",
+          "description": "subcultura cuyos valores y normas de comportamiento se apartan de los de la sociedad dominante"
+        },
+        "zh": {
+          "name": "反主流文化",
+          "description": "价值观和行为规范偏离主流社会的亚文化"
+        },
+        "ar": {
+          "name": "ثقافة مضادة",
+          "description": "ثقافة فرعية تنحرف قيمها ومعايير سلوكها عن قيم المجتمع السائد ومعاييره"
+        }
+      }
     },
     {
       "name": "value",
@@ -439,7 +1063,33 @@
           "name": "Q34394",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Glaube",
+          "description": "psychischer Zustand, in dem ein Individuum eine Aussage oder Prämisse für wahr hält"
+        },
+        "it": {
+          "name": "credenza",
+          "description": "stato psicologico in cui un individuo ritiene vera una proposizione o una premessa"
+        },
+        "fr": {
+          "name": "croyance",
+          "description": "état psychologique dans lequel un individu tient une proposition ou une prémisse pour vraie"
+        },
+        "es": {
+          "name": "creencia",
+          "description": "estado psicológico en el que un individuo considera verdadera una proposición o una premisa"
+        },
+        "zh": {
+          "name": "信念",
+          "description": "个人认为某一命题或前提为真的心理状态"
+        },
+        "ar": {
+          "name": "اعتقاد",
+          "description": "حالة نفسية يعتبر فيها الفرد قضية أو مقدمة ما صحيحة"
+        }
+      }
     },
     {
       "name": "mores",
@@ -453,7 +1103,33 @@
           "name": "Q1115221",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Sitte",
+          "description": "gewohnheitsmäßiges Verhalten"
+        },
+        "it": {
+          "name": "costumi",
+          "description": "comportamento consuetudinario"
+        },
+        "fr": {
+          "name": "mœurs",
+          "description": "comportement coutumier"
+        },
+        "es": {
+          "name": "costumbres",
+          "description": "comportamiento consuetudinario"
+        },
+        "zh": {
+          "name": "民德",
+          "description": "习惯性的行为方式"
+        },
+        "ar": {
+          "name": "أعراف",
+          "description": "السلوك المتعارف عليه"
+        }
+      }
     },
     {
       "name": "taboo",
@@ -467,7 +1143,33 @@
           "name": "Q171180",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Tabu",
+          "description": "gesellschaftliches oder kulturelles Verbot"
+        },
+        "it": {
+          "name": "tabù",
+          "description": "divieto sociale o culturale"
+        },
+        "fr": {
+          "name": "tabou",
+          "description": "interdit social ou culturel"
+        },
+        "es": {
+          "name": "tabú",
+          "description": "prohibición social o cultural"
+        },
+        "zh": {
+          "name": "禁忌",
+          "description": "社会或文化上的禁令"
+        },
+        "ar": {
+          "name": "تابو",
+          "description": "حظر اجتماعي أو ثقافي"
+        }
+      }
     },
     {
       "name": "McDonaldization",
@@ -481,7 +1183,33 @@
           "name": "Q1517005",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "McDonaldisierung",
+          "description": "soziologischer Begriff; eine Metapher, die die ausbeuterische Logik hinter der globalisierten modernen Kultur mit den Prinzipien und Praktiken des Betriebs eines Schnellrestaurants verbindet"
+        },
+        "it": {
+          "name": "McDonaldizzazione",
+          "description": "termine sociologico; una metafora che collega la logica di sfruttamento alla base della cultura moderna globalizzata ai principi e alle pratiche di gestione di un fast food"
+        },
+        "fr": {
+          "name": "macdonaldisation",
+          "description": "terme sociologique ; une métaphore qui relie la logique d'exploitation sous-jacente à la culture moderne mondialisée aux principes et aux pratiques de gestion d'un restaurant rapide"
+        },
+        "es": {
+          "name": "macdonalización",
+          "description": "término sociológico; una metáfora que vincula la lógica explotadora de la cultura moderna globalizada con los principios y las prácticas de gestión de un restaurante de comida rápida"
+        },
+        "zh": {
+          "name": "麦当劳化",
+          "description": "社会学术语；一种隐喻，将全球化现代文化背后的剥削逻辑与经营快餐店的原则和做法联系起来"
+        },
+        "ar": {
+          "name": "ماكدونالدية",
+          "description": "مصطلح في علم الاجتماع؛ استعارة تربط منطق الاستغلال الكامن وراء الثقافة الحديثة المعولمة بمبادئ إدارة مطعم للوجبات السريعة وممارساتها"
+        }
+      }
     },
     {
       "name": "feminism",
@@ -495,7 +1223,33 @@
           "name": "Q7252",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Feminismus",
+          "description": "Gruppe von Bewegungen, die die Befreiung der Frau und die Geschlechtergerechtigkeit definieren und verteidigen"
+        },
+        "it": {
+          "name": "femminismo",
+          "description": "insieme di movimenti nati per definire e difendere la liberazione delle donne e l'equità di genere"
+        },
+        "fr": {
+          "name": "féminisme",
+          "description": "ensemble de mouvements apparus pour définir et défendre la libération des femmes et l'équité entre les genres"
+        },
+        "es": {
+          "name": "feminismo",
+          "description": "conjunto de movimientos surgidos para definir y defender la liberación de la mujer y la equidad de género"
+        },
+        "zh": {
+          "name": "女性主义",
+          "description": "为界定和捍卫妇女解放与性别平等而兴起的一系列运动"
+        },
+        "ar": {
+          "name": "نسوية",
+          "description": "مجموعة من الحركات نشأت لتحديد تحرر المرأة والإنصاف بين الجنسين والدفاع عنهما"
+        }
+      }
     },
     {
       "name": "in"
@@ -512,7 +1266,33 @@
           "name": "Q179742",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Vorurteil",
+          "description": "vorgefasstes Urteil, also die Bildung einer Meinung, bevor man die maßgeblichen Tatsachen eines Falls kennt"
+        },
+        "it": {
+          "name": "pregiudizio",
+          "description": "giudizio anticipato, ossia il formarsi un'opinione prima di conoscere i fatti rilevanti di un caso"
+        },
+        "fr": {
+          "name": "préjugé",
+          "description": "jugement anticipé, c'est-à-dire le fait de se forger une opinion avant d'avoir connaissance des faits pertinents d'une affaire"
+        },
+        "es": {
+          "name": "prejuicio",
+          "description": "juicio anticipado, es decir, formarse una opinión antes de conocer los hechos relevantes de un caso"
+        },
+        "zh": {
+          "name": "偏见",
+          "description": "预先判断，即在了解某事的相关事实之前就形成看法"
+        },
+        "ar": {
+          "name": "حكم مسبق",
+          "description": "إصدار حكم قبل الأوان، أي تكوين رأي قبل الاطلاع على الحقائق ذات الصلة بقضية ما"
+        }
+      }
     },
     {
       "name": "discrimination",
@@ -540,7 +1320,33 @@
           "name": "Q167172",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Stereotyp",
+          "description": "übergeneralisierte Überzeugung über eine bestimmte Kategorie von Menschen; in Literatur und Film oft als Mittel zur Hervorhebung von Figuren eingesetzt"
+        },
+        "it": {
+          "name": "stereotipo",
+          "description": "convinzione eccessivamente generalizzata su una determinata categoria di persone; spesso usata nella letteratura e nei film come mezzo per mettere in risalto i personaggi"
+        },
+        "fr": {
+          "name": "stéréotype",
+          "description": "croyance trop généralisée sur une catégorie particulière de personnes ; souvent utilisée dans la littérature et les films comme moyen de mettre en valeur des personnages"
+        },
+        "es": {
+          "name": "estereotipo",
+          "description": "creencia excesivamente generalizada sobre una categoría determinada de personas; a menudo se usa en la literatura y el cine como medio para resaltar a los personajes"
+        },
+        "zh": {
+          "name": "刻板印象",
+          "description": "对某一类人的过度概括的看法；在文学和电影中常被用作突出人物的手段"
+        },
+        "ar": {
+          "name": "صورة نمطية",
+          "description": "اعتقاد مفرط في التعميم عن فئة معينة من الناس؛ يستخدم غالباً في الأدب والأفلام وسيلة لإبراز الشخصيات"
+        }
+      }
     },
     {
       "name": "racism",
@@ -554,7 +1360,33 @@
           "name": "Q8461",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Rassismus",
+          "description": "Diskriminierung aufgrund der Rasse oder der ethnischen Zugehörigkeit"
+        },
+        "it": {
+          "name": "razzismo",
+          "description": "discriminazione basata sulla razza o sull'etnia"
+        },
+        "fr": {
+          "name": "racisme",
+          "description": "discrimination fondée sur la race ou l'origine ethnique"
+        },
+        "es": {
+          "name": "racismo",
+          "description": "discriminación basada en la raza o el origen étnico"
+        },
+        "zh": {
+          "name": "种族主义",
+          "description": "基于种族或族裔的歧视"
+        },
+        "ar": {
+          "name": "عنصرية",
+          "description": "التمييز على أساس العرق أو الأصل الإثني"
+        }
+      }
     },
     {
       "name": "role",
@@ -568,7 +1400,33 @@
           "name": "Q214339",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Rolle",
+          "description": "Gesamtheit der Verhaltensweisen, Rechte, Pflichten, Überzeugungen und Normen, die von einem Individuum mit einem bestimmten sozialen Status erwartet werden"
+        },
+        "it": {
+          "name": "ruolo",
+          "description": "insieme di comportamenti, diritti, obblighi, credenze e norme che ci si aspetta da un individuo con un determinato status sociale"
+        },
+        "fr": {
+          "name": "rôle",
+          "description": "ensemble de comportements, de droits, d'obligations, de croyances et de normes attendus d'un individu qui a un certain statut social"
+        },
+        "es": {
+          "name": "rol",
+          "description": "conjunto de comportamientos, derechos, obligaciones, creencias y normas que se esperan de un individuo con un determinado estatus social"
+        },
+        "zh": {
+          "name": "角色",
+          "description": "对具有某种社会地位的个人所期望的一整套行为、权利、义务、信念和规范"
+        },
+        "ar": {
+          "name": "دور",
+          "description": "مجموعة السلوكيات والحقوق والواجبات والمعتقدات والمعايير المتوقعة من فرد له مكانة اجتماعية معينة"
+        }
+      }
     },
     {
       "name": "socialization",
@@ -582,7 +1440,33 @@
           "name": "Q185467",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Sozialisation",
+          "description": "lebenslanger Prozess der Übernahme und Weitergabe von Normen, Bräuchen und Ideologien"
+        },
+        "it": {
+          "name": "socializzazione",
+          "description": "processo che dura tutta la vita di acquisizione e trasmissione di norme, usanze e ideologie"
+        },
+        "fr": {
+          "name": "socialisation",
+          "description": "processus qui dure toute la vie, d'héritage et de diffusion de normes, de coutumes et d'idéologies"
+        },
+        "es": {
+          "name": "socialización",
+          "description": "proceso que dura toda la vida de heredar y difundir normas, costumbres e ideologías"
+        },
+        "zh": {
+          "name": "社会化",
+          "description": "继承和传播规范、习俗和意识形态的终身过程"
+        },
+        "ar": {
+          "name": "تنشئة اجتماعية",
+          "description": "عملية مدى الحياة لتوارث المعايير والعادات والأيديولوجيات ونشرها"
+        }
+      }
     },
     {
       "name": "resocialization",
@@ -596,7 +1480,33 @@
           "name": "Q2638787",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Resozialisierung",
+          "description": "Prozess der Wiedereingliederung ehemaliger Strafgefangener in die Gesellschaft"
+        },
+        "it": {
+          "name": "risocializzazione",
+          "description": "processo di reinserimento degli ex detenuti nella società"
+        },
+        "fr": {
+          "name": "resocialisation",
+          "description": "processus de réinsertion des anciens détenus dans la société"
+        },
+        "es": {
+          "name": "resocialización",
+          "description": "proceso de reinserción de los antiguos presos en la sociedad"
+        },
+        "zh": {
+          "name": "再社会化",
+          "description": "刑满释放人员重新融入社会的过程"
+        },
+        "ar": {
+          "name": "إعادة التنشئة الاجتماعية",
+          "description": "عملية إعادة إدماج السجناء السابقين في المجتمع"
+        }
+      }
     },
     {
       "name": "dyad",
@@ -610,7 +1520,33 @@
           "name": "Q2700595",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Dyade",
+          "description": "Gruppe aus zwei Personen, die kleinstmögliche soziale Gruppe"
+        },
+        "it": {
+          "name": "diade",
+          "description": "gruppo di due persone, il più piccolo gruppo sociale possibile"
+        },
+        "fr": {
+          "name": "dyade",
+          "description": "groupe de deux personnes, le plus petit groupe social possible"
+        },
+        "es": {
+          "name": "díada",
+          "description": "grupo de dos personas, el grupo social más pequeño posible"
+        },
+        "zh": {
+          "name": "二人组",
+          "description": "由两个人组成的群体，是最小的社会群体"
+        },
+        "ar": {
+          "name": "ثنائية",
+          "description": "مجموعة من شخصين، وهي أصغر جماعة اجتماعية ممكنة"
+        }
+      }
     },
     {
       "name": "triad",
@@ -624,7 +1560,33 @@
           "name": "Q626432",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Triade",
+          "description": "soziologischer Begriff: Gruppe aus drei Personen"
+        },
+        "it": {
+          "name": "triade",
+          "description": "termine sociologico: gruppo di tre persone"
+        },
+        "fr": {
+          "name": "triade",
+          "description": "terme sociologique : groupe de trois personnes"
+        },
+        "es": {
+          "name": "tríada",
+          "description": "término sociológico: grupo de tres personas"
+        },
+        "zh": {
+          "name": "三人组",
+          "description": "社会学术语：由三个人组成的群体"
+        },
+        "ar": {
+          "name": "ثلاثية",
+          "description": "مصطلح في علم الاجتماع: مجموعة من ثلاثة أشخاص"
+        }
+      }
     },
     {
       "name": "ethnocentrism",
@@ -638,7 +1600,33 @@
           "name": "Q189049",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Ethnozentrismus",
+          "description": "Beurteilung anderer Kulturen, Praktiken, Verhaltensweisen, Überzeugungen und Menschen ausschließlich nach den Werten, Maßstäben und dem Bezugsrahmen der eigenen"
+        },
+        "it": {
+          "name": "etnocentrismo",
+          "description": "giudicare altre culture, pratiche, comportamenti, credenze e persone unicamente in base ai valori, ai criteri e al quadro di riferimento della propria"
+        },
+        "fr": {
+          "name": "ethnocentrisme",
+          "description": "fait de juger d'autres cultures, pratiques, comportements, croyances et personnes uniquement selon les valeurs, les normes et le cadre de référence de la sienne"
+        },
+        "es": {
+          "name": "etnocentrismo",
+          "description": "juzgar otras culturas, prácticas, comportamientos, creencias y personas únicamente según los valores, las normas y el marco de referencia de la propia"
+        },
+        "zh": {
+          "name": "民族中心主义",
+          "description": "仅以本群体的价值观、标准和参照框架来评判其他文化、习俗、行为、信仰和人"
+        },
+        "ar": {
+          "name": "مركزية عرقية",
+          "description": "الحكم على الثقافات والممارسات والسلوكيات والمعتقدات والشعوب الأخرى بقيم الثقافة الذاتية ومعاييرها وإطارها المرجعي وحدها"
+        }
+      }
     },
     {
       "name": "gender",
@@ -652,7 +1640,33 @@
           "name": "Q48277",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "soziales Geschlecht",
+          "description": "soziales Konzept, das die verschiedenen Geschlechterkategorien unterscheidet"
+        },
+        "it": {
+          "name": "genere",
+          "description": "concetto sociale che distingue le diverse categorie di genere"
+        },
+        "fr": {
+          "name": "genre",
+          "description": "concept social qui distingue les différentes catégories de genre"
+        },
+        "es": {
+          "name": "género",
+          "description": "concepto social que distingue las distintas categorías de género"
+        },
+        "zh": {
+          "name": "社会性别",
+          "description": "区分不同性别类别的社会概念"
+        },
+        "ar": {
+          "name": "نوع اجتماعي",
+          "description": "مفهوم اجتماعي يميز بين فئات النوع الاجتماعي المختلفة"
+        }
+      }
     },
     {
       "name": "race",
@@ -666,7 +1680,33 @@
           "name": "Q3254959",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Rasse",
+          "description": "nichtwissenschaftliches System zur Einteilung von Menschen, das vor allem auf dem äußeren Erscheinungsbild beruht"
+        },
+        "it": {
+          "name": "razza",
+          "description": "sistema non scientifico di classificazione degli esseri umani basato principalmente sull'aspetto fisico"
+        },
+        "fr": {
+          "name": "race",
+          "description": "système non scientifique de classification des êtres humains fondé principalement sur l'apparence physique"
+        },
+        "es": {
+          "name": "raza",
+          "description": "sistema no científico de clasificación de los seres humanos basado principalmente en el aspecto físico"
+        },
+        "zh": {
+          "name": "种族",
+          "description": "主要依据外貌对人类进行分类的非科学体系"
+        },
+        "ar": {
+          "name": "عرق",
+          "description": "نظام غير علمي لتصنيف البشر يقوم أساساً على المظهر الجسدي"
+        }
+      }
     },
     {
       "name": "ethnicity",
@@ -680,7 +1720,33 @@
           "name": "Q5404323",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Ethnizität",
+          "description": "die ethnische Herkunft einer Person"
+        },
+        "it": {
+          "name": "etnia",
+          "description": "l'origine etnica di una persona"
+        },
+        "fr": {
+          "name": "ethnicité",
+          "description": "l'origine ethnique d'une personne"
+        },
+        "es": {
+          "name": "etnicidad",
+          "description": "el origen étnico de una persona"
+        },
+        "zh": {
+          "name": "族裔",
+          "description": "一个人的族裔背景"
+        },
+        "ar": {
+          "name": "إثنية",
+          "description": "الأصل الإثني للشخص"
+        }
+      }
     },
     {
       "name": "family",
@@ -694,7 +1760,33 @@
           "name": "Q8436",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Familie",
+          "description": "Gruppe von Menschen, die durch Blutsverwandtschaft, Recht, Schwägerschaft oder gemeinsames Wohnen verbunden sind"
+        },
+        "it": {
+          "name": "famiglia",
+          "description": "gruppo di persone legate da consanguineità, legge, affinità o coabitazione"
+        },
+        "fr": {
+          "name": "famille",
+          "description": "groupe de personnes liées par la consanguinité, la loi, l'alliance ou la cohabitation"
+        },
+        "es": {
+          "name": "familia",
+          "description": "grupo de personas unidas por consanguinidad, ley, afinidad o convivencia"
+        },
+        "zh": {
+          "name": "家庭",
+          "description": "因血缘、法律、姻亲或共同居住而联系在一起的一群人"
+        },
+        "ar": {
+          "name": "أسرة",
+          "description": "مجموعة من الناس تربطهم قرابة الدم أو القانون أو المصاهرة أو السكن المشترك"
+        }
+      }
     },
     {
       "name": "kinship",
@@ -708,7 +1800,33 @@
           "name": "Q171318",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Verwandtschaft",
+          "description": "Begriff für menschliche Beziehungen; Geflecht sozialer Beziehungen, das in den meisten Gesellschaften einen wichtigen Teil des Lebens der meisten Menschen bildet; Form der sozialen Verbindung"
+        },
+        "it": {
+          "name": "parentela",
+          "description": "termine relativo ai rapporti umani; rete di relazioni sociali che costituisce una parte importante della vita della maggior parte degli esseri umani nella maggior parte delle società; forma di legame sociale"
+        },
+        "fr": {
+          "name": "parenté",
+          "description": "terme désignant une relation humaine ; réseau de relations sociales qui constitue une part importante de la vie de la plupart des êtres humains dans la plupart des sociétés ; forme de lien social"
+        },
+        "es": {
+          "name": "parentesco",
+          "description": "término de relación humana; red de relaciones sociales que constituye una parte importante de la vida de la mayoría de los seres humanos en la mayoría de las sociedades; forma de vínculo social"
+        },
+        "zh": {
+          "name": "亲属关系",
+          "description": "表示人际关系的术语；在大多数社会中构成大多数人生活重要部分的社会关系网络；一种社会联系形式"
+        },
+        "ar": {
+          "name": "قرابة",
+          "description": "مصطلح للعلاقات الإنسانية؛ شبكة من العلاقات الاجتماعية تشكل جزءاً مهماً من حياة معظم البشر في معظم المجتمعات؛ شكل من أشكال الارتباط الاجتماعي"
+        }
+      }
     },
     {
       "name": "marriage",
@@ -736,7 +1854,33 @@
           "name": "Q184211",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Monogamie",
+          "description": "Beziehungsform, in der jede Person zeitlebens oder zu einem bestimmten Zeitpunkt nur einen Partner hat"
+        },
+        "it": {
+          "name": "monogamia",
+          "description": "forma di relazione in cui ogni individuo ha un solo partner per tutta la vita o in un dato momento"
+        },
+        "fr": {
+          "name": "monogamie",
+          "description": "forme de relation dans laquelle chaque individu n'a qu'un seul partenaire au cours de sa vie ou à un moment donné"
+        },
+        "es": {
+          "name": "monogamia",
+          "description": "forma de relación en la que cada individuo tiene una sola pareja durante toda su vida o en un momento dado"
+        },
+        "zh": {
+          "name": "单配偶制",
+          "description": "每个人一生中或在任一时间只有一个伴侣的关系形式"
+        },
+        "ar": {
+          "name": "زواج أحادي",
+          "description": "شكل من العلاقات يكون فيه لكل فرد شريك واحد فقط طوال حياته أو في وقت واحد"
+        }
+      }
     },
     {
       "name": "polygamy",
@@ -750,7 +1894,33 @@
           "name": "Q170585",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Polygamie",
+          "description": "Ehe mit mehr als einem Ehepartner"
+        },
+        "it": {
+          "name": "poligamia",
+          "description": "matrimonio con più di un coniuge"
+        },
+        "fr": {
+          "name": "polygamie",
+          "description": "mariage avec plus d'un conjoint"
+        },
+        "es": {
+          "name": "poligamia",
+          "description": "matrimonio con más de un cónyuge"
+        },
+        "zh": {
+          "name": "多配偶制",
+          "description": "与一个以上配偶的婚姻"
+        },
+        "ar": {
+          "name": "تعدد الزوجات",
+          "description": "الزواج بأكثر من شريك واحد"
+        }
+      }
     },
     {
       "name": "divorce",
@@ -764,7 +1934,33 @@
           "name": "Q93190",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Scheidung",
+          "description": "Auflösung einer ehelichen Verbindung"
+        },
+        "it": {
+          "name": "divorzio",
+          "description": "scioglimento di un'unione matrimoniale"
+        },
+        "fr": {
+          "name": "divorce",
+          "description": "dissolution d'une union conjugale"
+        },
+        "es": {
+          "name": "divorcio",
+          "description": "disolución de una unión matrimonial"
+        },
+        "zh": {
+          "name": "离婚",
+          "description": "婚姻关系的终止"
+        },
+        "ar": {
+          "name": "طلاق",
+          "description": "إنهاء رابطة الزواج"
+        }
+      }
     },
     {
       "name": "population",
@@ -783,7 +1979,27 @@
       "name": "theory"
     },
     {
-      "name": "urban"
+      "name": "urban",
+      "translations": {
+        "de": {
+          "name": "städtisch"
+        },
+        "it": {
+          "name": "urbano"
+        },
+        "fr": {
+          "name": "urbain"
+        },
+        "es": {
+          "name": "urbano"
+        },
+        "zh": {
+          "name": "城市的"
+        },
+        "ar": {
+          "name": "حضري"
+        }
+      }
     },
     {
       "name": "political"
@@ -816,10 +2032,56 @@
           "name": "Q9418",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Psychologie",
+          "description": "Untersuchung der mentalen Funktionen und Verhaltensweisen"
+        },
+        "it": {
+          "name": "psicologia",
+          "description": "studio delle funzioni mentali e dei comportamenti"
+        },
+        "fr": {
+          "name": "psychologie",
+          "description": "étude des fonctions mentales et des comportements"
+        },
+        "es": {
+          "name": "psicología",
+          "description": "estudio de las funciones mentales y de los comportamientos"
+        },
+        "zh": {
+          "name": "心理学",
+          "description": "研究心理功能和行为的学科"
+        },
+        "ar": {
+          "name": "علم النفس",
+          "description": "دراسة الوظائف العقلية والسلوك"
+        }
+      }
     },
     {
-      "name": "demographic"
+      "name": "demographic",
+      "translations": {
+        "de": {
+          "name": "demografisch"
+        },
+        "it": {
+          "name": "demografico"
+        },
+        "fr": {
+          "name": "démographique"
+        },
+        "es": {
+          "name": "demográfico"
+        },
+        "zh": {
+          "name": "人口的"
+        },
+        "ar": {
+          "name": "ديموغرافي"
+        }
+      }
     },
     {
       "name": "transition"
@@ -850,26 +2112,106 @@
       "name": "infant"
     },
     {
-      "name": "dependency"
+      "name": "dependency",
+      "translations": {
+        "de": {
+          "name": "Abhängigkeit"
+        },
+        "it": {
+          "name": "dipendenza"
+        },
+        "fr": {
+          "name": "dépendance"
+        },
+        "es": {
+          "name": "dependencia"
+        },
+        "zh": {
+          "name": "抚养"
+        },
+        "ar": {
+          "name": "إعالة"
+        }
+      }
     },
     {
       "name": "ratio"
     },
     {
-      "name": "sex"
+      "name": "sex",
+      "translations": {
+        "de": {
+          "name": "Geschlecht"
+        },
+        "it": {
+          "name": "sesso"
+        },
+        "fr": {
+          "name": "sexe"
+        },
+        "es": {
+          "name": "sexo"
+        },
+        "zh": {
+          "name": "性别"
+        },
+        "ar": {
+          "name": "جنس"
+        }
+      }
     },
     {
       "name": "control"
     },
     {
-      "name": "stigma"
+      "name": "stigma",
+      "translations": {
+        "de": {
+          "name": "Stigma"
+        },
+        "it": {
+          "name": "stigma"
+        },
+        "fr": {
+          "name": "stigmate"
+        },
+        "es": {
+          "name": "estigma"
+        },
+        "zh": {
+          "name": "污名"
+        },
+        "ar": {
+          "name": "وصمة"
+        }
+      }
     },
     {
       "name": "power",
       "description": "Power is the amount of energy transferred or converted per unit time; the SI unit is the watt."
     },
     {
-      "name": "movement"
+      "name": "movement",
+      "translations": {
+        "de": {
+          "name": "Bewegung (Soziologie)"
+        },
+        "it": {
+          "name": "movimento (sociologia)"
+        },
+        "fr": {
+          "name": "mouvement (sociologie)"
+        },
+        "es": {
+          "name": "movimiento (sociología)"
+        },
+        "zh": {
+          "name": "运动（社会学）"
+        },
+        "ar": {
+          "name": "حركة (علم الاجتماع)"
+        }
+      }
     },
     {
       "name": "collective"
@@ -886,13 +2228,59 @@
           "name": "Q9332",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Verhalten",
+          "description": "Gesamtheit der Handlungen von belebten oder unbelebten Einheiten innerhalb eines Systems"
+        },
+        "it": {
+          "name": "comportamento",
+          "description": "insieme delle azioni di entità, viventi o no, all'interno di un sistema"
+        },
+        "fr": {
+          "name": "comportement",
+          "description": "ensemble des actions d'entités, vivantes ou non, au sein d'un système"
+        },
+        "es": {
+          "name": "comportamiento",
+          "description": "conjunto de acciones de entidades, vivas o no, dentro de un sistema"
+        },
+        "zh": {
+          "name": "行为",
+          "description": "系统内有生命或无生命的实体所做出的一系列动作"
+        },
+        "ar": {
+          "name": "سلوك",
+          "description": "مجموعة الأفعال التي تقوم بها كيانات، حية أو غير حية، داخل نظام ما"
+        }
+      }
     },
     {
       "name": "class"
     },
     {
-      "name": "stratification"
+      "name": "stratification",
+      "translations": {
+        "de": {
+          "name": "Schichtung"
+        },
+        "it": {
+          "name": "stratificazione"
+        },
+        "fr": {
+          "name": "stratification"
+        },
+        "es": {
+          "name": "estratificación"
+        },
+        "zh": {
+          "name": "分层"
+        },
+        "ar": {
+          "name": "تطبق"
+        }
+      }
     },
     {
       "name": "mobility"
@@ -904,16 +2292,76 @@
       "name": "capital"
     },
     {
-      "name": "cultural"
+      "name": "cultural",
+      "translations": {
+        "de": {
+          "name": "kulturell"
+        },
+        "it": {
+          "name": "culturale"
+        },
+        "fr": {
+          "name": "culturel"
+        },
+        "es": {
+          "name": "cultural"
+        },
+        "zh": {
+          "name": "文化的"
+        },
+        "ar": {
+          "name": "ثقافي"
+        }
+      }
     },
     {
-      "name": "denomination"
+      "name": "denomination",
+      "translations": {
+        "de": {
+          "name": "Denomination"
+        },
+        "it": {
+          "name": "confessione"
+        },
+        "fr": {
+          "name": "confession"
+        },
+        "es": {
+          "name": "confesión"
+        },
+        "zh": {
+          "name": "宗派"
+        },
+        "ar": {
+          "name": "مذهب"
+        }
+      }
     },
     {
       "name": "structure"
     },
     {
-      "name": "institution"
+      "name": "institution",
+      "translations": {
+        "de": {
+          "name": "Institution"
+        },
+        "it": {
+          "name": "istituzione"
+        },
+        "fr": {
+          "name": "institution"
+        },
+        "es": {
+          "name": "institución"
+        },
+        "zh": {
+          "name": "制度"
+        },
+        "ar": {
+          "name": "مؤسسة"
+        }
+      }
     },
     {
       "name": "fact"
@@ -925,16 +2373,76 @@
       "name": "labour"
     },
     {
-      "name": "symbolic"
+      "name": "symbolic",
+      "translations": {
+        "de": {
+          "name": "symbolisch"
+        },
+        "it": {
+          "name": "simbolico"
+        },
+        "fr": {
+          "name": "symbolique"
+        },
+        "es": {
+          "name": "simbólico"
+        },
+        "zh": {
+          "name": "符号的"
+        },
+        "ar": {
+          "name": "رمزي"
+        }
+      }
     },
     {
-      "name": "interactionism"
+      "name": "interactionism",
+      "translations": {
+        "de": {
+          "name": "Interaktionismus"
+        },
+        "it": {
+          "name": "interazionismo"
+        },
+        "fr": {
+          "name": "interactionnisme"
+        },
+        "es": {
+          "name": "interaccionismo"
+        },
+        "zh": {
+          "name": "互动论"
+        },
+        "ar": {
+          "name": "تفاعلية"
+        }
+      }
     },
     {
       "name": "structural"
     },
     {
-      "name": "functionalism"
+      "name": "functionalism",
+      "translations": {
+        "de": {
+          "name": "Funktionalismus"
+        },
+        "it": {
+          "name": "funzionalismo"
+        },
+        "fr": {
+          "name": "fonctionnalisme"
+        },
+        "es": {
+          "name": "funcionalismo"
+        },
+        "zh": {
+          "name": "功能主义"
+        },
+        "ar": {
+          "name": "وظيفية"
+        }
+      }
     },
     {
       "name": "conflict"
@@ -951,19 +2459,105 @@
           "name": "Q7087",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Bewusstsein (Psychologie)",
+          "description": "das Wissen, das ein Wesen von seiner äußeren und inneren Existenz und seiner Umwelt hat"
+        },
+        "it": {
+          "name": "coscienza",
+          "description": "la conoscenza che un essere ha della propria esistenza esterna e interna e del proprio ambiente"
+        },
+        "fr": {
+          "name": "conscience (psychologie)",
+          "description": "la connaissance qu'un être a de son existence extérieure et intérieure et de son environnement"
+        },
+        "es": {
+          "name": "conciencia (psicología)",
+          "description": "el conocimiento que un ser tiene de su existencia externa e interna y de su entorno"
+        },
+        "zh": {
+          "name": "意识（心理学）",
+          "description": "生命体对其外在和内在存在及其环境的认知"
+        },
+        "ar": {
+          "name": "وعي (علم النفس)",
+          "description": "المعرفة التي يمتلكها كائن عن وجوده الخارجي والداخلي وعن بيئته"
+        }
+      }
     },
     {
       "name": "change"
     },
     {
-      "name": "network"
+      "name": "network",
+      "translations": {
+        "de": {
+          "name": "Netzwerk"
+        },
+        "it": {
+          "name": "rete (sociologia)"
+        },
+        "fr": {
+          "name": "réseau (sociologie)"
+        },
+        "es": {
+          "name": "red (sociología)"
+        },
+        "zh": {
+          "name": "网络"
+        },
+        "ar": {
+          "name": "شبكة (علم الاجتماع)"
+        }
+      }
     },
     {
-      "name": "relativism"
+      "name": "relativism",
+      "translations": {
+        "de": {
+          "name": "Relativismus"
+        },
+        "it": {
+          "name": "relativismo"
+        },
+        "fr": {
+          "name": "relativisme"
+        },
+        "es": {
+          "name": "relativismo"
+        },
+        "zh": {
+          "name": "相对主义"
+        },
+        "ar": {
+          "name": "نسبوية"
+        }
+      }
     },
     {
-      "name": "norm"
+      "name": "norm",
+      "translations": {
+        "de": {
+          "name": "Norm"
+        },
+        "it": {
+          "name": "norma"
+        },
+        "fr": {
+          "name": "norme"
+        },
+        "es": {
+          "name": "norma"
+        },
+        "zh": {
+          "name": "规范（社会学）"
+        },
+        "ar": {
+          "name": "معيار"
+        }
+      }
     },
     {
       "name": "identity"
@@ -978,13 +2572,73 @@
       "name": "status"
     },
     {
-      "name": "ascribed"
+      "name": "ascribed",
+      "translations": {
+        "de": {
+          "name": "zugeschrieben"
+        },
+        "it": {
+          "name": "ascritto"
+        },
+        "fr": {
+          "name": "assigné"
+        },
+        "es": {
+          "name": "adscrito"
+        },
+        "zh": {
+          "name": "先赋"
+        },
+        "ar": {
+          "name": "موروث"
+        }
+      }
     },
     {
-      "name": "achieved"
+      "name": "achieved",
+      "translations": {
+        "de": {
+          "name": "erworben"
+        },
+        "it": {
+          "name": "acquisito"
+        },
+        "fr": {
+          "name": "acquis (adjectif)"
+        },
+        "es": {
+          "name": "adquirido"
+        },
+        "zh": {
+          "name": "自致"
+        },
+        "ar": {
+          "name": "منجز"
+        }
+      }
     },
     {
-      "name": "cohesion"
+      "name": "cohesion",
+      "translations": {
+        "de": {
+          "name": "Kohäsion"
+        },
+        "it": {
+          "name": "coesione"
+        },
+        "fr": {
+          "name": "cohésion"
+        },
+        "es": {
+          "name": "cohesión"
+        },
+        "zh": {
+          "name": "凝聚力"
+        },
+        "ar": {
+          "name": "تماسك"
+        }
+      }
     },
     {
       "name": "integration"
@@ -996,7 +2650,27 @@
       "name": "nuclear"
     },
     {
-      "name": "extended"
+      "name": "extended",
+      "translations": {
+        "de": {
+          "name": "erweitert"
+        },
+        "it": {
+          "name": "esteso"
+        },
+        "fr": {
+          "name": "élargi"
+        },
+        "es": {
+          "name": "extendido"
+        },
+        "zh": {
+          "name": "扩展的"
+        },
+        "ar": {
+          "name": "ممتد"
+        }
+      }
     },
     {
       "name": "doubling"
@@ -1008,22 +2682,122 @@
       "name": "number"
     },
     {
-      "name": "births"
+      "name": "births",
+      "translations": {
+        "de": {
+          "name": "Geburten"
+        },
+        "it": {
+          "name": "nascite"
+        },
+        "fr": {
+          "name": "naissances"
+        },
+        "es": {
+          "name": "nacimientos"
+        },
+        "zh": {
+          "name": "出生数"
+        },
+        "ar": {
+          "name": "مواليد"
+        }
+      }
     },
     {
       "name": "deaths"
     },
     {
-      "name": "immigrants"
+      "name": "immigrants",
+      "translations": {
+        "de": {
+          "name": "Einwanderer"
+        },
+        "it": {
+          "name": "immigrati"
+        },
+        "fr": {
+          "name": "immigrants"
+        },
+        "es": {
+          "name": "inmigrantes"
+        },
+        "zh": {
+          "name": "移入人口"
+        },
+        "ar": {
+          "name": "مهاجرون وافدون"
+        }
+      }
     },
     {
-      "name": "emigrants"
+      "name": "emigrants",
+      "translations": {
+        "de": {
+          "name": "Auswanderer"
+        },
+        "it": {
+          "name": "emigranti"
+        },
+        "fr": {
+          "name": "émigrants"
+        },
+        "es": {
+          "name": "emigrantes"
+        },
+        "zh": {
+          "name": "移出人口"
+        },
+        "ar": {
+          "name": "مهاجرون إلى الخارج"
+        }
+      }
     },
     {
-      "name": "live"
+      "name": "live",
+      "translations": {
+        "de": {
+          "name": "lebend"
+        },
+        "it": {
+          "name": "vivo"
+        },
+        "fr": {
+          "name": "vivant"
+        },
+        "es": {
+          "name": "vivo"
+        },
+        "zh": {
+          "name": "活的"
+        },
+        "ar": {
+          "name": "على قيد الحياة"
+        }
+      }
     },
     {
-      "name": "dependent"
+      "name": "dependent",
+      "translations": {
+        "de": {
+          "name": "abhängig"
+        },
+        "it": {
+          "name": "dipendente (aggettivo)"
+        },
+        "fr": {
+          "name": "dépendant"
+        },
+        "es": {
+          "name": "dependiente"
+        },
+        "zh": {
+          "name": "被抚养的"
+        },
+        "ar": {
+          "name": "معال"
+        }
+      }
     },
     {
       "name": "age"
@@ -1069,7 +2843,27 @@
       "name": "replacement"
     },
     {
-      "name": "70"
+      "name": "70",
+      "translations": {
+        "de": {
+          "name": "70"
+        },
+        "it": {
+          "name": "70"
+        },
+        "fr": {
+          "name": "70"
+        },
+        "es": {
+          "name": "70"
+        },
+        "zh": {
+          "name": "70"
+        },
+        "ar": {
+          "name": "70"
+        }
+      }
     },
     {
       "name": "rule"

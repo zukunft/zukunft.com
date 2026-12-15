@@ -3,7 +3,7 @@
   "data_version": "0.0.1",
   "words": [
     {
-      "name": "angenommen"
+      "name": "assumed"
     },
     {
       "name": "Anteil",
@@ -40,8 +40,7 @@
       "description": "ein Mausklick als Aufwandsmass, hier der Merge eines fertigen Pull Requests"
     },
     {
-      "name": "Konfidenz",
-      "description": "subjektive Wahrscheinlichkeit (0 bis 1), dass der angenommene Wertebereich den wahren Wert enthaelt"
+      "name": "confidence"
     },
     {
       "name": "Nerv-Test",
@@ -67,10 +66,6 @@
       "name": "Wahrscheinlichkeit"
     },
     {
-      "name": "Wert",
-      "description": "eine gespeicherte Zahl; fuer die Herkunft das Qualifizierungs-Triple verwenden, nicht dieses Wort allein"
-    },
-    {
       "name": "Ziel"
     },
     {
@@ -81,7 +76,7 @@
     {
       "words": [
         "Implementierungskosten",
-        "angenommener Wert",
+        "assumed",
         "Klick"
       ],
       "number": 1,
@@ -90,14 +85,14 @@
     {
       "words": [
         "Implementierungskosten",
-        "Konfidenzwert"
+        "confidence"
       ],
       "number": 0.6
     },
     {
       "words": [
         "P(Verleger implementieren | genervt)",
-        "angenommener Wert",
+        "assumed",
         "Wahrscheinlichkeit"
       ],
       "number": 0.08,
@@ -106,14 +101,14 @@
     {
       "words": [
         "P(Verleger implementieren | genervt)",
-        "Konfidenzwert"
+        "confidence"
       ],
       "number": 0.3
     },
     {
       "words": [
         "P(Verleger bremsen ein | genervt)",
-        "angenommener Wert",
+        "assumed",
         "Wahrscheinlichkeit"
       ],
       "number": 0.55,
@@ -122,14 +117,14 @@
     {
       "words": [
         "P(Verleger bremsen ein | genervt)",
-        "Konfidenzwert"
+        "confidence"
       ],
       "number": 0.3
     },
     {
       "words": [
         "Scheiterrate Einzelversuch",
-        "angenommener Wert",
+        "assumed",
         "Anteil"
       ],
       "number": 0.9,
@@ -138,14 +133,14 @@
     {
       "words": [
         "Scheiterrate Einzelversuch",
-        "Konfidenzwert"
+        "confidence"
       ],
       "number": 0.4
     },
     {
       "words": [
         "Bus-Faktor zukunft.com",
-        "angenommener Wert",
+        "assumed",
         "Person"
       ],
       "number": 1,
@@ -154,7 +149,7 @@
     {
       "words": [
         "Bus-Faktor zukunft.com",
-        "Konfidenzwert"
+        "confidence"
       ],
       "number": 0.7
     }
@@ -213,20 +208,6 @@
       "verb": "of",
       "to": "zukunft.com",
       "description": "Anzahl Personen, deren Ausfall das Projekt stoppen wuerde"
-    },
-    {
-      "name": "angenommener Wert",
-      "from": "Wert",
-      "verb": "kind of",
-      "to": "angenommen",
-      "description": "Fermi-Schaetzung der Autoren, nicht direkt aus einer Quelle uebernommen; traegt einen Konfidenzwert"
-    },
-    {
-      "name": "Konfidenzwert",
-      "from": "Wert",
-      "verb": "kind of",
-      "to": "Konfidenz",
-      "description": "der p-Wert eines angenommenen Wertes: die subjektive Wahrscheinlichkeit zwischen 0 und 1, dass die Schaetzung stimmt"
     },
     {
       "from": "Nerv-Test Republik",

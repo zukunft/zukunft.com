@@ -38,7 +38,27 @@
       "name": "time"
     },
     {
-      "name": "discovery"
+      "name": "discovery",
+      "translations": {
+        "de": {
+          "name": "Entdeckung"
+        },
+        "it": {
+          "name": "scoperta"
+        },
+        "fr": {
+          "name": "découverte"
+        },
+        "es": {
+          "name": "descubrimiento"
+        },
+        "zh": {
+          "name": "发现"
+        },
+        "ar": {
+          "name": "اكتشاف"
+        }
+      }
     },
     {
       "name": "Pi"
@@ -83,13 +103,65 @@
           "name": "Q2333151",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kreiskonstante Tau",
+          "description": "Tau (τ) ist die Kreiskonstante gleich 2π, d. h. das Verhältnis des Umfangs eines Kreises zu seinem Radius."
+        },
+        "it": {
+          "name": "tau",
+          "description": "Tau (τ) è la costante del cerchio pari a 2π, cioè il rapporto tra la circonferenza di un cerchio e il suo raggio."
+        },
+        "fr": {
+          "name": "tau",
+          "description": "Tau (τ) est la constante du cercle égale à 2π, c'est-à-dire le rapport entre la circonférence d'un cercle et son rayon."
+        },
+        "es": {
+          "name": "tau",
+          "description": "Tau (τ) es la constante del círculo igual a 2π, es decir, la razón entre la circunferencia de un círculo y su radio."
+        },
+        "zh": {
+          "name": "tau",
+          "description": "tau（τ）是等于 2π 的圆常数，即圆的周长与半径之比。"
+        },
+        "ar": {
+          "name": "تاو",
+          "description": "تاو (τ) هو ثابت الدائرة المساوي لـ 2π، أي نسبة محيط الدائرة إلى نصف قطرها."
+        }
+      }
     },
     {
       "name": "τ",
       "description": "Symbol for the circle constant tau (2π).",
       "type": "constant",
-      "protection": "admin_protection"
+      "protection": "admin_protection",
+      "translations": {
+        "de": {
+          "name": "τ",
+          "description": "Symbol für die Kreiskonstante Tau (2π)."
+        },
+        "it": {
+          "name": "τ",
+          "description": "Simbolo della costante del cerchio tau (2π)."
+        },
+        "fr": {
+          "name": "τ",
+          "description": "Symbole de la constante du cercle tau (2π)."
+        },
+        "es": {
+          "name": "τ",
+          "description": "Símbolo de la constante del círculo tau (2π)."
+        },
+        "zh": {
+          "name": "τ",
+          "description": "圆常数 tau（2π）的符号。"
+        },
+        "ar": {
+          "name": "τ",
+          "description": "رمز ثابت الدائرة تاو (2π)."
+        }
+      }
     },
     {
       "name": "circle",
@@ -104,7 +176,33 @@
           "name": "Q17278",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kreis",
+          "description": "Ein Kreis ist die Menge aller Punkte einer Ebene, die von einem gegebenen Punkt (dem Mittelpunkt) einen gegebenen Abstand (den Radius) haben; sein Umfang ist gleich π mal sein Durchmesser."
+        },
+        "it": {
+          "name": "cerchio",
+          "description": "Un cerchio è l'insieme di tutti i punti di un piano che si trovano a una data distanza (il raggio) da un dato punto (il centro); la sua circonferenza è pari a π volte il suo diametro."
+        },
+        "fr": {
+          "name": "cercle",
+          "description": "Un cercle est l'ensemble de tous les points d'un plan situés à une distance donnée (le rayon) d'un point donné (le centre), et sa circonférence est égale à π fois son diamètre."
+        },
+        "es": {
+          "name": "círculo",
+          "description": "Un círculo es el conjunto de todos los puntos de un plano que están a una distancia dada (el radio) de un punto dado (el centro); su circunferencia es igual a π veces su diámetro."
+        },
+        "zh": {
+          "name": "圆",
+          "description": "圆是平面上到定点（圆心）的距离等于定长（半径）的所有点的集合；其周长等于 π 乘以直径。"
+        },
+        "ar": {
+          "name": "دائرة (هندسة رياضية)",
+          "description": "الدائرة مجموعة كل النقاط في مستوى التي تقع على بعد معلوم (نصف القطر) من نقطة معلومة (المركز)؛ ومحيطها يساوي π مضروبًا في قطرها."
+        }
+      }
     },
     {
       "name": "radius",
@@ -118,7 +216,33 @@
           "name": "Q173817",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Radius",
+          "description": "Der Radius eines Kreises ist der Abstand von seinem Mittelpunkt zu einem beliebigen Punkt auf ihm."
+        },
+        "it": {
+          "name": "raggio",
+          "description": "Il raggio di un cerchio è la distanza dal suo centro a un qualsiasi punto della circonferenza."
+        },
+        "fr": {
+          "name": "rayon",
+          "description": "Le rayon d'un cercle est la distance de son centre à n'importe lequel de ses points."
+        },
+        "es": {
+          "name": "radio",
+          "description": "El radio de un círculo es la distancia desde su centro hasta cualquier punto de la circunferencia."
+        },
+        "zh": {
+          "name": "半径",
+          "description": "圆的半径是圆心到圆上任意一点的距离。"
+        },
+        "ar": {
+          "name": "نصف القطر",
+          "description": "نصف قطر الدائرة هو المسافة من مركزها إلى أي نقطة عليها."
+        }
+      }
     },
     {
       "name": "area",
@@ -145,7 +269,33 @@
           "name": "Q28474",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Umfang einer Figur",
+          "description": "Ein Umfang ist ein geschlossener Weg, der eine zweidimensionale Figur umschließt, umgibt oder umreißt."
+        },
+        "it": {
+          "name": "perimetro",
+          "description": "Un perimetro è un percorso chiuso che racchiude, circonda o delinea una figura bidimensionale."
+        },
+        "fr": {
+          "name": "périmètre (géométrie)",
+          "description": "Un périmètre est un chemin fermé qui englobe, entoure ou délimite une forme à deux dimensions."
+        },
+        "es": {
+          "name": "perímetro",
+          "description": "Un perímetro es un camino cerrado que abarca, rodea o delimita una figura bidimensional."
+        },
+        "zh": {
+          "name": "周长",
+          "description": "周长是包围、环绕或勾勒出二维图形的闭合路径。"
+        },
+        "ar": {
+          "name": "محيط الشكل",
+          "description": "المحيط مسار مغلق يحيط بشكل ثنائي الأبعاد أو يطوّقه أو يرسم حدوده."
+        }
+      }
     },
     {
       "name": "volume",
@@ -168,10 +318,56 @@
           "name": "Surface_(mathematics)",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Oberfläche",
+          "description": "Eine Oberfläche ist ein mathematisches Modell des alltäglichen Begriffs einer Oberfläche, das die Ebene verallgemeinert."
+        },
+        "it": {
+          "name": "superficie",
+          "description": "Una superficie è un modello matematico del concetto comune di superficie, che generalizza il piano."
+        },
+        "fr": {
+          "name": "surface",
+          "description": "Une surface est un modèle mathématique de la notion courante de surface, qui généralise le plan."
+        },
+        "es": {
+          "name": "superficie",
+          "description": "Una superficie es un modelo matemático del concepto común de superficie, que generaliza el plano."
+        },
+        "zh": {
+          "name": "曲面",
+          "description": "曲面是日常所说的表面这一概念的数学模型，是平面的推广。"
+        },
+        "ar": {
+          "name": "سطح (رياضيات)",
+          "description": "السطح نموذج رياضي للمفهوم الشائع للسطح، وهو تعميم للمستوى."
+        }
+      }
     },
     {
-      "name": "height"
+      "name": "height",
+      "translations": {
+        "de": {
+          "name": "Höhe"
+        },
+        "it": {
+          "name": "altezza"
+        },
+        "fr": {
+          "name": "hauteur"
+        },
+        "es": {
+          "name": "altura"
+        },
+        "zh": {
+          "name": "高度"
+        },
+        "ar": {
+          "name": "ارتفاع (هندسة رياضية)"
+        }
+      }
     },
     {
       "name": "width"
@@ -183,10 +379,50 @@
       "name": "base"
     },
     {
-      "name": "side"
+      "name": "side",
+      "translations": {
+        "de": {
+          "name": "Seite"
+        },
+        "it": {
+          "name": "lato"
+        },
+        "fr": {
+          "name": "côté"
+        },
+        "es": {
+          "name": "lado"
+        },
+        "zh": {
+          "name": "边"
+        },
+        "ar": {
+          "name": "ضلع"
+        }
+      }
     },
     {
-      "name": "slant"
+      "name": "slant",
+      "translations": {
+        "de": {
+          "name": "schräg"
+        },
+        "it": {
+          "name": "obliquo"
+        },
+        "fr": {
+          "name": "oblique"
+        },
+        "es": {
+          "name": "oblicuo"
+        },
+        "zh": {
+          "name": "斜"
+        },
+        "ar": {
+          "name": "مائل"
+        }
+      }
     },
     {
       "name": "apothem",
@@ -200,7 +436,33 @@
           "name": "Q508490",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Apothema",
+          "description": "Das Apothema eines regelmäßigen Vielecks ist die Strecke vom Mittelpunkt zur Mitte einer seiner Seiten."
+        },
+        "it": {
+          "name": "apotema",
+          "description": "L'apotema di un poligono regolare è il segmento che va dal centro al punto medio di uno dei suoi lati."
+        },
+        "fr": {
+          "name": "apothème",
+          "description": "L'apothème d'un polygone régulier est le segment qui relie le centre au milieu de l'un de ses côtés."
+        },
+        "es": {
+          "name": "apotema",
+          "description": "La apotema de un polígono regular es el segmento que va del centro al punto medio de uno de sus lados."
+        },
+        "zh": {
+          "name": "边心距",
+          "description": "正多边形的边心距是从中心到其一边中点的线段。"
+        },
+        "ar": {
+          "name": "عامد",
+          "description": "عامد المضلع المنتظم قطعة مستقيمة من المركز إلى منتصف أحد أضلاعه."
+        }
+      }
     },
     {
       "name": "triangle",
@@ -214,7 +476,33 @@
           "name": "Q19821",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Dreieck",
+          "description": "Ein Dreieck ist ein Vieleck mit drei Ecken und drei Seiten."
+        },
+        "it": {
+          "name": "triangolo",
+          "description": "Un triangolo è un poligono con tre vertici e tre lati."
+        },
+        "fr": {
+          "name": "triangle",
+          "description": "Un triangle est un polygone à trois sommets et trois côtés."
+        },
+        "es": {
+          "name": "triángulo",
+          "description": "Un triángulo es un polígono con tres vértices y tres lados."
+        },
+        "zh": {
+          "name": "三角形",
+          "description": "三角形是有三个顶点和三条边的多边形。"
+        },
+        "ar": {
+          "name": "مثلث",
+          "description": "المثلث مضلع له ثلاثة رؤوس وثلاثة أضلاع."
+        }
+      }
     },
     {
       "name": "rectangle",
@@ -228,7 +516,33 @@
           "name": "Q209",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Rechteck",
+          "description": "Ein Rechteck ist ein Viereck mit vier rechten Winkeln."
+        },
+        "it": {
+          "name": "rettangolo",
+          "description": "Un rettangolo è un quadrilatero con quattro angoli retti."
+        },
+        "fr": {
+          "name": "rectangle",
+          "description": "Un rectangle est un quadrilatère ayant quatre angles droits."
+        },
+        "es": {
+          "name": "rectángulo",
+          "description": "Un rectángulo es un cuadrilátero con cuatro ángulos rectos."
+        },
+        "zh": {
+          "name": "长方形",
+          "description": "长方形是有四个直角的四边形。"
+        },
+        "ar": {
+          "name": "مستطيل",
+          "description": "المستطيل شكل رباعي زواياه الأربع قائمة."
+        }
+      }
     },
     {
       "name": "square"
@@ -245,7 +559,33 @@
           "name": "Q45867",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Parallelogramm",
+          "description": "Ein Parallelogramm ist ein Viereck mit zwei Paaren paralleler Seiten."
+        },
+        "it": {
+          "name": "parallelogramma",
+          "description": "Un parallelogramma è un quadrilatero con due coppie di lati paralleli."
+        },
+        "fr": {
+          "name": "parallélogramme",
+          "description": "Un parallélogramme est un quadrilatère ayant deux paires de côtés parallèles."
+        },
+        "es": {
+          "name": "paralelogramo",
+          "description": "Un paralelogramo es un cuadrilátero con dos pares de lados paralelos."
+        },
+        "zh": {
+          "name": "平行四边形",
+          "description": "平行四边形是两组对边分别平行的四边形。"
+        },
+        "ar": {
+          "name": "متوازي الأضلاع",
+          "description": "متوازي الأضلاع شكل رباعي فيه زوجان من الأضلاع المتوازية."
+        }
+      }
     },
     {
       "name": "trapezoid",
@@ -259,7 +599,33 @@
           "name": "Q46303",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Trapez",
+          "description": "Ein Trapez ist ein Viereck mit mindestens einem Paar paralleler Seiten."
+        },
+        "it": {
+          "name": "trapezio",
+          "description": "Un trapezio è un quadrilatero che ha almeno una coppia di lati paralleli."
+        },
+        "fr": {
+          "name": "trapèze",
+          "description": "Un trapèze est un quadrilatère qui a au moins une paire de côtés parallèles."
+        },
+        "es": {
+          "name": "trapecio",
+          "description": "Un trapecio es un cuadrilátero que tiene al menos un par de lados paralelos."
+        },
+        "zh": {
+          "name": "梯形",
+          "description": "梯形是至少有一组对边平行的四边形。"
+        },
+        "ar": {
+          "name": "شبه منحرف",
+          "description": "شبه المنحرف شكل رباعي له زوج واحد على الأقل من الأضلاع المتوازية."
+        }
+      }
     },
     {
       "name": "ellipse",
@@ -273,7 +639,33 @@
           "name": "Q40112",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Ellipse",
+          "description": "Eine Ellipse ist eine ebene Kurve um zwei Brennpunkte, bei der für alle Punkte der Kurve die Summe der beiden Abstände zu den Brennpunkten konstant ist."
+        },
+        "it": {
+          "name": "ellisse",
+          "description": "Un'ellisse è una curva piana che circonda due fuochi, tale che per tutti i punti della curva la somma delle due distanze dai fuochi è costante."
+        },
+        "fr": {
+          "name": "ellipse",
+          "description": "Une ellipse est une courbe plane entourant deux foyers, telle que pour tous les points de la courbe la somme des deux distances aux foyers est constante."
+        },
+        "es": {
+          "name": "elipse",
+          "description": "Una elipse es una curva plana que rodea dos focos, de modo que para todos los puntos de la curva la suma de las dos distancias a los focos es constante."
+        },
+        "zh": {
+          "name": "椭圆",
+          "description": "椭圆是围绕两个焦点的平面曲线，曲线上所有点到两个焦点的距离之和为常数。"
+        },
+        "ar": {
+          "name": "قطع ناقص",
+          "description": "القطع الناقص منحنى مستوٍ يحيط بنقطتين بؤريتين، بحيث يكون مجموع بُعدي أي نقطة عليه عن البؤرتين ثابتًا."
+        }
+      }
     },
     {
       "name": "polygon",
@@ -287,7 +679,33 @@
           "name": "Q37555",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Vieleck",
+          "description": "Ein Vieleck ist eine ebene Figur aus Strecken, die zu einem geschlossenen Streckenzug verbunden sind."
+        },
+        "it": {
+          "name": "poligono",
+          "description": "Un poligono è una figura piana formata da segmenti collegati in modo da formare una spezzata chiusa."
+        },
+        "fr": {
+          "name": "polygone",
+          "description": "Un polygone est une figure plane formée de segments reliés de manière à former une ligne brisée fermée."
+        },
+        "es": {
+          "name": "polígono",
+          "description": "Un polígono es una figura plana formada por segmentos unidos de modo que forman una línea poligonal cerrada."
+        },
+        "zh": {
+          "name": "多边形",
+          "description": "多边形是由线段首尾相连组成封闭折线的平面图形。"
+        },
+        "ar": {
+          "name": "مضلع",
+          "description": "المضلع شكل مستوٍ مكوَّن من قطع مستقيمة متصلة تشكل خطًا منكسرًا مغلقًا."
+        }
+      }
     },
     {
       "name": "cube",
@@ -314,7 +732,33 @@
           "name": "Q34132",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Zylinder",
+          "description": "Ein Zylinder ist eine der grundlegendsten krummlinigen geometrischen Formen, die Fläche aus den Punkten mit festem Abstand von einer gegebenen Geraden, der Achse des Zylinders."
+        },
+        "it": {
+          "name": "cilindro",
+          "description": "Un cilindro è una delle forme geometriche curvilinee più elementari, la superficie formata dai punti a distanza fissa da una retta data, l'asse del cilindro."
+        },
+        "fr": {
+          "name": "cylindre",
+          "description": "Un cylindre est l'une des formes géométriques curvilignes les plus élémentaires, la surface formée par les points situés à une distance fixe d'une droite donnée, l'axe du cylindre."
+        },
+        "es": {
+          "name": "cilindro",
+          "description": "Un cilindro es una de las figuras geométricas curvilíneas más básicas, la superficie formada por los puntos situados a una distancia fija de una recta dada, el eje del cilindro."
+        },
+        "zh": {
+          "name": "圆柱",
+          "description": "圆柱是最基本的曲线几何形体之一，是与一条给定直线（圆柱的轴）距离固定的点所构成的曲面。"
+        },
+        "ar": {
+          "name": "أسطوانة",
+          "description": "الأسطوانة من أبسط الأشكال الهندسية المنحنية، وهي السطح المكوَّن من النقاط الواقعة على بعد ثابت من مستقيم معلوم هو محور الأسطوانة."
+        }
+      }
     },
     {
       "name": "sphere",
@@ -342,7 +786,33 @@
           "name": "Q42344",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kegel",
+          "description": "Ein Kegel ist ein dreidimensionaler geometrischer Körper, der sich von einer ebenen Grundfläche gleichmäßig zu einem Punkt verjüngt, der Spitze oder dem Scheitel."
+        },
+        "it": {
+          "name": "cono",
+          "description": "Un cono è una figura geometrica tridimensionale che si restringe gradualmente da una base piana fino a un punto detto apice o vertice."
+        },
+        "fr": {
+          "name": "cône",
+          "description": "Un cône est une forme géométrique à trois dimensions qui se rétrécit progressivement d'une base plane jusqu'à un point appelé apex ou sommet."
+        },
+        "es": {
+          "name": "cono",
+          "description": "Un cono es una figura geométrica tridimensional que se estrecha gradualmente desde una base plana hasta un punto llamado ápice o vértice."
+        },
+        "zh": {
+          "name": "圆锥",
+          "description": "圆锥是一种三维几何形体，从平坦的底面平滑地收缩到一个称为顶点的点。"
+        },
+        "ar": {
+          "name": "مخروط",
+          "description": "المخروط شكل هندسي ثلاثي الأبعاد يستدق تدريجيًا من قاعدة مستوية إلى نقطة تسمى القمة أو الرأس."
+        }
+      }
     },
     {
       "name": "pyramid",
@@ -356,7 +826,33 @@
           "name": "Q3358290",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Pyramide",
+          "description": "Eine Pyramide ist ein Polyeder, das entsteht, wenn man eine vieleckige Grundfläche mit einem Punkt, der Spitze, verbindet."
+        },
+        "it": {
+          "name": "piramide",
+          "description": "Una piramide è un poliedro formato collegando una base poligonale a un punto, detto vertice."
+        },
+        "fr": {
+          "name": "pyramide",
+          "description": "Une pyramide est un polyèdre formé en reliant une base polygonale à un point appelé apex."
+        },
+        "es": {
+          "name": "pirámide",
+          "description": "Una pirámide es un poliedro formado al unir una base poligonal con un punto llamado ápice."
+        },
+        "zh": {
+          "name": "棱锥",
+          "description": "棱锥是由一个多边形底面与一个称为顶点的点相连而形成的多面体。"
+        },
+        "ar": {
+          "name": "هرم",
+          "description": "الهرم متعدد سطوح يتكون بوصل قاعدة مضلعة بنقطة تسمى الرأس."
+        }
+      }
     },
     {
       "name": "prism",
@@ -370,7 +866,33 @@
           "name": "Q180544",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Prisma",
+          "description": "Ein Prisma ist ein Polyeder aus einer n-eckigen Grundfläche, einer zweiten Grundfläche, die eine verschobene Kopie der ersten ist, und n weiteren Flächen, welche die entsprechenden Seiten der beiden Grundflächen verbinden."
+        },
+        "it": {
+          "name": "prisma",
+          "description": "Un prisma è un poliedro formato da una base poligonale con n lati, una seconda base che è una copia traslata della prima e altre n facce che uniscono i lati corrispondenti delle due basi."
+        },
+        "fr": {
+          "name": "prisme",
+          "description": "Un prisme est un polyèdre formé d'une base polygonale à n côtés, d'une seconde base qui est une copie translatée de la première et de n autres faces reliant les côtés correspondants des deux bases."
+        },
+        "es": {
+          "name": "prisma",
+          "description": "Un prisma es un poliedro formado por una base poligonal de n lados, una segunda base que es una copia trasladada de la primera y otras n caras que unen los lados correspondientes de las dos bases."
+        },
+        "zh": {
+          "name": "棱柱",
+          "description": "棱柱是一种多面体，由一个 n 边形底面、一个由第一个底面平移得到的第二个底面，以及连接两个底面对应边的 n 个侧面组成。"
+        },
+        "ar": {
+          "name": "منشور (هندسة رياضية)",
+          "description": "المنشور متعدد سطوح يتكون من قاعدة على شكل مضلع ذي n من الأضلاع، وقاعدة ثانية هي نسخة منسحبة من الأولى، وn من الأوجه الأخرى تصل بين الأضلاع المتناظرة للقاعدتين."
+        }
+      }
     },
     {
       "name": "hypotenuse",
@@ -384,13 +906,79 @@
           "name": "Q104962",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Hypotenuse",
+          "description": "In der Geometrie ist die Hypotenuse die längste Seite eines rechtwinkligen Dreiecks, die dem rechten Winkel gegenüberliegt."
+        },
+        "it": {
+          "name": "ipotenusa",
+          "description": "In geometria, l'ipotenusa è il lato più lungo di un triangolo rettangolo, opposto all'angolo retto."
+        },
+        "fr": {
+          "name": "hypoténuse",
+          "description": "En géométrie, l'hypoténuse est le plus long côté d'un triangle rectangle, opposé à l'angle droit."
+        },
+        "es": {
+          "name": "hipotenusa",
+          "description": "En geometría, la hipotenusa es el lado más largo de un triángulo rectángulo, opuesto al ángulo recto."
+        },
+        "zh": {
+          "name": "斜边",
+          "description": "在几何学中，斜边是直角三角形中最长的边，与直角相对。"
+        },
+        "ar": {
+          "name": "الوتر",
+          "description": "في الهندسة، الوتر هو أطول أضلاع المثلث القائم الزاوية، ويقابل الزاوية القائمة."
+        }
+      }
     },
     {
-      "name": "opposite"
+      "name": "opposite",
+      "translations": {
+        "de": {
+          "name": "Gegenkathete"
+        },
+        "it": {
+          "name": "cateto opposto"
+        },
+        "fr": {
+          "name": "côté opposé"
+        },
+        "es": {
+          "name": "cateto opuesto"
+        },
+        "zh": {
+          "name": "对边"
+        },
+        "ar": {
+          "name": "الضلع المقابل"
+        }
+      }
     },
     {
-      "name": "adjacent"
+      "name": "adjacent",
+      "translations": {
+        "de": {
+          "name": "Ankathete"
+        },
+        "it": {
+          "name": "cateto adiacente"
+        },
+        "fr": {
+          "name": "côté adjacent"
+        },
+        "es": {
+          "name": "cateto contiguo"
+        },
+        "zh": {
+          "name": "邻边"
+        },
+        "ar": {
+          "name": "الضلع المجاور"
+        }
+      }
     },
     {
       "name": "angle",
@@ -417,7 +1005,33 @@
           "name": "Q152415",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Sinus",
+          "description": "Der Sinus ist eine trigonometrische Funktion, die für einen spitzen Winkel in einem rechtwinkligen Dreieck als Verhältnis der Länge der Gegenkathete zur Länge der Hypotenuse definiert ist."
+        },
+        "it": {
+          "name": "seno",
+          "description": "Il seno è una funzione trigonometrica definita, per un angolo acuto di un triangolo rettangolo, come il rapporto tra la lunghezza del cateto opposto e quella dell'ipotenusa."
+        },
+        "fr": {
+          "name": "sinus",
+          "description": "Le sinus est une fonction trigonométrique définie, pour un angle aigu d'un triangle rectangle, comme le rapport de la longueur du côté opposé à celle de l'hypoténuse."
+        },
+        "es": {
+          "name": "seno",
+          "description": "El seno es una función trigonométrica definida, para un ángulo agudo de un triángulo rectángulo, como la razón entre la longitud del cateto opuesto y la de la hipotenusa."
+        },
+        "zh": {
+          "name": "正弦",
+          "description": "正弦是一种三角函数，对于直角三角形中的锐角，定义为对边长度与斜边长度之比。"
+        },
+        "ar": {
+          "name": "جيب",
+          "description": "الجيب دالة مثلثية تُعرَّف، لزاوية حادة في مثلث قائم الزاوية، بأنها نسبة طول الضلع المقابل إلى طول الوتر."
+        }
+      }
     },
     {
       "name": "cosine",
@@ -431,7 +1045,33 @@
           "name": "Q1256164",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kosinus",
+          "description": "Der Kosinus ist eine trigonometrische Funktion, die für einen spitzen Winkel in einem rechtwinkligen Dreieck als Verhältnis der Länge der Ankathete zur Länge der Hypotenuse definiert ist."
+        },
+        "it": {
+          "name": "coseno",
+          "description": "Il coseno è una funzione trigonometrica definita, per un angolo acuto di un triangolo rettangolo, come il rapporto tra la lunghezza del cateto adiacente e quella dell'ipotenusa."
+        },
+        "fr": {
+          "name": "cosinus",
+          "description": "Le cosinus est une fonction trigonométrique définie, pour un angle aigu d'un triangle rectangle, comme le rapport de la longueur du côté adjacent à celle de l'hypoténuse."
+        },
+        "es": {
+          "name": "coseno",
+          "description": "El coseno es una función trigonométrica definida, para un ángulo agudo de un triángulo rectángulo, como la razón entre la longitud del cateto contiguo y la de la hipotenusa."
+        },
+        "zh": {
+          "name": "余弦",
+          "description": "余弦是一种三角函数，对于直角三角形中的锐角，定义为邻边长度与斜边长度之比。"
+        },
+        "ar": {
+          "name": "جيب التمام",
+          "description": "جيب التمام دالة مثلثية تُعرَّف، لزاوية حادة في مثلث قائم الزاوية، بأنها نسبة طول الضلع المجاور إلى طول الوتر."
+        }
+      }
     },
     {
       "name": "tangent",
@@ -441,7 +1081,33 @@
           "name": "Trigonometric_functions",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Tangens",
+          "description": "Der Tangens ist eine trigonometrische Funktion, die gleich dem Verhältnis von Sinus zu Kosinus ist."
+        },
+        "it": {
+          "name": "tangente",
+          "description": "La tangente è una funzione trigonometrica pari al rapporto tra seno e coseno."
+        },
+        "fr": {
+          "name": "tangente",
+          "description": "La tangente est une fonction trigonométrique égale au rapport du sinus au cosinus."
+        },
+        "es": {
+          "name": "tangente",
+          "description": "La tangente es una función trigonométrica igual al cociente entre el seno y el coseno."
+        },
+        "zh": {
+          "name": "正切",
+          "description": "正切是一种三角函数，等于正弦与余弦之比。"
+        },
+        "ar": {
+          "name": "ظل",
+          "description": "الظل دالة مثلثية تساوي نسبة الجيب إلى جيب التمام."
+        }
+      }
     },
     {
       "name": "secant",
@@ -450,7 +1116,27 @@
           "name": "Trigonometric_functions",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Sekans"
+        },
+        "it": {
+          "name": "secante"
+        },
+        "fr": {
+          "name": "sécante"
+        },
+        "es": {
+          "name": "secante"
+        },
+        "zh": {
+          "name": "正割"
+        },
+        "ar": {
+          "name": "قاطع"
+        }
+      }
     },
     {
       "name": "cosecant",
@@ -459,7 +1145,27 @@
           "name": "Trigonometric_functions",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kosekans"
+        },
+        "it": {
+          "name": "cosecante"
+        },
+        "fr": {
+          "name": "cosécante"
+        },
+        "es": {
+          "name": "cosecante"
+        },
+        "zh": {
+          "name": "余割"
+        },
+        "ar": {
+          "name": "قاطع التمام"
+        }
+      }
     },
     {
       "name": "cotangent",
@@ -468,10 +1174,50 @@
           "name": "Trigonometric_functions",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kotangens"
+        },
+        "it": {
+          "name": "cotangente"
+        },
+        "fr": {
+          "name": "cotangente"
+        },
+        "es": {
+          "name": "cotangente"
+        },
+        "zh": {
+          "name": "余切"
+        },
+        "ar": {
+          "name": "ظل التمام"
+        }
+      }
     },
     {
-      "name": "theta"
+      "name": "theta",
+      "translations": {
+        "de": {
+          "name": "Theta"
+        },
+        "it": {
+          "name": "theta"
+        },
+        "fr": {
+          "name": "thêta"
+        },
+        "es": {
+          "name": "theta"
+        },
+        "zh": {
+          "name": "theta"
+        },
+        "ar": {
+          "name": "theta"
+        }
+      }
     },
     {
       "name": "degree",
@@ -516,7 +1262,33 @@
     },
     {
       "name": "intercept",
-      "description": "value of the regression line at the origin of the independent variable"
+      "description": "value of the regression line at the origin of the independent variable",
+      "translations": {
+        "de": {
+          "name": "Achsenabschnitt",
+          "description": "Wert der Regressionsgeraden im Ursprung der unabhängigen Variablen"
+        },
+        "it": {
+          "name": "intercetta",
+          "description": "valore della retta di regressione nell'origine della variabile indipendente"
+        },
+        "fr": {
+          "name": "ordonnée à l'origine",
+          "description": "valeur de la droite de régression à l'origine de la variable indépendante"
+        },
+        "es": {
+          "name": "ordenada en el origen",
+          "description": "valor de la recta de regresión en el origen de la variable independiente"
+        },
+        "zh": {
+          "name": "截距",
+          "description": "回归直线在自变量原点处的值"
+        },
+        "ar": {
+          "name": "المقطع",
+          "description": "قيمة خط الانحدار عند نقطة الأصل للمتغير المستقل"
+        }
+      }
     },
     {
       "name": "distance",
@@ -571,7 +1343,33 @@
           "name": "Q33456",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Exponent",
+          "description": "Die Potenzierung ist eine mathematische Operation mit zwei Zahlen: der Basis und dem Exponenten, auch Hochzahl genannt."
+        },
+        "it": {
+          "name": "esponente",
+          "description": "L'elevamento a potenza è un'operazione matematica che coinvolge due numeri: la base e l'esponente."
+        },
+        "fr": {
+          "name": "exposant",
+          "description": "L'exponentiation est une opération mathématique portant sur deux nombres : la base et l'exposant, ou puissance."
+        },
+        "es": {
+          "name": "exponente",
+          "description": "La potenciación es una operación matemática que involucra dos números: la base y el exponente o potencia."
+        },
+        "zh": {
+          "name": "幂指数",
+          "description": "乘方是涉及两个数的数学运算：底数和指数（幂次）。"
+        },
+        "ar": {
+          "name": "أس",
+          "description": "الرفع إلى قوة عملية رياضية تتضمن عددين: الأساس والأس أو القوة."
+        }
+      }
     },
     {
       "name": "logarithm",
@@ -599,7 +1397,33 @@
           "name": "Q82435",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "e",
+          "description": "Die Zahl e, auch eulersche Zahl genannt, ist eine mathematische Konstante mit dem Wert von ungefähr 2,71828."
+        },
+        "it": {
+          "name": "numero di Nepero",
+          "description": "Il numero e, detto anche numero di Eulero o numero di Nepero, è una costante matematica approssimativamente uguale a 2,71828."
+        },
+        "fr": {
+          "name": "e",
+          "description": "Le nombre e, aussi appelé nombre d'Euler, est une constante mathématique approximativement égale à 2,71828."
+        },
+        "es": {
+          "name": "e",
+          "description": "El número e, también conocido como número de Euler, es una constante matemática aproximadamente igual a 2,71828."
+        },
+        "zh": {
+          "name": "e",
+          "description": "数 e，又称欧拉数，是约等于 2.71828 的数学常数。"
+        },
+        "ar": {
+          "name": "e",
+          "description": "العدد e، المعروف أيضًا بعدد أويلر، ثابت رياضي يساوي تقريبًا 2.71828."
+        }
+      }
     },
     {
       "name": "i",
@@ -625,7 +1449,33 @@
     },
     {
       "name": "z",
-      "description": "z stereotactic coordinate"
+      "description": "z stereotactic coordinate",
+      "translations": {
+        "de": {
+          "name": "z",
+          "description": "stereotaktische z-Koordinate"
+        },
+        "it": {
+          "name": "z",
+          "description": "coordinata stereotassica z"
+        },
+        "fr": {
+          "name": "z",
+          "description": "coordonnée stéréotaxique z"
+        },
+        "es": {
+          "name": "z",
+          "description": "coordenada estereotáctica z"
+        },
+        "zh": {
+          "name": "z",
+          "description": "立体定向坐标 z"
+        },
+        "ar": {
+          "name": "z",
+          "description": "الإحداثي z في التوضيع التجسيمي"
+        }
+      }
     },
     {
       "name": "a"
@@ -635,10 +1485,56 @@
     },
     {
       "name": "c",
-      "description": "a variable used in formulas e.g. the third side of a triangle, a coefficient or a constant; in physics the symbol for the speed of light"
+      "description": "a variable used in formulas e.g. the third side of a triangle, a coefficient or a constant; in physics the symbol for the speed of light",
+      "translations": {
+        "de": {
+          "name": "c",
+          "description": "eine Variable in Formeln, z. B. die dritte Seite eines Dreiecks, ein Koeffizient oder eine Konstante; in der Physik das Symbol für die Lichtgeschwindigkeit"
+        },
+        "it": {
+          "name": "c",
+          "description": "una variabile usata nelle formule, ad es. il terzo lato di un triangolo, un coefficiente o una costante; in fisica il simbolo della velocità della luce"
+        },
+        "fr": {
+          "name": "c",
+          "description": "une variable utilisée dans les formules, p. ex. le troisième côté d'un triangle, un coefficient ou une constante, et en physique le symbole de la vitesse de la lumière"
+        },
+        "es": {
+          "name": "c",
+          "description": "una variable usada en fórmulas, p. ej. el tercer lado de un triángulo, un coeficiente o una constante; en física, el símbolo de la velocidad de la luz"
+        },
+        "zh": {
+          "name": "c",
+          "description": "公式中使用的变量，例如三角形的第三条边、系数或常数；在物理学中是光速的符号"
+        },
+        "ar": {
+          "name": "c",
+          "description": "متغير يُستخدم في الصيغ، مثل الضلع الثالث للمثلث أو معامل أو ثابت؛ وفي الفيزياء رمز سرعة الضوء"
+        }
+      }
     },
     {
-      "name": "d"
+      "name": "d",
+      "translations": {
+        "de": {
+          "name": "d"
+        },
+        "it": {
+          "name": "d"
+        },
+        "fr": {
+          "name": "d"
+        },
+        "es": {
+          "name": "d"
+        },
+        "zh": {
+          "name": "d"
+        },
+        "ar": {
+          "name": "d"
+        }
+      }
     },
     {
       "name": "n"
@@ -650,11 +1546,57 @@
       "name": "k"
     },
     {
-      "name": "r"
+      "name": "r",
+      "translations": {
+        "de": {
+          "name": "r"
+        },
+        "it": {
+          "name": "r"
+        },
+        "fr": {
+          "name": "r"
+        },
+        "es": {
+          "name": "r"
+        },
+        "zh": {
+          "name": "r"
+        },
+        "ar": {
+          "name": "r"
+        }
+      }
     },
     {
       "name": "h",
-      "description": "a variable used in formulas e.g. the step of the difference quotient of a derivative; in physics the symbol for the Planck constant"
+      "description": "a variable used in formulas e.g. the step of the difference quotient of a derivative; in physics the symbol for the Planck constant",
+      "translations": {
+        "de": {
+          "name": "h",
+          "description": "eine Variable in Formeln, z. B. die Schrittweite des Differenzenquotienten einer Ableitung; in der Physik das Symbol für die Planck-Konstante"
+        },
+        "it": {
+          "name": "h",
+          "description": "una variabile usata nelle formule, ad es. il passo del rapporto incrementale di una derivata; in fisica il simbolo della costante di Planck"
+        },
+        "fr": {
+          "name": "h",
+          "description": "une variable utilisée dans les formules, p. ex. le pas du taux d'accroissement d'une dérivée, et en physique le symbole de la constante de Planck"
+        },
+        "es": {
+          "name": "h",
+          "description": "una variable usada en fórmulas, p. ej. el paso del cociente de diferencias de una derivada; en física, el símbolo de la constante de Planck"
+        },
+        "zh": {
+          "name": "h",
+          "description": "公式中使用的变量，例如导数差商中的步长；在物理学中是普朗克常数的符号"
+        },
+        "ar": {
+          "name": "h",
+          "description": "متغير يُستخدم في الصيغ، مثل خطوة خارج قسمة الفروق في المشتقة؛ وفي الفيزياء رمز ثابت بلانك"
+        }
+      }
     },
     {
       "name": "s"
@@ -666,10 +1608,50 @@
       "name": "p"
     },
     {
-      "name": "u"
+      "name": "u",
+      "translations": {
+        "de": {
+          "name": "u"
+        },
+        "it": {
+          "name": "u"
+        },
+        "fr": {
+          "name": "u"
+        },
+        "es": {
+          "name": "u"
+        },
+        "zh": {
+          "name": "u"
+        },
+        "ar": {
+          "name": "u"
+        }
+      }
     },
     {
-      "name": "v"
+      "name": "v",
+      "translations": {
+        "de": {
+          "name": "v"
+        },
+        "it": {
+          "name": "v"
+        },
+        "fr": {
+          "name": "v"
+        },
+        "es": {
+          "name": "v"
+        },
+        "zh": {
+          "name": "v"
+        },
+        "ar": {
+          "name": "v"
+        }
+      }
     },
     {
       "name": "f"
@@ -689,10 +1671,56 @@
           "name": "Q41299",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "quadratisch",
+          "description": "In der Algebra ist eine quadratische Gleichung jede Gleichung, die sich in die Normalform ax² + bx + c = 0 umformen lässt."
+        },
+        "it": {
+          "name": "quadratico",
+          "description": "In algebra, un'equazione di secondo grado è qualsiasi equazione che può essere riscritta nella forma normale ax² + bx + c = 0."
+        },
+        "fr": {
+          "name": "quadratique",
+          "description": "En algèbre, une équation du second degré est toute équation qui peut se mettre sous la forme standard ax² + bx + c = 0."
+        },
+        "es": {
+          "name": "cuadrático",
+          "description": "En álgebra, una ecuación de segundo grado es cualquier ecuación que puede reordenarse en la forma estándar ax² + bx + c = 0."
+        },
+        "zh": {
+          "name": "二次",
+          "description": "在代数中，一元二次方程是任何可以整理成标准形式 ax² + bx + c = 0 的方程。"
+        },
+        "ar": {
+          "name": "تربيعي",
+          "description": "في الجبر، المعادلة التربيعية هي أي معادلة يمكن إعادة ترتيبها على الصورة القياسية ax² + bx + c = 0."
+        }
+      }
     },
     {
-      "name": "formula"
+      "name": "formula",
+      "translations": {
+        "de": {
+          "name": "Formel"
+        },
+        "it": {
+          "name": "formula"
+        },
+        "fr": {
+          "name": "formule"
+        },
+        "es": {
+          "name": "fórmula"
+        },
+        "zh": {
+          "name": "公式"
+        },
+        "ar": {
+          "name": "صيغة رياضية"
+        }
+      }
     },
     {
       "name": "equation",
@@ -705,7 +1733,27 @@
           "name": "Q11345",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Gleichung"
+        },
+        "it": {
+          "name": "equazione"
+        },
+        "fr": {
+          "name": "équation"
+        },
+        "es": {
+          "name": "ecuación"
+        },
+        "zh": {
+          "name": "方程"
+        },
+        "ar": {
+          "name": "معادلة"
+        }
+      }
     },
     {
       "name": "theorem",
@@ -718,7 +1766,27 @@
           "name": "Q65943",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Satz"
+        },
+        "it": {
+          "name": "teorema"
+        },
+        "fr": {
+          "name": "théorème"
+        },
+        "es": {
+          "name": "teorema"
+        },
+        "zh": {
+          "name": "定理"
+        },
+        "ar": {
+          "name": "مبرهنة"
+        }
+      }
     },
     {
       "name": "Pythagoras",
@@ -732,7 +1800,33 @@
           "name": "Q10261",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Pythagoras",
+          "description": "Pythagoras von Samos war ein antiker ionischer griechischer Philosoph, Universalgelehrter und der namensgebende Begründer des Pythagoreismus."
+        },
+        "it": {
+          "name": "Pitagora",
+          "description": "Pitagora di Samo fu un antico filosofo greco della Ionia, erudito poliedrico e fondatore eponimo del pitagorismo."
+        },
+        "fr": {
+          "name": "Pythagore",
+          "description": "Pythagore de Samos était un philosophe grec ionien de l'Antiquité, un esprit universel et le fondateur éponyme du pythagorisme."
+        },
+        "es": {
+          "name": "Pitágoras",
+          "description": "Pitágoras de Samos fue un filósofo griego jonio de la Antigüedad, erudito polifacético y fundador epónimo del pitagorismo."
+        },
+        "zh": {
+          "name": "毕达哥拉斯",
+          "description": "萨摩斯的毕达哥拉斯是古希腊爱奥尼亚的哲学家、博学家，也是以其名字命名的毕达哥拉斯学派的创始人。"
+        },
+        "ar": {
+          "name": "فيثاغورس",
+          "description": "فيثاغورس الساموسي فيلسوف إغريقي أيوني قديم وموسوعي، وهو المؤسس الذي تحمل الفيثاغورية اسمه."
+        }
+      }
     },
     {
       "name": "Euclid",
@@ -746,7 +1840,33 @@
           "name": "Q8747",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Euklid",
+          "description": "Euklid war ein antiker griechischer Mathematiker, der als Geometer und Logiker wirkte."
+        },
+        "it": {
+          "name": "Euclide",
+          "description": "Euclide fu un matematico greco antico attivo come geometra e logico."
+        },
+        "fr": {
+          "name": "Euclide",
+          "description": "Euclide était un mathématicien de la Grèce antique, actif comme géomètre et logicien."
+        },
+        "es": {
+          "name": "Euclides",
+          "description": "Euclides fue un matemático de la antigua Grecia que trabajó como geómetra y lógico."
+        },
+        "zh": {
+          "name": "欧几里得",
+          "description": "欧几里得是古希腊数学家，以几何学家和逻辑学家的身份从事研究。"
+        },
+        "ar": {
+          "name": "إقليدس",
+          "description": "إقليدس رياضي إغريقي قديم عمل في الهندسة والمنطق."
+        }
+      }
     },
     {
       "name": "Euler",
@@ -774,7 +1894,33 @@
           "name": "Q161853",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Heron",
+          "description": "Heron von Alexandria war ein griechischer Mathematiker und Ingenieur, der in seiner Heimatstadt Alexandria im römischen Ägypten wirkte."
+        },
+        "it": {
+          "name": "Erone",
+          "description": "Erone di Alessandria fu un matematico e ingegnere greco attivo nella sua città natale, Alessandria, nell'Egitto romano."
+        },
+        "fr": {
+          "name": "Héron",
+          "description": "Héron d'Alexandrie était un mathématicien et ingénieur grec actif dans sa ville natale d'Alexandrie, en Égypte romaine."
+        },
+        "es": {
+          "name": "Herón",
+          "description": "Herón de Alejandría fue un matemático e ingeniero griego activo en su ciudad natal, Alejandría, en el Egipto romano."
+        },
+        "zh": {
+          "name": "海伦",
+          "description": "亚历山大的海伦是古希腊数学家和工程师，活跃于其故乡罗马埃及的亚历山大城。"
+        },
+        "ar": {
+          "name": "هيرون",
+          "description": "هيرون السكندري رياضي ومهندس إغريقي نشط في مدينته الأم الإسكندرية في مصر الرومانية."
+        }
+      }
     },
     {
       "name": "binomial",
@@ -784,7 +1930,33 @@
           "name": "Binomial_(polynomial)",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Binom",
+          "description": "In der elementaren Algebra ist ein Binom ein Polynom, das die Summe zweier Glieder ist."
+        },
+        "it": {
+          "name": "binomio",
+          "description": "Nell'algebra elementare, un binomio è un polinomio che è la somma di due termini."
+        },
+        "fr": {
+          "name": "binôme",
+          "description": "En algèbre élémentaire, un binôme est un polynôme qui est la somme de deux termes."
+        },
+        "es": {
+          "name": "binomio",
+          "description": "En álgebra elemental, un binomio es un polinomio que es la suma de dos términos."
+        },
+        "zh": {
+          "name": "二项式",
+          "description": "在初等代数中，二项式是由两项之和构成的多项式。"
+        },
+        "ar": {
+          "name": "ذات الحدين",
+          "description": "في الجبر الابتدائي، ذات الحدين كثيرة حدود هي مجموع حدين."
+        }
+      }
     },
     {
       "name": "sequence",
@@ -798,7 +1970,33 @@
           "name": "Q133250",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Folge",
+          "description": "In der Mathematik ist eine Folge eine aufgezählte Sammlung von Objekten, in der Wiederholungen erlaubt sind und die Reihenfolge eine Rolle spielt."
+        },
+        "it": {
+          "name": "successione",
+          "description": "In matematica, una successione è una collezione enumerata di oggetti in cui sono ammesse ripetizioni e l'ordine conta."
+        },
+        "fr": {
+          "name": "suite",
+          "description": "En mathématiques, une suite est une collection énumérée d'objets dans laquelle les répétitions sont permises et l'ordre compte."
+        },
+        "es": {
+          "name": "sucesión",
+          "description": "En matemáticas, una sucesión es una colección enumerada de objetos en la que se permiten repeticiones y el orden importa."
+        },
+        "zh": {
+          "name": "序列",
+          "description": "在数学中，序列是允许重复且顺序重要的一组按次序列举的对象。"
+        },
+        "ar": {
+          "name": "متتالية",
+          "description": "في الرياضيات، المتتالية مجموعة معدودة من العناصر يُسمح فيها بالتكرار ويكون للترتيب فيها أهمية."
+        }
+      }
     },
     {
       "name": "series",
@@ -812,7 +2010,33 @@
           "name": "Q170198",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Reihe",
+          "description": "In der Mathematik ist eine Reihe, grob gesagt, eine Addition unendlich vieler Glieder, eines nach dem anderen."
+        },
+        "it": {
+          "name": "serie",
+          "description": "In matematica, una serie è, in parole povere, un'addizione di infiniti termini, uno dopo l'altro."
+        },
+        "fr": {
+          "name": "série",
+          "description": "En mathématiques, une série est, en gros, une addition d'une infinité de termes, l'un après l'autre."
+        },
+        "es": {
+          "name": "serie",
+          "description": "En matemáticas, una serie es, a grandes rasgos, una suma de infinitos términos, uno tras otro."
+        },
+        "zh": {
+          "name": "级数",
+          "description": "在数学中，粗略地说，级数是把无穷多项逐一相加。"
+        },
+        "ar": {
+          "name": "متسلسلة",
+          "description": "في الرياضيات، المتسلسلة، بعبارة تقريبية، جمعٌ لعدد لا نهائي من الحدود واحدًا تلو الآخر."
+        }
+      }
     },
     {
       "name": "arithmetic",
@@ -825,10 +2049,50 @@
           "name": "Q11205",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Arithmetik"
+        },
+        "it": {
+          "name": "aritmetica"
+        },
+        "fr": {
+          "name": "arithmétique"
+        },
+        "es": {
+          "name": "aritmética"
+        },
+        "zh": {
+          "name": "算术"
+        },
+        "ar": {
+          "name": "علم الحساب"
+        }
+      }
     },
     {
-      "name": "geometric"
+      "name": "geometric",
+      "translations": {
+        "de": {
+          "name": "geometrisch"
+        },
+        "it": {
+          "name": "geometrico"
+        },
+        "fr": {
+          "name": "géométrique"
+        },
+        "es": {
+          "name": "geométrico"
+        },
+        "zh": {
+          "name": "几何"
+        },
+        "ar": {
+          "name": "هندسي"
+        }
+      }
     },
     {
       "name": "sum"
@@ -879,7 +2143,33 @@
           "name": "Q80091",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Integral",
+          "description": "In der Mathematik ordnet ein Integral Funktionen Zahlen so zu, dass Verschiebung, Fläche, Volumen und andere Begriffe beschrieben werden, die durch das Zusammenfügen infinitesimaler Daten entstehen."
+        },
+        "it": {
+          "name": "integrale",
+          "description": "In matematica, un integrale associa numeri a funzioni in modo da descrivere spostamento, area, volume e altri concetti che nascono dalla combinazione di dati infinitesimali."
+        },
+        "fr": {
+          "name": "intégrale",
+          "description": "En mathématiques, une intégrale associe des nombres à des fonctions de manière à décrire le déplacement, l'aire, le volume et d'autres notions issues de la combinaison de données infinitésimales."
+        },
+        "es": {
+          "name": "integral",
+          "description": "En matemáticas, una integral asigna números a funciones de modo que describe el desplazamiento, el área, el volumen y otros conceptos que surgen al combinar datos infinitesimales."
+        },
+        "zh": {
+          "name": "积分",
+          "description": "在数学中，积分以描述位移、面积、体积以及由无穷小量累积而产生的其他概念的方式，为函数指定数值。"
+        },
+        "ar": {
+          "name": "تكامل",
+          "description": "في الرياضيات، يُسند التكامل أعدادًا إلى الدوال بطريقة تصف الإزاحة والمساحة والحجم وغيرها من المفاهيم الناشئة عن جمع بيانات متناهية الصغر."
+        }
+      }
     },
     {
       "name": "limit",
@@ -1002,7 +2292,33 @@
           "name": "Q161519",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Permutation",
+          "description": "In der Mathematik ist eine Permutation einer Menge, vereinfacht gesagt, eine Anordnung ihrer Elemente in einer Reihenfolge oder linearen Ordnung."
+        },
+        "it": {
+          "name": "permutazione",
+          "description": "In matematica, una permutazione di un insieme è, in parole semplici, una disposizione dei suoi elementi in una sequenza o in un ordine lineare."
+        },
+        "fr": {
+          "name": "permutation",
+          "description": "En mathématiques, une permutation d'un ensemble est, en termes simples, un arrangement de ses éléments en une suite ou un ordre linéaire."
+        },
+        "es": {
+          "name": "permutación",
+          "description": "En matemáticas, una permutación de un conjunto es, en términos generales, una disposición de sus elementos en una secuencia u orden lineal."
+        },
+        "zh": {
+          "name": "排列",
+          "description": "在数学中，粗略地说，集合的一个排列就是把其元素排成一个序列或线性顺序。"
+        },
+        "ar": {
+          "name": "تبديلة",
+          "description": "في الرياضيات، التبديلة لمجموعة هي، بعبارة مبسطة، ترتيب عناصرها في متتالية أو ترتيب خطي."
+        }
+      }
     },
     {
       "name": "combination",
@@ -1028,10 +2344,50 @@
           "name": "Q10290214",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Ereignis"
+        },
+        "it": {
+          "name": "evento"
+        },
+        "fr": {
+          "name": "événement"
+        },
+        "es": {
+          "name": "suceso"
+        },
+        "zh": {
+          "name": "随机事件"
+        },
+        "ar": {
+          "name": "حدث"
+        }
+      }
     },
     {
-      "name": "mu"
+      "name": "mu",
+      "translations": {
+        "de": {
+          "name": "My"
+        },
+        "it": {
+          "name": "mu"
+        },
+        "fr": {
+          "name": "mu"
+        },
+        "es": {
+          "name": "mu"
+        },
+        "zh": {
+          "name": "mu"
+        },
+        "ar": {
+          "name": "mu"
+        }
+      }
     },
     {
       "name": "sigma"
@@ -1060,10 +2416,50 @@
       "name": "simple"
     },
     {
-      "name": "compound"
+      "name": "compound",
+      "translations": {
+        "de": {
+          "name": "zusammengesetzt"
+        },
+        "it": {
+          "name": "composto"
+        },
+        "fr": {
+          "name": "composé"
+        },
+        "es": {
+          "name": "compuesto"
+        },
+        "zh": {
+          "name": "复利计息"
+        },
+        "ar": {
+          "name": "مركب"
+        }
+      }
     },
     {
-      "name": "continuous"
+      "name": "continuous",
+      "translations": {
+        "de": {
+          "name": "stetig"
+        },
+        "it": {
+          "name": "continuo"
+        },
+        "fr": {
+          "name": "continu"
+        },
+        "es": {
+          "name": "continuo"
+        },
+        "zh": {
+          "name": "连续"
+        },
+        "ar": {
+          "name": "متصل"
+        }
+      }
     },
     {
       "name": "percent"
@@ -1073,11 +2469,63 @@
     },
     {
       "name": "perfect",
-      "description": "describes something complete or exact, e.g. a perfect square"
+      "description": "describes something complete or exact, e.g. a perfect square",
+      "translations": {
+        "de": {
+          "name": "vollständig",
+          "description": "beschreibt etwas Vollständiges oder Exaktes, z. B. ein vollständiges Quadrat"
+        },
+        "it": {
+          "name": "perfetto",
+          "description": "descrive qualcosa di completo o esatto, ad es. un quadrato perfetto"
+        },
+        "fr": {
+          "name": "parfait",
+          "description": "qualifie quelque chose de complet ou d'exact, p. ex. un carré parfait"
+        },
+        "es": {
+          "name": "perfecto",
+          "description": "describe algo completo o exacto, p. ej. un cuadrado perfecto"
+        },
+        "zh": {
+          "name": "完美",
+          "description": "形容完整或精确的事物，例如完全平方"
+        },
+        "ar": {
+          "name": "تام",
+          "description": "يصف شيئًا تامًّا أو دقيقًا، مثل المربع الكامل"
+        }
+      }
     },
     {
       "name": "arc",
-      "description": "a connected portion of the circumference of a circle or other curve"
+      "description": "a connected portion of the circumference of a circle or other curve",
+      "translations": {
+        "de": {
+          "name": "Bogen",
+          "description": "ein zusammenhängender Teil des Umfangs eines Kreises oder einer anderen Kurve"
+        },
+        "it": {
+          "name": "arco",
+          "description": "una parte connessa della circonferenza di un cerchio o di un'altra curva"
+        },
+        "fr": {
+          "name": "arc",
+          "description": "une portion connexe de la circonférence d'un cercle ou d'une autre courbe"
+        },
+        "es": {
+          "name": "arco",
+          "description": "una porción conexa de la circunferencia de un círculo o de otra curva"
+        },
+        "zh": {
+          "name": "弧",
+          "description": "圆周或其他曲线上相连的一段"
+        },
+        "ar": {
+          "name": "قوس",
+          "description": "جزء متصل من محيط دائرة أو منحنى آخر"
+        }
+      }
     },
     {
       "name": "sector",
@@ -1125,7 +2573,33 @@
     },
     {
       "name": "fundamental",
-      "description": "describes a basic, central result, e.g. the fundamental theorem of calculus"
+      "description": "describes a basic, central result, e.g. the fundamental theorem of calculus",
+      "translations": {
+        "de": {
+          "name": "fundamental",
+          "description": "beschreibt ein grundlegendes, zentrales Ergebnis, z. B. den Hauptsatz der Differential- und Integralrechnung"
+        },
+        "it": {
+          "name": "fondamentale",
+          "description": "descrive un risultato basilare e centrale, ad es. il teorema fondamentale del calcolo integrale"
+        },
+        "fr": {
+          "name": "fondamental",
+          "description": "qualifie un résultat de base, central, p. ex. le théorème fondamental de l'analyse"
+        },
+        "es": {
+          "name": "fundamental",
+          "description": "describe un resultado básico y central, p. ej. el teorema fundamental del cálculo"
+        },
+        "zh": {
+          "name": "根本",
+          "description": "形容基础性、核心性的结果，例如微积分基本定理"
+        },
+        "ar": {
+          "name": "أساسي (رياضيات)",
+          "description": "يصف نتيجة أساسية ومحورية، مثل المبرهنة الأساسية في التفاضل والتكامل"
+        }
+      }
     },
     {
       "name": "standard",
@@ -1141,7 +2615,33 @@
     },
     {
       "name": "complement",
-      "description": "in set theory and probability, the set of outcomes not in a given event"
+      "description": "in set theory and probability, the set of outcomes not in a given event",
+      "translations": {
+        "de": {
+          "name": "Komplement",
+          "description": "in der Mengenlehre und der Wahrscheinlichkeitsrechnung die Menge der Ergebnisse, die nicht in einem gegebenen Ereignis liegen"
+        },
+        "it": {
+          "name": "complementare",
+          "description": "nella teoria degli insiemi e nel calcolo delle probabilità, l'insieme degli esiti che non appartengono a un evento dato"
+        },
+        "fr": {
+          "name": "complémentaire",
+          "description": "en théorie des ensembles et en probabilités, l'ensemble des issues qui n'appartiennent pas à un événement donné"
+        },
+        "es": {
+          "name": "complemento",
+          "description": "en teoría de conjuntos y en probabilidad, el conjunto de los resultados que no pertenecen a un suceso dado"
+        },
+        "zh": {
+          "name": "补集",
+          "description": "在集合论和概率论中，不属于给定事件的结果的集合"
+        },
+        "ar": {
+          "name": "متممة",
+          "description": "في نظرية المجموعات والاحتمالات، مجموعة النتائج التي لا تنتمي إلى حدث معين"
+        }
+      }
     },
     {
       "name": "union",
@@ -1158,13 +2658,79 @@
       ]
     },
     {
-      "name": "B"
+      "name": "B",
+      "translations": {
+        "de": {
+          "name": "B",
+          "description": "Evidenzgrad B: gemischte Evidenz"
+        },
+        "it": {
+          "name": "B",
+          "description": "grado di evidenza B: evidenze contrastanti"
+        },
+        "fr": {
+          "name": "B",
+          "description": "niveau de preuve B : preuves mitigées"
+        },
+        "es": {
+          "name": "B",
+          "description": "grado de evidencia B: evidencia mixta"
+        },
+        "zh": {
+          "name": "B",
+          "description": "证据等级 B：证据不一"
+        },
+        "ar": {
+          "name": "B",
+          "description": "درجة الأدلة B: أدلة متباينة"
+        }
+      }
     },
     {
-      "name": "P"
+      "name": "P",
+      "translations": {
+        "de": {
+          "name": "P"
+        },
+        "it": {
+          "name": "P"
+        },
+        "fr": {
+          "name": "P"
+        },
+        "es": {
+          "name": "P"
+        },
+        "zh": {
+          "name": "P"
+        },
+        "ar": {
+          "name": "P"
+        }
+      }
     },
     {
-      "name": "I"
+      "name": "I",
+      "translations": {
+        "de": {
+          "name": "I"
+        },
+        "it": {
+          "name": "I"
+        },
+        "fr": {
+          "name": "I"
+        },
+        "es": {
+          "name": "I"
+        },
+        "zh": {
+          "name": "I"
+        },
+        "ar": {
+          "name": "I"
+        }
+      }
     },
     {
       "name": "favorable",
@@ -1194,7 +2760,33 @@
           "name": "Q3968",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Algebra",
+          "description": "der Zweig der Mathematik, der sich mit Symbolen, Ausdrücken, Gleichungen und ihrer Umformung befasst"
+        },
+        "it": {
+          "name": "algebra",
+          "description": "la branca della matematica che si occupa di simboli, espressioni, equazioni e della loro manipolazione"
+        },
+        "fr": {
+          "name": "algèbre",
+          "description": "la branche des mathématiques qui traite des symboles, des expressions, des équations et de leur manipulation"
+        },
+        "es": {
+          "name": "álgebra",
+          "description": "la rama de las matemáticas que trata de los símbolos, las expresiones, las ecuaciones y su manipulación"
+        },
+        "zh": {
+          "name": "代数学",
+          "description": "研究符号、表达式、方程及其变换的数学分支"
+        },
+        "ar": {
+          "name": "جبر",
+          "description": "فرع الرياضيات الذي يتناول الرموز والعبارات والمعادلات ومعالجتها"
+        }
+      }
     },
     {
       "name": "geometry",
@@ -1208,7 +2800,33 @@
           "name": "Q8087",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Geometrie",
+          "description": "der Zweig der Mathematik, der sich mit Formen, Größen, Lagen und Eigenschaften des Raumes befasst"
+        },
+        "it": {
+          "name": "geometria",
+          "description": "la branca della matematica che si occupa di forme, dimensioni, posizioni e proprietà dello spazio"
+        },
+        "fr": {
+          "name": "géométrie",
+          "description": "la branche des mathématiques qui traite des formes, des tailles, des positions et des propriétés de l'espace"
+        },
+        "es": {
+          "name": "geometría",
+          "description": "la rama de las matemáticas que trata de las formas, los tamaños, las posiciones y las propiedades del espacio"
+        },
+        "zh": {
+          "name": "几何学",
+          "description": "研究形状、大小、位置和空间性质的数学分支"
+        },
+        "ar": {
+          "name": "هندسة رياضية",
+          "description": "فرع الرياضيات الذي يتناول الأشكال والأحجام والمواضع وخصائص الفضاء"
+        }
+      }
     },
     {
       "name": "trigonometry",
@@ -1222,7 +2840,33 @@
           "name": "Q8084",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Trigonometrie",
+          "description": "der Zweig der Mathematik, der sich mit den Beziehungen zwischen den Winkeln und Seiten von Dreiecken befasst"
+        },
+        "it": {
+          "name": "trigonometria",
+          "description": "la branca della matematica che si occupa delle relazioni tra gli angoli e i lati dei triangoli"
+        },
+        "fr": {
+          "name": "trigonométrie",
+          "description": "la branche des mathématiques qui traite des relations entre les angles et les côtés des triangles"
+        },
+        "es": {
+          "name": "trigonometría",
+          "description": "la rama de las matemáticas que trata de las relaciones entre los ángulos y los lados de los triángulos"
+        },
+        "zh": {
+          "name": "三角学",
+          "description": "研究三角形的角与边之间关系的数学分支"
+        },
+        "ar": {
+          "name": "علم المثلثات",
+          "description": "فرع الرياضيات الذي يتناول العلاقات بين زوايا المثلثات وأضلاعها"
+        }
+      }
     },
     {
       "name": "calculus",
@@ -1236,13 +2880,59 @@
           "name": "Q149972",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Differential- und Integralrechnung",
+          "description": "der Zweig der Mathematik, der sich mit Grenzwerten, Ableitungen, Integralen und stetiger Veränderung befasst"
+        },
+        "it": {
+          "name": "calcolo infinitesimale",
+          "description": "la branca della matematica che si occupa di limiti, derivate, integrali e variazioni continue"
+        },
+        "fr": {
+          "name": "calcul infinitésimal",
+          "description": "la branche des mathématiques qui traite des limites, des dérivées, des intégrales et du changement continu"
+        },
+        "es": {
+          "name": "cálculo infinitesimal",
+          "description": "la rama de las matemáticas que trata de los límites, las derivadas, las integrales y el cambio continuo"
+        },
+        "zh": {
+          "name": "微积分",
+          "description": "研究极限、导数、积分和连续变化的数学分支"
+        },
+        "ar": {
+          "name": "حساب التفاضل والتكامل",
+          "description": "فرع الرياضيات الذي يتناول النهايات والمشتقات والتكاملات والتغير المتصل"
+        }
+      }
     },
     {
       "name": "financial"
     },
     {
-      "name": "golden"
+      "name": "golden",
+      "translations": {
+        "de": {
+          "name": "golden"
+        },
+        "it": {
+          "name": "aureo"
+        },
+        "fr": {
+          "name": "doré"
+        },
+        "es": {
+          "name": "áureo"
+        },
+        "zh": {
+          "name": "黄金"
+        },
+        "ar": {
+          "name": "ذهبي"
+        }
+      }
     },
     {
       "name": "A"
@@ -1307,7 +2997,27 @@
       "name": "math const ranked by discovery",
       "from": "mathematical constant",
       "verb": "is ranked by",
-      "to": "time of discovery"
+      "to": "time of discovery",
+      "translations": {
+        "de": {
+          "name": "mathematische Konstanten nach Entdeckungszeit"
+        },
+        "it": {
+          "name": "costanti matematiche per data di scoperta"
+        },
+        "fr": {
+          "name": "constantes mathématiques par date de découverte"
+        },
+        "es": {
+          "name": "constantes matemáticas por fecha de descubrimiento"
+        },
+        "zh": {
+          "name": "按发现时间排列的数学常数"
+        },
+        "ar": {
+          "name": "الثوابت الرياضية حسب تاريخ الاكتشاف"
+        }
+      }
     },
     {
       "name": "tau (math)",
@@ -1315,14 +3025,60 @@
       "from": "tau",
       "verb": "is a",
       "to": "mathematical constant",
-      "type": "hidden_triple"
+      "type": "hidden_triple",
+      "translations": {
+        "de": {
+          "name": "Tau (Mathematik)",
+          "description": "Tau ist die Kreiskonstante gleich 2π."
+        },
+        "it": {
+          "name": "tau (matematica)",
+          "description": "Tau è la costante del cerchio pari a 2π."
+        },
+        "fr": {
+          "name": "tau (mathématiques)",
+          "description": "Tau est la constante du cercle égale à 2π."
+        },
+        "es": {
+          "name": "tau (matemáticas)",
+          "description": "Tau es la constante del círculo igual a 2π."
+        },
+        "zh": {
+          "name": "tau（数学）",
+          "description": "tau 是等于 2π 的圆常数。"
+        },
+        "ar": {
+          "name": "تاو (رياضيات)",
+          "description": "تاو هو ثابت الدائرة المساوي لـ 2π."
+        }
+      }
     },
     {
       "name": "τ (unit symbol)",
       "from": "τ",
       "verb": "is symbol for",
       "to": "tau",
-      "type": "hidden_triple"
+      "type": "hidden_triple",
+      "translations": {
+        "de": {
+          "name": "τ (Einheitensymbol)"
+        },
+        "it": {
+          "name": "τ (simbolo di unità)"
+        },
+        "fr": {
+          "name": "τ (symbole d'unité)"
+        },
+        "es": {
+          "name": "τ (símbolo de unidad)"
+        },
+        "zh": {
+          "name": "τ（单位符号）"
+        },
+        "ar": {
+          "name": "τ (رمز الوحدة)"
+        }
+      }
     },
     {
       "name": "quadratic formula",
@@ -1339,7 +3095,33 @@
           "name": "Q15909572",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Lösungsformel für quadratische Gleichungen",
+          "description": "In der elementaren Algebra ist die Lösungsformel für quadratische Gleichungen ein geschlossener Ausdruck, der die Lösungen einer quadratischen Gleichung beschreibt."
+        },
+        "it": {
+          "name": "formula risolutiva dell'equazione di secondo grado",
+          "description": "Nell'algebra elementare, la formula risolutiva dell'equazione di secondo grado è un'espressione in forma chiusa che descrive le soluzioni di un'equazione di secondo grado."
+        },
+        "fr": {
+          "name": "formule quadratique",
+          "description": "En algèbre élémentaire, la formule quadratique est une expression explicite qui donne les solutions d'une équation du second degré."
+        },
+        "es": {
+          "name": "fórmula cuadrática",
+          "description": "En álgebra elemental, la fórmula cuadrática es una expresión cerrada que describe las soluciones de una ecuación de segundo grado."
+        },
+        "zh": {
+          "name": "求根公式",
+          "description": "在初等代数中，求根公式是描述一元二次方程解的闭式表达式。"
+        },
+        "ar": {
+          "name": "الصيغة التربيعية",
+          "description": "في الجبر الابتدائي، الصيغة التربيعية تعبير مغلق يصف حلول المعادلة التربيعية."
+        }
+      }
     },
     {
       "name": "Pythagorean theorem",
@@ -1356,7 +3138,33 @@
           "name": "Q11518",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Satz des Pythagoras",
+          "description": "In der Mathematik ist der Satz des Pythagoras eine grundlegende Beziehung der euklidischen Geometrie zwischen den drei Seiten eines rechtwinkligen Dreiecks."
+        },
+        "it": {
+          "name": "teorema di Pitagora",
+          "description": "In matematica, il teorema di Pitagora è una relazione fondamentale della geometria euclidea tra i tre lati di un triangolo rettangolo."
+        },
+        "fr": {
+          "name": "théorème de Pythagore",
+          "description": "En mathématiques, le théorème de Pythagore est une relation fondamentale de la géométrie euclidienne entre les trois côtés d'un triangle rectangle."
+        },
+        "es": {
+          "name": "teorema de Pitágoras",
+          "description": "En matemáticas, el teorema de Pitágoras es una relación fundamental de la geometría euclidiana entre los tres lados de un triángulo rectángulo."
+        },
+        "zh": {
+          "name": "勾股定理",
+          "description": "在数学中，勾股定理是欧几里得几何中直角三角形三条边之间的基本关系。"
+        },
+        "ar": {
+          "name": "مبرهنة فيثاغورس",
+          "description": "في الرياضيات، مبرهنة فيثاغورس علاقة أساسية في الهندسة الإقليدية بين أضلاع المثلث القائم الثلاثة."
+        }
+      }
     },
     {
       "name": "Heron's formula",
@@ -1373,7 +3181,33 @@
           "name": "Q182714",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "heronsche Formel",
+          "description": "In der Geometrie liefert die heronsche Formel den Flächeninhalt eines Dreiecks aus den drei Seitenlängen."
+        },
+        "it": {
+          "name": "formula di Erone",
+          "description": "In geometria, la formula di Erone fornisce l'area di un triangolo in funzione delle lunghezze dei tre lati."
+        },
+        "fr": {
+          "name": "formule de Héron",
+          "description": "En géométrie, la formule de Héron donne l'aire d'un triangle en fonction des longueurs de ses trois côtés."
+        },
+        "es": {
+          "name": "fórmula de Herón",
+          "description": "En geometría, la fórmula de Herón da el área de un triángulo en función de las longitudes de sus tres lados."
+        },
+        "zh": {
+          "name": "海伦公式",
+          "description": "在几何学中，海伦公式用三角形的三条边长表示其面积。"
+        },
+        "ar": {
+          "name": "صيغة هيرون",
+          "description": "في الهندسة، تعطي صيغة هيرون مساحة المثلث بدلالة أطوال أضلاعه الثلاثة."
+        }
+      }
     },
     {
       "name": "Euler's formula",
@@ -1390,7 +3224,33 @@
           "name": "Q184871",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "eulersche Formel",
+          "description": "Die eulersche Formel stellt den grundlegenden Zusammenhang zwischen den trigonometrischen Funktionen und der komplexen Exponentialfunktion her."
+        },
+        "it": {
+          "name": "formula di Eulero",
+          "description": "La formula di Eulero stabilisce la relazione fondamentale tra le funzioni trigonometriche e la funzione esponenziale complessa."
+        },
+        "fr": {
+          "name": "formule d'Euler",
+          "description": "La formule d'Euler établit la relation fondamentale entre les fonctions trigonométriques et la fonction exponentielle complexe."
+        },
+        "es": {
+          "name": "fórmula de Euler",
+          "description": "La fórmula de Euler establece la relación fundamental entre las funciones trigonométricas y la función exponencial compleja."
+        },
+        "zh": {
+          "name": "欧拉公式",
+          "description": "欧拉公式确立了三角函数与复指数函数之间的基本关系。"
+        },
+        "ar": {
+          "name": "صيغة أويلر",
+          "description": "تُرسي صيغة أويلر العلاقة الأساسية بين الدوال المثلثية والدالة الأسية المركبة."
+        }
+      }
     },
     {
       "name": "binomial theorem",
@@ -1407,7 +3267,33 @@
           "name": "Q26708",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "binomischer Lehrsatz",
+          "description": "In der elementaren Algebra beschreibt der binomische Lehrsatz die algebraische Entwicklung von Potenzen eines Binoms."
+        },
+        "it": {
+          "name": "teorema binomiale",
+          "description": "Nell'algebra elementare, il teorema binomiale descrive lo sviluppo algebrico delle potenze di un binomio."
+        },
+        "fr": {
+          "name": "formule du binôme de Newton",
+          "description": "En algèbre élémentaire, la formule du binôme de Newton décrit le développement algébrique des puissances d'un binôme."
+        },
+        "es": {
+          "name": "teorema del binomio",
+          "description": "En álgebra elemental, el teorema del binomio describe el desarrollo algebraico de las potencias de un binomio."
+        },
+        "zh": {
+          "name": "二项式定理",
+          "description": "在初等代数中，二项式定理描述二项式的幂的代数展开。"
+        },
+        "ar": {
+          "name": "مبرهنة ذات الحدين",
+          "description": "في الجبر الابتدائي، تصف مبرهنة ذات الحدين المفكوك الجبري لقوى ذات الحدين."
+        }
+      }
     },
     {
       "name": "difference of squares",
@@ -1424,7 +3310,33 @@
           "name": "Q1017274",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Differenz zweier Quadrate",
+          "description": "In der Mathematik ist die Differenz zweier Quadrate eine Quadratzahl, die von einer anderen Quadratzahl subtrahiert wird."
+        },
+        "it": {
+          "name": "differenza di quadrati",
+          "description": "In matematica, la differenza di due quadrati è un numero al quadrato sottratto da un altro numero al quadrato."
+        },
+        "fr": {
+          "name": "différence de deux carrés",
+          "description": "En mathématiques, la différence de deux carrés est un nombre au carré soustrait d'un autre nombre au carré."
+        },
+        "es": {
+          "name": "diferencia de cuadrados",
+          "description": "En matemáticas, la diferencia de dos cuadrados es un número al cuadrado restado de otro número al cuadrado."
+        },
+        "zh": {
+          "name": "平方差",
+          "description": "在数学中，平方差是一个数的平方减去另一个数的平方。"
+        },
+        "ar": {
+          "name": "فرق مربعين",
+          "description": "في الرياضيات، فرق مربعين هو عدد مربع مطروح من عدد مربع آخر."
+        }
+      }
     },
     {
       "name": "perfect square",
@@ -1440,31 +3352,131 @@
           "name": "Q50705",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "vollständiges Quadrat"
+        },
+        "it": {
+          "name": "quadrato perfetto"
+        },
+        "fr": {
+          "name": "carré parfait"
+        },
+        "es": {
+          "name": "cuadrado perfecto"
+        },
+        "zh": {
+          "name": "完全平方"
+        },
+        "ar": {
+          "name": "مربع كامل"
+        }
+      }
     },
     {
       "name": "sum of cubes",
       "from": "sum",
       "verb": "of",
-      "to": "cube"
+      "to": "cube",
+      "translations": {
+        "de": {
+          "name": "Summe zweier Kubikzahlen"
+        },
+        "it": {
+          "name": "somma di cubi"
+        },
+        "fr": {
+          "name": "somme de deux cubes"
+        },
+        "es": {
+          "name": "suma de cubos"
+        },
+        "zh": {
+          "name": "立方和"
+        },
+        "ar": {
+          "name": "مجموع مكعبين"
+        }
+      }
     },
     {
       "name": "difference of cubes",
       "from": "difference",
       "verb": "of",
-      "to": "cube"
+      "to": "cube",
+      "translations": {
+        "de": {
+          "name": "Differenz zweier Kubikzahlen"
+        },
+        "it": {
+          "name": "differenza di cubi"
+        },
+        "fr": {
+          "name": "différence de deux cubes"
+        },
+        "es": {
+          "name": "diferencia de cubos"
+        },
+        "zh": {
+          "name": "立方差"
+        },
+        "ar": {
+          "name": "فرق مكعبين"
+        }
+      }
     },
     {
       "name": "slope intercept form",
       "from": "slope",
       "verb": "with",
-      "to": "intercept"
+      "to": "intercept",
+      "translations": {
+        "de": {
+          "name": "Normalform der Geradengleichung"
+        },
+        "it": {
+          "name": "forma esplicita della retta"
+        },
+        "fr": {
+          "name": "équation réduite de la droite"
+        },
+        "es": {
+          "name": "ecuación explícita de la recta"
+        },
+        "zh": {
+          "name": "斜截式"
+        },
+        "ar": {
+          "name": "صيغة الميل والمقطع"
+        }
+      }
     },
     {
       "name": "point slope form",
       "from": "point",
       "verb": "with",
-      "to": "slope"
+      "to": "slope",
+      "translations": {
+        "de": {
+          "name": "Punktsteigungsform"
+        },
+        "it": {
+          "name": "forma punto-pendenza della retta"
+        },
+        "fr": {
+          "name": "équation point-pente de la droite"
+        },
+        "es": {
+          "name": "ecuación punto-pendiente de la recta"
+        },
+        "zh": {
+          "name": "点斜式"
+        },
+        "ar": {
+          "name": "صيغة الميل ونقطة"
+        }
+      }
     },
     {
       "name": "distance formula",
@@ -1480,7 +3492,27 @@
           "name": "Q847073",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Abstandsformel"
+        },
+        "it": {
+          "name": "formula della distanza"
+        },
+        "fr": {
+          "name": "formule de la distance"
+        },
+        "es": {
+          "name": "fórmula de la distancia"
+        },
+        "zh": {
+          "name": "距离公式"
+        },
+        "ar": {
+          "name": "صيغة المسافة"
+        }
+      }
     },
     {
       "name": "arc length",
@@ -1497,13 +3529,59 @@
           "name": "Q670036",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Bogenlänge",
+          "description": "Die Bogenlänge ist der Abstand zwischen zwei Punkten entlang eines Abschnitts einer Kurve."
+        },
+        "it": {
+          "name": "lunghezza d'arco",
+          "description": "La lunghezza d'arco è la distanza tra due punti lungo un tratto di una curva."
+        },
+        "fr": {
+          "name": "longueur d'arc",
+          "description": "La longueur d'arc est la distance entre deux points le long d'une portion de courbe."
+        },
+        "es": {
+          "name": "longitud de arco",
+          "description": "La longitud de arco es la distancia entre dos puntos a lo largo de un tramo de una curva."
+        },
+        "zh": {
+          "name": "弧长",
+          "description": "弧长是沿曲线的一段测得的两点之间的距离。"
+        },
+        "ar": {
+          "name": "طول القوس",
+          "description": "طول القوس هو المسافة بين نقطتين على امتداد جزء من منحنى."
+        }
+      }
     },
     {
       "name": "sector area",
       "from": "sector",
       "verb": "kind of",
-      "to": "area"
+      "to": "area",
+      "translations": {
+        "de": {
+          "name": "Kreissektorfläche"
+        },
+        "it": {
+          "name": "area del settore circolare"
+        },
+        "fr": {
+          "name": "aire du secteur circulaire"
+        },
+        "es": {
+          "name": "área del sector circular"
+        },
+        "zh": {
+          "name": "扇形面积"
+        },
+        "ar": {
+          "name": "مساحة القطاع الدائري"
+        }
+      }
     },
     {
       "name": "surface area",
@@ -1519,13 +3597,53 @@
           "name": "Q1379273",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Oberflächeninhalt"
+        },
+        "it": {
+          "name": "area della superficie"
+        },
+        "fr": {
+          "name": "aire de surface"
+        },
+        "es": {
+          "name": "área superficial"
+        },
+        "zh": {
+          "name": "表面积"
+        },
+        "ar": {
+          "name": "مساحة السطح"
+        }
+      }
     },
     {
       "name": "slant height",
       "from": "slant",
       "verb": "kind of",
-      "to": "height"
+      "to": "height",
+      "translations": {
+        "de": {
+          "name": "Mantellinie"
+        },
+        "it": {
+          "name": "generatrice"
+        },
+        "fr": {
+          "name": "génératrice"
+        },
+        "es": {
+          "name": "generatriz"
+        },
+        "zh": {
+          "name": "斜高"
+        },
+        "ar": {
+          "name": "الارتفاع الجانبي"
+        }
+      }
     },
     {
       "name": "regular polygon",
@@ -1541,7 +3659,27 @@
           "name": "Q714886",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "regelmäßiges Vieleck"
+        },
+        "it": {
+          "name": "poligono regolare"
+        },
+        "fr": {
+          "name": "polygone régulier"
+        },
+        "es": {
+          "name": "polígono regular"
+        },
+        "zh": {
+          "name": "正多边形"
+        },
+        "ar": {
+          "name": "المضلع المنتظم"
+        }
+      }
     },
     {
       "name": "Pythagorean identity",
@@ -1558,19 +3696,85 @@
           "name": "Q2039117",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "trigonometrischer Pythagoras",
+          "description": "In der Mathematik drückt der trigonometrische Pythagoras den Satz des Pythagoras durch trigonometrische Funktionen aus."
+        },
+        "it": {
+          "name": "identità pitagorica",
+          "description": "In matematica, l'identità pitagorica trigonometrica esprime il teorema di Pitagora mediante le funzioni trigonometriche."
+        },
+        "fr": {
+          "name": "identité pythagoricienne",
+          "description": "En mathématiques, l'identité pythagoricienne trigonométrique exprime le théorème de Pythagore à l'aide des fonctions trigonométriques."
+        },
+        "es": {
+          "name": "identidad pitagórica",
+          "description": "En matemáticas, la identidad pitagórica trigonométrica expresa el teorema de Pitágoras en términos de funciones trigonométricas."
+        },
+        "zh": {
+          "name": "毕达哥拉斯三角恒等式",
+          "description": "在数学中，毕达哥拉斯三角恒等式用三角函数表示勾股定理。"
+        },
+        "ar": {
+          "name": "المتطابقة الفيثاغورية",
+          "description": "في الرياضيات، تعبّر المتطابقة الفيثاغورية المثلثية عن مبرهنة فيثاغورس بدلالة الدوال المثلثية."
+        }
+      }
     },
     {
       "name": "double angle",
       "from": "double",
       "verb": "kind of",
-      "to": "angle"
+      "to": "angle",
+      "translations": {
+        "de": {
+          "name": "doppelter Winkel"
+        },
+        "it": {
+          "name": "angolo doppio"
+        },
+        "fr": {
+          "name": "angle double"
+        },
+        "es": {
+          "name": "ángulo doble"
+        },
+        "zh": {
+          "name": "二倍角"
+        },
+        "ar": {
+          "name": "ضعف الزاوية"
+        }
+      }
     },
     {
       "name": "sum angle",
       "from": "sum",
       "verb": "of",
-      "to": "angle"
+      "to": "angle",
+      "translations": {
+        "de": {
+          "name": "Summe zweier Winkel"
+        },
+        "it": {
+          "name": "somma di angoli"
+        },
+        "fr": {
+          "name": "somme d'angles"
+        },
+        "es": {
+          "name": "suma de ángulos"
+        },
+        "zh": {
+          "name": "两角和"
+        },
+        "ar": {
+          "name": "مجموع زاويتين"
+        }
+      }
     },
     {
       "name": "law of sines",
@@ -1587,7 +3791,33 @@
           "name": "Q170181",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Sinussatz",
+          "description": "In der Trigonometrie verknüpft der Sinussatz die Seitenlängen eines beliebigen Dreiecks mit den Sinuswerten seiner Winkel."
+        },
+        "it": {
+          "name": "teorema dei seni",
+          "description": "In trigonometria, il teorema dei seni mette in relazione le lunghezze dei lati di un triangolo qualsiasi con i seni dei suoi angoli."
+        },
+        "fr": {
+          "name": "loi des sinus",
+          "description": "En trigonométrie, la loi des sinus relie les longueurs des côtés d'un triangle quelconque aux sinus de ses angles."
+        },
+        "es": {
+          "name": "teorema del seno",
+          "description": "En trigonometría, el teorema del seno relaciona las longitudes de los lados de cualquier triángulo con los senos de sus ángulos."
+        },
+        "zh": {
+          "name": "正弦定理",
+          "description": "在三角学中，正弦定理把任意三角形的边长与其各角的正弦联系起来。"
+        },
+        "ar": {
+          "name": "قانون الجيوب",
+          "description": "في علم المثلثات، يربط قانون الجيوب أطوال أضلاع أي مثلث بجيوب زواياه."
+        }
+      }
     },
     {
       "name": "law of cosines",
@@ -1604,7 +3834,33 @@
           "name": "Q164321",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kosinussatz",
+          "description": "In der Trigonometrie verknüpft der Kosinussatz die Seitenlängen eines Dreiecks mit dem Kosinus eines seiner Winkel."
+        },
+        "it": {
+          "name": "teorema del coseno",
+          "description": "In trigonometria, il teorema del coseno mette in relazione le lunghezze dei lati di un triangolo con il coseno di uno dei suoi angoli."
+        },
+        "fr": {
+          "name": "loi des cosinus",
+          "description": "En trigonométrie, la loi des cosinus relie les longueurs des côtés d'un triangle au cosinus de l'un de ses angles."
+        },
+        "es": {
+          "name": "teorema del coseno",
+          "description": "En trigonometría, el teorema del coseno relaciona las longitudes de los lados de un triángulo con el coseno de uno de sus ángulos."
+        },
+        "zh": {
+          "name": "余弦定理",
+          "description": "在三角学中，余弦定理把三角形的边长与其中一个角的余弦联系起来。"
+        },
+        "ar": {
+          "name": "قانون جيب التمام",
+          "description": "في علم المثلثات، يربط قانون جيب التمام أطوال أضلاع المثلث بجيب تمام إحدى زواياه."
+        }
+      }
     },
     {
       "name": "arithmetic sequence",
@@ -1621,7 +3877,33 @@
           "name": "Q170008",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "arithmetische Folge",
+          "description": "Eine arithmetische Folge ist eine Folge von Zahlen, bei der die Differenz aufeinanderfolgender Glieder konstant ist."
+        },
+        "it": {
+          "name": "progressione aritmetica",
+          "description": "Una progressione aritmetica è una successione di numeri in cui la differenza tra termini consecutivi è costante."
+        },
+        "fr": {
+          "name": "suite arithmétique",
+          "description": "Une suite arithmétique est une suite de nombres dont la différence entre deux termes consécutifs est constante."
+        },
+        "es": {
+          "name": "progresión aritmética",
+          "description": "Una progresión aritmética es una sucesión de números en la que la diferencia entre términos consecutivos es constante."
+        },
+        "zh": {
+          "name": "等差数列",
+          "description": "等差数列是相邻两项之差为常数的数列。"
+        },
+        "ar": {
+          "name": "المتتالية الحسابية",
+          "description": "المتتالية الحسابية متتالية من الأعداد يكون الفرق بين كل حدين متتاليين فيها ثابتًا."
+        }
+      }
     },
     {
       "name": "geometric sequence",
@@ -1638,37 +3920,163 @@
           "name": "Q173523",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "geometrische Folge",
+          "description": "Eine geometrische Folge ist eine Folge von Zahlen ungleich null, bei der jedes Glied nach dem ersten durch Multiplikation des vorhergehenden mit einer festen Zahl ungleich null entsteht, dem konstanten Quotienten."
+        },
+        "it": {
+          "name": "progressione geometrica",
+          "description": "Una progressione geometrica è una successione di numeri non nulli in cui ogni termine dopo il primo si ottiene moltiplicando il precedente per un numero fisso non nullo, detto ragione."
+        },
+        "fr": {
+          "name": "suite géométrique",
+          "description": "Une suite géométrique est une suite de nombres non nuls dont chaque terme après le premier s'obtient en multipliant le précédent par un nombre fixe non nul appelé raison."
+        },
+        "es": {
+          "name": "progresión geométrica",
+          "description": "Una progresión geométrica es una sucesión de números distintos de cero en la que cada término después del primero se obtiene multiplicando el anterior por un número fijo distinto de cero llamado razón común."
+        },
+        "zh": {
+          "name": "等比数列",
+          "description": "等比数列是由非零数组成的数列，从第二项起每一项都等于前一项乘以一个固定的非零数，这个数称为公比。"
+        },
+        "ar": {
+          "name": "المتتالية الهندسية",
+          "description": "المتتالية الهندسية متتالية من أعداد غير صفرية يُحصل فيها على كل حد بعد الأول بضرب الحد السابق في عدد ثابت غير صفري يسمى النسبة المشتركة."
+        }
+      }
     },
     {
       "name": "arithmetic sum",
       "from": "arithmetic",
       "verb": "kind of",
-      "to": "sum"
+      "to": "sum",
+      "translations": {
+        "de": {
+          "name": "arithmetische Summe"
+        },
+        "it": {
+          "name": "somma aritmetica"
+        },
+        "fr": {
+          "name": "somme arithmétique"
+        },
+        "es": {
+          "name": "suma aritmética"
+        },
+        "zh": {
+          "name": "等差数列求和"
+        },
+        "ar": {
+          "name": "مجموع المتتالية الحسابية"
+        }
+      }
     },
     {
       "name": "geometric sum",
       "from": "geometric",
       "verb": "kind of",
-      "to": "sum"
+      "to": "sum",
+      "translations": {
+        "de": {
+          "name": "geometrische Summe"
+        },
+        "it": {
+          "name": "somma geometrica"
+        },
+        "fr": {
+          "name": "somme géométrique"
+        },
+        "es": {
+          "name": "suma geométrica"
+        },
+        "zh": {
+          "name": "等比数列求和"
+        },
+        "ar": {
+          "name": "مجموع المتتالية الهندسية"
+        }
+      }
     },
     {
       "name": "nth term",
       "from": "n",
       "verb": "of",
-      "to": "term"
+      "to": "term",
+      "translations": {
+        "de": {
+          "name": "n-tes Glied"
+        },
+        "it": {
+          "name": "termine n-esimo"
+        },
+        "fr": {
+          "name": "terme de rang n"
+        },
+        "es": {
+          "name": "término n-ésimo"
+        },
+        "zh": {
+          "name": "第n项"
+        },
+        "ar": {
+          "name": "الحد النوني"
+        }
+      }
     },
     {
       "name": "common difference",
       "from": "common",
       "verb": "kind of",
-      "to": "difference"
+      "to": "difference",
+      "translations": {
+        "de": {
+          "name": "konstante Differenz"
+        },
+        "it": {
+          "name": "ragione di una progressione aritmetica"
+        },
+        "fr": {
+          "name": "raison d'une suite arithmétique"
+        },
+        "es": {
+          "name": "diferencia común"
+        },
+        "zh": {
+          "name": "公差"
+        },
+        "ar": {
+          "name": "الفرق المشترك"
+        }
+      }
     },
     {
       "name": "common ratio",
       "from": "common",
       "verb": "kind of",
-      "to": "ratio"
+      "to": "ratio",
+      "translations": {
+        "de": {
+          "name": "konstanter Quotient"
+        },
+        "it": {
+          "name": "ragione di una progressione geometrica"
+        },
+        "fr": {
+          "name": "raison d'une suite géométrique"
+        },
+        "es": {
+          "name": "razón común"
+        },
+        "zh": {
+          "name": "公比"
+        },
+        "ar": {
+          "name": "النسبة المشتركة"
+        }
+      }
     },
     {
       "name": "power rule",
@@ -1685,7 +4093,33 @@
           "name": "Q1190543",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Potenzregel",
+          "description": "In der Analysis dient die Potenzregel zum Ableiten von Funktionen der Form f(x) = xⁿ."
+        },
+        "it": {
+          "name": "regola della potenza",
+          "description": "Nell'analisi matematica, la regola della potenza si usa per derivare funzioni della forma f(x) = xⁿ."
+        },
+        "fr": {
+          "name": "règle de la puissance",
+          "description": "En analyse, la règle de la puissance sert à dériver les fonctions de la forme f(x) = xⁿ."
+        },
+        "es": {
+          "name": "regla de la potencia",
+          "description": "En cálculo, la regla de la potencia se usa para derivar funciones de la forma f(x) = xⁿ."
+        },
+        "zh": {
+          "name": "幂法则",
+          "description": "在微积分中，幂法则用于对形如 f(x) = xⁿ 的函数求导。"
+        },
+        "ar": {
+          "name": "قاعدة القوة",
+          "description": "في حساب التفاضل والتكامل، تُستخدم قاعدة القوة لاشتقاق الدوال التي على الصورة f(x) = xⁿ."
+        }
+      }
     },
     {
       "name": "product rule",
@@ -1702,7 +4136,33 @@
           "name": "Q466720",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Produktregel",
+          "description": "In der Analysis ist die Produktregel eine Formel, mit der man die Ableitungen von Produkten aus zwei oder mehr Funktionen bestimmt."
+        },
+        "it": {
+          "name": "regola del prodotto",
+          "description": "Nell'analisi matematica, la regola del prodotto è una formula usata per trovare le derivate dei prodotti di due o più funzioni."
+        },
+        "fr": {
+          "name": "règle du produit",
+          "description": "En analyse, la règle du produit est une formule qui sert à trouver les dérivées de produits de deux fonctions ou plus."
+        },
+        "es": {
+          "name": "regla del producto",
+          "description": "En cálculo, la regla del producto es una fórmula que se usa para hallar las derivadas de productos de dos o más funciones."
+        },
+        "zh": {
+          "name": "乘积法则",
+          "description": "在微积分中，乘积法则是用于求两个或多个函数之积的导数的公式。"
+        },
+        "ar": {
+          "name": "قاعدة الضرب",
+          "description": "في حساب التفاضل والتكامل، قاعدة الضرب صيغة تُستخدم لإيجاد مشتقات حواصل ضرب دالتين أو أكثر."
+        }
+      }
     },
     {
       "name": "quotient rule",
@@ -1719,7 +4179,33 @@
           "name": "Q531392",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Quotientenregel",
+          "description": "In der Analysis ist die Quotientenregel ein Verfahren, um die Ableitung einer Funktion zu bestimmen, die der Quotient zweier differenzierbarer Funktionen ist."
+        },
+        "it": {
+          "name": "regola del quoziente",
+          "description": "Nell'analisi matematica, la regola del quoziente è un metodo per trovare la derivata di una funzione che è il rapporto di due funzioni derivabili."
+        },
+        "fr": {
+          "name": "règle du quotient",
+          "description": "En analyse, la règle du quotient est une méthode pour trouver la dérivée d'une fonction qui est le quotient de deux fonctions dérivables."
+        },
+        "es": {
+          "name": "regla del cociente",
+          "description": "En cálculo, la regla del cociente es un método para hallar la derivada de una función que es el cociente de dos funciones derivables."
+        },
+        "zh": {
+          "name": "商法则",
+          "description": "在微积分中，商法则是求由两个可微函数之比构成的函数的导数的方法。"
+        },
+        "ar": {
+          "name": "قاعدة القسمة",
+          "description": "في حساب التفاضل والتكامل، قاعدة القسمة طريقة لإيجاد مشتقة دالة هي نسبة دالتين قابلتين للاشتقاق."
+        }
+      }
     },
     {
       "name": "chain rule",
@@ -1736,7 +4222,33 @@
           "name": "Q207455",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kettenregel",
+          "description": "In der Analysis ist die Kettenregel eine Formel, welche die Ableitung der Verkettung zweier differenzierbarer Funktionen f und g ausdrückt."
+        },
+        "it": {
+          "name": "regola della catena",
+          "description": "Nell'analisi matematica, la regola della catena è una formula che esprime la derivata della composizione di due funzioni derivabili f e g."
+        },
+        "fr": {
+          "name": "règle de la chaîne",
+          "description": "En analyse, la règle de la chaîne est une formule qui exprime la dérivée de la composée de deux fonctions dérivables f et g."
+        },
+        "es": {
+          "name": "regla de la cadena",
+          "description": "En cálculo, la regla de la cadena es una fórmula que expresa la derivada de la composición de dos funciones derivables f y g."
+        },
+        "zh": {
+          "name": "链式法则",
+          "description": "在微积分中，链式法则是表示两个可微函数 f 与 g 的复合函数的导数的公式。"
+        },
+        "ar": {
+          "name": "قاعدة السلسلة",
+          "description": "في حساب التفاضل والتكامل، قاعدة السلسلة صيغة تعبّر عن مشتقة تركيب دالتين قابلتين للاشتقاق f وg."
+        }
+      }
     },
     {
       "name": "fundamental theorem of calculus",
@@ -1753,7 +4265,33 @@
           "name": "Q1217677",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Hauptsatz der Differential- und Integralrechnung",
+          "description": "Der Hauptsatz der Differential- und Integralrechnung ist ein Satz, der das Differenzieren einer Funktion mit dem Integrieren einer Funktion verknüpft."
+        },
+        "it": {
+          "name": "teorema fondamentale del calcolo integrale",
+          "description": "Il teorema fondamentale del calcolo integrale è un teorema che collega il concetto di derivazione di una funzione con quello di integrazione di una funzione."
+        },
+        "fr": {
+          "name": "théorème fondamental de l'analyse",
+          "description": "Le théorème fondamental de l'analyse est un théorème qui relie la notion de dérivation d'une fonction à celle d'intégration d'une fonction."
+        },
+        "es": {
+          "name": "teorema fundamental del cálculo",
+          "description": "El teorema fundamental del cálculo es un teorema que relaciona el concepto de derivar una función con el de integrar una función."
+        },
+        "zh": {
+          "name": "微积分基本定理",
+          "description": "微积分基本定理是把函数求导的概念与函数积分的概念联系起来的定理。"
+        },
+        "ar": {
+          "name": "المبرهنة الأساسية في التفاضل والتكامل",
+          "description": "المبرهنة الأساسية في التفاضل والتكامل مبرهنة تربط مفهوم اشتقاق الدالة بمفهوم تكامل الدالة."
+        }
+      }
     },
     {
       "name": "integration by parts",
@@ -1770,7 +4308,33 @@
           "name": "Q273328",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "partielle Integration",
+          "description": "In der Analysis ist die partielle Integration ein Verfahren, das das Integral eines Produkts von Funktionen durch das Integral des Produkts aus ihrer Ableitung und ihrer Stammfunktion ausdrückt."
+        },
+        "it": {
+          "name": "integrazione per parti",
+          "description": "Nell'analisi matematica, l'integrazione per parti è un procedimento che trova l'integrale di un prodotto di funzioni in termini dell'integrale del prodotto della loro derivata e della loro primitiva."
+        },
+        "fr": {
+          "name": "intégration par parties",
+          "description": "En analyse, l'intégration par parties est un procédé qui exprime l'intégrale d'un produit de fonctions à l'aide de l'intégrale du produit de leur dérivée et de leur primitive."
+        },
+        "es": {
+          "name": "integración por partes",
+          "description": "En cálculo, la integración por partes es un procedimiento que halla la integral de un producto de funciones en términos de la integral del producto de su derivada y su primitiva."
+        },
+        "zh": {
+          "name": "分部积分",
+          "description": "在微积分中，分部积分是用函数的导数与原函数之积的积分来求函数之积的积分的方法。"
+        },
+        "ar": {
+          "name": "التكامل بالتجزئة",
+          "description": "في حساب التفاضل والتكامل، التكامل بالتجزئة طريقة لإيجاد تكامل حاصل ضرب دوال بدلالة تكامل حاصل ضرب مشتقتها ودالتها الأصلية."
+        }
+      }
     },
     {
       "name": "standard deviation",
@@ -1803,7 +4367,33 @@
           "name": "Q1050272",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "z-Wert",
+          "description": "In der Statistik ist der Standardwert die Anzahl der Standardabweichungen, um die ein Rohwert über oder unter dem Mittelwert des Beobachteten liegt."
+        },
+        "it": {
+          "name": "punteggio z",
+          "description": "In statistica, il punteggio standard è il numero di deviazioni standard di cui il valore di un punteggio grezzo si trova al di sopra o al di sotto del valore medio di ciò che si osserva."
+        },
+        "fr": {
+          "name": "score z",
+          "description": "En statistique, le score standard est le nombre d'écarts types dont la valeur d'un score brut se situe au-dessus ou au-dessous de la valeur moyenne de ce qui est observé."
+        },
+        "es": {
+          "name": "puntuación z",
+          "description": "En estadística, la puntuación estándar es el número de desviaciones estándar que el valor de una puntuación bruta está por encima o por debajo del valor medio de lo que se observa."
+        },
+        "zh": {
+          "name": "z分数",
+          "description": "在统计学中，标准分数是原始分数的值高于或低于所观测对象平均值的标准差个数。"
+        },
+        "ar": {
+          "name": "الدرجة المعيارية",
+          "description": "في الإحصاء، الدرجة المعيارية هي عدد الانحرافات المعيارية التي تزيد بها قيمة الدرجة الخام عن متوسط ما يُرصد أو تقل عنه."
+        }
+      }
     },
     {
       "name": "conditional probability",
@@ -1820,7 +4410,33 @@
           "name": "Q327069",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "bedingte Wahrscheinlichkeit",
+          "description": "In der Wahrscheinlichkeitstheorie ist die bedingte Wahrscheinlichkeit ein Maß für die Wahrscheinlichkeit, dass ein Ereignis eintritt, wenn ein anderes Ereignis bereits eingetreten ist."
+        },
+        "it": {
+          "name": "probabilità condizionata",
+          "description": "Nella teoria della probabilità, la probabilità condizionata è una misura della probabilità che un evento si verifichi, dato che un altro evento si è già verificato."
+        },
+        "fr": {
+          "name": "probabilité conditionnelle",
+          "description": "En théorie des probabilités, la probabilité conditionnelle mesure la probabilité qu'un événement se produise, sachant qu'un autre événement s'est déjà produit."
+        },
+        "es": {
+          "name": "probabilidad condicional",
+          "description": "En teoría de la probabilidad, la probabilidad condicional es una medida de la probabilidad de que ocurra un suceso, dado que otro suceso ya ha ocurrido."
+        },
+        "zh": {
+          "name": "条件概率",
+          "description": "在概率论中，条件概率是在另一事件已经发生的条件下某一事件发生的概率的度量。"
+        },
+        "ar": {
+          "name": "الاحتمال الشرطي",
+          "description": "في نظرية الاحتمالات، الاحتمال الشرطي مقياس لاحتمال وقوع حدث ما علمًا بأن حدثًا آخر قد وقع بالفعل."
+        }
+      }
     },
     {
       "name": "complement event",
@@ -1836,20 +4452,86 @@
           "name": "Q3755832",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Gegenereignis"
+        },
+        "it": {
+          "name": "evento complementare"
+        },
+        "fr": {
+          "name": "événement contraire"
+        },
+        "es": {
+          "name": "suceso complementario"
+        },
+        "zh": {
+          "name": "对立事件"
+        },
+        "ar": {
+          "name": "الحدث المتمم"
+        }
+      }
     },
     {
       "name": "union (probability)",
       "description": "in set theory and probability, the set of outcomes in either of two events",
       "from": "union",
       "verb": "must be one of",
-      "to": "probability"
+      "to": "probability",
+      "translations": {
+        "de": {
+          "name": "Vereinigung (Wahrscheinlichkeit)",
+          "description": "in der Mengenlehre und der Wahrscheinlichkeitsrechnung die Menge der Ergebnisse, die in mindestens einem von zwei Ereignissen liegen"
+        },
+        "it": {
+          "name": "unione (probabilità)",
+          "description": "nella teoria degli insiemi e nel calcolo delle probabilità, l'insieme degli esiti che appartengono ad almeno uno di due eventi"
+        },
+        "fr": {
+          "name": "union (probabilité)",
+          "description": "en théorie des ensembles et en probabilités, l'ensemble des issues qui appartiennent à l'un ou l'autre de deux événements"
+        },
+        "es": {
+          "name": "unión (probabilidad)",
+          "description": "en teoría de conjuntos y en probabilidad, el conjunto de los resultados que pertenecen a uno u otro de dos sucesos"
+        },
+        "zh": {
+          "name": "并集（概率）",
+          "description": "在集合论和概率论中，属于两个事件中任一事件的结果的集合"
+        },
+        "ar": {
+          "name": "اتحاد (احتمال)",
+          "description": "في نظرية المجموعات والاحتمالات، مجموعة النتائج التي تنتمي إلى أيٍّ من حدثين"
+        }
+      }
     },
     {
       "name": "union of events",
       "from": "union (probability)",
       "verb": "of",
-      "to": "event"
+      "to": "event",
+      "translations": {
+        "de": {
+          "name": "Vereinigung von Ereignissen"
+        },
+        "it": {
+          "name": "unione di eventi"
+        },
+        "fr": {
+          "name": "union d'événements"
+        },
+        "es": {
+          "name": "unión de sucesos"
+        },
+        "zh": {
+          "name": "并事件"
+        },
+        "ar": {
+          "name": "اتحاد الأحداث"
+        }
+      }
     },
     {
       "name": "simple interest",
@@ -1862,7 +4544,33 @@
           "name": "Interest",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "einfacher Zins",
+          "description": "Der einfache Zins ist ein Zins, der nur auf das ursprüngliche Kapital berechnet wird, unabhängig davon, wie oft die Zinsen ausgezahlt werden."
+        },
+        "it": {
+          "name": "interesse semplice",
+          "description": "L'interesse semplice è l'interesse calcolato solo sul capitale iniziale, indipendentemente da quante volte viene pagato."
+        },
+        "fr": {
+          "name": "intérêts simples",
+          "description": "Les intérêts simples sont des intérêts calculés uniquement sur le capital initial, quel que soit le nombre de fois où ils sont versés."
+        },
+        "es": {
+          "name": "interés simple",
+          "description": "El interés simple es el interés calculado solo sobre el capital inicial, independientemente de cuántas veces se pague."
+        },
+        "zh": {
+          "name": "单利",
+          "description": "单利是仅按原始本金计算的利息，与利息支付的次数无关。"
+        },
+        "ar": {
+          "name": "الفائدة البسيطة",
+          "description": "الفائدة البسيطة فائدة تُحسب على رأس المال الأصلي فقط، بصرف النظر عن عدد مرات دفعها."
+        }
+      }
     },
     {
       "name": "compound interest",
@@ -1879,13 +4587,59 @@
           "name": "Q959606",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Zinseszins",
+          "description": "Der Zinseszins ist der Zins auf einen Kredit oder eine Einlage, der sowohl auf das ursprüngliche Kapital als auch auf die aufgelaufenen Zinsen früherer Perioden berechnet wird."
+        },
+        "it": {
+          "name": "interesse composto",
+          "description": "L'interesse composto è l'interesse su un prestito o un deposito calcolato sia sul capitale iniziale sia sugli interessi accumulati nei periodi precedenti."
+        },
+        "fr": {
+          "name": "intérêts composés",
+          "description": "Les intérêts composés sont les intérêts d'un prêt ou d'un dépôt calculés à la fois sur le capital initial et sur les intérêts accumulés au cours des périodes précédentes."
+        },
+        "es": {
+          "name": "interés compuesto",
+          "description": "El interés compuesto es el interés de un préstamo o depósito calculado tanto sobre el capital inicial como sobre los intereses acumulados de periodos anteriores."
+        },
+        "zh": {
+          "name": "复利",
+          "description": "复利是贷款或存款的利息，其计算既基于初始本金，也基于以前各期累积的利息。"
+        },
+        "ar": {
+          "name": "الفائدة المركبة",
+          "description": "الفائدة المركبة هي الفائدة على قرض أو وديعة تُحسب على أساس رأس المال الأصلي والفوائد المتراكمة من الفترات السابقة معًا."
+        }
+      }
     },
     {
       "name": "continuous compounding",
       "from": "continuous",
       "verb": "kind of",
-      "to": "compound"
+      "to": "compound",
+      "translations": {
+        "de": {
+          "name": "stetige Verzinsung"
+        },
+        "it": {
+          "name": "capitalizzazione continua"
+        },
+        "fr": {
+          "name": "capitalisation continue"
+        },
+        "es": {
+          "name": "capitalización continua"
+        },
+        "zh": {
+          "name": "连续复利"
+        },
+        "ar": {
+          "name": "الفائدة المركبة المستمرة"
+        }
+      }
     },
     {
       "name": "percent change",
@@ -1904,14 +4658,66 @@
       "description": "the branch of mathematics dealing with interest, value over time and financial calculations. see Wikipedia: Mathematical finance (Q335632)",
       "from": "mathematics",
       "verb": "kind of",
-      "to": "financial"
+      "to": "financial",
+      "translations": {
+        "de": {
+          "name": "Finanzmathematik",
+          "description": "der Zweig der Mathematik, der sich mit Zinsen, dem Wert über die Zeit und finanziellen Berechnungen befasst. Siehe Wikipedia: Mathematical finance (Q335632)"
+        },
+        "it": {
+          "name": "matematica finanziaria",
+          "description": "la branca della matematica che si occupa di interessi, del valore nel tempo e dei calcoli finanziari. Vedi Wikipedia: Mathematical finance (Q335632)"
+        },
+        "fr": {
+          "name": "mathématiques financières",
+          "description": "la branche des mathématiques qui traite des intérêts, de la valeur dans le temps et des calculs financiers. Voir Wikipédia : Mathematical finance (Q335632)"
+        },
+        "es": {
+          "name": "matemáticas financieras",
+          "description": "la rama de las matemáticas que trata de los intereses, el valor en el tiempo y los cálculos financieros. Véase Wikipedia: Mathematical finance (Q335632)"
+        },
+        "zh": {
+          "name": "金融数学",
+          "description": "研究利息、价值随时间的变化和金融计算的数学分支。参见维基百科：Mathematical finance (Q335632)"
+        },
+        "ar": {
+          "name": "الرياضيات المالية",
+          "description": "فرع الرياضيات الذي يتناول الفائدة والقيمة عبر الزمن والحسابات المالية. انظر ويكيبيديا: Mathematical finance (Q335632)"
+        }
+      }
     },
     {
       "name": "golden ratio",
       "description": "the ratio (about 1.618) in which the whole is to the larger part as the larger part is to the smaller",
       "from": "ratio",
       "verb": "kind of",
-      "to": "golden"
+      "to": "golden",
+      "translations": {
+        "de": {
+          "name": "Goldener Schnitt",
+          "description": "das Verhältnis (etwa 1,618), in dem sich das Ganze zum größeren Teil verhält wie der größere Teil zum kleineren"
+        },
+        "it": {
+          "name": "sezione aurea",
+          "description": "il rapporto (circa 1,618) in cui il tutto sta alla parte maggiore come la parte maggiore sta alla minore"
+        },
+        "fr": {
+          "name": "nombre d'or",
+          "description": "le rapport (environ 1,618) dans lequel le tout est à la plus grande partie ce que la plus grande partie est à la plus petite"
+        },
+        "es": {
+          "name": "número áureo",
+          "description": "la razón (aproximadamente 1,618) en la que el todo es a la parte mayor como la parte mayor es a la menor"
+        },
+        "zh": {
+          "name": "黄金比例",
+          "description": "整体与较大部分之比等于较大部分与较小部分之比时的比值（约 1.618）"
+        },
+        "ar": {
+          "name": "النسبة الذهبية",
+          "description": "النسبة (نحو 1.618) التي يكون فيها الكل إلى الجزء الأكبر كالجزء الأكبر إلى الجزء الأصغر"
+        }
+      }
     },
     {
       "from": "algebra",
@@ -2548,7 +5354,33 @@
       "description": "the portion of a disk enclosed by two radii and the arc between them",
       "from": "sector",
       "verb": "must be one of",
-      "to": "geometry"
+      "to": "geometry",
+      "translations": {
+        "de": {
+          "name": "Sektor (Geometrie)",
+          "description": "der Teil einer Kreisscheibe, der von zwei Radien und dem Bogen zwischen ihnen begrenzt wird"
+        },
+        "it": {
+          "name": "settore (geometria)",
+          "description": "la parte di un cerchio delimitata da due raggi e dall'arco compreso tra essi"
+        },
+        "fr": {
+          "name": "secteur (géométrie)",
+          "description": "la portion d'un disque délimitée par deux rayons et l'arc compris entre eux"
+        },
+        "es": {
+          "name": "sector (geometría)",
+          "description": "la porción de un círculo delimitada por dos radios y el arco comprendido entre ellos"
+        },
+        "zh": {
+          "name": "扇形（几何学）",
+          "description": "圆面上由两条半径及其间的弧所围成的部分"
+        },
+        "ar": {
+          "name": "قطاع (هندسة رياضية)",
+          "description": "جزء القرص المحصور بين نصفي قطرين والقوس الواقع بينهما"
+        }
+      }
     },
     {
       "name": "speed of light",
@@ -2567,14 +5399,66 @@
       "description": "c as the symbol for the speed of light in vacuum",
       "from": "c",
       "verb": "is symbol for",
-      "to": "speed of light"
+      "to": "speed of light",
+      "translations": {
+        "de": {
+          "name": "c (Lichtgeschwindigkeit)",
+          "description": "c als Symbol für die Lichtgeschwindigkeit im Vakuum"
+        },
+        "it": {
+          "name": "c (velocità della luce)",
+          "description": "c come simbolo della velocità della luce nel vuoto"
+        },
+        "fr": {
+          "name": "c (vitesse de la lumière)",
+          "description": "c comme symbole de la vitesse de la lumière dans le vide"
+        },
+        "es": {
+          "name": "c (velocidad de la luz)",
+          "description": "c como símbolo de la velocidad de la luz en el vacío"
+        },
+        "zh": {
+          "name": "c（光速）",
+          "description": "c 作为真空中光速的符号"
+        },
+        "ar": {
+          "name": "c (سرعة الضوء)",
+          "description": "c رمزًا لسرعة الضوء في الفراغ"
+        }
+      }
     },
     {
       "name": "h (Planck constant)",
       "description": "h as the symbol for the Planck constant",
       "from": "h",
       "verb": "is symbol for",
-      "to": "Planck constant"
+      "to": "Planck constant",
+      "translations": {
+        "de": {
+          "name": "h (Planck-Konstante)",
+          "description": "h als Symbol für die Planck-Konstante"
+        },
+        "it": {
+          "name": "h (costante di Planck)",
+          "description": "h come simbolo della costante di Planck"
+        },
+        "fr": {
+          "name": "h (constante de Planck)",
+          "description": "h comme symbole de la constante de Planck"
+        },
+        "es": {
+          "name": "h (constante de Planck)",
+          "description": "h como símbolo de la constante de Planck"
+        },
+        "zh": {
+          "name": "h（普朗克常数）",
+          "description": "h 作为普朗克常数的符号"
+        },
+        "ar": {
+          "name": "h (ثابت بلانك)",
+          "description": "h رمزًا لثابت بلانك"
+        }
+      }
     },
     {"name": "A (unit symbol)", "from": "A", "verb": "is symbol for", "to": "ampere"},
     {"name": "C (unit symbol)", "from": "C", "verb": "is symbol for", "to": "coulomb"},
@@ -2584,56 +5468,264 @@
       "description": "A as the symbol for a coefficient of an equation, e.g. of x in the standard form of a line",
       "from": "A",
       "verb": "is symbol for",
-      "to": "coefficient"
+      "to": "coefficient",
+      "translations": {
+        "de": {
+          "name": "A (Koeffizient)",
+          "description": "A als Symbol für einen Koeffizienten einer Gleichung, z. B. den von x in der Koordinatenform einer Geraden"
+        },
+        "it": {
+          "name": "A (coefficiente)",
+          "description": "A come simbolo di un coefficiente di un'equazione, ad es. di x nella forma implicita della retta"
+        },
+        "fr": {
+          "name": "A (coefficient)",
+          "description": "A comme symbole d'un coefficient d'une équation, p. ex. celui de x dans l'équation cartésienne de la droite"
+        },
+        "es": {
+          "name": "A (coeficiente)",
+          "description": "A como símbolo de un coeficiente de una ecuación, p. ej. el de x en la ecuación general de la recta"
+        },
+        "zh": {
+          "name": "A（系数）",
+          "description": "A 作为方程系数的符号，例如直线一般式方程中 x 的系数"
+        },
+        "ar": {
+          "name": "A (معامل)",
+          "description": "A رمزًا لمعامل في معادلة، مثلًا معامل x في الصيغة القياسية لمعادلة المستقيم"
+        }
+      }
     },
     {
       "name": "A (angle)",
       "description": "A as the symbol for the angle of a triangle opposite to the side a",
       "from": "A",
       "verb": "is symbol for",
-      "to": "angle"
+      "to": "angle",
+      "translations": {
+        "de": {
+          "name": "A (Winkel)",
+          "description": "A als Symbol für den Winkel eines Dreiecks gegenüber der Seite a"
+        },
+        "it": {
+          "name": "A (angolo)",
+          "description": "A come simbolo dell'angolo di un triangolo opposto al lato a"
+        },
+        "fr": {
+          "name": "A (angle)",
+          "description": "A comme symbole de l'angle d'un triangle opposé au côté a"
+        },
+        "es": {
+          "name": "A (ángulo)",
+          "description": "A como símbolo del ángulo de un triángulo opuesto al lado a"
+        },
+        "zh": {
+          "name": "A（角）",
+          "description": "A 作为三角形中与边 a 相对的角的符号"
+        },
+        "ar": {
+          "name": "A (زاوية)",
+          "description": "A رمزًا لزاوية المثلث المقابلة للضلع a"
+        }
+      }
     },
     {
       "name": "A (event)",
       "description": "A as the symbol for an event in probability",
       "from": "A",
       "verb": "is symbol for",
-      "to": "event"
+      "to": "event",
+      "translations": {
+        "de": {
+          "name": "A (Ereignis)",
+          "description": "A als Symbol für ein Ereignis in der Wahrscheinlichkeitsrechnung"
+        },
+        "it": {
+          "name": "A (evento)",
+          "description": "A come simbolo di un evento nel calcolo delle probabilità"
+        },
+        "fr": {
+          "name": "A (événement)",
+          "description": "A comme symbole d'un événement en probabilités"
+        },
+        "es": {
+          "name": "A (suceso)",
+          "description": "A como símbolo de un suceso en probabilidad"
+        },
+        "zh": {
+          "name": "A（事件）",
+          "description": "A 作为概率论中事件的符号"
+        },
+        "ar": {
+          "name": "A (حدث)",
+          "description": "A رمزًا لحدث في الاحتمالات"
+        }
+      }
     },
     {
       "name": "A (amount)",
       "description": "A as the symbol for the final amount of an investment including the interest",
       "from": "A",
       "verb": "is symbol for",
-      "to": "amount"
+      "to": "amount",
+      "translations": {
+        "de": {
+          "name": "A (Betrag)",
+          "description": "A als Symbol für den Endbetrag einer Geldanlage einschließlich der Zinsen"
+        },
+        "it": {
+          "name": "A (importo)",
+          "description": "A come simbolo dell'importo finale di un investimento compresi gli interessi"
+        },
+        "fr": {
+          "name": "A (montant)",
+          "description": "A comme symbole du montant final d'un placement, intérêts compris"
+        },
+        "es": {
+          "name": "A (importe)",
+          "description": "A como símbolo del importe final de una inversión, incluidos los intereses"
+        },
+        "zh": {
+          "name": "A（金额）",
+          "description": "A 作为一项投资含利息的最终金额的符号"
+        },
+        "ar": {
+          "name": "A (مبلغ)",
+          "description": "A رمزًا للمبلغ النهائي للاستثمار شاملًا الفائدة"
+        }
+      }
     },
     {
       "name": "C (constant)",
       "description": "C as the symbol for a constant, e.g. the constant of integration or the constant term of the standard form of a line",
       "from": "C",
       "verb": "is symbol for",
-      "to": "constant"
+      "to": "constant",
+      "translations": {
+        "de": {
+          "name": "C (Konstante)",
+          "description": "C als Symbol für eine Konstante, z. B. die Integrationskonstante oder das konstante Glied der Koordinatenform einer Geraden"
+        },
+        "it": {
+          "name": "C (costante)",
+          "description": "C come simbolo di una costante, ad es. la costante di integrazione o il termine noto della forma implicita della retta"
+        },
+        "fr": {
+          "name": "C (constante)",
+          "description": "C comme symbole d'une constante, p. ex. la constante d'intégration ou le terme constant de l'équation cartésienne de la droite"
+        },
+        "es": {
+          "name": "C (constante)",
+          "description": "C como símbolo de una constante, p. ej. la constante de integración o el término independiente de la ecuación general de la recta"
+        },
+        "zh": {
+          "name": "C（常数）",
+          "description": "C 作为常数的符号，例如积分常数或直线一般式方程中的常数项"
+        },
+        "ar": {
+          "name": "C (ثابت)",
+          "description": "C رمزًا لثابت، مثلًا ثابت التكامل أو الحد الثابت في الصيغة القياسية لمعادلة المستقيم"
+        }
+      }
     },
     {
       "name": "C (angle)",
       "description": "C as the symbol for the angle of a triangle opposite to the side c",
       "from": "C",
       "verb": "is symbol for",
-      "to": "angle"
+      "to": "angle",
+      "translations": {
+        "de": {
+          "name": "C (Winkel)",
+          "description": "C als Symbol für den Winkel eines Dreiecks gegenüber der Seite c"
+        },
+        "it": {
+          "name": "C (angolo)",
+          "description": "C come simbolo dell'angolo di un triangolo opposto al lato c"
+        },
+        "fr": {
+          "name": "C (angle)",
+          "description": "C comme symbole de l'angle d'un triangle opposé au côté c"
+        },
+        "es": {
+          "name": "C (ángulo)",
+          "description": "C como símbolo del ángulo de un triángulo opuesto al lado c"
+        },
+        "zh": {
+          "name": "C（角）",
+          "description": "C 作为三角形中与边 c 相对的角的符号"
+        },
+        "ar": {
+          "name": "C (زاوية)",
+          "description": "C رمزًا لزاوية المثلث المقابلة للضلع c"
+        }
+      }
     },
     {
       "name": "C (combination)",
       "description": "C as the symbol for the number of combinations, e.g. C(n, r)",
       "from": "C",
       "verb": "is symbol for",
-      "to": "combination"
+      "to": "combination",
+      "translations": {
+        "de": {
+          "name": "C (Kombination)",
+          "description": "C als Symbol für die Anzahl der Kombinationen, z. B. C(n, r)"
+        },
+        "it": {
+          "name": "C (combinazione)",
+          "description": "C come simbolo del numero di combinazioni, ad es. C(n, r)"
+        },
+        "fr": {
+          "name": "C (combinaison)",
+          "description": "C comme symbole du nombre de combinaisons, p. ex. C(n, r)"
+        },
+        "es": {
+          "name": "C (combinación)",
+          "description": "C como símbolo del número de combinaciones, p. ej. C(n, r)"
+        },
+        "zh": {
+          "name": "C（组合）",
+          "description": "C 作为组合数的符号，例如 C(n, r)"
+        },
+        "ar": {
+          "name": "C (تركيب)",
+          "description": "C رمزًا لعدد التوافيق، مثلًا C(n, r)"
+        }
+      }
     },
     {
       "name": "S (sum)",
       "description": "S as the symbol for the sum of a sequence",
       "from": "S",
       "verb": "is symbol for",
-      "to": "sum"
+      "to": "sum",
+      "translations": {
+        "de": {
+          "name": "S (Summe)",
+          "description": "S als Symbol für die Summe einer Folge"
+        },
+        "it": {
+          "name": "S (somma)",
+          "description": "S come simbolo della somma di una successione"
+        },
+        "fr": {
+          "name": "S (somme)",
+          "description": "S comme symbole de la somme d'une suite"
+        },
+        "es": {
+          "name": "S (suma)",
+          "description": "S como símbolo de la suma de una sucesión"
+        },
+        "zh": {
+          "name": "S（总和）",
+          "description": "S 作为数列之和的符号"
+        },
+        "ar": {
+          "name": "S (مجموع)",
+          "description": "S رمزًا لمجموع متتالية"
+        }
+      }
     },
     {"from": "A", "verb": "can be symbol for", "to": "A (unit symbol)"},
     {"from": "A", "verb": "can be symbol for", "to": "A (coefficient)"},
@@ -2653,98 +5745,462 @@
       "description": "the circle constant tau, the ratio of the circumference of a circle to its radius, which is twice pi and makes many formulas of angles and periods simpler",
       "expression": "\"tau\" = \"Pi\" * 2",
       "latex": "\\tau = 2\\pi",
-      "assigned_word": "circle"
+      "assigned_word": "circle",
+      "translations": {
+        "de": {
+          "name": "Definition von Tau",
+          "description": "die Kreiskonstante Tau, das Verhältnis des Umfangs eines Kreises zu seinem Radius, die doppelt so groß ist wie π und viele Formeln für Winkel und Perioden einfacher macht"
+        },
+        "it": {
+          "name": "definizione di tau",
+          "description": "la costante del cerchio tau, il rapporto tra la circonferenza di un cerchio e il suo raggio, che è il doppio di pi greco e rende più semplici molte formule di angoli e periodi"
+        },
+        "fr": {
+          "name": "définition de tau",
+          "description": "la constante du cercle tau, le rapport entre la circonférence d'un cercle et son rayon, qui vaut deux fois pi et simplifie de nombreuses formules d'angles et de périodes"
+        },
+        "es": {
+          "name": "definición de tau",
+          "description": "la constante del círculo tau, la razón entre la circunferencia de un círculo y su radio, que es el doble de pi y simplifica muchas fórmulas de ángulos y periodos"
+        },
+        "zh": {
+          "name": "tau的定义",
+          "description": "圆常数 tau，即圆的周长与半径之比，等于圆周率的两倍，可使许多关于角度和周期的公式更简洁"
+        },
+        "ar": {
+          "name": "تعريف تاو",
+          "description": "ثابت الدائرة تاو، وهو نسبة محيط الدائرة إلى نصف قطرها، ويساوي ضعف باي ويبسّط كثيرًا من صيغ الزوايا والدورات"
+        }
+      }
     },
     {
       "name": "definition of circumference",
       "description": "the length of the boundary of a circle is pi times its diameter, the relation that defines the number pi",
       "expression": "\"circumference\" = \"Pi\" * \"diameter\"",
       "latex": "C = \\pi d",
-      "assigned_word": "circle"
+      "assigned_word": "circle",
+      "translations": {
+        "de": {
+          "name": "Definition des Umfangs",
+          "description": "die Länge des Randes eines Kreises ist π mal sein Durchmesser, die Beziehung, welche die Kreiszahl π definiert"
+        },
+        "it": {
+          "name": "definizione della circonferenza",
+          "description": "la lunghezza del contorno di un cerchio è pi greco per il suo diametro, la relazione che definisce il numero pi greco"
+        },
+        "fr": {
+          "name": "définition de la circonférence",
+          "description": "la longueur du bord d'un cercle est pi fois son diamètre, la relation qui définit le nombre pi"
+        },
+        "es": {
+          "name": "definición de la circunferencia",
+          "description": "la longitud del borde de un círculo es pi por su diámetro, la relación que define el número pi"
+        },
+        "zh": {
+          "name": "圆周长的定义",
+          "description": "圆的边界长度等于圆周率乘以直径，这一关系定义了圆周率"
+        },
+        "ar": {
+          "name": "تعريف محيط الدائرة",
+          "description": "طول حدود الدائرة يساوي باي مضروبًا في قطرها، وهي العلاقة التي تعرّف العدد باي"
+        }
+      }
     },
     {
       "name": "definition of quadratic formula",
       "description": "the solutions of a quadratic equation a x^2 + b x + c = 0; the term under the root, the discriminant, tells whether there are two, one or no real solutions",
       "expression": "\"x\" = (-\"b\" + sqrt(\"b\"^2 - 4*\"a\"*\"c\")) / (2*\"a\")",
       "latex": "x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}",
-      "assigned_word": "quadratic"
+      "assigned_word": "quadratic",
+      "translations": {
+        "de": {
+          "name": "Definition der Lösungsformel für quadratische Gleichungen",
+          "description": "die Lösungen einer quadratischen Gleichung a x^2 + b x + c = 0; der Term unter der Wurzel, die Diskriminante, zeigt, ob es zwei, eine oder keine reelle Lösung gibt"
+        },
+        "it": {
+          "name": "definizione della formula risolutiva dell'equazione di secondo grado",
+          "description": "le soluzioni di un'equazione di secondo grado a x^2 + b x + c = 0; il termine sotto radice, il discriminante, indica se le soluzioni reali sono due, una o nessuna"
+        },
+        "fr": {
+          "name": "définition de la formule quadratique",
+          "description": "les solutions d'une équation du second degré a x^2 + b x + c = 0, où le terme sous la racine, le discriminant, indique s'il y a deux, une ou aucune solution réelle"
+        },
+        "es": {
+          "name": "definición de la fórmula cuadrática",
+          "description": "las soluciones de una ecuación de segundo grado a x^2 + b x + c = 0; el término bajo la raíz, el discriminante, indica si hay dos, una o ninguna solución real"
+        },
+        "zh": {
+          "name": "求根公式的定义",
+          "description": "一元二次方程 a x^2 + b x + c = 0 的解；根号下的项即判别式，表明方程有两个、一个还是没有实数解"
+        },
+        "ar": {
+          "name": "تعريف الصيغة التربيعية",
+          "description": "حلول المعادلة التربيعية a x^2 + b x + c = 0؛ ويدل الحد الواقع تحت الجذر، أي المميِّز، على وجود حلين حقيقيين أو حل واحد أو عدم وجود حل حقيقي"
+        }
+      }
     },
     {
       "name": "definition of difference of squares",
       "description": "the difference of two squares factors into the product of the sum and the difference of the two numbers, e.g. 25 - 16 = 9 = (5 + 4) (5 - 4)",
       "expression": "\"a\"^2 - \"b\"^2 = (\"a\" - \"b\") * (\"a\" + \"b\")",
       "latex": "a^2 - b^2 = (a-b)(a+b)",
-      "assigned_word": "difference of squares"
+      "assigned_word": "difference of squares",
+      "translations": {
+        "de": {
+          "name": "Definition der Differenz zweier Quadrate",
+          "description": "die Differenz zweier Quadrate lässt sich in das Produkt aus der Summe und der Differenz der beiden Zahlen zerlegen, z. B. 25 - 16 = 9 = (5 + 4) (5 - 4)"
+        },
+        "it": {
+          "name": "definizione della differenza di quadrati",
+          "description": "la differenza di due quadrati si scompone nel prodotto della somma e della differenza dei due numeri, ad es. 25 - 16 = 9 = (5 + 4) (5 - 4)"
+        },
+        "fr": {
+          "name": "définition de la différence de deux carrés",
+          "description": "la différence de deux carrés se factorise en le produit de la somme et de la différence des deux nombres, p. ex. 25 - 16 = 9 = (5 + 4) (5 - 4)"
+        },
+        "es": {
+          "name": "definición de la diferencia de cuadrados",
+          "description": "la diferencia de dos cuadrados se factoriza en el producto de la suma y la diferencia de los dos números, p. ej. 25 - 16 = 9 = (5 + 4) (5 - 4)"
+        },
+        "zh": {
+          "name": "平方差的定义",
+          "description": "两数平方之差可分解为两数之和与两数之差的积，例如 25 - 16 = 9 = (5 + 4) (5 - 4)"
+        },
+        "ar": {
+          "name": "تعريف فرق مربعين",
+          "description": "يتحلل فرق مربعين إلى حاصل ضرب مجموع العددين في الفرق بينهما، مثلًا 25 - 16 = 9 = (5 + 4) (5 - 4)"
+        }
+      }
     },
     {
       "name": "definition of perfect square",
       "description": "the square of a sum of two numbers, the first binomial formula, which expands to the two squares plus twice the product",
       "expression": "(\"a\" + \"b\")^2 = \"a\"^2 + 2*\"a\"*\"b\" + \"b\"^2",
       "latex": "(a+b)^2 = a^2 + 2ab + b^2",
-      "assigned_word": "perfect square"
+      "assigned_word": "perfect square",
+      "translations": {
+        "de": {
+          "name": "Definition des vollständigen Quadrats",
+          "description": "das Quadrat einer Summe zweier Zahlen, die erste binomische Formel, die sich zu den beiden Quadraten plus dem doppelten Produkt entwickeln lässt"
+        },
+        "it": {
+          "name": "definizione del quadrato perfetto",
+          "description": "il quadrato della somma di due numeri, il quadrato di binomio, che si sviluppa nei due quadrati più il doppio prodotto"
+        },
+        "fr": {
+          "name": "définition du carré parfait",
+          "description": "le carré de la somme de deux nombres, la première identité remarquable, qui se développe en les deux carrés plus le double produit"
+        },
+        "es": {
+          "name": "definición del cuadrado perfecto",
+          "description": "el cuadrado de la suma de dos números, el primero de los productos notables, que se desarrolla en los dos cuadrados más el doble del producto"
+        },
+        "zh": {
+          "name": "完全平方的定义",
+          "description": "两数之和的平方，即完全平方公式，展开为两数的平方加上两数积的二倍"
+        },
+        "ar": {
+          "name": "تعريف المربع الكامل",
+          "description": "مربع مجموع عددين، وهو أولى المتطابقات الشهيرة، ويُفك إلى المربعين مضافًا إليهما ضعف حاصل الضرب"
+        }
+      }
     },
     {
       "name": "cube of sum",
       "description": "the cube of a sum of two numbers expanded into four terms with the coefficients 1, 3, 3, 1 of the third row of Pascal's triangle",
       "expression": "(\"a\" + \"b\")^3 = \"a\"^3 + 3*\"a\"^2*\"b\" + 3*\"a\"*\"b\"^2 + \"b\"^3",
       "latex": "(a+b)^3 = a^3 + 3a^2 b + 3ab^2 + b^3",
-      "assigned_word": "perfect square"
+      "assigned_word": "perfect square",
+      "translations": {
+        "de": {
+          "name": "dritte Potenz einer Summe",
+          "description": "die dritte Potenz einer Summe zweier Zahlen, entwickelt in vier Glieder mit den Koeffizienten 1, 3, 3, 1 der dritten Zeile des pascalschen Dreiecks"
+        },
+        "it": {
+          "name": "cubo di un binomio",
+          "description": "il cubo della somma di due numeri sviluppato in quattro termini con i coefficienti 1, 3, 3, 1 della terza riga del triangolo di Tartaglia"
+        },
+        "fr": {
+          "name": "cube d'une somme",
+          "description": "le cube de la somme de deux nombres développé en quatre termes avec les coefficients 1, 3, 3, 1 de la troisième ligne du triangle de Pascal"
+        },
+        "es": {
+          "name": "cubo de un binomio",
+          "description": "el cubo de la suma de dos números desarrollado en cuatro términos con los coeficientes 1, 3, 3, 1 de la tercera fila del triángulo de Pascal"
+        },
+        "zh": {
+          "name": "和的立方",
+          "description": "两数之和的立方展开为四项，系数为杨辉三角第三行的 1、3、3、1"
+        },
+        "ar": {
+          "name": "مكعب مجموع حدين",
+          "description": "مكعب مجموع عددين مفكوكًا إلى أربعة حدود معاملاتها 1 و3 و3 و1 من الصف الثالث في مثلث باسكال"
+        }
+      }
     },
     {
       "name": "definition of sum of cubes",
       "description": "the sum of two cubes factors into the sum of the two numbers multiplied by a quadratic term, used to simplify and solve cubic expressions",
       "expression": "\"a\"^3 + \"b\"^3 = (\"a\" + \"b\") * (\"a\"^2 - \"a\"*\"b\" + \"b\"^2)",
       "latex": "a^3 + b^3 = (a+b)(a^2 - ab + b^2)",
-      "assigned_word": "sum of cubes"
+      "assigned_word": "sum of cubes",
+      "translations": {
+        "de": {
+          "name": "Definition der Summe zweier Kubikzahlen",
+          "description": "die Summe zweier Kubikzahlen lässt sich in die Summe der beiden Zahlen mal einen quadratischen Term zerlegen, was hilft, kubische Ausdrücke zu vereinfachen und zu lösen"
+        },
+        "it": {
+          "name": "definizione della somma di cubi",
+          "description": "la somma di due cubi si scompone nella somma dei due numeri moltiplicata per un termine quadratico, utile per semplificare e risolvere espressioni cubiche"
+        },
+        "fr": {
+          "name": "définition de la somme de deux cubes",
+          "description": "la somme de deux cubes se factorise en la somme des deux nombres multipliée par un terme du second degré, ce qui sert à simplifier et à résoudre des expressions du troisième degré"
+        },
+        "es": {
+          "name": "definición de la suma de cubos",
+          "description": "la suma de dos cubos se factoriza en la suma de los dos números multiplicada por un término cuadrático, lo que sirve para simplificar y resolver expresiones cúbicas"
+        },
+        "zh": {
+          "name": "立方和的定义",
+          "description": "两数立方之和可分解为两数之和乘以一个二次式，用于化简和求解三次式"
+        },
+        "ar": {
+          "name": "تعريف مجموع مكعبين",
+          "description": "يتحلل مجموع مكعبين إلى مجموع العددين مضروبًا في حد تربيعي، ويُستخدم لتبسيط العبارات التكعيبية وحلها"
+        }
+      }
     },
     {
       "name": "definition of difference of cubes",
       "description": "the difference of two cubes factors into the difference of the two numbers multiplied by a quadratic term, the counterpart of the sum of cubes",
       "expression": "\"a\"^3 - \"b\"^3 = (\"a\" - \"b\") * (\"a\"^2 + \"a\"*\"b\" + \"b\"^2)",
       "latex": "a^3 - b^3 = (a-b)(a^2 + ab + b^2)",
-      "assigned_word": "difference of cubes"
+      "assigned_word": "difference of cubes",
+      "translations": {
+        "de": {
+          "name": "Definition der Differenz zweier Kubikzahlen",
+          "description": "die Differenz zweier Kubikzahlen lässt sich in die Differenz der beiden Zahlen mal einen quadratischen Term zerlegen, das Gegenstück zur Summe zweier Kubikzahlen"
+        },
+        "it": {
+          "name": "definizione della differenza di cubi",
+          "description": "la differenza di due cubi si scompone nella differenza dei due numeri moltiplicata per un termine quadratico, il corrispettivo della somma di cubi"
+        },
+        "fr": {
+          "name": "définition de la différence de deux cubes",
+          "description": "la différence de deux cubes se factorise en la différence des deux nombres multipliée par un terme du second degré, le pendant de la somme de deux cubes"
+        },
+        "es": {
+          "name": "definición de la diferencia de cubos",
+          "description": "la diferencia de dos cubos se factoriza en la diferencia de los dos números multiplicada por un término cuadrático, la contrapartida de la suma de cubos"
+        },
+        "zh": {
+          "name": "立方差的定义",
+          "description": "两数立方之差可分解为两数之差乘以一个二次式，与立方和公式相对应"
+        },
+        "ar": {
+          "name": "تعريف فرق مكعبين",
+          "description": "يتحلل فرق مكعبين إلى الفرق بين العددين مضروبًا في حد تربيعي، وهو نظير مجموع مكعبين"
+        }
+      }
     },
     {
       "name": "definition of binomial theorem",
       "description": "the expansion of a power of a sum into a sum of terms whose coefficients are the binomial coefficients of Pascal's triangle",
       "expression": "(\"a\" + \"b\")^\"n\" = sum(C(\"n\",\"k\") * \"a\"^(\"n\"-\"k\") * \"b\"^\"k\", \"k\"=0..\"n\")",
       "latex": "(a+b)^n = \\sum_{k=0}^{n} \\binom{n}{k} a^{n-k} b^k",
-      "assigned_word": "binomial theorem"
+      "assigned_word": "binomial theorem",
+      "translations": {
+        "de": {
+          "name": "Definition des binomischen Lehrsatzes",
+          "description": "die Entwicklung einer Potenz einer Summe in eine Summe von Gliedern, deren Koeffizienten die Binomialkoeffizienten des pascalschen Dreiecks sind"
+        },
+        "it": {
+          "name": "definizione del teorema binomiale",
+          "description": "lo sviluppo di una potenza di una somma in una somma di termini i cui coefficienti sono i coefficienti binomiali del triangolo di Tartaglia"
+        },
+        "fr": {
+          "name": "définition de la formule du binôme de Newton",
+          "description": "le développement d'une puissance d'une somme en une somme de termes dont les coefficients sont les coefficients binomiaux du triangle de Pascal"
+        },
+        "es": {
+          "name": "definición del teorema del binomio",
+          "description": "el desarrollo de una potencia de una suma en una suma de términos cuyos coeficientes son los coeficientes binomiales del triángulo de Pascal"
+        },
+        "zh": {
+          "name": "二项式定理的定义",
+          "description": "把和的幂展开为若干项之和，各项系数是杨辉三角中的二项式系数"
+        },
+        "ar": {
+          "name": "تعريف مبرهنة ذات الحدين",
+          "description": "مفكوك قوة مجموع إلى مجموع حدود معاملاتها هي معاملات ذات الحدين في مثلث باسكال"
+        }
+      }
     },
     {
       "name": "exponent product",
       "description": "the product of two powers with the same base is the base raised to the sum of the exponents",
       "expression": "\"a\"^\"m\" * \"a\"^\"n\" = \"a\"^(\"m\" + \"n\")",
       "latex": "a^m \\cdot a^n = a^{m+n}",
-      "assigned_word": "exponent"
+      "assigned_word": "exponent",
+      "translations": {
+        "de": {
+          "name": "Produkt von Potenzen",
+          "description": "das Produkt zweier Potenzen mit gleicher Basis ist die Basis hoch der Summe der Exponenten"
+        },
+        "it": {
+          "name": "prodotto di potenze",
+          "description": "il prodotto di due potenze con la stessa base è la base elevata alla somma degli esponenti"
+        },
+        "fr": {
+          "name": "produit de puissances",
+          "description": "le produit de deux puissances de même base est la base élevée à la somme des exposants"
+        },
+        "es": {
+          "name": "producto de potencias",
+          "description": "el producto de dos potencias de la misma base es la base elevada a la suma de los exponentes"
+        },
+        "zh": {
+          "name": "同底数幂的乘法",
+          "description": "同底数幂相乘，底数不变，指数相加"
+        },
+        "ar": {
+          "name": "ضرب القوى",
+          "description": "حاصل ضرب قوتين لهما الأساس نفسه يساوي الأساس مرفوعًا إلى مجموع الأسين"
+        }
+      }
     },
     {
       "name": "exponent quotient",
       "description": "the quotient of two powers with the same base is the base raised to the difference of the exponents",
       "expression": "\"a\"^\"m\" / \"a\"^\"n\" = \"a\"^(\"m\" - \"n\")",
       "latex": "a^m / a^n = a^{m-n}",
-      "assigned_word": "exponent"
+      "assigned_word": "exponent",
+      "translations": {
+        "de": {
+          "name": "Quotient von Potenzen",
+          "description": "der Quotient zweier Potenzen mit gleicher Basis ist die Basis hoch der Differenz der Exponenten"
+        },
+        "it": {
+          "name": "quoziente di potenze",
+          "description": "il quoziente di due potenze con la stessa base è la base elevata alla differenza degli esponenti"
+        },
+        "fr": {
+          "name": "quotient de puissances",
+          "description": "le quotient de deux puissances de même base est la base élevée à la différence des exposants"
+        },
+        "es": {
+          "name": "cociente de potencias",
+          "description": "el cociente de dos potencias de la misma base es la base elevada a la diferencia de los exponentes"
+        },
+        "zh": {
+          "name": "同底数幂的除法",
+          "description": "同底数幂相除，底数不变，指数相减"
+        },
+        "ar": {
+          "name": "قسمة القوى",
+          "description": "خارج قسمة قوتين لهما الأساس نفسه يساوي الأساس مرفوعًا إلى الفرق بين الأسين"
+        }
+      }
     },
     {
       "name": "power of a power",
       "description": "raising a power to another power multiplies the exponents",
       "expression": "(\"a\"^\"m\")^\"n\" = \"a\"^(\"m\" * \"n\")",
       "latex": "(a^m)^n = a^{mn}",
-      "assigned_word": "exponent"
+      "assigned_word": "exponent",
+      "translations": {
+        "de": {
+          "name": "Potenz einer Potenz",
+          "description": "wird eine Potenz erneut potenziert, so multiplizieren sich die Exponenten"
+        },
+        "it": {
+          "name": "potenza di una potenza",
+          "description": "elevando una potenza a un'altra potenza si moltiplicano gli esponenti"
+        },
+        "fr": {
+          "name": "puissance d'une puissance",
+          "description": "élever une puissance à une autre puissance revient à multiplier les exposants"
+        },
+        "es": {
+          "name": "potencia de una potencia",
+          "description": "al elevar una potencia a otra potencia se multiplican los exponentes"
+        },
+        "zh": {
+          "name": "幂的乘方",
+          "description": "幂的乘方，底数不变，指数相乘"
+        },
+        "ar": {
+          "name": "قوة القوة",
+          "description": "رفع قوة إلى قوة أخرى يعني ضرب الأسين أحدهما في الآخر"
+        }
+      }
     },
     {
       "name": "negative exponent",
       "description": "a power with a negative exponent is the reciprocal of the power with the positive exponent, e.g. 10^-3 is one thousandth",
       "expression": "\"a\"^(-\"n\") = 1 / \"a\"^\"n\"",
       "latex": "a^{-n} = 1/a^n",
-      "assigned_word": "exponent"
+      "assigned_word": "exponent",
+      "translations": {
+        "de": {
+          "name": "negativer Exponent",
+          "description": "eine Potenz mit negativem Exponenten ist der Kehrwert der Potenz mit dem positiven Exponenten, z. B. ist 10^-3 ein Tausendstel"
+        },
+        "it": {
+          "name": "esponente negativo",
+          "description": "una potenza con esponente negativo è il reciproco della potenza con l'esponente positivo, ad es. 10^-3 è un millesimo"
+        },
+        "fr": {
+          "name": "exposant négatif",
+          "description": "une puissance à exposant négatif est l'inverse de la puissance à exposant positif, p. ex. 10^-3 est un millième"
+        },
+        "es": {
+          "name": "exponente negativo",
+          "description": "una potencia con exponente negativo es el recíproco de la potencia con el exponente positivo, p. ej. 10^-3 es una milésima"
+        },
+        "zh": {
+          "name": "负指数",
+          "description": "指数为负的幂等于指数为正的幂的倒数，例如 10^-3 是千分之一"
+        },
+        "ar": {
+          "name": "الأس السالب",
+          "description": "القوة ذات الأس السالب هي مقلوب القوة ذات الأس الموجب، مثلًا 10^-3 يساوي جزءًا من ألف"
+        }
+      }
     },
     {
       "name": "logarithm product",
       "description": "the logarithm of a product is the sum of the logarithms, the rule that made slide rules and logarithm tables turn multiplications into additions",
       "expression": "log(\"x\" * \"y\") = log(\"x\") + log(\"y\")",
       "latex": "\\log(xy) = \\log x + \\log y",
-      "assigned_word": "logarithm"
+      "assigned_word": "logarithm",
+      "translations": {
+        "de": {
+          "name": "Logarithmus eines Produkts",
+          "description": "der Logarithmus eines Produkts ist die Summe der Logarithmen, die Regel, mit der Rechenschieber und Logarithmentafeln Multiplikationen in Additionen verwandelten"
+        },
+        "it": {
+          "name": "logaritmo di un prodotto",
+          "description": "il logaritmo di un prodotto è la somma dei logaritmi, la regola grazie alla quale i regoli calcolatori e le tavole dei logaritmi trasformavano le moltiplicazioni in addizioni"
+        },
+        "fr": {
+          "name": "logarithme d'un produit",
+          "description": "le logarithme d'un produit est la somme des logarithmes, la règle grâce à laquelle les règles à calcul et les tables de logarithmes transformaient les multiplications en additions"
+        },
+        "es": {
+          "name": "logaritmo de un producto",
+          "description": "el logaritmo de un producto es la suma de los logaritmos, la regla con la que las reglas de cálculo y las tablas de logaritmos convertían las multiplicaciones en sumas"
+        },
+        "zh": {
+          "name": "积的对数",
+          "description": "积的对数等于对数之和，正是这一法则使计算尺和对数表能把乘法化为加法"
+        },
+        "ar": {
+          "name": "لوغاريتم حاصل الضرب",
+          "description": "لوغاريتم حاصل الضرب يساوي مجموع اللوغاريتمات، وهي القاعدة التي مكّنت المساطر الحاسبة وجداول اللوغاريتمات من تحويل عمليات الضرب إلى عمليات جمع"
+        }
+      }
     },
     {
       "name": "logarithm quotient",

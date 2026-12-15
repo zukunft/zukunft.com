@@ -46,6 +46,7 @@ include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED . 'group_id_url.php';
 include_once test_paths::CONST . 'triple_names.php';
 
+use Zukunft\ZukunftCom\main\php\cfg\db\sql;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
@@ -55,9 +56,15 @@ use Zukunft\ZukunftCom\main\php\cfg\group\group_id;
 use Zukunft\ZukunftCom\main\php\cfg\group\group_link;
 use Zukunft\ZukunftCom\main\php\cfg\group\group_list;
 use Zukunft\ZukunftCom\main\php\cfg\group\result_id;
+use Zukunft\ZukunftCom\main\php\cfg\helper\data_object;
 use Zukunft\ZukunftCom\main\php\cfg\language\language;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation;
+use Zukunft\ZukunftCom\main\php\cfg\log\change_values_norm;
+use Zukunft\ZukunftCom\main\php\cfg\log\changes_big;
+use Zukunft\ZukunftCom\main\php\cfg\log\changes_norm;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\group_fields;
 use Zukunft\ZukunftCom\main\php\shared\const\groups;
 use Zukunft\ZukunftCom\main\php\shared\const\values;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
@@ -632,6 +639,133 @@ class group_tests
         $qp = $val->load_sql_of_users_that_changed_by_ids($sc, [1, 2]);
         $t->assert_text_not_contains($test_name, $qp->sql, $lan_cond);
 
+        // the name and the description of a group in the language of the request like the texts of a word
+        // (docs/llm/log/2026-12-14_group_translation.md)
+        $t->subheader($ts . 'sql statements - read in a language');
+        $sc_lan = new sql_creator();
+        $sc_lan->set_language(languages::TRANSLATE_ID);
+        $t->assert_sql_by_id($sc_lan, $t_grp->group());
+        // negative: in the default language a group is read from its standard row as before
+        $test_name = 'a group in the default language is read without the rows of a language';
+        $sc->reset(sql_db::POSTGRES);
+        $grp = $t_grp->group();
+        $qp = $grp->load_sql_by_id($sc, $grp->id());
+        $t->assert_text_not_contains($test_name, $qp->sql, sql_creator::LAN_USR_TBL . '.');
+
+        // the translation of a group is the user row of its language with the language in the change log
+        $t->subheader($ts . 'sql statements - translation');
+        $sc_trl = new sql_creator();
+        $grp = $t_grp->group();
+        $trl = new translation(languages::TRANSLATE_ID);
+        $trl->name = groups::TN_READ . ' ' . languages::TRANSLATE;
+        $grp_de = $grp->translation_object($trl);
+        $test_name = 'a group in another language is a translation';
+        $t->assert_true($test_name, $grp_de->is_translation());
+        // negative: the group itself is the row of the default language
+        $test_name = '... but the group itself is not';
+        $t->assert_false($test_name, $grp->is_translation());
+        // the insert writes the user and the language of the row, because the user of the group is the same
+        $grp_empty = $grp->translation_object(new translation(languages::TRANSLATE_ID));
+        $this->assert_sql_insert_user($t, $sc_trl, $grp_de, $grp_empty);
+        $grp_de_chg = $grp->translation_object($trl);
+        $grp_de_chg->description = groups::TN_READ_COM . ' ' . languages::TRANSLATE;
+        $t->assert_sql_update_user($sc_trl, $grp_de_chg, $grp_de);
+        // the delete of a group with up to 16 phrases writes the language to changes_norm
+        $grp_16_de = $t_grp->group_16()->translation_object($trl);
+        $t->assert_sql_delete($sc_trl, $grp_16_de, [sql_type::LOG, sql_type::USER]);
+        // the change log entry of a removed translation names its description if it has no name
+        $test_name = 'the removal of a translation without name is logged with its description';
+        $trl_desc = new translation(languages::TRANSLATE_ID);
+        $trl_desc->description = groups::TN_READ_COM . ' ' . languages::TRANSLATE;
+        $grp_desc_de = $t_grp->group_16()->translation_object($trl_desc);
+        $log_fld = $grp_desc_de->translation_log_field();
+        $t->assert($test_name, $log_fld, fields::FLD_DESCRIPTION);
+        $test_name = '... whose log entry shows the description';
+        $log_txt = $grp_desc_de->translation_log_text();
+        $t->assert($test_name, $log_txt, $trl_desc->description);
+        // negative: a translation with a name is logged with its name
+        $test_name = 'the removal of a translation with a name is logged with its name';
+        $log_fld = $grp_16_de->translation_log_field();
+        $t->assert($test_name, $log_fld, group_fields::FLD_NAME);
+        $test_name = '... whose log entry shows the translated name';
+        $log_txt = $grp_16_de->translation_log_text();
+        $t->assert($test_name, $log_txt, $trl->name);
+        // the log of the description is another sql function than the one of the name
+        $t->assert_sql_delete($sc_trl, $grp_desc_de, [sql_type::LOG, sql_type::USER]);
+        // the translation of a group with more than 16 phrases writes the language to changes_big
+        $grp_big = $t_grp->group_17_plus();
+        $grp_big_de = $grp_big->translation_object($trl);
+        $grp_big_empty = $grp_big->translation_object(new translation(languages::TRANSLATE_ID));
+        $this->assert_sql_insert_user($t, $sc_trl, $grp_big_de, $grp_big_empty);
+        $grp_big_de_chg = $grp_big->translation_object($trl);
+        $grp_big_de_chg->description = groups::TN_READ_COM . ' ' . languages::TRANSLATE;
+        $t->assert_sql_update_user($sc_trl, $grp_big_de_chg, $grp_big_de);
+        $t->assert_sql_delete($sc_trl, $grp_big_de, [sql_type::LOG, sql_type::USER]);
+        $test_name = 'the translations of a group are the rows of the other languages of its user table';
+        $sc_trl->reset(sql_db::POSTGRES);
+        $t->assert_qp($grp->load_sql_translations($sc_trl), $sc_trl->db_type, $test_name);
+        $sc_trl->reset(sql_db::MYSQL);
+        $t->assert_qp($grp->load_sql_translations($sc_trl), $sc_trl->db_type, $test_name);
+        $test_name = 'the update of a translation of a group changes only the row of its language';
+        $sc_trl->reset(sql_db::POSTGRES);
+        $qp = $grp_de_chg->sql_update_user($sc_trl, $grp_de, $msg);
+        $t->assert_text_contains($test_name, $qp?->sql ?? '', language::FLD_ID . ' = ' . sql::PAR_PREFIX . language::FLD_ID);
+        // negative: the row of the default language is not changed by a translation
+        $test_name = '... and not the row of the default language';
+        $t->assert_text_not_contains($test_name, $qp?->sql ?? '', $lan_cond);
+        $msg->reset();
+
+        $t->subheader($ts . 'change log in a language');
+        $sc_log = new sql_creator(sql_db::POSTGRES);
+        $test_name = 'the change log of a group with up to 16 phrases has the language of a changed translation';
+        $t->assert_text_contains($test_name, new changes_norm($t->usr1)->sql_table($sc_log), language::FLD_ID);
+        $test_name = '... and the one of a group with more than 16 phrases';
+        $t->assert_text_contains($test_name, new changes_big($t->usr1)->sql_table($sc_log), language::FLD_ID);
+        // negative: a value has no texts to translate, so its change log has no language
+        $test_name = '... but not the change log of a value';
+        $sql_val_log = new change_values_norm($t->usr1)->sql_table($sc_log);
+        $t->assert_text_not_contains($test_name, $sql_val_log, language::FLD_ID);
+
+        $t->subheader($ts . 'import and export of the translations');
+        $test_name = 'the import reads the translation of a group';
+        $imp_msg = new user_message($t->usr1);
+        $trl_json = [languages::TRANSLATE => [
+            json_fields::NAME => groups::TN_READ . ' ' . languages::TRANSLATE,
+            json_fields::DESCRIPTION => groups::TN_READ_COM . ' ' . languages::TRANSLATE
+        ]];
+        // the word of the group is known, so that the import creates the group id from it
+        $dto = new data_object($t->usr1);
+        $dto->add_word($t_wrd->word_pi_symbol(), $imp_msg);
+        $grp_json = [
+            json_fields::WORDS => [word_names::PI_SYMBOL],
+            json_fields::NAME => groups::TN_READ,
+            json_fields::TRANSLATIONS => $trl_json
+        ];
+        $grp_in = new group($t->usr1);
+        $grp_in->import_mapper($grp_json, $imp_msg, $dto);
+        $trl_in = $grp_in->trl_lst?->get(languages::TRANSLATE_ID);
+        $t->assert($test_name, $trl_in?->description, groups::TN_READ_COM . ' ' . languages::TRANSLATE);
+        $test_name = '... which the export writes';
+        $exp = $grp_in->export_json($imp_msg, [], false);
+        $t->assert($test_name, $exp[json_fields::TRANSLATIONS] ?? [], $trl_json);
+        // negative: a group has no plural, so a translated plural is reported with the name of the field
+        $test_name = 'a translated plural of a group is reported';
+        $imp_msg->reset();
+        $grp_json[json_fields::TRANSLATIONS] = [languages::TRANSLATE => [json_fields::PLURAL => groups::TN_READ]];
+        $grp_in = new group($t->usr1);
+        $grp_in->import_mapper($grp_json, $imp_msg, $dto);
+        $t->assert_msg_false($test_name, $imp_msg, json_fields::PLURAL);
+        // negative: a group imported without translations keeps the ones of the database
+        $test_name = 'a group imported without translations keeps the ones of the database';
+        unset($grp_json[json_fields::TRANSLATIONS]);
+        $grp_in = new group($t->usr1);
+        $grp_in->import_mapper($grp_json, $imp_msg, $dto);
+        $t->assert_null($test_name, $grp_in->trl_lst);
+        $test_name = '... and exports no translations';
+        $exp = $grp_in->export_json($imp_msg, [], false);
+        $t->assert_key_not_exists($test_name, json_fields::TRANSLATIONS, $exp);
+        $imp_msg->reset();
+
 
         // start the test section (ts)
         $ts = 'unit phrase group list ';
@@ -690,6 +824,35 @@ class group_tests
      * @param test_cleanup $t the forwarded testing object
      * @param sql_db $db_con does not need to be connected to a real database
      */
+    /**
+     * check the sql function that adds the user row of a translation of a group with its change log entries
+     * for both sql dialects, like the save of a translation creates it (sandbox_translation::save)
+     *
+     * @param test_cleanup $t the test object with the expected fixtures
+     * @param sql_creator $sc a sql creator object that can be empty
+     * @param group $grp_trl the translation of the group (group::translation_object)
+     * @param group $grp_empty the translation without texts that the new row is compared with
+     * @return bool true if the sql of both dialects matches the fixture
+     */
+    private function assert_sql_insert_user(
+        test_cleanup $t,
+        sql_creator  $sc,
+        group        $grp_trl,
+        group        $grp_empty
+    ): bool
+    {
+        $msg = new user_message($t->usr1);
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $grp_trl->sql_insert_user($sc, $grp_empty, $msg);
+        $result = $t->assert_qp($qp, $sc->db_type);
+        if ($result) {
+            $sc->reset(sql_db::MYSQL);
+            $qp = $grp_trl->sql_insert_user($sc, $grp_empty, $msg);
+            $result = $t->assert_qp($qp, $sc->db_type);
+        }
+        return $result;
+    }
+
     private function assert_sql_by_phrase_list(
         test_cleanup $t,
         sql_db       $db_con): void

@@ -9,13 +9,6 @@ full installation.
 
 **What the calls of zukunft.com show** (2026-12-12, read-only calls of the pages, no form sent):
 
-1. **the view ids differ from the development pod**, e.g. login 12 instead of `views::LOGIN_ID` 11: done for the next
-   installation, a list inserts in its order also into a new database (log `2026-12-12_insert_order.md`)
-2. **an error is lost instead of logged**: done for the next installation, the log writer adds a new function with
-   the virtual system user and a log entry never lacks its function (log `2026-12-12_log_function_user.md`)
-3. **the internal error with its sql is shown to the visitor**, e.g. https://www.zukunft.com/http/view.php?m=8, which
-   `system_object::echo_errors_default` prevents only for `ENV=prod`; the signup error shows the password and the
-   token (see "## login page")
 4. **the guest page cache ignores the language**: https://www.zukunft.com/http/view.php?m=158 shows the German page in
    every call without `q`, `m=language_select` the English one (see "whether `db_cache_page::api_key` gets a required
    language parameter" of "#### for the developer to decide" below)
@@ -29,8 +22,8 @@ About, the docs and the language switch with `q`
 **How the installation is tested:**
 
 - each fix is tested first with `test/test_part.php` and before its commit with `test/test.php` (developer)
-- a new database is the case that the development pod never had (finding 1), so `reset_db.php` drops also the sql
-  functions of the program and every `test.php` starts with a new database; a new pod by `test.yml` with
+- `reset_db.php` drops also the sql functions of the program, so every `test.php` starts with a new database, the
+  case that the development pod never had; a new pod by `test.yml` with
   `zukunft_initial_install=true` on a local Debian 13 vm would also test the packages, apache, the `.env` and the
   ansible steps (question of task 3)
 - `test/test_installation.php` runs on the pod itself without a database change: the pinned ids and the rows with a
@@ -41,31 +34,35 @@ About, the docs and the language switch with `q`
 - `bin/pod_check.php <url>` (task 3) calls the pages of a pod read-only and names each wrong page: the developer runs
   it on localhost and on the local test pod, the llm on zukunft.com after each installation, and the install runs it
   as its last step, so that its errors count in the result of the install
-- what the check finds on zukunft.com is added to the findings above and fixed in the order of the tasks below; the
-  tasks 1 and 2 are done (the findings 1 and 2), task 3 is still needed for the next installation, which starts with
-  an empty database (`zukunft_reset_existing_db=true`), because the ids of a pod are given by its first import
+- what the check finds on zukunft.com is added to the findings above and fixed in the order of the tasks below;
+  task 3 is still needed for the next installation, which starts with an empty database (`zukunft_reset_existing_db=true`), because the ids of a pod are given by its first import
 
 ### 3. the check of a pod (`bin/pod_check.php`)
 
-- the pages and what each must show: http 200, the page after the "Collecting data" part, no internal error text,
-  the title of the view; signup, login and every view of `views::TEST_VIEW_IDS` by its code id and by its id (so a
-  moved id is found), the start pages in all languages, the short urls and the calculators of the pinned views
-- only GET and no form, so that it is safe on a production pod
-- tests first: the check of one answer is a pure function with a positive and a negative test in `unit/`
-- the ansible role and `script/install.sh` run it as their last step and count its errors in the result
-- check whether `main.yml` needs `zukunft_run_tests` to write the pages of the pinned views (prod never sets it); the
-  calculators of the pinned views exist on zukunft.com without the full load
+built, not yet tested (log `docs/llm/log/2026-12-14_pod_check.md`): `bin/pod_check.php <url>` calls about 400 pages
+of a pod by http GET without a form and names each wrong page; `script/install.sh` and the ansible role run it as
+their last step and count its errors
 
 #### questions to the developer
 
 - a local Debian 13 vm for `test.yml` before the next installation too, for what a reset does not test: the
   packages, apache, the `.env` and the ansible steps? -> yes if possible
+- the ansible role writes the pages of the pinned views only with `zukunft_initial_install and zukunft_run_tests`
+  (`main.yml`), which prod never sets, but `install.sh` writes them in every install: which condition?
+- 152 of the 379 view pages accept any title, because a visitor is sent to another view there: should the title of
+  an admin page be required not to name the admin view, because `frontend::admin_mask_denied` compares the pinned ids?
+- `http/view.php` applies the ip block only to a numeric `m`, so `m=word_edit` shows the edit form to a visitor (the
+  api still refuses the save): fix it?
+- the title separator is fixed to `def::FALLBACK_TITLE_SEPARATOR`, so a pod with another separator reports every
+  title: accepted?
 
-### 4. no internal error text and no secret for the visitor (finding 3, "## login page" below)
+### 4. the login, the signup and other views without an id report a missing id
 
-#### questions to the developer
-
-- which `ENV` has the `.env` of zukunft.com? with `prod` the "ERROR internal" lines of finding 3 should not be shown  -> possible, that the ENV is 'test' at the moment
+`db_object::url_mapper` of the frontend adds "Mandatory field id missing in form url array" for every url without an
+id that is no add (`url_is_add_action`), e.g. the login, the signup and the password reset (views 11, 13 and 15), the
+job views 141 to 143, the views 104, 133 and 59 and the workflow `add_view_wf22` show it in their snapshots; the
+signup creates a user and the login and the reset name the user by name or email, so these views need no id; whether
+the message also stops the signup on zukunft.com is not known
 
 ### 5. the guest page cache in the language of the page (finding 4)
 
@@ -77,15 +74,6 @@ About, the docs and the language switch with `q`
 since finding 1 is done they match on a new pod, but not on a pod whose data has changed before an upgrade; part of
 "### id usage" below, file by file, with the short urls `/signup`, `/login`, `/logout`, `/login_activate`, `/find`
 and `/settings` written with the code id (`m=signup`)
-
-## login page
-
-in case of an error on https://www.zukunft.com/http/view.php?m=signup&9ix=1 do not show the password and the token e.g. :
-Mandatory field id missing in form url array {"un":"timon","um":"timon@zukunft.com","uw":"jaewohWuex7c","uwr":"QuahwahR5IeR","token":"31040a82c0c005693111b3f341c9c3164182013195a8985d304567cf8fc22932","m":"13","9ix":"1","z":0}
-
-## start page
-
-the world icon before "English · Deutsch · Italiano · Français · Español " on http://localhost/index.html should link to a page that shows all languages with a link to the related index_de.html page
 
 ## update pinned pages
 
@@ -162,8 +150,6 @@ the open steps:
 - check the labels and the title of the charts in German
 - the header of the table and the chart title name "globales Problem" in the singular, because a triple has no plural
   and the frontend guesses the plural in the default language only
-- later: the about 6400 other names of the `start_page/` files in German, and the data of every file in it, fr, es,
-  zh and ar, e.g. by agents in waves like the ui translations of `docs/llm/log/2026-12-09_four_ui_languages.md`
 
 ## static start page in the language of the user
 
@@ -182,32 +168,68 @@ the open points of the log `docs/llm/log/2026-12-09_static_start_page_language.m
 
 ### open points of the review of the pinned views in config.yaml (2026-12-10)
 
-- the static search uses a numeric view id (`html_base::start_search`, `html_base.php:531`): the search field of the
+- the static search uses a numeric view id (`html_base::start_search`, `html_base.php:563`): the search field of the
   static pages is written with `views::WORD_FIND_ID` (`m=107`); signup and login use the code id instead, because, as
   `start_view_button` itself explains, a re-pin can change view ids; after such a re-pin, all seven `index*.html` would
   open the wrong view until the next run; `m=word_find` would be consistent
-- the single-language short urls open the English view: `akw`, `nucleaire` and `nucleare` contain the same redirect
-  as `nnp`, with no `q=de` / `q=fr` / `q=it`, so zukunft.com/akw shows the NPP vote in English; if a short url that
-  belongs to one language should keep that language, `run_pinned_views` (`system_views_read_tests.php:668`) would add
-  it; for the developer to decide
 - About is not translated from the static pages: the About link on the non-English pages opens in the session
-  language; the test "... but not About" (`base_ui_tests.php:783`) records this as a known gap; the intro link to
+  language; the test "... but not About" (`base_ui_tests.php:844`) records this as a known gap; the intro link to
   `docs.php` has the same gap (see the open points of the static start page above)
-- two consts for US English: `system_views_read_tests::LANGUAGE_US_ENGLISH` (`:222`) now duplicates
-  `languages::US_ENGLISH`
-- test block order (`coding.md`): in `base_ui_tests.php:769` `$lan_de` is set before the block's `$test_name`, and in
-  `base_ui_tests.php:1227` and `:2636` `$ui_sys->lan` is restored after the assert
-- outdated comments that still mention message ids for pinned views, which they no longer have:
-  `test_base.php:2248` ("e.g. startup_pinned_views_pv_name") and `system_views_read_tests.php:731` ("so the id of a
-  new pinned view follows from config.yaml")
-- `pending_prio_2.md` "the Arabic pages are written left to right" says `view.php?l=ar`, but the url var is `q`; that
-  section and "the English title of the confirm forms of a change and a delete" also leave out `ar.yaml`
 
 ## language
 
 the translation plan is done: waves 1 to 4 (commits 39766b8d8 to 65117609d, logs
 `docs/llm/log/2026-12-07_language_L1a.md` to `2026-12-09_language_L4e.md`), the import format is in
 `docs/llm/json_structure.md`; its open points follow and stay here or move to `docs/llm/pending_prio_2.md`
+
+### the descriptions of the values in every language
+
+the last gap of the TODO "create and use the translation e.g. for new_ch_npp" of `docs/todo.md`, which is removed
+when this task is done (the names and the short urls of the NPP page: log `docs/llm/log/2026-12-14_npp_page_language.md`):
+the 114 value descriptions of `use_cases/npp_ch_vote.json`, 94 of them the hints of the NPP page, and the about 3,800
+value descriptions of all import files stay English, because
+- a value has no `translations` in the json: the description of a value is the description of its group
+  (`sandbox_value::set_description`)
+- the group has none of the translation code of a `sandbox` object (`sandbox::import_translations`,
+  `save_translations`, `load_translation_rows`, `export_translation_list`), because it extends `sandbox_multi`
+- the language is in the key of `user_groups`, `user_groups_prime` and `user_groups_big` already (wave 3 of the
+  language translations, commit 2402a5052), but not in `changes_norm` and `changes_big`, which log the change of a
+  group whose id is not prime; `changes` has it
+
+decided by the developer (2026-12-14): no upgrade script, the missing field `language_id` of `changes_norm` and
+`changes_big` is added to the setup only, so an existing pod gets it with its next installation; wave 1 coded on
+2026-12-14, not yet tested (log `docs/llm/log/2026-12-14_group_translation.md`)
+
+**Prompt:** three waves, each ends with the test gate of the developer and a commit:
+- wave 1, backend (one agent, log `docs/llm/log/<date>_group_translation.md`): the translation functions of `sandbox`
+  as a helper used by `sandbox` and `sandbox_multi` without changing what a `sandbox` object does; the group imports
+  `json_fields::TRANSLATIONS`, saves each language as the row of the language in the user group table (the owner
+  writes the standard translation), loads its name and description in the language of the request
+  (`sql_creator::add_language`) and exports them; `language_id` in `changes_norm` and `changes_big`; tests first: the
+  sql fixtures of the read and the write in a language and a unit test of the import and the export, each with a
+  negative test
+- wave 2, value json (one agent): a value of the import json takes `translations` with its description per language
+  and hands them to its group, and the export writes them; `json_validation::translation_missing_hits` counts a value
+  description without translation in a main language too, so `docs/json_findings.md` lists them; the field in
+  `docs/llm/json_structure.md`
+- wave 3, data (parallel agents with disjoint files): the value descriptions of `use_cases/npp_ch_vote.json` in de,
+  it, fr, es, zh and ar first, then the other files by `docs/json_findings.md`; the snapshot `npp_ch_vote_de.html` of
+  `language_ui_tests::run_npp_ch_vote_pod` then shows the hints in German
+
+#### questions to the developer
+
+- the description of the file and the 14 notes of the calc-validations of `npp_ch_vote.json` stay English (at most 2
+  of the notes are on the page): translate them too, and if so where?
+- wave 1: must a translated group name be unique in its language? A group cannot be loaded by a name in a language
+  yet, so wave 1 does not check it
+- wave 1, older than the wave: `group::del` removes only the standard row and keeps the user rows, now also the
+  translations; should the logged delete remove the user rows too, like a `sandbox` object?
+- wave 1: a group read in another language reads through the user join like a word, so it also gets the own name of
+  the user, while a read in the default language reads only the standard table; should that read get the own name too?
+
+**next prompt**
+
+**test run after wave 1: first /test/reset_db.php, because the setup gets the new field, then /test/test.php**
 
 ### open points of the gate 2 fix (2026-12-08, not caused by the translations)
 
@@ -246,9 +268,6 @@ the translation plan is done: waves 1 to 4 (commits 39766b8d8 to 65117609d, logs
   uses `*_list_by_names_lan`, because `sandbox_list_named::load_by_names` must stay in the default language for
   `save_block_wise`; an excluded object still hides the default name of another object in the `NOT EXISTS` check; the
   generated name search of a triple in a language costs up to five reads per candidate split (L4d, L4e)
-- `group` has no translations: a proposal is a translation helper class used by `sandbox` and `sandbox_multi`, then
-  `json_fields::TRANSLATIONS` in the group mappers and `language_id` in `changes_norm` and `changes_big`, which the
-  change log needs too, because the language of a change is read only from `changes` (L4d)
 - found, older than the plan: the mysql parameter order of `triple_list_by_*` (the user of the phrase joins is added
   after the where parameters) and `sql_db::exe_mysql` binds only one or two parameters; `word::view_sql` binds the
   user id to `s.word_id`; `source_list::load_sql` never calls `set_usr`; `htp` and `HTP` are one name in the case
@@ -292,14 +311,6 @@ the translation plan is done: waves 1 to 4 (commits 39766b8d8 to 65117609d, logs
 ## add entry to table
 
 ### javascript add view
-
-#### move existing views
-
-the existing add word view should be called if the url contains the 'no_js' parameter
-
-do the same 'no_js' for all other add views
-
-do the same 'no_js' for all other edit and del views
 
 ### create js views
 
@@ -660,10 +671,8 @@ places load per object:
 - `with_ids` calls `export_json($msg)` with the default `$do_load = true`, which reloads each value and
   result by its id and loads its phrases; set the phrase lists of the value and result groups (incl. the
   source group of a result, whose names `result::export_json` exports as context) from the completed
-  phrase list and export with `$do_load = false`
-
-`phrase_list::get_by_ids` reads each id from the new empty list instead of `$this`, so it always returns
-an empty list; fix it and add a unit test before it is used to set the group phrase lists
+  phrase list and export with `$do_load = false`; `phrase_list::get_by_ids` returns the phrases of the list
+  selected by their ids
 
 if done remove this prompt from pending.md
 
@@ -791,15 +800,6 @@ row and row group. Open:
   them if a run stops before the undo
 - scenarios for the sub-items: a row filter, a detail column, a side result, a value phrase and the options of a phrase selector
 
-
-### general
-
-add to /docs/llm/* that no concrete word, triple, formula or any other name should be never part of the code.
-The ONLY link between production code and concrete database rows is the code_id. This is way it is named code id.
-This is a general rules that does not allow ANY exception. 
-
-For testing the name, id and other fields can be used. But ONLY for testing!
-
 ### javascript
 
 add to /docs/llm/* that js files should not have any const that is not takes from a php const to fulfill the "on point of change" rule
@@ -832,8 +832,7 @@ if done remove this prompt from pending.md
 **full test run: /test/test.php**
 
 **Prompt:** system triple ids in production and the view and component editor (size L, three phases like the table
-editor; re-pin, because the editor adds system views). The table editor is the prompt at the top, and the process
-editor is part of the process catch prompt ("process catch views and the process editor") below.
+editor; re-pin, because the editor adds system views). The process editor is part of the process catch prompt ("process catch views and the process editor") below.
 - phase 1, lead: the solution concept of "other editors" for system triples whose id differs in production, as a
   section of `docs/llm/architecture.md`, and a hand made `use_cases/view_editor_sample.html` with its use case json,
   built like `calculator_editor_sample.html`
@@ -1016,10 +1015,8 @@ rules for every step:
 
 1. The new 'assert should use most specific parameters' rule has no coded check. coding.md says every machine-checkable coding rule gets a check in unit/coding_rule_tests.php. "No assert_true / assert_false / assert(…, false) around array_key_exists" is machine-checkable, but there is no such test, so a new wrapped assert would go unnoticed.
 2. The assert-line rule is only partly applied. The new testing.md section says to read keys without ?? and to read nested values on the line before. About 80 asserts in the tests committed in 0dc5b8100 still break it, for example sys_log_tests.php:214 ($vars[json_fields::DESCRIPTION] ?? '') and component_tests.php (($vars[…] ?? null)?->value).
-3. Duplicated logic in the two new helpers. assert_key_exists and assert_key_not_exists in test_base.php share their first three steps (lookup, key list, diff). A small private function returning the key list would remove the copy. This is minor.
-4. The new helpers have no $exe_max_time parameter, unlike assert_text_contains and the other helpers. So they always use the default timeout, which is fine for array lookups but differs from their siblings. Low priority.
-5. Two consts hold the same text: test_const::TERM_VIEW_COM and VIEW_RELATION_COM are both 'add usage and log of a word'. Keeping them separate is right as long as the two fixtures are meant to be independent; just be aware of it.
-6. A second message is created mid-test in user_ui_tests.php ("the api url of the system user…"): $sys_msg = new user_message($sys_ui). This only names what was already inline before. The test needs a message for the system user, but the rule says to create $msg once.
+3. Two consts hold the same text: test_const::TERM_VIEW_COM and VIEW_RELATION_COM are both 'add usage and log of a word'. Keeping them separate is right as long as the two fixtures are meant to be independent; just be aware of it.
+4. A second message is created mid-test in user_ui_tests.php ("the api url of the system user…"): $sys_msg = new user_message($sys_ui). This only names what was already inline before. The test needs a message for the system user, but the rule says to create $msg once.
 
 if done remove this prompt from pending.md
 
@@ -1129,8 +1126,8 @@ first.
 - phase 1, four agents in parallel:
   - agent save: step 1 of "remaining" and step 4 of "general"
   - agent data: step 6 of "remaining" and the replacement mix and the context load of "open for the calculator page"
-  - agent texts: steps 4 and 5 of "remaining" (the formula sample and the notes)
-  - agent checks: the value ranking and the repeated loads of "open for the calculator page"
+  - agent texts: step 5 of "remaining" (the notes)
+  - agent checks: the value ranking of "open for the calculator page"
   - stop for a run with re-pin
 - phase 2, one agent: step 7 of "remaining" and step 5 of "general", the comparison of the page with the sample
 
@@ -1155,7 +1152,7 @@ renderer, never by adapting the sample
 5. notes: only the three notes of the page with their own titles and sources ("How the CO₂
    saving is counted.", "Seasonal Swiss mix. … [3]", "Self-consumption model.") in `strong`,
    instead of the description of every formula (19 notes with the formula name in `b`)
-6. sources - more sources is an excepted difference: the seven sources with their full citation
+6. sources - more sources is an excepted difference: the ten sources with their full citation
    are shown; open is `target="_blank" rel="noopener"` on the source links
 7. the comparison: `system_views_read_tests::run_pv_lifetime_balance_diff` compares the normalised
    page with the sample and writes `pv_lifetime_balance_diff.md`, which has no difference left;
@@ -1199,10 +1196,6 @@ open for the calculator page:
 - value ranking: `ui_list::context_count` has no unit test, only the `run_pv_lifetime_balance`
   snapshot covers it; add a case in `use_case_ui_tests`: a general value against a value with a
   place phrase
-- repeated loads: `view_exe::add_page_cache` runs twice per request (in `frontend::render_url`
-  and in `view_exe::show`); the `is_calculator()` guard stops the second run only if the first
-  has found calculator triples, so for a phrase without them that is opened with the
-  `Calculator` view all api loads run twice
 
 if done remove this prompt from pending.md
 
@@ -1476,8 +1469,8 @@ if done remove this prompt from pending.md
 
 **Prompt:** group id follow ups, email accounts, the value and word edit views and two import and triple details (size
 L; re-pin, because the value line component is split into new system components). "todo from group id change" are
-review notes, whose points 1 to 5 are fixed. One phase, five agents in parallel:
-- agent group id: points 1 to 5 of "todo from group id change"
+review notes, whose points 3 to 5 are to fix. One phase, five agents in parallel:
+- agent group id: points 3 to 5 of "todo from group id change"
 - agent email: "email accounts", the two accounts in `.env.example` and the error mail limit of `config.yaml`
 - agent value line: "add value", the split of `system form phrase value line`
 - agent edit mode: "word default view", the edit mode url vars with their numeric prefix, the inline edit and add of
@@ -1487,8 +1480,6 @@ review notes, whose points 1 to 5 are fixed. One phase, five agents in parallel:
 ## todo from group id change
 
 Things to fix or check
-1. result_id.php docblocks are stale. get_id() and alpha_num_result() still say "512-bit key as 112 chars or list of more than 16 keys with 6 chars" and "the 512 bit db key …", next to the new compact-key line (your on-disk edit kept both). The old lines are now wrong.
-2. group_id.php header typo: the table list numbers values_big as "1." instead of "3.". It's in the comment I edited, but the typo was already there.
 3. The unit majority counts every number. split_by_unit counts low/high range numbers as well, so a unit stored with ranges counts up to three per row against one per row for another unit. That's fine for the start page today; counting distinct rows would be exact.
 4. The MySQL search needs MySQL 8. REGEXP_LIKE(…, 'c') doesn't exist in MariaDB, which docs/todo.md names as a possible target.
 5. pg_unpadded does a little per-row work. It checks the field types of every Postgres row. PHP caches the type names, so it's cheap, but the char columns could be found once per result instead.
@@ -1725,9 +1716,7 @@ Worth a decision
 
 2. end_api() no longer writes a NOK message to sys_log. That is the fix for the corrupted json and the false "end_api error" rows, but a backend rejection that is not an error now leaves no admin trace at all. If you want to keep the trace, a log_warning on the non-error branch would do it without touching the response.
 
-3. The ip guard trusts the name. An anonymous row is recognised by name == ip, so an account that registers under a name that looks like an ip could still be identified by ip. Signup does not forbid such a name today. The alternative — the profile — is not available that early, as the 500 showed.
-
-4. test_mappers::formula_url() still emits the generic url_var::TYPE while the form posts fy. It only builds render urls, and the word does the same, so it is consistent within that file — but it no longer matches the mapper.
+3. test_mappers::formula_url() still emits the generic url_var::TYPE while the form posts fy. It only builds render urls, and the word does the same, so it is consistent within that file — but it no longer matches the mapper.
 
 Nice to have
 
@@ -2199,34 +2188,6 @@ if done remove this prompt from pending.md
 
 **full test run: /test/test.php**
 
-## expected errors of the next test.php run
-
-The write section of `test.php` is not expected to run without errors yet. Open after the last fixes:
-
-1. **Formula write flow not run yet:** the `assert_write_named` call of `formula_write_tests.php` is switched on
-   again after a long time with the included `formula_filled_add`. The flow deletes the formula as `usr2`, then as
-   `usr1`, re-adds it and deletes it again; a formula delete also removes the formula word, its links and
-   elements, so follow-up errors are expected there, e.g. a formula word that survives or a name in use from the
-   word of the previous add.
-2. **View write flow after the include fix:** the exclude check of `view_write_tests.php` should pass with the
-   included `view_filled_add`, but the later steps of `assert_write_named` for views (ownership transfer, all
-   delete, re-add) have never been reached before.
-3. **Cleanups unconfirmed:** `cleanup_without_created` and the remembered rows of `create_test_db_entries` in
-   `check_cleanup` are not confirmed by a full run; the remembered ids also skip a real leftover that existed
-   before the create, so such a leftover is not reported.
-4. **Timeout of 182 seconds:** only made measurable, the cause is unknown.
-5. **Final cleanup order:** words hidden by a cleanup may block the delete of the rows that use them.
-6. **Delete rules not implemented:** see the delete rules of `docs/llm/delete.md` at the end of this file.
-7. **`exclude_exe` guard:** returns ok when the object is already excluded for the user; reasonable, but it
-   also hid the excluded standard row of the view until the log check caught it.
-
-The next step is a `test_part.php` run with the active word, triple, value, formula, job and view write tests
-and to fix what it reports, starting with the formula write flow.
-
-**next prompt**
-
-**full test run with re-pin: first /test/reset_db.php, then at least twice /test/test.php**
-
 **Prompt:** the pinned ids of the production and user acceptance test environment (size L; about 180 files use a
 pinned id const, so split the replacement by class). One agent: "pinned ids per environment".
 
@@ -2264,7 +2225,7 @@ The hits are a rough grep count of `src/main/php` on 2026-11-10, not the result 
 
 | # | rule | check | hits |
 |---|---|---|---|
-| 1 | pre-commit: the auto update switches are off | `AUTO_UPDATE_TEST_FILES`, `AUTO_UPDATE_HTML` and `AUTO_RE_PIN_OBJECT_ID` are `false` in `test/php/const/files.php` | 1 |
+| 1 | pre-commit: the auto update switches are off | `AUTO_UPDATE_TEST_FILES` and `AUTO_RE_PIN_OBJECT_ID` are `false` in `src/test/php/const/files.php` | 1 |
 | 2 | a condition uses `and` / `or` | `&&` or `\|\|` outside a string and a comment | 36 |
 | 3 | a `Throwable` never travels | no `@throws` in a docblock | 4 |
 | 4 | a spread const names its class | no `...self::` | 6 |

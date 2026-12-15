@@ -2040,6 +2040,8 @@ class sql_creator
                     $log = $val->log_named_id_object();
                 } elseif ($class == group::class) {
                     $log = $val->log_object($msg);
+                    // e.g. the German name of a group, also in changes_norm and changes_big
+                    $log->language_id = $this->log_language();
                 } else {
                     // select the log table with the same parameters as the data table (see
                     // sql_func_log_value), because the change log class of a value already

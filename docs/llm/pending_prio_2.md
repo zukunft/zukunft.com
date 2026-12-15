@@ -64,10 +64,10 @@ the open points of `docs/llm/log/2026-12-12_language_select_link.md`:
   (`docs/llm/frontend.md`) and without the paging that the description of its component asks for; since the 29
   languages of Wikipedia with at least 50 million speakers and the 111 languages of Europe (log
   `2026-12-12_more_languages.md`) the 148 languages of the database are more than the 20 of the more version, and
-  even in three columns about 50 lines, which no longer fit on one screen
+  even in seven columns about 22 lines
 - `ui_select::list_select` has no caller since the component type `SELECT_LIST` shows the list of links; removing it
   is the decision of the developer
-- show the languages in up to 5 columns and allow to sort the languages by default by the number of speakers, but
+- allow to sort the languages (shown in up to seven columns since 2026-12-14) by default by the number of speakers, but
   alternatively alphabetically or grouped by region; now the list is sorted by the id, which follows the number of
   speakers only from the id 9 on, e.g. German (id 3, 120 million) is before Hindi (id 9, 611 million)
 
@@ -759,8 +759,9 @@ the import files of `src/main/resources/messages` get their translations in de, 
   `docs/llm/log/2026-12-14_data_translation_T8.md`), 28 of them in `accounting.json` e.g. "goodwill", "retained
   earnings" and "net income", which therefore stay English too; the words of a concept name that the main data has
   translated already can take the translation of the main data
-- the descriptions of the values (about 3,800), because a value has no `translations` in the json and its user table
-  has no language; a translated value description needs the language in the key of the user value tables
+- the descriptions of the values (about 3,800): now the task "the descriptions of the values in every language" of
+  `docs/llm/pending.md`, because a value description is the description of its group, whose user table has the
+  language in its key already
 
 ### the keywords that a script finds by their English name
 
@@ -1187,6 +1188,78 @@ another name (log `docs/llm/log/2026-12-14_data_translation_T7.md`):
   "cuota de dependencia", "desembolso cautivo", "gasto influido", "daño decisional"; zh "受影响支出", "捕捉份额",
   "隐性份额", "价值流失份额", "工作年限"; ar "الحصة المرصودة", "المخصص خطأً", "الدخل مدى الحياة"
 
+### English texts and objects of wave T8 that the translation found wrong
+
+found by the agents of wave T8 and translated as written (log `docs/llm/log/2026-12-14_data_translation_T8.md`):
+- one object with two meanings: the word "cell" has its home in `calculator_keywords.json` (the spreadsheet keyword,
+  "cell" in every language), so the biological cell of `biology.json` and `chemistry.json` is the same object and its
+  biology description is never translated; the word "B" of `math.json` has only the description "evidence grade B:
+  mixed evidence" of `start_page/theses_complex_simple.json`; the word "post" has the description "after the primary
+  analysis" of "post hoc", is the prefix of "post-traumatic" and the forum post of `forum_outreach_estimate.json`
+  and `forum_reaction_estimate.json` (translated as the prefix); the word "field" of `physics.json` has the
+  description "magnetic field strength of the MRI scanner"; the word "z" of `math.json` is the "z stereotactic
+  coordinate" of brain imaging
+- two objects of one concept: "mortality rate" (`sociology.json`) and "death rate" (`biology.json`) both have the
+  wikidata Q58702; "insolation" (`meteorology.json`) has the description and the ref of "solar irradiance"; "energy
+  stored in capacitor" (`physics.json`) and "energy stored in a capacitor" (`engineering.json`) are the same formula
+  with the same description; "tensile strength" and "ultimate strength" (`engineering.json`) have the same refs
+- 138 triples of the base data have an explicit name that repeats from, verb and to (accounting 88, physics 44,
+  meteorology 3, geology 2, math 1, e.g. "accounting is part of social science"), against the rule to omit such a
+  name; the agents translated these names (e.g. de "Rechnungswesen ist Teil der Sozialwissenschaft"); without the
+  explicit name the name of each language is generated, so removing it removes its translated names too
+- a name that does not fit its object: "Bohr radius energy levels" (`physics.json`) gives the energy levels of the
+  Bohr model; "sine integral", "cosine integral" and "exponential integral" (`math.json`) are the English names of
+  the special functions Si, Ci and Ei, while the formulas are the antiderivatives of sin, cos and e^x (translated by
+  their meaning); "Bernoulli's equation" describes Bernoulli's principle (also its ref); "deBroglie" has no space;
+  "El Nino-Southern Oscillation" has no tilde
+- a description that is wrong: "Pareto efficiency" misses "someone better off without making anyone worse off";
+  "gross national product" adds the "factor incomes earned by foreign residents" (earned by the residents abroad);
+  "definition of velocity" "the distance covered per unit of time" is speed; "definition of moment magnitude" calls
+  the seismic moment "the energy released"; "voltage from electric potential" treats voltage as the potential; the
+  "factor of safety" triple divides by the load, its formula by the stress; "standard atmospheric pressure"
+  describes the standard sea-level conditions; "extended family" defines a joint family; "drive" and
+  "modernization" describe drive theory and modernization theory (their refs); "quadratic" defines the quadratic
+  equation, "exponent" the exponentiation, "intercept" a regression line; "perfect square" has the ref Square_number
+  while its formula is the square of a binomial; "microorganism" counts a virus; "unconformity" "distorted sediment
+  deposition"; "materials engineering" has the refs of materials science (Q228736); "birth rate", "death rate" and
+  "population growth rate" are part of physiology; "petty cash" has the description "proxy."; "accounting period",
+  "matching principle" and "revenue recognition" are only "accounting method."
+- a formula whose parts disagree: "definition of mean" (`math.json`) has the assigned word "x"; the latex of
+  "Doppler effect sound" uses other symbols than its expression and text; "average velocity from endpoints" calls
+  the final velocity "v_1", the latex "v"
+- spelling and grammar: "vapor pressure" "exterted"; "unconscious mind" "conciousness"; "convergent boundary" "two
+  tectonic plate"; "cell nucleus" and "mitochondrion" "the cell genetic material" (cell's); "viscosity" "a fluid
+  resistance"; "overhead" "vital to to"; "double-entry bookkeeping" "based of"; "thunderstorm" "often produce";
+  "gender" "which distinguish"; "signal detection theory" "analyzed"; "id" "psychologist concepts"; "consumer price
+  index" "indicates tracking"; "behavioral economics" "discipline of economy"; "social fact" "Emile"; "vapor" and
+  "vapour" mixed; thin descriptions e.g. "wind speed" "measure.", "solvency" "financial term", "cementation" "term in
+  geology"
+
+### names of the translation of wave T8 to review
+
+doubtful names of wave T8 for a native speaker (log `docs/llm/log/2026-12-14_data_translation_T8.md`):
+- textbook terms instead of the literal word: "permutations" de "Variationen", it "disposizioni", es "variaciones";
+  "management accounting" de "Controlling"; "abnormal psychology" de "Psychopathologie"; "Hardy-Weinberg principle"
+  de "Hardy-Weinberg-Gleichgewicht", zh "哈迪-温伯格定律"; "Gibbs free energy" fr "enthalpie libre"; "economic
+  geology" de "Lagerstättenkunde"
+- a weaker word because the usual one is taken: "partial" de "teilweise" (de "partiell" is the verb "by parts");
+  "reaction" ar "رد فعل"; "tau" de "Kreiskonstante Tau"; "perimeter" de "Umfang einer Figur"; "altitude" de "Höhe
+  (Geodäsie)"; "big" de "groß (Big Five)"; "mortality rate" it "indice di mortalità", zh "人口死亡率", ar "نسبة
+  الوفيات"; "death rate" zh "死亡率（种群）", ar "معدل الوفاة"; "web" zh "网（交织）"; "magnification" es "aumento
+  (óptica)"; "kinetic" ar "حركي (فيزياء)" (kinematic is physics too); the names with a bracket of "consciousness",
+  "movement", "network", "social capital", "thought" and "stream"
+- single terms: de "Normalform der Geradengleichung" (Hesse), "Faktura", "Lager", "Träger", "Fluss" (flux), "im
+  Querschnitt", "transformierend", "Glaube" (belief); fr "aire du disque", "grandissement (formule)", "conseil
+  psychologique"; es "cercha", "prueba ácida"; zh "圆周长公式", "复利计息", "根本", "tau", "碱" (alkali), "后" (post),
+  "放射性测定的", "天气尺度的", "压高公式", the adjectives with 的; ar "صيغة محيط الدائرة", "عامد", "قصافة", "جساءة",
+  "مطيلية", "جملون", "جائز كابولي", "بحر (إنشاءات)", "جاذب مركزي", "استطباق", "ويبر" (as units.json) or "فيبر", the
+  layers of the atmosphere ("تروبوسفير" …)
+- names of earlier files that block the standard term of a science: "supply" has de "Lieferung", it
+  "approvvigionamento", fr "approvisionnement", es "suministro" (economics: Angebot, offerta, offre, oferta);
+  "marginal" zh "边缘" (economics 边际); "earnings elasticity" de "Einkommenselastizität" (income elasticity); "tax
+  multiplier" es "multiplicador fiscal" (fiscal multiplier); "base currency" zh "基础货币" (monetary base); "dividend"
+  zh "红利" (accounting 股利); "awareness" holds the plain terms of consciousness; "energy" zh "能源" (physics 能量)
+
 ### a placeholder of a text names its phrase in the language of the text
 
 the page fills `{result:<phrase>:<decimals>}` and `{source:<name>}` of a description with the phrase or source that
@@ -1527,17 +1600,29 @@ footer of every start page.
 ## the Arabic pages are written left to right
 
 `ar.yaml` exists since 2026-12-10 (log `docs/llm/log/2026-12-09_four_ui_languages.md`), so the test run writes
-`index_ar.html`, and `view.php?l=ar` shows the Arabic texts, but no page sets `dir="rtl"`: the html tag gets only
+`index_ar.html`, and `view.php?q=ar` shows the Arabic texts, but no page sets `dir="rtl"`: the html tag gets only
 `lang="ar"` (`html_base::lang` and `page_lan`), so the Arabic texts are aligned and ordered left to right. A
 fix sets the direction of the html tag for a right-to-left language (e.g. a list of the code ids or a field of
 `languages.csv`) and checks the css of the menus, the tables and the forms for a left or right that must swap.
+
+## the change log of a user keeps the hash of the password and of the activation key
+
+A secret is never shown or written to a log (developer, 2026-12-14), but the save of a user writes the bcrypt hash of
+the password and the sha256 hash of the activation key as the old and new value into `changes`
+(`user::db_fields_changed`, the change fields `password` and `activation_key` of `change_fields.csv`, whose
+description already says that only the time of a password change should be logged), and `api/changeLogList` names
+the change log public; the url and post arrays are masked since 2026-12-14 (`url_var::without_secrets`). The fix logs
+the change of these two fields without the value, e.g. the field id with an empty value, which changes the sql
+functions of the user save and their fixtures in `src/test/resources/db/user/`; a pod that has already created the
+old sql functions keeps them until they are recreated, so the upgrade must drop them, and the existing hashes in
+`changes` are removed by a logged cleanup or kept, which the developer decides.
 
 ## the English title of the confirm forms of a change and a delete
 
 `en.yaml` has "Confirm adding" for `form_title_confirm_add`, `form_title_confirm_edit` and `form_title_confirm_del`,
 so the confirm form of a change or a delete says "Confirm adding"; `de.yaml` has "Änderung bestätigen" and "Löschen
-bestätigen", and the new `it.yaml`, `fr.yaml`, `es.yaml` and `zh.yaml` follow the German (found by the translation
-agents, 2026-12-09). The fix is e.g. "Confirm the change" and "Confirm the deletion" with a ui test that the confirm
+bestätigen", and the new `it.yaml`, `fr.yaml`, `es.yaml`, `zh.yaml` and `ar.yaml` follow the German (found by the
+translation agents, 2026-12-09). The fix is e.g. "Confirm the change" and "Confirm the deletion" with a ui test that the confirm
 form of a delete does not say "adding", and it changes the English html snapshots of these forms.
 
 ## the verb "is" without the gender of the target

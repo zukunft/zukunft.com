@@ -497,9 +497,10 @@ class url_var
     const string ROW_DIGITS = '0123456789';
 
     // the url vars that carry a secret (the unhashed password typed on the login / signup / activate
-    // form and the activation key, which alone confirms the email and sets a new password)
-    // and must never be written to a log or reflected in a page; used to redact the post array
-    // before it is logged in http/view.php (see without_secrets)
+    // form, the activation key, which alone confirms the email and sets a new password, and the session
+    // token of a form, which alone allows to send a form in the name of the user)
+    // and must never be written to a log or reflected in a page; used to redact the url and post array
+    // before it is logged or named in a message (see without_secrets)
     const array SECRET_VARS = [
         self::USER_PASSWORD,
         self::USER_PASSWORD_HUMAN,
@@ -507,6 +508,7 @@ class url_var
         self::USER_PASSWORD_RETYPE_HUMAN,
         self::POST_KEY,
         self::POST_KEY_HUMAN,
+        self::SESSION_TOKEN,
     ];
 
     // the placeholder shown instead of a secret value in a redacted url / post array
@@ -1486,10 +1488,10 @@ class url_var
     }
 
     /**
-     * a copy of the given url / post array with every secret value (the unhashed password) masked,
-     * so the array can be logged or shown without leaking the plain password (see http/view.php)
+     * a copy of the given url / post array with every secret value (e.g. the unhashed password) masked,
+     * so the array can be logged or shown without leaking a secret (see http/view.php)
      *
-     * @param array $url_array the raw url / post array possibly carrying a plain password
+     * @param array $url_array the raw url / post array possibly carrying a secret
      * @return array a copy with every SECRET_VARS value replaced by SECRET_MASK
      */
     static function without_secrets(array $url_array): array

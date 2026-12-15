@@ -231,7 +231,8 @@ r     * unless it is being deleted or excluded (soft-deleted) which does not nee
             }
             if (!array_key_exists(url_var::NAME_GIVEN, $url_array)
                 and !array_key_exists(url_var::ID, $url_array)) {
-                log_warning('Mandatory field name missing in form array ' . json_encode($url_array));
+                $url_txt = json_encode(url_var::without_secrets($url_array));
+                log_warning('Mandatory field name missing in form array ' . $url_txt);
             }
         }
         if (array_key_exists(url_var::DESCRIPTION, $url_array)) {

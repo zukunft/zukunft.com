@@ -882,6 +882,16 @@ class use_case_ui_tests
             $test_name = '... and not the value without the field value phrase';
             $t->assert_text_not_contains($test_name, $fields_vp, 'value="' . values::SAMPLE_INT . '"');
         }
+        // found once for all values of a field, because each search scans the request cache twice, which for every
+        // value of every field made the NPP vote page without javascript too slow for the pod
+        $test_name = 'the field value phrase of the inhabitants field is the year 2019';
+        $inh_phr = $dto_vp->phr_lst->get_by_name(word_names::INHABITANTS, $msg);
+        $field_val_phr = $list->field_value_phrases($inh_phr, $dto_vp, $msg);
+        $t->assert($test_name, array_map(fn($phr) => $phr->name(), $field_val_phr), [word_names::YEAR_2019]);
+        // negative: a phrase that is no field e.g. the page phrase Zurich has none, so that every value qualifies
+        $test_name = '... but a phrase that is no field has none';
+        $zh_phr = $dto_vp->phr_lst->get_by_name(word_names::ZH, $msg);
+        $t->assert($test_name, $list->field_value_phrases($zh_phr, $dto_vp, $msg), []);
         // negative: a page whose phrase has no field says so with the name of the component
         $test_name = 'a page without a field says so';
         $t->assert_text_contains($test_name,

@@ -4,8 +4,8 @@
             "pageid": 200,
             "ns": 0,
             "title": "Q72",
-            "lastrevid": 2582220531,
-            "modified": "2026-12-14T02:02:03Z",
+            "lastrevid": 2582772103,
+            "modified": "2026-12-15T02:39:41Z",
             "type": "item",
             "id": "Q72",
             "labels": {
@@ -44215,6 +44215,23 @@
                                 ]
                             }
                         ]
+                    }
+                ],
+                "P15079": [
+                    {
+                        "mainsnak": {
+                            "snaktype": "value",
+                            "property": "P15079",
+                            "hash": "221e2f7819956d7f2870877b8f196b1a3aafc33c",
+                            "datavalue": {
+                                "value": "412825",
+                                "type": "string"
+                            },
+                            "datatype": "external-id"
+                        },
+                        "type": "statement",
+                        "id": "Q72$61492566-E3B1-4260-B7B0-2B1979C2CD1D",
+                        "rank": "normal"
                     }
                 ]
             },

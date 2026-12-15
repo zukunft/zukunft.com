@@ -37,9 +37,12 @@ use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 include_once paths::MODEL_LOG . 'change_value.php';
 include_once paths::DB . 'sql_field_default.php';
 include_once paths::DB . 'sql_field_type.php';
+// language.php includes the change log, so the class is loaded before a change is written
+//include_once paths::MODEL_LANGUAGE . 'language.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_field_default;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_field_type;
+use Zukunft\ZukunftCom\main\php\cfg\language\language;
 
 class changes_norm extends change
 {
@@ -58,6 +61,8 @@ class changes_norm extends change
         [change::FLD_NEW_VALUE, change::FLD_NEW_VALUE_SQL_TYP, sql_field_default::NULL, '', '', ''],
         [self::FLD_OLD_ID, self::FLD_OLD_ID_NORM_SQL_TYP, sql_field_default::NULL, '', '', self::FLD_OLD_ID_COM],
         [self::FLD_NEW_ID, self::FLD_OLD_ID_NORM_SQL_TYP, sql_field_default::NULL, '', '', self::FLD_NEW_ID_COM],
+        // e.g. the German name of a group (docs/llm/log/2026-12-14_group_translation.md)
+        [language::FLD_ID, sql_field_type::INT_SMALL, sql_field_default::NULL, '', language::class, self::FLD_LANGUAGE_COM],
     );
 
     // field list to identify the database row in the table that has been changed

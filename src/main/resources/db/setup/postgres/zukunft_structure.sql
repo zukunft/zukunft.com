@@ -675,7 +675,8 @@ CREATE TABLE IF NOT EXISTS changes_norm
     old_value        text      DEFAULT NULL,
     new_value        text      DEFAULT NULL,
     old_id           char(112) DEFAULT NULL,
-    new_id           char(112) DEFAULT NULL
+    new_id           char(112) DEFAULT NULL,
+    language_id      smallint  DEFAULT NULL
 );
 
 COMMENT ON TABLE changes_norm IS 'to log all changes done by any user on the group name for values with up to 16 phrases';
@@ -686,6 +687,7 @@ COMMENT ON COLUMN changes_norm.change_action_id IS 'the crud action';
 COMMENT ON COLUMN changes_norm.row_id IS 'the prime id in the table with the change';
 COMMENT ON COLUMN changes_norm.old_id IS 'old value id';
 COMMENT ON COLUMN changes_norm.new_id IS 'new value id';
+COMMENT ON COLUMN changes_norm.language_id IS 'the language of a changed translation; null for the default language';
 
 -- --------------------------------------------------------
 
@@ -704,7 +706,8 @@ CREATE TABLE IF NOT EXISTS changes_big
     old_value        text   DEFAULT NULL,
     new_value        text   DEFAULT NULL,
     old_id           text   DEFAULT NULL,
-    new_id           text   DEFAULT NULL
+    new_id           text   DEFAULT NULL,
+    language_id      smallint DEFAULT NULL
 );
 
 COMMENT ON TABLE changes_big IS 'to log all changes done by any user on the group name for values with more than 16 phrases';
@@ -715,6 +718,7 @@ COMMENT ON COLUMN changes_big.change_action_id IS 'the crud action';
 COMMENT ON COLUMN changes_big.row_id IS 'the prime id in the table with the change';
 COMMENT ON COLUMN changes_big.old_id IS 'old value id';
 COMMENT ON COLUMN changes_big.new_id IS 'new value id';
+COMMENT ON COLUMN changes_big.language_id IS 'the language of a changed translation; null for the default language';
 
 -- --------------------------------------------------------
 
@@ -7427,7 +7431,8 @@ ALTER TABLE changes
 ALTER TABLE changes_norm
     ADD CONSTRAINT changes_norm_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id),
     ADD CONSTRAINT changes_norm_change_action_fk FOREIGN KEY (change_action_id) REFERENCES change_actions (change_action_id),
-    ADD CONSTRAINT changes_norm_change_field_fk FOREIGN KEY (change_field_id) REFERENCES change_fields (change_field_id);
+    ADD CONSTRAINT changes_norm_change_field_fk FOREIGN KEY (change_field_id) REFERENCES change_fields (change_field_id),
+    ADD CONSTRAINT changes_norm_language_fk FOREIGN KEY (language_id) REFERENCES languages (language_id);
 
 -- --------------------------------------------------------
 
@@ -7438,7 +7443,8 @@ ALTER TABLE changes_norm
 ALTER TABLE changes_big
     ADD CONSTRAINT changes_big_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id),
     ADD CONSTRAINT changes_big_change_action_fk FOREIGN KEY (change_action_id) REFERENCES change_actions (change_action_id),
-    ADD CONSTRAINT changes_big_change_field_fk FOREIGN KEY (change_field_id) REFERENCES change_fields (change_field_id);
+    ADD CONSTRAINT changes_big_change_field_fk FOREIGN KEY (change_field_id) REFERENCES change_fields (change_field_id),
+    ADD CONSTRAINT changes_big_language_fk FOREIGN KEY (language_id) REFERENCES languages (language_id);
 
 -- --------------------------------------------------------
 

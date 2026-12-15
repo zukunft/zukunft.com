@@ -34,7 +34,33 @@
           "name": "Q181487",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Wirtschaftsprüfung",
+          "description": "systematische und unabhängige Prüfung der Bücher, Konten, Dokumente und Belege einer Organisation"
+        },
+        "it": {
+          "name": "revisione contabile",
+          "description": "esame sistematico e indipendente dei libri, dei conti, dei documenti e dei giustificativi di un'organizzazione"
+        },
+        "fr": {
+          "name": "révision comptable",
+          "description": "examen systématique et indépendant des livres, des comptes, des documents et des pièces justificatives d'une organisation"
+        },
+        "es": {
+          "name": "auditoría contable",
+          "description": "examen sistemático e independiente de los libros, las cuentas, los documentos y los comprobantes de una organización"
+        },
+        "zh": {
+          "name": "审计（会计）",
+          "description": "对组织的账簿、账户、文件和凭证进行的系统而独立的审查"
+        },
+        "ar": {
+          "name": "تدقيق الحسابات",
+          "description": "فحص منهجي ومستقل لدفاتر المنظمة وحساباتها ووثائقها ومستنداتها"
+        }
+      }
     },
     {
       "name": "bookkeeping",
@@ -48,7 +74,33 @@
           "name": "Q3707847",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Buchführung",
+          "description": "Aufzeichnung und Erfassung von Geschäftsvorfällen"
+        },
+        "it": {
+          "name": "tenuta della contabilità",
+          "description": "registrazione e rilevazione delle operazioni aziendali"
+        },
+        "fr": {
+          "name": "tenue de livres",
+          "description": "enregistrement et saisie des opérations commerciales"
+        },
+        "es": {
+          "name": "teneduría de libros",
+          "description": "registro y recogida de las transacciones comerciales"
+        },
+        "zh": {
+          "name": "簿记",
+          "description": "记录和收集业务交易"
+        },
+        "ar": {
+          "name": "مسك الدفاتر",
+          "description": "تسجيل المعاملات التجارية وجمعها"
+        }
+      }
     },
     {
       "name": "accrual",
@@ -149,7 +201,33 @@
     },
     {
       "name": "write",
-      "description": "to record something in writing, e.g. to enter an amount in the books"
+      "description": "to record something in writing, e.g. to enter an amount in the books",
+      "translations": {
+        "de": {
+          "name": "schreiben",
+          "description": "etwas schriftlich festhalten, z. B. einen Betrag in die Bücher eintragen"
+        },
+        "it": {
+          "name": "scrivere",
+          "description": "registrare qualcosa per iscritto, ad es. annotare un importo nei libri contabili"
+        },
+        "fr": {
+          "name": "écrire",
+          "description": "consigner quelque chose par écrit, p. ex. inscrire un montant dans les livres"
+        },
+        "es": {
+          "name": "escribir",
+          "description": "dejar constancia de algo por escrito, p. ej. anotar un importe en los libros"
+        },
+        "zh": {
+          "name": "写",
+          "description": "以书面形式记录某事，例如将金额记入账簿"
+        },
+        "ar": {
+          "name": "كتابة",
+          "description": "تدوين شيء كتابةً، مثل قيد مبلغ في الدفاتر"
+        }
+      }
     },
     {
       "name": "off",
@@ -195,7 +273,33 @@
           "name": "Q2732056",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Geschäftsbuch",
+          "description": "Buch, in dem wirtschaftliche Transaktionen erfasst werden"
+        },
+        "it": {
+          "name": "registro contabile",
+          "description": "libro in cui si registrano le operazioni economiche"
+        },
+        "fr": {
+          "name": "registre comptable",
+          "description": "livre où sont enregistrées les opérations économiques"
+        },
+        "es": {
+          "name": "libro de contabilidad",
+          "description": "libro en el que se registran las transacciones económicas"
+        },
+        "zh": {
+          "name": "分类账",
+          "description": "登记经济交易的账簿"
+        },
+        "ar": {
+          "name": "دفتر الأستاذ",
+          "description": "دفتر تُسجَّل فيه المعاملات الاقتصادية"
+        }
+      }
     },
     {
       "name": "invoice",
@@ -209,7 +313,33 @@
           "name": "Q190581",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Faktura",
+          "description": "Handelsdokument, das ein Verkäufer einem Käufer zu einem Verkauf ausstellt und das die Produkte, Mengen und vereinbarten Preise der Produkte oder Dienstleistungen angibt, die der Verkäufer dem Käufer geliefert hat"
+        },
+        "it": {
+          "name": "fattura",
+          "description": "documento commerciale emesso da un venditore a un acquirente, relativo a una vendita e indicante i prodotti, le quantità e i prezzi concordati per i prodotti o i servizi che il venditore ha fornito all'acquirente"
+        },
+        "fr": {
+          "name": "facture commerciale",
+          "description": "document commercial émis par un vendeur à un acheteur, relatif à une vente et indiquant les produits, les quantités et les prix convenus des produits ou services que le vendeur a fournis à l'acheteur"
+        },
+        "es": {
+          "name": "factura comercial",
+          "description": "documento comercial emitido por un vendedor a un comprador, relativo a una venta y que indica los productos, las cantidades y los precios acordados de los productos o servicios que el vendedor ha prestado al comprador"
+        },
+        "zh": {
+          "name": "发票",
+          "description": "卖方开给买方的与一笔销售交易相关的商业单据，列明卖方向买方提供的产品或服务的品名、数量和约定价格"
+        },
+        "ar": {
+          "name": "فاتورة تجارية",
+          "description": "مستند تجاري يصدره البائع للمشتري يتعلق بعملية بيع، ويبين المنتجات والكميات والأسعار المتفق عليها للمنتجات أو الخدمات التي قدمها البائع للمشتري"
+        }
+      }
     },
     {
       "name": "overhead",
@@ -223,7 +353,33 @@
           "name": "Q2334952",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Gemeinkosten",
+          "description": "laufende Betriebsausgaben, die nicht direkt Gewinn erzeugen, aber für die Gewinnerzielung unerlässlich sind"
+        },
+        "it": {
+          "name": "spese generali",
+          "description": "spese operative correnti che non generano direttamente profitti, ma sono indispensabili per realizzarli"
+        },
+        "fr": {
+          "name": "frais généraux",
+          "description": "dépenses d'exploitation courantes qui ne génèrent pas directement de bénéfices, mais qui sont indispensables à leur réalisation"
+        },
+        "es": {
+          "name": "gastos generales",
+          "description": "gastos operativos corrientes que no generan beneficios directamente, pero que son vitales para obtenerlos"
+        },
+        "zh": {
+          "name": "间接费用",
+          "description": "不直接产生利润、但对获利至关重要的持续经营费用"
+        },
+        "ar": {
+          "name": "التكاليف غير المباشرة",
+          "description": "مصروفات تشغيلية جارية لا تحقق أرباحاً مباشرة، لكنها ضرورية لتحقيق الربح"
+        }
+      }
     },
     {
       "name": "payroll",
@@ -251,7 +407,33 @@
           "name": "Q1137437",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Solvenz",
+          "description": "Finanzbegriff"
+        },
+        "it": {
+          "name": "solvibilità",
+          "description": "termine finanziario"
+        },
+        "fr": {
+          "name": "solvabilité",
+          "description": "terme financier"
+        },
+        "es": {
+          "name": "solvencia",
+          "description": "término financiero"
+        },
+        "zh": {
+          "name": "偿付能力",
+          "description": "金融术语"
+        },
+        "ar": {
+          "name": "ملاءة مالية",
+          "description": "مصطلح مالي"
+        }
+      }
     },
     {
       "name": "leverage",
@@ -292,7 +474,33 @@
           "name": "Q157165",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Gläubiger",
+          "description": "Person oder Organisation, die einen Anspruch auf eine Leistung hat"
+        },
+        "it": {
+          "name": "creditore",
+          "description": "persona o organizzazione che ha diritto a una prestazione"
+        },
+        "fr": {
+          "name": "créancier",
+          "description": "personne ou organisation qui a droit à une prestation"
+        },
+        "es": {
+          "name": "acreedor",
+          "description": "persona u organización que tiene derecho a una prestación"
+        },
+        "zh": {
+          "name": "债权人",
+          "description": "有权获得某项给付的个人或组织"
+        },
+        "ar": {
+          "name": "دائن",
+          "description": "شخص أو منظمة له حق في منفعة"
+        }
+      }
     },
     {
       "name": "debtor",
@@ -306,7 +514,33 @@
           "name": "Q157470",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Schuldner",
+          "description": "natürliche oder juristische Person, die ein Schuldverhältnis eingeht; Einheit, die einer anderen Einheit etwas schuldet"
+        },
+        "it": {
+          "name": "debitore",
+          "description": "persona fisica o giuridica che entra in un rapporto di debito; entità che ha un debito verso un'altra entità"
+        },
+        "fr": {
+          "name": "débiteur",
+          "description": "personne physique ou morale qui entre dans une relation de dette ; entité qui doit une dette à une autre entité"
+        },
+        "es": {
+          "name": "deudor",
+          "description": "persona física o jurídica que contrae una relación de deuda; entidad que debe una deuda a otra entidad"
+        },
+        "zh": {
+          "name": "债务人",
+          "description": "建立债务关系的自然人或法人；欠另一实体债务的实体"
+        },
+        "ar": {
+          "name": "مدين",
+          "description": "شخص طبيعي أو اعتباري يدخل في علاقة دين؛ كيان مدين بدين لكيان آخر"
+        }
+      }
     },
     {
       "name": "shareholder",
@@ -320,7 +554,33 @@
           "name": "Q381136",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Aktionär",
+          "description": "Person oder Organisation, die über Aktien einen Teil einer Kapitalgesellschaft besitzt"
+        },
+        "it": {
+          "name": "azionista",
+          "description": "persona o organizzazione che possiede una parte di una società attraverso le azioni del suo capitale"
+        },
+        "fr": {
+          "name": "actionnaire",
+          "description": "personne ou organisation qui possède une partie d'une société par la détention de ses actions"
+        },
+        "es": {
+          "name": "accionista",
+          "description": "persona u organización que posee parte de una sociedad mediante acciones de su capital"
+        },
+        "zh": {
+          "name": "股东",
+          "description": "通过持有公司股票而拥有公司一部分的个人或组织"
+        },
+        "ar": {
+          "name": "مساهم",
+          "description": "فرد أو منظمة يملك جزءاً من شركة من خلال أسهمها"
+        }
+      }
     },
     {
       "name": "asset"
@@ -390,7 +650,27 @@
       "name": "basis"
     },
     {
-      "name": "matching"
+      "name": "matching",
+      "translations": {
+        "de": {
+          "name": "Zuordnung"
+        },
+        "it": {
+          "name": "abbinamento"
+        },
+        "fr": {
+          "name": "rattachement"
+        },
+        "es": {
+          "name": "emparejamiento"
+        },
+        "zh": {
+          "name": "配比"
+        },
+        "ar": {
+          "name": "مقابلة"
+        }
+      }
     },
     {
       "name": "principle"
@@ -399,10 +679,50 @@
       "name": "recognition"
     },
     {
-      "name": "going"
+      "name": "going",
+      "translations": {
+        "de": {
+          "name": "laufend"
+        },
+        "it": {
+          "name": "in funzionamento"
+        },
+        "fr": {
+          "name": "en activité"
+        },
+        "es": {
+          "name": "en marcha"
+        },
+        "zh": {
+          "name": "持续"
+        },
+        "ar": {
+          "name": "مستمر"
+        }
+      }
     },
     {
-      "name": "concern"
+      "name": "concern",
+      "translations": {
+        "de": {
+          "name": "Betrieb"
+        },
+        "it": {
+          "name": "complesso aziendale"
+        },
+        "fr": {
+          "name": "affaire"
+        },
+        "es": {
+          "name": "establecimiento"
+        },
+        "zh": {
+          "name": "经营实体"
+        },
+        "ar": {
+          "name": "منشأة تجارية"
+        }
+      }
     },
     {
       "name": "period"
@@ -471,13 +791,53 @@
       "name": "accumulated"
     },
     {
-      "name": "salvage"
+      "name": "salvage",
+      "translations": {
+        "de": {
+          "name": "Restverwertung"
+        },
+        "it": {
+          "name": "salvataggio"
+        },
+        "fr": {
+          "name": "récupération"
+        },
+        "es": {
+          "name": "salvamento"
+        },
+        "zh": {
+          "name": "残余"
+        },
+        "ar": {
+          "name": "خردة"
+        }
+      }
     },
     {
       "name": "deferred"
     },
     {
-      "name": "bad"
+      "name": "bad",
+      "translations": {
+        "de": {
+          "name": "schlecht"
+        },
+        "it": {
+          "name": "cattivo"
+        },
+        "fr": {
+          "name": "mauvais"
+        },
+        "es": {
+          "name": "malo"
+        },
+        "zh": {
+          "name": "坏"
+        },
+        "ar": {
+          "name": "سيئ"
+        }
+      }
     },
     {
       "name": "expenditure"
@@ -486,10 +846,50 @@
       "name": "accrued"
     },
     {
-      "name": "historical"
+      "name": "historical",
+      "translations": {
+        "de": {
+          "name": "historisch"
+        },
+        "it": {
+          "name": "storico"
+        },
+        "fr": {
+          "name": "historique"
+        },
+        "es": {
+          "name": "histórico"
+        },
+        "zh": {
+          "name": "历史的"
+        },
+        "ar": {
+          "name": "تاريخي"
+        }
+      }
     },
     {
-      "name": "tangible"
+      "name": "tangible",
+      "translations": {
+        "de": {
+          "name": "materiell"
+        },
+        "it": {
+          "name": "tangibile"
+        },
+        "fr": {
+          "name": "corporel"
+        },
+        "es": {
+          "name": "tangible"
+        },
+        "zh": {
+          "name": "有形"
+        },
+        "ar": {
+          "name": "ملموس"
+        }
+      }
     },
     {
       "name": "property"
@@ -505,13 +905,53 @@
       "name": "journal"
     },
     {
-      "name": "entry"
+      "name": "entry",
+      "translations": {
+        "de": {
+          "name": "Buchung"
+        },
+        "it": {
+          "name": "scrittura"
+        },
+        "fr": {
+          "name": "écriture"
+        },
+        "es": {
+          "name": "asiento"
+        },
+        "zh": {
+          "name": "分录"
+        },
+        "ar": {
+          "name": "قيد"
+        }
+      }
     },
     {
       "name": "double"
     },
     {
-      "name": "debits"
+      "name": "debits",
+      "translations": {
+        "de": {
+          "name": "Sollbuchungen"
+        },
+        "it": {
+          "name": "addebiti"
+        },
+        "fr": {
+          "name": "débits"
+        },
+        "es": {
+          "name": "débitos"
+        },
+        "zh": {
+          "name": "借方"
+        },
+        "ar": {
+          "name": "قيود مدينة"
+        }
+      }
     },
     {
       "name": "credits"
@@ -526,7 +966,27 @@
       "name": "transaction"
     },
     {
-      "name": "petty"
+      "name": "petty",
+      "translations": {
+        "de": {
+          "name": "geringfügig"
+        },
+        "it": {
+          "name": "spicciolo"
+        },
+        "fr": {
+          "name": "minime"
+        },
+        "es": {
+          "name": "menor"
+        },
+        "zh": {
+          "name": "小额"
+        },
+        "ar": {
+          "name": "نثري"
+        }
+      }
     },
     {
       "name": "bank"
@@ -544,16 +1004,76 @@
       "name": "ratio"
     },
     {
-      "name": "quick"
+      "name": "quick",
+      "translations": {
+        "de": {
+          "name": "schnell"
+        },
+        "it": {
+          "name": "rapido"
+        },
+        "fr": {
+          "name": "rapide"
+        },
+        "es": {
+          "name": "rápido"
+        },
+        "zh": {
+          "name": "快速"
+        },
+        "ar": {
+          "name": "سريع"
+        }
+      }
     },
     {
-      "name": "liquidity"
+      "name": "liquidity",
+      "translations": {
+        "de": {
+          "name": "Liquidität"
+        },
+        "it": {
+          "name": "liquidità"
+        },
+        "fr": {
+          "name": "liquidité"
+        },
+        "es": {
+          "name": "liquidez"
+        },
+        "zh": {
+          "name": "流动性（金融）"
+        },
+        "ar": {
+          "name": "سيولة"
+        }
+      }
     },
     {
       "name": "turnover"
     },
     {
-      "name": "center"
+      "name": "center",
+      "translations": {
+        "de": {
+          "name": "Zentrum"
+        },
+        "it": {
+          "name": "centro (contabilità)"
+        },
+        "fr": {
+          "name": "centre (comptabilité)"
+        },
+        "es": {
+          "name": "centro (contabilidad)"
+        },
+        "zh": {
+          "name": "中心（会计）"
+        },
+        "ar": {
+          "name": "مركز (محاسبة)"
+        }
+      }
     },
     {
       "name": "internal"
@@ -577,10 +1097,50 @@
       "name": "audit"
     },
     {
-      "name": "FIFO"
+      "name": "FIFO",
+      "translations": {
+        "de": {
+          "name": "FIFO"
+        },
+        "it": {
+          "name": "FIFO"
+        },
+        "fr": {
+          "name": "FIFO"
+        },
+        "es": {
+          "name": "FIFO"
+        },
+        "zh": {
+          "name": "FIFO"
+        },
+        "ar": {
+          "name": "FIFO"
+        }
+      }
     },
     {
-      "name": "LIFO"
+      "name": "LIFO",
+      "translations": {
+        "de": {
+          "name": "LIFO"
+        },
+        "it": {
+          "name": "LIFO"
+        },
+        "fr": {
+          "name": "LIFO"
+        },
+        "es": {
+          "name": "LIFO"
+        },
+        "zh": {
+          "name": "LIFO"
+        },
+        "ar": {
+          "name": "LIFO"
+        }
+      }
     },
     {
       "name": "social"
@@ -592,7 +1152,27 @@
       "name": "variable"
     },
     {
-      "name": "useful"
+      "name": "useful",
+      "translations": {
+        "de": {
+          "name": "nützlich"
+        },
+        "it": {
+          "name": "utile"
+        },
+        "fr": {
+          "name": "utile"
+        },
+        "es": {
+          "name": "útil"
+        },
+        "zh": {
+          "name": "有用"
+        },
+        "ar": {
+          "name": "مفيد"
+        }
+      }
     },
     {
       "name": "life"
@@ -604,7 +1184,27 @@
       "name": "shares"
     },
     {
-      "name": "beginning"
+      "name": "beginning",
+      "translations": {
+        "de": {
+          "name": "Beginn"
+        },
+        "it": {
+          "name": "inizio"
+        },
+        "fr": {
+          "name": "début"
+        },
+        "es": {
+          "name": "inicio"
+        },
+        "zh": {
+          "name": "开始"
+        },
+        "ar": {
+          "name": "بداية"
+        }
+      }
     },
     {
       "name": "commercial"
@@ -628,28 +1228,132 @@
       "from": "accounting",
       "verb": "kind of",
       "to": "financial",
-      "description": "field of accounting concerned with the summary, analysis and reporting of financial transactions related to a business. see Wikipedia: Financial accounting (Q949180)"
+      "description": "field of accounting concerned with the summary, analysis and reporting of financial transactions related to a business. see Wikipedia: Financial accounting (Q949180)",
+      "translations": {
+        "de": {
+          "name": "Finanzbuchhaltung",
+          "description": "Gebiet des Rechnungswesens, das sich mit der Zusammenfassung, Analyse und Berichterstattung der Finanztransaktionen eines Unternehmens befasst. siehe Wikipedia: Financial accounting (Q949180)"
+        },
+        "it": {
+          "name": "contabilità generale",
+          "description": "ambito della contabilità che si occupa della sintesi, dell'analisi e della rendicontazione delle operazioni finanziarie di un'impresa. vedi Wikipedia: Financial accounting (Q949180)"
+        },
+        "fr": {
+          "name": "comptabilité financière",
+          "description": "domaine de la comptabilité qui traite de la synthèse, de l'analyse et de la présentation des opérations financières d'une entreprise. voir Wikipedia : Financial accounting (Q949180)"
+        },
+        "es": {
+          "name": "contabilidad financiera",
+          "description": "campo de la contabilidad que se ocupa del resumen, el análisis y la presentación de las transacciones financieras de una empresa. véase Wikipedia: Financial accounting (Q949180)"
+        },
+        "zh": {
+          "name": "财务会计",
+          "description": "会计学的一个领域，涉及与企业相关的金融交易的汇总、分析和报告。参见 Wikipedia: Financial accounting (Q949180)"
+        },
+        "ar": {
+          "name": "المحاسبة المالية",
+          "description": "مجال من مجالات المحاسبة يُعنى بتلخيص المعاملات المالية المتعلقة بالمنشأة وتحليلها والإبلاغ عنها. انظر Wikipedia: Financial accounting (Q949180)"
+        }
+      }
     },
     {
       "name": "management accounting",
       "from": "accounting",
       "verb": "kind of",
       "to": "management",
-      "description": "field of business administration, part of the internal accounting system of a company. see Wikipedia: Management accounting (Q2990807)"
+      "description": "field of business administration, part of the internal accounting system of a company. see Wikipedia: Management accounting (Q2990807)",
+      "translations": {
+        "de": {
+          "name": "Controlling",
+          "description": "Gebiet der Betriebswirtschaftslehre, Teil des internen Rechnungswesens eines Unternehmens. siehe Wikipedia: Management accounting (Q2990807)"
+        },
+        "it": {
+          "name": "contabilità direzionale",
+          "description": "ambito dell'economia aziendale, parte del sistema contabile interno di un'impresa. vedi Wikipedia: Management accounting (Q2990807)"
+        },
+        "fr": {
+          "name": "comptabilité de gestion",
+          "description": "domaine de la gestion d'entreprise, partie du système comptable interne d'une entreprise. voir Wikipedia : Management accounting (Q2990807)"
+        },
+        "es": {
+          "name": "contabilidad de gestión",
+          "description": "campo de la administración de empresas, parte del sistema contable interno de una empresa. véase Wikipedia: Management accounting (Q2990807)"
+        },
+        "zh": {
+          "name": "管理会计",
+          "description": "工商管理的一个领域，是公司内部会计系统的一部分。参见 Wikipedia: Management accounting (Q2990807)"
+        },
+        "ar": {
+          "name": "المحاسبة الإدارية",
+          "description": "مجال من مجالات إدارة الأعمال، وجزء من نظام المحاسبة الداخلي للشركة. انظر Wikipedia: Management accounting (Q2990807)"
+        }
+      }
     },
     {
       "name": "cost accounting",
       "from": "accounting",
       "verb": "kind of",
       "to": "cost",
-      "description": "systematic set of procedures for recording and reporting measurements of the cost of manufacturing goods and performing services in the aggregate and in detail. see Wikipedia: Cost accounting (Q1077518)"
+      "description": "systematic set of procedures for recording and reporting measurements of the cost of manufacturing goods and performing services in the aggregate and in detail. see Wikipedia: Cost accounting (Q1077518)",
+      "translations": {
+        "de": {
+          "name": "Kosten- und Leistungsrechnung",
+          "description": "systematische Gesamtheit von Verfahren zur Erfassung und Berichterstattung von Messgrößen der Kosten für die Herstellung von Gütern und die Erbringung von Dienstleistungen, insgesamt und im Einzelnen. siehe Wikipedia: Cost accounting (Q1077518)"
+        },
+        "it": {
+          "name": "contabilità analitica",
+          "description": "insieme sistematico di procedure per registrare e riferire le misure del costo di produzione dei beni e di erogazione dei servizi, nel complesso e nel dettaglio. vedi Wikipedia: Cost accounting (Q1077518)"
+        },
+        "fr": {
+          "name": "comptabilité analytique",
+          "description": "ensemble systématique de procédures pour enregistrer et présenter les mesures du coût de fabrication des biens et de prestation des services, globalement et en détail. voir Wikipedia : Cost accounting (Q1077518)"
+        },
+        "es": {
+          "name": "contabilidad de costes",
+          "description": "conjunto sistemático de procedimientos para registrar e informar las mediciones del coste de fabricación de bienes y de prestación de servicios, en conjunto y en detalle. véase Wikipedia: Cost accounting (Q1077518)"
+        },
+        "zh": {
+          "name": "成本会计",
+          "description": "记录和报告制造产品与提供服务成本的总体及明细计量的一套系统程序。参见 Wikipedia: Cost accounting (Q1077518)"
+        },
+        "ar": {
+          "name": "محاسبة التكاليف",
+          "description": "مجموعة منهجية من الإجراءات لتسجيل قياسات تكلفة تصنيع السلع وتقديم الخدمات والإبلاغ عنها إجمالاً وتفصيلاً. انظر Wikipedia: Cost accounting (Q1077518)"
+        }
+      }
     },
     {
       "name": "forensic accounting",
       "from": "accounting",
       "verb": "kind of",
       "to": "forensic",
-      "description": "accounting of engagements from disputes or litigation which have or are expected to happen. see Wikipedia: Forensic accounting (Q2663158)"
+      "description": "accounting of engagements from disputes or litigation which have or are expected to happen. see Wikipedia: Forensic accounting (Q2663158)",
+      "translations": {
+        "de": {
+          "name": "forensische Buchhaltung",
+          "description": "Rechnungslegung für Aufträge aus Streitigkeiten oder Rechtsstreiten, die bereits eingetreten sind oder erwartet werden. siehe Wikipedia: Forensic accounting (Q2663158)"
+        },
+        "it": {
+          "name": "contabilità forense",
+          "description": "contabilità di incarichi derivanti da controversie o contenziosi già avvenuti o attesi. vedi Wikipedia: Forensic accounting (Q2663158)"
+        },
+        "fr": {
+          "name": "juricomptabilité",
+          "description": "comptabilité des missions issues de différends ou de litiges survenus ou attendus. voir Wikipedia : Forensic accounting (Q2663158)"
+        },
+        "es": {
+          "name": "contabilidad forense",
+          "description": "contabilidad de encargos derivados de disputas o litigios ocurridos o previstos. véase Wikipedia: Forensic accounting (Q2663158)"
+        },
+        "zh": {
+          "name": "法务会计",
+          "description": "针对已发生或预计发生的纠纷或诉讼所开展的会计业务。参见 Wikipedia: Forensic accounting (Q2663158)"
+        },
+        "ar": {
+          "name": "المحاسبة القضائية",
+          "description": "محاسبة المهام الناشئة عن نزاعات أو دعاوى قضائية وقعت أو يُتوقع وقوعها. انظر Wikipedia: Forensic accounting (Q2663158)"
+        }
+      }
     },
     {
       "name": "balance sheet",
@@ -663,7 +1367,33 @@
       "from": "statement",
       "verb": "of",
       "to": "income",
-      "description": "financial statement of a company: shows the company's revenues and expenses during a particular period. see Wikipedia: Income statement (Q243460)"
+      "description": "financial statement of a company: shows the company's revenues and expenses during a particular period. see Wikipedia: Income statement (Q243460)",
+      "translations": {
+        "de": {
+          "name": "Gewinn- und Verlustrechnung",
+          "description": "Teil des Jahresabschlusses eines Unternehmens: zeigt die Erlöse und Aufwendungen des Unternehmens in einem bestimmten Zeitraum. siehe Wikipedia: Income statement (Q243460)"
+        },
+        "it": {
+          "name": "conto economico",
+          "description": "prospetto di bilancio di un'impresa: mostra i ricavi e i costi dell'impresa in un determinato periodo. vedi Wikipedia: Income statement (Q243460)"
+        },
+        "fr": {
+          "name": "compte de résultat",
+          "description": "état financier d'une entreprise : montre les produits et les charges de l'entreprise au cours d'une période donnée. voir Wikipedia : Income statement (Q243460)"
+        },
+        "es": {
+          "name": "cuenta de resultados",
+          "description": "estado financiero de una empresa: muestra los ingresos y gastos de la empresa durante un periodo determinado. véase Wikipedia: Income statement (Q243460)"
+        },
+        "zh": {
+          "name": "利润表",
+          "description": "公司的财务报表：显示公司在特定期间内的收入和费用。参见 Wikipedia: Income statement (Q243460)"
+        },
+        "ar": {
+          "name": "قائمة الدخل",
+          "description": "قائمة مالية للشركة تبين إيراداتها ومصروفاتها خلال فترة معينة. انظر Wikipedia: Income statement (Q243460)"
+        }
+      }
     },
     {
       "name": "cash flow",
@@ -683,56 +1413,264 @@
       "from": "statement",
       "verb": "kind of",
       "to": "financial",
-      "description": "formal record of the financial activities and position of a business, person, or other entity. see Wikipedia: Financial statement (Q192907)"
+      "description": "formal record of the financial activities and position of a business, person, or other entity. see Wikipedia: Financial statement (Q192907)",
+      "translations": {
+        "de": {
+          "name": "Jahresabschluss",
+          "description": "formelle Aufzeichnung der finanziellen Tätigkeiten und der Lage eines Unternehmens, einer Person oder einer anderen Einheit. siehe Wikipedia: Financial statement (Q192907)"
+        },
+        "it": {
+          "name": "bilancio d'esercizio",
+          "description": "documento formale delle attività finanziarie e della situazione di un'impresa, di una persona o di un altro ente. vedi Wikipedia: Financial statement (Q192907)"
+        },
+        "fr": {
+          "name": "état financier",
+          "description": "document formel retraçant les activités financières et la situation d'une entreprise, d'une personne ou d'une autre entité. voir Wikipedia : Financial statement (Q192907)"
+        },
+        "es": {
+          "name": "estado financiero",
+          "description": "registro formal de las actividades financieras y de la situación de una empresa, una persona u otra entidad. véase Wikipedia: Financial statement (Q192907)"
+        },
+        "zh": {
+          "name": "财务报表",
+          "description": "企业、个人或其他实体的财务活动和财务状况的正式记录。参见 Wikipedia: Financial statement (Q192907)"
+        },
+        "ar": {
+          "name": "قائمة مالية",
+          "description": "سجل رسمي للأنشطة المالية والمركز المالي لمنشأة أو شخص أو كيان آخر. انظر Wikipedia: Financial statement (Q192907)"
+        }
+      }
     },
     {
       "name": "accounting equation",
       "from": "equation",
       "verb": "of",
       "to": "accounting",
-      "description": "fundamental equation of the double-entry bookkeeping model. see Wikipedia: Accounting equation (Q864368)"
+      "description": "fundamental equation of the double-entry bookkeeping model. see Wikipedia: Accounting equation (Q864368)",
+      "translations": {
+        "de": {
+          "name": "Bilanzgleichung",
+          "description": "grundlegende Gleichung des Modells der doppelten Buchführung. siehe Wikipedia: Accounting equation (Q864368)"
+        },
+        "it": {
+          "name": "equazione contabile",
+          "description": "equazione fondamentale del modello della partita doppia. vedi Wikipedia: Accounting equation (Q864368)"
+        },
+        "fr": {
+          "name": "équation comptable",
+          "description": "équation fondamentale du modèle de la comptabilité en partie double. voir Wikipedia : Accounting equation (Q864368)"
+        },
+        "es": {
+          "name": "ecuación contable",
+          "description": "ecuación fundamental del modelo de la contabilidad por partida doble. véase Wikipedia: Accounting equation (Q864368)"
+        },
+        "zh": {
+          "name": "会计恒等式",
+          "description": "复式记账模型的基本等式。参见 Wikipedia: Accounting equation (Q864368)"
+        },
+        "ar": {
+          "name": "المعادلة المحاسبية",
+          "description": "المعادلة الأساسية لنموذج القيد المزدوج. انظر Wikipedia: Accounting equation (Q864368)"
+        }
+      }
     },
     {
       "name": "basis of accounting",
       "from": "basis",
       "verb": "of",
       "to": "accounting",
-      "description": "time when financial transactions are reported. see Wikipedia: Basis of accounting (Q832927)"
+      "description": "time when financial transactions are reported. see Wikipedia: Basis of accounting (Q832927)",
+      "translations": {
+        "de": {
+          "name": "Rechnungslegungsgrundlage",
+          "description": "Zeitpunkt, zu dem Finanztransaktionen ausgewiesen werden. siehe Wikipedia: Basis of accounting (Q832927)"
+        },
+        "it": {
+          "name": "base contabile",
+          "description": "momento in cui le operazioni finanziarie vengono rilevate. vedi Wikipedia: Basis of accounting (Q832927)"
+        },
+        "fr": {
+          "name": "base de comptabilisation",
+          "description": "moment où les opérations financières sont comptabilisées. voir Wikipedia : Basis of accounting (Q832927)"
+        },
+        "es": {
+          "name": "base contable",
+          "description": "momento en que se registran las transacciones financieras. véase Wikipedia: Basis of accounting (Q832927)"
+        },
+        "zh": {
+          "name": "会计基础",
+          "description": "报告金融交易的时间。参见 Wikipedia: Basis of accounting (Q832927)"
+        },
+        "ar": {
+          "name": "أساس المحاسبة",
+          "description": "توقيت الإبلاغ عن المعاملات المالية. انظر Wikipedia: Basis of accounting (Q832927)"
+        }
+      }
     },
     {
       "name": "matching principle",
       "from": "principle",
       "verb": "of",
       "to": "matching",
-      "description": "accounting method. see Wikipedia: Matching principle (Q4388479)"
+      "description": "accounting method. see Wikipedia: Matching principle (Q4388479)",
+      "translations": {
+        "de": {
+          "name": "Prinzip der sachlichen Abgrenzung",
+          "description": "Methode des Rechnungswesens. siehe Wikipedia: Matching principle (Q4388479)"
+        },
+        "it": {
+          "name": "principio di correlazione",
+          "description": "metodo contabile. vedi Wikipedia: Matching principle (Q4388479)"
+        },
+        "fr": {
+          "name": "principe de rattachement",
+          "description": "méthode comptable. voir Wikipedia : Matching principle (Q4388479)"
+        },
+        "es": {
+          "name": "principio de correlación",
+          "description": "método contable. véase Wikipedia: Matching principle (Q4388479)"
+        },
+        "zh": {
+          "name": "配比原则",
+          "description": "会计方法。参见 Wikipedia: Matching principle (Q4388479)"
+        },
+        "ar": {
+          "name": "مبدأ المقابلة",
+          "description": "طريقة محاسبية. انظر Wikipedia: Matching principle (Q4388479)"
+        }
+      }
     },
     {
       "name": "revenue recognition",
       "from": "recognition",
       "verb": "of",
       "to": "revenue",
-      "description": "accounting method. see Wikipedia: Revenue recognition (Q2146785)"
+      "description": "accounting method. see Wikipedia: Revenue recognition (Q2146785)",
+      "translations": {
+        "de": {
+          "name": "Erlösrealisierung",
+          "description": "Methode des Rechnungswesens. siehe Wikipedia: Revenue recognition (Q2146785)"
+        },
+        "it": {
+          "name": "riconoscimento dei ricavi",
+          "description": "metodo contabile. vedi Wikipedia: Revenue recognition (Q2146785)"
+        },
+        "fr": {
+          "name": "comptabilisation des produits",
+          "description": "méthode comptable. voir Wikipedia : Revenue recognition (Q2146785)"
+        },
+        "es": {
+          "name": "reconocimiento de ingresos",
+          "description": "método contable. véase Wikipedia: Revenue recognition (Q2146785)"
+        },
+        "zh": {
+          "name": "收入确认",
+          "description": "会计方法。参见 Wikipedia: Revenue recognition (Q2146785)"
+        },
+        "ar": {
+          "name": "الاعتراف بالإيرادات",
+          "description": "طريقة محاسبية. انظر Wikipedia: Revenue recognition (Q2146785)"
+        }
+      }
     },
     {
       "name": "going concern",
       "from": "concern",
       "verb": "kind of",
       "to": "going",
-      "description": "business not under threat of substantially curtailing its operation. see Wikipedia: Going concern (Q565043)"
+      "description": "business not under threat of substantially curtailing its operation. see Wikipedia: Going concern (Q565043)",
+      "translations": {
+        "de": {
+          "name": "Unternehmensfortführung",
+          "description": "Unternehmen, dessen Geschäftstätigkeit nicht von einer wesentlichen Einschränkung bedroht ist. siehe Wikipedia: Going concern (Q565043)"
+        },
+        "it": {
+          "name": "continuità aziendale",
+          "description": "impresa la cui attività non è minacciata da un sostanziale ridimensionamento. vedi Wikipedia: Going concern (Q565043)"
+        },
+        "fr": {
+          "name": "continuité d'exploitation",
+          "description": "entreprise dont l'activité n'est pas menacée d'une réduction substantielle. voir Wikipedia : Going concern (Q565043)"
+        },
+        "es": {
+          "name": "empresa en funcionamiento",
+          "description": "empresa cuya actividad no está amenazada por una reducción sustancial. véase Wikipedia: Going concern (Q565043)"
+        },
+        "zh": {
+          "name": "持续经营",
+          "description": "未面临大幅缩减经营威胁的企业。参见 Wikipedia: Going concern (Q565043)"
+        },
+        "ar": {
+          "name": "المنشأة المستمرة",
+          "description": "منشأة لا يتهددها تقليص جوهري لعملياتها. انظر Wikipedia: Going concern (Q565043)"
+        }
+      }
     },
     {
       "name": "accounting period",
       "from": "period",
       "verb": "of",
       "to": "accounting",
-      "description": "accounting method. see Wikipedia: Accounting period (Q1754678)"
+      "description": "accounting method. see Wikipedia: Accounting period (Q1754678)",
+      "translations": {
+        "de": {
+          "name": "Rechnungsperiode",
+          "description": "Methode des Rechnungswesens. siehe Wikipedia: Accounting period (Q1754678)"
+        },
+        "it": {
+          "name": "periodo contabile",
+          "description": "metodo contabile. vedi Wikipedia: Accounting period (Q1754678)"
+        },
+        "fr": {
+          "name": "période comptable",
+          "description": "méthode comptable. voir Wikipedia : Accounting period (Q1754678)"
+        },
+        "es": {
+          "name": "periodo contable",
+          "description": "método contable. véase Wikipedia: Accounting period (Q1754678)"
+        },
+        "zh": {
+          "name": "会计期间",
+          "description": "会计方法。参见 Wikipedia: Accounting period (Q1754678)"
+        },
+        "ar": {
+          "name": "الفترة المحاسبية",
+          "description": "طريقة محاسبية. انظر Wikipedia: Accounting period (Q1754678)"
+        }
+      }
     },
     {
       "name": "fiscal year",
       "from": "year",
       "verb": "kind of",
       "to": "fiscal",
-      "description": "one-year term for government and business financial reporting. see Wikipedia: Fiscal year (Q191891)"
+      "description": "one-year term for government and business financial reporting. see Wikipedia: Fiscal year (Q191891)",
+      "translations": {
+        "de": {
+          "name": "Geschäftsjahr",
+          "description": "Zeitraum von einem Jahr für die Finanzberichterstattung von Staat und Unternehmen. siehe Wikipedia: Fiscal year (Q191891)"
+        },
+        "it": {
+          "name": "esercizio finanziario",
+          "description": "periodo di un anno per la rendicontazione finanziaria di enti pubblici e imprese. vedi Wikipedia: Fiscal year (Q191891)"
+        },
+        "fr": {
+          "name": "exercice comptable",
+          "description": "période d'un an pour l'information financière des administrations et des entreprises. voir Wikipedia : Fiscal year (Q191891)"
+        },
+        "es": {
+          "name": "ejercicio fiscal",
+          "description": "periodo de un año para la información financiera de gobiernos y empresas. véase Wikipedia: Fiscal year (Q191891)"
+        },
+        "zh": {
+          "name": "财政年度",
+          "description": "政府和企业进行财务报告的一年期间。参见 Wikipedia: Fiscal year (Q191891)"
+        },
+        "ar": {
+          "name": "السنة المالية",
+          "description": "فترة مدتها سنة واحدة لإعداد التقارير المالية للحكومات والشركات. انظر Wikipedia: Fiscal year (Q191891)"
+        }
+      }
     },
     {
       "name": "retained earnings",
@@ -777,7 +1715,33 @@
       "from": "value",
       "verb": "of",
       "to": "book",
-      "description": "in accounting, the value of an asset according to its balance sheet account balance. see Wikipedia: Book value (Q1761731)"
+      "description": "in accounting, the value of an asset according to its balance sheet account balance. see Wikipedia: Book value (Q1761731)",
+      "translations": {
+        "de": {
+          "name": "Buchwert",
+          "description": "im Rechnungswesen der Wert eines Vermögenswerts gemäß dem Saldo seines Bilanzkontos. siehe Wikipedia: Book value (Q1761731)"
+        },
+        "it": {
+          "name": "valore contabile",
+          "description": "in contabilità, il valore di un'attività secondo il saldo del suo conto di bilancio. vedi Wikipedia: Book value (Q1761731)"
+        },
+        "fr": {
+          "name": "valeur comptable",
+          "description": "en comptabilité, la valeur d'un actif selon le solde de son compte de bilan. voir Wikipedia : Book value (Q1761731)"
+        },
+        "es": {
+          "name": "valor contable",
+          "description": "en contabilidad, el valor de un activo según el saldo de su cuenta del balance. véase Wikipedia: Book value (Q1761731)"
+        },
+        "zh": {
+          "name": "账面价值",
+          "description": "会计中，资产按其资产负债表账户余额计算的价值。参见 Wikipedia: Book value (Q1761731)"
+        },
+        "ar": {
+          "name": "القيمة الدفترية",
+          "description": "في المحاسبة، قيمة الأصل وفق رصيد حسابه في الميزانية العمومية. انظر Wikipedia: Book value (Q1761731)"
+        }
+      }
     },
     {
       "name": "accounts payable",
@@ -798,35 +1762,165 @@
       "from": "asset",
       "verb": "kind of",
       "to": "fixed",
-      "description": "assets and property that cannot easily be converted into cash, like property, plant or equipment. see Wikipedia: Fixed asset (Q955421)"
+      "description": "assets and property that cannot easily be converted into cash, like property, plant or equipment. see Wikipedia: Fixed asset (Q955421)",
+      "translations": {
+        "de": {
+          "name": "Anlagevermögen",
+          "description": "Vermögenswerte und Sachgüter, die sich nicht leicht in Barmittel umwandeln lassen, wie Grundstücke, Anlagen oder Ausrüstung. siehe Wikipedia: Fixed asset (Q955421)"
+        },
+        "it": {
+          "name": "immobilizzazione",
+          "description": "attività e beni che non possono essere convertiti facilmente in liquidità, come immobili, impianti o macchinari. vedi Wikipedia: Fixed asset (Q955421)"
+        },
+        "fr": {
+          "name": "immobilisation",
+          "description": "actifs et biens qui ne peuvent pas être facilement convertis en trésorerie, comme les terrains, les installations ou les équipements. voir Wikipedia : Fixed asset (Q955421)"
+        },
+        "es": {
+          "name": "activo fijo",
+          "description": "activos y bienes que no pueden convertirse fácilmente en efectivo, como inmuebles, instalaciones o equipos. véase Wikipedia: Fixed asset (Q955421)"
+        },
+        "zh": {
+          "name": "固定资产",
+          "description": "不易变现的资产和财产，如房产、厂房或设备。参见 Wikipedia: Fixed asset (Q955421)"
+        },
+        "ar": {
+          "name": "أصل ثابت",
+          "description": "أصول وممتلكات لا يمكن تحويلها إلى نقد بسهولة، مثل العقارات والمصانع والمعدات. انظر Wikipedia: Fixed asset (Q955421)"
+        }
+      }
     },
     {
       "name": "current (accounting)",
       "from": "current",
       "verb": "must be one of",
       "to": "accounting",
-      "description": "due or expected to be settled or turned into cash within one year or one operating cycle; the accounting reading of the ambiguous word 'current', displayed as 'current' with 'accounting' shown only in the tooltip"
+      "description": "due or expected to be settled or turned into cash within one year or one operating cycle; the accounting reading of the ambiguous word 'current', displayed as 'current' with 'accounting' shown only in the tooltip",
+      "translations": {
+        "de": {
+          "name": "kurzfristig (Rechnungswesen)",
+          "description": "innerhalb eines Jahres oder eines Geschäftszyklus fällig oder voraussichtlich zu begleichen oder in Barmittel umzuwandeln; die Bedeutung des Wortes „kurzfristig“ im Rechnungswesen, angezeigt als „kurzfristig“, wobei „Rechnungswesen“ nur im Tooltip erscheint"
+        },
+        "it": {
+          "name": "corrente (contabilità)",
+          "description": "in scadenza o destinato a essere estinto o convertito in liquidità entro un anno o un ciclo operativo; il significato contabile della parola ambigua «corrente», mostrata come «corrente» con «contabilità» visibile solo nel tooltip"
+        },
+        "fr": {
+          "name": "courant (comptabilité)",
+          "description": "exigible ou destiné à être réglé ou converti en trésorerie dans un délai d'un an ou d'un cycle d'exploitation ; le sens comptable du mot ambigu « courant », affiché comme « courant » avec « comptabilité » visible seulement dans l'infobulle"
+        },
+        "es": {
+          "name": "corriente (contabilidad)",
+          "description": "que vence o se espera liquidar o convertir en efectivo en un plazo de un año o de un ciclo de explotación; el sentido contable de la palabra ambigua «corriente», mostrada como «corriente» con «contabilidad» visible solo en la información emergente"
+        },
+        "zh": {
+          "name": "流动（会计）",
+          "description": "在一年或一个营业周期内到期或预计清偿或变现的；会计中对多义词“流动”的解读，显示为“流动”，“会计”仅在提示框中显示"
+        },
+        "ar": {
+          "name": "متداول (محاسبة)",
+          "description": "مستحق أو متوقع تسويته أو تحويله إلى نقد خلال سنة واحدة أو دورة تشغيلية واحدة؛ وهو المعنى المحاسبي للكلمة الملتبسة «متداول»، ويُعرض بلفظ «متداول» مع إظهار «محاسبة» في التلميح فقط"
+        }
+      }
     },
     {
       "name": "current asset",
       "from": "asset",
       "verb": "kind of",
       "to": "current (accounting)",
-      "description": "an asset which can either be converted to cash or used to pay current liabilities within 12 months. see Wikipedia: Current asset (Q730884)"
+      "description": "an asset which can either be converted to cash or used to pay current liabilities within 12 months. see Wikipedia: Current asset (Q730884)",
+      "translations": {
+        "de": {
+          "name": "Umlaufvermögen",
+          "description": "ein Vermögenswert, der innerhalb von 12 Monaten in Barmittel umgewandelt oder zur Begleichung kurzfristiger Verbindlichkeiten verwendet werden kann. siehe Wikipedia: Current asset (Q730884)"
+        },
+        "it": {
+          "name": "attività corrente",
+          "description": "un'attività che può essere convertita in liquidità o usata per pagare le passività correnti entro 12 mesi. vedi Wikipedia: Current asset (Q730884)"
+        },
+        "fr": {
+          "name": "actif courant",
+          "description": "un actif qui peut être converti en trésorerie ou servir à payer les passifs courants dans les 12 mois. voir Wikipedia : Current asset (Q730884)"
+        },
+        "es": {
+          "name": "activo corriente",
+          "description": "un activo que puede convertirse en efectivo o usarse para pagar los pasivos corrientes en un plazo de 12 meses. véase Wikipedia: Current asset (Q730884)"
+        },
+        "zh": {
+          "name": "流动资产",
+          "description": "可在12个月内变现或用于偿还流动负债的资产。参见 Wikipedia: Current asset (Q730884)"
+        },
+        "ar": {
+          "name": "أصل متداول",
+          "description": "أصل يمكن تحويله إلى نقد أو استخدامه لسداد الالتزامات المتداولة خلال 12 شهراً. انظر Wikipedia: Current asset (Q730884)"
+        }
+      }
     },
     {
       "name": "current liability",
       "from": "liability",
       "verb": "kind of",
       "to": "current (accounting)",
-      "description": "all liabilities of the business that are to be settled in cash within the fiscal year or the operating cycle of a given firm. see Wikipedia: Current liability (Q2353682)"
+      "description": "all liabilities of the business that are to be settled in cash within the fiscal year or the operating cycle of a given firm. see Wikipedia: Current liability (Q2353682)",
+      "translations": {
+        "de": {
+          "name": "kurzfristige Verbindlichkeit",
+          "description": "alle Verbindlichkeiten des Unternehmens, die innerhalb des Geschäftsjahres oder des Geschäftszyklus eines bestimmten Unternehmens in bar zu begleichen sind. siehe Wikipedia: Current liability (Q2353682)"
+        },
+        "it": {
+          "name": "passività corrente",
+          "description": "tutte le passività dell'impresa da estinguere in denaro entro l'esercizio o il ciclo operativo di una data impresa. vedi Wikipedia: Current liability (Q2353682)"
+        },
+        "fr": {
+          "name": "passif courant",
+          "description": "ensemble des dettes de l'entreprise à régler en espèces au cours de l'exercice ou du cycle d'exploitation d'une entreprise donnée. voir Wikipedia : Current liability (Q2353682)"
+        },
+        "es": {
+          "name": "pasivo corriente",
+          "description": "todos los pasivos de la empresa que deben liquidarse en efectivo dentro del ejercicio o del ciclo de explotación de una empresa determinada. véase Wikipedia: Current liability (Q2353682)"
+        },
+        "zh": {
+          "name": "流动负债",
+          "description": "企业须在会计年度或营业周期内以现金清偿的全部负债。参见 Wikipedia: Current liability (Q2353682)"
+        },
+        "ar": {
+          "name": "التزام متداول",
+          "description": "جميع التزامات المنشأة الواجب تسويتها نقداً خلال السنة المالية أو الدورة التشغيلية لشركة معينة. انظر Wikipedia: Current liability (Q2353682)"
+        }
+      }
     },
     {
       "name": "intangible asset",
       "from": "asset",
       "verb": "kind of",
       "to": "intangible",
-      "description": "asset that lacks physical substance and usually is very hard to evaluate. see Wikipedia: Intangible asset (Q427581)"
+      "description": "asset that lacks physical substance and usually is very hard to evaluate. see Wikipedia: Intangible asset (Q427581)",
+      "translations": {
+        "de": {
+          "name": "immaterieller Vermögenswert",
+          "description": "Vermögenswert ohne physische Substanz, der meist sehr schwer zu bewerten ist. siehe Wikipedia: Intangible asset (Q427581)"
+        },
+        "it": {
+          "name": "immobilizzazione immateriale",
+          "description": "attività priva di sostanza fisica e di solito molto difficile da valutare. vedi Wikipedia: Intangible asset (Q427581)"
+        },
+        "fr": {
+          "name": "immobilisation incorporelle",
+          "description": "actif dépourvu de substance physique et généralement très difficile à évaluer. voir Wikipedia : Intangible asset (Q427581)"
+        },
+        "es": {
+          "name": "activo intangible",
+          "description": "activo que carece de sustancia física y que por lo general es muy difícil de valorar. véase Wikipedia: Intangible asset (Q427581)"
+        },
+        "zh": {
+          "name": "无形资产",
+          "description": "没有实物形态、通常很难估值的资产。参见 Wikipedia: Intangible asset (Q427581)"
+        },
+        "ar": {
+          "name": "أصل غير ملموس",
+          "description": "أصل يفتقر إلى المادة الملموسة ويصعب تقييمه عادةً. انظر Wikipedia: Intangible asset (Q427581)"
+        }
+      }
     },
     {
       "name": "net income",
@@ -853,14 +1947,60 @@
       "name": "interest and taxes",
       "from": "interest",
       "verb": "and",
-      "to": "taxes"
+      "to": "taxes",
+      "translations": {
+        "de": {
+          "name": "Zinsen und Steuern"
+        },
+        "it": {
+          "name": "interessi e imposte"
+        },
+        "fr": {
+          "name": "intérêts et impôts"
+        },
+        "es": {
+          "name": "intereses e impuestos"
+        },
+        "zh": {
+          "name": "利息和税"
+        },
+        "ar": {
+          "name": "الفوائد والضرائب"
+        }
+      }
     },
     {
       "name": "earnings before interest and taxes",
       "from": "earnings",
       "verb": "kind of",
       "to": "interest and taxes",
-      "description": "measure of a firm's profit. see Wikipedia: Earnings before interest and taxes (Q720862)"
+      "description": "measure of a firm's profit. see Wikipedia: Earnings before interest and taxes (Q720862)",
+      "translations": {
+        "de": {
+          "name": "Ergebnis vor Zinsen und Steuern",
+          "description": "Maß für den Gewinn eines Unternehmens. siehe Wikipedia: Earnings before interest and taxes (Q720862)"
+        },
+        "it": {
+          "name": "utile prima degli interessi e delle imposte",
+          "description": "misura dell'utile di un'impresa. vedi Wikipedia: Earnings before interest and taxes (Q720862)"
+        },
+        "fr": {
+          "name": "bénéfice avant intérêts et impôts",
+          "description": "mesure du bénéfice d'une entreprise. voir Wikipedia : Earnings before interest and taxes (Q720862)"
+        },
+        "es": {
+          "name": "beneficio antes de intereses e impuestos",
+          "description": "medida del beneficio de una empresa. véase Wikipedia: Earnings before interest and taxes (Q720862)"
+        },
+        "zh": {
+          "name": "息税前利润",
+          "description": "衡量企业利润的指标。参见 Wikipedia: Earnings before interest and taxes (Q720862)"
+        },
+        "ar": {
+          "name": "الأرباح قبل الفوائد والضرائب",
+          "description": "مقياس لربح الشركة. انظر Wikipedia: Earnings before interest and taxes (Q720862)"
+        }
+      }
     },
     {
       "name": "accumulated depreciation",
@@ -874,7 +2014,33 @@
       "from": "value",
       "verb": "of",
       "to": "salvage",
-      "description": "one of the constituents of a leasing calculus which describes the future value of a good in terms of absolute value. see Wikipedia: Residual value (Q754849)"
+      "description": "one of the constituents of a leasing calculus which describes the future value of a good in terms of absolute value. see Wikipedia: Residual value (Q754849)",
+      "translations": {
+        "de": {
+          "name": "Restwert",
+          "description": "einer der Bestandteile einer Leasingkalkulation, der den künftigen Wert eines Guts als absoluten Betrag beschreibt. siehe Wikipedia: Residual value (Q754849)"
+        },
+        "it": {
+          "name": "valore residuo",
+          "description": "uno degli elementi di un calcolo di leasing che descrive il valore futuro di un bene in termini assoluti. vedi Wikipedia: Residual value (Q754849)"
+        },
+        "fr": {
+          "name": "valeur résiduelle",
+          "description": "l'un des éléments d'un calcul de crédit-bail qui décrit la valeur future d'un bien en valeur absolue. voir Wikipedia : Residual value (Q754849)"
+        },
+        "es": {
+          "name": "valor residual",
+          "description": "uno de los componentes de un cálculo de arrendamiento financiero que describe el valor futuro de un bien en términos absolutos. véase Wikipedia: Residual value (Q754849)"
+        },
+        "zh": {
+          "name": "残值",
+          "description": "租赁计算的组成部分之一，以绝对值表示资产的未来价值。参见 Wikipedia: Residual value (Q754849)"
+        },
+        "ar": {
+          "name": "القيمة المتبقية",
+          "description": "أحد مكونات حساب التأجير التمويلي، يصف القيمة المستقبلية لسلعة ما بالقيمة المطلقة. انظر Wikipedia: Residual value (Q754849)"
+        }
+      }
     },
     {
       "name": "deferred income",
@@ -888,14 +2054,66 @@
       "from": "debt",
       "verb": "kind of",
       "to": "bad",
-      "description": "monetary amount owed to a creditor that is unlikely to be paid. see Wikipedia: Bad debt (Q1365583)"
+      "description": "monetary amount owed to a creditor that is unlikely to be paid. see Wikipedia: Bad debt (Q1365583)",
+      "translations": {
+        "de": {
+          "name": "uneinbringliche Forderung",
+          "description": "einem Gläubiger geschuldeter Geldbetrag, der wahrscheinlich nicht bezahlt wird. siehe Wikipedia: Bad debt (Q1365583)"
+        },
+        "it": {
+          "name": "credito inesigibile",
+          "description": "somma di denaro dovuta a un creditore che difficilmente sarà pagata. vedi Wikipedia: Bad debt (Q1365583)"
+        },
+        "fr": {
+          "name": "créance irrécouvrable",
+          "description": "montant d'argent dû à un créancier qui ne sera probablement pas payé. voir Wikipedia : Bad debt (Q1365583)"
+        },
+        "es": {
+          "name": "deuda incobrable",
+          "description": "cantidad de dinero adeudada a un acreedor que probablemente no se pagará. véase Wikipedia: Bad debt (Q1365583)"
+        },
+        "zh": {
+          "name": "坏账",
+          "description": "欠债权人的、不太可能收回的金额。参见 Wikipedia: Bad debt (Q1365583)"
+        },
+        "ar": {
+          "name": "دين معدوم",
+          "description": "مبلغ نقدي مستحق لدائن من غير المرجح أن يُسدَّد. انظر Wikipedia: Bad debt (Q1365583)"
+        }
+      }
     },
     {
       "name": "capital expenditure",
       "from": "expenditure",
       "verb": "of",
       "to": "capital",
-      "description": "costs associated with the procurement and maintenance of, and improvements to, the fixed assets of an organisation. see Wikipedia: Capital expenditure (Q302208)"
+      "description": "costs associated with the procurement and maintenance of, and improvements to, the fixed assets of an organisation. see Wikipedia: Capital expenditure (Q302208)",
+      "translations": {
+        "de": {
+          "name": "Investitionsausgaben",
+          "description": "Kosten im Zusammenhang mit der Beschaffung und Instandhaltung des Anlagevermögens einer Organisation sowie mit dessen Verbesserung. siehe Wikipedia: Capital expenditure (Q302208)"
+        },
+        "it": {
+          "name": "spese in conto capitale",
+          "description": "costi legati all'acquisizione e alla manutenzione delle immobilizzazioni di un'organizzazione e ai loro miglioramenti. vedi Wikipedia: Capital expenditure (Q302208)"
+        },
+        "fr": {
+          "name": "dépenses d'investissement",
+          "description": "coûts liés à l'acquisition et à l'entretien des immobilisations d'une organisation ainsi qu'à leur amélioration. voir Wikipedia : Capital expenditure (Q302208)"
+        },
+        "es": {
+          "name": "gastos de capital",
+          "description": "costes asociados a la adquisición y el mantenimiento de los activos fijos de una organización y a sus mejoras. véase Wikipedia: Capital expenditure (Q302208)"
+        },
+        "zh": {
+          "name": "资本支出",
+          "description": "与组织固定资产的购置、维护和改良相关的成本。参见 Wikipedia: Capital expenditure (Q302208)"
+        },
+        "ar": {
+          "name": "النفقات الرأسمالية",
+          "description": "التكاليف المرتبطة باقتناء الأصول الثابتة للمنظمة وصيانتها وتحسينها. انظر Wikipedia: Capital expenditure (Q302208)"
+        }
+      }
     },
     {
       "name": "earnings per share",
@@ -919,21 +2137,99 @@
       "from": "liability",
       "verb": "kind of",
       "to": "accrued",
-      "description": "an expense that has been incurred but not yet paid or recorded in the accounts at the end of a period. see Wikipedia: Accrued liabilities (Q4672887)"
+      "description": "an expense that has been incurred but not yet paid or recorded in the accounts at the end of a period. see Wikipedia: Accrued liabilities (Q4672887)",
+      "translations": {
+        "de": {
+          "name": "abgegrenzte Verbindlichkeit",
+          "description": "ein Aufwand, der angefallen, aber am Ende einer Periode noch nicht bezahlt oder in den Konten erfasst ist. siehe Wikipedia: Accrued liabilities (Q4672887)"
+        },
+        "it": {
+          "name": "rateo passivo",
+          "description": "una spesa sostenuta ma alla fine di un periodo non ancora pagata o registrata nei conti. vedi Wikipedia: Accrued liabilities (Q4672887)"
+        },
+        "fr": {
+          "name": "charge à payer",
+          "description": "une charge engagée mais pas encore payée ni enregistrée dans les comptes à la fin d'une période. voir Wikipedia : Accrued liabilities (Q4672887)"
+        },
+        "es": {
+          "name": "pasivo devengado",
+          "description": "un gasto incurrido pero aún no pagado ni registrado en las cuentas al final de un periodo. véase Wikipedia: Accrued liabilities (Q4672887)"
+        },
+        "zh": {
+          "name": "应计负债",
+          "description": "期末已发生但尚未支付或尚未入账的费用。参见 Wikipedia: Accrued liabilities (Q4672887)"
+        },
+        "ar": {
+          "name": "التزام مستحق",
+          "description": "مصروف تحقق لكنه لم يُدفع بعد أو لم يُسجَّل في الحسابات في نهاية الفترة. انظر Wikipedia: Accrued liabilities (Q4672887)"
+        }
+      }
     },
     {
       "name": "historical cost",
       "from": "cost",
       "verb": "kind of",
       "to": "historical",
-      "description": "original monetary value of an item. see Wikipedia: Historical cost (Q362098)"
+      "description": "original monetary value of an item. see Wikipedia: Historical cost (Q362098)",
+      "translations": {
+        "de": {
+          "name": "historische Kosten",
+          "description": "ursprünglicher Geldwert eines Gegenstands. siehe Wikipedia: Historical cost (Q362098)"
+        },
+        "it": {
+          "name": "costo storico",
+          "description": "valore monetario originario di un bene. vedi Wikipedia: Historical cost (Q362098)"
+        },
+        "fr": {
+          "name": "coût historique",
+          "description": "valeur monétaire d'origine d'un bien. voir Wikipedia : Historical cost (Q362098)"
+        },
+        "es": {
+          "name": "coste histórico",
+          "description": "valor monetario original de un elemento. véase Wikipedia: Historical cost (Q362098)"
+        },
+        "zh": {
+          "name": "历史成本",
+          "description": "某一项目的原始货币价值。参见 Wikipedia: Historical cost (Q362098)"
+        },
+        "ar": {
+          "name": "التكلفة التاريخية",
+          "description": "القيمة النقدية الأصلية لبند ما. انظر Wikipedia: Historical cost (Q362098)"
+        }
+      }
     },
     {
       "name": "tangible property",
       "from": "property",
       "verb": "kind of",
       "to": "tangible",
-      "description": "property which can be touched. see Wikipedia: Tangible property (Q7682959)"
+      "description": "property which can be touched. see Wikipedia: Tangible property (Q7682959)",
+      "translations": {
+        "de": {
+          "name": "materielles Vermögen",
+          "description": "Vermögen, das man anfassen kann. siehe Wikipedia: Tangible property (Q7682959)"
+        },
+        "it": {
+          "name": "beni materiali",
+          "description": "beni che si possono toccare. vedi Wikipedia: Tangible property (Q7682959)"
+        },
+        "fr": {
+          "name": "biens corporels",
+          "description": "biens que l'on peut toucher. voir Wikipedia : Tangible property (Q7682959)"
+        },
+        "es": {
+          "name": "bienes tangibles",
+          "description": "bienes que se pueden tocar. véase Wikipedia: Tangible property (Q7682959)"
+        },
+        "zh": {
+          "name": "有形财产",
+          "description": "可以触摸到的财产。参见 Wikipedia: Tangible property (Q7682959)"
+        },
+        "ar": {
+          "name": "ممتلكات ملموسة",
+          "description": "ممتلكات يمكن لمسها. انظر Wikipedia: Tangible property (Q7682959)"
+        }
+      }
     },
     {
       "name": "price-earnings",
@@ -953,55 +2249,257 @@
       "from": "ledger",
       "verb": "kind of",
       "to": "general",
-      "description": "central repository for accounting data. see Wikipedia: General ledger (Q1977520)"
+      "description": "central repository for accounting data. see Wikipedia: General ledger (Q1977520)",
+      "translations": {
+        "de": {
+          "name": "Hauptbuch",
+          "description": "zentraler Speicher für Buchhaltungsdaten. siehe Wikipedia: General ledger (Q1977520)"
+        },
+        "it": {
+          "name": "libro mastro",
+          "description": "archivio centrale dei dati contabili. vedi Wikipedia: General ledger (Q1977520)"
+        },
+        "fr": {
+          "name": "grand livre",
+          "description": "référentiel central des données comptables. voir Wikipedia : General ledger (Q1977520)"
+        },
+        "es": {
+          "name": "libro mayor",
+          "description": "depósito central de los datos contables. véase Wikipedia: General ledger (Q1977520)"
+        },
+        "zh": {
+          "name": "总分类账",
+          "description": "会计数据的中央存储库。参见 Wikipedia: General ledger (Q1977520)"
+        },
+        "ar": {
+          "name": "دفتر الأستاذ العام",
+          "description": "المستودع المركزي للبيانات المحاسبية. انظر Wikipedia: General ledger (Q1977520)"
+        }
+      }
     },
     {
       "name": "general journal",
       "from": "journal",
       "verb": "kind of",
       "to": "general",
-      "description": "volume used in bookkeeping containing daily records of receipts and expenditures in the order of their occurrence. see Wikipedia: General journal (Q608971)"
+      "description": "volume used in bookkeeping containing daily records of receipts and expenditures in the order of their occurrence. see Wikipedia: General journal (Q608971)",
+      "translations": {
+        "de": {
+          "name": "allgemeines Journal",
+          "description": "in der Buchführung verwendeter Band mit täglichen Aufzeichnungen der Einnahmen und Ausgaben in der Reihenfolge ihres Auftretens. siehe Wikipedia: General journal (Q608971)"
+        },
+        "it": {
+          "name": "libro giornale",
+          "description": "volume usato nella tenuta della contabilità che contiene le registrazioni giornaliere di entrate e uscite nell'ordine in cui si verificano. vedi Wikipedia: General journal (Q608971)"
+        },
+        "fr": {
+          "name": "journal général",
+          "description": "registre utilisé en tenue de livres qui contient les enregistrements quotidiens des recettes et des dépenses dans l'ordre où elles surviennent. voir Wikipedia : General journal (Q608971)"
+        },
+        "es": {
+          "name": "libro diario",
+          "description": "volumen usado en la teneduría de libros que contiene los registros diarios de ingresos y gastos en el orden en que se producen. véase Wikipedia: General journal (Q608971)"
+        },
+        "zh": {
+          "name": "普通日记账",
+          "description": "簿记中使用的账册，按发生顺序逐日记录收入和支出。参见 Wikipedia: General journal (Q608971)"
+        },
+        "ar": {
+          "name": "دفتر اليومية العامة",
+          "description": "سجل يُستخدم في مسك الدفاتر يحتوي على القيود اليومية للمقبوضات والمدفوعات بترتيب حدوثها. انظر Wikipedia: General journal (Q608971)"
+        }
+      }
     },
     {
       "name": "journal entry",
       "from": "entry",
       "verb": "of",
       "to": "journal",
-      "description": "logging of a transaction into accounting journal items. see Wikipedia: Journal entry (Q3935376)"
+      "description": "logging of a transaction into accounting journal items. see Wikipedia: Journal entry (Q3935376)",
+      "translations": {
+        "de": {
+          "name": "Buchungssatz",
+          "description": "Erfassung eines Geschäftsvorfalls in Posten des Buchungsjournals. siehe Wikipedia: Journal entry (Q3935376)"
+        },
+        "it": {
+          "name": "scrittura contabile",
+          "description": "registrazione di un'operazione nelle voci del libro giornale. vedi Wikipedia: Journal entry (Q3935376)"
+        },
+        "fr": {
+          "name": "écriture comptable",
+          "description": "enregistrement d'une opération dans les lignes du journal comptable. voir Wikipedia : Journal entry (Q3935376)"
+        },
+        "es": {
+          "name": "asiento contable",
+          "description": "registro de una transacción en las partidas del libro diario. véase Wikipedia: Journal entry (Q3935376)"
+        },
+        "zh": {
+          "name": "会计分录",
+          "description": "将一笔交易记入会计日记账项目。参见 Wikipedia: Journal entry (Q3935376)"
+        },
+        "ar": {
+          "name": "قيد يومية",
+          "description": "تسجيل معاملة في بنود دفتر اليومية المحاسبي. انظر Wikipedia: Journal entry (Q3935376)"
+        }
+      }
     },
     {
       "name": "double-entry",
       "from": "entry",
       "verb": "kind of",
-      "to": "double"
+      "to": "double",
+      "translations": {
+        "de": {
+          "name": "doppelte Buchung"
+        },
+        "it": {
+          "name": "partita doppia"
+        },
+        "fr": {
+          "name": "partie double"
+        },
+        "es": {
+          "name": "partida doble"
+        },
+        "zh": {
+          "name": "复式记账"
+        },
+        "ar": {
+          "name": "القيد المزدوج"
+        }
+      }
     },
     {
       "name": "double-entry bookkeeping",
       "from": "bookkeeping",
       "verb": "kind of",
       "to": "double-entry",
-      "description": "seamless, chronological and factual ordered recording of all business processes in a company based of documented evidence. see Wikipedia: Double-entry bookkeeping (Q192803)"
+      "description": "seamless, chronological and factual ordered recording of all business processes in a company based of documented evidence. see Wikipedia: Double-entry bookkeeping (Q192803)",
+      "translations": {
+        "de": {
+          "name": "doppelte Buchführung",
+          "description": "lückenlose, chronologische und sachlich geordnete Aufzeichnung aller Geschäftsvorfälle eines Unternehmens auf Grundlage belegter Nachweise. siehe Wikipedia: Double-entry bookkeeping (Q192803)"
+        },
+        "it": {
+          "name": "contabilità in partita doppia",
+          "description": "registrazione continua, cronologica e ordinata per materia di tutti i fatti di gestione di un'impresa sulla base di prove documentate. vedi Wikipedia: Double-entry bookkeeping (Q192803)"
+        },
+        "fr": {
+          "name": "comptabilité en partie double",
+          "description": "enregistrement continu, chronologique et ordonné par objet de toutes les opérations d'une entreprise sur la base de pièces justificatives. voir Wikipedia : Double-entry bookkeeping (Q192803)"
+        },
+        "es": {
+          "name": "contabilidad por partida doble",
+          "description": "registro continuo, cronológico y ordenado por materias de todas las operaciones de una empresa sobre la base de pruebas documentadas. véase Wikipedia: Double-entry bookkeeping (Q192803)"
+        },
+        "zh": {
+          "name": "复式记账法",
+          "description": "以书面凭证为依据，对企业所有业务活动进行连续、按时间顺序并按内容分类的记录。参见 Wikipedia: Double-entry bookkeeping (Q192803)"
+        },
+        "ar": {
+          "name": "مسك الدفاتر بالقيد المزدوج",
+          "description": "تسجيل متصل ومتسلسل زمنياً ومرتب موضوعياً لجميع العمليات التجارية في المنشأة استناداً إلى مستندات مؤيدة. انظر Wikipedia: Double-entry bookkeeping (Q192803)"
+        }
+      }
     },
     {
       "name": "debits and credits",
       "from": "debits",
       "verb": "and",
       "to": "credits",
-      "description": "amounts added or subtracted to account ledgers. see Wikipedia: Debits and credits (Q1120961)"
+      "description": "amounts added or subtracted to account ledgers. see Wikipedia: Debits and credits (Q1120961)",
+      "translations": {
+        "de": {
+          "name": "Soll und Haben",
+          "description": "Beträge, die den Konten im Hauptbuch hinzugefügt oder von ihnen abgezogen werden. siehe Wikipedia: Debits and credits (Q1120961)"
+        },
+        "it": {
+          "name": "dare e avere",
+          "description": "importi aggiunti o sottratti ai conti dei libri contabili. vedi Wikipedia: Debits and credits (Q1120961)"
+        },
+        "fr": {
+          "name": "débit et crédit",
+          "description": "montants ajoutés ou soustraits aux comptes du grand livre. voir Wikipedia : Debits and credits (Q1120961)"
+        },
+        "es": {
+          "name": "debe y haber",
+          "description": "importes sumados o restados a las cuentas del libro mayor. véase Wikipedia: Debits and credits (Q1120961)"
+        },
+        "zh": {
+          "name": "借方和贷方",
+          "description": "记入分类账账户的增加或减少金额。参见 Wikipedia: Debits and credits (Q1120961)"
+        },
+        "ar": {
+          "name": "المدين والدائن",
+          "description": "مبالغ تضاف إلى حسابات دفتر الأستاذ أو تُطرح منها. انظر Wikipedia: Debits and credits (Q1120961)"
+        }
+      }
     },
     {
       "name": "chart of accounts",
       "from": "chart",
       "verb": "of",
       "to": "accounts",
-      "description": "list of financial accounts used in the organization's general ledger. see Wikipedia: Chart of accounts (Q1406649)"
+      "description": "list of financial accounts used in the organization's general ledger. see Wikipedia: Chart of accounts (Q1406649)",
+      "translations": {
+        "de": {
+          "name": "Kontenplan",
+          "description": "Liste der Finanzkonten, die im Hauptbuch der Organisation verwendet werden. siehe Wikipedia: Chart of accounts (Q1406649)"
+        },
+        "it": {
+          "name": "piano dei conti",
+          "description": "elenco dei conti finanziari usati nel libro mastro dell'organizzazione. vedi Wikipedia: Chart of accounts (Q1406649)"
+        },
+        "fr": {
+          "name": "plan comptable",
+          "description": "liste des comptes financiers utilisés dans le grand livre de l'organisation. voir Wikipedia : Chart of accounts (Q1406649)"
+        },
+        "es": {
+          "name": "plan de cuentas",
+          "description": "lista de las cuentas financieras usadas en el libro mayor de la organización. véase Wikipedia: Chart of accounts (Q1406649)"
+        },
+        "zh": {
+          "name": "会计科目表",
+          "description": "组织总分类账中使用的财务账户清单。参见 Wikipedia: Chart of accounts (Q1406649)"
+        },
+        "ar": {
+          "name": "دليل الحسابات",
+          "description": "قائمة الحسابات المالية المستخدمة في دفتر الأستاذ العام للمنظمة. انظر Wikipedia: Chart of accounts (Q1406649)"
+        }
+      }
     },
     {
       "name": "trial balance",
       "from": "balance",
       "verb": "kind of",
       "to": "trial",
-      "description": "list of all business accounts in a ledger. see Wikipedia: Trial balance (Q1192485)"
+      "description": "list of all business accounts in a ledger. see Wikipedia: Trial balance (Q1192485)",
+      "translations": {
+        "de": {
+          "name": "Saldenbilanz",
+          "description": "Liste aller Geschäftskonten in einem Hauptbuch. siehe Wikipedia: Trial balance (Q1192485)"
+        },
+        "it": {
+          "name": "bilancio di verifica",
+          "description": "elenco di tutti i conti aziendali in un libro mastro. vedi Wikipedia: Trial balance (Q1192485)"
+        },
+        "fr": {
+          "name": "balance de vérification",
+          "description": "liste de tous les comptes de l'entreprise dans un grand livre. voir Wikipedia : Trial balance (Q1192485)"
+        },
+        "es": {
+          "name": "balance de comprobación",
+          "description": "lista de todas las cuentas de la empresa en un libro mayor. véase Wikipedia: Trial balance (Q1192485)"
+        },
+        "zh": {
+          "name": "试算表",
+          "description": "分类账中所有业务账户的清单。参见 Wikipedia: Trial balance (Q1192485)"
+        },
+        "ar": {
+          "name": "ميزان المراجعة",
+          "description": "قائمة بجميع حسابات المنشأة في دفتر الأستاذ. انظر Wikipedia: Trial balance (Q1192485)"
+        }
+      }
     },
     {
       "name": "financial transaction",
@@ -1015,129 +2513,599 @@
       "from": "cash",
       "verb": "kind of",
       "to": "petty",
-      "description": "proxy. see Wikipedia: Petty cash (Q3523818)"
+      "description": "proxy. see Wikipedia: Petty cash (Q3523818)",
+      "translations": {
+        "de": {
+          "name": "Handkasse",
+          "description": "Stellvertreter. siehe Wikipedia: Petty cash (Q3523818)"
+        },
+        "it": {
+          "name": "piccola cassa",
+          "description": "sostituto. vedi Wikipedia: Petty cash (Q3523818)"
+        },
+        "fr": {
+          "name": "petite caisse",
+          "description": "substitut. voir Wikipedia : Petty cash (Q3523818)"
+        },
+        "es": {
+          "name": "caja chica",
+          "description": "sustituto. véase Wikipedia: Petty cash (Q3523818)"
+        },
+        "zh": {
+          "name": "零用现金",
+          "description": "代理。参见 Wikipedia: Petty cash (Q3523818)"
+        },
+        "ar": {
+          "name": "صندوق النثريات",
+          "description": "بديل. انظر Wikipedia: Petty cash (Q3523818)"
+        }
+      }
     },
     {
       "name": "bank reconciliation",
       "from": "reconciliation",
       "verb": "of",
       "to": "bank",
-      "description": "accounting term. see Wikipedia: Reconciliation (accounting) (Q332836)"
+      "description": "accounting term. see Wikipedia: Reconciliation (accounting) (Q332836)",
+      "translations": {
+        "de": {
+          "name": "Bankabstimmung",
+          "description": "Begriff des Rechnungswesens. siehe Wikipedia: Reconciliation (accounting) (Q332836)"
+        },
+        "it": {
+          "name": "riconciliazione bancaria",
+          "description": "termine contabile. vedi Wikipedia: Reconciliation (accounting) (Q332836)"
+        },
+        "fr": {
+          "name": "rapprochement bancaire",
+          "description": "terme comptable. voir Wikipedia : Reconciliation (accounting) (Q332836)"
+        },
+        "es": {
+          "name": "conciliación bancaria",
+          "description": "término contable. véase Wikipedia: Reconciliation (accounting) (Q332836)"
+        },
+        "zh": {
+          "name": "银行对账",
+          "description": "会计术语。参见 Wikipedia: Reconciliation (accounting) (Q332836)"
+        },
+        "ar": {
+          "name": "تسوية بنكية",
+          "description": "مصطلح محاسبي. انظر Wikipedia: Reconciliation (accounting) (Q332836)"
+        }
+      }
     },
     {
       "name": "operating margin",
       "from": "margin",
       "verb": "kind of",
       "to": "operating",
-      "description": "relating operating profits to net sales. see Wikipedia: Operating margin (Q722249)"
+      "description": "relating operating profits to net sales. see Wikipedia: Operating margin (Q722249)",
+      "translations": {
+        "de": {
+          "name": "operative Marge",
+          "description": "setzt den Betriebsgewinn ins Verhältnis zum Nettoumsatz. siehe Wikipedia: Operating margin (Q722249)"
+        },
+        "it": {
+          "name": "margine operativo",
+          "description": "mette in rapporto l'utile operativo con le vendite nette. vedi Wikipedia: Operating margin (Q722249)"
+        },
+        "fr": {
+          "name": "marge opérationnelle",
+          "description": "rapporte le bénéfice d'exploitation au chiffre d'affaires net. voir Wikipedia : Operating margin (Q722249)"
+        },
+        "es": {
+          "name": "margen operativo",
+          "description": "relaciona el beneficio operativo con las ventas netas. véase Wikipedia: Operating margin (Q722249)"
+        },
+        "zh": {
+          "name": "营业利润率",
+          "description": "营业利润与净销售额之比。参见 Wikipedia: Operating margin (Q722249)"
+        },
+        "ar": {
+          "name": "هامش الربح التشغيلي",
+          "description": "يربط الربح التشغيلي بصافي المبيعات. انظر Wikipedia: Operating margin (Q722249)"
+        }
+      }
     },
     {
       "name": "working capital",
       "from": "capital",
       "verb": "kind of",
       "to": "working",
-      "description": "financial metric. see Wikipedia: Working capital (Q823288)"
+      "description": "financial metric. see Wikipedia: Working capital (Q823288)",
+      "translations": {
+        "de": {
+          "name": "Nettoumlaufvermögen",
+          "description": "Finanzkennzahl. siehe Wikipedia: Working capital (Q823288)"
+        },
+        "it": {
+          "name": "capitale circolante netto",
+          "description": "indicatore finanziario. vedi Wikipedia: Working capital (Q823288)"
+        },
+        "fr": {
+          "name": "fonds de roulement",
+          "description": "indicateur financier. voir Wikipedia : Working capital (Q823288)"
+        },
+        "es": {
+          "name": "capital de trabajo",
+          "description": "indicador financiero. véase Wikipedia: Working capital (Q823288)"
+        },
+        "zh": {
+          "name": "营运资本",
+          "description": "财务指标。参见 Wikipedia: Working capital (Q823288)"
+        },
+        "ar": {
+          "name": "رأس المال العامل",
+          "description": "مؤشر مالي. انظر Wikipedia: Working capital (Q823288)"
+        }
+      }
     },
     {
       "name": "current ratio",
       "from": "ratio",
       "verb": "kind of",
       "to": "current (accounting)",
-      "description": "liquidity ratio that measures whether or not a firm has enough resources to meet its short-term obligations. see Wikipedia: Current ratio (Q2210989)"
+      "description": "liquidity ratio that measures whether or not a firm has enough resources to meet its short-term obligations. see Wikipedia: Current ratio (Q2210989)",
+      "translations": {
+        "de": {
+          "name": "Liquidität dritten Grades",
+          "description": "Liquiditätskennzahl, die misst, ob ein Unternehmen genug Mittel hat, um seine kurzfristigen Verpflichtungen zu erfüllen. siehe Wikipedia: Current ratio (Q2210989)"
+        },
+        "it": {
+          "name": "indice di liquidità corrente",
+          "description": "indice di liquidità che misura se un'impresa ha risorse sufficienti per far fronte ai suoi impegni a breve termine. vedi Wikipedia: Current ratio (Q2210989)"
+        },
+        "fr": {
+          "name": "ratio de liquidité générale",
+          "description": "ratio de liquidité qui mesure si une entreprise dispose de ressources suffisantes pour honorer ses obligations à court terme. voir Wikipedia : Current ratio (Q2210989)"
+        },
+        "es": {
+          "name": "ratio de liquidez general",
+          "description": "ratio de liquidez que mide si una empresa tiene recursos suficientes para hacer frente a sus obligaciones a corto plazo. véase Wikipedia: Current ratio (Q2210989)"
+        },
+        "zh": {
+          "name": "流动比率",
+          "description": "衡量公司是否有足够资源履行短期债务的流动性比率。参见 Wikipedia: Current ratio (Q2210989)"
+        },
+        "ar": {
+          "name": "نسبة التداول",
+          "description": "نسبة سيولة تقيس ما إذا كانت لدى الشركة موارد كافية للوفاء بالتزاماتها قصيرة الأجل. انظر Wikipedia: Current ratio (Q2210989)"
+        }
+      }
     },
     {
       "name": "quick ratio",
       "from": "ratio",
       "verb": "kind of",
       "to": "quick",
-      "description": "company's liquid assets divided by its current liabilities. see Wikipedia: Quick ratio (Q1310347)"
+      "description": "company's liquid assets divided by its current liabilities. see Wikipedia: Quick ratio (Q1310347)",
+      "translations": {
+        "de": {
+          "name": "Liquidität zweiten Grades",
+          "description": "die liquiden Mittel eines Unternehmens geteilt durch seine kurzfristigen Verbindlichkeiten. siehe Wikipedia: Quick ratio (Q1310347)"
+        },
+        "it": {
+          "name": "indice di liquidità secca",
+          "description": "attività liquide di un'impresa divise per le sue passività correnti. vedi Wikipedia: Quick ratio (Q1310347)"
+        },
+        "fr": {
+          "name": "ratio de liquidité réduite",
+          "description": "actifs liquides d'une entreprise divisés par ses passifs courants. voir Wikipedia : Quick ratio (Q1310347)"
+        },
+        "es": {
+          "name": "prueba ácida",
+          "description": "activos líquidos de una empresa divididos por sus pasivos corrientes. véase Wikipedia: Quick ratio (Q1310347)"
+        },
+        "zh": {
+          "name": "速动比率",
+          "description": "公司的速动资产除以其流动负债。参见 Wikipedia: Quick ratio (Q1310347)"
+        },
+        "ar": {
+          "name": "نسبة السيولة السريعة",
+          "description": "الأصول السائلة للشركة مقسومة على التزاماتها المتداولة. انظر Wikipedia: Quick ratio (Q1310347)"
+        }
+      }
     },
     {
       "name": "debt-to-equity",
       "from": "debt",
       "verb": "to",
-      "to": "equity"
+      "to": "equity",
+      "translations": {
+        "de": {
+          "name": "Fremdkapital zu Eigenkapital"
+        },
+        "it": {
+          "name": "debito/patrimonio netto"
+        },
+        "fr": {
+          "name": "dettes/capitaux propres"
+        },
+        "es": {
+          "name": "deuda/patrimonio neto"
+        },
+        "zh": {
+          "name": "负债与权益"
+        },
+        "ar": {
+          "name": "الدين إلى حقوق الملكية"
+        }
+      }
     },
     {
       "name": "debt-to-equity ratio",
       "from": "ratio",
       "verb": "of",
       "to": "debt-to-equity",
-      "description": "financial ratio indicating the relative proportion of shareholders' equity and debt used to finance a company's assets. see Wikipedia: Debt-to-equity ratio (Q167064)"
+      "description": "financial ratio indicating the relative proportion of shareholders' equity and debt used to finance a company's assets. see Wikipedia: Debt-to-equity ratio (Q167064)",
+      "translations": {
+        "de": {
+          "name": "Verschuldungsgrad",
+          "description": "Finanzkennzahl, die das Verhältnis von Eigenkapital der Aktionäre und Fremdkapital angibt, mit denen die Vermögenswerte eines Unternehmens finanziert werden. siehe Wikipedia: Debt-to-equity ratio (Q167064)"
+        },
+        "it": {
+          "name": "rapporto di indebitamento",
+          "description": "indice finanziario che indica la proporzione relativa tra patrimonio netto degli azionisti e debito usati per finanziare le attività di un'impresa. vedi Wikipedia: Debt-to-equity ratio (Q167064)"
+        },
+        "fr": {
+          "name": "ratio d'endettement",
+          "description": "ratio financier indiquant la proportion relative des capitaux propres des actionnaires et de la dette utilisés pour financer les actifs d'une entreprise. voir Wikipedia : Debt-to-equity ratio (Q167064)"
+        },
+        "es": {
+          "name": "ratio de endeudamiento",
+          "description": "ratio financiera que indica la proporción relativa entre el patrimonio neto de los accionistas y la deuda usados para financiar los activos de una empresa. véase Wikipedia: Debt-to-equity ratio (Q167064)"
+        },
+        "zh": {
+          "name": "产权比率",
+          "description": "表示用于为公司资产融资的股东权益与债务之间相对比例的财务比率。参见 Wikipedia: Debt-to-equity ratio (Q167064)"
+        },
+        "ar": {
+          "name": "نسبة الدين إلى حقوق الملكية",
+          "description": "نسبة مالية تبين الحصة النسبية لحقوق المساهمين وللدين في تمويل أصول الشركة. انظر Wikipedia: Debt-to-equity ratio (Q167064)"
+        }
+      }
     },
     {
       "name": "accounting liquidity",
       "from": "liquidity",
       "verb": "of",
       "to": "accounting",
-      "description": "measure of the ability of a debtor to pay their debts as and when they fall due. see Wikipedia: Accounting liquidity (Q1827667)"
+      "description": "measure of the ability of a debtor to pay their debts as and when they fall due. see Wikipedia: Accounting liquidity (Q1827667)",
+      "translations": {
+        "de": {
+          "name": "bilanzielle Liquidität",
+          "description": "Maß für die Fähigkeit eines Schuldners, seine Schulden bei Fälligkeit zu begleichen. siehe Wikipedia: Accounting liquidity (Q1827667)"
+        },
+        "it": {
+          "name": "liquidità contabile",
+          "description": "misura della capacità di un debitore di pagare i propri debiti alla loro scadenza. vedi Wikipedia: Accounting liquidity (Q1827667)"
+        },
+        "fr": {
+          "name": "liquidité comptable",
+          "description": "mesure de la capacité d'un débiteur à payer ses dettes à leur échéance. voir Wikipedia : Accounting liquidity (Q1827667)"
+        },
+        "es": {
+          "name": "liquidez contable",
+          "description": "medida de la capacidad de un deudor para pagar sus deudas a su vencimiento. véase Wikipedia: Accounting liquidity (Q1827667)"
+        },
+        "zh": {
+          "name": "会计流动性",
+          "description": "衡量债务人在债务到期时偿还债务的能力。参见 Wikipedia: Accounting liquidity (Q1827667)"
+        },
+        "ar": {
+          "name": "السيولة المحاسبية",
+          "description": "مقياس لقدرة المدين على سداد ديونه عند استحقاقها. انظر Wikipedia: Accounting liquidity (Q1827667)"
+        }
+      }
     },
     {
       "name": "asset turnover",
       "from": "turnover",
       "verb": "of",
       "to": "asset",
-      "description": "sales generated per dollar of assets. see Wikipedia: Asset turnover (Q1728600)"
+      "description": "sales generated per dollar of assets. see Wikipedia: Asset turnover (Q1728600)",
+      "translations": {
+        "de": {
+          "name": "Kapitalumschlag",
+          "description": "je Dollar Vermögen erzielter Umsatz. siehe Wikipedia: Asset turnover (Q1728600)"
+        },
+        "it": {
+          "name": "rotazione dell'attivo",
+          "description": "vendite generate per ogni dollaro di attivo. vedi Wikipedia: Asset turnover (Q1728600)"
+        },
+        "fr": {
+          "name": "rotation de l'actif",
+          "description": "ventes générées par dollar d'actif. voir Wikipedia : Asset turnover (Q1728600)"
+        },
+        "es": {
+          "name": "rotación de activos",
+          "description": "ventas generadas por cada dólar de activos. véase Wikipedia: Asset turnover (Q1728600)"
+        },
+        "zh": {
+          "name": "资产周转率",
+          "description": "每一美元资产所产生的销售额。参见 Wikipedia: Asset turnover (Q1728600)"
+        },
+        "ar": {
+          "name": "معدل دوران الأصول",
+          "description": "المبيعات المحققة لكل دولار من الأصول. انظر Wikipedia: Asset turnover (Q1728600)"
+        }
+      }
     },
     {
       "name": "cost center",
       "from": "center",
       "verb": "of",
       "to": "cost",
-      "description": "management accounting term. see Wikipedia: Cost centre (business) (Q1785269)"
+      "description": "management accounting term. see Wikipedia: Cost centre (business) (Q1785269)",
+      "translations": {
+        "de": {
+          "name": "Kostenstelle",
+          "description": "Begriff des Controllings. siehe Wikipedia: Cost centre (business) (Q1785269)"
+        },
+        "it": {
+          "name": "centro di costo",
+          "description": "termine della contabilità direzionale. vedi Wikipedia: Cost centre (business) (Q1785269)"
+        },
+        "fr": {
+          "name": "centre de coûts",
+          "description": "terme de la comptabilité de gestion. voir Wikipedia : Cost centre (business) (Q1785269)"
+        },
+        "es": {
+          "name": "centro de costes",
+          "description": "término de la contabilidad de gestión. véase Wikipedia: Cost centre (business) (Q1785269)"
+        },
+        "zh": {
+          "name": "成本中心",
+          "description": "管理会计术语。参见 Wikipedia: Cost centre (business) (Q1785269)"
+        },
+        "ar": {
+          "name": "مركز تكلفة",
+          "description": "مصطلح في المحاسبة الإدارية. انظر Wikipedia: Cost centre (business) (Q1785269)"
+        }
+      }
     },
     {
       "name": "internal control",
       "from": "control",
       "verb": "kind of",
       "to": "internal",
-      "description": "process or system used by an organization to manage risk and diminish the occurrence of fraud. see Wikipedia: Internal control (Q1667931)"
+      "description": "process or system used by an organization to manage risk and diminish the occurrence of fraud. see Wikipedia: Internal control (Q1667931)",
+      "translations": {
+        "de": {
+          "name": "internes Kontrollsystem",
+          "description": "Prozess oder System, mit dem eine Organisation Risiken steuert und das Auftreten von Betrug verringert. siehe Wikipedia: Internal control (Q1667931)"
+        },
+        "it": {
+          "name": "controllo interno",
+          "description": "processo o sistema usato da un'organizzazione per gestire i rischi e ridurre il verificarsi di frodi. vedi Wikipedia: Internal control (Q1667931)"
+        },
+        "fr": {
+          "name": "contrôle interne",
+          "description": "processus ou système utilisé par une organisation pour gérer les risques et réduire la survenue de fraudes. voir Wikipedia : Internal control (Q1667931)"
+        },
+        "es": {
+          "name": "control interno",
+          "description": "proceso o sistema que usa una organización para gestionar el riesgo y reducir la aparición de fraudes. véase Wikipedia: Internal control (Q1667931)"
+        },
+        "zh": {
+          "name": "内部控制",
+          "description": "组织用于管理风险和减少舞弊发生的流程或制度。参见 Wikipedia: Internal control (Q1667931)"
+        },
+        "ar": {
+          "name": "رقابة داخلية",
+          "description": "عملية أو نظام تستخدمه المنظمة لإدارة المخاطر والحد من وقوع الاحتيال. انظر Wikipedia: Internal control (Q1667931)"
+        }
+      }
     },
     {
       "name": "accounting standard",
       "from": "standard",
       "verb": "of",
       "to": "accounting",
-      "description": "the specific accounting discipline followed (IFRS, US GAAP, Chinese AS, France GAAP, Germany GAAP, Russian GAAP, UK GAAP, etc.). see Wikipedia: Accounting standard (Q1779838)"
+      "description": "the specific accounting discipline followed (IFRS, US GAAP, Chinese AS, France GAAP, Germany GAAP, Russian GAAP, UK GAAP, etc.). see Wikipedia: Accounting standard (Q1779838)",
+      "translations": {
+        "de": {
+          "name": "Rechnungslegungsstandard",
+          "description": "das jeweils befolgte Regelwerk der Rechnungslegung (IFRS, US GAAP, Chinese AS, France GAAP, Germany GAAP, Russian GAAP, UK GAAP usw.). siehe Wikipedia: Accounting standard (Q1779838)"
+        },
+        "it": {
+          "name": "principio contabile",
+          "description": "la specifica disciplina contabile seguita (IFRS, US GAAP, Chinese AS, France GAAP, Germany GAAP, Russian GAAP, UK GAAP ecc.). vedi Wikipedia: Accounting standard (Q1779838)"
+        },
+        "fr": {
+          "name": "norme comptable",
+          "description": "le référentiel comptable spécifique suivi (IFRS, US GAAP, Chinese AS, France GAAP, Germany GAAP, Russian GAAP, UK GAAP, etc.). voir Wikipedia : Accounting standard (Q1779838)"
+        },
+        "es": {
+          "name": "norma contable",
+          "description": "la disciplina contable específica que se sigue (IFRS, US GAAP, Chinese AS, France GAAP, Germany GAAP, Russian GAAP, UK GAAP, etc.). véase Wikipedia: Accounting standard (Q1779838)"
+        },
+        "zh": {
+          "name": "会计准则",
+          "description": "所遵循的具体会计规范（IFRS、US GAAP、Chinese AS、France GAAP、Germany GAAP、Russian GAAP、UK GAAP等）。参见 Wikipedia: Accounting standard (Q1779838)"
+        },
+        "ar": {
+          "name": "معيار محاسبي",
+          "description": "النظام المحاسبي المحدد المتَّبع (IFRS، US GAAP، Chinese AS، France GAAP، Germany GAAP، Russian GAAP، UK GAAP، وغيرها). انظر Wikipedia: Accounting standard (Q1779838)"
+        }
+      }
     },
     {
       "name": "financial reporting",
       "from": "reporting",
       "verb": "kind of",
-      "to": "financial"
+      "to": "financial",
+      "translations": {
+        "de": {
+          "name": "Finanzberichterstattung"
+        },
+        "it": {
+          "name": "informativa finanziaria"
+        },
+        "fr": {
+          "name": "information financière"
+        },
+        "es": {
+          "name": "información financiera"
+        },
+        "zh": {
+          "name": "财务报告"
+        },
+        "ar": {
+          "name": "إعداد التقارير المالية"
+        }
+      }
     },
     {
       "name": "international financial reporting",
       "from": "financial reporting",
       "verb": "kind of",
-      "to": "international"
+      "to": "international",
+      "translations": {
+        "de": {
+          "name": "internationale Finanzberichterstattung"
+        },
+        "it": {
+          "name": "informativa finanziaria internazionale"
+        },
+        "fr": {
+          "name": "information financière internationale"
+        },
+        "es": {
+          "name": "información financiera internacional"
+        },
+        "zh": {
+          "name": "国际财务报告"
+        },
+        "ar": {
+          "name": "إعداد التقارير المالية الدولية"
+        }
+      }
     },
     {
       "name": "International Financial Reporting Standards",
       "from": "standards",
       "verb": "of",
       "to": "international financial reporting",
-      "description": "accounting standard issued by the IFRS Foundation. see Wikipedia: International Financial Reporting Standards (Q176831)"
+      "description": "accounting standard issued by the IFRS Foundation. see Wikipedia: International Financial Reporting Standards (Q176831)",
+      "translations": {
+        "de": {
+          "name": "International Financial Reporting Standards",
+          "description": "von der IFRS Foundation herausgegebener Rechnungslegungsstandard. siehe Wikipedia: International Financial Reporting Standards (Q176831)"
+        },
+        "it": {
+          "name": "International Financial Reporting Standards",
+          "description": "principio contabile emanato dalla IFRS Foundation. vedi Wikipedia: International Financial Reporting Standards (Q176831)"
+        },
+        "fr": {
+          "name": "Normes internationales d'information financière",
+          "description": "norme comptable publiée par la Fondation IFRS. voir Wikipedia : International Financial Reporting Standards (Q176831)"
+        },
+        "es": {
+          "name": "Normas Internacionales de Información Financiera",
+          "description": "norma contable emitida por la Fundación IFRS. véase Wikipedia: International Financial Reporting Standards (Q176831)"
+        },
+        "zh": {
+          "name": "国际财务报告准则",
+          "description": "由国际财务报告准则基金会发布的会计准则。参见 Wikipedia: International Financial Reporting Standards (Q176831)"
+        },
+        "ar": {
+          "name": "المعايير الدولية لإعداد التقارير المالية",
+          "description": "معيار محاسبي تصدره مؤسسة المعايير الدولية لإعداد التقارير المالية (IFRS). انظر Wikipedia: International Financial Reporting Standards (Q176831)"
+        }
+      }
     },
     {
       "name": "financial audit",
       "from": "audit",
       "verb": "kind of",
       "to": "financial",
-      "description": "audit conducted to ensure financial statements are in accordance with specified criteria. see Wikipedia: Financial audit (Q740419)"
+      "description": "audit conducted to ensure financial statements are in accordance with specified criteria. see Wikipedia: Financial audit (Q740419)",
+      "translations": {
+        "de": {
+          "name": "Abschlussprüfung",
+          "description": "Prüfung, die sicherstellen soll, dass Jahresabschlüsse festgelegten Kriterien entsprechen. siehe Wikipedia: Financial audit (Q740419)"
+        },
+        "it": {
+          "name": "revisione del bilancio",
+          "description": "revisione svolta per accertare che i bilanci siano conformi a criteri stabiliti. vedi Wikipedia: Financial audit (Q740419)"
+        },
+        "fr": {
+          "name": "audit financier",
+          "description": "audit mené pour s'assurer que les états financiers sont conformes à des critères définis. voir Wikipedia : Financial audit (Q740419)"
+        },
+        "es": {
+          "name": "auditoría financiera",
+          "description": "auditoría realizada para asegurar que los estados financieros se ajustan a criterios especificados. véase Wikipedia: Financial audit (Q740419)"
+        },
+        "zh": {
+          "name": "财务审计",
+          "description": "为确保财务报表符合规定标准而进行的审计。参见 Wikipedia: Financial audit (Q740419)"
+        },
+        "ar": {
+          "name": "تدقيق مالي",
+          "description": "تدقيق يُجرى للتأكد من أن القوائم المالية مطابقة لمعايير محددة. انظر Wikipedia: Financial audit (Q740419)"
+        }
+      }
     },
     {
       "name": "FIFO and LIFO",
       "from": "FIFO",
       "verb": "and",
-      "to": "LIFO"
+      "to": "LIFO",
+      "translations": {
+        "de": {
+          "name": "FIFO und LIFO"
+        },
+        "it": {
+          "name": "FIFO e LIFO"
+        },
+        "fr": {
+          "name": "FIFO et LIFO"
+        },
+        "es": {
+          "name": "FIFO y LIFO"
+        },
+        "zh": {
+          "name": "FIFO和LIFO"
+        },
+        "ar": {
+          "name": "FIFO و LIFO"
+        }
+      }
     },
     {
       "name": "FIFO and LIFO accounting",
       "from": "accounting",
       "verb": "kind of",
       "to": "FIFO and LIFO",
-      "description": "method in managing inventory and financial matters. see Wikipedia: FIFO and LIFO accounting (Q1265942)"
+      "description": "method in managing inventory and financial matters. see Wikipedia: FIFO and LIFO accounting (Q1265942)",
+      "translations": {
+        "de": {
+          "name": "FIFO- und LIFO-Verfahren",
+          "description": "Methode bei der Verwaltung von Vorräten und finanziellen Angelegenheiten. siehe Wikipedia: FIFO and LIFO accounting (Q1265942)"
+        },
+        "it": {
+          "name": "metodi FIFO e LIFO",
+          "description": "metodo nella gestione delle rimanenze e delle questioni finanziarie. vedi Wikipedia: FIFO and LIFO accounting (Q1265942)"
+        },
+        "fr": {
+          "name": "méthodes FIFO et LIFO",
+          "description": "méthode de gestion des stocks et des questions financières. voir Wikipedia : FIFO and LIFO accounting (Q1265942)"
+        },
+        "es": {
+          "name": "métodos FIFO y LIFO",
+          "description": "método en la gestión de existencias y de asuntos financieros. véase Wikipedia: FIFO and LIFO accounting (Q1265942)"
+        },
+        "zh": {
+          "name": "FIFO和LIFO存货计价法",
+          "description": "管理存货和财务事项的方法。参见 Wikipedia: FIFO and LIFO accounting (Q1265942)"
+        },
+        "ar": {
+          "name": "طريقتا FIFO و LIFO",
+          "description": "طريقة في إدارة المخزون والشؤون المالية. انظر Wikipedia: FIFO and LIFO accounting (Q1265942)"
+        }
+      }
     },
     {
       "name": "goods sold",
@@ -1270,7 +3238,7 @@
       "to": "social science",
       "translations": {
         "de": {
-          "name": "Rechnungswesen ist Teil der Sozialwissenschaften"
+          "name": "Rechnungswesen ist Teil der Sozialwissenschaft"
         },
         "it": {
           "name": "contabilità è parte delle scienze sociali"

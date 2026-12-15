@@ -75,6 +75,7 @@ the object structure is:
 ├── source_db - the database const for source tables
 ├── result_db - the database const for triple tables
 ├── sandbox_related - the related data of a sandbox object for its page tabs
+├── sandbox_translation - the translations of a sandbox object
 ├── user_service
 │   └── xml - to im- and export xml files
 ├── ip_range_db - the database const for ip_range tables

@@ -20,7 +20,33 @@
           "name": "Q8134",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Volkswirtschaftslehre",
+          "description": "Sozialwissenschaft, die die Produktion, die Verteilung und den Konsum von Waren und Dienstleistungen untersucht"
+        },
+        "it": {
+          "name": "scienze economiche",
+          "description": "scienza sociale che studia la produzione, la distribuzione e il consumo di beni e servizi"
+        },
+        "fr": {
+          "name": "sciences économiques",
+          "description": "science sociale qui étudie la production, la distribution et la consommation des biens et services"
+        },
+        "es": {
+          "name": "ciencias económicas",
+          "description": "ciencia social que estudia la producción, la distribución y el consumo de bienes y servicios"
+        },
+        "zh": {
+          "name": "经济学",
+          "description": "研究商品和服务的生产、分配和消费的社会科学"
+        },
+        "ar": {
+          "name": "علم الاقتصاد",
+          "description": "علم اجتماعي يدرس إنتاج السلع والخدمات وتوزيعها واستهلاكها"
+        }
+      }
     },
     {
       "name": "science"
@@ -37,7 +63,33 @@
           "name": "Q39072",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Mikroökonomie",
+          "description": "Teilgebiet der Volkswirtschaftslehre, das das Verhalten einzelner Haushalte und Unternehmen bei Entscheidungen über die Verteilung knapper Ressourcen untersucht"
+        },
+        "it": {
+          "name": "microeconomia",
+          "description": "branca delle scienze economiche che studia il comportamento delle singole famiglie e imprese nelle decisioni sull'allocazione di risorse limitate"
+        },
+        "fr": {
+          "name": "microéconomie",
+          "description": "branche des sciences économiques qui étudie le comportement des ménages et des entreprises individuels dans leurs décisions sur l'allocation de ressources limitées"
+        },
+        "es": {
+          "name": "microeconomía",
+          "description": "rama de las ciencias económicas que estudia el comportamiento de los hogares y las empresas individuales al tomar decisiones sobre la asignación de recursos limitados"
+        },
+        "zh": {
+          "name": "微观经济学",
+          "description": "研究单个住户和企业在有限资源配置决策中的行为的经济学分支"
+        },
+        "ar": {
+          "name": "الاقتصاد الجزئي",
+          "description": "فرع من علم الاقتصاد يدرس سلوك الأسر والشركات الفردية في اتخاذ القرارات بشأن تخصيص الموارد المحدودة"
+        }
+      }
     },
     {
       "name": "macroeconomics",
@@ -51,7 +103,33 @@
           "name": "Q39680",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Makroökonomie",
+          "description": "Teilgebiet der Volkswirtschaftslehre, das aggregierte Kennzahlen untersucht"
+        },
+        "it": {
+          "name": "macroeconomia",
+          "description": "branca delle scienze economiche che studia gli indicatori aggregati"
+        },
+        "fr": {
+          "name": "macroéconomie",
+          "description": "branche des sciences économiques qui étudie les indicateurs agrégés"
+        },
+        "es": {
+          "name": "macroeconomía",
+          "description": "rama de las ciencias económicas que estudia los indicadores agregados"
+        },
+        "zh": {
+          "name": "宏观经济学",
+          "description": "研究总量指标的经济学分支"
+        },
+        "ar": {
+          "name": "الاقتصاد الكلي",
+          "description": "فرع من علم الاقتصاد يدرس المؤشرات الإجمالية"
+        }
+      }
     },
     {
       "name": "econometrics",
@@ -65,7 +143,33 @@
           "name": "Q160039",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Ökonometrie",
+          "description": "wissenschaftliche Disziplin"
+        },
+        "it": {
+          "name": "econometria",
+          "description": "disciplina accademica"
+        },
+        "fr": {
+          "name": "économétrie",
+          "description": "discipline universitaire"
+        },
+        "es": {
+          "name": "econometría",
+          "description": "disciplina académica"
+        },
+        "zh": {
+          "name": "计量经济学",
+          "description": "一门学科"
+        },
+        "ar": {
+          "name": "الاقتصاد القياسي",
+          "description": "تخصص أكاديمي"
+        }
+      }
     },
     {
       "name": "supply",
@@ -165,7 +269,33 @@
           "name": "Q3908516",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Unternehmertum",
+          "description": "Schaffung oder Gewinnung wirtschaftlichen Werts"
+        },
+        "it": {
+          "name": "imprenditorialità",
+          "description": "creazione o estrazione di valore economico"
+        },
+        "fr": {
+          "name": "entrepreneuriat",
+          "description": "création ou extraction de valeur économique"
+        },
+        "es": {
+          "name": "espíritu empresarial",
+          "description": "creación o extracción de valor económico"
+        },
+        "zh": {
+          "name": "企业家精神",
+          "description": "经济价值的创造或获取"
+        },
+        "ar": {
+          "name": "ريادة الأعمال",
+          "description": "خلق القيمة الاقتصادية أو استخلاصها"
+        }
+      }
     },
     {
       "name": "cost",
@@ -234,7 +364,33 @@
           "name": "Q43637",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Monopol",
+          "description": "Marktform, in der ein einzelnes Unternehmen den Markt beherrscht"
+        },
+        "it": {
+          "name": "monopolio",
+          "description": "forma di mercato in cui un'unica impresa domina il mercato"
+        },
+        "fr": {
+          "name": "monopole",
+          "description": "structure de marché dans laquelle une seule entreprise domine le marché"
+        },
+        "es": {
+          "name": "monopolio",
+          "description": "estructura de mercado en la que una sola empresa domina el mercado"
+        },
+        "zh": {
+          "name": "垄断",
+          "description": "由单一企业支配市场的市场结构"
+        },
+        "ar": {
+          "name": "احتكار",
+          "description": "هيكل سوق تهيمن فيه شركة واحدة على السوق"
+        }
+      }
     },
     {
       "name": "oligopoly",
@@ -248,7 +404,33 @@
           "name": "Q103639",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Oligopol",
+          "description": "Marktform, in der ein Markt oder eine Branche von wenigen Anbietern beherrscht wird"
+        },
+        "it": {
+          "name": "oligopolio",
+          "description": "forma di mercato in cui un mercato o un settore è dominato da un piccolo numero di venditori"
+        },
+        "fr": {
+          "name": "oligopole",
+          "description": "forme de marché dans laquelle un marché ou un secteur est dominé par un petit nombre de vendeurs"
+        },
+        "es": {
+          "name": "oligopolio",
+          "description": "forma de mercado en la que un mercado o un sector está dominado por un pequeño número de vendedores"
+        },
+        "zh": {
+          "name": "寡头垄断",
+          "description": "市场或行业由少数卖方支配的市场形态"
+        },
+        "ar": {
+          "name": "احتكار القلة",
+          "description": "شكل من أشكال السوق تهيمن فيه قلة من البائعين على سوق أو صناعة"
+        }
+      }
     },
     {
       "name": "externality",
@@ -262,7 +444,33 @@
           "name": "Q275372",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "externer Effekt",
+          "description": "Auswirkung auf eine Partei, die an einer bestimmten wirtschaftlichen Transaktion oder Handlung nicht beteiligt ist"
+        },
+        "it": {
+          "name": "esternalità",
+          "description": "effetto su una parte non coinvolta in una determinata transazione o attività economica"
+        },
+        "fr": {
+          "name": "externalité",
+          "description": "effet sur une partie qui n'est pas impliquée dans une transaction ou un acte économique donné"
+        },
+        "es": {
+          "name": "externalidad",
+          "description": "efecto sobre una parte que no interviene en una transacción o acto económico determinado"
+        },
+        "zh": {
+          "name": "外部性",
+          "description": "对未参与某项经济交易或行为的任何一方所产生的影响"
+        },
+        "ar": {
+          "name": "أثر خارجي",
+          "description": "تأثير في أي طرف غير مشارك في معاملة أو تصرف اقتصادي معين"
+        }
+      }
     },
     {
       "name": "consumption",
@@ -289,7 +497,33 @@
           "name": "Q319622",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Sparen",
+          "description": "der Teil des Einkommens, der nicht für den laufenden Konsum ausgegeben wird"
+        },
+        "it": {
+          "name": "risparmio (macroeconomia)",
+          "description": "la parte del reddito che non viene spesa per il consumo corrente"
+        },
+        "fr": {
+          "name": "épargne (macroéconomie)",
+          "description": "la part du revenu qui n'est pas dépensée pour la consommation courante"
+        },
+        "es": {
+          "name": "ahorro (macroeconomía)",
+          "description": "la parte del ingreso que no se gasta en el consumo corriente"
+        },
+        "zh": {
+          "name": "储蓄（宏观经济学）",
+          "description": "收入中未用于当期消费的部分"
+        },
+        "ar": {
+          "name": "ادخار",
+          "description": "جزء الدخل الذي لا يُنفق على الاستهلاك الجاري"
+        }
+      }
     },
     {
       "name": "investment",
@@ -330,7 +564,33 @@
           "name": "Q161081",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Deflation",
+          "description": "Rückgang des allgemeinen Preisniveaus von Waren und Dienstleistungen"
+        },
+        "it": {
+          "name": "deflazione",
+          "description": "diminuzione del livello generale dei prezzi di beni e servizi"
+        },
+        "fr": {
+          "name": "déflation",
+          "description": "baisse du niveau général des prix des biens et services"
+        },
+        "es": {
+          "name": "deflación",
+          "description": "disminución del nivel general de precios de los bienes y servicios"
+        },
+        "zh": {
+          "name": "通货紧缩",
+          "description": "商品和服务总体价格水平的下降"
+        },
+        "ar": {
+          "name": "انكماش الأسعار",
+          "description": "انخفاض المستوى العام لأسعار السلع والخدمات"
+        }
+      }
     },
     {
       "name": "unemployment",
@@ -357,7 +617,33 @@
           "name": "Q13440398",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Erwerbsbevölkerung",
+          "description": "Mitglieder einer bestimmten Organisation oder Bevölkerung, die arbeitsfähig oder arbeitsberechtigt sind; das Arbeitskräftepotenzial in Beschäftigung; es kann auch alle bezeichnen, die für eine Arbeit zur Verfügung stehen"
+        },
+        "it": {
+          "name": "popolazione attiva",
+          "description": "membri di una determinata organizzazione o popolazione che sono in grado o hanno diritto di lavorare; bacino di manodopera occupata; può indicare anche tutti coloro che sono disponibili a lavorare"
+        },
+        "fr": {
+          "name": "population active",
+          "description": "membres d'une organisation ou d'une population donnée qui sont aptes ou autorisés à travailler ; réservoir de main-d'œuvre en emploi ; peut aussi désigner toutes les personnes disponibles pour travailler"
+        },
+        "es": {
+          "name": "población activa",
+          "description": "miembros de una organización o población determinada que pueden o tienen derecho a trabajar; reserva de mano de obra empleada; también puede designar a todas las personas disponibles para trabajar"
+        },
+        "zh": {
+          "name": "劳动人口",
+          "description": "某一组织或人口中有能力或有资格工作的成员；就业中的劳动力储备；也可指所有可以工作的人"
+        },
+        "ar": {
+          "name": "السكان النشطون اقتصاديا",
+          "description": "أفراد منظمة معينة أو مجموعة سكانية قادرون على العمل أو مؤهلون له؛ مجمع اليد العاملة في التوظيف؛ وقد يعني أيضًا كل المتاحين للعمل"
+        }
+      }
     },
     {
       "name": "recession",
@@ -371,7 +657,33 @@
           "name": "Q176494",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Rezession",
+          "description": "Abschwungphase des Konjunkturzyklus"
+        },
+        "it": {
+          "name": "recessione",
+          "description": "fase di contrazione del ciclo economico"
+        },
+        "fr": {
+          "name": "récession",
+          "description": "phase de contraction du cycle économique"
+        },
+        "es": {
+          "name": "recesión",
+          "description": "fase de contracción del ciclo económico"
+        },
+        "zh": {
+          "name": "经济衰退",
+          "description": "经济周期的收缩阶段"
+        },
+        "ar": {
+          "name": "ركود اقتصادي",
+          "description": "مرحلة انكماش في الدورة الاقتصادية"
+        }
+      }
     },
     {
       "name": "tariff",
@@ -496,7 +808,33 @@
           "name": "Q1368",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Geld",
+          "description": "Gegenstand oder Aufzeichnung, die als Zahlung akzeptiert wird"
+        },
+        "it": {
+          "name": "moneta",
+          "description": "oggetto o registrazione accettato come pagamento"
+        },
+        "fr": {
+          "name": "monnaie (économie)",
+          "description": "objet ou écriture accepté en paiement"
+        },
+        "es": {
+          "name": "dinero",
+          "description": "objeto o registro aceptado como pago"
+        },
+        "zh": {
+          "name": "货币（经济学）",
+          "description": "被接受作为支付手段的物品或记录"
+        },
+        "ar": {
+          "name": "نقود",
+          "description": "شيء أو قيد مقبول وسيلةً للدفع"
+        }
+      }
     },
     {
       "name": "wage",
@@ -546,7 +884,33 @@
     },
     {
       "name": "textbook",
-      "description": "a book used as a standard work for the study of a subject"
+      "description": "a book used as a standard work for the study of a subject",
+      "translations": {
+        "de": {
+          "name": "Lehrbuch",
+          "description": "ein Buch, das als Standardwerk für das Studium eines Fachgebiets verwendet wird"
+        },
+        "it": {
+          "name": "libro di testo",
+          "description": "un libro usato come opera di riferimento per lo studio di una materia"
+        },
+        "fr": {
+          "name": "manuel",
+          "description": "un livre utilisé comme ouvrage de référence pour l'étude d'une matière"
+        },
+        "es": {
+          "name": "libro de texto",
+          "description": "un libro utilizado como obra de referencia para el estudio de una materia"
+        },
+        "zh": {
+          "name": "教科书",
+          "description": "作为学习某一学科的标准著作而使用的书籍"
+        },
+        "ar": {
+          "name": "كتاب دراسي",
+          "description": "كتاب يُستخدم مرجعًا أساسيًا لدراسة مادة ما"
+        }
+      }
     },
     {
       "name": "social",
@@ -559,7 +923,27 @@
       ]
     },
     {
-      "name": "behavioral"
+      "name": "behavioral",
+      "translations": {
+        "de": {
+          "name": "verhaltensbezogen"
+        },
+        "it": {
+          "name": "comportamentale"
+        },
+        "fr": {
+          "name": "comportemental"
+        },
+        "es": {
+          "name": "conductual"
+        },
+        "zh": {
+          "name": "行为的"
+        },
+        "ar": {
+          "name": "سلوكي"
+        }
+      }
     },
     {
       "name": "international"
@@ -574,7 +958,27 @@
       "name": "financial"
     },
     {
-      "name": "monetary"
+      "name": "monetary",
+      "translations": {
+        "de": {
+          "name": "monetär"
+        },
+        "it": {
+          "name": "monetario"
+        },
+        "fr": {
+          "name": "monétaire"
+        },
+        "es": {
+          "name": "monetario"
+        },
+        "zh": {
+          "name": "货币的"
+        },
+        "ar": {
+          "name": "نقدي (اقتصاد)"
+        }
+      }
     },
     {
       "name": "development"
@@ -1241,13 +1645,13 @@
       "name": "capita",
       "translations": {
         "de": {
-          "name": "Kopf"
+          "name": "Kopf (Statistik)"
         },
         "it": {
           "name": "capite"
         },
         "fr": {
-          "name": "tête"
+          "name": "tête (statistique)"
         },
         "es": {
           "name": "cápita"

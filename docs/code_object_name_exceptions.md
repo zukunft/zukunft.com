@@ -34,7 +34,7 @@ figure: $fig_ui
 formula: $db_rec, $dbo, $dbo_ui, $fop_ui, $frm_be, $frm_by_name, $frm_chk, $frm_city, $frm_de, $frm_empty, $frm_en, $frm_error, $frm_fn, $frm_has_next, $frm_hour, $frm_html, $frm_imp, $frm_imp_off, $frm_in, $frm_inh, $frm_list, $frm_ltx, $frm_max, $frm_min, $frm_next, $frm_no_typ, $frm_order, $frm_other, $frm_page, $frm_plain, $frm_power, $frm_renamed, $frm_scaled, $frm_std, $frm_tab, $frm_this, $frm_trm, $frm_typ, $frm_typed, $frm_ui, $frm_unknown, $frm_upd, $frm_usr2, $frm_usr2_reloaded, $lnk, $obj, $to_add, $trp
 formula_cache: $dep_cac
 frontend: $app, $ui_unit
-group: $db_grp, $db_rec, $dbo, $dbo_ui, $grp1, $grp2, $grp_2019, $grp_add, $grp_big, $grp_canton, $grp_canton_pct, $grp_ch, $grp_check, $grp_chk, $grp_city, $grp_city_pct, $grp_lst, $grp_map, $grp_no_names, $grp_used, $grp_zh, $obj, $phr_grp, $phr_grp_reload, $result, $unnamed_grp, $val_grp
+group: $db_grp, $db_rec, $dbo, $dbo_ui, $grp1, $grp2, $grp_2019, $grp_add, $grp_adm, $grp_big, $grp_canton, $grp_canton_pct, $grp_ch, $grp_check, $grp_chk, $grp_city, $grp_city_pct, $grp_de, $grp_en, $grp_in, $grp_lst, $grp_map, $grp_no_names, $grp_used, $grp_zh, $obj, $phr_grp, $phr_grp_reload, $result, $unnamed_grp, $val_grp
 import: $csv_imp, $imp_cnt
 job: $calc_request, $dbo, $dbo_ui, $job_closed, $job_db, $job_done, $job_ended_first, $job_ended_last, $job_future, $job_high, $job_low, $job_new, $job_newer, $job_older, $job_oldest, $job_started_first, $job_started_later, $job_upd, $job_waiting
 known_phrases: $knw_cac, $knw_files, $knw_txt, $main
@@ -50,7 +50,7 @@ system_time: $long_tim, $new, $short_tim, $sys_exe, $sys_tim_ui
 system_time_list: $answer_times, $lst, $refused_times, $result, $tim_lst, $times
 system_time_type_list: $sys_tim_typ_csv
 term: $db_trm, $frm, $msk, $result, $term, $trm_by_obj_id, $trm_case, $trm_dsp, $trm_map, $trm_other, $trm_start, $trm_wrd, $trm_zero, $trp, $vrb, $wrd
-translation: $own, $result, $std, $trl_com, $trl_mrl
+translation: $own, $result, $std, $trl_com, $trl_desc, $trl_mrl
 translation_list: $seen_lst
 triple: $bare_trp_ui, $base, $be, $cfg_trp, $colour, $db_trp, $dbo, $dbo_ui, $effort, $hint, $iso_code, $kw, $kw_hint, $kwd, $lbl, $lnk, $lnk2, $lnk_canton, $lnk_company, $lnk_test, $obj, $old, $operand, $ord, $page, $pair, $par_trp, $part_trp, $phr_canton_ui, $phr_city_ui, $result, $row, $similar_trp, $sol, $std, $sys_trp, $tbl_phr, $trp2, $trp_2, $trp_adm, $trp_back, $trp_before, $trp_by_id, $trp_by_name, $trp_chk, $trp_code, $trp_de, $trp_del, $trp_en, $trp_err, $trp_franc, $trp_gone, $trp_in, $trp_ins, $trp_kw, $trp_left, $trp_load, $trp_map, $trp_math, $trp_missing, $trp_mnd, $trp_named_ui, $trp_no_verb, $trp_none, $trp_ok, $trp_old, $trp_owner, $trp_owner_load, $trp_pr, $trp_problem, $trp_ren, $trp_req, $trp_rev, $trp_sec, $trp_std, $trp_sug, $trp_tab, $trp_ui, $trp_undo_chk, $trp_unit, $trp_upd, $trp_usr2, $trp_zh, $wrd, $wrd_lnk, $wrd_or_trp
 user: $adm, $adm_usr_ui, $cfm_usr, $changer, $changer_ui, $check_usr, $chk_usr, $db_usr, $dbo, $dbo_ui, $dev_ui, $edit_usr, $existing, $fail_usr, $imp_usr, $init_usr, $ip_ui, $json_usr, $local_usr, $new_owner, $new_usr, $new_usr_ui, $obj, $old_usr, $other, $owner, $owner_ui, $req_usr, $result, $row_usr, $session, $sgn_usr, $sim, $solver, $sys_test_ui, $sys_ui, $sys_usr, $sys_usr_prof_ui, $sys_usr_ui, $test_usr, $test_usr2, $test_usr_normal, $unknown, $unprivileged, $upd_usr, $usr1_ui, $usr_admin, $usr_attacker, $usr_by_id, $usr_by_ip, $usr_by_name, $usr_check, $usr_chk, $usr_cli, $usr_db, $usr_key, $usr_load, $usr_next, $usr_no_row, $usr_reload, $usr_sgn_key, $usr_sys, $usr_sys_ui, $usr_test, $usr_ui, $usr_web, $web_usr
@@ -192,6 +192,7 @@ phrase_table: $phr_tbl
 phrase_table_status: $phr_tbl_sta
 phrase_type: $phr_typ, $phr_typ_map
 phrase_types: $lst
+pod_check: $pod_chk
 pod_status: $pod_sta
 pod_type: $pod_typ
 position_type: $cmp_pos_typ
@@ -212,7 +213,7 @@ share_type_list: $lst
 source_list: $lan_src_lst, $lst, $src_lst
 source_type: $src_typ, $type_obj
 source_type_list: $lst, $source_type_list
-sql_creator: $sc, $sc_def, $sc_lan, $sc_my, $sc_my_def, $sc_tbl, $sc_trl
+sql_creator: $sc, $sc_def, $sc_lan, $sc_log, $sc_my, $sc_my_def, $sc_tbl, $sc_trl
 sql_db: $db, $db_con, $db_lost, $qp, $used_db_con
 sql_field: $fld, $fvt, $sql_fld
 sql_field_list: $fld_lst, $lst

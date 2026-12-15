@@ -1416,17 +1416,22 @@ class test_base
      * @param string $msg (unique) description of the test
      * @param string|int $key the key that is expected in the array
      * @param array $vars the actual array e.g. the result of api_json_array
+     * @param float $exe_max_time the expected max time to create the result
      * @return bool true if the array has the key
      */
-    function assert_key_exists(string $msg, string|int $key, array $vars): bool
+    function assert_key_exists(
+        string     $msg,
+        string|int $key,
+        array      $vars,
+        float      $exe_max_time = self::TIMEOUT_LIMIT): bool
     {
         $found = array_key_exists($key, $vars);
-        $keys = implode(', ', array_keys($vars));
         $diff = '';
         if (!$found) {
             $diff = 'key "' . $key . '" missing';
         }
-        return $this->assert_dsp($msg, $found, 'an array with the key ' . $key, $keys, $diff);
+        $target = 'an array with the key ' . $key;
+        return $this->assert_dsp($msg, $found, $target, $this->key_list_text($vars), $diff, $exe_max_time);
     }
 
     /**
@@ -1436,17 +1441,33 @@ class test_base
      * @param string $msg (unique) description of the test
      * @param string|int $key the key that is expected to be absent from the array
      * @param array $vars the actual array e.g. the result of api_json_array
+     * @param float $exe_max_time the expected max time to create the result
      * @return bool true if the array does not have the key
      */
-    function assert_key_not_exists(string $msg, string|int $key, array $vars): bool
+    function assert_key_not_exists(
+        string     $msg,
+        string|int $key,
+        array      $vars,
+        float      $exe_max_time = self::TIMEOUT_LIMIT): bool
     {
         $found = array_key_exists($key, $vars);
-        $keys = implode(', ', array_keys($vars));
         $diff = '';
         if ($found) {
             $diff = 'key "' . $key . '" found';
         }
-        return $this->assert_dsp($msg, !$found, 'an array without the key ' . $key, $keys, $diff);
+        $target = 'an array without the key ' . $key;
+        return $this->assert_dsp($msg, !$found, $target, $this->key_list_text($vars), $diff, $exe_max_time);
+    }
+
+    /**
+     * the keys of an array as one text, so that a failed key assert shows on which array the key is missing or found
+     *
+     * @param array $vars the actual array e.g. the result of api_json_array
+     * @return string the keys of the array separated by a comma e.g. "id, name"
+     */
+    private function key_list_text(array $vars): string
+    {
+        return implode(', ', array_keys($vars));
     }
 
     /**

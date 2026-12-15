@@ -2874,7 +2874,7 @@
           "name": "red"
         },
         "zh": {
-          "name": "网络"
+          "name": "网（交织）"
         },
         "ar": {
           "name": "شبكة (ترابط)"
@@ -4903,11 +4903,11 @@
           "description": "el número de defunciones por unidad de población y de tiempo"
         },
         "zh": {
-          "name": "粗死亡率",
+          "name": "死亡率（种群）",
           "description": "单位人口和单位时间内的死亡人数"
         },
         "ar": {
-          "name": "معدل الوفيات الخام",
+          "name": "معدل الوفاة",
           "description": "عدد الوفيات لكل وحدة من السكان والزمن"
         }
       }
@@ -5895,7 +5895,33 @@
       "assigned": [
         "image size",
         "object size"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition der Vergrößerung",
+          "description": "wie viel Mal größer ein Bild als das Objekt ist, z. B. bei einem Mikroskop oder einer Linse"
+        },
+        "it": {
+          "name": "definizione dell'ingrandimento",
+          "description": "quante volte un'immagine è più grande dell'oggetto, ad esempio in un microscopio o in una lente"
+        },
+        "fr": {
+          "name": "définition du grossissement",
+          "description": "combien de fois une image est plus grande que l'objet, par exemple pour un microscope ou une lentille"
+        },
+        "es": {
+          "name": "definición del aumento",
+          "description": "cuántas veces es mayor una imagen que el objeto, p. ej. en un microscopio o una lente"
+        },
+        "zh": {
+          "name": "放大率的定义",
+          "description": "图像比物体大多少倍，例如显微镜或透镜所成的像"
+        },
+        "ar": {
+          "name": "تعريف التكبير",
+          "description": "عدد المرات التي تكون فيها الصورة أكبر من الجسم، مثلًا في المجهر أو العدسة"
+        }
+      }
     },
     {
       "name": "definition of net primary production",

@@ -78,7 +78,7 @@ class language_list extends type_list
      *
      * @return string the html code of the list of all languages, also of a regional variant e.g. US English, each by
      *                its local name with its English name as the title, linked to its start page e.g. /index_de.html
-     *                (see html_base::start_page_url), in the order of the database id and in up to three columns
+     *                (see html_base::start_page_url), in the order of the database id and in up to seven columns
      */
     function start_page_links(): string
     {

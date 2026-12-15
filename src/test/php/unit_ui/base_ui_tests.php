@@ -818,8 +818,8 @@ class base_ui_tests
         $test_name = '... without a link to itself';
         $t->assert_text_not_contains($test_name, $page_de, '<a href="' . $de_url . '"');
         // the views behind the links of the German start page are shown in German
-        $lan_de = url_var::LANGUAGE . url_var::EQ . languages::TRANSLATE;
         $test_name = 'the German start page opens the pinned views in German';
+        $lan_de = url_var::LANGUAGE . url_var::EQ . languages::TRANSLATE;
         $pin_url_de = htmlspecialchars(($pin_fields[words::URL] ?? '') . url_var::ADD . $lan_de, ENT_QUOTES);
         $t->assert_text_contains($test_name, $page_de, '<a href="' . $pin_url_de . '"');
         $test_name = '... the signup';
@@ -1289,8 +1289,9 @@ class base_ui_tests
         $test_name = '... of the language of the page';
         $lan_keep = $ui_sys->lan;
         $ui_sys->lan = languages::TRANSLATE;
-        $t->assert($test_name, $html->logo_url(), api::HOST_SAME . self::START_PAGE_FILE_DE);
+        $logo_url = $html->logo_url();
         $ui_sys->lan = $lan_keep;
+        $t->assert($test_name, $logo_url, api::HOST_SAME . self::START_PAGE_FILE_DE);
 
 
         $t->subheader($ts . 'dark and light mode');
@@ -2652,6 +2653,11 @@ class base_ui_tests
         $t->assert($test_name, $redacted[url_var::USER_PASSWORD_HUMAN], url_var::SECRET_MASK);
         $test_name = 'without_secrets keeps a non-secret field unchanged';
         $t->assert($test_name, $redacted[url_var::USERNAME_HUMAN], users::TEST_USER_NAME);
+        // the session token of a form alone allows to send a form in the name of the user
+        $test_name = 'without_secrets masks the session token';
+        $token_post = [url_var::SESSION_TOKEN => 'dummy session token for the redaction unit test'];
+        $redacted = url_var::without_secrets($token_post);
+        $t->assert($test_name, $redacted[url_var::SESSION_TOKEN], url_var::SECRET_MASK);
 
         // session_recovery_url: when the session token is not valid any more a logged-in (non-ip)
         // user is sent to the login page with the requested page kept as the '9'-prefixed back
@@ -2698,8 +2704,9 @@ class base_ui_tests
         $test_name = '... of the language of the page';
         $lan_keep = $ui_sys->lan;
         $ui_sys->lan = languages::TRANSLATE;
-        $t->assert($test_name, html_base::url_from_back($start_back), api::HOST_SAME . self::START_PAGE_FILE_DE);
+        $back_url_de = html_base::url_from_back($start_back);
         $ui_sys->lan = $lan_keep;
+        $t->assert($test_name, $back_url_de, api::HOST_SAME . self::START_PAGE_FILE_DE);
         $test_name = 'the redirect after a login from the start page opens the start page';
         $t->assert($test_name, frontend::redirect_url(html_base::url_par_from_back_part($start_back), $msg), api::START_PAGE);
         // a signup instead of the login from the start page returns to the start page too

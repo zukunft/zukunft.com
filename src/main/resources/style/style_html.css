@@ -590,12 +590,12 @@ a:hover {
     margin-bottom: 0.5rem;
 }
 
-/* a list of links in up to three columns e.g. the list of all languages (language_list::start_page_links); */
+/* a list of links in up to seven columns e.g. the list of all languages (language_list::start_page_links); */
 /* without the dots, because each entry is a link */
 .list-columns {
-    width: 40rem; /* room for three columns */
-    max-width: 100%; /* a narrow screen shows two or one column */
-    columns: 12rem 3; /* each column at least 12rem wide */
+    width: 76rem; /* room for seven columns and their gaps */
+    max-width: 100%; /* a narrower screen shows fewer columns */
+    columns: 10rem 7; /* each column at least 10rem wide, so a long name e.g. "Crnogorski / црногорски" wraps */
     list-style: none;
     margin-inline: auto; /* centred also in the flex row of bootstrap e.g. <div class="row col-md-12"> */
     padding-inline: 0; /* without the indent of a list and the padding of a bootstrap row child */

@@ -227,9 +227,6 @@ class system_views_read_tests
     // the start of the row of the euro in the csv of the rates after the case download_fx_changed has typed 0.99: the
     // euro, the franc, the pip 1 and the rate
     const string EUR_CHANGED_ROW = 'EUR,CHF,1,0.99,';
-    // the code id of US English, a regional variant of English (db_code_links/languages.csv), which the footer of the
-    // start page leaves out
-    const string LANGUAGE_US_ENGLISH = 'en_us';
     // the html tag of a page up to its language code e.g. <html lang="de"
     const string HTML_LANG = '<' . html_base::HTML . ' ' . html_base::LANG . '="';
     // the start of the welcome text of config.yaml and of its translation in de.yaml
@@ -689,9 +686,10 @@ class system_views_read_tests
         $t->assert($test_name, $lan_lst[languages::REVERSE] ?? '', languages::REVERSE_LOCAL_NAME);
         // negative: a regional variant e.g. US English is no major language
         $test_name = '... but not the regional variant US English';
-        $t->assert_false($test_name, array_key_exists(self::LANGUAGE_US_ENGLISH, $lan_lst));
-        // the url of a pinned view is the same in every language, only its name and tooltip are translated, and its
-        // short url opens the view without the start page, so it is written for every language
+        $t->assert_false($test_name, array_key_exists(languages::US_ENGLISH, $lan_lst));
+        // the url of a pinned view is the same in every language, only its name and tooltip are translated, except that
+        // a pinned view of one language e.g. akw opens in its language; its short url opens the view without the start
+        // page, so it is written for every language
         $pin_urls = $pin_pag->urls($msg);
         $pages = $pin_pag->pages(test_files::PINNED_PAGE_PATH, $pin_urls, $lan_lst, $msg);
         // like the script of a pod, which writes the pages only if the message is ok
@@ -751,7 +749,7 @@ class system_views_read_tests
     private function run_start_texts_translated(test_cleanup $t): void
     {
         $pin_pag = new pinned_pages();
-        // the message id of a text is its config.yaml key path, so the id of a new pinned view follows from config.yaml
+        // the message id of a text is its config.yaml key path, so the id of a new text of the start page follows from config.yaml
         $test_name = 'the message id of the welcome text is its config.yaml key';
         $id_txt = $pin_pag->startup_msg_id([triples::WELCOME_TEXT]);
         $t->assert($test_name, $id_txt, msg_id::STARTUP_WELCOME_TEXT->value);
