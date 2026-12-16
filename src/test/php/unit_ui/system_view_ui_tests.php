@@ -1321,12 +1321,17 @@ class system_view_ui_tests
             $msg->reset();
         }
 
-        // negative: a field of the object is not a render mode, so a page without an object
-        // still reports that the id of the object to change is missing
-        $test_name = 'an object field on a page without an object reports the missing id';
-        $name_url = [url_var::MASK => views::START_ID, url_var::NAME => word_names::MATH];
+        // negative: a field of the object is not a render mode, so a change of the object without its id
+        // reports the missing id (see db_object::url_is_change_action); the start page, because an edit
+        // page without id is a program error that view.php logs (see frontend::render_url)
+        $test_name = 'an object field of a change on a page without an object reports the missing id';
+        $name_url = [
+            url_var::MASK => views::START_ID,
+            url_var::ACTION => url_var::CRUD_UPDATE,
+            url_var::NAME => word_names::MATH];
         $ui->url_to_html($name_url, $msg, $dto_start, true);
-        $t->assert_false($test_name, $msg->is_ok());
+        $err_txt = $msg->get_last_message();
+        $t->assert_text_contains($test_name, $err_txt, word_names::MATH);
         $msg->reset();
 
         // remove test files not used any more, except the details list fetched from the pod

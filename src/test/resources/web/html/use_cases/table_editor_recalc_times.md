@@ -9,10 +9,10 @@ browser: firefox, timer resolution: 0.02 ms
 | | sample | generated page |
 |---|---:|---:|
 | html size (kB) | 109 | 218 |
-| load until the test script (ms) | 91.78 | 48.96 |
-| test call of the page load (ms) | 120.37 | 69.76 |
-| test call of the edits (ms) | 441.93 | 421.86 |
-| test call of the parts of an edit (ms) | 130.79 | 113.55 |
+| load until the test script (ms) | 89.86 | 30.34 |
+| test call of the page load (ms) | 113.17 | 43.38 |
+| test call of the edits (ms) | 454.46 | 374.96 |
+| test call of the parts of an edit (ms) | 99.63 | 85.90 |
 | fields measured | 10 | 10 |
 | fields not measured | 24 | 24 |
 
@@ -20,50 +20,50 @@ browser: firefox, timer resolution: 0.02 ms
 
 | field | sample (ms) | generated page (ms) | generated / sample |
 |---|---:|---:|---:|
-| Level shown | 21.28 | 10.23 | 0.5 |
-| Empty rows | 7.13 | 7.74 | 1.1 |
-| Row limit | 6.87 | 6.93 | 1.0 |
-| Row verb | 4.10 | 6.81 | 1.7 |
-| Row label | 7.43 | 5.71 | 0.8 |
-| Order rule | 9.93 | 5.71 | 0.6 |
-| Header label | 4.74 | 5.64 | 1.2 |
-| Direction | 4.55 | 5.30 | 1.2 |
-| Page size | 6.44 | 5.23 | 0.8 |
-| Frozen columns | 6.19 | 5.17 | 0.8 |
-| mean | 7.87 | 6.45 | 0.8 |
+| Header label | 4.15 | 5.82 | 1.4 |
+| Direction | 5.44 | 5.31 | 1.0 |
+| Row label | 5.72 | 4.51 | 0.8 |
+| Level shown | 6.06 | 4.44 | 0.7 |
+| Empty rows | 4.87 | 4.43 | 0.9 |
+| Order rule | 5.16 | 3.94 | 0.8 |
+| Frozen columns | 4.82 | 3.80 | 0.8 |
+| Row limit | 4.85 | 3.77 | 0.8 |
+| Page size | 5.54 | 3.72 | 0.7 |
+| Row verb | 10.08 | 3.52 | 0.3 |
+| mean | 5.67 | 4.33 | 0.8 |
 
-## Most time consuming parts of the generated page by an edit of Level shown
+## Most time consuming parts of the generated page by an edit of Header label
 
-The functions and the html by their own time without the functions that they call (10 of 100):
-
-| part | kind | calls per edit | ms per edit |
-|---|---|---:|---:|
-| fmtNumber | function | 145.00 | 3.92 |
-| set innerHTML | html | 10.00 | 1.16 |
-| groupOf | function | 288.00 | 0.45 |
-| isChanged | function | 536.00 | 0.42 |
-| cellHtml | function | 70.00 | 0.26 |
-| txt | function | 171.00 | 0.26 |
-| fieldsWith | function | 8.00 | 0.25 |
-| escapeHtml | function | 327.00 | 0.21 |
-| cellValue | function | 95.00 | 0.17 |
-| paintTable | function | 2.00 | 0.17 |
-
-## Most time consuming parts of the sample by an edit of Level shown
-
-The functions and the html by their own time without the functions that they call (10 of 101):
+The functions and the html by their own time without the functions that they call (10 of 99):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| fmtNumber | function | 140.00 | 3.70 |
-| set innerHTML | html | 10.00 | 1.11 |
-| groupOf | function | 288.00 | 0.44 |
-| isChanged | function | 536.00 | 0.38 |
-| cellHtml | function | 72.00 | 0.33 |
-| fieldsWith | function | 8.00 | 0.33 |
-| txt | function | 165.00 | 0.26 |
-| escapeHtml | function | 322.00 | 0.24 |
-| bodyRow | function | 24.00 | 0.21 |
-| cellText | function | 72.00 | 0.19 |
+| fmtNumber | function | 116.00 | 1.70 |
+| set innerHTML | html | 10.00 | 0.41 |
+| isChanged | function | 536.00 | 0.21 |
+| groupOf | function | 288.00 | 0.20 |
+| escapeHtml | function | 327.00 | 0.13 |
+| cellHtml | function | 56.00 | 0.09 |
+| fieldsWith | function | 8.00 | 0.08 |
+| cellValue | function | 76.00 | 0.07 |
+| txt | function | 172.00 | 0.07 |
+| childrenOf | function | 108.00 | 0.06 |
+
+## Most time consuming parts of the sample by an edit of Row verb
+
+The functions and the html by their own time without the functions that they call (10 of 86):
+
+| part | kind | calls per edit | ms per edit |
+|---|---|---:|---:|
+| fmtNumber | function | 92.00 | 1.68 |
+| set innerHTML | html | 10.00 | 0.69 |
+| groupOf | function | 288.67 | 0.34 |
+| isChanged | function | 536.00 | 0.32 |
+| escapeHtml | function | 303.33 | 0.19 |
+| fieldsWith | function | 8.00 | 0.17 |
+| txt | function | 154.00 | 0.14 |
+| cellHtml | function | 48.00 | 0.13 |
+| paintTable | function | 2.00 | 0.11 |
+| bodyRow | function | 24.00 | 0.11 |
 
 ## Measured fields of only one page (0)

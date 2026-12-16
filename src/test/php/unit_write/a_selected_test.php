@@ -75,6 +75,12 @@ include_once test_paths::UNIT_WORKFLOW . 'ref_url_tests.php';
 include_once test_paths::UNIT_WORKFLOW . 'login_url_tests.php';
 include_once test_paths::UNIT_WORKFLOW . 'verb_url_tests.php';
 include_once test_paths::UNIT_WORKFLOW . 'formula_url_tests.php';
+include_once test_paths::UNIT_WORKFLOW . 'triple_url_tests.php';
+include_once test_paths::UNIT_WORKFLOW . 'source_url_tests.php';
+include_once test_paths::UNIT_WORKFLOW . 'view_url_tests.php';
+include_once test_paths::UNIT_WORKFLOW . 'component_url_tests.php';
+include_once test_paths::UNIT_WORKFLOW . 'value_url_tests.php';
+include_once test_paths::UNIT_WORKFLOW . 'signup_url_tests.php';
 include_once test_paths::UNIT_WRITE . 'horizontal_write_tests.php';
 include_once test_paths::UNIT_WRITE . 'all_unit_write_tests.php';
 include_once test_paths::UNIT_WRITE . 'value_by_id_write_tests.php';
@@ -100,6 +106,7 @@ include_once test_paths::UNIT_UI . 'phrase_data_ui_tests.php';
 include_once test_paths::UNIT_UI . 'phrase_ui_tests.php';
 include_once test_paths::UNIT_UI . 'phrase_list_ui_tests.php';
 include_once test_paths::UNIT_UI . 'result_ui_tests.php';
+include_once test_paths::UNIT_UI . 'source_ui_tests.php';
 include_once test_paths::UNIT_UI . 'start_page_ui_tests.php';
 include_once test_paths::UNIT_UI . 'system_view_ui_tests.php';
 include_once test_paths::UNIT_UI . 'triple_ui_tests.php';
@@ -233,6 +240,7 @@ use Zukunft\ZukunftCom\test\php\unit_ui\phrase_data_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\phrase_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\phrase_list_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\result_ui_tests;
+use Zukunft\ZukunftCom\test\php\unit_ui\source_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\start_page_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\system_view_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\triple_ui_tests;
@@ -243,10 +251,16 @@ use Zukunft\ZukunftCom\test\php\unit_ui\value_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\verb_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\view_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\word_ui_tests;
+use Zukunft\ZukunftCom\test\php\unit_workflow\component_url_tests;
 use Zukunft\ZukunftCom\test\php\unit_workflow\formula_url_tests;
 use Zukunft\ZukunftCom\test\php\unit_workflow\login_url_tests;
 use Zukunft\ZukunftCom\test\php\unit_workflow\ref_url_tests;
+use Zukunft\ZukunftCom\test\php\unit_workflow\signup_url_tests;
+use Zukunft\ZukunftCom\test\php\unit_workflow\source_url_tests;
+use Zukunft\ZukunftCom\test\php\unit_workflow\triple_url_tests;
+use Zukunft\ZukunftCom\test\php\unit_workflow\value_url_tests;
 use Zukunft\ZukunftCom\test\php\unit_workflow\verb_url_tests;
+use Zukunft\ZukunftCom\test\php\unit_workflow\view_url_tests;
 use Zukunft\ZukunftCom\test\php\unit_workflow\word_url_tests;
 use Zukunft\ZukunftCom\test\php\unit_write_workflow\ref_write_url_tests;
 use Zukunft\ZukunftCom\test\php\unit_write_workflow\source_write_url_tests;
@@ -806,7 +820,8 @@ class a_selected_test extends all_unit_tests
             // the csv of a table column with numbers of two scalings
             //new phrase_ui_tests()->run($this);
             //new phrase_list_ui_tests()->run($this);
-            //new source_ui_tests()->run($this);
+            // a page url without id reports no missing id, only a change of a source without id does
+            new source_ui_tests()->run($this);
             //new reference_ui_tests()->run($this);
             //new wikidata_import_ui_tests()->run($this);
             //new reference_list_ui_tests()->run($this);
@@ -819,7 +834,8 @@ class a_selected_test extends all_unit_tests
             //new formula_list_ui_tests()->run($this);
             // the conversion of a unit for the script with the id of the other unit, which a converted unit links to
             //new number_format_ui_tests()->run($this);
-            //new result_ui_tests()->run($this);
+            // the number of a result is not mapped if the id of its change is missing
+            new result_ui_tests()->run($this);
             //new result_list_ui_tests()->run($this);
             //new figure_ui_tests()->run($this);
             //new figure_list_ui_tests()->run($this);
@@ -855,16 +871,17 @@ class a_selected_test extends all_unit_tests
              */
 
             // the url snapshot tests and the same workflows as db write tests in the order of all_workflow_tests::run
-            //new word_url_tests()->run($this);
-            //new triple_url_tests()->run($this);
+            // the page after a confirmed add that the test does not write shows no missing id e.g. wf1, wf4 and wf22
+            new word_url_tests()->run($this);
+            new triple_url_tests()->run($this);
             // the formula workflows wf15, wf16 and wf37 to wf40, whose save the missing api formulaLinkList has stopped
             new formula_url_tests()->run($this);
-            //new source_url_tests()->run($this);
-            //new view_url_tests()->run($this);
-            //new component_url_tests()->run($this);
-            //new ref_url_tests()->run($this);
-            //new value_url_tests()->run($this);
-            //new signup_url_tests()->run($this);
+            new source_url_tests()->run($this);
+            new view_url_tests()->run($this);
+            new component_url_tests()->run($this);
+            new ref_url_tests()->run($this);
+            new value_url_tests()->run($this);
+            new signup_url_tests()->run($this);
             //new login_url_tests()->run($this);
             //new verb_url_tests()->run($this);
             // the failed login of user 2 is removed from the system log

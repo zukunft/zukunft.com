@@ -111,9 +111,11 @@ class word_ui_tests
         $wrd_map = new word();
         $wrd_map->url_mapper([url_var::ID => word_names::MATH_ID, url_var::PLURAL => word_names::TEST_ADD_PLURAL], $map_err_msg);
         $t->assert($test_name, $wrd_map->plural, word_names::TEST_ADD_PLURAL);
-        $test_name = '... but not if the mapping of the word itself fails e.g. because the id is missing';
+        // only a change or a delete needs the id (see db_object::url_is_change_action)
+        $test_name = '... but not if the mapping of the word itself fails e.g. because the id of its change is missing';
+        $no_id_url = [url_var::ACTION => url_var::CRUD_UPDATE, url_var::PLURAL => word_names::TEST_ADD_PLURAL];
         $wrd_no_id = new word();
-        $wrd_no_id->url_mapper([url_var::PLURAL => word_names::TEST_ADD_PLURAL], new user_message());
+        $wrd_no_id->url_mapper($no_id_url, new user_message());
         $t->assert_true($test_name, $wrd_no_id->plural === null);
 
         $t->subheader($ts . 'crud guard');

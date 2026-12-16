@@ -309,9 +309,10 @@ class result_ui_tests
         $res_map = new result();
         $res_map->url_mapper([url_var::ID => 1, url_var::NUMERIC_VALUE => '5'], $err_msg);
         $t->assert($test_name, $res_map->number(), 5.0);
-        $test_name = '... but not if the mapping of the result itself fails e.g. because the id is missing';
+        $test_name = '... but not if the mapping of the result itself fails e.g. because the id of its change is missing';
+        $no_id_url = [url_var::ACTION => url_var::CRUD_UPDATE, url_var::NUMERIC_VALUE => '5'];
         $res_no_id = new result();
-        $res_no_id->url_mapper([url_var::NUMERIC_VALUE => '5'], new user_message());
+        $res_no_id->url_mapper($no_id_url, new user_message());
         $t->assert_true($test_name, $res_no_id->number() === null);
         $test_name = '... which shows a given number';
         $api_json = $t_res->result_simple()->api_json([api_types::TEST_MODE, api_types::INCL_PHRASES]);

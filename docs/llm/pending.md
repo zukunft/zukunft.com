@@ -14,7 +14,11 @@ full installation.
    language parameter" of "#### for the developer to decide" below)
 5. **the table view without a phrase stops**: https://www.zukunft.com/http/view.php?m=2 shows only the "Collecting
    data" part and the page never follows
-6. the first call of a page that is not cached takes up to 30 s (`?q=de` 32 s, `m=2&id=-1333` 24 s), the next 0.5 s
+6. the first call of a page that is not cached takes up to 30 s (`?q=de` 32 s, `m=2&id=-1333` 24 s), the next 0.5 s;
+   also on localhost the NPP page `m=16&id=-4108&sc=0` of the test has passed the 30 s of php 5 times on 14 and 15 Dec
+   (`q=de` and `q=en`, `/var/log/apache2/error.log`), e.g. in `ui_list::calculator_field_plan` →
+   `calculator_best_values` → `field_value_phrases` → `phrase_list::children`, and then sends only the loading frame
+   (5,636 instead of 351,000 bytes), which the test wrote as the snapshot `npp_ch_vote_de.html`
 
 works: the start view and its table, the static start pages, the four calculators of the pinned views, the search,
 About, the docs and the language switch with `q`
@@ -58,11 +62,10 @@ their last step and count its errors
 
 ### 4. the login, the signup and other views without an id report a missing id
 
-`db_object::url_mapper` of the frontend adds "Mandatory field id missing in form url array" for every url without an
-id that is no add (`url_is_add_action`), e.g. the login, the signup and the password reset (views 11, 13 and 15), the
-job views 141 to 143, the views 104, 133 and 59 and the workflow `add_view_wf22` show it in their snapshots; the
-signup creates a user and the login and the reset name the user by name or email, so these views need no id; whether
-the message also stops the signup on zukunft.com is not known
+fixed 2026-12-15, not yet tested: `db_object::url_mapper` reports the missing id only if the url changes or deletes
+an object (the new `url_is_change_action`), so the 20 snapshots with the message change, also because the fields of
+the url are now mapped; the signup itself was not stopped, because `action_signup` checks into its own buffer; this
+task can be deleted after the next error free `test/test.php`
 
 ### 5. the guest page cache in the language of the page (finding 4)
 
