@@ -1253,9 +1253,8 @@ class system_view_ui_tests
         }
 
         // the "... more" link of a list changes only how much of the same page is shown, so the
-        // start page renders with the longer list and reports nothing; a list size counted as an
-        // object field value would instead report the missing id of the page object, because the
-        // start page shows no object (see url_var::CONTROL_VARS)
+        // start page renders with the longer list and reports nothing; that the list size is a
+        // control var and no object field value is tested in base_ui_tests
         $test_name = 'the more list of the start page reports no missing id';
         $msg->usr = null;
         $more_url = [url_var::MASK => views::START_ID, url_var::DISPLAY_LIST_SIZE => Config::LIMIT_MORE_LIST];

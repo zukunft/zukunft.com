@@ -13,9 +13,9 @@ src/main/php, api, http or src/test/php calls, for the developer to decide per
 function whether it is removed or kept; a function whose name appears as a quoted
 text may be called by name e.g. as a callable or a property hook and is marked
 
-1962 of 6835 public functions have at least 2 unit test calls; the 4664 functions below do not; the 209 functions of the last section are called nowhere
+1965 of 6837 public functions have at least 2 unit test calls; the 4663 functions below do not; the 209 functions of the last section are called nowhere
 
-## 1803 functions of main backend have no test at all
+## 1802 functions of main backend have no test at all
 
 ```
 \-- application
@@ -484,7 +484,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- id_or_phrase_list_id - 0 unit test calls
     \-- is_main - 0 unit test calls shared by 5 classes
     \-- load_by_obj_vars - 0 unit test calls
-    \-- load_phrase_names - 0 unit test calls
     \-- load_sql_by_name_single - 0 unit test calls
     \-- load_sql_by_phrase_list - 0 unit test calls
     \-- load_sql_obj_vars - 0 unit test calls shared by 3 classes
@@ -2082,7 +2081,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- id_to_code_id - 0 unit test calls
 ```
 
-## 893 functions of frontend have no test at all
+## 891 functions of frontend have no test at all
 
 ```
 \-- ListBase
@@ -2248,7 +2247,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- share_type_selector - 0 unit test calls shared by 2 classes
     \-- source_type_selector - 0 unit test calls shared by 2 classes
     \-- url_is_add_action - 0 unit test calls
-    \-- url_is_change_action - 0 unit test calls
     \-- user_expression - 0 unit test calls shared by 2 classes
     \-- value_selector - 0 unit test calls
     \-- value_type_selector - 0 unit test calls shared by 2 classes
@@ -2611,7 +2609,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- name_key - 0 unit test calls shared by 2 classes
     \-- number_symbols - 0 unit test calls
     \-- set_is_std - 0 unit test calls
-    \-- set_phrases_by_is_list - 0 unit test calls
     \-- set_phrases_of_fields - 0 unit test calls shared by 2 classes
     \-- sorted - 0 unit test calls
     \-- time_phrase - 0 unit test calls
@@ -3079,7 +3076,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- time_lst - 0 unit test calls shared by 3 classes
 ```
 
-## 1287 functions of main backend have incomplete tests
+## 1288 functions of main backend have incomplete tests
 
 ```
 \-- change
@@ -3426,6 +3423,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- is_similar - 6 unit test calls shared by 11 classes
     \-- load_by_ids - 13 unit test calls shared by 21 classes
     \-- load_by_phr_lst - 9 unit test calls shared by 6 classes
+    \-- load_phrase_names - 2 unit test calls shared by 2 classes
     \-- load_phrases - 2 unit test calls shared by 7 classes
     \-- load_sql_by_name - 16 unit test calls shared by 9 classes
     \-- load_sql_standard - 7 unit test calls shared by 7 classes
@@ -4598,7 +4596,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- table_extension - 5 unit test calls shared by 7 classes
 ```
 
-## 576 functions of frontend have incomplete tests
+## 577 functions of frontend have incomplete tests
 
 ```
 \-- ListBase
@@ -4992,6 +4990,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- has_phrase - 2 unit test calls shared by 2 classes
     \-- is_id_set - 5 unit test calls shared by 6 classes
     \-- is_std - 6 unit test calls shared by 5 classes
+    \-- load_phrase_names - 2 unit test calls shared by 2 classes
     \-- name_link - 15 unit test calls shared by 22 classes
     \-- phrase_link_list - 2 unit test calls shared by 2 classes
     \-- url_mapper - 47 unit test calls shared by 27 classes

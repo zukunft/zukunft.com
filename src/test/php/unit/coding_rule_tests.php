@@ -755,6 +755,28 @@ class coding_rule_tests
         $this->use_case_no_test_formula_tests($t);
         $this->html_form_balance_tests($t);
         $this->html_no_duplicate_id_tests($t);
+        $this->html_cut_page_tests($t);
+    }
+
+    /**
+     * check that a page that ends before its closing html tag is found, so that the test does not replace the snapshot
+     * of the complete page with it, e.g. the loading frame that the pod sends if it stops at the php time limit
+     *
+     * @param test_cleanup $t the test harness used for the assertion
+     */
+    function html_cut_page_tests(test_cleanup $t): void
+    {
+        $end = '</' . html_base::HTML . '>';
+        $page = '<' . html_base::HTML . '><' . html_base::BODY . '><p>' . words::MATH . '</p></'
+            . html_base::BODY . '>' . "\n    " . $end . "\n";
+        $loading = '<' . html_base::HTML . '><' . html_base::BODY . '><p>' . words::MATH . '</p>';
+        $test_name = 'a page that ends before its closing html tag is cut';
+        $t->assert_true($test_name, $t->html_is_cut($loading, $page));
+        // negative: the complete page and a new snapshot, whose file is still empty, are written
+        $test_name = 'a complete page is not cut';
+        $t->assert_false($test_name, $t->html_is_cut($page, $page));
+        $test_name = '... and a new snapshot is written also from a part of a page';
+        $t->assert_false($test_name, $t->html_is_cut($loading, ''));
     }
 
     /**

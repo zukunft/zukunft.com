@@ -286,6 +286,18 @@ class language_ui_tests
         $msg_ui->lan = null;
         $t->assert_text_not_contains($test_name, frontend::redirect_url($page_url, $msg_ui), url_var::LANGUAGE . url_var::EQ);
 
+        $t->subheader($ts . 'cache key');
+
+        // the back page of a blocked change names no language (see http/view.php), but it is shown in the language
+        // of the request, so its cache key takes the language of the page and not the one of the url
+        $test_name = 'the url of the cache key gets the language of the page';
+        $msg_ui->lan = languages::TRANSLATE;
+        $t->assert($test_name, frontend::url_with_page_language($page_url, $msg_ui), $de_url);
+        // negative: a page without language is cached without it, also if its url names one
+        $test_name = 'the url of the cache key of a page without language names none';
+        $msg_ui->lan = null;
+        $t->assert($test_name, frontend::url_with_page_language($de_url, $msg_ui), $page_url);
+
         $t->subheader($ts . 'links and forms');
 
         // the url builders get no message, so they read the language of the page from the request cache like the user

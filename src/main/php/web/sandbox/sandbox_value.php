@@ -312,6 +312,35 @@ class sandbox_value extends sandbox
     }
 
     /**
+     * load the names of the phrases that the url gives only by their id e.g. the preset phrase of the add value view,
+     * so that the title and the tooltips of the page name the value like its form (see ui_select::phrases_by_ids)
+     *
+     * @param user_message $msg with the requesting user and to report an id that names no phrase
+     * @return void
+     */
+    function load_phrase_names(user_message $msg): void
+    {
+        $phr_lst = $this->phr_lst();
+        if (!$phr_lst->is_empty() and !$this->has_named_phrases()) {
+            $named_lst = new phrase_list();
+            $named_lst->load_by_ids($phr_lst->id_lst(), $msg);
+            $lst = [];
+            foreach ($phr_lst->lst() as $phr) {
+                $named = $named_lst->cached_phrase($phr);
+                // like the load of a single object, e.g. for a phrase that has been deleted since the url was created
+                if ($named->name() == '') {
+                    $msg->add_warning_with_vars(msg_id::OBJECT_NOT_FOUND, [
+                        msg_id::VAR_CLASS_NAME => library::class_to_name_translated(phrase::class),
+                        msg_id::VAR_ID => $phr->id(),
+                    ]);
+                }
+                $lst[] = $named;
+            }
+            $this->grp->set_lst($lst);
+        }
+    }
+
+    /**
      * @returns phrase_list the list of phrases as an object
      */
     function phr_lst(): phrase_list

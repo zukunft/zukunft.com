@@ -117,6 +117,24 @@ class word_ui_tests
         $wrd_no_id = new word();
         $wrd_no_id->url_mapper($no_id_url, new user_message());
         $t->assert_true($test_name, $wrd_no_id->plural === null);
+        // an existing word is named by its id, so only its change or delete needs the id
+        $test_name = 'the update of a word is a change';
+        $wrd = new word();
+        $chg_url = [url_var::ACTION => url_var::CRUD_UPDATE];
+        $t->assert_true($test_name, $wrd->url_is_change_action($chg_url));
+        $test_name = '... like the delete';
+        $chg_url = [url_var::ACTION => url_var::CRUD_DELETE];
+        $t->assert_true($test_name, $wrd->url_is_change_action($chg_url));
+        $test_name = '... and the edit view without a crud action';
+        $chg_url = [url_var::MASK => views::WORD_EDIT_ID];
+        $t->assert_true($test_name, $wrd->url_is_change_action($chg_url));
+        // negative: the page of a word shows it and an add creates a word that has no id yet
+        $test_name = 'the page of a word is no change';
+        $chg_url = [url_var::MASK => views::WORD_ID];
+        $t->assert_false($test_name, $wrd->url_is_change_action($chg_url));
+        $test_name = '... and the crud action overrules the view e.g. the create posted with the edit view';
+        $chg_url = [url_var::ACTION => url_var::CRUD_CREATE, url_var::MASK => views::WORD_EDIT_ID];
+        $t->assert_false($test_name, $wrd->url_is_change_action($chg_url));
 
         $t->subheader($ts . 'crud guard');
         $test_name = 'add without a message user reports the missing user';

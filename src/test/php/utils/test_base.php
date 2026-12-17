@@ -2490,10 +2490,29 @@ class test_base
         }
         $result = $this->assert_typed($test_name, $actual, $expected, $file_type, $exe_max_time);
         if (!$result and test_files::AUTO_UPDATE_TEST_FILES) {
-            $this->update_path_file($file_path, $this->file_content($actual, $file_type));
-            $this->step('updated ' . $file_path);
+            if ($file_type == test_files::HTML and $this->html_is_cut($actual, $expected)) {
+                $this->step('not updated ' . $file_path . ', because the page ends before its closing html tag');
+            } else {
+                $this->update_path_file($file_path, $this->file_content($actual, $file_type));
+                $this->step('updated ' . $file_path);
+            }
         }
         return $result;
+    }
+
+    /**
+     * true if the snapshot is a complete page and the actual page ends before its closing html tag, e.g. the loading
+     * frame that the pod sends if it stops at the php time limit (see docs/llm/pending.md finding 6), so that the
+     * snapshot is not replaced by it; a new snapshot, whose file is still empty, is written from any page
+     *
+     * @param string $actual the html of the page created by the test
+     * @param string $expected the html of the snapshot or an empty string if the file does not yet exist
+     * @return bool true if the actual page is a cut copy of a complete page
+     */
+    function html_is_cut(string $actual, string $expected): bool
+    {
+        $end = '</' . html_base::HTML . '>';
+        return str_ends_with(trim($expected), $end) and !str_ends_with(trim($actual), $end);
     }
 
     /**

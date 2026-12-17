@@ -9,10 +9,10 @@ browser: firefox, timer resolution: 0.02 ms
 | | sample | generated page |
 |---|---:|---:|
 | html size (kB) | 109 | 218 |
-| load until the test script (ms) | 89.86 | 30.34 |
-| test call of the page load (ms) | 113.17 | 43.38 |
-| test call of the edits (ms) | 454.46 | 374.96 |
-| test call of the parts of an edit (ms) | 99.63 | 85.90 |
+| load until the test script (ms) | 63.84 | 37.00 |
+| test call of the page load (ms) | 103.00 | 56.46 |
+| test call of the edits (ms) | 404.35 | 379.75 |
+| test call of the parts of an edit (ms) | 89.28 | 116.46 |
 | fields measured | 10 | 10 |
 | fields not measured | 24 | 24 |
 
@@ -20,50 +20,50 @@ browser: firefox, timer resolution: 0.02 ms
 
 | field | sample (ms) | generated page (ms) | generated / sample |
 |---|---:|---:|---:|
-| Header label | 4.15 | 5.82 | 1.4 |
-| Direction | 5.44 | 5.31 | 1.0 |
-| Row label | 5.72 | 4.51 | 0.8 |
-| Level shown | 6.06 | 4.44 | 0.7 |
-| Empty rows | 4.87 | 4.43 | 0.9 |
-| Order rule | 5.16 | 3.94 | 0.8 |
-| Frozen columns | 4.82 | 3.80 | 0.8 |
-| Row limit | 4.85 | 3.77 | 0.8 |
-| Page size | 5.54 | 3.72 | 0.7 |
-| Row verb | 10.08 | 3.52 | 0.3 |
-| mean | 5.67 | 4.33 | 0.8 |
+| Level shown | 5.12 | 5.65 | 1.1 |
+| Header label | 3.65 | 5.30 | 1.5 |
+| Frozen columns | 3.69 | 4.51 | 1.2 |
+| Order rule | 3.61 | 4.38 | 1.2 |
+| Page size | 3.39 | 4.34 | 1.3 |
+| Row verb | 3.65 | 4.30 | 1.2 |
+| Row label | 3.72 | 4.14 | 1.1 |
+| Direction | 3.63 | 4.04 | 1.1 |
+| Row limit | 4.92 | 3.95 | 0.8 |
+| Empty rows | 3.29 | 3.64 | 1.1 |
+| mean | 3.87 | 4.43 | 1.1 |
 
-## Most time consuming parts of the generated page by an edit of Header label
+## Most time consuming parts of the generated page by an edit of Level shown
 
-The functions and the html by their own time without the functions that they call (10 of 99):
-
-| part | kind | calls per edit | ms per edit |
-|---|---|---:|---:|
-| fmtNumber | function | 116.00 | 1.70 |
-| set innerHTML | html | 10.00 | 0.41 |
-| isChanged | function | 536.00 | 0.21 |
-| groupOf | function | 288.00 | 0.20 |
-| escapeHtml | function | 327.00 | 0.13 |
-| cellHtml | function | 56.00 | 0.09 |
-| fieldsWith | function | 8.00 | 0.08 |
-| cellValue | function | 76.00 | 0.07 |
-| txt | function | 172.00 | 0.07 |
-| childrenOf | function | 108.00 | 0.06 |
-
-## Most time consuming parts of the sample by an edit of Row verb
-
-The functions and the html by their own time without the functions that they call (10 of 86):
+The functions and the html by their own time without the functions that they call (10 of 100):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| fmtNumber | function | 92.00 | 1.68 |
-| set innerHTML | html | 10.00 | 0.69 |
-| groupOf | function | 288.67 | 0.34 |
-| isChanged | function | 536.00 | 0.32 |
-| escapeHtml | function | 303.33 | 0.19 |
-| fieldsWith | function | 8.00 | 0.17 |
-| txt | function | 154.00 | 0.14 |
-| cellHtml | function | 48.00 | 0.13 |
+| fmtNumber | function | 154.67 | 2.37 |
+| set innerHTML | html | 10.00 | 0.60 |
+| groupOf | function | 288.67 | 0.26 |
+| isChanged | function | 536.00 | 0.26 |
+| fieldsWith | function | 8.00 | 0.21 |
+| escapeHtml | function | 330.00 | 0.16 |
+| cellHtml | function | 74.67 | 0.14 |
+| txt | function | 172.67 | 0.13 |
+| isYear | function | 333.33 | 0.10 |
+| bodyRow | function | 28.00 | 0.10 |
+
+## Most time consuming parts of the sample by an edit of Level shown
+
+The functions and the html by their own time without the functions that they call (10 of 101):
+
+| part | kind | calls per edit | ms per edit |
+|---|---|---:|---:|
+| fmtNumber | function | 156.00 | 2.12 |
+| set innerHTML | html | 10.00 | 0.55 |
+| groupOf | function | 288.67 | 0.23 |
+| isChanged | function | 536.00 | 0.22 |
+| fieldsWith | function | 8.00 | 0.19 |
+| cellHtml | function | 80.00 | 0.17 |
+| escapeHtml | function | 330.00 | 0.16 |
 | paintTable | function | 2.00 | 0.11 |
-| bodyRow | function | 24.00 | 0.11 |
+| cellValue | function | 113.33 | 0.11 |
+| txt | function | 170.00 | 0.09 |
 
 ## Measured fields of only one page (0)

@@ -4,8 +4,8 @@
             "pageid": 5869,
             "ns": 0,
             "title": "Q4917",
-            "lastrevid": 2583413225,
-            "modified": "2026-12-16T08:13:18Z",
+            "lastrevid": 2583871854,
+            "modified": "2026-12-17T04:12:38Z",
             "type": "item",
             "id": "Q4917",
             "labels": {
@@ -848,6 +848,18 @@
                 "nv": {
                     "language": "nv",
                     "value": "Wááshindoon Bikéyah bibéeso"
+                },
+                "mg": {
+                    "language": "mg",
+                    "value": "Dôlara amerikana"
+                },
+                "isv": {
+                    "language": "isv",
+                    "value": "Dolar SŠA"
+                },
+                "lez": {
+                    "language": "lez",
+                    "value": "Доллар АСШ"
                 }
             },
             "descriptions": {
@@ -1707,12 +1719,6 @@
                     {
                         "language": "hy",
                         "value": "դոլար"
-                    }
-                ],
-                "cy": [
-                    {
-                        "language": "cy",
-                        "value": "$"
                     }
                 ],
                 "ckb": [

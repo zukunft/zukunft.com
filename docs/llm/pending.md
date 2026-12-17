@@ -15,10 +15,15 @@ full installation.
 5. **the table view without a phrase stops**: https://www.zukunft.com/http/view.php?m=2 shows only the "Collecting
    data" part and the page never follows
 6. the first call of a page that is not cached takes up to 30 s (`?q=de` 32 s, `m=2&id=-1333` 24 s), the next 0.5 s;
-   also on localhost the NPP page `m=16&id=-4108&sc=0` of the test has passed the 30 s of php 5 times on 14 and 15 Dec
+   also on localhost the NPP page `m=16&id=-4108&sc=0` of the test has passed the 30 s of php 6 times from 14 to 16 Dec
    (`q=de` and `q=en`, `/var/log/apache2/error.log`), e.g. in `ui_list::calculator_field_plan` →
    `calculator_best_values` → `field_value_phrases` → `phrase_list::children`, and then sends only the loading frame
-   (5,636 instead of 351,000 bytes), which the test wrote as the snapshot `npp_ch_vote_de.html`
+   (5,636 instead of 351,000 bytes), which the test wrote as the snapshot `npp_ch_vote_de.html`, again on 17 Dec at
+   01:27 (`web/sandbox/db_object.php:444`); since 17 Dec `test_base::assert_file` keeps the snapshot of a complete page
+   if the page of the test ends before `</html>` (`html_is_cut`, not yet tested); the place differs each
+   time (16 Dec in `html_base::theme_colours` → `config::get_by_names_specific`), so the whole page is close to the
+   limit; not yet measured: each config lookup goes through every config value and builds the phrase names of each
+   value up to four times, and the theme colours alone look up about 90 values
 
 works: the start view and its table, the static start pages, the four calculators of the pinned views, the search,
 About, the docs and the language switch with `q`
@@ -50,15 +55,15 @@ their last step and count its errors
 #### questions to the developer
 
 - a local Debian 13 vm for `test.yml` before the next installation too, for what a reset does not test: the
-  packages, apache, the `.env` and the ansible steps? -> yes if possible
+  packages, apache, the `.env` and the ansible steps? -> yes, if possible
 - the ansible role writes the pages of the pinned views only with `zukunft_initial_install and zukunft_run_tests`
-  (`main.yml`), which prod never sets, but `install.sh` writes them in every install: which condition?
+  (`main.yml`), which prod never sets, but `install.sh` writes them in every install: which condition? -> after an sible installation the pinned pages should also be wriiten once
 - 152 of the 379 view pages accept any title, because a visitor is sent to another view there: should the title of
-  an admin page be required not to name the admin view, because `frontend::admin_mask_denied` compares the pinned ids?
+  an admin page be required not to name the admin view, because `frontend::admin_mask_denied` compares the pinned ids? -> yes, use correct titles also for admin pages
 - `http/view.php` applies the ip block only to a numeric `m`, so `m=word_edit` shows the edit form to a visitor (the
-  api still refuses the save): fix it?
+  api still refuses the save): fix it? -> yes fix it to use the view id 
 - the title separator is fixed to `def::FALLBACK_TITLE_SEPARATOR`, so a pod with another separator reports every
-  title: accepted?
+  title: accepted? -> yes, accepted
 
 ### 4. the login, the signup and other views without an id report a missing id
 
@@ -68,6 +73,15 @@ the url are now mapped; the signup itself was not stopped, because `action_signu
 task can be deleted after the next error free `test/test.php`
 
 ### 5. the guest page cache in the language of the page (finding 4)
+
+fixed 2026-12-17, not yet tested: the page is shown in the language of the url of the request (`frontend::start`),
+but the cache key read the language from the url that `http/view.php` may have replaced, e.g. by the back page of a
+change that an ip user may not do (`url_par_from_back_part`, whose back part never names the language), so e.g. a
+crawler that follows the link "edit view" `m=85&id=158&9m=158&q=de` of the German page stores it under the key
+`m=158&id=0`, if that key has no page yet; the view menu has this link on every page; now both cache functions build
+the key from `frontend::url_with_page_language`; the wrong rows on zukunft.com go with the empty database of the next
+installation; `db_cache_page::api_key` is not involved, because only tests call it; this task can be deleted after
+the next error free `test/test.php`
 
 ### 6. the table view without a phrase (finding 5)
 
@@ -311,9 +325,11 @@ decided by the developer (2026-12-14): no upgrade script, the missing field `lan
 - whether `db_cache_page::api_key` gets a required language parameter; the names `html_base::form_user` and
   `url_with_user`, which now also add `q` (L4c)
 
-## add entry to table
+## add a new entry to table
 
 ### javascript add view
+
+if not otherwise stated every table sould allow to add a new entry using a plus icon with a link at the end. E.g. for the table 'global problems' if the plus icon is pressed an add phrase view should be show that allows the user to add a word or a triple that is part of a new global problem triple. based on the existing global problem triples the most often (config.yaml value in percent) used triples, values and formulas are also requested within the same view. E.g. for global problem at least the potential loss, a solution and the gain of the solution should be requested in the view, so that all changes could be confirmd wth one click
 
 ### create js views
 

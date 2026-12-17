@@ -399,6 +399,8 @@ class a_selected_test extends all_unit_tests
         //new ip_range_tests()->run($this);
         // every translation file has a text for every message e.g. the new it.yaml
         new coding_rule_tests()->run($this);
+        // a page cut by the time limit of the pod does not replace the snapshot of the complete page
+        new coding_rule_tests()->html_cut_page_tests($this);
         //new change_link_validation_tests()->run($this);
         //new sql_tests()->run($this);
         // the reset of the sys_log throttle by the db setup
@@ -811,7 +813,8 @@ class a_selected_test extends all_unit_tests
             new user_ui_tests()->run($this);
             // the snapshot of every component type, whose list of all languages is in up to three columns now
             new horizontal_ui_tests()->run($this, $ui);
-            //new word_ui_tests()->run($this, $ui->dto->typ_lst_cache);
+            // only the change or the delete of a word needs its id (url_is_change_action)
+            new word_ui_tests()->run($this, $ui->dto->typ_lst_cache);
             //new word_list_ui_tests()->run($this);
             //new verb_ui_tests()->run($this);
             //new verb_list_ui_tests()->run($this);
@@ -893,7 +896,8 @@ class a_selected_test extends all_unit_tests
             //new view_write_url_tests()->run($this);
             //new component_write_url_tests()->run($this);
             //new ref_write_url_tests()->run($this);
-            //new value_write_url_tests()->run($this);
+            // the add value pages of a write run without the base words in the request cache, like on a pod
+            new value_write_url_tests()->run($this);
             //new signup_write_url_tests()->run($this);
             //new login_write_url_tests()->run($this);
             //new verb_write_url_tests()->run($this);

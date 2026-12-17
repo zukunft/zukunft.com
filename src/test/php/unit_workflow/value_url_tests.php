@@ -466,21 +466,24 @@ class value_url_tests extends url_test_base
     }
 
     /**
-     * the base words that the add value workflows preset or select in the request cache, because a
-     * read run takes the phrases of the add form and the names of the saved value only from the cache
+     * the base words that the add value workflows preset or select in the request cache of a read run,
+     * which takes the phrases of the add form and the names of the saved value only from the cache
      * (see ui_select::phrases_by_ids), so it would else drop the preset city from the form and link it
-     * without a name on the page of the saved value
+     * without a name on the page of the saved value; a write run renders like a pod, which loads the
+     * names from the backend (see sandbox_value::load_phrase_names), so its snapshots show what a user sees
      */
     private function add_base_words_to_cache(): void
     {
-        $t_wrd = new test_words($this->t);
-        $lst = new phrase_list($this->t->usr1);
-        foreach ([$t_wrd->word_city(), $t_wrd->word_canton()] as $wrd) {
-            if ($this->req->dto->phr_lst->get($wrd->id()) == null) {
-                $lst->add($wrd->phrase());
+        if ($this->req->test_mode) {
+            $t_wrd = new test_words($this->t);
+            $lst = new phrase_list($this->t->usr1);
+            foreach ([$t_wrd->word_city(), $t_wrd->word_canton()] as $wrd) {
+                if ($this->req->dto->phr_lst->get($wrd->id()) == null) {
+                    $lst->add($wrd->phrase());
+                }
             }
+            $this->add_phrases_to_cache($lst);
         }
-        $this->add_phrases_to_cache($lst);
     }
 
     /**

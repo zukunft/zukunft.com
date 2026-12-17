@@ -514,6 +514,24 @@ class frontend
     }
 
     /**
+     * the url of the page with the language that it is shown in, which frontend::start takes from the url of the
+     * request, so that e.g. the back page of a blocked change, whose url names no language (see http/view.php), is
+     * cached in that language and not as the page in the default language
+     *
+     * @param array $url_array the url of the page e.g. [url_var::MASK => views::LANGUAGE_SELECT_ID]
+     * @param user_message_ui $msg_ui with the known language of the page or null for a page without language
+     * @return array the url with url_var::LANGUAGE set to the language of the page or without it if the page has none
+     */
+    static function url_with_page_language(array $url_array, user_message_ui $msg_ui): array
+    {
+        unset($url_array[url_var::LANGUAGE]);
+        if ($msg_ui->lan !== null) {
+            $url_array[url_var::LANGUAGE] = $msg_ui->lan;
+        }
+        return $url_array;
+    }
+
+    /**
      * the language of the ui texts ($mtr) of the page (see docs/llm/state-and-messages.md)
      *
      * @param string|null $url_lan the code id of the language of the page url; null if the url names none
@@ -1446,6 +1464,10 @@ class frontend
                 $wrd = $usr->last_term();
             }
         }
+        // the url gives the phrases of a value only by their id e.g. the preset phrase of the add value view
+        if (!$test_mode and $dbo instanceof sandbox_value_ui) {
+            $dbo->load_phrase_names($msg_ui);
+        }
         $this->load_page_end();
 
         // an admin protected object can still be changed by a normal user (the change creates the
@@ -1763,7 +1785,9 @@ class frontend
         $usr_id = self::session_user_id();
         $uses_sandbox = (($msg_ui->usr?->uses_sandbox ?? false) and $usr_id == 0);
         if (!$uses_sandbox) {
-            $url_key = $this->url_cache_key($url_array, $usr_id);
+            // the key names the language that the page is shown in, also if http/view.php has replaced the url
+            $key_url = self::url_with_page_language($url_array, $msg_ui);
+            $url_key = $this->url_cache_key($key_url, $usr_id);
             if ($url_key != '') {
                 $cac_page = new db_cache_page();
                 // TODO Prio 1 avoid the backend bridge
@@ -1861,7 +1885,9 @@ class frontend
         // an action request is always rendered live because the data has just been changed
         $url_key = '';
         if (!$is_action) {
-            $url_key = $this->url_cache_key($url_array, $usr_id);
+            // the key names the language that the page is shown in, also if http/view.php has replaced the url
+            $key_url = self::url_with_page_language($url_array, $msg_ui);
+            $url_key = $this->url_cache_key($key_url, $usr_id);
         }
         // a page that shows a user but is keyed without one - e.g. a render without a php session
         // like a workflow test or a page refresh job - would become the standard page of everybody
