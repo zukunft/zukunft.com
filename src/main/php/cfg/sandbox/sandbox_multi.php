@@ -3887,7 +3887,9 @@ class sandbox_multi extends db_object_multi_user
             if ($qp != null) {
                 $db_con->insert($qp, 'add user ' . $obj_name, $msg, new sql_message(), true, true);
             } else {
-                $this->report_empty_write('user overwrite', $msg);
+                // the fields of the compare with the standard row show why the save expected a change
+                $std_diff = $this->diff_fields($std_rec, $msg);
+                $this->report_empty_write('user overwrite', $msg, $std_diff->names());
             }
         }
     }
@@ -4072,12 +4074,17 @@ class sandbox_multi extends db_object_multi_user
      *
      * @param string $write the name of the skipped write e.g. 'update'
      * @param user_message $msg to show the link to the system log entry
+     * @param array $found_names the fields in which the caller has found the change e.g. ['source_id']
      * @return void
      */
-    private function report_empty_write(string $write, user_message $msg): void
+    private function report_empty_write(string $write, user_message $msg, array $found_names = []): void
     {
+        $found_txt = '';
+        if ($found_names != []) {
+            $found_txt = ', although the compare with the standard row names ' . implode(', ', $found_names);
+        }
         log_warning_msg('the ' . $write . ' of ' . $this->dsp_id()
-            . ' is not saved, because sql_write finds no changed field', $msg);
+            . ' is not saved, because sql_write finds no changed field' . $found_txt, $msg);
     }
 
     /**
@@ -4318,6 +4325,24 @@ class sandbox_multi extends db_object_multi_user
         user_message  $msg
     ): bool
     {
+        $fvt_lst = $this->diff_fields($db_obj, $msg);
+        $result = $fvt_lst->is_empty_except_internal_fields();
+        return $result;
+    }
+
+    /**
+     * the fields that differ from the given object in the compare of no_diff, which names e.g. the fields
+     * that made the save expect a change of the user row
+     *
+     * @param sandbox_multi $db_obj the user database or standard record for compare
+     * @param user_message $msg collect the messages of the compare
+     * @return sql_par_field_list the changed fields including the internal fields e.g. the last update
+     */
+    function diff_fields(
+        sandbox_multi $db_obj,
+        user_message  $msg
+    ): sql_par_field_list
+    {
         // for the check it is not relevant if only the user differs
         $chk_obj = clone $this;
         $chk_obj->set_user($db_obj->get_user());
@@ -4331,7 +4356,7 @@ class sandbox_multi extends db_object_multi_user
             $chk_obj->set_source(null);
         }
         $fvt_lst = $chk_obj->db_fields_changed($db_obj, $msg);
-        return $fvt_lst->is_empty_except_internal_fields();
+        return $fvt_lst;
     }
 
     /**

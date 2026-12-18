@@ -444,6 +444,9 @@ class test_base
     // files from the first differing byte, because a char diff of a large binary file can take hours
     const string BINARY_SAME = 'the same bytes';
     const int BINARY_DIFF_CONTEXT = 60;
+    // the result of assert_page_complete for a complete page and the start of the result for a page that the pod has cut
+    const string PAGE_COMPLETE = 'the page ends with its closing html tag';
+    const string PAGE_CUT_AFTER = 'the page ends after the loading step ';
     const string FILE_EXT = '.sql';
     const string FILE_MYSQL = '_mysql';
     // the separator of the keys of the path to an id of a hand made sample e.g. "words/3/id"
@@ -620,7 +623,7 @@ class test_base
         }
         // and not shortly after a line of the system log e.g. the own progress of an import
         $sys_log = isset($sys->log_txt) ? $sys->log_txt : null;
-        return $log_txt?->progress('progress: ' . $text, $this->progress_sec, $sys_log) ?? false;
+        return $log_txt?->progress('progress ' . $text, $this->progress_sec, $sys_log) ?? false;
     }
 
     function set_users(): void
@@ -2225,6 +2228,25 @@ class test_base
     }
 
     /**
+     * the phrase data seed of a pod page carries the id and the name of the requesting guest, which the test cleanup
+     * removes, so that each run creates the guest with a new id and names it by the ip of the request
+     * (users::TEST_GUEST_NAMES); so both are removed before the page is compared; only for the snapshot, the real
+     * page keeps the user of the phrase data
+     *
+     * @param string $html the rendered html page
+     * @return string the html page with the phrase data seed without the user id and the user name
+     */
+    function fix_volatile_phrase_data_user(string $html): string
+    {
+        $seed_start = '/(id="' . system_page::CALC_EDITOR_SEED_ID . '">\{[^<]*?)"';
+        // the header names the user before the version and the selection, so each field is followed by a comma
+        $id_pattern = $seed_start . json_fields::USER_ID . '":\d+,/';
+        $name_pattern = $seed_start . json_fields::USER . '":"(?:[^"\\\\]|\\\\.)*",/';
+        $html = preg_replace($id_pattern, '${1}', $html, 1);
+        return preg_replace($name_pattern, '${1}', $html, 1);
+    }
+
+    /**
      * a page that takes longer than the expected response time starts with the loading text
      * (html_base::loading_start), whose count starts at the seconds since the request start,
      * so the count is replaced by the fixed test seconds for both the actual page and the snapshot
@@ -2511,8 +2533,36 @@ class test_base
      */
     function html_is_cut(string $actual, string $expected): bool
     {
+        return ($this->html_is_complete($expected) and !$this->html_is_complete($actual));
+    }
+
+    /**
+     * @param string $html the html of a page
+     * @return bool true if the page ends with its closing html tag
+     */
+    function html_is_complete(string $html): bool
+    {
         $end = '</' . html_base::HTML . '>';
-        return str_ends_with(trim($expected), $end) and !str_ends_with(trim($actual), $end);
+        return str_ends_with(trim($html), $end);
+    }
+
+    /**
+     * check that a page of the pod is complete, because the pod sends only its loading frame if it stops at the php
+     * time limit (docs/llm/pending.md task 6); the error names the last loading step with its seconds instead of a
+     * diff of the whole page, so that the caller can skip the checks that need the complete page
+     *
+     * @param string $test_name the description of the test
+     * @param string $html the html page of the pod
+     * @param float $exe_max_time the expected max time to get the page
+     * @return bool true if the page ends with its closing html tag
+     */
+    function assert_page_complete(string $test_name, string $html, float $exe_max_time = self::TIMEOUT_LIMIT): bool
+    {
+        $actual = self::PAGE_COMPLETE;
+        if (!$this->html_is_complete($html)) {
+            $actual = self::PAGE_CUT_AFTER . '"' . $this->pod_step_text($this->last_loading_step($html)) . '"';
+        }
+        return $this->assert($test_name, $actual, self::PAGE_COMPLETE, $exe_max_time);
     }
 
     /**
@@ -7292,6 +7342,79 @@ class test_base
         curl_close($curl);
         $sys->times->switch();
         return $page;
+    }
+
+    /**
+     * request a slow page of this pod and write a progress line with the last loading step of the pod
+     * (html_base::loading_step) while the log has no line, so that the log shows what the pod does
+     *
+     * @param string $url the complete url of the requested page
+     * @return string the html page or an empty string if the page cannot be requested
+     */
+    function pod_page(string $url): string
+    {
+        global $sys;
+
+        $sys->times->switch(system_time_type::LOCALHOST_VIEWS);
+        $step = '';
+        $start = microtime(true);
+        $curl = curl_init($url);
+        curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+        // stops like file_get_contents if the pod sends nothing for the socket timeout
+        curl_setopt($curl, CURLOPT_LOW_SPEED_LIMIT, 1);
+        curl_setopt($curl, CURLOPT_LOW_SPEED_TIME, (int)ini_get('default_socket_timeout'));
+        curl_setopt($curl, CURLOPT_NOPROGRESS, false);
+        curl_setopt($curl, CURLOPT_XFERINFOFUNCTION, function ($curl, $total, $received) use (&$step, $start): int {
+            $this->progress(round(microtime(true) - $start, 1) . ' sec: ' . $this->pod_step_text($step));
+            return 0;
+        });
+        $page = '';
+        curl_setopt($curl, CURLOPT_WRITEFUNCTION, function ($curl, string $chunk) use (&$page, &$step): int {
+            $page .= $chunk;
+            $chunk_step = $this->last_loading_step($chunk);
+            if ($chunk_step != '') {
+                $step = $chunk_step;
+            }
+            return strlen($chunk);
+        });
+        if (curl_exec($curl) === false) {
+            $this->dsp_warning('requesting ' . $url . ' failed due to ' . curl_error($curl));
+            $page = '';
+        }
+        curl_close($curl);
+        $sys->times->switch();
+        return $page;
+    }
+
+    /**
+     * @param string $html a page or a part of it e.g. a chunk of the answer of the pod
+     * @return string the text of the last loading step (html_base::loading_step) or an empty string if it has none
+     */
+    function last_loading_step(string $html): string
+    {
+        $result = '';
+        $step_start = '<' . html_base::P . ' ' . html_base::CLASS_HTML . '="' . html_base::CLASS_LOADING_STEP . '">';
+        $pos = strrpos($html, $step_start);
+        if ($pos !== false) {
+            $text = substr($html, $pos + strlen($step_start));
+            $result = html_entity_decode(strstr($text, '<', true) ?: $text);
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $step the loading step of the pod e.g. "Loading X: phrase_data_walk, sql y (19 seconds)"
+     * @return string the step with its seconds before the api step e.g. "Loading X (19 seconds): phrase_data_walk, sql y"
+     */
+    private function pod_step_text(string $step): string
+    {
+        $result = $step;
+        $sep_pos = strpos($step, rest_call::API_STEP_SEP);
+        $sec_pos = strrpos($step, ' (');
+        if ($sep_pos !== false and $sec_pos !== false and $sec_pos > $sep_pos) {
+            $result = substr($step, 0, $sep_pos) . substr($step, $sec_pos) . substr($step, $sep_pos, $sec_pos - $sep_pos);
+        }
+        return $result;
     }
 
     /**

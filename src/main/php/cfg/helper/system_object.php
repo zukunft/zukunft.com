@@ -101,6 +101,9 @@ class system_object
     // these errors are still counted in errors below (log_keep_error counts also a dropped entry), so a log
     // loop is never hidden, and this counter tells how many of the errors the log writer caused
     public int $log_dropped = 0;
+    // false from the start of the database setup until the sys_log has its levels, functions and system users, so
+    // that log_msg keeps an entry in the text error log instead of an insert that would fail (sql_db::setup_db)
+    public bool $sys_log_ready = true;
     // the log object for standard io logging
     public text_log $log_txt;
 

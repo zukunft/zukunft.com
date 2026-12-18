@@ -84,6 +84,7 @@ use Zukunft\ZukunftCom\main\php\cfg\view\view;
 use Zukunft\ZukunftCom\main\php\cfg\view\view_db;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple_db;
+use Zukunft\ZukunftCom\main\php\cfg\system\job;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\cfg\word\word_db;
 use Zukunft\ZukunftCom\main\php\web\component\component_link as component_link_ui;
@@ -992,6 +993,14 @@ class sandbox_tests
 
         $test_name = 'the missing overwrite text has no unresolved message variable left';
         $t->assert_text_not_contains($test_name, $miss_txt, msg_id::VAR_START);
+
+        // else the load of an object of another owner writes a warning that the user ids do not match
+        $test_name = 'the user of a sandbox row is the owner and not the user who sees the object';
+        $wrd = new word($t->usr1);
+        $t->assert_true($test_name, $wrd->row_user_is_owner());
+        $test_name = '... but the user of a job row is the user of the job';
+        $job = new job($t->usr1);
+        $t->assert_false($test_name, $job->row_user_is_owner());
 
         // test if two sources are supposed to be the same
         $src1 = new source($t->usr1);

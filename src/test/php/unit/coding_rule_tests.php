@@ -760,7 +760,8 @@ class coding_rule_tests
 
     /**
      * check that a page that ends before its closing html tag is found, so that the test does not replace the snapshot
-     * of the complete page with it, e.g. the loading frame that the pod sends if it stops at the php time limit
+     * of the complete page with it, e.g. the loading frame that the pod sends if it stops at the php time limit,
+     * and that the last loading step of such a page is found for the error of the test (test_base::assert_page_complete)
      *
      * @param test_cleanup $t the test harness used for the assertion
      */
@@ -777,6 +778,19 @@ class coding_rule_tests
         $t->assert_false($test_name, $t->html_is_cut($page, $page));
         $test_name = '... and a new snapshot is written also from a part of a page';
         $t->assert_false($test_name, $t->html_is_cut($loading, ''));
+        $test_name = 'a page with its closing html tag is complete';
+        $t->assert_true($test_name, $t->html_is_complete($page));
+        $test_name = '... but not a page that ends before it';
+        $t->assert_false($test_name, $t->html_is_complete($loading));
+        // a cut page of the pod is reported with the step after which the pod has stopped
+        $test_name = 'the last loading step of a cut page is found';
+        $html = new html_base();
+        $steps = $loading . $html->loading_step(words::MATH) . $html->loading_step(words::PERCENT);
+        $step = $t->last_loading_step($steps);
+        $t->assert($test_name, $step, words::PERCENT);
+        $test_name = '... but none in a page without a loading step';
+        $step = $t->last_loading_step($page);
+        $t->assert($test_name, $step, '');
     }
 
     /**

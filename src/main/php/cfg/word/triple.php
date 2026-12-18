@@ -394,15 +394,17 @@ class triple extends sandbox_link_named
         // the mapping continues by the result of the parent and not by the id (rule "Explicit is better than implicit")
         $result = parent::row_mapper_sandbox($db_row, $msg, $load_std, $allow_usr_protect, $id_fld, $name_fld, $type_fld);
         if ($result) {
+            // the empty from phrase of a unit triple such as "m/s" comes as the string 0, which is no phrase id
+            // like a null (same as api_mapper)
             if (array_key_exists(triple_fields::FLD_FROM, $db_row)) {
                 $phr_id = $db_row[triple_fields::FLD_FROM];
-                if ($phr_id != null) {
+                if ($phr_id != null and $phr_id != 0) {
                     $this->get_from()->set_obj_from_id($phr_id);
                 }
             }
             if (array_key_exists(triple_fields::FLD_TO, $db_row)) {
                 $phr_id = $db_row[triple_fields::FLD_TO];
-                if ($phr_id != null) {
+                if ($phr_id != null and $phr_id != 0) {
                     $this->get_to()->set_obj_from_id($phr_id);
                 }
             }
@@ -1519,9 +1521,12 @@ class triple extends sandbox_link_named
             // use the updated generated name or the generated name loaded from the database
             $this->name_generated = $name_generated;
         } else {
-            // worst case use null
             $this->name_generated = null;
-            log_warning('No name found for triple ' . $this->id());
+            // only an info, which the default log level does not write, because e.g. a triple with a given name
+            // is saved without a generated name;
+            // with the name and not dsp_id, whose user would split the gap in the data into one entry per user;
+            // the generated name of a list is not known here, because the list maps the phrase names after the triple
+            log_info('No generated name found for triple "' . $this->name(true) . '" (' . $this->id() . ')');
         }
     }
 

@@ -62,6 +62,7 @@ class sql_par
     public sql_par_field_list $par_fld_lst; //
     public string $ext;     // the extension used e.g. to decide if the index is int or string
     public sql_type $typ; // to handle table that does not have a bigint prime index
+    public string $status = ''; // what the status line of a slow call shows about this write e.g. the text of a warning (sys_log::status_text)
 
     /**
      * @param string $class the name of the calling class used for the unique query name

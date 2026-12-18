@@ -1,5 +1,14 @@
 # pending prio 2
 
+## the user in the phrase data of a page that guests share
+
+The phrase data seed of a calculator page names the requesting user (`phrase_data::header`: `user_id` and `user`,
+which is the ip address for a guest, `user::name`). Guests share one cached page (`frontend.php`, like the session
+token that `db_cache_page::restore_session_token` replaces), so every later guest gets the id and the ip address of
+the guest who has rendered the page first, and `calculator_editor.js` sends this id as `u` of its phrase data call.
+Since 2026-12-18 only the snapshot compare removes them (`test_base::fix_volatile_phrase_data_user`, decided by the
+developer); the page itself is unchanged.
+
 ## new ch npp
 
 add the costs for the power network adjustments to the new_ch_npp calculator and add a few sample calculators based on concrete location what the additional network cost are and based on these samples estimate an average
@@ -4490,3 +4499,18 @@ their data is silently dropped there:
   `notes_replaced_by_words`. Removing the wrapper alone would let the full load import its words and triples and
   fail at each value. To close it: model each claim as a triple of the main data verbs (e.g. "is increased by") and
   each confidence as a value with a number, then remove the wrapper.
+
+## the delete speeds of the import in the config
+
+Added on 2026-12-18, when the warnings started to go to the system log: `config.yaml` has `load`, `create`, `update`
+and `store` under `objects second`, but no `delete`, although `triple_list`, `component_list`, `formula_list` and
+`sandbox_list_named` (e.g. for the sources) read the delete speed of their objects
+(`[<objects>, delete, objects second, expected time, import]`). So each delete of an import uses
+`def::FALLBACK_IMPORT_PER_SEC` (100) and writes the warning "use fallback configuration value for …" to the system
+log, which `sys_log_read_tests` reports as an open entry of the test run. To close it: a `delete:` block with one
+speed per object type, measured or else taken from the `update` block as a start (words 590, triples 580, sources
+570, references 560, values 550, formulas 540, results 535, views 530, components 520, ip-ranges 520); `delete` is
+already a config word, but the new values change the config value lists of the snapshots and api fixtures. The same
+holds for the elements under `store`, which `formula_map::element_refresh` reads by `list_db_write::db_save_no_log`
+(`[elements, store, objects second, expected time, import]`), whereas `config.yaml` lists the elements only under
+`remove`.

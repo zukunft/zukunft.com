@@ -72,6 +72,7 @@ use Zukunft\ZukunftCom\main\php\shared\const\impacts;
 use Zukunft\ZukunftCom\main\php\shared\const\rest_ctrl;
 use Zukunft\ZukunftCom\main\php\shared\const\sources;
 use Zukunft\ZukunftCom\main\php\shared\const\triples;
+use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\main\php\shared\const\values;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
@@ -1166,6 +1167,16 @@ class use_case_ui_tests
         $test_name = '... but not a time outside the seed';
         $other_html = $html->script_data(ui_list::CALC_DATA_ID, [json_fields::TIME => $later]);
         $t->assert($test_name, $t->fix_volatile_phrase_data_time($other_html), $other_html);
+        // a guest of the pod is a new user in each test run, named by the ip of the request
+        $test_name = 'the snapshot compares the phrase data seed of a guest without its user id and name';
+        $guest_name = users::TEST_GUEST_NAMES[0];
+        $guest_seed = [json_fields::USER_ID => $t->usr1->id(), json_fields::USER => $guest_name, json_fields::TIME => $fixed];
+        $guest_html = $html->script_data(system_page::CALC_EDITOR_SEED_ID, $guest_seed);
+        $t->assert($test_name, $t->fix_volatile_phrase_data_user($guest_html), $fixed_html);
+        // negative: a user outside the seed is a real part of the page and stays
+        $test_name = '... but not a user outside the seed';
+        $other_html = $html->script_data(ui_list::CALC_DATA_ID, $guest_seed);
+        $t->assert($test_name, $t->fix_volatile_phrase_data_user($other_html), $other_html);
 
         $t->subheader($ts . 'calculator reader');
         // the page phrase Zurich (city) has no own calculator triples, so it gets the calculator

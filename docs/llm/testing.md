@@ -51,13 +51,19 @@ Pick the tier by what the function does: read-only → `unit_read`; mutating →
 `src/test/php/unit/`. Functions touching both (e.g. a `save()` that first loads
 to merge) belong in `unit_write` because the write side dominates cleanup needs.
 
-## No ad-hoc database access — only the standard interface and the `/test` scripts
+## No ad-hoc database writes — only the standard interface and the `/test` scripts
 
-For testing, never create any temporary script that reads or writes data from
-the database — no one-off `psql`/SQL statements, no throwaway PHP probe files,
-no direct table queries "just to check". The database is accessed **only** via
-the already created standard interface (the model objects' `load_*`, `save`,
-`del` methods) and via the existing scripts in `/test`.
+Reading the local test database is allowed for every table: a `SELECT` to find
+the cause of a failed test, e.g. the trace of a `sys_log` entry, but only while
+no test runs, because a second database client interferes with the run.
+Writing to it is never allowed — no one-off `INSERT`, `UPDATE`, `DELETE` or
+DDL, no throwaway PHP probe that writes. The program code always
+creates and fills the local test database completely, so the database is
+changed **only** via the already created standard interface (the model objects'
+`save` and `del` methods) and via the existing scripts in `/test`. A read for a
+diagnosis does not replace a test: what it has shown is encoded as an assert or
+a self-explaining error message, so that the next run reports it without a
+query.
 
 This holds for every step of a test's life:
 
@@ -70,7 +76,7 @@ This holds for every step of a test's life:
   in the test's cleanup (fix the cleanup if it misses rows) — never by a manual
   `DELETE`.
 
-The reasons: a direct SQL statement bypasses the user sandbox overlays, the
+The reasons: a direct SQL write bypasses the user sandbox overlays, the
 change log and the caches, so it can leave the database in a state the
 application itself can never produce; and whatever the temp script checked or
 fixed is lost — encoded as a proper test or cleanup it keeps working for every
@@ -80,8 +86,8 @@ future run.
   import and removes exactly those via `del()` in its cleanup; a failed cleanup
   is fixed in the test and re-run.
 - **Wrong**: `psql -c "delete from triples where triple_id = 3985"` to remove a
-  row a cleanup missed, or a `/tmp/probe.php` that opens the DB to inspect a
-  table.
+  row a cleanup missed, or a `/tmp/probe.php` that saves a missing row by
+  hand.
 
 ## A deleted test object takes its change log entries with it
 
@@ -791,6 +797,16 @@ ok. The comment above the assert names the most likely cause of a failure.
 - **Right**: `$t->assert($test_name, $loaded_id . ' ' . $wrd->name(), words::CHF_ID . ' ' . words::CHF);`
   fails with e.g. "actual: 460 S$, expected: 460 CHF", which shows at once that
   the pinned id selects another word and needs a re-baseline.
+- **Wrong**: `$t->assert_greater_zero($test_name, $sys->typ_lst->sys_log_fnc->default_id());`
+  fails with "number -1 != 1", which does not tell whether the list is empty or
+  holds other entries; the same holds for any bare number such as a count.
+- **Right**: the searched key and the list go to the assert, which lists the
+  keys it has found:
+
+```php
+$fnc_by_code_id = array_flip($sys->typ_lst->sys_log_fnc->code_ids());
+$t->assert_key_exists($test_name, sys_log_function::UNDEFINED, $fnc_by_code_id);
+```
 - **Right**: the start page selection test compares the sorted problem names
   that a page shows with all problems and appends the message of the rendering,
   so a failure tells whether rows are missing or the table was not drawn.

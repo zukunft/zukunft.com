@@ -1,5 +1,120 @@
 # pending - list of planned llm prompts with prio 1
 
+**Reminder:** after the commit of finding 7 (the sys_log throttle), switch `sys_log_level_written` in
+`text_log_functions.php` back to `>=`, so that the warnings are written to the system log again, and turn its unit test
+"... but a warning not yet" of `sys_log_tests` into a positive one; this starts task 9 (the warnings in the system log).
+
+## the review of the uncommitted changes of 2026-12-18
+
+### 1. before the commit
+
+1. `text_log_functions.php` (`sys_log_insert_allowed`): a throttle file that cannot be written adds the note "cannot
+   count the inserts" to `error.log` at each sys_log insert, so the text log grows without limit; note it once per
+   window like the limit note
+2. the logs `2026-12-18_config_answer_cache.md`, `_early_loading_frame.md`, `_pod_cache_warm_up.md` and
+   `_status_line_during_read.md` are staged, but deleted in the working tree (merged into `_npp_page_loading.md`), so
+   they need `git rm --cached`; `2026-12-18_warnings_sys_log.md` is untracked and needs `git add`
+3. comments that are wrong since `sys_log_level_written` is `>` again: `translation.php` (`load_sql_open_log` caller)
+   and `user.php` (failed login) say "forced, so that … if the log level is raised", where the old comment is right
+   again, and `a_selected_test.php` above `sys_log_tests` says "a warning is written to the sys_log"
+4. `row_user_is_owner` (`db_object_seq_id_user`, `sandbox`, `sandbox_tests`) skips the report instead of fixing the
+   caller (coding.md line 131); with `>` it has no effect, so it is removed for this commit and replaced in task 9
+5. `group_tests`, `triple_tests`, `sandbox_tests` and `value_tests` are switched off in `a_selected_test`, so their new
+   tests have not run; switch them on or run `test/test_unit.php`
+
+### 2. smaller rule findings
+
+- rule 3: `log_msg_repeated` dedups by the first 200 chars of the text, so two messages that differ only later are
+  written once
+- rule 142: `config_numbers::read_file_cache` takes the write time of the file as the snap time, so the cached config
+  api answer can be younger than its data
+- rule 2 / call chain: `phrase_data::status_names` has `?->`, a chain of four calls and `??` in one line
+- rule 308: `sql_db_read_tests` uses `assert_true` / `assert_false` of `in_array` instead of `assert_contains` /
+  `assert_contains_not`, and `sys_log_tests` uses `assert_true(file_exists(...))`
+- rule 156: `ref_tests` creates `$msg_row` instead of reusing `$msg`; `code_object_name_exceptions.md` has four new
+  names (`$msg_row`, `$grp_std`, `$dto_build`, `$cfg_cached`)
+- rule 190: `frontend::send_loading_start` drops a `new user_message_ui()` without `not reported` behind it
+- rules 304 / 305: no `$msg->reset()` after the last assert of the list user tests in `word_list_tests`, and
+  `sys_log_tests` restores `$sys->log_msg_lst` after the assert
+- rule 173: the new `use` lines of `group_tests` (`user_db`), `sandbox_tests` (`job`) and `ref_tests` (`fields`) are
+  not in alphabetical order
+- rule 125: `test_base::fix_volatile_phrase_data_user`, `html_is_cut`, `html_is_complete` and
+  `rest_call::build_step_text` return an expression instead of a named variable
+- `sql_db::setup_db` sets `sys_log_ready` back to true only if the setup is ok, so after a failed setup every later
+  error of the request goes to the text log only
+- rule 120: finding 7 of "the installation on zukunft.com" has its "can be deleted after …" inline instead of as a
+  `####` subsection
+
+#### questions to the developer
+
+- `program.yml` gives the web user the right to write `sys_log_throttle.json` in the docroot; is this your decision,
+  as the new rule 6 asks (the `.htaccess` allow-list keeps the file from being served)?
+- `triple.php`: "No generated name found" is an info instead of a warning (your follow-up request in the log), which
+  declares a normal case (coding.md lines 131 and 132); keep it?
+- `view_exe.php`: the loading text shows the untranslated component type code id to every visitor e.g. "Seite wird
+  erstellt: calculator page check"; keep it?
+
+#### can be deleted after the next error free `test/test.php`
+
+- the whole section, once 1 is done and 2 is fixed or moved to `pending_prio_2.md`
+
+## the slow read of the values of the NPP page
+
+### 1. the values of 538 phrases take 6 s and more (`value_list_by_phr_lst_all_p538`)
+
+Waits until the concrete errors of the last test runs are fixed and the changes are committed (decided 2026-12-18).
+
+The NPP page showed on 2026-12-18 from 13 s to more than 19 s "… ... and 535 more (db_read of sql
+value_list_big_by__bigphr)"; the request was "add an index for value_list_big_by__bigphr".
+
+- the name is wrong: `value_list_big_by__bigphr` is only the last select that `sql_creator::sql` creates (it sets
+  `system_time_list::sql_name`), the read that runs is the union `value_list_by_phr_lst_all_p<N>` over the five value
+  tables of `value_db::TBL_LIST` (`sandbox_value_list::load_sql_by_phr_lst_multi`, fixture
+  `src/test/resources/db/value/value_list_by_phr_lst_all_p2.sql`)
+- the prime tables `values_standard_prime` and `values_prime` select by `phrase_id_n = $x`, which has an index on each
+  of the four columns, but for 538 phrases with 2152 or conditions per table
+- the group tables `values_standard`, `values` and `values_big` select by `group_id ~ '(^|[+-])0U\+'`
+  (`sql_creator::key_match`, `group_id_url::phrase_pattern`): a b-tree index cannot serve a pattern that is not
+  anchored at the start, so each of these tables is read completely with 538 patterns per row; which table takes the
+  time depends on its rows and is only shown by the plan
+
+1. the status line names the read that runs (`sql_db` at the execution) and not the last created select
+2. the developer runs `EXPLAIN ANALYZE` of `value_list_by_phr_lst_all_p<N>` on the pod, which decides 3, 4 or 5
+3. one pattern per group table e.g. `group_id ~ '(^|[+-])(0U|1A|...)\+'` instead of one per phrase: no structure
+   change, but the sql fixtures of the value and result lists by phrase list change
+4. trigram indexes (`pg_trgm`, gin) on `group_id` of the three group tables and their user tables: a structure change
+   with `CREATE EXTENSION pg_trgm`, a raised minor version, an upgrade script in `db_check` and no mysql equivalent
+5. a b-tree index on `values_big.group_id` only, as asked, is most likely not used by the pattern
+
+## the status line of a slow api call during one long step
+
+### 1. a status line after each period also while one step runs
+
+`api_status::send` is only called at a switch of the time category (`system_time_list::switch`), so a step that runs
+longer than the period sends no status line and the page shows the line of the switch before it for the whole step,
+although `docs/llm/coding.md` asks for a line "again after each period until the result"; e.g. the NPP page showed on
+2026-12-18 from 24 s to 48 s "sql_create, … sql triple_list_by_phr_lst_up". Since 2026-12-18 a sql creation names no
+step (log `docs/llm/log/2026-12-18_npp_page_loading.md`, part 2), so the line names the read, but there is still no line
+while a read or a long php loop runs.
+
+1. done 2026-12-18, not yet tested (log `docs/llm/log/2026-12-18_npp_page_loading.md`, part 4): a postgres query of
+   a call with a listener is sent with `pg_send_execute` and waits with `pg_connection_busy`, so that the due status
+   line is sent after each period until the rows are there (`sql_db::pg_execute_with_status`); a read of the values,
+   results or triples of a phrase list names its first phrases, and the sql is the last part of the line; mysql stays
+   blocking (decided 2026-12-18); the export of each value and result names the phrases of its group, and since the
+   same day the creation of the html after the api calls names its component or calculator step once per period
+   (`rest_call::send_build_step`), both not yet tested
+2. done 2026-12-18, not yet tested (log part 4, follow-up "long php loops"): the row mappers of the lists, values and
+   results and the triple loop of `phrase_data::next_phrases` name their position e.g. "1200 of 5000" per row
+   (`system_time_list::progress_rows`); a db read shows no position, because postgres sends its rows only at the end
+3. tests: 1 in `sql_db_read_tests`, 2 in `sys_log_tests` (the position, the listener call, none after the loop and
+   none for a read within the loop)
+
+#### questions to the developer
+
+- which step has taken the 24 s is not yet known: the `system_times` rows of the NPP request name it (`db_read`,
+  `db_map` or `phrase_data_walk`) and decide whether 1 or 2 comes first
+
 ## the installation on zukunft.com
 
 An ansible based installation is online at https://www.zukunft.com. It is based on master of the afternoon of
@@ -15,31 +130,19 @@ full installation.
 5. **the table view without a phrase stops**: https://www.zukunft.com/http/view.php?m=2 shows only the "Collecting
    data" part and the page never follows
 6. the first call of a page that is not cached takes up to 30 s (`?q=de` 32 s, `m=2&id=-1333` 24 s), the next 0.5 s;
-   also on localhost the NPP page `m=16&id=-4108&sc=0` of the test has passed the 30 s of php 6 times from 14 to 16 Dec
-   (`q=de` and `q=en`, `/var/log/apache2/error.log`), e.g. in `ui_list::calculator_field_plan` →
-   `calculator_best_values` → `field_value_phrases` → `phrase_list::children`, and then sends only the loading frame
-   (5,636 instead of 351,000 bytes), which the test wrote as the snapshot `npp_ch_vote_de.html`, again 3 times on
-   17 Dec (01:27 and 02:06 in `web/sandbox/db_object.php:444`, 23:27 in `shared/helper/CombineObject.php:90`); since
-   17 Dec `test_base::assert_file` keeps the snapshot of a complete page if the page of the test ends before `</html>`
-   (`html_is_cut`), which has kept it in the run of 23:27; the place differs each
-   time (16 Dec in `html_base::theme_colours` → `config::get_by_names_specific`), so the whole page is close to the
-   limit; not yet measured: each config lookup goes through every config value and builds the phrase names of each
-   value up to four times, and the theme colours alone look up about 90 values; also the local pod cannot write its
-   config file cache, because `cache/` belongs to the developer and apache runs as www-data (160 times
-   `file_put_contents(.../cache/cfg_<user id>_frontend.json): Permission denied` in the error log), so each request of
-   a test user loads all config values from the database; `config_numbers::write_file_cache` ignores the failed write;
-   on 18 Dec twice more (00:52 in `web/phrase/phrase_list.php:1493`, 08:16 in `ui_list::value_has_phrase` of
-   `calculator_verdict` → `calculator_text` → `calculator_result`), so it fails in almost every run and blocks the
-   error free `test/test.php` of the tasks; the 30 s are the cpu time of the frontend script alone, because php on
-   linux does not count the waits for the api and the database (the test took 80 s); one cost known from the code:
-   `ui_list::calculator_result` goes through every value of the page for each cell and each placeholder of a text
-   (cells × values × phrases of the cell), where an index of the values by phrase id would go only through the values
-   of the rarest phrase of the cell
-7. the sys_log throttle of an installed pod cannot count (from the code, not seen on zukunft.com):
-   `files::SYS_LOG_THROTTLE` is in the docroot, which belongs to root, and neither the ansible role nor `install.sh`
-   creates the file for the web user like `error.log` (`program.yml`), so `sys_log_insert_allowed` allows every insert
-   (fail open) and php writes a warning for each insert; the local pod has 93 such warnings, because its docroot
-   belongs to the developer; the result of the write is not checked
+   on localhost the NPP page `m=16&id=-4108&sc=0` (`q=de` and `q=en`) passes the 30 s of php in almost every run
+   since 14 Dec, each time in another function, and then sends only the loading frame; `test_base::assert_file` keeps
+   the snapshot of the complete page (`html_is_cut`), but the error blocks the error free `test/test.php` of the tasks;
+   see task 6
+7. fixed 2026-12-18, not yet tested: the sys_log throttle of an installed pod could not count, because
+   `files::SYS_LOG_THROTTLE` is in the docroot, which belongs to root, and no installer created the file for the web
+   user, so `sys_log_insert_allowed` allowed every insert (fail open); now the ansible role gives the single file to
+   the web user like `error.log`, the reset of the database empties the file instead of removing it, so that it keeps
+   its owner, and a failed write of the throttle is noted in the text error log or else in the log of php
+   (`log_text_note`), e.g. on a pod of `install.sh`, which is left unchanged to keep the risk low, and a failed write
+   of the config file cache is reported
+   (`config_numbers::write_file_cache`); the warnings in the system log, a side change of this fix, are task 9; can be
+   deleted after the next error free `test/test.php`
 
 works: the start view and its table, the static start pages, the four calculators of the pinned views, the search,
 About, the docs and the language switch with `q`
@@ -107,12 +210,49 @@ decided by the developer (2026-12-18): the next task, because the NPP page in Ge
 almost every run, so no `test/test.php` is error free; the target is a stable solution, not a higher
 `max_execution_time`, because zukunft.com has the same limit
 
-1. measure: one call of `view.php?m=16&id=-4108&sc=0&q=de` with the profiler, outside of a test run, which names the
-   functions with the most own cpu time
-2. fix the biggest parts of the profile, e.g. if confirmed the search of `ui_list::calculator_result` through every
-   value of the page for each cell, or the config lookups of `html_base::theme_colours`
-3. done when the page in German and in English takes less than a third of the limit (10 s cpu, proposal), so that the
-   usual variance of a run does not reach it, and `test/test.php` is error free
+measured 2026-12-18 (the English page once in the cli, without page cache): the first call takes 56 s, 50 s of them
+waiting for the api; the page script needs 5 s cpu, but 34 s if a function call costs more, so it makes too many calls
+
+seen 2026-12-18 in the pod test: the German page is cut after 79 s at the step "Seite wird erstellt: calculator page
+check" (73 s, `ui_list::calculator_check`, which looks for each expected value through all numbers of the page with
+`calculator_general_value`); the apache log names the 30 s limit in getters that hot loops call: `TextIdObject` line 49
+(`id`), `sandbox_named` line 105 (`name`) and `CombineObject` line 90; the slow value read is also task 1 of "the slow
+read of the values of the NPP page" above
+
+where the time goes (from the code):
+- api: `value_list::load_by_phr_lst` finds the values of a phrase in `values`, `values_standard` and the big tables by
+  a regex on the group id per phrase, which no index serves, so each table is read completely (`db_read` 31.8 s);
+  `phrase_data::complete_phrases` loads all phrases again in each of its 4 calls and at its end (`db_map` 7.9 s)
+- page: `ui_list::calculator_best_values` (per field) and `ui_list::calculator_result` (per cell and placeholder) go
+  through all 352 numbers and build the phrase names of each number again (`group::phr_lst` clones);
+  `sandbox_value::has_phrase` asks the type of each other phrase; `phrase_list::children` and `cached_phrase` go
+  through all 889 phrases per call, and each component creates its own `calculator` and `ui_list` with empty caches
+- each request waits 2.4 s for the config (`load_config`, TODO in `http/view.php`)
+
+1. the developer decides the order; proposal: an index of the request cache by phrase id and by from-id, then the
+   numbers of the page by phrase id, then the phrase loads of the phrase data, last the value query (database design)
+2. done when the page script needs less than 10 s cpu on the local pod and `test/test.php` is error free
+
+### 6a. the user data without a second read (finding 6)
+
+`user::load_usr_data` reads the verbs and the system views from the database for every page that is not served from
+the page cache ("Benutzerdaten werden geladen", 6 to 8 s of the first NPP page on 2026-12-18, most likely the false
+"Trying to add" warnings of the components fixed in log `docs/llm/log/2026-12-18_npp_page_loading.md` part 3, because the
+step is only five queries). No new cache type is needed: a change of a verb or a system view mostly comes with a
+program update (developer 2026-12-18), and the types cache row (`db_cache_types::TYPES`) already holds both:
+
+1. the verbs: `type_lists::load_cached` fills them from that row at the start of each request and `load_usr_data`
+   reads them again; read them only if the type lists are not from the cache (`type_lists::from_cache`)
+2. the system views: the row holds them only as api json for the frontend, and the backend list `$sys->msk_cac` has
+   no reader in the production code (`db_cl::view_id` and `view_name` are not called), only `view_read_tests` and
+   `view_write_tests`; filling it from the row needs a trusted mapper with the code id, the components and the
+   editor, so loading it where it is read is cheaper
+3. tests: the verbs with and without the types cache
+
+#### questions to the developer
+
+- whether it waits for the `load_user_data` time of the `system_times` rows after the warning fix
+- for 2: load `$sys->msk_cac` only where it is read, or keep the read per request
 
 ### 7. the table view without a phrase (finding 5)
 
@@ -122,6 +262,30 @@ almost every run, so no `test/test.php` is error free; the target is a stable so
 since finding 1 is done they match on a new pod, but not on a pod whose data has changed before an upgrade; part of
 "### id usage" below, file by file, with the short urls `/signup`, `/login`, `/logout`, `/login_activate`, `/find`
 and `/settings` written with the code id (`m=signup`)
+
+### 9. the warnings in the system log
+
+Log `docs/llm/log/2026-12-18_warnings_sys_log.md`. `log_warning_msg` tells the user that the admin has been informed,
+but a warning is written nowhere, because `log_msg` compares the level with `>` to `text_log::LOG_LEVEL`; the switch
+to `>=` (`sys_log_level_written`), first made as a side change of finding 7, is set back to `>` for the commit of
+finding 7 and switched on again as the first step of this task (developer decision of 2026-12-18, see the reminder
+on top). Its
+blast radius is every one of the 206 calls of `log_warning` and `log_warning_msg` in `src/main` that a test or a page
+reaches: `sys_log_read_tests` names each of them as an open entry ("the tests of this run have left no open entry in
+the system log", with the function, the count and the text of the newest entry), and each one is fixed at its cause
+(coding.md lines 131 and 132), never by a skipped report. A run shows only the warnings that the dedup per request
+and the throttle let through, so the task ends with the first `test/test.php` without an open entry. The follow-ups
+found so far are the rows of "Unexpected changes" of the log; next:
+
+- replace `row_user_is_owner`, which skips the report instead of fixing the caller: `sandbox::row_mapper_sandbox`
+  maps the owner from the row, so it does not hand the row to the user check of `db_object_seq_id_user::row_mapper`,
+  whose warning stays for every class whose row names the user of the object (e.g. a job)
+- the missing speeds of `config.yaml` are in `pending_prio_2.md` (developer decision of 2026-12-18), so their
+  warnings stay open entries until then
+
+#### can be deleted after the next error free `test/test.php`
+
+- the follow-ups of the log up to the replacement of `row_user_is_owner`
 
 ## update pinned pages
 

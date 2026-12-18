@@ -46,6 +46,7 @@ use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\triple_fields;
 use Zukunft\ZukunftCom\main\php\shared\const\impacts;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
+use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\enum\table_orders;
@@ -70,6 +71,8 @@ class triple_tests
     // the levels of the nested triple of the fill test: 2^8 fills take milliseconds, but the 4^8
     // fills of a fill that repeats the from and to fill on each level exceed the time limit
     const int FILL_DEPTH = 8;
+    // the database returns the empty from phrase of a unit triple such as "m/s" as the string 0
+    const string DB_NO_PHRASE = '0';
 
     function run(test_cleanup $t): void
     {
@@ -352,6 +355,24 @@ class triple_tests
         $trp = new triple($t->usr1);
         $trp->row_mapper_sandbox($db_row, $msg);
         $t->assert($test_name, $trp->get_view_id(), 0);
+        $msg->reset();
+
+        $t->subheader($ts . 'unit triple on load');
+
+        // the empty from phrase is no zero phrase id, which would be written to the system log as a warning
+        $test_name = 'a unit triple without from phrase is loaded with its to phrase';
+        $db_row = [
+            triple_fields::FLD_ID => triple_names::M_PER_S_ID,
+            triple_fields::FLD_FROM => self::DB_NO_PHRASE,
+            triple_fields::FLD_TO => words::SECOND_ID
+        ];
+        $trp = new triple($t->usr1);
+        $trp->row_mapper_sandbox($db_row, $msg);
+        $to_id = $trp->to_id();
+        $t->assert($test_name, $to_id, words::SECOND_ID);
+        $test_name = '... but its from phrase stays empty';
+        $from_id = $trp->from_id();
+        $t->assert($test_name, $from_id, 0);
         $msg->reset();
 
         $t->subheader($ts . 'reverse check');

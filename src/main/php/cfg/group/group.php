@@ -239,6 +239,36 @@ class group extends sandbox_multi
     }
 
     /**
+     * map the standard row of a group (load_standard) with the description that its query selects,
+     * so that the save compares a request with the stored description and not with none
+     *
+     * @param array|null $db_row with the data directly from the database
+     * @param user_message $msg an earlier error stops the mapping
+     * @param string $ext the table type e.g. to indicate if the id is int
+     * @param bool $load_std true if only the standard row is loaded
+     * @param bool $allow_usr_protect false for the standard protection settings of the default object
+     * @param string $id_fld the name of the id field
+     * @param bool $one_id_fld false if the database id is based on more than one field
+     * @return bool true if the row has been mapped
+     */
+    function row_mapper_sandbox_multi(
+        ?array       $db_row,
+        user_message $msg,
+        string       $ext,
+        bool         $load_std = false,
+        bool         $allow_usr_protect = true,
+        string       $id_fld = '',
+        bool         $one_id_fld = true
+    ): bool
+    {
+        $result = parent::row_mapper_sandbox_multi($db_row, $msg, $ext, $load_std, $allow_usr_protect, $id_fld, $one_id_fld);
+        if ($result and array_key_exists(fields::FLD_DESCRIPTION, $db_row)) {
+            $this->description = $db_row[fields::FLD_DESCRIPTION];
+        }
+        return $result;
+    }
+
+    /**
      * map a group api json to this model group object
      * similar to the import_obj function but using the database id instead of names as the unique key
      * @param array $api_json the api array with the group values that should be mapped

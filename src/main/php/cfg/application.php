@@ -261,7 +261,7 @@ class application
         if (api_status::requested($server)) {
             $names = [triples::RESPONSE_TIME, words::TARGET, words::FRONTEND, words::BEHAVIOUR];
             $sts = new api_status($sys->start_time, (float)$cfg->get_by($names, def::FALLBACK_RESPONSE_TIME_TARGET));
-            $sys->times->on_switch = fn(string $step) => $sts->send($step);
+            $sys->times->on_switch = fn(string $step) => $sts->send($sys->times->status_step($step));
         }
     }
 

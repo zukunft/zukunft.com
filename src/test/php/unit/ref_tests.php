@@ -65,6 +65,7 @@ use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\ref_fields;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
@@ -278,6 +279,33 @@ class ref_tests
         $t->subheader($ts . 'base object handling');
         $ref = $t_ref->ref_filled();
         $t->assert_reset($ref);
+
+        // the user row of a reference has only the fields of ref_fields::ALL_NAMES (sandbox::load_user_changes)
+        $t->subheader($ts . 'row mapper');
+        $msg_row = new user_message($t->usr1);
+        $usr_row = [
+            ref_fields::FLD_ID => refs::PI_ID,
+            ref_fields::FLD_EX_KEY => refs::PI_KEY,
+            fields::FLD_URL => null,
+            fields::FLD_DESCRIPTION => null,
+            fields::FLD_EXCLUDED => null,
+        ];
+        $test_name = 'a user row without the phrase, the type and the source is mapped without a message';
+        $ref_usr = $t_ref->reference();
+        $ref_usr->row_mapper_sandbox($usr_row, $msg_row, true);
+        $t->assert_msg($test_name, $msg_row);
+        $test_name = '... with its external key';
+        $t->assert($test_name, $ref_usr->get_external_key(), refs::PI_KEY);
+        // the row mapper resets the object (db_object_seq_id::row_mapper) and sandbox::save_user_row loads the
+        // user row into a reset clone, so the user row object has only the fields of the user row
+        $test_name = '... and no type, which only the standard row has';
+        $t->assert_null($test_name, $ref_usr->predicate_id());
+        // negative: the type of a standard row is used
+        $test_name = '... but a row with a type sets the type';
+        $wp_id = $sys->typ_lst->ref_typ->id(ref_types::WIKIPEDIA);
+        $ref_std = $t_ref->reference();
+        $ref_std->row_mapper_sandbox($usr_row + [ref_fields::FLD_TYPE => $wp_id], $msg_row, true);
+        $t->assert($test_name, $ref_std->predicate_id(), $wp_id);
 
         $t->subheader($ts . 'debug id');
 

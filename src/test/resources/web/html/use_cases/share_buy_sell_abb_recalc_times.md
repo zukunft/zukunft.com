@@ -9,11 +9,11 @@ browser: firefox, timer resolution: 0.02 ms
 | | sample | generated page |
 |---|---:|---:|
 | html size (kB) | 98 | 686 |
-| load until the test script (ms) | 123.70 | 102.00 |
-| - calc page build (ms) |  | 54.48 |
-| test call of the page load (ms) | 163.29 | 129.93 |
-| test call of the edits (ms) | 483.62 | 517.65 |
-| test call of the parts of an edit (ms) | 103.41 | 240.81 |
+| load until the test script (ms) | 31.82 | 86.90 |
+| - calc page build (ms) |  | 38.82 |
+| test call of the page load (ms) | 52.48 | 121.03 |
+| test call of the edits (ms) | 369.50 | 455.19 |
+| test call of the parts of an edit (ms) | 142.91 | 165.49 |
 | fields measured | 10 | 10 |
 | fields not measured | 14 | 14 |
 
@@ -21,50 +21,50 @@ browser: firefox, timer resolution: 0.02 ms
 
 | field | sample (ms) | generated page (ms) | generated / sample |
 |---|---:|---:|---:|
-| Share price | 3.21 | 23.66 | 7.4 |
-| Fair EV/EBITA multiple | 2.97 | 23.32 | 7.9 |
-| Earnings per share 2026 (estimate) | 2.44 | 20.40 | 8.4 |
-| Margin of safety (decision threshold) | 2.77 | 20.14 | 7.3 |
-| Free cash flow 2026 | 2.92 | 18.26 | 6.3 |
-| Analyst consensus target | 2.77 | 15.71 | 5.7 |
-| Required return (discount rate) | 2.86 | 15.28 | 5.3 |
-| Fair price-earnings ratio | 2.25 | 15.11 | 6.7 |
-| Cash flow growth over the next ten years | 2.79 | 14.94 | 5.4 |
-| Earnings per share 2027 (estimate) | 2.96 | 14.83 | 5.0 |
-| mean | 2.80 | 18.17 | 6.5 |
+| Analyst consensus target | 1.09 | 11.12 | 10.2 |
+| Required return (discount rate) | 1.07 | 10.60 | 9.9 |
+| Margin of safety (decision threshold) | 0.95 | 10.28 | 10.8 |
+| Cash flow growth over the next ten years | 1.09 | 9.37 | 8.6 |
+| Fair EV/EBITA multiple | 0.98 | 9.20 | 9.4 |
+| Free cash flow 2026 | 1.02 | 9.11 | 8.9 |
+| Fair price-earnings ratio | 1.45 | 8.82 | 6.1 |
+| Share price | 0.99 | 8.60 | 8.7 |
+| Earnings per share 2027 (estimate) | 1.23 | 8.43 | 6.9 |
+| Earnings per share 2026 (estimate) | 1.05 | 7.57 | 7.2 |
+| mean | 1.09 | 9.31 | 8.5 |
 
-## Most time consuming parts of the generated page by an edit of Share price
+## Most time consuming parts of the generated page by an edit of Analyst consensus target
 
 The steps that the page measures, each with the parts that it calls (4):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| calc result panel | step | 2.00 | 31.30 |
-| calc recalculate | step | 2.00 | 3.76 |
-| calc read only fields | step | 2.00 | 1.40 |
-| calc warnings | step | 2.00 | 0.16 |
+| calc result panel | step | 2.00 | 15.18 |
+| calc recalculate | step | 2.00 | 1.74 |
+| calc read only fields | step | 2.00 | 0.74 |
+| calc warnings | step | 2.00 | 0.08 |
 
 The functions and the html by their own time without the functions that they call (10 of 132):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| decimalsOf | function | 98.00 | 3.06 |
-| sorted | function | 1114.00 | 2.96 |
-| property | function | 3884.00 | 2.26 |
-| allKinds | function | 64.00 | 2.08 |
-| lowerChemicalDigits | function | 2.00 | 1.68 |
-| set outerHTML | html | 4.00 | 1.68 |
-| hintNamesUnit | function | 26.00 | 1.38 |
-| hasAll | function | 8774.00 | 1.32 |
-| calculated | function | 120.00 | 1.24 |
-| unitSetting | function | 96.00 | 1.18 |
+| decimalsOf | function | 98.00 | 1.58 |
+| property | function | 3884.00 | 1.24 |
+| allKinds | function | 64.00 | 1.02 |
+| sorted | function | 1114.00 | 1.00 |
+| set outerHTML | html | 4.00 | 1.00 |
+| lowerChemicalDigits | function | 2.00 | 0.80 |
+| subItems | function | 1050.00 | 0.74 |
+| hintNamesUnit | function | 26.00 | 0.68 |
+| hasAll | function | 8774.00 | 0.64 |
+| calculated | function | 120.00 | 0.60 |
 
-## Most time consuming parts of the sample by an edit of Share price
+## Most time consuming parts of the sample by an edit of Fair price-earnings ratio
 
 The functions and the html by their own time without the functions that they call (1 of 1):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| set innerHTML | html | 38.00 | 0.36 |
+| set innerHTML | html | 38.00 | 0.30 |
 
 ## Measured fields of only one page (0)

@@ -178,6 +178,8 @@
 \-- group
     \-- row_mapper - section for function row_mapper not yet defined that it should be construct and map in /group/group
             .php
+    \-- row_mapper_sandbox_multi - section for function row_mapper_sandbox_multi not yet defined that it should be const
+            ruct and map in /group/group.php
     \-- has_description - section for function has_description not yet defined that it should be set and get in /group/g
             roup.php
     \-- phrase_list - section for function phrase_list is expected to be cast in /group/group.php
@@ -1891,9 +1893,16 @@
     \-- log_fatal - section for function log_fatal is expected to be log in /log_text/text_log_functions.php
     \-- critical_error_html - section for function critical_error_html missing in /log_text/text_log_functions.php
     \-- admin_informed_text - section for function admin_informed_text missing in /log_text/text_log_functions.php
+    \-- sys_log_level_written - section for function sys_log_level_written missing in /log_text/text_log_functions.php
     \-- sys_log_insert_allowed - section for function sys_log_insert_allowed missing in /log_text/text_log_functions.php
     \-- sys_log_throttle_reset - section for function sys_log_throttle_reset missing in /log_text/text_log_functions.php
+    \-- log_text_note - section for function log_text_note is expected to be log in /log_text/text_log_functions.php
+    \-- log_setup_note - section for function log_setup_note is expected to be log in /log_text/text_log_functions.php
     \-- log_msg - section for function log_msg is expected to be log in /log_text/text_log_functions.php
+    \-- log_msg_repeated - section for function log_msg_repeated is expected to be log in /log_text/text_log_functions.p
+            hp
+    \-- log_caller_trace - section for function log_caller_trace is expected to be log in /log_text/text_log_functions.p
+            hp
 \-- sql_type_list
     \-- __construct - section for function __construct is expected to be construct and map in /db/sql_type_list.php
     \-- add - section for function add not yet defined that it should be modify in /db/sql_type_list.php
@@ -2498,6 +2507,8 @@
             ect_seq_id_user.php
     \-- clone_reset - section for function clone_reset not yet defined that it should be construct and map in /helper/db
             _object_seq_id_user.php
+    \-- row_user_is_owner - section for function row_user_is_owner not yet defined that it should be construct and map i
+            n /helper/db_object_seq_id_user.php
     \-- row_mapper - section for function row_mapper not yet defined that it should be construct and map in /helper/db_o
             bject_seq_id_user.php
     \-- delta - section for function delta is expected to be del in /helper/db_object_seq_id_user.php
@@ -3357,6 +3368,8 @@
     \-- order error - order of section load has difference at load_sql_by_ids should be before load
 \-- sandbox
     \-- is_translation - section for function is_translation is expected to be info in /sandbox/sandbox.php
+    \-- row_user_is_owner - section for function row_user_is_owner not yet defined that it should be construct and map i
+            n /sandbox/sandbox.php
     \-- row_mapper_usr - section for function row_mapper_usr not yet defined that it should be construct and map in /san
             dbox/sandbox.php
     \-- row_mapper_std - section for function row_mapper_std not yet defined that it should be construct and map in /san
@@ -3913,6 +3926,8 @@
     \-- id_fvt_lst - section for function id_fvt_lst not yet defined that it should be delete in /sandbox/sandbox_multi.
             php
     \-- no_diff - section for function no_diff not yet defined that it should be delete in /sandbox/sandbox_multi.php
+    \-- diff_fields - section for function diff_fields not yet defined that it should be delete in /sandbox/sandbox_mult
+            i.php
     \-- no_non_id_diff - section for function no_non_id_diff not yet defined that it should be delete in /sandbox/sandbo
             x_multi.php
     \-- sql_insert_switch - section for function sql_insert_switch not yet defined that it should be sql write fields in
@@ -4255,6 +4270,7 @@
     \-- load_sql - section for function load_sql is expected to be load sql in /system/sys_log.php
     \-- id_field - section for function id_field not yet defined that it should be load in /system/sys_log.php
     \-- insert - section for function insert not yet defined that it should be save in /system/sys_log.php
+    \-- status_text - section for function status_text not yet defined that it should be save in /system/sys_log.php
     \-- order error - order of section set and get has difference at get_user should be before set_user_id,
             order of section load has difference at load_sql_by_id should be before load_by_id
 \-- sys_log_list
@@ -4274,7 +4290,23 @@
             em_time.php
     \-- insert - section for function insert not yet defined that it should be save in /system/system_time.php
 \-- system_time_list
+    \-- status_step - section for function status_step not yet defined that it should be interface in /system/system_tim
+            e_list.php
+    \-- start_read - section for function start_read not yet defined that it should be interface in /system/system_time_
+            list.php
+    \-- end_read - section for function end_read not yet defined that it should be interface in /system/system_time_list
+            .php
+    \-- progress - section for function progress not yet defined that it should be interface in /system/system_time_list
+            .php
+    \-- progress_rows - section for function progress_rows not yet defined that it should be interface in /system/system
+            _time_list.php
+    \-- end_rows - section for function end_rows not yet defined that it should be interface in /system/system_time_list
+            .php
+    \-- has_listener - section for function has_listener not yet defined that it should be interface in /system/system_t
+            ime_list.php
     \-- switch - section for function switch not yet defined that it should be interface in /system/system_time_list.php
+    \-- switch_write - section for function switch_write not yet defined that it should be interface in /system/system_t
+            ime_list.php
     \-- current - section for function current not yet defined that it should be interface in /system/system_time_list.p
             hp
     \-- report - section for function report not yet defined that it should be interface in /system/system_time_list.php
@@ -5012,13 +5044,27 @@
         \--  - build the html shown to the user for a critical internal error with the (possibly request
     \-- admin_informed_text
         \--  - @return string the line below a critical error that tells the user that the admin is informed,
+    \-- sys_log_level_written
+        \--  - true if a message of the given level is written to the system log,
+                 which is above a warning (text_log::LOG_LEVEL);
     \-- sys_log_insert_allowed
         \--  - cross-request throttle for the sys_log inserts: allow at most text_log::INSERT_LIMIT inserts
     \-- sys_log_throttle_reset
         \--  - start a new time window of the sys_log throttle, because a new sys_log table holds no entry,
                  so the inserts counted
+    \-- log_text_note
+        \--  - add a line for the admin to the text error log,
+                 for a problem that cannot go to the sys_log e.g. of its throttle;
+    \-- log_setup_note
+        \--  - keep a log entry of the database setup in the text error log,
+                 because the sys_log can take it only after the
     \-- log_msg
         \--  - write a log message to the database and return the message that should be shown to the user,
+    \-- log_msg_repeated
+        \--  - remember the message of a user, so that log_msg tries to write it only once per request
+    \-- log_caller_trace
+        \--  - the trace without the calls within the log functions,
+                 so that its first frame is the code that has written
     \-- is_a_names
         \-- ref_link_conceptnet - @param string $name the name of the new word e.g. "Hamburg"
     \-- concept_key
@@ -6738,8 +6784,29 @@
                 s a fresh, warm entry
         \-- job_db_cleanup implements job_exe - remove the completed jobs whose end time is older than the retention per
                 iod
+    \-- status_step
+        \-- system_time_list - @param string $step the category counted now e.g. "db_read"
+    \-- start_read
+        \-- system_time_list - name the data of a read in the status line until end_read,
+                 so that the user sees which data a slow read loads,
+    \-- end_read
+        \-- system_time_list - the data of the read is not named by the steps after it
+    \-- progress
+        \-- system_time_list - name the step that runs again without a switch,
+                 so that the listener can send its due status line also while
+    \-- progress_rows
+        \-- system_time_list - name the position of a long php loop in the status line until end_rows and name the step 
+                again, so that the
+    \-- end_rows
+        \-- system_time_list - the position of the loop is not named by the steps after it
+    \-- has_listener
+        \-- system_time_list - @return bool true if a listener waits for the steps e.g. for the status lines of a slow a
+                pi call
     \-- switch
         \-- system_time_list - start the timing of a section within the current section or, without a type, end the
+    \-- switch_write
+        \-- system_time_list - start counting a database write with its own sql name,
+                 because only the creation of a select names its sql
     \-- current
         \-- system_time_list - @return string the category that is counted now or an empty string if none is counted
     \-- report
@@ -7965,6 +8032,10 @@
     \-- url_to_html - section for function url_to_html not yet defined that it should be view in /frontend.php
     \-- send_loading_start - section for function send_loading_start not yet defined that it should be view in /frontend
             .php
+    \-- start_cache - section for function start_cache not yet defined that it should be view in /frontend.php
+    \-- send_loading_theme - section for function send_loading_theme not yet defined that it should be view in /frontend
+            .php
+    \-- theme_update - section for function theme_update not yet defined that it should be view in /frontend.php
     \-- send_report_start - section for function send_report_start not yet defined that it should be view in /frontend.p
             hp
     \-- report_end_html - section for function report_end_html not yet defined that it should be view in /frontend.php
@@ -8159,6 +8230,8 @@
             _object.php
     \-- html_step - section for function html_step not yet defined that it should be set and get in /helper/data_object.
             php
+    \-- build_step_due - section for function build_step_due not yet defined that it should be set and get in /helper/da
+            ta_object.php
     \-- add_id_to_views - section for function add_id_to_views not yet defined that it should be fill in /helper/data_ob
             ject.php
     \-- add_components_to_views - section for function add_components_to_views not yet defined that it should be fill in
@@ -10444,6 +10517,8 @@
     \-- html_step
         \-- data_object - time one step of the html creation of a component e.g. the check of the results of a table,
                  which is
+    \-- build_step_due
+        \-- data_object - @param float $now the microtime now
     \-- set_time
         \-- log - set the vars of this log html object bases on the api json array
     \-- time
@@ -11952,6 +12027,15 @@
         \-- frontend - create the HTML code based on the given url
     \-- send_loading_start
         \-- frontend - send the start of the page at once, because the creation of the page can take longer than
+    \-- start_cache
+        \-- frontend - create the cache of this request before the setup,
+                 so that a plain page can be started before the setup
+    \-- send_loading_theme
+        \-- frontend - send the colours and the font of the user,
+                 if the page has been started with others before the config was loaded
+    \-- theme_update
+        \-- frontend - @param string $sent the style with the colours and the font that the start of the page has been s
+                ent with
     \-- send_report_start
         \-- frontend - send the start of the frame in which the steps of the report are shown
     \-- report_end_html

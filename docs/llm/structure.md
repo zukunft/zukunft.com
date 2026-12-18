@@ -316,6 +316,9 @@ be rediscovered: the code comment at the asymmetric place says why, or the
 remaining places are listed in `docs/llm/pending_prio_2.md`. An asymmetry
 without an explanation reads as an oversight, because it usually is one.
 
+A counterpart that touches rights, an installer or security is only reported
+(rule 6 of `docs/llm/coding.md`).
+
 The check for the review: "would this fix have prevented the *next* failure of
 the same kind, or only re-labelled the last one?"
 

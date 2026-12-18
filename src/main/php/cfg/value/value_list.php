@@ -153,9 +153,15 @@ class value_list extends sandbox_value_list
      */
     protected function rows_mapper_multi(array $db_rows, string $ext, user_message $msg, bool $load_all = false): bool
     {
+        global $sys;
         $result = false;
         if ($db_rows != null) {
+            $total = count($db_rows);
+            $done = 0;
             foreach ($db_rows as $db_row) {
+                // like sandbox_list::rows_mapper_obj the status line names how far the mapping is
+                $sys->times->progress_rows($done, $total);
+                $done++;
                 $excluded = null;
                 if (array_key_exists(fields::FLD_EXCLUDED, $db_row)) {
                     $excluded = $db_row[fields::FLD_EXCLUDED];
@@ -188,6 +194,7 @@ class value_list extends sandbox_value_list
                     $msg->merge($row_msg);
                 }
             }
+            $sys->times->end_rows();
         }
         return $result;
     }

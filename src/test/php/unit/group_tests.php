@@ -53,6 +53,7 @@ use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
 use Zukunft\ZukunftCom\main\php\cfg\group\group;
 use Zukunft\ZukunftCom\main\php\cfg\group\group_id;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\main\php\cfg\group\group_link;
 use Zukunft\ZukunftCom\main\php\cfg\group\group_list;
 use Zukunft\ZukunftCom\main\php\cfg\group\result_id;
@@ -66,6 +67,7 @@ use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\group_fields;
 use Zukunft\ZukunftCom\main\php\shared\const\groups;
+use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\main\php\shared\const\values;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
@@ -337,6 +339,21 @@ class group_tests
         $test_name = '... but a group without a description has none';
         $grp = $t_grp->group();
         $t->assert_false($test_name, $grp->has_description());
+        // else the save of a value with a description finds a change against the standard row that it cannot write
+        $test_name = 'the standard row of a group is loaded with its description';
+        $db_row = [
+            group_fields::FLD_ID => $t_grp->group_filled()->id(),
+            fields::FLD_DESCRIPTION => groups::TN_READ_COM,
+            user_db::FLD_ID => users::SYSTEM_ID
+        ];
+        $grp_std = new group($t->usr1);
+        $grp_std->row_mapper_sandbox_multi($db_row, $msg, '', true, false);
+        $t->assert($test_name, $grp_std->get_description(), groups::TN_READ_COM);
+        $test_name = '... but a standard row without description loads none';
+        $db_row[fields::FLD_DESCRIPTION] = null;
+        $grp_std = new group($t->usr1);
+        $grp_std->row_mapper_sandbox_multi($db_row, $msg, '', true, false);
+        $t->assert_null($test_name, $grp_std->get_description());
 
         $t->subheader($ts . 'debug id');
 

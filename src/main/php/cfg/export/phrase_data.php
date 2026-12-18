@@ -86,6 +86,7 @@ include_once paths::MODEL_FORMULA . 'expression.php';
 include_once paths::MODEL_FORMULA . 'formula_list.php';
 include_once paths::MODEL_HELPER . 'combine_named.php';
 include_once paths::MODEL_SANDBOX . 'sandbox_named.php';
+include_once paths::MODEL_SANDBOX . 'sandbox_value.php';
 include_once paths::MODEL_PHRASE . 'phr_ids.php';
 include_once paths::MODEL_PHRASE . 'phrase.php';
 include_once paths::MODEL_PHRASE . 'phrase_list.php';
@@ -119,6 +120,7 @@ use Zukunft\ZukunftCom\main\php\cfg\const\def;
 use Zukunft\ZukunftCom\main\php\cfg\formula\expression;
 use Zukunft\ZukunftCom\main\php\cfg\helper\combine_named;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_named;
+use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_value;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_list;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phr_ids;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
@@ -252,7 +254,8 @@ class phrase_data
         $usr = $msg->usr;
         // each part is counted under its own time type, so that a slow page names the part that takes the time
         $sys->times->switch(system_time_type::PHRASE_DATA_WALK);
-        $this->debug_step('start ' . $walk->name . ' walk of ' . $phr->dsp_id(), 1);
+        // the name and not the id, because the step is shown to the user
+        $this->debug_step('start ' . $walk->name . ' walk of ' . $phr->name(), 1);
         $kwd_ids = $this->keyword_ids($msg);
         $this->debug_step('keywords loaded', count($kwd_ids));
         $row_lst = new phrase_list($usr);
@@ -329,10 +332,10 @@ class phrase_data
         $src_lst = $this->sources($val_lst, $phr_lst, $trp_lst, $msg);
         $vars[json_fields::SOURCES] = $this->with_ids($src_lst, $msg);
         $this->debug_step('sources exported', count($vars[json_fields::SOURCES]));
-        $vars[json_fields::VALUES] = $this->with_ids($val_lst->lst(), $msg);
+        $vars[json_fields::VALUES] = $this->with_ids($val_lst->lst(), $msg, $phr_lst);
         $this->debug_step('values exported', count($vars[json_fields::VALUES]));
         if ($incl_res) {
-            $vars[json_fields::RESULTS] = $this->with_ids($res_lst->lst(), $msg);
+            $vars[json_fields::RESULTS] = $this->with_ids($res_lst->lst(), $msg, $phr_lst);
             $this->debug_step('results exported', count($vars[json_fields::RESULTS]));
         }
         if ($lan_id != languages::DEFAULT_ID) {
@@ -447,6 +450,7 @@ class phrase_data
      */
     private function walked_phrases(phrase $phr, array $kwd_ids, phrase_list $row_lst, user_message $msg): phrase_list
     {
+        global $sys;
         $found_lst = new phrase_list($msg->usr);
         $itm_lst = new phrase_list($msg->usr);
         $leaf_lst = new phrase_list($msg->usr);
@@ -455,6 +459,8 @@ class phrase_data
         $loops = 0;
         while (!$next->is_empty() and $loops < def::MAX_LOOP) {
             $found_lst->merge($next);
+            // the phrases whose triples the step reads, named in the status line of a slow call
+            $sys->times->phrase_name = $next->name();
             $next = $this->next_phrases($next, $found_lst, $itm_lst, $leaf_lst, $tbl_lst, $kwd_ids, $row_lst, $msg);
             $loops++;
             $this->debug_step('walk step ' . $loops . ' of ' . $found_lst->count() . ' walked, next', $next->count());
@@ -541,6 +547,7 @@ class phrase_data
         user_message $msg
     ): phrase_list
     {
+        global $sys;
         $next = new phrase_list($msg->usr);
         // the field phrases of the phrase selectors, the phrases of the repeated inputs and of the detail tables, whose kinds are added
         $src_phr_lst = new phrase_list($msg->usr);
@@ -551,7 +558,13 @@ class phrase_data
         $col_kwd_ids = array_intersect_key($kwd_ids, [triples::TABLE_COLUMN_CODE_ID => 0]);
         $trp_lst = new triple_list($msg->usr);
         $trp_lst->load_by_phr_lst($step, $msg, null, foaf_direction::UP);
+        $total = $trp_lst->count();
+        $done = 0;
         foreach ($trp_lst->lst() as $trp) {
+            // named in the status line of a slow call, because some triples load their item phrase
+            $sys->times->phrase_name = $trp->name();
+            $sys->times->progress_rows($done, $total);
+            $done++;
             // a parameter of a table definition e.g. sector of revenue density is a list, so that
             // its choice e.g. normal is a leaf and the walk does not follow a shared option word
             if (in_array($trp->to_id(), $tbl_kwd_ids)) {
@@ -585,6 +598,9 @@ class phrase_data
                 $this->add_new($tbl_lst, new phrase_list($msg->usr), [], $trp->phrase(), $msg);
             }
         }
+        // the kinds and levels are loaded for a list and not for the last triple
+        $sys->times->phrase_name = '';
+        $sys->times->end_rows();
         $this->add_kinds($next, $walked, $kwd_ids, $src_phr_lst, $msg);
         $this->add_levels($next, $walked, $kwd_ids, $lvl_lst, $msg);
         $row_lst->merge($this->add_levels($next, $walked, $kwd_ids, $ind_lst, $msg));
@@ -1294,8 +1310,9 @@ class phrase_data
     }
 
     /**
-     * show a step of the phrase data if shared_def::DEBUG_PHRASE_DATA is switched on; log_debug adds the
-     * seconds since the last message, so the slow step is the line with the most seconds
+     * name a step of the phrase data in the status line of a slow call (system_time_list::status_step) and show it
+     * if shared_def::DEBUG_PHRASE_DATA is switched on; log_debug adds the seconds since the last message, so the slow
+     * step is the line with the most seconds
      *
      * @param string $step what has been done e.g. "values loaded"
      * @param int $count the number of objects of the step
@@ -1303,6 +1320,9 @@ class phrase_data
      */
     private function debug_step(string $step, int $count): void
     {
+        global $sys;
+        $sys->times->data_step = $step . ': ' . $count;
+        $sys->times->phrase_name = '';
         if (shared_def::DEBUG_PHRASE_DATA) {
             log_debug('phrase data ' . $step . ': ' . $count, url_var::DEBUG_LEVEL_SWITCHED);
         }
@@ -1318,16 +1338,22 @@ class phrase_data
      *
      * @param array $lst the words, triples, formulas, sources, values or results of the data
      * @param user_message $msg to collect the export problems
+     * @param phrase_list|null $phr_lst all phrases of the data, so that the status line names the phrases of a value
+     *                                  or a result while it is exported (status_names)
      * @return array the export json of each object with its database id as the first field
      */
-    private function with_ids(array $lst, user_message $msg): array
+    private function with_ids(array $lst, user_message $msg, ?phrase_list $phr_lst = null): array
     {
+        global $sys;
         usort($lst, fn($a, $b) => $this->compare_ids($this->client_id($a), $this->client_id($b)));
         $exp_typ = [export_type::EXCL_TRANSLATIONS];
         $result = [];
         foreach ($lst as $obj) {
+            // e.g. the export of a value reads its group again, so a slow export names the phrases of the group
+            $sys->times->start_read($this->status_names($obj, $phr_lst));
             $result[] = [json_fields::ID => $this->client_id($obj)] + $obj->export_json($msg, $exp_typ);
         }
+        $sys->times->end_read();
         return $result;
     }
 
@@ -1340,6 +1366,23 @@ class phrase_data
     private function client_id(object $obj): int|string
     {
         return $obj instanceof result ? $obj->grp()->id() : $obj->id();
+    }
+
+    /**
+     * @param object $obj a word, triple, formula, source, value or result of the data
+     * @param phrase_list|null $phr_lst all phrases of the data to name the phrases of a value or a result without a read
+     * @return array the names that the status line shows while the object is exported e.g. the phrases of the group
+     *               of a value, whose export reads the group again (sandbox_value::export_json); empty if unknown
+     */
+    private function status_names(object $obj, ?phrase_list $phr_lst): array
+    {
+        if ($obj instanceof sandbox_value) {
+            // the group id holds the phrase ids, so the names are found in the phrases of the data
+            $result = $phr_lst?->get_by_ids(new phr_ids($obj->grp()->id_lst()))->names() ?? [];
+        } else {
+            $result = [$obj->name()];
+        }
+        return $result;
     }
 
     /**

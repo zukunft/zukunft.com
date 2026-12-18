@@ -220,7 +220,7 @@ class translation
         $qp = $this->load_sql_open_log($db_con->sql_creator(), $txt);
         $db_row = $db_con->get1($qp, $msg);
         if ($db_row === null or $db_row === []) {
-            // forced, because a warning is not written to the system log by default (text_log::LOG_LEVEL);
+            // forced, so that the gap in the data is written also if the log level is raised (text_log::LOG_LEVEL);
             // with the system user, because the gap is in the data and not caused by the user of the request, who
             // would be referenced by the log entry, so that e.g. the guest user of an ip could not be removed
             // the virtual system user, because it needs no database read (log 2026-12-12_log_function_user.md)

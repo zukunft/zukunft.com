@@ -3488,6 +3488,12 @@ enum messages: string
     case PAGE_LOADING_STEP_PHRASE_DATA = 'page_loading_step_phrase_data';
     case PAGE_LOADING_STEP_VIEW = 'page_loading_step_view';
     case PAGE_LOADING_STEP_FORMULAS = 'page_loading_step_formulas';
+    // the steps of the setup of a page before its view (see frontend::start_cache)
+    case PAGE_LOADING_STEP_USER_DATA = 'page_loading_step_user_data';
+    case PAGE_LOADING_STEP_TYPES = 'page_loading_step_types';
+    case PAGE_LOADING_STEP_CONFIG = 'page_loading_step_config';
+    // the creation of the html after the api calls (see rest_call::send_build_step)
+    case PAGE_LOADING_STEP_BUILD = 'page_loading_step_build';
     // the step of a call for one named object e.g. the phrase data of a calculator page
     case PAGE_LOADING_STEP_DATA_OF = 'page_loading_step_data_of';
     case PAGE_LOADING_STEP_VALUES_OF = 'page_loading_step_values_of';

@@ -336,6 +336,8 @@ class frontend
     public string $report_name = '';
     // the step of the pdf report that a request with url_var::REPORT is doing, to name it if the report fails
     private ?msg_id $report_step_id = null;
+    // the colours and the font that the start of the page has been sent with, so that the colours of the user follow only if they differ
+    private string $loading_theme = '';
 
 
     /*
@@ -1573,15 +1575,71 @@ class frontend
      *
      * @param user_message_ui $msg_ui the message of this request that names the requesting user
      * @param float $start_time the start of the request, from which the loading text counts the seconds
+     * @param msg_id|null $step the first step that is no api call e.g. the user data of the setup
      * @return void
      */
-    function send_loading_start(user_message_ui $msg_ui, float $start_time): void
+    function send_loading_start(user_message_ui $msg_ui, float $start_time, ?msg_id $step = null): void
     {
+        global $mtr;
+        // without the messages, because the loading start reports them
+        $this->loading_theme = new html_base()->theme_style(new user_message_ui());
         $this->send_at_once($this->loading_start($msg_ui, $start_time));
         // from now on each api call shows its step below the loading text (see rest_call::send_loading_step)
         if ($this->dto != null) {
             $this->dto->loading_since = $start_time;
+            // and the creation of the html after the api calls shows its step once per period (rest_call::send_build_step)
+            $this->dto->loading_last = $start_time;
+            $this->dto->loading_period = $this->response_target($msg_ui);
         }
+        if ($step != null) {
+            rest_call::send_loading_text($mtr->txt($step));
+        }
+    }
+
+    /**
+     * create the cache of this request before the setup, so that a plain page can be started before the setup
+     * (with the language of the page for its links) and the api calls of the setup show their step
+     *
+     * @param user_message_ui $msg_ui with the language of the page
+     * @return data_object the cache, which the caller publishes as $ui_sys
+     */
+    function start_cache(user_message_ui $msg_ui): data_object
+    {
+        if ($this->dto == null) {
+            $this->dto = new data_object();
+        }
+        $this->dto->lan = $msg_ui->lan;
+        return $this->dto;
+    }
+
+    /**
+     * send the colours and the font of the user, if the page has been started with others before the config was loaded
+     *
+     * @param user_message_ui $msg_ui to report a colour of the config that css could misread
+     * @return void
+     */
+    function send_loading_theme(user_message_ui $msg_ui): void
+    {
+        $theme = $this->theme_update($this->loading_theme, $msg_ui);
+        if ($theme != '') {
+            // like the loading end a style in the body, because the head has been sent
+            echo $theme;
+            flush();
+        }
+    }
+
+    /**
+     * @param string $sent the style with the colours and the font that the start of the page has been sent with
+     * @param user_message_ui $msg_ui to report a colour of the config that css could misread
+     * @return string the style with the colours and the font of the user or an empty string if they are the sent ones
+     */
+    function theme_update(string $sent, user_message_ui $msg_ui): string
+    {
+        $theme = new html_base()->theme_style($msg_ui);
+        if ($theme == $sent) {
+            $theme = '';
+        }
+        return $theme;
     }
 
     /**
@@ -1754,11 +1812,22 @@ class frontend
      */
     function loading_start(user_message_ui $msg_ui, float $start_time): string
     {
-        global $ui_sys;
-        $names = [triples::RESPONSE_TIME, words::TARGET, words::FRONTEND, words::BEHAVIOUR];
-        $delay = (float)$ui_sys->cfg->get_by($names, $msg_ui, def::FALLBACK_RESPONSE_TIME_TARGET);
+        $delay = $this->response_target($msg_ui);
         $since = (int)round(microtime(true) - $start_time + $delay);
         return new html_base()->loading_start($delay, $since, $msg_ui);
+    }
+
+    /**
+     * @param user_message_ui $msg_ui to report a problem of reading the config
+     * @return float the seconds of the response time target of the frontend e.g. after which the loading text is shown
+     */
+    private function response_target(user_message_ui $msg_ui): float
+    {
+        global $ui_sys;
+        $names = [triples::RESPONSE_TIME, words::TARGET, words::FRONTEND, words::BEHAVIOUR];
+        // a plain page is started before the config of the user is loaded (see start_cache)
+        $delay = $ui_sys?->cfg?->get_by($names, $msg_ui, def::FALLBACK_RESPONSE_TIME_TARGET);
+        return (float)($delay ?? def::FALLBACK_RESPONSE_TIME_TARGET);
     }
 
 
@@ -2295,6 +2364,10 @@ class frontend
             $cac_cfg->del_by_user($usr_id, $del_msg);
         } elseif ($cfg_outdated) {
             $cac_cfg->del_by_types(config_numbers::CACHE_TYPES, $del_msg);
+        }
+        // the answer of the config api is built from the cached config values (api/config)
+        if ($cfg_outdated) {
+            $cac_page->del_api(config_numbers::class, $del_msg, $del_usr_id);
         }
         if (!$del_msg->is_ok()) {
             log_warning('removing the cached pages after a change of user ' . $usr_id

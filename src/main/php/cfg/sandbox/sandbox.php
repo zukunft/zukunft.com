@@ -357,6 +357,14 @@ class sandbox extends db_object_seq_id_user
     }
 
     /**
+     * @return bool true, because the user id of a sandbox row is its owner (see row_mapper_sandbox)
+     */
+    function row_user_is_owner(): bool
+    {
+        return true;
+    }
+
+    /**
      * map the database fields to the object fields
      * to be extended by the child object
      * the parent row_mapper function should be used for all db_objects

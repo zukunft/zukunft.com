@@ -1565,6 +1565,20 @@ class base_ui_tests
         $test_name = 'the loading text has no count at the count limit';
         $at_limit = $html->loading_start(1.5, html_base::LOADING_COUNT_LIMIT, $msg_ui);
         $t->assert_text_not_contains($test_name, $at_limit, html_base::CLASS_LOADING_SECONDS);
+        // a plain page is started before the setup, so before the config of the user is loaded (frontend::start_cache)
+        $test_name = 'the loading start before the config waits for the fallback delay';
+        $cfg_early = $ui_sys->cfg;
+        $ui_sys->cfg = null;
+        $early = $ui->loading_start($msg_ui, microtime(true));
+        $ui_sys->cfg = $cfg_early;
+        $fallback_delay = html_base::LOADING_ANIMATION . ' 0s ' . def::FALLBACK_RESPONSE_TIME_TARGET . 's forwards';
+        $t->assert_text_contains($test_name, $early, $fallback_delay);
+        // the colours of the user follow the start of the page only if they are not the colours it has been sent with
+        $test_name = 'the colours of the user are sent if they differ from the sent ones';
+        $theme = $html->theme_style($msg_ui);
+        $t->assert($test_name, $ui->theme_update('', $msg_ui), $theme);
+        $test_name = '... but not again if they are the sent ones';
+        $t->assert($test_name, $ui->theme_update($theme, $msg_ui), '');
         $test_name = 'the loading end hides the loading start';
         $t->assert_text_contains($test_name, $html->loading_end(), html_base::CLASS_LOADING . ' {display: none;}');
         $test_name = '... and closes it with the footer';
@@ -1575,9 +1589,16 @@ class base_ui_tests
         $test_name = 'the loading step of a value list call names the values';
         $url = THIS_URL . rest_ctrl::PATH . new library()->class_to_api_route(value_list_ui::class) . '/?' . url_var::ID . '=1';
         $t->assert($test_name, rest_call::loading_step_of($url)->value, msg_id::PAGE_LOADING_STEP_VALUES->value);
+        // the setup of a page before its view names its api calls
+        $test_name = 'the loading step of the type lists call names the types';
+        $typ_url = THIS_URL . rest_ctrl::PATH . new library()->class_to_api_route(type_lists::class) . '/';
+        $t->assert($test_name, rest_call::loading_step_of($typ_url)->value, msg_id::PAGE_LOADING_STEP_TYPES->value);
+        $test_name = '... and the config call names the settings';
+        $cfg_url = THIS_URL . rest_ctrl::PATH . new library()->class_to_api_route(config_ui::class) . '/';
+        $t->assert($test_name, rest_call::loading_step_of($cfg_url)->value, msg_id::PAGE_LOADING_STEP_CONFIG->value);
         // negative: an api call without an own step text shows the general step
         $test_name = 'the loading step of another api call names the data';
-        $url = THIS_URL . rest_ctrl::PATH . new library()->class_to_api_route(type_lists::class) . '/';
+        $url = THIS_URL . rest_ctrl::PATH . new library()->class_to_api_route(user_ui::class) . '/';
         $t->assert($test_name, rest_call::loading_step_of($url)->value, msg_id::PAGE_LOADING_STEP_DATA->value);
         // the call for one named object e.g. the phrase data of a calculator page names the object
         $test_name = 'the loading step of a named object names the object';
@@ -1615,6 +1636,23 @@ class base_ui_tests
         $test_name = '... and not with the data step';
         $phr_data_step = rest_call::loading_step_text($url, triple_names::GLOBAL_PROBLEM, $mtr);
         $t->assert_not($test_name, $phr_step, $phr_data_step);
+        // after the api calls the creation of the html names its steps (rest_call::send_build_step)
+        $test_name = 'the step of the page creation names the creation of the page and the step';
+        $build_text = $mtr->txt(msg_id::PAGE_LOADING_STEP_BUILD) . rest_call::API_STEP_SEP . ui_list::STEP_CALC_NUMBERS;
+        $t->assert($test_name, rest_call::build_step_text(ui_list::STEP_CALC_NUMBERS, $mtr), $build_text);
+        $test_name = 'a step of the page creation is shown one period after the last line below the loading text';
+        $dto_build = new data_object();
+        $build_start = microtime(true);
+        $dto_build->loading_since = $build_start;
+        $dto_build->loading_period = def::FALLBACK_RESPONSE_TIME_TARGET;
+        $dto_build->loading_last = $build_start;
+        $t->assert_true($test_name, $dto_build->build_step_due($build_start + def::FALLBACK_RESPONSE_TIME_TARGET));
+        // negative: a page has many components and each line is part of the page
+        $test_name = '... but not within the period';
+        $t->assert_false($test_name, $dto_build->build_step_due($build_start + def::FALLBACK_RESPONSE_TIME_TARGET / 2));
+        $test_name = '... and not without the loading text e.g. of a fast page';
+        $dto_build->loading_since = 0;
+        $t->assert_false($test_name, $dto_build->build_step_due($build_start + def::FALLBACK_RESPONSE_TIME_TARGET));
         // the snapshot of a slow page replaces the volatile seconds since the request start
         $test_name = 'the loading seconds of a page are replaced by the fixed test seconds';
         $slow = $html->loading_start(1.5, 7, $msg_ui);

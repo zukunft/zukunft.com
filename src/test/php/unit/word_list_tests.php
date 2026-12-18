@@ -42,10 +42,12 @@ include_once paths::MODEL_WORD . 'word_list.php';
 include_once html_paths::WORD . 'word_list.php';
 include_once paths::SHARED_TYPES . 'phrase_types.php';
 include_once paths::SHARED_TYPES . 'verbs.php';
+include_once paths::SHARED_CONST . 'users.php';
 include_once paths::SHARED_CONST . 'words.php';
 include_once paths::SHARED_ENUM . 'languages.php';
 include_once test_paths::CONST . 'word_names.php';
 include_once test_paths::CONST . 'files.php';
+include_once test_paths::CREATE . 'test_users.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\db\sql;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
@@ -62,7 +64,9 @@ use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\types\phrase_types as phrase_type_shared;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
+use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\test\php\const\word_names;
+use Zukunft\ZukunftCom\test\php\create\test_users;
 use Zukunft\ZukunftCom\test\php\create\test_words;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 use Zukunft\ZukunftCom\test\php\const\files as test_files;
@@ -79,6 +83,7 @@ class word_list_tests
         $db_con = new sql_db();
         $sc = new sql_creator();
         $t_wrd = new test_words($t);
+        $t_usr = new test_users();
         $msg = new user_message();
         $t->name = 'word_list->';
         $t->resource_path = 'db/word/';
@@ -407,6 +412,38 @@ class word_list_tests
         $added = $wrd_lst->add($t_wrd->word_incomplete(), false, $msg);
         $t->assert_false($test_name, $added);
         $msg->reset();
+
+        // a load creates its own object of the same user, so the user of an entry is compared by the database id
+        $test_name = 'a word of the list user as another object has the same user';
+        $wrd_lst = new word_list($t->usr1);
+        $wrd = $t_wrd->word();
+        $wrd->set_user(test_users::user_sys_test());
+        $same = $wrd_lst->same_user($wrd);
+        $t->assert_true($test_name, $same);
+
+        $test_name = '... but a word of another user not';
+        $wrd->set_user($t->usr2);
+        $same = $wrd_lst->same_user($wrd);
+        $t->assert_false($test_name, $same);
+
+        $test_name = '... and two users without a database id are not the same';
+        $wrd_lst = new word_list($t_usr->user_ip());
+        $wrd->set_user($t_usr->user_ip());
+        $same = $wrd_lst->same_user($wrd);
+        $t->assert_false($test_name, $same);
+
+        $test_name = 'add reports no other user for the list user as another object';
+        $wrd_lst = new word_list($t->usr1);
+        $wrd->set_user(test_users::user_sys_test());
+        $wrd_lst->add_obj($wrd, false, $msg);
+        $t->assert_msg($test_name, $msg);
+        $msg->reset();
+
+        $test_name = '... but reports a word of another user';
+        $wrd_lst = new word_list($t->usr1);
+        $wrd->set_user($t->usr2);
+        $wrd_lst->add_obj($wrd, false, $msg);
+        $t->assert_msg_false($test_name, $msg, users::SYSTEM_TEST_PARTNER_NAME);
 
         $t->subheader($ts . 'update of the database');
         $test_name = 'an update due to another field keeps the description that the import does not name';

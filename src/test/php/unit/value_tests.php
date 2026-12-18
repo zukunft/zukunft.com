@@ -540,6 +540,13 @@ class value_tests
         $val_src = $t_val->value_16();
         $val_src->set_source_id(sources::BFS_ID);
         $t->assert_false($test_name, $val_src->no_diff($val_std, $msg));
+        // the names of the changed fields explain the warning of a user row that is not saved (report_empty_write)
+        $test_name = 'the compare of a value with a real source with the standard row without source names the source';
+        $diff_names = $val_src->diff_fields($val_std, $msg)->names();
+        $t->assert_contains($test_name, $diff_names, source_fields::FLD_ID);
+        $test_name = '... but the compare of a value with the placeholder source names no source';
+        $diff_names = $val_stored->diff_fields($val_std, $msg)->names();
+        $t->assert_contains_not($test_name, $diff_names, source_fields::FLD_ID);
         $test_name = 'the user row of a value without source carries the placeholder source';
         $is_placeholder = $val_stored->has_placeholder_source();
         $t->assert_true($test_name, $is_placeholder);

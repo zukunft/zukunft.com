@@ -37,6 +37,7 @@ use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 include_once paths::MODEL_CONST . 'def.php';
 include_once paths::MODEL_HELPER . 'config_numbers.php';
 include_once paths::MODEL_HELPER . 'db_cache.php';
+include_once paths::MODEL_HELPER . 'db_cache_page.php';
 include_once paths::MODEL_IMPORT . 'import.php';
 include_once paths::MODEL_IMPORT . 'json_key_scan.php';
 include_once paths::MODEL_USER . 'user.php';
@@ -52,6 +53,7 @@ use Zukunft\ZukunftCom\main\php\cfg\const\def;
 use Zukunft\ZukunftCom\main\php\cfg\const\files;
 use Zukunft\ZukunftCom\main\php\cfg\helper\config_numbers;
 use Zukunft\ZukunftCom\main\php\cfg\helper\db_cache;
+use Zukunft\ZukunftCom\main\php\cfg\helper\db_cache_page;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\shared\const\triples;
@@ -374,12 +376,17 @@ class import_file
      *
      * @param user $usr who has imported the config
      * @param user_message $msg to report a failed delete
-     * @return bool true if the config cache entries of all users have been dropped
+     * @return bool true if the config cache entries and the config api answers of all users have been dropped
      */
     function drop_config_cache(user $usr, user_message $msg): bool
     {
         $cac = new db_cache($usr);
-        return $cac->del_by_types(config_numbers::CACHE_TYPES, $msg);
+        $result = $cac->del_by_types(config_numbers::CACHE_TYPES, $msg);
+        // the answer of the config api is built from the cached config values (api/config)
+        if (!new db_cache_page()->del_api(config_numbers::class, $msg)) {
+            $result = false;
+        }
+        return $result;
     }
 
     /**

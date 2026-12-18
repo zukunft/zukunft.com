@@ -43,9 +43,11 @@ use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\types\system_time_type;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\main\php\web\formula\formula_list;
+use Zukunft\ZukunftCom\main\php\web\helper\config;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase_data;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\web\result\result_list;
+use Zukunft\ZukunftCom\main\php\web\types\type_lists;
 use Zukunft\ZukunftCom\main\php\web\user\user_message;
 use Zukunft\ZukunftCom\main\php\web\value\value_list;
 use Zukunft\ZukunftCom\main\php\web\view\view;
@@ -63,9 +65,11 @@ include_once html_paths::USER . 'user_message.php';
 // only the class names of the api routes are used (LOADING_STEPS), so these lists are not included, because
 // they include rest_call themselves and config, which extends value_list, would be loaded before value_list
 //include_once html_paths::FORMULA . 'formula_list.php';
+//include_once html_paths::HELPER . 'config.php';
 //include_once html_paths::PHRASE . 'phrase_data.php';
 //include_once html_paths::PHRASE . 'phrase_list.php';
 //include_once html_paths::RESULT . 'result_list.php';
+//include_once html_paths::TYPES . 'type_lists.php';
 //include_once html_paths::VALUE . 'value_list.php';
 //include_once html_paths::VIEW . 'view.php';
 
@@ -93,6 +97,8 @@ class rest_call
         phrase_data::class => msg_id::PAGE_LOADING_STEP_PHRASE_DATA,
         view::class => msg_id::PAGE_LOADING_STEP_VIEW,
         formula_list::class => msg_id::PAGE_LOADING_STEP_FORMULAS,
+        type_lists::class => msg_id::PAGE_LOADING_STEP_TYPES,
+        config::class => msg_id::PAGE_LOADING_STEP_CONFIG,
     ];
 
     // per step of the api the step that names the loaded object, e.g. "Loading the values of initial effort";
@@ -382,10 +388,39 @@ class rest_call
         }
         if ($repeat or $step != $ui_sys->loading_step) {
             $ui_sys->loading_step = $step;
+            $ui_sys->loading_last = microtime(true);
             $sec = (int)round(microtime(true) - $ui_sys->loading_since);
             echo new html_base()->loading_step($step . ' (' . $sec . ' ' . $mtr->txt(msg_id::PAGE_LOADING_SECONDS) . ')');
             flush();
         }
+    }
+
+    /**
+     * show the step of the html creation after the api calls below the loading text e.g. the numbers of a
+     * calculator, at most once per response time target (data_object::build_step_due), so that a page whose
+     * creation takes long does not show the last api step until it is complete
+     *
+     * @param string $step the component type or the named step of the html creation e.g. "calculator numbers"
+     * @return void
+     */
+    static function send_build_step(string $step): void
+    {
+        global $ui_sys;
+        global $mtr;
+        if ($ui_sys != null and $ui_sys->build_step_due(microtime(true))) {
+            // repeated, because the same step e.g. of the next text component has other seconds
+            self::send_loading_text(self::build_step_text($step, $mtr), true);
+        }
+    }
+
+    /**
+     * @param string $step the component type or the named step of the html creation e.g. "calculator numbers"
+     * @param object $mtr the translator of the frontend
+     * @return string the step shown below the loading text e.g. "Building the page: calculator numbers"
+     */
+    static function build_step_text(string $step, object $mtr): string
+    {
+        return $mtr->txt(msg_id::PAGE_LOADING_STEP_BUILD) . self::API_STEP_SEP . $step;
     }
 
     /**
