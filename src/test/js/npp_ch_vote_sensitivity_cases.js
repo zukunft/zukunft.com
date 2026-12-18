@@ -20,6 +20,10 @@ const CASES = {
     },
     pessimistic: {
         "press": ["Academies pessimistic"]
+    },
+    /* the base case after the optimistic preset, which must reset every number that only the optimistic preset sets */
+    optimistic_then_base: {
+        "press": ["Optimistic (5'000 CHF/kW)", "BAK base case"]
     }
 };
 

@@ -33,13 +33,73 @@
       "name": "revenue"
     },
     {
-      "name": "search"
+      "name": "search",
+      "translations": {
+        "de": {
+          "name": "Suche"
+        },
+        "it": {
+          "name": "ricerca (web)"
+        },
+        "fr": {
+          "name": "recherche (web)"
+        },
+        "es": {
+          "name": "búsqueda"
+        },
+        "zh": {
+          "name": "搜索"
+        },
+        "ar": {
+          "name": "بحث (على الإنترنت)"
+        }
+      }
     },
     {
-      "name": "engine"
+      "name": "engine",
+      "translations": {
+        "de": {
+          "name": "Maschine"
+        },
+        "it": {
+          "name": "motore"
+        },
+        "fr": {
+          "name": "moteur"
+        },
+        "es": {
+          "name": "motor"
+        },
+        "zh": {
+          "name": "引擎"
+        },
+        "ar": {
+          "name": "محرك"
+        }
+      }
     },
     {
-      "name": "mortgage"
+      "name": "mortgage",
+      "translations": {
+        "de": {
+          "name": "Hypothek"
+        },
+        "it": {
+          "name": "ipoteca"
+        },
+        "fr": {
+          "name": "hypothèque"
+        },
+        "es": {
+          "name": "hipoteca"
+        },
+        "zh": {
+          "name": "抵押贷款"
+        },
+        "ar": {
+          "name": "رهن عقاري"
+        }
+      }
     },
     {
       "name": "Switzerland"
@@ -52,7 +112,33 @@
           "name": "UBS",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "UBS",
+          "description": "eine Schweizer Bank, seit der Übernahme der Credit Suisse im Jahr 2023 die größte Bank der Schweiz"
+        },
+        "it": {
+          "name": "UBS",
+          "description": "una banca svizzera, dall'acquisizione di Credit Suisse nel 2023 la più grande banca della Svizzera"
+        },
+        "fr": {
+          "name": "UBS",
+          "description": "une banque suisse, depuis le rachat de Credit Suisse en 2023 la plus grande banque de Suisse"
+        },
+        "es": {
+          "name": "UBS",
+          "description": "un banco suizo, desde la adquisición de Credit Suisse en 2023 el mayor banco de Suiza"
+        },
+        "zh": {
+          "name": "UBS",
+          "description": "一家瑞士银行，自 2023 年收购瑞士信贷以来为瑞士最大的银行"
+        },
+        "ar": {
+          "name": "UBS",
+          "description": "مصرف سويسري، وهو منذ استحواذه على كريدي سويس في عام 2023 أكبر مصرف في سويسرا"
+        }
+      }
     },
     {
       "name": "million"
@@ -70,7 +156,33 @@
       "name": "assumed"
     },
     {
-      "name": "markup"
+      "name": "markup",
+      "translations": {
+        "de": {
+          "name": "Preisaufschlag",
+          "description": "der Betrag, um den der Verkaufspreis einer Ware oder Dienstleistung ihre Kosten übersteigt, als Anteil an den Kosten"
+        },
+        "it": {
+          "name": "ricarico",
+          "description": "l'importo di cui il prezzo di vendita di un bene o servizio supera il suo costo, come quota del costo"
+        },
+        "fr": {
+          "name": "marge",
+          "description": "le montant dont le prix de vente d'un bien ou d'un service dépasse son coût, en part du coût"
+        },
+        "es": {
+          "name": "margen",
+          "description": "la cantidad en que el precio de venta de un bien o servicio supera su coste, como proporción del coste"
+        },
+        "zh": {
+          "name": "加价",
+          "description": "商品或服务的售价超出其成本的金额，以占成本的比例表示"
+        },
+        "ar": {
+          "name": "هامش الربح",
+          "description": "المبلغ الذي يزيد به سعر بيع سلعة أو خدمة على تكلفتها، كحصة من التكلفة"
+        }
+      }
     },
     {
       "name": "potential"
@@ -189,31 +301,137 @@
       "description": "the market share below which the ordinary tax legislation applies again, so that the rule tends to keep at least three competitors in every market segment",
       "from": "threshold",
       "verb": "of",
-      "to": "market share"
+      "to": "market share",
+      "translations": {
+        "de": {
+          "name": "Marktanteilsschwelle",
+          "description": "der Marktanteil, unterhalb dessen wieder die ordentliche Steuergesetzgebung gilt, sodass die Regel tendenziell mindestens drei Wettbewerber in jedem Marktsegment erhält"
+        },
+        "it": {
+          "name": "soglia della quota di mercato",
+          "description": "la quota di mercato al di sotto della quale si applica di nuovo la legislazione fiscale ordinaria, in modo che la regola tenda a mantenere almeno tre concorrenti in ogni segmento di mercato"
+        },
+        "fr": {
+          "name": "seuil de part de marché",
+          "description": "la part de marché en dessous de laquelle la législation fiscale ordinaire s'applique de nouveau, de sorte que la règle tend à maintenir au moins trois concurrents dans chaque segment de marché"
+        },
+        "es": {
+          "name": "umbral de cuota de mercado",
+          "description": "la cuota de mercado por debajo de la cual vuelve a aplicarse la legislación fiscal ordinaria, de modo que la regla tiende a mantener al menos tres competidores en cada segmento de mercado"
+        },
+        "zh": {
+          "name": "市场份额门槛",
+          "description": "低于该市场份额时重新适用普通税法，使该规则倾向于在每个细分市场中至少保留三个竞争者"
+        },
+        "ar": {
+          "name": "عتبة الحصة السوقية",
+          "description": "الحصة السوقية التي يُعاد دونها تطبيق التشريع الضريبي العادي، بحيث تميل القاعدة إلى الإبقاء على ثلاثة منافسين على الأقل في كل شريحة سوقية"
+        }
+      }
     },
     {
       "name": "search engine",
       "from": "engine",
       "verb": "of",
-      "to": "search"
+      "to": "search",
+      "translations": {
+        "de": {
+          "name": "Suchmaschine"
+        },
+        "it": {
+          "name": "motore di ricerca"
+        },
+        "fr": {
+          "name": "moteur de recherche"
+        },
+        "es": {
+          "name": "motor de búsqueda"
+        },
+        "zh": {
+          "name": "搜索引擎"
+        },
+        "ar": {
+          "name": "محرك بحث"
+        }
+      }
     },
     {
       "name": "tax revenue",
       "from": "revenue",
       "verb": "of",
-      "to": "tax"
+      "to": "tax",
+      "translations": {
+        "de": {
+          "name": "Steuereinnahmen"
+        },
+        "it": {
+          "name": "gettito fiscale"
+        },
+        "fr": {
+          "name": "recettes fiscales"
+        },
+        "es": {
+          "name": "ingresos fiscales"
+        },
+        "zh": {
+          "name": "税收收入"
+        },
+        "ar": {
+          "name": "الإيرادات الضريبية"
+        }
+      }
     },
     {
       "name": "mortgage market",
       "from": "market",
       "verb": "of",
-      "to": "mortgage"
+      "to": "mortgage",
+      "translations": {
+        "de": {
+          "name": "Hypothekarmarkt"
+        },
+        "it": {
+          "name": "mercato ipotecario"
+        },
+        "fr": {
+          "name": "marché hypothécaire"
+        },
+        "es": {
+          "name": "mercado hipotecario"
+        },
+        "zh": {
+          "name": "抵押贷款市场"
+        },
+        "ar": {
+          "name": "سوق الرهن العقاري"
+        }
+      }
     },
     {
       "name": "mortgage market share",
       "from": "market share",
       "verb": "of",
-      "to": "mortgage market"
+      "to": "mortgage market",
+      "translations": {
+        "de": {
+          "name": "Hypothekarmarktanteil"
+        },
+        "it": {
+          "name": "quota del mercato ipotecario"
+        },
+        "fr": {
+          "name": "part du marché hypothécaire"
+        },
+        "es": {
+          "name": "cuota del mercado hipotecario"
+        },
+        "zh": {
+          "name": "抵押贷款市场份额"
+        },
+        "ar": {
+          "name": "الحصة في سوق الرهن العقاري"
+        }
+      }
     },
     {
       "name": "loss reduction",
@@ -329,7 +547,33 @@
       "description": "the share of the potential loss that the solution avoids, the share of the deadweight loss of the markups that the market share tax removes",
       "expression": "\"loss reduction\",\"percent\" = \"market share tax\",\"markup\",\"percent\"",
       "latex": "r = m",
-      "assigned_word": "markup"
+      "assigned_word": "markup",
+      "translations": {
+        "de": {
+          "name": "Verlustreduktion durch eine Marktanteilssteuer",
+          "description": "der Anteil des potenziellen Verlusts, den die Lösung vermeidet, der Anteil des Wohlfahrtsverlusts der Preisaufschläge, den die Marktanteilssteuer beseitigt"
+        },
+        "it": {
+          "name": "riduzione della perdita tramite un'imposta sulla quota di mercato",
+          "description": "la quota della perdita potenziale che la soluzione evita, la quota della perdita secca dei ricarichi che l'imposta sulla quota di mercato elimina"
+        },
+        "fr": {
+          "name": "réduction de la perte par un impôt sur la part de marché",
+          "description": "la part de la perte potentielle que la solution évite, la part de la perte sèche des marges que l'impôt sur la part de marché supprime"
+        },
+        "es": {
+          "name": "reducción de la pérdida mediante un impuesto sobre la cuota de mercado",
+          "description": "la proporción de la pérdida potencial que evita la solución, la proporción de la pérdida irrecuperable de eficiencia de los márgenes que elimina el impuesto sobre la cuota de mercado"
+        },
+        "zh": {
+          "name": "通过市场份额税实现的损失削减",
+          "description": "该解决方案所避免的潜在损失份额，即市场份额税所消除的由加价造成的无谓损失的份额"
+        },
+        "ar": {
+          "name": "تخفيض الخسارة عبر ضريبة الحصة السوقية",
+          "description": "حصة الخسارة المحتملة التي يتجنبها الحل، أي حصة الخسارة الصافية الناجمة عن هوامش الربح التي تزيلها ضريبة الحصة السوقية"
+        }
+      }
     },
     {
       "name": "long run damage share of the GDP",
@@ -372,13 +616,65 @@
       "name": "MoneyPark (2025) Swiss mortgage market study",
       "description": "MoneyPark (2025): Der Schweizer Hypothekarmarkt 2024 - Hypothekarmarktstudie. MoneyPark AG. Source of the 22 percent mortgage market share of UBS used in the worked example of the concept paper section 7.",
       "url": "https://www.moneypark.ch/content/dam/os/ch/mp/documents/mortgages/de/MoneyPark_Hypothekarmarktstudie_2024.pdf",
-      "type": "PDF"
+      "type": "PDF",
+      "translations": {
+        "de": {
+          "name": "MoneyPark (2025) Swiss mortgage market study",
+          "description": "MoneyPark (2025): Der Schweizer Hypothekarmarkt 2024 - Hypothekarmarktstudie. MoneyPark AG. Quelle des Hypothekarmarktanteils der UBS von 22 Prozent, der im Rechenbeispiel des Konzeptpapiers Abschnitt 7 verwendet wird."
+        },
+        "it": {
+          "name": "MoneyPark (2025) Swiss mortgage market study",
+          "description": "MoneyPark (2025): Der Schweizer Hypothekarmarkt 2024 - Hypothekarmarktstudie. MoneyPark AG. Fonte della quota del mercato ipotecario di UBS del 22 per cento usata nell'esempio di calcolo del documento concettuale, sezione 7."
+        },
+        "fr": {
+          "name": "MoneyPark (2025) Swiss mortgage market study",
+          "description": "MoneyPark (2025) : Der Schweizer Hypothekarmarkt 2024 - Hypothekarmarktstudie. MoneyPark AG. Source de la part du marché hypothécaire de 22 pour cent d'UBS utilisée dans l'exemple chiffré de la note conceptuelle, section 7."
+        },
+        "es": {
+          "name": "MoneyPark (2025) Swiss mortgage market study",
+          "description": "MoneyPark (2025): Der Schweizer Hypothekarmarkt 2024 - Hypothekarmarktstudie. MoneyPark AG. Fuente de la cuota del mercado hipotecario del 22 por ciento de UBS utilizada en el ejemplo práctico del documento conceptual, sección 7."
+        },
+        "zh": {
+          "name": "MoneyPark (2025) Swiss mortgage market study",
+          "description": "MoneyPark (2025)：Der Schweizer Hypothekarmarkt 2024 - Hypothekarmarktstudie。MoneyPark AG。概念文件第 7 节算例中所用的 UBS 22% 抵押贷款市场份额的来源。"
+        },
+        "ar": {
+          "name": "MoneyPark (2025) Swiss mortgage market study",
+          "description": "MoneyPark (2025): Der Schweizer Hypothekarmarkt 2024 - Hypothekarmarktstudie. MoneyPark AG. مصدر حصة UBS البالغة 22 في المئة في سوق الرهن العقاري، المستخدمة في المثال المحسوب في الورقة المفاهيمية، القسم 7."
+        }
+      }
     },
     {
       "name": "Konrad, Mueller & Morath (2010) Taxation and Market Power",
       "description": "Konrad, K. A., Mueller, W. & Morath, F. (2010): Taxation and Market Power. Discussion Paper SP II 2010-07, WZB Berlin Social Science Center.",
       "url": "https://www.wzb.eu/en",
-      "type": "api"
+      "type": "api",
+      "translations": {
+        "de": {
+          "name": "Konrad, Mueller & Morath (2010) Taxation and Market Power",
+          "description": "Konrad, K. A., Mueller, W. und Morath, F. (2010): Taxation and Market Power. Diskussionspapier SP II 2010-07, WZB Wissenschaftszentrum Berlin für Sozialforschung."
+        },
+        "it": {
+          "name": "Konrad, Mueller & Morath (2010) Taxation and Market Power",
+          "description": "Konrad, K. A., Mueller, W. e Morath, F. (2010): Taxation and Market Power. Documento di discussione SP II 2010-07, WZB Berlin Social Science Center."
+        },
+        "fr": {
+          "name": "Konrad, Mueller & Morath (2010) Taxation and Market Power",
+          "description": "Konrad, K. A., Mueller, W. et Morath, F. (2010) : Taxation and Market Power. Document de travail SP II 2010-07, WZB Berlin Social Science Center."
+        },
+        "es": {
+          "name": "Konrad, Mueller & Morath (2010) Taxation and Market Power",
+          "description": "Konrad, K. A., Mueller, W. y Morath, F. (2010): Taxation and Market Power. Documento de trabajo SP II 2010-07, WZB Berlin Social Science Center."
+        },
+        "zh": {
+          "name": "Konrad, Mueller & Morath (2010) Taxation and Market Power",
+          "description": "Konrad, K. A.、Mueller, W. 和 Morath, F. (2010)：Taxation and Market Power。讨论文件 SP II 2010-07，WZB 柏林社会科学中心。"
+        },
+        "ar": {
+          "name": "Konrad, Mueller & Morath (2010) Taxation and Market Power",
+          "description": "Konrad, K. A. وMueller, W. وMorath, F. (2010): Taxation and Market Power. ورقة نقاش SP II 2010-07، مركز برلين للعلوم الاجتماعية WZB."
+        }
+      }
     },
     {
       "name": "IMF World Economic Outlook 2024"

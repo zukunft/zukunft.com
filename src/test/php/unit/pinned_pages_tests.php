@@ -41,10 +41,15 @@ include_once html_paths::HTML . 'html_base.php';
 include_once html_paths::HTML . 'pinned_pages.php';
 include_once html_paths::USER . 'user_message.php';
 
+use Zukunft\ZukunftCom\main\php\shared\const\files as files_shared;
+use Zukunft\ZukunftCom\main\php\shared\const\views;
+use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
+use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
 use Zukunft\ZukunftCom\main\php\web\html\pinned_pages;
 use Zukunft\ZukunftCom\main\php\web\user\user_message;
+use Zukunft\ZukunftCom\test\php\const\files as test_files;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
 class pinned_pages_tests
@@ -77,6 +82,31 @@ class pinned_pages_tests
         $test_name = '... but not the start page of German, which has a translation file';
         $t->assert_contains_not($test_name, $old_lst, $docroot . html_base::start_page_file_name(languages::TRANSLATE));
 
+        $t->subheader($ts . 'short url');
+        // e.g. akw, the short url of the NPP vote for the German speakers, opens the page in German
+        $test_name = 'the short url of a pinned view of one language opens the view in this language';
+        $url = new html_base()->page_url([url_var::MASK => views::CALCULATOR_ID]);
+        $lan_par = url_var::LANGUAGE . url_var::EQ . languages::TRANSLATE;
+        $lan_url = $pin_pag->url_in_own_language($url, [words::LANGUAGES => languages::TRANSLATE]);
+        $t->assert_text_contains($test_name, $lan_url, $lan_par);
+        // negative: e.g. nnp, the short url for several languages, opens the view in the language of the session
+        $test_name = '... but not the short url of a pinned view of several languages';
+        $lan_txt = implode(pinned_pages::PIN_LANGUAGE_SEP, [languages::DEFAULT, languages::TRANSLATE]);
+        $lan_url = $pin_pag->url_in_own_language($url, [words::LANGUAGES => $lan_txt]);
+        $t->assert($test_name, $lan_url, $url);
+        // e.g. de for akw, which the url above and the title check of bin/pod_check.php use
+        $test_name = 'the own language of a pinned view of one language is this language';
+        $own_lan = $pin_pag->own_language([words::LANGUAGES => languages::TRANSLATE]);
+        $t->assert($test_name, $own_lan, languages::TRANSLATE);
+        // negative: a pinned view of several languages opens in the language of the session
+        $test_name = '... but a pinned view of several languages has none';
+        $own_lan = $pin_pag->own_language([words::LANGUAGES => $lan_txt]);
+        $t->assert($test_name, $own_lan, '');
+        // negative: the default language is the language of a url without language
+        $test_name = '... and neither a pinned view of only the default language';
+        $own_lan = $pin_pag->own_language([words::LANGUAGES => languages::DEFAULT]);
+        $t->assert($test_name, $own_lan, '');
+
         $t->subheader($ts . 'write');
         $msg = new user_message();
         $folder = $docroot . uniqid(self::WRITE_FOLDER_PREFIX) . DIRECTORY_SEPARATOR;
@@ -100,6 +130,19 @@ class pinned_pages_tests
         $msg->reset();
         unlink($page_path);
         rmdir($folder);
+
+        $t->subheader($ts . 'config.yaml');
+        // e.g. a config.yaml with a merge conflict would else replace every start page by one without pinned views
+        $test_name = 'config.yaml has the pinned views of the start pages';
+        $found = $pin_pag->has_pinned_views(files_shared::CONFIG_YAML, $msg);
+        $t->assert_true($test_name, $found);
+        $msg->reset();
+        // negative: a yaml file without pinned views e.g. the tasks of the ansible role is reported with its name
+        $test_name = '... but a yaml file without them is reported';
+        $pin_pag->has_pinned_views(test_files::ANSIBLE_MAIN_TASKS, $msg);
+        $msg_text = $msg->text();
+        $t->assert_text_contains($test_name, $msg_text, test_files::ANSIBLE_MAIN_TASKS);
+        $msg->reset();
     }
 
 }

@@ -51,6 +51,7 @@ include_once paths::MODEL_USER . 'user.php';
 include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::MODEL_HELPER . 'config_numbers.php';
 include_once paths::MODEL_HELPER . 'config_tree.php';
+include_once paths::MODEL_HELPER . 'db_cache_page.php';
 include_once paths::MODEL_HELPER . 'server_guard.php';
 include_once paths::SHARED_TYPES . 'api_types.php';
 include_once paths::SHARED_TYPES . 'system_time_type.php';
@@ -59,6 +60,7 @@ include_once paths::SHARED_CONST . 'users.php';
 use Zukunft\ZukunftCom\main\php\cfg\application;
 use Zukunft\ZukunftCom\main\php\cfg\helper\config_numbers;
 use Zukunft\ZukunftCom\main\php\cfg\helper\config_tree;
+use Zukunft\ZukunftCom\main\php\cfg\helper\db_cache_page;
 use Zukunft\ZukunftCom\main\php\cfg\helper\server_guard;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
@@ -93,6 +95,17 @@ if ($db_con->is_open()) {
     // shown is the data user in url_var::USER and not the session user of the call (see api/value)
     $load_usr = $usr->data_user($_GET[url_var::USER] ?? 0, $msg, server_guard::from_own_pod());
 
+    // every page asks for the frontend config, so its answer is cached like the answer of a data api
+    $cac_page = new db_cache_page();
+    $cac_key = '';
+    $cac_hit = false;
+    if ($usr->id > 0 and $part == api::CONFIG_FRONTEND) {
+        $cac_par = [url_var::CONFIG_PART => $part, url_var::WITH_PHRASES => $with_phr];
+        $cac_key = db_cache_page::api_key(config_numbers::class, $cac_par, $load_usr->id, $msg->lan_id);
+        $result = $cac_page->json_by_key($cac_key, $msg) ?? '';
+        $cac_hit = ($result != '');
+    }
+
     // check if the user is permitted (e.g. to exclude crawlers from doing stupid stuff)
     if ($usr->id > 0 and $part == api::CONFIG_TREE) {
         // the read only tree of config.yaml with the current values of the all part, also for an ip user
@@ -104,7 +117,7 @@ if ($db_con->is_open()) {
         } else {
             $msg->add_id(msg_id::CONFIG_NOT_LOADED);
         }
-    } elseif ($usr->id > 0) {
+    } elseif ($usr->id > 0 and !$cac_hit) {
         $cfg_lst = new config_numbers($load_usr);
         if ($part == api::CONFIG_ALL or $part == '') {
             $cfg_lst->load_cfg($msg, null, $load_usr);
@@ -131,10 +144,15 @@ if ($db_con->is_open()) {
         } else {
             $result = $cfg_lst->api_json([], $msg);
         }
+        // with the age of the config values, so that the answer is never younger than its data
+        if ($cac_key != '' and $cfg_lst->snap_time !== null) {
+            $cac_page->save_json($cac_key, $result, $cfg_lst->snap_time, $msg);
+        }
     }
 
     $sys->times->switch(system_time_type::API_CTRL);
     $ctrl = new controller();
+    $ctrl->cache_header($cac_hit, $cac_page->not_saved);
     $ctrl->get_json($result, $msg);
 
     if ($debug == url_var::DEBUG_EXE_TIME_REPORT) {

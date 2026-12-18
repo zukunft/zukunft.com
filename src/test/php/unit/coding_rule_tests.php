@@ -171,6 +171,11 @@ class coding_rule_tests
         . 'except in the system language, which shows the message id itself, and each document of the about page '
         . 'needs a translation with the same headings per level, which src/main/resources/translations/docs.csv names' . "\n\n";
     const string TRANSLATION_FINDINGS_NONE = 'no findings';
+    // the German names of the word "percent" for the tests of the translation checks of json_validation
+    const string TRL_NAME_DE = 'Prozent';
+    const string TRL_NAME_DE_OTHER = 'Prozentsatz';
+    // the English description of the word "percent", which each main language needs a translation of
+    const string TRL_DESCRIPTION = 'a number of hundredths';
     // word names for the tests of the joined word checks of json_validation
     const string WORD_HYPHEN = 'smoke-free';
     const string WORD_HYPHEN_PROPER = 'Guinea-Bissau';
@@ -189,6 +194,9 @@ class coding_rule_tests
     const array WORD_PROPER_COMBINED_PARTS = ['south', 'africa'];
     const string WORD_PROPER_BRACKET = 'Saint Martin (French part)';
     const string WORD_PROPER_LOWER_PART = 'Saint Martin french part';
+    // the label of a wikidata item with a lower case part and its key, as the wikidata import of the dollar writes it
+    const string WORD_WIKIDATA = 'United States dollar';
+    const string WORD_WIKIDATA_KEY = 'Q4917';
     const string WORD_ISIN = 'DE000BASF111';
     const string WORD_ISIN_WRONG_CHECK_DIGIT = 'DE000BASF112';
     const string WORD_ISIN_COMBINED = 'US02209S1033';
@@ -619,6 +627,7 @@ class coding_rule_tests
         $this->json_mandatory_value_tests($t);
         $this->json_value_number_type_tests($t);
         $this->json_source_link_tests($t);
+        $this->json_translation_tests($t);
         $this->json_view_component_defined_tests($t);
         $this->json_section_covered_tests($t);
         $this->json_file_loaded_tests($t);
@@ -746,6 +755,42 @@ class coding_rule_tests
         $this->use_case_no_test_formula_tests($t);
         $this->html_form_balance_tests($t);
         $this->html_no_duplicate_id_tests($t);
+        $this->html_cut_page_tests($t);
+    }
+
+    /**
+     * check that a page that ends before its closing html tag is found, so that the test does not replace the snapshot
+     * of the complete page with it, e.g. the loading frame that the pod sends if it stops at the php time limit,
+     * and that the last loading step of such a page is found for the error of the test (test_base::assert_page_complete)
+     *
+     * @param test_cleanup $t the test harness used for the assertion
+     */
+    function html_cut_page_tests(test_cleanup $t): void
+    {
+        $end = '</' . html_base::HTML . '>';
+        $page = '<' . html_base::HTML . '><' . html_base::BODY . '><p>' . words::MATH . '</p></'
+            . html_base::BODY . '>' . "\n    " . $end . "\n";
+        $loading = '<' . html_base::HTML . '><' . html_base::BODY . '><p>' . words::MATH . '</p>';
+        $test_name = 'a page that ends before its closing html tag is cut';
+        $t->assert_true($test_name, $t->html_is_cut($loading, $page));
+        // negative: the complete page and a new snapshot, whose file is still empty, are written
+        $test_name = 'a complete page is not cut';
+        $t->assert_false($test_name, $t->html_is_cut($page, $page));
+        $test_name = '... and a new snapshot is written also from a part of a page';
+        $t->assert_false($test_name, $t->html_is_cut($loading, ''));
+        $test_name = 'a page with its closing html tag is complete';
+        $t->assert_true($test_name, $t->html_is_complete($page));
+        $test_name = '... but not a page that ends before it';
+        $t->assert_false($test_name, $t->html_is_complete($loading));
+        // a cut page of the pod is reported with the step after which the pod has stopped
+        $test_name = 'the last loading step of a cut page is found';
+        $html = new html_base();
+        $steps = $loading . $html->loading_step(words::MATH) . $html->loading_step(words::PERCENT);
+        $step = $t->last_loading_step($steps);
+        $t->assert($test_name, $step, words::PERCENT);
+        $test_name = '... but none in a page without a loading step';
+        $step = $t->last_loading_step($page);
+        $t->assert($test_name, $step, '');
     }
 
     /**
@@ -1404,6 +1449,109 @@ class coding_rule_tests
     }
 
     /**
+     * verify that the translation checks of json_validation list a translation that two files give differently or
+     * both, with the home file of the object, a name that two objects have in one language, because the import
+     * refuses the name for the second object, and per home file the objects without a name or description in a main
+     * language; the files are in import order, so the first is the home
+     *
+     * @param test_cleanup $t the test environment
+     * @return void
+     */
+    function json_translation_tests(test_cleanup $t): void
+    {
+        $chk = new json_validation();
+        $home = files::SYSTEM_VIEWS_FILE;
+        $later = files::BASE_VIEWS_FILE;
+        $pct_de = $this->word_de(words::PERCENT, self::TRL_NAME_DE);
+        $pct_de_other = $this->word_de(words::PERCENT, self::TRL_NAME_DE_OTHER);
+        $pct_only = [json_fields::NAME => words::PERCENT];
+
+        $test_name = 'a translation that two files give differently is listed';
+        $hits = $chk->translation_hits([
+            $home => [json_fields::WORDS => [$pct_de]],
+            $later => [json_fields::WORDS => [$pct_de_other]],
+        ]);
+        $t->assert($test_name, count($hits[json_validation::CHK_TRL_DIFF]), 1);
+        $test_name = 'a translation that two files give is listed with the home file of the object';
+        $hits = $chk->translation_hits([
+            $home => [json_fields::WORDS => [$pct_de]],
+            $later => [json_fields::WORDS => [$pct_de]],
+        ]);
+        $repeat_txt = implode(', ', $hits[json_validation::CHK_TRL_REPEAT]);
+        $t->assert_text_contains($test_name, $repeat_txt, json_validation::HOME_FILE_TEXT . $home);
+        // negative: e.g. the translation in the home file, which every other file repeats by the name only
+        $test_name = 'a translation that only one file gives is neither listed as differing nor as repeated';
+        $hits = $chk->translation_hits([
+            $home => [json_fields::WORDS => [$pct_de]],
+            $later => [json_fields::WORDS => [$pct_only]],
+        ]);
+        $diff_and_repeat = array_merge($hits[json_validation::CHK_TRL_DIFF], $hits[json_validation::CHK_TRL_REPEAT]);
+        $t->assert($test_name, $diff_and_repeat, []);
+
+        $test_name = 'two objects with the same name in a language are listed';
+        $fac_de = $this->word_de(words::FACTOR, self::TRL_NAME_DE);
+        $hits = $chk->translation_hits([$home => [json_fields::WORDS => [$pct_de, $fac_de]]]);
+        $t->assert($test_name, count($hits[json_validation::CHK_TRL_CLASH]), 1);
+        // e.g. the Italian "nucleare" of "nuclear" next to the word "nucleare" without translation
+        $test_name = '... also if the name of one object is its English name, because it has no translation';
+        $fac_pct = $this->word_de(words::FACTOR, words::PERCENT);
+        $hits = $chk->translation_hits([$home => [json_fields::WORDS => [$pct_only, $fac_pct]]]);
+        $t->assert($test_name, count($hits[json_validation::CHK_TRL_CLASH]), 1);
+        // negative: e.g. a source that keeps its citation in every language
+        $test_name = '... but not an object whose translation is its own English name';
+        $pct_pct = $this->word_de(words::PERCENT, words::PERCENT);
+        $hits = $chk->translation_hits([$home => [json_fields::WORDS => [$pct_pct, $fac_de]]]);
+        $t->assert($test_name, $hits[json_validation::CHK_TRL_CLASH], []);
+
+        // e.g. a word with only its German name misses the name in the other five main languages
+        $test_name = 'an object without a name in a main language is listed by its home file';
+        $hits = $chk->translation_hits([$home => [json_fields::WORDS => [$pct_de]]]);
+        $missing_txt = implode(', ', $hits[json_validation::CHK_TRL_MISSING]);
+        $t->assert_text_contains($test_name, $missing_txt, $home);
+        $test_name = '... also without a description in a main language if it has an English description';
+        $pct_all = $this->word_all_languages(words::PERCENT);
+        $pct_all_desc = $pct_all + [json_fields::DESCRIPTION => self::TRL_DESCRIPTION];
+        $hits = $chk->translation_hits([$home => [json_fields::WORDS => [$pct_all_desc]]]);
+        $t->assert($test_name, count($hits[json_validation::CHK_TRL_MISSING]), 1);
+        // negative: an object with a name in each main language and no description misses nothing
+        $test_name = '... but not an object with a name in each main language';
+        $hits = $chk->translation_hits([$home => [json_fields::WORDS => [$pct_all]]]);
+        $t->assert($test_name, $hits[json_validation::CHK_TRL_MISSING], []);
+        // negative: the name of a triple without an explicit name is generated in a language
+        $test_name = '... and not a triple without an explicit name and without a description';
+        $trp = [json_fields::EX_FROM => words::PERCENT, json_fields::EX_VERB => verbs::IS_NAME,
+            json_fields::EX_TO => words::FACTOR];
+        $hits = $chk->translation_hits([$home => [json_fields::TRIPLES => [$trp]]]);
+        $t->assert($test_name, $hits[json_validation::CHK_TRL_MISSING], []);
+    }
+
+    /**
+     * @param string $name the English name of the word e.g. "percent"
+     * @return array the json of the word with a name in each main language besides English e.g. "percent de"
+     */
+    private function word_all_languages(string $name): array
+    {
+        $trl = [];
+        foreach (languages::DATA_LANGUAGES as $lan) {
+            $trl[$lan] = [json_fields::NAME => $name . ' ' . $lan];
+        }
+        $result = [json_fields::NAME => $name, json_fields::TRANSLATIONS => $trl];
+        return $result;
+    }
+
+    /**
+     * @param string $name the English name of the word e.g. "percent"
+     * @param string $name_de the German name of the word e.g. "Prozent"
+     * @return array the json of the word with its German name
+     */
+    private function word_de(string $name, string $name_de): array
+    {
+        $trl = [language_codes::DE => [json_fields::NAME => $name_de]];
+        $result = [json_fields::NAME => $name, json_fields::TRANSLATIONS => $trl];
+        return $result;
+    }
+
+    /**
      * verify that the source check of json_validation lists a measured value without a source
      * and a source that the file does not define, but neither an assumed, modelled or calculated
      * value, a setting of an input field, a value template of a csv format nor a value with a defined source; asserted
@@ -1522,7 +1670,7 @@ class coding_rule_tests
      * verify that no word of the main data has a space, because a composition belongs in a triple of the single
      * words, and that the check of json_validation lists a word with a space or an abbreviation, but neither a proper
      * noun nor a percent typed word, which stays a word, because a percent typed triple is a ratio unit that is never
-     * shown times 100 (phrase::is_ratio_unit)
+     * shown times 100 (phrase::is_ratio_unit), nor the label of a wikidata item nor a test word
      *
      * @param test_cleanup $t the test environment
      * @return void
@@ -1567,12 +1715,43 @@ class coding_rule_tests
         $hits = $chk->word_space_hits([json_fields::WORDS => [[json_fields::NAME => self::WORD_PROPER_LOWER_PART]]]);
         $t->assert($test_name, array_keys($hits), ['"' . self::WORD_PROPER_LOWER_PART . '"']);
 
+        // the label of a wikidata item names one external concept like a proper noun
+        $test_name = 'a word with a wikidata ref is not listed';
+        $wiki_ref = [json_fields::NAME => self::WORD_WIKIDATA_KEY, json_fields::TYPE_NAME => ref_types::WIKIDATA];
+        $wrd = [json_fields::NAME => self::WORD_WIKIDATA, json_fields::REFS => [$wiki_ref]];
+        $hits = $chk->word_space_hits([json_fields::WORDS => [$wrd]]);
+        $t->assert($test_name, array_keys($hits), []);
+        // negative: a ref of another type names no wikidata item
+        $test_name = '... but a word with a wikipedia ref is listed';
+        $wiki_ref[json_fields::TYPE_NAME] = ref_types::WIKIPEDIA;
+        $wrd[json_fields::REFS] = [$wiki_ref];
+        $hits = $chk->word_space_hits([json_fields::WORDS => [$wrd]]);
+        $t->assert($test_name, array_keys($hits), ['"' . self::WORD_WIKIDATA . '"']);
+
+        // a reserved test word is no domain concept
+        $test_name = 'a test word is not listed';
+        $test_wrd = [json_fields::NAME => word_names::TEST_ONLY_TRANSLATED];
+        $hits = $chk->word_space_hits([json_fields::WORDS => [$test_wrd]]);
+        $t->assert($test_name, array_keys($hits), []);
+        // negative: the complete name is compared, so a name that only starts like a test word is listed
+        $test_name = '... but a name that only starts like a test word is listed';
+        $test_like = word_names::TEST_ONLY_TRANSLATED . ' ' . words::YEAR;
+        $hits = $chk->word_space_hits([json_fields::WORDS => [[json_fields::NAME => $test_like]]]);
+        $t->assert($test_name, array_keys($hits), ['"' . $test_like . '"']);
+
         $test_name = 'a converter input is no import file, so it is not checked';
         $wiki_files = $chk->json_file_list(test_paths::IMPORT_WIKIPEDIA);
         $t->assert_contains_not($test_name, $wiki_files, test_files::IMPORT_CURRENCY_WIKI);
         // negative: the converted json of the same folder is checked
         $test_name = '... but the converter output is';
         $t->assert_contains($test_name, $wiki_files, test_files::IMPORT_CURRENCY_CONVERT);
+        // the warning test file has an unknown section on purpose, which import_tests expects as a warning
+        $test_name = 'a file that breaks a rule on purpose is not checked';
+        $import_files = $chk->json_file_list(test_paths::IMPORT);
+        $t->assert_contains_not($test_name, $import_files, test_files::IMPORT_WARNING);
+        // negative: the other files of its folder are checked
+        $test_name = '... but the other files of its folder are';
+        $t->assert_contains($test_name, $import_files, test_files::IMPORT_ELECTRICITY_PRICES);
     }
 
     /**

@@ -74,7 +74,7 @@ class pinned_pages
     // the separator of the code ids of the languages of a pinned view e.g. "en, de"
     const string PIN_LANGUAGE_SEP = ',';
     // the message id of a text of the start page is its config.yaml key path below startup joined by this char,
-    // which also replaces the spaces of a key e.g. startup_pinned_views_pv_name
+    // which also replaces the spaces of a key e.g. startup_welcome_text
     const string STARTUP_MSG_ID_SEP = '_';
 
 
@@ -93,16 +93,20 @@ class pinned_pages
      */
     function update(string $docroot, array $lan_lst, user_message $msg): void
     {
-        $pin_urls = $this->urls($msg);
-        $pages = $this->pages($docroot, $pin_urls, $lan_lst, $msg);
-        if ($msg->is_ok()) {
-            $old_paths = $this->outdated_pages($docroot, $lan_lst);
-            $this->write($pages, $old_paths, $msg);
+        // e.g. a config.yaml that cannot be parsed would else replace every start page by one without pinned views
+        if ($this->has_pinned_views(files::CONFIG_YAML, $msg)) {
+            $pin_urls = $this->urls($msg);
+            $pages = $this->pages($docroot, $pin_urls, $lan_lst, $msg);
+            if ($msg->is_ok()) {
+                $old_paths = $this->outdated_pages($docroot, $lan_lst);
+                $this->write($pages, $old_paths, $msg);
+            }
         }
     }
 
     /**
-     * the url of a pinned view is the same in every language, only its name and tooltip are translated
+     * the url of a pinned view is the same in every language, only its name and tooltip are translated,
+     * except the url of a pinned view of one language, which opens the view in this language
      *
      * @param user_message $msg to report a view or a phrase that the api cannot find
      * @return array the url of each active pinned view by its url name e.g. ["pv" => ["url" => "/http/view.php?m=…"]]
@@ -111,7 +115,40 @@ class pinned_pages
     {
         $result = [];
         foreach ($this->pinned_views_active() as $url_name => $pin) {
-            $result[$url_name] = [words::URL => $this->pinned_url($pin, $msg)];
+            $url = $this->pinned_url($pin, $msg);
+            $result[$url_name] = [words::URL => $this->url_in_own_language($url, $pin)];
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $url the url of the pinned view e.g. of pinned_url()
+     * @param array $pin the pinned view of config.yaml with its languages
+     * @return string the url with the language of the pinned view if it lists only one language that is not the
+     *                default e.g. "/http/view.php?m=16&id=-4108&q=de" for akw, because its short url belongs to the
+     *                speakers of this language, and else unchanged, so the view opens in the language of the session
+     */
+    function url_in_own_language(string $url, array $pin): string
+    {
+        $result = $url;
+        $lan = $this->own_language($pin);
+        if ($lan != '') {
+            $result = html_base::url_set_par($url, url_var::LANGUAGE, $lan);
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $pin the pinned view of config.yaml with its languages
+     * @return string the code id of the only language of the pinned view if it is not the default e.g. "de" for akw,
+     *                in which its short url opens the view, else ''
+     */
+    function own_language(array $pin): string
+    {
+        $result = '';
+        $lan_lst = $this->pin_languages($pin);
+        if (count($lan_lst) == 1 and $lan_lst[0] != languages::DEFAULT) {
+            $result = $lan_lst[0];
         }
         return $result;
     }
@@ -234,6 +271,21 @@ class pinned_pages
      */
 
     /**
+     * @param string $file the configuration with the part of the start page e.g. files::CONFIG_YAML
+     * @param user_message $msg to report a file without pinned views e.g. one that cannot be parsed, for which the php
+     *                          warning of yaml_parse_file names the line
+     * @return bool true if the file has pinned views, so that the start pages can link them
+     */
+    function has_pinned_views(string $file, user_message $msg): bool
+    {
+        $result = $this->pinned_views_of($file) != [];
+        if (!$result) {
+            $msg->add(msg_id::PINNED_VIEWS_NOT_FOUND, [msg_id::VAR_FILE_NAME => $file]);
+        }
+        return $result;
+    }
+
+    /**
      * @param string $lan the code id of the language of the start page e.g. "de"
      * @return array the active pinned views of config.yaml that list the language, by url name, each with the url or the
      *               view name and the phrase name and with the name and the tooltip in the language (see html_base::start_page)
@@ -332,8 +384,7 @@ class pinned_pages
      */
     function pinned_views_all(): array
     {
-        $pin_lst = $this->startup_config()[triples::PINNED_VIEWS] ?? [];
-        unset($pin_lst[words::TOOLTIP_COMMENT]);
+        $pin_lst = $this->pinned_views_of(files::CONFIG_YAML);
         return $pin_lst;
     }
 
@@ -345,7 +396,7 @@ class pinned_pages
      */
     function start_texts(string $lan = languages::DEFAULT): array
     {
-        $startup = $this->startup_config();
+        $startup = $this->startup_config(files::CONFIG_YAML);
         $mtr = new Translator($lan);
         $result = [];
         foreach (triples::START_TEXTS as $key) {
@@ -431,11 +482,24 @@ class pinned_pages
     }
 
     /**
-     * @return array the config.yaml part of the start page with e.g. the pinned views and the welcome text
+     * @param string $file the configuration with the part of the start page e.g. files::CONFIG_YAML
+     * @return array the active and the inactive pinned views of the file by url name, [] if it has none
      */
-    private function startup_config(): array
+    private function pinned_views_of(string $file): array
     {
-        $yaml = yaml_parse_file(files::CONFIG_YAML);
+        $pin_lst = $this->startup_config($file)[triples::PINNED_VIEWS] ?? [];
+        unset($pin_lst[words::TOOLTIP_COMMENT]);
+        return $pin_lst;
+    }
+
+    /**
+     * @param string $file the configuration with the part of the start page e.g. files::CONFIG_YAML
+     * @return array the part of the start page with e.g. the pinned views and the welcome text, [] if the file cannot
+     *               be parsed or has no such part (see has_pinned_views)
+     */
+    private function startup_config(string $file): array
+    {
+        $yaml = yaml_parse_file($file);
         return $yaml[words::THIS_SYSTEM][triples::SYSTEM_CONFIG][words::SYSTEM][words::VIEW][words::STARTUP] ?? [];
     }
 

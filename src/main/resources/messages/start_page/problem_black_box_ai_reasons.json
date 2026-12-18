@@ -24,37 +24,242 @@
       "name": "AI"
     },
     {
-      "name": "discrimination"
+      "name": "discrimination",
+      "translations": {
+        "de": {
+          "name": "Diskriminierung",
+          "description": "unterschiedliche Behandlung aufgrund der Zugehörigkeit zu einer bestimmten Gruppe"
+        },
+        "it": {
+          "name": "discriminazione",
+          "description": "trattamento differenziato basato sull'appartenenza a un determinato gruppo"
+        },
+        "fr": {
+          "name": "discrimination",
+          "description": "traitement différencié fondé sur l'appartenance à un certain groupe"
+        },
+        "es": {
+          "name": "discriminación",
+          "description": "trato diferenciado basado en la pertenencia a un determinado grupo"
+        },
+        "zh": {
+          "name": "歧视",
+          "description": "基于某一特定群体成员身份的差别对待"
+        },
+        "ar": {
+          "name": "تمييز",
+          "description": "معاملة تفاضلية على أساس الانتماء إلى مجموعة معينة"
+        }
+      }
     },
     {
       "name": "algorithmic",
-      "description": "made by an algorithm, e.g. a decision of a statistical model or a machine learning system without a human judgement of the single case"
+      "description": "made by an algorithm, e.g. a decision of a statistical model or a machine learning system without a human judgement of the single case",
+      "translations": {
+        "de": {
+          "name": "algorithmisch",
+          "description": "von einem Algorithmus getroffen, z. B. eine Entscheidung eines statistischen Modells oder eines Systems des maschinellen Lernens ohne eine menschliche Beurteilung des Einzelfalls"
+        },
+        "it": {
+          "name": "algoritmico",
+          "description": "prodotto da un algoritmo, ad es. una decisione di un modello statistico o di un sistema di apprendimento automatico senza una valutazione umana del singolo caso"
+        },
+        "fr": {
+          "name": "algorithmique",
+          "description": "produit par un algorithme, p. ex. une décision d'un modèle statistique ou d'un système d'apprentissage automatique sans jugement humain du cas individuel"
+        },
+        "es": {
+          "name": "algorítmico",
+          "description": "realizado por un algoritmo, p. ej. una decisión de un modelo estadístico o de un sistema de aprendizaje automático sin un juicio humano del caso concreto"
+        },
+        "zh": {
+          "name": "算法的",
+          "description": "由算法作出的，例如统计模型或机器学习系统在没有人对个案作出判断的情况下作出的决定"
+        },
+        "ar": {
+          "name": "خوارزمي",
+          "description": "صادر عن خوارزمية، مثل قرار نموذج إحصائي أو نظام تعلم آلي دون حكم بشري على الحالة الفردية"
+        }
+      }
     },
     {
       "name": "hallucination",
-      "description": "an output of an AI model that is presented as a fact but is not consistent with the facts or the source, e.g. an invented scientific reference or court case"
+      "description": "an output of an AI model that is presented as a fact but is not consistent with the facts or the source, e.g. an invented scientific reference or court case",
+      "translations": {
+        "de": {
+          "name": "Halluzination",
+          "description": "eine Ausgabe eines KI-Modells, die als Tatsache dargestellt wird, aber nicht mit den Tatsachen oder der Quelle übereinstimmt, z. B. eine erfundene wissenschaftliche Quellenangabe oder ein erfundener Gerichtsfall"
+        },
+        "it": {
+          "name": "allucinazione",
+          "description": "un output di un modello di IA presentato come un fatto ma non coerente con i fatti o con la fonte, ad es. un riferimento scientifico o un caso giudiziario inventato"
+        },
+        "fr": {
+          "name": "hallucination",
+          "description": "une sortie d'un modèle d'IA présentée comme un fait mais qui n'est pas conforme aux faits ou à la source, p. ex. une référence scientifique ou une affaire judiciaire inventée"
+        },
+        "es": {
+          "name": "alucinación",
+          "description": "una salida de un modelo de IA que se presenta como un hecho pero no es coherente con los hechos o con la fuente, p. ej. una referencia científica o un caso judicial inventado"
+        },
+        "zh": {
+          "name": "幻觉",
+          "description": "人工智能模型的一种输出，以事实的形式呈现，但与事实或来源不一致，例如捏造的科学参考文献或法院案例"
+        },
+        "ar": {
+          "name": "هلوسة",
+          "description": "مُخرَج لنموذج ذكاء اصطناعي يُقدَّم على أنه حقيقة لكنه لا يتوافق مع الحقائق أو مع المصدر، مثل مرجع علمي أو قضية قضائية مختلَقة"
+        }
+      }
     },
     {
-      "name": "diagnosis"
+      "name": "diagnosis",
+      "translations": {
+        "de": {
+          "name": "Diagnose"
+        },
+        "it": {
+          "name": "diagnosi"
+        },
+        "fr": {
+          "name": "diagnostic"
+        },
+        "es": {
+          "name": "diagnóstico"
+        },
+        "zh": {
+          "name": "诊断"
+        },
+        "ar": {
+          "name": "تشخيص"
+        }
+      }
     },
     {
-      "name": "missed"
+      "name": "missed",
+      "translations": {
+        "de": {
+          "name": "übersehen"
+        },
+        "it": {
+          "name": "mancato"
+        },
+        "fr": {
+          "name": "manqué"
+        },
+        "es": {
+          "name": "omitido"
+        },
+        "zh": {
+          "name": "遗漏"
+        },
+        "ar": {
+          "name": "فائت"
+        }
+      }
     },
     {
-      "name": "fatigue"
+      "name": "fatigue",
+      "translations": {
+        "de": {
+          "name": "Müdigkeit",
+          "description": "die Schwächung eines Werkstoffs durch wiederholte Belastung"
+        },
+        "it": {
+          "name": "affaticamento",
+          "description": "l'indebolimento di un materiale causato da carichi ripetuti"
+        },
+        "fr": {
+          "name": "fatigue",
+          "description": "l'affaiblissement d'un matériau causé par des sollicitations répétées"
+        },
+        "es": {
+          "name": "fatiga",
+          "description": "el debilitamiento de un material causado por cargas repetidas"
+        },
+        "zh": {
+          "name": "疲劳",
+          "description": "材料因反复加载而发生的弱化"
+        },
+        "ar": {
+          "name": "إرهاق",
+          "description": "ضعف المادة الناتج عن التحميل المتكرر"
+        }
+      }
     },
     {
       "name": "alert",
-      "description": "a warning that a decision support system shows to a clinician or another user"
+      "description": "a warning that a decision support system shows to a clinician or another user",
+      "translations": {
+        "de": {
+          "name": "Alarm",
+          "description": "eine Warnung, die ein Entscheidungsunterstützungssystem einer klinischen Fachkraft oder einem anderen Nutzer anzeigt"
+        },
+        "it": {
+          "name": "allarme",
+          "description": "un avviso che un sistema di supporto decisionale mostra a un clinico o a un altro utente"
+        },
+        "fr": {
+          "name": "alerte",
+          "description": "un avertissement qu'un système d'aide à la décision affiche à un clinicien ou à un autre utilisateur"
+        },
+        "es": {
+          "name": "alerta",
+          "description": "un aviso que un sistema de apoyo a la decisión muestra a un clínico o a otro usuario"
+        },
+        "zh": {
+          "name": "警报",
+          "description": "决策支持系统向临床医生或其他用户显示的警告"
+        },
+        "ar": {
+          "name": "تنبيه",
+          "description": "تحذير يعرضه نظام دعم القرار على طبيب سريري أو على مستخدم آخر"
+        }
+      }
     },
     {
-      "name": "incident"
+      "name": "incident",
+      "translations": {
+        "de": {
+          "name": "Vorfall"
+        },
+        "it": {
+          "name": "incidente"
+        },
+        "fr": {
+          "name": "incident"
+        },
+        "es": {
+          "name": "incidente"
+        },
+        "zh": {
+          "name": "事件"
+        },
+        "ar": {
+          "name": "حادثة"
+        }
+      }
     },
     {
       "name": "mistake",
       "translations": {
         "de": {
           "name": "Fehler"
+        },
+        "it": {
+          "name": "errore"
+        },
+        "fr": {
+          "name": "erreur"
+        },
+        "es": {
+          "name": "equivocación"
+        },
+        "zh": {
+          "name": "失误"
+        },
+        "ar": {
+          "name": "خطأ"
         }
       }
     },
@@ -63,10 +268,62 @@
     },
     {
       "name": "compliance",
-      "description": "the fulfilment of the requirements of a law, e.g. the documentation, traceability, transparency and human oversight that the EU AI Act demands for a high-risk AI system"
+      "description": "the fulfilment of the requirements of a law, e.g. the documentation, traceability, transparency and human oversight that the EU AI Act demands for a high-risk AI system",
+      "translations": {
+        "de": {
+          "name": "Compliance",
+          "description": "die Erfüllung der Anforderungen eines Gesetzes, z. B. die Dokumentation, Rückverfolgbarkeit, Transparenz und menschliche Aufsicht, die die KI-Verordnung der EU für ein Hochrisiko-KI-System verlangt"
+        },
+        "it": {
+          "name": "conformità",
+          "description": "il rispetto dei requisiti di una legge, ad es. la documentazione, la tracciabilità, la trasparenza e la sorveglianza umana che il regolamento UE sull'IA richiede per un sistema di IA ad alto rischio"
+        },
+        "fr": {
+          "name": "conformité",
+          "description": "le respect des exigences d'une loi, p. ex. la documentation, la traçabilité, la transparence et le contrôle humain que le règlement européen sur l'IA exige pour un système d'IA à haut risque"
+        },
+        "es": {
+          "name": "cumplimiento",
+          "description": "el cumplimiento de los requisitos de una ley, p. ej. la documentación, la trazabilidad, la transparencia y la supervisión humana que el Reglamento de IA de la UE exige para un sistema de IA de alto riesgo"
+        },
+        "zh": {
+          "name": "合规",
+          "description": "满足某项法律的要求，例如欧盟《人工智能法》对高风险人工智能系统所要求的文档记录、可追溯性、透明度和人工监督"
+        },
+        "ar": {
+          "name": "امتثال",
+          "description": "الوفاء بمتطلبات قانون ما، مثل التوثيق وإمكانية التتبع والشفافية والرقابة البشرية التي يشترطها قانون الذكاء الاصطناعي للاتحاد الأوروبي لنظام ذكاء اصطناعي عالي المخاطر"
+        }
+      }
     },
     {
-      "name": "verification"
+      "name": "verification",
+      "translations": {
+        "de": {
+          "name": "Überprüfung",
+          "description": "Selbstprüfung innerhalb einer Aufgabe: zusätzlicher Test-/Korrekturcode innerhalb einer einzelnen Aufgabe"
+        },
+        "it": {
+          "name": "verifica",
+          "description": "autoverifica all'interno di un compito: codice aggiuntivo di test/correzione all'interno di un singolo compito"
+        },
+        "fr": {
+          "name": "vérification",
+          "description": "autocontrôle au sein d'une tâche : code supplémentaire de test/correction à l'intérieur d'une seule tâche"
+        },
+        "es": {
+          "name": "verificación",
+          "description": "autocomprobación dentro de una tarea: código adicional de prueba/corrección dentro de una única tarea"
+        },
+        "zh": {
+          "name": "核查",
+          "description": "任务内自检：单个任务中额外的测试/纠错代码"
+        },
+        "ar": {
+          "name": "تدقيق",
+          "description": "تحقق ذاتي داخل المهمة: شيفرة اختبار/تصحيح إضافية ضمن مهمة واحدة"
+        }
+      }
     },
     {
       "name": "risk"
@@ -84,35 +341,245 @@
       "name": "rate"
     },
     {
-      "name": "care"
+      "name": "care",
+      "translations": {
+        "de": {
+          "name": "Betreuung"
+        },
+        "it": {
+          "name": "assistenza"
+        },
+        "fr": {
+          "name": "soins"
+        },
+        "es": {
+          "name": "atención"
+        },
+        "zh": {
+          "name": "护理"
+        },
+        "ar": {
+          "name": "عناية"
+        }
+      }
     },
     {
-      "name": "program"
+      "name": "program",
+      "translations": {
+        "de": {
+          "name": "Programm"
+        },
+        "it": {
+          "name": "programma"
+        },
+        "fr": {
+          "name": "programme"
+        },
+        "es": {
+          "name": "programa"
+        },
+        "zh": {
+          "name": "项目"
+        },
+        "ar": {
+          "name": "برنامج"
+        }
+      }
     },
     {
-      "name": "patient"
+      "name": "patient",
+      "translations": {
+        "de": {
+          "name": "Patient"
+        },
+        "it": {
+          "name": "paziente"
+        },
+        "fr": {
+          "name": "patient"
+        },
+        "es": {
+          "name": "paciente"
+        },
+        "zh": {
+          "name": "患者"
+        },
+        "ar": {
+          "name": "مريض"
+        }
+      }
     },
     {
       "name": "Black",
-      "description": "the self-identified race of a person as Black or African American, as used by the US health care and criminal justice data"
+      "description": "the self-identified race of a person as Black or African American, as used by the US health care and criminal justice data",
+      "translations": {
+        "de": {
+          "name": "Schwarz",
+          "description": "die selbst angegebene ethnische Zugehörigkeit einer Person als Schwarz oder afroamerikanisch, wie sie die Daten des US-Gesundheitswesens und der US-Strafjustiz verwenden"
+        },
+        "it": {
+          "name": "nero (etnia)",
+          "description": "l'appartenenza etnica autodichiarata di una persona come nera o afroamericana, come la usano i dati sanitari e della giustizia penale degli Stati Uniti"
+        },
+        "fr": {
+          "name": "Noir",
+          "description": "l'appartenance raciale déclarée par une personne comme Noire ou afro-américaine, telle que l'utilisent les données américaines de santé et de justice pénale"
+        },
+        "es": {
+          "name": "negro (raza)",
+          "description": "la raza autodeclarada de una persona como negra o afroamericana, tal como la usan los datos de salud y de justicia penal de los Estados Unidos"
+        },
+        "zh": {
+          "name": "黑人",
+          "description": "一个人自我认定的种族为黑人或非裔美国人，按美国医疗保健和刑事司法数据中的用法"
+        },
+        "ar": {
+          "name": "أسود البشرة",
+          "description": "العرق الذي يعرّف به الشخص نفسه بوصفه أسود البشرة أو أمريكياً من أصل أفريقي، كما تستخدمه بيانات الرعاية الصحية والعدالة الجنائية في الولايات المتحدة"
+        }
+      }
     },
     {
       "name": "White",
-      "description": "the self-identified race of a person as White, as used by the US health care and criminal justice data"
+      "description": "the self-identified race of a person as White, as used by the US health care and criminal justice data",
+      "translations": {
+        "de": {
+          "name": "Weiß",
+          "description": "die selbst angegebene ethnische Zugehörigkeit einer Person als weiß, wie sie die Daten des US-Gesundheitswesens und der US-Strafjustiz verwenden"
+        },
+        "it": {
+          "name": "bianco (etnia)",
+          "description": "l'appartenenza etnica autodichiarata di una persona come bianca, come la usano i dati sanitari e della giustizia penale degli Stati Uniti"
+        },
+        "fr": {
+          "name": "Blanc",
+          "description": "l'appartenance raciale déclarée par une personne comme Blanche, telle que l'utilisent les données américaines de santé et de justice pénale"
+        },
+        "es": {
+          "name": "blanco (raza)",
+          "description": "la raza autodeclarada de una persona como blanca, tal como la usan los datos de salud y de justicia penal de los Estados Unidos"
+        },
+        "zh": {
+          "name": "白人",
+          "description": "一个人自我认定的种族为白人，按美国医疗保健和刑事司法数据中的用法"
+        },
+        "ar": {
+          "name": "أبيض البشرة",
+          "description": "العرق الذي يعرّف به الشخص نفسه بوصفه أبيض البشرة، كما تستخدمه بيانات الرعاية الصحية والعدالة الجنائية في الولايات المتحدة"
+        }
+      }
     },
     {
       "name": "unbiased",
-      "description": "the value that a model would give without its bias, e.g. if it ranked the patients by their health need instead of their predicted cost"
+      "description": "the value that a model would give without its bias, e.g. if it ranked the patients by their health need instead of their predicted cost",
+      "translations": {
+        "de": {
+          "name": "unverzerrt",
+          "description": "der Wert, den ein Modell ohne seine Verzerrung liefern würde, z. B. wenn es die Patienten nach ihrem Gesundheitsbedarf statt nach ihren vorhergesagten Kosten einstufen würde"
+        },
+        "it": {
+          "name": "non distorto",
+          "description": "il valore che un modello darebbe senza la sua distorsione, ad es. se classificasse i pazienti in base al loro bisogno di salute invece che al loro costo previsto"
+        },
+        "fr": {
+          "name": "non biaisé",
+          "description": "la valeur qu'un modèle donnerait sans son biais, p. ex. s'il classait les patients selon leur besoin de santé au lieu de leur coût prévu"
+        },
+        "es": {
+          "name": "sin sesgo",
+          "description": "el valor que daría un modelo sin su sesgo, p. ej. si clasificara a los pacientes según su necesidad de salud en lugar de su coste previsto"
+        },
+        "zh": {
+          "name": "无偏",
+          "description": "模型在没有偏差时会给出的值，例如按患者的健康需求而不是预测成本对患者进行排序"
+        },
+        "ar": {
+          "name": "غير متحيز",
+          "description": "القيمة التي كان النموذج سيعطيها دون تحيزه، مثلاً لو رتّب المرضى حسب حاجتهم الصحية بدلاً من تكلفتهم المتوقعة"
+        }
+      }
     },
     {
-      "name": "defendant"
+      "name": "defendant",
+      "translations": {
+        "de": {
+          "name": "Angeklagter"
+        },
+        "it": {
+          "name": "imputato"
+        },
+        "fr": {
+          "name": "prévenu"
+        },
+        "es": {
+          "name": "acusado"
+        },
+        "zh": {
+          "name": "被告"
+        },
+        "ar": {
+          "name": "متهم"
+        }
+      }
     },
     {
       "name": "COMPAS",
-      "description": "Correctional Offender Management Profiling for Alternative Sanctions: a proprietary risk assessment tool that predicts the recidivism of defendants and is used by US courts, whose calculation is not disclosed"
+      "description": "Correctional Offender Management Profiling for Alternative Sanctions: a proprietary risk assessment tool that predicts the recidivism of defendants and is used by US courts, whose calculation is not disclosed",
+      "translations": {
+        "de": {
+          "name": "COMPAS",
+          "description": "Correctional Offender Management Profiling for Alternative Sanctions: ein proprietäres Instrument zur Risikobewertung, das die Rückfälligkeit von Angeklagten vorhersagt und von US-Gerichten verwendet wird und dessen Berechnung nicht offengelegt ist"
+        },
+        "it": {
+          "name": "COMPAS",
+          "description": "Correctional Offender Management Profiling for Alternative Sanctions: uno strumento proprietario di valutazione del rischio che prevede la recidiva degli imputati ed è usato dai tribunali statunitensi, il cui calcolo non è divulgato"
+        },
+        "fr": {
+          "name": "COMPAS",
+          "description": "Correctional Offender Management Profiling for Alternative Sanctions : un outil propriétaire d'évaluation des risques qui prédit la récidive des prévenus et qui est utilisé par les tribunaux américains, dont le calcul n'est pas divulgué"
+        },
+        "es": {
+          "name": "COMPAS",
+          "description": "Correctional Offender Management Profiling for Alternative Sanctions: una herramienta propietaria de evaluación de riesgos que predice la reincidencia de los acusados y que usan los tribunales de los Estados Unidos, cuyo cálculo no se divulga"
+        },
+        "zh": {
+          "name": "COMPAS",
+          "description": "Correctional Offender Management Profiling for Alternative Sanctions：一种专有的风险评估工具，用于预测被告的再犯，由美国法院使用，其计算方法未公开"
+        },
+        "ar": {
+          "name": "COMPAS",
+          "description": "Correctional Offender Management Profiling for Alternative Sanctions: أداة مملوكة لتقييم المخاطر تتنبأ بعودة المتهمين إلى الإجرام وتستخدمها المحاكم الأمريكية، ولا يُكشف عن طريقة حسابها"
+        }
+      }
     },
     {
-      "name": "fine"
+      "name": "fine",
+      "translations": {
+        "de": {
+          "name": "Bußgeld",
+          "description": "ein Geldbetrag, den eine Behörde als Strafe für einen Rechtsverstoß verhängt"
+        },
+        "it": {
+          "name": "multa",
+          "description": "una somma di denaro che un'autorità impone come sanzione per una violazione della legge"
+        },
+        "fr": {
+          "name": "amende",
+          "description": "une somme d'argent qu'une autorité impose à titre de sanction pour une infraction à la loi"
+        },
+        "es": {
+          "name": "multa",
+          "description": "una suma de dinero que una autoridad impone como sanción por una infracción de la ley"
+        },
+        "zh": {
+          "name": "罚款",
+          "description": "当局因违法行为而作为处罚征收的一笔款项"
+        },
+        "ar": {
+          "name": "غرامة",
+          "description": "مبلغ من المال تفرضه سلطة ما عقوبةً على مخالفة القانون"
+        }
+      }
     },
     {
       "name": "reference"
@@ -122,31 +589,213 @@
     },
     {
       "name": "GPT-3.5",
-      "description": "a large language model of OpenAI used in ChatGPT"
+      "description": "a large language model of OpenAI used in ChatGPT",
+      "translations": {
+        "de": {
+          "name": "GPT-3.5",
+          "description": "ein großes Sprachmodell von OpenAI, das in ChatGPT verwendet wird"
+        },
+        "it": {
+          "name": "GPT-3.5",
+          "description": "un modello linguistico di grandi dimensioni di OpenAI usato in ChatGPT"
+        },
+        "fr": {
+          "name": "GPT-3.5",
+          "description": "un grand modèle de langage d'OpenAI utilisé dans ChatGPT"
+        },
+        "es": {
+          "name": "GPT-3.5",
+          "description": "un gran modelo de lenguaje de OpenAI utilizado en ChatGPT"
+        },
+        "zh": {
+          "name": "GPT-3.5",
+          "description": "OpenAI 的一种大语言模型，用于 ChatGPT"
+        },
+        "ar": {
+          "name": "GPT-3.5",
+          "description": "نموذج لغوي كبير من OpenAI يُستخدم في ChatGPT"
+        }
+      }
     },
     {
       "name": "GPT-4",
-      "description": "a large language model of OpenAI used in ChatGPT"
+      "description": "a large language model of OpenAI used in ChatGPT",
+      "translations": {
+        "de": {
+          "name": "GPT-4",
+          "description": "ein großes Sprachmodell von OpenAI, das in ChatGPT verwendet wird"
+        },
+        "it": {
+          "name": "GPT-4",
+          "description": "un modello linguistico di grandi dimensioni di OpenAI usato in ChatGPT"
+        },
+        "fr": {
+          "name": "GPT-4",
+          "description": "un grand modèle de langage d'OpenAI utilisé dans ChatGPT"
+        },
+        "es": {
+          "name": "GPT-4",
+          "description": "un gran modelo de lenguaje de OpenAI utilizado en ChatGPT"
+        },
+        "zh": {
+          "name": "GPT-4",
+          "description": "OpenAI 的一种大语言模型，用于 ChatGPT"
+        },
+        "ar": {
+          "name": "GPT-4",
+          "description": "نموذج لغوي كبير من OpenAI يُستخدم في ChatGPT"
+        }
+      }
     },
     {
       "name": "Bard",
-      "description": "a large language model chatbot of Google, renamed to Gemini in 2024"
+      "description": "a large language model chatbot of Google, renamed to Gemini in 2024",
+      "translations": {
+        "de": {
+          "name": "Bard",
+          "description": "ein Chatbot von Google auf der Basis eines großen Sprachmodells, 2024 in Gemini umbenannt"
+        },
+        "it": {
+          "name": "Bard",
+          "description": "un chatbot di Google basato su un modello linguistico di grandi dimensioni, rinominato Gemini nel 2024"
+        },
+        "fr": {
+          "name": "Bard",
+          "description": "un chatbot de Google fondé sur un grand modèle de langage, renommé Gemini en 2024"
+        },
+        "es": {
+          "name": "Bard",
+          "description": "un chatbot de Google basado en un gran modelo de lenguaje, renombrado Gemini en 2024"
+        },
+        "zh": {
+          "name": "Bard",
+          "description": "Google 的一种大语言模型聊天机器人，2024 年更名为 Gemini"
+        },
+        "ar": {
+          "name": "Bard",
+          "description": "روبوت دردشة من Google قائم على نموذج لغوي كبير، أُعيدت تسميته إلى Gemini في 2024"
+        }
+      }
     },
     {
       "name": "Llama 2",
-      "description": "a large language model of Meta with published weights"
+      "description": "a large language model of Meta with published weights",
+      "translations": {
+        "de": {
+          "name": "Llama 2",
+          "description": "ein großes Sprachmodell von Meta mit veröffentlichten Gewichten"
+        },
+        "it": {
+          "name": "Llama 2",
+          "description": "un modello linguistico di grandi dimensioni di Meta con pesi pubblicati"
+        },
+        "fr": {
+          "name": "Llama 2",
+          "description": "un grand modèle de langage de Meta dont les poids sont publiés"
+        },
+        "es": {
+          "name": "Llama 2",
+          "description": "un gran modelo de lenguaje de Meta con pesos publicados"
+        },
+        "zh": {
+          "name": "Llama 2",
+          "description": "Meta 的一种公开了权重的大语言模型"
+        },
+        "ar": {
+          "name": "Llama 2",
+          "description": "نموذج لغوي كبير من Meta بأوزان منشورة"
+        }
+      }
     },
     {
       "name": "sepsis",
-      "description": "a life-threatening organ dysfunction caused by a dysregulated response of the body to an infection"
+      "description": "a life-threatening organ dysfunction caused by a dysregulated response of the body to an infection",
+      "translations": {
+        "de": {
+          "name": "Sepsis",
+          "description": "eine lebensbedrohliche Organfunktionsstörung, die durch eine fehlregulierte Reaktion des Körpers auf eine Infektion verursacht wird"
+        },
+        "it": {
+          "name": "sepsi",
+          "description": "una disfunzione d'organo potenzialmente letale causata da una risposta disregolata dell'organismo a un'infezione"
+        },
+        "fr": {
+          "name": "sepsis",
+          "description": "un dysfonctionnement d'organe potentiellement mortel causé par une réponse dérégulée de l'organisme à une infection"
+        },
+        "es": {
+          "name": "sepsis",
+          "description": "una disfunción orgánica potencialmente mortal causada por una respuesta desregulada del organismo a una infección"
+        },
+        "zh": {
+          "name": "脓毒症",
+          "description": "由机体对感染的反应失调引起的危及生命的器官功能障碍"
+        },
+        "ar": {
+          "name": "إنتان",
+          "description": "خلل في وظائف الأعضاء يهدد الحياة وينتج عن استجابة غير منظمة من الجسم لعدوى"
+        }
+      }
     },
     {
       "name": "Epic Sepsis Model",
-      "description": "a proprietary sepsis prediction model of the electronic health record vendor Epic Systems that is implemented at hundreds of US hospitals"
+      "description": "a proprietary sepsis prediction model of the electronic health record vendor Epic Systems that is implemented at hundreds of US hospitals",
+      "translations": {
+        "de": {
+          "name": "Epic Sepsis Model",
+          "description": "ein proprietäres Modell zur Vorhersage von Sepsis des Anbieters elektronischer Patientenakten Epic Systems, das in Hunderten von US-Krankenhäusern eingesetzt wird"
+        },
+        "it": {
+          "name": "Epic Sepsis Model",
+          "description": "un modello proprietario di previsione della sepsi del fornitore di cartelle cliniche elettroniche Epic Systems, implementato in centinaia di ospedali statunitensi"
+        },
+        "fr": {
+          "name": "Epic Sepsis Model",
+          "description": "un modèle propriétaire de prédiction du sepsis de l'éditeur de dossiers médicaux électroniques Epic Systems, déployé dans des centaines d'hôpitaux américains"
+        },
+        "es": {
+          "name": "Epic Sepsis Model",
+          "description": "un modelo propietario de predicción de la sepsis del proveedor de historias clínicas electrónicas Epic Systems, implantado en cientos de hospitales de los Estados Unidos"
+        },
+        "zh": {
+          "name": "Epic Sepsis Model",
+          "description": "电子健康记录供应商 Epic Systems 的专有脓毒症预测模型，已在数百家美国医院部署"
+        },
+        "ar": {
+          "name": "Epic Sepsis Model",
+          "description": "نموذج مملوك للتنبؤ بالإنتان من مورّد السجلات الصحية الإلكترونية Epic Systems، مطبَّق في مئات المستشفيات الأمريكية"
+        }
+      }
     },
     {
       "name": "hospitalization",
-      "description": "the admission of a patient to a hospital"
+      "description": "the admission of a patient to a hospital",
+      "translations": {
+        "de": {
+          "name": "Hospitalisierung",
+          "description": "die Aufnahme eines Patienten in ein Krankenhaus"
+        },
+        "it": {
+          "name": "ricovero",
+          "description": "il ricovero di un paziente in ospedale"
+        },
+        "fr": {
+          "name": "hospitalisation",
+          "description": "l'admission d'un patient à l'hôpital"
+        },
+        "es": {
+          "name": "hospitalización",
+          "description": "el ingreso de un paciente en un hospital"
+        },
+        "zh": {
+          "name": "住院",
+          "description": "患者入院"
+        },
+        "ar": {
+          "name": "دخول المستشفى",
+          "description": "إدخال مريض إلى المستشفى"
+        }
+      }
     },
     {
       "name": "work"
@@ -155,22 +804,122 @@
       "name": "employee"
     },
     {
-      "name": "childcare"
+      "name": "childcare",
+      "translations": {
+        "de": {
+          "name": "Kinderbetreuung"
+        },
+        "it": {
+          "name": "assistenza all'infanzia"
+        },
+        "fr": {
+          "name": "garde d'enfants"
+        },
+        "es": {
+          "name": "cuidado infantil"
+        },
+        "zh": {
+          "name": "托儿"
+        },
+        "ar": {
+          "name": "رعاية الأطفال"
+        }
+      }
     },
     {
       "name": "benefits"
     },
     {
-      "name": "scandal"
+      "name": "scandal",
+      "translations": {
+        "de": {
+          "name": "Skandal"
+        },
+        "it": {
+          "name": "scandalo"
+        },
+        "fr": {
+          "name": "scandale"
+        },
+        "es": {
+          "name": "escándalo"
+        },
+        "zh": {
+          "name": "丑闻"
+        },
+        "ar": {
+          "name": "فضيحة"
+        }
+      }
     },
     {
-      "name": "victim"
+      "name": "victim",
+      "translations": {
+        "de": {
+          "name": "Opfer"
+        },
+        "it": {
+          "name": "vittima"
+        },
+        "fr": {
+          "name": "victime"
+        },
+        "es": {
+          "name": "víctima"
+        },
+        "zh": {
+          "name": "受害者"
+        },
+        "ar": {
+          "name": "ضحية"
+        }
+      }
     },
     {
-      "name": "parent"
+      "name": "parent",
+      "translations": {
+        "de": {
+          "name": "Elternteil"
+        },
+        "it": {
+          "name": "genitore"
+        },
+        "fr": {
+          "name": "parent"
+        },
+        "es": {
+          "name": "progenitor"
+        },
+        "zh": {
+          "name": "家长"
+        },
+        "ar": {
+          "name": "والد"
+        }
+      }
     },
     {
-      "name": "compensation"
+      "name": "compensation",
+      "translations": {
+        "de": {
+          "name": "Entschädigung"
+        },
+        "it": {
+          "name": "risarcimento"
+        },
+        "fr": {
+          "name": "indemnisation"
+        },
+        "es": {
+          "name": "indemnización"
+        },
+        "zh": {
+          "name": "赔偿"
+        },
+        "ar": {
+          "name": "تعويض"
+        }
+      }
     },
     {
       "name": "average"
@@ -229,7 +978,33 @@
           "name": "Q55",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Niederlande",
+          "description": "ein Land in Nordwesteuropa an der Nordsee"
+        },
+        "it": {
+          "name": "Paesi Bassi",
+          "description": "un paese dell'Europa nord-occidentale sul Mare del Nord"
+        },
+        "fr": {
+          "name": "Pays-Bas",
+          "description": "un pays d'Europe du Nord-Ouest au bord de la mer du Nord"
+        },
+        "es": {
+          "name": "Países Bajos",
+          "description": "un país del noroeste de Europa a orillas del mar del Norte"
+        },
+        "zh": {
+          "name": "荷兰",
+          "description": "位于欧洲西北部、濒临北海的国家"
+        },
+        "ar": {
+          "name": "هولندا",
+          "description": "بلد في شمال غرب أوروبا على بحر الشمال"
+        }
+      }
     },
     {
       "name": "2013"
@@ -336,201 +1111,911 @@
       "from": "risk",
       "verb": "kind of",
       "to": "high",
-      "description": "classified as a high risk for the health, safety or fundamental rights of persons, e.g. under the EU AI Act"
+      "description": "classified as a high risk for the health, safety or fundamental rights of persons, e.g. under the EU AI Act",
+      "translations": {
+        "de": {
+          "name": "Hochrisiko",
+          "description": "als hohes Risiko für die Gesundheit, die Sicherheit oder die Grundrechte von Personen eingestuft, z. B. nach der KI-Verordnung der EU"
+        },
+        "it": {
+          "name": "ad alto rischio",
+          "description": "classificato come un rischio elevato per la salute, la sicurezza o i diritti fondamentali delle persone, ad es. ai sensi del regolamento UE sull'IA"
+        },
+        "fr": {
+          "name": "à haut risque",
+          "description": "classé comme un risque élevé pour la santé, la sécurité ou les droits fondamentaux des personnes, p. ex. au titre du règlement européen sur l'IA"
+        },
+        "es": {
+          "name": "de alto riesgo",
+          "description": "clasificado como un riesgo alto para la salud, la seguridad o los derechos fundamentales de las personas, p. ej. según el Reglamento de IA de la UE"
+        },
+        "zh": {
+          "name": "高风险",
+          "description": "被归类为对人的健康、安全或基本权利构成高风险，例如根据欧盟《人工智能法》"
+        },
+        "ar": {
+          "name": "عالي المخاطر",
+          "description": "مصنَّف على أنه خطر مرتفع على صحة الأشخاص أو سلامتهم أو حقوقهم الأساسية، مثلاً بموجب قانون الذكاء الاصطناعي للاتحاد الأوروبي"
+        }
+      }
     },
     {
       "name": "high-risk AI",
       "from": "artificial intelligence",
       "verb": "can be",
       "to": "high-risk",
-      "description": "an AI system that the EU AI Act classifies as a high risk for the health, safety or fundamental rights of persons, e.g. in employment, credit scoring, education, law enforcement or access to public benefits"
+      "description": "an AI system that the EU AI Act classifies as a high risk for the health, safety or fundamental rights of persons, e.g. in employment, credit scoring, education, law enforcement or access to public benefits",
+      "translations": {
+        "de": {
+          "name": "Hochrisiko-KI",
+          "description": "ein KI-System, das die KI-Verordnung der EU als hohes Risiko für die Gesundheit, die Sicherheit oder die Grundrechte von Personen einstuft, z. B. in der Beschäftigung, bei der Kreditwürdigkeitsprüfung, in der Bildung, bei der Strafverfolgung oder beim Zugang zu öffentlichen Leistungen"
+        },
+        "it": {
+          "name": "IA ad alto rischio",
+          "description": "un sistema di IA che il regolamento UE sull'IA classifica come un rischio elevato per la salute, la sicurezza o i diritti fondamentali delle persone, ad es. nell'occupazione, nella valutazione del merito creditizio, nell'istruzione, nell'applicazione della legge o nell'accesso alle prestazioni pubbliche"
+        },
+        "fr": {
+          "name": "IA à haut risque",
+          "description": "un système d'IA que le règlement européen sur l'IA classe comme un risque élevé pour la santé, la sécurité ou les droits fondamentaux des personnes, p. ex. dans l'emploi, l'évaluation de la solvabilité, l'éducation, l'application de la loi ou l'accès aux prestations publiques"
+        },
+        "es": {
+          "name": "IA de alto riesgo",
+          "description": "un sistema de IA que el Reglamento de IA de la UE clasifica como un riesgo alto para la salud, la seguridad o los derechos fundamentales de las personas, p. ej. en el empleo, la evaluación de la solvencia, la educación, la aplicación de la ley o el acceso a prestaciones públicas"
+        },
+        "zh": {
+          "name": "高风险人工智能",
+          "description": "欧盟《人工智能法》归类为对人的健康、安全或基本权利构成高风险的人工智能系统，例如用于就业、信用评分、教育、执法或获取公共福利"
+        },
+        "ar": {
+          "name": "ذكاء اصطناعي عالي المخاطر",
+          "description": "نظام ذكاء اصطناعي يصنفه قانون الذكاء الاصطناعي للاتحاد الأوروبي على أنه خطر مرتفع على صحة الأشخاص أو سلامتهم أو حقوقهم الأساسية، مثلاً في التوظيف أو تقييم الجدارة الائتمانية أو التعليم أو إنفاذ القانون أو الحصول على الإعانات العامة"
+        }
+      }
     },
     {
       "name": "algorithmic discrimination",
       "from": "discrimination",
       "verb": "kind of",
       "to": "algorithmic",
-      "description": "the unequal treatment of a group of persons by the decision of an algorithm, e.g. because the model uses a proxy that differs between the groups"
+      "description": "the unequal treatment of a group of persons by the decision of an algorithm, e.g. because the model uses a proxy that differs between the groups",
+      "translations": {
+        "de": {
+          "name": "algorithmische Diskriminierung",
+          "description": "die Ungleichbehandlung einer Gruppe von Personen durch die Entscheidung eines Algorithmus, z. B. weil das Modell eine Ersatzgröße verwendet, die sich zwischen den Gruppen unterscheidet"
+        },
+        "it": {
+          "name": "discriminazione algoritmica",
+          "description": "il trattamento diseguale di un gruppo di persone da parte della decisione di un algoritmo, ad es. perché il modello usa una variabile proxy che differisce tra i gruppi"
+        },
+        "fr": {
+          "name": "discrimination algorithmique",
+          "description": "le traitement inégal d'un groupe de personnes par la décision d'un algorithme, p. ex. parce que le modèle utilise une variable de substitution qui diffère entre les groupes"
+        },
+        "es": {
+          "name": "discriminación algorítmica",
+          "description": "el trato desigual de un grupo de personas por la decisión de un algoritmo, p. ej. porque el modelo usa una variable sustitutiva que difiere entre los grupos"
+        },
+        "zh": {
+          "name": "算法歧视",
+          "description": "算法的决定对某一群体的不平等对待，例如因为模型使用了在不同群体之间存在差异的代理变量"
+        },
+        "ar": {
+          "name": "تمييز خوارزمي",
+          "description": "المعاملة غير المتكافئة لمجموعة من الأشخاص بقرار خوارزمية، مثلاً لأن النموذج يستخدم متغيراً بديلاً يختلف بين المجموعات"
+        }
+      }
     },
     {
       "name": "missed diagnosis",
       "from": "diagnosis",
       "verb": "kind of",
       "to": "missed",
-      "description": "a disease that a decision support system or a clinician does not detect although the patient has it"
+      "description": "a disease that a decision support system or a clinician does not detect although the patient has it",
+      "translations": {
+        "de": {
+          "name": "übersehene Diagnose",
+          "description": "eine Krankheit, die ein Entscheidungsunterstützungssystem oder eine klinische Fachkraft nicht erkennt, obwohl der Patient sie hat"
+        },
+        "it": {
+          "name": "mancata diagnosi",
+          "description": "una malattia che un sistema di supporto decisionale o un clinico non rileva sebbene il paziente ne sia affetto"
+        },
+        "fr": {
+          "name": "diagnostic manqué",
+          "description": "une maladie qu'un système d'aide à la décision ou un clinicien ne détecte pas alors que le patient en est atteint"
+        },
+        "es": {
+          "name": "diagnóstico omitido",
+          "description": "una enfermedad que un sistema de apoyo a la decisión o un clínico no detecta aunque el paciente la tiene"
+        },
+        "zh": {
+          "name": "漏诊",
+          "description": "患者虽患有但决策支持系统或临床医生未能发现的疾病"
+        },
+        "ar": {
+          "name": "تشخيص فائت",
+          "description": "مرض لا يكتشفه نظام دعم القرار أو الطبيب السريري رغم إصابة المريض به"
+        }
+      }
     },
     {
       "name": "alert fatigue",
       "from": "fatigue",
       "verb": "of",
       "to": "alert",
-      "description": "the desensitisation of clinicians to warnings because a decision support system shows too many false alerts, so that also the true alerts are ignored"
+      "description": "the desensitisation of clinicians to warnings because a decision support system shows too many false alerts, so that also the true alerts are ignored",
+      "translations": {
+        "de": {
+          "name": "Alarmmüdigkeit",
+          "description": "die Abstumpfung klinischer Fachkräfte gegenüber Warnungen, weil ein Entscheidungsunterstützungssystem zu viele Fehlalarme anzeigt, sodass auch die echten Alarme ignoriert werden"
+        },
+        "it": {
+          "name": "affaticamento da allarmi",
+          "description": "la desensibilizzazione dei clinici agli avvisi perché un sistema di supporto decisionale mostra troppi falsi allarmi, così che anche gli allarmi veri vengono ignorati"
+        },
+        "fr": {
+          "name": "fatigue des alertes",
+          "description": "la désensibilisation des cliniciens aux avertissements parce qu'un système d'aide à la décision affiche trop de fausses alertes, de sorte que les vraies alertes sont elles aussi ignorées"
+        },
+        "es": {
+          "name": "fatiga de alertas",
+          "description": "la desensibilización de los clínicos ante los avisos porque un sistema de apoyo a la decisión muestra demasiadas alertas falsas, de modo que también se ignoran las alertas verdaderas"
+        },
+        "zh": {
+          "name": "警报疲劳",
+          "description": "由于决策支持系统显示过多错误警报，临床医生对警告变得麻木，以至于真实的警报也被忽视"
+        },
+        "ar": {
+          "name": "إرهاق التنبيهات",
+          "description": "تبلّد استجابة الأطباء السريريين للتحذيرات لأن نظام دعم القرار يعرض الكثير من التنبيهات الكاذبة، بحيث تُتجاهَل التنبيهات الحقيقية أيضاً"
+        }
+      }
     },
     {
       "name": "AI incident",
       "from": "incident",
       "verb": "of",
       "to": "AI",
-      "description": "a harm or near harm realised in the real world by the deployment of an AI system"
+      "description": "a harm or near harm realised in the real world by the deployment of an AI system",
+      "translations": {
+        "de": {
+          "name": "KI-Vorfall",
+          "description": "ein Schaden oder Beinahe-Schaden, der in der realen Welt durch den Einsatz eines KI-Systems eingetreten ist"
+        },
+        "it": {
+          "name": "incidente di IA",
+          "description": "un danno o un quasi danno verificatosi nel mondo reale a causa dell'impiego di un sistema di IA"
+        },
+        "fr": {
+          "name": "incident d'IA",
+          "description": "un préjudice ou un quasi-préjudice survenu dans le monde réel du fait du déploiement d'un système d'IA"
+        },
+        "es": {
+          "name": "incidente de IA",
+          "description": "un daño o un casi daño producido en el mundo real por el despliegue de un sistema de IA"
+        },
+        "zh": {
+          "name": "人工智能事件",
+          "description": "因部署人工智能系统而在现实世界中造成的损害或险些造成的损害"
+        },
+        "ar": {
+          "name": "حادثة ذكاء اصطناعي",
+          "description": "ضرر أو شبه ضرر وقع في العالم الحقيقي نتيجة نشر نظام ذكاء اصطناعي"
+        }
+      }
     },
     {
       "name": "compliance cost",
       "from": "cost",
       "verb": "of",
-      "to": "compliance"
+      "to": "compliance",
+      "translations": {
+        "de": {
+          "name": "Compliance-Kosten"
+        },
+        "it": {
+          "name": "costo di conformità"
+        },
+        "fr": {
+          "name": "coût de conformité"
+        },
+        "es": {
+          "name": "coste de cumplimiento"
+        },
+        "zh": {
+          "name": "合规成本"
+        },
+        "ar": {
+          "name": "تكلفة الامتثال"
+        }
+      }
     },
     {
       "name": "verification cost",
       "from": "cost",
       "verb": "of",
-      "to": "verification"
+      "to": "verification",
+      "translations": {
+        "de": {
+          "name": "Überprüfungskosten"
+        },
+        "it": {
+          "name": "costo di verifica"
+        },
+        "fr": {
+          "name": "coût de vérification"
+        },
+        "es": {
+          "name": "coste de verificación"
+        },
+        "zh": {
+          "name": "核查成本"
+        },
+        "ar": {
+          "name": "تكلفة التدقيق"
+        }
+      }
     },
     {
       "name": "false positive",
       "from": "positive",
       "verb": "kind of",
-      "to": "false"
+      "to": "false",
+      "translations": {
+        "de": {
+          "name": "falsch positiv"
+        },
+        "it": {
+          "name": "falso positivo"
+        },
+        "fr": {
+          "name": "faux positif"
+        },
+        "es": {
+          "name": "falso positivo"
+        },
+        "zh": {
+          "name": "假阳性"
+        },
+        "ar": {
+          "name": "إيجابي كاذب"
+        }
+      }
     },
     {
       "name": "false positive rate",
       "from": "rate",
       "verb": "of",
       "to": "false positive",
-      "description": "the share of the persons without the predicted outcome that a model wrongly classifies as having it, e.g. the defendants who did not reoffend but were labelled as higher risk"
+      "description": "the share of the persons without the predicted outcome that a model wrongly classifies as having it, e.g. the defendants who did not reoffend but were labelled as higher risk",
+      "translations": {
+        "de": {
+          "name": "Falsch-positiv-Rate",
+          "description": "der Anteil der Personen ohne das vorhergesagte Ergebnis, die ein Modell fälschlich als Personen mit diesem Ergebnis einstuft, z. B. die Angeklagten, die nicht rückfällig wurden, aber als höheres Risiko eingestuft wurden"
+        },
+        "it": {
+          "name": "tasso di falsi positivi",
+          "description": "la quota delle persone senza l'esito previsto che un modello classifica erroneamente come aventi tale esito, ad es. gli imputati che non hanno commesso recidiva ma sono stati etichettati come a rischio più elevato"
+        },
+        "fr": {
+          "name": "taux de faux positifs",
+          "description": "la part des personnes sans le résultat prédit qu'un modèle classe à tort comme l'ayant, p. ex. les prévenus qui n'ont pas récidivé mais ont été étiquetés comme présentant un risque plus élevé"
+        },
+        "es": {
+          "name": "tasa de falsos positivos",
+          "description": "la proporción de las personas sin el resultado predicho que un modelo clasifica erróneamente como si lo tuvieran, p. ej. los acusados que no reincidieron pero fueron etiquetados como de mayor riesgo"
+        },
+        "zh": {
+          "name": "假阳性率",
+          "description": "在没有出现所预测结果的人中，被模型错误地归类为出现该结果的比例，例如未再犯但被标记为较高风险的被告"
+        },
+        "ar": {
+          "name": "معدل الإيجابيات الكاذبة",
+          "description": "نسبة الأشخاص الذين لم تتحقق لديهم النتيجة المتوقعة ويصنفهم النموذج خطأً على أنها تحققت لديهم، مثل المتهمين الذين لم يعودوا إلى الإجرام لكنهم وُسموا بأنهم أعلى خطورة"
+        }
+      }
     },
     {
       "name": "care program",
       "from": "program",
       "verb": "of",
       "to": "care",
-      "description": "a high-risk care management program of a US health system that gives patients with complex health needs additional resources, e.g. dedicated nurses and more primary care appointments"
+      "description": "a high-risk care management program of a US health system that gives patients with complex health needs additional resources, e.g. dedicated nurses and more primary care appointments",
+      "translations": {
+        "de": {
+          "name": "Betreuungsprogramm",
+          "description": "ein Versorgungsmanagementprogramm für Hochrisikopatienten eines US-Gesundheitssystems, das Patienten mit komplexem Gesundheitsbedarf zusätzliche Ressourcen gibt, z. B. eigens zugeteilte Pflegekräfte und mehr Termine in der Grundversorgung"
+        },
+        "it": {
+          "name": "programma di assistenza",
+          "description": "un programma di gestione dell'assistenza per pazienti ad alto rischio di un sistema sanitario statunitense che dà ai pazienti con bisogni di salute complessi risorse aggiuntive, ad es. infermieri dedicati e più appuntamenti di assistenza primaria"
+        },
+        "fr": {
+          "name": "programme de soins",
+          "description": "un programme de gestion des soins pour patients à haut risque d'un système de santé américain qui donne aux patients ayant des besoins de santé complexes des ressources supplémentaires, p. ex. des infirmiers dédiés et davantage de rendez-vous de soins primaires"
+        },
+        "es": {
+          "name": "programa de atención",
+          "description": "un programa de gestión de la atención para pacientes de alto riesgo de un sistema de salud de los Estados Unidos que da a los pacientes con necesidades de salud complejas recursos adicionales, p. ej. enfermeras dedicadas y más citas de atención primaria"
+        },
+        "zh": {
+          "name": "护理项目",
+          "description": "美国某医疗系统的高风险患者护理管理项目，为具有复杂健康需求的患者提供额外资源，例如专职护士和更多初级保健预约"
+        },
+        "ar": {
+          "name": "برنامج رعاية",
+          "description": "برنامج لإدارة رعاية المرضى ذوي المخاطر المرتفعة في نظام صحي أمريكي يمنح المرضى ذوي الاحتياجات الصحية المعقدة موارد إضافية، مثل ممرضين مخصصين ومزيد من مواعيد الرعاية الأولية"
+        }
+      }
     },
     {
       "name": "childcare benefits",
       "from": "benefits",
       "verb": "of",
-      "to": "childcare"
+      "to": "childcare",
+      "translations": {
+        "de": {
+          "name": "Kinderbetreuungszuschüsse"
+        },
+        "it": {
+          "name": "sussidi per l'assistenza all'infanzia"
+        },
+        "fr": {
+          "name": "allocations de garde d'enfants"
+        },
+        "es": {
+          "name": "subsidios para el cuidado infantil"
+        },
+        "zh": {
+          "name": "托儿补贴"
+        },
+        "ar": {
+          "name": "إعانات رعاية الأطفال"
+        }
+      }
     },
     {
       "name": "childcare benefits scandal",
       "from": "scandal",
       "verb": "of",
       "to": "childcare benefits",
-      "description": "the Dutch toeslagenaffaire: the tax authorities wrongly accused tens of thousands of parents of fraud with the childcare benefits; from 2013 a self-learning black box risk classification model that used the nationality as a risk factor selected the applications for the investigations"
+      "description": "the Dutch toeslagenaffaire: the tax authorities wrongly accused tens of thousands of parents of fraud with the childcare benefits; from 2013 a self-learning black box risk classification model that used the nationality as a risk factor selected the applications for the investigations",
+      "translations": {
+        "de": {
+          "name": "Skandal um Kinderbetreuungszuschüsse",
+          "description": "die niederländische toeslagenaffaire: Die Steuerbehörden beschuldigten Zehntausende Eltern zu Unrecht des Betrugs mit den Kinderbetreuungszuschüssen; ab 2013 wählte ein selbstlernendes Blackbox-Modell zur Risikoklassifizierung, das die Staatsangehörigkeit als Risikofaktor verwendete, die Anträge für die Untersuchungen aus"
+        },
+        "it": {
+          "name": "scandalo dei sussidi per l'assistenza all'infanzia",
+          "description": "la toeslagenaffaire olandese: le autorità fiscali accusarono ingiustamente decine di migliaia di genitori di frode con i sussidi per l'assistenza all'infanzia; dal 2013 un modello di classificazione del rischio a scatola nera ad autoapprendimento, che usava la nazionalità come fattore di rischio, selezionava le domande per le indagini"
+        },
+        "fr": {
+          "name": "scandale des allocations de garde d'enfants",
+          "description": "la toeslagenaffaire néerlandaise : les autorités fiscales ont accusé à tort des dizaines de milliers de parents de fraude aux allocations de garde d'enfants ; à partir de 2013, un modèle de classification des risques boîte noire auto-apprenant, qui utilisait la nationalité comme facteur de risque, sélectionnait les demandes pour les enquêtes"
+        },
+        "es": {
+          "name": "escándalo de los subsidios para el cuidado infantil",
+          "description": "la toeslagenaffaire neerlandesa: las autoridades fiscales acusaron injustamente a decenas de miles de padres de fraude con los subsidios para el cuidado infantil; desde 2013 un modelo de clasificación de riesgos de caja negra con autoaprendizaje, que usaba la nacionalidad como factor de riesgo, seleccionaba las solicitudes para las investigaciones"
+        },
+        "zh": {
+          "name": "托儿补贴丑闻",
+          "description": "荷兰的 toeslagenaffaire：税务机关错误地指控数以万计的家长在托儿补贴方面存在欺诈；自 2013 年起，一个将国籍用作风险因素的自学习黑箱风险分类模型为调查筛选申请"
+        },
+        "ar": {
+          "name": "فضيحة إعانات رعاية الأطفال",
+          "description": "قضية toeslagenaffaire الهولندية: اتهمت السلطات الضريبية عشرات الآلاف من الآباء والأمهات خطأً بالاحتيال في إعانات رعاية الأطفال؛ ومنذ 2013 كان نموذج ذاتي التعلم لتصنيف المخاطر من نوع الصندوق الأسود، يستخدم الجنسية عاملاً من عوامل الخطر، يختار الطلبات للتحقيقات"
+        }
+      }
     },
     {
       "name": "2013-2014",
       "from": "2013",
       "verb": "to",
-      "to": "2014"
+      "to": "2014",
+      "translations": {
+        "de": {
+          "name": "2013-2014"
+        },
+        "it": {
+          "name": "2013-2014"
+        },
+        "fr": {
+          "name": "2013-2014"
+        },
+        "es": {
+          "name": "2013-2014"
+        },
+        "zh": {
+          "name": "2013-2014"
+        },
+        "ar": {
+          "name": "2013-2014"
+        }
+      }
     },
     {
       "name": "2018-2019",
       "from": "2018",
       "verb": "to",
-      "to": "2019"
+      "to": "2019",
+      "translations": {
+        "de": {
+          "name": "2018-2019"
+        },
+        "it": {
+          "name": "2018-2019"
+        },
+        "fr": {
+          "name": "2018-2019"
+        },
+        "es": {
+          "name": "2018-2019"
+        },
+        "zh": {
+          "name": "2018-2019"
+        },
+        "ar": {
+          "name": "2018-2019"
+        }
+      }
     },
     {
       "name": "2020-2028",
       "from": "2020",
       "verb": "to",
-      "to": "2028"
+      "to": "2028",
+      "translations": {
+        "de": {
+          "name": "2020-2028"
+        },
+        "it": {
+          "name": "2020-2028"
+        },
+        "fr": {
+          "name": "2020-2028"
+        },
+        "es": {
+          "name": "2020-2028"
+        },
+        "zh": {
+          "name": "2020-2028"
+        },
+        "ar": {
+          "name": "2020-2028"
+        }
+      }
     },
     {
       "name": "algorithmic discrimination due to black-box AI",
       "from": "black-box AI",
       "verb": "can cause",
       "to": "algorithmic discrimination",
-      "description": "a model whose inputs and workings are hidden can use a biased proxy or a protected attribute without anyone noticing it"
+      "description": "a model whose inputs and workings are hidden can use a biased proxy or a protected attribute without anyone noticing it",
+      "translations": {
+        "de": {
+          "name": "algorithmische Diskriminierung durch Blackbox-KI",
+          "description": "ein Modell, dessen Eingaben und Funktionsweise verborgen sind, kann eine verzerrte Ersatzgröße oder ein geschütztes Merkmal verwenden, ohne dass es jemand bemerkt"
+        },
+        "it": {
+          "name": "discriminazione algoritmica dovuta all'IA a scatola nera",
+          "description": "un modello i cui input e il cui funzionamento sono nascosti può usare una variabile proxy distorta o un attributo protetto senza che nessuno se ne accorga"
+        },
+        "fr": {
+          "name": "discrimination algorithmique due à l'IA boîte noire",
+          "description": "un modèle dont les entrées et le fonctionnement sont cachés peut utiliser une variable de substitution biaisée ou un attribut protégé sans que personne ne s'en aperçoive"
+        },
+        "es": {
+          "name": "discriminación algorítmica debido a la IA de caja negra",
+          "description": "un modelo cuyas entradas y funcionamiento están ocultos puede usar una variable sustitutiva sesgada o un atributo protegido sin que nadie lo note"
+        },
+        "zh": {
+          "name": "黑箱人工智能导致的算法歧视",
+          "description": "输入和运作方式都被隐藏的模型可能会使用有偏差的代理变量或受保护的属性，而无人察觉"
+        },
+        "ar": {
+          "name": "تمييز خوارزمي بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "يمكن لنموذج مدخلاته وآلية عمله مخفية أن يستخدم متغيراً بديلاً متحيزاً أو سمة محمية دون أن يلاحظ ذلك أحد"
+        }
+      }
     },
     {
       "name": "hallucination due to black-box AI",
       "from": "black-box AI",
       "verb": "can cause",
       "to": "hallucination",
-      "description": "an answer that cannot be traced to its source cannot be checked by the user"
+      "description": "an answer that cannot be traced to its source cannot be checked by the user",
+      "translations": {
+        "de": {
+          "name": "Halluzination durch Blackbox-KI",
+          "description": "eine Antwort, die sich nicht auf ihre Quelle zurückführen lässt, kann der Nutzer nicht überprüfen"
+        },
+        "it": {
+          "name": "allucinazione dovuta all'IA a scatola nera",
+          "description": "una risposta che non può essere ricondotta alla sua fonte non può essere verificata dall'utente"
+        },
+        "fr": {
+          "name": "hallucination due à l'IA boîte noire",
+          "description": "une réponse qui ne peut pas être rattachée à sa source ne peut pas être vérifiée par l'utilisateur"
+        },
+        "es": {
+          "name": "alucinación debido a la IA de caja negra",
+          "description": "una respuesta que no se puede rastrear hasta su fuente no puede ser comprobada por el usuario"
+        },
+        "zh": {
+          "name": "黑箱人工智能导致的幻觉",
+          "description": "无法追溯到来源的回答，用户无法核实"
+        },
+        "ar": {
+          "name": "هلوسة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "لا يستطيع المستخدم التحقق من إجابة لا يمكن تتبعها إلى مصدرها"
+        }
+      }
     },
     {
       "name": "missed diagnosis due to black-box AI",
       "from": "black-box AI",
       "verb": "can cause",
       "to": "missed diagnosis",
-      "description": "a proprietary clinical model is used without an independent validation of its accuracy"
+      "description": "a proprietary clinical model is used without an independent validation of its accuracy",
+      "translations": {
+        "de": {
+          "name": "übersehene Diagnose durch Blackbox-KI",
+          "description": "ein proprietäres klinisches Modell wird ohne eine unabhängige Validierung seiner Genauigkeit eingesetzt"
+        },
+        "it": {
+          "name": "mancata diagnosi dovuta all'IA a scatola nera",
+          "description": "un modello clinico proprietario viene usato senza una validazione indipendente della sua accuratezza"
+        },
+        "fr": {
+          "name": "diagnostic manqué dû à l'IA boîte noire",
+          "description": "un modèle clinique propriétaire est utilisé sans validation indépendante de sa précision"
+        },
+        "es": {
+          "name": "diagnóstico omitido debido a la IA de caja negra",
+          "description": "un modelo clínico propietario se usa sin una validación independiente de su precisión"
+        },
+        "zh": {
+          "name": "黑箱人工智能导致的漏诊",
+          "description": "专有临床模型在未经独立验证其准确性的情况下被使用"
+        },
+        "ar": {
+          "name": "تشخيص فائت بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "يُستخدم نموذج سريري مملوك دون تحقق مستقل من دقته"
+        }
+      }
     },
     {
       "name": "alert fatigue due to black-box AI",
       "from": "black-box AI",
       "verb": "can cause",
-      "to": "alert fatigue"
+      "to": "alert fatigue",
+      "translations": {
+        "de": {
+          "name": "Alarmmüdigkeit durch Blackbox-KI"
+        },
+        "it": {
+          "name": "affaticamento da allarmi dovuto all'IA a scatola nera"
+        },
+        "fr": {
+          "name": "fatigue des alertes due à l'IA boîte noire"
+        },
+        "es": {
+          "name": "fatiga de alertas debido a la IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能导致的警报疲劳"
+        },
+        "ar": {
+          "name": "إرهاق التنبيهات بسبب الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "AI incident due to black-box AI",
       "from": "black-box AI",
       "verb": "can cause",
-      "to": "AI incident"
+      "to": "AI incident",
+      "translations": {
+        "de": {
+          "name": "KI-Vorfall durch Blackbox-KI"
+        },
+        "it": {
+          "name": "incidente di IA dovuto all'IA a scatola nera"
+        },
+        "fr": {
+          "name": "incident d'IA dû à l'IA boîte noire"
+        },
+        "es": {
+          "name": "incidente de IA debido a la IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能导致的人工智能事件"
+        },
+        "ar": {
+          "name": "حادثة ذكاء اصطناعي بسبب الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "mistake due to black-box AI",
       "from": "black-box AI",
       "verb": "can cause",
       "to": "mistake",
-      "description": "a person who relies on an AI output without being able to check it takes over its errors"
+      "description": "a person who relies on an AI output without being able to check it takes over its errors",
+      "translations": {
+        "de": {
+          "name": "Fehler durch Blackbox-KI",
+          "description": "eine Person, die sich auf eine KI-Ausgabe verlässt, ohne sie prüfen zu können, übernimmt deren Fehler"
+        },
+        "it": {
+          "name": "errore dovuto all'IA a scatola nera",
+          "description": "una persona che si affida a un output dell'IA senza poterlo verificare ne eredita gli errori"
+        },
+        "fr": {
+          "name": "erreur due à l'IA boîte noire",
+          "description": "une personne qui se fie à une sortie de l'IA sans pouvoir la vérifier en reprend les erreurs"
+        },
+        "es": {
+          "name": "equivocación debido a la IA de caja negra",
+          "description": "una persona que confía en una salida de la IA sin poder comprobarla asume sus errores"
+        },
+        "zh": {
+          "name": "黑箱人工智能导致的失误",
+          "description": "依赖人工智能输出却无法对其进行核查的人会照搬其中的错误"
+        },
+        "ar": {
+          "name": "خطأ بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "الشخص الذي يعتمد على مُخرَج للذكاء الاصطناعي دون أن يتمكن من التحقق منه يتبنى أخطاءه"
+        }
+      }
     },
     {
       "name": "compliance cost due to black-box AI",
       "from": "black-box AI",
       "verb": "can cause",
       "to": "compliance cost",
-      "description": "the cost of making an opaque high-risk AI system documented, traceable, transparent and supervised by humans as the EU AI Act requires"
+      "description": "the cost of making an opaque high-risk AI system documented, traceable, transparent and supervised by humans as the EU AI Act requires",
+      "translations": {
+        "de": {
+          "name": "Compliance-Kosten durch Blackbox-KI",
+          "description": "die Kosten dafür, ein undurchsichtiges Hochrisiko-KI-System dokumentiert, rückverfolgbar, transparent und von Menschen beaufsichtigt zu machen, wie es die KI-Verordnung der EU verlangt"
+        },
+        "it": {
+          "name": "costo di conformità dovuto all'IA a scatola nera",
+          "description": "il costo per rendere un sistema di IA ad alto rischio opaco documentato, tracciabile, trasparente e sorvegliato da esseri umani come richiede il regolamento UE sull'IA"
+        },
+        "fr": {
+          "name": "coût de conformité dû à l'IA boîte noire",
+          "description": "le coût pour rendre un système d'IA à haut risque opaque documenté, traçable, transparent et supervisé par des humains comme l'exige le règlement européen sur l'IA"
+        },
+        "es": {
+          "name": "coste de cumplimiento debido a la IA de caja negra",
+          "description": "el coste de hacer que un sistema de IA de alto riesgo opaco esté documentado y sea trazable, transparente y supervisado por personas, como exige el Reglamento de IA de la UE"
+        },
+        "zh": {
+          "name": "黑箱人工智能导致的合规成本",
+          "description": "按照欧盟《人工智能法》的要求，使不透明的高风险人工智能系统做到有文档记录、可追溯、透明并受人工监督所需的成本"
+        },
+        "ar": {
+          "name": "تكلفة الامتثال بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "تكلفة جعل نظام ذكاء اصطناعي عالي المخاطر غير شفاف موثقاً وقابلاً للتتبع وشفافاً وخاضعاً للإشراف البشري كما يشترط قانون الذكاء الاصطناعي للاتحاد الأوروبي"
+        }
+      }
     },
     {
       "name": "black-box AI reason",
       "description": "a reason of the potential loss of black-box AI; the page of this phrase shows the table of the reasons with the loss that each causes",
       "from": "reason",
       "verb": "of",
-      "to": "black-box AI"
+      "to": "black-box AI",
+      "translations": {
+        "de": {
+          "name": "Blackbox-KI-Ursache",
+          "description": "eine Ursache des potenziellen Verlusts der Blackbox-KI; die Seite dieser Phrase zeigt die Tabelle der Ursachen mit dem Verlust, den jede bewirkt"
+        },
+        "it": {
+          "name": "motivo dell'IA a scatola nera",
+          "description": "un motivo della perdita potenziale dell'IA a scatola nera; la pagina di questa frase mostra la tabella dei motivi con la perdita causata da ciascuno"
+        },
+        "fr": {
+          "name": "raison de l'IA boîte noire",
+          "description": "une raison de la perte potentielle de l'IA boîte noire ; la page de cette phrase affiche le tableau des raisons avec la perte que chacune provoque"
+        },
+        "es": {
+          "name": "motivo de la IA de caja negra",
+          "description": "un motivo de la pérdida potencial de la IA de caja negra; la página de esta frase muestra la tabla de los motivos con la pérdida que causa cada uno"
+        },
+        "zh": {
+          "name": "黑箱人工智能成因",
+          "description": "黑箱人工智能潜在损失的一个成因；该短语的页面显示各成因及其各自所造成损失的表格"
+        },
+        "ar": {
+          "name": "مسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "مسبب للخسارة المحتملة للذكاء الاصطناعي ذي الصندوق الأسود؛ وتعرض صفحة هذه العبارة جدول المسببات مع الخسارة التي يسببها كل منها"
+        }
+      }
     },
     {
       "name": "mistake (black-box AI reason)",
       "from": "mistake",
       "verb": "is a",
-      "to": "black-box AI reason"
+      "to": "black-box AI reason",
+      "translations": {
+        "de": {
+          "name": "Fehler (Blackbox-KI-Ursache)"
+        },
+        "it": {
+          "name": "errore (motivo dell'IA a scatola nera)"
+        },
+        "fr": {
+          "name": "erreur (raison de l'IA boîte noire)"
+        },
+        "es": {
+          "name": "equivocación (motivo de la IA de caja negra)"
+        },
+        "zh": {
+          "name": "失误（黑箱人工智能成因）"
+        },
+        "ar": {
+          "name": "خطأ (مسبب الذكاء الاصطناعي ذي الصندوق الأسود)"
+        }
+      }
     },
     {
       "name": "algorithmic discrimination (black-box AI reason)",
       "from": "algorithmic discrimination",
       "verb": "is a",
-      "to": "black-box AI reason"
+      "to": "black-box AI reason",
+      "translations": {
+        "de": {
+          "name": "algorithmische Diskriminierung (Blackbox-KI-Ursache)"
+        },
+        "it": {
+          "name": "discriminazione algoritmica (motivo dell'IA a scatola nera)"
+        },
+        "fr": {
+          "name": "discrimination algorithmique (raison de l'IA boîte noire)"
+        },
+        "es": {
+          "name": "discriminación algorítmica (motivo de la IA de caja negra)"
+        },
+        "zh": {
+          "name": "算法歧视（黑箱人工智能成因）"
+        },
+        "ar": {
+          "name": "تمييز خوارزمي (مسبب الذكاء الاصطناعي ذي الصندوق الأسود)"
+        }
+      }
     },
     {
       "name": "hallucination (black-box AI reason)",
       "from": "hallucination",
       "verb": "is a",
-      "to": "black-box AI reason"
+      "to": "black-box AI reason",
+      "translations": {
+        "de": {
+          "name": "Halluzination (Blackbox-KI-Ursache)"
+        },
+        "it": {
+          "name": "allucinazione (motivo dell'IA a scatola nera)"
+        },
+        "fr": {
+          "name": "hallucination (raison de l'IA boîte noire)"
+        },
+        "es": {
+          "name": "alucinación (motivo de la IA de caja negra)"
+        },
+        "zh": {
+          "name": "幻觉（黑箱人工智能成因）"
+        },
+        "ar": {
+          "name": "هلوسة (مسبب الذكاء الاصطناعي ذي الصندوق الأسود)"
+        }
+      }
     },
     {
       "name": "missed diagnosis (black-box AI reason)",
       "from": "missed diagnosis",
       "verb": "is a",
-      "to": "black-box AI reason"
+      "to": "black-box AI reason",
+      "translations": {
+        "de": {
+          "name": "übersehene Diagnose (Blackbox-KI-Ursache)"
+        },
+        "it": {
+          "name": "mancata diagnosi (motivo dell'IA a scatola nera)"
+        },
+        "fr": {
+          "name": "diagnostic manqué (raison de l'IA boîte noire)"
+        },
+        "es": {
+          "name": "diagnóstico omitido (motivo de la IA de caja negra)"
+        },
+        "zh": {
+          "name": "漏诊（黑箱人工智能成因）"
+        },
+        "ar": {
+          "name": "تشخيص فائت (مسبب الذكاء الاصطناعي ذي الصندوق الأسود)"
+        }
+      }
     },
     {
       "name": "alert fatigue (black-box AI reason)",
       "from": "alert fatigue",
       "verb": "is a",
-      "to": "black-box AI reason"
+      "to": "black-box AI reason",
+      "translations": {
+        "de": {
+          "name": "Alarmmüdigkeit (Blackbox-KI-Ursache)"
+        },
+        "it": {
+          "name": "affaticamento da allarmi (motivo dell'IA a scatola nera)"
+        },
+        "fr": {
+          "name": "fatigue des alertes (raison de l'IA boîte noire)"
+        },
+        "es": {
+          "name": "fatiga de alertas (motivo de la IA de caja negra)"
+        },
+        "zh": {
+          "name": "警报疲劳（黑箱人工智能成因）"
+        },
+        "ar": {
+          "name": "إرهاق التنبيهات (مسبب الذكاء الاصطناعي ذي الصندوق الأسود)"
+        }
+      }
     },
     {
       "name": "AI incident (black-box AI reason)",
       "from": "AI incident",
       "verb": "is a",
-      "to": "black-box AI reason"
+      "to": "black-box AI reason",
+      "translations": {
+        "de": {
+          "name": "KI-Vorfall (Blackbox-KI-Ursache)"
+        },
+        "it": {
+          "name": "incidente di IA (motivo dell'IA a scatola nera)"
+        },
+        "fr": {
+          "name": "incident d'IA (raison de l'IA boîte noire)"
+        },
+        "es": {
+          "name": "incidente de IA (motivo de la IA de caja negra)"
+        },
+        "zh": {
+          "name": "人工智能事件（黑箱人工智能成因）"
+        },
+        "ar": {
+          "name": "حادثة ذكاء اصطناعي (مسبب الذكاء الاصطناعي ذي الصندوق الأسود)"
+        }
+      }
     },
     {
       "name": "compliance cost (black-box AI reason)",
       "from": "compliance cost",
       "verb": "is a",
-      "to": "black-box AI reason"
+      "to": "black-box AI reason",
+      "translations": {
+        "de": {
+          "name": "Compliance-Kosten (Blackbox-KI-Ursache)"
+        },
+        "it": {
+          "name": "costo di conformità (motivo dell'IA a scatola nera)"
+        },
+        "fr": {
+          "name": "coût de conformité (raison de l'IA boîte noire)"
+        },
+        "es": {
+          "name": "coste de cumplimiento (motivo de la IA de caja negra)"
+        },
+        "zh": {
+          "name": "合规成本（黑箱人工智能成因）"
+        },
+        "ar": {
+          "name": "تكلفة الامتثال (مسبب الذكاء الاصطناعي ذي الصندوق الأسود)"
+        }
+      }
     },
     {
       "name": "potential loss",
@@ -572,19 +2057,85 @@
       "description": "the own columns of the table of the black-box AI reasons",
       "from": "black-box AI reason",
       "verb": "has a",
-      "to": "table column"
+      "to": "table column",
+      "translations": {
+        "de": {
+          "name": "Spalten der Blackbox-KI-Ursachen",
+          "description": "die eigenen Spalten der Tabelle der Blackbox-KI-Ursachen"
+        },
+        "it": {
+          "name": "colonne dei motivi dell'IA a scatola nera",
+          "description": "le colonne proprie della tabella dei motivi dell'IA a scatola nera"
+        },
+        "fr": {
+          "name": "colonnes des raisons de l'IA boîte noire",
+          "description": "les colonnes propres du tableau des raisons de l'IA boîte noire"
+        },
+        "es": {
+          "name": "columnas de los motivos de la IA de caja negra",
+          "description": "las columnas propias de la tabla de los motivos de la IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能成因列",
+          "description": "黑箱人工智能成因表格的专属列"
+        },
+        "ar": {
+          "name": "أعمدة مسببات الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "الأعمدة الخاصة بجدول مسببات الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "black-box AI reason columns reason",
       "from": "black-box AI reason columns",
       "verb": "has a",
-      "to": "reason"
+      "to": "reason",
+      "translations": {
+        "de": {
+          "name": "Spalte Ursache der Blackbox-KI-Ursachen"
+        },
+        "it": {
+          "name": "colonna motivo dei motivi dell'IA a scatola nera"
+        },
+        "fr": {
+          "name": "colonne raison des raisons de l'IA boîte noire"
+        },
+        "es": {
+          "name": "columna motivo de los motivos de la IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能成因的成因列"
+        },
+        "ar": {
+          "name": "عمود المسبب لمسببات الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "black-box AI reason columns potential loss in EUR",
       "from": "black-box AI reason columns",
       "verb": "has a",
-      "to": "potential loss in EUR"
+      "to": "potential loss in EUR",
+      "translations": {
+        "de": {
+          "name": "Spalte potenzieller Verlust in EUR der Blackbox-KI-Ursachen"
+        },
+        "it": {
+          "name": "colonna perdita potenziale in EUR dei motivi dell'IA a scatola nera"
+        },
+        "fr": {
+          "name": "colonne perte potentielle en EUR des raisons de l'IA boîte noire"
+        },
+        "es": {
+          "name": "columna pérdida potencial en EUR de los motivos de la IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能成因的以 EUR 计潜在损失列"
+        },
+        "ar": {
+          "name": "عمود الخسارة المحتملة بـ EUR لمسببات الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "from": "black-box AI reason columns potential loss in EUR",
@@ -601,13 +2152,59 @@
       "description": "the own default sorting of the table of the black-box AI reasons, the biggest potential loss on top",
       "from": "black-box AI reason",
       "verb": "has a",
-      "to": "table sort"
+      "to": "table sort",
+      "translations": {
+        "de": {
+          "name": "Sortierung der Blackbox-KI-Ursachen",
+          "description": "die eigene Standardsortierung der Tabelle der Blackbox-KI-Ursachen, der größte potenzielle Verlust oben"
+        },
+        "it": {
+          "name": "ordinamento dei motivi dell'IA a scatola nera",
+          "description": "l'ordinamento predefinito proprio della tabella dei motivi dell'IA a scatola nera, con la perdita potenziale maggiore in alto"
+        },
+        "fr": {
+          "name": "tri des raisons de l'IA boîte noire",
+          "description": "le tri par défaut propre au tableau des raisons de l'IA boîte noire, la plus grande perte potentielle en haut"
+        },
+        "es": {
+          "name": "ordenación de los motivos de la IA de caja negra",
+          "description": "la ordenación predeterminada propia de la tabla de los motivos de la IA de caja negra, con la mayor pérdida potencial arriba"
+        },
+        "zh": {
+          "name": "黑箱人工智能成因排序",
+          "description": "黑箱人工智能成因表格的专属默认排序，最大潜在损失排在最上方"
+        },
+        "ar": {
+          "name": "فرز مسببات الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "الفرز الافتراضي الخاص بجدول مسببات الذكاء الاصطناعي ذي الصندوق الأسود، والخسارة المحتملة الأكبر في الأعلى"
+        }
+      }
     },
     {
       "name": "black-box AI reason sort numeric descending of potential loss in EUR",
       "from": "black-box AI reason sort",
       "verb": "has a",
-      "to": "numeric descending of potential loss in EUR"
+      "to": "numeric descending of potential loss in EUR",
+      "translations": {
+        "de": {
+          "name": "Sortierung der Blackbox-KI-Ursachen numerisch absteigend nach potenziellem Verlust in EUR"
+        },
+        "it": {
+          "name": "ordinamento dei motivi dell'IA a scatola nera numerico decrescente per perdita potenziale in EUR"
+        },
+        "fr": {
+          "name": "tri des raisons de l'IA boîte noire numérique décroissant selon la perte potentielle en EUR"
+        },
+        "es": {
+          "name": "ordenación de los motivos de la IA de caja negra numérica descendente por pérdida potencial en EUR"
+        },
+        "zh": {
+          "name": "黑箱人工智能成因按以 EUR 计潜在损失数值降序排序"
+        },
+        "ar": {
+          "name": "فرز تنازلي رقمي لمسببات الذكاء الاصطناعي ذي الصندوق الأسود حسب الخسارة المحتملة بـ EUR"
+        }
+      }
     }
   ],
   "sources": [
@@ -615,56 +2212,316 @@
       "name": "Obermeyer et al. (2019)",
       "description": "Obermeyer, Z., Powers, B., Vogeli, C., Mullainathan, S. (2019): Dissecting racial bias in an algorithm used to manage the health of populations. Science 366(6464), 447-453. A widely used commercial algorithm that selects patients for high-risk care management programs in the United States predicts the health care costs instead of the illness; at a given risk score Black patients are considerably sicker than White patients, and remedying this disparity would increase the percentage of Black patients receiving additional help from 17.7 to 46.5 percent.",
       "doi": "10.1126/science.aax2342",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/31649194/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31649194/",
+      "translations": {
+        "de": {
+          "name": "Obermeyer et al. (2019)",
+          "description": "Obermeyer, Z., Powers, B., Vogeli, C., Mullainathan, S. (2019): Dissecting racial bias in an algorithm used to manage the health of populations. Science 366(6464), 447-453. Ein weit verbreiteter kommerzieller Algorithmus, der in den Vereinigten Staaten Patienten für Versorgungsmanagementprogramme für Hochrisikopatienten auswählt, sagt die Gesundheitskosten statt der Krankheit vorher; bei gleichem Risikowert sind Schwarze Patienten erheblich kränker als weiße Patienten, und die Beseitigung dieser Ungleichheit würde den Prozentsatz der Schwarzen Patienten, die zusätzliche Hilfe erhalten, von 17,7 auf 46,5 Prozent erhöhen."
+        },
+        "it": {
+          "name": "Obermeyer et al. (2019)",
+          "description": "Obermeyer, Z., Powers, B., Vogeli, C., Mullainathan, S. (2019): Dissecting racial bias in an algorithm used to manage the health of populations. Science 366(6464), 447-453. Un algoritmo commerciale ampiamente utilizzato che negli Stati Uniti seleziona i pazienti per i programmi di gestione dell'assistenza per pazienti ad alto rischio prevede i costi sanitari invece della malattia; a parità di punteggio di rischio i pazienti neri sono considerevolmente più malati dei pazienti bianchi, e porre rimedio a questa disparità aumenterebbe la percentuale di pazienti neri che ricevono un aiuto aggiuntivo dal 17,7 al 46,5 percento."
+        },
+        "fr": {
+          "name": "Obermeyer et al. (2019)",
+          "description": "Obermeyer, Z., Powers, B., Vogeli, C., Mullainathan, S. (2019): Dissecting racial bias in an algorithm used to manage the health of populations. Science 366(6464), 447-453. Un algorithme commercial largement utilisé qui sélectionne les patients pour les programmes de gestion des soins pour patients à haut risque aux États-Unis prédit les coûts de santé au lieu de la maladie ; à score de risque égal, les patients noirs sont nettement plus malades que les patients blancs, et remédier à cette disparité ferait passer le pourcentage de patients noirs recevant une aide supplémentaire de 17,7 à 46,5 pour cent."
+        },
+        "es": {
+          "name": "Obermeyer et al. (2019)",
+          "description": "Obermeyer, Z., Powers, B., Vogeli, C., Mullainathan, S. (2019): Dissecting racial bias in an algorithm used to manage the health of populations. Science 366(6464), 447-453. Un algoritmo comercial ampliamente utilizado que selecciona a los pacientes para los programas de gestión de la atención para pacientes de alto riesgo en los Estados Unidos predice los costes sanitarios en lugar de la enfermedad; con una misma puntuación de riesgo, los pacientes negros están considerablemente más enfermos que los pacientes blancos, y corregir esta disparidad aumentaría el porcentaje de pacientes negros que reciben ayuda adicional del 17,7 al 46,5 por ciento."
+        },
+        "zh": {
+          "name": "Obermeyer et al. (2019)",
+          "description": "Obermeyer, Z., Powers, B., Vogeli, C., Mullainathan, S. (2019): Dissecting racial bias in an algorithm used to manage the health of populations. Science 366(6464), 447-453。美国一种被广泛使用、为高风险患者护理管理项目挑选患者的商业算法预测的是医疗费用而不是疾病；在相同风险评分下，黑人患者的病情明显重于白人患者，消除这一差异将使获得额外帮助的黑人患者比例从 17.7% 提高到 46.5%。"
+        },
+        "ar": {
+          "name": "Obermeyer et al. (2019)",
+          "description": "Obermeyer, Z., Powers, B., Vogeli, C., Mullainathan, S. (2019): Dissecting racial bias in an algorithm used to manage the health of populations. Science 366(6464), 447-453. خوارزمية تجارية واسعة الاستخدام تختار المرضى لبرامج إدارة رعاية المرضى ذوي المخاطر المرتفعة في الولايات المتحدة تتنبأ بتكاليف الرعاية الصحية بدلاً من المرض؛ وعند درجة الخطر نفسها يكون المرضى السود أشد مرضاً بكثير من المرضى البيض، ومعالجة هذا التفاوت سترفع نسبة المرضى السود الذين يتلقون مساعدة إضافية من 17.7 إلى 46.5 في المئة."
+        }
+      }
     },
     {
       "name": "ProPublica (2016) How We Analyzed the COMPAS Recidivism Algorithm",
       "description": "Larson, J., Mattu, S., Kirchner, L., Angwin, J. (2016): How We Analyzed the COMPAS Recidivism Algorithm. ProPublica, 23 May 2016. Analysis of the COMPAS scores of pretrial defendants in Broward County, Florida, scored in 2013 and 2014 (7214 defendants in the error rate tables); with medium or high scores counted as higher risk, the false positive rate of the general recidivism is 44.85 percent for Black and 23.45 percent for White defendants, the false negative rate 27.99 and 47.72 percent; the score predicts the general recidivism correctly in about 61 percent of the cases.",
-      "url": "https://www.propublica.org/article/how-we-analyzed-the-compas-recidivism-algorithm"
+      "url": "https://www.propublica.org/article/how-we-analyzed-the-compas-recidivism-algorithm",
+      "translations": {
+        "de": {
+          "name": "ProPublica (2016) How We Analyzed the COMPAS Recidivism Algorithm",
+          "description": "Larson, J., Mattu, S., Kirchner, L., Angwin, J. (2016): How We Analyzed the COMPAS Recidivism Algorithm. ProPublica, 23. Mai 2016. Analyse der COMPAS-Werte von Angeklagten vor dem Prozess in Broward County, Florida, die 2013 und 2014 bewertet wurden (7214 Angeklagte in den Fehlerratentabellen); wenn mittlere oder hohe Werte als höheres Risiko gezählt werden, beträgt die Falsch-positiv-Rate der allgemeinen Rückfälligkeit 44,85 Prozent für Schwarze und 23,45 Prozent für weiße Angeklagte, die Falsch-negativ-Rate 27,99 und 47,72 Prozent; der Wert sagt die allgemeine Rückfälligkeit in etwa 61 Prozent der Fälle richtig vorher."
+        },
+        "it": {
+          "name": "ProPublica (2016) How We Analyzed the COMPAS Recidivism Algorithm",
+          "description": "Larson, J., Mattu, S., Kirchner, L., Angwin, J. (2016): How We Analyzed the COMPAS Recidivism Algorithm. ProPublica, 23 maggio 2016. Analisi dei punteggi COMPAS degli imputati in attesa di giudizio nella contea di Broward, in Florida, valutati nel 2013 e nel 2014 (7214 imputati nelle tabelle dei tassi di errore); contando i punteggi medi o alti come rischio più elevato, il tasso di falsi positivi della recidiva generale è del 44,85 percento per gli imputati neri e del 23,45 percento per quelli bianchi, il tasso di falsi negativi del 27,99 e del 47,72 percento; il punteggio prevede correttamente la recidiva generale in circa il 61 percento dei casi."
+        },
+        "fr": {
+          "name": "ProPublica (2016) How We Analyzed the COMPAS Recidivism Algorithm",
+          "description": "Larson, J., Mattu, S., Kirchner, L., Angwin, J. (2016): How We Analyzed the COMPAS Recidivism Algorithm. ProPublica, 23 mai 2016. Analyse des scores COMPAS des prévenus en attente de jugement du comté de Broward, en Floride, évalués en 2013 et 2014 (7214 prévenus dans les tableaux des taux d'erreur) ; en comptant les scores moyens ou élevés comme un risque plus élevé, le taux de faux positifs de la récidive générale est de 44,85 pour cent pour les prévenus noirs et de 23,45 pour cent pour les prévenus blancs, le taux de faux négatifs de 27,99 et 47,72 pour cent ; le score prédit correctement la récidive générale dans environ 61 pour cent des cas."
+        },
+        "es": {
+          "name": "ProPublica (2016) How We Analyzed the COMPAS Recidivism Algorithm",
+          "description": "Larson, J., Mattu, S., Kirchner, L., Angwin, J. (2016): How We Analyzed the COMPAS Recidivism Algorithm. ProPublica, 23 de mayo de 2016. Análisis de las puntuaciones COMPAS de acusados en espera de juicio en el condado de Broward, Florida, evaluados en 2013 y 2014 (7214 acusados en las tablas de tasas de error); contando las puntuaciones medias o altas como mayor riesgo, la tasa de falsos positivos de la reincidencia general es del 44,85 por ciento para los acusados negros y del 23,45 por ciento para los blancos, la tasa de falsos negativos del 27,99 y del 47,72 por ciento; la puntuación predice correctamente la reincidencia general en alrededor del 61 por ciento de los casos."
+        },
+        "zh": {
+          "name": "ProPublica (2016) How We Analyzed the COMPAS Recidivism Algorithm",
+          "description": "Larson, J., Mattu, S., Kirchner, L., Angwin, J. (2016): How We Analyzed the COMPAS Recidivism Algorithm. ProPublica, 2016 年 5 月 23 日。对佛罗里达州布劳沃德县在 2013 年和 2014 年接受评分的审前被告的 COMPAS 评分所作的分析（错误率表中有 7214 名被告）；将中等或高分计为较高风险时，一般再犯的假阳性率对黑人被告为 44.85%，对白人被告为 23.45%，假阴性率分别为 27.99% 和 47.72%；该评分在约 61% 的案例中正确预测了一般再犯。"
+        },
+        "ar": {
+          "name": "ProPublica (2016) How We Analyzed the COMPAS Recidivism Algorithm",
+          "description": "Larson, J., Mattu, S., Kirchner, L., Angwin, J. (2016): How We Analyzed the COMPAS Recidivism Algorithm. ProPublica، 23 مايو 2016. تحليل درجات COMPAS للمتهمين قبل المحاكمة في مقاطعة بروارد بولاية فلوريدا، الذين قُيّموا في 2013 و2014 (7214 متهماً في جداول معدلات الخطأ)؛ وعند احتساب الدرجات المتوسطة أو المرتفعة خطراً أعلى، يبلغ معدل الإيجابيات الكاذبة للعودة العامة إلى الإجرام 44.85 في المئة للمتهمين السود و23.45 في المئة للمتهمين البيض، ومعدل السلبيات الكاذبة 27.99 و47.72 في المئة؛ وتتنبأ الدرجة بالعودة العامة إلى الإجرام بشكل صحيح في نحو 61 في المئة من الحالات."
+        }
+      }
     },
     {
       "name": "Autoriteit Persoonsgegevens (2021) fine for the Belastingdienst",
       "description": "The Dutch Data Protection Authority (Autoriteit Persoonsgegevens) fined the Dutch tax administration (Belastingdienst) 2.75 million EUR in December 2021 for the unlawful, discriminatory and therefore improper processing of the (dual) nationality of the applicants for childcare benefits, which was also used as an indicator in the risk classification model that selected the applications for the fraud investigations; as reported by Taxlive on 8 December 2021.",
-      "url": "https://www.taxlive.nl/nl/documenten/nieuws/2-75-miljoen-euro-boete-voor-belastingdienst-om-toeslagenaffaire/"
+      "url": "https://www.taxlive.nl/nl/documenten/nieuws/2-75-miljoen-euro-boete-voor-belastingdienst-om-toeslagenaffaire/",
+      "translations": {
+        "de": {
+          "name": "Autoriteit Persoonsgegevens (2021) Bußgeld für den Belastingdienst",
+          "description": "Die niederländische Datenschutzbehörde (Autoriteit Persoonsgegevens) verhängte im Dezember 2021 gegen die niederländische Steuerverwaltung (Belastingdienst) ein Bußgeld von 2,75 Millionen EUR wegen der rechtswidrigen, diskriminierenden und damit unzulässigen Verarbeitung der (doppelten) Staatsangehörigkeit der Antragsteller von Kinderbetreuungszuschüssen, die auch als Indikator im Risikoklassifizierungsmodell verwendet wurde, das die Anträge für die Betrugsuntersuchungen auswählte; wie Taxlive am 8. Dezember 2021 berichtete."
+        },
+        "it": {
+          "name": "Autoriteit Persoonsgegevens (2021) multa al Belastingdienst",
+          "description": "L'Autorità olandese per la protezione dei dati (Autoriteit Persoonsgegevens) ha inflitto all'amministrazione fiscale olandese (Belastingdienst) una multa di 2,75 milioni di EUR nel dicembre 2021 per il trattamento illecito, discriminatorio e quindi improprio della (doppia) nazionalità dei richiedenti dei sussidi per l'assistenza all'infanzia, usata anche come indicatore nel modello di classificazione del rischio che selezionava le domande per le indagini per frode; come riportato da Taxlive l'8 dicembre 2021."
+        },
+        "fr": {
+          "name": "Autoriteit Persoonsgegevens (2021) amende infligée au Belastingdienst",
+          "description": "L'Autorité néerlandaise de protection des données (Autoriteit Persoonsgegevens) a infligé à l'administration fiscale néerlandaise (Belastingdienst) une amende de 2,75 millions d'EUR en décembre 2021 pour le traitement illicite, discriminatoire et donc inapproprié de la (double) nationalité des demandeurs d'allocations de garde d'enfants, qui était aussi utilisée comme indicateur dans le modèle de classification des risques qui sélectionnait les demandes pour les enquêtes de fraude ; selon Taxlive le 8 décembre 2021."
+        },
+        "es": {
+          "name": "Autoriteit Persoonsgegevens (2021) multa al Belastingdienst",
+          "description": "La Autoridad neerlandesa de Protección de Datos (Autoriteit Persoonsgegevens) multó a la administración tributaria neerlandesa (Belastingdienst) con 2,75 millones de EUR en diciembre de 2021 por el tratamiento ilícito, discriminatorio y, por tanto, indebido de la (doble) nacionalidad de los solicitantes de subsidios para el cuidado infantil, que también se usaba como indicador en el modelo de clasificación de riesgos que seleccionaba las solicitudes para las investigaciones de fraude; según informó Taxlive el 8 de diciembre de 2021."
+        },
+        "zh": {
+          "name": "Autoriteit Persoonsgegevens (2021) 对 Belastingdienst 的罚款",
+          "description": "荷兰数据保护局（Autoriteit Persoonsgegevens）于 2021 年 12 月对荷兰税务管理局（Belastingdienst）处以 275 万 EUR 的罚款，原因是其以违法、歧视性因而不当的方式处理了托儿补贴申请人的（双重）国籍，该国籍还被用作为欺诈调查筛选申请的风险分类模型中的一项指标；据 Taxlive 于 2021 年 12 月 8 日的报道。"
+        },
+        "ar": {
+          "name": "Autoriteit Persoonsgegevens (2021) غرامة على Belastingdienst",
+          "description": "فرضت هيئة حماية البيانات الهولندية (Autoriteit Persoonsgegevens) على الإدارة الضريبية الهولندية (Belastingdienst) غرامة قدرها 2.75 مليون EUR في ديسمبر 2021 بسبب المعالجة غير القانونية والتمييزية وبالتالي غير السليمة للجنسية (المزدوجة) لطالبي إعانات رعاية الأطفال، والتي استُخدمت أيضاً مؤشراً في نموذج تصنيف المخاطر الذي اختار الطلبات لتحقيقات الاحتيال؛ وفقاً لما أورده Taxlive في 8 ديسمبر 2021."
+        }
+      }
     },
     {
       "name": "Chelli et al. (2024)",
       "description": "Chelli, M., Descamps, J., Lavoué, V., Trojani, C., Azar, M., Deckert, M., Raynier, J.-L., Clowez, G., Boileau, P., Ruetsch-Chelli, C. (2024): Hallucination Rates and Reference Accuracy of ChatGPT and Bard for Systematic Reviews: Comparative Analysis. Journal of Medical Internet Research 26, e53164. In 11 systematic reviews on shoulder rotator cuff pathology, a reference counts as hallucinated if two of title, first author and year are wrong; the hallucination rate is 39.6 percent (55/139) for GPT-3.5, 28.6 percent (34/119) for GPT-4 and 91.4 percent (95/104) for Bard.",
       "doi": "10.2196/53164",
-      "url": "https://www.jmir.org/2024/1/e53164/"
+      "url": "https://www.jmir.org/2024/1/e53164/",
+      "translations": {
+        "de": {
+          "name": "Chelli et al. (2024)",
+          "description": "Chelli, M., Descamps, J., Lavoué, V., Trojani, C., Azar, M., Deckert, M., Raynier, J.-L., Clowez, G., Boileau, P., Ruetsch-Chelli, C. (2024): Hallucination Rates and Reference Accuracy of ChatGPT and Bard for Systematic Reviews: Comparative Analysis. Journal of Medical Internet Research 26, e53164. In 11 systematischen Übersichtsarbeiten zur Pathologie der Rotatorenmanschette der Schulter gilt eine Quellenangabe als halluziniert, wenn zwei von Titel, Erstautor und Jahr falsch sind; die Halluzinationsrate beträgt 39,6 Prozent (55/139) für GPT-3.5, 28,6 Prozent (34/119) für GPT-4 und 91,4 Prozent (95/104) für Bard."
+        },
+        "it": {
+          "name": "Chelli et al. (2024)",
+          "description": "Chelli, M., Descamps, J., Lavoué, V., Trojani, C., Azar, M., Deckert, M., Raynier, J.-L., Clowez, G., Boileau, P., Ruetsch-Chelli, C. (2024): Hallucination Rates and Reference Accuracy of ChatGPT and Bard for Systematic Reviews: Comparative Analysis. Journal of Medical Internet Research 26, e53164. In 11 revisioni sistematiche sulla patologia della cuffia dei rotatori della spalla, un riferimento è considerato allucinato se due tra titolo, primo autore e anno sono errati; il tasso di allucinazione è del 39,6 percento (55/139) per GPT-3.5, del 28,6 percento (34/119) per GPT-4 e del 91,4 percento (95/104) per Bard."
+        },
+        "fr": {
+          "name": "Chelli et al. (2024)",
+          "description": "Chelli, M., Descamps, J., Lavoué, V., Trojani, C., Azar, M., Deckert, M., Raynier, J.-L., Clowez, G., Boileau, P., Ruetsch-Chelli, C. (2024): Hallucination Rates and Reference Accuracy of ChatGPT and Bard for Systematic Reviews: Comparative Analysis. Journal of Medical Internet Research 26, e53164. Dans 11 revues systématiques sur la pathologie de la coiffe des rotateurs de l'épaule, une référence est considérée comme hallucinée si deux éléments parmi le titre, le premier auteur et l'année sont faux ; le taux d'hallucination est de 39,6 pour cent (55/139) pour GPT-3.5, de 28,6 pour cent (34/119) pour GPT-4 et de 91,4 pour cent (95/104) pour Bard."
+        },
+        "es": {
+          "name": "Chelli et al. (2024)",
+          "description": "Chelli, M., Descamps, J., Lavoué, V., Trojani, C., Azar, M., Deckert, M., Raynier, J.-L., Clowez, G., Boileau, P., Ruetsch-Chelli, C. (2024): Hallucination Rates and Reference Accuracy of ChatGPT and Bard for Systematic Reviews: Comparative Analysis. Journal of Medical Internet Research 26, e53164. En 11 revisiones sistemáticas sobre la patología del manguito rotador del hombro, una referencia se considera alucinada si dos de título, primer autor y año son incorrectos; la tasa de alucinación es del 39,6 por ciento (55/139) para GPT-3.5, del 28,6 por ciento (34/119) para GPT-4 y del 91,4 por ciento (95/104) para Bard."
+        },
+        "zh": {
+          "name": "Chelli et al. (2024)",
+          "description": "Chelli, M., Descamps, J., Lavoué, V., Trojani, C., Azar, M., Deckert, M., Raynier, J.-L., Clowez, G., Boileau, P., Ruetsch-Chelli, C. (2024): Hallucination Rates and Reference Accuracy of ChatGPT and Bard for Systematic Reviews: Comparative Analysis. Journal of Medical Internet Research 26, e53164。在 11 篇关于肩袖病变的系统综述中，若标题、第一作者和年份中有两项错误，则该参考文献被视为幻觉；GPT-3.5 的幻觉率为 39.6%（55/139），GPT-4 为 28.6%（34/119），Bard 为 91.4%（95/104）。"
+        },
+        "ar": {
+          "name": "Chelli et al. (2024)",
+          "description": "Chelli, M., Descamps, J., Lavoué, V., Trojani, C., Azar, M., Deckert, M., Raynier, J.-L., Clowez, G., Boileau, P., Ruetsch-Chelli, C. (2024): Hallucination Rates and Reference Accuracy of ChatGPT and Bard for Systematic Reviews: Comparative Analysis. Journal of Medical Internet Research 26, e53164. في 11 مراجعة منهجية حول أمراض الكفة المدورة للكتف، يُعدّ المرجع مُهلوَساً إذا كان اثنان من العنوان والمؤلف الأول والسنة خاطئين؛ ويبلغ معدل الهلوسة 39.6 في المئة (55/139) لـ GPT-3.5 و28.6 في المئة (34/119) لـ GPT-4 و91.4 في المئة (95/104) لـ Bard."
+        }
+      }
     },
     {
       "name": "Dahl et al. (2024) Large Legal Fictions",
       "description": "Dahl, M., Magesh, V., Suzgun, M., Ho, D. E. (2024): Large Legal Fictions: Profiling Legal Hallucinations in Large Language Models. Journal of Legal Analysis 16(1), 64-93. On legal queries about US court cases, the public-facing large language models hallucinate between 58 percent of the time with ChatGPT 4 and 88 percent with Llama 2.",
       "doi": "10.1093/jla/laae003",
-      "url": "https://arxiv.org/abs/2401.01301"
+      "url": "https://arxiv.org/abs/2401.01301",
+      "translations": {
+        "de": {
+          "name": "Dahl et al. (2024) Large Legal Fictions",
+          "description": "Dahl, M., Magesh, V., Suzgun, M., Ho, D. E. (2024): Large Legal Fictions: Profiling Legal Hallucinations in Large Language Models. Journal of Legal Analysis 16(1), 64-93. Bei juristischen Anfragen zu US-Gerichtsfällen halluzinieren die öffentlich zugänglichen großen Sprachmodelle zwischen 58 Prozent der Zeit bei ChatGPT 4 und 88 Prozent bei Llama 2."
+        },
+        "it": {
+          "name": "Dahl et al. (2024) Large Legal Fictions",
+          "description": "Dahl, M., Magesh, V., Suzgun, M., Ho, D. E. (2024): Large Legal Fictions: Profiling Legal Hallucinations in Large Language Models. Journal of Legal Analysis 16(1), 64-93. Su domande giuridiche relative a casi giudiziari statunitensi, i modelli linguistici di grandi dimensioni accessibili al pubblico producono allucinazioni tra il 58 percento delle volte con ChatGPT 4 e l'88 percento con Llama 2."
+        },
+        "fr": {
+          "name": "Dahl et al. (2024) Large Legal Fictions",
+          "description": "Dahl, M., Magesh, V., Suzgun, M., Ho, D. E. (2024): Large Legal Fictions: Profiling Legal Hallucinations in Large Language Models. Journal of Legal Analysis 16(1), 64-93. Sur des requêtes juridiques portant sur des affaires judiciaires américaines, les grands modèles de langage accessibles au public hallucinent entre 58 pour cent du temps avec ChatGPT 4 et 88 pour cent avec Llama 2."
+        },
+        "es": {
+          "name": "Dahl et al. (2024) Large Legal Fictions",
+          "description": "Dahl, M., Magesh, V., Suzgun, M., Ho, D. E. (2024): Large Legal Fictions: Profiling Legal Hallucinations in Large Language Models. Journal of Legal Analysis 16(1), 64-93. En consultas jurídicas sobre casos judiciales de los Estados Unidos, los grandes modelos de lenguaje accesibles al público alucinan entre el 58 por ciento de las veces con ChatGPT 4 y el 88 por ciento con Llama 2."
+        },
+        "zh": {
+          "name": "Dahl et al. (2024) Large Legal Fictions",
+          "description": "Dahl, M., Magesh, V., Suzgun, M., Ho, D. E. (2024): Large Legal Fictions: Profiling Legal Hallucinations in Large Language Models. Journal of Legal Analysis 16(1), 64-93。在有关美国法院案例的法律查询中，面向公众的大语言模型产生幻觉的比例介于 ChatGPT 4 的 58% 与 Llama 2 的 88% 之间。"
+        },
+        "ar": {
+          "name": "Dahl et al. (2024) Large Legal Fictions",
+          "description": "Dahl, M., Magesh, V., Suzgun, M., Ho, D. E. (2024): Large Legal Fictions: Profiling Legal Hallucinations in Large Language Models. Journal of Legal Analysis 16(1), 64-93. في الاستفسارات القانونية حول قضايا المحاكم الأمريكية، تهلوس النماذج اللغوية الكبيرة المتاحة للجمهور بنسبة تتراوح بين 58 في المئة من الوقت مع ChatGPT 4 و88 في المئة مع Llama 2."
+        }
+      }
     },
     {
       "name": "Wong et al. (2021) Epic Sepsis Model",
       "description": "Wong, A., Otles, E., Donnelly, J. P., Krumm, A., McCullough, J., DeTroyer-Cooley, O., Pestrue, J., Phillips, M., Konye, J., Penoza, C., Ghous, M., Singh, K. (2021): External Validation of a Widely Implemented Proprietary Sepsis Prediction Model in Hospitalized Patients. JAMA Internal Medicine 181(8), 1065-1070. At Michigan Medicine with 38455 hospitalizations of 27697 patients from 6 December 2018 to 20 October 2019, sepsis occurred in 2552 patients; the Epic Sepsis Model has an area under the curve of 0.63, did not identify 1709 patients with sepsis (67 percent) and generated alerts for 6971 of all 38455 hospitalized patients (18 percent).",
       "doi": "10.1001/jamainternmed.2021.2626",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/34152373/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34152373/",
+      "translations": {
+        "de": {
+          "name": "Wong et al. (2021) Epic Sepsis Model",
+          "description": "Wong, A., Otles, E., Donnelly, J. P., Krumm, A., McCullough, J., DeTroyer-Cooley, O., Pestrue, J., Phillips, M., Konye, J., Penoza, C., Ghous, M., Singh, K. (2021): External Validation of a Widely Implemented Proprietary Sepsis Prediction Model in Hospitalized Patients. JAMA Internal Medicine 181(8), 1065-1070. Bei Michigan Medicine trat bei 38.455 Hospitalisierungen von 27.697 Patienten vom 6. Dezember 2018 bis 20. Oktober 2019 bei 2552 Patienten eine Sepsis auf; das Epic Sepsis Model hat eine Fläche unter der Kurve von 0,63, erkannte 1709 Patienten mit Sepsis nicht (67 Prozent) und erzeugte Alarme für 6971 aller 38.455 hospitalisierten Patienten (18 Prozent)."
+        },
+        "it": {
+          "name": "Wong et al. (2021) Epic Sepsis Model",
+          "description": "Wong, A., Otles, E., Donnelly, J. P., Krumm, A., McCullough, J., DeTroyer-Cooley, O., Pestrue, J., Phillips, M., Konye, J., Penoza, C., Ghous, M., Singh, K. (2021): External Validation of a Widely Implemented Proprietary Sepsis Prediction Model in Hospitalized Patients. JAMA Internal Medicine 181(8), 1065-1070. Presso Michigan Medicine, con 38.455 ricoveri di 27.697 pazienti dal 6 dicembre 2018 al 20 ottobre 2019, la sepsi si è verificata in 2552 pazienti; l'Epic Sepsis Model ha un'area sotto la curva di 0,63, non ha identificato 1709 pazienti con sepsi (67 percento) e ha generato allarmi per 6971 di tutti i 38.455 pazienti ricoverati (18 percento)."
+        },
+        "fr": {
+          "name": "Wong et al. (2021) Epic Sepsis Model",
+          "description": "Wong, A., Otles, E., Donnelly, J. P., Krumm, A., McCullough, J., DeTroyer-Cooley, O., Pestrue, J., Phillips, M., Konye, J., Penoza, C., Ghous, M., Singh, K. (2021): External Validation of a Widely Implemented Proprietary Sepsis Prediction Model in Hospitalized Patients. JAMA Internal Medicine 181(8), 1065-1070. À Michigan Medicine, avec 38 455 hospitalisations de 27 697 patients du 6 décembre 2018 au 20 octobre 2019, un sepsis est survenu chez 2552 patients ; l'Epic Sepsis Model a une aire sous la courbe de 0,63, n'a pas identifié 1709 patients atteints de sepsis (67 pour cent) et a généré des alertes pour 6971 des 38 455 patients hospitalisés (18 pour cent)."
+        },
+        "es": {
+          "name": "Wong et al. (2021) Epic Sepsis Model",
+          "description": "Wong, A., Otles, E., Donnelly, J. P., Krumm, A., McCullough, J., DeTroyer-Cooley, O., Pestrue, J., Phillips, M., Konye, J., Penoza, C., Ghous, M., Singh, K. (2021): External Validation of a Widely Implemented Proprietary Sepsis Prediction Model in Hospitalized Patients. JAMA Internal Medicine 181(8), 1065-1070. En Michigan Medicine, con 38 455 hospitalizaciones de 27 697 pacientes del 6 de diciembre de 2018 al 20 de octubre de 2019, se produjo sepsis en 2552 pacientes; el Epic Sepsis Model tiene un área bajo la curva de 0,63, no identificó a 1709 pacientes con sepsis (67 por ciento) y generó alertas para 6971 de los 38 455 pacientes hospitalizados (18 por ciento)."
+        },
+        "zh": {
+          "name": "Wong et al. (2021) Epic Sepsis Model",
+          "description": "Wong, A., Otles, E., Donnelly, J. P., Krumm, A., McCullough, J., DeTroyer-Cooley, O., Pestrue, J., Phillips, M., Konye, J., Penoza, C., Ghous, M., Singh, K. (2021): External Validation of a Widely Implemented Proprietary Sepsis Prediction Model in Hospitalized Patients. JAMA Internal Medicine 181(8), 1065-1070。在 Michigan Medicine，2018 年 12 月 6 日至 2019 年 10 月 20 日期间 27,697 名患者共住院 38,455 次，其中 2552 名患者发生脓毒症；Epic Sepsis Model 的曲线下面积为 0.63，未能识别 1709 名脓毒症患者（67%），并对全部 38,455 名住院患者中的 6971 名发出了警报（18%）。"
+        },
+        "ar": {
+          "name": "Wong et al. (2021) Epic Sepsis Model",
+          "description": "Wong, A., Otles, E., Donnelly, J. P., Krumm, A., McCullough, J., DeTroyer-Cooley, O., Pestrue, J., Phillips, M., Konye, J., Penoza, C., Ghous, M., Singh, K. (2021): External Validation of a Widely Implemented Proprietary Sepsis Prediction Model in Hospitalized Patients. JAMA Internal Medicine 181(8), 1065-1070. في Michigan Medicine، ومع 38,455 حالة دخول إلى المستشفى لـ 27,697 مريضاً من 6 ديسمبر 2018 إلى 20 أكتوبر 2019، أصيب 2552 مريضاً بالإنتان؛ وتبلغ المساحة تحت المنحنى لنموذج Epic Sepsis Model ما قدره 0.63، ولم يتعرف على 1709 مرضى مصابين بالإنتان (67 في المئة)، وأصدر تنبيهات لـ 6971 من أصل 38,455 مريضاً في المستشفى (18 في المئة)."
+        }
+      }
     },
     {
       "name": "Stanford AI Index 2026 Responsible AI",
       "description": "Stanford Institute for Human-Centered Artificial Intelligence (2026): The AI Index 2026 Annual Report, chapter 3 Responsible AI. Based on the AI Incident Database (AIID), the number of reported AI incidents rose to 362 in 2025 from 233 in 2024, while it stayed under 100 per year until 2022; the database relies on human editors and its coverage is skewed toward English-language media and high-visibility incidents.",
-      "url": "https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_3_responsible_ai.pdf"
+      "url": "https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_3_responsible_ai.pdf",
+      "translations": {
+        "de": {
+          "name": "Stanford AI Index 2026 Responsible AI",
+          "description": "Stanford Institute for Human-Centered Artificial Intelligence (2026): The AI Index 2026 Annual Report, Kapitel 3 Responsible AI. Laut der AI Incident Database (AIID) stieg die Zahl der gemeldeten KI-Vorfälle von 233 im Jahr 2024 auf 362 im Jahr 2025, während sie bis 2022 unter 100 pro Jahr blieb; die Datenbank stützt sich auf menschliche Redakteure, und ihre Abdeckung ist zugunsten englischsprachiger Medien und viel beachteter Vorfälle verzerrt."
+        },
+        "it": {
+          "name": "Stanford AI Index 2026 Responsible AI",
+          "description": "Stanford Institute for Human-Centered Artificial Intelligence (2026): The AI Index 2026 Annual Report, capitolo 3 Responsible AI. Sulla base dell'AI Incident Database (AIID), il numero di incidenti di IA segnalati è salito a 362 nel 2025 da 233 nel 2024, mentre fino al 2022 era rimasto sotto i 100 all'anno; la banca dati si basa su redattori umani e la sua copertura è sbilanciata verso i media in lingua inglese e gli incidenti di grande visibilità."
+        },
+        "fr": {
+          "name": "Stanford AI Index 2026 Responsible AI",
+          "description": "Stanford Institute for Human-Centered Artificial Intelligence (2026): The AI Index 2026 Annual Report, chapitre 3 Responsible AI. Selon l'AI Incident Database (AIID), le nombre d'incidents d'IA signalés est passé de 233 en 2024 à 362 en 2025, alors qu'il était resté sous 100 par an jusqu'en 2022 ; la base de données repose sur des éditeurs humains et sa couverture est biaisée en faveur des médias anglophones et des incidents très médiatisés."
+        },
+        "es": {
+          "name": "Stanford AI Index 2026 Responsible AI",
+          "description": "Stanford Institute for Human-Centered Artificial Intelligence (2026): The AI Index 2026 Annual Report, capítulo 3 Responsible AI. Según la AI Incident Database (AIID), el número de incidentes de IA notificados aumentó a 362 en 2025 desde 233 en 2024, mientras que se mantuvo por debajo de 100 al año hasta 2022; la base de datos depende de editores humanos y su cobertura está sesgada hacia los medios en inglés y los incidentes de gran visibilidad."
+        },
+        "zh": {
+          "name": "Stanford AI Index 2026 Responsible AI",
+          "description": "Stanford Institute for Human-Centered Artificial Intelligence (2026): The AI Index 2026 Annual Report，第 3 章 Responsible AI。根据 AI Incident Database（AIID），报告的人工智能事件数量从 2024 年的 233 起上升到 2025 年的 362 起，而在 2022 年之前每年都低于 100 起；该数据库依赖人工编辑，其覆盖范围偏向英语媒体和高关注度事件。"
+        },
+        "ar": {
+          "name": "Stanford AI Index 2026 Responsible AI",
+          "description": "Stanford Institute for Human-Centered Artificial Intelligence (2026): The AI Index 2026 Annual Report، الفصل 3 Responsible AI. استناداً إلى AI Incident Database (AIID)، ارتفع عدد حوادث الذكاء الاصطناعي المُبلَّغ عنها إلى 362 في 2025 من 233 في 2024، بينما ظل دون 100 سنوياً حتى 2022؛ وتعتمد قاعدة البيانات على محررين بشريين وتميل تغطيتها نحو وسائل الإعلام الناطقة بالإنجليزية والحوادث البارزة."
+        }
+      }
     },
     {
       "name": "Gillespie et al. (2025) Trust, attitudes and use of AI",
       "description": "Gillespie, N., Lockey, S., Ward, T., Macdade, A., Hassed, G. (2025): Trust, attitudes and use of artificial intelligence: A global study 2025. The University of Melbourne and KPMG. Survey of 48340 people in 47 countries from November 2024 to mid-January 2025; 56 percent of the employees report that they have made mistakes in their work due to AI, 66 percent have relied on AI output without evaluating the information it provides.",
       "doi": "10.26188/28822919",
-      "url": "https://figshare.unimelb.edu.au/articles/report/Trust_attitudes_and_use_of_artificial_intelligence_A_global_study_2025/28822919"
+      "url": "https://figshare.unimelb.edu.au/articles/report/Trust_attitudes_and_use_of_artificial_intelligence_A_global_study_2025/28822919",
+      "translations": {
+        "de": {
+          "name": "Gillespie et al. (2025) Trust, attitudes and use of AI",
+          "description": "Gillespie, N., Lockey, S., Ward, T., Macdade, A., Hassed, G. (2025): Trust, attitudes and use of artificial intelligence: A global study 2025. The University of Melbourne und KPMG. Umfrage unter 48.340 Personen in 47 Ländern von November 2024 bis Mitte Januar 2025; 56 Prozent der Mitarbeiter geben an, dass sie bei ihrer Arbeit wegen KI Fehler gemacht haben, 66 Prozent haben sich auf KI-Ausgaben verlassen, ohne die darin enthaltenen Informationen zu bewerten."
+        },
+        "it": {
+          "name": "Gillespie et al. (2025) Trust, attitudes and use of AI",
+          "description": "Gillespie, N., Lockey, S., Ward, T., Macdade, A., Hassed, G. (2025): Trust, attitudes and use of artificial intelligence: A global study 2025. The University of Melbourne e KPMG. Indagine su 48.340 persone in 47 paesi da novembre 2024 a metà gennaio 2025; il 56 percento dei dipendenti riferisce di aver commesso errori nel proprio lavoro a causa dell'IA, il 66 percento si è affidato all'output dell'IA senza valutare le informazioni che fornisce."
+        },
+        "fr": {
+          "name": "Gillespie et al. (2025) Trust, attitudes and use of AI",
+          "description": "Gillespie, N., Lockey, S., Ward, T., Macdade, A., Hassed, G. (2025): Trust, attitudes and use of artificial intelligence: A global study 2025. The University of Melbourne et KPMG. Enquête auprès de 48 340 personnes dans 47 pays de novembre 2024 à mi-janvier 2025 ; 56 pour cent des employés déclarent avoir commis des erreurs dans leur travail à cause de l'IA, 66 pour cent se sont fiés à des résultats de l'IA sans évaluer les informations qu'ils fournissent."
+        },
+        "es": {
+          "name": "Gillespie et al. (2025) Trust, attitudes and use of AI",
+          "description": "Gillespie, N., Lockey, S., Ward, T., Macdade, A., Hassed, G. (2025): Trust, attitudes and use of artificial intelligence: A global study 2025. The University of Melbourne y KPMG. Encuesta a 48 340 personas en 47 países de noviembre de 2024 a mediados de enero de 2025; el 56 por ciento de los empleados declara haber cometido errores en su trabajo debido a la IA, el 66 por ciento ha confiado en resultados de la IA sin evaluar la información que proporcionan."
+        },
+        "zh": {
+          "name": "Gillespie et al. (2025) Trust, attitudes and use of AI",
+          "description": "Gillespie, N., Lockey, S., Ward, T., Macdade, A., Hassed, G. (2025): Trust, attitudes and use of artificial intelligence: A global study 2025. The University of Melbourne 和 KPMG。2024 年 11 月至 2025 年 1 月中旬对 47 个国家 48,340 人进行的调查；56% 的员工表示曾因人工智能而在工作中犯错，66% 曾在未评估人工智能输出所提供信息的情况下依赖该输出。"
+        },
+        "ar": {
+          "name": "Gillespie et al. (2025) Trust, attitudes and use of AI",
+          "description": "Gillespie, N., Lockey, S., Ward, T., Macdade, A., Hassed, G. (2025): Trust, attitudes and use of artificial intelligence: A global study 2025. The University of Melbourne وKPMG. استطلاع شمل 48,340 شخصاً في 47 دولة من نوفمبر 2024 إلى منتصف يناير 2025؛ أفاد 56 في المئة من الموظفين بأنهم ارتكبوا أخطاء في عملهم بسبب الذكاء الاصطناعي، و66 في المئة اعتمدوا على مخرجات الذكاء الاصطناعي دون تقييم المعلومات التي تقدمها."
+        }
+      }
     },
     {
       "name": "European Commission (2021) AI Act impact assessment SWD(2021) 85",
       "description": "European Commission (2021): Executive summary of the impact assessment report accompanying the proposal for a regulation laying down harmonised rules on artificial intelligence (Artificial Intelligence Act), SWD(2021) 85 final. The total aggregate cost of compliance is estimated between 100 million EUR and 500 million EUR by 2025, corresponding to up to 4-5 percent of the investment in high-risk AI (estimated at 5 to 15 percent of all AI applications); the verification costs could amount to another 2-5 percent of the investment in high-risk AI.",
-      "url": "https://data.consilium.europa.eu/doc/document/ST-8115-2021-ADD-4/en/pdf"
+      "url": "https://data.consilium.europa.eu/doc/document/ST-8115-2021-ADD-4/en/pdf",
+      "translations": {
+        "de": {
+          "name": "European Commission (2021) AI Act impact assessment SWD(2021) 85",
+          "description": "Europäische Kommission (2021): Zusammenfassung des Berichts über die Folgenabschätzung zum Vorschlag für eine Verordnung zur Festlegung harmonisierter Vorschriften für künstliche Intelligenz (Gesetz über künstliche Intelligenz), SWD(2021) 85 final. Die gesamten aggregierten Compliance-Kosten werden bis 2025 auf 100 Millionen EUR bis 500 Millionen EUR geschätzt, was bis zu 4-5 Prozent der Investitionen in Hochrisiko-KI entspricht (geschätzt auf 5 bis 15 Prozent aller KI-Anwendungen); die Überprüfungskosten könnten weitere 2-5 Prozent der Investitionen in Hochrisiko-KI ausmachen."
+        },
+        "it": {
+          "name": "European Commission (2021) AI Act impact assessment SWD(2021) 85",
+          "description": "Commissione europea (2021): Sintesi della relazione sulla valutazione d'impatto che accompagna la proposta di regolamento che stabilisce regole armonizzate sull'intelligenza artificiale (legge sull'intelligenza artificiale), SWD(2021) 85 final. Il costo aggregato totale di conformità è stimato tra 100 milioni di EUR e 500 milioni di EUR entro il 2025, pari fino al 4-5 percento dell'investimento nell'IA ad alto rischio (stimata tra il 5 e il 15 percento di tutte le applicazioni di IA); i costi di verifica potrebbero ammontare a un ulteriore 2-5 percento dell'investimento nell'IA ad alto rischio."
+        },
+        "fr": {
+          "name": "European Commission (2021) AI Act impact assessment SWD(2021) 85",
+          "description": "Commission européenne (2021) : résumé du rapport d'analyse d'impact accompagnant la proposition de règlement établissant des règles harmonisées concernant l'intelligence artificielle (législation sur l'intelligence artificielle), SWD(2021) 85 final. Le coût total agrégé de la conformité est estimé entre 100 millions d'EUR et 500 millions d'EUR d'ici 2025, soit jusqu'à 4-5 pour cent de l'investissement dans l'IA à haut risque (estimée à 5 à 15 pour cent de toutes les applications d'IA) ; les coûts de vérification pourraient représenter encore 2-5 pour cent de l'investissement dans l'IA à haut risque."
+        },
+        "es": {
+          "name": "European Commission (2021) AI Act impact assessment SWD(2021) 85",
+          "description": "Comisión Europea (2021): resumen del informe de evaluación de impacto que acompaña a la propuesta de reglamento por el que se establecen normas armonizadas en materia de inteligencia artificial (Ley de Inteligencia Artificial), SWD(2021) 85 final. El coste total agregado del cumplimiento se estima entre 100 millones de EUR y 500 millones de EUR para 2025, lo que corresponde a hasta un 4-5 por ciento de la inversión en IA de alto riesgo (estimada en un 5 a 15 por ciento de todas las aplicaciones de IA); los costes de verificación podrían suponer otro 2-5 por ciento de la inversión en IA de alto riesgo."
+        },
+        "zh": {
+          "name": "European Commission (2021) AI Act impact assessment SWD(2021) 85",
+          "description": "欧盟委员会（2021）：关于制定人工智能统一规则的条例提案（《人工智能法》）所附影响评估报告的执行摘要，SWD(2021) 85 final。到 2025 年，合规的总成本估计在 1 亿 EUR 至 5 亿 EUR 之间，相当于高风险人工智能投资的最多 4-5%（高风险人工智能估计占所有人工智能应用的 5% 至 15%）；核查成本可能再占高风险人工智能投资的 2-5%。"
+        },
+        "ar": {
+          "name": "European Commission (2021) AI Act impact assessment SWD(2021) 85",
+          "description": "المفوضية الأوروبية (2021): الملخص التنفيذي لتقرير تقييم الأثر المرافق لمقترح لائحة تضع قواعد منسقة بشأن الذكاء الاصطناعي (قانون الذكاء الاصطناعي)، SWD(2021) 85 final. تُقدَّر التكلفة الإجمالية الكلية للامتثال بما بين 100 مليون EUR و500 مليون EUR بحلول 2025، أي ما يصل إلى 4-5 في المئة من الاستثمار في الذكاء الاصطناعي عالي المخاطر (المقدَّر بـ 5 إلى 15 في المئة من جميع تطبيقات الذكاء الاصطناعي)؛ وقد تبلغ تكاليف التدقيق 2-5 في المئة إضافية من الاستثمار في الذكاء الاصطناعي عالي المخاطر."
+        }
+      }
     },
     {
       "name": "UHT (2026) 22e Voortgangsrapportage Hersteloperatie Toeslagen",
       "description": "Dutch Ministry of Finance (2026): Voortgangsrapportage hersteloperatie toeslagen september-december 2025 (22e VGR), 11 February 2026. Until 31 December 2025, 43753 parents were recognised as victims of the childcare benefits scandal by the Uitvoeringsorganisatie Herstel Toeslagen (UHT), out of 69577 registrations; a recognised parent received at least 30000 EUR and on average about 40400 EUR; the budget processed and reserved for the recovery operation from 2020 to 2028 is 11287 million EUR after the second supplementary budget 2025.",
-      "url": "https://zoek.officielebekendmakingen.nl/blg-1236688.pdf"
+      "url": "https://zoek.officielebekendmakingen.nl/blg-1236688.pdf",
+      "translations": {
+        "de": {
+          "name": "UHT (2026) 22e Voortgangsrapportage Hersteloperatie Toeslagen",
+          "description": "Niederländisches Finanzministerium (2026): Voortgangsrapportage hersteloperatie toeslagen september-december 2025 (22e VGR), 11. Februar 2026. Bis zum 31. Dezember 2025 wurden 43.753 Eltern von der Uitvoeringsorganisatie Herstel Toeslagen (UHT) als Opfer des Skandals um Kinderbetreuungszuschüsse anerkannt, von 69.577 Anmeldungen; ein anerkannter Elternteil erhielt mindestens 30.000 EUR und im Durchschnitt etwa 40.400 EUR; das für die Wiedergutmachung von 2020 bis 2028 verbuchte und reservierte Budget beträgt nach dem zweiten Nachtragshaushalt 2025 11.287 Millionen EUR."
+        },
+        "it": {
+          "name": "UHT (2026) 22e Voortgangsrapportage Hersteloperatie Toeslagen",
+          "description": "Ministero delle Finanze olandese (2026): Voortgangsrapportage hersteloperatie toeslagen september-december 2025 (22e VGR), 11 febbraio 2026. Fino al 31 dicembre 2025, 43.753 genitori sono stati riconosciuti come vittime dello scandalo dei sussidi per l'assistenza all'infanzia dalla Uitvoeringsorganisatie Herstel Toeslagen (UHT), su 69.577 registrazioni; un genitore riconosciuto ha ricevuto almeno 30.000 EUR e in media circa 40.400 EUR; il budget contabilizzato e accantonato per l'operazione di riparazione dal 2020 al 2028 è di 11.287 milioni di EUR dopo il secondo bilancio suppletivo 2025."
+        },
+        "fr": {
+          "name": "UHT (2026) 22e Voortgangsrapportage Hersteloperatie Toeslagen",
+          "description": "Ministère néerlandais des Finances (2026) : Voortgangsrapportage hersteloperatie toeslagen september-december 2025 (22e VGR), 11 février 2026. Jusqu'au 31 décembre 2025, 43 753 parents ont été reconnus comme victimes du scandale des allocations de garde d'enfants par l'Uitvoeringsorganisatie Herstel Toeslagen (UHT), sur 69 577 signalements ; un parent reconnu a reçu au moins 30 000 EUR et en moyenne environ 40 400 EUR ; le budget comptabilisé et réservé pour l'opération de réparation de 2020 à 2028 est de 11 287 millions d'EUR après le deuxième budget rectificatif 2025."
+        },
+        "es": {
+          "name": "UHT (2026) 22e Voortgangsrapportage Hersteloperatie Toeslagen",
+          "description": "Ministerio de Finanzas de los Países Bajos (2026): Voortgangsrapportage hersteloperatie toeslagen september-december 2025 (22e VGR), 11 de febrero de 2026. Hasta el 31 de diciembre de 2025, 43 753 progenitores fueron reconocidos como víctimas del escándalo de los subsidios para el cuidado infantil por la Uitvoeringsorganisatie Herstel Toeslagen (UHT), de 69 577 inscripciones; un progenitor reconocido recibió al menos 30 000 EUR y de media unos 40 400 EUR; el presupuesto contabilizado y reservado para la operación de reparación de 2020 a 2028 es de 11 287 millones de EUR tras el segundo presupuesto suplementario de 2025."
+        },
+        "zh": {
+          "name": "UHT (2026) 22e Voortgangsrapportage Hersteloperatie Toeslagen",
+          "description": "荷兰财政部（2026）：Voortgangsrapportage hersteloperatie toeslagen september-december 2025 (22e VGR)，2026 年 2 月 11 日。截至 2025 年 12 月 31 日，在 69,577 份登记中，有 43,753 名家长被 Uitvoeringsorganisatie Herstel Toeslagen（UHT）认定为托儿补贴丑闻的受害者；获认定的家长至少获得 30,000 EUR，平均约 40,400 EUR；在 2025 年第二次补充预算之后，2020 年至 2028 年用于恢复行动的已列支和预留预算为 11,287 百万 EUR。"
+        },
+        "ar": {
+          "name": "UHT (2026) 22e Voortgangsrapportage Hersteloperatie Toeslagen",
+          "description": "وزارة المالية الهولندية (2026): Voortgangsrapportage hersteloperatie toeslagen september-december 2025 (22e VGR)، 11 فبراير 2026. حتى 31 ديسمبر 2025، اعترفت Uitvoeringsorganisatie Herstel Toeslagen (UHT) بـ 43,753 من الآباء والأمهات ضحايا لفضيحة إعانات رعاية الأطفال، من أصل 69,577 تسجيلاً؛ وحصل الوالد المعترف به على 30,000 EUR على الأقل وعلى نحو 40,400 EUR في المتوسط؛ وتبلغ الميزانية المقيَّدة والمحجوزة لعملية التعويض من 2020 إلى 2028 ما قدره 11,287 مليون EUR بعد الميزانية التكميلية الثانية لعام 2025."
+        }
+      }
     }
   ],
   "values": [

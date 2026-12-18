@@ -124,6 +124,22 @@ class test_languages
         return $lan;
     }
 
+    /**
+     * @return language Hindi without description like the row of the database, which the view of all languages
+     *                  lists, but the language menu not, because nothing is translated into it yet
+     */
+    function extra(): language
+    {
+        $lan = new language(
+            languages::EXTRA,
+            languages::EXTRA_NAME,
+            null,
+            languages::EXTRA_ID
+        );
+        $lan->local_name = languages::EXTRA_LOCAL_NAME;
+        return $lan;
+    }
+
     function language_list(): language_list
     {
         $lst = new language_list();
@@ -133,6 +149,45 @@ class test_languages
         $lst->add($this->language_often());
         $lst->add($this->language_long_char());
         $lst->add($this->language_reverse());
+        return $lst;
+    }
+
+    /**
+     * @return language_list Spanish without and French with an empty name in the language, as a database may have them
+     */
+    function list_without_local_name(): language_list
+    {
+        $often = $this->language_often();
+        $often->local_name = null;
+        $nice = $this->language_nice();
+        $nice->local_name = '';
+        $lst = new language_list();
+        $lst->add($often);
+        $lst->add($nice);
+        return $lst;
+    }
+
+    /**
+     * @return language_list German before English, so not in the order of the database id
+     */
+    function list_reversed(): language_list
+    {
+        $lst = new language_list();
+        $lst->add($this->language_translate());
+        $lst->add($this->language());
+        return $lst;
+    }
+
+    /**
+     * @return language_list English and German of the language menu and Hindi, which only the view of all languages
+     *                       lists
+     */
+    function list_with_extra(): language_list
+    {
+        $lst = new language_list();
+        $lst->add($this->language());
+        $lst->add($this->language_translate());
+        $lst->add($this->extra());
         return $lst;
     }
 

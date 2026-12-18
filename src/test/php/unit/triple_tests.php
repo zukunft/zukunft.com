@@ -25,6 +25,7 @@ include_once test_paths::CONST . 'word_names.php';
 include_once test_paths::CREATE . 'test_phrases.php';
 include_once test_paths::CREATE . 'test_users.php';
 
+use Zukunft\ZukunftCom\main\php\cfg\db\sql;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
@@ -45,6 +46,7 @@ use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\triple_fields;
 use Zukunft\ZukunftCom\main\php\shared\const\impacts;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
+use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\enum\table_orders;
@@ -69,6 +71,8 @@ class triple_tests
     // the levels of the nested triple of the fill test: 2^8 fills take milliseconds, but the 4^8
     // fills of a fill that repeats the from and to fill on each level exceed the time limit
     const int FILL_DEPTH = 8;
+    // the database returns the empty from phrase of a unit triple such as "m/s" as the string 0
+    const string DB_NO_PHRASE = '0';
 
     function run(test_cleanup $t): void
     {
@@ -131,6 +135,17 @@ class triple_tests
         $t->assert($test_name, $qp_def->sql, $qp->sql);
         $test_name = '... with the name of today';
         $t->assert($test_name, $qp_def->name, $qp->name);
+        // the default name is NULL and not FALSE for a row without user row, which would run the sub-select of the
+        // translations for every row of the table (docs/llm/log/2026-12-09_language_L4d.md, follow-up 3)
+        $test_name = 'a name in a language reads the translations of a default name only for a row with that name';
+        $sc_lan->reset(sql_db::POSTGRES);
+        $qp = $trp->load_sql_by_name($sc_lan, triple_names::PI);
+        $t->assert_text_contains($test_name, $qp->sql, sql::IS_TRUE . ' ' . sql::AND . ' ' . sql::NOT_EXISTS);
+        // negative: the default language has no translations to read
+        $test_name = '... but a name in the default language reads no translations';
+        $sc_def->reset(sql_db::POSTGRES);
+        $qp_def = $trp->load_sql_by_name($sc_def, triple_names::PI);
+        $t->assert_text_not_contains($test_name, $qp_def->sql, sql::NOT_EXISTS);
 
         $t->subheader($ts . 'sql read standard and user changes by id');
         $trp = new triple($t->usr1);
@@ -340,6 +355,24 @@ class triple_tests
         $trp = new triple($t->usr1);
         $trp->row_mapper_sandbox($db_row, $msg);
         $t->assert($test_name, $trp->get_view_id(), 0);
+        $msg->reset();
+
+        $t->subheader($ts . 'unit triple on load');
+
+        // the empty from phrase is no zero phrase id, which would be written to the system log as a warning
+        $test_name = 'a unit triple without from phrase is loaded with its to phrase';
+        $db_row = [
+            triple_fields::FLD_ID => triple_names::M_PER_S_ID,
+            triple_fields::FLD_FROM => self::DB_NO_PHRASE,
+            triple_fields::FLD_TO => words::SECOND_ID
+        ];
+        $trp = new triple($t->usr1);
+        $trp->row_mapper_sandbox($db_row, $msg);
+        $to_id = $trp->to_id();
+        $t->assert($test_name, $to_id, words::SECOND_ID);
+        $test_name = '... but its from phrase stays empty';
+        $from_id = $trp->from_id();
+        $t->assert($test_name, $from_id, 0);
         $msg->reset();
 
         $t->subheader($ts . 'reverse check');

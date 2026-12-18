@@ -163,6 +163,9 @@ class base_ui_tests
     const string START_PAGE_SEARCH_DE = 'Suchen';
     const string START_PAGE_LOGIN = 'login';
     const string START_PAGE_LOGIN_DE = 'Anmelden';
+    // the title of the world icon of the start page, which has no text, e.g. title_language_select of de.yaml
+    const string START_PAGE_LANGUAGES = 'Select language';
+    const string START_PAGE_LANGUAGES_DE = 'Sprache auswählen';
     const string START_PAGE_LICENCE = 'Licence unless otherwise stated and the';
     // the home page that the logo links to as config.yaml sets it and a url with a script that must not be linked
     const string LOGO_URL_START_PAGE = '/index.html';
@@ -467,8 +470,8 @@ class base_ui_tests
             . url_var::DISPLAY_LIST_ORDER_SUB . '=' . $sub_order);
 
         // how much of a list is shown is a render mode, so it is a control var: else the "... more"
-        // link of a page without an object (e.g. view.php?m=1&dls=20) would look like a form submit
-        // and the mapping of the page object would report the missing id (see frontend::url_object_values)
+        // link of an object page (e.g. view.php?m=3&id=1&dls=20) would look like a form submit and
+        // switch the page from the loaded object to the url values (see frontend::render_url)
         $test_name = 'the list size is a control var';
         $t->assert_true($test_name, in_array(url_var::DISPLAY_LIST_SIZE, url_var::CONTROL_VARS));
         $test_name = '... like the list page, the columns and the variance';
@@ -641,7 +644,8 @@ class base_ui_tests
         $markers = $html::PAGE_LANGUAGE_BEGIN . $html::PAGE_LANGUAGE_END . $html::TITLE_BEGIN . $html::TITLE_END
             . $html::THEME_BEGIN . $html::THEME_END . $html::LOGO_BEGIN . $html::LOGO_END . $html::WELCOME_BEGIN . $html::WELCOME_END
             . $html::PINNED_VIEWS_BEGIN . $html::PINNED_VIEWS_END . $html::SEARCH_TEXT_BEGIN . $html::SEARCH_TEXT_END
-            . $html::SEARCH_FIELD_BEGIN . $html::SEARCH_FIELD_END . $html::PINNED_LINKS_BEGIN . $html::PINNED_LINKS_END
+            . $html::SEARCH_FIELD_BEGIN . $html::SEARCH_FIELD_END . $html::SEARCH_HINT_BEGIN . $html::SEARCH_HINT_END
+            . $html::PINNED_LINKS_BEGIN . $html::PINNED_LINKS_END
             . $html::LOGIN_TEXT_BEGIN . $html::LOGIN_TEXT_END . $html::SIGNUP_LOGIN_BEGIN . $html::SIGNUP_LOGIN_END
             . $html::LANGUAGES_BEGIN . $html::LANGUAGES_END . $html::FOOTER_LINKS_BEGIN . $html::FOOTER_LINKS_END;
         $texts = $pin_pag->start_texts();
@@ -671,22 +675,54 @@ class base_ui_tests
         $test_name = '... but without a tooltip only the link';
         $pin_no_tip = [array_key_first($pin) => array_merge($pin_fields, [words::TOOLTIP => ''])];
         $page_no_tip = $html->start_page($markers, $pin_no_tip, $texts, $lan_lst, languages::DEFAULT, $msg_ui);
-        $t->assert_text_not_contains($test_name, $page_no_tip, '</a>' . $html->br());
-        // the search text of config.yaml above the search field
+        // only the pinned views, because the intro link of the welcome text is followed by a line break
+        $after_begin = explode($html::PINNED_VIEWS_BEGIN, $page_no_tip)[1] ?? '';
+        $pinned_no_tip = explode($html::PINNED_VIEWS_END, $after_begin)[0];
+        $t->assert_text_contains($test_name, $pinned_no_tip, '</a></p>');
+        $t->assert_text_not_contains($test_name, $pinned_no_tip, '</a>' . $html->br());
+        // the search text of config.yaml up to the place of the search field above the search field
         $test_name = 'the start page has the search text of config.yaml';
         // e.g. a moved yaml key would else check an empty text
         $t->assert_greater_zero($test_name, strlen($search));
+        $search_parts = explode($html::SEARCH_PLACEHOLDER, $search);
+        $search_above = trim($search_parts[0]);
         $search_html = $html::SEARCH_TEXT_BEGIN
-            . $html->div($html->p($html->esc($search)), $html::CLASS_SEARCH_TEXT_SECTION) . $html::SEARCH_TEXT_END;
+            . $html->div($html->p($html->esc($search_above)), $html::CLASS_SEARCH_TEXT_SECTION) . $html::SEARCH_TEXT_END;
         $t->assert_text_contains($test_name, $page_one, $search_html);
+        // e.g. "Do not yet expect a complete database …" below the search field in a smaller font
+        $test_name = '... and the rest of it below the search field';
+        $search_below = trim($search_parts[1] ?? '');
+        $t->assert_greater_zero($test_name, strlen($search_below));
+        $hint_html = $html::SEARCH_HINT_BEGIN
+            . $html->div($html->p($html->esc($search_below)), $html::CLASS_SEARCH_HINT_SECTION) . $html::SEARCH_HINT_END;
+        $t->assert_text_contains($test_name, $page_one, $hint_html);
+        // negative: the placeholder only names the place of the search field
+        $test_name = '... but no placeholder of the search field';
+        $t->assert_text_not_contains($test_name, $page_one, $html::SEARCH_PLACEHOLDER);
+        // negative: a search text without the placeholder is shown above the search field as before
+        $test_name = '... and without the placeholder no text below the search field';
+        $texts_no_hint = [triples::SEARCH_TEXT => $search_above] + $texts;
+        $page_no_hint = $html->start_page($markers, $pin, $texts_no_hint, $lan_lst, languages::DEFAULT, $msg_ui);
+        $t->assert_text_not_contains($test_name, $page_no_hint, $html::CLASS_SEARCH_HINT_SECTION);
         // negative: without a search text no empty block
         $test_name = '... but without a search text none';
         $page_no_search = $html->start_page($markers, $pin, [triples::SEARCH_TEXT => ''] + $texts, $lan_lst, languages::DEFAULT, $msg_ui);
         $t->assert_text_not_contains($test_name, $page_no_search, $html::CLASS_SEARCH_TEXT_SECTION);
-        // the footer links the major languages by their local name behind the icon of the language menu
+        $test_name = '... and none below the search field';
+        $t->assert_text_not_contains($test_name, $page_no_search, $html::CLASS_SEARCH_HINT_SECTION);
+        // the footer links the major languages by their local name behind the icon of the language menu, which opens
+        // the view of all languages
         $test_name = 'the footer of the start page has the icon of the language menu';
         $t->assert_text_contains($test_name, $page_one, $html::LANGUAGES_BEGIN . '<div class="'
-            . $html::CLASS_LANGUAGE_LINKS . '"><i class="' . icons::GLOBE . '"></i> ');
+            . $html::CLASS_LANGUAGE_LINKS . '"><a href="');
+        // e.g. for a language that the line does not show, and the view returns to the start page like the login
+        $test_name = '... as the link to the view of all languages with its title, because the icon has no text';
+        $start_back = url_var::ADD . url_var::BACK . url_var::START_PAGE . url_var::EQ . url_var::TRUE;
+        $lan_view = url_var::MASK . url_var::EQ . views::LANGUAGE_SELECT . $start_back;
+        $lan_view_url = htmlspecialchars(api::MAIN_SCRIPT . url_var::PAR . $lan_view, ENT_QUOTES);
+        $lan_view_link = '<a href="' . $lan_view_url . '" title="' . self::START_PAGE_LANGUAGES . '">';
+        // the space behind the icon outside the link, so that it is not underlined
+        $t->assert_text_contains($test_name, $page_one, $lan_view_link . '<i class="' . icons::GLOBE . '"></i></a> ');
         $test_name = '... and a link to each language of the list by its local name e.g. US English';
         $no_file_url = api::MAIN_SCRIPT . url_var::PAR . url_var::LANGUAGE . url_var::EQ . languages::US_ENGLISH;
         $t->assert_text_contains($test_name, $page_one,
@@ -707,6 +743,8 @@ class base_ui_tests
         $test_name = '... but without a language no line';
         $page_no_lan = $html->start_page($markers, $pin, $texts, [], languages::DEFAULT, $msg_ui);
         $t->assert_text_not_contains($test_name, $page_no_lan, $html::CLASS_LANGUAGE_LINKS);
+        $test_name = '... and no link to the view of all languages';
+        $t->assert_text_not_contains($test_name, $page_no_lan, url_var::MASK . url_var::EQ . views::LANGUAGE_SELECT);
         // the one place of the naming rule of the static start pages in the docroot
         $test_name = 'the static start page of German is index_de.html';
         $t->assert($test_name, html_base::start_page_file_name(languages::TRANSLATE), self::START_PAGE_FILE_DE);
@@ -755,8 +793,13 @@ class base_ui_tests
         $test_name = '... and not the one of the template';
         $t->assert_text_not_contains($test_name, $page_de, '<html lang="' . languages::DEFAULT . '"');
         $test_name = '... the German search text';
-        $search_de = $html->div($html->p($html->esc($texts_de[triples::SEARCH_TEXT] ?? '')), $html::CLASS_SEARCH_TEXT_SECTION);
+        $search_de_parts = explode($html::SEARCH_PLACEHOLDER, $texts_de[triples::SEARCH_TEXT] ?? '');
+        $search_de = $html->div($html->p($html->esc(trim($search_de_parts[0]))), $html::CLASS_SEARCH_TEXT_SECTION);
         $t->assert_text_contains($test_name, $page_de, $html::SEARCH_TEXT_BEGIN . $search_de . $html::SEARCH_TEXT_END);
+        // e.g. "Erwarten Sie im Moment noch keine vollständige Datenbank. …", so the translation has the placeholder
+        $test_name = '... and the rest of it below the search field';
+        $hint_de = $html->div($html->p($html->esc(trim($search_de_parts[1] ?? ''))), $html::CLASS_SEARCH_HINT_SECTION);
+        $t->assert_text_contains($test_name, $page_de, $html::SEARCH_HINT_BEGIN . $hint_de . $html::SEARCH_HINT_END);
         // negative: not the English text of config.yaml
         $test_name = '... and not the English one';
         $t->assert_text_not_contains($test_name, $page_de, $search_html);
@@ -775,8 +818,8 @@ class base_ui_tests
         $test_name = '... without a link to itself';
         $t->assert_text_not_contains($test_name, $page_de, '<a href="' . $de_url . '"');
         // the views behind the links of the German start page are shown in German
-        $lan_de = url_var::LANGUAGE . url_var::EQ . languages::TRANSLATE;
         $test_name = 'the German start page opens the pinned views in German';
+        $lan_de = url_var::LANGUAGE . url_var::EQ . languages::TRANSLATE;
         $pin_url_de = htmlspecialchars(($pin_fields[words::URL] ?? '') . url_var::ADD . $lan_de, ENT_QUOTES);
         $t->assert_text_contains($test_name, $page_de, '<a href="' . $pin_url_de . '"');
         $test_name = '... the signup';
@@ -784,6 +827,15 @@ class base_ui_tests
         $t->assert_text_contains($test_name, $page_de, url_var::MASK . url_var::EQ . views::SIGNUP . $start_back_de);
         $test_name = '... the login';
         $t->assert_text_contains($test_name, $page_de, url_var::MASK . url_var::EQ . views::LOGIN . $start_back_de);
+        $test_name = '... and the view of all languages';
+        $lan_view_de = url_var::MASK . url_var::EQ . views::LANGUAGE_SELECT . $start_back_de;
+        $t->assert_text_contains($test_name, $page_de, $lan_view_de);
+        $test_name = '... with the German title of the world icon';
+        $title_de = 'title="' . self::START_PAGE_LANGUAGES_DE . '"><i class="' . icons::GLOBE . '"';
+        $t->assert_text_contains($test_name, $page_de, $title_de);
+        // negative: no English title of the template is left
+        $test_name = '... and not the English one';
+        $t->assert_text_not_contains($test_name, $page_de, 'title="' . self::START_PAGE_LANGUAGES . '"');
         $test_name = '... the start view of the logo';
         $t->assert_text_contains($test_name, $page_de, '<a href="' . api::MAIN_SCRIPT . url_var::PAR . $lan_de . '">');
         $test_name = '... and the search';
@@ -792,14 +844,15 @@ class base_ui_tests
         $test_name = '... but not About';
         $t->assert_text_contains($test_name, $page_de, '<a href="' . api::ABOUT_SCRIPT . '">');
         // the order of the hand-written start page: the language and the title in the head, the logo, the welcome
-        // text, the pinned views, the search text, the search, the pinned links of a start page without texts, the
-        // login text above the signup and the login button and in the footer the languages above About
+        // text, the pinned views, the search text, the search, the rest of the search text, the pinned links of a start
+        // page without texts, the login text above the signup and the login button and in the footer the languages
+        // above About
         $test_name = 'the start page has the welcome text, the pinned views and the search text above the search field';
         $index_html = file_get_contents(test_files::START_PAGE);
         $positions = array_map(fn(string $marker) => strpos($index_html, $marker),
             [$html::PAGE_LANGUAGE_BEGIN, $html::TITLE_BEGIN, $html::LOGO_BEGIN, $html::WELCOME_BEGIN,
                 $html::PINNED_VIEWS_BEGIN, $html::SEARCH_TEXT_BEGIN, 'class="' . $html::CLASS_INPUT_SECTION . '"',
-                $html::SEARCH_FIELD_BEGIN, $html::PINNED_LINKS_BEGIN, $html::LOGIN_TEXT_BEGIN,
+                $html::SEARCH_FIELD_BEGIN, $html::SEARCH_HINT_BEGIN, $html::PINNED_LINKS_BEGIN, $html::LOGIN_TEXT_BEGIN,
                 $html::SIGNUP_LOGIN_BEGIN, $html::LANGUAGES_BEGIN, $html::FOOTER_LINKS_BEGIN]);
         $sorted = $positions;
         sort($sorted);
@@ -837,13 +890,14 @@ class base_ui_tests
         $welcome_start = strstr($welcome, $html::INTRO_PLACEHOLDER, true);
         $t->assert_text_contains($test_name, $page_one, $html::WELCOME_BEGIN . '<div class="'
             . $html::CLASS_WELCOME_SECTION . '"><p>' . $html->esc($welcome_start === false ? $welcome : $welcome_start));
-        // e.g. "… based on structured data. Read why numbers need words …" with the link to docs/idea_and_intro.md
-        $test_name = '... with the link to the idea and introduction of zukunft.com';
+        // e.g. "… based on structured data. Click here for more details." with the link to docs/idea_and_intro.md
+        $test_name = '... with the link to the idea and introduction of zukunft.com on a line of its own';
         $intro = $texts[triples::INTRO_LINK];
         $t->assert_greater_zero($test_name, strlen($intro));
         $intro_url = new markdown()->doc_url(markdown::DOC_INTRO);
         $intro_link = '<a href="' . htmlspecialchars($intro_url, ENT_QUOTES) . '">' . $html->esc($intro) . '</a>';
-        $t->assert_text_contains($test_name, $page_one, $html->esc($welcome_start ?: '') . $intro_link);
+        $intro_line = $html->br() . $intro_link . $html->br();
+        $t->assert_text_contains($test_name, $page_one, $html->esc($welcome_start ?: '') . $intro_line);
         // negative: no placeholder of the link is left on the page
         $test_name = '... and no placeholder of the link';
         $t->assert_text_not_contains($test_name, $page_one, $html::INTRO_PLACEHOLDER);
@@ -852,6 +906,8 @@ class base_ui_tests
         $page_no_intro = $html->start_page($markers, $pin, [triples::INTRO_LINK => ''] + $texts, $lan_lst, languages::DEFAULT, $msg_ui);
         $t->assert_text_not_contains($test_name, $page_no_intro, $intro_url);
         $t->assert_text_not_contains($test_name, $page_no_intro, $html::INTRO_PLACEHOLDER);
+        $test_name = '... and no empty line';
+        $t->assert_text_not_contains($test_name, $page_no_intro, $html->esc($welcome_start ?: '') . $html->br());
         // negative: without a welcome text no empty block
         $test_name = '... but without a welcome text none';
         $page_no_welcome = $html->start_page($markers, $pin, [triples::WELCOME_TEXT => ''] + $texts, $lan_lst, languages::DEFAULT, $msg_ui);
@@ -1233,8 +1289,9 @@ class base_ui_tests
         $test_name = '... of the language of the page';
         $lan_keep = $ui_sys->lan;
         $ui_sys->lan = languages::TRANSLATE;
-        $t->assert($test_name, $html->logo_url(), api::HOST_SAME . self::START_PAGE_FILE_DE);
+        $logo_url = $html->logo_url();
         $ui_sys->lan = $lan_keep;
+        $t->assert($test_name, $logo_url, api::HOST_SAME . self::START_PAGE_FILE_DE);
 
 
         $t->subheader($ts . 'dark and light mode');
@@ -1508,6 +1565,20 @@ class base_ui_tests
         $test_name = 'the loading text has no count at the count limit';
         $at_limit = $html->loading_start(1.5, html_base::LOADING_COUNT_LIMIT, $msg_ui);
         $t->assert_text_not_contains($test_name, $at_limit, html_base::CLASS_LOADING_SECONDS);
+        // a plain page is started before the setup, so before the config of the user is loaded (frontend::start_cache)
+        $test_name = 'the loading start before the config waits for the fallback delay';
+        $cfg_early = $ui_sys->cfg;
+        $ui_sys->cfg = null;
+        $early = $ui->loading_start($msg_ui, microtime(true));
+        $ui_sys->cfg = $cfg_early;
+        $fallback_delay = html_base::LOADING_ANIMATION . ' 0s ' . def::FALLBACK_RESPONSE_TIME_TARGET . 's forwards';
+        $t->assert_text_contains($test_name, $early, $fallback_delay);
+        // the colours of the user follow the start of the page only if they are not the colours it has been sent with
+        $test_name = 'the colours of the user are sent if they differ from the sent ones';
+        $theme = $html->theme_style($msg_ui);
+        $t->assert($test_name, $ui->theme_update('', $msg_ui), $theme);
+        $test_name = '... but not again if they are the sent ones';
+        $t->assert($test_name, $ui->theme_update($theme, $msg_ui), '');
         $test_name = 'the loading end hides the loading start';
         $t->assert_text_contains($test_name, $html->loading_end(), html_base::CLASS_LOADING . ' {display: none;}');
         $test_name = '... and closes it with the footer';
@@ -1518,9 +1589,16 @@ class base_ui_tests
         $test_name = 'the loading step of a value list call names the values';
         $url = THIS_URL . rest_ctrl::PATH . new library()->class_to_api_route(value_list_ui::class) . '/?' . url_var::ID . '=1';
         $t->assert($test_name, rest_call::loading_step_of($url)->value, msg_id::PAGE_LOADING_STEP_VALUES->value);
+        // the setup of a page before its view names its api calls
+        $test_name = 'the loading step of the type lists call names the types';
+        $typ_url = THIS_URL . rest_ctrl::PATH . new library()->class_to_api_route(type_lists::class) . '/';
+        $t->assert($test_name, rest_call::loading_step_of($typ_url)->value, msg_id::PAGE_LOADING_STEP_TYPES->value);
+        $test_name = '... and the config call names the settings';
+        $cfg_url = THIS_URL . rest_ctrl::PATH . new library()->class_to_api_route(config_ui::class) . '/';
+        $t->assert($test_name, rest_call::loading_step_of($cfg_url)->value, msg_id::PAGE_LOADING_STEP_CONFIG->value);
         // negative: an api call without an own step text shows the general step
         $test_name = 'the loading step of another api call names the data';
-        $url = THIS_URL . rest_ctrl::PATH . new library()->class_to_api_route(type_lists::class) . '/';
+        $url = THIS_URL . rest_ctrl::PATH . new library()->class_to_api_route(user_ui::class) . '/';
         $t->assert($test_name, rest_call::loading_step_of($url)->value, msg_id::PAGE_LOADING_STEP_DATA->value);
         // the call for one named object e.g. the phrase data of a calculator page names the object
         $test_name = 'the loading step of a named object names the object';
@@ -1558,6 +1636,23 @@ class base_ui_tests
         $test_name = '... and not with the data step';
         $phr_data_step = rest_call::loading_step_text($url, triple_names::GLOBAL_PROBLEM, $mtr);
         $t->assert_not($test_name, $phr_step, $phr_data_step);
+        // after the api calls the creation of the html names its steps (rest_call::send_build_step)
+        $test_name = 'the step of the page creation names the creation of the page and the step';
+        $build_text = $mtr->txt(msg_id::PAGE_LOADING_STEP_BUILD) . rest_call::API_STEP_SEP . ui_list::STEP_CALC_NUMBERS;
+        $t->assert($test_name, rest_call::build_step_text(ui_list::STEP_CALC_NUMBERS, $mtr), $build_text);
+        $test_name = 'a step of the page creation is shown one period after the last line below the loading text';
+        $dto_build = new data_object();
+        $build_start = microtime(true);
+        $dto_build->loading_since = $build_start;
+        $dto_build->loading_period = def::FALLBACK_RESPONSE_TIME_TARGET;
+        $dto_build->loading_last = $build_start;
+        $t->assert_true($test_name, $dto_build->build_step_due($build_start + def::FALLBACK_RESPONSE_TIME_TARGET));
+        // negative: a page has many components and each line is part of the page
+        $test_name = '... but not within the period';
+        $t->assert_false($test_name, $dto_build->build_step_due($build_start + def::FALLBACK_RESPONSE_TIME_TARGET / 2));
+        $test_name = '... and not without the loading text e.g. of a fast page';
+        $dto_build->loading_since = 0;
+        $t->assert_false($test_name, $dto_build->build_step_due($build_start + def::FALLBACK_RESPONSE_TIME_TARGET));
         // the snapshot of a slow page replaces the volatile seconds since the request start
         $test_name = 'the loading seconds of a page are replaced by the fixed test seconds';
         $slow = $html->loading_start(1.5, 7, $msg_ui);
@@ -2596,6 +2691,11 @@ class base_ui_tests
         $t->assert($test_name, $redacted[url_var::USER_PASSWORD_HUMAN], url_var::SECRET_MASK);
         $test_name = 'without_secrets keeps a non-secret field unchanged';
         $t->assert($test_name, $redacted[url_var::USERNAME_HUMAN], users::TEST_USER_NAME);
+        // the session token of a form alone allows to send a form in the name of the user
+        $test_name = 'without_secrets masks the session token';
+        $token_post = [url_var::SESSION_TOKEN => 'dummy session token for the redaction unit test'];
+        $redacted = url_var::without_secrets($token_post);
+        $t->assert($test_name, $redacted[url_var::SESSION_TOKEN], url_var::SECRET_MASK);
 
         // session_recovery_url: when the session token is not valid any more a logged-in (non-ip)
         // user is sent to the login page with the requested page kept as the '9'-prefixed back
@@ -2642,8 +2742,9 @@ class base_ui_tests
         $test_name = '... of the language of the page';
         $lan_keep = $ui_sys->lan;
         $ui_sys->lan = languages::TRANSLATE;
-        $t->assert($test_name, html_base::url_from_back($start_back), api::HOST_SAME . self::START_PAGE_FILE_DE);
+        $back_url_de = html_base::url_from_back($start_back);
         $ui_sys->lan = $lan_keep;
+        $t->assert($test_name, $back_url_de, api::HOST_SAME . self::START_PAGE_FILE_DE);
         $test_name = 'the redirect after a login from the start page opens the start page';
         $t->assert($test_name, frontend::redirect_url(html_base::url_par_from_back_part($start_back), $msg), api::START_PAGE);
         // a signup instead of the login from the start page returns to the start page too

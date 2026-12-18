@@ -110,44 +110,236 @@
       "name": "USD"
     },
     {
-      "name": "assessments"
+      "name": "assessments",
+      "translations": {
+        "de": {
+          "name": "Bewertungen"
+        },
+        "it": {
+          "name": "valutazioni"
+        },
+        "fr": {
+          "name": "évaluations"
+        },
+        "es": {
+          "name": "evaluaciones"
+        },
+        "zh": {
+          "name": "评估（复数）"
+        },
+        "ar": {
+          "name": "تقييمات"
+        }
+      }
     },
     {
-      "name": "attendance"
+      "name": "attendance",
+      "translations": {
+        "de": {
+          "name": "Anwesenheit"
+        },
+        "it": {
+          "name": "presenza"
+        },
+        "fr": {
+          "name": "présence"
+        },
+        "es": {
+          "name": "asistencia"
+        },
+        "zh": {
+          "name": "出勤"
+        },
+        "ar": {
+          "name": "حضور"
+        }
+      }
     },
     {
-      "name": "bicycles"
+      "name": "bicycles",
+      "translations": {
+        "de": {
+          "name": "Fahrräder"
+        },
+        "it": {
+          "name": "biciclette"
+        },
+        "fr": {
+          "name": "vélos"
+        },
+        "es": {
+          "name": "bicicletas"
+        },
+        "zh": {
+          "name": "自行车（复数）"
+        },
+        "ar": {
+          "name": "دراجات هوائية"
+        }
+      }
     },
     {
       "name": "cash"
     },
     {
-      "name": "coaching"
+      "name": "coaching",
+      "translations": {
+        "de": {
+          "name": "Coaching"
+        },
+        "it": {
+          "name": "coaching"
+        },
+        "fr": {
+          "name": "coaching"
+        },
+        "es": {
+          "name": "coaching"
+        },
+        "zh": {
+          "name": "教练指导"
+        },
+        "ar": {
+          "name": "تدريب توجيهي"
+        }
+      }
     },
     {
       "name": "column"
     },
     {
       "name": "aided",
-      "description": "supported by a tool or a helper"
+      "description": "supported by a tool or a helper",
+      "translations": {
+        "de": {
+          "name": "unterstützt",
+          "description": "unterstützt durch ein Werkzeug oder einen Helfer"
+        },
+        "it": {
+          "name": "assistito",
+          "description": "supportato da uno strumento o da un aiutante"
+        },
+        "fr": {
+          "name": "assisté",
+          "description": "soutenu par un outil ou par un auxiliaire"
+        },
+        "es": {
+          "name": "asistido",
+          "description": "apoyado por una herramienta o un ayudante"
+        },
+        "zh": {
+          "name": "辅助",
+          "description": "由工具或助手提供支持的"
+        },
+        "ar": {
+          "name": "مدعوم",
+          "description": "مدعوم بأداة أو بمساعد"
+        }
+      }
     },
     {
-      "name": "computer"
+      "name": "computer",
+      "translations": {
+        "de": {
+          "name": "Computer",
+          "description": "die nichtmenschliche Quelle externer Informationen"
+        },
+        "it": {
+          "name": "computer",
+          "description": "la fonte non umana di informazioni esterne"
+        },
+        "fr": {
+          "name": "ordinateur",
+          "description": "la source non humaine d'informations externes"
+        },
+        "es": {
+          "name": "computadora",
+          "description": "la fuente no humana de información externa"
+        },
+        "zh": {
+          "name": "计算机",
+          "description": "外部信息的非人类来源"
+        },
+        "ar": {
+          "name": "حاسوب",
+          "description": "المصدر غير البشري للمعلومات الخارجية"
+        }
+      }
     },
     {
       "name": "conditional"
     },
     {
-      "name": "construction"
+      "name": "construction",
+      "translations": {
+        "de": {
+          "name": "Bau"
+        },
+        "it": {
+          "name": "costruzione"
+        },
+        "fr": {
+          "name": "construction"
+        },
+        "es": {
+          "name": "construcción"
+        },
+        "zh": {
+          "name": "建设"
+        },
+        "ar": {
+          "name": "تشييد"
+        }
+      }
     },
     {
       "name": "descending"
     },
     {
-      "name": "deworming"
+      "name": "deworming",
+      "translations": {
+        "de": {
+          "name": "Entwurmung"
+        },
+        "it": {
+          "name": "sverminazione"
+        },
+        "fr": {
+          "name": "déparasitage"
+        },
+        "es": {
+          "name": "desparasitación"
+        },
+        "zh": {
+          "name": "驱虫"
+        },
+        "ar": {
+          "name": "إزالة الديدان"
+        }
+      }
     },
     {
-      "name": "eyeglasses"
+      "name": "eyeglasses",
+      "translations": {
+        "de": {
+          "name": "Brille"
+        },
+        "it": {
+          "name": "occhiali"
+        },
+        "fr": {
+          "name": "lunettes"
+        },
+        "es": {
+          "name": "gafas"
+        },
+        "zh": {
+          "name": "眼镜"
+        },
+        "ar": {
+          "name": "نظارات"
+        }
+      }
     },
     {
       "name": "free"
@@ -162,25 +354,171 @@
       "name": "information"
     },
     {
-      "name": "instruction"
+      "name": "instruction",
+      "translations": {
+        "de": {
+          "name": "Unterricht"
+        },
+        "it": {
+          "name": "insegnamento"
+        },
+        "fr": {
+          "name": "enseignement"
+        },
+        "es": {
+          "name": "enseñanza"
+        },
+        "zh": {
+          "name": "教学"
+        },
+        "ar": {
+          "name": "تدريس"
+        }
+      }
     },
     {
-      "name": "instructional"
+      "name": "instructional",
+      "translations": {
+        "de": {
+          "name": "unterrichtsbezogen"
+        },
+        "it": {
+          "name": "didattico"
+        },
+        "fr": {
+          "name": "pédagogique"
+        },
+        "es": {
+          "name": "instruccional"
+        },
+        "zh": {
+          "name": "教学的"
+        },
+        "ar": {
+          "name": "تدريسي"
+        }
+      }
     },
     {
-      "name": "libraries"
+      "name": "libraries",
+      "translations": {
+        "de": {
+          "name": "Bibliotheken"
+        },
+        "it": {
+          "name": "biblioteche"
+        },
+        "fr": {
+          "name": "bibliothèques"
+        },
+        "es": {
+          "name": "bibliotecas"
+        },
+        "zh": {
+          "name": "图书馆（复数）"
+        },
+        "ar": {
+          "name": "مكتبات"
+        }
+      }
     },
     {
-      "name": "management"
+      "name": "management",
+      "translations": {
+        "de": {
+          "name": "Management"
+        },
+        "it": {
+          "name": "gestione"
+        },
+        "fr": {
+          "name": "gestion"
+        },
+        "es": {
+          "name": "gestión"
+        },
+        "zh": {
+          "name": "管理"
+        },
+        "ar": {
+          "name": "إدارة"
+        }
+      }
     },
     {
-      "name": "marriage"
+      "name": "marriage",
+      "translations": {
+        "de": {
+          "name": "Ehe",
+          "description": "soziale Verbindung oder rechtlicher Vertrag zwischen Menschen, die Ehepartner genannt werden, der Verwandtschaft begründet"
+        },
+        "it": {
+          "name": "matrimonio",
+          "description": "unione sociale o contratto legale tra persone chiamate coniugi che crea parentela"
+        },
+        "fr": {
+          "name": "mariage",
+          "description": "union sociale ou contrat légal entre des personnes appelées époux qui crée une parenté"
+        },
+        "es": {
+          "name": "matrimonio",
+          "description": "unión social o contrato legal entre personas llamadas cónyuges que crea parentesco"
+        },
+        "zh": {
+          "name": "婚姻",
+          "description": "被称为配偶的人之间建立亲属关系的社会结合或法律契约"
+        },
+        "ar": {
+          "name": "زواج",
+          "description": "اتحاد اجتماعي أو عقد قانوني بين أشخاص يُسمَّون أزواجًا ينشئ قرابة"
+        }
+      }
     },
     {
-      "name": "meals"
+      "name": "meals",
+      "translations": {
+        "de": {
+          "name": "Mahlzeiten"
+        },
+        "it": {
+          "name": "pasti"
+        },
+        "fr": {
+          "name": "repas"
+        },
+        "es": {
+          "name": "comidas"
+        },
+        "zh": {
+          "name": "餐食"
+        },
+        "ar": {
+          "name": "وجبات"
+        }
+      }
     },
     {
-      "name": "merit"
+      "name": "merit",
+      "translations": {
+        "de": {
+          "name": "Verdienst"
+        },
+        "it": {
+          "name": "merito"
+        },
+        "fr": {
+          "name": "mérite"
+        },
+        "es": {
+          "name": "mérito"
+        },
+        "zh": {
+          "name": "择优"
+        },
+        "ar": {
+          "name": "جدارة"
+        }
+      }
     },
     {
       "name": "monitoring"
@@ -195,49 +533,289 @@
       "name": "order"
     },
     {
-      "name": "parenting"
+      "name": "parenting",
+      "translations": {
+        "de": {
+          "name": "Kindererziehung"
+        },
+        "it": {
+          "name": "genitorialità"
+        },
+        "fr": {
+          "name": "parentalité"
+        },
+        "es": {
+          "name": "crianza"
+        },
+        "zh": {
+          "name": "育儿"
+        },
+        "ar": {
+          "name": "تربية والدية"
+        }
+      }
     },
     {
-      "name": "pay"
+      "name": "pay",
+      "translations": {
+        "de": {
+          "name": "Bezahlung"
+        },
+        "it": {
+          "name": "retribuzione"
+        },
+        "fr": {
+          "name": "paie"
+        },
+        "es": {
+          "name": "paga"
+        },
+        "zh": {
+          "name": "薪酬"
+        },
+        "ar": {
+          "name": "تعويض مالي"
+        }
+      }
     },
     {
-      "name": "pedagogy"
+      "name": "pedagogy",
+      "translations": {
+        "de": {
+          "name": "Pädagogik"
+        },
+        "it": {
+          "name": "pedagogia"
+        },
+        "fr": {
+          "name": "pédagogie"
+        },
+        "es": {
+          "name": "pedagogía"
+        },
+        "zh": {
+          "name": "教学法"
+        },
+        "ar": {
+          "name": "أصول التدريس"
+        }
+      }
     },
     {
       "name": "performance"
     },
     {
-      "name": "phone"
+      "name": "phone",
+      "translations": {
+        "de": {
+          "name": "Telefon"
+        },
+        "it": {
+          "name": "telefono"
+        },
+        "fr": {
+          "name": "téléphone"
+        },
+        "es": {
+          "name": "teléfono"
+        },
+        "zh": {
+          "name": "电话"
+        },
+        "ar": {
+          "name": "هاتف"
+        }
+      }
     },
     {
-      "name": "phonics"
+      "name": "phonics",
+      "translations": {
+        "de": {
+          "name": "Lautiermethode"
+        },
+        "it": {
+          "name": "metodo fonico"
+        },
+        "fr": {
+          "name": "méthode phonique"
+        },
+        "es": {
+          "name": "método fónico"
+        },
+        "zh": {
+          "name": "自然拼读"
+        },
+        "ar": {
+          "name": "طريقة صوتية"
+        }
+      }
     },
     {
-      "name": "preschool"
+      "name": "preschool",
+      "translations": {
+        "de": {
+          "name": "Vorschule"
+        },
+        "it": {
+          "name": "scuola dell'infanzia"
+        },
+        "fr": {
+          "name": "école maternelle"
+        },
+        "es": {
+          "name": "preescolar"
+        },
+        "zh": {
+          "name": "学前教育"
+        },
+        "ar": {
+          "name": "تعليم ما قبل المدرسة"
+        }
+      }
     },
     {
-      "name": "prevention"
+      "name": "prevention",
+      "translations": {
+        "de": {
+          "name": "Prävention"
+        },
+        "it": {
+          "name": "prevenzione"
+        },
+        "fr": {
+          "name": "prévention"
+        },
+        "es": {
+          "name": "prevención"
+        },
+        "zh": {
+          "name": "预防"
+        },
+        "ar": {
+          "name": "وقاية"
+        }
+      }
     },
     {
       "name": "programs"
     },
     {
-      "name": "recruitment"
+      "name": "recruitment",
+      "translations": {
+        "de": {
+          "name": "Rekrutierung"
+        },
+        "it": {
+          "name": "reclutamento"
+        },
+        "fr": {
+          "name": "recrutement"
+        },
+        "es": {
+          "name": "reclutamiento"
+        },
+        "zh": {
+          "name": "招聘"
+        },
+        "ar": {
+          "name": "توظيف"
+        }
+      }
     },
     {
-      "name": "refugee"
+      "name": "refugee",
+      "translations": {
+        "de": {
+          "name": "Flüchtling"
+        },
+        "it": {
+          "name": "rifugiato"
+        },
+        "fr": {
+          "name": "réfugié"
+        },
+        "es": {
+          "name": "refugiado"
+        },
+        "zh": {
+          "name": "难民"
+        },
+        "ar": {
+          "name": "لاجئ"
+        }
+      }
     },
     {
-      "name": "remedial"
+      "name": "remedial",
+      "translations": {
+        "de": {
+          "name": "kompensatorisch"
+        },
+        "it": {
+          "name": "di recupero"
+        },
+        "fr": {
+          "name": "de rattrapage"
+        },
+        "es": {
+          "name": "de refuerzo"
+        },
+        "zh": {
+          "name": "补救"
+        },
+        "ar": {
+          "name": "علاجي"
+        }
+      }
     },
     {
-      "name": "returns"
+      "name": "returns",
+      "translations": {
+        "de": {
+          "name": "Renditen"
+        },
+        "it": {
+          "name": "rendimenti"
+        },
+        "fr": {
+          "name": "rendements"
+        },
+        "es": {
+          "name": "rendimientos"
+        },
+        "zh": {
+          "name": "收益"
+        },
+        "ar": {
+          "name": "عوائد"
+        }
+      }
     },
     {
       "name": "sanitation"
     },
     {
-      "name": "scholarships"
+      "name": "scholarships",
+      "translations": {
+        "de": {
+          "name": "Stipendien"
+        },
+        "it": {
+          "name": "borse di studio"
+        },
+        "fr": {
+          "name": "bourses d'études"
+        },
+        "es": {
+          "name": "becas"
+        },
+        "zh": {
+          "name": "奖学金"
+        },
+        "ar": {
+          "name": "منح دراسية"
+        }
+      }
     },
     {
       "name": "school"
@@ -261,19 +839,99 @@
       "name": "table"
     },
     {
-      "name": "targeted"
+      "name": "targeted",
+      "translations": {
+        "de": {
+          "name": "gezielt"
+        },
+        "it": {
+          "name": "mirato"
+        },
+        "fr": {
+          "name": "ciblé"
+        },
+        "es": {
+          "name": "focalizado"
+        },
+        "zh": {
+          "name": "有针对性的"
+        },
+        "ar": {
+          "name": "موجه"
+        }
+      }
     },
     {
-      "name": "teacher"
+      "name": "teacher",
+      "translations": {
+        "de": {
+          "name": "Lehrkraft"
+        },
+        "it": {
+          "name": "insegnante"
+        },
+        "fr": {
+          "name": "enseignant"
+        },
+        "es": {
+          "name": "docente"
+        },
+        "zh": {
+          "name": "教师"
+        },
+        "ar": {
+          "name": "معلم"
+        }
+      }
     },
     {
-      "name": "textbooks"
+      "name": "textbooks",
+      "translations": {
+        "de": {
+          "name": "Schulbücher"
+        },
+        "it": {
+          "name": "libri di testo"
+        },
+        "fr": {
+          "name": "manuels scolaires"
+        },
+        "es": {
+          "name": "libros de texto"
+        },
+        "zh": {
+          "name": "教科书（复数）"
+        },
+        "ar": {
+          "name": "كتب مدرسية"
+        }
+      }
     },
     {
       "name": "time"
     },
     {
-      "name": "tongue"
+      "name": "tongue",
+      "translations": {
+        "de": {
+          "name": "Zunge"
+        },
+        "it": {
+          "name": "lingua (organo)"
+        },
+        "fr": {
+          "name": "langue (organe)"
+        },
+        "es": {
+          "name": "lengua"
+        },
+        "zh": {
+          "name": "舌头"
+        },
+        "ar": {
+          "name": "لسان"
+        }
+      }
     },
     {
       "name": "training"
@@ -282,7 +940,27 @@
       "name": "transfers"
     },
     {
-      "name": "tutoring"
+      "name": "tutoring",
+      "translations": {
+        "de": {
+          "name": "Nachhilfe"
+        },
+        "it": {
+          "name": "tutoraggio"
+        },
+        "fr": {
+          "name": "tutorat"
+        },
+        "es": {
+          "name": "tutoría"
+        },
+        "zh": {
+          "name": "辅导"
+        },
+        "ar": {
+          "name": "دروس تقوية"
+        }
+      }
     }
   ],
   "triples": [
@@ -334,7 +1012,33 @@
       "description": "a solution of education; the page of this phrase shows the table of the solutions with the gain that each reaches",
       "from": "solution",
       "verb": "of",
-      "to": "education"
+      "to": "education",
+      "translations": {
+        "de": {
+          "name": "Lösung für die Bildung",
+          "description": "eine Lösung für die Bildung; die Seite dieser Phrase zeigt die Tabelle der Lösungen mit dem Gewinn, den jede erreicht"
+        },
+        "it": {
+          "name": "soluzione per l'istruzione",
+          "description": "una soluzione per l'istruzione; la pagina di questa frase mostra la tabella delle soluzioni con il guadagno che ciascuna raggiunge"
+        },
+        "fr": {
+          "name": "solution pour l'éducation",
+          "description": "une solution pour l'éducation ; la page de cette phrase affiche le tableau des solutions avec le gain que chacune atteint"
+        },
+        "es": {
+          "name": "solución para la educación",
+          "description": "una solución para la educación; la página de esta frase muestra la tabla de las soluciones con la ganancia que alcanza cada una"
+        },
+        "zh": {
+          "name": "教育解决方案",
+          "description": "教育的一种解决方案；此短语的页面显示各解决方案及其各自实现的增益的表格"
+        },
+        "ar": {
+          "name": "حل التعليم",
+          "description": "حل للتعليم؛ تعرض صفحة هذه العبارة جدول الحلول مع الكسب الذي يحققه كل منها"
+        }
+      }
     },
     {
       "name": "education spending",
@@ -347,7 +1051,27 @@
       "from": "education solution",
       "verb": "is part of",
       "to": "education spending",
-      "description": "the education solutions are the parts of the solution that the start page ranking shows for the education problem"
+      "description": "the education solutions are the parts of the solution that the start page ranking shows for the education problem",
+      "translations": {
+        "de": {
+          "description": "die Lösungen für die Bildung sind die Teile der Lösung, die die Rangfolge der Startseite für das Bildungsproblem zeigt"
+        },
+        "it": {
+          "description": "le soluzioni per l'istruzione sono le parti della soluzione che la classifica della pagina iniziale mostra per il problema dell'istruzione"
+        },
+        "fr": {
+          "description": "les solutions pour l'éducation sont les parties de la solution que le classement de la page d'accueil affiche pour le problème de l'éducation"
+        },
+        "es": {
+          "description": "las soluciones para la educación son las partes de la solución que la clasificación de la página de inicio muestra para el problema de la educación"
+        },
+        "zh": {
+          "description": "教育解决方案是首页排名针对教育问题所显示的解决方案的组成部分"
+        },
+        "ar": {
+          "description": "حلول التعليم هي أجزاء الحل الذي يعرضه تصنيف الصفحة الرئيسية لمشكلة التعليم"
+        }
+      }
     },
     {
       "name": "reduction potential",
@@ -366,132 +1090,620 @@
       "from": "pedagogy",
       "verb": "kind of",
       "to": "structured",
-      "description": "teachers get daily lesson plans, matching student books and regular support to teach reading and maths step by step"
+      "description": "teachers get daily lesson plans, matching student books and regular support to teach reading and maths step by step",
+      "translations": {
+        "de": {
+          "name": "strukturierte Pädagogik",
+          "description": "Lehrkräfte erhalten tägliche Unterrichtspläne, passende Schülerbücher und regelmäßige Unterstützung, um Lesen und Mathematik Schritt für Schritt zu unterrichten"
+        },
+        "it": {
+          "name": "pedagogia strutturata",
+          "description": "gli insegnanti ricevono piani di lezione giornalieri, libri per gli studenti abbinati e un supporto regolare per insegnare la lettura e la matematica passo dopo passo"
+        },
+        "fr": {
+          "name": "pédagogie structurée",
+          "description": "les enseignants reçoivent des plans de cours quotidiens, des livres d'élèves assortis et un soutien régulier pour enseigner la lecture et les mathématiques pas à pas"
+        },
+        "es": {
+          "name": "pedagogía estructurada",
+          "description": "los docentes reciben planes de clase diarios, libros del alumno a juego y apoyo regular para enseñar lectura y matemáticas paso a paso"
+        },
+        "zh": {
+          "name": "结构化教学法",
+          "description": "教师获得每日教案、配套的学生用书和定期支持，以循序渐进地教授阅读和数学"
+        },
+        "ar": {
+          "name": "أصول تدريس منظمة",
+          "description": "يحصل المعلمون على خطط دروس يومية وكتب طلاب مطابقة ودعم منتظم لتدريس القراءة والرياضيات خطوة بخطوة"
+        }
+      }
     },
     {
       "name": "structured pedagogy (education solution)",
       "from": "structured pedagogy",
       "verb": "is a",
       "to": "education solution",
-      "description": "'structured pedagogy' is one of the compared education solutions."
+      "description": "'structured pedagogy' is one of the compared education solutions.",
+      "translations": {
+        "de": {
+          "name": "strukturierte Pädagogik (Lösung für die Bildung)",
+          "description": "„strukturierte Pädagogik“ ist eine der verglichenen Lösungen für die Bildung."
+        },
+        "it": {
+          "name": "pedagogia strutturata (soluzione per l'istruzione)",
+          "description": "«pedagogia strutturata» è una delle soluzioni per l'istruzione confrontate."
+        },
+        "fr": {
+          "name": "pédagogie structurée (solution pour l'éducation)",
+          "description": "« pédagogie structurée » est l'une des solutions pour l'éducation comparées."
+        },
+        "es": {
+          "name": "pedagogía estructurada (solución para la educación)",
+          "description": "«pedagogía estructurada» es una de las soluciones para la educación comparadas."
+        },
+        "zh": {
+          "name": "结构化教学法（教育解决方案）",
+          "description": "“结构化教学法”是所比较的教育解决方案之一。"
+        },
+        "ar": {
+          "name": "أصول تدريس منظمة (حل التعليم)",
+          "description": "«أصول تدريس منظمة» أحد حلول التعليم المقارنة."
+        }
+      }
     },
     {
       "name": "targeted instruction",
       "from": "instruction",
       "verb": "kind of",
       "to": "targeted",
-      "description": "children are grouped by their learning level instead of their grade for part of the day, as in teaching at the right level"
+      "description": "children are grouped by their learning level instead of their grade for part of the day, as in teaching at the right level",
+      "translations": {
+        "de": {
+          "name": "gezielter Unterricht",
+          "description": "Kinder werden für einen Teil des Tages nach ihrem Lernstand statt nach ihrer Klassenstufe gruppiert, wie beim Unterricht auf dem richtigen Niveau"
+        },
+        "it": {
+          "name": "insegnamento mirato",
+          "description": "per una parte della giornata i bambini vengono raggruppati per livello di apprendimento invece che per classe, come nell'insegnamento al livello giusto"
+        },
+        "fr": {
+          "name": "enseignement ciblé",
+          "description": "pendant une partie de la journée, les enfants sont regroupés selon leur niveau d'apprentissage plutôt que selon leur classe, comme dans l'enseignement au bon niveau"
+        },
+        "es": {
+          "name": "enseñanza focalizada",
+          "description": "durante parte del día, los niños se agrupan por su nivel de aprendizaje en lugar de por su grado, como en la enseñanza en el nivel adecuado"
+        },
+        "zh": {
+          "name": "针对性教学",
+          "description": "在一天中的部分时间里，儿童按学习水平而非年级分组，就像按适当水平教学那样"
+        },
+        "ar": {
+          "name": "تدريس موجه",
+          "description": "يُجمَّع الأطفال لجزء من اليوم حسب مستوى تعلمهم بدلًا من صفهم الدراسي، كما في التدريس على المستوى المناسب"
+        }
+      }
     },
     {
       "name": "targeted instruction (education solution)",
       "from": "targeted instruction",
       "verb": "is a",
       "to": "education solution",
-      "description": "'targeted instruction' is one of the compared education solutions."
+      "description": "'targeted instruction' is one of the compared education solutions.",
+      "translations": {
+        "de": {
+          "name": "gezielter Unterricht (Lösung für die Bildung)",
+          "description": "„gezielter Unterricht“ ist eine der verglichenen Lösungen für die Bildung."
+        },
+        "it": {
+          "name": "insegnamento mirato (soluzione per l'istruzione)",
+          "description": "«insegnamento mirato» è una delle soluzioni per l'istruzione confrontate."
+        },
+        "fr": {
+          "name": "enseignement ciblé (solution pour l'éducation)",
+          "description": "« enseignement ciblé » est l'une des solutions pour l'éducation comparées."
+        },
+        "es": {
+          "name": "enseñanza focalizada (solución para la educación)",
+          "description": "«enseñanza focalizada» es una de las soluciones para la educación comparadas."
+        },
+        "zh": {
+          "name": "针对性教学（教育解决方案）",
+          "description": "“针对性教学”是所比较的教育解决方案之一。"
+        },
+        "ar": {
+          "name": "تدريس موجه (حل التعليم)",
+          "description": "«تدريس موجه» أحد حلول التعليم المقارنة."
+        }
+      }
     },
     {
       "name": "preschool (education solution)",
       "from": "preschool",
       "verb": "is a",
       "to": "education solution",
-      "description": "'preschool' is one of the compared education solutions."
+      "description": "'preschool' is one of the compared education solutions.",
+      "translations": {
+        "de": {
+          "name": "Vorschule (Lösung für die Bildung)",
+          "description": "„Vorschule“ ist eine der verglichenen Lösungen für die Bildung."
+        },
+        "it": {
+          "name": "scuola dell'infanzia (soluzione per l'istruzione)",
+          "description": "«scuola dell'infanzia» è una delle soluzioni per l'istruzione confrontate."
+        },
+        "fr": {
+          "name": "école maternelle (solution pour l'éducation)",
+          "description": "« école maternelle » est l'une des solutions pour l'éducation comparées."
+        },
+        "es": {
+          "name": "preescolar (solución para la educación)",
+          "description": "«preescolar» es una de las soluciones para la educación comparadas."
+        },
+        "zh": {
+          "name": "学前教育（教育解决方案）",
+          "description": "“学前教育”是所比较的教育解决方案之一。"
+        },
+        "ar": {
+          "name": "تعليم ما قبل المدرسة (حل التعليم)",
+          "description": "«تعليم ما قبل المدرسة» أحد حلول التعليم المقارنة."
+        }
+      }
     },
     {
       "name": "parenting programs",
       "from": "programs",
       "verb": "of",
       "to": "parenting",
-      "description": "home visits that show parents how to play, talk and read with their small children"
+      "description": "home visits that show parents how to play, talk and read with their small children",
+      "translations": {
+        "de": {
+          "name": "Elternprogramme",
+          "description": "Hausbesuche, die Eltern zeigen, wie sie mit ihren kleinen Kindern spielen, sprechen und lesen können"
+        },
+        "it": {
+          "name": "programmi per la genitorialità",
+          "description": "visite a domicilio che mostrano ai genitori come giocare, parlare e leggere con i loro bambini piccoli"
+        },
+        "fr": {
+          "name": "programmes de parentalité",
+          "description": "des visites à domicile qui montrent aux parents comment jouer, parler et lire avec leurs jeunes enfants"
+        },
+        "es": {
+          "name": "programas de crianza",
+          "description": "visitas a domicilio que muestran a los padres cómo jugar, hablar y leer con sus hijos pequeños"
+        },
+        "zh": {
+          "name": "育儿项目",
+          "description": "通过家访向父母展示如何与年幼的孩子一起玩耍、交谈和阅读"
+        },
+        "ar": {
+          "name": "برامج التربية الوالدية",
+          "description": "زيارات منزلية تُري الآباء كيف يلعبون ويتحدثون ويقرؤون مع أطفالهم الصغار"
+        }
+      }
     },
     {
       "name": "parenting programs (education solution)",
       "from": "parenting programs",
       "verb": "is a",
       "to": "education solution",
-      "description": "'parenting programs' is one of the compared education solutions."
+      "description": "'parenting programs' is one of the compared education solutions.",
+      "translations": {
+        "de": {
+          "name": "Elternprogramme (Lösung für die Bildung)",
+          "description": "„Elternprogramme“ ist eine der verglichenen Lösungen für die Bildung."
+        },
+        "it": {
+          "name": "programmi per la genitorialità (soluzione per l'istruzione)",
+          "description": "«programmi per la genitorialità» è una delle soluzioni per l'istruzione confrontate."
+        },
+        "fr": {
+          "name": "programmes de parentalité (solution pour l'éducation)",
+          "description": "« programmes de parentalité » est l'une des solutions pour l'éducation comparées."
+        },
+        "es": {
+          "name": "programas de crianza (solución para la educación)",
+          "description": "«programas de crianza» es una de las soluciones para la educación comparadas."
+        },
+        "zh": {
+          "name": "育儿项目（教育解决方案）",
+          "description": "“育儿项目”是所比较的教育解决方案之一。"
+        },
+        "ar": {
+          "name": "برامج التربية الوالدية (حل التعليم)",
+          "description": "«برامج التربية الوالدية» أحد حلول التعليم المقارنة."
+        }
+      }
     },
     {
       "name": "teacher coaching",
       "from": "coaching",
       "verb": "of",
       "to": "teacher",
-      "description": "an experienced coach regularly watches lessons and gives each teacher feedback"
+      "description": "an experienced coach regularly watches lessons and gives each teacher feedback",
+      "translations": {
+        "de": {
+          "name": "Coaching von Lehrkräften",
+          "description": "ein erfahrener Coach beobachtet regelmäßig den Unterricht und gibt jeder Lehrkraft Rückmeldung"
+        },
+        "it": {
+          "name": "coaching degli insegnanti",
+          "description": "un coach esperto osserva regolarmente le lezioni e dà un riscontro a ogni insegnante"
+        },
+        "fr": {
+          "name": "coaching des enseignants",
+          "description": "un coach expérimenté observe régulièrement les cours et donne un retour à chaque enseignant"
+        },
+        "es": {
+          "name": "coaching docente",
+          "description": "un coach experimentado observa regularmente las clases y da retroalimentación a cada docente"
+        },
+        "zh": {
+          "name": "教师教练指导",
+          "description": "一名经验丰富的教练定期听课，并向每位教师提供反馈"
+        },
+        "ar": {
+          "name": "تدريب توجيهي للمعلمين",
+          "description": "يراقب مدرب متمرس الدروس بانتظام ويقدم ملاحظات لكل معلم"
+        }
+      }
     },
     {
       "name": "teacher coaching (education solution)",
       "from": "teacher coaching",
       "verb": "is a",
       "to": "education solution",
-      "description": "'teacher coaching' is one of the compared education solutions."
+      "description": "'teacher coaching' is one of the compared education solutions.",
+      "translations": {
+        "de": {
+          "name": "Coaching von Lehrkräften (Lösung für die Bildung)",
+          "description": "„Coaching von Lehrkräften“ ist eine der verglichenen Lösungen für die Bildung."
+        },
+        "it": {
+          "name": "coaching degli insegnanti (soluzione per l'istruzione)",
+          "description": "«coaching degli insegnanti» è una delle soluzioni per l'istruzione confrontate."
+        },
+        "fr": {
+          "name": "coaching des enseignants (solution pour l'éducation)",
+          "description": "« coaching des enseignants » est l'une des solutions pour l'éducation comparées."
+        },
+        "es": {
+          "name": "coaching docente (solución para la educación)",
+          "description": "«coaching docente» es una de las soluciones para la educación comparadas."
+        },
+        "zh": {
+          "name": "教师教练指导（教育解决方案）",
+          "description": "“教师教练指导”是所比较的教育解决方案之一。"
+        },
+        "ar": {
+          "name": "تدريب توجيهي للمعلمين (حل التعليم)",
+          "description": "«تدريب توجيهي للمعلمين» أحد حلول التعليم المقارنة."
+        }
+      }
     },
     {
       "name": "teacher training",
       "from": "training",
       "verb": "of",
       "to": "teacher",
-      "description": "a practical training before and during the service that teaches teachers how to teach reading and maths"
+      "description": "a practical training before and during the service that teaches teachers how to teach reading and maths",
+      "translations": {
+        "de": {
+          "name": "Lehrkräftebildung",
+          "description": "eine praktische Ausbildung vor und während des Schuldienstes, die Lehrkräften vermittelt, wie sie Lesen und Mathematik unterrichten"
+        },
+        "it": {
+          "name": "formazione degli insegnanti",
+          "description": "una formazione pratica prima e durante il servizio che insegna agli insegnanti come insegnare la lettura e la matematica"
+        },
+        "fr": {
+          "name": "formation des enseignants",
+          "description": "une formation pratique avant et pendant le service qui apprend aux enseignants à enseigner la lecture et les mathématiques"
+        },
+        "es": {
+          "name": "formación docente",
+          "description": "una formación práctica antes y durante el servicio que enseña a los docentes a enseñar lectura y matemáticas"
+        },
+        "zh": {
+          "name": "教师培训",
+          "description": "职前和在职的实践培训，教教师如何教授阅读和数学"
+        },
+        "ar": {
+          "name": "تدريب المعلمين",
+          "description": "تدريب عملي قبل الخدمة وأثناءها يعلّم المعلمين كيفية تدريس القراءة والرياضيات"
+        }
+      }
     },
     {
       "name": "teacher training (education solution)",
       "from": "teacher training",
       "verb": "is a",
       "to": "education solution",
-      "description": "'teacher training' is one of the compared education solutions."
+      "description": "'teacher training' is one of the compared education solutions.",
+      "translations": {
+        "de": {
+          "name": "Lehrkräftebildung (Lösung für die Bildung)",
+          "description": "„Lehrkräftebildung“ ist eine der verglichenen Lösungen für die Bildung."
+        },
+        "it": {
+          "name": "formazione degli insegnanti (soluzione per l'istruzione)",
+          "description": "«formazione degli insegnanti» è una delle soluzioni per l'istruzione confrontate."
+        },
+        "fr": {
+          "name": "formation des enseignants (solution pour l'éducation)",
+          "description": "« formation des enseignants » est l'une des solutions pour l'éducation comparées."
+        },
+        "es": {
+          "name": "formación docente (solución para la educación)",
+          "description": "«formación docente» es una de las soluciones para la educación comparadas."
+        },
+        "zh": {
+          "name": "教师培训（教育解决方案）",
+          "description": "“教师培训”是所比较的教育解决方案之一。"
+        },
+        "ar": {
+          "name": "تدريب المعلمين (حل التعليم)",
+          "description": "«تدريب المعلمين» أحد حلول التعليم المقارنة."
+        }
+      }
     },
     {
       "name": "mother tongue",
       "from": "tongue",
       "verb": "of",
-      "to": "mother"
+      "to": "mother",
+      "translations": {
+        "de": {
+          "name": "Muttersprache"
+        },
+        "it": {
+          "name": "lingua madre"
+        },
+        "fr": {
+          "name": "langue maternelle"
+        },
+        "es": {
+          "name": "lengua materna"
+        },
+        "zh": {
+          "name": "母语"
+        },
+        "ar": {
+          "name": "اللغة الأم"
+        }
+      }
     },
     {
       "name": "mother tongue instruction",
       "from": "instruction",
       "verb": "of",
       "to": "mother tongue",
-      "description": "children learn to read in the language they speak at home before they switch to the official language"
+      "description": "children learn to read in the language they speak at home before they switch to the official language",
+      "translations": {
+        "de": {
+          "name": "muttersprachlicher Unterricht",
+          "description": "Kinder lernen in der Sprache lesen, die sie zu Hause sprechen, bevor sie zur Amtssprache wechseln"
+        },
+        "it": {
+          "name": "insegnamento nella lingua madre",
+          "description": "i bambini imparano a leggere nella lingua che parlano a casa prima di passare alla lingua ufficiale"
+        },
+        "fr": {
+          "name": "enseignement en langue maternelle",
+          "description": "les enfants apprennent à lire dans la langue qu'ils parlent à la maison avant de passer à la langue officielle"
+        },
+        "es": {
+          "name": "enseñanza en lengua materna",
+          "description": "los niños aprenden a leer en la lengua que hablan en casa antes de pasar a la lengua oficial"
+        },
+        "zh": {
+          "name": "母语教学",
+          "description": "儿童先用在家里说的语言学习阅读，然后再转向官方语言"
+        },
+        "ar": {
+          "name": "التدريس باللغة الأم",
+          "description": "يتعلم الأطفال القراءة باللغة التي يتحدثونها في المنزل قبل أن ينتقلوا إلى اللغة الرسمية"
+        }
+      }
     },
     {
       "name": "mother tongue instruction (education solution)",
       "from": "mother tongue instruction",
       "verb": "is a",
       "to": "education solution",
-      "description": "'mother tongue instruction' is one of the compared education solutions."
+      "description": "'mother tongue instruction' is one of the compared education solutions.",
+      "translations": {
+        "de": {
+          "name": "muttersprachlicher Unterricht (Lösung für die Bildung)",
+          "description": "„muttersprachlicher Unterricht“ ist eine der verglichenen Lösungen für die Bildung."
+        },
+        "it": {
+          "name": "insegnamento nella lingua madre (soluzione per l'istruzione)",
+          "description": "«insegnamento nella lingua madre» è una delle soluzioni per l'istruzione confrontate."
+        },
+        "fr": {
+          "name": "enseignement en langue maternelle (solution pour l'éducation)",
+          "description": "« enseignement en langue maternelle » est l'une des solutions pour l'éducation comparées."
+        },
+        "es": {
+          "name": "enseñanza en lengua materna (solución para la educación)",
+          "description": "«enseñanza en lengua materna» es una de las soluciones para la educación comparadas."
+        },
+        "zh": {
+          "name": "母语教学（教育解决方案）",
+          "description": "“母语教学”是所比较的教育解决方案之一。"
+        },
+        "ar": {
+          "name": "التدريس باللغة الأم (حل التعليم)",
+          "description": "«التدريس باللغة الأم» أحد حلول التعليم المقارنة."
+        }
+      }
     },
     {
       "name": "phonics (education solution)",
       "from": "phonics",
       "verb": "is a",
       "to": "education solution",
-      "description": "'phonics' is one of the compared education solutions."
+      "description": "'phonics' is one of the compared education solutions.",
+      "translations": {
+        "de": {
+          "name": "Lautiermethode (Lösung für die Bildung)",
+          "description": "„Lautiermethode“ ist eine der verglichenen Lösungen für die Bildung."
+        },
+        "it": {
+          "name": "metodo fonico (soluzione per l'istruzione)",
+          "description": "«metodo fonico» è una delle soluzioni per l'istruzione confrontate."
+        },
+        "fr": {
+          "name": "méthode phonique (solution pour l'éducation)",
+          "description": "« méthode phonique » est l'une des solutions pour l'éducation comparées."
+        },
+        "es": {
+          "name": "método fónico (solución para la educación)",
+          "description": "«método fónico» es una de las soluciones para la educación comparadas."
+        },
+        "zh": {
+          "name": "自然拼读（教育解决方案）",
+          "description": "“自然拼读”是所比较的教育解决方案之一。"
+        },
+        "ar": {
+          "name": "طريقة صوتية (حل التعليم)",
+          "description": "«طريقة صوتية» أحد حلول التعليم المقارنة."
+        }
+      }
     },
     {
       "name": "school meals",
       "from": "meals",
       "verb": "of",
       "to": "school",
-      "description": "a free daily meal at school for every child"
+      "description": "a free daily meal at school for every child",
+      "translations": {
+        "de": {
+          "name": "Schulspeisung",
+          "description": "eine kostenlose tägliche Mahlzeit in der Schule für jedes Kind"
+        },
+        "it": {
+          "name": "pasti scolastici",
+          "description": "un pasto quotidiano gratuito a scuola per ogni bambino"
+        },
+        "fr": {
+          "name": "repas scolaires",
+          "description": "un repas quotidien gratuit à l'école pour chaque enfant"
+        },
+        "es": {
+          "name": "comidas escolares",
+          "description": "una comida diaria gratuita en la escuela para cada niño"
+        },
+        "zh": {
+          "name": "学校供餐",
+          "description": "在学校为每个儿童提供的免费每日一餐"
+        },
+        "ar": {
+          "name": "وجبات مدرسية",
+          "description": "وجبة يومية مجانية في المدرسة لكل طفل"
+        }
+      }
     },
     {
       "name": "school meals (education solution)",
       "from": "school meals",
       "verb": "is a",
       "to": "education solution",
-      "description": "'school meals' is one of the compared education solutions."
+      "description": "'school meals' is one of the compared education solutions.",
+      "translations": {
+        "de": {
+          "name": "Schulspeisung (Lösung für die Bildung)",
+          "description": "„Schulspeisung“ ist eine der verglichenen Lösungen für die Bildung."
+        },
+        "it": {
+          "name": "pasti scolastici (soluzione per l'istruzione)",
+          "description": "«pasti scolastici» è una delle soluzioni per l'istruzione confrontate."
+        },
+        "fr": {
+          "name": "repas scolaires (solution pour l'éducation)",
+          "description": "« repas scolaires » est l'une des solutions pour l'éducation comparées."
+        },
+        "es": {
+          "name": "comidas escolares (solución para la educación)",
+          "description": "«comidas escolares» es una de las soluciones para la educación comparadas."
+        },
+        "zh": {
+          "name": "学校供餐（教育解决方案）",
+          "description": "“学校供餐”是所比较的教育解决方案之一。"
+        },
+        "ar": {
+          "name": "وجبات مدرسية (حل التعليم)",
+          "description": "«وجبات مدرسية» أحد حلول التعليم المقارنة."
+        }
+      }
     },
     {
       "name": "deworming (education solution)",
       "from": "deworming",
       "verb": "is a",
       "to": "education solution",
-      "description": "'deworming' is one of the compared education solutions."
+      "description": "'deworming' is one of the compared education solutions.",
+      "translations": {
+        "de": {
+          "name": "Entwurmung (Lösung für die Bildung)",
+          "description": "„Entwurmung“ ist eine der verglichenen Lösungen für die Bildung."
+        },
+        "it": {
+          "name": "sverminazione (soluzione per l'istruzione)",
+          "description": "«sverminazione» è una delle soluzioni per l'istruzione confrontate."
+        },
+        "fr": {
+          "name": "déparasitage (solution pour l'éducation)",
+          "description": "« déparasitage » est l'une des solutions pour l'éducation comparées."
+        },
+        "es": {
+          "name": "desparasitación (solución para la educación)",
+          "description": "«desparasitación» es una de las soluciones para la educación comparadas."
+        },
+        "zh": {
+          "name": "驱虫（教育解决方案）",
+          "description": "“驱虫”是所比较的教育解决方案之一。"
+        },
+        "ar": {
+          "name": "إزالة الديدان (حل التعليم)",
+          "description": "«إزالة الديدان» أحد حلول التعليم المقارنة."
+        }
+      }
     },
     {
       "name": "eyeglasses (education solution)",
       "from": "eyeglasses",
       "verb": "is a",
       "to": "education solution",
-      "description": "'eyeglasses' is one of the compared education solutions."
+      "description": "'eyeglasses' is one of the compared education solutions.",
+      "translations": {
+        "de": {
+          "name": "Brille (Lösung für die Bildung)",
+          "description": "„Brille“ ist eine der verglichenen Lösungen für die Bildung."
+        },
+        "it": {
+          "name": "occhiali (soluzione per l'istruzione)",
+          "description": "«occhiali» è una delle soluzioni per l'istruzione confrontate."
+        },
+        "fr": {
+          "name": "lunettes (solution pour l'éducation)",
+          "description": "« lunettes » est l'une des solutions pour l'éducation comparées."
+        },
+        "es": {
+          "name": "gafas (solución para la educación)",
+          "description": "«gafas» es una de las soluciones para la educación comparadas."
+        },
+        "zh": {
+          "name": "眼镜（教育解决方案）",
+          "description": "“眼镜”是所比较的教育解决方案之一。"
+        },
+        "ar": {
+          "name": "نظارات (حل التعليم)",
+          "description": "«نظارات» أحد حلول التعليم المقارنة."
+        }
+      }
     },
     {
       "name": "cash transfers",
@@ -511,7 +1723,33 @@
       "from": "conditional cash transfers",
       "verb": "is a",
       "to": "education solution",
-      "description": "'conditional cash transfers' is one of the compared education solutions."
+      "description": "'conditional cash transfers' is one of the compared education solutions.",
+      "translations": {
+        "de": {
+          "name": "bedingte Geldtransfers (Lösung für die Bildung)",
+          "description": "„bedingte Geldtransfers“ ist eine der verglichenen Lösungen für die Bildung."
+        },
+        "it": {
+          "name": "trasferimenti monetari condizionati (soluzione per l'istruzione)",
+          "description": "«trasferimenti monetari condizionati» è una delle soluzioni per l'istruzione confrontate."
+        },
+        "fr": {
+          "name": "transferts monétaires conditionnels (solution pour l'éducation)",
+          "description": "« transferts monétaires conditionnels » est l'une des solutions pour l'éducation comparées."
+        },
+        "es": {
+          "name": "transferencias monetarias condicionadas (solución para la educación)",
+          "description": "«transferencias monetarias condicionadas» es una de las soluciones para la educación comparadas."
+        },
+        "zh": {
+          "name": "有条件现金转移支付（教育解决方案）",
+          "description": "“有条件现金转移支付”是所比较的教育解决方案之一。"
+        },
+        "ar": {
+          "name": "تحويلات نقدية مشروطة (حل التعليم)",
+          "description": "«تحويلات نقدية مشروطة» أحد حلول التعليم المقارنة."
+        }
+      }
     },
     {
       "name": "secondary education",
@@ -524,303 +1762,1417 @@
       "from": "secondary education",
       "verb": "kind of",
       "to": "free",
-      "description": "no tuition and exam fees for secondary school"
+      "description": "no tuition and exam fees for secondary school",
+      "translations": {
+        "de": {
+          "name": "kostenlose Sekundarbildung",
+          "description": "keine Schul- und Prüfungsgebühren für die Sekundarschule"
+        },
+        "it": {
+          "name": "istruzione secondaria gratuita",
+          "description": "nessuna tassa scolastica né d'esame per la scuola secondaria"
+        },
+        "fr": {
+          "name": "enseignement secondaire gratuit",
+          "description": "aucuns frais de scolarité ni d'examen pour l'école secondaire"
+        },
+        "es": {
+          "name": "educación secundaria gratuita",
+          "description": "sin tasas de matrícula ni de examen para la escuela secundaria"
+        },
+        "zh": {
+          "name": "免费中等教育",
+          "description": "中学免收学费和考试费"
+        },
+        "ar": {
+          "name": "التعليم الثانوي المجاني",
+          "description": "لا رسوم دراسية ولا رسوم امتحانات في المدرسة الثانوية"
+        }
+      }
     },
     {
       "name": "free secondary education (education solution)",
       "from": "free secondary education",
       "verb": "is a",
       "to": "education solution",
-      "description": "'free secondary education' is one of the compared education solutions."
+      "description": "'free secondary education' is one of the compared education solutions.",
+      "translations": {
+        "de": {
+          "name": "kostenlose Sekundarbildung (Lösung für die Bildung)",
+          "description": "„kostenlose Sekundarbildung“ ist eine der verglichenen Lösungen für die Bildung."
+        },
+        "it": {
+          "name": "istruzione secondaria gratuita (soluzione per l'istruzione)",
+          "description": "«istruzione secondaria gratuita» è una delle soluzioni per l'istruzione confrontate."
+        },
+        "fr": {
+          "name": "enseignement secondaire gratuit (solution pour l'éducation)",
+          "description": "« enseignement secondaire gratuit » est l'une des solutions pour l'éducation comparées."
+        },
+        "es": {
+          "name": "educación secundaria gratuita (solución para la educación)",
+          "description": "«educación secundaria gratuita» es una de las soluciones para la educación comparadas."
+        },
+        "zh": {
+          "name": "免费中等教育（教育解决方案）",
+          "description": "“免费中等教育”是所比较的教育解决方案之一。"
+        },
+        "ar": {
+          "name": "التعليم الثانوي المجاني (حل التعليم)",
+          "description": "«التعليم الثانوي المجاني» أحد حلول التعليم المقارنة."
+        }
+      }
     },
     {
       "name": "school construction",
       "from": "construction",
       "verb": "of",
       "to": "school",
-      "description": "new schools near every village so that no child has a long way to school"
+      "description": "new schools near every village so that no child has a long way to school",
+      "translations": {
+        "de": {
+          "name": "Schulbau",
+          "description": "neue Schulen in der Nähe jedes Dorfes, damit kein Kind einen langen Schulweg hat"
+        },
+        "it": {
+          "name": "costruzione di scuole",
+          "description": "nuove scuole vicino a ogni villaggio, affinché nessun bambino debba fare molta strada per andare a scuola"
+        },
+        "fr": {
+          "name": "construction d'écoles",
+          "description": "de nouvelles écoles près de chaque village pour qu'aucun enfant n'ait un long chemin jusqu'à l'école"
+        },
+        "es": {
+          "name": "construcción de escuelas",
+          "description": "nuevas escuelas cerca de cada aldea para que ningún niño tenga un largo camino hasta la escuela"
+        },
+        "zh": {
+          "name": "学校建设",
+          "description": "在每个村庄附近新建学校，使没有儿童需要长途上学"
+        },
+        "ar": {
+          "name": "بناء المدارس",
+          "description": "مدارس جديدة قرب كل قرية حتى لا يقطع أي طفل طريقًا طويلًا إلى المدرسة"
+        }
+      }
     },
     {
       "name": "school construction (education solution)",
       "from": "school construction",
       "verb": "is a",
       "to": "education solution",
-      "description": "'school construction' is one of the compared education solutions."
+      "description": "'school construction' is one of the compared education solutions.",
+      "translations": {
+        "de": {
+          "name": "Schulbau (Lösung für die Bildung)",
+          "description": "„Schulbau“ ist eine der verglichenen Lösungen für die Bildung."
+        },
+        "it": {
+          "name": "costruzione di scuole (soluzione per l'istruzione)",
+          "description": "«costruzione di scuole» è una delle soluzioni per l'istruzione confrontate."
+        },
+        "fr": {
+          "name": "construction d'écoles (solution pour l'éducation)",
+          "description": "« construction d'écoles » est l'une des solutions pour l'éducation comparées."
+        },
+        "es": {
+          "name": "construcción de escuelas (solución para la educación)",
+          "description": "«construcción de escuelas» es una de las soluciones para la educación comparadas."
+        },
+        "zh": {
+          "name": "学校建设（教育解决方案）",
+          "description": "“学校建设”是所比较的教育解决方案之一。"
+        },
+        "ar": {
+          "name": "بناء المدارس (حل التعليم)",
+          "description": "«بناء المدارس» أحد حلول التعليم المقارنة."
+        }
+      }
     },
     {
       "name": "returns information",
       "from": "information",
       "verb": "of",
       "to": "returns",
-      "description": "students and parents are told how much more a person earns with more schooling"
+      "description": "students and parents are told how much more a person earns with more schooling",
+      "translations": {
+        "de": {
+          "name": "Information über Bildungsrenditen",
+          "description": "Schülerinnen, Schülern und Eltern wird mitgeteilt, wie viel mehr eine Person mit mehr Schulbildung verdient"
+        },
+        "it": {
+          "name": "informazione sui rendimenti dell'istruzione",
+          "description": "a studenti e genitori viene detto quanto guadagna in più una persona con più scolarizzazione"
+        },
+        "fr": {
+          "name": "information sur les rendements de l'éducation",
+          "description": "on indique aux élèves et aux parents combien une personne gagne de plus avec davantage de scolarité"
+        },
+        "es": {
+          "name": "información sobre los rendimientos de la educación",
+          "description": "se informa a los estudiantes y a los padres de cuánto más gana una persona con más escolaridad"
+        },
+        "zh": {
+          "name": "教育收益信息",
+          "description": "告知学生和家长，一个人多接受学校教育能多挣多少钱"
+        },
+        "ar": {
+          "name": "معلومات عن عوائد التعليم",
+          "description": "يُبلَّغ الطلاب وأولياء الأمور بمقدار ما يكسبه الشخص إضافيًا مع مزيد من التعليم المدرسي"
+        }
+      }
     },
     {
       "name": "returns information (education solution)",
       "from": "returns information",
       "verb": "is a",
       "to": "education solution",
-      "description": "'returns information' is one of the compared education solutions."
+      "description": "'returns information' is one of the compared education solutions.",
+      "translations": {
+        "de": {
+          "name": "Information über Bildungsrenditen (Lösung für die Bildung)",
+          "description": "„Information über Bildungsrenditen“ ist eine der verglichenen Lösungen für die Bildung."
+        },
+        "it": {
+          "name": "informazione sui rendimenti dell'istruzione (soluzione per l'istruzione)",
+          "description": "«informazione sui rendimenti dell'istruzione» è una delle soluzioni per l'istruzione confrontate."
+        },
+        "fr": {
+          "name": "information sur les rendements de l'éducation (solution pour l'éducation)",
+          "description": "« information sur les rendements de l'éducation » est l'une des solutions pour l'éducation comparées."
+        },
+        "es": {
+          "name": "información sobre los rendimientos de la educación (solución para la educación)",
+          "description": "«información sobre los rendimientos de la educación» es una de las soluciones para la educación comparadas."
+        },
+        "zh": {
+          "name": "教育收益信息（教育解决方案）",
+          "description": "“教育收益信息”是所比较的教育解决方案之一。"
+        },
+        "ar": {
+          "name": "معلومات عن عوائد التعليم (حل التعليم)",
+          "description": "«معلومات عن عوائد التعليم» أحد حلول التعليم المقارنة."
+        }
+      }
     },
     {
       "name": "performance pay",
       "from": "pay",
       "verb": "of",
-      "to": "performance"
+      "to": "performance",
+      "translations": {
+        "de": {
+          "name": "leistungsabhängige Bezahlung"
+        },
+        "it": {
+          "name": "retribuzione legata ai risultati"
+        },
+        "fr": {
+          "name": "rémunération à la performance"
+        },
+        "es": {
+          "name": "remuneración por desempeño"
+        },
+        "zh": {
+          "name": "绩效薪酬"
+        },
+        "ar": {
+          "name": "أجر مرتبط بالأداء"
+        }
+      }
     },
     {
       "name": "teacher performance pay",
       "from": "performance pay",
       "verb": "of",
       "to": "teacher",
-      "description": "a bonus for teachers whose students improve on independent tests"
+      "description": "a bonus for teachers whose students improve on independent tests",
+      "translations": {
+        "de": {
+          "name": "leistungsabhängige Bezahlung von Lehrkräften",
+          "description": "ein Bonus für Lehrkräfte, deren Schülerinnen und Schüler sich in unabhängigen Tests verbessern"
+        },
+        "it": {
+          "name": "retribuzione degli insegnanti legata ai risultati",
+          "description": "un premio per gli insegnanti i cui studenti migliorano nei test indipendenti"
+        },
+        "fr": {
+          "name": "rémunération des enseignants à la performance",
+          "description": "une prime pour les enseignants dont les élèves progressent aux tests indépendants"
+        },
+        "es": {
+          "name": "remuneración docente por desempeño",
+          "description": "una bonificación para los docentes cuyos alumnos mejoran en pruebas independientes"
+        },
+        "zh": {
+          "name": "教师绩效薪酬",
+          "description": "为学生在独立测试中取得进步的教师发放的奖金"
+        },
+        "ar": {
+          "name": "أجر المعلمين المرتبط بالأداء",
+          "description": "مكافأة للمعلمين الذين يتحسن طلابهم في الاختبارات المستقلة"
+        }
+      }
     },
     {
       "name": "teacher performance pay (education solution)",
       "from": "teacher performance pay",
       "verb": "is a",
       "to": "education solution",
-      "description": "'teacher performance pay' is one of the compared education solutions."
+      "description": "'teacher performance pay' is one of the compared education solutions.",
+      "translations": {
+        "de": {
+          "name": "leistungsabhängige Bezahlung von Lehrkräften (Lösung für die Bildung)",
+          "description": "„leistungsabhängige Bezahlung von Lehrkräften“ ist eine der verglichenen Lösungen für die Bildung."
+        },
+        "it": {
+          "name": "retribuzione degli insegnanti legata ai risultati (soluzione per l'istruzione)",
+          "description": "«retribuzione degli insegnanti legata ai risultati» è una delle soluzioni per l'istruzione confrontate."
+        },
+        "fr": {
+          "name": "rémunération des enseignants à la performance (solution pour l'éducation)",
+          "description": "« rémunération des enseignants à la performance » est l'une des solutions pour l'éducation comparées."
+        },
+        "es": {
+          "name": "remuneración docente por desempeño (solución para la educación)",
+          "description": "«remuneración docente por desempeño» es una de las soluciones para la educación comparadas."
+        },
+        "zh": {
+          "name": "教师绩效薪酬（教育解决方案）",
+          "description": "“教师绩效薪酬”是所比较的教育解决方案之一。"
+        },
+        "ar": {
+          "name": "أجر المعلمين المرتبط بالأداء (حل التعليم)",
+          "description": "«أجر المعلمين المرتبط بالأداء» أحد حلول التعليم المقارنة."
+        }
+      }
     },
     {
       "name": "attendance monitoring",
       "from": "monitoring",
       "verb": "of",
-      "to": "attendance"
+      "to": "attendance",
+      "translations": {
+        "de": {
+          "name": "Anwesenheitskontrolle"
+        },
+        "it": {
+          "name": "monitoraggio delle presenze"
+        },
+        "fr": {
+          "name": "contrôle de la présence"
+        },
+        "es": {
+          "name": "control de asistencia"
+        },
+        "zh": {
+          "name": "出勤监测"
+        },
+        "ar": {
+          "name": "مراقبة الحضور"
+        }
+      }
     },
     {
       "name": "teacher attendance monitoring",
       "from": "attendance monitoring",
       "verb": "of",
       "to": "teacher",
-      "description": "the presence of teachers is checked every day and linked to their pay"
+      "description": "the presence of teachers is checked every day and linked to their pay",
+      "translations": {
+        "de": {
+          "name": "Anwesenheitskontrolle von Lehrkräften",
+          "description": "die Anwesenheit der Lehrkräfte wird täglich kontrolliert und an ihre Bezahlung gekoppelt"
+        },
+        "it": {
+          "name": "monitoraggio delle presenze degli insegnanti",
+          "description": "la presenza degli insegnanti viene controllata ogni giorno e collegata alla loro retribuzione"
+        },
+        "fr": {
+          "name": "contrôle de la présence des enseignants",
+          "description": "la présence des enseignants est contrôlée chaque jour et liée à leur rémunération"
+        },
+        "es": {
+          "name": "control de asistencia docente",
+          "description": "la presencia de los docentes se comprueba cada día y se vincula a su remuneración"
+        },
+        "zh": {
+          "name": "教师出勤监测",
+          "description": "每天检查教师的出勤情况，并与其薪酬挂钩"
+        },
+        "ar": {
+          "name": "مراقبة حضور المعلمين",
+          "description": "يُتحقق من حضور المعلمين كل يوم ويُربط بأجرهم"
+        }
+      }
     },
     {
       "name": "teacher attendance monitoring (education solution)",
       "from": "teacher attendance monitoring",
       "verb": "is a",
       "to": "education solution",
-      "description": "'teacher attendance monitoring' is one of the compared education solutions."
+      "description": "'teacher attendance monitoring' is one of the compared education solutions.",
+      "translations": {
+        "de": {
+          "name": "Anwesenheitskontrolle von Lehrkräften (Lösung für die Bildung)",
+          "description": "„Anwesenheitskontrolle von Lehrkräften“ ist eine der verglichenen Lösungen für die Bildung."
+        },
+        "it": {
+          "name": "monitoraggio delle presenze degli insegnanti (soluzione per l'istruzione)",
+          "description": "«monitoraggio delle presenze degli insegnanti» è una delle soluzioni per l'istruzione confrontate."
+        },
+        "fr": {
+          "name": "contrôle de la présence des enseignants (solution pour l'éducation)",
+          "description": "« contrôle de la présence des enseignants » est l'une des solutions pour l'éducation comparées."
+        },
+        "es": {
+          "name": "control de asistencia docente (solución para la educación)",
+          "description": "«control de asistencia docente» es una de las soluciones para la educación comparadas."
+        },
+        "zh": {
+          "name": "教师出勤监测（教育解决方案）",
+          "description": "“教师出勤监测”是所比较的教育解决方案之一。"
+        },
+        "ar": {
+          "name": "مراقبة حضور المعلمين (حل التعليم)",
+          "description": "«مراقبة حضور المعلمين» أحد حلول التعليم المقارنة."
+        }
+      }
     },
     {
       "name": "computer-aided",
       "from": "aided",
       "verb": "with",
-      "to": "computer"
+      "to": "computer",
+      "translations": {
+        "de": {
+          "name": "computergestützt"
+        },
+        "it": {
+          "name": "assistito dal computer"
+        },
+        "fr": {
+          "name": "assisté par ordinateur"
+        },
+        "es": {
+          "name": "asistido por computadora"
+        },
+        "zh": {
+          "name": "计算机辅助"
+        },
+        "ar": {
+          "name": "بمساعدة الحاسوب"
+        }
+      }
     },
     {
       "name": "computer-aided instruction",
       "from": "instruction",
       "verb": "kind of",
       "to": "computer-aided",
-      "description": "learning software that adapts the exercises to the level of each child"
+      "description": "learning software that adapts the exercises to the level of each child",
+      "translations": {
+        "de": {
+          "name": "computergestützter Unterricht",
+          "description": "Lernsoftware, die die Übungen an das Niveau jedes Kindes anpasst"
+        },
+        "it": {
+          "name": "insegnamento assistito dal computer",
+          "description": "software didattico che adatta gli esercizi al livello di ogni bambino"
+        },
+        "fr": {
+          "name": "enseignement assisté par ordinateur",
+          "description": "un logiciel d'apprentissage qui adapte les exercices au niveau de chaque enfant"
+        },
+        "es": {
+          "name": "enseñanza asistida por computadora",
+          "description": "software de aprendizaje que adapta los ejercicios al nivel de cada niño"
+        },
+        "zh": {
+          "name": "计算机辅助教学",
+          "description": "根据每个儿童的水平调整练习的学习软件"
+        },
+        "ar": {
+          "name": "التدريس بمساعدة الحاسوب",
+          "description": "برمجيات تعلم تكيّف التمارين مع مستوى كل طفل"
+        }
+      }
     },
     {
       "name": "computer-aided instruction (education solution)",
       "from": "computer-aided instruction",
       "verb": "is a",
       "to": "education solution",
-      "description": "'computer-aided instruction' is one of the compared education solutions."
+      "description": "'computer-aided instruction' is one of the compared education solutions.",
+      "translations": {
+        "de": {
+          "name": "computergestützter Unterricht (Lösung für die Bildung)",
+          "description": "„computergestützter Unterricht“ ist eine der verglichenen Lösungen für die Bildung."
+        },
+        "it": {
+          "name": "insegnamento assistito dal computer (soluzione per l'istruzione)",
+          "description": "«insegnamento assistito dal computer» è una delle soluzioni per l'istruzione confrontate."
+        },
+        "fr": {
+          "name": "enseignement assisté par ordinateur (solution pour l'éducation)",
+          "description": "« enseignement assisté par ordinateur » est l'une des solutions pour l'éducation comparées."
+        },
+        "es": {
+          "name": "enseñanza asistida por computadora (solución para la educación)",
+          "description": "«enseñanza asistida por computadora» es una de las soluciones para la educación comparadas."
+        },
+        "zh": {
+          "name": "计算机辅助教学（教育解决方案）",
+          "description": "“计算机辅助教学”是所比较的教育解决方案之一。"
+        },
+        "ar": {
+          "name": "التدريس بمساعدة الحاسوب (حل التعليم)",
+          "description": "«التدريس بمساعدة الحاسوب» أحد حلول التعليم المقارنة."
+        }
+      }
     },
     {
       "name": "phone tutoring",
       "from": "tutoring",
       "verb": "of",
       "to": "phone",
-      "description": "short weekly phone calls and text messages to parents and children with maths exercises"
+      "description": "short weekly phone calls and text messages to parents and children with maths exercises",
+      "translations": {
+        "de": {
+          "name": "Telefonnachhilfe",
+          "description": "kurze wöchentliche Telefonanrufe und Textnachrichten an Eltern und Kinder mit Mathematikübungen"
+        },
+        "it": {
+          "name": "tutoraggio telefonico",
+          "description": "brevi telefonate settimanali e messaggi di testo a genitori e bambini con esercizi di matematica"
+        },
+        "fr": {
+          "name": "tutorat par téléphone",
+          "description": "de courts appels téléphoniques hebdomadaires et des SMS aux parents et aux enfants avec des exercices de mathématiques"
+        },
+        "es": {
+          "name": "tutoría telefónica",
+          "description": "breves llamadas telefónicas semanales y mensajes de texto a padres e hijos con ejercicios de matemáticas"
+        },
+        "zh": {
+          "name": "电话辅导",
+          "description": "每周给家长和儿童打简短的电话并发送短信，附带数学练习"
+        },
+        "ar": {
+          "name": "دروس تقوية عبر الهاتف",
+          "description": "مكالمات هاتفية أسبوعية قصيرة ورسائل نصية إلى الآباء والأطفال تتضمن تمارين في الرياضيات"
+        }
+      }
     },
     {
       "name": "phone tutoring (education solution)",
       "from": "phone tutoring",
       "verb": "is a",
       "to": "education solution",
-      "description": "'phone tutoring' is one of the compared education solutions."
+      "description": "'phone tutoring' is one of the compared education solutions.",
+      "translations": {
+        "de": {
+          "name": "Telefonnachhilfe (Lösung für die Bildung)",
+          "description": "„Telefonnachhilfe“ ist eine der verglichenen Lösungen für die Bildung."
+        },
+        "it": {
+          "name": "tutoraggio telefonico (soluzione per l'istruzione)",
+          "description": "«tutoraggio telefonico» è una delle soluzioni per l'istruzione confrontate."
+        },
+        "fr": {
+          "name": "tutorat par téléphone (solution pour l'éducation)",
+          "description": "« tutorat par téléphone » est l'une des solutions pour l'éducation comparées."
+        },
+        "es": {
+          "name": "tutoría telefónica (solución para la educación)",
+          "description": "«tutoría telefónica» es una de las soluciones para la educación comparadas."
+        },
+        "zh": {
+          "name": "电话辅导（教育解决方案）",
+          "description": "“电话辅导”是所比较的教育解决方案之一。"
+        },
+        "ar": {
+          "name": "دروس تقوية عبر الهاتف (حل التعليم)",
+          "description": "«دروس تقوية عبر الهاتف» أحد حلول التعليم المقارنة."
+        }
+      }
     },
     {
       "name": "remedial tutoring",
       "from": "tutoring",
       "verb": "kind of",
       "to": "remedial",
-      "description": "small group lessons for the children who fell far behind, e.g. after the school closures"
+      "description": "small group lessons for the children who fell far behind, e.g. after the school closures",
+      "translations": {
+        "de": {
+          "name": "Förderunterricht",
+          "description": "Unterricht in kleinen Gruppen für die Kinder, die weit zurückgefallen sind, z. B. nach den Schulschließungen"
+        },
+        "it": {
+          "name": "tutoraggio di recupero",
+          "description": "lezioni in piccoli gruppi per i bambini rimasti molto indietro, ad es. dopo le chiusure delle scuole"
+        },
+        "fr": {
+          "name": "tutorat de rattrapage",
+          "description": "des cours en petits groupes pour les enfants qui ont pris beaucoup de retard, p. ex. après les fermetures d'écoles"
+        },
+        "es": {
+          "name": "tutoría de refuerzo",
+          "description": "clases en grupos pequeños para los niños que se quedaron muy atrás, p. ej. después de los cierres de escuelas"
+        },
+        "zh": {
+          "name": "补救辅导",
+          "description": "为严重落后的儿童开设的小组课程，例如在学校停课之后"
+        },
+        "ar": {
+          "name": "دروس تقوية علاجية",
+          "description": "دروس في مجموعات صغيرة للأطفال الذين تأخروا كثيرًا، مثلًا بعد إغلاق المدارس"
+        }
+      }
     },
     {
       "name": "remedial tutoring (education solution)",
       "from": "remedial tutoring",
       "verb": "is a",
       "to": "education solution",
-      "description": "'remedial tutoring' is one of the compared education solutions."
+      "description": "'remedial tutoring' is one of the compared education solutions.",
+      "translations": {
+        "de": {
+          "name": "Förderunterricht (Lösung für die Bildung)",
+          "description": "„Förderunterricht“ ist eine der verglichenen Lösungen für die Bildung."
+        },
+        "it": {
+          "name": "tutoraggio di recupero (soluzione per l'istruzione)",
+          "description": "«tutoraggio di recupero» è una delle soluzioni per l'istruzione confrontate."
+        },
+        "fr": {
+          "name": "tutorat de rattrapage (solution pour l'éducation)",
+          "description": "« tutorat de rattrapage » est l'une des solutions pour l'éducation comparées."
+        },
+        "es": {
+          "name": "tutoría de refuerzo (solución para la educación)",
+          "description": "«tutoría de refuerzo» es una de las soluciones para la educación comparadas."
+        },
+        "zh": {
+          "name": "补救辅导（教育解决方案）",
+          "description": "“补救辅导”是所比较的教育解决方案之一。"
+        },
+        "ar": {
+          "name": "دروس تقوية علاجية (حل التعليم)",
+          "description": "«دروس تقوية علاجية» أحد حلول التعليم المقارنة."
+        }
+      }
     },
     {
       "name": "school bicycles",
       "from": "bicycles",
       "verb": "of",
       "to": "school",
-      "description": "a free bicycle for girls who continue to secondary school far from home"
+      "description": "a free bicycle for girls who continue to secondary school far from home",
+      "translations": {
+        "de": {
+          "name": "Schulfahrräder",
+          "description": "ein kostenloses Fahrrad für Mädchen, die auf eine weit von zu Hause entfernte Sekundarschule weitergehen"
+        },
+        "it": {
+          "name": "biciclette scolastiche",
+          "description": "una bicicletta gratuita per le ragazze che proseguono alla scuola secondaria lontano da casa"
+        },
+        "fr": {
+          "name": "vélos scolaires",
+          "description": "un vélo gratuit pour les filles qui poursuivent au secondaire dans une école éloignée de chez elles"
+        },
+        "es": {
+          "name": "bicicletas escolares",
+          "description": "una bicicleta gratuita para las niñas que continúan en la escuela secundaria lejos de casa"
+        },
+        "zh": {
+          "name": "上学自行车",
+          "description": "为升入离家较远的中学的女孩免费提供的自行车"
+        },
+        "ar": {
+          "name": "دراجات مدرسية",
+          "description": "دراجة هوائية مجانية للفتيات اللواتي يواصلن الدراسة في مدرسة ثانوية بعيدة عن المنزل"
+        }
+      }
     },
     {
       "name": "school bicycles (education solution)",
       "from": "school bicycles",
       "verb": "is a",
       "to": "education solution",
-      "description": "'school bicycles' is one of the compared education solutions."
+      "description": "'school bicycles' is one of the compared education solutions.",
+      "translations": {
+        "de": {
+          "name": "Schulfahrräder (Lösung für die Bildung)",
+          "description": "„Schulfahrräder“ ist eine der verglichenen Lösungen für die Bildung."
+        },
+        "it": {
+          "name": "biciclette scolastiche (soluzione per l'istruzione)",
+          "description": "«biciclette scolastiche» è una delle soluzioni per l'istruzione confrontate."
+        },
+        "fr": {
+          "name": "vélos scolaires (solution pour l'éducation)",
+          "description": "« vélos scolaires » est l'une des solutions pour l'éducation comparées."
+        },
+        "es": {
+          "name": "bicicletas escolares (solución para la educación)",
+          "description": "«bicicletas escolares» es una de las soluciones para la educación comparadas."
+        },
+        "zh": {
+          "name": "上学自行车（教育解决方案）",
+          "description": "“上学自行车”是所比较的教育解决方案之一。"
+        },
+        "ar": {
+          "name": "دراجات مدرسية (حل التعليم)",
+          "description": "«دراجات مدرسية» أحد حلول التعليم المقارنة."
+        }
+      }
     },
     {
       "name": "learning assessments",
       "from": "assessments",
       "verb": "of",
       "to": "learning",
-      "description": "regular national tests of reading and maths whose results are given to schools and parents"
+      "description": "regular national tests of reading and maths whose results are given to schools and parents",
+      "translations": {
+        "de": {
+          "name": "Lernstandserhebungen",
+          "description": "regelmäßige nationale Tests in Lesen und Mathematik, deren Ergebnisse den Schulen und Eltern mitgeteilt werden"
+        },
+        "it": {
+          "name": "valutazioni dell'apprendimento",
+          "description": "test nazionali regolari di lettura e matematica i cui risultati vengono comunicati alle scuole e ai genitori"
+        },
+        "fr": {
+          "name": "évaluations des apprentissages",
+          "description": "des tests nationaux réguliers de lecture et de mathématiques dont les résultats sont communiqués aux écoles et aux parents"
+        },
+        "es": {
+          "name": "evaluaciones del aprendizaje",
+          "description": "pruebas nacionales periódicas de lectura y matemáticas cuyos resultados se entregan a las escuelas y a los padres"
+        },
+        "zh": {
+          "name": "学习评估",
+          "description": "定期开展的全国阅读和数学测试，其结果提供给学校和家长"
+        },
+        "ar": {
+          "name": "تقييمات التعلم",
+          "description": "اختبارات وطنية منتظمة في القراءة والرياضيات تُقدَّم نتائجها إلى المدارس وأولياء الأمور"
+        }
+      }
     },
     {
       "name": "learning assessments (education solution)",
       "from": "learning assessments",
       "verb": "is a",
       "to": "education solution",
-      "description": "'learning assessments' is one of the compared education solutions."
+      "description": "'learning assessments' is one of the compared education solutions.",
+      "translations": {
+        "de": {
+          "name": "Lernstandserhebungen (Lösung für die Bildung)",
+          "description": "„Lernstandserhebungen“ ist eine der verglichenen Lösungen für die Bildung."
+        },
+        "it": {
+          "name": "valutazioni dell'apprendimento (soluzione per l'istruzione)",
+          "description": "«valutazioni dell'apprendimento» è una delle soluzioni per l'istruzione confrontate."
+        },
+        "fr": {
+          "name": "évaluations des apprentissages (solution pour l'éducation)",
+          "description": "« évaluations des apprentissages » est l'une des solutions pour l'éducation comparées."
+        },
+        "es": {
+          "name": "evaluaciones del aprendizaje (solución para la educación)",
+          "description": "«evaluaciones del aprendizaje» es una de las soluciones para la educación comparadas."
+        },
+        "zh": {
+          "name": "学习评估（教育解决方案）",
+          "description": "“学习评估”是所比较的教育解决方案之一。"
+        },
+        "ar": {
+          "name": "تقييمات التعلم (حل التعليم)",
+          "description": "«تقييمات التعلم» أحد حلول التعليم المقارنة."
+        }
+      }
     },
     {
       "name": "teacher recruitment",
       "from": "recruitment",
       "verb": "of",
       "to": "teacher",
-      "description": "hiring enough teachers so that no class in the first grades has more than about forty children"
+      "description": "hiring enough teachers so that no class in the first grades has more than about forty children",
+      "translations": {
+        "de": {
+          "name": "Rekrutierung von Lehrkräften",
+          "description": "Einstellung von genügend Lehrkräften, damit keine Klasse der ersten Klassenstufen mehr als etwa vierzig Kinder hat"
+        },
+        "it": {
+          "name": "reclutamento degli insegnanti",
+          "description": "assunzione di un numero sufficiente di insegnanti affinché nessuna classe dei primi anni abbia più di circa quaranta bambini"
+        },
+        "fr": {
+          "name": "recrutement des enseignants",
+          "description": "l'embauche d'un nombre suffisant d'enseignants pour qu'aucune classe des premières années ne compte plus d'environ quarante enfants"
+        },
+        "es": {
+          "name": "reclutamiento de docentes",
+          "description": "contratar suficientes docentes para que ninguna clase de los primeros grados tenga más de unos cuarenta niños"
+        },
+        "zh": {
+          "name": "教师招聘",
+          "description": "招聘足够的教师，使低年级没有一个班级超过约四十名儿童"
+        },
+        "ar": {
+          "name": "توظيف المعلمين",
+          "description": "توظيف عدد كافٍ من المعلمين حتى لا يزيد عدد الأطفال في أي فصل من الصفوف الأولى على نحو أربعين طفلًا"
+        }
+      }
     },
     {
       "name": "teacher recruitment (education solution)",
       "from": "teacher recruitment",
       "verb": "is a",
       "to": "education solution",
-      "description": "'teacher recruitment' is one of the compared education solutions."
+      "description": "'teacher recruitment' is one of the compared education solutions.",
+      "translations": {
+        "de": {
+          "name": "Rekrutierung von Lehrkräften (Lösung für die Bildung)",
+          "description": "„Rekrutierung von Lehrkräften“ ist eine der verglichenen Lösungen für die Bildung."
+        },
+        "it": {
+          "name": "reclutamento degli insegnanti (soluzione per l'istruzione)",
+          "description": "«reclutamento degli insegnanti» è una delle soluzioni per l'istruzione confrontate."
+        },
+        "fr": {
+          "name": "recrutement des enseignants (solution pour l'éducation)",
+          "description": "« recrutement des enseignants » est l'une des solutions pour l'éducation comparées."
+        },
+        "es": {
+          "name": "reclutamiento de docentes (solución para la educación)",
+          "description": "«reclutamiento de docentes» es una de las soluciones para la educación comparadas."
+        },
+        "zh": {
+          "name": "教师招聘（教育解决方案）",
+          "description": "“教师招聘”是所比较的教育解决方案之一。"
+        },
+        "ar": {
+          "name": "توظيف المعلمين (حل التعليم)",
+          "description": "«توظيف المعلمين» أحد حلول التعليم المقارنة."
+        }
+      }
     },
     {
       "name": "textbooks (education solution)",
       "from": "textbooks",
       "verb": "is a",
       "to": "education solution",
-      "description": "'textbooks' is one of the compared education solutions."
+      "description": "'textbooks' is one of the compared education solutions.",
+      "translations": {
+        "de": {
+          "name": "Schulbücher (Lösung für die Bildung)",
+          "description": "„Schulbücher“ ist eine der verglichenen Lösungen für die Bildung."
+        },
+        "it": {
+          "name": "libri di testo (soluzione per l'istruzione)",
+          "description": "«libri di testo» è una delle soluzioni per l'istruzione confrontate."
+        },
+        "fr": {
+          "name": "manuels scolaires (solution pour l'éducation)",
+          "description": "« manuels scolaires » est l'une des solutions pour l'éducation comparées."
+        },
+        "es": {
+          "name": "libros de texto (solución para la educación)",
+          "description": "«libros de texto» es una de las soluciones para la educación comparadas."
+        },
+        "zh": {
+          "name": "教科书（教育解决方案）",
+          "description": "“教科书”是所比较的教育解决方案之一。"
+        },
+        "ar": {
+          "name": "كتب مدرسية (حل التعليم)",
+          "description": "«كتب مدرسية» أحد حلول التعليم المقارنة."
+        }
+      }
     },
     {
       "name": "school libraries",
       "from": "libraries",
       "verb": "of",
       "to": "school",
-      "description": "a small collection of story books in the local language in every classroom"
+      "description": "a small collection of story books in the local language in every classroom",
+      "translations": {
+        "de": {
+          "name": "Schulbibliotheken",
+          "description": "eine kleine Sammlung von Geschichtenbüchern in der lokalen Sprache in jedem Klassenzimmer"
+        },
+        "it": {
+          "name": "biblioteche scolastiche",
+          "description": "una piccola raccolta di libri di racconti nella lingua locale in ogni aula"
+        },
+        "fr": {
+          "name": "bibliothèques scolaires",
+          "description": "une petite collection de livres d'histoires dans la langue locale dans chaque salle de classe"
+        },
+        "es": {
+          "name": "bibliotecas escolares",
+          "description": "una pequeña colección de libros de cuentos en la lengua local en cada aula"
+        },
+        "zh": {
+          "name": "学校图书馆",
+          "description": "每间教室里一小批用当地语言写的故事书"
+        },
+        "ar": {
+          "name": "مكتبات مدرسية",
+          "description": "مجموعة صغيرة من كتب القصص باللغة المحلية في كل فصل دراسي"
+        }
+      }
     },
     {
       "name": "school libraries (education solution)",
       "from": "school libraries",
       "verb": "is a",
       "to": "education solution",
-      "description": "'school libraries' is one of the compared education solutions."
+      "description": "'school libraries' is one of the compared education solutions.",
+      "translations": {
+        "de": {
+          "name": "Schulbibliotheken (Lösung für die Bildung)",
+          "description": "„Schulbibliotheken“ ist eine der verglichenen Lösungen für die Bildung."
+        },
+        "it": {
+          "name": "biblioteche scolastiche (soluzione per l'istruzione)",
+          "description": "«biblioteche scolastiche» è una delle soluzioni per l'istruzione confrontate."
+        },
+        "fr": {
+          "name": "bibliothèques scolaires (solution pour l'éducation)",
+          "description": "« bibliothèques scolaires » est l'une des solutions pour l'éducation comparées."
+        },
+        "es": {
+          "name": "bibliotecas escolares (solución para la educación)",
+          "description": "«bibliotecas escolares» es una de las soluciones para la educación comparadas."
+        },
+        "zh": {
+          "name": "学校图书馆（教育解决方案）",
+          "description": "“学校图书馆”是所比较的教育解决方案之一。"
+        },
+        "ar": {
+          "name": "مكتبات مدرسية (حل التعليم)",
+          "description": "«مكتبات مدرسية» أحد حلول التعليم المقارنة."
+        }
+      }
     },
     {
       "name": "school-based",
       "from": "based",
       "verb": "in",
-      "to": "school"
+      "to": "school",
+      "translations": {
+        "de": {
+          "name": "schulbasiert"
+        },
+        "it": {
+          "name": "basato sulla scuola"
+        },
+        "fr": {
+          "name": "centré sur l'école"
+        },
+        "es": {
+          "name": "basado en la escuela"
+        },
+        "zh": {
+          "name": "校本"
+        },
+        "ar": {
+          "name": "مرتكز على المدرسة"
+        }
+      }
     },
     {
       "name": "school-based management",
       "from": "management",
       "verb": "kind of",
       "to": "school-based",
-      "description": "parents and the head teacher decide together on a small budget and the plan of the school"
+      "description": "parents and the head teacher decide together on a small budget and the plan of the school",
+      "translations": {
+        "de": {
+          "name": "schulbasiertes Management",
+          "description": "Eltern und die Schulleitung entscheiden gemeinsam über ein kleines Budget und den Plan der Schule"
+        },
+        "it": {
+          "name": "gestione basata sulla scuola",
+          "description": "i genitori e il dirigente scolastico decidono insieme su un piccolo bilancio e sul piano della scuola"
+        },
+        "fr": {
+          "name": "gestion centrée sur l'école",
+          "description": "les parents et le chef d'établissement décident ensemble d'un petit budget et du plan de l'école"
+        },
+        "es": {
+          "name": "gestión basada en la escuela",
+          "description": "los padres y el director de la escuela deciden juntos sobre un pequeño presupuesto y el plan de la escuela"
+        },
+        "zh": {
+          "name": "校本管理",
+          "description": "家长和校长共同决定一小笔预算和学校的计划"
+        },
+        "ar": {
+          "name": "الإدارة المرتكزة على المدرسة",
+          "description": "يقرر أولياء الأمور ومدير المدرسة معًا بشأن ميزانية صغيرة وخطة المدرسة"
+        }
+      }
     },
     {
       "name": "school-based management (education solution)",
       "from": "school-based management",
       "verb": "is a",
       "to": "education solution",
-      "description": "'school-based management' is one of the compared education solutions."
+      "description": "'school-based management' is one of the compared education solutions.",
+      "translations": {
+        "de": {
+          "name": "schulbasiertes Management (Lösung für die Bildung)",
+          "description": "„schulbasiertes Management“ ist eine der verglichenen Lösungen für die Bildung."
+        },
+        "it": {
+          "name": "gestione basata sulla scuola (soluzione per l'istruzione)",
+          "description": "«gestione basata sulla scuola» è una delle soluzioni per l'istruzione confrontate."
+        },
+        "fr": {
+          "name": "gestion centrée sur l'école (solution pour l'éducation)",
+          "description": "« gestion centrée sur l'école » est l'une des solutions pour l'éducation comparées."
+        },
+        "es": {
+          "name": "gestión basada en la escuela (solución para la educación)",
+          "description": "«gestión basada en la escuela» es una de las soluciones para la educación comparadas."
+        },
+        "zh": {
+          "name": "校本管理（教育解决方案）",
+          "description": "“校本管理”是所比较的教育解决方案之一。"
+        },
+        "ar": {
+          "name": "الإدارة المرتكزة على المدرسة (حل التعليم)",
+          "description": "«الإدارة المرتكزة على المدرسة» أحد حلول التعليم المقارنة."
+        }
+      }
     },
     {
       "name": "instructional time",
       "from": "time",
       "verb": "kind of",
       "to": "instructional",
-      "description": "a longer school day and fewer lost school days, so that children get the hours of teaching that the plan foresees"
+      "description": "a longer school day and fewer lost school days, so that children get the hours of teaching that the plan foresees",
+      "translations": {
+        "de": {
+          "name": "Unterrichtszeit",
+          "description": "ein längerer Schultag und weniger verlorene Schultage, damit Kinder die Unterrichtsstunden erhalten, die der Plan vorsieht"
+        },
+        "it": {
+          "name": "tempo di insegnamento",
+          "description": "una giornata scolastica più lunga e meno giorni di scuola persi, affinché i bambini ricevano le ore di insegnamento previste dal piano"
+        },
+        "fr": {
+          "name": "temps d'enseignement",
+          "description": "une journée scolaire plus longue et moins de jours d'école perdus, afin que les enfants reçoivent les heures d'enseignement que prévoit le plan"
+        },
+        "es": {
+          "name": "tiempo lectivo",
+          "description": "una jornada escolar más larga y menos días de clase perdidos, para que los niños reciban las horas de enseñanza que prevé el plan"
+        },
+        "zh": {
+          "name": "教学时间",
+          "description": "延长在校时间并减少损失的上学日，使儿童获得计划规定的教学课时"
+        },
+        "ar": {
+          "name": "وقت التدريس",
+          "description": "يوم دراسي أطول وأيام دراسية ضائعة أقل، حتى يحصل الأطفال على ساعات التدريس التي تنص عليها الخطة"
+        }
+      }
     },
     {
       "name": "instructional time (education solution)",
       "from": "instructional time",
       "verb": "is a",
       "to": "education solution",
-      "description": "'instructional time' is one of the compared education solutions."
+      "description": "'instructional time' is one of the compared education solutions.",
+      "translations": {
+        "de": {
+          "name": "Unterrichtszeit (Lösung für die Bildung)",
+          "description": "„Unterrichtszeit“ ist eine der verglichenen Lösungen für die Bildung."
+        },
+        "it": {
+          "name": "tempo di insegnamento (soluzione per l'istruzione)",
+          "description": "«tempo di insegnamento» è una delle soluzioni per l'istruzione confrontate."
+        },
+        "fr": {
+          "name": "temps d'enseignement (solution pour l'éducation)",
+          "description": "« temps d'enseignement » est l'une des solutions pour l'éducation comparées."
+        },
+        "es": {
+          "name": "tiempo lectivo (solución para la educación)",
+          "description": "«tiempo lectivo» es una de las soluciones para la educación comparadas."
+        },
+        "zh": {
+          "name": "教学时间（教育解决方案）",
+          "description": "“教学时间”是所比较的教育解决方案之一。"
+        },
+        "ar": {
+          "name": "وقت التدريس (حل التعليم)",
+          "description": "«وقت التدريس» أحد حلول التعليم المقارنة."
+        }
+      }
     },
     {
       "name": "school sanitation",
       "from": "sanitation",
       "verb": "of",
       "to": "school",
-      "description": "clean water, separate toilets for girls and menstrual hygiene products at every school"
+      "description": "clean water, separate toilets for girls and menstrual hygiene products at every school",
+      "translations": {
+        "de": {
+          "name": "schulische Sanitärversorgung",
+          "description": "sauberes Wasser, getrennte Toiletten für Mädchen und Menstruationshygieneprodukte an jeder Schule"
+        },
+        "it": {
+          "name": "servizi igienico-sanitari scolastici",
+          "description": "acqua pulita, servizi igienici separati per le ragazze e prodotti per l'igiene mestruale in ogni scuola"
+        },
+        "fr": {
+          "name": "assainissement scolaire",
+          "description": "de l'eau propre, des toilettes séparées pour les filles et des produits d'hygiène menstruelle dans chaque école"
+        },
+        "es": {
+          "name": "saneamiento escolar",
+          "description": "agua limpia, baños separados para las niñas y productos de higiene menstrual en cada escuela"
+        },
+        "zh": {
+          "name": "学校卫生设施",
+          "description": "每所学校都有清洁的水、女生专用厕所和经期卫生用品"
+        },
+        "ar": {
+          "name": "مرافق صحية مدرسية",
+          "description": "مياه نظيفة ومراحيض منفصلة للفتيات ومنتجات النظافة الصحية للدورة الشهرية في كل مدرسة"
+        }
+      }
     },
     {
       "name": "school sanitation (education solution)",
       "from": "school sanitation",
       "verb": "is a",
       "to": "education solution",
-      "description": "'school sanitation' is one of the compared education solutions."
+      "description": "'school sanitation' is one of the compared education solutions.",
+      "translations": {
+        "de": {
+          "name": "schulische Sanitärversorgung (Lösung für die Bildung)",
+          "description": "„schulische Sanitärversorgung“ ist eine der verglichenen Lösungen für die Bildung."
+        },
+        "it": {
+          "name": "servizi igienico-sanitari scolastici (soluzione per l'istruzione)",
+          "description": "«servizi igienico-sanitari scolastici» è una delle soluzioni per l'istruzione confrontate."
+        },
+        "fr": {
+          "name": "assainissement scolaire (solution pour l'éducation)",
+          "description": "« assainissement scolaire » est l'une des solutions pour l'éducation comparées."
+        },
+        "es": {
+          "name": "saneamiento escolar (solución para la educación)",
+          "description": "«saneamiento escolar» es una de las soluciones para la educación comparadas."
+        },
+        "zh": {
+          "name": "学校卫生设施（教育解决方案）",
+          "description": "“学校卫生设施”是所比较的教育解决方案之一。"
+        },
+        "ar": {
+          "name": "مرافق صحية مدرسية (حل التعليم)",
+          "description": "«مرافق صحية مدرسية» أحد حلول التعليم المقارنة."
+        }
+      }
     },
     {
       "name": "merit scholarships",
       "from": "scholarships",
       "verb": "kind of",
       "to": "merit",
-      "description": "a scholarship for the best students of poor families to continue to the next school level"
+      "description": "a scholarship for the best students of poor families to continue to the next school level",
+      "translations": {
+        "de": {
+          "name": "Leistungsstipendien",
+          "description": "ein Stipendium für die besten Schülerinnen und Schüler aus armen Familien, damit sie die nächste Schulstufe besuchen können"
+        },
+        "it": {
+          "name": "borse di studio per merito",
+          "description": "una borsa di studio per i migliori studenti di famiglie povere per proseguire al livello scolastico successivo"
+        },
+        "fr": {
+          "name": "bourses au mérite",
+          "description": "une bourse pour les meilleurs élèves de familles pauvres afin qu'ils poursuivent au niveau scolaire suivant"
+        },
+        "es": {
+          "name": "becas por mérito",
+          "description": "una beca para los mejores estudiantes de familias pobres para continuar al siguiente nivel escolar"
+        },
+        "zh": {
+          "name": "择优奖学金",
+          "description": "为贫困家庭的优秀学生提供的奖学金，使其升入下一学段"
+        },
+        "ar": {
+          "name": "منح دراسية على أساس الجدارة",
+          "description": "منحة دراسية لأفضل الطلاب من الأسر الفقيرة لمواصلة الدراسة في المرحلة المدرسية التالية"
+        }
+      }
     },
     {
       "name": "merit scholarships (education solution)",
       "from": "merit scholarships",
       "verb": "is a",
       "to": "education solution",
-      "description": "'merit scholarships' is one of the compared education solutions."
+      "description": "'merit scholarships' is one of the compared education solutions.",
+      "translations": {
+        "de": {
+          "name": "Leistungsstipendien (Lösung für die Bildung)",
+          "description": "„Leistungsstipendien“ ist eine der verglichenen Lösungen für die Bildung."
+        },
+        "it": {
+          "name": "borse di studio per merito (soluzione per l'istruzione)",
+          "description": "«borse di studio per merito» è una delle soluzioni per l'istruzione confrontate."
+        },
+        "fr": {
+          "name": "bourses au mérite (solution pour l'éducation)",
+          "description": "« bourses au mérite » est l'une des solutions pour l'éducation comparées."
+        },
+        "es": {
+          "name": "becas por mérito (solución para la educación)",
+          "description": "«becas por mérito» es una de las soluciones para la educación comparadas."
+        },
+        "zh": {
+          "name": "择优奖学金（教育解决方案）",
+          "description": "“择优奖学金”是所比较的教育解决方案之一。"
+        },
+        "ar": {
+          "name": "منح دراسية على أساس الجدارة (حل التعليم)",
+          "description": "«منح دراسية على أساس الجدارة» أحد حلول التعليم المقارنة."
+        }
+      }
     },
     {
       "name": "inclusive education",
       "from": "education",
       "verb": "kind of",
       "to": "inclusive",
-      "description": "children with disabilities learn in regular schools with the support they need"
+      "description": "children with disabilities learn in regular schools with the support they need",
+      "translations": {
+        "de": {
+          "name": "inklusive Bildung",
+          "description": "Kinder mit Behinderungen lernen in Regelschulen mit der Unterstützung, die sie brauchen"
+        },
+        "it": {
+          "name": "istruzione inclusiva",
+          "description": "i bambini con disabilità imparano nelle scuole ordinarie con il sostegno di cui hanno bisogno"
+        },
+        "fr": {
+          "name": "éducation inclusive",
+          "description": "les enfants en situation de handicap apprennent dans des écoles ordinaires avec le soutien dont ils ont besoin"
+        },
+        "es": {
+          "name": "educación inclusiva",
+          "description": "los niños con discapacidad aprenden en escuelas ordinarias con el apoyo que necesitan"
+        },
+        "zh": {
+          "name": "全纳教育",
+          "description": "残疾儿童在普通学校学习，并获得所需的支持"
+        },
+        "ar": {
+          "name": "التعليم الشامل",
+          "description": "يتعلم الأطفال ذوو الإعاقة في المدارس العادية مع الدعم الذي يحتاجونه"
+        }
+      }
     },
     {
       "name": "inclusive education (education solution)",
       "from": "inclusive education",
       "verb": "is a",
       "to": "education solution",
-      "description": "'inclusive education' is one of the compared education solutions."
+      "description": "'inclusive education' is one of the compared education solutions.",
+      "translations": {
+        "de": {
+          "name": "inklusive Bildung (Lösung für die Bildung)",
+          "description": "„inklusive Bildung“ ist eine der verglichenen Lösungen für die Bildung."
+        },
+        "it": {
+          "name": "istruzione inclusiva (soluzione per l'istruzione)",
+          "description": "«istruzione inclusiva» è una delle soluzioni per l'istruzione confrontate."
+        },
+        "fr": {
+          "name": "éducation inclusive (solution pour l'éducation)",
+          "description": "« éducation inclusive » est l'une des solutions pour l'éducation comparées."
+        },
+        "es": {
+          "name": "educación inclusiva (solución para la educación)",
+          "description": "«educación inclusiva» es una de las soluciones para la educación comparadas."
+        },
+        "zh": {
+          "name": "全纳教育（教育解决方案）",
+          "description": "“全纳教育”是所比较的教育解决方案之一。"
+        },
+        "ar": {
+          "name": "التعليم الشامل (حل التعليم)",
+          "description": "«التعليم الشامل» أحد حلول التعليم المقارنة."
+        }
+      }
     },
     {
       "name": "refugee education",
       "from": "education",
       "verb": "of",
       "to": "refugee",
-      "description": "children who fled war or disaster join the national schools of the host country quickly"
+      "description": "children who fled war or disaster join the national schools of the host country quickly",
+      "translations": {
+        "de": {
+          "name": "Bildung für Geflüchtete",
+          "description": "Kinder, die vor Krieg oder Katastrophen geflohen sind, besuchen rasch die nationalen Schulen des Aufnahmelandes"
+        },
+        "it": {
+          "name": "istruzione dei rifugiati",
+          "description": "i bambini fuggiti da guerre o catastrofi entrano rapidamente nelle scuole nazionali del paese ospitante"
+        },
+        "fr": {
+          "name": "éducation des réfugiés",
+          "description": "les enfants qui ont fui la guerre ou une catastrophe rejoignent rapidement les écoles nationales du pays d'accueil"
+        },
+        "es": {
+          "name": "educación de refugiados",
+          "description": "los niños que huyeron de la guerra o de una catástrofe se incorporan rápidamente a las escuelas nacionales del país de acogida"
+        },
+        "zh": {
+          "name": "难民教育",
+          "description": "逃离战争或灾害的儿童迅速进入东道国的国民学校"
+        },
+        "ar": {
+          "name": "تعليم اللاجئين",
+          "description": "ينضم الأطفال الفارّون من الحرب أو الكوارث بسرعة إلى المدارس الوطنية في البلد المضيف"
+        }
+      }
     },
     {
       "name": "refugee education (education solution)",
       "from": "refugee education",
       "verb": "is a",
       "to": "education solution",
-      "description": "'refugee education' is one of the compared education solutions."
+      "description": "'refugee education' is one of the compared education solutions.",
+      "translations": {
+        "de": {
+          "name": "Bildung für Geflüchtete (Lösung für die Bildung)",
+          "description": "„Bildung für Geflüchtete“ ist eine der verglichenen Lösungen für die Bildung."
+        },
+        "it": {
+          "name": "istruzione dei rifugiati (soluzione per l'istruzione)",
+          "description": "«istruzione dei rifugiati» è una delle soluzioni per l'istruzione confrontate."
+        },
+        "fr": {
+          "name": "éducation des réfugiés (solution pour l'éducation)",
+          "description": "« éducation des réfugiés » est l'une des solutions pour l'éducation comparées."
+        },
+        "es": {
+          "name": "educación de refugiados (solución para la educación)",
+          "description": "«educación de refugiados» es una de las soluciones para la educación comparadas."
+        },
+        "zh": {
+          "name": "难民教育（教育解决方案）",
+          "description": "“难民教育”是所比较的教育解决方案之一。"
+        },
+        "ar": {
+          "name": "تعليم اللاجئين (حل التعليم)",
+          "description": "«تعليم اللاجئين» أحد حلول التعليم المقارنة."
+        }
+      }
     },
     {
       "name": "child marriage",
       "from": "marriage",
       "verb": "of",
-      "to": "child"
+      "to": "child",
+      "translations": {
+        "de": {
+          "name": "Kinderehe"
+        },
+        "it": {
+          "name": "matrimonio infantile"
+        },
+        "fr": {
+          "name": "mariage d'enfants"
+        },
+        "es": {
+          "name": "matrimonio infantil"
+        },
+        "zh": {
+          "name": "童婚"
+        },
+        "ar": {
+          "name": "زواج الأطفال"
+        }
+      }
     },
     {
       "name": "child marriage prevention",
       "from": "prevention",
       "verb": "of",
       "to": "child marriage",
-      "description": "laws, community work and incentives that keep girls from marrying before eighteen"
+      "description": "laws, community work and incentives that keep girls from marrying before eighteen",
+      "translations": {
+        "de": {
+          "name": "Prävention von Kinderehen",
+          "description": "Gesetze, Gemeinschaftsarbeit und Anreize, die Mädchen davon abhalten, vor achtzehn zu heiraten"
+        },
+        "it": {
+          "name": "prevenzione dei matrimoni infantili",
+          "description": "leggi, lavoro con le comunità e incentivi che impediscono alle ragazze di sposarsi prima dei diciotto anni"
+        },
+        "fr": {
+          "name": "prévention des mariages d'enfants",
+          "description": "des lois, un travail communautaire et des incitations qui empêchent les filles de se marier avant dix-huit ans"
+        },
+        "es": {
+          "name": "prevención del matrimonio infantil",
+          "description": "leyes, trabajo comunitario e incentivos que impiden que las niñas se casen antes de los dieciocho años"
+        },
+        "zh": {
+          "name": "童婚预防",
+          "description": "防止女孩在十八岁前结婚的法律、社区工作和激励措施"
+        },
+        "ar": {
+          "name": "منع زواج الأطفال",
+          "description": "قوانين وعمل مجتمعي وحوافز تمنع الفتيات من الزواج قبل سن الثامنة عشرة"
+        }
+      }
     },
     {
       "name": "child marriage prevention (education solution)",
       "from": "child marriage prevention",
       "verb": "is a",
       "to": "education solution",
-      "description": "'child marriage prevention' is one of the compared education solutions."
+      "description": "'child marriage prevention' is one of the compared education solutions.",
+      "translations": {
+        "de": {
+          "name": "Prävention von Kinderehen (Lösung für die Bildung)",
+          "description": "„Prävention von Kinderehen“ ist eine der verglichenen Lösungen für die Bildung."
+        },
+        "it": {
+          "name": "prevenzione dei matrimoni infantili (soluzione per l'istruzione)",
+          "description": "«prevenzione dei matrimoni infantili» è una delle soluzioni per l'istruzione confrontate."
+        },
+        "fr": {
+          "name": "prévention des mariages d'enfants (solution pour l'éducation)",
+          "description": "« prévention des mariages d'enfants » est l'une des solutions pour l'éducation comparées."
+        },
+        "es": {
+          "name": "prevención del matrimonio infantil (solución para la educación)",
+          "description": "«prevención del matrimonio infantil» es una de las soluciones para la educación comparadas."
+        },
+        "zh": {
+          "name": "童婚预防（教育解决方案）",
+          "description": "“童婚预防”是所比较的教育解决方案之一。"
+        },
+        "ar": {
+          "name": "منع زواج الأطفال (حل التعليم)",
+          "description": "«منع زواج الأطفال» أحد حلول التعليم المقارنة."
+        }
+      }
     },
     {
       "name": "billion USD",
@@ -921,31 +3273,137 @@
       "description": "the own columns of the table of the education solutions",
       "from": "education solution",
       "verb": "has a",
-      "to": "table column"
+      "to": "table column",
+      "translations": {
+        "de": {
+          "name": "Spalten der Lösungen für die Bildung",
+          "description": "die eigenen Spalten der Tabelle der Lösungen für die Bildung"
+        },
+        "it": {
+          "name": "colonne delle soluzioni per l'istruzione",
+          "description": "le colonne proprie della tabella delle soluzioni per l'istruzione"
+        },
+        "fr": {
+          "name": "colonnes des solutions pour l'éducation",
+          "description": "les colonnes propres du tableau des solutions pour l'éducation"
+        },
+        "es": {
+          "name": "columnas de las soluciones para la educación",
+          "description": "las columnas propias de la tabla de las soluciones para la educación"
+        },
+        "zh": {
+          "name": "教育解决方案列",
+          "description": "教育解决方案表格的专属列"
+        },
+        "ar": {
+          "name": "أعمدة حلول التعليم",
+          "description": "الأعمدة الخاصة بجدول حلول التعليم"
+        }
+      }
     },
     {
       "name": "education solution columns solution",
       "from": "education solution columns",
       "verb": "has a",
-      "to": "solution"
+      "to": "solution",
+      "translations": {
+        "de": {
+          "name": "Spalte Lösung der Lösungen für die Bildung"
+        },
+        "it": {
+          "name": "colonna soluzione delle soluzioni per l'istruzione"
+        },
+        "fr": {
+          "name": "colonne solution des solutions pour l'éducation"
+        },
+        "es": {
+          "name": "columna solución de las soluciones para la educación"
+        },
+        "zh": {
+          "name": "教育解决方案的解决方案列"
+        },
+        "ar": {
+          "name": "عمود الحل لحلول التعليم"
+        }
+      }
     },
     {
       "name": "education solution columns loss reduction",
       "from": "education solution columns",
       "verb": "has a",
-      "to": "loss reduction in percent"
+      "to": "loss reduction in percent",
+      "translations": {
+        "de": {
+          "name": "Spalte Verlustreduktion der Lösungen für die Bildung"
+        },
+        "it": {
+          "name": "colonna riduzione della perdita delle soluzioni per l'istruzione"
+        },
+        "fr": {
+          "name": "colonne réduction de la perte des solutions pour l'éducation"
+        },
+        "es": {
+          "name": "columna reducción de la pérdida de las soluciones para la educación"
+        },
+        "zh": {
+          "name": "教育解决方案的损失削减列"
+        },
+        "ar": {
+          "name": "عمود تخفيض الخسارة لحلول التعليم"
+        }
+      }
     },
     {
       "name": "education solution columns potential gain in htp",
       "from": "education solution columns",
       "verb": "has a",
-      "to": "potential gain in htp"
+      "to": "potential gain in htp",
+      "translations": {
+        "de": {
+          "name": "Spalte potenzieller Gewinn in htp der Lösungen für die Bildung"
+        },
+        "it": {
+          "name": "colonna guadagno potenziale in htp delle soluzioni per l'istruzione"
+        },
+        "fr": {
+          "name": "colonne gain potentiel en htp des solutions pour l'éducation"
+        },
+        "es": {
+          "name": "columna ganancia potencial en htp de las soluciones para la educación"
+        },
+        "zh": {
+          "name": "教育解决方案的以 htp 计潜在增益列"
+        },
+        "ar": {
+          "name": "عمود الكسب المحتمل بـ htp لحلول التعليم"
+        }
+      }
     },
     {
       "name": "education solution columns initial effort",
       "from": "education solution columns",
       "verb": "has a",
-      "to": "initial effort in person year"
+      "to": "initial effort in person year",
+      "translations": {
+        "de": {
+          "name": "Spalte Anfangsaufwand der Lösungen für die Bildung"
+        },
+        "it": {
+          "name": "colonna sforzo iniziale delle soluzioni per l'istruzione"
+        },
+        "fr": {
+          "name": "colonne effort initial des solutions pour l'éducation"
+        },
+        "es": {
+          "name": "columna esfuerzo inicial de las soluciones para la educación"
+        },
+        "zh": {
+          "name": "教育解决方案的初始工作量列"
+        },
+        "ar": {
+          "name": "عمود الجهد الأولي لحلول التعليم"
+        }
+      }
     },
     {
       "from": "education solution columns loss reduction",
@@ -972,13 +3430,59 @@
       "description": "the own default sorting of the table of the education solutions, the biggest potential gain on top",
       "from": "education solution",
       "verb": "has a",
-      "to": "table sort"
+      "to": "table sort",
+      "translations": {
+        "de": {
+          "name": "Sortierung der Lösungen für die Bildung",
+          "description": "die eigene Standardsortierung der Tabelle der Lösungen für die Bildung, der größte potenzielle Gewinn oben"
+        },
+        "it": {
+          "name": "ordinamento delle soluzioni per l'istruzione",
+          "description": "l'ordinamento predefinito proprio della tabella delle soluzioni per l'istruzione, il guadagno potenziale più grande in cima"
+        },
+        "fr": {
+          "name": "tri des solutions pour l'éducation",
+          "description": "le tri par défaut propre du tableau des solutions pour l'éducation, le plus grand gain potentiel en haut"
+        },
+        "es": {
+          "name": "ordenación de las soluciones para la educación",
+          "description": "la ordenación predeterminada propia de la tabla de las soluciones para la educación, la mayor ganancia potencial arriba"
+        },
+        "zh": {
+          "name": "教育解决方案排序",
+          "description": "教育解决方案表格的专属默认排序，潜在增益最大的排在最上方"
+        },
+        "ar": {
+          "name": "فرز حلول التعليم",
+          "description": "الفرز الافتراضي الخاص بجدول حلول التعليم، مع أكبر كسب محتمل في الأعلى"
+        }
+      }
     },
     {
       "name": "education solution sort numeric descending of potential gain in htp",
       "from": "education solution sort",
       "verb": "has a",
-      "to": "numeric descending of potential gain in htp"
+      "to": "numeric descending of potential gain in htp",
+      "translations": {
+        "de": {
+          "name": "Sortierung der Lösungen für die Bildung numerisch absteigend nach potenziellem Gewinn in htp"
+        },
+        "it": {
+          "name": "ordinamento delle soluzioni per l'istruzione numerico decrescente per guadagno potenziale in htp"
+        },
+        "fr": {
+          "name": "tri des solutions pour l'éducation numérique décroissant selon le gain potentiel en htp"
+        },
+        "es": {
+          "name": "ordenación de las soluciones para la educación numérica descendente por ganancia potencial en htp"
+        },
+        "zh": {
+          "name": "教育解决方案按以 htp 计潜在增益数值降序排序"
+        },
+        "ar": {
+          "name": "فرز تنازلي رقمي لحلول التعليم حسب الكسب المحتمل بـ htp"
+        }
+      }
     }
   ],
   "formulas": [
@@ -1036,42 +3540,250 @@
     {
       "name": "Akyeampong et al. 2023",
       "description": "Akyeampong et al. (2023) Cost-Effective Approaches to Improve Global Learning: What does recent evidence tell us are Smart Buys for improving learning in low- and middle-income countries?",
-      "url": "https://www.worldbank.org/en/news/press-release/2023/05/09/education-smart-buys-cost-effectively-supporting-teachers-and-parents-can-lead-to-significant-learning-improvements"
+      "url": "https://www.worldbank.org/en/news/press-release/2023/05/09/education-smart-buys-cost-effectively-supporting-teachers-and-parents-can-lead-to-significant-learning-improvements",
+      "translations": {
+        "de": {
+          "name": "Akyeampong et al. 2023",
+          "description": "Akyeampong et al. (2023) Cost-Effective Approaches to Improve Global Learning: What does recent evidence tell us are Smart Buys for improving learning in low- and middle-income countries?"
+        },
+        "it": {
+          "name": "Akyeampong et al. 2023",
+          "description": "Akyeampong et al. (2023) Cost-Effective Approaches to Improve Global Learning: What does recent evidence tell us are Smart Buys for improving learning in low- and middle-income countries?"
+        },
+        "fr": {
+          "name": "Akyeampong et al. 2023",
+          "description": "Akyeampong et al. (2023) Cost-Effective Approaches to Improve Global Learning: What does recent evidence tell us are Smart Buys for improving learning in low- and middle-income countries?"
+        },
+        "es": {
+          "name": "Akyeampong et al. 2023",
+          "description": "Akyeampong et al. (2023) Cost-Effective Approaches to Improve Global Learning: What does recent evidence tell us are Smart Buys for improving learning in low- and middle-income countries?"
+        },
+        "zh": {
+          "name": "Akyeampong et al. 2023",
+          "description": "Akyeampong 等 (2023) Cost-Effective Approaches to Improve Global Learning: What does recent evidence tell us are Smart Buys for improving learning in low- and middle-income countries?"
+        },
+        "ar": {
+          "name": "Akyeampong et al. 2023",
+          "description": "Akyeampong وآخرون (2023) Cost-Effective Approaches to Improve Global Learning: What does recent evidence tell us are Smart Buys for improving learning in low- and middle-income countries?"
+        }
+      }
     },
     {
       "name": "Angrist et al. 2020",
       "description": "Angrist et al. (2020) How to Improve Education Outcomes Most Efficiently? A Comparison of 150 Interventions Using the New Learning-Adjusted Years of Schooling Metric",
-      "url": "https://www.cgdev.org/publication/how-improve-education-outcomes-most-efficiently-comparison-150-interventions-using-new"
+      "url": "https://www.cgdev.org/publication/how-improve-education-outcomes-most-efficiently-comparison-150-interventions-using-new",
+      "translations": {
+        "de": {
+          "name": "Angrist et al. 2020",
+          "description": "Angrist et al. (2020) How to Improve Education Outcomes Most Efficiently? A Comparison of 150 Interventions Using the New Learning-Adjusted Years of Schooling Metric"
+        },
+        "it": {
+          "name": "Angrist et al. 2020",
+          "description": "Angrist et al. (2020) How to Improve Education Outcomes Most Efficiently? A Comparison of 150 Interventions Using the New Learning-Adjusted Years of Schooling Metric"
+        },
+        "fr": {
+          "name": "Angrist et al. 2020",
+          "description": "Angrist et al. (2020) How to Improve Education Outcomes Most Efficiently? A Comparison of 150 Interventions Using the New Learning-Adjusted Years of Schooling Metric"
+        },
+        "es": {
+          "name": "Angrist et al. 2020",
+          "description": "Angrist et al. (2020) How to Improve Education Outcomes Most Efficiently? A Comparison of 150 Interventions Using the New Learning-Adjusted Years of Schooling Metric"
+        },
+        "zh": {
+          "name": "Angrist et al. 2020",
+          "description": "Angrist 等 (2020) How to Improve Education Outcomes Most Efficiently? A Comparison of 150 Interventions Using the New Learning-Adjusted Years of Schooling Metric"
+        },
+        "ar": {
+          "name": "Angrist et al. 2020",
+          "description": "Angrist وآخرون (2020) How to Improve Education Outcomes Most Efficiently? A Comparison of 150 Interventions Using the New Learning-Adjusted Years of Schooling Metric"
+        }
+      }
     },
     {
       "name": "Angrist et al. 2022",
       "description": "Angrist et al. (2022) Experimental evidence on learning using low-tech when school is out",
-      "url": "https://inee.org/es/node/11903"
+      "url": "https://inee.org/es/node/11903",
+      "translations": {
+        "de": {
+          "name": "Angrist et al. 2022",
+          "description": "Angrist et al. (2022) Experimental evidence on learning using low-tech when school is out"
+        },
+        "it": {
+          "name": "Angrist et al. 2022",
+          "description": "Angrist et al. (2022) Experimental evidence on learning using low-tech when school is out"
+        },
+        "fr": {
+          "name": "Angrist et al. 2022",
+          "description": "Angrist et al. (2022) Experimental evidence on learning using low-tech when school is out"
+        },
+        "es": {
+          "name": "Angrist et al. 2022",
+          "description": "Angrist et al. (2022) Experimental evidence on learning using low-tech when school is out"
+        },
+        "zh": {
+          "name": "Angrist et al. 2022",
+          "description": "Angrist 等 (2022) Experimental evidence on learning using low-tech when school is out"
+        },
+        "ar": {
+          "name": "Angrist et al. 2022",
+          "description": "Angrist وآخرون (2022) Experimental evidence on learning using low-tech when school is out"
+        }
+      }
     },
     {
       "name": "Baird et al. 2014",
       "description": "Baird et al. (2014) Conditional, unconditional and everything in between: a systematic review of the effects of cash transfer programmes on schooling outcomes",
-      "url": "https://econpapers.repec.org/RePEc:taf:jdevef:v:6:y:2014:i:1:p:1-43"
+      "url": "https://econpapers.repec.org/RePEc:taf:jdevef:v:6:y:2014:i:1:p:1-43",
+      "translations": {
+        "de": {
+          "name": "Baird et al. 2014",
+          "description": "Baird et al. (2014) Conditional, unconditional and everything in between: a systematic review of the effects of cash transfer programmes on schooling outcomes"
+        },
+        "it": {
+          "name": "Baird et al. 2014",
+          "description": "Baird et al. (2014) Conditional, unconditional and everything in between: a systematic review of the effects of cash transfer programmes on schooling outcomes"
+        },
+        "fr": {
+          "name": "Baird et al. 2014",
+          "description": "Baird et al. (2014) Conditional, unconditional and everything in between: a systematic review of the effects of cash transfer programmes on schooling outcomes"
+        },
+        "es": {
+          "name": "Baird et al. 2014",
+          "description": "Baird et al. (2014) Conditional, unconditional and everything in between: a systematic review of the effects of cash transfer programmes on schooling outcomes"
+        },
+        "zh": {
+          "name": "Baird et al. 2014",
+          "description": "Baird 等 (2014) Conditional, unconditional and everything in between: a systematic review of the effects of cash transfer programmes on schooling outcomes"
+        },
+        "ar": {
+          "name": "Baird et al. 2014",
+          "description": "Baird وآخرون (2014) Conditional, unconditional and everything in between: a systematic review of the effects of cash transfer programmes on schooling outcomes"
+        }
+      }
     },
     {
       "name": "Banerjee et al. 2017",
       "description": "Banerjee et al. (2017) From Proof of Concept to Scalable Policies: Challenges and Solutions, with an Application",
-      "url": "https://www.nber.org/papers/w22931"
+      "url": "https://www.nber.org/papers/w22931",
+      "translations": {
+        "de": {
+          "name": "Banerjee et al. 2017",
+          "description": "Banerjee et al. (2017) From Proof of Concept to Scalable Policies: Challenges and Solutions, with an Application"
+        },
+        "it": {
+          "name": "Banerjee et al. 2017",
+          "description": "Banerjee et al. (2017) From Proof of Concept to Scalable Policies: Challenges and Solutions, with an Application"
+        },
+        "fr": {
+          "name": "Banerjee et al. 2017",
+          "description": "Banerjee et al. (2017) From Proof of Concept to Scalable Policies: Challenges and Solutions, with an Application"
+        },
+        "es": {
+          "name": "Banerjee et al. 2017",
+          "description": "Banerjee et al. (2017) From Proof of Concept to Scalable Policies: Challenges and Solutions, with an Application"
+        },
+        "zh": {
+          "name": "Banerjee et al. 2017",
+          "description": "Banerjee 等 (2017) From Proof of Concept to Scalable Policies: Challenges and Solutions, with an Application"
+        },
+        "ar": {
+          "name": "Banerjee et al. 2017",
+          "description": "Banerjee وآخرون (2017) From Proof of Concept to Scalable Policies: Challenges and Solutions, with an Application"
+        }
+      }
     },
     {
       "name": "Duflo 2001",
       "description": "Duflo (2001) Schooling and Labor Market Consequences of School Construction in Indonesia: Evidence from an Unusual Policy Experiment",
-      "url": "https://econpapers.repec.org/RePEc:aea:aecrev:v:91:y:2001:i:4:p:795-813"
+      "url": "https://econpapers.repec.org/RePEc:aea:aecrev:v:91:y:2001:i:4:p:795-813",
+      "translations": {
+        "de": {
+          "name": "Duflo 2001",
+          "description": "Duflo (2001) Schooling and Labor Market Consequences of School Construction in Indonesia: Evidence from an Unusual Policy Experiment"
+        },
+        "it": {
+          "name": "Duflo 2001",
+          "description": "Duflo (2001) Schooling and Labor Market Consequences of School Construction in Indonesia: Evidence from an Unusual Policy Experiment"
+        },
+        "fr": {
+          "name": "Duflo 2001",
+          "description": "Duflo (2001) Schooling and Labor Market Consequences of School Construction in Indonesia: Evidence from an Unusual Policy Experiment"
+        },
+        "es": {
+          "name": "Duflo 2001",
+          "description": "Duflo (2001) Schooling and Labor Market Consequences of School Construction in Indonesia: Evidence from an Unusual Policy Experiment"
+        },
+        "zh": {
+          "name": "Duflo 2001",
+          "description": "Duflo (2001) Schooling and Labor Market Consequences of School Construction in Indonesia: Evidence from an Unusual Policy Experiment"
+        },
+        "ar": {
+          "name": "Duflo 2001",
+          "description": "Duflo (2001) Schooling and Labor Market Consequences of School Construction in Indonesia: Evidence from an Unusual Policy Experiment"
+        }
+      }
     },
     {
       "name": "Duflo et al. 2012",
       "description": "Duflo et al. (2012) Incentives Work: Getting Teachers to Come to School",
-      "url": "https://econpapers.repec.org/RePEc:aea:aecrev:v:102:y:2012:i:4:p:1241-78"
+      "url": "https://econpapers.repec.org/RePEc:aea:aecrev:v:102:y:2012:i:4:p:1241-78",
+      "translations": {
+        "de": {
+          "name": "Duflo et al. 2012",
+          "description": "Duflo et al. (2012) Incentives Work: Getting Teachers to Come to School"
+        },
+        "it": {
+          "name": "Duflo et al. 2012",
+          "description": "Duflo et al. (2012) Incentives Work: Getting Teachers to Come to School"
+        },
+        "fr": {
+          "name": "Duflo et al. 2012",
+          "description": "Duflo et al. (2012) Incentives Work: Getting Teachers to Come to School"
+        },
+        "es": {
+          "name": "Duflo et al. 2012",
+          "description": "Duflo et al. (2012) Incentives Work: Getting Teachers to Come to School"
+        },
+        "zh": {
+          "name": "Duflo et al. 2012",
+          "description": "Duflo 等 (2012) Incentives Work: Getting Teachers to Come to School"
+        },
+        "ar": {
+          "name": "Duflo et al. 2012",
+          "description": "Duflo وآخرون (2012) Incentives Work: Getting Teachers to Come to School"
+        }
+      }
     },
     {
       "name": "Duflo et al. 2021",
       "description": "Duflo et al. (2021) The Impact of Free Secondary Education: Experimental Evidence from Ghana",
-      "url": "https://econpapers.repec.org/RePEc:nbr:nberwo:28937"
+      "url": "https://econpapers.repec.org/RePEc:nbr:nberwo:28937",
+      "translations": {
+        "de": {
+          "name": "Duflo et al. 2021",
+          "description": "Duflo et al. (2021) The Impact of Free Secondary Education: Experimental Evidence from Ghana"
+        },
+        "it": {
+          "name": "Duflo et al. 2021",
+          "description": "Duflo et al. (2021) The Impact of Free Secondary Education: Experimental Evidence from Ghana"
+        },
+        "fr": {
+          "name": "Duflo et al. 2021",
+          "description": "Duflo et al. (2021) The Impact of Free Secondary Education: Experimental Evidence from Ghana"
+        },
+        "es": {
+          "name": "Duflo et al. 2021",
+          "description": "Duflo et al. (2021) The Impact of Free Secondary Education: Experimental Evidence from Ghana"
+        },
+        "zh": {
+          "name": "Duflo et al. 2021",
+          "description": "Duflo 等 (2021) The Impact of Free Secondary Education: Experimental Evidence from Ghana"
+        },
+        "ar": {
+          "name": "Duflo et al. 2021",
+          "description": "Duflo وآخرون (2021) The Impact of Free Secondary Education: Experimental Evidence from Ghana"
+        }
+      }
     },
     {
       "name": "Gertler et al. 2014",
@@ -1081,42 +3793,250 @@
     {
       "name": "Glewwe et al. 2016",
       "description": "Glewwe et al. (2016) A better vision for development: Eyeglasses and academic performance in rural primary schools in China",
-      "url": "https://econpapers.repec.org/RePEc:eee:deveco:v:122:y:2016:i:c:p:170-182"
+      "url": "https://econpapers.repec.org/RePEc:eee:deveco:v:122:y:2016:i:c:p:170-182",
+      "translations": {
+        "de": {
+          "name": "Glewwe et al. 2016",
+          "description": "Glewwe et al. (2016) A better vision for development: Eyeglasses and academic performance in rural primary schools in China"
+        },
+        "it": {
+          "name": "Glewwe et al. 2016",
+          "description": "Glewwe et al. (2016) A better vision for development: Eyeglasses and academic performance in rural primary schools in China"
+        },
+        "fr": {
+          "name": "Glewwe et al. 2016",
+          "description": "Glewwe et al. (2016) A better vision for development: Eyeglasses and academic performance in rural primary schools in China"
+        },
+        "es": {
+          "name": "Glewwe et al. 2016",
+          "description": "Glewwe et al. (2016) A better vision for development: Eyeglasses and academic performance in rural primary schools in China"
+        },
+        "zh": {
+          "name": "Glewwe et al. 2016",
+          "description": "Glewwe 等 (2016) A better vision for development: Eyeglasses and academic performance in rural primary schools in China"
+        },
+        "ar": {
+          "name": "Glewwe et al. 2016",
+          "description": "Glewwe وآخرون (2016) A better vision for development: Eyeglasses and academic performance in rural primary schools in China"
+        }
+      }
     },
     {
       "name": "Jensen 2010",
       "description": "Jensen (2010) The (Perceived) Returns to Education and the Demand for Schooling",
-      "url": "https://econpapers.repec.org/RePEc:oup:qjecon:v:125:y:2010:i:2:p:515-548."
+      "url": "https://econpapers.repec.org/RePEc:oup:qjecon:v:125:y:2010:i:2:p:515-548.",
+      "translations": {
+        "de": {
+          "name": "Jensen 2010",
+          "description": "Jensen (2010) The (Perceived) Returns to Education and the Demand for Schooling"
+        },
+        "it": {
+          "name": "Jensen 2010",
+          "description": "Jensen (2010) The (Perceived) Returns to Education and the Demand for Schooling"
+        },
+        "fr": {
+          "name": "Jensen 2010",
+          "description": "Jensen (2010) The (Perceived) Returns to Education and the Demand for Schooling"
+        },
+        "es": {
+          "name": "Jensen 2010",
+          "description": "Jensen (2010) The (Perceived) Returns to Education and the Demand for Schooling"
+        },
+        "zh": {
+          "name": "Jensen 2010",
+          "description": "Jensen (2010) The (Perceived) Returns to Education and the Demand for Schooling"
+        },
+        "ar": {
+          "name": "Jensen 2010",
+          "description": "Jensen (2010) The (Perceived) Returns to Education and the Demand for Schooling"
+        }
+      }
     },
     {
       "name": "Kraft et al. 2018",
       "description": "Kraft et al. (2018) The Effect of Teacher Coaching on Instruction and Achievement: A Meta-Analysis of the Causal Evidence",
-      "url": "https://annenberg.brown.edu/publications/effect-teacher-coaching-instruction-and-achievement-meta-analysis-causal-evidence"
+      "url": "https://annenberg.brown.edu/publications/effect-teacher-coaching-instruction-and-achievement-meta-analysis-causal-evidence",
+      "translations": {
+        "de": {
+          "name": "Kraft et al. 2018",
+          "description": "Kraft et al. (2018) The Effect of Teacher Coaching on Instruction and Achievement: A Meta-Analysis of the Causal Evidence"
+        },
+        "it": {
+          "name": "Kraft et al. 2018",
+          "description": "Kraft et al. (2018) The Effect of Teacher Coaching on Instruction and Achievement: A Meta-Analysis of the Causal Evidence"
+        },
+        "fr": {
+          "name": "Kraft et al. 2018",
+          "description": "Kraft et al. (2018) The Effect of Teacher Coaching on Instruction and Achievement: A Meta-Analysis of the Causal Evidence"
+        },
+        "es": {
+          "name": "Kraft et al. 2018",
+          "description": "Kraft et al. (2018) The Effect of Teacher Coaching on Instruction and Achievement: A Meta-Analysis of the Causal Evidence"
+        },
+        "zh": {
+          "name": "Kraft et al. 2018",
+          "description": "Kraft 等 (2018) The Effect of Teacher Coaching on Instruction and Achievement: A Meta-Analysis of the Causal Evidence"
+        },
+        "ar": {
+          "name": "Kraft et al. 2018",
+          "description": "Kraft وآخرون (2018) The Effect of Teacher Coaching on Instruction and Achievement: A Meta-Analysis of the Causal Evidence"
+        }
+      }
     },
     {
       "name": "Miguel & Kremer 2004",
       "description": "Miguel & Kremer (2004) Worms: Identifying Impacts on Education and Health in the Presence of Treatment Externalities",
-      "url": "https://econpapers.repec.org/RePEc:ecm:emetrp:v:72:y:2004:i:1:p:159-217"
+      "url": "https://econpapers.repec.org/RePEc:ecm:emetrp:v:72:y:2004:i:1:p:159-217",
+      "translations": {
+        "de": {
+          "name": "Miguel & Kremer 2004",
+          "description": "Miguel und Kremer (2004) Worms: Identifying Impacts on Education and Health in the Presence of Treatment Externalities"
+        },
+        "it": {
+          "name": "Miguel & Kremer 2004",
+          "description": "Miguel e Kremer (2004) Worms: Identifying Impacts on Education and Health in the Presence of Treatment Externalities"
+        },
+        "fr": {
+          "name": "Miguel & Kremer 2004",
+          "description": "Miguel et Kremer (2004) Worms: Identifying Impacts on Education and Health in the Presence of Treatment Externalities"
+        },
+        "es": {
+          "name": "Miguel & Kremer 2004",
+          "description": "Miguel y Kremer (2004) Worms: Identifying Impacts on Education and Health in the Presence of Treatment Externalities"
+        },
+        "zh": {
+          "name": "Miguel & Kremer 2004",
+          "description": "Miguel 和 Kremer (2004) Worms: Identifying Impacts on Education and Health in the Presence of Treatment Externalities"
+        },
+        "ar": {
+          "name": "Miguel & Kremer 2004",
+          "description": "Miguel وKremer (2004) Worms: Identifying Impacts on Education and Health in the Presence of Treatment Externalities"
+        }
+      }
     },
     {
       "name": "Muralidharan & Prakash 2017",
       "description": "Muralidharan & Prakash (2017) Cycling to School: Increasing Secondary School Enrollment for Girls in India",
-      "url": "https://econpapers.repec.org/RePEc:aea:aejapp:v:9:y:2017:i:3:p:321-50"
+      "url": "https://econpapers.repec.org/RePEc:aea:aejapp:v:9:y:2017:i:3:p:321-50",
+      "translations": {
+        "de": {
+          "name": "Muralidharan & Prakash 2017",
+          "description": "Muralidharan und Prakash (2017) Cycling to School: Increasing Secondary School Enrollment for Girls in India"
+        },
+        "it": {
+          "name": "Muralidharan & Prakash 2017",
+          "description": "Muralidharan e Prakash (2017) Cycling to School: Increasing Secondary School Enrollment for Girls in India"
+        },
+        "fr": {
+          "name": "Muralidharan & Prakash 2017",
+          "description": "Muralidharan et Prakash (2017) Cycling to School: Increasing Secondary School Enrollment for Girls in India"
+        },
+        "es": {
+          "name": "Muralidharan & Prakash 2017",
+          "description": "Muralidharan y Prakash (2017) Cycling to School: Increasing Secondary School Enrollment for Girls in India"
+        },
+        "zh": {
+          "name": "Muralidharan & Prakash 2017",
+          "description": "Muralidharan 和 Prakash (2017) Cycling to School: Increasing Secondary School Enrollment for Girls in India"
+        },
+        "ar": {
+          "name": "Muralidharan & Prakash 2017",
+          "description": "Muralidharan وPrakash (2017) Cycling to School: Increasing Secondary School Enrollment for Girls in India"
+        }
+      }
     },
     {
       "name": "Muralidharan & Sundararaman 2011",
       "description": "Muralidharan & Sundararaman (2011) Teacher Performance Pay: Experimental Evidence from India",
-      "url": "https://www.nber.org/papers/w15323"
+      "url": "https://www.nber.org/papers/w15323",
+      "translations": {
+        "de": {
+          "name": "Muralidharan & Sundararaman 2011",
+          "description": "Muralidharan und Sundararaman (2011) Teacher Performance Pay: Experimental Evidence from India"
+        },
+        "it": {
+          "name": "Muralidharan & Sundararaman 2011",
+          "description": "Muralidharan e Sundararaman (2011) Teacher Performance Pay: Experimental Evidence from India"
+        },
+        "fr": {
+          "name": "Muralidharan & Sundararaman 2011",
+          "description": "Muralidharan et Sundararaman (2011) Teacher Performance Pay: Experimental Evidence from India"
+        },
+        "es": {
+          "name": "Muralidharan & Sundararaman 2011",
+          "description": "Muralidharan y Sundararaman (2011) Teacher Performance Pay: Experimental Evidence from India"
+        },
+        "zh": {
+          "name": "Muralidharan & Sundararaman 2011",
+          "description": "Muralidharan 和 Sundararaman (2011) Teacher Performance Pay: Experimental Evidence from India"
+        },
+        "ar": {
+          "name": "Muralidharan & Sundararaman 2011",
+          "description": "Muralidharan وSundararaman (2011) Teacher Performance Pay: Experimental Evidence from India"
+        }
+      }
     },
     {
       "name": "Muralidharan et al. 2019",
       "description": "Muralidharan et al. (2019) Disrupting Education? Experimental Evidence on Technology-Aided Instruction in India",
-      "url": "https://econpapers.repec.org/RePEc:aea:aecrev:v:109:y:2019:i:4:p:1426-60"
+      "url": "https://econpapers.repec.org/RePEc:aea:aecrev:v:109:y:2019:i:4:p:1426-60",
+      "translations": {
+        "de": {
+          "name": "Muralidharan et al. 2019",
+          "description": "Muralidharan et al. (2019) Disrupting Education? Experimental Evidence on Technology-Aided Instruction in India"
+        },
+        "it": {
+          "name": "Muralidharan et al. 2019",
+          "description": "Muralidharan et al. (2019) Disrupting Education? Experimental Evidence on Technology-Aided Instruction in India"
+        },
+        "fr": {
+          "name": "Muralidharan et al. 2019",
+          "description": "Muralidharan et al. (2019) Disrupting Education? Experimental Evidence on Technology-Aided Instruction in India"
+        },
+        "es": {
+          "name": "Muralidharan et al. 2019",
+          "description": "Muralidharan et al. (2019) Disrupting Education? Experimental Evidence on Technology-Aided Instruction in India"
+        },
+        "zh": {
+          "name": "Muralidharan et al. 2019",
+          "description": "Muralidharan 等 (2019) Disrupting Education? Experimental Evidence on Technology-Aided Instruction in India"
+        },
+        "ar": {
+          "name": "Muralidharan et al. 2019",
+          "description": "Muralidharan وآخرون (2019) Disrupting Education? Experimental Evidence on Technology-Aided Instruction in India"
+        }
+      }
     },
     {
       "name": "Piper et al. 2018",
       "description": "Piper et al. (2018) Scaling up successfully: Lessons from Kenya's Tusome national literacy program",
-      "url": "https://link.springer.com/10.1007/s10833-018-9325-4"
+      "url": "https://link.springer.com/10.1007/s10833-018-9325-4",
+      "translations": {
+        "de": {
+          "name": "Piper et al. 2018",
+          "description": "Piper et al. (2018) Scaling up successfully: Lessons from Kenya's Tusome national literacy program"
+        },
+        "it": {
+          "name": "Piper et al. 2018",
+          "description": "Piper et al. (2018) Scaling up successfully: Lessons from Kenya's Tusome national literacy program"
+        },
+        "fr": {
+          "name": "Piper et al. 2018",
+          "description": "Piper et al. (2018) Scaling up successfully: Lessons from Kenya's Tusome national literacy program"
+        },
+        "es": {
+          "name": "Piper et al. 2018",
+          "description": "Piper et al. (2018) Scaling up successfully: Lessons from Kenya's Tusome national literacy program"
+        },
+        "zh": {
+          "name": "Piper et al. 2018",
+          "description": "Piper 等 (2018) Scaling up successfully: Lessons from Kenya's Tusome national literacy program"
+        },
+        "ar": {
+          "name": "Piper et al. 2018",
+          "description": "Piper وآخرون (2018) Scaling up successfully: Lessons from Kenya's Tusome national literacy program"
+        }
+      }
     }
   ],
   "values": [

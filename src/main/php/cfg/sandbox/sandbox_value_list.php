@@ -236,6 +236,7 @@ class sandbox_value_list extends sandbox_list
     ): bool
     {
         global $db_con;
+        global $sys;
 
         if ($phr_lst->is_empty()) {
             log_warning("At lease one phrase should be given to load a value list");
@@ -244,7 +245,10 @@ class sandbox_value_list extends sandbox_list
         }
         $sc = $db_con->sql_creator();
         $qp = $this->load_sql_by_phr_lst_multi($sc, $phr_lst, $class, false, $or, $limit, $page);
+        // the status line of a slow read names its phrases e.g. '"PV capacity" ... and 306 more'
+        $sys->times->start_read($phr_lst->names());
         $result = $this->load($qp, $msg);
+        $sys->times->end_read();
         // counted before any filter of the caller, because a filtered page can be short although a next page exists
         $is_full = ($limit > 0 and $this->count() >= $limit);
         $this->has_next_page = ($paged and $is_full);

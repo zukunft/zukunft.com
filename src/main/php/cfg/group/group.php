@@ -81,6 +81,9 @@ include_once paths::DB . 'sql_type_list.php';
 include_once paths::EXPORT . 'export_type_list.php';
 include_once paths::MODEL_HELPER . 'data_object.php';
 include_once paths::MODEL_HELPER . 'db_object_multi.php';
+// loaded via word_db.php; language.php extends type_object, which may still be in the include chain here
+//include_once paths::MODEL_LANGUAGE . 'language.php';
+include_once paths::MODEL_LANGUAGE . 'translation.php';
 include_once paths::MODEL_LOG . 'change.php';
 include_once paths::MODEL_PHRASE . 'phr_ids.php';
 include_once paths::MODEL_PHRASE . 'phrase.php';
@@ -95,6 +98,7 @@ include_once paths::MODEL_VALUE . 'value.php';
 include_once paths::MODEL_VALUE . 'value_base.php';
 include_once paths::MODEL_WORD . 'word.php';
 include_once paths::SHARED_CONST . 'groups.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_HELPER . 'Message.php';
 include_once paths::SHARED_TYPES . 'api_type_list.php';
 include_once paths::SHARED . 'json_fields.php';
@@ -117,6 +121,8 @@ use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
 use Zukunft\ZukunftCom\main\php\cfg\export\export_type_list;
 use Zukunft\ZukunftCom\main\php\cfg\helper\data_object;
 use Zukunft\ZukunftCom\main\php\cfg\helper\db_object_multi;
+use Zukunft\ZukunftCom\main\php\cfg\language\language;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation;
 use Zukunft\ZukunftCom\main\php\cfg\log\change;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phr_ids;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
@@ -130,6 +136,7 @@ use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\value\value;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\shared\const\groups;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\helper\Message;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
@@ -194,6 +201,9 @@ class group extends sandbox_multi
         $this->description = null;
         $this->phr_lst = new phrase_list($this->get_user());
         $this->is_saved = false;
+        // like sandbox_multi::reset, which this reset does not call
+        $this->lan_id = languages::DEFAULT_ID;
+        $this->trl_lst = null;
     }
 
     /**
@@ -225,6 +235,36 @@ class group extends sandbox_multi
         // because e.g. load() decides based on this return value if the phrase list needs
         // to be filled from the id (a group has a database row only if e.g. a user has
         // named the group, so a missing row is a normal case and not an error)
+        return $result;
+    }
+
+    /**
+     * map the standard row of a group (load_standard) with the description that its query selects,
+     * so that the save compares a request with the stored description and not with none
+     *
+     * @param array|null $db_row with the data directly from the database
+     * @param user_message $msg an earlier error stops the mapping
+     * @param string $ext the table type e.g. to indicate if the id is int
+     * @param bool $load_std true if only the standard row is loaded
+     * @param bool $allow_usr_protect false for the standard protection settings of the default object
+     * @param string $id_fld the name of the id field
+     * @param bool $one_id_fld false if the database id is based on more than one field
+     * @return bool true if the row has been mapped
+     */
+    function row_mapper_sandbox_multi(
+        ?array       $db_row,
+        user_message $msg,
+        string       $ext,
+        bool         $load_std = false,
+        bool         $allow_usr_protect = true,
+        string       $id_fld = '',
+        bool         $one_id_fld = true
+    ): bool
+    {
+        $result = parent::row_mapper_sandbox_multi($db_row, $msg, $ext, $load_std, $allow_usr_protect, $id_fld, $one_id_fld);
+        if ($result and array_key_exists(fields::FLD_DESCRIPTION, $db_row)) {
+            $this->description = $db_row[fields::FLD_DESCRIPTION];
+        }
         return $result;
     }
 
@@ -594,6 +634,81 @@ class group extends sandbox_multi
 
 
     /*
+     * translation
+     */
+
+    // the load, save and ownership change of the translations are in sandbox_translation,
+    // which uses the name and the description of a group given here
+    // (docs/llm/log/2026-12-14_group_translation.md)
+
+    /**
+     * @return array the json fields of the texts of a group that can be translated: the name and the description
+     */
+    function translation_fields(): array
+    {
+        return translation::JSON_FIELDS;
+    }
+
+    /**
+     * set the name and the description of this group from a translation
+     * @param translation $trl the texts of one language
+     */
+    function set_translation(translation $trl): void
+    {
+        $this->name = $trl->name;
+        $this->description = $trl->description;
+    }
+
+    /**
+     * @param array $db_row a row of load_sql_translations
+     * @return translation the name and the description of the row
+     */
+    function translation_from_row(array $db_row): translation
+    {
+        $trl = new translation($db_row[language::FLD_ID]);
+        $trl->name = $db_row[group_fields::FLD_NAME];
+        $trl->description = $db_row[fields::FLD_DESCRIPTION];
+        return $trl;
+    }
+
+    /**
+     * @return array the database fields of the texts of a group that can be translated
+     */
+    function translation_db_fields(): array
+    {
+        return [group_fields::FLD_NAME, fields::FLD_DESCRIPTION];
+    }
+
+    /**
+     * @return string the field whose change log entry names a removed row: the name,
+     *                but the description of a translation without name
+     */
+    function translation_log_field(): string
+    {
+        $fld = group_fields::FLD_NAME;
+        if ($this->is_translation() and $this->name_given() == '' and $this->has_description()) {
+            $fld = fields::FLD_DESCRIPTION;
+        }
+        return $fld;
+    }
+
+    /**
+     * @return string|null the text that the change log entry of a removed row shows: for a translation the
+     *                     given name, because the name generated from the phrases is not part of its row
+     */
+    function translation_log_text(): ?string
+    {
+        $txt = $this->name();
+        if ($this->translation_log_field() == fields::FLD_DESCRIPTION) {
+            $txt = $this->description;
+        } elseif ($this->is_translation()) {
+            $txt = $this->name_given();
+        }
+        return $txt;
+    }
+
+
+    /*
      * info
      */
 
@@ -786,7 +901,10 @@ class group extends sandbox_multi
         // without a database row (a group row is only saved if e.g. a user has named the
         // group) the load fills the phrase list decoded from the requested id
         $this->set_id($id);
-        $qp = $this->load_sql_by_id($db_con->sql_creator(), $id);
+        // the name and the description in the language of the request like sandbox::load_by_id
+        $sc = $db_con->sql_creator();
+        $sc->set_language($msg->lan_id);
+        $qp = $this->load_sql_by_id($sc, $id);
         return $this->load($qp, $msg);
     }
 
@@ -927,6 +1045,15 @@ class group extends sandbox_multi
         // for the group the number of phrases are not relevant for the queries
         $sc_par_lst = new sql_type_list([$this->table_type()]);
         $qp = $this->load_sql_multi($sc, sql_db::FLD_ID, $class, $sc_par_lst);
+        // in another language the texts of the row of the user or of the owner in the language like for a word,
+        // which are the user fields, because the language rows are joined to the user row (sql_creator::add_language)
+        $lan_ext = $sc->add_language();
+        if ($lan_ext != '') {
+            $qp->name .= $lan_ext;
+            $sc->set_usr($this->get_user()->id);
+            $sc->set_fields([]);
+            $sc->set_usr_fields(group_db::FLD_NAMES);
+        }
         $sc->add_where($this->id_field(), $id);
         $qp->sql = $sc->sql();
         $qp->par = $sc->get_par();
@@ -1522,6 +1649,12 @@ class group extends sandbox_multi
         $vars[json_fields::NAME] = $this->name;
         $vars[json_fields::DESCRIPTION] = $this->description;
 
+        // the name and the description in other languages like the translations of a word
+        $trl_lst = $this->export_translation_list($msg, $exp_typ, $do_load);
+        if (!$trl_lst->is_empty()) {
+            $vars[json_fields::TRANSLATIONS] = $trl_lst->export_json($msg, $this->translation_fields());
+        }
+
         return $vars;
     }
 
@@ -1566,6 +1699,11 @@ class group extends sandbox_multi
         }
         if (key_exists(json_fields::DESCRIPTION, $in_ex_json)) {
             $this->description = $in_ex_json[json_fields::DESCRIPTION];
+        }
+
+        // the name and the description in other languages after the name, which the messages show
+        if (key_exists(json_fields::TRANSLATIONS, $in_ex_json)) {
+            $this->import_translations($in_ex_json[json_fields::TRANSLATIONS], $msg);
         }
 
         return $msg->is_ok();
@@ -2122,10 +2260,16 @@ class group extends sandbox_multi
     ): sql_par
     {
         $sc_par_lst->add($this->table_type());
+        // a translation has an own statement name and writes only the user row of its language
+        // with the language in the change log like sandbox::sql_common
+        if ($this->is_translation()) {
+            $ext .= sql_creator::SEP . sql_creator::LAN;
+        }
         $qp = new sql_par($this::class, $sc_par_lst);
         $qp->name .= $ext;
         $sc->set_class($this::class, $sc_par_lst);
         $sc->set_name($qp->name);
+        $sc->set_language($this->lan_id);
         return $qp;
     }
 
@@ -2248,8 +2392,10 @@ class group extends sandbox_multi
         }
         // the user table has one row per user, so the update of a user row selects the row of the user like
         // sandbox_value::id_fvt_lst; the insert gets the user id from the changed fields (db_fields_all) and the delete
-        // adds it itself (sandbox_multi::sql_delete)
-        if ($sc_par_lst->is_usr_tbl() and !$sc_par_lst->is_insert()) {
+        // adds it itself (sandbox_multi::sql_delete); the insert of a translation is compared with a row of the same
+        // user, which has no changed user id, so the user is a key of its new row like the language
+        $is_trl_insert = ($sc_par_lst->is_insert() and $this->is_translation());
+        if ($sc_par_lst->is_usr_tbl() and (!$sc_par_lst->is_insert() or $is_trl_insert)) {
             $lst->add_field(
                 user_db::FLD_ID,
                 $this->get_user()->id,

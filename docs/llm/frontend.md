@@ -480,7 +480,10 @@ change it. The start page shows from the top the smaller logo, the
 `welcome text` of `startup`, one paragraph per pinned view with its link and
 its `tooltip` in the line below (e.g. "Global problems" above "the global
 issues …"), the
-`search text` of `startup`, the search field and the `login text` of `startup`
+`search text` of `startup` up to `{search}` (`html_base::SEARCH_PLACEHOLDER`),
+the search field, the rest of the `search text` in a smaller font
+(`html_base::CLASS_SEARCH_HINT_SECTION`; a `search text` without `{search}` is
+shown above the field only) and the `login text` of `startup`
 above the signup and the login button. Without the `welcome text`, the
 `intro link` and the `search text` (`html_base::START_PINNED_LINE_TEXTS`) the
 pinned views are linked in one row below the search field with the `tooltip`
@@ -489,8 +492,11 @@ only as the title of the link. In these texts `{version}`
 (`SYSTEM_MINOR_VERSION`), so neither `config.yaml` nor `index.html` names a
 version, and `{intro}` (`html_base::INTRO_PLACEHOLDER`) is the link to
 `docs/idea_and_intro.md` (`markdown::DOC_INTRO`) with the `intro link` of
-`startup` as its text. The footer has above About and Privacy Policy the icon
-of the language menu and a link per major language by its local name e.g.
+`startup` as its text, on a line of its own. The footer has above About and Privacy Policy the icon
+of the language menu, which opens the view "Language selection" (`views::LANGUAGE_SELECT`) in the language of the
+page; its list of all languages of the database (`web/types/language_list::start_page_links`), also of a regional
+variant, links each language by its local name to its start page (`html_base::start_page_url`). Behind the icon
+follows a link per major language by its local name e.g.
 "العربية", which opens the main script with the language; the major languages
 are those of the database without a regional variant e.g. US English
 (`language_list::major_languages`), and the page loads the icon font for the icon.
@@ -502,15 +508,29 @@ whose negative phrase id names the triple, because the ids differ by pod.
 A pinned view with an empty `url` and an empty `view name` is inactive: it has
 no link on the start page, no short url page and no entry in the `.htaccess`.
 `pinned_pages` (`web/html/pinned_pages.php`) reads the pinned views of
-`config.yaml`, loads these ids via the api and builds the pages; on a pod
+`config.yaml`, loads these ids via the api and builds the pages with the
+languages of the type lists of the database, never with the test files
+`type_lists.json` or `ui_config.json` (`docs/llm/testing.md`); on a pod
 `bin/pinned_pages.php` writes them, started as root by
 `script/server_admin.sh update-pinned-pages` and at the end of its
 `update-program`, because the docroot belongs to root and the pages of the
 repository have the ids of the developer pod. It writes only if every page
-could be built, so no page links a view with the id 0, and reports a view or
-phrase that the api cannot find (`VIEW_NAME_NOT_FOUND`,
-`PHRASE_NAME_NOT_FOUND`), a missing template (`FILE_READ_FAILED`) and a page
-that cannot be written or removed (`FILE_WRITE_FAILED`, `FILE_REMOVE_FAILED`).
+could be built, so no page links a view with the id 0, and reports a
+`config.yaml` without pinned views e.g. one that cannot be parsed
+(`PINNED_VIEWS_NOT_FOUND`), a view or phrase that the api cannot find
+(`VIEW_NAME_NOT_FOUND`, `PHRASE_NAME_NOT_FOUND`), a missing template
+(`FILE_READ_FAILED`) and a page that cannot be written or removed
+(`FILE_WRITE_FAILED`, `FILE_REMOVE_FAILED`).
+Decision of the developer (2026-12-11): the pinned views of the pages are taken
+primarily from the configuration of the pod in the database, which the setup
+imports from `config.yaml` and which an admin can change, read via the api like
+the description of the start view (`ui_list::START_INTRO_NAMES`); `config.yaml`
+is only the default, used for the initial setup only (2026-12-13). A change of
+a pinned config value adds a job that writes the pages again and reads the
+database directly, without the api and the config cache, because the update is
+rare and may take longer (2026-12-13); the read is backend code, because `web/`
+never reads the database. Until this is done `pinned_pages` reads `config.yaml`
+(task "update pinned pages" of `docs/llm/pending.md`).
 `system_views_read_tests::run_pinned_views` compares the same pages with the
 files of the repository, which `AUTO_UPDATE_TEST_FILES` writes;
 `base_ui_tests` writes the other static pages like the forward pages of

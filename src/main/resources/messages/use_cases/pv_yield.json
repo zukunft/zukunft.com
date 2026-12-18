@@ -10,95 +10,926 @@
   "words": [
     {"name": "photovoltaic"},
     {"name": "PV"},
-    {"name": "irradiation", "description": "the solar energy that reaches one square metre of a surface over a period, e.g. in kWh per m2 and year"},
+    {"name": "irradiation", "description": "the solar energy that reaches one square metre of a surface over a period, e.g. in kWh per m2 and year",
+      "translations": {
+        "de": {
+          "name": "Einstrahlung",
+          "description": "die Sonnenenergie, die einen Quadratmeter einer Fläche über einen Zeitraum erreicht, z. B. in kWh pro m2 und Jahr"
+        },
+        "it": {
+          "name": "irraggiamento",
+          "description": "l'energia solare che raggiunge un metro quadrato di una superficie in un periodo, ad es. in kWh per m2 e anno"
+        },
+        "fr": {
+          "name": "irradiation",
+          "description": "l'énergie solaire qui atteint un mètre carré d'une surface sur une période, p. ex. en kWh par m2 et par an"
+        },
+        "es": {
+          "name": "irradiación",
+          "description": "la energía solar que llega a un metro cuadrado de una superficie durante un período, p. ej. en kWh por m2 y año"
+        },
+        "zh": {
+          "name": "辐照量",
+          "description": "一段时间内到达某一表面每平方米的太阳能，例如以 kWh 每 m2 每年计"
+        },
+        "ar": {
+          "name": "إشعاع",
+          "description": "الطاقة الشمسية التي تصل إلى متر مربع واحد من سطح ما خلال فترة، مثلًا بوحدة kWh لكل m2 في السنة"
+        }
+      }
+    },
     {"name": "global"},
-    {"name": "horizontal"},
-    {"name": "optimal"},
-    {"name": "slope"},
+    {"name": "horizontal",
+      "translations": {
+        "de": {
+          "name": "horizontal"
+        },
+        "it": {
+          "name": "orizzontale"
+        },
+        "fr": {
+          "name": "horizontal"
+        },
+        "es": {
+          "name": "horizontal"
+        },
+        "zh": {
+          "name": "水平的"
+        },
+        "ar": {
+          "name": "أفقي"
+        }
+      }
+    },
+    {"name": "optimal",
+      "translations": {
+        "de": {
+          "name": "optimal"
+        },
+        "it": {
+          "name": "ottimale"
+        },
+        "fr": {
+          "name": "optimal"
+        },
+        "es": {
+          "name": "óptimo"
+        },
+        "zh": {
+          "name": "最佳"
+        },
+        "ar": {
+          "name": "أمثل"
+        }
+      }
+    },
+    {"name": "slope",
+      "translations": {
+        "de": {
+          "name": "Steigung",
+          "description": "In der Mathematik ist die Steigung einer Geraden eine Zahl, die sowohl die Richtung als auch die Steilheit der Geraden beschreibt."
+        },
+        "it": {
+          "name": "pendenza",
+          "description": "In matematica, la pendenza di una retta è un numero che descrive sia la direzione sia la ripidità della retta."
+        },
+        "fr": {
+          "name": "pente",
+          "description": "En mathématiques, la pente d'une droite est un nombre qui décrit à la fois la direction et l'inclinaison de la droite."
+        },
+        "es": {
+          "name": "pendiente",
+          "description": "En matemáticas, la pendiente de una recta es un número que describe tanto la dirección como la inclinación de la recta."
+        },
+        "zh": {
+          "name": "斜率",
+          "description": "在数学中，直线的斜率是一个同时描述直线方向和陡度的数。"
+        },
+        "ar": {
+          "name": "ميل",
+          "description": "في الرياضيات، ميل الخط المستقيم عدد يصف اتجاه الخط وشدة انحداره معًا."
+        }
+      }
+    },
     {"name": "yield"},
-    {"name": "postal"},
+    {"name": "postal",
+      "translations": {
+        "de": {
+          "name": "postalisch"
+        },
+        "it": {
+          "name": "postale"
+        },
+        "fr": {
+          "name": "postal"
+        },
+        "es": {
+          "name": "postal"
+        },
+        "zh": {
+          "name": "邮政"
+        },
+        "ar": {
+          "name": "بريدي"
+        }
+      }
+    },
     {"name": "code"},
     {"name": "country"},
     {"name": "annual"},
     {"name": "kWh"},
     {"name": "m2"},
-    {"name": "kWp", "description": "kilowatt peak, the nominal power of photovoltaic panels under the standard test conditions of 1000 W per m2 at 25 degree Celsius", "type": "measure_unit", "refs": [{"name": "Nominal_power_(photovoltaic)", "type": "wikipedia"}]},
+    {"name": "kWp", "description": "kilowatt peak, the nominal power of photovoltaic panels under the standard test conditions of 1000 W per m2 at 25 degree Celsius", "type": "measure_unit", "refs": [{"name": "Nominal_power_(photovoltaic)", "type": "wikipedia"}],
+      "translations": {
+        "de": {
+          "name": "kWp",
+          "description": "Kilowatt-Peak, die Nennleistung von Photovoltaikmodulen unter den Standardtestbedingungen von 1.000 W pro m2 bei 25 Grad Celsius"
+        },
+        "it": {
+          "name": "kWp",
+          "description": "chilowatt di picco, la potenza nominale dei pannelli fotovoltaici nelle condizioni di prova standard di 1.000 W per m2 a 25 gradi Celsius"
+        },
+        "fr": {
+          "name": "kWp",
+          "description": "kilowatt-crête, la puissance nominale des panneaux photovoltaïques dans les conditions d'essai standard de 1 000 W par m2 à 25 degrés Celsius"
+        },
+        "es": {
+          "name": "kWp",
+          "description": "kilovatio pico, la potencia nominal de los paneles fotovoltaicos en las condiciones de prueba estándar de 1 000 W por m2 a 25 grados Celsius"
+        },
+        "zh": {
+          "name": "kWp",
+          "description": "千瓦峰值，即光伏板在每 m2 1,000 W、25 摄氏度的标准测试条件下的额定功率"
+        },
+        "ar": {
+          "name": "kWp",
+          "description": "كيلوواط الذروة، وهو القدرة الاسمية للألواح الكهروضوئية في ظروف الاختبار القياسية البالغة 1,000 W لكل m2 عند 25 درجة مئوية"
+        }
+      }
+    },
     {"name": "EUR"},
     {"name": "electricity"},
     {"name": "price"},
     {"name": "household"},
-    {"name": "feed", "description": "to supply something into a system, e.g. electricity into the grid"},
+    {"name": "feed", "description": "to supply something into a system, e.g. electricity into the grid",
+      "translations": {
+        "de": {
+          "name": "einspeisen",
+          "description": "etwas in ein System einbringen, z. B. Elektrizität in das Netz"
+        },
+        "it": {
+          "name": "immettere",
+          "description": "introdurre qualcosa in un sistema, ad es. elettricità nella rete"
+        },
+        "fr": {
+          "name": "injecter",
+          "description": "fournir quelque chose à un système, p. ex. de l'électricité au réseau"
+        },
+        "es": {
+          "name": "inyectar",
+          "description": "introducir algo en un sistema, p. ej. electricidad en la red"
+        },
+        "zh": {
+          "name": "馈入",
+          "description": "将某物输入一个系统，例如将电力输入电网"
+        },
+        "ar": {
+          "name": "ضخ",
+          "description": "إدخال شيء في نظام ما، مثل إدخال الكهرباء في الشبكة"
+        }
+      }
+    },
     {"name": "in", "description": "into or inside something"},
-    {"name": "remuneration"},
+    {"name": "remuneration",
+      "translations": {
+        "de": {
+          "name": "Vergütung"
+        },
+        "it": {
+          "name": "remunerazione"
+        },
+        "fr": {
+          "name": "rétribution"
+        },
+        "es": {
+          "name": "retribución"
+        },
+        "zh": {
+          "name": "报酬"
+        },
+        "ar": {
+          "name": "مقابل مالي"
+        }
+      }
+    },
     {"name": "return"},
     {"name": "consumption"},
     {"name": "self"},
     {"name": "share"},
     {"name": "percent"},
     {"name": "house"},
-    {"name": "terraced"},
-    {"name": "S2", "description": "the second half of a year from July to December, as Eurostat names the semester of the bi-annual price data"},
+    {"name": "terraced",
+      "translations": {
+        "de": {
+          "name": "in Reihenbauweise"
+        },
+        "it": {
+          "name": "a schiera"
+        },
+        "fr": {
+          "name": "mitoyen"
+        },
+        "es": {
+          "name": "adosado"
+        },
+        "zh": {
+          "name": "联排"
+        },
+        "ar": {
+          "name": "متلاصق"
+        }
+      }
+    },
+    {"name": "S2", "description": "the second half of a year from July to December, as Eurostat names the semester of the bi-annual price data",
+      "translations": {
+        "de": {
+          "name": "S2",
+          "description": "das zweite Halbjahr von Juli bis Dezember, wie Eurostat das Semester der halbjährlichen Preisdaten nennt"
+        },
+        "it": {
+          "name": "S2",
+          "description": "il secondo semestre di un anno, da luglio a dicembre, come Eurostat chiama il semestre dei dati semestrali sui prezzi"
+        },
+        "fr": {
+          "name": "S2",
+          "description": "le second semestre d'une année, de juillet à décembre, comme Eurostat nomme le semestre des données de prix semestrielles"
+        },
+        "es": {
+          "name": "S2",
+          "description": "el segundo semestre de un año, de julio a diciembre, como Eurostat denomina el semestre de los datos semestrales de precios"
+        },
+        "zh": {
+          "name": "S2",
+          "description": "一年中从7月到12月的下半年，Eurostat 以此称呼半年度价格数据中的这一半年期"
+        },
+        "ar": {
+          "name": "S2",
+          "description": "النصف الثاني من السنة من يوليو إلى ديسمبر، كما تسمي Eurostat نصف السنة في بيانات الأسعار نصف السنوية"
+        }
+      }
+    },
     {"name": "2025"},
-    {"name": "example"},
+    {"name": "example",
+      "translations": {
+        "de": {
+          "name": "Beispiel",
+          "description": "ein repräsentativer Einzelfall, der eine Regel oder Berechnung veranschaulicht"
+        },
+        "it": {
+          "name": "esempio",
+          "description": "un caso rappresentativo usato per illustrare una regola o un calcolo"
+        },
+        "fr": {
+          "name": "exemple",
+          "description": "un cas représentatif utilisé pour illustrer une règle ou un calcul"
+        },
+        "es": {
+          "name": "ejemplo",
+          "description": "un caso representativo que se usa para ilustrar una regla o un cálculo"
+        },
+        "zh": {
+          "name": "示例",
+          "description": "用于说明某条规则或某项计算的代表性实例"
+        },
+        "ar": {
+          "name": "مثال",
+          "description": "حالة تمثيلية تُستخدم لتوضيح قاعدة أو عملية حساب"
+        }
+      }
+    },
     {"name": "assumed"}
   ],
   "triples": [
-    {"name": "postal code", "from": "code", "verb": "kind of", "to": "postal", "description": "the number of a post office area that is part of a postal address; the number is qualified as postal code, e.g. 1950 (postal code), because the same number can also be a year, and each postal code is the triple of the qualified number in its country, named with the country code as prefix, e.g. CH-1950"},
-    {"name": "country code", "from": "code", "verb": "of", "to": "country", "description": "the two-letter ISO 3166-1 alpha-2 code of a country, used as the prefix of its postal codes"},
-    {"name": "horizontal irradiation", "from": "irradiation", "verb": "kind of", "to": "horizontal"},
-    {"name": "global horizontal irradiation", "from": "horizontal irradiation", "verb": "kind of", "to": "global", "description": "the direct and the diffuse solar irradiation on a horizontal surface"},
-    {"name": "optimal slope", "from": "slope", "verb": "kind of", "to": "optimal", "description": "the inclination of a fixed panel to the horizontal that gives the highest yearly irradiation at a place"},
-    {"name": "irradiation on optimal slope", "from": "irradiation", "verb": "on", "to": "optimal slope", "description": "the direct, diffuse and reflected solar irradiation on a panel at the optimal slope and azimuth"},
-    {"name": "PV yield", "from": "yield", "verb": "of", "to": "PV", "description": "the electricity that photovoltaic panels deliver to the grid or the house, after the losses of the cables, the inverter, the temperature and the dirt"},
+    {"name": "postal code", "from": "code", "verb": "kind of", "to": "postal", "description": "the number of a post office area that is part of a postal address; the number is qualified as postal code, e.g. 1950 (postal code), because the same number can also be a year, and each postal code is the triple of the qualified number in its country, named with the country code as prefix, e.g. CH-1950",
+      "translations": {
+        "de": {
+          "name": "Postleitzahl",
+          "description": "die Nummer eines Postbezirks, die Teil einer Postanschrift ist; die Nummer wird als Postleitzahl qualifiziert, z. B. 1950 (Postleitzahl), weil dieselbe Nummer auch eine Jahreszahl sein kann, und jede Postleitzahl ist das Tripel der qualifizierten Nummer in ihrem Land, benannt mit dem Ländercode als Präfix, z. B. CH-1950"
+        },
+        "it": {
+          "name": "codice postale",
+          "description": "il numero di una zona postale che fa parte di un indirizzo postale; il numero è qualificato come codice postale, ad es. 1950 (codice postale), perché lo stesso numero può essere anche un anno, e ogni codice postale è la tripla del numero qualificato nel suo paese, denominata con il codice del paese come prefisso, ad es. CH-1950"
+        },
+        "fr": {
+          "name": "code postal",
+          "description": "le numéro d'une zone postale qui fait partie d'une adresse postale ; le numéro est qualifié de code postal, p. ex. 1950 (code postal), parce que le même nombre peut aussi être une année, et chaque code postal est le triplet du numéro qualifié dans son pays, nommé avec le code pays comme préfixe, p. ex. CH-1950"
+        },
+        "es": {
+          "name": "código postal",
+          "description": "el número de una zona postal que forma parte de una dirección postal; el número se califica como código postal, p. ej. 1950 (código postal), porque el mismo número también puede ser un año, y cada código postal es el triple del número calificado en su país, nombrado con el código de país como prefijo, p. ej. CH-1950"
+        },
+        "zh": {
+          "name": "邮政编码",
+          "description": "邮政区域的编号，是邮政地址的一部分；该编号被限定为邮政编码，例如 1950（邮政编码），因为同一个数字也可能是年份；每个邮政编码都是该限定编号在其国家中的三元组，以国家代码作为前缀命名，例如 CH-1950"
+        },
+        "ar": {
+          "name": "رمز بريدي",
+          "description": "رقم منطقة بريدية يشكّل جزءًا من العنوان البريدي؛ ويُقيَّد الرقم بوصفه رمزًا بريديًا، مثل 1950 (رمز بريدي)، لأن الرقم نفسه قد يكون سنة أيضًا، وكل رمز بريدي هو الثلاثية المكوَّنة من الرقم المقيَّد في بلده، ويُسمّى برمز البلد بادئةً، مثل CH-1950"
+        }
+      }
+    },
+    {"name": "country code", "from": "code", "verb": "of", "to": "country", "description": "the two-letter ISO 3166-1 alpha-2 code of a country, used as the prefix of its postal codes",
+      "translations": {
+        "de": {
+          "name": "Ländercode",
+          "description": "der zweistellige Buchstabencode ISO 3166-1 alpha-2 eines Landes, der als Präfix seiner Postleitzahlen dient"
+        },
+        "it": {
+          "name": "codice del paese",
+          "description": "il codice di due lettere ISO 3166-1 alpha-2 di un paese, usato come prefisso dei suoi codici postali"
+        },
+        "fr": {
+          "name": "code pays",
+          "description": "le code à deux lettres ISO 3166-1 alpha-2 d'un pays, utilisé comme préfixe de ses codes postaux"
+        },
+        "es": {
+          "name": "código de país",
+          "description": "el código de dos letras ISO 3166-1 alpha-2 de un país, usado como prefijo de sus códigos postales"
+        },
+        "zh": {
+          "name": "国家代码",
+          "description": "一个国家的两字母 ISO 3166-1 alpha-2 代码，用作其邮政编码的前缀"
+        },
+        "ar": {
+          "name": "رمز البلد",
+          "description": "رمز البلد المكوَّن من حرفين وفق ISO 3166-1 alpha-2، ويُستخدم بادئةً لرموزه البريدية"
+        }
+      }
+    },
+    {"name": "horizontal irradiation", "from": "irradiation", "verb": "kind of", "to": "horizontal",
+      "translations": {
+        "de": {
+          "name": "horizontale Einstrahlung"
+        },
+        "it": {
+          "name": "irraggiamento orizzontale"
+        },
+        "fr": {
+          "name": "irradiation horizontale"
+        },
+        "es": {
+          "name": "irradiación horizontal"
+        },
+        "zh": {
+          "name": "水平面辐照量"
+        },
+        "ar": {
+          "name": "إشعاع أفقي"
+        }
+      }
+    },
+    {"name": "global horizontal irradiation", "from": "horizontal irradiation", "verb": "kind of", "to": "global", "description": "the direct and the diffuse solar irradiation on a horizontal surface",
+      "translations": {
+        "de": {
+          "name": "horizontale Globalstrahlung",
+          "description": "die direkte und die diffuse Sonneneinstrahlung auf eine horizontale Fläche"
+        },
+        "it": {
+          "name": "irraggiamento globale orizzontale",
+          "description": "l'irraggiamento solare diretto e quello diffuso su una superficie orizzontale"
+        },
+        "fr": {
+          "name": "irradiation globale horizontale",
+          "description": "l'irradiation solaire directe et l'irradiation solaire diffuse sur une surface horizontale"
+        },
+        "es": {
+          "name": "irradiación global horizontal",
+          "description": "la irradiación solar directa y la difusa sobre una superficie horizontal"
+        },
+        "zh": {
+          "name": "水平面总辐照量",
+          "description": "水平面上的太阳直接辐照量和散射辐照量"
+        },
+        "ar": {
+          "name": "إشعاع أفقي كلي",
+          "description": "الإشعاع الشمسي المباشر والإشعاع الشمسي المنتشر على سطح أفقي"
+        }
+      }
+    },
+    {"name": "optimal slope", "from": "slope", "verb": "kind of", "to": "optimal", "description": "the inclination of a fixed panel to the horizontal that gives the highest yearly irradiation at a place",
+      "translations": {
+        "de": {
+          "name": "optimale Neigung",
+          "description": "die Neigung eines fest montierten Moduls gegenüber der Horizontalen, die an einem Ort die höchste jährliche Einstrahlung ergibt"
+        },
+        "it": {
+          "name": "inclinazione ottimale",
+          "description": "l'inclinazione di un pannello fisso rispetto all'orizzontale che dà il massimo irraggiamento annuo in un luogo"
+        },
+        "fr": {
+          "name": "inclinaison optimale",
+          "description": "l'inclinaison d'un panneau fixe par rapport à l'horizontale qui donne l'irradiation annuelle la plus élevée en un lieu"
+        },
+        "es": {
+          "name": "inclinación óptima",
+          "description": "la inclinación de un panel fijo respecto a la horizontal que da la mayor irradiación anual en un lugar"
+        },
+        "zh": {
+          "name": "最佳倾角",
+          "description": "固定光伏板相对于水平面的倾角，可使某地的年辐照量达到最高"
+        },
+        "ar": {
+          "name": "ميل أمثل",
+          "description": "ميل لوح ثابت عن المستوى الأفقي الذي يعطي أعلى إشعاع سنوي في مكان ما"
+        }
+      }
+    },
+    {"name": "irradiation on optimal slope", "from": "irradiation", "verb": "on", "to": "optimal slope", "description": "the direct, diffuse and reflected solar irradiation on a panel at the optimal slope and azimuth",
+      "translations": {
+        "de": {
+          "name": "Einstrahlung bei optimaler Neigung",
+          "description": "die direkte, diffuse und reflektierte Sonneneinstrahlung auf ein Modul mit optimaler Neigung und optimalem Azimut"
+        },
+        "it": {
+          "name": "irraggiamento con inclinazione ottimale",
+          "description": "l'irraggiamento solare diretto, diffuso e riflesso su un pannello con inclinazione e azimut ottimali"
+        },
+        "fr": {
+          "name": "irradiation à l'inclinaison optimale",
+          "description": "l'irradiation solaire directe, diffuse et réfléchie sur un panneau à l'inclinaison et à l'azimut optimaux"
+        },
+        "es": {
+          "name": "irradiación con inclinación óptima",
+          "description": "la irradiación solar directa, difusa y reflejada sobre un panel con la inclinación y el azimut óptimos"
+        },
+        "zh": {
+          "name": "最佳倾角辐照量",
+          "description": "在最佳倾角和方位角下光伏板上的太阳直接、散射和反射辐照量"
+        },
+        "ar": {
+          "name": "إشعاع عند الميل الأمثل",
+          "description": "الإشعاع الشمسي المباشر والمنتشر والمنعكس على لوح عند الميل والسمت الأمثلين"
+        }
+      }
+    },
+    {"name": "PV yield", "from": "yield", "verb": "of", "to": "PV", "description": "the electricity that photovoltaic panels deliver to the grid or the house, after the losses of the cables, the inverter, the temperature and the dirt",
+      "translations": {
+        "de": {
+          "name": "PV-Ertrag",
+          "description": "die Elektrizität, die Photovoltaikmodule an das Netz oder das Haus liefern, nach den Verlusten durch die Kabel, den Wechselrichter, die Temperatur und den Schmutz"
+        },
+        "it": {
+          "name": "resa PV",
+          "description": "l'elettricità che i pannelli fotovoltaici forniscono alla rete o alla casa, al netto delle perdite dei cavi, dell'inverter, della temperatura e dello sporco"
+        },
+        "fr": {
+          "name": "production PV",
+          "description": "l'électricité que les panneaux photovoltaïques fournissent au réseau ou à la maison, après les pertes dues aux câbles, à l'onduleur, à la température et à la saleté"
+        },
+        "es": {
+          "name": "producción PV",
+          "description": "la electricidad que los paneles fotovoltaicos entregan a la red o a la casa, después de las pérdidas de los cables, el inversor, la temperatura y la suciedad"
+        },
+        "zh": {
+          "name": "光伏发电量",
+          "description": "光伏板在扣除电缆、逆变器、温度和污垢造成的损耗后输送给电网或房屋的电力"
+        },
+        "ar": {
+          "name": "إنتاج كهروضوئي",
+          "description": "الكهرباء التي تُسلِّمها الألواح الكهروضوئية إلى الشبكة أو المنزل بعد خسائر الكابلات والعاكس ودرجة الحرارة والأوساخ"
+        }
+      }
+    },
     {"from": "kWh", "verb": "per", "to": "m2", "type": "measure_unit"},
     {"from": "kWh", "verb": "per", "to": "kWp", "type": "measure_unit"},
     {"from": "EUR", "verb": "per", "to": "kWh", "type": "measure_unit"},
     {"from": "EUR", "verb": "per", "to": "kWp", "type": "measure_unit"},
-    {"name": "electricity price", "from": "price", "verb": "of", "to": "electricity"},
-    {"name": "household electricity price", "from": "electricity price", "verb": "kind of", "to": "household", "description": "the total price of one kWh for a household: energy, grid usage, metering, taxes and levies"},
-    {"name": "feed-in", "from": "feed", "verb": "kind of", "to": "in", "description": "the delivery of self-produced electricity into the public grid"},
-    {"name": "feed-in remuneration", "from": "remuneration", "verb": "kind of", "to": "feed-in", "description": "the price that the grid operator pays for one kWh of electricity fed into the grid"},
-    {"name": "PV return", "from": "return", "verb": "of", "to": "PV", "description": "the money that photovoltaic panels earn or save per year, either by replacing electricity bought from the grid or by selling electricity to the grid"},
-    {"name": "self-consumption", "from": "consumption", "verb": "kind of", "to": "self", "description": "the use of self-produced electricity in the own house, which saves the purchase of the same kWh from the grid"},
-    {"name": "self-consumption share", "from": "share", "verb": "of", "to": "self-consumption", "description": "the share of the PV yield that is used in the own house at the time it is produced; the rest is fed into the grid"},
-    {"name": "terraced house", "from": "house", "verb": "kind of", "to": "terraced"},
-    {"name": "2025-S2", "from": "S2", "verb": "of", "to": "2025"}
+    {"name": "electricity price", "from": "price", "verb": "of", "to": "electricity",
+      "translations": {
+        "de": {
+          "name": "Strompreis"
+        },
+        "it": {
+          "name": "prezzo dell'elettricità"
+        },
+        "fr": {
+          "name": "prix de l'électricité"
+        },
+        "es": {
+          "name": "precio de la electricidad"
+        },
+        "zh": {
+          "name": "电价"
+        },
+        "ar": {
+          "name": "سعر الكهرباء"
+        }
+      }
+    },
+    {"name": "household electricity price", "from": "electricity price", "verb": "kind of", "to": "household", "description": "the total price of one kWh for a household: energy, grid usage, metering, taxes and levies",
+      "translations": {
+        "de": {
+          "name": "Haushaltsstrompreis",
+          "description": "der Gesamtpreis einer kWh für einen Haushalt: Energie, Netznutzung, Messung, Steuern und Abgaben"
+        },
+        "it": {
+          "name": "prezzo dell'elettricità per le famiglie",
+          "description": "il prezzo totale di un kWh per una famiglia: energia, uso della rete, misurazione, imposte e oneri"
+        },
+        "fr": {
+          "name": "prix de l'électricité des ménages",
+          "description": "le prix total d'un kWh pour un ménage : énergie, utilisation du réseau, comptage, taxes et redevances"
+        },
+        "es": {
+          "name": "precio de la electricidad para hogares",
+          "description": "el precio total de un kWh para un hogar: energía, uso de la red, medición, impuestos y gravámenes"
+        },
+        "zh": {
+          "name": "居民电价",
+          "description": "住户每 kWh 电的总价格：电能、电网使用、计量、税款和附加费"
+        },
+        "ar": {
+          "name": "سعر الكهرباء للأسر المعيشية",
+          "description": "السعر الإجمالي لكل kWh لأسرة معيشية: الطاقة واستخدام الشبكة والقياس والضرائب والرسوم"
+        }
+      }
+    },
+    {"name": "feed-in", "from": "feed", "verb": "kind of", "to": "in", "description": "the delivery of self-produced electricity into the public grid",
+      "translations": {
+        "de": {
+          "name": "Einspeisung",
+          "description": "die Lieferung von selbst erzeugter Elektrizität in das öffentliche Netz"
+        },
+        "it": {
+          "name": "immissione in rete",
+          "description": "la consegna di elettricità autoprodotta alla rete pubblica"
+        },
+        "fr": {
+          "name": "injection",
+          "description": "la livraison d'électricité autoproduite au réseau public"
+        },
+        "es": {
+          "name": "inyección a la red",
+          "description": "la entrega de electricidad autoproducida a la red pública"
+        },
+        "zh": {
+          "name": "电力上网",
+          "description": "将自产电力输送到公共电网"
+        },
+        "ar": {
+          "name": "ضخ في الشبكة",
+          "description": "تسليم الكهرباء المنتجة ذاتيًا إلى الشبكة العامة"
+        }
+      }
+    },
+    {"name": "feed-in remuneration", "from": "remuneration", "verb": "kind of", "to": "feed-in", "description": "the price that the grid operator pays for one kWh of electricity fed into the grid",
+      "translations": {
+        "de": {
+          "name": "Einspeisevergütung",
+          "description": "der Preis, den der Netzbetreiber für eine kWh in das Netz eingespeister Elektrizität bezahlt"
+        },
+        "it": {
+          "name": "remunerazione dell'immissione in rete",
+          "description": "il prezzo che il gestore di rete paga per un kWh di elettricità immessa in rete"
+        },
+        "fr": {
+          "name": "rétribution de l'injection",
+          "description": "le prix que le gestionnaire de réseau paie pour un kWh d'électricité injecté dans le réseau"
+        },
+        "es": {
+          "name": "retribución de la inyección a la red",
+          "description": "el precio que el operador de la red paga por un kWh de electricidad inyectado a la red"
+        },
+        "zh": {
+          "name": "上网电价",
+          "description": "电网运营商为每 kWh 上网电力支付的价格"
+        },
+        "ar": {
+          "name": "مقابل الضخ في الشبكة",
+          "description": "السعر الذي يدفعه مشغّل الشبكة مقابل كل kWh من الكهرباء المضخوخة في الشبكة"
+        }
+      }
+    },
+    {"name": "PV return", "from": "return", "verb": "of", "to": "PV", "description": "the money that photovoltaic panels earn or save per year, either by replacing electricity bought from the grid or by selling electricity to the grid",
+      "translations": {
+        "de": {
+          "name": "PV-Rendite",
+          "description": "das Geld, das Photovoltaikmodule pro Jahr einbringen oder einsparen, entweder indem sie aus dem Netz bezogene Elektrizität ersetzen oder indem sie Elektrizität an das Netz verkaufen"
+        },
+        "it": {
+          "name": "rendimento PV",
+          "description": "il denaro che i pannelli fotovoltaici guadagnano o fanno risparmiare ogni anno, sostituendo l'elettricità acquistata dalla rete oppure vendendo elettricità alla rete"
+        },
+        "fr": {
+          "name": "rendement PV",
+          "description": "l'argent que les panneaux photovoltaïques rapportent ou font économiser par an, soit en remplaçant l'électricité achetée au réseau, soit en vendant de l'électricité au réseau"
+        },
+        "es": {
+          "name": "rendimiento PV",
+          "description": "el dinero que los paneles fotovoltaicos ganan o ahorran al año, ya sea sustituyendo la electricidad comprada a la red o vendiendo electricidad a la red"
+        },
+        "zh": {
+          "name": "光伏收益",
+          "description": "光伏板每年赚取或节省的金额，方式是替代从电网购买的电力，或向电网出售电力"
+        },
+        "ar": {
+          "name": "عائد كهروضوئي",
+          "description": "المال الذي تكسبه الألواح الكهروضوئية أو توفّره سنويًا، إما بالاستعاضة عن الكهرباء المشتراة من الشبكة أو ببيع الكهرباء إلى الشبكة"
+        }
+      }
+    },
+    {"name": "self-consumption", "from": "consumption", "verb": "kind of", "to": "self", "description": "the use of self-produced electricity in the own house, which saves the purchase of the same kWh from the grid",
+      "translations": {
+        "de": {
+          "name": "Eigenverbrauch",
+          "description": "die Nutzung selbst erzeugter Elektrizität im eigenen Haus, die den Kauf derselben kWh aus dem Netz erspart"
+        },
+        "it": {
+          "name": "autoconsumo",
+          "description": "l'uso dell'elettricità autoprodotta nella propria casa, che fa risparmiare l'acquisto dello stesso kWh dalla rete"
+        },
+        "fr": {
+          "name": "autoconsommation",
+          "description": "l'utilisation de l'électricité autoproduite dans sa propre maison, qui évite l'achat du même kWh au réseau"
+        },
+        "es": {
+          "name": "autoconsumo",
+          "description": "el uso de la electricidad autoproducida en la propia casa, que ahorra la compra del mismo kWh a la red"
+        },
+        "zh": {
+          "name": "自发自用",
+          "description": "在自家房屋中使用自产电力，从而省去从电网购买同样的 kWh"
+        },
+        "ar": {
+          "name": "استهلاك ذاتي",
+          "description": "استخدام الكهرباء المنتجة ذاتيًا في المنزل نفسه، مما يوفّر شراء الـ kWh نفسها من الشبكة"
+        }
+      }
+    },
+    {"name": "self-consumption share", "from": "share", "verb": "of", "to": "self-consumption", "description": "the share of the PV yield that is used in the own house at the time it is produced; the rest is fed into the grid",
+      "translations": {
+        "de": {
+          "name": "Eigenverbrauchsanteil",
+          "description": "der Anteil des PV-Ertrags, der zum Zeitpunkt seiner Erzeugung im eigenen Haus genutzt wird; der Rest wird in das Netz eingespeist"
+        },
+        "it": {
+          "name": "quota di autoconsumo",
+          "description": "la quota della resa PV che viene usata nella propria casa nel momento in cui è prodotta; il resto è immesso in rete"
+        },
+        "fr": {
+          "name": "taux d'autoconsommation",
+          "description": "la part de la production PV qui est utilisée dans sa propre maison au moment où elle est produite ; le reste est injecté dans le réseau"
+        },
+        "es": {
+          "name": "tasa de autoconsumo",
+          "description": "la parte de la producción PV que se usa en la propia casa en el momento en que se produce; el resto se inyecta a la red"
+        },
+        "zh": {
+          "name": "自发自用比例",
+          "description": "光伏发电量中在发电当时即在自家房屋中使用的份额；其余部分输入电网"
+        },
+        "ar": {
+          "name": "حصة الاستهلاك الذاتي",
+          "description": "حصة الإنتاج الكهروضوئي التي تُستخدم في المنزل نفسه وقت إنتاجها؛ ويُضخ الباقي في الشبكة"
+        }
+      }
+    },
+    {"name": "terraced house", "from": "house", "verb": "kind of", "to": "terraced",
+      "translations": {
+        "de": {
+          "name": "Reihenhaus"
+        },
+        "it": {
+          "name": "casa a schiera"
+        },
+        "fr": {
+          "name": "maison mitoyenne"
+        },
+        "es": {
+          "name": "casa adosada"
+        },
+        "zh": {
+          "name": "联排住宅"
+        },
+        "ar": {
+          "name": "بيت متلاصق"
+        }
+      }
+    },
+    {"name": "2025-S2", "from": "S2", "verb": "of", "to": "2025",
+      "translations": {
+        "de": {
+          "name": "2025-S2"
+        },
+        "it": {
+          "name": "2025-S2"
+        },
+        "fr": {
+          "name": "2025-S2"
+        },
+        "es": {
+          "name": "2025-S2"
+        },
+        "zh": {
+          "name": "2025-S2"
+        },
+        "ar": {
+          "name": "2025-S2"
+        }
+      }
+    }
   ],
   "formulas": [
     {
       "name": "PV return by self-consumption",
       "description": "the upper bound of the yearly return of one kWp: every kWh of the yield is used in the own house and replaces a kWh bought at the household electricity price",
       "expression": "\"PV return\" = \"PV yield\" * \"household electricity price\"",
-      "assigned": ["PV yield", "household electricity price"]
+      "assigned": ["PV yield", "household electricity price"],
+      "translations": {
+        "de": {
+          "name": "PV-Rendite nach Eigenverbrauch",
+          "description": "die Obergrenze der jährlichen Rendite eines kWp: Jede kWh des Ertrags wird im eigenen Haus genutzt und ersetzt eine zum Haushaltsstrompreis gekaufte kWh"
+        },
+        "it": {
+          "name": "rendimento PV secondo l'autoconsumo",
+          "description": "il limite superiore del rendimento annuo di un kWp: ogni kWh della resa è usato nella propria casa e sostituisce un kWh acquistato al prezzo dell'elettricità per le famiglie"
+        },
+        "fr": {
+          "name": "rendement PV selon l'autoconsommation",
+          "description": "la borne supérieure du rendement annuel d'un kWp : chaque kWh de la production est utilisé dans sa propre maison et remplace un kWh acheté au prix de l'électricité des ménages"
+        },
+        "es": {
+          "name": "rendimiento PV según el autoconsumo",
+          "description": "el límite superior del rendimiento anual de un kWp: cada kWh de la producción se usa en la propia casa y sustituye un kWh comprado al precio de la electricidad para hogares"
+        },
+        "zh": {
+          "name": "光伏收益（按自发自用）",
+          "description": "每 kWp 年收益的上限：发电量的每 kWh 都在自家房屋中使用，并替代一 kWh 按居民电价购买的电"
+        },
+        "ar": {
+          "name": "عائد كهروضوئي حسب الاستهلاك الذاتي",
+          "description": "الحد الأعلى للعائد السنوي لكل kWp: كل kWh من الإنتاج تُستخدم في المنزل نفسه وتحل محل kWh مشتراة بسعر الكهرباء للأسر المعيشية"
+        }
+      }
     },
     {
       "name": "PV return by feed-in",
       "description": "the lower bound of the yearly return of one kWp: every kWh of the yield is fed into the grid and paid with the feed-in remuneration",
       "expression": "\"PV return\" = \"PV yield\" * \"feed-in remuneration\"",
-      "assigned": ["PV yield", "feed-in remuneration"]
+      "assigned": ["PV yield", "feed-in remuneration"],
+      "translations": {
+        "de": {
+          "name": "PV-Rendite nach Einspeisung",
+          "description": "die Untergrenze der jährlichen Rendite eines kWp: Jede kWh des Ertrags wird in das Netz eingespeist und mit der Einspeisevergütung bezahlt"
+        },
+        "it": {
+          "name": "rendimento PV secondo l'immissione in rete",
+          "description": "il limite inferiore del rendimento annuo di un kWp: ogni kWh della resa è immesso in rete e pagato con la remunerazione dell'immissione in rete"
+        },
+        "fr": {
+          "name": "rendement PV selon l'injection",
+          "description": "la borne inférieure du rendement annuel d'un kWp : chaque kWh de la production est injecté dans le réseau et payé avec la rétribution de l'injection"
+        },
+        "es": {
+          "name": "rendimiento PV según la inyección a la red",
+          "description": "el límite inferior del rendimiento anual de un kWp: cada kWh de la producción se inyecta a la red y se paga con la retribución de la inyección a la red"
+        },
+        "zh": {
+          "name": "光伏收益（按电力上网）",
+          "description": "每 kWp 年收益的下限：发电量的每 kWh 都输入电网，并按上网电价获得支付"
+        },
+        "ar": {
+          "name": "عائد كهروضوئي حسب الضخ في الشبكة",
+          "description": "الحد الأدنى للعائد السنوي لكل kWp: كل kWh من الإنتاج تُضخ في الشبكة ويُدفع ثمنها بمقابل الضخ في الشبكة"
+        }
+      }
     },
     {
       "name": "PV return by self-consumption share",
       "description": "the expected yearly return of one kWp: the self-consumed share of the yield replaces electricity bought at the household electricity price and the rest is fed into the grid and paid with the feed-in remuneration",
       "expression": "\"PV return\" = \"PV yield\" * ( \"self-consumption share\" * \"household electricity price\" + ( 1 - \"self-consumption share\" ) * \"feed-in remuneration\" )",
-      "assigned": ["PV yield", "self-consumption share", "household electricity price", "feed-in remuneration"]
+      "assigned": ["PV yield", "self-consumption share", "household electricity price", "feed-in remuneration"],
+      "translations": {
+        "de": {
+          "name": "PV-Rendite nach Eigenverbrauchsanteil",
+          "description": "die erwartete jährliche Rendite eines kWp: Der selbst verbrauchte Anteil des Ertrags ersetzt zum Haushaltsstrompreis gekaufte Elektrizität, und der Rest wird in das Netz eingespeist und mit der Einspeisevergütung bezahlt"
+        },
+        "it": {
+          "name": "rendimento PV secondo la quota di autoconsumo",
+          "description": "il rendimento annuo atteso di un kWp: la quota autoconsumata della resa sostituisce l'elettricità acquistata al prezzo dell'elettricità per le famiglie e il resto è immesso in rete e pagato con la remunerazione dell'immissione in rete"
+        },
+        "fr": {
+          "name": "rendement PV selon le taux d'autoconsommation",
+          "description": "le rendement annuel attendu d'un kWp : la part autoconsommée de la production remplace l'électricité achetée au prix de l'électricité des ménages et le reste est injecté dans le réseau et payé avec la rétribution de l'injection"
+        },
+        "es": {
+          "name": "rendimiento PV según la tasa de autoconsumo",
+          "description": "el rendimiento anual esperado de un kWp: la parte autoconsumida de la producción sustituye la electricidad comprada al precio de la electricidad para hogares y el resto se inyecta a la red y se paga con la retribución de la inyección a la red"
+        },
+        "zh": {
+          "name": "光伏收益（按自发自用比例）",
+          "description": "每 kWp 的预期年收益：发电量中自发自用的份额替代按居民电价购买的电力，其余部分输入电网并按上网电价获得支付"
+        },
+        "ar": {
+          "name": "عائد كهروضوئي حسب حصة الاستهلاك الذاتي",
+          "description": "العائد السنوي المتوقع لكل kWp: تحل الحصة المستهلكة ذاتيًا من الإنتاج محل الكهرباء المشتراة بسعر الكهرباء للأسر المعيشية، ويُضخ الباقي في الشبكة ويُدفع ثمنه بمقابل الضخ في الشبكة"
+        }
+      }
     }
   ],
   "sources": [
     {
       "name": "PVGIS 5.3",
       "description": "Photovoltaic Geographical Information System version 5.3 of the European Commission Joint Research Centre, tool PVcalc queried on 8 October 2026 with the default settings: radiation database PVGIS-SARAH3 with the years 2005 to 2023, meteorological data ERA5, horizon shading calculated from the elevation model, crystalline silicon panels with a peak power of 1 kWp and 14 percent system loss, free-standing at the optimal slope and azimuth for the yield and at slope 0 for the global horizontal irradiation.",
-      "url": "https://re.jrc.ec.europa.eu/pvg_tools/en/"
+      "url": "https://re.jrc.ec.europa.eu/pvg_tools/en/",
+      "translations": {
+        "de": {
+          "name": "PVGIS 5.3",
+          "description": "Photovoltaic Geographical Information System Version 5.3 der Gemeinsamen Forschungsstelle der Europäischen Kommission, Werkzeug PVcalc, abgefragt am 8. Oktober 2026 mit den Standardeinstellungen: Strahlungsdatenbank PVGIS-SARAH3 mit den Jahren 2005 bis 2023, meteorologische Daten ERA5, Horizontverschattung berechnet aus dem Höhenmodell, Module aus kristallinem Silizium mit einer Spitzenleistung von 1 kWp und 14 Prozent Systemverlust, freistehend mit optimaler Neigung und optimalem Azimut für den Ertrag und mit Neigung 0 für die horizontale Globalstrahlung."
+        },
+        "it": {
+          "name": "PVGIS 5.3",
+          "description": "Photovoltaic Geographical Information System versione 5.3 del Centro comune di ricerca della Commissione europea, strumento PVcalc interrogato l'8 ottobre 2026 con le impostazioni predefinite: banca dati della radiazione PVGIS-SARAH3 con gli anni dal 2005 al 2023, dati meteorologici ERA5, ombreggiamento dell'orizzonte calcolato dal modello altimetrico, pannelli in silicio cristallino con una potenza di picco di 1 kWp e il 14 per cento di perdite di sistema, a installazione libera con inclinazione e azimut ottimali per la resa e con inclinazione 0 per l'irraggiamento globale orizzontale."
+        },
+        "fr": {
+          "name": "PVGIS 5.3",
+          "description": "Photovoltaic Geographical Information System version 5.3 du Centre commun de recherche de la Commission européenne, outil PVcalc interrogé le 8 octobre 2026 avec les paramètres par défaut : base de données de rayonnement PVGIS-SARAH3 avec les années 2005 à 2023, données météorologiques ERA5, ombrage de l'horizon calculé à partir du modèle d'élévation, panneaux en silicium cristallin d'une puissance crête de 1 kWp et 14 pour cent de pertes du système, en montage libre à l'inclinaison et à l'azimut optimaux pour la production et à l'inclinaison 0 pour l'irradiation globale horizontale."
+        },
+        "es": {
+          "name": "PVGIS 5.3",
+          "description": "Photovoltaic Geographical Information System versión 5.3 del Centro Común de Investigación de la Comisión Europea, herramienta PVcalc consultada el 8 de octubre de 2026 con la configuración predeterminada: base de datos de radiación PVGIS-SARAH3 con los años 2005 a 2023, datos meteorológicos ERA5, sombreado del horizonte calculado a partir del modelo de elevación, paneles de silicio cristalino con una potencia pico de 1 kWp y un 14 por ciento de pérdidas del sistema, en montaje libre con la inclinación y el azimut óptimos para la producción y con inclinación 0 para la irradiación global horizontal."
+        },
+        "zh": {
+          "name": "PVGIS 5.3",
+          "description": "欧盟委员会联合研究中心的 Photovoltaic Geographical Information System 5.3 版，工具 PVcalc，于2026年10月8日以默认设置查询：辐射数据库 PVGIS-SARAH3（2005年至2023年），气象数据 ERA5，根据高程模型计算的地平线遮挡，峰值功率为 1 kWp、系统损耗为百分之14的晶体硅光伏板，独立安装，发电量按最佳倾角和方位角计算，水平面总辐照量按倾角 0 计算。"
+        },
+        "ar": {
+          "name": "PVGIS 5.3",
+          "description": "Photovoltaic Geographical Information System الإصدار 5.3 لمركز البحوث المشترك التابع للمفوضية الأوروبية، الأداة PVcalc التي استُعلم منها في 8 أكتوبر 2026 بالإعدادات الافتراضية: قاعدة بيانات الإشعاع PVGIS-SARAH3 للسنوات من 2005 إلى 2023، والبيانات الجوية ERA5، وتظليل الأفق محسوبًا من نموذج الارتفاعات، وألواح من السيليكون البلوري بقدرة ذروة 1 kWp وفاقد نظام 14 بالمئة، مثبّتة تثبيتًا حرًا عند الميل والسمت الأمثلين للإنتاج وعند ميل 0 للإشعاع الأفقي الكلي."
+        }
+      }
     },
     {
       "name": "Eurostat electricity prices for household consumers",
       "description": "Eurostat dataset nrg_pc_204, electricity prices for household consumers, bi-annual data, queried on 8 October 2026: the national average price of the consumption band DC (2500 to 4999 kWh per year) including all taxes and levies in EUR per kWh, also for the countries outside the euro area; the second half of 2025 is the latest semester with a price for every country.",
-      "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table"
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table",
+      "translations": {
+        "de": {
+          "name": "Eurostat electricity prices for household consumers",
+          "description": "Eurostat-Datensatz nrg_pc_204, Strompreise für Haushaltskunden, halbjährliche Daten, abgefragt am 8. Oktober 2026: der nationale Durchschnittspreis des Verbrauchsbands DC (2.500 bis 4.999 kWh pro Jahr) einschließlich aller Steuern und Abgaben in EUR pro kWh, auch für die Länder außerhalb des Euroraums; das zweite Halbjahr 2025 ist das letzte Semester mit einem Preis für jedes Land."
+        },
+        "it": {
+          "name": "Eurostat electricity prices for household consumers",
+          "description": "set di dati Eurostat nrg_pc_204, prezzi dell'elettricità per i consumatori domestici, dati semestrali, interrogato l'8 ottobre 2026: il prezzo medio nazionale della fascia di consumo DC (da 2.500 a 4.999 kWh all'anno) comprese tutte le imposte e gli oneri in EUR per kWh, anche per i paesi al di fuori dell'area dell'euro; il secondo semestre del 2025 è l'ultimo semestre con un prezzo per ogni paese."
+        },
+        "fr": {
+          "name": "Eurostat electricity prices for household consumers",
+          "description": "jeu de données Eurostat nrg_pc_204, prix de l'électricité pour les consommateurs domestiques, données semestrielles, interrogé le 8 octobre 2026 : le prix moyen national de la tranche de consommation DC (2 500 à 4 999 kWh par an), toutes taxes et redevances comprises, en EUR par kWh, également pour les pays hors de la zone euro ; le second semestre 2025 est le dernier semestre avec un prix pour chaque pays."
+        },
+        "es": {
+          "name": "Eurostat electricity prices for household consumers",
+          "description": "conjunto de datos de Eurostat nrg_pc_204, precios de la electricidad para consumidores domésticos, datos semestrales, consultado el 8 de octubre de 2026: el precio medio nacional de la banda de consumo DC (de 2 500 a 4 999 kWh al año), incluidos todos los impuestos y gravámenes, en EUR por kWh, también para los países fuera de la zona del euro; el segundo semestre de 2025 es el último semestre con un precio para cada país."
+        },
+        "zh": {
+          "name": "Eurostat electricity prices for household consumers",
+          "description": "Eurostat 数据集 nrg_pc_204，居民用户电价，半年度数据，于2026年10月8日查询：消费档 DC（每年 2,500 至 4,999 kWh）的全国平均价格，含全部税款和附加费，以 EUR 每 kWh 计，也包括欧元区以外的国家；2025年下半年是每个国家都有价格的最近一个半年期。"
+        },
+        "ar": {
+          "name": "Eurostat electricity prices for household consumers",
+          "description": "مجموعة بيانات Eurostat ذات الرمز nrg_pc_204، أسعار الكهرباء للمستهلكين المنزليين، بيانات نصف سنوية، استُعلم عنها في 8 أكتوبر 2026: متوسط السعر الوطني لشريحة الاستهلاك DC (من 2,500 إلى 4,999 kWh سنويًا) شاملًا جميع الضرائب والرسوم بوحدة EUR لكل kWh، وكذلك للبلدان خارج منطقة اليورو؛ والنصف الثاني من عام 2025 هو آخر نصف سنة يتوفر فيه سعر لكل بلد."
+        }
+      }
     },
     {
       "name": "Kanton Zürich battery storage for a terraced house with PV",
       "description": "Canton of Zurich, pilot project energy: Viridén + Partner AG measured a 3.75 kWp photovoltaic installation on the terraced house Nassackerstrasse 29 in Schlieren from July 2014 to September 2017, the first year without battery, then with 5.5 kWh and 11 kWh of battery; the installation produces about 3100 kWh per year, of which only 30 percent are used directly in the house without storage.",
-      "url": "https://www.zh.ch/de/umwelt-tiere/energie/pilotprojekt-energie/flexdata/batteriespeicher-fuer-reiheneinfamilienhaus-mit-photovoltaik.html"
+      "url": "https://www.zh.ch/de/umwelt-tiere/energie/pilotprojekt-energie/flexdata/batteriespeicher-fuer-reiheneinfamilienhaus-mit-photovoltaik.html",
+      "translations": {
+        "de": {
+          "name": "Kanton Zürich battery storage for a terraced house with PV",
+          "description": "Kanton Zürich, Pilotprojekt Energie: Viridén + Partner AG hat von Juli 2014 bis September 2017 eine Photovoltaikanlage mit 3,75 kWp auf dem Reihenhaus Nassackerstrasse 29 in Schlieren gemessen, im ersten Jahr ohne Batterie, danach mit 5,5 kWh und 11 kWh Batterie; die Anlage erzeugt etwa 3.100 kWh pro Jahr, von denen ohne Speicher nur 30 Prozent direkt im Haus genutzt werden."
+        },
+        "it": {
+          "name": "Kanton Zürich battery storage for a terraced house with PV",
+          "description": "Cantone di Zurigo, progetto pilota energia: Viridén + Partner AG ha misurato un impianto fotovoltaico da 3,75 kWp sulla casa a schiera Nassackerstrasse 29 a Schlieren da luglio 2014 a settembre 2017, il primo anno senza batteria, poi con 5,5 kWh e 11 kWh di batteria; l'impianto produce circa 3.100 kWh all'anno, di cui solo il 30 per cento è usato direttamente nella casa senza accumulo."
+        },
+        "fr": {
+          "name": "Kanton Zürich battery storage for a terraced house with PV",
+          "description": "Canton de Zurich, projet pilote énergie : Viridén + Partner AG a mesuré une installation photovoltaïque de 3,75 kWp sur la maison mitoyenne Nassackerstrasse 29 à Schlieren de juillet 2014 à septembre 2017, la première année sans batterie, puis avec 5,5 kWh et 11 kWh de batterie ; l'installation produit environ 3 100 kWh par an, dont seulement 30 pour cent sont utilisés directement dans la maison sans stockage."
+        },
+        "es": {
+          "name": "Kanton Zürich battery storage for a terraced house with PV",
+          "description": "Cantón de Zúrich, proyecto piloto de energía: Viridén + Partner AG midió una instalación fotovoltaica de 3,75 kWp en la casa adosada Nassackerstrasse 29 de Schlieren de julio de 2014 a septiembre de 2017, el primer año sin batería y después con 5,5 kWh y 11 kWh de batería; la instalación produce unos 3 100 kWh al año, de los que solo el 30 por ciento se usa directamente en la casa sin almacenamiento."
+        },
+        "zh": {
+          "name": "Kanton Zürich battery storage for a terraced house with PV",
+          "description": "苏黎世州，能源试点项目：Viridén + Partner AG 于2014年7月至2017年9月对施利伦 Nassackerstrasse 29 号联排住宅上一套 3.75 kWp 的光伏装置进行了测量，第一年不带电池，之后分别带 5.5 kWh 和 11 kWh 的电池；该装置每年发电约 3,100 kWh，在没有储能的情况下其中只有百分之30直接在房屋中使用。"
+        },
+        "ar": {
+          "name": "Kanton Zürich battery storage for a terraced house with PV",
+          "description": "كانتون زيورخ، المشروع التجريبي للطاقة: قاست شركة Viridén + Partner AG منشأة كهروضوئية بقدرة 3.75 kWp على البيت المتلاصق في Nassackerstrasse 29 في شليرن من يوليو 2014 إلى سبتمبر 2017، في السنة الأولى من دون بطارية، ثم ببطارية سعتها 5.5 kWh و11 kWh؛ وتنتج المنشأة نحو 3,100 kWh سنويًا، لا يُستخدم منها مباشرة في المنزل من دون تخزين سوى 30 بالمئة."
+        }
+      }
     }
   ],
   "values": [

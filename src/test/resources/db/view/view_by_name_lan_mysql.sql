@@ -23,7 +23,7 @@ PREPARE view_by_name_lan FROM
                              AND lo.user_id = s.user_id
                              AND lo.language_id = ? WHERE ((lu.view_name = ? OR (lu.view_name IS NULL
                              AND lo.view_name = ?)) OR ((u.view_name = ? OR (s.view_name = ?
-                             AND u.view_name IS NULL))
+                             AND u.view_name IS NULL)) IS TRUE
                              AND NOT EXISTS (SELECT ns.view_id FROM views ns
      LEFT JOIN user_views nlu ON ns.view_id = nlu.view_id
                              AND nlu.user_id = ?

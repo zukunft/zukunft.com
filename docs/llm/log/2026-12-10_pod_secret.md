@@ -48,6 +48,19 @@ the assert waits `TIMEOUT_LIMIT_REST` (5 s) for the first api call with its conf
 limit of the test; `get_without_session` and `delete_with_session`, the helpers of `run_own_frontend`, now wait
 `TIMEOUT_LIMIT_REST`. `post_with_session` keeps its 3 s, because its tests have not failed.
 
+### Follow-up request of 2026-12-11 (3)
+
+The review of the uncommitted changes found: "Second missing REST time limit" in the positive delete of
+`run_own_frontend`, which also builds the message inside the assert, and "The pod secret isn't limited to our own pod.
+`rest_call::api_call` sends the secret to every url it is given", whereas `docs/llm/state-and-messages.md` says that
+it is sent only to `THIS_URL`. The delete waits `TIMEOUT_LIMIT_REST` and reads the refusal text into `$refused_txt`
+first, like `run_session_check`. `rest_call::frontend_headers` gets the url of the call and sends the headers only if
+its scheme, host and port are those of `THIS_URL`, the complete server and not a prefix of the url, because a prefix
+like `http://localhost` would also match `http://localhost.example.com`. Not closed: curl follows a redirect of the
+own pod with the same headers; the own pod redirects only to itself (`server_guard::enforce_tls`), and a leaked secret
+alone does not name a visitor, because `server_guard::from_own_frontend` also needs the ip of the pod; noted in
+`docs/llm/pending_prio_2.md` ("the pod secret on a redirect of the own pod").
+
 ### What exists already
 
 - The message comes from `user::can_be_changed_by` (`user.php`, the same text again in `db_update_user`) and not from
@@ -122,3 +135,7 @@ limit of the test; `get_without_session` and `delete_with_session`, the helpers 
 | `unit_api/api_tests.php` | the assert of the call with another pod secret with the default time limit | with `TIMEOUT_LIMIT_REST` | the test run reported a timeout of 0.13 of max 0.03 sec |
 | the delete of `run_own_frontend` with the two pod headers | 401 of the api | 401 or 405, the 405 of the web server of the developer pod | allowed until the review noted in `pending_prio_2.md` |
 | `utils/test_base.php` | `get_without_session` and `delete_with_session` stop curl after 3 s | after `TIMEOUT_LIMIT_REST` (5 s) | the first call without session, with its config loading, took longer than 3 s and got the status 0 |
+| `unit_api/api_tests.php` | the positive delete of `run_own_frontend` with the default time limit and the message built in the assert | `TIMEOUT_LIMIT_REST` and `$refused_txt` | review: the same defect as the negative call |
+| `web/html/rest_call.php` | `frontend_headers($pod_secret, $usr_id)` sends the headers to every url | `frontend_headers($url, $pod_secret, $usr_id)` only to the server of `THIS_URL` (`is_own_pod_url`, `url_server`) | review: the doc says that the secret is sent only to `THIS_URL` |
+| `unit/user_tests.php`, `unit_api/api_tests.php` | `frontend_headers` without url | with the url, and the negative of another server | the new parameter |
+| `docs/llm/state-and-messages.md` | the secret is sent only to `THIS_URL` | to the server of `THIS_URL`, checked by `frontend_headers` | the doc names the check |

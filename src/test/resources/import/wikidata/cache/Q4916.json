@@ -4,8 +4,8 @@
             "pageid": 5867,
             "ns": 0,
             "title": "Q4916",
-            "lastrevid": 2577411042,
-            "modified": "2026-12-03T17:45:12Z",
+            "lastrevid": 2584303130,
+            "modified": "2026-12-18T01:10:01Z",
             "type": "item",
             "id": "Q4916",
             "labels": {
@@ -1073,7 +1073,7 @@
                 },
                 "ku": {
                     "language": "ku",
-                    "value": "Yekeya diravê(pereyê) ya piraniya welatên ku di Yekîtiya Ewropayê de ne"
+                    "value": "Yekeya diravê (pereyê) ya piraniya welatên ku di Yekîtiya Ewropayê de ne"
                 },
                 "cy": {
                     "language": "cy",
@@ -8385,6 +8385,84 @@
                         "type": "statement",
                         "id": "Q4916$597B0EEA-8FB8-45D5-A43F-F2BC1448E2A3",
                         "rank": "normal"
+                    },
+                    {
+                        "mainsnak": {
+                            "snaktype": "value",
+                            "property": "P1343",
+                            "hash": "29abe4cefbcf757859967a40b2ef2f0b27fec0b2",
+                            "datavalue": {
+                                "value": {
+                                    "entity-type": "item",
+                                    "numeric-id": 13028710,
+                                    "id": "Q13028710"
+                                },
+                                "type": "wikibase-entityid"
+                            },
+                            "datatype": "wikibase-item"
+                        },
+                        "type": "statement",
+                        "qualifiers": {
+                            "P478": [
+                                {
+                                    "snaktype": "value",
+                                    "property": "P478",
+                                    "hash": "eca62e4011791f24b6e749579ba2875b454e235f",
+                                    "datavalue": {
+                                        "value": "18",
+                                        "type": "string"
+                                    },
+                                    "datatype": "string"
+                                }
+                            ],
+                            "P304": [
+                                {
+                                    "snaktype": "value",
+                                    "property": "P304",
+                                    "hash": "38900161dbcdd19f06801e913b42758527d04e07",
+                                    "datavalue": {
+                                        "value": "384",
+                                        "type": "string"
+                                    },
+                                    "datatype": "string"
+                                }
+                            ],
+                            "P1476": [
+                                {
+                                    "snaktype": "value",
+                                    "property": "P1476",
+                                    "hash": "a72c0bb8789b94a59937e906a0d283f7727d8a10",
+                                    "datavalue": {
+                                        "value": {
+                                            "text": "ЕЎРА",
+                                            "language": "be"
+                                        },
+                                        "type": "monolingualtext"
+                                    },
+                                    "datatype": "monolingualtext"
+                                }
+                            ],
+                            "P953": [
+                                {
+                                    "snaktype": "value",
+                                    "property": "P953",
+                                    "hash": "d21d429e631599799a20fc17721485b8f465a188",
+                                    "datavalue": {
+                                        "value": "https://verbum.by/belen/%D0%95%D0%8E%D0%A0%D0%90",
+                                        "type": "string"
+                                    },
+                                    "datatype": "url"
+                                }
+                            ]
+                        },
+                        "qualifiers-order": [
+                            "P478",
+                            "P304",
+                            "P1476",
+                            "P953"
+                        ],
+                        "id": "Q4916$B2AD971E-9CC9-4857-BECF-9E5A5444FD1C",
+                        "rank": "normal"
                     }
                 ],
                 "P1617": [
@@ -10425,6 +10503,109 @@
                         },
                         "type": "statement",
                         "id": "Q4916$9273327d-43b0-4cb1-9c44-45f06156a8b5",
+                        "rank": "normal"
+                    }
+                ],
+                "P15129": [
+                    {
+                        "mainsnak": {
+                            "snaktype": "value",
+                            "property": "P15129",
+                            "hash": "a6f0f743e7707a7b41e15126e5bfd3cf90f5a880",
+                            "datavalue": {
+                                "value": "CUL/ユーロ",
+                                "type": "string"
+                            },
+                            "datatype": "external-id"
+                        },
+                        "type": "statement",
+                        "id": "Q4916$301EFC62-E70E-40AF-BA01-2D32BD061DF3",
+                        "rank": "normal",
+                        "references": [
+                            {
+                                "hash": "533bb8505afd58359e47a303a7ad7ffde2a414b5",
+                                "snaks": {
+                                    "P248": [
+                                        {
+                                            "snaktype": "value",
+                                            "property": "P248",
+                                            "hash": "5b538cd988a2a613b74fcac11e161d0940c8d0cc",
+                                            "datavalue": {
+                                                "value": {
+                                                    "entity-type": "item",
+                                                    "numeric-id": 120598802,
+                                                    "id": "Q120598802"
+                                                },
+                                                "type": "wikibase-entityid"
+                                            },
+                                            "datatype": "wikibase-item"
+                                        }
+                                    ]
+                                },
+                                "snaks-order": [
+                                    "P248"
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "P14983": [
+                    {
+                        "mainsnak": {
+                            "snaktype": "value",
+                            "property": "P14983",
+                            "hash": "2ddbd0d67d17a11ed1a514454136c7fd8344d2b1",
+                            "datavalue": {
+                                "value": "4136012",
+                                "type": "string"
+                            },
+                            "datatype": "external-id"
+                        },
+                        "type": "statement",
+                        "id": "Q4916$CFE37F49-F704-458D-9A81-6661D3877DA9",
+                        "rank": "normal",
+                        "references": [
+                            {
+                                "hash": "d1b99edcc8372801b791985653a96bbb6de0e5a9",
+                                "snaks": {
+                                    "P248": [
+                                        {
+                                            "snaktype": "value",
+                                            "property": "P248",
+                                            "hash": "65fbf6f41413d0307df7f7c510274078ae50061a",
+                                            "datavalue": {
+                                                "value": {
+                                                    "entity-type": "item",
+                                                    "numeric-id": 10856286,
+                                                    "id": "Q10856286"
+                                                },
+                                                "type": "wikibase-entityid"
+                                            },
+                                            "datatype": "wikibase-item"
+                                        }
+                                    ]
+                                },
+                                "snaks-order": [
+                                    "P248"
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "P15014": [
+                    {
+                        "mainsnak": {
+                            "snaktype": "value",
+                            "property": "P15014",
+                            "hash": "43450c831e790dc143618219d22c9cff49c2aeac",
+                            "datavalue": {
+                                "value": "欧元/199305",
+                                "type": "string"
+                            },
+                            "datatype": "external-id"
+                        },
+                        "type": "statement",
+                        "id": "Q4916$07E2053D-8425-442D-B684-6728E6353DC2",
                         "rank": "normal"
                     }
                 ]

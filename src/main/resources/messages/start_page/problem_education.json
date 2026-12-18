@@ -140,7 +140,33 @@
       "description": "the share of ten year olds in low and middle income countries who cannot read and understand a simple text",
       "from": "poverty",
       "verb": "of",
-      "to": "learning"
+      "to": "learning",
+      "translations": {
+        "de": {
+          "name": "Lernarmut",
+          "description": "der Anteil der Zehnjährigen in Ländern mit niedrigem und mittlerem Einkommen, die einen einfachen Text nicht lesen und verstehen können"
+        },
+        "it": {
+          "name": "povertà di apprendimento",
+          "description": "la quota di bambini di dieci anni nei paesi a basso e medio reddito che non sanno leggere e comprendere un testo semplice"
+        },
+        "fr": {
+          "name": "pauvreté des apprentissages",
+          "description": "la part des enfants de dix ans dans les pays à revenu faible et intermédiaire qui ne savent pas lire et comprendre un texte simple"
+        },
+        "es": {
+          "name": "pobreza de aprendizajes",
+          "description": "la proporción de niños de diez años en los países de ingresos bajos y medianos que no pueden leer y comprender un texto sencillo"
+        },
+        "zh": {
+          "name": "学习贫困",
+          "description": "低收入和中等收入国家中无法阅读并理解一篇简单文本的十岁儿童所占的份额"
+        },
+        "ar": {
+          "name": "فقر التعلم",
+          "description": "حصة الأطفال في سن العاشرة في البلدان المنخفضة والمتوسطة الدخل الذين لا يستطيعون قراءة نص بسيط وفهمه"
+        }
+      }
     },
     {
       "name": "education spending",
@@ -263,7 +289,33 @@
       "description": "the share of the potential loss that the solution avoids, the share by which the education spending reduces the learning poverty; the change of the learning poverty is negative, because it is a reduction, while the avoided share of the loss is stated positive",
       "expression": "\"loss reduction\",\"percent\" = 0 - \"education spending\",\"learning poverty\"",
       "latex": "r = -\\Delta p",
-      "assigned_word": "learning poverty"
+      "assigned_word": "learning poverty",
+      "translations": {
+        "de": {
+          "name": "Verlustreduktion durch Bildungsausgaben",
+          "description": "der Anteil des potenziellen Verlusts, den die Lösung vermeidet, der Anteil, um den die Bildungsausgaben die Lernarmut verringern; die Veränderung der Lernarmut ist negativ, weil sie eine Reduktion ist, während der vermiedene Anteil des Verlusts positiv angegeben wird"
+        },
+        "it": {
+          "name": "riduzione della perdita tramite spesa per l'istruzione",
+          "description": "la quota della perdita potenziale che la soluzione evita, la quota di cui la spesa per l'istruzione riduce la povertà di apprendimento; la variazione della povertà di apprendimento è negativa, perché è una riduzione, mentre la quota evitata della perdita è indicata come positiva"
+        },
+        "fr": {
+          "name": "réduction de la perte par les dépenses d'éducation",
+          "description": "la part de la perte potentielle que la solution évite, la part dont les dépenses d'éducation réduisent la pauvreté des apprentissages ; la variation de la pauvreté des apprentissages est négative, car c'est une réduction, tandis que la part évitée de la perte est indiquée positive"
+        },
+        "es": {
+          "name": "reducción de la pérdida mediante el gasto en educación",
+          "description": "la proporción de la pérdida potencial que evita la solución, la proporción en que el gasto en educación reduce la pobreza de aprendizajes; el cambio de la pobreza de aprendizajes es negativo, porque es una reducción, mientras que la proporción evitada de la pérdida se indica como positiva"
+        },
+        "zh": {
+          "name": "通过教育支出实现的损失削减",
+          "description": "该解决方案所避免的潜在损失份额，即教育支出使学习贫困减少的份额；学习贫困的变化为负值，因为它是一种削减，而所避免的损失份额以正值表示"
+        },
+        "ar": {
+          "name": "تخفيض الخسارة عبر الإنفاق على التعليم",
+          "description": "حصة الخسارة المحتملة التي يتجنبها الحل، أي الحصة التي يخفض بها الإنفاق على التعليم فقر التعلم؛ والتغير في فقر التعلم سالب لأنه تخفيض، بينما تُذكر الحصة المتجنبة من الخسارة موجبة"
+        }
+      }
     },
     {
       "name": "long run damage share of the GDP",
@@ -306,7 +358,33 @@
       "name": "World Bank / UNESCO (2022) learning poverty",
       "description": "World Bank, UNESCO, UNICEF, FCDO, USAID, BMGF (2022): The State of Global Learning Poverty - 2022 Update. Learning poverty is the share of 10-year-olds who cannot read and understand a simple text.",
       "url": "https://www.worldbank.org/en/topic/education",
-      "type": "PDF"
+      "type": "PDF",
+      "translations": {
+        "de": {
+          "name": "World Bank / UNESCO (2022) learning poverty",
+          "description": "Weltbank, UNESCO, UNICEF, FCDO, USAID, BMGF (2022): The State of Global Learning Poverty - 2022 Update. Lernarmut ist der Anteil der 10-Jährigen, die einen einfachen Text nicht lesen und verstehen können."
+        },
+        "it": {
+          "name": "World Bank / UNESCO (2022) learning poverty",
+          "description": "Banca Mondiale, UNESCO, UNICEF, FCDO, USAID, BMGF (2022): The State of Global Learning Poverty - 2022 Update. La povertà di apprendimento è la quota di bambini di 10 anni che non sanno leggere e comprendere un testo semplice."
+        },
+        "fr": {
+          "name": "World Bank / UNESCO (2022) learning poverty",
+          "description": "Banque mondiale, UNESCO, UNICEF, FCDO, USAID, BMGF (2022) : The State of Global Learning Poverty - 2022 Update. La pauvreté des apprentissages est la part des enfants de 10 ans qui ne savent pas lire et comprendre un texte simple."
+        },
+        "es": {
+          "name": "World Bank / UNESCO (2022) learning poverty",
+          "description": "Banco Mundial, UNESCO, UNICEF, FCDO, USAID, BMGF (2022): The State of Global Learning Poverty - 2022 Update. La pobreza de aprendizajes es la proporción de niños de 10 años que no pueden leer y comprender un texto sencillo."
+        },
+        "zh": {
+          "name": "World Bank / UNESCO (2022) learning poverty",
+          "description": "世界银行、UNESCO、UNICEF、FCDO、USAID、BMGF (2022)：The State of Global Learning Poverty - 2022 Update。学习贫困是指无法阅读并理解一篇简单文本的 10 岁儿童所占的份额。"
+        },
+        "ar": {
+          "name": "World Bank / UNESCO (2022) learning poverty",
+          "description": "البنك الدولي وUNESCO وUNICEF وFCDO وUSAID وBMGF (2022): The State of Global Learning Poverty - 2022 Update. فقر التعلم هو حصة الأطفال البالغين 10 سنوات الذين لا يستطيعون قراءة نص بسيط وفهمه."
+        }
+      }
     },
     {
       "name": "IMF World Economic Outlook 2024"

@@ -18,7 +18,27 @@
       "name": "free"
     },
     {
-      "name": "licence"
+      "name": "licence",
+      "translations": {
+        "de": {
+          "name": "Lizenz"
+        },
+        "it": {
+          "name": "licenza"
+        },
+        "fr": {
+          "name": "licence"
+        },
+        "es": {
+          "name": "licencia"
+        },
+        "zh": {
+          "name": "许可证"
+        },
+        "ar": {
+          "name": "ترخيص"
+        }
+      }
     },
     {
       "name": "spending"
@@ -155,13 +175,53 @@
       "name": "public sector",
       "from": "sector",
       "verb": "can be",
-      "to": "public"
+      "to": "public",
+      "translations": {
+        "de": {
+          "name": "öffentlicher Sektor"
+        },
+        "it": {
+          "name": "settore pubblico"
+        },
+        "fr": {
+          "name": "secteur public"
+        },
+        "es": {
+          "name": "sector público"
+        },
+        "zh": {
+          "name": "公共部门"
+        },
+        "ar": {
+          "name": "القطاع العام"
+        }
+      }
     },
     {
       "name": "licence spending",
       "from": "spending",
       "verb": "of",
-      "to": "licence"
+      "to": "licence",
+      "translations": {
+        "de": {
+          "name": "Lizenzausgaben"
+        },
+        "it": {
+          "name": "spesa per licenze"
+        },
+        "fr": {
+          "name": "dépenses de licences"
+        },
+        "es": {
+          "name": "gasto en licencias"
+        },
+        "zh": {
+          "name": "许可证支出"
+        },
+        "ar": {
+          "name": "الإنفاق على التراخيص"
+        }
+      }
     },
     {
       "name": "loss reduction",
@@ -277,7 +337,33 @@
       "description": "the share of the potential loss that the solution avoids, the share by which free software reduces the licence spending; the change of the licence spending is negative, because it is a reduction, while the avoided share of the loss is stated positive",
       "expression": "\"loss reduction\",\"percent\" = 0 - \"free software\",\"licence spending\"",
       "latex": "r = -\\Delta s",
-      "assigned_word": "licence"
+      "assigned_word": "licence",
+      "translations": {
+        "de": {
+          "name": "Verlustreduktion durch freie Software",
+          "description": "der Anteil des potenziellen Verlusts, den die Lösung vermeidet, der Anteil, um den freie Software die Lizenzausgaben verringert; die Veränderung der Lizenzausgaben ist negativ, weil sie eine Reduktion ist, während der vermiedene Anteil des Verlusts positiv angegeben wird"
+        },
+        "it": {
+          "name": "riduzione della perdita tramite software libero",
+          "description": "la quota della perdita potenziale che la soluzione evita, la quota di cui il software libero riduce la spesa per licenze; la variazione della spesa per licenze è negativa, perché è una riduzione, mentre la quota evitata della perdita è indicata come positiva"
+        },
+        "fr": {
+          "name": "réduction de la perte par le logiciel libre",
+          "description": "la part de la perte potentielle que la solution évite, la part dont le logiciel libre réduit les dépenses de licences ; la variation des dépenses de licences est négative, car c'est une réduction, tandis que la part évitée de la perte est indiquée positive"
+        },
+        "es": {
+          "name": "reducción de la pérdida mediante el software libre",
+          "description": "la proporción de la pérdida potencial que evita la solución, la proporción en que el software libre reduce el gasto en licencias; el cambio del gasto en licencias es negativo, porque es una reducción, mientras que la proporción evitada de la pérdida se indica como positiva"
+        },
+        "zh": {
+          "name": "通过自由软件实现的损失削减",
+          "description": "该解决方案所避免的潜在损失份额，即自由软件使许可证支出减少的份额；许可证支出的变化为负值，因为它是一种削减，而所避免的损失份额以正值表示"
+        },
+        "ar": {
+          "name": "تخفيض الخسارة عبر البرمجيات الحرة",
+          "description": "حصة الخسارة المحتملة التي يتجنبها الحل، أي الحصة التي تخفض بها البرمجيات الحرة الإنفاق على التراخيص؛ والتغير في الإنفاق على التراخيص سالب لأنه تخفيض، بينما تُذكر الحصة المتجنبة من الخسارة موجبة"
+        }
+      }
     },
     {
       "name": "long run damage share of the GDP",
@@ -320,7 +406,33 @@
       "name": "FSFE (2017) Public Money, Public Code",
       "description": "Free Software Foundation Europe (2017): Public Money, Public Code. Demands that software developed with public funds is released as free software.",
       "url": "https://publiccode.eu",
-      "type": "api"
+      "type": "api",
+      "translations": {
+        "de": {
+          "name": "FSFE (2017) Public Money, Public Code",
+          "description": "Free Software Foundation Europe (2017): Public Money, Public Code. Fordert, dass mit öffentlichen Mitteln entwickelte Software als freie Software veröffentlicht wird."
+        },
+        "it": {
+          "name": "FSFE (2017) Public Money, Public Code",
+          "description": "Free Software Foundation Europe (2017): Public Money, Public Code. Chiede che il software sviluppato con fondi pubblici sia rilasciato come software libero."
+        },
+        "fr": {
+          "name": "FSFE (2017) Public Money, Public Code",
+          "description": "Free Software Foundation Europe (2017) : Public Money, Public Code. Demande que les logiciels développés avec des fonds publics soient publiés en tant que logiciels libres."
+        },
+        "es": {
+          "name": "FSFE (2017) Public Money, Public Code",
+          "description": "Free Software Foundation Europe (2017): Public Money, Public Code. Exige que el software desarrollado con fondos públicos se publique como software libre."
+        },
+        "zh": {
+          "name": "FSFE (2017) Public Money, Public Code",
+          "description": "Free Software Foundation Europe (2017)：Public Money, Public Code。要求将用公共资金开发的软件作为自由软件发布。"
+        },
+        "ar": {
+          "name": "FSFE (2017) Public Money, Public Code",
+          "description": "Free Software Foundation Europe (2017): Public Money, Public Code. تطالب بأن تُنشر البرمجيات المطورة بأموال عامة بوصفها برمجيات حرة."
+        }
+      }
     },
     {
       "name": "IMF World Economic Outlook 2024"

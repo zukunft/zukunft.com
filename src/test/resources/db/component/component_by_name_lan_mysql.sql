@@ -34,7 +34,7 @@ PREPARE component_by_name_lan FROM
                                   AND lo.user_id = s.user_id
                                   AND lo.language_id = ? WHERE ((lu.component_name = ? OR (lu.component_name IS NULL
                                   AND lo.component_name = ?)) OR ((u.component_name = ? OR (s.component_name = ?
-                                  AND u.component_name IS NULL))
+                                  AND u.component_name IS NULL)) IS TRUE
                                   AND NOT EXISTS (SELECT ns.component_id FROM components ns
      LEFT JOIN user_components nlu ON ns.component_id = nlu.component_id
                                   AND nlu.user_id = ?

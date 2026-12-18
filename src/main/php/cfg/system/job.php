@@ -811,7 +811,11 @@ class job extends db_object_seq_id_user
 
         $sc = new sql_creator();
         $do_log = $sc_par_lst->incl_log();
-        $table_id = $sc->table_id($this::class);
+        // only for the log, because the jobs have no table in the change log (def::CLASSES_NO_LOG)
+        $table_id = 0;
+        if ($do_log) {
+            $table_id = $sc->table_id($this::class);
+        }
 
         $lst = parent::db_fields_changed($obj, $msg, $sc_par_lst);
         if ($obj->type_id($msg) !== $this->type_id($msg)) {

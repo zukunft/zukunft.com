@@ -199,7 +199,7 @@ class change extends change_log
             if (array_key_exists(self::FLD_NEW_ID, $db_row)) {
                 $this->new_id = $db_row[self::FLD_NEW_ID];
             }
-            // only the changes table has the language, not changes_norm and changes_big
+            // the changes, changes_norm and changes_big table have the language, the change log of a value not
             if (array_key_exists(language::FLD_ID, $db_row)) {
                 $this->language_id = $db_row[language::FLD_ID];
             }

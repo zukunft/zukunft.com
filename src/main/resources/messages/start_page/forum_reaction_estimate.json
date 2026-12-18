@@ -19,11 +19,63 @@
           "name": "Die_Zeit",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Die Zeit",
+          "description": "Die Zeit ist eine überregionale deutsche Wochenzeitung, die in Hamburg in Deutschland erscheint.[3][4] Die Zeitung gilt allgemein als eine der deutschen Leitzeitungen und ist für ihre langen und ausführlichen Artikel bekannt."
+        },
+        "it": {
+          "name": "Die Zeit",
+          "description": "Die Zeit è un settimanale nazionale tedesco pubblicato ad Amburgo, in Germania.[3][4] Il giornale è generalmente considerato uno dei giornali tedeschi di riferimento ed è noto per i suoi articoli lunghi e approfonditi."
+        },
+        "fr": {
+          "name": "Die Zeit",
+          "description": "Die Zeit est un hebdomadaire national allemand publié à Hambourg, en Allemagne.[3][4] Le journal est généralement considéré comme l'un des journaux de référence allemands et est connu pour ses articles longs et approfondis."
+        },
+        "es": {
+          "name": "Die Zeit",
+          "description": "Die Zeit es un semanario nacional alemán publicado en Hamburgo, Alemania.[3][4] El periódico se considera en general uno de los periódicos de referencia de Alemania y es conocido por sus artículos largos y extensos."
+        },
+        "zh": {
+          "name": "时代周报",
+          "description": "《时代周报》是在德国汉堡出版的一份德国全国性周报。[3][4] 该报通常被视为德国的权威报纸之一，以篇幅长而详尽的文章著称。"
+        },
+        "ar": {
+          "name": "دي تسايت",
+          "description": "دي تسايت صحيفة أسبوعية ألمانية وطنية تصدر في هامبورغ في ألمانيا.[3][4] وتُعدّ الصحيفة عموماً من الصحف الألمانية المرجعية، وتشتهر بمقالاتها الطويلة والمستفيضة."
+        }
+      }
     },
     {
       "name": "zukunftcom",
-      "description": "A sample online account name."
+      "description": "A sample online account name.",
+      "translations": {
+        "de": {
+          "name": "zukunftcom",
+          "description": "Ein Beispiel für einen Online-Kontonamen."
+        },
+        "it": {
+          "name": "zukunftcom",
+          "description": "Un nome di account online di esempio."
+        },
+        "fr": {
+          "name": "zukunftcom",
+          "description": "Un exemple de nom de compte en ligne."
+        },
+        "es": {
+          "name": "zukunftcom",
+          "description": "Un nombre de cuenta en línea de ejemplo."
+        },
+        "zh": {
+          "name": "zukunftcom",
+          "description": "一个示例在线账户名。"
+        },
+        "ar": {
+          "name": "zukunftcom",
+          "description": "اسم حساب إلكتروني على سبيل المثال."
+        }
+      }
     },
     {
       "name": "thread",
@@ -33,7 +85,33 @@
           "name": "Conversation_threading",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Thread",
+          "description": "eine Reihe von Forumsnachrichten zu einem Thema, die als zusammenhängende Abfolge angezeigt werden."
+        },
+        "it": {
+          "name": "thread",
+          "description": "una serie di messaggi di un forum su un unico argomento, mostrati come una sequenza collegata."
+        },
+        "fr": {
+          "name": "fil de discussion",
+          "description": "une série de messages de forum sur un même sujet, affichés comme une suite reliée."
+        },
+        "es": {
+          "name": "hilo de conversación",
+          "description": "una serie de mensajes de un foro sobre un tema, mostrados como una secuencia conectada."
+        },
+        "zh": {
+          "name": "讨论串",
+          "description": "论坛中关于同一主题的一系列消息，以相互关联的序列显示。"
+        },
+        "ar": {
+          "name": "سلسلة نقاش",
+          "description": "سلسلة من رسائل المنتدى حول موضوع واحد، تُعرض بوصفها تسلسلاً مترابطاً."
+        }
+      }
     },
     {
       "name": "reply",
@@ -54,31 +132,213 @@
           "name": "Icon_(computing)",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Icon",
+          "description": "ein kleines Piktogramm, das ein Leser anklickt, um auf einen Beitrag zu reagieren."
+        },
+        "it": {
+          "name": "icona",
+          "description": "un piccolo pittogramma su cui un lettore clicca per reagire a un post."
+        },
+        "fr": {
+          "name": "icône",
+          "description": "un petit pictogramme sur lequel un lecteur clique pour réagir à une publication."
+        },
+        "es": {
+          "name": "icono",
+          "description": "un pequeño pictograma en el que un lector hace clic para reaccionar a una publicación."
+        },
+        "zh": {
+          "name": "图标",
+          "description": "读者点击以对帖子作出反应的小图形符号。"
+        },
+        "ar": {
+          "name": "أيقونة",
+          "description": "رسم تخطيطي صغير ينقر عليه القارئ للتفاعل مع منشور."
+        }
+      }
     },
     {
       "name": "star",
-      "description": "the ZEIT online star reaction icon, expressing a positive, agreeing response."
+      "description": "the ZEIT online star reaction icon, expressing a positive, agreeing response.",
+      "translations": {
+        "de": {
+          "name": "Stern",
+          "description": "das Stern-Reaktionsicon von ZEIT online, das eine positive, zustimmende Reaktion ausdrückt."
+        },
+        "it": {
+          "name": "stella",
+          "description": "l'icona di reazione stella di ZEIT online, che esprime una risposta positiva e di consenso."
+        },
+        "fr": {
+          "name": "étoile",
+          "description": "l'icône de réaction étoile de ZEIT online, qui exprime une réaction positive et d'approbation."
+        },
+        "es": {
+          "name": "estrella",
+          "description": "el icono de reacción de estrella de ZEIT online, que expresa una respuesta positiva y de acuerdo."
+        },
+        "zh": {
+          "name": "星标",
+          "description": "ZEIT online的星标反应图标，表示积极、赞同的反应。"
+        },
+        "ar": {
+          "name": "نجمة",
+          "description": "أيقونة تفاعل النجمة في ZEIT online، وتعبّر عن استجابة إيجابية موافقة."
+        }
+      }
     },
     {
       "name": "smile",
-      "description": "the ZEIT online smile reaction icon, expressing a friendly or amused response."
+      "description": "the ZEIT online smile reaction icon, expressing a friendly or amused response.",
+      "translations": {
+        "de": {
+          "name": "Lächeln",
+          "description": "das Lächeln-Reaktionsicon von ZEIT online, das eine freundliche oder belustigte Reaktion ausdrückt."
+        },
+        "it": {
+          "name": "sorriso",
+          "description": "l'icona di reazione sorriso di ZEIT online, che esprime una risposta cordiale o divertita."
+        },
+        "fr": {
+          "name": "sourire",
+          "description": "l'icône de réaction sourire de ZEIT online, qui exprime une réaction amicale ou amusée."
+        },
+        "es": {
+          "name": "sonrisa",
+          "description": "el icono de reacción de sonrisa de ZEIT online, que expresa una respuesta amistosa o divertida."
+        },
+        "zh": {
+          "name": "微笑",
+          "description": "ZEIT online的微笑反应图标，表示友好或被逗乐的反应。"
+        },
+        "ar": {
+          "name": "ابتسامة",
+          "description": "أيقونة تفاعل الابتسامة في ZEIT online، وتعبّر عن استجابة ودية أو مستمتعة."
+        }
+      }
     },
     {
       "name": "astonished",
-      "description": "the ZEIT online astonished reaction icon, expressing surprise."
+      "description": "the ZEIT online astonished reaction icon, expressing surprise.",
+      "translations": {
+        "de": {
+          "name": "erstaunt",
+          "description": "das Erstaunen-Reaktionsicon von ZEIT online, das Überraschung ausdrückt."
+        },
+        "it": {
+          "name": "stupito",
+          "description": "l'icona di reazione stupore di ZEIT online, che esprime sorpresa."
+        },
+        "fr": {
+          "name": "étonné",
+          "description": "l'icône de réaction étonnement de ZEIT online, qui exprime la surprise."
+        },
+        "es": {
+          "name": "asombrado",
+          "description": "el icono de reacción de asombro de ZEIT online, que expresa sorpresa."
+        },
+        "zh": {
+          "name": "惊讶",
+          "description": "ZEIT online的惊讶反应图标，表示吃惊。"
+        },
+        "ar": {
+          "name": "مندهش",
+          "description": "أيقونة تفاعل الدهشة في ZEIT online، وتعبّر عن المفاجأة."
+        }
+      }
     },
     {
       "name": "frown",
-      "description": "the ZEIT online frown reaction icon, expressing a rejecting or displeased response."
+      "description": "the ZEIT online frown reaction icon, expressing a rejecting or displeased response.",
+      "translations": {
+        "de": {
+          "name": "Stirnrunzeln",
+          "description": "das Stirnrunzeln-Reaktionsicon von ZEIT online, das eine ablehnende oder verärgerte Reaktion ausdrückt."
+        },
+        "it": {
+          "name": "cipiglio",
+          "description": "l'icona di reazione cipiglio di ZEIT online, che esprime una risposta di rifiuto o di disappunto."
+        },
+        "fr": {
+          "name": "froncement de sourcils",
+          "description": "l'icône de réaction froncement de sourcils de ZEIT online, qui exprime une réaction de rejet ou de mécontentement."
+        },
+        "es": {
+          "name": "ceño fruncido",
+          "description": "el icono de reacción de ceño fruncido de ZEIT online, que expresa una respuesta de rechazo o desagrado."
+        },
+        "zh": {
+          "name": "皱眉",
+          "description": "ZEIT online的皱眉反应图标，表示拒绝或不满的反应。"
+        },
+        "ar": {
+          "name": "عبوس",
+          "description": "أيقونة تفاعل العبوس في ZEIT online، وتعبّر عن استجابة رافضة أو مستاءة."
+        }
+      }
     },
     {
       "name": "eyebrow",
-      "description": "the ZEIT online raised-eyebrow reaction icon, expressing skepticism."
+      "description": "the ZEIT online raised-eyebrow reaction icon, expressing skepticism.",
+      "translations": {
+        "de": {
+          "name": "Augenbraue",
+          "description": "das Reaktionsicon mit hochgezogener Augenbraue von ZEIT online, das Skepsis ausdrückt."
+        },
+        "it": {
+          "name": "sopracciglio",
+          "description": "l'icona di reazione sopracciglio alzato di ZEIT online, che esprime scetticismo."
+        },
+        "fr": {
+          "name": "sourcil",
+          "description": "l'icône de réaction sourcil levé de ZEIT online, qui exprime le scepticisme."
+        },
+        "es": {
+          "name": "ceja",
+          "description": "el icono de reacción de ceja levantada de ZEIT online, que expresa escepticismo."
+        },
+        "zh": {
+          "name": "挑眉",
+          "description": "ZEIT online的挑眉反应图标，表示怀疑。"
+        },
+        "ar": {
+          "name": "حاجب",
+          "description": "أيقونة تفاعل الحاجب المرفوع في ZEIT online، وتعبّر عن التشكك."
+        }
+      }
     },
     {
       "name": "fit",
-      "description": "how well a thing matches a purpose or context."
+      "description": "how well a thing matches a purpose or context.",
+      "translations": {
+        "de": {
+          "name": "Passung",
+          "description": "wie gut eine Sache zu einem Zweck oder Kontext passt."
+        },
+        "it": {
+          "name": "adeguatezza",
+          "description": "quanto bene una cosa corrisponde a uno scopo o a un contesto."
+        },
+        "fr": {
+          "name": "adéquation",
+          "description": "dans quelle mesure une chose correspond à un objectif ou à un contexte."
+        },
+        "es": {
+          "name": "adecuación",
+          "description": "en qué medida algo se ajusta a un propósito o a un contexto."
+        },
+        "zh": {
+          "name": "契合度",
+          "description": "某事物与某一目的或情境的匹配程度。"
+        },
+        "ar": {
+          "name": "ملاءمة",
+          "description": "مدى توافق شيء ما مع غرض أو سياق."
+        }
+      }
     },
     {
       "name": "forecast",
@@ -112,18 +372,90 @@
     {
       "name": "2026-06-20",
       "description": "the date 20 June 2026.",
-      "type": "time"
+      "type": "time",
+      "translations": {
+        "de": {
+          "name": "2026-06-20",
+          "description": "das Datum 20. Juni 2026."
+        },
+        "it": {
+          "name": "2026-06-20",
+          "description": "la data 20 giugno 2026."
+        },
+        "fr": {
+          "name": "2026-06-20",
+          "description": "la date du 20 juin 2026."
+        },
+        "es": {
+          "name": "2026-06-20",
+          "description": "la fecha 20 de junio de 2026."
+        },
+        "zh": {
+          "name": "2026-06-20",
+          "description": "日期2026年6月20日。"
+        },
+        "ar": {
+          "name": "2026-06-20",
+          "description": "تاريخ 20 يونيو 2026."
+        }
+      }
     },
     {
       "name": "2026-07-25",
       "description": "the date 25 July 2026.",
-      "type": "time"
+      "type": "time",
+      "translations": {
+        "de": {
+          "name": "2026-07-25",
+          "description": "das Datum 25. Juli 2026."
+        },
+        "it": {
+          "name": "2026-07-25",
+          "description": "la data 25 luglio 2026."
+        },
+        "fr": {
+          "name": "2026-07-25",
+          "description": "la date du 25 juillet 2026."
+        },
+        "es": {
+          "name": "2026-07-25",
+          "description": "la fecha 25 de julio de 2026."
+        },
+        "zh": {
+          "name": "2026-07-25",
+          "description": "日期2026年7月25日。"
+        },
+        "ar": {
+          "name": "2026-07-25",
+          "description": "تاريخ 25 يوليو 2026."
+        }
+      }
     },
     {
       "name": "insurance"
     },
     {
-      "name": "sarcasm"
+      "name": "sarcasm",
+      "translations": {
+        "de": {
+          "name": "Sarkasmus"
+        },
+        "it": {
+          "name": "sarcasmo"
+        },
+        "fr": {
+          "name": "sarcasme"
+        },
+        "es": {
+          "name": "sarcasmo"
+        },
+        "zh": {
+          "name": "讽刺"
+        },
+        "ar": {
+          "name": "سخرية"
+        }
+      }
     }
   ],
   "triples": [
@@ -139,84 +471,396 @@
       "from": "reaction",
       "verb": "kind of",
       "to": "star",
-      "description": "a reader reaction registered with the ZEIT star icon (positive/agreeing)."
+      "description": "a reader reaction registered with the ZEIT star icon (positive/agreeing).",
+      "translations": {
+        "de": {
+          "name": "Stern-Reaktion",
+          "description": "eine Leserreaktion, die mit dem Stern-Icon von ZEIT erfasst wird (positiv/zustimmend)."
+        },
+        "it": {
+          "name": "reazione stella",
+          "description": "una reazione del lettore registrata con l'icona stella di ZEIT (positiva/di consenso)."
+        },
+        "fr": {
+          "name": "réaction étoile",
+          "description": "une réaction de lecteur enregistrée avec l'icône étoile de ZEIT (positive/d'approbation)."
+        },
+        "es": {
+          "name": "reacción de estrella",
+          "description": "una reacción del lector registrada con el icono de estrella de ZEIT (positiva/de acuerdo)."
+        },
+        "zh": {
+          "name": "星标反应",
+          "description": "通过ZEIT星标图标记录的读者反应（积极/赞同）。"
+        },
+        "ar": {
+          "name": "تفاعل النجمة",
+          "description": "تفاعل قارئ مسجَّل بأيقونة النجمة في ZEIT (إيجابي/موافق)."
+        }
+      }
     },
     {
       "name": "smile reaction",
       "from": "reaction",
       "verb": "kind of",
       "to": "smile",
-      "description": "a reader reaction registered with the ZEIT smile icon (friendly/amused)."
+      "description": "a reader reaction registered with the ZEIT smile icon (friendly/amused).",
+      "translations": {
+        "de": {
+          "name": "Lächeln-Reaktion",
+          "description": "eine Leserreaktion, die mit dem Lächeln-Icon von ZEIT erfasst wird (freundlich/belustigt)."
+        },
+        "it": {
+          "name": "reazione sorriso",
+          "description": "una reazione del lettore registrata con l'icona sorriso di ZEIT (cordiale/divertita)."
+        },
+        "fr": {
+          "name": "réaction sourire",
+          "description": "une réaction de lecteur enregistrée avec l'icône sourire de ZEIT (amicale/amusée)."
+        },
+        "es": {
+          "name": "reacción de sonrisa",
+          "description": "una reacción del lector registrada con el icono de sonrisa de ZEIT (amistosa/divertida)."
+        },
+        "zh": {
+          "name": "微笑反应",
+          "description": "通过ZEIT微笑图标记录的读者反应（友好/被逗乐）。"
+        },
+        "ar": {
+          "name": "تفاعل الابتسامة",
+          "description": "تفاعل قارئ مسجَّل بأيقونة الابتسامة في ZEIT (ودي/مستمتع)."
+        }
+      }
     },
     {
       "name": "astonished reaction",
       "from": "reaction",
       "verb": "kind of",
       "to": "astonished",
-      "description": "a reader reaction registered with the ZEIT astonished icon (surprised)."
+      "description": "a reader reaction registered with the ZEIT astonished icon (surprised).",
+      "translations": {
+        "de": {
+          "name": "Erstaunen-Reaktion",
+          "description": "eine Leserreaktion, die mit dem Erstaunen-Icon von ZEIT erfasst wird (überrascht)."
+        },
+        "it": {
+          "name": "reazione stupore",
+          "description": "una reazione del lettore registrata con l'icona stupore di ZEIT (sorpresa)."
+        },
+        "fr": {
+          "name": "réaction étonnement",
+          "description": "une réaction de lecteur enregistrée avec l'icône étonnement de ZEIT (surprise)."
+        },
+        "es": {
+          "name": "reacción de asombro",
+          "description": "una reacción del lector registrada con el icono de asombro de ZEIT (sorprendida)."
+        },
+        "zh": {
+          "name": "惊讶反应",
+          "description": "通过ZEIT惊讶图标记录的读者反应（吃惊）。"
+        },
+        "ar": {
+          "name": "تفاعل الدهشة",
+          "description": "تفاعل قارئ مسجَّل بأيقونة الدهشة في ZEIT (متفاجئ)."
+        }
+      }
     },
     {
       "name": "frown reaction",
       "from": "reaction",
       "verb": "kind of",
       "to": "frown",
-      "description": "a reader reaction registered with the ZEIT frown icon (rejecting/displeased)."
+      "description": "a reader reaction registered with the ZEIT frown icon (rejecting/displeased).",
+      "translations": {
+        "de": {
+          "name": "Stirnrunzeln-Reaktion",
+          "description": "eine Leserreaktion, die mit dem Stirnrunzeln-Icon von ZEIT erfasst wird (ablehnend/verärgert)."
+        },
+        "it": {
+          "name": "reazione cipiglio",
+          "description": "una reazione del lettore registrata con l'icona cipiglio di ZEIT (di rifiuto/di disappunto)."
+        },
+        "fr": {
+          "name": "réaction froncement de sourcils",
+          "description": "une réaction de lecteur enregistrée avec l'icône froncement de sourcils de ZEIT (de rejet/mécontente)."
+        },
+        "es": {
+          "name": "reacción de ceño fruncido",
+          "description": "una reacción del lector registrada con el icono de ceño fruncido de ZEIT (de rechazo/de desagrado)."
+        },
+        "zh": {
+          "name": "皱眉反应",
+          "description": "通过ZEIT皱眉图标记录的读者反应（拒绝/不满）。"
+        },
+        "ar": {
+          "name": "تفاعل العبوس",
+          "description": "تفاعل قارئ مسجَّل بأيقونة العبوس في ZEIT (رافض/مستاء)."
+        }
+      }
     },
     {
       "name": "eyebrow reaction",
       "from": "reaction",
       "verb": "kind of",
       "to": "eyebrow",
-      "description": "a reader reaction registered with the ZEIT raised-eyebrow icon (skeptical)."
+      "description": "a reader reaction registered with the ZEIT raised-eyebrow icon (skeptical).",
+      "translations": {
+        "de": {
+          "name": "Augenbrauen-Reaktion",
+          "description": "eine Leserreaktion, die mit dem Icon der hochgezogenen Augenbraue von ZEIT erfasst wird (skeptisch)."
+        },
+        "it": {
+          "name": "reazione sopracciglio",
+          "description": "una reazione del lettore registrata con l'icona sopracciglio alzato di ZEIT (scettica)."
+        },
+        "fr": {
+          "name": "réaction sourcil",
+          "description": "une réaction de lecteur enregistrée avec l'icône sourcil levé de ZEIT (sceptique)."
+        },
+        "es": {
+          "name": "reacción de ceja",
+          "description": "una reacción del lector registrada con el icono de ceja levantada de ZEIT (escéptica)."
+        },
+        "zh": {
+          "name": "挑眉反应",
+          "description": "通过ZEIT挑眉图标记录的读者反应（怀疑）。"
+        },
+        "ar": {
+          "name": "تفاعل الحاجب",
+          "description": "تفاعل قارئ مسجَّل بأيقونة الحاجب المرفوع في ZEIT (متشكك)."
+        }
+      }
     },
     {
       "name": "star reaction count",
       "from": "count",
       "verb": "of",
       "to": "star reaction",
-      "description": "the number of star reactions a post draws."
+      "description": "the number of star reactions a post draws.",
+      "translations": {
+        "de": {
+          "name": "Anzahl Stern-Reaktionen",
+          "description": "die Anzahl der Stern-Reaktionen, die ein Beitrag erhält."
+        },
+        "it": {
+          "name": "conteggio delle reazioni stella",
+          "description": "il numero di reazioni stella che un post riceve."
+        },
+        "fr": {
+          "name": "décompte des réactions étoile",
+          "description": "le nombre de réactions étoile qu'une publication suscite."
+        },
+        "es": {
+          "name": "recuento de reacciones de estrella",
+          "description": "el número de reacciones de estrella que recibe una publicación."
+        },
+        "zh": {
+          "name": "星标反应计数",
+          "description": "一篇帖子获得的星标反应数量。"
+        },
+        "ar": {
+          "name": "تعداد تفاعلات النجمة",
+          "description": "عدد تفاعلات النجمة التي يحصل عليها منشور."
+        }
+      }
     },
     {
       "name": "smile reaction count",
       "from": "count",
       "verb": "of",
       "to": "smile reaction",
-      "description": "the number of smile reactions a post draws."
+      "description": "the number of smile reactions a post draws.",
+      "translations": {
+        "de": {
+          "name": "Anzahl Lächeln-Reaktionen",
+          "description": "die Anzahl der Lächeln-Reaktionen, die ein Beitrag erhält."
+        },
+        "it": {
+          "name": "conteggio delle reazioni sorriso",
+          "description": "il numero di reazioni sorriso che un post riceve."
+        },
+        "fr": {
+          "name": "décompte des réactions sourire",
+          "description": "le nombre de réactions sourire qu'une publication suscite."
+        },
+        "es": {
+          "name": "recuento de reacciones de sonrisa",
+          "description": "el número de reacciones de sonrisa que recibe una publicación."
+        },
+        "zh": {
+          "name": "微笑反应计数",
+          "description": "一篇帖子获得的微笑反应数量。"
+        },
+        "ar": {
+          "name": "تعداد تفاعلات الابتسامة",
+          "description": "عدد تفاعلات الابتسامة التي يحصل عليها منشور."
+        }
+      }
     },
     {
       "name": "astonished reaction count",
       "from": "count",
       "verb": "of",
       "to": "astonished reaction",
-      "description": "the number of astonished reactions a post draws."
+      "description": "the number of astonished reactions a post draws.",
+      "translations": {
+        "de": {
+          "name": "Anzahl Erstaunen-Reaktionen",
+          "description": "die Anzahl der Erstaunen-Reaktionen, die ein Beitrag erhält."
+        },
+        "it": {
+          "name": "conteggio delle reazioni stupore",
+          "description": "il numero di reazioni stupore che un post riceve."
+        },
+        "fr": {
+          "name": "décompte des réactions étonnement",
+          "description": "le nombre de réactions étonnement qu'une publication suscite."
+        },
+        "es": {
+          "name": "recuento de reacciones de asombro",
+          "description": "el número de reacciones de asombro que recibe una publicación."
+        },
+        "zh": {
+          "name": "惊讶反应计数",
+          "description": "一篇帖子获得的惊讶反应数量。"
+        },
+        "ar": {
+          "name": "تعداد تفاعلات الدهشة",
+          "description": "عدد تفاعلات الدهشة التي يحصل عليها منشور."
+        }
+      }
     },
     {
       "name": "frown reaction count",
       "from": "count",
       "verb": "of",
       "to": "frown reaction",
-      "description": "the number of frown reactions a post draws."
+      "description": "the number of frown reactions a post draws.",
+      "translations": {
+        "de": {
+          "name": "Anzahl Stirnrunzeln-Reaktionen",
+          "description": "die Anzahl der Stirnrunzeln-Reaktionen, die ein Beitrag erhält."
+        },
+        "it": {
+          "name": "conteggio delle reazioni cipiglio",
+          "description": "il numero di reazioni cipiglio che un post riceve."
+        },
+        "fr": {
+          "name": "décompte des réactions froncement de sourcils",
+          "description": "le nombre de réactions froncement de sourcils qu'une publication suscite."
+        },
+        "es": {
+          "name": "recuento de reacciones de ceño fruncido",
+          "description": "el número de reacciones de ceño fruncido que recibe una publicación."
+        },
+        "zh": {
+          "name": "皱眉反应计数",
+          "description": "一篇帖子获得的皱眉反应数量。"
+        },
+        "ar": {
+          "name": "تعداد تفاعلات العبوس",
+          "description": "عدد تفاعلات العبوس التي يحصل عليها منشور."
+        }
+      }
     },
     {
       "name": "eyebrow reaction count",
       "from": "count",
       "verb": "of",
       "to": "eyebrow reaction",
-      "description": "the number of eyebrow reactions a post draws."
+      "description": "the number of eyebrow reactions a post draws.",
+      "translations": {
+        "de": {
+          "name": "Anzahl Augenbrauen-Reaktionen",
+          "description": "die Anzahl der Augenbrauen-Reaktionen, die ein Beitrag erhält."
+        },
+        "it": {
+          "name": "conteggio delle reazioni sopracciglio",
+          "description": "il numero di reazioni sopracciglio che un post riceve."
+        },
+        "fr": {
+          "name": "décompte des réactions sourcil",
+          "description": "le nombre de réactions sourcil qu'une publication suscite."
+        },
+        "es": {
+          "name": "recuento de reacciones de ceja",
+          "description": "el número de reacciones de ceja que recibe una publicación."
+        },
+        "zh": {
+          "name": "挑眉反应计数",
+          "description": "一篇帖子获得的挑眉反应数量。"
+        },
+        "ar": {
+          "name": "تعداد تفاعلات الحاجب",
+          "description": "عدد تفاعلات الحاجب التي يحصل عليها منشور."
+        }
+      }
     },
     {
       "name": "substantive reply count",
       "from": "count",
       "verb": "of",
       "to": "substantive reply",
-      "description": "the number of substantive text replies a post draws."
+      "description": "the number of substantive text replies a post draws.",
+      "translations": {
+        "de": {
+          "name": "Anzahl inhaltlicher Antworten",
+          "description": "die Anzahl der inhaltlichen Textantworten, die ein Beitrag erhält."
+        },
+        "it": {
+          "name": "conteggio delle risposte sostanziali",
+          "description": "il numero di risposte testuali sostanziali che un post riceve."
+        },
+        "fr": {
+          "name": "décompte des réponses substantielles",
+          "description": "le nombre de réponses écrites substantielles qu'une publication suscite."
+        },
+        "es": {
+          "name": "recuento de respuestas sustantivas",
+          "description": "el número de respuestas de texto sustantivas que recibe una publicación."
+        },
+        "zh": {
+          "name": "实质性回复计数",
+          "description": "一篇帖子获得的实质性文字回复数量。"
+        },
+        "ar": {
+          "name": "تعداد الردود الجوهرية",
+          "description": "عدد الردود النصية الجوهرية التي يحصل عليها منشور."
+        }
+      }
     },
     {
       "name": "thread fit",
       "from": "fit",
       "verb": "of",
       "to": "thread",
-      "description": "how well a thread matches the goal of reaching a qualified reader; the pre-post forecast of the reaction counts is its operational form."
+      "description": "how well a thread matches the goal of reaching a qualified reader; the pre-post forecast of the reaction counts is its operational form.",
+      "translations": {
+        "de": {
+          "name": "Thread-Passung",
+          "description": "wie gut ein Thread zum Ziel passt, einen qualifizierten Leser zu erreichen; die Prognose der Reaktionsanzahlen vor dem Posten ist seine operative Form."
+        },
+        "it": {
+          "name": "adeguatezza del thread",
+          "description": "quanto bene un thread corrisponde all'obiettivo di raggiungere un lettore qualificato; la previsione dei conteggi delle reazioni prima della pubblicazione ne è la forma operativa."
+        },
+        "fr": {
+          "name": "adéquation du fil de discussion",
+          "description": "dans quelle mesure un fil de discussion correspond à l'objectif d'atteindre un lecteur qualifié ; la prévision des décomptes de réactions avant la publication en est la forme opérationnelle."
+        },
+        "es": {
+          "name": "adecuación del hilo de conversación",
+          "description": "en qué medida un hilo de conversación se ajusta al objetivo de llegar a un lector cualificado; la previsión de los recuentos de reacciones antes de publicar es su forma operativa."
+        },
+        "zh": {
+          "name": "讨论串契合度",
+          "description": "讨论串与触达合格读者这一目标的契合程度；发帖前对反应计数的预测是其可操作的形式。"
+        },
+        "ar": {
+          "name": "ملاءمة سلسلة النقاش",
+          "description": "مدى توافق سلسلة النقاش مع هدف الوصول إلى قارئ مؤهل؛ وتوقعات تعداد التفاعلات قبل النشر هي صيغتها العملية."
+        }
+      }
     },
     {
       "name": "zeit.de zukunftcom",
@@ -229,14 +873,66 @@
           "name": "https://profile.zeit.de/3593699",
           "ref_type": "general"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "zeit.de zukunftcom",
+          "description": "Ein Beispiel für einen Online-Kontonamen bei zeit.de."
+        },
+        "it": {
+          "name": "zeit.de zukunftcom",
+          "description": "Un nome di account online di esempio su zeit.de."
+        },
+        "fr": {
+          "name": "zeit.de zukunftcom",
+          "description": "Un exemple de nom de compte en ligne sur zeit.de."
+        },
+        "es": {
+          "name": "zeit.de zukunftcom",
+          "description": "Un nombre de cuenta en línea de ejemplo en zeit.de."
+        },
+        "zh": {
+          "name": "zeit.de zukunftcom",
+          "description": "zeit.de上的一个示例在线账户名。"
+        },
+        "ar": {
+          "name": "zeit.de zukunftcom",
+          "description": "اسم حساب إلكتروني على سبيل المثال في zeit.de."
+        }
+      }
     },
     {
       "name": "zeit.de zukunftcom post",
       "from": "zeit.de zukunftcom",
       "verb": "has a",
       "to": "post",
-      "description": "A post of a sample online account name at zeit.de."
+      "description": "A post of a sample online account name at zeit.de.",
+      "translations": {
+        "de": {
+          "name": "Beitrag zeit.de zukunftcom",
+          "description": "Ein Beitrag eines Beispiel-Online-Kontonamens bei zeit.de."
+        },
+        "it": {
+          "name": "post zeit.de zukunftcom",
+          "description": "Un post di un nome di account online di esempio su zeit.de."
+        },
+        "fr": {
+          "name": "publication zeit.de zukunftcom",
+          "description": "Une publication d'un exemple de nom de compte en ligne sur zeit.de."
+        },
+        "es": {
+          "name": "publicación zeit.de zukunftcom",
+          "description": "Una publicación de un nombre de cuenta en línea de ejemplo en zeit.de."
+        },
+        "zh": {
+          "name": "zeit.de zukunftcom 帖子",
+          "description": "zeit.de上一个示例在线账户名发布的帖子。"
+        },
+        "ar": {
+          "name": "منشور zeit.de zukunftcom",
+          "description": "منشور لاسم حساب إلكتروني على سبيل المثال في zeit.de."
+        }
+      }
     },
     {
       "name": "zeit.de zukunftcom post 2026-06-20",
@@ -249,109 +945,507 @@
           "name": "https://www.zeit.de/politik/ausland/2026-06/example-thread/comments?cid=example#cid-example",
           "ref_type": "general"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Beitrag zeit.de zukunftcom 2026-06-20",
+          "description": "der Baustein-Beitrag vom 19. Juni 2026 (Beispiel; ersetzen Sie Ref-URL und Anzahlen durch den echten Beitrag)."
+        },
+        "it": {
+          "name": "post zeit.de zukunftcom 2026-06-20",
+          "description": "il post che funge da tassello pubblicato il 19 giugno 2026 (esempio; sostituire l'URL del riferimento e i conteggi con il post reale)."
+        },
+        "fr": {
+          "name": "publication zeit.de zukunftcom 2026-06-20",
+          "description": "la publication servant de brique de base faite le 19 juin 2026 (exemple ; remplacez l'URL de la référence et les décomptes par la vraie publication)."
+        },
+        "es": {
+          "name": "publicación zeit.de zukunftcom 2026-06-20",
+          "description": "la publicación que sirve de pieza básica hecha el 19 de junio de 2026 (ejemplo; sustituya la URL de la referencia y los recuentos por la publicación real)."
+        },
+        "zh": {
+          "name": "zeit.de zukunftcom 帖子 2026-06-20",
+          "description": "2026年6月19日发布的基础构件帖子（示例；请用真实帖子替换引用URL和计数）。"
+        },
+        "ar": {
+          "name": "منشور zeit.de zukunftcom 2026-06-20",
+          "description": "المنشور الذي يمثل لبنة أساسية بتاريخ 19 يونيو 2026 (مثال؛ استبدل رابط المرجع والتعدادات بالمنشور الحقيقي)."
+        }
+      }
     },
     {
       "name": "star reaction count forecast",
       "from": "forecast",
       "verb": "of",
       "to": "star reaction count",
-      "description": "the pre-post forecast of the star reaction count."
+      "description": "the pre-post forecast of the star reaction count.",
+      "translations": {
+        "de": {
+          "name": "Prognose der Anzahl Stern-Reaktionen",
+          "description": "die Prognose der Anzahl Stern-Reaktionen vor dem Posten."
+        },
+        "it": {
+          "name": "previsione del conteggio delle reazioni stella",
+          "description": "la previsione prima della pubblicazione del conteggio delle reazioni stella."
+        },
+        "fr": {
+          "name": "prévision du décompte des réactions étoile",
+          "description": "la prévision avant publication du décompte des réactions étoile."
+        },
+        "es": {
+          "name": "previsión del recuento de reacciones de estrella",
+          "description": "la previsión previa a la publicación del recuento de reacciones de estrella."
+        },
+        "zh": {
+          "name": "星标反应计数预测",
+          "description": "发帖前对星标反应计数的预测。"
+        },
+        "ar": {
+          "name": "توقعات تعداد تفاعلات النجمة",
+          "description": "توقعات ما قبل النشر لتعداد تفاعلات النجمة."
+        }
+      }
     },
     {
       "name": "smile reaction count forecast",
       "from": "forecast",
       "verb": "of",
       "to": "smile reaction count",
-      "description": "the pre-post forecast of the smile reaction count."
+      "description": "the pre-post forecast of the smile reaction count.",
+      "translations": {
+        "de": {
+          "name": "Prognose der Anzahl Lächeln-Reaktionen",
+          "description": "die Prognose der Anzahl Lächeln-Reaktionen vor dem Posten."
+        },
+        "it": {
+          "name": "previsione del conteggio delle reazioni sorriso",
+          "description": "la previsione prima della pubblicazione del conteggio delle reazioni sorriso."
+        },
+        "fr": {
+          "name": "prévision du décompte des réactions sourire",
+          "description": "la prévision avant publication du décompte des réactions sourire."
+        },
+        "es": {
+          "name": "previsión del recuento de reacciones de sonrisa",
+          "description": "la previsión previa a la publicación del recuento de reacciones de sonrisa."
+        },
+        "zh": {
+          "name": "微笑反应计数预测",
+          "description": "发帖前对微笑反应计数的预测。"
+        },
+        "ar": {
+          "name": "توقعات تعداد تفاعلات الابتسامة",
+          "description": "توقعات ما قبل النشر لتعداد تفاعلات الابتسامة."
+        }
+      }
     },
     {
       "name": "astonished reaction count forecast",
       "from": "forecast",
       "verb": "of",
       "to": "astonished reaction count",
-      "description": "the pre-post forecast of the astonished reaction count."
+      "description": "the pre-post forecast of the astonished reaction count.",
+      "translations": {
+        "de": {
+          "name": "Prognose der Anzahl Erstaunen-Reaktionen",
+          "description": "die Prognose der Anzahl Erstaunen-Reaktionen vor dem Posten."
+        },
+        "it": {
+          "name": "previsione del conteggio delle reazioni stupore",
+          "description": "la previsione prima della pubblicazione del conteggio delle reazioni stupore."
+        },
+        "fr": {
+          "name": "prévision du décompte des réactions étonnement",
+          "description": "la prévision avant publication du décompte des réactions étonnement."
+        },
+        "es": {
+          "name": "previsión del recuento de reacciones de asombro",
+          "description": "la previsión previa a la publicación del recuento de reacciones de asombro."
+        },
+        "zh": {
+          "name": "惊讶反应计数预测",
+          "description": "发帖前对惊讶反应计数的预测。"
+        },
+        "ar": {
+          "name": "توقعات تعداد تفاعلات الدهشة",
+          "description": "توقعات ما قبل النشر لتعداد تفاعلات الدهشة."
+        }
+      }
     },
     {
       "name": "frown reaction count forecast",
       "from": "forecast",
       "verb": "of",
       "to": "frown reaction count",
-      "description": "the pre-post forecast of the frown reaction count."
+      "description": "the pre-post forecast of the frown reaction count.",
+      "translations": {
+        "de": {
+          "name": "Prognose der Anzahl Stirnrunzeln-Reaktionen",
+          "description": "die Prognose der Anzahl Stirnrunzeln-Reaktionen vor dem Posten."
+        },
+        "it": {
+          "name": "previsione del conteggio delle reazioni cipiglio",
+          "description": "la previsione prima della pubblicazione del conteggio delle reazioni cipiglio."
+        },
+        "fr": {
+          "name": "prévision du décompte des réactions froncement de sourcils",
+          "description": "la prévision avant publication du décompte des réactions froncement de sourcils."
+        },
+        "es": {
+          "name": "previsión del recuento de reacciones de ceño fruncido",
+          "description": "la previsión previa a la publicación del recuento de reacciones de ceño fruncido."
+        },
+        "zh": {
+          "name": "皱眉反应计数预测",
+          "description": "发帖前对皱眉反应计数的预测。"
+        },
+        "ar": {
+          "name": "توقعات تعداد تفاعلات العبوس",
+          "description": "توقعات ما قبل النشر لتعداد تفاعلات العبوس."
+        }
+      }
     },
     {
       "name": "eyebrow reaction count forecast",
       "from": "forecast",
       "verb": "of",
       "to": "eyebrow reaction count",
-      "description": "the pre-post forecast of the eyebrow reaction count."
+      "description": "the pre-post forecast of the eyebrow reaction count.",
+      "translations": {
+        "de": {
+          "name": "Prognose der Anzahl Augenbrauen-Reaktionen",
+          "description": "die Prognose der Anzahl Augenbrauen-Reaktionen vor dem Posten."
+        },
+        "it": {
+          "name": "previsione del conteggio delle reazioni sopracciglio",
+          "description": "la previsione prima della pubblicazione del conteggio delle reazioni sopracciglio."
+        },
+        "fr": {
+          "name": "prévision du décompte des réactions sourcil",
+          "description": "la prévision avant publication du décompte des réactions sourcil."
+        },
+        "es": {
+          "name": "previsión del recuento de reacciones de ceja",
+          "description": "la previsión previa a la publicación del recuento de reacciones de ceja."
+        },
+        "zh": {
+          "name": "挑眉反应计数预测",
+          "description": "发帖前对挑眉反应计数的预测。"
+        },
+        "ar": {
+          "name": "توقعات تعداد تفاعلات الحاجب",
+          "description": "توقعات ما قبل النشر لتعداد تفاعلات الحاجب."
+        }
+      }
     },
     {
       "name": "substantive reply count forecast",
       "from": "forecast",
       "verb": "of",
       "to": "substantive reply count",
-      "description": "the pre-post forecast of the substantive reply count."
+      "description": "the pre-post forecast of the substantive reply count.",
+      "translations": {
+        "de": {
+          "name": "Prognose der Anzahl inhaltlicher Antworten",
+          "description": "die Prognose der Anzahl inhaltlicher Antworten vor dem Posten."
+        },
+        "it": {
+          "name": "previsione del conteggio delle risposte sostanziali",
+          "description": "la previsione prima della pubblicazione del conteggio delle risposte sostanziali."
+        },
+        "fr": {
+          "name": "prévision du décompte des réponses substantielles",
+          "description": "la prévision avant publication du décompte des réponses substantielles."
+        },
+        "es": {
+          "name": "previsión del recuento de respuestas sustantivas",
+          "description": "la previsión previa a la publicación del recuento de respuestas sustantivas."
+        },
+        "zh": {
+          "name": "实质性回复计数预测",
+          "description": "发帖前对实质性回复计数的预测。"
+        },
+        "ar": {
+          "name": "توقعات تعداد الردود الجوهرية",
+          "description": "توقعات ما قبل النشر لتعداد الردود الجوهرية."
+        }
+      }
     },
     {
       "name": "star reaction calibration error",
       "from": "error",
       "verb": "of",
       "to": "star reaction count",
-      "description": "forecast minus observed star reaction count for one post; positive means too optimistic."
+      "description": "forecast minus observed star reaction count for one post; positive means too optimistic.",
+      "translations": {
+        "de": {
+          "name": "Kalibrierungsfehler der Stern-Reaktion",
+          "description": "Prognose minus beobachtete Anzahl Stern-Reaktionen für einen Beitrag; positiv bedeutet zu optimistisch."
+        },
+        "it": {
+          "name": "errore di calibrazione della reazione stella",
+          "description": "previsione meno conteggio osservato delle reazioni stella per un post; positivo significa troppo ottimistico."
+        },
+        "fr": {
+          "name": "erreur de calibration de la réaction étoile",
+          "description": "prévision moins décompte observé des réactions étoile pour une publication ; positif signifie trop optimiste."
+        },
+        "es": {
+          "name": "error de calibración de la reacción de estrella",
+          "description": "previsión menos recuento observado de reacciones de estrella para una publicación; positivo significa demasiado optimista."
+        },
+        "zh": {
+          "name": "星标反应校准误差",
+          "description": "单篇帖子的星标反应计数预测值减去观测值；正值表示过于乐观。"
+        },
+        "ar": {
+          "name": "خطأ معايرة تفاعل النجمة",
+          "description": "التوقعات ناقص تعداد تفاعلات النجمة المرصود لمنشور واحد؛ والقيمة الموجبة تعني تفاؤلاً مفرطاً."
+        }
+      }
     },
     {
       "name": "smile reaction calibration error",
       "from": "error",
       "verb": "of",
       "to": "smile reaction count",
-      "description": "forecast minus observed smile reaction count for one post."
+      "description": "forecast minus observed smile reaction count for one post.",
+      "translations": {
+        "de": {
+          "name": "Kalibrierungsfehler der Lächeln-Reaktion",
+          "description": "Prognose minus beobachtete Anzahl Lächeln-Reaktionen für einen Beitrag."
+        },
+        "it": {
+          "name": "errore di calibrazione della reazione sorriso",
+          "description": "previsione meno conteggio osservato delle reazioni sorriso per un post."
+        },
+        "fr": {
+          "name": "erreur de calibration de la réaction sourire",
+          "description": "prévision moins décompte observé des réactions sourire pour une publication."
+        },
+        "es": {
+          "name": "error de calibración de la reacción de sonrisa",
+          "description": "previsión menos recuento observado de reacciones de sonrisa para una publicación."
+        },
+        "zh": {
+          "name": "微笑反应校准误差",
+          "description": "单篇帖子的微笑反应计数预测值减去观测值。"
+        },
+        "ar": {
+          "name": "خطأ معايرة تفاعل الابتسامة",
+          "description": "التوقعات ناقص تعداد تفاعلات الابتسامة المرصود لمنشور واحد."
+        }
+      }
     },
     {
       "name": "astonished reaction calibration error",
       "from": "error",
       "verb": "of",
       "to": "astonished reaction count",
-      "description": "forecast minus observed astonished reaction count for one post."
+      "description": "forecast minus observed astonished reaction count for one post.",
+      "translations": {
+        "de": {
+          "name": "Kalibrierungsfehler der Erstaunen-Reaktion",
+          "description": "Prognose minus beobachtete Anzahl Erstaunen-Reaktionen für einen Beitrag."
+        },
+        "it": {
+          "name": "errore di calibrazione della reazione stupore",
+          "description": "previsione meno conteggio osservato delle reazioni stupore per un post."
+        },
+        "fr": {
+          "name": "erreur de calibration de la réaction étonnement",
+          "description": "prévision moins décompte observé des réactions étonnement pour une publication."
+        },
+        "es": {
+          "name": "error de calibración de la reacción de asombro",
+          "description": "previsión menos recuento observado de reacciones de asombro para una publicación."
+        },
+        "zh": {
+          "name": "惊讶反应校准误差",
+          "description": "单篇帖子的惊讶反应计数预测值减去观测值。"
+        },
+        "ar": {
+          "name": "خطأ معايرة تفاعل الدهشة",
+          "description": "التوقعات ناقص تعداد تفاعلات الدهشة المرصود لمنشور واحد."
+        }
+      }
     },
     {
       "name": "frown reaction calibration error",
       "from": "error",
       "verb": "of",
       "to": "frown reaction count",
-      "description": "forecast minus observed frown reaction count for one post."
+      "description": "forecast minus observed frown reaction count for one post.",
+      "translations": {
+        "de": {
+          "name": "Kalibrierungsfehler der Stirnrunzeln-Reaktion",
+          "description": "Prognose minus beobachtete Anzahl Stirnrunzeln-Reaktionen für einen Beitrag."
+        },
+        "it": {
+          "name": "errore di calibrazione della reazione cipiglio",
+          "description": "previsione meno conteggio osservato delle reazioni cipiglio per un post."
+        },
+        "fr": {
+          "name": "erreur de calibration de la réaction froncement de sourcils",
+          "description": "prévision moins décompte observé des réactions froncement de sourcils pour une publication."
+        },
+        "es": {
+          "name": "error de calibración de la reacción de ceño fruncido",
+          "description": "previsión menos recuento observado de reacciones de ceño fruncido para una publicación."
+        },
+        "zh": {
+          "name": "皱眉反应校准误差",
+          "description": "单篇帖子的皱眉反应计数预测值减去观测值。"
+        },
+        "ar": {
+          "name": "خطأ معايرة تفاعل العبوس",
+          "description": "التوقعات ناقص تعداد تفاعلات العبوس المرصود لمنشور واحد."
+        }
+      }
     },
     {
       "name": "eyebrow reaction calibration error",
       "from": "error",
       "verb": "of",
       "to": "eyebrow reaction count",
-      "description": "forecast minus observed eyebrow reaction count for one post."
+      "description": "forecast minus observed eyebrow reaction count for one post.",
+      "translations": {
+        "de": {
+          "name": "Kalibrierungsfehler der Augenbrauen-Reaktion",
+          "description": "Prognose minus beobachtete Anzahl Augenbrauen-Reaktionen für einen Beitrag."
+        },
+        "it": {
+          "name": "errore di calibrazione della reazione sopracciglio",
+          "description": "previsione meno conteggio osservato delle reazioni sopracciglio per un post."
+        },
+        "fr": {
+          "name": "erreur de calibration de la réaction sourcil",
+          "description": "prévision moins décompte observé des réactions sourcil pour une publication."
+        },
+        "es": {
+          "name": "error de calibración de la reacción de ceja",
+          "description": "previsión menos recuento observado de reacciones de ceja para una publicación."
+        },
+        "zh": {
+          "name": "挑眉反应校准误差",
+          "description": "单篇帖子的挑眉反应计数预测值减去观测值。"
+        },
+        "ar": {
+          "name": "خطأ معايرة تفاعل الحاجب",
+          "description": "التوقعات ناقص تعداد تفاعلات الحاجب المرصود لمنشور واحد."
+        }
+      }
     },
     {
       "name": "substantive reply calibration error",
       "from": "error",
       "verb": "of",
       "to": "substantive reply count",
-      "description": "forecast minus observed substantive reply count for one post."
+      "description": "forecast minus observed substantive reply count for one post.",
+      "translations": {
+        "de": {
+          "name": "Kalibrierungsfehler der inhaltlichen Antwort",
+          "description": "Prognose minus beobachtete Anzahl inhaltlicher Antworten für einen Beitrag."
+        },
+        "it": {
+          "name": "errore di calibrazione della risposta sostanziale",
+          "description": "previsione meno conteggio osservato delle risposte sostanziali per un post."
+        },
+        "fr": {
+          "name": "erreur de calibration de la réponse substantielle",
+          "description": "prévision moins décompte observé des réponses substantielles pour une publication."
+        },
+        "es": {
+          "name": "error de calibración de la respuesta sustantiva",
+          "description": "previsión menos recuento observado de respuestas sustantivas para una publicación."
+        },
+        "zh": {
+          "name": "实质性回复校准误差",
+          "description": "单篇帖子的实质性回复计数预测值减去观测值。"
+        },
+        "ar": {
+          "name": "خطأ معايرة الرد الجوهري",
+          "description": "التوقعات ناقص تعداد الردود الجوهرية المرصود لمنشور واحد."
+        }
+      }
     },
     {
       "name": "zeit.de zukunftcom post 2026-07-25",
       "from": "zeit.de zukunftcom post",
       "verb": "of",
-      "to": "2026-07-25"
+      "to": "2026-07-25",
+      "translations": {
+        "de": {
+          "name": "Beitrag zeit.de zukunftcom 2026-07-25"
+        },
+        "it": {
+          "name": "post zeit.de zukunftcom 2026-07-25"
+        },
+        "fr": {
+          "name": "publication zeit.de zukunftcom 2026-07-25"
+        },
+        "es": {
+          "name": "publicación zeit.de zukunftcom 2026-07-25"
+        },
+        "zh": {
+          "name": "zeit.de zukunftcom 帖子 2026-07-25"
+        },
+        "ar": {
+          "name": "منشور zeit.de zukunftcom 2026-07-25"
+        }
+      }
     },
     {
       "name": "insurance reply",
       "from": "reply",
       "verb": "of",
-      "to": "insurance"
+      "to": "insurance",
+      "translations": {
+        "de": {
+          "name": "Antwort zur Versicherung"
+        },
+        "it": {
+          "name": "risposta sull'assicurazione"
+        },
+        "fr": {
+          "name": "réponse sur l'assurance"
+        },
+        "es": {
+          "name": "respuesta sobre el seguro"
+        },
+        "zh": {
+          "name": "保险回复"
+        },
+        "ar": {
+          "name": "رد بشأن التأمين"
+        }
+      }
     },
     {
       "name": "sarcasm reply",
       "from": "reply",
       "verb": "of",
-      "to": "sarcasm"
+      "to": "sarcasm",
+      "translations": {
+        "de": {
+          "name": "Antwort auf Sarkasmus"
+        },
+        "it": {
+          "name": "risposta al sarcasmo"
+        },
+        "fr": {
+          "name": "réponse au sarcasme"
+        },
+        "es": {
+          "name": "respuesta al sarcasmo"
+        },
+        "zh": {
+          "name": "讽刺回复"
+        },
+        "ar": {
+          "name": "رد على السخرية"
+        }
+      }
     },
     {
       "name": "zeit.de zukunftcom post 2026-07-25 insurance reply",
@@ -364,7 +1458,33 @@
           "name": "https://REPLACE-with-real-post-url#insurance-reply",
           "ref_type": "general"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Beitrag zeit.de zukunftcom 2026-07-25 Antwort zur Versicherung",
+          "description": "Baustein-Beitrag vom 25. Juli 2026: Antwort auf einen Kommentar zu Waldbrand/Versicherbarkeit, die die Prämie als falsch bepreisten CO2-Schadenspreis umdeutet und Mitwirkende zur CO2-Zoll-Plattform einlädt. Ersetzen Sie die Ref-URL durch die echte Beitrags-URL und Plattform."
+        },
+        "it": {
+          "name": "post zeit.de zukunftcom 2026-07-25 risposta sull'assicurazione",
+          "description": "post che funge da tassello del 25 luglio 2026: risposta a un commento su incendi boschivi/assicurabilità, che reinterpreta il premio come un prezzo del danno da carbonio sbagliato e invita collaboratori sulla piattaforma del dazio sul carbonio. Sostituire l'URL del riferimento con l'URL reale del post e la piattaforma."
+        },
+        "fr": {
+          "name": "publication zeit.de zukunftcom 2026-07-25 réponse sur l'assurance",
+          "description": "publication servant de brique de base du 25 juillet 2026 : réponse à un commentaire sur les incendies de forêt/l'assurabilité, qui présente la prime comme un prix des dommages carbone mal fixé et invite des collaborateurs sur la plateforme du droit de douane carbone. Remplacez l'URL de la référence par la véritable URL de la publication et la plateforme."
+        },
+        "es": {
+          "name": "publicación zeit.de zukunftcom 2026-07-25 respuesta sobre el seguro",
+          "description": "publicación que sirve de pieza básica del 25 de julio de 2026: respuesta a un comentario sobre incendios forestales/asegurabilidad, que replantea la prima como un precio del daño por carbono mal fijado e invita a colaboradores a la plataforma del arancel al carbono. Sustituya la URL de la referencia por la URL real de la publicación y la plataforma."
+        },
+        "zh": {
+          "name": "zeit.de zukunftcom 帖子 2026-07-25 保险回复",
+          "description": "2026年7月25日的基础构件帖子：回复一条关于野火/可保性的评论，将保费重新诠释为定价错误的碳损害价格，并邀请合作者加入碳关税平台。请用真实帖子的URL和平台替换引用URL。"
+        },
+        "ar": {
+          "name": "منشور zeit.de zukunftcom 2026-07-25 رد بشأن التأمين",
+          "description": "منشور يمثل لبنة أساسية بتاريخ 25 يوليو 2026: رد على تعليق حول حرائق الغابات/قابلية التأمين، يعيد تأطير قسط التأمين بوصفه سعراً خاطئاً لأضرار الكربون ويدعو متعاونين إلى منصة التعرفة الجمركية على الكربون. استبدل رابط المرجع برابط المنشور الحقيقي والمنصة."
+        }
+      }
     },
     {
       "name": "zeit.de zukunftcom post 2026-07-25 sarcasm reply",
@@ -377,7 +1497,33 @@
           "name": "https://REPLACE-with-real-post-url#sarcasm-reply",
           "ref_type": "general"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Beitrag zeit.de zukunftcom 2026-07-25 Antwort auf Sarkasmus",
+          "description": "Baustein-Beitrag vom 25. Juli 2026: Antwort auf einen ironischen Waldbrand-Kommentar, die den Klimaschutz als Berechenbarkeitsproblem des CO2-Zolls umdeutet und Mitwirkende einlädt. Ersetzen Sie die Ref-URL durch die echte Beitrags-URL und Plattform."
+        },
+        "it": {
+          "name": "post zeit.de zukunftcom 2026-07-25 risposta al sarcasmo",
+          "description": "post che funge da tassello del 25 luglio 2026: risposta a un commento ironico sugli incendi boschivi, che reinterpreta la protezione del clima come un problema di calcolabilità del dazio sul carbonio e invita collaboratori. Sostituire l'URL del riferimento con l'URL reale del post e la piattaforma."
+        },
+        "fr": {
+          "name": "publication zeit.de zukunftcom 2026-07-25 réponse au sarcasme",
+          "description": "publication servant de brique de base du 25 juillet 2026 : réponse à un commentaire ironique sur les incendies de forêt, qui présente la protection du climat comme un problème de calculabilité du droit de douane carbone et invite des collaborateurs. Remplacez l'URL de la référence par la véritable URL de la publication et la plateforme."
+        },
+        "es": {
+          "name": "publicación zeit.de zukunftcom 2026-07-25 respuesta al sarcasmo",
+          "description": "publicación que sirve de pieza básica del 25 de julio de 2026: respuesta a un comentario irónico sobre incendios forestales, que replantea la protección del clima como un problema de calculabilidad del arancel al carbono e invita a colaboradores. Sustituya la URL de la referencia por la URL real de la publicación y la plataforma."
+        },
+        "zh": {
+          "name": "zeit.de zukunftcom 帖子 2026-07-25 讽刺回复",
+          "description": "2026年7月25日的基础构件帖子：回复一条关于野火的讽刺性评论，将气候保护重新诠释为碳关税的可计算性问题，并邀请合作者。请用真实帖子的URL和平台替换引用URL。"
+        },
+        "ar": {
+          "name": "منشور zeit.de zukunftcom 2026-07-25 رد على السخرية",
+          "description": "منشور يمثل لبنة أساسية بتاريخ 25 يوليو 2026: رد على تعليق ساخر حول حرائق الغابات، يعيد تأطير حماية المناخ بوصفها مشكلة قابلية حساب للتعرفة الجمركية على الكربون ويدعو متعاونين. استبدل رابط المرجع برابط المنشور الحقيقي والمنصة."
+        }
+      }
     }
   ],
   "formulas": [
@@ -388,7 +1534,33 @@
       "assigned": [
         "star reaction count forecast",
         "star reaction count"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kalibrierungsfehler der Stern-Reaktion (Formel)",
+          "description": "wie weit die Prognose der Stern-Reaktionen auf einen Forumsbeitrag danebenlag, die Prognose minus die tatsächliche Anzahl, um die Schätzungen des Outreach in Foren zu kalibrieren"
+        },
+        "it": {
+          "name": "errore di calibrazione della reazione stella (formula)",
+          "description": "di quanto si è discostata la previsione delle reazioni stella a un post del forum, la previsione meno il conteggio effettivo, per calibrare le stime della sensibilizzazione nei forum"
+        },
+        "fr": {
+          "name": "erreur de calibration de la réaction étoile (formule)",
+          "description": "de combien la prévision des réactions étoile à une publication du forum s'est écartée, la prévision moins le décompte réel, afin de calibrer les estimations de la sensibilisation sur les forums"
+        },
+        "es": {
+          "name": "error de calibración de la reacción de estrella (fórmula)",
+          "description": "cuánto se desvió la previsión de las reacciones de estrella a una publicación del foro, la previsión menos el recuento real, para calibrar las estimaciones de la difusión en foros"
+        },
+        "zh": {
+          "name": "星标反应校准误差（公式）",
+          "description": "对论坛帖子星标反应的预测偏差有多大，即预测值减去实际计数，用于校准论坛外联的估计"
+        },
+        "ar": {
+          "name": "خطأ معايرة تفاعل النجمة (صيغة)",
+          "description": "مقدار انحراف توقعات تفاعلات النجمة مع منشور في المنتدى، أي التوقعات ناقص التعداد الفعلي، لمعايرة تقديرات التواصل عبر المنتدى"
+        }
+      }
     },
     {
       "name": "smile reaction calibration error (formula)",
@@ -397,7 +1569,33 @@
       "assigned": [
         "smile reaction count forecast",
         "smile reaction count"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kalibrierungsfehler der Lächeln-Reaktion (Formel)",
+          "description": "wie weit die Prognose der Lächeln-Reaktionen auf einen Forumsbeitrag danebenlag, die Prognose minus die tatsächliche Anzahl"
+        },
+        "it": {
+          "name": "errore di calibrazione della reazione sorriso (formula)",
+          "description": "di quanto si è discostata la previsione delle reazioni sorriso a un post del forum, la previsione meno il conteggio effettivo"
+        },
+        "fr": {
+          "name": "erreur de calibration de la réaction sourire (formule)",
+          "description": "de combien la prévision des réactions sourire à une publication du forum s'est écartée, la prévision moins le décompte réel"
+        },
+        "es": {
+          "name": "error de calibración de la reacción de sonrisa (fórmula)",
+          "description": "cuánto se desvió la previsión de las reacciones de sonrisa a una publicación del foro, la previsión menos el recuento real"
+        },
+        "zh": {
+          "name": "微笑反应校准误差（公式）",
+          "description": "对论坛帖子微笑反应的预测偏差有多大，即预测值减去实际计数"
+        },
+        "ar": {
+          "name": "خطأ معايرة تفاعل الابتسامة (صيغة)",
+          "description": "مقدار انحراف توقعات تفاعلات الابتسامة مع منشور في المنتدى، أي التوقعات ناقص التعداد الفعلي"
+        }
+      }
     },
     {
       "name": "astonished reaction calibration error (formula)",
@@ -406,7 +1604,33 @@
       "assigned": [
         "astonished reaction count forecast",
         "astonished reaction count"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kalibrierungsfehler der Erstaunen-Reaktion (Formel)",
+          "description": "wie weit die Prognose der Erstaunen-Reaktionen auf einen Forumsbeitrag danebenlag, die Prognose minus die tatsächliche Anzahl"
+        },
+        "it": {
+          "name": "errore di calibrazione della reazione stupore (formula)",
+          "description": "di quanto si è discostata la previsione delle reazioni stupore a un post del forum, la previsione meno il conteggio effettivo"
+        },
+        "fr": {
+          "name": "erreur de calibration de la réaction étonnement (formule)",
+          "description": "de combien la prévision des réactions étonnement à une publication du forum s'est écartée, la prévision moins le décompte réel"
+        },
+        "es": {
+          "name": "error de calibración de la reacción de asombro (fórmula)",
+          "description": "cuánto se desvió la previsión de las reacciones de asombro a una publicación del foro, la previsión menos el recuento real"
+        },
+        "zh": {
+          "name": "惊讶反应校准误差（公式）",
+          "description": "对论坛帖子惊讶反应的预测偏差有多大，即预测值减去实际计数"
+        },
+        "ar": {
+          "name": "خطأ معايرة تفاعل الدهشة (صيغة)",
+          "description": "مقدار انحراف توقعات تفاعلات الدهشة مع منشور في المنتدى، أي التوقعات ناقص التعداد الفعلي"
+        }
+      }
     },
     {
       "name": "frown reaction calibration error (formula)",
@@ -415,7 +1639,33 @@
       "assigned": [
         "frown reaction count forecast",
         "frown reaction count"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kalibrierungsfehler der Stirnrunzeln-Reaktion (Formel)",
+          "description": "wie weit die Prognose der Stirnrunzeln-Reaktionen auf einen Forumsbeitrag danebenlag, die Prognose minus die tatsächliche Anzahl"
+        },
+        "it": {
+          "name": "errore di calibrazione della reazione cipiglio (formula)",
+          "description": "di quanto si è discostata la previsione delle reazioni cipiglio a un post del forum, la previsione meno il conteggio effettivo"
+        },
+        "fr": {
+          "name": "erreur de calibration de la réaction froncement de sourcils (formule)",
+          "description": "de combien la prévision des réactions froncement de sourcils à une publication du forum s'est écartée, la prévision moins le décompte réel"
+        },
+        "es": {
+          "name": "error de calibración de la reacción de ceño fruncido (fórmula)",
+          "description": "cuánto se desvió la previsión de las reacciones de ceño fruncido a una publicación del foro, la previsión menos el recuento real"
+        },
+        "zh": {
+          "name": "皱眉反应校准误差（公式）",
+          "description": "对论坛帖子皱眉反应的预测偏差有多大，即预测值减去实际计数"
+        },
+        "ar": {
+          "name": "خطأ معايرة تفاعل العبوس (صيغة)",
+          "description": "مقدار انحراف توقعات تفاعلات العبوس مع منشور في المنتدى، أي التوقعات ناقص التعداد الفعلي"
+        }
+      }
     },
     {
       "name": "eyebrow reaction calibration error (formula)",
@@ -424,7 +1674,33 @@
       "assigned": [
         "eyebrow reaction count forecast",
         "eyebrow reaction count"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kalibrierungsfehler der Augenbrauen-Reaktion (Formel)",
+          "description": "wie weit die Prognose der Reaktionen mit hochgezogener Augenbraue auf einen Forumsbeitrag danebenlag, die Prognose minus die tatsächliche Anzahl"
+        },
+        "it": {
+          "name": "errore di calibrazione della reazione sopracciglio (formula)",
+          "description": "di quanto si è discostata la previsione delle reazioni sopracciglio alzato a un post del forum, la previsione meno il conteggio effettivo"
+        },
+        "fr": {
+          "name": "erreur de calibration de la réaction sourcil (formule)",
+          "description": "de combien la prévision des réactions sourcil levé à une publication du forum s'est écartée, la prévision moins le décompte réel"
+        },
+        "es": {
+          "name": "error de calibración de la reacción de ceja (fórmula)",
+          "description": "cuánto se desvió la previsión de las reacciones de ceja levantada a una publicación del foro, la previsión menos el recuento real"
+        },
+        "zh": {
+          "name": "挑眉反应校准误差（公式）",
+          "description": "对论坛帖子挑眉反应的预测偏差有多大，即预测值减去实际计数"
+        },
+        "ar": {
+          "name": "خطأ معايرة تفاعل الحاجب (صيغة)",
+          "description": "مقدار انحراف توقعات تفاعلات الحاجب المرفوع مع منشور في المنتدى، أي التوقعات ناقص التعداد الفعلي"
+        }
+      }
     },
     {
       "name": "substantive reply calibration error (formula)",
@@ -433,7 +1709,33 @@
       "assigned": [
         "substantive reply count forecast",
         "substantive reply count"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kalibrierungsfehler der inhaltlichen Antwort (Formel)",
+          "description": "wie weit die Prognose der Antworten mit echtem Inhalt auf einen Forumsbeitrag danebenlag, die Prognose minus die tatsächliche Anzahl, die wichtigste Kalibrierung für die Outreach-Schätzung"
+        },
+        "it": {
+          "name": "errore di calibrazione della risposta sostanziale (formula)",
+          "description": "di quanto si è discostata la previsione delle risposte con contenuto reale a un post del forum, la previsione meno il conteggio effettivo, la calibrazione più importante per la stima della sensibilizzazione"
+        },
+        "fr": {
+          "name": "erreur de calibration de la réponse substantielle (formule)",
+          "description": "de combien la prévision des réponses au contenu réel à une publication du forum s'est écartée, la prévision moins le décompte réel, la calibration la plus importante pour l'estimation de la sensibilisation"
+        },
+        "es": {
+          "name": "error de calibración de la respuesta sustantiva (fórmula)",
+          "description": "cuánto se desvió la previsión de las respuestas con contenido real a una publicación del foro, la previsión menos el recuento real, la calibración más importante para la estimación de la difusión"
+        },
+        "zh": {
+          "name": "实质性回复校准误差（公式）",
+          "description": "对论坛帖子有实际内容的回复的预测偏差有多大，即预测值减去实际计数，这是外联估计最重要的校准"
+        },
+        "ar": {
+          "name": "خطأ معايرة الرد الجوهري (صيغة)",
+          "description": "مقدار انحراف توقعات الردود ذات المحتوى الحقيقي على منشور في المنتدى، أي التوقعات ناقص التعداد الفعلي، وهي أهم معايرة لتقدير التواصل"
+        }
+      }
     }
   ],
   "values": [

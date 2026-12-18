@@ -205,6 +205,34 @@ class sql_par_list
         return $result;
     }
 
+    /**
+     * this list of calls, but for the first call of each function in $creates the statement that creates the
+     * function and writes the same object, so that each object is written once and in the order of this list
+     * (docs/llm/log/2026-12-12_insert_order.md)
+     *
+     * @param sql_par_list $creates the statements that create the missing functions, each with the write of an object
+     * @return sql_par_list the statements in the order of this list
+     */
+    function with_functions_created(sql_par_list $creates): sql_par_list
+    {
+        $create_by_func = [];
+        foreach ($creates->lst as $qp) {
+            $create_by_func[$qp->name] = $qp;
+        }
+        $result = new sql_par_list();
+        foreach ($this->lst as $qp) {
+            $is_func_missing = array_key_exists($qp->name, $create_by_func);
+            // only the statement of the same object, because the parameters of another object would be written
+            if ($is_func_missing and $create_by_func[$qp->name]->obj_name == $qp->obj_name) {
+                $result->add($create_by_func[$qp->name]);
+                unset($create_by_func[$qp->name]);
+            } else {
+                $result->add($qp);
+            }
+        }
+        return $result;
+    }
+
 
     /*
      * debug

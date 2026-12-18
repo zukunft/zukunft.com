@@ -43,9 +43,11 @@ use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\types\system_time_type;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\main\php\web\formula\formula_list;
+use Zukunft\ZukunftCom\main\php\web\helper\config;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase_data;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\web\result\result_list;
+use Zukunft\ZukunftCom\main\php\web\types\type_lists;
 use Zukunft\ZukunftCom\main\php\web\user\user_message;
 use Zukunft\ZukunftCom\main\php\web\value\value_list;
 use Zukunft\ZukunftCom\main\php\web\view\view;
@@ -63,9 +65,11 @@ include_once html_paths::USER . 'user_message.php';
 // only the class names of the api routes are used (LOADING_STEPS), so these lists are not included, because
 // they include rest_call themselves and config, which extends value_list, would be loaded before value_list
 //include_once html_paths::FORMULA . 'formula_list.php';
+//include_once html_paths::HELPER . 'config.php';
 //include_once html_paths::PHRASE . 'phrase_data.php';
 //include_once html_paths::PHRASE . 'phrase_list.php';
 //include_once html_paths::RESULT . 'result_list.php';
+//include_once html_paths::TYPES . 'type_lists.php';
 //include_once html_paths::VALUE . 'value_list.php';
 //include_once html_paths::VIEW . 'view.php';
 
@@ -80,6 +84,8 @@ class rest_call
     const string STATUS_START = '{"' . json_fields::API_STATUS . '":';
     // between the step of the frontend and the step that a status line of the backend names
     const string API_STEP_SEP = ': ';
+    // the parts of a url that name its server, so that the pod secret is sent only to the server of this pod
+    const array URL_SERVER_PARTS = [PHP_URL_SCHEME, PHP_URL_HOST, PHP_URL_PORT];
 
     // the step shown below the loading text of a slow page per frontend class of the api call;
     // only the class name is used to get its api route, so the classes are not included here
@@ -91,6 +97,8 @@ class rest_call
         phrase_data::class => msg_id::PAGE_LOADING_STEP_PHRASE_DATA,
         view::class => msg_id::PAGE_LOADING_STEP_VIEW,
         formula_list::class => msg_id::PAGE_LOADING_STEP_FORMULAS,
+        type_lists::class => msg_id::PAGE_LOADING_STEP_TYPES,
+        config::class => msg_id::PAGE_LOADING_STEP_CONFIG,
     ];
 
     // per step of the api the step that names the loaded object, e.g. "Loading the values of initial effort";
@@ -380,10 +388,39 @@ class rest_call
         }
         if ($repeat or $step != $ui_sys->loading_step) {
             $ui_sys->loading_step = $step;
+            $ui_sys->loading_last = microtime(true);
             $sec = (int)round(microtime(true) - $ui_sys->loading_since);
             echo new html_base()->loading_step($step . ' (' . $sec . ' ' . $mtr->txt(msg_id::PAGE_LOADING_SECONDS) . ')');
             flush();
         }
+    }
+
+    /**
+     * show the step of the html creation after the api calls below the loading text e.g. the numbers of a
+     * calculator, at most once per response time target (data_object::build_step_due), so that a page whose
+     * creation takes long does not show the last api step until it is complete
+     *
+     * @param string $step the component type or the named step of the html creation e.g. "calculator numbers"
+     * @return void
+     */
+    static function send_build_step(string $step): void
+    {
+        global $ui_sys;
+        global $mtr;
+        if ($ui_sys != null and $ui_sys->build_step_due(microtime(true))) {
+            // repeated, because the same step e.g. of the next text component has other seconds
+            self::send_loading_text(self::build_step_text($step, $mtr), true);
+        }
+    }
+
+    /**
+     * @param string $step the component type or the named step of the html creation e.g. "calculator numbers"
+     * @param object $mtr the translator of the frontend
+     * @return string the step shown below the loading text e.g. "Building the page: calculator numbers"
+     */
+    static function build_step_text(string $step, object $mtr): string
+    {
+        return $mtr->txt(msg_id::PAGE_LOADING_STEP_BUILD) . self::API_STEP_SEP . $step;
     }
 
     /**
@@ -587,16 +624,46 @@ class rest_call
     /**
      * the headers with which the own html frontend names the visitor of an api call, because the call comes from the
      * ip of this pod without the session of the visitor (see server_guard::from_own_frontend)
+     * @param string $url the url of the api call; only a url of the server of this pod gets the headers, so that the
+     *                    secret never reaches another server
      * @param string $pod_secret the pod secret of the .env; empty for a pod without secret, which sends no header
      * @param int $usr_id the id of the visitor of the page, 0 for none, which the api ignores
      * @return array the http header lines
      */
-    static function frontend_headers(string $pod_secret, int $usr_id): array
+    static function frontend_headers(string $url, string $pod_secret, int $usr_id): array
     {
         $result = [];
-        if ($pod_secret != '') {
+        if ($pod_secret != '' and self::is_own_pod_url($url)) {
             $result[] = api::POD_SECRET_HEADER . ': ' . $pod_secret;
             $result[] = api::POD_USER_HEADER . ': ' . $usr_id;
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $url the url of an api call
+     * @return bool true if the url has the scheme, the host and the port of THIS_URL; the complete server is compared
+     *              and not the start of the url, because e.g. http://localhost would also start http://localhost.example.com
+     */
+    private static function is_own_pod_url(string $url): bool
+    {
+        $result = false;
+        // a url without a host e.g. a relative or a malformed one is never a url of this pod
+        if (parse_url($url, PHP_URL_HOST) != '') {
+            $result = self::url_server($url) === self::url_server(THIS_URL);
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $url e.g. "http://localhost/api/word/"
+     * @return array the scheme, the host and the port of the url, which name its server e.g. ["http", "localhost", null]
+     */
+    private static function url_server(string $url): array
+    {
+        $result = [];
+        foreach (self::URL_SERVER_PARTS as $part) {
+            $result[] = parse_url($url, $part);
         }
         return $result;
     }
@@ -659,7 +726,7 @@ class rest_call
         }
         // the api acts for the visitor of the page and not for the ip of this pod (see server_guard::from_own_frontend)
         $usr_id = $msg->usr?->id() ?? 0;
-        $headers = array_merge($headers, self::frontend_headers(POD_SECRET, $usr_id));
+        $headers = array_merge($headers, self::frontend_headers($url, POD_SECRET, $usr_id));
         // only a page that shows its loading text asks for the status lines of a slow call, so every other
         // call e.g. of a test gets the answer alone
         $with_status = ($ui_sys?->loading_since ?? 0) > 0;

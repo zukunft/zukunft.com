@@ -97,13 +97,73 @@
       "name": "economic"
     },
     {
-      "name": "rights"
+      "name": "rights",
+      "translations": {
+        "de": {
+          "name": "Rechte"
+        },
+        "it": {
+          "name": "diritti"
+        },
+        "fr": {
+          "name": "droits"
+        },
+        "es": {
+          "name": "derechos"
+        },
+        "zh": {
+          "name": "权利"
+        },
+        "ar": {
+          "name": "حقوق"
+        }
+      }
     },
     {
-      "name": "property"
+      "name": "property",
+      "translations": {
+        "de": {
+          "name": "Besitz"
+        },
+        "it": {
+          "name": "beni"
+        },
+        "fr": {
+          "name": "biens"
+        },
+        "es": {
+          "name": "propiedad (bienes)"
+        },
+        "zh": {
+          "name": "财产"
+        },
+        "ar": {
+          "name": "ممتلكات"
+        }
+      }
     },
     {
-      "name": "rule"
+      "name": "rule",
+      "translations": {
+        "de": {
+          "name": "Regel"
+        },
+        "it": {
+          "name": "regola"
+        },
+        "fr": {
+          "name": "règle"
+        },
+        "es": {
+          "name": "regla"
+        },
+        "zh": {
+          "name": "法则"
+        },
+        "ar": {
+          "name": "قاعدة"
+        }
+      }
     },
     {
       "name": "law"
@@ -124,60 +184,358 @@
       "name": "primary"
     },
     {
-      "name": "universal"
+      "name": "universal",
+      "translations": {
+        "de": {
+          "name": "universell"
+        },
+        "it": {
+          "name": "universale"
+        },
+        "fr": {
+          "name": "universel"
+        },
+        "es": {
+          "name": "universal"
+        },
+        "zh": {
+          "name": "普遍"
+        },
+        "ar": {
+          "name": "شامل"
+        }
+      }
     },
     {
-      "name": "programs"
+      "name": "programs",
+      "translations": {
+        "de": {
+          "name": "Programme"
+        },
+        "it": {
+          "name": "programmi"
+        },
+        "fr": {
+          "name": "programmes"
+        },
+        "es": {
+          "name": "programas"
+        },
+        "zh": {
+          "name": "计划"
+        },
+        "ar": {
+          "name": "برامج"
+        }
+      }
     },
     {
-      "name": "childhood"
+      "name": "childhood",
+      "translations": {
+        "de": {
+          "name": "Kindheit"
+        },
+        "it": {
+          "name": "infanzia"
+        },
+        "fr": {
+          "name": "enfance"
+        },
+        "es": {
+          "name": "infancia"
+        },
+        "zh": {
+          "name": "童年"
+        },
+        "ar": {
+          "name": "طفولة"
+        }
+      }
     },
     {
-      "name": "early"
+      "name": "early",
+      "translations": {
+        "de": {
+          "name": "früh"
+        },
+        "it": {
+          "name": "precoce"
+        },
+        "fr": {
+          "name": "précoce"
+        },
+        "es": {
+          "name": "temprano"
+        },
+        "zh": {
+          "name": "早期"
+        },
+        "ar": {
+          "name": "مبكر"
+        }
+      }
     },
     {
       "name": "health"
     },
     {
-      "name": "mother"
+      "name": "mother",
+      "translations": {
+        "de": {
+          "name": "Mutter"
+        },
+        "it": {
+          "name": "madre"
+        },
+        "fr": {
+          "name": "mère"
+        },
+        "es": {
+          "name": "madre"
+        },
+        "zh": {
+          "name": "母亲"
+        },
+        "ar": {
+          "name": "أم"
+        }
+      }
     },
     {
       "name": "child"
     },
     {
       "name": "vaccination",
-      "description": "immunisation of every child against the common diseases"
+      "description": "immunisation of every child against the common diseases",
+      "translations": {
+        "de": {
+          "name": "Impfung",
+          "description": "Immunisierung jedes Kindes gegen die verbreiteten Krankheiten"
+        },
+        "it": {
+          "name": "vaccinazione",
+          "description": "immunizzazione di ogni bambino contro le malattie comuni"
+        },
+        "fr": {
+          "name": "vaccination",
+          "description": "immunisation de chaque enfant contre les maladies courantes"
+        },
+        "es": {
+          "name": "vacunación",
+          "description": "inmunización de cada niño contra las enfermedades comunes"
+        },
+        "zh": {
+          "name": "疫苗接种",
+          "description": "为每个儿童进行常见疾病的免疫接种"
+        },
+        "ar": {
+          "name": "تطعيم",
+          "description": "تحصين كل طفل ضد الأمراض الشائعة"
+        }
+      }
     },
     {
       "name": "water"
     },
     {
-      "name": "clean"
+      "name": "clean",
+      "translations": {
+        "de": {
+          "name": "sauber"
+        },
+        "it": {
+          "name": "pulito"
+        },
+        "fr": {
+          "name": "propre"
+        },
+        "es": {
+          "name": "limpio"
+        },
+        "zh": {
+          "name": "清洁"
+        },
+        "ar": {
+          "name": "نظيف"
+        }
+      }
     },
     {
       "name": "sanitation",
-      "description": "toilets and sewage for every household"
+      "description": "toilets and sewage for every household",
+      "translations": {
+        "de": {
+          "name": "Sanitärversorgung",
+          "description": "Toiletten und Abwasserentsorgung für jeden Haushalt"
+        },
+        "it": {
+          "name": "servizi igienico-sanitari",
+          "description": "servizi igienici e fognature per ogni famiglia"
+        },
+        "fr": {
+          "name": "assainissement",
+          "description": "toilettes et évacuation des eaux usées pour chaque ménage"
+        },
+        "es": {
+          "name": "saneamiento",
+          "description": "inodoros y alcantarillado para cada hogar"
+        },
+        "zh": {
+          "name": "卫生设施",
+          "description": "为每个家庭提供厕所和污水处理"
+        },
+        "ar": {
+          "name": "صرف صحي",
+          "description": "مراحيض وشبكات صرف لكل أسرة"
+        }
+      }
     },
     {
-      "name": "nutrition"
+      "name": "nutrition",
+      "translations": {
+        "de": {
+          "name": "Ernährung"
+        },
+        "it": {
+          "name": "nutrizione"
+        },
+        "fr": {
+          "name": "nutrition"
+        },
+        "es": {
+          "name": "nutrición"
+        },
+        "zh": {
+          "name": "营养"
+        },
+        "ar": {
+          "name": "تغذية"
+        }
+      }
     },
     {
-      "name": "transfers"
+      "name": "transfers",
+      "translations": {
+        "de": {
+          "name": "Transfers"
+        },
+        "it": {
+          "name": "trasferimenti"
+        },
+        "fr": {
+          "name": "transferts"
+        },
+        "es": {
+          "name": "transferencias"
+        },
+        "zh": {
+          "name": "转移支付"
+        },
+        "ar": {
+          "name": "تحويلات"
+        }
+      }
     },
     {
       "name": "cash"
     },
     {
-      "name": "unconditional"
+      "name": "unconditional",
+      "translations": {
+        "de": {
+          "name": "bedingungslos"
+        },
+        "it": {
+          "name": "incondizionato"
+        },
+        "fr": {
+          "name": "inconditionnel"
+        },
+        "es": {
+          "name": "incondicional"
+        },
+        "zh": {
+          "name": "无条件"
+        },
+        "ar": {
+          "name": "غير مشروط"
+        }
+      }
     },
     {
-      "name": "conditional"
+      "name": "conditional",
+      "translations": {
+        "de": {
+          "name": "bedingt",
+          "description": "beschreibt etwas, das von einer gegebenen Bedingung abhängt, z. B. bedingte Wahrscheinlichkeit"
+        },
+        "it": {
+          "name": "condizionato",
+          "description": "descrive qualcosa che dipende da una data condizione, ad es. la probabilità condizionata"
+        },
+        "fr": {
+          "name": "conditionnel",
+          "description": "décrit quelque chose qui dépend d'une condition donnée, par ex. la probabilité conditionnelle"
+        },
+        "es": {
+          "name": "condicional",
+          "description": "describe algo que depende de una condición dada, p. ej., la probabilidad condicional"
+        },
+        "zh": {
+          "name": "有条件",
+          "description": "描述依赖于给定条件的事物，例如条件概率"
+        },
+        "ar": {
+          "name": "مشروط",
+          "description": "يصف شيئًا يعتمد على شرط معين، مثل الاحتمال الشرطي"
+        }
+      }
     },
     {
-      "name": "graduation"
+      "name": "graduation",
+      "translations": {
+        "de": {
+          "name": "Graduierung"
+        },
+        "it": {
+          "name": "graduazione"
+        },
+        "fr": {
+          "name": "graduation"
+        },
+        "es": {
+          "name": "graduación"
+        },
+        "zh": {
+          "name": "毕业"
+        },
+        "ar": {
+          "name": "تخرج"
+        }
+      }
     },
     {
-      "name": "credit"
+      "name": "credit",
+      "translations": {
+        "de": {
+          "name": "Gutschrift"
+        },
+        "it": {
+          "name": "credito"
+        },
+        "fr": {
+          "name": "crédit"
+        },
+        "es": {
+          "name": "crédito"
+        },
+        "zh": {
+          "name": "抵免"
+        },
+        "ar": {
+          "name": "ائتمان"
+        }
+      }
     },
     {
       "name": "tax"
@@ -186,10 +544,50 @@
       "name": "income"
     },
     {
-      "name": "earned"
+      "name": "earned",
+      "translations": {
+        "de": {
+          "name": "verdient"
+        },
+        "it": {
+          "name": "guadagnato"
+        },
+        "fr": {
+          "name": "gagné"
+        },
+        "es": {
+          "name": "ganado"
+        },
+        "zh": {
+          "name": "赚取的"
+        },
+        "ar": {
+          "name": "مكتسب"
+        }
+      }
     },
     {
-      "name": "benefits"
+      "name": "benefits",
+      "translations": {
+        "de": {
+          "name": "Leistungen"
+        },
+        "it": {
+          "name": "prestazioni"
+        },
+        "fr": {
+          "name": "prestations"
+        },
+        "es": {
+          "name": "prestaciones"
+        },
+        "zh": {
+          "name": "福利"
+        },
+        "ar": {
+          "name": "إعانات"
+        }
+      }
     },
     {
       "name": "basic"
@@ -201,7 +599,27 @@
       "name": "pension"
     },
     {
-      "name": "insurance"
+      "name": "insurance",
+      "translations": {
+        "de": {
+          "name": "Versicherung"
+        },
+        "it": {
+          "name": "assicurazione"
+        },
+        "fr": {
+          "name": "assurance"
+        },
+        "es": {
+          "name": "seguro"
+        },
+        "zh": {
+          "name": "保险"
+        },
+        "ar": {
+          "name": "تأمين"
+        }
+      }
     },
     {
       "name": "nets"
@@ -213,28 +631,148 @@
       "name": "social"
     },
     {
-      "name": "access"
+      "name": "access",
+      "translations": {
+        "de": {
+          "name": "Zugang"
+        },
+        "it": {
+          "name": "accesso"
+        },
+        "fr": {
+          "name": "accès"
+        },
+        "es": {
+          "name": "acceso"
+        },
+        "zh": {
+          "name": "获取"
+        },
+        "ar": {
+          "name": "وصول"
+        }
+      }
     },
     {
       "name": "electricity"
     },
     {
-      "name": "roads"
+      "name": "roads",
+      "translations": {
+        "de": {
+          "name": "Straßen"
+        },
+        "it": {
+          "name": "strade"
+        },
+        "fr": {
+          "name": "routes"
+        },
+        "es": {
+          "name": "carreteras"
+        },
+        "zh": {
+          "name": "公路"
+        },
+        "ar": {
+          "name": "طرقات"
+        }
+      }
     },
     {
-      "name": "rural"
+      "name": "rural",
+      "translations": {
+        "de": {
+          "name": "ländlich"
+        },
+        "it": {
+          "name": "rurale"
+        },
+        "fr": {
+          "name": "rural"
+        },
+        "es": {
+          "name": "rural"
+        },
+        "zh": {
+          "name": "农村"
+        },
+        "ar": {
+          "name": "ريفي"
+        }
+      }
     },
     {
-      "name": "inclusion"
+      "name": "inclusion",
+      "translations": {
+        "de": {
+          "name": "Inklusion"
+        },
+        "it": {
+          "name": "inclusione"
+        },
+        "fr": {
+          "name": "inclusion"
+        },
+        "es": {
+          "name": "inclusión"
+        },
+        "zh": {
+          "name": "包容"
+        },
+        "ar": {
+          "name": "شمول"
+        }
+      }
     },
     {
       "name": "financial"
     },
     {
-      "name": "titling"
+      "name": "titling",
+      "translations": {
+        "de": {
+          "name": "Titulierung"
+        },
+        "it": {
+          "name": "titolazione"
+        },
+        "fr": {
+          "name": "titrement"
+        },
+        "es": {
+          "name": "titulación"
+        },
+        "zh": {
+          "name": "确权"
+        },
+        "ar": {
+          "name": "منح سندات الملكية"
+        }
+      }
     },
     {
-      "name": "land"
+      "name": "land",
+      "translations": {
+        "de": {
+          "name": "Grund und Boden"
+        },
+        "it": {
+          "name": "terra"
+        },
+        "fr": {
+          "name": "terre"
+        },
+        "es": {
+          "name": "tierra"
+        },
+        "zh": {
+          "name": "土地"
+        },
+        "ar": {
+          "name": "أرض"
+        }
+      }
     },
     {
       "name": "extension"
@@ -246,7 +784,33 @@
       "name": "trade"
     },
     {
-      "name": "wage"
+      "name": "wage",
+      "translations": {
+        "de": {
+          "name": "Arbeitslohn",
+          "description": "die Zahlung eines Arbeitgebers an einen Arbeitnehmer als Gegenleistung für die geleistete Arbeit"
+        },
+        "it": {
+          "name": "salario",
+          "description": "il pagamento effettuato da un datore di lavoro a un dipendente in cambio del lavoro svolto"
+        },
+        "fr": {
+          "name": "rémunération",
+          "description": "le paiement versé par un employeur à un salarié en contrepartie du travail effectué"
+        },
+        "es": {
+          "name": "remuneración",
+          "description": "el pago que realiza un empleador a un empleado a cambio del trabajo realizado"
+        },
+        "zh": {
+          "name": "劳动报酬",
+          "description": "雇主为已完成的工作向雇员支付的款项"
+        },
+        "ar": {
+          "name": "أجر",
+          "description": "المبلغ الذي يدفعه صاحب العمل للموظف مقابل العمل المنجز"
+        }
+      }
     },
     {
       "name": "minimum"
@@ -258,16 +822,82 @@
       "name": "affordable"
     },
     {
-      "name": "first"
+      "name": "first",
+      "translations": {
+        "de": {
+          "name": "erster",
+          "description": "die Ordnungszahl, die die Position eins in einer Reihenfolge beschreibt, z. B. ein erstes Gesetz"
+        },
+        "it": {
+          "name": "primo",
+          "description": "l'ordinale che descrive la posizione uno in una sequenza, ad es. una prima legge"
+        },
+        "fr": {
+          "name": "premier",
+          "description": "l'ordinal qui décrit la position un dans une séquence, par ex. une première loi"
+        },
+        "es": {
+          "name": "primero",
+          "description": "el ordinal que describe la posición uno en una secuencia, p. ej., una primera ley"
+        },
+        "zh": {
+          "name": "第一",
+          "description": "描述序列中第一个位置的序数词，例如第一定律"
+        },
+        "ar": {
+          "name": "أول",
+          "description": "العدد الترتيبي الذي يصف الموضع الأول في تسلسل، مثل القانون الأول"
+        }
+      }
     },
     {
-      "name": "training"
+      "name": "training",
+      "translations": {
+        "de": {
+          "name": "Ausbildung"
+        },
+        "it": {
+          "name": "formazione"
+        },
+        "fr": {
+          "name": "formation (enseignement)"
+        },
+        "es": {
+          "name": "formación"
+        },
+        "zh": {
+          "name": "培训"
+        },
+        "ar": {
+          "name": "تدريب"
+        }
+      }
     },
     {
       "name": "job"
     },
     {
-      "name": "schemes"
+      "name": "schemes",
+      "translations": {
+        "de": {
+          "name": "Pläne"
+        },
+        "it": {
+          "name": "piani"
+        },
+        "fr": {
+          "name": "dispositifs"
+        },
+        "es": {
+          "name": "planes"
+        },
+        "zh": {
+          "name": "方案"
+        },
+        "ar": {
+          "name": "خطط"
+        }
+      }
     },
     {
       "name": "employment"
@@ -277,17 +907,89 @@
     },
     {
       "name": "microfinance",
-      "description": "small loans to the poor without collateral"
+      "description": "small loans to the poor without collateral",
+      "translations": {
+        "de": {
+          "name": "Mikrofinanz",
+          "description": "kleine Kredite an Arme ohne Sicherheiten"
+        },
+        "it": {
+          "name": "microfinanza",
+          "description": "piccoli prestiti ai poveri senza garanzie"
+        },
+        "fr": {
+          "name": "microfinance",
+          "description": "petits prêts aux pauvres sans garantie"
+        },
+        "es": {
+          "name": "microfinanzas",
+          "description": "pequeños préstamos a los pobres sin garantía"
+        },
+        "zh": {
+          "name": "微型金融",
+          "description": "向穷人发放的无抵押小额贷款"
+        },
+        "ar": {
+          "name": "تمويل أصغر",
+          "description": "قروض صغيرة للفقراء دون ضمانات"
+        }
+      }
     },
     {
-      "name": "subsidies"
+      "name": "subsidies",
+      "translations": {
+        "de": {
+          "name": "Subventionen"
+        },
+        "it": {
+          "name": "sussidi"
+        },
+        "fr": {
+          "name": "subventions"
+        },
+        "es": {
+          "name": "subvenciones"
+        },
+        "zh": {
+          "name": "补助"
+        },
+        "ar": {
+          "name": "دعم حكومي"
+        }
+      }
     },
     {
       "name": "food"
     },
     {
       "name": "charity",
-      "description": "private gifts from the rich to the poor, direct or through organisations"
+      "description": "private gifts from the rich to the poor, direct or through organisations",
+      "translations": {
+        "de": {
+          "name": "Wohltätigkeit",
+          "description": "private Spenden der Reichen an die Armen, direkt oder über Organisationen"
+        },
+        "it": {
+          "name": "beneficenza",
+          "description": "donazioni private dei ricchi ai poveri, dirette o tramite organizzazioni"
+        },
+        "fr": {
+          "name": "charité",
+          "description": "dons privés des riches aux pauvres, directement ou par l'intermédiaire d'organisations"
+        },
+        "es": {
+          "name": "caridad",
+          "description": "donaciones privadas de los ricos a los pobres, directamente o a través de organizaciones"
+        },
+        "zh": {
+          "name": "慈善",
+          "description": "富人直接或通过组织向穷人提供的私人捐赠"
+        },
+        "ar": {
+          "name": "عمل خيري",
+          "description": "هبات خاصة من الأغنياء إلى الفقراء، مباشرةً أو عبر منظمات"
+        }
+      }
     },
     {
       "name": "table"
@@ -308,10 +1010,50 @@
       "name": "numeric"
     },
     {
-      "name": "managed"
+      "name": "managed",
+      "translations": {
+        "de": {
+          "name": "verwaltet"
+        },
+        "it": {
+          "name": "gestito"
+        },
+        "fr": {
+          "name": "géré"
+        },
+        "es": {
+          "name": "gestionado"
+        },
+        "zh": {
+          "name": "受管理的"
+        },
+        "ar": {
+          "name": "مدار"
+        }
+      }
     },
     {
-      "name": "safely"
+      "name": "safely",
+      "translations": {
+        "de": {
+          "name": "sicher"
+        },
+        "it": {
+          "name": "in modo sicuro"
+        },
+        "fr": {
+          "name": "en toute sécurité"
+        },
+        "es": {
+          "name": "de forma segura"
+        },
+        "zh": {
+          "name": "安全地"
+        },
+        "ar": {
+          "name": "بأمان"
+        }
+      }
     },
     {
       "name": "long"
@@ -385,13 +1127,59 @@
       "from": "solution",
       "verb": "of",
       "to": "poverty",
-      "description": "a measure that reduces the loss of poverty, ranked here by its share of the avoided loss"
+      "description": "a measure that reduces the loss of poverty, ranked here by its share of the avoided loss",
+      "translations": {
+        "de": {
+          "name": "Lösung gegen Armut",
+          "description": "eine Maßnahme, die den Verlust der Armut verringert, hier nach ihrem Anteil am vermiedenen Verlust eingestuft"
+        },
+        "it": {
+          "name": "soluzione alla povertà",
+          "description": "una misura che riduce la perdita della povertà, classificata qui in base alla sua quota della perdita evitata"
+        },
+        "fr": {
+          "name": "solution à la pauvreté",
+          "description": "une mesure qui réduit la perte de la pauvreté, classée ici selon sa part de la perte évitée"
+        },
+        "es": {
+          "name": "solución a la pobreza",
+          "description": "una medida que reduce la pérdida de la pobreza, clasificada aquí según su parte de la pérdida evitada"
+        },
+        "zh": {
+          "name": "贫困解决方案",
+          "description": "减少贫困损失的一项措施，此处按其在所避免损失中的份额排序"
+        },
+        "ar": {
+          "name": "حل الفقر",
+          "description": "تدبير يقلل خسارة الفقر، مرتب هنا حسب حصته من الخسارة المتجنبة"
+        }
+      }
     },
     {
       "from": "poverty solution",
       "verb": "is part of",
       "to": "poverty research",
-      "description": "the poverty solutions are the parts of the solution that the start page ranking shows for the poverty problem"
+      "description": "the poverty solutions are the parts of the solution that the start page ranking shows for the poverty problem",
+      "translations": {
+        "de": {
+          "description": "die Lösungen gegen Armut sind die Teile der Lösung, die die Rangliste der Startseite für das Armutsproblem zeigt"
+        },
+        "it": {
+          "description": "le soluzioni alla povertà sono le parti della soluzione che la classifica della pagina iniziale mostra per il problema della povertà"
+        },
+        "fr": {
+          "description": "les solutions à la pauvreté sont les parties de la solution que le classement de la page d'accueil affiche pour le problème de la pauvreté"
+        },
+        "es": {
+          "description": "las soluciones a la pobreza son las partes de la solución que la clasificación de la página de inicio muestra para el problema de la pobreza"
+        },
+        "zh": {
+          "description": "贫困解决方案是首页排名针对贫困问题所显示的解决方案的组成部分"
+        },
+        "ar": {
+          "description": "حلول الفقر هي أجزاء الحل التي يعرضها ترتيب الصفحة الرئيسية لمشكلة الفقر"
+        }
+      }
     },
     {
       "name": "reduction potential",
@@ -409,41 +1197,191 @@
       "name": "economic growth",
       "from": "growth",
       "verb": "kind of",
-      "to": "economic"
+      "to": "economic",
+      "translations": {
+        "de": {
+          "name": "Wirtschaftswachstum",
+          "description": "Maß für die Zunahme des Marktwerts von Gütern. siehe Wikipedia: Economic growth (Q189833)"
+        },
+        "it": {
+          "name": "crescita economica",
+          "description": "misura dell'aumento del valore di mercato dei beni. vedi Wikipedia: Economic growth (Q189833)"
+        },
+        "fr": {
+          "name": "croissance économique",
+          "description": "mesure de l'augmentation de la valeur marchande des biens. voir Wikipedia : Economic growth (Q189833)"
+        },
+        "es": {
+          "name": "crecimiento económico",
+          "description": "medida del aumento del valor de mercado de los bienes. véase Wikipedia: Economic growth (Q189833)"
+        },
+        "zh": {
+          "name": "经济增长",
+          "description": "衡量商品市场价值增长的指标。参见 Wikipedia: Economic growth (Q189833)"
+        },
+        "ar": {
+          "name": "نمو اقتصادي",
+          "description": "مقياس لزيادة القيمة السوقية للسلع. انظر Wikipedia: Economic growth (Q189833)"
+        }
+      }
     },
     {
       "name": "economic growth (poverty solution)",
       "from": "economic growth",
       "verb": "is a",
       "to": "poverty solution",
-      "description": "'economic growth' is one of the compared poverty solutions."
+      "description": "'economic growth' is one of the compared poverty solutions.",
+      "translations": {
+        "de": {
+          "name": "Wirtschaftswachstum (Lösung gegen Armut)",
+          "description": "„Wirtschaftswachstum“ ist eine der verglichenen Lösungen gegen Armut."
+        },
+        "it": {
+          "name": "crescita economica (soluzione alla povertà)",
+          "description": "«crescita economica» è una delle soluzioni alla povertà confrontate."
+        },
+        "fr": {
+          "name": "croissance économique (solution à la pauvreté)",
+          "description": "« croissance économique » est l'une des solutions à la pauvreté comparées."
+        },
+        "es": {
+          "name": "crecimiento económico (solución a la pobreza)",
+          "description": "«crecimiento económico» es una de las soluciones a la pobreza comparadas."
+        },
+        "zh": {
+          "name": "经济增长（贫困解决方案）",
+          "description": "“经济增长”是所比较的贫困解决方案之一。"
+        },
+        "ar": {
+          "name": "نمو اقتصادي (حل الفقر)",
+          "description": "«نمو اقتصادي» هو أحد حلول الفقر المقارنة."
+        }
+      }
     },
     {
       "name": "property rights",
       "from": "rights",
       "verb": "of",
       "to": "property",
-      "description": "secure and enforceable ownership of land, houses and businesses"
+      "description": "secure and enforceable ownership of land, houses and businesses",
+      "translations": {
+        "de": {
+          "name": "Eigentumsrechte",
+          "description": "sicheres und durchsetzbares Eigentum an Land, Häusern und Unternehmen"
+        },
+        "it": {
+          "name": "diritti di proprietà",
+          "description": "proprietà sicura e tutelabile di terreni, case e imprese"
+        },
+        "fr": {
+          "name": "droits de propriété",
+          "description": "propriété sûre et opposable des terres, des maisons et des entreprises"
+        },
+        "es": {
+          "name": "derechos de propiedad",
+          "description": "propiedad segura y exigible de tierras, viviendas y empresas"
+        },
+        "zh": {
+          "name": "产权",
+          "description": "对土地、房屋和企业安全且可强制执行的所有权"
+        },
+        "ar": {
+          "name": "حقوق التملك",
+          "description": "ملكية آمنة وقابلة للإنفاذ للأراضي والمنازل والمشاريع التجارية"
+        }
+      }
     },
     {
       "name": "property rights (poverty solution)",
       "from": "property rights",
       "verb": "is a",
       "to": "poverty solution",
-      "description": "'property rights' is one of the compared poverty solutions."
+      "description": "'property rights' is one of the compared poverty solutions.",
+      "translations": {
+        "de": {
+          "name": "Eigentumsrechte (Lösung gegen Armut)",
+          "description": "„Eigentumsrechte“ ist eine der verglichenen Lösungen gegen Armut."
+        },
+        "it": {
+          "name": "diritti di proprietà (soluzione alla povertà)",
+          "description": "«diritti di proprietà» è una delle soluzioni alla povertà confrontate."
+        },
+        "fr": {
+          "name": "droits de propriété (solution à la pauvreté)",
+          "description": "« droits de propriété » est l'une des solutions à la pauvreté comparées."
+        },
+        "es": {
+          "name": "derechos de propiedad (solución a la pobreza)",
+          "description": "«derechos de propiedad» es una de las soluciones a la pobreza comparadas."
+        },
+        "zh": {
+          "name": "产权（贫困解决方案）",
+          "description": "“产权”是所比较的贫困解决方案之一。"
+        },
+        "ar": {
+          "name": "حقوق التملك (حل الفقر)",
+          "description": "«حقوق التملك» هو أحد حلول الفقر المقارنة."
+        }
+      }
     },
     {
       "from": "rule",
       "verb": "of",
       "to": "law",
-      "description": "laws that apply to everybody and courts that enforce them"
+      "description": "laws that apply to everybody and courts that enforce them",
+      "translations": {
+        "de": {
+          "description": "Gesetze, die für alle gelten, und Gerichte, die sie durchsetzen"
+        },
+        "it": {
+          "description": "leggi che valgono per tutti e tribunali che le fanno rispettare"
+        },
+        "fr": {
+          "description": "des lois qui s'appliquent à tous et des tribunaux qui les font respecter"
+        },
+        "es": {
+          "description": "leyes que se aplican a todos y tribunales que las hacen cumplir"
+        },
+        "zh": {
+          "description": "适用于所有人的法律以及执行这些法律的法院"
+        },
+        "ar": {
+          "description": "قوانين تسري على الجميع ومحاكم تنفذها"
+        }
+      }
     },
     {
       "name": "rule of law (poverty solution)",
       "from": "rule of law",
       "verb": "is a",
       "to": "poverty solution",
-      "description": "'rule of law' is one of the compared poverty solutions."
+      "description": "'rule of law' is one of the compared poverty solutions.",
+      "translations": {
+        "de": {
+          "name": "Rechtsstaatlichkeit (Lösung gegen Armut)",
+          "description": "„Rechtsstaatlichkeit“ ist eine der verglichenen Lösungen gegen Armut."
+        },
+        "it": {
+          "name": "stato di diritto (soluzione alla povertà)",
+          "description": "«stato di diritto» è una delle soluzioni alla povertà confrontate."
+        },
+        "fr": {
+          "name": "État de droit (solution à la pauvreté)",
+          "description": "« État de droit » est l'une des solutions à la pauvreté comparées."
+        },
+        "es": {
+          "name": "Estado de derecho (solución a la pobreza)",
+          "description": "«Estado de derecho» es una de las soluciones a la pobreza comparadas."
+        },
+        "zh": {
+          "name": "法治（贫困解决方案）",
+          "description": "“法治”是所比较的贫困解决方案之一。"
+        },
+        "ar": {
+          "name": "سيادة القانون (حل الفقر)",
+          "description": "«سيادة القانون» هو أحد حلول الفقر المقارنة."
+        }
+      }
     },
     {
       "name": "anti-corruption",
@@ -462,47 +1400,217 @@
       "from": "anti-corruption measures",
       "verb": "is a",
       "to": "poverty solution",
-      "description": "'anti-corruption measures' is one of the compared poverty solutions."
+      "description": "'anti-corruption measures' is one of the compared poverty solutions.",
+      "translations": {
+        "de": {
+          "name": "Maßnahmen zur Korruptionsbekämpfung (Lösung gegen Armut)",
+          "description": "„Maßnahmen zur Korruptionsbekämpfung“ ist eine der verglichenen Lösungen gegen Armut."
+        },
+        "it": {
+          "name": "misure anticorruzione (soluzione alla povertà)",
+          "description": "«misure anticorruzione» è una delle soluzioni alla povertà confrontate."
+        },
+        "fr": {
+          "name": "mesures anticorruption (solution à la pauvreté)",
+          "description": "« mesures anticorruption » est l'une des solutions à la pauvreté comparées."
+        },
+        "es": {
+          "name": "medidas anticorrupción (solución a la pobreza)",
+          "description": "«medidas anticorrupción» es una de las soluciones a la pobreza comparadas."
+        },
+        "zh": {
+          "name": "反腐败措施（贫困解决方案）",
+          "description": "“反腐败措施”是所比较的贫困解决方案之一。"
+        },
+        "ar": {
+          "name": "تدابير مكافحة الفساد (حل الفقر)",
+          "description": "«تدابير مكافحة الفساد» هو أحد حلول الفقر المقارنة."
+        }
+      }
     },
     {
       "name": "primary education",
       "from": "education",
       "verb": "kind of",
-      "to": "primary"
+      "to": "primary",
+      "translations": {
+        "de": {
+          "name": "Grundschulbildung"
+        },
+        "it": {
+          "name": "istruzione primaria"
+        },
+        "fr": {
+          "name": "enseignement primaire"
+        },
+        "es": {
+          "name": "educación primaria"
+        },
+        "zh": {
+          "name": "初等教育"
+        },
+        "ar": {
+          "name": "تعليم ابتدائي"
+        }
+      }
     },
     {
       "name": "universal primary education",
       "from": "primary education",
       "verb": "kind of",
       "to": "universal",
-      "description": "every child finishes primary school"
+      "description": "every child finishes primary school",
+      "translations": {
+        "de": {
+          "name": "allgemeine Grundschulbildung",
+          "description": "jedes Kind schließt die Grundschule ab"
+        },
+        "it": {
+          "name": "istruzione primaria universale",
+          "description": "ogni bambino completa la scuola primaria"
+        },
+        "fr": {
+          "name": "enseignement primaire universel",
+          "description": "chaque enfant termine l'école primaire"
+        },
+        "es": {
+          "name": "educación primaria universal",
+          "description": "cada niño termina la escuela primaria"
+        },
+        "zh": {
+          "name": "普及初等教育",
+          "description": "每个儿童都读完小学"
+        },
+        "ar": {
+          "name": "تعميم التعليم الابتدائي",
+          "description": "كل طفل يُتم المدرسة الابتدائية"
+        }
+      }
     },
     {
       "name": "universal primary education (poverty solution)",
       "from": "universal primary education",
       "verb": "is a",
       "to": "poverty solution",
-      "description": "'universal primary education' is one of the compared poverty solutions."
+      "description": "'universal primary education' is one of the compared poverty solutions.",
+      "translations": {
+        "de": {
+          "name": "allgemeine Grundschulbildung (Lösung gegen Armut)",
+          "description": "„allgemeine Grundschulbildung“ ist eine der verglichenen Lösungen gegen Armut."
+        },
+        "it": {
+          "name": "istruzione primaria universale (soluzione alla povertà)",
+          "description": "«istruzione primaria universale» è una delle soluzioni alla povertà confrontate."
+        },
+        "fr": {
+          "name": "enseignement primaire universel (solution à la pauvreté)",
+          "description": "« enseignement primaire universel » est l'une des solutions à la pauvreté comparées."
+        },
+        "es": {
+          "name": "educación primaria universal (solución a la pobreza)",
+          "description": "«educación primaria universal» es una de las soluciones a la pobreza comparadas."
+        },
+        "zh": {
+          "name": "普及初等教育（贫困解决方案）",
+          "description": "“普及初等教育”是所比较的贫困解决方案之一。"
+        },
+        "ar": {
+          "name": "تعميم التعليم الابتدائي (حل الفقر)",
+          "description": "«تعميم التعليم الابتدائي» هو أحد حلول الفقر المقارنة."
+        }
+      }
     },
     {
       "name": "early childhood",
       "from": "childhood",
       "verb": "kind of",
-      "to": "early"
+      "to": "early",
+      "translations": {
+        "de": {
+          "name": "frühe Kindheit"
+        },
+        "it": {
+          "name": "prima infanzia"
+        },
+        "fr": {
+          "name": "petite enfance"
+        },
+        "es": {
+          "name": "primera infancia"
+        },
+        "zh": {
+          "name": "儿童早期"
+        },
+        "ar": {
+          "name": "طفولة مبكرة"
+        }
+      }
     },
     {
       "name": "early childhood programs",
       "from": "programs",
       "verb": "of",
       "to": "early childhood",
-      "description": "nutrition, care and stimulation in the first years, when the brain develops"
+      "description": "nutrition, care and stimulation in the first years, when the brain develops",
+      "translations": {
+        "de": {
+          "name": "frühkindliche Programme",
+          "description": "Ernährung, Betreuung und Förderung in den ersten Lebensjahren, wenn sich das Gehirn entwickelt"
+        },
+        "it": {
+          "name": "programmi per la prima infanzia",
+          "description": "nutrizione, cura e stimolazione nei primi anni, quando il cervello si sviluppa"
+        },
+        "fr": {
+          "name": "programmes pour la petite enfance",
+          "description": "nutrition, soins et stimulation pendant les premières années, lorsque le cerveau se développe"
+        },
+        "es": {
+          "name": "programas de primera infancia",
+          "description": "nutrición, cuidado y estimulación en los primeros años, cuando se desarrolla el cerebro"
+        },
+        "zh": {
+          "name": "儿童早期计划",
+          "description": "在大脑发育的最初几年提供营养、照护和启蒙刺激"
+        },
+        "ar": {
+          "name": "برامج الطفولة المبكرة",
+          "description": "التغذية والرعاية والتحفيز في السنوات الأولى، حين يتطور الدماغ"
+        }
+      }
     },
     {
       "name": "early childhood programs (poverty solution)",
       "from": "early childhood programs",
       "verb": "is a",
       "to": "poverty solution",
-      "description": "'early childhood programs' is one of the compared poverty solutions."
+      "description": "'early childhood programs' is one of the compared poverty solutions.",
+      "translations": {
+        "de": {
+          "name": "frühkindliche Programme (Lösung gegen Armut)",
+          "description": "„frühkindliche Programme“ ist eine der verglichenen Lösungen gegen Armut."
+        },
+        "it": {
+          "name": "programmi per la prima infanzia (soluzione alla povertà)",
+          "description": "«programmi per la prima infanzia» è una delle soluzioni alla povertà confrontate."
+        },
+        "fr": {
+          "name": "programmes pour la petite enfance (solution à la pauvreté)",
+          "description": "« programmes pour la petite enfance » est l'une des solutions à la pauvreté comparées."
+        },
+        "es": {
+          "name": "programas de primera infancia (solución a la pobreza)",
+          "description": "«programas de primera infancia» es una de las soluciones a la pobreza comparadas."
+        },
+        "zh": {
+          "name": "儿童早期计划（贫困解决方案）",
+          "description": "“儿童早期计划”是所比较的贫困解决方案之一。"
+        },
+        "ar": {
+          "name": "برامج الطفولة المبكرة (حل الفقر)",
+          "description": "«برامج الطفولة المبكرة» هو أحد حلول الفقر المقارنة."
+        }
+      }
     },
     {
       "from": "mother",
@@ -514,144 +1622,672 @@
       "from": "health",
       "verb": "of",
       "to": "mother and child",
-      "description": "care before, during and after birth"
+      "description": "care before, during and after birth",
+      "translations": {
+        "de": {
+          "name": "Mutter-Kind-Gesundheit",
+          "description": "Versorgung vor, während und nach der Geburt"
+        },
+        "it": {
+          "name": "salute materno-infantile",
+          "description": "assistenza prima, durante e dopo il parto"
+        },
+        "fr": {
+          "name": "santé maternelle et infantile",
+          "description": "soins avant, pendant et après la naissance"
+        },
+        "es": {
+          "name": "salud materno-infantil",
+          "description": "atención antes, durante y después del parto"
+        },
+        "zh": {
+          "name": "妇幼健康",
+          "description": "产前、产时和产后的护理"
+        },
+        "ar": {
+          "name": "صحة الأم والطفل",
+          "description": "الرعاية قبل الولادة وأثناءها وبعدها"
+        }
+      }
     },
     {
       "name": "maternal and child health (poverty solution)",
       "from": "maternal and child health",
       "verb": "is a",
       "to": "poverty solution",
-      "description": "'maternal and child health' is one of the compared poverty solutions."
+      "description": "'maternal and child health' is one of the compared poverty solutions.",
+      "translations": {
+        "de": {
+          "name": "Mutter-Kind-Gesundheit (Lösung gegen Armut)",
+          "description": "„Mutter-Kind-Gesundheit“ ist eine der verglichenen Lösungen gegen Armut."
+        },
+        "it": {
+          "name": "salute materno-infantile (soluzione alla povertà)",
+          "description": "«salute materno-infantile» è una delle soluzioni alla povertà confrontate."
+        },
+        "fr": {
+          "name": "santé maternelle et infantile (solution à la pauvreté)",
+          "description": "« santé maternelle et infantile » est l'une des solutions à la pauvreté comparées."
+        },
+        "es": {
+          "name": "salud materno-infantil (solución a la pobreza)",
+          "description": "«salud materno-infantil» es una de las soluciones a la pobreza comparadas."
+        },
+        "zh": {
+          "name": "妇幼健康（贫困解决方案）",
+          "description": "“妇幼健康”是所比较的贫困解决方案之一。"
+        },
+        "ar": {
+          "name": "صحة الأم والطفل (حل الفقر)",
+          "description": "«صحة الأم والطفل» هو أحد حلول الفقر المقارنة."
+        }
+      }
     },
     {
       "name": "vaccination (poverty solution)",
       "from": "vaccination",
       "verb": "is a",
       "to": "poverty solution",
-      "description": "'vaccination' is one of the compared poverty solutions."
+      "description": "'vaccination' is one of the compared poverty solutions.",
+      "translations": {
+        "de": {
+          "name": "Impfung (Lösung gegen Armut)",
+          "description": "„Impfung“ ist eine der verglichenen Lösungen gegen Armut."
+        },
+        "it": {
+          "name": "vaccinazione (soluzione alla povertà)",
+          "description": "«vaccinazione» è una delle soluzioni alla povertà confrontate."
+        },
+        "fr": {
+          "name": "vaccination (solution à la pauvreté)",
+          "description": "« vaccination » est l'une des solutions à la pauvreté comparées."
+        },
+        "es": {
+          "name": "vacunación (solución a la pobreza)",
+          "description": "«vacunación» es una de las soluciones a la pobreza comparadas."
+        },
+        "zh": {
+          "name": "疫苗接种（贫困解决方案）",
+          "description": "“疫苗接种”是所比较的贫困解决方案之一。"
+        },
+        "ar": {
+          "name": "تطعيم (حل الفقر)",
+          "description": "«تطعيم» هو أحد حلول الفقر المقارنة."
+        }
+      }
     },
     {
       "name": "clean water",
       "from": "water",
       "verb": "kind of",
       "to": "clean",
-      "description": "safe drinking water for every household"
+      "description": "safe drinking water for every household",
+      "translations": {
+        "de": {
+          "name": "sauberes Wasser",
+          "description": "sicheres Trinkwasser für jeden Haushalt"
+        },
+        "it": {
+          "name": "acqua pulita",
+          "description": "acqua potabile sicura per ogni famiglia"
+        },
+        "fr": {
+          "name": "eau propre",
+          "description": "eau potable sûre pour chaque ménage"
+        },
+        "es": {
+          "name": "agua limpia",
+          "description": "agua potable segura para cada hogar"
+        },
+        "zh": {
+          "name": "清洁水",
+          "description": "为每个家庭提供安全的饮用水"
+        },
+        "ar": {
+          "name": "مياه نظيفة",
+          "description": "مياه شرب مأمونة لكل أسرة"
+        }
+      }
     },
     {
       "name": "clean water (poverty solution)",
       "from": "clean water",
       "verb": "is a",
       "to": "poverty solution",
-      "description": "'clean water' is one of the compared poverty solutions."
+      "description": "'clean water' is one of the compared poverty solutions.",
+      "translations": {
+        "de": {
+          "name": "sauberes Wasser (Lösung gegen Armut)",
+          "description": "„sauberes Wasser“ ist eine der verglichenen Lösungen gegen Armut."
+        },
+        "it": {
+          "name": "acqua pulita (soluzione alla povertà)",
+          "description": "«acqua pulita» è una delle soluzioni alla povertà confrontate."
+        },
+        "fr": {
+          "name": "eau propre (solution à la pauvreté)",
+          "description": "« eau propre » est l'une des solutions à la pauvreté comparées."
+        },
+        "es": {
+          "name": "agua limpia (solución a la pobreza)",
+          "description": "«agua limpia» es una de las soluciones a la pobreza comparadas."
+        },
+        "zh": {
+          "name": "清洁水（贫困解决方案）",
+          "description": "“清洁水”是所比较的贫困解决方案之一。"
+        },
+        "ar": {
+          "name": "مياه نظيفة (حل الفقر)",
+          "description": "«مياه نظيفة» هو أحد حلول الفقر المقارنة."
+        }
+      }
     },
     {
       "name": "sanitation (poverty solution)",
       "from": "sanitation",
       "verb": "is a",
       "to": "poverty solution",
-      "description": "'sanitation' is one of the compared poverty solutions."
+      "description": "'sanitation' is one of the compared poverty solutions.",
+      "translations": {
+        "de": {
+          "name": "Sanitärversorgung (Lösung gegen Armut)",
+          "description": "„Sanitärversorgung“ ist eine der verglichenen Lösungen gegen Armut."
+        },
+        "it": {
+          "name": "servizi igienico-sanitari (soluzione alla povertà)",
+          "description": "«servizi igienico-sanitari» è una delle soluzioni alla povertà confrontate."
+        },
+        "fr": {
+          "name": "assainissement (solution à la pauvreté)",
+          "description": "« assainissement » est l'une des solutions à la pauvreté comparées."
+        },
+        "es": {
+          "name": "saneamiento (solución a la pobreza)",
+          "description": "«saneamiento» es una de las soluciones a la pobreza comparadas."
+        },
+        "zh": {
+          "name": "卫生设施（贫困解决方案）",
+          "description": "“卫生设施”是所比较的贫困解决方案之一。"
+        },
+        "ar": {
+          "name": "صرف صحي (حل الفقر)",
+          "description": "«صرف صحي» هو أحد حلول الفقر المقارنة."
+        }
+      }
     },
     {
       "name": "nutrition programs",
       "from": "programs",
       "verb": "of",
       "to": "nutrition",
-      "description": "school meals and supplements against hunger and stunting"
+      "description": "school meals and supplements against hunger and stunting",
+      "translations": {
+        "de": {
+          "name": "Ernährungsprogramme",
+          "description": "Schulmahlzeiten und Nahrungsergänzungen gegen Hunger und Wachstumsverzögerung"
+        },
+        "it": {
+          "name": "programmi nutrizionali",
+          "description": "pasti scolastici e integratori contro la fame e l'arresto della crescita"
+        },
+        "fr": {
+          "name": "programmes nutritionnels",
+          "description": "repas scolaires et compléments alimentaires contre la faim et le retard de croissance"
+        },
+        "es": {
+          "name": "programas de nutrición",
+          "description": "comidas escolares y suplementos contra el hambre y el retraso del crecimiento"
+        },
+        "zh": {
+          "name": "营养计划",
+          "description": "用于对抗饥饿和发育迟缓的学校供餐和营养补充剂"
+        },
+        "ar": {
+          "name": "برامج التغذية",
+          "description": "وجبات مدرسية ومكملات غذائية لمكافحة الجوع والتقزم"
+        }
+      }
     },
     {
       "name": "nutrition programs (poverty solution)",
       "from": "nutrition programs",
       "verb": "is a",
       "to": "poverty solution",
-      "description": "'nutrition programs' is one of the compared poverty solutions."
+      "description": "'nutrition programs' is one of the compared poverty solutions.",
+      "translations": {
+        "de": {
+          "name": "Ernährungsprogramme (Lösung gegen Armut)",
+          "description": "„Ernährungsprogramme“ ist eine der verglichenen Lösungen gegen Armut."
+        },
+        "it": {
+          "name": "programmi nutrizionali (soluzione alla povertà)",
+          "description": "«programmi nutrizionali» è una delle soluzioni alla povertà confrontate."
+        },
+        "fr": {
+          "name": "programmes nutritionnels (solution à la pauvreté)",
+          "description": "« programmes nutritionnels » est l'une des solutions à la pauvreté comparées."
+        },
+        "es": {
+          "name": "programas de nutrición (solución a la pobreza)",
+          "description": "«programas de nutrición» es una de las soluciones a la pobreza comparadas."
+        },
+        "zh": {
+          "name": "营养计划（贫困解决方案）",
+          "description": "“营养计划”是所比较的贫困解决方案之一。"
+        },
+        "ar": {
+          "name": "برامج التغذية (حل الفقر)",
+          "description": "«برامج التغذية» هو أحد حلول الفقر المقارنة."
+        }
+      }
     },
     {
       "name": "cash transfers",
       "from": "transfers",
       "verb": "of",
-      "to": "cash"
+      "to": "cash",
+      "translations": {
+        "de": {
+          "name": "Geldtransfers"
+        },
+        "it": {
+          "name": "trasferimenti monetari"
+        },
+        "fr": {
+          "name": "transferts monétaires"
+        },
+        "es": {
+          "name": "transferencias monetarias"
+        },
+        "zh": {
+          "name": "现金转移支付"
+        },
+        "ar": {
+          "name": "تحويلات نقدية"
+        }
+      }
     },
     {
       "name": "unconditional cash transfers",
       "from": "cash transfers",
       "verb": "kind of",
       "to": "unconditional",
-      "description": "money given to poor households without conditions"
+      "description": "money given to poor households without conditions",
+      "translations": {
+        "de": {
+          "name": "bedingungslose Geldtransfers",
+          "description": "Geld, das armen Haushalten ohne Bedingungen gegeben wird"
+        },
+        "it": {
+          "name": "trasferimenti monetari incondizionati",
+          "description": "denaro dato alle famiglie povere senza condizioni"
+        },
+        "fr": {
+          "name": "transferts monétaires inconditionnels",
+          "description": "argent versé aux ménages pauvres sans conditions"
+        },
+        "es": {
+          "name": "transferencias monetarias incondicionales",
+          "description": "dinero entregado a los hogares pobres sin condiciones"
+        },
+        "zh": {
+          "name": "无条件现金转移支付",
+          "description": "无条件发放给贫困家庭的钱"
+        },
+        "ar": {
+          "name": "تحويلات نقدية غير مشروطة",
+          "description": "أموال تُعطى للأسر الفقيرة دون شروط"
+        }
+      }
     },
     {
       "name": "unconditional cash transfers (poverty solution)",
       "from": "unconditional cash transfers",
       "verb": "is a",
       "to": "poverty solution",
-      "description": "'unconditional cash transfers' is one of the compared poverty solutions."
+      "description": "'unconditional cash transfers' is one of the compared poverty solutions.",
+      "translations": {
+        "de": {
+          "name": "bedingungslose Geldtransfers (Lösung gegen Armut)",
+          "description": "„bedingungslose Geldtransfers“ ist eine der verglichenen Lösungen gegen Armut."
+        },
+        "it": {
+          "name": "trasferimenti monetari incondizionati (soluzione alla povertà)",
+          "description": "«trasferimenti monetari incondizionati» è una delle soluzioni alla povertà confrontate."
+        },
+        "fr": {
+          "name": "transferts monétaires inconditionnels (solution à la pauvreté)",
+          "description": "« transferts monétaires inconditionnels » est l'une des solutions à la pauvreté comparées."
+        },
+        "es": {
+          "name": "transferencias monetarias incondicionales (solución a la pobreza)",
+          "description": "«transferencias monetarias incondicionales» es una de las soluciones a la pobreza comparadas."
+        },
+        "zh": {
+          "name": "无条件现金转移支付（贫困解决方案）",
+          "description": "“无条件现金转移支付”是所比较的贫困解决方案之一。"
+        },
+        "ar": {
+          "name": "تحويلات نقدية غير مشروطة (حل الفقر)",
+          "description": "«تحويلات نقدية غير مشروطة» هو أحد حلول الفقر المقارنة."
+        }
+      }
     },
     {
       "name": "conditional cash transfers",
       "from": "cash transfers",
       "verb": "kind of",
       "to": "conditional",
-      "description": "money given to poor households if the children go to school and to the doctor"
+      "description": "money given to poor households if the children go to school and to the doctor",
+      "translations": {
+        "de": {
+          "name": "bedingte Geldtransfers",
+          "description": "Geld, das armen Haushalten gegeben wird, wenn die Kinder zur Schule und zum Arzt gehen"
+        },
+        "it": {
+          "name": "trasferimenti monetari condizionati",
+          "description": "denaro dato alle famiglie povere se i figli vanno a scuola e dal medico"
+        },
+        "fr": {
+          "name": "transferts monétaires conditionnels",
+          "description": "argent versé aux ménages pauvres si les enfants vont à l'école et chez le médecin"
+        },
+        "es": {
+          "name": "transferencias monetarias condicionadas",
+          "description": "dinero entregado a los hogares pobres si los hijos van a la escuela y al médico"
+        },
+        "zh": {
+          "name": "有条件现金转移支付",
+          "description": "在孩子上学和看医生的条件下发放给贫困家庭的钱"
+        },
+        "ar": {
+          "name": "تحويلات نقدية مشروطة",
+          "description": "أموال تُعطى للأسر الفقيرة إذا ذهب الأطفال إلى المدرسة وإلى الطبيب"
+        }
+      }
     },
     {
       "name": "conditional cash transfers (poverty solution)",
       "from": "conditional cash transfers",
       "verb": "is a",
       "to": "poverty solution",
-      "description": "'conditional cash transfers' is one of the compared poverty solutions."
+      "description": "'conditional cash transfers' is one of the compared poverty solutions.",
+      "translations": {
+        "de": {
+          "name": "bedingte Geldtransfers (Lösung gegen Armut)",
+          "description": "„bedingte Geldtransfers“ ist eine der verglichenen Lösungen gegen Armut."
+        },
+        "it": {
+          "name": "trasferimenti monetari condizionati (soluzione alla povertà)",
+          "description": "«trasferimenti monetari condizionati» è una delle soluzioni alla povertà confrontate."
+        },
+        "fr": {
+          "name": "transferts monétaires conditionnels (solution à la pauvreté)",
+          "description": "« transferts monétaires conditionnels » est l'une des solutions à la pauvreté comparées."
+        },
+        "es": {
+          "name": "transferencias monetarias condicionadas (solución a la pobreza)",
+          "description": "«transferencias monetarias condicionadas» es una de las soluciones a la pobreza comparadas."
+        },
+        "zh": {
+          "name": "有条件现金转移支付（贫困解决方案）",
+          "description": "“有条件现金转移支付”是所比较的贫困解决方案之一。"
+        },
+        "ar": {
+          "name": "تحويلات نقدية مشروطة (حل الفقر)",
+          "description": "«تحويلات نقدية مشروطة» هو أحد حلول الفقر المقارنة."
+        }
+      }
     },
     {
       "name": "graduation programs",
       "from": "programs",
       "verb": "of",
       "to": "graduation",
-      "description": "an asset, training and coaching for a household until it can stand alone"
+      "description": "an asset, training and coaching for a household until it can stand alone",
+      "translations": {
+        "de": {
+          "name": "Graduierungsprogramme",
+          "description": "ein Vermögenswert, Ausbildung und Coaching für einen Haushalt, bis er auf eigenen Beinen stehen kann"
+        },
+        "it": {
+          "name": "programmi di graduazione",
+          "description": "un bene, formazione e accompagnamento per una famiglia finché non è in grado di farcela da sola"
+        },
+        "fr": {
+          "name": "programmes de graduation",
+          "description": "un actif, une formation et un accompagnement pour un ménage jusqu'à ce qu'il puisse se débrouiller seul"
+        },
+        "es": {
+          "name": "programas de graduación",
+          "description": "un activo, formación y acompañamiento para un hogar hasta que pueda valerse por sí mismo"
+        },
+        "zh": {
+          "name": "脱贫毕业计划",
+          "description": "为一个家庭提供一项资产、培训和辅导，直到其能够自立"
+        },
+        "ar": {
+          "name": "برامج التخرج",
+          "description": "أصل وتدريب وتوجيه لأسرة حتى تتمكن من الاعتماد على نفسها"
+        }
+      }
     },
     {
       "name": "graduation programs (poverty solution)",
       "from": "graduation programs",
       "verb": "is a",
       "to": "poverty solution",
-      "description": "'graduation programs' is one of the compared poverty solutions."
+      "description": "'graduation programs' is one of the compared poverty solutions.",
+      "translations": {
+        "de": {
+          "name": "Graduierungsprogramme (Lösung gegen Armut)",
+          "description": "„Graduierungsprogramme“ ist eine der verglichenen Lösungen gegen Armut."
+        },
+        "it": {
+          "name": "programmi di graduazione (soluzione alla povertà)",
+          "description": "«programmi di graduazione» è una delle soluzioni alla povertà confrontate."
+        },
+        "fr": {
+          "name": "programmes de graduation (solution à la pauvreté)",
+          "description": "« programmes de graduation » est l'une des solutions à la pauvreté comparées."
+        },
+        "es": {
+          "name": "programas de graduación (solución a la pobreza)",
+          "description": "«programas de graduación» es una de las soluciones a la pobreza comparadas."
+        },
+        "zh": {
+          "name": "脱贫毕业计划（贫困解决方案）",
+          "description": "“脱贫毕业计划”是所比较的贫困解决方案之一。"
+        },
+        "ar": {
+          "name": "برامج التخرج (حل الفقر)",
+          "description": "«برامج التخرج» هو أحد حلول الفقر المقارنة."
+        }
+      }
     },
     {
       "name": "tax credit",
       "from": "credit",
       "verb": "of",
-      "to": "tax"
+      "to": "tax",
+      "translations": {
+        "de": {
+          "name": "Steuergutschrift"
+        },
+        "it": {
+          "name": "credito d'imposta"
+        },
+        "fr": {
+          "name": "crédit d'impôt"
+        },
+        "es": {
+          "name": "crédito fiscal"
+        },
+        "zh": {
+          "name": "税收抵免"
+        },
+        "ar": {
+          "name": "ائتمان ضريبي"
+        }
+      }
     },
     {
       "name": "earned income",
       "from": "income",
       "verb": "kind of",
-      "to": "earned"
+      "to": "earned",
+      "translations": {
+        "de": {
+          "name": "Erwerbseinkommen"
+        },
+        "it": {
+          "name": "reddito da lavoro"
+        },
+        "fr": {
+          "name": "revenu du travail"
+        },
+        "es": {
+          "name": "ingresos del trabajo"
+        },
+        "zh": {
+          "name": "劳动所得"
+        },
+        "ar": {
+          "name": "دخل مكتسب"
+        }
+      }
     },
     {
       "name": "earned income tax credit",
       "from": "tax credit",
       "verb": "on",
       "to": "earned income",
-      "description": "a tax credit that tops up the low wage of working households"
+      "description": "a tax credit that tops up the low wage of working households",
+      "translations": {
+        "de": {
+          "name": "Steuergutschrift auf Erwerbseinkommen",
+          "description": "eine Steuergutschrift, die den niedrigen Lohn erwerbstätiger Haushalte aufstockt"
+        },
+        "it": {
+          "name": "credito d'imposta sul reddito da lavoro",
+          "description": "un credito d'imposta che integra il basso salario delle famiglie che lavorano"
+        },
+        "fr": {
+          "name": "crédit d'impôt sur le revenu du travail",
+          "description": "un crédit d'impôt qui complète le bas salaire des ménages qui travaillent"
+        },
+        "es": {
+          "name": "crédito fiscal por ingresos del trabajo",
+          "description": "un crédito fiscal que complementa el bajo salario de los hogares que trabajan"
+        },
+        "zh": {
+          "name": "劳动所得税收抵免",
+          "description": "一种为有工作的家庭补足低工资的税收抵免"
+        },
+        "ar": {
+          "name": "ائتمان ضريبي على الدخل المكتسب",
+          "description": "ائتمان ضريبي يكمّل الأجر المنخفض للأسر العاملة"
+        }
+      }
     },
     {
       "name": "earned income tax credit (poverty solution)",
       "from": "earned income tax credit",
       "verb": "is a",
       "to": "poverty solution",
-      "description": "'earned income tax credit' is one of the compared poverty solutions."
+      "description": "'earned income tax credit' is one of the compared poverty solutions.",
+      "translations": {
+        "de": {
+          "name": "Steuergutschrift auf Erwerbseinkommen (Lösung gegen Armut)",
+          "description": "„Steuergutschrift auf Erwerbseinkommen“ ist eine der verglichenen Lösungen gegen Armut."
+        },
+        "it": {
+          "name": "credito d'imposta sul reddito da lavoro (soluzione alla povertà)",
+          "description": "«credito d'imposta sul reddito da lavoro» è una delle soluzioni alla povertà confrontate."
+        },
+        "fr": {
+          "name": "crédit d'impôt sur le revenu du travail (solution à la pauvreté)",
+          "description": "« crédit d'impôt sur le revenu du travail » est l'une des solutions à la pauvreté comparées."
+        },
+        "es": {
+          "name": "crédito fiscal por ingresos del trabajo (solución a la pobreza)",
+          "description": "«crédito fiscal por ingresos del trabajo» es una de las soluciones a la pobreza comparadas."
+        },
+        "zh": {
+          "name": "劳动所得税收抵免（贫困解决方案）",
+          "description": "“劳动所得税收抵免”是所比较的贫困解决方案之一。"
+        },
+        "ar": {
+          "name": "ائتمان ضريبي على الدخل المكتسب (حل الفقر)",
+          "description": "«ائتمان ضريبي على الدخل المكتسب» هو أحد حلول الفقر المقارنة."
+        }
+      }
     },
     {
       "name": "child benefits",
       "from": "benefits",
       "verb": "of",
       "to": "child",
-      "description": "a monthly payment per child to every family"
+      "description": "a monthly payment per child to every family",
+      "translations": {
+        "de": {
+          "name": "Kindergeld",
+          "description": "eine monatliche Zahlung pro Kind an jede Familie"
+        },
+        "it": {
+          "name": "assegni per i figli",
+          "description": "un pagamento mensile per figlio a ogni famiglia"
+        },
+        "fr": {
+          "name": "prestations pour enfants",
+          "description": "un versement mensuel par enfant à chaque famille"
+        },
+        "es": {
+          "name": "prestaciones por hijo",
+          "description": "un pago mensual por hijo a cada familia"
+        },
+        "zh": {
+          "name": "儿童津贴",
+          "description": "按每个孩子每月向每个家庭支付的款项"
+        },
+        "ar": {
+          "name": "إعانات الأطفال",
+          "description": "دفعة شهرية عن كل طفل لكل أسرة"
+        }
+      }
     },
     {
       "name": "child benefits (poverty solution)",
       "from": "child benefits",
       "verb": "is a",
       "to": "poverty solution",
-      "description": "'child benefits' is one of the compared poverty solutions."
+      "description": "'child benefits' is one of the compared poverty solutions.",
+      "translations": {
+        "de": {
+          "name": "Kindergeld (Lösung gegen Armut)",
+          "description": "„Kindergeld“ ist eine der verglichenen Lösungen gegen Armut."
+        },
+        "it": {
+          "name": "assegni per i figli (soluzione alla povertà)",
+          "description": "«assegni per i figli» è una delle soluzioni alla povertà confrontate."
+        },
+        "fr": {
+          "name": "prestations pour enfants (solution à la pauvreté)",
+          "description": "« prestations pour enfants » est l'une des solutions à la pauvreté comparées."
+        },
+        "es": {
+          "name": "prestaciones por hijo (solución a la pobreza)",
+          "description": "«prestaciones por hijo» es una de las soluciones a la pobreza comparadas."
+        },
+        "zh": {
+          "name": "儿童津贴（贫困解决方案）",
+          "description": "“儿童津贴”是所比较的贫困解决方案之一。"
+        },
+        "ar": {
+          "name": "إعانات الأطفال (حل الفقر)",
+          "description": "«إعانات الأطفال» هو أحد حلول الفقر المقارنة."
+        }
+      }
     },
     {
       "name": "basic income",
@@ -664,42 +2300,198 @@
       "from": "basic income",
       "verb": "kind of",
       "to": "universal",
-      "description": "a regular payment to every citizen without conditions, the basic income of problem_wealth_concentration.json applied to poverty; includes the negative income tax"
+      "description": "a regular payment to every citizen without conditions, the basic income of problem_wealth_concentration.json applied to poverty; includes the negative income tax",
+      "translations": {
+        "de": {
+          "name": "bedingungsloses Grundeinkommen",
+          "description": "eine regelmäßige Zahlung an jeden Bürger ohne Bedingungen, das Grundeinkommen von problem_wealth_concentration.json angewandt auf die Armut; umfasst die negative Einkommensteuer"
+        },
+        "it": {
+          "name": "reddito di base universale",
+          "description": "un pagamento regolare a ogni cittadino senza condizioni, il reddito di base di problem_wealth_concentration.json applicato alla povertà; include l'imposta negativa sul reddito"
+        },
+        "fr": {
+          "name": "revenu de base universel",
+          "description": "un versement régulier à chaque citoyen sans conditions, le revenu de base de problem_wealth_concentration.json appliqué à la pauvreté ; inclut l'impôt négatif sur le revenu"
+        },
+        "es": {
+          "name": "renta básica universal",
+          "description": "un pago regular a cada ciudadano sin condiciones, la renta básica de problem_wealth_concentration.json aplicada a la pobreza; incluye el impuesto negativo sobre la renta"
+        },
+        "zh": {
+          "name": "全民基本收入",
+          "description": "无条件定期向每位公民支付的款项，即 problem_wealth_concentration.json 中的基本收入应用于贫困；包括负所得税"
+        },
+        "ar": {
+          "name": "دخل أساسي شامل",
+          "description": "دفعة منتظمة لكل مواطن دون شروط، وهي الدخل الأساسي الوارد في problem_wealth_concentration.json مطبقًا على الفقر؛ وتشمل ضريبة الدخل السلبية"
+        }
+      }
     },
     {
       "name": "universal basic income (poverty solution)",
       "from": "universal basic income",
       "verb": "is a",
       "to": "poverty solution",
-      "description": "'universal basic income' is one of the compared poverty solutions."
+      "description": "'universal basic income' is one of the compared poverty solutions.",
+      "translations": {
+        "de": {
+          "name": "bedingungsloses Grundeinkommen (Lösung gegen Armut)",
+          "description": "„bedingungsloses Grundeinkommen“ ist eine der verglichenen Lösungen gegen Armut."
+        },
+        "it": {
+          "name": "reddito di base universale (soluzione alla povertà)",
+          "description": "«reddito di base universale» è una delle soluzioni alla povertà confrontate."
+        },
+        "fr": {
+          "name": "revenu de base universel (solution à la pauvreté)",
+          "description": "« revenu de base universel » est l'une des solutions à la pauvreté comparées."
+        },
+        "es": {
+          "name": "renta básica universal (solución a la pobreza)",
+          "description": "«renta básica universal» es una de las soluciones a la pobreza comparadas."
+        },
+        "zh": {
+          "name": "全民基本收入（贫困解决方案）",
+          "description": "“全民基本收入”是所比较的贫困解决方案之一。"
+        },
+        "ar": {
+          "name": "دخل أساسي شامل (حل الفقر)",
+          "description": "«دخل أساسي شامل» هو أحد حلول الفقر المقارنة."
+        }
+      }
     },
     {
       "name": "pension coverage",
       "from": "coverage",
       "verb": "of",
       "to": "pension",
-      "description": "an old age pension for everybody, including those who worked informally"
+      "description": "an old age pension for everybody, including those who worked informally",
+      "translations": {
+        "de": {
+          "name": "Rentenabdeckung",
+          "description": "eine Altersrente für alle, auch für diejenigen, die informell gearbeitet haben"
+        },
+        "it": {
+          "name": "copertura pensionistica",
+          "description": "una pensione di vecchiaia per tutti, compresi coloro che hanno lavorato in modo informale"
+        },
+        "fr": {
+          "name": "couverture des pensions",
+          "description": "une pension de vieillesse pour tous, y compris pour ceux qui ont travaillé de manière informelle"
+        },
+        "es": {
+          "name": "cobertura de pensiones",
+          "description": "una pensión de vejez para todos, incluidos quienes trabajaron de manera informal"
+        },
+        "zh": {
+          "name": "养老金覆盖",
+          "description": "人人享有的养老金，包括曾从事非正规工作的人"
+        },
+        "ar": {
+          "name": "تغطية المعاشات التقاعدية",
+          "description": "معاش شيخوخة للجميع، بمن فيهم من عملوا بشكل غير رسمي"
+        }
+      }
     },
     {
       "name": "pension coverage (poverty solution)",
       "from": "pension coverage",
       "verb": "is a",
       "to": "poverty solution",
-      "description": "'pension coverage' is one of the compared poverty solutions."
+      "description": "'pension coverage' is one of the compared poverty solutions.",
+      "translations": {
+        "de": {
+          "name": "Rentenabdeckung (Lösung gegen Armut)",
+          "description": "„Rentenabdeckung“ ist eine der verglichenen Lösungen gegen Armut."
+        },
+        "it": {
+          "name": "copertura pensionistica (soluzione alla povertà)",
+          "description": "«copertura pensionistica» è una delle soluzioni alla povertà confrontate."
+        },
+        "fr": {
+          "name": "couverture des pensions (solution à la pauvreté)",
+          "description": "« couverture des pensions » est l'une des solutions à la pauvreté comparées."
+        },
+        "es": {
+          "name": "cobertura de pensiones (solución a la pobreza)",
+          "description": "«cobertura de pensiones» es una de las soluciones a la pobreza comparadas."
+        },
+        "zh": {
+          "name": "养老金覆盖（贫困解决方案）",
+          "description": "“养老金覆盖”是所比较的贫困解决方案之一。"
+        },
+        "ar": {
+          "name": "تغطية المعاشات التقاعدية (حل الفقر)",
+          "description": "«تغطية المعاشات التقاعدية» هو أحد حلول الفقر المقارنة."
+        }
+      }
     },
     {
       "name": "health insurance",
       "from": "insurance",
       "verb": "of",
       "to": "health",
-      "description": "insurance that pays the treatment, so that a disease does not ruin the household"
+      "description": "insurance that pays the treatment, so that a disease does not ruin the household",
+      "translations": {
+        "de": {
+          "name": "Krankenversicherung",
+          "description": "Versicherung, die die Behandlung bezahlt, damit eine Krankheit den Haushalt nicht ruiniert"
+        },
+        "it": {
+          "name": "assicurazione sanitaria",
+          "description": "assicurazione che paga le cure, affinché una malattia non rovini la famiglia"
+        },
+        "fr": {
+          "name": "assurance maladie",
+          "description": "assurance qui paie le traitement, afin qu'une maladie ne ruine pas le ménage"
+        },
+        "es": {
+          "name": "seguro de salud",
+          "description": "seguro que paga el tratamiento, para que una enfermedad no arruine al hogar"
+        },
+        "zh": {
+          "name": "医疗保险",
+          "description": "支付治疗费用的保险，使疾病不会拖垮家庭"
+        },
+        "ar": {
+          "name": "تأمين صحي",
+          "description": "تأمين يدفع تكاليف العلاج، حتى لا يُفقر المرضُ الأسرة"
+        }
+      }
     },
     {
       "name": "health insurance (poverty solution)",
       "from": "health insurance",
       "verb": "is a",
       "to": "poverty solution",
-      "description": "'health insurance' is one of the compared poverty solutions."
+      "description": "'health insurance' is one of the compared poverty solutions.",
+      "translations": {
+        "de": {
+          "name": "Krankenversicherung (Lösung gegen Armut)",
+          "description": "„Krankenversicherung“ ist eine der verglichenen Lösungen gegen Armut."
+        },
+        "it": {
+          "name": "assicurazione sanitaria (soluzione alla povertà)",
+          "description": "«assicurazione sanitaria» è una delle soluzioni alla povertà confrontate."
+        },
+        "fr": {
+          "name": "assurance maladie (solution à la pauvreté)",
+          "description": "« assurance maladie » est l'une des solutions à la pauvreté comparées."
+        },
+        "es": {
+          "name": "seguro de salud (solución a la pobreza)",
+          "description": "«seguro de salud» es una de las soluciones a la pobreza comparadas."
+        },
+        "zh": {
+          "name": "医疗保险（贫困解决方案）",
+          "description": "“医疗保险”是所比较的贫困解决方案之一。"
+        },
+        "ar": {
+          "name": "تأمين صحي (حل الفقر)",
+          "description": "«تأمين صحي» هو أحد حلول الفقر المقارنة."
+        }
+      }
     },
     {
       "name": "safety nets",
@@ -718,104 +2510,488 @@
       "from": "social safety nets",
       "verb": "is a",
       "to": "poverty solution",
-      "description": "'social safety nets' is one of the compared poverty solutions."
+      "description": "'social safety nets' is one of the compared poverty solutions.",
+      "translations": {
+        "de": {
+          "name": "soziale Sicherheitsnetze (Lösung gegen Armut)",
+          "description": "„soziale Sicherheitsnetze“ ist eine der verglichenen Lösungen gegen Armut."
+        },
+        "it": {
+          "name": "reti di sicurezza sociale (soluzione alla povertà)",
+          "description": "«reti di sicurezza sociale» è una delle soluzioni alla povertà confrontate."
+        },
+        "fr": {
+          "name": "filets de sécurité sociale (solution à la pauvreté)",
+          "description": "« filets de sécurité sociale » est l'une des solutions à la pauvreté comparées."
+        },
+        "es": {
+          "name": "redes de seguridad social (solución a la pobreza)",
+          "description": "«redes de seguridad social» es una de las soluciones a la pobreza comparadas."
+        },
+        "zh": {
+          "name": "社会安全网（贫困解决方案）",
+          "description": "“社会安全网”是所比较的贫困解决方案之一。"
+        },
+        "ar": {
+          "name": "شبكات الأمان الاجتماعي (حل الفقر)",
+          "description": "«شبكات الأمان الاجتماعي» هو أحد حلول الفقر المقارنة."
+        }
+      }
     },
     {
       "from": "access",
       "verb": "to",
       "to": "electricity",
-      "description": "a power connection for every household"
+      "description": "a power connection for every household",
+      "translations": {
+        "de": {
+          "description": "ein Stromanschluss für jeden Haushalt"
+        },
+        "it": {
+          "description": "un allacciamento elettrico per ogni famiglia"
+        },
+        "fr": {
+          "description": "un raccordement électrique pour chaque ménage"
+        },
+        "es": {
+          "description": "una conexión eléctrica para cada hogar"
+        },
+        "zh": {
+          "description": "为每个家庭接通电力"
+        },
+        "ar": {
+          "description": "توصيلة كهربائية لكل أسرة"
+        }
+      }
     },
     {
       "name": "access to electricity (poverty solution)",
       "from": "access to electricity",
       "verb": "is a",
       "to": "poverty solution",
-      "description": "'access to electricity' is one of the compared poverty solutions."
+      "description": "'access to electricity' is one of the compared poverty solutions.",
+      "translations": {
+        "de": {
+          "name": "Zugang zu Elektrizität (Lösung gegen Armut)",
+          "description": "„Zugang zu Elektrizität“ ist eine der verglichenen Lösungen gegen Armut."
+        },
+        "it": {
+          "name": "accesso all'elettricità (soluzione alla povertà)",
+          "description": "«accesso all'elettricità» è una delle soluzioni alla povertà confrontate."
+        },
+        "fr": {
+          "name": "accès à l'électricité (solution à la pauvreté)",
+          "description": "« accès à l'électricité » est l'une des solutions à la pauvreté comparées."
+        },
+        "es": {
+          "name": "acceso a la electricidad (solución a la pobreza)",
+          "description": "«acceso a la electricidad» es una de las soluciones a la pobreza comparadas."
+        },
+        "zh": {
+          "name": "获得电力（贫困解决方案）",
+          "description": "“获得电力”是所比较的贫困解决方案之一。"
+        },
+        "ar": {
+          "name": "الوصول إلى الكهرباء (حل الفقر)",
+          "description": "«الوصول إلى الكهرباء» هو أحد حلول الفقر المقارنة."
+        }
+      }
     },
     {
       "name": "rural roads",
       "from": "roads",
       "verb": "kind of",
       "to": "rural",
-      "description": "all-season roads that connect the villages to the markets"
+      "description": "all-season roads that connect the villages to the markets",
+      "translations": {
+        "de": {
+          "name": "ländliche Straßen",
+          "description": "ganzjährig befahrbare Straßen, die die Dörfer mit den Märkten verbinden"
+        },
+        "it": {
+          "name": "strade rurali",
+          "description": "strade percorribili in ogni stagione che collegano i villaggi ai mercati"
+        },
+        "fr": {
+          "name": "routes rurales",
+          "description": "routes praticables en toute saison qui relient les villages aux marchés"
+        },
+        "es": {
+          "name": "carreteras rurales",
+          "description": "carreteras transitables todo el año que conectan las aldeas con los mercados"
+        },
+        "zh": {
+          "name": "农村公路",
+          "description": "连接村庄与市场的全天候道路"
+        },
+        "ar": {
+          "name": "طرق ريفية",
+          "description": "طرق صالحة في جميع الفصول تربط القرى بالأسواق"
+        }
+      }
     },
     {
       "name": "rural roads (poverty solution)",
       "from": "rural roads",
       "verb": "is a",
       "to": "poverty solution",
-      "description": "'rural roads' is one of the compared poverty solutions."
+      "description": "'rural roads' is one of the compared poverty solutions.",
+      "translations": {
+        "de": {
+          "name": "ländliche Straßen (Lösung gegen Armut)",
+          "description": "„ländliche Straßen“ ist eine der verglichenen Lösungen gegen Armut."
+        },
+        "it": {
+          "name": "strade rurali (soluzione alla povertà)",
+          "description": "«strade rurali» è una delle soluzioni alla povertà confrontate."
+        },
+        "fr": {
+          "name": "routes rurales (solution à la pauvreté)",
+          "description": "« routes rurales » est l'une des solutions à la pauvreté comparées."
+        },
+        "es": {
+          "name": "carreteras rurales (solución a la pobreza)",
+          "description": "«carreteras rurales» es una de las soluciones a la pobreza comparadas."
+        },
+        "zh": {
+          "name": "农村公路（贫困解决方案）",
+          "description": "“农村公路”是所比较的贫困解决方案之一。"
+        },
+        "ar": {
+          "name": "طرق ريفية (حل الفقر)",
+          "description": "«طرق ريفية» هو أحد حلول الفقر المقارنة."
+        }
+      }
     },
     {
       "name": "financial inclusion",
       "from": "inclusion",
       "verb": "kind of",
       "to": "financial",
-      "description": "a bank or mobile money account for everybody, so that saving, paying and borrowing is possible; includes mobile money"
+      "description": "a bank or mobile money account for everybody, so that saving, paying and borrowing is possible; includes mobile money",
+      "translations": {
+        "de": {
+          "name": "finanzielle Inklusion",
+          "description": "ein Bank- oder Mobile-Money-Konto für alle, damit Sparen, Bezahlen und Kreditaufnahme möglich sind; umfasst Mobile Money"
+        },
+        "it": {
+          "name": "inclusione finanziaria",
+          "description": "un conto bancario o di moneta mobile per tutti, così che risparmiare, pagare e prendere in prestito sia possibile; include la moneta mobile"
+        },
+        "fr": {
+          "name": "inclusion financière",
+          "description": "un compte bancaire ou de monnaie mobile pour tous, afin que l'épargne, le paiement et l'emprunt soient possibles ; inclut la monnaie mobile"
+        },
+        "es": {
+          "name": "inclusión financiera",
+          "description": "una cuenta bancaria o de dinero móvil para todos, de modo que sea posible ahorrar, pagar y pedir prestado; incluye el dinero móvil"
+        },
+        "zh": {
+          "name": "普惠金融",
+          "description": "人人拥有银行账户或移动货币账户，从而能够储蓄、支付和借贷；包括移动货币"
+        },
+        "ar": {
+          "name": "شمول مالي",
+          "description": "حساب مصرفي أو حساب للأموال عبر الهاتف المحمول للجميع، بحيث يصبح الادخار والدفع والاقتراض ممكنًا؛ ويشمل الأموال عبر الهاتف المحمول"
+        }
+      }
     },
     {
       "name": "financial inclusion (poverty solution)",
       "from": "financial inclusion",
       "verb": "is a",
       "to": "poverty solution",
-      "description": "'financial inclusion' is one of the compared poverty solutions."
+      "description": "'financial inclusion' is one of the compared poverty solutions.",
+      "translations": {
+        "de": {
+          "name": "finanzielle Inklusion (Lösung gegen Armut)",
+          "description": "„finanzielle Inklusion“ ist eine der verglichenen Lösungen gegen Armut."
+        },
+        "it": {
+          "name": "inclusione finanziaria (soluzione alla povertà)",
+          "description": "«inclusione finanziaria» è una delle soluzioni alla povertà confrontate."
+        },
+        "fr": {
+          "name": "inclusion financière (solution à la pauvreté)",
+          "description": "« inclusion financière » est l'une des solutions à la pauvreté comparées."
+        },
+        "es": {
+          "name": "inclusión financiera (solución a la pobreza)",
+          "description": "«inclusión financiera» es una de las soluciones a la pobreza comparadas."
+        },
+        "zh": {
+          "name": "普惠金融（贫困解决方案）",
+          "description": "“普惠金融”是所比较的贫困解决方案之一。"
+        },
+        "ar": {
+          "name": "شمول مالي (حل الفقر)",
+          "description": "«شمول مالي» هو أحد حلول الفقر المقارنة."
+        }
+      }
     },
     {
       "name": "land titling",
       "from": "titling",
       "verb": "of",
       "to": "land",
-      "description": "formal titles for the land that the poor farm"
+      "description": "formal titles for the land that the poor farm",
+      "translations": {
+        "de": {
+          "name": "Landtitulierung",
+          "description": "formelle Eigentumstitel für das Land, das die Armen bewirtschaften"
+        },
+        "it": {
+          "name": "titolazione delle terre",
+          "description": "titoli formali per la terra che i poveri coltivano"
+        },
+        "fr": {
+          "name": "titrement foncier",
+          "description": "des titres formels pour les terres que les pauvres cultivent"
+        },
+        "es": {
+          "name": "titulación de tierras",
+          "description": "títulos formales para la tierra que cultivan los pobres"
+        },
+        "zh": {
+          "name": "土地确权",
+          "description": "为穷人耕种的土地颁发正式的产权证书"
+        },
+        "ar": {
+          "name": "منح سندات ملكية الأراضي",
+          "description": "سندات ملكية رسمية للأراضي التي يزرعها الفقراء"
+        }
+      }
     },
     {
       "name": "land titling (poverty solution)",
       "from": "land titling",
       "verb": "is a",
       "to": "poverty solution",
-      "description": "'land titling' is one of the compared poverty solutions."
+      "description": "'land titling' is one of the compared poverty solutions.",
+      "translations": {
+        "de": {
+          "name": "Landtitulierung (Lösung gegen Armut)",
+          "description": "„Landtitulierung“ ist eine der verglichenen Lösungen gegen Armut."
+        },
+        "it": {
+          "name": "titolazione delle terre (soluzione alla povertà)",
+          "description": "«titolazione delle terre» è una delle soluzioni alla povertà confrontate."
+        },
+        "fr": {
+          "name": "titrement foncier (solution à la pauvreté)",
+          "description": "« titrement foncier » est l'une des solutions à la pauvreté comparées."
+        },
+        "es": {
+          "name": "titulación de tierras (solución a la pobreza)",
+          "description": "«titulación de tierras» es una de las soluciones a la pobreza comparadas."
+        },
+        "zh": {
+          "name": "土地确权（贫困解决方案）",
+          "description": "“土地确权”是所比较的贫困解决方案之一。"
+        },
+        "ar": {
+          "name": "منح سندات ملكية الأراضي (حل الفقر)",
+          "description": "«منح سندات ملكية الأراضي» هو أحد حلول الفقر المقارنة."
+        }
+      }
     },
     {
       "name": "agricultural extension",
       "from": "extension",
       "verb": "kind of",
       "to": "agricultural",
-      "description": "advice, seeds and methods for small farmers"
+      "description": "advice, seeds and methods for small farmers",
+      "translations": {
+        "de": {
+          "name": "landwirtschaftliche Beratung",
+          "description": "Beratung, Saatgut und Methoden für Kleinbauern"
+        },
+        "it": {
+          "name": "divulgazione agricola",
+          "description": "consulenza, sementi e metodi per i piccoli agricoltori"
+        },
+        "fr": {
+          "name": "vulgarisation agricole",
+          "description": "conseils, semences et méthodes pour les petits agriculteurs"
+        },
+        "es": {
+          "name": "extensión agrícola",
+          "description": "asesoramiento, semillas y métodos para los pequeños agricultores"
+        },
+        "zh": {
+          "name": "农业推广",
+          "description": "为小农提供咨询、种子和方法"
+        },
+        "ar": {
+          "name": "إرشاد زراعي",
+          "description": "إرشادات وبذور وأساليب لصغار المزارعين"
+        }
+      }
     },
     {
       "name": "agricultural extension (poverty solution)",
       "from": "agricultural extension",
       "verb": "is a",
       "to": "poverty solution",
-      "description": "'agricultural extension' is one of the compared poverty solutions."
+      "description": "'agricultural extension' is one of the compared poverty solutions.",
+      "translations": {
+        "de": {
+          "name": "landwirtschaftliche Beratung (Lösung gegen Armut)",
+          "description": "„landwirtschaftliche Beratung“ ist eine der verglichenen Lösungen gegen Armut."
+        },
+        "it": {
+          "name": "divulgazione agricola (soluzione alla povertà)",
+          "description": "«divulgazione agricola» è una delle soluzioni alla povertà confrontate."
+        },
+        "fr": {
+          "name": "vulgarisation agricole (solution à la pauvreté)",
+          "description": "« vulgarisation agricole » est l'une des solutions à la pauvreté comparées."
+        },
+        "es": {
+          "name": "extensión agrícola (solución a la pobreza)",
+          "description": "«extensión agrícola» es una de las soluciones a la pobreza comparadas."
+        },
+        "zh": {
+          "name": "农业推广（贫困解决方案）",
+          "description": "“农业推广”是所比较的贫困解决方案之一。"
+        },
+        "ar": {
+          "name": "إرشاد زراعي (حل الفقر)",
+          "description": "«إرشاد زراعي» هو أحد حلول الفقر المقارنة."
+        }
+      }
     },
     {
       "name": "trade access",
       "from": "access",
       "verb": "to",
       "to": "trade",
-      "description": "open markets of the rich countries for the goods of the poor ones"
+      "description": "open markets of the rich countries for the goods of the poor ones",
+      "translations": {
+        "de": {
+          "name": "Handelszugang",
+          "description": "offene Märkte der reichen Länder für die Waren der armen"
+        },
+        "it": {
+          "name": "accesso al commercio",
+          "description": "mercati aperti dei paesi ricchi per le merci di quelli poveri"
+        },
+        "fr": {
+          "name": "accès au commerce",
+          "description": "des marchés ouverts des pays riches pour les biens des pays pauvres"
+        },
+        "es": {
+          "name": "acceso al comercio",
+          "description": "mercados abiertos de los países ricos para los bienes de los pobres"
+        },
+        "zh": {
+          "name": "贸易准入",
+          "description": "富国向穷国的商品开放市场"
+        },
+        "ar": {
+          "name": "نفاذ تجاري",
+          "description": "أسواق مفتوحة في البلدان الغنية لسلع البلدان الفقيرة"
+        }
+      }
     },
     {
       "name": "trade access (poverty solution)",
       "from": "trade access",
       "verb": "is a",
       "to": "poverty solution",
-      "description": "'trade access' is one of the compared poverty solutions."
+      "description": "'trade access' is one of the compared poverty solutions.",
+      "translations": {
+        "de": {
+          "name": "Handelszugang (Lösung gegen Armut)",
+          "description": "„Handelszugang“ ist eine der verglichenen Lösungen gegen Armut."
+        },
+        "it": {
+          "name": "accesso al commercio (soluzione alla povertà)",
+          "description": "«accesso al commercio» è una delle soluzioni alla povertà confrontate."
+        },
+        "fr": {
+          "name": "accès au commerce (solution à la pauvreté)",
+          "description": "« accès au commerce » est l'une des solutions à la pauvreté comparées."
+        },
+        "es": {
+          "name": "acceso al comercio (solución a la pobreza)",
+          "description": "«acceso al comercio» es una de las soluciones a la pobreza comparadas."
+        },
+        "zh": {
+          "name": "贸易准入（贫困解决方案）",
+          "description": "“贸易准入”是所比较的贫困解决方案之一。"
+        },
+        "ar": {
+          "name": "نفاذ تجاري (حل الفقر)",
+          "description": "«نفاذ تجاري» هو أحد حلول الفقر المقارنة."
+        }
+      }
     },
     {
       "name": "minimum wage",
       "from": "wage",
       "verb": "kind of",
       "to": "minimum",
-      "description": "a legal floor for the hourly wage, raised with productivity"
+      "description": "a legal floor for the hourly wage, raised with productivity",
+      "translations": {
+        "de": {
+          "name": "Mindestlohn",
+          "description": "eine gesetzliche Untergrenze für den Stundenlohn, die mit der Produktivität angehoben wird"
+        },
+        "it": {
+          "name": "salario minimo",
+          "description": "una soglia minima legale per il salario orario, aumentata con la produttività"
+        },
+        "fr": {
+          "name": "salaire minimum",
+          "description": "un plancher légal pour le salaire horaire, relevé avec la productivité"
+        },
+        "es": {
+          "name": "salario mínimo",
+          "description": "un mínimo legal para el salario por hora, aumentado con la productividad"
+        },
+        "zh": {
+          "name": "最低工资",
+          "description": "小时工资的法定下限，随生产率提高而上调"
+        },
+        "ar": {
+          "name": "الحد الأدنى للأجور",
+          "description": "حد أدنى قانوني للأجر بالساعة، يُرفع مع الإنتاجية"
+        }
+      }
     },
     {
       "name": "minimum wage (poverty solution)",
       "from": "minimum wage",
       "verb": "is a",
       "to": "poverty solution",
-      "description": "'minimum wage' is one of the compared poverty solutions."
+      "description": "'minimum wage' is one of the compared poverty solutions.",
+      "translations": {
+        "de": {
+          "name": "Mindestlohn (Lösung gegen Armut)",
+          "description": "„Mindestlohn“ ist eine der verglichenen Lösungen gegen Armut."
+        },
+        "it": {
+          "name": "salario minimo (soluzione alla povertà)",
+          "description": "«salario minimo» è una delle soluzioni alla povertà confrontate."
+        },
+        "fr": {
+          "name": "salaire minimum (solution à la pauvreté)",
+          "description": "« salaire minimum » est l'une des solutions à la pauvreté comparées."
+        },
+        "es": {
+          "name": "salario mínimo (solución a la pobreza)",
+          "description": "«salario mínimo» es una de las soluciones a la pobreza comparadas."
+        },
+        "zh": {
+          "name": "最低工资（贫困解决方案）",
+          "description": "“最低工资”是所比较的贫困解决方案之一。"
+        },
+        "ar": {
+          "name": "الحد الأدنى للأجور (حل الفقر)",
+          "description": "«الحد الأدنى للأجور» هو أحد حلول الفقر المقارنة."
+        }
+      }
     },
     {
       "name": "affordable housing",
@@ -828,83 +3004,389 @@
       "from": "affordable housing",
       "verb": "is a",
       "to": "poverty solution",
-      "description": "'affordable housing' is one of the compared poverty solutions."
+      "description": "'affordable housing' is one of the compared poverty solutions.",
+      "translations": {
+        "de": {
+          "name": "bezahlbarer Wohnraum (Lösung gegen Armut)",
+          "description": "„bezahlbarer Wohnraum“ ist eine der verglichenen Lösungen gegen Armut."
+        },
+        "it": {
+          "name": "alloggi a prezzi accessibili (soluzione alla povertà)",
+          "description": "«alloggi a prezzi accessibili» è una delle soluzioni alla povertà confrontate."
+        },
+        "fr": {
+          "name": "logement abordable (solution à la pauvreté)",
+          "description": "« logement abordable » est l'une des solutions à la pauvreté comparées."
+        },
+        "es": {
+          "name": "vivienda asequible (solución a la pobreza)",
+          "description": "«vivienda asequible» es una de las soluciones a la pobreza comparadas."
+        },
+        "zh": {
+          "name": "可负担住房（贫困解决方案）",
+          "description": "“可负担住房”是所比较的贫困解决方案之一。"
+        },
+        "ar": {
+          "name": "الإسكان الميسور التكلفة (حل الفقر)",
+          "description": "«الإسكان الميسور التكلفة» هو أحد حلول الفقر المقارنة."
+        }
+      }
     },
     {
       "name": "housing first",
       "from": "housing",
       "verb": "kind of",
       "to": "first",
-      "description": "a home first, then the other help, for the homeless"
+      "description": "a home first, then the other help, for the homeless",
+      "translations": {
+        "de": {
+          "name": "Housing First",
+          "description": "zuerst eine Wohnung, dann die übrige Hilfe, für Obdachlose"
+        },
+        "it": {
+          "name": "Housing First",
+          "description": "prima una casa, poi gli altri aiuti, per le persone senza dimora"
+        },
+        "fr": {
+          "name": "Logement d'abord",
+          "description": "d'abord un logement, puis les autres aides, pour les sans-abri"
+        },
+        "es": {
+          "name": "Housing First",
+          "description": "primero una vivienda, después el resto de la ayuda, para las personas sin hogar"
+        },
+        "zh": {
+          "name": "住房优先",
+          "description": "为无家可归者先提供住房，再提供其他帮助"
+        },
+        "ar": {
+          "name": "السكن أولاً",
+          "description": "مسكن أولاً، ثم المساعدات الأخرى، للمشردين"
+        }
+      }
     },
     {
       "name": "housing first (poverty solution)",
       "from": "housing first",
       "verb": "is a",
       "to": "poverty solution",
-      "description": "'housing first' is one of the compared poverty solutions."
+      "description": "'housing first' is one of the compared poverty solutions.",
+      "translations": {
+        "de": {
+          "name": "Housing First (Lösung gegen Armut)",
+          "description": "„Housing First“ ist eine der verglichenen Lösungen gegen Armut."
+        },
+        "it": {
+          "name": "Housing First (soluzione alla povertà)",
+          "description": "«Housing First» è una delle soluzioni alla povertà confrontate."
+        },
+        "fr": {
+          "name": "Logement d'abord (solution à la pauvreté)",
+          "description": "« Logement d'abord » est l'une des solutions à la pauvreté comparées."
+        },
+        "es": {
+          "name": "Housing First (solución a la pobreza)",
+          "description": "«Housing First» es una de las soluciones a la pobreza comparadas."
+        },
+        "zh": {
+          "name": "住房优先（贫困解决方案）",
+          "description": "“住房优先”是所比较的贫困解决方案之一。"
+        },
+        "ar": {
+          "name": "السكن أولاً (حل الفقر)",
+          "description": "«السكن أولاً» هو أحد حلول الفقر المقارنة."
+        }
+      }
     },
     {
       "name": "job training",
       "from": "training",
       "verb": "of",
       "to": "job",
-      "description": "vocational training for the jobs that exist"
+      "description": "vocational training for the jobs that exist",
+      "translations": {
+        "de": {
+          "name": "Berufsausbildung",
+          "description": "berufliche Ausbildung für die Arbeitsplätze, die es gibt"
+        },
+        "it": {
+          "name": "formazione professionale",
+          "description": "formazione professionale per i posti di lavoro che esistono"
+        },
+        "fr": {
+          "name": "formation professionnelle",
+          "description": "formation professionnelle pour les emplois qui existent"
+        },
+        "es": {
+          "name": "formación profesional",
+          "description": "formación profesional para los empleos que existen"
+        },
+        "zh": {
+          "name": "职业培训",
+          "description": "针对现有工作岗位的职业培训"
+        },
+        "ar": {
+          "name": "تدريب مهني",
+          "description": "تدريب مهني على الوظائف الموجودة"
+        }
+      }
     },
     {
       "name": "job training (poverty solution)",
       "from": "job training",
       "verb": "is a",
       "to": "poverty solution",
-      "description": "'job training' is one of the compared poverty solutions."
+      "description": "'job training' is one of the compared poverty solutions.",
+      "translations": {
+        "de": {
+          "name": "Berufsausbildung (Lösung gegen Armut)",
+          "description": "„Berufsausbildung“ ist eine der verglichenen Lösungen gegen Armut."
+        },
+        "it": {
+          "name": "formazione professionale (soluzione alla povertà)",
+          "description": "«formazione professionale» è una delle soluzioni alla povertà confrontate."
+        },
+        "fr": {
+          "name": "formation professionnelle (solution à la pauvreté)",
+          "description": "« formation professionnelle » est l'une des solutions à la pauvreté comparées."
+        },
+        "es": {
+          "name": "formación profesional (solución a la pobreza)",
+          "description": "«formación profesional» es una de las soluciones a la pobreza comparadas."
+        },
+        "zh": {
+          "name": "职业培训（贫困解决方案）",
+          "description": "“职业培训”是所比较的贫困解决方案之一。"
+        },
+        "ar": {
+          "name": "تدريب مهني (حل الفقر)",
+          "description": "«تدريب مهني» هو أحد حلول الفقر المقارنة."
+        }
+      }
     },
     {
       "name": "employment schemes",
       "from": "schemes",
       "verb": "of",
-      "to": "employment"
+      "to": "employment",
+      "translations": {
+        "de": {
+          "name": "Beschäftigungsprogramme"
+        },
+        "it": {
+          "name": "programmi per l'impiego"
+        },
+        "fr": {
+          "name": "programmes d'emploi"
+        },
+        "es": {
+          "name": "programas de empleo"
+        },
+        "zh": {
+          "name": "就业方案"
+        },
+        "ar": {
+          "name": "برامج التشغيل"
+        }
+      }
     },
     {
       "name": "public employment schemes",
       "from": "employment schemes",
       "verb": "kind of",
       "to": "public",
-      "description": "the state guarantees paid work on public works to those who need it"
+      "description": "the state guarantees paid work on public works to those who need it",
+      "translations": {
+        "de": {
+          "name": "öffentliche Beschäftigungsprogramme",
+          "description": "der Staat garantiert denjenigen, die sie brauchen, bezahlte Arbeit bei öffentlichen Bauvorhaben"
+        },
+        "it": {
+          "name": "programmi pubblici per l'impiego",
+          "description": "lo Stato garantisce un lavoro retribuito nelle opere pubbliche a chi ne ha bisogno"
+        },
+        "fr": {
+          "name": "programmes publics d'emploi",
+          "description": "l'État garantit un travail rémunéré sur des chantiers publics à ceux qui en ont besoin"
+        },
+        "es": {
+          "name": "programas públicos de empleo",
+          "description": "el Estado garantiza un trabajo remunerado en obras públicas a quienes lo necesitan"
+        },
+        "zh": {
+          "name": "公共就业方案",
+          "description": "国家保障有需要的人在公共工程中获得有偿工作"
+        },
+        "ar": {
+          "name": "برامج التشغيل العام",
+          "description": "تضمن الدولة عملاً مأجورًا في الأشغال العامة لمن يحتاج إليه"
+        }
+      }
     },
     {
       "name": "public employment schemes (poverty solution)",
       "from": "public employment schemes",
       "verb": "is a",
       "to": "poverty solution",
-      "description": "'public employment schemes' is one of the compared poverty solutions."
+      "description": "'public employment schemes' is one of the compared poverty solutions.",
+      "translations": {
+        "de": {
+          "name": "öffentliche Beschäftigungsprogramme (Lösung gegen Armut)",
+          "description": "„öffentliche Beschäftigungsprogramme“ ist eine der verglichenen Lösungen gegen Armut."
+        },
+        "it": {
+          "name": "programmi pubblici per l'impiego (soluzione alla povertà)",
+          "description": "«programmi pubblici per l'impiego» è una delle soluzioni alla povertà confrontate."
+        },
+        "fr": {
+          "name": "programmes publics d'emploi (solution à la pauvreté)",
+          "description": "« programmes publics d'emploi » est l'une des solutions à la pauvreté comparées."
+        },
+        "es": {
+          "name": "programas públicos de empleo (solución a la pobreza)",
+          "description": "«programas públicos de empleo» es una de las soluciones a la pobreza comparadas."
+        },
+        "zh": {
+          "name": "公共就业方案（贫困解决方案）",
+          "description": "“公共就业方案”是所比较的贫困解决方案之一。"
+        },
+        "ar": {
+          "name": "برامج التشغيل العام (حل الفقر)",
+          "description": "«برامج التشغيل العام» هو أحد حلول الفقر المقارنة."
+        }
+      }
     },
     {
       "name": "microfinance (poverty solution)",
       "from": "microfinance",
       "verb": "is a",
       "to": "poverty solution",
-      "description": "'microfinance' is one of the compared poverty solutions."
+      "description": "'microfinance' is one of the compared poverty solutions.",
+      "translations": {
+        "de": {
+          "name": "Mikrofinanz (Lösung gegen Armut)",
+          "description": "„Mikrofinanz“ ist eine der verglichenen Lösungen gegen Armut."
+        },
+        "it": {
+          "name": "microfinanza (soluzione alla povertà)",
+          "description": "«microfinanza» è una delle soluzioni alla povertà confrontate."
+        },
+        "fr": {
+          "name": "microfinance (solution à la pauvreté)",
+          "description": "« microfinance » est l'une des solutions à la pauvreté comparées."
+        },
+        "es": {
+          "name": "microfinanzas (solución a la pobreza)",
+          "description": "«microfinanzas» es una de las soluciones a la pobreza comparadas."
+        },
+        "zh": {
+          "name": "微型金融（贫困解决方案）",
+          "description": "“微型金融”是所比较的贫困解决方案之一。"
+        },
+        "ar": {
+          "name": "تمويل أصغر (حل الفقر)",
+          "description": "«تمويل أصغر» هو أحد حلول الفقر المقارنة."
+        }
+      }
     },
     {
       "name": "food subsidies",
       "from": "subsidies",
       "verb": "of",
       "to": "food",
-      "description": "cheaper staple food for the poor"
+      "description": "cheaper staple food for the poor",
+      "translations": {
+        "de": {
+          "name": "Lebensmittelsubventionen",
+          "description": "günstigere Grundnahrungsmittel für die Armen"
+        },
+        "it": {
+          "name": "sussidi alimentari",
+          "description": "alimenti di base più economici per i poveri"
+        },
+        "fr": {
+          "name": "subventions alimentaires",
+          "description": "des denrées de base moins chères pour les pauvres"
+        },
+        "es": {
+          "name": "subvenciones alimentarias",
+          "description": "alimentos básicos más baratos para los pobres"
+        },
+        "zh": {
+          "name": "食品补贴",
+          "description": "为穷人提供更便宜的主食"
+        },
+        "ar": {
+          "name": "دعم الغذاء",
+          "description": "أغذية أساسية أرخص للفقراء"
+        }
+      }
     },
     {
       "name": "food subsidies (poverty solution)",
       "from": "food subsidies",
       "verb": "is a",
       "to": "poverty solution",
-      "description": "'food subsidies' is one of the compared poverty solutions."
+      "description": "'food subsidies' is one of the compared poverty solutions.",
+      "translations": {
+        "de": {
+          "name": "Lebensmittelsubventionen (Lösung gegen Armut)",
+          "description": "„Lebensmittelsubventionen“ ist eine der verglichenen Lösungen gegen Armut."
+        },
+        "it": {
+          "name": "sussidi alimentari (soluzione alla povertà)",
+          "description": "«sussidi alimentari» è una delle soluzioni alla povertà confrontate."
+        },
+        "fr": {
+          "name": "subventions alimentaires (solution à la pauvreté)",
+          "description": "« subventions alimentaires » est l'une des solutions à la pauvreté comparées."
+        },
+        "es": {
+          "name": "subvenciones alimentarias (solución a la pobreza)",
+          "description": "«subvenciones alimentarias» es una de las soluciones a la pobreza comparadas."
+        },
+        "zh": {
+          "name": "食品补贴（贫困解决方案）",
+          "description": "“食品补贴”是所比较的贫困解决方案之一。"
+        },
+        "ar": {
+          "name": "دعم الغذاء (حل الفقر)",
+          "description": "«دعم الغذاء» هو أحد حلول الفقر المقارنة."
+        }
+      }
     },
     {
       "name": "charity (poverty solution)",
       "from": "charity",
       "verb": "is a",
       "to": "poverty solution",
-      "description": "'charity' is one of the compared poverty solutions."
+      "description": "'charity' is one of the compared poverty solutions.",
+      "translations": {
+        "de": {
+          "name": "Wohltätigkeit (Lösung gegen Armut)",
+          "description": "„Wohltätigkeit“ ist eine der verglichenen Lösungen gegen Armut."
+        },
+        "it": {
+          "name": "beneficenza (soluzione alla povertà)",
+          "description": "«beneficenza» è una delle soluzioni alla povertà confrontate."
+        },
+        "fr": {
+          "name": "charité (solution à la pauvreté)",
+          "description": "« charité » est l'une des solutions à la pauvreté comparées."
+        },
+        "es": {
+          "name": "caridad (solución a la pobreza)",
+          "description": "«caridad» es una de las soluciones a la pobreza comparadas."
+        },
+        "zh": {
+          "name": "慈善（贫困解决方案）",
+          "description": "“慈善”是所比较的贫困解决方案之一。"
+        },
+        "ar": {
+          "name": "عمل خيري (حل الفقر)",
+          "description": "«عمل خيري» هو أحد حلول الفقر المقارنة."
+        }
+      }
     },
     {
       "name": "billion USD",
@@ -974,31 +3456,137 @@
       "description": "the own columns of the table of the poverty solutions",
       "from": "poverty solution",
       "verb": "has a",
-      "to": "table column"
+      "to": "table column",
+      "translations": {
+        "de": {
+          "name": "Spalten der Lösungen gegen Armut",
+          "description": "die eigenen Spalten der Tabelle der Lösungen gegen Armut"
+        },
+        "it": {
+          "name": "colonne delle soluzioni alla povertà",
+          "description": "le colonne proprie della tabella delle soluzioni alla povertà"
+        },
+        "fr": {
+          "name": "colonnes des solutions à la pauvreté",
+          "description": "les colonnes propres du tableau des solutions à la pauvreté"
+        },
+        "es": {
+          "name": "columnas de las soluciones a la pobreza",
+          "description": "las columnas propias de la tabla de las soluciones a la pobreza"
+        },
+        "zh": {
+          "name": "贫困解决方案列",
+          "description": "贫困解决方案表格的专用列"
+        },
+        "ar": {
+          "name": "أعمدة حلول الفقر",
+          "description": "الأعمدة الخاصة بجدول حلول الفقر"
+        }
+      }
     },
     {
       "name": "poverty solution columns solution",
       "from": "poverty solution columns",
       "verb": "has a",
-      "to": "solution"
+      "to": "solution",
+      "translations": {
+        "de": {
+          "name": "Spalte Lösung der Lösungen gegen Armut"
+        },
+        "it": {
+          "name": "colonna soluzione delle soluzioni alla povertà"
+        },
+        "fr": {
+          "name": "colonne solution des solutions à la pauvreté"
+        },
+        "es": {
+          "name": "columna solución de las soluciones a la pobreza"
+        },
+        "zh": {
+          "name": "贫困解决方案的解决方案列"
+        },
+        "ar": {
+          "name": "عمود الحل لحلول الفقر"
+        }
+      }
     },
     {
       "name": "poverty solution columns loss reduction",
       "from": "poverty solution columns",
       "verb": "has a",
-      "to": "loss reduction in percent"
+      "to": "loss reduction in percent",
+      "translations": {
+        "de": {
+          "name": "Spalte Verlustreduktion der Lösungen gegen Armut"
+        },
+        "it": {
+          "name": "colonna riduzione della perdita delle soluzioni alla povertà"
+        },
+        "fr": {
+          "name": "colonne réduction de la perte des solutions à la pauvreté"
+        },
+        "es": {
+          "name": "columna reducción de la pérdida de las soluciones a la pobreza"
+        },
+        "zh": {
+          "name": "贫困解决方案的损失削减列"
+        },
+        "ar": {
+          "name": "عمود تخفيض الخسارة لحلول الفقر"
+        }
+      }
     },
     {
       "name": "poverty solution columns potential gain in htp",
       "from": "poverty solution columns",
       "verb": "has a",
-      "to": "potential gain in htp"
+      "to": "potential gain in htp",
+      "translations": {
+        "de": {
+          "name": "Spalte potenzieller Gewinn in htp der Lösungen gegen Armut"
+        },
+        "it": {
+          "name": "colonna guadagno potenziale in htp delle soluzioni alla povertà"
+        },
+        "fr": {
+          "name": "colonne gain potentiel en htp des solutions à la pauvreté"
+        },
+        "es": {
+          "name": "columna ganancia potencial en htp de las soluciones a la pobreza"
+        },
+        "zh": {
+          "name": "贫困解决方案的以 htp 计潜在增益列"
+        },
+        "ar": {
+          "name": "عمود الكسب المحتمل بـ htp لحلول الفقر"
+        }
+      }
     },
     {
       "name": "poverty solution columns initial effort",
       "from": "poverty solution columns",
       "verb": "has a",
-      "to": "initial effort in person year"
+      "to": "initial effort in person year",
+      "translations": {
+        "de": {
+          "name": "Spalte Anfangsaufwand der Lösungen gegen Armut"
+        },
+        "it": {
+          "name": "colonna sforzo iniziale delle soluzioni alla povertà"
+        },
+        "fr": {
+          "name": "colonne effort initial des solutions à la pauvreté"
+        },
+        "es": {
+          "name": "columna esfuerzo inicial de las soluciones a la pobreza"
+        },
+        "zh": {
+          "name": "贫困解决方案的初始工作量列"
+        },
+        "ar": {
+          "name": "عمود الجهد الأولي لحلول الفقر"
+        }
+      }
     },
     {
       "from": "poverty solution columns loss reduction",
@@ -1025,20 +3613,92 @@
       "description": "the own default sorting of the table of the poverty solutions, the biggest potential gain on top",
       "from": "poverty solution",
       "verb": "has a",
-      "to": "table sort"
+      "to": "table sort",
+      "translations": {
+        "de": {
+          "name": "Sortierung der Lösungen gegen Armut",
+          "description": "die eigene Standardsortierung der Tabelle der Lösungen gegen Armut, der größte potenzielle Gewinn oben"
+        },
+        "it": {
+          "name": "ordinamento delle soluzioni alla povertà",
+          "description": "l'ordinamento predefinito proprio della tabella delle soluzioni alla povertà, il guadagno potenziale maggiore in alto"
+        },
+        "fr": {
+          "name": "tri des solutions à la pauvreté",
+          "description": "le tri par défaut propre du tableau des solutions à la pauvreté, le plus grand gain potentiel en haut"
+        },
+        "es": {
+          "name": "ordenación de las soluciones a la pobreza",
+          "description": "la ordenación predeterminada propia de la tabla de las soluciones a la pobreza, la mayor ganancia potencial arriba"
+        },
+        "zh": {
+          "name": "贫困解决方案排序",
+          "description": "贫困解决方案表格专用的默认排序，最大潜在增益排在最上方"
+        },
+        "ar": {
+          "name": "فرز حلول الفقر",
+          "description": "الفرز الافتراضي الخاص بجدول حلول الفقر، مع وضع الكسب المحتمل الأكبر في الأعلى"
+        }
+      }
     },
     {
       "name": "poverty solution sort numeric descending of potential gain in htp",
       "from": "poverty solution sort",
       "verb": "has a",
-      "to": "numeric descending of potential gain in htp"
+      "to": "numeric descending of potential gain in htp",
+      "translations": {
+        "de": {
+          "name": "Sortierung der Lösungen gegen Armut numerisch absteigend nach potenziellem Gewinn in htp"
+        },
+        "it": {
+          "name": "ordinamento delle soluzioni alla povertà numerico decrescente per guadagno potenziale in htp"
+        },
+        "fr": {
+          "name": "tri des solutions à la pauvreté numérique décroissant selon le gain potentiel en htp"
+        },
+        "es": {
+          "name": "ordenación de las soluciones a la pobreza numérica descendente por ganancia potencial en htp"
+        },
+        "zh": {
+          "name": "贫困解决方案按以 htp 计潜在增益数值降序排序"
+        },
+        "ar": {
+          "name": "فرز تنازلي رقمي لحلول الفقر حسب الكسب المحتمل بـ htp"
+        }
+      }
     },
     {
       "name": "safely managed",
       "description": "the service level of the sustainable development goal 6: water at home, available when needed and free of contamination, or a toilet whose waste is treated",
       "from": "managed",
       "verb": "kind of",
-      "to": "safely"
+      "to": "safely",
+      "translations": {
+        "de": {
+          "name": "sicher verwaltet",
+          "description": "die Versorgungsstufe des Ziels für nachhaltige Entwicklung 6: Wasser im Haus, bei Bedarf verfügbar und frei von Verunreinigungen, oder eine Toilette, deren Abfälle behandelt werden"
+        },
+        "it": {
+          "name": "gestito in modo sicuro",
+          "description": "il livello di servizio dell'obiettivo di sviluppo sostenibile 6: acqua in casa, disponibile quando serve e priva di contaminazione, oppure un servizio igienico i cui rifiuti vengono trattati"
+        },
+        "fr": {
+          "name": "géré en toute sécurité",
+          "description": "le niveau de service de l'objectif de développement durable 6 : de l'eau à domicile, disponible en cas de besoin et exempte de contamination, ou des toilettes dont les déchets sont traités"
+        },
+        "es": {
+          "name": "gestionado de forma segura",
+          "description": "el nivel de servicio del objetivo de desarrollo sostenible 6: agua en casa, disponible cuando se necesita y libre de contaminación, o un inodoro cuyos desechos se tratan"
+        },
+        "zh": {
+          "name": "安全管理的",
+          "description": "可持续发展目标 6 的服务等级：家中有水、需要时可用且未受污染，或者排泄物经过处理的厕所"
+        },
+        "ar": {
+          "name": "مدار بأمان",
+          "description": "مستوى الخدمة في هدف التنمية المستدامة 6: مياه في المنزل، متاحة عند الحاجة وخالية من التلوث، أو مرحاض تُعالج فضلاته"
+        }
+      }
     },
     {
       "name": "percent htp",
@@ -1127,52 +3787,312 @@
     {
       "name": "Hutton & Varughese 2016",
       "description": "Hutton, G., Varughese, M. (2016) The Costs of Meeting the 2030 Sustainable Development Goal Targets on Drinking Water, Sanitation, and Hygiene. Water and Sanitation Program, World Bank",
-      "url": "https://openknowledge.worldbank.org/handle/10986/23681"
+      "url": "https://openknowledge.worldbank.org/handle/10986/23681",
+      "translations": {
+        "de": {
+          "name": "Hutton & Varughese 2016",
+          "description": "Hutton, G., Varughese, M. (2016) The Costs of Meeting the 2030 Sustainable Development Goal Targets on Drinking Water, Sanitation, and Hygiene. Water and Sanitation Program, Weltbank"
+        },
+        "it": {
+          "name": "Hutton & Varughese 2016",
+          "description": "Hutton, G., Varughese, M. (2016) The Costs of Meeting the 2030 Sustainable Development Goal Targets on Drinking Water, Sanitation, and Hygiene. Water and Sanitation Program, Banca Mondiale"
+        },
+        "fr": {
+          "name": "Hutton & Varughese 2016",
+          "description": "Hutton, G., Varughese, M. (2016) The Costs of Meeting the 2030 Sustainable Development Goal Targets on Drinking Water, Sanitation, and Hygiene. Water and Sanitation Program, Banque mondiale"
+        },
+        "es": {
+          "name": "Hutton & Varughese 2016",
+          "description": "Hutton, G., Varughese, M. (2016) The Costs of Meeting the 2030 Sustainable Development Goal Targets on Drinking Water, Sanitation, and Hygiene. Water and Sanitation Program, Banco Mundial"
+        },
+        "zh": {
+          "name": "Hutton & Varughese 2016",
+          "description": "Hutton, G., Varughese, M.（2016）The Costs of Meeting the 2030 Sustainable Development Goal Targets on Drinking Water, Sanitation, and Hygiene。Water and Sanitation Program，世界银行"
+        },
+        "ar": {
+          "name": "Hutton & Varughese 2016",
+          "description": "Hutton, G., Varughese, M. (2016) The Costs of Meeting the 2030 Sustainable Development Goal Targets on Drinking Water, Sanitation, and Hygiene. Water and Sanitation Program، البنك الدولي"
+        }
+      }
     },
     {
       "name": "Dollar & Kraay 2002",
       "description": "Dollar, D., Kraay, A. (2002) Growth is Good for the Poor. Journal of Economic Growth 7(3), 195-225",
-      "doi": "10.1023/A:1020139631000"
+      "doi": "10.1023/A:1020139631000",
+      "translations": {
+        "de": {
+          "name": "Dollar & Kraay 2002",
+          "description": "Dollar, D., Kraay, A. (2002) Growth is Good for the Poor. Journal of Economic Growth 7(3), 195-225"
+        },
+        "it": {
+          "name": "Dollar & Kraay 2002",
+          "description": "Dollar, D., Kraay, A. (2002) Growth is Good for the Poor. Journal of Economic Growth 7(3), 195-225"
+        },
+        "fr": {
+          "name": "Dollar & Kraay 2002",
+          "description": "Dollar, D., Kraay, A. (2002) Growth is Good for the Poor. Journal of Economic Growth 7(3), 195-225"
+        },
+        "es": {
+          "name": "Dollar & Kraay 2002",
+          "description": "Dollar, D., Kraay, A. (2002) Growth is Good for the Poor. Journal of Economic Growth 7(3), 195-225"
+        },
+        "zh": {
+          "name": "Dollar & Kraay 2002",
+          "description": "Dollar, D., Kraay, A.（2002）Growth is Good for the Poor。Journal of Economic Growth 7(3)，195-225"
+        },
+        "ar": {
+          "name": "Dollar & Kraay 2002",
+          "description": "Dollar, D., Kraay, A. (2002) Growth is Good for the Poor. Journal of Economic Growth 7(3)، 195-225"
+        }
+      }
     },
     {
       "name": "Goldstein & Udry 2008",
       "description": "Goldstein, M., Udry, C. (2008) The Profits of Power: Land Rights and Agricultural Investment in Ghana. Journal of Political Economy 116(6), 981-1022",
-      "doi": "10.1086/595561"
+      "doi": "10.1086/595561",
+      "translations": {
+        "de": {
+          "name": "Goldstein & Udry 2008",
+          "description": "Goldstein, M., Udry, C. (2008) The Profits of Power: Land Rights and Agricultural Investment in Ghana. Journal of Political Economy 116(6), 981-1022"
+        },
+        "it": {
+          "name": "Goldstein & Udry 2008",
+          "description": "Goldstein, M., Udry, C. (2008) The Profits of Power: Land Rights and Agricultural Investment in Ghana. Journal of Political Economy 116(6), 981-1022"
+        },
+        "fr": {
+          "name": "Goldstein & Udry 2008",
+          "description": "Goldstein, M., Udry, C. (2008) The Profits of Power: Land Rights and Agricultural Investment in Ghana. Journal of Political Economy 116(6), 981-1022"
+        },
+        "es": {
+          "name": "Goldstein & Udry 2008",
+          "description": "Goldstein, M., Udry, C. (2008) The Profits of Power: Land Rights and Agricultural Investment in Ghana. Journal of Political Economy 116(6), 981-1022"
+        },
+        "zh": {
+          "name": "Goldstein & Udry 2008",
+          "description": "Goldstein, M., Udry, C.（2008）The Profits of Power: Land Rights and Agricultural Investment in Ghana。Journal of Political Economy 116(6)，981-1022"
+        },
+        "ar": {
+          "name": "Goldstein & Udry 2008",
+          "description": "Goldstein, M., Udry, C. (2008) The Profits of Power: Land Rights and Agricultural Investment in Ghana. Journal of Political Economy 116(6)، 981-1022"
+        }
+      }
     },
     {
       "name": "Acemoglu, Johnson & Robinson 2001",
       "description": "Acemoglu, D., Johnson, S., Robinson, J. A. (2001) The Colonial Origins of Comparative Development: An Empirical Investigation. American Economic Review 91(5), 1369-1401",
-      "doi": "10.1257/aer.91.5.1369"
+      "doi": "10.1257/aer.91.5.1369",
+      "translations": {
+        "de": {
+          "name": "Acemoglu, Johnson & Robinson 2001",
+          "description": "Acemoglu, D., Johnson, S., Robinson, J. A. (2001) The Colonial Origins of Comparative Development: An Empirical Investigation. American Economic Review 91(5), 1369-1401"
+        },
+        "it": {
+          "name": "Acemoglu, Johnson & Robinson 2001",
+          "description": "Acemoglu, D., Johnson, S., Robinson, J. A. (2001) The Colonial Origins of Comparative Development: An Empirical Investigation. American Economic Review 91(5), 1369-1401"
+        },
+        "fr": {
+          "name": "Acemoglu, Johnson & Robinson 2001",
+          "description": "Acemoglu, D., Johnson, S., Robinson, J. A. (2001) The Colonial Origins of Comparative Development: An Empirical Investigation. American Economic Review 91(5), 1369-1401"
+        },
+        "es": {
+          "name": "Acemoglu, Johnson & Robinson 2001",
+          "description": "Acemoglu, D., Johnson, S., Robinson, J. A. (2001) The Colonial Origins of Comparative Development: An Empirical Investigation. American Economic Review 91(5), 1369-1401"
+        },
+        "zh": {
+          "name": "Acemoglu, Johnson & Robinson 2001",
+          "description": "Acemoglu, D., Johnson, S., Robinson, J. A.（2001）The Colonial Origins of Comparative Development: An Empirical Investigation。American Economic Review 91(5)，1369-1401"
+        },
+        "ar": {
+          "name": "Acemoglu, Johnson & Robinson 2001",
+          "description": "Acemoglu, D., Johnson, S., Robinson, J. A. (2001) The Colonial Origins of Comparative Development: An Empirical Investigation. American Economic Review 91(5)، 1369-1401"
+        }
+      }
     },
     {
       "name": "Reinikka & Svensson 2004",
       "description": "Reinikka, R., Svensson, J. (2004) Local Capture: Evidence from a Central Government Transfer Program in Uganda. Quarterly Journal of Economics 119(2), 679-705",
-      "doi": "10.1162/0033553041382120"
+      "doi": "10.1162/0033553041382120",
+      "translations": {
+        "de": {
+          "name": "Reinikka & Svensson 2004",
+          "description": "Reinikka, R., Svensson, J. (2004) Local Capture: Evidence from a Central Government Transfer Program in Uganda. Quarterly Journal of Economics 119(2), 679-705"
+        },
+        "it": {
+          "name": "Reinikka & Svensson 2004",
+          "description": "Reinikka, R., Svensson, J. (2004) Local Capture: Evidence from a Central Government Transfer Program in Uganda. Quarterly Journal of Economics 119(2), 679-705"
+        },
+        "fr": {
+          "name": "Reinikka & Svensson 2004",
+          "description": "Reinikka, R., Svensson, J. (2004) Local Capture: Evidence from a Central Government Transfer Program in Uganda. Quarterly Journal of Economics 119(2), 679-705"
+        },
+        "es": {
+          "name": "Reinikka & Svensson 2004",
+          "description": "Reinikka, R., Svensson, J. (2004) Local Capture: Evidence from a Central Government Transfer Program in Uganda. Quarterly Journal of Economics 119(2), 679-705"
+        },
+        "zh": {
+          "name": "Reinikka & Svensson 2004",
+          "description": "Reinikka, R., Svensson, J.（2004）Local Capture: Evidence from a Central Government Transfer Program in Uganda。Quarterly Journal of Economics 119(2)，679-705"
+        },
+        "ar": {
+          "name": "Reinikka & Svensson 2004",
+          "description": "Reinikka, R., Svensson, J. (2004) Local Capture: Evidence from a Central Government Transfer Program in Uganda. Quarterly Journal of Economics 119(2)، 679-705"
+        }
+      }
     },
     {
       "name": "Psacharopoulos & Patrinos 2018",
       "description": "Psacharopoulos, G., Patrinos, H. A. (2018) Returns to investment in education: a decennial review of the global literature. Education Economics 26(5), 445-458",
-      "doi": "10.1080/09645292.2018.1484426"
+      "doi": "10.1080/09645292.2018.1484426",
+      "translations": {
+        "de": {
+          "name": "Psacharopoulos & Patrinos 2018",
+          "description": "Psacharopoulos, G., Patrinos, H. A. (2018) Returns to investment in education: a decennial review of the global literature. Education Economics 26(5), 445-458"
+        },
+        "it": {
+          "name": "Psacharopoulos & Patrinos 2018",
+          "description": "Psacharopoulos, G., Patrinos, H. A. (2018) Returns to investment in education: a decennial review of the global literature. Education Economics 26(5), 445-458"
+        },
+        "fr": {
+          "name": "Psacharopoulos & Patrinos 2018",
+          "description": "Psacharopoulos, G., Patrinos, H. A. (2018) Returns to investment in education: a decennial review of the global literature. Education Economics 26(5), 445-458"
+        },
+        "es": {
+          "name": "Psacharopoulos & Patrinos 2018",
+          "description": "Psacharopoulos, G., Patrinos, H. A. (2018) Returns to investment in education: a decennial review of the global literature. Education Economics 26(5), 445-458"
+        },
+        "zh": {
+          "name": "Psacharopoulos & Patrinos 2018",
+          "description": "Psacharopoulos, G., Patrinos, H. A.（2018）Returns to investment in education: a decennial review of the global literature。Education Economics 26(5)，445-458"
+        },
+        "ar": {
+          "name": "Psacharopoulos & Patrinos 2018",
+          "description": "Psacharopoulos, G., Patrinos, H. A. (2018) Returns to investment in education: a decennial review of the global literature. Education Economics 26(5)، 445-458"
+        }
+      }
     },
     {
       "name": "Gertler et al. 2014",
       "description": "Gertler et al. (2014) Labor market returns to an early childhood stimulation intervention in Jamaica",
-      "url": "https://heckmanequation.org/resource/labor-market-returns-to-an-early-childhood-stimulation-intervention-in-jamaica/"
+      "url": "https://heckmanequation.org/resource/labor-market-returns-to-an-early-childhood-stimulation-intervention-in-jamaica/",
+      "translations": {
+        "de": {
+          "name": "Gertler et al. 2014",
+          "description": "Gertler et al. (2014) Labor market returns to an early childhood stimulation intervention in Jamaica"
+        },
+        "it": {
+          "name": "Gertler et al. 2014",
+          "description": "Gertler et al. (2014) Labor market returns to an early childhood stimulation intervention in Jamaica"
+        },
+        "fr": {
+          "name": "Gertler et al. 2014",
+          "description": "Gertler et al. (2014) Labor market returns to an early childhood stimulation intervention in Jamaica"
+        },
+        "es": {
+          "name": "Gertler et al. 2014",
+          "description": "Gertler et al. (2014) Labor market returns to an early childhood stimulation intervention in Jamaica"
+        },
+        "zh": {
+          "name": "Gertler et al. 2014",
+          "description": "Gertler 等（2014）Labor market returns to an early childhood stimulation intervention in Jamaica"
+        },
+        "ar": {
+          "name": "Gertler et al. 2014",
+          "description": "Gertler et al. (2014) Labor market returns to an early childhood stimulation intervention in Jamaica"
+        }
+      }
     },
     {
       "name": "Bhutta et al. 2014",
       "description": "Bhutta, Z. A. et al. (2014) Can available interventions end preventable deaths in mothers, newborn babies, and stillbirths, and at what cost? The Lancet 384(9940), 347-370",
-      "doi": "10.1016/S0140-6736(14)60792-3"
+      "doi": "10.1016/S0140-6736(14)60792-3",
+      "translations": {
+        "de": {
+          "name": "Bhutta et al. 2014",
+          "description": "Bhutta, Z. A. et al. (2014) Can available interventions end preventable deaths in mothers, newborn babies, and stillbirths, and at what cost? The Lancet 384(9940), 347-370"
+        },
+        "it": {
+          "name": "Bhutta et al. 2014",
+          "description": "Bhutta, Z. A. et al. (2014) Can available interventions end preventable deaths in mothers, newborn babies, and stillbirths, and at what cost? The Lancet 384(9940), 347-370"
+        },
+        "fr": {
+          "name": "Bhutta et al. 2014",
+          "description": "Bhutta, Z. A. et al. (2014) Can available interventions end preventable deaths in mothers, newborn babies, and stillbirths, and at what cost? The Lancet 384(9940), 347-370"
+        },
+        "es": {
+          "name": "Bhutta et al. 2014",
+          "description": "Bhutta, Z. A. et al. (2014) Can available interventions end preventable deaths in mothers, newborn babies, and stillbirths, and at what cost? The Lancet 384(9940), 347-370"
+        },
+        "zh": {
+          "name": "Bhutta et al. 2014",
+          "description": "Bhutta, Z. A. 等（2014）Can available interventions end preventable deaths in mothers, newborn babies, and stillbirths, and at what cost? The Lancet 384(9940)，347-370"
+        },
+        "ar": {
+          "name": "Bhutta et al. 2014",
+          "description": "Bhutta, Z. A. et al. (2014) Can available interventions end preventable deaths in mothers, newborn babies, and stillbirths, and at what cost? The Lancet 384(9940)، 347-370"
+        }
+      }
     },
     {
       "name": "Ozawa et al. 2016",
       "description": "Ozawa et al. (2016) Return on investment from childhood immunization in low- and middle-income countries, 2011-20",
-      "url": "https://measlesrubellapartnership.org/return-on-investment-from-childhood-immunization-in-low/"
+      "url": "https://measlesrubellapartnership.org/return-on-investment-from-childhood-immunization-in-low/",
+      "translations": {
+        "de": {
+          "name": "Ozawa et al. 2016",
+          "description": "Ozawa et al. (2016) Return on investment from childhood immunization in low- and middle-income countries, 2011-20"
+        },
+        "it": {
+          "name": "Ozawa et al. 2016",
+          "description": "Ozawa et al. (2016) Return on investment from childhood immunization in low- and middle-income countries, 2011-20"
+        },
+        "fr": {
+          "name": "Ozawa et al. 2016",
+          "description": "Ozawa et al. (2016) Return on investment from childhood immunization in low- and middle-income countries, 2011-20"
+        },
+        "es": {
+          "name": "Ozawa et al. 2016",
+          "description": "Ozawa et al. (2016) Return on investment from childhood immunization in low- and middle-income countries, 2011-20"
+        },
+        "zh": {
+          "name": "Ozawa et al. 2016",
+          "description": "Ozawa 等（2016）Return on investment from childhood immunization in low- and middle-income countries, 2011-20"
+        },
+        "ar": {
+          "name": "Ozawa et al. 2016",
+          "description": "Ozawa et al. (2016) Return on investment from childhood immunization in low- and middle-income countries, 2011-20"
+        }
+      }
     },
     {
       "name": "WHO immunization coverage fact sheet",
       "description": "World Health Organization: Immunization coverage, fact sheet, based on the WHO/UNICEF estimates of national immunization coverage",
-      "url": "https://www.who.int/news-room/fact-sheets/detail/immunization-coverage"
+      "url": "https://www.who.int/news-room/fact-sheets/detail/immunization-coverage",
+      "translations": {
+        "de": {
+          "name": "WHO immunization coverage fact sheet",
+          "description": "Weltgesundheitsorganisation: Immunization coverage, Faktenblatt, beruhend auf den WHO/UNICEF-Schätzungen der nationalen Durchimpfungsraten"
+        },
+        "it": {
+          "name": "WHO immunization coverage fact sheet",
+          "description": "Organizzazione mondiale della sanità: Immunization coverage, scheda informativa, basata sulle stime OMS/UNICEF della copertura vaccinale nazionale"
+        },
+        "fr": {
+          "name": "WHO immunization coverage fact sheet",
+          "description": "Organisation mondiale de la santé : Immunization coverage, aide-mémoire, fondé sur les estimations OMS/UNICEF de la couverture vaccinale nationale"
+        },
+        "es": {
+          "name": "WHO immunization coverage fact sheet",
+          "description": "Organización Mundial de la Salud: Immunization coverage, nota descriptiva, basada en las estimaciones OMS/UNICEF de la cobertura nacional de vacunación"
+        },
+        "zh": {
+          "name": "WHO immunization coverage fact sheet",
+          "description": "世界卫生组织：Immunization coverage，概况介绍，基于世卫组织/联合国儿童基金会对各国免疫接种覆盖率的估计"
+        },
+        "ar": {
+          "name": "WHO immunization coverage fact sheet",
+          "description": "منظمة الصحة العالمية: Immunization coverage، صحيفة وقائع، استنادًا إلى تقديرات منظمة الصحة العالمية/اليونيسف للتغطية الوطنية بالتحصين"
+        }
+      }
     },
     {
       "name": "WHO (2023) Burden of disease attributable to unsafe WASH",
@@ -1182,122 +4102,746 @@
     {
       "name": "Hoddinott et al. 2008",
       "description": "Hoddinott, J., Maluccio, J. A., Behrman, J. R., Flores, R., Martorell, R. (2008) Effect of a nutrition intervention during early childhood on economic productivity in Guatemalan adults. The Lancet 371(9610), 411-416",
-      "doi": "10.1016/S0140-6736(08)60205-6"
+      "doi": "10.1016/S0140-6736(08)60205-6",
+      "translations": {
+        "de": {
+          "name": "Hoddinott et al. 2008",
+          "description": "Hoddinott, J., Maluccio, J. A., Behrman, J. R., Flores, R., Martorell, R. (2008) Effect of a nutrition intervention during early childhood on economic productivity in Guatemalan adults. The Lancet 371(9610), 411-416"
+        },
+        "it": {
+          "name": "Hoddinott et al. 2008",
+          "description": "Hoddinott, J., Maluccio, J. A., Behrman, J. R., Flores, R., Martorell, R. (2008) Effect of a nutrition intervention during early childhood on economic productivity in Guatemalan adults. The Lancet 371(9610), 411-416"
+        },
+        "fr": {
+          "name": "Hoddinott et al. 2008",
+          "description": "Hoddinott, J., Maluccio, J. A., Behrman, J. R., Flores, R., Martorell, R. (2008) Effect of a nutrition intervention during early childhood on economic productivity in Guatemalan adults. The Lancet 371(9610), 411-416"
+        },
+        "es": {
+          "name": "Hoddinott et al. 2008",
+          "description": "Hoddinott, J., Maluccio, J. A., Behrman, J. R., Flores, R., Martorell, R. (2008) Effect of a nutrition intervention during early childhood on economic productivity in Guatemalan adults. The Lancet 371(9610), 411-416"
+        },
+        "zh": {
+          "name": "Hoddinott et al. 2008",
+          "description": "Hoddinott, J., Maluccio, J. A., Behrman, J. R., Flores, R., Martorell, R.（2008）Effect of a nutrition intervention during early childhood on economic productivity in Guatemalan adults。The Lancet 371(9610)，411-416"
+        },
+        "ar": {
+          "name": "Hoddinott et al. 2008",
+          "description": "Hoddinott, J., Maluccio, J. A., Behrman, J. R., Flores, R., Martorell, R. (2008) Effect of a nutrition intervention during early childhood on economic productivity in Guatemalan adults. The Lancet 371(9610)، 411-416"
+        }
+      }
     },
     {
       "name": "Shekar et al. 2017",
       "description": "Shekar, M., Kakietek, J., Dayton Eberwein, J., Walters, D. (2017) An Investment Framework for Nutrition: Reaching the Global Targets for Stunting, Anemia, Breastfeeding, and Wasting. World Bank",
-      "doi": "10.1596/978-1-4648-1010-7"
+      "doi": "10.1596/978-1-4648-1010-7",
+      "translations": {
+        "de": {
+          "name": "Shekar et al. 2017",
+          "description": "Shekar, M., Kakietek, J., Dayton Eberwein, J., Walters, D. (2017) An Investment Framework for Nutrition: Reaching the Global Targets for Stunting, Anemia, Breastfeeding, and Wasting. Weltbank"
+        },
+        "it": {
+          "name": "Shekar et al. 2017",
+          "description": "Shekar, M., Kakietek, J., Dayton Eberwein, J., Walters, D. (2017) An Investment Framework for Nutrition: Reaching the Global Targets for Stunting, Anemia, Breastfeeding, and Wasting. Banca Mondiale"
+        },
+        "fr": {
+          "name": "Shekar et al. 2017",
+          "description": "Shekar, M., Kakietek, J., Dayton Eberwein, J., Walters, D. (2017) An Investment Framework for Nutrition: Reaching the Global Targets for Stunting, Anemia, Breastfeeding, and Wasting. Banque mondiale"
+        },
+        "es": {
+          "name": "Shekar et al. 2017",
+          "description": "Shekar, M., Kakietek, J., Dayton Eberwein, J., Walters, D. (2017) An Investment Framework for Nutrition: Reaching the Global Targets for Stunting, Anemia, Breastfeeding, and Wasting. Banco Mundial"
+        },
+        "zh": {
+          "name": "Shekar et al. 2017",
+          "description": "Shekar, M., Kakietek, J., Dayton Eberwein, J., Walters, D.（2017）An Investment Framework for Nutrition: Reaching the Global Targets for Stunting, Anemia, Breastfeeding, and Wasting。世界银行"
+        },
+        "ar": {
+          "name": "Shekar et al. 2017",
+          "description": "Shekar, M., Kakietek, J., Dayton Eberwein, J., Walters, D. (2017) An Investment Framework for Nutrition: Reaching the Global Targets for Stunting, Anemia, Breastfeeding, and Wasting. البنك الدولي"
+        }
+      }
     },
     {
       "name": "Egger et al. 2022",
       "description": "Egger, D., Haushofer, J., Miguel, E., Niehaus, P., Walker, M. (2022) General Equilibrium Effects of Cash Transfers: Experimental Evidence From Kenya. Econometrica 90(6), 2603-2643",
-      "doi": "10.3982/ECTA17945"
+      "doi": "10.3982/ECTA17945",
+      "translations": {
+        "de": {
+          "name": "Egger et al. 2022",
+          "description": "Egger, D., Haushofer, J., Miguel, E., Niehaus, P., Walker, M. (2022) General Equilibrium Effects of Cash Transfers: Experimental Evidence From Kenya. Econometrica 90(6), 2603-2643"
+        },
+        "it": {
+          "name": "Egger et al. 2022",
+          "description": "Egger, D., Haushofer, J., Miguel, E., Niehaus, P., Walker, M. (2022) General Equilibrium Effects of Cash Transfers: Experimental Evidence From Kenya. Econometrica 90(6), 2603-2643"
+        },
+        "fr": {
+          "name": "Egger et al. 2022",
+          "description": "Egger, D., Haushofer, J., Miguel, E., Niehaus, P., Walker, M. (2022) General Equilibrium Effects of Cash Transfers: Experimental Evidence From Kenya. Econometrica 90(6), 2603-2643"
+        },
+        "es": {
+          "name": "Egger et al. 2022",
+          "description": "Egger, D., Haushofer, J., Miguel, E., Niehaus, P., Walker, M. (2022) General Equilibrium Effects of Cash Transfers: Experimental Evidence From Kenya. Econometrica 90(6), 2603-2643"
+        },
+        "zh": {
+          "name": "Egger et al. 2022",
+          "description": "Egger, D., Haushofer, J., Miguel, E., Niehaus, P., Walker, M.（2022）General Equilibrium Effects of Cash Transfers: Experimental Evidence From Kenya。Econometrica 90(6)，2603-2643"
+        },
+        "ar": {
+          "name": "Egger et al. 2022",
+          "description": "Egger, D., Haushofer, J., Miguel, E., Niehaus, P., Walker, M. (2022) General Equilibrium Effects of Cash Transfers: Experimental Evidence From Kenya. Econometrica 90(6)، 2603-2643"
+        }
+      }
     },
     {
       "name": "Fiszbein & Schady 2009",
       "description": "Fiszbein, A., Schady, N. et al. (2009) Conditional Cash Transfers: Reducing Present and Future Poverty. World Bank Policy Research Report",
-      "doi": "10.1596/978-0-8213-7352-1"
+      "doi": "10.1596/978-0-8213-7352-1",
+      "translations": {
+        "de": {
+          "name": "Fiszbein & Schady 2009",
+          "description": "Fiszbein, A., Schady, N. et al. (2009) Conditional Cash Transfers: Reducing Present and Future Poverty. Policy Research Report der Weltbank"
+        },
+        "it": {
+          "name": "Fiszbein & Schady 2009",
+          "description": "Fiszbein, A., Schady, N. et al. (2009) Conditional Cash Transfers: Reducing Present and Future Poverty. Policy Research Report della Banca Mondiale"
+        },
+        "fr": {
+          "name": "Fiszbein & Schady 2009",
+          "description": "Fiszbein, A., Schady, N. et al. (2009) Conditional Cash Transfers: Reducing Present and Future Poverty. Policy Research Report de la Banque mondiale"
+        },
+        "es": {
+          "name": "Fiszbein & Schady 2009",
+          "description": "Fiszbein, A., Schady, N. et al. (2009) Conditional Cash Transfers: Reducing Present and Future Poverty. Policy Research Report del Banco Mundial"
+        },
+        "zh": {
+          "name": "Fiszbein & Schady 2009",
+          "description": "Fiszbein, A., Schady, N. 等（2009）Conditional Cash Transfers: Reducing Present and Future Poverty。世界银行 Policy Research Report"
+        },
+        "ar": {
+          "name": "Fiszbein & Schady 2009",
+          "description": "Fiszbein, A., Schady, N. et al. (2009) Conditional Cash Transfers: Reducing Present and Future Poverty. Policy Research Report الصادر عن البنك الدولي"
+        }
+      }
     },
     {
       "name": "Banerjee et al. 2015",
       "description": "Banerjee, A., Duflo, E., Goldberg, N., Karlan, D., Osei, R., Parienté, W., Shapiro, J., Thuysbaert, B., Udry, C. (2015) A multifaceted program causes lasting progress for the very poor: Evidence from six countries. Science 348(6236), 1260799",
-      "doi": "10.1126/science.1260799"
+      "doi": "10.1126/science.1260799",
+      "translations": {
+        "de": {
+          "name": "Banerjee et al. 2015",
+          "description": "Banerjee, A., Duflo, E., Goldberg, N., Karlan, D., Osei, R., Parienté, W., Shapiro, J., Thuysbaert, B., Udry, C. (2015) A multifaceted program causes lasting progress for the very poor: Evidence from six countries. Science 348(6236), 1260799"
+        },
+        "it": {
+          "name": "Banerjee et al. 2015",
+          "description": "Banerjee, A., Duflo, E., Goldberg, N., Karlan, D., Osei, R., Parienté, W., Shapiro, J., Thuysbaert, B., Udry, C. (2015) A multifaceted program causes lasting progress for the very poor: Evidence from six countries. Science 348(6236), 1260799"
+        },
+        "fr": {
+          "name": "Banerjee et al. 2015",
+          "description": "Banerjee, A., Duflo, E., Goldberg, N., Karlan, D., Osei, R., Parienté, W., Shapiro, J., Thuysbaert, B., Udry, C. (2015) A multifaceted program causes lasting progress for the very poor: Evidence from six countries. Science 348(6236), 1260799"
+        },
+        "es": {
+          "name": "Banerjee et al. 2015",
+          "description": "Banerjee, A., Duflo, E., Goldberg, N., Karlan, D., Osei, R., Parienté, W., Shapiro, J., Thuysbaert, B., Udry, C. (2015) A multifaceted program causes lasting progress for the very poor: Evidence from six countries. Science 348(6236), 1260799"
+        },
+        "zh": {
+          "name": "Banerjee et al. 2015",
+          "description": "Banerjee, A., Duflo, E., Goldberg, N., Karlan, D., Osei, R., Parienté, W., Shapiro, J., Thuysbaert, B., Udry, C.（2015）A multifaceted program causes lasting progress for the very poor: Evidence from six countries。Science 348(6236)，1260799"
+        },
+        "ar": {
+          "name": "Banerjee et al. 2015",
+          "description": "Banerjee, A., Duflo, E., Goldberg, N., Karlan, D., Osei, R., Parienté, W., Shapiro, J., Thuysbaert, B., Udry, C. (2015) A multifaceted program causes lasting progress for the very poor: Evidence from six countries. Science 348(6236)، 1260799"
+        }
+      }
     },
     {
       "name": "Hoynes & Patel 2018",
       "description": "Hoynes, H. W., Patel, A. J. (2018) Effective Policy for Reducing Poverty and Inequality? The Earned Income Tax Credit and the Distribution of Income. Journal of Human Resources 53(4), 859-890",
-      "doi": "10.3368/jhr.53.4.1115.7494R1"
+      "doi": "10.3368/jhr.53.4.1115.7494R1",
+      "translations": {
+        "de": {
+          "name": "Hoynes & Patel 2018",
+          "description": "Hoynes, H. W., Patel, A. J. (2018) Effective Policy for Reducing Poverty and Inequality? The Earned Income Tax Credit and the Distribution of Income. Journal of Human Resources 53(4), 859-890"
+        },
+        "it": {
+          "name": "Hoynes & Patel 2018",
+          "description": "Hoynes, H. W., Patel, A. J. (2018) Effective Policy for Reducing Poverty and Inequality? The Earned Income Tax Credit and the Distribution of Income. Journal of Human Resources 53(4), 859-890"
+        },
+        "fr": {
+          "name": "Hoynes & Patel 2018",
+          "description": "Hoynes, H. W., Patel, A. J. (2018) Effective Policy for Reducing Poverty and Inequality? The Earned Income Tax Credit and the Distribution of Income. Journal of Human Resources 53(4), 859-890"
+        },
+        "es": {
+          "name": "Hoynes & Patel 2018",
+          "description": "Hoynes, H. W., Patel, A. J. (2018) Effective Policy for Reducing Poverty and Inequality? The Earned Income Tax Credit and the Distribution of Income. Journal of Human Resources 53(4), 859-890"
+        },
+        "zh": {
+          "name": "Hoynes & Patel 2018",
+          "description": "Hoynes, H. W., Patel, A. J.（2018）Effective Policy for Reducing Poverty and Inequality? The Earned Income Tax Credit and the Distribution of Income。Journal of Human Resources 53(4)，859-890"
+        },
+        "ar": {
+          "name": "Hoynes & Patel 2018",
+          "description": "Hoynes, H. W., Patel, A. J. (2018) Effective Policy for Reducing Poverty and Inequality? The Earned Income Tax Credit and the Distribution of Income. Journal of Human Resources 53(4)، 859-890"
+        }
+      }
     },
     {
       "name": "ILO 2018 informal economy",
       "description": "International Labour Organization (2018) Women and men in the informal economy: A statistical picture. Third edition. ILO, Geneva",
-      "url": "https://www.ilo.org/publications/women-and-men-informal-economy-statistical-picture-third-edition"
+      "url": "https://www.ilo.org/publications/women-and-men-informal-economy-statistical-picture-third-edition",
+      "translations": {
+        "de": {
+          "name": "ILO 2018 informal economy",
+          "description": "Internationale Arbeitsorganisation (2018) Women and men in the informal economy: A statistical picture. Dritte Auflage. IAO, Genf"
+        },
+        "it": {
+          "name": "ILO 2018 informal economy",
+          "description": "Organizzazione internazionale del lavoro (2018) Women and men in the informal economy: A statistical picture. Terza edizione. OIL, Ginevra"
+        },
+        "fr": {
+          "name": "ILO 2018 informal economy",
+          "description": "Organisation internationale du Travail (2018) Women and men in the informal economy: A statistical picture. Troisième édition. OIT, Genève"
+        },
+        "es": {
+          "name": "ILO 2018 informal economy",
+          "description": "Organización Internacional del Trabajo (2018) Women and men in the informal economy: A statistical picture. Tercera edición. OIT, Ginebra"
+        },
+        "zh": {
+          "name": "ILO 2018 informal economy",
+          "description": "国际劳工组织（2018）Women and men in the informal economy: A statistical picture。第三版。国际劳工组织，日内瓦"
+        },
+        "ar": {
+          "name": "ILO 2018 informal economy",
+          "description": "منظمة العمل الدولية (2018) Women and men in the informal economy: A statistical picture. الطبعة الثالثة. منظمة العمل الدولية، جنيف"
+        }
+      }
     },
     {
       "name": "World Bank and UNICEF 2023",
       "description": "World Bank Group, UNICEF (2023) Global Trends in Child Monetary Poverty According to International Poverty Lines",
-      "url": "https://www.unicef.org/documents/child-poverty-trends"
+      "url": "https://www.unicef.org/documents/child-poverty-trends",
+      "translations": {
+        "de": {
+          "name": "World Bank and UNICEF 2023",
+          "description": "Weltbankgruppe, UNICEF (2023) Global Trends in Child Monetary Poverty According to International Poverty Lines"
+        },
+        "it": {
+          "name": "World Bank and UNICEF 2023",
+          "description": "Gruppo della Banca Mondiale, UNICEF (2023) Global Trends in Child Monetary Poverty According to International Poverty Lines"
+        },
+        "fr": {
+          "name": "World Bank and UNICEF 2023",
+          "description": "Groupe de la Banque mondiale, UNICEF (2023) Global Trends in Child Monetary Poverty According to International Poverty Lines"
+        },
+        "es": {
+          "name": "World Bank and UNICEF 2023",
+          "description": "Grupo del Banco Mundial, UNICEF (2023) Global Trends in Child Monetary Poverty According to International Poverty Lines"
+        },
+        "zh": {
+          "name": "World Bank and UNICEF 2023",
+          "description": "世界银行集团、联合国儿童基金会（2023）Global Trends in Child Monetary Poverty According to International Poverty Lines"
+        },
+        "ar": {
+          "name": "World Bank and UNICEF 2023",
+          "description": "مجموعة البنك الدولي، اليونيسف (2023) Global Trends in Child Monetary Poverty According to International Poverty Lines"
+        }
+      }
     },
     {
       "name": "ILO and UNICEF 2023",
       "description": "ILO, UNICEF (2023) More than a billion reasons: The urgent need to build universal social protection for children. Second ILO-UNICEF joint report on social protection for children",
-      "url": "https://www.unicef.org/documents/urgent-need-for-universal-social-protection"
+      "url": "https://www.unicef.org/documents/urgent-need-for-universal-social-protection",
+      "translations": {
+        "de": {
+          "name": "ILO and UNICEF 2023",
+          "description": "IAO, UNICEF (2023) More than a billion reasons: The urgent need to build universal social protection for children. Zweiter gemeinsamer Bericht von IAO und UNICEF über den sozialen Schutz von Kindern"
+        },
+        "it": {
+          "name": "ILO and UNICEF 2023",
+          "description": "OIL, UNICEF (2023) More than a billion reasons: The urgent need to build universal social protection for children. Secondo rapporto congiunto OIL-UNICEF sulla protezione sociale dei bambini"
+        },
+        "fr": {
+          "name": "ILO and UNICEF 2023",
+          "description": "OIT, UNICEF (2023) More than a billion reasons: The urgent need to build universal social protection for children. Deuxième rapport conjoint OIT-UNICEF sur la protection sociale des enfants"
+        },
+        "es": {
+          "name": "ILO and UNICEF 2023",
+          "description": "OIT, UNICEF (2023) More than a billion reasons: The urgent need to build universal social protection for children. Segundo informe conjunto OIT-UNICEF sobre la protección social de la infancia"
+        },
+        "zh": {
+          "name": "ILO and UNICEF 2023",
+          "description": "国际劳工组织、联合国儿童基金会（2023）More than a billion reasons: The urgent need to build universal social protection for children。国际劳工组织与联合国儿童基金会关于儿童社会保护的第二份联合报告"
+        },
+        "ar": {
+          "name": "ILO and UNICEF 2023",
+          "description": "منظمة العمل الدولية، اليونيسف (2023) More than a billion reasons: The urgent need to build universal social protection for children. التقرير المشترك الثاني لمنظمة العمل الدولية واليونيسف بشأن الحماية الاجتماعية للأطفال"
+        }
+      }
     },
     {
       "name": "ILO 2021 World Social Protection Report",
       "description": "International Labour Organization (2021) World Social Protection Report 2020-22: Social protection at the crossroads - in pursuit of a better future. ILO, Geneva",
-      "url": "https://www.ilo.org/publications/flagship-reports/world-social-protection-report-2020-22-social-protection-crossroads-pursuit"
+      "url": "https://www.ilo.org/publications/flagship-reports/world-social-protection-report-2020-22-social-protection-crossroads-pursuit",
+      "translations": {
+        "de": {
+          "name": "ILO 2021 World Social Protection Report",
+          "description": "Internationale Arbeitsorganisation (2021) World Social Protection Report 2020-22: Social protection at the crossroads - in pursuit of a better future. IAO, Genf"
+        },
+        "it": {
+          "name": "ILO 2021 World Social Protection Report",
+          "description": "Organizzazione internazionale del lavoro (2021) World Social Protection Report 2020-22: Social protection at the crossroads - in pursuit of a better future. OIL, Ginevra"
+        },
+        "fr": {
+          "name": "ILO 2021 World Social Protection Report",
+          "description": "Organisation internationale du Travail (2021) World Social Protection Report 2020-22: Social protection at the crossroads - in pursuit of a better future. OIT, Genève"
+        },
+        "es": {
+          "name": "ILO 2021 World Social Protection Report",
+          "description": "Organización Internacional del Trabajo (2021) World Social Protection Report 2020-22: Social protection at the crossroads - in pursuit of a better future. OIT, Ginebra"
+        },
+        "zh": {
+          "name": "ILO 2021 World Social Protection Report",
+          "description": "国际劳工组织（2021）World Social Protection Report 2020-22: Social protection at the crossroads - in pursuit of a better future。国际劳工组织，日内瓦"
+        },
+        "ar": {
+          "name": "ILO 2021 World Social Protection Report",
+          "description": "منظمة العمل الدولية (2021) World Social Protection Report 2020-22: Social protection at the crossroads - in pursuit of a better future. منظمة العمل الدولية، جنيف"
+        }
+      }
     },
     {
       "name": "WHO World Bank (2023) Tracking universal health coverage",
       "description": "World Health Organization, World Bank (2023): Tracking universal health coverage: 2023 global monitoring report, executive summary. In 2019 about 2 billion people experienced financial hardship due to out-of-pocket spending on health, including 344 million people living in extreme poverty; 1.04 billion people or 13.5 percent of the global population lived in households spending more than 10 percent of the household budget on out-of-pocket health expenses, up from 588 million in 2000; 1.3 billion people incurred impoverishing health spending at the relative poverty lines.",
-      "url": "https://www.who.int/publications/i/item/9789240080393"
+      "url": "https://www.who.int/publications/i/item/9789240080393",
+      "translations": {
+        "de": {
+          "name": "WHO World Bank (2023) Tracking universal health coverage",
+          "description": "Weltgesundheitsorganisation, Weltbank (2023): Tracking universal health coverage: 2023 global monitoring report, Zusammenfassung. Im Jahr 2019 gerieten rund 2 Milliarden Menschen durch Gesundheitsausgaben aus eigener Tasche in finanzielle Not, darunter 344 Millionen Menschen in extremer Armut; 1,04 Milliarden Menschen oder 13,5 Prozent der Weltbevölkerung lebten in Haushalten, die mehr als 10 Prozent des Haushaltsbudgets für Gesundheitsausgaben aus eigener Tasche aufwendeten, gegenüber 588 Millionen im Jahr 2000; 1,3 Milliarden Menschen hatten nach den relativen Armutsgrenzen verarmende Gesundheitsausgaben."
+        },
+        "it": {
+          "name": "WHO World Bank (2023) Tracking universal health coverage",
+          "description": "Organizzazione mondiale della sanità, Banca Mondiale (2023): Tracking universal health coverage: 2023 global monitoring report, sintesi. Nel 2019 circa 2 miliardi di persone hanno subito difficoltà finanziarie a causa della spesa sanitaria a proprio carico, tra cui 344 milioni di persone che vivevano in povertà estrema; 1,04 miliardi di persone, pari al 13,5 percento della popolazione mondiale, vivevano in famiglie che spendevano più del 10 percento del bilancio familiare in spese sanitarie a proprio carico, rispetto ai 588 milioni del 2000; 1,3 miliardi di persone hanno sostenuto spese sanitarie impoverenti secondo le soglie di povertà relativa."
+        },
+        "fr": {
+          "name": "WHO World Bank (2023) Tracking universal health coverage",
+          "description": "Organisation mondiale de la santé, Banque mondiale (2023) : Tracking universal health coverage: 2023 global monitoring report, résumé d'orientation. En 2019, environ 2 milliards de personnes ont connu des difficultés financières dues aux dépenses de santé à leur charge, dont 344 millions de personnes vivant dans l'extrême pauvreté ; 1,04 milliard de personnes, soit 13,5 pour cent de la population mondiale, vivaient dans des ménages consacrant plus de 10 pour cent du budget du ménage aux dépenses de santé à leur charge, contre 588 millions en 2000 ; 1,3 milliard de personnes ont subi des dépenses de santé appauvrissantes selon les seuils de pauvreté relative."
+        },
+        "es": {
+          "name": "WHO World Bank (2023) Tracking universal health coverage",
+          "description": "Organización Mundial de la Salud, Banco Mundial (2023): Tracking universal health coverage: 2023 global monitoring report, resumen ejecutivo. En 2019, unos 2 mil millones de personas sufrieron dificultades financieras debido al gasto de bolsillo en salud, incluidos 344 millones de personas que vivían en pobreza extrema; 1,04 mil millones de personas o el 13,5 por ciento de la población mundial vivían en hogares que gastaban más del 10 por ciento del presupuesto del hogar en gastos de bolsillo en salud, frente a 588 millones en 2000; 1,3 mil millones de personas incurrieron en gastos de salud empobrecedores según las líneas de pobreza relativa."
+        },
+        "zh": {
+          "name": "WHO World Bank (2023) Tracking universal health coverage",
+          "description": "世界卫生组织、世界银行（2023）：Tracking universal health coverage: 2023 global monitoring report，执行摘要。2019 年约有 20 亿人因自付卫生支出而陷入经济困难，其中包括 3.44 亿生活在极端贫困中的人；10.4 亿人即全球人口的 13.5% 生活在自付卫生支出超过家庭预算 10% 的家庭中，高于 2000 年的 5.88 亿；按相对贫困线计算，有 13 亿人发生了致贫性卫生支出。"
+        },
+        "ar": {
+          "name": "WHO World Bank (2023) Tracking universal health coverage",
+          "description": "منظمة الصحة العالمية، البنك الدولي (2023): Tracking universal health coverage: 2023 global monitoring report، الملخص التنفيذي. في عام 2019 عانى نحو 2 مليار شخص من ضائقة مالية بسبب الإنفاق الصحي من الجيب، منهم 344 مليون شخص يعيشون في فقر مدقع؛ وعاش 1.04 مليار شخص أو 13.5 في المئة من سكان العالم في أسر تنفق أكثر من 10 في المئة من ميزانية الأسرة على النفقات الصحية من الجيب، ارتفاعًا من 588 مليونًا في عام 2000؛ وتكبّد 1.3 مليار شخص إنفاقًا صحيًا مُفقِرًا وفق خطوط الفقر النسبي."
+        }
+      }
     },
     {
       "name": "World Bank 2018 State of Social Safety Nets",
       "description": "World Bank (2018) The State of Social Safety Nets 2018. World Bank, Washington DC",
-      "doi": "10.1596/978-1-4648-1254-5"
+      "doi": "10.1596/978-1-4648-1254-5",
+      "translations": {
+        "de": {
+          "name": "World Bank 2018 State of Social Safety Nets",
+          "description": "Weltbank (2018) The State of Social Safety Nets 2018. Weltbank, Washington DC"
+        },
+        "it": {
+          "name": "World Bank 2018 State of Social Safety Nets",
+          "description": "Banca Mondiale (2018) The State of Social Safety Nets 2018. Banca Mondiale, Washington DC"
+        },
+        "fr": {
+          "name": "World Bank 2018 State of Social Safety Nets",
+          "description": "Banque mondiale (2018) The State of Social Safety Nets 2018. Banque mondiale, Washington DC"
+        },
+        "es": {
+          "name": "World Bank 2018 State of Social Safety Nets",
+          "description": "Banco Mundial (2018) The State of Social Safety Nets 2018. Banco Mundial, Washington D. C."
+        },
+        "zh": {
+          "name": "World Bank 2018 State of Social Safety Nets",
+          "description": "世界银行（2018）The State of Social Safety Nets 2018。世界银行，华盛顿特区"
+        },
+        "ar": {
+          "name": "World Bank 2018 State of Social Safety Nets",
+          "description": "البنك الدولي (2018) The State of Social Safety Nets 2018. البنك الدولي، واشنطن العاصمة"
+        }
+      }
     },
     {
       "name": "Dinkelman 2011",
       "description": "Dinkelman, T. (2011) The Effects of Rural Electrification on Employment: New Evidence from South Africa. American Economic Review 101(7), 3078-3108",
-      "doi": "10.1257/aer.101.7.3078"
+      "doi": "10.1257/aer.101.7.3078",
+      "translations": {
+        "de": {
+          "name": "Dinkelman 2011",
+          "description": "Dinkelman, T. (2011) The Effects of Rural Electrification on Employment: New Evidence from South Africa. American Economic Review 101(7), 3078-3108"
+        },
+        "it": {
+          "name": "Dinkelman 2011",
+          "description": "Dinkelman, T. (2011) The Effects of Rural Electrification on Employment: New Evidence from South Africa. American Economic Review 101(7), 3078-3108"
+        },
+        "fr": {
+          "name": "Dinkelman 2011",
+          "description": "Dinkelman, T. (2011) The Effects of Rural Electrification on Employment: New Evidence from South Africa. American Economic Review 101(7), 3078-3108"
+        },
+        "es": {
+          "name": "Dinkelman 2011",
+          "description": "Dinkelman, T. (2011) The Effects of Rural Electrification on Employment: New Evidence from South Africa. American Economic Review 101(7), 3078-3108"
+        },
+        "zh": {
+          "name": "Dinkelman 2011",
+          "description": "Dinkelman, T.（2011）The Effects of Rural Electrification on Employment: New Evidence from South Africa。American Economic Review 101(7)，3078-3108"
+        },
+        "ar": {
+          "name": "Dinkelman 2011",
+          "description": "Dinkelman, T. (2011) The Effects of Rural Electrification on Employment: New Evidence from South Africa. American Economic Review 101(7)، 3078-3108"
+        }
+      }
     },
     {
       "name": "Khandker, Bakht & Koolwal 2009",
       "description": "Khandker, S. R., Bakht, Z., Koolwal, G. B. (2009) The Poverty Impact of Rural Roads: Evidence from Bangladesh. Economic Development and Cultural Change 57(4), 685-722",
-      "doi": "10.1086/598765"
+      "doi": "10.1086/598765",
+      "translations": {
+        "de": {
+          "name": "Khandker, Bakht & Koolwal 2009",
+          "description": "Khandker, S. R., Bakht, Z., Koolwal, G. B. (2009) The Poverty Impact of Rural Roads: Evidence from Bangladesh. Economic Development and Cultural Change 57(4), 685-722"
+        },
+        "it": {
+          "name": "Khandker, Bakht & Koolwal 2009",
+          "description": "Khandker, S. R., Bakht, Z., Koolwal, G. B. (2009) The Poverty Impact of Rural Roads: Evidence from Bangladesh. Economic Development and Cultural Change 57(4), 685-722"
+        },
+        "fr": {
+          "name": "Khandker, Bakht & Koolwal 2009",
+          "description": "Khandker, S. R., Bakht, Z., Koolwal, G. B. (2009) The Poverty Impact of Rural Roads: Evidence from Bangladesh. Economic Development and Cultural Change 57(4), 685-722"
+        },
+        "es": {
+          "name": "Khandker, Bakht & Koolwal 2009",
+          "description": "Khandker, S. R., Bakht, Z., Koolwal, G. B. (2009) The Poverty Impact of Rural Roads: Evidence from Bangladesh. Economic Development and Cultural Change 57(4), 685-722"
+        },
+        "zh": {
+          "name": "Khandker, Bakht & Koolwal 2009",
+          "description": "Khandker, S. R., Bakht, Z., Koolwal, G. B.（2009）The Poverty Impact of Rural Roads: Evidence from Bangladesh。Economic Development and Cultural Change 57(4)，685-722"
+        },
+        "ar": {
+          "name": "Khandker, Bakht & Koolwal 2009",
+          "description": "Khandker, S. R., Bakht, Z., Koolwal, G. B. (2009) The Poverty Impact of Rural Roads: Evidence from Bangladesh. Economic Development and Cultural Change 57(4)، 685-722"
+        }
+      }
     },
     {
       "name": "Suri & Jack 2016",
       "description": "Suri, T., Jack, W. (2016) The long-run poverty and gender impacts of mobile money. Science 354(6317), 1288-1292",
-      "doi": "10.1126/science.aah5309"
+      "doi": "10.1126/science.aah5309",
+      "translations": {
+        "de": {
+          "name": "Suri & Jack 2016",
+          "description": "Suri, T., Jack, W. (2016) The long-run poverty and gender impacts of mobile money. Science 354(6317), 1288-1292"
+        },
+        "it": {
+          "name": "Suri & Jack 2016",
+          "description": "Suri, T., Jack, W. (2016) The long-run poverty and gender impacts of mobile money. Science 354(6317), 1288-1292"
+        },
+        "fr": {
+          "name": "Suri & Jack 2016",
+          "description": "Suri, T., Jack, W. (2016) The long-run poverty and gender impacts of mobile money. Science 354(6317), 1288-1292"
+        },
+        "es": {
+          "name": "Suri & Jack 2016",
+          "description": "Suri, T., Jack, W. (2016) The long-run poverty and gender impacts of mobile money. Science 354(6317), 1288-1292"
+        },
+        "zh": {
+          "name": "Suri & Jack 2016",
+          "description": "Suri, T., Jack, W.（2016）The long-run poverty and gender impacts of mobile money。Science 354(6317)，1288-1292"
+        },
+        "ar": {
+          "name": "Suri & Jack 2016",
+          "description": "Suri, T., Jack, W. (2016) The long-run poverty and gender impacts of mobile money. Science 354(6317)، 1288-1292"
+        }
+      }
     },
     {
       "name": "Demirgüç-Kunt et al. 2022",
       "description": "Demirgüç-Kunt, A., Klapper, L., Singer, D., Ansar, S. (2022) The Global Findex Database 2021: Financial Inclusion, Digital Payments, and Resilience in the Age of COVID-19. World Bank",
-      "doi": "10.1596/978-1-4648-1897-4"
+      "doi": "10.1596/978-1-4648-1897-4",
+      "translations": {
+        "de": {
+          "name": "Demirgüç-Kunt et al. 2022",
+          "description": "Demirgüç-Kunt, A., Klapper, L., Singer, D., Ansar, S. (2022) The Global Findex Database 2021: Financial Inclusion, Digital Payments, and Resilience in the Age of COVID-19. Weltbank"
+        },
+        "it": {
+          "name": "Demirgüç-Kunt et al. 2022",
+          "description": "Demirgüç-Kunt, A., Klapper, L., Singer, D., Ansar, S. (2022) The Global Findex Database 2021: Financial Inclusion, Digital Payments, and Resilience in the Age of COVID-19. Banca Mondiale"
+        },
+        "fr": {
+          "name": "Demirgüç-Kunt et al. 2022",
+          "description": "Demirgüç-Kunt, A., Klapper, L., Singer, D., Ansar, S. (2022) The Global Findex Database 2021: Financial Inclusion, Digital Payments, and Resilience in the Age of COVID-19. Banque mondiale"
+        },
+        "es": {
+          "name": "Demirgüç-Kunt et al. 2022",
+          "description": "Demirgüç-Kunt, A., Klapper, L., Singer, D., Ansar, S. (2022) The Global Findex Database 2021: Financial Inclusion, Digital Payments, and Resilience in the Age of COVID-19. Banco Mundial"
+        },
+        "zh": {
+          "name": "Demirgüç-Kunt et al. 2022",
+          "description": "Demirgüç-Kunt, A., Klapper, L., Singer, D., Ansar, S.（2022）The Global Findex Database 2021: Financial Inclusion, Digital Payments, and Resilience in the Age of COVID-19。世界银行"
+        },
+        "ar": {
+          "name": "Demirgüç-Kunt et al. 2022",
+          "description": "Demirgüç-Kunt, A., Klapper, L., Singer, D., Ansar, S. (2022) The Global Findex Database 2021: Financial Inclusion, Digital Payments, and Resilience in the Age of COVID-19. البنك الدولي"
+        }
+      }
     },
     {
       "name": "Galiani & Schargrodsky 2010",
       "description": "Galiani, S., Schargrodsky, E. (2010) Property rights for the poor: Effects of land titling. Journal of Public Economics 94(9-10), 700-729",
-      "doi": "10.1016/j.jpubeco.2010.06.002"
+      "doi": "10.1016/j.jpubeco.2010.06.002",
+      "translations": {
+        "de": {
+          "name": "Galiani & Schargrodsky 2010",
+          "description": "Galiani, S., Schargrodsky, E. (2010) Property rights for the poor: Effects of land titling. Journal of Public Economics 94(9-10), 700-729"
+        },
+        "it": {
+          "name": "Galiani & Schargrodsky 2010",
+          "description": "Galiani, S., Schargrodsky, E. (2010) Property rights for the poor: Effects of land titling. Journal of Public Economics 94(9-10), 700-729"
+        },
+        "fr": {
+          "name": "Galiani & Schargrodsky 2010",
+          "description": "Galiani, S., Schargrodsky, E. (2010) Property rights for the poor: Effects of land titling. Journal of Public Economics 94(9-10), 700-729"
+        },
+        "es": {
+          "name": "Galiani & Schargrodsky 2010",
+          "description": "Galiani, S., Schargrodsky, E. (2010) Property rights for the poor: Effects of land titling. Journal of Public Economics 94(9-10), 700-729"
+        },
+        "zh": {
+          "name": "Galiani & Schargrodsky 2010",
+          "description": "Galiani, S., Schargrodsky, E.（2010）Property rights for the poor: Effects of land titling。Journal of Public Economics 94(9-10)，700-729"
+        },
+        "ar": {
+          "name": "Galiani & Schargrodsky 2010",
+          "description": "Galiani, S., Schargrodsky, E. (2010) Property rights for the poor: Effects of land titling. Journal of Public Economics 94(9-10)، 700-729"
+        }
+      }
     },
     {
       "name": "Castañeda et al. 2018",
       "description": "Castañeda, A., Doan, D., Newhouse, D., Nguyen, M. C., Uematsu, H., Azevedo, J. P. (2018) A New Profile of the Global Poor. World Development 101, 250-267",
-      "doi": "10.1016/j.worlddev.2017.08.002"
+      "doi": "10.1016/j.worlddev.2017.08.002",
+      "translations": {
+        "de": {
+          "name": "Castañeda et al. 2018",
+          "description": "Castañeda, A., Doan, D., Newhouse, D., Nguyen, M. C., Uematsu, H., Azevedo, J. P. (2018) A New Profile of the Global Poor. World Development 101, 250-267"
+        },
+        "it": {
+          "name": "Castañeda et al. 2018",
+          "description": "Castañeda, A., Doan, D., Newhouse, D., Nguyen, M. C., Uematsu, H., Azevedo, J. P. (2018) A New Profile of the Global Poor. World Development 101, 250-267"
+        },
+        "fr": {
+          "name": "Castañeda et al. 2018",
+          "description": "Castañeda, A., Doan, D., Newhouse, D., Nguyen, M. C., Uematsu, H., Azevedo, J. P. (2018) A New Profile of the Global Poor. World Development 101, 250-267"
+        },
+        "es": {
+          "name": "Castañeda et al. 2018",
+          "description": "Castañeda, A., Doan, D., Newhouse, D., Nguyen, M. C., Uematsu, H., Azevedo, J. P. (2018) A New Profile of the Global Poor. World Development 101, 250-267"
+        },
+        "zh": {
+          "name": "Castañeda et al. 2018",
+          "description": "Castañeda, A., Doan, D., Newhouse, D., Nguyen, M. C., Uematsu, H., Azevedo, J. P.（2018）A New Profile of the Global Poor。World Development 101，250-267"
+        },
+        "ar": {
+          "name": "Castañeda et al. 2018",
+          "description": "Castañeda, A., Doan, D., Newhouse, D., Nguyen, M. C., Uematsu, H., Azevedo, J. P. (2018) A New Profile of the Global Poor. World Development 101، 250-267"
+        }
+      }
     },
     {
       "name": "Dollar & Kraay 2004",
       "description": "Dollar, D., Kraay, A. (2004) Trade, Growth, and Poverty. The Economic Journal 114(493), F22-F49",
-      "doi": "10.1111/j.0013-0133.2004.00186.x"
+      "doi": "10.1111/j.0013-0133.2004.00186.x",
+      "translations": {
+        "de": {
+          "name": "Dollar & Kraay 2004",
+          "description": "Dollar, D., Kraay, A. (2004) Trade, Growth, and Poverty. The Economic Journal 114(493), F22-F49"
+        },
+        "it": {
+          "name": "Dollar & Kraay 2004",
+          "description": "Dollar, D., Kraay, A. (2004) Trade, Growth, and Poverty. The Economic Journal 114(493), F22-F49"
+        },
+        "fr": {
+          "name": "Dollar & Kraay 2004",
+          "description": "Dollar, D., Kraay, A. (2004) Trade, Growth, and Poverty. The Economic Journal 114(493), F22-F49"
+        },
+        "es": {
+          "name": "Dollar & Kraay 2004",
+          "description": "Dollar, D., Kraay, A. (2004) Trade, Growth, and Poverty. The Economic Journal 114(493), F22-F49"
+        },
+        "zh": {
+          "name": "Dollar & Kraay 2004",
+          "description": "Dollar, D., Kraay, A.（2004）Trade, Growth, and Poverty。The Economic Journal 114(493)，F22-F49"
+        },
+        "ar": {
+          "name": "Dollar & Kraay 2004",
+          "description": "Dollar, D., Kraay, A. (2004) Trade, Growth, and Poverty. The Economic Journal 114(493)، F22-F49"
+        }
+      }
     },
     {
       "name": "ILO 2020 Global Wage Report",
       "description": "International Labour Organization (2020) Global Wage Report 2020-21: Wages and minimum wages in the time of COVID-19. ILO, Geneva",
-      "url": "https://www.ilo.org/resource/news/covid-19-drives-wages-down-new-ilo-report-finds"
+      "url": "https://www.ilo.org/resource/news/covid-19-drives-wages-down-new-ilo-report-finds",
+      "translations": {
+        "de": {
+          "name": "ILO 2020 Global Wage Report",
+          "description": "Internationale Arbeitsorganisation (2020) Global Wage Report 2020-21: Wages and minimum wages in the time of COVID-19. IAO, Genf"
+        },
+        "it": {
+          "name": "ILO 2020 Global Wage Report",
+          "description": "Organizzazione internazionale del lavoro (2020) Global Wage Report 2020-21: Wages and minimum wages in the time of COVID-19. OIL, Ginevra"
+        },
+        "fr": {
+          "name": "ILO 2020 Global Wage Report",
+          "description": "Organisation internationale du Travail (2020) Global Wage Report 2020-21: Wages and minimum wages in the time of COVID-19. OIT, Genève"
+        },
+        "es": {
+          "name": "ILO 2020 Global Wage Report",
+          "description": "Organización Internacional del Trabajo (2020) Global Wage Report 2020-21: Wages and minimum wages in the time of COVID-19. OIT, Ginebra"
+        },
+        "zh": {
+          "name": "ILO 2020 Global Wage Report",
+          "description": "国际劳工组织（2020）Global Wage Report 2020-21: Wages and minimum wages in the time of COVID-19。国际劳工组织，日内瓦"
+        },
+        "ar": {
+          "name": "ILO 2020 Global Wage Report",
+          "description": "منظمة العمل الدولية (2020) Global Wage Report 2020-21: Wages and minimum wages in the time of COVID-19. منظمة العمل الدولية، جنيف"
+        }
+      }
     },
     {
       "name": "Aubry et al. 2020",
       "description": "Aubry, T., Bloch, G., Brcic, V., Saad, A., Magwood, O., Abdalla, T., Alkhateeb, Q., Xie, E., Mathew, C., Hannigan, T., Costello, C., Thavorn, K., Stergiopoulos, V., Tugwell, P., Pottie, K. (2020) Effectiveness of permanent supportive housing and income assistance interventions for homeless individuals in high-income countries: a systematic review. The Lancet Public Health 5(6), e342-e360",
-      "doi": "10.1016/S2468-2667(20)30055-4"
+      "doi": "10.1016/S2468-2667(20)30055-4",
+      "translations": {
+        "de": {
+          "name": "Aubry et al. 2020",
+          "description": "Aubry, T., Bloch, G., Brcic, V., Saad, A., Magwood, O., Abdalla, T., Alkhateeb, Q., Xie, E., Mathew, C., Hannigan, T., Costello, C., Thavorn, K., Stergiopoulos, V., Tugwell, P., Pottie, K. (2020) Effectiveness of permanent supportive housing and income assistance interventions for homeless individuals in high-income countries: a systematic review. The Lancet Public Health 5(6), e342-e360"
+        },
+        "it": {
+          "name": "Aubry et al. 2020",
+          "description": "Aubry, T., Bloch, G., Brcic, V., Saad, A., Magwood, O., Abdalla, T., Alkhateeb, Q., Xie, E., Mathew, C., Hannigan, T., Costello, C., Thavorn, K., Stergiopoulos, V., Tugwell, P., Pottie, K. (2020) Effectiveness of permanent supportive housing and income assistance interventions for homeless individuals in high-income countries: a systematic review. The Lancet Public Health 5(6), e342-e360"
+        },
+        "fr": {
+          "name": "Aubry et al. 2020",
+          "description": "Aubry, T., Bloch, G., Brcic, V., Saad, A., Magwood, O., Abdalla, T., Alkhateeb, Q., Xie, E., Mathew, C., Hannigan, T., Costello, C., Thavorn, K., Stergiopoulos, V., Tugwell, P., Pottie, K. (2020) Effectiveness of permanent supportive housing and income assistance interventions for homeless individuals in high-income countries: a systematic review. The Lancet Public Health 5(6), e342-e360"
+        },
+        "es": {
+          "name": "Aubry et al. 2020",
+          "description": "Aubry, T., Bloch, G., Brcic, V., Saad, A., Magwood, O., Abdalla, T., Alkhateeb, Q., Xie, E., Mathew, C., Hannigan, T., Costello, C., Thavorn, K., Stergiopoulos, V., Tugwell, P., Pottie, K. (2020) Effectiveness of permanent supportive housing and income assistance interventions for homeless individuals in high-income countries: a systematic review. The Lancet Public Health 5(6), e342-e360"
+        },
+        "zh": {
+          "name": "Aubry et al. 2020",
+          "description": "Aubry, T., Bloch, G., Brcic, V., Saad, A., Magwood, O., Abdalla, T., Alkhateeb, Q., Xie, E., Mathew, C., Hannigan, T., Costello, C., Thavorn, K., Stergiopoulos, V., Tugwell, P., Pottie, K.（2020）Effectiveness of permanent supportive housing and income assistance interventions for homeless individuals in high-income countries: a systematic review。The Lancet Public Health 5(6)，e342-e360"
+        },
+        "ar": {
+          "name": "Aubry et al. 2020",
+          "description": "Aubry, T., Bloch, G., Brcic, V., Saad, A., Magwood, O., Abdalla, T., Alkhateeb, Q., Xie, E., Mathew, C., Hannigan, T., Costello, C., Thavorn, K., Stergiopoulos, V., Tugwell, P., Pottie, K. (2020) Effectiveness of permanent supportive housing and income assistance interventions for homeless individuals in high-income countries: a systematic review. The Lancet Public Health 5(6)، e342-e360"
+        }
+      }
     },
     {
       "name": "McKenzie 2017",
       "description": "McKenzie, D. (2017) How Effective Are Active Labor Market Policies in Developing Countries? A Critical Review of Recent Evidence. The World Bank Research Observer 32(2), 127-154",
-      "doi": "10.1093/wbro/lkx001"
+      "doi": "10.1093/wbro/lkx001",
+      "translations": {
+        "de": {
+          "name": "McKenzie 2017",
+          "description": "McKenzie, D. (2017) How Effective Are Active Labor Market Policies in Developing Countries? A Critical Review of Recent Evidence. The World Bank Research Observer 32(2), 127-154"
+        },
+        "it": {
+          "name": "McKenzie 2017",
+          "description": "McKenzie, D. (2017) How Effective Are Active Labor Market Policies in Developing Countries? A Critical Review of Recent Evidence. The World Bank Research Observer 32(2), 127-154"
+        },
+        "fr": {
+          "name": "McKenzie 2017",
+          "description": "McKenzie, D. (2017) How Effective Are Active Labor Market Policies in Developing Countries? A Critical Review of Recent Evidence. The World Bank Research Observer 32(2), 127-154"
+        },
+        "es": {
+          "name": "McKenzie 2017",
+          "description": "McKenzie, D. (2017) How Effective Are Active Labor Market Policies in Developing Countries? A Critical Review of Recent Evidence. The World Bank Research Observer 32(2), 127-154"
+        },
+        "zh": {
+          "name": "McKenzie 2017",
+          "description": "McKenzie, D.（2017）How Effective Are Active Labor Market Policies in Developing Countries? A Critical Review of Recent Evidence。The World Bank Research Observer 32(2)，127-154"
+        },
+        "ar": {
+          "name": "McKenzie 2017",
+          "description": "McKenzie, D. (2017) How Effective Are Active Labor Market Policies in Developing Countries? A Critical Review of Recent Evidence. The World Bank Research Observer 32(2)، 127-154"
+        }
+      }
     },
     {
       "name": "Muralidharan, Niehaus & Sukhtankar 2023",
       "description": "Muralidharan, K., Niehaus, P., Sukhtankar, S. (2023) General Equilibrium Effects of (Improving) Public Employment Programs: Experimental Evidence From India. Econometrica 91(4), 1261-1295",
-      "doi": "10.3982/ECTA18181"
+      "doi": "10.3982/ECTA18181",
+      "translations": {
+        "de": {
+          "name": "Muralidharan, Niehaus & Sukhtankar 2023",
+          "description": "Muralidharan, K., Niehaus, P., Sukhtankar, S. (2023) General Equilibrium Effects of (Improving) Public Employment Programs: Experimental Evidence From India. Econometrica 91(4), 1261-1295"
+        },
+        "it": {
+          "name": "Muralidharan, Niehaus & Sukhtankar 2023",
+          "description": "Muralidharan, K., Niehaus, P., Sukhtankar, S. (2023) General Equilibrium Effects of (Improving) Public Employment Programs: Experimental Evidence From India. Econometrica 91(4), 1261-1295"
+        },
+        "fr": {
+          "name": "Muralidharan, Niehaus & Sukhtankar 2023",
+          "description": "Muralidharan, K., Niehaus, P., Sukhtankar, S. (2023) General Equilibrium Effects of (Improving) Public Employment Programs: Experimental Evidence From India. Econometrica 91(4), 1261-1295"
+        },
+        "es": {
+          "name": "Muralidharan, Niehaus & Sukhtankar 2023",
+          "description": "Muralidharan, K., Niehaus, P., Sukhtankar, S. (2023) General Equilibrium Effects of (Improving) Public Employment Programs: Experimental Evidence From India. Econometrica 91(4), 1261-1295"
+        },
+        "zh": {
+          "name": "Muralidharan, Niehaus & Sukhtankar 2023",
+          "description": "Muralidharan, K., Niehaus, P., Sukhtankar, S.（2023）General Equilibrium Effects of (Improving) Public Employment Programs: Experimental Evidence From India。Econometrica 91(4)，1261-1295"
+        },
+        "ar": {
+          "name": "Muralidharan, Niehaus & Sukhtankar 2023",
+          "description": "Muralidharan, K., Niehaus, P., Sukhtankar, S. (2023) General Equilibrium Effects of (Improving) Public Employment Programs: Experimental Evidence From India. Econometrica 91(4)، 1261-1295"
+        }
+      }
     },
     {
       "name": "Banerjee, Karlan & Zinman 2015",
       "description": "Banerjee, A., Karlan, D., Zinman, J. (2015) Six Randomized Evaluations of Microcredit: Introduction and Further Steps. American Economic Journal: Applied Economics 7(1), 1-21",
-      "doi": "10.1257/app.20140287"
+      "doi": "10.1257/app.20140287",
+      "translations": {
+        "de": {
+          "name": "Banerjee, Karlan & Zinman 2015",
+          "description": "Banerjee, A., Karlan, D., Zinman, J. (2015) Six Randomized Evaluations of Microcredit: Introduction and Further Steps. American Economic Journal: Applied Economics 7(1), 1-21"
+        },
+        "it": {
+          "name": "Banerjee, Karlan & Zinman 2015",
+          "description": "Banerjee, A., Karlan, D., Zinman, J. (2015) Six Randomized Evaluations of Microcredit: Introduction and Further Steps. American Economic Journal: Applied Economics 7(1), 1-21"
+        },
+        "fr": {
+          "name": "Banerjee, Karlan & Zinman 2015",
+          "description": "Banerjee, A., Karlan, D., Zinman, J. (2015) Six Randomized Evaluations of Microcredit: Introduction and Further Steps. American Economic Journal: Applied Economics 7(1), 1-21"
+        },
+        "es": {
+          "name": "Banerjee, Karlan & Zinman 2015",
+          "description": "Banerjee, A., Karlan, D., Zinman, J. (2015) Six Randomized Evaluations of Microcredit: Introduction and Further Steps. American Economic Journal: Applied Economics 7(1), 1-21"
+        },
+        "zh": {
+          "name": "Banerjee, Karlan & Zinman 2015",
+          "description": "Banerjee, A., Karlan, D., Zinman, J.（2015）Six Randomized Evaluations of Microcredit: Introduction and Further Steps。American Economic Journal: Applied Economics 7(1)，1-21"
+        },
+        "ar": {
+          "name": "Banerjee, Karlan & Zinman 2015",
+          "description": "Banerjee, A., Karlan, D., Zinman, J. (2015) Six Randomized Evaluations of Microcredit: Introduction and Further Steps. American Economic Journal: Applied Economics 7(1)، 1-21"
+        }
+      }
     }
   ],
   "values": [

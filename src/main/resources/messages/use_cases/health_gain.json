@@ -120,7 +120,27 @@
       "name": "avoidable"
     },
     {
-      "name": "barrier"
+      "name": "barrier",
+      "translations": {
+        "de": {
+          "name": "Barriere"
+        },
+        "it": {
+          "name": "barriera"
+        },
+        "fr": {
+          "name": "barrière"
+        },
+        "es": {
+          "name": "barrera"
+        },
+        "zh": {
+          "name": "壁垒"
+        },
+        "ar": {
+          "name": "حاجز"
+        }
+      }
     },
     {
       "name": "annual"
@@ -362,7 +382,33 @@
       "description": "the gain of the health taxes: the part of the potential loss of health that the health insurance contributions linked to the economic capacity avoid; the base phrase of the gain calculator with its lists and texts",
       "from": "gain",
       "verb": "of",
-      "to": "health taxes"
+      "to": "health taxes",
+      "translations": {
+        "de": {
+          "name": "Gewinn durch Steuern bei Gesundheit",
+          "description": "der Gewinn der Gesundheitssteuern: der Teil des potenziellen Verlusts der Gesundheit, den die an die wirtschaftliche Leistungsfähigkeit gekoppelten Krankenversicherungsbeiträge vermeiden; die Basisphrase des Gewinnrechners mit seinen Listen und Texten"
+        },
+        "it": {
+          "name": "guadagno da imposte per salute",
+          "description": "il guadagno delle imposte sanitarie: la parte della perdita potenziale della salute che i contributi dell'assicurazione sanitaria legati alla capacità economica evitano; la frase di base del calcolatore del guadagno con i suoi elenchi e testi"
+        },
+        "fr": {
+          "name": "gain par impôts pour santé",
+          "description": "le gain des impôts de santé : la partie de la perte potentielle de la santé que les cotisations d'assurance maladie liées à la capacité économique évitent ; la phrase de base du calculateur de gain avec ses listes et ses textes"
+        },
+        "es": {
+          "name": "ganancia por impuestos para salud",
+          "description": "la ganancia de los impuestos sanitarios: la parte de la pérdida potencial de la salud que evitan las cotizaciones del seguro de salud vinculadas a la capacidad económica; la frase base de la calculadora de ganancia con sus listas y textos"
+        },
+        "zh": {
+          "name": "税收对健康的增益",
+          "description": "健康税的增益：与经济能力挂钩的医疗保险缴费所避免的那部分健康潜在损失；增益计算器的基础短语，带有其列表和文本"
+        },
+        "ar": {
+          "name": "كسب ضرائب في صحة",
+          "description": "كسب الضرائب الصحية: الجزء من الخسارة المحتملة للصحة الذي تتجنبه اشتراكات التأمين الصحي المرتبطة بالقدرة الاقتصادية؛ العبارة الأساسية لحاسبة الكسب مع قوائمها ونصوصها"
+        }
+      }
     },
     {
       "name": "taxes gain for health 2026",
@@ -370,544 +416,2480 @@
       "from": "taxes gain for health",
       "verb": "kind of",
       "to": "example",
-      "view": "Calculator"
+      "view": "Calculator",
+      "translations": {
+        "de": {
+          "name": "Gewinn durch Steuern bei Gesundheit 2026",
+          "description": "die Seitenphrase des Gewinnrechners der Lösung Steuern der Zeile Gesundheit der Startseite, die die Listen und die Texte der Seite über „Gewinn durch Steuern bei Gesundheit“ findet"
+        },
+        "it": {
+          "name": "guadagno da imposte per salute 2026",
+          "description": "la frase della pagina del calcolatore del guadagno della soluzione imposte della riga salute della pagina iniziale, che trova gli elenchi e i testi della pagina tramite «guadagno da imposte per salute»"
+        },
+        "fr": {
+          "name": "gain par impôts pour santé 2026",
+          "description": "la phrase de page du calculateur de gain de la solution impôts de la ligne santé de la page d'accueil, qui trouve les listes et les textes de la page par « gain par impôts pour santé »"
+        },
+        "es": {
+          "name": "ganancia por impuestos para salud 2026",
+          "description": "la frase de página de la calculadora de ganancia de la solución impuestos de la fila salud de la página de inicio, que encuentra las listas y los textos de la página a través de «ganancia por impuestos para salud»"
+        },
+        "zh": {
+          "name": "税收对健康的增益 2026",
+          "description": "首页健康一行的解决方案税收的增益计算器的页面短语，它通过“税收对健康的增益”查找页面的列表和文本"
+        },
+        "ar": {
+          "name": "كسب ضرائب في صحة 2026",
+          "description": "عبارة صفحة حاسبة الكسب لحل الضرائب في صف الصحة في الصفحة الرئيسية، التي تجد قوائم الصفحة ونصوصها عبر «كسب ضرائب في صحة»"
+        }
+      }
     },
     {
       "name": "health gain calculator",
       "description": "the gain calculator makes the health row of the start page more precise by the gain of its solution taxes",
       "from": "taxes gain for health 2026",
       "verb": "refines",
-      "to": "health"
+      "to": "health",
+      "translations": {
+        "de": {
+          "name": "Rechner für den Gewinn bei Gesundheit",
+          "description": "der Gewinnrechner präzisiert die Zeile Gesundheit der Startseite durch den Gewinn ihrer Lösung Steuern"
+        },
+        "it": {
+          "name": "calcolatore del guadagno per salute",
+          "description": "il calcolatore del guadagno precisa la riga salute della pagina iniziale con il guadagno della sua soluzione imposte"
+        },
+        "fr": {
+          "name": "calculateur du gain pour santé",
+          "description": "le calculateur de gain précise la ligne santé de la page d'accueil par le gain de sa solution impôts"
+        },
+        "es": {
+          "name": "calculadora de la ganancia para salud",
+          "description": "la calculadora de ganancia precisa la fila salud de la página de inicio mediante la ganancia de su solución impuestos"
+        },
+        "zh": {
+          "name": "健康增益计算器",
+          "description": "增益计算器通过其解决方案税收的增益使首页健康一行更为精确"
+        },
+        "ar": {
+          "name": "حاسبة الكسب في صحة",
+          "description": "تجعل حاسبة الكسب صف الصحة في الصفحة الرئيسية أكثر دقة من خلال كسب حلها الضرائب"
+        }
+      }
     },
     {
       "name": "health gain calculator measure",
       "description": "the gain calculator explains the potential gain of the health row of the start page and not its potential loss",
       "from": "taxes gain for health 2026",
       "verb": "refines",
-      "to": "potential gain"
+      "to": "potential gain",
+      "translations": {
+        "de": {
+          "name": "Messgröße des Rechners für den Gewinn bei Gesundheit",
+          "description": "der Gewinnrechner erklärt den potenziellen Gewinn der Zeile Gesundheit der Startseite und nicht ihren potenziellen Verlust"
+        },
+        "it": {
+          "name": "grandezza del calcolatore del guadagno per salute",
+          "description": "il calcolatore del guadagno spiega il guadagno potenziale della riga salute della pagina iniziale e non la sua perdita potenziale"
+        },
+        "fr": {
+          "name": "grandeur du calculateur du gain pour santé",
+          "description": "le calculateur de gain explique le gain potentiel de la ligne santé de la page d'accueil et non sa perte potentielle"
+        },
+        "es": {
+          "name": "magnitud de la calculadora de la ganancia para salud",
+          "description": "la calculadora de ganancia explica la ganancia potencial de la fila salud de la página de inicio y no su pérdida potencial"
+        },
+        "zh": {
+          "name": "健康增益计算器度量",
+          "description": "增益计算器解释首页健康一行的潜在增益，而不是其潜在损失"
+        },
+        "ar": {
+          "name": "مقياس حاسبة الكسب في صحة",
+          "description": "تشرح حاسبة الكسب الكسب المحتمل لصف الصحة في الصفحة الرئيسية وليس خسارته المحتملة"
+        }
+      }
     },
     {
       "name": "taxes gain for health avoidable share",
       "description": "the share of the potential loss of health that the prevention and the treatment known today can avoid if they reach everybody",
       "from": "avoidable",
       "verb": "of",
-      "to": "taxes gain for health"
+      "to": "taxes gain for health",
+      "translations": {
+        "de": {
+          "name": "vermeidbarer Anteil des Gewinns durch Steuern bei Gesundheit",
+          "description": "der Anteil des potenziellen Verlusts der Gesundheit, den die heute bekannte Prävention und Behandlung vermeiden können, wenn sie alle erreichen"
+        },
+        "it": {
+          "name": "quota evitabile del guadagno da imposte per salute",
+          "description": "la quota della perdita potenziale della salute che la prevenzione e il trattamento noti oggi possono evitare se raggiungono tutti"
+        },
+        "fr": {
+          "name": "quote-part évitable du gain par impôts pour santé",
+          "description": "la part de la perte potentielle de la santé que la prévention et le traitement connus aujourd'hui peuvent éviter s'ils atteignent tout le monde"
+        },
+        "es": {
+          "name": "cuota evitable de la ganancia por impuestos para salud",
+          "description": "la parte de la pérdida potencial de la salud que la prevención y el tratamiento conocidos hoy pueden evitar si llegan a todos"
+        },
+        "zh": {
+          "name": "税收对健康的增益可避免份额",
+          "description": "如果当今已知的预防和治疗惠及所有人，所能避免的健康潜在损失份额"
+        },
+        "ar": {
+          "name": "الحصة القابلة للتجنب لكسب ضرائب في صحة",
+          "description": "حصة الخسارة المحتملة للصحة التي يمكن للوقاية والعلاج المعروفين اليوم تجنبها إذا وصلا إلى الجميع"
+        }
+      }
     },
     {
       "name": "taxes gain for health cost barrier share",
       "description": "the share of the avoidable loss of health that stays because the households cannot pay for the care and skip or delay it; the barrier that the contributions linked to the economic capacity remove",
       "from": "barrier",
       "verb": "of",
-      "to": "taxes gain for health"
+      "to": "taxes gain for health",
+      "translations": {
+        "de": {
+          "name": "Kostenbarrierenanteil des Gewinns durch Steuern bei Gesundheit",
+          "description": "der Anteil des vermeidbaren Verlusts der Gesundheit, der bleibt, weil die Haushalte die Versorgung nicht bezahlen können und sie auslassen oder aufschieben; die Barriere, die die an die wirtschaftliche Leistungsfähigkeit gekoppelten Beiträge beseitigen"
+        },
+        "it": {
+          "name": "quota della barriera dei costi del guadagno da imposte per salute",
+          "description": "la quota della perdita evitabile della salute che rimane perché le famiglie non possono pagare le cure e vi rinunciano o le rinviano; la barriera che i contributi legati alla capacità economica eliminano"
+        },
+        "fr": {
+          "name": "quote-part de la barrière des coûts du gain par impôts pour santé",
+          "description": "la part de la perte évitable de la santé qui subsiste parce que les ménages ne peuvent pas payer les soins et y renoncent ou les reportent ; la barrière que suppriment les cotisations liées à la capacité économique"
+        },
+        "es": {
+          "name": "cuota de la barrera de costes de la ganancia por impuestos para salud",
+          "description": "la parte de la pérdida evitable de la salud que permanece porque los hogares no pueden pagar la atención y la omiten o la retrasan; la barrera que eliminan las cotizaciones vinculadas a la capacidad económica"
+        },
+        "zh": {
+          "name": "税收对健康的增益成本壁垒份额",
+          "description": "可避免的健康损失中因家庭无力支付医疗费用而放弃或推迟就医所留下的份额；即与经济能力挂钩的缴费所消除的壁垒"
+        },
+        "ar": {
+          "name": "حصة حاجز التكلفة لكسب ضرائب في صحة",
+          "description": "حصة الخسارة القابلة للتجنب للصحة التي تبقى لأن الأسر لا تستطيع دفع تكاليف الرعاية فتتخلى عنها أو تؤجلها؛ وهي الحاجز الذي تزيله الاشتراكات المرتبطة بالقدرة الاقتصادية"
+        }
+      }
     },
     {
       "name": "taxes gain for health fulfillment probability",
       "description": "the probability that the health insurance contributions are linked to the economic capacity in every country",
       "from": "fulfillment probability",
       "verb": "of",
-      "to": "taxes gain for health"
+      "to": "taxes gain for health",
+      "translations": {
+        "de": {
+          "name": "Erfüllungswahrscheinlichkeit des Gewinns durch Steuern bei Gesundheit",
+          "description": "die Wahrscheinlichkeit, dass die Krankenversicherungsbeiträge in jedem Land an die wirtschaftliche Leistungsfähigkeit gekoppelt sind"
+        },
+        "it": {
+          "name": "probabilità di realizzazione del guadagno da imposte per salute",
+          "description": "la probabilità che i contributi dell'assicurazione sanitaria siano legati alla capacità economica in ogni paese"
+        },
+        "fr": {
+          "name": "probabilité de réalisation du gain par impôts pour santé",
+          "description": "la probabilité que les cotisations d'assurance maladie soient liées à la capacité économique dans chaque pays"
+        },
+        "es": {
+          "name": "probabilidad de realización de la ganancia por impuestos para salud",
+          "description": "la probabilidad de que las cotizaciones del seguro de salud estén vinculadas a la capacidad económica en todos los países"
+        },
+        "zh": {
+          "name": "税收对健康的增益实现概率",
+          "description": "每个国家的医疗保险缴费都与经济能力挂钩的概率"
+        },
+        "ar": {
+          "name": "احتمال التحقيق لكسب ضرائب في صحة",
+          "description": "احتمال أن تكون اشتراكات التأمين الصحي مرتبطة بالقدرة الاقتصادية في كل بلد"
+        }
+      }
     },
     {
       "name": "taxes gain for health reduction potential",
       "description": "the share of the potential loss of health that the health taxes avoid once they are in place everywhere: the avoidable share times the cost barrier share",
       "from": "reduction potential",
       "verb": "of",
-      "to": "taxes gain for health"
+      "to": "taxes gain for health",
+      "translations": {
+        "de": {
+          "name": "Reduktionspotenzial des Gewinns durch Steuern bei Gesundheit",
+          "description": "der Anteil des potenziellen Verlusts der Gesundheit, den die Gesundheitssteuern vermeiden, sobald sie überall eingeführt sind: der vermeidbare Anteil mal der Kostenbarrierenanteil"
+        },
+        "it": {
+          "name": "potenziale di riduzione del guadagno da imposte per salute",
+          "description": "la quota della perdita potenziale della salute che le imposte sanitarie evitano una volta introdotte ovunque: la quota evitabile moltiplicata per la quota della barriera dei costi"
+        },
+        "fr": {
+          "name": "potentiel de réduction du gain par impôts pour santé",
+          "description": "la part de la perte potentielle de la santé que les impôts de santé évitent une fois qu'ils sont en place partout : la part évitable multipliée par la part de la barrière des coûts"
+        },
+        "es": {
+          "name": "potencial de reducción de la ganancia por impuestos para salud",
+          "description": "la parte de la pérdida potencial de la salud que evitan los impuestos sanitarios una vez implantados en todas partes: la parte evitable multiplicada por la parte de la barrera de costes"
+        },
+        "zh": {
+          "name": "税收对健康的增益削减潜力",
+          "description": "健康税在各地实施后所避免的健康潜在损失的份额：可避免份额乘以成本壁垒份额"
+        },
+        "ar": {
+          "name": "إمكانية التخفيض لكسب ضرائب في صحة",
+          "description": "حصة الخسارة المحتملة للصحة التي تتجنبها الضرائب الصحية بعد تطبيقها في كل مكان: الحصة القابلة للتجنب مضروبة في حصة حاجز التكلفة"
+        }
+      }
     },
     {
       "name": "taxes gain for health loss reduction",
       "description": "the share of the potential loss of health that the health taxes avoid: the reduction potential times the fulfillment probability",
       "from": "loss reduction",
       "verb": "of",
-      "to": "taxes gain for health"
+      "to": "taxes gain for health",
+      "translations": {
+        "de": {
+          "name": "Verlustreduktion des Gewinns durch Steuern bei Gesundheit",
+          "description": "der Anteil des potenziellen Verlusts der Gesundheit, den die Gesundheitssteuern vermeiden: das Reduktionspotenzial mal die Erfüllungswahrscheinlichkeit"
+        },
+        "it": {
+          "name": "riduzione della perdita del guadagno da imposte per salute",
+          "description": "la quota della perdita potenziale della salute che le imposte sanitarie evitano: il potenziale di riduzione moltiplicato per la probabilità di realizzazione"
+        },
+        "fr": {
+          "name": "réduction de la perte du gain par impôts pour santé",
+          "description": "la part de la perte potentielle de la santé que les impôts de santé évitent : le potentiel de réduction multiplié par la probabilité de réalisation"
+        },
+        "es": {
+          "name": "reducción de la pérdida de la ganancia por impuestos para salud",
+          "description": "la parte de la pérdida potencial de la salud que evitan los impuestos sanitarios: el potencial de reducción multiplicado por la probabilidad de realización"
+        },
+        "zh": {
+          "name": "税收对健康的增益损失削减",
+          "description": "健康税所避免的健康潜在损失的份额：削减潜力乘以实现概率"
+        },
+        "ar": {
+          "name": "تخفيض الخسارة لكسب ضرائب في صحة",
+          "description": "حصة الخسارة المحتملة للصحة التي تتجنبها الضرائب الصحية: إمكانية التخفيض مضروبة في احتمال التحقيق"
+        }
+      }
     },
     {
       "name": "taxes gain for health potential loss",
       "description": "the potential loss of health per year of the start page table, the loss that the health taxes reduce",
       "from": "potential loss",
       "verb": "of",
-      "to": "taxes gain for health"
+      "to": "taxes gain for health",
+      "translations": {
+        "de": {
+          "name": "potenzieller Verlust des Gewinns durch Steuern bei Gesundheit",
+          "description": "der potenzielle Verlust der Gesundheit pro Jahr aus der Tabelle der Startseite, der Verlust, den die Gesundheitssteuern verringern"
+        },
+        "it": {
+          "name": "perdita potenziale del guadagno da imposte per salute",
+          "description": "la perdita potenziale della salute all'anno della tabella della pagina iniziale, la perdita che le imposte sanitarie riducono"
+        },
+        "fr": {
+          "name": "perte potentielle du gain par impôts pour santé",
+          "description": "la perte potentielle de la santé par an du tableau de la page d'accueil, la perte que les impôts de santé réduisent"
+        },
+        "es": {
+          "name": "pérdida potencial de la ganancia por impuestos para salud",
+          "description": "la pérdida potencial de la salud al año de la tabla de la página de inicio, la pérdida que reducen los impuestos sanitarios"
+        },
+        "zh": {
+          "name": "税收对健康的增益潜在损失",
+          "description": "首页表格中健康每年的潜在损失，即健康税所减少的损失"
+        },
+        "ar": {
+          "name": "الخسارة المحتملة لكسب ضرائب في صحة",
+          "description": "الخسارة المحتملة للصحة سنويًا في جدول الصفحة الرئيسية، وهي الخسارة التي تخفضها الضرائب الصحية"
+        }
+      }
     },
     {
       "name": "taxes gain for health potential gain",
       "description": "the potential gain of the health taxes per year: the potential loss of health times the loss reduction",
       "from": "potential gain",
       "verb": "of",
-      "to": "taxes gain for health"
+      "to": "taxes gain for health",
+      "translations": {
+        "de": {
+          "name": "potenzieller Gewinn des Gewinns durch Steuern bei Gesundheit",
+          "description": "der potenzielle Gewinn der Gesundheitssteuern pro Jahr: der potenzielle Verlust der Gesundheit mal die Verlustreduktion"
+        },
+        "it": {
+          "name": "guadagno potenziale del guadagno da imposte per salute",
+          "description": "il guadagno potenziale delle imposte sanitarie all'anno: la perdita potenziale della salute moltiplicata per la riduzione della perdita"
+        },
+        "fr": {
+          "name": "gain potentiel du gain par impôts pour santé",
+          "description": "le gain potentiel des impôts de santé par an : la perte potentielle de la santé multipliée par la réduction de la perte"
+        },
+        "es": {
+          "name": "ganancia potencial de la ganancia por impuestos para salud",
+          "description": "la ganancia potencial de los impuestos sanitarios al año: la pérdida potencial de la salud multiplicada por la reducción de la pérdida"
+        },
+        "zh": {
+          "name": "税收对健康的增益潜在增益",
+          "description": "健康税每年的潜在增益：健康的潜在损失乘以损失削减"
+        },
+        "ar": {
+          "name": "الكسب المحتمل لكسب ضرائب في صحة",
+          "description": "الكسب المحتمل للضرائب الصحية سنويًا: الخسارة المحتملة للصحة مضروبة في تخفيض الخسارة"
+        }
+      }
     },
     {
       "name": "taxes gain for health field avoidable share",
       "from": "taxes gain for health avoidable share",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld vermeidbarer Anteil des Gewinns durch Steuern bei Gesundheit"
+        },
+        "it": {
+          "name": "campo quota evitabile del guadagno da imposte per salute"
+        },
+        "fr": {
+          "name": "champ quote-part évitable du gain par impôts pour santé"
+        },
+        "es": {
+          "name": "campo cuota evitable de la ganancia por impuestos para salud"
+        },
+        "zh": {
+          "name": "税收对健康的增益可避免份额字段"
+        },
+        "ar": {
+          "name": "حقل الحصة القابلة للتجنب لكسب ضرائب في صحة"
+        }
+      }
     },
     {
       "name": "taxes gain for health field cost barrier share",
       "from": "taxes gain for health cost barrier share",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Kostenbarrierenanteil des Gewinns durch Steuern bei Gesundheit"
+        },
+        "it": {
+          "name": "campo quota della barriera dei costi del guadagno da imposte per salute"
+        },
+        "fr": {
+          "name": "champ quote-part de la barrière des coûts du gain par impôts pour santé"
+        },
+        "es": {
+          "name": "campo cuota de la barrera de costes de la ganancia por impuestos para salud"
+        },
+        "zh": {
+          "name": "税收对健康的增益成本壁垒份额字段"
+        },
+        "ar": {
+          "name": "حقل حصة حاجز التكلفة لكسب ضرائب في صحة"
+        }
+      }
     },
     {
       "name": "taxes gain for health field fulfillment probability",
       "from": "taxes gain for health fulfillment probability",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Erfüllungswahrscheinlichkeit des Gewinns durch Steuern bei Gesundheit"
+        },
+        "it": {
+          "name": "campo probabilità di realizzazione del guadagno da imposte per salute"
+        },
+        "fr": {
+          "name": "champ probabilité de réalisation du gain par impôts pour santé"
+        },
+        "es": {
+          "name": "campo probabilidad de realización de la ganancia por impuestos para salud"
+        },
+        "zh": {
+          "name": "税收对健康的增益实现概率字段"
+        },
+        "ar": {
+          "name": "حقل احتمال التحقيق لكسب ضرائب في صحة"
+        }
+      }
     },
     {
       "name": "taxes gain for health field potential loss",
       "from": "taxes gain for health potential loss",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld potenzieller Verlust des Gewinns durch Steuern bei Gesundheit"
+        },
+        "it": {
+          "name": "campo perdita potenziale del guadagno da imposte per salute"
+        },
+        "fr": {
+          "name": "champ perte potentielle du gain par impôts pour santé"
+        },
+        "es": {
+          "name": "campo pérdida potencial de la ganancia por impuestos para salud"
+        },
+        "zh": {
+          "name": "税收对健康的增益潜在损失字段"
+        },
+        "ar": {
+          "name": "حقل الخسارة المحتملة لكسب ضرائب في صحة"
+        }
+      }
     },
     {
       "name": "taxes gain for health label",
       "description": "Gain of health contributions linked to the economic capacity",
       "from": "taxes gain for health",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung des Gewinns durch Steuern bei Gesundheit",
+          "description": "Gewinn durch an die wirtschaftliche Leistungsfähigkeit gekoppelte Gesundheitsbeiträge"
+        },
+        "it": {
+          "name": "etichetta del guadagno da imposte per salute",
+          "description": "Guadagno dei contributi sanitari legati alla capacità economica"
+        },
+        "fr": {
+          "name": "libellé du gain par impôts pour santé",
+          "description": "Gain des cotisations de santé liées à la capacité économique"
+        },
+        "es": {
+          "name": "etiqueta de la ganancia por impuestos para salud",
+          "description": "Ganancia de las cotizaciones sanitarias vinculadas a la capacidad económica"
+        },
+        "zh": {
+          "name": "税收对健康的增益标签",
+          "description": "与经济能力挂钩的健康缴费的增益"
+        },
+        "ar": {
+          "name": "تسمية كسب ضرائب في صحة",
+          "description": "كسب الاشتراكات الصحية المرتبطة بالقدرة الاقتصادية"
+        }
+      }
     },
     {
       "name": "taxes gain for health hint",
       "description": "How much of the yearly loss of poor health do the health taxes avoid? Set the three drivers of the loss reduction; the default reproduces the gain of the start page.",
       "from": "taxes gain for health",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis des Gewinns durch Steuern bei Gesundheit",
+          "description": "Wie viel des jährlichen Verlusts durch schlechte Gesundheit vermeiden die Gesundheitssteuern? Stellen Sie die drei Treiber der Verlustreduktion ein; die Voreinstellung gibt den Gewinn der Startseite wieder."
+        },
+        "it": {
+          "name": "suggerimento del guadagno da imposte per salute",
+          "description": "Quanta parte della perdita annua dovuta alla cattiva salute evitano le imposte sanitarie? Imposti i tre fattori della riduzione della perdita; il valore predefinito riproduce il guadagno della pagina iniziale."
+        },
+        "fr": {
+          "name": "indication du gain par impôts pour santé",
+          "description": "Quelle part de la perte annuelle due à la mauvaise santé les impôts de santé évitent-ils ? Réglez les trois facteurs de la réduction de la perte ; la valeur par défaut reproduit le gain de la page d'accueil."
+        },
+        "es": {
+          "name": "indicación de la ganancia por impuestos para salud",
+          "description": "¿Cuánto de la pérdida anual por mala salud evitan los impuestos sanitarios? Ajuste los tres factores de la reducción de la pérdida; el valor predeterminado reproduce la ganancia de la página de inicio."
+        },
+        "zh": {
+          "name": "税收对健康的增益提示",
+          "description": "健康税能避免每年因健康不佳造成的损失中的多少？请设置损失削减的三个驱动因素；默认值再现首页的增益。"
+        },
+        "ar": {
+          "name": "تلميح كسب ضرائب في صحة",
+          "description": "ما مقدار الخسارة السنوية الناجمة عن سوء الصحة الذي تتجنبه الضرائب الصحية؟ اضبط المحركات الثلاثة لتخفيض الخسارة؛ وتعيد القيمة الافتراضية إنتاج كسب الصفحة الرئيسية."
+        }
+      }
     },
     {
       "name": "taxes gain for health more",
       "description": "The start page counts the potential loss of health at about 5 % of the world GDP, 5.5 trillion EUR per year, and names as its solution the health taxes: health insurance contributions that follow the economic capacity, so that no household spends more than 10 % of its income on health. This page builds the share of the loss that the solution avoids from three drivers. Known prevention and treatment could reduce the global disease burden by about 40 % over 20 years {source:McKinsey Global Institute (2020) Prioritizing health}. A part of this stays undone because people cannot pay for the care: in 2019 about 2 billion people faced financial hardship from out-of-pocket health spending {source:WHO World Bank (2023) Tracking universal health coverage}; the link to the economic capacity removes this barrier. And the link has to be in place in every country. Set the drivers with the sliders; the result is the potential gain in trillion EUR per year.",
       "from": "taxes gain for health",
       "verb": "has a",
-      "to": "calculator more"
+      "to": "calculator more",
+      "translations": {
+        "de": {
+          "name": "Mehr zum Gewinn durch Steuern bei Gesundheit",
+          "description": "Die Startseite beziffert den potenziellen Verlust der Gesundheit auf etwa 5 % des Welt-BIP, 5,5 Billionen EUR pro Jahr, und nennt als Lösung die Gesundheitssteuern: Krankenversicherungsbeiträge, die der wirtschaftlichen Leistungsfähigkeit folgen, sodass kein Haushalt mehr als 10 % seines Einkommens für Gesundheit ausgibt. Diese Seite bildet den Anteil des Verlusts, den die Lösung vermeidet, aus drei Treibern. Bekannte Prävention und Behandlung könnten die globale Krankheitslast über 20 Jahre um etwa 40 % senken {source:McKinsey Global Institute (2020) Prioritizing health}. Ein Teil davon bleibt ungenutzt, weil Menschen die Versorgung nicht bezahlen können: 2019 gerieten etwa 2 Milliarden Menschen durch Gesundheitsausgaben aus eigener Tasche in finanzielle Not {source:WHO World Bank (2023) Tracking universal health coverage}; die Kopplung an die wirtschaftliche Leistungsfähigkeit beseitigt diese Barriere. Und die Kopplung muss in jedem Land eingeführt sein. Stellen Sie die Treiber mit den Schiebereglern ein; das Ergebnis ist der potenzielle Gewinn in Billionen EUR pro Jahr."
+        },
+        "it": {
+          "name": "approfondimento sul guadagno da imposte per salute",
+          "description": "La pagina iniziale stima la perdita potenziale della salute in circa il 5 % del PIL mondiale, 5,5 migliaia di miliardi di EUR all'anno, e indica come soluzione le imposte sanitarie: contributi dell'assicurazione sanitaria che seguono la capacità economica, così che nessuna famiglia spenda più del 10 % del proprio reddito per la salute. Questa pagina costruisce la quota della perdita che la soluzione evita a partire da tre fattori. La prevenzione e il trattamento noti potrebbero ridurre il carico di malattia globale di circa il 40 % in 20 anni {source:McKinsey Global Institute (2020) Prioritizing health}. Una parte di questo resta irrealizzata perché le persone non possono pagare le cure: nel 2019 circa 2 miliardi di persone hanno affrontato difficoltà finanziarie a causa della spesa sanitaria a carico diretto {source:WHO World Bank (2023) Tracking universal health coverage}; il legame con la capacità economica elimina questa barriera. E il legame deve essere in vigore in ogni paese. Imposti i fattori con i cursori; il risultato è il guadagno potenziale in migliaia di miliardi di EUR all'anno."
+        },
+        "fr": {
+          "name": "en savoir plus sur le gain par impôts pour santé",
+          "description": "La page d'accueil évalue la perte potentielle de la santé à environ 5 % du PIB mondial, soit 5,5 billions d'EUR par an, et désigne comme solution les impôts de santé : des cotisations d'assurance maladie qui suivent la capacité économique, de sorte qu'aucun ménage ne consacre plus de 10 % de son revenu à la santé. Cette page construit la part de la perte que la solution évite à partir de trois facteurs. La prévention et le traitement connus pourraient réduire la charge de morbidité mondiale d'environ 40 % sur 20 ans {source:McKinsey Global Institute (2020) Prioritizing health}. Une partie n'en est pas réalisée parce que les gens ne peuvent pas payer les soins : en 2019, environ 2 milliards de personnes ont connu des difficultés financières dues aux dépenses de santé à leur charge {source:WHO World Bank (2023) Tracking universal health coverage} ; le lien avec la capacité économique supprime cette barrière. Et le lien doit être en place dans chaque pays. Réglez les facteurs avec les curseurs ; le résultat est le gain potentiel en billions d'EUR par an."
+        },
+        "es": {
+          "name": "más sobre la ganancia por impuestos para salud",
+          "description": "La página de inicio cifra la pérdida potencial de la salud en alrededor del 5 % del PIB mundial, 5,5 billones de EUR al año, y nombra como su solución los impuestos sanitarios: cotizaciones del seguro de salud que siguen la capacidad económica, de modo que ningún hogar gaste más del 10 % de sus ingresos en salud. Esta página construye la parte de la pérdida que la solución evita a partir de tres factores. La prevención y el tratamiento conocidos podrían reducir la carga de enfermedad mundial en alrededor de un 40 % en 20 años {source:McKinsey Global Institute (2020) Prioritizing health}. Una parte de esto queda sin hacer porque las personas no pueden pagar la atención: en 2019, unos 2 mil millones de personas sufrieron dificultades financieras por el gasto sanitario de bolsillo {source:WHO World Bank (2023) Tracking universal health coverage}; el vínculo con la capacidad económica elimina esta barrera. Y el vínculo tiene que estar implantado en todos los países. Ajuste los factores con los controles deslizantes; el resultado es la ganancia potencial en billones de EUR al año."
+        },
+        "zh": {
+          "name": "税收对健康的增益详情",
+          "description": "首页将健康的潜在损失估计为世界国内生产总值的约5%，即每年5.5万亿欧元，并将健康税列为其解决方案：与经济能力挂钩的医疗保险缴费，使任何家庭的卫生支出都不超过其收入的10%。本页由三个驱动因素构建该解决方案所避免的损失份额。已知的预防和治疗可在20年内将全球疾病负担减少约40%{source:McKinsey Global Institute (2020) Prioritizing health}。其中一部分未能实现，因为人们无力支付医疗费用：2019年，约20亿人因自付卫生支出而陷入经济困难{source:WHO World Bank (2023) Tracking universal health coverage}；与经济能力挂钩消除了这一壁垒。而且挂钩必须在每个国家都得以实施。请用滑块设置驱动因素；结果为以万亿欧元/年计的潜在增益。"
+        },
+        "ar": {
+          "name": "المزيد عن كسب ضرائب في صحة",
+          "description": "تقدّر الصفحة الرئيسية الخسارة المحتملة للصحة بنحو 5 % من الناتج المحلي الإجمالي العالمي، أي 5.5 تريليون يورو سنويًا، وتسمي الضرائب الصحية حلًا لها: اشتراكات تأمين صحي تتبع القدرة الاقتصادية، بحيث لا تنفق أي أسرة أكثر من 10 % من دخلها على الصحة. تبني هذه الصفحة حصة الخسارة التي يتجنبها الحل من ثلاثة محركات. يمكن للوقاية والعلاج المعروفين خفض عبء المرض العالمي بنحو 40 % على مدى 20 عامًا {source:McKinsey Global Institute (2020) Prioritizing health}. ويبقى جزء من ذلك دون تحقيق لأن الناس لا يستطيعون دفع تكاليف الرعاية: في عام 2019 واجه نحو 2 مليار شخص ضائقة مالية بسبب الإنفاق الصحي من المال الخاص {source:WHO World Bank (2023) Tracking universal health coverage}؛ والربط بالقدرة الاقتصادية يزيل هذا الحاجز. ويجب أن يُطبَّق الربط في كل بلد. اضبط المحركات بالمنزلقات؛ والنتيجة هي الكسب المحتمل بتريليونات اليورو سنويًا."
+        }
+      }
     },
     {
       "name": "taxes gain for health sources",
       "description": "{source:McKinsey Global Institute (2020) Prioritizing health}{source:WHO World Bank (2023) Tracking universal health coverage}{source:IMF World Economic Outlook 2024}",
       "from": "taxes gain for health",
       "verb": "has a",
-      "to": "calculator sources"
+      "to": "calculator sources",
+      "translations": {
+        "de": {
+          "name": "Quellen des Gewinns durch Steuern bei Gesundheit",
+          "description": "{source:McKinsey Global Institute (2020) Prioritizing health}{source:WHO World Bank (2023) Tracking universal health coverage}{source:IWF-Weltwirtschaftsausblick 2024}"
+        },
+        "it": {
+          "name": "fonti del guadagno da imposte per salute",
+          "description": "{source:McKinsey Global Institute (2020) Prioritizing health}{source:WHO World Bank (2023) Tracking universal health coverage}{source:FMI Prospettive dell'economia mondiale 2024}"
+        },
+        "fr": {
+          "name": "sources du gain par impôts pour santé",
+          "description": "{source:McKinsey Global Institute (2020) Prioritizing health}{source:WHO World Bank (2023) Tracking universal health coverage}{source:FMI Perspectives de l'économie mondiale 2024}"
+        },
+        "es": {
+          "name": "fuentes de la ganancia por impuestos para salud",
+          "description": "{source:McKinsey Global Institute (2020) Prioritizing health}{source:WHO World Bank (2023) Tracking universal health coverage}{source:FMI Perspectivas de la economía mundial 2024}"
+        },
+        "zh": {
+          "name": "税收对健康的增益来源",
+          "description": "{source:McKinsey Global Institute (2020) Prioritizing health}{source:WHO World Bank (2023) Tracking universal health coverage}{source:国际货币基金组织《世界经济展望》2024}"
+        },
+        "ar": {
+          "name": "مصادر كسب ضرائب في صحة",
+          "description": "{source:McKinsey Global Institute (2020) Prioritizing health}{source:WHO World Bank (2023) Tracking universal health coverage}{source:صندوق النقد الدولي - آفاق الاقتصاد العالمي 2024}"
+        }
+      }
     },
     {
       "name": "taxes gain for health inputs",
       "from": "taxes gain for health",
       "verb": "has a",
-      "to": "calculator input"
+      "to": "calculator input",
+      "translations": {
+        "de": {
+          "name": "Eingaben des Gewinns durch Steuern bei Gesundheit"
+        },
+        "it": {
+          "name": "input del guadagno da imposte per salute"
+        },
+        "fr": {
+          "name": "saisies du gain par impôts pour santé"
+        },
+        "es": {
+          "name": "entradas de la ganancia por impuestos para salud"
+        },
+        "zh": {
+          "name": "税收对健康的增益输入项"
+        },
+        "ar": {
+          "name": "مدخلات كسب ضرائب في صحة"
+        }
+      }
     },
     {
       "name": "taxes gain for health inputs label",
       "description": "Drivers of the loss reduction",
       "from": "taxes gain for health inputs",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingaben des Gewinns durch Steuern bei Gesundheit",
+          "description": "Treiber der Verlustreduktion"
+        },
+        "it": {
+          "name": "etichetta degli input del guadagno da imposte per salute",
+          "description": "Fattori della riduzione della perdita"
+        },
+        "fr": {
+          "name": "libellé des saisies du gain par impôts pour santé",
+          "description": "Facteurs de la réduction de la perte"
+        },
+        "es": {
+          "name": "etiqueta de las entradas de la ganancia por impuestos para salud",
+          "description": "Factores de la reducción de la pérdida"
+        },
+        "zh": {
+          "name": "税收对健康的增益输入项标签",
+          "description": "损失削减的驱动因素"
+        },
+        "ar": {
+          "name": "تسمية مدخلات كسب ضرائب في صحة",
+          "description": "محركات تخفيض الخسارة"
+        }
+      }
     },
     {
       "name": "taxes gain for health input avoidable share",
       "from": "taxes gain for health inputs",
       "verb": "has a",
-      "to": "taxes gain for health avoidable share"
+      "to": "taxes gain for health avoidable share",
+      "translations": {
+        "de": {
+          "name": "Eingabe vermeidbarer Anteil des Gewinns durch Steuern bei Gesundheit"
+        },
+        "it": {
+          "name": "input quota evitabile del guadagno da imposte per salute"
+        },
+        "fr": {
+          "name": "saisie quote-part évitable du gain par impôts pour santé"
+        },
+        "es": {
+          "name": "entrada cuota evitable de la ganancia por impuestos para salud"
+        },
+        "zh": {
+          "name": "税收对健康的增益可避免份额输入项"
+        },
+        "ar": {
+          "name": "مدخل الحصة القابلة للتجنب لكسب ضرائب في صحة"
+        }
+      }
     },
     {
       "name": "taxes gain for health input avoidable share label",
       "description": "Avoidable share of the loss",
       "from": "taxes gain for health input avoidable share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe vermeidbarer Anteil des Gewinns durch Steuern bei Gesundheit",
+          "description": "Vermeidbarer Anteil des Verlusts"
+        },
+        "it": {
+          "name": "etichetta dell'input quota evitabile del guadagno da imposte per salute",
+          "description": "Quota evitabile della perdita"
+        },
+        "fr": {
+          "name": "libellé de la saisie quote-part évitable du gain par impôts pour santé",
+          "description": "Part évitable de la perte"
+        },
+        "es": {
+          "name": "etiqueta de la entrada cuota evitable de la ganancia por impuestos para salud",
+          "description": "Parte evitable de la pérdida"
+        },
+        "zh": {
+          "name": "税收对健康的增益可避免份额输入项标签",
+          "description": "损失中可避免的份额"
+        },
+        "ar": {
+          "name": "تسمية مدخل الحصة القابلة للتجنب لكسب ضرائب في صحة",
+          "description": "الحصة القابلة للتجنب من الخسارة"
+        }
+      }
     },
     {
       "name": "taxes gain for health input avoidable share hint",
       "description": "Share of the loss of health that the prevention and the treatment known today avoid if they reach more people and are used more closely: about 40 % of the global disease burden over 20 years {source:McKinsey Global Institute (2020) Prioritizing health}",
       "from": "taxes gain for health input avoidable share",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe vermeidbarer Anteil des Gewinns durch Steuern bei Gesundheit",
+          "description": "Anteil des Verlusts der Gesundheit, den die heute bekannte Prävention und Behandlung vermeiden, wenn sie mehr Menschen erreichen und konsequenter angewendet werden: etwa 40 % der globalen Krankheitslast über 20 Jahre {source:McKinsey Global Institute (2020) Prioritizing health}"
+        },
+        "it": {
+          "name": "suggerimento dell'input quota evitabile del guadagno da imposte per salute",
+          "description": "Quota della perdita della salute che la prevenzione e il trattamento noti oggi evitano se raggiungono più persone e sono seguiti più fedelmente: circa il 40 % del carico di malattia globale in 20 anni {source:McKinsey Global Institute (2020) Prioritizing health}"
+        },
+        "fr": {
+          "name": "indication de la saisie quote-part évitable du gain par impôts pour santé",
+          "description": "Part de la perte de la santé que la prévention et le traitement connus aujourd'hui évitent s'ils atteignent davantage de personnes et sont suivis plus rigoureusement : environ 40 % de la charge de morbidité mondiale sur 20 ans {source:McKinsey Global Institute (2020) Prioritizing health}"
+        },
+        "es": {
+          "name": "indicación de la entrada cuota evitable de la ganancia por impuestos para salud",
+          "description": "Parte de la pérdida de la salud que la prevención y el tratamiento conocidos hoy evitan si llegan a más personas y se siguen con más rigor: alrededor del 40 % de la carga de enfermedad mundial en 20 años {source:McKinsey Global Institute (2020) Prioritizing health}"
+        },
+        "zh": {
+          "name": "税收对健康的增益可避免份额输入项提示",
+          "description": "如果当今已知的预防和治疗惠及更多人并得到更严格的遵循，所能避免的健康损失份额：20年内约为全球疾病负担的40%{source:McKinsey Global Institute (2020) Prioritizing health}"
+        },
+        "ar": {
+          "name": "تلميح مدخل الحصة القابلة للتجنب لكسب ضرائب في صحة",
+          "description": "حصة خسارة الصحة التي تتجنبها الوقاية والعلاج المعروفان اليوم إذا وصلا إلى عدد أكبر من الناس وطُبِّقا بالتزام أكبر: نحو 40 % من عبء المرض العالمي على مدى 20 عامًا {source:McKinsey Global Institute (2020) Prioritizing health}"
+        }
+      }
     },
     {
       "name": "taxes gain for health input avoidable share slider",
       "from": "taxes gain for health input avoidable share",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe vermeidbarer Anteil des Gewinns durch Steuern bei Gesundheit"
+        },
+        "it": {
+          "name": "cursore dell'input quota evitabile del guadagno da imposte per salute"
+        },
+        "fr": {
+          "name": "curseur de la saisie quote-part évitable du gain par impôts pour santé"
+        },
+        "es": {
+          "name": "control deslizante de la entrada cuota evitable de la ganancia por impuestos para salud"
+        },
+        "zh": {
+          "name": "税收对健康的增益可避免份额输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل الحصة القابلة للتجنب لكسب ضرائب في صحة"
+        }
+      }
     },
     {
       "name": "taxes gain for health input cost barrier share",
       "from": "taxes gain for health inputs",
       "verb": "has a",
-      "to": "taxes gain for health cost barrier share"
+      "to": "taxes gain for health cost barrier share",
+      "translations": {
+        "de": {
+          "name": "Eingabe Kostenbarrierenanteil des Gewinns durch Steuern bei Gesundheit"
+        },
+        "it": {
+          "name": "input quota della barriera dei costi del guadagno da imposte per salute"
+        },
+        "fr": {
+          "name": "saisie quote-part de la barrière des coûts du gain par impôts pour santé"
+        },
+        "es": {
+          "name": "entrada cuota de la barrera de costes de la ganancia por impuestos para salud"
+        },
+        "zh": {
+          "name": "税收对健康的增益成本壁垒份额输入项"
+        },
+        "ar": {
+          "name": "مدخل حصة حاجز التكلفة لكسب ضرائب في صحة"
+        }
+      }
     },
     {
       "name": "taxes gain for health input cost barrier share label",
       "description": "Share blocked by the cost of the care",
       "from": "taxes gain for health input cost barrier share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Kostenbarrierenanteil des Gewinns durch Steuern bei Gesundheit",
+          "description": "Durch die Kosten der Versorgung blockierter Anteil"
+        },
+        "it": {
+          "name": "etichetta dell'input quota della barriera dei costi del guadagno da imposte per salute",
+          "description": "Quota bloccata dal costo delle cure"
+        },
+        "fr": {
+          "name": "libellé de la saisie quote-part de la barrière des coûts du gain par impôts pour santé",
+          "description": "Part bloquée par le coût des soins"
+        },
+        "es": {
+          "name": "etiqueta de la entrada cuota de la barrera de costes de la ganancia por impuestos para salud",
+          "description": "Parte bloqueada por el coste de la atención"
+        },
+        "zh": {
+          "name": "税收对健康的增益成本壁垒份额输入项标签",
+          "description": "因医疗费用而受阻的份额"
+        },
+        "ar": {
+          "name": "تسمية مدخل حصة حاجز التكلفة لكسب ضرائب في صحة",
+          "description": "الحصة التي تعيقها تكلفة الرعاية"
+        }
+      }
     },
     {
       "name": "taxes gain for health input cost barrier share hint",
       "description": "Share of the avoidable loss that stays because the households cannot pay for the care and skip or delay it; the contributions linked to the economic capacity remove this barrier. Assumed at one half: in 2019 about 2 billion people faced financial hardship from out-of-pocket health spending and 1.04 billion, 13.5 % of the world population, lived in households that spent more than 10 % of their budget on health {source:WHO World Bank (2023) Tracking universal health coverage}",
       "from": "taxes gain for health input cost barrier share",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Kostenbarrierenanteil des Gewinns durch Steuern bei Gesundheit",
+          "description": "Anteil des vermeidbaren Verlusts, der bleibt, weil die Haushalte die Versorgung nicht bezahlen können und sie auslassen oder aufschieben; die an die wirtschaftliche Leistungsfähigkeit gekoppelten Beiträge beseitigen diese Barriere. Angenommen mit der Hälfte: 2019 gerieten etwa 2 Milliarden Menschen durch Gesundheitsausgaben aus eigener Tasche in finanzielle Not, und 1,04 Milliarden, 13,5 % der Weltbevölkerung, lebten in Haushalten, die mehr als 10 % ihres Budgets für Gesundheit ausgaben {source:WHO World Bank (2023) Tracking universal health coverage}"
+        },
+        "it": {
+          "name": "suggerimento dell'input quota della barriera dei costi del guadagno da imposte per salute",
+          "description": "Quota della perdita evitabile che rimane perché le famiglie non possono pagare le cure e vi rinunciano o le rinviano; i contributi legati alla capacità economica eliminano questa barriera. Ipotizzata pari alla metà: nel 2019 circa 2 miliardi di persone hanno affrontato difficoltà finanziarie a causa della spesa sanitaria a carico diretto e 1,04 miliardi, il 13,5 % della popolazione mondiale, vivevano in famiglie che spendevano più del 10 % del loro budget per la salute {source:WHO World Bank (2023) Tracking universal health coverage}"
+        },
+        "fr": {
+          "name": "indication de la saisie quote-part de la barrière des coûts du gain par impôts pour santé",
+          "description": "Part de la perte évitable qui subsiste parce que les ménages ne peuvent pas payer les soins et y renoncent ou les reportent ; les cotisations liées à la capacité économique suppriment cette barrière. Supposée à la moitié : en 2019, environ 2 milliards de personnes ont connu des difficultés financières dues aux dépenses de santé à leur charge, et 1,04 milliard, soit 13,5 % de la population mondiale, vivaient dans des ménages qui consacraient plus de 10 % de leur budget à la santé {source:WHO World Bank (2023) Tracking universal health coverage}"
+        },
+        "es": {
+          "name": "indicación de la entrada cuota de la barrera de costes de la ganancia por impuestos para salud",
+          "description": "Parte de la pérdida evitable que permanece porque los hogares no pueden pagar la atención y la omiten o la retrasan; las cotizaciones vinculadas a la capacidad económica eliminan esta barrera. Se supone la mitad: en 2019, unos 2 mil millones de personas sufrieron dificultades financieras por el gasto sanitario de bolsillo y 1,04 mil millones, el 13,5 % de la población mundial, vivían en hogares que gastaban más del 10 % de su presupuesto en salud {source:WHO World Bank (2023) Tracking universal health coverage}"
+        },
+        "zh": {
+          "name": "税收对健康的增益成本壁垒份额输入项提示",
+          "description": "可避免损失中因家庭无力支付医疗费用而放弃或推迟就医所留下的份额；与经济能力挂钩的缴费消除了这一壁垒。假定为一半：2019年，约20亿人因自付卫生支出而陷入经济困难，10.4亿人（占世界人口的13.5%）生活在卫生支出超过其预算10%的家庭中{source:WHO World Bank (2023) Tracking universal health coverage}"
+        },
+        "ar": {
+          "name": "تلميح مدخل حصة حاجز التكلفة لكسب ضرائب في صحة",
+          "description": "حصة الخسارة القابلة للتجنب التي تبقى لأن الأسر لا تستطيع دفع تكاليف الرعاية فتتخلى عنها أو تؤجلها؛ والاشتراكات المرتبطة بالقدرة الاقتصادية تزيل هذا الحاجز. يُفترض أنها النصف: في عام 2019 واجه نحو 2 مليار شخص ضائقة مالية بسبب الإنفاق الصحي من المال الخاص، وعاش 1.04 مليار شخص، أي 13.5 % من سكان العالم، في أسر أنفقت أكثر من 10 % من ميزانيتها على الصحة {source:WHO World Bank (2023) Tracking universal health coverage}"
+        }
+      }
     },
     {
       "name": "taxes gain for health input cost barrier share slider",
       "from": "taxes gain for health input cost barrier share",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Kostenbarrierenanteil des Gewinns durch Steuern bei Gesundheit"
+        },
+        "it": {
+          "name": "cursore dell'input quota della barriera dei costi del guadagno da imposte per salute"
+        },
+        "fr": {
+          "name": "curseur de la saisie quote-part de la barrière des coûts du gain par impôts pour santé"
+        },
+        "es": {
+          "name": "control deslizante de la entrada cuota de la barrera de costes de la ganancia por impuestos para salud"
+        },
+        "zh": {
+          "name": "税收对健康的增益成本壁垒份额输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل حصة حاجز التكلفة لكسب ضرائب في صحة"
+        }
+      }
     },
     {
       "name": "taxes gain for health input cost barrier share order",
       "from": "taxes gain for health input cost barrier share",
       "verb": "is follower of",
-      "to": "taxes gain for health input avoidable share"
+      "to": "taxes gain for health input avoidable share",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Eingabe Kostenbarrierenanteil des Gewinns durch Steuern bei Gesundheit"
+        },
+        "it": {
+          "name": "ordine dell'input quota della barriera dei costi del guadagno da imposte per salute"
+        },
+        "fr": {
+          "name": "ordre de la saisie quote-part de la barrière des coûts du gain par impôts pour santé"
+        },
+        "es": {
+          "name": "orden de la entrada cuota de la barrera de costes de la ganancia por impuestos para salud"
+        },
+        "zh": {
+          "name": "税收对健康的增益成本壁垒份额输入项顺序"
+        },
+        "ar": {
+          "name": "ترتيب مدخل حصة حاجز التكلفة لكسب ضرائب في صحة"
+        }
+      }
     },
     {
       "name": "taxes gain for health input fulfillment probability",
       "from": "taxes gain for health inputs",
       "verb": "has a",
-      "to": "taxes gain for health fulfillment probability"
+      "to": "taxes gain for health fulfillment probability",
+      "translations": {
+        "de": {
+          "name": "Eingabe Erfüllungswahrscheinlichkeit des Gewinns durch Steuern bei Gesundheit"
+        },
+        "it": {
+          "name": "input probabilità di realizzazione del guadagno da imposte per salute"
+        },
+        "fr": {
+          "name": "saisie probabilité de réalisation du gain par impôts pour santé"
+        },
+        "es": {
+          "name": "entrada probabilidad de realización de la ganancia por impuestos para salud"
+        },
+        "zh": {
+          "name": "税收对健康的增益实现概率输入项"
+        },
+        "ar": {
+          "name": "مدخل احتمال التحقيق لكسب ضرائب في صحة"
+        }
+      }
     },
     {
       "name": "taxes gain for health input fulfillment probability label",
       "description": "Probability that the link is in place",
       "from": "taxes gain for health input fulfillment probability",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Erfüllungswahrscheinlichkeit des Gewinns durch Steuern bei Gesundheit",
+          "description": "Wahrscheinlichkeit, dass die Kopplung eingeführt ist"
+        },
+        "it": {
+          "name": "etichetta dell'input probabilità di realizzazione del guadagno da imposte per salute",
+          "description": "Probabilità che il legame sia in vigore"
+        },
+        "fr": {
+          "name": "libellé de la saisie probabilité de réalisation du gain par impôts pour santé",
+          "description": "Probabilité que le lien soit en place"
+        },
+        "es": {
+          "name": "etiqueta de la entrada probabilidad de realización de la ganancia por impuestos para salud",
+          "description": "Probabilidad de que el vínculo esté implantado"
+        },
+        "zh": {
+          "name": "税收对健康的增益实现概率输入项标签",
+          "description": "挂钩得以实施的概率"
+        },
+        "ar": {
+          "name": "تسمية مدخل احتمال التحقيق لكسب ضرائب في صحة",
+          "description": "احتمال تطبيق الربط"
+        }
+      }
     },
     {
       "name": "taxes gain for health input fulfillment probability hint",
       "description": "Probability that every country links the health insurance contributions to the economic capacity, so that no household spends more than 10 % of its income on health; assumed even odds, because the link needs a tax or insurance base that the poorer countries are still building",
       "from": "taxes gain for health input fulfillment probability",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Erfüllungswahrscheinlichkeit des Gewinns durch Steuern bei Gesundheit",
+          "description": "Wahrscheinlichkeit, dass jedes Land die Krankenversicherungsbeiträge an die wirtschaftliche Leistungsfähigkeit koppelt, sodass kein Haushalt mehr als 10 % seines Einkommens für Gesundheit ausgibt; angenommen als 50:50-Chance, weil die Kopplung eine Steuer- oder Versicherungsbasis braucht, die die ärmeren Länder noch aufbauen"
+        },
+        "it": {
+          "name": "suggerimento dell'input probabilità di realizzazione del guadagno da imposte per salute",
+          "description": "Probabilità che ogni paese leghi i contributi dell'assicurazione sanitaria alla capacità economica, così che nessuna famiglia spenda più del 10 % del proprio reddito per la salute; si ipotizzano pari probabilità, perché il legame richiede una base fiscale o assicurativa che i paesi più poveri stanno ancora costruendo"
+        },
+        "fr": {
+          "name": "indication de la saisie probabilité de réalisation du gain par impôts pour santé",
+          "description": "Probabilité que chaque pays lie les cotisations d'assurance maladie à la capacité économique, de sorte qu'aucun ménage ne consacre plus de 10 % de son revenu à la santé ; supposée à une chance sur deux, car le lien exige une base fiscale ou d'assurance que les pays les plus pauvres sont encore en train de construire"
+        },
+        "es": {
+          "name": "indicación de la entrada probabilidad de realización de la ganancia por impuestos para salud",
+          "description": "Probabilidad de que cada país vincule las cotizaciones del seguro de salud a la capacidad económica, de modo que ningún hogar gaste más del 10 % de sus ingresos en salud; se suponen probabilidades parejas, porque el vínculo necesita una base fiscal o de seguros que los países más pobres aún están construyendo"
+        },
+        "zh": {
+          "name": "税收对健康的增益实现概率输入项提示",
+          "description": "每个国家都将医疗保险缴费与经济能力挂钩、使任何家庭的卫生支出都不超过其收入10%的概率；假定为五五开，因为挂钩需要一个较贫穷国家仍在建设中的税收或保险基础"
+        },
+        "ar": {
+          "name": "تلميح مدخل احتمال التحقيق لكسب ضرائب في صحة",
+          "description": "احتمال أن يربط كل بلد اشتراكات التأمين الصحي بالقدرة الاقتصادية، بحيث لا تنفق أي أسرة أكثر من 10 % من دخلها على الصحة؛ يُفترض أن الاحتمالات متساوية، لأن الربط يحتاج إلى قاعدة ضريبية أو تأمينية لا تزال البلدان الأفقر تبنيها"
+        }
+      }
     },
     {
       "name": "taxes gain for health input fulfillment probability slider",
       "from": "taxes gain for health input fulfillment probability",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Erfüllungswahrscheinlichkeit des Gewinns durch Steuern bei Gesundheit"
+        },
+        "it": {
+          "name": "cursore dell'input probabilità di realizzazione del guadagno da imposte per salute"
+        },
+        "fr": {
+          "name": "curseur de la saisie probabilité de réalisation du gain par impôts pour santé"
+        },
+        "es": {
+          "name": "control deslizante de la entrada probabilidad de realización de la ganancia por impuestos para salud"
+        },
+        "zh": {
+          "name": "税收对健康的增益实现概率输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل احتمال التحقيق لكسب ضرائب في صحة"
+        }
+      }
     },
     {
       "name": "taxes gain for health input fulfillment probability order",
       "from": "taxes gain for health input fulfillment probability",
       "verb": "is follower of",
-      "to": "taxes gain for health input cost barrier share"
+      "to": "taxes gain for health input cost barrier share",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Eingabe Erfüllungswahrscheinlichkeit des Gewinns durch Steuern bei Gesundheit"
+        },
+        "it": {
+          "name": "ordine dell'input probabilità di realizzazione del guadagno da imposte per salute"
+        },
+        "fr": {
+          "name": "ordre de la saisie probabilité de réalisation du gain par impôts pour santé"
+        },
+        "es": {
+          "name": "orden de la entrada probabilidad de realización de la ganancia por impuestos para salud"
+        },
+        "zh": {
+          "name": "税收对健康的增益实现概率输入项顺序"
+        },
+        "ar": {
+          "name": "ترتيب مدخل احتمال التحقيق لكسب ضرائب في صحة"
+        }
+      }
     },
     {
       "name": "taxes gain for health assumptions",
       "from": "taxes gain for health",
       "verb": "has a",
-      "to": "calculator assumption"
+      "to": "calculator assumption",
+      "translations": {
+        "de": {
+          "name": "Annahmen des Gewinns durch Steuern bei Gesundheit"
+        },
+        "it": {
+          "name": "ipotesi del guadagno da imposte per salute"
+        },
+        "fr": {
+          "name": "hypothèses du gain par impôts pour santé"
+        },
+        "es": {
+          "name": "supuestos de la ganancia por impuestos para salud"
+        },
+        "zh": {
+          "name": "税收对健康的增益假设"
+        },
+        "ar": {
+          "name": "افتراضات كسب ضرائب في صحة"
+        }
+      }
     },
     {
       "name": "taxes gain for health assumptions label",
       "description": "Assumptions",
       "from": "taxes gain for health assumptions",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Annahmen des Gewinns durch Steuern bei Gesundheit",
+          "description": "Annahmen"
+        },
+        "it": {
+          "name": "etichetta delle ipotesi del guadagno da imposte per salute",
+          "description": "Ipotesi"
+        },
+        "fr": {
+          "name": "libellé des hypothèses du gain par impôts pour santé",
+          "description": "Hypothèses"
+        },
+        "es": {
+          "name": "etiqueta de los supuestos de la ganancia por impuestos para salud",
+          "description": "Supuestos"
+        },
+        "zh": {
+          "name": "税收对健康的增益假设标签",
+          "description": "假设"
+        },
+        "ar": {
+          "name": "تسمية افتراضات كسب ضرائب في صحة",
+          "description": "الافتراضات"
+        }
+      }
     },
     {
       "name": "taxes gain for health assumption potential loss",
       "from": "taxes gain for health assumptions",
       "verb": "has a",
-      "to": "taxes gain for health potential loss"
+      "to": "taxes gain for health potential loss",
+      "translations": {
+        "de": {
+          "name": "Annahme potenzieller Verlust des Gewinns durch Steuern bei Gesundheit"
+        },
+        "it": {
+          "name": "ipotesi perdita potenziale del guadagno da imposte per salute"
+        },
+        "fr": {
+          "name": "hypothèse perte potentielle du gain par impôts pour santé"
+        },
+        "es": {
+          "name": "supuesto pérdida potencial de la ganancia por impuestos para salud"
+        },
+        "zh": {
+          "name": "税收对健康的增益潜在损失假设"
+        },
+        "ar": {
+          "name": "افتراض الخسارة المحتملة لكسب ضرائب في صحة"
+        }
+      }
     },
     {
       "name": "taxes gain for health assumption potential loss label",
       "description": "Potential loss of health per year",
       "from": "taxes gain for health assumption potential loss",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Annahme potenzieller Verlust des Gewinns durch Steuern bei Gesundheit",
+          "description": "Potenzieller Verlust der Gesundheit pro Jahr"
+        },
+        "it": {
+          "name": "etichetta dell'ipotesi perdita potenziale del guadagno da imposte per salute",
+          "description": "Perdita potenziale della salute all'anno"
+        },
+        "fr": {
+          "name": "libellé de l'hypothèse perte potentielle du gain par impôts pour santé",
+          "description": "Perte potentielle de la santé par an"
+        },
+        "es": {
+          "name": "etiqueta del supuesto pérdida potencial de la ganancia por impuestos para salud",
+          "description": "Pérdida potencial de la salud al año"
+        },
+        "zh": {
+          "name": "税收对健康的增益潜在损失假设标签",
+          "description": "每年健康的潜在损失"
+        },
+        "ar": {
+          "name": "تسمية افتراض الخسارة المحتملة لكسب ضرائب في صحة",
+          "description": "الخسارة المحتملة للصحة سنويًا"
+        }
+      }
     },
     {
       "name": "taxes gain for health assumption potential loss hint",
       "description": "Trillion EUR per year, the number of the start page table: the world GDP of 110.05 trillion {source:IMF World Economic Outlook 2024} times the 5 % of it that poor health is assumed to cost per year; its own calculator, health loss 2026, explains it",
       "from": "taxes gain for health assumption potential loss",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Annahme potenzieller Verlust des Gewinns durch Steuern bei Gesundheit",
+          "description": "Billionen EUR pro Jahr, die Zahl der Tabelle der Startseite: das Welt-BIP von 110,05 Billionen {source:IWF-Weltwirtschaftsausblick 2024} mal die 5 % davon, die schlechte Gesundheit annahmegemäß pro Jahr kostet; ihr eigener Rechner, Verlust durch Krankheit 2026, erklärt sie"
+        },
+        "it": {
+          "name": "suggerimento dell'ipotesi perdita potenziale del guadagno da imposte per salute",
+          "description": "Migliaia di miliardi di EUR all'anno, il numero della tabella della pagina iniziale: il PIL mondiale di 110,05 migliaia di miliardi {source:FMI Prospettive dell'economia mondiale 2024} moltiplicato per il 5 % di esso che si ipotizza costi ogni anno la cattiva salute; lo spiega il suo calcolatore, perdita da malattia 2026"
+        },
+        "fr": {
+          "name": "indication de l'hypothèse perte potentielle du gain par impôts pour santé",
+          "description": "Billions d'EUR par an, le nombre du tableau de la page d'accueil : le PIB mondial de 110,05 billions {source:FMI Perspectives de l'économie mondiale 2024} multiplié par les 5 % de celui-ci que la mauvaise santé est supposée coûter chaque année ; son propre calculateur, perte due à la maladie 2026, l'explique"
+        },
+        "es": {
+          "name": "indicación del supuesto pérdida potencial de la ganancia por impuestos para salud",
+          "description": "Billones de EUR al año, el número de la tabla de la página de inicio: el PIB mundial de 110,05 billones {source:FMI Perspectivas de la economía mundial 2024} multiplicado por el 5 % de él que se supone que cuesta cada año la mala salud; lo explica su propia calculadora, pérdida por enfermedad 2026"
+        },
+        "zh": {
+          "name": "税收对健康的增益潜在损失假设提示",
+          "description": "万亿欧元/年，首页表格中的数字：世界国内生产总值110.05万亿{source:国际货币基金组织《世界经济展望》2024}乘以假定健康不佳每年造成的其中5%；其自己的计算器——疾病损失 2026——对此作了解释"
+        },
+        "ar": {
+          "name": "تلميح افتراض الخسارة المحتملة لكسب ضرائب في صحة",
+          "description": "تريليون يورو سنويًا، رقم جدول الصفحة الرئيسية: الناتج المحلي الإجمالي العالمي البالغ 110.05 تريليون {source:صندوق النقد الدولي - آفاق الاقتصاد العالمي 2024} مضروبًا في نسبة 5 % منه التي يُفترض أن يكلفها سوء الصحة سنويًا؛ وتشرحه حاسبته الخاصة، خسارة بسبب المرض 2026"
+        }
+      }
     },
     {
       "name": "taxes gain for health headline",
       "from": "taxes gain for health",
       "verb": "has a",
-      "to": "calculator headline"
+      "to": "calculator headline",
+      "translations": {
+        "de": {
+          "name": "Überschrift des Gewinns durch Steuern bei Gesundheit"
+        },
+        "it": {
+          "name": "titolo del guadagno da imposte per salute"
+        },
+        "fr": {
+          "name": "titre du gain par impôts pour santé"
+        },
+        "es": {
+          "name": "titular de la ganancia por impuestos para salud"
+        },
+        "zh": {
+          "name": "税收对健康的增益标题"
+        },
+        "ar": {
+          "name": "العنوان الرئيسي لكسب ضرائب في صحة"
+        }
+      }
     },
     {
       "name": "taxes gain for health headline label",
       "description": "Potential gain of the health taxes",
       "from": "taxes gain for health headline",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift des Gewinns durch Steuern bei Gesundheit",
+          "description": "Potenzieller Gewinn der Gesundheitssteuern"
+        },
+        "it": {
+          "name": "etichetta del titolo del guadagno da imposte per salute",
+          "description": "Guadagno potenziale delle imposte sanitarie"
+        },
+        "fr": {
+          "name": "libellé du titre du gain par impôts pour santé",
+          "description": "Gain potentiel des impôts de santé"
+        },
+        "es": {
+          "name": "etiqueta del titular de la ganancia por impuestos para salud",
+          "description": "Ganancia potencial de los impuestos sanitarios"
+        },
+        "zh": {
+          "name": "税收对健康的增益标题标签",
+          "description": "健康税的潜在增益"
+        },
+        "ar": {
+          "name": "تسمية العنوان الرئيسي لكسب ضرائب في صحة",
+          "description": "الكسب المحتمل للضرائب الصحية"
+        }
+      }
     },
     {
       "name": "taxes gain for health headline hint",
       "description": "The health taxes avoid {result:taxes gain for health loss reduction:1} % of the potential loss of health of {result:taxes gain for health potential loss:2} trillion EUR per year, a potential gain of {result:taxes gain for health potential gain:2} trillion EUR per year: {result:taxes gain for health avoidable share:0} % of the loss is avoidable, {result:taxes gain for health cost barrier share:0} % of that is blocked by the cost of the care, and the link to the economic capacity is in place with a probability of {result:taxes gain for health fulfillment probability:0} %. With the default drivers the gain is the 0.55 trillion EUR per year of the start page table.",
       "from": "taxes gain for health headline",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Überschrift des Gewinns durch Steuern bei Gesundheit",
+          "description": "Die Gesundheitssteuern vermeiden {result:Verlustreduktion des Gewinns durch Steuern bei Gesundheit:1} % des potenziellen Verlusts der Gesundheit von {result:potenzieller Verlust des Gewinns durch Steuern bei Gesundheit:2} Billionen EUR pro Jahr, ein potenzieller Gewinn von {result:potenzieller Gewinn des Gewinns durch Steuern bei Gesundheit:2} Billionen EUR pro Jahr: {result:vermeidbarer Anteil des Gewinns durch Steuern bei Gesundheit:0} % des Verlusts sind vermeidbar, {result:Kostenbarrierenanteil des Gewinns durch Steuern bei Gesundheit:0} % davon sind durch die Kosten der Versorgung blockiert, und die Kopplung an die wirtschaftliche Leistungsfähigkeit ist mit einer Wahrscheinlichkeit von {result:Erfüllungswahrscheinlichkeit des Gewinns durch Steuern bei Gesundheit:0} % eingeführt. Mit den voreingestellten Treibern entspricht der Gewinn den 0,55 Billionen EUR pro Jahr der Tabelle der Startseite."
+        },
+        "it": {
+          "name": "suggerimento del titolo del guadagno da imposte per salute",
+          "description": "Le imposte sanitarie evitano il {result:riduzione della perdita del guadagno da imposte per salute:1} % della perdita potenziale della salute di {result:perdita potenziale del guadagno da imposte per salute:2} migliaia di miliardi di EUR all'anno, un guadagno potenziale di {result:guadagno potenziale del guadagno da imposte per salute:2} migliaia di miliardi di EUR all'anno: il {result:quota evitabile del guadagno da imposte per salute:0} % della perdita è evitabile, il {result:quota della barriera dei costi del guadagno da imposte per salute:0} % di questa è bloccato dal costo delle cure e il legame con la capacità economica è in vigore con una probabilità del {result:probabilità di realizzazione del guadagno da imposte per salute:0} %. Con i fattori predefiniti il guadagno corrisponde agli 0,55 migliaia di miliardi di EUR all'anno della tabella della pagina iniziale."
+        },
+        "fr": {
+          "name": "indication du titre du gain par impôts pour santé",
+          "description": "Les impôts de santé évitent {result:réduction de la perte du gain par impôts pour santé:1} % de la perte potentielle de la santé de {result:perte potentielle du gain par impôts pour santé:2} billions d'EUR par an, soit un gain potentiel de {result:gain potentiel du gain par impôts pour santé:2} billions d'EUR par an : {result:quote-part évitable du gain par impôts pour santé:0} % de la perte sont évitables, {result:quote-part de la barrière des coûts du gain par impôts pour santé:0} % de celle-ci sont bloqués par le coût des soins, et le lien avec la capacité économique est en place avec une probabilité de {result:probabilité de réalisation du gain par impôts pour santé:0} %. Avec les facteurs par défaut, le gain correspond aux 0,55 billion d'EUR par an du tableau de la page d'accueil."
+        },
+        "es": {
+          "name": "indicación del titular de la ganancia por impuestos para salud",
+          "description": "Los impuestos sanitarios evitan el {result:reducción de la pérdida de la ganancia por impuestos para salud:1} % de la pérdida potencial de la salud de {result:pérdida potencial de la ganancia por impuestos para salud:2} billones de EUR al año, una ganancia potencial de {result:ganancia potencial de la ganancia por impuestos para salud:2} billones de EUR al año: el {result:cuota evitable de la ganancia por impuestos para salud:0} % de la pérdida es evitable, el {result:cuota de la barrera de costes de la ganancia por impuestos para salud:0} % de ella queda bloqueado por el coste de la atención, y el vínculo con la capacidad económica está implantado con una probabilidad del {result:probabilidad de realización de la ganancia por impuestos para salud:0} %. Con los factores predeterminados, la ganancia corresponde a los 0,55 billones de EUR al año de la tabla de la página de inicio."
+        },
+        "zh": {
+          "name": "税收对健康的增益标题提示",
+          "description": "健康税避免了每年{result:税收对健康的增益潜在损失:2}万亿欧元的健康潜在损失中的{result:税收对健康的增益损失削减:1}%，即每年{result:税收对健康的增益潜在增益:2}万亿欧元的潜在增益：损失中有{result:税收对健康的增益可避免份额:0}%可以避免，其中{result:税收对健康的增益成本壁垒份额:0}%因医疗费用而受阻，而与经济能力挂钩得以实施的概率为{result:税收对健康的增益实现概率:0}%。在默认驱动因素下，增益即为首页表格中的每年0.55万亿欧元。"
+        },
+        "ar": {
+          "name": "تلميح العنوان الرئيسي لكسب ضرائب في صحة",
+          "description": "تتجنب الضرائب الصحية {result:تخفيض الخسارة لكسب ضرائب في صحة:1} % من الخسارة المحتملة للصحة البالغة {result:الخسارة المحتملة لكسب ضرائب في صحة:2} تريليون يورو سنويًا، أي كسبًا محتملًا قدره {result:الكسب المحتمل لكسب ضرائب في صحة:2} تريليون يورو سنويًا: {result:الحصة القابلة للتجنب لكسب ضرائب في صحة:0} % من الخسارة قابلة للتجنب، و{result:حصة حاجز التكلفة لكسب ضرائب في صحة:0} % منها تعيقها تكلفة الرعاية، ويُطبَّق الربط بالقدرة الاقتصادية باحتمال قدره {result:احتمال التحقيق لكسب ضرائب في صحة:0} %. ومع المحركات الافتراضية يبلغ الكسب 0.55 تريليون يورو سنويًا كما في جدول الصفحة الرئيسية."
+        }
+      }
     },
     {
       "name": "taxes gain for health headline gain",
       "from": "taxes gain for health headline",
       "verb": "with",
-      "to": "taxes gain for health potential gain"
+      "to": "taxes gain for health potential gain",
+      "translations": {
+        "de": {
+          "name": "Überschrift Gewinn des Gewinns durch Steuern bei Gesundheit"
+        },
+        "it": {
+          "name": "titolo guadagno del guadagno da imposte per salute"
+        },
+        "fr": {
+          "name": "titre gain du gain par impôts pour santé"
+        },
+        "es": {
+          "name": "titular ganancia de la ganancia por impuestos para salud"
+        },
+        "zh": {
+          "name": "税收对健康的增益标题增益"
+        },
+        "ar": {
+          "name": "الكسب في العنوان الرئيسي لكسب ضرائب في صحة"
+        }
+      }
     },
     {
       "name": "taxes gain for health headline gain label",
       "description": "Potential gain, trillion EUR per year",
       "from": "taxes gain for health headline gain",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift Gewinn des Gewinns durch Steuern bei Gesundheit",
+          "description": "Potenzieller Gewinn, Billionen EUR pro Jahr"
+        },
+        "it": {
+          "name": "etichetta del titolo guadagno del guadagno da imposte per salute",
+          "description": "Guadagno potenziale, migliaia di miliardi di EUR all'anno"
+        },
+        "fr": {
+          "name": "libellé du titre gain du gain par impôts pour santé",
+          "description": "Gain potentiel, billions d'EUR par an"
+        },
+        "es": {
+          "name": "etiqueta del titular ganancia de la ganancia por impuestos para salud",
+          "description": "Ganancia potencial, billones de EUR al año"
+        },
+        "zh": {
+          "name": "税收对健康的增益标题增益标签",
+          "description": "潜在增益，万亿欧元/年"
+        },
+        "ar": {
+          "name": "تسمية الكسب في العنوان الرئيسي لكسب ضرائب في صحة",
+          "description": "الكسب المحتمل، تريليون يورو سنويًا"
+        }
+      }
     },
     {
       "name": "taxes gain for health headline loss reduction",
       "from": "taxes gain for health headline",
       "verb": "with",
-      "to": "taxes gain for health loss reduction"
+      "to": "taxes gain for health loss reduction",
+      "translations": {
+        "de": {
+          "name": "Überschrift Verlustreduktion des Gewinns durch Steuern bei Gesundheit"
+        },
+        "it": {
+          "name": "titolo riduzione della perdita del guadagno da imposte per salute"
+        },
+        "fr": {
+          "name": "titre réduction de la perte du gain par impôts pour santé"
+        },
+        "es": {
+          "name": "titular reducción de la pérdida de la ganancia por impuestos para salud"
+        },
+        "zh": {
+          "name": "税收对健康的增益标题损失削减"
+        },
+        "ar": {
+          "name": "تخفيض الخسارة في العنوان الرئيسي لكسب ضرائب في صحة"
+        }
+      }
     },
     {
       "name": "taxes gain for health headline loss reduction label",
       "description": "Share of the loss avoided",
       "from": "taxes gain for health headline loss reduction",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift Verlustreduktion des Gewinns durch Steuern bei Gesundheit",
+          "description": "Vermiedener Anteil des Verlusts"
+        },
+        "it": {
+          "name": "etichetta del titolo riduzione della perdita del guadagno da imposte per salute",
+          "description": "Quota della perdita evitata"
+        },
+        "fr": {
+          "name": "libellé du titre réduction de la perte du gain par impôts pour santé",
+          "description": "Part de la perte évitée"
+        },
+        "es": {
+          "name": "etiqueta del titular reducción de la pérdida de la ganancia por impuestos para salud",
+          "description": "Parte de la pérdida evitada"
+        },
+        "zh": {
+          "name": "税收对健康的增益标题损失削减标签",
+          "description": "所避免的损失份额"
+        },
+        "ar": {
+          "name": "تسمية تخفيض الخسارة في العنوان الرئيسي لكسب ضرائب في صحة",
+          "description": "حصة الخسارة المتجنَّبة"
+        }
+      }
     },
     {
       "name": "taxes gain for health headline loss reduction order",
       "from": "taxes gain for health headline loss reduction",
       "verb": "is follower of",
-      "to": "taxes gain for health headline gain"
+      "to": "taxes gain for health headline gain",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Überschrift Verlustreduktion des Gewinns durch Steuern bei Gesundheit"
+        },
+        "it": {
+          "name": "ordine del titolo riduzione della perdita del guadagno da imposte per salute"
+        },
+        "fr": {
+          "name": "ordre du titre réduction de la perte du gain par impôts pour santé"
+        },
+        "es": {
+          "name": "orden del titular reducción de la pérdida de la ganancia por impuestos para salud"
+        },
+        "zh": {
+          "name": "税收对健康的增益标题损失削减顺序"
+        },
+        "ar": {
+          "name": "ترتيب تخفيض الخسارة في العنوان الرئيسي لكسب ضرائب في صحة"
+        }
+      }
     },
     {
       "name": "taxes gain for health headline potential loss",
       "from": "taxes gain for health headline",
       "verb": "with",
-      "to": "taxes gain for health potential loss"
+      "to": "taxes gain for health potential loss",
+      "translations": {
+        "de": {
+          "name": "Überschrift potenzieller Verlust des Gewinns durch Steuern bei Gesundheit"
+        },
+        "it": {
+          "name": "titolo perdita potenziale del guadagno da imposte per salute"
+        },
+        "fr": {
+          "name": "titre perte potentielle du gain par impôts pour santé"
+        },
+        "es": {
+          "name": "titular pérdida potencial de la ganancia por impuestos para salud"
+        },
+        "zh": {
+          "name": "税收对健康的增益标题潜在损失"
+        },
+        "ar": {
+          "name": "الخسارة المحتملة في العنوان الرئيسي لكسب ضرائب في صحة"
+        }
+      }
     },
     {
       "name": "taxes gain for health headline potential loss label",
       "description": "Potential loss of health per year",
       "from": "taxes gain for health headline potential loss",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift potenzieller Verlust des Gewinns durch Steuern bei Gesundheit",
+          "description": "Potenzieller Verlust der Gesundheit pro Jahr"
+        },
+        "it": {
+          "name": "etichetta del titolo perdita potenziale del guadagno da imposte per salute",
+          "description": "Perdita potenziale della salute all'anno"
+        },
+        "fr": {
+          "name": "libellé du titre perte potentielle du gain par impôts pour santé",
+          "description": "Perte potentielle de la santé par an"
+        },
+        "es": {
+          "name": "etiqueta del titular pérdida potencial de la ganancia por impuestos para salud",
+          "description": "Pérdida potencial de la salud al año"
+        },
+        "zh": {
+          "name": "税收对健康的增益标题潜在损失标签",
+          "description": "每年健康的潜在损失"
+        },
+        "ar": {
+          "name": "تسمية الخسارة المحتملة في العنوان الرئيسي لكسب ضرائب في صحة",
+          "description": "الخسارة المحتملة للصحة سنويًا"
+        }
+      }
     },
     {
       "name": "taxes gain for health headline potential loss order",
       "from": "taxes gain for health headline potential loss",
       "verb": "is follower of",
-      "to": "taxes gain for health headline loss reduction"
+      "to": "taxes gain for health headline loss reduction",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Überschrift potenzieller Verlust des Gewinns durch Steuern bei Gesundheit"
+        },
+        "it": {
+          "name": "ordine del titolo perdita potenziale del guadagno da imposte per salute"
+        },
+        "fr": {
+          "name": "ordre du titre perte potentielle du gain par impôts pour santé"
+        },
+        "es": {
+          "name": "orden del titular pérdida potencial de la ganancia por impuestos para salud"
+        },
+        "zh": {
+          "name": "税收对健康的增益标题潜在损失顺序"
+        },
+        "ar": {
+          "name": "ترتيب الخسارة المحتملة في العنوان الرئيسي لكسب ضرائب في صحة"
+        }
+      }
     },
     {
       "name": "taxes gain for health columns",
       "from": "taxes gain for health",
       "verb": "has a",
-      "to": "calculator result column"
+      "to": "calculator result column",
+      "translations": {
+        "de": {
+          "name": "Spalten des Gewinns durch Steuern bei Gesundheit"
+        },
+        "it": {
+          "name": "colonne del guadagno da imposte per salute"
+        },
+        "fr": {
+          "name": "colonnes du gain par impôts pour santé"
+        },
+        "es": {
+          "name": "columnas de la ganancia por impuestos para salud"
+        },
+        "zh": {
+          "name": "税收对健康的增益列"
+        },
+        "ar": {
+          "name": "أعمدة كسب ضرائب في صحة"
+        }
+      }
     },
     {
       "name": "taxes gain for health columns label",
       "description": "How the gain is built",
       "from": "taxes gain for health columns",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Spalten des Gewinns durch Steuern bei Gesundheit",
+          "description": "Wie der Gewinn entsteht"
+        },
+        "it": {
+          "name": "etichetta delle colonne del guadagno da imposte per salute",
+          "description": "Come si forma il guadagno"
+        },
+        "fr": {
+          "name": "libellé des colonnes du gain par impôts pour santé",
+          "description": "Comment le gain se construit"
+        },
+        "es": {
+          "name": "etiqueta de las columnas de la ganancia por impuestos para salud",
+          "description": "Cómo se forma la ganancia"
+        },
+        "zh": {
+          "name": "税收对健康的增益列标签",
+          "description": "增益的构成"
+        },
+        "ar": {
+          "name": "تسمية أعمدة كسب ضرائب في صحة",
+          "description": "كيف يتكوّن الكسب"
+        }
+      }
     },
     {
       "name": "taxes gain for health column annual",
       "from": "taxes gain for health columns",
       "verb": "has a",
-      "to": "annual"
+      "to": "annual",
+      "translations": {
+        "de": {
+          "name": "Spalte jährlich des Gewinns durch Steuern bei Gesundheit"
+        },
+        "it": {
+          "name": "colonna annuale del guadagno da imposte per salute"
+        },
+        "fr": {
+          "name": "colonne annuelle du gain par impôts pour santé"
+        },
+        "es": {
+          "name": "columna anual de la ganancia por impuestos para salud"
+        },
+        "zh": {
+          "name": "税收对健康的增益年度列"
+        },
+        "ar": {
+          "name": "العمود السنوي لكسب ضرائب في صحة"
+        }
+      }
     },
     {
       "name": "taxes gain for health column annual label",
       "description": "Per year",
       "from": "taxes gain for health column annual",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Spalte jährlich des Gewinns durch Steuern bei Gesundheit",
+          "description": "Pro Jahr"
+        },
+        "it": {
+          "name": "etichetta della colonna annuale del guadagno da imposte per salute",
+          "description": "All'anno"
+        },
+        "fr": {
+          "name": "libellé de la colonne annuelle du gain par impôts pour santé",
+          "description": "Par an"
+        },
+        "es": {
+          "name": "etiqueta de la columna anual de la ganancia por impuestos para salud",
+          "description": "Al año"
+        },
+        "zh": {
+          "name": "税收对健康的增益年度列标签",
+          "description": "每年"
+        },
+        "ar": {
+          "name": "تسمية العمود السنوي لكسب ضرائب في صحة",
+          "description": "سنويًا"
+        }
+      }
     },
     {
       "name": "taxes gain for health row groups",
       "from": "taxes gain for health",
       "verb": "has a",
-      "to": "calculator row group"
+      "to": "calculator row group",
+      "translations": {
+        "de": {
+          "name": "Zeilengruppen des Gewinns durch Steuern bei Gesundheit"
+        },
+        "it": {
+          "name": "gruppi di righe del guadagno da imposte per salute"
+        },
+        "fr": {
+          "name": "groupes de lignes du gain par impôts pour santé"
+        },
+        "es": {
+          "name": "grupos de filas de la ganancia por impuestos para salud"
+        },
+        "zh": {
+          "name": "税收对健康的增益行组"
+        },
+        "ar": {
+          "name": "مجموعات الصفوف لكسب ضرائب في صحة"
+        }
+      }
     },
     {
       "name": "taxes gain for health rows loss reduction",
       "from": "taxes gain for health row groups",
       "verb": "has a",
-      "to": "loss reduction"
+      "to": "loss reduction",
+      "translations": {
+        "de": {
+          "name": "Zeilen Verlustreduktion des Gewinns durch Steuern bei Gesundheit"
+        },
+        "it": {
+          "name": "righe riduzione della perdita del guadagno da imposte per salute"
+        },
+        "fr": {
+          "name": "lignes réduction de la perte du gain par impôts pour santé"
+        },
+        "es": {
+          "name": "filas reducción de la pérdida de la ganancia por impuestos para salud"
+        },
+        "zh": {
+          "name": "税收对健康的增益损失削减行组"
+        },
+        "ar": {
+          "name": "صفوف تخفيض الخسارة لكسب ضرائب في صحة"
+        }
+      }
     },
     {
       "name": "taxes gain for health rows loss reduction label",
       "description": "Share of the loss avoided",
       "from": "taxes gain for health rows loss reduction",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeilen Verlustreduktion des Gewinns durch Steuern bei Gesundheit",
+          "description": "Vermiedener Anteil des Verlusts"
+        },
+        "it": {
+          "name": "etichetta delle righe riduzione della perdita del guadagno da imposte per salute",
+          "description": "Quota della perdita evitata"
+        },
+        "fr": {
+          "name": "libellé des lignes réduction de la perte du gain par impôts pour santé",
+          "description": "Part de la perte évitée"
+        },
+        "es": {
+          "name": "etiqueta de las filas reducción de la pérdida de la ganancia por impuestos para salud",
+          "description": "Parte de la pérdida evitada"
+        },
+        "zh": {
+          "name": "税收对健康的增益损失削减行组标签",
+          "description": "所避免的损失份额"
+        },
+        "ar": {
+          "name": "تسمية صفوف تخفيض الخسارة لكسب ضرائب في صحة",
+          "description": "حصة الخسارة المتجنَّبة"
+        }
+      }
     },
     {
       "name": "taxes gain for health row reduction potential",
       "from": "taxes gain for health rows loss reduction",
       "verb": "has a",
-      "to": "taxes gain for health reduction potential"
+      "to": "taxes gain for health reduction potential",
+      "translations": {
+        "de": {
+          "name": "Zeile Reduktionspotenzial des Gewinns durch Steuern bei Gesundheit"
+        },
+        "it": {
+          "name": "riga potenziale di riduzione del guadagno da imposte per salute"
+        },
+        "fr": {
+          "name": "ligne potentiel de réduction du gain par impôts pour santé"
+        },
+        "es": {
+          "name": "fila potencial de reducción de la ganancia por impuestos para salud"
+        },
+        "zh": {
+          "name": "税收对健康的增益削减潜力行"
+        },
+        "ar": {
+          "name": "صف إمكانية التخفيض لكسب ضرائب في صحة"
+        }
+      }
     },
     {
       "name": "taxes gain for health row reduction potential label",
       "description": "Reduction potential once in place everywhere",
       "from": "taxes gain for health row reduction potential",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile Reduktionspotenzial des Gewinns durch Steuern bei Gesundheit",
+          "description": "Reduktionspotenzial, sobald überall eingeführt"
+        },
+        "it": {
+          "name": "etichetta della riga potenziale di riduzione del guadagno da imposte per salute",
+          "description": "Potenziale di riduzione una volta in vigore ovunque"
+        },
+        "fr": {
+          "name": "libellé de la ligne potentiel de réduction du gain par impôts pour santé",
+          "description": "Potentiel de réduction une fois en place partout"
+        },
+        "es": {
+          "name": "etiqueta de la fila potencial de reducción de la ganancia por impuestos para salud",
+          "description": "Potencial de reducción una vez implantado en todas partes"
+        },
+        "zh": {
+          "name": "税收对健康的增益削减潜力行标签",
+          "description": "在各地实施后的削减潜力"
+        },
+        "ar": {
+          "name": "تسمية صف إمكانية التخفيض لكسب ضرائب في صحة",
+          "description": "إمكانية التخفيض بعد التطبيق في كل مكان"
+        }
+      }
     },
     {
       "name": "taxes gain for health row reduction potential hint",
       "description": "{result:taxes gain for health avoidable share:0} % avoidable times {result:taxes gain for health cost barrier share:0} % blocked by the cost",
       "from": "taxes gain for health row reduction potential",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile Reduktionspotenzial des Gewinns durch Steuern bei Gesundheit",
+          "description": "{result:vermeidbarer Anteil des Gewinns durch Steuern bei Gesundheit:0} % vermeidbar mal {result:Kostenbarrierenanteil des Gewinns durch Steuern bei Gesundheit:0} % durch die Kosten blockiert"
+        },
+        "it": {
+          "name": "suggerimento della riga potenziale di riduzione del guadagno da imposte per salute",
+          "description": "{result:quota evitabile del guadagno da imposte per salute:0} % evitabile moltiplicato per {result:quota della barriera dei costi del guadagno da imposte per salute:0} % bloccato dal costo"
+        },
+        "fr": {
+          "name": "indication de la ligne potentiel de réduction du gain par impôts pour santé",
+          "description": "{result:quote-part évitable du gain par impôts pour santé:0} % évitables multipliés par {result:quote-part de la barrière des coûts du gain par impôts pour santé:0} % bloqués par le coût"
+        },
+        "es": {
+          "name": "indicación de la fila potencial de reducción de la ganancia por impuestos para salud",
+          "description": "{result:cuota evitable de la ganancia por impuestos para salud:0} % evitable multiplicado por {result:cuota de la barrera de costes de la ganancia por impuestos para salud:0} % bloqueado por el coste"
+        },
+        "zh": {
+          "name": "税收对健康的增益削减潜力行提示",
+          "description": "{result:税收对健康的增益可避免份额:0}%可避免，乘以{result:税收对健康的增益成本壁垒份额:0}%因费用而受阻"
+        },
+        "ar": {
+          "name": "تلميح صف إمكانية التخفيض لكسب ضرائب في صحة",
+          "description": "{result:الحصة القابلة للتجنب لكسب ضرائب في صحة:0} % قابلة للتجنب مضروبة في {result:حصة حاجز التكلفة لكسب ضرائب في صحة:0} % تعيقها التكلفة"
+        }
+      }
     },
     {
       "name": "taxes gain for health row loss reduction",
       "from": "taxes gain for health rows loss reduction",
       "verb": "has a",
-      "to": "taxes gain for health loss reduction"
+      "to": "taxes gain for health loss reduction",
+      "translations": {
+        "de": {
+          "name": "Zeile Verlustreduktion des Gewinns durch Steuern bei Gesundheit"
+        },
+        "it": {
+          "name": "riga riduzione della perdita del guadagno da imposte per salute"
+        },
+        "fr": {
+          "name": "ligne réduction de la perte du gain par impôts pour santé"
+        },
+        "es": {
+          "name": "fila reducción de la pérdida de la ganancia por impuestos para salud"
+        },
+        "zh": {
+          "name": "税收对健康的增益损失削减行"
+        },
+        "ar": {
+          "name": "صف تخفيض الخسارة لكسب ضرائب في صحة"
+        }
+      }
     },
     {
       "name": "taxes gain for health row loss reduction label",
       "description": "Loss reduction",
       "from": "taxes gain for health row loss reduction",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile Verlustreduktion des Gewinns durch Steuern bei Gesundheit",
+          "description": "Verlustreduktion"
+        },
+        "it": {
+          "name": "etichetta della riga riduzione della perdita del guadagno da imposte per salute",
+          "description": "Riduzione della perdita"
+        },
+        "fr": {
+          "name": "libellé de la ligne réduction de la perte du gain par impôts pour santé",
+          "description": "Réduction de la perte"
+        },
+        "es": {
+          "name": "etiqueta de la fila reducción de la pérdida de la ganancia por impuestos para salud",
+          "description": "Reducción de la pérdida"
+        },
+        "zh": {
+          "name": "税收对健康的增益损失削减行标签",
+          "description": "损失削减"
+        },
+        "ar": {
+          "name": "تسمية صف تخفيض الخسارة لكسب ضرائب في صحة",
+          "description": "تخفيض الخسارة"
+        }
+      }
     },
     {
       "name": "taxes gain for health row loss reduction hint",
       "description": "the reduction potential times the probability of {result:taxes gain for health fulfillment probability:0} % that the link is in place",
       "from": "taxes gain for health row loss reduction",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile Verlustreduktion des Gewinns durch Steuern bei Gesundheit",
+          "description": "das Reduktionspotenzial mal die Wahrscheinlichkeit von {result:Erfüllungswahrscheinlichkeit des Gewinns durch Steuern bei Gesundheit:0} %, dass die Kopplung eingeführt ist"
+        },
+        "it": {
+          "name": "suggerimento della riga riduzione della perdita del guadagno da imposte per salute",
+          "description": "il potenziale di riduzione moltiplicato per la probabilità del {result:probabilità di realizzazione del guadagno da imposte per salute:0} % che il legame sia in vigore"
+        },
+        "fr": {
+          "name": "indication de la ligne réduction de la perte du gain par impôts pour santé",
+          "description": "le potentiel de réduction multiplié par la probabilité de {result:probabilité de réalisation du gain par impôts pour santé:0} % que le lien soit en place"
+        },
+        "es": {
+          "name": "indicación de la fila reducción de la pérdida de la ganancia por impuestos para salud",
+          "description": "el potencial de reducción multiplicado por la probabilidad del {result:probabilidad de realización de la ganancia por impuestos para salud:0} % de que el vínculo esté implantado"
+        },
+        "zh": {
+          "name": "税收对健康的增益损失削减行提示",
+          "description": "削减潜力乘以挂钩得以实施的概率{result:税收对健康的增益实现概率:0}%"
+        },
+        "ar": {
+          "name": "تلميح صف تخفيض الخسارة لكسب ضرائب في صحة",
+          "description": "إمكانية التخفيض مضروبة في احتمال تطبيق الربط البالغ {result:احتمال التحقيق لكسب ضرائب في صحة:0} %"
+        }
+      }
     },
     {
       "name": "taxes gain for health row loss reduction highlight",
       "from": "taxes gain for health row loss reduction",
       "verb": "has a",
-      "to": "calculator highlight"
+      "to": "calculator highlight",
+      "translations": {
+        "de": {
+          "name": "Hervorhebung der Zeile Verlustreduktion des Gewinns durch Steuern bei Gesundheit"
+        },
+        "it": {
+          "name": "evidenziazione della riga riduzione della perdita del guadagno da imposte per salute"
+        },
+        "fr": {
+          "name": "mise en évidence de la ligne réduction de la perte du gain par impôts pour santé"
+        },
+        "es": {
+          "name": "resaltado de la fila reducción de la pérdida de la ganancia por impuestos para salud"
+        },
+        "zh": {
+          "name": "税收对健康的增益损失削减行突出显示"
+        },
+        "ar": {
+          "name": "إبراز صف تخفيض الخسارة لكسب ضرائب في صحة"
+        }
+      }
     },
     {
       "name": "taxes gain for health row loss reduction order",
       "from": "taxes gain for health row loss reduction",
       "verb": "is follower of",
-      "to": "taxes gain for health row reduction potential"
+      "to": "taxes gain for health row reduction potential",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeile Verlustreduktion des Gewinns durch Steuern bei Gesundheit"
+        },
+        "it": {
+          "name": "ordine della riga riduzione della perdita del guadagno da imposte per salute"
+        },
+        "fr": {
+          "name": "ordre de la ligne réduction de la perte du gain par impôts pour santé"
+        },
+        "es": {
+          "name": "orden de la fila reducción de la pérdida de la ganancia por impuestos para salud"
+        },
+        "zh": {
+          "name": "税收对健康的增益损失削减行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صف تخفيض الخسارة لكسب ضرائب في صحة"
+        }
+      }
     },
     {
       "name": "taxes gain for health rows gain",
       "from": "taxes gain for health row groups",
       "verb": "has a",
-      "to": "gain"
+      "to": "gain",
+      "translations": {
+        "de": {
+          "name": "Zeilen Gewinn des Gewinns durch Steuern bei Gesundheit"
+        },
+        "it": {
+          "name": "righe guadagno del guadagno da imposte per salute"
+        },
+        "fr": {
+          "name": "lignes gain du gain par impôts pour santé"
+        },
+        "es": {
+          "name": "filas ganancia de la ganancia por impuestos para salud"
+        },
+        "zh": {
+          "name": "税收对健康的增益增益行组"
+        },
+        "ar": {
+          "name": "صفوف الكسب لكسب ضرائب في صحة"
+        }
+      }
     },
     {
       "name": "taxes gain for health rows gain label",
       "description": "Gain in trillion EUR per year",
       "from": "taxes gain for health rows gain",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeilen Gewinn des Gewinns durch Steuern bei Gesundheit",
+          "description": "Gewinn in Billionen EUR pro Jahr"
+        },
+        "it": {
+          "name": "etichetta delle righe guadagno del guadagno da imposte per salute",
+          "description": "Guadagno in migliaia di miliardi di EUR all'anno"
+        },
+        "fr": {
+          "name": "libellé des lignes gain du gain par impôts pour santé",
+          "description": "Gain en billions d'EUR par an"
+        },
+        "es": {
+          "name": "etiqueta de las filas ganancia de la ganancia por impuestos para salud",
+          "description": "Ganancia en billones de EUR al año"
+        },
+        "zh": {
+          "name": "税收对健康的增益增益行组标签",
+          "description": "增益（万亿欧元/年）"
+        },
+        "ar": {
+          "name": "تسمية صفوف الكسب لكسب ضرائب في صحة",
+          "description": "الكسب بتريليونات اليورو سنويًا"
+        }
+      }
     },
     {
       "name": "taxes gain for health rows gain order",
       "from": "taxes gain for health rows gain",
       "verb": "is follower of",
-      "to": "taxes gain for health rows loss reduction"
+      "to": "taxes gain for health rows loss reduction",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeilen Gewinn des Gewinns durch Steuern bei Gesundheit"
+        },
+        "it": {
+          "name": "ordine delle righe guadagno del guadagno da imposte per salute"
+        },
+        "fr": {
+          "name": "ordre des lignes gain du gain par impôts pour santé"
+        },
+        "es": {
+          "name": "orden de las filas ganancia de la ganancia por impuestos para salud"
+        },
+        "zh": {
+          "name": "税收对健康的增益增益行组顺序"
+        },
+        "ar": {
+          "name": "ترتيب صفوف الكسب لكسب ضرائب في صحة"
+        }
+      }
     },
     {
       "name": "taxes gain for health row potential loss",
       "from": "taxes gain for health rows gain",
       "verb": "has a",
-      "to": "taxes gain for health potential loss"
+      "to": "taxes gain for health potential loss",
+      "translations": {
+        "de": {
+          "name": "Zeile potenzieller Verlust des Gewinns durch Steuern bei Gesundheit"
+        },
+        "it": {
+          "name": "riga perdita potenziale del guadagno da imposte per salute"
+        },
+        "fr": {
+          "name": "ligne perte potentielle du gain par impôts pour santé"
+        },
+        "es": {
+          "name": "fila pérdida potencial de la ganancia por impuestos para salud"
+        },
+        "zh": {
+          "name": "税收对健康的增益潜在损失行"
+        },
+        "ar": {
+          "name": "صف الخسارة المحتملة لكسب ضرائب في صحة"
+        }
+      }
     },
     {
       "name": "taxes gain for health row potential loss label",
       "description": "Potential loss of health",
       "from": "taxes gain for health row potential loss",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile potenzieller Verlust des Gewinns durch Steuern bei Gesundheit",
+          "description": "Potenzieller Verlust der Gesundheit"
+        },
+        "it": {
+          "name": "etichetta della riga perdita potenziale del guadagno da imposte per salute",
+          "description": "Perdita potenziale della salute"
+        },
+        "fr": {
+          "name": "libellé de la ligne perte potentielle du gain par impôts pour santé",
+          "description": "Perte potentielle de la santé"
+        },
+        "es": {
+          "name": "etiqueta de la fila pérdida potencial de la ganancia por impuestos para salud",
+          "description": "Pérdida potencial de la salud"
+        },
+        "zh": {
+          "name": "税收对健康的增益潜在损失行标签",
+          "description": "健康的潜在损失"
+        },
+        "ar": {
+          "name": "تسمية صف الخسارة المحتملة لكسب ضرائب في صحة",
+          "description": "الخسارة المحتملة للصحة"
+        }
+      }
     },
     {
       "name": "taxes gain for health row potential loss hint",
       "description": "the number of the start page table, explained by its own calculator",
       "from": "taxes gain for health row potential loss",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile potenzieller Verlust des Gewinns durch Steuern bei Gesundheit",
+          "description": "die Zahl der Tabelle der Startseite, erklärt durch ihren eigenen Rechner"
+        },
+        "it": {
+          "name": "suggerimento della riga perdita potenziale del guadagno da imposte per salute",
+          "description": "il numero della tabella della pagina iniziale, spiegato dal suo calcolatore"
+        },
+        "fr": {
+          "name": "indication de la ligne perte potentielle du gain par impôts pour santé",
+          "description": "le nombre du tableau de la page d'accueil, expliqué par son propre calculateur"
+        },
+        "es": {
+          "name": "indicación de la fila pérdida potencial de la ganancia por impuestos para salud",
+          "description": "el número de la tabla de la página de inicio, explicado por su propia calculadora"
+        },
+        "zh": {
+          "name": "税收对健康的增益潜在损失行提示",
+          "description": "首页表格中的数字，由其自己的计算器解释"
+        },
+        "ar": {
+          "name": "تلميح صف الخسارة المحتملة لكسب ضرائب في صحة",
+          "description": "رقم جدول الصفحة الرئيسية، الذي تشرحه حاسبته الخاصة"
+        }
+      }
     },
     {
       "name": "taxes gain for health row potential gain",
       "from": "taxes gain for health rows gain",
       "verb": "has a",
-      "to": "taxes gain for health potential gain"
+      "to": "taxes gain for health potential gain",
+      "translations": {
+        "de": {
+          "name": "Zeile potenzieller Gewinn des Gewinns durch Steuern bei Gesundheit"
+        },
+        "it": {
+          "name": "riga guadagno potenziale del guadagno da imposte per salute"
+        },
+        "fr": {
+          "name": "ligne gain potentiel du gain par impôts pour santé"
+        },
+        "es": {
+          "name": "fila ganancia potencial de la ganancia por impuestos para salud"
+        },
+        "zh": {
+          "name": "税收对健康的增益潜在增益行"
+        },
+        "ar": {
+          "name": "صف الكسب المحتمل لكسب ضرائب في صحة"
+        }
+      }
     },
     {
       "name": "taxes gain for health row potential gain label",
       "description": "Potential gain",
       "from": "taxes gain for health row potential gain",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile potenzieller Gewinn des Gewinns durch Steuern bei Gesundheit",
+          "description": "Potenzieller Gewinn"
+        },
+        "it": {
+          "name": "etichetta della riga guadagno potenziale del guadagno da imposte per salute",
+          "description": "Guadagno potenziale"
+        },
+        "fr": {
+          "name": "libellé de la ligne gain potentiel du gain par impôts pour santé",
+          "description": "Gain potentiel"
+        },
+        "es": {
+          "name": "etiqueta de la fila ganancia potencial de la ganancia por impuestos para salud",
+          "description": "Ganancia potencial"
+        },
+        "zh": {
+          "name": "税收对健康的增益潜在增益行标签",
+          "description": "潜在增益"
+        },
+        "ar": {
+          "name": "تسمية صف الكسب المحتمل لكسب ضرائب في صحة",
+          "description": "الكسب المحتمل"
+        }
+      }
     },
     {
       "name": "taxes gain for health row potential gain hint",
       "description": "the potential loss times the loss reduction of {result:taxes gain for health loss reduction:1} %",
       "from": "taxes gain for health row potential gain",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile potenzieller Gewinn des Gewinns durch Steuern bei Gesundheit",
+          "description": "der potenzielle Verlust mal die Verlustreduktion von {result:Verlustreduktion des Gewinns durch Steuern bei Gesundheit:1} %"
+        },
+        "it": {
+          "name": "suggerimento della riga guadagno potenziale del guadagno da imposte per salute",
+          "description": "la perdita potenziale moltiplicata per la riduzione della perdita del {result:riduzione della perdita del guadagno da imposte per salute:1} %"
+        },
+        "fr": {
+          "name": "indication de la ligne gain potentiel du gain par impôts pour santé",
+          "description": "la perte potentielle multipliée par la réduction de la perte de {result:réduction de la perte du gain par impôts pour santé:1} %"
+        },
+        "es": {
+          "name": "indicación de la fila ganancia potencial de la ganancia por impuestos para salud",
+          "description": "la pérdida potencial multiplicada por la reducción de la pérdida del {result:reducción de la pérdida de la ganancia por impuestos para salud:1} %"
+        },
+        "zh": {
+          "name": "税收对健康的增益潜在增益行提示",
+          "description": "潜在损失乘以{result:税收对健康的增益损失削减:1}%的损失削减"
+        },
+        "ar": {
+          "name": "تلميح صف الكسب المحتمل لكسب ضرائب في صحة",
+          "description": "الخسارة المحتملة مضروبة في تخفيض الخسارة البالغ {result:تخفيض الخسارة لكسب ضرائب في صحة:1} %"
+        }
+      }
     },
     {
       "name": "taxes gain for health row potential gain highlight",
       "from": "taxes gain for health row potential gain",
       "verb": "has a",
-      "to": "calculator highlight"
+      "to": "calculator highlight",
+      "translations": {
+        "de": {
+          "name": "Hervorhebung der Zeile potenzieller Gewinn des Gewinns durch Steuern bei Gesundheit"
+        },
+        "it": {
+          "name": "evidenziazione della riga guadagno potenziale del guadagno da imposte per salute"
+        },
+        "fr": {
+          "name": "mise en évidence de la ligne gain potentiel du gain par impôts pour santé"
+        },
+        "es": {
+          "name": "resaltado de la fila ganancia potencial de la ganancia por impuestos para salud"
+        },
+        "zh": {
+          "name": "税收对健康的增益潜在增益行突出显示"
+        },
+        "ar": {
+          "name": "إبراز صف الكسب المحتمل لكسب ضرائب في صحة"
+        }
+      }
     },
     {
       "name": "taxes gain for health row potential gain order",
       "from": "taxes gain for health row potential gain",
       "verb": "is follower of",
-      "to": "taxes gain for health row potential loss"
+      "to": "taxes gain for health row potential loss",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeile potenzieller Gewinn des Gewinns durch Steuern bei Gesundheit"
+        },
+        "it": {
+          "name": "ordine della riga guadagno potenziale del guadagno da imposte per salute"
+        },
+        "fr": {
+          "name": "ordre de la ligne gain potentiel du gain par impôts pour santé"
+        },
+        "es": {
+          "name": "orden de la fila ganancia potencial de la ganancia por impuestos para salud"
+        },
+        "zh": {
+          "name": "税收对健康的增益潜在增益行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صف الكسب المحتمل لكسب ضرائب في صحة"
+        }
+      }
     },
     {
       "name": "taxes gain for health notes",
       "from": "taxes gain for health",
       "verb": "has a",
-      "to": "calculator note"
+      "to": "calculator note",
+      "translations": {
+        "de": {
+          "name": "Anmerkungen des Gewinns durch Steuern bei Gesundheit"
+        },
+        "it": {
+          "name": "note del guadagno da imposte per salute"
+        },
+        "fr": {
+          "name": "notes du gain par impôts pour santé"
+        },
+        "es": {
+          "name": "notas de la ganancia por impuestos para salud"
+        },
+        "zh": {
+          "name": "税收对健康的增益注释"
+        },
+        "ar": {
+          "name": "ملاحظات كسب ضرائب في صحة"
+        }
+      }
     },
     {
       "name": "taxes gain for health notes label",
       "description": "Notes",
       "from": "taxes gain for health notes",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkungen des Gewinns durch Steuern bei Gesundheit",
+          "description": "Anmerkungen"
+        },
+        "it": {
+          "name": "etichetta delle note del guadagno da imposte per salute",
+          "description": "Note"
+        },
+        "fr": {
+          "name": "libellé des notes du gain par impôts pour santé",
+          "description": "Notes"
+        },
+        "es": {
+          "name": "etiqueta de las notas de la ganancia por impuestos para salud",
+          "description": "Notas"
+        },
+        "zh": {
+          "name": "税收对健康的增益注释标签",
+          "description": "注释"
+        },
+        "ar": {
+          "name": "تسمية ملاحظات كسب ضرائب في صحة",
+          "description": "ملاحظات"
+        }
+      }
     },
     {
       "name": "taxes gain for health note economic capacity",
       "description": "The start page sets the loss reduction of the health taxes equal to the 10 % of the household income up to which the contributions follow the economic capacity. The cap is a parameter of the solution and not a share of the loss, so this page keeps the 10 % only as the default result and builds it from the three drivers above: 40 % avoidable times one half blocked by the cost times even odds that the link is in place. The cap of 10 % is also the threshold of the SDG indicator 3.8.2 of catastrophic health spending: in 2019, 1.04 billion people lived in households that spent more than 10 % of their budget on health out of pocket {source:WHO World Bank (2023) Tracking universal health coverage}; a cap at this level ends their catastrophic spending.",
       "from": "taxes gain for health notes",
       "verb": "has a",
-      "to": "economic capacity"
+      "to": "economic capacity",
+      "translations": {
+        "de": {
+          "name": "Anmerkung wirtschaftliche Leistungsfähigkeit des Gewinns durch Steuern bei Gesundheit",
+          "description": "Die Startseite setzt die Verlustreduktion der Gesundheitssteuern gleich den 10 % des Haushaltseinkommens, bis zu denen die Beiträge der wirtschaftlichen Leistungsfähigkeit folgen. Die Obergrenze ist ein Parameter der Lösung und kein Anteil des Verlusts, daher behält diese Seite die 10 % nur als Standardergebnis bei und bildet es aus den drei Treibern oben: 40 % vermeidbar mal die Hälfte durch die Kosten blockiert mal eine 50:50-Chance, dass die Kopplung eingeführt ist. Die Obergrenze von 10 % ist auch der Schwellenwert des SDG-Indikators 3.8.2 für katastrophale Gesundheitsausgaben: 2019 lebten 1,04 Milliarden Menschen in Haushalten, die mehr als 10 % ihres Budgets aus eigener Tasche für Gesundheit ausgaben {source:WHO World Bank (2023) Tracking universal health coverage}; eine Obergrenze auf dieser Höhe beendet ihre katastrophalen Ausgaben."
+        },
+        "it": {
+          "name": "nota capacità economica del guadagno da imposte per salute",
+          "description": "La pagina iniziale pone la riduzione della perdita delle imposte sanitarie pari al 10 % del reddito familiare fino al quale i contributi seguono la capacità economica. Il tetto è un parametro della soluzione e non una quota della perdita, quindi questa pagina mantiene il 10 % solo come risultato predefinito e lo costruisce dai tre fattori sopra indicati: 40 % evitabile, moltiplicato per la metà bloccata dal costo e per le pari probabilità che il legame sia in vigore. Il tetto del 10 % è anche la soglia dell'indicatore SDG 3.8.2 della spesa sanitaria catastrofica: nel 2019 1,04 miliardi di persone vivevano in famiglie che spendevano di tasca propria più del 10 % del loro budget per la salute {source:WHO World Bank (2023) Tracking universal health coverage}; un tetto a questo livello pone fine alla loro spesa catastrofica."
+        },
+        "fr": {
+          "name": "note capacité économique du gain par impôts pour santé",
+          "description": "La page d'accueil fixe la réduction de la perte des impôts de santé à hauteur des 10 % du revenu du ménage jusqu'auxquels les cotisations suivent la capacité économique. Le plafond est un paramètre de la solution et non une part de la perte ; cette page ne garde donc les 10 % que comme résultat par défaut et les construit à partir des trois facteurs ci-dessus : 40 % évitables, multipliés par une moitié bloquée par le coût et par une chance sur deux que le lien soit en place. Le plafond de 10 % est aussi le seuil de l'indicateur ODD 3.8.2 des dépenses de santé catastrophiques : en 2019, 1,04 milliard de personnes vivaient dans des ménages qui consacraient plus de 10 % de leur budget à la santé en paiements directs {source:WHO World Bank (2023) Tracking universal health coverage} ; un plafond à ce niveau met fin à leurs dépenses catastrophiques."
+        },
+        "es": {
+          "name": "nota capacidad económica de la ganancia por impuestos para salud",
+          "description": "La página de inicio iguala la reducción de la pérdida de los impuestos sanitarios al 10 % de los ingresos del hogar hasta el que las cotizaciones siguen la capacidad económica. El tope es un parámetro de la solución y no una parte de la pérdida, por lo que esta página mantiene el 10 % solo como resultado predeterminado y lo construye a partir de los tres factores anteriores: 40 % evitable, multiplicado por la mitad bloqueada por el coste y por las probabilidades parejas de que el vínculo esté implantado. El tope del 10 % es también el umbral del indicador ODS 3.8.2 del gasto sanitario catastrófico: en 2019, 1,04 mil millones de personas vivían en hogares que gastaban de su bolsillo más del 10 % de su presupuesto en salud {source:WHO World Bank (2023) Tracking universal health coverage}; un tope a este nivel pone fin a su gasto catastrófico."
+        },
+        "zh": {
+          "name": "税收对健康的增益经济能力注释",
+          "description": "首页将健康税的损失削减设定为等于家庭收入的10%，缴费在此比例以内与经济能力挂钩。该上限是解决方案的一个参数，而不是损失的一个份额，因此本页仅将10%保留为默认结果，并由上述三个驱动因素构建：40%可避免，乘以因费用而受阻的一半，再乘以挂钩得以实施的五五开概率。10%的上限也是可持续发展目标指标3.8.2中灾难性卫生支出的阈值：2019年，有10.4亿人生活在自付卫生支出超过其预算10%的家庭中{source:WHO World Bank (2023) Tracking universal health coverage}；将上限设在这一水平可终结他们的灾难性支出。"
+        },
+        "ar": {
+          "name": "ملاحظة القدرة الاقتصادية لكسب ضرائب في صحة",
+          "description": "تجعل الصفحة الرئيسية تخفيض الخسارة للضرائب الصحية مساويًا لنسبة 10 % من دخل الأسرة التي تتبع الاشتراكات القدرة الاقتصادية حتى بلوغها. الحد الأقصى معلمة من معلمات الحل وليس حصة من الخسارة، لذلك لا تحتفظ هذه الصفحة بنسبة 10 % إلا كنتيجة افتراضية وتبنيها من المحركات الثلاثة أعلاه: 40 % قابلة للتجنب، مضروبة في نصف تعيقه التكلفة وفي احتمالات متساوية لتطبيق الربط. والحد الأقصى البالغ 10 % هو أيضًا عتبة مؤشر أهداف التنمية المستدامة 3.8.2 للإنفاق الصحي الكارثي: في عام 2019 عاش 1.04 مليار شخص في أسر أنفقت أكثر من 10 % من ميزانيتها على الصحة من مالها الخاص {source:WHO World Bank (2023) Tracking universal health coverage}؛ ووضع حد أقصى عند هذا المستوى ينهي إنفاقها الكارثي."
+        }
+      }
     },
     {
       "name": "taxes gain for health note economic capacity label",
       "description": "Why 10 percent",
       "from": "taxes gain for health note economic capacity",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkung wirtschaftliche Leistungsfähigkeit des Gewinns durch Steuern bei Gesundheit",
+          "description": "Warum 10 Prozent"
+        },
+        "it": {
+          "name": "etichetta della nota capacità economica del guadagno da imposte per salute",
+          "description": "Perché il 10 per cento"
+        },
+        "fr": {
+          "name": "libellé de la note capacité économique du gain par impôts pour santé",
+          "description": "Pourquoi 10 pour cent"
+        },
+        "es": {
+          "name": "etiqueta de la nota capacidad económica de la ganancia por impuestos para salud",
+          "description": "Por qué el 10 por ciento"
+        },
+        "zh": {
+          "name": "税收对健康的增益经济能力注释标签",
+          "description": "为什么是百分之十"
+        },
+        "ar": {
+          "name": "تسمية ملاحظة القدرة الاقتصادية لكسب ضرائب في صحة",
+          "description": "لماذا 10 في المئة"
+        }
+      }
     },
     {
       "name": "taxes gain for health note model limits",
       "description": "one yearly loss times three shares that are independent of each other, of the country and of the time; the years until the link is in place and until the avoided disease burden shows in the GDP are not counted; the avoidable share is a reduction of the disease burden and is applied to the loss in GDP unchanged; the cost barrier and the fulfillment probability are assumed for the world as a whole without a split by income; the 32 compared health solutions of the start page, which are parts of the solution taxes, are not added, because they act on the same avoidable loss",
       "from": "taxes gain for health notes",
       "verb": "has a",
-      "to": "model limits"
+      "to": "model limits",
+      "translations": {
+        "de": {
+          "name": "Anmerkung Grenzen des Modells des Gewinns durch Steuern bei Gesundheit",
+          "description": "ein jährlicher Verlust mal drei Anteile, die voneinander, vom Land und von der Zeit unabhängig sind; die Jahre, bis die Kopplung eingeführt ist und bis sich die vermiedene Krankheitslast im BIP zeigt, werden nicht gezählt; der vermeidbare Anteil ist eine Reduktion der Krankheitslast und wird unverändert auf den Verlust im BIP angewendet; die Kostenbarriere und die Erfüllungswahrscheinlichkeit werden für die Welt als Ganzes ohne Aufteilung nach Einkommen angenommen; die 32 verglichenen Gesundheitslösungen der Startseite, die Teile der Lösung Steuern sind, werden nicht addiert, weil sie auf denselben vermeidbaren Verlust wirken"
+        },
+        "it": {
+          "name": "nota limiti del modello del guadagno da imposte per salute",
+          "description": "una perdita annua moltiplicata per tre quote indipendenti l'una dall'altra, dal paese e dal tempo; gli anni fino all'entrata in vigore del legame e fino a quando il carico di malattia evitato si manifesta nel PIL non sono contati; la quota evitabile è una riduzione del carico di malattia ed è applicata invariata alla perdita di PIL; la barriera dei costi e la probabilità di realizzazione sono ipotizzate per il mondo nel suo insieme senza suddivisione per reddito; le 32 soluzioni sanitarie confrontate della pagina iniziale, che sono parti della soluzione imposte, non sono sommate, perché agiscono sulla stessa perdita evitabile"
+        },
+        "fr": {
+          "name": "note limites du modèle du gain par impôts pour santé",
+          "description": "une perte annuelle multipliée par trois parts indépendantes les unes des autres, du pays et du temps ; les années jusqu'à la mise en place du lien et jusqu'à ce que la charge de morbidité évitée apparaisse dans le PIB ne sont pas comptées ; la part évitable est une réduction de la charge de morbidité et est appliquée telle quelle à la perte de PIB ; la barrière des coûts et la probabilité de réalisation sont supposées pour le monde dans son ensemble sans ventilation par revenu ; les 32 solutions de santé comparées de la page d'accueil, qui font partie de la solution impôts, ne sont pas additionnées, car elles agissent sur la même perte évitable"
+        },
+        "es": {
+          "name": "nota límites del modelo de la ganancia por impuestos para salud",
+          "description": "una pérdida anual multiplicada por tres partes independientes entre sí, del país y del tiempo; no se cuentan los años hasta que el vínculo esté implantado ni hasta que la carga de enfermedad evitada se refleje en el PIB; la parte evitable es una reducción de la carga de enfermedad y se aplica sin cambios a la pérdida de PIB; la barrera de costes y la probabilidad de realización se suponen para el mundo en su conjunto sin desglose por ingresos; las 32 soluciones sanitarias comparadas de la página de inicio, que son partes de la solución impuestos, no se suman, porque actúan sobre la misma pérdida evitable"
+        },
+        "zh": {
+          "name": "税收对健康的增益模型局限注释",
+          "description": "一个年度损失乘以三个份额，这三个份额彼此独立，也与国家和时间无关；挂钩实施之前的年份以及所避免的疾病负担在国内生产总值中显现之前的年份未计入；可避免份额是疾病负担的削减，并被原样应用于国内生产总值的损失；成本壁垒和实现概率是针对整个世界假设的，未按收入划分；首页上比较的32项健康解决方案是税收这一解决方案的组成部分，未被累加，因为它们作用于同一可避免损失"
+        },
+        "ar": {
+          "name": "ملاحظة حدود النموذج لكسب ضرائب في صحة",
+          "description": "خسارة سنوية واحدة مضروبة في ثلاث حصص مستقلة بعضها عن بعض وعن البلد وعن الزمن؛ لا تُحتسب السنوات حتى يُطبَّق الربط وحتى يظهر عبء المرض المتجنَّب في الناتج المحلي الإجمالي؛ الحصة القابلة للتجنب هي تخفيض لعبء المرض وتُطبَّق على الخسارة في الناتج المحلي الإجمالي دون تغيير؛ يُفترض حاجز التكلفة واحتمال التحقيق للعالم ككل دون تقسيم حسب الدخل؛ لا تُضاف حلول الصحة الـ32 المقارنة في الصفحة الرئيسية، وهي أجزاء من حل الضرائب، لأنها تؤثر في الخسارة القابلة للتجنب نفسها"
+        }
+      }
     },
     {
       "name": "taxes gain for health note model limits label",
       "description": "Model limits",
       "from": "taxes gain for health note model limits",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkung Grenzen des Modells des Gewinns durch Steuern bei Gesundheit",
+          "description": "Grenzen des Modells"
+        },
+        "it": {
+          "name": "etichetta della nota limiti del modello del guadagno da imposte per salute",
+          "description": "Limiti del modello"
+        },
+        "fr": {
+          "name": "libellé de la note limites du modèle du gain par impôts pour santé",
+          "description": "Limites du modèle"
+        },
+        "es": {
+          "name": "etiqueta de la nota límites del modelo de la ganancia por impuestos para salud",
+          "description": "Límites del modelo"
+        },
+        "zh": {
+          "name": "税收对健康的增益模型局限注释标签",
+          "description": "模型局限"
+        },
+        "ar": {
+          "name": "تسمية ملاحظة حدود النموذج لكسب ضرائب في صحة",
+          "description": "حدود النموذج"
+        }
+      }
     },
     {
       "name": "taxes gain for health note model limits order",
       "from": "taxes gain for health note model limits",
       "verb": "is follower of",
-      "to": "taxes gain for health note economic capacity"
+      "to": "taxes gain for health note economic capacity",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Anmerkung Grenzen des Modells des Gewinns durch Steuern bei Gesundheit"
+        },
+        "it": {
+          "name": "ordine della nota limiti del modello del guadagno da imposte per salute"
+        },
+        "fr": {
+          "name": "ordre de la note limites du modèle du gain par impôts pour santé"
+        },
+        "es": {
+          "name": "orden de la nota límites del modelo de la ganancia por impuestos para salud"
+        },
+        "zh": {
+          "name": "税收对健康的增益模型局限注释顺序"
+        },
+        "ar": {
+          "name": "ترتيب ملاحظة حدود النموذج لكسب ضرائب في صحة"
+        }
+      }
     }
   ],
   "formulas": [
@@ -918,7 +2900,33 @@
       "assigned": [
         "taxes gain for health avoidable share",
         "taxes gain for health cost barrier share"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für das Reduktionspotenzial des Gewinns durch Steuern bei Gesundheit",
+          "description": "der Anteil des potenziellen Verlusts der Gesundheit, den die Gesundheitssteuern vermeiden, sobald sie überall eingeführt sind: der vermeidbare Anteil des Verlusts mal der Anteil davon, der durch die Kosten der Versorgung blockiert ist"
+        },
+        "it": {
+          "name": "formula del potenziale di riduzione del guadagno da imposte per salute",
+          "description": "la quota della perdita potenziale della salute che le imposte sanitarie evitano una volta introdotte ovunque: la quota evitabile della perdita moltiplicata per la quota di essa bloccata dal costo delle cure"
+        },
+        "fr": {
+          "name": "formule du potentiel de réduction du gain par impôts pour santé",
+          "description": "la part de la perte potentielle de la santé que les impôts de santé évitent une fois qu'ils sont en place partout : la part évitable de la perte multipliée par la part de celle-ci qui est bloquée par le coût des soins"
+        },
+        "es": {
+          "name": "fórmula del potencial de reducción de la ganancia por impuestos para salud",
+          "description": "la parte de la pérdida potencial de la salud que evitan los impuestos sanitarios una vez implantados en todas partes: la parte evitable de la pérdida multiplicada por la parte de ella que queda bloqueada por el coste de la atención"
+        },
+        "zh": {
+          "name": "税收对健康的增益削减潜力公式",
+          "description": "健康税在各地实施后所避免的健康潜在损失的份额：损失中可避免的份额乘以其中因医疗费用而受阻的份额"
+        },
+        "ar": {
+          "name": "صيغة إمكانية التخفيض لكسب ضرائب في صحة",
+          "description": "حصة الخسارة المحتملة للصحة التي تتجنبها الضرائب الصحية بعد تطبيقها في كل مكان: الحصة القابلة للتجنب من الخسارة مضروبة في الحصة منها التي تعيقها تكلفة الرعاية"
+        }
+      }
     },
     {
       "name": "taxes gain for health loss reduction formula",
@@ -927,7 +2935,33 @@
       "assigned": [
         "taxes gain for health fulfillment probability",
         "taxes gain for health reduction potential"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für die Verlustreduktion des Gewinns durch Steuern bei Gesundheit",
+          "description": "der Anteil des potenziellen Verlusts der Gesundheit, den die Gesundheitssteuern vermeiden: das Reduktionspotenzial mal die Wahrscheinlichkeit, dass die Beiträge überall an die wirtschaftliche Leistungsfähigkeit gekoppelt sind, dieselbe Kette wie bei der Verlustreduktion der verglichenen Gesundheitslösungen"
+        },
+        "it": {
+          "name": "formula della riduzione della perdita del guadagno da imposte per salute",
+          "description": "la quota della perdita potenziale della salute che le imposte sanitarie evitano: il potenziale di riduzione moltiplicato per la probabilità che i contributi siano legati ovunque alla capacità economica, la stessa catena della riduzione della perdita delle soluzioni sanitarie confrontate"
+        },
+        "fr": {
+          "name": "formule de la réduction de la perte du gain par impôts pour santé",
+          "description": "la part de la perte potentielle de la santé que les impôts de santé évitent : le potentiel de réduction multiplié par la probabilité que les cotisations soient liées partout à la capacité économique, la même chaîne que pour la réduction de la perte des solutions de santé comparées"
+        },
+        "es": {
+          "name": "fórmula de la reducción de la pérdida de la ganancia por impuestos para salud",
+          "description": "la parte de la pérdida potencial de la salud que evitan los impuestos sanitarios: el potencial de reducción multiplicado por la probabilidad de que las cotizaciones estén vinculadas a la capacidad económica en todas partes, la misma cadena que la reducción de la pérdida de las soluciones sanitarias comparadas"
+        },
+        "zh": {
+          "name": "税收对健康的增益损失削减公式",
+          "description": "健康税所避免的健康潜在损失的份额：削减潜力乘以缴费在各地都与经济能力挂钩的概率，与所比较的健康解决方案的损失削减为同一链条"
+        },
+        "ar": {
+          "name": "صيغة تخفيض الخسارة لكسب ضرائب في صحة",
+          "description": "حصة الخسارة المحتملة للصحة التي تتجنبها الضرائب الصحية: إمكانية التخفيض مضروبة في احتمال أن تكون الاشتراكات مرتبطة بالقدرة الاقتصادية في كل مكان، وهي السلسلة نفسها المستخدمة في تخفيض الخسارة لحلول الصحة المقارنة"
+        }
+      }
     },
     {
       "name": "taxes gain for health potential gain formula",
@@ -936,7 +2970,33 @@
       "assigned": [
         "taxes gain for health loss reduction",
         "taxes gain for health potential loss"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für den potenziellen Gewinn des Gewinns durch Steuern bei Gesundheit",
+          "description": "der potenzielle Gewinn der Gesundheitssteuern in Billionen EUR pro Jahr: der potenzielle Verlust der Gesundheit mal die Verlustreduktion, sodass der Gewinn nie größer ist als der Verlust"
+        },
+        "it": {
+          "name": "formula del guadagno potenziale del guadagno da imposte per salute",
+          "description": "il guadagno potenziale delle imposte sanitarie in migliaia di miliardi di EUR all'anno: la perdita potenziale della salute moltiplicata per la riduzione della perdita, così che il guadagno non sia mai maggiore della perdita"
+        },
+        "fr": {
+          "name": "formule du gain potentiel du gain par impôts pour santé",
+          "description": "le gain potentiel des impôts de santé en billions d'EUR par an : la perte potentielle de la santé multipliée par la réduction de la perte, de sorte que le gain ne soit jamais supérieur à la perte"
+        },
+        "es": {
+          "name": "fórmula de la ganancia potencial de la ganancia por impuestos para salud",
+          "description": "la ganancia potencial de los impuestos sanitarios en billones de EUR al año: la pérdida potencial de la salud multiplicada por la reducción de la pérdida, de modo que la ganancia nunca sea mayor que la pérdida"
+        },
+        "zh": {
+          "name": "税收对健康的增益潜在增益公式",
+          "description": "健康税每年的潜在增益，单位为万亿欧元：健康的潜在损失乘以损失削减，因此增益永远不会大于损失"
+        },
+        "ar": {
+          "name": "صيغة الكسب المحتمل لكسب ضرائب في صحة",
+          "description": "الكسب المحتمل للضرائب الصحية بتريليونات اليورو سنويًا: الخسارة المحتملة للصحة مضروبة في تخفيض الخسارة، بحيث لا يكون الكسب أكبر من الخسارة أبدًا"
+        }
+      }
     }
   ],
   "sources": [

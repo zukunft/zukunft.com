@@ -400,6 +400,14 @@
       "to": "global problem"
     }
   ],
+  "sources": [
+    {
+      "name": "UN World Population Prospects 2024"
+    },
+    {
+      "name": "IMF World Economic Outlook 2024"
+    }
+  ],
   "values": [
     {
       "words": [
@@ -408,7 +416,8 @@
         "population",
         "billion"
       ],
-      "number": "8.5"
+      "number": "8.5",
+      "source": "UN World Population Prospects 2024"
     },
     {
       "words": [
@@ -418,7 +427,8 @@
         "USD",
         "2024"
       ],
-      "number": "110047109"
+      "number": "110047109",
+      "source": "IMF World Economic Outlook 2024"
     },
     {
       "words": [

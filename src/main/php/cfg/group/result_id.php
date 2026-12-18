@@ -24,16 +24,15 @@
     2. for up to five prime phrases, one result and one source only phrase
        and a formula id with a 16 bit integer id
        a 128 bit bigint key is used for fast and efficient saving for most results
-    3. for up the 15 phrases (source, result or both) with a 32 bit integer id and a 32 bit formula integer id
-       a 512 bit db key is used, which is shown using the chars . for 0, / for 1 and 0 to 9, A to Z and a to z
-    4. if the phrase list contains an id with 64 bit or more than 16 phrases are used
-       a alpha_num text is used for the db key
+    3. for up the 16 phrases (source, result or both) and the formula a compact alpha_num text key of up to 112 chars
+       is used, e.g. "J=A(A<" (see docs/llm/group_id.md)
+    4. for more than 16 phrases or a longer key the same compact text key is used without limit
 
     base on the four db key types four result tables are used:
     1. results_prime with the 64 bit bigint key
-    1. results_main with the 128 bit bigint key
-    2. results with the 512 bit db key
-    1. results_big with the text key for many phrases
+    2. results_main with the 128 bit bigint key
+    3. results with the text key of up to 112 chars
+    4. results_big with the text key for many phrases
 
     the group id can include the order of the phrases
     and an alpha_num db key can be converted into a sorted array of phrase ids
@@ -113,8 +112,7 @@ class result_id extends id
      * @param phrase_list $src_phr_lst the list of phrases that selects tha values for the formula
      * @param formula $frm the formula used to calculate the result
      * @return int|string the group id based on the given phrase list
-     *                    as 64-bit integer, 512-bit key as 112 chars or list of more than 16 keys with 6 chars
-     *                    using the compact text key e.g. "J=A(A<" (see docs/llm/group_id.md)
+     *                    as 64-bit integer or the compact text key e.g. "J=A(A<" (see docs/llm/group_id.md)
      */
     function get_id(phrase_list $phr_lst, phrase_list $src_phr_lst, formula $frm, user_message $msg): int|string
     {
@@ -227,8 +225,7 @@ class result_id extends id
      * @param phrase_list $both_lst list of words or triples that are used to select the source and result
      * @param phrase_list $src_lst list of words or triples that are specific for the source value
      * @param phrase_list $res_lst list of words or triples that are specific for the result
-     * @return string the 512 bit db key of up to 16 32 bit phrase ids in alpha_num format
-     *                using the compact db key of the formula and phrase ids e.g. "J=A(A<" (see docs/llm/group_id.md)
+     * @return string the compact db key of the formula and phrase ids e.g. "J=A(A<" (see docs/llm/group_id.md)
      */
     protected function alpha_num_result(
         phrase_list $both_lst,

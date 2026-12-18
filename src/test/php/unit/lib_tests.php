@@ -2207,6 +2207,20 @@ class lib_tests
         $result = $t->json_remove_volatile($json_with_log_fnc);
         $t->assert("json remove volatile log function list", $result, ['a' => 1]);
 
+        // the auto update writes the api answer with the fields that only the frontend gets, because the ui tests
+        // read e.g. the type list cache from the expected file (test_api::assert_api_compare)
+        $test_name = 'the type list cache of the ui tests has the usage of a language';
+        $typ_json = json_decode(file_get_contents(test_files::TYPE_LISTS_CACHE), true);
+        $lan_json = $typ_json[json_fields::BODY][json_fields::LIST_LANGUAGES][0];
+        $t->assert_key_exists($test_name, json_fields::USAGE, $lan_json);
+        $test_name = '... and the ref text of a formula';
+        $frm_json = $typ_json[json_fields::BODY][json_fields::LIST_SYSTEM_FORMULAS][0];
+        $t->assert_key_exists($test_name, json_fields::REF_TEXT, $frm_json);
+        // negative: e.g. the usage, which a backend job changes, is left out of the compare
+        $test_name = '... but the compare of an api answer leaves the usage out';
+        $lan_cmp = $t->json_remove_fields_only_to_ui($lan_json);
+        $t->assert_key_not_exists($test_name, json_fields::USAGE, $lan_cmp);
+
         // the tag and attribute names of the token field are matched case-insensitive
         $test_name = 'fix_volatile_in_html of an upper case token tag';
         $token = test_const::DUMMY_SESSION_TOKEN;

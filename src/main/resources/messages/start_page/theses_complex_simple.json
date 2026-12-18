@@ -22,7 +22,27 @@
           "name": "Q723897",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Komplexität"
+        },
+        "it": {
+          "name": "complessità"
+        },
+        "fr": {
+          "name": "complexité"
+        },
+        "es": {
+          "name": "complejidad"
+        },
+        "zh": {
+          "name": "复杂性"
+        },
+        "ar": {
+          "name": "تعقيد"
+        }
+      }
     },
     {
       "name": "trust",
@@ -138,18 +158,90 @@
           "name": "Q179289",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Ursache (Kausalität)"
+        },
+        "it": {
+          "name": "causa"
+        },
+        "fr": {
+          "name": "cause"
+        },
+        "es": {
+          "name": "causa"
+        },
+        "zh": {
+          "name": "原因"
+        },
+        "ar": {
+          "name": "سبب"
+        }
+      }
     },
     {
       "name": "effect"
     },
     {
       "name": "incompetence",
-      "description": "institutional under-performance and broken promises"
+      "description": "institutional under-performance and broken promises",
+      "translations": {
+        "de": {
+          "name": "Inkompetenz",
+          "description": "institutionelles Leistungsversagen und gebrochene Versprechen"
+        },
+        "it": {
+          "name": "incompetenza",
+          "description": "rendimento insufficiente delle istituzioni e promesse non mantenute"
+        },
+        "fr": {
+          "name": "incompétence",
+          "description": "sous-performance institutionnelle et promesses non tenues"
+        },
+        "es": {
+          "name": "incompetencia",
+          "description": "bajo rendimiento institucional y promesas incumplidas"
+        },
+        "zh": {
+          "name": "无能",
+          "description": "机构表现不佳和违背承诺"
+        },
+        "ar": {
+          "name": "عدم الكفاءة",
+          "description": "ضعف الأداء المؤسسي والوعود غير المُوفى بها"
+        }
+      }
     },
     {
       "name": "benevolence",
-      "description": "government acting in citizens' interests"
+      "description": "government acting in citizens' interests",
+      "translations": {
+        "de": {
+          "name": "Wohlwollen",
+          "description": "eine Regierung, die im Interesse der Bürger handelt"
+        },
+        "it": {
+          "name": "benevolenza",
+          "description": "un governo che agisce nell'interesse dei cittadini"
+        },
+        "fr": {
+          "name": "bienveillance",
+          "description": "un gouvernement qui agit dans l'intérêt des citoyens"
+        },
+        "es": {
+          "name": "benevolencia",
+          "description": "un gobierno que actúa en interés de los ciudadanos"
+        },
+        "zh": {
+          "name": "善意",
+          "description": "政府为公民的利益行事"
+        },
+        "ar": {
+          "name": "حسن النية",
+          "description": "حكومة تعمل لمصلحة المواطنين"
+        }
+      }
     },
     {
       "name": "economic",
@@ -217,7 +309,27 @@
           "name": "Q3082509",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "politische Polarisierung"
+        },
+        "it": {
+          "name": "polarizzazione politica"
+        },
+        "fr": {
+          "name": "polarisation"
+        },
+        "es": {
+          "name": "polarización política"
+        },
+        "zh": {
+          "name": "政治极化"
+        },
+        "ar": {
+          "name": "استقطاب سياسي"
+        }
+      }
     },
     {
       "name": "distrust",
@@ -226,7 +338,27 @@
           "name": "Distrust",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Misstrauen"
+        },
+        "it": {
+          "name": "sfiducia"
+        },
+        "fr": {
+          "name": "méfiance"
+        },
+        "es": {
+          "name": "desconfianza"
+        },
+        "zh": {
+          "name": "不信任"
+        },
+        "ar": {
+          "name": "انعدام الثقة"
+        }
+      }
     },
     {
       "name": "avoidable",
@@ -248,7 +380,33 @@
     },
     {
       "name": "grade",
-      "description": "evidence grade of a causal claim"
+      "description": "evidence grade of a causal claim",
+      "translations": {
+        "de": {
+          "name": "Evidenzgrad",
+          "description": "Evidenzgrad einer kausalen Behauptung"
+        },
+        "it": {
+          "name": "grado di evidenza",
+          "description": "grado di evidenza di un'affermazione causale"
+        },
+        "fr": {
+          "name": "niveau de preuve",
+          "description": "niveau de preuve d'une affirmation causale"
+        },
+        "es": {
+          "name": "grado de evidencia",
+          "description": "grado de evidencia de una afirmación causal"
+        },
+        "zh": {
+          "name": "证据等级",
+          "description": "因果主张的证据等级"
+        },
+        "ar": {
+          "name": "درجة الأدلة",
+          "description": "درجة الأدلة لادعاء سببي"
+        }
+      }
     },
     {
       "name": "HTP",
@@ -353,57 +511,255 @@
       "from": "cause",
       "verb": "to",
       "to": "effect",
-      "description": "directed causal channel: the factor causes trust decline"
+      "description": "directed causal channel: the factor causes trust decline",
+      "translations": {
+        "de": {
+          "name": "Ursache zu Wirkung",
+          "description": "gerichteter kausaler Kanal: der Faktor verursacht den Vertrauensrückgang"
+        },
+        "it": {
+          "name": "da causa a effetto",
+          "description": "canale causale orientato: il fattore causa il calo della fiducia"
+        },
+        "fr": {
+          "name": "de la cause à l'effet",
+          "description": "canal causal orienté : le facteur cause la baisse de la confiance"
+        },
+        "es": {
+          "name": "de causa a efecto",
+          "description": "canal causal dirigido: el factor causa el descenso de la confianza"
+        },
+        "zh": {
+          "name": "从因到果",
+          "description": "有向因果渠道：该因素导致信任下降"
+        },
+        "ar": {
+          "name": "من السبب إلى الأثر",
+          "description": "قناة سببية موجَّهة: العامل يسبب تراجع الثقة"
+        }
+      }
     },
     {
       "name": "bidirectional",
       "from": "effect",
       "verb": "to",
       "to": "cause",
-      "description": "reciprocal channel: factor and trust each cause the other"
+      "description": "reciprocal channel: factor and trust each cause the other",
+      "translations": {
+        "de": {
+          "name": "bidirektional",
+          "description": "wechselseitiger Kanal: Faktor und Vertrauen verursachen sich gegenseitig"
+        },
+        "it": {
+          "name": "bidirezionale",
+          "description": "canale reciproco: il fattore e la fiducia si causano a vicenda"
+        },
+        "fr": {
+          "name": "bidirectionnel",
+          "description": "canal réciproque : le facteur et la confiance se causent mutuellement"
+        },
+        "es": {
+          "name": "bidireccional",
+          "description": "canal recíproco: el factor y la confianza se causan mutuamente"
+        },
+        "zh": {
+          "name": "双向",
+          "description": "相互渠道：因素与信任互为因果"
+        },
+        "ar": {
+          "name": "ثنائي الاتجاه",
+          "description": "قناة متبادلة: العامل والثقة يسبب كل منهما الآخر"
+        }
+      }
     },
     {
       "name": "evidence grade A",
       "from": "grade",
       "verb": "must be one of",
-      "to": "A"
+      "to": "A",
+      "translations": {
+        "de": {
+          "name": "Evidenzgrad A"
+        },
+        "it": {
+          "name": "grado di evidenza A"
+        },
+        "fr": {
+          "name": "niveau de preuve A"
+        },
+        "es": {
+          "name": "grado de evidencia A"
+        },
+        "zh": {
+          "name": "证据等级 A"
+        },
+        "ar": {
+          "name": "درجة الأدلة A"
+        }
+      }
     },
     {
       "name": "evidence grade B",
       "from": "grade",
       "verb": "must be one of",
-      "to": "B"
+      "to": "B",
+      "translations": {
+        "de": {
+          "name": "Evidenzgrad B"
+        },
+        "it": {
+          "name": "grado di evidenza B"
+        },
+        "fr": {
+          "name": "niveau de preuve B"
+        },
+        "es": {
+          "name": "grado de evidencia B"
+        },
+        "zh": {
+          "name": "证据等级 B"
+        },
+        "ar": {
+          "name": "درجة الأدلة B"
+        }
+      }
     },
     {
       "name": "evidence grade C",
       "from": "grade",
       "verb": "must be one of",
-      "to": "C"
+      "to": "C",
+      "translations": {
+        "de": {
+          "name": "Evidenzgrad C"
+        },
+        "it": {
+          "name": "grado di evidenza C"
+        },
+        "fr": {
+          "name": "niveau de preuve C"
+        },
+        "es": {
+          "name": "grado de evidencia C"
+        },
+        "zh": {
+          "name": "证据等级 C"
+        },
+        "ar": {
+          "name": "درجة الأدلة C"
+        }
+      }
     },
     {
       "name": "2005 to 2025",
       "from": "2005",
       "verb": "to",
       "to": "2025",
-      "description": "the ~20-year observation period (direction carries meaning)"
+      "description": "the ~20-year observation period (direction carries meaning)",
+      "translations": {
+        "de": {
+          "name": "2005 bis 2025",
+          "description": "der Beobachtungszeitraum von ~20 Jahren (die Richtung trägt Bedeutung)"
+        },
+        "it": {
+          "name": "dal 2005 al 2025",
+          "description": "il periodo di osservazione di ~20 anni (la direzione ha un significato)"
+        },
+        "fr": {
+          "name": "de 2005 à 2025",
+          "description": "la période d'observation de ~20 ans (le sens est porteur de signification)"
+        },
+        "es": {
+          "name": "de 2005 a 2025",
+          "description": "el período de observación de ~20 años (la dirección tiene significado)"
+        },
+        "zh": {
+          "name": "2005年至2025年",
+          "description": "约 20 年的观察期（方向具有意义）"
+        },
+        "ar": {
+          "name": "من 2005 إلى 2025",
+          "description": "فترة الملاحظة البالغة ~20 عامًا (للاتجاه دلالة)"
+        }
+      }
     },
     {
       "name": "trust decline",
       "from": "decline",
       "verb": "of",
-      "to": "trust"
+      "to": "trust",
+      "translations": {
+        "de": {
+          "name": "Vertrauensrückgang"
+        },
+        "it": {
+          "name": "calo della fiducia"
+        },
+        "fr": {
+          "name": "baisse de la confiance"
+        },
+        "es": {
+          "name": "descenso de la confianza"
+        },
+        "zh": {
+          "name": "信任下降"
+        },
+        "ar": {
+          "name": "تراجع الثقة"
+        }
+      }
     },
     {
       "name": "decision quality",
       "from": "quality",
       "verb": "of",
-      "to": "decision"
+      "to": "decision",
+      "translations": {
+        "de": {
+          "name": "Entscheidungsqualität"
+        },
+        "it": {
+          "name": "qualità delle decisioni"
+        },
+        "fr": {
+          "name": "qualité des décisions"
+        },
+        "es": {
+          "name": "calidad de las decisiones"
+        },
+        "zh": {
+          "name": "决策质量"
+        },
+        "ar": {
+          "name": "جودة القرارات"
+        }
+      }
     },
     {
       "name": "global welfare",
       "from": "welfare",
       "verb": "of",
-      "to": "world"
+      "to": "world",
+      "translations": {
+        "de": {
+          "name": "globales Wohlergehen"
+        },
+        "it": {
+          "name": "benessere globale"
+        },
+        "fr": {
+          "name": "bien-être mondial"
+        },
+        "es": {
+          "name": "bienestar global"
+        },
+        "zh": {
+          "name": "全球福祉"
+        },
+        "ar": {
+          "name": "رفاه عالمي"
+        }
+      }
     },
     {
       "name": "waking welfare fraction",
@@ -417,87 +773,401 @@
       "from": "global welfare",
       "verb": "kind of",
       "to": "baseline",
-      "description": "reference welfare magnitude per year"
+      "description": "reference welfare magnitude per year",
+      "translations": {
+        "de": {
+          "name": "Ausgangswert des globalen Wohlergehens",
+          "description": "Referenzgröße des Wohlergehens pro Jahr"
+        },
+        "it": {
+          "name": "valore di riferimento del benessere globale",
+          "description": "grandezza di riferimento del benessere all'anno"
+        },
+        "fr": {
+          "name": "niveau de référence du bien-être mondial",
+          "description": "ordre de grandeur de référence du bien-être par an"
+        },
+        "es": {
+          "name": "línea de base del bienestar global",
+          "description": "magnitud de referencia del bienestar por año"
+        },
+        "zh": {
+          "name": "全球福祉基准",
+          "description": "每年的参考福祉量级"
+        },
+        "ar": {
+          "name": "خط الأساس للرفاه العالمي",
+          "description": "مقدار الرفاه المرجعي في السنة"
+        }
+      }
     },
     {
       "name": "bad steering fraction",
       "from": "fraction",
       "verb": "of",
       "to": "decision quality",
-      "description": "share of global welfare lost to collectively bad steering"
+      "description": "share of global welfare lost to collectively bad steering",
+      "translations": {
+        "de": {
+          "name": "Bruchteil der Fehlsteuerung",
+          "description": "Anteil des globalen Wohlergehens, der durch kollektiv schlechte Steuerung verloren geht"
+        },
+        "it": {
+          "name": "frazione di cattivo governo",
+          "description": "quota del benessere globale persa a causa di un cattivo governo collettivo"
+        },
+        "fr": {
+          "name": "fraction de mauvais pilotage",
+          "description": "part du bien-être mondial perdue à cause d'un mauvais pilotage collectif"
+        },
+        "es": {
+          "name": "fracción de mal gobierno",
+          "description": "parte del bienestar global que se pierde por un mal gobierno colectivo"
+        },
+        "zh": {
+          "name": "不良治理比例",
+          "description": "因集体不良治理而损失的全球福祉份额"
+        },
+        "ar": {
+          "name": "نسبة سوء التوجيه",
+          "description": "حصة الرفاه العالمي المفقودة بسبب سوء التوجيه الجماعي"
+        }
+      }
     },
     {
       "name": "bad steering loss",
       "from": "welfare",
       "verb": "of",
       "to": "bad steering fraction",
-      "description": "R_total: welfare lost per year to bad collective decisions"
+      "description": "R_total: welfare lost per year to bad collective decisions",
+      "translations": {
+        "de": {
+          "name": "Verlust durch Fehlsteuerung",
+          "description": "R_total: pro Jahr durch schlechte kollektive Entscheidungen verlorenes Wohlergehen"
+        },
+        "it": {
+          "name": "perdita da cattivo governo",
+          "description": "R_total: benessere perso ogni anno a causa di cattive decisioni collettive"
+        },
+        "fr": {
+          "name": "perte due au mauvais pilotage",
+          "description": "R_total : bien-être perdu chaque année à cause de mauvaises décisions collectives"
+        },
+        "es": {
+          "name": "pérdida por mal gobierno",
+          "description": "R_total: bienestar perdido cada año por malas decisiones colectivas"
+        },
+        "zh": {
+          "name": "不良治理损失",
+          "description": "R_total：每年因糟糕的集体决策而损失的福祉"
+        },
+        "ar": {
+          "name": "خسارة سوء التوجيه",
+          "description": "R_total: الرفاه المفقود سنويًا بسبب القرارات الجماعية السيئة"
+        }
+      }
     },
     {
       "name": "complexity share",
       "from": "share",
       "verb": "of",
       "to": "complexity",
-      "description": "s_komplex: share of the trust decline attributable to complexity"
+      "description": "s_komplex: share of the trust decline attributable to complexity",
+      "translations": {
+        "de": {
+          "name": "Komplexitätsanteil",
+          "description": "s_komplex: der Komplexität zurechenbarer Anteil des Vertrauensrückgangs"
+        },
+        "it": {
+          "name": "quota della complessità",
+          "description": "s_komplex: quota del calo della fiducia attribuibile alla complessità"
+        },
+        "fr": {
+          "name": "quote-part de la complexité",
+          "description": "s_komplex : part de la baisse de la confiance attribuable à la complexité"
+        },
+        "es": {
+          "name": "cuota de la complejidad",
+          "description": "s_komplex: parte del descenso de la confianza atribuible a la complejidad"
+        },
+        "zh": {
+          "name": "复杂性份额",
+          "description": "s_komplex：信任下降中可归因于复杂性的份额"
+        },
+        "ar": {
+          "name": "حصة التعقيد",
+          "description": "s_komplex: حصة تراجع الثقة التي تُعزى إلى التعقيد"
+        }
+      }
     },
     {
       "name": "complexity trust attribution",
       "from": "complexity share",
       "verb": "of",
       "to": "trust decline",
-      "description": "the attribution of trust decline specifically to complexity"
+      "description": "the attribution of trust decline specifically to complexity",
+      "translations": {
+        "de": {
+          "name": "Komplexitäts-Vertrauensattribution",
+          "description": "die Attribution des Vertrauensrückgangs speziell auf die Komplexität"
+        },
+        "it": {
+          "name": "attribuzione della fiducia alla complessità",
+          "description": "l'attribuzione del calo della fiducia specificamente alla complessità"
+        },
+        "fr": {
+          "name": "attribution de la confiance à la complexité",
+          "description": "l'attribution de la baisse de la confiance spécifiquement à la complexité"
+        },
+        "es": {
+          "name": "atribución de la confianza a la complejidad",
+          "description": "la atribución del descenso de la confianza específicamente a la complejidad"
+        },
+        "zh": {
+          "name": "复杂性信任归因",
+          "description": "将信任下降专门归因于复杂性"
+        },
+        "ar": {
+          "name": "عزو الثقة إلى التعقيد",
+          "description": "عزو تراجع الثقة إلى التعقيد تحديدًا"
+        }
+      }
     },
     {
       "name": "incompetence share",
       "from": "share",
       "verb": "of",
-      "to": "incompetence"
+      "to": "incompetence",
+      "translations": {
+        "de": {
+          "name": "Inkompetenzanteil"
+        },
+        "it": {
+          "name": "quota dell'incompetenza"
+        },
+        "fr": {
+          "name": "quote-part de l'incompétence"
+        },
+        "es": {
+          "name": "cuota de la incompetencia"
+        },
+        "zh": {
+          "name": "无能份额"
+        },
+        "ar": {
+          "name": "حصة عدم الكفاءة"
+        }
+      }
     },
     {
       "name": "economic share",
       "from": "share",
       "verb": "of",
-      "to": "economic"
+      "to": "economic",
+      "translations": {
+        "de": {
+          "name": "wirtschaftlicher Anteil"
+        },
+        "it": {
+          "name": "quota economica"
+        },
+        "fr": {
+          "name": "quote-part économique"
+        },
+        "es": {
+          "name": "cuota económica"
+        },
+        "zh": {
+          "name": "经济份额"
+        },
+        "ar": {
+          "name": "حصة اقتصادية"
+        }
+      }
     },
     {
       "name": "media share",
       "from": "share",
       "verb": "of",
-      "to": "media"
+      "to": "media",
+      "translations": {
+        "de": {
+          "name": "Medienanteil"
+        },
+        "it": {
+          "name": "quota dei media"
+        },
+        "fr": {
+          "name": "quote-part des médias"
+        },
+        "es": {
+          "name": "cuota de los medios"
+        },
+        "zh": {
+          "name": "媒体份额"
+        },
+        "ar": {
+          "name": "حصة وسائل الإعلام"
+        }
+      }
     },
     {
       "name": "polarisation share",
       "from": "share",
       "verb": "of",
-      "to": "polarisation"
+      "to": "polarisation",
+      "translations": {
+        "de": {
+          "name": "Polarisierungsanteil"
+        },
+        "it": {
+          "name": "quota della polarizzazione politica"
+        },
+        "fr": {
+          "name": "quote-part de la polarisation"
+        },
+        "es": {
+          "name": "cuota de la polarización política"
+        },
+        "zh": {
+          "name": "政治极化份额"
+        },
+        "ar": {
+          "name": "حصة الاستقطاب السياسي"
+        }
+      }
     },
     {
       "name": "inequality via efficacy",
       "from": "inequality",
       "verb": "to",
       "to": "efficacy",
-      "description": "identified mechanism: inequality lowers efficacy which lowers trust"
+      "description": "identified mechanism: inequality lowers efficacy which lowers trust",
+      "translations": {
+        "de": {
+          "name": "Ungleichheit über Wirksamkeit",
+          "description": "identifizierter Mechanismus: Ungleichheit senkt die Wirksamkeit, was das Vertrauen senkt"
+        },
+        "it": {
+          "name": "disuguaglianza tramite efficacia",
+          "description": "meccanismo identificato: la disuguaglianza riduce l'efficacia, che riduce la fiducia"
+        },
+        "fr": {
+          "name": "inégalité via l'efficacité",
+          "description": "mécanisme identifié : l'inégalité réduit l'efficacité, ce qui réduit la confiance"
+        },
+        "es": {
+          "name": "desigualdad vía eficacia",
+          "description": "mecanismo identificado: la desigualdad reduce la eficacia, lo que reduce la confianza"
+        },
+        "zh": {
+          "name": "不平等经由功效",
+          "description": "已识别的机制：不平等降低功效，进而降低信任"
+        },
+        "ar": {
+          "name": "عدم المساواة عبر الفعالية",
+          "description": "آلية محددة: عدم المساواة يخفض الفعالية، مما يخفض الثقة"
+        }
+      }
     },
     {
       "name": "distrust mediation share",
       "from": "share",
       "verb": "of",
       "to": "distrust",
-      "description": "t_misstrauen: fraction of the complexity effect routed via distrust"
+      "description": "t_misstrauen: fraction of the complexity effect routed via distrust",
+      "translations": {
+        "de": {
+          "name": "Mediationsanteil des Misstrauens",
+          "description": "t_misstrauen: Bruchteil des Komplexitätseffekts, der über Misstrauen wirkt"
+        },
+        "it": {
+          "name": "quota di mediazione della sfiducia",
+          "description": "t_misstrauen: frazione dell'effetto della complessità che passa attraverso la sfiducia"
+        },
+        "fr": {
+          "name": "quote-part de médiation par la méfiance",
+          "description": "t_misstrauen : fraction de l'effet de la complexité qui passe par la méfiance"
+        },
+        "es": {
+          "name": "cuota de mediación de la desconfianza",
+          "description": "t_misstrauen: fracción del efecto de la complejidad que se canaliza a través de la desconfianza"
+        },
+        "zh": {
+          "name": "不信任中介份额",
+          "description": "t_misstrauen：复杂性效应中经由不信任传导的比例"
+        },
+        "ar": {
+          "name": "حصة وساطة انعدام الثقة",
+          "description": "t_misstrauen: نسبة أثر التعقيد التي تمر عبر انعدام الثقة"
+        }
+      }
     },
     {
       "name": "avoidable share",
       "from": "share",
       "verb": "of",
       "to": "avoidable",
-      "description": "q_fehlentscheid: causally avoidable fraction"
+      "description": "q_fehlentscheid: causally avoidable fraction",
+      "translations": {
+        "de": {
+          "name": "vermeidbarer Anteil",
+          "description": "q_fehlentscheid: kausal vermeidbarer Bruchteil"
+        },
+        "it": {
+          "name": "quota evitabile",
+          "description": "q_fehlentscheid: frazione causalmente evitabile"
+        },
+        "fr": {
+          "name": "quote-part évitable",
+          "description": "q_fehlentscheid : fraction causalement évitable"
+        },
+        "es": {
+          "name": "cuota evitable",
+          "description": "q_fehlentscheid: fracción causalmente evitable"
+        },
+        "zh": {
+          "name": "可避免份额",
+          "description": "q_fehlentscheid：在因果上可避免的比例"
+        },
+        "ar": {
+          "name": "حصة قابلة للتجنب",
+          "description": "q_fehlentscheid: النسبة القابلة للتجنب سببيًا"
+        }
+      }
     },
     {
       "name": "chain HTP loss",
       "from": "HTP",
       "verb": "of",
       "to": "bad steering loss",
-      "description": "result: HTP/yr loss attributable to the full chain"
+      "description": "result: HTP/yr loss attributable to the full chain",
+      "translations": {
+        "de": {
+          "name": "HTP-Verlust der Kette",
+          "description": "Ergebnis: der gesamten Kette zurechenbarer Verlust in HTP/yr"
+        },
+        "it": {
+          "name": "perdita HTP della catena",
+          "description": "risultato: perdita in HTP/yr attribuibile all'intera catena"
+        },
+        "fr": {
+          "name": "perte HTP de la chaîne",
+          "description": "résultat : perte en HTP/yr attribuable à l'ensemble de la chaîne"
+        },
+        "es": {
+          "name": "pérdida HTP de la cadena",
+          "description": "resultado: pérdida en HTP/yr atribuible a toda la cadena"
+        },
+        "zh": {
+          "name": "链 HTP 损失",
+          "description": "结果：可归因于整条链的 HTP/yr 损失"
+        },
+        "ar": {
+          "name": "خسارة HTP للسلسلة",
+          "description": "النتيجة: خسارة HTP/yr التي تُعزى إلى السلسلة كاملة"
+        }
+      }
     },
     {
       "name": "zukunft.com system",
@@ -546,94 +1216,478 @@
       "description": "the 'low' column of the chain link table, the lower bound of the range",
       "from": "variance low (system)",
       "verb": "can be",
-      "to": "mayor column (system)"
+      "to": "mayor column (system)",
+      "translations": {
+        "de": {
+          "name": "Spalte niedrig",
+          "description": "die Spalte „niedrig“ der Tabelle der Kettenglieder, die untere Grenze der Spanne"
+        },
+        "it": {
+          "name": "colonna valore basso",
+          "description": "la colonna «basso» della tabella degli anelli della catena, il limite inferiore dell'intervallo"
+        },
+        "fr": {
+          "name": "colonne valeur faible",
+          "description": "la colonne « faible » du tableau des maillons de la chaîne, la borne inférieure de la fourchette"
+        },
+        "es": {
+          "name": "columna valor bajo",
+          "description": "la columna «bajo» de la tabla de eslabones de la cadena, el límite inferior del rango"
+        },
+        "zh": {
+          "name": "低值列",
+          "description": "链环表中的“低”列，即区间的下限"
+        },
+        "ar": {
+          "name": "عمود القيمة المنخفضة",
+          "description": "عمود «منخفض» في جدول حلقات السلسلة، وهو الحد الأدنى للنطاق"
+        }
+      }
     },
     {
       "name": "column centre",
       "description": "the 'centre' column of the chain link table and the base variant column of the sensitivity table",
       "from": "centre",
       "verb": "can be",
-      "to": "mayor column (system)"
+      "to": "mayor column (system)",
+      "translations": {
+        "de": {
+          "name": "Spalte Mitte",
+          "description": "die Spalte „Mitte“ der Tabelle der Kettenglieder und die Spalte der Basisvariante der Sensitivitätstabelle"
+        },
+        "it": {
+          "name": "colonna centro",
+          "description": "la colonna «centro» della tabella degli anelli della catena e la colonna della variante di base della tabella di sensibilità"
+        },
+        "fr": {
+          "name": "colonne centre",
+          "description": "la colonne « centre » du tableau des maillons de la chaîne et la colonne de la variante de base du tableau de sensibilité"
+        },
+        "es": {
+          "name": "columna centro",
+          "description": "la columna «centro» de la tabla de eslabones de la cadena y la columna de la variante base de la tabla de sensibilidad"
+        },
+        "zh": {
+          "name": "中心列",
+          "description": "链环表中的“中心”列，也是敏感性表中的基准变体列"
+        },
+        "ar": {
+          "name": "عمود المركز",
+          "description": "عمود «مركز» في جدول حلقات السلسلة وعمود المتغير الأساسي في جدول الحساسية"
+        }
+      }
     },
     {
       "name": "column evidence",
       "description": "the evidence adjusted variant column of the sensitivity table, hidden on a small screen",
       "from": "evidence",
       "verb": "can be",
-      "to": "main column (system)"
+      "to": "main column (system)",
+      "translations": {
+        "de": {
+          "name": "Spalte Evidenz",
+          "description": "die Spalte der evidenzbereinigten Variante der Sensitivitätstabelle, auf einem kleinen Bildschirm ausgeblendet"
+        },
+        "it": {
+          "name": "colonna evidenza",
+          "description": "la colonna della variante corretta in base all'evidenza della tabella di sensibilità, nascosta su uno schermo piccolo"
+        },
+        "fr": {
+          "name": "colonne données probantes",
+          "description": "la colonne de la variante ajustée selon les données probantes du tableau de sensibilité, masquée sur un petit écran"
+        },
+        "es": {
+          "name": "columna evidencia",
+          "description": "la columna de la variante ajustada por la evidencia de la tabla de sensibilidad, oculta en una pantalla pequeña"
+        },
+        "zh": {
+          "name": "证据列",
+          "description": "敏感性表中按证据调整的变体列，在小屏幕上隐藏"
+        },
+        "ar": {
+          "name": "عمود الأدلة",
+          "description": "عمود المتغير المعدَّل وفق الأدلة في جدول الحساسية، ويُخفى على الشاشة الصغيرة"
+        }
+      }
     },
     {
       "name": "column strong",
       "description": "the contra thesis variant column of the sensitivity table, shown only on a wide screen",
       "from": "strong",
       "verb": "can be",
-      "to": "minor column (system)"
+      "to": "minor column (system)",
+      "translations": {
+        "de": {
+          "name": "Spalte stark",
+          "description": "die Spalte der Gegenthesen-Variante der Sensitivitätstabelle, nur auf einem breiten Bildschirm angezeigt"
+        },
+        "it": {
+          "name": "colonna forte",
+          "description": "la colonna della variante di antitesi della tabella di sensibilità, mostrata solo su uno schermo largo"
+        },
+        "fr": {
+          "name": "colonne fort",
+          "description": "la colonne de la variante de contre-thèse du tableau de sensibilité, affichée uniquement sur un écran large"
+        },
+        "es": {
+          "name": "columna fuerte",
+          "description": "la columna de la variante de contratesis de la tabla de sensibilidad, mostrada solo en una pantalla ancha"
+        },
+        "zh": {
+          "name": "强变体列",
+          "description": "敏感性表中的反论点变体列，仅在宽屏幕上显示"
+        },
+        "ar": {
+          "name": "عمود القوي",
+          "description": "عمود متغير الأطروحة المضادة في جدول الحساسية، ولا يظهر إلا على الشاشة العريضة"
+        }
+      }
     },
     {
       "name": "column high",
       "description": "the 'high' column of the chain link table, the upper bound of the range",
       "from": "variance high (system)",
       "verb": "can be",
-      "to": "mayor column (system)"
+      "to": "mayor column (system)",
+      "translations": {
+        "de": {
+          "name": "Spalte hoch",
+          "description": "die Spalte „hoch“ der Tabelle der Kettenglieder, die obere Grenze der Spanne"
+        },
+        "it": {
+          "name": "colonna valore alto",
+          "description": "la colonna «alto» della tabella degli anelli della catena, il limite superiore dell'intervallo"
+        },
+        "fr": {
+          "name": "colonne valeur élevée",
+          "description": "la colonne « élevé » du tableau des maillons de la chaîne, la borne supérieure de la fourchette"
+        },
+        "es": {
+          "name": "columna valor alto",
+          "description": "la columna «alto» de la tabla de eslabones de la cadena, el límite superior del rango"
+        },
+        "zh": {
+          "name": "高值列",
+          "description": "链环表中的“高”列，即区间的上限"
+        },
+        "ar": {
+          "name": "عمود القيمة المرتفعة",
+          "description": "عمود «مرتفع» في جدول حلقات السلسلة، وهو الحد الأعلى للنطاق"
+        }
+      }
     },
     {
       "name": "column share",
       "description": "the 'share' column of the channel table with the attributed share per channel",
       "from": "share",
       "verb": "can be",
-      "to": "mayor column (system)"
+      "to": "mayor column (system)",
+      "translations": {
+        "de": {
+          "name": "Spalte Anteil",
+          "description": "die Spalte „Anteil“ der Kanaltabelle mit dem zugeschriebenen Anteil je Kanal"
+        },
+        "it": {
+          "name": "colonna quota",
+          "description": "la colonna «quota» della tabella dei canali con la quota attribuita per canale"
+        },
+        "fr": {
+          "name": "colonne quote-part",
+          "description": "la colonne « quote-part » du tableau des canaux avec la quote-part attribuée par canal"
+        },
+        "es": {
+          "name": "columna cuota",
+          "description": "la columna «cuota» de la tabla de canales con la cuota atribuida por canal"
+        },
+        "zh": {
+          "name": "份额列",
+          "description": "渠道表中的“份额”列，含每个渠道的归因份额"
+        },
+        "ar": {
+          "name": "عمود الحصة",
+          "description": "عمود «حصة» في جدول القنوات مع الحصة المنسوبة لكل قناة"
+        }
+      }
     },
     {
       "name": "column direction",
       "description": "the 'direction' column of the channel table, hidden on a small screen",
       "from": "direction",
       "verb": "can be",
-      "to": "main column (system)"
+      "to": "main column (system)",
+      "translations": {
+        "de": {
+          "name": "Spalte Richtung",
+          "description": "die Spalte „Richtung“ der Kanaltabelle, auf einem kleinen Bildschirm ausgeblendet"
+        },
+        "it": {
+          "name": "colonna direzione",
+          "description": "la colonna «direzione» della tabella dei canali, nascosta su uno schermo piccolo"
+        },
+        "fr": {
+          "name": "colonne direction",
+          "description": "la colonne « direction » du tableau des canaux, masquée sur un petit écran"
+        },
+        "es": {
+          "name": "columna dirección",
+          "description": "la columna «dirección» de la tabla de canales, oculta en una pantalla pequeña"
+        },
+        "zh": {
+          "name": "方向列",
+          "description": "渠道表中的“方向”列，在小屏幕上隐藏"
+        },
+        "ar": {
+          "name": "عمود الاتجاه",
+          "description": "عمود «اتجاه» في جدول القنوات، ويُخفى على الشاشة الصغيرة"
+        }
+      }
     },
     {
       "name": "column grade",
       "description": "the 'grade' column of the channel table, hidden on a small screen",
       "from": "grade",
       "verb": "can be",
-      "to": "main column (system)"
+      "to": "main column (system)",
+      "translations": {
+        "de": {
+          "name": "Spalte Evidenzgrad",
+          "description": "die Spalte „Evidenzgrad“ der Kanaltabelle, auf einem kleinen Bildschirm ausgeblendet"
+        },
+        "it": {
+          "name": "colonna grado di evidenza",
+          "description": "la colonna «grado di evidenza» della tabella dei canali, nascosta su uno schermo piccolo"
+        },
+        "fr": {
+          "name": "colonne niveau de preuve",
+          "description": "la colonne « niveau de preuve » du tableau des canaux, masquée sur un petit écran"
+        },
+        "es": {
+          "name": "columna grado de evidencia",
+          "description": "la columna «grado de evidencia» de la tabla de canales, oculta en una pantalla pequeña"
+        },
+        "zh": {
+          "name": "证据等级列",
+          "description": "渠道表中的“证据等级”列，在小屏幕上隐藏"
+        },
+        "ar": {
+          "name": "عمود درجة الأدلة",
+          "description": "عمود «درجة الأدلة» في جدول القنوات، ويُخفى على الشاشة الصغيرة"
+        }
+      }
     },
     {
       "name": "column source",
       "from": "source",
       "verb": "can be",
-      "to": "minor column (system)"
+      "to": "minor column (system)",
+      "translations": {
+        "de": {
+          "name": "Spalte Quelle"
+        },
+        "it": {
+          "name": "colonna fonte"
+        },
+        "fr": {
+          "name": "colonne source"
+        },
+        "es": {
+          "name": "columna fuente"
+        },
+        "zh": {
+          "name": "来源列"
+        },
+        "ar": {
+          "name": "عمود المصدر"
+        }
+      }
     }
   ],
   "sources": [
     {
       "name": "Bienstman 2024",
       "description": "Bienstman, Rummens & Marx (2024). Explaining the democratic malaise: inequality, external efficacy and political trust. European Journal of Political Research. FE + causal mediation: inequality lowers trust via efficacy.",
-      "doi": "10.1111/1475-6765.12611"
+      "doi": "10.1111/1475-6765.12611",
+      "translations": {
+        "de": {
+          "name": "Bienstman 2024",
+          "description": "Bienstman, Rummens & Marx (2024). Explaining the democratic malaise: inequality, external efficacy and political trust. European Journal of Political Research. FE + kausale Mediation: Ungleichheit senkt das Vertrauen über die Wirksamkeit."
+        },
+        "it": {
+          "name": "Bienstman 2024",
+          "description": "Bienstman, Rummens & Marx (2024). Explaining the democratic malaise: inequality, external efficacy and political trust. European Journal of Political Research. FE + mediazione causale: la disuguaglianza riduce la fiducia tramite l'efficacia."
+        },
+        "fr": {
+          "name": "Bienstman 2024",
+          "description": "Bienstman, Rummens & Marx (2024). Explaining the democratic malaise: inequality, external efficacy and political trust. European Journal of Political Research. FE + médiation causale : l'inégalité réduit la confiance via l'efficacité."
+        },
+        "es": {
+          "name": "Bienstman 2024",
+          "description": "Bienstman, Rummens & Marx (2024). Explaining the democratic malaise: inequality, external efficacy and political trust. European Journal of Political Research. FE + mediación causal: la desigualdad reduce la confianza a través de la eficacia."
+        },
+        "zh": {
+          "name": "Bienstman 2024",
+          "description": "Bienstman, Rummens & Marx (2024). Explaining the democratic malaise: inequality, external efficacy and political trust. European Journal of Political Research. FE + 因果中介：不平等通过功效降低信任。"
+        },
+        "ar": {
+          "name": "Bienstman 2024",
+          "description": "Bienstman, Rummens & Marx (2024). Explaining the democratic malaise: inequality, external efficacy and political trust. European Journal of Political Research. FE + وساطة سببية: عدم المساواة يخفض الثقة عبر الفعالية."
+        }
+      }
     },
     {
       "name": "Devine 2025",
       "description": "Devine (2025). The causes of perceived government trustworthiness. European Journal of Political Research. Experimental: benevolence is the strongest trust determinant; competence and integrity secondary.",
-      "doi": "10.1111/1475-6765.12742"
+      "doi": "10.1111/1475-6765.12742",
+      "translations": {
+        "de": {
+          "name": "Devine 2025",
+          "description": "Devine (2025). The causes of perceived government trustworthiness. European Journal of Political Research. Experimentell: Wohlwollen ist die stärkste Determinante des Vertrauens; Kompetenz und Integrität sind zweitrangig."
+        },
+        "it": {
+          "name": "Devine 2025",
+          "description": "Devine (2025). The causes of perceived government trustworthiness. European Journal of Political Research. Sperimentale: la benevolenza è il determinante più forte della fiducia; competenza e integrità sono secondarie."
+        },
+        "fr": {
+          "name": "Devine 2025",
+          "description": "Devine (2025). The causes of perceived government trustworthiness. European Journal of Political Research. Expérimental : la bienveillance est le déterminant le plus fort de la confiance ; la compétence et l'intégrité sont secondaires."
+        },
+        "es": {
+          "name": "Devine 2025",
+          "description": "Devine (2025). The causes of perceived government trustworthiness. European Journal of Political Research. Experimental: la benevolencia es el determinante más fuerte de la confianza; la competencia y la integridad son secundarias."
+        },
+        "zh": {
+          "name": "Devine 2025",
+          "description": "Devine (2025). The causes of perceived government trustworthiness. European Journal of Political Research. 实验研究：善意是信任最强的决定因素；能力和诚信居次要地位。"
+        },
+        "ar": {
+          "name": "Devine 2025",
+          "description": "Devine (2025). The causes of perceived government trustworthiness. European Journal of Political Research. دراسة تجريبية: حسن النية هو أقوى محددات الثقة؛ والكفاءة والنزاهة ثانويتان."
+        }
+      }
     },
     {
       "name": "Van de Walle Bouckaert 2003",
       "description": "Van de Walle & Bouckaert (2003). Public Service Performance and Trust in Government: The Problem of Causality. Int. J. Public Administration 26(8-9). Performance and trust are reciprocal.",
-      "doi": "10.1081/PAD-120019352"
+      "doi": "10.1081/PAD-120019352",
+      "translations": {
+        "de": {
+          "name": "Van de Walle Bouckaert 2003",
+          "description": "Van de Walle & Bouckaert (2003). Public Service Performance and Trust in Government: The Problem of Causality. Int. J. Public Administration 26(8-9). Leistung und Vertrauen bedingen sich gegenseitig."
+        },
+        "it": {
+          "name": "Van de Walle Bouckaert 2003",
+          "description": "Van de Walle & Bouckaert (2003). Public Service Performance and Trust in Government: The Problem of Causality. Int. J. Public Administration 26(8-9). Prestazioni e fiducia si influenzano reciprocamente."
+        },
+        "fr": {
+          "name": "Van de Walle Bouckaert 2003",
+          "description": "Van de Walle & Bouckaert (2003). Public Service Performance and Trust in Government: The Problem of Causality. Int. J. Public Administration 26(8-9). La performance et la confiance sont réciproques."
+        },
+        "es": {
+          "name": "Van de Walle Bouckaert 2003",
+          "description": "Van de Walle & Bouckaert (2003). Public Service Performance and Trust in Government: The Problem of Causality. Int. J. Public Administration 26(8-9). El desempeño y la confianza son recíprocos."
+        },
+        "zh": {
+          "name": "Van de Walle Bouckaert 2003",
+          "description": "Van de Walle & Bouckaert (2003). Public Service Performance and Trust in Government: The Problem of Causality. Int. J. Public Administration 26(8-9). 绩效与信任相互影响。"
+        },
+        "ar": {
+          "name": "Van de Walle Bouckaert 2003",
+          "description": "Van de Walle & Bouckaert (2003). Public Service Performance and Trust in Government: The Problem of Causality. Int. J. Public Administration 26(8-9). الأداء والثقة متبادلان."
+        }
+      }
     },
     {
       "name": "Tsfati misinformation review 2023",
       "description": "Ognyanova et al. / Harvard Misinformation Review (2023). Fake-news exposure linked to lower media trust in behavioural-tracking data; single-exposure experiments often null; reverse causality possible.",
-      "url": "https://misinforeview.hks.harvard.edu/article/misinformation-in-action-fake-news-exposure-is-linked-to-lower-trust-in-media-higher-trust-in-government-when-your-side-is-in-power/"
+      "url": "https://misinforeview.hks.harvard.edu/article/misinformation-in-action-fake-news-exposure-is-linked-to-lower-trust-in-media-higher-trust-in-government-when-your-side-is-in-power/",
+      "translations": {
+        "de": {
+          "name": "Tsfati misinformation review 2023",
+          "description": "Ognyanova et al. / Harvard Misinformation Review (2023). Kontakt mit Fake News hängt in Daten aus Verhaltens-Tracking mit geringerem Vertrauen in die Medien zusammen; Experimente mit einmaligem Kontakt oft ohne Effekt; umgekehrte Kausalität möglich."
+        },
+        "it": {
+          "name": "Tsfati misinformation review 2023",
+          "description": "Ognyanova et al. / Harvard Misinformation Review (2023). L'esposizione alle fake news è associata a una minore fiducia nei media nei dati di tracciamento del comportamento; gli esperimenti con esposizione singola danno spesso risultati nulli; possibile causalità inversa."
+        },
+        "fr": {
+          "name": "Tsfati misinformation review 2023",
+          "description": "Ognyanova et al. / Harvard Misinformation Review (2023). L'exposition aux fake news est liée à une confiance plus faible dans les médias dans les données de suivi comportemental ; les expériences à exposition unique donnent souvent des résultats nuls ; causalité inverse possible."
+        },
+        "es": {
+          "name": "Tsfati misinformation review 2023",
+          "description": "Ognyanova et al. / Harvard Misinformation Review (2023). La exposición a noticias falsas se asocia con una menor confianza en los medios en los datos de seguimiento del comportamiento; los experimentos de exposición única a menudo dan resultados nulos; posible causalidad inversa."
+        },
+        "zh": {
+          "name": "Tsfati misinformation review 2023",
+          "description": "Ognyanova et al. / Harvard Misinformation Review (2023). 在行为追踪数据中，接触假新闻与较低的媒体信任相关；单次接触的实验往往没有效果；可能存在反向因果关系。"
+        },
+        "ar": {
+          "name": "Tsfati misinformation review 2023",
+          "description": "Ognyanova et al. / Harvard Misinformation Review (2023). يرتبط التعرض للأخبار الكاذبة بانخفاض الثقة في وسائل الإعلام في بيانات تتبع السلوك؛ وكثيرًا ما تأتي نتائج تجارب التعرض الواحد معدومة؛ والسببية العكسية ممكنة."
+        }
+      }
     },
     {
       "name": "Van Remoortere Vliegenthart 2025",
       "description": "Van Remoortere & Vliegenthart (2025). Affective polarization and political (dis)trust. Cross-lagged panel: higher trust lowers polarisation; polarisation does not significantly raise distrust.",
-      "doi": "10.1177/02673231251370866"
+      "doi": "10.1177/02673231251370866",
+      "translations": {
+        "de": {
+          "name": "Van Remoortere Vliegenthart 2025",
+          "description": "Van Remoortere & Vliegenthart (2025). Affective polarization and political (dis)trust. Cross-lagged-Panel: höheres Vertrauen senkt die Polarisierung; Polarisierung erhöht das Misstrauen nicht signifikant."
+        },
+        "it": {
+          "name": "Van Remoortere Vliegenthart 2025",
+          "description": "Van Remoortere & Vliegenthart (2025). Affective polarization and political (dis)trust. Panel cross-lagged: una maggiore fiducia riduce la polarizzazione; la polarizzazione non aumenta in modo significativo la sfiducia."
+        },
+        "fr": {
+          "name": "Van Remoortere Vliegenthart 2025",
+          "description": "Van Remoortere & Vliegenthart (2025). Affective polarization and political (dis)trust. Panel à décalage croisé : une confiance plus élevée réduit la polarisation ; la polarisation n'augmente pas significativement la méfiance."
+        },
+        "es": {
+          "name": "Van Remoortere Vliegenthart 2025",
+          "description": "Van Remoortere & Vliegenthart (2025). Affective polarization and political (dis)trust. Panel de efectos cruzados rezagados: una mayor confianza reduce la polarización; la polarización no aumenta significativamente la desconfianza."
+        },
+        "zh": {
+          "name": "Van Remoortere Vliegenthart 2025",
+          "description": "Van Remoortere & Vliegenthart (2025). Affective polarization and political (dis)trust. 交叉滞后面板：较高的信任降低极化；极化并未显著增加不信任。"
+        },
+        "ar": {
+          "name": "Van Remoortere Vliegenthart 2025",
+          "description": "Van Remoortere & Vliegenthart (2025). Affective polarization and political (dis)trust. لوحة بيانات بتأخر متقاطع: الثقة الأعلى تخفض الاستقطاب؛ والاستقطاب لا يزيد انعدام الثقة زيادة ذات دلالة."
+        }
+      }
     },
     {
       "name": "Nieuwenhuis inequality trust 2017",
       "description": "Nieuwenhuis (2017). Less equal, less trusting? Longitudinal effects of income inequality on trust in US states 1973-2012. Social Science Research. Longitudinal effect weak and sensitive to time controls.",
-      "doi": "10.1016/j.ssresearch.2018.04.005"
+      "doi": "10.1016/j.ssresearch.2018.04.005",
+      "translations": {
+        "de": {
+          "name": "Nieuwenhuis inequality trust 2017",
+          "description": "Nieuwenhuis (2017). Less equal, less trusting? Longitudinal effects of income inequality on trust in US states 1973-2012. Social Science Research. Längsschnitteffekt schwach und empfindlich gegenüber Zeitkontrollen."
+        },
+        "it": {
+          "name": "Nieuwenhuis inequality trust 2017",
+          "description": "Nieuwenhuis (2017). Less equal, less trusting? Longitudinal effects of income inequality on trust in US states 1973-2012. Social Science Research. Effetto longitudinale debole e sensibile ai controlli temporali."
+        },
+        "fr": {
+          "name": "Nieuwenhuis inequality trust 2017",
+          "description": "Nieuwenhuis (2017). Less equal, less trusting? Longitudinal effects of income inequality on trust in US states 1973-2012. Social Science Research. Effet longitudinal faible et sensible aux contrôles temporels."
+        },
+        "es": {
+          "name": "Nieuwenhuis inequality trust 2017",
+          "description": "Nieuwenhuis (2017). Less equal, less trusting? Longitudinal effects of income inequality on trust in US states 1973-2012. Social Science Research. Efecto longitudinal débil y sensible a los controles temporales."
+        },
+        "zh": {
+          "name": "Nieuwenhuis inequality trust 2017",
+          "description": "Nieuwenhuis (2017). Less equal, less trusting? Longitudinal effects of income inequality on trust in US states 1973-2012. Social Science Research. 纵向效应较弱，且对时间控制敏感。"
+        },
+        "ar": {
+          "name": "Nieuwenhuis inequality trust 2017",
+          "description": "Nieuwenhuis (2017). Less equal, less trusting? Longitudinal effects of income inequality on trust in US states 1973-2012. Social Science Research. الأثر الطولي ضعيف وحساس لضوابط الزمن."
+        }
+      }
     },
     {
       "name": "UN World Population Prospects 2024",
@@ -888,7 +1942,33 @@
       "assigned": [
         "population",
         "waking welfare fraction"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für den Ausgangswert des globalen Wohlergehens",
+          "description": "das Wohlergehen der Menschheit in zeitgewichteten Glückspunkten, die Weltbevölkerung multipliziert mit dem Bruchteil der Wachzeit, den die Menschen als gut erleben"
+        },
+        "it": {
+          "name": "formula del valore di riferimento del benessere globale",
+          "description": "il benessere dell'umanità in punti felicità ponderati nel tempo, la popolazione mondiale moltiplicata per la frazione del tempo di veglia che le persone vivono come buona"
+        },
+        "fr": {
+          "name": "formule du niveau de référence du bien-être mondial",
+          "description": "le bien-être de l'humanité en points de bonheur pondérés par le temps, la population mondiale multipliée par la fraction du temps d'éveil que les gens vivent comme bonne"
+        },
+        "es": {
+          "name": "fórmula de la línea de base del bienestar global",
+          "description": "el bienestar de la humanidad en puntos de felicidad ponderados por el tiempo, la población mundial multiplicada por la fracción del tiempo de vigilia que las personas viven como buena"
+        },
+        "zh": {
+          "name": "全球福祉基准公式",
+          "description": "以时间加权快乐点数表示的人类福祉，即世界人口乘以人们感到美好的清醒时间比例"
+        },
+        "ar": {
+          "name": "صيغة خط الأساس للرفاه العالمي",
+          "description": "رفاه البشرية بنقاط سعادة مرجحة زمنيًا، أي عدد سكان العالم مضروبًا في نسبة وقت اليقظة التي يعيشها الناس على أنها جيدة"
+        }
+      }
     },
     {
       "name": "bad steering loss formula",
@@ -897,7 +1977,33 @@
       "assigned": [
         "global welfare baseline",
         "bad steering fraction"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für den Verlust durch Fehlsteuerung",
+          "description": "das Wohlergehen, das verloren geht, weil Gesellschaften schlecht steuern, der Ausgangswert des globalen Wohlergehens multipliziert mit dem geschätzten Bruchteil, den schlechte Entscheidungen kosten"
+        },
+        "it": {
+          "name": "formula della perdita da cattivo governo",
+          "description": "il benessere perso perché le società si governano male, il valore di riferimento del benessere globale moltiplicato per la frazione stimata che costano le cattive decisioni"
+        },
+        "fr": {
+          "name": "formule de la perte due au mauvais pilotage",
+          "description": "le bien-être perdu parce que les sociétés se pilotent mal, le niveau de référence du bien-être mondial multiplié par la fraction estimée que coûtent les mauvaises décisions"
+        },
+        "es": {
+          "name": "fórmula de la pérdida por mal gobierno",
+          "description": "el bienestar perdido porque las sociedades se gobiernan mal, la línea de base del bienestar global multiplicada por la fracción estimada que cuestan las malas decisiones"
+        },
+        "zh": {
+          "name": "不良治理损失公式",
+          "description": "因社会治理不善而损失的福祉，即全球福祉基准乘以糟糕决策所造成的估计比例"
+        },
+        "ar": {
+          "name": "صيغة خسارة سوء التوجيه",
+          "description": "الرفاه المفقود لأن المجتمعات تُوجَّه بشكل سيئ، أي خط الأساس للرفاه العالمي مضروبًا في النسبة المقدرة التي تكلفها القرارات السيئة"
+        }
+      }
     },
     {
       "name": "chain HTP loss formula",
@@ -909,7 +2015,33 @@
         "complexity share",
         "distrust mediation share",
         "avoidable share"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für den HTP-Verlust der Kette",
+          "description": "der Teil des Verlusts durch Fehlsteuerung, den die Kausalkette von der Komplexität über das Misstrauen zu schlechten Entscheidungen erklärt, der Verlust multipliziert mit dem Anteil jedes Glieds der Kette"
+        },
+        "it": {
+          "name": "formula della perdita HTP della catena",
+          "description": "la parte della perdita da cattivo governo che spiega la catena causale dalla complessità, attraverso la sfiducia, fino alle cattive decisioni, la perdita moltiplicata per la quota di ciascun anello della catena"
+        },
+        "fr": {
+          "name": "formule de la perte HTP de la chaîne",
+          "description": "la part de la perte due au mauvais pilotage qu'explique la chaîne causale allant de la complexité aux mauvaises décisions en passant par la méfiance, la perte multipliée par la quote-part de chaque maillon de la chaîne"
+        },
+        "es": {
+          "name": "fórmula de la pérdida HTP de la cadena",
+          "description": "la parte de la pérdida por mal gobierno que explica la cadena causal desde la complejidad, pasando por la desconfianza, hasta las malas decisiones, la pérdida multiplicada por la cuota de cada eslabón de la cadena"
+        },
+        "zh": {
+          "name": "链 HTP 损失公式",
+          "description": "不良治理损失中可由从复杂性经不信任到糟糕决策的因果链解释的部分，即该损失乘以链中每个环节的份额"
+        },
+        "ar": {
+          "name": "صيغة خسارة HTP للسلسلة",
+          "description": "جزء خسارة سوء التوجيه الذي تفسره السلسلة السببية من التعقيد مرورًا بانعدام الثقة وصولًا إلى القرارات السيئة، أي الخسارة مضروبة في حصة كل حلقة من حلقات السلسلة"
+        }
+      }
     }
   ],
   "calc-validation": [
@@ -1098,23 +2230,127 @@
     {
       "name": "Title theses",
       "type": "system_title",
-      "description": "page title: the thesis being weighed against its anti-theses"
+      "description": "page title: the thesis being weighed against its anti-theses",
+      "translations": {
+        "de": {
+          "name": "Titel Thesen",
+          "description": "Seitentitel: die These, die gegen ihre Antithesen abgewogen wird"
+        },
+        "it": {
+          "name": "titolo tesi",
+          "description": "titolo della pagina: la tesi soppesata rispetto alle sue antitesi"
+        },
+        "fr": {
+          "name": "titre thèses",
+          "description": "titre de la page : la thèse mise en balance avec ses antithèses"
+        },
+        "es": {
+          "name": "título tesis",
+          "description": "título de la página: la tesis sopesada frente a sus antítesis"
+        },
+        "zh": {
+          "name": "论点标题",
+          "description": "页面标题：与其反论点相权衡的论点"
+        },
+        "ar": {
+          "name": "عنوان الأطروحات",
+          "description": "عنوان الصفحة: الأطروحة التي تُوازَن مع أطروحاتها المضادة"
+        }
+      }
     },
     {
       "name": "table theses probability and anti theses probability",
       "type": "system_table",
       "description": "one row per competing cause of the trust decline: attributed share, causal direction, strength, evidence grade, source; the thesis channel (complexity) is the last row. Renders the 'Causal direction and evidence grade per channel' table of the markdown. The rows are the children of the row phrase: complexity share, incompetence share, economic share, media share and polarisation share.",
-      "row": "share"
+      "row": "share",
+      "translations": {
+        "de": {
+          "name": "Tabelle Wahrscheinlichkeit der Thesen und Antithesen",
+          "description": "eine Zeile je konkurrierender Ursache des Vertrauensrückgangs: zugeschriebener Anteil, kausale Richtung, Stärke, Evidenzgrad, Quelle; der Thesenkanal (Komplexität) ist die letzte Zeile. Stellt die Tabelle „Causal direction and evidence grade per channel“ des Markdowns dar. Die Zeilen sind die Kinder der Zeilenphrase: Komplexitätsanteil, Inkompetenzanteil, wirtschaftlicher Anteil, Medienanteil und Polarisierungsanteil."
+        },
+        "it": {
+          "name": "tabella probabilità delle tesi e delle antitesi",
+          "description": "una riga per ogni causa concorrente del calo della fiducia: quota attribuita, direzione causale, intensità, grado di evidenza, fonte; il canale della tesi (complessità) è l'ultima riga. Rappresenta la tabella «Causal direction and evidence grade per channel» del markdown. Le righe sono i figli della frase di riga: quota della complessità, quota dell'incompetenza, quota economica, quota dei media e quota della polarizzazione politica."
+        },
+        "fr": {
+          "name": "tableau probabilité des thèses et des antithèses",
+          "description": "une ligne par cause concurrente de la baisse de la confiance : quote-part attribuée, direction causale, intensité, niveau de preuve, source ; le canal de la thèse (complexité) est la dernière ligne. Affiche le tableau « Causal direction and evidence grade per channel » du markdown. Les lignes sont les enfants de la phrase de ligne : quote-part de la complexité, quote-part de l'incompétence, quote-part économique, quote-part des médias et quote-part de la polarisation."
+        },
+        "es": {
+          "name": "tabla probabilidad de las tesis y de las antítesis",
+          "description": "una fila por cada causa concurrente del descenso de la confianza: cuota atribuida, dirección causal, intensidad, grado de evidencia, fuente; el canal de la tesis (complejidad) es la última fila. Representa la tabla «Causal direction and evidence grade per channel» del markdown. Las filas son los hijos de la frase de fila: cuota de la complejidad, cuota de la incompetencia, cuota económica, cuota de los medios y cuota de la polarización política."
+        },
+        "zh": {
+          "name": "论点概率与反论点概率表",
+          "description": "信任下降的每个竞争成因各占一行：归因份额、因果方向、强度、证据等级、来源；论点渠道（复杂性）为最后一行。呈现 markdown 中的“Causal direction and evidence grade per channel”表。各行是行短语的子项：复杂性份额、无能份额、经济份额、媒体份额和政治极化份额。"
+        },
+        "ar": {
+          "name": "جدول احتمال الأطروحات والأطروحات المضادة",
+          "description": "صف واحد لكل سبب منافس لتراجع الثقة: الحصة المنسوبة، والاتجاه السببي، والقوة، ودرجة الأدلة، والمصدر؛ وقناة الأطروحة (التعقيد) هي الصف الأخير. يعرض جدول «Causal direction and evidence grade per channel» في markdown. الصفوف هي أبناء عبارة الصف: حصة التعقيد، وحصة عدم الكفاءة، والحصة الاقتصادية، وحصة وسائل الإعلام، وحصة الاستقطاب السياسي."
+        }
+      }
     },
     {
       "name": "table chain links and result",
       "type": "system_table",
-      "description": "one row per multiplicative chain link with low/centre/high columns; last row is the chain result. Renders the 'Chain links and result' table of the markdown. The rows are bad steering loss, complexity share, distrust mediation share, avoidable share and chain HTP loss, which have no common parent phrase, so they cannot be named by a single row phrase."
+      "description": "one row per multiplicative chain link with low/centre/high columns; last row is the chain result. Renders the 'Chain links and result' table of the markdown. The rows are bad steering loss, complexity share, distrust mediation share, avoidable share and chain HTP loss, which have no common parent phrase, so they cannot be named by a single row phrase.",
+      "translations": {
+        "de": {
+          "name": "Tabelle Kettenglieder und Ergebnis",
+          "description": "eine Zeile je multiplikativem Kettenglied mit den Spalten niedrig/Mitte/hoch; die letzte Zeile ist das Ergebnis der Kette. Stellt die Tabelle „Chain links and result“ des Markdowns dar. Die Zeilen sind Verlust durch Fehlsteuerung, Komplexitätsanteil, Mediationsanteil des Misstrauens, vermeidbarer Anteil und HTP-Verlust der Kette, die keine gemeinsame Elternphrase haben und daher nicht durch eine einzige Zeilenphrase benannt werden können."
+        },
+        "it": {
+          "name": "tabella anelli della catena e risultato",
+          "description": "una riga per ogni anello moltiplicativo della catena con le colonne basso/centro/alto; l'ultima riga è il risultato della catena. Rappresenta la tabella «Chain links and result» del markdown. Le righe sono perdita da cattivo governo, quota della complessità, quota di mediazione della sfiducia, quota evitabile e perdita HTP della catena, che non hanno una frase genitore comune e quindi non possono essere indicate da un'unica frase di riga."
+        },
+        "fr": {
+          "name": "tableau maillons de la chaîne et résultat",
+          "description": "une ligne par maillon multiplicatif de la chaîne avec les colonnes faible/centre/élevé ; la dernière ligne est le résultat de la chaîne. Affiche le tableau « Chain links and result » du markdown. Les lignes sont perte due au mauvais pilotage, quote-part de la complexité, quote-part de médiation par la méfiance, quote-part évitable et perte HTP de la chaîne, qui n'ont pas de phrase parente commune et ne peuvent donc pas être désignées par une seule phrase de ligne."
+        },
+        "es": {
+          "name": "tabla eslabones de la cadena y resultado",
+          "description": "una fila por cada eslabón multiplicativo de la cadena con las columnas bajo/centro/alto; la última fila es el resultado de la cadena. Representa la tabla «Chain links and result» del markdown. Las filas son pérdida por mal gobierno, cuota de la complejidad, cuota de mediación de la desconfianza, cuota evitable y pérdida HTP de la cadena, que no tienen una frase padre común, por lo que no se pueden nombrar con una sola frase de fila."
+        },
+        "zh": {
+          "name": "链环与结果表",
+          "description": "每个乘法链环占一行，含低/中心/高三列；最后一行是链的结果。呈现 markdown 中的“Chain links and result”表。各行是不良治理损失、复杂性份额、不信任中介份额、可避免份额和链 HTP 损失，它们没有共同的父短语，因此无法用单个行短语命名。"
+        },
+        "ar": {
+          "name": "جدول حلقات السلسلة والنتيجة",
+          "description": "صف واحد لكل حلقة ضربية في السلسلة مع أعمدة منخفض/مركز/مرتفع؛ والصف الأخير هو نتيجة السلسلة. يعرض جدول «Chain links and result» في markdown. الصفوف هي خسارة سوء التوجيه، وحصة التعقيد، وحصة وساطة انعدام الثقة، وحصة قابلة للتجنب، وخسارة HTP للسلسلة، وليس لها عبارة أصل مشتركة، لذا لا يمكن تسميتها بعبارة صف واحدة."
+        }
+      }
     },
     {
       "name": "table sensitivity of the sign determining assumption",
       "type": "system_table",
-      "description": "one column per scenario variant of the sign-determining link s_komplex: base (centre), evidence-adjusted and strong; one row per chain link that a variant changes. Renders the 'Sensitivity' table of the markdown with the variants as the columns. The rows are complexity share, avoidable share and chain HTP loss, which have no common parent phrase, so they cannot be named by a single row phrase."
+      "description": "one column per scenario variant of the sign-determining link s_komplex: base (centre), evidence-adjusted and strong; one row per chain link that a variant changes. Renders the 'Sensitivity' table of the markdown with the variants as the columns. The rows are complexity share, avoidable share and chain HTP loss, which have no common parent phrase, so they cannot be named by a single row phrase.",
+      "translations": {
+        "de": {
+          "name": "Tabelle Sensitivität der vorzeichenbestimmenden Annahme",
+          "description": "eine Spalte je Szenariovariante des vorzeichenbestimmenden Glieds s_komplex: Basis (Mitte), evidenzbereinigt und stark; eine Zeile je Kettenglied, das eine Variante ändert. Stellt die Tabelle „Sensitivity“ des Markdowns mit den Varianten als Spalten dar. Die Zeilen sind Komplexitätsanteil, vermeidbarer Anteil und HTP-Verlust der Kette, die keine gemeinsame Elternphrase haben und daher nicht durch eine einzige Zeilenphrase benannt werden können."
+        },
+        "it": {
+          "name": "tabella sensibilità dell'ipotesi che determina il segno",
+          "description": "una colonna per ogni variante di scenario dell'anello s_komplex che determina il segno: base (centro), corretta in base all'evidenza e forte; una riga per ogni anello della catena che una variante modifica. Rappresenta la tabella «Sensitivity» del markdown con le varianti come colonne. Le righe sono quota della complessità, quota evitabile e perdita HTP della catena, che non hanno una frase genitore comune e quindi non possono essere indicate da un'unica frase di riga."
+        },
+        "fr": {
+          "name": "tableau sensibilité de l'hypothèse déterminant le signe",
+          "description": "une colonne par variante de scénario du maillon s_komplex déterminant le signe : base (centre), ajustée selon les données probantes et forte ; une ligne par maillon de la chaîne qu'une variante modifie. Affiche le tableau « Sensitivity » du markdown avec les variantes comme colonnes. Les lignes sont quote-part de la complexité, quote-part évitable et perte HTP de la chaîne, qui n'ont pas de phrase parente commune et ne peuvent donc pas être désignées par une seule phrase de ligne."
+        },
+        "es": {
+          "name": "tabla sensibilidad del supuesto que determina el signo",
+          "description": "una columna por cada variante de escenario del eslabón s_komplex que determina el signo: base (centro), ajustada por la evidencia y fuerte; una fila por cada eslabón de la cadena que una variante modifica. Representa la tabla «Sensitivity» del markdown con las variantes como columnas. Las filas son cuota de la complejidad, cuota evitable y pérdida HTP de la cadena, que no tienen una frase padre común, por lo que no se pueden nombrar con una sola frase de fila."
+        },
+        "zh": {
+          "name": "决定符号的假设的敏感性表",
+          "description": "决定符号的链环 s_komplex 的每个情景变体占一列：基准（中心）、按证据调整和强；每个被某一变体改变的链环占一行。以变体为列呈现 markdown 中的“Sensitivity”表。各行是复杂性份额、可避免份额和链 HTP 损失，它们没有共同的父短语，因此无法用单个行短语命名。"
+        },
+        "ar": {
+          "name": "جدول حساسية الافتراض المحدِّد للإشارة",
+          "description": "عمود واحد لكل متغير سيناريو للحلقة المحدِّدة للإشارة s_komplex: الأساس (المركز)، والمعدَّل وفق الأدلة، والقوي؛ وصف واحد لكل حلقة في السلسلة يغيّرها متغير ما. يعرض جدول «Sensitivity» في markdown مع المتغيرات بوصفها أعمدة. الصفوف هي حصة التعقيد، وحصة قابلة للتجنب، وخسارة HTP للسلسلة، وليس لها عبارة أصل مشتركة، لذا لا يمكن تسميتها بعبارة صف واحدة."
+        }
+      }
     }
   ],
   "views": [
@@ -1140,7 +2376,33 @@
           "name": "table sensitivity of the sign determining assumption",
           "position_type": "combine"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Thesen/Antithesen",
+          "description": "Übersicht über die Wahrscheinlichkeit einer These mit den Antithesen"
+        },
+        "it": {
+          "name": "tesi/antitesi",
+          "description": "panoramica della probabilità di una tesi con le antitesi"
+        },
+        "fr": {
+          "name": "thèses/antithèses",
+          "description": "aperçu de la probabilité d'une thèse avec les antithèses"
+        },
+        "es": {
+          "name": "tesis/antítesis",
+          "description": "resumen de la probabilidad de una tesis con las antítesis"
+        },
+        "zh": {
+          "name": "论点/反论点",
+          "description": "论点及其反论点的概率概览"
+        },
+        "ar": {
+          "name": "أطروحات/أطروحات مضادة",
+          "description": "نظرة عامة على احتمال أطروحة مع الأطروحات المضادة"
+        }
+      }
     }
   ],
   "view-validation": [

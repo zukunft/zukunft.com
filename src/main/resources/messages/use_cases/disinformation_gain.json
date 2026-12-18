@@ -342,7 +342,33 @@
       "description": "the gain of the platform regulation: the part of the potential loss of disinformation that the democratically legitimised rules against disinformation on internet platforms avoid; the base phrase of the gain calculator with its lists and texts",
       "from": "gain",
       "verb": "of",
-      "to": "platform regulation"
+      "to": "platform regulation",
+      "translations": {
+        "de": {
+          "name": "Gewinn durch Plattformregulierung bei Desinformation",
+          "description": "der Gewinn der Plattformregulierung: der Teil des potenziellen Verlusts durch Desinformation, den die demokratisch legitimierten Regeln gegen Desinformation auf Internetplattformen vermeiden; die Basisphrase des Gewinnrechners mit seinen Listen und Texten"
+        },
+        "it": {
+          "name": "guadagno da regolamentazione delle piattaforme per disinformazione",
+          "description": "il guadagno della regolamentazione delle piattaforme: la parte della perdita potenziale dovuta alla disinformazione che le regole democraticamente legittimate contro la disinformazione sulle piattaforme internet evitano; la frase di base del calcolatore del guadagno con i suoi elenchi e testi"
+        },
+        "fr": {
+          "name": "gain par régulation des plateformes pour désinformation",
+          "description": "le gain de la régulation des plateformes : la partie de la perte potentielle due à la désinformation que les règles démocratiquement légitimées contre la désinformation sur les plateformes internet évitent ; la phrase de base du calculateur de gain avec ses listes et ses textes"
+        },
+        "es": {
+          "name": "ganancia por regulación de plataformas para desinformación",
+          "description": "la ganancia de la regulación de plataformas: la parte de la pérdida potencial por desinformación que evitan las normas democráticamente legitimadas contra la desinformación en las plataformas de internet; la frase base de la calculadora de ganancia con sus listas y textos"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益",
+          "description": "平台监管的增益：针对互联网平台上虚假信息的民主合法规则所避免的那部分虚假信息潜在损失；增益计算器的基础短语，带有其列表和文本"
+        },
+        "ar": {
+          "name": "كسب تنظيم المنصات في تضليل إعلامي",
+          "description": "كسب تنظيم المنصات: الجزء من الخسارة المحتملة الناجمة عن التضليل الإعلامي الذي تتجنبه القواعد ذات الشرعية الديمقراطية لمكافحة التضليل الإعلامي على المنصات الإلكترونية؛ العبارة الأساسية لحاسبة الكسب مع قوائمها ونصوصها"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation 2026",
@@ -350,531 +376,2421 @@
       "from": "platform regulation gain for disinformation",
       "verb": "kind of",
       "to": "example",
-      "view": "Calculator"
+      "view": "Calculator",
+      "translations": {
+        "de": {
+          "name": "Gewinn durch Plattformregulierung bei Desinformation 2026",
+          "description": "die Seitenphrase des Gewinnrechners der Lösung Plattformregulierung der Zeile Desinformation der Startseite, die die Listen und die Texte der Seite über „Gewinn durch Plattformregulierung bei Desinformation“ findet"
+        },
+        "it": {
+          "name": "guadagno da regolamentazione delle piattaforme per disinformazione 2026",
+          "description": "la frase della pagina del calcolatore del guadagno della soluzione regolamentazione delle piattaforme della riga disinformazione della pagina iniziale, che trova gli elenchi e i testi della pagina tramite «guadagno da regolamentazione delle piattaforme per disinformazione»"
+        },
+        "fr": {
+          "name": "gain par régulation des plateformes pour désinformation 2026",
+          "description": "la phrase de page du calculateur de gain de la solution régulation des plateformes de la ligne désinformation de la page d'accueil, qui trouve les listes et les textes de la page par « gain par régulation des plateformes pour désinformation »"
+        },
+        "es": {
+          "name": "ganancia por regulación de plataformas para desinformación 2026",
+          "description": "la frase de página de la calculadora de ganancia de la solución regulación de plataformas de la fila desinformación de la página de inicio, que encuentra las listas y los textos de la página a través de «ganancia por regulación de plataformas para desinformación»"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益 2026",
+          "description": "首页虚假信息一行的解决方案平台监管的增益计算器的页面短语，它通过“平台监管对虚假信息的增益”查找页面的列表和文本"
+        },
+        "ar": {
+          "name": "كسب تنظيم المنصات في تضليل إعلامي 2026",
+          "description": "عبارة صفحة حاسبة الكسب لحل تنظيم المنصات في صف التضليل الإعلامي في الصفحة الرئيسية، التي تجد قوائم الصفحة ونصوصها عبر «كسب تنظيم المنصات في تضليل إعلامي»"
+        }
+      }
     },
     {
       "name": "disinformation gain calculator",
       "description": "the gain calculator makes the disinformation row of the start page more precise by the gain of its solution platform regulation",
       "from": "platform regulation gain for disinformation 2026",
       "verb": "refines",
-      "to": "disinformation"
+      "to": "disinformation",
+      "translations": {
+        "de": {
+          "name": "Rechner für den Gewinn bei Desinformation",
+          "description": "der Gewinnrechner präzisiert die Zeile Desinformation der Startseite durch den Gewinn ihrer Lösung Plattformregulierung"
+        },
+        "it": {
+          "name": "calcolatore del guadagno per disinformazione",
+          "description": "il calcolatore del guadagno precisa la riga disinformazione della pagina iniziale con il guadagno della sua soluzione regolamentazione delle piattaforme"
+        },
+        "fr": {
+          "name": "calculateur du gain pour désinformation",
+          "description": "le calculateur de gain précise la ligne désinformation de la page d'accueil par le gain de sa solution régulation des plateformes"
+        },
+        "es": {
+          "name": "calculadora de la ganancia para desinformación",
+          "description": "la calculadora de ganancia precisa la fila desinformación de la página de inicio mediante la ganancia de su solución regulación de plataformas"
+        },
+        "zh": {
+          "name": "虚假信息增益计算器",
+          "description": "增益计算器通过其解决方案平台监管的增益使首页虚假信息一行更为精确"
+        },
+        "ar": {
+          "name": "حاسبة الكسب في تضليل إعلامي",
+          "description": "تجعل حاسبة الكسب صف التضليل الإعلامي في الصفحة الرئيسية أكثر دقة من خلال كسب حله تنظيم المنصات"
+        }
+      }
     },
     {
       "name": "disinformation gain calculator measure",
       "description": "the gain calculator explains the potential gain of the disinformation row of the start page and not its potential loss",
       "from": "platform regulation gain for disinformation 2026",
       "verb": "refines",
-      "to": "potential gain"
+      "to": "potential gain",
+      "translations": {
+        "de": {
+          "name": "Messgröße des Rechners für den Gewinn bei Desinformation",
+          "description": "der Gewinnrechner erklärt den potenziellen Gewinn der Zeile Desinformation der Startseite und nicht ihren potenziellen Verlust"
+        },
+        "it": {
+          "name": "grandezza del calcolatore del guadagno per disinformazione",
+          "description": "il calcolatore del guadagno spiega il guadagno potenziale della riga disinformazione della pagina iniziale e non la sua perdita potenziale"
+        },
+        "fr": {
+          "name": "grandeur du calculateur du gain pour désinformation",
+          "description": "le calculateur de gain explique le gain potentiel de la ligne désinformation de la page d'accueil et non sa perte potentielle"
+        },
+        "es": {
+          "name": "magnitud de la calculadora de la ganancia para desinformación",
+          "description": "la calculadora de ganancia explica la ganancia potencial de la fila desinformación de la página de inicio y no su pérdida potencial"
+        },
+        "zh": {
+          "name": "虚假信息增益计算器度量",
+          "description": "增益计算器解释首页虚假信息一行的潜在增益，而不是其潜在损失"
+        },
+        "ar": {
+          "name": "مقياس حاسبة الكسب في تضليل إعلامي",
+          "description": "تشرح حاسبة الكسب الكسب المحتمل لصف التضليل الإعلامي في الصفحة الرئيسية وليس خسارته المحتملة"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation reach",
       "description": "the share of the loss of disinformation that spreads over the platforms that the rules cover, the social networks, video platforms, search engines and aggregators, and not over television, private messages or talk",
       "from": "reach",
       "verb": "of",
-      "to": "platform regulation gain for disinformation"
+      "to": "platform regulation gain for disinformation",
+      "translations": {
+        "de": {
+          "name": "Reichweite des Gewinns durch Plattformregulierung bei Desinformation",
+          "description": "der Anteil des Verlusts durch Desinformation, der sich über die Plattformen verbreitet, die die Regeln erfassen, die sozialen Netzwerke, Videoplattformen, Suchmaschinen und Aggregatoren, und nicht über Fernsehen, private Nachrichten oder Gespräche"
+        },
+        "it": {
+          "name": "copertura del guadagno da regolamentazione delle piattaforme per disinformazione",
+          "description": "la quota della perdita dovuta alla disinformazione che si diffonde attraverso le piattaforme coperte dalle regole, i social network, le piattaforme video, i motori di ricerca e gli aggregatori, e non attraverso la televisione, i messaggi privati o le conversazioni"
+        },
+        "fr": {
+          "name": "portée du gain par régulation des plateformes pour désinformation",
+          "description": "la part de la perte due à la désinformation qui se propage par les plateformes couvertes par les règles, les réseaux sociaux, les plateformes vidéo, les moteurs de recherche et les agrégateurs, et non par la télévision, les messages privés ou les conversations"
+        },
+        "es": {
+          "name": "alcance de la ganancia por regulación de plataformas para desinformación",
+          "description": "la parte de la pérdida por desinformación que se propaga por las plataformas que cubren las normas, las redes sociales, las plataformas de vídeo, los motores de búsqueda y los agregadores, y no por la televisión, los mensajes privados o las conversaciones"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益覆盖面",
+          "description": "经由规则所覆盖的平台（社交网络、视频平台、搜索引擎和聚合平台）而非电视、私人消息或交谈传播的虚假信息损失份额"
+        },
+        "ar": {
+          "name": "مدى الوصول لكسب تنظيم المنصات في تضليل إعلامي",
+          "description": "حصة الخسارة الناجمة عن التضليل الإعلامي التي تنتشر عبر المنصات التي تشملها القواعد، أي الشبكات الاجتماعية ومنصات الفيديو ومحركات البحث والمجمِّعات، وليس عبر التلفزيون أو الرسائل الخاصة أو الأحاديث"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation effect",
       "description": "the share of the disinformation on the covered platforms that the enforced rules remove or keep from spreading",
       "from": "effect",
       "verb": "of",
-      "to": "platform regulation gain for disinformation"
+      "to": "platform regulation gain for disinformation",
+      "translations": {
+        "de": {
+          "name": "Effekt des Gewinns durch Plattformregulierung bei Desinformation",
+          "description": "der Anteil der Desinformation auf den erfassten Plattformen, den die durchgesetzten Regeln entfernen oder an der Verbreitung hindern"
+        },
+        "it": {
+          "name": "effetto del guadagno da regolamentazione delle piattaforme per disinformazione",
+          "description": "la quota della disinformazione sulle piattaforme coperte che le regole applicate rimuovono o di cui impediscono la diffusione"
+        },
+        "fr": {
+          "name": "effet du gain par régulation des plateformes pour désinformation",
+          "description": "la part de la désinformation sur les plateformes couvertes que les règles appliquées suppriment ou empêchent de se propager"
+        },
+        "es": {
+          "name": "efecto de la ganancia por regulación de plataformas para desinformación",
+          "description": "la parte de la desinformación en las plataformas cubiertas que las normas aplicadas eliminan o impiden que se propague"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益效应",
+          "description": "强制执行的规则在所覆盖平台上清除或阻止其传播的虚假信息份额"
+        },
+        "ar": {
+          "name": "الأثر لكسب تنظيم المنصات في تضليل إعلامي",
+          "description": "حصة التضليل الإعلامي على المنصات المشمولة التي تزيلها القواعد المطبَّقة أو تمنع انتشارها"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation fulfillment probability",
       "description": "the probability that democratically legitimised platform rules are in place and enforced for the internet users of the whole world",
       "from": "fulfillment probability",
       "verb": "of",
-      "to": "platform regulation gain for disinformation"
+      "to": "platform regulation gain for disinformation",
+      "translations": {
+        "de": {
+          "name": "Erfüllungswahrscheinlichkeit des Gewinns durch Plattformregulierung bei Desinformation",
+          "description": "die Wahrscheinlichkeit, dass demokratisch legitimierte Plattformregeln für die Internetnutzer der ganzen Welt gelten und durchgesetzt werden"
+        },
+        "it": {
+          "name": "probabilità di realizzazione del guadagno da regolamentazione delle piattaforme per disinformazione",
+          "description": "la probabilità che regole democraticamente legittimate per le piattaforme siano in vigore e applicate per gli utenti di internet di tutto il mondo"
+        },
+        "fr": {
+          "name": "probabilité de réalisation du gain par régulation des plateformes pour désinformation",
+          "description": "la probabilité que des règles démocratiquement légitimées pour les plateformes soient en place et appliquées pour les internautes du monde entier"
+        },
+        "es": {
+          "name": "probabilidad de realización de la ganancia por regulación de plataformas para desinformación",
+          "description": "la probabilidad de que normas democráticamente legitimadas para las plataformas estén implantadas y se apliquen para los usuarios de internet de todo el mundo"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益实现概率",
+          "description": "民主合法的平台规则在全世界范围内为互联网用户实施并得到执行的概率"
+        },
+        "ar": {
+          "name": "احتمال التحقيق لكسب تنظيم المنصات في تضليل إعلامي",
+          "description": "احتمال أن تكون قواعد المنصات ذات الشرعية الديمقراطية مطبَّقة ومنفَّذة لمستخدمي الإنترنت في العالم كله"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation reduction potential",
       "description": "the share of the potential loss of disinformation that the platform regulation avoids once it is in place everywhere: the reach times the effect",
       "from": "reduction potential",
       "verb": "of",
-      "to": "platform regulation gain for disinformation"
+      "to": "platform regulation gain for disinformation",
+      "translations": {
+        "de": {
+          "name": "Reduktionspotenzial des Gewinns durch Plattformregulierung bei Desinformation",
+          "description": "der Anteil des potenziellen Verlusts durch Desinformation, den die Plattformregulierung vermeidet, sobald sie überall eingeführt ist: die Reichweite mal der Effekt"
+        },
+        "it": {
+          "name": "potenziale di riduzione del guadagno da regolamentazione delle piattaforme per disinformazione",
+          "description": "la quota della perdita potenziale dovuta alla disinformazione che la regolamentazione delle piattaforme evita una volta in vigore ovunque: la copertura moltiplicata per l'effetto"
+        },
+        "fr": {
+          "name": "potentiel de réduction du gain par régulation des plateformes pour désinformation",
+          "description": "la part de la perte potentielle due à la désinformation que la régulation des plateformes évite une fois qu'elle est en place partout : la portée multipliée par l'effet"
+        },
+        "es": {
+          "name": "potencial de reducción de la ganancia por regulación de plataformas para desinformación",
+          "description": "la parte de la pérdida potencial por desinformación que evita la regulación de plataformas una vez implantada en todas partes: el alcance multiplicado por el efecto"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益削减潜力",
+          "description": "平台监管在各地实施后所避免的虚假信息潜在损失的份额：覆盖面乘以效应"
+        },
+        "ar": {
+          "name": "إمكانية التخفيض لكسب تنظيم المنصات في تضليل إعلامي",
+          "description": "حصة الخسارة المحتملة الناجمة عن التضليل الإعلامي التي يتجنبها تنظيم المنصات بعد تطبيقه في كل مكان: مدى الوصول مضروبًا في الأثر"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation loss reduction",
       "description": "the share of the potential loss of disinformation that the platform regulation avoids: the reduction potential times the fulfillment probability",
       "from": "loss reduction",
       "verb": "of",
-      "to": "platform regulation gain for disinformation"
+      "to": "platform regulation gain for disinformation",
+      "translations": {
+        "de": {
+          "name": "Verlustreduktion des Gewinns durch Plattformregulierung bei Desinformation",
+          "description": "der Anteil des potenziellen Verlusts durch Desinformation, den die Plattformregulierung vermeidet: das Reduktionspotenzial mal die Erfüllungswahrscheinlichkeit"
+        },
+        "it": {
+          "name": "riduzione della perdita del guadagno da regolamentazione delle piattaforme per disinformazione",
+          "description": "la quota della perdita potenziale dovuta alla disinformazione che la regolamentazione delle piattaforme evita: il potenziale di riduzione moltiplicato per la probabilità di realizzazione"
+        },
+        "fr": {
+          "name": "réduction de la perte du gain par régulation des plateformes pour désinformation",
+          "description": "la part de la perte potentielle due à la désinformation que la régulation des plateformes évite : le potentiel de réduction multiplié par la probabilité de réalisation"
+        },
+        "es": {
+          "name": "reducción de la pérdida de la ganancia por regulación de plataformas para desinformación",
+          "description": "la parte de la pérdida potencial por desinformación que evita la regulación de plataformas: el potencial de reducción multiplicado por la probabilidad de realización"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益损失削减",
+          "description": "平台监管所避免的虚假信息潜在损失的份额：削减潜力乘以实现概率"
+        },
+        "ar": {
+          "name": "تخفيض الخسارة لكسب تنظيم المنصات في تضليل إعلامي",
+          "description": "حصة الخسارة المحتملة الناجمة عن التضليل الإعلامي التي يتجنبها تنظيم المنصات: إمكانية التخفيض مضروبة في احتمال التحقيق"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation potential loss",
       "description": "the potential loss of disinformation per year of the start page table, the loss that the platform regulation reduces",
       "from": "potential loss",
       "verb": "of",
-      "to": "platform regulation gain for disinformation"
+      "to": "platform regulation gain for disinformation",
+      "translations": {
+        "de": {
+          "name": "potenzieller Verlust des Gewinns durch Plattformregulierung bei Desinformation",
+          "description": "der potenzielle Verlust durch Desinformation pro Jahr aus der Tabelle der Startseite, der Verlust, den die Plattformregulierung verringert"
+        },
+        "it": {
+          "name": "perdita potenziale del guadagno da regolamentazione delle piattaforme per disinformazione",
+          "description": "la perdita potenziale dovuta alla disinformazione all'anno della tabella della pagina iniziale, la perdita che la regolamentazione delle piattaforme riduce"
+        },
+        "fr": {
+          "name": "perte potentielle du gain par régulation des plateformes pour désinformation",
+          "description": "la perte potentielle due à la désinformation par an du tableau de la page d'accueil, la perte que la régulation des plateformes réduit"
+        },
+        "es": {
+          "name": "pérdida potencial de la ganancia por regulación de plataformas para desinformación",
+          "description": "la pérdida potencial por desinformación al año de la tabla de la página de inicio, la pérdida que reduce la regulación de plataformas"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益潜在损失",
+          "description": "首页表格中虚假信息每年的潜在损失，即平台监管所减少的损失"
+        },
+        "ar": {
+          "name": "الخسارة المحتملة لكسب تنظيم المنصات في تضليل إعلامي",
+          "description": "الخسارة المحتملة الناجمة عن التضليل الإعلامي سنويًا في جدول الصفحة الرئيسية، وهي الخسارة التي يخفضها تنظيم المنصات"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation potential gain",
       "description": "the potential gain of the platform regulation per year: the potential loss of disinformation times the loss reduction",
       "from": "potential gain",
       "verb": "of",
-      "to": "platform regulation gain for disinformation"
+      "to": "platform regulation gain for disinformation",
+      "translations": {
+        "de": {
+          "name": "potenzieller Gewinn des Gewinns durch Plattformregulierung bei Desinformation",
+          "description": "der potenzielle Gewinn der Plattformregulierung pro Jahr: der potenzielle Verlust durch Desinformation mal die Verlustreduktion"
+        },
+        "it": {
+          "name": "guadagno potenziale del guadagno da regolamentazione delle piattaforme per disinformazione",
+          "description": "il guadagno potenziale della regolamentazione delle piattaforme all'anno: la perdita potenziale dovuta alla disinformazione moltiplicata per la riduzione della perdita"
+        },
+        "fr": {
+          "name": "gain potentiel du gain par régulation des plateformes pour désinformation",
+          "description": "le gain potentiel de la régulation des plateformes par an : la perte potentielle due à la désinformation multipliée par la réduction de la perte"
+        },
+        "es": {
+          "name": "ganancia potencial de la ganancia por regulación de plataformas para desinformación",
+          "description": "la ganancia potencial de la regulación de plataformas al año: la pérdida potencial por desinformación multiplicada por la reducción de la pérdida"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益潜在增益",
+          "description": "平台监管每年的潜在增益：虚假信息的潜在损失乘以损失削减"
+        },
+        "ar": {
+          "name": "الكسب المحتمل لكسب تنظيم المنصات في تضليل إعلامي",
+          "description": "الكسب المحتمل لتنظيم المنصات سنويًا: الخسارة المحتملة الناجمة عن التضليل الإعلامي مضروبة في تخفيض الخسارة"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation field reach",
       "from": "platform regulation gain for disinformation reach",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Reichweite des Gewinns durch Plattformregulierung bei Desinformation"
+        },
+        "it": {
+          "name": "campo copertura del guadagno da regolamentazione delle piattaforme per disinformazione"
+        },
+        "fr": {
+          "name": "champ portée du gain par régulation des plateformes pour désinformation"
+        },
+        "es": {
+          "name": "campo alcance de la ganancia por regulación de plataformas para desinformación"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益覆盖面字段"
+        },
+        "ar": {
+          "name": "حقل مدى الوصول لكسب تنظيم المنصات في تضليل إعلامي"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation field effect",
       "from": "platform regulation gain for disinformation effect",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Effekt des Gewinns durch Plattformregulierung bei Desinformation"
+        },
+        "it": {
+          "name": "campo effetto del guadagno da regolamentazione delle piattaforme per disinformazione"
+        },
+        "fr": {
+          "name": "champ effet du gain par régulation des plateformes pour désinformation"
+        },
+        "es": {
+          "name": "campo efecto de la ganancia por regulación de plataformas para desinformación"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益效应字段"
+        },
+        "ar": {
+          "name": "حقل الأثر لكسب تنظيم المنصات في تضليل إعلامي"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation field fulfillment probability",
       "from": "platform regulation gain for disinformation fulfillment probability",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Erfüllungswahrscheinlichkeit des Gewinns durch Plattformregulierung bei Desinformation"
+        },
+        "it": {
+          "name": "campo probabilità di realizzazione del guadagno da regolamentazione delle piattaforme per disinformazione"
+        },
+        "fr": {
+          "name": "champ probabilité de réalisation du gain par régulation des plateformes pour désinformation"
+        },
+        "es": {
+          "name": "campo probabilidad de realización de la ganancia por regulación de plataformas para desinformación"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益实现概率字段"
+        },
+        "ar": {
+          "name": "حقل احتمال التحقيق لكسب تنظيم المنصات في تضليل إعلامي"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation field potential loss",
       "from": "platform regulation gain for disinformation potential loss",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld potenzieller Verlust des Gewinns durch Plattformregulierung bei Desinformation"
+        },
+        "it": {
+          "name": "campo perdita potenziale del guadagno da regolamentazione delle piattaforme per disinformazione"
+        },
+        "fr": {
+          "name": "champ perte potentielle du gain par régulation des plateformes pour désinformation"
+        },
+        "es": {
+          "name": "campo pérdida potencial de la ganancia por regulación de plataformas para desinformación"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益潜在损失字段"
+        },
+        "ar": {
+          "name": "حقل الخسارة المحتملة لكسب تنظيم المنصات في تضليل إعلامي"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation label",
       "description": "Gain of the platform regulation against disinformation",
       "from": "platform regulation gain for disinformation",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung des Gewinns durch Plattformregulierung bei Desinformation",
+          "description": "Gewinn der Plattformregulierung gegen Desinformation"
+        },
+        "it": {
+          "name": "etichetta del guadagno da regolamentazione delle piattaforme per disinformazione",
+          "description": "Guadagno della regolamentazione delle piattaforme contro la disinformazione"
+        },
+        "fr": {
+          "name": "libellé du gain par régulation des plateformes pour désinformation",
+          "description": "Gain de la régulation des plateformes contre la désinformation"
+        },
+        "es": {
+          "name": "etiqueta de la ganancia por regulación de plataformas para desinformación",
+          "description": "Ganancia de la regulación de plataformas contra la desinformación"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益标签",
+          "description": "平台监管应对虚假信息的增益"
+        },
+        "ar": {
+          "name": "تسمية كسب تنظيم المنصات في تضليل إعلامي",
+          "description": "كسب تنظيم المنصات في مواجهة التضليل الإعلامي"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation hint",
       "description": "How much of the yearly loss of disinformation do democratically legitimised, transparent and justiciable rules for the internet platforms avoid? The gain is the potential loss of disinformation times the loss reduction, and the loss reduction is the reach of the rules times their effect times the probability that they are in place for the whole world. Set the three drivers with the sliders; the default reproduces the gain of the start page.",
       "from": "platform regulation gain for disinformation",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis des Gewinns durch Plattformregulierung bei Desinformation",
+          "description": "Wie viel des jährlichen Verlusts durch Desinformation vermeiden demokratisch legitimierte, transparente und justiziable Regeln für die Internetplattformen? Der Gewinn ist der potenzielle Verlust durch Desinformation mal die Verlustreduktion, und die Verlustreduktion ist die Reichweite der Regeln mal ihr Effekt mal die Wahrscheinlichkeit, dass sie für die ganze Welt gelten. Stellen Sie die drei Treiber mit den Schiebereglern ein; die Voreinstellung gibt den Gewinn der Startseite wieder."
+        },
+        "it": {
+          "name": "suggerimento del guadagno da regolamentazione delle piattaforme per disinformazione",
+          "description": "Quanta parte della perdita annua dovuta alla disinformazione evitano regole democraticamente legittimate, trasparenti e giustiziabili per le piattaforme internet? Il guadagno è la perdita potenziale dovuta alla disinformazione moltiplicata per la riduzione della perdita, e la riduzione della perdita è la copertura delle regole moltiplicata per il loro effetto e per la probabilità che siano in vigore per il mondo intero. Imposti i tre fattori con i cursori; il valore predefinito riproduce il guadagno della pagina iniziale."
+        },
+        "fr": {
+          "name": "indication du gain par régulation des plateformes pour désinformation",
+          "description": "Quelle part de la perte annuelle due à la désinformation des règles démocratiquement légitimées, transparentes et justiciables pour les plateformes internet évitent-elles ? Le gain est la perte potentielle due à la désinformation multipliée par la réduction de la perte, et la réduction de la perte est la portée des règles multipliée par leur effet et par la probabilité qu'elles soient en place pour le monde entier. Réglez les trois facteurs avec les curseurs ; la valeur par défaut reproduit le gain de la page d'accueil."
+        },
+        "es": {
+          "name": "indicación de la ganancia por regulación de plataformas para desinformación",
+          "description": "¿Cuánto de la pérdida anual por desinformación evitan unas normas democráticamente legitimadas, transparentes y justiciables para las plataformas de internet? La ganancia es la pérdida potencial por desinformación multiplicada por la reducción de la pérdida, y la reducción de la pérdida es el alcance de las normas multiplicado por su efecto y por la probabilidad de que estén implantadas para todo el mundo. Ajuste los tres factores con los controles deslizantes; el valor predeterminado reproduce la ganancia de la página de inicio."
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益提示",
+          "description": "民主合法、透明且可诉诸司法的互联网平台规则能避免每年虚假信息损失中的多少？增益是虚假信息的潜在损失乘以损失削减，而损失削减是规则的覆盖面乘以其效应，再乘以这些规则在全世界实施的概率。请用滑块设置这三个驱动因素；默认值再现首页的增益。"
+        },
+        "ar": {
+          "name": "تلميح كسب تنظيم المنصات في تضليل إعلامي",
+          "description": "ما مقدار الخسارة السنوية الناجمة عن التضليل الإعلامي الذي تتجنبه قواعد ذات شرعية ديمقراطية وشفافة وقابلة للتقاضي للمنصات على الإنترنت؟ الكسب هو الخسارة المحتملة الناجمة عن التضليل الإعلامي مضروبة في تخفيض الخسارة، وتخفيض الخسارة هو مدى وصول القواعد مضروبًا في أثرها وفي احتمال تطبيقها في العالم كله. اضبط المحركات الثلاثة باستخدام المنزلقات؛ وتعيد القيمة الافتراضية إنتاج كسب الصفحة الرئيسية."
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation inputs",
       "from": "platform regulation gain for disinformation",
       "verb": "has a",
-      "to": "calculator input"
+      "to": "calculator input",
+      "translations": {
+        "de": {
+          "name": "Eingaben des Gewinns durch Plattformregulierung bei Desinformation"
+        },
+        "it": {
+          "name": "input del guadagno da regolamentazione delle piattaforme per disinformazione"
+        },
+        "fr": {
+          "name": "saisies du gain par régulation des plateformes pour désinformation"
+        },
+        "es": {
+          "name": "entradas de la ganancia por regulación de plataformas para desinformación"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益输入项"
+        },
+        "ar": {
+          "name": "مدخلات كسب تنظيم المنصات في تضليل إعلامي"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation inputs label",
       "description": "Drivers of the loss reduction",
       "from": "platform regulation gain for disinformation inputs",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingaben des Gewinns durch Plattformregulierung bei Desinformation",
+          "description": "Treiber der Verlustreduktion"
+        },
+        "it": {
+          "name": "etichetta degli input del guadagno da regolamentazione delle piattaforme per disinformazione",
+          "description": "Fattori della riduzione della perdita"
+        },
+        "fr": {
+          "name": "libellé des saisies du gain par régulation des plateformes pour désinformation",
+          "description": "Facteurs de la réduction de la perte"
+        },
+        "es": {
+          "name": "etiqueta de las entradas de la ganancia por regulación de plataformas para desinformación",
+          "description": "Factores de la reducción de la pérdida"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益输入项标签",
+          "description": "损失削减的驱动因素"
+        },
+        "ar": {
+          "name": "تسمية مدخلات كسب تنظيم المنصات في تضليل إعلامي",
+          "description": "محركات تخفيض الخسارة"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation input reach",
       "from": "platform regulation gain for disinformation inputs",
       "verb": "has a",
-      "to": "platform regulation gain for disinformation reach"
+      "to": "platform regulation gain for disinformation reach",
+      "translations": {
+        "de": {
+          "name": "Eingabe Reichweite des Gewinns durch Plattformregulierung bei Desinformation"
+        },
+        "it": {
+          "name": "input copertura del guadagno da regolamentazione delle piattaforme per disinformazione"
+        },
+        "fr": {
+          "name": "saisie portée du gain par régulation des plateformes pour désinformation"
+        },
+        "es": {
+          "name": "entrada alcance de la ganancia por regulación de plataformas para desinformación"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益覆盖面输入项"
+        },
+        "ar": {
+          "name": "مدخل مدى الوصول لكسب تنظيم المنصات في تضليل إعلامي"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation input reach label",
       "description": "Reach: part of the disinformation that spreads over the platforms",
       "from": "platform regulation gain for disinformation input reach",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Reichweite des Gewinns durch Plattformregulierung bei Desinformation",
+          "description": "Reichweite: Teil der Desinformation, der sich über die Plattformen verbreitet"
+        },
+        "it": {
+          "name": "etichetta dell'input copertura del guadagno da regolamentazione delle piattaforme per disinformazione",
+          "description": "Copertura: parte della disinformazione che si diffonde attraverso le piattaforme"
+        },
+        "fr": {
+          "name": "libellé de la saisie portée du gain par régulation des plateformes pour désinformation",
+          "description": "Portée : part de la désinformation qui se propage par les plateformes"
+        },
+        "es": {
+          "name": "etiqueta de la entrada alcance de la ganancia por regulación de plataformas para desinformación",
+          "description": "Alcance: parte de la desinformación que se propaga por las plataformas"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益覆盖面输入项标签",
+          "description": "覆盖面：经由平台传播的虚假信息部分"
+        },
+        "ar": {
+          "name": "تسمية مدخل مدى الوصول لكسب تنظيم المنصات في تضليل إعلامي",
+          "description": "مدى الوصول: جزء التضليل الإعلامي الذي ينتشر عبر المنصات"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation input reach hint",
       "description": "Share of the loss of disinformation that spreads over the social networks, video platforms, search engines and aggregators that the rules cover. Assumed one half: in 47 markets search and aggregators are the main gateway to online news for 33 % and social media for 29 % of the online news users, and 59 % are concerned about what is real and fake online {source:Reuters Institute Digital News Report 2024}; television, private messages and talk carry the rest",
       "from": "platform regulation gain for disinformation input reach",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Reichweite des Gewinns durch Plattformregulierung bei Desinformation",
+          "description": "Anteil des Verlusts durch Desinformation, der sich über die sozialen Netzwerke, Videoplattformen, Suchmaschinen und Aggregatoren verbreitet, die die Regeln erfassen. Angenommen mit der Hälfte: in 47 Märkten sind Suche und Aggregatoren für 33 % und soziale Medien für 29 % der Nutzer von Online-Nachrichten der Hauptzugang zu Online-Nachrichten, und 59 % sind besorgt darüber, was online echt und was gefälscht ist {source:Reuters Institute Digital News Report 2024}; Fernsehen, private Nachrichten und Gespräche tragen den Rest"
+        },
+        "it": {
+          "name": "suggerimento dell'input copertura del guadagno da regolamentazione delle piattaforme per disinformazione",
+          "description": "Quota della perdita dovuta alla disinformazione che si diffonde attraverso i social network, le piattaforme video, i motori di ricerca e gli aggregatori coperti dalle regole. Ipotizzata pari alla metà: in 47 mercati la ricerca e gli aggregatori sono la principale porta d'accesso alle notizie online per il 33 % e i social media per il 29 % degli utenti di notizie online, e il 59 % è preoccupato di cosa sia vero e cosa sia falso online {source:Reuters Institute Digital News Report 2024}; la televisione, i messaggi privati e le conversazioni veicolano il resto"
+        },
+        "fr": {
+          "name": "indication de la saisie portée du gain par régulation des plateformes pour désinformation",
+          "description": "Part de la perte due à la désinformation qui se propage par les réseaux sociaux, les plateformes vidéo, les moteurs de recherche et les agrégateurs couverts par les règles. Supposée à la moitié : dans 47 marchés, la recherche et les agrégateurs sont la principale porte d'accès aux informations en ligne pour 33 % et les réseaux sociaux pour 29 % des utilisateurs d'informations en ligne, et 59 % s'inquiètent de ce qui est vrai et de ce qui est faux en ligne {source:Reuters Institute Digital News Report 2024} ; la télévision, les messages privés et les conversations véhiculent le reste"
+        },
+        "es": {
+          "name": "indicación de la entrada alcance de la ganancia por regulación de plataformas para desinformación",
+          "description": "Parte de la pérdida por desinformación que se propaga por las redes sociales, las plataformas de vídeo, los motores de búsqueda y los agregadores que cubren las normas. Se supone la mitad: en 47 mercados, la búsqueda y los agregadores son la principal vía de acceso a las noticias en línea para el 33 % y las redes sociales para el 29 % de los usuarios de noticias en línea, y al 59 % le preocupa qué es real y qué es falso en internet {source:Reuters Institute Digital News Report 2024}; la televisión, los mensajes privados y las conversaciones transmiten el resto"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益覆盖面输入项提示",
+          "description": "经由规则所覆盖的社交网络、视频平台、搜索引擎和聚合平台传播的虚假信息损失份额。假定为一半：在47个市场中，搜索和聚合平台是33%的在线新闻用户获取在线新闻的主要入口，社交媒体则是29%用户的主要入口，并且59%的人担心网上什么是真、什么是假{source:Reuters Institute Digital News Report 2024}；其余部分由电视、私人消息和交谈传播"
+        },
+        "ar": {
+          "name": "تلميح مدخل مدى الوصول لكسب تنظيم المنصات في تضليل إعلامي",
+          "description": "حصة الخسارة الناجمة عن التضليل الإعلامي التي تنتشر عبر الشبكات الاجتماعية ومنصات الفيديو ومحركات البحث والمجمِّعات التي تشملها القواعد. يُفترض أنها النصف: في 47 سوقًا يشكّل البحث والمجمِّعات البوابة الرئيسية إلى الأخبار على الإنترنت لـ33 % من مستخدمي الأخبار على الإنترنت ووسائل التواصل الاجتماعي لـ29 % منهم، ويشعر 59 % بالقلق إزاء ما هو حقيقي وما هو زائف على الإنترنت {source:Reuters Institute Digital News Report 2024}؛ ويحمل التلفزيون والرسائل الخاصة والأحاديث الباقي"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation input reach slider",
       "from": "platform regulation gain for disinformation input reach",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Reichweite des Gewinns durch Plattformregulierung bei Desinformation"
+        },
+        "it": {
+          "name": "cursore dell'input copertura del guadagno da regolamentazione delle piattaforme per disinformazione"
+        },
+        "fr": {
+          "name": "curseur de la saisie portée du gain par régulation des plateformes pour désinformation"
+        },
+        "es": {
+          "name": "control deslizante de la entrada alcance de la ganancia por regulación de plataformas para desinformación"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益覆盖面输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل مدى الوصول لكسب تنظيم المنصات في تضليل إعلامي"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation input effect",
       "from": "platform regulation gain for disinformation inputs",
       "verb": "has a",
-      "to": "platform regulation gain for disinformation effect"
+      "to": "platform regulation gain for disinformation effect",
+      "translations": {
+        "de": {
+          "name": "Eingabe Effekt des Gewinns durch Plattformregulierung bei Desinformation"
+        },
+        "it": {
+          "name": "input effetto del guadagno da regolamentazione delle piattaforme per disinformazione"
+        },
+        "fr": {
+          "name": "saisie effet du gain par régulation des plateformes pour désinformation"
+        },
+        "es": {
+          "name": "entrada efecto de la ganancia por regulación de plataformas para desinformación"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益效应输入项"
+        },
+        "ar": {
+          "name": "مدخل الأثر لكسب تنظيم المنصات في تضليل إعلامي"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation input effect label",
       "description": "Effect of the enforced rules on the platforms",
       "from": "platform regulation gain for disinformation input effect",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Effekt des Gewinns durch Plattformregulierung bei Desinformation",
+          "description": "Effekt der durchgesetzten Regeln auf den Plattformen"
+        },
+        "it": {
+          "name": "etichetta dell'input effetto del guadagno da regolamentazione delle piattaforme per disinformazione",
+          "description": "Effetto delle regole applicate sulle piattaforme"
+        },
+        "fr": {
+          "name": "libellé de la saisie effet du gain par régulation des plateformes pour désinformation",
+          "description": "Effet des règles appliquées sur les plateformes"
+        },
+        "es": {
+          "name": "etiqueta de la entrada efecto de la ganancia por regulación de plataformas para desinformación",
+          "description": "Efecto de las normas aplicadas en las plataformas"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益效应输入项标签",
+          "description": "强制执行的规则在平台上的效应"
+        },
+        "ar": {
+          "name": "تسمية مدخل الأثر لكسب تنظيم المنصات في تضليل إعلامي",
+          "description": "أثر القواعد المطبَّقة على المنصات"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation input effect hint",
       "description": "Share of the disinformation on the covered platforms that the rules remove or keep from spreading through risk assessments, downranking, labels, ad libraries, bot and influence operation takedowns and data access for researchers. Assumed 40 %: each single measure of the disinformation solutions comparison avoids 2 to 10 % of the loss once it is fully in place, and the rules bundle several of them",
       "from": "platform regulation gain for disinformation input effect",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Effekt des Gewinns durch Plattformregulierung bei Desinformation",
+          "description": "Anteil der Desinformation auf den erfassten Plattformen, den die Regeln durch Risikobewertungen, Herabstufung im Ranking, Kennzeichnungen, Werbebibliotheken, das Entfernen von Bots und Einflussoperationen sowie den Datenzugang für Forschende entfernen oder an der Verbreitung hindern. Angenommen 40 %: jede einzelne Maßnahme des Vergleichs der Lösungen gegen Desinformation vermeidet 2 bis 10 % des Verlusts, sobald sie vollständig eingeführt ist, und die Regeln bündeln mehrere davon"
+        },
+        "it": {
+          "name": "suggerimento dell'input effetto del guadagno da regolamentazione delle piattaforme per disinformazione",
+          "description": "Quota della disinformazione sulle piattaforme coperte che le regole rimuovono o di cui impediscono la diffusione tramite valutazioni del rischio, declassamento nel ranking, etichette, archivi pubblicitari, rimozione di bot e operazioni di influenza e accesso ai dati per i ricercatori. Ipotizzata al 40 %: ogni singola misura del confronto delle soluzioni contro la disinformazione evita dal 2 al 10 % della perdita una volta pienamente in vigore, e le regole ne riuniscono diverse"
+        },
+        "fr": {
+          "name": "indication de la saisie effet du gain par régulation des plateformes pour désinformation",
+          "description": "Part de la désinformation sur les plateformes couvertes que les règles suppriment ou empêchent de se propager par des évaluations des risques, la rétrogradation dans le classement, des étiquettes, des registres publicitaires, le démantèlement de bots et d'opérations d'influence et l'accès aux données pour les chercheurs. Supposée à 40 % : chaque mesure individuelle de la comparaison des solutions contre la désinformation évite de 2 à 10 % de la perte une fois pleinement en place, et les règles en regroupent plusieurs"
+        },
+        "es": {
+          "name": "indicación de la entrada efecto de la ganancia por regulación de plataformas para desinformación",
+          "description": "Parte de la desinformación en las plataformas cubiertas que las normas eliminan o impiden que se propague mediante evaluaciones de riesgos, degradación en la clasificación, etiquetas, bibliotecas de anuncios, retirada de bots y operaciones de influencia y acceso a los datos para investigadores. Se supone el 40 %: cada medida individual de la comparación de soluciones contra la desinformación evita del 2 al 10 % de la pérdida una vez plenamente implantada, y las normas agrupan varias de ellas"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益效应输入项提示",
+          "description": "规则通过风险评估、降低排名、标签、广告库、清除机器人和影响力行动以及为研究人员提供数据访问，在所覆盖平台上清除或阻止其传播的虚假信息份额。假定为40%：虚假信息解决方案比较中的每一项单独措施在全面实施后可避免2%至10%的损失，而这些规则将其中多项措施捆绑在一起"
+        },
+        "ar": {
+          "name": "تلميح مدخل الأثر لكسب تنظيم المنصات في تضليل إعلامي",
+          "description": "حصة التضليل الإعلامي على المنصات المشمولة التي تزيلها القواعد أو تمنع انتشارها من خلال تقييمات المخاطر وخفض الترتيب والتصنيفات ومكتبات الإعلانات وإزالة الروبوتات وعمليات التأثير وإتاحة البيانات للباحثين. يُفترض أنها 40 %: كل إجراء منفرد في مقارنة حلول التضليل الإعلامي يتجنب من 2 إلى 10 % من الخسارة بعد تطبيقه بالكامل، والقواعد تجمع عدة إجراءات منها"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation input effect slider",
       "from": "platform regulation gain for disinformation input effect",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Effekt des Gewinns durch Plattformregulierung bei Desinformation"
+        },
+        "it": {
+          "name": "cursore dell'input effetto del guadagno da regolamentazione delle piattaforme per disinformazione"
+        },
+        "fr": {
+          "name": "curseur de la saisie effet du gain par régulation des plateformes pour désinformation"
+        },
+        "es": {
+          "name": "control deslizante de la entrada efecto de la ganancia por regulación de plataformas para desinformación"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益效应输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل الأثر لكسب تنظيم المنصات في تضليل إعلامي"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation input effect order",
       "from": "platform regulation gain for disinformation input effect",
       "verb": "is follower of",
-      "to": "platform regulation gain for disinformation input reach"
+      "to": "platform regulation gain for disinformation input reach",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Eingabe Effekt des Gewinns durch Plattformregulierung bei Desinformation"
+        },
+        "it": {
+          "name": "ordine dell'input effetto del guadagno da regolamentazione delle piattaforme per disinformazione"
+        },
+        "fr": {
+          "name": "ordre de la saisie effet du gain par régulation des plateformes pour désinformation"
+        },
+        "es": {
+          "name": "orden de la entrada efecto de la ganancia por regulación de plataformas para desinformación"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益效应输入项顺序"
+        },
+        "ar": {
+          "name": "ترتيب مدخل الأثر لكسب تنظيم المنصات في تضليل إعلامي"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation input fulfillment probability",
       "from": "platform regulation gain for disinformation inputs",
       "verb": "has a",
-      "to": "platform regulation gain for disinformation fulfillment probability"
+      "to": "platform regulation gain for disinformation fulfillment probability",
+      "translations": {
+        "de": {
+          "name": "Eingabe Erfüllungswahrscheinlichkeit des Gewinns durch Plattformregulierung bei Desinformation"
+        },
+        "it": {
+          "name": "input probabilità di realizzazione del guadagno da regolamentazione delle piattaforme per disinformazione"
+        },
+        "fr": {
+          "name": "saisie probabilité de réalisation du gain par régulation des plateformes pour désinformation"
+        },
+        "es": {
+          "name": "entrada probabilidad de realización de la ganancia por regulación de plataformas para desinformación"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益实现概率输入项"
+        },
+        "ar": {
+          "name": "مدخل احتمال التحقيق لكسب تنظيم المنصات في تضليل إعلامي"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation input fulfillment probability label",
       "description": "Probability that the rules are in place worldwide",
       "from": "platform regulation gain for disinformation input fulfillment probability",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Erfüllungswahrscheinlichkeit des Gewinns durch Plattformregulierung bei Desinformation",
+          "description": "Wahrscheinlichkeit, dass die Regeln weltweit gelten"
+        },
+        "it": {
+          "name": "etichetta dell'input probabilità di realizzazione del guadagno da regolamentazione delle piattaforme per disinformazione",
+          "description": "Probabilità che le regole siano in vigore in tutto il mondo"
+        },
+        "fr": {
+          "name": "libellé de la saisie probabilité de réalisation du gain par régulation des plateformes pour désinformation",
+          "description": "Probabilité que les règles soient en place dans le monde entier"
+        },
+        "es": {
+          "name": "etiqueta de la entrada probabilidad de realización de la ganancia por regulación de plataformas para desinformación",
+          "description": "Probabilidad de que las normas estén implantadas en todo el mundo"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益实现概率输入项标签",
+          "description": "规则在全世界实施的概率"
+        },
+        "ar": {
+          "name": "تسمية مدخل احتمال التحقيق لكسب تنظيم المنصات في تضليل إعلامي",
+          "description": "احتمال تطبيق القواعد في جميع أنحاء العالم"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation input fulfillment probability hint",
       "description": "Probability that democratically legitimised platform rules are in place and enforced for the internet users of the whole world. Assumed even odds; today the Digital Services Act covers the European Union, whose population is about 450 million, because its threshold of 45 million users equals 10 % of the Union population {source:Digital Services Act (EU) 2022/2065}, at most 8 % of the 5.5 billion people online {source:ITU Facts and Figures 2024}",
       "from": "platform regulation gain for disinformation input fulfillment probability",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Erfüllungswahrscheinlichkeit des Gewinns durch Plattformregulierung bei Desinformation",
+          "description": "Wahrscheinlichkeit, dass demokratisch legitimierte Plattformregeln für die Internetnutzer der ganzen Welt gelten und durchgesetzt werden. Angenommen als 50:50-Chance; heute erfasst das Gesetz über digitale Dienste die Europäische Union, deren Bevölkerung etwa 450 Millionen beträgt, weil seine Schwelle von 45 Millionen Nutzern 10 % der Bevölkerung der Union entspricht {source:Digital Services Act (EU) 2022/2065}, höchstens 8 % der 5,5 Milliarden Menschen online {source:ITU Facts and Figures 2024}"
+        },
+        "it": {
+          "name": "suggerimento dell'input probabilità di realizzazione del guadagno da regolamentazione delle piattaforme per disinformazione",
+          "description": "Probabilità che regole democraticamente legittimate per le piattaforme siano in vigore e applicate per gli utenti di internet di tutto il mondo. Si ipotizzano pari probabilità; oggi la legge sui servizi digitali copre l'Unione europea, la cui popolazione è di circa 450 milioni, perché la sua soglia di 45 milioni di utenti equivale al 10 % della popolazione dell'Unione {source:Digital Services Act (EU) 2022/2065}, al massimo l'8 % dei 5,5 miliardi di persone online {source:ITU Facts and Figures 2024}"
+        },
+        "fr": {
+          "name": "indication de la saisie probabilité de réalisation du gain par régulation des plateformes pour désinformation",
+          "description": "Probabilité que des règles démocratiquement légitimées pour les plateformes soient en place et appliquées pour les internautes du monde entier. Supposée à une chance sur deux ; aujourd'hui, le règlement sur les services numériques couvre l'Union européenne, dont la population est d'environ 450 millions, car son seuil de 45 millions d'utilisateurs équivaut à 10 % de la population de l'Union {source:Digital Services Act (EU) 2022/2065}, au plus 8 % des 5,5 milliards de personnes en ligne {source:ITU Facts and Figures 2024}"
+        },
+        "es": {
+          "name": "indicación de la entrada probabilidad de realización de la ganancia por regulación de plataformas para desinformación",
+          "description": "Probabilidad de que normas democráticamente legitimadas para las plataformas estén implantadas y se apliquen para los usuarios de internet de todo el mundo. Se suponen probabilidades parejas; hoy la Ley de Servicios Digitales cubre la Unión Europea, cuya población es de unos 450 millones, porque su umbral de 45 millones de usuarios equivale al 10 % de la población de la Unión {source:Digital Services Act (EU) 2022/2065}, como máximo el 8 % de los 5,5 mil millones de personas conectadas {source:ITU Facts and Figures 2024}"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益实现概率输入项提示",
+          "description": "民主合法的平台规则在全世界范围内为互联网用户实施并得到执行的概率。假定为五五开；如今《数字服务法》覆盖人口约4.5亿的欧盟，因为其4500万用户的门槛相当于欧盟人口的10%{source:Digital Services Act (EU) 2022/2065}，至多占55亿在线人口的8%{source:ITU Facts and Figures 2024}"
+        },
+        "ar": {
+          "name": "تلميح مدخل احتمال التحقيق لكسب تنظيم المنصات في تضليل إعلامي",
+          "description": "احتمال أن تكون قواعد المنصات ذات الشرعية الديمقراطية مطبَّقة ومنفَّذة لمستخدمي الإنترنت في العالم كله. يُفترض أن الاحتمالات متساوية؛ واليوم يشمل قانون الخدمات الرقمية الاتحاد الأوروبي الذي يبلغ عدد سكانه نحو 450 مليونًا، لأن عتبته البالغة 45 مليون مستخدم تعادل 10 % من سكان الاتحاد {source:Digital Services Act (EU) 2022/2065}، أي 8 % على الأكثر من 5.5 مليار شخص متصلين بالإنترنت {source:ITU Facts and Figures 2024}"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation input fulfillment probability slider",
       "from": "platform regulation gain for disinformation input fulfillment probability",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Erfüllungswahrscheinlichkeit des Gewinns durch Plattformregulierung bei Desinformation"
+        },
+        "it": {
+          "name": "cursore dell'input probabilità di realizzazione del guadagno da regolamentazione delle piattaforme per disinformazione"
+        },
+        "fr": {
+          "name": "curseur de la saisie probabilité de réalisation du gain par régulation des plateformes pour désinformation"
+        },
+        "es": {
+          "name": "control deslizante de la entrada probabilidad de realización de la ganancia por regulación de plataformas para desinformación"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益实现概率输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل احتمال التحقيق لكسب تنظيم المنصات في تضليل إعلامي"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation input fulfillment probability order",
       "from": "platform regulation gain for disinformation input fulfillment probability",
       "verb": "is follower of",
-      "to": "platform regulation gain for disinformation input effect"
+      "to": "platform regulation gain for disinformation input effect",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Eingabe Erfüllungswahrscheinlichkeit des Gewinns durch Plattformregulierung bei Desinformation"
+        },
+        "it": {
+          "name": "ordine dell'input probabilità di realizzazione del guadagno da regolamentazione delle piattaforme per disinformazione"
+        },
+        "fr": {
+          "name": "ordre de la saisie probabilité de réalisation du gain par régulation des plateformes pour désinformation"
+        },
+        "es": {
+          "name": "orden de la entrada probabilidad de realización de la ganancia por regulación de plataformas para desinformación"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益实现概率输入项顺序"
+        },
+        "ar": {
+          "name": "ترتيب مدخل احتمال التحقيق لكسب تنظيم المنصات في تضليل إعلامي"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation assumptions",
       "from": "platform regulation gain for disinformation",
       "verb": "has a",
-      "to": "calculator assumption"
+      "to": "calculator assumption",
+      "translations": {
+        "de": {
+          "name": "Annahmen des Gewinns durch Plattformregulierung bei Desinformation"
+        },
+        "it": {
+          "name": "ipotesi del guadagno da regolamentazione delle piattaforme per disinformazione"
+        },
+        "fr": {
+          "name": "hypothèses du gain par régulation des plateformes pour désinformation"
+        },
+        "es": {
+          "name": "supuestos de la ganancia por regulación de plataformas para desinformación"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益假设"
+        },
+        "ar": {
+          "name": "افتراضات كسب تنظيم المنصات في تضليل إعلامي"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation assumptions label",
       "description": "Assumptions",
       "from": "platform regulation gain for disinformation assumptions",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Annahmen des Gewinns durch Plattformregulierung bei Desinformation",
+          "description": "Annahmen"
+        },
+        "it": {
+          "name": "etichetta delle ipotesi del guadagno da regolamentazione delle piattaforme per disinformazione",
+          "description": "Ipotesi"
+        },
+        "fr": {
+          "name": "libellé des hypothèses du gain par régulation des plateformes pour désinformation",
+          "description": "Hypothèses"
+        },
+        "es": {
+          "name": "etiqueta de los supuestos de la ganancia por regulación de plataformas para desinformación",
+          "description": "Supuestos"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益假设标签",
+          "description": "假设"
+        },
+        "ar": {
+          "name": "تسمية افتراضات كسب تنظيم المنصات في تضليل إعلامي",
+          "description": "الافتراضات"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation assumption potential loss",
       "from": "platform regulation gain for disinformation assumptions",
       "verb": "has a",
-      "to": "platform regulation gain for disinformation potential loss"
+      "to": "platform regulation gain for disinformation potential loss",
+      "translations": {
+        "de": {
+          "name": "Annahme potenzieller Verlust des Gewinns durch Plattformregulierung bei Desinformation"
+        },
+        "it": {
+          "name": "ipotesi perdita potenziale del guadagno da regolamentazione delle piattaforme per disinformazione"
+        },
+        "fr": {
+          "name": "hypothèse perte potentielle du gain par régulation des plateformes pour désinformation"
+        },
+        "es": {
+          "name": "supuesto pérdida potencial de la ganancia por regulación de plataformas para desinformación"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益潜在损失假设"
+        },
+        "ar": {
+          "name": "افتراض الخسارة المحتملة لكسب تنظيم المنصات في تضليل إعلامي"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation assumption potential loss label",
       "description": "Potential loss of disinformation per year",
       "from": "platform regulation gain for disinformation assumption potential loss",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Annahme potenzieller Verlust des Gewinns durch Plattformregulierung bei Desinformation",
+          "description": "Potenzieller Verlust durch Desinformation pro Jahr"
+        },
+        "it": {
+          "name": "etichetta dell'ipotesi perdita potenziale del guadagno da regolamentazione delle piattaforme per disinformazione",
+          "description": "Perdita potenziale dovuta alla disinformazione all'anno"
+        },
+        "fr": {
+          "name": "libellé de l'hypothèse perte potentielle du gain par régulation des plateformes pour désinformation",
+          "description": "Perte potentielle due à la désinformation par an"
+        },
+        "es": {
+          "name": "etiqueta del supuesto pérdida potencial de la ganancia por regulación de plataformas para desinformación",
+          "description": "Pérdida potencial por desinformación al año"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益潜在损失假设标签",
+          "description": "每年虚假信息的潜在损失"
+        },
+        "ar": {
+          "name": "تسمية افتراض الخسارة المحتملة لكسب تنظيم المنصات في تضليل إعلامي",
+          "description": "الخسارة المحتملة الناجمة عن التضليل الإعلامي سنويًا"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation assumption potential loss hint",
       "description": "Trillion EUR per year, the number of the start page table: the world GDP of 110.05 trillion {source:IMF World Economic Outlook 2024} times the 1.62 % of it that disinformation costs per year through its effect on the quality of political decisions; the loss calculator of disinformation explains it",
       "from": "platform regulation gain for disinformation assumption potential loss",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Annahme potenzieller Verlust des Gewinns durch Plattformregulierung bei Desinformation",
+          "description": "Billionen EUR pro Jahr, die Zahl der Tabelle der Startseite: das Welt-BIP von 110,05 Billionen {source:IWF-Weltwirtschaftsausblick 2024} mal die 1,62 % davon, die Desinformation pro Jahr durch ihre Wirkung auf die Qualität politischer Entscheidungen kostet; der Rechner für den Verlust durch Desinformation erklärt sie"
+        },
+        "it": {
+          "name": "suggerimento dell'ipotesi perdita potenziale del guadagno da regolamentazione delle piattaforme per disinformazione",
+          "description": "Migliaia di miliardi di EUR all'anno, il numero della tabella della pagina iniziale: il PIL mondiale di 110,05 migliaia di miliardi {source:FMI Prospettive dell'economia mondiale 2024} moltiplicato per l'1,62 % di esso che la disinformazione costa ogni anno attraverso il suo effetto sulla qualità delle decisioni politiche; lo spiega il calcolatore della perdita da disinformazione"
+        },
+        "fr": {
+          "name": "indication de l'hypothèse perte potentielle du gain par régulation des plateformes pour désinformation",
+          "description": "Billions d'EUR par an, le nombre du tableau de la page d'accueil : le PIB mondial de 110,05 billions {source:FMI Perspectives de l'économie mondiale 2024} multiplié par les 1,62 % de celui-ci que la désinformation coûte chaque année par son effet sur la qualité des décisions politiques ; le calculateur de la perte due à la désinformation l'explique"
+        },
+        "es": {
+          "name": "indicación del supuesto pérdida potencial de la ganancia por regulación de plataformas para desinformación",
+          "description": "Billones de EUR al año, el número de la tabla de la página de inicio: el PIB mundial de 110,05 billones {source:FMI Perspectivas de la economía mundial 2024} multiplicado por el 1,62 % de él que cuesta cada año la desinformación por su efecto en la calidad de las decisiones políticas; lo explica la calculadora de la pérdida por desinformación"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益潜在损失假设提示",
+          "description": "万亿欧元/年，首页表格中的数字：世界国内生产总值110.05万亿{source:国际货币基金组织《世界经济展望》2024}乘以虚假信息通过影响政治决策质量每年造成的其中1.62%；虚假信息损失计算器对此作了解释"
+        },
+        "ar": {
+          "name": "تلميح افتراض الخسارة المحتملة لكسب تنظيم المنصات في تضليل إعلامي",
+          "description": "تريليون يورو سنويًا، رقم جدول الصفحة الرئيسية: الناتج المحلي الإجمالي العالمي البالغ 110.05 تريليون {source:صندوق النقد الدولي - آفاق الاقتصاد العالمي 2024} مضروبًا في نسبة 1.62 % منه التي يكلفها التضليل الإعلامي سنويًا من خلال أثره في جودة القرارات السياسية؛ وتشرحه حاسبة الخسارة بسبب التضليل الإعلامي"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation headline",
       "from": "platform regulation gain for disinformation",
       "verb": "has a",
-      "to": "calculator headline"
+      "to": "calculator headline",
+      "translations": {
+        "de": {
+          "name": "Überschrift des Gewinns durch Plattformregulierung bei Desinformation"
+        },
+        "it": {
+          "name": "titolo del guadagno da regolamentazione delle piattaforme per disinformazione"
+        },
+        "fr": {
+          "name": "titre du gain par régulation des plateformes pour désinformation"
+        },
+        "es": {
+          "name": "titular de la ganancia por regulación de plataformas para desinformación"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益标题"
+        },
+        "ar": {
+          "name": "العنوان الرئيسي لكسب تنظيم المنصات في تضليل إعلامي"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation headline label",
       "description": "Potential gain of the platform regulation",
       "from": "platform regulation gain for disinformation headline",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift des Gewinns durch Plattformregulierung bei Desinformation",
+          "description": "Potenzieller Gewinn der Plattformregulierung"
+        },
+        "it": {
+          "name": "etichetta del titolo del guadagno da regolamentazione delle piattaforme per disinformazione",
+          "description": "Guadagno potenziale della regolamentazione delle piattaforme"
+        },
+        "fr": {
+          "name": "libellé du titre du gain par régulation des plateformes pour désinformation",
+          "description": "Gain potentiel de la régulation des plateformes"
+        },
+        "es": {
+          "name": "etiqueta del titular de la ganancia por regulación de plataformas para desinformación",
+          "description": "Ganancia potencial de la regulación de plataformas"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益标题标签",
+          "description": "平台监管的潜在增益"
+        },
+        "ar": {
+          "name": "تسمية العنوان الرئيسي لكسب تنظيم المنصات في تضليل إعلامي",
+          "description": "الكسب المحتمل لتنظيم المنصات"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation headline hint",
       "description": "The platform regulation avoids {result:platform regulation gain for disinformation loss reduction:1} % of the potential loss of disinformation of {result:platform regulation gain for disinformation potential loss:2} trillion EUR per year, a potential gain of {result:platform regulation gain for disinformation potential gain:3} trillion EUR per year: {result:platform regulation gain for disinformation reach:0} % of the loss spreads over the covered platforms, the rules remove {result:platform regulation gain for disinformation effect:0} % of it, and they are in place with a probability of {result:platform regulation gain for disinformation fulfillment probability:0} %. With the default drivers this is the 0.18 trillion EUR per year of the start page table.",
       "from": "platform regulation gain for disinformation headline",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Überschrift des Gewinns durch Plattformregulierung bei Desinformation",
+          "description": "Die Plattformregulierung vermeidet {result:Verlustreduktion des Gewinns durch Plattformregulierung bei Desinformation:1} % des potenziellen Verlusts durch Desinformation von {result:potenzieller Verlust des Gewinns durch Plattformregulierung bei Desinformation:2} Billionen EUR pro Jahr, ein potenzieller Gewinn von {result:potenzieller Gewinn des Gewinns durch Plattformregulierung bei Desinformation:3} Billionen EUR pro Jahr: {result:Reichweite des Gewinns durch Plattformregulierung bei Desinformation:0} % des Verlusts verbreiten sich über die erfassten Plattformen, die Regeln entfernen {result:Effekt des Gewinns durch Plattformregulierung bei Desinformation:0} % davon, und sie gelten mit einer Wahrscheinlichkeit von {result:Erfüllungswahrscheinlichkeit des Gewinns durch Plattformregulierung bei Desinformation:0} %. Mit den voreingestellten Treibern sind dies die 0,18 Billionen EUR pro Jahr der Tabelle der Startseite."
+        },
+        "it": {
+          "name": "suggerimento del titolo del guadagno da regolamentazione delle piattaforme per disinformazione",
+          "description": "La regolamentazione delle piattaforme evita il {result:riduzione della perdita del guadagno da regolamentazione delle piattaforme per disinformazione:1} % della perdita potenziale dovuta alla disinformazione di {result:perdita potenziale del guadagno da regolamentazione delle piattaforme per disinformazione:2} migliaia di miliardi di EUR all'anno, un guadagno potenziale di {result:guadagno potenziale del guadagno da regolamentazione delle piattaforme per disinformazione:3} migliaia di miliardi di EUR all'anno: il {result:copertura del guadagno da regolamentazione delle piattaforme per disinformazione:0} % della perdita si diffonde attraverso le piattaforme coperte, le regole ne rimuovono il {result:effetto del guadagno da regolamentazione delle piattaforme per disinformazione:0} % e sono in vigore con una probabilità del {result:probabilità di realizzazione del guadagno da regolamentazione delle piattaforme per disinformazione:0} %. Con i fattori predefiniti si ottengono gli 0,18 migliaia di miliardi di EUR all'anno della tabella della pagina iniziale."
+        },
+        "fr": {
+          "name": "indication du titre du gain par régulation des plateformes pour désinformation",
+          "description": "La régulation des plateformes évite {result:réduction de la perte du gain par régulation des plateformes pour désinformation:1} % de la perte potentielle due à la désinformation de {result:perte potentielle du gain par régulation des plateformes pour désinformation:2} billions d'EUR par an, soit un gain potentiel de {result:gain potentiel du gain par régulation des plateformes pour désinformation:3} billions d'EUR par an : {result:portée du gain par régulation des plateformes pour désinformation:0} % de la perte se propagent par les plateformes couvertes, les règles en suppriment {result:effet du gain par régulation des plateformes pour désinformation:0} %, et elles sont en place avec une probabilité de {result:probabilité de réalisation du gain par régulation des plateformes pour désinformation:0} %. Avec les facteurs par défaut, on obtient les 0,18 billion d'EUR par an du tableau de la page d'accueil."
+        },
+        "es": {
+          "name": "indicación del titular de la ganancia por regulación de plataformas para desinformación",
+          "description": "La regulación de plataformas evita el {result:reducción de la pérdida de la ganancia por regulación de plataformas para desinformación:1} % de la pérdida potencial por desinformación de {result:pérdida potencial de la ganancia por regulación de plataformas para desinformación:2} billones de EUR al año, una ganancia potencial de {result:ganancia potencial de la ganancia por regulación de plataformas para desinformación:3} billones de EUR al año: el {result:alcance de la ganancia por regulación de plataformas para desinformación:0} % de la pérdida se propaga por las plataformas cubiertas, las normas eliminan el {result:efecto de la ganancia por regulación de plataformas para desinformación:0} % de ella y están implantadas con una probabilidad del {result:probabilidad de realización de la ganancia por regulación de plataformas para desinformación:0} %. Con los factores predeterminados, esto corresponde a los 0,18 billones de EUR al año de la tabla de la página de inicio."
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益标题提示",
+          "description": "平台监管避免了每年{result:平台监管对虚假信息的增益潜在损失:2}万亿欧元的虚假信息潜在损失中的{result:平台监管对虚假信息的增益损失削减:1}%，即每年{result:平台监管对虚假信息的增益潜在增益:3}万亿欧元的潜在增益：损失中有{result:平台监管对虚假信息的增益覆盖面:0}%经由所覆盖的平台传播，规则清除其中的{result:平台监管对虚假信息的增益效应:0}%，而这些规则得以实施的概率为{result:平台监管对虚假信息的增益实现概率:0}%。在默认驱动因素下，这即为首页表格中的每年0.18万亿欧元。"
+        },
+        "ar": {
+          "name": "تلميح العنوان الرئيسي لكسب تنظيم المنصات في تضليل إعلامي",
+          "description": "يتجنب تنظيم المنصات {result:تخفيض الخسارة لكسب تنظيم المنصات في تضليل إعلامي:1} % من الخسارة المحتملة الناجمة عن التضليل الإعلامي البالغة {result:الخسارة المحتملة لكسب تنظيم المنصات في تضليل إعلامي:2} تريليون يورو سنويًا، أي كسبًا محتملًا قدره {result:الكسب المحتمل لكسب تنظيم المنصات في تضليل إعلامي:3} تريليون يورو سنويًا: {result:مدى الوصول لكسب تنظيم المنصات في تضليل إعلامي:0} % من الخسارة تنتشر عبر المنصات المشمولة، وتزيل القواعد {result:الأثر لكسب تنظيم المنصات في تضليل إعلامي:0} % منها، وتُطبَّق باحتمال قدره {result:احتمال التحقيق لكسب تنظيم المنصات في تضليل إعلامي:0} %. ومع المحركات الافتراضية يبلغ ذلك 0.18 تريليون يورو سنويًا كما في جدول الصفحة الرئيسية."
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation headline gain",
       "from": "platform regulation gain for disinformation headline",
       "verb": "with",
-      "to": "platform regulation gain for disinformation potential gain"
+      "to": "platform regulation gain for disinformation potential gain",
+      "translations": {
+        "de": {
+          "name": "Überschrift Gewinn des Gewinns durch Plattformregulierung bei Desinformation"
+        },
+        "it": {
+          "name": "titolo guadagno del guadagno da regolamentazione delle piattaforme per disinformazione"
+        },
+        "fr": {
+          "name": "titre gain du gain par régulation des plateformes pour désinformation"
+        },
+        "es": {
+          "name": "titular ganancia de la ganancia por regulación de plataformas para desinformación"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益标题增益"
+        },
+        "ar": {
+          "name": "الكسب في العنوان الرئيسي لكسب تنظيم المنصات في تضليل إعلامي"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation headline gain label",
       "description": "Potential gain, trillion EUR per year",
       "from": "platform regulation gain for disinformation headline gain",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift Gewinn des Gewinns durch Plattformregulierung bei Desinformation",
+          "description": "Potenzieller Gewinn, Billionen EUR pro Jahr"
+        },
+        "it": {
+          "name": "etichetta del titolo guadagno del guadagno da regolamentazione delle piattaforme per disinformazione",
+          "description": "Guadagno potenziale, migliaia di miliardi di EUR all'anno"
+        },
+        "fr": {
+          "name": "libellé du titre gain du gain par régulation des plateformes pour désinformation",
+          "description": "Gain potentiel, billions d'EUR par an"
+        },
+        "es": {
+          "name": "etiqueta del titular ganancia de la ganancia por regulación de plataformas para desinformación",
+          "description": "Ganancia potencial, billones de EUR al año"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益标题增益标签",
+          "description": "潜在增益，万亿欧元/年"
+        },
+        "ar": {
+          "name": "تسمية الكسب في العنوان الرئيسي لكسب تنظيم المنصات في تضليل إعلامي",
+          "description": "الكسب المحتمل، تريليون يورو سنويًا"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation headline loss reduction",
       "from": "platform regulation gain for disinformation headline",
       "verb": "with",
-      "to": "platform regulation gain for disinformation loss reduction"
+      "to": "platform regulation gain for disinformation loss reduction",
+      "translations": {
+        "de": {
+          "name": "Überschrift Verlustreduktion des Gewinns durch Plattformregulierung bei Desinformation"
+        },
+        "it": {
+          "name": "titolo riduzione della perdita del guadagno da regolamentazione delle piattaforme per disinformazione"
+        },
+        "fr": {
+          "name": "titre réduction de la perte du gain par régulation des plateformes pour désinformation"
+        },
+        "es": {
+          "name": "titular reducción de la pérdida de la ganancia por regulación de plataformas para desinformación"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益标题损失削减"
+        },
+        "ar": {
+          "name": "تخفيض الخسارة في العنوان الرئيسي لكسب تنظيم المنصات في تضليل إعلامي"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation headline loss reduction label",
       "description": "Share of the loss avoided",
       "from": "platform regulation gain for disinformation headline loss reduction",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift Verlustreduktion des Gewinns durch Plattformregulierung bei Desinformation",
+          "description": "Vermiedener Anteil des Verlusts"
+        },
+        "it": {
+          "name": "etichetta del titolo riduzione della perdita del guadagno da regolamentazione delle piattaforme per disinformazione",
+          "description": "Quota della perdita evitata"
+        },
+        "fr": {
+          "name": "libellé du titre réduction de la perte du gain par régulation des plateformes pour désinformation",
+          "description": "Part de la perte évitée"
+        },
+        "es": {
+          "name": "etiqueta del titular reducción de la pérdida de la ganancia por regulación de plataformas para desinformación",
+          "description": "Parte de la pérdida evitada"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益标题损失削减标签",
+          "description": "所避免的损失份额"
+        },
+        "ar": {
+          "name": "تسمية تخفيض الخسارة في العنوان الرئيسي لكسب تنظيم المنصات في تضليل إعلامي",
+          "description": "حصة الخسارة المتجنَّبة"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation headline loss reduction order",
       "from": "platform regulation gain for disinformation headline loss reduction",
       "verb": "is follower of",
-      "to": "platform regulation gain for disinformation headline gain"
+      "to": "platform regulation gain for disinformation headline gain",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Überschrift Verlustreduktion des Gewinns durch Plattformregulierung bei Desinformation"
+        },
+        "it": {
+          "name": "ordine del titolo riduzione della perdita del guadagno da regolamentazione delle piattaforme per disinformazione"
+        },
+        "fr": {
+          "name": "ordre du titre réduction de la perte du gain par régulation des plateformes pour désinformation"
+        },
+        "es": {
+          "name": "orden del titular reducción de la pérdida de la ganancia por regulación de plataformas para desinformación"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益标题损失削减顺序"
+        },
+        "ar": {
+          "name": "ترتيب تخفيض الخسارة في العنوان الرئيسي لكسب تنظيم المنصات في تضليل إعلامي"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation columns",
       "from": "platform regulation gain for disinformation",
       "verb": "has a",
-      "to": "calculator result column"
+      "to": "calculator result column",
+      "translations": {
+        "de": {
+          "name": "Spalten des Gewinns durch Plattformregulierung bei Desinformation"
+        },
+        "it": {
+          "name": "colonne del guadagno da regolamentazione delle piattaforme per disinformazione"
+        },
+        "fr": {
+          "name": "colonnes du gain par régulation des plateformes pour désinformation"
+        },
+        "es": {
+          "name": "columnas de la ganancia por regulación de plataformas para desinformación"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益列"
+        },
+        "ar": {
+          "name": "أعمدة كسب تنظيم المنصات في تضليل إعلامي"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation columns label",
       "description": "How the gain is built",
       "from": "platform regulation gain for disinformation columns",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Spalten des Gewinns durch Plattformregulierung bei Desinformation",
+          "description": "Wie der Gewinn entsteht"
+        },
+        "it": {
+          "name": "etichetta delle colonne del guadagno da regolamentazione delle piattaforme per disinformazione",
+          "description": "Come si forma il guadagno"
+        },
+        "fr": {
+          "name": "libellé des colonnes du gain par régulation des plateformes pour désinformation",
+          "description": "Comment le gain se construit"
+        },
+        "es": {
+          "name": "etiqueta de las columnas de la ganancia por regulación de plataformas para desinformación",
+          "description": "Cómo se forma la ganancia"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益列标签",
+          "description": "增益的构成"
+        },
+        "ar": {
+          "name": "تسمية أعمدة كسب تنظيم المنصات في تضليل إعلامي",
+          "description": "كيف يتكوّن الكسب"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation column annual",
       "from": "platform regulation gain for disinformation columns",
       "verb": "has a",
-      "to": "annual"
+      "to": "annual",
+      "translations": {
+        "de": {
+          "name": "Spalte jährlich des Gewinns durch Plattformregulierung bei Desinformation"
+        },
+        "it": {
+          "name": "colonna annuale del guadagno da regolamentazione delle piattaforme per disinformazione"
+        },
+        "fr": {
+          "name": "colonne annuelle du gain par régulation des plateformes pour désinformation"
+        },
+        "es": {
+          "name": "columna anual de la ganancia por regulación de plataformas para desinformación"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益年度列"
+        },
+        "ar": {
+          "name": "العمود السنوي لكسب تنظيم المنصات في تضليل إعلامي"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation column annual label",
       "description": "Per year",
       "from": "platform regulation gain for disinformation column annual",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Spalte jährlich des Gewinns durch Plattformregulierung bei Desinformation",
+          "description": "Pro Jahr"
+        },
+        "it": {
+          "name": "etichetta della colonna annuale del guadagno da regolamentazione delle piattaforme per disinformazione",
+          "description": "All'anno"
+        },
+        "fr": {
+          "name": "libellé de la colonne annuelle du gain par régulation des plateformes pour désinformation",
+          "description": "Par an"
+        },
+        "es": {
+          "name": "etiqueta de la columna anual de la ganancia por regulación de plataformas para desinformación",
+          "description": "Al año"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益年度列标签",
+          "description": "每年"
+        },
+        "ar": {
+          "name": "تسمية العمود السنوي لكسب تنظيم المنصات في تضليل إعلامي",
+          "description": "سنويًا"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation row groups",
       "from": "platform regulation gain for disinformation",
       "verb": "has a",
-      "to": "calculator row group"
+      "to": "calculator row group",
+      "translations": {
+        "de": {
+          "name": "Zeilengruppen des Gewinns durch Plattformregulierung bei Desinformation"
+        },
+        "it": {
+          "name": "gruppi di righe del guadagno da regolamentazione delle piattaforme per disinformazione"
+        },
+        "fr": {
+          "name": "groupes de lignes du gain par régulation des plateformes pour désinformation"
+        },
+        "es": {
+          "name": "grupos de filas de la ganancia por regulación de plataformas para desinformación"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益行组"
+        },
+        "ar": {
+          "name": "مجموعات الصفوف لكسب تنظيم المنصات في تضليل إعلامي"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation rows loss reduction",
       "from": "platform regulation gain for disinformation row groups",
       "verb": "has a",
-      "to": "loss reduction"
+      "to": "loss reduction",
+      "translations": {
+        "de": {
+          "name": "Zeilen Verlustreduktion des Gewinns durch Plattformregulierung bei Desinformation"
+        },
+        "it": {
+          "name": "righe riduzione della perdita del guadagno da regolamentazione delle piattaforme per disinformazione"
+        },
+        "fr": {
+          "name": "lignes réduction de la perte du gain par régulation des plateformes pour désinformation"
+        },
+        "es": {
+          "name": "filas reducción de la pérdida de la ganancia por regulación de plataformas para desinformación"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益损失削减行组"
+        },
+        "ar": {
+          "name": "صفوف تخفيض الخسارة لكسب تنظيم المنصات في تضليل إعلامي"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation rows loss reduction label",
       "description": "Share of the loss avoided",
       "from": "platform regulation gain for disinformation rows loss reduction",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeilen Verlustreduktion des Gewinns durch Plattformregulierung bei Desinformation",
+          "description": "Vermiedener Anteil des Verlusts"
+        },
+        "it": {
+          "name": "etichetta delle righe riduzione della perdita del guadagno da regolamentazione delle piattaforme per disinformazione",
+          "description": "Quota della perdita evitata"
+        },
+        "fr": {
+          "name": "libellé des lignes réduction de la perte du gain par régulation des plateformes pour désinformation",
+          "description": "Part de la perte évitée"
+        },
+        "es": {
+          "name": "etiqueta de las filas reducción de la pérdida de la ganancia por regulación de plataformas para desinformación",
+          "description": "Parte de la pérdida evitada"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益损失削减行组标签",
+          "description": "所避免的损失份额"
+        },
+        "ar": {
+          "name": "تسمية صفوف تخفيض الخسارة لكسب تنظيم المنصات في تضليل إعلامي",
+          "description": "حصة الخسارة المتجنَّبة"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation row reduction potential",
       "from": "platform regulation gain for disinformation rows loss reduction",
       "verb": "has a",
-      "to": "platform regulation gain for disinformation reduction potential"
+      "to": "platform regulation gain for disinformation reduction potential",
+      "translations": {
+        "de": {
+          "name": "Zeile Reduktionspotenzial des Gewinns durch Plattformregulierung bei Desinformation"
+        },
+        "it": {
+          "name": "riga potenziale di riduzione del guadagno da regolamentazione delle piattaforme per disinformazione"
+        },
+        "fr": {
+          "name": "ligne potentiel de réduction du gain par régulation des plateformes pour désinformation"
+        },
+        "es": {
+          "name": "fila potencial de reducción de la ganancia por regulación de plataformas para desinformación"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益削减潜力行"
+        },
+        "ar": {
+          "name": "صف إمكانية التخفيض لكسب تنظيم المنصات في تضليل إعلامي"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation row reduction potential label",
       "description": "Reduction potential once in place everywhere",
       "from": "platform regulation gain for disinformation row reduction potential",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile Reduktionspotenzial des Gewinns durch Plattformregulierung bei Desinformation",
+          "description": "Reduktionspotenzial, sobald überall eingeführt"
+        },
+        "it": {
+          "name": "etichetta della riga potenziale di riduzione del guadagno da regolamentazione delle piattaforme per disinformazione",
+          "description": "Potenziale di riduzione una volta in vigore ovunque"
+        },
+        "fr": {
+          "name": "libellé de la ligne potentiel de réduction du gain par régulation des plateformes pour désinformation",
+          "description": "Potentiel de réduction une fois en place partout"
+        },
+        "es": {
+          "name": "etiqueta de la fila potencial de reducción de la ganancia por regulación de plataformas para desinformación",
+          "description": "Potencial de reducción una vez implantado en todas partes"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益削减潜力行标签",
+          "description": "在各地实施后的削减潜力"
+        },
+        "ar": {
+          "name": "تسمية صف إمكانية التخفيض لكسب تنظيم المنصات في تضليل إعلامي",
+          "description": "إمكانية التخفيض بعد التطبيق في كل مكان"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation row reduction potential hint",
       "description": "{result:platform regulation gain for disinformation reach:0} % reach times {result:platform regulation gain for disinformation effect:0} % effect",
       "from": "platform regulation gain for disinformation row reduction potential",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile Reduktionspotenzial des Gewinns durch Plattformregulierung bei Desinformation",
+          "description": "{result:Reichweite des Gewinns durch Plattformregulierung bei Desinformation:0} % Reichweite mal {result:Effekt des Gewinns durch Plattformregulierung bei Desinformation:0} % Effekt"
+        },
+        "it": {
+          "name": "suggerimento della riga potenziale di riduzione del guadagno da regolamentazione delle piattaforme per disinformazione",
+          "description": "{result:copertura del guadagno da regolamentazione delle piattaforme per disinformazione:0} % di copertura moltiplicato per {result:effetto del guadagno da regolamentazione delle piattaforme per disinformazione:0} % di effetto"
+        },
+        "fr": {
+          "name": "indication de la ligne potentiel de réduction du gain par régulation des plateformes pour désinformation",
+          "description": "{result:portée du gain par régulation des plateformes pour désinformation:0} % de portée multipliés par {result:effet du gain par régulation des plateformes pour désinformation:0} % d'effet"
+        },
+        "es": {
+          "name": "indicación de la fila potencial de reducción de la ganancia por regulación de plataformas para desinformación",
+          "description": "{result:alcance de la ganancia por regulación de plataformas para desinformación:0} % de alcance multiplicado por {result:efecto de la ganancia por regulación de plataformas para desinformación:0} % de efecto"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益削减潜力行提示",
+          "description": "{result:平台监管对虚假信息的增益覆盖面:0}%覆盖面乘以{result:平台监管对虚假信息的增益效应:0}%效应"
+        },
+        "ar": {
+          "name": "تلميح صف إمكانية التخفيض لكسب تنظيم المنصات في تضليل إعلامي",
+          "description": "مدى وصول بنسبة {result:مدى الوصول لكسب تنظيم المنصات في تضليل إعلامي:0} % مضروبًا في أثر بنسبة {result:الأثر لكسب تنظيم المنصات في تضليل إعلامي:0} %"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation row loss reduction",
       "from": "platform regulation gain for disinformation rows loss reduction",
       "verb": "has a",
-      "to": "platform regulation gain for disinformation loss reduction"
+      "to": "platform regulation gain for disinformation loss reduction",
+      "translations": {
+        "de": {
+          "name": "Zeile Verlustreduktion des Gewinns durch Plattformregulierung bei Desinformation"
+        },
+        "it": {
+          "name": "riga riduzione della perdita del guadagno da regolamentazione delle piattaforme per disinformazione"
+        },
+        "fr": {
+          "name": "ligne réduction de la perte du gain par régulation des plateformes pour désinformation"
+        },
+        "es": {
+          "name": "fila reducción de la pérdida de la ganancia por regulación de plataformas para desinformación"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益损失削减行"
+        },
+        "ar": {
+          "name": "صف تخفيض الخسارة لكسب تنظيم المنصات في تضليل إعلامي"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation row loss reduction label",
       "description": "Loss reduction",
       "from": "platform regulation gain for disinformation row loss reduction",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile Verlustreduktion des Gewinns durch Plattformregulierung bei Desinformation",
+          "description": "Verlustreduktion"
+        },
+        "it": {
+          "name": "etichetta della riga riduzione della perdita del guadagno da regolamentazione delle piattaforme per disinformazione",
+          "description": "Riduzione della perdita"
+        },
+        "fr": {
+          "name": "libellé de la ligne réduction de la perte du gain par régulation des plateformes pour désinformation",
+          "description": "Réduction de la perte"
+        },
+        "es": {
+          "name": "etiqueta de la fila reducción de la pérdida de la ganancia por regulación de plataformas para desinformación",
+          "description": "Reducción de la pérdida"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益损失削减行标签",
+          "description": "损失削减"
+        },
+        "ar": {
+          "name": "تسمية صف تخفيض الخسارة لكسب تنظيم المنصات في تضليل إعلامي",
+          "description": "تخفيض الخسارة"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation row loss reduction hint",
       "description": "the reduction potential times the probability of {result:platform regulation gain for disinformation fulfillment probability:0} % that the rules are in place worldwide; 10 % in the start page table",
       "from": "platform regulation gain for disinformation row loss reduction",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile Verlustreduktion des Gewinns durch Plattformregulierung bei Desinformation",
+          "description": "das Reduktionspotenzial mal die Wahrscheinlichkeit von {result:Erfüllungswahrscheinlichkeit des Gewinns durch Plattformregulierung bei Desinformation:0} %, dass die Regeln weltweit gelten; 10 % in der Tabelle der Startseite"
+        },
+        "it": {
+          "name": "suggerimento della riga riduzione della perdita del guadagno da regolamentazione delle piattaforme per disinformazione",
+          "description": "il potenziale di riduzione moltiplicato per la probabilità del {result:probabilità di realizzazione del guadagno da regolamentazione delle piattaforme per disinformazione:0} % che le regole siano in vigore in tutto il mondo; 10 % nella tabella della pagina iniziale"
+        },
+        "fr": {
+          "name": "indication de la ligne réduction de la perte du gain par régulation des plateformes pour désinformation",
+          "description": "le potentiel de réduction multiplié par la probabilité de {result:probabilité de réalisation du gain par régulation des plateformes pour désinformation:0} % que les règles soient en place dans le monde entier ; 10 % dans le tableau de la page d'accueil"
+        },
+        "es": {
+          "name": "indicación de la fila reducción de la pérdida de la ganancia por regulación de plataformas para desinformación",
+          "description": "el potencial de reducción multiplicado por la probabilidad del {result:probabilidad de realización de la ganancia por regulación de plataformas para desinformación:0} % de que las normas estén implantadas en todo el mundo; 10 % en la tabla de la página de inicio"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益损失削减行提示",
+          "description": "削减潜力乘以规则在全世界实施的概率{result:平台监管对虚假信息的增益实现概率:0}%；首页表格中为10%"
+        },
+        "ar": {
+          "name": "تلميح صف تخفيض الخسارة لكسب تنظيم المنصات في تضليل إعلامي",
+          "description": "إمكانية التخفيض مضروبة في احتمال تطبيق القواعد في جميع أنحاء العالم البالغ {result:احتمال التحقيق لكسب تنظيم المنصات في تضليل إعلامي:0} %؛ 10 % في جدول الصفحة الرئيسية"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation row loss reduction highlight",
       "from": "platform regulation gain for disinformation row loss reduction",
       "verb": "has a",
-      "to": "calculator highlight"
+      "to": "calculator highlight",
+      "translations": {
+        "de": {
+          "name": "Hervorhebung der Zeile Verlustreduktion des Gewinns durch Plattformregulierung bei Desinformation"
+        },
+        "it": {
+          "name": "evidenziazione della riga riduzione della perdita del guadagno da regolamentazione delle piattaforme per disinformazione"
+        },
+        "fr": {
+          "name": "mise en évidence de la ligne réduction de la perte du gain par régulation des plateformes pour désinformation"
+        },
+        "es": {
+          "name": "resaltado de la fila reducción de la pérdida de la ganancia por regulación de plataformas para desinformación"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益损失削减行突出显示"
+        },
+        "ar": {
+          "name": "إبراز صف تخفيض الخسارة لكسب تنظيم المنصات في تضليل إعلامي"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation row loss reduction order",
       "from": "platform regulation gain for disinformation row loss reduction",
       "verb": "is follower of",
-      "to": "platform regulation gain for disinformation row reduction potential"
+      "to": "platform regulation gain for disinformation row reduction potential",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeile Verlustreduktion des Gewinns durch Plattformregulierung bei Desinformation"
+        },
+        "it": {
+          "name": "ordine della riga riduzione della perdita del guadagno da regolamentazione delle piattaforme per disinformazione"
+        },
+        "fr": {
+          "name": "ordre de la ligne réduction de la perte du gain par régulation des plateformes pour désinformation"
+        },
+        "es": {
+          "name": "orden de la fila reducción de la pérdida de la ganancia por regulación de plataformas para desinformación"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益损失削减行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صف تخفيض الخسارة لكسب تنظيم المنصات في تضليل إعلامي"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation rows gain",
       "from": "platform regulation gain for disinformation row groups",
       "verb": "has a",
-      "to": "gain"
+      "to": "gain",
+      "translations": {
+        "de": {
+          "name": "Zeilen Gewinn des Gewinns durch Plattformregulierung bei Desinformation"
+        },
+        "it": {
+          "name": "righe guadagno del guadagno da regolamentazione delle piattaforme per disinformazione"
+        },
+        "fr": {
+          "name": "lignes gain du gain par régulation des plateformes pour désinformation"
+        },
+        "es": {
+          "name": "filas ganancia de la ganancia por regulación de plataformas para desinformación"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益增益行"
+        },
+        "ar": {
+          "name": "صفوف الكسب لكسب تنظيم المنصات في تضليل إعلامي"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation rows gain label",
       "description": "Gain in trillion EUR per year",
       "from": "platform regulation gain for disinformation rows gain",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeilen Gewinn des Gewinns durch Plattformregulierung bei Desinformation",
+          "description": "Gewinn in Billionen EUR pro Jahr"
+        },
+        "it": {
+          "name": "etichetta delle righe guadagno del guadagno da regolamentazione delle piattaforme per disinformazione",
+          "description": "Guadagno in migliaia di miliardi di EUR all'anno"
+        },
+        "fr": {
+          "name": "libellé des lignes gain du gain par régulation des plateformes pour désinformation",
+          "description": "Gain en billions d'EUR par an"
+        },
+        "es": {
+          "name": "etiqueta de las filas ganancia de la ganancia por regulación de plataformas para desinformación",
+          "description": "Ganancia en billones de EUR al año"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益增益行标签",
+          "description": "增益（万亿欧元/年）"
+        },
+        "ar": {
+          "name": "تسمية صفوف الكسب لكسب تنظيم المنصات في تضليل إعلامي",
+          "description": "الكسب بتريليونات اليورو سنويًا"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation rows gain order",
       "from": "platform regulation gain for disinformation rows gain",
       "verb": "is follower of",
-      "to": "platform regulation gain for disinformation rows loss reduction"
+      "to": "platform regulation gain for disinformation rows loss reduction",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeilen Gewinn des Gewinns durch Plattformregulierung bei Desinformation"
+        },
+        "it": {
+          "name": "ordine delle righe guadagno del guadagno da regolamentazione delle piattaforme per disinformazione"
+        },
+        "fr": {
+          "name": "ordre des lignes gain du gain par régulation des plateformes pour désinformation"
+        },
+        "es": {
+          "name": "orden de las filas ganancia de la ganancia por regulación de plataformas para desinformación"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益增益行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صفوف الكسب لكسب تنظيم المنصات في تضليل إعلامي"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation row potential loss",
       "from": "platform regulation gain for disinformation rows gain",
       "verb": "has a",
-      "to": "platform regulation gain for disinformation potential loss"
+      "to": "platform regulation gain for disinformation potential loss",
+      "translations": {
+        "de": {
+          "name": "Zeile potenzieller Verlust des Gewinns durch Plattformregulierung bei Desinformation"
+        },
+        "it": {
+          "name": "riga perdita potenziale del guadagno da regolamentazione delle piattaforme per disinformazione"
+        },
+        "fr": {
+          "name": "ligne perte potentielle du gain par régulation des plateformes pour désinformation"
+        },
+        "es": {
+          "name": "fila pérdida potencial de la ganancia por regulación de plataformas para desinformación"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益潜在损失行"
+        },
+        "ar": {
+          "name": "صف الخسارة المحتملة لكسب تنظيم المنصات في تضليل إعلامي"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation row potential loss label",
       "description": "Potential loss of disinformation",
       "from": "platform regulation gain for disinformation row potential loss",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile potenzieller Verlust des Gewinns durch Plattformregulierung bei Desinformation",
+          "description": "Potenzieller Verlust durch Desinformation"
+        },
+        "it": {
+          "name": "etichetta della riga perdita potenziale del guadagno da regolamentazione delle piattaforme per disinformazione",
+          "description": "Perdita potenziale dovuta alla disinformazione"
+        },
+        "fr": {
+          "name": "libellé de la ligne perte potentielle du gain par régulation des plateformes pour désinformation",
+          "description": "Perte potentielle due à la désinformation"
+        },
+        "es": {
+          "name": "etiqueta de la fila pérdida potencial de la ganancia por regulación de plataformas para desinformación",
+          "description": "Pérdida potencial por desinformación"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益潜在损失行标签",
+          "description": "虚假信息的潜在损失"
+        },
+        "ar": {
+          "name": "تسمية صف الخسارة المحتملة لكسب تنظيم المنصات في تضليل إعلامي",
+          "description": "الخسارة المحتملة الناجمة عن التضليل الإعلامي"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation row potential loss hint",
       "description": "the number of the start page table, explained by its own calculator",
       "from": "platform regulation gain for disinformation row potential loss",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile potenzieller Verlust des Gewinns durch Plattformregulierung bei Desinformation",
+          "description": "die Zahl der Tabelle der Startseite, erklärt durch ihren eigenen Rechner"
+        },
+        "it": {
+          "name": "suggerimento della riga perdita potenziale del guadagno da regolamentazione delle piattaforme per disinformazione",
+          "description": "il numero della tabella della pagina iniziale, spiegato dal suo calcolatore"
+        },
+        "fr": {
+          "name": "indication de la ligne perte potentielle du gain par régulation des plateformes pour désinformation",
+          "description": "le nombre du tableau de la page d'accueil, expliqué par son propre calculateur"
+        },
+        "es": {
+          "name": "indicación de la fila pérdida potencial de la ganancia por regulación de plataformas para desinformación",
+          "description": "el número de la tabla de la página de inicio, explicado por su propia calculadora"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益潜在损失行提示",
+          "description": "首页表格中的数字，由其自己的计算器解释"
+        },
+        "ar": {
+          "name": "تلميح صف الخسارة المحتملة لكسب تنظيم المنصات في تضليل إعلامي",
+          "description": "رقم جدول الصفحة الرئيسية، الذي تشرحه حاسبته الخاصة"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation row potential gain",
       "from": "platform regulation gain for disinformation rows gain",
       "verb": "has a",
-      "to": "platform regulation gain for disinformation potential gain"
+      "to": "platform regulation gain for disinformation potential gain",
+      "translations": {
+        "de": {
+          "name": "Zeile potenzieller Gewinn des Gewinns durch Plattformregulierung bei Desinformation"
+        },
+        "it": {
+          "name": "riga guadagno potenziale del guadagno da regolamentazione delle piattaforme per disinformazione"
+        },
+        "fr": {
+          "name": "ligne gain potentiel du gain par régulation des plateformes pour désinformation"
+        },
+        "es": {
+          "name": "fila ganancia potencial de la ganancia por regulación de plataformas para desinformación"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益潜在增益行"
+        },
+        "ar": {
+          "name": "صف الكسب المحتمل لكسب تنظيم المنصات في تضليل إعلامي"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation row potential gain label",
       "description": "Potential gain",
       "from": "platform regulation gain for disinformation row potential gain",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile potenzieller Gewinn des Gewinns durch Plattformregulierung bei Desinformation",
+          "description": "Potenzieller Gewinn"
+        },
+        "it": {
+          "name": "etichetta della riga guadagno potenziale del guadagno da regolamentazione delle piattaforme per disinformazione",
+          "description": "Guadagno potenziale"
+        },
+        "fr": {
+          "name": "libellé de la ligne gain potentiel du gain par régulation des plateformes pour désinformation",
+          "description": "Gain potentiel"
+        },
+        "es": {
+          "name": "etiqueta de la fila ganancia potencial de la ganancia por regulación de plataformas para desinformación",
+          "description": "Ganancia potencial"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益潜在增益行标签",
+          "description": "潜在增益"
+        },
+        "ar": {
+          "name": "تسمية صف الكسب المحتمل لكسب تنظيم المنصات في تضليل إعلامي",
+          "description": "الكسب المحتمل"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation row potential gain hint",
       "description": "the potential loss times the loss reduction of {result:platform regulation gain for disinformation loss reduction:1} %; 0.18 in the start page table",
       "from": "platform regulation gain for disinformation row potential gain",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile potenzieller Gewinn des Gewinns durch Plattformregulierung bei Desinformation",
+          "description": "der potenzielle Verlust mal die Verlustreduktion von {result:Verlustreduktion des Gewinns durch Plattformregulierung bei Desinformation:1} %; 0,18 in der Tabelle der Startseite"
+        },
+        "it": {
+          "name": "suggerimento della riga guadagno potenziale del guadagno da regolamentazione delle piattaforme per disinformazione",
+          "description": "la perdita potenziale moltiplicata per la riduzione della perdita del {result:riduzione della perdita del guadagno da regolamentazione delle piattaforme per disinformazione:1} %; 0,18 nella tabella della pagina iniziale"
+        },
+        "fr": {
+          "name": "indication de la ligne gain potentiel du gain par régulation des plateformes pour désinformation",
+          "description": "la perte potentielle multipliée par la réduction de la perte de {result:réduction de la perte du gain par régulation des plateformes pour désinformation:1} % ; 0,18 dans le tableau de la page d'accueil"
+        },
+        "es": {
+          "name": "indicación de la fila ganancia potencial de la ganancia por regulación de plataformas para desinformación",
+          "description": "la pérdida potencial multiplicada por la reducción de la pérdida del {result:reducción de la pérdida de la ganancia por regulación de plataformas para desinformación:1} %; 0,18 en la tabla de la página de inicio"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益潜在增益行提示",
+          "description": "潜在损失乘以{result:平台监管对虚假信息的增益损失削减:1}%的损失削减；首页表格中为0.18"
+        },
+        "ar": {
+          "name": "تلميح صف الكسب المحتمل لكسب تنظيم المنصات في تضليل إعلامي",
+          "description": "الخسارة المحتملة مضروبة في تخفيض الخسارة البالغ {result:تخفيض الخسارة لكسب تنظيم المنصات في تضليل إعلامي:1} %؛ 0.18 في جدول الصفحة الرئيسية"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation row potential gain highlight",
       "from": "platform regulation gain for disinformation row potential gain",
       "verb": "has a",
-      "to": "calculator highlight"
+      "to": "calculator highlight",
+      "translations": {
+        "de": {
+          "name": "Hervorhebung der Zeile potenzieller Gewinn des Gewinns durch Plattformregulierung bei Desinformation"
+        },
+        "it": {
+          "name": "evidenziazione della riga guadagno potenziale del guadagno da regolamentazione delle piattaforme per disinformazione"
+        },
+        "fr": {
+          "name": "mise en évidence de la ligne gain potentiel du gain par régulation des plateformes pour désinformation"
+        },
+        "es": {
+          "name": "resaltado de la fila ganancia potencial de la ganancia por regulación de plataformas para desinformación"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益潜在增益行突出显示"
+        },
+        "ar": {
+          "name": "إبراز صف الكسب المحتمل لكسب تنظيم المنصات في تضليل إعلامي"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation row potential gain order",
       "from": "platform regulation gain for disinformation row potential gain",
       "verb": "is follower of",
-      "to": "platform regulation gain for disinformation row potential loss"
+      "to": "platform regulation gain for disinformation row potential loss",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeile potenzieller Gewinn des Gewinns durch Plattformregulierung bei Desinformation"
+        },
+        "it": {
+          "name": "ordine della riga guadagno potenziale del guadagno da regolamentazione delle piattaforme per disinformazione"
+        },
+        "fr": {
+          "name": "ordre de la ligne gain potentiel du gain par régulation des plateformes pour désinformation"
+        },
+        "es": {
+          "name": "orden de la fila ganancia potencial de la ganancia por regulación de plataformas para desinformación"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益潜在增益行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صف الكسب المحتمل لكسب تنظيم المنصات في تضليل إعلامي"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation notes",
       "from": "platform regulation gain for disinformation",
       "verb": "has a",
-      "to": "calculator note"
+      "to": "calculator note",
+      "translations": {
+        "de": {
+          "name": "Anmerkungen des Gewinns durch Plattformregulierung bei Desinformation"
+        },
+        "it": {
+          "name": "note del guadagno da regolamentazione delle piattaforme per disinformazione"
+        },
+        "fr": {
+          "name": "notes du gain par régulation des plateformes pour désinformation"
+        },
+        "es": {
+          "name": "notas de la ganancia por regulación de plataformas para desinformación"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益注释"
+        },
+        "ar": {
+          "name": "ملاحظات كسب تنظيم المنصات في تضليل إعلامي"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation notes label",
       "description": "Notes",
       "from": "platform regulation gain for disinformation notes",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkungen des Gewinns durch Plattformregulierung bei Desinformation",
+          "description": "Anmerkungen"
+        },
+        "it": {
+          "name": "etichetta delle note del guadagno da regolamentazione delle piattaforme per disinformazione",
+          "description": "Note"
+        },
+        "fr": {
+          "name": "libellé des notes du gain par régulation des plateformes pour désinformation",
+          "description": "Notes"
+        },
+        "es": {
+          "name": "etiqueta de las notas de la ganancia por regulación de plataformas para desinformación",
+          "description": "Notas"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益注释标签",
+          "description": "注释"
+        },
+        "ar": {
+          "name": "تسمية ملاحظات كسب تنظيم المنصات في تضليل إعلامي",
+          "description": "ملاحظات"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation note public discourse",
       "description": "The start page sets the loss reduction of the platform regulation equal to the assumed 10 % by which the rules reduce the disinformation in the public discourse (problem_disinformation.json); no study measures this share. This page keeps the 10 % as the default result and builds it from three drivers: one half of the loss spreads over the covered platforms, the rules remove 40 % of it and they are in place worldwide with even odds, 50 % times 40 % times 50 % = 10 %.",
       "from": "platform regulation gain for disinformation notes",
       "verb": "has a",
-      "to": "public discourse"
+      "to": "public discourse",
+      "translations": {
+        "de": {
+          "name": "Anmerkung öffentlicher Diskurs des Gewinns durch Plattformregulierung bei Desinformation",
+          "description": "Die Startseite setzt die Verlustreduktion der Plattformregulierung gleich den angenommenen 10 %, um die die Regeln die Desinformation im öffentlichen Diskurs verringern (problem_disinformation.json); keine Studie misst diesen Anteil. Diese Seite behält die 10 % als Standardergebnis bei und bildet es aus drei Treibern: die Hälfte des Verlusts verbreitet sich über die erfassten Plattformen, die Regeln entfernen 40 % davon, und sie gelten mit einer 50:50-Chance weltweit, 50 % mal 40 % mal 50 % = 10 %."
+        },
+        "it": {
+          "name": "nota discorso pubblico del guadagno da regolamentazione delle piattaforme per disinformazione",
+          "description": "La pagina iniziale pone la riduzione della perdita della regolamentazione delle piattaforme pari al 10 % ipotizzato di cui le regole riducono la disinformazione nel discorso pubblico (problem_disinformation.json); nessuno studio misura questa quota. Questa pagina mantiene il 10 % come risultato predefinito e lo costruisce da tre fattori: metà della perdita si diffonde attraverso le piattaforme coperte, le regole ne rimuovono il 40 % e sono in vigore in tutto il mondo con pari probabilità, 50 % per 40 % per 50 % = 10 %."
+        },
+        "fr": {
+          "name": "note discours public du gain par régulation des plateformes pour désinformation",
+          "description": "La page d'accueil fixe la réduction de la perte de la régulation des plateformes à hauteur des 10 % supposés dont les règles réduisent la désinformation dans le discours public (problem_disinformation.json) ; aucune étude ne mesure cette part. Cette page garde les 10 % comme résultat par défaut et les construit à partir de trois facteurs : la moitié de la perte se propage par les plateformes couvertes, les règles en suppriment 40 % et elles sont en place dans le monde entier avec une chance sur deux, 50 % fois 40 % fois 50 % = 10 %."
+        },
+        "es": {
+          "name": "nota discurso público de la ganancia por regulación de plataformas para desinformación",
+          "description": "La página de inicio iguala la reducción de la pérdida de la regulación de plataformas al 10 % supuesto en que las normas reducen la desinformación en el discurso público (problem_disinformation.json); ningún estudio mide esta parte. Esta página mantiene el 10 % como resultado predeterminado y lo construye a partir de tres factores: la mitad de la pérdida se propaga por las plataformas cubiertas, las normas eliminan el 40 % de ella y están implantadas en todo el mundo con probabilidades parejas, 50 % por 40 % por 50 % = 10 %."
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益公共话语注释",
+          "description": "首页将平台监管的损失削减设定为等于假定的10%，即这些规则使公共话语中的虚假信息减少的比例（problem_disinformation.json）；没有研究测量这一份额。本页将10%保留为默认结果，并由三个驱动因素构建：一半的损失经由所覆盖的平台传播，规则清除其中的40%，并且这些规则以五五开的概率在全世界实施，50%乘以40%乘以50% = 10%。"
+        },
+        "ar": {
+          "name": "ملاحظة الخطاب العام لكسب تنظيم المنصات في تضليل إعلامي",
+          "description": "تجعل الصفحة الرئيسية تخفيض الخسارة لتنظيم المنصات مساويًا لنسبة 10 % المفترضة التي تقلّص بها القواعد التضليل الإعلامي في الخطاب العام (problem_disinformation.json)؛ ولا تقيس أي دراسة هذه الحصة. تحتفظ هذه الصفحة بنسبة 10 % كنتيجة افتراضية وتبنيها من ثلاثة محركات: نصف الخسارة ينتشر عبر المنصات المشمولة، وتزيل القواعد 40 % منه، وتُطبَّق في جميع أنحاء العالم باحتمالات متساوية، 50 % مضروبًا في 40 % مضروبًا في 50 % = 10 %."
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation note public discourse label",
       "description": "Why 10 percent",
       "from": "platform regulation gain for disinformation note public discourse",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkung öffentlicher Diskurs des Gewinns durch Plattformregulierung bei Desinformation",
+          "description": "Warum 10 Prozent"
+        },
+        "it": {
+          "name": "etichetta della nota discorso pubblico del guadagno da regolamentazione delle piattaforme per disinformazione",
+          "description": "Perché il 10 per cento"
+        },
+        "fr": {
+          "name": "libellé de la note discours public du gain par régulation des plateformes pour désinformation",
+          "description": "Pourquoi 10 pour cent"
+        },
+        "es": {
+          "name": "etiqueta de la nota discurso público de la ganancia por regulación de plataformas para desinformación",
+          "description": "Por qué el 10 por ciento"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益公共话语注释标签",
+          "description": "为什么是百分之十"
+        },
+        "ar": {
+          "name": "تسمية ملاحظة الخطاب العام لكسب تنظيم المنصات في تضليل إعلامي",
+          "description": "لماذا 10 في المئة"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation note today",
       "description": "Today the Digital Services Act is the main binding platform rule set; it covers the European Union with about 450 million people {source:Digital Services Act (EU) 2022/2065}, at most 8 % of the 5.5 billion people online {source:ITU Facts and Figures 2024}. With a fulfillment of 8 % instead of 50 % and the other drivers unchanged the loss reduction is about 1.6 % and the gain about 0.006 trillion EUR per year; the rules of other countries are not counted.",
       "from": "platform regulation gain for disinformation notes",
       "verb": "has a",
-      "to": "platform regulation gain for disinformation fulfillment probability"
+      "to": "platform regulation gain for disinformation fulfillment probability",
+      "translations": {
+        "de": {
+          "name": "Anmerkung heutiger Stand des Gewinns durch Plattformregulierung bei Desinformation",
+          "description": "Heute ist das Gesetz über digitale Dienste das wichtigste verbindliche Regelwerk für Plattformen; es gilt für die Europäische Union mit etwa 450 Millionen Menschen {source:Digital Services Act (EU) 2022/2065}, höchstens 8 % der 5,5 Milliarden Menschen online {source:ITU Facts and Figures 2024}. Mit einer Erfüllung von 8 % statt 50 % und sonst unveränderten Treibern beträgt die Verlustreduktion etwa 1,6 % und der Gewinn etwa 0,006 Billionen EUR pro Jahr; die Regeln anderer Länder werden nicht gezählt."
+        },
+        "it": {
+          "name": "nota situazione attuale del guadagno da regolamentazione delle piattaforme per disinformazione",
+          "description": "Oggi la legge sui servizi digitali è il principale insieme di regole vincolanti per le piattaforme; copre l'Unione europea con circa 450 milioni di persone {source:Digital Services Act (EU) 2022/2065}, al massimo l'8 % dei 5,5 miliardi di persone online {source:ITU Facts and Figures 2024}. Con una realizzazione dell'8 % invece del 50 % e gli altri fattori invariati, la riduzione della perdita è di circa l'1,6 % e il guadagno di circa 0,006 migliaia di miliardi di EUR all'anno; le regole di altri paesi non sono contate."
+        },
+        "fr": {
+          "name": "note situation actuelle du gain par régulation des plateformes pour désinformation",
+          "description": "Aujourd'hui, le règlement sur les services numériques est le principal ensemble de règles contraignantes pour les plateformes ; il couvre l'Union européenne avec environ 450 millions de personnes {source:Digital Services Act (EU) 2022/2065}, au plus 8 % des 5,5 milliards de personnes en ligne {source:ITU Facts and Figures 2024}. Avec une réalisation de 8 % au lieu de 50 % et les autres facteurs inchangés, la réduction de la perte est d'environ 1,6 % et le gain d'environ 0,006 billion d'EUR par an ; les règles d'autres pays ne sont pas comptées."
+        },
+        "es": {
+          "name": "nota situación actual de la ganancia por regulación de plataformas para desinformación",
+          "description": "Hoy la Ley de Servicios Digitales es el principal conjunto de normas vinculantes para las plataformas; cubre la Unión Europea con unos 450 millones de personas {source:Digital Services Act (EU) 2022/2065}, como máximo el 8 % de los 5,5 mil millones de personas conectadas {source:ITU Facts and Figures 2024}. Con una realización del 8 % en lugar del 50 % y los demás factores sin cambios, la reducción de la pérdida es de alrededor del 1,6 % y la ganancia de unos 0,006 billones de EUR al año; las normas de otros países no se cuentan."
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益现状注释",
+          "description": "如今，《数字服务法》是主要的具有约束力的平台规则体系；它覆盖约4.5亿人口的欧盟{source:Digital Services Act (EU) 2022/2065}，至多占55亿在线人口的8%{source:ITU Facts and Figures 2024}。若实现程度为8%而非50%，其他驱动因素不变，则损失削减约为1.6%，增益约为每年0.006万亿欧元；其他国家的规则未计入。"
+        },
+        "ar": {
+          "name": "ملاحظة الوضع الحالي لكسب تنظيم المنصات في تضليل إعلامي",
+          "description": "اليوم يُعدّ قانون الخدمات الرقمية مجموعة القواعد الملزمة الرئيسية للمنصات؛ وهو يشمل الاتحاد الأوروبي الذي يضم نحو 450 مليون شخص {source:Digital Services Act (EU) 2022/2065}، أي 8 % على الأكثر من 5.5 مليار شخص متصلين بالإنترنت {source:ITU Facts and Figures 2024}. ومع تحقق بنسبة 8 % بدلًا من 50 % وبقاء المحركات الأخرى دون تغيير، يبلغ تخفيض الخسارة نحو 1.6 % والكسب نحو 0.006 تريليون يورو سنويًا؛ ولا تُحتسب قواعد البلدان الأخرى."
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation note today label",
       "description": "The rules in place today",
       "from": "platform regulation gain for disinformation note today",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkung heutiger Stand des Gewinns durch Plattformregulierung bei Desinformation",
+          "description": "Die heute geltenden Regeln"
+        },
+        "it": {
+          "name": "etichetta della nota situazione attuale del guadagno da regolamentazione delle piattaforme per disinformazione",
+          "description": "Le regole in vigore oggi"
+        },
+        "fr": {
+          "name": "libellé de la note situation actuelle du gain par régulation des plateformes pour désinformation",
+          "description": "Les règles en place aujourd'hui"
+        },
+        "es": {
+          "name": "etiqueta de la nota situación actual de la ganancia por regulación de plataformas para desinformación",
+          "description": "Las normas vigentes hoy"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益现状注释标签",
+          "description": "现行规则"
+        },
+        "ar": {
+          "name": "تسمية ملاحظة الوضع الحالي لكسب تنظيم المنصات في تضليل إعلامي",
+          "description": "القواعد المطبَّقة اليوم"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation note today order",
       "from": "platform regulation gain for disinformation note today",
       "verb": "is follower of",
-      "to": "platform regulation gain for disinformation note public discourse"
+      "to": "platform regulation gain for disinformation note public discourse",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Anmerkung heutiger Stand des Gewinns durch Plattformregulierung bei Desinformation"
+        },
+        "it": {
+          "name": "ordine della nota situazione attuale del guadagno da regolamentazione delle piattaforme per disinformazione"
+        },
+        "fr": {
+          "name": "ordre de la note situation actuelle du gain par régulation des plateformes pour désinformation"
+        },
+        "es": {
+          "name": "orden de la nota situación actual de la ganancia por regulación de plataformas para desinformación"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益现状注释顺序"
+        },
+        "ar": {
+          "name": "ترتيب ملاحظة الوضع الحالي لكسب تنظيم المنصات في تضليل إعلامي"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation note model limits",
       "description": "one yearly loss times three shares that are independent of each other, of the country and of the time; the years until the rules are in place and until less disinformation shows in better political decisions and in the GDP are not counted; no move of the disinformation to platforms or channels without rules and no cost of removing legitimate content; the potential loss of disinformation is taken from the start page table as given",
       "from": "platform regulation gain for disinformation notes",
       "verb": "has a",
-      "to": "model limits"
+      "to": "model limits",
+      "translations": {
+        "de": {
+          "name": "Anmerkung Grenzen des Modells des Gewinns durch Plattformregulierung bei Desinformation",
+          "description": "ein jährlicher Verlust mal drei Anteile, die voneinander, vom Land und von der Zeit unabhängig sind; die Jahre, bis die Regeln gelten und bis sich weniger Desinformation in besseren politischen Entscheidungen und im BIP zeigt, werden nicht gezählt; keine Verlagerung der Desinformation auf Plattformen oder Kanäle ohne Regeln und keine Kosten durch das Entfernen legitimer Inhalte; der potenzielle Verlust durch Desinformation wird unverändert aus der Tabelle der Startseite übernommen"
+        },
+        "it": {
+          "name": "nota limiti del modello del guadagno da regolamentazione delle piattaforme per disinformazione",
+          "description": "una perdita annua moltiplicata per tre quote indipendenti l'una dall'altra, dal paese e dal tempo; gli anni fino all'entrata in vigore delle regole e fino a quando la minore disinformazione si manifesta in decisioni politiche migliori e nel PIL non sono contati; nessuno spostamento della disinformazione verso piattaforme o canali senza regole e nessun costo della rimozione di contenuti legittimi; la perdita potenziale dovuta alla disinformazione è ripresa così com'è dalla tabella della pagina iniziale"
+        },
+        "fr": {
+          "name": "note limites du modèle du gain par régulation des plateformes pour désinformation",
+          "description": "une perte annuelle multipliée par trois parts indépendantes les unes des autres, du pays et du temps ; les années jusqu'à la mise en place des règles et jusqu'à ce que la baisse de la désinformation se traduise par de meilleures décisions politiques et dans le PIB ne sont pas comptées ; aucun déplacement de la désinformation vers des plateformes ou des canaux sans règles et aucun coût de la suppression de contenus légitimes ; la perte potentielle due à la désinformation est reprise telle quelle du tableau de la page d'accueil"
+        },
+        "es": {
+          "name": "nota límites del modelo de la ganancia por regulación de plataformas para desinformación",
+          "description": "una pérdida anual multiplicada por tres partes independientes entre sí, del país y del tiempo; no se cuentan los años hasta que las normas estén implantadas ni hasta que la menor desinformación se refleje en mejores decisiones políticas y en el PIB; ningún desplazamiento de la desinformación a plataformas o canales sin normas y ningún coste por la eliminación de contenidos legítimos; la pérdida potencial por desinformación se toma tal cual de la tabla de la página de inicio"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益模型局限注释",
+          "description": "一个年度损失乘以三个份额，这三个份额彼此独立，也与国家和时间无关；规则实施之前的年份以及虚假信息减少在更好的政治决策和国内生产总值中显现之前的年份未计入；未考虑虚假信息向无规则的平台或渠道转移，也未考虑删除合法内容的成本；虚假信息的潜在损失按原样取自首页表格"
+        },
+        "ar": {
+          "name": "ملاحظة حدود النموذج لكسب تنظيم المنصات في تضليل إعلامي",
+          "description": "خسارة سنوية واحدة مضروبة في ثلاث حصص مستقلة بعضها عن بعض وعن البلد وعن الزمن؛ لا تُحتسب السنوات حتى تُطبَّق القواعد وحتى يظهر تراجع التضليل الإعلامي في قرارات سياسية أفضل وفي الناتج المحلي الإجمالي؛ لا انتقال للتضليل الإعلامي إلى منصات أو قنوات بلا قواعد ولا تكلفة لإزالة المحتوى المشروع؛ تؤخذ الخسارة المحتملة الناجمة عن التضليل الإعلامي من جدول الصفحة الرئيسية كما هي"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation note model limits label",
       "description": "Model limits",
       "from": "platform regulation gain for disinformation note model limits",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkung Grenzen des Modells des Gewinns durch Plattformregulierung bei Desinformation",
+          "description": "Grenzen des Modells"
+        },
+        "it": {
+          "name": "etichetta della nota limiti del modello del guadagno da regolamentazione delle piattaforme per disinformazione",
+          "description": "Limiti del modello"
+        },
+        "fr": {
+          "name": "libellé de la note limites du modèle du gain par régulation des plateformes pour désinformation",
+          "description": "Limites du modèle"
+        },
+        "es": {
+          "name": "etiqueta de la nota límites del modelo de la ganancia por regulación de plataformas para desinformación",
+          "description": "Límites del modelo"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益模型局限注释标签",
+          "description": "模型局限"
+        },
+        "ar": {
+          "name": "تسمية ملاحظة حدود النموذج لكسب تنظيم المنصات في تضليل إعلامي",
+          "description": "حدود النموذج"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation note model limits order",
       "from": "platform regulation gain for disinformation note model limits",
       "verb": "is follower of",
-      "to": "platform regulation gain for disinformation note today"
+      "to": "platform regulation gain for disinformation note today",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Anmerkung Grenzen des Modells des Gewinns durch Plattformregulierung bei Desinformation"
+        },
+        "it": {
+          "name": "ordine della nota limiti del modello del guadagno da regolamentazione delle piattaforme per disinformazione"
+        },
+        "fr": {
+          "name": "ordre de la note limites du modèle du gain par régulation des plateformes pour désinformation"
+        },
+        "es": {
+          "name": "orden de la nota límites del modelo de la ganancia por regulación de plataformas para desinformación"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益模型局限注释顺序"
+        },
+        "ar": {
+          "name": "ترتيب ملاحظة حدود النموذج لكسب تنظيم المنصات في تضليل إعلامي"
+        }
+      }
     }
   ],
   "formulas": [
@@ -885,7 +2801,33 @@
       "assigned": [
         "platform regulation gain for disinformation effect",
         "platform regulation gain for disinformation reach"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für das Reduktionspotenzial des Gewinns durch Plattformregulierung bei Desinformation",
+          "description": "der Anteil des potenziellen Verlusts durch Desinformation, den die Plattformregulierung vermeidet, sobald sie überall eingeführt ist: der Anteil des Verlusts, der sich über die erfassten Plattformen verbreitet, mal der Anteil davon, den die durchgesetzten Regeln entfernen"
+        },
+        "it": {
+          "name": "formula del potenziale di riduzione del guadagno da regolamentazione delle piattaforme per disinformazione",
+          "description": "la quota della perdita potenziale dovuta alla disinformazione che la regolamentazione delle piattaforme evita una volta in vigore ovunque: la quota della perdita che si diffonde attraverso le piattaforme coperte moltiplicata per la quota di essa che le regole applicate rimuovono"
+        },
+        "fr": {
+          "name": "formule du potentiel de réduction du gain par régulation des plateformes pour désinformation",
+          "description": "la part de la perte potentielle due à la désinformation que la régulation des plateformes évite une fois qu'elle est en place partout : la part de la perte qui se propage par les plateformes couvertes multipliée par la part de celle-ci que les règles appliquées suppriment"
+        },
+        "es": {
+          "name": "fórmula del potencial de reducción de la ganancia por regulación de plataformas para desinformación",
+          "description": "la parte de la pérdida potencial por desinformación que evita la regulación de plataformas una vez implantada en todas partes: la parte de la pérdida que se propaga por las plataformas cubiertas multiplicada por la parte de ella que eliminan las normas aplicadas"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益削减潜力公式",
+          "description": "平台监管在各地实施后所避免的虚假信息潜在损失的份额：经由所覆盖平台传播的损失份额乘以其中被强制执行的规则所清除的份额"
+        },
+        "ar": {
+          "name": "صيغة إمكانية التخفيض لكسب تنظيم المنصات في تضليل إعلامي",
+          "description": "حصة الخسارة المحتملة الناجمة عن التضليل الإعلامي التي يتجنبها تنظيم المنصات بعد تطبيقه في كل مكان: حصة الخسارة التي تنتشر عبر المنصات المشمولة مضروبة في الحصة منها التي تزيلها القواعد المطبَّقة"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation loss reduction formula",
@@ -894,7 +2836,33 @@
       "assigned": [
         "platform regulation gain for disinformation fulfillment probability",
         "platform regulation gain for disinformation reduction potential"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für die Verlustreduktion des Gewinns durch Plattformregulierung bei Desinformation",
+          "description": "der Anteil des potenziellen Verlusts durch Desinformation, den die Plattformregulierung vermeidet: das Reduktionspotenzial mal die Wahrscheinlichkeit, dass die Regeln weltweit gelten, dieselbe Kette wie bei der Verlustreduktion der verglichenen Lösungen gegen Desinformation"
+        },
+        "it": {
+          "name": "formula della riduzione della perdita del guadagno da regolamentazione delle piattaforme per disinformazione",
+          "description": "la quota della perdita potenziale dovuta alla disinformazione che la regolamentazione delle piattaforme evita: il potenziale di riduzione moltiplicato per la probabilità che le regole siano in vigore in tutto il mondo, la stessa catena della riduzione della perdita delle soluzioni contro la disinformazione confrontate"
+        },
+        "fr": {
+          "name": "formule de la réduction de la perte du gain par régulation des plateformes pour désinformation",
+          "description": "la part de la perte potentielle due à la désinformation que la régulation des plateformes évite : le potentiel de réduction multiplié par la probabilité que les règles soient en place dans le monde entier, la même chaîne que pour la réduction de la perte des solutions contre la désinformation comparées"
+        },
+        "es": {
+          "name": "fórmula de la reducción de la pérdida de la ganancia por regulación de plataformas para desinformación",
+          "description": "la parte de la pérdida potencial por desinformación que evita la regulación de plataformas: el potencial de reducción multiplicado por la probabilidad de que las normas estén implantadas en todo el mundo, la misma cadena que la reducción de la pérdida de las soluciones contra la desinformación comparadas"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益损失削减公式",
+          "description": "平台监管所避免的虚假信息潜在损失的份额：削减潜力乘以这些规则在全世界实施的概率，与所比较的虚假信息解决方案的损失削减为同一链条"
+        },
+        "ar": {
+          "name": "صيغة تخفيض الخسارة لكسب تنظيم المنصات في تضليل إعلامي",
+          "description": "حصة الخسارة المحتملة الناجمة عن التضليل الإعلامي التي يتجنبها تنظيم المنصات: إمكانية التخفيض مضروبة في احتمال تطبيق القواعد في جميع أنحاء العالم، وهي السلسلة نفسها المستخدمة في تخفيض الخسارة لحلول التضليل الإعلامي المقارنة"
+        }
+      }
     },
     {
       "name": "platform regulation gain for disinformation potential gain formula",
@@ -903,24 +2871,128 @@
       "assigned": [
         "platform regulation gain for disinformation loss reduction",
         "platform regulation gain for disinformation potential loss"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für den potenziellen Gewinn des Gewinns durch Plattformregulierung bei Desinformation",
+          "description": "der potenzielle Gewinn der Plattformregulierung in Billionen EUR pro Jahr: der potenzielle Verlust durch Desinformation mal die Verlustreduktion, sodass der Gewinn nie größer ist als der Verlust"
+        },
+        "it": {
+          "name": "formula del guadagno potenziale del guadagno da regolamentazione delle piattaforme per disinformazione",
+          "description": "il guadagno potenziale della regolamentazione delle piattaforme in migliaia di miliardi di EUR all'anno: la perdita potenziale dovuta alla disinformazione moltiplicata per la riduzione della perdita, così che il guadagno non sia mai maggiore della perdita"
+        },
+        "fr": {
+          "name": "formule du gain potentiel du gain par régulation des plateformes pour désinformation",
+          "description": "le gain potentiel de la régulation des plateformes en billions d'EUR par an : la perte potentielle due à la désinformation multipliée par la réduction de la perte, de sorte que le gain ne soit jamais supérieur à la perte"
+        },
+        "es": {
+          "name": "fórmula de la ganancia potencial de la ganancia por regulación de plataformas para desinformación",
+          "description": "la ganancia potencial de la regulación de plataformas en billones de EUR al año: la pérdida potencial por desinformación multiplicada por la reducción de la pérdida, de modo que la ganancia nunca sea mayor que la pérdida"
+        },
+        "zh": {
+          "name": "平台监管对虚假信息的增益潜在增益公式",
+          "description": "平台监管每年的潜在增益，单位为万亿欧元：虚假信息的潜在损失乘以损失削减，因此增益永远不会大于损失"
+        },
+        "ar": {
+          "name": "صيغة الكسب المحتمل لكسب تنظيم المنصات في تضليل إعلامي",
+          "description": "الكسب المحتمل لتنظيم المنصات بتريليونات اليورو سنويًا: الخسارة المحتملة الناجمة عن التضليل الإعلامي مضروبة في تخفيض الخسارة، بحيث لا يكون الكسب أكبر من الخسارة أبدًا"
+        }
+      }
     }
   ],
   "sources": [
     {
       "name": "Reuters Institute Digital News Report 2024",
       "description": "Newman, N., Fletcher, R., Robertson, C. T., Ross Arguedas, A. & Nielsen, R. K. (2024): Reuters Institute Digital News Report 2024, an online survey of about 2000 people in each of 47 markets. Across all markets search and aggregators taken together (33 %) are a more important main gateway to online news than social media (29 %); 59 % are concerned about what is real and what is fake on the internet when it comes to news, up 3 percentage points from 56 %; the users of TikTok and X find it hardest to tell trustworthy news.",
-      "url": "https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2024/dnr-executive-summary"
+      "url": "https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2024/dnr-executive-summary",
+      "translations": {
+        "de": {
+          "name": "Reuters Institute Digital News Report 2024",
+          "description": "Newman, N., Fletcher, R., Robertson, C. T., Ross Arguedas, A. & Nielsen, R. K. (2024): Reuters Institute Digital News Report 2024, eine Online-Umfrage unter etwa 2000 Personen in jedem von 47 Märkten. Über alle Märkte hinweg sind Suche und Aggregatoren zusammen (33 %) ein wichtigerer Hauptzugang zu Online-Nachrichten als soziale Medien (29 %); 59 % sind besorgt darüber, was bei Nachrichten im Internet echt und was gefälscht ist, 3 Prozentpunkte mehr als zuvor mit 56 %; die Nutzer von TikTok und X tun sich am schwersten, vertrauenswürdige Nachrichten zu erkennen."
+        },
+        "it": {
+          "name": "Reuters Institute Digital News Report 2024",
+          "description": "Newman, N., Fletcher, R., Robertson, C. T., Ross Arguedas, A. & Nielsen, R. K. (2024): Reuters Institute Digital News Report 2024, un sondaggio online su circa 2000 persone in ciascuno dei 47 mercati. In tutti i mercati la ricerca e gli aggregatori presi insieme (33 %) sono una porta d'accesso principale alle notizie online più importante dei social media (29 %); il 59 % è preoccupato di cosa sia vero e cosa sia falso su internet quando si tratta di notizie, 3 punti percentuali in più rispetto al 56 %; gli utenti di TikTok e X sono quelli che faticano di più a riconoscere le notizie affidabili."
+        },
+        "fr": {
+          "name": "Reuters Institute Digital News Report 2024",
+          "description": "Newman, N., Fletcher, R., Robertson, C. T., Ross Arguedas, A. & Nielsen, R. K. (2024): Reuters Institute Digital News Report 2024, une enquête en ligne auprès d'environ 2000 personnes dans chacun des 47 marchés. Sur l'ensemble des marchés, la recherche et les agrégateurs pris ensemble (33 %) sont une principale porte d'accès aux informations en ligne plus importante que les réseaux sociaux (29 %) ; 59 % s'inquiètent de ce qui est vrai et de ce qui est faux sur internet en matière d'informations, soit 3 points de pourcentage de plus qu'auparavant (56 %) ; les utilisateurs de TikTok et de X sont ceux qui ont le plus de mal à reconnaître les informations fiables."
+        },
+        "es": {
+          "name": "Reuters Institute Digital News Report 2024",
+          "description": "Newman, N., Fletcher, R., Robertson, C. T., Ross Arguedas, A. & Nielsen, R. K. (2024): Reuters Institute Digital News Report 2024, una encuesta en línea a unas 2000 personas en cada uno de 47 mercados. En el conjunto de los mercados, la búsqueda y los agregadores juntos (33 %) son una vía principal de acceso a las noticias en línea más importante que las redes sociales (29 %); al 59 % le preocupa qué es real y qué es falso en internet en lo que respecta a las noticias, 3 puntos porcentuales más que el 56 % anterior; a los usuarios de TikTok y X es a quienes más les cuesta distinguir las noticias fiables."
+        },
+        "zh": {
+          "name": "Reuters Institute Digital News Report 2024",
+          "description": "Newman, N., Fletcher, R., Robertson, C. T., Ross Arguedas, A. & Nielsen, R. K. (2024): Reuters Institute Digital News Report 2024，一项在47个市场中每个市场对约2000人进行的在线调查。在所有市场中，搜索和聚合平台合计（33%）是比社交媒体（29%）更重要的在线新闻主要入口；59%的人担心互联网上的新闻中什么是真、什么是假，比此前的56%上升了3个百分点；TikTok和X的用户最难辨别可信的新闻。"
+        },
+        "ar": {
+          "name": "Reuters Institute Digital News Report 2024",
+          "description": "Newman, N., Fletcher, R., Robertson, C. T., Ross Arguedas, A. & Nielsen, R. K. (2024): Reuters Institute Digital News Report 2024، استطلاع عبر الإنترنت شمل نحو 2000 شخص في كل سوق من 47 سوقًا. في جميع الأسواق يشكّل البحث والمجمِّعات معًا (33 %) بوابة رئيسية إلى الأخبار على الإنترنت أهم من وسائل التواصل الاجتماعي (29 %)؛ ويشعر 59 % بالقلق إزاء ما هو حقيقي وما هو زائف على الإنترنت فيما يتعلق بالأخبار، بزيادة 3 نقاط مئوية عن 56 %؛ ويجد مستخدمو TikTok وX أكبر صعوبة في تمييز الأخبار الجديرة بالثقة."
+        }
+      }
     },
     {
       "name": "Digital Services Act (EU) 2022/2065",
       "description": "Regulation (EU) 2022/2065 of the European Parliament and of the Council of 19 October 2022 on a Single Market For Digital Services (Digital Services Act). Recital 76: a very large online platform or search engine has an average number of monthly active recipients that exceeds an operational threshold set at 45 million, that is, a number equivalent to 10 % of the Union population.",
-      "url": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj"
+      "url": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj",
+      "translations": {
+        "de": {
+          "name": "Digital Services Act (EU) 2022/2065",
+          "description": "Verordnung (EU) 2022/2065 des Europäischen Parlaments und des Rates vom 19. Oktober 2022 über einen Binnenmarkt für digitale Dienste (Gesetz über digitale Dienste). Erwägungsgrund 76: Eine sehr große Online-Plattform oder Suchmaschine hat eine durchschnittliche monatliche Zahl aktiver Nutzer, die eine operative Schwelle von 45 Millionen überschreitet, also eine Zahl, die 10 % der Bevölkerung der Union entspricht."
+        },
+        "it": {
+          "name": "Digital Services Act (EU) 2022/2065",
+          "description": "Regolamento (UE) 2022/2065 del Parlamento europeo e del Consiglio del 19 ottobre 2022 relativo a un mercato unico dei servizi digitali (regolamento sui servizi digitali). Considerando 76: una piattaforma online o un motore di ricerca di dimensioni molto grandi ha un numero medio mensile di destinatari attivi che supera una soglia operativa fissata a 45 milioni, ossia un numero equivalente al 10 % della popolazione dell'Unione."
+        },
+        "fr": {
+          "name": "Digital Services Act (EU) 2022/2065",
+          "description": "Règlement (UE) 2022/2065 du Parlement européen et du Conseil du 19 octobre 2022 relatif à un marché unique des services numériques (règlement sur les services numériques). Considérant 76 : une très grande plateforme en ligne ou un très grand moteur de recherche a un nombre mensuel moyen de destinataires actifs qui dépasse un seuil opérationnel fixé à 45 millions, c'est-à-dire un nombre équivalant à 10 % de la population de l'Union."
+        },
+        "es": {
+          "name": "Digital Services Act (EU) 2022/2065",
+          "description": "Reglamento (UE) 2022/2065 del Parlamento Europeo y del Consejo de 19 de octubre de 2022 relativo a un mercado único de servicios digitales (Reglamento de Servicios Digitales). Considerando 76: una plataforma en línea o un motor de búsqueda de muy gran tamaño tiene un número medio mensual de destinatarios activos que supera un umbral operativo fijado en 45 millones, es decir, una cifra equivalente al 10 % de la población de la Unión."
+        },
+        "zh": {
+          "name": "Digital Services Act (EU) 2022/2065",
+          "description": "欧洲议会和理事会2022年10月19日关于数字服务单一市场的（欧盟）第 2022/2065 号条例（《数字服务法》）。序言第76条：超大型在线平台或搜索引擎的月均活跃接收者数量超过设定为4500万的运营门槛，即相当于欧盟人口10%的数量。"
+        },
+        "ar": {
+          "name": "Digital Services Act (EU) 2022/2065",
+          "description": "اللائحة (الاتحاد الأوروبي) 2022/2065 الصادرة عن البرلمان الأوروبي والمجلس في 19 أكتوبر 2022 بشأن سوق موحدة للخدمات الرقمية (قانون الخدمات الرقمية). الحيثية 76: المنصة الإلكترونية أو محرك البحث الكبير جدًا هو الذي يتجاوز متوسط عدد متلقيه النشطين شهريًا عتبة تشغيلية محددة بـ45 مليونًا، أي عددًا يعادل 10 % من سكان الاتحاد."
+        }
+      }
     },
     {
       "name": "ITU Facts and Figures 2024",
       "description": "International Telecommunication Union (2024): Facts and Figures 2024, Internet use: 5.5 billion people, 68 percent of the world population, are online in 2024.",
-      "url": "https://www.itu.int/itu-d/reports/statistics/2024/11/10/ff24-internet-use/"
+      "url": "https://www.itu.int/itu-d/reports/statistics/2024/11/10/ff24-internet-use/",
+      "translations": {
+        "de": {
+          "name": "ITU Facts and Figures 2024",
+          "description": "International Telecommunication Union (2024): Facts and Figures 2024, Internet use: 5,5 Milliarden Menschen, 68 Prozent der Weltbevölkerung, sind 2024 online."
+        },
+        "it": {
+          "name": "ITU Facts and Figures 2024",
+          "description": "International Telecommunication Union (2024): Facts and Figures 2024, Internet use: 5,5 miliardi di persone, il 68 per cento della popolazione mondiale, sono online nel 2024."
+        },
+        "fr": {
+          "name": "ITU Facts and Figures 2024",
+          "description": "International Telecommunication Union (2024): Facts and Figures 2024, Internet use : 5,5 milliards de personnes, soit 68 pour cent de la population mondiale, sont en ligne en 2024."
+        },
+        "es": {
+          "name": "ITU Facts and Figures 2024",
+          "description": "International Telecommunication Union (2024): Facts and Figures 2024, Internet use: 5,5 mil millones de personas, el 68 por ciento de la población mundial, están conectadas en 2024."
+        },
+        "zh": {
+          "name": "ITU Facts and Figures 2024",
+          "description": "International Telecommunication Union (2024): Facts and Figures 2024, Internet use：2024年有55亿人在线，占世界人口的68%。"
+        },
+        "ar": {
+          "name": "ITU Facts and Figures 2024",
+          "description": "International Telecommunication Union (2024): Facts and Figures 2024, Internet use: 5.5 مليار شخص، أي 68 في المئة من سكان العالم، متصلون بالإنترنت في عام 2024."
+        }
+      }
     },
     {
       "name": "IMF World Economic Outlook 2024",

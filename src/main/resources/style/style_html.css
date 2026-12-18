@@ -314,6 +314,13 @@ body {
     margin: 0;
 }
 
+/* the rest of the search text below the search field of the start page, smaller because it only explains the limits */
+.search-hint-section {
+    width: 60%; /* As wide as the search section above */
+    font-size: 0.85rem;
+    margin: 0;
+}
+
 /* signup and login section */
 .cta-section {
     width: 50%; /* Sets the container for the logo to 60% of the screen width */
@@ -581,6 +588,20 @@ a:hover {
 /* the line of the links to the major languages above About and Privacy Policy in the footer of the start page */
 .language-links {
     margin-bottom: 0.5rem;
+}
+
+/* a list of links in up to seven columns e.g. the list of all languages (language_list::start_page_links); */
+/* without the dots, because each entry is a link */
+.list-columns {
+    width: 76rem; /* room for seven columns and their gaps */
+    max-width: 100%; /* a narrower screen shows fewer columns */
+    columns: 10rem 7; /* each column at least 10rem wide, so a long name e.g. "Crnogorski / црногорски" wraps */
+    list-style: none;
+    margin-inline: auto; /* centred also in the flex row of bootstrap e.g. <div class="row col-md-12"> */
+    padding-inline: 0; /* without the indent of a list and the padding of a bootstrap row child */
+}
+.list-columns > li {
+    break-inside: avoid; /* a long name that wraps stays in one column */
 }
 
 /* formula fraction: render a latex \frac as the numerator over the denominator */

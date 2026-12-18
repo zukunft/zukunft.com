@@ -2478,9 +2478,10 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     }
 
     /* a number that a user cannot change e.g. the target weight of the parent, which the page calculates from the
-       inputs of the children if it has no value (ui_list::calculator_read_only) */
+       inputs of the children, before a value of the phrase, which may belong to another context of the data e.g. the
+       system cost of the BAK chain on the NPP vote page (ui_list::calculator_read_only) */
     function readOnlyField(item, name) {
-        const entry = fieldEntry(name) || readOnlyResult(name);
+        const entry = readOnlyResult(name) || fieldEntry(name);
         const number = entry === null ? '' : roughText(entry, 1);
         let text = esc(label(item));
         // the own tag of the item e.g. measured of the trailing EPS (ui_list::read_only_tag_style)

@@ -16,7 +16,33 @@
     },
     {
       "name": "hesitancy",
-      "description": "the delay in acceptance or the refusal of something although it is available, e.g. of a vaccination"
+      "description": "the delay in acceptance or the refusal of something although it is available, e.g. of a vaccination",
+      "translations": {
+        "de": {
+          "name": "Zögerlichkeit",
+          "description": "die verzögerte Annahme oder die Ablehnung von etwas, obwohl es verfügbar ist, z. B. einer Impfung"
+        },
+        "it": {
+          "name": "esitazione",
+          "description": "il ritardo nell'accettazione o il rifiuto di qualcosa nonostante sia disponibile, ad es. di una vaccinazione"
+        },
+        "fr": {
+          "name": "hésitation",
+          "description": "le retard dans l'acceptation ou le refus de quelque chose bien qu'il soit disponible, p. ex. d'une vaccination"
+        },
+        "es": {
+          "name": "reticencia",
+          "description": "el retraso en la aceptación o el rechazo de algo aunque esté disponible, p. ej. de una vacunación"
+        },
+        "zh": {
+          "name": "犹豫",
+          "description": "尽管某事物可以获得，却延迟接受或拒绝它，例如疫苗接种"
+        },
+        "ar": {
+          "name": "تردد (في القبول)",
+          "description": "التأخر في قبول شيء ما أو رفضه رغم توفره، مثل التطعيم"
+        }
+      }
     },
     {
       "name": "intent"
@@ -32,11 +58,63 @@
     },
     {
       "name": "measles",
-      "description": "a highly contagious viral disease that can cause pneumonia, brain swelling and death, mainly of young children; it is prevented by the measles, mumps and rubella (MMR) vaccine"
+      "description": "a highly contagious viral disease that can cause pneumonia, brain swelling and death, mainly of young children; it is prevented by the measles, mumps and rubella (MMR) vaccine",
+      "translations": {
+        "de": {
+          "name": "Masern",
+          "description": "eine hochansteckende Viruserkrankung, die Lungenentzündung, Hirnschwellung und den Tod verursachen kann, vor allem bei kleinen Kindern; ihr wird mit dem Impfstoff gegen Masern, Mumps und Röteln (MMR) vorgebeugt"
+        },
+        "it": {
+          "name": "morbillo",
+          "description": "una malattia virale altamente contagiosa che può causare polmonite, edema cerebrale e morte, soprattutto nei bambini piccoli; si previene con il vaccino contro morbillo, parotite e rosolia (MPR)"
+        },
+        "fr": {
+          "name": "rougeole",
+          "description": "une maladie virale très contagieuse qui peut provoquer une pneumonie, un œdème cérébral et la mort, surtout chez les jeunes enfants ; elle est prévenue par le vaccin contre la rougeole, les oreillons et la rubéole (ROR)"
+        },
+        "es": {
+          "name": "sarampión",
+          "description": "una enfermedad viral muy contagiosa que puede causar neumonía, inflamación cerebral y la muerte, sobre todo en niños pequeños; se previene con la vacuna contra el sarampión, la parotiditis y la rubéola (SRP)"
+        },
+        "zh": {
+          "name": "麻疹",
+          "description": "一种传染性极强的病毒性疾病，可导致肺炎、脑肿胀和死亡，主要危及幼儿；可通过麻疹、腮腺炎和风疹（MMR）疫苗预防"
+        },
+        "ar": {
+          "name": "الحصبة",
+          "description": "مرض فيروسي شديد العدوى قد يسبب الالتهاب الرئوي وتورم الدماغ والوفاة، ولا سيما لدى الأطفال الصغار؛ ويُوقى منه بلقاح الحصبة والنكاف والحصبة الألمانية (MMR)"
+        }
+      }
     },
     {
       "name": "case",
-      "description": "a person diagnosed with a disease"
+      "description": "a person diagnosed with a disease",
+      "translations": {
+        "de": {
+          "name": "Fall",
+          "description": "eine Person, bei der eine Krankheit diagnostiziert wurde"
+        },
+        "it": {
+          "name": "caso",
+          "description": "una persona a cui è stata diagnosticata una malattia"
+        },
+        "fr": {
+          "name": "cas",
+          "description": "une personne chez qui une maladie a été diagnostiquée"
+        },
+        "es": {
+          "name": "caso",
+          "description": "una persona diagnosticada con una enfermedad"
+        },
+        "zh": {
+          "name": "病例",
+          "description": "被诊断患有某种疾病的人"
+        },
+        "ar": {
+          "name": "حالة",
+          "description": "شخص شُخّصت إصابته بمرض"
+        }
+      }
     },
     {
       "name": "COVID-19"
@@ -53,7 +131,33 @@
     },
     {
       "name": "ICU",
-      "description": "intensive care unit: the department of a hospital for the patients who need constant care and life support"
+      "description": "intensive care unit: the department of a hospital for the patients who need constant care and life support",
+      "translations": {
+        "de": {
+          "name": "Intensivstation",
+          "description": "Intensivpflegestation: die Abteilung eines Krankenhauses für die Patienten, die ständige Pflege und lebenserhaltende Maßnahmen benötigen"
+        },
+        "it": {
+          "name": "terapia intensiva",
+          "description": "unità di terapia intensiva: il reparto di un ospedale per i pazienti che hanno bisogno di assistenza continua e di supporto vitale"
+        },
+        "fr": {
+          "name": "unité de soins intensifs",
+          "description": "unité de soins intensifs : le service d'un hôpital pour les patients qui ont besoin de soins constants et d'une assistance vitale"
+        },
+        "es": {
+          "name": "UCI",
+          "description": "unidad de cuidados intensivos: el servicio de un hospital para los pacientes que necesitan atención constante y soporte vital"
+        },
+        "zh": {
+          "name": "重症监护室",
+          "description": "重症监护病房：医院中为需要持续护理和生命支持的患者设立的科室"
+        },
+        "ar": {
+          "name": "وحدة العناية المركزة",
+          "description": "وحدة العناية المركزة: قسم في المستشفى للمرضى الذين يحتاجون إلى رعاية مستمرة ودعم للحياة"
+        }
+      }
     },
     {
       "name": "cost"
@@ -65,7 +169,27 @@
       "name": "health"
     },
     {
-      "name": "stock"
+      "name": "stock",
+      "translations": {
+        "de": {
+          "name": "Aktie"
+        },
+        "it": {
+          "name": "azione"
+        },
+        "fr": {
+          "name": "action"
+        },
+        "es": {
+          "name": "acción"
+        },
+        "zh": {
+          "name": "股票"
+        },
+        "ar": {
+          "name": "سهم"
+        }
+      }
     },
     {
       "name": "market"
@@ -75,16 +199,82 @@
     },
     {
       "name": "S&P 500",
-      "description": "the Standard & Poor's 500 stock market index of 500 of the largest companies listed in the United States"
+      "description": "the Standard & Poor's 500 stock market index of 500 of the largest companies listed in the United States",
+      "translations": {
+        "de": {
+          "name": "S&P 500",
+          "description": "der Aktienmarktindex Standard & Poor's 500 von 500 der größten in den Vereinigten Staaten börsennotierten Unternehmen"
+        },
+        "it": {
+          "name": "S&P 500",
+          "description": "l'indice del mercato azionario Standard & Poor's 500 di 500 delle maggiori società quotate negli Stati Uniti"
+        },
+        "fr": {
+          "name": "S&P 500",
+          "description": "l'indice boursier Standard & Poor's 500 de 500 des plus grandes entreprises cotées aux États-Unis"
+        },
+        "es": {
+          "name": "S&P 500",
+          "description": "el índice bursátil Standard & Poor's 500 de 500 de las mayores empresas que cotizan en los Estados Unidos"
+        },
+        "zh": {
+          "name": "S&P 500",
+          "description": "由在美国上市的最大公司中的 500 家组成的标准普尔 500 股票市场指数"
+        },
+        "ar": {
+          "name": "S&P 500",
+          "description": "مؤشر سوق الأسهم ستاندرد آند بورز 500 لـ 500 من أكبر الشركات المدرجة في الولايات المتحدة"
+        }
+      }
     },
     {
-      "name": "interference"
+      "name": "interference",
+      "translations": {
+        "de": {
+          "name": "Einmischung"
+        },
+        "it": {
+          "name": "ingerenza"
+        },
+        "fr": {
+          "name": "ingérence"
+        },
+        "es": {
+          "name": "injerencia"
+        },
+        "zh": {
+          "name": "干预"
+        },
+        "ar": {
+          "name": "تدخل"
+        }
+      }
     },
     {
       "name": "election"
     },
     {
-      "name": "exposure"
+      "name": "exposure",
+      "translations": {
+        "de": {
+          "name": "Exposition"
+        },
+        "it": {
+          "name": "esposizione"
+        },
+        "fr": {
+          "name": "exposition"
+        },
+        "es": {
+          "name": "exposición"
+        },
+        "zh": {
+          "name": "接触"
+        },
+        "ar": {
+          "name": "تعرض"
+        }
+      }
     },
     {
       "name": "news"
@@ -94,7 +284,33 @@
     },
     {
       "name": "retweet",
-      "description": "the repost of a message of another user on Twitter, now X, to the own followers"
+      "description": "the repost of a message of another user on Twitter, now X, to the own followers",
+      "translations": {
+        "de": {
+          "name": "Retweet",
+          "description": "das erneute Posten einer Nachricht eines anderen Nutzers auf Twitter, heute X, an die eigenen Follower"
+        },
+        "it": {
+          "name": "retweet",
+          "description": "la ripubblicazione di un messaggio di un altro utente su Twitter, oggi X, ai propri follower"
+        },
+        "fr": {
+          "name": "retweet",
+          "description": "le repartage d'un message d'un autre utilisateur sur Twitter, aujourd'hui X, auprès de ses propres abonnés"
+        },
+        "es": {
+          "name": "retuit",
+          "description": "la republicación de un mensaje de otro usuario en Twitter, ahora X, para los propios seguidores"
+        },
+        "zh": {
+          "name": "转推",
+          "description": "在 Twitter（现为 X）上将另一用户的消息转发给自己的关注者"
+        },
+        "ar": {
+          "name": "إعادة تغريد",
+          "description": "إعادة نشر رسالة مستخدم آخر على تويتر، المعروف الآن باسم X، لمتابعي المستخدم"
+        }
+      }
     },
     {
       "name": "probability"
@@ -148,10 +364,50 @@
       "name": "United Kingdom"
     },
     {
-      "name": "Canada"
+      "name": "Canada",
+      "translations": {
+        "de": {
+          "name": "Kanada"
+        },
+        "it": {
+          "name": "Canada"
+        },
+        "fr": {
+          "name": "Canada"
+        },
+        "es": {
+          "name": "Canadá"
+        },
+        "zh": {
+          "name": "加拿大"
+        },
+        "ar": {
+          "name": "كندا"
+        }
+      }
     },
     {
-      "name": "Samoa"
+      "name": "Samoa",
+      "translations": {
+        "de": {
+          "name": "Samoa"
+        },
+        "it": {
+          "name": "Samoa"
+        },
+        "fr": {
+          "name": "Samoa"
+        },
+        "es": {
+          "name": "Samoa"
+        },
+        "zh": {
+          "name": "萨摩亚"
+        },
+        "ar": {
+          "name": "ساموا"
+        }
+      }
     },
     {
       "name": "England",
@@ -165,7 +421,33 @@
           "name": "Q21",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "England",
+          "description": "der größte Landesteil des Vereinigten Königreichs"
+        },
+        "it": {
+          "name": "Inghilterra",
+          "description": "la nazione più grande del Regno Unito"
+        },
+        "fr": {
+          "name": "Angleterre",
+          "description": "la plus grande nation constitutive du Royaume-Uni"
+        },
+        "es": {
+          "name": "Inglaterra",
+          "description": "el país constituyente más grande del Reino Unido"
+        },
+        "zh": {
+          "name": "英格兰",
+          "description": "英国最大的构成国"
+        },
+        "ar": {
+          "name": "إنجلترا",
+          "description": "أكبر البلدان المكونة للمملكة المتحدة"
+        }
+      }
     },
     {
       "name": "Wales",
@@ -179,11 +461,57 @@
           "name": "Q25",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Wales",
+          "description": "ein Landesteil des Vereinigten Königreichs westlich von England"
+        },
+        "it": {
+          "name": "Galles",
+          "description": "una nazione del Regno Unito a ovest dell'Inghilterra"
+        },
+        "fr": {
+          "name": "pays de Galles",
+          "description": "une nation constitutive du Royaume-Uni à l'ouest de l'Angleterre"
+        },
+        "es": {
+          "name": "Gales",
+          "description": "un país constituyente del Reino Unido al oeste de Inglaterra"
+        },
+        "zh": {
+          "name": "威尔士",
+          "description": "英国的一个构成国，位于英格兰以西"
+        },
+        "ar": {
+          "name": "ويلز",
+          "description": "أحد البلدان المكونة للمملكة المتحدة، يقع غرب إنجلترا"
+        }
+      }
     },
     {
       "name": "1997",
-      "type": "time"
+      "type": "time",
+      "translations": {
+        "de": {
+          "name": "1997"
+        },
+        "it": {
+          "name": "1997"
+        },
+        "fr": {
+          "name": "1997"
+        },
+        "es": {
+          "name": "1997"
+        },
+        "zh": {
+          "name": "1997"
+        },
+        "ar": {
+          "name": "1997"
+        }
+      }
     },
     {
       "name": "1998",
@@ -191,7 +519,27 @@
     },
     {
       "name": "2003",
-      "type": "time"
+      "type": "time",
+      "translations": {
+        "de": {
+          "name": "2003"
+        },
+        "it": {
+          "name": "2003"
+        },
+        "fr": {
+          "name": "2003"
+        },
+        "es": {
+          "name": "2003"
+        },
+        "zh": {
+          "name": "2003"
+        },
+        "ar": {
+          "name": "2003"
+        }
+      }
     },
     {
       "name": "2004",
@@ -199,7 +547,27 @@
     },
     {
       "name": "2009",
-      "type": "time"
+      "type": "time",
+      "translations": {
+        "de": {
+          "name": "2009"
+        },
+        "it": {
+          "name": "2009"
+        },
+        "fr": {
+          "name": "2009"
+        },
+        "es": {
+          "name": "2009"
+        },
+        "zh": {
+          "name": "2009"
+        },
+        "ar": {
+          "name": "2009"
+        }
+      }
     },
     {
       "name": "2013"
@@ -259,7 +627,33 @@
       "from": "hesitancy",
       "verb": "of",
       "to": "vaccination",
-      "description": "the delay in acceptance or the refusal of a vaccination although it is available"
+      "description": "the delay in acceptance or the refusal of a vaccination although it is available",
+      "translations": {
+        "de": {
+          "name": "Impfzögerlichkeit",
+          "description": "die verzögerte Annahme oder die Ablehnung einer Impfung, obwohl sie verfügbar ist"
+        },
+        "it": {
+          "name": "esitazione vaccinale",
+          "description": "il ritardo nell'accettazione o il rifiuto di una vaccinazione nonostante sia disponibile"
+        },
+        "fr": {
+          "name": "hésitation vaccinale",
+          "description": "le retard dans l'acceptation ou le refus d'une vaccination bien qu'elle soit disponible"
+        },
+        "es": {
+          "name": "reticencia vacunal",
+          "description": "el retraso en la aceptación o el rechazo de una vacunación aunque esté disponible"
+        },
+        "zh": {
+          "name": "疫苗犹豫",
+          "description": "尽管可以接种疫苗，却延迟接受或拒绝接种"
+        },
+        "ar": {
+          "name": "تردد في التطعيم",
+          "description": "التأخر في قبول التطعيم أو رفضه رغم توفره"
+        }
+      }
     },
     {
       "name": "vaccination intent",
@@ -277,32 +671,138 @@
       "name": "measles vaccination",
       "from": "vaccination",
       "verb": "kind of",
-      "to": "measles"
+      "to": "measles",
+      "translations": {
+        "de": {
+          "name": "Masernimpfung"
+        },
+        "it": {
+          "name": "vaccinazione contro il morbillo"
+        },
+        "fr": {
+          "name": "vaccination contre la rougeole"
+        },
+        "es": {
+          "name": "vacunación contra el sarampión"
+        },
+        "zh": {
+          "name": "麻疹疫苗接种"
+        },
+        "ar": {
+          "name": "تطعيم ضد الحصبة"
+        }
+      }
     },
     {
       "name": "measles vaccination coverage",
       "from": "coverage",
       "verb": "of",
       "to": "measles vaccination",
-      "description": "the share of the children who got the measles vaccine, e.g. the MMR vaccine against measles, mumps and rubella"
+      "description": "the share of the children who got the measles vaccine, e.g. the MMR vaccine against measles, mumps and rubella",
+      "translations": {
+        "de": {
+          "name": "Masern-Impfquote",
+          "description": "der Anteil der Kinder, die den Masernimpfstoff erhalten haben, z. B. den MMR-Impfstoff gegen Masern, Mumps und Röteln"
+        },
+        "it": {
+          "name": "copertura vaccinale contro il morbillo",
+          "description": "la quota dei bambini che hanno ricevuto il vaccino contro il morbillo, ad es. il vaccino MPR contro morbillo, parotite e rosolia"
+        },
+        "fr": {
+          "name": "couverture vaccinale contre la rougeole",
+          "description": "la part des enfants qui ont reçu le vaccin contre la rougeole, p. ex. le vaccin ROR contre la rougeole, les oreillons et la rubéole"
+        },
+        "es": {
+          "name": "cobertura de vacunación contra el sarampión",
+          "description": "la proporción de los niños que recibieron la vacuna contra el sarampión, p. ej. la vacuna SRP contra el sarampión, la parotiditis y la rubéola"
+        },
+        "zh": {
+          "name": "麻疹疫苗接种率",
+          "description": "接种了麻疹疫苗的儿童所占的比例，例如预防麻疹、腮腺炎和风疹的 MMR 疫苗"
+        },
+        "ar": {
+          "name": "تغطية التطعيم ضد الحصبة",
+          "description": "حصة الأطفال الذين تلقوا لقاح الحصبة، مثل لقاح MMR ضد الحصبة والنكاف والحصبة الألمانية"
+        }
+      }
     },
     {
       "name": "measles case",
       "from": "case",
       "verb": "of",
-      "to": "measles"
+      "to": "measles",
+      "translations": {
+        "de": {
+          "name": "Masernfall"
+        },
+        "it": {
+          "name": "caso di morbillo"
+        },
+        "fr": {
+          "name": "cas de rougeole"
+        },
+        "es": {
+          "name": "caso de sarampión"
+        },
+        "zh": {
+          "name": "麻疹病例"
+        },
+        "ar": {
+          "name": "حالة إصابة بالحصبة"
+        }
+      }
     },
     {
       "name": "COVID-19 deaths",
       "from": "deaths",
       "verb": "of",
-      "to": "COVID-19"
+      "to": "COVID-19",
+      "translations": {
+        "de": {
+          "name": "COVID-19-Todesfälle"
+        },
+        "it": {
+          "name": "decessi per COVID-19"
+        },
+        "fr": {
+          "name": "décès liés à la COVID-19"
+        },
+        "es": {
+          "name": "muertes por COVID-19"
+        },
+        "zh": {
+          "name": "新冠肺炎死亡病例"
+        },
+        "ar": {
+          "name": "وفيات كوفيد-19"
+        }
+      }
     },
     {
       "name": "ICU patient",
       "from": "patient",
       "verb": "of",
-      "to": "ICU"
+      "to": "ICU",
+      "translations": {
+        "de": {
+          "name": "Intensivpatient"
+        },
+        "it": {
+          "name": "paziente in terapia intensiva"
+        },
+        "fr": {
+          "name": "patient en soins intensifs"
+        },
+        "es": {
+          "name": "paciente en UCI"
+        },
+        "zh": {
+          "name": "重症监护室患者"
+        },
+        "ar": {
+          "name": "مريض العناية المركزة"
+        }
+      }
     },
     {
       "name": "social cost",
@@ -320,14 +820,60 @@
       "name": "stock market",
       "from": "market",
       "verb": "of",
-      "to": "stock"
+      "to": "stock",
+      "translations": {
+        "de": {
+          "name": "Aktienmarkt"
+        },
+        "it": {
+          "name": "mercato azionario"
+        },
+        "fr": {
+          "name": "marché boursier"
+        },
+        "es": {
+          "name": "mercado bursátil"
+        },
+        "zh": {
+          "name": "股票市场"
+        },
+        "ar": {
+          "name": "سوق الأسهم"
+        }
+      }
     },
     {
       "name": "stock market loss",
       "from": "loss",
       "verb": "of",
       "to": "stock market",
-      "description": "the drop of the market value of the listed companies"
+      "description": "the drop of the market value of the listed companies",
+      "translations": {
+        "de": {
+          "name": "Verlust am Aktienmarkt",
+          "description": "der Rückgang des Marktwerts der börsennotierten Unternehmen"
+        },
+        "it": {
+          "name": "perdita sul mercato azionario",
+          "description": "il calo del valore di mercato delle società quotate"
+        },
+        "fr": {
+          "name": "perte sur le marché boursier",
+          "description": "la baisse de la valeur de marché des entreprises cotées"
+        },
+        "es": {
+          "name": "pérdida en el mercado bursátil",
+          "description": "la caída del valor de mercado de las empresas cotizadas"
+        },
+        "zh": {
+          "name": "股票市场损失",
+          "description": "上市公司市值的下跌"
+        },
+        "ar": {
+          "name": "خسارة سوق الأسهم",
+          "description": "انخفاض القيمة السوقية للشركات المدرجة"
+        }
+      }
     },
     {
       "name": "election interference",
@@ -339,6 +885,26 @@
         "de": {
           "name": "Wahlbeeinflussung",
           "description": "der Versuch eines ausländischen oder inländischen Akteurs, die Wählenden einer Wahl mit falschen oder irreführenden Inhalten zu beeinflussen"
+        },
+        "it": {
+          "name": "ingerenza elettorale",
+          "description": "il tentativo di un attore straniero o nazionale di influenzare gli elettori di un'elezione con contenuti falsi o fuorvianti"
+        },
+        "fr": {
+          "name": "ingérence électorale",
+          "description": "la tentative d'un acteur étranger ou national d'influencer les électeurs d'une élection avec des contenus faux ou trompeurs"
+        },
+        "es": {
+          "name": "injerencia electoral",
+          "description": "el intento de un actor extranjero o nacional de influir en los votantes de una elección con contenidos falsos o engañosos"
+        },
+        "zh": {
+          "name": "选举干预",
+          "description": "外国或国内行为者试图以虚假或误导性内容影响一次选举的选民"
+        },
+        "ar": {
+          "name": "تدخل في الانتخابات",
+          "description": "محاولة جهة فاعلة أجنبية أو محلية التأثير في ناخبي انتخابات ما بمحتوى كاذب أو مضلل"
         }
       }
     },
@@ -357,113 +923,497 @@
       "name": "1997-1998",
       "from": "1997",
       "verb": "to",
-      "to": "1998"
+      "to": "1998",
+      "translations": {
+        "de": {
+          "name": "1997-1998"
+        },
+        "it": {
+          "name": "1997-1998"
+        },
+        "fr": {
+          "name": "1997-1998"
+        },
+        "es": {
+          "name": "1997-1998"
+        },
+        "zh": {
+          "name": "1997-1998"
+        },
+        "ar": {
+          "name": "1997-1998"
+        }
+      }
     },
     {
       "name": "2003-2004",
       "from": "2003",
       "verb": "to",
-      "to": "2004"
+      "to": "2004",
+      "translations": {
+        "de": {
+          "name": "2003-2004"
+        },
+        "it": {
+          "name": "2003-2004"
+        },
+        "fr": {
+          "name": "2003-2004"
+        },
+        "es": {
+          "name": "2003-2004"
+        },
+        "zh": {
+          "name": "2003-2004"
+        },
+        "ar": {
+          "name": "2003-2004"
+        }
+      }
     },
     {
       "name": "2019-2020",
       "from": "2019",
       "verb": "to",
-      "to": "2020"
+      "to": "2020",
+      "translations": {
+        "de": {
+          "name": "2019-2020"
+        },
+        "it": {
+          "name": "2019-2020"
+        },
+        "fr": {
+          "name": "2019-2020"
+        },
+        "es": {
+          "name": "2019-2020"
+        },
+        "zh": {
+          "name": "2019-2020"
+        },
+        "ar": {
+          "name": "2019-2020"
+        }
+      }
     },
     {
       "name": "vaccine hesitancy due to disinformation",
       "from": "disinformation",
       "verb": "can cause",
       "to": "vaccine hesitancy",
-      "description": "false claims about the safety and the need of a vaccine lower the share of the people who get vaccinated"
+      "description": "false claims about the safety and the need of a vaccine lower the share of the people who get vaccinated",
+      "translations": {
+        "de": {
+          "name": "Impfzögerlichkeit durch Desinformation",
+          "description": "falsche Behauptungen über die Sicherheit und die Notwendigkeit eines Impfstoffs senken den Anteil der Menschen, die sich impfen lassen"
+        },
+        "it": {
+          "name": "esitazione vaccinale dovuta alla disinformazione",
+          "description": "le false affermazioni sulla sicurezza e sulla necessità di un vaccino riducono la quota delle persone che si vaccinano"
+        },
+        "fr": {
+          "name": "hésitation vaccinale due à la désinformation",
+          "description": "les fausses affirmations sur la sécurité et la nécessité d'un vaccin réduisent la part des personnes qui se font vacciner"
+        },
+        "es": {
+          "name": "reticencia vacunal debido a la desinformación",
+          "description": "las afirmaciones falsas sobre la seguridad y la necesidad de una vacuna reducen la proporción de las personas que se vacunan"
+        },
+        "zh": {
+          "name": "虚假信息导致的疫苗犹豫",
+          "description": "关于疫苗安全性和必要性的虚假说法会降低接种疫苗的人所占的比例"
+        },
+        "ar": {
+          "name": "تردد في التطعيم بسبب التضليل الإعلامي",
+          "description": "الادعاءات الكاذبة حول سلامة اللقاح والحاجة إليه تخفض حصة الأشخاص الذين يتلقون التطعيم"
+        }
+      }
     },
     {
       "name": "COVID-19 deaths due to disinformation",
       "from": "disinformation",
       "verb": "can cause",
-      "to": "COVID-19 deaths"
+      "to": "COVID-19 deaths",
+      "translations": {
+        "de": {
+          "name": "COVID-19-Todesfälle durch Desinformation"
+        },
+        "it": {
+          "name": "decessi per COVID-19 dovuti alla disinformazione"
+        },
+        "fr": {
+          "name": "décès liés à la COVID-19 dus à la désinformation"
+        },
+        "es": {
+          "name": "muertes por COVID-19 debido a la desinformación"
+        },
+        "zh": {
+          "name": "虚假信息导致的新冠肺炎死亡病例"
+        },
+        "ar": {
+          "name": "وفيات كوفيد-19 بسبب التضليل الإعلامي"
+        }
+      }
     },
     {
       "name": "health cost due to disinformation",
       "from": "disinformation",
       "verb": "can cause",
-      "to": "health cost"
+      "to": "health cost",
+      "translations": {
+        "de": {
+          "name": "Gesundheitskosten durch Desinformation"
+        },
+        "it": {
+          "name": "costo sanitario dovuto alla disinformazione"
+        },
+        "fr": {
+          "name": "coût sanitaire dû à la désinformation"
+        },
+        "es": {
+          "name": "coste sanitario debido a la desinformación"
+        },
+        "zh": {
+          "name": "虚假信息导致的健康成本"
+        },
+        "ar": {
+          "name": "تكلفة صحية بسبب التضليل الإعلامي"
+        }
+      }
     },
     {
       "name": "social cost due to disinformation",
       "from": "disinformation",
       "verb": "can cause",
       "to": "social cost",
-      "description": "the cost of disinformation for the whole society, the summary of the cost reasons that a study adds up"
+      "description": "the cost of disinformation for the whole society, the summary of the cost reasons that a study adds up",
+      "translations": {
+        "de": {
+          "name": "soziale Kosten durch Desinformation",
+          "description": "die Kosten der Desinformation für die gesamte Gesellschaft, die Zusammenfassung der Kostenursachen, die eine Studie aufsummiert"
+        },
+        "it": {
+          "name": "costo sociale dovuto alla disinformazione",
+          "description": "il costo della disinformazione per l'intera società, la sintesi dei motivi di costo che uno studio somma"
+        },
+        "fr": {
+          "name": "coût social dû à la désinformation",
+          "description": "le coût de la désinformation pour l'ensemble de la société, la synthèse des raisons de coût qu'une étude additionne"
+        },
+        "es": {
+          "name": "coste social debido a la desinformación",
+          "description": "el coste de la desinformación para toda la sociedad, el resumen de los motivos de coste que suma un estudio"
+        },
+        "zh": {
+          "name": "虚假信息导致的社会成本",
+          "description": "虚假信息给整个社会造成的成本，即一项研究所累加的各项成本成因的汇总"
+        },
+        "ar": {
+          "name": "تكلفة اجتماعية بسبب التضليل الإعلامي",
+          "description": "تكلفة التضليل الإعلامي على المجتمع بأسره، أي حصيلة مسببات التكلفة التي تجمعها دراسة ما"
+        }
+      }
     },
     {
       "name": "stock market loss due to disinformation",
       "from": "disinformation",
       "verb": "can cause",
-      "to": "stock market loss"
+      "to": "stock market loss",
+      "translations": {
+        "de": {
+          "name": "Verlust am Aktienmarkt durch Desinformation"
+        },
+        "it": {
+          "name": "perdita sul mercato azionario dovuta alla disinformazione"
+        },
+        "fr": {
+          "name": "perte sur le marché boursier due à la désinformation"
+        },
+        "es": {
+          "name": "pérdida en el mercado bursátil debido a la desinformación"
+        },
+        "zh": {
+          "name": "虚假信息导致的股票市场损失"
+        },
+        "ar": {
+          "name": "خسارة سوق الأسهم بسبب التضليل الإعلامي"
+        }
+      }
     },
     {
       "name": "election interference due to disinformation",
       "from": "disinformation",
       "verb": "can cause",
-      "to": "election interference"
+      "to": "election interference",
+      "translations": {
+        "de": {
+          "name": "Wahlbeeinflussung durch Desinformation"
+        },
+        "it": {
+          "name": "ingerenza elettorale dovuta alla disinformazione"
+        },
+        "fr": {
+          "name": "ingérence électorale due à la désinformation"
+        },
+        "es": {
+          "name": "injerencia electoral debido a la desinformación"
+        },
+        "zh": {
+          "name": "虚假信息导致的选举干预"
+        },
+        "ar": {
+          "name": "تدخل في الانتخابات بسبب التضليل الإعلامي"
+        }
+      }
     },
     {
       "name": "virality due to disinformation",
       "from": "disinformation",
       "verb": "can cause",
       "to": "virality",
-      "description": "false news is more novel than the truth and is therefore shared more often and faster, so a correction rarely reaches all people who saw the falsehood"
+      "description": "false news is more novel than the truth and is therefore shared more often and faster, so a correction rarely reaches all people who saw the falsehood",
+      "translations": {
+        "de": {
+          "name": "Viralität durch Desinformation",
+          "description": "Falschmeldungen sind neuartiger als die Wahrheit und werden daher häufiger und schneller geteilt, sodass eine Richtigstellung selten alle Menschen erreicht, welche die Unwahrheit gesehen haben"
+        },
+        "it": {
+          "name": "viralità dovuta alla disinformazione",
+          "description": "le notizie false sono più nuove della verità e vengono quindi condivise più spesso e più velocemente, così una rettifica raramente raggiunge tutte le persone che hanno visto la falsità"
+        },
+        "fr": {
+          "name": "viralité due à la désinformation",
+          "description": "les fausses nouvelles sont plus nouvelles que la vérité et sont donc partagées plus souvent et plus vite, si bien qu'un rectificatif atteint rarement toutes les personnes qui ont vu la contre-vérité"
+        },
+        "es": {
+          "name": "viralidad debido a la desinformación",
+          "description": "las noticias falsas son más novedosas que la verdad y por eso se comparten con más frecuencia y más rápido, de modo que una corrección rara vez llega a todas las personas que vieron la falsedad"
+        },
+        "zh": {
+          "name": "虚假信息导致的病毒式传播",
+          "description": "虚假新闻比真相更新奇，因此被分享得更频繁、更迅速，所以更正很少能触及所有看到过虚假内容的人"
+        },
+        "ar": {
+          "name": "انتشار فيروسي بسبب التضليل الإعلامي",
+          "description": "الأخبار الكاذبة أكثر جدة من الحقيقة ولذلك تُشارَك بوتيرة أكبر وبسرعة أكبر، فنادرًا ما يصل التصحيح إلى جميع الأشخاص الذين رأوا الكذبة"
+        }
+      }
     },
     {
       "name": "disinformation reason",
       "description": "a reason of the potential loss of disinformation; the page of this phrase shows the table of the reasons with the loss that each causes",
       "from": "reason",
       "verb": "of",
-      "to": "disinformation"
+      "to": "disinformation",
+      "translations": {
+        "de": {
+          "name": "Ursache der Desinformation",
+          "description": "eine Ursache des potenziellen Verlusts der Desinformation; die Seite dieser Phrase zeigt die Tabelle der Ursachen mit dem Verlust, den jede bewirkt"
+        },
+        "it": {
+          "name": "motivo della disinformazione",
+          "description": "un motivo della perdita potenziale della disinformazione; la pagina di questa frase mostra la tabella dei motivi con la perdita causata da ciascuno"
+        },
+        "fr": {
+          "name": "raison de la désinformation",
+          "description": "une raison de la perte potentielle de la désinformation ; la page de cette phrase affiche le tableau des raisons avec la perte que chacune provoque"
+        },
+        "es": {
+          "name": "motivo de la desinformación",
+          "description": "un motivo de la pérdida potencial de la desinformación; la página de esta frase muestra la tabla de los motivos con la pérdida que causa cada uno"
+        },
+        "zh": {
+          "name": "虚假信息成因",
+          "description": "虚假信息潜在损失的一个成因；此短语的页面显示各成因及其各自造成的损失的表格"
+        },
+        "ar": {
+          "name": "مسبب التضليل الإعلامي",
+          "description": "مسبب للخسارة المحتملة للتضليل الإعلامي؛ وتعرض صفحة هذه العبارة جدول المسببات مع الخسارة التي يسببها كل منها"
+        }
+      }
     },
     {
       "name": "election interference (disinformation reason)",
       "from": "election interference",
       "verb": "is a",
-      "to": "disinformation reason"
+      "to": "disinformation reason",
+      "translations": {
+        "de": {
+          "name": "Wahlbeeinflussung (Ursache der Desinformation)"
+        },
+        "it": {
+          "name": "ingerenza elettorale (motivo della disinformazione)"
+        },
+        "fr": {
+          "name": "ingérence électorale (raison de la désinformation)"
+        },
+        "es": {
+          "name": "injerencia electoral (motivo de la desinformación)"
+        },
+        "zh": {
+          "name": "选举干预（虚假信息成因）"
+        },
+        "ar": {
+          "name": "تدخل في الانتخابات (مسبب التضليل الإعلامي)"
+        }
+      }
     },
     {
       "name": "vaccine hesitancy (disinformation reason)",
       "from": "vaccine hesitancy",
       "verb": "is a",
-      "to": "disinformation reason"
+      "to": "disinformation reason",
+      "translations": {
+        "de": {
+          "name": "Impfzögerlichkeit (Ursache der Desinformation)"
+        },
+        "it": {
+          "name": "esitazione vaccinale (motivo della disinformazione)"
+        },
+        "fr": {
+          "name": "hésitation vaccinale (raison de la désinformation)"
+        },
+        "es": {
+          "name": "reticencia vacunal (motivo de la desinformación)"
+        },
+        "zh": {
+          "name": "疫苗犹豫（虚假信息成因）"
+        },
+        "ar": {
+          "name": "تردد في التطعيم (مسبب التضليل الإعلامي)"
+        }
+      }
     },
     {
       "name": "COVID-19 deaths (disinformation reason)",
       "from": "COVID-19 deaths",
       "verb": "is a",
-      "to": "disinformation reason"
+      "to": "disinformation reason",
+      "translations": {
+        "de": {
+          "name": "COVID-19-Todesfälle (Ursache der Desinformation)"
+        },
+        "it": {
+          "name": "decessi per COVID-19 (motivo della disinformazione)"
+        },
+        "fr": {
+          "name": "décès liés à la COVID-19 (raison de la désinformation)"
+        },
+        "es": {
+          "name": "muertes por COVID-19 (motivo de la desinformación)"
+        },
+        "zh": {
+          "name": "新冠肺炎死亡病例（虚假信息成因）"
+        },
+        "ar": {
+          "name": "وفيات كوفيد-19 (مسبب التضليل الإعلامي)"
+        }
+      }
     },
     {
       "name": "health cost (disinformation reason)",
       "from": "health cost",
       "verb": "is a",
-      "to": "disinformation reason"
+      "to": "disinformation reason",
+      "translations": {
+        "de": {
+          "name": "Gesundheitskosten (Ursache der Desinformation)"
+        },
+        "it": {
+          "name": "costo sanitario (motivo della disinformazione)"
+        },
+        "fr": {
+          "name": "coût sanitaire (raison de la désinformation)"
+        },
+        "es": {
+          "name": "coste sanitario (motivo de la desinformación)"
+        },
+        "zh": {
+          "name": "健康成本（虚假信息成因）"
+        },
+        "ar": {
+          "name": "تكلفة صحية (مسبب التضليل الإعلامي)"
+        }
+      }
     },
     {
       "name": "social cost (disinformation reason)",
       "from": "social cost",
       "verb": "is a",
-      "to": "disinformation reason"
+      "to": "disinformation reason",
+      "translations": {
+        "de": {
+          "name": "soziale Kosten (Ursache der Desinformation)"
+        },
+        "it": {
+          "name": "costo sociale (motivo della disinformazione)"
+        },
+        "fr": {
+          "name": "coût social (raison de la désinformation)"
+        },
+        "es": {
+          "name": "coste social (motivo de la desinformación)"
+        },
+        "zh": {
+          "name": "社会成本（虚假信息成因）"
+        },
+        "ar": {
+          "name": "تكلفة اجتماعية (مسبب التضليل الإعلامي)"
+        }
+      }
     },
     {
       "name": "stock market loss (disinformation reason)",
       "from": "stock market loss",
       "verb": "is a",
-      "to": "disinformation reason"
+      "to": "disinformation reason",
+      "translations": {
+        "de": {
+          "name": "Verlust am Aktienmarkt (Ursache der Desinformation)"
+        },
+        "it": {
+          "name": "perdita sul mercato azionario (motivo della disinformazione)"
+        },
+        "fr": {
+          "name": "perte sur le marché boursier (raison de la désinformation)"
+        },
+        "es": {
+          "name": "pérdida en el mercado bursátil (motivo de la desinformación)"
+        },
+        "zh": {
+          "name": "股票市场损失（虚假信息成因）"
+        },
+        "ar": {
+          "name": "خسارة سوق الأسهم (مسبب التضليل الإعلامي)"
+        }
+      }
     },
     {
       "name": "virality (disinformation reason)",
       "from": "virality",
       "verb": "is a",
-      "to": "disinformation reason"
+      "to": "disinformation reason",
+      "translations": {
+        "de": {
+          "name": "Viralität (Ursache der Desinformation)"
+        },
+        "it": {
+          "name": "viralità (motivo della disinformazione)"
+        },
+        "fr": {
+          "name": "viralité (raison de la désinformation)"
+        },
+        "es": {
+          "name": "viralidad (motivo de la desinformación)"
+        },
+        "zh": {
+          "name": "病毒式传播（虚假信息成因）"
+        },
+        "ar": {
+          "name": "انتشار فيروسي (مسبب التضليل الإعلامي)"
+        }
+      }
     },
     {
       "name": "potential loss",
@@ -505,19 +1455,85 @@
       "description": "the own columns of the table of the disinformation reasons",
       "from": "disinformation reason",
       "verb": "has a",
-      "to": "table column"
+      "to": "table column",
+      "translations": {
+        "de": {
+          "name": "Spalten der Ursachen der Desinformation",
+          "description": "die eigenen Spalten der Tabelle der Ursachen der Desinformation"
+        },
+        "it": {
+          "name": "colonne dei motivi della disinformazione",
+          "description": "le colonne proprie della tabella dei motivi della disinformazione"
+        },
+        "fr": {
+          "name": "colonnes des raisons de la désinformation",
+          "description": "les colonnes propres du tableau des raisons de la désinformation"
+        },
+        "es": {
+          "name": "columnas de los motivos de la desinformación",
+          "description": "las columnas propias de la tabla de los motivos de la desinformación"
+        },
+        "zh": {
+          "name": "虚假信息成因列",
+          "description": "虚假信息成因表格自身的列"
+        },
+        "ar": {
+          "name": "أعمدة مسببات التضليل الإعلامي",
+          "description": "الأعمدة الخاصة بجدول مسببات التضليل الإعلامي"
+        }
+      }
     },
     {
       "name": "disinformation reason columns reason",
       "from": "disinformation reason columns",
       "verb": "has a",
-      "to": "reason"
+      "to": "reason",
+      "translations": {
+        "de": {
+          "name": "Spalte Ursache der Ursachen der Desinformation"
+        },
+        "it": {
+          "name": "colonna motivo dei motivi della disinformazione"
+        },
+        "fr": {
+          "name": "colonne raison des raisons de la désinformation"
+        },
+        "es": {
+          "name": "columna motivo de los motivos de la desinformación"
+        },
+        "zh": {
+          "name": "虚假信息成因的成因列"
+        },
+        "ar": {
+          "name": "عمود المسبب لمسببات التضليل الإعلامي"
+        }
+      }
     },
     {
       "name": "disinformation reason columns potential loss in EUR",
       "from": "disinformation reason columns",
       "verb": "has a",
-      "to": "potential loss in EUR"
+      "to": "potential loss in EUR",
+      "translations": {
+        "de": {
+          "name": "Spalte potenzieller Verlust in EUR der Ursachen der Desinformation"
+        },
+        "it": {
+          "name": "colonna perdita potenziale in EUR dei motivi della disinformazione"
+        },
+        "fr": {
+          "name": "colonne perte potentielle en EUR des raisons de la désinformation"
+        },
+        "es": {
+          "name": "columna pérdida potencial en EUR de los motivos de la desinformación"
+        },
+        "zh": {
+          "name": "虚假信息成因的以 EUR 计潜在损失列"
+        },
+        "ar": {
+          "name": "عمود الخسارة المحتملة بـ EUR لمسببات التضليل الإعلامي"
+        }
+      }
     },
     {
       "from": "disinformation reason columns potential loss in EUR",
@@ -534,63 +1550,343 @@
       "description": "the own default sorting of the table of the disinformation reasons, the biggest potential loss on top",
       "from": "disinformation reason",
       "verb": "has a",
-      "to": "table sort"
+      "to": "table sort",
+      "translations": {
+        "de": {
+          "name": "Sortierung der Ursachen der Desinformation",
+          "description": "die eigene Standardsortierung der Tabelle der Ursachen der Desinformation, der größte potenzielle Verlust oben"
+        },
+        "it": {
+          "name": "ordinamento dei motivi della disinformazione",
+          "description": "l'ordinamento predefinito proprio della tabella dei motivi della disinformazione, la perdita potenziale maggiore in alto"
+        },
+        "fr": {
+          "name": "tri des raisons de la désinformation",
+          "description": "le tri par défaut propre du tableau des raisons de la désinformation, la plus grande perte potentielle en haut"
+        },
+        "es": {
+          "name": "ordenación de los motivos de la desinformación",
+          "description": "la ordenación predeterminada propia de la tabla de los motivos de la desinformación, la mayor pérdida potencial arriba"
+        },
+        "zh": {
+          "name": "虚假信息成因排序",
+          "description": "虚假信息成因表格自身的默认排序，最大潜在损失排在最上方"
+        },
+        "ar": {
+          "name": "فرز مسببات التضليل الإعلامي",
+          "description": "الفرز الافتراضي الخاص بجدول مسببات التضليل الإعلامي، مع وضع الخسارة المحتملة الأكبر في الأعلى"
+        }
+      }
     },
     {
       "name": "disinformation reason sort numeric descending of potential loss in EUR",
       "from": "disinformation reason sort",
       "verb": "has a",
-      "to": "numeric descending of potential loss in EUR"
+      "to": "numeric descending of potential loss in EUR",
+      "translations": {
+        "de": {
+          "name": "Sortierung der Ursachen der Desinformation numerisch absteigend nach potenziellem Verlust in EUR"
+        },
+        "it": {
+          "name": "ordinamento dei motivi della disinformazione numerico decrescente per perdita potenziale in EUR"
+        },
+        "fr": {
+          "name": "tri des raisons de la désinformation numérique décroissant selon la perte potentielle en EUR"
+        },
+        "es": {
+          "name": "ordenación de los motivos de la desinformación numérica descendente por pérdida potencial en EUR"
+        },
+        "zh": {
+          "name": "虚假信息成因按以 EUR 计潜在损失数值降序排序"
+        },
+        "ar": {
+          "name": "فرز تنازلي رقمي لمسببات التضليل الإعلامي حسب الخسارة المحتملة بـ EUR"
+        }
+      }
     }
   ],
   "sources": [
     {
       "name": "Loomba et al. (2021)",
       "description": "Loomba, S., de Figueiredo, A., Piatek, S. J., de Graaf, K., Larson, H. J. (2021): Measuring the impact of COVID-19 vaccine misinformation on vaccination intent in the UK and USA. Nature Human Behaviour 5, 337-348. Randomised controlled trial of September 2020: relative to factual information, recent online misinformation induced a decline of the intent to vaccinate of 6.2 percentage points (95th percentile interval 3.9 to 8.5) in the UK and 6.4 percentage points (4.0 to 8.8) in the USA among those who stated that they would definitely accept a vaccine.",
-      "doi": "10.1038/s41562-021-01056-1"
+      "doi": "10.1038/s41562-021-01056-1",
+      "translations": {
+        "de": {
+          "name": "Loomba et al. (2021)",
+          "description": "Loomba, S., de Figueiredo, A., Piatek, S. J., de Graaf, K., Larson, H. J. (2021): Measuring the impact of COVID-19 vaccine misinformation on vaccination intent in the UK and USA. Nature Human Behaviour 5, 337-348. Randomisierte kontrollierte Studie vom September 2020: im Vergleich zu sachlichen Informationen bewirkte aktuelle Online-Fehlinformation einen Rückgang der Impfabsicht um 6,2 Prozentpunkte (95.-Perzentil-Intervall 3,9 bis 8,5) im Vereinigten Königreich und um 6,4 Prozentpunkte (4,0 bis 8,8) in den USA bei denjenigen, die angegeben hatten, dass sie einen Impfstoff auf jeden Fall annehmen würden."
+        },
+        "it": {
+          "name": "Loomba et al. (2021)",
+          "description": "Loomba, S., de Figueiredo, A., Piatek, S. J., de Graaf, K., Larson, H. J. (2021): Measuring the impact of COVID-19 vaccine misinformation on vaccination intent in the UK and USA. Nature Human Behaviour 5, 337-348. Studio randomizzato controllato del settembre 2020: rispetto alle informazioni fattuali, la misinformazione online recente ha indotto un calo dell'intenzione di vaccinarsi di 6,2 punti percentuali (intervallo al 95° percentile da 3,9 a 8,5) nel Regno Unito e di 6,4 punti percentuali (da 4,0 a 8,8) negli USA tra coloro che avevano dichiarato che avrebbero sicuramente accettato un vaccino."
+        },
+        "fr": {
+          "name": "Loomba et al. (2021)",
+          "description": "Loomba, S., de Figueiredo, A., Piatek, S. J., de Graaf, K., Larson, H. J. (2021) : Measuring the impact of COVID-19 vaccine misinformation on vaccination intent in the UK and USA. Nature Human Behaviour 5, 337-348. Essai contrôlé randomisé de septembre 2020 : par rapport à des informations factuelles, la mésinformation récente en ligne a entraîné une baisse de l'intention de se faire vacciner de 6,2 points de pourcentage (intervalle au 95e centile de 3,9 à 8,5) au Royaume-Uni et de 6,4 points de pourcentage (de 4,0 à 8,8) aux États-Unis parmi ceux qui avaient déclaré qu'ils accepteraient certainement un vaccin."
+        },
+        "es": {
+          "name": "Loomba et al. (2021)",
+          "description": "Loomba, S., de Figueiredo, A., Piatek, S. J., de Graaf, K., Larson, H. J. (2021): Measuring the impact of COVID-19 vaccine misinformation on vaccination intent in the UK and USA. Nature Human Behaviour 5, 337-348. Ensayo controlado aleatorizado de septiembre de 2020: en comparación con la información fáctica, la información errónea reciente en línea indujo una disminución de la intención de vacunarse de 6,2 puntos porcentuales (intervalo del percentil 95 de 3,9 a 8,5) en el Reino Unido y de 6,4 puntos porcentuales (4,0 a 8,8) en los EE. UU. entre quienes declararon que aceptarían con seguridad una vacuna."
+        },
+        "zh": {
+          "name": "Loomba et al. (2021)",
+          "description": "Loomba, S., de Figueiredo, A., Piatek, S. J., de Graaf, K., Larson, H. J. (2021): Measuring the impact of COVID-19 vaccine misinformation on vaccination intent in the UK and USA. Nature Human Behaviour 5, 337-348。2020 年 9 月的随机对照试验：与事实信息相比，近期的网络错误信息使那些表示一定会接种疫苗的人的接种意愿在英国下降了 6.2 个百分点（第 95 百分位区间 3.9 至 8.5），在美国下降了 6.4 个百分点（4.0 至 8.8）。"
+        },
+        "ar": {
+          "name": "Loomba et al. (2021)",
+          "description": "Loomba, S., de Figueiredo, A., Piatek, S. J., de Graaf, K., Larson, H. J. (2021): Measuring the impact of COVID-19 vaccine misinformation on vaccination intent in the UK and USA. Nature Human Behaviour 5, 337-348. تجربة عشوائية محكومة أُجريت في سبتمبر 2020: مقارنةً بالمعلومات الواقعية، أدت المعلومات المغلوطة الحديثة على الإنترنت إلى انخفاض نية التطعيم بمقدار 6.2 نقطة مئوية (فاصل المئين 95 من 3.9 إلى 8.5) في المملكة المتحدة و6.4 نقطة مئوية (من 4.0 إلى 8.8) في الولايات المتحدة لدى من صرّحوا بأنهم سيقبلون اللقاح بالتأكيد."
+        }
+      }
     },
     {
       "name": "Bruns et al. (2021) COVID-19 vaccine misinformation cost",
       "description": "Bruns, R., Hosangadi, D., Trotochaud, M., Sell, T. K. (2021): COVID-19 Vaccine Misinformation and Disinformation Costs an Estimated $50 to $300 Million Each Day. Johns Hopkins Center for Health Security, October 2021. The total voluntary nonvaccination has caused at least USD 1 billion of harm each day in the United States since May 2021 (hospitalizations and the valuation of lives lost and long-term morbidity after the HHS regulatory impact method); misinformation and disinformation cause an assumed 5 to 30 percent of the voluntary nonvaccination, so between 2 and 12 million of the 43 million unvaccinated US adults and between USD 50 and 300 million of harm each day; a conservative preliminary estimate, not peer reviewed.",
       "url": "https://centerforhealthsecurity.org/sites/default/files/2023-02/20211020-misinformation-disinformation-cost.pdf",
-      "type": "PDF"
+      "type": "PDF",
+      "translations": {
+        "de": {
+          "name": "Bruns et al. (2021) COVID-19 vaccine misinformation cost",
+          "description": "Bruns, R., Hosangadi, D., Trotochaud, M., Sell, T. K. (2021): COVID-19 Vaccine Misinformation and Disinformation Costs an Estimated $50 to $300 Million Each Day. Johns Hopkins Center for Health Security, Oktober 2021. Der gesamte freiwillige Impfverzicht hat in den Vereinigten Staaten seit Mai 2021 täglich einen Schaden von mindestens 1 Milliarde USD verursacht (Hospitalisierungen und die Bewertung der verlorenen Leben und der langfristigen Morbidität nach der Methode der Regulierungsfolgenabschätzung des HHS); Fehlinformation und Desinformation verursachen angenommene 5 bis 30 Prozent des freiwilligen Impfverzichts, also zwischen 2 und 12 Millionen der 43 Millionen ungeimpften erwachsenen US-Amerikaner und zwischen 50 und 300 Millionen USD Schaden pro Tag; eine konservative vorläufige Schätzung, nicht begutachtet."
+        },
+        "it": {
+          "name": "Bruns et al. (2021) COVID-19 vaccine misinformation cost",
+          "description": "Bruns, R., Hosangadi, D., Trotochaud, M., Sell, T. K. (2021): COVID-19 Vaccine Misinformation and Disinformation Costs an Estimated $50 to $300 Million Each Day. Johns Hopkins Center for Health Security, ottobre 2021. La mancata vaccinazione volontaria complessiva ha causato negli Stati Uniti dal maggio 2021 almeno 1 miliardo di USD di danni al giorno (ricoveri e valutazione delle vite perse e della morbilità a lungo termine secondo il metodo di analisi d'impatto normativo dell'HHS); la misinformazione e la disinformazione causano una quota ipotizzata dal 5 al 30 percento della mancata vaccinazione volontaria, quindi tra 2 e 12 milioni dei 43 milioni di adulti statunitensi non vaccinati e tra 50 e 300 milioni di USD di danni al giorno; una stima preliminare prudente, non sottoposta a revisione paritaria."
+        },
+        "fr": {
+          "name": "Bruns et al. (2021) COVID-19 vaccine misinformation cost",
+          "description": "Bruns, R., Hosangadi, D., Trotochaud, M., Sell, T. K. (2021) : COVID-19 Vaccine Misinformation and Disinformation Costs an Estimated $50 to $300 Million Each Day. Johns Hopkins Center for Health Security, octobre 2021. La non-vaccination volontaire totale a causé au moins 1 milliard d'USD de dommages par jour aux États-Unis depuis mai 2021 (hospitalisations et valorisation des vies perdues et de la morbidité à long terme selon la méthode d'analyse d'impact réglementaire du HHS) ; la mésinformation et la désinformation causent une part supposée de 5 à 30 pour cent de la non-vaccination volontaire, soit entre 2 et 12 millions des 43 millions d'adultes américains non vaccinés et entre 50 et 300 millions d'USD de dommages par jour ; une estimation préliminaire prudente, non évaluée par les pairs."
+        },
+        "es": {
+          "name": "Bruns et al. (2021) COVID-19 vaccine misinformation cost",
+          "description": "Bruns, R., Hosangadi, D., Trotochaud, M., Sell, T. K. (2021): COVID-19 Vaccine Misinformation and Disinformation Costs an Estimated $50 to $300 Million Each Day. Johns Hopkins Center for Health Security, octubre de 2021. La no vacunación voluntaria total ha causado al menos 1000 millones de USD de daños cada día en los Estados Unidos desde mayo de 2021 (hospitalizaciones y la valoración de las vidas perdidas y de la morbilidad a largo plazo según el método de impacto regulatorio del HHS); la información errónea y la desinformación causan un supuesto 5 a 30 por ciento de la no vacunación voluntaria, es decir, entre 2 y 12 millones de los 43 millones de adultos estadounidenses no vacunados y entre 50 y 300 millones de USD de daños cada día; una estimación preliminar conservadora, no revisada por pares."
+        },
+        "zh": {
+          "name": "Bruns et al. (2021) COVID-19 vaccine misinformation cost",
+          "description": "Bruns, R., Hosangadi, D., Trotochaud, M., Sell, T. K. (2021): COVID-19 Vaccine Misinformation and Disinformation Costs an Estimated $50 to $300 Million Each Day. Johns Hopkins Center for Health Security，2021 年 10 月。自 2021 年 5 月以来，美国全部的自愿不接种疫苗每天造成至少 10 亿美元的损害（住院以及按照 HHS 监管影响评估方法对生命损失和长期发病的估值）；假设错误信息和虚假信息导致了 5% 至 30% 的自愿不接种，即 4300 万未接种疫苗的美国成年人中的 200 万至 1200 万人，以及每天 5000 万至 3 亿美元的损害；这是一个保守的初步估计，未经同行评审。"
+        },
+        "ar": {
+          "name": "Bruns et al. (2021) COVID-19 vaccine misinformation cost",
+          "description": "Bruns, R., Hosangadi, D., Trotochaud, M., Sell, T. K. (2021): COVID-19 Vaccine Misinformation and Disinformation Costs an Estimated $50 to $300 Million Each Day. Johns Hopkins Center for Health Security، أكتوبر 2021. تسبب الامتناع الطوعي الكلي عن التطعيم في ضرر لا يقل عن 1 مليار دولار أمريكي يوميًا في الولايات المتحدة منذ مايو 2021 (دخول المستشفيات وتقييم الأرواح المفقودة والمراضة طويلة الأمد وفق طريقة تقييم الأثر التنظيمي لوزارة HHS)؛ وتتسبب المعلومات المغلوطة والتضليل الإعلامي في نسبة مفترضة تتراوح بين 5 و30 في المئة من الامتناع الطوعي عن التطعيم، أي ما بين 2 و12 مليونًا من البالغين الأمريكيين غير المطعمين البالغ عددهم 43 مليونًا، وما بين 50 و300 مليون دولار أمريكي من الضرر يوميًا؛ وهو تقدير أولي متحفظ غير محكّم."
+        }
+      }
     },
     {
       "name": "CCA (2023) Fault Lines",
       "description": "Council of Canadian Academies, Expert Panel on the Socioeconomic Impacts of Science and Health Misinformation (2023): Fault Lines. Original modelling: between March and November 2021 misinformation contributed to the vaccine hesitancy of an estimated 2.35 million people in Canada; if those who believed COVID-19 to be a hoax or exaggerated had not delayed or refused the vaccination, there could have been 198'000 fewer cases, 13'000 fewer hospitalizations, 3'500 fewer ICU patients, 2'800 fewer deaths and CAD 299 million saved in hospital costs by the end of November 2021; conservative estimates without physician fees, outpatient treatment, long COVID and lost wages.",
       "url": "https://www.cca-reports.ca/wp-content/uploads/2023/01/OnePager-Fault-Lines-EN.pdf",
-      "type": "PDF"
+      "type": "PDF",
+      "translations": {
+        "de": {
+          "name": "CCA (2023) Fault Lines",
+          "description": "Council of Canadian Academies, Expert Panel on the Socioeconomic Impacts of Science and Health Misinformation (2023): Fault Lines. Eigene Modellierung: zwischen März und November 2021 trug Fehlinformation zur Impfzögerlichkeit von schätzungsweise 2,35 Millionen Menschen in Kanada bei; hätten diejenigen, die COVID-19 für einen Schwindel oder für übertrieben hielten, die Impfung nicht hinausgezögert oder verweigert, hätte es bis Ende November 2021 198.000 Fälle, 13.000 Hospitalisierungen, 3.500 Intensivpatienten und 2.800 Todesfälle weniger geben und 299 Millionen CAD an Krankenhauskosten eingespart werden können; konservative Schätzungen ohne Arzthonorare, ambulante Behandlung, Long COVID und entgangene Löhne."
+        },
+        "it": {
+          "name": "CCA (2023) Fault Lines",
+          "description": "Council of Canadian Academies, Expert Panel on the Socioeconomic Impacts of Science and Health Misinformation (2023): Fault Lines. Modellizzazione originale: tra marzo e novembre 2021 la misinformazione ha contribuito all'esitazione vaccinale di circa 2,35 milioni di persone in Canada; se coloro che ritenevano il COVID-19 una bufala o un'esagerazione non avessero ritardato o rifiutato la vaccinazione, entro la fine di novembre 2021 si sarebbero potuti avere 198.000 casi, 13.000 ricoveri, 3.500 pazienti in terapia intensiva e 2.800 decessi in meno e risparmiare 299 milioni di CAD di costi ospedalieri; stime prudenti senza onorari medici, cure ambulatoriali, long COVID e salari persi."
+        },
+        "fr": {
+          "name": "CCA (2023) Fault Lines",
+          "description": "Council of Canadian Academies, Expert Panel on the Socioeconomic Impacts of Science and Health Misinformation (2023) : Fault Lines. Modélisation originale : entre mars et novembre 2021, la mésinformation a contribué à l'hésitation vaccinale d'environ 2,35 millions de personnes au Canada ; si ceux qui croyaient que la COVID-19 était un canular ou exagérée n'avaient pas retardé ou refusé la vaccination, il aurait pu y avoir d'ici la fin novembre 2021 198 000 cas, 13 000 hospitalisations, 3 500 patients en soins intensifs et 2 800 décès de moins, et 299 millions de CAD économisés en coûts hospitaliers ; estimations prudentes sans les honoraires des médecins, les traitements ambulatoires, le COVID long et les salaires perdus."
+        },
+        "es": {
+          "name": "CCA (2023) Fault Lines",
+          "description": "Council of Canadian Academies, Expert Panel on the Socioeconomic Impacts of Science and Health Misinformation (2023): Fault Lines. Modelización original: entre marzo y noviembre de 2021 la información errónea contribuyó a la reticencia vacunal de unos 2,35 millones de personas en Canadá; si quienes creían que la COVID-19 era un engaño o una exageración no hubieran retrasado o rechazado la vacunación, para finales de noviembre de 2021 podría haber habido 198 000 casos, 13 000 hospitalizaciones, 3 500 pacientes en UCI y 2 800 muertes menos y 299 millones de CAD ahorrados en costes hospitalarios; estimaciones conservadoras sin honorarios médicos, tratamiento ambulatorio, COVID persistente ni salarios perdidos."
+        },
+        "zh": {
+          "name": "CCA (2023) Fault Lines",
+          "description": "Council of Canadian Academies, Expert Panel on the Socioeconomic Impacts of Science and Health Misinformation (2023): Fault Lines。原创建模：2021 年 3 月至 11 月间，错误信息导致加拿大估计 235 万人产生疫苗犹豫；如果那些认为新冠肺炎是骗局或被夸大的人没有推迟或拒绝接种疫苗，到 2021 年 11 月底本可减少 198,000 个病例、13,000 例住院、3,500 名重症监护室患者和 2,800 例死亡，并节省 2.99 亿加元的医院费用；这些是保守估计，未包括医生费用、门诊治疗、长期新冠和工资损失。"
+        },
+        "ar": {
+          "name": "CCA (2023) Fault Lines",
+          "description": "Council of Canadian Academies, Expert Panel on the Socioeconomic Impacts of Science and Health Misinformation (2023): Fault Lines. نمذجة أصلية: بين مارس ونوفمبر 2021 أسهمت المعلومات المغلوطة في تردد نحو 2.35 مليون شخص في كندا في التطعيم وفق التقديرات؛ ولو لم يؤخر من اعتقدوا أن كوفيد-19 خدعة أو مبالغ فيه التطعيم أو يرفضوه، لكان من الممكن بحلول نهاية نوفمبر 2021 تسجيل 198,000 حالة و13,000 حالة دخول إلى المستشفى و3,500 مريض في العناية المركزة و2,800 وفاة أقل، وتوفير 299 مليون دولار كندي من تكاليف المستشفيات؛ وهي تقديرات متحفظة لا تشمل أتعاب الأطباء والعلاج في العيادات الخارجية وكوفيد طويل الأمد والأجور الضائعة."
+        }
+      }
     },
     {
       "name": "Leask, Booy & McIntyre (2010)",
       "description": "Leask, J., Booy, R., McIntyre, P. B. (2010): MMR, Wakefield and The Lancet: what can we learn? Medical Journal of Australia 193(1), 5-7. The theory of the retracted Wakefield et al. 1998 paper had a significant impact on the MMR vaccination rates in the UK: the rate fell from 91 percent in 1997-98 to 80 percent in 2003-04 while the other childhood vaccines held steady, and recovered to 85 percent by 2008-09; measles cases rose from 2002, with 1144 laboratory-confirmed cases in England and Wales in 2009.",
-      "doi": "10.5694/j.1326-5377.2010.tb03730.x"
+      "doi": "10.5694/j.1326-5377.2010.tb03730.x",
+      "translations": {
+        "de": {
+          "name": "Leask, Booy & McIntyre (2010)",
+          "description": "Leask, J., Booy, R., McIntyre, P. B. (2010): MMR, Wakefield and The Lancet: what can we learn? Medical Journal of Australia 193(1), 5-7. Die Theorie der zurückgezogenen Arbeit von Wakefield et al. aus dem Jahr 1998 hatte einen erheblichen Einfluss auf die MMR-Impfquoten im Vereinigten Königreich: die Quote fiel von 91 Prozent im Zeitraum 1997-98 auf 80 Prozent im Zeitraum 2003-04, während die anderen Kinderimpfungen stabil blieben, und erholte sich bis 2008-09 auf 85 Prozent; die Masernfälle stiegen ab 2002, mit 1144 laborbestätigten Fällen in England und Wales im Jahr 2009."
+        },
+        "it": {
+          "name": "Leask, Booy & McIntyre (2010)",
+          "description": "Leask, J., Booy, R., McIntyre, P. B. (2010): MMR, Wakefield and The Lancet: what can we learn? Medical Journal of Australia 193(1), 5-7. La teoria dell'articolo ritirato di Wakefield et al. del 1998 ha avuto un impatto significativo sui tassi di vaccinazione MPR nel Regno Unito: il tasso è sceso dal 91 percento nel 1997-98 all'80 percento nel 2003-04, mentre gli altri vaccini dell'infanzia sono rimasti stabili, ed è risalito all'85 percento entro il 2008-09; i casi di morbillo sono aumentati dal 2002, con 1144 casi confermati in laboratorio in Inghilterra e Galles nel 2009."
+        },
+        "fr": {
+          "name": "Leask, Booy & McIntyre (2010)",
+          "description": "Leask, J., Booy, R., McIntyre, P. B. (2010) : MMR, Wakefield and The Lancet: what can we learn? Medical Journal of Australia 193(1), 5-7. La théorie de l'article rétracté de Wakefield et al. de 1998 a eu un impact significatif sur les taux de vaccination ROR au Royaume-Uni : le taux est passé de 91 pour cent en 1997-98 à 80 pour cent en 2003-04 alors que les autres vaccins de l'enfance restaient stables, et est remonté à 85 pour cent en 2008-09 ; les cas de rougeole ont augmenté à partir de 2002, avec 1144 cas confirmés en laboratoire en Angleterre et au pays de Galles en 2009."
+        },
+        "es": {
+          "name": "Leask, Booy & McIntyre (2010)",
+          "description": "Leask, J., Booy, R., McIntyre, P. B. (2010): MMR, Wakefield and The Lancet: what can we learn? Medical Journal of Australia 193(1), 5-7. La teoría del artículo retractado de Wakefield et al. de 1998 tuvo un impacto significativo en las tasas de vacunación SRP en el Reino Unido: la tasa cayó del 91 por ciento en 1997-98 al 80 por ciento en 2003-04 mientras las demás vacunas infantiles se mantenían estables, y se recuperó hasta el 85 por ciento en 2008-09; los casos de sarampión aumentaron a partir de 2002, con 1144 casos confirmados por laboratorio en Inglaterra y Gales en 2009."
+        },
+        "zh": {
+          "name": "Leask, Booy & McIntyre (2010)",
+          "description": "Leask, J., Booy, R., McIntyre, P. B. (2010): MMR, Wakefield and The Lancet: what can we learn? Medical Journal of Australia 193(1), 5-7。已被撤回的 Wakefield 等人 1998 年论文的理论对英国的 MMR 疫苗接种率产生了重大影响：接种率从 1997-98 年的 91% 降至 2003-04 年的 80%，而其他儿童疫苗的接种率保持稳定，到 2008-09 年回升至 85%；麻疹病例自 2002 年起增加，2009 年英格兰和威尔士有 1144 例经实验室确诊的病例。"
+        },
+        "ar": {
+          "name": "Leask, Booy & McIntyre (2010)",
+          "description": "Leask, J., Booy, R., McIntyre, P. B. (2010): MMR, Wakefield and The Lancet: what can we learn? Medical Journal of Australia 193(1), 5-7. كان لنظرية ورقة Wakefield وآخرين المسحوبة لعام 1998 أثر كبير في معدلات التطعيم بلقاح MMR في المملكة المتحدة: انخفض المعدل من 91 في المئة في 1997-98 إلى 80 في المئة في 2003-04 بينما ظلت لقاحات الطفولة الأخرى مستقرة، ثم تعافى إلى 85 في المئة بحلول 2008-09؛ وارتفعت حالات الحصبة منذ عام 2002، مع 1144 حالة مؤكدة مختبريًا في إنجلترا وويلز في عام 2009."
+        }
+      }
     },
     {
       "name": "Samoa Ministry of Health measles update January 2020",
       "description": "Government of Samoa, Ministry of Health, Health Emergency Operation Centre update of 20 January 2020 on the measles outbreak declared in October 2019: a cumulative total of 5707 measles cases, 1868 hospital admissions and 83 measles related deaths.",
-      "url": "https://reliefweb.int/report/samoa/health-emergency-operation-centre-update-measles-outbreak-january-20-2020"
+      "url": "https://reliefweb.int/report/samoa/health-emergency-operation-centre-update-measles-outbreak-january-20-2020",
+      "translations": {
+        "de": {
+          "name": "Gesundheitsministerium von Samoa, Masern-Update Januar 2020",
+          "description": "Regierung von Samoa, Gesundheitsministerium, Update des Health Emergency Operation Centre vom 20. Januar 2020 zum im Oktober 2019 ausgerufenen Masernausbruch: insgesamt kumuliert 5707 Masernfälle, 1868 Krankenhauseinweisungen und 83 masernbedingte Todesfälle."
+        },
+        "it": {
+          "name": "Ministero della Salute di Samoa, aggiornamento sul morbillo gennaio 2020",
+          "description": "Governo di Samoa, Ministero della Salute, aggiornamento dell'Health Emergency Operation Centre del 20 gennaio 2020 sull'epidemia di morbillo dichiarata nell'ottobre 2019: un totale cumulativo di 5707 casi di morbillo, 1868 ricoveri ospedalieri e 83 decessi correlati al morbillo."
+        },
+        "fr": {
+          "name": "ministère de la Santé des Samoa, point sur la rougeole de janvier 2020",
+          "description": "Gouvernement des Samoa, ministère de la Santé, point du Health Emergency Operation Centre du 20 janvier 2020 sur l'épidémie de rougeole déclarée en octobre 2019 : un total cumulé de 5707 cas de rougeole, 1868 hospitalisations et 83 décès liés à la rougeole."
+        },
+        "es": {
+          "name": "Ministerio de Salud de Samoa, actualización sobre el sarampión de enero de 2020",
+          "description": "Gobierno de Samoa, Ministerio de Salud, actualización del Health Emergency Operation Centre del 20 de enero de 2020 sobre el brote de sarampión declarado en octubre de 2019: un total acumulado de 5707 casos de sarampión, 1868 ingresos hospitalarios y 83 muertes relacionadas con el sarampión."
+        },
+        "zh": {
+          "name": "萨摩亚卫生部 2020 年 1 月麻疹最新通报",
+          "description": "萨摩亚政府卫生部 Health Emergency Operation Centre 于 2020 年 1 月 20 日发布的关于 2019 年 10 月宣布的麻疹疫情的最新通报：累计共有 5707 例麻疹病例、1868 例住院和 83 例与麻疹相关的死亡。"
+        },
+        "ar": {
+          "name": "وزارة الصحة في ساموا، تحديث بشأن الحصبة يناير 2020",
+          "description": "حكومة ساموا، وزارة الصحة، تحديث Health Emergency Operation Centre بتاريخ 20 يناير 2020 بشأن تفشي الحصبة المعلن في أكتوبر 2019: ما مجموعه التراكمي 5707 حالات حصبة و1868 حالة دخول إلى المستشفى و83 وفاة مرتبطة بالحصبة."
+        }
+      }
     },
     {
       "name": "CHEQ & Cavazos (2019) The economic cost of fake news",
       "description": "CHEQ, Cavazos, R. (University of Baltimore) (2019): The Economic Cost of Bad Actors on the Internet: Fake News. A report commissioned by the ad-security company CHEQ, not peer reviewed: the global cost of fake news is USD 78 billion per year, the sum of USD 39 billion stock market losses (up to 0.05 percent of the stock market value at risk, from past cases), USD 17 billion financial misinformation in the US retirement savings, USD 9.54 billion reputation management (the projected size of a whole market segment), USD 9 billion public health misinformation in the US (the cost of all vaccine-preventable diseases of adults), USD 3 billion platform safety, USD 400 million political spend and USD 250 million brand safety; several items are not costs caused by fake news, so the total is a weak indication only.",
       "url": "https://info.cheq.ai/hubfs/Research/THE_ECONOMIC_COST_Fake_News_final.pdf",
-      "type": "PDF"
+      "type": "PDF",
+      "translations": {
+        "de": {
+          "name": "CHEQ & Cavazos (2019) The economic cost of fake news",
+          "description": "CHEQ, Cavazos, R. (University of Baltimore) (2019): The Economic Cost of Bad Actors on the Internet: Fake News. Ein von der Werbesicherheitsfirma CHEQ in Auftrag gegebener Bericht, nicht begutachtet: die weltweiten Kosten von Fake News betragen 78 Milliarden USD pro Jahr, die Summe aus 39 Milliarden USD Aktienmarktverlusten (bis zu 0,05 Prozent des gefährdeten Aktienmarktwerts, aus früheren Fällen), 17 Milliarden USD finanzieller Fehlinformation bei den US-Altersersparnissen, 9,54 Milliarden USD Reputationsmanagement (die prognostizierte Größe eines ganzen Marktsegments), 9 Milliarden USD Fehlinformation zur öffentlichen Gesundheit in den USA (die Kosten aller durch Impfung vermeidbaren Krankheiten von Erwachsenen), 3 Milliarden USD Plattformsicherheit, 400 Millionen USD politischen Ausgaben und 250 Millionen USD Markensicherheit; mehrere Posten sind keine durch Fake News verursachten Kosten, daher ist die Summe nur ein schwacher Hinweis."
+        },
+        "it": {
+          "name": "CHEQ & Cavazos (2019) The economic cost of fake news",
+          "description": "CHEQ, Cavazos, R. (University of Baltimore) (2019): The Economic Cost of Bad Actors on the Internet: Fake News. Un rapporto commissionato dall'azienda di sicurezza pubblicitaria CHEQ, non sottoposto a revisione paritaria: il costo globale delle fake news è di 78 miliardi di USD all'anno, la somma di 39 miliardi di USD di perdite sul mercato azionario (fino allo 0,05 percento del valore del mercato azionario a rischio, da casi passati), 17 miliardi di USD di misinformazione finanziaria sui risparmi previdenziali negli USA, 9,54 miliardi di USD di gestione della reputazione (la dimensione prevista di un intero segmento di mercato), 9 miliardi di USD di misinformazione sulla salute pubblica negli USA (il costo di tutte le malattie degli adulti prevenibili con vaccino), 3 miliardi di USD di sicurezza delle piattaforme, 400 milioni di USD di spesa politica e 250 milioni di USD di sicurezza del marchio; diverse voci non sono costi causati dalle fake news, quindi il totale è solo un'indicazione debole."
+        },
+        "fr": {
+          "name": "CHEQ & Cavazos (2019) The economic cost of fake news",
+          "description": "CHEQ, Cavazos, R. (University of Baltimore) (2019) : The Economic Cost of Bad Actors on the Internet: Fake News. Un rapport commandé par l'entreprise de sécurité publicitaire CHEQ, non évalué par les pairs : le coût mondial des fausses nouvelles est de 78 milliards d'USD par an, la somme de 39 milliards d'USD de pertes boursières (jusqu'à 0,05 pour cent de la valeur boursière exposée, d'après des cas passés), 17 milliards d'USD de mésinformation financière dans l'épargne-retraite américaine, 9,54 milliards d'USD de gestion de la réputation (la taille projetée de tout un segment de marché), 9 milliards d'USD de mésinformation sur la santé publique aux États-Unis (le coût de toutes les maladies évitables par la vaccination chez les adultes), 3 milliards d'USD de sécurité des plateformes, 400 millions d'USD de dépenses politiques et 250 millions d'USD de sécurité des marques ; plusieurs postes ne sont pas des coûts causés par les fausses nouvelles, de sorte que le total n'est qu'une indication faible."
+        },
+        "es": {
+          "name": "CHEQ & Cavazos (2019) The economic cost of fake news",
+          "description": "CHEQ, Cavazos, R. (University of Baltimore) (2019): The Economic Cost of Bad Actors on the Internet: Fake News. Un informe encargado por la empresa de seguridad publicitaria CHEQ, no revisado por pares: el coste mundial de las noticias falsas es de 78 000 millones de USD al año, la suma de 39 000 millones de USD en pérdidas bursátiles (hasta el 0,05 por ciento del valor bursátil en riesgo, a partir de casos pasados), 17 000 millones de USD de información errónea financiera en los ahorros para la jubilación de EE. UU., 9540 millones de USD de gestión de la reputación (el tamaño proyectado de todo un segmento de mercado), 9000 millones de USD de información errónea sobre salud pública en EE. UU. (el coste de todas las enfermedades prevenibles por vacunación de los adultos), 3000 millones de USD de seguridad de plataformas, 400 millones de USD de gasto político y 250 millones de USD de seguridad de marca; varias partidas no son costes causados por las noticias falsas, por lo que el total es solo una indicación débil."
+        },
+        "zh": {
+          "name": "CHEQ & Cavazos (2019) The economic cost of fake news",
+          "description": "CHEQ, Cavazos, R. (University of Baltimore) (2019): The Economic Cost of Bad Actors on the Internet: Fake News。由广告安全公司 CHEQ 委托撰写、未经同行评审的报告：假新闻的全球成本为每年 780 亿美元，是以下各项之和：390 亿美元股票市场损失（根据以往案例，高达 0.05% 的股票市场市值面临风险）、170 亿美元美国退休储蓄中的金融错误信息、95.4 亿美元声誉管理（整个细分市场的预计规模）、90 亿美元美国公共卫生错误信息（成人所有可通过疫苗预防的疾病的成本）、30 亿美元平台安全、4 亿美元政治支出和 2.5 亿美元品牌安全；其中若干项并非假新闻造成的成本，因此总额只是一个微弱的参考。"
+        },
+        "ar": {
+          "name": "CHEQ & Cavazos (2019) The economic cost of fake news",
+          "description": "CHEQ, Cavazos, R. (University of Baltimore) (2019): The Economic Cost of Bad Actors on the Internet: Fake News. تقرير بتكليف من شركة أمن الإعلانات CHEQ، غير محكّم: تبلغ التكلفة العالمية للأخبار الزائفة 78 مليار دولار أمريكي سنويًا، وهي مجموع 39 مليار دولار أمريكي من خسائر سوق الأسهم (ما يصل إلى 0.05 في المئة من قيمة سوق الأسهم المعرضة للخطر، استنادًا إلى حالات سابقة)، و17 مليار دولار أمريكي من المعلومات المالية المغلوطة في مدخرات التقاعد الأمريكية، و9.54 مليار دولار أمريكي لإدارة السمعة (الحجم المتوقع لقطاع سوقي كامل)، و9 مليارات دولار أمريكي من المعلومات المغلوطة عن الصحة العامة في الولايات المتحدة (تكلفة جميع الأمراض التي يمكن الوقاية منها باللقاحات لدى البالغين)، و3 مليارات دولار أمريكي لسلامة المنصات، و400 مليون دولار أمريكي من الإنفاق السياسي، و250 مليون دولار أمريكي لسلامة العلامات التجارية؛ وعدة بنود ليست تكاليف ناجمة عن الأخبار الزائفة، لذا فإن المجموع ليس سوى مؤشر ضعيف."
+        }
+      }
     },
     {
       "name": "Reuters (2013) false AP tweet",
       "description": "Reuters, 23 April 2013: hackers took control of the Twitter account of the Associated Press and posted a false report of two explosions in the White House that injured Barack Obama; Reuters data showed that the tweet briefly wiped out USD 136.5 billion of the value of the S&P 500 index before the markets recovered within minutes; the Dow Jones Industrial Average temporarily dropped 143.5 points or 0.98 percent.",
-      "url": "https://www.ft.lk/Front-Page/hackers-send-fake-market-moving-ap-tweet-on-white-house-explosions/44-147687"
+      "url": "https://www.ft.lk/Front-Page/hackers-send-fake-market-moving-ap-tweet-on-white-house-explosions/44-147687",
+      "translations": {
+        "de": {
+          "name": "Reuters (2013) false AP tweet",
+          "description": "Reuters, 23. April 2013: Hacker übernahmen die Kontrolle über das Twitter-Konto der Associated Press und veröffentlichten eine falsche Meldung über zwei Explosionen im Weißen Haus, bei denen Barack Obama verletzt worden sei; Reuters-Daten zeigten, dass der Tweet kurzzeitig 136,5 Milliarden USD des Werts des S&P-500-Index vernichtete, bevor sich die Märkte innerhalb von Minuten erholten; der Dow Jones Industrial Average fiel vorübergehend um 143,5 Punkte oder 0,98 Prozent."
+        },
+        "it": {
+          "name": "Reuters (2013) false AP tweet",
+          "description": "Reuters, 23 aprile 2013: degli hacker hanno preso il controllo dell'account Twitter dell'Associated Press e hanno pubblicato la falsa notizia di due esplosioni alla Casa Bianca che avrebbero ferito Barack Obama; i dati Reuters hanno mostrato che il tweet ha cancellato brevemente 136,5 miliardi di USD del valore dell'indice S&P 500 prima che i mercati si riprendessero nel giro di pochi minuti; il Dow Jones Industrial Average è sceso temporaneamente di 143,5 punti, ovvero dello 0,98 percento."
+        },
+        "fr": {
+          "name": "Reuters (2013) false AP tweet",
+          "description": "Reuters, 23 avril 2013 : des pirates ont pris le contrôle du compte Twitter de l'Associated Press et publié une fausse information faisant état de deux explosions à la Maison-Blanche qui auraient blessé Barack Obama ; les données de Reuters ont montré que le tweet a brièvement effacé 136,5 milliards d'USD de la valeur de l'indice S&P 500 avant que les marchés ne se redressent en quelques minutes ; le Dow Jones Industrial Average a temporairement chuté de 143,5 points, soit 0,98 pour cent."
+        },
+        "es": {
+          "name": "Reuters (2013) false AP tweet",
+          "description": "Reuters, 23 de abril de 2013: unos hackers tomaron el control de la cuenta de Twitter de Associated Press y publicaron una noticia falsa sobre dos explosiones en la Casa Blanca que habrían herido a Barack Obama; los datos de Reuters mostraron que el tuit borró brevemente 136 500 millones de USD del valor del índice S&P 500 antes de que los mercados se recuperaran en cuestión de minutos; el Dow Jones Industrial Average cayó temporalmente 143,5 puntos, o un 0,98 por ciento."
+        },
+        "zh": {
+          "name": "Reuters (2013) false AP tweet",
+          "description": "Reuters，2013 年 4 月 23 日：黑客控制了美联社（Associated Press）的 Twitter 账户，发布了一条白宫发生两起爆炸、巴拉克·奥巴马受伤的虚假报道；路透社数据显示，在市场于几分钟内恢复之前，该推文短暂抹去了 S&P 500 指数 1365 亿美元的市值；道琼斯工业平均指数暂时下跌 143.5 点，即 0.98%。"
+        },
+        "ar": {
+          "name": "Reuters (2013) false AP tweet",
+          "description": "رويترز، 23 أبريل 2013: سيطر قراصنة على حساب وكالة أسوشيتد برس (Associated Press) على تويتر ونشروا خبرًا كاذبًا عن انفجارين في البيت الأبيض أُصيب فيهما باراك أوباما؛ وأظهرت بيانات رويترز أن التغريدة محت لفترة وجيزة 136.5 مليار دولار أمريكي من قيمة مؤشر S&P 500 قبل أن تتعافى الأسواق في غضون دقائق؛ وانخفض مؤشر داو جونز الصناعي (Dow Jones Industrial Average) مؤقتًا بمقدار 143.5 نقطة أو 0.98 في المئة."
+        }
+      }
     },
     {
       "name": "Eady et al. (2023)",
       "description": "Eady, G., Paskhalis, T., Zilinsky, J., Bonneau, R., Nagler, J., Tucker, J. A. (2023): Exposure to the Russian Internet Research Agency foreign influence campaign on Twitter in the 2016 US election and its relationship to attitudes and voting behavior. Nature Communications 14, 62. Longitudinal survey data of US respondents linked to their Twitter feeds: only 1 percent of the users accounted for 70 percent of the exposures to the Russian disinformation accounts, mainly strong Republicans; no evidence of a meaningful relationship between the exposure and changes of attitudes, polarization or voting behaviour.",
-      "doi": "10.1038/s41467-022-35576-9"
+      "doi": "10.1038/s41467-022-35576-9",
+      "translations": {
+        "de": {
+          "name": "Eady et al. (2023)",
+          "description": "Eady, G., Paskhalis, T., Zilinsky, J., Bonneau, R., Nagler, J., Tucker, J. A. (2023): Exposure to the Russian Internet Research Agency foreign influence campaign on Twitter in the 2016 US election and its relationship to attitudes and voting behavior. Nature Communications 14, 62. Längsschnittliche Umfragedaten von US-Befragten, verknüpft mit ihren Twitter-Feeds: nur 1 Prozent der Nutzer machte 70 Prozent der Expositionen gegenüber den russischen Desinformationskonten aus, hauptsächlich überzeugte Republikaner; kein Hinweis auf einen bedeutsamen Zusammenhang zwischen der Exposition und Veränderungen von Einstellungen, Polarisierung oder Wahlverhalten."
+        },
+        "it": {
+          "name": "Eady et al. (2023)",
+          "description": "Eady, G., Paskhalis, T., Zilinsky, J., Bonneau, R., Nagler, J., Tucker, J. A. (2023): Exposure to the Russian Internet Research Agency foreign influence campaign on Twitter in the 2016 US election and its relationship to attitudes and voting behavior. Nature Communications 14, 62. Dati longitudinali di sondaggio di intervistati statunitensi collegati ai loro feed di Twitter: solo l'1 percento degli utenti ha rappresentato il 70 percento delle esposizioni agli account di disinformazione russi, soprattutto repubblicani convinti; nessuna prova di una relazione significativa tra l'esposizione e i cambiamenti di atteggiamenti, polarizzazione o comportamento di voto."
+        },
+        "fr": {
+          "name": "Eady et al. (2023)",
+          "description": "Eady, G., Paskhalis, T., Zilinsky, J., Bonneau, R., Nagler, J., Tucker, J. A. (2023) : Exposure to the Russian Internet Research Agency foreign influence campaign on Twitter in the 2016 US election and its relationship to attitudes and voting behavior. Nature Communications 14, 62. Données d'enquête longitudinales de répondants américains reliées à leurs fils Twitter : seulement 1 pour cent des utilisateurs représentait 70 pour cent des expositions aux comptes de désinformation russes, principalement des républicains convaincus ; aucune preuve d'une relation significative entre l'exposition et des changements d'attitudes, de polarisation ou de comportement de vote."
+        },
+        "es": {
+          "name": "Eady et al. (2023)",
+          "description": "Eady, G., Paskhalis, T., Zilinsky, J., Bonneau, R., Nagler, J., Tucker, J. A. (2023): Exposure to the Russian Internet Research Agency foreign influence campaign on Twitter in the 2016 US election and its relationship to attitudes and voting behavior. Nature Communications 14, 62. Datos longitudinales de encuestas a encuestados estadounidenses vinculados a sus feeds de Twitter: solo el 1 por ciento de los usuarios concentró el 70 por ciento de las exposiciones a las cuentas de desinformación rusas, sobre todo republicanos convencidos; ninguna evidencia de una relación significativa entre la exposición y cambios de actitudes, polarización o comportamiento electoral."
+        },
+        "zh": {
+          "name": "Eady et al. (2023)",
+          "description": "Eady, G., Paskhalis, T., Zilinsky, J., Bonneau, R., Nagler, J., Tucker, J. A. (2023): Exposure to the Russian Internet Research Agency foreign influence campaign on Twitter in the 2016 US election and its relationship to attitudes and voting behavior. Nature Communications 14, 62。与其 Twitter 信息流相关联的美国受访者纵向调查数据：仅 1% 的用户占了接触俄罗斯虚假信息账户次数的 70%，主要是坚定的共和党人；没有证据表明这种接触与态度、极化或投票行为的变化之间存在有意义的关系。"
+        },
+        "ar": {
+          "name": "Eady et al. (2023)",
+          "description": "Eady, G., Paskhalis, T., Zilinsky, J., Bonneau, R., Nagler, J., Tucker, J. A. (2023): Exposure to the Russian Internet Research Agency foreign influence campaign on Twitter in the 2016 US election and its relationship to attitudes and voting behavior. Nature Communications 14, 62. بيانات استطلاعية طولية لمستجيبين أمريكيين مرتبطة بخلاصاتهم على تويتر: استأثر 1 في المئة فقط من المستخدمين بـ 70 في المئة من حالات التعرض لحسابات التضليل الإعلامي الروسية، وهم أساسًا من الجمهوريين المتشددين؛ ولا يوجد دليل على علاقة ذات معنى بين التعرض والتغيرات في المواقف أو الاستقطاب أو السلوك الانتخابي."
+        }
+      }
     },
     {
       "name": "Guess, Nyhan & Reifler (2020)",
       "description": "Guess, A. M., Nyhan, B., Reifler, J. (2020): Exposure to untrustworthy websites in the 2016 US election. Nature Human Behaviour 4, 472-480. Survey of 2525 Americans and web traffic data of October and November 2016: the untrustworthy websites made up a small share of the information diets on average and were largely consumed by a subset of Americans; as stated by the press release of the University of Exeter of March 2020, less than half of all Americans visited an untrustworthy website and these websites were only six percent of all Americans' news diets on average.",
-      "doi": "10.1038/s41562-020-0833-x"
+      "doi": "10.1038/s41562-020-0833-x",
+      "translations": {
+        "de": {
+          "name": "Guess, Nyhan & Reifler (2020)",
+          "description": "Guess, A. M., Nyhan, B., Reifler, J. (2020): Exposure to untrustworthy websites in the 2016 US election. Nature Human Behaviour 4, 472-480. Umfrage unter 2525 Amerikanern und Webverkehrsdaten von Oktober und November 2016: die nicht vertrauenswürdigen Websites machten im Durchschnitt einen kleinen Anteil der Informationsdiäten aus und wurden größtenteils von einer Teilgruppe der Amerikaner konsumiert; laut der Pressemitteilung der University of Exeter vom März 2020 besuchte weniger als die Hälfte aller Amerikaner eine nicht vertrauenswürdige Website, und diese Websites machten im Durchschnitt nur sechs Prozent der Nachrichtendiäten aller Amerikaner aus."
+        },
+        "it": {
+          "name": "Guess, Nyhan & Reifler (2020)",
+          "description": "Guess, A. M., Nyhan, B., Reifler, J. (2020): Exposure to untrustworthy websites in the 2016 US election. Nature Human Behaviour 4, 472-480. Indagine su 2525 americani e dati sul traffico web di ottobre e novembre 2016: i siti web inaffidabili costituivano in media una piccola quota delle diete informative ed erano in gran parte consumati da un sottogruppo di americani; secondo il comunicato stampa della University of Exeter del marzo 2020, meno della metà di tutti gli americani ha visitato un sito web inaffidabile e questi siti erano in media solo il sei percento delle diete di notizie di tutti gli americani."
+        },
+        "fr": {
+          "name": "Guess, Nyhan & Reifler (2020)",
+          "description": "Guess, A. M., Nyhan, B., Reifler, J. (2020) : Exposure to untrustworthy websites in the 2016 US election. Nature Human Behaviour 4, 472-480. Enquête auprès de 2525 Américains et données de trafic web d'octobre et novembre 2016 : les sites web non fiables représentaient en moyenne une faible part des régimes d'information et étaient largement consommés par un sous-ensemble d'Américains ; selon le communiqué de presse de l'Université d'Exeter de mars 2020, moins de la moitié de tous les Américains ont visité un site web non fiable et ces sites ne représentaient en moyenne que six pour cent des régimes d'actualités de tous les Américains."
+        },
+        "es": {
+          "name": "Guess, Nyhan & Reifler (2020)",
+          "description": "Guess, A. M., Nyhan, B., Reifler, J. (2020): Exposure to untrustworthy websites in the 2016 US election. Nature Human Behaviour 4, 472-480. Encuesta a 2525 estadounidenses y datos de tráfico web de octubre y noviembre de 2016: los sitios web poco fiables constituían en promedio una pequeña parte de las dietas informativas y eran consumidos en gran medida por un subconjunto de estadounidenses; según el comunicado de prensa de la Universidad de Exeter de marzo de 2020, menos de la mitad de todos los estadounidenses visitó un sitio web poco fiable y estos sitios supusieron en promedio solo el seis por ciento de las dietas de noticias de todos los estadounidenses."
+        },
+        "zh": {
+          "name": "Guess, Nyhan & Reifler (2020)",
+          "description": "Guess, A. M., Nyhan, B., Reifler, J. (2020): Exposure to untrustworthy websites in the 2016 US election. Nature Human Behaviour 4, 472-480。对 2525 名美国人的调查以及 2016 年 10 月和 11 月的网络流量数据：不可信网站平均只占信息消费的一小部分，且主要被一部分美国人消费；据埃克塞特大学 2020 年 3 月的新闻稿，不到一半的美国人访问过不可信网站，这些网站平均只占所有美国人新闻消费的百分之六。"
+        },
+        "ar": {
+          "name": "Guess, Nyhan & Reifler (2020)",
+          "description": "Guess, A. M., Nyhan, B., Reifler, J. (2020): Exposure to untrustworthy websites in the 2016 US election. Nature Human Behaviour 4, 472-480. استطلاع شمل 2525 أمريكيًا وبيانات حركة الويب لشهري أكتوبر ونوفمبر 2016: شكلت المواقع غير الجديرة بالثقة في المتوسط حصة صغيرة من الحميات المعلوماتية، واستهلكتها إلى حد كبير مجموعة فرعية من الأمريكيين؛ ووفقًا للبيان الصحفي لجامعة إكستر الصادر في مارس 2020، زار أقل من نصف جميع الأمريكيين موقعًا غير جدير بالثقة، ولم تشكل هذه المواقع في المتوسط سوى ستة في المئة من الحميات الإخبارية لجميع الأمريكيين."
+        }
+      }
     },
     {
       "name": "Vosoughi, Roy & Aral (2018)",

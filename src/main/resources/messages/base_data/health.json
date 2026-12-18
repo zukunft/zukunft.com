@@ -33,7 +33,33 @@
     },
     {
       "name": "illness",
-      "description": "a state of poor health; the subjective experience of being unwell"
+      "description": "a state of poor health; the subjective experience of being unwell",
+      "translations": {
+        "de": {
+          "name": "Kranksein",
+          "description": "ein Zustand schlechter Gesundheit; das subjektive Erleben, sich unwohl zu fühlen"
+        },
+        "it": {
+          "name": "malessere",
+          "description": "uno stato di cattiva salute; l'esperienza soggettiva di non sentirsi bene"
+        },
+        "fr": {
+          "name": "maladie vécue",
+          "description": "un état de mauvaise santé ; l'expérience subjective de ne pas se sentir bien"
+        },
+        "es": {
+          "name": "padecimiento",
+          "description": "un estado de mala salud; la experiencia subjetiva de sentirse mal"
+        },
+        "zh": {
+          "name": "病痛",
+          "description": "健康状况不佳的状态；感到不适的主观体验"
+        },
+        "ar": {
+          "name": "اعتلال",
+          "description": "حالة من سوء الصحة؛ التجربة الذاتية للشعور بالتوعك"
+        }
+      }
     },
     {
       "name": "wellbeing",
@@ -43,7 +69,33 @@
           "name": "Well-being",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Wohlbefinden",
+          "description": "der Zustand, sich wohl, gesund oder glücklich zu fühlen."
+        },
+        "it": {
+          "name": "benessere personale",
+          "description": "lo stato di sentirsi a proprio agio, in salute o felici."
+        },
+        "fr": {
+          "name": "bien-être personnel",
+          "description": "l'état d'être à l'aise, en bonne santé ou heureux."
+        },
+        "es": {
+          "name": "bienestar personal",
+          "description": "el estado de estar cómodo, sano o feliz."
+        },
+        "zh": {
+          "name": "幸福感",
+          "description": "感到舒适、健康或快乐的状态。"
+        },
+        "ar": {
+          "name": "حسن الحال",
+          "description": "حالة الشعور بالراحة أو الصحة أو السعادة."
+        }
+      }
     },
     {
       "name": "mortality",
@@ -56,7 +108,33 @@
     },
     {
       "name": "morbidity",
-      "description": "the rate or condition of being diseased in a population; the prevalence or incidence of ill health"
+      "description": "the rate or condition of being diseased in a population; the prevalence or incidence of ill health",
+      "translations": {
+        "de": {
+          "name": "Morbidität",
+          "description": "die Rate oder der Zustand des Erkranktseins in einer Bevölkerung; die Prävalenz oder Inzidenz schlechter Gesundheit"
+        },
+        "it": {
+          "name": "morbilità",
+          "description": "il tasso o la condizione di malattia in una popolazione; la prevalenza o l'incidenza della cattiva salute"
+        },
+        "fr": {
+          "name": "morbidité",
+          "description": "le taux ou l'état de maladie dans une population ; la prévalence ou l'incidence de la mauvaise santé"
+        },
+        "es": {
+          "name": "morbilidad",
+          "description": "la tasa o la condición de enfermedad en una población; la prevalencia o la incidencia de la mala salud"
+        },
+        "zh": {
+          "name": "罹病率",
+          "description": "人群中患病的比率或状态；健康不良的患病率或发病率"
+        },
+        "ar": {
+          "name": "مراضة",
+          "description": "معدل الإصابة بالمرض أو حالة المرض في مجتمع سكاني؛ انتشار اعتلال الصحة أو حدوثه"
+        }
+      }
     },
     {
       "name": "expectancy"
@@ -69,7 +147,33 @@
           "name": "Health-adjusted_life_expectancy",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "HALE",
+          "description": "die durchschnittliche Anzahl der Jahre, die ein Mensch bei voller Gesundheit zu leben erwarten kann, unter Berücksichtigung der in eingeschränkter Gesundheit verbrachten Zeit."
+        },
+        "it": {
+          "name": "HALE",
+          "description": "il numero medio di anni che una persona può aspettarsi di vivere in piena salute, tenendo conto del tempo vissuto in condizioni di salute non piena."
+        },
+        "fr": {
+          "name": "HALE",
+          "description": "le nombre moyen d'années qu'une personne peut espérer vivre en pleine santé, en tenant compte du temps vécu en moins bonne santé."
+        },
+        "es": {
+          "name": "HALE",
+          "description": "el número medio de años que una persona puede esperar vivir con plena salud, teniendo en cuenta el tiempo vivido con una salud no plena."
+        },
+        "zh": {
+          "name": "HALE",
+          "description": "一个人预期能在完全健康状态下生活的平均年数，已对在非完全健康状态下生活的时间进行调整。"
+        },
+        "ar": {
+          "name": "HALE",
+          "description": "متوسط عدد السنوات التي يمكن للشخص أن يتوقع أن يعيشها بصحة كاملة، مع احتساب الوقت الذي يعيشه بصحة غير كاملة."
+        }
+      }
     },
     {
       "name": "prevalence",
@@ -79,7 +183,33 @@
           "name": "Prevalence",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Prävalenz",
+          "description": "der Anteil einer Bevölkerung, der zu einem bestimmten Zeitpunkt von einer Erkrankung betroffen ist."
+        },
+        "it": {
+          "name": "prevalenza",
+          "description": "la proporzione di una popolazione che risulta affetta da una condizione medica in un determinato momento."
+        },
+        "fr": {
+          "name": "prévalence",
+          "description": "la proportion d'une population atteinte d'une affection médicale à un moment donné."
+        },
+        "es": {
+          "name": "prevalencia",
+          "description": "la proporción de una población que se encuentra afectada por una afección médica en un momento determinado."
+        },
+        "zh": {
+          "name": "患病率",
+          "description": "在特定时间被发现患有某种疾病的人口比例。"
+        },
+        "ar": {
+          "name": "انتشار",
+          "description": "نسبة السكان الذين يتبين أنهم مصابون بحالة طبية في وقت معين."
+        }
+      }
     },
     {
       "name": "incidence",
@@ -89,11 +219,63 @@
           "name": "Incidence_(epidemiology)",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Inzidenz",
+          "description": "die Rate neuer Fälle einer Erkrankung in einer Bevölkerung über einen bestimmten Zeitraum."
+        },
+        "it": {
+          "name": "incidenza",
+          "description": "il tasso di nuovi casi di una condizione in una popolazione in un determinato periodo di tempo."
+        },
+        "fr": {
+          "name": "incidence",
+          "description": "le taux de nouveaux cas d'une affection dans une population sur une période donnée."
+        },
+        "es": {
+          "name": "incidencia",
+          "description": "la tasa de casos nuevos de una afección en una población durante un período de tiempo determinado."
+        },
+        "zh": {
+          "name": "发病率",
+          "description": "在特定时期内人群中某种疾病新发病例的比率。"
+        },
+        "ar": {
+          "name": "حدوث",
+          "description": "معدل الحالات الجديدة لحالة ما في مجتمع سكاني خلال فترة زمنية محددة."
+        }
+      }
     },
     {
       "name": "duration",
-      "description": "the average length of time a health condition lasts"
+      "description": "the average length of time a health condition lasts",
+      "translations": {
+        "de": {
+          "name": "Dauer",
+          "description": "die durchschnittliche Zeitspanne, die ein Gesundheitszustand andauert"
+        },
+        "it": {
+          "name": "durata",
+          "description": "il tempo medio per cui dura una condizione di salute"
+        },
+        "fr": {
+          "name": "durée",
+          "description": "la durée moyenne pendant laquelle persiste un état de santé"
+        },
+        "es": {
+          "name": "duración",
+          "description": "el tiempo medio que dura una afección de salud"
+        },
+        "zh": {
+          "name": "持续时间",
+          "description": "某种健康状况持续的平均时间"
+        },
+        "ar": {
+          "name": "مدة",
+          "description": "متوسط طول الفترة التي تستمر فيها حالة صحية"
+        }
+      }
     },
     {
       "name": "QALY",
@@ -103,15 +285,93 @@
           "name": "Quality-adjusted_life_year",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "QALY",
+          "description": "ein Maß, das die Qualität und die Quantität der gelebten Lebenszeit kombiniert und zur Bewertung des Werts medizinischer Interventionen verwendet wird."
+        },
+        "it": {
+          "name": "QALY",
+          "description": "una misura che combina la qualità e la quantità della vita vissuta, usata per valutare il valore degli interventi medici."
+        },
+        "fr": {
+          "name": "QALY",
+          "description": "une mesure qui combine la qualité et la quantité de vie vécue, utilisée pour évaluer la valeur des interventions médicales."
+        },
+        "es": {
+          "name": "AVAC",
+          "description": "una medida que combina la calidad y la cantidad de vida vivida, utilizada para evaluar el valor de las intervenciones médicas."
+        },
+        "zh": {
+          "name": "QALY",
+          "description": "一种结合所度过生命的质量和数量的衡量指标，用于评估医疗干预的价值。"
+        },
+        "ar": {
+          "name": "QALY",
+          "description": "مقياس يجمع بين جودة الحياة المعيشة وكمّها، ويُستخدم لتقييم قيمة التدخلات الطبية."
+        }
+      }
     },
     {
       "name": "HALY",
-      "description": "health-adjusted life year, an umbrella measure of disease burden combining the length and the quality of life, such as the QALY and the DALY"
+      "description": "health-adjusted life year, an umbrella measure of disease burden combining the length and the quality of life, such as the QALY and the DALY",
+      "translations": {
+        "de": {
+          "name": "HALY",
+          "description": "gesundheitsbereinigtes Lebensjahr, ein Oberbegriff für Maße der Krankheitslast, die die Länge und die Qualität des Lebens kombinieren, wie das QALY und das DALY"
+        },
+        "it": {
+          "name": "HALY",
+          "description": "anno di vita corretto per la salute, una misura generale del carico di malattia che combina la durata e la qualità della vita, come il QALY e il DALY"
+        },
+        "fr": {
+          "name": "HALY",
+          "description": "année de vie ajustée sur la santé, une mesure générique de la charge de morbidité combinant la durée et la qualité de la vie, comme le QALY et l'AVCI"
+        },
+        "es": {
+          "name": "HALY",
+          "description": "año de vida ajustado por salud, una medida general de la carga de enfermedad que combina la duración y la calidad de la vida, como el AVAC y el AVAD"
+        },
+        "zh": {
+          "name": "HALY",
+          "description": "健康调整生命年，一种综合生命长度和质量的疾病负担总括性衡量指标，例如QALY和DALY"
+        },
+        "ar": {
+          "name": "HALY",
+          "description": "سنة العمر المعدَّلة حسب الصحة، وهي مقياس جامع لعبء المرض يجمع بين طول الحياة وجودتها، مثل QALY وDALY"
+        }
+      }
     },
     {
       "name": "utility",
-      "description": "the health-related quality-of-life weight of a state, from 0 (death) to 1 (full health)"
+      "description": "the health-related quality-of-life weight of a state, from 0 (death) to 1 (full health)",
+      "translations": {
+        "de": {
+          "name": "Nutzwert",
+          "description": "das gesundheitsbezogene Lebensqualitätsgewicht eines Zustands, von 0 (Tod) bis 1 (volle Gesundheit)"
+        },
+        "it": {
+          "name": "utilità",
+          "description": "il peso della qualità della vita correlata alla salute di uno stato, da 0 (morte) a 1 (piena salute)"
+        },
+        "fr": {
+          "name": "utilité",
+          "description": "le poids de qualité de vie liée à la santé d'un état, de 0 (décès) à 1 (pleine santé)"
+        },
+        "es": {
+          "name": "utilidad",
+          "description": "el peso de calidad de vida relacionada con la salud de un estado, de 0 (muerte) a 1 (plena salud)"
+        },
+        "zh": {
+          "name": "效用",
+          "description": "某一状态的健康相关生命质量权重，从0（死亡）到1（完全健康）"
+        },
+        "ar": {
+          "name": "منفعة",
+          "description": "وزن جودة الحياة المرتبطة بالصحة لحالة ما، من 0 (الوفاة) إلى 1 (الصحة الكاملة)"
+        }
+      }
     },
     {
       "name": "life",
@@ -130,11 +390,63 @@
           "name": "Therapy",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Behandlung",
+          "description": "der Versuch, ein Gesundheitsproblem zu beheben, in der Regel im Anschluss an eine medizinische Diagnose."
+        },
+        "it": {
+          "name": "trattamento",
+          "description": "il tentativo di porre rimedio a un problema di salute, di solito a seguito di una diagnosi medica."
+        },
+        "fr": {
+          "name": "traitement",
+          "description": "la tentative de remédier à un problème de santé, généralement à la suite d'un diagnostic médical."
+        },
+        "es": {
+          "name": "tratamiento",
+          "description": "el intento de remediar un problema de salud, normalmente tras un diagnóstico médico."
+        },
+        "zh": {
+          "name": "治疗",
+          "description": "对健康问题尝试进行的补救，通常在医学诊断之后进行。"
+        },
+        "ar": {
+          "name": "علاج",
+          "description": "محاولة معالجة مشكلة صحية، وعادةً ما تأتي بعد تشخيص طبي."
+        }
+      }
     },
     {
       "name": "chronic",
-      "description": "persisting for a long time or constantly recurring"
+      "description": "persisting for a long time or constantly recurring",
+      "translations": {
+        "de": {
+          "name": "chronisch",
+          "description": "lange andauernd oder ständig wiederkehrend"
+        },
+        "it": {
+          "name": "cronico",
+          "description": "che persiste a lungo o si ripresenta costantemente"
+        },
+        "fr": {
+          "name": "chronique",
+          "description": "qui persiste longtemps ou revient constamment"
+        },
+        "es": {
+          "name": "crónico",
+          "description": "que persiste durante mucho tiempo o reaparece constantemente"
+        },
+        "zh": {
+          "name": "慢性",
+          "description": "长期持续或反复发作的"
+        },
+        "ar": {
+          "name": "مزمن",
+          "description": "يستمر لفترة طويلة أو يتكرر باستمرار"
+        }
+      }
     },
     {
       "name": "gap"
@@ -176,7 +488,33 @@
           "name": "Q188419",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Lebenserwartung",
+          "description": "ein statistisches Maß für die durchschnittliche Zeit, die ein Organismus voraussichtlich lebt, basierend auf dem Geburtsjahr und anderen demografischen Faktoren."
+        },
+        "it": {
+          "name": "aspettativa di vita",
+          "description": "una misura statistica del tempo medio che un organismo dovrebbe vivere, basata sull'anno di nascita e su altri fattori demografici."
+        },
+        "fr": {
+          "name": "espérance de vie",
+          "description": "une mesure statistique de la durée moyenne pendant laquelle un organisme devrait vivre, fondée sur l'année de naissance et d'autres facteurs démographiques."
+        },
+        "es": {
+          "name": "esperanza de vida",
+          "description": "una medida estadística del tiempo medio que se espera que viva un organismo, basada en el año de nacimiento y otros factores demográficos."
+        },
+        "zh": {
+          "name": "预期寿命",
+          "description": "一种统计指标，表示一个生物体预期存活的平均时间，基于出生年份和其他人口统计因素。"
+        },
+        "ar": {
+          "name": "متوسط العمر المتوقع",
+          "description": "مقياس إحصائي لمتوسط الوقت المتوقع أن يعيشه كائن حي، استنادًا إلى سنة الميلاد وعوامل ديموغرافية أخرى."
+        }
+      }
     },
     {
       "from": "DALY",
@@ -208,21 +546,99 @@
       "from": "disease",
       "verb": "kind of",
       "to": "chronic",
-      "description": "a disease that is long-lasting or constantly recurring"
+      "description": "a disease that is long-lasting or constantly recurring",
+      "translations": {
+        "de": {
+          "name": "chronische Krankheit",
+          "description": "eine Krankheit, die lange andauert oder ständig wiederkehrt"
+        },
+        "it": {
+          "name": "malattia cronica",
+          "description": "una malattia di lunga durata o che si ripresenta costantemente"
+        },
+        "fr": {
+          "name": "maladie chronique",
+          "description": "une maladie de longue durée ou qui revient constamment"
+        },
+        "es": {
+          "name": "enfermedad crónica",
+          "description": "una enfermedad de larga duración o que reaparece constantemente"
+        },
+        "zh": {
+          "name": "慢性病",
+          "description": "一种长期持续或反复发作的疾病"
+        },
+        "ar": {
+          "name": "مرض مزمن",
+          "description": "مرض طويل الأمد أو يتكرر باستمرار"
+        }
+      }
     },
     {
       "name": "health gap",
       "from": "gap",
       "verb": "of",
       "to": "health",
-      "description": "the years of life lived in less than full health, as life expectancy minus HALE"
+      "description": "the years of life lived in less than full health, as life expectancy minus HALE",
+      "translations": {
+        "de": {
+          "name": "Gesundheitslücke",
+          "description": "die Lebensjahre, die in eingeschränkter Gesundheit verbracht werden, berechnet als Lebenserwartung minus HALE"
+        },
+        "it": {
+          "name": "divario di salute",
+          "description": "gli anni di vita vissuti in condizioni di salute non piena, calcolati come aspettativa di vita meno HALE"
+        },
+        "fr": {
+          "name": "écart de santé",
+          "description": "les années de vie vécues en moins bonne santé, soit l'espérance de vie moins HALE"
+        },
+        "es": {
+          "name": "brecha de salud",
+          "description": "los años de vida vividos con una salud no plena, calculados como esperanza de vida menos HALE"
+        },
+        "zh": {
+          "name": "健康差距",
+          "description": "在非完全健康状态下度过的生命年数，即预期寿命减去HALE"
+        },
+        "ar": {
+          "name": "فجوة صحية",
+          "description": "سنوات العمر التي تُعاش بصحة غير كاملة، وتُحسب على أنها متوسط العمر المتوقع ناقص HALE"
+        }
+      }
     },
     {
       "name": "life year",
       "from": "year",
       "verb": "of",
       "to": "life",
-      "description": "a year of life lived, the quantity weighted by health utility to give a QALY"
+      "description": "a year of life lived, the quantity weighted by health utility to give a QALY",
+      "translations": {
+        "de": {
+          "name": "Lebensjahr",
+          "description": "ein gelebtes Lebensjahr, die Größe, die mit dem gesundheitlichen Nutzwert gewichtet wird, um ein QALY zu ergeben"
+        },
+        "it": {
+          "name": "anno di vita",
+          "description": "un anno di vita vissuto, la quantità che, ponderata con l'utilità sanitaria, dà un QALY"
+        },
+        "fr": {
+          "name": "année de vie",
+          "description": "une année de vie vécue, la quantité pondérée par l'utilité de santé pour obtenir un QALY"
+        },
+        "es": {
+          "name": "año de vida",
+          "description": "un año de vida vivido, la cantidad que se pondera por la utilidad de salud para obtener un AVAC"
+        },
+        "zh": {
+          "name": "生命年",
+          "description": "所度过的一年生命，即经健康效用加权后得出QALY的量"
+        },
+        "ar": {
+          "name": "سنة حياة",
+          "description": "سنة من الحياة المعيشة، وهي الكمية التي تُرجَّح بالمنفعة الصحية لتعطي QALY واحدًا"
+        }
+      }
     },
     {
       "name": "per year",
@@ -236,17 +652,95 @@
     {
       "name": "WHO Global Health Observatory 2021",
       "description": "World Health Organization, Global Health Observatory: global life expectancy at birth about 71.3 years and health-adjusted life expectancy (HALE) about 61.9 years in 2021; global crude death rate about 8.5 per 1000.",
-      "url": "https://www.who.int/data/gho"
+      "url": "https://www.who.int/data/gho",
+      "translations": {
+        "de": {
+          "name": "WHO Global Health Observatory 2021",
+          "description": "Weltgesundheitsorganisation, Global Health Observatory: weltweite Lebenserwartung bei Geburt etwa 71,3 Jahre und gesundheitsbereinigte Lebenserwartung (HALE) etwa 61,9 Jahre im Jahr 2021; weltweite rohe Sterberate etwa 8,5 pro 1000."
+        },
+        "it": {
+          "name": "WHO Global Health Observatory 2021",
+          "description": "Organizzazione mondiale della sanità, Global Health Observatory: aspettativa di vita alla nascita mondiale circa 71,3 anni e aspettativa di vita corretta per la salute (HALE) circa 61,9 anni nel 2021; tasso grezzo di mortalità mondiale circa 8,5 per 1000."
+        },
+        "fr": {
+          "name": "WHO Global Health Observatory 2021",
+          "description": "Organisation mondiale de la santé, Global Health Observatory : espérance de vie à la naissance mondiale d'environ 71,3 ans et espérance de vie ajustée sur la santé (HALE) d'environ 61,9 ans en 2021 ; taux brut de mortalité mondial d'environ 8,5 pour 1000."
+        },
+        "es": {
+          "name": "WHO Global Health Observatory 2021",
+          "description": "Organización Mundial de la Salud, Global Health Observatory: esperanza de vida al nacer mundial de unos 71,3 años y esperanza de vida ajustada por salud (HALE) de unos 61,9 años en 2021; tasa bruta de mortalidad mundial de unos 8,5 por 1000."
+        },
+        "zh": {
+          "name": "WHO Global Health Observatory 2021",
+          "description": "世界卫生组织，全球卫生观察站：2021年全球出生时预期寿命约71.3岁，健康调整预期寿命（HALE）约61.9岁；全球粗死亡率约为每1000人8.5人。"
+        },
+        "ar": {
+          "name": "WHO Global Health Observatory 2021",
+          "description": "منظمة الصحة العالمية، المرصد الصحي العالمي: متوسط العمر المتوقع عند الولادة عالميًا نحو 71.3 سنة، ومتوسط العمر المتوقع المعدَّل حسب الصحة (HALE) نحو 61.9 سنة في 2021؛ ومعدل الوفيات الخام عالميًا نحو 8.5 لكل 1000."
+        }
+      }
     },
     {
       "name": "Rothman Modern Epidemiology 2008",
       "description": "Rothman KJ, Greenland S, Lash TL (2008). Modern Epidemiology, 3rd ed. In a steady state the prevalence of a condition equals its incidence rate times its average duration.",
-      "url": "https://shop.lww.com/Modern-Epidemiology/p/9781451190052"
+      "url": "https://shop.lww.com/Modern-Epidemiology/p/9781451190052",
+      "translations": {
+        "de": {
+          "name": "Rothman Modern Epidemiology 2008",
+          "description": "Rothman KJ, Greenland S, Lash TL (2008). Modern Epidemiology, 3. Aufl. Im stationären Zustand ist die Prävalenz einer Erkrankung gleich ihrer Inzidenzrate mal ihrer durchschnittlichen Dauer."
+        },
+        "it": {
+          "name": "Rothman Modern Epidemiology 2008",
+          "description": "Rothman KJ, Greenland S, Lash TL (2008). Modern Epidemiology, 3ª ed. In uno stato stazionario la prevalenza di una condizione è uguale al suo tasso di incidenza moltiplicato per la sua durata media."
+        },
+        "fr": {
+          "name": "Rothman Modern Epidemiology 2008",
+          "description": "Rothman KJ, Greenland S, Lash TL (2008). Modern Epidemiology, 3e éd. En régime stationnaire, la prévalence d'une affection est égale à son taux d'incidence multiplié par sa durée moyenne."
+        },
+        "es": {
+          "name": "Rothman Modern Epidemiology 2008",
+          "description": "Rothman KJ, Greenland S, Lash TL (2008). Modern Epidemiology, 3.ª ed. En estado estacionario, la prevalencia de una afección es igual a su tasa de incidencia multiplicada por su duración media."
+        },
+        "zh": {
+          "name": "Rothman Modern Epidemiology 2008",
+          "description": "Rothman KJ, Greenland S, Lash TL (2008). Modern Epidemiology，第3版。在稳态下，某种疾病的患病率等于其发病率乘以其平均持续时间。"
+        },
+        "ar": {
+          "name": "Rothman Modern Epidemiology 2008",
+          "description": "Rothman KJ, Greenland S, Lash TL (2008). Modern Epidemiology، الطبعة الثالثة. في الحالة المستقرة، يساوي انتشار حالة ما معدل حدوثها مضروبًا في متوسط مدتها."
+        }
+      }
     },
     {
       "name": "Weinstein Stason 1977 NEJM",
       "description": "Weinstein MC, Stason WB (1977). Foundations of cost-effectiveness analysis for health and medical practices. New England Journal of Medicine 296:716-721. A QALY is a life year weighted by a health-utility factor between 0 and 1.",
-      "doi": "10.1056/NEJM197703312961304"
+      "doi": "10.1056/NEJM197703312961304",
+      "translations": {
+        "de": {
+          "name": "Weinstein Stason 1977 NEJM",
+          "description": "Weinstein MC, Stason WB (1977). Foundations of cost-effectiveness analysis for health and medical practices. New England Journal of Medicine 296:716-721. Ein QALY ist ein Lebensjahr, gewichtet mit einem gesundheitlichen Nutzwertfaktor zwischen 0 und 1."
+        },
+        "it": {
+          "name": "Weinstein Stason 1977 NEJM",
+          "description": "Weinstein MC, Stason WB (1977). Foundations of cost-effectiveness analysis for health and medical practices. New England Journal of Medicine 296:716-721. Un QALY è un anno di vita ponderato con un fattore di utilità sanitaria compreso tra 0 e 1."
+        },
+        "fr": {
+          "name": "Weinstein Stason 1977 NEJM",
+          "description": "Weinstein MC, Stason WB (1977). Foundations of cost-effectiveness analysis for health and medical practices. New England Journal of Medicine 296:716-721. Un QALY est une année de vie pondérée par un facteur d'utilité de santé compris entre 0 et 1."
+        },
+        "es": {
+          "name": "Weinstein Stason 1977 NEJM",
+          "description": "Weinstein MC, Stason WB (1977). Foundations of cost-effectiveness analysis for health and medical practices. New England Journal of Medicine 296:716-721. Un AVAC es un año de vida ponderado por un factor de utilidad de salud entre 0 y 1."
+        },
+        "zh": {
+          "name": "Weinstein Stason 1977 NEJM",
+          "description": "Weinstein MC, Stason WB (1977). Foundations of cost-effectiveness analysis for health and medical practices. New England Journal of Medicine 296:716-721。一个QALY是按0到1之间的健康效用系数加权的一个生命年。"
+        },
+        "ar": {
+          "name": "Weinstein Stason 1977 NEJM",
+          "description": "Weinstein MC, Stason WB (1977). Foundations of cost-effectiveness analysis for health and medical practices. New England Journal of Medicine 296:716-721. وQALY هو سنة حياة مرجَّحة بعامل منفعة صحية يتراوح بين 0 و1."
+        }
+      }
     }
   ],
   "values": [
@@ -328,7 +822,33 @@
       "expression": "\"health gap\" = \"life expectancy\" - \"HALE\"",
       "assigned": [
         "world"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Gesundheitslücke (Formel)",
+          "description": "die Jahre eines Lebens, die voraussichtlich in eingeschränkter Gesundheit verbracht werden, die Differenz zwischen der Lebenserwartung und der gesunden Lebenserwartung (HALE)"
+        },
+        "it": {
+          "name": "divario di salute (formula)",
+          "description": "gli anni di una vita che si prevede di vivere in condizioni di salute non piena, la differenza tra l'aspettativa di vita e l'aspettativa di vita in buona salute (HALE)"
+        },
+        "fr": {
+          "name": "écart de santé (formule)",
+          "description": "les années d'une vie que l'on s'attend à vivre en moins bonne santé, la différence entre l'espérance de vie et l'espérance de vie en bonne santé (HALE)"
+        },
+        "es": {
+          "name": "brecha de salud (fórmula)",
+          "description": "los años de una vida que se espera vivir con una salud no plena, la diferencia entre la esperanza de vida y la esperanza de vida sana (HALE)"
+        },
+        "zh": {
+          "name": "健康差距（公式）",
+          "description": "一生中预期在非完全健康状态下度过的年数，即预期寿命与健康预期寿命（HALE）之差"
+        },
+        "ar": {
+          "name": "فجوة صحية (صيغة)",
+          "description": "سنوات العمر التي يُتوقع أن تُعاش بصحة غير كاملة، وهي الفرق بين متوسط العمر المتوقع ومتوسط العمر الصحي المتوقع (HALE)"
+        }
+      }
     },
     {
       "name": "prevalence (formula)",
@@ -336,7 +856,33 @@
       "expression": "\"prevalence\" = \"incidence\" * \"duration\"",
       "assigned": [
         "chronic disease"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Prävalenz (Formel)",
+          "description": "der Anteil einer Bevölkerung, der zu einem bestimmten Zeitpunkt an einer Krankheit leidet, in einer stabilen Situation angenähert durch die Rate neuer Fälle multipliziert mit der durchschnittlichen Dauer der Krankheit"
+        },
+        "it": {
+          "name": "prevalenza (formula)",
+          "description": "la quota di una popolazione che ha una malattia in un dato momento, approssimata in una situazione stabile dal tasso di nuovi casi moltiplicato per la durata media della malattia"
+        },
+        "fr": {
+          "name": "prévalence (formule)",
+          "description": "la part d'une population atteinte d'une maladie à un moment donné, approchée dans une situation stable par le taux de nouveaux cas multiplié par la durée moyenne de la maladie"
+        },
+        "es": {
+          "name": "prevalencia (fórmula)",
+          "description": "la proporción de una población que padece una enfermedad en un momento dado, aproximada en una situación estable por la tasa de casos nuevos multiplicada por la duración media de la enfermedad"
+        },
+        "zh": {
+          "name": "患病率（公式）",
+          "description": "在特定时间患有某种疾病的人口比例，在稳定情况下近似等于新发病例率乘以疾病的平均持续时间"
+        },
+        "ar": {
+          "name": "انتشار (صيغة)",
+          "description": "نسبة السكان المصابين بمرض ما في وقت معين، وتُقرَّب في الحالة المستقرة بمعدل الحالات الجديدة مضروبًا في متوسط مدة المرض"
+        }
+      }
     },
     {
       "name": "QALY (formula)",
@@ -344,7 +890,33 @@
       "expression": "\"QALY\" = \"life year\" * \"utility\"",
       "assigned": [
         "treatment"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "QALY (Formel)",
+          "description": "die qualitätsbereinigten Lebensjahre, ein Lebensjahr, gewichtet mit der gesundheitsbezogenen Lebensqualität zwischen 0 (tot) und 1 (volle Gesundheit), verwendet, um den Nutzen von Behandlungen zu vergleichen"
+        },
+        "it": {
+          "name": "QALY (formula)",
+          "description": "gli anni di vita ponderati per la qualità, un anno di vita ponderato con la qualità della vita correlata alla salute tra 0 (morto) e 1 (piena salute), usato per confrontare il beneficio dei trattamenti"
+        },
+        "fr": {
+          "name": "QALY (formule)",
+          "description": "les années de vie ajustées sur la qualité, une année de vie pondérée par la qualité de vie liée à la santé entre 0 (décès) et 1 (pleine santé), utilisée pour comparer le bénéfice des traitements"
+        },
+        "es": {
+          "name": "AVAC (fórmula)",
+          "description": "los años de vida ajustados por calidad, un año de vida ponderado por la calidad de vida relacionada con la salud entre 0 (muerto) y 1 (plena salud), utilizado para comparar el beneficio de los tratamientos"
+        },
+        "zh": {
+          "name": "QALY（公式）",
+          "description": "质量调整生命年，即按0（死亡）到1（完全健康）之间的健康相关生命质量加权的生命年，用于比较治疗的收益"
+        },
+        "ar": {
+          "name": "QALY (صيغة)",
+          "description": "سنوات العمر المعدَّلة حسب الجودة، وهي سنة حياة مرجَّحة بجودة الحياة المرتبطة بالصحة بين 0 (الوفاة) و1 (الصحة الكاملة)، وتُستخدم لمقارنة فائدة العلاجات"
+        }
+      }
     }
   ],
   "calc-validation": [

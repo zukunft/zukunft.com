@@ -86,8 +86,31 @@ var name` is added and the class drops out of `docs/code_object_name_exceptions.
 `user_write_tests::run_user_of_ip` (task "localhost user") are three requests of the same test, the allowed reason to
 deviate, so they stay in the generated doc.
 
+### Follow-up request of 2026-12-11 (2)
+
+The review of the uncommitted changes found: "A broken config.yaml passes silently. `pinned_pages::startup_config`
+returns [] when `yaml_parse_file` fails. `update()` would then overwrite index.html and every index_<lan>.html with
+start pages that have no pinned links and no welcome text", and the script would end with "updated". `update()` now
+first checks that `config.yaml` has pinned views (`has_pinned_views`) and writes nothing without them; the message is
+the new `PINNED_VIEWS_NOT_FOUND` with the file and not `FILE_READ_FAILED`, because the same damage comes from a file
+that can be read, but whose part of the start page is missing, for which "could not read" would be wrong. A file that
+cannot be parsed adds the php warning of `yaml_parse_file` with the line of the error. The test of the negative uses
+the tasks of the ansible role as a yaml file without pinned views, because a file that cannot be parsed would write
+that php warning into the test log.
+
+### Follow-up request of 2026-12-11 (3)
+
+"the pinned pages should be taken primarly from the database. note this in /docs/*": a decision of the developer
+without a code change in this change. Noted in `docs/llm/frontend.md` (the section of the pinned views) and as the
+first open step of the task "update pinned pages" of `docs/llm/pending.md`, before the job and the button of the
+admin configuration view, with two questions: whether `config.yaml` stays the fallback for what the database does not
+have, and whether the English texts of the start page also come from the database.
+
 ## Unexpected changes
 
 | file | old | new | reason |
 | --- | --- | --- | --- |
 | `web/html/pinned_pages.php` | no suggested var name in the header | `$pin_pag is the suggested var name` | `coding_rule_tests::php_class_name_check` listed the class in `docs/code_object_name_exceptions.md` |
+| `web/html/pinned_pages.php` | `update()` writes the pages also if `config.yaml` cannot be read; `startup_config()` reads `files::CONFIG_YAML` | `update()` writes only if `has_pinned_views(files::CONFIG_YAML)`; `startup_config($file)` and `pinned_views_of($file)`, which `pinned_views_all()` calls with `files::CONFIG_YAML` | a broken `config.yaml` would overwrite every start page without its pinned views and report success |
+| `shared/enum/messages.php`, the translations de, it, fr, es, zh, ar | — | `PINNED_VIEWS_NOT_FOUND` | the message of `has_pinned_views` |
+| `unit/pinned_pages_tests.php` | — | `has_pinned_views` with `config.yaml` and with a yaml file without pinned views | test of the check |

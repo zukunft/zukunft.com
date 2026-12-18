@@ -126,14 +126,54 @@
       "name": "USD per person",
       "from": "USD",
       "verb": "per",
-      "to": "person"
+      "to": "person",
+      "translations": {
+        "de": {
+          "name": "USD pro Person"
+        },
+        "it": {
+          "name": "USD per persona"
+        },
+        "fr": {
+          "name": "USD par personne"
+        },
+        "es": {
+          "name": "USD por persona"
+        },
+        "zh": {
+          "name": "USD/人"
+        },
+        "ar": {
+          "name": "USD لكل شخص"
+        }
+      }
     },
     {
       "name": "USD per person per day",
       "from": "USD per person",
       "verb": "per",
       "to": "day",
-      "type": "measure_unit"
+      "type": "measure_unit",
+      "translations": {
+        "de": {
+          "name": "USD pro Person pro Tag"
+        },
+        "it": {
+          "name": "USD per persona al giorno"
+        },
+        "fr": {
+          "name": "USD par personne par jour"
+        },
+        "es": {
+          "name": "USD por persona por día"
+        },
+        "zh": {
+          "name": "USD/人/天"
+        },
+        "ar": {
+          "name": "USD لكل شخص في اليوم"
+        }
+      }
     },
     {
       "name": "variance low (system)",
@@ -280,7 +320,33 @@
       "description": "the share of the potential loss that the solution avoids, the share by which the poverty research reduces the extreme poverty; the change of the extreme poverty is negative, because it is a reduction, while the avoided share of the loss is stated positive",
       "expression": "\"loss reduction\",\"percent\" = 0 - \"poverty research\",\"extreme poverty\"",
       "latex": "r = -\\Delta p",
-      "assigned_word": "extreme poverty"
+      "assigned_word": "extreme poverty",
+      "translations": {
+        "de": {
+          "name": "Verlustreduktion durch Armutsforschung",
+          "description": "der Anteil des potenziellen Verlusts, den die Lösung vermeidet, der Anteil, um den die Armutsforschung die extreme Armut verringert; die Veränderung der extremen Armut ist negativ, weil sie eine Reduktion ist, während der vermiedene Anteil des Verlusts positiv angegeben wird"
+        },
+        "it": {
+          "name": "riduzione della perdita tramite ricerca sulla povertà",
+          "description": "la quota della perdita potenziale che la soluzione evita, la quota di cui la ricerca sulla povertà riduce la povertà estrema; la variazione della povertà estrema è negativa, perché è una riduzione, mentre la quota evitata della perdita è indicata come positiva"
+        },
+        "fr": {
+          "name": "réduction de la perte par la recherche sur la pauvreté",
+          "description": "la part de la perte potentielle que la solution évite, la part dont la recherche sur la pauvreté réduit l'extrême pauvreté ; la variation de l'extrême pauvreté est négative, car c'est une réduction, tandis que la part évitée de la perte est indiquée positive"
+        },
+        "es": {
+          "name": "reducción de la pérdida mediante la investigación sobre la pobreza",
+          "description": "la proporción de la pérdida potencial que evita la solución, la proporción en que la investigación sobre la pobreza reduce la pobreza extrema; el cambio de la pobreza extrema es negativo, porque es una reducción, mientras que la proporción evitada de la pérdida se indica como positiva"
+        },
+        "zh": {
+          "name": "通过贫困研究实现的损失削减",
+          "description": "该解决方案所避免的潜在损失份额，即贫困研究使极端贫困减少的份额；极端贫困的变化为负值，因为它是一种削减，而所避免的损失份额以正值表示"
+        },
+        "ar": {
+          "name": "تخفيض الخسارة عبر أبحاث الفقر",
+          "description": "حصة الخسارة المحتملة التي يتجنبها الحل، أي الحصة التي تخفض بها أبحاث الفقر الفقر المدقع؛ والتغير في الفقر المدقع سالب لأنه تخفيض، بينما تُذكر الحصة المتجنبة من الخسارة موجبة"
+        }
+      }
     },
     {
       "name": "long run damage share of the GDP",
@@ -323,7 +389,33 @@
       "name": "World Bank international poverty line",
       "description": "World Bank: the international extreme poverty line of 2.15 USD per person and day in 2017 purchasing power parity, used to count the people in extreme poverty.",
       "url": "https://www.worldbank.org/en/topic/poverty",
-      "type": "api"
+      "type": "api",
+      "translations": {
+        "de": {
+          "name": "internationale Armutsgrenze der Weltbank",
+          "description": "Weltbank: die internationale Grenze der extremen Armut von 2,15 USD pro Person und Tag in Kaufkraftparität von 2017, mit der die Menschen in extremer Armut gezählt werden."
+        },
+        "it": {
+          "name": "soglia internazionale di povertà della Banca Mondiale",
+          "description": "Banca Mondiale: la soglia internazionale di povertà estrema di 2,15 USD per persona al giorno a parità del potere d'acquisto del 2017, usata per contare le persone in povertà estrema."
+        },
+        "fr": {
+          "name": "seuil international de pauvreté de la Banque mondiale",
+          "description": "Banque mondiale : le seuil international d'extrême pauvreté de 2,15 USD par personne et par jour en parité de pouvoir d'achat de 2017, utilisé pour compter les personnes en situation d'extrême pauvreté."
+        },
+        "es": {
+          "name": "línea internacional de pobreza del Banco Mundial",
+          "description": "Banco Mundial: la línea internacional de pobreza extrema de 2,15 USD por persona y día en paridad del poder adquisitivo de 2017, utilizada para contar a las personas en pobreza extrema."
+        },
+        "zh": {
+          "name": "世界银行国际贫困线",
+          "description": "世界银行：按2017年购买力平价计算每人每天2.15 USD的国际极端贫困线，用于统计处于极端贫困中的人数。"
+        },
+        "ar": {
+          "name": "خط الفقر الدولي للبنك الدولي",
+          "description": "البنك الدولي: خط الفقر المدقع الدولي البالغ 2.15 USD للشخص في اليوم بتعادل القوة الشرائية لعام 2017، ويُستخدم لإحصاء الأشخاص الذين يعيشون في فقر مدقع."
+        }
+      }
     },
     {
       "name": "IMF World Economic Outlook 2024"

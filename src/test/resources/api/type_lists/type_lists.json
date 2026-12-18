@@ -7842,6 +7842,1406 @@
                 "local_name": "\u0627\u0644\u0639\u0631\u0628\u064a\u0629",
                 "usage": 380000000,
                 "wikimedia_code": "ar"
+            },
+            {
+                "id": 9,
+                "name": "Hindi",
+                "code_id": "hi",
+                "description": "",
+                "wiki_code": "hi",
+                "local_name": "\u0939\u093f\u0928\u094d\u0926\u0940",
+                "usage": 611000000,
+                "wikimedia_code": "hi"
+            },
+            {
+                "id": 10,
+                "name": "Bengali",
+                "code_id": "bn",
+                "description": "",
+                "wiki_code": "bn",
+                "local_name": "\u09ac\u09be\u0982\u09b2\u09be",
+                "usage": 274000000,
+                "wikimedia_code": "bn"
+            },
+            {
+                "id": 11,
+                "name": "Portuguese",
+                "code_id": "pt",
+                "description": "",
+                "wiki_code": "pt",
+                "local_name": "Portugu\u00eas",
+                "usage": 269000000,
+                "wikimedia_code": "pt"
+            },
+            {
+                "id": 12,
+                "name": "Indonesian",
+                "code_id": "id",
+                "description": "",
+                "wiki_code": "id",
+                "local_name": "Bahasa Indonesia",
+                "usage": 255000000,
+                "wikimedia_code": "id"
+            },
+            {
+                "id": 13,
+                "name": "Urdu",
+                "code_id": "ur",
+                "description": "",
+                "wiki_code": "ur",
+                "local_name": "\u0627\u0631\u062f\u0648",
+                "usage": 246000000,
+                "wikimedia_code": "ur"
+            },
+            {
+                "id": 14,
+                "name": "Russian",
+                "code_id": "ru",
+                "description": "",
+                "wiki_code": "ru",
+                "local_name": "\u0420\u0443\u0441\u0441\u043a\u0438\u0439",
+                "usage": 210000000,
+                "wikimedia_code": "ru"
+            },
+            {
+                "id": 15,
+                "name": "Japanese",
+                "code_id": "ja",
+                "description": "",
+                "wiki_code": "ja",
+                "local_name": "\u65e5\u672c\u8a9e",
+                "usage": 126000000,
+                "wikimedia_code": "ja"
+            },
+            {
+                "id": 16,
+                "name": "Nigerian Pidgin",
+                "code_id": "pcm",
+                "description": "",
+                "wiki_code": "pcm",
+                "local_name": "Naij\u00e1",
+                "usage": 121000000,
+                "wikimedia_code": "pcm"
+            },
+            {
+                "id": 17,
+                "name": "Egyptian Arabic",
+                "code_id": "arz",
+                "description": "",
+                "wiki_code": "arz",
+                "local_name": "\u0645\u0635\u0631\u0649",
+                "usage": 118000000,
+                "wikimedia_code": "arz"
+            },
+            {
+                "id": 18,
+                "name": "Marathi",
+                "code_id": "mr",
+                "description": "",
+                "wiki_code": "mr",
+                "local_name": "\u092e\u0930\u093e\u0920\u0940",
+                "usage": 99000000,
+                "wikimedia_code": "mr"
+            },
+            {
+                "id": 19,
+                "name": "Vietnamese",
+                "code_id": "vi",
+                "description": "",
+                "wiki_code": "vi",
+                "local_name": "Ti\u1ebfng Vi\u1ec7t",
+                "usage": 97000000,
+                "wikimedia_code": "vi"
+            },
+            {
+                "id": 20,
+                "name": "Telugu",
+                "code_id": "te",
+                "description": "",
+                "wiki_code": "te",
+                "local_name": "\u0c24\u0c46\u0c32\u0c41\u0c17\u0c41",
+                "usage": 96000000,
+                "wikimedia_code": "te"
+            },
+            {
+                "id": 21,
+                "name": "Swahili",
+                "code_id": "sw",
+                "description": "",
+                "wiki_code": "sw",
+                "local_name": "Kiswahili",
+                "usage": 95000000,
+                "wikimedia_code": "sw"
+            },
+            {
+                "id": 22,
+                "name": "Hausa",
+                "code_id": "ha",
+                "description": "",
+                "wiki_code": "ha",
+                "local_name": "Hausa",
+                "usage": 94000000,
+                "wikimedia_code": "ha"
+            },
+            {
+                "id": 23,
+                "name": "Turkish",
+                "code_id": "tr",
+                "description": "",
+                "wiki_code": "tr",
+                "local_name": "T\u00fcrk\u00e7e",
+                "usage": 94000000,
+                "wikimedia_code": "tr"
+            },
+            {
+                "id": 24,
+                "name": "Western Punjabi",
+                "code_id": "pnb",
+                "description": "",
+                "wiki_code": "pnb",
+                "local_name": "\u067e\u0646\u062c\u0627\u0628\u06cc",
+                "usage": 90000000,
+                "wikimedia_code": "pnb"
+            },
+            {
+                "id": 25,
+                "name": "Tagalog",
+                "code_id": "tl",
+                "description": "",
+                "wiki_code": "tl",
+                "local_name": "Tagalog",
+                "usage": 87000000,
+                "wikimedia_code": "tl"
+            },
+            {
+                "id": 26,
+                "name": "Tamil",
+                "code_id": "ta",
+                "description": "",
+                "wiki_code": "ta",
+                "local_name": "\u0ba4\u0bae\u0bbf\u0bb4\u0bcd",
+                "usage": 86000000,
+                "wikimedia_code": "ta"
+            },
+            {
+                "id": 27,
+                "name": "Yue Chinese",
+                "code_id": "yue",
+                "description": "",
+                "wiki_code": "zh-yue",
+                "local_name": "\u7cb5\u8a9e",
+                "usage": 86000000,
+                "wikimedia_code": "zh-yue"
+            },
+            {
+                "id": 28,
+                "name": "Wu Chinese",
+                "code_id": "wuu",
+                "description": "",
+                "wiki_code": "wuu",
+                "local_name": "\u5434\u8bed",
+                "usage": 83000000,
+                "wikimedia_code": "wuu"
+            },
+            {
+                "id": 29,
+                "name": "Persian",
+                "code_id": "fa",
+                "description": "",
+                "wiki_code": "fa",
+                "local_name": "\u0641\u0627\u0631\u0633\u06cc",
+                "usage": 82000000,
+                "wikimedia_code": "fa"
+            },
+            {
+                "id": 30,
+                "name": "Korean",
+                "code_id": "ko",
+                "description": "",
+                "wiki_code": "ko",
+                "local_name": "\ud55c\uad6d\uc5b4",
+                "usage": 82000000,
+                "wikimedia_code": "ko"
+            },
+            {
+                "id": 31,
+                "name": "Amharic",
+                "code_id": "am",
+                "description": "",
+                "wiki_code": "am",
+                "local_name": "\u12a0\u121b\u122d\u129b",
+                "usage": 78000000,
+                "wikimedia_code": "am"
+            },
+            {
+                "id": 32,
+                "name": "Thai",
+                "code_id": "th",
+                "description": "",
+                "wiki_code": "th",
+                "local_name": "\u0e44\u0e17\u0e22",
+                "usage": 71000000,
+                "wikimedia_code": "th"
+            },
+            {
+                "id": 33,
+                "name": "Javanese",
+                "code_id": "jv",
+                "description": "",
+                "wiki_code": "jv",
+                "local_name": "Jawa",
+                "usage": 69000000,
+                "wikimedia_code": "jv"
+            },
+            {
+                "id": 34,
+                "name": "Gujarati",
+                "code_id": "gu",
+                "description": "",
+                "wiki_code": "gu",
+                "local_name": "\u0a97\u0ac1\u0a9c\u0ab0\u0abe\u0aa4\u0ac0",
+                "usage": 62000000,
+                "wikimedia_code": "gu"
+            },
+            {
+                "id": 35,
+                "name": "Kannada",
+                "code_id": "kn",
+                "description": "",
+                "wiki_code": "kn",
+                "local_name": "\u0c95\u0ca8\u0ccd\u0ca8\u0ca1",
+                "usage": 59000000,
+                "wikimedia_code": "kn"
+            },
+            {
+                "id": 36,
+                "name": "Yoruba",
+                "code_id": "yo",
+                "description": "",
+                "wiki_code": "yo",
+                "local_name": "Yor\u00f9b\u00e1",
+                "usage": 53000000,
+                "wikimedia_code": "yo"
+            },
+            {
+                "id": 37,
+                "name": "Bhojpuri",
+                "code_id": "bho",
+                "description": "",
+                "wiki_code": "bh",
+                "local_name": "\u092d\u094b\u091c\u092a\u0941\u0930\u0940",
+                "usage": 53000000,
+                "wikimedia_code": "bh"
+            },
+            {
+                "id": 38,
+                "name": "Polish",
+                "code_id": "pl",
+                "description": "",
+                "wiki_code": "pl",
+                "local_name": "Polski",
+                "usage": 39700000,
+                "wikimedia_code": "pl"
+            },
+            {
+                "id": 39,
+                "name": "Ukrainian",
+                "code_id": "uk",
+                "description": "",
+                "wiki_code": "uk",
+                "local_name": "\u0423\u043a\u0440\u0430\u0457\u043d\u0441\u044c\u043a\u0430",
+                "usage": 32600000,
+                "wikimedia_code": "uk"
+            },
+            {
+                "id": 40,
+                "name": "Romanian",
+                "code_id": "ro",
+                "description": "",
+                "wiki_code": "ro",
+                "local_name": "Rom\u00e2n\u0103",
+                "usage": 28000000,
+                "wikimedia_code": "ro"
+            },
+            {
+                "id": 41,
+                "name": "Dutch",
+                "code_id": "nl",
+                "description": "",
+                "wiki_code": "nl",
+                "local_name": "Nederlands",
+                "usage": 24000000,
+                "wikimedia_code": "nl"
+            },
+            {
+                "id": 42,
+                "name": "Azerbaijani",
+                "code_id": "az",
+                "description": "",
+                "wiki_code": "az",
+                "local_name": "Az\u0259rbaycanca",
+                "usage": 23000000,
+                "wikimedia_code": "az"
+            },
+            {
+                "id": 43,
+                "name": "Kurdish",
+                "code_id": "ku",
+                "description": "",
+                "wiki_code": "ku",
+                "local_name": "Kurd\u00ee",
+                "usage": 21000000,
+                "wikimedia_code": "ku"
+            },
+            {
+                "id": 44,
+                "name": "Greek",
+                "code_id": "el",
+                "description": "",
+                "wiki_code": "el",
+                "local_name": "\u0395\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03ac",
+                "usage": 15000000,
+                "wikimedia_code": "el"
+            },
+            {
+                "id": 45,
+                "name": "Bavarian",
+                "code_id": "bar",
+                "description": "",
+                "wiki_code": "bar",
+                "local_name": "Boarisch",
+                "usage": 14100000,
+                "wikimedia_code": "bar"
+            },
+            {
+                "id": 46,
+                "name": "Swedish",
+                "code_id": "sv",
+                "description": "",
+                "wiki_code": "sv",
+                "local_name": "Svenska",
+                "usage": 13280000,
+                "wikimedia_code": "sv"
+            },
+            {
+                "id": 47,
+                "name": "Hungarian",
+                "code_id": "hu",
+                "description": "",
+                "wiki_code": "hu",
+                "local_name": "Magyar",
+                "usage": 13000000,
+                "wikimedia_code": "hu"
+            },
+            {
+                "id": 48,
+                "name": "Kazakh",
+                "code_id": "kk",
+                "description": "",
+                "wiki_code": "kk",
+                "local_name": "\u049a\u0430\u0437\u0430\u049b\u0448\u0430",
+                "usage": 12900000,
+                "wikimedia_code": "kk"
+            },
+            {
+                "id": 49,
+                "name": "Czech",
+                "code_id": "cs",
+                "description": "",
+                "wiki_code": "cs",
+                "local_name": "\u010ce\u0161tina",
+                "usage": 10700000,
+                "wikimedia_code": "cs"
+            },
+            {
+                "id": 50,
+                "name": "Catalan",
+                "code_id": "ca",
+                "description": "",
+                "wiki_code": "ca",
+                "local_name": "Catal\u00e0",
+                "usage": 10000000,
+                "wikimedia_code": "ca"
+            },
+            {
+                "id": 51,
+                "name": "Swiss German",
+                "code_id": "gsw",
+                "description": "",
+                "wiki_code": "als",
+                "local_name": "Alemannisch",
+                "usage": 10000000,
+                "wikimedia_code": "als"
+            },
+            {
+                "id": 52,
+                "name": "Bulgarian",
+                "code_id": "bg",
+                "description": "",
+                "wiki_code": "bg",
+                "local_name": "\u0411\u044a\u043b\u0433\u0430\u0440\u0441\u043a\u0438",
+                "usage": 9000000,
+                "wikimedia_code": "bg"
+            },
+            {
+                "id": 53,
+                "name": "Serbian",
+                "code_id": "sr",
+                "description": "",
+                "wiki_code": "sr",
+                "local_name": "\u0421\u0440\u043f\u0441\u043a\u0438 \/ srpski",
+                "usage": 9000000,
+                "wikimedia_code": "sr"
+            },
+            {
+                "id": 54,
+                "name": "Belarusian",
+                "code_id": "be",
+                "description": "",
+                "wiki_code": "be",
+                "local_name": "\u0411\u0435\u043b\u0430\u0440\u0443\u0441\u043a\u0430\u044f",
+                "usage": 7600000,
+                "wikimedia_code": "be"
+            },
+            {
+                "id": 55,
+                "name": "Neapolitan",
+                "code_id": "nap",
+                "description": "",
+                "wiki_code": "nap",
+                "local_name": "Napulitano",
+                "usage": 7500000,
+                "wikimedia_code": "nap"
+            },
+            {
+                "id": 56,
+                "name": "Croatian",
+                "code_id": "hr",
+                "description": "",
+                "wiki_code": "hr",
+                "local_name": "Hrvatski",
+                "usage": 7000000,
+                "wikimedia_code": "hr"
+            },
+            {
+                "id": 57,
+                "name": "Albanian",
+                "code_id": "sq",
+                "description": "",
+                "wiki_code": "sq",
+                "local_name": "Shqip",
+                "usage": 6200000,
+                "wikimedia_code": "sq"
+            },
+            {
+                "id": 58,
+                "name": "Slovak",
+                "code_id": "sk",
+                "description": "",
+                "wiki_code": "sk",
+                "local_name": "Sloven\u010dina",
+                "usage": 6000000,
+                "wikimedia_code": "sk"
+            },
+            {
+                "id": 59,
+                "name": "Danish",
+                "code_id": "da",
+                "description": "",
+                "wiki_code": "da",
+                "local_name": "Dansk",
+                "usage": 5621380,
+                "wikimedia_code": "da"
+            },
+            {
+                "id": 60,
+                "name": "Finnish",
+                "code_id": "fi",
+                "description": "",
+                "wiki_code": "fi",
+                "local_name": "Suomi",
+                "usage": 5413380,
+                "wikimedia_code": "fi"
+            },
+            {
+                "id": 61,
+                "name": "Norwegian",
+                "code_id": "no",
+                "description": "",
+                "wiki_code": "no",
+                "local_name": "Norsk",
+                "usage": 5200000,
+                "wikimedia_code": "no"
+            },
+            {
+                "id": 62,
+                "name": "Tatar",
+                "code_id": "tt",
+                "description": "",
+                "wiki_code": "tt",
+                "local_name": "\u0422\u0430\u0442\u0430\u0440\u0447\u0430 \/ tatar\u00e7a",
+                "usage": 5200000,
+                "wikimedia_code": "tt"
+            },
+            {
+                "id": 63,
+                "name": "Low German",
+                "code_id": "nds",
+                "description": "",
+                "wiki_code": "nds",
+                "local_name": "Plattd\u00fc\u00fctsch",
+                "usage": 5000000,
+                "wikimedia_code": "nds"
+            },
+            {
+                "id": 64,
+                "name": "Sicilian",
+                "code_id": "scn",
+                "description": "",
+                "wiki_code": "scn",
+                "local_name": "Sicilianu",
+                "usage": 4700000,
+                "wikimedia_code": "scn"
+            },
+            {
+                "id": 65,
+                "name": "Lithuanian",
+                "code_id": "lt",
+                "description": "",
+                "wiki_code": "lt",
+                "local_name": "Lietuvi\u0173",
+                "usage": 4000000,
+                "wikimedia_code": "lt"
+            },
+            {
+                "id": 66,
+                "name": "Lombard",
+                "code_id": "lmo",
+                "description": "",
+                "wiki_code": "lmo",
+                "local_name": "Lombard",
+                "usage": 3900000,
+                "wikimedia_code": "lmo"
+            },
+            {
+                "id": 67,
+                "name": "Venetian",
+                "code_id": "vec",
+                "description": "",
+                "wiki_code": "vec",
+                "local_name": "V\u00e8neto",
+                "usage": 3800000,
+                "wikimedia_code": "vec"
+            },
+            {
+                "id": 68,
+                "name": "Georgian",
+                "code_id": "ka",
+                "description": "",
+                "wiki_code": "ka",
+                "local_name": "\u10e5\u10d0\u10e0\u10d7\u10e3\u10da\u10d8",
+                "usage": 3700000,
+                "wikimedia_code": "ka"
+            },
+            {
+                "id": 69,
+                "name": "Bosnian",
+                "code_id": "bs",
+                "description": "",
+                "wiki_code": "bs",
+                "local_name": "Bosanski",
+                "usage": 3500000,
+                "wikimedia_code": "bs"
+            },
+            {
+                "id": 70,
+                "name": "Zazaki",
+                "code_id": "zza",
+                "description": "",
+                "wiki_code": "diq",
+                "local_name": "Zazaki",
+                "usage": 3500000,
+                "wikimedia_code": "diq"
+            },
+            {
+                "id": 71,
+                "name": "Armenian",
+                "code_id": "hy",
+                "description": "",
+                "wiki_code": "hy",
+                "local_name": "\u0540\u0561\u0575\u0565\u0580\u0565\u0576",
+                "usage": 3406668,
+                "wikimedia_code": "hy"
+            },
+            {
+                "id": 72,
+                "name": "Galician",
+                "code_id": "gl",
+                "description": "",
+                "wiki_code": "gl",
+                "local_name": "Galego",
+                "usage": 2400000,
+                "wikimedia_code": "gl"
+            },
+            {
+                "id": 73,
+                "name": "Slovenian",
+                "code_id": "sl",
+                "description": "",
+                "wiki_code": "sl",
+                "local_name": "Sloven\u0161\u010dina",
+                "usage": 2400000,
+                "wikimedia_code": "sl"
+            },
+            {
+                "id": 74,
+                "name": "Irish",
+                "code_id": "ga",
+                "description": "",
+                "wiki_code": "ga",
+                "local_name": "Gaeilge",
+                "usage": 2000000,
+                "wikimedia_code": "ga"
+            },
+            {
+                "id": 75,
+                "name": "Macedonian",
+                "code_id": "mk",
+                "description": "",
+                "wiki_code": "mk",
+                "local_name": "\u041c\u0430\u043a\u0435\u0434\u043e\u043d\u0441\u043a\u0438",
+                "usage": 2000000,
+                "wikimedia_code": "mk"
+            },
+            {
+                "id": 76,
+                "name": "Piedmontese",
+                "code_id": "pms",
+                "description": "",
+                "wiki_code": "pms",
+                "local_name": "Piemont\u00e8is",
+                "usage": 2000000,
+                "wikimedia_code": "pms"
+            },
+            {
+                "id": 77,
+                "name": "Latvian",
+                "code_id": "lv",
+                "description": "",
+                "wiki_code": "lv",
+                "local_name": "Latvie\u0161u",
+                "usage": 1750000,
+                "wikimedia_code": "lv"
+            },
+            {
+                "id": 78,
+                "name": "Kabardian",
+                "code_id": "kbd",
+                "description": "",
+                "wiki_code": "kbd",
+                "local_name": "\u0410\u0434\u044b\u0433\u044d\u0431\u0437\u044d",
+                "usage": 1600000,
+                "wikimedia_code": "kbd"
+            },
+            {
+                "id": 79,
+                "name": "Limburgan",
+                "code_id": "li",
+                "description": "",
+                "wiki_code": "li",
+                "local_name": "Limburgs",
+                "usage": 1600000,
+                "wikimedia_code": "li"
+            },
+            {
+                "id": 80,
+                "name": "Chechen",
+                "code_id": "ce",
+                "description": "",
+                "wiki_code": "ce",
+                "local_name": "\u041d\u043e\u0445\u0447\u0438\u0439\u043d",
+                "usage": 1400000,
+                "wikimedia_code": "ce"
+            },
+            {
+                "id": 81,
+                "name": "Sardinian",
+                "code_id": "sc",
+                "description": "",
+                "wiki_code": "sc",
+                "local_name": "Sardu",
+                "usage": 1350000,
+                "wikimedia_code": "sc"
+            },
+            {
+                "id": 82,
+                "name": "Estonian",
+                "code_id": "et",
+                "description": "",
+                "wiki_code": "et",
+                "local_name": "Eesti",
+                "usage": 1251770,
+                "wikimedia_code": "et"
+            },
+            {
+                "id": 83,
+                "name": "Bashkir",
+                "code_id": "ba",
+                "description": "",
+                "wiki_code": "ba",
+                "local_name": "\u0411\u0430\u0448\u04a1\u043e\u0440\u0442\u0441\u0430",
+                "usage": 1221000,
+                "wikimedia_code": "ba"
+            },
+            {
+                "id": 84,
+                "name": "Chuvash",
+                "code_id": "cv",
+                "description": "",
+                "wiki_code": "cv",
+                "local_name": "\u0427\u04d1\u0432\u0430\u0448\u043b\u0430",
+                "usage": 1100000,
+                "wikimedia_code": "cv"
+            },
+            {
+                "id": 85,
+                "name": "Palatinate German",
+                "code_id": "pfl",
+                "description": "",
+                "wiki_code": "pfl",
+                "local_name": "P\u00e4lzisch",
+                "usage": 1000000,
+                "wikimedia_code": "pfl"
+            },
+            {
+                "id": 86,
+                "name": "Yiddish",
+                "code_id": "yi",
+                "description": "",
+                "wiki_code": "yi",
+                "local_name": "\u05d9\u05d9\u05b4\u05d3\u05d9\u05e9",
+                "usage": 1000000,
+                "wikimedia_code": "yi"
+            },
+            {
+                "id": 87,
+                "name": "Ripuarian",
+                "code_id": "ksh",
+                "description": "",
+                "wiki_code": "ksh",
+                "local_name": "Ripoarisch",
+                "usage": 900000,
+                "wikimedia_code": "ksh"
+            },
+            {
+                "id": 88,
+                "name": "Western Frisian",
+                "code_id": "fy",
+                "description": "",
+                "wiki_code": "fy",
+                "local_name": "Frysk",
+                "usage": 845100,
+                "wikimedia_code": "fy"
+            },
+            {
+                "id": 89,
+                "name": "Pontic Greek",
+                "code_id": "pnt",
+                "description": "",
+                "wiki_code": "pnt",
+                "local_name": "\u03a0\u03bf\u03bd\u03c4\u03b9\u03b1\u03ba\u03ac",
+                "usage": 778000,
+                "wikimedia_code": "pnt"
+            },
+            {
+                "id": 90,
+                "name": "Avaric",
+                "code_id": "av",
+                "description": "",
+                "wiki_code": "av",
+                "local_name": "\u0410\u0432\u0430\u0440",
+                "usage": 766500,
+                "wikimedia_code": "av"
+            },
+            {
+                "id": 91,
+                "name": "Basque",
+                "code_id": "eu",
+                "description": "",
+                "wiki_code": "eu",
+                "local_name": "Euskara",
+                "usage": 750000,
+                "wikimedia_code": "eu"
+            },
+            {
+                "id": 92,
+                "name": "Welsh",
+                "code_id": "cy",
+                "description": "",
+                "wiki_code": "cy",
+                "local_name": "Cymraeg",
+                "usage": 750000,
+                "wikimedia_code": "cy"
+            },
+            {
+                "id": 93,
+                "name": "Picard",
+                "code_id": "pcd",
+                "description": "",
+                "wiki_code": "pcd",
+                "local_name": "Picard",
+                "usage": 700000,
+                "wikimedia_code": "pcd"
+            },
+            {
+                "id": 94,
+                "name": "Asturian",
+                "code_id": "ast",
+                "description": "",
+                "wiki_code": "ast",
+                "local_name": "Asturianu",
+                "usage": 641502,
+                "wikimedia_code": "ast"
+            },
+            {
+                "id": 95,
+                "name": "Lezgin",
+                "code_id": "lez",
+                "description": "",
+                "wiki_code": "lez",
+                "local_name": "\u041b\u0435\u0437\u0433\u0438",
+                "usage": 633610,
+                "wikimedia_code": "lez"
+            },
+            {
+                "id": 96,
+                "name": "Rusyn",
+                "code_id": "rue",
+                "description": "",
+                "wiki_code": "rue",
+                "local_name": "\u0420\u0443\u0441\u0438\u043d\u044c\u0441\u043a\u044b\u0439",
+                "usage": 610000,
+                "wikimedia_code": "rue"
+            },
+            {
+                "id": 97,
+                "name": "Friulan",
+                "code_id": "fur",
+                "description": "",
+                "wiki_code": "fur",
+                "local_name": "Furlan",
+                "usage": 600000,
+                "wikimedia_code": "fur"
+            },
+            {
+                "id": 98,
+                "name": "Walloon",
+                "code_id": "wa",
+                "description": "",
+                "wiki_code": "wa",
+                "local_name": "Walon",
+                "usage": 600000,
+                "wikimedia_code": "wa"
+            },
+            {
+                "id": 99,
+                "name": "Crimean Tatar",
+                "code_id": "crh",
+                "description": "",
+                "wiki_code": "crh",
+                "local_name": "Q\u0131r\u0131mtatarca",
+                "usage": 580000,
+                "wikimedia_code": "crh"
+            },
+            {
+                "id": 100,
+                "name": "Adyghe",
+                "code_id": "ady",
+                "description": "",
+                "wiki_code": "ady",
+                "local_name": "\u0410\u0434\u044b\u0433\u0430\u0431\u0437\u044d",
+                "usage": 575900,
+                "wikimedia_code": "ady"
+            },
+            {
+                "id": 101,
+                "name": "Maltese",
+                "code_id": "mt",
+                "description": "",
+                "wiki_code": "mt",
+                "local_name": "Malti",
+                "usage": 570000,
+                "wikimedia_code": "mt"
+            },
+            {
+                "id": 102,
+                "name": "Occitan",
+                "code_id": "oc",
+                "description": "",
+                "wiki_code": "oc",
+                "local_name": "Occitan",
+                "usage": 542000,
+                "wikimedia_code": "oc"
+            },
+            {
+                "id": 103,
+                "name": "Silesian",
+                "code_id": "szl",
+                "description": "",
+                "wiki_code": "szl",
+                "local_name": "\u015al\u016fnski",
+                "usage": 522000,
+                "wikimedia_code": "szl"
+            },
+            {
+                "id": 104,
+                "name": "Ligurian",
+                "code_id": "lij",
+                "description": "",
+                "wiki_code": "lij",
+                "local_name": "Ligure",
+                "usage": 500000,
+                "wikimedia_code": "lij"
+            },
+            {
+                "id": 105,
+                "name": "Eastern Mari",
+                "code_id": "mhr",
+                "description": "",
+                "wiki_code": "mhr",
+                "local_name": "\u041e\u043b\u044b\u043a \u043c\u0430\u0440\u0438\u0439",
+                "usage": 482000,
+                "wikimedia_code": "mhr"
+            },
+            {
+                "id": 106,
+                "name": "Ossetian",
+                "code_id": "os",
+                "description": "",
+                "wiki_code": "os",
+                "local_name": "\u0418\u0440\u043e\u043d",
+                "usage": 450000,
+                "wikimedia_code": "os"
+            },
+            {
+                "id": 107,
+                "name": "Kalmyk",
+                "code_id": "xal",
+                "description": "",
+                "wiki_code": "xal",
+                "local_name": "\u0425\u0430\u043b\u044c\u043c\u0433",
+                "usage": 431800,
+                "wikimedia_code": "xal"
+            },
+            {
+                "id": 108,
+                "name": "Luxembourgish",
+                "code_id": "lb",
+                "description": "",
+                "wiki_code": "lb",
+                "local_name": "L\u00ebtzebuergesch",
+                "usage": 391200,
+                "wikimedia_code": "lb"
+            },
+            {
+                "id": 109,
+                "name": "Mingrelian",
+                "code_id": "xmf",
+                "description": "",
+                "wiki_code": "xmf",
+                "local_name": "\u10db\u10d0\u10e0\u10d2\u10d0\u10da\u10e3\u10e0\u10d8",
+                "usage": 345530,
+                "wikimedia_code": "xmf"
+            },
+            {
+                "id": 110,
+                "name": "Udmurt",
+                "code_id": "udm",
+                "description": "",
+                "wiki_code": "udm",
+                "local_name": "\u0423\u0434\u043c\u0443\u0440\u0442",
+                "usage": 340000,
+                "wikimedia_code": "udm"
+            },
+            {
+                "id": 111,
+                "name": "Icelandic",
+                "code_id": "is",
+                "description": "",
+                "wiki_code": "is",
+                "local_name": "\u00cdslenska",
+                "usage": 330000,
+                "wikimedia_code": "is"
+            },
+            {
+                "id": 112,
+                "name": "Ingush",
+                "code_id": "inh",
+                "description": "",
+                "wiki_code": "inh",
+                "local_name": "\u0413\u04c0\u0430\u043b\u0433\u04c0\u0430\u0439",
+                "usage": 322900,
+                "wikimedia_code": "inh"
+            },
+            {
+                "id": 113,
+                "name": "Judaeo-Spanish",
+                "code_id": "lad",
+                "description": "",
+                "wiki_code": "lad",
+                "local_name": "Ladino",
+                "usage": 320000,
+                "wikimedia_code": "lad"
+            },
+            {
+                "id": 114,
+                "name": "Karachay-Balkar",
+                "code_id": "krc",
+                "description": "",
+                "wiki_code": "krc",
+                "local_name": "\u041a\u044a\u0430\u0440\u0430\u0447\u0430\u0439-\u043c\u0430\u043b\u043a\u044a\u0430\u0440",
+                "usage": 310400,
+                "wikimedia_code": "krc"
+            },
+            {
+                "id": 115,
+                "name": "Montenegrin",
+                "code_id": "cnr",
+                "description": "",
+                "wiki_code": "",
+                "local_name": "Crnogorski \/ \u0446\u0440\u043d\u043e\u0433\u043e\u0440\u0441\u043a\u0438",
+                "usage": 240700,
+                "wikimedia_code": ""
+            },
+            {
+                "id": 116,
+                "name": "Abkhazian",
+                "code_id": "ab",
+                "description": "",
+                "wiki_code": "ab",
+                "local_name": "\u0410\u0525\u0441\u0448\u04d9\u0430",
+                "usage": 235000,
+                "wikimedia_code": "ab"
+            },
+            {
+                "id": 117,
+                "name": "Franco-Proven\u00e7al",
+                "code_id": "frp",
+                "description": "",
+                "wiki_code": "frp",
+                "local_name": "Arpetan",
+                "usage": 227000,
+                "wikimedia_code": "frp"
+            },
+            {
+                "id": 118,
+                "name": "Komi",
+                "code_id": "kv",
+                "description": "",
+                "wiki_code": "kv",
+                "local_name": "\u041a\u043e\u043c\u0438",
+                "usage": 220000,
+                "wikimedia_code": "kv"
+            },
+            {
+                "id": 119,
+                "name": "Zeelandic",
+                "code_id": "zea",
+                "description": "",
+                "wiki_code": "zea",
+                "local_name": "Ze\u00eauws",
+                "usage": 220000,
+                "wikimedia_code": "zea"
+            },
+            {
+                "id": 120,
+                "name": "Breton",
+                "code_id": "br",
+                "description": "",
+                "wiki_code": "br",
+                "local_name": "Brezhoneg",
+                "usage": 206000,
+                "wikimedia_code": "br"
+            },
+            {
+                "id": 121,
+                "name": "Extremaduran",
+                "code_id": "ext",
+                "description": "",
+                "wiki_code": "ext",
+                "local_name": "Estreme\u00f1u",
+                "usage": 200000,
+                "wikimedia_code": "ext"
+            },
+            {
+                "id": 122,
+                "name": "Lak",
+                "code_id": "lbe",
+                "description": "",
+                "wiki_code": "lbe",
+                "local_name": "\u041b\u0430\u043a\u043a\u0443",
+                "usage": 154820,
+                "wikimedia_code": "lbe"
+            },
+            {
+                "id": 123,
+                "name": "Corsican",
+                "code_id": "co",
+                "description": "",
+                "wiki_code": "co",
+                "local_name": "Corsu",
+                "usage": 151000,
+                "wikimedia_code": "co"
+            },
+            {
+                "id": 124,
+                "name": "Gagauz",
+                "code_id": "gag",
+                "description": "",
+                "wiki_code": "gag",
+                "local_name": "Gagauz",
+                "usage": 148720,
+                "wikimedia_code": "gag"
+            },
+            {
+                "id": 125,
+                "name": "Erzya",
+                "code_id": "myv",
+                "description": "",
+                "wiki_code": "myv",
+                "local_name": "\u042d\u0440\u0437\u044f\u043d\u044c",
+                "usage": 120000,
+                "wikimedia_code": "myv"
+            },
+            {
+                "id": 126,
+                "name": "Aromanian",
+                "code_id": "rup",
+                "description": "",
+                "wiki_code": "roa-rup",
+                "local_name": "Arm\u00e3neashti",
+                "usage": 114000,
+                "wikimedia_code": "roa-rup"
+            },
+            {
+                "id": 127,
+                "name": "Scots",
+                "code_id": "sco",
+                "description": "",
+                "wiki_code": "sco",
+                "local_name": "Scots",
+                "usage": 110000,
+                "wikimedia_code": "sco"
+            },
+            {
+                "id": 128,
+                "name": "Kashubian",
+                "code_id": "csb",
+                "description": "",
+                "wiki_code": "csb",
+                "local_name": "Kasz\u00ebbsczi",
+                "usage": 108000,
+                "wikimedia_code": "csb"
+            },
+            {
+                "id": 129,
+                "name": "Romansh",
+                "code_id": "rm",
+                "description": "",
+                "wiki_code": "rm",
+                "local_name": "Rumantsch",
+                "usage": 104000,
+                "wikimedia_code": "rm"
+            },
+            {
+                "id": 130,
+                "name": "Norman",
+                "code_id": "nrf",
+                "description": "",
+                "wiki_code": "nrm",
+                "local_name": "Nouormand",
+                "usage": 100000,
+                "wikimedia_code": "nrm"
+            },
+            {
+                "id": 131,
+                "name": "V\u00f5ro",
+                "code_id": "vro",
+                "description": "",
+                "wiki_code": "fiu-vro",
+                "local_name": "V\u00f5ro",
+                "usage": 87000,
+                "wikimedia_code": "fiu-vro"
+            },
+            {
+                "id": 132,
+                "name": "Faroese",
+                "code_id": "fo",
+                "description": "",
+                "wiki_code": "fo",
+                "local_name": "F\u00f8royskt",
+                "usage": 69150,
+                "wikimedia_code": "fo"
+            },
+            {
+                "id": 133,
+                "name": "Scottish Gaelic",
+                "code_id": "gd",
+                "description": "",
+                "wiki_code": "gd",
+                "local_name": "G\u00e0idhlig",
+                "usage": 60130,
+                "wikimedia_code": "gd"
+            },
+            {
+                "id": 134,
+                "name": "Aragonese",
+                "code_id": "an",
+                "description": "",
+                "wiki_code": "an",
+                "local_name": "Aragon\u00e9s",
+                "usage": 55000,
+                "wikimedia_code": "an"
+            },
+            {
+                "id": 135,
+                "name": "Ladin",
+                "code_id": "lld",
+                "description": "",
+                "wiki_code": "lld",
+                "local_name": "Ladin",
+                "usage": 41129,
+                "wikimedia_code": "lld"
+            },
+            {
+                "id": 136,
+                "name": "Western Mari",
+                "code_id": "mrj",
+                "description": "",
+                "wiki_code": "mrj",
+                "local_name": "\u041a\u044b\u0440\u044b\u043a \u043c\u0430\u0440\u044b",
+                "usage": 30000,
+                "wikimedia_code": "mrj"
+            },
+            {
+                "id": 137,
+                "name": "Northern Sami",
+                "code_id": "se",
+                "description": "",
+                "wiki_code": "se",
+                "local_name": "Davvis\u00e1megiella",
+                "usage": 25700,
+                "wikimedia_code": "se"
+            },
+            {
+                "id": 138,
+                "name": "Mirandese",
+                "code_id": "mwl",
+                "description": "",
+                "wiki_code": "mwl",
+                "local_name": "Mirand\u00e9s",
+                "usage": 15000,
+                "wikimedia_code": "mwl"
+            },
+            {
+                "id": 139,
+                "name": "Upper Sorbian",
+                "code_id": "hsb",
+                "description": "",
+                "wiki_code": "hsb",
+                "local_name": "Hornjoserbsce",
+                "usage": 13300,
+                "wikimedia_code": "hsb"
+            },
+            {
+                "id": 140,
+                "name": "Northern Frisian",
+                "code_id": "frr",
+                "description": "",
+                "wiki_code": "frr",
+                "local_name": "Nordfriisk",
+                "usage": 10000,
+                "wikimedia_code": "frr"
+            },
+            {
+                "id": 141,
+                "name": "Lower Sorbian",
+                "code_id": "dsb",
+                "description": "",
+                "wiki_code": "dsb",
+                "local_name": "Dolnoserbski",
+                "usage": 6670,
+                "wikimedia_code": "dsb"
+            },
+            {
+                "id": 142,
+                "name": "Manx",
+                "code_id": "gv",
+                "description": "",
+                "wiki_code": "gv",
+                "local_name": "Gaelg",
+                "usage": 2300,
+                "wikimedia_code": "gv"
+            },
+            {
+                "id": 143,
+                "name": "Moksha",
+                "code_id": "mdf",
+                "description": "",
+                "wiki_code": "mdf",
+                "local_name": "\u041c\u043e\u043a\u0448\u0435\u043d\u044c",
+                "usage": 2025,
+                "wikimedia_code": "mdf"
+            },
+            {
+                "id": 144,
+                "name": "Saterland Frisian",
+                "code_id": "stq",
+                "description": "",
+                "wiki_code": "stq",
+                "local_name": "Seeltersk",
+                "usage": 2000,
+                "wikimedia_code": "stq"
+            },
+            {
+                "id": 145,
+                "name": "Vepsian",
+                "code_id": "vep",
+                "description": "",
+                "wiki_code": "vep",
+                "local_name": "Veps\u00e4n kel\u2019",
+                "usage": 1640,
+                "wikimedia_code": "vep"
+            },
+            {
+                "id": 146,
+                "name": "Cornish",
+                "code_id": "kw",
+                "description": "",
+                "wiki_code": "kw",
+                "local_name": "Kernowek",
+                "usage": 563,
+                "wikimedia_code": "kw"
+            },
+            {
+                "id": 147,
+                "name": "Livonian",
+                "code_id": "liv",
+                "description": "",
+                "wiki_code": "",
+                "local_name": "L\u012bv\u00f5 k\u0113\u013c",
+                "usage": 210,
+                "wikimedia_code": ""
+            },
+            {
+                "id": 148,
+                "name": "Latin",
+                "code_id": "la",
+                "description": "",
+                "wiki_code": "la",
+                "local_name": "Latina",
+                "usage": 100,
+                "wikimedia_code": "la"
             }
         ],
         "language_forms": [
@@ -30746,12 +32146,12 @@
                 "class": "triple"
             },
             {
-                "id": 5461,
+                "id": 5494,
                 "name": "ABBN (ticker)",
                 "description": "the ticker symbol under which the ABB share is traded on SIX",
-                "from_id": 2648,
+                "from_id": 2650,
                 "from_phrase": {
-                    "id": 2648,
+                    "id": 2650,
                     "name": "ABBN",
                     "description": "the SIX ticker of the share of ABB Ltd",
                     "type_id": 1,
@@ -31040,7 +32440,7 @@
                 "class": "triple"
             },
             {
-                "id": 2648,
+                "id": 2650,
                 "name": "ABBN",
                 "description": "the SIX ticker of the share of ABB Ltd",
                 "type_id": 1,
@@ -31104,11 +32504,11 @@
                 "class": "triple"
             },
             {
-                "id": 5537,
+                "id": 5570,
                 "name": "%\/a is symbol for percent per year",
-                "from_id": 2836,
+                "from_id": 2838,
                 "from_phrase": {
-                    "id": 2836,
+                    "id": 2838,
                     "name": "%\/a",
                     "description": "the symbol shown behind a number that is a percentage per year",
                     "type_id": 1,
@@ -31128,9 +32528,9 @@
                     "impact": null,
                     "id": 18
                 },
-                "to_id": 2835,
+                "to_id": 2837,
                 "to_phrase": {
-                    "id": 2835,
+                    "id": 2837,
                     "name": "percent per year",
                     "description": "a growth or a return as a share of the number per year, stored as the ratio like percent and shown times 100 with the symbol %\/a; a word, because a percent typed triple is a ratio unit, which is never shown times 100",
                     "type_id": 9,
@@ -31830,14 +33230,14 @@
                 "class": "triple"
             },
             {
-                "id": 2836,
+                "id": 2838,
                 "name": "%\/a",
                 "description": "the symbol shown behind a number that is a percentage per year",
                 "type_id": 1,
                 "class": "word"
             },
             {
-                "id": 2835,
+                "id": 2837,
                 "name": "percent per year",
                 "description": "a growth or a return as a share of the number per year, stored as the ratio like percent and shown times 100 with the symbol %\/a; a word, because a percent typed triple is a ratio unit, which is never shown times 100",
                 "type_id": 9,
@@ -39181,7 +40581,7 @@
                 "class": "word"
             },
             {
-                "id": 4128,
+                "id": 4130,
                 "name": "ETH can be symbol for ETH (Ethiopia)",
                 "from_id": 2521,
                 "from_phrase": {
@@ -39218,7 +40618,7 @@
                 "class": "triple"
             },
             {
-                "id": 4129,
+                "id": 4131,
                 "name": "ETH can be symbol for ETH (university)",
                 "from_id": 2521,
                 "from_phrase": {
@@ -39292,7 +40692,7 @@
                 "class": "triple"
             },
             {
-                "id": 4104,
+                "id": 4106,
                 "name": "Rp can be symbol for Rp (Swiss Rappen)",
                 "from_id": 585,
                 "from_phrase": {

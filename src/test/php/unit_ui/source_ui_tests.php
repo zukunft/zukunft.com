@@ -305,8 +305,8 @@ class source_ui_tests
         $test_name = 'a source without a default view has no view id';
         $t->assert_null($test_name, $src_no_url->view_id());
 
-        // the page url of an existing source carries its id, without it the url mapper reports the
-        // missing id and maps no field that depends on it (see db_object::url_mapper)
+        // the page url of an existing source carries its id, without it a change reports the missing id
+        // and maps no field that depends on it (see db_object::url_mapper)
         $test_name = 'the default view of a page url is read';
         $src = new source();
         $src->url_mapper([

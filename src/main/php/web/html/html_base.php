@@ -312,6 +312,8 @@ class html_base
     const string CLASS_WELCOME_SECTION = 'welcome-section';
     // the text above the search field of the start page
     const string CLASS_SEARCH_TEXT_SECTION = 'search-text-section';
+    // the rest of the search text below the search field of the start page in a smaller font
+    const string CLASS_SEARCH_HINT_SECTION = 'search-hint-section';
     const string CLASS_CONTAINER = 'container';
     // the css-only tab box classes (see tab_box and the matching :target rules in style_html.css)
     const string CLASS_TABS = 'css-tabs';
@@ -353,6 +355,15 @@ class html_base
     // writes the search text of config.yaml (see start_page)
     const string SEARCH_TEXT_BEGIN = '<!-- search text: written by the test run from config.yaml -->';
     const string SEARCH_TEXT_END = '<!-- search text end -->';
+    // the html comments below the search field of the static start page index.html, between which the test run
+    // writes the part of the search text of config.yaml after SEARCH_PLACEHOLDER (see start_page)
+    const string SEARCH_HINT_BEGIN = '<!-- search hint: written by the test run from config.yaml -->';
+    const string SEARCH_HINT_END = '<!-- search hint end -->';
+    // the placeholder in the search text of config.yaml for the place of the search field: the text before it is
+    // shown above the field and the text after it below the field, so that a translation keeps both parts together
+    const string SEARCH_PLACEHOLDER = '{search}';
+    // the text above and the text below the search field, so a second placeholder stays in the text below
+    const int SEARCH_TEXT_PARTS = 2;
     // the html comments above the signup and the login button of the static start page index.html, between which
     // the test run writes the login text of config.yaml (see start_page)
     const string LOGIN_TEXT_BEGIN = '<!-- login text: written by the test run from config.yaml -->';
@@ -365,6 +376,8 @@ class html_base
     const string LANGUAGES_END = '<!-- languages end -->';
     // the line of the links to the major languages in the footer of the start page
     const string CLASS_LANGUAGE_LINKS = 'language-links';
+    // a list of links in up to seven columns without dots e.g. the list of all languages
+    const string CLASS_LIST_COLUMNS = 'list-columns';
     // the placeholder in a text of the start page of config.yaml for the link to the idea and introduction of
     // zukunft.com (docs/idea_and_intro.md), whose text is the intro link of config.yaml
     const string INTRO_PLACEHOLDER = '{intro}';
@@ -458,7 +471,8 @@ class html_base
      * @param string $page the html code of the start page e.g. of index.html
      * @param array $pin_lst the pinned views by url name, each with the url, name and tooltip of config.yaml
      * @param array $texts the texts of config.yaml by their key of triples::START_TEXTS e.g. the welcome text
-     *                     below the logo, a missing or empty text without a block
+     *                     below the logo, a missing or empty text without a block; the search text up to
+     *                     SEARCH_PLACEHOLDER above the search field and the rest below it
      * @param array $lan_lst the local names of the major languages by their code id e.g. ["ar" => "العربية"]
      * @param string $lan the code id of the language of the page e.g. languages::TRANSLATE for index_de.html, which
      *                    the texts and the pinned views already have and whose labels and links are written here
@@ -485,13 +499,31 @@ class html_base
         $result = $this->static_page($page, $msg);
         $result = $this->static_block($result, self::PINNED_VIEWS_BEGIN, self::PINNED_VIEWS_END, $pinned);
         $result = $this->static_block($result, self::PINNED_LINKS_BEGIN, self::PINNED_LINKS_END, $pinned_links);
+        $intro = $texts[triples::INTRO_LINK] ?? '';
+        [$search, $hint] = $this->search_text_parts($texts[triples::SEARCH_TEXT] ?? '');
+        $block_texts = [triples::SEARCH_TEXT => $search] + $texts;
         foreach (self::START_TEXT_BLOCKS as $key => [$begin, $end, $class]) {
             $result = $this->static_block($result, $begin, $end,
-                $this->start_text($texts[$key] ?? '', $class, $texts[triples::INTRO_LINK] ?? ''));
+                $this->start_text($block_texts[$key] ?? '', $class, $intro));
         }
+        $hint_block = $this->start_text($hint, self::CLASS_SEARCH_HINT_SECTION, $intro);
+        $result = $this->static_block($result, self::SEARCH_HINT_BEGIN, self::SEARCH_HINT_END, $hint_block);
         $languages = $this->start_languages($lan_lst, $lan);
         $result = $this->static_block($result, self::LANGUAGES_BEGIN, self::LANGUAGES_END, $languages);
         return $this->start_labels($result, $lan);
+    }
+
+    /**
+     * @param string $text the search text of config.yaml e.g. "Use the field below … {search} Do not yet expect …"
+     * @return array the text above the search field and the text below it, '' without SEARCH_PLACEHOLDER, so that a
+     *               search text without it is shown above the field as before
+     */
+    private function search_text_parts(string $text): array
+    {
+        $parts = explode(self::SEARCH_PLACEHOLDER, $text, self::SEARCH_TEXT_PARTS);
+        // without the spaces around the placeholder, which would else end the text above and start the one below
+        $result = [trim($parts[0]), trim($parts[1] ?? '')];
+        return $result;
     }
 
     /**
@@ -564,9 +596,23 @@ class html_base
      */
     private function start_view_button(string $msk_code_id, string $name, string $lan): string
     {
+        $url = $this->start_view_url($msk_code_id, $lan);
+        $result = $this->ref($url, $name, css_class: self::CLASS_BUTTON, with_user: false);
+        return $result;
+    }
+
+    /**
+     * @param string $msk_code_id the code id of the view e.g. views::LOGIN, because the view id changes if the views
+     *                            are re-pinned, but the static start page is written only by the next test run
+     * @param string $lan the code id of the language of the page e.g. languages::TRANSLATE
+     * @return string the url of the view in the language of the page with the static start page as its back target
+     */
+    private function start_view_url(string $msk_code_id, string $lan): string
+    {
         $url = api::MAIN_SCRIPT . url_var::PAR . url_var::MASK . url_var::EQ . $msk_code_id
             . url_var::ADD . url_var::BACK . url_var::START_PAGE . url_var::EQ . url_var::TRUE;
-        return $this->ref($this->start_link_url($url, $lan), $name, css_class: self::CLASS_BUTTON, with_user: false);
+        $result = $this->start_link_url($url, $lan);
+        return $result;
     }
 
     /**
@@ -621,12 +667,13 @@ class html_base
     /**
      * @param array $lan_lst the local names of the major languages by their code id e.g. ["ar" => "العربية"]
      * @param string $lan the code id of the language of the page e.g. languages::TRANSLATE
-     * @return string the html code of the line with the icon of the language menu and per language its local name,
-     *                linked to the start page of the language and for the language of the page marked as the current
-     *                one without a link, '' without a language
+     * @return string the html code of the line with the icon of the language menu, linked to the view of all
+     *                languages, and per language its local name, linked to the start page of the language and for the
+     *                language of the page marked as the current one without a link, '' without a language
      */
     private function start_languages(array $lan_lst, string $lan): string
     {
+        global $mtr;
         $links = [];
         foreach ($lan_lst as $code_id => $local_name) {
             if ($code_id == $lan) {
@@ -636,23 +683,38 @@ class html_base
                 $links[] = $this->ref(self::start_page_url($code_id), $local_name, with_user: false);
             }
         }
-        $icon = '<' . self::I . ' ' . self::CLASS_HTML . '="' . icons::GLOBE . '"></' . self::I . '> ';
-        return $links == [] ? '' : $this->div($icon . implode(' &middot; ', $links), self::CLASS_LANGUAGE_LINKS);
+        $icon = '<' . self::I . ' ' . self::CLASS_HTML . '="' . icons::GLOBE . '"></' . self::I . '>';
+        // e.g. for a language that the line does not show; the title, because the icon has no text
+        $url = $this->start_view_url(views::LANGUAGE_SELECT, $lan);
+        $title = $mtr->txt(msg_id::TITLE_LANGUAGE_SELECT, $lan);
+        $icon_link = $this->ref($url, $icon, $title, name_is_html: true, with_user: false);
+        $result = '';
+        if ($links != []) {
+            // the space outside the link, so that it is not underlined
+            $line = $icon_link . ' ' . implode(' &middot; ', $links);
+            $result = $this->div($line, self::CLASS_LANGUAGE_LINKS);
+        }
+        return $result;
     }
 
     /**
      * @param string $text a text of the start page of config.yaml e.g. the welcome text
      * @param string $class the class of its block e.g. self::CLASS_WELCOME_SECTION, '' for the paragraph only
      * @param string $intro the text of the link to the idea and introduction instead of INTRO_PLACEHOLDER, '' for
-     *                      no link
+     *                      no link and no line break
      * @return string the html code of the text as a paragraph with the version of version.txt instead of
-     *                VERSION_PLACEHOLDER and the link to the idea instead of INTRO_PLACEHOLDER, '' without a text, so
-     *                no empty block
+     *                VERSION_PLACEHOLDER and the link to the idea on a line of its own instead of INTRO_PLACEHOLDER,
+     *                '' without a text, so no empty block
      */
     private function start_text(string $text, string $class, string $intro = ''): string
     {
         $md = new markdown();
-        $link = $intro == '' ? '' : $this->ref($md->doc_url(markdown::DOC_INTRO), $intro, with_user: false);
+        $link = '';
+        if ($intro != '') {
+            $ref = $this->ref($md->doc_url(markdown::DOC_INTRO), $intro, with_user: false);
+            // on a line of its own, so that the link stands out of the text around it
+            $link = $this->br() . $ref . $this->br();
+        }
         // the link after the escape, because it is html
         $par = $this->p(str_replace(self::INTRO_PLACEHOLDER, $link,
             $this->esc(str_replace(self::VERSION_PLACEHOLDER, SYSTEM_MINOR_VERSION, $text))));

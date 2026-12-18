@@ -19,13 +19,65 @@
     },
     {
       "name": "unpaid",
-      "description": "done without a wage or a price, e.g. the work of a household for itself"
+      "description": "done without a wage or a price, e.g. the work of a household for itself",
+      "translations": {
+        "de": {
+          "name": "unbezahlt",
+          "description": "ohne Lohn oder Preis erbracht, z. B. die Arbeit eines Haushalts für sich selbst"
+        },
+        "it": {
+          "name": "non retribuito",
+          "description": "svolto senza un salario o un prezzo, ad es. il lavoro di un'economia domestica per sé stessa"
+        },
+        "fr": {
+          "name": "non rémunéré",
+          "description": "effectué sans salaire ni prix, p. ex. le travail d'un ménage pour lui-même"
+        },
+        "es": {
+          "name": "no remunerado",
+          "description": "realizado sin salario ni precio, p. ej. el trabajo de un hogar para sí mismo"
+        },
+        "zh": {
+          "name": "无偿",
+          "description": "在没有工资或价格的情况下完成的，例如家庭为自身所做的工作"
+        },
+        "ar": {
+          "name": "غير مدفوع الأجر",
+          "description": "يُنجَز دون أجر أو ثمن، مثل عمل الأسرة المعيشية لنفسها"
+        }
+      }
     },
     {
       "name": "care"
     },
     {
-      "name": "production"
+      "name": "production",
+      "translations": {
+        "de": {
+          "name": "Produktion",
+          "description": "die Herstellung eines Gutes oder einer Energie, hier der innerhalb eines Landes erzeugte Strom"
+        },
+        "it": {
+          "name": "produzione",
+          "description": "la realizzazione di un bene o di un'energia, qui l'elettricità generata all'interno di un paese"
+        },
+        "fr": {
+          "name": "production",
+          "description": "la fabrication d'un bien ou d'une énergie, ici l'électricité produite à l'intérieur d'un pays"
+        },
+        "es": {
+          "name": "producción",
+          "description": "la fabricación de un bien o de una energía, aquí la electricidad generada dentro de un país"
+        },
+        "zh": {
+          "name": "生产",
+          "description": "产品或能源的制造，此处指一个国家境内产生的电力"
+        },
+        "ar": {
+          "name": "إنتاج",
+          "description": "صنع سلعة أو طاقة، والمقصود هنا الكهرباء المولَّدة داخل بلد ما"
+        }
+      }
     },
     {
       "name": "household"
@@ -38,34 +90,204 @@
     },
     {
       "name": "informal",
-      "description": "hidden from the public authorities, e.g. to avoid taxes, social security contributions or regulations"
+      "description": "hidden from the public authorities, e.g. to avoid taxes, social security contributions or regulations",
+      "translations": {
+        "de": {
+          "name": "informell",
+          "description": "vor den Behörden verborgen, z. B. um Steuern, Sozialversicherungsbeiträge oder Vorschriften zu umgehen"
+        },
+        "it": {
+          "name": "informale",
+          "description": "nascosto alle autorità pubbliche, ad es. per evitare imposte, contributi previdenziali o regolamentazioni"
+        },
+        "fr": {
+          "name": "informel",
+          "description": "dissimulé aux autorités publiques, p. ex. pour éviter les impôts, les cotisations de sécurité sociale ou les réglementations"
+        },
+        "es": {
+          "name": "informal",
+          "description": "oculto a las autoridades públicas, p. ej. para evitar impuestos, cotizaciones a la seguridad social o regulaciones"
+        },
+        "zh": {
+          "name": "非正规",
+          "description": "对公共当局隐瞒的，例如为了逃避税收、社会保障缴款或监管规定"
+        },
+        "ar": {
+          "name": "غير رسمي",
+          "description": "مخفي عن السلطات العامة، مثلًا لتجنب الضرائب أو اشتراكات الضمان الاجتماعي أو اللوائح التنظيمية"
+        }
+      }
     },
     {
       "name": "revision",
-      "description": "the change of a published statistical number by the statistical office, e.g. after new data sources, a new base year or new methods"
+      "description": "the change of a published statistical number by the statistical office, e.g. after new data sources, a new base year or new methods",
+      "translations": {
+        "de": {
+          "name": "Revision",
+          "description": "die Veränderung einer veröffentlichten statistischen Zahl durch das Statistikamt, z. B. nach neuen Datenquellen, einem neuen Basisjahr oder neuen Methoden"
+        },
+        "it": {
+          "name": "revisione",
+          "description": "la variazione di un dato statistico pubblicato da parte dell'istituto di statistica, ad es. dopo nuove fonti di dati, un nuovo anno base o nuovi metodi"
+        },
+        "fr": {
+          "name": "révision",
+          "description": "la modification d'un chiffre statistique publié par l'office statistique, p. ex. après de nouvelles sources de données, une nouvelle année de base ou de nouvelles méthodes"
+        },
+        "es": {
+          "name": "revisión",
+          "description": "el cambio de una cifra estadística publicada por la oficina de estadística, p. ej. tras nuevas fuentes de datos, un nuevo año base o nuevos métodos"
+        },
+        "zh": {
+          "name": "修订",
+          "description": "统计机构对已公布的统计数字所作的更改，例如在采用新的数据来源、新的基年或新的方法之后"
+        },
+        "ar": {
+          "name": "مراجعة",
+          "description": "تغيير مكتب الإحصاء لرقم إحصائي منشور، مثلًا بعد مصادر بيانات جديدة أو سنة أساس جديدة أو أساليب جديدة"
+        }
+      }
     },
     {
-      "name": "capital"
+      "name": "capital",
+      "translations": {
+        "de": {
+          "name": "Kapital",
+          "description": "Vermögenswerte, die für die Produktion von Waren und Dienstleistungen genutzt werden"
+        },
+        "it": {
+          "name": "capitale",
+          "description": "attività utilizzate per la produzione di beni e servizi"
+        },
+        "fr": {
+          "name": "capital",
+          "description": "actifs utilisés pour la production de biens et de services"
+        },
+        "es": {
+          "name": "capital",
+          "description": "activos utilizados para la producción de bienes y servicios"
+        },
+        "zh": {
+          "name": "资本",
+          "description": "用于生产商品和服务的资产"
+        },
+        "ar": {
+          "name": "رأس المال",
+          "description": "الأصول المستخدمة في إنتاج السلع والخدمات"
+        }
+      }
     },
     {
       "name": "natural"
     },
     {
       "name": "depletion",
-      "description": "the using up of a stock of a resource faster than it renews, e.g. the extraction of oil, coal, gas and minerals and the net cutting of forests"
+      "description": "the using up of a stock of a resource faster than it renews, e.g. the extraction of oil, coal, gas and minerals and the net cutting of forests",
+      "translations": {
+        "de": {
+          "name": "Erschöpfung",
+          "description": "der Verbrauch eines Bestands einer Ressource, schneller als er sich erneuert, z. B. die Förderung von Erdöl, Kohle, Gas und Mineralien und die Netto-Abholzung von Wäldern"
+        },
+        "it": {
+          "name": "esaurimento",
+          "description": "il consumo di uno stock di una risorsa più rapido del suo rinnovo, ad es. l'estrazione di petrolio, carbone, gas e minerali e il taglio netto delle foreste"
+        },
+        "fr": {
+          "name": "épuisement",
+          "description": "l'utilisation d'un stock d'une ressource plus rapide que son renouvellement, p. ex. l'extraction de pétrole, de charbon, de gaz et de minerais et la coupe nette des forêts"
+        },
+        "es": {
+          "name": "agotamiento",
+          "description": "el consumo de una reserva de un recurso más rápido de lo que se renueva, p. ej. la extracción de petróleo, carbón, gas y minerales y la tala neta de bosques"
+        },
+        "zh": {
+          "name": "耗减",
+          "description": "以快于其再生的速度耗用某种资源的存量，例如开采石油、煤炭、天然气和矿物以及森林的净砍伐"
+        },
+        "ar": {
+          "name": "استنزاف",
+          "description": "استهلاك مخزون مورد ما بأسرع مما يتجدد، مثل استخراج النفط والفحم والغاز والمعادن وصافي قطع الغابات"
+        }
+      }
     },
     {
       "name": "GNI",
-      "description": "gross national income: the GDP plus the net income received from abroad"
+      "description": "gross national income: the GDP plus the net income received from abroad",
+      "translations": {
+        "de": {
+          "name": "BNE",
+          "description": "Bruttonationaleinkommen: das BIP zuzüglich des aus dem Ausland erhaltenen Nettoeinkommens"
+        },
+        "it": {
+          "name": "RNL",
+          "description": "reddito nazionale lordo: il PIL più il reddito netto ricevuto dall'estero"
+        },
+        "fr": {
+          "name": "RNB",
+          "description": "revenu national brut : le PIB plus le revenu net reçu de l'étranger"
+        },
+        "es": {
+          "name": "INB",
+          "description": "ingreso nacional bruto: el PIB más el ingreso neto recibido del exterior"
+        },
+        "zh": {
+          "name": "国民总收入",
+          "description": "国民总收入：国内生产总值加上从国外获得的净收入"
+        },
+        "ar": {
+          "name": "الدخل القومي الإجمالي",
+          "description": "الدخل القومي الإجمالي: الناتج المحلي الإجمالي مضافًا إليه صافي الدخل المتلقى من الخارج"
+        }
+      }
     },
     {
-      "name": "fish"
+      "name": "fish",
+      "translations": {
+        "de": {
+          "name": "Fisch"
+        },
+        "it": {
+          "name": "pesce"
+        },
+        "fr": {
+          "name": "poisson"
+        },
+        "es": {
+          "name": "pez"
+        },
+        "zh": {
+          "name": "鱼"
+        },
+        "ar": {
+          "name": "سمك"
+        }
+      }
     },
     {
       "name": "stock"
     },
     {
-      "name": "marine"
+      "name": "marine",
+      "translations": {
+        "de": {
+          "name": "marin"
+        },
+        "it": {
+          "name": "marino"
+        },
+        "fr": {
+          "name": "marin"
+        },
+        "es": {
+          "name": "marino"
+        },
+        "zh": {
+          "name": "海洋"
+        },
+        "ar": {
+          "name": "بحري"
+        }
+      }
     },
     {
       "name": "forest"
@@ -86,11 +308,57 @@
       "name": "income"
     },
     {
-      "name": "middle"
+      "name": "middle",
+      "translations": {
+        "de": {
+          "name": "mittel"
+        },
+        "it": {
+          "name": "medio"
+        },
+        "fr": {
+          "name": "intermédiaire"
+        },
+        "es": {
+          "name": "mediano"
+        },
+        "zh": {
+          "name": "中等"
+        },
+        "ar": {
+          "name": "متوسط"
+        }
+      }
     },
     {
       "name": "damage",
-      "description": "the loss of value caused by a harmful event or substance"
+      "description": "the loss of value caused by a harmful event or substance",
+      "translations": {
+        "de": {
+          "name": "Schaden",
+          "description": "der Wertverlust, der durch ein schädliches Ereignis oder einen schädlichen Stoff verursacht wird"
+        },
+        "it": {
+          "name": "danno",
+          "description": "la perdita di valore causata da un evento o da una sostanza dannosi"
+        },
+        "fr": {
+          "name": "dommage",
+          "description": "la perte de valeur causée par un événement ou une substance nuisibles"
+        },
+        "es": {
+          "name": "daño",
+          "description": "la pérdida de valor causada por un evento o una sustancia dañinos"
+        },
+        "zh": {
+          "name": "损害",
+          "description": "由有害事件或有害物质造成的价值损失"
+        },
+        "ar": {
+          "name": "ضرر",
+          "description": "خسارة القيمة الناجمة عن حدث أو مادة ضارة"
+        }
+      }
     },
     {
       "name": "pollution"
@@ -102,10 +370,50 @@
       "name": "value"
     },
     {
-      "name": "added"
+      "name": "added",
+      "translations": {
+        "de": {
+          "name": "hinzugefügt"
+        },
+        "it": {
+          "name": "aggiunto"
+        },
+        "fr": {
+          "name": "ajouté"
+        },
+        "es": {
+          "name": "añadido"
+        },
+        "zh": {
+          "name": "增加"
+        },
+        "ar": {
+          "name": "مضاف"
+        }
+      }
     },
     {
-      "name": "plant"
+      "name": "plant",
+      "translations": {
+        "de": {
+          "name": "Anlage"
+        },
+        "it": {
+          "name": "impianto"
+        },
+        "fr": {
+          "name": "usine"
+        },
+        "es": {
+          "name": "planta"
+        },
+        "zh": {
+          "name": "厂"
+        },
+        "ar": {
+          "name": "محطة"
+        }
+      }
     },
     {
       "name": "power"
@@ -115,13 +423,65 @@
     },
     {
       "name": "fired",
-      "description": "burning a fuel e.g. in a power plant or a furnace"
+      "description": "burning a fuel e.g. in a power plant or a furnace",
+      "translations": {
+        "de": {
+          "name": "befeuert",
+          "description": "einen Brennstoff verbrennend, z. B. in einem Kraftwerk oder einem Ofen"
+        },
+        "it": {
+          "name": "alimentato",
+          "description": "che brucia un combustibile, ad es. in una centrale elettrica o in un forno"
+        },
+        "fr": {
+          "name": "alimenté",
+          "description": "qui brûle un combustible, p. ex. dans une centrale électrique ou un four"
+        },
+        "es": {
+          "name": "alimentado",
+          "description": "que quema un combustible, p. ej. en una central eléctrica o un horno"
+        },
+        "zh": {
+          "name": "燃烧式",
+          "description": "燃烧燃料的，例如在发电厂或炉子中"
+        },
+        "ar": {
+          "name": "يعمل بالاحتراق",
+          "description": "يحرق وقودًا، مثلًا في محطة توليد الكهرباء أو في فرن"
+        }
+      }
     },
     {
       "name": "agriculture"
     },
     {
-      "name": "consumer"
+      "name": "consumer",
+      "translations": {
+        "de": {
+          "name": "Konsument",
+          "description": "ein Organismus, der Energie gewinnt, indem er sich von anderen Organismen ernährt"
+        },
+        "it": {
+          "name": "consumatore",
+          "description": "un organismo che ottiene energia nutrendosi di altri organismi"
+        },
+        "fr": {
+          "name": "consommateur",
+          "description": "un organisme qui obtient de l'énergie en se nourrissant d'autres organismes"
+        },
+        "es": {
+          "name": "consumidor",
+          "description": "un organismo que obtiene energía alimentándose de otros organismos"
+        },
+        "zh": {
+          "name": "消费者",
+          "description": "通过以其他生物为食获取能量的生物"
+        },
+        "ar": {
+          "name": "مستهلك",
+          "description": "كائن حي يحصل على الطاقة بالتغذي على كائنات حية أخرى"
+        }
+      }
     },
     {
       "name": "surplus"
@@ -140,10 +500,56 @@
     },
     {
       "name": "email",
-      "description": "the electronic mail service"
+      "description": "the electronic mail service",
+      "translations": {
+        "de": {
+          "name": "E-Mail",
+          "description": "der elektronische Postdienst"
+        },
+        "it": {
+          "name": "e-mail",
+          "description": "il servizio di posta elettronica"
+        },
+        "fr": {
+          "name": "courriel",
+          "description": "le service de courrier électronique"
+        },
+        "es": {
+          "name": "correo electrónico",
+          "description": "el servicio de correo electrónico"
+        },
+        "zh": {
+          "name": "电子邮件",
+          "description": "电子邮件服务"
+        },
+        "ar": {
+          "name": "بريد إلكتروني",
+          "description": "خدمة البريد الإلكتروني"
+        }
+      }
     },
     {
-      "name": "map"
+      "name": "map",
+      "translations": {
+        "de": {
+          "name": "Karte"
+        },
+        "it": {
+          "name": "mappa"
+        },
+        "fr": {
+          "name": "carte"
+        },
+        "es": {
+          "name": "mapa"
+        },
+        "zh": {
+          "name": "地图"
+        },
+        "ar": {
+          "name": "خريطة"
+        }
+      }
     },
     {
       "name": "digital"
@@ -162,7 +568,33 @@
           "name": "Genuine_progress_indicator",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "GPI",
+          "description": "Indikator für echten Fortschritt: der persönliche Konsum, bereinigt um die Einkommensungleichheit, zuzüglich des Werts der Haus- und Freiwilligenarbeit, abzüglich der Kosten von Kriminalität, Umweltverschmutzung, Ressourcenerschöpfung und anderen defensiven Ausgaben"
+        },
+        "it": {
+          "name": "GPI",
+          "description": "indicatore del progresso reale: i consumi personali corretti per la disuguaglianza dei redditi, più il valore del lavoro domestico e di volontariato, meno i costi della criminalità, dell'inquinamento, dell'esaurimento delle risorse e di altre spese difensive"
+        },
+        "fr": {
+          "name": "IPV",
+          "description": "indicateur de progrès véritable : la consommation personnelle corrigée de l'inégalité des revenus, plus la valeur du travail domestique et bénévole, moins les coûts de la criminalité, de la pollution, de l'épuisement des ressources et d'autres dépenses défensives"
+        },
+        "es": {
+          "name": "IPG",
+          "description": "indicador de progreso genuino: el consumo personal ajustado por la desigualdad de ingresos, más el valor del trabajo doméstico y voluntario, menos los costes de la delincuencia, la contaminación, el agotamiento de los recursos y otros gastos defensivos"
+        },
+        "zh": {
+          "name": "真实发展指标",
+          "description": "真实发展指标：经收入不平等调整后的个人消费，加上家务劳动和志愿劳动的价值，减去犯罪、污染、资源耗减及其他防御性支出的成本"
+        },
+        "ar": {
+          "name": "مؤشر التقدم الحقيقي",
+          "description": "مؤشر التقدم الحقيقي: الاستهلاك الشخصي معدَّلًا وفق عدم المساواة في الدخل، مضافًا إليه قيمة العمل المنزلي والتطوعي، مطروحًا منه تكاليف الجريمة والتلوث واستنزاف الموارد وغيرها من النفقات الدفاعية"
+        }
+      }
     },
     {
       "name": "threshold"
@@ -204,34 +636,194 @@
       "name": "Nigeria"
     },
     {
-      "name": "Ghana"
+      "name": "Ghana",
+      "translations": {
+        "de": {
+          "name": "Ghana"
+        },
+        "it": {
+          "name": "Ghana"
+        },
+        "fr": {
+          "name": "Ghana"
+        },
+        "es": {
+          "name": "Ghana"
+        },
+        "zh": {
+          "name": "加纳"
+        },
+        "ar": {
+          "name": "غانا"
+        }
+      }
     },
     {
-      "name": "Bolivia"
+      "name": "Bolivia",
+      "translations": {
+        "de": {
+          "name": "Bolivien"
+        },
+        "it": {
+          "name": "Bolivia"
+        },
+        "fr": {
+          "name": "Bolivie"
+        },
+        "es": {
+          "name": "Bolivia"
+        },
+        "zh": {
+          "name": "玻利维亚"
+        },
+        "ar": {
+          "name": "بوليفيا"
+        }
+      }
     },
     {
-      "name": "Zimbabwe"
+      "name": "Zimbabwe",
+      "translations": {
+        "de": {
+          "name": "Simbabwe"
+        },
+        "it": {
+          "name": "Zimbabwe"
+        },
+        "fr": {
+          "name": "Zimbabwe"
+        },
+        "es": {
+          "name": "Zimbabue"
+        },
+        "zh": {
+          "name": "津巴布韦"
+        },
+        "ar": {
+          "name": "زيمبابوي"
+        }
+      }
     },
     {
       "name": "Switzerland"
     },
     {
-      "name": "Austria"
+      "name": "Austria",
+      "translations": {
+        "de": {
+          "name": "Österreich"
+        },
+        "it": {
+          "name": "Austria"
+        },
+        "fr": {
+          "name": "Autriche"
+        },
+        "es": {
+          "name": "Austria"
+        },
+        "zh": {
+          "name": "奥地利"
+        },
+        "ar": {
+          "name": "النمسا"
+        }
+      }
     },
     {
-      "name": "DR Congo"
+      "name": "DR Congo",
+      "translations": {
+        "de": {
+          "name": "DR Kongo"
+        },
+        "it": {
+          "name": "RD del Congo"
+        },
+        "fr": {
+          "name": "RD Congo"
+        },
+        "es": {
+          "name": "RD del Congo"
+        },
+        "zh": {
+          "name": "刚果民主共和国"
+        },
+        "ar": {
+          "name": "الكونغو الديمقراطية"
+        }
+      }
     },
     {
       "name": "1965",
-      "type": "time"
+      "type": "time",
+      "translations": {
+        "de": {
+          "name": "1965"
+        },
+        "it": {
+          "name": "1965"
+        },
+        "fr": {
+          "name": "1965"
+        },
+        "es": {
+          "name": "1965"
+        },
+        "zh": {
+          "name": "1965"
+        },
+        "ar": {
+          "name": "1965"
+        }
+      }
     },
     {
       "name": "1991",
-      "type": "time"
+      "type": "time",
+      "translations": {
+        "de": {
+          "name": "1991"
+        },
+        "it": {
+          "name": "1991"
+        },
+        "fr": {
+          "name": "1991"
+        },
+        "es": {
+          "name": "1991"
+        },
+        "zh": {
+          "name": "1991"
+        },
+        "ar": {
+          "name": "1991"
+        }
+      }
     },
     {
       "name": "1995",
-      "type": "time"
+      "type": "time",
+      "translations": {
+        "de": {
+          "name": "1995"
+        },
+        "it": {
+          "name": "1995"
+        },
+        "fr": {
+          "name": "1995"
+        },
+        "es": {
+          "name": "1995"
+        },
+        "zh": {
+          "name": "1995"
+        },
+        "ar": {
+          "name": "1995"
+        }
+      }
     },
     {
       "name": "2006",
@@ -308,81 +900,375 @@
       "from": "income",
       "verb": "kind of",
       "to": "low",
-      "description": "classified by the World Bank as a low income economy by its GNI per capita"
+      "description": "classified by the World Bank as a low income economy by its GNI per capita",
+      "translations": {
+        "de": {
+          "name": "mit niedrigem Einkommen",
+          "description": "von der Weltbank anhand ihres BNE pro Kopf als Volkswirtschaft mit niedrigem Einkommen eingestuft"
+        },
+        "it": {
+          "name": "a basso reddito",
+          "description": "classificato dalla Banca mondiale come economia a basso reddito in base al suo RNL pro capite"
+        },
+        "fr": {
+          "name": "à faible revenu",
+          "description": "classé par la Banque mondiale comme économie à faible revenu selon son RNB par habitant"
+        },
+        "es": {
+          "name": "de ingreso bajo",
+          "description": "clasificado por el Banco Mundial como economía de ingreso bajo según su INB per cápita"
+        },
+        "zh": {
+          "name": "低收入",
+          "description": "被世界银行按人均国民总收入划分为低收入经济体"
+        },
+        "ar": {
+          "name": "منخفض الدخل",
+          "description": "مصنَّف من قِبل البنك الدولي اقتصادًا منخفض الدخل بحسب نصيب الفرد من الدخل القومي الإجمالي"
+        }
+      }
     },
     {
       "name": "middle-income",
       "from": "income",
       "verb": "kind of",
       "to": "middle",
-      "description": "classified by the World Bank as a lower-middle or upper-middle income economy by its GNI per capita"
+      "description": "classified by the World Bank as a lower-middle or upper-middle income economy by its GNI per capita",
+      "translations": {
+        "de": {
+          "name": "mit mittlerem Einkommen",
+          "description": "von der Weltbank anhand ihres BNE pro Kopf als Volkswirtschaft mit unterem oder oberem mittlerem Einkommen eingestuft"
+        },
+        "it": {
+          "name": "a reddito medio",
+          "description": "classificato dalla Banca mondiale come economia a reddito medio-basso o medio-alto in base al suo RNL pro capite"
+        },
+        "fr": {
+          "name": "à revenu intermédiaire",
+          "description": "classé par la Banque mondiale comme économie à revenu intermédiaire de la tranche inférieure ou de la tranche supérieure selon son RNB par habitant"
+        },
+        "es": {
+          "name": "de ingreso mediano",
+          "description": "clasificado por el Banco Mundial como economía de ingreso mediano bajo o mediano alto según su INB per cápita"
+        },
+        "zh": {
+          "name": "中等收入",
+          "description": "被世界银行按人均国民总收入划分为中等偏下或中等偏上收入经济体"
+        },
+        "ar": {
+          "name": "متوسط الدخل",
+          "description": "مصنَّف من قِبل البنك الدولي اقتصادًا من الشريحة الدنيا أو العليا من الدخل المتوسط بحسب نصيب الفرد من الدخل القومي الإجمالي"
+        }
+      }
     },
     {
       "name": "low- and middle-income",
       "from": "low-income",
       "verb": "and",
-      "to": "middle-income"
+      "to": "middle-income",
+      "translations": {
+        "de": {
+          "name": "mit niedrigem und mittlerem Einkommen"
+        },
+        "it": {
+          "name": "a basso e medio reddito"
+        },
+        "fr": {
+          "name": "à revenu faible et intermédiaire"
+        },
+        "es": {
+          "name": "de ingreso bajo y mediano"
+        },
+        "zh": {
+          "name": "低收入和中等收入"
+        },
+        "ar": {
+          "name": "منخفض ومتوسط الدخل"
+        }
+      }
     },
     {
       "name": "low- and middle-income country",
       "from": "country",
       "verb": "kind of",
       "to": "low- and middle-income",
-      "description": "a country classified by the World Bank as low income, lower-middle income or upper-middle income by its GNI per capita"
+      "description": "a country classified by the World Bank as low income, lower-middle income or upper-middle income by its GNI per capita",
+      "translations": {
+        "de": {
+          "name": "Land mit niedrigem und mittlerem Einkommen",
+          "description": "ein Land, das von der Weltbank anhand seines BNE pro Kopf als Land mit niedrigem Einkommen, mit unterem mittlerem Einkommen oder mit oberem mittlerem Einkommen eingestuft ist"
+        },
+        "it": {
+          "name": "paese a basso e medio reddito",
+          "description": "un paese classificato dalla Banca mondiale a basso reddito, a reddito medio-basso o a reddito medio-alto in base al suo RNL pro capite"
+        },
+        "fr": {
+          "name": "pays à revenu faible et intermédiaire",
+          "description": "un pays classé par la Banque mondiale à faible revenu, à revenu intermédiaire de la tranche inférieure ou à revenu intermédiaire de la tranche supérieure selon son RNB par habitant"
+        },
+        "es": {
+          "name": "país de ingreso bajo y mediano",
+          "description": "un país clasificado por el Banco Mundial como de ingreso bajo, de ingreso mediano bajo o de ingreso mediano alto según su INB per cápita"
+        },
+        "zh": {
+          "name": "低收入和中等收入国家",
+          "description": "被世界银行按人均国民总收入划分为低收入、中等偏下收入或中等偏上收入的国家"
+        },
+        "ar": {
+          "name": "بلد منخفض ومتوسط الدخل",
+          "description": "بلد يصنّفه البنك الدولي منخفض الدخل أو من الشريحة الدنيا من الدخل المتوسط أو من الشريحة العليا من الدخل المتوسط بحسب نصيب الفرد من الدخل القومي الإجمالي"
+        }
+      }
     },
     {
       "name": "value added",
       "from": "value",
       "verb": "kind of",
       "to": "added",
-      "description": "the output of an industry minus its intermediate inputs; the sum of the value added of all industries is the GDP"
+      "description": "the output of an industry minus its intermediate inputs; the sum of the value added of all industries is the GDP",
+      "translations": {
+        "de": {
+          "name": "Wertschöpfung",
+          "description": "die Produktion eines Wirtschaftszweigs abzüglich seiner Vorleistungen; die Summe der Wertschöpfung aller Wirtschaftszweige ist das BIP"
+        },
+        "it": {
+          "name": "valore aggiunto",
+          "description": "la produzione di un settore meno i suoi consumi intermedi; la somma del valore aggiunto di tutti i settori è il PIL"
+        },
+        "fr": {
+          "name": "valeur ajoutée",
+          "description": "la production d'une branche moins ses consommations intermédiaires ; la somme de la valeur ajoutée de toutes les branches est le PIB"
+        },
+        "es": {
+          "name": "valor añadido",
+          "description": "la producción de una rama de actividad menos sus consumos intermedios; la suma del valor añadido de todas las ramas es el PIB"
+        },
+        "zh": {
+          "name": "增加值",
+          "description": "一个行业的产出减去其中间投入；所有行业的增加值之和即为国内生产总值"
+        },
+        "ar": {
+          "name": "القيمة المضافة",
+          "description": "ناتج قطاع ما مطروحًا منه مدخلاته الوسيطة؛ ومجموع القيمة المضافة لجميع القطاعات هو الناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "power plant",
       "from": "plant",
       "verb": "kind of",
-      "to": "power"
+      "to": "power",
+      "translations": {
+        "de": {
+          "name": "Kraftwerk"
+        },
+        "it": {
+          "name": "centrale elettrica"
+        },
+        "fr": {
+          "name": "centrale électrique"
+        },
+        "es": {
+          "name": "central eléctrica"
+        },
+        "zh": {
+          "name": "发电厂"
+        },
+        "ar": {
+          "name": "محطة توليد الكهرباء"
+        }
+      }
     },
     {
       "name": "coal-fired",
       "from": "fired",
       "verb": "with",
       "to": "coal",
-      "description": "burning coal as the fuel"
+      "description": "burning coal as the fuel",
+      "translations": {
+        "de": {
+          "name": "kohlebefeuert",
+          "description": "Kohle als Brennstoff verbrennend"
+        },
+        "it": {
+          "name": "a carbone",
+          "description": "che brucia carbone come combustibile"
+        },
+        "fr": {
+          "name": "au charbon",
+          "description": "qui brûle du charbon comme combustible"
+        },
+        "es": {
+          "name": "de carbón",
+          "description": "que quema carbón como combustible"
+        },
+        "zh": {
+          "name": "燃煤",
+          "description": "以煤炭作为燃料燃烧的"
+        },
+        "ar": {
+          "name": "يعمل بالفحم",
+          "description": "يحرق الفحم وقودًا"
+        }
+      }
     },
     {
       "name": "coal-fired power plant",
       "from": "power plant",
       "verb": "kind of",
       "to": "coal-fired",
-      "description": "a power plant that generates electricity by burning coal"
+      "description": "a power plant that generates electricity by burning coal",
+      "translations": {
+        "de": {
+          "name": "Kohlekraftwerk",
+          "description": "ein Kraftwerk, das durch die Verbrennung von Kohle Strom erzeugt"
+        },
+        "it": {
+          "name": "centrale elettrica a carbone",
+          "description": "una centrale elettrica che produce elettricità bruciando carbone"
+        },
+        "fr": {
+          "name": "centrale électrique au charbon",
+          "description": "une centrale électrique qui produit de l'électricité en brûlant du charbon"
+        },
+        "es": {
+          "name": "central eléctrica de carbón",
+          "description": "una central eléctrica que genera electricidad quemando carbón"
+        },
+        "zh": {
+          "name": "燃煤发电厂",
+          "description": "通过燃烧煤炭发电的发电厂"
+        },
+        "ar": {
+          "name": "محطة توليد كهرباء تعمل بالفحم",
+          "description": "محطة لتوليد الكهرباء تنتج الكهرباء بحرق الفحم"
+        }
+      }
     },
     {
       "name": "unpaid work",
       "from": "work",
       "verb": "kind of",
-      "to": "unpaid"
+      "to": "unpaid",
+      "translations": {
+        "de": {
+          "name": "unbezahlte Arbeit"
+        },
+        "it": {
+          "name": "lavoro non retribuito"
+        },
+        "fr": {
+          "name": "travail non rémunéré"
+        },
+        "es": {
+          "name": "trabajo no remunerado"
+        },
+        "zh": {
+          "name": "无偿工作"
+        },
+        "ar": {
+          "name": "عمل غير مدفوع الأجر"
+        }
+      }
     },
     {
       "name": "care work",
       "from": "work",
       "verb": "kind of",
       "to": "care",
-      "description": "the direct care of children, of the elderly and of the sick, and the indirect care work such as cooking and cleaning"
+      "description": "the direct care of children, of the elderly and of the sick, and the indirect care work such as cooking and cleaning",
+      "translations": {
+        "de": {
+          "name": "Sorgearbeit",
+          "description": "die direkte Betreuung von Kindern, älteren Menschen und Kranken sowie die indirekte Sorgearbeit wie Kochen und Putzen"
+        },
+        "it": {
+          "name": "lavoro di cura",
+          "description": "la cura diretta dei bambini, degli anziani e dei malati, e il lavoro di cura indiretto come cucinare e pulire"
+        },
+        "fr": {
+          "name": "travail de soin",
+          "description": "les soins directs aux enfants, aux personnes âgées et aux malades, et le travail de soin indirect tel que la cuisine et le ménage"
+        },
+        "es": {
+          "name": "trabajo de cuidados",
+          "description": "el cuidado directo de los niños, de las personas mayores y de los enfermos, y el trabajo de cuidados indirecto como cocinar y limpiar"
+        },
+        "zh": {
+          "name": "照料工作",
+          "description": "对儿童、老年人和病人的直接照料，以及做饭和打扫等间接照料工作"
+        },
+        "ar": {
+          "name": "عمل الرعاية",
+          "description": "الرعاية المباشرة للأطفال والمسنين والمرضى، وعمل الرعاية غير المباشر مثل الطهي والتنظيف"
+        }
+      }
     },
     {
       "name": "household production",
       "from": "production",
       "verb": "kind of",
       "to": "household",
-      "description": "the goods and services that the households produce for their own use with unpaid work, e.g. cooking, cleaning, laundry, childcare and adult care"
+      "description": "the goods and services that the households produce for their own use with unpaid work, e.g. cooking, cleaning, laundry, childcare and adult care",
+      "translations": {
+        "de": {
+          "name": "Haushaltsproduktion",
+          "description": "die Güter und Dienstleistungen, welche die Haushalte mit unbezahlter Arbeit für den Eigengebrauch herstellen, z. B. Kochen, Putzen, Wäschewaschen, Kinderbetreuung und Erwachsenenpflege"
+        },
+        "it": {
+          "name": "produzione domestica",
+          "description": "i beni e i servizi che le famiglie producono per uso proprio con lavoro non retribuito, ad es. cucinare, pulire, fare il bucato, la cura dei bambini e l'assistenza agli adulti"
+        },
+        "fr": {
+          "name": "production domestique",
+          "description": "les biens et services que les ménages produisent pour leur propre usage avec du travail non rémunéré, p. ex. la cuisine, le ménage, la lessive, la garde des enfants et les soins aux adultes"
+        },
+        "es": {
+          "name": "producción doméstica",
+          "description": "los bienes y servicios que los hogares producen para su propio uso con trabajo no remunerado, p. ej. cocinar, limpiar, lavar la ropa, el cuidado de los niños y el cuidado de adultos"
+        },
+        "zh": {
+          "name": "家庭生产",
+          "description": "家庭以无偿工作为自身使用而生产的货物和服务，例如做饭、打扫、洗衣、照看儿童和照料成人"
+        },
+        "ar": {
+          "name": "إنتاج منزلي",
+          "description": "السلع والخدمات التي تنتجها الأسر المعيشية لاستخدامها الخاص بعمل غير مدفوع الأجر، مثل الطهي والتنظيف وغسل الملابس ورعاية الأطفال ورعاية البالغين"
+        }
+      }
     },
     {
       "name": "informal economy",
       "from": "economy",
       "verb": "kind of",
       "to": "informal",
-      "description": "the legal market production that is hidden from the public authorities, which the official GDP captures only in part; the shadow economy of Medina & Schneider (2018)"
+      "description": "the legal market production that is hidden from the public authorities, which the official GDP captures only in part; the shadow economy of Medina & Schneider (2018)",
+      "translations": {
+        "de": {
+          "name": "informelle Wirtschaft",
+          "description": "die legale Marktproduktion, die vor den Behörden verborgen ist und die das offizielle BIP nur teilweise erfasst; die Schattenwirtschaft von Medina & Schneider (2018)"
+        },
+        "it": {
+          "name": "economia informale",
+          "description": "la produzione di mercato legale nascosta alle autorità pubbliche, che il PIL ufficiale coglie solo in parte; l'economia sommersa di Medina & Schneider (2018)"
+        },
+        "fr": {
+          "name": "économie informelle",
+          "description": "la production marchande légale dissimulée aux autorités publiques, que le PIB officiel ne saisit qu'en partie ; l'économie souterraine de Medina & Schneider (2018)"
+        },
+        "es": {
+          "name": "economía informal",
+          "description": "la producción de mercado legal oculta a las autoridades públicas, que el PIB oficial solo recoge en parte; la economía sumergida de Medina & Schneider (2018)"
+        },
+        "zh": {
+          "name": "非正规经济",
+          "description": "对公共当局隐瞒的合法市场生产，官方国内生产总值只能部分涵盖；即 Medina & Schneider (2018) 所称的影子经济"
+        },
+        "ar": {
+          "name": "اقتصاد غير رسمي",
+          "description": "الإنتاج السوقي المشروع المخفي عن السلطات العامة، والذي لا يرصده الناتج المحلي الإجمالي الرسمي إلا جزئيًا؛ أي اقتصاد الظل لدى Medina & Schneider (2018)"
+        }
+      }
     },
     {
       "name": "GDP revision",
@@ -394,6 +1280,26 @@
         "de": {
           "name": "BIP-Revision",
           "description": "die Veränderung des gemessenen BIP-Niveaus, wenn das Statistikamt die volkswirtschaftliche Gesamtrechnung auf eine neue Basis stellt; eine Zunahme ist positiv"
+        },
+        "it": {
+          "name": "revisione del PIL",
+          "description": "la variazione del livello del PIL misurato quando l'istituto di statistica aggiorna la base dei conti nazionali; un aumento è positivo"
+        },
+        "fr": {
+          "name": "révision du PIB",
+          "description": "la variation du niveau du PIB mesuré lorsque l'office statistique change la base des comptes nationaux ; une hausse est positive"
+        },
+        "es": {
+          "name": "revisión del PIB",
+          "description": "la variación del nivel del PIB medido cuando la oficina de estadística cambia la base de las cuentas nacionales; un aumento es positivo"
+        },
+        "zh": {
+          "name": "国内生产总值修订",
+          "description": "统计机构对国民账户进行基期调整时所测国内生产总值水平的变化；增加为正值"
+        },
+        "ar": {
+          "name": "مراجعة الناتج المحلي الإجمالي",
+          "description": "تغيّر مستوى الناتج المحلي الإجمالي المقيس عندما يغيّر مكتب الإحصاء أساس الحسابات القومية؛ والزيادة موجبة"
         }
       }
     },
@@ -402,46 +1308,210 @@
       "from": "capital",
       "verb": "kind of",
       "to": "natural",
-      "description": "the stocks of nature that yield goods and services, e.g. forests, fish stocks, farmland, fossil fuels and minerals"
+      "description": "the stocks of nature that yield goods and services, e.g. forests, fish stocks, farmland, fossil fuels and minerals",
+      "translations": {
+        "de": {
+          "name": "Naturkapital",
+          "description": "die Bestände der Natur, die Güter und Dienstleistungen hervorbringen, z. B. Wälder, Fischbestände, Ackerland, fossile Brennstoffe und Mineralien"
+        },
+        "it": {
+          "name": "capitale naturale",
+          "description": "gli stock della natura che forniscono beni e servizi, ad es. foreste, stock ittici, terreni agricoli, combustibili fossili e minerali"
+        },
+        "fr": {
+          "name": "capital naturel",
+          "description": "les stocks de la nature qui fournissent des biens et des services, p. ex. les forêts, les stocks de poissons, les terres agricoles, les combustibles fossiles et les minerais"
+        },
+        "es": {
+          "name": "capital natural",
+          "description": "las reservas de la naturaleza que proporcionan bienes y servicios, p. ej. bosques, poblaciones de peces, tierras de cultivo, combustibles fósiles y minerales"
+        },
+        "zh": {
+          "name": "自然资本",
+          "description": "能产出货物和服务的自然存量，例如森林、鱼类种群、农田、化石燃料和矿物"
+        },
+        "ar": {
+          "name": "رأس المال الطبيعي",
+          "description": "مخزونات الطبيعة التي تدرّ سلعًا وخدمات، مثل الغابات والأرصدة السمكية والأراضي الزراعية والوقود الأحفوري والمعادن"
+        }
+      }
     },
     {
       "name": "natural capital depletion",
       "from": "depletion",
       "verb": "of",
       "to": "natural capital",
-      "description": "the value of the natural capital used up in a year, which the GDP and the GNI do not deduct"
+      "description": "the value of the natural capital used up in a year, which the GDP and the GNI do not deduct",
+      "translations": {
+        "de": {
+          "name": "Erschöpfung des Naturkapitals",
+          "description": "der Wert des in einem Jahr verbrauchten Naturkapitals, den das BIP und das BNE nicht abziehen"
+        },
+        "it": {
+          "name": "esaurimento del capitale naturale",
+          "description": "il valore del capitale naturale consumato in un anno, che il PIL e l'RNL non deducono"
+        },
+        "fr": {
+          "name": "épuisement du capital naturel",
+          "description": "la valeur du capital naturel consommé en une année, que le PIB et le RNB ne déduisent pas"
+        },
+        "es": {
+          "name": "agotamiento del capital natural",
+          "description": "el valor del capital natural consumido en un año, que el PIB y el INB no deducen"
+        },
+        "zh": {
+          "name": "自然资本耗减",
+          "description": "一年内耗用的自然资本的价值，国内生产总值和国民总收入均不予扣除"
+        },
+        "ar": {
+          "name": "استنزاف رأس المال الطبيعي",
+          "description": "قيمة رأس المال الطبيعي المستهلك في سنة، والتي لا يخصمها الناتج المحلي الإجمالي ولا الدخل القومي الإجمالي"
+        }
+      }
     },
     {
       "name": "fish stock",
       "from": "stock",
       "verb": "of",
-      "to": "fish"
+      "to": "fish",
+      "translations": {
+        "de": {
+          "name": "Fischbestand"
+        },
+        "it": {
+          "name": "stock ittico"
+        },
+        "fr": {
+          "name": "stock de poissons"
+        },
+        "es": {
+          "name": "población de peces"
+        },
+        "zh": {
+          "name": "鱼类种群"
+        },
+        "ar": {
+          "name": "رصيد سمكي"
+        }
+      }
     },
     {
       "name": "marine fish stock",
       "from": "fish stock",
       "verb": "kind of",
-      "to": "marine"
+      "to": "marine",
+      "translations": {
+        "de": {
+          "name": "Meeresfischbestand"
+        },
+        "it": {
+          "name": "stock ittico marino"
+        },
+        "fr": {
+          "name": "stock de poissons marins"
+        },
+        "es": {
+          "name": "población de peces marinos"
+        },
+        "zh": {
+          "name": "海洋鱼类种群"
+        },
+        "ar": {
+          "name": "رصيد سمكي بحري"
+        }
+      }
     },
     {
       "name": "wealth change",
       "from": "change",
       "verb": "of",
       "to": "wealth",
-      "description": "the change of the value of an asset in the wealth accounts over a period; a decline is negative"
+      "description": "the change of the value of an asset in the wealth accounts over a period; a decline is negative",
+      "translations": {
+        "de": {
+          "name": "Vermögensveränderung",
+          "description": "die Veränderung des Werts eines Vermögenswerts in den Vermögensrechnungen über einen Zeitraum; ein Rückgang ist negativ"
+        },
+        "it": {
+          "name": "variazione della ricchezza",
+          "description": "la variazione del valore di un'attività nei conti della ricchezza in un periodo; un calo è negativo"
+        },
+        "fr": {
+          "name": "variation de la richesse",
+          "description": "la variation de la valeur d'un actif dans les comptes de la richesse sur une période ; une baisse est négative"
+        },
+        "es": {
+          "name": "variación de la riqueza",
+          "description": "la variación del valor de un activo en las cuentas de riqueza durante un período; una disminución es negativa"
+        },
+        "zh": {
+          "name": "财富变化",
+          "description": "一段时期内财富账户中某项资产价值的变化；下降为负值"
+        },
+        "ar": {
+          "name": "تغير الثروة",
+          "description": "تغير قيمة أصل في حسابات الثروة خلال فترة؛ والانخفاض سالب"
+        }
+      }
     },
     {
       "name": "wealth per capita",
       "from": "wealth",
       "verb": "per",
-      "to": "inhabitant"
+      "to": "inhabitant",
+      "translations": {
+        "de": {
+          "name": "Vermögen pro Kopf"
+        },
+        "it": {
+          "name": "ricchezza pro capite"
+        },
+        "fr": {
+          "name": "richesse par habitant"
+        },
+        "es": {
+          "name": "riqueza per cápita"
+        },
+        "zh": {
+          "name": "人均财富"
+        },
+        "ar": {
+          "name": "نصيب الفرد من الثروة"
+        }
+      }
     },
     {
       "name": "wealth per capita change",
       "from": "change",
       "verb": "of",
       "to": "wealth per capita",
-      "description": "the change of the wealth per inhabitant over a period; a decline is negative"
+      "description": "the change of the wealth per inhabitant over a period; a decline is negative",
+      "translations": {
+        "de": {
+          "name": "Veränderung des Vermögens pro Kopf",
+          "description": "die Veränderung des Vermögens pro Einwohner über einen Zeitraum; ein Rückgang ist negativ"
+        },
+        "it": {
+          "name": "variazione della ricchezza pro capite",
+          "description": "la variazione della ricchezza per abitante in un periodo; un calo è negativo"
+        },
+        "fr": {
+          "name": "variation de la richesse par habitant",
+          "description": "la variation de la richesse par habitant sur une période ; une baisse est négative"
+        },
+        "es": {
+          "name": "variación de la riqueza per cápita",
+          "description": "la variación de la riqueza por habitante durante un período; una disminución es negativa"
+        },
+        "zh": {
+          "name": "人均财富变化",
+          "description": "一段时期内每位居民财富的变化；下降为负值"
+        },
+        "ar": {
+          "name": "تغير نصيب الفرد من الثروة",
+          "description": "تغير الثروة لكل ساكن خلال فترة؛ والانخفاض سالب"
+        }
+      }
     },
     {
       "name": "air pollution",
@@ -454,14 +1524,66 @@
       "from": "damage",
       "verb": "of",
       "to": "air pollution",
-      "description": "the gross external damage of the air pollution emissions, mainly to the health, which the market price and so the value added of the polluting industry does not include"
+      "description": "the gross external damage of the air pollution emissions, mainly to the health, which the market price and so the value added of the polluting industry does not include",
+      "translations": {
+        "de": {
+          "name": "Schaden durch Luftverschmutzung",
+          "description": "der externe Bruttoschaden der Luftschadstoffemissionen, vor allem an der Gesundheit, den der Marktpreis und damit die Wertschöpfung der verschmutzenden Branche nicht enthält"
+        },
+        "it": {
+          "name": "danno da inquinamento atmosferico",
+          "description": "il danno esterno lordo delle emissioni inquinanti dell'aria, soprattutto alla salute, che il prezzo di mercato e quindi il valore aggiunto del settore inquinante non include"
+        },
+        "fr": {
+          "name": "dommage dû à la pollution de l'air",
+          "description": "le dommage externe brut des émissions de polluants de l'air, principalement pour la santé, que le prix du marché et donc la valeur ajoutée de l'industrie polluante n'incluent pas"
+        },
+        "es": {
+          "name": "daño por contaminación del aire",
+          "description": "el daño externo bruto de las emisiones contaminantes del aire, principalmente a la salud, que el precio de mercado y por tanto el valor añadido de la industria contaminante no incluyen"
+        },
+        "zh": {
+          "name": "空气污染损害",
+          "description": "空气污染排放造成的外部总损害，主要是对健康的损害，污染行业的市场价格以及因此其增加值均未包含这一损害"
+        },
+        "ar": {
+          "name": "ضرر تلوث الهواء",
+          "description": "الضرر الخارجي الإجمالي لانبعاثات تلوث الهواء، ولا سيما على الصحة، والذي لا يتضمنه سعر السوق ومن ثمّ القيمة المضافة للصناعة الملوِّثة"
+        }
+      }
     },
     {
       "name": "consumer surplus",
       "from": "surplus",
       "verb": "kind of",
       "to": "consumer",
-      "description": "the benefit of a good to its user above the price paid; for a free good it is the whole benefit, which the GDP counts as zero"
+      "description": "the benefit of a good to its user above the price paid; for a free good it is the whole benefit, which the GDP counts as zero",
+      "translations": {
+        "de": {
+          "name": "Konsumentenrente",
+          "description": "der Nutzen eines Guts für seinen Nutzer über den bezahlten Preis hinaus; bei einem kostenlosen Gut ist es der gesamte Nutzen, den das BIP mit null zählt"
+        },
+        "it": {
+          "name": "surplus del consumatore",
+          "description": "il beneficio di un bene per il suo utilizzatore oltre il prezzo pagato; per un bene gratuito è l'intero beneficio, che il PIL conta come zero"
+        },
+        "fr": {
+          "name": "surplus du consommateur",
+          "description": "l'avantage d'un bien pour son utilisateur au-delà du prix payé ; pour un bien gratuit, c'est l'avantage entier, que le PIB compte pour zéro"
+        },
+        "es": {
+          "name": "excedente del consumidor",
+          "description": "el beneficio de un bien para su usuario por encima del precio pagado; para un bien gratuito es todo el beneficio, que el PIB cuenta como cero"
+        },
+        "zh": {
+          "name": "消费者剩余",
+          "description": "一种商品给其使用者带来的超出所付价格的收益；对于免费商品而言即为全部收益，而国内生产总值将其计为零"
+        },
+        "ar": {
+          "name": "فائض المستهلك",
+          "description": "منفعة السلعة لمستخدمها فوق السعر المدفوع؛ وفي حالة السلعة المجانية فهي المنفعة كلها، التي يحتسبها الناتج المحلي الإجمالي صفرًا"
+        }
+      }
     },
     {
       "name": "willingness to accept",
@@ -480,14 +1602,60 @@
       "name": "digital map",
       "from": "map",
       "verb": "kind of",
-      "to": "digital"
+      "to": "digital",
+      "translations": {
+        "de": {
+          "name": "digitale Karte"
+        },
+        "it": {
+          "name": "mappa digitale"
+        },
+        "fr": {
+          "name": "carte numérique"
+        },
+        "es": {
+          "name": "mapa digital"
+        },
+        "zh": {
+          "name": "数字地图"
+        },
+        "ar": {
+          "name": "خريطة رقمية"
+        }
+      }
     },
     {
       "name": "welfare gap",
       "from": "gap",
       "verb": "of",
       "to": "welfare",
-      "description": "the difference between the development of the economic welfare and of the GDP"
+      "description": "the difference between the development of the economic welfare and of the GDP",
+      "translations": {
+        "de": {
+          "name": "Wohlergehenslücke",
+          "description": "die Differenz zwischen der Entwicklung des wirtschaftlichen Wohlergehens und der des BIP"
+        },
+        "it": {
+          "name": "divario di benessere",
+          "description": "la differenza tra l'andamento del benessere economico e quello del PIL"
+        },
+        "fr": {
+          "name": "écart de bien-être",
+          "description": "la différence entre l'évolution du bien-être économique et celle du PIB"
+        },
+        "es": {
+          "name": "brecha de bienestar",
+          "description": "la diferencia entre la evolución del bienestar económico y la del PIB"
+        },
+        "zh": {
+          "name": "福祉差距",
+          "description": "经济福祉的发展与国内生产总值的发展之间的差异"
+        },
+        "ar": {
+          "name": "فجوة الرفاه",
+          "description": "الفرق بين تطور الرفاه الاقتصادي وتطور الناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP per capita",
@@ -499,114 +1667,504 @@
       "name": "GPI per capita",
       "from": "GPI",
       "verb": "per",
-      "to": "inhabitant"
+      "to": "inhabitant",
+      "translations": {
+        "de": {
+          "name": "GPI pro Kopf"
+        },
+        "it": {
+          "name": "GPI pro capite"
+        },
+        "fr": {
+          "name": "IPV par habitant"
+        },
+        "es": {
+          "name": "IPG per cápita"
+        },
+        "zh": {
+          "name": "人均真实发展指标"
+        },
+        "ar": {
+          "name": "مؤشر التقدم الحقيقي للفرد"
+        }
+      }
     },
     {
       "name": "1991-2015",
       "from": "1991",
       "verb": "to",
-      "to": "2015"
+      "to": "2015",
+      "translations": {
+        "de": {
+          "name": "1991-2015"
+        },
+        "it": {
+          "name": "1991-2015"
+        },
+        "fr": {
+          "name": "1991-2015"
+        },
+        "es": {
+          "name": "1991-2015"
+        },
+        "zh": {
+          "name": "1991-2015"
+        },
+        "ar": {
+          "name": "1991-2015"
+        }
+      }
     },
     {
       "name": "1995-2018",
       "from": "1995",
       "verb": "to",
-      "to": "2018"
+      "to": "2018",
+      "translations": {
+        "de": {
+          "name": "1995-2018"
+        },
+        "it": {
+          "name": "1995-2018"
+        },
+        "fr": {
+          "name": "1995-2018"
+        },
+        "es": {
+          "name": "1995-2018"
+        },
+        "zh": {
+          "name": "1995-2018"
+        },
+        "ar": {
+          "name": "1995-2018"
+        }
+      }
     },
     {
       "name": "unpaid work due to GDP mismeasurement",
       "from": "GDP mismeasurement",
       "verb": "can cause",
       "to": "unpaid work",
-      "description": "the unpaid household and care work is not counted in the GDP, so a shift between unpaid and paid work changes the GDP without changing the output, and the policy undervalues the care"
+      "description": "the unpaid household and care work is not counted in the GDP, so a shift between unpaid and paid work changes the GDP without changing the output, and the policy undervalues the care",
+      "translations": {
+        "de": {
+          "name": "unbezahlte Arbeit aufgrund der BIP-Fehlmessung",
+          "description": "die unbezahlte Haus- und Sorgearbeit wird im BIP nicht erfasst, sodass eine Verlagerung zwischen unbezahlter und bezahlter Arbeit das BIP verändert, ohne die Produktion zu verändern, und die Politik unterbewertet die Fürsorge"
+        },
+        "it": {
+          "name": "lavoro non retribuito a causa della misurazione errata del PIL",
+          "description": "il lavoro domestico e di cura non retribuito non è conteggiato nel PIL, quindi uno spostamento tra lavoro non retribuito e retribuito modifica il PIL senza modificare la produzione, e la politica sottovaluta la cura"
+        },
+        "fr": {
+          "name": "travail non rémunéré à cause de la mauvaise mesure du PIB",
+          "description": "le travail domestique et de soin non rémunéré n'est pas compté dans le PIB, de sorte qu'un transfert entre travail non rémunéré et travail rémunéré modifie le PIB sans modifier la production, et la politique sous-estime le soin"
+        },
+        "es": {
+          "name": "trabajo no remunerado debido a la medición errónea del PIB",
+          "description": "el trabajo doméstico y de cuidados no remunerado no se contabiliza en el PIB, de modo que un desplazamiento entre trabajo no remunerado y remunerado cambia el PIB sin cambiar la producción, y la política infravalora los cuidados"
+        },
+        "zh": {
+          "name": "国内生产总值误测导致的无偿工作",
+          "description": "无偿的家务和照料工作不计入国内生产总值，因此无偿工作与有偿工作之间的转移会改变国内生产总值而不改变产出，政策也因此低估了照料"
+        },
+        "ar": {
+          "name": "عمل غير مدفوع الأجر بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "لا يُحتسب العمل المنزلي وعمل الرعاية غير المدفوعَي الأجر في الناتج المحلي الإجمالي، لذا فإن التحول بين العمل غير المدفوع الأجر والعمل المدفوع الأجر يغيّر الناتج المحلي الإجمالي دون أن يغيّر الإنتاج، وتبخس السياسة الرعاية قيمتها"
+        }
+      }
     },
     {
       "name": "informal economy due to GDP mismeasurement",
       "from": "GDP mismeasurement",
       "verb": "can cause",
-      "to": "informal economy"
+      "to": "informal economy",
+      "translations": {
+        "de": {
+          "name": "informelle Wirtschaft aufgrund der BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "economia informale a causa della misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "économie informelle à cause de la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "economía informal debido a la medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测导致的非正规经济"
+        },
+        "ar": {
+          "name": "اقتصاد غير رسمي بسبب القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP revision due to GDP mismeasurement",
       "from": "GDP mismeasurement",
       "verb": "can cause",
       "to": "GDP revision",
-      "description": "an outdated base year and missing data sources understate the GDP, so the debt, tax and aid ratios that are based on it are wrong until the revision"
+      "description": "an outdated base year and missing data sources understate the GDP, so the debt, tax and aid ratios that are based on it are wrong until the revision",
+      "translations": {
+        "de": {
+          "name": "BIP-Revision aufgrund der BIP-Fehlmessung",
+          "description": "ein veraltetes Basisjahr und fehlende Datenquellen unterschätzen das BIP, sodass die darauf beruhenden Schulden-, Steuer- und Hilfsquoten bis zur Revision falsch sind"
+        },
+        "it": {
+          "name": "revisione del PIL a causa della misurazione errata del PIL",
+          "description": "un anno base obsoleto e fonti di dati mancanti sottostimano il PIL, quindi i rapporti del debito, delle imposte e degli aiuti che si basano su di esso sono errati fino alla revisione"
+        },
+        "fr": {
+          "name": "révision du PIB à cause de la mauvaise mesure du PIB",
+          "description": "une année de base obsolète et des sources de données manquantes sous-estiment le PIB, de sorte que les ratios de dette, d'impôts et d'aide qui s'y fondent sont faux jusqu'à la révision"
+        },
+        "es": {
+          "name": "revisión del PIB debido a la medición errónea del PIB",
+          "description": "un año base obsoleto y la falta de fuentes de datos subestiman el PIB, de modo que los ratios de deuda, de impuestos y de ayuda basados en él son erróneos hasta la revisión"
+        },
+        "zh": {
+          "name": "国内生产总值误测导致的国内生产总值修订",
+          "description": "过时的基年和缺失的数据来源导致国内生产总值被低估，因此在修订之前，以其为基础的债务比率、税收比率和援助比率都是错误的"
+        },
+        "ar": {
+          "name": "مراجعة الناتج المحلي الإجمالي بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "تؤدي سنة الأساس المتقادمة ومصادر البيانات المفقودة إلى تقدير الناتج المحلي الإجمالي بأقل من قيمته، لذا تكون نسب الدين والضرائب والمساعدات المستندة إليه خاطئة حتى المراجعة"
+        }
+      }
     },
     {
       "name": "natural capital depletion due to GDP mismeasurement",
       "from": "GDP mismeasurement",
       "verb": "can cause",
       "to": "natural capital depletion",
-      "description": "the GDP counts the extraction of natural resources as income without deducting the loss of the asset, so a growth that depletes the wealth looks like progress"
+      "description": "the GDP counts the extraction of natural resources as income without deducting the loss of the asset, so a growth that depletes the wealth looks like progress",
+      "translations": {
+        "de": {
+          "name": "Erschöpfung des Naturkapitals aufgrund der BIP-Fehlmessung",
+          "description": "das BIP zählt die Förderung natürlicher Ressourcen als Einkommen, ohne den Verlust des Vermögenswerts abzuziehen, sodass ein Wachstum, welches das Vermögen aufzehrt, wie Fortschritt aussieht"
+        },
+        "it": {
+          "name": "esaurimento del capitale naturale a causa della misurazione errata del PIL",
+          "description": "il PIL conta l'estrazione delle risorse naturali come reddito senza dedurre la perdita dell'attività, quindi una crescita che esaurisce la ricchezza sembra un progresso"
+        },
+        "fr": {
+          "name": "épuisement du capital naturel à cause de la mauvaise mesure du PIB",
+          "description": "le PIB compte l'extraction des ressources naturelles comme un revenu sans déduire la perte de l'actif, de sorte qu'une croissance qui épuise la richesse ressemble à un progrès"
+        },
+        "es": {
+          "name": "agotamiento del capital natural debido a la medición errónea del PIB",
+          "description": "el PIB cuenta la extracción de recursos naturales como ingreso sin deducir la pérdida del activo, de modo que un crecimiento que agota la riqueza parece un progreso"
+        },
+        "zh": {
+          "name": "国内生产总值误测导致的自然资本耗减",
+          "description": "国内生产总值将自然资源的开采计为收入，却不扣除资产的损失，因此耗减财富的增长看起来像是进步"
+        },
+        "ar": {
+          "name": "استنزاف رأس المال الطبيعي بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "يحتسب الناتج المحلي الإجمالي استخراج الموارد الطبيعية دخلًا دون خصم خسارة الأصل، لذا يبدو النمو الذي يستنزف الثروة وكأنه تقدم"
+        }
+      }
     },
     {
       "name": "air pollution damage due to GDP mismeasurement",
       "from": "GDP mismeasurement",
       "verb": "can cause",
-      "to": "air pollution damage"
+      "to": "air pollution damage",
+      "translations": {
+        "de": {
+          "name": "Schaden durch Luftverschmutzung aufgrund der BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "danno da inquinamento atmosferico a causa della misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "dommage dû à la pollution de l'air à cause de la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "daño por contaminación del aire debido a la medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测导致的空气污染损害"
+        },
+        "ar": {
+          "name": "ضرر تلوث الهواء بسبب القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "consumer surplus due to GDP mismeasurement",
       "from": "GDP mismeasurement",
       "verb": "can cause",
       "to": "consumer surplus",
-      "description": "the benefit of free digital goods is not counted in the GDP, because they enter the national accounts at a price of zero"
+      "description": "the benefit of free digital goods is not counted in the GDP, because they enter the national accounts at a price of zero",
+      "translations": {
+        "de": {
+          "name": "Konsumentenrente aufgrund der BIP-Fehlmessung",
+          "description": "der Nutzen kostenloser digitaler Güter wird im BIP nicht erfasst, weil sie mit einem Preis von null in die volkswirtschaftliche Gesamtrechnung eingehen"
+        },
+        "it": {
+          "name": "surplus del consumatore a causa della misurazione errata del PIL",
+          "description": "il beneficio dei beni digitali gratuiti non è conteggiato nel PIL, perché entrano nei conti nazionali a un prezzo pari a zero"
+        },
+        "fr": {
+          "name": "surplus du consommateur à cause de la mauvaise mesure du PIB",
+          "description": "l'avantage des biens numériques gratuits n'est pas compté dans le PIB, car ils entrent dans les comptes nationaux à un prix nul"
+        },
+        "es": {
+          "name": "excedente del consumidor debido a la medición errónea del PIB",
+          "description": "el beneficio de los bienes digitales gratuitos no se contabiliza en el PIB, porque entran en las cuentas nacionales a un precio de cero"
+        },
+        "zh": {
+          "name": "国内生产总值误测导致的消费者剩余",
+          "description": "免费数字商品的收益不计入国内生产总值，因为它们以零价格进入国民账户"
+        },
+        "ar": {
+          "name": "فائض المستهلك بسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "لا تُحتسب منفعة السلع الرقمية المجانية في الناتج المحلي الإجمالي، لأنها تدخل الحسابات القومية بسعر صفر"
+        }
+      }
     },
     {
       "name": "welfare gap due to GDP mismeasurement",
       "from": "GDP mismeasurement",
       "verb": "can cause",
-      "to": "welfare gap"
+      "to": "welfare gap",
+      "translations": {
+        "de": {
+          "name": "Wohlergehenslücke aufgrund der BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "divario di benessere a causa della misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "écart de bien-être à cause de la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "brecha de bienestar debido a la medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测导致的福祉差距"
+        },
+        "ar": {
+          "name": "فجوة الرفاه بسبب القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement reason",
       "description": "a reason of the potential loss of GDP mismeasurement; the page of this phrase shows the table of the reasons with the loss that each causes",
       "from": "reason",
       "verb": "of",
-      "to": "GDP mismeasurement"
+      "to": "GDP mismeasurement",
+      "translations": {
+        "de": {
+          "name": "Ursache der BIP-Fehlmessung",
+          "description": "eine Ursache des potenziellen Verlusts durch BIP-Fehlmessung; die Seite dieses Begriffs zeigt die Tabelle der Ursachen mit dem Verlust, den jede verursacht"
+        },
+        "it": {
+          "name": "motivo della misurazione errata del PIL",
+          "description": "un motivo della perdita potenziale dovuta alla misurazione errata del PIL; la pagina di questa frase mostra la tabella dei motivi con la perdita che ciascuno causa"
+        },
+        "fr": {
+          "name": "raison de la mauvaise mesure du PIB",
+          "description": "une raison de la perte potentielle due à la mauvaise mesure du PIB ; la page de cette phrase affiche le tableau des raisons avec la perte que chacune cause"
+        },
+        "es": {
+          "name": "motivo de la medición errónea del PIB",
+          "description": "un motivo de la pérdida potencial por la medición errónea del PIB; la página de esta frase muestra la tabla de los motivos con la pérdida que causa cada uno"
+        },
+        "zh": {
+          "name": "国内生产总值误测成因",
+          "description": "国内生产总值误测潜在损失的一个成因；此短语的页面显示各成因及其各自造成的损失的表格"
+        },
+        "ar": {
+          "name": "مسبب القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "مسبب للخسارة المحتملة الناجمة عن القياس الخاطئ للناتج المحلي الإجمالي؛ وتعرض صفحة هذه العبارة جدول المسببات مع الخسارة التي يسببها كل منها"
+        }
+      }
     },
     {
       "name": "GDP revision (GDP mismeasurement reason)",
       "from": "GDP revision",
       "verb": "is a",
-      "to": "GDP mismeasurement reason"
+      "to": "GDP mismeasurement reason",
+      "translations": {
+        "de": {
+          "name": "BIP-Revision (Ursache der BIP-Fehlmessung)"
+        },
+        "it": {
+          "name": "revisione del PIL (motivo della misurazione errata del PIL)"
+        },
+        "fr": {
+          "name": "révision du PIB (raison de la mauvaise mesure du PIB)"
+        },
+        "es": {
+          "name": "revisión del PIB (motivo de la medición errónea del PIB)"
+        },
+        "zh": {
+          "name": "国内生产总值修订（国内生产总值误测成因）"
+        },
+        "ar": {
+          "name": "مراجعة الناتج المحلي الإجمالي (مسبب القياس الخاطئ للناتج المحلي الإجمالي)"
+        }
+      }
     },
     {
       "name": "unpaid work (GDP mismeasurement reason)",
       "from": "unpaid work",
       "verb": "is a",
-      "to": "GDP mismeasurement reason"
+      "to": "GDP mismeasurement reason",
+      "translations": {
+        "de": {
+          "name": "unbezahlte Arbeit (Ursache der BIP-Fehlmessung)"
+        },
+        "it": {
+          "name": "lavoro non retribuito (motivo della misurazione errata del PIL)"
+        },
+        "fr": {
+          "name": "travail non rémunéré (raison de la mauvaise mesure du PIB)"
+        },
+        "es": {
+          "name": "trabajo no remunerado (motivo de la medición errónea del PIB)"
+        },
+        "zh": {
+          "name": "无偿工作（国内生产总值误测成因）"
+        },
+        "ar": {
+          "name": "عمل غير مدفوع الأجر (مسبب القياس الخاطئ للناتج المحلي الإجمالي)"
+        }
+      }
     },
     {
       "name": "informal economy (GDP mismeasurement reason)",
       "from": "informal economy",
       "verb": "is a",
-      "to": "GDP mismeasurement reason"
+      "to": "GDP mismeasurement reason",
+      "translations": {
+        "de": {
+          "name": "informelle Wirtschaft (Ursache der BIP-Fehlmessung)"
+        },
+        "it": {
+          "name": "economia informale (motivo della misurazione errata del PIL)"
+        },
+        "fr": {
+          "name": "économie informelle (raison de la mauvaise mesure du PIB)"
+        },
+        "es": {
+          "name": "economía informal (motivo de la medición errónea del PIB)"
+        },
+        "zh": {
+          "name": "非正规经济（国内生产总值误测成因）"
+        },
+        "ar": {
+          "name": "اقتصاد غير رسمي (مسبب القياس الخاطئ للناتج المحلي الإجمالي)"
+        }
+      }
     },
     {
       "name": "natural capital depletion (GDP mismeasurement reason)",
       "from": "natural capital depletion",
       "verb": "is a",
-      "to": "GDP mismeasurement reason"
+      "to": "GDP mismeasurement reason",
+      "translations": {
+        "de": {
+          "name": "Erschöpfung des Naturkapitals (Ursache der BIP-Fehlmessung)"
+        },
+        "it": {
+          "name": "esaurimento del capitale naturale (motivo della misurazione errata del PIL)"
+        },
+        "fr": {
+          "name": "épuisement du capital naturel (raison de la mauvaise mesure du PIB)"
+        },
+        "es": {
+          "name": "agotamiento del capital natural (motivo de la medición errónea del PIB)"
+        },
+        "zh": {
+          "name": "自然资本耗减（国内生产总值误测成因）"
+        },
+        "ar": {
+          "name": "استنزاف رأس المال الطبيعي (مسبب القياس الخاطئ للناتج المحلي الإجمالي)"
+        }
+      }
     },
     {
       "name": "air pollution damage (GDP mismeasurement reason)",
       "from": "air pollution damage",
       "verb": "is a",
-      "to": "GDP mismeasurement reason"
+      "to": "GDP mismeasurement reason",
+      "translations": {
+        "de": {
+          "name": "Schaden durch Luftverschmutzung (Ursache der BIP-Fehlmessung)"
+        },
+        "it": {
+          "name": "danno da inquinamento atmosferico (motivo della misurazione errata del PIL)"
+        },
+        "fr": {
+          "name": "dommage dû à la pollution de l'air (raison de la mauvaise mesure du PIB)"
+        },
+        "es": {
+          "name": "daño por contaminación del aire (motivo de la medición errónea del PIB)"
+        },
+        "zh": {
+          "name": "空气污染损害（国内生产总值误测成因）"
+        },
+        "ar": {
+          "name": "ضرر تلوث الهواء (مسبب القياس الخاطئ للناتج المحلي الإجمالي)"
+        }
+      }
     },
     {
       "name": "consumer surplus (GDP mismeasurement reason)",
       "from": "consumer surplus",
       "verb": "is a",
-      "to": "GDP mismeasurement reason"
+      "to": "GDP mismeasurement reason",
+      "translations": {
+        "de": {
+          "name": "Konsumentenrente (Ursache der BIP-Fehlmessung)"
+        },
+        "it": {
+          "name": "surplus del consumatore (motivo della misurazione errata del PIL)"
+        },
+        "fr": {
+          "name": "surplus du consommateur (raison de la mauvaise mesure du PIB)"
+        },
+        "es": {
+          "name": "excedente del consumidor (motivo de la medición errónea del PIB)"
+        },
+        "zh": {
+          "name": "消费者剩余（国内生产总值误测成因）"
+        },
+        "ar": {
+          "name": "فائض المستهلك (مسبب القياس الخاطئ للناتج المحلي الإجمالي)"
+        }
+      }
     },
     {
       "name": "welfare gap (GDP mismeasurement reason)",
       "from": "welfare gap",
       "verb": "is a",
-      "to": "GDP mismeasurement reason"
+      "to": "GDP mismeasurement reason",
+      "translations": {
+        "de": {
+          "name": "Wohlergehenslücke (Ursache der BIP-Fehlmessung)"
+        },
+        "it": {
+          "name": "divario di benessere (motivo della misurazione errata del PIL)"
+        },
+        "fr": {
+          "name": "écart de bien-être (raison de la mauvaise mesure du PIB)"
+        },
+        "es": {
+          "name": "brecha de bienestar (motivo de la medición errónea del PIB)"
+        },
+        "zh": {
+          "name": "福祉差距（国内生产总值误测成因）"
+        },
+        "ar": {
+          "name": "فجوة الرفاه (مسبب القياس الخاطئ للناتج المحلي الإجمالي)"
+        }
+      }
     },
     {
       "name": "potential loss",
@@ -648,19 +2206,85 @@
       "description": "the own columns of the table of the GDP mismeasurement reasons",
       "from": "GDP mismeasurement reason",
       "verb": "has a",
-      "to": "table column"
+      "to": "table column",
+      "translations": {
+        "de": {
+          "name": "Spalten der Ursachen der BIP-Fehlmessung",
+          "description": "die eigenen Spalten der Tabelle der Ursachen der BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "colonne dei motivi della misurazione errata del PIL",
+          "description": "le colonne proprie della tabella dei motivi della misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "colonnes des raisons de la mauvaise mesure du PIB",
+          "description": "les colonnes propres du tableau des raisons de la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "columnas de los motivos de la medición errónea del PIB",
+          "description": "las columnas propias de la tabla de los motivos de la medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测成因列",
+          "description": "国内生产总值误测成因表格的专属列"
+        },
+        "ar": {
+          "name": "أعمدة مسببات القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "الأعمدة الخاصة بجدول مسببات القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement reason columns reason",
       "from": "GDP mismeasurement reason columns",
       "verb": "has a",
-      "to": "reason"
+      "to": "reason",
+      "translations": {
+        "de": {
+          "name": "Spalte Ursache der Ursachen der BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "colonna motivo dei motivi della misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "colonne raison des raisons de la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "columna motivo de los motivos de la medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测成因的成因列"
+        },
+        "ar": {
+          "name": "عمود المسبب لمسببات القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement reason columns potential loss in EUR",
       "from": "GDP mismeasurement reason columns",
       "verb": "has a",
-      "to": "potential loss in EUR"
+      "to": "potential loss in EUR",
+      "translations": {
+        "de": {
+          "name": "Spalte potenzieller Verlust in EUR der Ursachen der BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "colonna perdita potenziale in EUR dei motivi della misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "colonne perte potentielle en EUR des raisons de la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "columna pérdida potencial en EUR de los motivos de la medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测成因的以 EUR 计潜在损失列"
+        },
+        "ar": {
+          "name": "عمود الخسارة المحتملة بـ EUR لمسببات القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "from": "GDP mismeasurement reason columns potential loss in EUR",
@@ -677,72 +2301,404 @@
       "description": "the own default sorting of the table of the GDP mismeasurement reasons, the biggest potential loss on top",
       "from": "GDP mismeasurement reason",
       "verb": "has a",
-      "to": "table sort"
+      "to": "table sort",
+      "translations": {
+        "de": {
+          "name": "Sortierung der Ursachen der BIP-Fehlmessung",
+          "description": "die eigene Standardsortierung der Tabelle der Ursachen der BIP-Fehlmessung, der größte potenzielle Verlust oben"
+        },
+        "it": {
+          "name": "ordinamento dei motivi della misurazione errata del PIL",
+          "description": "l'ordinamento predefinito proprio della tabella dei motivi della misurazione errata del PIL, la perdita potenziale maggiore in alto"
+        },
+        "fr": {
+          "name": "tri des raisons de la mauvaise mesure du PIB",
+          "description": "le tri par défaut propre du tableau des raisons de la mauvaise mesure du PIB, la plus grande perte potentielle en haut"
+        },
+        "es": {
+          "name": "ordenación de los motivos de la medición errónea del PIB",
+          "description": "la ordenación predeterminada propia de la tabla de los motivos de la medición errónea del PIB, la mayor pérdida potencial arriba"
+        },
+        "zh": {
+          "name": "国内生产总值误测成因排序",
+          "description": "国内生产总值误测成因表格的专属默认排序，最大的潜在损失排在最上方"
+        },
+        "ar": {
+          "name": "فرز مسببات القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "الفرز الافتراضي الخاص بجدول مسببات القياس الخاطئ للناتج المحلي الإجمالي، والخسارة المحتملة الأكبر في الأعلى"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement reason sort numeric descending of potential loss in EUR",
       "from": "GDP mismeasurement reason sort",
       "verb": "has a",
-      "to": "numeric descending of potential loss in EUR"
+      "to": "numeric descending of potential loss in EUR",
+      "translations": {
+        "de": {
+          "name": "Sortierung der Ursachen der BIP-Fehlmessung numerisch absteigend nach potenziellem Verlust in EUR"
+        },
+        "it": {
+          "name": "ordinamento dei motivi della misurazione errata del PIL numerico decrescente per perdita potenziale in EUR"
+        },
+        "fr": {
+          "name": "tri des raisons de la mauvaise mesure du PIB numérique décroissant selon la perte potentielle en EUR"
+        },
+        "es": {
+          "name": "ordenación de los motivos de la medición errónea del PIB numérica descendente por pérdida potencial en EUR"
+        },
+        "zh": {
+          "name": "国内生产总值误测成因按以 EUR 计潜在损失数值降序排序"
+        },
+        "ar": {
+          "name": "فرز تنازلي رقمي لمسببات القياس الخاطئ للناتج المحلي الإجمالي حسب الخسارة المحتملة بـ EUR"
+        }
+      }
     }
   ],
   "sources": [
     {
       "name": "Kanal & Kornegay (2019) BEA household production",
       "description": "Kanal, D., Kornegay, J. T. (2019): Accounting for Household Production in the National Accounts: An Update, 1965-2017. Survey of Current Business 99(6), Bureau of Economic Analysis. Including the household production raises the nominal US GDP from USD 742.3 billion to 1019.7 billion in 1965 and from USD 19485.4 billion to 24001.5 billion in 2017, i.e. by 37 percent in 1965 and by 23 percent in 2017 (table 2); the average annual nominal growth 1965-2017 drops from 6.5 to 6.3 percent.",
-      "url": "https://apps.bea.gov/scb/2019/06-june/0619-household-production.htm"
+      "url": "https://apps.bea.gov/scb/2019/06-june/0619-household-production.htm",
+      "translations": {
+        "de": {
+          "name": "Kanal & Kornegay (2019) BEA household production",
+          "description": "Kanal, D., Kornegay, J. T. (2019): Accounting for Household Production in the National Accounts: An Update, 1965-2017. Survey of Current Business 99(6), Bureau of Economic Analysis. Die Einbeziehung der Haushaltsproduktion erhöht das nominale BIP der USA von 742,3 Milliarden USD auf 1019,7 Milliarden im Jahr 1965 und von 19485,4 Milliarden USD auf 24001,5 Milliarden im Jahr 2017, d. h. um 37 Prozent im Jahr 1965 und um 23 Prozent im Jahr 2017 (Tabelle 2); das durchschnittliche jährliche nominale Wachstum 1965-2017 sinkt von 6,5 auf 6,3 Prozent."
+        },
+        "it": {
+          "name": "Kanal & Kornegay (2019) BEA household production",
+          "description": "Kanal, D., Kornegay, J. T. (2019): Accounting for Household Production in the National Accounts: An Update, 1965-2017. Survey of Current Business 99(6), Bureau of Economic Analysis. L'inclusione della produzione domestica aumenta il PIL nominale degli Stati Uniti da 742,3 miliardi di USD a 1019,7 miliardi nel 1965 e da 19485,4 miliardi di USD a 24001,5 miliardi nel 2017, ossia del 37 per cento nel 1965 e del 23 per cento nel 2017 (tabella 2); la crescita nominale media annua 1965-2017 scende dal 6,5 al 6,3 per cento."
+        },
+        "fr": {
+          "name": "Kanal & Kornegay (2019) BEA household production",
+          "description": "Kanal, D., Kornegay, J. T. (2019): Accounting for Household Production in the National Accounts: An Update, 1965-2017. Survey of Current Business 99(6), Bureau of Economic Analysis. L'inclusion de la production domestique fait passer le PIB nominal des États-Unis de 742,3 milliards USD à 1019,7 milliards en 1965 et de 19485,4 milliards USD à 24001,5 milliards en 2017, soit une hausse de 37 pour cent en 1965 et de 23 pour cent en 2017 (tableau 2) ; la croissance nominale annuelle moyenne 1965-2017 baisse de 6,5 à 6,3 pour cent."
+        },
+        "es": {
+          "name": "Kanal & Kornegay (2019) BEA household production",
+          "description": "Kanal, D., Kornegay, J. T. (2019): Accounting for Household Production in the National Accounts: An Update, 1965-2017. Survey of Current Business 99(6), Bureau of Economic Analysis. La inclusión de la producción doméstica eleva el PIB nominal de los Estados Unidos de 742,3 mil millones de USD a 1019,7 mil millones en 1965 y de 19485,4 mil millones de USD a 24001,5 mil millones en 2017, es decir, en un 37 por ciento en 1965 y en un 23 por ciento en 2017 (tabla 2); el crecimiento nominal anual medio 1965-2017 baja del 6,5 al 6,3 por ciento."
+        },
+        "zh": {
+          "name": "Kanal & Kornegay (2019) BEA household production",
+          "description": "Kanal, D., Kornegay, J. T. (2019): Accounting for Household Production in the National Accounts: An Update, 1965-2017. Survey of Current Business 99(6), Bureau of Economic Analysis. 纳入家庭生产后，美国名义国内生产总值在1965年从7423亿美元升至10197亿美元，在2017年从19.4854万亿美元升至24.0015万亿美元，即1965年提高37%，2017年提高23%（表2）；1965-2017年的年均名义增长率从6.5%降至6.3%。"
+        },
+        "ar": {
+          "name": "Kanal & Kornegay (2019) BEA household production",
+          "description": "Kanal, D., Kornegay, J. T. (2019): Accounting for Household Production in the National Accounts: An Update, 1965-2017. Survey of Current Business 99(6), Bureau of Economic Analysis. يؤدي إدراج الإنتاج المنزلي إلى رفع الناتج المحلي الإجمالي الاسمي للولايات المتحدة من 742.3 مليار دولار أمريكي إلى 1019.7 مليار في عام 1965، ومن 19485.4 مليار دولار أمريكي إلى 24001.5 مليار في عام 2017، أي بنسبة 37 في المئة في عام 1965 و23 في المئة في عام 2017 (الجدول 2)؛ وينخفض متوسط النمو الاسمي السنوي 1965-2017 من 6.5 إلى 6.3 في المئة."
+        }
+      }
     },
     {
       "name": "ONS (2018) Household satellite account 2015 and 2016",
       "description": "Office for National Statistics (2018): Household satellite account, UK: 2015 and 2016, released 2 October 2018. In 2016 the value of the unpaid household service work of the United Kingdom was estimated at GBP 1.24 trillion, equivalent to 63.1 percent of the GDP; the extended GDP (GDP plus unpaid household service work) grew by 3.3 percent in 2016 compared with 3.9 percent for the GDP.",
-      "url": "https://www.ons.gov.uk/economy/nationalaccounts/satelliteaccounts/articles/householdsatelliteaccounts/latest"
+      "url": "https://www.ons.gov.uk/economy/nationalaccounts/satelliteaccounts/articles/householdsatelliteaccounts/latest",
+      "translations": {
+        "de": {
+          "name": "ONS (2018) Household satellite account 2015 and 2016",
+          "description": "Office for National Statistics (2018): Household satellite account, UK: 2015 and 2016, veröffentlicht am 2. Oktober 2018. Für 2016 wurde der Wert der unbezahlten Dienstleistungsarbeit der Haushalte im Vereinigten Königreich auf 1,24 Billionen GBP geschätzt, was 63,1 Prozent des BIP entspricht; das erweiterte BIP (BIP plus unbezahlte Dienstleistungsarbeit der Haushalte) wuchs 2016 um 3,3 Prozent, verglichen mit 3,9 Prozent beim BIP."
+        },
+        "it": {
+          "name": "ONS (2018) Household satellite account 2015 and 2016",
+          "description": "Office for National Statistics (2018): Household satellite account, UK: 2015 and 2016, pubblicato il 2 ottobre 2018. Nel 2016 il valore del lavoro di servizio domestico non retribuito del Regno Unito è stato stimato in 1,24 mila miliardi di GBP, pari al 63,1 per cento del PIL; il PIL esteso (PIL più lavoro di servizio domestico non retribuito) è cresciuto del 3,3 per cento nel 2016, rispetto al 3,9 per cento del PIL."
+        },
+        "fr": {
+          "name": "ONS (2018) Household satellite account 2015 and 2016",
+          "description": "Office for National Statistics (2018): Household satellite account, UK: 2015 and 2016, publié le 2 octobre 2018. En 2016, la valeur du travail de services domestiques non rémunéré du Royaume-Uni a été estimée à 1,24 billion de GBP, soit 63,1 pour cent du PIB ; le PIB élargi (PIB plus travail de services domestiques non rémunéré) a progressé de 3,3 pour cent en 2016, contre 3,9 pour cent pour le PIB."
+        },
+        "es": {
+          "name": "ONS (2018) Household satellite account 2015 and 2016",
+          "description": "Office for National Statistics (2018): Household satellite account, UK: 2015 and 2016, publicado el 2 de octubre de 2018. En 2016 el valor del trabajo de servicios domésticos no remunerado del Reino Unido se estimó en 1,24 billones de GBP, equivalente al 63,1 por ciento del PIB; el PIB ampliado (PIB más trabajo de servicios domésticos no remunerado) creció un 3,3 por ciento en 2016, frente al 3,9 por ciento del PIB."
+        },
+        "zh": {
+          "name": "ONS (2018) Household satellite account 2015 and 2016",
+          "description": "Office for National Statistics (2018): Household satellite account, UK: 2015 and 2016，2018年10月2日发布。2016年英国无偿家庭服务工作的价值估计为1.24万亿英镑，相当于国内生产总值的63.1%；扩展国内生产总值（国内生产总值加上无偿家庭服务工作）在2016年增长了3.3%，而国内生产总值增长了3.9%。"
+        },
+        "ar": {
+          "name": "ONS (2018) Household satellite account 2015 and 2016",
+          "description": "Office for National Statistics (2018): Household satellite account, UK: 2015 and 2016، صدر في 2 أكتوبر 2018. في عام 2016 قُدّرت قيمة عمل الخدمات المنزلية غير المدفوع الأجر في المملكة المتحدة بـ 1.24 تريليون جنيه إسترليني، أي ما يعادل 63.1 في المئة من الناتج المحلي الإجمالي؛ ونما الناتج المحلي الإجمالي الموسَّع (الناتج المحلي الإجمالي مضافًا إليه عمل الخدمات المنزلية غير المدفوع الأجر) بنسبة 3.3 في المئة في عام 2016 مقارنةً بـ 3.9 في المئة للناتج المحلي الإجمالي."
+        }
+      }
     },
     {
       "name": "ILO (2018) Care work and care jobs",
       "description": "Addati, L., Cattaneo, U., Esquivel, V., Valarino, I. (2018): Care work and care jobs for the future of decent work. International Labour Office, Geneva; press release of 28 June 2018. Data of 64 countries with two thirds of the working age population: 16.4 billion hours per day are spent in unpaid care work; valued at an hourly minimum wage it would amount to 9 percent of the global GDP or USD 11 trillion (purchasing power parity of 2011); women perform 76.2 percent of the total hours of unpaid care work.",
-      "url": "https://www.ilo.org/resource/news/ilo-calls-urgent-action-prevent-looming-global-care-crisis"
+      "url": "https://www.ilo.org/resource/news/ilo-calls-urgent-action-prevent-looming-global-care-crisis",
+      "translations": {
+        "de": {
+          "name": "ILO (2018) Care work and care jobs",
+          "description": "Addati, L., Cattaneo, U., Esquivel, V., Valarino, I. (2018): Care work and care jobs for the future of decent work. International Labour Office, Genf; Pressemitteilung vom 28. Juni 2018. Daten von 64 Ländern mit zwei Dritteln der Bevölkerung im erwerbsfähigen Alter: 16,4 Milliarden Stunden pro Tag werden für unbezahlte Sorgearbeit aufgewendet; bewertet mit einem Mindeststundenlohn entspräche dies 9 Prozent des globalen BIP oder 11 Billionen USD (Kaufkraftparität von 2011); Frauen leisten 76,2 Prozent der gesamten Stunden unbezahlter Sorgearbeit."
+        },
+        "it": {
+          "name": "ILO (2018) Care work and care jobs",
+          "description": "Addati, L., Cattaneo, U., Esquivel, V., Valarino, I. (2018): Care work and care jobs for the future of decent work. International Labour Office, Ginevra; comunicato stampa del 28 giugno 2018. Dati di 64 paesi con due terzi della popolazione in età lavorativa: ogni giorno si dedicano 16,4 miliardi di ore al lavoro di cura non retribuito; valutato a un salario minimo orario, ammonterebbe al 9 per cento del PIL mondiale o a 11 mila miliardi di USD (parità di potere d'acquisto del 2011); le donne svolgono il 76,2 per cento delle ore totali di lavoro di cura non retribuito."
+        },
+        "fr": {
+          "name": "ILO (2018) Care work and care jobs",
+          "description": "Addati, L., Cattaneo, U., Esquivel, V., Valarino, I. (2018): Care work and care jobs for the future of decent work. International Labour Office, Genève ; communiqué de presse du 28 juin 2018. Données de 64 pays représentant deux tiers de la population en âge de travailler : 16,4 milliards d'heures par jour sont consacrées au travail de soin non rémunéré ; valorisé au salaire minimum horaire, il représenterait 9 pour cent du PIB mondial ou 11 billions USD (parité de pouvoir d'achat de 2011) ; les femmes effectuent 76,2 pour cent du total des heures de travail de soin non rémunéré."
+        },
+        "es": {
+          "name": "ILO (2018) Care work and care jobs",
+          "description": "Addati, L., Cattaneo, U., Esquivel, V., Valarino, I. (2018): Care work and care jobs for the future of decent work. International Labour Office, Ginebra; comunicado de prensa del 28 de junio de 2018. Datos de 64 países con dos tercios de la población en edad de trabajar: se dedican 16,4 mil millones de horas al día al trabajo de cuidados no remunerado; valorado a un salario mínimo por hora, equivaldría al 9 por ciento del PIB mundial o a 11 billones de USD (paridad de poder adquisitivo de 2011); las mujeres realizan el 76,2 por ciento del total de horas de trabajo de cuidados no remunerado."
+        },
+        "zh": {
+          "name": "ILO (2018) Care work and care jobs",
+          "description": "Addati, L., Cattaneo, U., Esquivel, V., Valarino, I. (2018): Care work and care jobs for the future of decent work. International Labour Office，日内瓦；2018年6月28日新闻稿。涵盖三分之二劳动年龄人口的64个国家的数据：每天有164亿小时用于无偿照料工作；若按每小时最低工资计算，其价值相当于全球国内生产总值的9%，即11万亿美元（2011年购买力平价）；女性承担了无偿照料工作总时数的76.2%。"
+        },
+        "ar": {
+          "name": "ILO (2018) Care work and care jobs",
+          "description": "Addati, L., Cattaneo, U., Esquivel, V., Valarino, I. (2018): Care work and care jobs for the future of decent work. International Labour Office، جنيف؛ بيان صحفي بتاريخ 28 يونيو 2018. بيانات 64 بلدًا تضم ثلثي السكان في سن العمل: يُقضى 16.4 مليار ساعة يوميًا في عمل الرعاية غير المدفوع الأجر؛ وإذا قُيّم بالحد الأدنى للأجر بالساعة فإنه يعادل 9 في المئة من الناتج المحلي الإجمالي العالمي أو 11 تريليون دولار أمريكي (تعادل القوة الشرائية لعام 2011)؛ وتؤدي النساء 76.2 في المئة من إجمالي ساعات عمل الرعاية غير المدفوع الأجر."
+        }
+      }
     },
     {
       "name": "Medina & Schneider (2018)",
       "description": "Medina, L., Schneider, F. (2018): Shadow Economies Around the World: What Did We Learn Over the Last 20 Years? IMF Working Paper WP/18/17. The average size of the shadow economy of 158 countries over 1991 to 2015 is 31.9 percent of the GDP; the largest are Bolivia with 62.3 percent and Zimbabwe with 60.6 percent, the lowest Switzerland with 7.2 percent and Austria with 8.9 percent.",
-      "doi": "10.5089/9781484338636.001"
+      "doi": "10.5089/9781484338636.001",
+      "translations": {
+        "de": {
+          "name": "Medina & Schneider (2018)",
+          "description": "Medina, L., Schneider, F. (2018): Shadow Economies Around the World: What Did We Learn Over the Last 20 Years? IMF Working Paper WP/18/17. Die durchschnittliche Größe der Schattenwirtschaft von 158 Ländern im Zeitraum 1991 bis 2015 beträgt 31,9 Prozent des BIP; am größten ist sie in Bolivien mit 62,3 Prozent und in Simbabwe mit 60,6 Prozent, am kleinsten in der Schweiz mit 7,2 Prozent und in Österreich mit 8,9 Prozent."
+        },
+        "it": {
+          "name": "Medina & Schneider (2018)",
+          "description": "Medina, L., Schneider, F. (2018): Shadow Economies Around the World: What Did We Learn Over the Last 20 Years? IMF Working Paper WP/18/17. La dimensione media dell'economia sommersa di 158 paesi nel periodo dal 1991 al 2015 è pari al 31,9 per cento del PIL; le più grandi sono quelle della Bolivia con il 62,3 per cento e dello Zimbabwe con il 60,6 per cento, le più piccole quelle della Svizzera con il 7,2 per cento e dell'Austria con l'8,9 per cento."
+        },
+        "fr": {
+          "name": "Medina & Schneider (2018)",
+          "description": "Medina, L., Schneider, F. (2018): Shadow Economies Around the World: What Did We Learn Over the Last 20 Years? IMF Working Paper WP/18/17. La taille moyenne de l'économie souterraine de 158 pays sur la période de 1991 à 2015 est de 31,9 pour cent du PIB ; les plus grandes sont celles de la Bolivie avec 62,3 pour cent et du Zimbabwe avec 60,6 pour cent, les plus faibles celles de la Suisse avec 7,2 pour cent et de l'Autriche avec 8,9 pour cent."
+        },
+        "es": {
+          "name": "Medina & Schneider (2018)",
+          "description": "Medina, L., Schneider, F. (2018): Shadow Economies Around the World: What Did We Learn Over the Last 20 Years? IMF Working Paper WP/18/17. El tamaño medio de la economía sumergida de 158 países entre 1991 y 2015 es del 31,9 por ciento del PIB; las mayores son las de Bolivia con el 62,3 por ciento y Zimbabue con el 60,6 por ciento, las menores las de Suiza con el 7,2 por ciento y Austria con el 8,9 por ciento."
+        },
+        "zh": {
+          "name": "Medina & Schneider (2018)",
+          "description": "Medina, L., Schneider, F. (2018): Shadow Economies Around the World: What Did We Learn Over the Last 20 Years? IMF Working Paper WP/18/17. 1991年至2015年间158个国家影子经济的平均规模为国内生产总值的31.9%；规模最大的是玻利维亚（62.3%）和津巴布韦（60.6%），最小的是瑞士（7.2%）和奥地利（8.9%）。"
+        },
+        "ar": {
+          "name": "Medina & Schneider (2018)",
+          "description": "Medina, L., Schneider, F. (2018): Shadow Economies Around the World: What Did We Learn Over the Last 20 Years? IMF Working Paper WP/18/17. يبلغ متوسط حجم اقتصاد الظل في 158 بلدًا خلال الفترة من 1991 إلى 2015 نسبة 31.9 في المئة من الناتج المحلي الإجمالي؛ وأكبرها في بوليفيا بنسبة 62.3 في المئة وزيمبابوي بنسبة 60.6 في المئة، وأدناها في سويسرا بنسبة 7.2 في المئة والنمسا بنسبة 8.9 في المئة."
+        }
+      }
     },
     {
       "name": "NBS (2014) Rebasing of Nigeria's GDP",
       "description": "Kale, Y. (2014): Measuring Better: Rebasing / Re-benchmarking of Nigeria's Gross Domestic Product. Presentation of the National Bureau of Statistics, Abuja, 6 April 2014. The base year moves from 1990 to 2010; the nominal GDP of 2013 (forecast) rises from 42'396'765.71 to 80'222'128.32 million naira, a change of 89.22 percent between the old and the new series; table 1 of the presentation lists the rebasing of other countries, e.g. Ghana 1993 to 2006 with 62.8 percent.",
-      "url": "https://nigerianstat.gov.ng/download/201"
+      "url": "https://nigerianstat.gov.ng/download/201",
+      "translations": {
+        "de": {
+          "name": "NBS (2014) Rebasing of Nigeria's GDP",
+          "description": "Kale, Y. (2014): Measuring Better: Rebasing / Re-benchmarking of Nigeria's Gross Domestic Product. Präsentation des National Bureau of Statistics, Abuja, 6. April 2014. Das Basisjahr wechselt von 1990 auf 2010; das nominale BIP von 2013 (Prognose) steigt von 42.396.765,71 auf 80.222.128,32 Millionen Naira, eine Veränderung von 89,22 Prozent zwischen der alten und der neuen Reihe; Tabelle 1 der Präsentation listet die Umstellung des Basisjahrs anderer Länder auf, z. B. Ghana 1993 auf 2006 mit 62,8 Prozent."
+        },
+        "it": {
+          "name": "NBS (2014) Rebasing of Nigeria's GDP",
+          "description": "Kale, Y. (2014): Measuring Better: Rebasing / Re-benchmarking of Nigeria's Gross Domestic Product. Presentazione del National Bureau of Statistics, Abuja, 6 aprile 2014. L'anno base passa dal 1990 al 2010; il PIL nominale del 2013 (previsione) sale da 42.396.765,71 a 80.222.128,32 milioni di naira, una variazione dell'89,22 per cento tra la vecchia e la nuova serie; la tabella 1 della presentazione elenca il cambio dell'anno base di altri paesi, ad es. il Ghana dal 1993 al 2006 con il 62,8 per cento."
+        },
+        "fr": {
+          "name": "NBS (2014) Rebasing of Nigeria's GDP",
+          "description": "Kale, Y. (2014): Measuring Better: Rebasing / Re-benchmarking of Nigeria's Gross Domestic Product. Présentation du National Bureau of Statistics, Abuja, 6 avril 2014. L'année de base passe de 1990 à 2010 ; le PIB nominal de 2013 (prévision) passe de 42 396 765,71 à 80 222 128,32 millions de nairas, soit une variation de 89,22 pour cent entre l'ancienne et la nouvelle série ; le tableau 1 de la présentation énumère le changement d'année de base d'autres pays, p. ex. le Ghana de 1993 à 2006 avec 62,8 pour cent."
+        },
+        "es": {
+          "name": "NBS (2014) Rebasing of Nigeria's GDP",
+          "description": "Kale, Y. (2014): Measuring Better: Rebasing / Re-benchmarking of Nigeria's Gross Domestic Product. Presentación del National Bureau of Statistics, Abuja, 6 de abril de 2014. El año base pasa de 1990 a 2010; el PIB nominal de 2013 (previsión) sube de 42 396 765,71 a 80 222 128,32 millones de nairas, un cambio del 89,22 por ciento entre la serie antigua y la nueva; la tabla 1 de la presentación enumera el cambio de año base de otros países, p. ej. Ghana de 1993 a 2006 con el 62,8 por ciento."
+        },
+        "zh": {
+          "name": "NBS (2014) Rebasing of Nigeria's GDP",
+          "description": "Kale, Y. (2014): Measuring Better: Rebasing / Re-benchmarking of Nigeria's Gross Domestic Product. National Bureau of Statistics 的演示文稿，阿布贾，2014年4月6日。基年从1990年改为2010年；2013年（预测）名义国内生产总值从42,396,765.71百万奈拉升至80,222,128.32百万奈拉，新旧序列之间的变化为89.22%；该演示文稿的表1列出了其他国家的基年调整，例如加纳从1993年调整到2006年，变化为62.8%。"
+        },
+        "ar": {
+          "name": "NBS (2014) Rebasing of Nigeria's GDP",
+          "description": "Kale, Y. (2014): Measuring Better: Rebasing / Re-benchmarking of Nigeria's Gross Domestic Product. عرض تقديمي لـ National Bureau of Statistics، أبوجا، 6 أبريل 2014. تنتقل سنة الأساس من 1990 إلى 2010؛ ويرتفع الناتج المحلي الإجمالي الاسمي لعام 2013 (توقع) من 42,396,765.71 إلى 80,222,128.32 مليون نايرا، أي تغير بنسبة 89.22 في المئة بين السلسلة القديمة والجديدة؛ ويسرد الجدول 1 من العرض تغيير سنة الأساس في بلدان أخرى، مثل غانا من 1993 إلى 2006 بنسبة 62.8 في المئة."
+        }
+      }
     },
     {
       "name": "World Bank (2012) How do we manage revisions to GDP",
       "description": "Lee, S. S. (2012): How do we manage revisions to GDP? World Bank Data Blog, 24 May 2012. After the improvement of the national accounts by the Ghana Statistical Service in November 2010 the estimated level of the GDP of 2006 was revised upwards by some 60 percent.",
-      "url": "https://blogs.worldbank.org/en/opendata/how-do-we-manage-revisions-to-gdp"
+      "url": "https://blogs.worldbank.org/en/opendata/how-do-we-manage-revisions-to-gdp",
+      "translations": {
+        "de": {
+          "name": "World Bank (2012) How do we manage revisions to GDP",
+          "description": "Lee, S. S. (2012): How do we manage revisions to GDP? World Bank Data Blog, 24. Mai 2012. Nach der Verbesserung der volkswirtschaftlichen Gesamtrechnung durch den Ghana Statistical Service im November 2010 wurde das geschätzte Niveau des BIP von 2006 um rund 60 Prozent nach oben revidiert."
+        },
+        "it": {
+          "name": "World Bank (2012) How do we manage revisions to GDP",
+          "description": "Lee, S. S. (2012): How do we manage revisions to GDP? World Bank Data Blog, 24 maggio 2012. Dopo il miglioramento dei conti nazionali da parte del Ghana Statistical Service nel novembre 2010, il livello stimato del PIL del 2006 è stato rivisto al rialzo di circa il 60 per cento."
+        },
+        "fr": {
+          "name": "World Bank (2012) How do we manage revisions to GDP",
+          "description": "Lee, S. S. (2012): How do we manage revisions to GDP? World Bank Data Blog, 24 mai 2012. Après l'amélioration des comptes nationaux par le Ghana Statistical Service en novembre 2010, le niveau estimé du PIB de 2006 a été révisé à la hausse d'environ 60 pour cent."
+        },
+        "es": {
+          "name": "World Bank (2012) How do we manage revisions to GDP",
+          "description": "Lee, S. S. (2012): How do we manage revisions to GDP? World Bank Data Blog, 24 de mayo de 2012. Tras la mejora de las cuentas nacionales por el Ghana Statistical Service en noviembre de 2010, el nivel estimado del PIB de 2006 se revisó al alza en un 60 por ciento aproximadamente."
+        },
+        "zh": {
+          "name": "World Bank (2012) How do we manage revisions to GDP",
+          "description": "Lee, S. S. (2012): How do we manage revisions to GDP? World Bank Data Blog，2012年5月24日。Ghana Statistical Service 于2010年11月改进国民账户后，2006年国内生产总值的估计水平上调了约60%。"
+        },
+        "ar": {
+          "name": "World Bank (2012) How do we manage revisions to GDP",
+          "description": "Lee, S. S. (2012): How do we manage revisions to GDP? World Bank Data Blog، 24 مايو 2012. بعد تحسين الحسابات القومية من قِبل Ghana Statistical Service في نوفمبر 2010، رُوجع المستوى المقدَّر للناتج المحلي الإجمالي لعام 2006 صعودًا بنحو 60 في المئة."
+        }
+      }
     },
     {
       "name": "World Bank WDI Adjusted savings natural resources depletion",
       "description": "World Bank, World Development Indicators, indicator NY.ADJ.DRES.GN.ZS Adjusted savings: natural resources depletion (percent of GNI), the sum of the net forest depletion, the energy depletion and the mineral depletion, based on The Changing Wealth of Nations; retrieved via the API on 2026-10-08 (last updated 2026-07-13): 2021 world 1.52257977127271, United States 0.81519312438195, Nigeria 2.74097887116957, DR Congo 33.0940322255891 percent of GNI.",
-      "url": "https://data.worldbank.org/indicator/NY.ADJ.DRES.GN.ZS"
+      "url": "https://data.worldbank.org/indicator/NY.ADJ.DRES.GN.ZS",
+      "translations": {
+        "de": {
+          "name": "World Bank WDI Adjusted savings natural resources depletion",
+          "description": "Weltbank, World Development Indicators, Indikator NY.ADJ.DRES.GN.ZS Adjusted savings: natural resources depletion (percent of GNI), die Summe der Netto-Erschöpfung der Wälder, der Erschöpfung der Energieressourcen und der Erschöpfung der Mineralien, basierend auf The Changing Wealth of Nations; abgerufen über die API am 2026-10-08 (zuletzt aktualisiert am 2026-07-13): 2021 Welt 1,52257977127271, Vereinigte Staaten 0,81519312438195, Nigeria 2,74097887116957, DR Kongo 33,0940322255891 Prozent des BNE."
+        },
+        "it": {
+          "name": "World Bank WDI Adjusted savings natural resources depletion",
+          "description": "Banca mondiale, World Development Indicators, indicatore NY.ADJ.DRES.GN.ZS Adjusted savings: natural resources depletion (percent of GNI), la somma dell'esaurimento netto delle foreste, dell'esaurimento energetico e dell'esaurimento minerario, basata su The Changing Wealth of Nations; recuperato tramite l'API il 2026-10-08 (ultimo aggiornamento 2026-07-13): 2021 mondo 1,52257977127271, Stati Uniti 0,81519312438195, Nigeria 2,74097887116957, RD del Congo 33,0940322255891 per cento dell'RNL."
+        },
+        "fr": {
+          "name": "World Bank WDI Adjusted savings natural resources depletion",
+          "description": "Banque mondiale, World Development Indicators, indicateur NY.ADJ.DRES.GN.ZS Adjusted savings: natural resources depletion (percent of GNI), la somme de l'épuisement net des forêts, de l'épuisement énergétique et de l'épuisement minéral, sur la base de The Changing Wealth of Nations ; récupéré via l'API le 2026-10-08 (dernière mise à jour le 2026-07-13) : 2021 monde 1,52257977127271, États-Unis 0,81519312438195, Nigeria 2,74097887116957, RD Congo 33,0940322255891 pour cent du RNB."
+        },
+        "es": {
+          "name": "World Bank WDI Adjusted savings natural resources depletion",
+          "description": "Banco Mundial, World Development Indicators, indicador NY.ADJ.DRES.GN.ZS Adjusted savings: natural resources depletion (percent of GNI), la suma del agotamiento neto de los bosques, el agotamiento energético y el agotamiento de minerales, basado en The Changing Wealth of Nations; obtenido mediante la API el 2026-10-08 (última actualización 2026-07-13): 2021 mundo 1,52257977127271, Estados Unidos 0,81519312438195, Nigeria 2,74097887116957, RD del Congo 33,0940322255891 por ciento del INB."
+        },
+        "zh": {
+          "name": "World Bank WDI Adjusted savings natural resources depletion",
+          "description": "世界银行，World Development Indicators，指标 NY.ADJ.DRES.GN.ZS Adjusted savings: natural resources depletion (percent of GNI)，即森林净耗减、能源耗减和矿产耗减之和，基于 The Changing Wealth of Nations；于2026-10-08通过 API 获取（最后更新于2026-07-13）：2021年 世界 1.52257977127271、美国 0.81519312438195、尼日利亚 2.74097887116957、刚果民主共和国 33.0940322255891，单位为国民总收入的百分比。"
+        },
+        "ar": {
+          "name": "World Bank WDI Adjusted savings natural resources depletion",
+          "description": "البنك الدولي، World Development Indicators، المؤشر NY.ADJ.DRES.GN.ZS Adjusted savings: natural resources depletion (percent of GNI)، وهو مجموع صافي استنزاف الغابات واستنزاف الطاقة واستنزاف المعادن، استنادًا إلى The Changing Wealth of Nations؛ استُرجع عبر واجهة API في 2026-10-08 (آخر تحديث 2026-07-13): 2021 العالم 1.52257977127271، الولايات المتحدة 0.81519312438195، نيجيريا 2.74097887116957، الكونغو الديمقراطية 33.0940322255891 في المئة من الدخل القومي الإجمالي."
+        }
+      }
     },
     {
       "name": "World Bank (2021) The Changing Wealth of Nations 2021",
       "description": "World Bank (2021): The Changing Wealth of Nations 2021: Managing Assets for the Future, wealth accounts of 146 countries 1995-2018; press release of 27 October 2021: the low- and middle-income countries saw their forest wealth per capita decline 8 percent from 1995 to 2018, and the value of the global marine fish stocks collapsed by 83 percent due to poor management and overfishing; over one third of the low-income countries saw a declining wealth per capita.",
       "doi": "10.1596/978-1-4648-1590-4",
-      "url": "https://www.worldbank.org/en/news/press-release/2021/10/27/global-wealth-has-grown-but-at-the-expense-of-future-prosperity-world-bank"
+      "url": "https://www.worldbank.org/en/news/press-release/2021/10/27/global-wealth-has-grown-but-at-the-expense-of-future-prosperity-world-bank",
+      "translations": {
+        "de": {
+          "name": "World Bank (2021) The Changing Wealth of Nations 2021",
+          "description": "World Bank (2021): The Changing Wealth of Nations 2021: Managing Assets for the Future, Vermögensrechnungen von 146 Ländern 1995-2018; Pressemitteilung vom 27. Oktober 2021: In den Ländern mit niedrigem und mittlerem Einkommen ging das Waldvermögen pro Kopf von 1995 bis 2018 um 8 Prozent zurück, und der Wert der globalen Meeresfischbestände brach aufgrund schlechter Bewirtschaftung und Überfischung um 83 Prozent ein; in über einem Drittel der Länder mit niedrigem Einkommen sank das Vermögen pro Kopf."
+        },
+        "it": {
+          "name": "World Bank (2021) The Changing Wealth of Nations 2021",
+          "description": "World Bank (2021): The Changing Wealth of Nations 2021: Managing Assets for the Future, conti della ricchezza di 146 paesi 1995-2018; comunicato stampa del 27 ottobre 2021: nei paesi a basso e medio reddito la ricchezza forestale pro capite è diminuita dell'8 per cento dal 1995 al 2018, e il valore degli stock ittici marini mondiali è crollato dell'83 per cento a causa della cattiva gestione e della pesca eccessiva; oltre un terzo dei paesi a basso reddito ha registrato un calo della ricchezza pro capite."
+        },
+        "fr": {
+          "name": "World Bank (2021) The Changing Wealth of Nations 2021",
+          "description": "World Bank (2021): The Changing Wealth of Nations 2021: Managing Assets for the Future, comptes de la richesse de 146 pays 1995-2018 ; communiqué de presse du 27 octobre 2021 : dans les pays à revenu faible et intermédiaire, la richesse forestière par habitant a diminué de 8 pour cent de 1995 à 2018, et la valeur des stocks mondiaux de poissons marins s'est effondrée de 83 pour cent en raison d'une mauvaise gestion et de la surpêche ; plus d'un tiers des pays à faible revenu ont vu leur richesse par habitant diminuer."
+        },
+        "es": {
+          "name": "World Bank (2021) The Changing Wealth of Nations 2021",
+          "description": "World Bank (2021): The Changing Wealth of Nations 2021: Managing Assets for the Future, cuentas de riqueza de 146 países 1995-2018; comunicado de prensa del 27 de octubre de 2021: en los países de ingreso bajo y mediano la riqueza forestal per cápita disminuyó un 8 por ciento de 1995 a 2018, y el valor de las poblaciones mundiales de peces marinos se desplomó un 83 por ciento debido a la mala gestión y la sobrepesca; más de un tercio de los países de ingreso bajo registraron una disminución de la riqueza per cápita."
+        },
+        "zh": {
+          "name": "World Bank (2021) The Changing Wealth of Nations 2021",
+          "description": "World Bank (2021): The Changing Wealth of Nations 2021: Managing Assets for the Future，146个国家1995-2018年的财富账户；2021年10月27日新闻稿：1995年至2018年，低收入和中等收入国家的人均森林财富下降了8%，由于管理不善和过度捕捞，全球海洋鱼类种群的价值暴跌了83%；超过三分之一的低收入国家人均财富下降。"
+        },
+        "ar": {
+          "name": "World Bank (2021) The Changing Wealth of Nations 2021",
+          "description": "World Bank (2021): The Changing Wealth of Nations 2021: Managing Assets for the Future، حسابات الثروة لـ 146 بلدًا 1995-2018؛ بيان صحفي بتاريخ 27 أكتوبر 2021: شهدت البلدان المنخفضة والمتوسطة الدخل انخفاض نصيب الفرد من ثروتها الحرجية بنسبة 8 في المئة من 1995 إلى 2018، وانهارت قيمة الأرصدة السمكية البحرية العالمية بنسبة 83 في المئة بسبب سوء الإدارة والصيد الجائر؛ وشهد أكثر من ثلث البلدان المنخفضة الدخل تراجعًا في نصيب الفرد من الثروة."
+        }
+      }
     },
     {
       "name": "Muller, Mendelsohn & Nordhaus (2011)",
       "description": "Muller, N. Z., Mendelsohn, R., Nordhaus, W. (2011): Environmental Accounting for Pollution in the United States Economy. American Economic Review 101(5), 1649-1675. The gross external damages of the air pollution exceed the value added for solid waste combustion, sewage treatment, stone quarrying, marinas and oil and coal-fired power plants; the damages of the coal-fired electric generation range from 0.8 to 5.6 times its value added; executive summary of the authors: the agriculture has a ratio of the gross external damages to the value added of 38 percent and is responsible for USD 32 billion of damages.",
-      "doi": "10.1257/aer.101.5.1649"
+      "doi": "10.1257/aer.101.5.1649",
+      "translations": {
+        "de": {
+          "name": "Muller, Mendelsohn & Nordhaus (2011)",
+          "description": "Muller, N. Z., Mendelsohn, R., Nordhaus, W. (2011): Environmental Accounting for Pollution in the United States Economy. American Economic Review 101(5), 1649-1675. Die externen Bruttoschäden der Luftverschmutzung übersteigen die Wertschöpfung bei der Verbrennung fester Abfälle, der Abwasserbehandlung, dem Abbau von Naturstein, den Jachthäfen sowie den Öl- und Kohlekraftwerken; die Schäden der Stromerzeugung aus Kohle betragen das 0,8- bis 5,6-Fache ihrer Wertschöpfung; Zusammenfassung der Autoren: Die Landwirtschaft hat ein Verhältnis der externen Bruttoschäden zur Wertschöpfung von 38 Prozent und ist für Schäden von 32 Milliarden USD verantwortlich."
+        },
+        "it": {
+          "name": "Muller, Mendelsohn & Nordhaus (2011)",
+          "description": "Muller, N. Z., Mendelsohn, R., Nordhaus, W. (2011): Environmental Accounting for Pollution in the United States Economy. American Economic Review 101(5), 1649-1675. I danni esterni lordi dell'inquinamento atmosferico superano il valore aggiunto per la combustione dei rifiuti solidi, il trattamento delle acque reflue, l'estrazione di pietra, i porti turistici e le centrali elettriche a petrolio e a carbone; i danni della generazione elettrica a carbone vanno da 0,8 a 5,6 volte il suo valore aggiunto; sintesi degli autori: l'agricoltura ha un rapporto tra i danni esterni lordi e il valore aggiunto del 38 per cento ed è responsabile di 32 miliardi di USD di danni."
+        },
+        "fr": {
+          "name": "Muller, Mendelsohn & Nordhaus (2011)",
+          "description": "Muller, N. Z., Mendelsohn, R., Nordhaus, W. (2011): Environmental Accounting for Pollution in the United States Economy. American Economic Review 101(5), 1649-1675. Les dommages externes bruts de la pollution de l'air dépassent la valeur ajoutée pour la combustion des déchets solides, le traitement des eaux usées, l'extraction de pierre, les marinas et les centrales électriques au fioul et au charbon ; les dommages de la production d'électricité au charbon vont de 0,8 à 5,6 fois sa valeur ajoutée ; résumé des auteurs : l'agriculture présente un ratio des dommages externes bruts à la valeur ajoutée de 38 pour cent et est responsable de 32 milliards USD de dommages."
+        },
+        "es": {
+          "name": "Muller, Mendelsohn & Nordhaus (2011)",
+          "description": "Muller, N. Z., Mendelsohn, R., Nordhaus, W. (2011): Environmental Accounting for Pollution in the United States Economy. American Economic Review 101(5), 1649-1675. Los daños externos brutos de la contaminación del aire superan el valor añadido en la combustión de residuos sólidos, el tratamiento de aguas residuales, la extracción de piedra, los puertos deportivos y las centrales eléctricas de petróleo y de carbón; los daños de la generación eléctrica con carbón van de 0,8 a 5,6 veces su valor añadido; resumen ejecutivo de los autores: la agricultura tiene una relación entre los daños externos brutos y el valor añadido del 38 por ciento y es responsable de 32 mil millones de USD en daños."
+        },
+        "zh": {
+          "name": "Muller, Mendelsohn & Nordhaus (2011)",
+          "description": "Muller, N. Z., Mendelsohn, R., Nordhaus, W. (2011): Environmental Accounting for Pollution in the United States Economy. American Economic Review 101(5), 1649-1675. 在固体废物燃烧、污水处理、采石、游艇码头以及燃油和燃煤发电厂中，空气污染造成的外部总损害超过了增加值；燃煤发电的损害是其增加值的0.8至5.6倍；作者的执行摘要：农业的外部总损害与增加值之比为38%，造成了320亿美元的损害。"
+        },
+        "ar": {
+          "name": "Muller, Mendelsohn & Nordhaus (2011)",
+          "description": "Muller, N. Z., Mendelsohn, R., Nordhaus, W. (2011): Environmental Accounting for Pollution in the United States Economy. American Economic Review 101(5), 1649-1675. تتجاوز الأضرار الخارجية الإجمالية لتلوث الهواء القيمة المضافة في حرق النفايات الصلبة ومعالجة مياه الصرف الصحي واستخراج الحجارة ومراسي القوارب ومحطات توليد الكهرباء العاملة بالنفط والفحم؛ وتتراوح أضرار توليد الكهرباء بالفحم بين 0.8 و5.6 أضعاف قيمتها المضافة؛ الملخص التنفيذي للمؤلفين: تبلغ نسبة الأضرار الخارجية الإجمالية إلى القيمة المضافة في الزراعة 38 في المئة، وهي مسؤولة عن أضرار بقيمة 32 مليار دولار أمريكي."
+        }
+      }
     },
     {
       "name": "Brynjolfsson, Collis & Eggers (2019)",
       "description": "Brynjolfsson, E., Collis, A., Eggers, F. (2019): Using massive online choice experiments to measure changes in well-being. PNAS 116, 7250-7255. About 80'000 online choices; as stated in the MIT Sloan press release of 26 March 2019 the median user would require USD 17'530 to forgo search engines for a year, USD 8'414 to lose access to email and USD 3'648 to go without digital maps for a year.",
       "doi": "10.1073/pnas.1815663116",
-      "url": "https://mitsloan.mit.edu/press/calculating-economic-well-being-information-age-a-new-study-researchers-mit-sloan-measures-value-digital-goods-and-services-create"
+      "url": "https://mitsloan.mit.edu/press/calculating-economic-well-being-information-age-a-new-study-researchers-mit-sloan-measures-value-digital-goods-and-services-create",
+      "translations": {
+        "de": {
+          "name": "Brynjolfsson, Collis & Eggers (2019)",
+          "description": "Brynjolfsson, E., Collis, A., Eggers, F. (2019): Using massive online choice experiments to measure changes in well-being. PNAS 116, 7250-7255. Rund 80.000 Online-Entscheidungen; gemäß der Pressemitteilung von MIT Sloan vom 26. März 2019 würde der mediane Nutzer 17.530 USD verlangen, um ein Jahr lang auf Suchmaschinen zu verzichten, 8.414 USD, um den Zugang zu E-Mail zu verlieren, und 3.648 USD, um ein Jahr lang ohne digitale Karten auszukommen."
+        },
+        "it": {
+          "name": "Brynjolfsson, Collis & Eggers (2019)",
+          "description": "Brynjolfsson, E., Collis, A., Eggers, F. (2019): Using massive online choice experiments to measure changes in well-being. PNAS 116, 7250-7255. Circa 80.000 scelte online; secondo il comunicato stampa del MIT Sloan del 26 marzo 2019, l'utente mediano chiederebbe 17.530 USD per rinunciare ai motori di ricerca per un anno, 8.414 USD per perdere l'accesso all'e-mail e 3.648 USD per fare a meno delle mappe digitali per un anno."
+        },
+        "fr": {
+          "name": "Brynjolfsson, Collis & Eggers (2019)",
+          "description": "Brynjolfsson, E., Collis, A., Eggers, F. (2019): Using massive online choice experiments to measure changes in well-being. PNAS 116, 7250-7255. Environ 80 000 choix en ligne ; selon le communiqué de presse du MIT Sloan du 26 mars 2019, l'utilisateur médian exigerait 17 530 USD pour renoncer aux moteurs de recherche pendant un an, 8 414 USD pour perdre l'accès au courriel et 3 648 USD pour se passer des cartes numériques pendant un an."
+        },
+        "es": {
+          "name": "Brynjolfsson, Collis & Eggers (2019)",
+          "description": "Brynjolfsson, E., Collis, A., Eggers, F. (2019): Using massive online choice experiments to measure changes in well-being. PNAS 116, 7250-7255. Unas 80 000 elecciones en línea; según el comunicado de prensa del MIT Sloan del 26 de marzo de 2019, el usuario mediano exigiría 17 530 USD para renunciar a los motores de búsqueda durante un año, 8 414 USD para perder el acceso al correo electrónico y 3 648 USD para prescindir de los mapas digitales durante un año."
+        },
+        "zh": {
+          "name": "Brynjolfsson, Collis & Eggers (2019)",
+          "description": "Brynjolfsson, E., Collis, A., Eggers, F. (2019): Using massive online choice experiments to measure changes in well-being. PNAS 116, 7250-7255. 约80,000次在线选择；据 MIT Sloan 2019年3月26日的新闻稿，中位用户需要17,530美元才愿意一年不用搜索引擎，需要8,414美元才愿意失去电子邮件的使用权限，需要3,648美元才愿意一年不用数字地图。"
+        },
+        "ar": {
+          "name": "Brynjolfsson, Collis & Eggers (2019)",
+          "description": "Brynjolfsson, E., Collis, A., Eggers, F. (2019): Using massive online choice experiments to measure changes in well-being. PNAS 116, 7250-7255. نحو 80,000 خيار عبر الإنترنت؛ ووفقًا للبيان الصحفي لـ MIT Sloan بتاريخ 26 مارس 2019، يطلب المستخدم الوسيط 17,530 دولارًا أمريكيًا للتخلي عن محركات البحث لمدة عام، و8,414 دولارًا أمريكيًا لفقدان الوصول إلى البريد الإلكتروني، و3,648 دولارًا أمريكيًا للاستغناء عن الخرائط الرقمية لمدة عام."
+        }
+      }
     },
     {
       "name": "Kubiszewski et al. (2013)",
       "description": "Kubiszewski, I., Costanza, R., Franco, C., Lawn, P., Talberth, J., Jackson, T., Aylmer, C. (2013): Beyond GDP: Measuring and achieving global genuine progress. Ecological Economics 93, 57-68. GPI estimates 1950-2003 for 17 countries with 53 percent of the global population and 59 percent of the global GDP: while the global GDP increased more than three-fold since 1950, the global GPI per capita peaked in 1978 and has decreased since; the GPI per capita does not increase beyond a GDP per capita of around USD 7000.",
-      "doi": "10.1016/j.ecolecon.2013.04.019"
+      "doi": "10.1016/j.ecolecon.2013.04.019",
+      "translations": {
+        "de": {
+          "name": "Kubiszewski et al. (2013)",
+          "description": "Kubiszewski, I., Costanza, R., Franco, C., Lawn, P., Talberth, J., Jackson, T., Aylmer, C. (2013): Beyond GDP: Measuring and achieving global genuine progress. Ecological Economics 93, 57-68. GPI-Schätzungen 1950-2003 für 17 Länder mit 53 Prozent der Weltbevölkerung und 59 Prozent des globalen BIP: Während sich das globale BIP seit 1950 mehr als verdreifacht hat, erreichte der globale GPI pro Kopf 1978 seinen Höchststand und ist seither gesunken; der GPI pro Kopf steigt oberhalb eines BIP pro Kopf von rund 7000 USD nicht mehr an."
+        },
+        "it": {
+          "name": "Kubiszewski et al. (2013)",
+          "description": "Kubiszewski, I., Costanza, R., Franco, C., Lawn, P., Talberth, J., Jackson, T., Aylmer, C. (2013): Beyond GDP: Measuring and achieving global genuine progress. Ecological Economics 93, 57-68. Stime del GPI 1950-2003 per 17 paesi con il 53 per cento della popolazione mondiale e il 59 per cento del PIL mondiale: mentre il PIL mondiale è più che triplicato dal 1950, il GPI pro capite mondiale ha raggiunto il picco nel 1978 e da allora è diminuito; il GPI pro capite non aumenta oltre un PIL pro capite di circa 7000 USD."
+        },
+        "fr": {
+          "name": "Kubiszewski et al. (2013)",
+          "description": "Kubiszewski, I., Costanza, R., Franco, C., Lawn, P., Talberth, J., Jackson, T., Aylmer, C. (2013): Beyond GDP: Measuring and achieving global genuine progress. Ecological Economics 93, 57-68. Estimations de l'IPV 1950-2003 pour 17 pays représentant 53 pour cent de la population mondiale et 59 pour cent du PIB mondial : alors que le PIB mondial a plus que triplé depuis 1950, l'IPV par habitant mondial a atteint son maximum en 1978 et diminue depuis ; l'IPV par habitant n'augmente plus au-delà d'un PIB par habitant d'environ 7000 USD."
+        },
+        "es": {
+          "name": "Kubiszewski et al. (2013)",
+          "description": "Kubiszewski, I., Costanza, R., Franco, C., Lawn, P., Talberth, J., Jackson, T., Aylmer, C. (2013): Beyond GDP: Measuring and achieving global genuine progress. Ecological Economics 93, 57-68. Estimaciones del IPG 1950-2003 para 17 países con el 53 por ciento de la población mundial y el 59 por ciento del PIB mundial: mientras el PIB mundial se ha más que triplicado desde 1950, el IPG per cápita mundial alcanzó su máximo en 1978 y ha disminuido desde entonces; el IPG per cápita no aumenta más allá de un PIB per cápita de unos 7000 USD."
+        },
+        "zh": {
+          "name": "Kubiszewski et al. (2013)",
+          "description": "Kubiszewski, I., Costanza, R., Franco, C., Lawn, P., Talberth, J., Jackson, T., Aylmer, C. (2013): Beyond GDP: Measuring and achieving global genuine progress. Ecological Economics 93, 57-68. 对占全球人口53%、占全球国内生产总值59%的17个国家1950-2003年真实发展指标的估算：自1950年以来全球国内生产总值增长到原来的三倍多，而全球人均真实发展指标在1978年达到峰值，此后一直下降；人均国内生产总值超过约7000美元后，人均真实发展指标不再增长。"
+        },
+        "ar": {
+          "name": "Kubiszewski et al. (2013)",
+          "description": "Kubiszewski, I., Costanza, R., Franco, C., Lawn, P., Talberth, J., Jackson, T., Aylmer, C. (2013): Beyond GDP: Measuring and achieving global genuine progress. Ecological Economics 93, 57-68. تقديرات مؤشر التقدم الحقيقي 1950-2003 لـ 17 بلدًا تضم 53 في المئة من سكان العالم و59 في المئة من الناتج المحلي الإجمالي العالمي: بينما زاد الناتج المحلي الإجمالي العالمي أكثر من ثلاثة أضعاف منذ 1950، بلغ مؤشر التقدم الحقيقي للفرد عالميًا ذروته في 1978 وانخفض منذ ذلك الحين؛ ولا يرتفع مؤشر التقدم الحقيقي للفرد بعد تجاوز نصيب الفرد من الناتج المحلي الإجمالي نحو 7000 دولار أمريكي."
+        }
+      }
     }
   ],
   "values": [

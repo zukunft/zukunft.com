@@ -178,6 +178,8 @@
 \-- group
     \-- row_mapper - section for function row_mapper not yet defined that it should be construct and map in /group/group
             .php
+    \-- row_mapper_sandbox_multi - section for function row_mapper_sandbox_multi not yet defined that it should be const
+            ruct and map in /group/group.php
     \-- has_description - section for function has_description not yet defined that it should be set and get in /group/g
             roup.php
     \-- phrase_list - section for function phrase_list is expected to be cast in /group/group.php
@@ -195,6 +197,17 @@
     \-- renamed - section for function renamed not yet defined that it should be set and get in /group/group.php
     \-- name_field - section for function name_field is expected to be sql fields in /group/group.php
     \-- grp - section for function grp not yet defined that it should be set and get in /group/group.php
+    \-- translation_fields - section for function translation_fields not yet defined that it should be translation in /g
+            roup/group.php
+    \-- set_translation - section for function set_translation is expected to be set and get in /group/group.php
+    \-- translation_from_row - section for function translation_from_row not yet defined that it should be translation i
+            n /group/group.php
+    \-- translation_db_fields - section for function translation_db_fields not yet defined that it should be translation
+             in /group/group.php
+    \-- translation_log_field - section for function translation_log_field not yet defined that it should be translation
+             in /group/group.php
+    \-- translation_log_text - section for function translation_log_text not yet defined that it should be translation i
+            n /group/group.php
     \-- set_saved - section for function set_saved is expected to be set and get in /group/group.php
     \-- can_be_ready - section for function can_be_ready is expected to be check in /group/group.php
     \-- delta - section for function delta is expected to be del in /group/group.php
@@ -1690,6 +1703,8 @@
             db/sql_db.php
     \-- drop_view - section for function drop_view not yet defined that it should be private supporting functions in /db
             /sql_db.php
+    \-- drop_functions - section for function drop_functions not yet defined that it should be private supporting functi
+            ons in /db/sql_db.php
     \-- reset_seq_all - section for function reset_seq_all not yet defined that it should be private supporting function
             s in /db/sql_db.php
     \-- reset_seq - section for function reset_seq not yet defined that it should be private supporting functions in /db
@@ -1835,6 +1850,8 @@
     \-- exe_delete - section for function exe_delete missing in /db/sql_par_list.php
     \-- sql_functions_missing - section for function sql_functions_missing not yet defined that it should be filter in /
             db/sql_par_list.php
+    \-- with_functions_created - section for function with_functions_created not yet defined that it should be filter in
+             /db/sql_par_list.php
     \-- order error - order of section  has difference at names should be before add_by_name
 \-- 
     \-- echo_timestamped - section for function echo_timestamped missing in /log_text/text_log_functions.php
@@ -1876,9 +1893,16 @@
     \-- log_fatal - section for function log_fatal is expected to be log in /log_text/text_log_functions.php
     \-- critical_error_html - section for function critical_error_html missing in /log_text/text_log_functions.php
     \-- admin_informed_text - section for function admin_informed_text missing in /log_text/text_log_functions.php
+    \-- sys_log_level_written - section for function sys_log_level_written missing in /log_text/text_log_functions.php
     \-- sys_log_insert_allowed - section for function sys_log_insert_allowed missing in /log_text/text_log_functions.php
     \-- sys_log_throttle_reset - section for function sys_log_throttle_reset missing in /log_text/text_log_functions.php
+    \-- log_text_note - section for function log_text_note is expected to be log in /log_text/text_log_functions.php
+    \-- log_setup_note - section for function log_setup_note is expected to be log in /log_text/text_log_functions.php
     \-- log_msg - section for function log_msg is expected to be log in /log_text/text_log_functions.php
+    \-- log_msg_repeated - section for function log_msg_repeated is expected to be log in /log_text/text_log_functions.p
+            hp
+    \-- log_caller_trace - section for function log_caller_trace is expected to be log in /log_text/text_log_functions.p
+            hp
 \-- sql_type_list
     \-- __construct - section for function __construct is expected to be construct and map in /db/sql_type_list.php
     \-- add - section for function add not yet defined that it should be modify in /db/sql_type_list.php
@@ -2483,6 +2507,8 @@
             ect_seq_id_user.php
     \-- clone_reset - section for function clone_reset not yet defined that it should be construct and map in /helper/db
             _object_seq_id_user.php
+    \-- row_user_is_owner - section for function row_user_is_owner not yet defined that it should be construct and map i
+            n /helper/db_object_seq_id_user.php
     \-- row_mapper - section for function row_mapper not yet defined that it should be construct and map in /helper/db_o
             bject_seq_id_user.php
     \-- delta - section for function delta is expected to be del in /helper/db_object_seq_id_user.php
@@ -3342,6 +3368,8 @@
     \-- order error - order of section load has difference at load_sql_by_ids should be before load
 \-- sandbox
     \-- is_translation - section for function is_translation is expected to be info in /sandbox/sandbox.php
+    \-- row_user_is_owner - section for function row_user_is_owner not yet defined that it should be construct and map i
+            n /sandbox/sandbox.php
     \-- row_mapper_usr - section for function row_mapper_usr not yet defined that it should be construct and map in /san
             dbox/sandbox.php
     \-- row_mapper_std - section for function row_mapper_std not yet defined that it should be construct and map in /san
@@ -3460,6 +3488,8 @@
     \-- load_sql_translations - section for function load_sql_translations is expected to be load sql in /sandbox/sandbo
             x.php
     \-- save_translations - section for function save_translations is expected to be save in /sandbox/sandbox.php
+    \-- is_other_object_with_name - section for function is_other_object_with_name is expected to be info in /sandbox/sa
+            ndbox.php
     \-- translated_name_check_objects - section for function translated_name_check_objects not yet defined that it shoul
             d be translation in /sandbox/sandbox.php
     \-- verb_of_translated_name - section for function verb_of_translated_name not yet defined that it should be transla
@@ -3737,6 +3767,8 @@
     \-- update - section for function update not yet defined that it should be save in /sandbox/sandbox_list_named.php
     \-- delete - section for function delete is expected to be del in /sandbox/sandbox_list_named.php
     \-- sql_insert - section for function sql_insert is expected to be sql write in /sandbox/sandbox_list_named.php
+    \-- sql_insert_in_order - section for function sql_insert_in_order not yet defined that it should be save in /sandbo
+            x/sandbox_list_named.php
     \-- sql_update - section for function sql_update not yet defined that it should be save in /sandbox/sandbox_list_nam
             ed.php
     \-- sql_update_call_with_par - section for function sql_update_call_with_par not yet defined that it should be save 
@@ -3845,6 +3877,25 @@
             elds in /sandbox/sandbox_multi.php
     \-- sql_delete - section for function sql_delete not yet defined that it should be save helper - save fields in /san
             dbox/sandbox_multi.php
+    \-- is_translation - section for function is_translation is expected to be info in /sandbox/sandbox_multi.php
+    \-- translation_fields - section for function translation_fields not yet defined that it should be translation in /s
+            andbox/sandbox_multi.php
+    \-- is_translatable - section for function is_translatable is expected to be info in /sandbox/sandbox_multi.php
+    \-- load_sql_translations - section for function load_sql_translations is expected to be load sql in /sandbox/sandbo
+            x_multi.php
+    \-- save_translations - section for function save_translations is expected to be save in /sandbox/sandbox_multi.php
+    \-- translation_object - section for function translation_object not yet defined that it should be translation in /s
+            andbox/sandbox_multi.php
+    \-- set_translation - section for function set_translation is expected to be set and get in /sandbox/sandbox_multi.p
+            hp
+    \-- translation_from_row - section for function translation_from_row not yet defined that it should be translation i
+            n /sandbox/sandbox_multi.php
+    \-- translation_db_fields - section for function translation_db_fields not yet defined that it should be translation
+             in /sandbox/sandbox_multi.php
+    \-- translation_log_field - section for function translation_log_field not yet defined that it should be translation
+             in /sandbox/sandbox_multi.php
+    \-- translation_log_text - section for function translation_log_text not yet defined that it should be translation i
+            n /sandbox/sandbox_multi.php
     \-- name_field - section for function name_field is expected to be sql fields in /sandbox/sandbox_multi.php
     \-- save_set_log_id - section for function save_set_log_id is expected to be save in /sandbox/sandbox_multi.php
     \-- is_id_updated - section for function is_id_updated is expected to be info in /sandbox/sandbox_multi.php
@@ -3875,6 +3926,8 @@
     \-- id_fvt_lst - section for function id_fvt_lst not yet defined that it should be delete in /sandbox/sandbox_multi.
             php
     \-- no_diff - section for function no_diff not yet defined that it should be delete in /sandbox/sandbox_multi.php
+    \-- diff_fields - section for function diff_fields not yet defined that it should be delete in /sandbox/sandbox_mult
+            i.php
     \-- no_non_id_diff - section for function no_non_id_diff not yet defined that it should be delete in /sandbox/sandbo
             x_multi.php
     \-- sql_insert_switch - section for function sql_insert_switch not yet defined that it should be sql write fields in
@@ -3993,6 +4046,17 @@
             _related.php
     \-- other_overwrites - section for function other_overwrites not yet defined that it should be api in /sandbox/sandb
             ox_related.php
+\-- sandbox_translation
+    \-- import - section for function import not yet defined that it should be im- and export in /sandbox/sandbox_transl
+            ation.php
+    \-- export_list - section for function export_list not yet defined that it should be im- and export in /sandbox/sand
+            box_translation.php
+    \-- load_sql - section for function load_sql is expected to be load sql in /sandbox/sandbox_translation.php
+    \-- owner_id_loaded - section for function owner_id_loaded not yet defined that it should be load in /sandbox/sandbo
+            x_translation.php
+    \-- move - section for function move is expected to be modify in /sandbox/sandbox_translation.php
+    \-- translation_object - section for function translation_object not yet defined that it should be object in /sandbo
+            x/sandbox_translation.php
 \-- sandbox_typed
     \-- type_id - section for function type_id not yet defined that it should be set and get in /sandbox/sandbox_typed.p
             hp
@@ -4206,6 +4270,7 @@
     \-- load_sql - section for function load_sql is expected to be load sql in /system/sys_log.php
     \-- id_field - section for function id_field not yet defined that it should be load in /system/sys_log.php
     \-- insert - section for function insert not yet defined that it should be save in /system/sys_log.php
+    \-- status_text - section for function status_text not yet defined that it should be save in /system/sys_log.php
     \-- order error - order of section set and get has difference at get_user should be before set_user_id,
             order of section load has difference at load_sql_by_id should be before load_by_id
 \-- sys_log_list
@@ -4225,7 +4290,23 @@
             em_time.php
     \-- insert - section for function insert not yet defined that it should be save in /system/system_time.php
 \-- system_time_list
+    \-- status_step - section for function status_step not yet defined that it should be interface in /system/system_tim
+            e_list.php
+    \-- start_read - section for function start_read not yet defined that it should be interface in /system/system_time_
+            list.php
+    \-- end_read - section for function end_read not yet defined that it should be interface in /system/system_time_list
+            .php
+    \-- progress - section for function progress not yet defined that it should be interface in /system/system_time_list
+            .php
+    \-- progress_rows - section for function progress_rows not yet defined that it should be interface in /system/system
+            _time_list.php
+    \-- end_rows - section for function end_rows not yet defined that it should be interface in /system/system_time_list
+            .php
+    \-- has_listener - section for function has_listener not yet defined that it should be interface in /system/system_t
+            ime_list.php
     \-- switch - section for function switch not yet defined that it should be interface in /system/system_time_list.php
+    \-- switch_write - section for function switch_write not yet defined that it should be interface in /system/system_t
+            ime_list.php
     \-- current - section for function current not yet defined that it should be interface in /system/system_time_list.p
             hp
     \-- report - section for function report not yet defined that it should be interface in /system/system_time_list.php
@@ -4894,8 +4975,8 @@
         \-- json_key_scan - report each key that is used twice in one object of a json text,
                  so that the text is not imported
     \-- major_languages
-        \-- language_list - the major languages for the footer of the static start page: every language but a regional v
-                ariant e.g. en_us
+        \-- language_list - the major languages for the footer of the static start page: the languages of the language m
+                enu
     \-- has_table_ids
         \-- change_field_list - @return bool true if each change field names its table,
                  which the table of a change log row is taken from
@@ -4963,13 +5044,27 @@
         \--  - build the html shown to the user for a critical internal error with the (possibly request
     \-- admin_informed_text
         \--  - @return string the line below a critical error that tells the user that the admin is informed,
+    \-- sys_log_level_written
+        \--  - true if a message of the given level is written to the system log,
+                 which is above a warning (text_log::LOG_LEVEL);
     \-- sys_log_insert_allowed
         \--  - cross-request throttle for the sys_log inserts: allow at most text_log::INSERT_LIMIT inserts
     \-- sys_log_throttle_reset
         \--  - start a new time window of the sys_log throttle, because a new sys_log table holds no entry,
                  so the inserts counted
+    \-- log_text_note
+        \--  - add a line for the admin to the text error log,
+                 for a problem that cannot go to the sys_log e.g. of its throttle;
+    \-- log_setup_note
+        \--  - keep a log entry of the database setup in the text error log,
+                 because the sys_log can take it only after the
     \-- log_msg
         \--  - write a log message to the database and return the message that should be shown to the user,
+    \-- log_msg_repeated
+        \--  - remember the message of a user, so that log_msg tries to write it only once per request
+    \-- log_caller_trace
+        \--  - the trace without the calls within the log functions,
+                 so that its first frame is the code that has written
     \-- is_a_names
         \-- ref_link_conceptnet - @param string $name the name of the new word e.g. "Hamburg"
     \-- concept_key
@@ -5040,6 +5135,7 @@
                 e log
         \-- change_value_time - create the common part of an SQL statement to retrieve the parameters of the value chang
                 e log
+        \-- sandbox_translation - create the sql statement to load the translations of the object of all users,
     \-- load_obj_by_id
         \-- element - get the related object (term?) from the database
     \-- load_sql_by_id
@@ -5213,6 +5309,10 @@
                 y parameters
     \-- load_user_changes
         \-- sandbox_list - load the changes that the given user has done compared to the standard
+    \-- load_rows
+        \-- sandbox_translation - the translations of all users of the object as they are in the database
+    \-- owner_id_loaded
+        \-- sandbox_translation - @param sandbox|sandbox_multi $sbx the object whose owner is needed
     \-- api_json_array
         \-- sandbox_value_list - the api message of the list with the phrases of all entries loaded upfront with one que
                 ry,
@@ -5294,6 +5394,11 @@
         \-- type_list - return a user-specific type name based on the database row id
     \-- code_id
         \-- type_list - return a user-specific type name based on the database row id
+    \-- import
+        \-- sandbox_translation - set the translations of the object from the json of an import
+    \-- export_list
+        \-- sandbox_translation - the translations of the export: from the database per language the row that the user s
+                ees, because the
 \-- modify
     \-- add_by_key
         \-- component_link_list - add a view component link to the list without saving it to the database
@@ -5462,6 +5567,8 @@
         \-- change - create an array for the api json message
     \-- first_msg
         \-- change_log_list - @return string with the first change description of this list
+    \-- is_translatable
+        \-- sandbox_translation - @param sandbox|sandbox_multi $sbx the object that is checked
     \-- id_lst
         \-- sandbox_value_list - @return array with the sorted value ids
     \-- term_lst_of_names
@@ -5473,6 +5580,8 @@
         \-- component_link_list - simple but slow function to add of update all list items in the database
         \-- ref_list - store all references from this list in the database using grouped calls of predefined sql functio
                 ns
+        \-- sandbox_translation - save the translations of the object e.g. of the import: the owner writes the standard 
+                translation,
         \-- ip_range - update an ip range in the database or update the existing
         \-- ip_range_list - store all ip ranges from this list in the database using grouped calls of predefined sql fun
                 ctions
@@ -6659,8 +6768,8 @@
     \-- verb_by_id
         \-- system_object - get a preloaded verb by its database id e.g. the verb that an api request names by id
     \-- no_source_id
-        \-- system_object - the id of the source "my estimates" of a value without external source,
-                 which a user value row
+        \-- system_object - TODO Prio 1 use the user of $msg if it is set and make sure that it is set by the calling fu
+                nktion if possible
     \-- set_no_source_id
         \-- system_object - set the id of the source "my estimates" e.g. for a unit test without database
     \-- system_user
@@ -6675,8 +6784,29 @@
                 s a fresh, warm entry
         \-- job_db_cleanup implements job_exe - remove the completed jobs whose end time is older than the retention per
                 iod
+    \-- status_step
+        \-- system_time_list - @param string $step the category counted now e.g. "db_read"
+    \-- start_read
+        \-- system_time_list - name the data of a read in the status line until end_read,
+                 so that the user sees which data a slow read loads,
+    \-- end_read
+        \-- system_time_list - the data of the read is not named by the steps after it
+    \-- progress
+        \-- system_time_list - name the step that runs again without a switch,
+                 so that the listener can send its due status line also while
+    \-- progress_rows
+        \-- system_time_list - name the position of a long php loop in the status line until end_rows and name the step 
+                again, so that the
+    \-- end_rows
+        \-- system_time_list - the position of the loop is not named by the steps after it
+    \-- has_listener
+        \-- system_time_list - @return bool true if a listener waits for the steps e.g. for the status lines of a slow a
+                pi call
     \-- switch
         \-- system_time_list - start the timing of a section within the current section or, without a type, end the
+    \-- switch_write
+        \-- system_time_list - start counting a database write with its own sql name,
+                 because only the creation of a select names its sql
     \-- current
         \-- system_time_list - @return string the category that is counted now or an empty string if none is counted
     \-- report
@@ -6881,6 +7011,13 @@
 \-- preloaded
     \-- predicate_name
         \-- sandbox_predicated_link - dummy function that should be overwritten by the child object
+\-- owner
+    \-- move
+        \-- sandbox_translation - move the standard translations to the new owner: a language of the old owner that the 
+                new owner has not
+\-- object
+    \-- translation_object
+        \-- sandbox_translation - @param sandbox|sandbox_multi $sbx the object that is translated
 \-- object vars
     \-- __construct
         \-- user_service - set the user that has requested service process
@@ -7623,6 +7760,7 @@
     \-- kind_names - section for function kind_names missing in /component/execute/ui_list.php
     \-- value_input_fields - section for function value_input_fields missing in /component/execute/ui_list.php
     \-- input_fields - section for function input_fields missing in /component/execute/ui_list.php
+    \-- field_value_phrases - section for function field_value_phrases missing in /component/execute/ui_list.php
     \-- unit_name - section for function unit_name missing in /component/execute/ui_list.php
     \-- formula_notes - section for function formula_notes missing in /component/execute/ui_list.php
     \-- assumption_fields - section for function assumption_fields missing in /component/execute/ui_list.php
@@ -7894,6 +8032,10 @@
     \-- url_to_html - section for function url_to_html not yet defined that it should be view in /frontend.php
     \-- send_loading_start - section for function send_loading_start not yet defined that it should be view in /frontend
             .php
+    \-- start_cache - section for function start_cache not yet defined that it should be view in /frontend.php
+    \-- send_loading_theme - section for function send_loading_theme not yet defined that it should be view in /frontend
+            .php
+    \-- theme_update - section for function theme_update not yet defined that it should be view in /frontend.php
     \-- send_report_start - section for function send_report_start not yet defined that it should be view in /frontend.p
             hp
     \-- report_end_html - section for function report_end_html not yet defined that it should be view in /frontend.php
@@ -8088,6 +8230,8 @@
             _object.php
     \-- html_step - section for function html_step not yet defined that it should be set and get in /helper/data_object.
             php
+    \-- build_step_due - section for function build_step_due not yet defined that it should be set and get in /helper/da
+            ta_object.php
     \-- add_id_to_views - section for function add_id_to_views not yet defined that it should be fill in /helper/data_ob
             ject.php
     \-- add_components_to_views - section for function add_components_to_views not yet defined that it should be fill in
@@ -8491,11 +8635,17 @@
 \-- pinned_pages
     \-- update - section for function update not yet defined that it should be update in /html/pinned_pages.php
     \-- urls - section for function urls not yet defined that it should be update in /html/pinned_pages.php
+    \-- url_in_own_language - section for function url_in_own_language not yet defined that it should be update in /html
+            /pinned_pages.php
+    \-- own_language - section for function own_language not yet defined that it should be update in /html/pinned_pages.
+            php
     \-- pinned_url - section for function pinned_url not yet defined that it should be update in /html/pinned_pages.php
     \-- pages - section for function pages not yet defined that it should be update in /html/pinned_pages.php
     \-- outdated_pages - section for function outdated_pages not yet defined that it should be update in /html/pinned_pa
             ges.php
     \-- write - section for function write not yet defined that it should be update in /html/pinned_pages.php
+    \-- has_pinned_views - section for function has_pinned_views not yet defined that it should be config.yaml in /html/
+            pinned_pages.php
     \-- pinned_views - section for function pinned_views not yet defined that it should be config.yaml in /html/pinned_p
             ages.php
     \-- pinned_views_linked - section for function pinned_views_linked not yet defined that it should be config.yaml in 
@@ -8954,6 +9104,8 @@
             b_object.php
     \-- url_is_add_action - section for function url_is_add_action not yet defined that it should be construct and map i
             n /sandbox/db_object.php
+    \-- url_is_change_action - section for function url_is_change_action not yet defined that it should be construct and
+             map in /sandbox/db_object.php
     \-- to_url_array - section for function to_url_array not yet defined that it should be construct and map in /sandbox
             /db_object.php
     \-- sandbox_fld_order - section for function sandbox_fld_order not yet defined that it should be construct and map i
@@ -9282,6 +9434,12 @@
     \-- checksum - section for function checksum not yet defined that it should be api in /system/wikidata_import.php
     \-- html - section for function html not yet defined that it should be html in /system/wikidata_import.php
     \-- key_form - section for function key_form not yet defined that it should be html in /system/wikidata_import.php
+\-- language_list
+    \-- select_list_item - section for function select_list_item not yet defined that it should be selectors in /types/l
+            anguage_list.php
+    \-- start_page_links - section for function start_page_links not yet defined that it should be selectors in /types/l
+            anguage_list.php
+    \-- selector - section for function selector not yet defined that it should be selectors in /types/language_list.php
 \-- type_list
     \-- reset - section for function reset is expected to be construct and map in /types/type_list.php
     \-- set_from_json_array - section for function set_from_json_array is expected to be set and get in /types/type_list
@@ -9303,6 +9461,7 @@
     \-- name_link - section for function name_link not yet defined that it should be display in /types/type_list.php
     \-- sort_by_name - section for function sort_by_name not yet defined that it should be display in /types/type_list.p
             hp
+    \-- sort_by_id - section for function sort_by_id not yet defined that it should be display in /types/type_list.php
     \-- sort_by_impact - section for function sort_by_impact not yet defined that it should be display in /types/type_li
             st.php
     \-- default_id - section for function default_id not yet defined that it should be display in /types/type_list.php
@@ -10358,6 +10517,8 @@
     \-- html_step
         \-- data_object - time one step of the html creation of a component e.g. the check of the results of a table,
                  which is
+    \-- build_step_due
+        \-- data_object - @param float $now the microtime now
     \-- set_time
         \-- log - set the vars of this log html object bases on the api json array
     \-- time
@@ -10704,6 +10865,9 @@
         \-- ui_list - the values of the page phrase as number input fields, e.g. the inputs of a use case page: the
     \-- input_fields
         \-- ui_list - the input fields of a page (process_catch_fields.json): a phrase of the values of the page
+    \-- field_value_phrases
+        \-- ui_list - the field value phrases of a field phrase, found once for all values of the field,
+                 because each search scans
     \-- unit_name
         \-- ui_list - @param sandbox_value $val a value of the page
     \-- formula_notes
@@ -11052,7 +11216,6 @@
     \-- fill
         \-- phrase_data - fill the request cache of a page from one answer of the phraseData api, so that the page
     \-- 1
-        \-- language_list - 
         \-- view_link_type_list - @return int the database id of the default view link type
         \-- user_type_list - 
     \-- selector
@@ -11062,7 +11225,6 @@
         \-- formula_type_list - create the HTML code to select a formula type
         \-- job_type_list - create the HTML code to select a job type
         \-- language_form_list - create the HTML code to select a language form
-        \-- language_list - create the HTML code to select a language
         \-- phrase_type_list - create the HTML code to select a phrase type
         \-- position_type_list - create the HTML code to select a position type
         \-- protection - create the HTML code to select a protection type
@@ -11865,6 +12027,15 @@
         \-- frontend - create the HTML code based on the given url
     \-- send_loading_start
         \-- frontend - send the start of the page at once, because the creation of the page can take longer than
+    \-- start_cache
+        \-- frontend - create the cache of this request before the setup,
+                 so that a plain page can be started before the setup
+    \-- send_loading_theme
+        \-- frontend - send the colours and the font of the user,
+                 if the page has been started with others before the config was loaded
+    \-- theme_update
+        \-- frontend - @param string $sent the style with the colours and the font that the start of the page has been s
+                ent with
     \-- send_report_start
         \-- frontend - send the start of the frame in which the steps of the report are shown
     \-- report_end_html
@@ -12319,7 +12490,11 @@
                  remove the
     \-- urls
         \-- pinned_pages - the url of a pinned view is the same in every language,
-                 only its name and tooltip are translated
+                 only its name and tooltip are translated,
+    \-- url_in_own_language
+        \-- pinned_pages - @param string $url the url of the pinned view e.g. of pinned_url()
+    \-- own_language
+        \-- pinned_pages - @param array $pin the pinned view of config.yaml with its languages
     \-- pinned_url
         \-- pinned_pages - @param array $pin the url or the view name and the phrase name of a pinned view of config.yam
                 l
@@ -12333,6 +12508,8 @@
         \-- pinned_pages - write the pages and remove the outdated ones; a page that cannot be written is reported with 
                 its path, so that
 \-- config.yaml
+    \-- has_pinned_views
+        \-- pinned_pages - @param string $file the configuration with the part of the start page e.g. files::CONFIG_YAML
     \-- pinned_views
         \-- pinned_pages - @param string $lan the code id of the language of the start page e.g. "de"
     \-- pinned_views_linked
@@ -12461,6 +12638,14 @@
         \-- sandbox_list - to show the list name to the user in the most simple form (without any ids)
     \-- names
         \-- sandbox_list - @param ?int $limit the max number of ids to show
+\-- selectors
+    \-- select_list_item
+        \-- language_list - 
+    \-- start_page_links
+        \-- language_list - the list of the view "Language selection",
+                 which the world icon of the static start page opens
+    \-- selector
+        \-- language_list - create the HTML code to select a language
 \-- chart
     \-- svg
         \-- table_chart - the table as a chart of the given type

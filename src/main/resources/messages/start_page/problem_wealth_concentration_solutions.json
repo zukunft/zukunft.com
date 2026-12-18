@@ -103,7 +103,27 @@
       "name": "USD"
     },
     {
-      "name": "coordination"
+      "name": "coordination",
+      "translations": {
+        "de": {
+          "name": "Koordinierung"
+        },
+        "it": {
+          "name": "coordinamento"
+        },
+        "fr": {
+          "name": "coordination"
+        },
+        "es": {
+          "name": "coordinación"
+        },
+        "zh": {
+          "name": "协调"
+        },
+        "ar": {
+          "name": "تنسيق"
+        }
+      }
     },
     {
       "name": "international"
@@ -118,47 +138,305 @@
       "name": "information"
     },
     {
-      "name": "registry"
+      "name": "registry",
+      "translations": {
+        "de": {
+          "name": "Register"
+        },
+        "it": {
+          "name": "registro"
+        },
+        "fr": {
+          "name": "registre"
+        },
+        "es": {
+          "name": "registro público"
+        },
+        "zh": {
+          "name": "登记处"
+        },
+        "ar": {
+          "name": "سجل"
+        }
+      }
     },
     {
-      "name": "asset"
+      "name": "asset",
+      "translations": {
+        "de": {
+          "name": "Vermögenswert",
+          "description": "wirtschaftliche Ressource, aus der ein künftiger wirtschaftlicher Nutzen erwartet wird"
+        },
+        "it": {
+          "name": "bene patrimoniale",
+          "description": "risorsa economica da cui si attendono benefici economici futuri"
+        },
+        "fr": {
+          "name": "actif",
+          "description": "ressource économique dont on attend des avantages économiques futurs"
+        },
+        "es": {
+          "name": "activo",
+          "description": "recurso económico del que se esperan beneficios económicos futuros"
+        },
+        "zh": {
+          "name": "资产",
+          "description": "预期会带来未来经济利益的经济资源"
+        },
+        "ar": {
+          "name": "أصل",
+          "description": "مورد اقتصادي يُتوقع أن تتحقق منه منافع اقتصادية مستقبلية"
+        }
+      }
     },
     {
       "name": "global"
     },
     {
-      "name": "registers"
+      "name": "registers",
+      "translations": {
+        "de": {
+          "name": "Register (Mehrzahl)"
+        },
+        "it": {
+          "name": "registri"
+        },
+        "fr": {
+          "name": "registres"
+        },
+        "es": {
+          "name": "registros"
+        },
+        "zh": {
+          "name": "登记册"
+        },
+        "ar": {
+          "name": "سجلات"
+        }
+      }
     },
     {
       "name": "ownership"
     },
     {
-      "name": "beneficial"
+      "name": "beneficial",
+      "translations": {
+        "de": {
+          "name": "begünstigt"
+        },
+        "it": {
+          "name": "beneficiario"
+        },
+        "fr": {
+          "name": "bénéficiaire"
+        },
+        "es": {
+          "name": "beneficiario"
+        },
+        "zh": {
+          "name": "实益"
+        },
+        "ar": {
+          "name": "انتفاعي"
+        }
+      }
     },
     {
-      "name": "closing"
+      "name": "closing",
+      "translations": {
+        "de": {
+          "name": "Schließung"
+        },
+        "it": {
+          "name": "chiusura"
+        },
+        "fr": {
+          "name": "fermeture"
+        },
+        "es": {
+          "name": "cierre"
+        },
+        "zh": {
+          "name": "关闭"
+        },
+        "ar": {
+          "name": "إغلاق"
+        }
+      }
     },
     {
-      "name": "loopholes"
+      "name": "loopholes",
+      "translations": {
+        "de": {
+          "name": "Schlupflöcher"
+        },
+        "it": {
+          "name": "scappatoie"
+        },
+        "fr": {
+          "name": "échappatoires"
+        },
+        "es": {
+          "name": "lagunas"
+        },
+        "zh": {
+          "name": "漏洞"
+        },
+        "ar": {
+          "name": "ثغرات"
+        }
+      }
     },
     {
-      "name": "inheritance"
+      "name": "inheritance",
+      "translations": {
+        "de": {
+          "name": "Erbschaft"
+        },
+        "it": {
+          "name": "eredità"
+        },
+        "fr": {
+          "name": "héritage"
+        },
+        "es": {
+          "name": "herencia"
+        },
+        "zh": {
+          "name": "遗产"
+        },
+        "ar": {
+          "name": "ميراث"
+        }
+      }
     },
     {
-      "name": "ending"
+      "name": "ending",
+      "translations": {
+        "de": {
+          "name": "Beendigung"
+        },
+        "it": {
+          "name": "cessazione"
+        },
+        "fr": {
+          "name": "cessation"
+        },
+        "es": {
+          "name": "finalización"
+        },
+        "zh": {
+          "name": "终止"
+        },
+        "ar": {
+          "name": "إنهاء"
+        }
+      }
     },
     {
-      "name": "step"
+      "name": "step",
+      "translations": {
+        "de": {
+          "name": "Schrittweite",
+          "description": "das Inkrement, um das sich die Zahl eines Eingabefelds ändert"
+        },
+        "it": {
+          "name": "passo",
+          "description": "l'incremento con cui cambia il numero di un campo di input"
+        },
+        "fr": {
+          "name": "pas",
+          "description": "l'incrément selon lequel change le nombre d'un champ de saisie"
+        },
+        "es": {
+          "name": "paso",
+          "description": "el incremento con el que cambia el número de un campo de entrada"
+        },
+        "zh": {
+          "name": "步长",
+          "description": "输入字段中的数字每次变化的增量"
+        },
+        "ar": {
+          "name": "خطوة",
+          "description": "المقدار الذي يتغير به رقم حقل الإدخال"
+        }
+      }
     },
     {
       "name": "up",
-      "description": "towards a higher place or level"
+      "description": "towards a higher place or level",
+      "translations": {
+        "de": {
+          "name": "nach oben",
+          "description": "zu einer höheren Stelle oder Ebene hin"
+        },
+        "it": {
+          "name": "verso l'alto",
+          "description": "verso un luogo o un livello più alto"
+        },
+        "fr": {
+          "name": "vers le haut",
+          "description": "vers un endroit ou un niveau plus élevé"
+        },
+        "es": {
+          "name": "hacia arriba",
+          "description": "hacia un lugar o un nivel más alto"
+        },
+        "zh": {
+          "name": "向上",
+          "description": "朝向更高的位置或水平"
+        },
+        "ar": {
+          "name": "إلى الأعلى",
+          "description": "نحو مكان أو مستوى أعلى"
+        }
+      }
     },
     {
-      "name": "basis"
+      "name": "basis",
+      "translations": {
+        "de": {
+          "name": "Grundlage"
+        },
+        "it": {
+          "name": "fondamento"
+        },
+        "fr": {
+          "name": "fondement"
+        },
+        "es": {
+          "name": "fundamento"
+        },
+        "zh": {
+          "name": "依据"
+        },
+        "ar": {
+          "name": "مرتكز"
+        }
+      }
     },
     {
-      "name": "gains"
+      "name": "gains",
+      "translations": {
+        "de": {
+          "name": "Wertzuwächse"
+        },
+        "it": {
+          "name": "guadagni"
+        },
+        "fr": {
+          "name": "gains"
+        },
+        "es": {
+          "name": "plusvalías"
+        },
+        "zh": {
+          "name": "利得"
+        },
+        "ar": {
+          "name": "مكاسب"
+        }
+      }
     },
     {
       "name": "capital"
@@ -182,7 +460,27 @@
       "name": "property"
     },
     {
-      "name": "progressive"
+      "name": "progressive",
+      "translations": {
+        "de": {
+          "name": "progressiv"
+        },
+        "it": {
+          "name": "progressivo"
+        },
+        "fr": {
+          "name": "progressif"
+        },
+        "es": {
+          "name": "progresivo"
+        },
+        "zh": {
+          "name": "累进"
+        },
+        "ar": {
+          "name": "تصاعدي"
+        }
+      }
     },
     {
       "name": "education"
@@ -201,7 +499,33 @@
     },
     {
       "name": "codetermination",
-      "description": "workers hold seats on the board of large companies"
+      "description": "workers hold seats on the board of large companies",
+      "translations": {
+        "de": {
+          "name": "Mitbestimmung",
+          "description": "die Arbeitnehmer haben Sitze im Aufsichtsrat großer Unternehmen"
+        },
+        "it": {
+          "name": "codeterminazione",
+          "description": "i lavoratori hanno seggi nel consiglio di amministrazione delle grandi imprese"
+        },
+        "fr": {
+          "name": "cogestion",
+          "description": "les travailleurs siègent au conseil d'administration des grandes entreprises"
+        },
+        "es": {
+          "name": "cogestión",
+          "description": "los trabajadores ocupan puestos en el consejo de administración de las grandes empresas"
+        },
+        "zh": {
+          "name": "劳资共决",
+          "description": "工人在大公司的董事会中拥有席位"
+        },
+        "ar": {
+          "name": "مشاركة العمال في الإدارة",
+          "description": "يشغل العمال مقاعد في مجالس إدارة الشركات الكبيرة"
+        }
+      }
     },
     {
       "name": "bargaining"
@@ -249,7 +573,27 @@
       "name": "taxes"
     },
     {
-      "name": "windfall"
+      "name": "windfall",
+      "translations": {
+        "de": {
+          "name": "Zufallsgewinn"
+        },
+        "it": {
+          "name": "profitto inatteso"
+        },
+        "fr": {
+          "name": "aubaine"
+        },
+        "es": {
+          "name": "ganancia inesperada"
+        },
+        "zh": {
+          "name": "暴利"
+        },
+        "ar": {
+          "name": "ربح غير متوقع"
+        }
+      }
     },
     {
       "name": "transaction"
@@ -267,7 +611,27 @@
       "name": "pay"
     },
     {
-      "name": "executive"
+      "name": "executive",
+      "translations": {
+        "de": {
+          "name": "Führungskraft"
+        },
+        "it": {
+          "name": "dirigente"
+        },
+        "fr": {
+          "name": "cadre dirigeant"
+        },
+        "es": {
+          "name": "directivo"
+        },
+        "zh": {
+          "name": "高管"
+        },
+        "ar": {
+          "name": "مسؤول تنفيذي"
+        }
+      }
     },
     {
       "name": "limits"
@@ -403,13 +767,59 @@
       "from": "solution",
       "verb": "of",
       "to": "wealth concentration",
-      "description": "a measure that reduces the loss of wealth concentration, ranked here by its share of the avoided loss"
+      "description": "a measure that reduces the loss of wealth concentration, ranked here by its share of the avoided loss",
+      "translations": {
+        "de": {
+          "name": "Lösung gegen Vermögenskonzentration",
+          "description": "eine Maßnahme, die den Verlust der Vermögenskonzentration verringert, hier nach ihrem Anteil am vermiedenen Verlust geordnet"
+        },
+        "it": {
+          "name": "soluzione alla concentrazione della ricchezza",
+          "description": "una misura che riduce la perdita della concentrazione della ricchezza, classificata qui in base alla sua quota della perdita evitata"
+        },
+        "fr": {
+          "name": "solution à la concentration de la richesse",
+          "description": "une mesure qui réduit la perte de la concentration de la richesse, classée ici selon sa part de la perte évitée"
+        },
+        "es": {
+          "name": "solución a la concentración de la riqueza",
+          "description": "una medida que reduce la pérdida de la concentración de la riqueza, clasificada aquí según su parte de la pérdida evitada"
+        },
+        "zh": {
+          "name": "财富集中解决方案",
+          "description": "减少财富集中损失的措施，此处按其在所避免损失中所占的份额排序"
+        },
+        "ar": {
+          "name": "حل تركز الثروة",
+          "description": "إجراء يقلل خسارة تركز الثروة، مرتب هنا حسب حصته من الخسارة المتجنبة"
+        }
+      }
     },
     {
       "from": "wealth concentration solution",
       "verb": "is part of",
       "to": "basic income",
-      "description": "the wealth concentration solutions are the parts of the solution that the start page ranking shows for the wealth concentration problem"
+      "description": "the wealth concentration solutions are the parts of the solution that the start page ranking shows for the wealth concentration problem",
+      "translations": {
+        "de": {
+          "description": "die Lösungen gegen Vermögenskonzentration sind die Teile der Lösung, die die Rangliste der Startseite für das Problem der Vermögenskonzentration zeigt"
+        },
+        "it": {
+          "description": "le soluzioni alla concentrazione della ricchezza sono le parti della soluzione che la classifica della pagina iniziale mostra per il problema della concentrazione della ricchezza"
+        },
+        "fr": {
+          "description": "les solutions à la concentration de la richesse sont les parties de la solution que le classement de la page d'accueil affiche pour le problème de la concentration de la richesse"
+        },
+        "es": {
+          "description": "las soluciones a la concentración de la riqueza son las partes de la solución que la clasificación de la página de inicio muestra para el problema de la concentración de la riqueza"
+        },
+        "zh": {
+          "description": "财富集中解决方案是首页排名针对财富集中问题所显示的该解决方案的各个部分"
+        },
+        "ar": {
+          "description": "حلول تركز الثروة هي أجزاء الحل التي يعرضها ترتيب الصفحة الرئيسية لمشكلة تركز الثروة"
+        }
+      }
     },
     {
       "name": "reduction potential",
@@ -427,126 +837,572 @@
       "name": "tax coordination",
       "from": "coordination",
       "verb": "of",
-      "to": "tax"
+      "to": "tax",
+      "translations": {
+        "de": {
+          "name": "Steuerkoordinierung"
+        },
+        "it": {
+          "name": "coordinamento fiscale"
+        },
+        "fr": {
+          "name": "coordination fiscale"
+        },
+        "es": {
+          "name": "coordinación fiscal"
+        },
+        "zh": {
+          "name": "税收协调"
+        },
+        "ar": {
+          "name": "تنسيق ضريبي"
+        }
+      }
     },
     {
       "name": "international tax coordination",
       "from": "tax coordination",
       "verb": "kind of",
       "to": "international",
-      "description": "agreements between countries on minimum rates and on who taxes what, so that capital cannot escape by moving"
+      "description": "agreements between countries on minimum rates and on who taxes what, so that capital cannot escape by moving",
+      "translations": {
+        "de": {
+          "name": "internationale Steuerkoordinierung",
+          "description": "Vereinbarungen zwischen Ländern über Mindestsätze und darüber, wer was besteuert, damit Kapital nicht durch Verlagerung ausweichen kann"
+        },
+        "it": {
+          "name": "coordinamento fiscale internazionale",
+          "description": "accordi tra paesi sulle aliquote minime e su chi tassa che cosa, affinché il capitale non possa sottrarsi spostandosi"
+        },
+        "fr": {
+          "name": "coordination fiscale internationale",
+          "description": "accords entre pays sur des taux minimaux et sur qui impose quoi, afin que le capital ne puisse pas s'échapper en se déplaçant"
+        },
+        "es": {
+          "name": "coordinación fiscal internacional",
+          "description": "acuerdos entre países sobre tipos mínimos y sobre quién grava qué, para que el capital no pueda escapar trasladándose"
+        },
+        "zh": {
+          "name": "国际税收协调",
+          "description": "各国之间就最低税率以及由谁对什么征税达成的协议，使资本无法通过转移来逃避"
+        },
+        "ar": {
+          "name": "تنسيق ضريبي دولي",
+          "description": "اتفاقيات بين الدول بشأن المعدلات الدنيا وبشأن من يفرض الضريبة على ماذا، بحيث لا يستطيع رأس المال الإفلات بالانتقال"
+        }
+      }
     },
     {
       "name": "international tax coordination (wealth concentration solution)",
       "from": "international tax coordination",
       "verb": "is a",
       "to": "wealth concentration solution",
-      "description": "'international tax coordination' is one of the compared wealth concentration solutions."
+      "description": "'international tax coordination' is one of the compared wealth concentration solutions.",
+      "translations": {
+        "de": {
+          "name": "internationale Steuerkoordinierung (Lösung gegen Vermögenskonzentration)",
+          "description": "„internationale Steuerkoordinierung“ ist eine der verglichenen Lösungen gegen Vermögenskonzentration."
+        },
+        "it": {
+          "name": "coordinamento fiscale internazionale (soluzione alla concentrazione della ricchezza)",
+          "description": "«coordinamento fiscale internazionale» è una delle soluzioni alla concentrazione della ricchezza confrontate."
+        },
+        "fr": {
+          "name": "coordination fiscale internationale (solution à la concentration de la richesse)",
+          "description": "« coordination fiscale internationale » est l'une des solutions à la concentration de la richesse comparées."
+        },
+        "es": {
+          "name": "coordinación fiscal internacional (solución a la concentración de la riqueza)",
+          "description": "«coordinación fiscal internacional» es una de las soluciones a la concentración de la riqueza comparadas."
+        },
+        "zh": {
+          "name": "国际税收协调（财富集中解决方案）",
+          "description": "“国际税收协调”是所比较的财富集中解决方案之一。"
+        },
+        "ar": {
+          "name": "تنسيق ضريبي دولي (حل تركز الثروة)",
+          "description": "«تنسيق ضريبي دولي» هو أحد حلول تركز الثروة المقارنة."
+        }
+      }
     },
     {
       "name": "automatic exchange",
       "from": "exchange",
       "verb": "kind of",
-      "to": "automatic"
+      "to": "automatic",
+      "translations": {
+        "de": {
+          "name": "automatischer Austausch"
+        },
+        "it": {
+          "name": "scambio automatico"
+        },
+        "fr": {
+          "name": "échange automatique"
+        },
+        "es": {
+          "name": "intercambio automático"
+        },
+        "zh": {
+          "name": "自动交换"
+        },
+        "ar": {
+          "name": "تبادل تلقائي"
+        }
+      }
     },
     {
       "name": "tax information",
       "from": "information",
       "verb": "of",
-      "to": "tax"
+      "to": "tax",
+      "translations": {
+        "de": {
+          "name": "Steuerinformationen"
+        },
+        "it": {
+          "name": "informazioni fiscali"
+        },
+        "fr": {
+          "name": "informations fiscales"
+        },
+        "es": {
+          "name": "información fiscal"
+        },
+        "zh": {
+          "name": "税务信息"
+        },
+        "ar": {
+          "name": "معلومات ضريبية"
+        }
+      }
     },
     {
       "from": "automatic exchange",
       "verb": "of",
       "to": "tax information",
-      "description": "banks report the accounts of foreigners to the home tax authority every year"
+      "description": "banks report the accounts of foreigners to the home tax authority every year",
+      "translations": {
+        "de": {
+          "description": "Banken melden die Konten von Ausländern jedes Jahr an die Steuerbehörde des Heimatlandes"
+        },
+        "it": {
+          "description": "le banche comunicano ogni anno i conti degli stranieri all'autorità fiscale del paese d'origine"
+        },
+        "fr": {
+          "description": "les banques déclarent chaque année les comptes des étrangers à l'administration fiscale de leur pays d'origine"
+        },
+        "es": {
+          "description": "los bancos comunican cada año las cuentas de los extranjeros a la autoridad fiscal de su país de origen"
+        },
+        "zh": {
+          "description": "银行每年向外国人母国的税务机关报告其账户"
+        },
+        "ar": {
+          "description": "تبلغ البنوك سنويًا عن حسابات الأجانب إلى السلطة الضريبية في بلدهم الأصلي"
+        }
+      }
     },
     {
       "name": "automatic exchange of tax information (wealth concentration solution)",
       "from": "automatic exchange of tax information",
       "verb": "is a",
       "to": "wealth concentration solution",
-      "description": "'automatic exchange of tax information' is one of the compared wealth concentration solutions."
+      "description": "'automatic exchange of tax information' is one of the compared wealth concentration solutions.",
+      "translations": {
+        "de": {
+          "name": "automatischer Austausch von Steuerinformationen (Lösung gegen Vermögenskonzentration)",
+          "description": "„automatischer Austausch von Steuerinformationen“ ist eine der verglichenen Lösungen gegen Vermögenskonzentration."
+        },
+        "it": {
+          "name": "scambio automatico di informazioni fiscali (soluzione alla concentrazione della ricchezza)",
+          "description": "«scambio automatico di informazioni fiscali» è una delle soluzioni alla concentrazione della ricchezza confrontate."
+        },
+        "fr": {
+          "name": "échange automatique d'informations fiscales (solution à la concentration de la richesse)",
+          "description": "« échange automatique d'informations fiscales » est l'une des solutions à la concentration de la richesse comparées."
+        },
+        "es": {
+          "name": "intercambio automático de información fiscal (solución a la concentración de la riqueza)",
+          "description": "«intercambio automático de información fiscal» es una de las soluciones a la concentración de la riqueza comparadas."
+        },
+        "zh": {
+          "name": "税务信息自动交换（财富集中解决方案）",
+          "description": "“税务信息自动交换”是所比较的财富集中解决方案之一。"
+        },
+        "ar": {
+          "name": "تبادل تلقائي للمعلومات الضريبية (حل تركز الثروة)",
+          "description": "«تبادل تلقائي للمعلومات الضريبية» هو أحد حلول تركز الثروة المقارنة."
+        }
+      }
     },
     {
       "name": "asset registry",
       "from": "registry",
       "verb": "of",
-      "to": "asset"
+      "to": "asset",
+      "translations": {
+        "de": {
+          "name": "Vermögensregister"
+        },
+        "it": {
+          "name": "registro patrimoniale"
+        },
+        "fr": {
+          "name": "registre des actifs"
+        },
+        "es": {
+          "name": "registro de activos"
+        },
+        "zh": {
+          "name": "资产登记处"
+        },
+        "ar": {
+          "name": "سجل الأصول"
+        }
+      }
     },
     {
       "name": "global asset registry",
       "from": "asset registry",
       "verb": "kind of",
       "to": "global",
-      "description": "a register of who owns which asset worldwide, so that wealth can be measured and taxed"
+      "description": "a register of who owns which asset worldwide, so that wealth can be measured and taxed",
+      "translations": {
+        "de": {
+          "name": "globales Vermögensregister",
+          "description": "ein Register darüber, wem welcher Vermögenswert weltweit gehört, damit Vermögen gemessen und besteuert werden kann"
+        },
+        "it": {
+          "name": "registro patrimoniale globale",
+          "description": "un registro di chi possiede quale bene patrimoniale in tutto il mondo, affinché la ricchezza possa essere misurata e tassata"
+        },
+        "fr": {
+          "name": "registre mondial des actifs",
+          "description": "un registre indiquant qui possède quel actif dans le monde, afin que la richesse puisse être mesurée et imposée"
+        },
+        "es": {
+          "name": "registro global de activos",
+          "description": "un registro de quién posee qué activo en todo el mundo, para que la riqueza pueda medirse y gravarse"
+        },
+        "zh": {
+          "name": "全球资产登记处",
+          "description": "记录全世界谁拥有哪项资产的登记册，以便对财富进行衡量和征税"
+        },
+        "ar": {
+          "name": "سجل عالمي للأصول",
+          "description": "سجل يبين من يملك أي أصل في جميع أنحاء العالم، بحيث يمكن قياس الثروة وفرض الضرائب عليها"
+        }
+      }
     },
     {
       "name": "global asset registry (wealth concentration solution)",
       "from": "global asset registry",
       "verb": "is a",
       "to": "wealth concentration solution",
-      "description": "'global asset registry' is one of the compared wealth concentration solutions."
+      "description": "'global asset registry' is one of the compared wealth concentration solutions.",
+      "translations": {
+        "de": {
+          "name": "globales Vermögensregister (Lösung gegen Vermögenskonzentration)",
+          "description": "„globales Vermögensregister“ ist eine der verglichenen Lösungen gegen Vermögenskonzentration."
+        },
+        "it": {
+          "name": "registro patrimoniale globale (soluzione alla concentrazione della ricchezza)",
+          "description": "«registro patrimoniale globale» è una delle soluzioni alla concentrazione della ricchezza confrontate."
+        },
+        "fr": {
+          "name": "registre mondial des actifs (solution à la concentration de la richesse)",
+          "description": "« registre mondial des actifs » est l'une des solutions à la concentration de la richesse comparées."
+        },
+        "es": {
+          "name": "registro global de activos (solución a la concentración de la riqueza)",
+          "description": "«registro global de activos» es una de las soluciones a la concentración de la riqueza comparadas."
+        },
+        "zh": {
+          "name": "全球资产登记处（财富集中解决方案）",
+          "description": "“全球资产登记处”是所比较的财富集中解决方案之一。"
+        },
+        "ar": {
+          "name": "سجل عالمي للأصول (حل تركز الثروة)",
+          "description": "«سجل عالمي للأصول» هو أحد حلول تركز الثروة المقارنة."
+        }
+      }
     },
     {
       "name": "beneficial ownership",
       "from": "ownership",
       "verb": "kind of",
-      "to": "beneficial"
+      "to": "beneficial",
+      "translations": {
+        "de": {
+          "name": "wirtschaftliches Eigentum"
+        },
+        "it": {
+          "name": "titolarità effettiva"
+        },
+        "fr": {
+          "name": "propriété effective"
+        },
+        "es": {
+          "name": "titularidad real"
+        },
+        "zh": {
+          "name": "实益所有权"
+        },
+        "ar": {
+          "name": "ملكية انتفاعية"
+        }
+      }
     },
     {
       "name": "beneficial ownership registers",
       "from": "registers",
       "verb": "of",
       "to": "beneficial ownership",
-      "description": "national registers of the real owners behind companies and trusts"
+      "description": "national registers of the real owners behind companies and trusts",
+      "translations": {
+        "de": {
+          "name": "Register der wirtschaftlich Berechtigten",
+          "description": "nationale Register der tatsächlichen Eigentümer hinter Unternehmen und Trusts"
+        },
+        "it": {
+          "name": "registri dei titolari effettivi",
+          "description": "registri nazionali dei proprietari reali dietro le società e i trust"
+        },
+        "fr": {
+          "name": "registres des bénéficiaires effectifs",
+          "description": "registres nationaux des véritables propriétaires derrière les sociétés et les trusts"
+        },
+        "es": {
+          "name": "registros de titularidad real",
+          "description": "registros nacionales de los propietarios reales detrás de las empresas y los fideicomisos"
+        },
+        "zh": {
+          "name": "实益所有权登记册",
+          "description": "记录公司和信托背后真正所有者的国家登记册"
+        },
+        "ar": {
+          "name": "سجلات الملكية الانتفاعية",
+          "description": "سجلات وطنية للمالكين الحقيقيين وراء الشركات والصناديق الاستئمانية"
+        }
+      }
     },
     {
       "name": "beneficial ownership registers (wealth concentration solution)",
       "from": "beneficial ownership registers",
       "verb": "is a",
       "to": "wealth concentration solution",
-      "description": "'beneficial ownership registers' is one of the compared wealth concentration solutions."
+      "description": "'beneficial ownership registers' is one of the compared wealth concentration solutions.",
+      "translations": {
+        "de": {
+          "name": "Register der wirtschaftlich Berechtigten (Lösung gegen Vermögenskonzentration)",
+          "description": "„Register der wirtschaftlich Berechtigten“ ist eine der verglichenen Lösungen gegen Vermögenskonzentration."
+        },
+        "it": {
+          "name": "registri dei titolari effettivi (soluzione alla concentrazione della ricchezza)",
+          "description": "«registri dei titolari effettivi» è una delle soluzioni alla concentrazione della ricchezza confrontate."
+        },
+        "fr": {
+          "name": "registres des bénéficiaires effectifs (solution à la concentration de la richesse)",
+          "description": "« registres des bénéficiaires effectifs » est l'une des solutions à la concentration de la richesse comparées."
+        },
+        "es": {
+          "name": "registros de titularidad real (solución a la concentración de la riqueza)",
+          "description": "«registros de titularidad real» es una de las soluciones a la concentración de la riqueza comparadas."
+        },
+        "zh": {
+          "name": "实益所有权登记册（财富集中解决方案）",
+          "description": "“实益所有权登记册”是所比较的财富集中解决方案之一。"
+        },
+        "ar": {
+          "name": "سجلات الملكية الانتفاعية (حل تركز الثروة)",
+          "description": "«سجلات الملكية الانتفاعية» هو أحد حلول تركز الثروة المقارنة."
+        }
+      }
     },
     {
       "name": "tax loopholes",
       "from": "loopholes",
       "verb": "of",
-      "to": "tax"
+      "to": "tax",
+      "translations": {
+        "de": {
+          "name": "Steuerschlupflöcher"
+        },
+        "it": {
+          "name": "scappatoie fiscali"
+        },
+        "fr": {
+          "name": "échappatoires fiscales"
+        },
+        "es": {
+          "name": "lagunas fiscales"
+        },
+        "zh": {
+          "name": "税收漏洞"
+        },
+        "ar": {
+          "name": "ثغرات ضريبية"
+        }
+      }
     },
     {
       "name": "closing tax loopholes",
       "from": "closing",
       "verb": "of",
       "to": "tax loopholes",
-      "description": "removing the exemptions and structures that let large wealth pay a lower rate than income from work"
+      "description": "removing the exemptions and structures that let large wealth pay a lower rate than income from work",
+      "translations": {
+        "de": {
+          "name": "Schließung von Steuerschlupflöchern",
+          "description": "Beseitigung der Ausnahmen und Konstrukte, durch die große Vermögen einen niedrigeren Satz zahlen als Einkommen aus Arbeit"
+        },
+        "it": {
+          "name": "chiusura delle scappatoie fiscali",
+          "description": "eliminazione delle esenzioni e delle strutture che permettono ai grandi patrimoni di pagare un'aliquota più bassa del reddito da lavoro"
+        },
+        "fr": {
+          "name": "fermeture des échappatoires fiscales",
+          "description": "suppression des exonérations et des structures qui permettent aux grandes fortunes de payer un taux inférieur à celui des revenus du travail"
+        },
+        "es": {
+          "name": "cierre de lagunas fiscales",
+          "description": "eliminación de las exenciones y estructuras que permiten a las grandes fortunas pagar un tipo más bajo que los ingresos del trabajo"
+        },
+        "zh": {
+          "name": "堵塞税收漏洞",
+          "description": "取消使巨额财富能够以低于劳动收入的税率纳税的豁免和结构"
+        },
+        "ar": {
+          "name": "إغلاق الثغرات الضريبية",
+          "description": "إلغاء الإعفاءات والهياكل التي تتيح للثروات الكبيرة دفع معدل أقل من معدل الدخل من العمل"
+        }
+      }
     },
     {
       "name": "closing tax loopholes (wealth concentration solution)",
       "from": "closing tax loopholes",
       "verb": "is a",
       "to": "wealth concentration solution",
-      "description": "'closing tax loopholes' is one of the compared wealth concentration solutions."
+      "description": "'closing tax loopholes' is one of the compared wealth concentration solutions.",
+      "translations": {
+        "de": {
+          "name": "Schließung von Steuerschlupflöchern (Lösung gegen Vermögenskonzentration)",
+          "description": "„Schließung von Steuerschlupflöchern“ ist eine der verglichenen Lösungen gegen Vermögenskonzentration."
+        },
+        "it": {
+          "name": "chiusura delle scappatoie fiscali (soluzione alla concentrazione della ricchezza)",
+          "description": "«chiusura delle scappatoie fiscali» è una delle soluzioni alla concentrazione della ricchezza confrontate."
+        },
+        "fr": {
+          "name": "fermeture des échappatoires fiscales (solution à la concentration de la richesse)",
+          "description": "« fermeture des échappatoires fiscales » est l'une des solutions à la concentration de la richesse comparées."
+        },
+        "es": {
+          "name": "cierre de lagunas fiscales (solución a la concentración de la riqueza)",
+          "description": "«cierre de lagunas fiscales» es una de las soluciones a la concentración de la riqueza comparadas."
+        },
+        "zh": {
+          "name": "堵塞税收漏洞（财富集中解决方案）",
+          "description": "“堵塞税收漏洞”是所比较的财富集中解决方案之一。"
+        },
+        "ar": {
+          "name": "إغلاق الثغرات الضريبية (حل تركز الثروة)",
+          "description": "«إغلاق الثغرات الضريبية» هو أحد حلول تركز الثروة المقارنة."
+        }
+      }
     },
     {
       "name": "inheritance tax",
       "from": "tax",
       "verb": "of",
       "to": "inheritance",
-      "description": "a tax on what is passed on at death, the point where concentration is handed to the next generation; includes the estate tax"
+      "description": "a tax on what is passed on at death, the point where concentration is handed to the next generation; includes the estate tax",
+      "translations": {
+        "de": {
+          "name": "Erbschaftsteuer",
+          "description": "eine Steuer auf das, was beim Tod weitergegeben wird, den Punkt, an dem die Konzentration an die nächste Generation übergeben wird; schließt die Nachlasssteuer ein"
+        },
+        "it": {
+          "name": "imposta di successione",
+          "description": "un'imposta su ciò che viene trasmesso alla morte, il momento in cui la concentrazione passa alla generazione successiva; include l'imposta sull'asse ereditario"
+        },
+        "fr": {
+          "name": "impôt sur les successions",
+          "description": "un impôt sur ce qui est transmis au décès, le moment où la concentration est transmise à la génération suivante ; inclut l'impôt sur la masse successorale"
+        },
+        "es": {
+          "name": "impuesto de sucesiones",
+          "description": "un impuesto sobre lo que se transmite al fallecer, el momento en que la concentración pasa a la siguiente generación; incluye el impuesto sobre el caudal hereditario"
+        },
+        "zh": {
+          "name": "遗产税",
+          "description": "对死亡时所传承财产征收的税，这是集中被传给下一代的节点；包括对遗产总额征收的税"
+        },
+        "ar": {
+          "name": "ضريبة الميراث",
+          "description": "ضريبة على ما يُورَّث عند الوفاة، وهي اللحظة التي يُنقل فيها التركز إلى الجيل التالي؛ وتشمل ضريبة التركات"
+        }
+      }
     },
     {
       "name": "inheritance tax (wealth concentration solution)",
       "from": "inheritance tax",
       "verb": "is a",
       "to": "wealth concentration solution",
-      "description": "'inheritance tax' is one of the compared wealth concentration solutions."
+      "description": "'inheritance tax' is one of the compared wealth concentration solutions.",
+      "translations": {
+        "de": {
+          "name": "Erbschaftsteuer (Lösung gegen Vermögenskonzentration)",
+          "description": "„Erbschaftsteuer“ ist eine der verglichenen Lösungen gegen Vermögenskonzentration."
+        },
+        "it": {
+          "name": "imposta di successione (soluzione alla concentrazione della ricchezza)",
+          "description": "«imposta di successione» è una delle soluzioni alla concentrazione della ricchezza confrontate."
+        },
+        "fr": {
+          "name": "impôt sur les successions (solution à la concentration de la richesse)",
+          "description": "« impôt sur les successions » est l'une des solutions à la concentration de la richesse comparées."
+        },
+        "es": {
+          "name": "impuesto de sucesiones (solución a la concentración de la riqueza)",
+          "description": "«impuesto de sucesiones» es una de las soluciones a la concentración de la riqueza comparadas."
+        },
+        "zh": {
+          "name": "遗产税（财富集中解决方案）",
+          "description": "“遗产税”是所比较的财富集中解决方案之一。"
+        },
+        "ar": {
+          "name": "ضريبة الميراث (حل تركز الثروة)",
+          "description": "«ضريبة الميراث» هو أحد حلول تركز الثروة المقارنة."
+        }
+      }
     },
     {
       "name": "step-up",
       "from": "step",
       "verb": "kind of",
-      "to": "up"
+      "to": "up",
+      "translations": {
+        "de": {
+          "name": "Aufstockung"
+        },
+        "it": {
+          "name": "rivalutazione"
+        },
+        "fr": {
+          "name": "réévaluation"
+        },
+        "es": {
+          "name": "revalorización"
+        },
+        "zh": {
+          "name": "上调"
+        },
+        "ar": {
+          "name": "رفع القيمة"
+        }
+      }
     },
     {
       "from": "step-up",
@@ -558,134 +1414,618 @@
       "from": "ending",
       "verb": "of",
       "to": "step-up in basis",
-      "description": "capital gains are taxed at death instead of being reset to zero for the heir"
+      "description": "capital gains are taxed at death instead of being reset to zero for the heir",
+      "translations": {
+        "de": {
+          "name": "Beendigung der Aufstockung der Anschaffungskosten",
+          "description": "Kapitalgewinne werden beim Tod besteuert, statt für den Erben auf null zurückgesetzt zu werden"
+        },
+        "it": {
+          "name": "cessazione della rivalutazione del costo fiscale",
+          "description": "le plusvalenze sono tassate alla morte invece di essere azzerate per l'erede"
+        },
+        "fr": {
+          "name": "cessation de la réévaluation de la base fiscale",
+          "description": "les plus-values sont imposées au décès au lieu d'être remises à zéro pour l'héritier"
+        },
+        "es": {
+          "name": "finalización de la revalorización de la base fiscal",
+          "description": "las ganancias de capital tributan al fallecer en lugar de ponerse a cero para el heredero"
+        },
+        "zh": {
+          "name": "终止计税基础上调",
+          "description": "资本利得在死亡时征税，而不是为继承人清零"
+        },
+        "ar": {
+          "name": "إنهاء رفع قيمة الأساس الضريبي",
+          "description": "تُفرض الضريبة على مكاسب رأس المال عند الوفاة بدلًا من إعادة ضبطها إلى الصفر للوريث"
+        }
+      }
     },
     {
       "name": "ending step-up in basis (wealth concentration solution)",
       "from": "ending step-up in basis",
       "verb": "is a",
       "to": "wealth concentration solution",
-      "description": "'ending step-up in basis' is one of the compared wealth concentration solutions."
+      "description": "'ending step-up in basis' is one of the compared wealth concentration solutions.",
+      "translations": {
+        "de": {
+          "name": "Beendigung der Aufstockung der Anschaffungskosten (Lösung gegen Vermögenskonzentration)",
+          "description": "„Beendigung der Aufstockung der Anschaffungskosten“ ist eine der verglichenen Lösungen gegen Vermögenskonzentration."
+        },
+        "it": {
+          "name": "cessazione della rivalutazione del costo fiscale (soluzione alla concentrazione della ricchezza)",
+          "description": "«cessazione della rivalutazione del costo fiscale» è una delle soluzioni alla concentrazione della ricchezza confrontate."
+        },
+        "fr": {
+          "name": "cessation de la réévaluation de la base fiscale (solution à la concentration de la richesse)",
+          "description": "« cessation de la réévaluation de la base fiscale » est l'une des solutions à la concentration de la richesse comparées."
+        },
+        "es": {
+          "name": "finalización de la revalorización de la base fiscal (solución a la concentración de la riqueza)",
+          "description": "«finalización de la revalorización de la base fiscal» es una de las soluciones a la concentración de la riqueza comparadas."
+        },
+        "zh": {
+          "name": "终止计税基础上调（财富集中解决方案）",
+          "description": "“终止计税基础上调”是所比较的财富集中解决方案之一。"
+        },
+        "ar": {
+          "name": "إنهاء رفع قيمة الأساس الضريبي (حل تركز الثروة)",
+          "description": "«إنهاء رفع قيمة الأساس الضريبي» هو أحد حلول تركز الثروة المقارنة."
+        }
+      }
     },
     {
       "name": "income tax",
       "from": "tax",
       "verb": "of",
-      "to": "income"
+      "to": "income",
+      "translations": {
+        "de": {
+          "name": "Einkommensteuer"
+        },
+        "it": {
+          "name": "imposta sul reddito"
+        },
+        "fr": {
+          "name": "impôt sur le revenu"
+        },
+        "es": {
+          "name": "impuesto sobre la renta"
+        },
+        "zh": {
+          "name": "所得税（税种）"
+        },
+        "ar": {
+          "name": "ضريبة الدخل"
+        }
+      }
     },
     {
       "name": "capital gains",
       "from": "gains",
       "verb": "of",
-      "to": "capital"
+      "to": "capital",
+      "translations": {
+        "de": {
+          "name": "Kapitalgewinne"
+        },
+        "it": {
+          "name": "plusvalenze"
+        },
+        "fr": {
+          "name": "plus-values"
+        },
+        "es": {
+          "name": "ganancias de capital"
+        },
+        "zh": {
+          "name": "资本利得"
+        },
+        "ar": {
+          "name": "مكاسب رأس المال"
+        }
+      }
     },
     {
       "name": "taxing capital gains as income",
       "from": "income tax",
       "verb": "on",
       "to": "capital gains",
-      "description": "gains from selling assets are taxed at the same rate as wages"
+      "description": "gains from selling assets are taxed at the same rate as wages",
+      "translations": {
+        "de": {
+          "name": "Besteuerung von Kapitalgewinnen als Einkommen",
+          "description": "Gewinne aus dem Verkauf von Vermögenswerten werden zum gleichen Satz besteuert wie Löhne"
+        },
+        "it": {
+          "name": "tassazione delle plusvalenze come reddito",
+          "description": "i guadagni derivanti dalla vendita di beni patrimoniali sono tassati con la stessa aliquota dei salari"
+        },
+        "fr": {
+          "name": "imposition des plus-values comme revenu",
+          "description": "les gains tirés de la vente d'actifs sont imposés au même taux que les salaires"
+        },
+        "es": {
+          "name": "tributación de las ganancias de capital como ingreso",
+          "description": "las ganancias por la venta de activos tributan al mismo tipo que los salarios"
+        },
+        "zh": {
+          "name": "将资本利得作为收入征税",
+          "description": "出售资产所得的收益按与工资相同的税率征税"
+        },
+        "ar": {
+          "name": "فرض الضريبة على مكاسب رأس المال كدخل",
+          "description": "تُفرض الضريبة على المكاسب الناتجة عن بيع الأصول بنفس معدل الأجور"
+        }
+      }
     },
     {
       "name": "taxing capital gains as income (wealth concentration solution)",
       "from": "taxing capital gains as income",
       "verb": "is a",
       "to": "wealth concentration solution",
-      "description": "'taxing capital gains as income' is one of the compared wealth concentration solutions."
+      "description": "'taxing capital gains as income' is one of the compared wealth concentration solutions.",
+      "translations": {
+        "de": {
+          "name": "Besteuerung von Kapitalgewinnen als Einkommen (Lösung gegen Vermögenskonzentration)",
+          "description": "„Besteuerung von Kapitalgewinnen als Einkommen“ ist eine der verglichenen Lösungen gegen Vermögenskonzentration."
+        },
+        "it": {
+          "name": "tassazione delle plusvalenze come reddito (soluzione alla concentrazione della ricchezza)",
+          "description": "«tassazione delle plusvalenze come reddito» è una delle soluzioni alla concentrazione della ricchezza confrontate."
+        },
+        "fr": {
+          "name": "imposition des plus-values comme revenu (solution à la concentration de la richesse)",
+          "description": "« imposition des plus-values comme revenu » est l'une des solutions à la concentration de la richesse comparées."
+        },
+        "es": {
+          "name": "tributación de las ganancias de capital como ingreso (solución a la concentración de la riqueza)",
+          "description": "«tributación de las ganancias de capital como ingreso» es una de las soluciones a la concentración de la riqueza comparadas."
+        },
+        "zh": {
+          "name": "将资本利得作为收入征税（财富集中解决方案）",
+          "description": "“将资本利得作为收入征税”是所比较的财富集中解决方案之一。"
+        },
+        "ar": {
+          "name": "فرض الضريبة على مكاسب رأس المال كدخل (حل تركز الثروة)",
+          "description": "«فرض الضريبة على مكاسب رأس المال كدخل» هو أحد حلول تركز الثروة المقارنة."
+        }
+      }
     },
     {
       "name": "minimum tax",
       "from": "tax",
       "verb": "kind of",
-      "to": "minimum"
+      "to": "minimum",
+      "translations": {
+        "de": {
+          "name": "Mindeststeuer"
+        },
+        "it": {
+          "name": "imposta minima"
+        },
+        "fr": {
+          "name": "impôt minimum"
+        },
+        "es": {
+          "name": "impuesto mínimo"
+        },
+        "zh": {
+          "name": "最低税"
+        },
+        "ar": {
+          "name": "ضريبة دنيا"
+        }
+      }
     },
     {
       "name": "billionaire minimum tax",
       "from": "minimum tax",
       "verb": "of",
       "to": "billionaire",
-      "description": "a minimum tax on the income including the unrealised gains of the very largest fortunes"
+      "description": "a minimum tax on the income including the unrealised gains of the very largest fortunes",
+      "translations": {
+        "de": {
+          "name": "Mindeststeuer für Milliardäre",
+          "description": "eine Mindeststeuer auf das Einkommen einschließlich der nicht realisierten Gewinne der allergrößten Vermögen"
+        },
+        "it": {
+          "name": "imposta minima sui miliardari",
+          "description": "un'imposta minima sul reddito, compresi i guadagni non realizzati, dei patrimoni più grandi in assoluto"
+        },
+        "fr": {
+          "name": "impôt minimum sur les milliardaires",
+          "description": "un impôt minimum sur le revenu, y compris les gains non réalisés, des toutes plus grandes fortunes"
+        },
+        "es": {
+          "name": "impuesto mínimo a los multimillonarios",
+          "description": "un impuesto mínimo sobre la renta, incluidas las ganancias no realizadas, de las mayores fortunas de todas"
+        },
+        "zh": {
+          "name": "亿万富翁最低税",
+          "description": "对最大规模财富的收入（包括未实现收益）征收的最低税"
+        },
+        "ar": {
+          "name": "ضريبة دنيا على المليارديرات",
+          "description": "ضريبة دنيا على دخل أكبر الثروات على الإطلاق، بما في ذلك المكاسب غير المحققة"
+        }
+      }
     },
     {
       "name": "billionaire minimum tax (wealth concentration solution)",
       "from": "billionaire minimum tax",
       "verb": "is a",
       "to": "wealth concentration solution",
-      "description": "'billionaire minimum tax' is one of the compared wealth concentration solutions."
+      "description": "'billionaire minimum tax' is one of the compared wealth concentration solutions.",
+      "translations": {
+        "de": {
+          "name": "Mindeststeuer für Milliardäre (Lösung gegen Vermögenskonzentration)",
+          "description": "„Mindeststeuer für Milliardäre“ ist eine der verglichenen Lösungen gegen Vermögenskonzentration."
+        },
+        "it": {
+          "name": "imposta minima sui miliardari (soluzione alla concentrazione della ricchezza)",
+          "description": "«imposta minima sui miliardari» è una delle soluzioni alla concentrazione della ricchezza confrontate."
+        },
+        "fr": {
+          "name": "impôt minimum sur les milliardaires (solution à la concentration de la richesse)",
+          "description": "« impôt minimum sur les milliardaires » est l'une des solutions à la concentration de la richesse comparées."
+        },
+        "es": {
+          "name": "impuesto mínimo a los multimillonarios (solución a la concentración de la riqueza)",
+          "description": "«impuesto mínimo a los multimillonarios» es una de las soluciones a la concentración de la riqueza comparadas."
+        },
+        "zh": {
+          "name": "亿万富翁最低税（财富集中解决方案）",
+          "description": "“亿万富翁最低税”是所比较的财富集中解决方案之一。"
+        },
+        "ar": {
+          "name": "ضريبة دنيا على المليارديرات (حل تركز الثروة)",
+          "description": "«ضريبة دنيا على المليارديرات» هو أحد حلول تركز الثروة المقارنة."
+        }
+      }
     },
     {
       "name": "exit tax",
       "from": "tax",
       "verb": "of",
       "to": "exit",
-      "description": "a tax on the unrealised gains of those who move their residence to escape the tax"
+      "description": "a tax on the unrealised gains of those who move their residence to escape the tax",
+      "translations": {
+        "de": {
+          "name": "Wegzugssteuer",
+          "description": "eine Steuer auf die nicht realisierten Gewinne derer, die ihren Wohnsitz verlegen, um der Steuer zu entgehen"
+        },
+        "it": {
+          "name": "imposta di uscita",
+          "description": "un'imposta sui guadagni non realizzati di chi trasferisce la propria residenza per sfuggire all'imposta"
+        },
+        "fr": {
+          "name": "impôt de sortie",
+          "description": "un impôt sur les gains non réalisés de ceux qui transfèrent leur résidence pour échapper à l'impôt"
+        },
+        "es": {
+          "name": "impuesto de salida",
+          "description": "un impuesto sobre las ganancias no realizadas de quienes trasladan su residencia para eludir el impuesto"
+        },
+        "zh": {
+          "name": "退出税",
+          "description": "对为逃避该税而迁移居所者的未实现收益征收的税"
+        },
+        "ar": {
+          "name": "ضريبة الخروج",
+          "description": "ضريبة على المكاسب غير المحققة لمن ينقلون محل إقامتهم للتهرب من الضريبة"
+        }
+      }
     },
     {
       "name": "exit tax (wealth concentration solution)",
       "from": "exit tax",
       "verb": "is a",
       "to": "wealth concentration solution",
-      "description": "'exit tax' is one of the compared wealth concentration solutions."
+      "description": "'exit tax' is one of the compared wealth concentration solutions.",
+      "translations": {
+        "de": {
+          "name": "Wegzugssteuer (Lösung gegen Vermögenskonzentration)",
+          "description": "„Wegzugssteuer“ ist eine der verglichenen Lösungen gegen Vermögenskonzentration."
+        },
+        "it": {
+          "name": "imposta di uscita (soluzione alla concentrazione della ricchezza)",
+          "description": "«imposta di uscita» è una delle soluzioni alla concentrazione della ricchezza confrontate."
+        },
+        "fr": {
+          "name": "impôt de sortie (solution à la concentration de la richesse)",
+          "description": "« impôt de sortie » est l'une des solutions à la concentration de la richesse comparées."
+        },
+        "es": {
+          "name": "impuesto de salida (solución a la concentración de la riqueza)",
+          "description": "«impuesto de salida» es una de las soluciones a la concentración de la riqueza comparadas."
+        },
+        "zh": {
+          "name": "退出税（财富集中解决方案）",
+          "description": "“退出税”是所比较的财富集中解决方案之一。"
+        },
+        "ar": {
+          "name": "ضريبة الخروج (حل تركز الثروة)",
+          "description": "«ضريبة الخروج» هو أحد حلول تركز الثروة المقارنة."
+        }
+      }
     },
     {
       "name": "land value",
       "from": "value",
       "verb": "of",
-      "to": "land"
+      "to": "land",
+      "translations": {
+        "de": {
+          "name": "Bodenwert"
+        },
+        "it": {
+          "name": "valore del terreno"
+        },
+        "fr": {
+          "name": "valeur foncière"
+        },
+        "es": {
+          "name": "valor del suelo"
+        },
+        "zh": {
+          "name": "土地价值"
+        },
+        "ar": {
+          "name": "قيمة الأرض"
+        }
+      }
     },
     {
       "name": "land value tax",
       "from": "tax",
       "verb": "of",
       "to": "land value",
-      "description": "a tax on the value of land without the buildings, which cannot move or hide"
+      "description": "a tax on the value of land without the buildings, which cannot move or hide",
+      "translations": {
+        "de": {
+          "name": "Bodenwertsteuer",
+          "description": "eine Steuer auf den Wert des Bodens ohne die Gebäude, der weder abwandern noch sich verstecken kann"
+        },
+        "it": {
+          "name": "imposta sul valore del terreno",
+          "description": "un'imposta sul valore del terreno senza gli edifici, che non può spostarsi né nascondersi"
+        },
+        "fr": {
+          "name": "impôt sur la valeur foncière",
+          "description": "un impôt sur la valeur du terrain sans les bâtiments, qui ne peut ni se déplacer ni se cacher"
+        },
+        "es": {
+          "name": "impuesto sobre el valor del suelo",
+          "description": "un impuesto sobre el valor del suelo sin los edificios, que no puede trasladarse ni ocultarse"
+        },
+        "zh": {
+          "name": "土地价值税",
+          "description": "对不含建筑物的土地价值征收的税，土地既无法移动也无法隐藏"
+        },
+        "ar": {
+          "name": "ضريبة قيمة الأرض",
+          "description": "ضريبة على قيمة الأرض دون المباني، وهي أرض لا يمكنها الانتقال ولا الاختفاء"
+        }
+      }
     },
     {
       "name": "land value tax (wealth concentration solution)",
       "from": "land value tax",
       "verb": "is a",
       "to": "wealth concentration solution",
-      "description": "'land value tax' is one of the compared wealth concentration solutions."
+      "description": "'land value tax' is one of the compared wealth concentration solutions.",
+      "translations": {
+        "de": {
+          "name": "Bodenwertsteuer (Lösung gegen Vermögenskonzentration)",
+          "description": "„Bodenwertsteuer“ ist eine der verglichenen Lösungen gegen Vermögenskonzentration."
+        },
+        "it": {
+          "name": "imposta sul valore del terreno (soluzione alla concentrazione della ricchezza)",
+          "description": "«imposta sul valore del terreno» è una delle soluzioni alla concentrazione della ricchezza confrontate."
+        },
+        "fr": {
+          "name": "impôt sur la valeur foncière (solution à la concentration de la richesse)",
+          "description": "« impôt sur la valeur foncière » est l'une des solutions à la concentration de la richesse comparées."
+        },
+        "es": {
+          "name": "impuesto sobre el valor del suelo (solución a la concentración de la riqueza)",
+          "description": "«impuesto sobre el valor del suelo» es una de las soluciones a la concentración de la riqueza comparadas."
+        },
+        "zh": {
+          "name": "土地价值税（财富集中解决方案）",
+          "description": "“土地价值税”是所比较的财富集中解决方案之一。"
+        },
+        "ar": {
+          "name": "ضريبة قيمة الأرض (حل تركز الثروة)",
+          "description": "«ضريبة قيمة الأرض» هو أحد حلول تركز الثروة المقارنة."
+        }
+      }
     },
     {
       "name": "property tax",
       "from": "tax",
       "verb": "of",
-      "to": "property"
+      "to": "property",
+      "translations": {
+        "de": {
+          "name": "Grundsteuer"
+        },
+        "it": {
+          "name": "imposta sulla proprietà"
+        },
+        "fr": {
+          "name": "impôt foncier"
+        },
+        "es": {
+          "name": "impuesto sobre la propiedad"
+        },
+        "zh": {
+          "name": "财产税"
+        },
+        "ar": {
+          "name": "ضريبة الممتلكات"
+        }
+      }
     },
     {
       "name": "progressive property tax",
       "from": "property tax",
       "verb": "kind of",
       "to": "progressive",
-      "description": "a property tax whose rate rises with the value held"
+      "description": "a property tax whose rate rises with the value held",
+      "translations": {
+        "de": {
+          "name": "progressive Grundsteuer",
+          "description": "eine Grundsteuer, deren Satz mit dem gehaltenen Wert steigt"
+        },
+        "it": {
+          "name": "imposta progressiva sulla proprietà",
+          "description": "un'imposta sulla proprietà la cui aliquota aumenta con il valore posseduto"
+        },
+        "fr": {
+          "name": "impôt foncier progressif",
+          "description": "un impôt foncier dont le taux augmente avec la valeur détenue"
+        },
+        "es": {
+          "name": "impuesto progresivo sobre la propiedad",
+          "description": "un impuesto sobre la propiedad cuyo tipo aumenta con el valor poseído"
+        },
+        "zh": {
+          "name": "累进财产税",
+          "description": "税率随所持价值上升的财产税"
+        },
+        "ar": {
+          "name": "ضريبة ممتلكات تصاعدية",
+          "description": "ضريبة ممتلكات يرتفع معدلها مع القيمة المملوكة"
+        }
+      }
     },
     {
       "name": "progressive property tax (wealth concentration solution)",
       "from": "progressive property tax",
       "verb": "is a",
       "to": "wealth concentration solution",
-      "description": "'progressive property tax' is one of the compared wealth concentration solutions."
+      "description": "'progressive property tax' is one of the compared wealth concentration solutions.",
+      "translations": {
+        "de": {
+          "name": "progressive Grundsteuer (Lösung gegen Vermögenskonzentration)",
+          "description": "„progressive Grundsteuer“ ist eine der verglichenen Lösungen gegen Vermögenskonzentration."
+        },
+        "it": {
+          "name": "imposta progressiva sulla proprietà (soluzione alla concentrazione della ricchezza)",
+          "description": "«imposta progressiva sulla proprietà» è una delle soluzioni alla concentrazione della ricchezza confrontate."
+        },
+        "fr": {
+          "name": "impôt foncier progressif (solution à la concentration de la richesse)",
+          "description": "« impôt foncier progressif » est l'une des solutions à la concentration de la richesse comparées."
+        },
+        "es": {
+          "name": "impuesto progresivo sobre la propiedad (solución a la concentración de la riqueza)",
+          "description": "«impuesto progresivo sobre la propiedad» es una de las soluciones a la concentración de la riqueza comparadas."
+        },
+        "zh": {
+          "name": "累进财产税（财富集中解决方案）",
+          "description": "“累进财产税”是所比较的财富集中解决方案之一。"
+        },
+        "ar": {
+          "name": "ضريبة ممتلكات تصاعدية (حل تركز الثروة)",
+          "description": "«ضريبة ممتلكات تصاعدية» هو أحد حلول تركز الثروة المقارنة."
+        }
+      }
     },
     {
       "name": "public education",
       "from": "education",
       "verb": "kind of",
-      "to": "public"
+      "to": "public",
+      "translations": {
+        "de": {
+          "name": "öffentliche Bildung"
+        },
+        "it": {
+          "name": "istruzione pubblica"
+        },
+        "fr": {
+          "name": "éducation publique"
+        },
+        "es": {
+          "name": "educación pública"
+        },
+        "zh": {
+          "name": "公共教育"
+        },
+        "ar": {
+          "name": "تعليم عام"
+        }
+      }
     },
     {
       "name": "universal public education",
       "from": "public education",
       "verb": "kind of",
       "to": "universal",
-      "description": "free education of good quality for everyone from early childhood to university"
+      "description": "free education of good quality for everyone from early childhood to university",
+      "translations": {
+        "de": {
+          "name": "allgemeine öffentliche Bildung",
+          "description": "kostenlose Bildung von guter Qualität für alle von der frühen Kindheit bis zur Universität"
+        },
+        "it": {
+          "name": "istruzione pubblica universale",
+          "description": "istruzione gratuita di buona qualità per tutti dalla prima infanzia all'università"
+        },
+        "fr": {
+          "name": "éducation publique universelle",
+          "description": "une éducation gratuite de bonne qualité pour tous, de la petite enfance à l'université"
+        },
+        "es": {
+          "name": "educación pública universal",
+          "description": "educación gratuita de buena calidad para todos desde la primera infancia hasta la universidad"
+        },
+        "zh": {
+          "name": "普及公共教育",
+          "description": "从幼儿期到大学，为所有人提供免费的优质教育"
+        },
+        "ar": {
+          "name": "تعليم عام شامل",
+          "description": "تعليم مجاني جيد النوعية للجميع من الطفولة المبكرة حتى الجامعة"
+        }
+      }
     },
     {
       "name": "universal public education (wealth concentration solution)",
       "from": "universal public education",
       "verb": "is a",
       "to": "wealth concentration solution",
-      "description": "'universal public education' is one of the compared wealth concentration solutions."
+      "description": "'universal public education' is one of the compared wealth concentration solutions.",
+      "translations": {
+        "de": {
+          "name": "allgemeine öffentliche Bildung (Lösung gegen Vermögenskonzentration)",
+          "description": "„allgemeine öffentliche Bildung“ ist eine der verglichenen Lösungen gegen Vermögenskonzentration."
+        },
+        "it": {
+          "name": "istruzione pubblica universale (soluzione alla concentrazione della ricchezza)",
+          "description": "«istruzione pubblica universale» è una delle soluzioni alla concentrazione della ricchezza confrontate."
+        },
+        "fr": {
+          "name": "éducation publique universelle (solution à la concentration de la richesse)",
+          "description": "« éducation publique universelle » est l'une des solutions à la concentration de la richesse comparées."
+        },
+        "es": {
+          "name": "educación pública universal (solución a la concentración de la riqueza)",
+          "description": "«educación pública universal» es una de las soluciones a la concentración de la riqueza comparadas."
+        },
+        "zh": {
+          "name": "普及公共教育（财富集中解决方案）",
+          "description": "“普及公共教育”是所比较的财富集中解决方案之一。"
+        },
+        "ar": {
+          "name": "تعليم عام شامل (حل تركز الثروة)",
+          "description": "«تعليم عام شامل» هو أحد حلول تركز الثروة المقارنة."
+        }
+      }
     },
     {
       "name": "affordable housing",
@@ -698,14 +2038,66 @@
       "from": "affordable housing",
       "verb": "is a",
       "to": "wealth concentration solution",
-      "description": "'affordable housing' is one of the compared wealth concentration solutions."
+      "description": "'affordable housing' is one of the compared wealth concentration solutions.",
+      "translations": {
+        "de": {
+          "name": "bezahlbarer Wohnraum (Lösung gegen Vermögenskonzentration)",
+          "description": "„bezahlbarer Wohnraum“ ist eine der verglichenen Lösungen gegen Vermögenskonzentration."
+        },
+        "it": {
+          "name": "alloggi a prezzi accessibili (soluzione alla concentrazione della ricchezza)",
+          "description": "«alloggi a prezzi accessibili» è una delle soluzioni alla concentrazione della ricchezza confrontate."
+        },
+        "fr": {
+          "name": "logement abordable (solution à la concentration de la richesse)",
+          "description": "« logement abordable » est l'une des solutions à la concentration de la richesse comparées."
+        },
+        "es": {
+          "name": "vivienda asequible (solución a la concentración de la riqueza)",
+          "description": "«vivienda asequible» es una de las soluciones a la concentración de la riqueza comparadas."
+        },
+        "zh": {
+          "name": "可负担住房（财富集中解决方案）",
+          "description": "“可负担住房”是所比较的财富集中解决方案之一。"
+        },
+        "ar": {
+          "name": "الإسكان الميسور التكلفة (حل تركز الثروة)",
+          "description": "«الإسكان الميسور التكلفة» هو أحد حلول تركز الثروة المقارنة."
+        }
+      }
     },
     {
       "name": "codetermination (wealth concentration solution)",
       "from": "codetermination",
       "verb": "is a",
       "to": "wealth concentration solution",
-      "description": "'codetermination' is one of the compared wealth concentration solutions."
+      "description": "'codetermination' is one of the compared wealth concentration solutions.",
+      "translations": {
+        "de": {
+          "name": "Mitbestimmung (Lösung gegen Vermögenskonzentration)",
+          "description": "„Mitbestimmung“ ist eine der verglichenen Lösungen gegen Vermögenskonzentration."
+        },
+        "it": {
+          "name": "codeterminazione (soluzione alla concentrazione della ricchezza)",
+          "description": "«codeterminazione» è una delle soluzioni alla concentrazione della ricchezza confrontate."
+        },
+        "fr": {
+          "name": "cogestion (solution à la concentration de la richesse)",
+          "description": "« cogestion » est l'une des solutions à la concentration de la richesse comparées."
+        },
+        "es": {
+          "name": "cogestión (solución a la concentración de la riqueza)",
+          "description": "«cogestión» es una de las soluciones a la concentración de la riqueza comparadas."
+        },
+        "zh": {
+          "name": "劳资共决（财富集中解决方案）",
+          "description": "“劳资共决”是所比较的财富集中解决方案之一。"
+        },
+        "ar": {
+          "name": "مشاركة العمال في الإدارة (حل تركز الثروة)",
+          "description": "«مشاركة العمال في الإدارة» هو أحد حلول تركز الثروة المقارنة."
+        }
+      }
     },
     {
       "name": "collective bargaining",
@@ -718,7 +2110,33 @@
       "from": "collective bargaining",
       "verb": "is a",
       "to": "wealth concentration solution",
-      "description": "'collective bargaining' is one of the compared wealth concentration solutions."
+      "description": "'collective bargaining' is one of the compared wealth concentration solutions.",
+      "translations": {
+        "de": {
+          "name": "Tarifverhandlungen (Lösung gegen Vermögenskonzentration)",
+          "description": "„Tarifverhandlungen“ ist eine der verglichenen Lösungen gegen Vermögenskonzentration."
+        },
+        "it": {
+          "name": "contrattazione collettiva (soluzione alla concentrazione della ricchezza)",
+          "description": "«contrattazione collettiva» è una delle soluzioni alla concentrazione della ricchezza confrontate."
+        },
+        "fr": {
+          "name": "négociation collective (solution à la concentration de la richesse)",
+          "description": "« négociation collective » est l'une des solutions à la concentration de la richesse comparées."
+        },
+        "es": {
+          "name": "negociación colectiva (solución a la concentración de la riqueza)",
+          "description": "«negociación colectiva» es una de las soluciones a la concentración de la riqueza comparadas."
+        },
+        "zh": {
+          "name": "集体谈判（财富集中解决方案）",
+          "description": "“集体谈判”是所比较的财富集中解决方案之一。"
+        },
+        "ar": {
+          "name": "المفاوضة الجماعية (حل تركز الثروة)",
+          "description": "«المفاوضة الجماعية» هو أحد حلول تركز الثروة المقارنة."
+        }
+      }
     },
     {
       "name": "minimum wage",
@@ -731,75 +2149,349 @@
       "from": "minimum wage",
       "verb": "is a",
       "to": "wealth concentration solution",
-      "description": "'minimum wage' is one of the compared wealth concentration solutions."
+      "description": "'minimum wage' is one of the compared wealth concentration solutions.",
+      "translations": {
+        "de": {
+          "name": "Mindestlohn (Lösung gegen Vermögenskonzentration)",
+          "description": "„Mindestlohn“ ist eine der verglichenen Lösungen gegen Vermögenskonzentration."
+        },
+        "it": {
+          "name": "salario minimo (soluzione alla concentrazione della ricchezza)",
+          "description": "«salario minimo» è una delle soluzioni alla concentrazione della ricchezza confrontate."
+        },
+        "fr": {
+          "name": "salaire minimum (solution à la concentration de la richesse)",
+          "description": "« salaire minimum » est l'une des solutions à la concentration de la richesse comparées."
+        },
+        "es": {
+          "name": "salario mínimo (solución a la concentración de la riqueza)",
+          "description": "«salario mínimo» es una de las soluciones a la concentración de la riqueza comparadas."
+        },
+        "zh": {
+          "name": "最低工资（财富集中解决方案）",
+          "description": "“最低工资”是所比较的财富集中解决方案之一。"
+        },
+        "ar": {
+          "name": "الحد الأدنى للأجور (حل تركز الثروة)",
+          "description": "«الحد الأدنى للأجور» هو أحد حلول تركز الثروة المقارنة."
+        }
+      }
     },
     {
       "name": "employee ownership",
       "from": "ownership",
       "verb": "of",
       "to": "employee",
-      "description": "workers own part of the company they work for, so that capital income is shared"
+      "description": "workers own part of the company they work for, so that capital income is shared",
+      "translations": {
+        "de": {
+          "name": "Mitarbeiterkapitalbeteiligung",
+          "description": "die Beschäftigten besitzen einen Teil des Unternehmens, für das sie arbeiten, sodass die Kapitaleinkommen geteilt werden"
+        },
+        "it": {
+          "name": "azionariato dei dipendenti",
+          "description": "i lavoratori possiedono una parte dell'impresa per cui lavorano, così che il reddito da capitale è condiviso"
+        },
+        "fr": {
+          "name": "actionnariat salarié",
+          "description": "les travailleurs possèdent une partie de l'entreprise pour laquelle ils travaillent, de sorte que les revenus du capital sont partagés"
+        },
+        "es": {
+          "name": "participación accionarial de los empleados",
+          "description": "los trabajadores poseen una parte de la empresa para la que trabajan, de modo que las rentas del capital se reparten"
+        },
+        "zh": {
+          "name": "员工持股",
+          "description": "工人拥有其所工作公司的一部分，从而分享资本收入"
+        },
+        "ar": {
+          "name": "ملكية الموظفين",
+          "description": "يملك العمال جزءًا من الشركة التي يعملون لديها، بحيث يُتقاسم دخل رأس المال"
+        }
+      }
     },
     {
       "name": "employee ownership (wealth concentration solution)",
       "from": "employee ownership",
       "verb": "is a",
       "to": "wealth concentration solution",
-      "description": "'employee ownership' is one of the compared wealth concentration solutions."
+      "description": "'employee ownership' is one of the compared wealth concentration solutions.",
+      "translations": {
+        "de": {
+          "name": "Mitarbeiterkapitalbeteiligung (Lösung gegen Vermögenskonzentration)",
+          "description": "„Mitarbeiterkapitalbeteiligung“ ist eine der verglichenen Lösungen gegen Vermögenskonzentration."
+        },
+        "it": {
+          "name": "azionariato dei dipendenti (soluzione alla concentrazione della ricchezza)",
+          "description": "«azionariato dei dipendenti» è una delle soluzioni alla concentrazione della ricchezza confrontate."
+        },
+        "fr": {
+          "name": "actionnariat salarié (solution à la concentration de la richesse)",
+          "description": "« actionnariat salarié » est l'une des solutions à la concentration de la richesse comparées."
+        },
+        "es": {
+          "name": "participación accionarial de los empleados (solución a la concentración de la riqueza)",
+          "description": "«participación accionarial de los empleados» es una de las soluciones a la concentración de la riqueza comparadas."
+        },
+        "zh": {
+          "name": "员工持股（财富集中解决方案）",
+          "description": "“员工持股”是所比较的财富集中解决方案之一。"
+        },
+        "ar": {
+          "name": "ملكية الموظفين (حل تركز الثروة)",
+          "description": "«ملكية الموظفين» هو أحد حلول تركز الثروة المقارنة."
+        }
+      }
     },
     {
       "name": "basic capital",
       "from": "capital",
       "verb": "kind of",
-      "to": "basic"
+      "to": "basic",
+      "translations": {
+        "de": {
+          "name": "Basiskapital"
+        },
+        "it": {
+          "name": "capitale di base"
+        },
+        "fr": {
+          "name": "capital de base"
+        },
+        "es": {
+          "name": "capital básico"
+        },
+        "zh": {
+          "name": "基本资本"
+        },
+        "ar": {
+          "name": "رأس مال أساسي"
+        }
+      }
     },
     {
       "name": "universal basic capital",
       "from": "basic capital",
       "verb": "kind of",
       "to": "universal",
-      "description": "a capital grant to every citizen at birth or at adulthood, so that everybody starts with some wealth; includes baby bonds"
+      "description": "a capital grant to every citizen at birth or at adulthood, so that everybody starts with some wealth; includes baby bonds",
+      "translations": {
+        "de": {
+          "name": "universelles Basiskapital",
+          "description": "eine Kapitalzuwendung an jeden Bürger bei der Geburt oder bei Erreichen der Volljährigkeit, damit jeder mit etwas Vermögen startet; schließt Baby Bonds ein"
+        },
+        "it": {
+          "name": "capitale di base universale",
+          "description": "una dotazione di capitale a ogni cittadino alla nascita o al raggiungimento della maggiore età, affinché tutti partano con un po' di ricchezza; include i baby bond"
+        },
+        "fr": {
+          "name": "capital de base universel",
+          "description": "une dotation en capital à chaque citoyen à la naissance ou à la majorité, afin que chacun commence avec un peu de richesse ; inclut les baby bonds"
+        },
+        "es": {
+          "name": "capital básico universal",
+          "description": "una dotación de capital a cada ciudadano al nacer o al llegar a la edad adulta, para que todos empiecen con algo de riqueza; incluye los bonos para bebés"
+        },
+        "zh": {
+          "name": "全民基本资本",
+          "description": "在出生或成年时向每位公民发放的资本补助，使每个人都以一定的财富起步；包括婴儿债券"
+        },
+        "ar": {
+          "name": "رأس مال أساسي شامل",
+          "description": "منحة رأسمالية لكل مواطن عند الولادة أو عند بلوغ سن الرشد، بحيث يبدأ الجميع ببعض الثروة؛ وتشمل سندات الأطفال"
+        }
+      }
     },
     {
       "name": "universal basic capital (wealth concentration solution)",
       "from": "universal basic capital",
       "verb": "is a",
       "to": "wealth concentration solution",
-      "description": "'universal basic capital' is one of the compared wealth concentration solutions."
+      "description": "'universal basic capital' is one of the compared wealth concentration solutions.",
+      "translations": {
+        "de": {
+          "name": "universelles Basiskapital (Lösung gegen Vermögenskonzentration)",
+          "description": "„universelles Basiskapital“ ist eine der verglichenen Lösungen gegen Vermögenskonzentration."
+        },
+        "it": {
+          "name": "capitale di base universale (soluzione alla concentrazione della ricchezza)",
+          "description": "«capitale di base universale» è una delle soluzioni alla concentrazione della ricchezza confrontate."
+        },
+        "fr": {
+          "name": "capital de base universel (solution à la concentration de la richesse)",
+          "description": "« capital de base universel » est l'une des solutions à la concentration de la richesse comparées."
+        },
+        "es": {
+          "name": "capital básico universal (solución a la concentración de la riqueza)",
+          "description": "«capital básico universal» es una de las soluciones a la concentración de la riqueza comparadas."
+        },
+        "zh": {
+          "name": "全民基本资本（财富集中解决方案）",
+          "description": "“全民基本资本”是所比较的财富集中解决方案之一。"
+        },
+        "ar": {
+          "name": "رأس مال أساسي شامل (حل تركز الثروة)",
+          "description": "«رأس مال أساسي شامل» هو أحد حلول تركز الثروة المقارنة."
+        }
+      }
     },
     {
       "name": "wealth fund",
       "from": "fund",
       "verb": "of",
-      "to": "wealth"
+      "to": "wealth",
+      "translations": {
+        "de": {
+          "name": "Vermögensfonds"
+        },
+        "it": {
+          "name": "fondo patrimoniale"
+        },
+        "fr": {
+          "name": "fonds patrimonial"
+        },
+        "es": {
+          "name": "fondo patrimonial"
+        },
+        "zh": {
+          "name": "财富基金"
+        },
+        "ar": {
+          "name": "صندوق ثروة"
+        }
+      }
     },
     {
       "name": "sovereign wealth fund",
       "from": "wealth fund",
       "verb": "kind of",
       "to": "sovereign",
-      "description": "a public fund that owns assets on behalf of all citizens"
+      "description": "a public fund that owns assets on behalf of all citizens",
+      "translations": {
+        "de": {
+          "name": "Staatsfonds",
+          "description": "ein öffentlicher Fonds, der Vermögenswerte im Namen aller Bürger besitzt"
+        },
+        "it": {
+          "name": "fondo sovrano",
+          "description": "un fondo pubblico che possiede beni patrimoniali per conto di tutti i cittadini"
+        },
+        "fr": {
+          "name": "fonds souverain",
+          "description": "un fonds public qui détient des actifs au nom de tous les citoyens"
+        },
+        "es": {
+          "name": "fondo soberano",
+          "description": "un fondo público que posee activos en nombre de todos los ciudadanos"
+        },
+        "zh": {
+          "name": "主权财富基金",
+          "description": "代表全体公民持有资产的公共基金"
+        },
+        "ar": {
+          "name": "صندوق ثروة سيادي",
+          "description": "صندوق عام يملك أصولًا نيابة عن جميع المواطنين"
+        }
+      }
     },
     {
       "name": "sovereign wealth fund (wealth concentration solution)",
       "from": "sovereign wealth fund",
       "verb": "is a",
       "to": "wealth concentration solution",
-      "description": "'sovereign wealth fund' is one of the compared wealth concentration solutions."
+      "description": "'sovereign wealth fund' is one of the compared wealth concentration solutions.",
+      "translations": {
+        "de": {
+          "name": "Staatsfonds (Lösung gegen Vermögenskonzentration)",
+          "description": "„Staatsfonds“ ist eine der verglichenen Lösungen gegen Vermögenskonzentration."
+        },
+        "it": {
+          "name": "fondo sovrano (soluzione alla concentrazione della ricchezza)",
+          "description": "«fondo sovrano» è una delle soluzioni alla concentrazione della ricchezza confrontate."
+        },
+        "fr": {
+          "name": "fonds souverain (solution à la concentration de la richesse)",
+          "description": "« fonds souverain » est l'une des solutions à la concentration de la richesse comparées."
+        },
+        "es": {
+          "name": "fondo soberano (solución a la concentración de la riqueza)",
+          "description": "«fondo soberano» es una de las soluciones a la concentración de la riqueza comparadas."
+        },
+        "zh": {
+          "name": "主权财富基金（财富集中解决方案）",
+          "description": "“主权财富基金”是所比较的财富集中解决方案之一。"
+        },
+        "ar": {
+          "name": "صندوق ثروة سيادي (حل تركز الثروة)",
+          "description": "«صندوق ثروة سيادي» هو أحد حلول تركز الثروة المقارنة."
+        }
+      }
     },
     {
       "name": "citizen dividend",
       "from": "dividend",
       "verb": "of",
       "to": "citizen",
-      "description": "the return of a public fund paid out to every citizen each year"
+      "description": "the return of a public fund paid out to every citizen each year",
+      "translations": {
+        "de": {
+          "name": "Bürgerdividende",
+          "description": "der Ertrag eines öffentlichen Fonds, der jedes Jahr an jeden Bürger ausgezahlt wird"
+        },
+        "it": {
+          "name": "dividendo di cittadinanza",
+          "description": "il rendimento di un fondo pubblico versato ogni anno a ogni cittadino"
+        },
+        "fr": {
+          "name": "dividende citoyen",
+          "description": "le rendement d'un fonds public versé chaque année à chaque citoyen"
+        },
+        "es": {
+          "name": "dividendo ciudadano",
+          "description": "el rendimiento de un fondo público que se paga cada año a cada ciudadano"
+        },
+        "zh": {
+          "name": "公民红利",
+          "description": "每年向每位公民支付的公共基金收益"
+        },
+        "ar": {
+          "name": "عائد موزع على المواطنين",
+          "description": "عائد صندوق عام يُدفع لكل مواطن كل عام"
+        }
+      }
     },
     {
       "name": "citizen dividend (wealth concentration solution)",
       "from": "citizen dividend",
       "verb": "is a",
       "to": "wealth concentration solution",
-      "description": "'citizen dividend' is one of the compared wealth concentration solutions."
+      "description": "'citizen dividend' is one of the compared wealth concentration solutions.",
+      "translations": {
+        "de": {
+          "name": "Bürgerdividende (Lösung gegen Vermögenskonzentration)",
+          "description": "„Bürgerdividende“ ist eine der verglichenen Lösungen gegen Vermögenskonzentration."
+        },
+        "it": {
+          "name": "dividendo di cittadinanza (soluzione alla concentrazione della ricchezza)",
+          "description": "«dividendo di cittadinanza» è una delle soluzioni alla concentrazione della ricchezza confrontate."
+        },
+        "fr": {
+          "name": "dividende citoyen (solution à la concentration de la richesse)",
+          "description": "« dividende citoyen » est l'une des solutions à la concentration de la richesse comparées."
+        },
+        "es": {
+          "name": "dividendo ciudadano (solución a la concentración de la riqueza)",
+          "description": "«dividendo ciudadano» es una de las soluciones a la concentración de la riqueza comparadas."
+        },
+        "zh": {
+          "name": "公民红利（财富集中解决方案）",
+          "description": "“公民红利”是所比较的财富集中解决方案之一。"
+        },
+        "ar": {
+          "name": "عائد موزع على المواطنين (حل تركز الثروة)",
+          "description": "«عائد موزع على المواطنين» هو أحد حلول تركز الثروة المقارنة."
+        }
+      }
     },
     {
       "name": "antitrust enforcement",
@@ -812,7 +2504,33 @@
       "from": "antitrust enforcement",
       "verb": "is a",
       "to": "wealth concentration solution",
-      "description": "'antitrust enforcement' is one of the compared wealth concentration solutions."
+      "description": "'antitrust enforcement' is one of the compared wealth concentration solutions.",
+      "translations": {
+        "de": {
+          "name": "Kartellrechtsdurchsetzung (Lösung gegen Vermögenskonzentration)",
+          "description": "„Kartellrechtsdurchsetzung“ ist eine der verglichenen Lösungen gegen Vermögenskonzentration."
+        },
+        "it": {
+          "name": "applicazione del diritto antitrust (soluzione alla concentrazione della ricchezza)",
+          "description": "«applicazione del diritto antitrust» è una delle soluzioni alla concentrazione della ricchezza confrontate."
+        },
+        "fr": {
+          "name": "application du droit de la concurrence (solution à la concentration de la richesse)",
+          "description": "« application du droit de la concurrence » est l'une des solutions à la concentration de la richesse comparées."
+        },
+        "es": {
+          "name": "aplicación del derecho de la competencia (solución a la concentración de la riqueza)",
+          "description": "«aplicación del derecho de la competencia» es una de las soluciones a la concentración de la riqueza comparadas."
+        },
+        "zh": {
+          "name": "反垄断执法（财富集中解决方案）",
+          "description": "“反垄断执法”是所比较的财富集中解决方案之一。"
+        },
+        "ar": {
+          "name": "إنفاذ قوانين مكافحة الاحتكار (حل تركز الثروة)",
+          "description": "«إنفاذ قوانين مكافحة الاحتكار» هو أحد حلول تركز الثروة المقارنة."
+        }
+      }
     },
     {
       "name": "patent reform",
@@ -825,121 +2543,565 @@
       "from": "patent reform",
       "verb": "is a",
       "to": "wealth concentration solution",
-      "description": "'patent reform' is one of the compared wealth concentration solutions."
+      "description": "'patent reform' is one of the compared wealth concentration solutions.",
+      "translations": {
+        "de": {
+          "name": "Patentreform (Lösung gegen Vermögenskonzentration)",
+          "description": "„Patentreform“ ist eine der verglichenen Lösungen gegen Vermögenskonzentration."
+        },
+        "it": {
+          "name": "riforma dei brevetti (soluzione alla concentrazione della ricchezza)",
+          "description": "«riforma dei brevetti» è una delle soluzioni alla concentrazione della ricchezza confrontate."
+        },
+        "fr": {
+          "name": "réforme des brevets (solution à la concentration de la richesse)",
+          "description": "« réforme des brevets » est l'une des solutions à la concentration de la richesse comparées."
+        },
+        "es": {
+          "name": "reforma de patentes (solución a la concentración de la riqueza)",
+          "description": "«reforma de patentes» es una de las soluciones a la concentración de la riqueza comparadas."
+        },
+        "zh": {
+          "name": "专利改革（财富集中解决方案）",
+          "description": "“专利改革”是所比较的财富集中解决方案之一。"
+        },
+        "ar": {
+          "name": "إصلاح نظام براءات الاختراع (حل تركز الثروة)",
+          "description": "«إصلاح نظام براءات الاختراع» هو أحد حلول تركز الثروة المقارنة."
+        }
+      }
     },
     {
       "name": "progressive income tax",
       "from": "income tax",
       "verb": "kind of",
       "to": "progressive",
-      "description": "income tax rates that rise with the income, with a high top rate"
+      "description": "income tax rates that rise with the income, with a high top rate",
+      "translations": {
+        "de": {
+          "name": "progressive Einkommensteuer",
+          "description": "Einkommensteuersätze, die mit dem Einkommen steigen, mit einem hohen Spitzensteuersatz"
+        },
+        "it": {
+          "name": "imposta progressiva sul reddito",
+          "description": "aliquote dell'imposta sul reddito che aumentano con il reddito, con un'aliquota massima elevata"
+        },
+        "fr": {
+          "name": "impôt progressif sur le revenu",
+          "description": "des taux d'impôt sur le revenu qui augmentent avec le revenu, avec un taux maximal élevé"
+        },
+        "es": {
+          "name": "impuesto progresivo sobre la renta",
+          "description": "tipos del impuesto sobre la renta que aumentan con la renta, con un tipo máximo elevado"
+        },
+        "zh": {
+          "name": "累进所得税",
+          "description": "随收入上升的所得税税率，且最高税率较高"
+        },
+        "ar": {
+          "name": "ضريبة دخل تصاعدية",
+          "description": "معدلات ضريبة دخل ترتفع مع الدخل، مع معدل أعلى مرتفع"
+        }
+      }
     },
     {
       "name": "progressive income tax (wealth concentration solution)",
       "from": "progressive income tax",
       "verb": "is a",
       "to": "wealth concentration solution",
-      "description": "'progressive income tax' is one of the compared wealth concentration solutions."
+      "description": "'progressive income tax' is one of the compared wealth concentration solutions.",
+      "translations": {
+        "de": {
+          "name": "progressive Einkommensteuer (Lösung gegen Vermögenskonzentration)",
+          "description": "„progressive Einkommensteuer“ ist eine der verglichenen Lösungen gegen Vermögenskonzentration."
+        },
+        "it": {
+          "name": "imposta progressiva sul reddito (soluzione alla concentrazione della ricchezza)",
+          "description": "«imposta progressiva sul reddito» è una delle soluzioni alla concentrazione della ricchezza confrontate."
+        },
+        "fr": {
+          "name": "impôt progressif sur le revenu (solution à la concentration de la richesse)",
+          "description": "« impôt progressif sur le revenu » est l'une des solutions à la concentration de la richesse comparées."
+        },
+        "es": {
+          "name": "impuesto progresivo sobre la renta (solución a la concentración de la riqueza)",
+          "description": "«impuesto progresivo sobre la renta» es una de las soluciones a la concentración de la riqueza comparadas."
+        },
+        "zh": {
+          "name": "累进所得税（财富集中解决方案）",
+          "description": "“累进所得税”是所比较的财富集中解决方案之一。"
+        },
+        "ar": {
+          "name": "ضريبة دخل تصاعدية (حل تركز الثروة)",
+          "description": "«ضريبة دخل تصاعدية» هو أحد حلول تركز الثروة المقارنة."
+        }
+      }
     },
     {
       "name": "annual wealth tax",
       "from": "wealth tax",
       "verb": "kind of",
       "to": "annual",
-      "description": "a yearly tax on the net wealth above a high threshold"
+      "description": "a yearly tax on the net wealth above a high threshold",
+      "translations": {
+        "de": {
+          "name": "jährliche Vermögenssteuer",
+          "description": "eine jährliche Steuer auf das Nettovermögen oberhalb einer hohen Schwelle"
+        },
+        "it": {
+          "name": "imposta patrimoniale annuale",
+          "description": "un'imposta annuale sul patrimonio netto al di sopra di una soglia elevata"
+        },
+        "fr": {
+          "name": "impôt annuel sur la fortune",
+          "description": "un impôt annuel sur la fortune nette au-delà d'un seuil élevé"
+        },
+        "es": {
+          "name": "impuesto anual sobre el patrimonio",
+          "description": "un impuesto anual sobre el patrimonio neto por encima de un umbral elevado"
+        },
+        "zh": {
+          "name": "年度财富税",
+          "description": "对超过较高门槛的净财富每年征收的税"
+        },
+        "ar": {
+          "name": "ضريبة ثروة سنوية",
+          "description": "ضريبة سنوية على صافي الثروة فوق عتبة مرتفعة"
+        }
+      }
     },
     {
       "name": "annual wealth tax (wealth concentration solution)",
       "from": "annual wealth tax",
       "verb": "is a",
       "to": "wealth concentration solution",
-      "description": "'annual wealth tax' is one of the compared wealth concentration solutions."
+      "description": "'annual wealth tax' is one of the compared wealth concentration solutions.",
+      "translations": {
+        "de": {
+          "name": "jährliche Vermögenssteuer (Lösung gegen Vermögenskonzentration)",
+          "description": "„jährliche Vermögenssteuer“ ist eine der verglichenen Lösungen gegen Vermögenskonzentration."
+        },
+        "it": {
+          "name": "imposta patrimoniale annuale (soluzione alla concentrazione della ricchezza)",
+          "description": "«imposta patrimoniale annuale» è una delle soluzioni alla concentrazione della ricchezza confrontate."
+        },
+        "fr": {
+          "name": "impôt annuel sur la fortune (solution à la concentration de la richesse)",
+          "description": "« impôt annuel sur la fortune » est l'une des solutions à la concentration de la richesse comparées."
+        },
+        "es": {
+          "name": "impuesto anual sobre el patrimonio (solución a la concentración de la riqueza)",
+          "description": "«impuesto anual sobre el patrimonio» es una de las soluciones a la concentración de la riqueza comparadas."
+        },
+        "zh": {
+          "name": "年度财富税（财富集中解决方案）",
+          "description": "“年度财富税”是所比较的财富集中解决方案之一。"
+        },
+        "ar": {
+          "name": "ضريبة ثروة سنوية (حل تركز الثروة)",
+          "description": "«ضريبة ثروة سنوية» هو أحد حلول تركز الثروة المقارنة."
+        }
+      }
     },
     {
       "name": "statistical life",
       "from": "life",
       "verb": "kind of",
-      "to": "statistical"
+      "to": "statistical",
+      "translations": {
+        "de": {
+          "name": "statistisches Leben"
+        },
+        "it": {
+          "name": "vita statistica"
+        },
+        "fr": {
+          "name": "vie statistique"
+        },
+        "es": {
+          "name": "vida estadística"
+        },
+        "zh": {
+          "name": "统计生命"
+        },
+        "ar": {
+          "name": "حياة إحصائية"
+        }
+      }
     },
     {
       "name": "value of a statistical life",
       "from": "value",
       "verb": "of",
-      "to": "statistical life"
+      "to": "statistical life",
+      "translations": {
+        "de": {
+          "name": "Wert eines statistischen Lebens"
+        },
+        "it": {
+          "name": "valore di una vita statistica"
+        },
+        "fr": {
+          "name": "valeur d'une vie statistique"
+        },
+        "es": {
+          "name": "valor de una vida estadística"
+        },
+        "zh": {
+          "name": "统计生命价值"
+        },
+        "ar": {
+          "name": "قيمة الحياة الإحصائية"
+        }
+      }
     },
     {
       "name": "wealth cap at the value of a statistical life",
       "from": "wealth surcharge",
       "verb": "on",
       "to": "value of a statistical life",
-      "description": "the wealth surcharge of the concept paper: a progressive surcharge on the wealth tax for the part of the net wealth that exceeds the value of a statistical life, capped at the rate that halves the largest wealth over 30 years"
+      "description": "the wealth surcharge of the concept paper: a progressive surcharge on the wealth tax for the part of the net wealth that exceeds the value of a statistical life, capped at the rate that halves the largest wealth over 30 years",
+      "translations": {
+        "de": {
+          "name": "Vermögensobergrenze beim Wert eines statistischen Lebens",
+          "description": "der Vermögenszuschlag des Konzeptpapiers: ein progressiver Zuschlag auf die Vermögenssteuer für den Teil des Nettovermögens, der den Wert eines statistischen Lebens übersteigt, begrenzt auf den Satz, der das größte Vermögen über 30 Jahre halbiert"
+        },
+        "it": {
+          "name": "tetto alla ricchezza al valore di una vita statistica",
+          "description": "la maggiorazione patrimoniale del documento concettuale: una maggiorazione progressiva sull'imposta patrimoniale per la parte del patrimonio netto che supera il valore di una vita statistica, limitata all'aliquota che dimezza il patrimonio più grande in 30 anni"
+        },
+        "fr": {
+          "name": "plafonnement de la richesse à la valeur d'une vie statistique",
+          "description": "la surtaxe sur la fortune de la note conceptuelle : une surtaxe progressive sur l'impôt sur la fortune pour la part de la fortune nette qui dépasse la valeur d'une vie statistique, plafonnée au taux qui divise par deux la plus grande fortune en 30 ans"
+        },
+        "es": {
+          "name": "tope a la riqueza en el valor de una vida estadística",
+          "description": "el recargo sobre el patrimonio del documento conceptual: un recargo progresivo sobre el impuesto sobre el patrimonio para la parte del patrimonio neto que supera el valor de una vida estadística, limitado al tipo que reduce a la mitad el mayor patrimonio en 30 años"
+        },
+        "zh": {
+          "name": "以统计生命价值为限的财富上限",
+          "description": "概念文件中的财富附加税：对财富税征收的累进附加税，针对净财富中超过统计生命价值的部分，其上限为在 30 年内使最大财富减半的税率"
+        },
+        "ar": {
+          "name": "سقف الثروة عند قيمة الحياة الإحصائية",
+          "description": "الضريبة الإضافية على الثروة في الورقة المفاهيمية: ضريبة إضافية تصاعدية على ضريبة الثروة تُفرض على الجزء من صافي الثروة الذي يتجاوز قيمة الحياة الإحصائية، بحد أقصى عند المعدل الذي يخفض أكبر ثروة إلى النصف على مدى 30 عامًا"
+        }
+      }
     },
     {
       "name": "wealth cap at the value of a statistical life (wealth concentration solution)",
       "from": "wealth cap at the value of a statistical life",
       "verb": "is a",
       "to": "wealth concentration solution",
-      "description": "'wealth cap at the value of a statistical life' is one of the compared wealth concentration solutions."
+      "description": "'wealth cap at the value of a statistical life' is one of the compared wealth concentration solutions.",
+      "translations": {
+        "de": {
+          "name": "Vermögensobergrenze beim Wert eines statistischen Lebens (Lösung gegen Vermögenskonzentration)",
+          "description": "„Vermögensobergrenze beim Wert eines statistischen Lebens“ ist eine der verglichenen Lösungen gegen Vermögenskonzentration."
+        },
+        "it": {
+          "name": "tetto alla ricchezza al valore di una vita statistica (soluzione alla concentrazione della ricchezza)",
+          "description": "«tetto alla ricchezza al valore di una vita statistica» è una delle soluzioni alla concentrazione della ricchezza confrontate."
+        },
+        "fr": {
+          "name": "plafonnement de la richesse à la valeur d'une vie statistique (solution à la concentration de la richesse)",
+          "description": "« plafonnement de la richesse à la valeur d'une vie statistique » est l'une des solutions à la concentration de la richesse comparées."
+        },
+        "es": {
+          "name": "tope a la riqueza en el valor de una vida estadística (solución a la concentración de la riqueza)",
+          "description": "«tope a la riqueza en el valor de una vida estadística» es una de las soluciones a la concentración de la riqueza comparadas."
+        },
+        "zh": {
+          "name": "以统计生命价值为限的财富上限（财富集中解决方案）",
+          "description": "“以统计生命价值为限的财富上限”是所比较的财富集中解决方案之一。"
+        },
+        "ar": {
+          "name": "سقف الثروة عند قيمة الحياة الإحصائية (حل تركز الثروة)",
+          "description": "«سقف الثروة عند قيمة الحياة الإحصائية» هو أحد حلول تركز الثروة المقارنة."
+        }
+      }
     },
     {
       "name": "windfall taxes",
       "from": "taxes",
       "verb": "of",
       "to": "windfall",
-      "description": "a one-off tax on the excess profit of a crisis or a boom"
+      "description": "a one-off tax on the excess profit of a crisis or a boom",
+      "translations": {
+        "de": {
+          "name": "Übergewinnsteuern",
+          "description": "eine einmalige Steuer auf den Übergewinn einer Krise oder eines Booms"
+        },
+        "it": {
+          "name": "imposte sugli extraprofitti",
+          "description": "un'imposta una tantum sull'extraprofitto di una crisi o di un boom"
+        },
+        "fr": {
+          "name": "impôts sur les superprofits",
+          "description": "un impôt ponctuel sur le bénéfice excédentaire d'une crise ou d'un boom"
+        },
+        "es": {
+          "name": "impuestos sobre los beneficios extraordinarios",
+          "description": "un impuesto único sobre el beneficio extraordinario de una crisis o de un auge"
+        },
+        "zh": {
+          "name": "暴利税",
+          "description": "对危机或繁荣时期的超额利润一次性征收的税"
+        },
+        "ar": {
+          "name": "ضرائب على الأرباح الاستثنائية",
+          "description": "ضريبة لمرة واحدة على الربح الفائض الناتج عن أزمة أو طفرة"
+        }
+      }
     },
     {
       "name": "windfall taxes (wealth concentration solution)",
       "from": "windfall taxes",
       "verb": "is a",
       "to": "wealth concentration solution",
-      "description": "'windfall taxes' is one of the compared wealth concentration solutions."
+      "description": "'windfall taxes' is one of the compared wealth concentration solutions.",
+      "translations": {
+        "de": {
+          "name": "Übergewinnsteuern (Lösung gegen Vermögenskonzentration)",
+          "description": "„Übergewinnsteuern“ ist eine der verglichenen Lösungen gegen Vermögenskonzentration."
+        },
+        "it": {
+          "name": "imposte sugli extraprofitti (soluzione alla concentrazione della ricchezza)",
+          "description": "«imposte sugli extraprofitti» è una delle soluzioni alla concentrazione della ricchezza confrontate."
+        },
+        "fr": {
+          "name": "impôts sur les superprofits (solution à la concentration de la richesse)",
+          "description": "« impôts sur les superprofits » est l'une des solutions à la concentration de la richesse comparées."
+        },
+        "es": {
+          "name": "impuestos sobre los beneficios extraordinarios (solución a la concentración de la riqueza)",
+          "description": "«impuestos sobre los beneficios extraordinarios» es una de las soluciones a la concentración de la riqueza comparadas."
+        },
+        "zh": {
+          "name": "暴利税（财富集中解决方案）",
+          "description": "“暴利税”是所比较的财富集中解决方案之一。"
+        },
+        "ar": {
+          "name": "ضرائب على الأرباح الاستثنائية (حل تركز الثروة)",
+          "description": "«ضرائب على الأرباح الاستثنائية» هو أحد حلول تركز الثروة المقارنة."
+        }
+      }
     },
     {
       "name": "financial transaction",
       "from": "transaction",
       "verb": "kind of",
-      "to": "financial"
+      "to": "financial",
+      "translations": {
+        "de": {
+          "name": "Finanztransaktion",
+          "description": "Vereinbarung oder Kommunikation zwischen einem Käufer und einem Verkäufer, um einen Vermögenswert gegen Bezahlung auszutauschen. siehe Wikipedia: Financial transaction (Q1166072)"
+        },
+        "it": {
+          "name": "transazione finanziaria",
+          "description": "accordo, o comunicazione, tra un acquirente e un venditore per scambiare un bene patrimoniale contro un pagamento. vedi Wikipedia: Financial transaction (Q1166072)"
+        },
+        "fr": {
+          "name": "transaction financière",
+          "description": "accord, ou communication, conclu entre un acheteur et un vendeur pour échanger un actif contre un paiement. voir Wikipedia : Financial transaction (Q1166072)"
+        },
+        "es": {
+          "name": "transacción financiera",
+          "description": "acuerdo, o comunicación, realizado entre un comprador y un vendedor para intercambiar un activo por un pago. véase Wikipedia: Financial transaction (Q1166072)"
+        },
+        "zh": {
+          "name": "金融交易",
+          "description": "买方与卖方之间为以资产换取付款而达成的协议或进行的沟通。参见 Wikipedia: Financial transaction (Q1166072)"
+        },
+        "ar": {
+          "name": "معاملة مالية",
+          "description": "اتفاق أو تواصل يجري بين مشترٍ وبائع لمبادلة أصل مقابل الدفع. انظر Wikipedia: Financial transaction (Q1166072)"
+        }
+      }
     },
     {
       "name": "financial transaction tax",
       "from": "tax",
       "verb": "of",
       "to": "financial transaction",
-      "description": "a small tax on every trade of shares, bonds and derivatives"
+      "description": "a small tax on every trade of shares, bonds and derivatives",
+      "translations": {
+        "de": {
+          "name": "Finanztransaktionssteuer",
+          "description": "eine kleine Steuer auf jeden Handel mit Aktien, Anleihen und Derivaten"
+        },
+        "it": {
+          "name": "imposta sulle transazioni finanziarie",
+          "description": "una piccola imposta su ogni negoziazione di azioni, obbligazioni e derivati"
+        },
+        "fr": {
+          "name": "taxe sur les transactions financières",
+          "description": "une petite taxe sur chaque échange d'actions, d'obligations et de produits dérivés"
+        },
+        "es": {
+          "name": "impuesto sobre las transacciones financieras",
+          "description": "un pequeño impuesto sobre cada operación con acciones, bonos y derivados"
+        },
+        "zh": {
+          "name": "金融交易税",
+          "description": "对每笔股票、债券和衍生品交易征收的小额税"
+        },
+        "ar": {
+          "name": "ضريبة المعاملات المالية",
+          "description": "ضريبة صغيرة على كل عملية تداول للأسهم والسندات والمشتقات"
+        }
+      }
     },
     {
       "name": "financial transaction tax (wealth concentration solution)",
       "from": "financial transaction tax",
       "verb": "is a",
       "to": "wealth concentration solution",
-      "description": "'financial transaction tax' is one of the compared wealth concentration solutions."
+      "description": "'financial transaction tax' is one of the compared wealth concentration solutions.",
+      "translations": {
+        "de": {
+          "name": "Finanztransaktionssteuer (Lösung gegen Vermögenskonzentration)",
+          "description": "„Finanztransaktionssteuer“ ist eine der verglichenen Lösungen gegen Vermögenskonzentration."
+        },
+        "it": {
+          "name": "imposta sulle transazioni finanziarie (soluzione alla concentrazione della ricchezza)",
+          "description": "«imposta sulle transazioni finanziarie» è una delle soluzioni alla concentrazione della ricchezza confrontate."
+        },
+        "fr": {
+          "name": "taxe sur les transactions financières (solution à la concentration de la richesse)",
+          "description": "« taxe sur les transactions financières » est l'une des solutions à la concentration de la richesse comparées."
+        },
+        "es": {
+          "name": "impuesto sobre las transacciones financieras (solución a la concentración de la riqueza)",
+          "description": "«impuesto sobre las transacciones financieras» es una de las soluciones a la concentración de la riqueza comparadas."
+        },
+        "zh": {
+          "name": "金融交易税（财富集中解决方案）",
+          "description": "“金融交易税”是所比较的财富集中解决方案之一。"
+        },
+        "ar": {
+          "name": "ضريبة المعاملات المالية (حل تركز الثروة)",
+          "description": "«ضريبة المعاملات المالية» هو أحد حلول تركز الثروة المقارنة."
+        }
+      }
     },
     {
       "name": "executive pay",
       "from": "pay",
       "verb": "of",
-      "to": "executive"
+      "to": "executive",
+      "translations": {
+        "de": {
+          "name": "Managervergütung"
+        },
+        "it": {
+          "name": "retribuzione dei dirigenti"
+        },
+        "fr": {
+          "name": "rémunération des dirigeants"
+        },
+        "es": {
+          "name": "remuneración de los directivos"
+        },
+        "zh": {
+          "name": "高管薪酬"
+        },
+        "ar": {
+          "name": "أجور المسؤولين التنفيذيين"
+        }
+      }
     },
     {
       "name": "executive pay ratio",
       "from": "ratio",
       "verb": "of",
-      "to": "executive pay"
+      "to": "executive pay",
+      "translations": {
+        "de": {
+          "name": "Verhältnis der Managervergütung"
+        },
+        "it": {
+          "name": "rapporto della retribuzione dei dirigenti"
+        },
+        "fr": {
+          "name": "ratio de rémunération des dirigeants"
+        },
+        "es": {
+          "name": "razón de remuneración de los directivos"
+        },
+        "zh": {
+          "name": "高管薪酬比率"
+        },
+        "ar": {
+          "name": "نسبة أجور المسؤولين التنفيذيين"
+        }
+      }
     },
     {
       "name": "executive pay ratio caps",
       "from": "caps",
       "verb": "of",
       "to": "executive pay ratio",
-      "description": "a limit of the pay of the top of a company as a multiple of its median pay"
+      "description": "a limit of the pay of the top of a company as a multiple of its median pay",
+      "translations": {
+        "de": {
+          "name": "Obergrenzen für das Verhältnis der Managervergütung",
+          "description": "eine Begrenzung der Vergütung der Unternehmensspitze auf ein Vielfaches der Medianvergütung des Unternehmens"
+        },
+        "it": {
+          "name": "tetti al rapporto della retribuzione dei dirigenti",
+          "description": "un limite della retribuzione dei vertici di un'impresa come multiplo della sua retribuzione mediana"
+        },
+        "fr": {
+          "name": "plafonds du ratio de rémunération des dirigeants",
+          "description": "une limite de la rémunération de la direction d'une entreprise exprimée en multiple de sa rémunération médiane"
+        },
+        "es": {
+          "name": "topes a la razón de remuneración de los directivos",
+          "description": "un límite de la remuneración de la cúpula de una empresa como múltiplo de su remuneración mediana"
+        },
+        "zh": {
+          "name": "高管薪酬比率上限",
+          "description": "将公司高层的薪酬限制为该公司薪酬中位数的一定倍数"
+        },
+        "ar": {
+          "name": "سقوف نسبة أجور المسؤولين التنفيذيين",
+          "description": "حد لأجور قمة الشركة بوصفها مضاعفًا لأجرها الوسيط"
+        }
+      }
     },
     {
       "name": "executive pay ratio caps (wealth concentration solution)",
       "from": "executive pay ratio caps",
       "verb": "is a",
       "to": "wealth concentration solution",
-      "description": "'executive pay ratio caps' is one of the compared wealth concentration solutions."
+      "description": "'executive pay ratio caps' is one of the compared wealth concentration solutions.",
+      "translations": {
+        "de": {
+          "name": "Obergrenzen für das Verhältnis der Managervergütung (Lösung gegen Vermögenskonzentration)",
+          "description": "„Obergrenzen für das Verhältnis der Managervergütung“ ist eine der verglichenen Lösungen gegen Vermögenskonzentration."
+        },
+        "it": {
+          "name": "tetti al rapporto della retribuzione dei dirigenti (soluzione alla concentrazione della ricchezza)",
+          "description": "«tetti al rapporto della retribuzione dei dirigenti» è una delle soluzioni alla concentrazione della ricchezza confrontate."
+        },
+        "fr": {
+          "name": "plafonds du ratio de rémunération des dirigeants (solution à la concentration de la richesse)",
+          "description": "« plafonds du ratio de rémunération des dirigeants » est l'une des solutions à la concentration de la richesse comparées."
+        },
+        "es": {
+          "name": "topes a la razón de remuneración de los directivos (solución a la concentración de la riqueza)",
+          "description": "«topes a la razón de remuneración de los directivos» es una de las soluciones a la concentración de la riqueza comparadas."
+        },
+        "zh": {
+          "name": "高管薪酬比率上限（财富集中解决方案）",
+          "description": "“高管薪酬比率上限”是所比较的财富集中解决方案之一。"
+        },
+        "ar": {
+          "name": "سقوف نسبة أجور المسؤولين التنفيذيين (حل تركز الثروة)",
+          "description": "«سقوف نسبة أجور المسؤولين التنفيذيين» هو أحد حلول تركز الثروة المقارنة."
+        }
+      }
     },
     {
       "name": "campaign finance",
@@ -952,14 +3114,66 @@
       "from": "limits",
       "verb": "of",
       "to": "campaign finance",
-      "description": "limits of the money that a person or a company may spend on an election, so that wealth does not buy the rules"
+      "description": "limits of the money that a person or a company may spend on an election, so that wealth does not buy the rules",
+      "translations": {
+        "de": {
+          "name": "Obergrenzen der Wahlkampffinanzierung",
+          "description": "Grenzen für das Geld, das eine Person oder ein Unternehmen für eine Wahl ausgeben darf, damit Vermögen nicht die Regeln kauft"
+        },
+        "it": {
+          "name": "limiti al finanziamento delle campagne elettorali",
+          "description": "limiti al denaro che una persona o un'impresa può spendere per un'elezione, affinché la ricchezza non compri le regole"
+        },
+        "fr": {
+          "name": "plafonds de financement des campagnes électorales",
+          "description": "des limites à l'argent qu'une personne ou une entreprise peut dépenser pour une élection, afin que la richesse n'achète pas les règles"
+        },
+        "es": {
+          "name": "límites a la financiación de campañas electorales",
+          "description": "límites al dinero que una persona o una empresa puede gastar en unas elecciones, para que la riqueza no compre las reglas"
+        },
+        "zh": {
+          "name": "竞选资金限额",
+          "description": "对个人或公司可在选举中花费的金钱设定的限额，使财富无法收买规则"
+        },
+        "ar": {
+          "name": "حدود تمويل الحملات الانتخابية",
+          "description": "حدود للأموال التي يجوز لشخص أو شركة إنفاقها على انتخابات، حتى لا تشتري الثروة القواعد"
+        }
+      }
     },
     {
       "name": "campaign finance limits (wealth concentration solution)",
       "from": "campaign finance limits",
       "verb": "is a",
       "to": "wealth concentration solution",
-      "description": "'campaign finance limits' is one of the compared wealth concentration solutions."
+      "description": "'campaign finance limits' is one of the compared wealth concentration solutions.",
+      "translations": {
+        "de": {
+          "name": "Obergrenzen der Wahlkampffinanzierung (Lösung gegen Vermögenskonzentration)",
+          "description": "„Obergrenzen der Wahlkampffinanzierung“ ist eine der verglichenen Lösungen gegen Vermögenskonzentration."
+        },
+        "it": {
+          "name": "limiti al finanziamento delle campagne elettorali (soluzione alla concentrazione della ricchezza)",
+          "description": "«limiti al finanziamento delle campagne elettorali» è una delle soluzioni alla concentrazione della ricchezza confrontate."
+        },
+        "fr": {
+          "name": "plafonds de financement des campagnes électorales (solution à la concentration de la richesse)",
+          "description": "« plafonds de financement des campagnes électorales » est l'une des solutions à la concentration de la richesse comparées."
+        },
+        "es": {
+          "name": "límites a la financiación de campañas electorales (solución a la concentración de la riqueza)",
+          "description": "«límites a la financiación de campañas electorales» es una de las soluciones a la concentración de la riqueza comparadas."
+        },
+        "zh": {
+          "name": "竞选资金限额（财富集中解决方案）",
+          "description": "“竞选资金限额”是所比较的财富集中解决方案之一。"
+        },
+        "ar": {
+          "name": "حدود تمويل الحملات الانتخابية (حل تركز الثروة)",
+          "description": "«حدود تمويل الحملات الانتخابية» هو أحد حلول تركز الثروة المقارنة."
+        }
+      }
     },
     {
       "name": "anti-corruption",
@@ -978,7 +3192,33 @@
       "from": "anti-corruption measures",
       "verb": "is a",
       "to": "wealth concentration solution",
-      "description": "'anti-corruption measures' is one of the compared wealth concentration solutions."
+      "description": "'anti-corruption measures' is one of the compared wealth concentration solutions.",
+      "translations": {
+        "de": {
+          "name": "Maßnahmen zur Korruptionsbekämpfung (Lösung gegen Vermögenskonzentration)",
+          "description": "„Maßnahmen zur Korruptionsbekämpfung“ ist eine der verglichenen Lösungen gegen Vermögenskonzentration."
+        },
+        "it": {
+          "name": "misure anticorruzione (soluzione alla concentrazione della ricchezza)",
+          "description": "«misure anticorruzione» è una delle soluzioni alla concentrazione della ricchezza confrontate."
+        },
+        "fr": {
+          "name": "mesures anticorruption (solution à la concentration de la richesse)",
+          "description": "« mesures anticorruption » est l'une des solutions à la concentration de la richesse comparées."
+        },
+        "es": {
+          "name": "medidas anticorrupción (solución a la concentración de la riqueza)",
+          "description": "«medidas anticorrupción» es una de las soluciones a la concentración de la riqueza comparadas."
+        },
+        "zh": {
+          "name": "反腐败措施（财富集中解决方案）",
+          "description": "“反腐败措施”是所比较的财富集中解决方案之一。"
+        },
+        "ar": {
+          "name": "تدابير مكافحة الفساد (حل تركز الثروة)",
+          "description": "«تدابير مكافحة الفساد» هو أحد حلول تركز الثروة المقارنة."
+        }
+      }
     },
     {
       "name": "billion USD",
@@ -1048,31 +3288,137 @@
       "description": "the own columns of the table of the wealth concentration solutions",
       "from": "wealth concentration solution",
       "verb": "has a",
-      "to": "table column"
+      "to": "table column",
+      "translations": {
+        "de": {
+          "name": "Spalten der Lösungen gegen Vermögenskonzentration",
+          "description": "die eigenen Spalten der Tabelle der Lösungen gegen Vermögenskonzentration"
+        },
+        "it": {
+          "name": "colonne delle soluzioni alla concentrazione della ricchezza",
+          "description": "le colonne proprie della tabella delle soluzioni alla concentrazione della ricchezza"
+        },
+        "fr": {
+          "name": "colonnes des solutions à la concentration de la richesse",
+          "description": "les colonnes propres au tableau des solutions à la concentration de la richesse"
+        },
+        "es": {
+          "name": "columnas de las soluciones a la concentración de la riqueza",
+          "description": "las columnas propias de la tabla de las soluciones a la concentración de la riqueza"
+        },
+        "zh": {
+          "name": "财富集中解决方案列",
+          "description": "财富集中解决方案表格的专用列"
+        },
+        "ar": {
+          "name": "أعمدة حلول تركز الثروة",
+          "description": "الأعمدة الخاصة بجدول حلول تركز الثروة"
+        }
+      }
     },
     {
       "name": "wealth concentration solution columns solution",
       "from": "wealth concentration solution columns",
       "verb": "has a",
-      "to": "solution"
+      "to": "solution",
+      "translations": {
+        "de": {
+          "name": "Spalte Lösung der Lösungen gegen Vermögenskonzentration"
+        },
+        "it": {
+          "name": "colonna soluzione delle soluzioni alla concentrazione della ricchezza"
+        },
+        "fr": {
+          "name": "colonne solution des solutions à la concentration de la richesse"
+        },
+        "es": {
+          "name": "columna solución de las soluciones a la concentración de la riqueza"
+        },
+        "zh": {
+          "name": "财富集中解决方案的解决方案列"
+        },
+        "ar": {
+          "name": "عمود الحل لحلول تركز الثروة"
+        }
+      }
     },
     {
       "name": "wealth concentration solution columns loss reduction",
       "from": "wealth concentration solution columns",
       "verb": "has a",
-      "to": "loss reduction in percent"
+      "to": "loss reduction in percent",
+      "translations": {
+        "de": {
+          "name": "Spalte Verlustreduktion der Lösungen gegen Vermögenskonzentration"
+        },
+        "it": {
+          "name": "colonna riduzione della perdita delle soluzioni alla concentrazione della ricchezza"
+        },
+        "fr": {
+          "name": "colonne réduction de la perte des solutions à la concentration de la richesse"
+        },
+        "es": {
+          "name": "columna reducción de la pérdida de las soluciones a la concentración de la riqueza"
+        },
+        "zh": {
+          "name": "财富集中解决方案的损失削减列"
+        },
+        "ar": {
+          "name": "عمود تخفيض الخسارة لحلول تركز الثروة"
+        }
+      }
     },
     {
       "name": "wealth concentration solution columns potential gain in htp",
       "from": "wealth concentration solution columns",
       "verb": "has a",
-      "to": "potential gain in htp"
+      "to": "potential gain in htp",
+      "translations": {
+        "de": {
+          "name": "Spalte potenzieller Gewinn in htp der Lösungen gegen Vermögenskonzentration"
+        },
+        "it": {
+          "name": "colonna guadagno potenziale in htp delle soluzioni alla concentrazione della ricchezza"
+        },
+        "fr": {
+          "name": "colonne gain potentiel en htp des solutions à la concentration de la richesse"
+        },
+        "es": {
+          "name": "columna ganancia potencial en htp de las soluciones a la concentración de la riqueza"
+        },
+        "zh": {
+          "name": "财富集中解决方案的以 htp 计潜在增益列"
+        },
+        "ar": {
+          "name": "عمود الكسب المحتمل بـ htp لحلول تركز الثروة"
+        }
+      }
     },
     {
       "name": "wealth concentration solution columns initial effort",
       "from": "wealth concentration solution columns",
       "verb": "has a",
-      "to": "initial effort in person year"
+      "to": "initial effort in person year",
+      "translations": {
+        "de": {
+          "name": "Spalte Anfangsaufwand der Lösungen gegen Vermögenskonzentration"
+        },
+        "it": {
+          "name": "colonna sforzo iniziale delle soluzioni alla concentrazione della ricchezza"
+        },
+        "fr": {
+          "name": "colonne effort initial des solutions à la concentration de la richesse"
+        },
+        "es": {
+          "name": "columna esfuerzo inicial de las soluciones a la concentración de la riqueza"
+        },
+        "zh": {
+          "name": "财富集中解决方案的初始工作量列"
+        },
+        "ar": {
+          "name": "عمود الجهد الأولي لحلول تركز الثروة"
+        }
+      }
     },
     {
       "from": "wealth concentration solution columns loss reduction",
@@ -1099,13 +3445,59 @@
       "description": "the own default sorting of the table of the wealth concentration solutions, the biggest potential gain on top",
       "from": "wealth concentration solution",
       "verb": "has a",
-      "to": "table sort"
+      "to": "table sort",
+      "translations": {
+        "de": {
+          "name": "Sortierung der Lösungen gegen Vermögenskonzentration",
+          "description": "die eigene Standardsortierung der Tabelle der Lösungen gegen Vermögenskonzentration, der größte potenzielle Gewinn oben"
+        },
+        "it": {
+          "name": "ordinamento delle soluzioni alla concentrazione della ricchezza",
+          "description": "l'ordinamento predefinito proprio della tabella delle soluzioni alla concentrazione della ricchezza, il guadagno potenziale maggiore in cima"
+        },
+        "fr": {
+          "name": "tri des solutions à la concentration de la richesse",
+          "description": "le tri par défaut propre au tableau des solutions à la concentration de la richesse, le plus grand gain potentiel en haut"
+        },
+        "es": {
+          "name": "ordenación de las soluciones a la concentración de la riqueza",
+          "description": "la ordenación predeterminada propia de la tabla de las soluciones a la concentración de la riqueza, la mayor ganancia potencial arriba"
+        },
+        "zh": {
+          "name": "财富集中解决方案排序",
+          "description": "财富集中解决方案表格的专用默认排序，潜在增益最大的排在最上面"
+        },
+        "ar": {
+          "name": "فرز حلول تركز الثروة",
+          "description": "الفرز الافتراضي الخاص بجدول حلول تركز الثروة، مع أكبر كسب محتمل في الأعلى"
+        }
+      }
     },
     {
       "name": "wealth concentration solution sort numeric descending of potential gain in htp",
       "from": "wealth concentration solution sort",
       "verb": "has a",
-      "to": "numeric descending of potential gain in htp"
+      "to": "numeric descending of potential gain in htp",
+      "translations": {
+        "de": {
+          "name": "Sortierung der Lösungen gegen Vermögenskonzentration numerisch absteigend nach potenziellem Gewinn in htp"
+        },
+        "it": {
+          "name": "ordinamento delle soluzioni alla concentrazione della ricchezza numerico decrescente per guadagno potenziale in htp"
+        },
+        "fr": {
+          "name": "tri des solutions à la concentration de la richesse numérique décroissant selon le gain potentiel en htp"
+        },
+        "es": {
+          "name": "ordenación de las soluciones a la concentración de la riqueza numérica descendente por ganancia potencial en htp"
+        },
+        "zh": {
+          "name": "财富集中解决方案按以 htp 计潜在增益数值降序排序"
+        },
+        "ar": {
+          "name": "فرز تنازلي رقمي لحلول تركز الثروة حسب الكسب المحتمل بـ htp"
+        }
+      }
     },
     {
       "name": "percent htp",
@@ -1194,7 +3586,33 @@
     {
       "name": "Jäger, Schoefer & Heining 2021",
       "description": "Jäger, S., Schoefer, B., Heining, J. (2021) Labor in the Boardroom. The Quarterly Journal of Economics 136(2), 669-725",
-      "doi": "10.1093/qje/qjaa038"
+      "doi": "10.1093/qje/qjaa038",
+      "translations": {
+        "de": {
+          "name": "Jäger, Schoefer & Heining 2021",
+          "description": "Jäger, S., Schoefer, B., Heining, J. (2021) Labor in the Boardroom. The Quarterly Journal of Economics 136(2), 669-725"
+        },
+        "it": {
+          "name": "Jäger, Schoefer & Heining 2021",
+          "description": "Jäger, S., Schoefer, B., Heining, J. (2021) Labor in the Boardroom. The Quarterly Journal of Economics 136(2), 669-725"
+        },
+        "fr": {
+          "name": "Jäger, Schoefer & Heining 2021",
+          "description": "Jäger, S., Schoefer, B., Heining, J. (2021) Labor in the Boardroom. The Quarterly Journal of Economics 136(2), 669-725"
+        },
+        "es": {
+          "name": "Jäger, Schoefer & Heining 2021",
+          "description": "Jäger, S., Schoefer, B., Heining, J. (2021) Labor in the Boardroom. The Quarterly Journal of Economics 136(2), 669-725"
+        },
+        "zh": {
+          "name": "Jäger, Schoefer & Heining 2021",
+          "description": "Jäger, S., Schoefer, B., Heining, J. (2021) Labor in the Boardroom. The Quarterly Journal of Economics 136(2), 669-725"
+        },
+        "ar": {
+          "name": "Jäger, Schoefer & Heining 2021",
+          "description": "Jäger, S., Schoefer, B., Heining, J. (2021) Labor in the Boardroom. The Quarterly Journal of Economics 136(2), 669-725"
+        }
+      }
     },
     {
       "name": "EU Tax Observatory (2023) Global Tax Evasion Report 2024",
@@ -1204,12 +3622,64 @@
     {
       "name": "Casi et al. 2020",
       "description": "Casi, E., Spengel, C., Stage, B. (2020) Cross-border tax evasion after the common reporting standard: Game over? Journal of Public Economics 190, 104240",
-      "doi": "10.1016/j.jpubeco.2020.104240"
+      "doi": "10.1016/j.jpubeco.2020.104240",
+      "translations": {
+        "de": {
+          "name": "Casi et al. 2020",
+          "description": "Casi, E., Spengel, C., Stage, B. (2020) Cross-border tax evasion after the common reporting standard: Game over? Journal of Public Economics 190, 104240"
+        },
+        "it": {
+          "name": "Casi et al. 2020",
+          "description": "Casi, E., Spengel, C., Stage, B. (2020) Cross-border tax evasion after the common reporting standard: Game over? Journal of Public Economics 190, 104240"
+        },
+        "fr": {
+          "name": "Casi et al. 2020",
+          "description": "Casi, E., Spengel, C., Stage, B. (2020) Cross-border tax evasion after the common reporting standard: Game over? Journal of Public Economics 190, 104240"
+        },
+        "es": {
+          "name": "Casi et al. 2020",
+          "description": "Casi, E., Spengel, C., Stage, B. (2020) Cross-border tax evasion after the common reporting standard: Game over? Journal of Public Economics 190, 104240"
+        },
+        "zh": {
+          "name": "Casi et al. 2020",
+          "description": "Casi, E., Spengel, C., Stage, B. (2020) Cross-border tax evasion after the common reporting standard: Game over? Journal of Public Economics 190, 104240"
+        },
+        "ar": {
+          "name": "Casi et al. 2020",
+          "description": "Casi, E., Spengel, C., Stage, B. (2020) Cross-border tax evasion after the common reporting standard: Game over? Journal of Public Economics 190, 104240"
+        }
+      }
     },
     {
       "name": "OECD 2024 AEOI peer review",
       "description": "OECD Global Forum on Transparency and Exchange of Information for Tax Purposes (2024) Peer Review of the Automatic Exchange of Financial Account Information 2024 Update. OECD Publishing, Paris",
-      "url": "https://www.oecd.org/en/publications/peer-review-of-the-automatic-exchange-of-financial-account-information-2024-update_1aa02413-en"
+      "url": "https://www.oecd.org/en/publications/peer-review-of-the-automatic-exchange-of-financial-account-information-2024-update_1aa02413-en",
+      "translations": {
+        "de": {
+          "name": "OECD 2024 AEOI peer review",
+          "description": "OECD Global Forum on Transparency and Exchange of Information for Tax Purposes (2024) Peer Review of the Automatic Exchange of Financial Account Information 2024 Update. OECD Publishing, Paris"
+        },
+        "it": {
+          "name": "OECD 2024 AEOI peer review",
+          "description": "OECD Global Forum on Transparency and Exchange of Information for Tax Purposes (2024) Peer Review of the Automatic Exchange of Financial Account Information 2024 Update. OECD Publishing, Paris"
+        },
+        "fr": {
+          "name": "OECD 2024 AEOI peer review",
+          "description": "OECD Global Forum on Transparency and Exchange of Information for Tax Purposes (2024) Peer Review of the Automatic Exchange of Financial Account Information 2024 Update. OECD Publishing, Paris"
+        },
+        "es": {
+          "name": "OECD 2024 AEOI peer review",
+          "description": "OECD Global Forum on Transparency and Exchange of Information for Tax Purposes (2024) Peer Review of the Automatic Exchange of Financial Account Information 2024 Update. OECD Publishing, Paris"
+        },
+        "zh": {
+          "name": "OECD 2024 AEOI peer review",
+          "description": "OECD Global Forum on Transparency and Exchange of Information for Tax Purposes (2024) Peer Review of the Automatic Exchange of Financial Account Information 2024 Update. OECD Publishing, Paris"
+        },
+        "ar": {
+          "name": "OECD 2024 AEOI peer review",
+          "description": "OECD Global Forum on Transparency and Exchange of Information for Tax Purposes (2024) Peer Review of the Automatic Exchange of Financial Account Information 2024 Update. OECD Publishing, Paris"
+        }
+      }
     },
     {
       "name": "Zucman (2013)",
@@ -1219,32 +3689,188 @@
     {
       "name": "Collin et al. 2025",
       "description": "Collin, M., Hollenbach, F. M., Szakonyi, D. (2025) The End of Londongrad? Ownership transparency and Offshore Investment in Real Estate. EU Tax Observatory Working Paper 028 (earlier version WIDER Working Paper 2023/11)",
-      "url": "https://www.taxobservatory.eu/www-site/uploads/2025/03/The-End-of-Londongrad.pdf"
+      "url": "https://www.taxobservatory.eu/www-site/uploads/2025/03/The-End-of-Londongrad.pdf",
+      "translations": {
+        "de": {
+          "name": "Collin et al. 2025",
+          "description": "Collin, M., Hollenbach, F. M., Szakonyi, D. (2025) The End of Londongrad? Ownership transparency and Offshore Investment in Real Estate. EU Tax Observatory Working Paper 028 (frühere Fassung WIDER Working Paper 2023/11)"
+        },
+        "it": {
+          "name": "Collin et al. 2025",
+          "description": "Collin, M., Hollenbach, F. M., Szakonyi, D. (2025) The End of Londongrad? Ownership transparency and Offshore Investment in Real Estate. EU Tax Observatory Working Paper 028 (versione precedente WIDER Working Paper 2023/11)"
+        },
+        "fr": {
+          "name": "Collin et al. 2025",
+          "description": "Collin, M., Hollenbach, F. M., Szakonyi, D. (2025) The End of Londongrad? Ownership transparency and Offshore Investment in Real Estate. EU Tax Observatory Working Paper 028 (version antérieure WIDER Working Paper 2023/11)"
+        },
+        "es": {
+          "name": "Collin et al. 2025",
+          "description": "Collin, M., Hollenbach, F. M., Szakonyi, D. (2025) The End of Londongrad? Ownership transparency and Offshore Investment in Real Estate. EU Tax Observatory Working Paper 028 (versión anterior WIDER Working Paper 2023/11)"
+        },
+        "zh": {
+          "name": "Collin et al. 2025",
+          "description": "Collin, M., Hollenbach, F. M., Szakonyi, D. (2025) The End of Londongrad? Ownership transparency and Offshore Investment in Real Estate. EU Tax Observatory Working Paper 028（早期版本为 WIDER Working Paper 2023/11）"
+        },
+        "ar": {
+          "name": "Collin et al. 2025",
+          "description": "Collin, M., Hollenbach, F. M., Szakonyi, D. (2025) The End of Londongrad? Ownership transparency and Offshore Investment in Real Estate. EU Tax Observatory Working Paper 028 (النسخة السابقة WIDER Working Paper 2023/11)"
+        }
+      }
     },
     {
       "name": "Leiserson and Yagan 2021",
       "description": "Leiserson, G., Yagan, D. (2021) What Is the Average Federal Individual Income Tax Rate on the Wealthiest Americans? Council of Economic Advisers and Office of Management and Budget, The White House",
-      "url": "https://bidenwhitehouse.archives.gov/cea/written-materials/2021/09/23/what-is-the-average-federal-individual-income-tax-rate-on-the-wealthiest-americans/"
+      "url": "https://bidenwhitehouse.archives.gov/cea/written-materials/2021/09/23/what-is-the-average-federal-individual-income-tax-rate-on-the-wealthiest-americans/",
+      "translations": {
+        "de": {
+          "name": "Leiserson and Yagan 2021",
+          "description": "Leiserson, G., Yagan, D. (2021) What Is the Average Federal Individual Income Tax Rate on the Wealthiest Americans? Council of Economic Advisers und Office of Management and Budget, The White House"
+        },
+        "it": {
+          "name": "Leiserson and Yagan 2021",
+          "description": "Leiserson, G., Yagan, D. (2021) What Is the Average Federal Individual Income Tax Rate on the Wealthiest Americans? Council of Economic Advisers e Office of Management and Budget, The White House"
+        },
+        "fr": {
+          "name": "Leiserson and Yagan 2021",
+          "description": "Leiserson, G., Yagan, D. (2021) What Is the Average Federal Individual Income Tax Rate on the Wealthiest Americans? Council of Economic Advisers et Office of Management and Budget, The White House"
+        },
+        "es": {
+          "name": "Leiserson and Yagan 2021",
+          "description": "Leiserson, G., Yagan, D. (2021) What Is the Average Federal Individual Income Tax Rate on the Wealthiest Americans? Council of Economic Advisers y Office of Management and Budget, The White House"
+        },
+        "zh": {
+          "name": "Leiserson and Yagan 2021",
+          "description": "Leiserson, G., Yagan, D. (2021) What Is the Average Federal Individual Income Tax Rate on the Wealthiest Americans? Council of Economic Advisers 和 Office of Management and Budget，The White House"
+        },
+        "ar": {
+          "name": "Leiserson and Yagan 2021",
+          "description": "Leiserson, G., Yagan, D. (2021) What Is the Average Federal Individual Income Tax Rate on the Wealthiest Americans? Council of Economic Advisers وOffice of Management and Budget، The White House"
+        }
+      }
     },
     {
       "name": "OECD 2021 inheritance taxation",
       "description": "OECD (2021) Inheritance Taxation in OECD Countries. OECD Tax Policy Studies No. 28, OECD Publishing, Paris",
-      "doi": "10.1787/e2879a7d-en"
+      "doi": "10.1787/e2879a7d-en",
+      "translations": {
+        "de": {
+          "name": "OECD 2021 inheritance taxation",
+          "description": "OECD (2021) Inheritance Taxation in OECD Countries. OECD Tax Policy Studies No. 28, OECD Publishing, Paris"
+        },
+        "it": {
+          "name": "OECD 2021 inheritance taxation",
+          "description": "OECD (2021) Inheritance Taxation in OECD Countries. OECD Tax Policy Studies No. 28, OECD Publishing, Paris"
+        },
+        "fr": {
+          "name": "OECD 2021 inheritance taxation",
+          "description": "OECD (2021) Inheritance Taxation in OECD Countries. OECD Tax Policy Studies No. 28, OECD Publishing, Paris"
+        },
+        "es": {
+          "name": "OECD 2021 inheritance taxation",
+          "description": "OECD (2021) Inheritance Taxation in OECD Countries. OECD Tax Policy Studies No. 28, OECD Publishing, Paris"
+        },
+        "zh": {
+          "name": "OECD 2021 inheritance taxation",
+          "description": "OECD (2021) Inheritance Taxation in OECD Countries. OECD Tax Policy Studies No. 28, OECD Publishing, Paris"
+        },
+        "ar": {
+          "name": "OECD 2021 inheritance taxation",
+          "description": "OECD (2021) Inheritance Taxation in OECD Countries. OECD Tax Policy Studies No. 28, OECD Publishing, Paris"
+        }
+      }
     },
     {
       "name": "Agersnap and Zidar 2021",
       "description": "Agersnap, O., Zidar, O. (2021) The Tax Elasticity of Capital Gains and Revenue-Maximizing Rates. American Economic Review: Insights 3(4), 399-416",
-      "doi": "10.1257/aeri.20200535"
+      "doi": "10.1257/aeri.20200535",
+      "translations": {
+        "de": {
+          "name": "Agersnap and Zidar 2021",
+          "description": "Agersnap, O., Zidar, O. (2021) The Tax Elasticity of Capital Gains and Revenue-Maximizing Rates. American Economic Review: Insights 3(4), 399-416"
+        },
+        "it": {
+          "name": "Agersnap and Zidar 2021",
+          "description": "Agersnap, O., Zidar, O. (2021) The Tax Elasticity of Capital Gains and Revenue-Maximizing Rates. American Economic Review: Insights 3(4), 399-416"
+        },
+        "fr": {
+          "name": "Agersnap and Zidar 2021",
+          "description": "Agersnap, O., Zidar, O. (2021) The Tax Elasticity of Capital Gains and Revenue-Maximizing Rates. American Economic Review: Insights 3(4), 399-416"
+        },
+        "es": {
+          "name": "Agersnap and Zidar 2021",
+          "description": "Agersnap, O., Zidar, O. (2021) The Tax Elasticity of Capital Gains and Revenue-Maximizing Rates. American Economic Review: Insights 3(4), 399-416"
+        },
+        "zh": {
+          "name": "Agersnap and Zidar 2021",
+          "description": "Agersnap, O., Zidar, O. (2021) The Tax Elasticity of Capital Gains and Revenue-Maximizing Rates. American Economic Review: Insights 3(4), 399-416"
+        },
+        "ar": {
+          "name": "Agersnap and Zidar 2021",
+          "description": "Agersnap, O., Zidar, O. (2021) The Tax Elasticity of Capital Gains and Revenue-Maximizing Rates. American Economic Review: Insights 3(4), 399-416"
+        }
+      }
     },
     {
       "name": "Zucman 2024",
       "description": "Zucman, G. (2024) A blueprint for a coordinated minimum effective taxation standard for ultra-high-net-worth individuals. Report commissioned by the Brazilian G20 presidency, EU Tax Observatory",
-      "url": "https://taxobservatory.world/publication/a-blueprint-for-a-coordinated-minimum-effective-taxation-standard-for-ultra-high-net-worth-individuals/"
+      "url": "https://taxobservatory.world/publication/a-blueprint-for-a-coordinated-minimum-effective-taxation-standard-for-ultra-high-net-worth-individuals/",
+      "translations": {
+        "de": {
+          "name": "Zucman 2024",
+          "description": "Zucman, G. (2024) A blueprint for a coordinated minimum effective taxation standard for ultra-high-net-worth individuals. Bericht im Auftrag der brasilianischen G20-Präsidentschaft, EU Tax Observatory"
+        },
+        "it": {
+          "name": "Zucman 2024",
+          "description": "Zucman, G. (2024) A blueprint for a coordinated minimum effective taxation standard for ultra-high-net-worth individuals. Rapporto commissionato dalla presidenza brasiliana del G20, EU Tax Observatory"
+        },
+        "fr": {
+          "name": "Zucman 2024",
+          "description": "Zucman, G. (2024) A blueprint for a coordinated minimum effective taxation standard for ultra-high-net-worth individuals. Rapport commandé par la présidence brésilienne du G20, EU Tax Observatory"
+        },
+        "es": {
+          "name": "Zucman 2024",
+          "description": "Zucman, G. (2024) A blueprint for a coordinated minimum effective taxation standard for ultra-high-net-worth individuals. Informe encargado por la presidencia brasileña del G20, EU Tax Observatory"
+        },
+        "zh": {
+          "name": "Zucman 2024",
+          "description": "Zucman, G. (2024) A blueprint for a coordinated minimum effective taxation standard for ultra-high-net-worth individuals。受 G20 巴西主席国委托撰写的报告，EU Tax Observatory"
+        },
+        "ar": {
+          "name": "Zucman 2024",
+          "description": "Zucman, G. (2024) A blueprint for a coordinated minimum effective taxation standard for ultra-high-net-worth individuals. تقرير بتكليف من الرئاسة البرازيلية لمجموعة العشرين، EU Tax Observatory"
+        }
+      }
     },
     {
       "name": "Knoll et al. 2017",
       "description": "Knoll, K., Schularick, M., Steger, T. (2017) No Price Like Home: Global House Prices, 1870-2012. American Economic Review 107(2), 331-353",
-      "doi": "10.1257/aer.20150501"
+      "doi": "10.1257/aer.20150501",
+      "translations": {
+        "de": {
+          "name": "Knoll et al. 2017",
+          "description": "Knoll, K., Schularick, M., Steger, T. (2017) No Price Like Home: Global House Prices, 1870-2012. American Economic Review 107(2), 331-353"
+        },
+        "it": {
+          "name": "Knoll et al. 2017",
+          "description": "Knoll, K., Schularick, M., Steger, T. (2017) No Price Like Home: Global House Prices, 1870-2012. American Economic Review 107(2), 331-353"
+        },
+        "fr": {
+          "name": "Knoll et al. 2017",
+          "description": "Knoll, K., Schularick, M., Steger, T. (2017) No Price Like Home: Global House Prices, 1870-2012. American Economic Review 107(2), 331-353"
+        },
+        "es": {
+          "name": "Knoll et al. 2017",
+          "description": "Knoll, K., Schularick, M., Steger, T. (2017) No Price Like Home: Global House Prices, 1870-2012. American Economic Review 107(2), 331-353"
+        },
+        "zh": {
+          "name": "Knoll et al. 2017",
+          "description": "Knoll, K., Schularick, M., Steger, T. (2017) No Price Like Home: Global House Prices, 1870-2012. American Economic Review 107(2), 331-353"
+        },
+        "ar": {
+          "name": "Knoll et al. 2017",
+          "description": "Knoll, K., Schularick, M., Steger, T. (2017) No Price Like Home: Global House Prices, 1870-2012. American Economic Review 107(2), 331-353"
+        }
+      }
     },
     {
       "name": "Corak (2013)",
@@ -1254,27 +3880,157 @@
     {
       "name": "UNESCO GEM 2023",
       "description": "UNESCO Global Education Monitoring Report (2023) Can countries afford their national SDG 4 benchmarks? GEM Report policy paper, UNESCO, Paris",
-      "url": "https://unesdoc.unesco.org/ark:/48223/pf0000385004"
+      "url": "https://unesdoc.unesco.org/ark:/48223/pf0000385004",
+      "translations": {
+        "de": {
+          "name": "UNESCO GEM 2023",
+          "description": "UNESCO Global Education Monitoring Report (2023) Can countries afford their national SDG 4 benchmarks? GEM Report policy paper, UNESCO, Paris"
+        },
+        "it": {
+          "name": "UNESCO GEM 2023",
+          "description": "UNESCO Global Education Monitoring Report (2023) Can countries afford their national SDG 4 benchmarks? GEM Report policy paper, UNESCO, Paris"
+        },
+        "fr": {
+          "name": "UNESCO GEM 2023",
+          "description": "UNESCO Global Education Monitoring Report (2023) Can countries afford their national SDG 4 benchmarks? GEM Report policy paper, UNESCO, Paris"
+        },
+        "es": {
+          "name": "UNESCO GEM 2023",
+          "description": "UNESCO Global Education Monitoring Report (2023) Can countries afford their national SDG 4 benchmarks? GEM Report policy paper, UNESCO, Paris"
+        },
+        "zh": {
+          "name": "UNESCO GEM 2023",
+          "description": "UNESCO Global Education Monitoring Report (2023) Can countries afford their national SDG 4 benchmarks? GEM Report policy paper, UNESCO, Paris"
+        },
+        "ar": {
+          "name": "UNESCO GEM 2023",
+          "description": "UNESCO Global Education Monitoring Report (2023) Can countries afford their national SDG 4 benchmarks? GEM Report policy paper, UNESCO, Paris"
+        }
+      }
     },
     {
       "name": "Causa et al. 2019",
       "description": "Causa, O., Woloszko, N., Leite Neves, D. (2019) Housing, wealth accumulation and wealth distribution: Evidence and stylized facts. OECD Economics Department Working Papers No. 1588, OECD Publishing, Paris",
-      "doi": "10.1787/86954c10-en"
+      "doi": "10.1787/86954c10-en",
+      "translations": {
+        "de": {
+          "name": "Causa et al. 2019",
+          "description": "Causa, O., Woloszko, N., Leite Neves, D. (2019) Housing, wealth accumulation and wealth distribution: Evidence and stylized facts. OECD Economics Department Working Papers No. 1588, OECD Publishing, Paris"
+        },
+        "it": {
+          "name": "Causa et al. 2019",
+          "description": "Causa, O., Woloszko, N., Leite Neves, D. (2019) Housing, wealth accumulation and wealth distribution: Evidence and stylized facts. OECD Economics Department Working Papers No. 1588, OECD Publishing, Paris"
+        },
+        "fr": {
+          "name": "Causa et al. 2019",
+          "description": "Causa, O., Woloszko, N., Leite Neves, D. (2019) Housing, wealth accumulation and wealth distribution: Evidence and stylized facts. OECD Economics Department Working Papers No. 1588, OECD Publishing, Paris"
+        },
+        "es": {
+          "name": "Causa et al. 2019",
+          "description": "Causa, O., Woloszko, N., Leite Neves, D. (2019) Housing, wealth accumulation and wealth distribution: Evidence and stylized facts. OECD Economics Department Working Papers No. 1588, OECD Publishing, Paris"
+        },
+        "zh": {
+          "name": "Causa et al. 2019",
+          "description": "Causa, O., Woloszko, N., Leite Neves, D. (2019) Housing, wealth accumulation and wealth distribution: Evidence and stylized facts. OECD Economics Department Working Papers No. 1588, OECD Publishing, Paris"
+        },
+        "ar": {
+          "name": "Causa et al. 2019",
+          "description": "Causa, O., Woloszko, N., Leite Neves, D. (2019) Housing, wealth accumulation and wealth distribution: Evidence and stylized facts. OECD Economics Department Working Papers No. 1588, OECD Publishing, Paris"
+        }
+      }
     },
     {
       "name": "Farber et al. 2021",
       "description": "Farber, H. S., Herbst, D., Kuziemko, I., Naidu, S. (2021) Unions and Inequality over the Twentieth Century: New Evidence from Survey Data. Quarterly Journal of Economics 136(3), 1325-1385",
-      "doi": "10.1093/qje/qjab012"
+      "doi": "10.1093/qje/qjab012",
+      "translations": {
+        "de": {
+          "name": "Farber et al. 2021",
+          "description": "Farber, H. S., Herbst, D., Kuziemko, I., Naidu, S. (2021) Unions and Inequality over the Twentieth Century: New Evidence from Survey Data. Quarterly Journal of Economics 136(3), 1325-1385"
+        },
+        "it": {
+          "name": "Farber et al. 2021",
+          "description": "Farber, H. S., Herbst, D., Kuziemko, I., Naidu, S. (2021) Unions and Inequality over the Twentieth Century: New Evidence from Survey Data. Quarterly Journal of Economics 136(3), 1325-1385"
+        },
+        "fr": {
+          "name": "Farber et al. 2021",
+          "description": "Farber, H. S., Herbst, D., Kuziemko, I., Naidu, S. (2021) Unions and Inequality over the Twentieth Century: New Evidence from Survey Data. Quarterly Journal of Economics 136(3), 1325-1385"
+        },
+        "es": {
+          "name": "Farber et al. 2021",
+          "description": "Farber, H. S., Herbst, D., Kuziemko, I., Naidu, S. (2021) Unions and Inequality over the Twentieth Century: New Evidence from Survey Data. Quarterly Journal of Economics 136(3), 1325-1385"
+        },
+        "zh": {
+          "name": "Farber et al. 2021",
+          "description": "Farber, H. S., Herbst, D., Kuziemko, I., Naidu, S. (2021) Unions and Inequality over the Twentieth Century: New Evidence from Survey Data. Quarterly Journal of Economics 136(3), 1325-1385"
+        },
+        "ar": {
+          "name": "Farber et al. 2021",
+          "description": "Farber, H. S., Herbst, D., Kuziemko, I., Naidu, S. (2021) Unions and Inequality over the Twentieth Century: New Evidence from Survey Data. Quarterly Journal of Economics 136(3), 1325-1385"
+        }
+      }
     },
     {
       "name": "OECD 2019 Negotiating Our Way Up",
       "description": "OECD (2019) Negotiating Our Way Up: Collective Bargaining in a Changing World of Work. OECD Publishing, Paris",
-      "doi": "10.1787/1fd2da34-en"
+      "doi": "10.1787/1fd2da34-en",
+      "translations": {
+        "de": {
+          "name": "OECD 2019 Negotiating Our Way Up",
+          "description": "OECD (2019) Negotiating Our Way Up: Collective Bargaining in a Changing World of Work. OECD Publishing, Paris"
+        },
+        "it": {
+          "name": "OECD 2019 Negotiating Our Way Up",
+          "description": "OECD (2019) Negotiating Our Way Up: Collective Bargaining in a Changing World of Work. OECD Publishing, Paris"
+        },
+        "fr": {
+          "name": "OECD 2019 Negotiating Our Way Up",
+          "description": "OECD (2019) Negotiating Our Way Up: Collective Bargaining in a Changing World of Work. OECD Publishing, Paris"
+        },
+        "es": {
+          "name": "OECD 2019 Negotiating Our Way Up",
+          "description": "OECD (2019) Negotiating Our Way Up: Collective Bargaining in a Changing World of Work. OECD Publishing, Paris"
+        },
+        "zh": {
+          "name": "OECD 2019 Negotiating Our Way Up",
+          "description": "OECD (2019) Negotiating Our Way Up: Collective Bargaining in a Changing World of Work. OECD Publishing, Paris"
+        },
+        "ar": {
+          "name": "OECD 2019 Negotiating Our Way Up",
+          "description": "OECD (2019) Negotiating Our Way Up: Collective Bargaining in a Changing World of Work. OECD Publishing, Paris"
+        }
+      }
     },
     {
       "name": "Engbom and Moser 2022",
       "description": "Engbom, N., Moser, C. (2022) Earnings Inequality and the Minimum Wage: Evidence from Brazil. American Economic Review 112(12), 3803-3847",
-      "doi": "10.1257/aer.20181506"
+      "doi": "10.1257/aer.20181506",
+      "translations": {
+        "de": {
+          "name": "Engbom and Moser 2022",
+          "description": "Engbom, N., Moser, C. (2022) Earnings Inequality and the Minimum Wage: Evidence from Brazil. American Economic Review 112(12), 3803-3847"
+        },
+        "it": {
+          "name": "Engbom and Moser 2022",
+          "description": "Engbom, N., Moser, C. (2022) Earnings Inequality and the Minimum Wage: Evidence from Brazil. American Economic Review 112(12), 3803-3847"
+        },
+        "fr": {
+          "name": "Engbom and Moser 2022",
+          "description": "Engbom, N., Moser, C. (2022) Earnings Inequality and the Minimum Wage: Evidence from Brazil. American Economic Review 112(12), 3803-3847"
+        },
+        "es": {
+          "name": "Engbom and Moser 2022",
+          "description": "Engbom, N., Moser, C. (2022) Earnings Inequality and the Minimum Wage: Evidence from Brazil. American Economic Review 112(12), 3803-3847"
+        },
+        "zh": {
+          "name": "Engbom and Moser 2022",
+          "description": "Engbom, N., Moser, C. (2022) Earnings Inequality and the Minimum Wage: Evidence from Brazil. American Economic Review 112(12), 3803-3847"
+        },
+        "ar": {
+          "name": "Engbom and Moser 2022",
+          "description": "Engbom, N., Moser, C. (2022) Earnings Inequality and the Minimum Wage: Evidence from Brazil. American Economic Review 112(12), 3803-3847"
+        }
+      }
     },
     {
       "name": "ILO 2020 Global Wage Report",
@@ -1284,22 +4040,126 @@
     {
       "name": "Zewde 2020",
       "description": "Zewde, N. (2020) Universal Baby Bonds Reduce Black-White Wealth Inequality, Progressively Raise Net Worth of All Young Adults. Review of Black Political Economy 47(1), 3-19",
-      "doi": "10.1177/0034644619885321"
+      "doi": "10.1177/0034644619885321",
+      "translations": {
+        "de": {
+          "name": "Zewde 2020",
+          "description": "Zewde, N. (2020) Universal Baby Bonds Reduce Black-White Wealth Inequality, Progressively Raise Net Worth of All Young Adults. Review of Black Political Economy 47(1), 3-19"
+        },
+        "it": {
+          "name": "Zewde 2020",
+          "description": "Zewde, N. (2020) Universal Baby Bonds Reduce Black-White Wealth Inequality, Progressively Raise Net Worth of All Young Adults. Review of Black Political Economy 47(1), 3-19"
+        },
+        "fr": {
+          "name": "Zewde 2020",
+          "description": "Zewde, N. (2020) Universal Baby Bonds Reduce Black-White Wealth Inequality, Progressively Raise Net Worth of All Young Adults. Review of Black Political Economy 47(1), 3-19"
+        },
+        "es": {
+          "name": "Zewde 2020",
+          "description": "Zewde, N. (2020) Universal Baby Bonds Reduce Black-White Wealth Inequality, Progressively Raise Net Worth of All Young Adults. Review of Black Political Economy 47(1), 3-19"
+        },
+        "zh": {
+          "name": "Zewde 2020",
+          "description": "Zewde, N. (2020) Universal Baby Bonds Reduce Black-White Wealth Inequality, Progressively Raise Net Worth of All Young Adults. Review of Black Political Economy 47(1), 3-19"
+        },
+        "ar": {
+          "name": "Zewde 2020",
+          "description": "Zewde, N. (2020) Universal Baby Bonds Reduce Black-White Wealth Inequality, Progressively Raise Net Worth of All Young Adults. Review of Black Political Economy 47(1), 3-19"
+        }
+      }
     },
     {
       "name": "Ennis et al. 2019",
       "description": "Ennis, S. F., Gonzaga, P., Pike, C. (2019) Inequality: A hidden cost of market power. Oxford Review of Economic Policy 35(3), 518-549",
-      "doi": "10.1093/oxrep/grz017"
+      "doi": "10.1093/oxrep/grz017",
+      "translations": {
+        "de": {
+          "name": "Ennis et al. 2019",
+          "description": "Ennis, S. F., Gonzaga, P., Pike, C. (2019) Inequality: A hidden cost of market power. Oxford Review of Economic Policy 35(3), 518-549"
+        },
+        "it": {
+          "name": "Ennis et al. 2019",
+          "description": "Ennis, S. F., Gonzaga, P., Pike, C. (2019) Inequality: A hidden cost of market power. Oxford Review of Economic Policy 35(3), 518-549"
+        },
+        "fr": {
+          "name": "Ennis et al. 2019",
+          "description": "Ennis, S. F., Gonzaga, P., Pike, C. (2019) Inequality: A hidden cost of market power. Oxford Review of Economic Policy 35(3), 518-549"
+        },
+        "es": {
+          "name": "Ennis et al. 2019",
+          "description": "Ennis, S. F., Gonzaga, P., Pike, C. (2019) Inequality: A hidden cost of market power. Oxford Review of Economic Policy 35(3), 518-549"
+        },
+        "zh": {
+          "name": "Ennis et al. 2019",
+          "description": "Ennis, S. F., Gonzaga, P., Pike, C. (2019) Inequality: A hidden cost of market power. Oxford Review of Economic Policy 35(3), 518-549"
+        },
+        "ar": {
+          "name": "Ennis et al. 2019",
+          "description": "Ennis, S. F., Gonzaga, P., Pike, C. (2019) Inequality: A hidden cost of market power. Oxford Review of Economic Policy 35(3), 518-549"
+        }
+      }
     },
     {
       "name": "Piketty et al. 2014",
       "description": "Piketty, T., Saez, E., Stantcheva, S. (2014) Optimal Taxation of Top Labor Incomes: A Tale of Three Elasticities. American Economic Journal: Economic Policy 6(1), 230-271",
-      "doi": "10.1257/pol.6.1.230"
+      "doi": "10.1257/pol.6.1.230",
+      "translations": {
+        "de": {
+          "name": "Piketty et al. 2014",
+          "description": "Piketty, T., Saez, E., Stantcheva, S. (2014) Optimal Taxation of Top Labor Incomes: A Tale of Three Elasticities. American Economic Journal: Economic Policy 6(1), 230-271"
+        },
+        "it": {
+          "name": "Piketty et al. 2014",
+          "description": "Piketty, T., Saez, E., Stantcheva, S. (2014) Optimal Taxation of Top Labor Incomes: A Tale of Three Elasticities. American Economic Journal: Economic Policy 6(1), 230-271"
+        },
+        "fr": {
+          "name": "Piketty et al. 2014",
+          "description": "Piketty, T., Saez, E., Stantcheva, S. (2014) Optimal Taxation of Top Labor Incomes: A Tale of Three Elasticities. American Economic Journal: Economic Policy 6(1), 230-271"
+        },
+        "es": {
+          "name": "Piketty et al. 2014",
+          "description": "Piketty, T., Saez, E., Stantcheva, S. (2014) Optimal Taxation of Top Labor Incomes: A Tale of Three Elasticities. American Economic Journal: Economic Policy 6(1), 230-271"
+        },
+        "zh": {
+          "name": "Piketty et al. 2014",
+          "description": "Piketty, T., Saez, E., Stantcheva, S. (2014) Optimal Taxation of Top Labor Incomes: A Tale of Three Elasticities. American Economic Journal: Economic Policy 6(1), 230-271"
+        },
+        "ar": {
+          "name": "Piketty et al. 2014",
+          "description": "Piketty, T., Saez, E., Stantcheva, S. (2014) Optimal Taxation of Top Labor Incomes: A Tale of Three Elasticities. American Economic Journal: Economic Policy 6(1), 230-271"
+        }
+      }
     },
     {
       "name": "OECD 2018 net wealth taxes",
       "description": "OECD (2018) The Role and Design of Net Wealth Taxes in the OECD. OECD Tax Policy Studies No. 26, OECD Publishing, Paris",
-      "doi": "10.1787/9789264290303-en"
+      "doi": "10.1787/9789264290303-en",
+      "translations": {
+        "de": {
+          "name": "OECD 2018 net wealth taxes",
+          "description": "OECD (2018) The Role and Design of Net Wealth Taxes in the OECD. OECD Tax Policy Studies No. 26, OECD Publishing, Paris"
+        },
+        "it": {
+          "name": "OECD 2018 net wealth taxes",
+          "description": "OECD (2018) The Role and Design of Net Wealth Taxes in the OECD. OECD Tax Policy Studies No. 26, OECD Publishing, Paris"
+        },
+        "fr": {
+          "name": "OECD 2018 net wealth taxes",
+          "description": "OECD (2018) The Role and Design of Net Wealth Taxes in the OECD. OECD Tax Policy Studies No. 26, OECD Publishing, Paris"
+        },
+        "es": {
+          "name": "OECD 2018 net wealth taxes",
+          "description": "OECD (2018) The Role and Design of Net Wealth Taxes in the OECD. OECD Tax Policy Studies No. 26, OECD Publishing, Paris"
+        },
+        "zh": {
+          "name": "OECD 2018 net wealth taxes",
+          "description": "OECD (2018) The Role and Design of Net Wealth Taxes in the OECD. OECD Tax Policy Studies No. 26, OECD Publishing, Paris"
+        },
+        "ar": {
+          "name": "OECD 2018 net wealth taxes",
+          "description": "OECD (2018) The Role and Design of Net Wealth Taxes in the OECD. OECD Tax Policy Studies No. 26, OECD Publishing, Paris"
+        }
+      }
     },
     {
       "name": "Gilens & Page (2014)",
@@ -1309,7 +4169,33 @@
     {
       "name": "Gupta et al. 2002",
       "description": "Gupta, S., Davoodi, H., Alonso-Terme, R. (2002) Does corruption affect income inequality and poverty? Economics of Governance 3(1), 23-45",
-      "doi": "10.1007/s101010100039"
+      "doi": "10.1007/s101010100039",
+      "translations": {
+        "de": {
+          "name": "Gupta et al. 2002",
+          "description": "Gupta, S., Davoodi, H., Alonso-Terme, R. (2002) Does corruption affect income inequality and poverty? Economics of Governance 3(1), 23-45"
+        },
+        "it": {
+          "name": "Gupta et al. 2002",
+          "description": "Gupta, S., Davoodi, H., Alonso-Terme, R. (2002) Does corruption affect income inequality and poverty? Economics of Governance 3(1), 23-45"
+        },
+        "fr": {
+          "name": "Gupta et al. 2002",
+          "description": "Gupta, S., Davoodi, H., Alonso-Terme, R. (2002) Does corruption affect income inequality and poverty? Economics of Governance 3(1), 23-45"
+        },
+        "es": {
+          "name": "Gupta et al. 2002",
+          "description": "Gupta, S., Davoodi, H., Alonso-Terme, R. (2002) Does corruption affect income inequality and poverty? Economics of Governance 3(1), 23-45"
+        },
+        "zh": {
+          "name": "Gupta et al. 2002",
+          "description": "Gupta, S., Davoodi, H., Alonso-Terme, R. (2002) Does corruption affect income inequality and poverty? Economics of Governance 3(1), 23-45"
+        },
+        "ar": {
+          "name": "Gupta et al. 2002",
+          "description": "Gupta, S., Davoodi, H., Alonso-Terme, R. (2002) Does corruption affect income inequality and poverty? Economics of Governance 3(1), 23-45"
+        }
+      }
     }
   ],
   "values": [

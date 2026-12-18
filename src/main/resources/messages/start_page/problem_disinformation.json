@@ -18,7 +18,27 @@
       "name": "regulation"
     },
     {
-      "name": "discourse"
+      "name": "discourse",
+      "translations": {
+        "de": {
+          "name": "Diskurs"
+        },
+        "it": {
+          "name": "discorso"
+        },
+        "fr": {
+          "name": "discours"
+        },
+        "es": {
+          "name": "discurso"
+        },
+        "zh": {
+          "name": "话语"
+        },
+        "ar": {
+          "name": "خطاب"
+        }
+      }
     },
     {
       "name": "public"
@@ -134,7 +154,27 @@
       "name": "public discourse",
       "from": "discourse",
       "verb": "can be",
-      "to": "public"
+      "to": "public",
+      "translations": {
+        "de": {
+          "name": "öffentlicher Diskurs"
+        },
+        "it": {
+          "name": "discorso pubblico"
+        },
+        "fr": {
+          "name": "discours public"
+        },
+        "es": {
+          "name": "discurso público"
+        },
+        "zh": {
+          "name": "公共话语"
+        },
+        "ar": {
+          "name": "الخطاب العام"
+        }
+      }
     },
     {
       "name": "platform regulation",
@@ -257,7 +297,33 @@
       "description": "the share of the potential loss that the solution avoids, the share by which the platform regulation reduces the disinformation in the public discourse; the change of the disinformation is negative, because it is a reduction, while the avoided share of the loss is stated positive",
       "expression": "\"loss reduction\",\"percent\" = 0 - \"platform regulation\",\"disinformation\"",
       "latex": "r = -\\Delta d",
-      "assigned_word": "regulation"
+      "assigned_word": "regulation",
+      "translations": {
+        "de": {
+          "name": "Verlustreduktion durch Plattformregulierung",
+          "description": "der Anteil des potenziellen Verlusts, den die Lösung vermeidet, der Anteil, um den die Plattformregulierung die Desinformation im öffentlichen Diskurs verringert; die Veränderung der Desinformation ist negativ, weil sie eine Reduktion ist, während der vermiedene Anteil des Verlusts positiv angegeben wird"
+        },
+        "it": {
+          "name": "riduzione della perdita tramite regolamentazione delle piattaforme",
+          "description": "la quota della perdita potenziale che la soluzione evita, la quota di cui la regolamentazione delle piattaforme riduce la disinformazione nel discorso pubblico; la variazione della disinformazione è negativa, perché è una riduzione, mentre la quota evitata della perdita è indicata come positiva"
+        },
+        "fr": {
+          "name": "réduction de la perte par la régulation des plateformes",
+          "description": "la part de la perte potentielle que la solution évite, la part dont la régulation des plateformes réduit la désinformation dans le discours public ; la variation de la désinformation est négative, car c'est une réduction, tandis que la part évitée de la perte est indiquée positive"
+        },
+        "es": {
+          "name": "reducción de la pérdida mediante la regulación de plataformas",
+          "description": "la proporción de la pérdida potencial que evita la solución, la proporción en que la regulación de plataformas reduce la desinformación en el discurso público; el cambio de la desinformación es negativo, porque es una reducción, mientras que la proporción evitada de la pérdida se indica como positiva"
+        },
+        "zh": {
+          "name": "通过平台监管实现的损失削减",
+          "description": "该解决方案所避免的潜在损失份额，即平台监管使公共话语中的虚假信息减少的份额；虚假信息的变化为负值，因为它是一种削减，而所避免的损失份额以正值表示"
+        },
+        "ar": {
+          "name": "تخفيض الخسارة عبر تنظيم المنصات",
+          "description": "حصة الخسارة المحتملة التي يتجنبها الحل، أي الحصة التي يخفض بها تنظيم المنصات التضليل الإعلامي في الخطاب العام؛ والتغير في التضليل الإعلامي سالب لأنه تخفيض، بينما تُذكر الحصة المتجنبة من الخسارة موجبة"
+        }
+      }
     },
     {
       "name": "long run damage share of the GDP",
@@ -300,13 +366,65 @@
       "name": "Our World in Data: Democracy",
       "description": "Herre, B., Rodes-Guirao, L. & Ortiz-Ospina, E.: Democracy. Our World in Data. Tracks the share of people living in a democracy, which the concept paper section 2 names as the measured evidence for the effect of disinformation.",
       "url": "https://ourworldindata.org/democracy",
-      "type": "api"
+      "type": "api",
+      "translations": {
+        "de": {
+          "name": "Our World in Data: Democracy",
+          "description": "Herre, B., Rodes-Guirao, L. und Ortiz-Ospina, E.: Democracy. Our World in Data. Erfasst den Anteil der Menschen, die in einer Demokratie leben, den das Konzeptpapier in Abschnitt 2 als gemessenen Beleg für die Wirkung der Desinformation nennt."
+        },
+        "it": {
+          "name": "Our World in Data: Democracy",
+          "description": "Herre, B., Rodes-Guirao, L. e Ortiz-Ospina, E.: Democracy. Our World in Data. Rileva la quota di persone che vivono in una democrazia, che il documento concettuale, sezione 2, indica come prova misurata dell'effetto della disinformazione."
+        },
+        "fr": {
+          "name": "Our World in Data: Democracy",
+          "description": "Herre, B., Rodes-Guirao, L. et Ortiz-Ospina, E. : Democracy. Our World in Data. Suit la part des personnes vivant dans une démocratie, que la note conceptuelle, section 2, cite comme preuve mesurée de l'effet de la désinformation."
+        },
+        "es": {
+          "name": "Our World in Data: Democracy",
+          "description": "Herre, B., Rodes-Guirao, L. y Ortiz-Ospina, E.: Democracy. Our World in Data. Registra la proporción de personas que viven en una democracia, que el documento conceptual, sección 2, menciona como prueba medida del efecto de la desinformación."
+        },
+        "zh": {
+          "name": "Our World in Data: Democracy",
+          "description": "Herre, B.、Rodes-Guirao, L. 和 Ortiz-Ospina, E.：Democracy。Our World in Data。追踪生活在民主国家中的人口份额，概念文件第 2 节将其列为虚假信息影响的实测证据。"
+        },
+        "ar": {
+          "name": "Our World in Data: Democracy",
+          "description": "Herre, B. وRodes-Guirao, L. وOrtiz-Ospina, E.: Democracy. Our World in Data. يتتبع حصة الأشخاص الذين يعيشون في ظل الديمقراطية، وهي الحصة التي تذكرها الورقة المفاهيمية في القسم 2 بوصفها الدليل المقيس على أثر التضليل الإعلامي."
+        }
+      }
     },
     {
       "name": "Berns et al. (2005)",
       "description": "Berns, G. S., Chappelow, J., Zink, C. F., Pagnoni, G., Martin-Skurski, M. E. & Richards, J. (2005): Neurobiological Correlates of Social Conformity and Independence During Mental Rotation. Biological Psychiatry, 58(4), 245-253.",
       "doi": "10.1016/j.biopsych.2005.04.012",
-      "type": "PDF"
+      "type": "PDF",
+      "translations": {
+        "de": {
+          "name": "Berns et al. (2005)",
+          "description": "Berns, G. S., Chappelow, J., Zink, C. F., Pagnoni, G., Martin-Skurski, M. E. und Richards, J. (2005): Neurobiological Correlates of Social Conformity and Independence During Mental Rotation. Biological Psychiatry, 58(4), 245-253."
+        },
+        "it": {
+          "name": "Berns et al. (2005)",
+          "description": "Berns, G. S., Chappelow, J., Zink, C. F., Pagnoni, G., Martin-Skurski, M. E. e Richards, J. (2005): Neurobiological Correlates of Social Conformity and Independence During Mental Rotation. Biological Psychiatry, 58(4), 245-253."
+        },
+        "fr": {
+          "name": "Berns et al. (2005)",
+          "description": "Berns, G. S., Chappelow, J., Zink, C. F., Pagnoni, G., Martin-Skurski, M. E. et Richards, J. (2005) : Neurobiological Correlates of Social Conformity and Independence During Mental Rotation. Biological Psychiatry, 58(4), 245-253."
+        },
+        "es": {
+          "name": "Berns et al. (2005)",
+          "description": "Berns, G. S., Chappelow, J., Zink, C. F., Pagnoni, G., Martin-Skurski, M. E. y Richards, J. (2005): Neurobiological Correlates of Social Conformity and Independence During Mental Rotation. Biological Psychiatry, 58(4), 245-253."
+        },
+        "zh": {
+          "name": "Berns et al. (2005)",
+          "description": "Berns, G. S.、Chappelow, J.、Zink, C. F.、Pagnoni, G.、Martin-Skurski, M. E. 和 Richards, J. (2005)：Neurobiological Correlates of Social Conformity and Independence During Mental Rotation。Biological Psychiatry, 58(4), 245-253。"
+        },
+        "ar": {
+          "name": "Berns et al. (2005)",
+          "description": "Berns, G. S. وChappelow, J. وZink, C. F. وPagnoni, G. وMartin-Skurski, M. E. وRichards, J. (2005): Neurobiological Correlates of Social Conformity and Independence During Mental Rotation. Biological Psychiatry, 58(4), 245-253."
+        }
+      }
     },
     {
       "name": "IMF World Economic Outlook 2024"

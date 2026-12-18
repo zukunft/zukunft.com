@@ -64,6 +64,7 @@ include_once paths::MODEL_HELPER . 'db_cache_status.php';
 include_once paths::MODEL_HELPER . 'db_cache_type.php';
 include_once paths::MODEL_HELPER . 'type_list.php';
 include_once paths::MODEL_HELPER . 'type_object.php';
+include_once paths::MODEL_IMPORT . 'import.php';
 include_once paths::MODEL_IMPORT . 'import_file.php';
 include_once paths::MODEL_SANDBOX . 'protection_type.php';
 include_once paths::MODEL_SANDBOX . 'sandbox.php';
@@ -209,6 +210,7 @@ use Zukunft\ZukunftCom\main\php\cfg\formula\formula_link;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_link_type;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_type;
 use Zukunft\ZukunftCom\main\php\cfg\group\group;
+use Zukunft\ZukunftCom\main\php\cfg\import\import;
 use Zukunft\ZukunftCom\main\php\cfg\import\import_file;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_values_geo_big;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_values_geo_norm;
@@ -334,6 +336,9 @@ class sql_db
     // default settings for sql
     const int ROW_LIMIT = 20; // default number of rows per page/query if the user has not defined another limit
     const int ROW_MAX = 2000; // the max number of rows per query to avoid long response times
+    // the longest wait for the rows of a query of an api call with status lines before the due status line is sent
+    // (pg_wait_with_status); the wait ends at once when the database answers, so that a fast query is not slower
+    const int STATUS_WAIT_MICROSEC = 100000;
     // the start of the internal error text if a read has no database connection, followed by the name of the query
     const string MSG_CONNECTION_LOST = 'Database connection lost when reading ';
     // the text before the functions that have called a read without connection e.g. a unit test step that reads
@@ -1189,8 +1194,10 @@ class sql_db
         global $db_con;
         global $cac;
         $log_txt = $sys->log_txt;
+        // the log entries of the setup go to the text error log until the sys_log has its code links and users
+        $sys->sys_log_ready = false;
 
-        // remove all tables and views remaining from an outdated or incomplete setup
+        // remove all tables, views and sql functions remaining from an outdated or incomplete setup
         // to avoid conflicts with the index and constraint creation of the setup script
         // dropping the remaining tables never causes a loss of user data
         // because this function is only called if the config table is missing
@@ -1198,7 +1205,7 @@ class sql_db
         $dropped_objects = $this->reset_db_core($msg);
         if ($dropped_objects > 0) {
             $log_txt->echo_text_log('Removed ' . $dropped_objects
-                . ' tables and views of an outdated or incomplete database setup');
+                . ' tables, views and functions of an outdated or incomplete database setup');
         }
 
         // create the tables, db indexes and foreign keys
@@ -1233,7 +1240,7 @@ class sql_db
             // entries of the setup steps e.g. "system data setup"
             if (!sys_log_throttle_reset()) {
                 $log_txt->echo_text_log('The sys_log throttle state ' . files::SYS_LOG_THROTTLE
-                    . ' cannot be removed, so the entries of the db setup steps may be suppressed');
+                    . ' cannot be emptied, so the entries of the db setup steps may be suppressed');
             }
             // if tbe database needs to be created it is a system task independent of the calling user
             $sys_msg = new user_message(user::system());
@@ -1263,6 +1270,8 @@ class sql_db
 
             // update the sql sequences
             $this->check_sequences();
+            // after the reload of the functions, whose id an entry takes, and the sequence of a new function
+            $sys->sys_log_ready = true;
 
             // reload the base configuration
             // TODO Prio 3 review
@@ -1348,7 +1357,7 @@ class sql_db
      * TODO Prio 1 remove or deactivate this before prod deployment
      *
      * @param user_message $msg to collect the messages that should be shown to the user immediately
-     * @return int the number of dropped tables
+     * @return int the number of dropped views, tables and sql functions
      */
     function reset_db_core(user_message $msg): int
     {
@@ -1378,6 +1387,10 @@ class sql_db
                 $dropped_objects++;
             }
         }
+
+        // the functions last, after the tables that might use them, so that the setup creates them again like
+        // on a new pod and the ids follow the order of the import files (docs/llm/log/2026-12-12_insert_order.md)
+        $dropped_objects += $this->drop_functions($msg);
 
         // load the core db rows to have at least the profile id of the system user
         // TODO Prio 2 check if this is called at the correct step
@@ -1649,7 +1662,7 @@ class sql_db
                             if (count($update_col_names) > 0) {
                                 $upd_mapped = $typ_obj->row_mapper_typ_obj($upd_row, $msg, $class);
                                 $db_obj = $typ_obj->clone_reset();
-                                $db_mapped = $typ_obj->row_mapper_typ_obj($db_row, $msg, $class);
+                                $db_mapped = $db_obj->row_mapper_typ_obj($db_row, $msg, $class);
                                 if (!$upd_mapped) {
                                     log_err('csv code link row ' . $row . ' of ' . $table_name
                                         . ' cannot be mapped to update ' . $class);
@@ -3246,7 +3259,7 @@ class sql_db
 
                     } else {
                         try {
-                            $result = pg_execute($this->postgres_link, $sql_name, $sql_array);
+                            $result = $this->pg_execute_with_status($sql_name, $sql_array);
                         } catch (Exception $e) {
                             $trace_link = $this->log_db_exception('execute call', $e, $sql_name, $log_level);
                         }
@@ -3408,6 +3421,86 @@ class sql_db
             // TODO Prio 3 check if actually exists
             return false;
         }
+    }
+
+    /**
+     * execute a prepared query on postgres like pg_execute, but if a listener waits for the steps e.g. for the status
+     * lines of a slow api call, send the query without waiting and wait for its result with the due status line after
+     * each period, because a blocking pg_execute sends no status line while one query runs for seconds
+     *
+     * @param string $sql_name the name of the prepared query e.g. value_list_by_phr_lst
+     * @param array $sql_array the parameters of the prepared query
+     * @return \PgSql\Result|false the result of the query or false if it has failed, as with pg_execute
+     */
+    private function pg_execute_with_status(string $sql_name, array $sql_array): \PgSql\Result|false
+    {
+        global $sys;
+
+        $result = false;
+        $with_status = ($sys?->times?->has_listener() ?? false);
+        if (!$with_status) {
+            $result = pg_execute($this->postgres_link, $sql_name, $sql_array);
+        } elseif (pg_send_execute($this->postgres_link, $sql_name, $sql_array)) {
+            $this->pg_wait_with_status();
+            $pg_result = pg_get_result($this->postgres_link);
+            $this->pg_clear_results();
+            if ($pg_result !== false and !$this->pg_has_failed($pg_result)) {
+                $result = $pg_result;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * wait until postgres has sent the whole result of the query and let the listener send its due status line
+     * at least after each STATUS_WAIT_MICROSEC (system_time_list::progress)
+     *
+     * @return void
+     */
+    private function pg_wait_with_status(): void
+    {
+        global $sys;
+
+        $socket = pg_socket($this->postgres_link);
+        while (pg_connection_busy($this->postgres_link)) {
+            if ($socket === false) {
+                usleep(self::STATUS_WAIT_MICROSEC);
+            } else {
+                // ends at once when the next part of the result arrives; the alarm of the note timer of an import
+                // is held back during the wait, because it would end the select with the warning "Interrupted
+                // system call", and shows its note right after the wait
+                $read = [$socket];
+                $write = null;
+                $except = null;
+                import::without_note_timer(fn() => stream_select($read, $write, $except, 0, self::STATUS_WAIT_MICROSEC));
+            }
+            $sys->times->progress();
+        }
+    }
+
+    /**
+     * read the results that are left of the query sent, because postgres takes the next query only after them
+     *
+     * @return void
+     */
+    private function pg_clear_results(): void
+    {
+        $left = pg_get_result($this->postgres_link);
+        while ($left !== false) {
+            $left = pg_get_result($this->postgres_link);
+        }
+    }
+
+    /**
+     * @param \PgSql\Result $pg_result the result of a query sent with pg_send_execute
+     * @return bool true if the query has failed, with the result states that pg_execute reports as failed;
+     *              the error text is then given by pg_last_error as with pg_execute
+     */
+    private function pg_has_failed(\PgSql\Result $pg_result): bool
+    {
+        $failed = [PGSQL_EMPTY_QUERY, PGSQL_BAD_RESPONSE, PGSQL_NONFATAL_ERROR, PGSQL_FATAL_ERROR];
+        $result = in_array(pg_result_status($pg_result), $failed);
+        return $result;
     }
 
     /*
@@ -4812,7 +4905,7 @@ class sql_db
     {
         global $sys;
 
-        $sys->times->switch(system_time_type::DB_WRITE);
+        $sys->times->switch_write($qp->name, $qp->status);
         // exe traces the write at url_var::DEBUG_LEVEL_DB_WRITE (from '&debug=6' upward) using this description
         $err_msg = 'Insert of ' . $description . ' failed.';
         try {
@@ -4872,7 +4965,7 @@ class sql_db
     {
         global $sys;
 
-        $sys->times->switch(system_time_type::DB_WRITE);
+        $sys->times->switch_write($qp->name);
         // exe traces the write at url_var::DEBUG_LEVEL_DB_WRITE (from '&debug=6' upward) using this description
         $err_msg = 'Update of ' . $description . ' failed';
         try {
@@ -4915,7 +5008,7 @@ class sql_db
     {
         global $sys;
 
-        $sys->times->switch(system_time_type::DB_WRITE);
+        $sys->times->switch_write($qp->name);
         // exe traces the write at url_var::DEBUG_LEVEL_DB_WRITE (from '&debug=6' upward) using this description
         $err_msg = 'Delete of ' . $description . ' failed';
         try {
@@ -5872,6 +5965,52 @@ class sql_db
             //log_info('Cannot drop view ' . $view_name . ' with "' . $sql . '" because: ' . $e->getMessage());
         }
         $sys->times->switch();
+    }
+
+    /**
+     * drop the sql functions of the program, but not those of an extension, and forget their names,
+     * so that this connection creates them again with the first insert or update that needs them
+     *
+     * @param user_message $msg to collect the messages that should be shown to the user immediately
+     * @return int the number of dropped sql functions
+     */
+    function drop_functions(user_message $msg): int
+    {
+        global $sys;
+
+        $sys->times->switch(system_time_type::DB_WRITE);
+
+        $dropped = 0;
+        if ($this->db_type == sql_db::MYSQL) {
+            $sql_file = files::DB_SELECT_MYSQL_PATH . files::DB_FUNCTIONS_TO_DROP;
+            $sql_drop = sql::DROP_MYSQL;
+        } else {
+            $sql_file = files::DB_SELECT_PG_PATH . files::DB_FUNCTIONS_TO_DROP;
+            $sql_drop = sql::DROP_FUNCTION;
+        }
+        $sql_select = file_get_contents($sql_file);
+        if ($sql_select === false) {
+            log_err_msg('Cannot drop the sql functions, because ' . $sql_file . ' is missing', $msg);
+        } else {
+            // the name and the target of the drop, which in postgres is the signature
+            $func_lst = $this->get_internal($sql_select, $msg);
+            foreach ($func_lst as $func) {
+                $sql = $sql_drop . ' ' . $func[1] . ';';
+                $sys->log_txt->echo_log($sql);
+                try {
+                    $this->exe($sql);
+                    $dropped++;
+                } catch (Exception $e) {
+                    log_err_msg('Cannot drop the sql function with "' . $sql . '" because: ' . $e->getMessage(), $msg);
+                }
+            }
+            // the prepared calls stay, because the database prepares them again for the new function
+            $func_names = array_column($func_lst, 0);
+            $sql_names = array_diff($this->prepared_sql_names, $func_names);
+            $this->prepared_sql_names = array_values($sql_names);
+        }
+        $sys->times->switch();
+        return $dropped;
     }
 
     function reset_seq_all(): void

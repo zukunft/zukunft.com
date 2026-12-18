@@ -54,6 +54,7 @@ include_once paths::MODEL_USER . 'user.php';
 include_once paths::MODEL_USER . 'user_db.php';
 include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::SHARED_ENUM . 'messages.php';
+include_once paths::SHARED_ENUM . 'sys_log_levels.php';
 include_once paths::SHARED_ENUM . 'sys_log_statuum.php';
 include_once paths::SHARED_HELPER . 'Message.php';
 include_once paths::SHARED_TYPES . 'api_type_list.php';
@@ -75,6 +76,7 @@ use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\enum\sys_log_levels;
 use Zukunft\ZukunftCom\main\php\shared\enum\sys_log_statuum;
 use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
@@ -268,6 +270,13 @@ class sys_log extends db_object_seq_id
         return $this->usr;
     }
 
+    /**
+     * set the function of this log entry and add a new function name with the system user
+     *
+     * @param string $func_name the name of the program function that has caused the log entry
+     * @param user_message $msg the message of the log writer, which only collects the problems of the entry
+     * @return bool true if no problem has been found
+     */
     function set_function_by_name(string $func_name, user_message $msg): bool
     {
         global $sys;
@@ -275,10 +284,19 @@ class sys_log extends db_object_seq_id
         $fnc = $sys->typ_lst->sys_log_fnc->get_by_name($func_name);
         if ($fnc == null) {
             $fnc = new sys_log_function($func_name, $func_name, '', 0);
-            if ($fnc->save($msg)) {
+            // a system action with the virtual system user, which needs no database read, so that an error is
+            // logged also on a pod without loaded system users (log 2026-12-12_log_function_user.md)
+            $sys_msg = new user_message(user::system()); // merged below
+            $is_saved = $fnc->save($sys_msg);
+            // the insert of the entry does not read the message, so the entry is still written
+            $msg->merge($sys_msg);
+            if ($is_saved) {
                 $sys->typ_lst->sys_log_fnc->add($fnc);
                 // TODO Prio 2 trigger update of the types in frontend
                 $this->function_id = $fnc->id;
+            } else {
+                // the entry is never written without its function, because the insert would fail
+                $this->function_id = $sys->typ_lst->sys_log_fnc->default_id();
             }
         } else {
             $this->function_id = $fnc->id;
@@ -472,8 +490,26 @@ class sys_log extends db_object_seq_id
         global $db_con;
         $sc = $db_con->sql_creator();
         $qp = $this->sql_insert($sc, $msg);
+        $qp->status = $this->status_text();
         $db_con->insert($qp, 'add syslog', $msg);
         return $msg->is_ok();
+    }
+
+    /**
+     * @return string what the status line of a slow call shows about this entry, which every visitor of the page sees:
+     *                the text of a warning, which names a gap in the data, but of an error or an entry without level
+     *                only the level and the function, because the text of an error can contain its sql
+     */
+    function status_text(): string
+    {
+        global $sys;
+        $level = $sys->typ_lst->sys_log_lvl->name($this->level_id);
+        if (($this->level_id ?? sys_log_levels::FATAL_ID) < sys_log_levels::ERROR_ID) {
+            $result = $level . ' "' . $this->log_text . '"';
+        } else {
+            $result = trim($level . ' of ' . $sys->typ_lst->sys_log_fnc->name($this->function_id));
+        }
+        return $result;
     }
 
     /**

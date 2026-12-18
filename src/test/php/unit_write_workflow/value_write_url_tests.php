@@ -52,6 +52,7 @@ include_once paths::SHARED . 'url_var.php';
 include_once html_paths::HTML . 'html_base.php';
 include_once html_paths::USER . 'user_message.php';
 include_once html_paths::VALUE . 'value.php';
+include_once test_paths::CONST . 'triple_names.php';
 include_once test_paths::CONST . 'word_names.php';
 include_once test_paths::CONST . 'workflows.php';
 include_once test_paths::CREATE . 'test_db_load.php';
@@ -73,6 +74,7 @@ use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
 use Zukunft\ZukunftCom\main\php\web\user\user_message as user_message_ui;
 use Zukunft\ZukunftCom\main\php\web\value\value as value_ui;
+use Zukunft\ZukunftCom\test\php\const\triple_names;
 use Zukunft\ZukunftCom\test\php\const\word_names;
 use Zukunft\ZukunftCom\test\php\const\workflows;
 use Zukunft\ZukunftCom\test\php\create\test_db_load;
@@ -117,6 +119,8 @@ class value_write_url_tests extends value_url_tests
         $this->calculator_save_write($t);
         // gives the same value a source
         $this->value_source_write($t);
+        // the names of the phrases that the url of the add value view gives only by their id
+        $this->value_phrase_names_write($t);
 
         // the values and test words of this run are removed by this run, so that the later
         // cleanups find no value that keeps the test words in use (see word::used_by_data)
@@ -124,6 +128,34 @@ class value_write_url_tests extends value_url_tests
         $this->cleanup_test_values($t);
         $t->cleanup_last_used();
 
+    }
+
+    /**
+     * the add value view gets the phrases of the new value only by their id, so the page loads their names from the
+     * backend for its title and the tooltips of its view links (see frontend::render_url)
+     *
+     * @param test_cleanup $t the test environment
+     */
+    private function value_phrase_names_write(test_cleanup $t): void
+    {
+        $t_wrd = new test_words($t);
+        $t_val = new test_values($t);
+        $msg_ui = new user_message_ui();
+        $msg_ui->usr = $this->usr;
+
+        $test_name = 'a phrase of a value given only by its id gets its name from the backend';
+        $val = $t_val->value_add_ui();
+        $val->set_phrases_by_is_list([$t_wrd->word_city()->phrase()->id()], $msg_ui);
+        $val->load_missing_phrase_names($msg_ui);
+        $t->assert($test_name, $val->name(), word_names::CITY);
+        $msg_ui->reset();
+        // negative: an id that names no phrase keeps the value without a name, which the user is told
+        $test_name = 'a phrase id that names no phrase is reported';
+        $val = $t_val->value_add_ui();
+        $val->set_phrases_by_is_list([triple_names::MISSING_PHRASE_ID], $msg_ui);
+        $val->load_missing_phrase_names($msg_ui);
+        $t->assert_text_contains($test_name, $msg_ui->text(), (string)triple_names::MISSING_PHRASE_ID);
+        $msg_ui->reset();
     }
 
     /**

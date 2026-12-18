@@ -28,7 +28,7 @@ PREPARE formula_by_name_lan (bigint, bigint, text) AS
                                 AND lo.user_id = s.user_id
                                 AND lo.language_id = $2 WHERE ((lu.formula_name = $3 OR (lu.formula_name IS NULL
                                 AND lo.formula_name = $3)) OR ((u.formula_name = $3 OR (s.formula_name = $3
-                                AND u.formula_name IS NULL))
+                                AND u.formula_name IS NULL)) IS TRUE
                                 AND NOT EXISTS (SELECT ns.formula_id FROM formulas ns
      LEFT JOIN user_formulas nlu ON ns.formula_id = nlu.formula_id
                                 AND nlu.user_id = $1

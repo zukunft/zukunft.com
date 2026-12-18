@@ -26,7 +26,7 @@ PREPARE source_by_name_lan (bigint, bigint, text) AS
                                AND lo.user_id = s.user_id
                                AND lo.language_id = $2 WHERE ((lu.source_name = $3 OR (lu.source_name IS NULL
                                AND lo.source_name = $3)) OR ((u.source_name = $3 OR (s.source_name = $3
-                               AND u.source_name IS NULL))
+                               AND u.source_name IS NULL)) IS TRUE
                                AND NOT EXISTS (SELECT ns.source_id FROM sources ns
      LEFT JOIN user_sources nlu ON ns.source_id = nlu.source_id
                                AND nlu.user_id = $1

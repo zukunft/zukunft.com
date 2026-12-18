@@ -2644,9 +2644,11 @@ class phrase_list extends sandbox_list_named
     function get_by_ids(phr_ids $ids): phrase_list
     {
         $phr_lst = new phrase_list($this->get_user());
-        foreach ($ids as $id) {
-            $phr = $phr_lst->get($id);
-            $phr_lst->add($phr);
+        foreach ($ids->lst as $id) {
+            $phr = $this->get($id);
+            if ($phr != null) {
+                $phr_lst->add($phr);
+            }
         }
         return $phr_lst;
     }

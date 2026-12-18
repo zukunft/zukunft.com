@@ -83,27 +83,33 @@
       "translations": {
         "de": {
           "name": "Einwohner",
-          "plural": "Einwohner"
+          "plural": "Einwohner",
+          "description": "Person, die dauerhaft an einem Ort lebt"
         },
         "it": {
           "name": "abitante",
-          "plural": "abitanti"
+          "plural": "abitanti",
+          "description": "persona che vive stabilmente in un luogo"
         },
         "fr": {
           "name": "habitant",
-          "plural": "habitants"
+          "plural": "habitants",
+          "description": "personne qui vit de manière permanente dans un lieu"
         },
         "es": {
           "name": "habitante",
-          "plural": "habitantes"
+          "plural": "habitantes",
+          "description": "persona que vive de forma permanente en un lugar"
         },
         "zh": {
           "name": "居民",
-          "plural": "居民"
+          "plural": "居民",
+          "description": "长期居住在某地的人"
         },
         "ar": {
           "name": "ساكن",
-          "plural": "سكان"
+          "plural": "سكان",
+          "description": "شخص يعيش بصفة دائمة في مكان ما"
         }
       }
     },
@@ -233,22 +239,28 @@
     { "name": "HTP",
       "translations": {
         "de": {
-          "name": "HTP"
+          "name": "HTP",
+          "description": "Happy Time Point, die DALY-erweiterte Wohlbefindenseinheit von zukunft.com"
         },
         "it": {
-          "name": "HTP"
+          "name": "HTP",
+          "description": "Happy Time Point, l'unità di benessere di zukunft.com che estende i DALY"
         },
         "fr": {
-          "name": "HTP"
+          "name": "HTP",
+          "description": "Happy Time Point, l'unité de bien-être de zukunft.com qui étend les AVCI"
         },
         "es": {
-          "name": "HTP"
+          "name": "HTP",
+          "description": "Happy Time Point, la unidad de bienestar de zukunft.com que amplía los AVAD"
         },
         "zh": {
-          "name": "HTP"
+          "name": "HTP",
+          "description": "Happy Time Point，zukunft.com 在 DALY 基础上扩展的幸福感单位"
         },
         "ar": {
-          "name": "HTP"
+          "name": "HTP",
+          "description": "Happy Time Point، وحدة حسن الحال في zukunft.com الموسَّعة انطلاقًا من DALY"
         }
       }
     },

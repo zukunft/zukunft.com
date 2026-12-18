@@ -25,7 +25,7 @@ PREPARE word_list_by_names_lan (bigint, bigint, text[]) AS
                              AND lo.user_id = s.user_id
                              AND lo.language_id = $2 WHERE ((lu.word_name = ANY ($3) OR (lu.word_name IS NULL
                              AND lo.word_name = ANY ($3))) OR ((u.word_name = ANY ($3) OR (s.word_name = ANY ($3)
-                             AND u.word_name IS NULL))
+                             AND u.word_name IS NULL)) IS TRUE
                              AND NOT EXISTS (SELECT ns.word_id FROM words ns
      LEFT JOIN user_words nlu ON ns.word_id = nlu.word_id
                              AND nlu.user_id = $1

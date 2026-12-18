@@ -62,10 +62,16 @@ terminology: `docs/llm/architecture.md`. Read it before navigating unfamiliar co
    so the statement is reviewable before it ever touches the database. This is
    what rule 4 relies on: a delete or exclusion that is not one prepared statement
    together with its change log entry cannot be audited.
-6. **Fewer changes are better than more changes.** This is about the **change**
-   itself, so that a human can review it: of two ways to fulfil the task, take
-   the one that changes fewer lines and fewer files, because every changed line
-   has to be read, understood and tested by the developer before the commit.
+6. **Less risk and fewer changes are the main target of every change.** This is
+   about the **change** itself, so that a human can review it: of two ways to
+   fulfil the task, take the one with the lower risk and fewer changed lines and
+   files, because every changed line has to be read, understood and tested by the
+   developer before the commit. This includes text: fewer changed texts and
+   fewer comments, because less text is better. A change never widens a right
+   on its own, e.g. a file or folder of the docroot that the web user may
+   write, and never extends a fix to another installer, docker or any other
+   sibling that touches rights or security: such a sibling is reported, and the
+   developer decides.
    The more mature the project gets, the more a change costs: each change can
    cause many time consuming side effects, e.g. a changed import file changes
    generated snapshots, pinned ids and hand made samples. So what is there stays,
@@ -85,7 +91,8 @@ composer dump-autoload        # refresh PSR-4 autoloader
 
 The test scripts are in `test/`: `test_unit.php` (unit, no DB), `test.php` (all),
 `test_part.php` (the tests that `a_selected_test::run` switches on),
-`test_coding_rules.php` (consistency checks) and `test_horizontal.php`.
+`test_coding_rules.php` (consistency checks), `test_horizontal.php` and
+`test_installation.php` (an installed pod checked without a database change).
 
 **An LLM never runs the predefined test scripts in `/test/*` — especially not
 `test/test.php`.** They need a local deployment (served checkout, database,
@@ -107,7 +114,7 @@ detail file. Order is by how often they fire, not importance.
 
 ### Understanding the request
 - If the request's target is ambiguous ("here", "this", a name that matches several places), name the candidates and ask which is meant before changing anything; a pasted error trace, file path or line number counts as unambiguous. Investigating to narrow the candidates is fine, but the question comes before the fix — stating the chosen reading in the final report is not a substitute.
-- The target is error-free code, not just the reported issue gone: when fixing a defect, apply the corrected rule to every place that shares the same structure — the symmetric branch, the sibling class, the same pattern in the other list — in the same change. A fix that leaves an unexplained asymmetry (the from side checked, the to side not) is a latent copy of the bug; if a counterpart is deliberately left different, the code comment says why. → `docs/llm/structure.md`
+- The target is error-free code, not just the reported issue gone: when fixing a defect, apply the corrected rule to every place that shares the same structure — the symmetric branch, the sibling class, the same pattern in the other list — in the same change. A fix that leaves an unexplained asymmetry (the from side checked, the to side not) is a latent copy of the bug; if a counterpart is deliberately left different, the code comment says why; a counterpart that touches rights, an installer or security is only reported (rule 6). → `docs/llm/structure.md`
 - Deliver the **smallest diff** that fulfils the task: never rename, move or delete an existing function, const, variable, db field, code_id or file that the task did not ask about, and never tidy up code the task merely touched — a better name found while working nearby goes into the final report or `docs/llm/pending_prio_2.md`, not into the diff. "Nothing references it any more" is not proof that a url var, code_id, message id or json field is dead; those are external contracts and retiring one is the developer's decision. This never weakens the rule above: a *defect* travels to every place sharing the broken structure, an *improvement* does not travel at all. → `docs/llm/structure.md`
 - Every non-trivial change that is not a bug fix gets a log file `docs/llm/log/<start date>_<one to three words>.md` (the date first, so that the folder lists the logs in their order) that is started **before** the first edit with the request and two tables (file, old and new line range or the function before and after, reason): "Expected changes" lists the changes that the humans want, at most three (a request that needs more is split into several changes, each with its own log file), and "Changes that the expected changes might cause" lists the side effects that the LLM expects from them. "Unexpected changes" stays empty until the human developer has run the tests, and is then filled with the changes that neither table names, followed by the lessons learned from the difference. Once the first test has started, the two tables are never changed again: every change after that goes into "Unexpected changes", because the difference to the first plan is what the log has to show; examples: `docs/llm/log/2026-11-07_ref_row_confirm.md`, `docs/llm/log/2026-11-08_exclude_used_phrase.md`. The number of log files should be low: a follow-up request of the same feature (e.g. a change that the developer asks for after looking at the result) gets no new log file, but a "Follow-up request of <date>" subsection under "Request" with its text and decisions and its changes as rows of "Unexpected changes" of the log of that feature; example: `docs/llm/log/2026-11-20_add_word_suggest.md`.
 - `docs/llm/pending.md` is worked task by task: a task (a `###` section) is one commit that ends with one error free `test/test.php`, so it groups all changes that can be tested together without a separate full run; its "Questions to the developer" and its "can be deleted after next full test.php" list are `####` subsections of that task, never at the top of the file.
@@ -274,7 +281,7 @@ Detail and worked examples: `docs/llm/testing.md`.
 - Write the tests first — before the function body — for *every* function (including new ones). Cover *every* feature (each behaviour / branch / meaningful input), each with a positive *and* a negative test; one happy-path test, or testing only some features, counts as untested. → `docs/llm/testing.md`
 - The negative test asserts the *reported* outcome (`msg_id` / empty / `false`), never merely "no exception thrown".
 - Pick the tier by what the function does: pure → `unit/`; DB read → `unit_read/`; DB write/REST/cache → `unit_write/`.
-- Never create temp scripts (`psql`, ad-hoc PHP probes, ...) that read or write database data; the database is accessed only via the standard model interface and the existing scripts in `/test`. → `docs/llm/testing.md`
+- Reading the local test database is allowed for every table, e.g. a `SELECT` for a diagnosis, but only while no test runs (see the next rules); writing to it is never allowed (no `INSERT`, `UPDATE`, `DELETE` or DDL, no `psql` or ad-hoc PHP probe that writes), because the program code always creates and fills the local test database completely, so every write goes through the standard model interface and the existing scripts in `/test`. → `docs/llm/testing.md`
 - When a cleanup deletes a test row it first deletes the row's change log entries via the `test_base` `cleanup_change_log*` helpers (core: `delete_change_log_of_obj`); a change log entry must never point to a deleted test row. → `docs/llm/testing.md`
 - Each change is tested upfront with `test/test_part.php`, because a full `test/test.php` run takes almost an hour on a normal pc: the report of a change always suggests `test/test_part.php` as the next run, after `test/reset_db.php` and `test/test_re_pin.php` if the change may shift an id, and the final run before a commit is always an error free `test/test.php`; activate the tests that are likely to break by the change in `a_selected_test::run`, one switchable line per test, so that every potential fail of the uncommitted changes is covered, and deactivate the tests of committed changes. → `docs/llm/testing.md`
 - While `test/test.php` runs, no other call reaches the database (no page of the local webserver, no api call, no second test script, no database client), because it interferes with the run and changes the regenerated fixtures. → `docs/llm/testing.md`
@@ -300,7 +307,7 @@ Detail and worked examples: `docs/llm/testing.md`.
 - Pass only `$test_name` to `$t->assert*()`; let the helper prepend `$t->name` — don't concatenate it.
 - Use the specific `assert_*` variant (`assert_text_contains`, `assert_key_exists`, ...), not a generic `assert_true(str_contains(...))` or `assert_false(array_key_exists(...))`: the preferred assert receives the compared values themselves, so that a failure reports what is missing where; a missing variant is added to `test_base` first. → `docs/llm/testing.md`
 - The assert line compares two plain values (top rule 2): a nested key, a list index, a `??`, a `count()` or a call chain is read into a named variable in the line before, and the expected value is a const, never a value read from the object under test. → `docs/llm/testing.md`
-- Every error message explains itself: a failing test shows the values it compared (the loaded id and name, the names found, the message of the call), never a bare "expected true, got false", so the reader sees the cause without a debugger; the same holds for a user message, which names the object, the problem and the solution. → `docs/llm/testing.md`
+- Every error message explains itself: a failing test shows the values it compared (the loaded id and name, the names found, the message of the call), never a bare "expected true, got false" or the "-1 != 1" of a lookup that has found nothing, so the reader sees the cause without a debugger; the same holds for a user message, which names the object, the problem and the solution. → `docs/llm/testing.md`
 - To read a `user_message` result, prefer `$msg->text()` (the single most-useful/last message) over `all_message_text()`; asserting the concatenation of every accumulated message is brittle — an unrelated message added on another code path breaks the assert and couples the test to code it does not exercise. → `docs/llm/testing.md`
 - `$t->subheader(...)` labels are as short as possible while staying unique.
 - Data-file-dependent tests recreate the artifact from a shared const (one point of change), e.g. import-JSON names from a reserved test word.

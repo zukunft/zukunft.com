@@ -65,6 +65,7 @@ use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 //include_once html_paths::WORD . 'word_list.php';
 //include_once html_paths::WORD . 'triple_list.php';
 include_once html_paths::SHARED_CONST . 'chars.php';
+include_once html_paths::SHARED_CONST . 'def.php';
 include_once html_paths::SHARED_CONST . 'views.php';
 include_once html_paths::SHARED . 'json_fields.php';
 
@@ -96,6 +97,7 @@ use Zukunft\ZukunftCom\main\php\web\word\triple_list;
 use Zukunft\ZukunftCom\main\php\web\word\word;
 use Zukunft\ZukunftCom\main\php\web\word\word_list;
 use Zukunft\ZukunftCom\main\php\shared\const\chars;
+use Zukunft\ZukunftCom\main\php\shared\const\def;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Closure;
@@ -295,6 +297,11 @@ class data_object
     public float $loading_since = 0;
     // the step that has been sent last, so that the same step of the next api call is not sent again
     public string $loading_step = '';
+    // the seconds between two steps of the page creation below the loading text, which is the response time target
+    // like for the status lines of the api (see build_step_due)
+    public float $loading_period = def::FALLBACK_RESPONSE_TIME_TARGET;
+    // the time of the last line below the loading text, so that a step of the page creation is sent only once per period
+    public float $loading_last = 0;
     // per component that is being rendered its start, the api wait at the start and the time of
     // the components within it, the outermost first
     private array $html_step_starts = [];
@@ -988,6 +995,18 @@ class data_object
         $this->start_html_step(microtime(true));
         $result = $step();
         $this->end_html_step($name, microtime(true));
+        return $result;
+    }
+
+    /**
+     * @param float $now the microtime now
+     * @return bool true if the loading text is shown and its last line is at least one period ago, so that a step
+     *              of the page creation is shown (see rest_call::send_build_step); a page has many components and
+     *              each line is part of the page, so not every component is named
+     */
+    function build_step_due(float $now): bool
+    {
+        $result = ($this->loading_since > 0 and $now - $this->loading_last >= $this->loading_period);
         return $result;
     }
 

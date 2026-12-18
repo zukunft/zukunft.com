@@ -380,7 +380,33 @@
       "description": "the gain of public AI: the part of the potential loss of black-box AI that the AI systems with societal decision relevance organised as a public good avoid; the base phrase of the gain calculator with its lists and texts",
       "from": "gain",
       "verb": "of",
-      "to": "public AI"
+      "to": "public AI",
+      "translations": {
+        "de": {
+          "name": "Gewinn durch öffentliche KI bei Blackbox-KI",
+          "description": "der Gewinn der öffentlichen KI: der Teil des potenziellen Verlusts durch Blackbox-KI, den die als öffentliches Gut organisierten KI-Systeme mit gesellschaftlicher Entscheidungsrelevanz vermeiden; die Basisphrase des Gewinnrechners mit seinen Listen und Texten"
+        },
+        "it": {
+          "name": "guadagno da IA pubblica per IA a scatola nera",
+          "description": "il guadagno dell'IA pubblica: la parte della perdita potenziale dovuta all'IA a scatola nera che i sistemi di IA rilevanti per le decisioni della società, organizzati come bene pubblico, evitano; la frase di base del calcolatore del guadagno con i suoi elenchi e testi"
+        },
+        "fr": {
+          "name": "gain par IA publique pour IA boîte noire",
+          "description": "le gain de l'IA publique : la partie de la perte potentielle due à l'IA boîte noire que les systèmes d'IA pertinents pour les décisions de la société, organisés comme un bien public, évitent ; la phrase de base du calculateur de gain avec ses listes et ses textes"
+        },
+        "es": {
+          "name": "ganancia por IA pública para IA de caja negra",
+          "description": "la ganancia de la IA pública: la parte de la pérdida potencial debida a la IA de caja negra que evitan los sistemas de IA con relevancia para las decisiones de la sociedad organizados como bien público; la frase base de la calculadora de ganancia con sus listas y textos"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益",
+          "description": "公共人工智能的增益：作为公共物品来组织的、对社会决策具有重要意义的人工智能系统所避免的那部分黑箱人工智能潜在损失；增益计算器的基础短语，带有其列表和文本"
+        },
+        "ar": {
+          "name": "كسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود",
+          "description": "كسب الذكاء الاصطناعي العمومي: الجزء من الخسارة المحتملة بسبب الذكاء الاصطناعي ذي الصندوق الأسود الذي تتجنبه أنظمة الذكاء الاصطناعي ذات الصلة بالقرارات المجتمعية المنظَّمة بوصفها منفعة عامة؛ العبارة الأساسية لحاسبة الكسب مع قوائمها ونصوصها"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI 2026",
@@ -388,544 +414,2480 @@
       "from": "public AI gain for black-box AI",
       "verb": "kind of",
       "to": "example",
-      "view": "Calculator"
+      "view": "Calculator",
+      "translations": {
+        "de": {
+          "name": "Gewinn durch öffentliche KI bei Blackbox-KI 2026",
+          "description": "die Seitenphrase des Gewinnrechners der Lösung öffentliche KI der Zeile Blackbox-KI der Startseite, die die Listen und die Texte der Seite über „Gewinn durch öffentliche KI bei Blackbox-KI“ findet"
+        },
+        "it": {
+          "name": "guadagno da IA pubblica per IA a scatola nera 2026",
+          "description": "la frase della pagina del calcolatore del guadagno della soluzione IA pubblica della riga IA a scatola nera della pagina iniziale, che trova gli elenchi e i testi della pagina tramite «guadagno da IA pubblica per IA a scatola nera»"
+        },
+        "fr": {
+          "name": "gain par IA publique pour IA boîte noire 2026",
+          "description": "la phrase de page du calculateur de gain de la solution IA publique de la ligne IA boîte noire de la page d'accueil, qui trouve les listes et les textes de la page par « gain par IA publique pour IA boîte noire »"
+        },
+        "es": {
+          "name": "ganancia por IA pública para IA de caja negra 2026",
+          "description": "la frase de página de la calculadora de ganancia de la solución IA pública de la fila IA de caja negra de la página de inicio, que encuentra las listas y los textos de la página a través de «ganancia por IA pública para IA de caja negra»"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益 2026",
+          "description": "首页黑箱人工智能一行的解决方案公共人工智能的增益计算器的页面短语，它通过“公共人工智能对黑箱人工智能的增益”查找页面的列表和文本"
+        },
+        "ar": {
+          "name": "كسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود 2026",
+          "description": "عبارة صفحة حاسبة الكسب لحل الذكاء الاصطناعي العمومي في صف الذكاء الاصطناعي ذي الصندوق الأسود في الصفحة الرئيسية، التي تجد قوائم الصفحة ونصوصها عبر «كسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود»"
+        }
+      }
     },
     {
       "name": "black-box AI gain calculator",
       "description": "the gain calculator makes the black-box AI row of the start page more precise by the gain of its solution public AI",
       "from": "public AI gain for black-box AI 2026",
       "verb": "refines",
-      "to": "black-box AI"
+      "to": "black-box AI",
+      "translations": {
+        "de": {
+          "name": "Rechner für den Gewinn bei Blackbox-KI",
+          "description": "der Gewinnrechner präzisiert die Zeile Blackbox-KI der Startseite durch den Gewinn ihrer Lösung öffentliche KI"
+        },
+        "it": {
+          "name": "calcolatore del guadagno per IA a scatola nera",
+          "description": "il calcolatore del guadagno precisa la riga IA a scatola nera della pagina iniziale con il guadagno della sua soluzione IA pubblica"
+        },
+        "fr": {
+          "name": "calculateur du gain pour IA boîte noire",
+          "description": "le calculateur de gain précise la ligne IA boîte noire de la page d'accueil par le gain de sa solution IA publique"
+        },
+        "es": {
+          "name": "calculadora de la ganancia para IA de caja negra",
+          "description": "la calculadora de ganancia precisa la fila IA de caja negra de la página de inicio mediante la ganancia de su solución IA pública"
+        },
+        "zh": {
+          "name": "黑箱人工智能增益计算器",
+          "description": "增益计算器通过其解决方案公共人工智能的增益使首页黑箱人工智能一行更为精确"
+        },
+        "ar": {
+          "name": "حاسبة الكسب في ذكاء اصطناعي ذي صندوق أسود",
+          "description": "تجعل حاسبة الكسب صف الذكاء الاصطناعي ذي الصندوق الأسود في الصفحة الرئيسية أكثر دقة من خلال كسب حله الذكاء الاصطناعي العمومي"
+        }
+      }
     },
     {
       "name": "black-box AI gain calculator measure",
       "description": "the gain calculator explains the potential gain of the black-box AI row of the start page and not its potential loss",
       "from": "public AI gain for black-box AI 2026",
       "verb": "refines",
-      "to": "potential gain"
+      "to": "potential gain",
+      "translations": {
+        "de": {
+          "name": "Messgröße des Rechners für den Gewinn bei Blackbox-KI",
+          "description": "der Gewinnrechner erklärt den potenziellen Gewinn der Zeile Blackbox-KI der Startseite und nicht ihren potenziellen Verlust"
+        },
+        "it": {
+          "name": "grandezza del calcolatore del guadagno per IA a scatola nera",
+          "description": "il calcolatore del guadagno spiega il guadagno potenziale della riga IA a scatola nera della pagina iniziale e non la sua perdita potenziale"
+        },
+        "fr": {
+          "name": "grandeur du calculateur du gain pour IA boîte noire",
+          "description": "le calculateur de gain explique le gain potentiel de la ligne IA boîte noire de la page d'accueil et non sa perte potentielle"
+        },
+        "es": {
+          "name": "magnitud de la calculadora de la ganancia para IA de caja negra",
+          "description": "la calculadora de ganancia explica la ganancia potencial de la fila IA de caja negra de la página de inicio y no su pérdida potencial"
+        },
+        "zh": {
+          "name": "黑箱人工智能增益计算器度量",
+          "description": "增益计算器解释首页黑箱人工智能一行的潜在增益，而不是其潜在损失"
+        },
+        "ar": {
+          "name": "مقياس حاسبة الكسب في ذكاء اصطناعي ذي صندوق أسود",
+          "description": "تشرح حاسبة الكسب الكسب المحتمل لصف الذكاء الاصطناعي ذي الصندوق الأسود في الصفحة الرئيسية وليس خسارته المحتملة"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI unchecked share",
       "description": "the share of the wrong decisions taken on AI output that are taken without evaluating the output; the wrong decisions that a public audit of the AI system can prevent, because the user does not catch them",
       "from": "decisions",
       "verb": "of",
-      "to": "public AI gain for black-box AI"
+      "to": "public AI gain for black-box AI",
+      "translations": {
+        "de": {
+          "name": "ungeprüfter Anteil des Gewinns durch öffentliche KI bei Blackbox-KI",
+          "description": "der Anteil der auf Grundlage von KI-Ausgaben getroffenen Fehlentscheidungen, die ohne Prüfung der Ausgabe getroffen werden; die Fehlentscheidungen, die ein öffentliches Audit des KI-Systems verhindern kann, weil der Nutzer sie nicht bemerkt"
+        },
+        "it": {
+          "name": "quota non verificata del guadagno da IA pubblica per IA a scatola nera",
+          "description": "la quota delle decisioni sbagliate prese sulla base dell'output dell'IA che vengono prese senza valutare l'output; le decisioni sbagliate che un audit pubblico del sistema di IA può prevenire, perché l'utente non le intercetta"
+        },
+        "fr": {
+          "name": "quote-part non vérifiée du gain par IA publique pour IA boîte noire",
+          "description": "la part des mauvaises décisions prises sur la base des résultats de l'IA qui sont prises sans évaluer ces résultats ; les mauvaises décisions qu'un audit public du système d'IA peut empêcher, parce que l'utilisateur ne les repère pas"
+        },
+        "es": {
+          "name": "cuota no verificada de la ganancia por IA pública para IA de caja negra",
+          "description": "la parte de las decisiones erróneas tomadas a partir de los resultados de la IA que se toman sin evaluar dichos resultados; las decisiones erróneas que una auditoría pública del sistema de IA puede evitar, porque el usuario no las detecta"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益未核查份额",
+          "description": "基于人工智能输出作出的错误决策中，未经评估输出即作出的份额；即用户未能发现、而对人工智能系统的公开审计能够防止的错误决策"
+        },
+        "ar": {
+          "name": "الحصة غير المتحقق منها لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود",
+          "description": "حصة القرارات الخاطئة المتخذة بناءً على مخرجات الذكاء الاصطناعي التي تُتخذ دون تقييم هذه المخرجات؛ وهي القرارات الخاطئة التي يمكن لتدقيق عام لنظام الذكاء الاصطناعي أن يمنعها، لأن المستخدم لا يكتشفها"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI audit effect",
       "description": "the share of the errors of an AI system that disappears once its training data, its source code and its liability are open, so that a public audit can find and name the errors",
       "from": "audit",
       "verb": "of",
-      "to": "public AI gain for black-box AI"
+      "to": "public AI gain for black-box AI",
+      "translations": {
+        "de": {
+          "name": "Auditeffekt des Gewinns durch öffentliche KI bei Blackbox-KI",
+          "description": "der Anteil der Fehler eines KI-Systems, der verschwindet, sobald seine Trainingsdaten, sein Quellcode und seine Haftung offenliegen, sodass ein öffentliches Audit die Fehler finden und benennen kann"
+        },
+        "it": {
+          "name": "effetto dell'audit del guadagno da IA pubblica per IA a scatola nera",
+          "description": "la quota degli errori di un sistema di IA che scompare non appena i suoi dati di addestramento, il suo codice sorgente e la sua responsabilità sono aperti, così che un audit pubblico possa trovare e nominare gli errori"
+        },
+        "fr": {
+          "name": "effet de l'audit du gain par IA publique pour IA boîte noire",
+          "description": "la part des erreurs d'un système d'IA qui disparaît dès que ses données d'entraînement, son code source et sa responsabilité sont ouverts, de sorte qu'un audit public puisse trouver et nommer les erreurs"
+        },
+        "es": {
+          "name": "efecto de la auditoría de la ganancia por IA pública para IA de caja negra",
+          "description": "la parte de los errores de un sistema de IA que desaparece en cuanto sus datos de entrenamiento, su código fuente y su responsabilidad son abiertos, de modo que una auditoría pública pueda encontrar y señalar los errores"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益审计效应",
+          "description": "一旦人工智能系统的训练数据、源代码和责任归属公开，使公开审计能够发现并指出错误，该系统错误中随之消失的份额"
+        },
+        "ar": {
+          "name": "أثر التدقيق لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود",
+          "description": "حصة أخطاء نظام الذكاء الاصطناعي التي تختفي بمجرد أن تصبح بيانات تدريبه وشفرته المصدرية ومسؤوليته مفتوحة، بحيث يستطيع تدقيق عام اكتشاف الأخطاء وتسميتها"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI reach",
       "description": "the share of the AI use with societal decision relevance that runs on public AI once it is organised",
       "from": "reach",
       "verb": "of",
-      "to": "public AI gain for black-box AI"
+      "to": "public AI gain for black-box AI",
+      "translations": {
+        "de": {
+          "name": "Reichweite des Gewinns durch öffentliche KI bei Blackbox-KI",
+          "description": "der Anteil der KI-Nutzung mit gesellschaftlicher Entscheidungsrelevanz, der über öffentliche KI läuft, sobald diese organisiert ist"
+        },
+        "it": {
+          "name": "copertura del guadagno da IA pubblica per IA a scatola nera",
+          "description": "la quota dell'uso dell'IA rilevante per le decisioni della società che avviene tramite l'IA pubblica una volta che questa è organizzata"
+        },
+        "fr": {
+          "name": "portée du gain par IA publique pour IA boîte noire",
+          "description": "la part de l'utilisation de l'IA pertinente pour les décisions de la société qui passe par l'IA publique une fois celle-ci organisée"
+        },
+        "es": {
+          "name": "alcance de la ganancia por IA pública para IA de caja negra",
+          "description": "la parte del uso de la IA con relevancia para las decisiones de la sociedad que funciona con IA pública una vez organizada"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益覆盖面",
+          "description": "公共人工智能组织起来后，对社会决策具有重要意义的人工智能使用中在公共人工智能上运行的份额"
+        },
+        "ar": {
+          "name": "مدى الوصول لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود",
+          "description": "حصة استخدام الذكاء الاصطناعي ذي الصلة بالقرارات المجتمعية التي تعمل على الذكاء الاصطناعي العمومي بعد تنظيمه"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI reduction potential",
       "description": "the share of the wrong decisions taken on AI output that public AI avoids where it is used: the unchecked share times the audit effect",
       "from": "reduction potential",
       "verb": "of",
-      "to": "public AI gain for black-box AI"
+      "to": "public AI gain for black-box AI",
+      "translations": {
+        "de": {
+          "name": "Reduktionspotenzial des Gewinns durch öffentliche KI bei Blackbox-KI",
+          "description": "der Anteil der auf Grundlage von KI-Ausgaben getroffenen Fehlentscheidungen, den öffentliche KI dort vermeidet, wo sie genutzt wird: der ungeprüfte Anteil mal der Auditeffekt"
+        },
+        "it": {
+          "name": "potenziale di riduzione del guadagno da IA pubblica per IA a scatola nera",
+          "description": "la quota delle decisioni sbagliate prese sulla base dell'output dell'IA che l'IA pubblica evita dove viene usata: la quota non verificata moltiplicata per l'effetto dell'audit"
+        },
+        "fr": {
+          "name": "potentiel de réduction du gain par IA publique pour IA boîte noire",
+          "description": "la part des mauvaises décisions prises sur la base des résultats de l'IA que l'IA publique évite là où elle est utilisée : la part non vérifiée multipliée par l'effet de l'audit"
+        },
+        "es": {
+          "name": "potencial de reducción de la ganancia por IA pública para IA de caja negra",
+          "description": "la parte de las decisiones erróneas tomadas a partir de los resultados de la IA que la IA pública evita allí donde se utiliza: la parte no verificada multiplicada por el efecto de la auditoría"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益削减潜力",
+          "description": "公共人工智能在其使用之处所避免的、基于人工智能输出作出的错误决策份额：未核查份额乘以审计效应"
+        },
+        "ar": {
+          "name": "إمكانية التخفيض لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود",
+          "description": "حصة القرارات الخاطئة المتخذة بناءً على مخرجات الذكاء الاصطناعي التي يتجنبها الذكاء الاصطناعي العمومي حيث يُستخدم: الحصة غير المتحقق منها مضروبة في أثر التدقيق"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI loss reduction",
       "description": "the share of the potential loss of black-box AI that public AI avoids: the reduction potential times the reach",
       "from": "loss reduction",
       "verb": "of",
-      "to": "public AI gain for black-box AI"
+      "to": "public AI gain for black-box AI",
+      "translations": {
+        "de": {
+          "name": "Verlustreduktion des Gewinns durch öffentliche KI bei Blackbox-KI",
+          "description": "der Anteil des potenziellen Verlusts durch Blackbox-KI, den öffentliche KI vermeidet: das Reduktionspotenzial mal die Reichweite"
+        },
+        "it": {
+          "name": "riduzione della perdita del guadagno da IA pubblica per IA a scatola nera",
+          "description": "la quota della perdita potenziale dovuta all'IA a scatola nera che l'IA pubblica evita: il potenziale di riduzione moltiplicato per la copertura"
+        },
+        "fr": {
+          "name": "réduction de la perte du gain par IA publique pour IA boîte noire",
+          "description": "la part de la perte potentielle due à l'IA boîte noire que l'IA publique évite : le potentiel de réduction multiplié par la portée"
+        },
+        "es": {
+          "name": "reducción de la pérdida de la ganancia por IA pública para IA de caja negra",
+          "description": "la parte de la pérdida potencial debida a la IA de caja negra que evita la IA pública: el potencial de reducción multiplicado por el alcance"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益损失削减",
+          "description": "公共人工智能所避免的黑箱人工智能潜在损失的份额：削减潜力乘以覆盖面"
+        },
+        "ar": {
+          "name": "تخفيض الخسارة لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود",
+          "description": "حصة الخسارة المحتملة بسبب الذكاء الاصطناعي ذي الصندوق الأسود التي يتجنبها الذكاء الاصطناعي العمومي: إمكانية التخفيض مضروبة في مدى الوصول"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI potential loss",
       "description": "the potential loss of black-box AI per year of the start page table, the loss that public AI reduces",
       "from": "potential loss",
       "verb": "of",
-      "to": "public AI gain for black-box AI"
+      "to": "public AI gain for black-box AI",
+      "translations": {
+        "de": {
+          "name": "potenzieller Verlust des Gewinns durch öffentliche KI bei Blackbox-KI",
+          "description": "der potenzielle Verlust durch Blackbox-KI pro Jahr aus der Tabelle der Startseite, der Verlust, den öffentliche KI verringert"
+        },
+        "it": {
+          "name": "perdita potenziale del guadagno da IA pubblica per IA a scatola nera",
+          "description": "la perdita potenziale dovuta all'IA a scatola nera all'anno della tabella della pagina iniziale, la perdita che l'IA pubblica riduce"
+        },
+        "fr": {
+          "name": "perte potentielle du gain par IA publique pour IA boîte noire",
+          "description": "la perte potentielle due à l'IA boîte noire par an du tableau de la page d'accueil, la perte que l'IA publique réduit"
+        },
+        "es": {
+          "name": "pérdida potencial de la ganancia por IA pública para IA de caja negra",
+          "description": "la pérdida potencial debida a la IA de caja negra al año de la tabla de la página de inicio, la pérdida que reduce la IA pública"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益潜在损失",
+          "description": "首页表格中黑箱人工智能每年的潜在损失，即公共人工智能所减少的损失"
+        },
+        "ar": {
+          "name": "الخسارة المحتملة لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود",
+          "description": "الخسارة المحتملة بسبب الذكاء الاصطناعي ذي الصندوق الأسود سنويًا في جدول الصفحة الرئيسية، وهي الخسارة التي يخفضها الذكاء الاصطناعي العمومي"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI potential gain",
       "description": "the potential gain of public AI per year: the potential loss of black-box AI times the loss reduction",
       "from": "potential gain",
       "verb": "of",
-      "to": "public AI gain for black-box AI"
+      "to": "public AI gain for black-box AI",
+      "translations": {
+        "de": {
+          "name": "potenzieller Gewinn des Gewinns durch öffentliche KI bei Blackbox-KI",
+          "description": "der potenzielle Gewinn der öffentlichen KI pro Jahr: der potenzielle Verlust durch Blackbox-KI mal die Verlustreduktion"
+        },
+        "it": {
+          "name": "guadagno potenziale del guadagno da IA pubblica per IA a scatola nera",
+          "description": "il guadagno potenziale dell'IA pubblica all'anno: la perdita potenziale dovuta all'IA a scatola nera moltiplicata per la riduzione della perdita"
+        },
+        "fr": {
+          "name": "gain potentiel du gain par IA publique pour IA boîte noire",
+          "description": "le gain potentiel de l'IA publique par an : la perte potentielle due à l'IA boîte noire multipliée par la réduction de la perte"
+        },
+        "es": {
+          "name": "ganancia potencial de la ganancia por IA pública para IA de caja negra",
+          "description": "la ganancia potencial de la IA pública al año: la pérdida potencial debida a la IA de caja negra multiplicada por la reducción de la pérdida"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益潜在增益",
+          "description": "公共人工智能每年的潜在增益：黑箱人工智能的潜在损失乘以损失削减"
+        },
+        "ar": {
+          "name": "الكسب المحتمل لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود",
+          "description": "الكسب المحتمل للذكاء الاصطناعي العمومي سنويًا: الخسارة المحتملة بسبب الذكاء الاصطناعي ذي الصندوق الأسود مضروبة في تخفيض الخسارة"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI field unchecked share",
       "from": "public AI gain for black-box AI unchecked share",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld ungeprüfter Anteil des Gewinns durch öffentliche KI bei Blackbox-KI"
+        },
+        "it": {
+          "name": "campo quota non verificata del guadagno da IA pubblica per IA a scatola nera"
+        },
+        "fr": {
+          "name": "champ quote-part non vérifiée du gain par IA publique pour IA boîte noire"
+        },
+        "es": {
+          "name": "campo cuota no verificada de la ganancia por IA pública para IA de caja negra"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益未核查份额字段"
+        },
+        "ar": {
+          "name": "حقل الحصة غير المتحقق منها لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI field audit effect",
       "from": "public AI gain for black-box AI audit effect",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Auditeffekt des Gewinns durch öffentliche KI bei Blackbox-KI"
+        },
+        "it": {
+          "name": "campo effetto dell'audit del guadagno da IA pubblica per IA a scatola nera"
+        },
+        "fr": {
+          "name": "champ effet de l'audit du gain par IA publique pour IA boîte noire"
+        },
+        "es": {
+          "name": "campo efecto de la auditoría de la ganancia por IA pública para IA de caja negra"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益审计效应字段"
+        },
+        "ar": {
+          "name": "حقل أثر التدقيق لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI field reach",
       "from": "public AI gain for black-box AI reach",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Reichweite des Gewinns durch öffentliche KI bei Blackbox-KI"
+        },
+        "it": {
+          "name": "campo copertura del guadagno da IA pubblica per IA a scatola nera"
+        },
+        "fr": {
+          "name": "champ portée du gain par IA publique pour IA boîte noire"
+        },
+        "es": {
+          "name": "campo alcance de la ganancia por IA pública para IA de caja negra"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益覆盖面字段"
+        },
+        "ar": {
+          "name": "حقل مدى الوصول لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI field potential loss",
       "from": "public AI gain for black-box AI potential loss",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld potenzieller Verlust des Gewinns durch öffentliche KI bei Blackbox-KI"
+        },
+        "it": {
+          "name": "campo perdita potenziale del guadagno da IA pubblica per IA a scatola nera"
+        },
+        "fr": {
+          "name": "champ perte potentielle du gain par IA publique pour IA boîte noire"
+        },
+        "es": {
+          "name": "campo pérdida potencial de la ganancia por IA pública para IA de caja negra"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益潜在损失字段"
+        },
+        "ar": {
+          "name": "حقل الخسارة المحتملة لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI label",
       "description": "Gain of public AI against black-box AI",
       "from": "public AI gain for black-box AI",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung des Gewinns durch öffentliche KI bei Blackbox-KI",
+          "description": "Gewinn durch öffentliche KI gegen Blackbox-KI"
+        },
+        "it": {
+          "name": "etichetta del guadagno da IA pubblica per IA a scatola nera",
+          "description": "Guadagno dell'IA pubblica contro l'IA a scatola nera"
+        },
+        "fr": {
+          "name": "libellé du gain par IA publique pour IA boîte noire",
+          "description": "Gain de l'IA publique face à l'IA boîte noire"
+        },
+        "es": {
+          "name": "etiqueta de la ganancia por IA pública para IA de caja negra",
+          "description": "Ganancia de la IA pública frente a la IA de caja negra"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益标签",
+          "description": "公共人工智能应对黑箱人工智能的增益"
+        },
+        "ar": {
+          "name": "تسمية كسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود",
+          "description": "كسب الذكاء الاصطناعي العمومي في مواجهة الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI hint",
       "description": "How much of the yearly loss of wrong decisions taken on black-box AI output does public AI avoid? Set the three drivers of the loss reduction; the default reproduces the gain of the start page.",
       "from": "public AI gain for black-box AI",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis des Gewinns durch öffentliche KI bei Blackbox-KI",
+          "description": "Wie viel des jährlichen Verlusts durch Fehlentscheidungen auf Grundlage von Ausgaben einer Blackbox-KI vermeidet öffentliche KI? Stellen Sie die drei Treiber der Verlustreduktion ein; die Voreinstellung gibt den Gewinn der Startseite wieder."
+        },
+        "it": {
+          "name": "suggerimento del guadagno da IA pubblica per IA a scatola nera",
+          "description": "Quanta parte della perdita annua dovuta alle decisioni sbagliate prese sulla base dell'output di IA a scatola nera evita l'IA pubblica? Imposti i tre fattori della riduzione della perdita; il valore predefinito riproduce il guadagno della pagina iniziale."
+        },
+        "fr": {
+          "name": "indication du gain par IA publique pour IA boîte noire",
+          "description": "Quelle part de la perte annuelle due aux mauvaises décisions prises sur la base des résultats d'une IA boîte noire l'IA publique évite-t-elle ? Réglez les trois facteurs de la réduction de la perte ; la valeur par défaut reproduit le gain de la page d'accueil."
+        },
+        "es": {
+          "name": "indicación de la ganancia por IA pública para IA de caja negra",
+          "description": "¿Cuánto de la pérdida anual por decisiones erróneas tomadas a partir de los resultados de una IA de caja negra evita la IA pública? Ajuste los tres factores de la reducción de la pérdida; el valor predeterminado reproduce la ganancia de la página de inicio."
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益提示",
+          "description": "公共人工智能能避免每年因基于黑箱人工智能输出作出错误决策而造成的损失中的多少？请设置损失削减的三个驱动因素；默认值再现首页的增益。"
+        },
+        "ar": {
+          "name": "تلميح كسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود",
+          "description": "ما مقدار الخسارة السنوية الناجمة عن القرارات الخاطئة المتخذة بناءً على مخرجات الذكاء الاصطناعي ذي الصندوق الأسود الذي يتجنبه الذكاء الاصطناعي العمومي؟ اضبط المحركات الثلاثة لتخفيض الخسارة؛ وتعيد القيمة الافتراضية إنتاج كسب الصفحة الرئيسية."
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI more",
       "description": "The start page counts the potential loss of black-box AI at about 0.41 % of the world GDP, 0.45 trillion EUR per year: the cost of the wrong decisions taken on the output of AI systems whose training data, source code and accountability stay hidden. It names as its solution public AI: the AI systems with societal decision relevance organised as a public good with disclosed training data, open source availability and clear liability rules. This page builds the share of the loss that the solution avoids from three drivers. A wrong decision passes when the AI output is used without evaluating it: 66 % of the people in a survey in 47 countries rely on AI output without evaluating the information it provides {source:Gillespie et al. (2025) Trust, attitudes and use of AI}. An open system can be audited, and a public audit removes errors: after the public naming of their errors the three audited facial analysis systems cut their overall error by 64 % to 92 % within seven months {source:Raji and Buolamwini 2019}. And public AI has to reach the AI use with societal decision relevance. Set the drivers with the sliders; the result is the potential gain in trillion EUR per year.",
       "from": "public AI gain for black-box AI",
       "verb": "has a",
-      "to": "calculator more"
+      "to": "calculator more",
+      "translations": {
+        "de": {
+          "name": "Mehr zum Gewinn durch öffentliche KI bei Blackbox-KI",
+          "description": "Die Startseite beziffert den potenziellen Verlust durch Blackbox-KI auf etwa 0,41 % des Welt-BIP, 0,45 Billionen EUR pro Jahr: die Kosten der Fehlentscheidungen, die auf Grundlage der Ausgaben von KI-Systemen getroffen werden, deren Trainingsdaten, Quellcode und Verantwortlichkeit verborgen bleiben. Sie nennt als Lösung öffentliche KI: die KI-Systeme mit gesellschaftlicher Entscheidungsrelevanz, organisiert als öffentliches Gut mit offengelegten Trainingsdaten, quelloffener Verfügbarkeit und klaren Haftungsregeln. Diese Seite bildet den Anteil des Verlusts, den die Lösung vermeidet, aus drei Treibern. Eine Fehlentscheidung geht durch, wenn die KI-Ausgabe ohne Prüfung verwendet wird: 66 % der Menschen in einer Umfrage in 47 Ländern verlassen sich auf KI-Ausgaben, ohne die gelieferten Informationen zu prüfen {source:Gillespie et al. (2025) Trust, attitudes and use of AI}. Ein offenes System kann auditiert werden, und ein öffentliches Audit beseitigt Fehler: Nach der öffentlichen Benennung ihrer Fehler senkten die drei auditierten Systeme zur Gesichtsanalyse ihren Gesamtfehler innerhalb von sieben Monaten um 64 % bis 92 % {source:Raji and Buolamwini 2019}. Und öffentliche KI muss die KI-Nutzung mit gesellschaftlicher Entscheidungsrelevanz erreichen. Stellen Sie die Treiber mit den Schiebereglern ein; das Ergebnis ist der potenzielle Gewinn in Billionen EUR pro Jahr."
+        },
+        "it": {
+          "name": "approfondimento sul guadagno da IA pubblica per IA a scatola nera",
+          "description": "La pagina iniziale stima la perdita potenziale dovuta all'IA a scatola nera in circa lo 0,41 % del PIL mondiale, 0,45 migliaia di miliardi di EUR all'anno: il costo delle decisioni sbagliate prese sulla base dell'output di sistemi di IA i cui dati di addestramento, codice sorgente e responsabilità restano nascosti. Indica come soluzione l'IA pubblica: i sistemi di IA rilevanti per le decisioni della società, organizzati come bene pubblico con dati di addestramento divulgati, disponibilità open source e regole di responsabilità chiare. Questa pagina costruisce la quota della perdita che la soluzione evita a partire da tre fattori. Una decisione sbagliata passa quando l'output dell'IA viene usato senza valutarlo: il 66 % delle persone di un sondaggio in 47 paesi si affida all'output dell'IA senza valutare le informazioni che fornisce {source:Gillespie et al. (2025) Trust, attitudes and use of AI}. Un sistema aperto può essere sottoposto ad audit, e un audit pubblico elimina errori: dopo che i loro errori sono stati resi pubblici, i tre sistemi di analisi facciale sottoposti ad audit hanno ridotto in sette mesi il loro errore complessivo di una percentuale compresa tra il 64 % e il 92 % {source:Raji and Buolamwini 2019}. E l'IA pubblica deve raggiungere l'uso dell'IA rilevante per le decisioni della società. Imposti i fattori con i cursori; il risultato è il guadagno potenziale in migliaia di miliardi di EUR all'anno."
+        },
+        "fr": {
+          "name": "en savoir plus sur le gain par IA publique pour IA boîte noire",
+          "description": "La page d'accueil évalue la perte potentielle due à l'IA boîte noire à environ 0,41 % du PIB mondial, soit 0,45 billion d'EUR par an : le coût des mauvaises décisions prises sur la base des résultats de systèmes d'IA dont les données d'entraînement, le code source et la responsabilité restent cachés. Elle désigne comme solution l'IA publique : les systèmes d'IA pertinents pour les décisions de la société, organisés comme un bien public avec des données d'entraînement divulguées, une disponibilité en open source et des règles de responsabilité claires. Cette page construit la part de la perte que la solution évite à partir de trois facteurs. Une mauvaise décision passe lorsque le résultat de l'IA est utilisé sans être évalué : 66 % des personnes interrogées dans une enquête menée dans 47 pays se fient aux résultats de l'IA sans évaluer les informations qu'ils fournissent {source:Gillespie et al. (2025) Trust, attitudes and use of AI}. Un système ouvert peut être audité, et un audit public supprime des erreurs : après la désignation publique de leurs erreurs, les trois systèmes d'analyse faciale audités ont réduit en sept mois leur erreur globale dans une proportion de 64 % à 92 % {source:Raji and Buolamwini 2019}. Et l'IA publique doit atteindre l'utilisation de l'IA pertinente pour les décisions de la société. Réglez les facteurs avec les curseurs ; le résultat est le gain potentiel en billions d'EUR par an."
+        },
+        "es": {
+          "name": "más sobre la ganancia por IA pública para IA de caja negra",
+          "description": "La página de inicio cifra la pérdida potencial debida a la IA de caja negra en alrededor del 0,41 % del PIB mundial, 0,45 billones de EUR al año: el coste de las decisiones erróneas tomadas a partir de los resultados de sistemas de IA cuyos datos de entrenamiento, código fuente y rendición de cuentas permanecen ocultos. Nombra como su solución la IA pública: los sistemas de IA con relevancia para las decisiones de la sociedad organizados como bien público con datos de entrenamiento divulgados, disponibilidad de código abierto y normas claras de responsabilidad. Esta página construye la parte de la pérdida que la solución evita a partir de tres factores. Una decisión errónea pasa cuando el resultado de la IA se usa sin evaluarlo: el 66 % de las personas de una encuesta en 47 países confía en los resultados de la IA sin evaluar la información que proporcionan {source:Gillespie et al. (2025) Trust, attitudes and use of AI}. Un sistema abierto puede auditarse, y una auditoría pública elimina errores: tras la denuncia pública de sus errores, los tres sistemas de análisis facial auditados redujeron en siete meses su error global entre un 64 % y un 92 % {source:Raji and Buolamwini 2019}. Y la IA pública tiene que llegar al uso de la IA con relevancia para las decisiones de la sociedad. Ajuste los factores con los controles deslizantes; el resultado es la ganancia potencial en billones de EUR al año."
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益详情",
+          "description": "首页将黑箱人工智能的潜在损失估计为世界国内生产总值的约0.41%，即每年0.45万亿 EUR：即基于训练数据、源代码和问责均不公开的人工智能系统的输出作出错误决策的代价。首页将公共人工智能列为其解决方案：作为公共物品来组织、公开训练数据、以开源方式提供并具有明确责任规则的、对社会决策具有重要意义的人工智能系统。本页由三个驱动因素构建该解决方案所避免的损失份额。当人工智能输出未经评估即被使用时，错误决策便会通过：在一项覆盖47个国家的调查中，66%的人依赖人工智能输出而不评估其提供的信息{source:Gillespie et al. (2025) Trust, attitudes and use of AI}。开放的系统可以接受审计，而公开审计能消除错误：在其错误被公开指出后，三个接受审计的人脸分析系统在七个月内将其总体错误率降低了64%至92%{source:Raji and Buolamwini 2019}。此外，公共人工智能必须覆盖对社会决策具有重要意义的人工智能使用。请用滑块设置驱动因素；结果为以万亿 EUR/年计的潜在增益。"
+        },
+        "ar": {
+          "name": "المزيد عن كسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود",
+          "description": "تقدّر الصفحة الرئيسية الخسارة المحتملة بسبب الذكاء الاصطناعي ذي الصندوق الأسود بنحو 0.41 % من الناتج المحلي الإجمالي العالمي، أي 0.45 تريليون EUR سنويًا: تكلفة القرارات الخاطئة المتخذة بناءً على مخرجات أنظمة ذكاء اصطناعي تبقى بيانات تدريبها وشفرتها المصدرية ومساءلتها مخفية. وتسمي الذكاء الاصطناعي العمومي حلًا لها: أنظمة الذكاء الاصطناعي ذات الصلة بالقرارات المجتمعية المنظَّمة بوصفها منفعة عامة مع الإفصاح عن بيانات تدريبها وإتاحتها مفتوحة المصدر ووضع قواعد واضحة للمسؤولية القانونية. تبني هذه الصفحة حصة الخسارة التي يتجنبها الحل من ثلاثة محركات. يمرّ القرار الخاطئ عندما تُستخدم مخرجات الذكاء الاصطناعي دون تقييمها: 66 % من المشاركين في استطلاع شمل 47 بلدًا يعتمدون على مخرجات الذكاء الاصطناعي دون تقييم المعلومات التي تقدمها {source:Gillespie et al. (2025) Trust, attitudes and use of AI}. ويمكن تدقيق النظام المفتوح، والتدقيق العام يزيل الأخطاء: بعد التسمية العلنية لأخطائها خفّضت أنظمة تحليل الوجه الثلاثة الخاضعة للتدقيق خطأها الإجمالي بنسبة تتراوح بين 64 % و92 % في غضون سبعة أشهر {source:Raji and Buolamwini 2019}. ويجب أن يصل الذكاء الاصطناعي العمومي إلى استخدام الذكاء الاصطناعي ذي الصلة بالقرارات المجتمعية. اضبط المحركات بالمنزلقات؛ والنتيجة هي الكسب المحتمل بتريليونات EUR سنويًا."
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI sources",
       "description": "{source:Gillespie et al. (2025) Trust, attitudes and use of AI}{source:Raji and Buolamwini 2019}{source:IMF World Economic Outlook 2024}",
       "from": "public AI gain for black-box AI",
       "verb": "has a",
-      "to": "calculator sources"
+      "to": "calculator sources",
+      "translations": {
+        "de": {
+          "name": "Quellen des Gewinns durch öffentliche KI bei Blackbox-KI",
+          "description": "{source:Gillespie et al. (2025) Trust, attitudes and use of AI}{source:Raji and Buolamwini 2019}{source:IWF-Weltwirtschaftsausblick 2024}"
+        },
+        "it": {
+          "name": "fonti del guadagno da IA pubblica per IA a scatola nera",
+          "description": "{source:Gillespie et al. (2025) Trust, attitudes and use of AI}{source:Raji and Buolamwini 2019}{source:FMI Prospettive dell'economia mondiale 2024}"
+        },
+        "fr": {
+          "name": "sources du gain par IA publique pour IA boîte noire",
+          "description": "{source:Gillespie et al. (2025) Trust, attitudes and use of AI}{source:Raji and Buolamwini 2019}{source:FMI Perspectives de l'économie mondiale 2024}"
+        },
+        "es": {
+          "name": "fuentes de la ganancia por IA pública para IA de caja negra",
+          "description": "{source:Gillespie et al. (2025) Trust, attitudes and use of AI}{source:Raji and Buolamwini 2019}{source:FMI Perspectivas de la economía mundial 2024}"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益来源",
+          "description": "{source:Gillespie et al. (2025) Trust, attitudes and use of AI}{source:Raji and Buolamwini 2019}{source:国际货币基金组织《世界经济展望》2024}"
+        },
+        "ar": {
+          "name": "مصادر كسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود",
+          "description": "{source:Gillespie et al. (2025) Trust, attitudes and use of AI}{source:Raji and Buolamwini 2019}{source:صندوق النقد الدولي - آفاق الاقتصاد العالمي 2024}"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI inputs",
       "from": "public AI gain for black-box AI",
       "verb": "has a",
-      "to": "calculator input"
+      "to": "calculator input",
+      "translations": {
+        "de": {
+          "name": "Eingaben des Gewinns durch öffentliche KI bei Blackbox-KI"
+        },
+        "it": {
+          "name": "input del guadagno da IA pubblica per IA a scatola nera"
+        },
+        "fr": {
+          "name": "saisies du gain par IA publique pour IA boîte noire"
+        },
+        "es": {
+          "name": "entradas de la ganancia por IA pública para IA de caja negra"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益输入项"
+        },
+        "ar": {
+          "name": "مدخلات كسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI inputs label",
       "description": "Drivers of the loss reduction",
       "from": "public AI gain for black-box AI inputs",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingaben des Gewinns durch öffentliche KI bei Blackbox-KI",
+          "description": "Treiber der Verlustreduktion"
+        },
+        "it": {
+          "name": "etichetta degli input del guadagno da IA pubblica per IA a scatola nera",
+          "description": "Fattori della riduzione della perdita"
+        },
+        "fr": {
+          "name": "libellé des saisies du gain par IA publique pour IA boîte noire",
+          "description": "Facteurs de la réduction de la perte"
+        },
+        "es": {
+          "name": "etiqueta de las entradas de la ganancia por IA pública para IA de caja negra",
+          "description": "Factores de la reducción de la pérdida"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益输入项标签",
+          "description": "损失削减的驱动因素"
+        },
+        "ar": {
+          "name": "تسمية مدخلات كسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود",
+          "description": "محركات تخفيض الخسارة"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI input unchecked share",
       "from": "public AI gain for black-box AI inputs",
       "verb": "has a",
-      "to": "public AI gain for black-box AI unchecked share"
+      "to": "public AI gain for black-box AI unchecked share",
+      "translations": {
+        "de": {
+          "name": "Eingabe ungeprüfter Anteil des Gewinns durch öffentliche KI bei Blackbox-KI"
+        },
+        "it": {
+          "name": "input quota non verificata del guadagno da IA pubblica per IA a scatola nera"
+        },
+        "fr": {
+          "name": "saisie quote-part non vérifiée du gain par IA publique pour IA boîte noire"
+        },
+        "es": {
+          "name": "entrada cuota no verificada de la ganancia por IA pública para IA de caja negra"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益未核查份额输入项"
+        },
+        "ar": {
+          "name": "مدخل الحصة غير المتحقق منها لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI input unchecked share label",
       "description": "Share of the AI output used unchecked",
       "from": "public AI gain for black-box AI input unchecked share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe ungeprüfter Anteil des Gewinns durch öffentliche KI bei Blackbox-KI",
+          "description": "Anteil der ungeprüft verwendeten KI-Ausgaben"
+        },
+        "it": {
+          "name": "etichetta dell'input quota non verificata del guadagno da IA pubblica per IA a scatola nera",
+          "description": "Quota dell'output dell'IA usato senza verifica"
+        },
+        "fr": {
+          "name": "libellé de la saisie quote-part non vérifiée du gain par IA publique pour IA boîte noire",
+          "description": "Part des résultats de l'IA utilisés sans vérification"
+        },
+        "es": {
+          "name": "etiqueta de la entrada cuota no verificada de la ganancia por IA pública para IA de caja negra",
+          "description": "Parte de los resultados de la IA usados sin verificar"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益未核查份额输入项标签",
+          "description": "未经核查即使用的人工智能输出份额"
+        },
+        "ar": {
+          "name": "تسمية مدخل الحصة غير المتحقق منها لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود",
+          "description": "حصة مخرجات الذكاء الاصطناعي المستخدمة دون تحقق"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI input unchecked share hint",
       "description": "Share of the wrong decisions on AI output that are taken without evaluating the output, so that only a better AI system can prevent them: 66 % of the people in 47 countries rely on AI output without evaluating the information it provides, and 56 % of the employees have made mistakes in their work due to AI {source:Gillespie et al. (2025) Trust, attitudes and use of AI}",
       "from": "public AI gain for black-box AI input unchecked share",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe ungeprüfter Anteil des Gewinns durch öffentliche KI bei Blackbox-KI",
+          "description": "Anteil der Fehlentscheidungen auf Grundlage von KI-Ausgaben, die ohne Prüfung der Ausgabe getroffen werden, sodass nur ein besseres KI-System sie verhindern kann: 66 % der Menschen in 47 Ländern verlassen sich auf KI-Ausgaben, ohne die gelieferten Informationen zu prüfen, und 56 % der Beschäftigten haben wegen KI Fehler bei ihrer Arbeit gemacht {source:Gillespie et al. (2025) Trust, attitudes and use of AI}"
+        },
+        "it": {
+          "name": "suggerimento dell'input quota non verificata del guadagno da IA pubblica per IA a scatola nera",
+          "description": "Quota delle decisioni sbagliate sulla base dell'output dell'IA che vengono prese senza valutare l'output, così che solo un sistema di IA migliore può prevenirle: il 66 % delle persone in 47 paesi si affida all'output dell'IA senza valutare le informazioni che fornisce, e il 56 % dei dipendenti ha commesso errori nel proprio lavoro a causa dell'IA {source:Gillespie et al. (2025) Trust, attitudes and use of AI}"
+        },
+        "fr": {
+          "name": "indication de la saisie quote-part non vérifiée du gain par IA publique pour IA boîte noire",
+          "description": "Part des mauvaises décisions prises sur la base des résultats de l'IA sans évaluer ces résultats, de sorte que seul un meilleur système d'IA peut les empêcher : 66 % des personnes dans 47 pays se fient aux résultats de l'IA sans évaluer les informations qu'ils fournissent, et 56 % des salariés ont commis des erreurs dans leur travail à cause de l'IA {source:Gillespie et al. (2025) Trust, attitudes and use of AI}"
+        },
+        "es": {
+          "name": "indicación de la entrada cuota no verificada de la ganancia por IA pública para IA de caja negra",
+          "description": "Parte de las decisiones erróneas a partir de los resultados de la IA que se toman sin evaluar dichos resultados, de modo que solo un sistema de IA mejor puede evitarlas: el 66 % de las personas en 47 países confía en los resultados de la IA sin evaluar la información que proporcionan, y el 56 % de los empleados ha cometido errores en su trabajo debido a la IA {source:Gillespie et al. (2025) Trust, attitudes and use of AI}"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益未核查份额输入项提示",
+          "description": "基于人工智能输出的错误决策中未经评估输出即作出的份额，因此只有更好的人工智能系统才能防止这些决策：47个国家中66%的人依赖人工智能输出而不评估其提供的信息，56%的雇员曾因人工智能在工作中犯错{source:Gillespie et al. (2025) Trust, attitudes and use of AI}"
+        },
+        "ar": {
+          "name": "تلميح مدخل الحصة غير المتحقق منها لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود",
+          "description": "حصة القرارات الخاطئة المبنية على مخرجات الذكاء الاصطناعي التي تُتخذ دون تقييم هذه المخرجات، بحيث لا يستطيع منعها إلا نظام ذكاء اصطناعي أفضل: 66 % من الناس في 47 بلدًا يعتمدون على مخرجات الذكاء الاصطناعي دون تقييم المعلومات التي تقدمها، و56 % من الموظفين ارتكبوا أخطاء في عملهم بسبب الذكاء الاصطناعي {source:Gillespie et al. (2025) Trust, attitudes and use of AI}"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI input unchecked share slider",
       "from": "public AI gain for black-box AI input unchecked share",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe ungeprüfter Anteil des Gewinns durch öffentliche KI bei Blackbox-KI"
+        },
+        "it": {
+          "name": "cursore dell'input quota non verificata del guadagno da IA pubblica per IA a scatola nera"
+        },
+        "fr": {
+          "name": "curseur de la saisie quote-part non vérifiée du gain par IA publique pour IA boîte noire"
+        },
+        "es": {
+          "name": "control deslizante de la entrada cuota no verificada de la ganancia por IA pública para IA de caja negra"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益未核查份额输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل الحصة غير المتحقق منها لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI input audit effect",
       "from": "public AI gain for black-box AI inputs",
       "verb": "has a",
-      "to": "public AI gain for black-box AI audit effect"
+      "to": "public AI gain for black-box AI audit effect",
+      "translations": {
+        "de": {
+          "name": "Eingabe Auditeffekt des Gewinns durch öffentliche KI bei Blackbox-KI"
+        },
+        "it": {
+          "name": "input effetto dell'audit del guadagno da IA pubblica per IA a scatola nera"
+        },
+        "fr": {
+          "name": "saisie effet de l'audit du gain par IA publique pour IA boîte noire"
+        },
+        "es": {
+          "name": "entrada efecto de la auditoría de la ganancia por IA pública para IA de caja negra"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益审计效应输入项"
+        },
+        "ar": {
+          "name": "مدخل أثر التدقيق لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI input audit effect label",
       "description": "Errors removed by a public audit",
       "from": "public AI gain for black-box AI input audit effect",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Auditeffekt des Gewinns durch öffentliche KI bei Blackbox-KI",
+          "description": "Durch ein öffentliches Audit beseitigte Fehler"
+        },
+        "it": {
+          "name": "etichetta dell'input effetto dell'audit del guadagno da IA pubblica per IA a scatola nera",
+          "description": "Errori eliminati da un audit pubblico"
+        },
+        "fr": {
+          "name": "libellé de la saisie effet de l'audit du gain par IA publique pour IA boîte noire",
+          "description": "Erreurs supprimées par un audit public"
+        },
+        "es": {
+          "name": "etiqueta de la entrada efecto de la auditoría de la ganancia por IA pública para IA de caja negra",
+          "description": "Errores eliminados por una auditoría pública"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益审计效应输入项标签",
+          "description": "公开审计所消除的错误"
+        },
+        "ar": {
+          "name": "تسمية مدخل أثر التدقيق لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود",
+          "description": "الأخطاء التي يزيلها تدقيق عام"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI input audit effect hint",
       "description": "Share of the errors of an AI system that disappears once its data, code and liability are open to a public audit: after the public naming of their errors, IBM, Microsoft and Face++ cut the overall error of their facial analysis from 12.1 %, 6.2 % and 9.9 % to 4.41 %, 0.48 % and 1.6 % within seven months, by 64 %, 92 % and 84 %, on average 80 % {source:Raji and Buolamwini 2019}",
       "from": "public AI gain for black-box AI input audit effect",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Auditeffekt des Gewinns durch öffentliche KI bei Blackbox-KI",
+          "description": "Anteil der Fehler eines KI-Systems, der verschwindet, sobald seine Daten, sein Code und seine Haftung für ein öffentliches Audit offenliegen: Nach der öffentlichen Benennung ihrer Fehler senkten IBM, Microsoft und Face++ den Gesamtfehler ihrer Gesichtsanalyse innerhalb von sieben Monaten von 12,1 %, 6,2 % und 9,9 % auf 4,41 %, 0,48 % und 1,6 %, um 64 %, 92 % und 84 %, im Mittel 80 % {source:Raji and Buolamwini 2019}"
+        },
+        "it": {
+          "name": "suggerimento dell'input effetto dell'audit del guadagno da IA pubblica per IA a scatola nera",
+          "description": "Quota degli errori di un sistema di IA che scompare non appena i suoi dati, il suo codice e la sua responsabilità sono aperti a un audit pubblico: dopo che i loro errori sono stati resi pubblici, IBM, Microsoft e Face++ hanno ridotto in sette mesi l'errore complessivo della loro analisi facciale dal 12,1 %, 6,2 % e 9,9 % al 4,41 %, 0,48 % e 1,6 %, del 64 %, 92 % e 84 %, in media dell'80 % {source:Raji and Buolamwini 2019}"
+        },
+        "fr": {
+          "name": "indication de la saisie effet de l'audit du gain par IA publique pour IA boîte noire",
+          "description": "Part des erreurs d'un système d'IA qui disparaît dès que ses données, son code et sa responsabilité sont ouverts à un audit public : après la désignation publique de leurs erreurs, IBM, Microsoft et Face++ ont réduit en sept mois l'erreur globale de leur analyse faciale de 12,1 %, 6,2 % et 9,9 % à 4,41 %, 0,48 % et 1,6 %, soit de 64 %, 92 % et 84 %, en moyenne de 80 % {source:Raji and Buolamwini 2019}"
+        },
+        "es": {
+          "name": "indicación de la entrada efecto de la auditoría de la ganancia por IA pública para IA de caja negra",
+          "description": "Parte de los errores de un sistema de IA que desaparece en cuanto sus datos, su código y su responsabilidad están abiertos a una auditoría pública: tras la denuncia pública de sus errores, IBM, Microsoft y Face++ redujeron en siete meses el error global de su análisis facial del 12,1 %, 6,2 % y 9,9 % al 4,41 %, 0,48 % y 1,6 %, un 64 %, 92 % y 84 %, de media un 80 % {source:Raji and Buolamwini 2019}"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益审计效应输入项提示",
+          "description": "一旦人工智能系统的数据、代码和责任归属向公开审计开放，该系统错误中随之消失的份额：在其错误被公开指出后，IBM、Microsoft和Face++在七个月内将其人脸分析的总体错误率从12.1%、6.2%和9.9%降至4.41%、0.48%和1.6%，分别降低64%、92%和84%，平均降低80%{source:Raji and Buolamwini 2019}"
+        },
+        "ar": {
+          "name": "تلميح مدخل أثر التدقيق لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود",
+          "description": "حصة أخطاء نظام الذكاء الاصطناعي التي تختفي بمجرد أن تصبح بياناته وشفرته ومسؤوليته مفتوحة لتدقيق عام: بعد التسمية العلنية لأخطائها خفّضت IBM وMicrosoft وFace++ الخطأ الإجمالي لتحليل الوجه لديها من 12.1 % و6.2 % و9.9 % إلى 4.41 % و0.48 % و1.6 % في غضون سبعة أشهر، أي بنسبة 64 % و92 % و84 %، وبمتوسط 80 % {source:Raji and Buolamwini 2019}"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI input audit effect slider",
       "from": "public AI gain for black-box AI input audit effect",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Auditeffekt des Gewinns durch öffentliche KI bei Blackbox-KI"
+        },
+        "it": {
+          "name": "cursore dell'input effetto dell'audit del guadagno da IA pubblica per IA a scatola nera"
+        },
+        "fr": {
+          "name": "curseur de la saisie effet de l'audit du gain par IA publique pour IA boîte noire"
+        },
+        "es": {
+          "name": "control deslizante de la entrada efecto de la auditoría de la ganancia por IA pública para IA de caja negra"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益审计效应输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل أثر التدقيق لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI input audit effect order",
       "from": "public AI gain for black-box AI input audit effect",
       "verb": "is follower of",
-      "to": "public AI gain for black-box AI input unchecked share"
+      "to": "public AI gain for black-box AI input unchecked share",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Eingabe Auditeffekt des Gewinns durch öffentliche KI bei Blackbox-KI"
+        },
+        "it": {
+          "name": "ordine dell'input effetto dell'audit del guadagno da IA pubblica per IA a scatola nera"
+        },
+        "fr": {
+          "name": "ordre de la saisie effet de l'audit du gain par IA publique pour IA boîte noire"
+        },
+        "es": {
+          "name": "orden de la entrada efecto de la auditoría de la ganancia por IA pública para IA de caja negra"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益审计效应输入项顺序"
+        },
+        "ar": {
+          "name": "ترتيب مدخل أثر التدقيق لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI input reach",
       "from": "public AI gain for black-box AI inputs",
       "verb": "has a",
-      "to": "public AI gain for black-box AI reach"
+      "to": "public AI gain for black-box AI reach",
+      "translations": {
+        "de": {
+          "name": "Eingabe Reichweite des Gewinns durch öffentliche KI bei Blackbox-KI"
+        },
+        "it": {
+          "name": "input copertura del guadagno da IA pubblica per IA a scatola nera"
+        },
+        "fr": {
+          "name": "saisie portée du gain par IA publique pour IA boîte noire"
+        },
+        "es": {
+          "name": "entrada alcance de la ganancia por IA pública para IA de caja negra"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益覆盖面输入项"
+        },
+        "ar": {
+          "name": "مدخل مدى الوصول لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI input reach label",
       "description": "Reach of public AI",
       "from": "public AI gain for black-box AI input reach",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Reichweite des Gewinns durch öffentliche KI bei Blackbox-KI",
+          "description": "Reichweite der öffentlichen KI"
+        },
+        "it": {
+          "name": "etichetta dell'input copertura del guadagno da IA pubblica per IA a scatola nera",
+          "description": "Copertura dell'IA pubblica"
+        },
+        "fr": {
+          "name": "libellé de la saisie portée du gain par IA publique pour IA boîte noire",
+          "description": "Portée de l'IA publique"
+        },
+        "es": {
+          "name": "etiqueta de la entrada alcance de la ganancia por IA pública para IA de caja negra",
+          "description": "Alcance de la IA pública"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益覆盖面输入项标签",
+          "description": "公共人工智能的覆盖面"
+        },
+        "ar": {
+          "name": "تسمية مدخل مدى الوصول لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود",
+          "description": "مدى وصول الذكاء الاصطناعي العمومي"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI input reach hint",
       "description": "Share of the AI use with societal decision relevance, e.g. in the administration, the courts, the health care and the media, that runs on public AI once it is organised; assumed almost complete, because public AI is defined by this use, and the rest are the systems that stay outside its rules",
       "from": "public AI gain for black-box AI input reach",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Reichweite des Gewinns durch öffentliche KI bei Blackbox-KI",
+          "description": "Anteil der KI-Nutzung mit gesellschaftlicher Entscheidungsrelevanz, z. B. in der Verwaltung, den Gerichten, dem Gesundheitswesen und den Medien, der über öffentliche KI läuft, sobald diese organisiert ist; als fast vollständig angenommen, weil öffentliche KI durch diese Nutzung definiert ist, und der Rest sind die Systeme, die außerhalb ihrer Regeln bleiben"
+        },
+        "it": {
+          "name": "suggerimento dell'input copertura del guadagno da IA pubblica per IA a scatola nera",
+          "description": "Quota dell'uso dell'IA rilevante per le decisioni della società, ad es. nell'amministrazione, nei tribunali, nella sanità e nei media, che avviene tramite l'IA pubblica una volta che questa è organizzata; ipotizzata quasi completa, perché l'IA pubblica è definita da questo uso, e il resto sono i sistemi che restano al di fuori delle sue regole"
+        },
+        "fr": {
+          "name": "indication de la saisie portée du gain par IA publique pour IA boîte noire",
+          "description": "Part de l'utilisation de l'IA pertinente pour les décisions de la société, par exemple dans l'administration, les tribunaux, la santé et les médias, qui passe par l'IA publique une fois celle-ci organisée ; supposée presque complète, car l'IA publique est définie par cette utilisation, et le reste correspond aux systèmes qui restent en dehors de ses règles"
+        },
+        "es": {
+          "name": "indicación de la entrada alcance de la ganancia por IA pública para IA de caja negra",
+          "description": "Parte del uso de la IA con relevancia para las decisiones de la sociedad, p. ej. en la administración, los tribunales, la sanidad y los medios de comunicación, que funciona con IA pública una vez organizada; se supone casi completa, porque la IA pública se define por este uso, y el resto son los sistemas que quedan fuera de sus normas"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益覆盖面输入项提示",
+          "description": "公共人工智能组织起来后，对社会决策具有重要意义的人工智能使用（例如在行政、法院、医疗卫生和媒体领域）中在公共人工智能上运行的份额；假定几乎全部覆盖，因为公共人工智能正是由这种使用来界定的，其余部分是游离于其规则之外的系统"
+        },
+        "ar": {
+          "name": "تلميح مدخل مدى الوصول لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود",
+          "description": "حصة استخدام الذكاء الاصطناعي ذي الصلة بالقرارات المجتمعية، مثلًا في الإدارة والمحاكم والرعاية الصحية ووسائل الإعلام، التي تعمل على الذكاء الاصطناعي العمومي بعد تنظيمه؛ يُفترض أنها شبه كاملة، لأن الذكاء الاصطناعي العمومي يُعرَّف بهذا الاستخدام، والباقي هو الأنظمة التي تبقى خارج قواعده"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI input reach slider",
       "from": "public AI gain for black-box AI input reach",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Reichweite des Gewinns durch öffentliche KI bei Blackbox-KI"
+        },
+        "it": {
+          "name": "cursore dell'input copertura del guadagno da IA pubblica per IA a scatola nera"
+        },
+        "fr": {
+          "name": "curseur de la saisie portée du gain par IA publique pour IA boîte noire"
+        },
+        "es": {
+          "name": "control deslizante de la entrada alcance de la ganancia por IA pública para IA de caja negra"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益覆盖面输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل مدى الوصول لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI input reach order",
       "from": "public AI gain for black-box AI input reach",
       "verb": "is follower of",
-      "to": "public AI gain for black-box AI input audit effect"
+      "to": "public AI gain for black-box AI input audit effect",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Eingabe Reichweite des Gewinns durch öffentliche KI bei Blackbox-KI"
+        },
+        "it": {
+          "name": "ordine dell'input copertura del guadagno da IA pubblica per IA a scatola nera"
+        },
+        "fr": {
+          "name": "ordre de la saisie portée du gain par IA publique pour IA boîte noire"
+        },
+        "es": {
+          "name": "orden de la entrada alcance de la ganancia por IA pública para IA de caja negra"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益覆盖面输入项顺序"
+        },
+        "ar": {
+          "name": "ترتيب مدخل مدى الوصول لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI assumptions",
       "from": "public AI gain for black-box AI",
       "verb": "has a",
-      "to": "calculator assumption"
+      "to": "calculator assumption",
+      "translations": {
+        "de": {
+          "name": "Annahmen des Gewinns durch öffentliche KI bei Blackbox-KI"
+        },
+        "it": {
+          "name": "ipotesi del guadagno da IA pubblica per IA a scatola nera"
+        },
+        "fr": {
+          "name": "hypothèses du gain par IA publique pour IA boîte noire"
+        },
+        "es": {
+          "name": "supuestos de la ganancia por IA pública para IA de caja negra"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益假设"
+        },
+        "ar": {
+          "name": "افتراضات كسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI assumptions label",
       "description": "Assumptions",
       "from": "public AI gain for black-box AI assumptions",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Annahmen des Gewinns durch öffentliche KI bei Blackbox-KI",
+          "description": "Annahmen"
+        },
+        "it": {
+          "name": "etichetta delle ipotesi del guadagno da IA pubblica per IA a scatola nera",
+          "description": "Ipotesi"
+        },
+        "fr": {
+          "name": "libellé des hypothèses du gain par IA publique pour IA boîte noire",
+          "description": "Hypothèses"
+        },
+        "es": {
+          "name": "etiqueta de los supuestos de la ganancia por IA pública para IA de caja negra",
+          "description": "Supuestos"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益假设标签",
+          "description": "假设"
+        },
+        "ar": {
+          "name": "تسمية افتراضات كسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود",
+          "description": "الافتراضات"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI assumption potential loss",
       "from": "public AI gain for black-box AI assumptions",
       "verb": "has a",
-      "to": "public AI gain for black-box AI potential loss"
+      "to": "public AI gain for black-box AI potential loss",
+      "translations": {
+        "de": {
+          "name": "Annahme potenzieller Verlust des Gewinns durch öffentliche KI bei Blackbox-KI"
+        },
+        "it": {
+          "name": "ipotesi perdita potenziale del guadagno da IA pubblica per IA a scatola nera"
+        },
+        "fr": {
+          "name": "hypothèse perte potentielle du gain par IA publique pour IA boîte noire"
+        },
+        "es": {
+          "name": "supuesto pérdida potencial de la ganancia por IA pública para IA de caja negra"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益潜在损失假设"
+        },
+        "ar": {
+          "name": "افتراض الخسارة المحتملة لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI assumption potential loss label",
       "description": "Potential loss of black-box AI per year",
       "from": "public AI gain for black-box AI assumption potential loss",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Annahme potenzieller Verlust des Gewinns durch öffentliche KI bei Blackbox-KI",
+          "description": "Potenzieller Verlust durch Blackbox-KI pro Jahr"
+        },
+        "it": {
+          "name": "etichetta dell'ipotesi perdita potenziale del guadagno da IA pubblica per IA a scatola nera",
+          "description": "Perdita potenziale dovuta all'IA a scatola nera all'anno"
+        },
+        "fr": {
+          "name": "libellé de l'hypothèse perte potentielle du gain par IA publique pour IA boîte noire",
+          "description": "Perte potentielle due à l'IA boîte noire par an"
+        },
+        "es": {
+          "name": "etiqueta del supuesto pérdida potencial de la ganancia por IA pública para IA de caja negra",
+          "description": "Pérdida potencial debida a la IA de caja negra al año"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益潜在损失假设标签",
+          "description": "每年黑箱人工智能的潜在损失"
+        },
+        "ar": {
+          "name": "تسمية افتراض الخسارة المحتملة لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود",
+          "description": "الخسارة المحتملة بسبب الذكاء الاصطناعي ذي الصندوق الأسود سنويًا"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI assumption potential loss hint",
       "description": "Trillion EUR per year, the number of the start page table: the world GDP of 110.05 trillion {source:IMF World Economic Outlook 2024} times the 0.41 % of it that the wrong decisions taken on black-box AI output cost per year; its own loss calculator explains it",
       "from": "public AI gain for black-box AI assumption potential loss",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Annahme potenzieller Verlust des Gewinns durch öffentliche KI bei Blackbox-KI",
+          "description": "Billionen EUR pro Jahr, die Zahl der Tabelle der Startseite: das Welt-BIP von 110,05 Billionen {source:IWF-Weltwirtschaftsausblick 2024} mal die 0,41 % davon, die die auf Grundlage von Ausgaben einer Blackbox-KI getroffenen Fehlentscheidungen pro Jahr kosten; ihr eigener Verlustrechner erklärt sie"
+        },
+        "it": {
+          "name": "suggerimento dell'ipotesi perdita potenziale del guadagno da IA pubblica per IA a scatola nera",
+          "description": "Migliaia di miliardi di EUR all'anno, il numero della tabella della pagina iniziale: il PIL mondiale di 110,05 migliaia di miliardi {source:FMI Prospettive dell'economia mondiale 2024} moltiplicato per lo 0,41 % di esso che costano ogni anno le decisioni sbagliate prese sulla base dell'output di IA a scatola nera; lo spiega il suo calcolatore della perdita"
+        },
+        "fr": {
+          "name": "indication de l'hypothèse perte potentielle du gain par IA publique pour IA boîte noire",
+          "description": "Billions d'EUR par an, le nombre du tableau de la page d'accueil : le PIB mondial de 110,05 billions {source:FMI Perspectives de l'économie mondiale 2024} multiplié par les 0,41 % de celui-ci que coûtent chaque année les mauvaises décisions prises sur la base des résultats d'une IA boîte noire ; son propre calculateur de perte l'explique"
+        },
+        "es": {
+          "name": "indicación del supuesto pérdida potencial de la ganancia por IA pública para IA de caja negra",
+          "description": "Billones de EUR al año, el número de la tabla de la página de inicio: el PIB mundial de 110,05 billones {source:FMI Perspectivas de la economía mundial 2024} multiplicado por el 0,41 % de él que cuestan cada año las decisiones erróneas tomadas a partir de los resultados de una IA de caja negra; lo explica su propia calculadora de pérdida"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益潜在损失假设提示",
+          "description": "万亿 EUR/年，首页表格中的数字：世界国内生产总值110.05万亿{source:国际货币基金组织《世界经济展望》2024}乘以基于黑箱人工智能输出作出的错误决策每年造成的其中0.41%；其自己的损失计算器对此作了解释"
+        },
+        "ar": {
+          "name": "تلميح افتراض الخسارة المحتملة لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود",
+          "description": "تريليون EUR سنويًا، رقم جدول الصفحة الرئيسية: الناتج المحلي الإجمالي العالمي البالغ 110.05 تريليون {source:صندوق النقد الدولي - آفاق الاقتصاد العالمي 2024} مضروبًا في نسبة 0.41 % منه التي تكلفها سنويًا القرارات الخاطئة المتخذة بناءً على مخرجات الذكاء الاصطناعي ذي الصندوق الأسود؛ وتشرحه حاسبة الخسارة الخاصة به"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI headline",
       "from": "public AI gain for black-box AI",
       "verb": "has a",
-      "to": "calculator headline"
+      "to": "calculator headline",
+      "translations": {
+        "de": {
+          "name": "Überschrift des Gewinns durch öffentliche KI bei Blackbox-KI"
+        },
+        "it": {
+          "name": "titolo del guadagno da IA pubblica per IA a scatola nera"
+        },
+        "fr": {
+          "name": "titre du gain par IA publique pour IA boîte noire"
+        },
+        "es": {
+          "name": "titular de la ganancia por IA pública para IA de caja negra"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益标题"
+        },
+        "ar": {
+          "name": "العنوان الرئيسي لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI headline label",
       "description": "Potential gain of public AI",
       "from": "public AI gain for black-box AI headline",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift des Gewinns durch öffentliche KI bei Blackbox-KI",
+          "description": "Potenzieller Gewinn der öffentlichen KI"
+        },
+        "it": {
+          "name": "etichetta del titolo del guadagno da IA pubblica per IA a scatola nera",
+          "description": "Guadagno potenziale dell'IA pubblica"
+        },
+        "fr": {
+          "name": "libellé du titre du gain par IA publique pour IA boîte noire",
+          "description": "Gain potentiel de l'IA publique"
+        },
+        "es": {
+          "name": "etiqueta del titular de la ganancia por IA pública para IA de caja negra",
+          "description": "Ganancia potencial de la IA pública"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益标题标签",
+          "description": "公共人工智能的潜在增益"
+        },
+        "ar": {
+          "name": "تسمية العنوان الرئيسي لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود",
+          "description": "الكسب المحتمل للذكاء الاصطناعي العمومي"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI headline hint",
       "description": "Public AI avoids {result:public AI gain for black-box AI loss reduction:1} % of the potential loss of black-box AI of {result:public AI gain for black-box AI potential loss:2} trillion EUR per year, a potential gain of {result:public AI gain for black-box AI potential gain:2} trillion EUR per year: {result:public AI gain for black-box AI unchecked share:0} % of the wrong decisions are taken on unchecked AI output, a public audit removes {result:public AI gain for black-box AI audit effect:0} % of the errors behind them, and public AI reaches {result:public AI gain for black-box AI reach:0} % of the AI use with societal decision relevance. With the default drivers the gain is the 0.23 trillion EUR per year of the start page table.",
       "from": "public AI gain for black-box AI headline",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Überschrift des Gewinns durch öffentliche KI bei Blackbox-KI",
+          "description": "Öffentliche KI vermeidet {result:Verlustreduktion des Gewinns durch öffentliche KI bei Blackbox-KI:1} % des potenziellen Verlusts durch Blackbox-KI von {result:potenzieller Verlust des Gewinns durch öffentliche KI bei Blackbox-KI:2} Billionen EUR pro Jahr, ein potenzieller Gewinn von {result:potenzieller Gewinn des Gewinns durch öffentliche KI bei Blackbox-KI:2} Billionen EUR pro Jahr: {result:ungeprüfter Anteil des Gewinns durch öffentliche KI bei Blackbox-KI:0} % der Fehlentscheidungen werden auf Grundlage ungeprüfter KI-Ausgaben getroffen, ein öffentliches Audit beseitigt {result:Auditeffekt des Gewinns durch öffentliche KI bei Blackbox-KI:0} % der Fehler dahinter, und öffentliche KI erreicht {result:Reichweite des Gewinns durch öffentliche KI bei Blackbox-KI:0} % der KI-Nutzung mit gesellschaftlicher Entscheidungsrelevanz. Mit den voreingestellten Treibern entspricht der Gewinn den 0,23 Billionen EUR pro Jahr der Tabelle der Startseite."
+        },
+        "it": {
+          "name": "suggerimento del titolo del guadagno da IA pubblica per IA a scatola nera",
+          "description": "L'IA pubblica evita il {result:riduzione della perdita del guadagno da IA pubblica per IA a scatola nera:1} % della perdita potenziale dovuta all'IA a scatola nera di {result:perdita potenziale del guadagno da IA pubblica per IA a scatola nera:2} migliaia di miliardi di EUR all'anno, un guadagno potenziale di {result:guadagno potenziale del guadagno da IA pubblica per IA a scatola nera:2} migliaia di miliardi di EUR all'anno: il {result:quota non verificata del guadagno da IA pubblica per IA a scatola nera:0} % delle decisioni sbagliate vengono prese sulla base di output dell'IA non verificato, un audit pubblico elimina il {result:effetto dell'audit del guadagno da IA pubblica per IA a scatola nera:0} % degli errori alla loro origine e l'IA pubblica raggiunge il {result:copertura del guadagno da IA pubblica per IA a scatola nera:0} % dell'uso dell'IA rilevante per le decisioni della società. Con i fattori predefiniti il guadagno corrisponde agli 0,23 migliaia di miliardi di EUR all'anno della tabella della pagina iniziale."
+        },
+        "fr": {
+          "name": "indication du titre du gain par IA publique pour IA boîte noire",
+          "description": "L'IA publique évite {result:réduction de la perte du gain par IA publique pour IA boîte noire:1} % de la perte potentielle due à l'IA boîte noire de {result:perte potentielle du gain par IA publique pour IA boîte noire:2} billions d'EUR par an, soit un gain potentiel de {result:gain potentiel du gain par IA publique pour IA boîte noire:2} billions d'EUR par an : {result:quote-part non vérifiée du gain par IA publique pour IA boîte noire:0} % des mauvaises décisions sont prises sur la base de résultats de l'IA non vérifiés, un audit public supprime {result:effet de l'audit du gain par IA publique pour IA boîte noire:0} % des erreurs à leur origine, et l'IA publique atteint {result:portée du gain par IA publique pour IA boîte noire:0} % de l'utilisation de l'IA pertinente pour les décisions de la société. Avec les facteurs par défaut, le gain correspond aux 0,23 billion d'EUR par an du tableau de la page d'accueil."
+        },
+        "es": {
+          "name": "indicación del titular de la ganancia por IA pública para IA de caja negra",
+          "description": "La IA pública evita el {result:reducción de la pérdida de la ganancia por IA pública para IA de caja negra:1} % de la pérdida potencial debida a la IA de caja negra de {result:pérdida potencial de la ganancia por IA pública para IA de caja negra:2} billones de EUR al año, una ganancia potencial de {result:ganancia potencial de la ganancia por IA pública para IA de caja negra:2} billones de EUR al año: el {result:cuota no verificada de la ganancia por IA pública para IA de caja negra:0} % de las decisiones erróneas se toma a partir de resultados de la IA no verificados, una auditoría pública elimina el {result:efecto de la auditoría de la ganancia por IA pública para IA de caja negra:0} % de los errores que hay detrás y la IA pública llega al {result:alcance de la ganancia por IA pública para IA de caja negra:0} % del uso de la IA con relevancia para las decisiones de la sociedad. Con los factores predeterminados, la ganancia corresponde a los 0,23 billones de EUR al año de la tabla de la página de inicio."
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益标题提示",
+          "description": "公共人工智能避免了每年{result:公共人工智能对黑箱人工智能的增益潜在损失:2}万亿 EUR的黑箱人工智能潜在损失中的{result:公共人工智能对黑箱人工智能的增益损失削减:1}%，即每年{result:公共人工智能对黑箱人工智能的增益潜在增益:2}万亿 EUR的潜在增益：{result:公共人工智能对黑箱人工智能的增益未核查份额:0}%的错误决策是基于未经核查的人工智能输出作出的，公开审计消除其背后{result:公共人工智能对黑箱人工智能的增益审计效应:0}%的错误，而公共人工智能覆盖对社会决策具有重要意义的人工智能使用的{result:公共人工智能对黑箱人工智能的增益覆盖面:0}%。在默认驱动因素下，增益即为首页表格中的每年0.23万亿 EUR。"
+        },
+        "ar": {
+          "name": "تلميح العنوان الرئيسي لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود",
+          "description": "يتجنب الذكاء الاصطناعي العمومي {result:تخفيض الخسارة لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود:1} % من الخسارة المحتملة بسبب الذكاء الاصطناعي ذي الصندوق الأسود البالغة {result:الخسارة المحتملة لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود:2} تريليون EUR سنويًا، أي كسبًا محتملًا قدره {result:الكسب المحتمل لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود:2} تريليون EUR سنويًا: {result:الحصة غير المتحقق منها لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود:0} % من القرارات الخاطئة تُتخذ بناءً على مخرجات ذكاء اصطناعي غير متحقق منها، ويزيل التدقيق العام {result:أثر التدقيق لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود:0} % من الأخطاء الكامنة وراءها، ويصل الذكاء الاصطناعي العمومي إلى {result:مدى الوصول لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود:0} % من استخدام الذكاء الاصطناعي ذي الصلة بالقرارات المجتمعية. ومع المحركات الافتراضية يبلغ الكسب 0.23 تريليون EUR سنويًا كما في جدول الصفحة الرئيسية."
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI headline gain",
       "from": "public AI gain for black-box AI headline",
       "verb": "with",
-      "to": "public AI gain for black-box AI potential gain"
+      "to": "public AI gain for black-box AI potential gain",
+      "translations": {
+        "de": {
+          "name": "Überschrift Gewinn des Gewinns durch öffentliche KI bei Blackbox-KI"
+        },
+        "it": {
+          "name": "titolo guadagno del guadagno da IA pubblica per IA a scatola nera"
+        },
+        "fr": {
+          "name": "titre gain du gain par IA publique pour IA boîte noire"
+        },
+        "es": {
+          "name": "titular ganancia de la ganancia por IA pública para IA de caja negra"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益标题增益"
+        },
+        "ar": {
+          "name": "الكسب في العنوان الرئيسي لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI headline gain label",
       "description": "Potential gain, trillion EUR per year",
       "from": "public AI gain for black-box AI headline gain",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift Gewinn des Gewinns durch öffentliche KI bei Blackbox-KI",
+          "description": "Potenzieller Gewinn, Billionen EUR pro Jahr"
+        },
+        "it": {
+          "name": "etichetta del titolo guadagno del guadagno da IA pubblica per IA a scatola nera",
+          "description": "Guadagno potenziale, migliaia di miliardi di EUR all'anno"
+        },
+        "fr": {
+          "name": "libellé du titre gain du gain par IA publique pour IA boîte noire",
+          "description": "Gain potentiel, billions d'EUR par an"
+        },
+        "es": {
+          "name": "etiqueta del titular ganancia de la ganancia por IA pública para IA de caja negra",
+          "description": "Ganancia potencial, billones de EUR al año"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益标题增益标签",
+          "description": "潜在增益，万亿 EUR/年"
+        },
+        "ar": {
+          "name": "تسمية الكسب في العنوان الرئيسي لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود",
+          "description": "الكسب المحتمل، تريليون EUR سنويًا"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI headline loss reduction",
       "from": "public AI gain for black-box AI headline",
       "verb": "with",
-      "to": "public AI gain for black-box AI loss reduction"
+      "to": "public AI gain for black-box AI loss reduction",
+      "translations": {
+        "de": {
+          "name": "Überschrift Verlustreduktion des Gewinns durch öffentliche KI bei Blackbox-KI"
+        },
+        "it": {
+          "name": "titolo riduzione della perdita del guadagno da IA pubblica per IA a scatola nera"
+        },
+        "fr": {
+          "name": "titre réduction de la perte du gain par IA publique pour IA boîte noire"
+        },
+        "es": {
+          "name": "titular reducción de la pérdida de la ganancia por IA pública para IA de caja negra"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益标题损失削减"
+        },
+        "ar": {
+          "name": "تخفيض الخسارة في العنوان الرئيسي لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI headline loss reduction label",
       "description": "Share of the loss avoided",
       "from": "public AI gain for black-box AI headline loss reduction",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift Verlustreduktion des Gewinns durch öffentliche KI bei Blackbox-KI",
+          "description": "Vermiedener Anteil des Verlusts"
+        },
+        "it": {
+          "name": "etichetta del titolo riduzione della perdita del guadagno da IA pubblica per IA a scatola nera",
+          "description": "Quota della perdita evitata"
+        },
+        "fr": {
+          "name": "libellé du titre réduction de la perte du gain par IA publique pour IA boîte noire",
+          "description": "Part de la perte évitée"
+        },
+        "es": {
+          "name": "etiqueta del titular reducción de la pérdida de la ganancia por IA pública para IA de caja negra",
+          "description": "Parte de la pérdida evitada"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益标题损失削减标签",
+          "description": "所避免的损失份额"
+        },
+        "ar": {
+          "name": "تسمية تخفيض الخسارة في العنوان الرئيسي لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود",
+          "description": "حصة الخسارة المتجنَّبة"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI headline loss reduction order",
       "from": "public AI gain for black-box AI headline loss reduction",
       "verb": "is follower of",
-      "to": "public AI gain for black-box AI headline gain"
+      "to": "public AI gain for black-box AI headline gain",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Überschrift Verlustreduktion des Gewinns durch öffentliche KI bei Blackbox-KI"
+        },
+        "it": {
+          "name": "ordine del titolo riduzione della perdita del guadagno da IA pubblica per IA a scatola nera"
+        },
+        "fr": {
+          "name": "ordre du titre réduction de la perte du gain par IA publique pour IA boîte noire"
+        },
+        "es": {
+          "name": "orden del titular reducción de la pérdida de la ganancia por IA pública para IA de caja negra"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益标题损失削减顺序"
+        },
+        "ar": {
+          "name": "ترتيب تخفيض الخسارة في العنوان الرئيسي لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI headline potential loss",
       "from": "public AI gain for black-box AI headline",
       "verb": "with",
-      "to": "public AI gain for black-box AI potential loss"
+      "to": "public AI gain for black-box AI potential loss",
+      "translations": {
+        "de": {
+          "name": "Überschrift potenzieller Verlust des Gewinns durch öffentliche KI bei Blackbox-KI"
+        },
+        "it": {
+          "name": "titolo perdita potenziale del guadagno da IA pubblica per IA a scatola nera"
+        },
+        "fr": {
+          "name": "titre perte potentielle du gain par IA publique pour IA boîte noire"
+        },
+        "es": {
+          "name": "titular pérdida potencial de la ganancia por IA pública para IA de caja negra"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益标题潜在损失"
+        },
+        "ar": {
+          "name": "الخسارة المحتملة في العنوان الرئيسي لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI headline potential loss label",
       "description": "Potential loss of black-box AI per year",
       "from": "public AI gain for black-box AI headline potential loss",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift potenzieller Verlust des Gewinns durch öffentliche KI bei Blackbox-KI",
+          "description": "Potenzieller Verlust durch Blackbox-KI pro Jahr"
+        },
+        "it": {
+          "name": "etichetta del titolo perdita potenziale del guadagno da IA pubblica per IA a scatola nera",
+          "description": "Perdita potenziale dovuta all'IA a scatola nera all'anno"
+        },
+        "fr": {
+          "name": "libellé du titre perte potentielle du gain par IA publique pour IA boîte noire",
+          "description": "Perte potentielle due à l'IA boîte noire par an"
+        },
+        "es": {
+          "name": "etiqueta del titular pérdida potencial de la ganancia por IA pública para IA de caja negra",
+          "description": "Pérdida potencial debida a la IA de caja negra al año"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益标题潜在损失标签",
+          "description": "每年黑箱人工智能的潜在损失"
+        },
+        "ar": {
+          "name": "تسمية الخسارة المحتملة في العنوان الرئيسي لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود",
+          "description": "الخسارة المحتملة بسبب الذكاء الاصطناعي ذي الصندوق الأسود سنويًا"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI headline potential loss order",
       "from": "public AI gain for black-box AI headline potential loss",
       "verb": "is follower of",
-      "to": "public AI gain for black-box AI headline loss reduction"
+      "to": "public AI gain for black-box AI headline loss reduction",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Überschrift potenzieller Verlust des Gewinns durch öffentliche KI bei Blackbox-KI"
+        },
+        "it": {
+          "name": "ordine del titolo perdita potenziale del guadagno da IA pubblica per IA a scatola nera"
+        },
+        "fr": {
+          "name": "ordre du titre perte potentielle du gain par IA publique pour IA boîte noire"
+        },
+        "es": {
+          "name": "orden del titular pérdida potencial de la ganancia por IA pública para IA de caja negra"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益标题潜在损失顺序"
+        },
+        "ar": {
+          "name": "ترتيب الخسارة المحتملة في العنوان الرئيسي لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI columns",
       "from": "public AI gain for black-box AI",
       "verb": "has a",
-      "to": "calculator result column"
+      "to": "calculator result column",
+      "translations": {
+        "de": {
+          "name": "Spalten des Gewinns durch öffentliche KI bei Blackbox-KI"
+        },
+        "it": {
+          "name": "colonne del guadagno da IA pubblica per IA a scatola nera"
+        },
+        "fr": {
+          "name": "colonnes du gain par IA publique pour IA boîte noire"
+        },
+        "es": {
+          "name": "columnas de la ganancia por IA pública para IA de caja negra"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益列"
+        },
+        "ar": {
+          "name": "أعمدة كسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI columns label",
       "description": "How the gain is built",
       "from": "public AI gain for black-box AI columns",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Spalten des Gewinns durch öffentliche KI bei Blackbox-KI",
+          "description": "Wie der Gewinn entsteht"
+        },
+        "it": {
+          "name": "etichetta delle colonne del guadagno da IA pubblica per IA a scatola nera",
+          "description": "Come si forma il guadagno"
+        },
+        "fr": {
+          "name": "libellé des colonnes du gain par IA publique pour IA boîte noire",
+          "description": "Comment le gain se construit"
+        },
+        "es": {
+          "name": "etiqueta de las columnas de la ganancia por IA pública para IA de caja negra",
+          "description": "Cómo se forma la ganancia"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益列标签",
+          "description": "增益的构成"
+        },
+        "ar": {
+          "name": "تسمية أعمدة كسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود",
+          "description": "كيف يتكوّن الكسب"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI column annual",
       "from": "public AI gain for black-box AI columns",
       "verb": "has a",
-      "to": "annual"
+      "to": "annual",
+      "translations": {
+        "de": {
+          "name": "Spalte jährlich des Gewinns durch öffentliche KI bei Blackbox-KI"
+        },
+        "it": {
+          "name": "colonna annuale del guadagno da IA pubblica per IA a scatola nera"
+        },
+        "fr": {
+          "name": "colonne annuelle du gain par IA publique pour IA boîte noire"
+        },
+        "es": {
+          "name": "columna anual de la ganancia por IA pública para IA de caja negra"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益年度列"
+        },
+        "ar": {
+          "name": "العمود السنوي لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI column annual label",
       "description": "Per year",
       "from": "public AI gain for black-box AI column annual",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Spalte jährlich des Gewinns durch öffentliche KI bei Blackbox-KI",
+          "description": "Pro Jahr"
+        },
+        "it": {
+          "name": "etichetta della colonna annuale del guadagno da IA pubblica per IA a scatola nera",
+          "description": "All'anno"
+        },
+        "fr": {
+          "name": "libellé de la colonne annuelle du gain par IA publique pour IA boîte noire",
+          "description": "Par an"
+        },
+        "es": {
+          "name": "etiqueta de la columna anual de la ganancia por IA pública para IA de caja negra",
+          "description": "Al año"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益年度列标签",
+          "description": "每年"
+        },
+        "ar": {
+          "name": "تسمية العمود السنوي لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود",
+          "description": "سنويًا"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI row groups",
       "from": "public AI gain for black-box AI",
       "verb": "has a",
-      "to": "calculator row group"
+      "to": "calculator row group",
+      "translations": {
+        "de": {
+          "name": "Zeilengruppen des Gewinns durch öffentliche KI bei Blackbox-KI"
+        },
+        "it": {
+          "name": "gruppi di righe del guadagno da IA pubblica per IA a scatola nera"
+        },
+        "fr": {
+          "name": "groupes de lignes du gain par IA publique pour IA boîte noire"
+        },
+        "es": {
+          "name": "grupos de filas de la ganancia por IA pública para IA de caja negra"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益行组"
+        },
+        "ar": {
+          "name": "مجموعات الصفوف لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI rows loss reduction",
       "from": "public AI gain for black-box AI row groups",
       "verb": "has a",
-      "to": "loss reduction"
+      "to": "loss reduction",
+      "translations": {
+        "de": {
+          "name": "Zeilen Verlustreduktion des Gewinns durch öffentliche KI bei Blackbox-KI"
+        },
+        "it": {
+          "name": "righe riduzione della perdita del guadagno da IA pubblica per IA a scatola nera"
+        },
+        "fr": {
+          "name": "lignes réduction de la perte du gain par IA publique pour IA boîte noire"
+        },
+        "es": {
+          "name": "filas reducción de la pérdida de la ganancia por IA pública para IA de caja negra"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益损失削减行组"
+        },
+        "ar": {
+          "name": "صفوف تخفيض الخسارة لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI rows loss reduction label",
       "description": "Share of the loss avoided",
       "from": "public AI gain for black-box AI rows loss reduction",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeilen Verlustreduktion des Gewinns durch öffentliche KI bei Blackbox-KI",
+          "description": "Vermiedener Anteil des Verlusts"
+        },
+        "it": {
+          "name": "etichetta delle righe riduzione della perdita del guadagno da IA pubblica per IA a scatola nera",
+          "description": "Quota della perdita evitata"
+        },
+        "fr": {
+          "name": "libellé des lignes réduction de la perte du gain par IA publique pour IA boîte noire",
+          "description": "Part de la perte évitée"
+        },
+        "es": {
+          "name": "etiqueta de las filas reducción de la pérdida de la ganancia por IA pública para IA de caja negra",
+          "description": "Parte de la pérdida evitada"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益损失削减行组标签",
+          "description": "所避免的损失份额"
+        },
+        "ar": {
+          "name": "تسمية صفوف تخفيض الخسارة لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود",
+          "description": "حصة الخسارة المتجنَّبة"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI row reduction potential",
       "from": "public AI gain for black-box AI rows loss reduction",
       "verb": "has a",
-      "to": "public AI gain for black-box AI reduction potential"
+      "to": "public AI gain for black-box AI reduction potential",
+      "translations": {
+        "de": {
+          "name": "Zeile Reduktionspotenzial des Gewinns durch öffentliche KI bei Blackbox-KI"
+        },
+        "it": {
+          "name": "riga potenziale di riduzione del guadagno da IA pubblica per IA a scatola nera"
+        },
+        "fr": {
+          "name": "ligne potentiel de réduction du gain par IA publique pour IA boîte noire"
+        },
+        "es": {
+          "name": "fila potencial de reducción de la ganancia por IA pública para IA de caja negra"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益削减潜力行"
+        },
+        "ar": {
+          "name": "صف إمكانية التخفيض لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI row reduction potential label",
       "description": "Wrong decisions avoided where public AI is used",
       "from": "public AI gain for black-box AI row reduction potential",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile Reduktionspotenzial des Gewinns durch öffentliche KI bei Blackbox-KI",
+          "description": "Vermiedene Fehlentscheidungen, wo öffentliche KI genutzt wird"
+        },
+        "it": {
+          "name": "etichetta della riga potenziale di riduzione del guadagno da IA pubblica per IA a scatola nera",
+          "description": "Decisioni sbagliate evitate dove si usa l'IA pubblica"
+        },
+        "fr": {
+          "name": "libellé de la ligne potentiel de réduction du gain par IA publique pour IA boîte noire",
+          "description": "Mauvaises décisions évitées là où l'IA publique est utilisée"
+        },
+        "es": {
+          "name": "etiqueta de la fila potencial de reducción de la ganancia por IA pública para IA de caja negra",
+          "description": "Decisiones erróneas evitadas donde se usa la IA pública"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益削减潜力行标签",
+          "description": "在使用公共人工智能之处所避免的错误决策"
+        },
+        "ar": {
+          "name": "تسمية صف إمكانية التخفيض لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود",
+          "description": "القرارات الخاطئة المتجنَّبة حيث يُستخدم الذكاء الاصطناعي العمومي"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI row reduction potential hint",
       "description": "{result:public AI gain for black-box AI unchecked share:0} % unchecked times {result:public AI gain for black-box AI audit effect:0} % of the errors removed by a public audit",
       "from": "public AI gain for black-box AI row reduction potential",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile Reduktionspotenzial des Gewinns durch öffentliche KI bei Blackbox-KI",
+          "description": "{result:ungeprüfter Anteil des Gewinns durch öffentliche KI bei Blackbox-KI:0} % ungeprüft mal {result:Auditeffekt des Gewinns durch öffentliche KI bei Blackbox-KI:0} % der Fehler, die ein öffentliches Audit beseitigt"
+        },
+        "it": {
+          "name": "suggerimento della riga potenziale di riduzione del guadagno da IA pubblica per IA a scatola nera",
+          "description": "{result:quota non verificata del guadagno da IA pubblica per IA a scatola nera:0} % non verificato moltiplicato per il {result:effetto dell'audit del guadagno da IA pubblica per IA a scatola nera:0} % degli errori eliminati da un audit pubblico"
+        },
+        "fr": {
+          "name": "indication de la ligne potentiel de réduction du gain par IA publique pour IA boîte noire",
+          "description": "{result:quote-part non vérifiée du gain par IA publique pour IA boîte noire:0} % non vérifiés multipliés par {result:effet de l'audit du gain par IA publique pour IA boîte noire:0} % des erreurs supprimées par un audit public"
+        },
+        "es": {
+          "name": "indicación de la fila potencial de reducción de la ganancia por IA pública para IA de caja negra",
+          "description": "{result:cuota no verificada de la ganancia por IA pública para IA de caja negra:0} % sin verificar multiplicado por el {result:efecto de la auditoría de la ganancia por IA pública para IA de caja negra:0} % de los errores eliminados por una auditoría pública"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益削减潜力行提示",
+          "description": "{result:公共人工智能对黑箱人工智能的增益未核查份额:0}%未经核查，乘以公开审计所消除的{result:公共人工智能对黑箱人工智能的增益审计效应:0}%的错误"
+        },
+        "ar": {
+          "name": "تلميح صف إمكانية التخفيض لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود",
+          "description": "{result:الحصة غير المتحقق منها لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود:0} % غير متحقق منها مضروبة في {result:أثر التدقيق لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود:0} % من الأخطاء التي يزيلها تدقيق عام"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI row loss reduction",
       "from": "public AI gain for black-box AI rows loss reduction",
       "verb": "has a",
-      "to": "public AI gain for black-box AI loss reduction"
+      "to": "public AI gain for black-box AI loss reduction",
+      "translations": {
+        "de": {
+          "name": "Zeile Verlustreduktion des Gewinns durch öffentliche KI bei Blackbox-KI"
+        },
+        "it": {
+          "name": "riga riduzione della perdita del guadagno da IA pubblica per IA a scatola nera"
+        },
+        "fr": {
+          "name": "ligne réduction de la perte du gain par IA publique pour IA boîte noire"
+        },
+        "es": {
+          "name": "fila reducción de la pérdida de la ganancia por IA pública para IA de caja negra"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益损失削减行"
+        },
+        "ar": {
+          "name": "صف تخفيض الخسارة لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI row loss reduction label",
       "description": "Loss reduction",
       "from": "public AI gain for black-box AI row loss reduction",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile Verlustreduktion des Gewinns durch öffentliche KI bei Blackbox-KI",
+          "description": "Verlustreduktion"
+        },
+        "it": {
+          "name": "etichetta della riga riduzione della perdita del guadagno da IA pubblica per IA a scatola nera",
+          "description": "Riduzione della perdita"
+        },
+        "fr": {
+          "name": "libellé de la ligne réduction de la perte du gain par IA publique pour IA boîte noire",
+          "description": "Réduction de la perte"
+        },
+        "es": {
+          "name": "etiqueta de la fila reducción de la pérdida de la ganancia por IA pública para IA de caja negra",
+          "description": "Reducción de la pérdida"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益损失削减行标签",
+          "description": "损失削减"
+        },
+        "ar": {
+          "name": "تسمية صف تخفيض الخسارة لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود",
+          "description": "تخفيض الخسارة"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI row loss reduction hint",
       "description": "the wrong decisions avoided where public AI is used times its reach of {result:public AI gain for black-box AI reach:0} %",
       "from": "public AI gain for black-box AI row loss reduction",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile Verlustreduktion des Gewinns durch öffentliche KI bei Blackbox-KI",
+          "description": "die vermiedenen Fehlentscheidungen, wo öffentliche KI genutzt wird, mal ihre Reichweite von {result:Reichweite des Gewinns durch öffentliche KI bei Blackbox-KI:0} %"
+        },
+        "it": {
+          "name": "suggerimento della riga riduzione della perdita del guadagno da IA pubblica per IA a scatola nera",
+          "description": "le decisioni sbagliate evitate dove si usa l'IA pubblica moltiplicate per la sua copertura del {result:copertura del guadagno da IA pubblica per IA a scatola nera:0} %"
+        },
+        "fr": {
+          "name": "indication de la ligne réduction de la perte du gain par IA publique pour IA boîte noire",
+          "description": "les mauvaises décisions évitées là où l'IA publique est utilisée multipliées par sa portée de {result:portée du gain par IA publique pour IA boîte noire:0} %"
+        },
+        "es": {
+          "name": "indicación de la fila reducción de la pérdida de la ganancia por IA pública para IA de caja negra",
+          "description": "las decisiones erróneas evitadas donde se usa la IA pública multiplicadas por su alcance del {result:alcance de la ganancia por IA pública para IA de caja negra:0} %"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益损失削减行提示",
+          "description": "在使用公共人工智能之处所避免的错误决策乘以其{result:公共人工智能对黑箱人工智能的增益覆盖面:0}%的覆盖面"
+        },
+        "ar": {
+          "name": "تلميح صف تخفيض الخسارة لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود",
+          "description": "القرارات الخاطئة المتجنَّبة حيث يُستخدم الذكاء الاصطناعي العمومي مضروبة في مدى وصوله البالغ {result:مدى الوصول لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود:0} %"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI row loss reduction highlight",
       "from": "public AI gain for black-box AI row loss reduction",
       "verb": "has a",
-      "to": "calculator highlight"
+      "to": "calculator highlight",
+      "translations": {
+        "de": {
+          "name": "Hervorhebung der Zeile Verlustreduktion des Gewinns durch öffentliche KI bei Blackbox-KI"
+        },
+        "it": {
+          "name": "evidenziazione della riga riduzione della perdita del guadagno da IA pubblica per IA a scatola nera"
+        },
+        "fr": {
+          "name": "mise en évidence de la ligne réduction de la perte du gain par IA publique pour IA boîte noire"
+        },
+        "es": {
+          "name": "resaltado de la fila reducción de la pérdida de la ganancia por IA pública para IA de caja negra"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益损失削减行突出显示"
+        },
+        "ar": {
+          "name": "إبراز صف تخفيض الخسارة لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI row loss reduction order",
       "from": "public AI gain for black-box AI row loss reduction",
       "verb": "is follower of",
-      "to": "public AI gain for black-box AI row reduction potential"
+      "to": "public AI gain for black-box AI row reduction potential",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeile Verlustreduktion des Gewinns durch öffentliche KI bei Blackbox-KI"
+        },
+        "it": {
+          "name": "ordine della riga riduzione della perdita del guadagno da IA pubblica per IA a scatola nera"
+        },
+        "fr": {
+          "name": "ordre de la ligne réduction de la perte du gain par IA publique pour IA boîte noire"
+        },
+        "es": {
+          "name": "orden de la fila reducción de la pérdida de la ganancia por IA pública para IA de caja negra"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益损失削减行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صف تخفيض الخسارة لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI rows gain",
       "from": "public AI gain for black-box AI row groups",
       "verb": "has a",
-      "to": "gain"
+      "to": "gain",
+      "translations": {
+        "de": {
+          "name": "Zeilen Gewinn des Gewinns durch öffentliche KI bei Blackbox-KI"
+        },
+        "it": {
+          "name": "righe guadagno del guadagno da IA pubblica per IA a scatola nera"
+        },
+        "fr": {
+          "name": "lignes gain du gain par IA publique pour IA boîte noire"
+        },
+        "es": {
+          "name": "filas ganancia de la ganancia por IA pública para IA de caja negra"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益增益行"
+        },
+        "ar": {
+          "name": "صفوف الكسب لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI rows gain label",
       "description": "Gain in trillion EUR per year",
       "from": "public AI gain for black-box AI rows gain",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeilen Gewinn des Gewinns durch öffentliche KI bei Blackbox-KI",
+          "description": "Gewinn in Billionen EUR pro Jahr"
+        },
+        "it": {
+          "name": "etichetta delle righe guadagno del guadagno da IA pubblica per IA a scatola nera",
+          "description": "Guadagno in migliaia di miliardi di EUR all'anno"
+        },
+        "fr": {
+          "name": "libellé des lignes gain du gain par IA publique pour IA boîte noire",
+          "description": "Gain en billions d'EUR par an"
+        },
+        "es": {
+          "name": "etiqueta de las filas ganancia de la ganancia por IA pública para IA de caja negra",
+          "description": "Ganancia en billones de EUR al año"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益增益行标签",
+          "description": "增益（万亿 EUR/年）"
+        },
+        "ar": {
+          "name": "تسمية صفوف الكسب لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود",
+          "description": "الكسب بتريليونات EUR سنويًا"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI rows gain order",
       "from": "public AI gain for black-box AI rows gain",
       "verb": "is follower of",
-      "to": "public AI gain for black-box AI rows loss reduction"
+      "to": "public AI gain for black-box AI rows loss reduction",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeilen Gewinn des Gewinns durch öffentliche KI bei Blackbox-KI"
+        },
+        "it": {
+          "name": "ordine delle righe guadagno del guadagno da IA pubblica per IA a scatola nera"
+        },
+        "fr": {
+          "name": "ordre des lignes gain du gain par IA publique pour IA boîte noire"
+        },
+        "es": {
+          "name": "orden de las filas ganancia de la ganancia por IA pública para IA de caja negra"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益增益行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صفوف الكسب لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI row potential loss",
       "from": "public AI gain for black-box AI rows gain",
       "verb": "has a",
-      "to": "public AI gain for black-box AI potential loss"
+      "to": "public AI gain for black-box AI potential loss",
+      "translations": {
+        "de": {
+          "name": "Zeile potenzieller Verlust des Gewinns durch öffentliche KI bei Blackbox-KI"
+        },
+        "it": {
+          "name": "riga perdita potenziale del guadagno da IA pubblica per IA a scatola nera"
+        },
+        "fr": {
+          "name": "ligne perte potentielle du gain par IA publique pour IA boîte noire"
+        },
+        "es": {
+          "name": "fila pérdida potencial de la ganancia por IA pública para IA de caja negra"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益潜在损失行"
+        },
+        "ar": {
+          "name": "صف الخسارة المحتملة لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI row potential loss label",
       "description": "Potential loss of black-box AI",
       "from": "public AI gain for black-box AI row potential loss",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile potenzieller Verlust des Gewinns durch öffentliche KI bei Blackbox-KI",
+          "description": "Potenzieller Verlust durch Blackbox-KI"
+        },
+        "it": {
+          "name": "etichetta della riga perdita potenziale del guadagno da IA pubblica per IA a scatola nera",
+          "description": "Perdita potenziale dovuta all'IA a scatola nera"
+        },
+        "fr": {
+          "name": "libellé de la ligne perte potentielle du gain par IA publique pour IA boîte noire",
+          "description": "Perte potentielle due à l'IA boîte noire"
+        },
+        "es": {
+          "name": "etiqueta de la fila pérdida potencial de la ganancia por IA pública para IA de caja negra",
+          "description": "Pérdida potencial debida a la IA de caja negra"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益潜在损失行标签",
+          "description": "黑箱人工智能的潜在损失"
+        },
+        "ar": {
+          "name": "تسمية صف الخسارة المحتملة لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود",
+          "description": "الخسارة المحتملة بسبب الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI row potential loss hint",
       "description": "the number of the start page table, explained by its own calculator",
       "from": "public AI gain for black-box AI row potential loss",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile potenzieller Verlust des Gewinns durch öffentliche KI bei Blackbox-KI",
+          "description": "die Zahl der Tabelle der Startseite, erklärt durch ihren eigenen Rechner"
+        },
+        "it": {
+          "name": "suggerimento della riga perdita potenziale del guadagno da IA pubblica per IA a scatola nera",
+          "description": "il numero della tabella della pagina iniziale, spiegato dal suo calcolatore"
+        },
+        "fr": {
+          "name": "indication de la ligne perte potentielle du gain par IA publique pour IA boîte noire",
+          "description": "le nombre du tableau de la page d'accueil, expliqué par son propre calculateur"
+        },
+        "es": {
+          "name": "indicación de la fila pérdida potencial de la ganancia por IA pública para IA de caja negra",
+          "description": "el número de la tabla de la página de inicio, explicado por su propia calculadora"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益潜在损失行提示",
+          "description": "首页表格中的数字，由其自己的计算器解释"
+        },
+        "ar": {
+          "name": "تلميح صف الخسارة المحتملة لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود",
+          "description": "رقم جدول الصفحة الرئيسية، الذي تشرحه حاسبته الخاصة"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI row potential gain",
       "from": "public AI gain for black-box AI rows gain",
       "verb": "has a",
-      "to": "public AI gain for black-box AI potential gain"
+      "to": "public AI gain for black-box AI potential gain",
+      "translations": {
+        "de": {
+          "name": "Zeile potenzieller Gewinn des Gewinns durch öffentliche KI bei Blackbox-KI"
+        },
+        "it": {
+          "name": "riga guadagno potenziale del guadagno da IA pubblica per IA a scatola nera"
+        },
+        "fr": {
+          "name": "ligne gain potentiel du gain par IA publique pour IA boîte noire"
+        },
+        "es": {
+          "name": "fila ganancia potencial de la ganancia por IA pública para IA de caja negra"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益潜在增益行"
+        },
+        "ar": {
+          "name": "صف الكسب المحتمل لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI row potential gain label",
       "description": "Potential gain",
       "from": "public AI gain for black-box AI row potential gain",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile potenzieller Gewinn des Gewinns durch öffentliche KI bei Blackbox-KI",
+          "description": "Potenzieller Gewinn"
+        },
+        "it": {
+          "name": "etichetta della riga guadagno potenziale del guadagno da IA pubblica per IA a scatola nera",
+          "description": "Guadagno potenziale"
+        },
+        "fr": {
+          "name": "libellé de la ligne gain potentiel du gain par IA publique pour IA boîte noire",
+          "description": "Gain potentiel"
+        },
+        "es": {
+          "name": "etiqueta de la fila ganancia potencial de la ganancia por IA pública para IA de caja negra",
+          "description": "Ganancia potencial"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益潜在增益行标签",
+          "description": "潜在增益"
+        },
+        "ar": {
+          "name": "تسمية صف الكسب المحتمل لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود",
+          "description": "الكسب المحتمل"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI row potential gain hint",
       "description": "the potential loss times the loss reduction of {result:public AI gain for black-box AI loss reduction:1} %",
       "from": "public AI gain for black-box AI row potential gain",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile potenzieller Gewinn des Gewinns durch öffentliche KI bei Blackbox-KI",
+          "description": "der potenzielle Verlust mal die Verlustreduktion von {result:Verlustreduktion des Gewinns durch öffentliche KI bei Blackbox-KI:1} %"
+        },
+        "it": {
+          "name": "suggerimento della riga guadagno potenziale del guadagno da IA pubblica per IA a scatola nera",
+          "description": "la perdita potenziale moltiplicata per la riduzione della perdita del {result:riduzione della perdita del guadagno da IA pubblica per IA a scatola nera:1} %"
+        },
+        "fr": {
+          "name": "indication de la ligne gain potentiel du gain par IA publique pour IA boîte noire",
+          "description": "la perte potentielle multipliée par la réduction de la perte de {result:réduction de la perte du gain par IA publique pour IA boîte noire:1} %"
+        },
+        "es": {
+          "name": "indicación de la fila ganancia potencial de la ganancia por IA pública para IA de caja negra",
+          "description": "la pérdida potencial multiplicada por la reducción de la pérdida del {result:reducción de la pérdida de la ganancia por IA pública para IA de caja negra:1} %"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益潜在增益行提示",
+          "description": "潜在损失乘以{result:公共人工智能对黑箱人工智能的增益损失削减:1}%的损失削减"
+        },
+        "ar": {
+          "name": "تلميح صف الكسب المحتمل لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود",
+          "description": "الخسارة المحتملة مضروبة في تخفيض الخسارة البالغ {result:تخفيض الخسارة لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود:1} %"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI row potential gain highlight",
       "from": "public AI gain for black-box AI row potential gain",
       "verb": "has a",
-      "to": "calculator highlight"
+      "to": "calculator highlight",
+      "translations": {
+        "de": {
+          "name": "Hervorhebung der Zeile potenzieller Gewinn des Gewinns durch öffentliche KI bei Blackbox-KI"
+        },
+        "it": {
+          "name": "evidenziazione della riga guadagno potenziale del guadagno da IA pubblica per IA a scatola nera"
+        },
+        "fr": {
+          "name": "mise en évidence de la ligne gain potentiel du gain par IA publique pour IA boîte noire"
+        },
+        "es": {
+          "name": "resaltado de la fila ganancia potencial de la ganancia por IA pública para IA de caja negra"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益潜在增益行突出显示"
+        },
+        "ar": {
+          "name": "إبراز صف الكسب المحتمل لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI row potential gain order",
       "from": "public AI gain for black-box AI row potential gain",
       "verb": "is follower of",
-      "to": "public AI gain for black-box AI row potential loss"
+      "to": "public AI gain for black-box AI row potential loss",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeile potenzieller Gewinn des Gewinns durch öffentliche KI bei Blackbox-KI"
+        },
+        "it": {
+          "name": "ordine della riga guadagno potenziale del guadagno da IA pubblica per IA a scatola nera"
+        },
+        "fr": {
+          "name": "ordre de la ligne gain potentiel du gain par IA publique pour IA boîte noire"
+        },
+        "es": {
+          "name": "orden de la fila ganancia potencial de la ganancia por IA pública para IA de caja negra"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益潜在增益行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صف الكسب المحتمل لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI notes",
       "from": "public AI gain for black-box AI",
       "verb": "has a",
-      "to": "calculator note"
+      "to": "calculator note",
+      "translations": {
+        "de": {
+          "name": "Anmerkungen des Gewinns durch öffentliche KI bei Blackbox-KI"
+        },
+        "it": {
+          "name": "note del guadagno da IA pubblica per IA a scatola nera"
+        },
+        "fr": {
+          "name": "notes du gain par IA publique pour IA boîte noire"
+        },
+        "es": {
+          "name": "notas de la ganancia por IA pública para IA de caja negra"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益注释"
+        },
+        "ar": {
+          "name": "ملاحظات كسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI notes label",
       "description": "Notes",
       "from": "public AI gain for black-box AI notes",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkungen des Gewinns durch öffentliche KI bei Blackbox-KI",
+          "description": "Anmerkungen"
+        },
+        "it": {
+          "name": "etichetta delle note del guadagno da IA pubblica per IA a scatola nera",
+          "description": "Note"
+        },
+        "fr": {
+          "name": "libellé des notes du gain par IA publique pour IA boîte noire",
+          "description": "Notes"
+        },
+        "es": {
+          "name": "etiqueta de las notas de la ganancia por IA pública para IA de caja negra",
+          "description": "Notas"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益注释标签",
+          "description": "注释"
+        },
+        "ar": {
+          "name": "تسمية ملاحظات كسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود",
+          "description": "ملاحظات"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI note audit",
       "description": "The start page assumes that public AI reduces the wrong decisions taken on black-box AI output by one half and states no source for it. This page keeps the half as the default result and builds it from three drivers: 66 % of the wrong decisions are taken on unchecked output, a public audit removes 80 % of the errors behind them and public AI reaches 95 % of the AI use with societal decision relevance, 50.2 % together. The audit effect is the mean of the error reductions of the three facial analysis systems that a public audit named in 2018; the two systems that it did not name, of Amazon and Kairos, still had an overall error of 8.66 % and 6.60 % in the same test {source:Raji and Buolamwini 2019}. The disclosed training data and the open source code of public AI make such an audit possible for every system and not only for the named ones.",
       "from": "public AI gain for black-box AI notes",
       "verb": "has a",
-      "to": "audit"
+      "to": "audit",
+      "translations": {
+        "de": {
+          "name": "Anmerkung Audit des Gewinns durch öffentliche KI bei Blackbox-KI",
+          "description": "Die Startseite nimmt an, dass öffentliche KI die auf Grundlage von Ausgaben einer Blackbox-KI getroffenen Fehlentscheidungen um die Hälfte verringert, und nennt dafür keine Quelle. Diese Seite behält die Hälfte als Standardergebnis bei und bildet sie aus drei Treibern: 66 % der Fehlentscheidungen werden auf Grundlage ungeprüfter Ausgaben getroffen, ein öffentliches Audit beseitigt 80 % der Fehler dahinter, und öffentliche KI erreicht 95 % der KI-Nutzung mit gesellschaftlicher Entscheidungsrelevanz, zusammen 50,2 %. Der Auditeffekt ist der Mittelwert der Fehlerreduktionen der drei Systeme zur Gesichtsanalyse, die ein öffentliches Audit 2018 benannte; die beiden Systeme, die es nicht benannte, von Amazon und Kairos, hatten im selben Test noch einen Gesamtfehler von 8,66 % und 6,60 % {source:Raji and Buolamwini 2019}. Die offengelegten Trainingsdaten und der quelloffene Code der öffentlichen KI machen ein solches Audit für jedes System möglich und nicht nur für die benannten."
+        },
+        "it": {
+          "name": "nota audit del guadagno da IA pubblica per IA a scatola nera",
+          "description": "La pagina iniziale ipotizza che l'IA pubblica riduca della metà le decisioni sbagliate prese sulla base dell'output di IA a scatola nera e non indica alcuna fonte per questo. Questa pagina mantiene la metà come risultato predefinito e la costruisce da tre fattori: il 66 % delle decisioni sbagliate vengono prese sulla base di output non verificato, un audit pubblico elimina l'80 % degli errori alla loro origine e l'IA pubblica raggiunge il 95 % dell'uso dell'IA rilevante per le decisioni della società, il 50,2 % in tutto. L'effetto dell'audit è la media delle riduzioni dell'errore dei tre sistemi di analisi facciale che un audit pubblico ha nominato nel 2018; i due sistemi che non ha nominato, di Amazon e Kairos, avevano ancora un errore complessivo dell'8,66 % e del 6,60 % nello stesso test {source:Raji and Buolamwini 2019}. I dati di addestramento divulgati e il codice open source dell'IA pubblica rendono possibile un tale audit per ogni sistema e non solo per quelli nominati."
+        },
+        "fr": {
+          "name": "note audit du gain par IA publique pour IA boîte noire",
+          "description": "La page d'accueil suppose que l'IA publique réduit de moitié les mauvaises décisions prises sur la base des résultats d'une IA boîte noire et n'indique aucune source pour cela. Cette page garde la moitié comme résultat par défaut et la construit à partir de trois facteurs : 66 % des mauvaises décisions sont prises sur la base de résultats non vérifiés, un audit public supprime 80 % des erreurs à leur origine et l'IA publique atteint 95 % de l'utilisation de l'IA pertinente pour les décisions de la société, soit 50,2 % au total. L'effet de l'audit est la moyenne des réductions d'erreur des trois systèmes d'analyse faciale qu'un audit public a désignés en 2018 ; les deux systèmes qu'il n'a pas désignés, d'Amazon et de Kairos, avaient encore une erreur globale de 8,66 % et 6,60 % dans le même test {source:Raji and Buolamwini 2019}. Les données d'entraînement divulguées et le code open source de l'IA publique rendent un tel audit possible pour chaque système et pas seulement pour les systèmes désignés."
+        },
+        "es": {
+          "name": "nota auditoría de la ganancia por IA pública para IA de caja negra",
+          "description": "La página de inicio supone que la IA pública reduce a la mitad las decisiones erróneas tomadas a partir de los resultados de una IA de caja negra y no indica ninguna fuente para ello. Esta página mantiene la mitad como resultado predeterminado y la construye a partir de tres factores: el 66 % de las decisiones erróneas se toma a partir de resultados no verificados, una auditoría pública elimina el 80 % de los errores que hay detrás y la IA pública llega al 95 % del uso de la IA con relevancia para las decisiones de la sociedad, un 50,2 % en conjunto. El efecto de la auditoría es la media de las reducciones de error de los tres sistemas de análisis facial que una auditoría pública señaló en 2018; los dos sistemas que no señaló, de Amazon y Kairos, aún tenían un error global del 8,66 % y del 6,60 % en la misma prueba {source:Raji and Buolamwini 2019}. Los datos de entrenamiento divulgados y el código abierto de la IA pública hacen posible una auditoría así para cada sistema y no solo para los señalados."
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益审计注释",
+          "description": "首页假定公共人工智能可将基于黑箱人工智能输出作出的错误决策减少一半，但未注明任何来源。本页将这一半保留为默认结果，并由三个驱动因素构建：66%的错误决策是基于未经核查的输出作出的，公开审计消除其背后80%的错误，公共人工智能覆盖对社会决策具有重要意义的人工智能使用的95%，合计为50.2%。审计效应是2018年一次公开审计所点名的三个人脸分析系统错误率降幅的平均值；该审计未点名的两个系统，即Amazon和Kairos的系统，在同一测试中的总体错误率仍为8.66%和6.60%{source:Raji and Buolamwini 2019}。公共人工智能公开的训练数据和开源代码使这样的审计适用于每个系统，而不仅是被点名的系统。"
+        },
+        "ar": {
+          "name": "ملاحظة التدقيق لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود",
+          "description": "تفترض الصفحة الرئيسية أن الذكاء الاصطناعي العمومي يخفض القرارات الخاطئة المتخذة بناءً على مخرجات الذكاء الاصطناعي ذي الصندوق الأسود إلى النصف، ولا تذكر لذلك أي مصدر. تحتفظ هذه الصفحة بالنصف كنتيجة افتراضية وتبنيه من ثلاثة محركات: 66 % من القرارات الخاطئة تُتخذ بناءً على مخرجات غير متحقق منها، ويزيل التدقيق العام 80 % من الأخطاء الكامنة وراءها، ويصل الذكاء الاصطناعي العمومي إلى 95 % من استخدام الذكاء الاصطناعي ذي الصلة بالقرارات المجتمعية، أي 50.2 % مجتمعة. أثر التدقيق هو متوسط تخفيضات الخطأ لأنظمة تحليل الوجه الثلاثة التي سمّاها تدقيق عام في عام 2018؛ أما النظامان اللذان لم يسمّهما، من Amazon وKairos، فكان خطؤهما الإجمالي لا يزال 8.66 % و6.60 % في الاختبار نفسه {source:Raji and Buolamwini 2019}. وتجعل بيانات التدريب المُفصح عنها والشفرة المفتوحة المصدر للذكاء الاصطناعي العمومي مثل هذا التدقيق ممكنًا لكل نظام وليس للأنظمة المسمّاة فقط."
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI note audit label",
       "description": "Why one half",
       "from": "public AI gain for black-box AI note audit",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkung Audit des Gewinns durch öffentliche KI bei Blackbox-KI",
+          "description": "Warum die Hälfte"
+        },
+        "it": {
+          "name": "etichetta della nota audit del guadagno da IA pubblica per IA a scatola nera",
+          "description": "Perché la metà"
+        },
+        "fr": {
+          "name": "libellé de la note audit du gain par IA publique pour IA boîte noire",
+          "description": "Pourquoi la moitié"
+        },
+        "es": {
+          "name": "etiqueta de la nota auditoría de la ganancia por IA pública para IA de caja negra",
+          "description": "Por qué la mitad"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益审计注释标签",
+          "description": "为什么是一半"
+        },
+        "ar": {
+          "name": "تسمية ملاحظة التدقيق لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود",
+          "description": "لماذا النصف"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI note model limits",
       "description": "one yearly loss times three shares that are independent of each other, of the country and of the time; the unchecked share is the share of the people who rely on AI output without evaluating it and is used as the share of the wrong decisions; the audit effect is measured on the error of facial analysis and is applied to the errors of every AI system with societal decision relevance; the years until public AI is organised and until the audited systems are improved are not counted, and the reach is the share once public AI is in place, without a probability that it is organised at all; the 35 compared black-box AI solutions of the start page, which are parts of the solution public AI, are not added, because they act on the same wrong decisions",
       "from": "public AI gain for black-box AI notes",
       "verb": "has a",
-      "to": "model limits"
+      "to": "model limits",
+      "translations": {
+        "de": {
+          "name": "Anmerkung Grenzen des Modells des Gewinns durch öffentliche KI bei Blackbox-KI",
+          "description": "ein jährlicher Verlust mal drei Anteile, die voneinander, vom Land und von der Zeit unabhängig sind; der ungeprüfte Anteil ist der Anteil der Menschen, die sich auf KI-Ausgaben verlassen, ohne sie zu prüfen, und wird als Anteil der Fehlentscheidungen verwendet; der Auditeffekt ist am Fehler der Gesichtsanalyse gemessen und wird auf die Fehler jedes KI-Systems mit gesellschaftlicher Entscheidungsrelevanz angewendet; die Jahre, bis öffentliche KI organisiert ist und bis die auditierten Systeme verbessert sind, werden nicht gezählt, und die Reichweite ist der Anteil, sobald öffentliche KI eingeführt ist, ohne eine Wahrscheinlichkeit, dass sie überhaupt organisiert wird; die 35 verglichenen Lösungen für Blackbox-KI der Startseite, die Teile der Lösung öffentliche KI sind, werden nicht addiert, weil sie auf dieselben Fehlentscheidungen wirken"
+        },
+        "it": {
+          "name": "nota limiti del modello del guadagno da IA pubblica per IA a scatola nera",
+          "description": "una perdita annua moltiplicata per tre quote indipendenti l'una dall'altra, dal paese e dal tempo; la quota non verificata è la quota delle persone che si affidano all'output dell'IA senza valutarlo ed è usata come quota delle decisioni sbagliate; l'effetto dell'audit è misurato sull'errore dell'analisi facciale ed è applicato agli errori di ogni sistema di IA rilevante per le decisioni della società; gli anni fino all'organizzazione dell'IA pubblica e fino al miglioramento dei sistemi sottoposti ad audit non sono contati, e la copertura è la quota una volta che l'IA pubblica è in vigore, senza una probabilità che venga organizzata affatto; le 35 soluzioni confrontate per l'IA a scatola nera della pagina iniziale, che sono parti della soluzione IA pubblica, non sono sommate, perché agiscono sulle stesse decisioni sbagliate"
+        },
+        "fr": {
+          "name": "note limites du modèle du gain par IA publique pour IA boîte noire",
+          "description": "une perte annuelle multipliée par trois parts indépendantes les unes des autres, du pays et du temps ; la part non vérifiée est la part des personnes qui se fient aux résultats de l'IA sans les évaluer et est utilisée comme part des mauvaises décisions ; l'effet de l'audit est mesuré sur l'erreur de l'analyse faciale et est appliqué aux erreurs de tout système d'IA pertinent pour les décisions de la société ; les années jusqu'à l'organisation de l'IA publique et jusqu'à l'amélioration des systèmes audités ne sont pas comptées, et la portée est la part une fois l'IA publique en place, sans probabilité qu'elle soit organisée tout court ; les 35 solutions comparées contre l'IA boîte noire de la page d'accueil, qui font partie de la solution IA publique, ne sont pas additionnées, car elles agissent sur les mêmes mauvaises décisions"
+        },
+        "es": {
+          "name": "nota límites del modelo de la ganancia por IA pública para IA de caja negra",
+          "description": "una pérdida anual multiplicada por tres partes independientes entre sí, del país y del tiempo; la parte no verificada es la parte de las personas que confían en los resultados de la IA sin evaluarlos y se usa como la parte de las decisiones erróneas; el efecto de la auditoría se mide sobre el error del análisis facial y se aplica a los errores de todo sistema de IA con relevancia para las decisiones de la sociedad; no se cuentan los años hasta que la IA pública esté organizada ni hasta que los sistemas auditados mejoren, y el alcance es la parte una vez implantada la IA pública, sin una probabilidad de que llegue a organizarse; las 35 soluciones comparadas para la IA de caja negra de la página de inicio, que son partes de la solución IA pública, no se suman, porque actúan sobre las mismas decisiones erróneas"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益模型局限注释",
+          "description": "一个年度损失乘以三个份额，这三个份额彼此独立，也与国家和时间无关；未核查份额是依赖人工智能输出而不加评估的人的份额，被用作错误决策的份额；审计效应是在人脸分析的错误率上测得的，并被应用于每个对社会决策具有重要意义的人工智能系统的错误；公共人工智能组织起来之前以及受审计系统得到改进之前的年份未计入，覆盖面是公共人工智能到位后的份额，未考虑其究竟能否组织起来的概率；首页上比较的35项黑箱人工智能解决方案是公共人工智能这一解决方案的组成部分，未被累加，因为它们作用于同样的错误决策"
+        },
+        "ar": {
+          "name": "ملاحظة حدود النموذج لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود",
+          "description": "خسارة سنوية واحدة مضروبة في ثلاث حصص مستقلة بعضها عن بعض وعن البلد وعن الزمن؛ الحصة غير المتحقق منها هي حصة الأشخاص الذين يعتمدون على مخرجات الذكاء الاصطناعي دون تقييمها، وتُستخدم بوصفها حصة القرارات الخاطئة؛ يُقاس أثر التدقيق على خطأ تحليل الوجه ويُطبَّق على أخطاء كل نظام ذكاء اصطناعي ذي صلة بالقرارات المجتمعية؛ لا تُحتسب السنوات حتى يُنظَّم الذكاء الاصطناعي العمومي وحتى تتحسن الأنظمة الخاضعة للتدقيق، ومدى الوصول هو الحصة بعد قيام الذكاء الاصطناعي العمومي، دون احتمال لتنظيمه أصلًا؛ لا تُضاف حلول الذكاء الاصطناعي ذي الصندوق الأسود الـ35 المقارنة في الصفحة الرئيسية، وهي أجزاء من حل الذكاء الاصطناعي العمومي، لأنها تؤثر في القرارات الخاطئة نفسها"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI note model limits label",
       "description": "Model limits",
       "from": "public AI gain for black-box AI note model limits",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkung Grenzen des Modells des Gewinns durch öffentliche KI bei Blackbox-KI",
+          "description": "Grenzen des Modells"
+        },
+        "it": {
+          "name": "etichetta della nota limiti del modello del guadagno da IA pubblica per IA a scatola nera",
+          "description": "Limiti del modello"
+        },
+        "fr": {
+          "name": "libellé de la note limites du modèle du gain par IA publique pour IA boîte noire",
+          "description": "Limites du modèle"
+        },
+        "es": {
+          "name": "etiqueta de la nota límites del modelo de la ganancia por IA pública para IA de caja negra",
+          "description": "Límites del modelo"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益模型局限注释标签",
+          "description": "模型局限"
+        },
+        "ar": {
+          "name": "تسمية ملاحظة حدود النموذج لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود",
+          "description": "حدود النموذج"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI note model limits order",
       "from": "public AI gain for black-box AI note model limits",
       "verb": "is follower of",
-      "to": "public AI gain for black-box AI note audit"
+      "to": "public AI gain for black-box AI note audit",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Anmerkung Grenzen des Modells des Gewinns durch öffentliche KI bei Blackbox-KI"
+        },
+        "it": {
+          "name": "ordine della nota limiti del modello del guadagno da IA pubblica per IA a scatola nera"
+        },
+        "fr": {
+          "name": "ordre de la note limites du modèle du gain par IA publique pour IA boîte noire"
+        },
+        "es": {
+          "name": "orden de la nota límites del modelo de la ganancia por IA pública para IA de caja negra"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益模型局限注释顺序"
+        },
+        "ar": {
+          "name": "ترتيب ملاحظة حدود النموذج لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود"
+        }
+      }
     }
   ],
   "formulas": [
@@ -936,7 +2898,33 @@
       "assigned": [
         "public AI gain for black-box AI unchecked share",
         "public AI gain for black-box AI audit effect"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für das Reduktionspotenzial des Gewinns durch öffentliche KI bei Blackbox-KI",
+          "description": "der Anteil der auf Grundlage von KI-Ausgaben getroffenen Fehlentscheidungen, den öffentliche KI dort vermeidet, wo sie genutzt wird: der Anteil der auf Grundlage ungeprüfter Ausgaben getroffenen Fehlentscheidungen mal der Anteil der Fehler dahinter, den ein öffentliches Audit des offenen Systems beseitigt"
+        },
+        "it": {
+          "name": "formula del potenziale di riduzione del guadagno da IA pubblica per IA a scatola nera",
+          "description": "la quota delle decisioni sbagliate prese sulla base dell'output dell'IA che l'IA pubblica evita dove viene usata: la quota delle decisioni sbagliate prese sulla base di output non verificato moltiplicata per la quota degli errori alla loro origine che un audit pubblico del sistema aperto elimina"
+        },
+        "fr": {
+          "name": "formule du potentiel de réduction du gain par IA publique pour IA boîte noire",
+          "description": "la part des mauvaises décisions prises sur la base des résultats de l'IA que l'IA publique évite là où elle est utilisée : la part des mauvaises décisions prises sur la base de résultats non vérifiés multipliée par la part des erreurs à leur origine qu'un audit public du système ouvert supprime"
+        },
+        "es": {
+          "name": "fórmula del potencial de reducción de la ganancia por IA pública para IA de caja negra",
+          "description": "la parte de las decisiones erróneas tomadas a partir de los resultados de la IA que la IA pública evita allí donde se utiliza: la parte de las decisiones erróneas tomadas a partir de resultados no verificados multiplicada por la parte de los errores que hay detrás que elimina una auditoría pública del sistema abierto"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益削减潜力公式",
+          "description": "公共人工智能在其使用之处所避免的、基于人工智能输出作出的错误决策份额：基于未经核查的输出作出的错误决策份额，乘以对开放系统的公开审计所消除的其背后错误的份额"
+        },
+        "ar": {
+          "name": "صيغة إمكانية التخفيض لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود",
+          "description": "حصة القرارات الخاطئة المتخذة بناءً على مخرجات الذكاء الاصطناعي التي يتجنبها الذكاء الاصطناعي العمومي حيث يُستخدم: حصة القرارات الخاطئة المتخذة بناءً على مخرجات غير متحقق منها مضروبة في حصة الأخطاء الكامنة وراءها التي يزيلها تدقيق عام للنظام المفتوح"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI loss reduction formula",
@@ -945,7 +2933,33 @@
       "assigned": [
         "public AI gain for black-box AI reach",
         "public AI gain for black-box AI reduction potential"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für die Verlustreduktion des Gewinns durch öffentliche KI bei Blackbox-KI",
+          "description": "der Anteil des potenziellen Verlusts durch Blackbox-KI, den öffentliche KI vermeidet: das Reduktionspotenzial mal der Anteil der KI-Nutzung mit gesellschaftlicher Entscheidungsrelevanz, den öffentliche KI erreicht"
+        },
+        "it": {
+          "name": "formula della riduzione della perdita del guadagno da IA pubblica per IA a scatola nera",
+          "description": "la quota della perdita potenziale dovuta all'IA a scatola nera che l'IA pubblica evita: il potenziale di riduzione moltiplicato per la quota dell'uso dell'IA rilevante per le decisioni della società che l'IA pubblica raggiunge"
+        },
+        "fr": {
+          "name": "formule de la réduction de la perte du gain par IA publique pour IA boîte noire",
+          "description": "la part de la perte potentielle due à l'IA boîte noire que l'IA publique évite : le potentiel de réduction multiplié par la part de l'utilisation de l'IA pertinente pour les décisions de la société que l'IA publique atteint"
+        },
+        "es": {
+          "name": "fórmula de la reducción de la pérdida de la ganancia por IA pública para IA de caja negra",
+          "description": "la parte de la pérdida potencial debida a la IA de caja negra que evita la IA pública: el potencial de reducción multiplicado por la parte del uso de la IA con relevancia para las decisiones de la sociedad a la que llega la IA pública"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益损失削减公式",
+          "description": "公共人工智能所避免的黑箱人工智能潜在损失的份额：削减潜力乘以公共人工智能所覆盖的、对社会决策具有重要意义的人工智能使用的份额"
+        },
+        "ar": {
+          "name": "صيغة تخفيض الخسارة لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود",
+          "description": "حصة الخسارة المحتملة بسبب الذكاء الاصطناعي ذي الصندوق الأسود التي يتجنبها الذكاء الاصطناعي العمومي: إمكانية التخفيض مضروبة في حصة استخدام الذكاء الاصطناعي ذي الصلة بالقرارات المجتمعية التي يصل إليها الذكاء الاصطناعي العمومي"
+        }
+      }
     },
     {
       "name": "public AI gain for black-box AI potential gain formula",
@@ -954,7 +2968,33 @@
       "assigned": [
         "public AI gain for black-box AI loss reduction",
         "public AI gain for black-box AI potential loss"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für den potenziellen Gewinn des Gewinns durch öffentliche KI bei Blackbox-KI",
+          "description": "der potenzielle Gewinn der öffentlichen KI in Billionen EUR pro Jahr: der potenzielle Verlust durch Blackbox-KI mal die Verlustreduktion, sodass der Gewinn nie größer ist als der Verlust"
+        },
+        "it": {
+          "name": "formula del guadagno potenziale del guadagno da IA pubblica per IA a scatola nera",
+          "description": "il guadagno potenziale dell'IA pubblica in migliaia di miliardi di EUR all'anno: la perdita potenziale dovuta all'IA a scatola nera moltiplicata per la riduzione della perdita, così che il guadagno non sia mai maggiore della perdita"
+        },
+        "fr": {
+          "name": "formule du gain potentiel du gain par IA publique pour IA boîte noire",
+          "description": "le gain potentiel de l'IA publique en billions d'EUR par an : la perte potentielle due à l'IA boîte noire multipliée par la réduction de la perte, de sorte que le gain ne soit jamais supérieur à la perte"
+        },
+        "es": {
+          "name": "fórmula de la ganancia potencial de la ganancia por IA pública para IA de caja negra",
+          "description": "la ganancia potencial de la IA pública en billones de EUR al año: la pérdida potencial debida a la IA de caja negra multiplicada por la reducción de la pérdida, de modo que la ganancia nunca sea mayor que la pérdida"
+        },
+        "zh": {
+          "name": "公共人工智能对黑箱人工智能的增益潜在增益公式",
+          "description": "公共人工智能每年的潜在增益，单位为万亿 EUR：黑箱人工智能的潜在损失乘以损失削减，因此增益永远不会大于损失"
+        },
+        "ar": {
+          "name": "صيغة الكسب المحتمل لكسب ذكاء اصطناعي عمومي في ذكاء اصطناعي ذي صندوق أسود",
+          "description": "الكسب المحتمل للذكاء الاصطناعي العمومي بتريليونات EUR سنويًا: الخسارة المحتملة بسبب الذكاء الاصطناعي ذي الصندوق الأسود مضروبة في تخفيض الخسارة، بحيث لا يكون الكسب أكبر من الخسارة أبدًا"
+        }
+      }
     }
   ],
   "sources": [

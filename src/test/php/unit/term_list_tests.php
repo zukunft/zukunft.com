@@ -92,6 +92,16 @@ class term_list_tests
         $dsp = $trm_lst->dsp_id();
         $t->assert_empty($test_name, $dsp);
 
+        // the terms of a list selected by their ids e.g. the terms of a formula from the loaded terms
+        $test_name = 'get the terms of a list by their ids';
+        $trm_lst = $t_trm->term_list();
+        $sel_lst = $trm_lst->get_by_ids(new trm_ids([$t_trm->term()->id()]));
+        $t->assert($test_name, $sel_lst->names(), [word_names::MATH]);
+        // negative: an id that is not in the list selects nothing
+        $test_name = '... but not a term that is not in the list';
+        $sel_lst = $trm_lst->get_by_ids(new trm_ids([$t_trm->term_triple()->id()]));
+        $t->assert($test_name, $sel_lst->names(), []);
+
 
         $t->subheader($ts . 'sql statement creation');
 

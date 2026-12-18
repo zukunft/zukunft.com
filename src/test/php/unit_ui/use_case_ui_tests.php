@@ -72,6 +72,7 @@ use Zukunft\ZukunftCom\main\php\shared\const\impacts;
 use Zukunft\ZukunftCom\main\php\shared\const\rest_ctrl;
 use Zukunft\ZukunftCom\main\php\shared\const\sources;
 use Zukunft\ZukunftCom\main\php\shared\const\triples;
+use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\main\php\shared\const\values;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
@@ -882,6 +883,16 @@ class use_case_ui_tests
             $test_name = '... and not the value without the field value phrase';
             $t->assert_text_not_contains($test_name, $fields_vp, 'value="' . values::SAMPLE_INT . '"');
         }
+        // found once for all values of a field, because each search scans the request cache twice, which for every
+        // value of every field made the NPP vote page without javascript too slow for the pod
+        $test_name = 'the field value phrase of the inhabitants field is the year 2019';
+        $inh_phr = $dto_vp->phr_lst->get_by_name(word_names::INHABITANTS, $msg);
+        $field_val_phr = $list->field_value_phrases($inh_phr, $dto_vp, $msg);
+        $t->assert($test_name, array_map(fn($phr) => $phr->name(), $field_val_phr), [word_names::YEAR_2019]);
+        // negative: a phrase that is no field e.g. the page phrase Zurich has none, so that every value qualifies
+        $test_name = '... but a phrase that is no field has none';
+        $zh_phr = $dto_vp->phr_lst->get_by_name(word_names::ZH, $msg);
+        $t->assert($test_name, $list->field_value_phrases($zh_phr, $dto_vp, $msg), []);
         // negative: a page whose phrase has no field says so with the name of the component
         $test_name = 'a page without a field says so';
         $t->assert_text_contains($test_name,
@@ -1156,6 +1167,16 @@ class use_case_ui_tests
         $test_name = '... but not a time outside the seed';
         $other_html = $html->script_data(ui_list::CALC_DATA_ID, [json_fields::TIME => $later]);
         $t->assert($test_name, $t->fix_volatile_phrase_data_time($other_html), $other_html);
+        // a guest of the pod is a new user in each test run, named by the ip of the request
+        $test_name = 'the snapshot compares the phrase data seed of a guest without its user id and name';
+        $guest_name = users::TEST_GUEST_NAMES[0];
+        $guest_seed = [json_fields::USER_ID => $t->usr1->id(), json_fields::USER => $guest_name, json_fields::TIME => $fixed];
+        $guest_html = $html->script_data(system_page::CALC_EDITOR_SEED_ID, $guest_seed);
+        $t->assert($test_name, $t->fix_volatile_phrase_data_user($guest_html), $fixed_html);
+        // negative: a user outside the seed is a real part of the page and stays
+        $test_name = '... but not a user outside the seed';
+        $other_html = $html->script_data(ui_list::CALC_DATA_ID, $guest_seed);
+        $t->assert($test_name, $t->fix_volatile_phrase_data_user($other_html), $other_html);
 
         $t->subheader($ts . 'calculator reader');
         // the page phrase Zurich (city) has no own calculator triples, so it gets the calculator
@@ -1410,7 +1431,8 @@ class use_case_ui_tests
         $ro_id = $dto_fld->phr_lst->get_by_name(word_names::INHABITANTS, $msg)->id();
         $ro_url = [url_var::NUMERIC_VALUE . $ro_id => values::SAMPLE_INT];
         $ro_url_html = $page->calculator_input($zh_city, $msg, $dto_fld, $form, views::CALCULATOR, $ro_url);
-        $ro_number = $this->read_only_number($fld_html);
+        // the number of the value of the inhabitants, so that a field without a number fails
+        $ro_number = number_format(values::CITY_ZH_INHABITANTS_2019, 0, '', shared_config::DEFAULT_THOUSAND_SEP);
         $ro_url_number = $this->read_only_number($ro_url_html);
         $t->assert($test_name, $ro_url_number, $ro_number);
         // the own tag of a read only field e.g. measured of the trailing EPS of the ABB share decision
@@ -1471,6 +1493,20 @@ class use_case_ui_tests
         $ro_two_html = $page->calculator_input($zh_city, $msg, $dto_ro_res, $form, views::CALCULATOR, []);
         $ro_two_number = $this->read_only_number($ro_two_html);
         $t->assert($test_name, $ro_two_number, '');
+        // the result before a value of the phrase, which may belong to another context of the data e.g. the value of
+        // the system cost of the BAK chain on the NPP vote page, which no result of the page uses
+        $test_name = 'a read only field shows the one result of its phrase also if the phrase has a value';
+        $dto_ro_both = clone $dto_fld;
+        $dto_ro_both->set_result_list($ro_res_lst);
+        $ro_both_html = $page->calculator_input($zh_city, $msg, $dto_ro_both, $form, views::CALCULATOR, []);
+        $ro_both_number = $this->read_only_number($ro_both_html);
+        $t->assert($test_name, $ro_both_number, '1');
+        // negative: without the one result the field shows the value, as without a result
+        $test_name = '... but the value if two results have its phrase';
+        $dto_ro_both->set_result_list($ro_two_lst);
+        $ro_val_html = $page->calculator_input($zh_city, $msg, $dto_ro_both, $form, views::CALCULATOR, []);
+        $ro_val_number = $this->read_only_number($ro_val_html);
+        $t->assert($test_name, $ro_val_number, $ro_number);
         $test_name = 'a checkbox sends 0 by its hidden field if it is unchecked';
         $chk_name = url_var::NUMERIC_VALUE . $dto_fld->phr_lst->get_by_name(word_names::YEAR_2019, $msg)->id();
         $chk_html = $html->input_checkbox($chk_name, true, $form);
@@ -2148,7 +2184,6 @@ class use_case_ui_tests
         $msg->reset();
         // with javascript for the calculator the page gets its calculation as data and the script
         // that repeats it in the browser when an input changes (docs/llm/frontend.md)
-        $lib = new library();
         $js_list = new ui_list();
         $js_calc = new calculator($wrd->phrase(), $dto_res->phr_lst);
         $js_lst = $js_list->calculator_numbers($wrd, $dto_res, $msg);
@@ -2163,7 +2198,7 @@ class use_case_ui_tests
         $script = $js_list->calculator_script($js_calc, $wrd, $js_lst, $dto_res, $msg);
         $test_name = 'the calculator script gets the numbers of the page as data';
         $t->assert_text_contains($test_name, $script, '<script type="application/json" id="' . ui_list::CALC_DATA_ID . '">');
-        $plan = json_decode($lib->str_left_of($lib->str_right_of($script, ui_list::CALC_DATA_ID . '">'), '</script>'), true);
+        $plan = $this->script_data($script);
         $canton_key = $canton_val->html_id();
         $test_name = '... with the number of each value';
         $t->assert($test_name, (string)$plan[ui_list::CALC_NUMBERS][$canton_key], (string)values::SAMPLE_INT);
@@ -2193,7 +2228,7 @@ class use_case_ui_tests
         // calculator of the input test has the same inputs as the calculation result test
         $test_name = '... and of a phrase selector the number of the option that the page uses';
         $city_script = new ui_list()->calculator_script($calc_in, $zh_city, $js_lst, $dto_res, $msg);
-        $city_plan = json_decode($lib->str_left_of($lib->str_right_of($city_script, ui_list::CALC_DATA_ID . '">'), '</script>'), true);
+        $city_plan = $this->script_data($city_script);
         $canton_fld = $city_plan[ui_list::CALC_FIELDS][url_var::NUMERIC_VALUE . $canton_id] ?? [];
         $canton_num = $canton_fld[ui_list::CALC_CELL_NUMBER] ?? '';
         $canton_opt_id = $dto_res->val_lst->get_by_names([word_names::CANTON, word_names::YEAR_2020])->html_id();
@@ -2201,13 +2236,35 @@ class use_case_ui_tests
         // negative: a phrase selector selects a phrase and is never saved as a number
         $test_name = '... but no save vars of a phrase selector';
         $t->assert_key_not_exists($test_name, ui_list::CALC_FIELD_SAVE, $canton_fld);
+        // a read only field sets no number and saves none, so the script data has no field of it, also if its phrase
+        // has a value e.g. the system cost of the NPP vote page, whose value of 20 belongs to the BAK chain of the data;
+        // both calculators without the assumption of the inhabitants, whose number field has the same key
+        $test_name = '... and the field of the inhabitants as a number input';
+        $asm_lst = new phrase_list_ui();
+        $asm_lst->add_phrase($dto_in->phr_lst->get_by_name(triple_names::CALC_ZH_ASSUMPTION_INHABITANTS, $msg));
+        $num_lst = clone $dto_in->phr_lst;
+        $num_lst->remove($asm_lst);
+        $num_calc = new calculator($num_lst->get_by_name(triple_names::CITY_ZH_NAME, $msg), $num_lst);
+        $num_script = new ui_list()->calculator_script($num_calc, $zh_city, $js_lst, $dto_res, $msg);
+        $num_plan = $this->script_data($num_script);
+        $num_flds = $num_plan[ui_list::CALC_FIELDS] ?? [];
+        $t->assert_key_exists($test_name, $inh_name, $num_flds);
+        // negative: the same input read only
+        $test_name = '... but no field of the inhabitants as a read only input';
+        $ro_lst = clone $dto_fld->phr_lst;
+        $ro_lst->remove($asm_lst);
+        $ro_calc = new calculator($ro_lst->get_by_name(triple_names::CITY_ZH_NAME, $msg), $ro_lst);
+        $ro_script = new ui_list()->calculator_script($ro_calc, $zh_city, $js_lst, $dto_res, $msg);
+        $ro_plan = $this->script_data($ro_script);
+        $ro_flds = $ro_plan[ui_list::CALC_FIELDS] ?? [];
+        $t->assert_key_not_exists($test_name, $inh_name, $ro_flds);
         // negative: the browser reads only the numbers that a result, an input or a cell uses, so a
         // value of the request cache that the page does not use e.g. a value of a related phrase
         // that another test has added is not written into the page and the page does not change
         $unused_val = $t_val->value_ch_ui();
         $js_lst->add($unused_val, $msg);
         $unused_script = $js_list->calculator_script($js_calc, $wrd, $js_lst, $dto_res, $msg);
-        $unused_plan = json_decode($lib->str_left_of($lib->str_right_of($unused_script, ui_list::CALC_DATA_ID . '">'), '</script>'), true);
+        $unused_plan = $this->script_data($unused_script);
         $test_name = '... but not a number that no result, input or cell uses';
         $unused_numbers = $unused_plan[ui_list::CALC_NUMBERS];
         $t->assert_key_not_exists($test_name, $unused_val->html_id(), $unused_numbers);
@@ -3411,6 +3468,18 @@ class use_case_ui_tests
         $lib = new library();
         $start = '<div class="' . styles::INPUT_READ_ONLY . '">';
         return $lib->str_left_of($lib->str_right_of($html, $start), '</div>');
+    }
+
+    /**
+     * @param string $script the html code of the calculator script with its json data (ui_list::calculator_script)
+     * @return array the json data of the script e.g. the numbers, the results and the fields, empty if it has none
+     */
+    private function script_data(string $script): array
+    {
+        $lib = new library();
+        $json = $lib->str_left_of($lib->str_right_of($script, ui_list::CALC_DATA_ID . '">'), '</script>');
+        $result = json_decode($json, true) ?? [];
+        return $result;
     }
 
     /**

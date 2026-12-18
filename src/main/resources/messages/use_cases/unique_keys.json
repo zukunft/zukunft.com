@@ -18,7 +18,33 @@
           "name": "ISBN",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "ISBN",
+          "description": "Internationale Standardbuchnummer: identifiziert eine Ausgabe eines Buches; seit 2007 hat sie 13 Ziffern und entspricht der EAN des Buches mit dem Präfix 978 oder 979"
+        },
+        "it": {
+          "name": "ISBN",
+          "description": "numero standard internazionale del libro: identifica un'edizione di un libro; dal 2007 ha 13 cifre e coincide con l'EAN del libro con il prefisso 978 o 979"
+        },
+        "fr": {
+          "name": "ISBN",
+          "description": "numéro international normalisé du livre : identifie une édition d'un livre ; depuis 2007, il compte 13 chiffres et correspond à l'EAN du livre avec le préfixe 978 ou 979"
+        },
+        "es": {
+          "name": "ISBN",
+          "description": "número estándar internacional de libro: identifica una edición de un libro; desde 2007 tiene 13 dígitos y coincide con el EAN del libro con el prefijo 978 o 979"
+        },
+        "zh": {
+          "name": "ISBN",
+          "description": "国际标准书号：标识一本书的一个版本；自2007年起为13位数字，并与带前缀978或979的该书 EAN 相同"
+        },
+        "ar": {
+          "name": "ISBN",
+          "description": "الرقم الدولي المعياري للكتاب: يحدد طبعة واحدة من كتاب؛ ومنذ عام 2007 يتكون من 13 رقمًا ويساوي رمز EAN للكتاب مع البادئة 978 أو 979"
+        }
+      }
     },
     {
       "name": "ISIN",
@@ -29,7 +55,33 @@
           "name": "International_Securities_Identification_Number",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "ISIN",
+          "description": "Internationale Wertpapierkennnummer (ISO 6166): identifiziert ein Wertpapier mit 12 Zeichen, dem Ländercode, der neunstelligen nationalen Nummer und einer Prüfziffer"
+        },
+        "it": {
+          "name": "ISIN",
+          "description": "numero internazionale di identificazione dei titoli (ISO 6166): identifica un titolo con 12 caratteri, il codice del paese, il numero nazionale di nove caratteri e una cifra di controllo"
+        },
+        "fr": {
+          "name": "ISIN",
+          "description": "numéro international d'identification des valeurs mobilières (ISO 6166) : identifie un titre avec 12 caractères, le code pays, le numéro national de neuf caractères et un chiffre de contrôle"
+        },
+        "es": {
+          "name": "ISIN",
+          "description": "número internacional de identificación de valores (ISO 6166): identifica un valor con 12 caracteres, el código de país, el número nacional de nueve caracteres y un dígito de control"
+        },
+        "zh": {
+          "name": "ISIN",
+          "description": "国际证券识别编码（ISO 6166）：用12个字符标识一种证券，包括国家代码、9个字符的国家编号和一个校验位"
+        },
+        "ar": {
+          "name": "ISIN",
+          "description": "الرقم الدولي لتعريف الأوراق المالية (ISO 6166): يحدد ورقة مالية واحدة بـ 12 حرفًا، هي رمز البلد والرقم الوطني المكوَّن من تسعة أحرف ورقم تحقق"
+        }
+      }
     },
     {
       "name": "EAN",
@@ -40,12 +92,64 @@
           "name": "International_Article_Number",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "EAN",
+          "description": "Europäische Artikelnummer: die 13-stellige Strichcodenummer eines Einzelhandelsprodukts, heute Internationale Artikelnummer (IAN) genannt"
+        },
+        "it": {
+          "name": "EAN",
+          "description": "numero europeo dell'articolo: il numero di codice a barre di 13 cifre di un prodotto al dettaglio, oggi chiamato numero internazionale dell'articolo (IAN)"
+        },
+        "fr": {
+          "name": "EAN",
+          "description": "numéro d'article européen : le numéro de code-barres à 13 chiffres d'un produit de détail, aujourd'hui appelé numéro d'article international (IAN)"
+        },
+        "es": {
+          "name": "EAN",
+          "description": "número de artículo europeo: el número de código de barras de 13 dígitos de un producto minorista, hoy llamado número de artículo internacional (IAN)"
+        },
+        "zh": {
+          "name": "EAN",
+          "description": "欧洲商品编号：零售商品的13位条形码编号，现称国际商品编号（IAN）"
+        },
+        "ar": {
+          "name": "EAN",
+          "description": "رقم المادة الأوروبي: رقم الرمز الشريطي المكوَّن من 13 رقمًا لمنتج تجزئة، ويسمى اليوم رقم المادة الدولي (IAN)"
+        }
+      }
     },
     {
       "name": "IAN",
       "description": "International Article Number: the current name of the EAN, so an IAN and an EAN are the same number",
-      "type": "unique_key"
+      "type": "unique_key",
+      "translations": {
+        "de": {
+          "name": "IAN",
+          "description": "Internationale Artikelnummer: der heutige Name der EAN, daher sind eine IAN und eine EAN dieselbe Nummer"
+        },
+        "it": {
+          "name": "IAN",
+          "description": "numero internazionale dell'articolo: il nome attuale dell'EAN, quindi un IAN e un EAN sono lo stesso numero"
+        },
+        "fr": {
+          "name": "IAN",
+          "description": "numéro d'article international : le nom actuel de l'EAN, donc un IAN et un EAN sont le même numéro"
+        },
+        "es": {
+          "name": "IAN",
+          "description": "número de artículo internacional: el nombre actual del EAN, por lo que un IAN y un EAN son el mismo número"
+        },
+        "zh": {
+          "name": "IAN",
+          "description": "国际商品编号：EAN 的现用名称，因此 IAN 和 EAN 是同一个编号"
+        },
+        "ar": {
+          "name": "IAN",
+          "description": "رقم المادة الدولي: الاسم الحالي لرمز EAN، ولذلك فإن IAN وEAN هما الرقم نفسه"
+        }
+      }
     },
     {
       "name": "UPC",
@@ -56,30 +160,202 @@
           "name": "Universal_Product_Code",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "UPC",
+          "description": "Universal Product Code: die 12-stellige Strichcodenummer eines Einzelhandelsprodukts, die hauptsächlich in Nordamerika verwendet wird und einer EAN mit führender Null entspricht"
+        },
+        "it": {
+          "name": "UPC",
+          "description": "codice universale del prodotto: il numero di codice a barre di 12 cifre di un prodotto al dettaglio usato soprattutto in Nord America, che corrisponde a un EAN con uno zero iniziale"
+        },
+        "fr": {
+          "name": "UPC",
+          "description": "code universel des produits : le numéro de code-barres à 12 chiffres d'un produit de détail utilisé surtout en Amérique du Nord, qui correspond à un EAN avec un zéro initial"
+        },
+        "es": {
+          "name": "UPC",
+          "description": "código universal de producto: el número de código de barras de 12 dígitos de un producto minorista usado sobre todo en América del Norte, que corresponde a un EAN con un cero inicial"
+        },
+        "zh": {
+          "name": "UPC",
+          "description": "通用产品代码：主要在北美使用的零售商品12位条形码编号，相当于带前导零的 EAN"
+        },
+        "ar": {
+          "name": "UPC",
+          "description": "رمز المنتج العالمي: رقم الرمز الشريطي المكوَّن من 12 رقمًا لمنتج تجزئة يُستخدم أساسًا في أمريكا الشمالية، وهو يعادل رمز EAN بصفر بادئ"
+        }
+      }
     },
     {
       "name": "JAN",
       "description": "Japanese Article Number: the EAN of a product registered in Japan, which starts with the prefix 45 or 49",
-      "type": "unique_key"
+      "type": "unique_key",
+      "translations": {
+        "de": {
+          "name": "JAN",
+          "description": "Japanische Artikelnummer: die EAN eines in Japan registrierten Produkts, die mit dem Präfix 45 oder 49 beginnt"
+        },
+        "it": {
+          "name": "JAN",
+          "description": "numero giapponese dell'articolo: l'EAN di un prodotto registrato in Giappone, che inizia con il prefisso 45 o 49"
+        },
+        "fr": {
+          "name": "JAN",
+          "description": "numéro d'article japonais : l'EAN d'un produit enregistré au Japon, qui commence par le préfixe 45 ou 49"
+        },
+        "es": {
+          "name": "JAN",
+          "description": "número de artículo japonés: el EAN de un producto registrado en Japón, que empieza por el prefijo 45 o 49"
+        },
+        "zh": {
+          "name": "JAN",
+          "description": "日本商品编号：在日本注册的商品的 EAN，以前缀45或49开头"
+        },
+        "ar": {
+          "name": "JAN",
+          "description": "رقم المادة الياباني: رمز EAN لمنتج مسجل في اليابان، ويبدأ بالبادئة 45 أو 49"
+        }
+      }
     },
     {
-      "name": "978-0-679-73373-7"
+      "name": "978-0-679-73373-7",
+      "translations": {
+        "de": {
+          "name": "978-0-679-73373-7"
+        },
+        "it": {
+          "name": "978-0-679-73373-7"
+        },
+        "fr": {
+          "name": "978-0-679-73373-7"
+        },
+        "es": {
+          "name": "978-0-679-73373-7"
+        },
+        "zh": {
+          "name": "978-0-679-73373-7"
+        },
+        "ar": {
+          "name": "978-0-679-73373-7"
+        }
+      }
     },
     {
-      "name": "978-0-8021-3098-3"
+      "name": "978-0-8021-3098-3",
+      "translations": {
+        "de": {
+          "name": "978-0-8021-3098-3"
+        },
+        "it": {
+          "name": "978-0-8021-3098-3"
+        },
+        "fr": {
+          "name": "978-0-8021-3098-3"
+        },
+        "es": {
+          "name": "978-0-8021-3098-3"
+        },
+        "zh": {
+          "name": "978-0-8021-3098-3"
+        },
+        "ar": {
+          "name": "978-0-8021-3098-3"
+        }
+      }
     },
     {
-      "name": "978-0-674-00078-0"
+      "name": "978-0-674-00078-0",
+      "translations": {
+        "de": {
+          "name": "978-0-674-00078-0"
+        },
+        "it": {
+          "name": "978-0-674-00078-0"
+        },
+        "fr": {
+          "name": "978-0-674-00078-0"
+        },
+        "es": {
+          "name": "978-0-674-00078-0"
+        },
+        "zh": {
+          "name": "978-0-674-00078-0"
+        },
+        "ar": {
+          "name": "978-0-674-00078-0"
+        }
+      }
     },
     {
-      "name": "9 780674 000780"
+      "name": "9 780674 000780",
+      "translations": {
+        "de": {
+          "name": "9 780674 000780"
+        },
+        "it": {
+          "name": "9 780674 000780"
+        },
+        "fr": {
+          "name": "9 780674 000780"
+        },
+        "es": {
+          "name": "9 780674 000780"
+        },
+        "zh": {
+          "name": "9 780674 000780"
+        },
+        "ar": {
+          "name": "9 780674 000780"
+        }
+      }
     },
     {
-      "name": "DE0007100000"
+      "name": "DE0007100000",
+      "translations": {
+        "de": {
+          "name": "DE0007100000"
+        },
+        "it": {
+          "name": "DE0007100000"
+        },
+        "fr": {
+          "name": "DE0007100000"
+        },
+        "es": {
+          "name": "DE0007100000"
+        },
+        "zh": {
+          "name": "DE0007100000"
+        },
+        "ar": {
+          "name": "DE0007100000"
+        }
+      }
     },
     {
-      "name": "CH0038863350"
+      "name": "CH0038863350",
+      "translations": {
+        "de": {
+          "name": "CH0038863350"
+        },
+        "it": {
+          "name": "CH0038863350"
+        },
+        "fr": {
+          "name": "CH0038863350"
+        },
+        "es": {
+          "name": "CH0038863350"
+        },
+        "zh": {
+          "name": "CH0038863350"
+        },
+        "ar": {
+          "name": "CH0038863350"
+        }
+      }
     },
     {
       "name": "The Myth of Sisyphus",
@@ -89,7 +365,33 @@
           "name": "The_Myth_of_Sisyphus",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "The Myth of Sisyphus",
+          "description": "der Essay von Albert Camus, 1942 erstmals auf Französisch veröffentlicht, hier in seiner englischen Übersetzung"
+        },
+        "it": {
+          "name": "The Myth of Sisyphus",
+          "description": "il saggio di Albert Camus, pubblicato per la prima volta in francese nel 1942, qui nella sua traduzione inglese"
+        },
+        "fr": {
+          "name": "The Myth of Sisyphus",
+          "description": "l'essai d'Albert Camus, publié pour la première fois en français en 1942, ici dans sa traduction anglaise"
+        },
+        "es": {
+          "name": "The Myth of Sisyphus",
+          "description": "el ensayo de Albert Camus, publicado por primera vez en francés en 1942, aquí en su traducción al inglés"
+        },
+        "zh": {
+          "name": "The Myth of Sisyphus",
+          "description": "阿尔贝·加缪的随笔，1942年首次以法语出版，此处为其英译本"
+        },
+        "ar": {
+          "name": "The Myth of Sisyphus",
+          "description": "مقالة ألبير كامو التي نُشرت لأول مرة بالفرنسية عام 1942، وهي هنا في ترجمتها الإنجليزية"
+        }
+      }
     },
     {
       "name": "Rhinoceros and Other Plays",
@@ -99,7 +401,33 @@
           "name": "Rhinoceros_(play)",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Rhinoceros and Other Plays",
+          "description": "das Buch von Grove Press mit dem Theaterstück „Die Nashörner“ von Eugène Ionesco in der englischen Übersetzung von Derek Prouse"
+        },
+        "it": {
+          "name": "Rhinoceros and Other Plays",
+          "description": "il libro di Grove Press con l'opera teatrale «Il rinoceronte» di Eugène Ionesco nella traduzione inglese di Derek Prouse"
+        },
+        "fr": {
+          "name": "Rhinoceros and Other Plays",
+          "description": "le livre de Grove Press contenant la pièce « Rhinocéros » d'Eugène Ionesco dans la traduction anglaise de Derek Prouse"
+        },
+        "es": {
+          "name": "Rhinoceros and Other Plays",
+          "description": "el libro de Grove Press con la obra teatral «El rinoceronte» de Eugène Ionesco en la traducción inglesa de Derek Prouse"
+        },
+        "zh": {
+          "name": "Rhinoceros and Other Plays",
+          "description": "Grove Press 出版的图书，收录欧仁·尤内斯库的剧作《犀牛》，由德里克·普劳斯译成英文"
+        },
+        "ar": {
+          "name": "Rhinoceros and Other Plays",
+          "description": "كتاب دار Grove Press الذي يضم مسرحية «الخرتيت» لأوجين يونسكو بالترجمة الإنجليزية لديريك براوس"
+        }
+      }
     },
     {
       "name": "A Theory of Justice",
@@ -108,13 +436,73 @@
           "name": "A_Theory_of_Justice",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "A Theory of Justice"
+        },
+        "it": {
+          "name": "A Theory of Justice"
+        },
+        "fr": {
+          "name": "A Theory of Justice"
+        },
+        "es": {
+          "name": "A Theory of Justice"
+        },
+        "zh": {
+          "name": "A Theory of Justice"
+        },
+        "ar": {
+          "name": "A Theory of Justice"
+        }
+      }
     },
     {
-      "name": "edition"
+      "name": "edition",
+      "translations": {
+        "de": {
+          "name": "Ausgabe"
+        },
+        "it": {
+          "name": "edizione"
+        },
+        "fr": {
+          "name": "édition"
+        },
+        "es": {
+          "name": "edición"
+        },
+        "zh": {
+          "name": "版次"
+        },
+        "ar": {
+          "name": "طبعة"
+        }
+      }
     },
     {
-      "name": "revised"
+      "name": "revised",
+      "translations": {
+        "de": {
+          "name": "überarbeitet"
+        },
+        "it": {
+          "name": "riveduto"
+        },
+        "fr": {
+          "name": "révisé"
+        },
+        "es": {
+          "name": "revisado (edición)"
+        },
+        "zh": {
+          "name": "修订的"
+        },
+        "ar": {
+          "name": "منقح"
+        }
+      }
     },
     {
       "name": "share"
@@ -123,7 +511,27 @@
       "name": "registered"
     },
     {
-      "name": "Mercedes-Benz Group"
+      "name": "Mercedes-Benz Group",
+      "translations": {
+        "de": {
+          "name": "Mercedes-Benz Group"
+        },
+        "it": {
+          "name": "Mercedes-Benz Group"
+        },
+        "fr": {
+          "name": "Mercedes-Benz Group"
+        },
+        "es": {
+          "name": "Mercedes-Benz Group"
+        },
+        "zh": {
+          "name": "Mercedes-Benz Group"
+        },
+        "ar": {
+          "name": "Mercedes-Benz Group"
+        }
+      }
     },
     {
       "name": "Nestlé"
@@ -134,34 +542,152 @@
       "name": "revised edition",
       "from": "edition",
       "verb": "kind of",
-      "to": "revised"
+      "to": "revised",
+      "translations": {
+        "de": {
+          "name": "überarbeitete Ausgabe"
+        },
+        "it": {
+          "name": "edizione riveduta"
+        },
+        "fr": {
+          "name": "édition révisée"
+        },
+        "es": {
+          "name": "edición revisada"
+        },
+        "zh": {
+          "name": "修订版"
+        },
+        "ar": {
+          "name": "طبعة منقحة"
+        }
+      }
     },
     {
       "name": "A Theory of Justice, revised edition",
       "description": "the revised edition of 1999 of the book by John Rawls, first published by the Belknap Press of Harvard University Press in 1971",
       "from": "revised edition",
       "verb": "of",
-      "to": "A Theory of Justice"
+      "to": "A Theory of Justice",
+      "translations": {
+        "de": {
+          "name": "A Theory of Justice, überarbeitete Ausgabe",
+          "description": "die überarbeitete Ausgabe von 1999 des Buches von John Rawls, das 1971 erstmals bei Belknap Press of Harvard University Press erschien"
+        },
+        "it": {
+          "name": "A Theory of Justice, edizione riveduta",
+          "description": "l'edizione riveduta del 1999 del libro di John Rawls, pubblicato per la prima volta da Belknap Press of Harvard University Press nel 1971"
+        },
+        "fr": {
+          "name": "A Theory of Justice, édition révisée",
+          "description": "l'édition révisée de 1999 du livre de John Rawls, publié pour la première fois par Belknap Press of Harvard University Press en 1971"
+        },
+        "es": {
+          "name": "A Theory of Justice, edición revisada",
+          "description": "la edición revisada de 1999 del libro de John Rawls, publicado por primera vez por Belknap Press of Harvard University Press en 1971"
+        },
+        "zh": {
+          "name": "A Theory of Justice，修订版",
+          "description": "约翰·罗尔斯著作的1999年修订版，该书最初于1971年由哈佛大学出版社旗下的 Belknap Press 出版"
+        },
+        "ar": {
+          "name": "A Theory of Justice، طبعة منقحة",
+          "description": "الطبعة المنقحة لعام 1999 من كتاب جون رولز، الذي نشرته لأول مرة دار Belknap Press التابعة لمطبعة جامعة هارفارد عام 1971"
+        }
+      }
     },
     {
       "name": "Mercedes-Benz Group share",
       "description": "the registered share of Mercedes-Benz Group AG",
       "from": "share",
       "verb": "of",
-      "to": "Mercedes-Benz Group"
+      "to": "Mercedes-Benz Group",
+      "translations": {
+        "de": {
+          "name": "Mercedes-Benz-Group-Aktie",
+          "description": "die Namenaktie der Mercedes-Benz Group AG"
+        },
+        "it": {
+          "name": "azione Mercedes-Benz Group",
+          "description": "l'azione nominativa di Mercedes-Benz Group AG"
+        },
+        "fr": {
+          "name": "action Mercedes-Benz Group",
+          "description": "l'action nominative de Mercedes-Benz Group AG"
+        },
+        "es": {
+          "name": "acción de Mercedes-Benz Group",
+          "description": "la acción nominativa de Mercedes-Benz Group AG"
+        },
+        "zh": {
+          "name": "Mercedes-Benz Group股票",
+          "description": "Mercedes-Benz Group AG 的记名股票"
+        },
+        "ar": {
+          "name": "سهم Mercedes-Benz Group",
+          "description": "السهم الاسمي لشركة Mercedes-Benz Group AG"
+        }
+      }
     },
     {
       "name": "registered share",
       "from": "share",
       "verb": "kind of",
-      "to": "registered"
+      "to": "registered",
+      "translations": {
+        "de": {
+          "name": "Namenaktie"
+        },
+        "it": {
+          "name": "azione nominativa"
+        },
+        "fr": {
+          "name": "action nominative"
+        },
+        "es": {
+          "name": "acción nominativa"
+        },
+        "zh": {
+          "name": "记名股票"
+        },
+        "ar": {
+          "name": "سهم اسمي"
+        }
+      }
     },
     {
       "name": "Nestlé registered share",
       "description": "the registered share of Nestlé S.A.",
       "from": "registered share",
       "verb": "of",
-      "to": "Nestlé"
+      "to": "Nestlé",
+      "translations": {
+        "de": {
+          "name": "Nestlé-Namenaktie",
+          "description": "die Namenaktie der Nestlé S.A."
+        },
+        "it": {
+          "name": "azione nominativa Nestlé",
+          "description": "l'azione nominativa di Nestlé S.A."
+        },
+        "fr": {
+          "name": "action nominative Nestlé",
+          "description": "l'action nominative de Nestlé S.A."
+        },
+        "es": {
+          "name": "acción nominativa de Nestlé",
+          "description": "la acción nominativa de Nestlé S.A."
+        },
+        "zh": {
+          "name": "Nestlé记名股票",
+          "description": "Nestlé S.A. 的记名股票"
+        },
+        "ar": {
+          "name": "سهم Nestlé الاسمي",
+          "description": "السهم الاسمي لشركة Nestlé S.A."
+        }
+      }
     },
     {
       "from": "978-0-679-73373-7",

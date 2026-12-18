@@ -57,7 +57,6 @@ include_once paths::SHARED . 'url_var.php';
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\log_text\text_log;
 use Zukunft\ZukunftCom\main\php\cfg\system\sys_log;
-use Zukunft\ZukunftCom\main\php\cfg\system\sys_log_function;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\view\view;
@@ -292,7 +291,7 @@ function log_err(string $msg_text,
         $trace = (new Exception)->getTraceAsString();
     }
     if ($function_name == '' or $function_name == null) {
-        $function_name = library::php_function_from_exception($trace);
+        $function_name = library::php_function_from_exception(log_caller_trace($trace));
     }
     // with the keyword of the test errors, also if log_msg writes nothing e.g. for a repeated text
     if (log_echo_errors()) {
@@ -574,7 +573,7 @@ function log_fatal_db(
         $trace = (new Exception)->getTraceAsString();
     }
     if ($function_name == '' or $function_name == null) {
-        $function_name = library::php_function_from_exception($trace);
+        $function_name = library::php_function_from_exception(log_caller_trace($trace));
     }
     $result = log_msg(
         'FATAL ERROR! ' . $msg_text,
@@ -634,7 +633,7 @@ function log_fatal(string $msg_text,
         $write_with_more_info = true;
     }
     if ($function_name == '' or $function_name == null) {
-        $function_name = library::php_function_from_exception($trace);
+        $function_name = library::php_function_from_exception(log_caller_trace($trace));
         $write_with_more_info = true;
     }
     if ($write_with_more_info and $log_file !== false) {
@@ -687,16 +686,30 @@ function admin_informed_text(): string
 }
 
 /**
+ * true if a message of the given level is written to the system log, which is above a warning (text_log::LOG_LEVEL);
+ * the warnings follow with task 9 of docs/llm/pending.md, because each one that a test reaches is an open entry
+ *
+ * @param int $msg_log_level the criticality of the message e.g. sys_log_levels::WARNING_ID
+ * @param bool $force_log true to write also a message below the log level
+ * @return bool true if the message is written to the system log as long as the throttle allows it
+ */
+function sys_log_level_written(int $msg_log_level, bool $force_log = false): bool
+{
+    $result = ($msg_log_level > text_log::LOG_LEVEL or $force_log);
+    return $result;
+}
+
+/**
  * cross-request throttle for the sys_log inserts: allow at most text_log::INSERT_LIMIT inserts
  * per text_log::INSERT_WINDOW_SEC counted over all requests in a small json state file, so a
  * flood of requests each logging a distinct error cannot grow the sys_log table unbounded and
  * turn every request into database writes (dos); part of the planned rate limiter
  * a missing or broken state file allows the insert (fail open) because a lost sys_log entry
- * would hide an error from the admin
+ * would hide an error from the admin; a state file that cannot be written too, which is noted for the admin
  *
  * @param int $now the current unix time; a parameter to keep the function unit testable
  * @param string $state_file the json file with the window start time and the insert count
- * @param string $note_file the text log where the start of a suppression is noted for the admin
+ * @param string $note_file the text log where the start of a suppression or a failed count is noted for the admin
  * @return bool true if one more sys_log insert is allowed within the current time window
  */
 function sys_log_insert_allowed(
@@ -727,16 +740,18 @@ function sys_log_insert_allowed(
     // request may lose one count, which is acceptable for a throttle
     $count++;
     $state_json = json_encode([text_log::THROTTLE_START => $start, text_log::THROTTLE_COUNT => $count]);
-    file_put_contents($state_file, $state_json, LOCK_EX);
+    // without the right to write the file the throttle counts nothing, so the admin is told which file to hand over
+    if (file_put_contents($state_file, $state_json, LOCK_EX) === false) {
+        log_text_note('the sys_log throttle cannot count the inserts, because ' . $state_file
+            . ' cannot be written; give the file to the web user', $now, $note_file);
+    }
 
     // note the start of the suppression once per window in the text error log
     // so the admin can see that sys_log entries are missing
     if ($count == text_log::INSERT_LIMIT + 1) {
-        file_put_contents($note_file, date('c', $now)
-            . ': sys_log insert limit of ' . text_log::INSERT_LIMIT
+        log_text_note('sys_log insert limit of ' . text_log::INSERT_LIMIT
             . ' per ' . text_log::INSERT_WINDOW_SEC
-            . ' seconds reached; further log entries are suppressed until the window ends' . "\n",
-            FILE_APPEND);
+            . ' seconds reached; further log entries are suppressed until the window ends', $now, $note_file);
     }
 
     $allowed = $count <= text_log::INSERT_LIMIT;
@@ -746,16 +761,61 @@ function sys_log_insert_allowed(
 /**
  * start a new time window of the sys_log throttle, because a new sys_log table holds no entry, so the inserts counted
  * for the dropped table must not suppress e.g. the entries of the steps of the db setup
+ * the file is emptied and not removed, so that it keeps the web user as owner also after a reset by root
  *
  * @param string $state_file the json file with the window start time and the insert count
- * @return bool true if the state file has been removed or has not existed
+ * @return bool true if the state file has been emptied or has not existed
  */
 function sys_log_throttle_reset(string $state_file = files::SYS_LOG_THROTTLE): bool
 {
     $result = true;
     if (is_file($state_file)) {
-        $result = unlink($state_file);
+        $result = (file_put_contents($state_file, '', LOCK_EX) !== false);
     }
+    return $result;
+}
+
+/**
+ * add a line for the admin to the text error log, for a problem that cannot go to the sys_log e.g. of its throttle;
+ * if the text error log cannot be written, the line goes to the log of php instead like in log_fatal
+ *
+ * @param string $text the problem and what the admin can do about it
+ * @param int $now the current unix time; a parameter to keep the function unit testable
+ * @param string $note_file the text error log of the program
+ * @return bool true if the line has been added to the text error log
+ */
+function log_text_note(string $text, int $now, string $note_file = files::ERROR_LOG): bool
+{
+    $line = date('c', $now) . ': ' . $text;
+    $written = (file_put_contents($note_file, $line . "\n", FILE_APPEND) !== false);
+    if (!$written) {
+        error_log($line . ' (and ' . $note_file . ' is not writable)');
+    }
+    return $written;
+}
+
+/**
+ * keep a log entry of the database setup in the text error log, because the sys_log can take it only after the
+ * setup has added the levels, the functions and the system users (system_object::sys_log_ready)
+ *
+ * @param string $msg_text the text of the log entry
+ * @param string $function_name the code that has written the entry
+ * @param int $msg_log_level the criticality of the entry e.g. sys_log_levels::WARNING_ID
+ * @param int $now the current unix time; a parameter to keep the function unit testable
+ * @param string $note_file the text error log of the program
+ * @return bool true if the entry has been added to the text error log
+ */
+function log_setup_note(
+    string $msg_text,
+    string $function_name,
+    int    $msg_log_level,
+    int    $now,
+    string $note_file = files::ERROR_LOG
+): bool
+{
+    $text = 'sys_log entry of level ' . $msg_log_level . ' during the database setup by ' . $function_name
+        . ': ' . $msg_text;
+    $result = log_text_note($text, $now, $note_file);
     return $result;
 }
 
@@ -798,6 +858,18 @@ function log_msg(string  $msg_text,
         return $result;
     }
 
+    $user_id = 0;
+    if ($usr != null) {
+        $user_id = $usr->id;
+    }
+    if ($user_id <= 0) {
+        $user_id = $_SESSION[url_var::SESSION_USER_ID] ?? users::SYSTEM_ID;
+    }
+    // first, because a message that has been written in this request needs neither the database nor the trace
+    if (log_msg_repeated($msg_text, $user_id)) {
+        return $result;
+    }
+
     // use an alternative database connection if requested
     $used_db_con = $db_con;
     if ($given_db_con != null) {
@@ -826,87 +898,105 @@ function log_msg(string  $msg_text,
         if ($msg_description == '') {
             $msg_description = $msg_text;
         }
-        if ($function_name == '' or $function_name == null) {
-            $function_name = library::php_function_from_exception(new Exception);
-        }
         if ($trace == '') {
             $trace = (new Exception)->getTraceAsString();
         }
-        $user_id = 0;
-        if ($usr != null) {
-            $user_id = $usr->id;
-        }
-        if ($user_id <= 0) {
-            $user_id = $_SESSION[url_var::SESSION_USER_ID] ?? users::SYSTEM_ID;
+        if ($function_name == '' or $function_name == null) {
+            $function_name = library::php_function_from_exception(log_caller_trace($trace));
         }
 
-        // assuming that the relevant part of the message is at the beginning of the message at least to avoid double entries
-        $msg_type_text = $user_id . substr($msg_text, 0, 200);
-        if (!in_array($msg_type_text, $sys->log_msg_lst)) {
-            $msg = new user_message(); // not reported: the log writer itself, so it cannot report to a request message
-            $sys_log = new sys_log();
+        $msg = new user_message(); // not reported: the log writer itself, so it cannot report to a request message
+        $sys_log = new sys_log();
 
-            $sys->log_msg_lst[] = $msg_type_text;
-            // the throttle caps the sys_log inserts over all requests, because the in-memory
-            // dedup above is per request only and a flood of requests each logging a distinct
-            // error would grow the sys_log table unbounded (dos)
-            if (($msg_log_level > text_log::LOG_LEVEL or $force_log)
-                and sys_log_insert_allowed(time())) {
+        $is_written = sys_log_level_written($msg_log_level, $force_log);
+        // the throttle caps the sys_log inserts over all requests, because the in-memory
+        // dedup above is per request only and a flood of requests each logging a distinct
+        // error would grow the sys_log table unbounded (dos)
+        if ($is_written and !$sys->sys_log_ready) {
+            // the insert would fail e.g. on the missing level, and its function would take a row of the code links
+            log_setup_note($msg_text, $function_name, $msg_log_level, time());
+        } elseif ($is_written and sys_log_insert_allowed(time())) {
 
-                // from here on the log writer uses the database and the permission check, which
-                // can fail and log themselves, so the guard at the top of this function drops
-                // these nested messages; the flag is reset in every case, because a log writer
-                // that stays switched off would hide all following errors of this request
-                $sys->log_writing = true;
-                try {
-                    $fnc = $sys->typ_lst->sys_log_fnc->get_by_name($function_name);
-                    if ($fnc == null) {
-                        $sys_log_fnc = new sys_log_function();
-                        $sys_log_fnc->name = $function_name;
-                        $sys_log_fnc->code_id = $function_name;
-                        // saving a new function name is a system action, so use a local message
-                        // with the system user instead of touching the user of the log message
-                        $sys_msg = new user_message($sys->system_user());
-                        $sys_log_fnc->save($sys_msg);
-                        $msg->merge($sys_msg);
-                        $sys->typ_lst->sys_log_fnc->add($sys_log_fnc, false);
-                    }
-
-                    $sys_log->set($user_id, $function_name, $trace, $msg_log_level, $msg_text, $msg_description, $msg);
-                    $sys_log->insert($msg);
-                } finally {
-                    $sys->log_writing = false;
-                }
-
+            // from here on the log writer uses the database and the permission check, which
+            // can fail and log themselves, so the guard at the top of this function drops
+            // these nested messages; the flag is reset in every case, because a log writer
+            // that stays switched off would hide all following errors of this request
+            $sys->log_writing = true;
+            try {
+                // a new function name is added by set with the virtual system user or replaced by the fallback
+                // function, so that the entry is never lost (log 2026-12-12_log_function_user.md)
+                $sys_log->set($user_id, $function_name, $trace, $msg_log_level, $msg_text, $msg_description, $msg);
+                $sys_log->insert($msg);
+            } finally {
+                $sys->log_writing = false;
             }
-            if ($msg_log_level >= text_log::MSG_LEVEL) {
-                // the user is told what went wrong, also with the sql and the error (docs/llm/structure.md), and
-                // that the admin is informed, but never the sys_log id (docs/llm/pending_prio_2.md "## the sys_log
-                // id shown to the user"); escaped once where it is shown, because the text can contain request
-                // derived values (xss)
-                if (log_in_api_answer()) {
-                    // the echo would stand in front of the json, so the api answer sends the text (controller::with_internal_errors);
-                    // unescaped, because json is no html and the frontend escapes it when it shows it (html_base::dsp_notification),
-                    // so that e.g. a quoted name is shown with quotes and not with &quot;
-                    $result = $msg_text;
-                } else {
-                    echo_timestamped(critical_error_html($msg_text));
-                    if ($sys_log->id > 0) {
-                        echo_timestamped(admin_informed_text() . '<br>');
-                    }
-                }
+
+        }
+        if ($msg_log_level >= text_log::MSG_LEVEL) {
+            // the user is told what went wrong, also with the sql and the error (docs/llm/structure.md), and
+            // that the admin is informed, but never the sys_log id (docs/llm/pending_prio_2.md "## the sys_log
+            // id shown to the user"); escaped once where it is shown, because the text can contain request
+            // derived values (xss)
+            if (log_in_api_answer()) {
+                // the echo would stand in front of the json, so the api answer sends the text (controller::with_internal_errors);
+                // unescaped, because json is no html and the frontend escapes it when it shows it (html_base::dsp_notification),
+                // so that e.g. a quoted name is shown with quotes and not with &quot;
+                $result = $msg_text;
             } else {
-                if ($msg_log_level >= text_log::DSP_LEVEL) {
-                    $usr = new user();
-                    $usr->load_by_id($user_id, $msg);
-                    $msk = new view($usr);
-                    $msk_ui = new view_ui($msk->api_json([], $msg));
-                    $result .= $msk_ui->dsp_navbar_simple();
-                    // like the critical path: escape the message and do not disclose the function name
-                    $result .= htmlspecialchars($msg_text, ENT_QUOTES) . ".<br><br>";
+                echo_timestamped(critical_error_html($msg_text));
+                if ($sys_log->id > 0) {
+                    echo_timestamped(admin_informed_text() . '<br>');
                 }
+            }
+        } else {
+            if ($msg_log_level >= text_log::DSP_LEVEL) {
+                $usr = new user();
+                $usr->load_by_id($user_id, $msg);
+                $msk = new view($usr);
+                $msk_ui = new view_ui($msk->api_json([], $msg));
+                $result .= $msk_ui->dsp_navbar_simple();
+                // like the critical path: escape the message and do not disclose the function name
+                $result .= htmlspecialchars($msg_text, ENT_QUOTES) . ".<br><br>";
             }
         }
     }
+    return $result;
+}
+
+/**
+ * remember the message of a user, so that log_msg tries to write it only once per request
+ * (language_write_tests::forget_logged uses the same key)
+ *
+ * @param string $msg_text the short text of the message, whose start names the problem
+ * @param int $user_id the user who has probably seen the message
+ * @return bool true if the message has been written already in this request
+ */
+function log_msg_repeated(string $msg_text, int $user_id): bool
+{
+    global $sys;
+    // assuming that the relevant part of the message is at the beginning of the message at least to avoid double entries
+    $key = $user_id . substr($msg_text, 0, 200);
+    $result = in_array($key, $sys?->log_msg_lst ?? []);
+    if (!$result and $sys != null) {
+        $sys->log_msg_lst[] = $key;
+    }
+    return $result;
+}
+
+/**
+ * the trace without the calls within the log functions, so that its first frame is the code that has written
+ * the log entry and not e.g. the call of log_warning by log_warning_msg
+ *
+ * @param string $trace the trace of php as getTraceAsString() gives it, one frame per line
+ * @param string $log_file the file of the log functions; a parameter to keep the function unit testable
+ * @return string the trace without the frames that have been called from the log file
+ */
+function log_caller_trace(string $trace, string $log_file = __FILE__): string
+{
+    // a frame starts with its number and the file from which the function has been called
+    $log_frame = '/^#\d+ ' . preg_quote($log_file, '/') . '\(/';
+    $frames = explode("\n", $trace);
+    $caller_frames = preg_grep($log_frame, $frames, PREG_GREP_INVERT);
+    $result = implode("\n", $caller_frames);
     return $result;
 }

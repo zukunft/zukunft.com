@@ -666,6 +666,13 @@ is not unique:
 - one entry per language: a language given twice is reported by the duplicate
   key check of the import (`json_key_scan`), because the decode would keep only
   the last one
+- the translations of an object are in its home file only, the file imported
+  first (see above), like its description; every other file repeats the object
+  without them. `test/json_validation.php` lists a translation that two files
+  of the main data give differently or both, and a name that two objects have
+  in one language, with the home file of the object, and per home file the
+  objects without a name or description in one of the main languages besides
+  English (`languages::DATA_LANGUAGES`: de, it, fr, es, zh, ar)
 - a language that the file does not name keeps its translation; an empty entry
   (`"de": {}`) removes the translation of the importing user
 - who writes the standard: the row of the **owner** of the object in its user

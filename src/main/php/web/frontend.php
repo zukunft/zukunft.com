@@ -336,6 +336,8 @@ class frontend
     public string $report_name = '';
     // the step of the pdf report that a request with url_var::REPORT is doing, to name it if the report fails
     private ?msg_id $report_step_id = null;
+    // the colours and the font that the start of the page has been sent with, so that the colours of the user follow only if they differ
+    private string $loading_theme = '';
 
 
     /*
@@ -514,16 +516,36 @@ class frontend
     }
 
     /**
+     * the url of the page with the language that it is shown in, which frontend::start takes from the url of the
+     * request, so that e.g. the back page of a blocked change, whose url names no language (see http/view.php), is
+     * cached in that language and not as the page in the default language
+     *
+     * @param array $url_array the url of the page e.g. [url_var::MASK => views::LANGUAGE_SELECT_ID]
+     * @param user_message_ui $msg_ui with the known language of the page or null for a page without language
+     * @return array the url with url_var::LANGUAGE set to the language of the page or without it if the page has none
+     */
+    static function url_with_page_language(array $url_array, user_message_ui $msg_ui): array
+    {
+        unset($url_array[url_var::LANGUAGE]);
+        if ($msg_ui->lan !== null) {
+            $url_array[url_var::LANGUAGE] = $msg_ui->lan;
+        }
+        return $url_array;
+    }
+
+    /**
      * the language of the ui texts ($mtr) of the page (see docs/llm/state-and-messages.md)
      *
      * @param string|null $url_lan the code id of the language of the page url; null if the url names none
      * @param string $cfg_lan the code id of the configured ui language
-     * @return string the language of the url if the ui texts exist in it (languages::MAIN_LANGUAGES), else the configured one
+     * @return string the language of the url if it is a language of the start pages with a translation file e.g. "zh",
+     *                else the configured one; only a language of the list, because the url is never part of a file path
      */
     static function ui_language(?string $url_lan, string $cfg_lan): string
     {
         $result = $cfg_lan;
-        if (in_array($url_lan, languages::MAIN_LANGUAGES, true)) {
+        $is_page_lan = in_array($url_lan, [languages::DEFAULT, ...languages::DATA_LANGUAGES], true);
+        if ($is_page_lan and Translator::has_language_file($url_lan)) {
             $result = $url_lan;
         }
         return $result;
@@ -599,7 +621,7 @@ class frontend
      */
     static function redirect_url(array $url_array, user_message_ui $msg_ui): string
     {
-        $drop = array_merge([url_var::POST_SUBMIT, url_var::SESSION_TOKEN, url_var::USER], url_var::SECRET_VARS);
+        $drop = array_merge([url_var::POST_SUBMIT, url_var::USER], url_var::SECRET_VARS);
         $next_url = array_diff_key($url_array, array_flip($drop));
         // the user of the next page, which differs from the posted one after a login or logout
         $usr_id = $msg_ui->usr?->id_for_url() ?? 0;
@@ -1393,6 +1415,8 @@ class frontend
 
         // get the main object to display
         $this->load_page_start();
+        // true if the object has got the values of the url, which gives e.g. the phrases of a value only by their id
+        $url_mapped = false;
         if ($id != 0) {
             // load the object from the database unless the url carries object field values (e.g. a
             // form submit, a confirm view url or a prefilled edit link), because a control var like
@@ -1431,6 +1455,7 @@ class frontend
                     $dbo->load_by_id($id, $msg_ui, $api_par, $usr_id);
                 }
                 $dbo->url_mapper($obj_url_array, $msg_ui, $dto);
+                $url_mapped = true;
             }
         } else {
             // an object without an id is not yet in the database (e.g. the page shown after the
@@ -1438,11 +1463,16 @@ class frontend
             // without this the page of the just entered object would render empty
             if ($this->url_has_object_values($url_array) and $dbo instanceof db_object_ui) {
                 $dbo->url_mapper($url_array, $msg_ui, $dto);
+                $url_mapped = true;
             }
             // get last term used by the user or a default value
             if ($usr != null) {
                 $wrd = $usr->last_term();
             }
+        }
+        // e.g. the preset phrase of the add value view, whose name the url does not carry
+        if ($url_mapped and !$test_mode and $dbo instanceof sandbox_value_ui) {
+            $dbo->load_missing_phrase_names($msg_ui);
         }
         $this->load_page_end();
 
@@ -1545,15 +1575,71 @@ class frontend
      *
      * @param user_message_ui $msg_ui the message of this request that names the requesting user
      * @param float $start_time the start of the request, from which the loading text counts the seconds
+     * @param msg_id|null $step the first step that is no api call e.g. the user data of the setup
      * @return void
      */
-    function send_loading_start(user_message_ui $msg_ui, float $start_time): void
+    function send_loading_start(user_message_ui $msg_ui, float $start_time, ?msg_id $step = null): void
     {
+        global $mtr;
+        // without the messages, because the loading start reports them
+        $this->loading_theme = new html_base()->theme_style(new user_message_ui());
         $this->send_at_once($this->loading_start($msg_ui, $start_time));
         // from now on each api call shows its step below the loading text (see rest_call::send_loading_step)
         if ($this->dto != null) {
             $this->dto->loading_since = $start_time;
+            // and the creation of the html after the api calls shows its step once per period (rest_call::send_build_step)
+            $this->dto->loading_last = $start_time;
+            $this->dto->loading_period = $this->response_target($msg_ui);
         }
+        if ($step != null) {
+            rest_call::send_loading_text($mtr->txt($step));
+        }
+    }
+
+    /**
+     * create the cache of this request before the setup, so that a plain page can be started before the setup
+     * (with the language of the page for its links) and the api calls of the setup show their step
+     *
+     * @param user_message_ui $msg_ui with the language of the page
+     * @return data_object the cache, which the caller publishes as $ui_sys
+     */
+    function start_cache(user_message_ui $msg_ui): data_object
+    {
+        if ($this->dto == null) {
+            $this->dto = new data_object();
+        }
+        $this->dto->lan = $msg_ui->lan;
+        return $this->dto;
+    }
+
+    /**
+     * send the colours and the font of the user, if the page has been started with others before the config was loaded
+     *
+     * @param user_message_ui $msg_ui to report a colour of the config that css could misread
+     * @return void
+     */
+    function send_loading_theme(user_message_ui $msg_ui): void
+    {
+        $theme = $this->theme_update($this->loading_theme, $msg_ui);
+        if ($theme != '') {
+            // like the loading end a style in the body, because the head has been sent
+            echo $theme;
+            flush();
+        }
+    }
+
+    /**
+     * @param string $sent the style with the colours and the font that the start of the page has been sent with
+     * @param user_message_ui $msg_ui to report a colour of the config that css could misread
+     * @return string the style with the colours and the font of the user or an empty string if they are the sent ones
+     */
+    function theme_update(string $sent, user_message_ui $msg_ui): string
+    {
+        $theme = new html_base()->theme_style($msg_ui);
+        if ($theme == $sent) {
+            $theme = '';
+        }
+        return $theme;
     }
 
     /**
@@ -1726,11 +1812,22 @@ class frontend
      */
     function loading_start(user_message_ui $msg_ui, float $start_time): string
     {
-        global $ui_sys;
-        $names = [triples::RESPONSE_TIME, words::TARGET, words::FRONTEND, words::BEHAVIOUR];
-        $delay = (float)$ui_sys->cfg->get_by($names, $msg_ui, def::FALLBACK_RESPONSE_TIME_TARGET);
+        $delay = $this->response_target($msg_ui);
         $since = (int)round(microtime(true) - $start_time + $delay);
         return new html_base()->loading_start($delay, $since, $msg_ui);
+    }
+
+    /**
+     * @param user_message_ui $msg_ui to report a problem of reading the config
+     * @return float the seconds of the response time target of the frontend e.g. after which the loading text is shown
+     */
+    private function response_target(user_message_ui $msg_ui): float
+    {
+        global $ui_sys;
+        $names = [triples::RESPONSE_TIME, words::TARGET, words::FRONTEND, words::BEHAVIOUR];
+        // a plain page is started before the config of the user is loaded (see start_cache)
+        $delay = $ui_sys?->cfg?->get_by($names, $msg_ui, def::FALLBACK_RESPONSE_TIME_TARGET);
+        return (float)($delay ?? def::FALLBACK_RESPONSE_TIME_TARGET);
     }
 
 
@@ -1761,7 +1858,9 @@ class frontend
         $usr_id = self::session_user_id();
         $uses_sandbox = (($msg_ui->usr?->uses_sandbox ?? false) and $usr_id == 0);
         if (!$uses_sandbox) {
-            $url_key = $this->url_cache_key($url_array, $usr_id);
+            // the key names the language that the page is shown in, also if http/view.php has replaced the url
+            $key_url = self::url_with_page_language($url_array, $msg_ui);
+            $url_key = $this->url_cache_key($key_url, $usr_id);
             if ($url_key != '') {
                 $cac_page = new db_cache_page();
                 // TODO Prio 1 avoid the backend bridge
@@ -1859,7 +1958,9 @@ class frontend
         // an action request is always rendered live because the data has just been changed
         $url_key = '';
         if (!$is_action) {
-            $url_key = $this->url_cache_key($url_array, $usr_id);
+            // the key names the language that the page is shown in, also if http/view.php has replaced the url
+            $key_url = self::url_with_page_language($url_array, $msg_ui);
+            $url_key = $this->url_cache_key($key_url, $usr_id);
         }
         // a page that shows a user but is keyed without one - e.g. a render without a php session
         // like a workflow test or a page refresh job - would become the standard page of everybody
@@ -2263,6 +2364,10 @@ class frontend
             $cac_cfg->del_by_user($usr_id, $del_msg);
         } elseif ($cfg_outdated) {
             $cac_cfg->del_by_types(config_numbers::CACHE_TYPES, $del_msg);
+        }
+        // the answer of the config api is built from the cached config values (api/config)
+        if ($cfg_outdated) {
+            $cac_page->del_api(config_numbers::class, $del_msg, $del_usr_id);
         }
         if (!$del_msg->is_ok()) {
             log_warning('removing the cached pages after a change of user ' . $usr_id

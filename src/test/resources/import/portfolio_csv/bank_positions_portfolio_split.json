@@ -453,12 +453,58 @@
             "description": "Lindt & Sprüngli AG (PS)",
             "from": "LISP",
             "verb": "has a",
-            "to": "calculator hint"
+            "to": "calculator hint",
+            "translations": {
+                "de": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "it": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "fr": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "es": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "zh": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "ar": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                }
+            }
         },
         {
             "from": "LISP",
             "verb": "is part of",
-            "to": "example portfolio split"
+            "to": "example portfolio split",
+            "translations": {
+                "de": {
+                    "name": "bank position csv portfolio part"
+                },
+                "it": {
+                    "name": "bank position csv portfolio part"
+                },
+                "fr": {
+                    "name": "bank position csv portfolio part"
+                },
+                "es": {
+                    "name": "bank position csv portfolio part"
+                },
+                "zh": {
+                    "name": "bank position csv portfolio part"
+                },
+                "ar": {
+                    "name": "bank position csv portfolio part"
+                }
+            }
         },
         {
             "from": "LISN",
@@ -470,12 +516,58 @@
             "description": "Lindt & Sprüngli AG (registered)",
             "from": "LISN",
             "verb": "has a",
-            "to": "calculator hint"
+            "to": "calculator hint",
+            "translations": {
+                "de": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "it": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "fr": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "es": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "zh": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "ar": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                }
+            }
         },
         {
             "from": "LISN",
             "verb": "is part of",
-            "to": "example portfolio split"
+            "to": "example portfolio split",
+            "translations": {
+                "de": {
+                    "name": "bank position csv portfolio part"
+                },
+                "it": {
+                    "name": "bank position csv portfolio part"
+                },
+                "fr": {
+                    "name": "bank position csv portfolio part"
+                },
+                "es": {
+                    "name": "bank position csv portfolio part"
+                },
+                "zh": {
+                    "name": "bank position csv portfolio part"
+                },
+                "ar": {
+                    "name": "bank position csv portfolio part"
+                }
+            }
         },
         {
             "from": "GIVN",
@@ -487,12 +579,58 @@
             "description": "Givaudan SA",
             "from": "GIVN",
             "verb": "has a",
-            "to": "calculator hint"
+            "to": "calculator hint",
+            "translations": {
+                "de": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "it": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "fr": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "es": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "zh": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "ar": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                }
+            }
         },
         {
             "from": "GIVN",
             "verb": "is part of",
-            "to": "example portfolio split"
+            "to": "example portfolio split",
+            "translations": {
+                "de": {
+                    "name": "bank position csv portfolio part"
+                },
+                "it": {
+                    "name": "bank position csv portfolio part"
+                },
+                "fr": {
+                    "name": "bank position csv portfolio part"
+                },
+                "es": {
+                    "name": "bank position csv portfolio part"
+                },
+                "zh": {
+                    "name": "bank position csv portfolio part"
+                },
+                "ar": {
+                    "name": "bank position csv portfolio part"
+                }
+            }
         },
         {
             "from": "PGHN",
@@ -504,12 +642,58 @@
             "description": "Partners Group Holding AG",
             "from": "PGHN",
             "verb": "has a",
-            "to": "calculator hint"
+            "to": "calculator hint",
+            "translations": {
+                "de": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "it": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "fr": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "es": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "zh": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "ar": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                }
+            }
         },
         {
             "from": "PGHN",
             "verb": "is part of",
-            "to": "example portfolio split"
+            "to": "example portfolio split",
+            "translations": {
+                "de": {
+                    "name": "bank position csv portfolio part"
+                },
+                "it": {
+                    "name": "bank position csv portfolio part"
+                },
+                "fr": {
+                    "name": "bank position csv portfolio part"
+                },
+                "es": {
+                    "name": "bank position csv portfolio part"
+                },
+                "zh": {
+                    "name": "bank position csv portfolio part"
+                },
+                "ar": {
+                    "name": "bank position csv portfolio part"
+                }
+            }
         },
         {
             "from": "GEBN",
@@ -521,12 +705,58 @@
             "description": "Geberit AG",
             "from": "GEBN",
             "verb": "has a",
-            "to": "calculator hint"
+            "to": "calculator hint",
+            "translations": {
+                "de": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "it": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "fr": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "es": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "zh": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "ar": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                }
+            }
         },
         {
             "from": "GEBN",
             "verb": "is part of",
-            "to": "example portfolio split"
+            "to": "example portfolio split",
+            "translations": {
+                "de": {
+                    "name": "bank position csv portfolio part"
+                },
+                "it": {
+                    "name": "bank position csv portfolio part"
+                },
+                "fr": {
+                    "name": "bank position csv portfolio part"
+                },
+                "es": {
+                    "name": "bank position csv portfolio part"
+                },
+                "zh": {
+                    "name": "bank position csv portfolio part"
+                },
+                "ar": {
+                    "name": "bank position csv portfolio part"
+                }
+            }
         },
         {
             "from": "LONN",
@@ -538,12 +768,58 @@
             "description": "Lonza Group AG",
             "from": "LONN",
             "verb": "has a",
-            "to": "calculator hint"
+            "to": "calculator hint",
+            "translations": {
+                "de": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "it": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "fr": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "es": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "zh": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "ar": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                }
+            }
         },
         {
             "from": "LONN",
             "verb": "is part of",
-            "to": "example portfolio split"
+            "to": "example portfolio split",
+            "translations": {
+                "de": {
+                    "name": "bank position csv portfolio part"
+                },
+                "it": {
+                    "name": "bank position csv portfolio part"
+                },
+                "fr": {
+                    "name": "bank position csv portfolio part"
+                },
+                "es": {
+                    "name": "bank position csv portfolio part"
+                },
+                "zh": {
+                    "name": "bank position csv portfolio part"
+                },
+                "ar": {
+                    "name": "bank position csv portfolio part"
+                }
+            }
         },
         {
             "from": "ZURN",
@@ -555,12 +831,58 @@
             "description": "Zurich Insurance Group AG",
             "from": "ZURN",
             "verb": "has a",
-            "to": "calculator hint"
+            "to": "calculator hint",
+            "translations": {
+                "de": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "it": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "fr": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "es": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "zh": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "ar": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                }
+            }
         },
         {
             "from": "ZURN",
             "verb": "is part of",
-            "to": "example portfolio split"
+            "to": "example portfolio split",
+            "translations": {
+                "de": {
+                    "name": "bank position csv portfolio part"
+                },
+                "it": {
+                    "name": "bank position csv portfolio part"
+                },
+                "fr": {
+                    "name": "bank position csv portfolio part"
+                },
+                "es": {
+                    "name": "bank position csv portfolio part"
+                },
+                "zh": {
+                    "name": "bank position csv portfolio part"
+                },
+                "ar": {
+                    "name": "bank position csv portfolio part"
+                }
+            }
         },
         {
             "from": "SCMN",
@@ -572,12 +894,58 @@
             "description": "Swisscom AG",
             "from": "SCMN",
             "verb": "has a",
-            "to": "calculator hint"
+            "to": "calculator hint",
+            "translations": {
+                "de": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "it": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "fr": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "es": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "zh": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "ar": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                }
+            }
         },
         {
             "from": "SCMN",
             "verb": "is part of",
-            "to": "example portfolio split"
+            "to": "example portfolio split",
+            "translations": {
+                "de": {
+                    "name": "bank position csv portfolio part"
+                },
+                "it": {
+                    "name": "bank position csv portfolio part"
+                },
+                "fr": {
+                    "name": "bank position csv portfolio part"
+                },
+                "es": {
+                    "name": "bank position csv portfolio part"
+                },
+                "zh": {
+                    "name": "bank position csv portfolio part"
+                },
+                "ar": {
+                    "name": "bank position csv portfolio part"
+                }
+            }
         },
         {
             "from": "VACN",
@@ -589,12 +957,58 @@
             "description": "VAT Group AG",
             "from": "VACN",
             "verb": "has a",
-            "to": "calculator hint"
+            "to": "calculator hint",
+            "translations": {
+                "de": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "it": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "fr": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "es": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "zh": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "ar": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                }
+            }
         },
         {
             "from": "VACN",
             "verb": "is part of",
-            "to": "example portfolio split"
+            "to": "example portfolio split",
+            "translations": {
+                "de": {
+                    "name": "bank position csv portfolio part"
+                },
+                "it": {
+                    "name": "bank position csv portfolio part"
+                },
+                "fr": {
+                    "name": "bank position csv portfolio part"
+                },
+                "es": {
+                    "name": "bank position csv portfolio part"
+                },
+                "zh": {
+                    "name": "bank position csv portfolio part"
+                },
+                "ar": {
+                    "name": "bank position csv portfolio part"
+                }
+            }
         },
         {
             "from": "ROG",
@@ -606,12 +1020,58 @@
             "description": "Roche Holding AG",
             "from": "ROG",
             "verb": "has a",
-            "to": "calculator hint"
+            "to": "calculator hint",
+            "translations": {
+                "de": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "it": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "fr": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "es": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "zh": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "ar": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                }
+            }
         },
         {
             "from": "ROG",
             "verb": "is part of",
-            "to": "example portfolio split"
+            "to": "example portfolio split",
+            "translations": {
+                "de": {
+                    "name": "bank position csv portfolio part"
+                },
+                "it": {
+                    "name": "bank position csv portfolio part"
+                },
+                "fr": {
+                    "name": "bank position csv portfolio part"
+                },
+                "es": {
+                    "name": "bank position csv portfolio part"
+                },
+                "zh": {
+                    "name": "bank position csv portfolio part"
+                },
+                "ar": {
+                    "name": "bank position csv portfolio part"
+                }
+            }
         },
         {
             "from": "SOON",
@@ -623,12 +1083,58 @@
             "description": "Sonova Holding AG",
             "from": "SOON",
             "verb": "has a",
-            "to": "calculator hint"
+            "to": "calculator hint",
+            "translations": {
+                "de": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "it": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "fr": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "es": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "zh": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "ar": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                }
+            }
         },
         {
             "from": "SOON",
             "verb": "is part of",
-            "to": "example portfolio split"
+            "to": "example portfolio split",
+            "translations": {
+                "de": {
+                    "name": "bank position csv portfolio part"
+                },
+                "it": {
+                    "name": "bank position csv portfolio part"
+                },
+                "fr": {
+                    "name": "bank position csv portfolio part"
+                },
+                "es": {
+                    "name": "bank position csv portfolio part"
+                },
+                "zh": {
+                    "name": "bank position csv portfolio part"
+                },
+                "ar": {
+                    "name": "bank position csv portfolio part"
+                }
+            }
         },
         {
             "from": "SCHP",
@@ -640,12 +1146,58 @@
             "description": "Schindler Holding AG (PS)",
             "from": "SCHP",
             "verb": "has a",
-            "to": "calculator hint"
+            "to": "calculator hint",
+            "translations": {
+                "de": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "it": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "fr": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "es": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "zh": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "ar": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                }
+            }
         },
         {
             "from": "SCHP",
             "verb": "is part of",
-            "to": "example portfolio split"
+            "to": "example portfolio split",
+            "translations": {
+                "de": {
+                    "name": "bank position csv portfolio part"
+                },
+                "it": {
+                    "name": "bank position csv portfolio part"
+                },
+                "fr": {
+                    "name": "bank position csv portfolio part"
+                },
+                "es": {
+                    "name": "bank position csv portfolio part"
+                },
+                "zh": {
+                    "name": "bank position csv portfolio part"
+                },
+                "ar": {
+                    "name": "bank position csv portfolio part"
+                }
+            }
         },
         {
             "from": "SIKA",
@@ -657,12 +1209,58 @@
             "description": "Sika AG",
             "from": "SIKA",
             "verb": "has a",
-            "to": "calculator hint"
+            "to": "calculator hint",
+            "translations": {
+                "de": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "it": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "fr": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "es": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "zh": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "ar": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                }
+            }
         },
         {
             "from": "SIKA",
             "verb": "is part of",
-            "to": "example portfolio split"
+            "to": "example portfolio split",
+            "translations": {
+                "de": {
+                    "name": "bank position csv portfolio part"
+                },
+                "it": {
+                    "name": "bank position csv portfolio part"
+                },
+                "fr": {
+                    "name": "bank position csv portfolio part"
+                },
+                "es": {
+                    "name": "bank position csv portfolio part"
+                },
+                "zh": {
+                    "name": "bank position csv portfolio part"
+                },
+                "ar": {
+                    "name": "bank position csv portfolio part"
+                }
+            }
         },
         {
             "from": "KNIN",
@@ -674,12 +1272,58 @@
             "description": "Kuehne + Nagel International AG",
             "from": "KNIN",
             "verb": "has a",
-            "to": "calculator hint"
+            "to": "calculator hint",
+            "translations": {
+                "de": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "it": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "fr": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "es": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "zh": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "ar": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                }
+            }
         },
         {
             "from": "KNIN",
             "verb": "is part of",
-            "to": "example portfolio split"
+            "to": "example portfolio split",
+            "translations": {
+                "de": {
+                    "name": "bank position csv portfolio part"
+                },
+                "it": {
+                    "name": "bank position csv portfolio part"
+                },
+                "fr": {
+                    "name": "bank position csv portfolio part"
+                },
+                "es": {
+                    "name": "bank position csv portfolio part"
+                },
+                "zh": {
+                    "name": "bank position csv portfolio part"
+                },
+                "ar": {
+                    "name": "bank position csv portfolio part"
+                }
+            }
         },
         {
             "from": "UHR",
@@ -691,12 +1335,58 @@
             "description": "The Swatch Group AG",
             "from": "UHR",
             "verb": "has a",
-            "to": "calculator hint"
+            "to": "calculator hint",
+            "translations": {
+                "de": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "it": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "fr": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "es": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "zh": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "ar": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                }
+            }
         },
         {
             "from": "UHR",
             "verb": "is part of",
-            "to": "example portfolio split"
+            "to": "example portfolio split",
+            "translations": {
+                "de": {
+                    "name": "bank position csv portfolio part"
+                },
+                "it": {
+                    "name": "bank position csv portfolio part"
+                },
+                "fr": {
+                    "name": "bank position csv portfolio part"
+                },
+                "es": {
+                    "name": "bank position csv portfolio part"
+                },
+                "zh": {
+                    "name": "bank position csv portfolio part"
+                },
+                "ar": {
+                    "name": "bank position csv portfolio part"
+                }
+            }
         },
         {
             "from": "CFR",
@@ -708,12 +1398,58 @@
             "description": "Compagnie Financière Richemont SA",
             "from": "CFR",
             "verb": "has a",
-            "to": "calculator hint"
+            "to": "calculator hint",
+            "translations": {
+                "de": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "it": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "fr": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "es": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "zh": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "ar": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                }
+            }
         },
         {
             "from": "CFR",
             "verb": "is part of",
-            "to": "example portfolio split"
+            "to": "example portfolio split",
+            "translations": {
+                "de": {
+                    "name": "bank position csv portfolio part"
+                },
+                "it": {
+                    "name": "bank position csv portfolio part"
+                },
+                "fr": {
+                    "name": "bank position csv portfolio part"
+                },
+                "es": {
+                    "name": "bank position csv portfolio part"
+                },
+                "zh": {
+                    "name": "bank position csv portfolio part"
+                },
+                "ar": {
+                    "name": "bank position csv portfolio part"
+                }
+            }
         },
         {
             "from": "SREN",
@@ -725,12 +1461,58 @@
             "description": "Swiss Re AG",
             "from": "SREN",
             "verb": "has a",
-            "to": "calculator hint"
+            "to": "calculator hint",
+            "translations": {
+                "de": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "it": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "fr": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "es": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "zh": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "ar": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                }
+            }
         },
         {
             "from": "SREN",
             "verb": "is part of",
-            "to": "example portfolio split"
+            "to": "example portfolio split",
+            "translations": {
+                "de": {
+                    "name": "bank position csv portfolio part"
+                },
+                "it": {
+                    "name": "bank position csv portfolio part"
+                },
+                "fr": {
+                    "name": "bank position csv portfolio part"
+                },
+                "es": {
+                    "name": "bank position csv portfolio part"
+                },
+                "zh": {
+                    "name": "bank position csv portfolio part"
+                },
+                "ar": {
+                    "name": "bank position csv portfolio part"
+                }
+            }
         },
         {
             "from": "STMN",
@@ -742,12 +1524,58 @@
             "description": "Straumann Holding AG",
             "from": "STMN",
             "verb": "has a",
-            "to": "calculator hint"
+            "to": "calculator hint",
+            "translations": {
+                "de": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "it": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "fr": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "es": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "zh": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "ar": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                }
+            }
         },
         {
             "from": "STMN",
             "verb": "is part of",
-            "to": "example portfolio split"
+            "to": "example portfolio split",
+            "translations": {
+                "de": {
+                    "name": "bank position csv portfolio part"
+                },
+                "it": {
+                    "name": "bank position csv portfolio part"
+                },
+                "fr": {
+                    "name": "bank position csv portfolio part"
+                },
+                "es": {
+                    "name": "bank position csv portfolio part"
+                },
+                "zh": {
+                    "name": "bank position csv portfolio part"
+                },
+                "ar": {
+                    "name": "bank position csv portfolio part"
+                }
+            }
         },
         {
             "from": "LOGN",
@@ -759,12 +1587,58 @@
             "description": "Logitech International SA",
             "from": "LOGN",
             "verb": "has a",
-            "to": "calculator hint"
+            "to": "calculator hint",
+            "translations": {
+                "de": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "it": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "fr": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "es": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "zh": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "ar": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                }
+            }
         },
         {
             "from": "LOGN",
             "verb": "is part of",
-            "to": "example portfolio split"
+            "to": "example portfolio split",
+            "translations": {
+                "de": {
+                    "name": "bank position csv portfolio part"
+                },
+                "it": {
+                    "name": "bank position csv portfolio part"
+                },
+                "fr": {
+                    "name": "bank position csv portfolio part"
+                },
+                "es": {
+                    "name": "bank position csv portfolio part"
+                },
+                "zh": {
+                    "name": "bank position csv portfolio part"
+                },
+                "ar": {
+                    "name": "bank position csv portfolio part"
+                }
+            }
         },
         {
             "from": "NOVN",
@@ -776,12 +1650,58 @@
             "description": "Novartis AG",
             "from": "NOVN",
             "verb": "has a",
-            "to": "calculator hint"
+            "to": "calculator hint",
+            "translations": {
+                "de": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "it": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "fr": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "es": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "zh": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "ar": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                }
+            }
         },
         {
             "from": "NOVN",
             "verb": "is part of",
-            "to": "example portfolio split"
+            "to": "example portfolio split",
+            "translations": {
+                "de": {
+                    "name": "bank position csv portfolio part"
+                },
+                "it": {
+                    "name": "bank position csv portfolio part"
+                },
+                "fr": {
+                    "name": "bank position csv portfolio part"
+                },
+                "es": {
+                    "name": "bank position csv portfolio part"
+                },
+                "zh": {
+                    "name": "bank position csv portfolio part"
+                },
+                "ar": {
+                    "name": "bank position csv portfolio part"
+                }
+            }
         },
         {
             "from": "SGSN",
@@ -793,12 +1713,58 @@
             "description": "SGS SA",
             "from": "SGSN",
             "verb": "has a",
-            "to": "calculator hint"
+            "to": "calculator hint",
+            "translations": {
+                "de": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "it": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "fr": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "es": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "zh": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "ar": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                }
+            }
         },
         {
             "from": "SGSN",
             "verb": "is part of",
-            "to": "example portfolio split"
+            "to": "example portfolio split",
+            "translations": {
+                "de": {
+                    "name": "bank position csv portfolio part"
+                },
+                "it": {
+                    "name": "bank position csv portfolio part"
+                },
+                "fr": {
+                    "name": "bank position csv portfolio part"
+                },
+                "es": {
+                    "name": "bank position csv portfolio part"
+                },
+                "zh": {
+                    "name": "bank position csv portfolio part"
+                },
+                "ar": {
+                    "name": "bank position csv portfolio part"
+                }
+            }
         },
         {
             "from": "HOLN",
@@ -810,12 +1776,58 @@
             "description": "Holcim AG",
             "from": "HOLN",
             "verb": "has a",
-            "to": "calculator hint"
+            "to": "calculator hint",
+            "translations": {
+                "de": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "it": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "fr": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "es": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "zh": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "ar": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                }
+            }
         },
         {
             "from": "HOLN",
             "verb": "is part of",
-            "to": "example portfolio split"
+            "to": "example portfolio split",
+            "translations": {
+                "de": {
+                    "name": "bank position csv portfolio part"
+                },
+                "it": {
+                    "name": "bank position csv portfolio part"
+                },
+                "fr": {
+                    "name": "bank position csv portfolio part"
+                },
+                "es": {
+                    "name": "bank position csv portfolio part"
+                },
+                "zh": {
+                    "name": "bank position csv portfolio part"
+                },
+                "ar": {
+                    "name": "bank position csv portfolio part"
+                }
+            }
         },
         {
             "from": "NESN",
@@ -827,12 +1839,58 @@
             "description": "Nestlé S.A.",
             "from": "NESN",
             "verb": "has a",
-            "to": "calculator hint"
+            "to": "calculator hint",
+            "translations": {
+                "de": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "it": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "fr": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "es": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "zh": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "ar": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                }
+            }
         },
         {
             "from": "NESN",
             "verb": "is part of",
-            "to": "example portfolio split"
+            "to": "example portfolio split",
+            "translations": {
+                "de": {
+                    "name": "bank position csv portfolio part"
+                },
+                "it": {
+                    "name": "bank position csv portfolio part"
+                },
+                "fr": {
+                    "name": "bank position csv portfolio part"
+                },
+                "es": {
+                    "name": "bank position csv portfolio part"
+                },
+                "zh": {
+                    "name": "bank position csv portfolio part"
+                },
+                "ar": {
+                    "name": "bank position csv portfolio part"
+                }
+            }
         },
         {
             "from": "ALC",
@@ -844,12 +1902,58 @@
             "description": "Alcon AG",
             "from": "ALC",
             "verb": "has a",
-            "to": "calculator hint"
+            "to": "calculator hint",
+            "translations": {
+                "de": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "it": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "fr": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "es": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "zh": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "ar": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                }
+            }
         },
         {
             "from": "ALC",
             "verb": "is part of",
-            "to": "example portfolio split"
+            "to": "example portfolio split",
+            "translations": {
+                "de": {
+                    "name": "bank position csv portfolio part"
+                },
+                "it": {
+                    "name": "bank position csv portfolio part"
+                },
+                "fr": {
+                    "name": "bank position csv portfolio part"
+                },
+                "es": {
+                    "name": "bank position csv portfolio part"
+                },
+                "zh": {
+                    "name": "bank position csv portfolio part"
+                },
+                "ar": {
+                    "name": "bank position csv portfolio part"
+                }
+            }
         },
         {
             "from": "BAER",
@@ -861,12 +1965,58 @@
             "description": "Julius Bär Group AG",
             "from": "BAER",
             "verb": "has a",
-            "to": "calculator hint"
+            "to": "calculator hint",
+            "translations": {
+                "de": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "it": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "fr": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "es": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "zh": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "ar": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                }
+            }
         },
         {
             "from": "BAER",
             "verb": "is part of",
-            "to": "example portfolio split"
+            "to": "example portfolio split",
+            "translations": {
+                "de": {
+                    "name": "bank position csv portfolio part"
+                },
+                "it": {
+                    "name": "bank position csv portfolio part"
+                },
+                "fr": {
+                    "name": "bank position csv portfolio part"
+                },
+                "es": {
+                    "name": "bank position csv portfolio part"
+                },
+                "zh": {
+                    "name": "bank position csv portfolio part"
+                },
+                "ar": {
+                    "name": "bank position csv portfolio part"
+                }
+            }
         },
         {
             "from": "BANB",
@@ -878,12 +2028,58 @@
             "description": "Bachem Holding AG",
             "from": "BANB",
             "verb": "has a",
-            "to": "calculator hint"
+            "to": "calculator hint",
+            "translations": {
+                "de": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "it": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "fr": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "es": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "zh": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "ar": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                }
+            }
         },
         {
             "from": "BANB",
             "verb": "is part of",
-            "to": "example portfolio split"
+            "to": "example portfolio split",
+            "translations": {
+                "de": {
+                    "name": "bank position csv portfolio part"
+                },
+                "it": {
+                    "name": "bank position csv portfolio part"
+                },
+                "fr": {
+                    "name": "bank position csv portfolio part"
+                },
+                "es": {
+                    "name": "bank position csv portfolio part"
+                },
+                "zh": {
+                    "name": "bank position csv portfolio part"
+                },
+                "ar": {
+                    "name": "bank position csv portfolio part"
+                }
+            }
         },
         {
             "from": "ABBN",
@@ -895,12 +2091,58 @@
             "description": "ABB Ltd",
             "from": "ABBN",
             "verb": "has a",
-            "to": "calculator hint"
+            "to": "calculator hint",
+            "translations": {
+                "de": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "it": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "fr": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "es": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "zh": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "ar": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                }
+            }
         },
         {
             "from": "ABBN",
             "verb": "is part of",
-            "to": "example portfolio split"
+            "to": "example portfolio split",
+            "translations": {
+                "de": {
+                    "name": "bank position csv portfolio part"
+                },
+                "it": {
+                    "name": "bank position csv portfolio part"
+                },
+                "fr": {
+                    "name": "bank position csv portfolio part"
+                },
+                "es": {
+                    "name": "bank position csv portfolio part"
+                },
+                "zh": {
+                    "name": "bank position csv portfolio part"
+                },
+                "ar": {
+                    "name": "bank position csv portfolio part"
+                }
+            }
         },
         {
             "from": "SDZ",
@@ -912,12 +2154,58 @@
             "description": "Sandoz Group AG",
             "from": "SDZ",
             "verb": "has a",
-            "to": "calculator hint"
+            "to": "calculator hint",
+            "translations": {
+                "de": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "it": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "fr": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "es": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "zh": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "ar": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                }
+            }
         },
         {
             "from": "SDZ",
             "verb": "is part of",
-            "to": "example portfolio split"
+            "to": "example portfolio split",
+            "translations": {
+                "de": {
+                    "name": "bank position csv portfolio part"
+                },
+                "it": {
+                    "name": "bank position csv portfolio part"
+                },
+                "fr": {
+                    "name": "bank position csv portfolio part"
+                },
+                "es": {
+                    "name": "bank position csv portfolio part"
+                },
+                "zh": {
+                    "name": "bank position csv portfolio part"
+                },
+                "ar": {
+                    "name": "bank position csv portfolio part"
+                }
+            }
         },
         {
             "from": "ADEN",
@@ -929,12 +2217,58 @@
             "description": "Adecco Group AG",
             "from": "ADEN",
             "verb": "has a",
-            "to": "calculator hint"
+            "to": "calculator hint",
+            "translations": {
+                "de": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "it": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "fr": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "es": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "zh": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "ar": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                }
+            }
         },
         {
             "from": "ADEN",
             "verb": "is part of",
-            "to": "example portfolio split"
+            "to": "example portfolio split",
+            "translations": {
+                "de": {
+                    "name": "bank position csv portfolio part"
+                },
+                "it": {
+                    "name": "bank position csv portfolio part"
+                },
+                "fr": {
+                    "name": "bank position csv portfolio part"
+                },
+                "es": {
+                    "name": "bank position csv portfolio part"
+                },
+                "zh": {
+                    "name": "bank position csv portfolio part"
+                },
+                "ar": {
+                    "name": "bank position csv portfolio part"
+                }
+            }
         },
         {
             "from": "UBSG",
@@ -946,12 +2280,58 @@
             "description": "UBS Group AG",
             "from": "UBSG",
             "verb": "has a",
-            "to": "calculator hint"
+            "to": "calculator hint",
+            "translations": {
+                "de": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "it": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "fr": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "es": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "zh": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "ar": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                }
+            }
         },
         {
             "from": "UBSG",
             "verb": "is part of",
-            "to": "example portfolio split"
+            "to": "example portfolio split",
+            "translations": {
+                "de": {
+                    "name": "bank position csv portfolio part"
+                },
+                "it": {
+                    "name": "bank position csv portfolio part"
+                },
+                "fr": {
+                    "name": "bank position csv portfolio part"
+                },
+                "es": {
+                    "name": "bank position csv portfolio part"
+                },
+                "zh": {
+                    "name": "bank position csv portfolio part"
+                },
+                "ar": {
+                    "name": "bank position csv portfolio part"
+                }
+            }
         },
         {
             "from": "ConfedBond30",
@@ -963,12 +2343,58 @@
             "description": "Swiss Confederation 1.25% 2030",
             "from": "ConfedBond30",
             "verb": "has a",
-            "to": "calculator hint"
+            "to": "calculator hint",
+            "translations": {
+                "de": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "it": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "fr": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "es": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "zh": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "ar": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                }
+            }
         },
         {
             "from": "ConfedBond30",
             "verb": "is part of",
-            "to": "example portfolio split"
+            "to": "example portfolio split",
+            "translations": {
+                "de": {
+                    "name": "bank position csv portfolio part"
+                },
+                "it": {
+                    "name": "bank position csv portfolio part"
+                },
+                "fr": {
+                    "name": "bank position csv portfolio part"
+                },
+                "es": {
+                    "name": "bank position csv portfolio part"
+                },
+                "zh": {
+                    "name": "bank position csv portfolio part"
+                },
+                "ar": {
+                    "name": "bank position csv portfolio part"
+                }
+            }
         },
         {
             "from": "NestleBond27",
@@ -980,12 +2406,58 @@
             "description": "Nestlé Holdings 0.875% 2027",
             "from": "NestleBond27",
             "verb": "has a",
-            "to": "calculator hint"
+            "to": "calculator hint",
+            "translations": {
+                "de": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "it": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "fr": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "es": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "zh": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "ar": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                }
+            }
         },
         {
             "from": "NestleBond27",
             "verb": "is part of",
-            "to": "example portfolio split"
+            "to": "example portfolio split",
+            "translations": {
+                "de": {
+                    "name": "bank position csv portfolio part"
+                },
+                "it": {
+                    "name": "bank position csv portfolio part"
+                },
+                "fr": {
+                    "name": "bank position csv portfolio part"
+                },
+                "es": {
+                    "name": "bank position csv portfolio part"
+                },
+                "zh": {
+                    "name": "bank position csv portfolio part"
+                },
+                "ar": {
+                    "name": "bank position csv portfolio part"
+                }
+            }
         },
         {
             "from": "RocheBond28",
@@ -997,12 +2469,58 @@
             "description": "Roche Holdings 1.0% 2028",
             "from": "RocheBond28",
             "verb": "has a",
-            "to": "calculator hint"
+            "to": "calculator hint",
+            "translations": {
+                "de": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "it": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "fr": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "es": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "zh": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "ar": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                }
+            }
         },
         {
             "from": "RocheBond28",
             "verb": "is part of",
-            "to": "example portfolio split"
+            "to": "example portfolio split",
+            "translations": {
+                "de": {
+                    "name": "bank position csv portfolio part"
+                },
+                "it": {
+                    "name": "bank position csv portfolio part"
+                },
+                "fr": {
+                    "name": "bank position csv portfolio part"
+                },
+                "es": {
+                    "name": "bank position csv portfolio part"
+                },
+                "zh": {
+                    "name": "bank position csv portfolio part"
+                },
+                "ar": {
+                    "name": "bank position csv portfolio part"
+                }
+            }
         },
         {
             "from": "BundDE30",
@@ -1014,12 +2532,58 @@
             "description": "Bund 0% 2030",
             "from": "BundDE30",
             "verb": "has a",
-            "to": "calculator hint"
+            "to": "calculator hint",
+            "translations": {
+                "de": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "it": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "fr": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "es": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "zh": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "ar": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                }
+            }
         },
         {
             "from": "BundDE30",
             "verb": "is part of",
-            "to": "example portfolio split"
+            "to": "example portfolio split",
+            "translations": {
+                "de": {
+                    "name": "bank position csv portfolio part"
+                },
+                "it": {
+                    "name": "bank position csv portfolio part"
+                },
+                "fr": {
+                    "name": "bank position csv portfolio part"
+                },
+                "es": {
+                    "name": "bank position csv portfolio part"
+                },
+                "zh": {
+                    "name": "bank position csv portfolio part"
+                },
+                "ar": {
+                    "name": "bank position csv portfolio part"
+                }
+            }
         },
         {
             "from": "TreasuryUS27",
@@ -1031,12 +2595,58 @@
             "description": "US Treasury 2.5% 2027",
             "from": "TreasuryUS27",
             "verb": "has a",
-            "to": "calculator hint"
+            "to": "calculator hint",
+            "translations": {
+                "de": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "it": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "fr": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "es": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "zh": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "ar": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                }
+            }
         },
         {
             "from": "TreasuryUS27",
             "verb": "is part of",
-            "to": "example portfolio split"
+            "to": "example portfolio split",
+            "translations": {
+                "de": {
+                    "name": "bank position csv portfolio part"
+                },
+                "it": {
+                    "name": "bank position csv portfolio part"
+                },
+                "fr": {
+                    "name": "bank position csv portfolio part"
+                },
+                "es": {
+                    "name": "bank position csv portfolio part"
+                },
+                "zh": {
+                    "name": "bank position csv portfolio part"
+                },
+                "ar": {
+                    "name": "bank position csv portfolio part"
+                }
+            }
         },
         {
             "from": "GBP cash",
@@ -1048,12 +2658,58 @@
             "description": "Cash GBP",
             "from": "GBP cash",
             "verb": "has a",
-            "to": "calculator hint"
+            "to": "calculator hint",
+            "translations": {
+                "de": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "it": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "fr": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "es": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "zh": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "ar": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                }
+            }
         },
         {
             "from": "GBP cash",
             "verb": "is part of",
-            "to": "example portfolio split"
+            "to": "example portfolio split",
+            "translations": {
+                "de": {
+                    "name": "bank position csv portfolio part"
+                },
+                "it": {
+                    "name": "bank position csv portfolio part"
+                },
+                "fr": {
+                    "name": "bank position csv portfolio part"
+                },
+                "es": {
+                    "name": "bank position csv portfolio part"
+                },
+                "zh": {
+                    "name": "bank position csv portfolio part"
+                },
+                "ar": {
+                    "name": "bank position csv portfolio part"
+                }
+            }
         },
         {
             "from": "CHF cash",
@@ -1065,12 +2721,58 @@
             "description": "Cash CHF",
             "from": "CHF cash",
             "verb": "has a",
-            "to": "calculator hint"
+            "to": "calculator hint",
+            "translations": {
+                "de": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "it": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "fr": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "es": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "zh": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "ar": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                }
+            }
         },
         {
             "from": "CHF cash",
             "verb": "is part of",
-            "to": "example portfolio split"
+            "to": "example portfolio split",
+            "translations": {
+                "de": {
+                    "name": "bank position csv portfolio part"
+                },
+                "it": {
+                    "name": "bank position csv portfolio part"
+                },
+                "fr": {
+                    "name": "bank position csv portfolio part"
+                },
+                "es": {
+                    "name": "bank position csv portfolio part"
+                },
+                "zh": {
+                    "name": "bank position csv portfolio part"
+                },
+                "ar": {
+                    "name": "bank position csv portfolio part"
+                }
+            }
         },
         {
             "from": "EUR cash",
@@ -1082,12 +2784,58 @@
             "description": "Cash EUR",
             "from": "EUR cash",
             "verb": "has a",
-            "to": "calculator hint"
+            "to": "calculator hint",
+            "translations": {
+                "de": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "it": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "fr": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "es": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "zh": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "ar": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                }
+            }
         },
         {
             "from": "EUR cash",
             "verb": "is part of",
-            "to": "example portfolio split"
+            "to": "example portfolio split",
+            "translations": {
+                "de": {
+                    "name": "bank position csv portfolio part"
+                },
+                "it": {
+                    "name": "bank position csv portfolio part"
+                },
+                "fr": {
+                    "name": "bank position csv portfolio part"
+                },
+                "es": {
+                    "name": "bank position csv portfolio part"
+                },
+                "zh": {
+                    "name": "bank position csv portfolio part"
+                },
+                "ar": {
+                    "name": "bank position csv portfolio part"
+                }
+            }
         },
         {
             "from": "USD cash",
@@ -1099,12 +2847,58 @@
             "description": "Cash USD",
             "from": "USD cash",
             "verb": "has a",
-            "to": "calculator hint"
+            "to": "calculator hint",
+            "translations": {
+                "de": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "it": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "fr": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "es": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "zh": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "ar": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                }
+            }
         },
         {
             "from": "USD cash",
             "verb": "is part of",
-            "to": "example portfolio split"
+            "to": "example portfolio split",
+            "translations": {
+                "de": {
+                    "name": "bank position csv portfolio part"
+                },
+                "it": {
+                    "name": "bank position csv portfolio part"
+                },
+                "fr": {
+                    "name": "bank position csv portfolio part"
+                },
+                "es": {
+                    "name": "bank position csv portfolio part"
+                },
+                "zh": {
+                    "name": "bank position csv portfolio part"
+                },
+                "ar": {
+                    "name": "bank position csv portfolio part"
+                }
+            }
         },
         {
             "from": "DKK cash",
@@ -1116,12 +2910,58 @@
             "description": "Cash DKK",
             "from": "DKK cash",
             "verb": "has a",
-            "to": "calculator hint"
+            "to": "calculator hint",
+            "translations": {
+                "de": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "it": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "fr": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "es": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "zh": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "ar": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                }
+            }
         },
         {
             "from": "DKK cash",
             "verb": "is part of",
-            "to": "example portfolio split"
+            "to": "example portfolio split",
+            "translations": {
+                "de": {
+                    "name": "bank position csv portfolio part"
+                },
+                "it": {
+                    "name": "bank position csv portfolio part"
+                },
+                "fr": {
+                    "name": "bank position csv portfolio part"
+                },
+                "es": {
+                    "name": "bank position csv portfolio part"
+                },
+                "zh": {
+                    "name": "bank position csv portfolio part"
+                },
+                "ar": {
+                    "name": "bank position csv portfolio part"
+                }
+            }
         },
         {
             "from": "SEK cash",
@@ -1133,12 +2973,58 @@
             "description": "Cash SEK",
             "from": "SEK cash",
             "verb": "has a",
-            "to": "calculator hint"
+            "to": "calculator hint",
+            "translations": {
+                "de": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "it": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "fr": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "es": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "zh": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "ar": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                }
+            }
         },
         {
             "from": "SEK cash",
             "verb": "is part of",
-            "to": "example portfolio split"
+            "to": "example portfolio split",
+            "translations": {
+                "de": {
+                    "name": "bank position csv portfolio part"
+                },
+                "it": {
+                    "name": "bank position csv portfolio part"
+                },
+                "fr": {
+                    "name": "bank position csv portfolio part"
+                },
+                "es": {
+                    "name": "bank position csv portfolio part"
+                },
+                "zh": {
+                    "name": "bank position csv portfolio part"
+                },
+                "ar": {
+                    "name": "bank position csv portfolio part"
+                }
+            }
         },
         {
             "from": "JPY cash",
@@ -1150,12 +3036,58 @@
             "description": "Cash JPY",
             "from": "JPY cash",
             "verb": "has a",
-            "to": "calculator hint"
+            "to": "calculator hint",
+            "translations": {
+                "de": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "it": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "fr": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "es": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "zh": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                },
+                "ar": {
+                    "name": "bank position csv instrument hint",
+                    "description": "{Instrument Name}"
+                }
+            }
         },
         {
             "from": "JPY cash",
             "verb": "is part of",
-            "to": "example portfolio split"
+            "to": "example portfolio split",
+            "translations": {
+                "de": {
+                    "name": "bank position csv portfolio part"
+                },
+                "it": {
+                    "name": "bank position csv portfolio part"
+                },
+                "fr": {
+                    "name": "bank position csv portfolio part"
+                },
+                "es": {
+                    "name": "bank position csv portfolio part"
+                },
+                "zh": {
+                    "name": "bank position csv portfolio part"
+                },
+                "ar": {
+                    "name": "bank position csv portfolio part"
+                }
+            }
         }
     ],
     "sources": [

@@ -43,7 +43,33 @@
           "name": "Misinformation",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Fehlinformation",
+          "description": "falsche oder ungenaue Informationen, die unabhängig von einer Täuschungsabsicht verbreitet werden."
+        },
+        "it": {
+          "name": "misinformazione",
+          "description": "informazioni false o inesatte diffuse indipendentemente dall'intenzione di ingannare."
+        },
+        "fr": {
+          "name": "mésinformation",
+          "description": "des informations fausses ou inexactes diffusées indépendamment de toute intention de tromper."
+        },
+        "es": {
+          "name": "información errónea",
+          "description": "información falsa o inexacta que se difunde independientemente de la intención de engañar."
+        },
+        "zh": {
+          "name": "错误信息",
+          "description": "无论是否有欺骗意图而传播的虚假或不准确的信息。"
+        },
+        "ar": {
+          "name": "معلومات خاطئة",
+          "description": "معلومات خاطئة أو غير دقيقة تُنشر بغض النظر عن وجود نية للخداع."
+        }
+      }
     },
     {
       "name": "agnotology",
@@ -53,7 +79,33 @@
           "name": "Agnotology",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Agnotologie",
+          "description": "die Erforschung kulturell herbeigeführter Unwissenheit oder Zweifel, insbesondere durch die Veröffentlichung ungenauer oder irreführender Daten."
+        },
+        "it": {
+          "name": "agnotologia",
+          "description": "lo studio dell'ignoranza o del dubbio indotti culturalmente, in particolare attraverso la pubblicazione di dati inesatti o fuorvianti."
+        },
+        "fr": {
+          "name": "agnotologie",
+          "description": "l'étude de l'ignorance ou du doute induits culturellement, en particulier par la publication de données inexactes ou trompeuses."
+        },
+        "es": {
+          "name": "agnotología",
+          "description": "el estudio de la ignorancia o la duda inducidas culturalmente, en particular mediante la publicación de datos inexactos o engañosos."
+        },
+        "zh": {
+          "name": "无知学",
+          "description": "研究由文化引发的无知或怀疑的学科，特别是通过发布不准确或误导性数据而引发的无知或怀疑。"
+        },
+        "ar": {
+          "name": "علم الجهل",
+          "description": "دراسة الجهل أو الشك المستحث ثقافيًا، ولا سيما من خلال نشر بيانات غير دقيقة أو مضللة."
+        }
+      }
     },
     {
       "name": "internet",
@@ -72,7 +124,33 @@
           "name": "Political_polarization",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Polarisierung",
+          "description": "die Spaltung der öffentlichen Meinung in zwei scharf gegensätzliche und einander gegenüberstehende Gruppen."
+        },
+        "it": {
+          "name": "polarizzazione",
+          "description": "la divisione dell'opinione pubblica in due gruppi nettamente contrastanti e contrapposti."
+        },
+        "fr": {
+          "name": "polarisation politique",
+          "description": "la division de l'opinion publique en deux groupes fortement contrastés et opposés."
+        },
+        "es": {
+          "name": "polarización",
+          "description": "la división de la opinión pública en dos grupos marcadamente contrastantes y opuestos."
+        },
+        "zh": {
+          "name": "两极分化",
+          "description": "公众舆论分裂为两个截然不同、相互对立的群体。"
+        },
+        "ar": {
+          "name": "استقطاب",
+          "description": "انقسام الرأي العام إلى مجموعتين متباينتين بشدة ومتعارضتين."
+        }
+      }
     },
     {
       "name": "ignorance",
@@ -82,7 +160,33 @@
           "name": "Ignorance",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Unwissenheit",
+          "description": "ein Mangel an Wissen, Verständnis oder Informationen über etwas."
+        },
+        "it": {
+          "name": "ignoranza",
+          "description": "una mancanza di conoscenza, comprensione o informazioni su qualcosa."
+        },
+        "fr": {
+          "name": "ignorance",
+          "description": "un manque de connaissances, de compréhension ou d'informations sur quelque chose."
+        },
+        "es": {
+          "name": "ignorancia",
+          "description": "una falta de conocimiento, comprensión o información sobre algo."
+        },
+        "zh": {
+          "name": "无知",
+          "description": "对某事物缺乏知识、理解或信息。"
+        },
+        "ar": {
+          "name": "جهل",
+          "description": "نقص في المعرفة أو الفهم أو المعلومات عن شيء ما."
+        }
+      }
     },
     {
       "name": "virality",
@@ -92,7 +196,33 @@
           "name": "Viral_phenomenon",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Viralität",
+          "description": "die Tendenz einer Information, sich schnell und weit von einem Nutzer zum anderen zu verbreiten."
+        },
+        "it": {
+          "name": "viralità",
+          "description": "la tendenza di un'informazione a circolare rapidamente e ampiamente da un utente all'altro."
+        },
+        "fr": {
+          "name": "viralité",
+          "description": "la tendance d'une information à circuler rapidement et largement d'un utilisateur à l'autre."
+        },
+        "es": {
+          "name": "viralidad",
+          "description": "la tendencia de una información a circular rápida y ampliamente de un usuario a otro."
+        },
+        "zh": {
+          "name": "病毒式传播",
+          "description": "一条信息在用户之间迅速而广泛传播的倾向。"
+        },
+        "ar": {
+          "name": "انتشار فيروسي",
+          "description": "ميل معلومة ما إلى التداول بسرعة وعلى نطاق واسع من مستخدم إلى آخر."
+        }
+      }
     },
     {
       "name": "user",
@@ -102,7 +232,33 @@
           "name": "User_(computing)",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Nutzer",
+          "description": "eine Person, die einen Computer, ein Netzwerk oder einen Onlinedienst nutzt."
+        },
+        "it": {
+          "name": "utente",
+          "description": "una persona che utilizza un computer, una rete o un servizio online."
+        },
+        "fr": {
+          "name": "utilisateur",
+          "description": "une personne qui utilise un ordinateur, un réseau ou un service en ligne."
+        },
+        "es": {
+          "name": "usuario",
+          "description": "una persona que utiliza un ordenador, una red o un servicio en línea."
+        },
+        "zh": {
+          "name": "用户",
+          "description": "使用计算机、网络或在线服务的人。"
+        },
+        "ar": {
+          "name": "مستخدم",
+          "description": "شخص يستخدم حاسوبًا أو شبكة أو خدمة عبر الإنترنت."
+        }
+      }
     },
     {
       "name": "usage",
@@ -130,22 +286,148 @@
       "type": "time"
     },
     {
-      "name": "media"
+      "name": "media",
+      "translations": {
+        "de": {
+          "name": "Medien"
+        },
+        "it": {
+          "name": "media"
+        },
+        "fr": {
+          "name": "médias"
+        },
+        "es": {
+          "name": "medios"
+        },
+        "zh": {
+          "name": "媒体"
+        },
+        "ar": {
+          "name": "وسائل الإعلام"
+        }
+      }
     },
     {
-      "name": "social"
+      "name": "social",
+      "translations": {
+        "de": {
+          "name": "sozial",
+          "description": "auf die Interaktion mit anderen Menschen bezogen, im Gegensatz zur Interaktion mit Maschinen oder nichtmenschlichen Quellen"
+        },
+        "it": {
+          "name": "sociale",
+          "description": "relativo all'interazione con altre persone, in contrapposizione all'interazione con macchine o fonti non umane"
+        },
+        "fr": {
+          "name": "social",
+          "description": "relatif à l'interaction avec d'autres personnes, par opposition à l'interaction avec des machines ou des sources non humaines"
+        },
+        "es": {
+          "name": "social",
+          "description": "relativo a la interacción con otras personas, en contraposición a la interacción con máquinas o fuentes no humanas"
+        },
+        "zh": {
+          "name": "社会",
+          "description": "与他人的互动相关，区别于与机器或非人类来源的互动"
+        },
+        "ar": {
+          "name": "اجتماعي",
+          "description": "متعلق بالتفاعل مع أشخاص آخرين، في مقابل التفاعل مع الآلات أو المصادر غير البشرية"
+        }
+      }
     },
     {
-      "name": "brain"
+      "name": "brain",
+      "translations": {
+        "de": {
+          "name": "Gehirn"
+        },
+        "it": {
+          "name": "cervello"
+        },
+        "fr": {
+          "name": "cerveau"
+        },
+        "es": {
+          "name": "cerebro"
+        },
+        "zh": {
+          "name": "大脑"
+        },
+        "ar": {
+          "name": "دماغ"
+        }
+      }
     },
     {
-      "name": "rot"
+      "name": "rot",
+      "translations": {
+        "de": {
+          "name": "Fäulnis"
+        },
+        "it": {
+          "name": "marciume"
+        },
+        "fr": {
+          "name": "pourriture"
+        },
+        "es": {
+          "name": "podredumbre"
+        },
+        "zh": {
+          "name": "腐烂"
+        },
+        "ar": {
+          "name": "تعفن"
+        }
+      }
     },
     {
-      "name": "false"
+      "name": "false",
+      "translations": {
+        "de": {
+          "name": "unwahr"
+        },
+        "it": {
+          "name": "falso"
+        },
+        "fr": {
+          "name": "mensonger"
+        },
+        "es": {
+          "name": "falso"
+        },
+        "zh": {
+          "name": "虚假"
+        },
+        "ar": {
+          "name": "زائف"
+        }
+      }
     },
     {
-      "name": "news"
+      "name": "news",
+      "translations": {
+        "de": {
+          "name": "Nachrichten"
+        },
+        "it": {
+          "name": "notizie"
+        },
+        "fr": {
+          "name": "nouvelles"
+        },
+        "es": {
+          "name": "noticias"
+        },
+        "zh": {
+          "name": "新闻"
+        },
+        "ar": {
+          "name": "أخبار"
+        }
+      }
     }
   ],
   "triples": [
@@ -168,14 +450,60 @@
       "name": "internet user",
       "from": "user",
       "verb": "of",
-      "to": "internet"
+      "to": "internet",
+      "translations": {
+        "de": {
+          "name": "Internetnutzer"
+        },
+        "it": {
+          "name": "utente di Internet"
+        },
+        "fr": {
+          "name": "internaute"
+        },
+        "es": {
+          "name": "usuario de Internet"
+        },
+        "zh": {
+          "name": "互联网用户"
+        },
+        "ar": {
+          "name": "مستخدم الإنترنت"
+        }
+      }
     },
     {
       "name": "internet share",
       "from": "share",
       "verb": "of",
       "to": "internet",
-      "description": "the share of the world population that uses the internet"
+      "description": "the share of the world population that uses the internet",
+      "translations": {
+        "de": {
+          "name": "Internetanteil",
+          "description": "der Anteil der Weltbevölkerung, der das Internet nutzt"
+        },
+        "it": {
+          "name": "quota di Internet",
+          "description": "la quota della popolazione mondiale che utilizza Internet"
+        },
+        "fr": {
+          "name": "quote-part d'Internet",
+          "description": "la part de la population mondiale qui utilise Internet"
+        },
+        "es": {
+          "name": "cuota de Internet",
+          "description": "la proporción de la población mundial que utiliza Internet"
+        },
+        "zh": {
+          "name": "互联网使用份额",
+          "description": "使用互联网的人口占世界人口的份额"
+        },
+        "ar": {
+          "name": "حصة الإنترنت",
+          "description": "حصة سكان العالم الذين يستخدمون الإنترنت"
+        }
+      }
     },
     {
       "name": "social media",
@@ -188,14 +516,60 @@
           "name": "Social_media",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "soziale Medien",
+          "description": "interaktive Technologien, mit denen Menschen Inhalte erstellen und teilen und über virtuelle Gemeinschaften Netzwerke bilden."
+        },
+        "it": {
+          "name": "social media",
+          "description": "tecnologie interattive che consentono alle persone di creare e condividere contenuti e di formare reti attraverso comunità virtuali."
+        },
+        "fr": {
+          "name": "réseaux sociaux",
+          "description": "des technologies interactives qui permettent de créer et de partager des contenus et de former des réseaux au sein de communautés virtuelles."
+        },
+        "es": {
+          "name": "redes sociales",
+          "description": "tecnologías interactivas que permiten a las personas crear y compartir contenidos y formar redes a través de comunidades virtuales."
+        },
+        "zh": {
+          "name": "社交媒体",
+          "description": "让人们通过虚拟社区创建和分享内容并建立网络的互动技术。"
+        },
+        "ar": {
+          "name": "وسائل التواصل الاجتماعي",
+          "description": "تقنيات تفاعلية تتيح للناس إنشاء المحتوى ومشاركته وتكوين شبكات عبر مجتمعات افتراضية."
+        }
+      }
     },
     {
       "from": "social media",
       "verb": "can cause",
       "to": "disinformation",
       "description": "social media is one of several causes of disinformation, so the weight says how much of the disinformation it explains",
-      "weight": 0.4
+      "weight": 0.4,
+      "translations": {
+        "de": {
+          "description": "soziale Medien sind eine von mehreren Ursachen der Desinformation, daher gibt das Gewicht an, wie viel der Desinformation sie erklären"
+        },
+        "it": {
+          "description": "i social media sono una delle diverse cause della disinformazione, quindi il peso indica quanta parte della disinformazione spiegano"
+        },
+        "fr": {
+          "description": "les réseaux sociaux sont l'une des différentes causes de la désinformation, le poids indique donc quelle part de la désinformation ils expliquent"
+        },
+        "es": {
+          "description": "las redes sociales son una de las varias causas de la desinformación, por lo que el peso indica qué parte de la desinformación explican"
+        },
+        "zh": {
+          "description": "社交媒体是虚假信息的多个成因之一，因此权重表示它能解释多少虚假信息"
+        },
+        "ar": {
+          "description": "وسائل التواصل الاجتماعي هي أحد الأسباب العديدة للتضليل الإعلامي، لذا يبيّن الوزن مقدار ما تفسره من التضليل الإعلامي"
+        }
+      }
     },
     {
       "from": "social media",
@@ -206,14 +580,60 @@
       "name": "social media user",
       "from": "user",
       "verb": "of",
-      "to": "social media"
+      "to": "social media",
+      "translations": {
+        "de": {
+          "name": "Nutzer sozialer Medien"
+        },
+        "it": {
+          "name": "utente dei social media"
+        },
+        "fr": {
+          "name": "utilisateur des réseaux sociaux"
+        },
+        "es": {
+          "name": "usuario de redes sociales"
+        },
+        "zh": {
+          "name": "社交媒体用户"
+        },
+        "ar": {
+          "name": "مستخدم وسائل التواصل الاجتماعي"
+        }
+      }
     },
     {
       "name": "social media share",
       "from": "share",
       "verb": "of",
       "to": "social media",
-      "description": "the share of the world population that uses social media"
+      "description": "the share of the world population that uses social media",
+      "translations": {
+        "de": {
+          "name": "Anteil sozialer Medien",
+          "description": "der Anteil der Weltbevölkerung, der soziale Medien nutzt"
+        },
+        "it": {
+          "name": "quota dei social media",
+          "description": "la quota della popolazione mondiale che utilizza i social media"
+        },
+        "fr": {
+          "name": "quote-part des réseaux sociaux",
+          "description": "la part de la population mondiale qui utilise les réseaux sociaux"
+        },
+        "es": {
+          "name": "cuota de redes sociales",
+          "description": "la proporción de la población mundial que utiliza las redes sociales"
+        },
+        "zh": {
+          "name": "社交媒体份额",
+          "description": "使用社交媒体的人口占世界人口的份额"
+        },
+        "ar": {
+          "name": "حصة وسائل التواصل الاجتماعي",
+          "description": "حصة سكان العالم الذين يستخدمون وسائل التواصل الاجتماعي"
+        }
+      }
     },
     {
       "name": "brain rot",
@@ -226,7 +646,33 @@
           "name": "Brain_rot",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Gehirnfäule",
+          "description": "die vermeintliche Verschlechterung des geistigen Zustands eines Menschen durch den übermäßigen Konsum trivialer oder anspruchsloser Online-Inhalte."
+        },
+        "it": {
+          "name": "marciume cerebrale",
+          "description": "il presunto deterioramento dello stato mentale di una persona dovuto al consumo eccessivo di contenuti online banali o poco impegnativi."
+        },
+        "fr": {
+          "name": "pourriture cérébrale",
+          "description": "la détérioration supposée de l'état mental d'une personne due à la surconsommation de contenus en ligne futiles ou peu stimulants."
+        },
+        "es": {
+          "name": "podredumbre cerebral",
+          "description": "el supuesto deterioro del estado mental de una persona por el consumo excesivo de contenidos en línea triviales o poco exigentes."
+        },
+        "zh": {
+          "name": "脑腐",
+          "description": "因过度消费琐碎或缺乏挑战性的网络内容而被认为导致的个人精神状态退化。"
+        },
+        "ar": {
+          "name": "تعفن الدماغ",
+          "description": "التدهور المفترض في الحالة الذهنية للشخص نتيجة الإفراط في استهلاك محتوى إلكتروني تافه أو غير محفّز."
+        }
+      }
     },
     {
       "name": "false news",
@@ -239,7 +685,33 @@
           "name": "Fake_news",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Falschnachrichten",
+          "description": "falsche oder irreführende Informationen, die als Nachrichten präsentiert werden, oft um einem Ruf zu schaden oder um politischen oder finanziellen Gewinn zu erzielen."
+        },
+        "it": {
+          "name": "notizie false",
+          "description": "informazioni false o fuorvianti presentate come notizie, spesso per danneggiare una reputazione o per un vantaggio politico o economico."
+        },
+        "fr": {
+          "name": "fausses nouvelles",
+          "description": "des informations fausses ou trompeuses présentées comme des nouvelles, souvent pour nuire à une réputation ou à des fins de gain politique ou financier."
+        },
+        "es": {
+          "name": "noticias falsas",
+          "description": "información falsa o engañosa presentada como noticia, a menudo para dañar una reputación o para obtener beneficios políticos o económicos."
+        },
+        "zh": {
+          "name": "虚假新闻",
+          "description": "以新闻形式呈现的虚假或误导性信息，通常旨在损害名誉或谋取政治或经济利益。"
+        },
+        "ar": {
+          "name": "أخبار زائفة",
+          "description": "معلومات زائفة أو مضللة تُقدَّم على أنها أخبار، غالبًا للإضرار بسمعة ما أو لتحقيق مكاسب سياسية أو مالية."
+        }
+      }
     },
     {
       "from": "false news",
@@ -256,17 +728,95 @@
     {
       "name": "DataReportal Digital 2024",
       "description": "DataReportal, We Are Social and Meltwater, Digital 2024 Global Overview Report: about 5.35 billion internet users and 5.04 billion social media user identities against a world population of about 8.08 billion.",
-      "url": "https://datareportal.com/global-digital-overview"
+      "url": "https://datareportal.com/global-digital-overview",
+      "translations": {
+        "de": {
+          "name": "DataReportal Digital 2024",
+          "description": "DataReportal, We Are Social und Meltwater, Digital 2024 Global Overview Report: etwa 5,35 Milliarden Internetnutzer und 5,04 Milliarden Nutzeridentitäten in sozialen Medien bei einer Weltbevölkerung von etwa 8,08 Milliarden."
+        },
+        "it": {
+          "name": "DataReportal Digital 2024",
+          "description": "DataReportal, We Are Social e Meltwater, Digital 2024 Global Overview Report: circa 5,35 miliardi di utenti di Internet e 5,04 miliardi di identità di utenti dei social media su una popolazione mondiale di circa 8,08 miliardi."
+        },
+        "fr": {
+          "name": "DataReportal Digital 2024",
+          "description": "DataReportal, We Are Social et Meltwater, Digital 2024 Global Overview Report : environ 5,35 milliards d'internautes et 5,04 milliards d'identités d'utilisateurs des réseaux sociaux pour une population mondiale d'environ 8,08 milliards."
+        },
+        "es": {
+          "name": "DataReportal Digital 2024",
+          "description": "DataReportal, We Are Social y Meltwater, Digital 2024 Global Overview Report: unos 5,35 mil millones de usuarios de Internet y 5,04 mil millones de identidades de usuarios de redes sociales frente a una población mundial de unos 8,08 mil millones."
+        },
+        "zh": {
+          "name": "DataReportal Digital 2024",
+          "description": "DataReportal、We Are Social和Meltwater，Digital 2024 Global Overview Report：约53.5亿互联网用户和50.4亿社交媒体用户身份，而世界人口约为80.8亿。"
+        },
+        "ar": {
+          "name": "DataReportal Digital 2024",
+          "description": "DataReportal وWe Are Social وMeltwater، تقرير Digital 2024 Global Overview Report: نحو 5.35 مليار مستخدم للإنترنت و5.04 مليار هوية مستخدم لوسائل التواصل الاجتماعي مقابل عدد سكان العالم البالغ نحو 8.08 مليار."
+        }
+      }
     },
     {
       "name": "Vosoughi Roy Aral 2018 Science",
       "description": "Vosoughi S, Roy D, Aral S (2018). The spread of true and false news online. Science 359:1146-1151. False news spread significantly farther, faster and deeper than the truth and was about 70 percent more likely to be retweeted.",
-      "doi": "10.1126/science.aap9559"
+      "doi": "10.1126/science.aap9559",
+      "translations": {
+        "de": {
+          "name": "Vosoughi Roy Aral 2018 Science",
+          "description": "Vosoughi S, Roy D, Aral S (2018). The spread of true and false news online. Science 359:1146-1151. Falschnachrichten verbreiteten sich deutlich weiter, schneller und tiefer als die Wahrheit, und ihre Wahrscheinlichkeit, retweetet zu werden, war um etwa 70 Prozent höher."
+        },
+        "it": {
+          "name": "Vosoughi Roy Aral 2018 Science",
+          "description": "Vosoughi S, Roy D, Aral S (2018). The spread of true and false news online. Science 359:1146-1151. Le notizie false si sono diffuse in modo significativamente più ampio, più rapido e più profondo della verità e avevano circa il 70 per cento di probabilità in più di essere ritwittate."
+        },
+        "fr": {
+          "name": "Vosoughi Roy Aral 2018 Science",
+          "description": "Vosoughi S, Roy D, Aral S (2018). The spread of true and false news online. Science 359:1146-1151. Les fausses nouvelles se sont propagées nettement plus loin, plus vite et plus profondément que la vérité et avaient environ 70 pour cent de chances de plus d'être retweetées."
+        },
+        "es": {
+          "name": "Vosoughi Roy Aral 2018 Science",
+          "description": "Vosoughi S, Roy D, Aral S (2018). The spread of true and false news online. Science 359:1146-1151. Las noticias falsas se difundieron significativamente más lejos, más rápido y más profundamente que la verdad y tenían alrededor de un 70 por ciento más de probabilidades de ser retuiteadas."
+        },
+        "zh": {
+          "name": "Vosoughi Roy Aral 2018 Science",
+          "description": "Vosoughi S, Roy D, Aral S (2018). The spread of true and false news online. Science 359:1146-1151。虚假新闻比真相传播得明显更远、更快、更深，被转推的可能性高出约70%。"
+        },
+        "ar": {
+          "name": "Vosoughi Roy Aral 2018 Science",
+          "description": "Vosoughi S, Roy D, Aral S (2018). The spread of true and false news online. Science 359:1146-1151. انتشرت الأخبار الزائفة أبعد وأسرع وأعمق من الحقيقة بشكل ملحوظ، وكان احتمال إعادة تغريدها أعلى بنحو 70 في المئة."
+        }
+      }
     },
     {
       "name": "Oxford Word of the Year 2024",
       "description": "Oxford University Press (2024). 'Brain rot' named Oxford Word of the Year 2024; its usage rose 230 percent between 2023 and 2024.",
-      "url": "https://corp.oup.com/word-of-the-year/"
+      "url": "https://corp.oup.com/word-of-the-year/",
+      "translations": {
+        "de": {
+          "name": "Oxford Word of the Year 2024",
+          "description": "Oxford University Press (2024). „Gehirnfäule“ wurde zum Oxford Word of the Year 2024 gekürt; seine Verwendung stieg zwischen 2023 und 2024 um 230 Prozent."
+        },
+        "it": {
+          "name": "Oxford Word of the Year 2024",
+          "description": "Oxford University Press (2024). «Marciume cerebrale» è stato nominato Oxford Word of the Year 2024; il suo uso è aumentato del 230 per cento tra il 2023 e il 2024."
+        },
+        "fr": {
+          "name": "Oxford Word of the Year 2024",
+          "description": "Oxford University Press (2024). « Pourriture cérébrale » a été désigné Oxford Word of the Year 2024 ; son usage a augmenté de 230 pour cent entre 2023 et 2024."
+        },
+        "es": {
+          "name": "Oxford Word of the Year 2024",
+          "description": "Oxford University Press (2024). «Podredumbre cerebral» fue nombrada Oxford Word of the Year 2024; su uso aumentó un 230 por ciento entre 2023 y 2024."
+        },
+        "zh": {
+          "name": "Oxford Word of the Year 2024",
+          "description": "牛津大学出版社（2024）。“脑腐”被评为Oxford Word of the Year 2024；其使用频率在2023年至2024年间上升了230%。"
+        },
+        "ar": {
+          "name": "Oxford Word of the Year 2024",
+          "description": "مطبعة جامعة أكسفورد (2024). اختيرت «تعفن الدماغ» لتكون Oxford Word of the Year 2024؛ وارتفع استخدامها بنسبة 230 في المئة بين 2023 و2024."
+        }
+      }
     },
     {
       "name": "UN World Population Prospects 2024",
@@ -331,7 +881,33 @@
       "expression": "\"internet share\" = \"internet user\" / \"population\"",
       "assigned": [
         "world"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Internetanteil (Formel)",
+          "description": "der Anteil der Bevölkerung, der das Internet nutzt, ein Maß dafür, wie viele Menschen durch Online-Informationen und Fehlinformationen erreicht werden können"
+        },
+        "it": {
+          "name": "quota di Internet (formula)",
+          "description": "la quota della popolazione che utilizza Internet, una misura di quante persone possono essere raggiunte dall'informazione e dalla misinformazione online"
+        },
+        "fr": {
+          "name": "quote-part d'Internet (formule)",
+          "description": "la part de la population qui utilise Internet, une mesure du nombre de personnes pouvant être atteintes par l'information et la mésinformation en ligne"
+        },
+        "es": {
+          "name": "cuota de Internet (fórmula)",
+          "description": "la proporción de la población que utiliza Internet, una medida de cuántas personas pueden ser alcanzadas por la información y la información errónea en línea"
+        },
+        "zh": {
+          "name": "互联网使用份额（公式）",
+          "description": "使用互联网的人口份额，用于衡量有多少人可能被网络信息和错误信息触及"
+        },
+        "ar": {
+          "name": "حصة الإنترنت (صيغة)",
+          "description": "حصة السكان الذين يستخدمون الإنترنت، وهي مقياس لعدد الأشخاص الذين يمكن أن تصل إليهم المعلومات والمعلومات الخاطئة عبر الإنترنت"
+        }
+      }
     },
     {
       "name": "social media share (formula)",
@@ -339,7 +915,33 @@
       "expression": "\"social media share\" = \"social media user\" / \"population\"",
       "assigned": [
         "world"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Anteil sozialer Medien (Formel)",
+          "description": "der Anteil der Bevölkerung, der soziale Medien nutzt, der Teil der Öffentlichkeit, der der algorithmischen Verstärkung politischer Botschaften ausgesetzt ist"
+        },
+        "it": {
+          "name": "quota dei social media (formula)",
+          "description": "la quota della popolazione che utilizza i social media, la parte del pubblico esposta all'amplificazione algoritmica dei messaggi politici"
+        },
+        "fr": {
+          "name": "quote-part des réseaux sociaux (formule)",
+          "description": "la part de la population qui utilise les réseaux sociaux, la partie du public exposée à l'amplification algorithmique des messages politiques"
+        },
+        "es": {
+          "name": "cuota de redes sociales (fórmula)",
+          "description": "la proporción de la población que utiliza las redes sociales, la parte del público expuesta a la amplificación algorítmica de los mensajes políticos"
+        },
+        "zh": {
+          "name": "社交媒体份额（公式）",
+          "description": "使用社交媒体的人口份额，即受到政治信息算法放大影响的那部分公众"
+        },
+        "ar": {
+          "name": "حصة وسائل التواصل الاجتماعي (صيغة)",
+          "description": "حصة السكان الذين يستخدمون وسائل التواصل الاجتماعي، وهي الجزء من الجمهور المعرَّض للتضخيم الخوارزمي للرسائل السياسية"
+        }
+      }
     }
   ],
   "calc-validation": [

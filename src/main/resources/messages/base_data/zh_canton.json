@@ -30,7 +30,33 @@
     },
     {
       "name": "municipality",
-      "description": "smallest political administrative unit in Switzerland"
+      "description": "smallest political administrative unit in Switzerland",
+      "translations": {
+        "de": {
+          "name": "Gemeinde",
+          "description": "kleinste politische Verwaltungseinheit der Schweiz"
+        },
+        "it": {
+          "name": "comune",
+          "description": "più piccola unità politico-amministrativa della Svizzera"
+        },
+        "fr": {
+          "name": "commune",
+          "description": "plus petite unité politico-administrative de la Suisse"
+        },
+        "es": {
+          "name": "municipio",
+          "description": "unidad político-administrativa más pequeña de Suiza"
+        },
+        "zh": {
+          "name": "市镇",
+          "description": "瑞士最小的政治行政单位"
+        },
+        "ar": {
+          "name": "بلدية",
+          "description": "أصغر وحدة إدارية سياسية في سويسرا"
+        }
+      }
     },
     {
       "name": "area"
@@ -45,11 +71,63 @@
     },
     {
       "name": "highest",
-      "description": "the greatest in a set of values"
+      "description": "the greatest in a set of values",
+      "translations": {
+        "de": {
+          "name": "höchste",
+          "description": "der größte Wert in einer Menge von Werten"
+        },
+        "it": {
+          "name": "più alto",
+          "description": "il più grande in un insieme di valori"
+        },
+        "fr": {
+          "name": "plus élevé",
+          "description": "le plus grand dans un ensemble de valeurs"
+        },
+        "es": {
+          "name": "más alto",
+          "description": "el mayor de un conjunto de valores"
+        },
+        "zh": {
+          "name": "最高",
+          "description": "一组数值中最大的"
+        },
+        "ar": {
+          "name": "الأعلى",
+          "description": "الأكبر في مجموعة من القيم"
+        }
+      }
     },
     {
       "name": "lowest",
-      "description": "the smallest in a set of values"
+      "description": "the smallest in a set of values",
+      "translations": {
+        "de": {
+          "name": "tiefste",
+          "description": "der kleinste Wert in einer Menge von Werten"
+        },
+        "it": {
+          "name": "più basso",
+          "description": "il più piccolo in un insieme di valori"
+        },
+        "fr": {
+          "name": "plus bas",
+          "description": "le plus petit dans un ensemble de valeurs"
+        },
+        "es": {
+          "name": "más bajo",
+          "description": "el menor de un conjunto de valores"
+        },
+        "zh": {
+          "name": "最低",
+          "description": "一组数值中最小的"
+        },
+        "ar": {
+          "name": "الأدنى",
+          "description": "الأصغر في مجموعة من القيم"
+        }
+      }
     },
     {
       "name": "metre",
@@ -170,7 +248,33 @@
     },
     {
       "name": "debt",
-      "description": "sum of money owed"
+      "description": "sum of money owed",
+      "translations": {
+        "de": {
+          "name": "Schulden",
+          "description": "geschuldeter Geldbetrag"
+        },
+        "it": {
+          "name": "debito",
+          "description": "somma di denaro dovuta"
+        },
+        "fr": {
+          "name": "dette",
+          "description": "somme d'argent due"
+        },
+        "es": {
+          "name": "deuda",
+          "description": "suma de dinero adeudada"
+        },
+        "zh": {
+          "name": "债务",
+          "description": "所欠的款项"
+        },
+        "ar": {
+          "name": "دين",
+          "description": "مبلغ من المال مستحق السداد"
+        }
+      }
     },
     {
       "name": "tax",
@@ -209,7 +313,33 @@
     },
     {
       "name": "railway",
-      "description": "tracked transport system"
+      "description": "tracked transport system",
+      "translations": {
+        "de": {
+          "name": "Bahn",
+          "description": "spurgebundenes Verkehrssystem"
+        },
+        "it": {
+          "name": "rete ferroviaria",
+          "description": "sistema di trasporto su rotaia"
+        },
+        "fr": {
+          "name": "voie ferrée",
+          "description": "système de transport guidé sur rails"
+        },
+        "es": {
+          "name": "vía férrea",
+          "description": "sistema de transporte sobre vías"
+        },
+        "zh": {
+          "name": "铁路线",
+          "description": "轨道交通系统"
+        },
+        "ar": {
+          "name": "سكة حديد",
+          "description": "نظام نقل يسير على قضبان"
+        }
+      }
     },
     {
       "name": "kilometre",
@@ -252,7 +382,33 @@
     },
     {
       "name": "agricultural",
-      "description": "relating to farming"
+      "description": "relating to farming",
+      "translations": {
+        "de": {
+          "name": "landwirtschaftlich",
+          "description": "die Landwirtschaft betreffend"
+        },
+        "it": {
+          "name": "agricolo",
+          "description": "relativo all'agricoltura"
+        },
+        "fr": {
+          "name": "agricole",
+          "description": "relatif à l'agriculture"
+        },
+        "es": {
+          "name": "agrícola",
+          "description": "relativo a la agricultura"
+        },
+        "zh": {
+          "name": "农业的",
+          "description": "与农业有关的"
+        },
+        "ar": {
+          "name": "زراعي",
+          "description": "متعلق بالزراعة"
+        }
+      }
     },
     {
       "name": "water",
@@ -306,7 +462,33 @@
     },
     {
       "name": "councillor",
-      "description": "member of a council"
+      "description": "member of a council",
+      "translations": {
+        "de": {
+          "name": "Ratsmitglied",
+          "description": "Mitglied eines Rates"
+        },
+        "it": {
+          "name": "consigliere",
+          "description": "membro di un consiglio"
+        },
+        "fr": {
+          "name": "conseiller",
+          "description": "membre d'un conseil"
+        },
+        "es": {
+          "name": "consejero",
+          "description": "miembro de un consejo"
+        },
+        "zh": {
+          "name": "议员",
+          "description": "议会的成员"
+        },
+        "ar": {
+          "name": "عضو مجلس",
+          "description": "عضو في مجلس"
+        }
+      }
     },
     {
       "name": "million"
@@ -328,23 +510,153 @@
     },
     {
       "name": "Schnebelhorn",
-      "description": "highest summit of the canton of Zurich, 1292 m"
+      "description": "highest summit of the canton of Zurich, 1292 m",
+      "translations": {
+        "de": {
+          "name": "Schnebelhorn",
+          "description": "höchster Gipfel des Kantons Zürich, 1292 m"
+        },
+        "it": {
+          "name": "Schnebelhorn",
+          "description": "vetta più alta del cantone di Zurigo, 1292 m"
+        },
+        "fr": {
+          "name": "Schnebelhorn",
+          "description": "plus haut sommet du canton de Zurich, 1292 m"
+        },
+        "es": {
+          "name": "Schnebelhorn",
+          "description": "cumbre más alta del cantón de Zúrich, 1292 m"
+        },
+        "zh": {
+          "name": "施内贝尔洪峰",
+          "description": "苏黎世州的最高峰，1292 m"
+        },
+        "ar": {
+          "name": "شنيبلهورن",
+          "description": "أعلى قمة في كانتون زيورخ، 1292 m"
+        }
+      }
     },
     {
       "name": "Rhine Weiach",
-      "description": "lowest point of the canton of Zurich on the river Rhine near Weiach, 332 m"
+      "description": "lowest point of the canton of Zurich on the river Rhine near Weiach, 332 m",
+      "translations": {
+        "de": {
+          "name": "Rhein bei Weiach",
+          "description": "tiefster Punkt des Kantons Zürich am Rhein bei Weiach, 332 m"
+        },
+        "it": {
+          "name": "Reno presso Weiach",
+          "description": "punto più basso del cantone di Zurigo sul fiume Reno presso Weiach, 332 m"
+        },
+        "fr": {
+          "name": "Rhin près de Weiach",
+          "description": "point le plus bas du canton de Zurich sur le Rhin près de Weiach, 332 m"
+        },
+        "es": {
+          "name": "Rin cerca de Weiach",
+          "description": "punto más bajo del cantón de Zúrich en el río Rin cerca de Weiach, 332 m"
+        },
+        "zh": {
+          "name": "魏阿赫附近的莱茵河",
+          "description": "苏黎世州的最低点，位于魏阿赫附近的莱茵河畔，332 m"
+        },
+        "ar": {
+          "name": "الراين قرب فاياخ",
+          "description": "أدنى نقطة في كانتون زيورخ على نهر الراين قرب فاياخ، 332 m"
+        }
+      }
     },
     {
       "name": "Kilchberg",
-      "description": "municipality on Lake Zurich with the lowest tax multiplier"
+      "description": "municipality on Lake Zurich with the lowest tax multiplier",
+      "translations": {
+        "de": {
+          "name": "Kilchberg",
+          "description": "Gemeinde am Zürichsee mit dem tiefsten Steuerfuß"
+        },
+        "it": {
+          "name": "Kilchberg",
+          "description": "comune sul lago di Zurigo con il moltiplicatore d'imposta più basso"
+        },
+        "fr": {
+          "name": "Kilchberg",
+          "description": "commune au bord du lac de Zurich avec le coefficient fiscal le plus bas"
+        },
+        "es": {
+          "name": "Kilchberg",
+          "description": "municipio a orillas del lago de Zúrich con el multiplicador fiscal más bajo"
+        },
+        "zh": {
+          "name": "基尔希贝格",
+          "description": "苏黎世湖畔税率乘数最低的市镇"
+        },
+        "ar": {
+          "name": "كيلشبرغ",
+          "description": "بلدية على بحيرة زيورخ ذات أدنى مضاعف للضريبة"
+        }
+      }
     },
     {
       "name": "Maschwanden",
-      "description": "municipality in the Knonau district with the highest tax multiplier"
+      "description": "municipality in the Knonau district with the highest tax multiplier",
+      "translations": {
+        "de": {
+          "name": "Maschwanden",
+          "description": "Gemeinde im Bezirk Knonau mit dem höchsten Steuerfuß"
+        },
+        "it": {
+          "name": "Maschwanden",
+          "description": "comune del distretto di Knonau con il moltiplicatore d'imposta più alto"
+        },
+        "fr": {
+          "name": "Maschwanden",
+          "description": "commune du district de Knonau avec le coefficient fiscal le plus élevé"
+        },
+        "es": {
+          "name": "Maschwanden",
+          "description": "municipio del distrito de Knonau con el multiplicador fiscal más alto"
+        },
+        "zh": {
+          "name": "马施万登",
+          "description": "克诺瑙区税率乘数最高的市镇"
+        },
+        "ar": {
+          "name": "ماشفاندن",
+          "description": "بلدية في منطقة كنوناو ذات أعلى مضاعف للضريبة"
+        }
+      }
     },
     {
       "name": "Regierungsrat",
-      "description": "the seven-member executive council of the canton of Zurich"
+      "description": "the seven-member executive council of the canton of Zurich",
+      "translations": {
+        "de": {
+          "name": "Regierungsrat",
+          "description": "die siebenköpfige Exekutive des Kantons Zürich"
+        },
+        "it": {
+          "name": "Regierungsrat",
+          "description": "il consiglio esecutivo di sette membri del cantone di Zurigo"
+        },
+        "fr": {
+          "name": "Regierungsrat",
+          "description": "le conseil exécutif de sept membres du canton de Zurich"
+        },
+        "es": {
+          "name": "Regierungsrat",
+          "description": "el consejo ejecutivo de siete miembros del cantón de Zúrich"
+        },
+        "zh": {
+          "name": "苏黎世州政府委员会",
+          "description": "苏黎世州由七名成员组成的行政委员会"
+        },
+        "ar": {
+          "name": "المجلس التنفيذي لكانتون زيورخ",
+          "description": "المجلس التنفيذي لكانتون زيورخ المؤلف من سبعة أعضاء"
+        }
+      }
     },
     {
       "name": "share",
@@ -355,29 +667,159 @@
     },
     {
       "name": "gap",
-      "description": "a measured difference between two quantities"
+      "description": "a measured difference between two quantities",
+      "translations": {
+        "de": {
+          "name": "Lücke",
+          "description": "ein gemessener Unterschied zwischen zwei Größen"
+        },
+        "it": {
+          "name": "divario",
+          "description": "una differenza misurata tra due grandezze"
+        },
+        "fr": {
+          "name": "écart (différence)",
+          "description": "une différence mesurée entre deux grandeurs"
+        },
+        "es": {
+          "name": "brecha",
+          "description": "una diferencia medida entre dos magnitudes"
+        },
+        "zh": {
+          "name": "差距",
+          "description": "两个量之间测得的差异"
+        },
+        "ar": {
+          "name": "فجوة",
+          "description": "فرق مقيس بين كميتين"
+        }
+      }
     },
     {
       "name": "mortality"
     },
     {
       "name": "bed",
-      "description": "a place for one patient in a hospital"
+      "description": "a place for one patient in a hospital",
+      "translations": {
+        "de": {
+          "name": "Bett",
+          "description": "ein Platz für einen Patienten in einem Krankenhaus"
+        },
+        "it": {
+          "name": "posto letto",
+          "description": "un posto per un paziente in un ospedale"
+        },
+        "fr": {
+          "name": "lit",
+          "description": "une place pour un patient dans un hôpital"
+        },
+        "es": {
+          "name": "cama",
+          "description": "una plaza para un paciente en un hospital"
+        },
+        "zh": {
+          "name": "床位",
+          "description": "医院中供一名病人使用的位置"
+        },
+        "ar": {
+          "name": "سرير",
+          "description": "مكان لمريض واحد في مستشفى"
+        }
+      }
     },
     {
       "name": "bicycle"
     },
     {
       "name": "walking",
-      "description": "travelling on foot"
+      "description": "travelling on foot",
+      "translations": {
+        "de": {
+          "name": "Zufußgehen",
+          "description": "Fortbewegung zu Fuß"
+        },
+        "it": {
+          "name": "camminata",
+          "description": "spostarsi a piedi"
+        },
+        "fr": {
+          "name": "marche à pied",
+          "description": "déplacement à pied"
+        },
+        "es": {
+          "name": "caminata",
+          "description": "desplazarse a pie"
+        },
+        "zh": {
+          "name": "步行",
+          "description": "徒步出行"
+        },
+        "ar": {
+          "name": "مشي",
+          "description": "التنقل سيرًا على الأقدام"
+        }
+      }
     },
     {
       "name": "teenager",
-      "description": "a person below the age of 20"
+      "description": "a person below the age of 20",
+      "translations": {
+        "de": {
+          "name": "Jugendlicher",
+          "description": "eine Person unter 20 Jahren"
+        },
+        "it": {
+          "name": "adolescente",
+          "description": "una persona di età inferiore ai 20 anni"
+        },
+        "fr": {
+          "name": "adolescent",
+          "description": "une personne de moins de 20 ans"
+        },
+        "es": {
+          "name": "adolescente",
+          "description": "una persona menor de 20 años"
+        },
+        "zh": {
+          "name": "青少年",
+          "description": "20 岁以下的人"
+        },
+        "ar": {
+          "name": "مراهق",
+          "description": "شخص يقل عمره عن 20 عامًا"
+        }
+      }
     },
     {
       "name": "pensioner",
-      "description": "a person older than 64, the age of the ordinary retirement in Switzerland"
+      "description": "a person older than 64, the age of the ordinary retirement in Switzerland",
+      "translations": {
+        "de": {
+          "name": "Rentner",
+          "description": "eine Person, die älter als 64 Jahre ist, das Alter der ordentlichen Pensionierung in der Schweiz"
+        },
+        "it": {
+          "name": "pensionato",
+          "description": "una persona di età superiore ai 64 anni, l'età del pensionamento ordinario in Svizzera"
+        },
+        "fr": {
+          "name": "retraité",
+          "description": "une personne de plus de 64 ans, l'âge de la retraite ordinaire en Suisse"
+        },
+        "es": {
+          "name": "jubilado",
+          "description": "una persona mayor de 64 años, la edad de jubilación ordinaria en Suiza"
+        },
+        "zh": {
+          "name": "退休人员",
+          "description": "年龄超过 64 岁的人，即瑞士的普通退休年龄"
+        },
+        "ar": {
+          "name": "متقاعد",
+          "description": "شخص يزيد عمره على 64 عامًا، وهو سن التقاعد العادي في سويسرا"
+        }
+      }
     },
     {
       "name": "square"
@@ -477,27 +919,157 @@
     {
       "name": "2023–2027",
       "type": "time",
-      "description": "the period 2023 to 2027"
+      "description": "the period 2023 to 2027",
+      "translations": {
+        "de": {
+          "name": "2023–2027",
+          "description": "der Zeitraum 2023 bis 2027"
+        },
+        "it": {
+          "name": "2023–2027",
+          "description": "il periodo dal 2023 al 2027"
+        },
+        "fr": {
+          "name": "2023–2027",
+          "description": "la période de 2023 à 2027"
+        },
+        "es": {
+          "name": "2023–2027",
+          "description": "el período de 2023 a 2027"
+        },
+        "zh": {
+          "name": "2023–2027",
+          "description": "2023 年至 2027 年期间"
+        },
+        "ar": {
+          "name": "2023–2027",
+          "description": "الفترة من 2023 إلى 2027"
+        }
+      }
     },
     {
       "name": "2024‑12‑31",
       "type": "time",
-      "description": "the date 31 December 2024"
+      "description": "the date 31 December 2024",
+      "translations": {
+        "de": {
+          "name": "2024‑12‑31",
+          "description": "das Datum 31. Dezember 2024"
+        },
+        "it": {
+          "name": "2024‑12‑31",
+          "description": "la data 31 dicembre 2024"
+        },
+        "fr": {
+          "name": "2024‑12‑31",
+          "description": "la date du 31 décembre 2024"
+        },
+        "es": {
+          "name": "2024‑12‑31",
+          "description": "la fecha 31 de diciembre de 2024"
+        },
+        "zh": {
+          "name": "2024‑12‑31",
+          "description": "日期 2024 年 12 月 31 日"
+        },
+        "ar": {
+          "name": "2024‑12‑31",
+          "description": "تاريخ 31 ديسمبر 2024"
+        }
+      }
     },
     {
       "name": "2025‑06",
       "type": "time",
-      "description": "the month June 2025"
+      "description": "the month June 2025",
+      "translations": {
+        "de": {
+          "name": "2025‑06",
+          "description": "der Monat Juni 2025"
+        },
+        "it": {
+          "name": "2025‑06",
+          "description": "il mese di giugno 2025"
+        },
+        "fr": {
+          "name": "2025‑06",
+          "description": "le mois de juin 2025"
+        },
+        "es": {
+          "name": "2025‑06",
+          "description": "el mes de junio de 2025"
+        },
+        "zh": {
+          "name": "2025‑06",
+          "description": "2025 年 6 月"
+        },
+        "ar": {
+          "name": "2025‑06",
+          "description": "شهر يونيو 2025"
+        }
+      }
     },
     {
       "name": "2025‑09‑30",
       "type": "time",
-      "description": "the date 30 September 2025"
+      "description": "the date 30 September 2025",
+      "translations": {
+        "de": {
+          "name": "2025‑09‑30",
+          "description": "das Datum 30. September 2025"
+        },
+        "it": {
+          "name": "2025‑09‑30",
+          "description": "la data 30 settembre 2025"
+        },
+        "fr": {
+          "name": "2025‑09‑30",
+          "description": "la date du 30 septembre 2025"
+        },
+        "es": {
+          "name": "2025‑09‑30",
+          "description": "la fecha 30 de septiembre de 2025"
+        },
+        "zh": {
+          "name": "2025‑09‑30",
+          "description": "日期 2025 年 9 月 30 日"
+        },
+        "ar": {
+          "name": "2025‑09‑30",
+          "description": "تاريخ 30 سبتمبر 2025"
+        }
+      }
     },
     {
       "name": "2026‑01",
       "type": "time",
-      "description": "the month January 2026"
+      "description": "the month January 2026",
+      "translations": {
+        "de": {
+          "name": "2026‑01",
+          "description": "der Monat Januar 2026"
+        },
+        "it": {
+          "name": "2026‑01",
+          "description": "il mese di gennaio 2026"
+        },
+        "fr": {
+          "name": "2026‑01",
+          "description": "le mois de janvier 2026"
+        },
+        "es": {
+          "name": "2026‑01",
+          "description": "el mes de enero de 2026"
+        },
+        "zh": {
+          "name": "2026‑01",
+          "description": "2026 年 1 月"
+        },
+        "ar": {
+          "name": "2026‑01",
+          "description": "شهر يناير 2026"
+        }
+      }
     },
     {
       "name": "franc"
@@ -517,38 +1089,260 @@
     },
     {
       "name": "rented",
-      "description": "qualifier: let to a tenant for a rent"
+      "description": "qualifier: let to a tenant for a rent",
+      "translations": {
+        "de": {
+          "name": "vermietet",
+          "description": "Qualifikator: einem Mieter gegen Miete überlassen"
+        },
+        "it": {
+          "name": "affittato",
+          "description": "qualificatore: concesso a un inquilino dietro pagamento di un affitto"
+        },
+        "fr": {
+          "name": "loué",
+          "description": "qualificatif : donné à un locataire contre un loyer"
+        },
+        "es": {
+          "name": "alquilado",
+          "description": "calificador: cedido a un inquilino a cambio de un alquiler"
+        },
+        "zh": {
+          "name": "出租的",
+          "description": "限定词：以租金出租给租户的"
+        },
+        "ar": {
+          "name": "مؤجر",
+          "description": "مُحدِّد: مؤجَّر لمستأجر مقابل إيجار"
+        }
+      }
     },
     {
       "name": "modal",
-      "description": "qualifier: relating to the mode of transport, e.g. walking, cycling, public or motorised transport"
+      "description": "qualifier: relating to the mode of transport, e.g. walking, cycling, public or motorised transport",
+      "translations": {
+        "de": {
+          "name": "modal",
+          "description": "Qualifikator: das Verkehrsmittel betreffend, z. B. zu Fuß gehen, Radfahren, öffentlicher oder motorisierter Verkehr"
+        },
+        "it": {
+          "name": "modale",
+          "description": "qualificatore: relativo al mezzo di trasporto, ad es. a piedi, in bicicletta, trasporto pubblico o motorizzato"
+        },
+        "fr": {
+          "name": "modal",
+          "description": "qualificatif : relatif au mode de transport, p. ex. la marche, le vélo, les transports publics ou motorisés"
+        },
+        "es": {
+          "name": "modal",
+          "description": "calificador: relativo al modo de transporte, p. ej. a pie, en bicicleta, transporte público o motorizado"
+        },
+        "zh": {
+          "name": "交通方式的",
+          "description": "限定词：与交通方式有关的，例如步行、骑自行车、公共交通或机动交通"
+        },
+        "ar": {
+          "name": "نمطي",
+          "description": "مُحدِّد: متعلق بوسيلة النقل، مثل المشي أو ركوب الدراجات أو النقل العام أو النقل الآلي"
+        }
+      }
     },
     {
       "name": "individual",
-      "description": "qualifier: used by a single person or household"
+      "description": "qualifier: used by a single person or household",
+      "translations": {
+        "de": {
+          "name": "individuell",
+          "description": "Qualifikator: von einer einzelnen Person oder einem Haushalt genutzt"
+        },
+        "it": {
+          "name": "individuale",
+          "description": "qualificatore: utilizzato da una singola persona o economia domestica"
+        },
+        "fr": {
+          "name": "individuel",
+          "description": "qualificatif : utilisé par une seule personne ou un seul ménage"
+        },
+        "es": {
+          "name": "individual",
+          "description": "calificador: utilizado por una sola persona u hogar"
+        },
+        "zh": {
+          "name": "个人",
+          "description": "限定词：由单个人或单个住户使用的"
+        },
+        "ar": {
+          "name": "فردي",
+          "description": "مُحدِّد: يستخدمه شخص واحد أو أسرة معيشية واحدة"
+        }
+      }
     },
     {
       "name": "motorised",
-      "description": "qualifier: driven by an engine"
+      "description": "qualifier: driven by an engine",
+      "translations": {
+        "de": {
+          "name": "motorisiert",
+          "description": "Qualifikator: von einem Motor angetrieben"
+        },
+        "it": {
+          "name": "motorizzato",
+          "description": "qualificatore: azionato da un motore"
+        },
+        "fr": {
+          "name": "motorisé",
+          "description": "qualificatif : mû par un moteur"
+        },
+        "es": {
+          "name": "motorizado",
+          "description": "calificador: impulsado por un motor"
+        },
+        "zh": {
+          "name": "机动",
+          "description": "限定词：由发动机驱动的"
+        },
+        "ar": {
+          "name": "آلي",
+          "description": "مُحدِّد: يعمل بمحرك"
+        }
+      }
     },
     {
       "name": "primary"
     },
     {
-      "name": "secondary"
+      "name": "secondary",
+      "translations": {
+        "de": {
+          "name": "sekundär",
+          "description": "die Bildungsstufe nach der Grundschule, die nach etwa zwölf Schuljahren abgeschlossen wird"
+        },
+        "it": {
+          "name": "secondario (livello)",
+          "description": "il livello di istruzione dopo la scuola primaria, che si completa dopo circa dodici anni di scolarità"
+        },
+        "fr": {
+          "name": "secondaire (niveau)",
+          "description": "le niveau d'enseignement après l'école primaire, qui s'achève après environ douze années de scolarité"
+        },
+        "es": {
+          "name": "secundario (nivel)",
+          "description": "el nivel educativo posterior a la escuela primaria, que se completa tras unos doce años de escolaridad"
+        },
+        "zh": {
+          "name": "中级",
+          "description": "小学之后的教育阶段，大约在接受十二年学校教育后完成"
+        },
+        "ar": {
+          "name": "ثانوي (مستوى)",
+          "description": "مرحلة التعليم التي تلي المدرسة الابتدائية، وتُستكمل بعد نحو اثنتي عشرة سنة من التعليم المدرسي"
+        }
+      }
     },
     {
-      "name": "expenditure"
+      "name": "expenditure",
+      "translations": {
+        "de": {
+          "name": "Ausgaben (Volkswirtschaft)"
+        },
+        "it": {
+          "name": "spesa (economia)"
+        },
+        "fr": {
+          "name": "dépenses (économie)"
+        },
+        "es": {
+          "name": "gasto (economía)"
+        },
+        "zh": {
+          "name": "支出（经济体）"
+        },
+        "ar": {
+          "name": "نفقات"
+        }
+      }
     },
     {
-      "name": "settlement"
+      "name": "settlement",
+      "translations": {
+        "de": {
+          "name": "Siedlung"
+        },
+        "it": {
+          "name": "insediamento"
+        },
+        "fr": {
+          "name": "établissement humain"
+        },
+        "es": {
+          "name": "asentamiento"
+        },
+        "zh": {
+          "name": "居民点"
+        },
+        "ar": {
+          "name": "تجمع سكني"
+        }
+      }
     },
     {
-      "name": "consumption"
+      "name": "consumption",
+      "translations": {
+        "de": {
+          "name": "Verbrauch",
+          "description": "die Nutzung von Waren und Dienstleistungen durch Haushalte zur Befriedigung gegenwärtiger Bedürfnisse und Wünsche."
+        },
+        "it": {
+          "name": "consumo",
+          "description": "l'utilizzo di beni e servizi da parte delle famiglie per soddisfare bisogni e desideri attuali."
+        },
+        "fr": {
+          "name": "consommation",
+          "description": "l'utilisation de biens et de services par les ménages pour satisfaire des besoins et des envies actuels."
+        },
+        "es": {
+          "name": "consumo",
+          "description": "el uso de bienes y servicios por parte de los hogares para satisfacer necesidades y deseos actuales."
+        },
+        "zh": {
+          "name": "消耗",
+          "description": "住户为满足当前的需要和欲望而使用商品和服务。"
+        },
+        "ar": {
+          "name": "استهلاك",
+          "description": "استخدام الأسر المعيشية للسلع والخدمات لتلبية الاحتياجات والرغبات الحالية."
+        }
+      }
     },
     {
       "name": "council",
-      "description": "a group of people elected or appointed to govern, legislate or advise"
+      "description": "a group of people elected or appointed to govern, legislate or advise",
+      "translations": {
+        "de": {
+          "name": "Rat",
+          "description": "eine gewählte oder ernannte Gruppe von Personen, die regiert, Gesetze erlässt oder berät"
+        },
+        "it": {
+          "name": "consiglio",
+          "description": "un gruppo di persone elette o nominate per governare, legiferare o consigliare"
+        },
+        "fr": {
+          "name": "conseil (organe)",
+          "description": "un groupe de personnes élues ou nommées pour gouverner, légiférer ou conseiller"
+        },
+        "es": {
+          "name": "consejo",
+          "description": "un grupo de personas elegidas o designadas para gobernar, legislar o asesorar"
+        },
+        "zh": {
+          "name": "议会",
+          "description": "经选举或任命、负责治理、立法或提供咨询的一组人"
+        },
+        "ar": {
+          "name": "مجلس",
+          "description": "مجموعة من الأشخاص المنتخبين أو المعينين للحكم أو التشريع أو تقديم المشورة"
+        }
+      }
     }
   ],
   "triples": [
@@ -562,21 +1356,99 @@
       "from": "age",
       "verb": "of",
       "to": "teenager",
-      "description": "the population aged 0 to 19 years"
+      "description": "the population aged 0 to 19 years",
+      "translations": {
+        "de": {
+          "name": "Alter 0 bis 19",
+          "description": "die Bevölkerung im Alter von 0 bis 19 Jahren"
+        },
+        "it": {
+          "name": "età da 0 a 19 anni",
+          "description": "la popolazione di età compresa tra 0 e 19 anni"
+        },
+        "fr": {
+          "name": "âge de 0 à 19 ans",
+          "description": "la population âgée de 0 à 19 ans"
+        },
+        "es": {
+          "name": "edad de 0 a 19 años",
+          "description": "la población de 0 a 19 años de edad"
+        },
+        "zh": {
+          "name": "0 至 19 岁",
+          "description": "0 至 19 岁的人口"
+        },
+        "ar": {
+          "name": "عمر من 0 إلى 19",
+          "description": "السكان الذين تتراوح أعمارهم بين 0 و19 عامًا"
+        }
+      }
     },
     {
       "name": "age 20 to 64",
       "from": "age",
       "verb": "between",
       "to": "teenager and pensioner",
-      "description": "the population aged 20 to 64 years"
+      "description": "the population aged 20 to 64 years",
+      "translations": {
+        "de": {
+          "name": "Alter 20 bis 64",
+          "description": "die Bevölkerung im Alter von 20 bis 64 Jahren"
+        },
+        "it": {
+          "name": "età da 20 a 64 anni",
+          "description": "la popolazione di età compresa tra 20 e 64 anni"
+        },
+        "fr": {
+          "name": "âge de 20 à 64 ans",
+          "description": "la population âgée de 20 à 64 ans"
+        },
+        "es": {
+          "name": "edad de 20 a 64 años",
+          "description": "la población de 20 a 64 años de edad"
+        },
+        "zh": {
+          "name": "20 至 64 岁",
+          "description": "20 至 64 岁的人口"
+        },
+        "ar": {
+          "name": "عمر من 20 إلى 64",
+          "description": "السكان الذين تتراوح أعمارهم بين 20 و64 عامًا"
+        }
+      }
     },
     {
       "name": "age 65 plus",
       "from": "age",
       "verb": "of",
       "to": "pensioner",
-      "description": "the population aged 65 years and older"
+      "description": "the population aged 65 years and older",
+      "translations": {
+        "de": {
+          "name": "Alter ab 65",
+          "description": "die Bevölkerung im Alter von 65 Jahren und älter"
+        },
+        "it": {
+          "name": "età da 65 anni in su",
+          "description": "la popolazione di 65 anni e oltre"
+        },
+        "fr": {
+          "name": "âge de 65 ans et plus",
+          "description": "la population âgée de 65 ans et plus"
+        },
+        "es": {
+          "name": "edad de 65 años y más",
+          "description": "la población de 65 años y más"
+        },
+        "zh": {
+          "name": "65 岁及以上",
+          "description": "65 岁及以上的人口"
+        },
+        "ar": {
+          "name": "عمر 65 فأكثر",
+          "description": "السكان الذين تبلغ أعمارهم 65 عامًا فأكثر"
+        }
+      }
     },
     {
       "name": "carbon dioxide",
@@ -608,25 +1480,105 @@
       "name": "area rank",
       "from": "rank",
       "verb": "of",
-      "to": "area"
+      "to": "area",
+      "translations": {
+        "de": {
+          "name": "Flächenrang"
+        },
+        "it": {
+          "name": "rango per area"
+        },
+        "fr": {
+          "name": "rang de superficie"
+        },
+        "es": {
+          "name": "puesto por área"
+        },
+        "zh": {
+          "name": "面积名次"
+        },
+        "ar": {
+          "name": "مرتبة المساحة"
+        }
+      }
     },
     {
       "name": "highest elevation",
       "from": "elevation",
       "verb": "kind of",
-      "to": "highest"
+      "to": "highest",
+      "translations": {
+        "de": {
+          "name": "höchster Punkt"
+        },
+        "it": {
+          "name": "altitudine massima"
+        },
+        "fr": {
+          "name": "altitude maximale"
+        },
+        "es": {
+          "name": "elevación máxima"
+        },
+        "zh": {
+          "name": "最高海拔"
+        },
+        "ar": {
+          "name": "أعلى ارتفاع"
+        }
+      }
     },
     {
       "name": "lowest elevation",
       "from": "elevation",
       "verb": "kind of",
-      "to": "lowest"
+      "to": "lowest",
+      "translations": {
+        "de": {
+          "name": "tiefster Punkt"
+        },
+        "it": {
+          "name": "altitudine minima"
+        },
+        "fr": {
+          "name": "altitude minimale"
+        },
+        "es": {
+          "name": "elevación mínima"
+        },
+        "zh": {
+          "name": "最低海拔"
+        },
+        "ar": {
+          "name": "أدنى ارتفاع"
+        }
+      }
     },
     {
       "name": "population rank",
       "from": "rank",
       "verb": "of",
-      "to": "population"
+      "to": "population",
+      "translations": {
+        "de": {
+          "name": "Bevölkerungsrang"
+        },
+        "it": {
+          "name": "rango per popolazione"
+        },
+        "fr": {
+          "name": "rang de population"
+        },
+        "es": {
+          "name": "puesto por población"
+        },
+        "zh": {
+          "name": "人口名次"
+        },
+        "ar": {
+          "name": "مرتبة السكان"
+        }
+      }
     },
     {
       "name": "population density",
@@ -775,7 +1727,27 @@
       "name": "GDP rank",
       "from": "rank",
       "verb": "of",
-      "to": "gross domestic product"
+      "to": "gross domestic product",
+      "translations": {
+        "de": {
+          "name": "BIP-Rang"
+        },
+        "it": {
+          "name": "rango per PIL"
+        },
+        "fr": {
+          "name": "rang de PIB"
+        },
+        "es": {
+          "name": "puesto por PIB"
+        },
+        "zh": {
+          "name": "国内生产总值名次"
+        },
+        "ar": {
+          "name": "مرتبة الناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP per capita",
@@ -811,19 +1783,79 @@
       "name": "patent applications per 10 000",
       "from": "patent",
       "verb": "per",
-      "to": "inhabitant"
+      "to": "inhabitant",
+      "translations": {
+        "de": {
+          "name": "Patentanmeldungen pro 10.000"
+        },
+        "it": {
+          "name": "domande di brevetto per 10.000"
+        },
+        "fr": {
+          "name": "demandes de brevet pour 10 000"
+        },
+        "es": {
+          "name": "solicitudes de patente por cada 10 000"
+        },
+        "zh": {
+          "name": "专利申请（每 10,000）"
+        },
+        "ar": {
+          "name": "طلبات براءات الاختراع لكل 10,000"
+        }
+      }
     },
     {
       "name": "gross debt",
       "from": "debt",
       "verb": "kind of",
-      "to": "gross"
+      "to": "gross",
+      "translations": {
+        "de": {
+          "name": "Bruttoschulden"
+        },
+        "it": {
+          "name": "debito lordo"
+        },
+        "fr": {
+          "name": "dette brute"
+        },
+        "es": {
+          "name": "deuda bruta"
+        },
+        "zh": {
+          "name": "债务总额"
+        },
+        "ar": {
+          "name": "إجمالي الدين"
+        }
+      }
     },
     {
       "name": "profit tax",
       "from": "tax",
       "verb": "kind of",
-      "to": "profit"
+      "to": "profit",
+      "translations": {
+        "de": {
+          "name": "Gewinnsteuer"
+        },
+        "it": {
+          "name": "imposta sull'utile"
+        },
+        "fr": {
+          "name": "impôt sur le bénéfice"
+        },
+        "es": {
+          "name": "impuesto sobre los beneficios"
+        },
+        "zh": {
+          "name": "利润税"
+        },
+        "ar": {
+          "name": "ضريبة الأرباح"
+        }
+      }
     },
     {
       "name": "tax multiplier",
@@ -841,13 +1873,53 @@
       "name": "rented dwelling",
       "from": "dwelling",
       "verb": "kind of",
-      "to": "rented"
+      "to": "rented",
+      "translations": {
+        "de": {
+          "name": "Mietwohnung"
+        },
+        "it": {
+          "name": "abitazione in affitto"
+        },
+        "fr": {
+          "name": "logement loué"
+        },
+        "es": {
+          "name": "vivienda alquilada"
+        },
+        "zh": {
+          "name": "出租住宅"
+        },
+        "ar": {
+          "name": "مسكن مؤجر"
+        }
+      }
     },
     {
       "name": "average monthly rent",
       "from": "rent",
       "verb": "per",
-      "to": "month"
+      "to": "month",
+      "translations": {
+        "de": {
+          "name": "durchschnittliche Monatsmiete"
+        },
+        "it": {
+          "name": "affitto mensile medio"
+        },
+        "fr": {
+          "name": "loyer mensuel moyen"
+        },
+        "es": {
+          "name": "alquiler mensual medio"
+        },
+        "zh": {
+          "name": "平均月租金"
+        },
+        "ar": {
+          "name": "متوسط الإيجار الشهري"
+        }
+      }
     },
     {
       "name": "square metre",
@@ -872,13 +1944,53 @@
       "name": "public road",
       "from": "road",
       "verb": "kind of",
-      "to": "public"
+      "to": "public",
+      "translations": {
+        "de": {
+          "name": "öffentliche Straße"
+        },
+        "it": {
+          "name": "strada pubblica"
+        },
+        "fr": {
+          "name": "voie publique"
+        },
+        "es": {
+          "name": "vía pública"
+        },
+        "zh": {
+          "name": "公共道路"
+        },
+        "ar": {
+          "name": "طريق عام"
+        }
+      }
     },
     {
       "name": "modal share",
       "from": "share",
       "verb": "kind of",
-      "to": "modal"
+      "to": "modal",
+      "translations": {
+        "de": {
+          "name": "Verkehrsmittelanteil"
+        },
+        "it": {
+          "name": "quota modale"
+        },
+        "fr": {
+          "name": "part modale"
+        },
+        "es": {
+          "name": "cuota modal"
+        },
+        "zh": {
+          "name": "交通方式分担率"
+        },
+        "ar": {
+          "name": "حصة نمطية"
+        }
+      }
     },
     {
       "name": "doctors per 1000 inhabitants",
@@ -926,7 +2038,27 @@
       "name": "cantonal council",
       "from": "council",
       "verb": "of",
-      "to": "canton"
+      "to": "canton",
+      "translations": {
+        "de": {
+          "name": "Kantonsrat"
+        },
+        "it": {
+          "name": "consiglio cantonale"
+        },
+        "fr": {
+          "name": "conseil cantonal"
+        },
+        "es": {
+          "name": "consejo cantonal"
+        },
+        "zh": {
+          "name": "州议会"
+        },
+        "ar": {
+          "name": "مجلس كانتوني"
+        }
+      }
     },
     {
       "name": "Zurich region",
@@ -938,37 +2070,157 @@
       "name": "GDP per capita rank",
       "from": "rank",
       "verb": "of",
-      "to": "GDP per capita"
+      "to": "GDP per capita",
+      "translations": {
+        "de": {
+          "name": "Rang BIP pro Kopf"
+        },
+        "it": {
+          "name": "rango per PIL pro capite"
+        },
+        "fr": {
+          "name": "rang de PIB par habitant"
+        },
+        "es": {
+          "name": "puesto por PIB per cápita"
+        },
+        "zh": {
+          "name": "人均国内生产总值名次"
+        },
+        "ar": {
+          "name": "مرتبة نصيب الفرد من الناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "real GDP growth",
       "from": "growth",
       "verb": "of",
-      "to": "gross domestic product"
+      "to": "gross domestic product",
+      "translations": {
+        "de": {
+          "name": "reales BIP-Wachstum"
+        },
+        "it": {
+          "name": "crescita reale del PIL"
+        },
+        "fr": {
+          "name": "croissance réelle du PIB"
+        },
+        "es": {
+          "name": "crecimiento real del PIB"
+        },
+        "zh": {
+          "name": "实际国内生产总值增长"
+        },
+        "ar": {
+          "name": "نمو الناتج المحلي الإجمالي الحقيقي"
+        }
+      }
     },
     {
       "name": "debt to revenue ratio",
       "from": "ratio",
       "verb": "of",
-      "to": "debt"
+      "to": "debt",
+      "translations": {
+        "de": {
+          "name": "Verhältnis Schulden zu Erlösen"
+        },
+        "it": {
+          "name": "rapporto debito/ricavi"
+        },
+        "fr": {
+          "name": "ratio dette/recettes"
+        },
+        "es": {
+          "name": "razón deuda/ingresos"
+        },
+        "zh": {
+          "name": "债务营收比"
+        },
+        "ar": {
+          "name": "نسبة الدين إلى الإيرادات"
+        }
+      }
     },
     {
       "name": "gender pay gap",
       "from": "gap",
       "verb": "in",
-      "to": "salary"
+      "to": "salary",
+      "translations": {
+        "de": {
+          "name": "Lohnlücke zwischen den Geschlechtern"
+        },
+        "it": {
+          "name": "divario retributivo di genere"
+        },
+        "fr": {
+          "name": "écart salarial entre les sexes"
+        },
+        "es": {
+          "name": "brecha salarial de género"
+        },
+        "zh": {
+          "name": "性别薪酬差距"
+        },
+        "ar": {
+          "name": "فجوة الأجور بين الجنسين"
+        }
+      }
     },
     {
       "name": "highest tax multiplier",
       "from": "tax multiplier",
       "verb": "kind of",
-      "to": "highest"
+      "to": "highest",
+      "translations": {
+        "de": {
+          "name": "höchster Steuerfuß"
+        },
+        "it": {
+          "name": "moltiplicatore d'imposta più alto"
+        },
+        "fr": {
+          "name": "coefficient fiscal le plus élevé"
+        },
+        "es": {
+          "name": "multiplicador fiscal más alto"
+        },
+        "zh": {
+          "name": "最高税率乘数"
+        },
+        "ar": {
+          "name": "أعلى مضاعف للضريبة"
+        }
+      }
     },
     {
       "name": "lowest tax multiplier",
       "from": "tax multiplier",
       "verb": "kind of",
-      "to": "lowest"
+      "to": "lowest",
+      "translations": {
+        "de": {
+          "name": "tiefster Steuerfuß"
+        },
+        "it": {
+          "name": "moltiplicatore d'imposta più basso"
+        },
+        "fr": {
+          "name": "coefficient fiscal le plus bas"
+        },
+        "es": {
+          "name": "multiplicador fiscal más bajo"
+        },
+        "zh": {
+          "name": "最低税率乘数"
+        },
+        "ar": {
+          "name": "أدنى مضاعف للضريبة"
+        }
+      }
     },
     {
       "name": "infant mortality per 1000 live births",
@@ -980,25 +2232,105 @@
       "name": "number of acute care beds",
       "from": "bed",
       "verb": "in",
-      "to": "hospital"
+      "to": "hospital",
+      "translations": {
+        "de": {
+          "name": "Anzahl Akutbetten"
+        },
+        "it": {
+          "name": "numero di posti letto per cure acute"
+        },
+        "fr": {
+          "name": "nombre de lits de soins aigus"
+        },
+        "es": {
+          "name": "número de camas de cuidados agudos"
+        },
+        "zh": {
+          "name": "急症护理床位数"
+        },
+        "ar": {
+          "name": "عدد أسرّة الرعاية الحادة"
+        }
+      }
     },
     {
       "name": "owner‑occupied dwellings share",
       "from": "share",
       "verb": "of",
-      "to": "dwelling"
+      "to": "dwelling",
+      "translations": {
+        "de": {
+          "name": "Wohneigentumsquote"
+        },
+        "it": {
+          "name": "quota di abitazioni occupate dai proprietari"
+        },
+        "fr": {
+          "name": "part des logements occupés par leur propriétaire"
+        },
+        "es": {
+          "name": "proporción de viviendas ocupadas por sus propietarios"
+        },
+        "zh": {
+          "name": "自有住房比例"
+        },
+        "ar": {
+          "name": "نسبة المساكن التي يشغلها مالكوها"
+        }
+      }
     },
     {
       "name": "tertiary education attainment 25–64",
       "from": "student",
       "verb": "in",
-      "to": "university"
+      "to": "university",
+      "translations": {
+        "de": {
+          "name": "Tertiärbildungsabschluss 25–64"
+        },
+        "it": {
+          "name": "conseguimento dell'istruzione terziaria 25–64"
+        },
+        "fr": {
+          "name": "niveau d'enseignement supérieur 25–64"
+        },
+        "es": {
+          "name": "nivel de educación terciaria 25–64"
+        },
+        "zh": {
+          "name": "25–64 岁高等教育程度"
+        },
+        "ar": {
+          "name": "التحصيل في التعليم العالي 25–64"
+        }
+      }
     },
     {
       "name": "year of accession to Confederation",
       "from": "year",
       "verb": "of",
-      "to": "Switzerland"
+      "to": "Switzerland",
+      "translations": {
+        "de": {
+          "name": "Jahr des Beitritts zur Eidgenossenschaft"
+        },
+        "it": {
+          "name": "anno di adesione alla Confederazione"
+        },
+        "fr": {
+          "name": "année d'adhésion à la Confédération"
+        },
+        "es": {
+          "name": "año de adhesión a la Confederación"
+        },
+        "zh": {
+          "name": "加入联邦的年份"
+        },
+        "ar": {
+          "name": "سنة الانضمام إلى الاتحاد"
+        }
+      }
     }
   ],
   "formulas": [
@@ -1008,7 +2340,33 @@
       "expression": "\"population density\" = \"population\" / \"area\"",
       "assigned": [
         "Zurich (canton)"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel der Bevölkerungsdichte",
+          "description": "die Anzahl der Einwohnenden pro Quadratkilometer des Kantons Zürich, die zeigt, wie dicht besiedelt der Kanton im Vergleich zu anderen Kantonen und Ländern ist"
+        },
+        "it": {
+          "name": "formula della densità di popolazione",
+          "description": "il numero di abitanti per chilometro quadrato del cantone di Zurigo, che mostra quanto è affollato il cantone rispetto ad altri cantoni e paesi"
+        },
+        "fr": {
+          "name": "formule de la densité de population",
+          "description": "le nombre d'habitants par kilomètre carré du canton de Zurich, qui montre à quel point le canton est peuplé par rapport à d'autres cantons et pays"
+        },
+        "es": {
+          "name": "fórmula de la densidad de población",
+          "description": "el número de habitantes por kilómetro cuadrado del cantón de Zúrich, que muestra lo poblado que está el cantón en comparación con otros cantones y países"
+        },
+        "zh": {
+          "name": "人口密度公式",
+          "description": "苏黎世州每平方公里的居民人数，显示该州与其他州和国家相比的拥挤程度"
+        },
+        "ar": {
+          "name": "صيغة الكثافة السكانية",
+          "description": "عدد السكان لكل كيلومتر مربع في كانتون زيورخ، ويبيّن مدى ازدحام الكانتون مقارنةً بالكانتونات والدول الأخرى"
+        }
+      }
     },
     {
       "name": "foreign count (formula)",
@@ -1023,21 +2381,125 @@
     {
       "name": "Statistik Kanton Zürich 2025",
       "description": "Statistisches Amt des Kantons Zürich, official key figures 2024/2025",
-      "url": "https://www.zh.ch/de/statistik.html"
+      "url": "https://www.zh.ch/de/statistik.html",
+      "translations": {
+        "de": {
+          "name": "Statistik Kanton Zürich 2025",
+          "description": "Statistisches Amt des Kantons Zürich, offizielle Kennzahlen 2024/2025"
+        },
+        "it": {
+          "name": "Statistik Kanton Zürich 2025",
+          "description": "Statistisches Amt des Kantons Zürich, cifre chiave ufficiali 2024/2025"
+        },
+        "fr": {
+          "name": "Statistik Kanton Zürich 2025",
+          "description": "Statistisches Amt des Kantons Zürich, chiffres clés officiels 2024/2025"
+        },
+        "es": {
+          "name": "Statistik Kanton Zürich 2025",
+          "description": "Statistisches Amt des Kantons Zürich, cifras clave oficiales 2024/2025"
+        },
+        "zh": {
+          "name": "Statistik Kanton Zürich 2025",
+          "description": "Statistisches Amt des Kantons Zürich，2024/2025 年官方关键数据"
+        },
+        "ar": {
+          "name": "Statistik Kanton Zürich 2025",
+          "description": "Statistisches Amt des Kantons Zürich، الأرقام الرئيسية الرسمية 2024/2025"
+        }
+      }
     },
     {
       "name": "BFS 2024/2025",
       "description": "Swiss Federal Statistical Office, cantonal statistics",
-      "url": "https://www.bfs.admin.ch"
+      "url": "https://www.bfs.admin.ch",
+      "translations": {
+        "de": {
+          "name": "BFS 2024/2025",
+          "description": "Bundesamt für Statistik, Kantonsstatistik"
+        },
+        "it": {
+          "name": "BFS 2024/2025",
+          "description": "Ufficio federale di statistica, statistica cantonale"
+        },
+        "fr": {
+          "name": "BFS 2024/2025",
+          "description": "Office fédéral de la statistique, statistique cantonale"
+        },
+        "es": {
+          "name": "BFS 2024/2025",
+          "description": "Oficina Federal de Estadística de Suiza, estadísticas cantonales"
+        },
+        "zh": {
+          "name": "BFS 2024/2025",
+          "description": "瑞士联邦统计局，州统计"
+        },
+        "ar": {
+          "name": "BFS 2024/2025",
+          "description": "المكتب الفدرالي السويسري للإحصاء، إحصاءات الكانتونات"
+        }
+      }
     },
     {
       "name": "Wikipedia Canton of Zurich",
       "description": "English Wikipedia entry, data as at May 2026",
-      "url": "https://en.wikipedia.org/wiki/Canton_of_Zurich"
+      "url": "https://en.wikipedia.org/wiki/Canton_of_Zurich",
+      "translations": {
+        "de": {
+          "name": "Wikipedia Canton of Zurich",
+          "description": "Eintrag der englischen Wikipedia, Datenstand Mai 2026"
+        },
+        "it": {
+          "name": "Wikipedia Canton of Zurich",
+          "description": "voce della Wikipedia in inglese, dati aggiornati a maggio 2026"
+        },
+        "fr": {
+          "name": "Wikipedia Canton of Zurich",
+          "description": "article de Wikipédia en anglais, données à mai 2026"
+        },
+        "es": {
+          "name": "Wikipedia Canton of Zurich",
+          "description": "entrada de la Wikipedia en inglés, datos a mayo de 2026"
+        },
+        "zh": {
+          "name": "Wikipedia Canton of Zurich",
+          "description": "英文维基百科词条，数据截至 2026 年 5 月"
+        },
+        "ar": {
+          "name": "Wikipedia Canton of Zurich",
+          "description": "مدخل ويكيبيديا الإنجليزية، البيانات حتى مايو 2026"
+        }
+      }
     },
     {
       "name": "S&P Global 2025",
-      "description": "S&P Global Ratings credit report for the canton of Zurich"
+      "description": "S&P Global Ratings credit report for the canton of Zurich",
+      "translations": {
+        "de": {
+          "name": "S&P Global 2025",
+          "description": "Kreditbericht von S&P Global Ratings für den Kanton Zürich"
+        },
+        "it": {
+          "name": "S&P Global 2025",
+          "description": "rapporto di credito di S&P Global Ratings per il cantone di Zurigo"
+        },
+        "fr": {
+          "name": "S&P Global 2025",
+          "description": "rapport de crédit de S&P Global Ratings sur le canton de Zurich"
+        },
+        "es": {
+          "name": "S&P Global 2025",
+          "description": "informe crediticio de S&P Global Ratings sobre el cantón de Zúrich"
+        },
+        "zh": {
+          "name": "S&P Global 2025",
+          "description": "S&P Global Ratings 关于苏黎世州的信用报告"
+        },
+        "ar": {
+          "name": "S&P Global 2025",
+          "description": "تقرير ائتماني صادر عن S&P Global Ratings بشأن كانتون زيورخ"
+        }
+      }
     },
     {
       "name": "Mercer 2025",
@@ -1045,7 +2507,33 @@
     },
     {
       "name": "SECO 2026",
-      "description": "State Secretariat for Economic Affairs, labour market data"
+      "description": "State Secretariat for Economic Affairs, labour market data",
+      "translations": {
+        "de": {
+          "name": "SECO 2026",
+          "description": "Staatssekretariat für Wirtschaft, Arbeitsmarktdaten"
+        },
+        "it": {
+          "name": "SECO 2026",
+          "description": "Segreteria di Stato dell'economia, dati sul mercato del lavoro"
+        },
+        "fr": {
+          "name": "SECO 2026",
+          "description": "Secrétariat d'État à l'économie, données sur le marché du travail"
+        },
+        "es": {
+          "name": "SECO 2026",
+          "description": "Secretaría de Estado de Economía, datos del mercado laboral"
+        },
+        "zh": {
+          "name": "SECO 2026",
+          "description": "瑞士国家经济事务秘书处，劳动力市场数据"
+        },
+        "ar": {
+          "name": "SECO 2026",
+          "description": "أمانة الدولة للشؤون الاقتصادية، بيانات سوق العمل"
+        }
+      }
     },
     {
       "name": "UNDP",

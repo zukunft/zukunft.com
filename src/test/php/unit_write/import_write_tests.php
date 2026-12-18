@@ -42,6 +42,7 @@ include_once paths::MODEL_IMPORT . 'convert_wikipedia_table.php';
 include_once paths::MODEL_CONST . 'files.php';
 include_once paths::MODEL_HELPER . 'config_numbers.php';
 include_once paths::MODEL_HELPER . 'db_cache.php';
+include_once paths::MODEL_HELPER . 'db_cache_page.php';
 include_once paths::SHARED_TYPES . 'db_cache_types.php';
 include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::MODEL_SANDBOX . 'sandbox_named.php';
@@ -59,9 +60,11 @@ use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
 use Zukunft\ZukunftCom\main\php\cfg\component\component;
+use Zukunft\ZukunftCom\main\php\cfg\export\phrase_data;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
 use Zukunft\ZukunftCom\main\php\cfg\helper\config_numbers;
 use Zukunft\ZukunftCom\main\php\cfg\helper\db_cache;
+use Zukunft\ZukunftCom\main\php\cfg\helper\db_cache_page;
 use Zukunft\ZukunftCom\main\php\cfg\helper\type_object;
 use Zukunft\ZukunftCom\main\php\cfg\import\import_file;
 use Zukunft\ZukunftCom\main\php\cfg\ref\source;
@@ -77,9 +80,11 @@ use Zukunft\ZukunftCom\main\php\shared\const\components;
 use Zukunft\ZukunftCom\main\php\shared\const\sources;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
+use Zukunft\ZukunftCom\main\php\shared\api;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\types\db_cache_types;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
+use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\test\php\const\formula_names;
 use Zukunft\ZukunftCom\test\php\const\triple_names;
 use Zukunft\ZukunftCom\test\php\const\word_names;
@@ -93,6 +98,8 @@ class import_write_tests
 {
     // the type of the phraseData answer e.g. of the export of the calculator editor, which is no import data
     const string EXPORT_TYPE = 'phraseData';
+    // a cached answer of the config api, which only needs to be found again
+    const string CONFIG_ANSWER = '{"config_cache_test":[1]}';
 
     function run(test_cleanup $t): void
     {
@@ -491,11 +498,34 @@ class import_write_tests
             $cac_id = $cac->load_by_type_and_user(db_cache_types::SYSTEM_CONFIG, $msg);
             $t->assert_greater($test_name, 0, $cac_id);
             $msg->reset();
+            // the age of an answer built from the config is the age of the config values
+            $test_name = '... and a load from the cache has the age of the cached config';
+            $cfg_cached = new config_numbers($t->usr1);
+            $cfg_cached->load_cfg($msg, null, $t->usr1);
+            $snap = $cfg_cached->snap_time?->format(DATE_ATOM);
+            $cac_time = $cac->last_update?->format(DATE_ATOM);
+            $t->assert($test_name, $snap, $cac_time);
+            $msg->reset();
+            $test_name = 'the answer of the config api is cached';
+            $cac_page = new db_cache_page();
+            $cfg_par = [url_var::CONFIG_PART => api::CONFIG_FRONTEND];
+            $cfg_key = db_cache_page::api_key(config_numbers::class, $cfg_par, $t->usr1->id());
+            $cac_page->save_json($cfg_key, self::CONFIG_ANSWER, new DateTime(), $msg);
+            $t->assert($test_name, $cac_page->json_by_key($cfg_key, $msg), self::CONFIG_ANSWER);
+            $msg->reset();
             $test_name = 'the drop of the config cache removes the cached config';
+            $data_key = db_cache_page::api_key(phrase_data::class, [url_var::ID => word_names::TEST_ADD_ID], $t->usr1->id());
+            $cac_page->save_json($data_key, self::CONFIG_ANSWER, new DateTime(), $msg);
             $imf->drop_config_cache($t->usr1, $msg);
             $cac = new db_cache($t->usr1);
             $cac_id = $cac->load_by_type_and_user(db_cache_types::SYSTEM_CONFIG, $msg);
             $t->assert($test_name, $cac_id, 0);
+            $test_name = '... and the cached answer of the config api';
+            $t->assert_null($test_name, $cac_page->json_by_key($cfg_key, $msg));
+            // negative: the answer of a data api does not depend on the config
+            $test_name = '... but keeps the answer of a data api';
+            $t->assert($test_name, $cac_page->json_by_key($data_key, $msg), self::CONFIG_ANSWER);
+            $cac_page->del_api(phrase_data::class, $msg, $t->usr1->id());
             $msg->reset();
             // negative: a drop without a cached config finds nothing to remove and reports no error
             $test_name = '... and a second drop without a cached config reports no error';

@@ -186,8 +186,9 @@ class db_object extends TextIdObject
                 // a delete by name gets its id from the name (see frontend::action_crud)
                 $is_del_by_name = (($url_array[url_var::ACTION] ?? '') == url_var::CRUD_DELETE
                     and ($url_array[url_var::NAME] ?? '') != '');
-                if (!$is_del_by_name) {
-                    $msg->add_error_text('Mandatory field id missing in form url array ' . json_encode($url_array));
+                if (!$is_del_by_name and $this->url_is_change_action($url_array)) {
+                    $url_txt = json_encode(url_var::without_secrets($url_array));
+                    $msg->add_error_text('Mandatory field id missing in form url array ' . $url_txt);
                 }
             }
         }
@@ -240,6 +241,25 @@ class db_object extends TextIdObject
             $is_add = in_array($url_array[url_var::MASK] ?? 0, views::ADD_MASKS_IDS);
         }
         return $is_add;
+    }
+
+    /**
+     * an existing object is named by its id, so only its change or delete needs the id, whereas e.g. the
+     * signup or the page of a just entered object shows an object without id
+     *
+     * @param array $url_array the parsed url with the crud action or the mask of the view
+     * @return bool true if the url changes or deletes an object of the database
+     */
+    function url_is_change_action(array $url_array): bool
+    {
+        // like for the add an explicit crud action overrules the mask
+        $action = $url_array[url_var::ACTION] ?? '';
+        if (in_array($action, url_var::CRUD_ACTIONS)) {
+            $is_chg = ($action == url_var::CRUD_UPDATE or $action == url_var::CRUD_DELETE);
+        } else {
+            $is_chg = in_array($url_array[url_var::MASK] ?? 0, views::EDIT_DEL_MASKS_IDS);
+        }
+        return $is_chg;
     }
 
     /**

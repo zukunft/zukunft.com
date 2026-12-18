@@ -20,7 +20,33 @@
           "name": "Q25261",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Meteorologie",
+          "description": "Wissenschaftszweig, der sich mit den atmosphärischen Erscheinungen und den kurzfristigen Änderungen der Wetterbedingungen befasst, darunter Wind, Niederschlag, Temperatur, Luftfeuchtigkeit, Bewölkung und Luftdruck"
+        },
+        "it": {
+          "name": "meteorologia",
+          "description": "ramo della scienza che si occupa dello studio dei fenomeni atmosferici e delle variazioni a breve termine delle condizioni meteorologiche, tra cui vento, precipitazioni, temperatura, umidità, copertura nuvolosa e pressione atmosferica"
+        },
+        "fr": {
+          "name": "météorologie",
+          "description": "branche de la science qui étudie les phénomènes atmosphériques et les variations à court terme des conditions météorologiques, notamment le vent, les précipitations, la température, l'humidité, la couverture nuageuse et la pression atmosphérique"
+        },
+        "es": {
+          "name": "meteorología",
+          "description": "rama de la ciencia que se ocupa del estudio de los fenómenos atmosféricos y de la variación a corto plazo de las condiciones meteorológicas, como el viento, la precipitación, la temperatura, la humedad, la nubosidad y la presión atmosférica"
+        },
+        "zh": {
+          "name": "气象学",
+          "description": "研究大气现象和天气状况短期变化的科学分支，包括风、降水、温度、湿度、云量和气压"
+        },
+        "ar": {
+          "name": "علم الأرصاد الجوية",
+          "description": "فرع من العلوم يُعنى بدراسة الظواهر الجوية والتغيرات قصيرة المدى في أحوال الطقس، بما في ذلك الرياح والهطول ودرجة الحرارة والرطوبة والغطاء السحابي وضغط الهواء"
+        }
+      }
     },
     {
       "name": "science"
@@ -37,7 +63,33 @@
           "name": "Q52139",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Klimatologie",
+          "description": "Lehre vom Klima"
+        },
+        "it": {
+          "name": "climatologia",
+          "description": "studio del clima"
+        },
+        "fr": {
+          "name": "climatologie",
+          "description": "étude du climat"
+        },
+        "es": {
+          "name": "climatología",
+          "description": "estudio del clima"
+        },
+        "zh": {
+          "name": "气候学",
+          "description": "研究气候的学科"
+        },
+        "ar": {
+          "name": "علم المناخ",
+          "description": "دراسة المناخ"
+        }
+      }
     },
     {
       "name": "hydrometeorology",
@@ -51,7 +103,33 @@
           "name": "Q1045317",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Hydrometeorologie",
+          "description": "Lehre vom Wasser in der Atmosphäre"
+        },
+        "it": {
+          "name": "idrometeorologia",
+          "description": "studio dell'acqua nell'atmosfera"
+        },
+        "fr": {
+          "name": "hydrométéorologie",
+          "description": "étude de l'eau dans l'atmosphère"
+        },
+        "es": {
+          "name": "hidrometeorología",
+          "description": "estudio del agua en la atmósfera"
+        },
+        "zh": {
+          "name": "水文气象学",
+          "description": "研究大气中水分的学科"
+        },
+        "ar": {
+          "name": "علم الأرصاد الجوية المائية",
+          "description": "دراسة الماء في الغلاف الجوي"
+        }
+      }
     },
     {
       "name": "aeronomy",
@@ -65,7 +143,33 @@
           "name": "Q16360",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Aeronomie",
+          "description": "Wissenschaft von der oberen Atmosphäre"
+        },
+        "it": {
+          "name": "aeronomia",
+          "description": "scienza della regione superiore dell'atmosfera"
+        },
+        "fr": {
+          "name": "aéronomie",
+          "description": "science de la région supérieure de l'atmosphère"
+        },
+        "es": {
+          "name": "aeronomía",
+          "description": "ciencia de la región superior de la atmósfera"
+        },
+        "zh": {
+          "name": "高层大气物理学",
+          "description": "研究高层大气的科学"
+        },
+        "ar": {
+          "name": "علم الغلاف الجوي العلوي",
+          "description": "علم يدرس المنطقة العليا من الغلاف الجوي"
+        }
+      }
     },
     {
       "name": "atmosphere",
@@ -93,7 +197,33 @@
           "name": "Q40631",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Troposphäre",
+          "description": "unterste Schicht der Atmosphäre"
+        },
+        "it": {
+          "name": "troposfera",
+          "description": "strato più basso dell'atmosfera"
+        },
+        "fr": {
+          "name": "troposphère",
+          "description": "couche la plus basse de l'atmosphère"
+        },
+        "es": {
+          "name": "troposfera",
+          "description": "capa más baja de la atmósfera"
+        },
+        "zh": {
+          "name": "对流层",
+          "description": "大气的最底层"
+        },
+        "ar": {
+          "name": "تروبوسفير",
+          "description": "الطبقة السفلى من الغلاف الجوي"
+        }
+      }
     },
     {
       "name": "stratosphere",
@@ -107,7 +237,33 @@
           "name": "Q108376",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Stratosphäre",
+          "description": "Schicht der Atmosphäre"
+        },
+        "it": {
+          "name": "stratosfera",
+          "description": "strato dell'atmosfera"
+        },
+        "fr": {
+          "name": "stratosphère",
+          "description": "couche de l'atmosphère"
+        },
+        "es": {
+          "name": "estratosfera",
+          "description": "capa de la atmósfera"
+        },
+        "zh": {
+          "name": "平流层",
+          "description": "大气的一层"
+        },
+        "ar": {
+          "name": "ستراتوسفير",
+          "description": "طبقة من طبقات الغلاف الجوي"
+        }
+      }
     },
     {
       "name": "mesosphere",
@@ -121,7 +277,33 @@
           "name": "Q162167",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Mesosphäre",
+          "description": "Schicht der Atmosphäre"
+        },
+        "it": {
+          "name": "mesosfera",
+          "description": "strato dell'atmosfera"
+        },
+        "fr": {
+          "name": "mésosphère",
+          "description": "couche de l'atmosphère"
+        },
+        "es": {
+          "name": "mesosfera",
+          "description": "capa de la atmósfera"
+        },
+        "zh": {
+          "name": "中间层",
+          "description": "大气的一层"
+        },
+        "ar": {
+          "name": "ميزوسفير",
+          "description": "طبقة من طبقات الغلاف الجوي"
+        }
+      }
     },
     {
       "name": "thermosphere",
@@ -135,7 +317,33 @@
           "name": "Q178043",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Thermosphäre",
+          "description": "Schicht der Erdatmosphäre oberhalb der Mesosphäre und unterhalb der Exosphäre"
+        },
+        "it": {
+          "name": "termosfera",
+          "description": "strato dell'atmosfera terrestre sopra la mesosfera e sotto l'esosfera"
+        },
+        "fr": {
+          "name": "thermosphère",
+          "description": "couche de l'atmosphère terrestre située au-dessus de la mésosphère et au-dessous de l'exosphère"
+        },
+        "es": {
+          "name": "termosfera",
+          "description": "capa de la atmósfera terrestre situada por encima de la mesosfera y por debajo de la exosfera"
+        },
+        "zh": {
+          "name": "热层",
+          "description": "地球大气中位于中间层之上、外逸层之下的一层"
+        },
+        "ar": {
+          "name": "ثرموسفير",
+          "description": "طبقة من الغلاف الجوي للأرض تقع فوق الميزوسفير وتحت الإكسوسفير"
+        }
+      }
     },
     {
       "name": "exosphere",
@@ -149,7 +357,33 @@
           "name": "Q170332",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Exosphäre",
+          "description": "äußerste Schicht der Atmosphäre"
+        },
+        "it": {
+          "name": "esosfera",
+          "description": "strato più esterno dell'atmosfera"
+        },
+        "fr": {
+          "name": "exosphère",
+          "description": "couche la plus externe de l'atmosphère"
+        },
+        "es": {
+          "name": "exosfera",
+          "description": "capa más externa de la atmósfera"
+        },
+        "zh": {
+          "name": "外逸层",
+          "description": "大气的最外层"
+        },
+        "ar": {
+          "name": "إكسوسفير",
+          "description": "الطبقة الخارجية القصوى من الغلاف الجوي"
+        }
+      }
     },
     {
       "name": "tropopause",
@@ -163,7 +397,33 @@
           "name": "Q186433",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Tropopause",
+          "description": "obere Grenze der Troposphäre"
+        },
+        "it": {
+          "name": "tropopausa",
+          "description": "limite superiore della troposfera"
+        },
+        "fr": {
+          "name": "tropopause",
+          "description": "limite supérieure de la troposphère"
+        },
+        "es": {
+          "name": "tropopausa",
+          "description": "límite superior de la troposfera"
+        },
+        "zh": {
+          "name": "对流层顶",
+          "description": "对流层的上边界"
+        },
+        "ar": {
+          "name": "تروبوبوز",
+          "description": "الحد العلوي للتروبوسفير"
+        }
+      }
     },
     {
       "name": "advection",
@@ -177,7 +437,33 @@
           "name": "Q379788",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Advektion",
+          "description": "Transport eines Stoffes durch eine Massenbewegung"
+        },
+        "it": {
+          "name": "avvezione",
+          "description": "trasporto di una sostanza per moto d'insieme"
+        },
+        "fr": {
+          "name": "advection",
+          "description": "transport d'une substance par un mouvement d'ensemble"
+        },
+        "es": {
+          "name": "advección",
+          "description": "transporte de una sustancia por un movimiento de conjunto"
+        },
+        "zh": {
+          "name": "平流",
+          "description": "物质随整体运动而发生的输送"
+        },
+        "ar": {
+          "name": "تأفق",
+          "description": "انتقال مادة بفعل الحركة الكلية للوسط"
+        }
+      }
     },
     {
       "name": "insolation",
@@ -191,7 +477,33 @@
           "name": "Q1531731",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Sonneneinstrahlung",
+          "description": "Leistung pro Flächeneinheit, die von der Sonne in Form elektromagnetischer Strahlung empfangen wird"
+        },
+        "it": {
+          "name": "insolazione",
+          "description": "potenza per unità di superficie ricevuta dal Sole sotto forma di radiazione elettromagnetica"
+        },
+        "fr": {
+          "name": "insolation",
+          "description": "puissance par unité de surface reçue du Soleil sous forme de rayonnement électromagnétique"
+        },
+        "es": {
+          "name": "insolación (radiación)",
+          "description": "potencia por unidad de superficie recibida del Sol en forma de radiación electromagnética"
+        },
+        "zh": {
+          "name": "日射",
+          "description": "以电磁辐射形式从太阳接收到的单位面积功率"
+        },
+        "ar": {
+          "name": "تشمس",
+          "description": "القدرة لكل وحدة مساحة المستقبلة من الشمس على شكل إشعاع كهرومغناطيسي"
+        }
+      }
     },
     {
       "name": "albedo",
@@ -205,7 +517,33 @@
           "name": "Q101038",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Albedo",
+          "description": "Verhältnis der reflektierten zur einfallenden Strahlung"
+        },
+        "it": {
+          "name": "albedo",
+          "description": "rapporto tra la radiazione riflessa e la radiazione incidente"
+        },
+        "fr": {
+          "name": "albédo",
+          "description": "rapport entre le rayonnement réfléchi et le rayonnement incident"
+        },
+        "es": {
+          "name": "albedo",
+          "description": "razón entre la radiación reflejada y la radiación incidente"
+        },
+        "zh": {
+          "name": "反照率",
+          "description": "反射辐射与入射辐射之比"
+        },
+        "ar": {
+          "name": "ألبيدو",
+          "description": "نسبة الإشعاع المنعكس إلى الإشعاع الساقط"
+        }
+      }
     },
     {
       "name": "ozone",
@@ -219,7 +557,33 @@
           "name": "Q36933",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Ozon",
+          "description": "chemische Verbindung"
+        },
+        "it": {
+          "name": "ozono",
+          "description": "composto chimico"
+        },
+        "fr": {
+          "name": "ozone",
+          "description": "composé chimique"
+        },
+        "es": {
+          "name": "ozono",
+          "description": "compuesto químico"
+        },
+        "zh": {
+          "name": "臭氧",
+          "description": "一种化合物"
+        },
+        "ar": {
+          "name": "أوزون",
+          "description": "مركب كيميائي"
+        }
+      }
     },
     {
       "name": "aerosol",
@@ -233,7 +597,33 @@
           "name": "Q104541",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Aerosol",
+          "description": "Kolloid aus feinen festen Teilchen oder Flüssigkeitströpfchen in Luft oder einem anderen Gas"
+        },
+        "it": {
+          "name": "aerosol",
+          "description": "colloide di fini particelle solide o goccioline liquide, nell'aria o in un altro gas"
+        },
+        "fr": {
+          "name": "aérosol",
+          "description": "colloïde de fines particules solides ou de gouttelettes liquides, dans l'air ou un autre gaz"
+        },
+        "es": {
+          "name": "aerosol",
+          "description": "coloide de finas partículas sólidas o gotitas líquidas, en el aire o en otro gas"
+        },
+        "zh": {
+          "name": "气溶胶",
+          "description": "空气或其他气体中细小固体颗粒或液滴的胶体"
+        },
+        "ar": {
+          "name": "هباء جوي",
+          "description": "مزيج غرواني من جسيمات صلبة دقيقة أو قطيرات سائلة في الهواء أو في غاز آخر"
+        }
+      }
     },
     {
       "name": "smog",
@@ -247,7 +637,33 @@
           "name": "Q169994",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Smog",
+          "description": "starke Luftverschmutzung"
+        },
+        "it": {
+          "name": "smog",
+          "description": "grave inquinamento atmosferico"
+        },
+        "fr": {
+          "name": "smog",
+          "description": "pollution atmosphérique grave"
+        },
+        "es": {
+          "name": "esmog",
+          "description": "contaminación atmosférica grave"
+        },
+        "zh": {
+          "name": "雾霾",
+          "description": "严重的空气污染"
+        },
+        "ar": {
+          "name": "ضبخان",
+          "description": "تلوث شديد للهواء"
+        }
+      }
     },
     {
       "name": "weather",
@@ -289,11 +705,63 @@
           "name": "Q42967",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Monsun",
+          "description": "jahreszeitliche Änderungen der atmosphärischen Zirkulation und des Niederschlags, die mit der ungleichen Erwärmung von Land und Meer zusammenhängen"
+        },
+        "it": {
+          "name": "monsone",
+          "description": "variazioni stagionali della circolazione atmosferica e delle precipitazioni associate al riscaldamento asimmetrico della terra e del mare"
+        },
+        "fr": {
+          "name": "mousson",
+          "description": "changements saisonniers de la circulation atmosphérique et des précipitations liés au réchauffement asymétrique des terres et de la mer"
+        },
+        "es": {
+          "name": "monzón",
+          "description": "cambios estacionales de la circulación atmosférica y de las precipitaciones asociados al calentamiento asimétrico de la tierra y el mar"
+        },
+        "zh": {
+          "name": "季风",
+          "description": "与海陆不对称受热相关的大气环流和降水的季节性变化"
+        },
+        "ar": {
+          "name": "رياح موسمية",
+          "description": "تغيرات موسمية في دوران الغلاف الجوي والهطول ترتبط بالتسخين غير المتماثل لليابسة والبحر"
+        }
+      }
     },
     {
       "name": "El Nino-Southern Oscillation",
-      "description": "irregularly periodic variation in winds and sea surface temperatures over the tropical eastern Pacific Ocean; see Wikipedia: El Niño–Southern Oscillation (Q14524818)"
+      "description": "irregularly periodic variation in winds and sea surface temperatures over the tropical eastern Pacific Ocean; see Wikipedia: El Niño–Southern Oscillation (Q14524818)",
+      "translations": {
+        "de": {
+          "name": "El Niño-Southern Oscillation",
+          "description": "unregelmäßig periodische Schwankung der Winde und der Meeresoberflächentemperaturen über dem tropischen Ostpazifik; siehe Wikipedia: El Niño–Southern Oscillation (Q14524818)"
+        },
+        "it": {
+          "name": "El Niño-Oscillazione Meridionale",
+          "description": "variazione irregolarmente periodica dei venti e delle temperature della superficie del mare sull'Oceano Pacifico orientale tropicale; vedi Wikipedia: El Niño–Southern Oscillation (Q14524818)"
+        },
+        "fr": {
+          "name": "El Niño-oscillation australe",
+          "description": "variation irrégulièrement périodique des vents et des températures de surface de la mer au-dessus de l'océan Pacifique oriental tropical ; voir Wikipedia : El Niño–Southern Oscillation (Q14524818)"
+        },
+        "es": {
+          "name": "El Niño-Oscilación del Sur",
+          "description": "variación irregularmente periódica de los vientos y de las temperaturas de la superficie del mar sobre el océano Pacífico oriental tropical; véase Wikipedia: El Niño–Southern Oscillation (Q14524818)"
+        },
+        "zh": {
+          "name": "厄尔尼诺-南方涛动",
+          "description": "热带东太平洋上空风和海表温度的不规则周期性变化；参见 Wikipedia: El Niño–Southern Oscillation (Q14524818)"
+        },
+        "ar": {
+          "name": "إل نينيو - التذبذب الجنوبي",
+          "description": "تغير دوري غير منتظم في الرياح ودرجات حرارة سطح البحر فوق شرق المحيط الهادئ المداري؛ انظر Wikipedia: El Niño–Southern Oscillation (Q14524818)"
+        }
+      }
     },
     {
       "name": "cyclone",
@@ -307,7 +775,33 @@
           "name": "Q79602",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Zyklone",
+          "description": "großräumige Luftmasse, die um ein ausgeprägtes Tiefdruckzentrum rotiert"
+        },
+        "it": {
+          "name": "ciclone",
+          "description": "massa d'aria su larga scala che ruota attorno a un forte centro di bassa pressione"
+        },
+        "fr": {
+          "name": "cyclone",
+          "description": "masse d'air à grande échelle qui tourne autour d'un fort centre de basse pression"
+        },
+        "es": {
+          "name": "ciclón",
+          "description": "masa de aire de gran escala que gira alrededor de un fuerte centro de baja presión"
+        },
+        "zh": {
+          "name": "气旋",
+          "description": "围绕强低压中心旋转的大尺度气团"
+        },
+        "ar": {
+          "name": "إعصار حلزوني",
+          "description": "كتلة هوائية واسعة النطاق تدور حول مركز قوي من الضغط المنخفض"
+        }
+      }
     },
     {
       "name": "anticyclone",
@@ -321,7 +815,33 @@
           "name": "Q177414",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Antizyklone",
+          "description": "Gebiet, in dem der Luftdruck an der Oberfläche des Planeten höher ist als in seiner Umgebung"
+        },
+        "it": {
+          "name": "anticiclone",
+          "description": "regione in cui la pressione atmosferica alla superficie del pianeta è maggiore di quella dell'ambiente circostante"
+        },
+        "fr": {
+          "name": "anticyclone",
+          "description": "région où la pression atmosphérique à la surface de la planète est supérieure à celle de son environnement"
+        },
+        "es": {
+          "name": "anticiclón",
+          "description": "región donde la presión atmosférica en la superficie del planeta es mayor que la de su entorno"
+        },
+        "zh": {
+          "name": "反气旋",
+          "description": "行星表面气压高于周围环境的区域"
+        },
+        "ar": {
+          "name": "إعصار مضاد",
+          "description": "منطقة يكون فيها الضغط الجوي عند سطح الكوكب أعلى منه في البيئة المحيطة بها"
+        }
+      }
     },
     {
       "name": "wind",
@@ -349,7 +869,33 @@
           "name": "Q8081",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Tornado",
+          "description": "heftig rotierende Luftsäule, die sowohl mit der Erdoberfläche als auch mit einer Cumulonimbuswolke in der Luft in Kontakt steht"
+        },
+        "it": {
+          "name": "tornado",
+          "description": "colonna d'aria in violenta rotazione che è in contatto sia con la superficie terrestre sia con una nube cumulonembo nell'aria"
+        },
+        "fr": {
+          "name": "tornade",
+          "description": "colonne d'air en rotation violente qui est en contact à la fois avec la surface de la Terre et avec un nuage cumulonimbus dans l'air"
+        },
+        "es": {
+          "name": "tornado",
+          "description": "columna de aire que gira violentamente y que está en contacto tanto con la superficie terrestre como con una nube cumulonimbo en el aire"
+        },
+        "zh": {
+          "name": "龙卷风",
+          "description": "与地面和空中的积雨云同时接触的猛烈旋转的空气柱"
+        },
+        "ar": {
+          "name": "إعصار قمعي",
+          "description": "عمود من الهواء يدور بعنف ويتصل بكل من سطح الأرض وسحابة ركامية مزنية في الجو"
+        }
+      }
     },
     {
       "name": "thunderstorm",
@@ -363,7 +909,33 @@
           "name": "Q2857578",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Gewitter",
+          "description": "ein Sturm, der durch das Auftreten von Blitzen gekennzeichnet ist, meist von starkem Wind begleitet wird und oft starken Regen und manchmal Schnee, Schneeregen oder Hagel bringt, wobei manche wenig oder gar keinen Niederschlag bringen"
+        },
+        "it": {
+          "name": "temporale",
+          "description": "una tempesta caratterizzata dalla presenza di fulmini, di solito accompagnata da forti venti, che spesso produce piogge intense e talvolta neve, nevischio o grandine, ma alcune producono poche precipitazioni o nessuna"
+        },
+        "fr": {
+          "name": "orage",
+          "description": "une tempête caractérisée par la présence de foudre, généralement accompagnée de vents forts, qui produit souvent de fortes pluies et parfois de la neige, du grésil ou de la grêle, mais certaines produisent peu ou pas de précipitations"
+        },
+        "es": {
+          "name": "tormenta eléctrica",
+          "description": "una tormenta caracterizada por la presencia de rayos, generalmente acompañada de vientos fuertes, que a menudo produce lluvias intensas y a veces nieve, aguanieve o granizo, aunque algunas producen pocas precipitaciones o ninguna"
+        },
+        "zh": {
+          "name": "雷暴",
+          "description": "以出现闪电为特征的风暴，通常伴有强风，常带来大雨，有时带来雪、雨夹雪或冰雹，但有些雷暴几乎不产生或完全不产生降水"
+        },
+        "ar": {
+          "name": "عاصفة رعدية",
+          "description": "عاصفة تتميز بوجود البرق، وتصحبها عادةً رياح قوية، وكثيرًا ما تُحدث أمطارًا غزيرة وأحيانًا ثلوجًا أو مطرًا متجمدًا أو بَرَدًا، لكن بعضها لا يُحدث إلا القليل من الهطول أو لا يُحدث أي هطول على الإطلاق"
+        }
+      }
     },
     {
       "name": "lightning",
@@ -377,7 +949,33 @@
           "name": "Q33741",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Blitz",
+          "description": "Wettererscheinung mit einer elektrostatischen Entladung"
+        },
+        "it": {
+          "name": "fulmine",
+          "description": "fenomeno meteorologico che comporta una scarica elettrostatica"
+        },
+        "fr": {
+          "name": "foudre",
+          "description": "phénomène météorologique impliquant une décharge électrostatique"
+        },
+        "es": {
+          "name": "rayo",
+          "description": "fenómeno meteorológico que implica una descarga electrostática"
+        },
+        "zh": {
+          "name": "闪电",
+          "description": "涉及静电放电的天气现象"
+        },
+        "ar": {
+          "name": "برق",
+          "description": "ظاهرة جوية تنطوي على تفريغ كهروستاتيكي"
+        }
+      }
     },
     {
       "name": "thunder",
@@ -391,7 +989,33 @@
           "name": "Q83301",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Donner",
+          "description": "Geräusch, das durch einen Blitzschlag entsteht"
+        },
+        "it": {
+          "name": "tuono",
+          "description": "suono causato da un fulmine"
+        },
+        "fr": {
+          "name": "tonnerre",
+          "description": "son provoqué par un coup de foudre"
+        },
+        "es": {
+          "name": "trueno",
+          "description": "sonido causado por la caída de un rayo"
+        },
+        "zh": {
+          "name": "雷声",
+          "description": "由雷击引起的声音"
+        },
+        "ar": {
+          "name": "رعد",
+          "description": "صوت ناتج عن ضربة برق"
+        }
+      }
     },
     {
       "name": "humidity",
@@ -405,7 +1029,33 @@
           "name": "Q180600",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Luftfeuchtigkeit",
+          "description": "Menge des Wasserdampfs in der Luft"
+        },
+        "it": {
+          "name": "umidità",
+          "description": "quantità di vapore acqueo nell'aria"
+        },
+        "fr": {
+          "name": "humidité",
+          "description": "quantité de vapeur d'eau dans l'air"
+        },
+        "es": {
+          "name": "humedad",
+          "description": "cantidad de vapor de agua en el aire"
+        },
+        "zh": {
+          "name": "湿度",
+          "description": "空气中水汽的含量"
+        },
+        "ar": {
+          "name": "رطوبة",
+          "description": "كمية بخار الماء في الهواء"
+        }
+      }
     },
     {
       "name": "precipitation",
@@ -432,7 +1082,33 @@
           "name": "Q7925",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Regen",
+          "description": "flüssiges Wasser in Form von Tropfen, die aus dem atmosphärischen Wasserdampf kondensiert und dann niedergefallen sind"
+        },
+        "it": {
+          "name": "pioggia",
+          "description": "acqua liquida sotto forma di gocce condensate dal vapore acqueo atmosferico e poi precipitate"
+        },
+        "fr": {
+          "name": "pluie",
+          "description": "eau liquide sous forme de gouttes qui se sont condensées à partir de la vapeur d'eau atmosphérique puis sont tombées"
+        },
+        "es": {
+          "name": "lluvia",
+          "description": "agua líquida en forma de gotas que se han condensado a partir del vapor de agua atmosférico y luego han precipitado"
+        },
+        "zh": {
+          "name": "雨",
+          "description": "由大气中的水汽凝结后降落的液态水滴"
+        },
+        "ar": {
+          "name": "مطر",
+          "description": "ماء سائل على شكل قطرات تكثفت من بخار الماء في الغلاف الجوي ثم هطلت"
+        }
+      }
     },
     {
       "name": "snow",
@@ -446,7 +1122,33 @@
           "name": "Q7561",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Schnee",
+          "description": "Niederschlag in Form von Flocken aus Eiskristallen"
+        },
+        "it": {
+          "name": "neve",
+          "description": "precipitazione sotto forma di fiocchi di cristalli di ghiaccio"
+        },
+        "fr": {
+          "name": "neige",
+          "description": "précipitation sous forme de flocons de cristaux de glace"
+        },
+        "es": {
+          "name": "nieve",
+          "description": "precipitación en forma de copos de cristales de hielo"
+        },
+        "zh": {
+          "name": "雪",
+          "description": "以冰晶雪花形式出现的降水"
+        },
+        "ar": {
+          "name": "ثلج",
+          "description": "هطول على شكل رقائق من بلورات الجليد"
+        }
+      }
     },
     {
       "name": "hail",
@@ -460,7 +1162,33 @@
           "name": "Q37602",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Hagel",
+          "description": "Niederschlagsart, die aus Eis besteht"
+        },
+        "it": {
+          "name": "grandine",
+          "description": "tipo di precipitazione formata da ghiaccio"
+        },
+        "fr": {
+          "name": "grêle",
+          "description": "type de précipitation formée de glace"
+        },
+        "es": {
+          "name": "granizo",
+          "description": "tipo de precipitación formada por hielo"
+        },
+        "zh": {
+          "name": "冰雹",
+          "description": "由冰形成的一种降水"
+        },
+        "ar": {
+          "name": "برد",
+          "description": "نوع من الهطول يتكون من الجليد"
+        }
+      }
     },
     {
       "name": "drizzle",
@@ -474,7 +1202,33 @@
           "name": "Q211521",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Nieselregen",
+          "description": "leichter flüssiger Niederschlag"
+        },
+        "it": {
+          "name": "pioviggine",
+          "description": "precipitazione liquida leggera"
+        },
+        "fr": {
+          "name": "bruine",
+          "description": "précipitation liquide légère"
+        },
+        "es": {
+          "name": "llovizna",
+          "description": "precipitación líquida ligera"
+        },
+        "zh": {
+          "name": "毛毛雨",
+          "description": "轻微的液态降水"
+        },
+        "ar": {
+          "name": "رذاذ",
+          "description": "هطول سائل خفيف"
+        }
+      }
     },
     {
       "name": "condensation",
@@ -488,7 +1242,33 @@
           "name": "Q166583",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kondensation",
+          "description": "Änderung des Aggregatzustands eines Stoffes von der Gasphase in die flüssige Phase; Umkehrung der Verdunstung"
+        },
+        "it": {
+          "name": "condensazione",
+          "description": "cambiamento dello stato fisico della materia dalla fase gassosa alla fase liquida; inverso dell'evaporazione"
+        },
+        "fr": {
+          "name": "condensation",
+          "description": "changement de l'état physique de la matière de la phase gazeuse à la phase liquide ; inverse de l'évaporation"
+        },
+        "es": {
+          "name": "condensación",
+          "description": "cambio del estado físico de la materia de la fase gaseosa a la fase líquida; inverso de la evaporación"
+        },
+        "zh": {
+          "name": "凝结",
+          "description": "物质由气相转变为液相的物态变化；蒸发的逆过程"
+        },
+        "ar": {
+          "name": "تكثف",
+          "description": "تغير الحالة الفيزيائية للمادة من الطور الغازي إلى الطور السائل؛ عكس التبخر"
+        }
+      }
     },
     {
       "name": "evaporation",
@@ -502,7 +1282,33 @@
           "name": "Q132814",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Verdunstung",
+          "description": "Art der Verdampfung einer Flüssigkeit, die an ihrer Oberfläche stattfindet; Oberflächenphänomen"
+        },
+        "it": {
+          "name": "evaporazione",
+          "description": "tipo di vaporizzazione di un liquido che avviene dalla sua superficie; fenomeno di superficie"
+        },
+        "fr": {
+          "name": "évaporation",
+          "description": "type de vaporisation d'un liquide qui se produit à partir de sa surface ; phénomène de surface"
+        },
+        "es": {
+          "name": "evaporación",
+          "description": "tipo de vaporización de un líquido que se produce desde su superficie; fenómeno superficial"
+        },
+        "zh": {
+          "name": "蒸发",
+          "description": "液体从其表面发生的一种汽化；表面现象"
+        },
+        "ar": {
+          "name": "تبخر",
+          "description": "نوع من تحوّل السائل إلى بخار يحدث من سطحه؛ ظاهرة سطحية"
+        }
+      }
     },
     {
       "name": "sublimation",
@@ -516,7 +1322,33 @@
           "name": "Q131800",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Sublimation",
+          "description": "Übergang eines Stoffes direkt vom festen in den gasförmigen Zustand"
+        },
+        "it": {
+          "name": "sublimazione",
+          "description": "passaggio di una sostanza direttamente dallo stato solido allo stato gassoso"
+        },
+        "fr": {
+          "name": "sublimation",
+          "description": "passage d'une substance directement de l'état solide à l'état gazeux"
+        },
+        "es": {
+          "name": "sublimación",
+          "description": "paso de una sustancia directamente del estado sólido al estado gaseoso"
+        },
+        "zh": {
+          "name": "升华",
+          "description": "物质由固态直接转变为气态"
+        },
+        "ar": {
+          "name": "تسامي",
+          "description": "انتقال مادة مباشرة من الحالة الصلبة إلى الحالة الغازية"
+        }
+      }
     },
     {
       "name": "transpiration",
@@ -530,7 +1362,33 @@
           "name": "Q167980",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Transpiration",
+          "description": "Vorgang, bei dem Wasser durch eine Pflanze strömt und aus ihren oberirdischen Teilen verdunstet"
+        },
+        "it": {
+          "name": "traspirazione",
+          "description": "processo con cui l'acqua si muove attraverso una pianta ed evapora dalle sue parti aeree"
+        },
+        "fr": {
+          "name": "transpiration",
+          "description": "processus par lequel l'eau circule dans une plante et s'évapore de ses parties aériennes"
+        },
+        "es": {
+          "name": "transpiración",
+          "description": "proceso por el que el agua se mueve a través de una planta y se evapora de sus partes aéreas"
+        },
+        "zh": {
+          "name": "蒸腾作用",
+          "description": "水分在植物体内运输并从其地上部分蒸发的过程"
+        },
+        "ar": {
+          "name": "نتح",
+          "description": "عملية انتقال الماء عبر النبات وتبخره من أجزائه الهوائية"
+        }
+      }
     },
     {
       "name": "cloud",
@@ -558,7 +1416,33 @@
           "name": "Q37477",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Nebel",
+          "description": "atmosphärisches Phänomen"
+        },
+        "it": {
+          "name": "nebbia",
+          "description": "fenomeno atmosferico"
+        },
+        "fr": {
+          "name": "brouillard",
+          "description": "phénomène atmosphérique"
+        },
+        "es": {
+          "name": "niebla",
+          "description": "fenómeno atmosférico"
+        },
+        "zh": {
+          "name": "雾",
+          "description": "一种大气现象"
+        },
+        "ar": {
+          "name": "ضباب",
+          "description": "ظاهرة جوية"
+        }
+      }
     },
     {
       "name": "mist",
@@ -572,7 +1456,33 @@
           "name": "Q192196",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Dunst",
+          "description": "Erscheinung, die durch kleine, in der Luft schwebende Wassertröpfchen entsteht"
+        },
+        "it": {
+          "name": "foschia",
+          "description": "fenomeno causato da piccole goccioline d'acqua sospese nell'aria"
+        },
+        "fr": {
+          "name": "brume",
+          "description": "phénomène causé par de petites gouttelettes d'eau en suspension dans l'air"
+        },
+        "es": {
+          "name": "neblina",
+          "description": "fenómeno causado por pequeñas gotitas de agua suspendidas en el aire"
+        },
+        "zh": {
+          "name": "轻雾",
+          "description": "由悬浮在空气中的小水滴引起的现象"
+        },
+        "ar": {
+          "name": "ضباب خفيف",
+          "description": "ظاهرة تسببها قطيرات ماء صغيرة عالقة في الهواء"
+        }
+      }
     },
     {
       "name": "evapotranspiration",
@@ -586,7 +1496,33 @@
           "name": "Q828158",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Evapotranspiration",
+          "description": "biophysikalisch-geochemischer Prozess"
+        },
+        "it": {
+          "name": "evapotraspirazione",
+          "description": "processo biofisico-geochimico"
+        },
+        "fr": {
+          "name": "évapotranspiration",
+          "description": "processus biophysico-géochimique"
+        },
+        "es": {
+          "name": "evapotranspiración",
+          "description": "proceso biofísico-geoquímico"
+        },
+        "zh": {
+          "name": "蒸散",
+          "description": "生物物理地球化学过程"
+        },
+        "ar": {
+          "name": "التبخر والنتح",
+          "description": "عملية بيوفيزيائية جيوكيميائية"
+        }
+      }
     },
     {
       "name": "dew",
@@ -600,7 +1536,33 @@
           "name": "Q41097",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Tau",
+          "description": "Wasser in Form von Tröpfchen, das sich morgens oder abends auf dünnen, frei liegenden Gegenständen zeigt"
+        },
+        "it": {
+          "name": "rugiada",
+          "description": "acqua sotto forma di goccioline che compare su oggetti sottili ed esposti al mattino o alla sera"
+        },
+        "fr": {
+          "name": "rosée",
+          "description": "eau sous forme de gouttelettes qui apparaît sur des objets fins et exposés le matin ou le soir"
+        },
+        "es": {
+          "name": "rocío",
+          "description": "agua en forma de gotitas que aparece sobre objetos finos y expuestos por la mañana o por la tarde"
+        },
+        "zh": {
+          "name": "露",
+          "description": "早晨或傍晚出现在细薄、暴露物体上的水滴"
+        },
+        "ar": {
+          "name": "ندى",
+          "description": "ماء على شكل قطيرات يظهر على الأجسام الرقيقة المكشوفة في الصباح أو المساء"
+        }
+      }
     },
     {
       "name": "frost",
@@ -614,7 +1576,33 @@
           "name": "Q4590598",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Reif",
+          "description": "Überzug oder Ablagerung von Eis, die sich bei Kälte in feuchter Luft bilden kann, meist über Nacht"
+        },
+        "it": {
+          "name": "brina",
+          "description": "rivestimento o deposito di ghiaccio che può formarsi nell'aria umida in condizioni di freddo, di solito durante la notte"
+        },
+        "fr": {
+          "name": "givre",
+          "description": "couche ou dépôt de glace qui peut se former dans l'air humide par temps froid, généralement pendant la nuit"
+        },
+        "es": {
+          "name": "escarcha",
+          "description": "capa o depósito de hielo que puede formarse en el aire húmedo en condiciones de frío, normalmente durante la noche"
+        },
+        "zh": {
+          "name": "霜",
+          "description": "寒冷条件下潮湿空气中可能形成的冰层或冰沉积物，通常在夜间形成"
+        },
+        "ar": {
+          "name": "صقيع",
+          "description": "طبقة أو ترسب من الجليد قد يتكون في الهواء الرطب في الظروف الباردة، عادةً أثناء الليل"
+        }
+      }
     },
     {
       "name": "visibility",
@@ -628,7 +1616,33 @@
           "name": "Q654068",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Sichtweite",
+          "description": "in der Meteorologie die Entfernung, in der ein Gegenstand oder ein Licht deutlich erkannt werden kann"
+        },
+        "it": {
+          "name": "visibilità",
+          "description": "in meteorologia, distanza alla quale un oggetto o una luce possono essere distinti chiaramente"
+        },
+        "fr": {
+          "name": "visibilité",
+          "description": "en météorologie, distance à laquelle un objet ou une lumière peut être clairement distingué"
+        },
+        "es": {
+          "name": "visibilidad",
+          "description": "en meteorología, distancia a la que un objeto o una luz pueden distinguirse con claridad"
+        },
+        "zh": {
+          "name": "能见度",
+          "description": "气象学中能够清楚辨认物体或灯光的距离"
+        },
+        "ar": {
+          "name": "مدى الرؤية",
+          "description": "في علم الأرصاد الجوية، المسافة التي يمكن عندها تمييز جسم أو ضوء بوضوح"
+        }
+      }
     },
     {
       "name": "barometer",
@@ -642,7 +1656,33 @@
           "name": "Q79757",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Barometer",
+          "description": "wissenschaftliches Instrument zur Messung des Luftdrucks"
+        },
+        "it": {
+          "name": "barometro",
+          "description": "strumento scientifico usato per misurare la pressione atmosferica"
+        },
+        "fr": {
+          "name": "baromètre",
+          "description": "instrument scientifique servant à mesurer la pression atmosphérique"
+        },
+        "es": {
+          "name": "barómetro",
+          "description": "instrumento científico utilizado para medir la presión atmosférica"
+        },
+        "zh": {
+          "name": "气压计",
+          "description": "用于测量大气压的科学仪器"
+        },
+        "ar": {
+          "name": "بارومتر",
+          "description": "أداة علمية تُستخدم لقياس الضغط الجوي"
+        }
+      }
     },
     {
       "name": "thermometer",
@@ -656,7 +1696,33 @@
           "name": "Q646",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Thermometer",
+          "description": "Gerät, das die Temperatur oder einen Temperaturgradienten misst"
+        },
+        "it": {
+          "name": "termometro",
+          "description": "dispositivo che misura la temperatura o un gradiente di temperatura"
+        },
+        "fr": {
+          "name": "thermomètre",
+          "description": "appareil qui mesure la température ou un gradient de température"
+        },
+        "es": {
+          "name": "termómetro",
+          "description": "dispositivo que mide la temperatura o un gradiente de temperatura"
+        },
+        "zh": {
+          "name": "温度计",
+          "description": "测量温度或温度梯度的装置"
+        },
+        "ar": {
+          "name": "مقياس الحرارة",
+          "description": "جهاز يقيس درجة الحرارة أو تدرجها"
+        }
+      }
     },
     {
       "name": "hygrometer",
@@ -670,7 +1736,33 @@
           "name": "Q183173",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Hygrometer",
+          "description": "Instrument zur Messung des Feuchtegehalts der Atmosphäre"
+        },
+        "it": {
+          "name": "igrometro",
+          "description": "strumento usato per misurare il contenuto di umidità nell'atmosfera"
+        },
+        "fr": {
+          "name": "hygromètre",
+          "description": "instrument servant à mesurer la teneur en humidité de l'atmosphère"
+        },
+        "es": {
+          "name": "higrómetro",
+          "description": "instrumento utilizado para medir el contenido de humedad de la atmósfera"
+        },
+        "zh": {
+          "name": "湿度计",
+          "description": "用于测量大气中水分含量的仪器"
+        },
+        "ar": {
+          "name": "مقياس الرطوبة",
+          "description": "أداة تُستخدم لقياس محتوى الرطوبة في الغلاف الجوي"
+        }
+      }
     },
     {
       "name": "anemometer",
@@ -684,7 +1776,33 @@
           "name": "Q175029",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Anemometer",
+          "description": "meteorologisches Messgerät zur Messung der Windgeschwindigkeit"
+        },
+        "it": {
+          "name": "anemometro",
+          "description": "strumentazione meteorologica usata per misurare la velocità del vento"
+        },
+        "fr": {
+          "name": "anémomètre",
+          "description": "instrumentation météorologique servant à mesurer la vitesse du vent"
+        },
+        "es": {
+          "name": "anemómetro",
+          "description": "instrumentación meteorológica utilizada para medir la velocidad del viento"
+        },
+        "zh": {
+          "name": "风速计",
+          "description": "用于测量风速的气象仪器"
+        },
+        "ar": {
+          "name": "مقياس سرعة الرياح",
+          "description": "جهاز أرصاد جوية يُستخدم لقياس سرعة الرياح"
+        }
+      }
     },
     {
       "name": "radiosonde",
@@ -698,7 +1816,33 @@
           "name": "Q852817",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Radiosonde",
+          "description": "meteorologisches Messgerät"
+        },
+        "it": {
+          "name": "radiosonda",
+          "description": "strumentazione meteorologica"
+        },
+        "fr": {
+          "name": "radiosonde",
+          "description": "instrumentation météorologique"
+        },
+        "es": {
+          "name": "radiosonda",
+          "description": "instrumentación meteorológica"
+        },
+        "zh": {
+          "name": "无线电探空仪",
+          "description": "气象仪器"
+        },
+        "ar": {
+          "name": "مسبار لاسلكي",
+          "description": "أجهزة أرصاد جوية"
+        }
+      }
     },
     {
       "name": "latitude",
@@ -712,7 +1856,33 @@
           "name": "Q34027",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "geographische Breite",
+          "description": "Winkel zwischen dem Zenit und einer zum Äquator parallelen Ebene"
+        },
+        "it": {
+          "name": "latitudine",
+          "description": "angolo tra lo zenit e un piano parallelo all'equatore"
+        },
+        "fr": {
+          "name": "latitude",
+          "description": "angle entre le zénith et un plan parallèle à l'équateur"
+        },
+        "es": {
+          "name": "latitud",
+          "description": "ángulo entre el cenit y un plano paralelo al ecuador"
+        },
+        "zh": {
+          "name": "纬度",
+          "description": "天顶与平行于赤道的平面之间的夹角"
+        },
+        "ar": {
+          "name": "خط العرض",
+          "description": "الزاوية بين السمت ومستوى موازٍ لخط الاستواء"
+        }
+      }
     },
     {
       "name": "altitude",
@@ -726,18 +1896,116 @@
           "name": "Q190200",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Höhe (Geodäsie)",
+          "description": "Höhe in Bezug auf einen bestimmten Bezugspunkt"
+        },
+        "it": {
+          "name": "quota (altitudine)",
+          "description": "altezza rispetto a un determinato punto di riferimento"
+        },
+        "fr": {
+          "name": "altitude",
+          "description": "hauteur par rapport à un point de référence donné"
+        },
+        "es": {
+          "name": "altitud",
+          "description": "altura con respecto a un punto de referencia determinado"
+        },
+        "zh": {
+          "name": "海拔高度",
+          "description": "相对于某一参考点的高度"
+        },
+        "ar": {
+          "name": "علو",
+          "description": "الارتفاع بالنسبة إلى نقطة مرجعية معينة"
+        }
+      }
     },
     {
       "name": "El Niño",
-      "description": "the warm phase of the El Niño–Southern Oscillation, with warmer sea surface temperatures in the central and eastern Pacific"
+      "description": "the warm phase of the El Niño–Southern Oscillation, with warmer sea surface temperatures in the central and eastern Pacific",
+      "translations": {
+        "de": {
+          "name": "El Niño",
+          "description": "die warme Phase der El Niño-Southern Oscillation mit wärmeren Meeresoberflächentemperaturen im zentralen und östlichen Pazifik"
+        },
+        "it": {
+          "name": "El Niño",
+          "description": "la fase calda di El Niño-Oscillazione Meridionale, con temperature della superficie del mare più alte nel Pacifico centrale e orientale"
+        },
+        "fr": {
+          "name": "El Niño",
+          "description": "la phase chaude d'El Niño-oscillation australe, avec des températures de surface de la mer plus élevées dans le Pacifique central et oriental"
+        },
+        "es": {
+          "name": "El Niño",
+          "description": "la fase cálida de El Niño-Oscilación del Sur, con temperaturas de la superficie del mar más altas en el Pacífico central y oriental"
+        },
+        "zh": {
+          "name": "厄尔尼诺",
+          "description": "厄尔尼诺-南方涛动的暖位相，太平洋中部和东部的海表温度偏高"
+        },
+        "ar": {
+          "name": "إل نينيو",
+          "description": "الطور الدافئ من إل نينيو - التذبذب الجنوبي، حيث تكون درجات حرارة سطح البحر أدفأ في وسط المحيط الهادئ وشرقه"
+        }
+      }
     },
     {
       "name": "La Niña",
-      "description": "the cool phase of the El Niño–Southern Oscillation, with cooler sea surface temperatures in the central and eastern Pacific"
+      "description": "the cool phase of the El Niño–Southern Oscillation, with cooler sea surface temperatures in the central and eastern Pacific",
+      "translations": {
+        "de": {
+          "name": "La Niña",
+          "description": "die kühle Phase der El Niño-Southern Oscillation mit kühleren Meeresoberflächentemperaturen im zentralen und östlichen Pazifik"
+        },
+        "it": {
+          "name": "La Niña",
+          "description": "la fase fredda di El Niño-Oscillazione Meridionale, con temperature della superficie del mare più basse nel Pacifico centrale e orientale"
+        },
+        "fr": {
+          "name": "La Niña",
+          "description": "la phase froide d'El Niño-oscillation australe, avec des températures de surface de la mer plus basses dans le Pacifique central et oriental"
+        },
+        "es": {
+          "name": "La Niña",
+          "description": "la fase fría de El Niño-Oscilación del Sur, con temperaturas de la superficie del mar más bajas en el Pacífico central y oriental"
+        },
+        "zh": {
+          "name": "拉尼娜",
+          "description": "厄尔尼诺-南方涛动的冷位相，太平洋中部和东部的海表温度偏低"
+        },
+        "ar": {
+          "name": "لانينا",
+          "description": "الطور البارد من إل نينيو - التذبذب الجنوبي، حيث تكون درجات حرارة سطح البحر أبرد في وسط المحيط الهادئ وشرقه"
+        }
+      }
     },
     {
-      "name": "atmospheric"
+      "name": "atmospheric",
+      "translations": {
+        "de": {
+          "name": "atmosphärisch"
+        },
+        "it": {
+          "name": "atmosferico"
+        },
+        "fr": {
+          "name": "atmosphérique"
+        },
+        "es": {
+          "name": "atmosférico"
+        },
+        "zh": {
+          "name": "大气的"
+        },
+        "ar": {
+          "name": "جوي"
+        }
+      }
     },
     {
       "name": "physics"
@@ -746,10 +2014,50 @@
       "name": "chemistry"
     },
     {
-      "name": "synoptic"
+      "name": "synoptic",
+      "translations": {
+        "de": {
+          "name": "synoptisch"
+        },
+        "it": {
+          "name": "sinottico"
+        },
+        "fr": {
+          "name": "synoptique"
+        },
+        "es": {
+          "name": "sinóptico"
+        },
+        "zh": {
+          "name": "天气尺度的"
+        },
+        "ar": {
+          "name": "سينوبتيكي"
+        }
+      }
     },
     {
-      "name": "dynamic"
+      "name": "dynamic",
+      "translations": {
+        "de": {
+          "name": "dynamisch"
+        },
+        "it": {
+          "name": "dinamico"
+        },
+        "fr": {
+          "name": "dynamique"
+        },
+        "es": {
+          "name": "dinámico"
+        },
+        "zh": {
+          "name": "动力的"
+        },
+        "ar": {
+          "name": "ديناميكي"
+        }
+      }
     },
     {
       "name": "forecasting"
@@ -773,16 +2081,76 @@
       "name": "temperature"
     },
     {
-      "name": "inversion"
+      "name": "inversion",
+      "translations": {
+        "de": {
+          "name": "Inversion"
+        },
+        "it": {
+          "name": "inversione"
+        },
+        "fr": {
+          "name": "inversion"
+        },
+        "es": {
+          "name": "inversión (meteorología)"
+        },
+        "zh": {
+          "name": "反转"
+        },
+        "ar": {
+          "name": "انقلاب"
+        }
+      }
     },
     {
-      "name": "adiabatic"
+      "name": "adiabatic",
+      "translations": {
+        "de": {
+          "name": "adiabatisch"
+        },
+        "it": {
+          "name": "adiabatico"
+        },
+        "fr": {
+          "name": "adiabatique"
+        },
+        "es": {
+          "name": "adiabático"
+        },
+        "zh": {
+          "name": "绝热的"
+        },
+        "ar": {
+          "name": "أديباتي"
+        }
+      }
     },
     {
       "name": "process"
     },
     {
-      "name": "convection"
+      "name": "convection",
+      "translations": {
+        "de": {
+          "name": "Konvektion"
+        },
+        "it": {
+          "name": "convezione"
+        },
+        "fr": {
+          "name": "convection"
+        },
+        "es": {
+          "name": "convección"
+        },
+        "zh": {
+          "name": "对流"
+        },
+        "ar": {
+          "name": "حمل حراري"
+        }
+      }
     },
     {
       "name": "potential"
@@ -791,7 +2159,27 @@
       "name": "solar"
     },
     {
-      "name": "irradiance"
+      "name": "irradiance",
+      "translations": {
+        "de": {
+          "name": "Bestrahlungsstärke"
+        },
+        "it": {
+          "name": "irradianza"
+        },
+        "fr": {
+          "name": "éclairement énergétique"
+        },
+        "es": {
+          "name": "irradiancia"
+        },
+        "zh": {
+          "name": "辐照度"
+        },
+        "ar": {
+          "name": "إشعاعية"
+        }
+      }
     },
     {
       "name": "greenhouse"
@@ -801,28 +2189,168 @@
       "description": "change attributable to a manipulation"
     },
     {
-      "name": "outgoing"
+      "name": "outgoing",
+      "translations": {
+        "de": {
+          "name": "austretend"
+        },
+        "it": {
+          "name": "uscente"
+        },
+        "fr": {
+          "name": "sortant (rayonnement)"
+        },
+        "es": {
+          "name": "saliente (radiación)"
+        },
+        "zh": {
+          "name": "射出的"
+        },
+        "ar": {
+          "name": "صادر (إشعاع)"
+        }
+      }
     },
     {
-      "name": "longwave"
+      "name": "longwave",
+      "translations": {
+        "de": {
+          "name": "langwellig"
+        },
+        "it": {
+          "name": "a onde lunghe"
+        },
+        "fr": {
+          "name": "à ondes longues"
+        },
+        "es": {
+          "name": "de onda larga"
+        },
+        "zh": {
+          "name": "长波"
+        },
+        "ar": {
+          "name": "طويل الموجة"
+        }
+      }
     },
     {
-      "name": "radiation"
+      "name": "radiation",
+      "translations": {
+        "de": {
+          "name": "Strahlung"
+        },
+        "it": {
+          "name": "radiazione"
+        },
+        "fr": {
+          "name": "rayonnement"
+        },
+        "es": {
+          "name": "radiación"
+        },
+        "zh": {
+          "name": "辐射（物理）"
+        },
+        "ar": {
+          "name": "إشعاع (فيزياء)"
+        }
+      }
     },
     {
-      "name": "shortwave"
+      "name": "shortwave",
+      "translations": {
+        "de": {
+          "name": "kurzwellig"
+        },
+        "it": {
+          "name": "a onde corte"
+        },
+        "fr": {
+          "name": "à ondes courtes"
+        },
+        "es": {
+          "name": "de onda corta"
+        },
+        "zh": {
+          "name": "短波"
+        },
+        "ar": {
+          "name": "قصير الموجة"
+        }
+      }
     },
     {
       "name": "constant"
     },
     {
-      "name": "Coriolis"
+      "name": "Coriolis",
+      "translations": {
+        "de": {
+          "name": "Coriolis"
+        },
+        "it": {
+          "name": "Coriolis"
+        },
+        "fr": {
+          "name": "Coriolis"
+        },
+        "es": {
+          "name": "Coriolis"
+        },
+        "zh": {
+          "name": "科里奥利"
+        },
+        "ar": {
+          "name": "كوريوليس"
+        }
+      }
     },
     {
-      "name": "geostrophic"
+      "name": "geostrophic",
+      "translations": {
+        "de": {
+          "name": "geostrophisch"
+        },
+        "it": {
+          "name": "geostrofico"
+        },
+        "fr": {
+          "name": "géostrophique"
+        },
+        "es": {
+          "name": "geostrófico"
+        },
+        "zh": {
+          "name": "地转的"
+        },
+        "ar": {
+          "name": "جيوستروفي"
+        }
+      }
     },
     {
-      "name": "layer"
+      "name": "layer",
+      "translations": {
+        "de": {
+          "name": "Schicht (Atmosphäre)"
+        },
+        "it": {
+          "name": "strato (atmosfera)"
+        },
+        "fr": {
+          "name": "couche"
+        },
+        "es": {
+          "name": "capa"
+        },
+        "zh": {
+          "name": "层"
+        },
+        "ar": {
+          "name": "طبقة"
+        }
+      }
     },
     {
       "name": "cycle"
@@ -837,19 +2365,99 @@
       "name": "air"
     },
     {
-      "name": "front"
+      "name": "front",
+      "translations": {
+        "de": {
+          "name": "Front"
+        },
+        "it": {
+          "name": "fronte"
+        },
+        "fr": {
+          "name": "front"
+        },
+        "es": {
+          "name": "frente"
+        },
+        "zh": {
+          "name": "锋"
+        },
+        "ar": {
+          "name": "جبهة"
+        }
+      }
     },
     {
-      "name": "cold"
+      "name": "cold",
+      "translations": {
+        "de": {
+          "name": "kalt"
+        },
+        "it": {
+          "name": "freddo"
+        },
+        "fr": {
+          "name": "froid"
+        },
+        "es": {
+          "name": "frío"
+        },
+        "zh": {
+          "name": "寒冷"
+        },
+        "ar": {
+          "name": "بارد"
+        }
+      }
     },
     {
       "name": "warm"
     },
     {
-      "name": "occluded"
+      "name": "occluded",
+      "translations": {
+        "de": {
+          "name": "okkludiert"
+        },
+        "it": {
+          "name": "occluso"
+        },
+        "fr": {
+          "name": "occlus"
+        },
+        "es": {
+          "name": "ocluido"
+        },
+        "zh": {
+          "name": "锢囚的"
+        },
+        "ar": {
+          "name": "منسد"
+        }
+      }
     },
     {
-      "name": "stationary"
+      "name": "stationary",
+      "translations": {
+        "de": {
+          "name": "stationär"
+        },
+        "it": {
+          "name": "stazionario"
+        },
+        "fr": {
+          "name": "stationnaire"
+        },
+        "es": {
+          "name": "estacionario"
+        },
+        "zh": {
+          "name": "静止的"
+        },
+        "ar": {
+          "name": "مستقر"
+        }
+      }
     },
     {
       "name": "speed"
@@ -858,16 +2466,76 @@
       "name": "direction"
     },
     {
-      "name": "jet"
+      "name": "jet",
+      "translations": {
+        "de": {
+          "name": "Strahl"
+        },
+        "it": {
+          "name": "getto"
+        },
+        "fr": {
+          "name": "jet"
+        },
+        "es": {
+          "name": "chorro"
+        },
+        "zh": {
+          "name": "射流"
+        },
+        "ar": {
+          "name": "نفاث"
+        }
+      }
     },
     {
-      "name": "stream"
+      "name": "stream",
+      "translations": {
+        "de": {
+          "name": "Strom (Strömung)"
+        },
+        "it": {
+          "name": "corrente (flusso)"
+        },
+        "fr": {
+          "name": "courant (flux)"
+        },
+        "es": {
+          "name": "corriente (flujo)"
+        },
+        "zh": {
+          "name": "流"
+        },
+        "ar": {
+          "name": "تيار (جريان)"
+        }
+      }
     },
     {
       "name": "trade"
     },
     {
-      "name": "tropical"
+      "name": "tropical",
+      "translations": {
+        "de": {
+          "name": "tropisch"
+        },
+        "it": {
+          "name": "tropicale"
+        },
+        "fr": {
+          "name": "tropical"
+        },
+        "es": {
+          "name": "tropical"
+        },
+        "zh": {
+          "name": "热带的"
+        },
+        "ar": {
+          "name": "مداري"
+        }
+      }
     },
     {
       "name": "relative"
@@ -876,7 +2544,27 @@
       "name": "specific"
     },
     {
-      "name": "mixing"
+      "name": "mixing",
+      "translations": {
+        "de": {
+          "name": "Mischung"
+        },
+        "it": {
+          "name": "mescolanza"
+        },
+        "fr": {
+          "name": "brassage"
+        },
+        "es": {
+          "name": "mezclado"
+        },
+        "zh": {
+          "name": "混合"
+        },
+        "ar": {
+          "name": "خلط"
+        }
+      }
     },
     {
       "name": "ratio"
@@ -886,25 +2574,145 @@
       "description": "a single unit on a scale"
     },
     {
-      "name": "vapor"
+      "name": "vapor",
+      "translations": {
+        "de": {
+          "name": "Dampf"
+        },
+        "it": {
+          "name": "vapore"
+        },
+        "fr": {
+          "name": "vapeur"
+        },
+        "es": {
+          "name": "vapor"
+        },
+        "zh": {
+          "name": "蒸气"
+        },
+        "ar": {
+          "name": "بخار"
+        }
+      }
     },
     {
-      "name": "cumulus"
+      "name": "cumulus",
+      "translations": {
+        "de": {
+          "name": "Cumulus"
+        },
+        "it": {
+          "name": "cumulo"
+        },
+        "fr": {
+          "name": "cumulus"
+        },
+        "es": {
+          "name": "cúmulo"
+        },
+        "zh": {
+          "name": "积云属"
+        },
+        "ar": {
+          "name": "ركامي"
+        }
+      }
     },
     {
-      "name": "stratus"
+      "name": "stratus",
+      "translations": {
+        "de": {
+          "name": "Stratus"
+        },
+        "it": {
+          "name": "strato (nube)"
+        },
+        "fr": {
+          "name": "stratus"
+        },
+        "es": {
+          "name": "estrato (nube)"
+        },
+        "zh": {
+          "name": "层云属"
+        },
+        "ar": {
+          "name": "طبقي"
+        }
+      }
     },
     {
-      "name": "cirrus"
+      "name": "cirrus",
+      "translations": {
+        "de": {
+          "name": "Cirrus"
+        },
+        "it": {
+          "name": "cirro"
+        },
+        "fr": {
+          "name": "cirrus"
+        },
+        "es": {
+          "name": "cirro"
+        },
+        "zh": {
+          "name": "卷云属"
+        },
+        "ar": {
+          "name": "سمحاقي"
+        }
+      }
     },
     {
-      "name": "cumulonimbus"
+      "name": "cumulonimbus",
+      "translations": {
+        "de": {
+          "name": "Cumulonimbus"
+        },
+        "it": {
+          "name": "cumulonembo"
+        },
+        "fr": {
+          "name": "cumulonimbus"
+        },
+        "es": {
+          "name": "cumulonimbo"
+        },
+        "zh": {
+          "name": "积雨云属"
+        },
+        "ar": {
+          "name": "ركامي مزني"
+        }
+      }
     },
     {
       "name": "surface"
     },
     {
-      "name": "runoff"
+      "name": "runoff",
+      "translations": {
+        "de": {
+          "name": "Abfluss (Hydrologie)"
+        },
+        "it": {
+          "name": "deflusso"
+        },
+        "fr": {
+          "name": "ruissellement"
+        },
+        "es": {
+          "name": "escorrentía"
+        },
+        "zh": {
+          "name": "径流"
+        },
+        "ar": {
+          "name": "جريان"
+        }
+      }
     },
     {
       "name": "heat"
@@ -913,22 +2721,122 @@
       "name": "index"
     },
     {
-      "name": "chill"
+      "name": "chill",
+      "translations": {
+        "de": {
+          "name": "Auskühlung"
+        },
+        "it": {
+          "name": "raffreddamento"
+        },
+        "fr": {
+          "name": "refroidissement"
+        },
+        "es": {
+          "name": "enfriamiento"
+        },
+        "zh": {
+          "name": "寒意"
+        },
+        "ar": {
+          "name": "برودة"
+        }
+      }
     },
     {
-      "name": "gauge"
+      "name": "gauge",
+      "translations": {
+        "de": {
+          "name": "Messgerät"
+        },
+        "it": {
+          "name": "misuratore"
+        },
+        "fr": {
+          "name": "jauge"
+        },
+        "es": {
+          "name": "medidor"
+        },
+        "zh": {
+          "name": "计量器"
+        },
+        "ar": {
+          "name": "أداة قياس"
+        }
+      }
     },
     {
-      "name": "balloon"
+      "name": "balloon",
+      "translations": {
+        "de": {
+          "name": "Ballon"
+        },
+        "it": {
+          "name": "pallone"
+        },
+        "fr": {
+          "name": "ballon"
+        },
+        "es": {
+          "name": "globo"
+        },
+        "zh": {
+          "name": "气球"
+        },
+        "ar": {
+          "name": "بالون"
+        }
+      }
     },
     {
-      "name": "station"
+      "name": "station",
+      "translations": {
+        "de": {
+          "name": "Station"
+        },
+        "it": {
+          "name": "stazione"
+        },
+        "fr": {
+          "name": "station"
+        },
+        "es": {
+          "name": "estación"
+        },
+        "zh": {
+          "name": "站"
+        },
+        "ar": {
+          "name": "محطة رصد"
+        }
+      }
     },
     {
       "name": "standard"
     },
     {
-      "name": "saturation"
+      "name": "saturation",
+      "translations": {
+        "de": {
+          "name": "Sättigung"
+        },
+        "it": {
+          "name": "saturazione"
+        },
+        "fr": {
+          "name": "saturation"
+        },
+        "es": {
+          "name": "saturación"
+        },
+        "zh": {
+          "name": "饱和"
+        },
+        "ar": {
+          "name": "تشبع"
+        }
+      }
     },
     {
       "name": "parameter"
@@ -946,16 +2854,96 @@
       "name": "Earth"
     },
     {
-      "name": "dry"
+      "name": "dry",
+      "translations": {
+        "de": {
+          "name": "trocken"
+        },
+        "it": {
+          "name": "secco"
+        },
+        "fr": {
+          "name": "sec (sans humidité)"
+        },
+        "es": {
+          "name": "seco"
+        },
+        "zh": {
+          "name": "干燥"
+        },
+        "ar": {
+          "name": "جاف"
+        }
+      }
     },
     {
-      "name": "moist"
+      "name": "moist",
+      "translations": {
+        "de": {
+          "name": "feucht"
+        },
+        "it": {
+          "name": "umido"
+        },
+        "fr": {
+          "name": "humide"
+        },
+        "es": {
+          "name": "húmedo"
+        },
+        "zh": {
+          "name": "潮湿"
+        },
+        "ar": {
+          "name": "رطب"
+        }
+      }
     },
     {
-      "name": "reflected"
+      "name": "reflected",
+      "translations": {
+        "de": {
+          "name": "reflektiert"
+        },
+        "it": {
+          "name": "riflesso (radiazione)"
+        },
+        "fr": {
+          "name": "réfléchi"
+        },
+        "es": {
+          "name": "reflejado"
+        },
+        "zh": {
+          "name": "反射的"
+        },
+        "ar": {
+          "name": "منعكس (إشعاع)"
+        }
+      }
     },
     {
-      "name": "incoming"
+      "name": "incoming",
+      "translations": {
+        "de": {
+          "name": "einfallend"
+        },
+        "it": {
+          "name": "incidente (radiazione)"
+        },
+        "fr": {
+          "name": "incident (rayonnement)"
+        },
+        "es": {
+          "name": "incidente (radiación)"
+        },
+        "zh": {
+          "name": "入射的"
+        },
+        "ar": {
+          "name": "وارد (إشعاع)"
+        }
+      }
     },
     {
       "name": "celsius"
@@ -1000,369 +2988,1735 @@
       "description": "application of physics to the study of the atmosphere. see Wikipedia: Atmospheric physics (Q5334416)",
       "from": "physics",
       "verb": "kind of",
-      "to": "atmospheric"
+      "to": "atmospheric",
+      "translations": {
+        "de": {
+          "name": "Physik der Atmosphäre",
+          "description": "Anwendung der Physik auf die Erforschung der Atmosphäre. siehe Wikipedia: Atmospheric physics (Q5334416)"
+        },
+        "it": {
+          "name": "fisica dell'atmosfera",
+          "description": "applicazione della fisica allo studio dell'atmosfera. vedi Wikipedia: Atmospheric physics (Q5334416)"
+        },
+        "fr": {
+          "name": "physique de l'atmosphère",
+          "description": "application de la physique à l'étude de l'atmosphère. voir Wikipedia : Atmospheric physics (Q5334416)"
+        },
+        "es": {
+          "name": "física atmosférica",
+          "description": "aplicación de la física al estudio de la atmósfera. véase Wikipedia: Atmospheric physics (Q5334416)"
+        },
+        "zh": {
+          "name": "大气物理学",
+          "description": "物理学在大气研究中的应用。参见 Wikipedia: Atmospheric physics (Q5334416)"
+        },
+        "ar": {
+          "name": "فيزياء الغلاف الجوي",
+          "description": "تطبيق الفيزياء على دراسة الغلاف الجوي. انظر Wikipedia: Atmospheric physics (Q5334416)"
+        }
+      }
     },
     {
       "name": "atmospheric chemistry",
       "description": "branch of atmospheric science. see Wikipedia: Atmospheric chemistry (Q287919)",
       "from": "chemistry",
       "verb": "kind of",
-      "to": "atmospheric"
+      "to": "atmospheric",
+      "translations": {
+        "de": {
+          "name": "Atmosphärenchemie",
+          "description": "Teilgebiet der Atmosphärenwissenschaften. siehe Wikipedia: Atmospheric chemistry (Q287919)"
+        },
+        "it": {
+          "name": "chimica dell'atmosfera",
+          "description": "branca delle scienze dell'atmosfera. vedi Wikipedia: Atmospheric chemistry (Q287919)"
+        },
+        "fr": {
+          "name": "chimie de l'atmosphère",
+          "description": "branche des sciences de l'atmosphère. voir Wikipedia : Atmospheric chemistry (Q287919)"
+        },
+        "es": {
+          "name": "química atmosférica",
+          "description": "rama de las ciencias de la atmósfera. véase Wikipedia: Atmospheric chemistry (Q287919)"
+        },
+        "zh": {
+          "name": "大气化学",
+          "description": "大气科学的一个分支。参见 Wikipedia: Atmospheric chemistry (Q287919)"
+        },
+        "ar": {
+          "name": "كيمياء الغلاف الجوي",
+          "description": "فرع من علوم الغلاف الجوي. انظر Wikipedia: Atmospheric chemistry (Q287919)"
+        }
+      }
     },
     {
       "name": "synoptic meteorology",
       "description": "1000-km-order method of measuring weather systems. see Wikipedia: Synoptic scale meteorology (Q1233837)",
       "from": "meteorology",
       "verb": "kind of",
-      "to": "synoptic"
+      "to": "synoptic",
+      "translations": {
+        "de": {
+          "name": "synoptische Meteorologie",
+          "description": "Methode zur Erfassung von Wettersystemen in der Größenordnung von 1000 km. siehe Wikipedia: Synoptic scale meteorology (Q1233837)"
+        },
+        "it": {
+          "name": "meteorologia sinottica",
+          "description": "metodo di misura dei sistemi meteorologici dell'ordine dei 1000 km. vedi Wikipedia: Synoptic scale meteorology (Q1233837)"
+        },
+        "fr": {
+          "name": "météorologie synoptique",
+          "description": "méthode de mesure des systèmes météorologiques de l'ordre de 1000 km. voir Wikipedia : Synoptic scale meteorology (Q1233837)"
+        },
+        "es": {
+          "name": "meteorología sinóptica",
+          "description": "método de medición de los sistemas meteorológicos del orden de 1000 km. véase Wikipedia: Synoptic scale meteorology (Q1233837)"
+        },
+        "zh": {
+          "name": "天气学",
+          "description": "以 1000 千米量级测量天气系统的方法。参见 Wikipedia: Synoptic scale meteorology (Q1233837)"
+        },
+        "ar": {
+          "name": "علم الأرصاد الجوية السينوبتيكي",
+          "description": "طريقة لقياس أنظمة الطقس على نطاق يقارب 1000 كيلومتر. انظر Wikipedia: Synoptic scale meteorology (Q1233837)"
+        }
+      }
     },
     {
       "name": "dynamic meteorology",
       "description": "the study of the motions of the atmosphere of meteorological importance and of the forces that cause them. see Wikipedia: Meteorology#Dynamic meteorology (Q130217834)",
       "from": "meteorology",
       "verb": "kind of",
-      "to": "dynamic"
+      "to": "dynamic",
+      "translations": {
+        "de": {
+          "name": "dynamische Meteorologie",
+          "description": "die Lehre von den meteorologisch bedeutsamen Bewegungen der Atmosphäre und den Kräften, die sie verursachen. siehe Wikipedia: Meteorology#Dynamic meteorology (Q130217834)"
+        },
+        "it": {
+          "name": "meteorologia dinamica",
+          "description": "lo studio dei moti dell'atmosfera di importanza meteorologica e delle forze che li causano. vedi Wikipedia: Meteorology#Dynamic meteorology (Q130217834)"
+        },
+        "fr": {
+          "name": "météorologie dynamique",
+          "description": "l'étude des mouvements de l'atmosphère importants pour la météorologie et des forces qui les provoquent. voir Wikipedia : Meteorology#Dynamic meteorology (Q130217834)"
+        },
+        "es": {
+          "name": "meteorología dinámica",
+          "description": "el estudio de los movimientos de la atmósfera de importancia meteorológica y de las fuerzas que los causan. véase Wikipedia: Meteorology#Dynamic meteorology (Q130217834)"
+        },
+        "zh": {
+          "name": "动力气象学",
+          "description": "研究具有气象意义的大气运动及其成因力的学科。参见 Wikipedia: Meteorology#Dynamic meteorology (Q130217834)"
+        },
+        "ar": {
+          "name": "علم الأرصاد الجوية الديناميكي",
+          "description": "دراسة حركات الغلاف الجوي ذات الأهمية الجوية والقوى المسببة لها. انظر Wikipedia: Meteorology#Dynamic meteorology (Q130217834)"
+        }
+      }
     },
     {
       "name": "weather forecasting",
       "description": "application of science and technology to predict the conditions of the atmosphere for a given location and time. see Wikipedia: Weather forecasting (Q182868)",
       "from": "forecasting",
       "verb": "of",
-      "to": "weather"
+      "to": "weather",
+      "translations": {
+        "de": {
+          "name": "Wettervorhersage",
+          "description": "Anwendung von Wissenschaft und Technik, um den Zustand der Atmosphäre für einen bestimmten Ort und eine bestimmte Zeit vorherzusagen. siehe Wikipedia: Weather forecasting (Q182868)"
+        },
+        "it": {
+          "name": "previsione meteorologica",
+          "description": "applicazione della scienza e della tecnologia per prevedere le condizioni dell'atmosfera in un dato luogo e momento. vedi Wikipedia: Weather forecasting (Q182868)"
+        },
+        "fr": {
+          "name": "prévision météorologique",
+          "description": "application de la science et de la technologie pour prévoir l'état de l'atmosphère en un lieu et à un moment donnés. voir Wikipedia : Weather forecasting (Q182868)"
+        },
+        "es": {
+          "name": "predicción meteorológica",
+          "description": "aplicación de la ciencia y la tecnología para predecir las condiciones de la atmósfera en un lugar y un momento dados. véase Wikipedia: Weather forecasting (Q182868)"
+        },
+        "zh": {
+          "name": "天气预报",
+          "description": "应用科学技术预测某一地点和时间的大气状况。参见 Wikipedia: Weather forecasting (Q182868)"
+        },
+        "ar": {
+          "name": "التنبؤ بالطقس",
+          "description": "تطبيق العلم والتقنية للتنبؤ بحالة الغلاف الجوي في مكان وزمان معينين. انظر Wikipedia: Weather forecasting (Q182868)"
+        }
+      }
     },
     {
       "name": "atmospheric pressure",
       "description": "static pressure exerted by the weight of the atmosphere. see Wikipedia: Atmospheric pressure (Q81809)",
       "from": "pressure",
       "verb": "kind of",
-      "to": "atmospheric"
+      "to": "atmospheric",
+      "translations": {
+        "de": {
+          "name": "Luftdruck",
+          "description": "statischer Druck, der durch das Gewicht der Atmosphäre ausgeübt wird. siehe Wikipedia: Atmospheric pressure (Q81809)"
+        },
+        "it": {
+          "name": "pressione atmosferica",
+          "description": "pressione statica esercitata dal peso dell'atmosfera. vedi Wikipedia: Atmospheric pressure (Q81809)"
+        },
+        "fr": {
+          "name": "pression atmosphérique",
+          "description": "pression statique exercée par le poids de l'atmosphère. voir Wikipedia : Atmospheric pressure (Q81809)"
+        },
+        "es": {
+          "name": "presión atmosférica",
+          "description": "presión estática ejercida por el peso de la atmósfera. véase Wikipedia: Atmospheric pressure (Q81809)"
+        },
+        "zh": {
+          "name": "大气压",
+          "description": "大气的重量所产生的静压强。参见 Wikipedia: Atmospheric pressure (Q81809)"
+        },
+        "ar": {
+          "name": "الضغط الجوي",
+          "description": "الضغط الساكن الناتج عن وزن الغلاف الجوي. انظر Wikipedia: Atmospheric pressure (Q81809)"
+        }
+      }
     },
     {
       "name": "pressure gradient",
       "from": "gradient",
       "verb": "of",
-      "to": "pressure"
+      "to": "pressure",
+      "translations": {
+        "de": {
+          "name": "Druckgradient"
+        },
+        "it": {
+          "name": "gradiente di pressione"
+        },
+        "fr": {
+          "name": "gradient de pression"
+        },
+        "es": {
+          "name": "gradiente de presión"
+        },
+        "zh": {
+          "name": "气压梯度"
+        },
+        "ar": {
+          "name": "تدرج الضغط"
+        }
+      }
     },
     {
       "name": "pressure gradient force",
       "description": "physical force from a pressure differential. see Wikipedia: Pressure-gradient force (Q1541234)",
       "from": "force",
       "verb": "of",
-      "to": "pressure gradient"
+      "to": "pressure gradient",
+      "translations": {
+        "de": {
+          "name": "Druckgradientkraft",
+          "description": "physikalische Kraft, die aus einem Druckunterschied entsteht. siehe Wikipedia: Pressure-gradient force (Q1541234)"
+        },
+        "it": {
+          "name": "forza del gradiente di pressione",
+          "description": "forza fisica dovuta a una differenza di pressione. vedi Wikipedia: Pressure-gradient force (Q1541234)"
+        },
+        "fr": {
+          "name": "force de gradient de pression",
+          "description": "force physique due à une différence de pression. voir Wikipedia : Pressure-gradient force (Q1541234)"
+        },
+        "es": {
+          "name": "fuerza del gradiente de presión",
+          "description": "fuerza física debida a una diferencia de presión. véase Wikipedia: Pressure-gradient force (Q1541234)"
+        },
+        "zh": {
+          "name": "气压梯度力",
+          "description": "由压强差产生的物理力。参见 Wikipedia: Pressure-gradient force (Q1541234)"
+        },
+        "ar": {
+          "name": "قوة تدرج الضغط",
+          "description": "قوة فيزيائية ناتجة عن فرق في الضغط. انظر Wikipedia: Pressure-gradient force (Q1541234)"
+        }
+      }
     },
     {
       "name": "lapse rate",
       "description": "vertical rate of change of temperature in atmosphere. see Wikipedia: Lapse rate (Q66900467)",
       "from": "rate",
       "verb": "of",
-      "to": "lapse"
+      "to": "lapse",
+      "translations": {
+        "de": {
+          "name": "vertikaler Temperaturgradient",
+          "description": "vertikale Änderungsrate der Temperatur in der Atmosphäre. siehe Wikipedia: Lapse rate (Q66900467)"
+        },
+        "it": {
+          "name": "gradiente termico verticale",
+          "description": "tasso di variazione verticale della temperatura nell'atmosfera. vedi Wikipedia: Lapse rate (Q66900467)"
+        },
+        "fr": {
+          "name": "gradient thermique vertical",
+          "description": "taux de variation verticale de la température dans l'atmosphère. voir Wikipedia : Lapse rate (Q66900467)"
+        },
+        "es": {
+          "name": "gradiente térmico vertical",
+          "description": "tasa de variación vertical de la temperatura en la atmósfera. véase Wikipedia: Lapse rate (Q66900467)"
+        },
+        "zh": {
+          "name": "气温直减率",
+          "description": "大气中温度沿垂直方向的变化率。参见 Wikipedia: Lapse rate (Q66900467)"
+        },
+        "ar": {
+          "name": "معدل التناقص الحراري",
+          "description": "معدل التغير الرأسي لدرجة الحرارة في الغلاف الجوي. انظر Wikipedia: Lapse rate (Q66900467)"
+        }
+      }
     },
     {
       "name": "temperature inversion",
       "description": "deviation from the normal change of an atmospheric property with altitude. see Wikipedia: Inversion (meteorology) (Q190096)",
       "from": "inversion",
       "verb": "of",
-      "to": "temperature"
+      "to": "temperature",
+      "translations": {
+        "de": {
+          "name": "Temperaturinversion",
+          "description": "Abweichung von der normalen Änderung einer atmosphärischen Eigenschaft mit der Höhe. siehe Wikipedia: Inversion (meteorology) (Q190096)"
+        },
+        "it": {
+          "name": "inversione termica",
+          "description": "deviazione dalla normale variazione di una proprietà atmosferica con l'altitudine. vedi Wikipedia: Inversion (meteorology) (Q190096)"
+        },
+        "fr": {
+          "name": "inversion de température",
+          "description": "écart par rapport à la variation normale d'une propriété atmosphérique avec l'altitude. voir Wikipedia : Inversion (meteorology) (Q190096)"
+        },
+        "es": {
+          "name": "inversión térmica",
+          "description": "desviación del cambio normal de una propiedad atmosférica con la altitud. véase Wikipedia: Inversion (meteorology) (Q190096)"
+        },
+        "zh": {
+          "name": "逆温",
+          "description": "大气某一属性随高度的正常变化出现的反常。参见 Wikipedia: Inversion (meteorology) (Q190096)"
+        },
+        "ar": {
+          "name": "انقلاب حراري",
+          "description": "انحراف عن التغير الطبيعي لإحدى خصائص الغلاف الجوي مع العلو. انظر Wikipedia: Inversion (meteorology) (Q190096)"
+        }
+      }
     },
     {
       "name": "adiabatic process",
       "description": "thermodynamic process with zero heat transfer. see Wikipedia: Adiabatic process (Q182453)",
       "from": "process",
       "verb": "kind of",
-      "to": "adiabatic"
+      "to": "adiabatic",
+      "translations": {
+        "de": {
+          "name": "adiabatischer Prozess",
+          "description": "thermodynamischer Prozess ohne Wärmeaustausch. siehe Wikipedia: Adiabatic process (Q182453)"
+        },
+        "it": {
+          "name": "processo adiabatico",
+          "description": "processo termodinamico senza scambio di calore. vedi Wikipedia: Adiabatic process (Q182453)"
+        },
+        "fr": {
+          "name": "processus adiabatique",
+          "description": "processus thermodynamique sans transfert de chaleur. voir Wikipedia : Adiabatic process (Q182453)"
+        },
+        "es": {
+          "name": "proceso adiabático",
+          "description": "proceso termodinámico sin transferencia de calor. véase Wikipedia: Adiabatic process (Q182453)"
+        },
+        "zh": {
+          "name": "绝热过程",
+          "description": "没有热量传递的热力学过程。参见 Wikipedia: Adiabatic process (Q182453)"
+        },
+        "ar": {
+          "name": "عملية أديباتية",
+          "description": "عملية ديناميكية حرارية لا يحدث فيها انتقال للحرارة. انظر Wikipedia: Adiabatic process (Q182453)"
+        }
+      }
     },
     {
       "name": "atmospheric convection",
       "description": "atmospheric phenomenon. see Wikipedia: Atmospheric convection (Q931652)",
       "from": "convection",
       "verb": "kind of",
-      "to": "atmospheric"
+      "to": "atmospheric",
+      "translations": {
+        "de": {
+          "name": "atmosphärische Konvektion",
+          "description": "atmosphärisches Phänomen. siehe Wikipedia: Atmospheric convection (Q931652)"
+        },
+        "it": {
+          "name": "convezione atmosferica",
+          "description": "fenomeno atmosferico. vedi Wikipedia: Atmospheric convection (Q931652)"
+        },
+        "fr": {
+          "name": "convection atmosphérique",
+          "description": "phénomène atmosphérique. voir Wikipedia : Atmospheric convection (Q931652)"
+        },
+        "es": {
+          "name": "convección atmosférica",
+          "description": "fenómeno atmosférico. véase Wikipedia: Atmospheric convection (Q931652)"
+        },
+        "zh": {
+          "name": "大气对流",
+          "description": "一种大气现象。参见 Wikipedia: Atmospheric convection (Q931652)"
+        },
+        "ar": {
+          "name": "الحمل الحراري الجوي",
+          "description": "ظاهرة جوية. انظر Wikipedia: Atmospheric convection (Q931652)"
+        }
+      }
     },
     {
       "name": "potential temperature",
       "description": "temperature that a fluid would attain if adiabatically brought to a standard reference pressure. see Wikipedia: Potential temperature (Q760765)",
       "from": "temperature",
       "verb": "kind of",
-      "to": "potential"
+      "to": "potential",
+      "translations": {
+        "de": {
+          "name": "potenzielle Temperatur",
+          "description": "Temperatur, die ein Fluid annähme, wenn es adiabatisch auf einen Standard-Referenzdruck gebracht würde. siehe Wikipedia: Potential temperature (Q760765)"
+        },
+        "it": {
+          "name": "temperatura potenziale",
+          "description": "temperatura che un fluido raggiungerebbe se portato adiabaticamente a una pressione di riferimento standard. vedi Wikipedia: Potential temperature (Q760765)"
+        },
+        "fr": {
+          "name": "température potentielle",
+          "description": "température qu'atteindrait un fluide s'il était amené de manière adiabatique à une pression de référence standard. voir Wikipedia : Potential temperature (Q760765)"
+        },
+        "es": {
+          "name": "temperatura potencial",
+          "description": "temperatura que alcanzaría un fluido si se llevara adiabáticamente a una presión de referencia estándar. véase Wikipedia: Potential temperature (Q760765)"
+        },
+        "zh": {
+          "name": "位温",
+          "description": "流体绝热地变化到标准参考气压时所具有的温度。参见 Wikipedia: Potential temperature (Q760765)"
+        },
+        "ar": {
+          "name": "درجة الحرارة الكامنة",
+          "description": "درجة الحرارة التي يبلغها مائع إذا نُقل أديباتيًا إلى ضغط مرجعي قياسي. انظر Wikipedia: Potential temperature (Q760765)"
+        }
+      }
     },
     {
       "name": "solar irradiance",
       "description": "power per unit area received from the Sun in the form of electromagnetic radiation. see Wikipedia: Solar irradiance (Q7556707)",
       "from": "irradiance",
       "verb": "of",
-      "to": "solar"
+      "to": "solar",
+      "translations": {
+        "de": {
+          "name": "solare Bestrahlungsstärke",
+          "description": "Leistung pro Flächeneinheit, die von der Sonne in Form elektromagnetischer Strahlung empfangen wird. siehe Wikipedia: Solar irradiance (Q7556707)"
+        },
+        "it": {
+          "name": "irradianza solare",
+          "description": "potenza per unità di superficie ricevuta dal Sole sotto forma di radiazione elettromagnetica. vedi Wikipedia: Solar irradiance (Q7556707)"
+        },
+        "fr": {
+          "name": "éclairement énergétique solaire",
+          "description": "puissance par unité de surface reçue du Soleil sous forme de rayonnement électromagnétique. voir Wikipedia : Solar irradiance (Q7556707)"
+        },
+        "es": {
+          "name": "irradiancia solar",
+          "description": "potencia por unidad de superficie recibida del Sol en forma de radiación electromagnética. véase Wikipedia: Solar irradiance (Q7556707)"
+        },
+        "zh": {
+          "name": "太阳辐照度",
+          "description": "以电磁辐射形式从太阳接收到的单位面积功率。参见 Wikipedia: Solar irradiance (Q7556707)"
+        },
+        "ar": {
+          "name": "الإشعاعية الشمسية",
+          "description": "القدرة لكل وحدة مساحة المستقبلة من الشمس على شكل إشعاع كهرومغناطيسي. انظر Wikipedia: Solar irradiance (Q7556707)"
+        }
+      }
     },
     {
       "name": "greenhouse effect",
       "description": "atmospheric heat retention. see Wikipedia: Greenhouse effect (Q41560)",
       "from": "effect",
       "verb": "of",
-      "to": "greenhouse"
+      "to": "greenhouse",
+      "translations": {
+        "de": {
+          "name": "Treibhauseffekt",
+          "description": "Rückhaltung von Wärme durch die Atmosphäre. siehe Wikipedia: Greenhouse effect (Q41560)"
+        },
+        "it": {
+          "name": "effetto serra",
+          "description": "trattenimento del calore da parte dell'atmosfera. vedi Wikipedia: Greenhouse effect (Q41560)"
+        },
+        "fr": {
+          "name": "effet de serre",
+          "description": "rétention de la chaleur par l'atmosphère. voir Wikipedia : Greenhouse effect (Q41560)"
+        },
+        "es": {
+          "name": "efecto invernadero",
+          "description": "retención del calor por la atmósfera. véase Wikipedia: Greenhouse effect (Q41560)"
+        },
+        "zh": {
+          "name": "温室效应",
+          "description": "大气对热量的截留。参见 Wikipedia: Greenhouse effect (Q41560)"
+        },
+        "ar": {
+          "name": "تأثير الدفيئة",
+          "description": "احتباس الحرارة في الغلاف الجوي. انظر Wikipedia: Greenhouse effect (Q41560)"
+        }
+      }
     },
     {
       "name": "longwave radiation",
       "from": "radiation",
       "verb": "kind of",
-      "to": "longwave"
+      "to": "longwave",
+      "translations": {
+        "de": {
+          "name": "langwellige Strahlung"
+        },
+        "it": {
+          "name": "radiazione a onde lunghe"
+        },
+        "fr": {
+          "name": "rayonnement à ondes longues"
+        },
+        "es": {
+          "name": "radiación de onda larga"
+        },
+        "zh": {
+          "name": "长波辐射"
+        },
+        "ar": {
+          "name": "الإشعاع طويل الموجة"
+        }
+      }
     },
     {
       "name": "outgoing longwave radiation",
       "description": "electromagnetic radiation of wavelengths between 3.0 and 100 μm emitted from Earth and its atmosphere out to space in the form of thermal radiation. see Wikipedia: Outgoing longwave radiation (Q2999493)",
       "from": "longwave radiation",
       "verb": "kind of",
-      "to": "outgoing"
+      "to": "outgoing",
+      "translations": {
+        "de": {
+          "name": "ausgehende langwellige Strahlung",
+          "description": "elektromagnetische Strahlung mit Wellenlängen zwischen 3,0 und 100 μm, die von der Erde und ihrer Atmosphäre in Form von Wärmestrahlung in den Weltraum abgegeben wird. siehe Wikipedia: Outgoing longwave radiation (Q2999493)"
+        },
+        "it": {
+          "name": "radiazione a onde lunghe uscente",
+          "description": "radiazione elettromagnetica con lunghezze d'onda tra 3,0 e 100 μm emessa dalla Terra e dalla sua atmosfera verso lo spazio sotto forma di radiazione termica. vedi Wikipedia: Outgoing longwave radiation (Q2999493)"
+        },
+        "fr": {
+          "name": "rayonnement sortant à ondes longues",
+          "description": "rayonnement électromagnétique de longueurs d'onde comprises entre 3,0 et 100 μm émis par la Terre et son atmosphère vers l'espace sous forme de rayonnement thermique. voir Wikipedia : Outgoing longwave radiation (Q2999493)"
+        },
+        "es": {
+          "name": "radiación saliente de onda larga",
+          "description": "radiación electromagnética de longitudes de onda entre 3,0 y 100 μm emitida por la Tierra y su atmósfera hacia el espacio en forma de radiación térmica. véase Wikipedia: Outgoing longwave radiation (Q2999493)"
+        },
+        "zh": {
+          "name": "射出长波辐射",
+          "description": "地球及其大气以热辐射形式向太空发射的波长在 3.0 至 100 μm 之间的电磁辐射。参见 Wikipedia: Outgoing longwave radiation (Q2999493)"
+        },
+        "ar": {
+          "name": "الإشعاع الصادر طويل الموجة",
+          "description": "إشعاع كهرومغناطيسي بأطوال موجية بين 3.0 و100 μm ينبعث من الأرض وغلافها الجوي إلى الفضاء على شكل إشعاع حراري. انظر Wikipedia: Outgoing longwave radiation (Q2999493)"
+        }
+      }
     },
     {
       "name": "shortwave radiation",
       "description": "type of radiant energy. see Wikipedia: Shortwave radiation (Q7502259)",
       "from": "radiation",
       "verb": "kind of",
-      "to": "shortwave"
+      "to": "shortwave",
+      "translations": {
+        "de": {
+          "name": "kurzwellige Strahlung",
+          "description": "Art der Strahlungsenergie. siehe Wikipedia: Shortwave radiation (Q7502259)"
+        },
+        "it": {
+          "name": "radiazione a onde corte",
+          "description": "tipo di energia radiante. vedi Wikipedia: Shortwave radiation (Q7502259)"
+        },
+        "fr": {
+          "name": "rayonnement à ondes courtes",
+          "description": "type d'énergie rayonnante. voir Wikipedia : Shortwave radiation (Q7502259)"
+        },
+        "es": {
+          "name": "radiación de onda corta",
+          "description": "tipo de energía radiante. véase Wikipedia: Shortwave radiation (Q7502259)"
+        },
+        "zh": {
+          "name": "短波辐射",
+          "description": "一种辐射能。参见 Wikipedia: Shortwave radiation (Q7502259)"
+        },
+        "ar": {
+          "name": "الإشعاع قصير الموجة",
+          "description": "نوع من الطاقة الإشعاعية. انظر Wikipedia: Shortwave radiation (Q7502259)"
+        }
+      }
     },
     {
       "name": "solar constant",
       "description": "intensity of sunlight. see Wikipedia: Solar constant (Q335272)",
       "from": "constant",
       "verb": "of",
-      "to": "solar"
+      "to": "solar",
+      "translations": {
+        "de": {
+          "name": "Solarkonstante",
+          "description": "Intensität des Sonnenlichts. siehe Wikipedia: Solar constant (Q335272)"
+        },
+        "it": {
+          "name": "costante solare",
+          "description": "intensità della luce solare. vedi Wikipedia: Solar constant (Q335272)"
+        },
+        "fr": {
+          "name": "constante solaire",
+          "description": "intensité de la lumière solaire. voir Wikipedia : Solar constant (Q335272)"
+        },
+        "es": {
+          "name": "constante solar",
+          "description": "intensidad de la luz solar. véase Wikipedia: Solar constant (Q335272)"
+        },
+        "zh": {
+          "name": "太阳常数",
+          "description": "太阳光的强度。参见 Wikipedia: Solar constant (Q335272)"
+        },
+        "ar": {
+          "name": "الثابت الشمسي",
+          "description": "شدة ضوء الشمس. انظر Wikipedia: Solar constant (Q335272)"
+        }
+      }
     },
     {
       "name": "Coriolis force",
       "description": "apparent or fictitious force on objects moving within a reference frame that rotates with respect to an inertial frame. see Wikipedia: Coriolis force (Q169973)",
       "from": "force",
       "verb": "of",
-      "to": "Coriolis"
+      "to": "Coriolis",
+      "translations": {
+        "de": {
+          "name": "Corioliskraft",
+          "description": "Schein- oder Trägheitskraft auf Körper, die sich in einem Bezugssystem bewegen, das sich gegenüber einem Inertialsystem dreht. siehe Wikipedia: Coriolis force (Q169973)"
+        },
+        "it": {
+          "name": "forza di Coriolis",
+          "description": "forza apparente o fittizia che agisce sugli oggetti in moto in un sistema di riferimento che ruota rispetto a un sistema inerziale. vedi Wikipedia: Coriolis force (Q169973)"
+        },
+        "fr": {
+          "name": "force de Coriolis",
+          "description": "force apparente ou fictive qui s'exerce sur les objets en mouvement dans un référentiel en rotation par rapport à un référentiel inertiel. voir Wikipedia : Coriolis force (Q169973)"
+        },
+        "es": {
+          "name": "fuerza de Coriolis",
+          "description": "fuerza aparente o ficticia sobre los objetos que se mueven en un sistema de referencia que gira respecto a un sistema inercial. véase Wikipedia: Coriolis force (Q169973)"
+        },
+        "zh": {
+          "name": "科里奥利力",
+          "description": "作用于在相对惯性系旋转的参考系中运动的物体上的视在力或虚拟力。参见 Wikipedia: Coriolis force (Q169973)"
+        },
+        "ar": {
+          "name": "قوة كوريوليس",
+          "description": "قوة ظاهرية أو وهمية تؤثر في الأجسام المتحركة داخل إطار مرجعي يدور بالنسبة إلى إطار قصوري. انظر Wikipedia: Coriolis force (Q169973)"
+        }
+      }
     },
     {
       "name": "geostrophic wind",
       "description": "theoretical wind that would result from an exact balance between the Coriolis force and the pressure gradient force. see Wikipedia: Geostrophic wind (Q929043)",
       "from": "wind",
       "verb": "kind of",
-      "to": "geostrophic"
+      "to": "geostrophic",
+      "translations": {
+        "de": {
+          "name": "geostrophischer Wind",
+          "description": "theoretischer Wind, der sich aus einem exakten Gleichgewicht zwischen der Corioliskraft und der Druckgradientkraft ergäbe. siehe Wikipedia: Geostrophic wind (Q929043)"
+        },
+        "it": {
+          "name": "vento geostrofico",
+          "description": "vento teorico che risulterebbe da un equilibrio esatto tra la forza di Coriolis e la forza del gradiente di pressione. vedi Wikipedia: Geostrophic wind (Q929043)"
+        },
+        "fr": {
+          "name": "vent géostrophique",
+          "description": "vent théorique qui résulterait d'un équilibre exact entre la force de Coriolis et la force de gradient de pression. voir Wikipedia : Geostrophic wind (Q929043)"
+        },
+        "es": {
+          "name": "viento geostrófico",
+          "description": "viento teórico que resultaría de un equilibrio exacto entre la fuerza de Coriolis y la fuerza del gradiente de presión. véase Wikipedia: Geostrophic wind (Q929043)"
+        },
+        "zh": {
+          "name": "地转风",
+          "description": "科里奥利力与气压梯度力完全平衡时所产生的理论风。参见 Wikipedia: Geostrophic wind (Q929043)"
+        },
+        "ar": {
+          "name": "الرياح الجيوستروفية",
+          "description": "رياح نظرية تنتج عن توازن تام بين قوة كوريوليس وقوة تدرج الضغط. انظر Wikipedia: Geostrophic wind (Q929043)"
+        }
+      }
     },
     {
       "name": "ozone layer",
       "description": "region of Earth's stratosphere that absorbs most of the Sun's UV radiation. see Wikipedia: Ozone layer (Q79995)",
       "from": "layer",
       "verb": "of",
-      "to": "ozone"
+      "to": "ozone",
+      "translations": {
+        "de": {
+          "name": "Ozonschicht",
+          "description": "Bereich der Stratosphäre der Erde, der den größten Teil der UV-Strahlung der Sonne absorbiert. siehe Wikipedia: Ozone layer (Q79995)"
+        },
+        "it": {
+          "name": "strato di ozono",
+          "description": "regione della stratosfera terrestre che assorbe la maggior parte della radiazione UV del Sole. vedi Wikipedia: Ozone layer (Q79995)"
+        },
+        "fr": {
+          "name": "couche d'ozone",
+          "description": "région de la stratosphère terrestre qui absorbe la plus grande partie du rayonnement UV du Soleil. voir Wikipedia : Ozone layer (Q79995)"
+        },
+        "es": {
+          "name": "capa de ozono",
+          "description": "región de la estratosfera terrestre que absorbe la mayor parte de la radiación UV del Sol. véase Wikipedia: Ozone layer (Q79995)"
+        },
+        "zh": {
+          "name": "臭氧层",
+          "description": "地球平流层中吸收大部分太阳紫外辐射的区域。参见 Wikipedia: Ozone layer (Q79995)"
+        },
+        "ar": {
+          "name": "طبقة الأوزون",
+          "description": "منطقة من الستراتوسفير الأرضي تمتص معظم الأشعة فوق البنفسجية الصادرة عن الشمس. انظر Wikipedia: Ozone layer (Q79995)"
+        }
+      }
     },
     {
       "name": "water cycle",
       "description": "continuous movement of water on, above and below the surface of the Earth. see Wikipedia: Water cycle (Q81041)",
       "from": "cycle",
       "verb": "of",
-      "to": "water"
+      "to": "water",
+      "translations": {
+        "de": {
+          "name": "Wasserkreislauf",
+          "description": "fortwährende Bewegung des Wassers auf, über und unter der Erdoberfläche. siehe Wikipedia: Water cycle (Q81041)"
+        },
+        "it": {
+          "name": "ciclo dell'acqua",
+          "description": "movimento continuo dell'acqua sulla, sopra e sotto la superficie della Terra. vedi Wikipedia: Water cycle (Q81041)"
+        },
+        "fr": {
+          "name": "cycle de l'eau",
+          "description": "mouvement continu de l'eau sur, au-dessus et au-dessous de la surface de la Terre. voir Wikipedia : Water cycle (Q81041)"
+        },
+        "es": {
+          "name": "ciclo del agua",
+          "description": "movimiento continuo del agua sobre, por encima y por debajo de la superficie de la Tierra. véase Wikipedia: Water cycle (Q81041)"
+        },
+        "zh": {
+          "name": "水循环",
+          "description": "水在地球表面、上方和下方的持续运动。参见 Wikipedia: Water cycle (Q81041)"
+        },
+        "ar": {
+          "name": "دورة الماء",
+          "description": "الحركة المستمرة للماء على سطح الأرض وفوقه وتحته. انظر Wikipedia: Water cycle (Q81041)"
+        }
+      }
     },
     {
       "name": "air mass",
       "description": "widespread body of air approximately homogeneous in its horizontal extent with vertical temperature and moisture variations that are approximately the same over its horizontal extent. see Wikipedia: Air mass (Q216823)",
       "from": "mass",
       "verb": "of",
-      "to": "air"
+      "to": "air",
+      "translations": {
+        "de": {
+          "name": "Luftmasse",
+          "description": "ausgedehnter Luftkörper, der in seiner horizontalen Ausdehnung annähernd homogen ist und dessen vertikale Temperatur- und Feuchteverläufe über diese Ausdehnung annähernd gleich sind. siehe Wikipedia: Air mass (Q216823)"
+        },
+        "it": {
+          "name": "massa d'aria",
+          "description": "vasto volume d'aria approssimativamente omogeneo nella sua estensione orizzontale, con variazioni verticali di temperatura e umidità approssimativamente uguali su tutta la sua estensione orizzontale. vedi Wikipedia: Air mass (Q216823)"
+        },
+        "fr": {
+          "name": "masse d'air",
+          "description": "vaste volume d'air à peu près homogène dans son étendue horizontale, dont les variations verticales de température et d'humidité sont à peu près les mêmes sur toute cette étendue. voir Wikipedia : Air mass (Q216823)"
+        },
+        "es": {
+          "name": "masa de aire",
+          "description": "extenso volumen de aire aproximadamente homogéneo en su extensión horizontal, con variaciones verticales de temperatura y humedad aproximadamente iguales en toda su extensión horizontal. véase Wikipedia: Air mass (Q216823)"
+        },
+        "zh": {
+          "name": "气团",
+          "description": "在水平范围内大致均匀的大范围空气，其温度和湿度的垂直变化在整个水平范围内大致相同。参见 Wikipedia: Air mass (Q216823)"
+        },
+        "ar": {
+          "name": "كتلة هوائية",
+          "description": "حجم واسع من الهواء متجانس تقريبًا في امتداده الأفقي، تتشابه فيه تغيرات درجة الحرارة والرطوبة الرأسية تقريبًا على كامل امتداده الأفقي. انظر Wikipedia: Air mass (Q216823)"
+        }
+      }
     },
     {
       "name": "weather front",
       "description": "boundary separating two masses of air of different densities. see Wikipedia: Weather front (Q189796)",
       "from": "front",
       "verb": "of",
-      "to": "weather"
+      "to": "weather",
+      "translations": {
+        "de": {
+          "name": "Wetterfront",
+          "description": "Grenze, die zwei Luftmassen unterschiedlicher Dichte trennt. siehe Wikipedia: Weather front (Q189796)"
+        },
+        "it": {
+          "name": "fronte meteorologico",
+          "description": "confine che separa due masse d'aria di densità diversa. vedi Wikipedia: Weather front (Q189796)"
+        },
+        "fr": {
+          "name": "front météorologique",
+          "description": "limite séparant deux masses d'air de densités différentes. voir Wikipedia : Weather front (Q189796)"
+        },
+        "es": {
+          "name": "frente meteorológico",
+          "description": "límite que separa dos masas de aire de distinta densidad. véase Wikipedia: Weather front (Q189796)"
+        },
+        "zh": {
+          "name": "锋面",
+          "description": "分隔两种不同密度气团的边界。参见 Wikipedia: Weather front (Q189796)"
+        },
+        "ar": {
+          "name": "جبهة جوية",
+          "description": "حد يفصل بين كتلتين هوائيتين مختلفتي الكثافة. انظر Wikipedia: Weather front (Q189796)"
+        }
+      }
     },
     {
       "name": "cold front",
       "description": "leading edge of a cooler mass of air. see Wikipedia: Cold front (Q210316)",
       "from": "front",
       "verb": "kind of",
-      "to": "cold"
+      "to": "cold",
+      "translations": {
+        "de": {
+          "name": "Kaltfront",
+          "description": "Vorderkante einer kühleren Luftmasse. siehe Wikipedia: Cold front (Q210316)"
+        },
+        "it": {
+          "name": "fronte freddo",
+          "description": "bordo anteriore di una massa d'aria più fredda. vedi Wikipedia: Cold front (Q210316)"
+        },
+        "fr": {
+          "name": "front froid",
+          "description": "bord avant d'une masse d'air plus froide. voir Wikipedia : Cold front (Q210316)"
+        },
+        "es": {
+          "name": "frente frío",
+          "description": "borde delantero de una masa de aire más fría. véase Wikipedia: Cold front (Q210316)"
+        },
+        "zh": {
+          "name": "冷锋",
+          "description": "较冷气团的前缘。参见 Wikipedia: Cold front (Q210316)"
+        },
+        "ar": {
+          "name": "جبهة باردة",
+          "description": "الحافة الأمامية لكتلة هوائية أبرد. انظر Wikipedia: Cold front (Q210316)"
+        }
+      }
     },
     {
       "name": "warm front",
       "description": "boundary of advancing mass of warm air. see Wikipedia: Warm front (Q537536)",
       "from": "front",
       "verb": "kind of",
-      "to": "warm"
+      "to": "warm",
+      "translations": {
+        "de": {
+          "name": "Warmfront",
+          "description": "Grenze einer vordringenden warmen Luftmasse. siehe Wikipedia: Warm front (Q537536)"
+        },
+        "it": {
+          "name": "fronte caldo",
+          "description": "limite di una massa d'aria calda che avanza. vedi Wikipedia: Warm front (Q537536)"
+        },
+        "fr": {
+          "name": "front chaud",
+          "description": "limite d'une masse d'air chaud qui avance. voir Wikipedia : Warm front (Q537536)"
+        },
+        "es": {
+          "name": "frente cálido",
+          "description": "límite de una masa de aire cálido que avanza. véase Wikipedia: Warm front (Q537536)"
+        },
+        "zh": {
+          "name": "暖锋",
+          "description": "推进中的暖气团的边界。参见 Wikipedia: Warm front (Q537536)"
+        },
+        "ar": {
+          "name": "جبهة دافئة",
+          "description": "حد كتلة هوائية دافئة متقدمة. انظر Wikipedia: Warm front (Q537536)"
+        }
+      }
     },
     {
       "name": "occluded front",
       "description": "part of cyclone formation. see Wikipedia: Occluded front (Q747330)",
       "from": "front",
       "verb": "kind of",
-      "to": "occluded"
+      "to": "occluded",
+      "translations": {
+        "de": {
+          "name": "Okklusionsfront",
+          "description": "Teil der Entstehung einer Zyklone. siehe Wikipedia: Occluded front (Q747330)"
+        },
+        "it": {
+          "name": "fronte occluso",
+          "description": "parte della formazione di un ciclone. vedi Wikipedia: Occluded front (Q747330)"
+        },
+        "fr": {
+          "name": "front occlus",
+          "description": "partie de la formation d'un cyclone. voir Wikipedia : Occluded front (Q747330)"
+        },
+        "es": {
+          "name": "frente ocluido",
+          "description": "parte de la formación de un ciclón. véase Wikipedia: Occluded front (Q747330)"
+        },
+        "zh": {
+          "name": "锢囚锋",
+          "description": "气旋形成过程的一部分。参见 Wikipedia: Occluded front (Q747330)"
+        },
+        "ar": {
+          "name": "جبهة منسدة",
+          "description": "جزء من تكوّن الإعصار الحلزوني. انظر Wikipedia: Occluded front (Q747330)"
+        }
+      }
     },
     {
       "name": "stationary front",
       "description": "weather front. see Wikipedia: Stationary front (Q1194255)",
       "from": "front",
       "verb": "kind of",
-      "to": "stationary"
+      "to": "stationary",
+      "translations": {
+        "de": {
+          "name": "stationäre Front",
+          "description": "Wetterfront. siehe Wikipedia: Stationary front (Q1194255)"
+        },
+        "it": {
+          "name": "fronte stazionario",
+          "description": "fronte meteorologico. vedi Wikipedia: Stationary front (Q1194255)"
+        },
+        "fr": {
+          "name": "front stationnaire",
+          "description": "front météorologique. voir Wikipedia : Stationary front (Q1194255)"
+        },
+        "es": {
+          "name": "frente estacionario",
+          "description": "frente meteorológico. véase Wikipedia: Stationary front (Q1194255)"
+        },
+        "zh": {
+          "name": "静止锋",
+          "description": "一种锋面。参见 Wikipedia: Stationary front (Q1194255)"
+        },
+        "ar": {
+          "name": "جبهة مستقرة",
+          "description": "جبهة جوية. انظر Wikipedia: Stationary front (Q1194255)"
+        }
+      }
     },
     {
       "name": "wind speed",
       "description": "measure. see Wikipedia: Wind speed (Q1464943)",
       "from": "speed",
       "verb": "of",
-      "to": "wind"
+      "to": "wind",
+      "translations": {
+        "de": {
+          "name": "Windgeschwindigkeit",
+          "description": "Messgröße. siehe Wikipedia: Wind speed (Q1464943)"
+        },
+        "it": {
+          "name": "velocità del vento",
+          "description": "misura. vedi Wikipedia: Wind speed (Q1464943)"
+        },
+        "fr": {
+          "name": "vitesse du vent",
+          "description": "mesure. voir Wikipedia : Wind speed (Q1464943)"
+        },
+        "es": {
+          "name": "velocidad del viento",
+          "description": "medida. véase Wikipedia: Wind speed (Q1464943)"
+        },
+        "zh": {
+          "name": "风速",
+          "description": "一种量度。参见 Wikipedia: Wind speed (Q1464943)"
+        },
+        "ar": {
+          "name": "سرعة الرياح",
+          "description": "مقياس. انظر Wikipedia: Wind speed (Q1464943)"
+        }
+      }
     },
     {
       "name": "wind direction",
       "description": "geographic direction from which a wind blows. see Wikipedia: Wind direction (Q1057900)",
       "from": "direction",
       "verb": "of",
-      "to": "wind"
+      "to": "wind",
+      "translations": {
+        "de": {
+          "name": "Windrichtung",
+          "description": "geographische Richtung, aus der ein Wind weht. siehe Wikipedia: Wind direction (Q1057900)"
+        },
+        "it": {
+          "name": "direzione del vento",
+          "description": "direzione geografica da cui soffia un vento. vedi Wikipedia: Wind direction (Q1057900)"
+        },
+        "fr": {
+          "name": "direction du vent",
+          "description": "direction géographique d'où souffle un vent. voir Wikipedia : Wind direction (Q1057900)"
+        },
+        "es": {
+          "name": "dirección del viento",
+          "description": "dirección geográfica desde la que sopla un viento. véase Wikipedia: Wind direction (Q1057900)"
+        },
+        "zh": {
+          "name": "风向",
+          "description": "风吹来的地理方向。参见 Wikipedia: Wind direction (Q1057900)"
+        },
+        "ar": {
+          "name": "اتجاه الرياح",
+          "description": "الاتجاه الجغرافي الذي تهب منه الرياح. انظر Wikipedia: Wind direction (Q1057900)"
+        }
+      }
     },
     {
       "name": "jet stream",
       "description": "fast-flowing atmospheric air-current. see Wikipedia: Jet stream (Q202325)",
       "from": "stream",
       "verb": "kind of",
-      "to": "jet"
+      "to": "jet",
+      "translations": {
+        "de": {
+          "name": "Strahlstrom",
+          "description": "schnell fließende atmosphärische Luftströmung. siehe Wikipedia: Jet stream (Q202325)"
+        },
+        "it": {
+          "name": "corrente a getto",
+          "description": "corrente d'aria atmosferica a flusso rapido. vedi Wikipedia: Jet stream (Q202325)"
+        },
+        "fr": {
+          "name": "courant-jet",
+          "description": "courant d'air atmosphérique rapide. voir Wikipedia : Jet stream (Q202325)"
+        },
+        "es": {
+          "name": "corriente en chorro",
+          "description": "corriente de aire atmosférica de flujo rápido. véase Wikipedia: Jet stream (Q202325)"
+        },
+        "zh": {
+          "name": "急流",
+          "description": "快速流动的大气气流。参见 Wikipedia: Jet stream (Q202325)"
+        },
+        "ar": {
+          "name": "التيار النفاث",
+          "description": "تيار هوائي جوي سريع التدفق. انظر Wikipedia: Jet stream (Q202325)"
+        }
+      }
     },
     {
       "name": "trade winds",
       "description": "permanent east-to-west prevailing winds that flow in the Earth's equatorial region. see Wikipedia: Trade winds (Q160603)",
       "from": "wind",
       "verb": "kind of",
-      "to": "trade"
+      "to": "trade",
+      "translations": {
+        "de": {
+          "name": "Passatwinde",
+          "description": "beständige, von Ost nach West wehende vorherrschende Winde in der Äquatorregion der Erde. siehe Wikipedia: Trade winds (Q160603)"
+        },
+        "it": {
+          "name": "alisei",
+          "description": "venti dominanti permanenti da est a ovest che soffiano nella regione equatoriale della Terra. vedi Wikipedia: Trade winds (Q160603)"
+        },
+        "fr": {
+          "name": "alizés",
+          "description": "vents dominants permanents d'est en ouest qui soufflent dans la région équatoriale de la Terre. voir Wikipedia : Trade winds (Q160603)"
+        },
+        "es": {
+          "name": "vientos alisios",
+          "description": "vientos dominantes permanentes de este a oeste que soplan en la región ecuatorial de la Tierra. véase Wikipedia: Trade winds (Q160603)"
+        },
+        "zh": {
+          "name": "信风",
+          "description": "在地球赤道地区由东向西吹的常年盛行风。参见 Wikipedia: Trade winds (Q160603)"
+        },
+        "ar": {
+          "name": "الرياح التجارية",
+          "description": "رياح سائدة دائمة تهب من الشرق إلى الغرب في المنطقة الاستوائية من الأرض. انظر Wikipedia: Trade winds (Q160603)"
+        }
+      }
     },
     {
       "name": "tropical cyclone",
       "description": "rapidly rotating storm system that forms in the tropics. see Wikipedia: Tropical cyclone (Q8092)",
       "from": "cyclone",
       "verb": "kind of",
-      "to": "tropical"
+      "to": "tropical",
+      "translations": {
+        "de": {
+          "name": "tropischer Wirbelsturm",
+          "description": "schnell rotierendes Sturmsystem, das sich in den Tropen bildet. siehe Wikipedia: Tropical cyclone (Q8092)"
+        },
+        "it": {
+          "name": "ciclone tropicale",
+          "description": "sistema tempestoso in rapida rotazione che si forma ai tropici. vedi Wikipedia: Tropical cyclone (Q8092)"
+        },
+        "fr": {
+          "name": "cyclone tropical",
+          "description": "système orageux en rotation rapide qui se forme sous les tropiques. voir Wikipedia : Tropical cyclone (Q8092)"
+        },
+        "es": {
+          "name": "ciclón tropical",
+          "description": "sistema de tormentas de rotación rápida que se forma en los trópicos. véase Wikipedia: Tropical cyclone (Q8092)"
+        },
+        "zh": {
+          "name": "热带气旋",
+          "description": "在热带形成的快速旋转的风暴系统。参见 Wikipedia: Tropical cyclone (Q8092)"
+        },
+        "ar": {
+          "name": "إعصار مداري",
+          "description": "نظام عاصف سريع الدوران يتشكل في المناطق المدارية. انظر Wikipedia: Tropical cyclone (Q8092)"
+        }
+      }
     },
     {
       "name": "relative humidity",
       "description": "the ratio of the partial pressure of the water vapor in the air to the saturation vapor pressure of water at the same temperature. see Wikipedia: Humidity#Relative humidity (Q2499617)",
       "from": "humidity",
       "verb": "kind of",
-      "to": "relative"
+      "to": "relative",
+      "translations": {
+        "de": {
+          "name": "relative Luftfeuchtigkeit",
+          "description": "das Verhältnis des Partialdrucks des Wasserdampfs in der Luft zum Sättigungsdampfdruck des Wassers bei derselben Temperatur. siehe Wikipedia: Humidity#Relative humidity (Q2499617)"
+        },
+        "it": {
+          "name": "umidità relativa",
+          "description": "il rapporto tra la pressione parziale del vapore acqueo nell'aria e la pressione di vapore saturo dell'acqua alla stessa temperatura. vedi Wikipedia: Humidity#Relative humidity (Q2499617)"
+        },
+        "fr": {
+          "name": "humidité relative",
+          "description": "le rapport entre la pression partielle de la vapeur d'eau dans l'air et la pression de vapeur saturante de l'eau à la même température. voir Wikipedia : Humidity#Relative humidity (Q2499617)"
+        },
+        "es": {
+          "name": "humedad relativa",
+          "description": "la razón entre la presión parcial del vapor de agua en el aire y la presión de vapor de saturación del agua a la misma temperatura. véase Wikipedia: Humidity#Relative humidity (Q2499617)"
+        },
+        "zh": {
+          "name": "相对湿度",
+          "description": "空气中水汽分压与同温度下水的饱和蒸气压之比。参见 Wikipedia: Humidity#Relative humidity (Q2499617)"
+        },
+        "ar": {
+          "name": "الرطوبة النسبية",
+          "description": "نسبة الضغط الجزئي لبخار الماء في الهواء إلى ضغط البخار المشبع للماء عند درجة الحرارة نفسها. انظر Wikipedia: Humidity#Relative humidity (Q2499617)"
+        }
+      }
     },
     {
       "name": "specific humidity",
       "description": "the ratio of the mass of the water vapor to the total mass of the moist air in a parcel of air. see Wikipedia: Humidity#Specific humidity (Q2253551)",
       "from": "humidity",
       "verb": "kind of",
-      "to": "specific"
+      "to": "specific",
+      "translations": {
+        "de": {
+          "name": "spezifische Luftfeuchtigkeit",
+          "description": "das Verhältnis der Masse des Wasserdampfs zur Gesamtmasse der feuchten Luft in einem Luftpaket. siehe Wikipedia: Humidity#Specific humidity (Q2253551)"
+        },
+        "it": {
+          "name": "umidità specifica",
+          "description": "il rapporto tra la massa del vapore acqueo e la massa totale dell'aria umida in una particella d'aria. vedi Wikipedia: Humidity#Specific humidity (Q2253551)"
+        },
+        "fr": {
+          "name": "humidité spécifique",
+          "description": "le rapport entre la masse de la vapeur d'eau et la masse totale de l'air humide dans une parcelle d'air. voir Wikipedia : Humidity#Specific humidity (Q2253551)"
+        },
+        "es": {
+          "name": "humedad específica",
+          "description": "la razón entre la masa del vapor de agua y la masa total del aire húmedo en una parcela de aire. véase Wikipedia: Humidity#Specific humidity (Q2253551)"
+        },
+        "zh": {
+          "name": "比湿",
+          "description": "气块中水汽质量与湿空气总质量之比。参见 Wikipedia: Humidity#Specific humidity (Q2253551)"
+        },
+        "ar": {
+          "name": "الرطوبة النوعية",
+          "description": "نسبة كتلة بخار الماء إلى الكتلة الكلية للهواء الرطب في طرد هوائي. انظر Wikipedia: Humidity#Specific humidity (Q2253551)"
+        }
+      }
     },
     {
       "name": "mixing ratio",
       "description": "abundance of one component of a mixture relative to others. see Wikipedia: Mixing ratio (Q171293)",
       "from": "ratio",
       "verb": "of",
-      "to": "mixing"
+      "to": "mixing",
+      "translations": {
+        "de": {
+          "name": "Mischungsverhältnis",
+          "description": "Anteil eines Bestandteils eines Gemischs im Verhältnis zu den anderen. siehe Wikipedia: Mixing ratio (Q171293)"
+        },
+        "it": {
+          "name": "rapporto di mescolanza",
+          "description": "abbondanza di un componente di una miscela rispetto agli altri. vedi Wikipedia: Mixing ratio (Q171293)"
+        },
+        "fr": {
+          "name": "rapport de mélange",
+          "description": "abondance d'un composant d'un mélange par rapport aux autres. voir Wikipedia : Mixing ratio (Q171293)"
+        },
+        "es": {
+          "name": "razón de mezcla",
+          "description": "abundancia de un componente de una mezcla en relación con los demás. véase Wikipedia: Mixing ratio (Q171293)"
+        },
+        "zh": {
+          "name": "混合比",
+          "description": "混合物中一种组分相对于其他组分的含量。参见 Wikipedia: Mixing ratio (Q171293)"
+        },
+        "ar": {
+          "name": "نسبة الخلط",
+          "description": "وفرة أحد مكونات خليط بالنسبة إلى المكونات الأخرى. انظر Wikipedia: Mixing ratio (Q171293)"
+        }
+      }
     },
     {
       "name": "dew point",
       "description": "temperature at which air becomes saturated with water vapour. see Wikipedia: Dew point (Q178828)",
       "from": "point",
       "verb": "of",
-      "to": "dew"
+      "to": "dew",
+      "translations": {
+        "de": {
+          "name": "Taupunkt",
+          "description": "Temperatur, bei der die Luft mit Wasserdampf gesättigt ist. siehe Wikipedia: Dew point (Q178828)"
+        },
+        "it": {
+          "name": "punto di rugiada",
+          "description": "temperatura alla quale l'aria diventa satura di vapore acqueo. vedi Wikipedia: Dew point (Q178828)"
+        },
+        "fr": {
+          "name": "point de rosée",
+          "description": "température à laquelle l'air devient saturé en vapeur d'eau. voir Wikipedia : Dew point (Q178828)"
+        },
+        "es": {
+          "name": "punto de rocío",
+          "description": "temperatura a la que el aire se satura de vapor de agua. véase Wikipedia: Dew point (Q178828)"
+        },
+        "zh": {
+          "name": "露点",
+          "description": "空气被水汽饱和时的温度。参见 Wikipedia: Dew point (Q178828)"
+        },
+        "ar": {
+          "name": "نقطة الندى",
+          "description": "درجة الحرارة التي يصبح عندها الهواء مشبعًا ببخار الماء. انظر Wikipedia: Dew point (Q178828)"
+        }
+      }
     },
     {
       "name": "water vapor",
       "description": "gaseous phase of water; unlike other forms of water, water vapor is invisible. see Wikipedia: Water vapor (Q190120)",
       "from": "vapor",
       "verb": "of",
-      "to": "water"
+      "to": "water",
+      "translations": {
+        "de": {
+          "name": "Wasserdampf",
+          "description": "gasförmige Phase des Wassers; anders als andere Formen des Wassers ist Wasserdampf unsichtbar. siehe Wikipedia: Water vapor (Q190120)"
+        },
+        "it": {
+          "name": "vapore acqueo",
+          "description": "fase gassosa dell'acqua; a differenza delle altre forme dell'acqua, il vapore acqueo è invisibile. vedi Wikipedia: Water vapor (Q190120)"
+        },
+        "fr": {
+          "name": "vapeur d'eau",
+          "description": "phase gazeuse de l'eau ; contrairement aux autres formes de l'eau, la vapeur d'eau est invisible. voir Wikipedia : Water vapor (Q190120)"
+        },
+        "es": {
+          "name": "vapor de agua",
+          "description": "fase gaseosa del agua; a diferencia de otras formas del agua, el vapor de agua es invisible. véase Wikipedia: Water vapor (Q190120)"
+        },
+        "zh": {
+          "name": "水蒸气",
+          "description": "水的气态；与水的其他形态不同，水蒸气是不可见的。参见 Wikipedia: Water vapor (Q190120)"
+        },
+        "ar": {
+          "name": "بخار الماء",
+          "description": "الطور الغازي للماء؛ وبخلاف أشكال الماء الأخرى، فإن بخار الماء غير مرئي. انظر Wikipedia: Water vapor (Q190120)"
+        }
+      }
     },
     {
       "name": "vapor pressure",
       "description": "pressure exterted by a vapor in thermodynamic equilibrium. see Wikipedia: Vapor pressure (Q2661322)",
       "from": "pressure",
       "verb": "of",
-      "to": "vapor"
+      "to": "vapor",
+      "translations": {
+        "de": {
+          "name": "Dampfdruck",
+          "description": "Druck, den ein Dampf im thermodynamischen Gleichgewicht ausübt. siehe Wikipedia: Vapor pressure (Q2661322)"
+        },
+        "it": {
+          "name": "pressione di vapore",
+          "description": "pressione esercitata da un vapore in equilibrio termodinamico. vedi Wikipedia: Vapor pressure (Q2661322)"
+        },
+        "fr": {
+          "name": "pression de vapeur",
+          "description": "pression exercée par une vapeur en équilibre thermodynamique. voir Wikipedia : Vapor pressure (Q2661322)"
+        },
+        "es": {
+          "name": "presión de vapor",
+          "description": "presión ejercida por un vapor en equilibrio termodinámico. véase Wikipedia: Vapor pressure (Q2661322)"
+        },
+        "zh": {
+          "name": "蒸气压",
+          "description": "处于热力学平衡的蒸气所施加的压强。参见 Wikipedia: Vapor pressure (Q2661322)"
+        },
+        "ar": {
+          "name": "ضغط البخار",
+          "description": "الضغط الذي يبذله بخار في حالة توازن ديناميكي حراري. انظر Wikipedia: Vapor pressure (Q2661322)"
+        }
+      }
     },
     {
       "name": "cumulus cloud",
       "description": "genus of clouds, low-level cloud. see Wikipedia: Cumulus cloud (Q14189)",
       "from": "cloud",
       "verb": "kind of",
-      "to": "cumulus"
+      "to": "cumulus",
+      "translations": {
+        "de": {
+          "name": "Cumuluswolke",
+          "description": "Wolkengattung, Wolke des unteren Stockwerks. siehe Wikipedia: Cumulus cloud (Q14189)"
+        },
+        "it": {
+          "name": "nube cumulo",
+          "description": "genere di nubi, nube bassa. vedi Wikipedia: Cumulus cloud (Q14189)"
+        },
+        "fr": {
+          "name": "nuage cumulus",
+          "description": "genre de nuages, nuage de l'étage inférieur. voir Wikipedia : Cumulus cloud (Q14189)"
+        },
+        "es": {
+          "name": "nube cúmulo",
+          "description": "género de nubes, nube de nivel bajo. véase Wikipedia: Cumulus cloud (Q14189)"
+        },
+        "zh": {
+          "name": "积云",
+          "description": "一种云属，低云。参见 Wikipedia: Cumulus cloud (Q14189)"
+        },
+        "ar": {
+          "name": "سحابة ركامية",
+          "description": "جنس من السحب، سحابة منخفضة. انظر Wikipedia: Cumulus cloud (Q14189)"
+        }
+      }
     },
     {
       "name": "stratus cloud",
       "description": "type of cloud. see Wikipedia: Stratus cloud (Q40526)",
       "from": "cloud",
       "verb": "kind of",
-      "to": "stratus"
+      "to": "stratus",
+      "translations": {
+        "de": {
+          "name": "Stratuswolke",
+          "description": "Wolkenart. siehe Wikipedia: Stratus cloud (Q40526)"
+        },
+        "it": {
+          "name": "nube strato",
+          "description": "tipo di nube. vedi Wikipedia: Stratus cloud (Q40526)"
+        },
+        "fr": {
+          "name": "nuage stratus",
+          "description": "type de nuage. voir Wikipedia : Stratus cloud (Q40526)"
+        },
+        "es": {
+          "name": "nube estrato",
+          "description": "tipo de nube. véase Wikipedia: Stratus cloud (Q40526)"
+        },
+        "zh": {
+          "name": "层云",
+          "description": "一种云的类型。参见 Wikipedia: Stratus cloud (Q40526)"
+        },
+        "ar": {
+          "name": "سحابة طبقية",
+          "description": "نوع من السحب. انظر Wikipedia: Stratus cloud (Q40526)"
+        }
+      }
     },
     {
       "name": "cirrus cloud",
       "description": "cloud type. see Wikipedia: Cirrus cloud (Q185638)",
       "from": "cloud",
       "verb": "kind of",
-      "to": "cirrus"
+      "to": "cirrus",
+      "translations": {
+        "de": {
+          "name": "Cirruswolke",
+          "description": "Wolkenart. siehe Wikipedia: Cirrus cloud (Q185638)"
+        },
+        "it": {
+          "name": "nube cirro",
+          "description": "tipo di nube. vedi Wikipedia: Cirrus cloud (Q185638)"
+        },
+        "fr": {
+          "name": "nuage cirrus",
+          "description": "type de nuage. voir Wikipedia : Cirrus cloud (Q185638)"
+        },
+        "es": {
+          "name": "nube cirro",
+          "description": "tipo de nube. véase Wikipedia: Cirrus cloud (Q185638)"
+        },
+        "zh": {
+          "name": "卷云",
+          "description": "一种云的类型。参见 Wikipedia: Cirrus cloud (Q185638)"
+        },
+        "ar": {
+          "name": "سحابة سمحاقية",
+          "description": "نوع من السحب. انظر Wikipedia: Cirrus cloud (Q185638)"
+        }
+      }
     },
     {
       "name": "cumulonimbus cloud",
       "description": "genus of clouds, dense towering vertical cloud associated with thunderstorms and atmospheric instability. see Wikipedia: Cumulonimbus cloud (Q182311)",
       "from": "cloud",
       "verb": "kind of",
-      "to": "cumulonimbus"
+      "to": "cumulonimbus",
+      "translations": {
+        "de": {
+          "name": "Cumulonimbuswolke",
+          "description": "Wolkengattung, dichte, hoch aufragende vertikale Wolke, die mit Gewittern und atmosphärischer Instabilität verbunden ist. siehe Wikipedia: Cumulonimbus cloud (Q182311)"
+        },
+        "it": {
+          "name": "nube cumulonembo",
+          "description": "genere di nubi, nube verticale densa e torreggiante associata ai temporali e all'instabilità atmosferica. vedi Wikipedia: Cumulonimbus cloud (Q182311)"
+        },
+        "fr": {
+          "name": "nuage cumulonimbus",
+          "description": "genre de nuages, nuage vertical dense et imposant associé aux orages et à l'instabilité atmosphérique. voir Wikipedia : Cumulonimbus cloud (Q182311)"
+        },
+        "es": {
+          "name": "nube cumulonimbo",
+          "description": "género de nubes, nube vertical densa y de gran desarrollo asociada a las tormentas y a la inestabilidad atmosférica. véase Wikipedia: Cumulonimbus cloud (Q182311)"
+        },
+        "zh": {
+          "name": "积雨云",
+          "description": "一种云属，浓密高耸的垂直发展云，与雷暴和大气不稳定有关。参见 Wikipedia: Cumulonimbus cloud (Q182311)"
+        },
+        "ar": {
+          "name": "سحابة ركامية مزنية",
+          "description": "جنس من السحب، سحابة رأسية كثيفة شاهقة ترتبط بالعواصف الرعدية وعدم استقرار الغلاف الجوي. انظر Wikipedia: Cumulonimbus cloud (Q182311)"
+        }
+      }
     },
     {
       "name": "surface runoff",
       "description": "flow of excess rainwater not infiltrating in the ground over its surface. see Wikipedia: Surface runoff (Q1444790)",
       "from": "runoff",
       "verb": "of",
-      "to": "surface"
+      "to": "surface",
+      "translations": {
+        "de": {
+          "name": "Oberflächenabfluss",
+          "description": "Abfluss von überschüssigem Regenwasser, das nicht in den Boden versickert, über dessen Oberfläche. siehe Wikipedia: Surface runoff (Q1444790)"
+        },
+        "it": {
+          "name": "deflusso superficiale",
+          "description": "scorrimento dell'acqua piovana in eccesso che non si infiltra nel terreno sulla sua superficie. vedi Wikipedia: Surface runoff (Q1444790)"
+        },
+        "fr": {
+          "name": "ruissellement de surface",
+          "description": "écoulement de l'eau de pluie excédentaire qui ne s'infiltre pas dans le sol, à sa surface. voir Wikipedia : Surface runoff (Q1444790)"
+        },
+        "es": {
+          "name": "escorrentía superficial",
+          "description": "flujo del exceso de agua de lluvia que no se infiltra en el suelo sobre su superficie. véase Wikipedia: Surface runoff (Q1444790)"
+        },
+        "zh": {
+          "name": "地表径流",
+          "description": "未渗入地下的多余雨水在地表上的流动。参见 Wikipedia: Surface runoff (Q1444790)"
+        },
+        "ar": {
+          "name": "الجريان السطحي",
+          "description": "جريان مياه الأمطار الزائدة التي لا تتسرب إلى التربة فوق سطحها. انظر Wikipedia: Surface runoff (Q1444790)"
+        }
+      }
     },
     {
       "name": "heat index",
       "description": "temperature index that accounts for the effects of humidity. see Wikipedia: Heat index (Q2141844)",
       "from": "index",
       "verb": "of",
-      "to": "heat"
+      "to": "heat",
+      "translations": {
+        "de": {
+          "name": "Hitzeindex",
+          "description": "Temperaturindex, der die Auswirkungen der Luftfeuchtigkeit berücksichtigt. siehe Wikipedia: Heat index (Q2141844)"
+        },
+        "it": {
+          "name": "indice di calore",
+          "description": "indice di temperatura che tiene conto degli effetti dell'umidità. vedi Wikipedia: Heat index (Q2141844)"
+        },
+        "fr": {
+          "name": "indice de chaleur",
+          "description": "indice de température qui tient compte des effets de l'humidité. voir Wikipedia : Heat index (Q2141844)"
+        },
+        "es": {
+          "name": "índice de calor",
+          "description": "índice de temperatura que tiene en cuenta los efectos de la humedad. véase Wikipedia: Heat index (Q2141844)"
+        },
+        "zh": {
+          "name": "酷热指数",
+          "description": "考虑湿度影响的温度指数。参见 Wikipedia: Heat index (Q2141844)"
+        },
+        "ar": {
+          "name": "مؤشر الحرارة",
+          "description": "مؤشر لدرجة الحرارة يأخذ في الحسبان تأثيرات الرطوبة. انظر Wikipedia: Heat index (Q2141844)"
+        }
+      }
     },
     {
       "name": "wind chill",
       "description": "lowering of body temperature due to the passing-flow of lower-temperature air. see Wikipedia: Wind chill (Q1044340)",
       "from": "chill",
       "verb": "of",
-      "to": "wind"
+      "to": "wind",
+      "translations": {
+        "de": {
+          "name": "Windchill",
+          "description": "Absenkung der Körpertemperatur durch vorbeiströmende Luft niedrigerer Temperatur. siehe Wikipedia: Wind chill (Q1044340)"
+        },
+        "it": {
+          "name": "raffreddamento da vento",
+          "description": "abbassamento della temperatura corporea dovuto al flusso di aria a temperatura più bassa. vedi Wikipedia: Wind chill (Q1044340)"
+        },
+        "fr": {
+          "name": "refroidissement éolien",
+          "description": "abaissement de la température corporelle dû au passage d'un flux d'air de température plus basse. voir Wikipedia : Wind chill (Q1044340)"
+        },
+        "es": {
+          "name": "enfriamiento por viento",
+          "description": "descenso de la temperatura corporal debido al paso de un flujo de aire de menor temperatura. véase Wikipedia: Wind chill (Q1044340)"
+        },
+        "zh": {
+          "name": "风寒",
+          "description": "由于较低温度的空气流过而导致的体温降低。参见 Wikipedia: Wind chill (Q1044340)"
+        },
+        "ar": {
+          "name": "برودة الرياح",
+          "description": "انخفاض درجة حرارة الجسم بسبب مرور تيار من الهواء الأقل حرارة. انظر Wikipedia: Wind chill (Q1044340)"
+        }
+      }
     },
     {
       "name": "rain gauge",
       "description": "meteorological instrumentation. see Wikipedia: Rain gauge (Q190052)",
       "from": "gauge",
       "verb": "of",
-      "to": "rain"
+      "to": "rain",
+      "translations": {
+        "de": {
+          "name": "Regenmesser",
+          "description": "meteorologisches Messgerät. siehe Wikipedia: Rain gauge (Q190052)"
+        },
+        "it": {
+          "name": "pluviometro",
+          "description": "strumentazione meteorologica. vedi Wikipedia: Rain gauge (Q190052)"
+        },
+        "fr": {
+          "name": "pluviomètre",
+          "description": "instrumentation météorologique. voir Wikipedia : Rain gauge (Q190052)"
+        },
+        "es": {
+          "name": "pluviómetro",
+          "description": "instrumentación meteorológica. véase Wikipedia: Rain gauge (Q190052)"
+        },
+        "zh": {
+          "name": "雨量计",
+          "description": "气象仪器。参见 Wikipedia: Rain gauge (Q190052)"
+        },
+        "ar": {
+          "name": "مقياس المطر",
+          "description": "أجهزة أرصاد جوية. انظر Wikipedia: Rain gauge (Q190052)"
+        }
+      }
     },
     {
       "name": "weather balloon",
       "description": "meteorological instrumentation. see Wikipedia: Weather balloon (Q1128180)",
       "from": "balloon",
       "verb": "of",
-      "to": "weather"
+      "to": "weather",
+      "translations": {
+        "de": {
+          "name": "Wetterballon",
+          "description": "meteorologisches Messgerät. siehe Wikipedia: Weather balloon (Q1128180)"
+        },
+        "it": {
+          "name": "pallone sonda",
+          "description": "strumentazione meteorologica. vedi Wikipedia: Weather balloon (Q1128180)"
+        },
+        "fr": {
+          "name": "ballon-sonde",
+          "description": "instrumentation météorologique. voir Wikipedia : Weather balloon (Q1128180)"
+        },
+        "es": {
+          "name": "globo sonda",
+          "description": "instrumentación meteorológica. véase Wikipedia: Weather balloon (Q1128180)"
+        },
+        "zh": {
+          "name": "探空气球",
+          "description": "气象仪器。参见 Wikipedia: Weather balloon (Q1128180)"
+        },
+        "ar": {
+          "name": "بالون الطقس",
+          "description": "أجهزة أرصاد جوية. انظر Wikipedia: Weather balloon (Q1128180)"
+        }
+      }
     },
     {
       "name": "weather station",
       "description": "set of sensors that record and provide physical measurements and meteorological parameters. see Wikipedia: Weather station (Q190107)",
       "from": "station",
       "verb": "of",
-      "to": "weather"
+      "to": "weather",
+      "translations": {
+        "de": {
+          "name": "Wetterstation",
+          "description": "Satz von Sensoren, die physikalische Messwerte und meteorologische Parameter erfassen und bereitstellen. siehe Wikipedia: Weather station (Q190107)"
+        },
+        "it": {
+          "name": "stazione meteorologica",
+          "description": "insieme di sensori che registrano e forniscono misure fisiche e parametri meteorologici. vedi Wikipedia: Weather station (Q190107)"
+        },
+        "fr": {
+          "name": "station météorologique",
+          "description": "ensemble de capteurs qui enregistrent et fournissent des mesures physiques et des paramètres météorologiques. voir Wikipedia : Weather station (Q190107)"
+        },
+        "es": {
+          "name": "estación meteorológica",
+          "description": "conjunto de sensores que registran y proporcionan mediciones físicas y parámetros meteorológicos. véase Wikipedia: Weather station (Q190107)"
+        },
+        "zh": {
+          "name": "气象站",
+          "description": "记录并提供物理测量值和气象参数的一组传感器。参见 Wikipedia: Weather station (Q190107)"
+        },
+        "ar": {
+          "name": "محطة أرصاد جوية",
+          "description": "مجموعة من أجهزة الاستشعار التي تسجل القياسات الفيزيائية والمعلمات الجوية وتوفرها. انظر Wikipedia: Weather station (Q190107)"
+        }
+      }
     },
     {
       "name": "standard atmospheric pressure",
       "description": "physical conditions at sea level. see Wikipedia: Standard sea-level conditions (Q7598376)",
       "from": "atmospheric pressure",
       "verb": "kind of",
-      "to": "standard"
+      "to": "standard",
+      "translations": {
+        "de": {
+          "name": "Normalluftdruck",
+          "description": "physikalische Bedingungen auf Meereshöhe. siehe Wikipedia: Standard sea-level conditions (Q7598376)"
+        },
+        "it": {
+          "name": "pressione atmosferica standard",
+          "description": "condizioni fisiche al livello del mare. vedi Wikipedia: Standard sea-level conditions (Q7598376)"
+        },
+        "fr": {
+          "name": "pression atmosphérique normale",
+          "description": "conditions physiques au niveau de la mer. voir Wikipedia : Standard sea-level conditions (Q7598376)"
+        },
+        "es": {
+          "name": "presión atmosférica estándar",
+          "description": "condiciones físicas al nivel del mar. véase Wikipedia: Standard sea-level conditions (Q7598376)"
+        },
+        "zh": {
+          "name": "海平面标准气压",
+          "description": "海平面处的物理条件。参见 Wikipedia: Standard sea-level conditions (Q7598376)"
+        },
+        "ar": {
+          "name": "الضغط الجوي القياسي",
+          "description": "الظروف الفيزيائية عند مستوى سطح البحر. انظر Wikipedia: Standard sea-level conditions (Q7598376)"
+        }
+      }
     },
     {
       "name": "saturation vapor pressure",
       "description": "the vapor pressure at which air is saturated with water vapor at a given temperature",
       "from": "vapor pressure",
       "verb": "kind of",
-      "to": "saturation"
+      "to": "saturation",
+      "translations": {
+        "de": {
+          "name": "Sättigungsdampfdruck",
+          "description": "der Dampfdruck, bei dem die Luft bei einer gegebenen Temperatur mit Wasserdampf gesättigt ist"
+        },
+        "it": {
+          "name": "pressione di vapore saturo",
+          "description": "la pressione di vapore alla quale l'aria è satura di vapore acqueo a una data temperatura"
+        },
+        "fr": {
+          "name": "pression de vapeur saturante",
+          "description": "la pression de vapeur à laquelle l'air est saturé en vapeur d'eau à une température donnée"
+        },
+        "es": {
+          "name": "presión de vapor de saturación",
+          "description": "la presión de vapor a la que el aire está saturado de vapor de agua a una temperatura dada"
+        },
+        "zh": {
+          "name": "饱和蒸气压",
+          "description": "在给定温度下空气被水汽饱和时的蒸气压"
+        },
+        "ar": {
+          "name": "ضغط البخار المشبع",
+          "description": "ضغط البخار الذي يكون عنده الهواء مشبعًا ببخار الماء عند درجة حرارة معينة"
+        }
+      }
     },
     {
       "name": "Coriolis parameter",
       "description": "twice the vertical component of the Earth's angular velocity, used in the equations of atmospheric motion",
       "from": "parameter",
       "verb": "of",
-      "to": "Coriolis"
+      "to": "Coriolis",
+      "translations": {
+        "de": {
+          "name": "Coriolisparameter",
+          "description": "das Doppelte der vertikalen Komponente der Winkelgeschwindigkeit der Erde, verwendet in den Bewegungsgleichungen der Atmosphäre"
+        },
+        "it": {
+          "name": "parametro di Coriolis",
+          "description": "il doppio della componente verticale della velocità angolare della Terra, usato nelle equazioni del moto atmosferico"
+        },
+        "fr": {
+          "name": "paramètre de Coriolis",
+          "description": "le double de la composante verticale de la vitesse angulaire de la Terre, utilisé dans les équations du mouvement atmosphérique"
+        },
+        "es": {
+          "name": "parámetro de Coriolis",
+          "description": "el doble de la componente vertical de la velocidad angular de la Tierra, usado en las ecuaciones del movimiento atmosférico"
+        },
+        "zh": {
+          "name": "科里奥利参数",
+          "description": "地球角速度垂直分量的两倍，用于大气运动方程"
+        },
+        "ar": {
+          "name": "معلمة كوريوليس",
+          "description": "ضعف المركبة الرأسية للسرعة الزاوية للأرض، وتُستخدم في معادلات حركة الغلاف الجوي"
+        }
+      }
     },
     {
       "name": "angular velocity",
@@ -1374,91 +4728,407 @@
       "description": "the rate of rotation of the Earth about its axis, about 7.292e-5 radians per second",
       "from": "angular velocity",
       "verb": "of",
-      "to": "Earth"
+      "to": "Earth",
+      "translations": {
+        "de": {
+          "description": "die Rotationsgeschwindigkeit der Erde um ihre Achse, etwa 7,292e-5 Radiant pro Sekunde"
+        },
+        "it": {
+          "description": "la velocità di rotazione della Terra attorno al proprio asse, circa 7,292e-5 radianti al secondo"
+        },
+        "fr": {
+          "description": "la vitesse de rotation de la Terre autour de son axe, environ 7,292e-5 radians par seconde"
+        },
+        "es": {
+          "description": "la velocidad de rotación de la Tierra alrededor de su eje, unos 7,292e-5 radianes por segundo"
+        },
+        "zh": {
+          "description": "地球绕其自转轴转动的速率，约为每秒 7.292e-5 弧度"
+        },
+        "ar": {
+          "description": "معدل دوران الأرض حول محورها، نحو 7.292e-5 راديان في الثانية"
+        }
+      }
     },
     {
       "description": "the mass of water vapor contained in a parcel of air",
       "from": "mass",
       "verb": "of",
-      "to": "water vapor"
+      "to": "water vapor",
+      "translations": {
+        "de": {
+          "description": "die Masse des Wasserdampfs in einem Luftpaket"
+        },
+        "it": {
+          "description": "la massa di vapore acqueo contenuta in una particella d'aria"
+        },
+        "fr": {
+          "description": "la masse de vapeur d'eau contenue dans une parcelle d'air"
+        },
+        "es": {
+          "description": "la masa de vapor de agua contenida en una parcela de aire"
+        },
+        "zh": {
+          "description": "一个气块中所含水汽的质量"
+        },
+        "ar": {
+          "description": "كتلة بخار الماء الموجود في طرد هوائي"
+        }
+      }
     },
     {
       "name": "dry air",
       "from": "air",
       "verb": "kind of",
-      "to": "dry"
+      "to": "dry",
+      "translations": {
+        "de": {
+          "name": "trockene Luft"
+        },
+        "it": {
+          "name": "aria secca"
+        },
+        "fr": {
+          "name": "air sec"
+        },
+        "es": {
+          "name": "aire seco"
+        },
+        "zh": {
+          "name": "干空气"
+        },
+        "ar": {
+          "name": "هواء جاف"
+        }
+      }
     },
     {
       "description": "the mass of the dry air, excluding water vapor, in a parcel of air",
       "from": "mass",
       "verb": "of",
-      "to": "dry air"
+      "to": "dry air",
+      "translations": {
+        "de": {
+          "description": "die Masse der trockenen Luft ohne den Wasserdampf in einem Luftpaket"
+        },
+        "it": {
+          "description": "la massa dell'aria secca, escluso il vapore acqueo, in una particella d'aria"
+        },
+        "fr": {
+          "description": "la masse de l'air sec, vapeur d'eau exclue, dans une parcelle d'air"
+        },
+        "es": {
+          "description": "la masa del aire seco, excluido el vapor de agua, en una parcela de aire"
+        },
+        "zh": {
+          "description": "一个气块中不含水汽的干空气的质量"
+        },
+        "ar": {
+          "description": "كتلة الهواء الجاف، باستثناء بخار الماء، في طرد هوائي"
+        }
+      }
     },
     {
       "name": "moist air",
       "from": "air",
       "verb": "kind of",
-      "to": "moist"
+      "to": "moist",
+      "translations": {
+        "de": {
+          "name": "feuchte Luft"
+        },
+        "it": {
+          "name": "aria umida"
+        },
+        "fr": {
+          "name": "air humide"
+        },
+        "es": {
+          "name": "aire húmedo"
+        },
+        "zh": {
+          "name": "湿空气"
+        },
+        "ar": {
+          "name": "هواء رطب"
+        }
+      }
     },
     {
       "description": "the total mass of a parcel of moist air including its water vapor",
       "from": "mass",
       "verb": "of",
-      "to": "moist air"
+      "to": "moist air",
+      "translations": {
+        "de": {
+          "description": "die Gesamtmasse eines Pakets feuchter Luft einschließlich seines Wasserdampfs"
+        },
+        "it": {
+          "description": "la massa totale di una particella di aria umida, compreso il suo vapore acqueo"
+        },
+        "fr": {
+          "description": "la masse totale d'une parcelle d'air humide, y compris sa vapeur d'eau"
+        },
+        "es": {
+          "description": "la masa total de una parcela de aire húmedo, incluido su vapor de agua"
+        },
+        "zh": {
+          "description": "一个湿空气气块的总质量，包括其中的水汽"
+        },
+        "ar": {
+          "description": "الكتلة الكلية لطرد من الهواء الرطب، بما في ذلك بخار الماء الذي يحتويه"
+        }
+      }
     },
     {
       "name": "reflected radiation",
       "description": "the amount of radiation reflected by a surface",
       "from": "radiation",
       "verb": "kind of",
-      "to": "reflected"
+      "to": "reflected",
+      "translations": {
+        "de": {
+          "name": "reflektierte Strahlung",
+          "description": "die Menge der Strahlung, die von einer Oberfläche reflektiert wird"
+        },
+        "it": {
+          "name": "radiazione riflessa",
+          "description": "la quantità di radiazione riflessa da una superficie"
+        },
+        "fr": {
+          "name": "rayonnement réfléchi",
+          "description": "la quantité de rayonnement réfléchie par une surface"
+        },
+        "es": {
+          "name": "radiación reflejada",
+          "description": "la cantidad de radiación reflejada por una superficie"
+        },
+        "zh": {
+          "name": "反射辐射",
+          "description": "被某一表面反射的辐射量"
+        },
+        "ar": {
+          "name": "الإشعاع المنعكس",
+          "description": "كمية الإشعاع التي يعكسها سطح ما"
+        }
+      }
     },
     {
       "name": "incoming radiation",
       "description": "the amount of radiation arriving at a surface",
       "from": "radiation",
       "verb": "kind of",
-      "to": "incoming"
+      "to": "incoming",
+      "translations": {
+        "de": {
+          "name": "einfallende Strahlung",
+          "description": "die Menge der Strahlung, die auf eine Oberfläche trifft"
+        },
+        "it": {
+          "name": "radiazione incidente",
+          "description": "la quantità di radiazione che arriva su una superficie"
+        },
+        "fr": {
+          "name": "rayonnement incident",
+          "description": "la quantité de rayonnement qui arrive sur une surface"
+        },
+        "es": {
+          "name": "radiación incidente",
+          "description": "la cantidad de radiación que llega a una superficie"
+        },
+        "zh": {
+          "name": "入射辐射",
+          "description": "到达某一表面的辐射量"
+        },
+        "ar": {
+          "name": "الإشعاع الوارد",
+          "description": "كمية الإشعاع التي تصل إلى سطح ما"
+        }
+      }
     },
     {
       "description": "the air temperature expressed in degrees Celsius",
       "from": "temperature",
       "verb": "in",
-      "to": "celsius"
+      "to": "celsius",
+      "translations": {
+        "de": {
+          "description": "die Lufttemperatur, ausgedrückt in Grad Celsius"
+        },
+        "it": {
+          "description": "la temperatura dell'aria espressa in gradi Celsius"
+        },
+        "fr": {
+          "description": "la température de l'air exprimée en degrés Celsius"
+        },
+        "es": {
+          "description": "la temperatura del aire expresada en grados Celsius"
+        },
+        "zh": {
+          "description": "以摄氏度表示的气温"
+        },
+        "ar": {
+          "description": "درجة حرارة الهواء معبرًا عنها بالدرجات المئوية"
+        }
+      }
     },
     {
       "name": "temperature difference",
       "description": "the difference in temperature between two points",
       "from": "difference",
       "verb": "of",
-      "to": "temperature"
+      "to": "temperature",
+      "translations": {
+        "de": {
+          "name": "Temperaturdifferenz",
+          "description": "der Temperaturunterschied zwischen zwei Punkten"
+        },
+        "it": {
+          "name": "differenza di temperatura",
+          "description": "la differenza di temperatura tra due punti"
+        },
+        "fr": {
+          "name": "différence de température",
+          "description": "la différence de température entre deux points"
+        },
+        "es": {
+          "name": "diferencia de temperatura",
+          "description": "la diferencia de temperatura entre dos puntos"
+        },
+        "zh": {
+          "name": "温差",
+          "description": "两点之间的温度差"
+        },
+        "ar": {
+          "name": "فرق درجة الحرارة",
+          "description": "الفرق في درجة الحرارة بين نقطتين"
+        }
+      }
     },
     {
       "name": "height difference",
       "description": "the difference in height between two points",
       "from": "difference",
       "verb": "of",
-      "to": "height"
+      "to": "height",
+      "translations": {
+        "de": {
+          "name": "Höhenunterschied",
+          "description": "der Höhenunterschied zwischen zwei Punkten"
+        },
+        "it": {
+          "name": "differenza di altezza",
+          "description": "la differenza di altezza tra due punti"
+        },
+        "fr": {
+          "name": "différence de hauteur",
+          "description": "la différence de hauteur entre deux points"
+        },
+        "es": {
+          "name": "diferencia de altura",
+          "description": "la diferencia de altura entre dos puntos"
+        },
+        "zh": {
+          "name": "高度差",
+          "description": "两点之间的高度差"
+        },
+        "ar": {
+          "name": "فرق الارتفاع",
+          "description": "الفرق في الارتفاع بين نقطتين"
+        }
+      }
     },
     {
       "name": "dry adiabatic",
       "from": "adiabatic",
       "verb": "kind of",
-      "to": "dry"
+      "to": "dry",
+      "translations": {
+        "de": {
+          "name": "trockenadiabatisch"
+        },
+        "it": {
+          "name": "adiabatico secco"
+        },
+        "fr": {
+          "name": "adiabatique sec"
+        },
+        "es": {
+          "name": "adiabático seco"
+        },
+        "zh": {
+          "name": "干绝热"
+        },
+        "ar": {
+          "name": "أديباتي جاف"
+        }
+      }
     },
     {
       "name": "dry adiabatic lapse rate",
       "description": "the rate at which an unsaturated air parcel cools as it rises, about 9.8 K per kilometre",
       "from": "lapse rate",
       "verb": "kind of",
-      "to": "dry adiabatic"
+      "to": "dry adiabatic",
+      "translations": {
+        "de": {
+          "name": "trockenadiabatischer Temperaturgradient",
+          "description": "die Rate, mit der sich ein ungesättigtes Luftpaket beim Aufsteigen abkühlt, etwa 9,8 K pro Kilometer"
+        },
+        "it": {
+          "name": "gradiente adiabatico secco",
+          "description": "la velocità con cui una particella d'aria non satura si raffredda salendo, circa 9,8 K per chilometro"
+        },
+        "fr": {
+          "name": "gradient adiabatique sec",
+          "description": "le taux auquel une parcelle d'air non saturée se refroidit en s'élevant, environ 9,8 K par kilomètre"
+        },
+        "es": {
+          "name": "gradiente adiabático seco",
+          "description": "la tasa a la que una parcela de aire no saturada se enfría al ascender, unos 9,8 K por kilómetro"
+        },
+        "zh": {
+          "name": "干绝热直减率",
+          "description": "未饱和气块上升时冷却的速率，约每千米 9.8 K"
+        },
+        "ar": {
+          "name": "معدل التناقص الأديباتي الجاف",
+          "description": "المعدل الذي يبرد به طرد هوائي غير مشبع أثناء صعوده، نحو 9.8 K لكل كيلومتر"
+        }
+      }
     },
     {
       "name": "environmental lapse rate",
       "description": "the actual rate at which air temperature decreases with height in the atmosphere",
       "from": "lapse rate",
       "verb": "kind of",
-      "to": "environmental"
+      "to": "environmental",
+      "translations": {
+        "de": {
+          "name": "Umgebungstemperaturgradient",
+          "description": "die tatsächliche Rate, mit der die Lufttemperatur in der Atmosphäre mit der Höhe abnimmt"
+        },
+        "it": {
+          "name": "gradiente termico verticale ambientale",
+          "description": "la velocità effettiva con cui la temperatura dell'aria diminuisce con l'altezza nell'atmosfera"
+        },
+        "fr": {
+          "name": "gradient thermique vertical environnemental",
+          "description": "le taux réel auquel la température de l'air diminue avec l'altitude dans l'atmosphère"
+        },
+        "es": {
+          "name": "gradiente térmico vertical ambiental",
+          "description": "la tasa real a la que la temperatura del aire disminuye con la altura en la atmósfera"
+        },
+        "zh": {
+          "name": "环境直减率",
+          "description": "大气中气温随高度递减的实际速率"
+        },
+        "ar": {
+          "name": "معدل التناقص الحراري البيئي",
+          "description": "المعدل الفعلي لانخفاض درجة حرارة الهواء مع الارتفاع في الغلاف الجوي"
+        }
+      }
     },
     {
       "name": "radian per second",
@@ -1511,7 +5181,33 @@
       "from": "watt",
       "verb": "per",
       "to": "square metre",
-      "type": "measure_unit"
+      "type": "measure_unit",
+      "translations": {
+        "de": {
+          "name": "Watt pro Quadratmeter",
+          "description": "die SI-Einheit der Bestrahlungsstärke und der Strahlungsintensität, die Leistung in Watt, die auf einen Quadratmeter fällt"
+        },
+        "it": {
+          "name": "watt al metro quadrato",
+          "description": "l'unità SI dell'irradianza e dell'intensità della radiazione, la potenza in watt che cade su un metro quadrato"
+        },
+        "fr": {
+          "name": "watt par mètre carré",
+          "description": "l'unité SI de l'éclairement énergétique et de l'intensité du rayonnement, la puissance en watts qui tombe sur un mètre carré"
+        },
+        "es": {
+          "name": "vatio por metro cuadrado",
+          "description": "la unidad SI de la irradiancia y de la intensidad de la radiación, la potencia en vatios que incide sobre un metro cuadrado"
+        },
+        "zh": {
+          "name": "瓦特每平方米",
+          "description": "辐照度和辐射强度的国际单位制单位，即落在一平方米上的以瓦特计的功率"
+        },
+        "ar": {
+          "name": "واط لكل متر مربع",
+          "description": "وحدة النظام الدولي للإشعاعية ولشدة الإشعاع، وهي القدرة بالواط التي تسقط على متر مربع واحد"
+        }
+      }
     },
     {
       "from": "meteorology",
@@ -2007,13 +5703,53 @@
       "name": "El Niño phase",
       "from": "El Niño",
       "verb": "is part of",
-      "to": "El Nino-Southern Oscillation"
+      "to": "El Nino-Southern Oscillation",
+      "translations": {
+        "de": {
+          "name": "El-Niño-Phase"
+        },
+        "it": {
+          "name": "fase di El Niño"
+        },
+        "fr": {
+          "name": "phase El Niño"
+        },
+        "es": {
+          "name": "fase de El Niño"
+        },
+        "zh": {
+          "name": "厄尔尼诺阶段"
+        },
+        "ar": {
+          "name": "مرحلة إل نينيو"
+        }
+      }
     },
     {
       "name": "La Niña phase",
       "from": "La Niña",
       "verb": "is part of",
-      "to": "El Nino-Southern Oscillation"
+      "to": "El Nino-Southern Oscillation",
+      "translations": {
+        "de": {
+          "name": "La-Niña-Phase"
+        },
+        "it": {
+          "name": "fase di La Niña"
+        },
+        "fr": {
+          "name": "phase La Niña"
+        },
+        "es": {
+          "name": "fase de La Niña"
+        },
+        "zh": {
+          "name": "拉尼娜阶段"
+        },
+        "ar": {
+          "name": "مرحلة لانينا"
+        }
+      }
     }
   ],
   "formulas": [
@@ -2025,7 +5761,33 @@
       "assigned": [
         "vapor pressure",
         "saturation vapor pressure"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition der relativen Luftfeuchtigkeit",
+          "description": "wie viel Wasserdampf die Luft enthält, verglichen mit dem Höchstwert, den sie bei ihrer Temperatur aufnehmen kann, in Prozent; bei 100 Prozent bilden sich Tau oder Nebel"
+        },
+        "it": {
+          "name": "definizione dell'umidità relativa",
+          "description": "quanto vapore acqueo contiene l'aria rispetto al massimo che può contenere alla sua temperatura, in percentuale; al 100 percento si formano rugiada o nebbia"
+        },
+        "fr": {
+          "name": "définition de l'humidité relative",
+          "description": "la quantité de vapeur d'eau que contient l'air par rapport au maximum qu'il peut contenir à sa température, en pour cent ; à 100 pour cent, il se forme de la rosée ou du brouillard"
+        },
+        "es": {
+          "name": "definición de la humedad relativa",
+          "description": "cuánto vapor de agua contiene el aire en comparación con el máximo que puede contener a su temperatura, en por ciento; al 100 por ciento se forma rocío o niebla"
+        },
+        "zh": {
+          "name": "相对湿度的定义",
+          "description": "空气中所含水汽与其在该温度下所能容纳的最大水汽量之比，以百分比表示；达到 100% 时形成露或雾"
+        },
+        "ar": {
+          "name": "تعريف الرطوبة النسبية",
+          "description": "مقدار بخار الماء الذي يحمله الهواء مقارنة بالحد الأقصى الذي يمكنه حمله عند درجة حرارته، بالنسبة المئوية؛ وعند 100 في المئة يتكوّن الندى أو الضباب"
+        }
+      }
     },
     {
       "name": "definition of mixing ratio",
@@ -2035,7 +5797,33 @@
       "assigned": [
         "mass of water vapor",
         "mass of dry air"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition des Mischungsverhältnisses",
+          "description": "die Masse des Wasserdampfs pro Masse der trockenen Luft, ein Feuchtemaß, das sich nicht ändert, wenn die Luft ohne Kondensation erwärmt oder abgekühlt wird"
+        },
+        "it": {
+          "name": "definizione del rapporto di mescolanza",
+          "description": "la massa di vapore acqueo per massa di aria secca, una misura dell'umidità che non cambia quando l'aria viene riscaldata o raffreddata senza condensazione"
+        },
+        "fr": {
+          "name": "définition du rapport de mélange",
+          "description": "la masse de vapeur d'eau par masse d'air sec, une mesure de l'humidité qui ne change pas lorsque l'air est chauffé ou refroidi sans condensation"
+        },
+        "es": {
+          "name": "definición de la razón de mezcla",
+          "description": "la masa de vapor de agua por masa de aire seco, una medida de la humedad que no cambia cuando el aire se calienta o se enfría sin condensación"
+        },
+        "zh": {
+          "name": "混合比的定义",
+          "description": "单位质量干空气中所含水汽的质量，是一种在空气无凝结地增温或冷却时保持不变的湿度量度"
+        },
+        "ar": {
+          "name": "تعريف نسبة الخلط",
+          "description": "كتلة بخار الماء لكل وحدة كتلة من الهواء الجاف، وهي مقياس للرطوبة لا يتغير عند تسخين الهواء أو تبريده دون تكثف"
+        }
+      }
     },
     {
       "name": "definition of specific humidity",
@@ -2045,7 +5833,33 @@
       "assigned": [
         "mass of water vapor",
         "mass of moist air"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition der spezifischen Luftfeuchtigkeit",
+          "description": "die Masse des Wasserdampfs pro Masse der feuchten Luft einschließlich des Dampfs, bei den üblichen kleinen Dampfmengen fast gleich dem Mischungsverhältnis"
+        },
+        "it": {
+          "name": "definizione dell'umidità specifica",
+          "description": "la massa di vapore acqueo per massa di aria umida, vapore compreso, quasi uguale al rapporto di mescolanza per le piccole quantità di vapore usuali"
+        },
+        "fr": {
+          "name": "définition de l'humidité spécifique",
+          "description": "la masse de vapeur d'eau par masse d'air humide, vapeur comprise, presque égale au rapport de mélange pour les faibles quantités de vapeur habituelles"
+        },
+        "es": {
+          "name": "definición de la humedad específica",
+          "description": "la masa de vapor de agua por masa de aire húmedo, incluido el vapor, casi igual a la razón de mezcla para las pequeñas cantidades de vapor habituales"
+        },
+        "zh": {
+          "name": "比湿的定义",
+          "description": "单位质量湿空气（含水汽）中所含水汽的质量，对于通常的少量水汽，与混合比几乎相同"
+        },
+        "ar": {
+          "name": "تعريف الرطوبة النوعية",
+          "description": "كتلة بخار الماء لكل وحدة كتلة من الهواء الرطب بما فيه البخار، وهي تكاد تساوي نسبة الخلط عند كميات البخار الصغيرة المعتادة"
+        }
+      }
     },
     {
       "name": "definition of Coriolis parameter",
@@ -2055,7 +5869,33 @@
       "assigned": [
         "angular velocity of Earth",
         "latitude"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition des Coriolisparameters",
+          "description": "die Stärke des Coriolis-Effekts bei einer gegebenen geographischen Breite, der Winde und Strömungen auf der Nordhalbkugel nach rechts ablenkt; null am Äquator und am größten an den Polen"
+        },
+        "it": {
+          "name": "definizione del parametro di Coriolis",
+          "description": "l'intensità dell'effetto Coriolis a una data latitudine, che devia i venti e le correnti verso destra nell'emisfero settentrionale; nulla all'equatore e massima ai poli"
+        },
+        "fr": {
+          "name": "définition du paramètre de Coriolis",
+          "description": "l'intensité de l'effet Coriolis à une latitude donnée, qui dévie les vents et les courants vers la droite dans l'hémisphère nord ; nulle à l'équateur et maximale aux pôles"
+        },
+        "es": {
+          "name": "definición del parámetro de Coriolis",
+          "description": "la intensidad del efecto Coriolis en una latitud dada, que desvía los vientos y las corrientes hacia la derecha en el hemisferio norte; nula en el ecuador y máxima en los polos"
+        },
+        "zh": {
+          "name": "科里奥利参数的定义",
+          "description": "某一纬度上科里奥利效应的强度，它使北半球的风和洋流向右偏转；在赤道为零，在两极最大"
+        },
+        "ar": {
+          "name": "تعريف معلمة كوريوليس",
+          "description": "شدة تأثير كوريوليس عند خط عرض معين، وهو التأثير الذي يحرف الرياح والتيارات نحو اليمين في نصف الكرة الشمالي؛ تساوي صفرًا عند خط الاستواء وتبلغ أقصاها عند القطبين"
+        }
+      }
     },
     {
       "name": "definition of albedo",
@@ -2065,7 +5905,33 @@
       "assigned": [
         "reflected radiation",
         "incoming radiation"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition der Albedo",
+          "description": "der Anteil des einfallenden Sonnenlichts, den eine Oberfläche reflektiert, z. B. etwa 0,9 für Neuschnee und 0,1 für den offenen Ozean, ein wichtiger Faktor des Klimas"
+        },
+        "it": {
+          "name": "definizione dell'albedo",
+          "description": "la frazione della luce solare incidente che una superficie riflette, ad esempio circa 0,9 per la neve fresca e 0,1 per l'oceano aperto, un fattore chiave del clima"
+        },
+        "fr": {
+          "name": "définition de l'albédo",
+          "description": "la part de la lumière solaire incidente qu'une surface réfléchit, par exemple environ 0,9 pour la neige fraîche et 0,1 pour l'océan ouvert, un facteur clé du climat"
+        },
+        "es": {
+          "name": "definición del albedo",
+          "description": "la fracción de la luz solar incidente que refleja una superficie, p. ej. alrededor de 0,9 para la nieve fresca y 0,1 para el océano abierto, un factor clave del clima"
+        },
+        "zh": {
+          "name": "反照率的定义",
+          "description": "表面反射的入射太阳光所占的比例，例如新雪约为 0.9，开阔海洋约为 0.1，是气候的关键因素"
+        },
+        "ar": {
+          "name": "تعريف الألبيدو",
+          "description": "نسبة ضوء الشمس الساقط التي يعكسها سطح ما، مثلًا نحو 0.9 للثلج الحديث و0.1 للمحيط المفتوح، وهي عامل رئيسي في المناخ"
+        }
+      }
     },
     {
       "name": "definition of saturation vapor pressure",
@@ -2074,7 +5940,33 @@
       "latex": "e_s = 6.112\\,e^{\\frac{17.67\\,T}{T + 243.5}}",
       "assigned": [
         "temperature in celsius"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition des Sättigungsdampfdrucks",
+          "description": "der größte Wasserdampfdruck, den die Luft bei einer Temperatur halten kann und der sich etwa alle 10 Grad Celsius verdoppelt, nach der Magnus-Näherung"
+        },
+        "it": {
+          "name": "definizione della pressione di vapore saturo",
+          "description": "la massima pressione del vapore acqueo che l'aria può contenere a una data temperatura, che all'incirca raddoppia ogni 10 gradi Celsius, secondo l'approssimazione di Magnus"
+        },
+        "fr": {
+          "name": "définition de la pression de vapeur saturante",
+          "description": "la pression maximale de vapeur d'eau que l'air peut contenir à une température donnée, qui double à peu près tous les 10 degrés Celsius, selon l'approximation de Magnus"
+        },
+        "es": {
+          "name": "definición de la presión de vapor de saturación",
+          "description": "la presión máxima de vapor de agua que el aire puede contener a una temperatura, que se duplica aproximadamente cada 10 grados Celsius, según la aproximación de Magnus"
+        },
+        "zh": {
+          "name": "饱和蒸气压的定义",
+          "description": "在某一温度下空气所能容纳的最大水汽压，按马格努斯近似，温度每升高 10 摄氏度约增加一倍"
+        },
+        "ar": {
+          "name": "تعريف ضغط البخار المشبع",
+          "description": "أقصى ضغط لبخار الماء يمكن أن يحمله الهواء عند درجة حرارة معينة، ويتضاعف تقريبًا كل 10 درجات مئوية، وفق تقريب ماغنوس"
+        }
+      }
     },
     {
       "name": "barometric height formula",
@@ -2083,7 +5975,33 @@
       "latex": "p = p_0\\,e^{-z/H}",
       "assigned": [
         "altitude"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "barometrische Höhenformel",
+          "description": "wie der Luftdruck mit der Höhe abnimmt, etwa um die Hälfte alle 5,5 Kilometer, für eine Atmosphäre mit konstanter Temperatur"
+        },
+        "it": {
+          "name": "formula barometrica",
+          "description": "come la pressione dell'aria diminuisce con l'altitudine, all'incirca della metà ogni 5,5 chilometri, per un'atmosfera a temperatura costante"
+        },
+        "fr": {
+          "name": "formule du nivellement barométrique",
+          "description": "comment la pression de l'air diminue avec l'altitude, environ de moitié tous les 5,5 kilomètres, pour une atmosphère à température constante"
+        },
+        "es": {
+          "name": "fórmula barométrica",
+          "description": "cómo disminuye la presión del aire con la altitud, aproximadamente a la mitad cada 5,5 kilómetros, en una atmósfera de temperatura constante"
+        },
+        "zh": {
+          "name": "压高公式",
+          "description": "在温度恒定的大气中气压随海拔高度下降的规律，大约每升高 5.5 千米减半"
+        },
+        "ar": {
+          "name": "صيغة الارتفاع البارومترية",
+          "description": "كيف ينخفض ضغط الهواء مع العلو، إلى النصف تقريبًا كل 5.5 كيلومتر، في غلاف جوي ذي درجة حرارة ثابتة"
+        }
+      }
     },
     {
       "name": "definition of environmental lapse rate",
@@ -2093,7 +6011,33 @@
       "assigned": [
         "temperature difference",
         "height difference"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition des Umgebungstemperaturgradienten",
+          "description": "wie schnell die Lufttemperatur in der tatsächlichen Atmosphäre mit der Höhe abnimmt, im Mittel um etwa 6,5 Grad Celsius pro Kilometer"
+        },
+        "it": {
+          "name": "definizione del gradiente termico verticale ambientale",
+          "description": "quanto rapidamente la temperatura dell'aria diminuisce con l'altezza nell'atmosfera reale, in media di circa 6,5 gradi Celsius per chilometro"
+        },
+        "fr": {
+          "name": "définition du gradient thermique vertical environnemental",
+          "description": "à quelle vitesse la température de l'air diminue avec l'altitude dans l'atmosphère réelle, en moyenne d'environ 6,5 degrés Celsius par kilomètre"
+        },
+        "es": {
+          "name": "definición del gradiente térmico vertical ambiental",
+          "description": "con qué rapidez disminuye la temperatura del aire con la altura en la atmósfera real, en promedio unos 6,5 grados Celsius por kilómetro"
+        },
+        "zh": {
+          "name": "环境直减率的定义",
+          "description": "实际大气中气温随高度下降的快慢，平均约每千米下降 6.5 摄氏度"
+        },
+        "ar": {
+          "name": "تعريف معدل التناقص الحراري البيئي",
+          "description": "مدى سرعة انخفاض درجة حرارة الهواء مع الارتفاع في الغلاف الجوي الفعلي، بنحو 6.5 درجة مئوية لكل كيلومتر في المتوسط"
+        }
+      }
     }
   ],
   "sources": [
@@ -2103,7 +6047,33 @@
     },
     {
       "name": "meteorology reference data",
-      "description": "typical reference values for the atmosphere as cited in meteorology textbooks"
+      "description": "typical reference values for the atmosphere as cited in meteorology textbooks",
+      "translations": {
+        "de": {
+          "name": "Referenzdaten der Meteorologie",
+          "description": "typische Referenzwerte für die Atmosphäre, wie sie in Lehrbüchern der Meteorologie angegeben werden"
+        },
+        "it": {
+          "name": "dati di riferimento di meteorologia",
+          "description": "valori di riferimento tipici per l'atmosfera, come riportati nei manuali di meteorologia"
+        },
+        "fr": {
+          "name": "données de référence de météorologie",
+          "description": "valeurs de référence typiques pour l'atmosphère, telles qu'elles sont citées dans les manuels de météorologie"
+        },
+        "es": {
+          "name": "datos de referencia de meteorología",
+          "description": "valores de referencia típicos de la atmósfera, tal como se citan en los libros de texto de meteorología"
+        },
+        "zh": {
+          "name": "气象学参考数据",
+          "description": "气象学教科书中引用的大气典型参考值"
+        },
+        "ar": {
+          "name": "بيانات مرجعية في علم الأرصاد الجوية",
+          "description": "قيم مرجعية نموذجية للغلاف الجوي كما ترد في كتب علم الأرصاد الجوية"
+        }
+      }
     }
   ],
   "values": [

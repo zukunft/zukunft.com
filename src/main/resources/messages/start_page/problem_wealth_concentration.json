@@ -22,7 +22,27 @@
       "name": "rate"
     },
     {
-      "name": "surcharge"
+      "name": "surcharge",
+      "translations": {
+        "de": {
+          "name": "Zuschlag"
+        },
+        "it": {
+          "name": "maggiorazione"
+        },
+        "fr": {
+          "name": "surtaxe"
+        },
+        "es": {
+          "name": "recargo"
+        },
+        "zh": {
+          "name": "附加税"
+        },
+        "ar": {
+          "name": "ضريبة إضافية"
+        }
+      }
     },
     {
       "name": "maximum"
@@ -46,7 +66,33 @@
       "name": "assumed"
     },
     {
-      "name": "demand"
+      "name": "demand",
+      "translations": {
+        "de": {
+          "name": "Nachfrage",
+          "description": "in der Volkswirtschaftslehre die Marktkraft, die Käufer dazu bringt, eine Ware oder Dienstleistung kaufen zu wollen und kaufen zu können, gemessen an der Menge dieser Ware oder Dienstleistung, die bei einem beliebigen gegebenen Preis aktuell absetzbar ist"
+        },
+        "it": {
+          "name": "domanda",
+          "description": "in economia, la forza di mercato che rende gli acquirenti disposti e in grado di acquistare un bene o un servizio, misurata dalla quantità di quel bene o servizio attualmente vendibile a qualsiasi dato livello di prezzo"
+        },
+        "fr": {
+          "name": "demande",
+          "description": "en économie, la force du marché qui rend des acheteurs à la fois disposés et aptes à acheter un bien ou un service, mesurée par la quantité de ce bien ou service actuellement vendable à n'importe quel niveau de prix donné"
+        },
+        "es": {
+          "name": "demanda",
+          "description": "en economía, la fuerza del mercado que hace que los compradores estén dispuestos y en condiciones de comprar un bien o servicio, medida por la cantidad de ese bien o servicio que es vendible actualmente a cualquier nivel de precio dado"
+        },
+        "zh": {
+          "name": "需求",
+          "description": "在经济学中，使买方既愿意又能够购买某种商品或服务的市场力量，以该商品或服务在任一给定价格点上当前可售出的数量来衡量"
+        },
+        "ar": {
+          "name": "طلب",
+          "description": "في الاقتصاد، قوة السوق التي تجعل المشترين راغبين في شراء سلعة أو خدمة وقادرين على ذلك، وتُقاس بكمية تلك السلعة أو الخدمة القابلة للبيع حاليًا عند أي مستوى سعري معين"
+        }
+      }
     },
     {
       "name": "potential"
@@ -160,27 +206,119 @@
       "name": "wealth tax",
       "from": "tax",
       "verb": "of",
-      "to": "wealth"
+      "to": "wealth",
+      "translations": {
+        "de": {
+          "name": "Vermögenssteuer"
+        },
+        "it": {
+          "name": "imposta patrimoniale"
+        },
+        "fr": {
+          "name": "impôt sur la fortune"
+        },
+        "es": {
+          "name": "impuesto sobre el patrimonio"
+        },
+        "zh": {
+          "name": "财富税"
+        },
+        "ar": {
+          "name": "ضريبة الثروة"
+        }
+      }
     },
     {
       "name": "wealth tax rate",
       "from": "rate",
       "verb": "of",
-      "to": "wealth tax"
+      "to": "wealth tax",
+      "translations": {
+        "de": {
+          "name": "Vermögenssteuersatz"
+        },
+        "it": {
+          "name": "aliquota dell'imposta patrimoniale"
+        },
+        "fr": {
+          "name": "taux de l'impôt sur la fortune"
+        },
+        "es": {
+          "name": "tipo del impuesto sobre el patrimonio"
+        },
+        "zh": {
+          "name": "财富税税率"
+        },
+        "ar": {
+          "name": "معدل ضريبة الثروة"
+        }
+      }
     },
     {
       "name": "maximum wealth tax rate",
       "description": "the cap of the progressive surcharge: the effective rate that would halve the largest wealth bracket over 30 years, so (1 - r)^30 = 0.5",
       "from": "wealth tax rate",
       "verb": "can be",
-      "to": "maximum"
+      "to": "maximum",
+      "translations": {
+        "de": {
+          "name": "maximaler Vermögenssteuersatz",
+          "description": "die Obergrenze des progressiven Zuschlags: der effektive Satz, der die höchste Vermögensklasse über 30 Jahre halbieren würde, also (1 - r)^30 = 0.5"
+        },
+        "it": {
+          "name": "aliquota massima dell'imposta patrimoniale",
+          "description": "il tetto della maggiorazione progressiva: l'aliquota effettiva che dimezzerebbe la fascia di ricchezza più alta in 30 anni, quindi (1 - r)^30 = 0.5"
+        },
+        "fr": {
+          "name": "taux maximal de l'impôt sur la fortune",
+          "description": "le plafond de la surtaxe progressive : le taux effectif qui réduirait de moitié la tranche de fortune la plus élevée en 30 ans, donc (1 - r)^30 = 0.5"
+        },
+        "es": {
+          "name": "tipo máximo del impuesto sobre el patrimonio",
+          "description": "el tope del recargo progresivo: el tipo efectivo que reduciría a la mitad el tramo de patrimonio más alto en 30 años, es decir, (1 - r)^30 = 0.5"
+        },
+        "zh": {
+          "name": "最高财富税税率",
+          "description": "累进附加税的上限：在 30 年内会使最高财富档次减半的有效税率，即 (1 - r)^30 = 0.5"
+        },
+        "ar": {
+          "name": "الحد الأقصى لمعدل ضريبة الثروة",
+          "description": "سقف الضريبة الإضافية التصاعدية: المعدل الفعلي الذي من شأنه أن يخفض أعلى شريحة ثروة إلى النصف على مدى 30 سنة، أي (1 - r)^30 = 0.5"
+        }
+      }
     },
     {
       "name": "wealth surcharge",
       "description": "a progressive surcharge on the wealth tax for the part of the net wealth that exceeds the value of a statistical life (concept paper section 5)",
       "from": "surcharge",
       "verb": "of",
-      "to": "wealth tax"
+      "to": "wealth tax",
+      "translations": {
+        "de": {
+          "name": "Vermögenszuschlag",
+          "description": "ein progressiver Zuschlag auf die Vermögenssteuer für den Teil des Nettovermögens, der den Wert eines statistischen Lebens übersteigt (Konzeptpapier Abschnitt 5)"
+        },
+        "it": {
+          "name": "maggiorazione patrimoniale",
+          "description": "una maggiorazione progressiva sull'imposta patrimoniale per la parte del patrimonio netto che supera il valore di una vita statistica (documento concettuale, sezione 5)"
+        },
+        "fr": {
+          "name": "surtaxe sur la fortune",
+          "description": "une surtaxe progressive sur l'impôt sur la fortune pour la part de la fortune nette qui dépasse la valeur d'une vie statistique (note conceptuelle, section 5)"
+        },
+        "es": {
+          "name": "recargo sobre el patrimonio",
+          "description": "un recargo progresivo sobre el impuesto sobre el patrimonio para la parte del patrimonio neto que supera el valor de una vida estadística (documento conceptual, sección 5)"
+        },
+        "zh": {
+          "name": "财富附加税",
+          "description": "对财富税征收的累进附加税，针对净财富中超过统计生命价值的部分（概念文件第 5 节）"
+        },
+        "ar": {
+          "name": "ضريبة إضافية على الثروة",
+          "description": "ضريبة إضافية تصاعدية على ضريبة الثروة تُفرض على الجزء من صافي الثروة الذي يتجاوز قيمة الحياة الإحصائية (الورقة المفاهيمية، القسم 5)"
+        }
+      }
     },
     {
       "name": "basic income",
@@ -193,7 +331,27 @@
       "name": "labour supply",
       "from": "supply",
       "verb": "of",
-      "to": "labour"
+      "to": "labour",
+      "translations": {
+        "de": {
+          "name": "Arbeitsangebot"
+        },
+        "it": {
+          "name": "offerta di lavoro"
+        },
+        "fr": {
+          "name": "offre de travail"
+        },
+        "es": {
+          "name": "oferta de trabajo"
+        },
+        "zh": {
+          "name": "劳动力供给"
+        },
+        "ar": {
+          "name": "عرض العمل"
+        }
+      }
     },
     {
       "name": "loss reduction",
@@ -309,7 +467,33 @@
       "description": "the share of the potential loss that the solution avoids, the share of the demand lost by the wealth concentration that the basic income restores",
       "expression": "\"loss reduction\",\"percent\" = \"basic income\",\"demand\",\"percent\"",
       "latex": "r = q",
-      "assigned_word": "demand"
+      "assigned_word": "demand",
+      "translations": {
+        "de": {
+          "name": "Verlustreduktion durch ein Grundeinkommen",
+          "description": "der Anteil des potenziellen Verlusts, den die Lösung vermeidet, der Anteil der durch die Vermögenskonzentration verlorenen Nachfrage, den das Grundeinkommen wiederherstellt"
+        },
+        "it": {
+          "name": "riduzione della perdita tramite un reddito di base",
+          "description": "la quota della perdita potenziale che la soluzione evita, la quota della domanda persa a causa della concentrazione della ricchezza che il reddito di base ripristina"
+        },
+        "fr": {
+          "name": "réduction de la perte par un revenu de base",
+          "description": "la part de la perte potentielle que la solution évite, la part de la demande perdue du fait de la concentration de la richesse que le revenu de base rétablit"
+        },
+        "es": {
+          "name": "reducción de la pérdida mediante una renta básica",
+          "description": "la proporción de la pérdida potencial que evita la solución, la proporción de la demanda perdida por la concentración de la riqueza que la renta básica restablece"
+        },
+        "zh": {
+          "name": "通过基本收入实现的损失削减",
+          "description": "该解决方案所避免的潜在损失份额，即因财富集中而损失的需求中由基本收入恢复的份额"
+        },
+        "ar": {
+          "name": "تخفيض الخسارة عبر دخل أساسي",
+          "description": "حصة الخسارة المحتملة التي يتجنبها الحل، أي حصة الطلب المفقود بسبب تركز الثروة التي يستعيدها الدخل الأساسي"
+        }
+      }
     },
     {
       "name": "long run damage share of the GDP",
@@ -350,7 +534,33 @@
   "sources": [
     {
       "name": "Robins (1985) negative income tax experiments",
-      "description": "Robins, P. K. (1985): A Comparison of the Labor Supply Findings from the Four Negative Income Tax Experiments. Cited by the concept paper section 5 together with Widerquist (2004) for an average labour supply reduction of about 5 percent."
+      "description": "Robins, P. K. (1985): A Comparison of the Labor Supply Findings from the Four Negative Income Tax Experiments. Cited by the concept paper section 5 together with Widerquist (2004) for an average labour supply reduction of about 5 percent.",
+      "translations": {
+        "de": {
+          "name": "Robins (1985) negative income tax experiments",
+          "description": "Robins, P. K. (1985): A Comparison of the Labor Supply Findings from the Four Negative Income Tax Experiments. Im Konzeptpapier Abschnitt 5 zusammen mit Widerquist (2004) für einen durchschnittlichen Rückgang des Arbeitsangebots um etwa 5 Prozent zitiert."
+        },
+        "it": {
+          "name": "Robins (1985) negative income tax experiments",
+          "description": "Robins, P. K. (1985): A Comparison of the Labor Supply Findings from the Four Negative Income Tax Experiments. Citato dal documento concettuale, sezione 5, insieme a Widerquist (2004) per una riduzione media dell'offerta di lavoro di circa il 5 per cento."
+        },
+        "fr": {
+          "name": "Robins (1985) negative income tax experiments",
+          "description": "Robins, P. K. (1985) : A Comparison of the Labor Supply Findings from the Four Negative Income Tax Experiments. Cité par la note conceptuelle, section 5, avec Widerquist (2004) pour une réduction moyenne de l'offre de travail d'environ 5 pour cent."
+        },
+        "es": {
+          "name": "Robins (1985) negative income tax experiments",
+          "description": "Robins, P. K. (1985): A Comparison of the Labor Supply Findings from the Four Negative Income Tax Experiments. Citado por el documento conceptual, sección 5, junto con Widerquist (2004) para una reducción media de la oferta de trabajo de alrededor del 5 por ciento."
+        },
+        "zh": {
+          "name": "Robins (1985) negative income tax experiments",
+          "description": "Robins, P. K. (1985)：A Comparison of the Labor Supply Findings from the Four Negative Income Tax Experiments。概念文件第 5 节与 Widerquist (2004) 一起引用该文献，以说明劳动力供给平均减少约 5%。"
+        },
+        "ar": {
+          "name": "Robins (1985) negative income tax experiments",
+          "description": "Robins, P. K. (1985): A Comparison of the Labor Supply Findings from the Four Negative Income Tax Experiments. تستشهد به الورقة المفاهيمية في القسم 5 مع Widerquist (2004) لانخفاض متوسط في عرض العمل بنحو 5 في المئة."
+        }
+      }
     },
     {
       "name": "IMF World Economic Outlook 2024"

@@ -169,6 +169,8 @@ class import_tests
     const array CSV_OTHER_VALUE = ['field step', 'price'];
     // the id of the plain unit of the measure xbrli:shares in test_files::IMPORT_XBRL_UNIT_XML
     const string XBRL_UNIT_SHARES = 'Shares';
+    // the id of the plain unit of the measure utr:t, which is also the German name of the word "tonne"
+    const string XBRL_UNIT_TONNE = 'Tonne';
     // a triple of the main data with a hyphen in its name, like "low-voltage" of share_buy_sell_abb.json
     const array KNOWN_LOW_VOLTAGE = [
         json_fields::NAME => triple_names::LOW_VOLTAGE,
@@ -241,6 +243,21 @@ class import_tests
     const string WIKI_UMI = 'United States Minor Outlying Islands';
     // the ISO 4217 code and the symbol of the Swiss franc in the table of the most traded currencies
     const string WIKI_CHF = 'CHF';
+    // the row name column of the ISO 3166 table, which the target json names "country"
+    const string WIKI_ISO_ROW_COLUMN = 'English short name  (using title case)';
+    // the headers of the table of the most traded currencies and the phrases of currencies.json that they consist of
+    const string WIKI_HEADER_GROWTH = 'Growth rate';
+    const string WIKI_GROWTH_RATE = 'growth rate';
+    const string WIKI_HEADER_PROPORTION = 'Proportion of daily volume April 2019';
+    const string WIKI_APRIL_2019 = 'April 2019';
+    const array WIKI_PROPORTION_2019 = ['proportion of daily volume', self::WIKI_APRIL_2019];
+    // a table whose key is its first column, with a header of which the main data does not know every part and a name
+    // below a header of two phrases
+    const string WIKI_HEADER_KEY = 'Euro';
+    const string WIKI_HEADER_UNKNOWN = 'Share of daily zork';
+    const string WIKI_HEADER_NAME = 'n/a';
+    const string WIKI_HEADER_TABLE = '[[["Currency", "' . self::WIKI_HEADER_PROPORTION . '", "'
+    . self::WIKI_HEADER_UNKNOWN . '"], ["' . self::WIKI_HEADER_KEY . '", "' . self::WIKI_HEADER_NAME . '", "3%"]]]';
     // the triples of the divide units of test_files::IMPORT_XBRL_UNIT_XML: the per triple of the measures and the
     // times triple of a product of measures e.g. CHF per share and year
     const array XBRL_UNIT_TRIPLES = [
@@ -939,7 +956,7 @@ class import_tests
         $t->assert_text_contains($test_name, $msg->all_message_text(), 'cannot be calculated');
 
         // a list takes the numbers of a kind of a phrase of its context over several levels of is a, e.g. the cherry is a
-        // stone fruit, which is a fruit, like the walk rows of LISP for the stocks of the portfolio split
+        // drupe, which is a fruit, like the walk rows of LISP for the stocks of the portfolio split
         $test_name = 'JSON import calc validation sums the numbers of the kinds of a phrase';
         $msg = new user_message($t->usr1);
         $json_str = file_get_contents(test_files::IMPORT_CALC_VALIDATION_LIST_KIND . test_files::JSON);
@@ -1553,7 +1570,7 @@ class import_tests
         $msg->usr = $t->usr1;
         $conv_str = $conv_wiki->convert_wiki_json($in_table, $msg, test_base::TEST_TIMESTAMP, $context_str,
             ['country', 'ISO 3166'], [], 1,
-            'English short name  (using title case)','country',
+            self::WIKI_ISO_ROW_COLUMN,'country',
             'Alpha-3 code',      '');
         $result = json_decode($conv_str, true);
         $target = json_decode($json_str, true);
@@ -1574,6 +1591,9 @@ class import_tests
         // the footnote mark of a cell e.g. [lower-alpha 6] is no part of the name
         $test_name = '... and without the footnote mark of a cell';
         $t->assert_contains($test_name, $country_wrd, self::WIKI_UMI);
+        // the row name column is named by the row entry of the target json, so its wikipedia header is no word
+        $test_name = '... and without the header of the row name column';
+        $t->assert_contains_not($test_name, $country_wrd, self::WIKI_ISO_ROW_COLUMN);
 
         $test_name = 'wikipedia data table json to zukunft.com JSON';
         $in_table = file_get_contents(test_files::IMPORT_CURRENCY_WIKI);
@@ -1599,14 +1619,14 @@ class import_tests
         $self_trp = array_filter($result[json_fields::TRIPLES] ?? [],
             fn(array $trp) => $trp[json_fields::EX_FROM] == $trp[json_fields::EX_TO]);
         $t->assert($test_name, count($self_trp), 0);
-        // the years of a column name are phrases of their own (convert_wikipedia_table::split_name); the negative case,
-        // a column name with another text in brackets e.g. "English short name  (using title case)", is the unchanged
-        // fixture of the country table above
+        // the years of a column name are phrases of their own (convert_wikipedia_table::split_name), and the rest is
+        // the phrase of the main data with other capitals (header_phrases)
         $test_name = '... with the years of the column "Growth rate (2019–2022)" as phrases of its values';
         $growth_val = array_values(array_filter($result[json_fields::VALUES] ?? [],
             fn(array $val) => ($val[json_fields::WORDS][0] ?? '') == 'U.S. dollar'
-                and in_array('Growth rate', $val[json_fields::WORDS])));
-        $t->assert($test_name, $growth_val[0][json_fields::WORDS] ?? [], ['U.S. dollar', 'Growth rate', '2019', '2022']);
+                and in_array(self::WIKI_GROWTH_RATE, $val[json_fields::WORDS])));
+        $growth_words = $growth_val[0][json_fields::WORDS] ?? [];
+        $t->assert($test_name, $growth_words, ['U.S. dollar', self::WIKI_GROWTH_RATE, '2019', '2022']);
         $test_name = '... and the years as words of the type time';
         $year_types = [];
         foreach ($result[json_fields::WORDS] ?? [] as $wrd) {
@@ -1619,6 +1639,39 @@ class import_tests
         $test_name = '... but not the column name with the years';
         $wrd_names = array_column($result[json_fields::WORDS] ?? [], json_fields::NAME);
         $t->assert_false($test_name, in_array('Growth rate (2019–2022)', $wrd_names));
+        // negative: nor the column name with the capital of the table
+        $test_name = '... and not the column name "' . self::WIKI_HEADER_GROWTH . '"';
+        $t->assert_contains_not($test_name, $wrd_names, self::WIKI_HEADER_GROWTH);
+        // a header of several phrases of the main data names its values by these phrases, like currencies.json
+        $test_name = '... with the column "' . self::WIKI_HEADER_PROPORTION . '" as the phrases of the main data';
+        $share_val = array_values(array_filter($result[json_fields::VALUES] ?? [],
+            fn(array $val) => ($val[json_fields::WORDS][0] ?? '') == 'U.S. dollar'
+                and in_array(self::WIKI_APRIL_2019, $val[json_fields::WORDS])));
+        $share_words = $share_val[0][json_fields::WORDS] ?? [];
+        $t->assert($test_name, $share_words, ['U.S. dollar', ...self::WIKI_PROPORTION_2019]);
+        $test_name = '... which the json declares as the triples of the main data';
+        $trp_names = array_column($result[json_fields::TRIPLES] ?? [], json_fields::NAME);
+        $t->assert_contains($test_name, $trp_names, self::WIKI_PROPORTION_2019);
+        // negative: the header itself is no word
+        $test_name = '... and not the column name as a word';
+        $t->assert_contains_not($test_name, $wrd_names, self::WIKI_HEADER_PROPORTION);
+
+        // a header that is no complete composition of phrases of the main data stays as the table writes it, and the
+        // first column is the key of the row also at the position 0
+        $test_name = 'wikipedia table header with an unknown part stays the header';
+        $hdr_str = $conv_wiki->convert_wiki_json(self::WIKI_HEADER_TABLE, $msg, test_base::TEST_TIMESTAMP);
+        $hdr_json = json_decode($hdr_str, true);
+        $hdr_val = $hdr_json[json_fields::VALUES][0][json_fields::WORDS] ?? [];
+        $t->assert($test_name, $hdr_val, [self::WIKI_HEADER_KEY, self::WIKI_HEADER_UNKNOWN]);
+        // a name in a column is "is a" of the column, which needs one phrase, so below a header of several phrases it
+        // is "is a" of the header as the table writes it
+        $test_name = '... and a name below a header of several phrases is a header as the table writes it';
+        $hdr_trp = array_column($hdr_json[json_fields::TRIPLES] ?? [], json_fields::EX_TO, json_fields::EX_FROM);
+        $name_type = $hdr_trp[self::WIKI_HEADER_NAME] ?? '';
+        $t->assert($test_name, $name_type, self::WIKI_HEADER_PROPORTION);
+        $test_name = '... which the json declares as a word';
+        $hdr_wrd = array_column($hdr_json[json_fields::WORDS] ?? [], json_fields::NAME);
+        $t->assert_contains($test_name, $hdr_wrd, self::WIKI_HEADER_PROPORTION);
 
         // the csv of a bank statement of the positions to the import json of the holdings by the phrases of its format
         // (convert_csv, docs/json_structure.md "csv format"), whose definition is the use case file bank_position_csv.json
@@ -1664,7 +1717,8 @@ class import_tests
         $t->assert_msg($test_name, $csv_msg);
         $csv_msg->reset();
         $test_name = '... and writes the shares of a stock';
-        $fmt_json = $fmt_conv->convert($csv_txt, ['portfolio 040270501213'], $csv_src, $csv_msg, test_base::TEST_TIMESTAMP);
+        $fmt_json = $fmt_conv->convert($csv_txt, [triple_names::PARENT_PORTFOLIO], $csv_src, $csv_msg,
+            test_base::TEST_TIMESTAMP);
         $fmt_csv_arr = json_decode($fmt_json, true);
         $fmt_val_of = fn(array $words) => array_values(array_filter($fmt_csv_arr[json_fields::VALUES] ?? [],
             fn(array $val) => $val[json_fields::WORDS] == $words))[0][json_fields::NUMBER] ?? null;
@@ -1679,6 +1733,13 @@ class import_tests
         $test_name = '... and the hint of a holding with the name of csv name';
         $fmt_trp_lst = array_map(fn(array $trp) => $trp[json_fields::NAME] ?? '', $fmt_csv_arr[json_fields::TRIPLES]);
         $t->assert_contains($test_name, $fmt_trp_lst, self::CSV_HINT_NAME);
+        // a context that the main data defines as a triple is that triple (convert_csv::known_triple)
+        $test_name = '... and the context as the triple of the main data';
+        $t->assert_contains($test_name, $fmt_trp_lst, triple_names::PARENT_PORTFOLIO);
+        // negative: not as a word of the same name
+        $test_name = '... and not as a word';
+        $fmt_wrd_lst = array_column($fmt_csv_arr[json_fields::WORDS] ?? [], json_fields::NAME);
+        $t->assert_contains_not($test_name, $fmt_wrd_lst, triple_names::PARENT_PORTFOLIO);
         $test_name = '... without a message';
         $t->assert_msg($test_name, $csv_msg);
         $csv_msg->reset();
@@ -1710,7 +1771,7 @@ class import_tests
         $csv_msg->reset();
         // negative: a currency pair that the definition does not declare gets the description of its template
         $test_name = '... but a currency pair that the definition does not declare the description of its template';
-        $fmt_nok_arr = json_decode($fmt_conv->convert($nok_csv, ['portfolio 040270501213'], $csv_src, $csv_msg,
+        $fmt_nok_arr = json_decode($fmt_conv->convert($nok_csv, [triple_names::PARENT_PORTFOLIO], $csv_src, $csv_msg,
             test_base::TEST_TIMESTAMP), true);
         $fmt_nok_com = $pair_com($fmt_nok_arr[json_fields::TRIPLES], 'NOK');
         $t->assert($test_name, $fmt_nok_com, self::CSV_PAIR_NOK_COM);
@@ -1764,8 +1825,8 @@ class import_tests
         ];
         foreach ($bad_rows as $bad_row => $bad_txt) {
             $test_name = 'convert_csv leaves out a row that cannot be converted: ' . $bad_txt;
-            $fmt_bad_json = $fmt_conv->convert($csv_head . "\n" . $bad_row . "\n", ['portfolio 040270501213'], $csv_src,
-                $csv_msg, test_base::TEST_TIMESTAMP);
+            $fmt_bad_json = $fmt_conv->convert($csv_head . "\n" . $bad_row . "\n", [triple_names::PARENT_PORTFOLIO],
+                $csv_src, $csv_msg, test_base::TEST_TIMESTAMP);
             $fmt_bad_vals = json_decode($fmt_bad_json, true)[json_fields::VALUES];
             $t->assert($test_name, $fmt_bad_vals, []);
             $test_name = '... and names it in the message: ' . $bad_txt;
@@ -1774,7 +1835,7 @@ class import_tests
         }
         // a cell with the flag csv positive can be any column of any format, so the message names no exchange rate
         $test_name = 'convert_csv says that a positive cell must be above zero';
-        $fmt_conv->convert($csv_head . "\n" . $rate_row . "\n", ['portfolio 040270501213'], $csv_src, $csv_msg,
+        $fmt_conv->convert($csv_head . "\n" . $rate_row . "\n", [triple_names::PARENT_PORTFOLIO], $csv_src, $csv_msg,
             test_base::TEST_TIMESTAMP);
         $rate_txt = $csv_msg->text();
         $t->assert_text_contains($test_name, $rate_txt, 'is 0, but it must be above zero');
@@ -1783,7 +1844,8 @@ class import_tests
         $csv_msg->reset();
         // negative: a csv without the header row of its format has no row, which the message says
         $test_name = 'convert_csv reports a csv without the header row of its format';
-        $fmt_conv->convert("Asset,Name\nstock,ABB\n", ['portfolio 040270501213'], $csv_src, $csv_msg, test_base::TEST_TIMESTAMP);
+        $fmt_conv->convert("Asset,Name\nstock,ABB\n", [triple_names::PARENT_PORTFOLIO], $csv_src, $csv_msg,
+            test_base::TEST_TIMESTAMP);
         $t->assert_text_contains($test_name, $csv_msg->text(), $hdr_txt);
         $csv_msg->reset();
         // negative: without the triple to csv column the definition has no column, which the message says, because
@@ -1804,7 +1866,8 @@ class import_tests
         $fmt_other[json_fields::VALUES][] = [json_fields::WORDS => self::CSV_OTHER_VALUE, json_fields::NUMBER => '0.5'];
         $other_conv = new convert_csv();
         $other_conv->set_format($fmt_other, self::CSV_FORMAT, $csv_msg);
-        $other_json = $other_conv->convert($csv_txt, ['portfolio 040270501213'], $csv_src, $csv_msg, test_base::TEST_TIMESTAMP);
+        $other_json = $other_conv->convert($csv_txt, [triple_names::PARENT_PORTFOLIO], $csv_src, $csv_msg,
+            test_base::TEST_TIMESTAMP);
         $other_cnt = count(json_decode($other_json, true)[json_fields::VALUES] ?? []);
         $t->assert($test_name, $other_cnt, count($fmt_csv_arr[json_fields::VALUES]));
         $t->assert_msg($test_name, $csv_msg);
@@ -1867,6 +1930,12 @@ class import_tests
         // negative: not a second word of the unit id for the same measure
         $test_name = '... and not a word "' . self::XBRL_UNIT_SHARES . '"';
         $t->assert_contains_not($test_name, $wrd_names, self::XBRL_UNIT_SHARES);
+        // the plain unit of a measure that the main data names is that unit word, so a tonne is one object
+        $test_name = '... and the plain unit "' . self::XBRL_UNIT_TONNE . '" is the word "' . word_names::TONNE . '"';
+        $t->assert_contains($test_name, $val_words, word_names::TONNE);
+        // negative: no word of the unit id, whose name the word "tonne" has in German
+        $test_name = '... and not a word "' . self::XBRL_UNIT_TONNE . '"';
+        $t->assert_contains_not($test_name, $wrd_names, self::XBRL_UNIT_TONNE);
 
         $t->subheader($ts . 'time estimate');
 

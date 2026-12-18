@@ -114,22 +114,108 @@
       "name": "access"
     },
     {
-      "name": "account"
+      "name": "account",
+      "translations": {
+        "de": {
+          "name": "Konto",
+          "description": "zentrale Datenstruktur in der Praxis des Rechnungswesens"
+        },
+        "it": {
+          "name": "conto",
+          "description": "struttura dati centrale nella pratica della contabilità"
+        },
+        "fr": {
+          "name": "compte",
+          "description": "structure de données centrale dans la pratique de la comptabilité"
+        },
+        "es": {
+          "name": "cuenta",
+          "description": "estructura de datos central en la práctica de la contabilidad"
+        },
+        "zh": {
+          "name": "账户",
+          "description": "会计实务中的核心数据结构"
+        },
+        "ar": {
+          "name": "حساب محاسبي",
+          "description": "بنية بيانات مركزية في ممارسة المحاسبة"
+        }
+      }
     },
     {
       "name": "accuracy"
     },
     {
-      "name": "ad"
+      "name": "ad",
+      "translations": {
+        "de": {
+          "name": "Werbeanzeige"
+        },
+        "it": {
+          "name": "inserzione"
+        },
+        "fr": {
+          "name": "publicité"
+        },
+        "es": {
+          "name": "anuncio"
+        },
+        "zh": {
+          "name": "广告"
+        },
+        "ar": {
+          "name": "إعلان"
+        }
+      }
     },
     {
       "name": "algorithm"
     },
     {
-      "name": "bases"
+      "name": "bases",
+      "translations": {
+        "de": {
+          "name": "Basen"
+        },
+        "it": {
+          "name": "basi"
+        },
+        "fr": {
+          "name": "bases"
+        },
+        "es": {
+          "name": "bases"
+        },
+        "zh": {
+          "name": "库"
+        },
+        "ar": {
+          "name": "أسس"
+        }
+      }
     },
     {
-      "name": "bot"
+      "name": "bot",
+      "translations": {
+        "de": {
+          "name": "Bot"
+        },
+        "it": {
+          "name": "bot"
+        },
+        "fr": {
+          "name": "bot"
+        },
+        "es": {
+          "name": "bot"
+        },
+        "zh": {
+          "name": "机器人程序"
+        },
+        "ar": {
+          "name": "روبوت"
+        }
+      }
     },
     {
       "name": "broadcasting"
@@ -138,7 +224,27 @@
       "name": "column"
     },
     {
-      "name": "communication"
+      "name": "communication",
+      "translations": {
+        "de": {
+          "name": "Kommunikation"
+        },
+        "it": {
+          "name": "comunicazione"
+        },
+        "fr": {
+          "name": "communication"
+        },
+        "es": {
+          "name": "comunicación"
+        },
+        "zh": {
+          "name": "沟通"
+        },
+        "ar": {
+          "name": "تواصل"
+        }
+      }
     },
     {
       "name": "community"
@@ -147,7 +253,27 @@
       "name": "content"
     },
     {
-      "name": "credibility"
+      "name": "credibility",
+      "translations": {
+        "de": {
+          "name": "Glaubwürdigkeit"
+        },
+        "it": {
+          "name": "credibilità"
+        },
+        "fr": {
+          "name": "crédibilité"
+        },
+        "es": {
+          "name": "credibilidad"
+        },
+        "zh": {
+          "name": "可信度"
+        },
+        "ar": {
+          "name": "مصداقية"
+        }
+      }
     },
     {
       "name": "crisis"
@@ -159,25 +285,145 @@
       "name": "data"
     },
     {
-      "name": "debunking"
+      "name": "debunking",
+      "translations": {
+        "de": {
+          "name": "Debunking"
+        },
+        "it": {
+          "name": "debunking"
+        },
+        "fr": {
+          "name": "démystification"
+        },
+        "es": {
+          "name": "desmentido"
+        },
+        "zh": {
+          "name": "揭穿"
+        },
+        "ar": {
+          "name": "تفنيد"
+        }
+      }
     },
     {
-      "name": "deepfake"
+      "name": "deepfake",
+      "translations": {
+        "de": {
+          "name": "Deepfake"
+        },
+        "it": {
+          "name": "deepfake"
+        },
+        "fr": {
+          "name": "hypertrucage"
+        },
+        "es": {
+          "name": "ultrafalso"
+        },
+        "zh": {
+          "name": "深度伪造"
+        },
+        "ar": {
+          "name": "تزييف عميق"
+        }
+      }
     },
     {
-      "name": "demonetization"
+      "name": "demonetization",
+      "translations": {
+        "de": {
+          "name": "Demonetarisierung"
+        },
+        "it": {
+          "name": "demonetizzazione"
+        },
+        "fr": {
+          "name": "démonétisation"
+        },
+        "es": {
+          "name": "desmonetización"
+        },
+        "zh": {
+          "name": "取消变现"
+        },
+        "ar": {
+          "name": "إيقاف تحقيق الربح"
+        }
+      }
     },
     {
-      "name": "deplatforming"
+      "name": "deplatforming",
+      "translations": {
+        "de": {
+          "name": "Deplatforming"
+        },
+        "it": {
+          "name": "deplatforming"
+        },
+        "fr": {
+          "name": "déplateformisation"
+        },
+        "es": {
+          "name": "desplataformización"
+        },
+        "zh": {
+          "name": "去平台化"
+        },
+        "ar": {
+          "name": "حرمان من المنصات"
+        }
+      }
     },
     {
       "name": "descending"
     },
     {
-      "name": "detection"
+      "name": "detection",
+      "translations": {
+        "de": {
+          "name": "Erkennung"
+        },
+        "it": {
+          "name": "rilevamento"
+        },
+        "fr": {
+          "name": "détection"
+        },
+        "es": {
+          "name": "detección"
+        },
+        "zh": {
+          "name": "检测"
+        },
+        "ar": {
+          "name": "كشف"
+        }
+      }
     },
     {
-      "name": "downranking"
+      "name": "downranking",
+      "translations": {
+        "de": {
+          "name": "Herabstufung"
+        },
+        "it": {
+          "name": "declassamento"
+        },
+        "fr": {
+          "name": "déclassement"
+        },
+        "es": {
+          "name": "despriorización"
+        },
+        "zh": {
+          "name": "降权"
+        },
+        "ar": {
+          "name": "خفض الترتيب"
+        }
+      }
     },
     {
       "name": "education"
@@ -189,19 +435,85 @@
       "name": "fact"
     },
     {
-      "name": "forwarding"
+      "name": "forwarding",
+      "translations": {
+        "de": {
+          "name": "Weiterleitung"
+        },
+        "it": {
+          "name": "inoltro"
+        },
+        "fr": {
+          "name": "transfert de messages"
+        },
+        "es": {
+          "name": "reenvío"
+        },
+        "zh": {
+          "name": "转发"
+        },
+        "ar": {
+          "name": "إعادة توجيه"
+        }
+      }
     },
     {
       "name": "freedom"
     },
     {
-      "name": "friction"
+      "name": "friction",
+      "translations": {
+        "de": {
+          "name": "Reibung",
+          "description": "Reibung ist die Kraft, die der relativen Bewegung von festen Oberflächen, Flüssigkeitsschichten und aneinander gleitenden Materialelementen entgegenwirkt."
+        },
+        "it": {
+          "name": "attrito",
+          "description": "L'attrito è la forza che si oppone al moto relativo di superfici solide, strati di fluido ed elementi materiali che scivolano l'uno contro l'altro."
+        },
+        "fr": {
+          "name": "frottement",
+          "description": "Le frottement est la force qui s'oppose au mouvement relatif de surfaces solides, de couches de fluide et d'éléments de matière glissant les uns contre les autres."
+        },
+        "es": {
+          "name": "fricción",
+          "description": "La fricción es la fuerza que se opone al movimiento relativo de superficies sólidas, capas de fluido y elementos materiales que se deslizan unos contra otros."
+        },
+        "zh": {
+          "name": "摩擦",
+          "description": "摩擦是阻碍固体表面、流体层以及相互滑动的物质元素之间相对运动的力。"
+        },
+        "ar": {
+          "name": "احتكاك",
+          "description": "الاحتكاك هو القوة التي تقاوم الحركة النسبية للأسطح الصلبة وطبقات الموائع والعناصر المادية المنزلقة بعضها على بعض."
+        }
+      }
     },
     {
       "name": "fulfillment"
     },
     {
-      "name": "funding"
+      "name": "funding",
+      "translations": {
+        "de": {
+          "name": "Finanzmittel"
+        },
+        "it": {
+          "name": "finanziamento"
+        },
+        "fr": {
+          "name": "financement"
+        },
+        "es": {
+          "name": "financiamiento"
+        },
+        "zh": {
+          "name": "资金支持"
+        },
+        "ar": {
+          "name": "دعم مالي"
+        }
+      }
     },
     {
       "name": "government"
@@ -210,16 +522,76 @@
       "name": "independent"
     },
     {
-      "name": "influence"
+      "name": "influence",
+      "translations": {
+        "de": {
+          "name": "Einfluss"
+        },
+        "it": {
+          "name": "influsso"
+        },
+        "fr": {
+          "name": "influence (pouvoir)"
+        },
+        "es": {
+          "name": "influencia"
+        },
+        "zh": {
+          "name": "影响（作用）"
+        },
+        "ar": {
+          "name": "تأثير"
+        }
+      }
     },
     {
-      "name": "journalism"
+      "name": "journalism",
+      "translations": {
+        "de": {
+          "name": "Journalismus"
+        },
+        "it": {
+          "name": "giornalismo"
+        },
+        "fr": {
+          "name": "journalisme"
+        },
+        "es": {
+          "name": "periodismo"
+        },
+        "zh": {
+          "name": "新闻业"
+        },
+        "ar": {
+          "name": "عمل صحفي"
+        }
+      }
     },
     {
       "name": "knowledge"
     },
     {
-      "name": "labeling"
+      "name": "labeling",
+      "translations": {
+        "de": {
+          "name": "Kennzeichnung"
+        },
+        "it": {
+          "name": "etichettatura"
+        },
+        "fr": {
+          "name": "étiquetage"
+        },
+        "es": {
+          "name": "etiquetado"
+        },
+        "zh": {
+          "name": "标注"
+        },
+        "ar": {
+          "name": "وسم"
+        }
+      }
     },
     {
       "name": "labels"
@@ -228,25 +600,125 @@
       "name": "lateral"
     },
     {
-      "name": "library"
+      "name": "library",
+      "translations": {
+        "de": {
+          "name": "Bibliothek"
+        },
+        "it": {
+          "name": "biblioteca"
+        },
+        "fr": {
+          "name": "bibliothèque"
+        },
+        "es": {
+          "name": "biblioteca"
+        },
+        "zh": {
+          "name": "图书馆"
+        },
+        "ar": {
+          "name": "مكتبة"
+        }
+      }
     },
     {
-      "name": "limits"
+      "name": "limits",
+      "translations": {
+        "de": {
+          "name": "Grenzen"
+        },
+        "it": {
+          "name": "limiti"
+        },
+        "fr": {
+          "name": "limites"
+        },
+        "es": {
+          "name": "límites"
+        },
+        "zh": {
+          "name": "限度"
+        },
+        "ar": {
+          "name": "حدود قصوى"
+        }
+      }
     },
     {
       "name": "literacy"
     },
     {
-      "name": "local"
+      "name": "local",
+      "translations": {
+        "de": {
+          "name": "lokal"
+        },
+        "it": {
+          "name": "locale"
+        },
+        "fr": {
+          "name": "local"
+        },
+        "es": {
+          "name": "local"
+        },
+        "zh": {
+          "name": "地方"
+        },
+        "ar": {
+          "name": "محلي النطاق"
+        }
+      }
     },
     {
       "name": "media"
     },
     {
-      "name": "messengers"
+      "name": "messengers",
+      "translations": {
+        "de": {
+          "name": "Boten"
+        },
+        "it": {
+          "name": "messaggeri"
+        },
+        "fr": {
+          "name": "messagers"
+        },
+        "es": {
+          "name": "mensajeros"
+        },
+        "zh": {
+          "name": "信使"
+        },
+        "ar": {
+          "name": "مرسلون"
+        }
+      }
     },
     {
-      "name": "notes"
+      "name": "notes",
+      "translations": {
+        "de": {
+          "name": "Anmerkungen"
+        },
+        "it": {
+          "name": "annotazioni"
+        },
+        "fr": {
+          "name": "notes"
+        },
+        "es": {
+          "name": "notas"
+        },
+        "zh": {
+          "name": "注释"
+        },
+        "ar": {
+          "name": "ملاحظات"
+        }
+      }
     },
     {
       "name": "numeric"
@@ -255,7 +727,27 @@
       "name": "open"
     },
     {
-      "name": "operation"
+      "name": "operation",
+      "translations": {
+        "de": {
+          "name": "Operation"
+        },
+        "it": {
+          "name": "operazione"
+        },
+        "fr": {
+          "name": "opération"
+        },
+        "es": {
+          "name": "operación"
+        },
+        "zh": {
+          "name": "行动"
+        },
+        "ar": {
+          "name": "عملية"
+        }
+      }
     },
     {
       "name": "order"
@@ -270,7 +762,27 @@
       "name": "press"
     },
     {
-      "name": "prompts"
+      "name": "prompts",
+      "translations": {
+        "de": {
+          "name": "Aufforderungen"
+        },
+        "it": {
+          "name": "sollecitazioni"
+        },
+        "fr": {
+          "name": "incitations"
+        },
+        "es": {
+          "name": "indicaciones"
+        },
+        "zh": {
+          "name": "提示"
+        },
+        "ar": {
+          "name": "تنبيهات"
+        }
+      }
     },
     {
       "name": "provenance"
@@ -279,10 +791,50 @@
       "name": "reading"
     },
     {
-      "name": "researcher"
+      "name": "researcher",
+      "translations": {
+        "de": {
+          "name": "Forscher"
+        },
+        "it": {
+          "name": "ricercatore"
+        },
+        "fr": {
+          "name": "chercheur"
+        },
+        "es": {
+          "name": "investigador"
+        },
+        "zh": {
+          "name": "研究人员"
+        },
+        "ar": {
+          "name": "باحث"
+        }
+      }
     },
     {
-      "name": "sharing"
+      "name": "sharing",
+      "translations": {
+        "de": {
+          "name": "Teilen"
+        },
+        "it": {
+          "name": "condivisione"
+        },
+        "fr": {
+          "name": "partage"
+        },
+        "es": {
+          "name": "compartir"
+        },
+        "zh": {
+          "name": "分享"
+        },
+        "ar": {
+          "name": "إعادة نشر"
+        }
+      }
     },
     {
       "name": "solution"
@@ -297,7 +849,27 @@
       "name": "table"
     },
     {
-      "name": "takedowns"
+      "name": "takedowns",
+      "translations": {
+        "de": {
+          "name": "Zerschlagungen"
+        },
+        "it": {
+          "name": "smantellamenti"
+        },
+        "fr": {
+          "name": "démantèlements"
+        },
+        "es": {
+          "name": "desmantelamientos"
+        },
+        "zh": {
+          "name": "取缔行动"
+        },
+        "ar": {
+          "name": "عمليات تفكيك"
+        }
+      }
     },
     {
       "name": "thinking"
@@ -309,7 +881,27 @@
       "name": "transparent"
     },
     {
-      "name": "trusted"
+      "name": "trusted",
+      "translations": {
+        "de": {
+          "name": "vertrauenswürdig"
+        },
+        "it": {
+          "name": "fidato"
+        },
+        "fr": {
+          "name": "de confiance"
+        },
+        "es": {
+          "name": "de confianza"
+        },
+        "zh": {
+          "name": "可信"
+        },
+        "ar": {
+          "name": "موثوق"
+        }
+      }
     },
     {
       "name": "verification"
@@ -377,13 +969,59 @@
       "description": "a solution of disinformation; the page of this phrase shows the table of the solutions with the gain that each reaches",
       "from": "solution",
       "verb": "of",
-      "to": "disinformation"
+      "to": "disinformation",
+      "translations": {
+        "de": {
+          "name": "Lösung gegen Desinformation",
+          "description": "eine Lösung gegen Desinformation; die Seite dieser Phrase zeigt die Tabelle der Lösungen mit dem Gewinn, den jede erreicht"
+        },
+        "it": {
+          "name": "soluzione alla disinformazione",
+          "description": "una soluzione alla disinformazione; la pagina di questa frase mostra la tabella delle soluzioni con il guadagno raggiunto da ciascuna"
+        },
+        "fr": {
+          "name": "solution à la désinformation",
+          "description": "une solution à la désinformation ; la page de cette phrase affiche le tableau des solutions avec le gain que chacune atteint"
+        },
+        "es": {
+          "name": "solución a la desinformación",
+          "description": "una solución a la desinformación; la página de esta frase muestra la tabla de las soluciones con la ganancia que alcanza cada una"
+        },
+        "zh": {
+          "name": "虚假信息解决方案",
+          "description": "虚假信息的一个解决方案；此短语的页面显示各解决方案及其各自达到的增益的表格"
+        },
+        "ar": {
+          "name": "حل التضليل الإعلامي",
+          "description": "حل للتضليل الإعلامي؛ وتعرض صفحة هذه العبارة جدول الحلول مع الكسب الذي يحققه كل منها"
+        }
+      }
     },
     {
       "from": "disinformation solution",
       "verb": "is part of",
       "to": "platform regulation",
-      "description": "the disinformation solutions are the parts of the solution that the start page ranking shows for the disinformation problem"
+      "description": "the disinformation solutions are the parts of the solution that the start page ranking shows for the disinformation problem",
+      "translations": {
+        "de": {
+          "description": "die Lösungen gegen Desinformation sind die Teile der Lösung, die die Rangliste der Startseite für das Problem der Desinformation zeigt"
+        },
+        "it": {
+          "description": "le soluzioni alla disinformazione sono le parti della soluzione che la classifica della pagina iniziale mostra per il problema della disinformazione"
+        },
+        "fr": {
+          "description": "les solutions à la désinformation sont les parties de la solution que le classement de la page d'accueil affiche pour le problème de la désinformation"
+        },
+        "es": {
+          "description": "las soluciones a la desinformación son las partes de la solución que la clasificación de la página de inicio muestra para el problema de la desinformación"
+        },
+        "zh": {
+          "description": "虚假信息解决方案是首页排名针对虚假信息问题所显示的解决方案的组成部分"
+        },
+        "ar": {
+          "description": "حلول التضليل الإعلامي هي أجزاء الحل التي يعرضها ترتيب الصفحة الرئيسية لمشكلة التضليل الإعلامي"
+        }
+      }
     },
     {
       "name": "reduction potential",
@@ -402,21 +1040,99 @@
       "from": "prompts",
       "verb": "of",
       "to": "accuracy",
-      "description": "short questions on a platform that ask the user to rate the accuracy of a headline, so that the attention shifts to accuracy before sharing"
+      "description": "short questions on a platform that ask the user to rate the accuracy of a headline, so that the attention shifts to accuracy before sharing",
+      "translations": {
+        "de": {
+          "name": "Genauigkeitsaufforderungen",
+          "description": "kurze Fragen auf einer Plattform, die den Benutzer bitten, die Genauigkeit einer Schlagzeile zu bewerten, damit sich die Aufmerksamkeit vor dem Teilen auf die Genauigkeit verlagert"
+        },
+        "it": {
+          "name": "sollecitazioni all'accuratezza",
+          "description": "brevi domande su una piattaforma che chiedono all'utente di valutare l'accuratezza di un titolo, così che l'attenzione si sposti sull'accuratezza prima della condivisione"
+        },
+        "fr": {
+          "name": "incitations à l'exactitude",
+          "description": "courtes questions sur une plateforme qui demandent à l'utilisateur d'évaluer l'exactitude d'un titre, afin que l'attention se porte sur l'exactitude avant le partage"
+        },
+        "es": {
+          "name": "indicaciones de exactitud",
+          "description": "preguntas breves en una plataforma que piden al usuario valorar la exactitud de un titular, para que la atención se desplace hacia la exactitud antes de compartir"
+        },
+        "zh": {
+          "name": "准确性提示",
+          "description": "平台上的简短问题，请用户评估某条标题的准确性，从而在分享之前将注意力转移到准确性上"
+        },
+        "ar": {
+          "name": "تنبيهات الدقة",
+          "description": "أسئلة قصيرة على منصة تطلب من المستخدم تقييم دقة عنوان خبر، بحيث يتحول الانتباه إلى الدقة قبل إعادة النشر"
+        }
+      }
     },
     {
       "name": "accuracy prompts (disinformation solution)",
       "from": "accuracy prompts",
       "verb": "is a",
       "to": "disinformation solution",
-      "description": "'accuracy prompts' is one of the compared disinformation solutions."
+      "description": "'accuracy prompts' is one of the compared disinformation solutions.",
+      "translations": {
+        "de": {
+          "name": "Genauigkeitsaufforderungen (Lösung gegen Desinformation)",
+          "description": "„Genauigkeitsaufforderungen“ ist eine der verglichenen Lösungen gegen Desinformation."
+        },
+        "it": {
+          "name": "sollecitazioni all'accuratezza (soluzione alla disinformazione)",
+          "description": "«sollecitazioni all'accuratezza» è una delle soluzioni alla disinformazione confrontate."
+        },
+        "fr": {
+          "name": "incitations à l'exactitude (solution à la désinformation)",
+          "description": "« incitations à l'exactitude » est l'une des solutions à la désinformation comparées."
+        },
+        "es": {
+          "name": "indicaciones de exactitud (solución a la desinformación)",
+          "description": "«indicaciones de exactitud» es una de las soluciones a la desinformación comparadas."
+        },
+        "zh": {
+          "name": "准确性提示（虚假信息解决方案）",
+          "description": "“准确性提示”是所比较的虚假信息解决方案之一。"
+        },
+        "ar": {
+          "name": "تنبيهات الدقة (حل التضليل الإعلامي)",
+          "description": "«تنبيهات الدقة» هو أحد حلول التضليل الإعلامي المقارنة."
+        }
+      }
     },
     {
       "name": "prebunking (disinformation solution)",
       "from": "prebunking",
       "verb": "is a",
       "to": "disinformation solution",
-      "description": "'prebunking' is one of the compared disinformation solutions."
+      "description": "'prebunking' is one of the compared disinformation solutions.",
+      "translations": {
+        "de": {
+          "name": "Prebunking (Lösung gegen Desinformation)",
+          "description": "„Prebunking“ ist eine der verglichenen Lösungen gegen Desinformation."
+        },
+        "it": {
+          "name": "prebunking (soluzione alla disinformazione)",
+          "description": "«prebunking» è una delle soluzioni alla disinformazione confrontate."
+        },
+        "fr": {
+          "name": "prébunking (solution à la désinformation)",
+          "description": "« prébunking » est l'une des solutions à la désinformation comparées."
+        },
+        "es": {
+          "name": "prebunking (solución a la desinformación)",
+          "description": "«prebunking» es una de las soluciones a la desinformación comparadas."
+        },
+        "zh": {
+          "name": "预先揭穿（虚假信息解决方案）",
+          "description": "“预先揭穿”是所比较的虚假信息解决方案之一。"
+        },
+        "ar": {
+          "name": "تفنيد استباقي (حل التضليل الإعلامي)",
+          "description": "«تفنيد استباقي» هو أحد حلول التضليل الإعلامي المقارنة."
+        }
+      }
     },
     {
       "name": "fact-checking",
@@ -429,7 +1145,33 @@
       "from": "fact-checking",
       "verb": "is a",
       "to": "disinformation solution",
-      "description": "'fact-checking' is one of the compared disinformation solutions."
+      "description": "'fact-checking' is one of the compared disinformation solutions.",
+      "translations": {
+        "de": {
+          "name": "Faktenprüfung (Lösung gegen Desinformation)",
+          "description": "„Faktenprüfung“ ist eine der verglichenen Lösungen gegen Desinformation."
+        },
+        "it": {
+          "name": "verifica dei fatti (soluzione alla disinformazione)",
+          "description": "«verifica dei fatti» è una delle soluzioni alla disinformazione confrontate."
+        },
+        "fr": {
+          "name": "vérification des faits (solution à la désinformation)",
+          "description": "« vérification des faits » est l'une des solutions à la désinformation comparées."
+        },
+        "es": {
+          "name": "verificación de hechos (solución a la desinformación)",
+          "description": "«verificación de hechos» es una de las soluciones a la desinformación comparadas."
+        },
+        "zh": {
+          "name": "事实核查（虚假信息解决方案）",
+          "description": "“事实核查”是所比较的虚假信息解决方案之一。"
+        },
+        "ar": {
+          "name": "التحقق من الحقائق (حل التضليل الإعلامي)",
+          "description": "«التحقق من الحقائق» هو أحد حلول التضليل الإعلامي المقارنة."
+        }
+      }
     },
     {
       "name": "media literacy",
@@ -442,7 +1184,33 @@
       "from": "media literacy",
       "verb": "is a",
       "to": "disinformation solution",
-      "description": "'media literacy' is one of the compared disinformation solutions."
+      "description": "'media literacy' is one of the compared disinformation solutions.",
+      "translations": {
+        "de": {
+          "name": "Medienkompetenz (Lösung gegen Desinformation)",
+          "description": "„Medienkompetenz“ ist eine der verglichenen Lösungen gegen Desinformation."
+        },
+        "it": {
+          "name": "alfabetizzazione mediatica (soluzione alla disinformazione)",
+          "description": "«alfabetizzazione mediatica» è una delle soluzioni alla disinformazione confrontate."
+        },
+        "fr": {
+          "name": "littératie médiatique (solution à la désinformation)",
+          "description": "« littératie médiatique » est l'une des solutions à la désinformation comparées."
+        },
+        "es": {
+          "name": "alfabetización mediática (solución a la desinformación)",
+          "description": "«alfabetización mediática» es una de las soluciones a la desinformación comparadas."
+        },
+        "zh": {
+          "name": "媒体素养（虚假信息解决方案）",
+          "description": "“媒体素养”是所比较的虚假信息解决方案之一。"
+        },
+        "ar": {
+          "name": "الدراية الإعلامية (حل التضليل الإعلامي)",
+          "description": "«الدراية الإعلامية» هو أحد حلول التضليل الإعلامي المقارنة."
+        }
+      }
     },
     {
       "name": "lateral reading",
@@ -455,7 +1223,33 @@
       "from": "lateral reading",
       "verb": "is a",
       "to": "disinformation solution",
-      "description": "'lateral reading' is one of the compared disinformation solutions."
+      "description": "'lateral reading' is one of the compared disinformation solutions.",
+      "translations": {
+        "de": {
+          "name": "laterales Lesen (Lösung gegen Desinformation)",
+          "description": "„laterales Lesen“ ist eine der verglichenen Lösungen gegen Desinformation."
+        },
+        "it": {
+          "name": "lettura laterale (soluzione alla disinformazione)",
+          "description": "«lettura laterale» è una delle soluzioni alla disinformazione confrontate."
+        },
+        "fr": {
+          "name": "lecture latérale (solution à la désinformation)",
+          "description": "« lecture latérale » est l'une des solutions à la désinformation comparées."
+        },
+        "es": {
+          "name": "lectura lateral (solución a la desinformación)",
+          "description": "«lectura lateral» es una de las soluciones a la desinformación comparadas."
+        },
+        "zh": {
+          "name": "横向阅读（虚假信息解决方案）",
+          "description": "“横向阅读”是所比较的虚假信息解决方案之一。"
+        },
+        "ar": {
+          "name": "قراءة جانبية (حل التضليل الإعلامي)",
+          "description": "«قراءة جانبية» هو أحد حلول التضليل الإعلامي المقارنة."
+        }
+      }
     },
     {
       "name": "warning labels",
@@ -468,49 +1262,231 @@
       "from": "warning labels",
       "verb": "is a",
       "to": "disinformation solution",
-      "description": "'warning labels' is one of the compared disinformation solutions."
+      "description": "'warning labels' is one of the compared disinformation solutions.",
+      "translations": {
+        "de": {
+          "name": "Warnhinweise (Lösung gegen Desinformation)",
+          "description": "„Warnhinweise“ ist eine der verglichenen Lösungen gegen Desinformation."
+        },
+        "it": {
+          "name": "etichette di avvertenza (soluzione alla disinformazione)",
+          "description": "«etichette di avvertenza» è una delle soluzioni alla disinformazione confrontate."
+        },
+        "fr": {
+          "name": "étiquettes d'avertissement (solution à la désinformation)",
+          "description": "« étiquettes d'avertissement » est l'une des solutions à la désinformation comparées."
+        },
+        "es": {
+          "name": "etiquetas de advertencia (solución a la desinformación)",
+          "description": "«etiquetas de advertencia» es una de las soluciones a la desinformación comparadas."
+        },
+        "zh": {
+          "name": "警告标签（虚假信息解决方案）",
+          "description": "“警告标签”是所比较的虚假信息解决方案之一。"
+        },
+        "ar": {
+          "name": "ملصقات تحذيرية (حل التضليل الإعلامي)",
+          "description": "«ملصقات تحذيرية» هو أحد حلول التضليل الإعلامي المقارنة."
+        }
+      }
     },
     {
       "name": "community notes",
       "from": "notes",
       "verb": "of",
       "to": "community",
-      "description": "context notes written by users and shown if users of different views rate them helpful"
+      "description": "context notes written by users and shown if users of different views rate them helpful",
+      "translations": {
+        "de": {
+          "name": "Community Notes",
+          "description": "von Nutzern verfasste Kontextanmerkungen, die angezeigt werden, wenn Nutzer mit unterschiedlichen Ansichten sie als hilfreich bewerten"
+        },
+        "it": {
+          "name": "note della comunità",
+          "description": "note di contesto scritte dagli utenti e mostrate se utenti con opinioni diverse le valutano utili"
+        },
+        "fr": {
+          "name": "notes de la communauté",
+          "description": "notes de contexte rédigées par des utilisateurs et affichées si des utilisateurs aux opinions différentes les jugent utiles"
+        },
+        "es": {
+          "name": "notas de la comunidad",
+          "description": "notas de contexto escritas por usuarios y mostradas si usuarios de opiniones distintas las valoran como útiles"
+        },
+        "zh": {
+          "name": "社区笔记",
+          "description": "由用户撰写的背景注释，在持不同观点的用户认为其有帮助时显示"
+        },
+        "ar": {
+          "name": "ملاحظات المجتمع",
+          "description": "ملاحظات سياقية يكتبها المستخدمون وتُعرض إذا قيّمها مستخدمون ذوو آراء مختلفة بأنها مفيدة"
+        }
+      }
     },
     {
       "name": "community notes (disinformation solution)",
       "from": "community notes",
       "verb": "is a",
       "to": "disinformation solution",
-      "description": "'community notes' is one of the compared disinformation solutions."
+      "description": "'community notes' is one of the compared disinformation solutions.",
+      "translations": {
+        "de": {
+          "name": "Community Notes (Lösung gegen Desinformation)",
+          "description": "„Community Notes“ ist eine der verglichenen Lösungen gegen Desinformation."
+        },
+        "it": {
+          "name": "note della comunità (soluzione alla disinformazione)",
+          "description": "«note della comunità» è una delle soluzioni alla disinformazione confrontate."
+        },
+        "fr": {
+          "name": "notes de la communauté (solution à la désinformation)",
+          "description": "« notes de la communauté » est l'une des solutions à la désinformation comparées."
+        },
+        "es": {
+          "name": "notas de la comunidad (solución a la desinformación)",
+          "description": "«notas de la comunidad» es una de las soluciones a la desinformación comparadas."
+        },
+        "zh": {
+          "name": "社区笔记（虚假信息解决方案）",
+          "description": "“社区笔记”是所比较的虚假信息解决方案之一。"
+        },
+        "ar": {
+          "name": "ملاحظات المجتمع (حل التضليل الإعلامي)",
+          "description": "«ملاحظات المجتمع» هو أحد حلول التضليل الإعلامي المقارنة."
+        }
+      }
     },
     {
       "name": "sharing friction",
       "from": "friction",
       "verb": "of",
       "to": "sharing",
-      "description": "a short pause before sharing, for example a question why a headline is true or false"
+      "description": "a short pause before sharing, for example a question why a headline is true or false",
+      "translations": {
+        "de": {
+          "name": "Reibung beim Teilen",
+          "description": "eine kurze Pause vor dem Teilen, zum Beispiel eine Frage, warum eine Schlagzeile wahr oder falsch ist"
+        },
+        "it": {
+          "name": "attrito nella condivisione",
+          "description": "una breve pausa prima della condivisione, per esempio una domanda sul perché un titolo sia vero o falso"
+        },
+        "fr": {
+          "name": "friction au partage",
+          "description": "une courte pause avant le partage, par exemple une question sur la raison pour laquelle un titre est vrai ou faux"
+        },
+        "es": {
+          "name": "fricción al compartir",
+          "description": "una breve pausa antes de compartir, por ejemplo una pregunta sobre por qué un titular es verdadero o falso"
+        },
+        "zh": {
+          "name": "分享摩擦",
+          "description": "分享前的短暂停顿，例如询问某条标题为何为真或为假"
+        },
+        "ar": {
+          "name": "احتكاك إعادة النشر",
+          "description": "توقف قصير قبل إعادة النشر، مثل سؤال عن سبب كون عنوان خبر صحيحًا أو خاطئًا"
+        }
+      }
     },
     {
       "name": "sharing friction (disinformation solution)",
       "from": "sharing friction",
       "verb": "is a",
       "to": "disinformation solution",
-      "description": "'sharing friction' is one of the compared disinformation solutions."
+      "description": "'sharing friction' is one of the compared disinformation solutions.",
+      "translations": {
+        "de": {
+          "name": "Reibung beim Teilen (Lösung gegen Desinformation)",
+          "description": "„Reibung beim Teilen“ ist eine der verglichenen Lösungen gegen Desinformation."
+        },
+        "it": {
+          "name": "attrito nella condivisione (soluzione alla disinformazione)",
+          "description": "«attrito nella condivisione» è una delle soluzioni alla disinformazione confrontate."
+        },
+        "fr": {
+          "name": "friction au partage (solution à la désinformation)",
+          "description": "« friction au partage » est l'une des solutions à la désinformation comparées."
+        },
+        "es": {
+          "name": "fricción al compartir (solución a la desinformación)",
+          "description": "«fricción al compartir» es una de las soluciones a la desinformación comparadas."
+        },
+        "zh": {
+          "name": "分享摩擦（虚假信息解决方案）",
+          "description": "“分享摩擦”是所比较的虚假信息解决方案之一。"
+        },
+        "ar": {
+          "name": "احتكاك إعادة النشر (حل التضليل الإعلامي)",
+          "description": "«احتكاك إعادة النشر» هو أحد حلول التضليل الإعلامي المقارنة."
+        }
+      }
     },
     {
       "name": "deplatforming (disinformation solution)",
       "from": "deplatforming",
       "verb": "is a",
       "to": "disinformation solution",
-      "description": "'deplatforming' is one of the compared disinformation solutions."
+      "description": "'deplatforming' is one of the compared disinformation solutions.",
+      "translations": {
+        "de": {
+          "name": "Deplatforming (Lösung gegen Desinformation)",
+          "description": "„Deplatforming“ ist eine der verglichenen Lösungen gegen Desinformation."
+        },
+        "it": {
+          "name": "deplatforming (soluzione alla disinformazione)",
+          "description": "«deplatforming» è una delle soluzioni alla disinformazione confrontate."
+        },
+        "fr": {
+          "name": "déplateformisation (solution à la désinformation)",
+          "description": "« déplateformisation » est l'une des solutions à la désinformation comparées."
+        },
+        "es": {
+          "name": "desplataformización (solución a la desinformación)",
+          "description": "«desplataformización» es una de las soluciones a la desinformación comparadas."
+        },
+        "zh": {
+          "name": "去平台化（虚假信息解决方案）",
+          "description": "“去平台化”是所比较的虚假信息解决方案之一。"
+        },
+        "ar": {
+          "name": "حرمان من المنصات (حل التضليل الإعلامي)",
+          "description": "«حرمان من المنصات» هو أحد حلول التضليل الإعلامي المقارنة."
+        }
+      }
     },
     {
       "name": "demonetization (disinformation solution)",
       "from": "demonetization",
       "verb": "is a",
       "to": "disinformation solution",
-      "description": "'demonetization' is one of the compared disinformation solutions."
+      "description": "'demonetization' is one of the compared disinformation solutions.",
+      "translations": {
+        "de": {
+          "name": "Demonetarisierung (Lösung gegen Desinformation)",
+          "description": "„Demonetarisierung“ ist eine der verglichenen Lösungen gegen Desinformation."
+        },
+        "it": {
+          "name": "demonetizzazione (soluzione alla disinformazione)",
+          "description": "«demonetizzazione» è una delle soluzioni alla disinformazione confrontate."
+        },
+        "fr": {
+          "name": "démonétisation (solution à la désinformation)",
+          "description": "« démonétisation » est l'une des solutions à la désinformation comparées."
+        },
+        "es": {
+          "name": "desmonetización (solución a la desinformación)",
+          "description": "«desmonetización» es una de las soluciones a la desinformación comparadas."
+        },
+        "zh": {
+          "name": "取消变现（虚假信息解决方案）",
+          "description": "“取消变现”是所比较的虚假信息解决方案之一。"
+        },
+        "ar": {
+          "name": "إيقاف تحقيق الربح (حل التضليل الإعلامي)",
+          "description": "«إيقاف تحقيق الربح» هو أحد حلول التضليل الإعلامي المقارنة."
+        }
+      }
     },
     {
       "name": "platform algorithm",
@@ -529,28 +1505,132 @@
       "from": "platform algorithm transparency",
       "verb": "is a",
       "to": "disinformation solution",
-      "description": "'platform algorithm transparency' is one of the compared disinformation solutions."
+      "description": "'platform algorithm transparency' is one of the compared disinformation solutions.",
+      "translations": {
+        "de": {
+          "name": "Transparenz der Plattformalgorithmen (Lösung gegen Desinformation)",
+          "description": "„Transparenz der Plattformalgorithmen“ ist eine der verglichenen Lösungen gegen Desinformation."
+        },
+        "it": {
+          "name": "trasparenza degli algoritmi delle piattaforme (soluzione alla disinformazione)",
+          "description": "«trasparenza degli algoritmi delle piattaforme» è una delle soluzioni alla disinformazione confrontate."
+        },
+        "fr": {
+          "name": "transparence des algorithmes de plateforme (solution à la désinformation)",
+          "description": "« transparence des algorithmes de plateforme » est l'une des solutions à la désinformation comparées."
+        },
+        "es": {
+          "name": "transparencia de los algoritmos de las plataformas (solución a la desinformación)",
+          "description": "«transparencia de los algoritmos de las plataformas» es una de las soluciones a la desinformación comparadas."
+        },
+        "zh": {
+          "name": "平台算法透明度（虚假信息解决方案）",
+          "description": "“平台算法透明度”是所比较的虚假信息解决方案之一。"
+        },
+        "ar": {
+          "name": "شفافية خوارزميات المنصات (حل التضليل الإعلامي)",
+          "description": "«شفافية خوارزميات المنصات» هو أحد حلول التضليل الإعلامي المقارنة."
+        }
+      }
     },
     {
       "name": "downranking (disinformation solution)",
       "from": "downranking",
       "verb": "is a",
       "to": "disinformation solution",
-      "description": "'downranking' is one of the compared disinformation solutions."
+      "description": "'downranking' is one of the compared disinformation solutions.",
+      "translations": {
+        "de": {
+          "name": "Herabstufung (Lösung gegen Desinformation)",
+          "description": "„Herabstufung“ ist eine der verglichenen Lösungen gegen Desinformation."
+        },
+        "it": {
+          "name": "declassamento (soluzione alla disinformazione)",
+          "description": "«declassamento» è una delle soluzioni alla disinformazione confrontate."
+        },
+        "fr": {
+          "name": "déclassement (solution à la désinformation)",
+          "description": "« déclassement » est l'une des solutions à la désinformation comparées."
+        },
+        "es": {
+          "name": "despriorización (solución a la desinformación)",
+          "description": "«despriorización» es una de las soluciones a la desinformación comparadas."
+        },
+        "zh": {
+          "name": "降权（虚假信息解决方案）",
+          "description": "“降权”是所比较的虚假信息解决方案之一。"
+        },
+        "ar": {
+          "name": "خفض الترتيب (حل التضليل الإعلامي)",
+          "description": "«خفض الترتيب» هو أحد حلول التضليل الإعلامي المقارنة."
+        }
+      }
     },
     {
       "name": "bot detection",
       "from": "detection",
       "verb": "of",
       "to": "bot",
-      "description": "finding and removing automated fake accounts that amplify disinformation"
+      "description": "finding and removing automated fake accounts that amplify disinformation",
+      "translations": {
+        "de": {
+          "name": "Bot-Erkennung",
+          "description": "das Auffinden und Entfernen automatisierter gefälschter Konten, die Desinformation verstärken"
+        },
+        "it": {
+          "name": "rilevamento dei bot",
+          "description": "individuare e rimuovere gli account falsi automatizzati che amplificano la disinformazione"
+        },
+        "fr": {
+          "name": "détection des bots",
+          "description": "repérer et supprimer les faux comptes automatisés qui amplifient la désinformation"
+        },
+        "es": {
+          "name": "detección de bots",
+          "description": "encontrar y eliminar las cuentas falsas automatizadas que amplifican la desinformación"
+        },
+        "zh": {
+          "name": "机器人程序检测",
+          "description": "发现并删除放大虚假信息的自动化虚假账户"
+        },
+        "ar": {
+          "name": "كشف الروبوتات",
+          "description": "العثور على الحسابات المزيفة الآلية التي تضخم التضليل الإعلامي وإزالتها"
+        }
+      }
     },
     {
       "name": "bot detection (disinformation solution)",
       "from": "bot detection",
       "verb": "is a",
       "to": "disinformation solution",
-      "description": "'bot detection' is one of the compared disinformation solutions."
+      "description": "'bot detection' is one of the compared disinformation solutions.",
+      "translations": {
+        "de": {
+          "name": "Bot-Erkennung (Lösung gegen Desinformation)",
+          "description": "„Bot-Erkennung“ ist eine der verglichenen Lösungen gegen Desinformation."
+        },
+        "it": {
+          "name": "rilevamento dei bot (soluzione alla disinformazione)",
+          "description": "«rilevamento dei bot» è una delle soluzioni alla disinformazione confrontate."
+        },
+        "fr": {
+          "name": "détection des bots (solution à la désinformation)",
+          "description": "« détection des bots » est l'une des solutions à la désinformation comparées."
+        },
+        "es": {
+          "name": "detección de bots (solución a la desinformación)",
+          "description": "«detección de bots» es una de las soluciones a la desinformación comparadas."
+        },
+        "zh": {
+          "name": "机器人程序检测（虚假信息解决方案）",
+          "description": "“机器人程序检测”是所比较的虚假信息解决方案之一。"
+        },
+        "ar": {
+          "name": "كشف الروبوتات (حل التضليل الإعلامي)",
+          "description": "«كشف الروبوتات» هو أحد حلول التضليل الإعلامي المقارنة."
+        }
+      }
     },
     {
       "name": "content provenance",
@@ -563,95 +1643,441 @@
       "from": "content provenance",
       "verb": "is a",
       "to": "disinformation solution",
-      "description": "'content provenance' is one of the compared disinformation solutions."
+      "description": "'content provenance' is one of the compared disinformation solutions.",
+      "translations": {
+        "de": {
+          "name": "Herkunftsnachweis von Inhalten (Lösung gegen Desinformation)",
+          "description": "„Herkunftsnachweis von Inhalten“ ist eine der verglichenen Lösungen gegen Desinformation."
+        },
+        "it": {
+          "name": "provenienza dei contenuti (soluzione alla disinformazione)",
+          "description": "«provenienza dei contenuti» è una delle soluzioni alla disinformazione confrontate."
+        },
+        "fr": {
+          "name": "provenance des contenus (solution à la désinformation)",
+          "description": "« provenance des contenus » est l'une des solutions à la désinformation comparées."
+        },
+        "es": {
+          "name": "procedencia del contenido (solución a la desinformación)",
+          "description": "«procedencia del contenido» es una de las soluciones a la desinformación comparadas."
+        },
+        "zh": {
+          "name": "内容溯源（虚假信息解决方案）",
+          "description": "“内容溯源”是所比较的虚假信息解决方案之一。"
+        },
+        "ar": {
+          "name": "منشأ المحتوى (حل التضليل الإعلامي)",
+          "description": "«منشأ المحتوى» هو أحد حلول التضليل الإعلامي المقارنة."
+        }
+      }
     },
     {
       "name": "AI watermarking",
       "from": "watermarking",
       "verb": "of",
       "to": "AI",
-      "description": "hidden marks in text, images and video generated by AI so that platforms can detect them"
+      "description": "hidden marks in text, images and video generated by AI so that platforms can detect them",
+      "translations": {
+        "de": {
+          "name": "KI-Wasserzeichen",
+          "description": "versteckte Markierungen in von KI erzeugten Texten, Bildern und Videos, damit Plattformen sie erkennen können"
+        },
+        "it": {
+          "name": "filigrana digitale dell'IA",
+          "description": "marcature nascoste in testi, immagini e video generati dall'IA, così che le piattaforme possano rilevarli"
+        },
+        "fr": {
+          "name": "tatouage numérique de l'IA",
+          "description": "marques cachées dans les textes, images et vidéos générés par l'IA afin que les plateformes puissent les détecter"
+        },
+        "es": {
+          "name": "marca de agua digital de la IA",
+          "description": "marcas ocultas en textos, imágenes y vídeos generados por IA para que las plataformas puedan detectarlos"
+        },
+        "zh": {
+          "name": "人工智能水印",
+          "description": "嵌入人工智能生成的文本、图像和视频中的隐藏标记，使平台能够识别它们"
+        },
+        "ar": {
+          "name": "علامة مائية للذكاء الاصطناعي",
+          "description": "علامات مخفية في النصوص والصور ومقاطع الفيديو التي يولدها الذكاء الاصطناعي حتى تتمكن المنصات من كشفها"
+        }
+      }
     },
     {
       "name": "AI watermarking (disinformation solution)",
       "from": "AI watermarking",
       "verb": "is a",
       "to": "disinformation solution",
-      "description": "'AI watermarking' is one of the compared disinformation solutions."
+      "description": "'AI watermarking' is one of the compared disinformation solutions.",
+      "translations": {
+        "de": {
+          "name": "KI-Wasserzeichen (Lösung gegen Desinformation)",
+          "description": "„KI-Wasserzeichen“ ist eine der verglichenen Lösungen gegen Desinformation."
+        },
+        "it": {
+          "name": "filigrana digitale dell'IA (soluzione alla disinformazione)",
+          "description": "«filigrana digitale dell'IA» è una delle soluzioni alla disinformazione confrontate."
+        },
+        "fr": {
+          "name": "tatouage numérique de l'IA (solution à la désinformation)",
+          "description": "« tatouage numérique de l'IA » est l'une des solutions à la désinformation comparées."
+        },
+        "es": {
+          "name": "marca de agua digital de la IA (solución a la desinformación)",
+          "description": "«marca de agua digital de la IA» es una de las soluciones a la desinformación comparadas."
+        },
+        "zh": {
+          "name": "人工智能水印（虚假信息解决方案）",
+          "description": "“人工智能水印”是所比较的虚假信息解决方案之一。"
+        },
+        "ar": {
+          "name": "علامة مائية للذكاء الاصطناعي (حل التضليل الإعلامي)",
+          "description": "«علامة مائية للذكاء الاصطناعي» هو أحد حلول التضليل الإعلامي المقارنة."
+        }
+      }
     },
     {
       "name": "deepfake labeling",
       "from": "labeling",
       "verb": "of",
       "to": "deepfake",
-      "description": "a duty to label synthetic video and audio of real persons as generated"
+      "description": "a duty to label synthetic video and audio of real persons as generated",
+      "translations": {
+        "de": {
+          "name": "Deepfake-Kennzeichnung",
+          "description": "eine Pflicht, synthetische Video- und Audioaufnahmen realer Personen als generiert zu kennzeichnen"
+        },
+        "it": {
+          "name": "etichettatura dei deepfake",
+          "description": "un obbligo di etichettare come generati i video e gli audio sintetici di persone reali"
+        },
+        "fr": {
+          "name": "étiquetage des hypertrucages",
+          "description": "une obligation d'étiqueter comme générés les vidéos et les audios synthétiques de personnes réelles"
+        },
+        "es": {
+          "name": "etiquetado de ultrafalsos",
+          "description": "una obligación de etiquetar como generados los vídeos y audios sintéticos de personas reales"
+        },
+        "zh": {
+          "name": "深度伪造标注",
+          "description": "将真实人物的合成视频和音频标注为生成内容的义务"
+        },
+        "ar": {
+          "name": "وسم التزييف العميق",
+          "description": "واجب وسم مقاطع الفيديو والصوت الاصطناعية لأشخاص حقيقيين بأنها مولّدة"
+        }
+      }
     },
     {
       "name": "deepfake labeling (disinformation solution)",
       "from": "deepfake labeling",
       "verb": "is a",
       "to": "disinformation solution",
-      "description": "'deepfake labeling' is one of the compared disinformation solutions."
+      "description": "'deepfake labeling' is one of the compared disinformation solutions.",
+      "translations": {
+        "de": {
+          "name": "Deepfake-Kennzeichnung (Lösung gegen Desinformation)",
+          "description": "„Deepfake-Kennzeichnung“ ist eine der verglichenen Lösungen gegen Desinformation."
+        },
+        "it": {
+          "name": "etichettatura dei deepfake (soluzione alla disinformazione)",
+          "description": "«etichettatura dei deepfake» è una delle soluzioni alla disinformazione confrontate."
+        },
+        "fr": {
+          "name": "étiquetage des hypertrucages (solution à la désinformation)",
+          "description": "« étiquetage des hypertrucages » est l'une des solutions à la désinformation comparées."
+        },
+        "es": {
+          "name": "etiquetado de ultrafalsos (solución a la desinformación)",
+          "description": "«etiquetado de ultrafalsos» es una de las soluciones a la desinformación comparadas."
+        },
+        "zh": {
+          "name": "深度伪造标注（虚假信息解决方案）",
+          "description": "“深度伪造标注”是所比较的虚假信息解决方案之一。"
+        },
+        "ar": {
+          "name": "وسم التزييف العميق (حل التضليل الإعلامي)",
+          "description": "«وسم التزييف العميق» هو أحد حلول التضليل الإعلامي المقارنة."
+        }
+      }
     },
     {
       "name": "ad library",
       "from": "library",
       "verb": "of",
-      "to": "ad"
+      "to": "ad",
+      "translations": {
+        "de": {
+          "name": "Werbebibliothek"
+        },
+        "it": {
+          "name": "libreria inserzioni"
+        },
+        "fr": {
+          "name": "bibliothèque publicitaire"
+        },
+        "es": {
+          "name": "biblioteca de anuncios"
+        },
+        "zh": {
+          "name": "广告资料库"
+        },
+        "ar": {
+          "name": "مكتبة الإعلانات"
+        }
+      }
     },
     {
       "name": "political ad library",
       "from": "ad library",
       "verb": "kind of",
       "to": "political",
-      "description": "a public archive of all political ads with the payer, the spending and the targeted groups"
+      "description": "a public archive of all political ads with the payer, the spending and the targeted groups",
+      "translations": {
+        "de": {
+          "name": "politische Werbebibliothek",
+          "description": "ein öffentliches Archiv aller politischen Werbeanzeigen mit dem Auftraggeber, den Ausgaben und den Zielgruppen"
+        },
+        "it": {
+          "name": "libreria delle inserzioni politiche",
+          "description": "un archivio pubblico di tutte le inserzioni politiche con il committente, la spesa e i gruppi destinatari"
+        },
+        "fr": {
+          "name": "bibliothèque des publicités politiques",
+          "description": "une archive publique de toutes les publicités politiques avec le payeur, les dépenses et les groupes ciblés"
+        },
+        "es": {
+          "name": "biblioteca de anuncios políticos",
+          "description": "un archivo público de todos los anuncios políticos con el pagador, el gasto y los grupos destinatarios"
+        },
+        "zh": {
+          "name": "政治广告资料库",
+          "description": "所有政治广告的公开档案，包括付费者、支出和目标群体"
+        },
+        "ar": {
+          "name": "مكتبة الإعلانات السياسية",
+          "description": "أرشيف عام لجميع الإعلانات السياسية مع الجهة الممولة والإنفاق والفئات المستهدفة"
+        }
+      }
     },
     {
       "name": "political ad library (disinformation solution)",
       "from": "political ad library",
       "verb": "is a",
       "to": "disinformation solution",
-      "description": "'political ad library' is one of the compared disinformation solutions."
+      "description": "'political ad library' is one of the compared disinformation solutions.",
+      "translations": {
+        "de": {
+          "name": "politische Werbebibliothek (Lösung gegen Desinformation)",
+          "description": "„politische Werbebibliothek“ ist eine der verglichenen Lösungen gegen Desinformation."
+        },
+        "it": {
+          "name": "libreria delle inserzioni politiche (soluzione alla disinformazione)",
+          "description": "«libreria delle inserzioni politiche» è una delle soluzioni alla disinformazione confrontate."
+        },
+        "fr": {
+          "name": "bibliothèque des publicités politiques (solution à la désinformation)",
+          "description": "« bibliothèque des publicités politiques » est l'une des solutions à la désinformation comparées."
+        },
+        "es": {
+          "name": "biblioteca de anuncios políticos (solución a la desinformación)",
+          "description": "«biblioteca de anuncios políticos» es una de las soluciones a la desinformación comparadas."
+        },
+        "zh": {
+          "name": "政治广告资料库（虚假信息解决方案）",
+          "description": "“政治广告资料库”是所比较的虚假信息解决方案之一。"
+        },
+        "ar": {
+          "name": "مكتبة الإعلانات السياسية (حل التضليل الإعلامي)",
+          "description": "«مكتبة الإعلانات السياسية» هو أحد حلول التضليل الإعلامي المقارنة."
+        }
+      }
     },
     {
       "name": "influence operation",
       "from": "operation",
       "verb": "of",
-      "to": "influence"
+      "to": "influence",
+      "translations": {
+        "de": {
+          "name": "Einflussoperation"
+        },
+        "it": {
+          "name": "operazione di influenza"
+        },
+        "fr": {
+          "name": "opération d'influence"
+        },
+        "es": {
+          "name": "operación de influencia"
+        },
+        "zh": {
+          "name": "影响力行动"
+        },
+        "ar": {
+          "name": "عملية تأثير"
+        }
+      }
     },
     {
       "name": "influence operation takedowns",
       "from": "takedowns",
       "verb": "of",
       "to": "influence operation",
-      "description": "detecting and removing coordinated networks of fake accounts that are run by states or paid agencies"
+      "description": "detecting and removing coordinated networks of fake accounts that are run by states or paid agencies",
+      "translations": {
+        "de": {
+          "name": "Zerschlagung von Einflussoperationen",
+          "description": "das Aufspüren und Entfernen koordinierter Netzwerke gefälschter Konten, die von Staaten oder bezahlten Agenturen betrieben werden"
+        },
+        "it": {
+          "name": "smantellamento delle operazioni di influenza",
+          "description": "individuare e rimuovere reti coordinate di account falsi gestite da Stati o da agenzie pagate"
+        },
+        "fr": {
+          "name": "démantèlement des opérations d'influence",
+          "description": "détecter et supprimer les réseaux coordonnés de faux comptes gérés par des États ou des agences rémunérées"
+        },
+        "es": {
+          "name": "desmantelamiento de operaciones de influencia",
+          "description": "detectar y eliminar redes coordinadas de cuentas falsas gestionadas por Estados o por agencias pagadas"
+        },
+        "zh": {
+          "name": "影响力行动取缔",
+          "description": "发现并删除由国家或受雇机构运营的协同虚假账户网络"
+        },
+        "ar": {
+          "name": "تفكيك عمليات التأثير",
+          "description": "كشف الشبكات المنسقة من الحسابات المزيفة التي تديرها دول أو وكالات مأجورة وإزالتها"
+        }
+      }
     },
     {
       "name": "influence operation takedowns (disinformation solution)",
       "from": "influence operation takedowns",
       "verb": "is a",
       "to": "disinformation solution",
-      "description": "'influence operation takedowns' is one of the compared disinformation solutions."
+      "description": "'influence operation takedowns' is one of the compared disinformation solutions.",
+      "translations": {
+        "de": {
+          "name": "Zerschlagung von Einflussoperationen (Lösung gegen Desinformation)",
+          "description": "„Zerschlagung von Einflussoperationen“ ist eine der verglichenen Lösungen gegen Desinformation."
+        },
+        "it": {
+          "name": "smantellamento delle operazioni di influenza (soluzione alla disinformazione)",
+          "description": "«smantellamento delle operazioni di influenza» è una delle soluzioni alla disinformazione confrontate."
+        },
+        "fr": {
+          "name": "démantèlement des opérations d'influence (solution à la désinformation)",
+          "description": "« démantèlement des opérations d'influence » est l'une des solutions à la désinformation comparées."
+        },
+        "es": {
+          "name": "desmantelamiento de operaciones de influencia (solución a la desinformación)",
+          "description": "«desmantelamiento de operaciones de influencia» es una de las soluciones a la desinformación comparadas."
+        },
+        "zh": {
+          "name": "影响力行动取缔（虚假信息解决方案）",
+          "description": "“影响力行动取缔”是所比较的虚假信息解决方案之一。"
+        },
+        "ar": {
+          "name": "تفكيك عمليات التأثير (حل التضليل الإعلامي)",
+          "description": "«تفكيك عمليات التأثير» هو أحد حلول التضليل الإعلامي المقارنة."
+        }
+      }
     },
     {
       "name": "data access",
       "from": "access",
       "verb": "of",
-      "to": "data"
+      "to": "data",
+      "translations": {
+        "de": {
+          "name": "Datenzugang"
+        },
+        "it": {
+          "name": "accesso ai dati"
+        },
+        "fr": {
+          "name": "accès aux données"
+        },
+        "es": {
+          "name": "acceso a los datos"
+        },
+        "zh": {
+          "name": "数据获取"
+        },
+        "ar": {
+          "name": "وصول إلى البيانات"
+        }
+      }
     },
     {
       "name": "researcher data access",
       "from": "data access",
       "verb": "of",
       "to": "researcher",
-      "description": "a right of independent researchers to access the platform data needed to measure disinformation"
+      "description": "a right of independent researchers to access the platform data needed to measure disinformation",
+      "translations": {
+        "de": {
+          "name": "Datenzugang für Forscher",
+          "description": "ein Recht unabhängiger Forscher auf Zugang zu den Plattformdaten, die zur Messung von Desinformation nötig sind"
+        },
+        "it": {
+          "name": "accesso ai dati per i ricercatori",
+          "description": "un diritto dei ricercatori indipendenti di accedere ai dati delle piattaforme necessari per misurare la disinformazione"
+        },
+        "fr": {
+          "name": "accès aux données pour les chercheurs",
+          "description": "un droit des chercheurs indépendants d'accéder aux données des plateformes nécessaires pour mesurer la désinformation"
+        },
+        "es": {
+          "name": "acceso a los datos para investigadores",
+          "description": "un derecho de los investigadores independientes a acceder a los datos de las plataformas necesarios para medir la desinformación"
+        },
+        "zh": {
+          "name": "研究人员数据获取",
+          "description": "独立研究人员获取衡量虚假信息所需的平台数据的权利"
+        },
+        "ar": {
+          "name": "وصول الباحثين إلى البيانات",
+          "description": "حق الباحثين المستقلين في الوصول إلى بيانات المنصات اللازمة لقياس التضليل الإعلامي"
+        }
+      }
     },
     {
       "name": "researcher data access (disinformation solution)",
       "from": "researcher data access",
       "verb": "is a",
       "to": "disinformation solution",
-      "description": "'researcher data access' is one of the compared disinformation solutions."
+      "description": "'researcher data access' is one of the compared disinformation solutions.",
+      "translations": {
+        "de": {
+          "name": "Datenzugang für Forscher (Lösung gegen Desinformation)",
+          "description": "„Datenzugang für Forscher“ ist eine der verglichenen Lösungen gegen Desinformation."
+        },
+        "it": {
+          "name": "accesso ai dati per i ricercatori (soluzione alla disinformazione)",
+          "description": "«accesso ai dati per i ricercatori» è una delle soluzioni alla disinformazione confrontate."
+        },
+        "fr": {
+          "name": "accès aux données pour les chercheurs (solution à la désinformation)",
+          "description": "« accès aux données pour les chercheurs » est l'une des solutions à la désinformation comparées."
+        },
+        "es": {
+          "name": "acceso a los datos para investigadores (solución a la desinformación)",
+          "description": "«acceso a los datos para investigadores» es una de las soluciones a la desinformación comparadas."
+        },
+        "zh": {
+          "name": "研究人员数据获取（虚假信息解决方案）",
+          "description": "“研究人员数据获取”是所比较的虚假信息解决方案之一。"
+        },
+        "ar": {
+          "name": "وصول الباحثين إلى البيانات (حل التضليل الإعلامي)",
+          "description": "«وصول الباحثين إلى البيانات» هو أحد حلول التضليل الإعلامي المقارنة."
+        }
+      }
     },
     {
       "name": "public broadcasting",
@@ -670,27 +2096,125 @@
       "from": "independent public broadcasting",
       "verb": "is a",
       "to": "disinformation solution",
-      "description": "'independent public broadcasting' is one of the compared disinformation solutions."
+      "description": "'independent public broadcasting' is one of the compared disinformation solutions.",
+      "translations": {
+        "de": {
+          "name": "unabhängiger öffentlich-rechtlicher Rundfunk (Lösung gegen Desinformation)",
+          "description": "„unabhängiger öffentlich-rechtlicher Rundfunk“ ist eine der verglichenen Lösungen gegen Desinformation."
+        },
+        "it": {
+          "name": "radiodiffusione pubblica indipendente (soluzione alla disinformazione)",
+          "description": "«radiodiffusione pubblica indipendente» è una delle soluzioni alla disinformazione confrontate."
+        },
+        "fr": {
+          "name": "audiovisuel public indépendant (solution à la désinformation)",
+          "description": "« audiovisuel public indépendant » est l'une des solutions à la désinformation comparées."
+        },
+        "es": {
+          "name": "radiodifusión pública independiente (solución a la desinformación)",
+          "description": "«radiodifusión pública independiente» es una de las soluciones a la desinformación comparadas."
+        },
+        "zh": {
+          "name": "独立公共广播（虚假信息解决方案）",
+          "description": "“独立公共广播”是所比较的虚假信息解决方案之一。"
+        },
+        "ar": {
+          "name": "البث العام المستقل (حل التضليل الإعلامي)",
+          "description": "«البث العام المستقل» هو أحد حلول التضليل الإعلامي المقارنة."
+        }
+      }
     },
     {
       "name": "local journalism",
       "from": "journalism",
       "verb": "kind of",
-      "to": "local"
+      "to": "local",
+      "translations": {
+        "de": {
+          "name": "Lokaljournalismus"
+        },
+        "it": {
+          "name": "giornalismo locale"
+        },
+        "fr": {
+          "name": "journalisme local"
+        },
+        "es": {
+          "name": "periodismo local"
+        },
+        "zh": {
+          "name": "地方新闻业"
+        },
+        "ar": {
+          "name": "صحافة محلية"
+        }
+      }
     },
     {
       "name": "local journalism funding",
       "from": "funding",
       "verb": "of",
       "to": "local journalism",
-      "description": "public or philanthropic money for local newsrooms that the ad market no longer pays for"
+      "description": "public or philanthropic money for local newsrooms that the ad market no longer pays for",
+      "translations": {
+        "de": {
+          "name": "Finanzmittel für den Lokaljournalismus",
+          "description": "öffentliches oder philanthropisches Geld für lokale Redaktionen, die der Werbemarkt nicht mehr bezahlt"
+        },
+        "it": {
+          "name": "finanziamento del giornalismo locale",
+          "description": "denaro pubblico o filantropico per le redazioni locali che il mercato pubblicitario non paga più"
+        },
+        "fr": {
+          "name": "financement du journalisme local",
+          "description": "de l'argent public ou philanthropique pour les rédactions locales que le marché publicitaire ne paie plus"
+        },
+        "es": {
+          "name": "financiamiento del periodismo local",
+          "description": "dinero público o filantrópico para las redacciones locales que el mercado publicitario ya no paga"
+        },
+        "zh": {
+          "name": "地方新闻业资金支持",
+          "description": "为广告市场不再供养的地方新闻编辑部提供的公共或慈善资金"
+        },
+        "ar": {
+          "name": "دعم مالي للصحافة المحلية",
+          "description": "أموال عامة أو خيرية لغرف الأخبار المحلية التي لم يعد سوق الإعلانات يمولها"
+        }
+      }
     },
     {
       "name": "local journalism funding (disinformation solution)",
       "from": "local journalism funding",
       "verb": "is a",
       "to": "disinformation solution",
-      "description": "'local journalism funding' is one of the compared disinformation solutions."
+      "description": "'local journalism funding' is one of the compared disinformation solutions.",
+      "translations": {
+        "de": {
+          "name": "Finanzmittel für den Lokaljournalismus (Lösung gegen Desinformation)",
+          "description": "„Finanzmittel für den Lokaljournalismus“ ist eine der verglichenen Lösungen gegen Desinformation."
+        },
+        "it": {
+          "name": "finanziamento del giornalismo locale (soluzione alla disinformazione)",
+          "description": "«finanziamento del giornalismo locale» è una delle soluzioni alla disinformazione confrontate."
+        },
+        "fr": {
+          "name": "financement du journalisme local (solution à la désinformation)",
+          "description": "« financement du journalisme local » est l'une des solutions à la désinformation comparées."
+        },
+        "es": {
+          "name": "financiamiento del periodismo local (solución a la desinformación)",
+          "description": "«financiamiento del periodismo local» es una de las soluciones a la desinformación comparadas."
+        },
+        "zh": {
+          "name": "地方新闻业资金支持（虚假信息解决方案）",
+          "description": "“地方新闻业资金支持”是所比较的虚假信息解决方案之一。"
+        },
+        "ar": {
+          "name": "دعم مالي للصحافة المحلية (حل التضليل الإعلامي)",
+          "description": "«دعم مالي للصحافة المحلية» هو أحد حلول التضليل الإعلامي المقارنة."
+        }
+      }
     },
     {
       "name": "press freedom",
@@ -703,7 +2227,33 @@
       "from": "press freedom",
       "verb": "is a",
       "to": "disinformation solution",
-      "description": "'press freedom' is one of the compared disinformation solutions."
+      "description": "'press freedom' is one of the compared disinformation solutions.",
+      "translations": {
+        "de": {
+          "name": "Pressefreiheit (Lösung gegen Desinformation)",
+          "description": "„Pressefreiheit“ ist eine der verglichenen Lösungen gegen Desinformation."
+        },
+        "it": {
+          "name": "libertà di stampa (soluzione alla disinformazione)",
+          "description": "«libertà di stampa» è una delle soluzioni alla disinformazione confrontate."
+        },
+        "fr": {
+          "name": "liberté de la presse (solution à la désinformation)",
+          "description": "« liberté de la presse » est l'une des solutions à la désinformation comparées."
+        },
+        "es": {
+          "name": "libertad de prensa (solución a la desinformación)",
+          "description": "«libertad de prensa» es una de las soluciones a la desinformación comparadas."
+        },
+        "zh": {
+          "name": "新闻自由（虚假信息解决方案）",
+          "description": "“新闻自由”是所比较的虚假信息解决方案之一。"
+        },
+        "ar": {
+          "name": "حرية الصحافة (حل التضليل الإعلامي)",
+          "description": "«حرية الصحافة» هو أحد حلول التضليل الإعلامي المقارنة."
+        }
+      }
     },
     {
       "name": "critical thinking",
@@ -722,48 +2272,224 @@
       "from": "critical thinking education",
       "verb": "is a",
       "to": "disinformation solution",
-      "description": "'critical thinking education' is one of the compared disinformation solutions."
+      "description": "'critical thinking education' is one of the compared disinformation solutions.",
+      "translations": {
+        "de": {
+          "name": "Bildung im kritischen Denken (Lösung gegen Desinformation)",
+          "description": "„Bildung im kritischen Denken“ ist eine der verglichenen Lösungen gegen Desinformation."
+        },
+        "it": {
+          "name": "educazione al pensiero critico (soluzione alla disinformazione)",
+          "description": "«educazione al pensiero critico» è una delle soluzioni alla disinformazione confrontate."
+        },
+        "fr": {
+          "name": "éducation à la pensée critique (solution à la désinformation)",
+          "description": "« éducation à la pensée critique » est l'une des solutions à la désinformation comparées."
+        },
+        "es": {
+          "name": "educación en pensamiento crítico (solución a la desinformación)",
+          "description": "«educación en pensamiento crítico» es una de las soluciones a la desinformación comparadas."
+        },
+        "zh": {
+          "name": "批判性思维教育（虚假信息解决方案）",
+          "description": "“批判性思维教育”是所比较的虚假信息解决方案之一。"
+        },
+        "ar": {
+          "name": "تعليم التفكير النقدي (حل التضليل الإعلامي)",
+          "description": "«تعليم التفكير النقدي» هو أحد حلول التضليل الإعلامي المقارنة."
+        }
+      }
     },
     {
       "name": "trusted messengers",
       "from": "messengers",
       "verb": "kind of",
       "to": "trusted",
-      "description": "doctors, local leaders and community members who are trained to pass on correct information in their group"
+      "description": "doctors, local leaders and community members who are trained to pass on correct information in their group",
+      "translations": {
+        "de": {
+          "name": "vertrauenswürdige Boten",
+          "description": "Ärzte, lokale Führungspersonen und Mitglieder der Gemeinschaft, die geschult werden, korrekte Informationen in ihrer Gruppe weiterzugeben"
+        },
+        "it": {
+          "name": "messaggeri fidati",
+          "description": "medici, leader locali e membri della comunità formati per trasmettere informazioni corrette nel loro gruppo"
+        },
+        "fr": {
+          "name": "messagers de confiance",
+          "description": "médecins, responsables locaux et membres de la communauté formés pour transmettre des informations correctes au sein de leur groupe"
+        },
+        "es": {
+          "name": "mensajeros de confianza",
+          "description": "médicos, líderes locales y miembros de la comunidad formados para transmitir información correcta en su grupo"
+        },
+        "zh": {
+          "name": "可信信使",
+          "description": "经过培训、在其群体中传播正确信息的医生、地方领袖和社区成员"
+        },
+        "ar": {
+          "name": "مرسلون موثوقون",
+          "description": "أطباء وقادة محليون وأفراد من المجتمع يُدرَّبون على نقل المعلومات الصحيحة داخل مجموعتهم"
+        }
+      }
     },
     {
       "name": "trusted messengers (disinformation solution)",
       "from": "trusted messengers",
       "verb": "is a",
       "to": "disinformation solution",
-      "description": "'trusted messengers' is one of the compared disinformation solutions."
+      "description": "'trusted messengers' is one of the compared disinformation solutions.",
+      "translations": {
+        "de": {
+          "name": "vertrauenswürdige Boten (Lösung gegen Desinformation)",
+          "description": "„vertrauenswürdige Boten“ ist eine der verglichenen Lösungen gegen Desinformation."
+        },
+        "it": {
+          "name": "messaggeri fidati (soluzione alla disinformazione)",
+          "description": "«messaggeri fidati» è una delle soluzioni alla disinformazione confrontate."
+        },
+        "fr": {
+          "name": "messagers de confiance (solution à la désinformation)",
+          "description": "« messagers de confiance » est l'une des solutions à la désinformation comparées."
+        },
+        "es": {
+          "name": "mensajeros de confianza (solución a la desinformación)",
+          "description": "«mensajeros de confianza» es una de las soluciones a la desinformación comparadas."
+        },
+        "zh": {
+          "name": "可信信使（虚假信息解决方案）",
+          "description": "“可信信使”是所比较的虚假信息解决方案之一。"
+        },
+        "ar": {
+          "name": "مرسلون موثوقون (حل التضليل الإعلامي)",
+          "description": "«مرسلون موثوقون» هو أحد حلول التضليل الإعلامي المقارنة."
+        }
+      }
     },
     {
       "name": "debunking (disinformation solution)",
       "from": "debunking",
       "verb": "is a",
       "to": "disinformation solution",
-      "description": "'debunking' is one of the compared disinformation solutions."
+      "description": "'debunking' is one of the compared disinformation solutions.",
+      "translations": {
+        "de": {
+          "name": "Debunking (Lösung gegen Desinformation)",
+          "description": "„Debunking“ ist eine der verglichenen Lösungen gegen Desinformation."
+        },
+        "it": {
+          "name": "debunking (soluzione alla disinformazione)",
+          "description": "«debunking» è una delle soluzioni alla disinformazione confrontate."
+        },
+        "fr": {
+          "name": "démystification (solution à la désinformation)",
+          "description": "« démystification » est l'une des solutions à la désinformation comparées."
+        },
+        "es": {
+          "name": "desmentido (solución a la desinformación)",
+          "description": "«desmentido» es una de las soluciones a la desinformación comparadas."
+        },
+        "zh": {
+          "name": "揭穿（虚假信息解决方案）",
+          "description": "“揭穿”是所比较的虚假信息解决方案之一。"
+        },
+        "ar": {
+          "name": "تفنيد (حل التضليل الإعلامي)",
+          "description": "«تفنيد» هو أحد حلول التضليل الإعلامي المقارنة."
+        }
+      }
     },
     {
       "name": "credibility labels",
       "from": "labels",
       "verb": "of",
-      "to": "credibility"
+      "to": "credibility",
+      "translations": {
+        "de": {
+          "name": "Glaubwürdigkeitslabels"
+        },
+        "it": {
+          "name": "etichette di credibilità"
+        },
+        "fr": {
+          "name": "étiquettes de crédibilité"
+        },
+        "es": {
+          "name": "etiquetas de credibilidad"
+        },
+        "zh": {
+          "name": "可信度标签"
+        },
+        "ar": {
+          "name": "ملصقات المصداقية"
+        }
+      }
     },
     {
       "name": "source credibility labels",
       "from": "credibility labels",
       "verb": "of",
       "to": "source",
-      "description": "ratings of the reliability of news websites shown next to the links"
+      "description": "ratings of the reliability of news websites shown next to the links",
+      "translations": {
+        "de": {
+          "name": "Glaubwürdigkeitslabels für Quellen",
+          "description": "Bewertungen der Zuverlässigkeit von Nachrichtenwebsites, die neben den Links angezeigt werden"
+        },
+        "it": {
+          "name": "etichette di credibilità delle fonti",
+          "description": "valutazioni dell'affidabilità dei siti di notizie mostrate accanto ai link"
+        },
+        "fr": {
+          "name": "étiquettes de crédibilité des sources",
+          "description": "évaluations de la fiabilité des sites d'information affichées à côté des liens"
+        },
+        "es": {
+          "name": "etiquetas de credibilidad de las fuentes",
+          "description": "valoraciones de la fiabilidad de los sitios web de noticias mostradas junto a los enlaces"
+        },
+        "zh": {
+          "name": "来源可信度标签",
+          "description": "显示在链接旁边的新闻网站可靠性评级"
+        },
+        "ar": {
+          "name": "ملصقات مصداقية المصادر",
+          "description": "تقييمات لموثوقية المواقع الإخبارية تُعرض بجانب الروابط"
+        }
+      }
     },
     {
       "name": "source credibility labels (disinformation solution)",
       "from": "source credibility labels",
       "verb": "is a",
       "to": "disinformation solution",
-      "description": "'source credibility labels' is one of the compared disinformation solutions."
+      "description": "'source credibility labels' is one of the compared disinformation solutions.",
+      "translations": {
+        "de": {
+          "name": "Glaubwürdigkeitslabels für Quellen (Lösung gegen Desinformation)",
+          "description": "„Glaubwürdigkeitslabels für Quellen“ ist eine der verglichenen Lösungen gegen Desinformation."
+        },
+        "it": {
+          "name": "etichette di credibilità delle fonti (soluzione alla disinformazione)",
+          "description": "«etichette di credibilità delle fonti» è una delle soluzioni alla disinformazione confrontate."
+        },
+        "fr": {
+          "name": "étiquettes de crédibilité des sources (solution à la désinformation)",
+          "description": "« étiquettes de crédibilité des sources » est l'une des solutions à la désinformation comparées."
+        },
+        "es": {
+          "name": "etiquetas de credibilidad de las fuentes (solución a la desinformación)",
+          "description": "«etiquetas de credibilidad de las fuentes» es una de las soluciones a la desinformación comparadas."
+        },
+        "zh": {
+          "name": "来源可信度标签（虚假信息解决方案）",
+          "description": "“来源可信度标签”是所比较的虚假信息解决方案之一。"
+        },
+        "ar": {
+          "name": "ملصقات مصداقية المصادر (حل التضليل الإعلامي)",
+          "description": "«ملصقات مصداقية المصادر» هو أحد حلول التضليل الإعلامي المقارنة."
+        }
+      }
     },
     {
       "name": "government data",
@@ -782,69 +2508,323 @@
       "from": "transparent government data",
       "verb": "is a",
       "to": "disinformation solution",
-      "description": "'transparent government data' is one of the compared disinformation solutions."
+      "description": "'transparent government data' is one of the compared disinformation solutions.",
+      "translations": {
+        "de": {
+          "name": "transparente Regierungsdaten (Lösung gegen Desinformation)",
+          "description": "„transparente Regierungsdaten“ ist eine der verglichenen Lösungen gegen Desinformation."
+        },
+        "it": {
+          "name": "dati governativi trasparenti (soluzione alla disinformazione)",
+          "description": "«dati governativi trasparenti» è una delle soluzioni alla disinformazione confrontate."
+        },
+        "fr": {
+          "name": "données gouvernementales transparentes (solution à la désinformation)",
+          "description": "« données gouvernementales transparentes » est l'une des solutions à la désinformation comparées."
+        },
+        "es": {
+          "name": "datos gubernamentales transparentes (solución a la desinformación)",
+          "description": "«datos gubernamentales transparentes» es una de las soluciones a la desinformación comparadas."
+        },
+        "zh": {
+          "name": "透明的政府数据（虚假信息解决方案）",
+          "description": "“透明的政府数据”是所比较的虚假信息解决方案之一。"
+        },
+        "ar": {
+          "name": "البيانات الحكومية الشفافة (حل التضليل الإعلامي)",
+          "description": "«البيانات الحكومية الشفافة» هو أحد حلول التضليل الإعلامي المقارنة."
+        }
+      }
     },
     {
       "name": "forwarding limits",
       "from": "limits",
       "verb": "of",
       "to": "forwarding",
-      "description": "a limit of how many chats a message can be forwarded to at once in messaging apps"
+      "description": "a limit of how many chats a message can be forwarded to at once in messaging apps",
+      "translations": {
+        "de": {
+          "name": "Weiterleitungsgrenzen",
+          "description": "eine Begrenzung, an wie viele Chats eine Nachricht in Messaging-Apps auf einmal weitergeleitet werden kann"
+        },
+        "it": {
+          "name": "limiti di inoltro",
+          "description": "un limite al numero di chat a cui un messaggio può essere inoltrato contemporaneamente nelle app di messaggistica"
+        },
+        "fr": {
+          "name": "limites de transfert de messages",
+          "description": "une limite du nombre de discussions vers lesquelles un message peut être transféré en une seule fois dans les applications de messagerie"
+        },
+        "es": {
+          "name": "límites de reenvío",
+          "description": "un límite del número de chats a los que se puede reenviar un mensaje a la vez en las aplicaciones de mensajería"
+        },
+        "zh": {
+          "name": "转发限制",
+          "description": "在即时通讯应用中对一条消息一次可转发到多少个聊天的限制"
+        },
+        "ar": {
+          "name": "حدود إعادة التوجيه",
+          "description": "حد لعدد المحادثات التي يمكن إعادة توجيه رسالة إليها دفعة واحدة في تطبيقات المراسلة"
+        }
+      }
     },
     {
       "name": "forwarding limits (disinformation solution)",
       "from": "forwarding limits",
       "verb": "is a",
       "to": "disinformation solution",
-      "description": "'forwarding limits' is one of the compared disinformation solutions."
+      "description": "'forwarding limits' is one of the compared disinformation solutions.",
+      "translations": {
+        "de": {
+          "name": "Weiterleitungsgrenzen (Lösung gegen Desinformation)",
+          "description": "„Weiterleitungsgrenzen“ ist eine der verglichenen Lösungen gegen Desinformation."
+        },
+        "it": {
+          "name": "limiti di inoltro (soluzione alla disinformazione)",
+          "description": "«limiti di inoltro» è una delle soluzioni alla disinformazione confrontate."
+        },
+        "fr": {
+          "name": "limites de transfert de messages (solution à la désinformation)",
+          "description": "« limites de transfert de messages » est l'une des solutions à la désinformation comparées."
+        },
+        "es": {
+          "name": "límites de reenvío (solución a la desinformación)",
+          "description": "«límites de reenvío» es una de las soluciones a la desinformación comparadas."
+        },
+        "zh": {
+          "name": "转发限制（虚假信息解决方案）",
+          "description": "“转发限制”是所比较的虚假信息解决方案之一。"
+        },
+        "ar": {
+          "name": "حدود إعادة التوجيه (حل التضليل الإعلامي)",
+          "description": "«حدود إعادة التوجيه» هو أحد حلول التضليل الإعلامي المقارنة."
+        }
+      }
     },
     {
       "name": "account verification",
       "from": "verification",
       "verb": "of",
       "to": "account",
-      "description": "an optional check that an account belongs to a real person, shown to other users"
+      "description": "an optional check that an account belongs to a real person, shown to other users",
+      "translations": {
+        "de": {
+          "name": "Kontoverifizierung",
+          "description": "eine freiwillige Prüfung, ob ein Konto einer realen Person gehört, die anderen Nutzern angezeigt wird"
+        },
+        "it": {
+          "name": "verifica dell'account",
+          "description": "un controllo facoltativo che un account appartenga a una persona reale, mostrato agli altri utenti"
+        },
+        "fr": {
+          "name": "vérification du compte",
+          "description": "une vérification facultative qu'un compte appartient à une personne réelle, affichée aux autres utilisateurs"
+        },
+        "es": {
+          "name": "verificación de la cuenta",
+          "description": "una comprobación opcional de que una cuenta pertenece a una persona real, mostrada a los demás usuarios"
+        },
+        "zh": {
+          "name": "账户验证",
+          "description": "一种可选的检查，确认某个账户属于真实的人，并向其他用户显示"
+        },
+        "ar": {
+          "name": "توثيق الحساب",
+          "description": "تحقق اختياري من أن الحساب يعود إلى شخص حقيقي، يُعرض للمستخدمين الآخرين"
+        }
+      }
     },
     {
       "name": "account verification (disinformation solution)",
       "from": "account verification",
       "verb": "is a",
       "to": "disinformation solution",
-      "description": "'account verification' is one of the compared disinformation solutions."
+      "description": "'account verification' is one of the compared disinformation solutions.",
+      "translations": {
+        "de": {
+          "name": "Kontoverifizierung (Lösung gegen Desinformation)",
+          "description": "„Kontoverifizierung“ ist eine der verglichenen Lösungen gegen Desinformation."
+        },
+        "it": {
+          "name": "verifica dell'account (soluzione alla disinformazione)",
+          "description": "«verifica dell'account» è una delle soluzioni alla disinformazione confrontate."
+        },
+        "fr": {
+          "name": "vérification du compte (solution à la désinformation)",
+          "description": "« vérification du compte » est l'une des solutions à la désinformation comparées."
+        },
+        "es": {
+          "name": "verificación de la cuenta (solución a la desinformación)",
+          "description": "«verificación de la cuenta» es una de las soluciones a la desinformación comparadas."
+        },
+        "zh": {
+          "name": "账户验证（虚假信息解决方案）",
+          "description": "“账户验证”是所比较的虚假信息解决方案之一。"
+        },
+        "ar": {
+          "name": "توثيق الحساب (حل التضليل الإعلامي)",
+          "description": "«توثيق الحساب» هو أحد حلول التضليل الإعلامي المقارنة."
+        }
+      }
     },
     {
       "name": "crisis communication",
       "from": "communication",
       "verb": "of",
       "to": "crisis",
-      "description": "prepared and fast official information during pandemics, disasters and attacks"
+      "description": "prepared and fast official information during pandemics, disasters and attacks",
+      "translations": {
+        "de": {
+          "name": "Krisenkommunikation",
+          "description": "vorbereitete und schnelle offizielle Information während Pandemien, Katastrophen und Anschlägen"
+        },
+        "it": {
+          "name": "comunicazione di crisi",
+          "description": "informazione ufficiale preparata e rapida durante pandemie, catastrofi e attacchi"
+        },
+        "fr": {
+          "name": "communication de crise",
+          "description": "information officielle préparée et rapide pendant les pandémies, les catastrophes et les attentats"
+        },
+        "es": {
+          "name": "comunicación de crisis",
+          "description": "información oficial preparada y rápida durante pandemias, catástrofes y ataques"
+        },
+        "zh": {
+          "name": "危机沟通",
+          "description": "在疫情、灾害和袭击期间提前准备并迅速发布的官方信息"
+        },
+        "ar": {
+          "name": "تواصل في الأزمات",
+          "description": "معلومات رسمية معدة مسبقًا وسريعة أثناء الأوبئة والكوارث والهجمات"
+        }
+      }
     },
     {
       "name": "crisis communication (disinformation solution)",
       "from": "crisis communication",
       "verb": "is a",
       "to": "disinformation solution",
-      "description": "'crisis communication' is one of the compared disinformation solutions."
+      "description": "'crisis communication' is one of the compared disinformation solutions.",
+      "translations": {
+        "de": {
+          "name": "Krisenkommunikation (Lösung gegen Desinformation)",
+          "description": "„Krisenkommunikation“ ist eine der verglichenen Lösungen gegen Desinformation."
+        },
+        "it": {
+          "name": "comunicazione di crisi (soluzione alla disinformazione)",
+          "description": "«comunicazione di crisi» è una delle soluzioni alla disinformazione confrontate."
+        },
+        "fr": {
+          "name": "communication de crise (solution à la désinformation)",
+          "description": "« communication de crise » est l'une des solutions à la désinformation comparées."
+        },
+        "es": {
+          "name": "comunicación de crisis (solución a la desinformación)",
+          "description": "«comunicación de crisis» es una de las soluciones a la desinformación comparadas."
+        },
+        "zh": {
+          "name": "危机沟通（虚假信息解决方案）",
+          "description": "“危机沟通”是所比较的虚假信息解决方案之一。"
+        },
+        "ar": {
+          "name": "تواصل في الأزمات (حل التضليل الإعلامي)",
+          "description": "«تواصل في الأزمات» هو أحد حلول التضليل الإعلامي المقارنة."
+        }
+      }
     },
     {
       "name": "knowledge bases",
       "from": "bases",
       "verb": "of",
-      "to": "knowledge"
+      "to": "knowledge",
+      "translations": {
+        "de": {
+          "name": "Wissensdatenbanken"
+        },
+        "it": {
+          "name": "basi di conoscenza"
+        },
+        "fr": {
+          "name": "bases de connaissances"
+        },
+        "es": {
+          "name": "bases de conocimiento"
+        },
+        "zh": {
+          "name": "知识库"
+        },
+        "ar": {
+          "name": "قواعد المعرفة"
+        }
+      }
     },
     {
       "name": "open knowledge bases",
       "from": "knowledge bases",
       "verb": "kind of",
       "to": "open",
-      "description": "open and editable collections of facts with their sources, that anyone can check and correct"
+      "description": "open and editable collections of facts with their sources, that anyone can check and correct",
+      "translations": {
+        "de": {
+          "name": "offene Wissensdatenbanken",
+          "description": "offene und bearbeitbare Sammlungen von Fakten mit ihren Quellen, die jeder prüfen und korrigieren kann"
+        },
+        "it": {
+          "name": "basi di conoscenza aperte",
+          "description": "raccolte aperte e modificabili di fatti con le loro fonti, che chiunque può verificare e correggere"
+        },
+        "fr": {
+          "name": "bases de connaissances ouvertes",
+          "description": "collections ouvertes et modifiables de faits avec leurs sources, que chacun peut vérifier et corriger"
+        },
+        "es": {
+          "name": "bases de conocimiento abiertas",
+          "description": "colecciones abiertas y editables de hechos con sus fuentes, que cualquiera puede comprobar y corregir"
+        },
+        "zh": {
+          "name": "开放知识库",
+          "description": "开放且可编辑的事实集合，附有出处，任何人都可以核查和纠正"
+        },
+        "ar": {
+          "name": "قواعد معرفة مفتوحة",
+          "description": "مجموعات مفتوحة وقابلة للتحرير من الحقائق مع مصادرها، يمكن لأي شخص التحقق منها وتصحيحها"
+        }
+      }
     },
     {
       "name": "open knowledge bases (disinformation solution)",
       "from": "open knowledge bases",
       "verb": "is a",
       "to": "disinformation solution",
-      "description": "'open knowledge bases' is one of the compared disinformation solutions."
+      "description": "'open knowledge bases' is one of the compared disinformation solutions.",
+      "translations": {
+        "de": {
+          "name": "offene Wissensdatenbanken (Lösung gegen Desinformation)",
+          "description": "„offene Wissensdatenbanken“ ist eine der verglichenen Lösungen gegen Desinformation."
+        },
+        "it": {
+          "name": "basi di conoscenza aperte (soluzione alla disinformazione)",
+          "description": "«basi di conoscenza aperte» è una delle soluzioni alla disinformazione confrontate."
+        },
+        "fr": {
+          "name": "bases de connaissances ouvertes (solution à la désinformation)",
+          "description": "« bases de connaissances ouvertes » est l'une des solutions à la désinformation comparées."
+        },
+        "es": {
+          "name": "bases de conocimiento abiertas (solución a la desinformación)",
+          "description": "«bases de conocimiento abiertas» es una de las soluciones a la desinformación comparadas."
+        },
+        "zh": {
+          "name": "开放知识库（虚假信息解决方案）",
+          "description": "“开放知识库”是所比较的虚假信息解决方案之一。"
+        },
+        "ar": {
+          "name": "قواعد معرفة مفتوحة (حل التضليل الإعلامي)",
+          "description": "«قواعد معرفة مفتوحة» هو أحد حلول التضليل الإعلامي المقارنة."
+        }
+      }
     },
     {
       "name": "billion USD",
@@ -945,31 +2925,137 @@
       "description": "the own columns of the table of the disinformation solutions",
       "from": "disinformation solution",
       "verb": "has a",
-      "to": "table column"
+      "to": "table column",
+      "translations": {
+        "de": {
+          "name": "Spalten der Lösungen gegen Desinformation",
+          "description": "die eigenen Spalten der Tabelle der Lösungen gegen Desinformation"
+        },
+        "it": {
+          "name": "colonne delle soluzioni alla disinformazione",
+          "description": "le colonne proprie della tabella delle soluzioni alla disinformazione"
+        },
+        "fr": {
+          "name": "colonnes des solutions à la désinformation",
+          "description": "les colonnes propres du tableau des solutions à la désinformation"
+        },
+        "es": {
+          "name": "columnas de las soluciones a la desinformación",
+          "description": "las columnas propias de la tabla de las soluciones a la desinformación"
+        },
+        "zh": {
+          "name": "虚假信息解决方案列",
+          "description": "虚假信息解决方案表格自身的列"
+        },
+        "ar": {
+          "name": "أعمدة حلول التضليل الإعلامي",
+          "description": "الأعمدة الخاصة بجدول حلول التضليل الإعلامي"
+        }
+      }
     },
     {
       "name": "disinformation solution columns solution",
       "from": "disinformation solution columns",
       "verb": "has a",
-      "to": "solution"
+      "to": "solution",
+      "translations": {
+        "de": {
+          "name": "Spalte Lösung der Lösungen gegen Desinformation"
+        },
+        "it": {
+          "name": "colonna soluzione delle soluzioni alla disinformazione"
+        },
+        "fr": {
+          "name": "colonne solution des solutions à la désinformation"
+        },
+        "es": {
+          "name": "columna solución de las soluciones a la desinformación"
+        },
+        "zh": {
+          "name": "虚假信息解决方案的解决方案列"
+        },
+        "ar": {
+          "name": "عمود الحل لحلول التضليل الإعلامي"
+        }
+      }
     },
     {
       "name": "disinformation solution columns loss reduction",
       "from": "disinformation solution columns",
       "verb": "has a",
-      "to": "loss reduction in percent"
+      "to": "loss reduction in percent",
+      "translations": {
+        "de": {
+          "name": "Spalte Verlustreduktion der Lösungen gegen Desinformation"
+        },
+        "it": {
+          "name": "colonna riduzione della perdita delle soluzioni alla disinformazione"
+        },
+        "fr": {
+          "name": "colonne réduction de la perte des solutions à la désinformation"
+        },
+        "es": {
+          "name": "columna reducción de la pérdida de las soluciones a la desinformación"
+        },
+        "zh": {
+          "name": "虚假信息解决方案的损失削减列"
+        },
+        "ar": {
+          "name": "عمود تخفيض الخسارة لحلول التضليل الإعلامي"
+        }
+      }
     },
     {
       "name": "disinformation solution columns potential gain in htp",
       "from": "disinformation solution columns",
       "verb": "has a",
-      "to": "potential gain in htp"
+      "to": "potential gain in htp",
+      "translations": {
+        "de": {
+          "name": "Spalte potenzieller Gewinn in htp der Lösungen gegen Desinformation"
+        },
+        "it": {
+          "name": "colonna guadagno potenziale in htp delle soluzioni alla disinformazione"
+        },
+        "fr": {
+          "name": "colonne gain potentiel en htp des solutions à la désinformation"
+        },
+        "es": {
+          "name": "columna ganancia potencial en htp de las soluciones a la desinformación"
+        },
+        "zh": {
+          "name": "虚假信息解决方案的以 htp 计潜在增益列"
+        },
+        "ar": {
+          "name": "عمود الكسب المحتمل بـ htp لحلول التضليل الإعلامي"
+        }
+      }
     },
     {
       "name": "disinformation solution columns initial effort",
       "from": "disinformation solution columns",
       "verb": "has a",
-      "to": "initial effort in person year"
+      "to": "initial effort in person year",
+      "translations": {
+        "de": {
+          "name": "Spalte Anfangsaufwand der Lösungen gegen Desinformation"
+        },
+        "it": {
+          "name": "colonna sforzo iniziale delle soluzioni alla disinformazione"
+        },
+        "fr": {
+          "name": "colonne effort initial des solutions à la désinformation"
+        },
+        "es": {
+          "name": "columna esfuerzo inicial de las soluciones a la desinformación"
+        },
+        "zh": {
+          "name": "虚假信息解决方案的初始工作量列"
+        },
+        "ar": {
+          "name": "عمود الجهد الأولي لحلول التضليل الإعلامي"
+        }
+      }
     },
     {
       "from": "disinformation solution columns loss reduction",
@@ -996,13 +3082,59 @@
       "description": "the own default sorting of the table of the disinformation solutions, the biggest potential gain on top",
       "from": "disinformation solution",
       "verb": "has a",
-      "to": "table sort"
+      "to": "table sort",
+      "translations": {
+        "de": {
+          "name": "Sortierung der Lösungen gegen Desinformation",
+          "description": "die eigene Standardsortierung der Tabelle der Lösungen gegen Desinformation, der größte potenzielle Gewinn oben"
+        },
+        "it": {
+          "name": "ordinamento delle soluzioni alla disinformazione",
+          "description": "l'ordinamento predefinito proprio della tabella delle soluzioni alla disinformazione, il guadagno potenziale maggiore in alto"
+        },
+        "fr": {
+          "name": "tri des solutions à la désinformation",
+          "description": "le tri par défaut propre du tableau des solutions à la désinformation, le plus grand gain potentiel en haut"
+        },
+        "es": {
+          "name": "ordenación de las soluciones a la desinformación",
+          "description": "la ordenación predeterminada propia de la tabla de las soluciones a la desinformación, la mayor ganancia potencial arriba"
+        },
+        "zh": {
+          "name": "虚假信息解决方案排序",
+          "description": "虚假信息解决方案表格自身的默认排序，最大潜在增益排在最上方"
+        },
+        "ar": {
+          "name": "فرز حلول التضليل الإعلامي",
+          "description": "الفرز الافتراضي الخاص بجدول حلول التضليل الإعلامي، مع وضع الكسب المحتمل الأكبر في الأعلى"
+        }
+      }
     },
     {
       "name": "disinformation solution sort numeric descending of potential gain in htp",
       "from": "disinformation solution sort",
       "verb": "has a",
-      "to": "numeric descending of potential gain in htp"
+      "to": "numeric descending of potential gain in htp",
+      "translations": {
+        "de": {
+          "name": "Sortierung der Lösungen gegen Desinformation numerisch absteigend nach potenziellem Gewinn in htp"
+        },
+        "it": {
+          "name": "ordinamento delle soluzioni alla disinformazione numerico decrescente per guadagno potenziale in htp"
+        },
+        "fr": {
+          "name": "tri des solutions à la désinformation numérique décroissant selon le gain potentiel en htp"
+        },
+        "es": {
+          "name": "ordenación de las soluciones a la desinformación numérica descendente por ganancia potencial en htp"
+        },
+        "zh": {
+          "name": "虚假信息解决方案按以 htp 计潜在增益数值降序排序"
+        },
+        "ar": {
+          "name": "فرز تنازلي رقمي لحلول التضليل الإعلامي حسب الكسب المحتمل بـ htp"
+        }
+      }
     }
   ],
   "formulas": [
@@ -1060,22 +3192,126 @@
     {
       "name": "Ahmad et al. 2024",
       "description": "Ahmad et al. (2024) Companies inadvertently fund online misinformation despite consumer backlash",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/38840014/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38840014/",
+      "translations": {
+        "de": {
+          "name": "Ahmad et al. 2024",
+          "description": "Ahmad et al. (2024) Companies inadvertently fund online misinformation despite consumer backlash"
+        },
+        "it": {
+          "name": "Ahmad et al. 2024",
+          "description": "Ahmad et al. (2024) Companies inadvertently fund online misinformation despite consumer backlash"
+        },
+        "fr": {
+          "name": "Ahmad et al. 2024",
+          "description": "Ahmad et al. (2024) Companies inadvertently fund online misinformation despite consumer backlash"
+        },
+        "es": {
+          "name": "Ahmad et al. 2024",
+          "description": "Ahmad et al. (2024) Companies inadvertently fund online misinformation despite consumer backlash"
+        },
+        "zh": {
+          "name": "Ahmad et al. 2024",
+          "description": "Ahmad et al. (2024) Companies inadvertently fund online misinformation despite consumer backlash"
+        },
+        "ar": {
+          "name": "Ahmad et al. 2024",
+          "description": "Ahmad et al. (2024) Companies inadvertently fund online misinformation despite consumer backlash"
+        }
+      }
     },
     {
       "name": "Aslett et al. 2022",
       "description": "Aslett et al. (2022) News credibility labels have limited average effects on news diet quality and fail to reduce misperceptions",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9075792/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9075792/",
+      "translations": {
+        "de": {
+          "name": "Aslett et al. 2022",
+          "description": "Aslett et al. (2022) News credibility labels have limited average effects on news diet quality and fail to reduce misperceptions"
+        },
+        "it": {
+          "name": "Aslett et al. 2022",
+          "description": "Aslett et al. (2022) News credibility labels have limited average effects on news diet quality and fail to reduce misperceptions"
+        },
+        "fr": {
+          "name": "Aslett et al. 2022",
+          "description": "Aslett et al. (2022) News credibility labels have limited average effects on news diet quality and fail to reduce misperceptions"
+        },
+        "es": {
+          "name": "Aslett et al. 2022",
+          "description": "Aslett et al. (2022) News credibility labels have limited average effects on news diet quality and fail to reduce misperceptions"
+        },
+        "zh": {
+          "name": "Aslett et al. 2022",
+          "description": "Aslett et al. (2022) News credibility labels have limited average effects on news diet quality and fail to reduce misperceptions"
+        },
+        "ar": {
+          "name": "Aslett et al. 2022",
+          "description": "Aslett et al. (2022) News credibility labels have limited average effects on news diet quality and fail to reduce misperceptions"
+        }
+      }
     },
     {
       "name": "Clayton et al. 2020",
       "description": "Clayton et al. (2020) Real solutions for fake news? Measuring the effectiveness of general warnings and fact-check tags in reducing belief in false stories on social media",
-      "doi": "10.1007/s11109-019-09533-0"
+      "doi": "10.1007/s11109-019-09533-0",
+      "translations": {
+        "de": {
+          "name": "Clayton et al. 2020",
+          "description": "Clayton et al. (2020) Real solutions for fake news? Measuring the effectiveness of general warnings and fact-check tags in reducing belief in false stories on social media"
+        },
+        "it": {
+          "name": "Clayton et al. 2020",
+          "description": "Clayton et al. (2020) Real solutions for fake news? Measuring the effectiveness of general warnings and fact-check tags in reducing belief in false stories on social media"
+        },
+        "fr": {
+          "name": "Clayton et al. 2020",
+          "description": "Clayton et al. (2020) Real solutions for fake news? Measuring the effectiveness of general warnings and fact-check tags in reducing belief in false stories on social media"
+        },
+        "es": {
+          "name": "Clayton et al. 2020",
+          "description": "Clayton et al. (2020) Real solutions for fake news? Measuring the effectiveness of general warnings and fact-check tags in reducing belief in false stories on social media"
+        },
+        "zh": {
+          "name": "Clayton et al. 2020",
+          "description": "Clayton et al. (2020) Real solutions for fake news? Measuring the effectiveness of general warnings and fact-check tags in reducing belief in false stories on social media"
+        },
+        "ar": {
+          "name": "Clayton et al. 2020",
+          "description": "Clayton et al. (2020) Real solutions for fake news? Measuring the effectiveness of general warnings and fact-check tags in reducing belief in false stories on social media"
+        }
+      }
     },
     {
       "name": "Fazio 2020",
       "description": "Fazio (2020) Pausing to consider why a headline is true or false can help reduce the sharing of false news",
-      "doi": "10.37016/mr-2020-009"
+      "doi": "10.37016/mr-2020-009",
+      "translations": {
+        "de": {
+          "name": "Fazio 2020",
+          "description": "Fazio (2020) Pausing to consider why a headline is true or false can help reduce the sharing of false news"
+        },
+        "it": {
+          "name": "Fazio 2020",
+          "description": "Fazio (2020) Pausing to consider why a headline is true or false can help reduce the sharing of false news"
+        },
+        "fr": {
+          "name": "Fazio 2020",
+          "description": "Fazio (2020) Pausing to consider why a headline is true or false can help reduce the sharing of false news"
+        },
+        "es": {
+          "name": "Fazio 2020",
+          "description": "Fazio (2020) Pausing to consider why a headline is true or false can help reduce the sharing of false news"
+        },
+        "zh": {
+          "name": "Fazio 2020",
+          "description": "Fazio (2020) Pausing to consider why a headline is true or false can help reduce the sharing of false news"
+        },
+        "ar": {
+          "name": "Fazio 2020",
+          "description": "Fazio (2020) Pausing to consider why a headline is true or false can help reduce the sharing of false news"
+        }
+      }
     },
     {
       "name": "Guess et al. 2020",
@@ -1085,7 +3321,33 @@
     {
       "name": "Kozyreva et al. 2024",
       "description": "Kozyreva et al. (2024) Toolbox of individual-level interventions against online misinformation",
-      "doi": "10.1038/s41562-024-01881-0"
+      "doi": "10.1038/s41562-024-01881-0",
+      "translations": {
+        "de": {
+          "name": "Kozyreva et al. 2024",
+          "description": "Kozyreva et al. (2024) Toolbox of individual-level interventions against online misinformation"
+        },
+        "it": {
+          "name": "Kozyreva et al. 2024",
+          "description": "Kozyreva et al. (2024) Toolbox of individual-level interventions against online misinformation"
+        },
+        "fr": {
+          "name": "Kozyreva et al. 2024",
+          "description": "Kozyreva et al. (2024) Toolbox of individual-level interventions against online misinformation"
+        },
+        "es": {
+          "name": "Kozyreva et al. 2024",
+          "description": "Kozyreva et al. (2024) Toolbox of individual-level interventions against online misinformation"
+        },
+        "zh": {
+          "name": "Kozyreva et al. 2024",
+          "description": "Kozyreva et al. (2024) Toolbox of individual-level interventions against online misinformation"
+        },
+        "ar": {
+          "name": "Kozyreva et al. 2024",
+          "description": "Kozyreva et al. (2024) Toolbox of individual-level interventions against online misinformation"
+        }
+      }
     },
     {
       "name": "Martel & Rand 2024",
@@ -1095,7 +3357,33 @@
     {
       "name": "McCabe et al. 2024",
       "description": "McCabe et al. (2024) Post-January 6th deplatforming reduced the reach of misinformation on Twitter",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/38840016/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38840016/",
+      "translations": {
+        "de": {
+          "name": "McCabe et al. 2024",
+          "description": "McCabe et al. (2024) Post-January 6th deplatforming reduced the reach of misinformation on Twitter"
+        },
+        "it": {
+          "name": "McCabe et al. 2024",
+          "description": "McCabe et al. (2024) Post-January 6th deplatforming reduced the reach of misinformation on Twitter"
+        },
+        "fr": {
+          "name": "McCabe et al. 2024",
+          "description": "McCabe et al. (2024) Post-January 6th deplatforming reduced the reach of misinformation on Twitter"
+        },
+        "es": {
+          "name": "McCabe et al. 2024",
+          "description": "McCabe et al. (2024) Post-January 6th deplatforming reduced the reach of misinformation on Twitter"
+        },
+        "zh": {
+          "name": "McCabe et al. 2024",
+          "description": "McCabe et al. (2024) Post-January 6th deplatforming reduced the reach of misinformation on Twitter"
+        },
+        "ar": {
+          "name": "McCabe et al. 2024",
+          "description": "McCabe et al. (2024) Post-January 6th deplatforming reduced the reach of misinformation on Twitter"
+        }
+      }
     },
     {
       "name": "Pennycook et al. 2021",
@@ -1110,12 +3398,64 @@
     {
       "name": "Slaughter et al. 2025",
       "description": "Slaughter et al. (2025) Community notes reduce engagement with and diffusion of false information online",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12478135/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12478135/",
+      "translations": {
+        "de": {
+          "name": "Slaughter et al. 2025",
+          "description": "Slaughter et al. (2025) Community notes reduce engagement with and diffusion of false information online"
+        },
+        "it": {
+          "name": "Slaughter et al. 2025",
+          "description": "Slaughter et al. (2025) Community notes reduce engagement with and diffusion of false information online"
+        },
+        "fr": {
+          "name": "Slaughter et al. 2025",
+          "description": "Slaughter et al. (2025) Community notes reduce engagement with and diffusion of false information online"
+        },
+        "es": {
+          "name": "Slaughter et al. 2025",
+          "description": "Slaughter et al. (2025) Community notes reduce engagement with and diffusion of false information online"
+        },
+        "zh": {
+          "name": "Slaughter et al. 2025",
+          "description": "Slaughter et al. (2025) Community notes reduce engagement with and diffusion of false information online"
+        },
+        "ar": {
+          "name": "Slaughter et al. 2025",
+          "description": "Slaughter et al. (2025) Community notes reduce engagement with and diffusion of false information online"
+        }
+      }
     },
     {
       "name": "Walter et al. 2020",
       "description": "Walter et al. (2020) Fact-checking: a meta-analysis of what works and for whom",
-      "doi": "10.1080/10584609.2019.1668894"
+      "doi": "10.1080/10584609.2019.1668894",
+      "translations": {
+        "de": {
+          "name": "Walter et al. 2020",
+          "description": "Walter et al. (2020) Fact-checking: a meta-analysis of what works and for whom"
+        },
+        "it": {
+          "name": "Walter et al. 2020",
+          "description": "Walter et al. (2020) Fact-checking: a meta-analysis of what works and for whom"
+        },
+        "fr": {
+          "name": "Walter et al. 2020",
+          "description": "Walter et al. (2020) Fact-checking: a meta-analysis of what works and for whom"
+        },
+        "es": {
+          "name": "Walter et al. 2020",
+          "description": "Walter et al. (2020) Fact-checking: a meta-analysis of what works and for whom"
+        },
+        "zh": {
+          "name": "Walter et al. 2020",
+          "description": "Walter et al. (2020) Fact-checking: a meta-analysis of what works and for whom"
+        },
+        "ar": {
+          "name": "Walter et al. 2020",
+          "description": "Walter et al. (2020) Fact-checking: a meta-analysis of what works and for whom"
+        }
+      }
     },
     {
       "name": "Wineburg et al. 2022",

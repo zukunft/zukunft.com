@@ -20,7 +20,33 @@
           "name": "Q21201",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Soziologie",
+          "description": "Sozialwissenschaft, die die menschliche Gesellschaft und ihre Entwicklung untersucht"
+        },
+        "it": {
+          "name": "sociologia",
+          "description": "scienza sociale che studia la società umana e il suo sviluppo"
+        },
+        "fr": {
+          "name": "sociologie",
+          "description": "science sociale qui étudie la société humaine et son développement"
+        },
+        "es": {
+          "name": "sociología",
+          "description": "ciencia social que estudia la sociedad humana y su desarrollo"
+        },
+        "zh": {
+          "name": "社会学",
+          "description": "研究人类社会及其发展的社会科学"
+        },
+        "ar": {
+          "name": "علم الاجتماع",
+          "description": "علم اجتماعي يدرس المجتمع البشري وتطوره"
+        }
+      }
     },
     {
       "name": "criminology",
@@ -34,7 +60,33 @@
           "name": "Q161733",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kriminologie",
+          "description": "Lehre von den Ursachen und Erscheinungsformen der Kriminalität"
+        },
+        "it": {
+          "name": "criminologia",
+          "description": "studio delle cause e delle manifestazioni della criminalità"
+        },
+        "fr": {
+          "name": "criminologie",
+          "description": "étude des causes et des manifestations de la criminalité"
+        },
+        "es": {
+          "name": "criminología",
+          "description": "estudio de las causas y las manifestaciones de la delincuencia"
+        },
+        "zh": {
+          "name": "犯罪学",
+          "description": "研究犯罪原因和表现形式的学科"
+        },
+        "ar": {
+          "name": "علم الجريمة",
+          "description": "دراسة أسباب الجريمة ومظاهرها"
+        }
+      }
     },
     {
       "name": "demography",
@@ -48,7 +100,33 @@
           "name": "Q37732",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Demografie",
+          "description": "Wissenschaft, die sich statistisch und theoretisch mit Bevölkerungen und ihren Strukturen befasst"
+        },
+        "it": {
+          "name": "demografia",
+          "description": "scienza che studia le popolazioni e le loro strutture dal punto di vista statistico e teorico"
+        },
+        "fr": {
+          "name": "démographie",
+          "description": "science qui étudie les populations et leurs structures de manière statistique et théorique"
+        },
+        "es": {
+          "name": "demografía",
+          "description": "ciencia que estudia las poblaciones y sus estructuras de forma estadística y teórica"
+        },
+        "zh": {
+          "name": "人口学",
+          "description": "从统计和理论上研究人口及其结构的科学"
+        },
+        "ar": {
+          "name": "علم السكان",
+          "description": "علم يتناول السكان وبنياتهم من الناحيتين الإحصائية والنظرية"
+        }
+      }
     },
     {
       "name": "fertility",
@@ -62,7 +140,33 @@
           "name": "Q964401",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Fertilität",
+          "description": "natürliche Fähigkeit, Nachkommen hervorzubringen"
+        },
+        "it": {
+          "name": "fertilità",
+          "description": "capacità naturale di generare prole"
+        },
+        "fr": {
+          "name": "fertilité",
+          "description": "capacité naturelle à produire une descendance"
+        },
+        "es": {
+          "name": "fertilidad",
+          "description": "capacidad natural de producir descendencia"
+        },
+        "zh": {
+          "name": "生育力",
+          "description": "产生后代的自然能力"
+        },
+        "ar": {
+          "name": "خصوبة",
+          "description": "القدرة الطبيعية على إنجاب الذرية"
+        }
+      }
     },
     {
       "name": "emigration",
@@ -76,7 +180,33 @@
           "name": "Q187668",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Auswanderung",
+          "description": "das Verlassen des eigenen Landes oder der eigenen Region mit der Absicht, sich dauerhaft oder vorübergehend in einem anderen niederzulassen"
+        },
+        "it": {
+          "name": "emigrazione",
+          "description": "atto di lasciare il proprio paese o la propria regione con l'intenzione di stabilirsi in modo permanente o temporaneo in un altro"
+        },
+        "fr": {
+          "name": "émigration",
+          "description": "fait de quitter son pays ou sa région avec l'intention de s'installer de façon permanente ou temporaire dans un autre"
+        },
+        "es": {
+          "name": "emigración",
+          "description": "acto de abandonar el propio país o región con la intención de establecerse de forma permanente o temporal en otro"
+        },
+        "zh": {
+          "name": "出境移民",
+          "description": "离开本国或本地区、意图永久或暂时定居于另一国家或地区的行为"
+        },
+        "ar": {
+          "name": "هجرة إلى الخارج",
+          "description": "مغادرة الشخص بلده أو منطقته بنية الاستقرار في بلد أو منطقة أخرى بصفة دائمة أو مؤقتة"
+        }
+      }
     },
     {
       "name": "immigration",
@@ -90,7 +220,33 @@
           "name": "Q131288",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Einwanderung",
+          "description": "Zuzug von Menschen in ein anderes Land oder eine andere Region, aus dem bzw. der sie nicht stammen"
+        },
+        "it": {
+          "name": "immigrazione",
+          "description": "spostamento di persone verso un altro paese o regione di cui non sono originarie"
+        },
+        "fr": {
+          "name": "immigration",
+          "description": "déplacement de personnes vers un autre pays ou une autre région dont elles ne sont pas originaires"
+        },
+        "es": {
+          "name": "inmigración",
+          "description": "desplazamiento de personas hacia otro país o región del que no son originarias"
+        },
+        "zh": {
+          "name": "入境移民",
+          "description": "人们迁入非其原籍的另一国家或地区"
+        },
+        "ar": {
+          "name": "هجرة وافدة",
+          "description": "انتقال الناس إلى بلد أو منطقة أخرى ليسوا من سكانها الأصليين"
+        }
+      }
     },
     {
       "name": "crime",
@@ -118,7 +274,33 @@
           "name": "Q623184",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Devianz",
+          "description": "Handlung oder Verhalten, das gegen soziale Normen verstößt"
+        },
+        "it": {
+          "name": "devianza",
+          "description": "azione o comportamento che viola le norme sociali"
+        },
+        "fr": {
+          "name": "déviance",
+          "description": "action ou comportement qui enfreint les normes sociales"
+        },
+        "es": {
+          "name": "desviación social",
+          "description": "acción o comportamiento que viola las normas sociales"
+        },
+        "zh": {
+          "name": "越轨",
+          "description": "违反社会规范的行动或行为"
+        },
+        "ar": {
+          "name": "انحراف اجتماعي",
+          "description": "فعل أو سلوك ينتهك المعايير الاجتماعية"
+        }
+      }
     },
     {
       "name": "anomie",
@@ -132,7 +314,33 @@
           "name": "Q17930",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Anomie",
+          "description": "Normlosigkeit: das Fehlen sozialer Normen"
+        },
+        "it": {
+          "name": "anomia",
+          "description": "assenza di norme: la mancanza di norme sociali"
+        },
+        "fr": {
+          "name": "anomie",
+          "description": "absence de normes : le manque de normes sociales"
+        },
+        "es": {
+          "name": "anomia",
+          "description": "ausencia de normas: la falta de normas sociales"
+        },
+        "zh": {
+          "name": "失范",
+          "description": "无规范状态：社会规范的缺失"
+        },
+        "ar": {
+          "name": "لامعيارية",
+          "description": "انعدام المعايير: غياب المعايير الاجتماعية"
+        }
+      }
     },
     {
       "name": "conformity",
@@ -146,7 +354,33 @@
           "name": "Q221284",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Konformität",
+          "description": "die Anpassung von Einstellungen, Überzeugungen und Verhaltensweisen an Gruppennormen"
+        },
+        "it": {
+          "name": "conformismo",
+          "description": "l'atto di adeguare atteggiamenti, convinzioni e comportamenti alle norme del gruppo"
+        },
+        "fr": {
+          "name": "conformisme",
+          "description": "le fait d'aligner ses attitudes, ses croyances et ses comportements sur les normes du groupe"
+        },
+        "es": {
+          "name": "conformidad",
+          "description": "el acto de ajustar las actitudes, las creencias y los comportamientos a las normas del grupo"
+        },
+        "zh": {
+          "name": "从众",
+          "description": "使态度、信念和行为与群体规范保持一致的行为"
+        },
+        "ar": {
+          "name": "مسايرة",
+          "description": "مواءمة المواقف والمعتقدات والسلوكيات مع معايير الجماعة"
+        }
+      }
     },
     {
       "name": "urbanization",
@@ -160,7 +394,33 @@
           "name": "Q161078",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Urbanisierung",
+          "description": "langfristige Bevölkerungsbewegungen (Verlagerung) von ländlichen in städtische Gebiete"
+        },
+        "it": {
+          "name": "urbanizzazione",
+          "description": "spostamenti di popolazione a lungo termine (trasferimento) dalle aree rurali a quelle urbane"
+        },
+        "fr": {
+          "name": "urbanisation",
+          "description": "mouvements de population à long terme (déplacement) des zones rurales vers les zones urbaines"
+        },
+        "es": {
+          "name": "urbanización",
+          "description": "movimientos de población a largo plazo (desplazamiento) de las zonas rurales a las urbanas"
+        },
+        "zh": {
+          "name": "城市化",
+          "description": "人口从农村地区向城市地区的长期流动（转移）"
+        },
+        "ar": {
+          "name": "تحضر",
+          "description": "تحركات سكانية طويلة الأمد (انتقال) من المناطق الريفية إلى المناطق الحضرية"
+        }
+      }
     },
     {
       "name": "suburbanization",
@@ -174,7 +434,33 @@
           "name": "Q1091971",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Suburbanisierung",
+          "description": "Wachstum der Vororte und ihrer Gebiete am Rand der Städte"
+        },
+        "it": {
+          "name": "suburbanizzazione",
+          "description": "crescita dei sobborghi e delle loro aree ai margini delle città"
+        },
+        "fr": {
+          "name": "périurbanisation",
+          "description": "croissance des banlieues et de leurs zones en périphérie des villes"
+        },
+        "es": {
+          "name": "suburbanización",
+          "description": "crecimiento de los suburbios y sus zonas en las afueras de las ciudades"
+        },
+        "zh": {
+          "name": "郊区化",
+          "description": "城市边缘郊区及其区域的增长"
+        },
+        "ar": {
+          "name": "نمو الضواحي",
+          "description": "توسع الضواحي ومناطقها على أطراف المدن"
+        }
+      }
     },
     {
       "name": "gentrification",
@@ -188,7 +474,33 @@
           "name": "Q119380",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Gentrifizierung",
+          "description": "sozioökonomischer Prozess in Städten"
+        },
+        "it": {
+          "name": "gentrificazione",
+          "description": "processo socioeconomico urbano"
+        },
+        "fr": {
+          "name": "gentrification",
+          "description": "processus socio-économique urbain"
+        },
+        "es": {
+          "name": "gentrificación",
+          "description": "proceso socioeconómico urbano"
+        },
+        "zh": {
+          "name": "绅士化",
+          "description": "城市中的社会经济过程"
+        },
+        "ar": {
+          "name": "استطباق",
+          "description": "عملية اجتماعية واقتصادية حضرية"
+        }
+      }
     },
     {
       "name": "authority",
@@ -216,7 +528,33 @@
           "name": "Q207982",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Legitimität",
+          "description": "Recht und Anerkennung einer Autorität"
+        },
+        "it": {
+          "name": "legittimità",
+          "description": "diritto e accettazione di un'autorità"
+        },
+        "fr": {
+          "name": "légitimité",
+          "description": "droit et acceptation d'une autorité"
+        },
+        "es": {
+          "name": "legitimidad",
+          "description": "derecho y aceptación de una autoridad"
+        },
+        "zh": {
+          "name": "正当性",
+          "description": "权威的权利及其被接受的程度"
+        },
+        "ar": {
+          "name": "شرعية",
+          "description": "حق السلطة وقبولها"
+        }
+      }
     },
     {
       "name": "bureaucracy",
@@ -230,7 +568,33 @@
           "name": "Q72468",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Bürokratie",
+          "description": "Verwaltungssystem, das eine große Institution lenkt"
+        },
+        "it": {
+          "name": "burocrazia",
+          "description": "sistema amministrativo che governa una grande istituzione"
+        },
+        "fr": {
+          "name": "bureaucratie",
+          "description": "système administratif qui régit toute grande institution"
+        },
+        "es": {
+          "name": "burocracia",
+          "description": "sistema administrativo que rige cualquier gran institución"
+        },
+        "zh": {
+          "name": "官僚制",
+          "description": "管理任何大型机构的行政体系"
+        },
+        "ar": {
+          "name": "بيروقراطية",
+          "description": "نظام إداري يدير أي مؤسسة كبيرة"
+        }
+      }
     },
     {
       "name": "patriarchy",
@@ -244,7 +608,33 @@
           "name": "Q181339",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Patriarchat",
+          "description": "von Männern dominiertes Gesellschaftssystem"
+        },
+        "it": {
+          "name": "patriarcato",
+          "description": "sistema sociale dominato dagli uomini"
+        },
+        "fr": {
+          "name": "patriarcat",
+          "description": "système social dominé par les hommes"
+        },
+        "es": {
+          "name": "patriarcado",
+          "description": "sistema social dominado por los hombres"
+        },
+        "zh": {
+          "name": "父权制",
+          "description": "由男性主导的社会制度"
+        },
+        "ar": {
+          "name": "نظام أبوي",
+          "description": "نظام اجتماعي يهيمن عليه الرجال"
+        }
+      }
     },
     {
       "name": "caste",
@@ -258,7 +648,33 @@
           "name": "Q484416",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kaste",
+          "description": "feste soziale Gruppe, in die ein Individuum innerhalb eines bestimmten Systems sozialer Schichtung hineingeboren wird"
+        },
+        "it": {
+          "name": "casta",
+          "description": "gruppo sociale fisso in cui un individuo nasce all'interno di un determinato sistema di stratificazione sociale"
+        },
+        "fr": {
+          "name": "caste",
+          "description": "groupe social fixe dans lequel un individu naît au sein d'un système particulier de stratification sociale"
+        },
+        "es": {
+          "name": "casta",
+          "description": "grupo social fijo en el que nace un individuo dentro de un determinado sistema de estratificación social"
+        },
+        "zh": {
+          "name": "种姓",
+          "description": "在特定社会分层体系中个人生来所属的固定社会群体"
+        },
+        "ar": {
+          "name": "طبقة مغلقة",
+          "description": "جماعة اجتماعية ثابتة يولد فيها الفرد ضمن نظام معين من التدرج الاجتماعي"
+        }
+      }
     },
     {
       "name": "religion",
@@ -272,7 +688,33 @@
           "name": "Q9174",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Religion",
+          "description": "soziokulturelles System"
+        },
+        "it": {
+          "name": "religione",
+          "description": "sistema socioculturale"
+        },
+        "fr": {
+          "name": "religion",
+          "description": "système socioculturel"
+        },
+        "es": {
+          "name": "religión",
+          "description": "sistema sociocultural"
+        },
+        "zh": {
+          "name": "宗教",
+          "description": "社会文化体系"
+        },
+        "ar": {
+          "name": "ديانة",
+          "description": "نظام اجتماعي ثقافي"
+        }
+      }
     },
     {
       "name": "secularization",
@@ -286,7 +728,33 @@
           "name": "Q85502",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Säkularisierung",
+          "description": "Prozess, durch den sich eine Gesellschaft zur Säkularität hin entwickelt"
+        },
+        "it": {
+          "name": "secolarizzazione",
+          "description": "processo attraverso il quale la società evolve verso la secolarità"
+        },
+        "fr": {
+          "name": "sécularisation",
+          "description": "processus par lequel la société évolue vers la sécularité"
+        },
+        "es": {
+          "name": "secularización",
+          "description": "proceso por el cual la sociedad evoluciona hacia la secularidad"
+        },
+        "zh": {
+          "name": "世俗化",
+          "description": "社会向世俗性演变的过程"
+        },
+        "ar": {
+          "name": "علمنة",
+          "description": "العملية التي يتطور بها المجتمع نحو العلمانية"
+        }
+      }
     },
     {
       "name": "sect",
@@ -300,7 +768,33 @@
           "name": "Q19097",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Sekte",
+          "description": "Untergruppe einer bestimmten religiösen oder ideologischen Lehre"
+        },
+        "it": {
+          "name": "setta",
+          "description": "sottogruppo di una determinata dottrina religiosa o ideologica"
+        },
+        "fr": {
+          "name": "secte",
+          "description": "sous-groupe d'une doctrine religieuse ou idéologique particulière"
+        },
+        "es": {
+          "name": "secta",
+          "description": "subgrupo de una determinada doctrina religiosa o ideológica"
+        },
+        "zh": {
+          "name": "教派",
+          "description": "某一宗教或意识形态学说中的分支群体"
+        },
+        "ar": {
+          "name": "فرقة",
+          "description": "مجموعة فرعية من عقيدة دينية أو أيديولوجية معينة"
+        }
+      }
     },
     {
       "name": "cult",
@@ -314,7 +808,33 @@
           "name": "Q11038979",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kult",
+          "description": "soziale Gruppe mit gesellschaftlich abweichenden oder neuartigen religiösen, philosophischen oder spirituellen Überzeugungen und Praktiken"
+        },
+        "it": {
+          "name": "culto",
+          "description": "gruppo sociale con credenze e pratiche religiose, filosofiche o spirituali socialmente devianti o nuove"
+        },
+        "fr": {
+          "name": "culte",
+          "description": "groupe social aux croyances et pratiques religieuses, philosophiques ou spirituelles socialement déviantes ou nouvelles"
+        },
+        "es": {
+          "name": "culto",
+          "description": "grupo social con creencias y prácticas religiosas, filosóficas o espirituales socialmente desviadas o novedosas"
+        },
+        "zh": {
+          "name": "膜拜团体",
+          "description": "持有在社会上离经叛道或新奇的宗教、哲学或精神信仰与实践的社会群体"
+        },
+        "ar": {
+          "name": "طائفة",
+          "description": "جماعة اجتماعية ذات معتقدات وممارسات دينية أو فلسفية أو روحية منحرفة اجتماعياً أو مستحدثة"
+        }
+      }
     },
     {
       "name": "society",
@@ -356,7 +876,33 @@
           "name": "Q856122",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Modernisierung",
+          "description": "Erklärung für den Prozess der Modernisierung innerhalb von Gesellschaften"
+        },
+        "it": {
+          "name": "modernizzazione",
+          "description": "spiegazione del processo di modernizzazione all'interno delle società"
+        },
+        "fr": {
+          "name": "modernisation (sociologie)",
+          "description": "explication du processus de modernisation au sein des sociétés"
+        },
+        "es": {
+          "name": "modernización (sociología)",
+          "description": "explicación del proceso de modernización dentro de las sociedades"
+        },
+        "zh": {
+          "name": "现代化",
+          "description": "对社会内部现代化进程的解释"
+        },
+        "ar": {
+          "name": "عصرنة",
+          "description": "تفسير لعملية التحديث داخل المجتمعات"
+        }
+      }
     },
     {
       "name": "globalization",
@@ -384,7 +930,33 @@
           "name": "Q11042",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kultur",
+          "description": "gemeinsame Aspekte der Lebensweise einer Gesellschaft"
+        },
+        "it": {
+          "name": "cultura",
+          "description": "aspetti condivisi del modo di vivere di una società"
+        },
+        "fr": {
+          "name": "culture",
+          "description": "aspects partagés du mode de vie d'une société"
+        },
+        "es": {
+          "name": "cultura",
+          "description": "aspectos compartidos del modo de vida de una sociedad"
+        },
+        "zh": {
+          "name": "文化",
+          "description": "一个社会生活方式中共有的方面"
+        },
+        "ar": {
+          "name": "ثقافة",
+          "description": "الجوانب المشتركة من أسلوب حياة مجتمع ما"
+        }
+      }
     },
     {
       "name": "subculture",
@@ -398,7 +970,33 @@
           "name": "Q264965",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Subkultur",
+          "description": "soziale Kultur innerhalb einer größeren Kultur"
+        },
+        "it": {
+          "name": "sottocultura",
+          "description": "cultura sociale all'interno di una cultura più ampia"
+        },
+        "fr": {
+          "name": "sous-culture",
+          "description": "culture sociale au sein d'une culture plus large"
+        },
+        "es": {
+          "name": "subcultura",
+          "description": "cultura social dentro de una cultura más amplia"
+        },
+        "zh": {
+          "name": "亚文化",
+          "description": "存在于更大文化之中的社会文化"
+        },
+        "ar": {
+          "name": "ثقافة فرعية",
+          "description": "ثقافة اجتماعية داخل ثقافة أوسع"
+        }
+      }
     },
     {
       "name": "counterculture",
@@ -412,7 +1010,33 @@
           "name": "Q188976",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Gegenkultur",
+          "description": "Subkultur, deren Werte und Verhaltensnormen von denen der Mehrheitsgesellschaft abweichen"
+        },
+        "it": {
+          "name": "controcultura",
+          "description": "sottocultura i cui valori e le cui norme di comportamento si discostano da quelli della società dominante"
+        },
+        "fr": {
+          "name": "contre-culture",
+          "description": "sous-culture dont les valeurs et les normes de comportement s'écartent de celles de la société dominante"
+        },
+        "es": {
+          "name": "contracultura",
+          "description": "subcultura cuyos valores y normas de comportamiento se apartan de los de la sociedad dominante"
+        },
+        "zh": {
+          "name": "反主流文化",
+          "description": "价值观和行为规范偏离主流社会的亚文化"
+        },
+        "ar": {
+          "name": "ثقافة مضادة",
+          "description": "ثقافة فرعية تنحرف قيمها ومعايير سلوكها عن قيم المجتمع السائد ومعاييره"
+        }
+      }
     },
     {
       "name": "value",
@@ -439,7 +1063,33 @@
           "name": "Q34394",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Glaube",
+          "description": "psychischer Zustand, in dem ein Individuum eine Aussage oder Prämisse für wahr hält"
+        },
+        "it": {
+          "name": "credenza",
+          "description": "stato psicologico in cui un individuo ritiene vera una proposizione o una premessa"
+        },
+        "fr": {
+          "name": "croyance",
+          "description": "état psychologique dans lequel un individu tient une proposition ou une prémisse pour vraie"
+        },
+        "es": {
+          "name": "creencia",
+          "description": "estado psicológico en el que un individuo considera verdadera una proposición o una premisa"
+        },
+        "zh": {
+          "name": "信念",
+          "description": "个人认为某一命题或前提为真的心理状态"
+        },
+        "ar": {
+          "name": "اعتقاد",
+          "description": "حالة نفسية يعتبر فيها الفرد قضية أو مقدمة ما صحيحة"
+        }
+      }
     },
     {
       "name": "mores",
@@ -453,7 +1103,33 @@
           "name": "Q1115221",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Sitte",
+          "description": "gewohnheitsmäßiges Verhalten"
+        },
+        "it": {
+          "name": "costumi",
+          "description": "comportamento consuetudinario"
+        },
+        "fr": {
+          "name": "mœurs",
+          "description": "comportement coutumier"
+        },
+        "es": {
+          "name": "costumbres",
+          "description": "comportamiento consuetudinario"
+        },
+        "zh": {
+          "name": "民德",
+          "description": "习惯性的行为方式"
+        },
+        "ar": {
+          "name": "أعراف",
+          "description": "السلوك المتعارف عليه"
+        }
+      }
     },
     {
       "name": "taboo",
@@ -467,7 +1143,33 @@
           "name": "Q171180",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Tabu",
+          "description": "gesellschaftliches oder kulturelles Verbot"
+        },
+        "it": {
+          "name": "tabù",
+          "description": "divieto sociale o culturale"
+        },
+        "fr": {
+          "name": "tabou",
+          "description": "interdit social ou culturel"
+        },
+        "es": {
+          "name": "tabú",
+          "description": "prohibición social o cultural"
+        },
+        "zh": {
+          "name": "禁忌",
+          "description": "社会或文化上的禁令"
+        },
+        "ar": {
+          "name": "تابو",
+          "description": "حظر اجتماعي أو ثقافي"
+        }
+      }
     },
     {
       "name": "McDonaldization",
@@ -481,7 +1183,33 @@
           "name": "Q1517005",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "McDonaldisierung",
+          "description": "soziologischer Begriff; eine Metapher, die die ausbeuterische Logik hinter der globalisierten modernen Kultur mit den Prinzipien und Praktiken des Betriebs eines Schnellrestaurants verbindet"
+        },
+        "it": {
+          "name": "McDonaldizzazione",
+          "description": "termine sociologico; una metafora che collega la logica di sfruttamento alla base della cultura moderna globalizzata ai principi e alle pratiche di gestione di un fast food"
+        },
+        "fr": {
+          "name": "macdonaldisation",
+          "description": "terme sociologique ; une métaphore qui relie la logique d'exploitation sous-jacente à la culture moderne mondialisée aux principes et aux pratiques de gestion d'un restaurant rapide"
+        },
+        "es": {
+          "name": "macdonalización",
+          "description": "término sociológico; una metáfora que vincula la lógica explotadora de la cultura moderna globalizada con los principios y las prácticas de gestión de un restaurante de comida rápida"
+        },
+        "zh": {
+          "name": "麦当劳化",
+          "description": "社会学术语；一种隐喻，将全球化现代文化背后的剥削逻辑与经营快餐店的原则和做法联系起来"
+        },
+        "ar": {
+          "name": "ماكدونالدية",
+          "description": "مصطلح في علم الاجتماع؛ استعارة تربط منطق الاستغلال الكامن وراء الثقافة الحديثة المعولمة بمبادئ إدارة مطعم للوجبات السريعة وممارساتها"
+        }
+      }
     },
     {
       "name": "feminism",
@@ -495,7 +1223,33 @@
           "name": "Q7252",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Feminismus",
+          "description": "Gruppe von Bewegungen, die die Befreiung der Frau und die Geschlechtergerechtigkeit definieren und verteidigen"
+        },
+        "it": {
+          "name": "femminismo",
+          "description": "insieme di movimenti nati per definire e difendere la liberazione delle donne e l'equità di genere"
+        },
+        "fr": {
+          "name": "féminisme",
+          "description": "ensemble de mouvements apparus pour définir et défendre la libération des femmes et l'équité entre les genres"
+        },
+        "es": {
+          "name": "feminismo",
+          "description": "conjunto de movimientos surgidos para definir y defender la liberación de la mujer y la equidad de género"
+        },
+        "zh": {
+          "name": "女性主义",
+          "description": "为界定和捍卫妇女解放与性别平等而兴起的一系列运动"
+        },
+        "ar": {
+          "name": "نسوية",
+          "description": "مجموعة من الحركات نشأت لتحديد تحرر المرأة والإنصاف بين الجنسين والدفاع عنهما"
+        }
+      }
     },
     {
       "name": "in"
@@ -512,7 +1266,33 @@
           "name": "Q179742",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Vorurteil",
+          "description": "vorgefasstes Urteil, also die Bildung einer Meinung, bevor man die maßgeblichen Tatsachen eines Falls kennt"
+        },
+        "it": {
+          "name": "pregiudizio",
+          "description": "giudizio anticipato, ossia il formarsi un'opinione prima di conoscere i fatti rilevanti di un caso"
+        },
+        "fr": {
+          "name": "préjugé",
+          "description": "jugement anticipé, c'est-à-dire le fait de se forger une opinion avant d'avoir connaissance des faits pertinents d'une affaire"
+        },
+        "es": {
+          "name": "prejuicio",
+          "description": "juicio anticipado, es decir, formarse una opinión antes de conocer los hechos relevantes de un caso"
+        },
+        "zh": {
+          "name": "偏见",
+          "description": "预先判断，即在了解某事的相关事实之前就形成看法"
+        },
+        "ar": {
+          "name": "حكم مسبق",
+          "description": "إصدار حكم قبل الأوان، أي تكوين رأي قبل الاطلاع على الحقائق ذات الصلة بقضية ما"
+        }
+      }
     },
     {
       "name": "discrimination",
@@ -540,7 +1320,33 @@
           "name": "Q167172",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Stereotyp",
+          "description": "übergeneralisierte Überzeugung über eine bestimmte Kategorie von Menschen; in Literatur und Film oft als Mittel zur Hervorhebung von Figuren eingesetzt"
+        },
+        "it": {
+          "name": "stereotipo",
+          "description": "convinzione eccessivamente generalizzata su una determinata categoria di persone; spesso usata nella letteratura e nei film come mezzo per mettere in risalto i personaggi"
+        },
+        "fr": {
+          "name": "stéréotype",
+          "description": "croyance trop généralisée sur une catégorie particulière de personnes ; souvent utilisée dans la littérature et les films comme moyen de mettre en valeur des personnages"
+        },
+        "es": {
+          "name": "estereotipo",
+          "description": "creencia excesivamente generalizada sobre una categoría determinada de personas; a menudo se usa en la literatura y el cine como medio para resaltar a los personajes"
+        },
+        "zh": {
+          "name": "刻板印象",
+          "description": "对某一类人的过度概括的看法；在文学和电影中常被用作突出人物的手段"
+        },
+        "ar": {
+          "name": "صورة نمطية",
+          "description": "اعتقاد مفرط في التعميم عن فئة معينة من الناس؛ يستخدم غالباً في الأدب والأفلام وسيلة لإبراز الشخصيات"
+        }
+      }
     },
     {
       "name": "racism",
@@ -554,7 +1360,33 @@
           "name": "Q8461",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Rassismus",
+          "description": "Diskriminierung aufgrund der Rasse oder der ethnischen Zugehörigkeit"
+        },
+        "it": {
+          "name": "razzismo",
+          "description": "discriminazione basata sulla razza o sull'etnia"
+        },
+        "fr": {
+          "name": "racisme",
+          "description": "discrimination fondée sur la race ou l'origine ethnique"
+        },
+        "es": {
+          "name": "racismo",
+          "description": "discriminación basada en la raza o el origen étnico"
+        },
+        "zh": {
+          "name": "种族主义",
+          "description": "基于种族或族裔的歧视"
+        },
+        "ar": {
+          "name": "عنصرية",
+          "description": "التمييز على أساس العرق أو الأصل الإثني"
+        }
+      }
     },
     {
       "name": "role",
@@ -568,7 +1400,33 @@
           "name": "Q214339",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Rolle",
+          "description": "Gesamtheit der Verhaltensweisen, Rechte, Pflichten, Überzeugungen und Normen, die von einem Individuum mit einem bestimmten sozialen Status erwartet werden"
+        },
+        "it": {
+          "name": "ruolo",
+          "description": "insieme di comportamenti, diritti, obblighi, credenze e norme che ci si aspetta da un individuo con un determinato status sociale"
+        },
+        "fr": {
+          "name": "rôle",
+          "description": "ensemble de comportements, de droits, d'obligations, de croyances et de normes attendus d'un individu qui a un certain statut social"
+        },
+        "es": {
+          "name": "rol",
+          "description": "conjunto de comportamientos, derechos, obligaciones, creencias y normas que se esperan de un individuo con un determinado estatus social"
+        },
+        "zh": {
+          "name": "角色",
+          "description": "对具有某种社会地位的个人所期望的一整套行为、权利、义务、信念和规范"
+        },
+        "ar": {
+          "name": "دور",
+          "description": "مجموعة السلوكيات والحقوق والواجبات والمعتقدات والمعايير المتوقعة من فرد له مكانة اجتماعية معينة"
+        }
+      }
     },
     {
       "name": "socialization",
@@ -582,7 +1440,33 @@
           "name": "Q185467",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Sozialisation",
+          "description": "lebenslanger Prozess der Übernahme und Weitergabe von Normen, Bräuchen und Ideologien"
+        },
+        "it": {
+          "name": "socializzazione",
+          "description": "processo che dura tutta la vita di acquisizione e trasmissione di norme, usanze e ideologie"
+        },
+        "fr": {
+          "name": "socialisation",
+          "description": "processus qui dure toute la vie, d'héritage et de diffusion de normes, de coutumes et d'idéologies"
+        },
+        "es": {
+          "name": "socialización",
+          "description": "proceso que dura toda la vida de heredar y difundir normas, costumbres e ideologías"
+        },
+        "zh": {
+          "name": "社会化",
+          "description": "继承和传播规范、习俗和意识形态的终身过程"
+        },
+        "ar": {
+          "name": "تنشئة اجتماعية",
+          "description": "عملية مدى الحياة لتوارث المعايير والعادات والأيديولوجيات ونشرها"
+        }
+      }
     },
     {
       "name": "resocialization",
@@ -596,7 +1480,33 @@
           "name": "Q2638787",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Resozialisierung",
+          "description": "Prozess der Wiedereingliederung ehemaliger Strafgefangener in die Gesellschaft"
+        },
+        "it": {
+          "name": "risocializzazione",
+          "description": "processo di reinserimento degli ex detenuti nella società"
+        },
+        "fr": {
+          "name": "resocialisation",
+          "description": "processus de réinsertion des anciens détenus dans la société"
+        },
+        "es": {
+          "name": "resocialización",
+          "description": "proceso de reinserción de los antiguos presos en la sociedad"
+        },
+        "zh": {
+          "name": "再社会化",
+          "description": "刑满释放人员重新融入社会的过程"
+        },
+        "ar": {
+          "name": "إعادة التنشئة الاجتماعية",
+          "description": "عملية إعادة إدماج السجناء السابقين في المجتمع"
+        }
+      }
     },
     {
       "name": "dyad",
@@ -610,7 +1520,33 @@
           "name": "Q2700595",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Dyade",
+          "description": "Gruppe aus zwei Personen, die kleinstmögliche soziale Gruppe"
+        },
+        "it": {
+          "name": "diade",
+          "description": "gruppo di due persone, il più piccolo gruppo sociale possibile"
+        },
+        "fr": {
+          "name": "dyade",
+          "description": "groupe de deux personnes, le plus petit groupe social possible"
+        },
+        "es": {
+          "name": "díada",
+          "description": "grupo de dos personas, el grupo social más pequeño posible"
+        },
+        "zh": {
+          "name": "二人组",
+          "description": "由两个人组成的群体，是最小的社会群体"
+        },
+        "ar": {
+          "name": "ثنائية",
+          "description": "مجموعة من شخصين، وهي أصغر جماعة اجتماعية ممكنة"
+        }
+      }
     },
     {
       "name": "triad",
@@ -624,7 +1560,33 @@
           "name": "Q626432",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Triade",
+          "description": "soziologischer Begriff: Gruppe aus drei Personen"
+        },
+        "it": {
+          "name": "triade",
+          "description": "termine sociologico: gruppo di tre persone"
+        },
+        "fr": {
+          "name": "triade",
+          "description": "terme sociologique : groupe de trois personnes"
+        },
+        "es": {
+          "name": "tríada",
+          "description": "término sociológico: grupo de tres personas"
+        },
+        "zh": {
+          "name": "三人组",
+          "description": "社会学术语：由三个人组成的群体"
+        },
+        "ar": {
+          "name": "ثلاثية",
+          "description": "مصطلح في علم الاجتماع: مجموعة من ثلاثة أشخاص"
+        }
+      }
     },
     {
       "name": "ethnocentrism",
@@ -638,7 +1600,33 @@
           "name": "Q189049",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Ethnozentrismus",
+          "description": "Beurteilung anderer Kulturen, Praktiken, Verhaltensweisen, Überzeugungen und Menschen ausschließlich nach den Werten, Maßstäben und dem Bezugsrahmen der eigenen"
+        },
+        "it": {
+          "name": "etnocentrismo",
+          "description": "giudicare altre culture, pratiche, comportamenti, credenze e persone unicamente in base ai valori, ai criteri e al quadro di riferimento della propria"
+        },
+        "fr": {
+          "name": "ethnocentrisme",
+          "description": "fait de juger d'autres cultures, pratiques, comportements, croyances et personnes uniquement selon les valeurs, les normes et le cadre de référence de la sienne"
+        },
+        "es": {
+          "name": "etnocentrismo",
+          "description": "juzgar otras culturas, prácticas, comportamientos, creencias y personas únicamente según los valores, las normas y el marco de referencia de la propia"
+        },
+        "zh": {
+          "name": "民族中心主义",
+          "description": "仅以本群体的价值观、标准和参照框架来评判其他文化、习俗、行为、信仰和人"
+        },
+        "ar": {
+          "name": "مركزية عرقية",
+          "description": "الحكم على الثقافات والممارسات والسلوكيات والمعتقدات والشعوب الأخرى بقيم الثقافة الذاتية ومعاييرها وإطارها المرجعي وحدها"
+        }
+      }
     },
     {
       "name": "gender",
@@ -652,7 +1640,33 @@
           "name": "Q48277",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "soziales Geschlecht",
+          "description": "soziales Konzept, das die verschiedenen Geschlechterkategorien unterscheidet"
+        },
+        "it": {
+          "name": "genere",
+          "description": "concetto sociale che distingue le diverse categorie di genere"
+        },
+        "fr": {
+          "name": "genre",
+          "description": "concept social qui distingue les différentes catégories de genre"
+        },
+        "es": {
+          "name": "género",
+          "description": "concepto social que distingue las distintas categorías de género"
+        },
+        "zh": {
+          "name": "社会性别",
+          "description": "区分不同性别类别的社会概念"
+        },
+        "ar": {
+          "name": "نوع اجتماعي",
+          "description": "مفهوم اجتماعي يميز بين فئات النوع الاجتماعي المختلفة"
+        }
+      }
     },
     {
       "name": "race",
@@ -666,7 +1680,33 @@
           "name": "Q3254959",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Rasse",
+          "description": "nichtwissenschaftliches System zur Einteilung von Menschen, das vor allem auf dem äußeren Erscheinungsbild beruht"
+        },
+        "it": {
+          "name": "razza",
+          "description": "sistema non scientifico di classificazione degli esseri umani basato principalmente sull'aspetto fisico"
+        },
+        "fr": {
+          "name": "race",
+          "description": "système non scientifique de classification des êtres humains fondé principalement sur l'apparence physique"
+        },
+        "es": {
+          "name": "raza",
+          "description": "sistema no científico de clasificación de los seres humanos basado principalmente en el aspecto físico"
+        },
+        "zh": {
+          "name": "种族",
+          "description": "主要依据外貌对人类进行分类的非科学体系"
+        },
+        "ar": {
+          "name": "عرق",
+          "description": "نظام غير علمي لتصنيف البشر يقوم أساساً على المظهر الجسدي"
+        }
+      }
     },
     {
       "name": "ethnicity",
@@ -680,7 +1720,33 @@
           "name": "Q5404323",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Ethnizität",
+          "description": "die ethnische Herkunft einer Person"
+        },
+        "it": {
+          "name": "etnia",
+          "description": "l'origine etnica di una persona"
+        },
+        "fr": {
+          "name": "ethnicité",
+          "description": "l'origine ethnique d'une personne"
+        },
+        "es": {
+          "name": "etnicidad",
+          "description": "el origen étnico de una persona"
+        },
+        "zh": {
+          "name": "族裔",
+          "description": "一个人的族裔背景"
+        },
+        "ar": {
+          "name": "إثنية",
+          "description": "الأصل الإثني للشخص"
+        }
+      }
     },
     {
       "name": "family",
@@ -694,7 +1760,33 @@
           "name": "Q8436",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Familie",
+          "description": "Gruppe von Menschen, die durch Blutsverwandtschaft, Recht, Schwägerschaft oder gemeinsames Wohnen verbunden sind"
+        },
+        "it": {
+          "name": "famiglia",
+          "description": "gruppo di persone legate da consanguineità, legge, affinità o coabitazione"
+        },
+        "fr": {
+          "name": "famille",
+          "description": "groupe de personnes liées par la consanguinité, la loi, l'alliance ou la cohabitation"
+        },
+        "es": {
+          "name": "familia",
+          "description": "grupo de personas unidas por consanguinidad, ley, afinidad o convivencia"
+        },
+        "zh": {
+          "name": "家庭",
+          "description": "因血缘、法律、姻亲或共同居住而联系在一起的一群人"
+        },
+        "ar": {
+          "name": "أسرة",
+          "description": "مجموعة من الناس تربطهم قرابة الدم أو القانون أو المصاهرة أو السكن المشترك"
+        }
+      }
     },
     {
       "name": "kinship",
@@ -708,7 +1800,33 @@
           "name": "Q171318",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Verwandtschaft",
+          "description": "Begriff für menschliche Beziehungen; Geflecht sozialer Beziehungen, das in den meisten Gesellschaften einen wichtigen Teil des Lebens der meisten Menschen bildet; Form der sozialen Verbindung"
+        },
+        "it": {
+          "name": "parentela",
+          "description": "termine relativo ai rapporti umani; rete di relazioni sociali che costituisce una parte importante della vita della maggior parte degli esseri umani nella maggior parte delle società; forma di legame sociale"
+        },
+        "fr": {
+          "name": "parenté",
+          "description": "terme désignant une relation humaine ; réseau de relations sociales qui constitue une part importante de la vie de la plupart des êtres humains dans la plupart des sociétés ; forme de lien social"
+        },
+        "es": {
+          "name": "parentesco",
+          "description": "término de relación humana; red de relaciones sociales que constituye una parte importante de la vida de la mayoría de los seres humanos en la mayoría de las sociedades; forma de vínculo social"
+        },
+        "zh": {
+          "name": "亲属关系",
+          "description": "表示人际关系的术语；在大多数社会中构成大多数人生活重要部分的社会关系网络；一种社会联系形式"
+        },
+        "ar": {
+          "name": "قرابة",
+          "description": "مصطلح للعلاقات الإنسانية؛ شبكة من العلاقات الاجتماعية تشكل جزءاً مهماً من حياة معظم البشر في معظم المجتمعات؛ شكل من أشكال الارتباط الاجتماعي"
+        }
+      }
     },
     {
       "name": "marriage",
@@ -736,7 +1854,33 @@
           "name": "Q184211",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Monogamie",
+          "description": "Beziehungsform, in der jede Person zeitlebens oder zu einem bestimmten Zeitpunkt nur einen Partner hat"
+        },
+        "it": {
+          "name": "monogamia",
+          "description": "forma di relazione in cui ogni individuo ha un solo partner per tutta la vita o in un dato momento"
+        },
+        "fr": {
+          "name": "monogamie",
+          "description": "forme de relation dans laquelle chaque individu n'a qu'un seul partenaire au cours de sa vie ou à un moment donné"
+        },
+        "es": {
+          "name": "monogamia",
+          "description": "forma de relación en la que cada individuo tiene una sola pareja durante toda su vida o en un momento dado"
+        },
+        "zh": {
+          "name": "单配偶制",
+          "description": "每个人一生中或在任一时间只有一个伴侣的关系形式"
+        },
+        "ar": {
+          "name": "زواج أحادي",
+          "description": "شكل من العلاقات يكون فيه لكل فرد شريك واحد فقط طوال حياته أو في وقت واحد"
+        }
+      }
     },
     {
       "name": "polygamy",
@@ -750,7 +1894,33 @@
           "name": "Q170585",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Polygamie",
+          "description": "Ehe mit mehr als einem Ehepartner"
+        },
+        "it": {
+          "name": "poligamia",
+          "description": "matrimonio con più di un coniuge"
+        },
+        "fr": {
+          "name": "polygamie",
+          "description": "mariage avec plus d'un conjoint"
+        },
+        "es": {
+          "name": "poligamia",
+          "description": "matrimonio con más de un cónyuge"
+        },
+        "zh": {
+          "name": "多配偶制",
+          "description": "与一个以上配偶的婚姻"
+        },
+        "ar": {
+          "name": "تعدد الزوجات",
+          "description": "الزواج بأكثر من شريك واحد"
+        }
+      }
     },
     {
       "name": "divorce",
@@ -764,7 +1934,33 @@
           "name": "Q93190",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Scheidung",
+          "description": "Auflösung einer ehelichen Verbindung"
+        },
+        "it": {
+          "name": "divorzio",
+          "description": "scioglimento di un'unione matrimoniale"
+        },
+        "fr": {
+          "name": "divorce",
+          "description": "dissolution d'une union conjugale"
+        },
+        "es": {
+          "name": "divorcio",
+          "description": "disolución de una unión matrimonial"
+        },
+        "zh": {
+          "name": "离婚",
+          "description": "婚姻关系的终止"
+        },
+        "ar": {
+          "name": "طلاق",
+          "description": "إنهاء رابطة الزواج"
+        }
+      }
     },
     {
       "name": "population",
@@ -783,7 +1979,27 @@
       "name": "theory"
     },
     {
-      "name": "urban"
+      "name": "urban",
+      "translations": {
+        "de": {
+          "name": "städtisch"
+        },
+        "it": {
+          "name": "urbano"
+        },
+        "fr": {
+          "name": "urbain"
+        },
+        "es": {
+          "name": "urbano"
+        },
+        "zh": {
+          "name": "城市的"
+        },
+        "ar": {
+          "name": "حضري"
+        }
+      }
     },
     {
       "name": "political"
@@ -816,10 +2032,56 @@
           "name": "Q9418",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Psychologie",
+          "description": "Untersuchung der mentalen Funktionen und Verhaltensweisen"
+        },
+        "it": {
+          "name": "psicologia",
+          "description": "studio delle funzioni mentali e dei comportamenti"
+        },
+        "fr": {
+          "name": "psychologie",
+          "description": "étude des fonctions mentales et des comportements"
+        },
+        "es": {
+          "name": "psicología",
+          "description": "estudio de las funciones mentales y de los comportamientos"
+        },
+        "zh": {
+          "name": "心理学",
+          "description": "研究心理功能和行为的学科"
+        },
+        "ar": {
+          "name": "علم النفس",
+          "description": "دراسة الوظائف العقلية والسلوك"
+        }
+      }
     },
     {
-      "name": "demographic"
+      "name": "demographic",
+      "translations": {
+        "de": {
+          "name": "demografisch"
+        },
+        "it": {
+          "name": "demografico"
+        },
+        "fr": {
+          "name": "démographique"
+        },
+        "es": {
+          "name": "demográfico"
+        },
+        "zh": {
+          "name": "人口的"
+        },
+        "ar": {
+          "name": "ديموغرافي"
+        }
+      }
     },
     {
       "name": "transition"
@@ -850,26 +2112,106 @@
       "name": "infant"
     },
     {
-      "name": "dependency"
+      "name": "dependency",
+      "translations": {
+        "de": {
+          "name": "Abhängigkeit"
+        },
+        "it": {
+          "name": "dipendenza"
+        },
+        "fr": {
+          "name": "dépendance"
+        },
+        "es": {
+          "name": "dependencia"
+        },
+        "zh": {
+          "name": "抚养"
+        },
+        "ar": {
+          "name": "إعالة"
+        }
+      }
     },
     {
       "name": "ratio"
     },
     {
-      "name": "sex"
+      "name": "sex",
+      "translations": {
+        "de": {
+          "name": "Geschlecht"
+        },
+        "it": {
+          "name": "sesso"
+        },
+        "fr": {
+          "name": "sexe"
+        },
+        "es": {
+          "name": "sexo"
+        },
+        "zh": {
+          "name": "性别"
+        },
+        "ar": {
+          "name": "جنس"
+        }
+      }
     },
     {
       "name": "control"
     },
     {
-      "name": "stigma"
+      "name": "stigma",
+      "translations": {
+        "de": {
+          "name": "Stigma"
+        },
+        "it": {
+          "name": "stigma"
+        },
+        "fr": {
+          "name": "stigmate"
+        },
+        "es": {
+          "name": "estigma"
+        },
+        "zh": {
+          "name": "污名"
+        },
+        "ar": {
+          "name": "وصمة"
+        }
+      }
     },
     {
       "name": "power",
       "description": "Power is the amount of energy transferred or converted per unit time; the SI unit is the watt."
     },
     {
-      "name": "movement"
+      "name": "movement",
+      "translations": {
+        "de": {
+          "name": "Bewegung (Soziologie)"
+        },
+        "it": {
+          "name": "movimento (sociologia)"
+        },
+        "fr": {
+          "name": "mouvement (sociologie)"
+        },
+        "es": {
+          "name": "movimiento (sociología)"
+        },
+        "zh": {
+          "name": "运动（社会学）"
+        },
+        "ar": {
+          "name": "حركة (علم الاجتماع)"
+        }
+      }
     },
     {
       "name": "collective"
@@ -886,13 +2228,59 @@
           "name": "Q9332",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Verhalten",
+          "description": "Gesamtheit der Handlungen von belebten oder unbelebten Einheiten innerhalb eines Systems"
+        },
+        "it": {
+          "name": "comportamento",
+          "description": "insieme delle azioni di entità, viventi o no, all'interno di un sistema"
+        },
+        "fr": {
+          "name": "comportement",
+          "description": "ensemble des actions d'entités, vivantes ou non, au sein d'un système"
+        },
+        "es": {
+          "name": "comportamiento",
+          "description": "conjunto de acciones de entidades, vivas o no, dentro de un sistema"
+        },
+        "zh": {
+          "name": "行为",
+          "description": "系统内有生命或无生命的实体所做出的一系列动作"
+        },
+        "ar": {
+          "name": "سلوك",
+          "description": "مجموعة الأفعال التي تقوم بها كيانات، حية أو غير حية، داخل نظام ما"
+        }
+      }
     },
     {
       "name": "class"
     },
     {
-      "name": "stratification"
+      "name": "stratification",
+      "translations": {
+        "de": {
+          "name": "Schichtung"
+        },
+        "it": {
+          "name": "stratificazione"
+        },
+        "fr": {
+          "name": "stratification"
+        },
+        "es": {
+          "name": "estratificación"
+        },
+        "zh": {
+          "name": "分层"
+        },
+        "ar": {
+          "name": "تطبق"
+        }
+      }
     },
     {
       "name": "mobility"
@@ -904,16 +2292,76 @@
       "name": "capital"
     },
     {
-      "name": "cultural"
+      "name": "cultural",
+      "translations": {
+        "de": {
+          "name": "kulturell"
+        },
+        "it": {
+          "name": "culturale"
+        },
+        "fr": {
+          "name": "culturel"
+        },
+        "es": {
+          "name": "cultural"
+        },
+        "zh": {
+          "name": "文化的"
+        },
+        "ar": {
+          "name": "ثقافي"
+        }
+      }
     },
     {
-      "name": "denomination"
+      "name": "denomination",
+      "translations": {
+        "de": {
+          "name": "Denomination"
+        },
+        "it": {
+          "name": "confessione"
+        },
+        "fr": {
+          "name": "confession"
+        },
+        "es": {
+          "name": "confesión"
+        },
+        "zh": {
+          "name": "宗派"
+        },
+        "ar": {
+          "name": "مذهب"
+        }
+      }
     },
     {
       "name": "structure"
     },
     {
-      "name": "institution"
+      "name": "institution",
+      "translations": {
+        "de": {
+          "name": "Institution"
+        },
+        "it": {
+          "name": "istituzione"
+        },
+        "fr": {
+          "name": "institution"
+        },
+        "es": {
+          "name": "institución"
+        },
+        "zh": {
+          "name": "制度"
+        },
+        "ar": {
+          "name": "مؤسسة"
+        }
+      }
     },
     {
       "name": "fact"
@@ -925,16 +2373,76 @@
       "name": "labour"
     },
     {
-      "name": "symbolic"
+      "name": "symbolic",
+      "translations": {
+        "de": {
+          "name": "symbolisch"
+        },
+        "it": {
+          "name": "simbolico"
+        },
+        "fr": {
+          "name": "symbolique"
+        },
+        "es": {
+          "name": "simbólico"
+        },
+        "zh": {
+          "name": "符号的"
+        },
+        "ar": {
+          "name": "رمزي"
+        }
+      }
     },
     {
-      "name": "interactionism"
+      "name": "interactionism",
+      "translations": {
+        "de": {
+          "name": "Interaktionismus"
+        },
+        "it": {
+          "name": "interazionismo"
+        },
+        "fr": {
+          "name": "interactionnisme"
+        },
+        "es": {
+          "name": "interaccionismo"
+        },
+        "zh": {
+          "name": "互动论"
+        },
+        "ar": {
+          "name": "تفاعلية"
+        }
+      }
     },
     {
       "name": "structural"
     },
     {
-      "name": "functionalism"
+      "name": "functionalism",
+      "translations": {
+        "de": {
+          "name": "Funktionalismus"
+        },
+        "it": {
+          "name": "funzionalismo"
+        },
+        "fr": {
+          "name": "fonctionnalisme"
+        },
+        "es": {
+          "name": "funcionalismo"
+        },
+        "zh": {
+          "name": "功能主义"
+        },
+        "ar": {
+          "name": "وظيفية"
+        }
+      }
     },
     {
       "name": "conflict"
@@ -951,19 +2459,105 @@
           "name": "Q7087",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Bewusstsein (Psychologie)",
+          "description": "das Wissen, das ein Wesen von seiner äußeren und inneren Existenz und seiner Umwelt hat"
+        },
+        "it": {
+          "name": "coscienza",
+          "description": "la conoscenza che un essere ha della propria esistenza esterna e interna e del proprio ambiente"
+        },
+        "fr": {
+          "name": "conscience (psychologie)",
+          "description": "la connaissance qu'un être a de son existence extérieure et intérieure et de son environnement"
+        },
+        "es": {
+          "name": "conciencia (psicología)",
+          "description": "el conocimiento que un ser tiene de su existencia externa e interna y de su entorno"
+        },
+        "zh": {
+          "name": "意识（心理学）",
+          "description": "生命体对其外在和内在存在及其环境的认知"
+        },
+        "ar": {
+          "name": "وعي (علم النفس)",
+          "description": "المعرفة التي يمتلكها كائن عن وجوده الخارجي والداخلي وعن بيئته"
+        }
+      }
     },
     {
       "name": "change"
     },
     {
-      "name": "network"
+      "name": "network",
+      "translations": {
+        "de": {
+          "name": "Netzwerk"
+        },
+        "it": {
+          "name": "rete (sociologia)"
+        },
+        "fr": {
+          "name": "réseau (sociologie)"
+        },
+        "es": {
+          "name": "red (sociología)"
+        },
+        "zh": {
+          "name": "网络"
+        },
+        "ar": {
+          "name": "شبكة (علم الاجتماع)"
+        }
+      }
     },
     {
-      "name": "relativism"
+      "name": "relativism",
+      "translations": {
+        "de": {
+          "name": "Relativismus"
+        },
+        "it": {
+          "name": "relativismo"
+        },
+        "fr": {
+          "name": "relativisme"
+        },
+        "es": {
+          "name": "relativismo"
+        },
+        "zh": {
+          "name": "相对主义"
+        },
+        "ar": {
+          "name": "نسبوية"
+        }
+      }
     },
     {
-      "name": "norm"
+      "name": "norm",
+      "translations": {
+        "de": {
+          "name": "Norm"
+        },
+        "it": {
+          "name": "norma"
+        },
+        "fr": {
+          "name": "norme"
+        },
+        "es": {
+          "name": "norma"
+        },
+        "zh": {
+          "name": "规范（社会学）"
+        },
+        "ar": {
+          "name": "معيار"
+        }
+      }
     },
     {
       "name": "identity"
@@ -978,13 +2572,73 @@
       "name": "status"
     },
     {
-      "name": "ascribed"
+      "name": "ascribed",
+      "translations": {
+        "de": {
+          "name": "zugeschrieben"
+        },
+        "it": {
+          "name": "ascritto"
+        },
+        "fr": {
+          "name": "assigné"
+        },
+        "es": {
+          "name": "adscrito"
+        },
+        "zh": {
+          "name": "先赋"
+        },
+        "ar": {
+          "name": "موروث"
+        }
+      }
     },
     {
-      "name": "achieved"
+      "name": "achieved",
+      "translations": {
+        "de": {
+          "name": "erworben"
+        },
+        "it": {
+          "name": "acquisito"
+        },
+        "fr": {
+          "name": "acquis (adjectif)"
+        },
+        "es": {
+          "name": "adquirido"
+        },
+        "zh": {
+          "name": "自致"
+        },
+        "ar": {
+          "name": "منجز"
+        }
+      }
     },
     {
-      "name": "cohesion"
+      "name": "cohesion",
+      "translations": {
+        "de": {
+          "name": "Kohäsion"
+        },
+        "it": {
+          "name": "coesione"
+        },
+        "fr": {
+          "name": "cohésion"
+        },
+        "es": {
+          "name": "cohesión"
+        },
+        "zh": {
+          "name": "凝聚力"
+        },
+        "ar": {
+          "name": "تماسك"
+        }
+      }
     },
     {
       "name": "integration"
@@ -996,7 +2650,27 @@
       "name": "nuclear"
     },
     {
-      "name": "extended"
+      "name": "extended",
+      "translations": {
+        "de": {
+          "name": "erweitert"
+        },
+        "it": {
+          "name": "esteso"
+        },
+        "fr": {
+          "name": "élargi"
+        },
+        "es": {
+          "name": "extendido"
+        },
+        "zh": {
+          "name": "扩展的"
+        },
+        "ar": {
+          "name": "ممتد"
+        }
+      }
     },
     {
       "name": "doubling"
@@ -1008,22 +2682,122 @@
       "name": "number"
     },
     {
-      "name": "births"
+      "name": "births",
+      "translations": {
+        "de": {
+          "name": "Geburten"
+        },
+        "it": {
+          "name": "nascite"
+        },
+        "fr": {
+          "name": "naissances"
+        },
+        "es": {
+          "name": "nacimientos"
+        },
+        "zh": {
+          "name": "出生数"
+        },
+        "ar": {
+          "name": "مواليد"
+        }
+      }
     },
     {
       "name": "deaths"
     },
     {
-      "name": "immigrants"
+      "name": "immigrants",
+      "translations": {
+        "de": {
+          "name": "Einwanderer"
+        },
+        "it": {
+          "name": "immigrati"
+        },
+        "fr": {
+          "name": "immigrants"
+        },
+        "es": {
+          "name": "inmigrantes"
+        },
+        "zh": {
+          "name": "移入人口"
+        },
+        "ar": {
+          "name": "مهاجرون وافدون"
+        }
+      }
     },
     {
-      "name": "emigrants"
+      "name": "emigrants",
+      "translations": {
+        "de": {
+          "name": "Auswanderer"
+        },
+        "it": {
+          "name": "emigranti"
+        },
+        "fr": {
+          "name": "émigrants"
+        },
+        "es": {
+          "name": "emigrantes"
+        },
+        "zh": {
+          "name": "移出人口"
+        },
+        "ar": {
+          "name": "مهاجرون إلى الخارج"
+        }
+      }
     },
     {
-      "name": "live"
+      "name": "live",
+      "translations": {
+        "de": {
+          "name": "lebend"
+        },
+        "it": {
+          "name": "vivo"
+        },
+        "fr": {
+          "name": "vivant"
+        },
+        "es": {
+          "name": "vivo"
+        },
+        "zh": {
+          "name": "活的"
+        },
+        "ar": {
+          "name": "على قيد الحياة"
+        }
+      }
     },
     {
-      "name": "dependent"
+      "name": "dependent",
+      "translations": {
+        "de": {
+          "name": "abhängig"
+        },
+        "it": {
+          "name": "dipendente (aggettivo)"
+        },
+        "fr": {
+          "name": "dépendant"
+        },
+        "es": {
+          "name": "dependiente"
+        },
+        "zh": {
+          "name": "被抚养的"
+        },
+        "ar": {
+          "name": "معال"
+        }
+      }
     },
     {
       "name": "age"
@@ -1069,7 +2843,27 @@
       "name": "replacement"
     },
     {
-      "name": "70"
+      "name": "70",
+      "translations": {
+        "de": {
+          "name": "70"
+        },
+        "it": {
+          "name": "70"
+        },
+        "fr": {
+          "name": "70"
+        },
+        "es": {
+          "name": "70"
+        },
+        "zh": {
+          "name": "70"
+        },
+        "ar": {
+          "name": "70"
+        }
+      }
     },
     {
       "name": "rule"
@@ -1106,7 +2900,33 @@
           "name": "Q1990987",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Sozialtheorie",
+          "description": "analytischer Rahmen oder Paradigma, mit dem soziale Phänomene untersucht und gedeutet werden"
+        },
+        "it": {
+          "name": "teoria sociale",
+          "description": "quadro analitico, o paradigma, usato per studiare e interpretare i fenomeni sociali"
+        },
+        "fr": {
+          "name": "théorie sociale",
+          "description": "cadre analytique, ou paradigme, utilisé pour étudier et interpréter les phénomènes sociaux"
+        },
+        "es": {
+          "name": "teoría social",
+          "description": "marco analítico, o paradigma, que se utiliza para estudiar e interpretar los fenómenos sociales"
+        },
+        "zh": {
+          "name": "社会理论",
+          "description": "用于研究和解释社会现象的分析框架或范式"
+        },
+        "ar": {
+          "name": "نظرية اجتماعية",
+          "description": "إطار تحليلي، أو نموذج، يستخدم لدراسة الظواهر الاجتماعية وتفسيرها"
+        }
+      }
     },
     {
       "name": "urban sociology",
@@ -1123,7 +2943,33 @@
           "name": "Q597680",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Stadtsoziologie",
+          "description": "soziologische Untersuchung des Lebens und der menschlichen Interaktion in Großstadtgebieten"
+        },
+        "it": {
+          "name": "sociologia urbana",
+          "description": "studio sociologico della vita e dell'interazione umana nelle aree metropolitane"
+        },
+        "fr": {
+          "name": "sociologie urbaine",
+          "description": "étude sociologique de la vie et des interactions humaines dans les zones métropolitaines"
+        },
+        "es": {
+          "name": "sociología urbana",
+          "description": "estudio sociológico de la vida y la interacción humana en las áreas metropolitanas"
+        },
+        "zh": {
+          "name": "城市社会学",
+          "description": "对大都市地区的生活和人际互动的社会学研究"
+        },
+        "ar": {
+          "name": "علم الاجتماع الحضري",
+          "description": "الدراسة الاجتماعية للحياة والتفاعل البشري في المناطق الحضرية الكبرى"
+        }
+      }
     },
     {
       "name": "political sociology",
@@ -1140,7 +2986,33 @@
           "name": "Q745692",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "politische Soziologie",
+          "description": "Teilgebiet der Soziologie"
+        },
+        "it": {
+          "name": "sociologia politica",
+          "description": "branca della sociologia"
+        },
+        "fr": {
+          "name": "sociologie politique",
+          "description": "branche de la sociologie"
+        },
+        "es": {
+          "name": "sociología política",
+          "description": "rama de la sociología"
+        },
+        "zh": {
+          "name": "政治社会学",
+          "description": "社会学的一个分支"
+        },
+        "ar": {
+          "name": "علم الاجتماع السياسي",
+          "description": "فرع من علم الاجتماع"
+        }
+      }
     },
     {
       "name": "economic sociology",
@@ -1157,7 +3029,33 @@
           "name": "Q610859",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Wirtschaftssoziologie",
+          "description": "Untersuchung der sozialen Ursachen und Wirkungen verschiedener wirtschaftlicher Phänomene"
+        },
+        "it": {
+          "name": "sociologia economica",
+          "description": "studio delle cause e degli effetti sociali di vari fenomeni economici"
+        },
+        "fr": {
+          "name": "sociologie économique",
+          "description": "étude des causes et des effets sociaux de divers phénomènes économiques"
+        },
+        "es": {
+          "name": "sociología económica",
+          "description": "estudio de las causas y los efectos sociales de diversos fenómenos económicos"
+        },
+        "zh": {
+          "name": "经济社会学",
+          "description": "研究各种经济现象的社会原因和影响的学科"
+        },
+        "ar": {
+          "name": "علم الاجتماع الاقتصادي",
+          "description": "دراسة الأسباب والآثار الاجتماعية لمختلف الظواهر الاقتصادية"
+        }
+      }
     },
     {
       "description": "branch of sociology",
@@ -1173,7 +3071,27 @@
           "name": "Q461659",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "description": "Teilgebiet der Soziologie"
+        },
+        "it": {
+          "description": "branca della sociologia"
+        },
+        "fr": {
+          "description": "branche de la sociologie"
+        },
+        "es": {
+          "description": "rama de la sociología"
+        },
+        "zh": {
+          "description": "社会学的一个分支"
+        },
+        "ar": {
+          "description": "فرع من علم الاجتماع"
+        }
+      }
     },
     {
       "description": "branch of sociology",
@@ -1189,7 +3107,27 @@
           "name": "Q829367",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "description": "Teilgebiet der Soziologie"
+        },
+        "it": {
+          "description": "branca della sociologia"
+        },
+        "fr": {
+          "description": "branche de la sociologie"
+        },
+        "es": {
+          "description": "rama de la sociología"
+        },
+        "zh": {
+          "description": "社会学的一个分支"
+        },
+        "ar": {
+          "description": "فرع من علم الاجتماع"
+        }
+      }
     },
     {
       "name": "medical sociology",
@@ -1206,7 +3144,33 @@
           "name": "Q1916660",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Medizinsoziologie",
+          "description": "Teilgebiet der Soziologie, das sich mit der soziologischen Analyse medizinischer Organisationen und Einrichtungen befasst"
+        },
+        "it": {
+          "name": "sociologia medica",
+          "description": "branca della sociologia che si occupa dell'analisi sociologica delle organizzazioni e delle istituzioni mediche"
+        },
+        "fr": {
+          "name": "sociologie médicale",
+          "description": "branche de la sociologie qui s'intéresse à l'analyse sociologique des organisations et des institutions médicales"
+        },
+        "es": {
+          "name": "sociología médica",
+          "description": "rama de la sociología que se ocupa del análisis sociológico de las organizaciones e instituciones médicas"
+        },
+        "zh": {
+          "name": "医学社会学",
+          "description": "社会学的一个分支，对医疗组织和机构进行社会学分析"
+        },
+        "ar": {
+          "name": "علم الاجتماع الطبي",
+          "description": "فرع من علم الاجتماع يعنى بالتحليل الاجتماعي للمنظمات والمؤسسات الطبية"
+        }
+      }
     },
     {
       "name": "environmental sociology",
@@ -1223,7 +3187,33 @@
           "name": "Q2167019",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Umweltsoziologie",
+          "description": "Untersuchung der Wechselwirkungen zwischen Gesellschaften und ihrer natürlichen Umwelt"
+        },
+        "it": {
+          "name": "sociologia ambientale",
+          "description": "studio delle interazioni tra le società e i loro ambienti naturali"
+        },
+        "fr": {
+          "name": "sociologie de l'environnement",
+          "description": "étude des interactions entre les sociétés et leur environnement naturel"
+        },
+        "es": {
+          "name": "sociología ambiental",
+          "description": "estudio de las interacciones entre las sociedades y sus entornos naturales"
+        },
+        "zh": {
+          "name": "环境社会学",
+          "description": "研究社会与其自然环境之间相互作用的学科"
+        },
+        "ar": {
+          "name": "علم الاجتماع البيئي",
+          "description": "دراسة التفاعلات بين المجتمعات وبيئاتها الطبيعية"
+        }
+      }
     },
     {
       "name": "industrial sociology",
@@ -1240,7 +3230,33 @@
           "name": "Q1302156",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Industriesoziologie",
+          "description": "Teilgebiet der Disziplin Soziologie"
+        },
+        "it": {
+          "name": "sociologia industriale",
+          "description": "branca della disciplina della sociologia"
+        },
+        "fr": {
+          "name": "sociologie industrielle",
+          "description": "branche de la discipline de la sociologie"
+        },
+        "es": {
+          "name": "sociología industrial",
+          "description": "rama de la disciplina de la sociología"
+        },
+        "zh": {
+          "name": "工业社会学",
+          "description": "社会学学科的一个分支"
+        },
+        "ar": {
+          "name": "علم الاجتماع الصناعي",
+          "description": "فرع من فروع علم الاجتماع"
+        }
+      }
     },
     {
       "name": "social psychology",
@@ -1257,7 +3273,33 @@
           "name": "Q3381154",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Sozialpsychologie",
+          "description": "Bereich der Soziologie, der sich mit sozialen Handlungen befasst"
+        },
+        "it": {
+          "name": "psicologia sociale",
+          "description": "ambito della sociologia incentrato sulle azioni sociali"
+        },
+        "fr": {
+          "name": "psychologie sociale",
+          "description": "domaine de la sociologie centré sur les actions sociales"
+        },
+        "es": {
+          "name": "psicología social",
+          "description": "área de la sociología centrada en las acciones sociales"
+        },
+        "zh": {
+          "name": "社会心理学",
+          "description": "社会学中关注社会行动的领域"
+        },
+        "ar": {
+          "name": "علم النفس الاجتماعي",
+          "description": "مجال من علم الاجتماع يركز على الأفعال الاجتماعية"
+        }
+      }
     },
     {
       "name": "demographic transition",
@@ -1274,7 +3316,33 @@
           "name": "Q381763",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "demografischer Übergang",
+          "description": "Übergang von hohen Geburten- und Sterberaten zu niedrigeren Geburten- und Sterberaten, während sich ein Land oder eine Region von einem vorindustriellen zu einem industrialisierten Wirtschaftssystem entwickelt"
+        },
+        "it": {
+          "name": "transizione demografica",
+          "description": "passaggio da tassi di natalità e di mortalità elevati a tassi più bassi man mano che un paese o una regione si sviluppa da un sistema economico preindustriale a uno industrializzato"
+        },
+        "fr": {
+          "name": "transition démographique",
+          "description": "passage de taux de natalité et de mortalité élevés à des taux plus faibles à mesure qu'un pays ou une région passe d'un système économique préindustriel à un système industrialisé"
+        },
+        "es": {
+          "name": "transición demográfica",
+          "description": "paso de tasas de natalidad y de mortalidad altas a tasas más bajas a medida que un país o una región pasa de un sistema económico preindustrial a uno industrializado"
+        },
+        "zh": {
+          "name": "人口转变",
+          "description": "随着一个国家或地区从前工业经济体系发展为工业化经济体系，出生率和死亡率由高水平转向较低水平的过程"
+        },
+        "ar": {
+          "name": "تحول ديموغرافي",
+          "description": "الانتقال من معدلات مواليد ووفيات مرتفعة إلى معدلات أدنى مع تطور بلد أو منطقة من نظام اقتصادي ما قبل صناعي إلى نظام اقتصادي صناعي"
+        }
+      }
     },
     {
       "name": "mortality rate",
@@ -1291,7 +3359,33 @@
           "name": "Q58702",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Mortalitätsrate",
+          "description": "Maß für die Zahl der Sterbefälle in einer Bevölkerung aufgrund einer bestimmten Ursache, bezogen auf die Bevölkerungsgröße, in einem festgelegten Zeitraum"
+        },
+        "it": {
+          "name": "indice di mortalità",
+          "description": "misura del numero di decessi in una popolazione per una determinata causa, rapportato alla popolazione, in un periodo di tempo stabilito"
+        },
+        "fr": {
+          "name": "indice de mortalité",
+          "description": "mesure du nombre de décès dans une population dus à une cause donnée, rapporté à la population, au cours d'une période déterminée"
+        },
+        "es": {
+          "name": "índice de mortalidad",
+          "description": "medida del número de defunciones en una población por una causa determinada, en proporción a la población, durante un período de tiempo fijado"
+        },
+        "zh": {
+          "name": "人口死亡率",
+          "description": "在规定时期内，某一人口中因特定原因死亡的人数按人口规模换算后的度量"
+        },
+        "ar": {
+          "name": "نسبة الوفيات",
+          "description": "مقياس لعدد الوفيات في مجموعة سكانية لسبب معين، منسوباً إلى عدد السكان، خلال فترة زمنية محددة"
+        }
+      }
     },
     {
       "name": "human migration",
@@ -1308,7 +3402,33 @@
           "name": "Q177626",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "menschliche Migration",
+          "description": "Bewegung von Menschen zur Umsiedlung"
+        },
+        "it": {
+          "name": "migrazione umana",
+          "description": "spostamento di persone allo scopo di stabilirsi altrove"
+        },
+        "fr": {
+          "name": "migration humaine",
+          "description": "déplacement de personnes en vue de s'établir ailleurs"
+        },
+        "es": {
+          "name": "migración humana",
+          "description": "desplazamiento de personas para establecerse en otro lugar"
+        },
+        "zh": {
+          "name": "人类迁徙",
+          "description": "人们为重新定居而进行的迁移"
+        },
+        "ar": {
+          "name": "هجرة بشرية",
+          "description": "انتقال الناس بغرض الاستقرار في مكان آخر"
+        }
+      }
     },
     {
       "name": "life expectancy",
@@ -1375,7 +3495,33 @@
           "name": "Q4350180",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Abhängigenquotient",
+          "description": "Verhältnis der Altersgruppen, die typischerweise nicht erwerbstätig sind (der abhängige Teil im Alter von 0 bis 14 und ab 65 Jahren), zu denen, die typischerweise erwerbstätig sind (der produktive Teil im Alter von 15 bis 64 Jahren)"
+        },
+        "it": {
+          "name": "indice di dipendenza",
+          "description": "rapporto tra le fasce d'età che di solito non fanno parte della forza lavoro (la parte dipendente da 0 a 14 anni e da 65 anni in su) e quelle che di solito ne fanno parte (la parte produttiva da 15 a 64 anni)"
+        },
+        "fr": {
+          "name": "taux de dépendance",
+          "description": "rapport entre les classes d'âge qui ne font généralement pas partie de la population active (la partie dépendante de 0 à 14 ans et de 65 ans et plus) et celles qui en font généralement partie (la partie productive de 15 à 64 ans)"
+        },
+        "es": {
+          "name": "tasa de dependencia",
+          "description": "razón entre los grupos de edad que normalmente no forman parte de la población activa (la parte dependiente de 0 a 14 años y de 65 años o más) y los que normalmente forman parte de ella (la parte productiva de 15 a 64 años)"
+        },
+        "zh": {
+          "name": "抚养比",
+          "description": "通常不属于劳动力的人口（0至14岁和65岁及以上的被抚养部分）与通常属于劳动力的人口（15至64岁的生产性部分）之比"
+        },
+        "ar": {
+          "name": "نسبة الإعالة",
+          "description": "نسبة الفئات العمرية التي لا تكون عادة ضمن القوى العاملة (الجزء المعال من سن 0 إلى 14 سنة ومن 65 سنة فأكثر) إلى الفئات التي تكون عادة ضمن القوى العاملة (الجزء المنتج من سن 15 إلى 64 سنة)"
+        }
+      }
     },
     {
       "name": "sex ratio",
@@ -1392,7 +3538,33 @@
           "name": "Q1068155",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Geschlechterverhältnis",
+          "description": "Verhältnis von männlichen zu weiblichen Personen in einer Bevölkerung"
+        },
+        "it": {
+          "name": "rapporto tra i sessi",
+          "description": "rapporto tra maschi e femmine in una popolazione"
+        },
+        "fr": {
+          "name": "rapport de masculinité",
+          "description": "rapport entre le nombre d'hommes et celui de femmes dans une population"
+        },
+        "es": {
+          "name": "razón de sexos",
+          "description": "razón entre varones y mujeres en una población"
+        },
+        "zh": {
+          "name": "性别比",
+          "description": "人口中男性与女性的比例"
+        },
+        "ar": {
+          "name": "نسبة الجنسين",
+          "description": "نسبة الذكور إلى الإناث في مجموعة سكانية"
+        }
+      }
     },
     {
       "name": "social control",
@@ -1409,7 +3581,33 @@
           "name": "Q623971",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "soziale Kontrolle",
+          "description": "Konzept in den Disziplinen der Sozialwissenschaften und in der Politikwissenschaft"
+        },
+        "it": {
+          "name": "controllo sociale",
+          "description": "concetto nell'ambito delle discipline delle scienze sociali e della scienza politica"
+        },
+        "fr": {
+          "name": "contrôle social",
+          "description": "concept des disciplines des sciences sociales et de la science politique"
+        },
+        "es": {
+          "name": "control social",
+          "description": "concepto de las disciplinas de las ciencias sociales y de la ciencia política"
+        },
+        "zh": {
+          "name": "社会控制",
+          "description": "社会科学各学科以及政治学中的一个概念"
+        },
+        "ar": {
+          "name": "ضبط اجتماعي",
+          "description": "مفهوم في تخصصات العلوم الاجتماعية وفي العلوم السياسية"
+        }
+      }
     },
     {
       "name": "social stigma",
@@ -1426,7 +3624,33 @@
           "name": "Q1137326",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "soziales Stigma",
+          "description": "Form der Diskriminierung oder Missbilligung auf der Grundlage wahrnehmbarer sozialer Merkmale, die eine Person von anderen Mitgliedern einer Gesellschaft unterscheiden"
+        },
+        "it": {
+          "name": "stigma sociale",
+          "description": "tipo di discriminazione o disapprovazione basato su caratteristiche sociali percepibili che servono a distinguere una persona dagli altri membri di una società"
+        },
+        "fr": {
+          "name": "stigmatisation sociale",
+          "description": "type de discrimination ou de désapprobation fondé sur des caractéristiques sociales perceptibles qui servent à distinguer une personne des autres membres d'une société"
+        },
+        "es": {
+          "name": "estigma social",
+          "description": "tipo de discriminación o desaprobación basado en características sociales perceptibles que sirven para distinguir a una persona de los demás miembros de una sociedad"
+        },
+        "zh": {
+          "name": "社会污名",
+          "description": "基于可察觉的社会特征的一种歧视或不认可，这些特征使一个人有别于社会的其他成员"
+        },
+        "ar": {
+          "name": "وصمة اجتماعية",
+          "description": "نوع من التمييز أو الاستنكار يقوم على خصائص اجتماعية ملحوظة تميز الشخص عن غيره من أفراد المجتمع"
+        }
+      }
     },
     {
       "name": "social power",
@@ -1443,7 +3667,33 @@
           "name": "Q25107",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "soziale Macht",
+          "description": "Fähigkeit, das Verhalten anderer zu beeinflussen"
+        },
+        "it": {
+          "name": "potere sociale",
+          "description": "capacità di influenzare il comportamento degli altri"
+        },
+        "fr": {
+          "name": "pouvoir social",
+          "description": "capacité d'influencer le comportement des autres"
+        },
+        "es": {
+          "name": "poder social",
+          "description": "capacidad de influir en el comportamiento de los demás"
+        },
+        "zh": {
+          "name": "社会权力",
+          "description": "影响他人行为的能力"
+        },
+        "ar": {
+          "name": "سلطة اجتماعية",
+          "description": "القدرة على التأثير في سلوك الآخرين"
+        }
+      }
     },
     {
       "name": "social movement",
@@ -1460,7 +3710,33 @@
           "name": "Q49773",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "soziale Bewegung",
+          "description": "lose organisierte Bemühung einer großen Gruppe von Menschen, eine bestimmte Reihe von Zielen zu erreichen"
+        },
+        "it": {
+          "name": "movimento sociale",
+          "description": "sforzo poco organizzato di un ampio gruppo di persone per raggiungere un determinato insieme di obiettivi"
+        },
+        "fr": {
+          "name": "mouvement social",
+          "description": "effort peu organisé d'un grand groupe de personnes pour atteindre un ensemble d'objectifs particuliers"
+        },
+        "es": {
+          "name": "movimiento social",
+          "description": "esfuerzo poco organizado de un gran grupo de personas para alcanzar un conjunto determinado de objetivos"
+        },
+        "zh": {
+          "name": "社会运动",
+          "description": "一大群人为实现一组特定目标而进行的松散组织的努力"
+        },
+        "ar": {
+          "name": "حركة اجتماعية",
+          "description": "جهد منظم تنظيماً فضفاضاً تبذله مجموعة كبيرة من الناس لتحقيق مجموعة معينة من الأهداف"
+        }
+      }
     },
     {
       "name": "collective behavior",
@@ -1477,7 +3753,33 @@
           "name": "Q2548752",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "kollektives Verhalten",
+          "description": "soziale Prozesse und Ereignisse, die nicht die bestehende Sozialstruktur widerspiegeln, sondern auf „spontane“ Weise entstehen"
+        },
+        "it": {
+          "name": "comportamento collettivo",
+          "description": "processi ed eventi sociali che non riflettono la struttura sociale esistente, ma emergono in modo «spontaneo»"
+        },
+        "fr": {
+          "name": "comportement collectif",
+          "description": "processus et événements sociaux qui ne reflètent pas la structure sociale existante, mais qui émergent de manière « spontanée »"
+        },
+        "es": {
+          "name": "comportamiento colectivo",
+          "description": "procesos y acontecimientos sociales que no reflejan la estructura social existente, sino que surgen de manera «espontánea»"
+        },
+        "zh": {
+          "name": "集体行为",
+          "description": "不反映现存社会结构、而以“自发”方式出现的社会过程和事件"
+        },
+        "ar": {
+          "name": "سلوك جمعي",
+          "description": "عمليات وأحداث اجتماعية لا تعكس البنية الاجتماعية القائمة، بل تنشأ بطريقة «عفوية»"
+        }
+      }
     },
     {
       "name": "social class",
@@ -1494,7 +3796,33 @@
           "name": "Q187588",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "soziale Klasse",
+          "description": "Gruppe von Menschen, die auf der Grundlage sozioökonomischer Faktoren in eine Hierarchie eingeordnet werden"
+        },
+        "it": {
+          "name": "classe sociale",
+          "description": "gruppo di persone classificate in una gerarchia in base a fattori socioeconomici"
+        },
+        "fr": {
+          "name": "classe sociale",
+          "description": "groupe de personnes classées dans une hiérarchie selon des facteurs socio-économiques"
+        },
+        "es": {
+          "name": "clase social",
+          "description": "grupo de personas clasificadas en una jerarquía según factores socioeconómicos"
+        },
+        "zh": {
+          "name": "社会阶级",
+          "description": "依据社会经济因素在等级体系中被归类的一群人"
+        },
+        "ar": {
+          "name": "طبقة اجتماعية",
+          "description": "مجموعة من الناس مصنفة في تراتبية على أساس عوامل اجتماعية واقتصادية"
+        }
+      }
     },
     {
       "name": "social stratification",
@@ -1511,7 +3839,33 @@
           "name": "Q841628",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "soziale Schichtung",
+          "description": "Einteilung der Menschen einer Gesellschaft in hierarchische Gruppen auf der Grundlage sozioökonomischer Faktoren"
+        },
+        "it": {
+          "name": "stratificazione sociale",
+          "description": "classificazione delle persone di una società in gruppi gerarchici in base a fattori socioeconomici"
+        },
+        "fr": {
+          "name": "stratification sociale",
+          "description": "classement par une société de ses membres en groupes hiérarchiques selon des facteurs socio-économiques"
+        },
+        "es": {
+          "name": "estratificación social",
+          "description": "clasificación que hace una sociedad de sus miembros en grupos jerárquicos según factores socioeconómicos"
+        },
+        "zh": {
+          "name": "社会分层",
+          "description": "社会依据社会经济因素将其成员划分为等级群体"
+        },
+        "ar": {
+          "name": "تدرج اجتماعي",
+          "description": "تصنيف المجتمع لأفراده في مجموعات هرمية على أساس عوامل اجتماعية واقتصادية"
+        }
+      }
     },
     {
       "name": "social mobility",
@@ -1528,7 +3882,33 @@
           "name": "Q194417",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "soziale Mobilität",
+          "description": "Mobilität, um zwischen sozialen Klassen zu wechseln"
+        },
+        "it": {
+          "name": "mobilità sociale",
+          "description": "mobilità per spostarsi tra classi sociali"
+        },
+        "fr": {
+          "name": "mobilité sociale",
+          "description": "mobilité permettant de changer de classe sociale"
+        },
+        "es": {
+          "name": "movilidad social",
+          "description": "movilidad para cambiar de clase social"
+        },
+        "zh": {
+          "name": "社会流动",
+          "description": "在社会阶级之间移动的流动性"
+        },
+        "ar": {
+          "name": "حراك اجتماعي",
+          "description": "الحراك للانتقال بين الطبقات الاجتماعية"
+        }
+      }
     },
     {
       "name": "social inequality",
@@ -1545,7 +3925,33 @@
           "name": "Q5431887",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "soziale Ungleichheit",
+          "description": "ungleiche Verteilung der Ressourcen in einer Gesellschaft"
+        },
+        "it": {
+          "name": "disuguaglianza sociale",
+          "description": "distribuzione disuguale delle risorse in una società"
+        },
+        "fr": {
+          "name": "inégalité sociale",
+          "description": "répartition inégale des ressources dans une société"
+        },
+        "es": {
+          "name": "desigualdad social",
+          "description": "distribución desigual de los recursos en una sociedad"
+        },
+        "zh": {
+          "name": "社会不平等",
+          "description": "社会中资源的不均衡分配"
+        },
+        "ar": {
+          "name": "عدم المساواة الاجتماعية",
+          "description": "التوزيع غير المتكافئ للموارد في المجتمع"
+        }
+      }
     },
     {
       "name": "social capital",
@@ -1562,7 +3968,33 @@
           "name": "Q214693",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "soziales Kapital",
+          "description": "Konzept der Soziologie"
+        },
+        "it": {
+          "name": "capitale sociale (sociologia)",
+          "description": "concetto della sociologia"
+        },
+        "fr": {
+          "name": "capital social (sociologie)",
+          "description": "concept de la sociologie"
+        },
+        "es": {
+          "name": "capital social (sociología)",
+          "description": "concepto de la sociología"
+        },
+        "zh": {
+          "name": "社会资本",
+          "description": "社会学的概念"
+        },
+        "ar": {
+          "name": "رأس المال الاجتماعي",
+          "description": "مفهوم من مفاهيم علم الاجتماع"
+        }
+      }
     },
     {
       "name": "cultural capital",
@@ -1579,7 +4011,33 @@
           "name": "Q918002",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "kulturelles Kapital",
+          "description": "soziologisches Konzept"
+        },
+        "it": {
+          "name": "capitale culturale",
+          "description": "concetto sociologico"
+        },
+        "fr": {
+          "name": "capital culturel",
+          "description": "concept sociologique"
+        },
+        "es": {
+          "name": "capital cultural",
+          "description": "concepto sociológico"
+        },
+        "zh": {
+          "name": "文化资本",
+          "description": "社会学概念"
+        },
+        "ar": {
+          "name": "رأس المال الثقافي",
+          "description": "مفهوم في علم الاجتماع"
+        }
+      }
     },
     {
       "name": "religious denomination",
@@ -1596,7 +4054,33 @@
           "name": "Q13414953",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Konfession",
+          "description": "erkennbare religiöse Untergruppe mit einer gemeinsamen Struktur und Lehre"
+        },
+        "it": {
+          "name": "confessione religiosa",
+          "description": "sottogruppo religioso riconoscibile con una struttura e una dottrina comuni"
+        },
+        "fr": {
+          "name": "confession religieuse",
+          "description": "sous-groupe religieux identifiable doté d'une structure et d'une doctrine communes"
+        },
+        "es": {
+          "name": "confesión religiosa",
+          "description": "subgrupo religioso identificable con una estructura y una doctrina comunes"
+        },
+        "zh": {
+          "name": "宗教派别",
+          "description": "具有共同组织结构和教义的可识别的宗教分支群体"
+        },
+        "ar": {
+          "name": "مذهب ديني",
+          "description": "مجموعة دينية فرعية يمكن تمييزها ذات بنية وعقيدة مشتركتين"
+        }
+      }
     },
     {
       "name": "social structure",
@@ -1613,7 +4097,33 @@
           "name": "Q211606",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Sozialstruktur",
+          "description": "Gesamtheit der geregelten sozialen Arrangements in einer Gesellschaft"
+        },
+        "it": {
+          "name": "struttura sociale",
+          "description": "insieme degli assetti sociali regolari in una società"
+        },
+        "fr": {
+          "name": "structure sociale",
+          "description": "ensemble des arrangements sociaux structurés selon des modèles dans une société"
+        },
+        "es": {
+          "name": "estructura social",
+          "description": "conjunto de disposiciones sociales pautadas en una sociedad"
+        },
+        "zh": {
+          "name": "社会结构",
+          "description": "社会中具有固定模式的社会安排的总和"
+        },
+        "ar": {
+          "name": "بنية اجتماعية",
+          "description": "مجموع الترتيبات الاجتماعية المنتظمة في المجتمع"
+        }
+      }
     },
     {
       "name": "social institution",
@@ -1630,7 +4140,33 @@
           "name": "Q178706",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "soziale Institution",
+          "description": "Struktur oder Mechanismus der sozialen Ordnung und Kooperation, der das Verhalten einer Gruppe von Individuen innerhalb einer bestimmten Gemeinschaft regelt"
+        },
+        "it": {
+          "name": "istituzione sociale",
+          "description": "struttura o meccanismo di ordine sociale e di cooperazione che regola il comportamento di un insieme di individui all'interno di una determinata comunità"
+        },
+        "fr": {
+          "name": "institution sociale",
+          "description": "structure ou mécanisme d'ordre social et de coopération qui régit le comportement d'un ensemble d'individus au sein d'une communauté donnée"
+        },
+        "es": {
+          "name": "institución social",
+          "description": "estructura o mecanismo de orden social y cooperación que rige el comportamiento de un conjunto de individuos dentro de una comunidad determinada"
+        },
+        "zh": {
+          "name": "社会制度",
+          "description": "在特定社群中规范一群个人行为的社会秩序与合作的结构或机制"
+        },
+        "ar": {
+          "name": "مؤسسة اجتماعية",
+          "description": "بنية أو آلية للنظام الاجتماعي والتعاون تحكم سلوك مجموعة من الأفراد داخل مجتمع محلي معين"
+        }
+      }
     },
     {
       "name": "social fact",
@@ -1647,7 +4183,33 @@
           "name": "Q972877",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "sozialer Tatbestand",
+          "description": "eine von Émile Durkheim definierte Kategorie von Tatsachen, die aus den Arten des Handelns, Denkens und Fühlens bestehen, die außerhalb des Individuums liegen und mit einer zwingenden Macht über es ausgestattet sind"
+        },
+        "it": {
+          "name": "fatto sociale",
+          "description": "una categoria di fatti, definita da Émile Durkheim, costituita dai modi di agire, di pensare e di sentire esterni all'individuo e dotati di un potere coercitivo su di esso"
+        },
+        "fr": {
+          "name": "fait social",
+          "description": "une catégorie de faits, définie par Émile Durkheim, qui consiste en des manières d'agir, de penser et de sentir extérieures à l'individu et dotées d'un pouvoir de coercition sur lui"
+        },
+        "es": {
+          "name": "hecho social",
+          "description": "una categoría de hechos, definida por Émile Durkheim, que consiste en las formas de actuar, pensar y sentir externas al individuo y dotadas de un poder coercitivo sobre él"
+        },
+        "zh": {
+          "name": "社会事实",
+          "description": "由埃米尔·涂尔干定义的一类事实，由外在于个人并对个人具有强制力的行为、思维和感觉方式构成"
+        },
+        "ar": {
+          "name": "واقعة اجتماعية",
+          "description": "فئة من الوقائع حددها إميل دوركايم، تتألف من طرق الفعل والتفكير والشعور الخارجة عن الفرد والمزودة بقوة قسرية عليه"
+        }
+      }
     },
     {
       "description": "separation of tasks in any system (particularly the society) so that participants may specialize",
@@ -1663,7 +4225,27 @@
           "name": "Q207449",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "description": "Aufteilung der Aufgaben in einem beliebigen System (insbesondere in der Gesellschaft), damit sich die Beteiligten spezialisieren können"
+        },
+        "it": {
+          "description": "suddivisione dei compiti in un sistema qualsiasi (in particolare nella società) affinché i partecipanti possano specializzarsi"
+        },
+        "fr": {
+          "description": "répartition des tâches dans un système quelconque (en particulier la société) afin que les participants puissent se spécialiser"
+        },
+        "es": {
+          "description": "separación de las tareas en cualquier sistema (en particular en la sociedad) para que los participantes puedan especializarse"
+        },
+        "zh": {
+          "description": "在任何系统（尤其是社会）中对任务进行划分，使参与者能够专业化"
+        },
+        "ar": {
+          "description": "تقسيم المهام في أي نظام (ولا سيما المجتمع) بحيث يتمكن المشاركون من التخصص"
+        }
+      }
     },
     {
       "name": "symbolic interactionism",
@@ -1680,7 +4262,33 @@
           "name": "Q1163216",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "symbolischer Interaktionismus",
+          "description": "eine soziologische Theorie, die sich auf die kulturellen Symbole konzentriert, die in zwischenmenschlichen Interaktionen ausgetauscht werden"
+        },
+        "it": {
+          "name": "interazionismo simbolico",
+          "description": "una teoria sociologica incentrata sui simboli culturali scambiati durante le interazioni interpersonali"
+        },
+        "fr": {
+          "name": "interactionnisme symbolique",
+          "description": "une théorie sociologique centrée sur les symboles culturels échangés lors des interactions interpersonnelles"
+        },
+        "es": {
+          "name": "interaccionismo simbólico",
+          "description": "una teoría sociológica centrada en los símbolos culturales que se intercambian en las interacciones interpersonales"
+        },
+        "zh": {
+          "name": "符号互动论",
+          "description": "一种社会学理论，关注人际互动中交换的文化符号"
+        },
+        "ar": {
+          "name": "تفاعلية رمزية",
+          "description": "نظرية اجتماعية تركز على الرموز الثقافية المتبادلة في أثناء التفاعلات بين الأشخاص"
+        }
+      }
     },
     {
       "name": "structural functionalism",
@@ -1697,7 +4305,33 @@
           "name": "Q831725",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Strukturfunktionalismus",
+          "description": "eine soziologische Theorie, nach der die Stabilität der Gesellschaft durch funktionale Institutionen und Individuen mit einer bestimmten Rolle bestimmt wird"
+        },
+        "it": {
+          "name": "struttural-funzionalismo",
+          "description": "una teoria sociologica secondo cui la stabilità della società è determinata da istituzioni funzionali e da individui con un ruolo specifico"
+        },
+        "fr": {
+          "name": "fonctionnalisme structurel",
+          "description": "une théorie sociologique selon laquelle la stabilité de la société est déterminée par des institutions fonctionnelles et des individus ayant un rôle spécifique"
+        },
+        "es": {
+          "name": "funcionalismo estructural",
+          "description": "una teoría sociológica según la cual la estabilidad de la sociedad está determinada por instituciones funcionales y por individuos con un rol específico"
+        },
+        "zh": {
+          "name": "结构功能主义",
+          "description": "一种社会学理论，认为社会的稳定取决于功能性的制度和承担特定角色的个人"
+        },
+        "ar": {
+          "name": "وظيفية بنيوية",
+          "description": "نظرية اجتماعية ترى أن استقرار المجتمع تحدده مؤسسات وظيفية وأفراد لكل منهم دور محدد"
+        }
+      }
     },
     {
       "name": "conflict theory",
@@ -1714,7 +4348,33 @@
           "name": "Q1412640",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Konflikttheorie",
+          "description": "Ansätze in Soziologie und Sozialpsychologie, die eine materialistische Geschichtsdeutung, eine dialektische Analysemethode, eine kritische Haltung gegenüber den bestehenden gesellschaftlichen Verhältnissen und ein politisches Programm der Revolution oder zumindest der Reform betonen"
+        },
+        "it": {
+          "name": "teoria del conflitto",
+          "description": "prospettive della sociologia e della psicologia sociale che sottolineano un'interpretazione materialistica della storia, un metodo di analisi dialettico, un atteggiamento critico verso gli assetti sociali esistenti e un programma politico di rivoluzione o almeno di riforma"
+        },
+        "fr": {
+          "name": "théorie du conflit",
+          "description": "approches de la sociologie et de la psychologie sociale qui mettent l'accent sur une interprétation matérialiste de l'histoire, une méthode d'analyse dialectique, une position critique envers les structures sociales existantes et un programme politique de révolution ou, du moins, de réforme"
+        },
+        "es": {
+          "name": "teoría del conflicto",
+          "description": "perspectivas de la sociología y la psicología social que destacan una interpretación materialista de la historia, un método de análisis dialéctico, una postura crítica frente a los ordenamientos sociales existentes y un programa político de revolución o, al menos, de reforma"
+        },
+        "zh": {
+          "name": "冲突理论",
+          "description": "社会学和社会心理学中的一类观点，强调对历史的唯物主义解释、辩证的分析方法、对现存社会安排的批判立场，以及革命或至少改革的政治纲领"
+        },
+        "ar": {
+          "name": "نظرية الصراع",
+          "description": "منظورات في علم الاجتماع وعلم النفس الاجتماعي تؤكد على التفسير المادي للتاريخ، والمنهج الجدلي في التحليل، والموقف النقدي من الترتيبات الاجتماعية القائمة، وبرنامج سياسي للثورة أو على الأقل للإصلاح"
+        }
+      }
     },
     {
       "name": "collective consciousness",
@@ -1731,7 +4391,33 @@
           "name": "Q430880",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kollektivbewusstsein",
+          "description": "gemeinsame Überzeugungen und Vorstellungen in einer Gesellschaft"
+        },
+        "it": {
+          "name": "coscienza collettiva",
+          "description": "convinzioni e idee condivise nella società"
+        },
+        "fr": {
+          "name": "conscience collective",
+          "description": "croyances et idées partagées dans la société"
+        },
+        "es": {
+          "name": "conciencia colectiva",
+          "description": "creencias e ideas compartidas en la sociedad"
+        },
+        "zh": {
+          "name": "集体意识",
+          "description": "社会中共有的信念和观念"
+        },
+        "ar": {
+          "name": "وعي جمعي",
+          "description": "المعتقدات والأفكار المشتركة في المجتمع"
+        }
+      }
     },
     {
       "name": "social change",
@@ -1748,7 +4434,33 @@
           "name": "Q1510761",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "sozialer Wandel",
+          "description": "jede bedeutende Veränderung der gesellschaftlichen Ordnung"
+        },
+        "it": {
+          "name": "cambiamento sociale",
+          "description": "qualsiasi alterazione significativa dell'ordine sociale"
+        },
+        "fr": {
+          "name": "changement social",
+          "description": "toute modification importante de l'ordre social"
+        },
+        "es": {
+          "name": "cambio social",
+          "description": "cualquier alteración significativa del orden social"
+        },
+        "zh": {
+          "name": "社会变迁",
+          "description": "社会秩序的任何重大改变"
+        },
+        "ar": {
+          "name": "تغير اجتماعي",
+          "description": "أي تبدل مهم في النظام الاجتماعي"
+        }
+      }
     },
     {
       "name": "social network",
@@ -1765,7 +4477,33 @@
           "name": "Q2715623",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "soziales Netzwerk",
+          "description": "theoretisches Konzept der Soziologie"
+        },
+        "it": {
+          "name": "rete sociale",
+          "description": "concetto teorico della sociologia"
+        },
+        "fr": {
+          "name": "réseau social",
+          "description": "concept théorique de la sociologie"
+        },
+        "es": {
+          "name": "red social",
+          "description": "concepto teórico de la sociología"
+        },
+        "zh": {
+          "name": "社会网络",
+          "description": "社会学中的理论概念"
+        },
+        "ar": {
+          "name": "شبكة اجتماعية",
+          "description": "مفهوم نظري في علم الاجتماع"
+        }
+      }
     },
     {
       "name": "cultural relativism",
@@ -1782,7 +4520,33 @@
           "name": "Q741550",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kulturrelativismus",
+          "description": "Prinzip, dass Kulturen nach ihren eigenen Maßstäben und nicht nach universellen oder fremden Maßstäben verstanden und bewertet werden sollten"
+        },
+        "it": {
+          "name": "relativismo culturale",
+          "description": "principio secondo cui le culture dovrebbero essere comprese e valutate nei loro stessi termini e non secondo criteri universali o esterni"
+        },
+        "fr": {
+          "name": "relativisme culturel",
+          "description": "principe selon lequel les cultures doivent être comprises et évaluées selon leurs propres termes et non selon des critères universels ou extérieurs"
+        },
+        "es": {
+          "name": "relativismo cultural",
+          "description": "principio según el cual las culturas deben entenderse y evaluarse en sus propios términos y no según criterios universales o ajenos"
+        },
+        "zh": {
+          "name": "文化相对主义",
+          "description": "认为应按各文化自身的标准而非普遍或外来的标准来理解和评价文化的原则"
+        },
+        "ar": {
+          "name": "نسبوية ثقافية",
+          "description": "مبدأ يرى أن الثقافات ينبغي أن تفهم وتقيم وفق معاييرها الخاصة لا وفق معايير عالمية أو خارجية"
+        }
+      }
     },
     {
       "name": "social norm",
@@ -1799,7 +4563,33 @@
           "name": "Q205665",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "soziale Norm",
+          "description": "informelles Verständnis von akzeptablem Verhalten"
+        },
+        "it": {
+          "name": "norma sociale",
+          "description": "intesa informale su ciò che è una condotta accettabile"
+        },
+        "fr": {
+          "name": "norme sociale",
+          "description": "compréhension informelle de ce qu'est une conduite acceptable"
+        },
+        "es": {
+          "name": "norma social",
+          "description": "entendimiento informal de lo que es una conducta aceptable"
+        },
+        "zh": {
+          "name": "社会规范",
+          "description": "对可接受行为的非正式共识"
+        },
+        "ar": {
+          "name": "معيار اجتماعي",
+          "description": "فهم غير رسمي للسلوك المقبول"
+        }
+      }
     },
     {
       "name": "social identity",
@@ -1816,7 +4606,33 @@
           "name": "Q844569",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "soziale Identität",
+          "description": "Eigenschaften, Überzeugungen, Persönlichkeit, Aussehen und/oder Ausdrucksformen, die eine Person oder Gruppe auszeichnen"
+        },
+        "it": {
+          "name": "identità sociale",
+          "description": "qualità, convinzioni, personalità, aspetto e/o espressioni che distinguono una persona o un gruppo"
+        },
+        "fr": {
+          "name": "identité sociale",
+          "description": "qualités, croyances, personnalité, apparence et/ou expressions qui distinguent une personne ou un groupe"
+        },
+        "es": {
+          "name": "identidad social",
+          "description": "cualidades, creencias, personalidad, aspecto y/o expresiones que distinguen a una persona o a un grupo"
+        },
+        "zh": {
+          "name": "社会认同",
+          "description": "使个人或群体与众不同的品质、信念、个性、外貌和/或表达方式"
+        },
+        "ar": {
+          "name": "هوية اجتماعية",
+          "description": "الصفات والمعتقدات والشخصية والمظهر و/أو أشكال التعبير التي تميز شخصاً أو جماعة"
+        }
+      }
     },
     {
       "name": "reference group",
@@ -1833,7 +4649,33 @@
           "name": "Q2984552",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Bezugsgruppe",
+          "description": "eine Gruppe, mit der ein Individuum oder eine andere Gruppe verglichen wird"
+        },
+        "it": {
+          "name": "gruppo di riferimento",
+          "description": "un gruppo con cui viene confrontato un individuo o un altro gruppo"
+        },
+        "fr": {
+          "name": "groupe de référence",
+          "description": "un groupe auquel un individu ou un autre groupe est comparé"
+        },
+        "es": {
+          "name": "grupo de referencia",
+          "description": "un grupo con el que se compara a un individuo o a otro grupo"
+        },
+        "zh": {
+          "name": "参照群体",
+          "description": "个人或其他群体与之进行比较的群体"
+        },
+        "ar": {
+          "name": "جماعة مرجعية",
+          "description": "جماعة يقارن بها فرد أو جماعة أخرى"
+        }
+      }
     },
     {
       "name": "role conflict",
@@ -1850,7 +4692,33 @@
           "name": "Q943496",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Rollenkonflikt",
+          "description": "fehlende Vereinbarkeit zwischen verschiedenen Erwartungen an eine Tätigkeit oder Position"
+        },
+        "it": {
+          "name": "conflitto di ruolo",
+          "description": "mancanza di compatibilità tra le diverse aspettative legate a un lavoro o a una posizione"
+        },
+        "fr": {
+          "name": "conflit de rôle",
+          "description": "incompatibilité entre les différentes attentes liées à un emploi ou à une position"
+        },
+        "es": {
+          "name": "conflicto de rol",
+          "description": "falta de compatibilidad entre las distintas expectativas de un trabajo o de una posición"
+        },
+        "zh": {
+          "name": "角色冲突",
+          "description": "对一份工作或一个职位的不同期望之间缺乏相容性"
+        },
+        "ar": {
+          "name": "صراع الأدوار",
+          "description": "عدم التوافق بين التوقعات المختلفة من وظيفة أو منصب"
+        }
+      }
     },
     {
       "name": "social status",
@@ -1867,7 +4735,33 @@
           "name": "Q189970",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "sozialer Status",
+          "description": "Position innerhalb der Sozialstruktur"
+        },
+        "it": {
+          "name": "status sociale",
+          "description": "posizione all'interno della struttura sociale"
+        },
+        "fr": {
+          "name": "statut social",
+          "description": "position au sein de la structure sociale"
+        },
+        "es": {
+          "name": "estatus social",
+          "description": "posición dentro de la estructura social"
+        },
+        "zh": {
+          "name": "社会地位",
+          "description": "在社会结构中的位置"
+        },
+        "ar": {
+          "name": "مكانة اجتماعية",
+          "description": "الموقع داخل البنية الاجتماعية"
+        }
+      }
     },
     {
       "name": "ascribed status",
@@ -1884,7 +4778,33 @@
           "name": "Q1074223",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "zugeschriebener Status",
+          "description": "sozialer Status, der auf unveränderlichen Merkmalen beruht"
+        },
+        "it": {
+          "name": "status ascritto",
+          "description": "status sociale basato su caratteristiche immutabili"
+        },
+        "fr": {
+          "name": "statut assigné",
+          "description": "statut social fondé sur des caractéristiques immuables"
+        },
+        "es": {
+          "name": "estatus adscrito",
+          "description": "estatus social basado en características inmutables"
+        },
+        "zh": {
+          "name": "先赋地位",
+          "description": "基于不可改变的特征的社会地位"
+        },
+        "ar": {
+          "name": "مكانة موروثة",
+          "description": "مكانة اجتماعية تقوم على خصائص لا تتغير"
+        }
+      }
     },
     {
       "name": "achieved status",
@@ -1901,7 +4821,33 @@
           "name": "Q2461535",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "erworbener Status",
+          "description": "durch Handlungen erlangte soziale Position"
+        },
+        "it": {
+          "name": "status acquisito",
+          "description": "posizione sociale ottenuta attraverso le proprie azioni"
+        },
+        "fr": {
+          "name": "statut acquis",
+          "description": "position sociale obtenue par ses actions"
+        },
+        "es": {
+          "name": "estatus adquirido",
+          "description": "posición social alcanzada mediante las propias acciones"
+        },
+        "zh": {
+          "name": "自致地位",
+          "description": "通过自身行动获得的社会地位"
+        },
+        "ar": {
+          "name": "مكانة مكتسبة",
+          "description": "مكانة اجتماعية تتحقق بالأفعال"
+        }
+      }
     },
     {
       "name": "social group",
@@ -1918,7 +4864,33 @@
           "name": "Q874405",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "soziale Gruppe",
+          "description": "zwei oder mehr Menschen, die miteinander interagieren"
+        },
+        "it": {
+          "name": "gruppo sociale",
+          "description": "due o più persone che interagiscono tra loro"
+        },
+        "fr": {
+          "name": "groupe social",
+          "description": "deux êtres humains ou plus qui interagissent entre eux"
+        },
+        "es": {
+          "name": "grupo social",
+          "description": "dos o más personas que interactúan entre sí"
+        },
+        "zh": {
+          "name": "社会群体",
+          "description": "彼此互动的两个或两个以上的人"
+        },
+        "ar": {
+          "name": "جماعة اجتماعية",
+          "description": "شخصان أو أكثر يتفاعلون بعضهم مع بعض"
+        }
+      }
     },
     {
       "name": "social cohesion",
@@ -1935,7 +4907,33 @@
           "name": "Q553270",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "sozialer Zusammenhalt",
+          "description": "Verbundenheit zwischen den Mitgliedern einer Gruppe"
+        },
+        "it": {
+          "name": "coesione sociale",
+          "description": "legame tra i membri di un gruppo"
+        },
+        "fr": {
+          "name": "cohésion sociale",
+          "description": "lien entre les membres d'un groupe"
+        },
+        "es": {
+          "name": "cohesión social",
+          "description": "vínculo entre los miembros de un grupo"
+        },
+        "zh": {
+          "name": "社会凝聚力",
+          "description": "群体成员之间的联结"
+        },
+        "ar": {
+          "name": "تماسك اجتماعي",
+          "description": "الترابط بين أعضاء جماعة ما"
+        }
+      }
     },
     {
       "name": "social integration",
@@ -1952,7 +4950,33 @@
           "name": "Q370735",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "soziale Integration",
+          "description": "soziale Eingliederung von Fremdgruppen"
+        },
+        "it": {
+          "name": "integrazione sociale",
+          "description": "inclusione sociale degli esogruppi"
+        },
+        "fr": {
+          "name": "intégration sociale",
+          "description": "incorporation sociale des exogroupes"
+        },
+        "es": {
+          "name": "integración social",
+          "description": "incorporación social de los exogrupos"
+        },
+        "zh": {
+          "name": "社会融合",
+          "description": "外群体在社会中的融入"
+        },
+        "ar": {
+          "name": "إدماج اجتماعي",
+          "description": "الإدماج الاجتماعي للجماعات الخارجية"
+        }
+      }
     },
     {
       "name": "gender role",
@@ -1969,7 +4993,33 @@
           "name": "Q2672163",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Geschlechterrolle",
+          "description": "soziale Rolle, die eine Reihe von Verhaltensweisen und Einstellungen umfasst, die für Menschen aufgrund ihres tatsächlichen oder wahrgenommenen Geschlechts oder ihrer Sexualität allgemein als akzeptabel, angemessen oder wünschenswert gelten"
+        },
+        "it": {
+          "name": "ruolo di genere",
+          "description": "ruolo sociale che comprende una serie di comportamenti e atteggiamenti generalmente considerati accettabili, appropriati o desiderabili per le persone in base al loro sesso o alla loro sessualità, effettivi o percepiti"
+        },
+        "fr": {
+          "name": "rôle de genre",
+          "description": "rôle social englobant un ensemble de comportements et d'attitudes généralement jugés acceptables, appropriés ou souhaitables pour les personnes en fonction de leur sexe ou de leur sexualité, réels ou perçus"
+        },
+        "es": {
+          "name": "rol de género",
+          "description": "rol social que abarca una serie de comportamientos y actitudes que en general se consideran aceptables, apropiados o deseables para las personas según su sexo o su sexualidad, reales o percibidos"
+        },
+        "zh": {
+          "name": "性别角色",
+          "description": "一种社会角色，包括一系列根据人们实际的或被认知的性别或性取向而被普遍认为可接受、适当或理想的行为和态度"
+        },
+        "ar": {
+          "name": "دور النوع الاجتماعي",
+          "description": "دور اجتماعي يشمل مجموعة من السلوكيات والمواقف التي تعد عموماً مقبولة أو مناسبة أو مرغوبة للأشخاص بحسب جنسهم أو ميولهم الجنسية الفعلية أو المتصورة"
+        }
+      }
     },
     {
       "name": "minority group",
@@ -1986,7 +5036,33 @@
           "name": "Q30103",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Minderheit",
+          "description": "Gruppe von Menschen, die nach Praktiken, Rasse, Religion, Ethnizität oder anderen Merkmalen zahlenmäßig kleiner ist als die Hauptgruppen dieser Einteilungen"
+        },
+        "it": {
+          "name": "minoranza",
+          "description": "gruppo di persone che, per pratiche, razza, religione, etnia o altre caratteristiche, è numericamente inferiore ai gruppi principali di tali classificazioni"
+        },
+        "fr": {
+          "name": "groupe minoritaire",
+          "description": "groupe de personnes qui, selon les pratiques, la race, la religion, l'ethnicité ou d'autres caractéristiques, sont moins nombreuses que les principaux groupes de ces classifications"
+        },
+        "es": {
+          "name": "grupo minoritario",
+          "description": "grupo de personas que, por sus prácticas, raza, religión, etnicidad u otras características, son menos numerosas que los grupos principales de esas clasificaciones"
+        },
+        "zh": {
+          "name": "少数群体",
+          "description": "在习俗、种族、宗教、族群或其他特征方面人数少于这些分类中主要群体的一群人"
+        },
+        "ar": {
+          "name": "أقلية",
+          "description": "مجموعة من الناس يقل عددها، من حيث الممارسات أو العرق أو الدين أو الإثنية أو غيرها من الخصائص، عن المجموعات الرئيسية في تلك التصنيفات"
+        }
+      }
     },
     {
       "name": "nuclear family",
@@ -2003,7 +5079,33 @@
           "name": "Q720069",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kernfamilie",
+          "description": "Familiengruppe aus den Eltern und ihren Kindern (einem oder mehreren)"
+        },
+        "it": {
+          "name": "famiglia nucleare",
+          "description": "gruppo familiare composto dai genitori e dai loro figli (uno o più)"
+        },
+        "fr": {
+          "name": "famille nucléaire",
+          "description": "groupe familial composé des parents et de leurs enfants (un ou plusieurs)"
+        },
+        "es": {
+          "name": "familia nuclear",
+          "description": "grupo familiar formado por los padres y sus hijos (uno o más)"
+        },
+        "zh": {
+          "name": "核心家庭",
+          "description": "由父母及其子女（一个或多个）组成的家庭群体"
+        },
+        "ar": {
+          "name": "أسرة نووية",
+          "description": "مجموعة أسرية تتكون من الوالدين وأطفالهما (طفل واحد أو أكثر)"
+        }
+      }
     },
     {
       "name": "extended family",
@@ -2020,7 +5122,33 @@
           "name": "Q721790",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Großfamilie",
+          "description": "eine Mehrgenerationenfamilie ist eine traditionelle Familienstruktur, in der mehrere Generationen wie Großeltern, Eltern und Kinder unter einem Dach zusammenleben"
+        },
+        "it": {
+          "name": "famiglia estesa",
+          "description": "una famiglia congiunta è una struttura familiare tradizionale in cui più generazioni, come nonni, genitori e figli, vivono insieme sotto lo stesso tetto"
+        },
+        "fr": {
+          "name": "famille élargie",
+          "description": "une famille conjointe est une structure familiale traditionnelle dans laquelle plusieurs générations, comme les grands-parents, les parents et les enfants, vivent ensemble sous un même toit"
+        },
+        "es": {
+          "name": "familia extensa",
+          "description": "una familia conjunta es una estructura familiar tradicional en la que varias generaciones, como abuelos, padres e hijos, viven juntas bajo un mismo techo"
+        },
+        "zh": {
+          "name": "扩展家庭",
+          "description": "联合家庭是一种传统的家庭结构，祖父母、父母和子女等多代人同住一个屋檐下"
+        },
+        "ar": {
+          "name": "أسرة ممتدة",
+          "description": "الأسرة المشتركة بنية أسرية تقليدية تعيش فيها أجيال متعددة، كالأجداد والآباء والأبناء، معاً تحت سقف واحد"
+        }
+      }
     },
     {
       "name": "doubling time",
@@ -2032,80 +5160,362 @@
       "description": "the number of live births in a population during a given period",
       "from": "number",
       "verb": "of",
-      "to": "births"
+      "to": "births",
+      "translations": {
+        "de": {
+          "description": "die Zahl der Lebendgeburten in einer Bevölkerung in einem bestimmten Zeitraum"
+        },
+        "it": {
+          "description": "il numero di nati vivi in una popolazione in un determinato periodo"
+        },
+        "fr": {
+          "description": "le nombre de naissances vivantes dans une population au cours d'une période donnée"
+        },
+        "es": {
+          "description": "el número de nacidos vivos en una población durante un período determinado"
+        },
+        "zh": {
+          "description": "一定时期内某一人口中的活产数"
+        },
+        "ar": {
+          "description": "عدد المواليد الأحياء في مجموعة سكانية خلال فترة معينة"
+        }
+      }
     },
     {
       "description": "the number of deaths in a population during a given period",
       "from": "number",
       "verb": "of",
-      "to": "deaths"
+      "to": "deaths",
+      "translations": {
+        "de": {
+          "description": "die Zahl der Sterbefälle in einer Bevölkerung in einem bestimmten Zeitraum"
+        },
+        "it": {
+          "description": "il numero di decessi in una popolazione in un determinato periodo"
+        },
+        "fr": {
+          "description": "le nombre de décès dans une population au cours d'une période donnée"
+        },
+        "es": {
+          "description": "el número de defunciones en una población durante un período determinado"
+        },
+        "zh": {
+          "description": "一定时期内某一人口中的死亡人数"
+        },
+        "ar": {
+          "description": "عدد الوفيات في مجموعة سكانية خلال فترة معينة"
+        }
+      }
     },
     {
       "description": "the number of people moving into an area during a given period",
       "from": "number",
       "verb": "of",
-      "to": "immigrants"
+      "to": "immigrants",
+      "translations": {
+        "de": {
+          "description": "die Zahl der Personen, die in einem bestimmten Zeitraum in ein Gebiet zuziehen"
+        },
+        "it": {
+          "description": "il numero di persone che si trasferiscono in un territorio in un determinato periodo"
+        },
+        "fr": {
+          "description": "le nombre de personnes qui s'installent dans un territoire au cours d'une période donnée"
+        },
+        "es": {
+          "description": "el número de personas que se trasladan a una zona durante un período determinado"
+        },
+        "zh": {
+          "description": "一定时期内迁入某一地区的人数"
+        },
+        "ar": {
+          "description": "عدد الأشخاص الذين ينتقلون إلى منطقة ما خلال فترة معينة"
+        }
+      }
     },
     {
       "description": "the number of people leaving an area during a given period",
       "from": "number",
       "verb": "of",
-      "to": "emigrants"
+      "to": "emigrants",
+      "translations": {
+        "de": {
+          "description": "die Zahl der Personen, die ein Gebiet in einem bestimmten Zeitraum verlassen"
+        },
+        "it": {
+          "description": "il numero di persone che lasciano un territorio in un determinato periodo"
+        },
+        "fr": {
+          "description": "le nombre de personnes qui quittent un territoire au cours d'une période donnée"
+        },
+        "es": {
+          "description": "el número de personas que abandonan una zona durante un período determinado"
+        },
+        "zh": {
+          "description": "一定时期内离开某一地区的人数"
+        },
+        "ar": {
+          "description": "عدد الأشخاص الذين يغادرون منطقة ما خلال فترة معينة"
+        }
+      }
     },
     {
       "name": "infant deaths",
       "description": "the number of deaths of children under one year of age during a given period",
       "from": "deaths",
       "verb": "kind of",
-      "to": "infant"
+      "to": "infant",
+      "translations": {
+        "de": {
+          "name": "Säuglingssterbefälle",
+          "description": "die Zahl der Sterbefälle von Kindern unter einem Jahr in einem bestimmten Zeitraum"
+        },
+        "it": {
+          "name": "decessi infantili",
+          "description": "il numero di decessi di bambini di età inferiore a un anno in un determinato periodo"
+        },
+        "fr": {
+          "name": "décès infantiles",
+          "description": "le nombre de décès d'enfants de moins d'un an au cours d'une période donnée"
+        },
+        "es": {
+          "name": "defunciones infantiles",
+          "description": "el número de defunciones de niños menores de un año durante un período determinado"
+        },
+        "zh": {
+          "name": "婴儿死亡数",
+          "description": "一定时期内未满一岁儿童的死亡人数"
+        },
+        "ar": {
+          "name": "وفيات الرضع",
+          "description": "عدد وفيات الأطفال دون سن السنة خلال فترة معينة"
+        }
+      }
     },
     {
       "name": "live births",
       "description": "the number of children born alive during a given period",
       "from": "births",
       "verb": "kind of",
-      "to": "live"
+      "to": "live",
+      "translations": {
+        "de": {
+          "name": "Lebendgeburten",
+          "description": "die Zahl der lebend geborenen Kinder in einem bestimmten Zeitraum"
+        },
+        "it": {
+          "name": "nati vivi",
+          "description": "il numero di bambini nati vivi in un determinato periodo"
+        },
+        "fr": {
+          "name": "naissances vivantes",
+          "description": "le nombre d'enfants nés vivants au cours d'une période donnée"
+        },
+        "es": {
+          "name": "nacidos vivos",
+          "description": "el número de niños nacidos vivos durante un período determinado"
+        },
+        "zh": {
+          "name": "活产数",
+          "description": "一定时期内活产婴儿的数量"
+        },
+        "ar": {
+          "name": "المواليد الأحياء",
+          "description": "عدد الأطفال المولودين أحياء خلال فترة معينة"
+        }
+      }
     },
     {
       "name": "dependent population",
       "description": "the part of a population that is younger than the working age or older than it",
       "from": "population",
       "verb": "kind of",
-      "to": "dependent"
+      "to": "dependent",
+      "translations": {
+        "de": {
+          "name": "abhängige Bevölkerung",
+          "description": "der Teil einer Bevölkerung, der jünger oder älter als das erwerbsfähige Alter ist"
+        },
+        "it": {
+          "name": "popolazione dipendente",
+          "description": "la parte di una popolazione più giovane o più anziana dell'età lavorativa"
+        },
+        "fr": {
+          "name": "population dépendante",
+          "description": "la partie d'une population qui est plus jeune ou plus âgée que l'âge de travailler"
+        },
+        "es": {
+          "name": "población dependiente",
+          "description": "la parte de una población más joven o mayor que la edad de trabajar"
+        },
+        "zh": {
+          "name": "被抚养人口",
+          "description": "人口中低于或高于劳动年龄的部分"
+        },
+        "ar": {
+          "name": "السكان المعالون",
+          "description": "الجزء من السكان الأصغر أو الأكبر من سن العمل"
+        }
+      }
     },
     {
       "name": "working-age",
       "from": "age",
       "verb": "kind of",
-      "to": "working"
+      "to": "working",
+      "translations": {
+        "de": {
+          "name": "erwerbsfähiges Alter"
+        },
+        "it": {
+          "name": "età lavorativa"
+        },
+        "fr": {
+          "name": "âge de travailler"
+        },
+        "es": {
+          "name": "edad de trabajar"
+        },
+        "zh": {
+          "name": "劳动年龄"
+        },
+        "ar": {
+          "name": "سن العمل"
+        }
+      }
     },
     {
       "name": "working-age population",
       "description": "the part of a population that is of working age, typically 15 to 64 years",
       "from": "population",
       "verb": "kind of",
-      "to": "working-age"
+      "to": "working-age",
+      "translations": {
+        "de": {
+          "name": "Bevölkerung im erwerbsfähigen Alter",
+          "description": "der Teil einer Bevölkerung im erwerbsfähigen Alter, typischerweise 15 bis 64 Jahre"
+        },
+        "it": {
+          "name": "popolazione in età lavorativa",
+          "description": "la parte di una popolazione in età lavorativa, di solito da 15 a 64 anni"
+        },
+        "fr": {
+          "name": "population en âge de travailler",
+          "description": "la partie d'une population qui est en âge de travailler, généralement de 15 à 64 ans"
+        },
+        "es": {
+          "name": "población en edad de trabajar",
+          "description": "la parte de una población que está en edad de trabajar, normalmente de 15 a 64 años"
+        },
+        "zh": {
+          "name": "劳动年龄人口",
+          "description": "人口中处于劳动年龄的部分，通常为15至64岁"
+        },
+        "ar": {
+          "name": "السكان في سن العمل",
+          "description": "الجزء من السكان الذي في سن العمل، عادة من 15 إلى 64 سنة"
+        }
+      }
     },
     {
       "name": "male population",
       "description": "the number of males in a population",
       "from": "population",
       "verb": "kind of",
-      "to": "male"
+      "to": "male",
+      "translations": {
+        "de": {
+          "name": "männliche Bevölkerung",
+          "description": "die Zahl der männlichen Personen in einer Bevölkerung"
+        },
+        "it": {
+          "name": "popolazione maschile",
+          "description": "il numero di maschi in una popolazione"
+        },
+        "fr": {
+          "name": "population masculine",
+          "description": "le nombre de personnes de sexe masculin dans une population"
+        },
+        "es": {
+          "name": "población masculina",
+          "description": "el número de varones en una población"
+        },
+        "zh": {
+          "name": "男性人口",
+          "description": "人口中的男性人数"
+        },
+        "ar": {
+          "name": "السكان الذكور",
+          "description": "عدد الذكور في مجموعة سكانية"
+        }
+      }
     },
     {
       "name": "female population",
       "description": "the number of females in a population",
       "from": "population",
       "verb": "kind of",
-      "to": "female"
+      "to": "female",
+      "translations": {
+        "de": {
+          "name": "weibliche Bevölkerung",
+          "description": "die Zahl der weiblichen Personen in einer Bevölkerung"
+        },
+        "it": {
+          "name": "popolazione femminile",
+          "description": "il numero di femmine in una popolazione"
+        },
+        "fr": {
+          "name": "population féminine",
+          "description": "le nombre de personnes de sexe féminin dans une population"
+        },
+        "es": {
+          "name": "población femenina",
+          "description": "el número de mujeres en una población"
+        },
+        "zh": {
+          "name": "女性人口",
+          "description": "人口中的女性人数"
+        },
+        "ar": {
+          "name": "السكان الإناث",
+          "description": "عدد الإناث في مجموعة سكانية"
+        }
+      }
     },
     {
       "name": "land area",
       "description": "the size of the land surface of an area",
       "from": "area",
       "verb": "of",
-      "to": "land"
+      "to": "land",
+      "translations": {
+        "de": {
+          "name": "Landfläche",
+          "description": "die Größe der Landoberfläche eines Gebiets"
+        },
+        "it": {
+          "name": "superficie terrestre",
+          "description": "l'estensione della superficie delle terre emerse di un territorio"
+        },
+        "fr": {
+          "name": "superficie terrestre",
+          "description": "l'étendue de la surface des terres d'un territoire"
+        },
+        "es": {
+          "name": "superficie terrestre",
+          "description": "la extensión de la superficie de tierra de una zona"
+        },
+        "zh": {
+          "name": "陆地面积",
+          "description": "一个地区陆地表面的大小"
+        },
+        "ar": {
+          "name": "مساحة اليابسة",
+          "description": "حجم سطح اليابسة في منطقة ما"
+        }
+      }
     },
     {
       "name": "population growth",
@@ -2130,7 +5540,33 @@
       "description": "the number of live births per 1000 people in a population per year",
       "from": "birth rate",
       "verb": "kind of",
-      "to": "crude"
+      "to": "crude",
+      "translations": {
+        "de": {
+          "name": "rohe Geburtenrate",
+          "description": "die Zahl der Lebendgeburten pro 1000 Personen einer Bevölkerung und Jahr"
+        },
+        "it": {
+          "name": "tasso grezzo di natalità",
+          "description": "il numero di nati vivi ogni 1000 persone di una popolazione all'anno"
+        },
+        "fr": {
+          "name": "taux brut de natalité",
+          "description": "le nombre de naissances vivantes pour 1000 personnes d'une population par an"
+        },
+        "es": {
+          "name": "tasa bruta de natalidad",
+          "description": "el número de nacidos vivos por cada 1000 personas de una población al año"
+        },
+        "zh": {
+          "name": "粗出生率",
+          "description": "人口中每年每1000人的活产数"
+        },
+        "ar": {
+          "name": "معدل المواليد الخام",
+          "description": "عدد المواليد الأحياء لكل 1000 شخص من السكان في السنة"
+        }
+      }
     },
     {
       "name": "death rate",
@@ -2143,51 +5579,229 @@
       "description": "the number of deaths per 1000 people in a population per year",
       "from": "death rate",
       "verb": "kind of",
-      "to": "crude"
+      "to": "crude",
+      "translations": {
+        "de": {
+          "name": "rohe Sterberate",
+          "description": "die Zahl der Sterbefälle pro 1000 Personen einer Bevölkerung und Jahr"
+        },
+        "it": {
+          "name": "tasso grezzo di mortalità",
+          "description": "il numero di decessi ogni 1000 persone di una popolazione all'anno"
+        },
+        "fr": {
+          "name": "taux brut de mortalité",
+          "description": "le nombre de décès pour 1000 personnes d'une population par an"
+        },
+        "es": {
+          "name": "tasa bruta de mortalidad",
+          "description": "el número de defunciones por cada 1000 personas de una población al año"
+        },
+        "zh": {
+          "name": "粗死亡率",
+          "description": "人口中每年每1000人的死亡人数"
+        },
+        "ar": {
+          "name": "معدل الوفيات الخام",
+          "description": "عدد الوفيات لكل 1000 شخص من السكان في السنة"
+        }
+      }
     },
     {
       "name": "natural increase",
       "from": "increase",
       "verb": "kind of",
-      "to": "natural"
+      "to": "natural",
+      "translations": {
+        "de": {
+          "name": "natürliches Bevölkerungswachstum"
+        },
+        "it": {
+          "name": "incremento naturale"
+        },
+        "fr": {
+          "name": "accroissement naturel"
+        },
+        "es": {
+          "name": "crecimiento natural"
+        },
+        "zh": {
+          "name": "人口自然增长"
+        },
+        "ar": {
+          "name": "زيادة طبيعية"
+        }
+      }
     },
     {
       "description": "the difference between the crude birth rate and the crude death rate of a population",
       "from": "rate",
       "verb": "of",
-      "to": "natural increase"
+      "to": "natural increase",
+      "translations": {
+        "de": {
+          "description": "die Differenz zwischen der rohen Geburtenrate und der rohen Sterberate einer Bevölkerung"
+        },
+        "it": {
+          "description": "la differenza tra il tasso grezzo di natalità e il tasso grezzo di mortalità di una popolazione"
+        },
+        "fr": {
+          "description": "la différence entre le taux brut de natalité et le taux brut de mortalité d'une population"
+        },
+        "es": {
+          "description": "la diferencia entre la tasa bruta de natalidad y la tasa bruta de mortalidad de una población"
+        },
+        "zh": {
+          "description": "人口的粗出生率与粗死亡率之差"
+        },
+        "ar": {
+          "description": "الفرق بين معدل المواليد الخام ومعدل الوفيات الخام لمجموعة سكانية"
+        }
+      }
     },
     {
       "name": "migration rate",
       "from": "rate",
       "verb": "of",
-      "to": "migration"
+      "to": "migration",
+      "translations": {
+        "de": {
+          "name": "Migrationsrate"
+        },
+        "it": {
+          "name": "tasso migratorio"
+        },
+        "fr": {
+          "name": "taux de migration"
+        },
+        "es": {
+          "name": "tasa de migración"
+        },
+        "zh": {
+          "name": "迁移率"
+        },
+        "ar": {
+          "name": "معدل الهجرة"
+        }
+      }
     },
     {
       "name": "net migration rate",
       "description": "the difference between the number of immigrants and emigrants per 1000 people per year",
       "from": "migration rate",
       "verb": "kind of",
-      "to": "net"
+      "to": "net",
+      "translations": {
+        "de": {
+          "name": "Nettomigrationsrate",
+          "description": "die Differenz zwischen der Zahl der Einwanderer und der Auswanderer pro 1000 Personen und Jahr"
+        },
+        "it": {
+          "name": "tasso migratorio netto",
+          "description": "la differenza tra il numero di immigrati e quello di emigranti ogni 1000 persone all'anno"
+        },
+        "fr": {
+          "name": "taux de migration nette",
+          "description": "la différence entre le nombre d'immigrants et celui d'émigrants pour 1000 personnes par an"
+        },
+        "es": {
+          "name": "tasa de migración neta",
+          "description": "la diferencia entre el número de inmigrantes y el de emigrantes por cada 1000 personas al año"
+        },
+        "zh": {
+          "name": "净迁移率",
+          "description": "每年每1000人中移入人数与移出人数之差"
+        },
+        "ar": {
+          "name": "معدل صافي الهجرة",
+          "description": "الفرق بين عدد المهاجرين الوافدين وعدد المهاجرين إلى الخارج لكل 1000 شخص في السنة"
+        }
+      }
     },
     {
       "name": "fertility rate",
       "from": "rate",
       "verb": "of",
-      "to": "fertility"
+      "to": "fertility",
+      "translations": {
+        "de": {
+          "name": "Fertilitätsrate"
+        },
+        "it": {
+          "name": "tasso di fecondità"
+        },
+        "fr": {
+          "name": "taux de fécondité"
+        },
+        "es": {
+          "name": "tasa de fecundidad"
+        },
+        "zh": {
+          "name": "生育率"
+        },
+        "ar": {
+          "name": "معدل الخصوبة"
+        }
+      }
     },
     {
       "name": "replacement fertility rate",
       "description": "the total fertility rate at which a population exactly replaces itself from one generation to the next, about 2.1 children per woman",
       "from": "fertility rate",
       "verb": "kind of",
-      "to": "replacement"
+      "to": "replacement",
+      "translations": {
+        "de": {
+          "name": "bestandserhaltende Fertilitätsrate",
+          "description": "die zusammengefasste Fertilitätsrate, bei der sich eine Bevölkerung von einer Generation zur nächsten genau ersetzt, etwa 2,1 Kinder pro Frau"
+        },
+        "it": {
+          "name": "tasso di fecondità di sostituzione",
+          "description": "il tasso di fecondità totale al quale una popolazione si sostituisce esattamente da una generazione all'altra, circa 2,1 figli per donna"
+        },
+        "fr": {
+          "name": "taux de fécondité de renouvellement",
+          "description": "l'indice synthétique de fécondité auquel une population se renouvelle exactement d'une génération à l'autre, environ 2,1 enfants par femme"
+        },
+        "es": {
+          "name": "tasa de fecundidad de reemplazo",
+          "description": "la tasa global de fecundidad con la que una población se reemplaza exactamente de una generación a la siguiente, unos 2,1 hijos por mujer"
+        },
+        "zh": {
+          "name": "更替生育率",
+          "description": "人口从一代到下一代恰好实现自我更替时的总和生育率，约为每名妇女生育2.1个孩子"
+        },
+        "ar": {
+          "name": "معدل خصوبة الإحلال",
+          "description": "معدل الخصوبة الكلي الذي يحل عنده السكان محل أنفسهم تماماً من جيل إلى الجيل التالي، نحو 2.1 طفل لكل امرأة"
+        }
+      }
     },
     {
       "description": "a rule of thumb that estimates the number of years for a quantity to double by dividing 70 by its percentage growth rate",
       "from": "rule",
       "verb": "of",
-      "to": "70"
+      "to": "70",
+      "translations": {
+        "de": {
+          "description": "eine Faustregel, die die Zahl der Jahre bis zur Verdopplung einer Größe schätzt, indem 70 durch ihre prozentuale Wachstumsrate geteilt wird"
+        },
+        "it": {
+          "description": "una regola empirica che stima il numero di anni necessari al raddoppio di una grandezza dividendo 70 per il suo tasso di crescita percentuale"
+        },
+        "fr": {
+          "description": "une règle empirique qui estime le nombre d'années nécessaires au doublement d'une grandeur en divisant 70 par son taux de croissance en pour cent"
+        },
+        "es": {
+          "description": "una regla empírica que estima el número de años que tarda una magnitud en duplicarse dividiendo 70 por su tasa de crecimiento porcentual"
+        },
+        "zh": {
+          "description": "一种经验法则，用70除以百分比增长率来估算某一数量翻倍所需的年数"
+        },
+        "ar": {
+          "description": "قاعدة تقريبية تقدر عدد السنوات اللازمة لتضاعف كمية ما بقسمة 70 على معدل نموها بالنسبة المئوية"
+        }
+      }
     },
     {
       "from": "sociology",
@@ -2594,7 +6208,33 @@
           "name": "Q6008637",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Eigengruppe",
+          "description": "eine soziale Gruppe, mit der sich eine Person psychologisch als Mitglied identifiziert"
+        },
+        "it": {
+          "name": "endogruppo",
+          "description": "un gruppo sociale con cui una persona si identifica psicologicamente come membro"
+        },
+        "fr": {
+          "name": "endogroupe",
+          "description": "un groupe social auquel une personne s'identifie psychologiquement comme membre"
+        },
+        "es": {
+          "name": "endogrupo",
+          "description": "un grupo social con el que una persona se identifica psicológicamente como miembro"
+        },
+        "zh": {
+          "name": "内群体",
+          "description": "个人在心理上认同自己是其成员的社会群体"
+        },
+        "ar": {
+          "name": "جماعة داخلية",
+          "description": "جماعة اجتماعية يتماهى معها الفرد نفسياً بوصفه عضواً فيها"
+        }
+      }
     },
     {
       "from": "in-group",
@@ -2720,7 +6360,27 @@
       "name": "world life expectancy",
       "from": "life expectancy",
       "verb": "of",
-      "to": "world"
+      "to": "world",
+      "translations": {
+        "de": {
+          "name": "weltweite Lebenserwartung"
+        },
+        "it": {
+          "name": "aspettativa di vita mondiale"
+        },
+        "fr": {
+          "name": "espérance de vie mondiale"
+        },
+        "es": {
+          "name": "esperanza de vida mundial"
+        },
+        "zh": {
+          "name": "世界预期寿命"
+        },
+        "ar": {
+          "name": "متوسط العمر المتوقع في العالم"
+        }
+      }
     },
     {
       "name": "year (unit)",
@@ -2739,7 +6399,33 @@
       "assigned": [
         "number of births",
         "population"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition der rohen Geburtenrate",
+          "description": "die Zahl der Lebendgeburten pro 1000 Einwohner und Jahr, roh, weil sie die Altersstruktur der Bevölkerung nicht berücksichtigt"
+        },
+        "it": {
+          "name": "definizione del tasso grezzo di natalità",
+          "description": "il numero di nati vivi ogni 1000 abitanti all'anno, grezzo perché non tiene conto della struttura per età della popolazione"
+        },
+        "fr": {
+          "name": "définition du taux brut de natalité",
+          "description": "le nombre de naissances vivantes pour 1000 habitants par an, brut parce qu'il ne tient pas compte de la structure par âge de la population"
+        },
+        "es": {
+          "name": "definición de la tasa bruta de natalidad",
+          "description": "el número de nacidos vivos por cada 1000 habitantes al año, bruta porque no tiene en cuenta la estructura por edades de la población"
+        },
+        "zh": {
+          "name": "粗出生率的定义",
+          "description": "每年每1000名居民中的活产数，称为“粗”是因为它没有考虑人口的年龄结构"
+        },
+        "ar": {
+          "name": "تعريف معدل المواليد الخام",
+          "description": "عدد المواليد الأحياء لكل 1000 نسمة في السنة، ويسمى خاماً لأنه لا يأخذ التركيب العمري للسكان في الحسبان"
+        }
+      }
     },
     {
       "name": "definition of crude death rate",
@@ -2749,7 +6435,33 @@
       "assigned": [
         "number of deaths",
         "population"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition der rohen Sterberate",
+          "description": "die Zahl der Sterbefälle pro 1000 Einwohner und Jahr, roh, weil eine alte Bevölkerung auch bei besserer Gesundheit eine höhere Rate hat"
+        },
+        "it": {
+          "name": "definizione del tasso grezzo di mortalità",
+          "description": "il numero di decessi ogni 1000 abitanti all'anno, grezzo perché una popolazione anziana ha un tasso più alto anche con una salute migliore"
+        },
+        "fr": {
+          "name": "définition du taux brut de mortalité",
+          "description": "le nombre de décès pour 1000 habitants par an, brut parce qu'une population âgée a un taux plus élevé même avec une meilleure santé"
+        },
+        "es": {
+          "name": "definición de la tasa bruta de mortalidad",
+          "description": "el número de defunciones por cada 1000 habitantes al año, bruta porque una población envejecida tiene una tasa más alta incluso con mejor salud"
+        },
+        "zh": {
+          "name": "粗死亡率的定义",
+          "description": "每年每1000名居民中的死亡人数，称为“粗”是因为即使健康状况更好，老龄人口的死亡率也更高"
+        },
+        "ar": {
+          "name": "تعريف معدل الوفيات الخام",
+          "description": "عدد الوفيات لكل 1000 نسمة في السنة، ويسمى خاماً لأن السكان المسنين يكون معدلهم أعلى حتى مع صحة أفضل"
+        }
+      }
     },
     {
       "name": "definition of rate of natural increase",
@@ -2760,7 +6472,33 @@
         "number of births",
         "number of deaths",
         "population"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition der natürlichen Wachstumsrate",
+          "description": "das Wachstum einer Bevölkerung durch Geburten minus Sterbefälle pro 1000 Einwohner und Jahr, ohne Migration"
+        },
+        "it": {
+          "name": "definizione del tasso di incremento naturale",
+          "description": "la crescita di una popolazione dovuta alle nascite meno i decessi ogni 1000 abitanti all'anno, senza migrazione"
+        },
+        "fr": {
+          "name": "définition du taux d'accroissement naturel",
+          "description": "la croissance d'une population par les naissances moins les décès pour 1000 habitants par an, sans la migration"
+        },
+        "es": {
+          "name": "definición de la tasa de crecimiento natural",
+          "description": "el crecimiento de una población por los nacimientos menos las defunciones por cada 1000 habitantes al año, sin migración"
+        },
+        "zh": {
+          "name": "自然增长率的定义",
+          "description": "每年每1000名居民中出生人数减去死亡人数所得的人口增长，不含迁移"
+        },
+        "ar": {
+          "name": "تعريف معدل الزيادة الطبيعية",
+          "description": "نمو السكان بالمواليد مطروحاً منها الوفيات لكل 1000 نسمة في السنة، دون احتساب الهجرة"
+        }
+      }
     },
     {
       "name": "definition of net migration rate",
@@ -2771,7 +6509,33 @@
         "number of immigrants",
         "number of emigrants",
         "population"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition der Nettomigrationsrate",
+          "description": "die Veränderung einer Bevölkerung durch Einwanderung minus Auswanderung pro 1000 Einwohner und Jahr"
+        },
+        "it": {
+          "name": "definizione del tasso migratorio netto",
+          "description": "la variazione di una popolazione dovuta all'immigrazione meno l'emigrazione ogni 1000 abitanti all'anno"
+        },
+        "fr": {
+          "name": "définition du taux de migration nette",
+          "description": "la variation d'une population due à l'immigration moins l'émigration pour 1000 habitants par an"
+        },
+        "es": {
+          "name": "definición de la tasa de migración neta",
+          "description": "el cambio de una población por la inmigración menos la emigración por cada 1000 habitantes al año"
+        },
+        "zh": {
+          "name": "净迁移率的定义",
+          "description": "每年每1000名居民中由移入减去移出引起的人口变化"
+        },
+        "ar": {
+          "name": "تعريف معدل صافي الهجرة",
+          "description": "تغير عدد السكان بالهجرة الوافدة مطروحاً منها الهجرة إلى الخارج لكل 1000 نسمة في السنة"
+        }
+      }
     },
     {
       "name": "definition of infant mortality",
@@ -2781,7 +6545,33 @@
       "assigned": [
         "infant deaths",
         "live births"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition der Säuglingssterblichkeit",
+          "description": "die Zahl der Kinder, die vor ihrem ersten Geburtstag sterben, pro 1000 Lebendgeburten, einer der empfindlichsten Indikatoren für das Gesundheitssystem und die Lebensbedingungen"
+        },
+        "it": {
+          "name": "definizione della mortalità infantile",
+          "description": "il numero di bambini che muoiono prima del loro primo compleanno ogni 1000 nati vivi, uno degli indicatori più sensibili del sistema sanitario e delle condizioni di vita"
+        },
+        "fr": {
+          "name": "définition de la mortalité infantile",
+          "description": "le nombre d'enfants qui meurent avant leur premier anniversaire pour 1000 naissances vivantes, l'un des indicateurs les plus sensibles du système de santé et des conditions de vie"
+        },
+        "es": {
+          "name": "definición de la mortalidad infantil",
+          "description": "el número de niños que mueren antes de su primer cumpleaños por cada 1000 nacidos vivos, uno de los indicadores más sensibles del sistema de salud y de las condiciones de vida"
+        },
+        "zh": {
+          "name": "婴儿死亡率的定义",
+          "description": "每1000名活产婴儿中未满一周岁即死亡的人数，是反映卫生系统和生活条件最敏感的指标之一"
+        },
+        "ar": {
+          "name": "تعريف معدل وفيات الرضع",
+          "description": "عدد الأطفال الذين يموتون قبل عيد ميلادهم الأول لكل 1000 مولود حي، وهو من أكثر المؤشرات حساسية لحالة النظام الصحي وظروف المعيشة"
+        }
+      }
     },
     {
       "name": "definition of dependency ratio",
@@ -2791,7 +6581,33 @@
       "assigned": [
         "dependent population",
         "working-age population"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition des Abhängigenquotienten",
+          "description": "die Zahl der Kinder und Rentner pro 100 Personen im erwerbsfähigen Alter, die zeigt, wie viele Personen jede erwerbstätige Person im Durchschnitt unterhält"
+        },
+        "it": {
+          "name": "definizione dell'indice di dipendenza",
+          "description": "il numero di bambini e pensionati ogni 100 persone in età lavorativa, che mostra quante persone ogni lavoratore mantiene in media"
+        },
+        "fr": {
+          "name": "définition du taux de dépendance",
+          "description": "le nombre d'enfants et de retraités pour 100 personnes en âge de travailler, qui montre combien de personnes chaque travailleur fait vivre en moyenne"
+        },
+        "es": {
+          "name": "definición de la tasa de dependencia",
+          "description": "el número de niños y pensionistas por cada 100 personas en edad de trabajar, que muestra a cuántas personas mantiene en promedio cada trabajador"
+        },
+        "zh": {
+          "name": "抚养比的定义",
+          "description": "每100名劳动年龄人口对应的儿童和退休人员人数，表示每名劳动者平均供养多少人"
+        },
+        "ar": {
+          "name": "تعريف نسبة الإعالة",
+          "description": "عدد الأطفال والمتقاعدين لكل 100 شخص في سن العمل، ويبين عدد الأشخاص الذين يعيلهم كل عامل في المتوسط"
+        }
+      }
     },
     {
       "name": "definition of sex ratio",
@@ -2801,7 +6617,33 @@
       "assigned": [
         "male population",
         "female population"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition des Geschlechterverhältnisses",
+          "description": "die Zahl der Männer pro 100 Frauen in einer Bevölkerung, etwa 105 bei der Geburt und unter 100 im hohen Alter"
+        },
+        "it": {
+          "name": "definizione del rapporto tra i sessi",
+          "description": "il numero di maschi ogni 100 femmine in una popolazione, circa 105 alla nascita e sotto 100 in età avanzata"
+        },
+        "fr": {
+          "name": "définition du rapport de masculinité",
+          "description": "le nombre d'hommes pour 100 femmes dans une population, environ 105 à la naissance et moins de 100 au grand âge"
+        },
+        "es": {
+          "name": "definición de la razón de sexos",
+          "description": "el número de varones por cada 100 mujeres en una población, unos 105 al nacer y menos de 100 en la vejez"
+        },
+        "zh": {
+          "name": "性别比的定义",
+          "description": "人口中每100名女性对应的男性人数，出生时约为105，老年时低于100"
+        },
+        "ar": {
+          "name": "تعريف نسبة الجنسين",
+          "description": "عدد الذكور لكل 100 أنثى في مجموعة سكانية، نحو 105 عند الولادة وأقل من 100 في سن الشيخوخة"
+        }
+      }
     },
     {
       "name": "definition of population density",
@@ -2811,7 +6653,33 @@
       "assigned": [
         "population",
         "land area"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition der Bevölkerungsdichte",
+          "description": "die Zahl der Einwohner pro Einheit der Landfläche, z. B. pro Quadratkilometer"
+        },
+        "it": {
+          "name": "definizione della densità di popolazione",
+          "description": "il numero di abitanti per unità di superficie terrestre, ad es. per chilometro quadrato"
+        },
+        "fr": {
+          "name": "définition de la densité de population",
+          "description": "le nombre d'habitants par unité de superficie terrestre, p. ex. par kilomètre carré"
+        },
+        "es": {
+          "name": "definición de la densidad de población",
+          "description": "el número de habitantes por unidad de superficie terrestre, p. ej. por kilómetro cuadrado"
+        },
+        "zh": {
+          "name": "人口密度的定义",
+          "description": "每单位陆地面积的居民人数，例如每平方千米的居民人数"
+        },
+        "ar": {
+          "name": "تعريف الكثافة السكانية",
+          "description": "عدد السكان لكل وحدة من مساحة اليابسة، مثلاً لكل كيلومتر مربع"
+        }
+      }
     },
     {
       "name": "doubling time by the rule of 70",
@@ -2820,7 +6688,33 @@
       "latex": "t \\approx \\frac{70}{r \\cdot 100}",
       "assigned": [
         "population growth rate"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Verdopplungszeit nach der 70er-Regel",
+          "description": "eine Faustregel für die Jahre, bis sich eine Bevölkerung verdoppelt: 70 geteilt durch die jährliche Wachstumsrate in Prozent, z. B. 35 Jahre bei 2 Prozent"
+        },
+        "it": {
+          "name": "tempo di raddoppio secondo la regola del 70",
+          "description": "una regola empirica per gli anni necessari al raddoppio di una popolazione: 70 diviso per il tasso di crescita annuo in percentuale, ad es. 35 anni al 2 percento"
+        },
+        "fr": {
+          "name": "temps de doublement selon la règle de 70",
+          "description": "une règle empirique pour le nombre d'années jusqu'au doublement d'une population : 70 divisé par le taux de croissance annuel en pour cent, p. ex. 35 ans à 2 pour cent"
+        },
+        "es": {
+          "name": "tiempo de duplicación según la regla del 70",
+          "description": "una regla empírica para los años que tarda una población en duplicarse: 70 dividido por la tasa de crecimiento anual en porcentaje, p. ej. 35 años al 2 por ciento"
+        },
+        "zh": {
+          "name": "按70法则计算的倍增时间",
+          "description": "估算人口翻倍所需年数的经验法则：70除以以百分比表示的年增长率，例如年增长率为2%时为35年"
+        },
+        "ar": {
+          "name": "زمن التضاعف وفق قاعدة 70",
+          "description": "قاعدة تقريبية لعدد السنوات حتى يتضاعف عدد السكان: 70 مقسومة على معدل النمو السنوي بالنسبة المئوية، مثلاً 35 سنة عند 2 في المئة"
+        }
+      }
     }
   ],
   "sources": [

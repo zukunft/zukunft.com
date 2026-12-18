@@ -115,22 +115,128 @@
       "name": "share"
     },
     {
-      "name": "GDP-B"
+      "name": "GDP-B",
+      "translations": {
+        "de": {
+          "name": "GDP-B"
+        },
+        "it": {
+          "name": "GDP-B"
+        },
+        "fr": {
+          "name": "GDP-B"
+        },
+        "es": {
+          "name": "GDP-B"
+        },
+        "zh": {
+          "name": "GDP-B"
+        },
+        "ar": {
+          "name": "GDP-B"
+        }
+      }
     },
     {
-      "name": "SNA"
+      "name": "SNA",
+      "translations": {
+        "de": {
+          "name": "SNA"
+        },
+        "it": {
+          "name": "SNA"
+        },
+        "fr": {
+          "name": "SCN"
+        },
+        "es": {
+          "name": "SCN"
+        },
+        "zh": {
+          "name": "国民账户体系"
+        },
+        "ar": {
+          "name": "نظام الحسابات القومية"
+        }
+      }
     },
     {
       "name": "account"
     },
     {
-      "name": "accounting"
+      "name": "accounting",
+      "translations": {
+        "de": {
+          "name": "Rechnungswesen",
+          "description": "Messung, Verarbeitung und Kommunikation von Finanzinformationen über wirtschaftliche Einheiten"
+        },
+        "it": {
+          "name": "contabilità",
+          "description": "misurazione, elaborazione e comunicazione di informazioni finanziarie su entità economiche"
+        },
+        "fr": {
+          "name": "comptabilité",
+          "description": "mesure, traitement et communication d'informations financières sur des entités économiques"
+        },
+        "es": {
+          "name": "contabilidad",
+          "description": "medición, procesamiento y comunicación de información financiera sobre entidades económicas"
+        },
+        "zh": {
+          "name": "会计",
+          "description": "对经济实体的财务信息进行计量、处理和传递"
+        },
+        "ar": {
+          "name": "محاسبة",
+          "description": "قياس المعلومات المالية عن الكيانات الاقتصادية ومعالجتها وإيصالها"
+        }
+      }
     },
     {
-      "name": "accounts"
+      "name": "accounts",
+      "translations": {
+        "de": {
+          "name": "Konten"
+        },
+        "it": {
+          "name": "conti"
+        },
+        "fr": {
+          "name": "comptes"
+        },
+        "es": {
+          "name": "cuentas"
+        },
+        "zh": {
+          "name": "账目"
+        },
+        "ar": {
+          "name": "حسابات"
+        }
+      }
     },
     {
-      "name": "adjusted"
+      "name": "adjusted",
+      "translations": {
+        "de": {
+          "name": "bereinigt"
+        },
+        "it": {
+          "name": "corretto"
+        },
+        "fr": {
+          "name": "ajusté"
+        },
+        "es": {
+          "name": "ajustado"
+        },
+        "zh": {
+          "name": "调整后"
+        },
+        "ar": {
+          "name": "مصحح"
+        }
+      }
     },
     {
       "name": "budget"
@@ -151,10 +257,50 @@
       "name": "column"
     },
     {
-      "name": "commissioner"
+      "name": "commissioner",
+      "translations": {
+        "de": {
+          "name": "Beauftragter"
+        },
+        "it": {
+          "name": "commissario"
+        },
+        "fr": {
+          "name": "commissaire"
+        },
+        "es": {
+          "name": "comisionado"
+        },
+        "zh": {
+          "name": "专员"
+        },
+        "ar": {
+          "name": "مفوض"
+        }
+      }
     },
     {
-      "name": "corporate"
+      "name": "corporate",
+      "translations": {
+        "de": {
+          "name": "unternehmensbezogen"
+        },
+        "it": {
+          "name": "aziendale"
+        },
+        "fr": {
+          "name": "d'entreprise"
+        },
+        "es": {
+          "name": "corporativo"
+        },
+        "zh": {
+          "name": "企业的"
+        },
+        "ar": {
+          "name": "خاص بالشركات"
+        }
+      }
     },
     {
       "name": "cost"
@@ -163,13 +309,53 @@
       "name": "damage"
     },
     {
-      "name": "dashboard"
+      "name": "dashboard",
+      "translations": {
+        "de": {
+          "name": "Dashboard"
+        },
+        "it": {
+          "name": "cruscotto"
+        },
+        "fr": {
+          "name": "tableau de bord"
+        },
+        "es": {
+          "name": "cuadro de mando"
+        },
+        "zh": {
+          "name": "仪表板"
+        },
+        "ar": {
+          "name": "لوحة معلومات"
+        }
+      }
     },
     {
       "name": "descending"
     },
     {
-      "name": "distributional"
+      "name": "distributional",
+      "translations": {
+        "de": {
+          "name": "verteilungsbezogen"
+        },
+        "it": {
+          "name": "distributivo"
+        },
+        "fr": {
+          "name": "distributionnel"
+        },
+        "es": {
+          "name": "distributivo"
+        },
+        "zh": {
+          "name": "分配式"
+        },
+        "ar": {
+          "name": "توزيعي"
+        }
+      }
     },
     {
       "name": "ecosystem"
@@ -178,19 +364,99 @@
       "name": "emission"
     },
     {
-      "name": "environmental"
+      "name": "environmental",
+      "translations": {
+        "de": {
+          "name": "umweltbezogen"
+        },
+        "it": {
+          "name": "ambientale"
+        },
+        "fr": {
+          "name": "environnemental"
+        },
+        "es": {
+          "name": "ambiental"
+        },
+        "zh": {
+          "name": "环境的"
+        },
+        "ar": {
+          "name": "بيئي"
+        }
+      }
     },
     {
       "name": "fulfillment"
     },
     {
-      "name": "future"
+      "name": "future",
+      "translations": {
+        "de": {
+          "name": "künftig"
+        },
+        "it": {
+          "name": "futuro"
+        },
+        "fr": {
+          "name": "futur"
+        },
+        "es": {
+          "name": "futuro"
+        },
+        "zh": {
+          "name": "未来"
+        },
+        "ar": {
+          "name": "مستقبلي"
+        }
+      }
     },
     {
-      "name": "generations"
+      "name": "generations",
+      "translations": {
+        "de": {
+          "name": "Generationen"
+        },
+        "it": {
+          "name": "generazioni"
+        },
+        "fr": {
+          "name": "générations"
+        },
+        "es": {
+          "name": "generaciones"
+        },
+        "zh": {
+          "name": "世代"
+        },
+        "ar": {
+          "name": "أجيال"
+        }
+      }
     },
     {
-      "name": "genuine"
+      "name": "genuine",
+      "translations": {
+        "de": {
+          "name": "echt"
+        },
+        "it": {
+          "name": "genuino"
+        },
+        "fr": {
+          "name": "véritable"
+        },
+        "es": {
+          "name": "genuino"
+        },
+        "zh": {
+          "name": "真正"
+        },
+        "ar": {
+          "name": "أصيل"
+        }
+      }
     },
     {
       "name": "green"
@@ -202,7 +468,27 @@
       "name": "household"
     },
     {
-      "name": "imagery"
+      "name": "imagery",
+      "translations": {
+        "de": {
+          "name": "Bildmaterial"
+        },
+        "it": {
+          "name": "immagini"
+        },
+        "fr": {
+          "name": "imagerie"
+        },
+        "es": {
+          "name": "imágenes"
+        },
+        "zh": {
+          "name": "影像"
+        },
+        "ar": {
+          "name": "صور"
+        }
+      }
     },
     {
       "name": "inclusive"
@@ -217,10 +503,50 @@
       "name": "index"
     },
     {
-      "name": "indicator"
+      "name": "indicator",
+      "translations": {
+        "de": {
+          "name": "Indikator"
+        },
+        "it": {
+          "name": "indicatore"
+        },
+        "fr": {
+          "name": "indicateur"
+        },
+        "es": {
+          "name": "indicador"
+        },
+        "zh": {
+          "name": "指标"
+        },
+        "ar": {
+          "name": "مؤشر (مقياس)"
+        }
+      }
     },
     {
-      "name": "informality"
+      "name": "informality",
+      "translations": {
+        "de": {
+          "name": "Informalität"
+        },
+        "it": {
+          "name": "informalità"
+        },
+        "fr": {
+          "name": "informalité"
+        },
+        "es": {
+          "name": "informalidad"
+        },
+        "zh": {
+          "name": "非正规性"
+        },
+        "ar": {
+          "name": "اللارسمية"
+        }
+      }
     },
     {
       "name": "median"
@@ -238,7 +564,27 @@
       "name": "numeric"
     },
     {
-      "name": "office"
+      "name": "office",
+      "translations": {
+        "de": {
+          "name": "Amt"
+        },
+        "it": {
+          "name": "ufficio"
+        },
+        "fr": {
+          "name": "bureau"
+        },
+        "es": {
+          "name": "oficina"
+        },
+        "zh": {
+          "name": "办公室"
+        },
+        "ar": {
+          "name": "مكتب"
+        }
+      }
     },
     {
       "name": "order"
@@ -250,25 +596,131 @@
       "name": "product"
     },
     {
-      "name": "progress"
+      "name": "progress",
+      "translations": {
+        "de": {
+          "name": "Fortschritt"
+        },
+        "it": {
+          "name": "progresso"
+        },
+        "fr": {
+          "name": "progrès"
+        },
+        "es": {
+          "name": "progreso"
+        },
+        "zh": {
+          "name": "进步"
+        },
+        "ar": {
+          "name": "تقدم"
+        }
+      }
     },
     {
       "name": "quality"
     },
     {
-      "name": "rebasing"
+      "name": "rebasing",
+      "translations": {
+        "de": {
+          "name": "Umbasierung"
+        },
+        "it": {
+          "name": "ribasamento"
+        },
+        "fr": {
+          "name": "changement de base"
+        },
+        "es": {
+          "name": "cambio de base"
+        },
+        "zh": {
+          "name": "基期调整"
+        },
+        "ar": {
+          "name": "تغيير سنة الأساس"
+        }
+      }
     },
     {
-      "name": "regular"
+      "name": "regular",
+      "translations": {
+        "de": {
+          "name": "regelmäßig",
+          "description": "beschreibt ein Polygon, dessen Seiten und Winkel alle gleich sind"
+        },
+        "it": {
+          "name": "regolare",
+          "description": "descrive un poligono con tutti i lati e tutti gli angoli uguali"
+        },
+        "fr": {
+          "name": "régulier",
+          "description": "décrit un polygone dont tous les côtés et tous les angles sont égaux"
+        },
+        "es": {
+          "name": "regular",
+          "description": "describe un polígono con todos los lados y todos los ángulos iguales"
+        },
+        "zh": {
+          "name": "正则",
+          "description": "描述所有边和所有角都相等的多边形"
+        },
+        "ar": {
+          "name": "منتظم",
+          "description": "يصف مضلعًا جميع أضلاعه وجميع زواياه متساوية"
+        }
+      }
     },
     {
       "name": "reporting"
     },
     {
-      "name": "satellite"
+      "name": "satellite",
+      "translations": {
+        "de": {
+          "name": "Satellit"
+        },
+        "it": {
+          "name": "satellite"
+        },
+        "fr": {
+          "name": "satellite"
+        },
+        "es": {
+          "name": "satélite"
+        },
+        "zh": {
+          "name": "卫星"
+        },
+        "ar": {
+          "name": "قمر صناعي"
+        }
+      }
     },
     {
-      "name": "savings"
+      "name": "savings",
+      "translations": {
+        "de": {
+          "name": "Ersparnis"
+        },
+        "it": {
+          "name": "risparmio"
+        },
+        "fr": {
+          "name": "épargne"
+        },
+        "es": {
+          "name": "ahorro"
+        },
+        "zh": {
+          "name": "储蓄"
+        },
+        "ar": {
+          "name": "مدخرات"
+        }
+      }
     },
     {
       "name": "social"
@@ -280,7 +732,27 @@
       "name": "sort"
     },
     {
-      "name": "statistical"
+      "name": "statistical",
+      "translations": {
+        "de": {
+          "name": "statistisch"
+        },
+        "it": {
+          "name": "statistico"
+        },
+        "fr": {
+          "name": "statistique (adjectif)"
+        },
+        "es": {
+          "name": "estadístico"
+        },
+        "zh": {
+          "name": "统计"
+        },
+        "ar": {
+          "name": "إحصائي"
+        }
+      }
     },
     {
       "name": "statistics"
@@ -289,10 +761,50 @@
       "name": "subjective"
     },
     {
-      "name": "survey"
+      "name": "survey",
+      "translations": {
+        "de": {
+          "name": "Erhebung"
+        },
+        "it": {
+          "name": "indagine"
+        },
+        "fr": {
+          "name": "enquête"
+        },
+        "es": {
+          "name": "encuesta"
+        },
+        "zh": {
+          "name": "调查"
+        },
+        "ar": {
+          "name": "مسح"
+        }
+      }
     },
     {
-      "name": "sustainability"
+      "name": "sustainability",
+      "translations": {
+        "de": {
+          "name": "Nachhaltigkeit"
+        },
+        "it": {
+          "name": "sostenibilità"
+        },
+        "fr": {
+          "name": "durabilité"
+        },
+        "es": {
+          "name": "sostenibilidad"
+        },
+        "zh": {
+          "name": "可持续性"
+        },
+        "ar": {
+          "name": "استدامة"
+        }
+      }
     },
     {
       "name": "table"
@@ -301,16 +813,96 @@
       "name": "time"
     },
     {
-      "name": "true"
+      "name": "true",
+      "translations": {
+        "de": {
+          "name": "wahr"
+        },
+        "it": {
+          "name": "vero"
+        },
+        "fr": {
+          "name": "vrai"
+        },
+        "es": {
+          "name": "verdadero"
+        },
+        "zh": {
+          "name": "真实"
+        },
+        "ar": {
+          "name": "صحيح"
+        }
+      }
     },
     {
-      "name": "update"
+      "name": "update",
+      "translations": {
+        "de": {
+          "name": "Aktualisierung"
+        },
+        "it": {
+          "name": "aggiornamento (revisione)"
+        },
+        "fr": {
+          "name": "mise à jour"
+        },
+        "es": {
+          "name": "puesta al día"
+        },
+        "zh": {
+          "name": "更新"
+        },
+        "ar": {
+          "name": "تحديث"
+        }
+      }
     },
     {
-      "name": "use"
+      "name": "use",
+      "translations": {
+        "de": {
+          "name": "Verwendung"
+        },
+        "it": {
+          "name": "uso"
+        },
+        "fr": {
+          "name": "usage (emploi)"
+        },
+        "es": {
+          "name": "uso (empleo)"
+        },
+        "zh": {
+          "name": "运用"
+        },
+        "ar": {
+          "name": "استعمال"
+        }
+      }
     },
     {
-      "name": "valuation"
+      "name": "valuation",
+      "translations": {
+        "de": {
+          "name": "Bewertung"
+        },
+        "it": {
+          "name": "valutazione"
+        },
+        "fr": {
+          "name": "évaluation monétaire"
+        },
+        "es": {
+          "name": "valoración"
+        },
+        "zh": {
+          "name": "估值"
+        },
+        "ar": {
+          "name": "تثمين"
+        }
+      }
     },
     {
       "name": "wealth"
@@ -388,13 +980,59 @@
       "description": "a solution of GDP mismeasurement; the page of this phrase shows the table of the solutions with the gain that each reaches",
       "from": "solution",
       "verb": "of",
-      "to": "GDP mismeasurement"
+      "to": "GDP mismeasurement",
+      "translations": {
+        "de": {
+          "name": "Lösung gegen die BIP-Fehlmessung",
+          "description": "eine Lösung gegen die BIP-Fehlmessung; die Seite dieser Phrase zeigt die Tabelle der Lösungen mit dem Gewinn, den jede erreicht"
+        },
+        "it": {
+          "name": "soluzione alla misurazione errata del PIL",
+          "description": "una soluzione alla misurazione errata del PIL; la pagina di questa frase mostra la tabella delle soluzioni con il guadagno raggiunto da ciascuna"
+        },
+        "fr": {
+          "name": "solution à la mauvaise mesure du PIB",
+          "description": "une solution à la mauvaise mesure du PIB ; la page de cette phrase affiche le tableau des solutions avec le gain que chacune atteint"
+        },
+        "es": {
+          "name": "solución a la medición errónea del PIB",
+          "description": "una solución a la medición errónea del PIB; la página de esta frase muestra la tabla de las soluciones con la ganancia que alcanza cada una"
+        },
+        "zh": {
+          "name": "国内生产总值误测解决方案",
+          "description": "国内生产总值误测的一个解决方案；此短语的页面显示各解决方案及其各自达到的增益的表格"
+        },
+        "ar": {
+          "name": "حل القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "حل للقياس الخاطئ للناتج المحلي الإجمالي؛ وتعرض صفحة هذه العبارة جدول الحلول مع الكسب الذي يحققه كل منها"
+        }
+      }
     },
     {
       "from": "GDP mismeasurement solution",
       "verb": "is part of",
       "to": "gross domestic usage",
-      "description": "the GDP mismeasurement solutions are the parts of the solution that the start page ranking shows for the GDP mismeasurement problem"
+      "description": "the GDP mismeasurement solutions are the parts of the solution that the start page ranking shows for the GDP mismeasurement problem",
+      "translations": {
+        "de": {
+          "description": "die Lösungen gegen die BIP-Fehlmessung sind die Teile der Lösung, die die Rangliste der Startseite für das Problem der BIP-Fehlmessung zeigt"
+        },
+        "it": {
+          "description": "le soluzioni alla misurazione errata del PIL sono le parti della soluzione che la classifica della pagina iniziale mostra per il problema della misurazione errata del PIL"
+        },
+        "fr": {
+          "description": "les solutions à la mauvaise mesure du PIB sont les parties de la solution que le classement de la page d'accueil affiche pour le problème de la mauvaise mesure du PIB"
+        },
+        "es": {
+          "description": "las soluciones a la medición errónea del PIB son las partes de la solución que la clasificación de la página de inicio muestra para el problema de la medición errónea del PIB"
+        },
+        "zh": {
+          "description": "国内生产总值误测解决方案是首页排名针对国内生产总值误测问题所显示的解决方案的组成部分"
+        },
+        "ar": {
+          "description": "حلول القياس الخاطئ للناتج المحلي الإجمالي هي أجزاء الحل التي يعرضها ترتيب الصفحة الرئيسية لمشكلة القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "reduction potential",
@@ -419,75 +1057,349 @@
       "from": "accounting",
       "verb": "of",
       "to": "natural capital",
-      "description": "accounts of the stocks of forests, fish, soil, minerals and fossil fuels and their yearly use, compiled by the statistical offices next to the GDP"
+      "description": "accounts of the stocks of forests, fish, soil, minerals and fossil fuels and their yearly use, compiled by the statistical offices next to the GDP",
+      "translations": {
+        "de": {
+          "name": "Naturkapitalbilanzierung",
+          "description": "Konten der Bestände an Wäldern, Fischen, Böden, Mineralien und fossilen Brennstoffen und ihrer jährlichen Nutzung, die von den Statistikämtern neben dem BIP erstellt werden"
+        },
+        "it": {
+          "name": "contabilità del capitale naturale",
+          "description": "conti degli stock di foreste, pesci, suolo, minerali e combustibili fossili e del loro uso annuale, compilati dagli uffici di statistica accanto al PIL"
+        },
+        "fr": {
+          "name": "comptabilité du capital naturel",
+          "description": "comptes des stocks de forêts, de poissons, de sols, de minéraux et de combustibles fossiles et de leur utilisation annuelle, établis par les offices statistiques à côté du PIB"
+        },
+        "es": {
+          "name": "contabilidad del capital natural",
+          "description": "cuentas de las existencias de bosques, peces, suelo, minerales y combustibles fósiles y de su uso anual, elaboradas por las oficinas de estadística junto al PIB"
+        },
+        "zh": {
+          "name": "自然资本核算",
+          "description": "关于森林、鱼类、土壤、矿产和化石燃料的存量及其年度使用的账户，由统计局在国内生产总值之外编制"
+        },
+        "ar": {
+          "name": "محاسبة رأس المال الطبيعي",
+          "description": "حسابات لمخزونات الغابات والأسماك والتربة والمعادن والوقود الأحفوري واستخدامها السنوي، تعدّها مكاتب الإحصاء إلى جانب الناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "natural capital accounting (GDP mismeasurement solution)",
       "from": "natural capital accounting",
       "verb": "is a",
       "to": "GDP mismeasurement solution",
-      "description": "'natural capital accounting' is one of the compared GDP mismeasurement solutions."
+      "description": "'natural capital accounting' is one of the compared GDP mismeasurement solutions.",
+      "translations": {
+        "de": {
+          "name": "Naturkapitalbilanzierung (Lösung gegen die BIP-Fehlmessung)",
+          "description": "„Naturkapitalbilanzierung“ ist eine der verglichenen Lösungen gegen die BIP-Fehlmessung."
+        },
+        "it": {
+          "name": "contabilità del capitale naturale (soluzione alla misurazione errata del PIL)",
+          "description": "«contabilità del capitale naturale» è una delle soluzioni alla misurazione errata del PIL messe a confronto."
+        },
+        "fr": {
+          "name": "comptabilité du capital naturel (solution à la mauvaise mesure du PIB)",
+          "description": "« comptabilité du capital naturel » est l'une des solutions à la mauvaise mesure du PIB qui sont comparées."
+        },
+        "es": {
+          "name": "contabilidad del capital natural (solución a la medición errónea del PIB)",
+          "description": "«contabilidad del capital natural» es una de las soluciones a la medición errónea del PIB que se comparan."
+        },
+        "zh": {
+          "name": "自然资本核算（国内生产总值误测解决方案）",
+          "description": "“自然资本核算”是所比较的国内生产总值误测解决方案之一。"
+        },
+        "ar": {
+          "name": "محاسبة رأس المال الطبيعي (حل القياس الخاطئ للناتج المحلي الإجمالي)",
+          "description": "«محاسبة رأس المال الطبيعي» أحد حلول القياس الخاطئ للناتج المحلي الإجمالي المقارنة."
+        }
+      }
     },
     {
       "name": "ecosystem accounting",
       "from": "accounting",
       "verb": "of",
       "to": "ecosystem",
-      "description": "accounts of the extent and condition of the ecosystems and of the services they provide, following the SEEA Ecosystem Accounting standard"
+      "description": "accounts of the extent and condition of the ecosystems and of the services they provide, following the SEEA Ecosystem Accounting standard",
+      "translations": {
+        "de": {
+          "name": "Ökosystembilanzierung",
+          "description": "Konten über die Ausdehnung und den Zustand der Ökosysteme und über die Leistungen, die sie erbringen, nach dem Standard SEEA Ecosystem Accounting"
+        },
+        "it": {
+          "name": "contabilità degli ecosistemi",
+          "description": "conti dell'estensione e delle condizioni degli ecosistemi e dei servizi che forniscono, secondo lo standard SEEA Ecosystem Accounting"
+        },
+        "fr": {
+          "name": "comptabilité des écosystèmes",
+          "description": "comptes de l'étendue et de l'état des écosystèmes et des services qu'ils fournissent, selon la norme SEEA Ecosystem Accounting"
+        },
+        "es": {
+          "name": "contabilidad de los ecosistemas",
+          "description": "cuentas de la extensión y el estado de los ecosistemas y de los servicios que prestan, según la norma SEEA Ecosystem Accounting"
+        },
+        "zh": {
+          "name": "生态系统核算",
+          "description": "按照 SEEA Ecosystem Accounting 标准编制的关于生态系统的范围和状况及其所提供服务的账户"
+        },
+        "ar": {
+          "name": "محاسبة النظم البيئية",
+          "description": "حسابات لمدى النظم البيئية وحالتها وللخدمات التي تقدمها، وفقًا لمعيار SEEA Ecosystem Accounting"
+        }
+      }
     },
     {
       "name": "ecosystem accounting (GDP mismeasurement solution)",
       "from": "ecosystem accounting",
       "verb": "is a",
       "to": "GDP mismeasurement solution",
-      "description": "'ecosystem accounting' is one of the compared GDP mismeasurement solutions."
+      "description": "'ecosystem accounting' is one of the compared GDP mismeasurement solutions.",
+      "translations": {
+        "de": {
+          "name": "Ökosystembilanzierung (Lösung gegen die BIP-Fehlmessung)",
+          "description": "„Ökosystembilanzierung“ ist eine der verglichenen Lösungen gegen die BIP-Fehlmessung."
+        },
+        "it": {
+          "name": "contabilità degli ecosistemi (soluzione alla misurazione errata del PIL)",
+          "description": "«contabilità degli ecosistemi» è una delle soluzioni alla misurazione errata del PIL messe a confronto."
+        },
+        "fr": {
+          "name": "comptabilité des écosystèmes (solution à la mauvaise mesure du PIB)",
+          "description": "« comptabilité des écosystèmes » est l'une des solutions à la mauvaise mesure du PIB qui sont comparées."
+        },
+        "es": {
+          "name": "contabilidad de los ecosistemas (solución a la medición errónea del PIB)",
+          "description": "«contabilidad de los ecosistemas» es una de las soluciones a la medición errónea del PIB que se comparan."
+        },
+        "zh": {
+          "name": "生态系统核算（国内生产总值误测解决方案）",
+          "description": "“生态系统核算”是所比较的国内生产总值误测解决方案之一。"
+        },
+        "ar": {
+          "name": "محاسبة النظم البيئية (حل القياس الخاطئ للناتج المحلي الإجمالي)",
+          "description": "«محاسبة النظم البيئية» أحد حلول القياس الخاطئ للناتج المحلي الإجمالي المقارنة."
+        }
+      }
     },
     {
       "name": "satellite account",
       "from": "account",
       "verb": "kind of",
-      "to": "satellite"
+      "to": "satellite",
+      "translations": {
+        "de": {
+          "name": "Satellitenkonto"
+        },
+        "it": {
+          "name": "conto satellite"
+        },
+        "fr": {
+          "name": "compte satellite"
+        },
+        "es": {
+          "name": "cuenta satélite"
+        },
+        "zh": {
+          "name": "卫星账户"
+        },
+        "ar": {
+          "name": "حساب فرعي"
+        }
+      }
     },
     {
       "name": "household satellite account",
       "from": "satellite account",
       "verb": "kind of",
       "to": "household",
-      "description": "an official account next to the GDP that values the unpaid household and care work with the wage of the replacement work"
+      "description": "an official account next to the GDP that values the unpaid household and care work with the wage of the replacement work",
+      "translations": {
+        "de": {
+          "name": "Haushaltssatellitenkonto",
+          "description": "ein amtliches Konto neben dem BIP, das die unbezahlte Haus- und Pflegearbeit mit dem Lohn der Ersatzarbeit bewertet"
+        },
+        "it": {
+          "name": "conto satellite delle famiglie",
+          "description": "un conto ufficiale accanto al PIL che valuta il lavoro domestico e di cura non retribuito con il salario del lavoro sostitutivo"
+        },
+        "fr": {
+          "name": "compte satellite des ménages",
+          "description": "un compte officiel à côté du PIB qui valorise le travail domestique et de soins non rémunéré au salaire du travail de remplacement"
+        },
+        "es": {
+          "name": "cuenta satélite de los hogares",
+          "description": "una cuenta oficial junto al PIB que valora el trabajo doméstico y de cuidados no remunerado con el salario del trabajo de sustitución"
+        },
+        "zh": {
+          "name": "住户卫星账户",
+          "description": "国内生产总值之外的一个官方账户，以替代劳动的工资对无偿家务劳动和照护劳动进行估值"
+        },
+        "ar": {
+          "name": "حساب فرعي للأسر المعيشية",
+          "description": "حساب رسمي إلى جانب الناتج المحلي الإجمالي يقيّم العمل المنزلي وعمل الرعاية غير المدفوعين بأجر العمل البديل"
+        }
+      }
     },
     {
       "name": "household satellite account (GDP mismeasurement solution)",
       "from": "household satellite account",
       "verb": "is a",
       "to": "GDP mismeasurement solution",
-      "description": "'household satellite account' is one of the compared GDP mismeasurement solutions."
+      "description": "'household satellite account' is one of the compared GDP mismeasurement solutions.",
+      "translations": {
+        "de": {
+          "name": "Haushaltssatellitenkonto (Lösung gegen die BIP-Fehlmessung)",
+          "description": "„Haushaltssatellitenkonto“ ist eine der verglichenen Lösungen gegen die BIP-Fehlmessung."
+        },
+        "it": {
+          "name": "conto satellite delle famiglie (soluzione alla misurazione errata del PIL)",
+          "description": "«conto satellite delle famiglie» è una delle soluzioni alla misurazione errata del PIL messe a confronto."
+        },
+        "fr": {
+          "name": "compte satellite des ménages (solution à la mauvaise mesure du PIB)",
+          "description": "« compte satellite des ménages » est l'une des solutions à la mauvaise mesure du PIB qui sont comparées."
+        },
+        "es": {
+          "name": "cuenta satélite de los hogares (solución a la medición errónea del PIB)",
+          "description": "«cuenta satélite de los hogares» es una de las soluciones a la medición errónea del PIB que se comparan."
+        },
+        "zh": {
+          "name": "住户卫星账户（国内生产总值误测解决方案）",
+          "description": "“住户卫星账户”是所比较的国内生产总值误测解决方案之一。"
+        },
+        "ar": {
+          "name": "حساب فرعي للأسر المعيشية (حل القياس الخاطئ للناتج المحلي الإجمالي)",
+          "description": "«حساب فرعي للأسر المعيشية» أحد حلول القياس الخاطئ للناتج المحلي الإجمالي المقارنة."
+        }
+      }
     },
     {
       "name": "time use",
       "from": "use",
       "verb": "of",
-      "to": "time"
+      "to": "time",
+      "translations": {
+        "de": {
+          "name": "Zeitverwendung"
+        },
+        "it": {
+          "name": "uso del tempo"
+        },
+        "fr": {
+          "name": "emploi du temps"
+        },
+        "es": {
+          "name": "uso del tiempo"
+        },
+        "zh": {
+          "name": "时间利用"
+        },
+        "ar": {
+          "name": "استخدام الوقت"
+        }
+      }
     },
     {
       "name": "time use survey",
       "from": "survey",
       "verb": "of",
       "to": "time use",
-      "description": "a regular survey in which people record how they spend each hour of a day, the base for valuing the unpaid work"
+      "description": "a regular survey in which people record how they spend each hour of a day, the base for valuing the unpaid work",
+      "translations": {
+        "de": {
+          "name": "Zeitverwendungserhebung",
+          "description": "eine regelmäßige Erhebung, in der Menschen festhalten, wie sie jede Stunde eines Tages verbringen, die Grundlage für die Bewertung der unbezahlten Arbeit"
+        },
+        "it": {
+          "name": "indagine sull'uso del tempo",
+          "description": "un'indagine regolare in cui le persone registrano come trascorrono ogni ora di una giornata, la base per valutare il lavoro non retribuito"
+        },
+        "fr": {
+          "name": "enquête emploi du temps",
+          "description": "une enquête régulière dans laquelle les personnes notent comment elles passent chaque heure d'une journée, la base de la valorisation du travail non rémunéré"
+        },
+        "es": {
+          "name": "encuesta de uso del tiempo",
+          "description": "una encuesta periódica en la que las personas registran cómo pasan cada hora de un día, la base para valorar el trabajo no remunerado"
+        },
+        "zh": {
+          "name": "时间利用调查",
+          "description": "一项定期调查，受访者记录自己一天中每个小时是如何度过的，是对无偿劳动进行估值的基础"
+        },
+        "ar": {
+          "name": "مسح استخدام الوقت",
+          "description": "مسح منتظم يسجّل فيه الأشخاص كيف يقضون كل ساعة من اليوم، وهو الأساس لتقييم العمل غير المدفوع"
+        }
+      }
     },
     {
       "name": "time use survey (GDP mismeasurement solution)",
       "from": "time use survey",
       "verb": "is a",
       "to": "GDP mismeasurement solution",
-      "description": "'time use survey' is one of the compared GDP mismeasurement solutions."
+      "description": "'time use survey' is one of the compared GDP mismeasurement solutions.",
+      "translations": {
+        "de": {
+          "name": "Zeitverwendungserhebung (Lösung gegen die BIP-Fehlmessung)",
+          "description": "„Zeitverwendungserhebung“ ist eine der verglichenen Lösungen gegen die BIP-Fehlmessung."
+        },
+        "it": {
+          "name": "indagine sull'uso del tempo (soluzione alla misurazione errata del PIL)",
+          "description": "«indagine sull'uso del tempo» è una delle soluzioni alla misurazione errata del PIL messe a confronto."
+        },
+        "fr": {
+          "name": "enquête emploi du temps (solution à la mauvaise mesure du PIB)",
+          "description": "« enquête emploi du temps » est l'une des solutions à la mauvaise mesure du PIB qui sont comparées."
+        },
+        "es": {
+          "name": "encuesta de uso del tiempo (solución a la medición errónea del PIB)",
+          "description": "«encuesta de uso del tiempo» es una de las soluciones a la medición errónea del PIB que se comparan."
+        },
+        "zh": {
+          "name": "时间利用调查（国内生产总值误测解决方案）",
+          "description": "“时间利用调查”是所比较的国内生产总值误测解决方案之一。"
+        },
+        "ar": {
+          "name": "مسح استخدام الوقت (حل القياس الخاطئ للناتج المحلي الإجمالي)",
+          "description": "«مسح استخدام الوقت» أحد حلول القياس الخاطئ للناتج المحلي الإجمالي المقارنة."
+        }
+      }
     },
     {
       "name": "GDP-B (GDP mismeasurement solution)",
       "from": "GDP-B",
       "verb": "is a",
       "to": "GDP mismeasurement solution",
-      "description": "'GDP-B' is one of the compared GDP mismeasurement solutions."
+      "description": "'GDP-B' is one of the compared GDP mismeasurement solutions.",
+      "translations": {
+        "de": {
+          "name": "GDP-B (Lösung gegen die BIP-Fehlmessung)",
+          "description": "„GDP-B“ ist eine der verglichenen Lösungen gegen die BIP-Fehlmessung."
+        },
+        "it": {
+          "name": "GDP-B (soluzione alla misurazione errata del PIL)",
+          "description": "«GDP-B» è una delle soluzioni alla misurazione errata del PIL messe a confronto."
+        },
+        "fr": {
+          "name": "GDP-B (solution à la mauvaise mesure du PIB)",
+          "description": "« GDP-B » est l'une des solutions à la mauvaise mesure du PIB qui sont comparées."
+        },
+        "es": {
+          "name": "GDP-B (solución a la medición errónea del PIB)",
+          "description": "«GDP-B» es una de las soluciones a la medición errónea del PIB que se comparan."
+        },
+        "zh": {
+          "name": "GDP-B（国内生产总值误测解决方案）",
+          "description": "“GDP-B”是所比较的国内生产总值误测解决方案之一。"
+        },
+        "ar": {
+          "name": "GDP-B (حل القياس الخاطئ للناتج المحلي الإجمالي)",
+          "description": "«GDP-B» أحد حلول القياس الخاطئ للناتج المحلي الإجمالي المقارنة."
+        }
+      }
     },
     {
       "name": "free good",
@@ -500,198 +1412,922 @@
       "from": "valuation",
       "verb": "of",
       "to": "free good",
-      "description": "the regular official estimate of what the users would demand to give up a free digital service, published as a supplementary table"
+      "description": "the regular official estimate of what the users would demand to give up a free digital service, published as a supplementary table",
+      "translations": {
+        "de": {
+          "name": "Bewertung kostenloser Güter",
+          "description": "die regelmäßige amtliche Schätzung dessen, was die Nutzer verlangen würden, um auf einen kostenlosen digitalen Dienst zu verzichten, veröffentlicht als Ergänzungstabelle"
+        },
+        "it": {
+          "name": "valutazione dei beni gratuiti",
+          "description": "la stima ufficiale regolare di quanto gli utenti chiederebbero per rinunciare a un servizio digitale gratuito, pubblicata come tabella supplementare"
+        },
+        "fr": {
+          "name": "évaluation des biens gratuits",
+          "description": "l'estimation officielle régulière de ce que les utilisateurs exigeraient pour renoncer à un service numérique gratuit, publiée sous forme de tableau supplémentaire"
+        },
+        "es": {
+          "name": "valoración de los bienes gratuitos",
+          "description": "la estimación oficial periódica de lo que los usuarios exigirían por renunciar a un servicio digital gratuito, publicada como tabla complementaria"
+        },
+        "zh": {
+          "name": "免费物品估值",
+          "description": "定期对用户放弃一项免费数字服务所要求的补偿进行的官方估算，以补充表的形式发布"
+        },
+        "ar": {
+          "name": "تثمين السلع المجانية",
+          "description": "التقدير الرسمي المنتظم لما سيطلبه المستخدمون مقابل التخلي عن خدمة رقمية مجانية، ويُنشر في جدول تكميلي"
+        }
+      }
     },
     {
       "name": "free good valuation (GDP mismeasurement solution)",
       "from": "free good valuation",
       "verb": "is a",
       "to": "GDP mismeasurement solution",
-      "description": "'free good valuation' is one of the compared GDP mismeasurement solutions."
+      "description": "'free good valuation' is one of the compared GDP mismeasurement solutions.",
+      "translations": {
+        "de": {
+          "name": "Bewertung kostenloser Güter (Lösung gegen die BIP-Fehlmessung)",
+          "description": "„Bewertung kostenloser Güter“ ist eine der verglichenen Lösungen gegen die BIP-Fehlmessung."
+        },
+        "it": {
+          "name": "valutazione dei beni gratuiti (soluzione alla misurazione errata del PIL)",
+          "description": "«valutazione dei beni gratuiti» è una delle soluzioni alla misurazione errata del PIL messe a confronto."
+        },
+        "fr": {
+          "name": "évaluation des biens gratuits (solution à la mauvaise mesure du PIB)",
+          "description": "« évaluation des biens gratuits » est l'une des solutions à la mauvaise mesure du PIB qui sont comparées."
+        },
+        "es": {
+          "name": "valoración de los bienes gratuitos (solución a la medición errónea del PIB)",
+          "description": "«valoración de los bienes gratuitos» es una de las soluciones a la medición errónea del PIB que se comparan."
+        },
+        "zh": {
+          "name": "免费物品估值（国内生产总值误测解决方案）",
+          "description": "“免费物品估值”是所比较的国内生产总值误测解决方案之一。"
+        },
+        "ar": {
+          "name": "تثمين السلع المجانية (حل القياس الخاطئ للناتج المحلي الإجمالي)",
+          "description": "«تثمين السلع المجانية» أحد حلول القياس الخاطئ للناتج المحلي الإجمالي المقارنة."
+        }
+      }
     },
     {
       "name": "informality statistics",
       "from": "statistics",
       "verb": "of",
       "to": "informality",
-      "description": "labour force and enterprise surveys that measure the informal production and employment with the common standard of the labour statisticians"
+      "description": "labour force and enterprise surveys that measure the informal production and employment with the common standard of the labour statisticians",
+      "translations": {
+        "de": {
+          "name": "Informalitätsstatistik",
+          "description": "Arbeitskräfte- und Unternehmenserhebungen, die die informelle Produktion und Beschäftigung nach dem gemeinsamen Standard der Arbeitsstatistiker messen"
+        },
+        "it": {
+          "name": "statistiche sull'informalità",
+          "description": "indagini sulle forze di lavoro e sulle imprese che misurano la produzione e l'occupazione informali con lo standard comune degli statistici del lavoro"
+        },
+        "fr": {
+          "name": "statistiques de l'informalité",
+          "description": "enquêtes sur la population active et sur les entreprises qui mesurent la production et l'emploi informels selon la norme commune des statisticiens du travail"
+        },
+        "es": {
+          "name": "estadísticas de informalidad",
+          "description": "encuestas de población activa y de empresas que miden la producción y el empleo informales con la norma común de los estadísticos del trabajo"
+        },
+        "zh": {
+          "name": "非正规性统计",
+          "description": "以劳动统计学家的共同标准衡量非正规生产和就业的劳动力调查和企业调查"
+        },
+        "ar": {
+          "name": "إحصاءات الاقتصاد غير الرسمي",
+          "description": "مسوح القوى العاملة والمنشآت التي تقيس الإنتاج والعمالة غير الرسميين وفق المعيار المشترك لخبراء إحصاءات العمل"
+        }
+      }
     },
     {
       "name": "informality statistics (GDP mismeasurement solution)",
       "from": "informality statistics",
       "verb": "is a",
       "to": "GDP mismeasurement solution",
-      "description": "'informality statistics' is one of the compared GDP mismeasurement solutions."
+      "description": "'informality statistics' is one of the compared GDP mismeasurement solutions.",
+      "translations": {
+        "de": {
+          "name": "Informalitätsstatistik (Lösung gegen die BIP-Fehlmessung)",
+          "description": "„Informalitätsstatistik“ ist eine der verglichenen Lösungen gegen die BIP-Fehlmessung."
+        },
+        "it": {
+          "name": "statistiche sull'informalità (soluzione alla misurazione errata del PIL)",
+          "description": "«statistiche sull'informalità» è una delle soluzioni alla misurazione errata del PIL messe a confronto."
+        },
+        "fr": {
+          "name": "statistiques de l'informalité (solution à la mauvaise mesure du PIB)",
+          "description": "« statistiques de l'informalité » est l'une des solutions à la mauvaise mesure du PIB qui sont comparées."
+        },
+        "es": {
+          "name": "estadísticas de informalidad (solución a la medición errónea del PIB)",
+          "description": "«estadísticas de informalidad» es una de las soluciones a la medición errónea del PIB que se comparan."
+        },
+        "zh": {
+          "name": "非正规性统计（国内生产总值误测解决方案）",
+          "description": "“非正规性统计”是所比较的国内生产总值误测解决方案之一。"
+        },
+        "ar": {
+          "name": "إحصاءات الاقتصاد غير الرسمي (حل القياس الخاطئ للناتج المحلي الإجمالي)",
+          "description": "«إحصاءات الاقتصاد غير الرسمي» أحد حلول القياس الخاطئ للناتج المحلي الإجمالي المقارنة."
+        }
+      }
     },
     {
       "name": "GDP rebasing",
       "from": "rebasing",
       "verb": "of",
-      "to": "GDP"
+      "to": "GDP",
+      "translations": {
+        "de": {
+          "name": "BIP-Umbasierung"
+        },
+        "it": {
+          "name": "ribasamento del PIL"
+        },
+        "fr": {
+          "name": "changement de base du PIB"
+        },
+        "es": {
+          "name": "cambio de base del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值基期调整"
+        },
+        "ar": {
+          "name": "تغيير سنة الأساس للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "regular GDP rebasing",
       "from": "GDP rebasing",
       "verb": "kind of",
       "to": "regular",
-      "description": "the update of the base year and of the data sources of the national accounts at least every five years"
+      "description": "the update of the base year and of the data sources of the national accounts at least every five years",
+      "translations": {
+        "de": {
+          "name": "regelmäßige BIP-Umbasierung",
+          "description": "die Aktualisierung des Basisjahres und der Datenquellen der volkswirtschaftlichen Gesamtrechnungen mindestens alle fünf Jahre"
+        },
+        "it": {
+          "name": "ribasamento regolare del PIL",
+          "description": "l'aggiornamento dell'anno base e delle fonti dei dati dei conti nazionali almeno ogni cinque anni"
+        },
+        "fr": {
+          "name": "changement de base régulier du PIB",
+          "description": "la mise à jour de l'année de base et des sources de données des comptes nationaux au moins tous les cinq ans"
+        },
+        "es": {
+          "name": "cambio de base regular del PIB",
+          "description": "la actualización del año base y de las fuentes de datos de las cuentas nacionales al menos cada cinco años"
+        },
+        "zh": {
+          "name": "定期国内生产总值基期调整",
+          "description": "至少每五年更新一次国民账户的基准年和数据来源"
+        },
+        "ar": {
+          "name": "تغيير منتظم لسنة الأساس للناتج المحلي الإجمالي",
+          "description": "تحديث سنة الأساس ومصادر بيانات الحسابات القومية مرة كل خمس سنوات على الأقل"
+        }
+      }
     },
     {
       "name": "regular GDP rebasing (GDP mismeasurement solution)",
       "from": "regular GDP rebasing",
       "verb": "is a",
       "to": "GDP mismeasurement solution",
-      "description": "'regular GDP rebasing' is one of the compared GDP mismeasurement solutions."
+      "description": "'regular GDP rebasing' is one of the compared GDP mismeasurement solutions.",
+      "translations": {
+        "de": {
+          "name": "regelmäßige BIP-Umbasierung (Lösung gegen die BIP-Fehlmessung)",
+          "description": "„regelmäßige BIP-Umbasierung“ ist eine der verglichenen Lösungen gegen die BIP-Fehlmessung."
+        },
+        "it": {
+          "name": "ribasamento regolare del PIL (soluzione alla misurazione errata del PIL)",
+          "description": "«ribasamento regolare del PIL» è una delle soluzioni alla misurazione errata del PIL messe a confronto."
+        },
+        "fr": {
+          "name": "changement de base régulier du PIB (solution à la mauvaise mesure du PIB)",
+          "description": "« changement de base régulier du PIB » est l'une des solutions à la mauvaise mesure du PIB qui sont comparées."
+        },
+        "es": {
+          "name": "cambio de base regular del PIB (solución a la medición errónea del PIB)",
+          "description": "«cambio de base regular del PIB» es una de las soluciones a la medición errónea del PIB que se comparan."
+        },
+        "zh": {
+          "name": "定期国内生产总值基期调整（国内生产总值误测解决方案）",
+          "description": "“定期国内生产总值基期调整”是所比较的国内生产总值误测解决方案之一。"
+        },
+        "ar": {
+          "name": "تغيير منتظم لسنة الأساس للناتج المحلي الإجمالي (حل القياس الخاطئ للناتج المحلي الإجمالي)",
+          "description": "«تغيير منتظم لسنة الأساس للناتج المحلي الإجمالي» أحد حلول القياس الخاطئ للناتج المحلي الإجمالي المقارنة."
+        }
+      }
     },
     {
       "name": "SNA update",
       "from": "update",
       "verb": "of",
       "to": "SNA",
-      "description": "the implementation of the 2025 System of National Accounts with its treatment of the digital economy, the informal economy and the depletion of natural resources"
+      "description": "the implementation of the 2025 System of National Accounts with its treatment of the digital economy, the informal economy and the depletion of natural resources",
+      "translations": {
+        "de": {
+          "name": "SNA-Aktualisierung",
+          "description": "die Umsetzung des Systems Volkswirtschaftlicher Gesamtrechnungen 2025 mit seiner Behandlung der digitalen Wirtschaft, der informellen Wirtschaft und der Erschöpfung natürlicher Ressourcen"
+        },
+        "it": {
+          "name": "aggiornamento dello SNA",
+          "description": "l'attuazione del Sistema dei conti nazionali 2025 con il suo trattamento dell'economia digitale, dell'economia informale e dell'esaurimento delle risorse naturali"
+        },
+        "fr": {
+          "name": "mise à jour du SCN",
+          "description": "la mise en œuvre du Système de comptabilité nationale 2025 avec son traitement de l'économie numérique, de l'économie informelle et de l'épuisement des ressources naturelles"
+        },
+        "es": {
+          "name": "actualización del SCN",
+          "description": "la aplicación del Sistema de Cuentas Nacionales 2025 con su tratamiento de la economía digital, la economía informal y el agotamiento de los recursos naturales"
+        },
+        "zh": {
+          "name": "国民账户体系更新",
+          "description": "实施《2025年国民账户体系》及其对数字经济、非正规经济和自然资源耗减的处理方法"
+        },
+        "ar": {
+          "name": "تحديث نظام الحسابات القومية",
+          "description": "تطبيق نظام الحسابات القومية لعام 2025 بما يتضمنه من معالجة للاقتصاد الرقمي والاقتصاد غير الرسمي واستنفاد الموارد الطبيعية"
+        }
+      }
     },
     {
       "name": "SNA update (GDP mismeasurement solution)",
       "from": "SNA update",
       "verb": "is a",
       "to": "GDP mismeasurement solution",
-      "description": "'SNA update' is one of the compared GDP mismeasurement solutions."
+      "description": "'SNA update' is one of the compared GDP mismeasurement solutions.",
+      "translations": {
+        "de": {
+          "name": "SNA-Aktualisierung (Lösung gegen die BIP-Fehlmessung)",
+          "description": "„SNA-Aktualisierung“ ist eine der verglichenen Lösungen gegen die BIP-Fehlmessung."
+        },
+        "it": {
+          "name": "aggiornamento dello SNA (soluzione alla misurazione errata del PIL)",
+          "description": "«aggiornamento dello SNA» è una delle soluzioni alla misurazione errata del PIL messe a confronto."
+        },
+        "fr": {
+          "name": "mise à jour du SCN (solution à la mauvaise mesure du PIB)",
+          "description": "« mise à jour du SCN » est l'une des solutions à la mauvaise mesure du PIB qui sont comparées."
+        },
+        "es": {
+          "name": "actualización del SCN (solución a la medición errónea del PIB)",
+          "description": "«actualización del SCN» es una de las soluciones a la medición errónea del PIB que se comparan."
+        },
+        "zh": {
+          "name": "国民账户体系更新（国内生产总值误测解决方案）",
+          "description": "“国民账户体系更新”是所比较的国内生产总值误测解决方案之一。"
+        },
+        "ar": {
+          "name": "تحديث نظام الحسابات القومية (حل القياس الخاطئ للناتج المحلي الإجمالي)",
+          "description": "«تحديث نظام الحسابات القومية» أحد حلول القياس الخاطئ للناتج المحلي الإجمالي المقارنة."
+        }
+      }
     },
     {
       "name": "net savings",
       "from": "savings",
       "verb": "kind of",
-      "to": "net"
+      "to": "net",
+      "translations": {
+        "de": {
+          "name": "Nettoersparnis"
+        },
+        "it": {
+          "name": "risparmio netto"
+        },
+        "fr": {
+          "name": "épargne nette"
+        },
+        "es": {
+          "name": "ahorro neto"
+        },
+        "zh": {
+          "name": "净储蓄"
+        },
+        "ar": {
+          "name": "صافي المدخرات"
+        }
+      }
     },
     {
       "name": "adjusted net savings",
       "from": "net savings",
       "verb": "kind of",
       "to": "adjusted",
-      "description": "the savings of a country minus the depreciation, the depletion of the natural resources and the pollution damage, plus the education spending"
+      "description": "the savings of a country minus the depreciation, the depletion of the natural resources and the pollution damage, plus the education spending",
+      "translations": {
+        "de": {
+          "name": "bereinigte Nettoersparnis",
+          "description": "die Ersparnis eines Landes abzüglich der Abschreibungen, der Erschöpfung der natürlichen Ressourcen und der Schäden durch Umweltverschmutzung, zuzüglich der Bildungsausgaben"
+        },
+        "it": {
+          "name": "risparmio netto corretto",
+          "description": "il risparmio di un paese meno l'ammortamento, l'esaurimento delle risorse naturali e i danni da inquinamento, più la spesa per l'istruzione"
+        },
+        "fr": {
+          "name": "épargne nette ajustée",
+          "description": "l'épargne d'un pays moins la dépréciation, l'épuisement des ressources naturelles et les dommages dus à la pollution, plus les dépenses d'éducation"
+        },
+        "es": {
+          "name": "ahorro neto ajustado",
+          "description": "el ahorro de un país menos la depreciación, el agotamiento de los recursos naturales y los daños por contaminación, más el gasto en educación"
+        },
+        "zh": {
+          "name": "调整后净储蓄",
+          "description": "一国的储蓄减去折旧、自然资源耗减和污染损害，再加上教育支出"
+        },
+        "ar": {
+          "name": "صافي المدخرات المعدلة",
+          "description": "مدخرات بلد ما مطروحًا منها الإهلاك واستنفاد الموارد الطبيعية وأضرار التلوث، مضافًا إليها الإنفاق على التعليم"
+        }
+      }
     },
     {
       "name": "adjusted net savings (GDP mismeasurement solution)",
       "from": "adjusted net savings",
       "verb": "is a",
       "to": "GDP mismeasurement solution",
-      "description": "'adjusted net savings' is one of the compared GDP mismeasurement solutions."
+      "description": "'adjusted net savings' is one of the compared GDP mismeasurement solutions.",
+      "translations": {
+        "de": {
+          "name": "bereinigte Nettoersparnis (Lösung gegen die BIP-Fehlmessung)",
+          "description": "„bereinigte Nettoersparnis“ ist eine der verglichenen Lösungen gegen die BIP-Fehlmessung."
+        },
+        "it": {
+          "name": "risparmio netto corretto (soluzione alla misurazione errata del PIL)",
+          "description": "«risparmio netto corretto» è una delle soluzioni alla misurazione errata del PIL messe a confronto."
+        },
+        "fr": {
+          "name": "épargne nette ajustée (solution à la mauvaise mesure du PIB)",
+          "description": "« épargne nette ajustée » est l'une des solutions à la mauvaise mesure du PIB qui sont comparées."
+        },
+        "es": {
+          "name": "ahorro neto ajustado (solución a la medición errónea del PIB)",
+          "description": "«ahorro neto ajustado» es una de las soluciones a la medición errónea del PIB que se comparan."
+        },
+        "zh": {
+          "name": "调整后净储蓄（国内生产总值误测解决方案）",
+          "description": "“调整后净储蓄”是所比较的国内生产总值误测解决方案之一。"
+        },
+        "ar": {
+          "name": "صافي المدخرات المعدلة (حل القياس الخاطئ للناتج المحلي الإجمالي)",
+          "description": "«صافي المدخرات المعدلة» أحد حلول القياس الخاطئ للناتج المحلي الإجمالي المقارنة."
+        }
+      }
     },
     {
       "name": "inclusive wealth",
       "from": "wealth",
       "verb": "kind of",
-      "to": "inclusive"
+      "to": "inclusive",
+      "translations": {
+        "de": {
+          "name": "inklusives Vermögen"
+        },
+        "it": {
+          "name": "ricchezza inclusiva"
+        },
+        "fr": {
+          "name": "richesse inclusive"
+        },
+        "es": {
+          "name": "riqueza inclusiva"
+        },
+        "zh": {
+          "name": "包容性财富"
+        },
+        "ar": {
+          "name": "الثروة الشاملة"
+        }
+      }
     },
     {
       "name": "inclusive wealth accounting",
       "from": "accounting",
       "verb": "of",
       "to": "inclusive wealth",
-      "description": "the measure of the produced, the human and the natural capital of a country together, so that the progress is judged by the change of the total wealth"
+      "description": "the measure of the produced, the human and the natural capital of a country together, so that the progress is judged by the change of the total wealth",
+      "translations": {
+        "de": {
+          "name": "Bilanzierung des inklusiven Vermögens",
+          "description": "die gemeinsame Messung des produzierten Kapitals, des Humankapitals und des Naturkapitals eines Landes, sodass der Fortschritt nach der Veränderung des Gesamtvermögens beurteilt wird"
+        },
+        "it": {
+          "name": "contabilità della ricchezza inclusiva",
+          "description": "la misura congiunta del capitale prodotto, umano e naturale di un paese, così che il progresso sia giudicato in base alla variazione della ricchezza totale"
+        },
+        "fr": {
+          "name": "comptabilité de la richesse inclusive",
+          "description": "la mesure conjointe du capital produit, du capital humain et du capital naturel d'un pays, de sorte que le progrès soit jugé à l'évolution de la richesse totale"
+        },
+        "es": {
+          "name": "contabilidad de la riqueza inclusiva",
+          "description": "la medición conjunta del capital producido, el humano y el natural de un país, de modo que el progreso se juzgue por la variación de la riqueza total"
+        },
+        "zh": {
+          "name": "包容性财富核算",
+          "description": "将一国的生产资本、人力资本和自然资本合并衡量，从而以总财富的变化来评判进步"
+        },
+        "ar": {
+          "name": "محاسبة الثروة الشاملة",
+          "description": "قياس رأس المال المنتَج والبشري والطبيعي لبلد ما معًا، بحيث يُحكم على التقدم من خلال تغير الثروة الإجمالية"
+        }
+      }
     },
     {
       "name": "inclusive wealth accounting (GDP mismeasurement solution)",
       "from": "inclusive wealth accounting",
       "verb": "is a",
       "to": "GDP mismeasurement solution",
-      "description": "'inclusive wealth accounting' is one of the compared GDP mismeasurement solutions."
+      "description": "'inclusive wealth accounting' is one of the compared GDP mismeasurement solutions.",
+      "translations": {
+        "de": {
+          "name": "Bilanzierung des inklusiven Vermögens (Lösung gegen die BIP-Fehlmessung)",
+          "description": "„Bilanzierung des inklusiven Vermögens“ ist eine der verglichenen Lösungen gegen die BIP-Fehlmessung."
+        },
+        "it": {
+          "name": "contabilità della ricchezza inclusiva (soluzione alla misurazione errata del PIL)",
+          "description": "«contabilità della ricchezza inclusiva» è una delle soluzioni alla misurazione errata del PIL messe a confronto."
+        },
+        "fr": {
+          "name": "comptabilité de la richesse inclusive (solution à la mauvaise mesure du PIB)",
+          "description": "« comptabilité de la richesse inclusive » est l'une des solutions à la mauvaise mesure du PIB qui sont comparées."
+        },
+        "es": {
+          "name": "contabilidad de la riqueza inclusiva (solución a la medición errónea del PIB)",
+          "description": "«contabilidad de la riqueza inclusiva» es una de las soluciones a la medición errónea del PIB que se comparan."
+        },
+        "zh": {
+          "name": "包容性财富核算（国内生产总值误测解决方案）",
+          "description": "“包容性财富核算”是所比较的国内生产总值误测解决方案之一。"
+        },
+        "ar": {
+          "name": "محاسبة الثروة الشاملة (حل القياس الخاطئ للناتج المحلي الإجمالي)",
+          "description": "«محاسبة الثروة الشاملة» أحد حلول القياس الخاطئ للناتج المحلي الإجمالي المقارنة."
+        }
+      }
     },
     {
       "name": "progress indicator",
       "from": "indicator",
       "verb": "of",
-      "to": "progress"
+      "to": "progress",
+      "translations": {
+        "de": {
+          "name": "Fortschrittsindikator"
+        },
+        "it": {
+          "name": "indicatore di progresso"
+        },
+        "fr": {
+          "name": "indicateur de progrès"
+        },
+        "es": {
+          "name": "indicador de progreso"
+        },
+        "zh": {
+          "name": "进步指标"
+        },
+        "ar": {
+          "name": "مؤشر التقدم"
+        }
+      }
     },
     {
       "name": "genuine progress indicator",
       "from": "progress indicator",
       "verb": "kind of",
       "to": "genuine",
-      "description": "an indicator that starts from the personal consumption, weights it by the inequality, adds the unpaid work and deducts the environmental and social costs"
+      "description": "an indicator that starts from the personal consumption, weights it by the inequality, adds the unpaid work and deducts the environmental and social costs",
+      "translations": {
+        "de": {
+          "name": "echter Fortschrittsindikator",
+          "description": "ein Indikator, der vom privaten Konsum ausgeht, ihn nach der Ungleichheit gewichtet, die unbezahlte Arbeit hinzurechnet und die ökologischen und sozialen Kosten abzieht"
+        },
+        "it": {
+          "name": "indicatore del progresso genuino",
+          "description": "un indicatore che parte dai consumi personali, li pondera per la disuguaglianza, aggiunge il lavoro non retribuito e sottrae i costi ambientali e sociali"
+        },
+        "fr": {
+          "name": "indicateur de progrès véritable",
+          "description": "un indicateur qui part de la consommation personnelle, la pondère par les inégalités, ajoute le travail non rémunéré et déduit les coûts environnementaux et sociaux"
+        },
+        "es": {
+          "name": "indicador de progreso genuino",
+          "description": "un indicador que parte del consumo personal, lo pondera por la desigualdad, añade el trabajo no remunerado y deduce los costes ambientales y sociales"
+        },
+        "zh": {
+          "name": "真正进步指标",
+          "description": "一种以个人消费为起点的指标，按不平等程度对其加权，加上无偿劳动，并扣除环境成本和社会成本"
+        },
+        "ar": {
+          "name": "مؤشر التقدم الأصيل",
+          "description": "مؤشر ينطلق من الاستهلاك الشخصي، ويرجّحه بحسب عدم المساواة، ويضيف العمل غير المدفوع، ويخصم التكاليف البيئية والاجتماعية"
+        }
+      }
     },
     {
       "name": "genuine progress indicator (GDP mismeasurement solution)",
       "from": "genuine progress indicator",
       "verb": "is a",
       "to": "GDP mismeasurement solution",
-      "description": "'genuine progress indicator' is one of the compared GDP mismeasurement solutions."
+      "description": "'genuine progress indicator' is one of the compared GDP mismeasurement solutions.",
+      "translations": {
+        "de": {
+          "name": "echter Fortschrittsindikator (Lösung gegen die BIP-Fehlmessung)",
+          "description": "„echter Fortschrittsindikator“ ist eine der verglichenen Lösungen gegen die BIP-Fehlmessung."
+        },
+        "it": {
+          "name": "indicatore del progresso genuino (soluzione alla misurazione errata del PIL)",
+          "description": "«indicatore del progresso genuino» è una delle soluzioni alla misurazione errata del PIL messe a confronto."
+        },
+        "fr": {
+          "name": "indicateur de progrès véritable (solution à la mauvaise mesure du PIB)",
+          "description": "« indicateur de progrès véritable » est l'une des solutions à la mauvaise mesure du PIB qui sont comparées."
+        },
+        "es": {
+          "name": "indicador de progreso genuino (solución a la medición errónea del PIB)",
+          "description": "«indicador de progreso genuino» es una de las soluciones a la medición errónea del PIB que se comparan."
+        },
+        "zh": {
+          "name": "真正进步指标（国内生产总值误测解决方案）",
+          "description": "“真正进步指标”是所比较的国内生产总值误测解决方案之一。"
+        },
+        "ar": {
+          "name": "مؤشر التقدم الأصيل (حل القياس الخاطئ للناتج المحلي الإجمالي)",
+          "description": "«مؤشر التقدم الأصيل» أحد حلول القياس الخاطئ للناتج المحلي الإجمالي المقارنة."
+        }
+      }
     },
     {
       "name": "wellbeing budget",
       "from": "budget",
       "verb": "of",
       "to": "wellbeing",
-      "description": "a public budget whose spending priorities are set and evaluated by indicators of the wellbeing and of the capital stocks instead of the growth"
+      "description": "a public budget whose spending priorities are set and evaluated by indicators of the wellbeing and of the capital stocks instead of the growth",
+      "translations": {
+        "de": {
+          "name": "Wohlbefindensbudget",
+          "description": "ein öffentlicher Haushalt, dessen Ausgabenprioritäten anhand von Indikatoren des Wohlbefindens und der Kapitalbestände statt des Wachstums festgelegt und bewertet werden"
+        },
+        "it": {
+          "name": "bilancio del benessere",
+          "description": "un bilancio pubblico le cui priorità di spesa sono fissate e valutate con indicatori del benessere e degli stock di capitale invece che della crescita"
+        },
+        "fr": {
+          "name": "budget du bien-être",
+          "description": "un budget public dont les priorités de dépenses sont fixées et évaluées à l'aide d'indicateurs du bien-être et des stocks de capital au lieu de la croissance"
+        },
+        "es": {
+          "name": "presupuesto de bienestar",
+          "description": "un presupuesto público cuyas prioridades de gasto se fijan y evalúan mediante indicadores del bienestar y de las existencias de capital en lugar del crecimiento"
+        },
+        "zh": {
+          "name": "幸福预算",
+          "description": "一种公共预算，其支出优先事项依据幸福感和资本存量的指标而非增长来确定和评估"
+        },
+        "ar": {
+          "name": "ميزانية الرفاه",
+          "description": "ميزانية عامة تُحدَّد أولويات إنفاقها وتُقيَّم بمؤشرات الرفاه ومخزونات رأس المال بدلًا من النمو"
+        }
+      }
     },
     {
       "name": "wellbeing budget (GDP mismeasurement solution)",
       "from": "wellbeing budget",
       "verb": "is a",
       "to": "GDP mismeasurement solution",
-      "description": "'wellbeing budget' is one of the compared GDP mismeasurement solutions."
+      "description": "'wellbeing budget' is one of the compared GDP mismeasurement solutions.",
+      "translations": {
+        "de": {
+          "name": "Wohlbefindensbudget (Lösung gegen die BIP-Fehlmessung)",
+          "description": "„Wohlbefindensbudget“ ist eine der verglichenen Lösungen gegen die BIP-Fehlmessung."
+        },
+        "it": {
+          "name": "bilancio del benessere (soluzione alla misurazione errata del PIL)",
+          "description": "«bilancio del benessere» è una delle soluzioni alla misurazione errata del PIL messe a confronto."
+        },
+        "fr": {
+          "name": "budget du bien-être (solution à la mauvaise mesure du PIB)",
+          "description": "« budget du bien-être » est l'une des solutions à la mauvaise mesure du PIB qui sont comparées."
+        },
+        "es": {
+          "name": "presupuesto de bienestar (solución a la medición errónea del PIB)",
+          "description": "«presupuesto de bienestar» es una de las soluciones a la medición errónea del PIB que se comparan."
+        },
+        "zh": {
+          "name": "幸福预算（国内生产总值误测解决方案）",
+          "description": "“幸福预算”是所比较的国内生产总值误测解决方案之一。"
+        },
+        "ar": {
+          "name": "ميزانية الرفاه (حل القياس الخاطئ للناتج المحلي الإجمالي)",
+          "description": "«ميزانية الرفاه» أحد حلول القياس الخاطئ للناتج المحلي الإجمالي المقارنة."
+        }
+      }
     },
     {
       "name": "progress dashboard",
       "from": "dashboard",
       "verb": "of",
       "to": "progress",
-      "description": "a small, globally agreed set of indicators of the social, economic, institutional and environmental progress that is reported next to the GDP"
+      "description": "a small, globally agreed set of indicators of the social, economic, institutional and environmental progress that is reported next to the GDP",
+      "translations": {
+        "de": {
+          "name": "Fortschritts-Dashboard",
+          "description": "ein kleiner, weltweit vereinbarter Satz von Indikatoren des sozialen, wirtschaftlichen, institutionellen und ökologischen Fortschritts, der neben dem BIP ausgewiesen wird"
+        },
+        "it": {
+          "name": "cruscotto del progresso",
+          "description": "un piccolo insieme di indicatori concordato a livello mondiale del progresso sociale, economico, istituzionale e ambientale, riportato accanto al PIL"
+        },
+        "fr": {
+          "name": "tableau de bord du progrès",
+          "description": "un petit ensemble d'indicateurs convenu à l'échelle mondiale du progrès social, économique, institutionnel et environnemental, publié à côté du PIB"
+        },
+        "es": {
+          "name": "cuadro de mando del progreso",
+          "description": "un pequeño conjunto de indicadores acordado a escala mundial del progreso social, económico, institucional y ambiental que se informa junto al PIB"
+        },
+        "zh": {
+          "name": "进步仪表板",
+          "description": "一小套全球商定的社会、经济、制度和环境进步指标，与国内生产总值并列报告"
+        },
+        "ar": {
+          "name": "لوحة معلومات التقدم",
+          "description": "مجموعة صغيرة متفق عليها عالميًا من مؤشرات التقدم الاجتماعي والاقتصادي والمؤسسي والبيئي، يُبلَّغ عنها إلى جانب الناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "progress dashboard (GDP mismeasurement solution)",
       "from": "progress dashboard",
       "verb": "is a",
       "to": "GDP mismeasurement solution",
-      "description": "'progress dashboard' is one of the compared GDP mismeasurement solutions."
+      "description": "'progress dashboard' is one of the compared GDP mismeasurement solutions.",
+      "translations": {
+        "de": {
+          "name": "Fortschritts-Dashboard (Lösung gegen die BIP-Fehlmessung)",
+          "description": "„Fortschritts-Dashboard“ ist eine der verglichenen Lösungen gegen die BIP-Fehlmessung."
+        },
+        "it": {
+          "name": "cruscotto del progresso (soluzione alla misurazione errata del PIL)",
+          "description": "«cruscotto del progresso» è una delle soluzioni alla misurazione errata del PIL messe a confronto."
+        },
+        "fr": {
+          "name": "tableau de bord du progrès (solution à la mauvaise mesure du PIB)",
+          "description": "« tableau de bord du progrès » est l'une des solutions à la mauvaise mesure du PIB qui sont comparées."
+        },
+        "es": {
+          "name": "cuadro de mando del progreso (solución a la medición errónea del PIB)",
+          "description": "«cuadro de mando del progreso» es una de las soluciones a la medición errónea del PIB que se comparan."
+        },
+        "zh": {
+          "name": "进步仪表板（国内生产总值误测解决方案）",
+          "description": "“进步仪表板”是所比较的国内生产总值误测解决方案之一。"
+        },
+        "ar": {
+          "name": "لوحة معلومات التقدم (حل القياس الخاطئ للناتج المحلي الإجمالي)",
+          "description": "«لوحة معلومات التقدم» أحد حلول القياس الخاطئ للناتج المحلي الإجمالي المقارنة."
+        }
+      }
     },
     {
       "name": "environmental damage",
       "from": "damage",
       "verb": "kind of",
-      "to": "environmental"
+      "to": "environmental",
+      "translations": {
+        "de": {
+          "name": "Umweltschaden"
+        },
+        "it": {
+          "name": "danno ambientale"
+        },
+        "fr": {
+          "name": "dommage environnemental"
+        },
+        "es": {
+          "name": "daño ambiental"
+        },
+        "zh": {
+          "name": "环境损害"
+        },
+        "ar": {
+          "name": "ضرر بيئي"
+        }
+      }
     },
     {
       "name": "environmental damage accounting",
       "from": "accounting",
       "verb": "of",
       "to": "environmental damage",
-      "description": "the deduction of the external damage of the emissions from the value added of each industry in an official supplementary account"
+      "description": "the deduction of the external damage of the emissions from the value added of each industry in an official supplementary account",
+      "translations": {
+        "de": {
+          "name": "Umweltschadensbilanzierung",
+          "description": "der Abzug des externen Schadens der Emissionen von der Wertschöpfung jeder Branche in einem amtlichen Ergänzungskonto"
+        },
+        "it": {
+          "name": "contabilità del danno ambientale",
+          "description": "la deduzione del danno esterno delle emissioni dal valore aggiunto di ciascun settore in un conto supplementare ufficiale"
+        },
+        "fr": {
+          "name": "comptabilité des dommages environnementaux",
+          "description": "la déduction du dommage externe des émissions de la valeur ajoutée de chaque branche dans un compte supplémentaire officiel"
+        },
+        "es": {
+          "name": "contabilidad del daño ambiental",
+          "description": "la deducción del daño externo de las emisiones del valor añadido de cada sector en una cuenta complementaria oficial"
+        },
+        "zh": {
+          "name": "环境损害核算",
+          "description": "在官方补充账户中从各行业的增加值中扣除排放的外部损害"
+        },
+        "ar": {
+          "name": "محاسبة الضرر البيئي",
+          "description": "خصم الضرر الخارجي للانبعاثات من القيمة المضافة لكل صناعة في حساب تكميلي رسمي"
+        }
+      }
     },
     {
       "name": "environmental damage accounting (GDP mismeasurement solution)",
       "from": "environmental damage accounting",
       "verb": "is a",
       "to": "GDP mismeasurement solution",
-      "description": "'environmental damage accounting' is one of the compared GDP mismeasurement solutions."
+      "description": "'environmental damage accounting' is one of the compared GDP mismeasurement solutions.",
+      "translations": {
+        "de": {
+          "name": "Umweltschadensbilanzierung (Lösung gegen die BIP-Fehlmessung)",
+          "description": "„Umweltschadensbilanzierung“ ist eine der verglichenen Lösungen gegen die BIP-Fehlmessung."
+        },
+        "it": {
+          "name": "contabilità del danno ambientale (soluzione alla misurazione errata del PIL)",
+          "description": "«contabilità del danno ambientale» è una delle soluzioni alla misurazione errata del PIL messe a confronto."
+        },
+        "fr": {
+          "name": "comptabilité des dommages environnementaux (solution à la mauvaise mesure du PIB)",
+          "description": "« comptabilité des dommages environnementaux » est l'une des solutions à la mauvaise mesure du PIB qui sont comparées."
+        },
+        "es": {
+          "name": "contabilidad del daño ambiental (solución a la medición errónea del PIB)",
+          "description": "«contabilidad del daño ambiental» es una de las soluciones a la medición errónea del PIB que se comparan."
+        },
+        "zh": {
+          "name": "环境损害核算（国内生产总值误测解决方案）",
+          "description": "“环境损害核算”是所比较的国内生产总值误测解决方案之一。"
+        },
+        "ar": {
+          "name": "محاسبة الضرر البيئي (حل القياس الخاطئ للناتج المحلي الإجمالي)",
+          "description": "«محاسبة الضرر البيئي» أحد حلول القياس الخاطئ للناتج المحلي الإجمالي المقارنة."
+        }
+      }
     },
     {
       "name": "emission accounts",
       "from": "accounts",
       "verb": "of",
       "to": "emission",
-      "description": "physical accounts of the greenhouse gas and air pollutant emissions by industry and household, consistent with the national accounts"
+      "description": "physical accounts of the greenhouse gas and air pollutant emissions by industry and household, consistent with the national accounts",
+      "translations": {
+        "de": {
+          "name": "Emissionskonten",
+          "description": "physische Konten der Emissionen von Treibhausgasen und Luftschadstoffen nach Branchen und Haushalten, konsistent mit den volkswirtschaftlichen Gesamtrechnungen"
+        },
+        "it": {
+          "name": "conti delle emissioni",
+          "description": "conti fisici delle emissioni di gas serra e di inquinanti atmosferici per settore e per famiglia, coerenti con i conti nazionali"
+        },
+        "fr": {
+          "name": "comptes des émissions",
+          "description": "comptes physiques des émissions de gaz à effet de serre et de polluants atmosphériques par branche et par ménage, cohérents avec les comptes nationaux"
+        },
+        "es": {
+          "name": "cuentas de emisiones",
+          "description": "cuentas físicas de las emisiones de gases de efecto invernadero y de contaminantes atmosféricos por sector y por hogar, coherentes con las cuentas nacionales"
+        },
+        "zh": {
+          "name": "排放账户",
+          "description": "按行业和住户划分的温室气体和空气污染物排放实物账户，与国民账户保持一致"
+        },
+        "ar": {
+          "name": "حسابات الانبعاثات",
+          "description": "حسابات مادية لانبعاثات غازات الدفيئة وملوثات الهواء حسب الصناعة والأسرة المعيشية، متسقة مع الحسابات القومية"
+        }
+      }
     },
     {
       "name": "emission accounts (GDP mismeasurement solution)",
       "from": "emission accounts",
       "verb": "is a",
       "to": "GDP mismeasurement solution",
-      "description": "'emission accounts' is one of the compared GDP mismeasurement solutions."
+      "description": "'emission accounts' is one of the compared GDP mismeasurement solutions.",
+      "translations": {
+        "de": {
+          "name": "Emissionskonten (Lösung gegen die BIP-Fehlmessung)",
+          "description": "„Emissionskonten“ ist eine der verglichenen Lösungen gegen die BIP-Fehlmessung."
+        },
+        "it": {
+          "name": "conti delle emissioni (soluzione alla misurazione errata del PIL)",
+          "description": "«conti delle emissioni» è una delle soluzioni alla misurazione errata del PIL messe a confronto."
+        },
+        "fr": {
+          "name": "comptes des émissions (solution à la mauvaise mesure du PIB)",
+          "description": "« comptes des émissions » est l'une des solutions à la mauvaise mesure du PIB qui sont comparées."
+        },
+        "es": {
+          "name": "cuentas de emisiones (solución a la medición errónea del PIB)",
+          "description": "«cuentas de emisiones» es una de las soluciones a la medición errónea del PIB que se comparan."
+        },
+        "zh": {
+          "name": "排放账户（国内生产总值误测解决方案）",
+          "description": "“排放账户”是所比较的国内生产总值误测解决方案之一。"
+        },
+        "ar": {
+          "name": "حسابات الانبعاثات (حل القياس الخاطئ للناتج المحلي الإجمالي)",
+          "description": "«حسابات الانبعاثات» أحد حلول القياس الخاطئ للناتج المحلي الإجمالي المقارنة."
+        }
+      }
     },
     {
       "name": "green GDP",
       "from": "GDP",
       "verb": "kind of",
       "to": "green",
-      "description": "the GDP minus the depletion of the natural resources and the cost of the environmental degradation, published as a headline number"
+      "description": "the GDP minus the depletion of the natural resources and the cost of the environmental degradation, published as a headline number",
+      "translations": {
+        "de": {
+          "name": "grünes BIP",
+          "description": "das BIP abzüglich der Erschöpfung der natürlichen Ressourcen und der Kosten der Umweltzerstörung, veröffentlicht als Hauptkennzahl"
+        },
+        "it": {
+          "name": "PIL verde",
+          "description": "il PIL meno l'esaurimento delle risorse naturali e il costo del degrado ambientale, pubblicato come dato principale"
+        },
+        "fr": {
+          "name": "PIB vert",
+          "description": "le PIB moins l'épuisement des ressources naturelles et le coût de la dégradation de l'environnement, publié comme chiffre phare"
+        },
+        "es": {
+          "name": "PIB verde",
+          "description": "el PIB menos el agotamiento de los recursos naturales y el coste de la degradación ambiental, publicado como cifra principal"
+        },
+        "zh": {
+          "name": "绿色国内生产总值",
+          "description": "国内生产总值减去自然资源耗减和环境退化成本，作为核心数字发布"
+        },
+        "ar": {
+          "name": "الناتج المحلي الإجمالي الأخضر",
+          "description": "الناتج المحلي الإجمالي مطروحًا منه استنفاد الموارد الطبيعية وتكلفة التدهور البيئي، ويُنشر كرقم رئيسي"
+        }
+      }
     },
     {
       "name": "green GDP (GDP mismeasurement solution)",
       "from": "green GDP",
       "verb": "is a",
       "to": "GDP mismeasurement solution",
-      "description": "'green GDP' is one of the compared GDP mismeasurement solutions."
+      "description": "'green GDP' is one of the compared GDP mismeasurement solutions.",
+      "translations": {
+        "de": {
+          "name": "grünes BIP (Lösung gegen die BIP-Fehlmessung)",
+          "description": "„grünes BIP“ ist eine der verglichenen Lösungen gegen die BIP-Fehlmessung."
+        },
+        "it": {
+          "name": "PIL verde (soluzione alla misurazione errata del PIL)",
+          "description": "«PIL verde» è una delle soluzioni alla misurazione errata del PIL messe a confronto."
+        },
+        "fr": {
+          "name": "PIB vert (solution à la mauvaise mesure du PIB)",
+          "description": "« PIB vert » est l'une des solutions à la mauvaise mesure du PIB qui sont comparées."
+        },
+        "es": {
+          "name": "PIB verde (solución a la medición errónea del PIB)",
+          "description": "«PIB verde» es una de las soluciones a la medición errónea del PIB que se comparan."
+        },
+        "zh": {
+          "name": "绿色国内生产总值（国内生产总值误测解决方案）",
+          "description": "“绿色国内生产总值”是所比较的国内生产总值误测解决方案之一。"
+        },
+        "ar": {
+          "name": "الناتج المحلي الإجمالي الأخضر (حل القياس الخاطئ للناتج المحلي الإجمالي)",
+          "description": "«الناتج المحلي الإجمالي الأخضر» أحد حلول القياس الخاطئ للناتج المحلي الإجمالي المقارنة."
+        }
+      }
     },
     {
       "name": "domestic product",
@@ -704,14 +2340,66 @@
       "from": "domestic product",
       "verb": "kind of",
       "to": "net",
-      "description": "the use of the GDP minus the depreciation of the produced capital as the headline measure of the economic output"
+      "description": "the use of the GDP minus the depreciation of the produced capital as the headline measure of the economic output",
+      "translations": {
+        "de": {
+          "name": "Nettoinlandsprodukt",
+          "description": "die Verwendung des BIP abzüglich der Abschreibungen auf das produzierte Kapital als Hauptmaß der Wirtschaftsleistung"
+        },
+        "it": {
+          "name": "prodotto interno netto",
+          "description": "l'uso del PIL meno l'ammortamento del capitale prodotto come misura principale della produzione economica"
+        },
+        "fr": {
+          "name": "produit intérieur net",
+          "description": "l'utilisation du PIB moins la dépréciation du capital produit comme mesure phare de la production économique"
+        },
+        "es": {
+          "name": "producto interno neto",
+          "description": "el uso del PIB menos la depreciación del capital producido como medida principal de la producción económica"
+        },
+        "zh": {
+          "name": "国内生产净值",
+          "description": "以国内生产总值减去已生产资本的折旧作为经济产出的核心衡量指标"
+        },
+        "ar": {
+          "name": "صافي الناتج المحلي",
+          "description": "استخدام الناتج المحلي الإجمالي مطروحًا منه إهلاك رأس المال المنتَج كمقياس رئيسي للناتج الاقتصادي"
+        }
+      }
     },
     {
       "name": "net domestic product (GDP mismeasurement solution)",
       "from": "net domestic product",
       "verb": "is a",
       "to": "GDP mismeasurement solution",
-      "description": "'net domestic product' is one of the compared GDP mismeasurement solutions."
+      "description": "'net domestic product' is one of the compared GDP mismeasurement solutions.",
+      "translations": {
+        "de": {
+          "name": "Nettoinlandsprodukt (Lösung gegen die BIP-Fehlmessung)",
+          "description": "„Nettoinlandsprodukt“ ist eine der verglichenen Lösungen gegen die BIP-Fehlmessung."
+        },
+        "it": {
+          "name": "prodotto interno netto (soluzione alla misurazione errata del PIL)",
+          "description": "«prodotto interno netto» è una delle soluzioni alla misurazione errata del PIL messe a confronto."
+        },
+        "fr": {
+          "name": "produit intérieur net (solution à la mauvaise mesure du PIB)",
+          "description": "« produit intérieur net » est l'une des solutions à la mauvaise mesure du PIB qui sont comparées."
+        },
+        "es": {
+          "name": "producto interno neto (solución a la medición errónea del PIB)",
+          "description": "«producto interno neto» es una de las soluciones a la medición errónea del PIB que se comparan."
+        },
+        "zh": {
+          "name": "国内生产净值（国内生产总值误测解决方案）",
+          "description": "“国内生产净值”是所比较的国内生产总值误测解决方案之一。"
+        },
+        "ar": {
+          "name": "صافي الناتج المحلي (حل القياس الخاطئ للناتج المحلي الإجمالي)",
+          "description": "«صافي الناتج المحلي» أحد حلول القياس الخاطئ للناتج المحلي الإجمالي المقارنة."
+        }
+      }
     },
     {
       "name": "social cost",
@@ -729,67 +2417,309 @@
       "from": "social cost of carbon",
       "verb": "is a",
       "to": "GDP mismeasurement solution",
-      "description": "'social cost of carbon' is one of the compared GDP mismeasurement solutions."
+      "description": "'social cost of carbon' is one of the compared GDP mismeasurement solutions.",
+      "translations": {
+        "de": {
+          "name": "soziale Kosten des Kohlenstoffs (Lösung gegen die BIP-Fehlmessung)",
+          "description": "„soziale Kosten des Kohlenstoffs“ ist eine der verglichenen Lösungen gegen die BIP-Fehlmessung."
+        },
+        "it": {
+          "name": "costo sociale del carbonio (soluzione alla misurazione errata del PIL)",
+          "description": "«costo sociale del carbonio» è una delle soluzioni alla misurazione errata del PIL messe a confronto."
+        },
+        "fr": {
+          "name": "coût social du carbone (solution à la mauvaise mesure du PIB)",
+          "description": "« coût social du carbone » est l'une des solutions à la mauvaise mesure du PIB qui sont comparées."
+        },
+        "es": {
+          "name": "coste social del carbono (solución a la medición errónea del PIB)",
+          "description": "«coste social del carbono» es una de las soluciones a la medición errónea del PIB que se comparan."
+        },
+        "zh": {
+          "name": "碳的社会成本（国内生产总值误测解决方案）",
+          "description": "“碳的社会成本”是所比较的国内生产总值误测解决方案之一。"
+        },
+        "ar": {
+          "name": "التكلفة الاجتماعية للكربون (حل القياس الخاطئ للناتج المحلي الإجمالي)",
+          "description": "«التكلفة الاجتماعية للكربون» أحد حلول القياس الخاطئ للناتج المحلي الإجمالي المقارنة."
+        }
+      }
     },
     {
       "name": "true cost",
       "from": "cost",
       "verb": "kind of",
-      "to": "true"
+      "to": "true",
+      "translations": {
+        "de": {
+          "name": "wahre Kosten"
+        },
+        "it": {
+          "name": "costo reale"
+        },
+        "fr": {
+          "name": "coût réel"
+        },
+        "es": {
+          "name": "coste real"
+        },
+        "zh": {
+          "name": "真实成本"
+        },
+        "ar": {
+          "name": "التكلفة الحقيقية"
+        }
+      }
     },
     {
       "name": "true cost accounting",
       "from": "accounting",
       "verb": "of",
       "to": "true cost",
-      "description": "the calculation of the hidden environmental, health and social costs of products such as food, so that they can be shown next to the market price"
+      "description": "the calculation of the hidden environmental, health and social costs of products such as food, so that they can be shown next to the market price",
+      "translations": {
+        "de": {
+          "name": "Bilanzierung der wahren Kosten",
+          "description": "die Berechnung der versteckten ökologischen, gesundheitlichen und sozialen Kosten von Produkten wie Lebensmitteln, sodass sie neben dem Marktpreis ausgewiesen werden können"
+        },
+        "it": {
+          "name": "contabilità dei costi reali",
+          "description": "il calcolo dei costi ambientali, sanitari e sociali nascosti di prodotti come gli alimenti, così che possano essere mostrati accanto al prezzo di mercato"
+        },
+        "fr": {
+          "name": "comptabilité des coûts réels",
+          "description": "le calcul des coûts environnementaux, sanitaires et sociaux cachés de produits tels que l'alimentation, afin qu'ils puissent être affichés à côté du prix du marché"
+        },
+        "es": {
+          "name": "contabilidad de costes reales",
+          "description": "el cálculo de los costes ambientales, sanitarios y sociales ocultos de productos como los alimentos, para que puedan mostrarse junto al precio de mercado"
+        },
+        "zh": {
+          "name": "真实成本核算",
+          "description": "计算食品等产品隐藏的环境成本、健康成本和社会成本，使其能够与市场价格并列显示"
+        },
+        "ar": {
+          "name": "محاسبة التكلفة الحقيقية",
+          "description": "حساب التكاليف البيئية والصحية والاجتماعية الخفية لمنتجات مثل الغذاء، بحيث يمكن عرضها إلى جانب سعر السوق"
+        }
+      }
     },
     {
       "name": "true cost accounting (GDP mismeasurement solution)",
       "from": "true cost accounting",
       "verb": "is a",
       "to": "GDP mismeasurement solution",
-      "description": "'true cost accounting' is one of the compared GDP mismeasurement solutions."
+      "description": "'true cost accounting' is one of the compared GDP mismeasurement solutions.",
+      "translations": {
+        "de": {
+          "name": "Bilanzierung der wahren Kosten (Lösung gegen die BIP-Fehlmessung)",
+          "description": "„Bilanzierung der wahren Kosten“ ist eine der verglichenen Lösungen gegen die BIP-Fehlmessung."
+        },
+        "it": {
+          "name": "contabilità dei costi reali (soluzione alla misurazione errata del PIL)",
+          "description": "«contabilità dei costi reali» è una delle soluzioni alla misurazione errata del PIL messe a confronto."
+        },
+        "fr": {
+          "name": "comptabilité des coûts réels (solution à la mauvaise mesure du PIB)",
+          "description": "« comptabilité des coûts réels » est l'une des solutions à la mauvaise mesure du PIB qui sont comparées."
+        },
+        "es": {
+          "name": "contabilidad de costes reales (solución a la medición errónea del PIB)",
+          "description": "«contabilidad de costes reales» es una de las soluciones a la medición errónea del PIB que se comparan."
+        },
+        "zh": {
+          "name": "真实成本核算（国内生产总值误测解决方案）",
+          "description": "“真实成本核算”是所比较的国内生产总值误测解决方案之一。"
+        },
+        "ar": {
+          "name": "محاسبة التكلفة الحقيقية (حل القياس الخاطئ للناتج المحلي الإجمالي)",
+          "description": "«محاسبة التكلفة الحقيقية» أحد حلول القياس الخاطئ للناتج المحلي الإجمالي المقارنة."
+        }
+      }
     },
     {
       "name": "sustainability reporting",
       "from": "reporting",
       "verb": "of",
-      "to": "sustainability"
+      "to": "sustainability",
+      "translations": {
+        "de": {
+          "name": "Nachhaltigkeitsberichterstattung"
+        },
+        "it": {
+          "name": "rendicontazione di sostenibilità"
+        },
+        "fr": {
+          "name": "reporting de durabilité"
+        },
+        "es": {
+          "name": "información sobre sostenibilidad"
+        },
+        "zh": {
+          "name": "可持续性报告"
+        },
+        "ar": {
+          "name": "إعداد تقارير الاستدامة"
+        }
+      }
     },
     {
       "name": "corporate sustainability reporting",
       "from": "sustainability reporting",
       "verb": "kind of",
       "to": "corporate",
-      "description": "the mandatory report of the large companies on their emissions, resource use and social impact with audited standards"
+      "description": "the mandatory report of the large companies on their emissions, resource use and social impact with audited standards",
+      "translations": {
+        "de": {
+          "name": "Nachhaltigkeitsberichterstattung von Unternehmen",
+          "description": "der verpflichtende Bericht der großen Unternehmen über ihre Emissionen, ihren Ressourcenverbrauch und ihre sozialen Auswirkungen nach geprüften Standards"
+        },
+        "it": {
+          "name": "rendicontazione societaria di sostenibilità",
+          "description": "la relazione obbligatoria delle grandi imprese sulle loro emissioni, sull'uso delle risorse e sull'impatto sociale secondo standard sottoposti a revisione"
+        },
+        "fr": {
+          "name": "reporting de durabilité des entreprises",
+          "description": "le rapport obligatoire des grandes entreprises sur leurs émissions, leur utilisation des ressources et leur impact social selon des normes auditées"
+        },
+        "es": {
+          "name": "información corporativa sobre sostenibilidad",
+          "description": "el informe obligatorio de las grandes empresas sobre sus emisiones, su uso de recursos y su impacto social con normas auditadas"
+        },
+        "zh": {
+          "name": "企业可持续性报告",
+          "description": "大型企业依照经审计的标准就其排放、资源使用和社会影响提交的强制性报告"
+        },
+        "ar": {
+          "name": "إعداد تقارير الاستدامة للشركات",
+          "description": "التقرير الإلزامي للشركات الكبيرة عن انبعاثاتها واستخدامها للموارد وأثرها الاجتماعي وفق معايير خاضعة للتدقيق"
+        }
+      }
     },
     {
       "name": "corporate sustainability reporting (GDP mismeasurement solution)",
       "from": "corporate sustainability reporting",
       "verb": "is a",
       "to": "GDP mismeasurement solution",
-      "description": "'corporate sustainability reporting' is one of the compared GDP mismeasurement solutions."
+      "description": "'corporate sustainability reporting' is one of the compared GDP mismeasurement solutions.",
+      "translations": {
+        "de": {
+          "name": "Nachhaltigkeitsberichterstattung von Unternehmen (Lösung gegen die BIP-Fehlmessung)",
+          "description": "„Nachhaltigkeitsberichterstattung von Unternehmen“ ist eine der verglichenen Lösungen gegen die BIP-Fehlmessung."
+        },
+        "it": {
+          "name": "rendicontazione societaria di sostenibilità (soluzione alla misurazione errata del PIL)",
+          "description": "«rendicontazione societaria di sostenibilità» è una delle soluzioni alla misurazione errata del PIL messe a confronto."
+        },
+        "fr": {
+          "name": "reporting de durabilité des entreprises (solution à la mauvaise mesure du PIB)",
+          "description": "« reporting de durabilité des entreprises » est l'une des solutions à la mauvaise mesure du PIB qui sont comparées."
+        },
+        "es": {
+          "name": "información corporativa sobre sostenibilidad (solución a la medición errónea del PIB)",
+          "description": "«información corporativa sobre sostenibilidad» es una de las soluciones a la medición errónea del PIB que se comparan."
+        },
+        "zh": {
+          "name": "企业可持续性报告（国内生产总值误测解决方案）",
+          "description": "“企业可持续性报告”是所比较的国内生产总值误测解决方案之一。"
+        },
+        "ar": {
+          "name": "إعداد تقارير الاستدامة للشركات (حل القياس الخاطئ للناتج المحلي الإجمالي)",
+          "description": "«إعداد تقارير الاستدامة للشركات» أحد حلول القياس الخاطئ للناتج المحلي الإجمالي المقارنة."
+        }
+      }
     },
     {
       "name": "national accounts",
       "from": "accounts",
       "verb": "kind of",
-      "to": "national"
+      "to": "national",
+      "translations": {
+        "de": {
+          "name": "volkswirtschaftliche Gesamtrechnungen"
+        },
+        "it": {
+          "name": "conti nazionali"
+        },
+        "fr": {
+          "name": "comptes nationaux"
+        },
+        "es": {
+          "name": "cuentas nacionales"
+        },
+        "zh": {
+          "name": "国民账户"
+        },
+        "ar": {
+          "name": "الحسابات القومية"
+        }
+      }
     },
     {
       "name": "distributional national accounts",
       "from": "national accounts",
       "verb": "kind of",
       "to": "distributional",
-      "description": "the split of the national income and consumption by income groups, so that the growth of the typical household is visible and not only the average"
+      "description": "the split of the national income and consumption by income groups, so that the growth of the typical household is visible and not only the average",
+      "translations": {
+        "de": {
+          "name": "verteilungsbezogene volkswirtschaftliche Gesamtrechnungen",
+          "description": "die Aufteilung des Nationaleinkommens und des Konsums nach Einkommensgruppen, sodass das Wachstum des typischen Haushalts sichtbar wird und nicht nur der Durchschnitt"
+        },
+        "it": {
+          "name": "conti nazionali distributivi",
+          "description": "la ripartizione del reddito nazionale e dei consumi per gruppi di reddito, così che sia visibile la crescita della famiglia tipica e non solo la media"
+        },
+        "fr": {
+          "name": "comptes nationaux distributionnels",
+          "description": "la répartition du revenu national et de la consommation par groupes de revenu, de sorte que la croissance du ménage type soit visible et pas seulement la moyenne"
+        },
+        "es": {
+          "name": "cuentas nacionales distributivas",
+          "description": "el desglose del ingreso nacional y del consumo por grupos de ingreso, de modo que sea visible el crecimiento del hogar típico y no solo el promedio"
+        },
+        "zh": {
+          "name": "分配式国民账户",
+          "description": "按收入组拆分国民收入和消费，使典型住户的增长得以显现，而不仅仅是平均值"
+        },
+        "ar": {
+          "name": "الحسابات القومية التوزيعية",
+          "description": "تقسيم الدخل القومي والاستهلاك حسب فئات الدخل، بحيث يظهر نمو الأسرة المعيشية النموذجية وليس المتوسط فقط"
+        }
+      }
     },
     {
       "name": "distributional national accounts (GDP mismeasurement solution)",
       "from": "distributional national accounts",
       "verb": "is a",
       "to": "GDP mismeasurement solution",
-      "description": "'distributional national accounts' is one of the compared GDP mismeasurement solutions."
+      "description": "'distributional national accounts' is one of the compared GDP mismeasurement solutions.",
+      "translations": {
+        "de": {
+          "name": "verteilungsbezogene volkswirtschaftliche Gesamtrechnungen (Lösung gegen die BIP-Fehlmessung)",
+          "description": "„verteilungsbezogene volkswirtschaftliche Gesamtrechnungen“ ist eine der verglichenen Lösungen gegen die BIP-Fehlmessung."
+        },
+        "it": {
+          "name": "conti nazionali distributivi (soluzione alla misurazione errata del PIL)",
+          "description": "«conti nazionali distributivi» è una delle soluzioni alla misurazione errata del PIL messe a confronto."
+        },
+        "fr": {
+          "name": "comptes nationaux distributionnels (solution à la mauvaise mesure du PIB)",
+          "description": "« comptes nationaux distributionnels » est l'une des solutions à la mauvaise mesure du PIB qui sont comparées."
+        },
+        "es": {
+          "name": "cuentas nacionales distributivas (solución a la medición errónea del PIB)",
+          "description": "«cuentas nacionales distributivas» es una de las soluciones a la medición errónea del PIB que se comparan."
+        },
+        "zh": {
+          "name": "分配式国民账户（国内生产总值误测解决方案）",
+          "description": "“分配式国民账户”是所比较的国内生产总值误测解决方案之一。"
+        },
+        "ar": {
+          "name": "الحسابات القومية التوزيعية (حل القياس الخاطئ للناتج المحلي الإجمالي)",
+          "description": "«الحسابات القومية التوزيعية» أحد حلول القياس الخاطئ للناتج المحلي الإجمالي المقارنة."
+        }
+      }
     },
     {
       "name": "median income",
@@ -802,154 +2732,710 @@
       "from": "reporting",
       "verb": "of",
       "to": "median income",
-      "description": "the publication of the real median disposable household income as a headline number together with the quarterly GDP"
+      "description": "the publication of the real median disposable household income as a headline number together with the quarterly GDP",
+      "translations": {
+        "de": {
+          "name": "Berichterstattung über das Medianeinkommen",
+          "description": "die Veröffentlichung des realen verfügbaren Medianeinkommens der Haushalte als Hauptkennzahl zusammen mit dem vierteljährlichen BIP"
+        },
+        "it": {
+          "name": "rendicontazione del reddito mediano",
+          "description": "la pubblicazione del reddito disponibile mediano reale delle famiglie come dato principale insieme al PIL trimestrale"
+        },
+        "fr": {
+          "name": "publication du revenu médian",
+          "description": "la publication du revenu disponible médian réel des ménages comme chiffre phare avec le PIB trimestriel"
+        },
+        "es": {
+          "name": "información sobre el ingreso mediano",
+          "description": "la publicación del ingreso disponible mediano real de los hogares como cifra principal junto con el PIB trimestral"
+        },
+        "zh": {
+          "name": "收入中位数报告",
+          "description": "将实际住户可支配收入中位数作为核心数字与季度国内生产总值一同发布"
+        },
+        "ar": {
+          "name": "الإبلاغ عن الدخل الوسيط",
+          "description": "نشر الدخل المتاح الوسيط الحقيقي للأسر المعيشية كرقم رئيسي مع الناتج المحلي الإجمالي الفصلي"
+        }
+      }
     },
     {
       "name": "median income reporting (GDP mismeasurement solution)",
       "from": "median income reporting",
       "verb": "is a",
       "to": "GDP mismeasurement solution",
-      "description": "'median income reporting' is one of the compared GDP mismeasurement solutions."
+      "description": "'median income reporting' is one of the compared GDP mismeasurement solutions.",
+      "translations": {
+        "de": {
+          "name": "Berichterstattung über das Medianeinkommen (Lösung gegen die BIP-Fehlmessung)",
+          "description": "„Berichterstattung über das Medianeinkommen“ ist eine der verglichenen Lösungen gegen die BIP-Fehlmessung."
+        },
+        "it": {
+          "name": "rendicontazione del reddito mediano (soluzione alla misurazione errata del PIL)",
+          "description": "«rendicontazione del reddito mediano» è una delle soluzioni alla misurazione errata del PIL messe a confronto."
+        },
+        "fr": {
+          "name": "publication du revenu médian (solution à la mauvaise mesure du PIB)",
+          "description": "« publication du revenu médian » est l'une des solutions à la mauvaise mesure du PIB qui sont comparées."
+        },
+        "es": {
+          "name": "información sobre el ingreso mediano (solución a la medición errónea del PIB)",
+          "description": "«información sobre el ingreso mediano» es una de las soluciones a la medición errónea del PIB que se comparan."
+        },
+        "zh": {
+          "name": "收入中位数报告（国内生产总值误测解决方案）",
+          "description": "“收入中位数报告”是所比较的国内生产总值误测解决方案之一。"
+        },
+        "ar": {
+          "name": "الإبلاغ عن الدخل الوسيط (حل القياس الخاطئ للناتج المحلي الإجمالي)",
+          "description": "«الإبلاغ عن الدخل الوسيط» أحد حلول القياس الخاطئ للناتج المحلي الإجمالي المقارنة."
+        }
+      }
     },
     {
       "name": "wellbeing survey",
       "from": "survey",
       "verb": "of",
-      "to": "wellbeing"
+      "to": "wellbeing",
+      "translations": {
+        "de": {
+          "name": "Erhebung zum Wohlbefinden"
+        },
+        "it": {
+          "name": "indagine sul benessere"
+        },
+        "fr": {
+          "name": "enquête sur le bien-être"
+        },
+        "es": {
+          "name": "encuesta de bienestar"
+        },
+        "zh": {
+          "name": "幸福感调查"
+        },
+        "ar": {
+          "name": "مسح الرفاه"
+        }
+      }
     },
     {
       "name": "subjective wellbeing survey",
       "from": "wellbeing survey",
       "verb": "kind of",
       "to": "subjective",
-      "description": "a regular official survey of the life satisfaction and the mood of a representative sample of the population"
+      "description": "a regular official survey of the life satisfaction and the mood of a representative sample of the population",
+      "translations": {
+        "de": {
+          "name": "Erhebung zum subjektiven Wohlbefinden",
+          "description": "eine regelmäßige amtliche Erhebung der Lebenszufriedenheit und der Stimmung einer repräsentativen Stichprobe der Bevölkerung"
+        },
+        "it": {
+          "name": "indagine sul benessere soggettivo",
+          "description": "un'indagine ufficiale regolare sulla soddisfazione per la vita e sull'umore di un campione rappresentativo della popolazione"
+        },
+        "fr": {
+          "name": "enquête sur le bien-être subjectif",
+          "description": "une enquête officielle régulière sur la satisfaction à l'égard de la vie et l'humeur d'un échantillon représentatif de la population"
+        },
+        "es": {
+          "name": "encuesta de bienestar subjetivo",
+          "description": "una encuesta oficial periódica de la satisfacción con la vida y el estado de ánimo de una muestra representativa de la población"
+        },
+        "zh": {
+          "name": "主观幸福感调查",
+          "description": "对具有代表性的人口样本的生活满意度和情绪进行的定期官方调查"
+        },
+        "ar": {
+          "name": "مسح الرفاه الذاتي",
+          "description": "مسح رسمي منتظم للرضا عن الحياة والمزاج لدى عينة ممثلة من السكان"
+        }
+      }
     },
     {
       "name": "subjective wellbeing survey (GDP mismeasurement solution)",
       "from": "subjective wellbeing survey",
       "verb": "is a",
       "to": "GDP mismeasurement solution",
-      "description": "'subjective wellbeing survey' is one of the compared GDP mismeasurement solutions."
+      "description": "'subjective wellbeing survey' is one of the compared GDP mismeasurement solutions.",
+      "translations": {
+        "de": {
+          "name": "Erhebung zum subjektiven Wohlbefinden (Lösung gegen die BIP-Fehlmessung)",
+          "description": "„Erhebung zum subjektiven Wohlbefinden“ ist eine der verglichenen Lösungen gegen die BIP-Fehlmessung."
+        },
+        "it": {
+          "name": "indagine sul benessere soggettivo (soluzione alla misurazione errata del PIL)",
+          "description": "«indagine sul benessere soggettivo» è una delle soluzioni alla misurazione errata del PIL messe a confronto."
+        },
+        "fr": {
+          "name": "enquête sur le bien-être subjectif (solution à la mauvaise mesure du PIB)",
+          "description": "« enquête sur le bien-être subjectif » est l'une des solutions à la mauvaise mesure du PIB qui sont comparées."
+        },
+        "es": {
+          "name": "encuesta de bienestar subjetivo (solución a la medición errónea del PIB)",
+          "description": "«encuesta de bienestar subjetivo» es una de las soluciones a la medición errónea del PIB que se comparan."
+        },
+        "zh": {
+          "name": "主观幸福感调查（国内生产总值误测解决方案）",
+          "description": "“主观幸福感调查”是所比较的国内生产总值误测解决方案之一。"
+        },
+        "ar": {
+          "name": "مسح الرفاه الذاتي (حل القياس الخاطئ للناتج المحلي الإجمالي)",
+          "description": "«مسح الرفاه الذاتي» أحد حلول القياس الخاطئ للناتج المحلي الإجمالي المقارنة."
+        }
+      }
     },
     {
       "name": "price index",
       "from": "index",
       "verb": "of",
-      "to": "price"
+      "to": "price",
+      "translations": {
+        "de": {
+          "name": "Preisindex"
+        },
+        "it": {
+          "name": "indice dei prezzi"
+        },
+        "fr": {
+          "name": "indice des prix"
+        },
+        "es": {
+          "name": "índice de precios"
+        },
+        "zh": {
+          "name": "价格指数"
+        },
+        "ar": {
+          "name": "مؤشر الأسعار"
+        }
+      }
     },
     {
       "name": "quality-adjusted",
       "from": "adjusted",
       "verb": "to",
-      "to": "quality"
+      "to": "quality",
+      "translations": {
+        "de": {
+          "name": "qualitätsbereinigt"
+        },
+        "it": {
+          "name": "corretto per la qualità"
+        },
+        "fr": {
+          "name": "ajusté en fonction de la qualité"
+        },
+        "es": {
+          "name": "ajustado por calidad"
+        },
+        "zh": {
+          "name": "质量调整后"
+        },
+        "ar": {
+          "name": "معدل حسب الجودة"
+        }
+      }
     },
     {
       "name": "quality-adjusted price index",
       "from": "price index",
       "verb": "kind of",
       "to": "quality-adjusted",
-      "description": "a consumer and producer price index that corrects the prices for the quality gain of new products, especially in the digital goods"
+      "description": "a consumer and producer price index that corrects the prices for the quality gain of new products, especially in the digital goods",
+      "translations": {
+        "de": {
+          "name": "qualitätsbereinigter Preisindex",
+          "description": "ein Verbraucher- und Erzeugerpreisindex, der die Preise um den Qualitätsgewinn neuer Produkte bereinigt, besonders bei den digitalen Gütern"
+        },
+        "it": {
+          "name": "indice dei prezzi corretto per la qualità",
+          "description": "un indice dei prezzi al consumo e alla produzione che corregge i prezzi per il guadagno di qualità dei nuovi prodotti, soprattutto nei beni digitali"
+        },
+        "fr": {
+          "name": "indice des prix ajusté en fonction de la qualité",
+          "description": "un indice des prix à la consommation et à la production qui corrige les prix du gain de qualité des nouveaux produits, en particulier dans les biens numériques"
+        },
+        "es": {
+          "name": "índice de precios ajustado por calidad",
+          "description": "un índice de precios al consumo y al productor que corrige los precios por la ganancia de calidad de los nuevos productos, especialmente en los bienes digitales"
+        },
+        "zh": {
+          "name": "质量调整后价格指数",
+          "description": "一种消费者和生产者价格指数，按新产品的质量提升对价格进行修正，尤其是在数字商品方面"
+        },
+        "ar": {
+          "name": "مؤشر الأسعار المعدل حسب الجودة",
+          "description": "مؤشر لأسعار المستهلكين والمنتجين يصحح الأسعار وفقًا لمكسب الجودة في المنتجات الجديدة، ولا سيما في السلع الرقمية"
+        }
+      }
     },
     {
       "name": "quality-adjusted price index (GDP mismeasurement solution)",
       "from": "quality-adjusted price index",
       "verb": "is a",
       "to": "GDP mismeasurement solution",
-      "description": "'quality-adjusted price index' is one of the compared GDP mismeasurement solutions."
+      "description": "'quality-adjusted price index' is one of the compared GDP mismeasurement solutions.",
+      "translations": {
+        "de": {
+          "name": "qualitätsbereinigter Preisindex (Lösung gegen die BIP-Fehlmessung)",
+          "description": "„qualitätsbereinigter Preisindex“ ist eine der verglichenen Lösungen gegen die BIP-Fehlmessung."
+        },
+        "it": {
+          "name": "indice dei prezzi corretto per la qualità (soluzione alla misurazione errata del PIL)",
+          "description": "«indice dei prezzi corretto per la qualità» è una delle soluzioni alla misurazione errata del PIL messe a confronto."
+        },
+        "fr": {
+          "name": "indice des prix ajusté en fonction de la qualité (solution à la mauvaise mesure du PIB)",
+          "description": "« indice des prix ajusté en fonction de la qualité » est l'une des solutions à la mauvaise mesure du PIB qui sont comparées."
+        },
+        "es": {
+          "name": "índice de precios ajustado por calidad (solución a la medición errónea del PIB)",
+          "description": "«índice de precios ajustado por calidad» es una de las soluciones a la medición errónea del PIB que se comparan."
+        },
+        "zh": {
+          "name": "质量调整后价格指数（国内生产总值误测解决方案）",
+          "description": "“质量调整后价格指数”是所比较的国内生产总值误测解决方案之一。"
+        },
+        "ar": {
+          "name": "مؤشر الأسعار المعدل حسب الجودة (حل القياس الخاطئ للناتج المحلي الإجمالي)",
+          "description": "«مؤشر الأسعار المعدل حسب الجودة» أحد حلول القياس الخاطئ للناتج المحلي الإجمالي المقارنة."
+        }
+      }
     },
     {
       "name": "statistical capacity",
       "from": "capacity",
       "verb": "kind of",
-      "to": "statistical"
+      "to": "statistical",
+      "translations": {
+        "de": {
+          "name": "statistische Kapazität"
+        },
+        "it": {
+          "name": "capacità statistica"
+        },
+        "fr": {
+          "name": "capacité statistique"
+        },
+        "es": {
+          "name": "capacidad estadística"
+        },
+        "zh": {
+          "name": "统计能力"
+        },
+        "ar": {
+          "name": "القدرة الإحصائية"
+        }
+      }
     },
     {
       "name": "statistical capacity building",
       "from": "building",
       "verb": "of",
       "to": "statistical capacity",
-      "description": "the long term funding and training of the statistical offices of the poor countries, so that they can compile the national accounts and the surveys at all"
+      "description": "the long term funding and training of the statistical offices of the poor countries, so that they can compile the national accounts and the surveys at all",
+      "translations": {
+        "de": {
+          "name": "Aufbau statistischer Kapazitäten",
+          "description": "die langfristige Finanzierung und Schulung der Statistikämter der armen Länder, damit sie die volkswirtschaftlichen Gesamtrechnungen und die Erhebungen überhaupt erstellen können"
+        },
+        "it": {
+          "name": "rafforzamento della capacità statistica",
+          "description": "il finanziamento e la formazione a lungo termine degli uffici di statistica dei paesi poveri, affinché possano anche solo compilare i conti nazionali e le indagini"
+        },
+        "fr": {
+          "name": "renforcement des capacités statistiques",
+          "description": "le financement et la formation à long terme des offices statistiques des pays pauvres, afin qu'ils puissent tout simplement établir les comptes nationaux et les enquêtes"
+        },
+        "es": {
+          "name": "fortalecimiento de la capacidad estadística",
+          "description": "la financiación y la formación a largo plazo de las oficinas de estadística de los países pobres, para que puedan siquiera elaborar las cuentas nacionales y las encuestas"
+        },
+        "zh": {
+          "name": "统计能力建设",
+          "description": "对贫穷国家统计局的长期资助和培训，使其从根本上有能力编制国民账户和开展调查"
+        },
+        "ar": {
+          "name": "بناء القدرات الإحصائية",
+          "description": "التمويل والتدريب طويلا الأجل لمكاتب الإحصاء في البلدان الفقيرة، كي تتمكن أصلًا من إعداد الحسابات القومية والمسوح"
+        }
+      }
     },
     {
       "name": "statistical capacity building (GDP mismeasurement solution)",
       "from": "statistical capacity building",
       "verb": "is a",
       "to": "GDP mismeasurement solution",
-      "description": "'statistical capacity building' is one of the compared GDP mismeasurement solutions."
+      "description": "'statistical capacity building' is one of the compared GDP mismeasurement solutions.",
+      "translations": {
+        "de": {
+          "name": "Aufbau statistischer Kapazitäten (Lösung gegen die BIP-Fehlmessung)",
+          "description": "„Aufbau statistischer Kapazitäten“ ist eine der verglichenen Lösungen gegen die BIP-Fehlmessung."
+        },
+        "it": {
+          "name": "rafforzamento della capacità statistica (soluzione alla misurazione errata del PIL)",
+          "description": "«rafforzamento della capacità statistica» è una delle soluzioni alla misurazione errata del PIL messe a confronto."
+        },
+        "fr": {
+          "name": "renforcement des capacités statistiques (solution à la mauvaise mesure du PIB)",
+          "description": "« renforcement des capacités statistiques » est l'une des solutions à la mauvaise mesure du PIB qui sont comparées."
+        },
+        "es": {
+          "name": "fortalecimiento de la capacidad estadística (solución a la medición errónea del PIB)",
+          "description": "«fortalecimiento de la capacidad estadística» es una de las soluciones a la medición errónea del PIB que se comparan."
+        },
+        "zh": {
+          "name": "统计能力建设（国内生产总值误测解决方案）",
+          "description": "“统计能力建设”是所比较的国内生产总值误测解决方案之一。"
+        },
+        "ar": {
+          "name": "بناء القدرات الإحصائية (حل القياس الخاطئ للناتج المحلي الإجمالي)",
+          "description": "«بناء القدرات الإحصائية» أحد حلول القياس الخاطئ للناتج المحلي الإجمالي المقارنة."
+        }
+      }
     },
     {
       "name": "statistics office",
       "from": "office",
       "verb": "of",
-      "to": "statistics"
+      "to": "statistics",
+      "translations": {
+        "de": {
+          "name": "Statistikamt"
+        },
+        "it": {
+          "name": "ufficio di statistica"
+        },
+        "fr": {
+          "name": "office statistique"
+        },
+        "es": {
+          "name": "oficina de estadística"
+        },
+        "zh": {
+          "name": "统计局"
+        },
+        "ar": {
+          "name": "مكتب الإحصاء"
+        }
+      }
     },
     {
       "name": "independent statistics office",
       "from": "statistics office",
       "verb": "kind of",
       "to": "independent",
-      "description": "a statistical office protected by law from the political influence on what it measures and when it publishes"
+      "description": "a statistical office protected by law from the political influence on what it measures and when it publishes",
+      "translations": {
+        "de": {
+          "name": "unabhängiges Statistikamt",
+          "description": "ein Statistikamt, das gesetzlich vor dem politischen Einfluss darauf geschützt ist, was es misst und wann es veröffentlicht"
+        },
+        "it": {
+          "name": "ufficio di statistica indipendente",
+          "description": "un ufficio di statistica protetto per legge dall'influenza politica su ciò che misura e su quando pubblica"
+        },
+        "fr": {
+          "name": "office statistique indépendant",
+          "description": "un office statistique protégé par la loi contre l'influence politique sur ce qu'il mesure et sur le moment où il publie"
+        },
+        "es": {
+          "name": "oficina de estadística independiente",
+          "description": "una oficina de estadística protegida por ley frente a la influencia política sobre lo que mide y cuándo publica"
+        },
+        "zh": {
+          "name": "独立统计局",
+          "description": "受法律保护、在测量什么和何时发布方面不受政治影响的统计机构"
+        },
+        "ar": {
+          "name": "مكتب إحصاء مستقل",
+          "description": "مكتب إحصائي يحميه القانون من التأثير السياسي فيما يقيسه وفي توقيت ما ينشره"
+        }
+      }
     },
     {
       "name": "independent statistics office (GDP mismeasurement solution)",
       "from": "independent statistics office",
       "verb": "is a",
       "to": "GDP mismeasurement solution",
-      "description": "'independent statistics office' is one of the compared GDP mismeasurement solutions."
+      "description": "'independent statistics office' is one of the compared GDP mismeasurement solutions.",
+      "translations": {
+        "de": {
+          "name": "unabhängiges Statistikamt (Lösung gegen die BIP-Fehlmessung)",
+          "description": "„unabhängiges Statistikamt“ ist eine der verglichenen Lösungen gegen die BIP-Fehlmessung."
+        },
+        "it": {
+          "name": "ufficio di statistica indipendente (soluzione alla misurazione errata del PIL)",
+          "description": "«ufficio di statistica indipendente» è una delle soluzioni alla misurazione errata del PIL messe a confronto."
+        },
+        "fr": {
+          "name": "office statistique indépendant (solution à la mauvaise mesure du PIB)",
+          "description": "« office statistique indépendant » est l'une des solutions à la mauvaise mesure du PIB qui sont comparées."
+        },
+        "es": {
+          "name": "oficina de estadística independiente (solución a la medición errónea del PIB)",
+          "description": "«oficina de estadística independiente» es una de las soluciones a la medición errónea del PIB que se comparan."
+        },
+        "zh": {
+          "name": "独立统计局（国内生产总值误测解决方案）",
+          "description": "“独立统计局”是所比较的国内生产总值误测解决方案之一。"
+        },
+        "ar": {
+          "name": "مكتب إحصاء مستقل (حل القياس الخاطئ للناتج المحلي الإجمالي)",
+          "description": "«مكتب إحصاء مستقل» أحد حلول القياس الخاطئ للناتج المحلي الإجمالي المقارنة."
+        }
+      }
     },
     {
       "name": "satellite imagery",
       "from": "imagery",
       "verb": "of",
       "to": "satellite",
-      "description": "the use of satellite pictures such as night lights, crops and forest cover to estimate the output and the natural capital where the surveys are missing"
+      "description": "the use of satellite pictures such as night lights, crops and forest cover to estimate the output and the natural capital where the surveys are missing",
+      "translations": {
+        "de": {
+          "name": "Satellitenbilder",
+          "description": "die Nutzung von Satellitenbildern wie Nachtlichtern, Anbauflächen und Waldbedeckung, um die Produktion und das Naturkapital dort zu schätzen, wo die Erhebungen fehlen"
+        },
+        "it": {
+          "name": "immagini satellitari",
+          "description": "l'uso di immagini satellitari come le luci notturne, le colture e la copertura forestale per stimare la produzione e il capitale naturale dove mancano le indagini"
+        },
+        "fr": {
+          "name": "imagerie satellitaire",
+          "description": "l'utilisation d'images satellitaires telles que les lumières nocturnes, les cultures et le couvert forestier pour estimer la production et le capital naturel là où les enquêtes font défaut"
+        },
+        "es": {
+          "name": "imágenes satelitales",
+          "description": "el uso de imágenes satelitales como las luces nocturnas, los cultivos y la cubierta forestal para estimar la producción y el capital natural donde faltan las encuestas"
+        },
+        "zh": {
+          "name": "卫星影像",
+          "description": "利用夜间灯光、农作物和森林覆盖等卫星图像，在缺少调查的地方估算产出和自然资本"
+        },
+        "ar": {
+          "name": "صور الأقمار الصناعية",
+          "description": "استخدام صور الأقمار الصناعية مثل الأضواء الليلية والمحاصيل والغطاء الحرجي لتقدير الناتج ورأس المال الطبيعي حيث تغيب المسوح"
+        }
+      }
     },
     {
       "name": "satellite imagery (GDP mismeasurement solution)",
       "from": "satellite imagery",
       "verb": "is a",
       "to": "GDP mismeasurement solution",
-      "description": "'satellite imagery' is one of the compared GDP mismeasurement solutions."
+      "description": "'satellite imagery' is one of the compared GDP mismeasurement solutions.",
+      "translations": {
+        "de": {
+          "name": "Satellitenbilder (Lösung gegen die BIP-Fehlmessung)",
+          "description": "„Satellitenbilder“ ist eine der verglichenen Lösungen gegen die BIP-Fehlmessung."
+        },
+        "it": {
+          "name": "immagini satellitari (soluzione alla misurazione errata del PIL)",
+          "description": "«immagini satellitari» è una delle soluzioni alla misurazione errata del PIL messe a confronto."
+        },
+        "fr": {
+          "name": "imagerie satellitaire (solution à la mauvaise mesure du PIB)",
+          "description": "« imagerie satellitaire » est l'une des solutions à la mauvaise mesure du PIB qui sont comparées."
+        },
+        "es": {
+          "name": "imágenes satelitales (solución a la medición errónea del PIB)",
+          "description": "«imágenes satelitales» es una de las soluciones a la medición errónea del PIB que se comparan."
+        },
+        "zh": {
+          "name": "卫星影像（国内生产总值误测解决方案）",
+          "description": "“卫星影像”是所比较的国内生产总值误测解决方案之一。"
+        },
+        "ar": {
+          "name": "صور الأقمار الصناعية (حل القياس الخاطئ للناتج المحلي الإجمالي)",
+          "description": "«صور الأقمار الصناعية» أحد حلول القياس الخاطئ للناتج المحلي الإجمالي المقارنة."
+        }
+      }
     },
     {
       "name": "national happiness",
       "from": "happiness",
       "verb": "kind of",
-      "to": "national"
+      "to": "national",
+      "translations": {
+        "de": {
+          "name": "nationales Glück"
+        },
+        "it": {
+          "name": "felicità nazionale"
+        },
+        "fr": {
+          "name": "bonheur national"
+        },
+        "es": {
+          "name": "felicidad nacional"
+        },
+        "zh": {
+          "name": "国民幸福"
+        },
+        "ar": {
+          "name": "السعادة الوطنية"
+        }
+      }
     },
     {
       "name": "gross national happiness",
       "from": "national happiness",
       "verb": "kind of",
       "to": "gross",
-      "description": "an index of the psychological wellbeing, the health, the time use, the culture, the governance, the community and the environment that guides the policy as in Bhutan"
+      "description": "an index of the psychological wellbeing, the health, the time use, the culture, the governance, the community and the environment that guides the policy as in Bhutan",
+      "translations": {
+        "de": {
+          "name": "Bruttonationalglück",
+          "description": "ein Index des psychischen Wohlbefindens, der Gesundheit, der Zeitverwendung, der Kultur, der Regierungsführung, der Gemeinschaft und der Umwelt, der die Politik leitet wie in Bhutan"
+        },
+        "it": {
+          "name": "felicità interna lorda",
+          "description": "un indice del benessere psicologico, della salute, dell'uso del tempo, della cultura, della governance, della comunità e dell'ambiente che orienta la politica come in Bhutan"
+        },
+        "fr": {
+          "name": "bonheur national brut",
+          "description": "un indice du bien-être psychologique, de la santé, de l'emploi du temps, de la culture, de la gouvernance, de la communauté et de l'environnement qui guide la politique comme au Bhoutan"
+        },
+        "es": {
+          "name": "felicidad nacional bruta",
+          "description": "un índice del bienestar psicológico, la salud, el uso del tiempo, la cultura, la gobernanza, la comunidad y el medio ambiente que guía la política como en Bután"
+        },
+        "zh": {
+          "name": "国民幸福总值",
+          "description": "一个涵盖心理幸福感、健康、时间利用、文化、治理、社区和环境的指数，像在不丹一样指导政策"
+        },
+        "ar": {
+          "name": "السعادة الوطنية الإجمالية",
+          "description": "مؤشر للرفاه النفسي والصحة واستخدام الوقت والثقافة والحوكمة والمجتمع المحلي والبيئة يوجّه السياسات كما في بوتان"
+        }
+      }
     },
     {
       "name": "gross national happiness (GDP mismeasurement solution)",
       "from": "gross national happiness",
       "verb": "is a",
       "to": "GDP mismeasurement solution",
-      "description": "'gross national happiness' is one of the compared GDP mismeasurement solutions."
+      "description": "'gross national happiness' is one of the compared GDP mismeasurement solutions.",
+      "translations": {
+        "de": {
+          "name": "Bruttonationalglück (Lösung gegen die BIP-Fehlmessung)",
+          "description": "„Bruttonationalglück“ ist eine der verglichenen Lösungen gegen die BIP-Fehlmessung."
+        },
+        "it": {
+          "name": "felicità interna lorda (soluzione alla misurazione errata del PIL)",
+          "description": "«felicità interna lorda» è una delle soluzioni alla misurazione errata del PIL messe a confronto."
+        },
+        "fr": {
+          "name": "bonheur national brut (solution à la mauvaise mesure du PIB)",
+          "description": "« bonheur national brut » est l'une des solutions à la mauvaise mesure du PIB qui sont comparées."
+        },
+        "es": {
+          "name": "felicidad nacional bruta (solución a la medición errónea del PIB)",
+          "description": "«felicidad nacional bruta» es una de las soluciones a la medición errónea del PIB que se comparan."
+        },
+        "zh": {
+          "name": "国民幸福总值（国内生产总值误测解决方案）",
+          "description": "“国民幸福总值”是所比较的国内生产总值误测解决方案之一。"
+        },
+        "ar": {
+          "name": "السعادة الوطنية الإجمالية (حل القياس الخاطئ للناتج المحلي الإجمالي)",
+          "description": "«السعادة الوطنية الإجمالية» أحد حلول القياس الخاطئ للناتج المحلي الإجمالي المقارنة."
+        }
+      }
     },
     {
       "name": "future generations",
       "from": "generations",
       "verb": "kind of",
-      "to": "future"
+      "to": "future",
+      "translations": {
+        "de": {
+          "name": "künftige Generationen"
+        },
+        "it": {
+          "name": "generazioni future"
+        },
+        "fr": {
+          "name": "générations futures"
+        },
+        "es": {
+          "name": "generaciones futuras"
+        },
+        "zh": {
+          "name": "未来世代"
+        },
+        "ar": {
+          "name": "الأجيال القادمة"
+        }
+      }
     },
     {
       "name": "future generations commissioner",
       "from": "commissioner",
       "verb": "of",
       "to": "future generations",
-      "description": "an independent public office that checks whether the laws and the budget harm the wellbeing of the future generations, as in Wales"
+      "description": "an independent public office that checks whether the laws and the budget harm the wellbeing of the future generations, as in Wales",
+      "translations": {
+        "de": {
+          "name": "Beauftragter für künftige Generationen",
+          "description": "ein unabhängiges öffentliches Amt, das prüft, ob die Gesetze und der Haushalt dem Wohlbefinden der künftigen Generationen schaden, wie in Wales"
+        },
+        "it": {
+          "name": "commissario per le generazioni future",
+          "description": "un ufficio pubblico indipendente che verifica se le leggi e il bilancio danneggiano il benessere delle generazioni future, come in Galles"
+        },
+        "fr": {
+          "name": "commissaire aux générations futures",
+          "description": "une instance publique indépendante qui vérifie si les lois et le budget nuisent au bien-être des générations futures, comme au pays de Galles"
+        },
+        "es": {
+          "name": "comisionado para las generaciones futuras",
+          "description": "un organismo público independiente que comprueba si las leyes y el presupuesto perjudican el bienestar de las generaciones futuras, como en Gales"
+        },
+        "zh": {
+          "name": "未来世代专员",
+          "description": "一个独立的公共机构，负责审查法律和预算是否损害未来世代的福祉，如威尔士"
+        },
+        "ar": {
+          "name": "مفوض الأجيال القادمة",
+          "description": "هيئة عامة مستقلة تتحقق مما إذا كانت القوانين والميزانية تضر برفاه الأجيال القادمة، كما في ويلز"
+        }
+      }
     },
     {
       "name": "future generations commissioner (GDP mismeasurement solution)",
       "from": "future generations commissioner",
       "verb": "is a",
       "to": "GDP mismeasurement solution",
-      "description": "'future generations commissioner' is one of the compared GDP mismeasurement solutions."
+      "description": "'future generations commissioner' is one of the compared GDP mismeasurement solutions.",
+      "translations": {
+        "de": {
+          "name": "Beauftragter für künftige Generationen (Lösung gegen die BIP-Fehlmessung)",
+          "description": "„Beauftragter für künftige Generationen“ ist eine der verglichenen Lösungen gegen die BIP-Fehlmessung."
+        },
+        "it": {
+          "name": "commissario per le generazioni future (soluzione alla misurazione errata del PIL)",
+          "description": "«commissario per le generazioni future» è una delle soluzioni alla misurazione errata del PIL messe a confronto."
+        },
+        "fr": {
+          "name": "commissaire aux générations futures (solution à la mauvaise mesure du PIB)",
+          "description": "« commissaire aux générations futures » est l'une des solutions à la mauvaise mesure du PIB qui sont comparées."
+        },
+        "es": {
+          "name": "comisionado para las generaciones futuras (solución a la medición errónea del PIB)",
+          "description": "«comisionado para las generaciones futuras» es una de las soluciones a la medición errónea del PIB que se comparan."
+        },
+        "zh": {
+          "name": "未来世代专员（国内生产总值误测解决方案）",
+          "description": "“未来世代专员”是所比较的国内生产总值误测解决方案之一。"
+        },
+        "ar": {
+          "name": "مفوض الأجيال القادمة (حل القياس الخاطئ للناتج المحلي الإجمالي)",
+          "description": "«مفوض الأجيال القادمة» أحد حلول القياس الخاطئ للناتج المحلي الإجمالي المقارنة."
+        }
+      }
     },
     {
       "name": "billion USD",
@@ -1050,31 +3536,137 @@
       "description": "the own columns of the table of the GDP mismeasurement solutions",
       "from": "GDP mismeasurement solution",
       "verb": "has a",
-      "to": "table column"
+      "to": "table column",
+      "translations": {
+        "de": {
+          "name": "Spalten der Lösungen gegen die BIP-Fehlmessung",
+          "description": "die eigenen Spalten der Tabelle der Lösungen gegen die BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "colonne delle soluzioni alla misurazione errata del PIL",
+          "description": "le colonne proprie della tabella delle soluzioni alla misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "colonnes des solutions à la mauvaise mesure du PIB",
+          "description": "les colonnes propres du tableau des solutions à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "columnas de las soluciones a la medición errónea del PIB",
+          "description": "las columnas propias de la tabla de las soluciones a la medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测解决方案列",
+          "description": "国内生产总值误测解决方案表格的专属列"
+        },
+        "ar": {
+          "name": "أعمدة حلول القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "الأعمدة الخاصة بجدول حلول القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement solution columns solution",
       "from": "GDP mismeasurement solution columns",
       "verb": "has a",
-      "to": "solution"
+      "to": "solution",
+      "translations": {
+        "de": {
+          "name": "Spalte Lösung der Lösungen gegen die BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "colonna soluzione delle soluzioni alla misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "colonne solution des solutions à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "columna solución de las soluciones a la medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测解决方案的解决方案列"
+        },
+        "ar": {
+          "name": "عمود الحل لحلول القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement solution columns loss reduction",
       "from": "GDP mismeasurement solution columns",
       "verb": "has a",
-      "to": "loss reduction in percent"
+      "to": "loss reduction in percent",
+      "translations": {
+        "de": {
+          "name": "Spalte Verlustreduktion der Lösungen gegen die BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "colonna riduzione della perdita delle soluzioni alla misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "colonne réduction de la perte des solutions à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "columna reducción de la pérdida de las soluciones a la medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测解决方案的损失削减列"
+        },
+        "ar": {
+          "name": "عمود تخفيض الخسارة لحلول القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement solution columns potential gain in htp",
       "from": "GDP mismeasurement solution columns",
       "verb": "has a",
-      "to": "potential gain in htp"
+      "to": "potential gain in htp",
+      "translations": {
+        "de": {
+          "name": "Spalte potenzieller Gewinn in htp der Lösungen gegen die BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "colonna guadagno potenziale in htp delle soluzioni alla misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "colonne gain potentiel en htp des solutions à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "columna ganancia potencial en htp de las soluciones a la medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测解决方案的以 htp 计潜在增益列"
+        },
+        "ar": {
+          "name": "عمود الكسب المحتمل بـ htp لحلول القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement solution columns initial effort",
       "from": "GDP mismeasurement solution columns",
       "verb": "has a",
-      "to": "initial effort in person year"
+      "to": "initial effort in person year",
+      "translations": {
+        "de": {
+          "name": "Spalte Anfangsaufwand der Lösungen gegen die BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "colonna sforzo iniziale delle soluzioni alla misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "colonne effort initial des solutions à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "columna esfuerzo inicial de las soluciones a la medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内生产总值误测解决方案的初始工作量列"
+        },
+        "ar": {
+          "name": "عمود الجهد الأولي لحلول القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "from": "GDP mismeasurement solution columns loss reduction",
@@ -1101,13 +3693,59 @@
       "description": "the own default sorting of the table of the GDP mismeasurement solutions, the biggest potential gain on top",
       "from": "GDP mismeasurement solution",
       "verb": "has a",
-      "to": "table sort"
+      "to": "table sort",
+      "translations": {
+        "de": {
+          "name": "Sortierung der Lösungen gegen die BIP-Fehlmessung",
+          "description": "die eigene Standardsortierung der Tabelle der Lösungen gegen die BIP-Fehlmessung, der größte potenzielle Gewinn oben"
+        },
+        "it": {
+          "name": "ordinamento delle soluzioni alla misurazione errata del PIL",
+          "description": "l'ordinamento predefinito proprio della tabella delle soluzioni alla misurazione errata del PIL, il guadagno potenziale maggiore in alto"
+        },
+        "fr": {
+          "name": "tri des solutions à la mauvaise mesure du PIB",
+          "description": "le tri par défaut propre du tableau des solutions à la mauvaise mesure du PIB, le plus grand gain potentiel en haut"
+        },
+        "es": {
+          "name": "ordenación de las soluciones a la medición errónea del PIB",
+          "description": "la ordenación predeterminada propia de la tabla de las soluciones a la medición errónea del PIB, la mayor ganancia potencial arriba"
+        },
+        "zh": {
+          "name": "国内生产总值误测解决方案排序",
+          "description": "国内生产总值误测解决方案表格的专属默认排序，最大的潜在增益排在最上方"
+        },
+        "ar": {
+          "name": "فرز حلول القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "الفرز الافتراضي الخاص بجدول حلول القياس الخاطئ للناتج المحلي الإجمالي، والكسب المحتمل الأكبر في الأعلى"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement solution sort numeric descending of potential gain in htp",
       "from": "GDP mismeasurement solution sort",
       "verb": "has a",
-      "to": "numeric descending of potential gain in htp"
+      "to": "numeric descending of potential gain in htp",
+      "translations": {
+        "de": {
+          "name": "Sortierung der Lösungen gegen die BIP-Fehlmessung numerisch absteigend nach potenziellem Gewinn in htp"
+        },
+        "it": {
+          "name": "ordinamento delle soluzioni alla misurazione errata del PIL numerico decrescente per guadagno potenziale in htp"
+        },
+        "fr": {
+          "name": "tri des solutions à la mauvaise mesure du PIB numérique décroissant selon le gain potentiel en htp"
+        },
+        "es": {
+          "name": "ordenación de las soluciones a la medición errónea del PIB numérica descendente por ganancia potencial en htp"
+        },
+        "zh": {
+          "name": "国内生产总值误测解决方案按以 htp 计潜在增益数值降序排序"
+        },
+        "ar": {
+          "name": "فرز تنازلي رقمي لحلول القياس الخاطئ للناتج المحلي الإجمالي حسب الكسب المحتمل بـ htp"
+        }
+      }
     }
   ],
   "formulas": [
@@ -1165,92 +3803,560 @@
     {
       "name": "Brynjolfsson et al. 2019",
       "description": "Brynjolfsson et al. (2019) GDP-B: Accounting for the Value of New and Free Goods in the Digital Economy",
-      "url": "https://ssrn.com/abstract=3356697"
+      "url": "https://ssrn.com/abstract=3356697",
+      "translations": {
+        "de": {
+          "name": "Brynjolfsson et al. 2019",
+          "description": "Brynjolfsson et al. (2019) GDP-B: Accounting for the Value of New and Free Goods in the Digital Economy"
+        },
+        "it": {
+          "name": "Brynjolfsson et al. 2019",
+          "description": "Brynjolfsson et al. (2019) GDP-B: Accounting for the Value of New and Free Goods in the Digital Economy"
+        },
+        "fr": {
+          "name": "Brynjolfsson et al. 2019",
+          "description": "Brynjolfsson et al. (2019) GDP-B: Accounting for the Value of New and Free Goods in the Digital Economy"
+        },
+        "es": {
+          "name": "Brynjolfsson et al. 2019",
+          "description": "Brynjolfsson et al. (2019) GDP-B: Accounting for the Value of New and Free Goods in the Digital Economy"
+        },
+        "zh": {
+          "name": "Brynjolfsson et al. 2019",
+          "description": "Brynjolfsson et al.（2019）GDP-B: Accounting for the Value of New and Free Goods in the Digital Economy"
+        },
+        "ar": {
+          "name": "Brynjolfsson et al. 2019",
+          "description": "Brynjolfsson et al. (2019) GDP-B: Accounting for the Value of New and Free Goods in the Digital Economy"
+        }
+      }
     },
     {
       "name": "Brynjolfsson, Collis & Eggers 2019",
       "description": "Brynjolfsson, Collis & Eggers (2019) Using massive online choice experiments to measure changes in well-being",
-      "doi": "10.1073/pnas.1815663116"
+      "doi": "10.1073/pnas.1815663116",
+      "translations": {
+        "de": {
+          "name": "Brynjolfsson, Collis & Eggers 2019",
+          "description": "Brynjolfsson, Collis und Eggers (2019) Using massive online choice experiments to measure changes in well-being"
+        },
+        "it": {
+          "name": "Brynjolfsson, Collis & Eggers 2019",
+          "description": "Brynjolfsson, Collis e Eggers (2019) Using massive online choice experiments to measure changes in well-being"
+        },
+        "fr": {
+          "name": "Brynjolfsson, Collis & Eggers 2019",
+          "description": "Brynjolfsson, Collis et Eggers (2019) Using massive online choice experiments to measure changes in well-being"
+        },
+        "es": {
+          "name": "Brynjolfsson, Collis & Eggers 2019",
+          "description": "Brynjolfsson, Collis y Eggers (2019) Using massive online choice experiments to measure changes in well-being"
+        },
+        "zh": {
+          "name": "Brynjolfsson, Collis & Eggers 2019",
+          "description": "Brynjolfsson、Collis 和 Eggers（2019）Using massive online choice experiments to measure changes in well-being"
+        },
+        "ar": {
+          "name": "Brynjolfsson, Collis & Eggers 2019",
+          "description": "Brynjolfsson وCollis وEggers (2019) Using massive online choice experiments to measure changes in well-being"
+        }
+      }
     },
     {
       "name": "Dasgupta 2021",
       "description": "Dasgupta (2021) The Economics of Biodiversity: The Dasgupta Review",
-      "url": "https://www.gov.uk/government/news/nature-is-a-blind-spot-in-economics-that-we-ignore-at-our-peril-says-dasgupta-review"
+      "url": "https://www.gov.uk/government/news/nature-is-a-blind-spot-in-economics-that-we-ignore-at-our-peril-says-dasgupta-review",
+      "translations": {
+        "de": {
+          "name": "Dasgupta 2021",
+          "description": "Dasgupta (2021) The Economics of Biodiversity: The Dasgupta Review"
+        },
+        "it": {
+          "name": "Dasgupta 2021",
+          "description": "Dasgupta (2021) The Economics of Biodiversity: The Dasgupta Review"
+        },
+        "fr": {
+          "name": "Dasgupta 2021",
+          "description": "Dasgupta (2021) The Economics of Biodiversity: The Dasgupta Review"
+        },
+        "es": {
+          "name": "Dasgupta 2021",
+          "description": "Dasgupta (2021) The Economics of Biodiversity: The Dasgupta Review"
+        },
+        "zh": {
+          "name": "Dasgupta 2021",
+          "description": "Dasgupta（2021）The Economics of Biodiversity: The Dasgupta Review"
+        },
+        "ar": {
+          "name": "Dasgupta 2021",
+          "description": "Dasgupta (2021) The Economics of Biodiversity: The Dasgupta Review"
+        }
+      }
     },
     {
       "name": "EU 2024",
       "description": "EU (2024) Regulation (EU) 2024/3024 amending Regulation (EU) No 691/2011 as regards introducing new environmental economic account modules",
-      "url": "https://eur-lex.europa.eu/eli/reg/2024/3024/oj"
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/3024/oj",
+      "translations": {
+        "de": {
+          "name": "EU 2024",
+          "description": "EU (2024) Verordnung (EU) 2024/3024 zur Änderung der Verordnung (EU) Nr. 691/2011 hinsichtlich der Einführung neuer Module für umweltökonomische Gesamtrechnungen"
+        },
+        "it": {
+          "name": "EU 2024",
+          "description": "UE (2024) Regolamento (UE) 2024/3024 che modifica il regolamento (UE) n. 691/2011 per quanto riguarda l'introduzione di nuovi moduli dei conti economici ambientali"
+        },
+        "fr": {
+          "name": "EU 2024",
+          "description": "UE (2024) Règlement (UE) 2024/3024 modifiant le règlement (UE) n° 691/2011 en ce qui concerne l'introduction de nouveaux modules de comptes économiques environnementaux"
+        },
+        "es": {
+          "name": "EU 2024",
+          "description": "UE (2024) Reglamento (UE) 2024/3024 por el que se modifica el Reglamento (UE) n.º 691/2011 en lo que respecta a la introducción de nuevos módulos de cuentas económicas medioambientales"
+        },
+        "zh": {
+          "name": "EU 2024",
+          "description": "欧盟（2024）欧盟第 2024/3024 号条例，修订欧盟第 691/2011 号条例，涉及引入新的环境经济账户模块"
+        },
+        "ar": {
+          "name": "EU 2024",
+          "description": "الاتحاد الأوروبي (2024) لائحة الاتحاد الأوروبي 2024/3024 المعدِّلة للائحة الاتحاد الأوروبي رقم 691/2011 فيما يتعلق بإدخال وحدات جديدة للحسابات الاقتصادية البيئية"
+        }
+      }
     },
     {
       "name": "ILO 2023",
       "description": "ILO (2023) Resolution concerning statistics on the informal economy, 21st ICLS",
-      "url": "https://www.ilo.org/resource/resolution-concerning-statistics-informal-economy"
+      "url": "https://www.ilo.org/resource/resolution-concerning-statistics-informal-economy",
+      "translations": {
+        "de": {
+          "name": "ILO 2023",
+          "description": "IAO (2023) Entschließung über Statistiken zur informellen Wirtschaft, 21. ICLS"
+        },
+        "it": {
+          "name": "ILO 2023",
+          "description": "OIL (2023) Risoluzione concernente le statistiche sull'economia informale, 21ª ICLS"
+        },
+        "fr": {
+          "name": "ILO 2023",
+          "description": "OIT (2023) Résolution concernant les statistiques sur l'économie informelle, 21e CIST"
+        },
+        "es": {
+          "name": "ILO 2023",
+          "description": "OIT (2023) Resolución sobre las estadísticas de la economía informal, 21.ª CIET"
+        },
+        "zh": {
+          "name": "ILO 2023",
+          "description": "国际劳工组织（2023）关于非正规经济统计的决议，第 21 届国际劳工统计学家会议"
+        },
+        "ar": {
+          "name": "ILO 2023",
+          "description": "منظمة العمل الدولية (2023) قرار بشأن إحصاءات الاقتصاد غير المنظم، المؤتمر الدولي الحادي والعشرون لخبراء إحصاءات العمل"
+        }
+      }
     },
     {
       "name": "Kanal & Kornegay 2019",
       "description": "Kanal & Kornegay (2019) Accounting for Household Production in the National Accounts",
-      "url": "https://apps.bea.gov/scb/2019/06-june/0619-household-production.htm"
+      "url": "https://apps.bea.gov/scb/2019/06-june/0619-household-production.htm",
+      "translations": {
+        "de": {
+          "name": "Kanal & Kornegay 2019",
+          "description": "Kanal und Kornegay (2019) Accounting for Household Production in the National Accounts"
+        },
+        "it": {
+          "name": "Kanal & Kornegay 2019",
+          "description": "Kanal e Kornegay (2019) Accounting for Household Production in the National Accounts"
+        },
+        "fr": {
+          "name": "Kanal & Kornegay 2019",
+          "description": "Kanal et Kornegay (2019) Accounting for Household Production in the National Accounts"
+        },
+        "es": {
+          "name": "Kanal & Kornegay 2019",
+          "description": "Kanal y Kornegay (2019) Accounting for Household Production in the National Accounts"
+        },
+        "zh": {
+          "name": "Kanal & Kornegay 2019",
+          "description": "Kanal 和 Kornegay（2019）Accounting for Household Production in the National Accounts"
+        },
+        "ar": {
+          "name": "Kanal & Kornegay 2019",
+          "description": "Kanal وKornegay (2019) Accounting for Household Production in the National Accounts"
+        }
+      }
     },
     {
       "name": "Kubiszewski et al. 2013",
       "description": "Kubiszewski et al. (2013) Beyond GDP: Measuring and achieving global genuine progress",
-      "doi": "10.1016/j.ecolecon.2013.04.019"
+      "doi": "10.1016/j.ecolecon.2013.04.019",
+      "translations": {
+        "de": {
+          "name": "Kubiszewski et al. 2013",
+          "description": "Kubiszewski et al. (2013) Beyond GDP: Measuring and achieving global genuine progress"
+        },
+        "it": {
+          "name": "Kubiszewski et al. 2013",
+          "description": "Kubiszewski et al. (2013) Beyond GDP: Measuring and achieving global genuine progress"
+        },
+        "fr": {
+          "name": "Kubiszewski et al. 2013",
+          "description": "Kubiszewski et al. (2013) Beyond GDP: Measuring and achieving global genuine progress"
+        },
+        "es": {
+          "name": "Kubiszewski et al. 2013",
+          "description": "Kubiszewski et al. (2013) Beyond GDP: Measuring and achieving global genuine progress"
+        },
+        "zh": {
+          "name": "Kubiszewski et al. 2013",
+          "description": "Kubiszewski et al.（2013）Beyond GDP: Measuring and achieving global genuine progress"
+        },
+        "ar": {
+          "name": "Kubiszewski et al. 2013",
+          "description": "Kubiszewski et al. (2013) Beyond GDP: Measuring and achieving global genuine progress"
+        }
+      }
     },
     {
       "name": "Medina & Schneider 2018",
       "description": "Medina & Schneider (2018) Shadow Economies Around the World: What Did We Learn Over the Last 20 Years? IMF WP/18/17",
-      "url": "https://www.imf.org/en/Publications/WP/Issues/2018/01/25/Shadow-Economies-Around-the-World-What-Did-We-Learn-Over-the-Last-20-Years-45583"
+      "url": "https://www.imf.org/en/Publications/WP/Issues/2018/01/25/Shadow-Economies-Around-the-World-What-Did-We-Learn-Over-the-Last-20-Years-45583",
+      "translations": {
+        "de": {
+          "name": "Medina & Schneider 2018",
+          "description": "Medina und Schneider (2018) Shadow Economies Around the World: What Did We Learn Over the Last 20 Years? IWF WP/18/17"
+        },
+        "it": {
+          "name": "Medina & Schneider 2018",
+          "description": "Medina e Schneider (2018) Shadow Economies Around the World: What Did We Learn Over the Last 20 Years? FMI WP/18/17"
+        },
+        "fr": {
+          "name": "Medina & Schneider 2018",
+          "description": "Medina et Schneider (2018) Shadow Economies Around the World: What Did We Learn Over the Last 20 Years? FMI WP/18/17"
+        },
+        "es": {
+          "name": "Medina & Schneider 2018",
+          "description": "Medina y Schneider (2018) Shadow Economies Around the World: What Did We Learn Over the Last 20 Years? FMI WP/18/17"
+        },
+        "zh": {
+          "name": "Medina & Schneider 2018",
+          "description": "Medina 和 Schneider（2018）Shadow Economies Around the World: What Did We Learn Over the Last 20 Years? 国际货币基金组织 WP/18/17"
+        },
+        "ar": {
+          "name": "Medina & Schneider 2018",
+          "description": "Medina وSchneider (2018) Shadow Economies Around the World: What Did We Learn Over the Last 20 Years? صندوق النقد الدولي WP/18/17"
+        }
+      }
     },
     {
       "name": "Muller, Mendelsohn & Nordhaus 2011",
       "description": "Muller, Mendelsohn & Nordhaus (2011) Environmental Accounting for Pollution in the United States Economy",
-      "doi": "10.1257/aer.101.5.1649"
+      "doi": "10.1257/aer.101.5.1649",
+      "translations": {
+        "de": {
+          "name": "Muller, Mendelsohn & Nordhaus 2011",
+          "description": "Muller, Mendelsohn und Nordhaus (2011) Environmental Accounting for Pollution in the United States Economy"
+        },
+        "it": {
+          "name": "Muller, Mendelsohn & Nordhaus 2011",
+          "description": "Muller, Mendelsohn e Nordhaus (2011) Environmental Accounting for Pollution in the United States Economy"
+        },
+        "fr": {
+          "name": "Muller, Mendelsohn & Nordhaus 2011",
+          "description": "Muller, Mendelsohn et Nordhaus (2011) Environmental Accounting for Pollution in the United States Economy"
+        },
+        "es": {
+          "name": "Muller, Mendelsohn & Nordhaus 2011",
+          "description": "Muller, Mendelsohn y Nordhaus (2011) Environmental Accounting for Pollution in the United States Economy"
+        },
+        "zh": {
+          "name": "Muller, Mendelsohn & Nordhaus 2011",
+          "description": "Muller、Mendelsohn 和 Nordhaus（2011）Environmental Accounting for Pollution in the United States Economy"
+        },
+        "ar": {
+          "name": "Muller, Mendelsohn & Nordhaus 2011",
+          "description": "Muller وMendelsohn وNordhaus (2011) Environmental Accounting for Pollution in the United States Economy"
+        }
+      }
     },
     {
       "name": "NZ Treasury 2019",
       "description": "NZ Treasury (2019) Budget Policy Statement 2019",
-      "url": "https://treasury.govt.nz/publications/budget-policy-statement/budget-policy-statement-2019"
+      "url": "https://treasury.govt.nz/publications/budget-policy-statement/budget-policy-statement-2019",
+      "translations": {
+        "de": {
+          "name": "NZ Treasury 2019",
+          "description": "Neuseeländisches Finanzministerium (2019) Budget Policy Statement 2019"
+        },
+        "it": {
+          "name": "NZ Treasury 2019",
+          "description": "Tesoro della Nuova Zelanda (2019) Budget Policy Statement 2019"
+        },
+        "fr": {
+          "name": "NZ Treasury 2019",
+          "description": "Trésor néo-zélandais (2019) Budget Policy Statement 2019"
+        },
+        "es": {
+          "name": "NZ Treasury 2019",
+          "description": "Tesoro de Nueva Zelanda (2019) Budget Policy Statement 2019"
+        },
+        "zh": {
+          "name": "NZ Treasury 2019",
+          "description": "新西兰财政部（2019）Budget Policy Statement 2019"
+        },
+        "ar": {
+          "name": "NZ Treasury 2019",
+          "description": "وزارة الخزانة النيوزيلندية (2019) Budget Policy Statement 2019"
+        }
+      }
     },
     {
       "name": "Stiglitz, Sen & Fitoussi 2009",
       "description": "Stiglitz, Sen & Fitoussi (2009) Report by the Commission on the Measurement of Economic Performance and Social Progress",
-      "url": "https://unstats.un.org/unsd/broaderprogress/pdf/Stiglitz-Sen-Fitoussi%20Report.pdf"
+      "url": "https://unstats.un.org/unsd/broaderprogress/pdf/Stiglitz-Sen-Fitoussi%20Report.pdf",
+      "translations": {
+        "de": {
+          "name": "Stiglitz, Sen & Fitoussi 2009",
+          "description": "Stiglitz, Sen und Fitoussi (2009) Report by the Commission on the Measurement of Economic Performance and Social Progress"
+        },
+        "it": {
+          "name": "Stiglitz, Sen & Fitoussi 2009",
+          "description": "Stiglitz, Sen e Fitoussi (2009) Report by the Commission on the Measurement of Economic Performance and Social Progress"
+        },
+        "fr": {
+          "name": "Stiglitz, Sen & Fitoussi 2009",
+          "description": "Stiglitz, Sen et Fitoussi (2009) Report by the Commission on the Measurement of Economic Performance and Social Progress"
+        },
+        "es": {
+          "name": "Stiglitz, Sen & Fitoussi 2009",
+          "description": "Stiglitz, Sen y Fitoussi (2009) Report by the Commission on the Measurement of Economic Performance and Social Progress"
+        },
+        "zh": {
+          "name": "Stiglitz, Sen & Fitoussi 2009",
+          "description": "Stiglitz、Sen 和 Fitoussi（2009）Report by the Commission on the Measurement of Economic Performance and Social Progress"
+        },
+        "ar": {
+          "name": "Stiglitz, Sen & Fitoussi 2009",
+          "description": "Stiglitz وSen وFitoussi (2009) Report by the Commission on the Measurement of Economic Performance and Social Progress"
+        }
+      }
     },
     {
       "name": "UN HLEG Beyond GDP 2025",
       "description": "UN High-Level Expert Group on Beyond GDP (2025) Interim report",
-      "url": "https://www.un.org/sites/un2.un.org/files/interim_report_high-level_expert_group_on_beyond_gdp_251105.pdf"
+      "url": "https://www.un.org/sites/un2.un.org/files/interim_report_high-level_expert_group_on_beyond_gdp_251105.pdf",
+      "translations": {
+        "de": {
+          "name": "UN HLEG Beyond GDP 2025",
+          "description": "Hochrangige Expertengruppe der UN zu Beyond GDP (2025) Zwischenbericht"
+        },
+        "it": {
+          "name": "UN HLEG Beyond GDP 2025",
+          "description": "Gruppo di esperti di alto livello dell'ONU su Beyond GDP (2025) Rapporto intermedio"
+        },
+        "fr": {
+          "name": "UN HLEG Beyond GDP 2025",
+          "description": "Groupe d'experts de haut niveau de l'ONU sur Beyond GDP (2025) Rapport intermédiaire"
+        },
+        "es": {
+          "name": "UN HLEG Beyond GDP 2025",
+          "description": "Grupo de Expertos de Alto Nivel de la ONU sobre Beyond GDP (2025) Informe provisional"
+        },
+        "zh": {
+          "name": "UN HLEG Beyond GDP 2025",
+          "description": "联合国超越国内生产总值问题高级别专家组（2025）中期报告"
+        },
+        "ar": {
+          "name": "UN HLEG Beyond GDP 2025",
+          "description": "فريق الأمم المتحدة الرفيع المستوى من الخبراء المعني بما يتجاوز الناتج المحلي الإجمالي (2025) تقرير مرحلي"
+        }
+      }
     },
     {
       "name": "UN Statistical Commission 2025",
       "description": "UN Statistical Commission (2025) System of National Accounts 2025",
-      "url": "https://unstats.un.org/unsd/nationalaccount/sna2025.asp"
+      "url": "https://unstats.un.org/unsd/nationalaccount/sna2025.asp",
+      "translations": {
+        "de": {
+          "name": "UN Statistical Commission 2025",
+          "description": "Statistische Kommission der UN (2025) System of National Accounts 2025"
+        },
+        "it": {
+          "name": "UN Statistical Commission 2025",
+          "description": "Commissione statistica dell'ONU (2025) System of National Accounts 2025"
+        },
+        "fr": {
+          "name": "UN Statistical Commission 2025",
+          "description": "Commission de statistique de l'ONU (2025) Système de comptabilité nationale 2025"
+        },
+        "es": {
+          "name": "UN Statistical Commission 2025",
+          "description": "Comisión de Estadística de la ONU (2025) Sistema de Cuentas Nacionales 2025"
+        },
+        "zh": {
+          "name": "UN Statistical Commission 2025",
+          "description": "联合国统计委员会（2025）《2025年国民账户体系》"
+        },
+        "ar": {
+          "name": "UN Statistical Commission 2025",
+          "description": "اللجنة الإحصائية للأمم المتحدة (2025) نظام الحسابات القومية لعام 2025"
+        }
+      }
     },
     {
       "name": "UNECE 2017",
       "description": "UNECE (2017) Guide on Valuing Unpaid Household Service Work",
-      "url": "https://www.un-ilibrary.org/content/books/9789213627921"
+      "url": "https://www.un-ilibrary.org/content/books/9789213627921",
+      "translations": {
+        "de": {
+          "name": "UNECE 2017",
+          "description": "UNECE (2017) Guide on Valuing Unpaid Household Service Work"
+        },
+        "it": {
+          "name": "UNECE 2017",
+          "description": "UNECE (2017) Guide on Valuing Unpaid Household Service Work"
+        },
+        "fr": {
+          "name": "UNECE 2017",
+          "description": "CEE-ONU (2017) Guide on Valuing Unpaid Household Service Work"
+        },
+        "es": {
+          "name": "UNECE 2017",
+          "description": "CEPE (2017) Guide on Valuing Unpaid Household Service Work"
+        },
+        "zh": {
+          "name": "UNECE 2017",
+          "description": "联合国欧洲经济委员会（2017）Guide on Valuing Unpaid Household Service Work"
+        },
+        "ar": {
+          "name": "UNECE 2017",
+          "description": "لجنة الأمم المتحدة الاقتصادية لأوروبا (2017) Guide on Valuing Unpaid Household Service Work"
+        }
+      }
     },
     {
       "name": "UNSD 2021",
       "description": "UNSD (2021) Global Assessment of Environmental-Economic Accounting and Supporting Statistics 2021",
-      "url": "https://seea.un.org/sites/seea.un.org/files/global_assessment_2021_background_doc_update.pdf"
+      "url": "https://seea.un.org/sites/seea.un.org/files/global_assessment_2021_background_doc_update.pdf",
+      "translations": {
+        "de": {
+          "name": "UNSD 2021",
+          "description": "Statistikabteilung der UN (2021) Global Assessment of Environmental-Economic Accounting and Supporting Statistics 2021"
+        },
+        "it": {
+          "name": "UNSD 2021",
+          "description": "Divisione statistica dell'ONU (2021) Global Assessment of Environmental-Economic Accounting and Supporting Statistics 2021"
+        },
+        "fr": {
+          "name": "UNSD 2021",
+          "description": "Division de statistique de l'ONU (2021) Global Assessment of Environmental-Economic Accounting and Supporting Statistics 2021"
+        },
+        "es": {
+          "name": "UNSD 2021",
+          "description": "División de Estadística de la ONU (2021) Global Assessment of Environmental-Economic Accounting and Supporting Statistics 2021"
+        },
+        "zh": {
+          "name": "UNSD 2021",
+          "description": "联合国统计司（2021）Global Assessment of Environmental-Economic Accounting and Supporting Statistics 2021"
+        },
+        "ar": {
+          "name": "UNSD 2021",
+          "description": "شعبة الإحصاءات في الأمم المتحدة (2021) Global Assessment of Environmental-Economic Accounting and Supporting Statistics 2021"
+        }
+      }
     },
     {
       "name": "World Bank 2012",
       "description": "World Bank (2012) How do we manage revisions to GDP",
-      "url": "https://blogs.worldbank.org/en/opendata/how-do-we-manage-revisions-to-gdp"
+      "url": "https://blogs.worldbank.org/en/opendata/how-do-we-manage-revisions-to-gdp",
+      "translations": {
+        "de": {
+          "name": "World Bank 2012",
+          "description": "Weltbank (2012) How do we manage revisions to GDP"
+        },
+        "it": {
+          "name": "World Bank 2012",
+          "description": "Banca mondiale (2012) How do we manage revisions to GDP"
+        },
+        "fr": {
+          "name": "World Bank 2012",
+          "description": "Banque mondiale (2012) How do we manage revisions to GDP"
+        },
+        "es": {
+          "name": "World Bank 2012",
+          "description": "Banco Mundial (2012) How do we manage revisions to GDP"
+        },
+        "zh": {
+          "name": "World Bank 2012",
+          "description": "世界银行（2012）How do we manage revisions to GDP"
+        },
+        "ar": {
+          "name": "World Bank 2012",
+          "description": "البنك الدولي (2012) How do we manage revisions to GDP"
+        }
+      }
     },
     {
       "name": "World Bank 2021",
       "description": "World Bank (2021) The Changing Wealth of Nations 2021",
-      "url": "https://www.worldbank.org/en/news/press-release/2021/10/27/global-wealth-has-grown-but-at-the-expense-of-future-prosperity-world-bank"
+      "url": "https://www.worldbank.org/en/news/press-release/2021/10/27/global-wealth-has-grown-but-at-the-expense-of-future-prosperity-world-bank",
+      "translations": {
+        "de": {
+          "name": "World Bank 2021",
+          "description": "Weltbank (2021) The Changing Wealth of Nations 2021"
+        },
+        "it": {
+          "name": "World Bank 2021",
+          "description": "Banca mondiale (2021) The Changing Wealth of Nations 2021"
+        },
+        "fr": {
+          "name": "World Bank 2021",
+          "description": "Banque mondiale (2021) The Changing Wealth of Nations 2021"
+        },
+        "es": {
+          "name": "World Bank 2021",
+          "description": "Banco Mundial (2021) The Changing Wealth of Nations 2021"
+        },
+        "zh": {
+          "name": "World Bank 2021",
+          "description": "世界银行（2021）The Changing Wealth of Nations 2021"
+        },
+        "ar": {
+          "name": "World Bank 2021",
+          "description": "البنك الدولي (2021) The Changing Wealth of Nations 2021"
+        }
+      }
     },
     {
       "name": "World Bank WDI",
       "description": "World Bank WDI Adjusted savings: natural resources depletion",
-      "url": "https://data.worldbank.org/indicator/NY.ADJ.DRES.GN.ZS"
+      "url": "https://data.worldbank.org/indicator/NY.ADJ.DRES.GN.ZS",
+      "translations": {
+        "de": {
+          "name": "World Bank WDI",
+          "description": "Weltbank WDI Adjusted savings: natural resources depletion"
+        },
+        "it": {
+          "name": "World Bank WDI",
+          "description": "Banca mondiale WDI Adjusted savings: natural resources depletion"
+        },
+        "fr": {
+          "name": "World Bank WDI",
+          "description": "Banque mondiale WDI Adjusted savings: natural resources depletion"
+        },
+        "es": {
+          "name": "World Bank WDI",
+          "description": "Banco Mundial WDI Adjusted savings: natural resources depletion"
+        },
+        "zh": {
+          "name": "World Bank WDI",
+          "description": "世界银行 WDI Adjusted savings: natural resources depletion"
+        },
+        "ar": {
+          "name": "World Bank WDI",
+          "description": "البنك الدولي WDI Adjusted savings: natural resources depletion"
+        }
+      }
     }
   ],
   "values": [

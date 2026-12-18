@@ -701,7 +701,8 @@ secret; such a call needs no anti csrf token, because the frontend has checked t
 token of the form of the visitor before. Without the secret, e.g. on a pod whose
 `.env` has none, a call of the pod is answered for the anonymous user of the ip of
 the pod, which over the web is never the local admin of the same ip
-(`user::reset_to_anonymous`). The secret is sent only to `THIS_URL`, which must
+(`user::reset_to_anonymous`). The secret is sent only to the server of `THIS_URL`,
+the same scheme, host and port (`rest_call::frontend_headers`), which must
 therefore be the pod itself and never a proxy of another host
 (docs/llm/log/2026-12-10_pod_secret.md).
 

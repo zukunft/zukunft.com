@@ -18,22 +18,28 @@
       ],
       "translations": {
         "de": {
-          "name": "Problem"
+          "name": "Problem",
+          "description": "Ein Problem liegt vor, wenn jemand unglücklich wird. Dies kann mit „zeitgewichteten Glückspunkten“ gemessen werden."
         },
         "it": {
-          "name": "problema"
+          "name": "problema",
+          "description": "Un problema si ha quando qualcuno diventa infelice. Ciò può essere misurato con «punti felicità ponderati nel tempo»."
         },
         "fr": {
-          "name": "problème"
+          "name": "problème",
+          "description": "Il y a un problème lorsque quelqu'un devient malheureux. Cela peut être mesuré en « points de bonheur pondérés par le temps »."
         },
         "es": {
-          "name": "problema"
+          "name": "problema",
+          "description": "Hay un problema cuando alguien se vuelve infeliz. Esto puede medirse con «puntos de felicidad ponderados por el tiempo»."
         },
         "zh": {
-          "name": "问题"
+          "name": "问题",
+          "description": "当有人变得不快乐时，就存在问题。这可以用“时间加权快乐点数”来衡量。"
         },
         "ar": {
-          "name": "مشكلة"
+          "name": "مشكلة",
+          "description": "تكون هناك مشكلة عندما يصبح شخص ما غير سعيد. ويمكن قياس ذلك بـ«نقاط سعادة مرجحة زمنيا»."
         }
       }
     },
@@ -120,22 +126,28 @@
       "name": "ranking",
       "translations": {
         "de": {
-          "name": "Rangfolge"
+          "name": "Rangfolge",
+          "description": "Eine Rangfolge ist eine Beziehung zwischen einer Menge von Elementen, bei der jedes Element nach einem bestimmten Kriterium höher, niedriger oder gleich wie die anderen eingestuft wird."
         },
         "it": {
-          "name": "classifica"
+          "name": "classifica",
+          "description": "Una classifica è una relazione tra un insieme di elementi tale che ciascuno è classificato più in alto, più in basso o alla pari rispetto agli altri secondo un determinato criterio."
         },
         "fr": {
-          "name": "classement"
+          "name": "classement",
+          "description": "Un classement est une relation entre un ensemble d'éléments telle que chacun est classé plus haut, plus bas ou à égalité par rapport aux autres selon un certain critère."
         },
         "es": {
-          "name": "clasificación"
+          "name": "clasificación",
+          "description": "Una clasificación es una relación entre un conjunto de elementos tal que cada uno se sitúa por encima, por debajo o al mismo nivel que los demás según algún criterio."
         },
         "zh": {
-          "name": "排名"
+          "name": "排名",
+          "description": "排名是一组项目之间的一种关系，按照某种标准，每个项目的排位高于、低于或等于其他项目。"
         },
         "ar": {
-          "name": "تصنيف"
+          "name": "تصنيف",
+          "description": "التصنيف علاقة بين مجموعة من العناصر بحيث يُصنَّف كل عنصر أعلى من العناصر الأخرى أو أدنى منها أو مساويًا لها وفقًا لمعيار ما."
         }
       }
     },
@@ -477,22 +489,28 @@
       "name": "percent",
       "translations": {
         "de": {
-          "name": "Prozent"
+          "name": "Prozent",
+          "description": "Ein Prozentsatz ist eine Zahl oder ein Verhältnis, ausgedrückt als Bruchteil von 100; das Maß Prozent skaliert automatisch, sodass eine Formel, die ein Verhältnis ergibt, dem Benutzer ohne Multiplikation mit 100 als Prozentwert angezeigt wird."
         },
         "it": {
-          "name": "percento"
+          "name": "percento",
+          "description": "Una percentuale è un numero o un rapporto espresso come frazione di 100; la misura percentuale si scala automaticamente, quindi una formula che produce un rapporto viene mostrata all'utente come percentuale senza moltiplicare per 100."
         },
         "fr": {
-          "name": "pour cent"
+          "name": "pour cent",
+          "description": "Un pourcentage est un nombre ou un rapport exprimé sous forme de fraction de 100 ; la mesure en pour cent s'ajuste automatiquement, de sorte qu'une formule qui produit un rapport est affichée à l'utilisateur en pourcentage sans multiplication par 100."
         },
         "es": {
-          "name": "por ciento"
+          "name": "por ciento",
+          "description": "Un porcentaje es un número o una razón expresados como fracción de 100; la medida en por ciento se escala automáticamente, de modo que una fórmula que produce una razón se muestra al usuario como porcentaje sin multiplicar por 100."
         },
         "zh": {
-          "name": "百分比"
+          "name": "百分比",
+          "description": "百分比是以100的分数表示的数或比率；百分比计量会自动缩放，因此产生比率的公式会以百分比的形式显示给用户，而无需乘以100。"
         },
         "ar": {
-          "name": "في المئة"
+          "name": "في المئة",
+          "description": "النسبة المئوية عدد أو نسبة يُعبَّر عنها كجزء من 100؛ ويتغيّر مقياس النسبة المئوية تلقائيًا، لذا تُعرض على المستخدم الصيغة التي تنتج نسبةً بالنسبة المئوية دون ضربها في 100."
         }
       }
     },
@@ -972,22 +990,28 @@
       "name": "square",
       "translations": {
         "de": {
-          "name": "Quadrat"
+          "name": "Quadrat",
+          "description": "In der Mathematik ist ein Quadrat das Ergebnis der Multiplikation einer Zahl mit sich selbst. Das Verb „quadrieren“ bezeichnet diese Operation. Quadrieren ist dasselbe wie das Potenzieren mit 2 und wird durch eine hochgestellte 2 gekennzeichnet."
         },
         "it": {
-          "name": "quadrato"
+          "name": "quadrato",
+          "description": "In matematica, il quadrato è il risultato della moltiplicazione di un numero per sé stesso. Il verbo «elevare al quadrato» indica questa operazione. Elevare al quadrato equivale a elevare alla potenza 2 e si indica con un 2 in apice."
         },
         "fr": {
-          "name": "carré"
+          "name": "carré",
+          "description": "En mathématiques, un carré est le résultat de la multiplication d'un nombre par lui-même. Le verbe « élever au carré » désigne cette opération. Élever au carré revient à élever à la puissance 2, ce que l'on note par un 2 en exposant."
         },
         "es": {
-          "name": "cuadrado"
+          "name": "cuadrado",
+          "description": "En matemáticas, un cuadrado es el resultado de multiplicar un número por sí mismo. El verbo «elevar al cuadrado» se usa para denotar esta operación. Elevar al cuadrado es lo mismo que elevar a la potencia 2, y se indica con un superíndice 2."
         },
         "zh": {
-          "name": "平方"
+          "name": "平方",
+          "description": "在数学中，平方是一个数与自身相乘的结果。动词“平方”用来表示这一运算。平方等同于求2次幂，用上标2表示。"
         },
         "ar": {
-          "name": "مربع"
+          "name": "مربع",
+          "description": "في الرياضيات، المربع هو ناتج ضرب عدد في نفسه. ويُستخدم الفعل «ربَّع» للدلالة على هذه العملية. والتربيع هو نفسه الرفع إلى القوة 2، ويُرمز إليه بالعدد 2 مرتفعًا."
         }
       }
     },
@@ -1517,22 +1541,28 @@
       "name": "system",
       "translations": {
         "de": {
-          "name": "System"
+          "name": "System",
+          "description": "Ein System ist eine Gruppe miteinander wechselwirkender oder zusammenhängender Elemente, die nach einer Reihe von Regeln handeln und so ein einheitliches Ganzes bilden."
         },
         "it": {
-          "name": "sistema"
+          "name": "sistema",
+          "description": "Un sistema è un gruppo di elementi interagenti o interconnessi che agiscono secondo un insieme di regole per formare un tutto unitario."
         },
         "fr": {
-          "name": "système"
+          "name": "système",
+          "description": "Un système est un groupe d'éléments en interaction ou interdépendants qui agissent selon un ensemble de règles pour former un tout unifié."
         },
         "es": {
-          "name": "sistema"
+          "name": "sistema",
+          "description": "Un sistema es un grupo de elementos que interactúan o están interrelacionados y que actúan según un conjunto de reglas para formar un todo unificado."
         },
         "zh": {
-          "name": "系统"
+          "name": "系统",
+          "description": "系统是一组相互作用或相互关联的元素，它们按照一套规则运作，形成一个统一的整体。"
         },
         "ar": {
-          "name": "نظام"
+          "name": "نظام",
+          "description": "النظام مجموعة من العناصر المتفاعلة أو المترابطة التي تعمل وفق مجموعة من القواعد لتشكّل كلًّا موحَّدًا."
         }
       }
     },
@@ -1889,22 +1919,28 @@
       "name": "time",
       "translations": {
         "de": {
-          "name": "Zeit"
+          "name": "Zeit",
+          "description": "Zeit ist die fortlaufende Abfolge von Existenz und Ereignissen, die in einer scheinbar unumkehrbaren Folge von der Vergangenheit über die Gegenwart in die Zukunft verläuft"
         },
         "it": {
-          "name": "tempo"
+          "name": "tempo",
+          "description": "Il tempo è la sequenza continua dell'esistenza e degli eventi che si svolge in una successione apparentemente irreversibile dal passato, attraverso il presente, verso il futuro"
         },
         "fr": {
-          "name": "temps"
+          "name": "temps",
+          "description": "Le temps est la suite continue de l'existence et des événements qui se déroule selon une succession apparemment irréversible, du passé vers le futur en passant par le présent"
         },
         "es": {
-          "name": "tiempo"
+          "name": "tiempo",
+          "description": "El tiempo es la secuencia continua de la existencia y los acontecimientos que transcurre en una sucesión aparentemente irreversible desde el pasado, a través del presente, hacia el futuro"
         },
         "zh": {
-          "name": "时间"
+          "name": "时间",
+          "description": "时间是存在和事件的连续序列，它以看似不可逆的顺序从过去经由现在走向未来"
         },
         "ar": {
-          "name": "وقت"
+          "name": "وقت",
+          "description": "الوقت هو التتابع المستمر للوجود والأحداث الذي يجري في تعاقب يبدو غير قابل للانعكاس من الماضي، مرورًا بالحاضر، إلى المستقبل"
         }
       }
     },
@@ -1992,22 +2028,28 @@
       ],
       "translations": {
         "de": {
-          "name": "Mensch"
+          "name": "Mensch",
+          "description": "Menschen (Homo sapiens) oder moderne Menschen sind die häufigste und am weitesten verbreitete Primatenart und die letzte überlebende Art der Gattung Homo."
         },
         "it": {
-          "name": "essere umano"
+          "name": "essere umano",
+          "description": "Gli esseri umani (Homo sapiens), o esseri umani moderni, sono la specie di primati più comune e diffusa e l'ultima specie sopravvissuta del genere Homo."
         },
         "fr": {
-          "name": "être humain"
+          "name": "être humain",
+          "description": "Les êtres humains (Homo sapiens), ou humains modernes, sont l'espèce de primates la plus commune et la plus répandue, et la dernière espèce survivante du genre Homo."
         },
         "es": {
-          "name": "ser humano"
+          "name": "ser humano",
+          "description": "Los seres humanos (Homo sapiens), o humanos modernos, son la especie de primate más común y extendida, y la última especie superviviente del género Homo."
         },
         "zh": {
-          "name": "人类"
+          "name": "人类",
+          "description": "人类（Homo sapiens），即现代人，是最常见、分布最广的灵长类物种，也是人属（Homo）中最后幸存的物种。"
         },
         "ar": {
-          "name": "إنسان"
+          "name": "إنسان",
+          "description": "البشر (Homo sapiens) أو الإنسان الحديث هم أكثر أنواع الرئيسيات شيوعًا وانتشارًا، وآخر الأنواع الباقية من جنس Homo."
         }
       }
     },
@@ -2090,22 +2132,28 @@
       "name": "one",
       "translations": {
         "de": {
-          "name": "eins"
+          "name": "eins",
+          "description": "1 (eins, Einheit, Einselement) ist eine Zahl, ein Zahlzeichen und eine Glyphe. Sie ist die erste und kleinste positive ganze Zahl der unendlichen Folge der natürlichen Zahlen. Wird verwendet, um die Skalierung auf eine Einheit zu erzwingen"
         },
         "it": {
-          "name": "uno"
+          "name": "uno",
+          "description": "1 (uno, unità, elemento unitario) è un numero, un numerale e un glifo. È il primo e il più piccolo intero positivo della successione infinita dei numeri naturali. Usato per forzare la scalatura a una unità"
         },
         "fr": {
-          "name": "un"
+          "name": "un",
+          "description": "1 (un, unité, élément unité) est un nombre, un numéral et un glyphe. C'est le premier et le plus petit entier positif de la suite infinie des entiers naturels. Utilisé pour forcer la mise à l'échelle à une unité"
         },
         "es": {
-          "name": "uno"
+          "name": "uno",
+          "description": "1 (uno, unidad, elemento unidad) es un número, un numeral y un glifo. Es el primer y el menor entero positivo de la sucesión infinita de los números naturales. Se usa para forzar el escalado a una unidad"
         },
         "zh": {
-          "name": "一"
+          "name": "一",
+          "description": "1（一，单位，单位元）是一个数、数词和字形。它是无穷的自然数序列中第一个也是最小的正整数。用于强制将缩放设为一个单位"
         },
         "ar": {
-          "name": "واحد"
+          "name": "واحد",
+          "description": "1 (واحد، وحدة، عنصر الوحدة) عدد ورقم ورمز كتابي. وهو أول وأصغر عدد صحيح موجب في المتتالية اللانهائية للأعداد الطبيعية. يُستخدم لفرض التحجيم إلى وحدة واحدة"
         }
       }
     },
@@ -2113,22 +2161,28 @@
       "name": "million",
       "translations": {
         "de": {
-          "name": "Million"
+          "name": "Million",
+          "description": "um Zahlen in Millionen anzugeben"
         },
         "it": {
-          "name": "milione"
+          "name": "milione",
+          "description": "per indicare i numeri in milioni"
         },
         "fr": {
-          "name": "million"
+          "name": "million",
+          "description": "pour indiquer des nombres en millions"
         },
         "es": {
-          "name": "millón"
+          "name": "millón",
+          "description": "para indicar números en millones"
         },
         "zh": {
-          "name": "百万"
+          "name": "百万",
+          "description": "用于以百万为单位表示数字"
         },
         "ar": {
-          "name": "مليون"
+          "name": "مليون",
+          "description": "لتحديد الأعداد بالملايين"
         }
       }
     },
@@ -2136,22 +2190,28 @@
       "name": "billion",
       "translations": {
         "de": {
-          "name": "Milliarde"
+          "name": "Milliarde",
+          "description": "um Zahlen in Milliarden anzugeben - 10⁹"
         },
         "it": {
-          "name": "miliardo"
+          "name": "miliardo",
+          "description": "per indicare i numeri in miliardi - 10⁹"
         },
         "fr": {
-          "name": "milliard"
+          "name": "milliard",
+          "description": "pour indiquer des nombres en milliards - 10⁹"
         },
         "es": {
-          "name": "mil millones"
+          "name": "mil millones",
+          "description": "para indicar números en miles de millones - 10⁹"
         },
         "zh": {
-          "name": "十亿"
+          "name": "十亿",
+          "description": "用于以十亿为单位表示数字 - 10⁹"
         },
         "ar": {
-          "name": "مليار"
+          "name": "مليار",
+          "description": "لتحديد الأعداد بالمليارات - 10⁹"
         }
       }
     },
@@ -2314,22 +2374,28 @@
       "name": "tonne",
       "translations": {
         "de": {
-          "name": "Tonne"
+          "name": "Tonne",
+          "description": "Eine metrische Masseneinheit, die 1.000 Kilogramm entspricht, auch metrische Tonne genannt."
         },
         "it": {
-          "name": "tonnellata"
+          "name": "tonnellata",
+          "description": "Un'unità metrica di massa pari a 1.000 chilogrammi, detta anche tonnellata metrica."
         },
         "fr": {
-          "name": "tonne"
+          "name": "tonne",
+          "description": "Une unité métrique de masse égale à 1 000 kilogrammes, également appelée tonne métrique."
         },
         "es": {
-          "name": "tonelada"
+          "name": "tonelada",
+          "description": "Una unidad métrica de masa igual a 1 000 kilogramos, también llamada tonelada métrica."
         },
         "zh": {
-          "name": "吨"
+          "name": "吨",
+          "description": "一种公制质量单位，等于1,000千克，也称公吨。"
         },
         "ar": {
-          "name": "طن"
+          "name": "طن",
+          "description": "وحدة مترية للكتلة تساوي 1,000 كيلوغرام، وتُسمّى أيضًا الطن المتري."
         }
       }
     },
@@ -3791,22 +3857,28 @@
       "name": "person",
       "translations": {
         "de": {
-          "name": "Person"
+          "name": "Person",
+          "description": "ein einzelner Mensch"
         },
         "it": {
-          "name": "persona"
+          "name": "persona",
+          "description": "un singolo essere umano"
         },
         "fr": {
-          "name": "personne"
+          "name": "personne",
+          "description": "un être humain individuel"
         },
         "es": {
-          "name": "persona"
+          "name": "persona",
+          "description": "un ser humano individual"
         },
         "zh": {
-          "name": "人"
+          "name": "人",
+          "description": "一个单独的人类个体"
         },
         "ar": {
-          "name": "شخص"
+          "name": "شخص",
+          "description": "إنسان فرد"
         }
       }
     },
@@ -3814,22 +3886,28 @@
       "name": "year",
       "translations": {
         "de": {
-          "name": "Jahr"
+          "name": "Jahr",
+          "description": "Ein Jahr ist eine Zeiteinheit, die der Umlaufzeit der Erde um die Sonne entspricht, etwa 365,25 Tage."
         },
         "it": {
-          "name": "anno"
+          "name": "anno",
+          "description": "Un anno è un'unità di tempo pari al periodo orbitale della Terra attorno al Sole, circa 365,25 giorni."
         },
         "fr": {
-          "name": "année"
+          "name": "année",
+          "description": "Une année est une unité de temps égale à la période orbitale de la Terre autour du Soleil, soit environ 365,25 jours."
         },
         "es": {
-          "name": "año"
+          "name": "año",
+          "description": "Un año es una unidad de tiempo igual al período orbital de la Tierra alrededor del Sol, unos 365,25 días."
         },
         "zh": {
-          "name": "年"
+          "name": "年",
+          "description": "年是一个时间单位，等于地球绕太阳公转的周期，约365.25天。"
         },
         "ar": {
-          "name": "سنة"
+          "name": "سنة",
+          "description": "السنة وحدة زمنية تساوي مدة دوران الأرض حول الشمس، أي نحو 365.25 يومًا."
         }
       }
     },
@@ -3867,22 +3945,28 @@
       "name": "low",
       "translations": {
         "de": {
-          "name": "niedrig"
+          "name": "niedrig",
+          "description": "unter dem üblichen, dem durchschnittlichen oder dem erwarteten Niveau, z. B. eine niedrige wirtschaftliche Mobilität"
         },
         "it": {
-          "name": "basso"
+          "name": "basso",
+          "description": "al di sotto del livello abituale, medio o atteso, ad es. una bassa mobilità economica"
         },
         "fr": {
-          "name": "faible"
+          "name": "faible",
+          "description": "en dessous du niveau habituel, moyen ou attendu, p. ex. une faible mobilité économique"
         },
         "es": {
-          "name": "bajo"
+          "name": "bajo",
+          "description": "por debajo del nivel habitual, medio o esperado, p. ej. una baja movilidad económica"
         },
         "zh": {
-          "name": "低"
+          "name": "低",
+          "description": "低于通常、平均或预期的水平，例如低经济流动性"
         },
         "ar": {
-          "name": "منخفض"
+          "name": "منخفض",
+          "description": "دون المستوى المعتاد أو المتوسط أو المتوقع، مثلًا حراك اقتصادي منخفض"
         }
       }
     },
@@ -3890,22 +3974,28 @@
       "name": "high",
       "translations": {
         "de": {
-          "name": "hoch"
+          "name": "hoch",
+          "description": "über dem üblichen, dem durchschnittlichen oder dem erwarteten Niveau, z. B. eine hohe Genauigkeit"
         },
         "it": {
-          "name": "alto"
+          "name": "alto",
+          "description": "al di sopra del livello abituale, medio o atteso, ad es. un'alta precisione"
         },
         "fr": {
-          "name": "élevé"
+          "name": "élevé",
+          "description": "au-dessus du niveau habituel, moyen ou attendu, p. ex. une précision élevée"
         },
         "es": {
-          "name": "alto"
+          "name": "alto",
+          "description": "por encima del nivel habitual, medio o esperado, p. ej. una alta precisión"
         },
         "zh": {
-          "name": "高"
+          "name": "高",
+          "description": "高于通常、平均或预期的水平，例如高精度"
         },
         "ar": {
-          "name": "مرتفع"
+          "name": "مرتفع",
+          "description": "فوق المستوى المعتاد أو المتوسط أو المتوقع، مثلًا دقة مرتفعة"
         }
       }
     },
@@ -3913,22 +4003,28 @@
       "name": "variance",
       "translations": {
         "de": {
-          "name": "Varianz"
+          "name": "Varianz",
+          "description": "In der Wahrscheinlichkeitstheorie und Statistik ist die Varianz der Erwartungswert der quadrierten Abweichung einer Zufallsvariablen von ihrem Mittelwert."
         },
         "it": {
-          "name": "varianza"
+          "name": "varianza",
+          "description": "In teoria della probabilità e in statistica, la varianza è il valore atteso del quadrato dello scarto di una variabile casuale dalla sua media."
         },
         "fr": {
-          "name": "variance"
+          "name": "variance",
+          "description": "En théorie des probabilités et en statistique, la variance est l'espérance du carré de l'écart d'une variable aléatoire par rapport à sa moyenne."
         },
         "es": {
-          "name": "varianza"
+          "name": "varianza",
+          "description": "En teoría de la probabilidad y estadística, la varianza es la esperanza de la desviación al cuadrado de una variable aleatoria respecto de su media."
         },
         "zh": {
-          "name": "方差"
+          "name": "方差",
+          "description": "在概率论和统计学中，方差是随机变量与其均值之差的平方的期望。"
         },
         "ar": {
-          "name": "تباين"
+          "name": "تباين",
+          "description": "في نظرية الاحتمالات والإحصاء، التباين هو توقع مربع انحراف متغير عشوائي عن متوسطه."
         }
       }
     },
@@ -4300,22 +4396,28 @@
       "name": "self",
       "translations": {
         "de": {
-          "name": "selbst"
+          "name": "selbst",
+          "description": "eine Person als Subjekt und Objekt ihrer eigenen Handlung, z. B. eine Bewertung, die ein Teilnehmer über seine eigene Leistung abgibt"
         },
         "it": {
-          "name": "sé stesso"
+          "name": "sé stesso",
+          "description": "una persona come soggetto e oggetto della propria azione, ad es. una valutazione espressa da un partecipante sulla propria prestazione"
         },
         "fr": {
-          "name": "soi-même"
+          "name": "soi-même",
+          "description": "une personne en tant que sujet et objet de sa propre action, p. ex. une évaluation faite par un participant sur sa propre performance"
         },
         "es": {
-          "name": "uno mismo"
+          "name": "uno mismo",
+          "description": "una persona como sujeto y objeto de su propia acción, p. ej. una valoración que hace un participante sobre su propio desempeño"
         },
         "zh": {
-          "name": "自我"
+          "name": "自我",
+          "description": "作为自身行为的主体和客体的人，例如参与者对自己表现所做的评分"
         },
         "ar": {
-          "name": "ذات"
+          "name": "ذات",
+          "description": "الشخص بوصفه فاعلًا لفعله الخاص ومفعولًا به، مثلًا تقييم يجريه مشارك لأدائه الخاص"
         }
       }
     },
@@ -4504,22 +4606,28 @@
       "name": "science",
       "translations": {
         "de": {
-          "name": "Wissenschaft"
+          "name": "Wissenschaft",
+          "description": "Wissenschaft ordnet Wissen in Form überprüfbarer Erklärungen und Vorhersagen über das Universum"
         },
         "it": {
-          "name": "scienza"
+          "name": "scienza",
+          "description": "La scienza organizza la conoscenza sotto forma di spiegazioni e previsioni verificabili sull'universo"
         },
         "fr": {
-          "name": "science"
+          "name": "science",
+          "description": "La science organise les connaissances sous la forme d'explications et de prédictions vérifiables sur l'univers"
         },
         "es": {
-          "name": "ciencia"
+          "name": "ciencia",
+          "description": "La ciencia organiza el conocimiento en forma de explicaciones y predicciones comprobables sobre el universo"
         },
         "zh": {
-          "name": "科学"
+          "name": "科学",
+          "description": "科学以可检验的解释和预测的形式组织关于宇宙的知识"
         },
         "ar": {
-          "name": "علم"
+          "name": "علم",
+          "description": "ينظّم العلم المعرفة في صورة تفسيرات وتنبؤات قابلة للاختبار عن الكون"
         }
       }
     },
@@ -4918,22 +5026,28 @@
       "name": "double",
       "translations": {
         "de": {
-          "name": "doppelt"
+          "name": "doppelt",
+          "description": "das Zweifache einer gegebenen Größe, z. B. ein doppelter Winkel"
         },
         "it": {
-          "name": "doppio"
+          "name": "doppio",
+          "description": "il doppio di una quantità data, ad es. un angolo doppio"
         },
         "fr": {
-          "name": "double"
+          "name": "double",
+          "description": "deux fois une quantité donnée, p. ex. un angle double"
         },
         "es": {
-          "name": "doble"
+          "name": "doble",
+          "description": "el doble de una cantidad dada, p. ej. un ángulo doble"
         },
         "zh": {
-          "name": "双"
+          "name": "双",
+          "description": "给定量的两倍，例如倍角"
         },
         "ar": {
-          "name": "مزدوج"
+          "name": "مزدوج",
+          "description": "ضعف كمية معينة، مثلًا زاوية مضاعفة"
         }
       }
     },
@@ -5331,22 +5445,28 @@
       "name": "type",
       "translations": {
         "de": {
-          "name": "Typ"
+          "name": "Typ",
+          "description": "Kategorie, zu der eine Instanz gehört"
         },
         "it": {
-          "name": "tipo"
+          "name": "tipo",
+          "description": "categoria a cui appartiene un'istanza"
         },
         "fr": {
-          "name": "type"
+          "name": "type",
+          "description": "catégorie à laquelle appartient une instance"
         },
         "es": {
-          "name": "tipo"
+          "name": "tipo",
+          "description": "categoría a la que pertenece una instancia"
         },
         "zh": {
-          "name": "类型"
+          "name": "类型",
+          "description": "实例所属的类别"
         },
         "ar": {
-          "name": "نوع"
+          "name": "نوع",
+          "description": "الفئة التي ينتمي إليها مثيل ما"
         }
       }
     },
@@ -5778,22 +5898,28 @@
       "to": "low",
       "translations": {
         "de": {
-          "name": "Varianz niedrig (System)"
+          "name": "Varianz niedrig (System)",
+          "description": "Schlüsselwort für die untere Grenze der Varianz eines Wertes; die Breite des Bereichs wird von der Datei festgelegt, die ihn angibt"
         },
         "it": {
-          "name": "varianza bassa (sistema)"
+          "name": "varianza bassa (sistema)",
+          "description": "parola chiave per il limite inferiore della varianza di un valore; l'ampiezza dell'intervallo è definita dal file che lo indica"
         },
         "fr": {
-          "name": "variance faible (système)"
+          "name": "variance faible (système)",
+          "description": "mot-clé pour la borne inférieure de la variance d'une valeur ; la largeur de l'intervalle est définie par le fichier qui l'indique"
         },
         "es": {
-          "name": "varianza baja (sistema)"
+          "name": "varianza baja (sistema)",
+          "description": "palabra clave para el límite inferior de la varianza de un valor; la amplitud del rango la define el archivo que lo indica"
         },
         "zh": {
-          "name": "方差低（系统）"
+          "name": "方差低（系统）",
+          "description": "表示某个值的方差下限的关键词；范围的宽度由给出该值的文件定义"
         },
         "ar": {
-          "name": "تباين منخفض (نظام)"
+          "name": "تباين منخفض (نظام)",
+          "description": "كلمة مفتاحية للحد الأدنى لتباين قيمة ما؛ ويحدد عرضَ النطاق الملفُّ الذي يذكرها"
         }
       }
     },
@@ -5804,22 +5930,28 @@
       "to": "high",
       "translations": {
         "de": {
-          "name": "Varianz hoch (System)"
+          "name": "Varianz hoch (System)",
+          "description": "Schlüsselwort für die obere Grenze der Varianz eines Wertes; die Breite des Bereichs wird von der Datei festgelegt, die ihn angibt"
         },
         "it": {
-          "name": "varianza alta (sistema)"
+          "name": "varianza alta (sistema)",
+          "description": "parola chiave per il limite superiore della varianza di un valore; l'ampiezza dell'intervallo è definita dal file che lo indica"
         },
         "fr": {
-          "name": "variance élevée (système)"
+          "name": "variance élevée (système)",
+          "description": "mot-clé pour la borne supérieure de la variance d'une valeur ; la largeur de l'intervalle est définie par le fichier qui l'indique"
         },
         "es": {
-          "name": "varianza alta (sistema)"
+          "name": "varianza alta (sistema)",
+          "description": "palabra clave para el límite superior de la varianza de un valor; la amplitud del rango la define el archivo que lo indica"
         },
         "zh": {
-          "name": "方差高（系统）"
+          "name": "方差高（系统）",
+          "description": "表示某个值的方差上限的关键词；范围的宽度由给出该值的文件定义"
         },
         "ar": {
-          "name": "تباين مرتفع (نظام)"
+          "name": "تباين مرتفع (نظام)",
+          "description": "كلمة مفتاحية للحد الأعلى لتباين قيمة ما؛ ويحدد عرضَ النطاق الملفُّ الذي يذكرها"
         }
       }
     },
@@ -5840,22 +5972,28 @@
       ],
       "translations": {
         "de": {
-          "name": "globales Problem"
+          "name": "globales Problem",
+          "description": "hier eher ein persönliches Anliegen (Wikipedia passt nicht wirklich)"
         },
         "it": {
-          "name": "problema globale"
+          "name": "problema globale",
+          "description": "qui piuttosto una questione personale (Wikipedia non corrisponde davvero)"
         },
         "fr": {
-          "name": "problème mondial"
+          "name": "problème mondial",
+          "description": "ici plutôt une question personnelle (Wikipedia ne correspond pas vraiment)"
         },
         "es": {
-          "name": "problema global"
+          "name": "problema global",
+          "description": "aquí más bien un asunto personal (Wikipedia no encaja realmente)"
         },
         "zh": {
-          "name": "全球性问题"
+          "name": "全球性问题",
+          "description": "这里更多是指个人问题（Wikipedia 的条目并不真正吻合）"
         },
         "ar": {
-          "name": "مشكلة عالمية"
+          "name": "مشكلة عالمية",
+          "description": "هنا أقرب إلى قضية شخصية (لا تتطابق Wikipedia حقًا)"
         }
       }
     },
@@ -5886,22 +6024,28 @@
       ],
       "translations": {
         "de": {
-          "name": "globale Erwärmung"
+          "name": "globale Erwärmung",
+          "description": "der langfristige Anstieg der mittleren Oberflächentemperatur der Erde, hauptsächlich verursacht durch menschliche Treibhausgasemissionen, gemessen gegenüber dem vorindustriellen Referenzzeitraum 1850-1900."
         },
         "it": {
-          "name": "riscaldamento globale"
+          "name": "riscaldamento globale",
+          "description": "l'aumento a lungo termine della temperatura media della superficie terrestre, causato principalmente dalle emissioni umane di gas serra, misurato rispetto al riferimento preindustriale 1850-1900."
         },
         "fr": {
-          "name": "réchauffement climatique"
+          "name": "réchauffement climatique",
+          "description": "la hausse à long terme de la température moyenne à la surface de la Terre, due principalement aux émissions humaines de gaz à effet de serre, mesurée par rapport à la référence préindustrielle 1850-1900."
         },
         "es": {
-          "name": "calentamiento global"
+          "name": "calentamiento global",
+          "description": "el aumento a largo plazo de la temperatura media de la superficie de la Tierra, impulsado principalmente por las emisiones humanas de gases de efecto invernadero, medido respecto a la referencia preindustrial de 1850-1900."
         },
         "zh": {
-          "name": "全球变暖"
+          "name": "全球变暖",
+          "description": "地球平均表面温度的长期上升，主要由人类温室气体排放驱动，以1850-1900年的工业化前基准为参照进行衡量。"
         },
         "ar": {
-          "name": "احترار عالمي"
+          "name": "احترار عالمي",
+          "description": "الارتفاع طويل الأمد في متوسط درجة حرارة سطح الأرض، الناجم أساسًا عن انبعاثات غازات الدفيئة البشرية، ويُقاس مقارنةً بخط الأساس لما قبل الصناعة للفترة 1850-1900."
         }
       }
     },
@@ -6990,22 +7134,28 @@
       ],
       "translations": {
         "de": {
-          "name": "Standardabweichung"
+          "name": "Standardabweichung",
+          "description": "ein Maß für das Ausmaß der Variation oder Streuung einer Menge von Werten."
         },
         "it": {
-          "name": "deviazione standard"
+          "name": "deviazione standard",
+          "description": "una misura dell'entità della variazione o della dispersione di un insieme di valori."
         },
         "fr": {
-          "name": "écart type"
+          "name": "écart type",
+          "description": "une mesure de l'ampleur de la variation ou de la dispersion d'un ensemble de valeurs."
         },
         "es": {
-          "name": "desviación estándar"
+          "name": "desviación estándar",
+          "description": "una medida de la cantidad de variación o dispersión de un conjunto de valores."
         },
         "zh": {
-          "name": "标准差"
+          "name": "标准差",
+          "description": "衡量一组数值的变异或离散程度的指标。"
         },
         "ar": {
-          "name": "انحراف معياري"
+          "name": "انحراف معياري",
+          "description": "مقياس لمقدار التغيّر أو التشتت في مجموعة من القيم."
         }
       }
     },

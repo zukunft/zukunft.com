@@ -239,8 +239,13 @@ class triple_list extends sandbox_list_named
     function load_by_phr_lst(
         phrase_list $phr_lst, user_message $msg, ?verb $vrb = null, foaf_direction $direction = foaf_direction::BOTH): bool
     {
+        global $sys;
         $qp = $this->load_sql_by_phr_lst($this->sql_creator_in_language($msg), $phr_lst, $vrb, $direction);
-        return $this->load($qp, $msg);
+        // the status line of a slow read names its phrases e.g. '"PV capacity" ... and 306 more'
+        $sys->times->start_read($phr_lst->names());
+        $result = $this->load($qp, $msg);
+        $sys->times->end_read();
+        return $result;
     }
 
     /**

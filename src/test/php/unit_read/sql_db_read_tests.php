@@ -39,6 +39,7 @@ use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\shared\library;
+use Zukunft\ZukunftCom\main\php\shared\types\system_time_type;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
 class sql_db_read_tests
@@ -48,6 +49,7 @@ class sql_db_read_tests
     {
 
         global $db_con;
+        global $sys;
 
         // init
         $msg = new user_message();
@@ -79,6 +81,25 @@ class sql_db_read_tests
         // a failed count is null, so it shows as 0 in the failed test instead of a type error
         $cnt = $db_con->count(formula::class, $msg) ?? 0;
         $t->assert_greater($test_name, 0, $cnt);
+        // a query of a call with status lines waits for its rows without blocking and names its step to the listener
+        // (sql_db::pg_execute_with_status), so that a slow read sends its status line; the listener of the test log
+        // is set again after the reads
+        $test_name = 'a count of a call with status lines has the same number as a blocking count';
+        $listener = $sys->times->on_switch;
+        $sys->times->on_switch = null;
+        $cnt_blocking = $db_con->count(formula::class, $msg) ?? 0;
+        $named = [];
+        $sys->times->on_switch = function (string $step) use (&$named): void {
+            $named[] = $step;
+        };
+        $cnt_status = $db_con->count(formula::class, $msg) ?? 0;
+        $sys->times->on_switch = $listener;
+        $t->assert($test_name, $cnt_status, $cnt_blocking);
+        $test_name = '... and names the read to the listener';
+        $t->assert_true($test_name, in_array(system_time_type::DB_READ, $named));
+        // negative: the creation of the sql takes microseconds and names no step
+        $test_name = '... but not the creation of its sql';
+        $t->assert_false($test_name, in_array(system_time_type::SQL_CREATE, $named));
 
     }
 
@@ -98,17 +119,18 @@ class sql_db_read_tests
         // a helper field of the workflow is never logged, so it has no change field (see user_db::FLD_NAMES_HELPER)
         $usr_tbl = new library()->class_to_table(user::class);
 
+        // a missing table or field is reported by the asserts below and not written to the system log
         $tbl_lst = $db_con->get_tables($msg);
         foreach ($tbl_lst as $tbl) {
             if (!$this->table_no_change_log($tbl)) {
-                $tbl_id = $sys->typ_lst->cng_tbl->id($tbl);
+                $tbl_id = $sys->typ_lst->cng_tbl->id($tbl, false);
                 if ($tbl_id == -1) {
                     $tbl_msg->add_message_text($next_tbl_id . ",'" . $tbl . "',,'" . $tbl . "'");
                     $next_tbl_id++;
                 } else {
                     $fld_lst = $db_con->get_fields($tbl, $msg);
                     foreach ($fld_lst as $fld) {
-                        $fld_id = $sys->typ_lst->cng_fld->id($tbl_id . $fld);
+                        $fld_id = $sys->typ_lst->cng_fld->id($tbl_id . $fld, false);
                         $is_helper = ($tbl == $usr_tbl and in_array($fld, user_db::FLD_NAMES_HELPER));
                         if ($fld_id == -1 and !$is_helper) {
                             $fld_msg->add_message_text($next_fld_id . "," . $fld . "," . $tbl_id . ",,");

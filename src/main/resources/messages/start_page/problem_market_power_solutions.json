@@ -108,13 +108,73 @@
       "name": "welfare"
     },
     {
-      "name": "actions"
+      "name": "actions",
+      "translations": {
+        "de": {
+          "name": "Klagen"
+        },
+        "it": {
+          "name": "azioni legali"
+        },
+        "fr": {
+          "name": "actions en justice"
+        },
+        "es": {
+          "name": "acciones judiciales"
+        },
+        "zh": {
+          "name": "诉讼"
+        },
+        "ar": {
+          "name": "دعاوى"
+        }
+      }
     },
     {
-      "name": "advocacy"
+      "name": "advocacy",
+      "translations": {
+        "de": {
+          "name": "Fürsprache"
+        },
+        "it": {
+          "name": "advocacy"
+        },
+        "fr": {
+          "name": "plaidoyer"
+        },
+        "es": {
+          "name": "abogacía"
+        },
+        "zh": {
+          "name": "倡导"
+        },
+        "ar": {
+          "name": "مناصرة"
+        }
+      }
     },
     {
-      "name": "aid"
+      "name": "aid",
+      "translations": {
+        "de": {
+          "name": "Beihilfe"
+        },
+        "it": {
+          "name": "aiuto"
+        },
+        "fr": {
+          "name": "aide"
+        },
+        "es": {
+          "name": "ayuda"
+        },
+        "zh": {
+          "name": "援助"
+        },
+        "ar": {
+          "name": "مساعدة"
+        }
+      }
     },
     {
       "name": "algorithm"
@@ -123,25 +183,131 @@
       "name": "antitrust"
     },
     {
-      "name": "auctions"
+      "name": "auctions",
+      "translations": {
+        "de": {
+          "name": "Auktionen"
+        },
+        "it": {
+          "name": "aste"
+        },
+        "fr": {
+          "name": "enchères"
+        },
+        "es": {
+          "name": "subastas"
+        },
+        "zh": {
+          "name": "拍卖"
+        },
+        "ar": {
+          "name": "مزادات"
+        }
+      }
     },
     {
       "name": "audits"
     },
     {
-      "name": "authority"
+      "name": "authority",
+      "translations": {
+        "de": {
+          "name": "Autorität",
+          "description": "legitime Macht, zu entscheiden oder zu genehmigen"
+        },
+        "it": {
+          "name": "autorità",
+          "description": "potere legittimo di decidere o di autorizzare"
+        },
+        "fr": {
+          "name": "autorité",
+          "description": "pouvoir légitime de décider ou d'autoriser"
+        },
+        "es": {
+          "name": "autoridad",
+          "description": "poder legítimo para decidir o autorizar"
+        },
+        "zh": {
+          "name": "权威",
+          "description": "作出决定或给予授权的合法权力"
+        },
+        "ar": {
+          "name": "سلطة",
+          "description": "قوة مشروعة لاتخاذ القرار أو الإذن"
+        }
+      }
     },
     {
       "name": "ban"
     },
     {
-      "name": "banking"
+      "name": "banking",
+      "translations": {
+        "de": {
+          "name": "Bankwesen"
+        },
+        "it": {
+          "name": "attività bancaria"
+        },
+        "fr": {
+          "name": "activité bancaire"
+        },
+        "es": {
+          "name": "banca"
+        },
+        "zh": {
+          "name": "银行业"
+        },
+        "ar": {
+          "name": "خدمات مصرفية"
+        }
+      }
     },
     {
-      "name": "bargaining"
+      "name": "bargaining",
+      "translations": {
+        "de": {
+          "name": "Verhandlung"
+        },
+        "it": {
+          "name": "contrattazione"
+        },
+        "fr": {
+          "name": "marchandage"
+        },
+        "es": {
+          "name": "regateo"
+        },
+        "zh": {
+          "name": "谈判"
+        },
+        "ar": {
+          "name": "مفاوضة"
+        }
+      }
     },
     {
-      "name": "caps"
+      "name": "caps",
+      "translations": {
+        "de": {
+          "name": "Obergrenzen"
+        },
+        "it": {
+          "name": "tetti"
+        },
+        "fr": {
+          "name": "plafonds"
+        },
+        "es": {
+          "name": "topes"
+        },
+        "zh": {
+          "name": "上限"
+        },
+        "ar": {
+          "name": "سقوف"
+        }
+      }
     },
     {
       "name": "cartel"
@@ -150,22 +316,108 @@
       "name": "class"
     },
     {
-      "name": "collective"
+      "name": "collective",
+      "translations": {
+        "de": {
+          "name": "kollektiv"
+        },
+        "it": {
+          "name": "collettivo"
+        },
+        "fr": {
+          "name": "collectif"
+        },
+        "es": {
+          "name": "colectivo"
+        },
+        "zh": {
+          "name": "集体"
+        },
+        "ar": {
+          "name": "جماعي"
+        }
+      }
     },
     {
       "name": "column"
     },
     {
-      "name": "common"
+      "name": "common",
+      "translations": {
+        "de": {
+          "name": "gemeinschaftlich",
+          "description": "allen Gliedern einer Folge gemeinsam, z. B. eine gemeinsame Differenz oder ein gemeinsamer Quotient"
+        },
+        "it": {
+          "name": "comune (condiviso)",
+          "description": "condiviso da tutti i termini di una successione, ad es. una differenza comune o un rapporto comune"
+        },
+        "fr": {
+          "name": "commun",
+          "description": "partagé par tous les termes d'une suite, p. ex. une différence commune ou un rapport commun"
+        },
+        "es": {
+          "name": "común",
+          "description": "compartido por todos los términos de una sucesión, p. ej. una diferencia común o una razón común"
+        },
+        "zh": {
+          "name": "共同",
+          "description": "为一个数列的所有项所共有，例如公差或公比"
+        },
+        "ar": {
+          "name": "مشترك (للجميع)",
+          "description": "مشترك بين جميع حدود متتالية، مثل الفرق المشترك أو النسبة المشتركة"
+        }
+      }
     },
     {
-      "name": "competition"
+      "name": "competition",
+      "translations": {
+        "de": {
+          "name": "Wettbewerb"
+        },
+        "it": {
+          "name": "concorrenza"
+        },
+        "fr": {
+          "name": "concurrence"
+        },
+        "es": {
+          "name": "competencia"
+        },
+        "zh": {
+          "name": "竞争"
+        },
+        "ar": {
+          "name": "منافسة"
+        }
+      }
     },
     {
       "name": "control"
     },
     {
-      "name": "criminal"
+      "name": "criminal",
+      "translations": {
+        "de": {
+          "name": "strafrechtlich"
+        },
+        "it": {
+          "name": "penale"
+        },
+        "fr": {
+          "name": "pénal"
+        },
+        "es": {
+          "name": "penal"
+        },
+        "zh": {
+          "name": "刑事"
+        },
+        "ar": {
+          "name": "جنائي"
+        }
+      }
     },
     {
       "name": "data"
@@ -174,25 +426,125 @@
       "name": "descending"
     },
     {
-      "name": "enforcement"
+      "name": "enforcement",
+      "translations": {
+        "de": {
+          "name": "Durchsetzung"
+        },
+        "it": {
+          "name": "applicazione (della legge)"
+        },
+        "fr": {
+          "name": "application (de la loi)"
+        },
+        "es": {
+          "name": "aplicación (de la ley)"
+        },
+        "zh": {
+          "name": "执法"
+        },
+        "ar": {
+          "name": "إنفاذ"
+        }
+      }
     },
     {
       "name": "fulfillment"
     },
     {
-      "name": "gatekeeper"
+      "name": "gatekeeper",
+      "translations": {
+        "de": {
+          "name": "Torwächter"
+        },
+        "it": {
+          "name": "gatekeeper"
+        },
+        "fr": {
+          "name": "contrôleur d'accès"
+        },
+        "es": {
+          "name": "guardián de acceso"
+        },
+        "zh": {
+          "name": "守门人"
+        },
+        "ar": {
+          "name": "حارس البوابة"
+        }
+      }
     },
     {
       "name": "independent"
     },
     {
-      "name": "interoperability"
+      "name": "interoperability",
+      "translations": {
+        "de": {
+          "name": "Interoperabilität"
+        },
+        "it": {
+          "name": "interoperabilità"
+        },
+        "fr": {
+          "name": "interopérabilité"
+        },
+        "es": {
+          "name": "interoperabilidad"
+        },
+        "zh": {
+          "name": "互操作性"
+        },
+        "ar": {
+          "name": "قابلية التشغيل البيني"
+        }
+      }
     },
     {
-      "name": "leniency"
+      "name": "leniency",
+      "translations": {
+        "de": {
+          "name": "Kronzeugenregelung"
+        },
+        "it": {
+          "name": "clemenza"
+        },
+        "fr": {
+          "name": "clémence"
+        },
+        "es": {
+          "name": "clemencia"
+        },
+        "zh": {
+          "name": "宽大处理"
+        },
+        "ar": {
+          "name": "تساهل"
+        }
+      }
     },
     {
-      "name": "liberalisation"
+      "name": "liberalisation",
+      "translations": {
+        "de": {
+          "name": "Liberalisierung"
+        },
+        "it": {
+          "name": "liberalizzazione"
+        },
+        "fr": {
+          "name": "libéralisation"
+        },
+        "es": {
+          "name": "liberalización"
+        },
+        "zh": {
+          "name": "自由化"
+        },
+        "ar": {
+          "name": "تحرير"
+        }
+      }
     },
     {
       "name": "licensing"
@@ -201,7 +553,27 @@
       "name": "limits"
     },
     {
-      "name": "merger"
+      "name": "merger",
+      "translations": {
+        "de": {
+          "name": "Fusion"
+        },
+        "it": {
+          "name": "fusione"
+        },
+        "fr": {
+          "name": "fusion"
+        },
+        "es": {
+          "name": "fusión"
+        },
+        "zh": {
+          "name": "合并"
+        },
+        "ar": {
+          "name": "اندماج"
+        }
+      }
     },
     {
       "name": "minimum"
@@ -210,27 +582,145 @@
       "name": "net"
     },
     {
-      "name": "neutrality"
+      "name": "neutrality",
+      "translations": {
+        "de": {
+          "name": "Neutralität"
+        },
+        "it": {
+          "name": "neutralità"
+        },
+        "fr": {
+          "name": "neutralité"
+        },
+        "es": {
+          "name": "neutralidad"
+        },
+        "zh": {
+          "name": "中立性"
+        },
+        "ar": {
+          "name": "حياد"
+        }
+      }
     },
     {
-      "name": "no"
+      "name": "no",
+      "translations": {
+        "de": {
+          "name": "kein",
+          "description": "Verneinung; gibt das Fehlen des qualifizierten Begriffs an"
+        },
+        "it": {
+          "name": "nessuno",
+          "description": "negazione; indica l'assenza del concetto qualificato"
+        },
+        "fr": {
+          "name": "aucun",
+          "description": "négation ; indique l'absence du concept qualifié"
+        },
+        "es": {
+          "name": "ninguno",
+          "description": "negación; indica la ausencia del concepto calificado"
+        },
+        "zh": {
+          "name": "无",
+          "description": "否定；表示所限定概念的缺失"
+        },
+        "ar": {
+          "name": "لا",
+          "description": "نفي؛ يدل على غياب المفهوم المقيَّد"
+        }
+      }
     },
     {
       "name": "poach",
-      "description": "to hire away the staff of another employer"
+      "description": "to hire away the staff of another employer",
+      "translations": {
+        "de": {
+          "name": "abwerben",
+          "description": "das Personal eines anderen Arbeitgebers wegholen und selbst einstellen"
+        },
+        "it": {
+          "name": "stornare",
+          "description": "assumere il personale di un altro datore di lavoro sottraendolo a quest'ultimo"
+        },
+        "fr": {
+          "name": "débaucher",
+          "description": "embaucher le personnel d'un autre employeur en l'attirant chez soi"
+        },
+        "es": {
+          "name": "captar",
+          "description": "contratar al personal de otro empleador llevándoselo"
+        },
+        "zh": {
+          "name": "挖角",
+          "description": "把另一雇主的员工挖走并雇用"
+        },
+        "ar": {
+          "name": "اجتذاب الموظفين",
+          "description": "استمالة موظفي صاحب عمل آخر وتوظيفهم"
+        }
+      }
     },
     {
       "name": "non"
     },
     {
       "name": "compete",
-      "description": "to try to win against others e.g. for customers or for staff"
+      "description": "to try to win against others e.g. for customers or for staff",
+      "translations": {
+        "de": {
+          "name": "konkurrieren",
+          "description": "versuchen, sich gegen andere durchzusetzen, z. B. um Kunden oder um Personal"
+        },
+        "it": {
+          "name": "competere",
+          "description": "cercare di prevalere sugli altri, ad es. per i clienti o per il personale"
+        },
+        "fr": {
+          "name": "rivaliser",
+          "description": "essayer de l'emporter sur d'autres, p. ex. pour les clients ou pour le personnel"
+        },
+        "es": {
+          "name": "competir",
+          "description": "intentar ganar frente a otros, p. ej. por los clientes o por el personal"
+        },
+        "zh": {
+          "name": "参与竞争",
+          "description": "试图胜过他人，例如争取客户或员工"
+        },
+        "ar": {
+          "name": "تنافس",
+          "description": "محاولة التغلب على الآخرين، مثلًا على العملاء أو على الموظفين"
+        }
+      }
     },
     {
       "name": "numeric"
     },
     {
-      "name": "occupational"
+      "name": "occupational",
+      "translations": {
+        "de": {
+          "name": "beruflich"
+        },
+        "it": {
+          "name": "professionale"
+        },
+        "fr": {
+          "name": "professionnel"
+        },
+        "es": {
+          "name": "profesional"
+        },
+        "zh": {
+          "name": "职业"
+        },
+        "ar": {
+          "name": "مهني"
+        }
+      }
     },
     {
       "name": "open"
@@ -242,7 +732,27 @@
       "name": "order"
     },
     {
-      "name": "ownership"
+      "name": "ownership",
+      "translations": {
+        "de": {
+          "name": "Eigentümerschaft"
+        },
+        "it": {
+          "name": "titolarità"
+        },
+        "fr": {
+          "name": "propriété (détention)"
+        },
+        "es": {
+          "name": "titularidad"
+        },
+        "zh": {
+          "name": "所有权"
+        },
+        "ar": {
+          "name": "تملك"
+        }
+      }
     },
     {
       "name": "patent"
@@ -252,16 +762,82 @@
     },
     {
       "name": "delay",
-      "description": "the time by which something happens later than planned"
+      "description": "the time by which something happens later than planned",
+      "translations": {
+        "de": {
+          "name": "Verzögerung",
+          "description": "die Zeit, um die etwas später geschieht als geplant"
+        },
+        "it": {
+          "name": "ritardo",
+          "description": "il tempo di cui qualcosa avviene più tardi del previsto"
+        },
+        "fr": {
+          "name": "retard",
+          "description": "le temps dont quelque chose se produit plus tard que prévu"
+        },
+        "es": {
+          "name": "retraso",
+          "description": "el tiempo en que algo ocurre más tarde de lo previsto"
+        },
+        "zh": {
+          "name": "延迟",
+          "description": "某事比计划晚发生的时间"
+        },
+        "ar": {
+          "name": "تأخير",
+          "description": "المدة التي يحدث بها أمر ما في وقت متأخر عما هو مخطط له"
+        }
+      }
     },
     {
-      "name": "portability"
+      "name": "portability",
+      "translations": {
+        "de": {
+          "name": "Übertragbarkeit"
+        },
+        "it": {
+          "name": "portabilità"
+        },
+        "fr": {
+          "name": "portabilité"
+        },
+        "es": {
+          "name": "portabilidad"
+        },
+        "zh": {
+          "name": "可携性"
+        },
+        "ar": {
+          "name": "قابلية النقل"
+        }
+      }
     },
     {
       "name": "price"
     },
     {
-      "name": "procurement"
+      "name": "procurement",
+      "translations": {
+        "de": {
+          "name": "Beschaffung"
+        },
+        "it": {
+          "name": "appalti"
+        },
+        "fr": {
+          "name": "marchés publics"
+        },
+        "es": {
+          "name": "contratación pública"
+        },
+        "zh": {
+          "name": "采购"
+        },
+        "ar": {
+          "name": "مشتريات"
+        }
+      }
     },
     {
       "name": "programs"
@@ -276,16 +852,76 @@
       "name": "regulation"
     },
     {
-      "name": "rewards"
+      "name": "rewards",
+      "translations": {
+        "de": {
+          "name": "Belohnungen"
+        },
+        "it": {
+          "name": "ricompense"
+        },
+        "fr": {
+          "name": "récompenses"
+        },
+        "es": {
+          "name": "recompensas"
+        },
+        "zh": {
+          "name": "奖励"
+        },
+        "ar": {
+          "name": "مكافآت"
+        }
+      }
     },
     {
       "name": "rights"
     },
     {
-      "name": "sanctions"
+      "name": "sanctions",
+      "translations": {
+        "de": {
+          "name": "Sanktionen"
+        },
+        "it": {
+          "name": "sanzioni"
+        },
+        "fr": {
+          "name": "sanctions"
+        },
+        "es": {
+          "name": "sanciones"
+        },
+        "zh": {
+          "name": "制裁"
+        },
+        "ar": {
+          "name": "عقوبات"
+        }
+      }
     },
     {
-      "name": "separation"
+      "name": "separation",
+      "translations": {
+        "de": {
+          "name": "Trennung"
+        },
+        "it": {
+          "name": "separazione"
+        },
+        "fr": {
+          "name": "séparation"
+        },
+        "es": {
+          "name": "separación"
+        },
+        "zh": {
+          "name": "分离"
+        },
+        "ar": {
+          "name": "فصل"
+        }
+      }
     },
     {
       "name": "solution"
@@ -294,19 +930,105 @@
       "name": "sort"
     },
     {
-      "name": "spectrum"
+      "name": "spectrum",
+      "translations": {
+        "de": {
+          "name": "Frequenzspektrum"
+        },
+        "it": {
+          "name": "spettro radio"
+        },
+        "fr": {
+          "name": "spectre radioélectrique"
+        },
+        "es": {
+          "name": "espectro radioeléctrico"
+        },
+        "zh": {
+          "name": "频谱"
+        },
+        "ar": {
+          "name": "طيف ترددي"
+        }
+      }
     },
     {
       "name": "standards"
     },
     {
-      "name": "state"
+      "name": "state",
+      "translations": {
+        "de": {
+          "name": "Staat"
+        },
+        "it": {
+          "name": "Stato"
+        },
+        "fr": {
+          "name": "État"
+        },
+        "es": {
+          "name": "Estado"
+        },
+        "zh": {
+          "name": "国家（政体）"
+        },
+        "ar": {
+          "name": "دولة"
+        }
+      }
     },
     {
-      "name": "structural"
+      "name": "structural",
+      "translations": {
+        "de": {
+          "name": "strukturell"
+        },
+        "it": {
+          "name": "strutturale"
+        },
+        "fr": {
+          "name": "structurel"
+        },
+        "es": {
+          "name": "estructural"
+        },
+        "zh": {
+          "name": "结构性"
+        },
+        "ar": {
+          "name": "هيكلي"
+        }
+      }
     },
     {
-      "name": "switching"
+      "name": "switching",
+      "translations": {
+        "de": {
+          "name": "Wechsel",
+          "description": "der Wechsel von einem Produkt oder Anbieter zu einem anderen"
+        },
+        "it": {
+          "name": "passaggio",
+          "description": "il passaggio da un prodotto o da un fornitore a un altro"
+        },
+        "fr": {
+          "name": "changement",
+          "description": "le passage d'un produit ou d'un fournisseur à un autre"
+        },
+        "es": {
+          "name": "cambio (de proveedor)",
+          "description": "el cambio de un producto o proveedor a otro"
+        },
+        "zh": {
+          "name": "转换",
+          "description": "从一种产品或一个供应商转向另一种产品或另一个供应商"
+        },
+        "ar": {
+          "name": "تبديل",
+          "description": "الانتقال من منتج أو مورد إلى آخر"
+        }
+      }
     },
     {
       "name": "table"
@@ -393,13 +1115,59 @@
       "description": "a solution of market power; the page of this phrase shows the table of the solutions with the gain that each reaches",
       "from": "solution",
       "verb": "of",
-      "to": "market power"
+      "to": "market power",
+      "translations": {
+        "de": {
+          "name": "Lösung gegen Marktmacht",
+          "description": "eine Lösung gegen Marktmacht; die Seite dieser Phrase zeigt die Tabelle der Lösungen mit dem Gewinn, den jede erreicht"
+        },
+        "it": {
+          "name": "soluzione al potere di mercato",
+          "description": "una soluzione al potere di mercato; la pagina di questa frase mostra la tabella delle soluzioni con il guadagno che ciascuna raggiunge"
+        },
+        "fr": {
+          "name": "solution au pouvoir de marché",
+          "description": "une solution au pouvoir de marché ; la page de cette phrase montre le tableau des solutions avec le gain que chacune atteint"
+        },
+        "es": {
+          "name": "solución al poder de mercado",
+          "description": "una solución al poder de mercado; la página de esta frase muestra la tabla de las soluciones con la ganancia que alcanza cada una"
+        },
+        "zh": {
+          "name": "市场支配力解决方案",
+          "description": "市场支配力的一个解决方案；此短语的页面显示各解决方案及其各自实现的增益的表格"
+        },
+        "ar": {
+          "name": "حل القوة السوقية",
+          "description": "حل للقوة السوقية؛ تعرض صفحة هذه العبارة جدول الحلول مع الكسب الذي يحققه كل منها"
+        }
+      }
     },
     {
       "from": "market power solution",
       "verb": "is part of",
       "to": "market share tax",
-      "description": "the market power solutions are the parts of the solution that the start page ranking shows for the market power problem"
+      "description": "the market power solutions are the parts of the solution that the start page ranking shows for the market power problem",
+      "translations": {
+        "de": {
+          "description": "die Lösungen gegen Marktmacht sind die Teile der Lösung, die die Rangliste der Startseite für das Problem der Marktmacht zeigt"
+        },
+        "it": {
+          "description": "le soluzioni al potere di mercato sono le parti della soluzione che la classifica della pagina iniziale mostra per il problema del potere di mercato"
+        },
+        "fr": {
+          "description": "les solutions au pouvoir de marché sont les parties de la solution que le classement de la page d'accueil montre pour le problème du pouvoir de marché"
+        },
+        "es": {
+          "description": "las soluciones al poder de mercado son las partes de la solución que la clasificación de la página de inicio muestra para el problema del poder de mercado"
+        },
+        "zh": {
+          "description": "市场支配力解决方案是首页排名为市场支配力问题所显示的解决方案的组成部分"
+        },
+        "ar": {
+          "description": "حلول القوة السوقية هي أجزاء الحل الذي يعرضه ترتيب الصفحة الرئيسية لمشكلة القوة السوقية"
+        }
+      }
     },
     {
       "name": "reduction potential",
@@ -418,219 +1186,1021 @@
       "from": "enforcement",
       "verb": "of",
       "to": "antitrust",
-      "description": "competition authorities and courts that investigate and stop the abuse of a dominant position and agreements that restrict competition"
+      "description": "competition authorities and courts that investigate and stop the abuse of a dominant position and agreements that restrict competition",
+      "translations": {
+        "de": {
+          "name": "Kartellrechtsdurchsetzung",
+          "description": "Wettbewerbsbehörden und Gerichte, die den Missbrauch einer marktbeherrschenden Stellung und wettbewerbsbeschränkende Vereinbarungen untersuchen und unterbinden"
+        },
+        "it": {
+          "name": "applicazione del diritto antitrust",
+          "description": "autorità garanti della concorrenza e tribunali che indagano e fanno cessare l'abuso di posizione dominante e gli accordi che restringono la concorrenza"
+        },
+        "fr": {
+          "name": "application du droit de la concurrence",
+          "description": "autorités de la concurrence et tribunaux qui enquêtent sur l'abus de position dominante et sur les accords qui restreignent la concurrence et y mettent fin"
+        },
+        "es": {
+          "name": "aplicación del derecho de la competencia",
+          "description": "autoridades de competencia y tribunales que investigan y detienen el abuso de una posición dominante y los acuerdos que restringen la competencia"
+        },
+        "zh": {
+          "name": "反垄断执法",
+          "description": "调查并制止滥用支配地位和限制竞争协议的竞争主管机构和法院"
+        },
+        "ar": {
+          "name": "إنفاذ قوانين مكافحة الاحتكار",
+          "description": "سلطات المنافسة والمحاكم التي تحقق في إساءة استخدام المركز المهيمن وفي الاتفاقات التي تقيد المنافسة وتوقفها"
+        }
+      }
     },
     {
       "name": "antitrust enforcement (market power solution)",
       "from": "antitrust enforcement",
       "verb": "is a",
       "to": "market power solution",
-      "description": "'antitrust enforcement' is one of the compared market power solutions."
+      "description": "'antitrust enforcement' is one of the compared market power solutions.",
+      "translations": {
+        "de": {
+          "name": "Kartellrechtsdurchsetzung (Lösung gegen Marktmacht)",
+          "description": "„Kartellrechtsdurchsetzung“ ist eine der verglichenen Lösungen gegen Marktmacht."
+        },
+        "it": {
+          "name": "applicazione del diritto antitrust (soluzione al potere di mercato)",
+          "description": "«applicazione del diritto antitrust» è una delle soluzioni al potere di mercato confrontate."
+        },
+        "fr": {
+          "name": "application du droit de la concurrence (solution au pouvoir de marché)",
+          "description": "« application du droit de la concurrence » est l'une des solutions au pouvoir de marché comparées."
+        },
+        "es": {
+          "name": "aplicación del derecho de la competencia (solución al poder de mercado)",
+          "description": "«aplicación del derecho de la competencia» es una de las soluciones al poder de mercado comparadas."
+        },
+        "zh": {
+          "name": "反垄断执法（市场支配力解决方案）",
+          "description": "“反垄断执法”是所比较的市场支配力解决方案之一。"
+        },
+        "ar": {
+          "name": "إنفاذ قوانين مكافحة الاحتكار (حل القوة السوقية)",
+          "description": "«إنفاذ قوانين مكافحة الاحتكار» من بين حلول القوة السوقية التي جرت مقارنتها."
+        }
+      }
     },
     {
       "name": "merger control",
       "from": "control",
       "verb": "of",
       "to": "merger",
-      "description": "the review and the blocking of mergers and acquisitions that would create or strengthen a dominant firm"
+      "description": "the review and the blocking of mergers and acquisitions that would create or strengthen a dominant firm",
+      "translations": {
+        "de": {
+          "name": "Fusionskontrolle",
+          "description": "die Prüfung und die Untersagung von Fusionen und Übernahmen, die ein marktbeherrschendes Unternehmen schaffen oder stärken würden"
+        },
+        "it": {
+          "name": "controllo delle concentrazioni",
+          "description": "l'esame e il blocco di fusioni e acquisizioni che creerebbero o rafforzerebbero un'impresa dominante"
+        },
+        "fr": {
+          "name": "contrôle des concentrations",
+          "description": "l'examen et le blocage des fusions et acquisitions qui créeraient ou renforceraient une entreprise dominante"
+        },
+        "es": {
+          "name": "control de concentraciones",
+          "description": "la revisión y el bloqueo de fusiones y adquisiciones que crearían o reforzarían una empresa dominante"
+        },
+        "zh": {
+          "name": "合并控制",
+          "description": "审查并阻止会造成或加强支配企业的合并与收购"
+        },
+        "ar": {
+          "name": "مراقبة الاندماجات",
+          "description": "مراجعة عمليات الاندماج والاستحواذ التي من شأنها إنشاء شركة مهيمنة أو تعزيزها، ومنعها"
+        }
+      }
     },
     {
       "name": "merger control (market power solution)",
       "from": "merger control",
       "verb": "is a",
       "to": "market power solution",
-      "description": "'merger control' is one of the compared market power solutions."
+      "description": "'merger control' is one of the compared market power solutions.",
+      "translations": {
+        "de": {
+          "name": "Fusionskontrolle (Lösung gegen Marktmacht)",
+          "description": "„Fusionskontrolle“ ist eine der verglichenen Lösungen gegen Marktmacht."
+        },
+        "it": {
+          "name": "controllo delle concentrazioni (soluzione al potere di mercato)",
+          "description": "«controllo delle concentrazioni» è una delle soluzioni al potere di mercato confrontate."
+        },
+        "fr": {
+          "name": "contrôle des concentrations (solution au pouvoir de marché)",
+          "description": "« contrôle des concentrations » est l'une des solutions au pouvoir de marché comparées."
+        },
+        "es": {
+          "name": "control de concentraciones (solución al poder de mercado)",
+          "description": "«control de concentraciones» es una de las soluciones al poder de mercado comparadas."
+        },
+        "zh": {
+          "name": "合并控制（市场支配力解决方案）",
+          "description": "“合并控制”是所比较的市场支配力解决方案之一。"
+        },
+        "ar": {
+          "name": "مراقبة الاندماجات (حل القوة السوقية)",
+          "description": "«مراقبة الاندماجات» من بين حلول القوة السوقية التي جرت مقارنتها."
+        }
+      }
     },
     {
       "name": "leniency programs",
       "from": "programs",
       "verb": "of",
       "to": "leniency",
-      "description": "the waiver of the fine for the first cartel member that reports the cartel to the authority"
+      "description": "the waiver of the fine for the first cartel member that reports the cartel to the authority",
+      "translations": {
+        "de": {
+          "name": "Kronzeugenprogramme",
+          "description": "der Erlass der Geldbuße für das erste Kartellmitglied, das das Kartell der Behörde meldet"
+        },
+        "it": {
+          "name": "programmi di clemenza",
+          "description": "la rinuncia alla sanzione per il primo membro del cartello che denuncia il cartello all'autorità"
+        },
+        "fr": {
+          "name": "programmes de clémence",
+          "description": "la renonciation à l'amende pour le premier membre du cartel qui dénonce le cartel à l'autorité"
+        },
+        "es": {
+          "name": "programas de clemencia",
+          "description": "la exención de la multa para el primer miembro del cártel que denuncia el cártel ante la autoridad"
+        },
+        "zh": {
+          "name": "宽大处理计划",
+          "description": "免除第一个向主管机构举报卡特尔的卡特尔成员的罚款"
+        },
+        "ar": {
+          "name": "برامج التساهل",
+          "description": "الإعفاء من الغرامة لأول عضو في الكارتل يبلغ السلطة عن الكارتل"
+        }
+      }
     },
     {
       "name": "leniency programs (market power solution)",
       "from": "leniency programs",
       "verb": "is a",
       "to": "market power solution",
-      "description": "'leniency programs' is one of the compared market power solutions."
+      "description": "'leniency programs' is one of the compared market power solutions.",
+      "translations": {
+        "de": {
+          "name": "Kronzeugenprogramme (Lösung gegen Marktmacht)",
+          "description": "„Kronzeugenprogramme“ ist eine der verglichenen Lösungen gegen Marktmacht."
+        },
+        "it": {
+          "name": "programmi di clemenza (soluzione al potere di mercato)",
+          "description": "«programmi di clemenza» è una delle soluzioni al potere di mercato confrontate."
+        },
+        "fr": {
+          "name": "programmes de clémence (solution au pouvoir de marché)",
+          "description": "« programmes de clémence » est l'une des solutions au pouvoir de marché comparées."
+        },
+        "es": {
+          "name": "programas de clemencia (solución al poder de mercado)",
+          "description": "«programas de clemencia» es una de las soluciones al poder de mercado comparadas."
+        },
+        "zh": {
+          "name": "宽大处理计划（市场支配力解决方案）",
+          "description": "“宽大处理计划”是所比较的市场支配力解决方案之一。"
+        },
+        "ar": {
+          "name": "برامج التساهل (حل القوة السوقية)",
+          "description": "«برامج التساهل» من بين حلول القوة السوقية التي جرت مقارنتها."
+        }
+      }
     },
     {
       "name": "non-compete",
       "from": "compete",
       "verb": "kind of",
-      "to": "non"
+      "to": "non",
+      "translations": {
+        "de": {
+          "name": "Konkurrenzklausel"
+        },
+        "it": {
+          "name": "patto di non concorrenza"
+        },
+        "fr": {
+          "name": "clause de non-concurrence"
+        },
+        "es": {
+          "name": "pacto de no competencia"
+        },
+        "zh": {
+          "name": "竞业限制"
+        },
+        "ar": {
+          "name": "شرط عدم المنافسة"
+        }
+      }
     },
     {
       "name": "non-compete ban",
       "from": "ban",
       "verb": "of",
       "to": "non-compete",
-      "description": "a ban of the clauses that forbid a worker to join or found a competing firm after leaving the employer"
+      "description": "a ban of the clauses that forbid a worker to join or found a competing firm after leaving the employer",
+      "translations": {
+        "de": {
+          "name": "Verbot von Konkurrenzklauseln",
+          "description": "ein Verbot der Klauseln, die es einem Arbeitnehmer verbieten, nach dem Ausscheiden beim Arbeitgeber zu einem konkurrierenden Unternehmen zu wechseln oder ein solches zu gründen"
+        },
+        "it": {
+          "name": "divieto dei patti di non concorrenza",
+          "description": "un divieto delle clausole che vietano a un lavoratore di entrare in un'impresa concorrente o di fondarne una dopo aver lasciato il datore di lavoro"
+        },
+        "fr": {
+          "name": "interdiction des clauses de non-concurrence",
+          "description": "une interdiction des clauses qui interdisent à un travailleur de rejoindre ou de fonder une entreprise concurrente après avoir quitté l'employeur"
+        },
+        "es": {
+          "name": "prohibición de los pactos de no competencia",
+          "description": "una prohibición de las cláusulas que prohíben a un trabajador incorporarse a una empresa competidora o fundarla tras dejar al empleador"
+        },
+        "zh": {
+          "name": "竞业限制禁令",
+          "description": "禁止那些不允许劳动者在离开雇主后加入或创办竞争企业的条款"
+        },
+        "ar": {
+          "name": "حظر شروط عدم المنافسة",
+          "description": "حظر البنود التي تمنع العامل من الانضمام إلى شركة منافسة أو تأسيسها بعد ترك صاحب العمل"
+        }
+      }
     },
     {
       "name": "non-compete ban (market power solution)",
       "from": "non-compete ban",
       "verb": "is a",
       "to": "market power solution",
-      "description": "'non-compete ban' is one of the compared market power solutions."
+      "description": "'non-compete ban' is one of the compared market power solutions.",
+      "translations": {
+        "de": {
+          "name": "Verbot von Konkurrenzklauseln (Lösung gegen Marktmacht)",
+          "description": "„Verbot von Konkurrenzklauseln“ ist eine der verglichenen Lösungen gegen Marktmacht."
+        },
+        "it": {
+          "name": "divieto dei patti di non concorrenza (soluzione al potere di mercato)",
+          "description": "«divieto dei patti di non concorrenza» è una delle soluzioni al potere di mercato confrontate."
+        },
+        "fr": {
+          "name": "interdiction des clauses de non-concurrence (solution au pouvoir de marché)",
+          "description": "« interdiction des clauses de non-concurrence » est l'une des solutions au pouvoir de marché comparées."
+        },
+        "es": {
+          "name": "prohibición de los pactos de no competencia (solución al poder de mercado)",
+          "description": "«prohibición de los pactos de no competencia» es una de las soluciones al poder de mercado comparadas."
+        },
+        "zh": {
+          "name": "竞业限制禁令（市场支配力解决方案）",
+          "description": "“竞业限制禁令”是所比较的市场支配力解决方案之一。"
+        },
+        "ar": {
+          "name": "حظر شروط عدم المنافسة (حل القوة السوقية)",
+          "description": "«حظر شروط عدم المنافسة» من بين حلول القوة السوقية التي جرت مقارنتها."
+        }
+      }
     },
     {
       "name": "no-poach",
       "from": "poach",
       "verb": "kind of",
-      "to": "no"
+      "to": "no",
+      "translations": {
+        "de": {
+          "name": "Abwerbeverbot"
+        },
+        "it": {
+          "name": "patto di non storno"
+        },
+        "fr": {
+          "name": "accord de non-débauchage"
+        },
+        "es": {
+          "name": "pacto de no captación"
+        },
+        "zh": {
+          "name": "互不挖角协议"
+        },
+        "ar": {
+          "name": "اتفاق عدم اجتذاب الموظفين"
+        }
+      }
     },
     {
       "name": "no-poach ban",
       "from": "ban",
       "verb": "of",
       "to": "no-poach",
-      "description": "a ban of the agreements between employers or within a franchise chain not to hire each other's workers"
+      "description": "a ban of the agreements between employers or within a franchise chain not to hire each other's workers",
+      "translations": {
+        "de": {
+          "name": "Verbot von Abwerbeverboten",
+          "description": "ein Verbot der Vereinbarungen zwischen Arbeitgebern oder innerhalb einer Franchisekette, die Arbeitnehmer der jeweils anderen nicht einzustellen"
+        },
+        "it": {
+          "name": "divieto dei patti di non storno",
+          "description": "un divieto degli accordi tra datori di lavoro o all'interno di una catena in franchising di non assumere i lavoratori gli uni degli altri"
+        },
+        "fr": {
+          "name": "interdiction des accords de non-débauchage",
+          "description": "une interdiction des accords entre employeurs ou au sein d'une chaîne de franchise visant à ne pas embaucher les travailleurs les uns des autres"
+        },
+        "es": {
+          "name": "prohibición de los pactos de no captación",
+          "description": "una prohibición de los acuerdos entre empleadores o dentro de una cadena franquiciada de no contratar a los trabajadores de los otros"
+        },
+        "zh": {
+          "name": "互不挖角协议禁令",
+          "description": "禁止雇主之间或特许经营连锁内部互不雇用对方员工的协议"
+        },
+        "ar": {
+          "name": "حظر اتفاقات عدم اجتذاب الموظفين",
+          "description": "حظر الاتفاقات بين أصحاب العمل أو داخل سلسلة امتياز تجاري على عدم توظيف عمال بعضهم بعضًا"
+        }
+      }
     },
     {
       "name": "no-poach ban (market power solution)",
       "from": "no-poach ban",
       "verb": "is a",
       "to": "market power solution",
-      "description": "'no-poach ban' is one of the compared market power solutions."
+      "description": "'no-poach ban' is one of the compared market power solutions.",
+      "translations": {
+        "de": {
+          "name": "Verbot von Abwerbeverboten (Lösung gegen Marktmacht)",
+          "description": "„Verbot von Abwerbeverboten“ ist eine der verglichenen Lösungen gegen Marktmacht."
+        },
+        "it": {
+          "name": "divieto dei patti di non storno (soluzione al potere di mercato)",
+          "description": "«divieto dei patti di non storno» è una delle soluzioni al potere di mercato confrontate."
+        },
+        "fr": {
+          "name": "interdiction des accords de non-débauchage (solution au pouvoir de marché)",
+          "description": "« interdiction des accords de non-débauchage » est l'une des solutions au pouvoir de marché comparées."
+        },
+        "es": {
+          "name": "prohibición de los pactos de no captación (solución al poder de mercado)",
+          "description": "«prohibición de los pactos de no captación» es una de las soluciones al poder de mercado comparadas."
+        },
+        "zh": {
+          "name": "互不挖角协议禁令（市场支配力解决方案）",
+          "description": "“互不挖角协议禁令”是所比较的市场支配力解决方案之一。"
+        },
+        "ar": {
+          "name": "حظر اتفاقات عدم اجتذاب الموظفين (حل القوة السوقية)",
+          "description": "«حظر اتفاقات عدم اجتذاب الموظفين» من بين حلول القوة السوقية التي جرت مقارنتها."
+        }
+      }
     },
     {
       "name": "interoperability (market power solution)",
       "from": "interoperability",
       "verb": "is a",
       "to": "market power solution",
-      "description": "'interoperability' is one of the compared market power solutions."
+      "description": "'interoperability' is one of the compared market power solutions.",
+      "translations": {
+        "de": {
+          "name": "Interoperabilität (Lösung gegen Marktmacht)",
+          "description": "„Interoperabilität“ ist eine der verglichenen Lösungen gegen Marktmacht."
+        },
+        "it": {
+          "name": "interoperabilità (soluzione al potere di mercato)",
+          "description": "«interoperabilità» è una delle soluzioni al potere di mercato confrontate."
+        },
+        "fr": {
+          "name": "interopérabilité (solution au pouvoir de marché)",
+          "description": "« interopérabilité » est l'une des solutions au pouvoir de marché comparées."
+        },
+        "es": {
+          "name": "interoperabilidad (solución al poder de mercado)",
+          "description": "«interoperabilidad» es una de las soluciones al poder de mercado comparadas."
+        },
+        "zh": {
+          "name": "互操作性（市场支配力解决方案）",
+          "description": "“互操作性”是所比较的市场支配力解决方案之一。"
+        },
+        "ar": {
+          "name": "قابلية التشغيل البيني (حل القوة السوقية)",
+          "description": "«قابلية التشغيل البيني» من بين حلول القوة السوقية التي جرت مقارنتها."
+        }
+      }
     },
     {
       "name": "data portability",
       "from": "portability",
       "verb": "of",
       "to": "data",
-      "description": "the right of a user to take the own data in a usable format to a competing service"
+      "description": "the right of a user to take the own data in a usable format to a competing service",
+      "translations": {
+        "de": {
+          "name": "Datenübertragbarkeit",
+          "description": "das Recht eines Nutzers, die eigenen Daten in einem verwendbaren Format zu einem konkurrierenden Dienst mitzunehmen"
+        },
+        "it": {
+          "name": "portabilità dei dati",
+          "description": "il diritto di un utente di portare i propri dati in un formato utilizzabile a un servizio concorrente"
+        },
+        "fr": {
+          "name": "portabilité des données",
+          "description": "le droit d'un utilisateur d'emporter ses propres données dans un format utilisable vers un service concurrent"
+        },
+        "es": {
+          "name": "portabilidad de los datos",
+          "description": "el derecho de un usuario a llevar sus propios datos en un formato utilizable a un servicio competidor"
+        },
+        "zh": {
+          "name": "数据可携性",
+          "description": "用户以可用格式将自己的数据转移到竞争服务的权利"
+        },
+        "ar": {
+          "name": "قابلية نقل البيانات",
+          "description": "حق المستخدم في نقل بياناته الخاصة بصيغة قابلة للاستخدام إلى خدمة منافسة"
+        }
+      }
     },
     {
       "name": "data portability (market power solution)",
       "from": "data portability",
       "verb": "is a",
       "to": "market power solution",
-      "description": "'data portability' is one of the compared market power solutions."
+      "description": "'data portability' is one of the compared market power solutions.",
+      "translations": {
+        "de": {
+          "name": "Datenübertragbarkeit (Lösung gegen Marktmacht)",
+          "description": "„Datenübertragbarkeit“ ist eine der verglichenen Lösungen gegen Marktmacht."
+        },
+        "it": {
+          "name": "portabilità dei dati (soluzione al potere di mercato)",
+          "description": "«portabilità dei dati» è una delle soluzioni al potere di mercato confrontate."
+        },
+        "fr": {
+          "name": "portabilité des données (solution au pouvoir de marché)",
+          "description": "« portabilité des données » est l'une des solutions au pouvoir de marché comparées."
+        },
+        "es": {
+          "name": "portabilidad de los datos (solución al poder de mercado)",
+          "description": "«portabilidad de los datos» es una de las soluciones al poder de mercado comparadas."
+        },
+        "zh": {
+          "name": "数据可携性（市场支配力解决方案）",
+          "description": "“数据可携性”是所比较的市场支配力解决方案之一。"
+        },
+        "ar": {
+          "name": "قابلية نقل البيانات (حل القوة السوقية)",
+          "description": "«قابلية نقل البيانات» من بين حلول القوة السوقية التي جرت مقارنتها."
+        }
+      }
     },
     {
       "name": "open banking",
       "from": "banking",
       "verb": "kind of",
       "to": "open",
-      "description": "the duty of banks to share the account data with licensed competitors if the customer agrees"
+      "description": "the duty of banks to share the account data with licensed competitors if the customer agrees",
+      "translations": {
+        "de": {
+          "name": "Open Banking",
+          "description": "die Pflicht der Banken, die Kontodaten mit lizenzierten Konkurrenten zu teilen, wenn der Kunde zustimmt"
+        },
+        "it": {
+          "name": "open banking",
+          "description": "l'obbligo delle banche di condividere i dati dei conti con concorrenti autorizzati se il cliente acconsente"
+        },
+        "fr": {
+          "name": "banque ouverte",
+          "description": "l'obligation pour les banques de partager les données de compte avec des concurrents agréés si le client y consent"
+        },
+        "es": {
+          "name": "banca abierta",
+          "description": "la obligación de los bancos de compartir los datos de las cuentas con competidores autorizados si el cliente está de acuerdo"
+        },
+        "zh": {
+          "name": "开放银行",
+          "description": "银行在客户同意时与持牌竞争者共享账户数据的义务"
+        },
+        "ar": {
+          "name": "الخدمات المصرفية المفتوحة",
+          "description": "واجب البنوك في مشاركة بيانات الحسابات مع المنافسين المرخَّصين إذا وافق العميل"
+        }
+      }
     },
     {
       "name": "open banking (market power solution)",
       "from": "open banking",
       "verb": "is a",
       "to": "market power solution",
-      "description": "'open banking' is one of the compared market power solutions."
+      "description": "'open banking' is one of the compared market power solutions.",
+      "translations": {
+        "de": {
+          "name": "Open Banking (Lösung gegen Marktmacht)",
+          "description": "„Open Banking“ ist eine der verglichenen Lösungen gegen Marktmacht."
+        },
+        "it": {
+          "name": "open banking (soluzione al potere di mercato)",
+          "description": "«open banking» è una delle soluzioni al potere di mercato confrontate."
+        },
+        "fr": {
+          "name": "banque ouverte (solution au pouvoir de marché)",
+          "description": "« banque ouverte » est l'une des solutions au pouvoir de marché comparées."
+        },
+        "es": {
+          "name": "banca abierta (solución al poder de mercado)",
+          "description": "«banca abierta» es una de las soluciones al poder de mercado comparadas."
+        },
+        "zh": {
+          "name": "开放银行（市场支配力解决方案）",
+          "description": "“开放银行”是所比较的市场支配力解决方案之一。"
+        },
+        "ar": {
+          "name": "الخدمات المصرفية المفتوحة (حل القوة السوقية)",
+          "description": "«الخدمات المصرفية المفتوحة» من بين حلول القوة السوقية التي جرت مقارنتها."
+        }
+      }
     },
     {
       "name": "gatekeeper regulation",
       "from": "regulation",
       "verb": "of",
       "to": "gatekeeper",
-      "description": "ex ante rules for the largest digital platforms that forbid self-preferencing and the tying of services"
+      "description": "ex ante rules for the largest digital platforms that forbid self-preferencing and the tying of services",
+      "translations": {
+        "de": {
+          "name": "Torwächter-Regulierung",
+          "description": "Ex-ante-Regeln für die größten digitalen Plattformen, die die Selbstbevorzugung und die Kopplung von Diensten verbieten"
+        },
+        "it": {
+          "name": "regolamentazione dei gatekeeper",
+          "description": "regole ex ante per le maggiori piattaforme digitali che vietano l'autopreferenza e la vendita abbinata di servizi"
+        },
+        "fr": {
+          "name": "régulation des contrôleurs d'accès",
+          "description": "règles ex ante pour les plus grandes plateformes numériques qui interdisent l'autopréférence et la vente liée de services"
+        },
+        "es": {
+          "name": "regulación de los guardianes de acceso",
+          "description": "normas ex ante para las mayores plataformas digitales que prohíben la autopreferencia y la vinculación de servicios"
+        },
+        "zh": {
+          "name": "守门人监管",
+          "description": "针对最大数字平台的事前规则，禁止自我优待和服务捆绑"
+        },
+        "ar": {
+          "name": "تنظيم حراس البوابات",
+          "description": "قواعد مسبقة لأكبر المنصات الرقمية تحظر التفضيل الذاتي وربط الخدمات"
+        }
+      }
     },
     {
       "name": "gatekeeper regulation (market power solution)",
       "from": "gatekeeper regulation",
       "verb": "is a",
       "to": "market power solution",
-      "description": "'gatekeeper regulation' is one of the compared market power solutions."
+      "description": "'gatekeeper regulation' is one of the compared market power solutions.",
+      "translations": {
+        "de": {
+          "name": "Torwächter-Regulierung (Lösung gegen Marktmacht)",
+          "description": "„Torwächter-Regulierung“ ist eine der verglichenen Lösungen gegen Marktmacht."
+        },
+        "it": {
+          "name": "regolamentazione dei gatekeeper (soluzione al potere di mercato)",
+          "description": "«regolamentazione dei gatekeeper» è una delle soluzioni al potere di mercato confrontate."
+        },
+        "fr": {
+          "name": "régulation des contrôleurs d'accès (solution au pouvoir de marché)",
+          "description": "« régulation des contrôleurs d'accès » est l'une des solutions au pouvoir de marché comparées."
+        },
+        "es": {
+          "name": "regulación de los guardianes de acceso (solución al poder de mercado)",
+          "description": "«regulación de los guardianes de acceso» es una de las soluciones al poder de mercado comparadas."
+        },
+        "zh": {
+          "name": "守门人监管（市场支配力解决方案）",
+          "description": "“守门人监管”是所比较的市场支配力解决方案之一。"
+        },
+        "ar": {
+          "name": "تنظيم حراس البوابات (حل القوة السوقية)",
+          "description": "«تنظيم حراس البوابات» من بين حلول القوة السوقية التي جرت مقارنتها."
+        }
+      }
     },
     {
       "name": "trade liberalisation",
       "from": "liberalisation",
       "verb": "of",
       "to": "trade",
-      "description": "the cut of tariffs and import barriers so that foreign firms can compete with the domestic ones"
+      "description": "the cut of tariffs and import barriers so that foreign firms can compete with the domestic ones",
+      "translations": {
+        "de": {
+          "name": "Handelsliberalisierung",
+          "description": "die Senkung von Zöllen und Einfuhrschranken, damit ausländische Unternehmen mit den inländischen konkurrieren können"
+        },
+        "it": {
+          "name": "liberalizzazione del commercio",
+          "description": "la riduzione dei dazi e delle barriere all'importazione affinché le imprese straniere possano competere con quelle nazionali"
+        },
+        "fr": {
+          "name": "libéralisation du commerce",
+          "description": "la baisse des droits de douane et des barrières à l'importation afin que les entreprises étrangères puissent concurrencer les entreprises nationales"
+        },
+        "es": {
+          "name": "liberalización del comercio",
+          "description": "la reducción de los aranceles y de las barreras a la importación para que las empresas extranjeras puedan competir con las nacionales"
+        },
+        "zh": {
+          "name": "贸易自由化",
+          "description": "降低关税和进口壁垒，使外国企业能够与国内企业竞争"
+        },
+        "ar": {
+          "name": "تحرير التجارة",
+          "description": "خفض الرسوم الجمركية وحواجز الاستيراد حتى تتمكن الشركات الأجنبية من منافسة الشركات المحلية"
+        }
+      }
     },
     {
       "name": "trade liberalisation (market power solution)",
       "from": "trade liberalisation",
       "verb": "is a",
       "to": "market power solution",
-      "description": "'trade liberalisation' is one of the compared market power solutions."
+      "description": "'trade liberalisation' is one of the compared market power solutions.",
+      "translations": {
+        "de": {
+          "name": "Handelsliberalisierung (Lösung gegen Marktmacht)",
+          "description": "„Handelsliberalisierung“ ist eine der verglichenen Lösungen gegen Marktmacht."
+        },
+        "it": {
+          "name": "liberalizzazione del commercio (soluzione al potere di mercato)",
+          "description": "«liberalizzazione del commercio» è una delle soluzioni al potere di mercato confrontate."
+        },
+        "fr": {
+          "name": "libéralisation du commerce (solution au pouvoir de marché)",
+          "description": "« libéralisation du commerce » est l'une des solutions au pouvoir de marché comparées."
+        },
+        "es": {
+          "name": "liberalización del comercio (solución al poder de mercado)",
+          "description": "«liberalización del comercio» es una de las soluciones al poder de mercado comparadas."
+        },
+        "zh": {
+          "name": "贸易自由化（市场支配力解决方案）",
+          "description": "“贸易自由化”是所比较的市场支配力解决方案之一。"
+        },
+        "ar": {
+          "name": "تحرير التجارة (حل القوة السوقية)",
+          "description": "«تحرير التجارة» من بين حلول القوة السوقية التي جرت مقارنتها."
+        }
+      }
     },
     {
       "name": "occupational licensing",
       "from": "licensing",
       "verb": "kind of",
-      "to": "occupational"
+      "to": "occupational",
+      "translations": {
+        "de": {
+          "name": "Berufszulassung"
+        },
+        "it": {
+          "name": "abilitazione professionale"
+        },
+        "fr": {
+          "name": "licences professionnelles"
+        },
+        "es": {
+          "name": "licencias profesionales"
+        },
+        "zh": {
+          "name": "职业许可"
+        },
+        "ar": {
+          "name": "الترخيص المهني"
+        }
+      }
     },
     {
       "name": "occupational licensing reform",
       "from": "reform",
       "verb": "of",
       "to": "occupational licensing",
-      "description": "the removal of licences that are not needed for safety, so that more people can enter a profession"
+      "description": "the removal of licences that are not needed for safety, so that more people can enter a profession",
+      "translations": {
+        "de": {
+          "name": "Reform der Berufszulassung",
+          "description": "die Abschaffung von Zulassungen, die für die Sicherheit nicht nötig sind, damit mehr Menschen einen Beruf ergreifen können"
+        },
+        "it": {
+          "name": "riforma dell'abilitazione professionale",
+          "description": "l'eliminazione delle licenze che non sono necessarie per la sicurezza, così che più persone possano accedere a una professione"
+        },
+        "fr": {
+          "name": "réforme des licences professionnelles",
+          "description": "la suppression des licences qui ne sont pas nécessaires à la sécurité, afin que davantage de personnes puissent accéder à une profession"
+        },
+        "es": {
+          "name": "reforma de las licencias profesionales",
+          "description": "la eliminación de las licencias que no son necesarias para la seguridad, para que más personas puedan acceder a una profesión"
+        },
+        "zh": {
+          "name": "职业许可改革",
+          "description": "取消安全上不需要的许可，使更多人能够进入某一职业"
+        },
+        "ar": {
+          "name": "إصلاح الترخيص المهني",
+          "description": "إلغاء التراخيص غير اللازمة للسلامة، حتى يتمكن مزيد من الناس من دخول مهنة ما"
+        }
+      }
     },
     {
       "name": "occupational licensing reform (market power solution)",
       "from": "occupational licensing reform",
       "verb": "is a",
       "to": "market power solution",
-      "description": "'occupational licensing reform' is one of the compared market power solutions."
+      "description": "'occupational licensing reform' is one of the compared market power solutions.",
+      "translations": {
+        "de": {
+          "name": "Reform der Berufszulassung (Lösung gegen Marktmacht)",
+          "description": "„Reform der Berufszulassung“ ist eine der verglichenen Lösungen gegen Marktmacht."
+        },
+        "it": {
+          "name": "riforma dell'abilitazione professionale (soluzione al potere di mercato)",
+          "description": "«riforma dell'abilitazione professionale» è una delle soluzioni al potere di mercato confrontate."
+        },
+        "fr": {
+          "name": "réforme des licences professionnelles (solution au pouvoir de marché)",
+          "description": "« réforme des licences professionnelles » est l'une des solutions au pouvoir de marché comparées."
+        },
+        "es": {
+          "name": "reforma de las licencias profesionales (solución al poder de mercado)",
+          "description": "«reforma de las licencias profesionales» es una de las soluciones al poder de mercado comparadas."
+        },
+        "zh": {
+          "name": "职业许可改革（市场支配力解决方案）",
+          "description": "“职业许可改革”是所比较的市场支配力解决方案之一。"
+        },
+        "ar": {
+          "name": "إصلاح الترخيص المهني (حل القوة السوقية)",
+          "description": "«إصلاح الترخيص المهني» من بين حلول القوة السوقية التي جرت مقارنتها."
+        }
+      }
     },
     {
       "name": "patent reform",
       "from": "reform",
       "verb": "of",
       "to": "patent",
-      "description": "stricter rules against trivial patents, patent thickets and the extension of patents by small changes"
+      "description": "stricter rules against trivial patents, patent thickets and the extension of patents by small changes",
+      "translations": {
+        "de": {
+          "name": "Patentreform",
+          "description": "strengere Regeln gegen Trivialpatente, Patentdickichte und die Verlängerung von Patenten durch kleine Änderungen"
+        },
+        "it": {
+          "name": "riforma dei brevetti",
+          "description": "regole più severe contro i brevetti banali, i grovigli di brevetti e l'estensione dei brevetti tramite piccole modifiche"
+        },
+        "fr": {
+          "name": "réforme des brevets",
+          "description": "des règles plus strictes contre les brevets triviaux, les maquis de brevets et la prolongation des brevets par de petites modifications"
+        },
+        "es": {
+          "name": "reforma de patentes",
+          "description": "normas más estrictas contra las patentes triviales, las marañas de patentes y la extensión de las patentes mediante pequeños cambios"
+        },
+        "zh": {
+          "name": "专利改革",
+          "description": "针对琐碎专利、专利丛林以及通过微小改动延长专利的更严格规则"
+        },
+        "ar": {
+          "name": "إصلاح نظام براءات الاختراع",
+          "description": "قواعد أكثر صرامة ضد براءات الاختراع التافهة وتشابك براءات الاختراع وتمديد براءات الاختراع عبر تغييرات طفيفة"
+        }
+      }
     },
     {
       "name": "patent reform (market power solution)",
       "from": "patent reform",
       "verb": "is a",
       "to": "market power solution",
-      "description": "'patent reform' is one of the compared market power solutions."
+      "description": "'patent reform' is one of the compared market power solutions.",
+      "translations": {
+        "de": {
+          "name": "Patentreform (Lösung gegen Marktmacht)",
+          "description": "„Patentreform“ ist eine der verglichenen Lösungen gegen Marktmacht."
+        },
+        "it": {
+          "name": "riforma dei brevetti (soluzione al potere di mercato)",
+          "description": "«riforma dei brevetti» è una delle soluzioni al potere di mercato confrontate."
+        },
+        "fr": {
+          "name": "réforme des brevets (solution au pouvoir de marché)",
+          "description": "« réforme des brevets » est l'une des solutions au pouvoir de marché comparées."
+        },
+        "es": {
+          "name": "reforma de patentes (solución al poder de mercado)",
+          "description": "«reforma de patentes» es una de las soluciones al poder de mercado comparadas."
+        },
+        "zh": {
+          "name": "专利改革（市场支配力解决方案）",
+          "description": "“专利改革”是所比较的市场支配力解决方案之一。"
+        },
+        "ar": {
+          "name": "إصلاح نظام براءات الاختراع (حل القوة السوقية)",
+          "description": "«إصلاح نظام براءات الاختراع» من بين حلول القوة السوقية التي جرت مقارنتها."
+        }
+      }
     },
     {
       "name": "pay-for-delay",
       "from": "pay",
       "verb": "used for",
-      "to": "delay"
+      "to": "delay",
+      "translations": {
+        "de": {
+          "name": "Pay-for-Delay"
+        },
+        "it": {
+          "name": "pay-for-delay"
+        },
+        "fr": {
+          "name": "paiement pour retard"
+        },
+        "es": {
+          "name": "pago por retraso"
+        },
+        "zh": {
+          "name": "付费延迟"
+        },
+        "ar": {
+          "name": "الدفع مقابل التأخير"
+        }
+      }
     },
     {
       "name": "pay-for-delay ban",
       "from": "ban",
       "verb": "of",
       "to": "pay-for-delay",
-      "description": "a ban of the payments from a brand drug maker to a generic maker for delaying the generic drug"
+      "description": "a ban of the payments from a brand drug maker to a generic maker for delaying the generic drug",
+      "translations": {
+        "de": {
+          "name": "Verbot von Pay-for-Delay",
+          "description": "ein Verbot der Zahlungen eines Herstellers von Markenarzneimitteln an einen Generikahersteller für die Verzögerung des Generikums"
+        },
+        "it": {
+          "name": "divieto del pay-for-delay",
+          "description": "un divieto dei pagamenti da un produttore di farmaci di marca a un produttore di generici per ritardare il farmaco generico"
+        },
+        "fr": {
+          "name": "interdiction du paiement pour retard",
+          "description": "une interdiction des paiements d'un fabricant de médicaments de marque à un fabricant de génériques pour retarder le médicament générique"
+        },
+        "es": {
+          "name": "prohibición del pago por retraso",
+          "description": "una prohibición de los pagos de un fabricante de medicamentos de marca a un fabricante de genéricos por retrasar el medicamento genérico"
+        },
+        "zh": {
+          "name": "付费延迟禁令",
+          "description": "禁止品牌药生产商为推迟仿制药而向仿制药生产商付款"
+        },
+        "ar": {
+          "name": "حظر الدفع مقابل التأخير",
+          "description": "حظر المدفوعات من صانع دواء ذي علامة تجارية إلى صانع دواء جنيس مقابل تأخير الدواء الجنيس"
+        }
+      }
     },
     {
       "name": "pay-for-delay ban (market power solution)",
       "from": "pay-for-delay ban",
       "verb": "is a",
       "to": "market power solution",
-      "description": "'pay-for-delay ban' is one of the compared market power solutions."
+      "description": "'pay-for-delay ban' is one of the compared market power solutions.",
+      "translations": {
+        "de": {
+          "name": "Verbot von Pay-for-Delay (Lösung gegen Marktmacht)",
+          "description": "„Verbot von Pay-for-Delay“ ist eine der verglichenen Lösungen gegen Marktmacht."
+        },
+        "it": {
+          "name": "divieto del pay-for-delay (soluzione al potere di mercato)",
+          "description": "«divieto del pay-for-delay» è una delle soluzioni al potere di mercato confrontate."
+        },
+        "fr": {
+          "name": "interdiction du paiement pour retard (solution au pouvoir de marché)",
+          "description": "« interdiction du paiement pour retard » est l'une des solutions au pouvoir de marché comparées."
+        },
+        "es": {
+          "name": "prohibición del pago por retraso (solución al poder de mercado)",
+          "description": "«prohibición del pago por retraso» es una de las soluciones al poder de mercado comparadas."
+        },
+        "zh": {
+          "name": "付费延迟禁令（市场支配力解决方案）",
+          "description": "“付费延迟禁令”是所比较的市场支配力解决方案之一。"
+        },
+        "ar": {
+          "name": "حظر الدفع مقابل التأخير (حل القوة السوقية)",
+          "description": "«حظر الدفع مقابل التأخير» من بين حلول القوة السوقية التي جرت مقارنتها."
+        }
+      }
     },
     {
       "name": "common ownership",
       "from": "ownership",
       "verb": "kind of",
-      "to": "common"
+      "to": "common",
+      "translations": {
+        "de": {
+          "name": "gemeinsame Eigentümerschaft"
+        },
+        "it": {
+          "name": "proprietà comune"
+        },
+        "fr": {
+          "name": "actionnariat commun"
+        },
+        "es": {
+          "name": "propiedad común"
+        },
+        "zh": {
+          "name": "共同所有权"
+        },
+        "ar": {
+          "name": "الملكية المشتركة"
+        }
+      }
     },
     {
       "name": "common ownership limits",
       "from": "limits",
       "verb": "of",
       "to": "common ownership",
-      "description": "a limit on the shares that one investor may hold in several competitors of the same market"
+      "description": "a limit on the shares that one investor may hold in several competitors of the same market",
+      "translations": {
+        "de": {
+          "name": "Grenzen für gemeinsame Eigentümerschaft",
+          "description": "eine Begrenzung der Anteile, die ein Investor an mehreren Konkurrenten desselben Marktes halten darf"
+        },
+        "it": {
+          "name": "limiti alla proprietà comune",
+          "description": "un limite alle quote che un investitore può detenere in più concorrenti dello stesso mercato"
+        },
+        "fr": {
+          "name": "limites à l'actionnariat commun",
+          "description": "une limite aux parts qu'un investisseur peut détenir dans plusieurs concurrents du même marché"
+        },
+        "es": {
+          "name": "límites a la propiedad común",
+          "description": "un límite a las participaciones que un inversor puede tener en varios competidores del mismo mercado"
+        },
+        "zh": {
+          "name": "共同所有权限制",
+          "description": "对一个投资者可在同一市场的多个竞争者中持有的股份的限制"
+        },
+        "ar": {
+          "name": "حدود الملكية المشتركة",
+          "description": "حد للحصص التي يجوز لمستثمر واحد امتلاكها في عدة منافسين في السوق نفسها"
+        }
+      }
     },
     {
       "name": "common ownership limits (market power solution)",
       "from": "common ownership limits",
       "verb": "is a",
       "to": "market power solution",
-      "description": "'common ownership limits' is one of the compared market power solutions."
+      "description": "'common ownership limits' is one of the compared market power solutions.",
+      "translations": {
+        "de": {
+          "name": "Grenzen für gemeinsame Eigentümerschaft (Lösung gegen Marktmacht)",
+          "description": "„Grenzen für gemeinsame Eigentümerschaft“ ist eine der verglichenen Lösungen gegen Marktmacht."
+        },
+        "it": {
+          "name": "limiti alla proprietà comune (soluzione al potere di mercato)",
+          "description": "«limiti alla proprietà comune» è una delle soluzioni al potere di mercato confrontate."
+        },
+        "fr": {
+          "name": "limites à l'actionnariat commun (solution au pouvoir de marché)",
+          "description": "« limites à l'actionnariat commun » est l'une des solutions au pouvoir de marché comparées."
+        },
+        "es": {
+          "name": "límites a la propiedad común (solución al poder de mercado)",
+          "description": "«límites a la propiedad común» es una de las soluciones al poder de mercado comparadas."
+        },
+        "zh": {
+          "name": "共同所有权限制（市场支配力解决方案）",
+          "description": "“共同所有权限制”是所比较的市场支配力解决方案之一。"
+        },
+        "ar": {
+          "name": "حدود الملكية المشتركة (حل القوة السوقية)",
+          "description": "«حدود الملكية المشتركة» من بين حلول القوة السوقية التي جرت مقارنتها."
+        }
+      }
     },
     {
       "name": "minimum wage",
@@ -644,263 +2214,1233 @@
       "from": "minimum wage",
       "verb": "is a",
       "to": "market power solution",
-      "description": "'minimum wage' is one of the compared market power solutions."
+      "description": "'minimum wage' is one of the compared market power solutions.",
+      "translations": {
+        "de": {
+          "name": "Mindestlohn (Lösung gegen Marktmacht)",
+          "description": "„Mindestlohn“ ist eine der verglichenen Lösungen gegen Marktmacht."
+        },
+        "it": {
+          "name": "salario minimo (soluzione al potere di mercato)",
+          "description": "«salario minimo» è una delle soluzioni al potere di mercato confrontate."
+        },
+        "fr": {
+          "name": "salaire minimum (solution au pouvoir de marché)",
+          "description": "« salaire minimum » est l'une des solutions au pouvoir de marché comparées."
+        },
+        "es": {
+          "name": "salario mínimo (solución al poder de mercado)",
+          "description": "«salario mínimo» es una de las soluciones al poder de mercado comparadas."
+        },
+        "zh": {
+          "name": "最低工资（市场支配力解决方案）",
+          "description": "“最低工资”是所比较的市场支配力解决方案之一。"
+        },
+        "ar": {
+          "name": "الحد الأدنى للأجور (حل القوة السوقية)",
+          "description": "«الحد الأدنى للأجور» من بين حلول القوة السوقية التي جرت مقارنتها."
+        }
+      }
     },
     {
       "name": "collective bargaining",
       "from": "bargaining",
       "verb": "kind of",
       "to": "collective",
-      "description": "the right of workers to negotiate the wages together through a union as countervailing power"
+      "description": "the right of workers to negotiate the wages together through a union as countervailing power",
+      "translations": {
+        "de": {
+          "name": "Tarifverhandlungen",
+          "description": "das Recht der Arbeitnehmer, die Löhne über eine Gewerkschaft gemeinsam als Gegenmacht auszuhandeln"
+        },
+        "it": {
+          "name": "contrattazione collettiva",
+          "description": "il diritto dei lavoratori di negoziare insieme i salari tramite un sindacato come contropotere"
+        },
+        "fr": {
+          "name": "négociation collective",
+          "description": "le droit des travailleurs de négocier ensemble les salaires par l'intermédiaire d'un syndicat comme contre-pouvoir"
+        },
+        "es": {
+          "name": "negociación colectiva",
+          "description": "el derecho de los trabajadores a negociar juntos los salarios a través de un sindicato como contrapoder"
+        },
+        "zh": {
+          "name": "集体谈判",
+          "description": "劳动者通过工会共同协商工资、作为抗衡力量的权利"
+        },
+        "ar": {
+          "name": "المفاوضة الجماعية",
+          "description": "حق العمال في التفاوض على الأجور معًا عبر نقابة بوصفها قوة موازنة"
+        }
+      }
     },
     {
       "name": "collective bargaining (market power solution)",
       "from": "collective bargaining",
       "verb": "is a",
       "to": "market power solution",
-      "description": "'collective bargaining' is one of the compared market power solutions."
+      "description": "'collective bargaining' is one of the compared market power solutions.",
+      "translations": {
+        "de": {
+          "name": "Tarifverhandlungen (Lösung gegen Marktmacht)",
+          "description": "„Tarifverhandlungen“ ist eine der verglichenen Lösungen gegen Marktmacht."
+        },
+        "it": {
+          "name": "contrattazione collettiva (soluzione al potere di mercato)",
+          "description": "«contrattazione collettiva» è una delle soluzioni al potere di mercato confrontate."
+        },
+        "fr": {
+          "name": "négociation collective (solution au pouvoir de marché)",
+          "description": "« négociation collective » est l'une des solutions au pouvoir de marché comparées."
+        },
+        "es": {
+          "name": "negociación colectiva (solución al poder de mercado)",
+          "description": "«negociación colectiva» es una de las soluciones al poder de mercado comparadas."
+        },
+        "zh": {
+          "name": "集体谈判（市场支配力解决方案）",
+          "description": "“集体谈判”是所比较的市场支配力解决方案之一。"
+        },
+        "ar": {
+          "name": "المفاوضة الجماعية (حل القوة السوقية)",
+          "description": "«المفاوضة الجماعية» من بين حلول القوة السوقية التي جرت مقارنتها."
+        }
+      }
     },
     {
       "name": "procurement transparency",
       "from": "transparency",
       "verb": "of",
       "to": "procurement",
-      "description": "open data on all public tenders, bids and contracts, so that bid rigging and favoured suppliers become visible"
+      "description": "open data on all public tenders, bids and contracts, so that bid rigging and favoured suppliers become visible",
+      "translations": {
+        "de": {
+          "name": "Transparenz im Beschaffungswesen",
+          "description": "offene Daten zu allen öffentlichen Ausschreibungen, Angeboten und Verträgen, damit Angebotsabsprachen und bevorzugte Lieferanten sichtbar werden"
+        },
+        "it": {
+          "name": "trasparenza degli appalti",
+          "description": "dati aperti su tutte le gare pubbliche, le offerte e i contratti, affinché le turbative d'asta e i fornitori favoriti diventino visibili"
+        },
+        "fr": {
+          "name": "transparence des marchés publics",
+          "description": "des données ouvertes sur tous les appels d'offres publics, les offres et les contrats, afin que les soumissions concertées et les fournisseurs favorisés deviennent visibles"
+        },
+        "es": {
+          "name": "transparencia de la contratación pública",
+          "description": "datos abiertos sobre todas las licitaciones públicas, ofertas y contratos, para que la colusión en las licitaciones y los proveedores favorecidos se hagan visibles"
+        },
+        "zh": {
+          "name": "采购透明度",
+          "description": "关于所有公共招标、投标和合同的开放数据，使串通投标和受偏袒的供应商变得可见"
+        },
+        "ar": {
+          "name": "شفافية المشتريات",
+          "description": "بيانات مفتوحة عن جميع المناقصات العامة والعطاءات والعقود، حتى يصبح التلاعب بالعطاءات والموردون المفضَّلون ظاهرين"
+        }
+      }
     },
     {
       "name": "procurement transparency (market power solution)",
       "from": "procurement transparency",
       "verb": "is a",
       "to": "market power solution",
-      "description": "'procurement transparency' is one of the compared market power solutions."
+      "description": "'procurement transparency' is one of the compared market power solutions.",
+      "translations": {
+        "de": {
+          "name": "Transparenz im Beschaffungswesen (Lösung gegen Marktmacht)",
+          "description": "„Transparenz im Beschaffungswesen“ ist eine der verglichenen Lösungen gegen Marktmacht."
+        },
+        "it": {
+          "name": "trasparenza degli appalti (soluzione al potere di mercato)",
+          "description": "«trasparenza degli appalti» è una delle soluzioni al potere di mercato confrontate."
+        },
+        "fr": {
+          "name": "transparence des marchés publics (solution au pouvoir de marché)",
+          "description": "« transparence des marchés publics » est l'une des solutions au pouvoir de marché comparées."
+        },
+        "es": {
+          "name": "transparencia de la contratación pública (solución al poder de mercado)",
+          "description": "«transparencia de la contratación pública» es una de las soluciones al poder de mercado comparadas."
+        },
+        "zh": {
+          "name": "采购透明度（市场支配力解决方案）",
+          "description": "“采购透明度”是所比较的市场支配力解决方案之一。"
+        },
+        "ar": {
+          "name": "شفافية المشتريات (حل القوة السوقية)",
+          "description": "«شفافية المشتريات» من بين حلول القوة السوقية التي جرت مقارنتها."
+        }
+      }
     },
     {
       "name": "state aid",
       "from": "aid",
       "verb": "of",
-      "to": "state"
+      "to": "state",
+      "translations": {
+        "de": {
+          "name": "staatliche Beihilfe"
+        },
+        "it": {
+          "name": "aiuti di Stato"
+        },
+        "fr": {
+          "name": "aides d'État"
+        },
+        "es": {
+          "name": "ayudas de Estado"
+        },
+        "zh": {
+          "name": "国家援助"
+        },
+        "ar": {
+          "name": "مساعدات الدولة"
+        }
+      }
     },
     {
       "name": "state aid control",
       "from": "control",
       "verb": "of",
       "to": "state aid",
-      "description": "the review of subsidies so that a government does not keep a national champion dominant"
+      "description": "the review of subsidies so that a government does not keep a national champion dominant",
+      "translations": {
+        "de": {
+          "name": "Beihilfenkontrolle",
+          "description": "die Prüfung von Subventionen, damit eine Regierung einen nationalen Champion nicht in seiner beherrschenden Stellung hält"
+        },
+        "it": {
+          "name": "controllo degli aiuti di Stato",
+          "description": "l'esame delle sovvenzioni affinché un governo non mantenga dominante un campione nazionale"
+        },
+        "fr": {
+          "name": "contrôle des aides d'État",
+          "description": "l'examen des subventions afin qu'un gouvernement ne maintienne pas un champion national en position dominante"
+        },
+        "es": {
+          "name": "control de las ayudas de Estado",
+          "description": "la revisión de las subvenciones para que un gobierno no mantenga dominante a un campeón nacional"
+        },
+        "zh": {
+          "name": "国家援助控制",
+          "description": "审查补贴，使政府不能维持一家国家冠军企业的支配地位"
+        },
+        "ar": {
+          "name": "مراقبة مساعدات الدولة",
+          "description": "مراجعة الإعانات حتى لا تُبقي الحكومة بطلًا وطنيًا في موقع مهيمن"
+        }
+      }
     },
     {
       "name": "state aid control (market power solution)",
       "from": "state aid control",
       "verb": "is a",
       "to": "market power solution",
-      "description": "'state aid control' is one of the compared market power solutions."
+      "description": "'state aid control' is one of the compared market power solutions.",
+      "translations": {
+        "de": {
+          "name": "Beihilfenkontrolle (Lösung gegen Marktmacht)",
+          "description": "„Beihilfenkontrolle“ ist eine der verglichenen Lösungen gegen Marktmacht."
+        },
+        "it": {
+          "name": "controllo degli aiuti di Stato (soluzione al potere di mercato)",
+          "description": "«controllo degli aiuti di Stato» è una delle soluzioni al potere di mercato confrontate."
+        },
+        "fr": {
+          "name": "contrôle des aides d'État (solution au pouvoir de marché)",
+          "description": "« contrôle des aides d'État » est l'une des solutions au pouvoir de marché comparées."
+        },
+        "es": {
+          "name": "control de las ayudas de Estado (solución al poder de mercado)",
+          "description": "«control de las ayudas de Estado» es una de las soluciones al poder de mercado comparadas."
+        },
+        "zh": {
+          "name": "国家援助控制（市场支配力解决方案）",
+          "description": "“国家援助控制”是所比较的市场支配力解决方案之一。"
+        },
+        "ar": {
+          "name": "مراقبة مساعدات الدولة (حل القوة السوقية)",
+          "description": "«مراقبة مساعدات الدولة» من بين حلول القوة السوقية التي جرت مقارنتها."
+        }
+      }
     },
     {
       "name": "competition advocacy",
       "from": "advocacy",
       "verb": "of",
       "to": "competition",
-      "description": "the review of new and existing laws by the competition authority to remove rules that protect incumbents"
+      "description": "the review of new and existing laws by the competition authority to remove rules that protect incumbents",
+      "translations": {
+        "de": {
+          "name": "Wettbewerbsfürsprache",
+          "description": "die Prüfung neuer und bestehender Gesetze durch die Wettbewerbsbehörde, um Regeln zu beseitigen, die etablierte Anbieter schützen"
+        },
+        "it": {
+          "name": "promozione della concorrenza",
+          "description": "l'esame delle leggi nuove ed esistenti da parte dell'autorità della concorrenza per eliminare le norme che proteggono gli operatori storici"
+        },
+        "fr": {
+          "name": "plaidoyer pour la concurrence",
+          "description": "l'examen des lois nouvelles et existantes par l'autorité de la concurrence afin de supprimer les règles qui protègent les opérateurs historiques"
+        },
+        "es": {
+          "name": "promoción de la competencia",
+          "description": "la revisión de las leyes nuevas y existentes por la autoridad de competencia para eliminar las normas que protegen a los operadores establecidos"
+        },
+        "zh": {
+          "name": "竞争倡导",
+          "description": "竞争主管机构审查新的和现行的法律，以消除保护在位企业的规则"
+        },
+        "ar": {
+          "name": "مناصرة المنافسة",
+          "description": "مراجعة سلطة المنافسة للقوانين الجديدة والقائمة لإزالة القواعد التي تحمي الشركات القائمة"
+        }
+      }
     },
     {
       "name": "competition advocacy (market power solution)",
       "from": "competition advocacy",
       "verb": "is a",
       "to": "market power solution",
-      "description": "'competition advocacy' is one of the compared market power solutions."
+      "description": "'competition advocacy' is one of the compared market power solutions.",
+      "translations": {
+        "de": {
+          "name": "Wettbewerbsfürsprache (Lösung gegen Marktmacht)",
+          "description": "„Wettbewerbsfürsprache“ ist eine der verglichenen Lösungen gegen Marktmacht."
+        },
+        "it": {
+          "name": "promozione della concorrenza (soluzione al potere di mercato)",
+          "description": "«promozione della concorrenza» è una delle soluzioni al potere di mercato confrontate."
+        },
+        "fr": {
+          "name": "plaidoyer pour la concurrence (solution au pouvoir de marché)",
+          "description": "« plaidoyer pour la concurrence » est l'une des solutions au pouvoir de marché comparées."
+        },
+        "es": {
+          "name": "promoción de la competencia (solución al poder de mercado)",
+          "description": "«promoción de la competencia» es una de las soluciones al poder de mercado comparadas."
+        },
+        "zh": {
+          "name": "竞争倡导（市场支配力解决方案）",
+          "description": "“竞争倡导”是所比较的市场支配力解决方案之一。"
+        },
+        "ar": {
+          "name": "مناصرة المنافسة (حل القوة السوقية)",
+          "description": "«مناصرة المنافسة» من بين حلول القوة السوقية التي جرت مقارنتها."
+        }
+      }
     },
     {
       "name": "price transparency",
       "from": "transparency",
       "verb": "of",
       "to": "price",
-      "description": "the duty to publish the prices in advance, e.g. of hospitals, banks and energy suppliers, so that customers can compare"
+      "description": "the duty to publish the prices in advance, e.g. of hospitals, banks and energy suppliers, so that customers can compare",
+      "translations": {
+        "de": {
+          "name": "Preistransparenz",
+          "description": "die Pflicht, die Preise im Voraus zu veröffentlichen, z. B. von Krankenhäusern, Banken und Energieversorgern, damit Kunden vergleichen können"
+        },
+        "it": {
+          "name": "trasparenza dei prezzi",
+          "description": "l'obbligo di pubblicare i prezzi in anticipo, ad es. degli ospedali, delle banche e dei fornitori di energia, affinché i clienti possano confrontare"
+        },
+        "fr": {
+          "name": "transparence des prix",
+          "description": "l'obligation de publier les prix à l'avance, p. ex. des hôpitaux, des banques et des fournisseurs d'énergie, afin que les clients puissent comparer"
+        },
+        "es": {
+          "name": "transparencia de precios",
+          "description": "la obligación de publicar los precios por adelantado, p. ej. de hospitales, bancos y proveedores de energía, para que los clientes puedan comparar"
+        },
+        "zh": {
+          "name": "价格透明度",
+          "description": "预先公布价格的义务，例如医院、银行和能源供应商的价格，使客户能够比较"
+        },
+        "ar": {
+          "name": "شفافية الأسعار",
+          "description": "واجب نشر الأسعار مسبقًا، مثلًا أسعار المستشفيات والبنوك وموردي الطاقة، حتى يتمكن العملاء من المقارنة"
+        }
+      }
     },
     {
       "name": "price transparency (market power solution)",
       "from": "price transparency",
       "verb": "is a",
       "to": "market power solution",
-      "description": "'price transparency' is one of the compared market power solutions."
+      "description": "'price transparency' is one of the compared market power solutions.",
+      "translations": {
+        "de": {
+          "name": "Preistransparenz (Lösung gegen Marktmacht)",
+          "description": "„Preistransparenz“ ist eine der verglichenen Lösungen gegen Marktmacht."
+        },
+        "it": {
+          "name": "trasparenza dei prezzi (soluzione al potere di mercato)",
+          "description": "«trasparenza dei prezzi» è una delle soluzioni al potere di mercato confrontate."
+        },
+        "fr": {
+          "name": "transparence des prix (solution au pouvoir de marché)",
+          "description": "« transparence des prix » est l'une des solutions au pouvoir de marché comparées."
+        },
+        "es": {
+          "name": "transparencia de precios (solución al poder de mercado)",
+          "description": "«transparencia de precios» es una de las soluciones al poder de mercado comparadas."
+        },
+        "zh": {
+          "name": "价格透明度（市场支配力解决方案）",
+          "description": "“价格透明度”是所比较的市场支配力解决方案之一。"
+        },
+        "ar": {
+          "name": "شفافية الأسعار (حل القوة السوقية)",
+          "description": "«شفافية الأسعار» من بين حلول القوة السوقية التي جرت مقارنتها."
+        }
+      }
     },
     {
       "name": "structural separation",
       "from": "separation",
       "verb": "kind of",
       "to": "structural",
-      "description": "the break up of a dominant firm that runs both a platform or network and the services that compete on it"
+      "description": "the break up of a dominant firm that runs both a platform or network and the services that compete on it",
+      "translations": {
+        "de": {
+          "name": "strukturelle Trennung",
+          "description": "die Aufspaltung eines marktbeherrschenden Unternehmens, das sowohl eine Plattform oder ein Netz als auch die Dienste betreibt, die darauf konkurrieren"
+        },
+        "it": {
+          "name": "separazione strutturale",
+          "description": "lo smembramento di un'impresa dominante che gestisce sia una piattaforma o una rete sia i servizi che vi sono in concorrenza"
+        },
+        "fr": {
+          "name": "séparation structurelle",
+          "description": "le démantèlement d'une entreprise dominante qui exploite à la fois une plateforme ou un réseau et les services qui y sont en concurrence"
+        },
+        "es": {
+          "name": "separación estructural",
+          "description": "la división de una empresa dominante que gestiona tanto una plataforma o red como los servicios que compiten en ella"
+        },
+        "zh": {
+          "name": "结构性分离",
+          "description": "拆分一家同时经营平台或网络以及在其上相互竞争的服务的支配企业"
+        },
+        "ar": {
+          "name": "الفصل الهيكلي",
+          "description": "تفكيك شركة مهيمنة تدير منصة أو شبكة وكذلك الخدمات التي تتنافس عليها"
+        }
+      }
     },
     {
       "name": "structural separation (market power solution)",
       "from": "structural separation",
       "verb": "is a",
       "to": "market power solution",
-      "description": "'structural separation' is one of the compared market power solutions."
+      "description": "'structural separation' is one of the compared market power solutions.",
+      "translations": {
+        "de": {
+          "name": "strukturelle Trennung (Lösung gegen Marktmacht)",
+          "description": "„strukturelle Trennung“ ist eine der verglichenen Lösungen gegen Marktmacht."
+        },
+        "it": {
+          "name": "separazione strutturale (soluzione al potere di mercato)",
+          "description": "«separazione strutturale» è una delle soluzioni al potere di mercato confrontate."
+        },
+        "fr": {
+          "name": "séparation structurelle (solution au pouvoir de marché)",
+          "description": "« séparation structurelle » est l'une des solutions au pouvoir de marché comparées."
+        },
+        "es": {
+          "name": "separación estructural (solución al poder de mercado)",
+          "description": "«separación estructural» es una de las soluciones al poder de mercado comparadas."
+        },
+        "zh": {
+          "name": "结构性分离（市场支配力解决方案）",
+          "description": "“结构性分离”是所比较的市场支配力解决方案之一。"
+        },
+        "ar": {
+          "name": "الفصل الهيكلي (حل القوة السوقية)",
+          "description": "«الفصل الهيكلي» من بين حلول القوة السوقية التي جرت مقارنتها."
+        }
+      }
     },
     {
       "name": "net neutrality",
       "from": "neutrality",
       "verb": "of",
       "to": "net",
-      "description": "the rule that an internet provider treats all data equally and does not favour its own or paying services"
+      "description": "the rule that an internet provider treats all data equally and does not favour its own or paying services",
+      "translations": {
+        "de": {
+          "name": "Netzneutralität",
+          "description": "die Regel, dass ein Internetanbieter alle Daten gleich behandelt und seine eigenen oder zahlende Dienste nicht bevorzugt"
+        },
+        "it": {
+          "name": "neutralità della rete",
+          "description": "la regola secondo cui un fornitore di internet tratta tutti i dati allo stesso modo e non favorisce i propri servizi o quelli che pagano"
+        },
+        "fr": {
+          "name": "neutralité du net",
+          "description": "la règle selon laquelle un fournisseur d'accès à internet traite toutes les données de manière égale et ne favorise pas ses propres services ni ceux qui paient"
+        },
+        "es": {
+          "name": "neutralidad de la red",
+          "description": "la norma de que un proveedor de internet trata todos los datos por igual y no favorece sus propios servicios ni los que pagan"
+        },
+        "zh": {
+          "name": "网络中立性",
+          "description": "互联网服务提供商平等对待所有数据、不偏袒自身服务或付费给它的服务的规则"
+        },
+        "ar": {
+          "name": "حياد الشبكة",
+          "description": "القاعدة التي تقضي بأن يعامل مزود الإنترنت جميع البيانات على قدم المساواة وألا يفضل خدماته الخاصة أو الخدمات التي تدفع له"
+        }
+      }
     },
     {
       "name": "net neutrality (market power solution)",
       "from": "net neutrality",
       "verb": "is a",
       "to": "market power solution",
-      "description": "'net neutrality' is one of the compared market power solutions."
+      "description": "'net neutrality' is one of the compared market power solutions.",
+      "translations": {
+        "de": {
+          "name": "Netzneutralität (Lösung gegen Marktmacht)",
+          "description": "„Netzneutralität“ ist eine der verglichenen Lösungen gegen Marktmacht."
+        },
+        "it": {
+          "name": "neutralità della rete (soluzione al potere di mercato)",
+          "description": "«neutralità della rete» è una delle soluzioni al potere di mercato confrontate."
+        },
+        "fr": {
+          "name": "neutralité du net (solution au pouvoir de marché)",
+          "description": "« neutralité du net » est l'une des solutions au pouvoir de marché comparées."
+        },
+        "es": {
+          "name": "neutralidad de la red (solución al poder de mercado)",
+          "description": "«neutralidad de la red» es una de las soluciones al poder de mercado comparadas."
+        },
+        "zh": {
+          "name": "网络中立性（市场支配力解决方案）",
+          "description": "“网络中立性”是所比较的市场支配力解决方案之一。"
+        },
+        "ar": {
+          "name": "حياد الشبكة (حل القوة السوقية)",
+          "description": "«حياد الشبكة» من بين حلول القوة السوقية التي جرت مقارنتها."
+        }
+      }
     },
     {
       "name": "spectrum auctions",
       "from": "auctions",
       "verb": "of",
       "to": "spectrum",
-      "description": "auctions of radio frequencies that reserve a part for a new mobile operator"
+      "description": "auctions of radio frequencies that reserve a part for a new mobile operator",
+      "translations": {
+        "de": {
+          "name": "Frequenzauktionen",
+          "description": "Auktionen von Funkfrequenzen, die einen Teil für einen neuen Mobilfunkbetreiber reservieren"
+        },
+        "it": {
+          "name": "aste dello spettro",
+          "description": "aste delle frequenze radio che riservano una parte a un nuovo operatore mobile"
+        },
+        "fr": {
+          "name": "enchères de fréquences",
+          "description": "enchères de fréquences radio qui réservent une partie à un nouvel opérateur mobile"
+        },
+        "es": {
+          "name": "subastas de espectro",
+          "description": "subastas de radiofrecuencias que reservan una parte para un nuevo operador móvil"
+        },
+        "zh": {
+          "name": "频谱拍卖",
+          "description": "为新移动运营商预留一部分的无线电频率拍卖"
+        },
+        "ar": {
+          "name": "مزادات الطيف الترددي",
+          "description": "مزادات للترددات الراديوية تخصص جزءًا منها لمشغل اتصالات متنقلة جديد"
+        }
+      }
     },
     {
       "name": "spectrum auctions (market power solution)",
       "from": "spectrum auctions",
       "verb": "is a",
       "to": "market power solution",
-      "description": "'spectrum auctions' is one of the compared market power solutions."
+      "description": "'spectrum auctions' is one of the compared market power solutions.",
+      "translations": {
+        "de": {
+          "name": "Frequenzauktionen (Lösung gegen Marktmacht)",
+          "description": "„Frequenzauktionen“ ist eine der verglichenen Lösungen gegen Marktmacht."
+        },
+        "it": {
+          "name": "aste dello spettro (soluzione al potere di mercato)",
+          "description": "«aste dello spettro» è una delle soluzioni al potere di mercato confrontate."
+        },
+        "fr": {
+          "name": "enchères de fréquences (solution au pouvoir de marché)",
+          "description": "« enchères de fréquences » est l'une des solutions au pouvoir de marché comparées."
+        },
+        "es": {
+          "name": "subastas de espectro (solución al poder de mercado)",
+          "description": "«subastas de espectro» es una de las soluciones al poder de mercado comparadas."
+        },
+        "zh": {
+          "name": "频谱拍卖（市场支配力解决方案）",
+          "description": "“频谱拍卖”是所比较的市场支配力解决方案之一。"
+        },
+        "ar": {
+          "name": "مزادات الطيف الترددي (حل القوة السوقية)",
+          "description": "«مزادات الطيف الترددي» من بين حلول القوة السوقية التي جرت مقارنتها."
+        }
+      }
     },
     {
       "name": "open standards",
       "from": "standards",
       "verb": "kind of",
       "to": "open",
-      "description": "technical standards that anybody may use without paying a licence to a dominant firm"
+      "description": "technical standards that anybody may use without paying a licence to a dominant firm",
+      "translations": {
+        "de": {
+          "name": "offene Standards",
+          "description": "technische Standards, die jeder nutzen darf, ohne einem marktbeherrschenden Unternehmen eine Lizenz zu zahlen"
+        },
+        "it": {
+          "name": "standard aperti",
+          "description": "standard tecnici che chiunque può usare senza pagare una licenza a un'impresa dominante"
+        },
+        "fr": {
+          "name": "standards ouverts",
+          "description": "des standards techniques que chacun peut utiliser sans payer de licence à une entreprise dominante"
+        },
+        "es": {
+          "name": "estándares abiertos",
+          "description": "estándares técnicos que cualquiera puede usar sin pagar una licencia a una empresa dominante"
+        },
+        "zh": {
+          "name": "开放标准",
+          "description": "任何人都可使用而无需向支配企业支付许可费的技术标准"
+        },
+        "ar": {
+          "name": "المعايير المفتوحة",
+          "description": "معايير تقنية يجوز لأي شخص استخدامها دون دفع رسوم ترخيص لشركة مهيمنة"
+        }
+      }
     },
     {
       "name": "open standards (market power solution)",
       "from": "open standards",
       "verb": "is a",
       "to": "market power solution",
-      "description": "'open standards' is one of the compared market power solutions."
+      "description": "'open standards' is one of the compared market power solutions.",
+      "translations": {
+        "de": {
+          "name": "offene Standards (Lösung gegen Marktmacht)",
+          "description": "„offene Standards“ ist eine der verglichenen Lösungen gegen Marktmacht."
+        },
+        "it": {
+          "name": "standard aperti (soluzione al potere di mercato)",
+          "description": "«standard aperti» è una delle soluzioni al potere di mercato confrontate."
+        },
+        "fr": {
+          "name": "standards ouverts (solution au pouvoir de marché)",
+          "description": "« standards ouverts » est l'une des solutions au pouvoir de marché comparées."
+        },
+        "es": {
+          "name": "estándares abiertos (solución al poder de mercado)",
+          "description": "«estándares abiertos» es una de las soluciones al poder de mercado comparadas."
+        },
+        "zh": {
+          "name": "开放标准（市场支配力解决方案）",
+          "description": "“开放标准”是所比较的市场支配力解决方案之一。"
+        },
+        "ar": {
+          "name": "المعايير المفتوحة (حل القوة السوقية)",
+          "description": "«المعايير المفتوحة» من بين حلول القوة السوقية التي جرت مقارنتها."
+        }
+      }
     },
     {
       "name": "switching rights",
       "from": "rights",
       "verb": "of",
       "to": "switching",
-      "description": "the right of customers to change the supplier quickly and without fees, e.g. for phone numbers, bank accounts and energy"
+      "description": "the right of customers to change the supplier quickly and without fees, e.g. for phone numbers, bank accounts and energy",
+      "translations": {
+        "de": {
+          "name": "Wechselrechte",
+          "description": "das Recht der Kunden, den Anbieter schnell und ohne Gebühren zu wechseln, z. B. bei Telefonnummern, Bankkonten und Energie"
+        },
+        "it": {
+          "name": "diritti di cambio fornitore",
+          "description": "il diritto dei clienti di cambiare fornitore rapidamente e senza costi, ad es. per i numeri di telefono, i conti bancari e l'energia"
+        },
+        "fr": {
+          "name": "droits de changement de fournisseur",
+          "description": "le droit des clients de changer de fournisseur rapidement et sans frais, p. ex. pour les numéros de téléphone, les comptes bancaires et l'énergie"
+        },
+        "es": {
+          "name": "derechos de cambio de proveedor",
+          "description": "el derecho de los clientes a cambiar de proveedor rápidamente y sin comisiones, p. ej. para los números de teléfono, las cuentas bancarias y la energía"
+        },
+        "zh": {
+          "name": "转换权",
+          "description": "客户快速且免费更换供应商的权利，例如电话号码、银行账户和能源"
+        },
+        "ar": {
+          "name": "حقوق تبديل المورد",
+          "description": "حق العملاء في تغيير المورد بسرعة ودون رسوم، مثلًا لأرقام الهاتف والحسابات المصرفية والطاقة"
+        }
+      }
     },
     {
       "name": "switching rights (market power solution)",
       "from": "switching rights",
       "verb": "is a",
       "to": "market power solution",
-      "description": "'switching rights' is one of the compared market power solutions."
+      "description": "'switching rights' is one of the compared market power solutions.",
+      "translations": {
+        "de": {
+          "name": "Wechselrechte (Lösung gegen Marktmacht)",
+          "description": "„Wechselrechte“ ist eine der verglichenen Lösungen gegen Marktmacht."
+        },
+        "it": {
+          "name": "diritti di cambio fornitore (soluzione al potere di mercato)",
+          "description": "«diritti di cambio fornitore» è una delle soluzioni al potere di mercato confrontate."
+        },
+        "fr": {
+          "name": "droits de changement de fournisseur (solution au pouvoir de marché)",
+          "description": "« droits de changement de fournisseur » est l'une des solutions au pouvoir de marché comparées."
+        },
+        "es": {
+          "name": "derechos de cambio de proveedor (solución al poder de mercado)",
+          "description": "«derechos de cambio de proveedor» es una de las soluciones al poder de mercado comparadas."
+        },
+        "zh": {
+          "name": "转换权（市场支配力解决方案）",
+          "description": "“转换权”是所比较的市场支配力解决方案之一。"
+        },
+        "ar": {
+          "name": "حقوق تبديل المورد (حل القوة السوقية)",
+          "description": "«حقوق تبديل المورد» من بين حلول القوة السوقية التي جرت مقارنتها."
+        }
+      }
     },
     {
       "name": "class actions",
       "from": "actions",
       "verb": "kind of",
       "to": "class",
-      "description": "the right of the harmed customers to sue a cartel or a dominant firm together for damages"
+      "description": "the right of the harmed customers to sue a cartel or a dominant firm together for damages",
+      "translations": {
+        "de": {
+          "name": "Sammelklagen",
+          "description": "das Recht der geschädigten Kunden, ein Kartell oder ein marktbeherrschendes Unternehmen gemeinsam auf Schadenersatz zu verklagen"
+        },
+        "it": {
+          "name": "azioni collettive",
+          "description": "il diritto dei clienti danneggiati di citare insieme in giudizio un cartello o un'impresa dominante per il risarcimento dei danni"
+        },
+        "fr": {
+          "name": "actions de groupe",
+          "description": "le droit des clients lésés de poursuivre ensemble en dommages-intérêts un cartel ou une entreprise dominante"
+        },
+        "es": {
+          "name": "acciones colectivas",
+          "description": "el derecho de los clientes perjudicados a demandar juntos a un cártel o a una empresa dominante por daños y perjuicios"
+        },
+        "zh": {
+          "name": "集体诉讼",
+          "description": "受损客户共同起诉卡特尔或支配企业要求损害赔偿的权利"
+        },
+        "ar": {
+          "name": "الدعاوى الجماعية",
+          "description": "حق العملاء المتضررين في مقاضاة كارتل أو شركة مهيمنة معًا للمطالبة بالتعويض عن الأضرار"
+        }
+      }
     },
     {
       "name": "class actions (market power solution)",
       "from": "class actions",
       "verb": "is a",
       "to": "market power solution",
-      "description": "'class actions' is one of the compared market power solutions."
+      "description": "'class actions' is one of the compared market power solutions.",
+      "translations": {
+        "de": {
+          "name": "Sammelklagen (Lösung gegen Marktmacht)",
+          "description": "„Sammelklagen“ ist eine der verglichenen Lösungen gegen Marktmacht."
+        },
+        "it": {
+          "name": "azioni collettive (soluzione al potere di mercato)",
+          "description": "«azioni collettive» è una delle soluzioni al potere di mercato confrontate."
+        },
+        "fr": {
+          "name": "actions de groupe (solution au pouvoir de marché)",
+          "description": "« actions de groupe » est l'une des solutions au pouvoir de marché comparées."
+        },
+        "es": {
+          "name": "acciones colectivas (solución al poder de mercado)",
+          "description": "«acciones colectivas» es una de las soluciones al poder de mercado comparadas."
+        },
+        "zh": {
+          "name": "集体诉讼（市场支配力解决方案）",
+          "description": "“集体诉讼”是所比较的市场支配力解决方案之一。"
+        },
+        "ar": {
+          "name": "الدعاوى الجماعية (حل القوة السوقية)",
+          "description": "«الدعاوى الجماعية» من بين حلول القوة السوقية التي جرت مقارنتها."
+        }
+      }
     },
     {
       "name": "whistleblower rewards",
       "from": "rewards",
       "verb": "of",
       "to": "whistleblower",
-      "description": "a payment and protection for employees who report a cartel or an abuse to the authority"
+      "description": "a payment and protection for employees who report a cartel or an abuse to the authority",
+      "translations": {
+        "de": {
+          "name": "Belohnungen für Hinweisgeber",
+          "description": "eine Zahlung und Schutz für Beschäftigte, die ein Kartell oder einen Missbrauch der Behörde melden"
+        },
+        "it": {
+          "name": "ricompense per i whistleblower",
+          "description": "un pagamento e una protezione per i dipendenti che segnalano un cartello o un abuso all'autorità"
+        },
+        "fr": {
+          "name": "récompenses pour les lanceurs d'alerte",
+          "description": "un paiement et une protection pour les employés qui signalent un cartel ou un abus à l'autorité"
+        },
+        "es": {
+          "name": "recompensas para denunciantes",
+          "description": "un pago y protección para los empleados que denuncian un cártel o un abuso ante la autoridad"
+        },
+        "zh": {
+          "name": "举报人奖励",
+          "description": "对向主管机构举报卡特尔或滥用行为的员工给予的报酬和保护"
+        },
+        "ar": {
+          "name": "مكافآت المبلغين عن المخالفات",
+          "description": "دفعة مالية وحماية للموظفين الذين يبلغون السلطة عن كارتل أو عن إساءة استخدام"
+        }
+      }
     },
     {
       "name": "whistleblower rewards (market power solution)",
       "from": "whistleblower rewards",
       "verb": "is a",
       "to": "market power solution",
-      "description": "'whistleblower rewards' is one of the compared market power solutions."
+      "description": "'whistleblower rewards' is one of the compared market power solutions.",
+      "translations": {
+        "de": {
+          "name": "Belohnungen für Hinweisgeber (Lösung gegen Marktmacht)",
+          "description": "„Belohnungen für Hinweisgeber“ ist eine der verglichenen Lösungen gegen Marktmacht."
+        },
+        "it": {
+          "name": "ricompense per i whistleblower (soluzione al potere di mercato)",
+          "description": "«ricompense per i whistleblower» è una delle soluzioni al potere di mercato confrontate."
+        },
+        "fr": {
+          "name": "récompenses pour les lanceurs d'alerte (solution au pouvoir de marché)",
+          "description": "« récompenses pour les lanceurs d'alerte » est l'une des solutions au pouvoir de marché comparées."
+        },
+        "es": {
+          "name": "recompensas para denunciantes (solución al poder de mercado)",
+          "description": "«recompensas para denunciantes» es una de las soluciones al poder de mercado comparadas."
+        },
+        "zh": {
+          "name": "举报人奖励（市场支配力解决方案）",
+          "description": "“举报人奖励”是所比较的市场支配力解决方案之一。"
+        },
+        "ar": {
+          "name": "مكافآت المبلغين عن المخالفات (حل القوة السوقية)",
+          "description": "«مكافآت المبلغين عن المخالفات» من بين حلول القوة السوقية التي جرت مقارنتها."
+        }
+      }
     },
     {
       "name": "cartel sanctions",
       "from": "sanctions",
       "verb": "of",
-      "to": "cartel"
+      "to": "cartel",
+      "translations": {
+        "de": {
+          "name": "Kartellsanktionen"
+        },
+        "it": {
+          "name": "sanzioni contro i cartelli"
+        },
+        "fr": {
+          "name": "sanctions contre les cartels"
+        },
+        "es": {
+          "name": "sanciones a los cárteles"
+        },
+        "zh": {
+          "name": "卡特尔制裁"
+        },
+        "ar": {
+          "name": "عقوبات الكارتلات"
+        }
+      }
     },
     {
       "name": "criminal cartel sanctions",
       "from": "cartel sanctions",
       "verb": "kind of",
       "to": "criminal",
-      "description": "prison sentences for the managers who fix prices or share markets"
+      "description": "prison sentences for the managers who fix prices or share markets",
+      "translations": {
+        "de": {
+          "name": "strafrechtliche Kartellsanktionen",
+          "description": "Freiheitsstrafen für die Manager, die Preise absprechen oder Märkte aufteilen"
+        },
+        "it": {
+          "name": "sanzioni penali contro i cartelli",
+          "description": "pene detentive per i dirigenti che fissano i prezzi o si spartiscono i mercati"
+        },
+        "fr": {
+          "name": "sanctions pénales contre les cartels",
+          "description": "des peines de prison pour les dirigeants qui fixent les prix ou se partagent les marchés"
+        },
+        "es": {
+          "name": "sanciones penales a los cárteles",
+          "description": "penas de prisión para los directivos que fijan precios o se reparten mercados"
+        },
+        "zh": {
+          "name": "卡特尔刑事制裁",
+          "description": "对操纵价格或瓜分市场的管理人员判处的监禁"
+        },
+        "ar": {
+          "name": "عقوبات الكارتلات الجنائية",
+          "description": "أحكام بالسجن على المديرين الذين يتفقون على الأسعار أو يتقاسمون الأسواق"
+        }
+      }
     },
     {
       "name": "criminal cartel sanctions (market power solution)",
       "from": "criminal cartel sanctions",
       "verb": "is a",
       "to": "market power solution",
-      "description": "'criminal cartel sanctions' is one of the compared market power solutions."
+      "description": "'criminal cartel sanctions' is one of the compared market power solutions.",
+      "translations": {
+        "de": {
+          "name": "strafrechtliche Kartellsanktionen (Lösung gegen Marktmacht)",
+          "description": "„strafrechtliche Kartellsanktionen“ ist eine der verglichenen Lösungen gegen Marktmacht."
+        },
+        "it": {
+          "name": "sanzioni penali contro i cartelli (soluzione al potere di mercato)",
+          "description": "«sanzioni penali contro i cartelli» è una delle soluzioni al potere di mercato confrontate."
+        },
+        "fr": {
+          "name": "sanctions pénales contre les cartels (solution au pouvoir de marché)",
+          "description": "« sanctions pénales contre les cartels » est l'une des solutions au pouvoir de marché comparées."
+        },
+        "es": {
+          "name": "sanciones penales a los cárteles (solución al poder de mercado)",
+          "description": "«sanciones penales a los cárteles» es una de las soluciones al poder de mercado comparadas."
+        },
+        "zh": {
+          "name": "卡特尔刑事制裁（市场支配力解决方案）",
+          "description": "“卡特尔刑事制裁”是所比较的市场支配力解决方案之一。"
+        },
+        "ar": {
+          "name": "عقوبات الكارتلات الجنائية (حل القوة السوقية)",
+          "description": "«عقوبات الكارتلات الجنائية» من بين حلول القوة السوقية التي جرت مقارنتها."
+        }
+      }
     },
     {
       "name": "competition authority",
       "from": "authority",
       "verb": "of",
-      "to": "competition"
+      "to": "competition",
+      "translations": {
+        "de": {
+          "name": "Wettbewerbsbehörde"
+        },
+        "it": {
+          "name": "autorità della concorrenza"
+        },
+        "fr": {
+          "name": "autorité de la concurrence"
+        },
+        "es": {
+          "name": "autoridad de competencia"
+        },
+        "zh": {
+          "name": "竞争主管机构"
+        },
+        "ar": {
+          "name": "سلطة المنافسة"
+        }
+      }
     },
     {
       "name": "independent competition authority",
       "from": "competition authority",
       "verb": "kind of",
       "to": "independent",
-      "description": "a competition authority with its own budget and protection from political and lobby pressure"
+      "description": "a competition authority with its own budget and protection from political and lobby pressure",
+      "translations": {
+        "de": {
+          "name": "unabhängige Wettbewerbsbehörde",
+          "description": "eine Wettbewerbsbehörde mit eigenem Budget und Schutz vor politischem Druck und Lobbydruck"
+        },
+        "it": {
+          "name": "autorità della concorrenza indipendente",
+          "description": "un'autorità della concorrenza con un proprio bilancio e una protezione dalle pressioni politiche e delle lobby"
+        },
+        "fr": {
+          "name": "autorité de la concurrence indépendante",
+          "description": "une autorité de la concurrence dotée de son propre budget et d'une protection contre les pressions politiques et des lobbies"
+        },
+        "es": {
+          "name": "autoridad de competencia independiente",
+          "description": "una autoridad de competencia con presupuesto propio y protección frente a la presión política y de los grupos de presión"
+        },
+        "zh": {
+          "name": "独立的竞争主管机构",
+          "description": "拥有自身预算并免受政治和游说压力的竞争主管机构"
+        },
+        "ar": {
+          "name": "سلطة المنافسة المستقلة",
+          "description": "سلطة منافسة لها ميزانيتها الخاصة وتتمتع بالحماية من الضغوط السياسية وضغوط جماعات الضغط"
+        }
+      }
     },
     {
       "name": "independent competition authority (market power solution)",
       "from": "independent competition authority",
       "verb": "is a",
       "to": "market power solution",
-      "description": "'independent competition authority' is one of the compared market power solutions."
+      "description": "'independent competition authority' is one of the compared market power solutions.",
+      "translations": {
+        "de": {
+          "name": "unabhängige Wettbewerbsbehörde (Lösung gegen Marktmacht)",
+          "description": "„unabhängige Wettbewerbsbehörde“ ist eine der verglichenen Lösungen gegen Marktmacht."
+        },
+        "it": {
+          "name": "autorità della concorrenza indipendente (soluzione al potere di mercato)",
+          "description": "«autorità della concorrenza indipendente» è una delle soluzioni al potere di mercato confrontate."
+        },
+        "fr": {
+          "name": "autorité de la concurrence indépendante (solution au pouvoir de marché)",
+          "description": "« autorité de la concurrence indépendante » est l'une des solutions au pouvoir de marché comparées."
+        },
+        "es": {
+          "name": "autoridad de competencia independiente (solución al poder de mercado)",
+          "description": "«autoridad de competencia independiente» es una de las soluciones al poder de mercado comparadas."
+        },
+        "zh": {
+          "name": "独立的竞争主管机构（市场支配力解决方案）",
+          "description": "“独立的竞争主管机构”是所比较的市场支配力解决方案之一。"
+        },
+        "ar": {
+          "name": "سلطة المنافسة المستقلة (حل القوة السوقية)",
+          "description": "«سلطة المنافسة المستقلة» من بين حلول القوة السوقية التي جرت مقارنتها."
+        }
+      }
     },
     {
       "name": "algorithm audits",
       "from": "audits",
       "verb": "of",
       "to": "algorithm",
-      "description": "the review of the pricing algorithms of large firms to detect tacit collusion and self-preferencing"
+      "description": "the review of the pricing algorithms of large firms to detect tacit collusion and self-preferencing",
+      "translations": {
+        "de": {
+          "name": "Algorithmen-Audits",
+          "description": "die Prüfung der Preisalgorithmen großer Unternehmen, um stillschweigende Kollusion und Selbstbevorzugung aufzudecken"
+        },
+        "it": {
+          "name": "audit degli algoritmi",
+          "description": "l'esame degli algoritmi di determinazione dei prezzi delle grandi imprese per individuare la collusione tacita e l'autopreferenza"
+        },
+        "fr": {
+          "name": "audits d'algorithmes",
+          "description": "l'examen des algorithmes de tarification des grandes entreprises pour détecter la collusion tacite et l'autopréférence"
+        },
+        "es": {
+          "name": "auditorías de algoritmos",
+          "description": "la revisión de los algoritmos de fijación de precios de las grandes empresas para detectar la colusión tácita y la autopreferencia"
+        },
+        "zh": {
+          "name": "算法审计",
+          "description": "审查大型企业的定价算法，以发现默示合谋和自我优待"
+        },
+        "ar": {
+          "name": "تدقيق الخوارزميات",
+          "description": "مراجعة خوارزميات التسعير لدى الشركات الكبيرة لكشف التواطؤ الضمني والتفضيل الذاتي"
+        }
+      }
     },
     {
       "name": "algorithm audits (market power solution)",
       "from": "algorithm audits",
       "verb": "is a",
       "to": "market power solution",
-      "description": "'algorithm audits' is one of the compared market power solutions."
+      "description": "'algorithm audits' is one of the compared market power solutions.",
+      "translations": {
+        "de": {
+          "name": "Algorithmen-Audits (Lösung gegen Marktmacht)",
+          "description": "„Algorithmen-Audits“ ist eine der verglichenen Lösungen gegen Marktmacht."
+        },
+        "it": {
+          "name": "audit degli algoritmi (soluzione al potere di mercato)",
+          "description": "«audit degli algoritmi» è una delle soluzioni al potere di mercato confrontate."
+        },
+        "fr": {
+          "name": "audits d'algorithmes (solution au pouvoir de marché)",
+          "description": "« audits d'algorithmes » est l'une des solutions au pouvoir de marché comparées."
+        },
+        "es": {
+          "name": "auditorías de algoritmos (solución al poder de mercado)",
+          "description": "«auditorías de algoritmos» es una de las soluciones al poder de mercado comparadas."
+        },
+        "zh": {
+          "name": "算法审计（市场支配力解决方案）",
+          "description": "“算法审计”是所比较的市场支配力解决方案之一。"
+        },
+        "ar": {
+          "name": "تدقيق الخوارزميات (حل القوة السوقية)",
+          "description": "«تدقيق الخوارزميات» من بين حلول القوة السوقية التي جرت مقارنتها."
+        }
+      }
     },
     {
       "name": "public option",
       "from": "option",
       "verb": "kind of",
       "to": "public",
-      "description": "a state owned provider that competes with the private firms in a concentrated market, e.g. a postal bank or a public insurer"
+      "description": "a state owned provider that competes with the private firms in a concentrated market, e.g. a postal bank or a public insurer",
+      "translations": {
+        "de": {
+          "name": "öffentliche Option",
+          "description": "ein staatseigener Anbieter, der in einem konzentrierten Markt mit den privaten Unternehmen konkurriert, z. B. eine Postbank oder ein öffentlicher Versicherer"
+        },
+        "it": {
+          "name": "opzione pubblica",
+          "description": "un fornitore di proprietà statale che compete con le imprese private in un mercato concentrato, ad es. una banca postale o un assicuratore pubblico"
+        },
+        "fr": {
+          "name": "option publique",
+          "description": "un fournisseur détenu par l'État qui concurrence les entreprises privées sur un marché concentré, p. ex. une banque postale ou un assureur public"
+        },
+        "es": {
+          "name": "opción pública",
+          "description": "un proveedor de propiedad estatal que compite con las empresas privadas en un mercado concentrado, p. ej. un banco postal o una aseguradora pública"
+        },
+        "zh": {
+          "name": "公共选项",
+          "description": "在集中市场中与私营企业竞争的国有供应商，例如邮政银行或公共保险公司"
+        },
+        "ar": {
+          "name": "الخيار العام",
+          "description": "مزود مملوك للدولة ينافس الشركات الخاصة في سوق مركَّزة، مثلًا بنك بريدي أو شركة تأمين عامة"
+        }
+      }
     },
     {
       "name": "public option (market power solution)",
       "from": "public option",
       "verb": "is a",
       "to": "market power solution",
-      "description": "'public option' is one of the compared market power solutions."
+      "description": "'public option' is one of the compared market power solutions.",
+      "translations": {
+        "de": {
+          "name": "öffentliche Option (Lösung gegen Marktmacht)",
+          "description": "„öffentliche Option“ ist eine der verglichenen Lösungen gegen Marktmacht."
+        },
+        "it": {
+          "name": "opzione pubblica (soluzione al potere di mercato)",
+          "description": "«opzione pubblica» è una delle soluzioni al potere di mercato confrontate."
+        },
+        "fr": {
+          "name": "option publique (solution au pouvoir de marché)",
+          "description": "« option publique » est l'une des solutions au pouvoir de marché comparées."
+        },
+        "es": {
+          "name": "opción pública (solución al poder de mercado)",
+          "description": "«opción pública» es una de las soluciones al poder de mercado comparadas."
+        },
+        "zh": {
+          "name": "公共选项（市场支配力解决方案）",
+          "description": "“公共选项”是所比较的市场支配力解决方案之一。"
+        },
+        "ar": {
+          "name": "الخيار العام (حل القوة السوقية)",
+          "description": "«الخيار العام» من بين حلول القوة السوقية التي جرت مقارنتها."
+        }
+      }
     },
     {
       "name": "price caps",
       "from": "caps",
       "verb": "of",
       "to": "price",
-      "description": "a regulated maximum price for a natural monopoly like the electricity grid, the water supply or the railway"
+      "description": "a regulated maximum price for a natural monopoly like the electricity grid, the water supply or the railway",
+      "translations": {
+        "de": {
+          "name": "Preisobergrenzen",
+          "description": "ein regulierter Höchstpreis für ein natürliches Monopol wie das Stromnetz, die Wasserversorgung oder die Eisenbahn"
+        },
+        "it": {
+          "name": "tetti ai prezzi",
+          "description": "un prezzo massimo regolamentato per un monopolio naturale come la rete elettrica, l'approvvigionamento idrico o la ferrovia"
+        },
+        "fr": {
+          "name": "plafonds de prix",
+          "description": "un prix maximal réglementé pour un monopole naturel comme le réseau électrique, l'approvisionnement en eau ou le chemin de fer"
+        },
+        "es": {
+          "name": "topes de precios",
+          "description": "un precio máximo regulado para un monopolio natural como la red eléctrica, el suministro de agua o el ferrocarril"
+        },
+        "zh": {
+          "name": "价格上限",
+          "description": "对电网、供水或铁路等自然垄断设定的受监管最高价格"
+        },
+        "ar": {
+          "name": "سقوف الأسعار",
+          "description": "سعر أقصى منظَّم لاحتكار طبيعي مثل شبكة الكهرباء أو إمدادات المياه أو السكك الحديدية"
+        }
+      }
     },
     {
       "name": "price caps (market power solution)",
       "from": "price caps",
       "verb": "is a",
       "to": "market power solution",
-      "description": "'price caps' is one of the compared market power solutions."
+      "description": "'price caps' is one of the compared market power solutions.",
+      "translations": {
+        "de": {
+          "name": "Preisobergrenzen (Lösung gegen Marktmacht)",
+          "description": "„Preisobergrenzen“ ist eine der verglichenen Lösungen gegen Marktmacht."
+        },
+        "it": {
+          "name": "tetti ai prezzi (soluzione al potere di mercato)",
+          "description": "«tetti ai prezzi» è una delle soluzioni al potere di mercato confrontate."
+        },
+        "fr": {
+          "name": "plafonds de prix (solution au pouvoir de marché)",
+          "description": "« plafonds de prix » est l'une des solutions au pouvoir de marché comparées."
+        },
+        "es": {
+          "name": "topes de precios (solución al poder de mercado)",
+          "description": "«topes de precios» es una de las soluciones al poder de mercado comparadas."
+        },
+        "zh": {
+          "name": "价格上限（市场支配力解决方案）",
+          "description": "“价格上限”是所比较的市场支配力解决方案之一。"
+        },
+        "ar": {
+          "name": "سقوف الأسعار (حل القوة السوقية)",
+          "description": "«سقوف الأسعار» من بين حلول القوة السوقية التي جرت مقارنتها."
+        }
+      }
     },
     {
       "name": "billion USD",
@@ -1001,31 +3541,137 @@
       "description": "the own columns of the table of the market power solutions",
       "from": "market power solution",
       "verb": "has a",
-      "to": "table column"
+      "to": "table column",
+      "translations": {
+        "de": {
+          "name": "Spalten der Lösungen gegen Marktmacht",
+          "description": "die eigenen Spalten der Tabelle der Lösungen gegen Marktmacht"
+        },
+        "it": {
+          "name": "colonne delle soluzioni al potere di mercato",
+          "description": "le colonne proprie della tabella delle soluzioni al potere di mercato"
+        },
+        "fr": {
+          "name": "colonnes des solutions au pouvoir de marché",
+          "description": "les colonnes propres au tableau des solutions au pouvoir de marché"
+        },
+        "es": {
+          "name": "columnas de las soluciones al poder de mercado",
+          "description": "las columnas propias de la tabla de las soluciones al poder de mercado"
+        },
+        "zh": {
+          "name": "市场支配力解决方案列",
+          "description": "市场支配力解决方案表格的专属列"
+        },
+        "ar": {
+          "name": "أعمدة حلول القوة السوقية",
+          "description": "الأعمدة الخاصة بجدول حلول القوة السوقية"
+        }
+      }
     },
     {
       "name": "market power solution columns solution",
       "from": "market power solution columns",
       "verb": "has a",
-      "to": "solution"
+      "to": "solution",
+      "translations": {
+        "de": {
+          "name": "Spalte Lösung der Lösungen gegen Marktmacht"
+        },
+        "it": {
+          "name": "colonna soluzione delle soluzioni al potere di mercato"
+        },
+        "fr": {
+          "name": "colonne solution des solutions au pouvoir de marché"
+        },
+        "es": {
+          "name": "columna solución de las soluciones al poder de mercado"
+        },
+        "zh": {
+          "name": "市场支配力解决方案的解决方案列"
+        },
+        "ar": {
+          "name": "عمود الحل لحلول القوة السوقية"
+        }
+      }
     },
     {
       "name": "market power solution columns loss reduction",
       "from": "market power solution columns",
       "verb": "has a",
-      "to": "loss reduction in percent"
+      "to": "loss reduction in percent",
+      "translations": {
+        "de": {
+          "name": "Spalte Verlustreduktion der Lösungen gegen Marktmacht"
+        },
+        "it": {
+          "name": "colonna riduzione della perdita delle soluzioni al potere di mercato"
+        },
+        "fr": {
+          "name": "colonne réduction de la perte des solutions au pouvoir de marché"
+        },
+        "es": {
+          "name": "columna reducción de la pérdida de las soluciones al poder de mercado"
+        },
+        "zh": {
+          "name": "市场支配力解决方案的损失削减列"
+        },
+        "ar": {
+          "name": "عمود تخفيض الخسارة لحلول القوة السوقية"
+        }
+      }
     },
     {
       "name": "market power solution columns potential gain in htp",
       "from": "market power solution columns",
       "verb": "has a",
-      "to": "potential gain in htp"
+      "to": "potential gain in htp",
+      "translations": {
+        "de": {
+          "name": "Spalte potenzieller Gewinn in htp der Lösungen gegen Marktmacht"
+        },
+        "it": {
+          "name": "colonna guadagno potenziale in htp delle soluzioni al potere di mercato"
+        },
+        "fr": {
+          "name": "colonne gain potentiel en htp des solutions au pouvoir de marché"
+        },
+        "es": {
+          "name": "columna ganancia potencial en htp de las soluciones al poder de mercado"
+        },
+        "zh": {
+          "name": "市场支配力解决方案的以 htp 计潜在增益列"
+        },
+        "ar": {
+          "name": "عمود الكسب المحتمل بـ htp لحلول القوة السوقية"
+        }
+      }
     },
     {
       "name": "market power solution columns initial effort",
       "from": "market power solution columns",
       "verb": "has a",
-      "to": "initial effort in person year"
+      "to": "initial effort in person year",
+      "translations": {
+        "de": {
+          "name": "Spalte Anfangsaufwand der Lösungen gegen Marktmacht"
+        },
+        "it": {
+          "name": "colonna sforzo iniziale delle soluzioni al potere di mercato"
+        },
+        "fr": {
+          "name": "colonne effort initial des solutions au pouvoir de marché"
+        },
+        "es": {
+          "name": "columna esfuerzo inicial de las soluciones al poder de mercado"
+        },
+        "zh": {
+          "name": "市场支配力解决方案的初始工作量列"
+        },
+        "ar": {
+          "name": "عمود الجهد الأولي لحلول القوة السوقية"
+        }
+      }
     },
     {
       "from": "market power solution columns loss reduction",
@@ -1052,13 +3698,59 @@
       "description": "the own default sorting of the table of the market power solutions, the biggest potential gain on top",
       "from": "market power solution",
       "verb": "has a",
-      "to": "table sort"
+      "to": "table sort",
+      "translations": {
+        "de": {
+          "name": "Sortierung der Lösungen gegen Marktmacht",
+          "description": "die eigene Standardsortierung der Tabelle der Lösungen gegen Marktmacht, der größte potenzielle Gewinn oben"
+        },
+        "it": {
+          "name": "ordinamento delle soluzioni al potere di mercato",
+          "description": "l'ordinamento predefinito proprio della tabella delle soluzioni al potere di mercato, con il guadagno potenziale maggiore in cima"
+        },
+        "fr": {
+          "name": "tri des solutions au pouvoir de marché",
+          "description": "le tri par défaut propre au tableau des solutions au pouvoir de marché, le plus grand gain potentiel en haut"
+        },
+        "es": {
+          "name": "ordenación de las soluciones al poder de mercado",
+          "description": "la ordenación predeterminada propia de la tabla de las soluciones al poder de mercado, con la mayor ganancia potencial arriba"
+        },
+        "zh": {
+          "name": "市场支配力解决方案排序",
+          "description": "市场支配力解决方案表格的专属默认排序，潜在增益最大者位于顶部"
+        },
+        "ar": {
+          "name": "فرز حلول القوة السوقية",
+          "description": "الفرز الافتراضي الخاص بجدول حلول القوة السوقية، مع أكبر كسب محتمل في الأعلى"
+        }
+      }
     },
     {
       "name": "market power solution sort numeric descending of potential gain in htp",
       "from": "market power solution sort",
       "verb": "has a",
-      "to": "numeric descending of potential gain in htp"
+      "to": "numeric descending of potential gain in htp",
+      "translations": {
+        "de": {
+          "name": "Sortierung der Lösungen gegen Marktmacht numerisch absteigend nach potenziellem Gewinn in htp"
+        },
+        "it": {
+          "name": "ordinamento delle soluzioni al potere di mercato numerico decrescente per guadagno potenziale in htp"
+        },
+        "fr": {
+          "name": "tri des solutions au pouvoir de marché numérique décroissant selon le gain potentiel en htp"
+        },
+        "es": {
+          "name": "ordenación de las soluciones al poder de mercado numérica descendente por ganancia potencial en htp"
+        },
+        "zh": {
+          "name": "市场支配力解决方案按以 htp 计潜在增益数值降序排序"
+        },
+        "ar": {
+          "name": "فرز تنازلي رقمي لحلول القوة السوقية حسب الكسب المحتمل بـ htp"
+        }
+      }
     }
   ],
   "formulas": [
@@ -1116,57 +3808,343 @@
     {
       "name": "Azar, Marinescu & Steinbaum 2022",
       "description": "Azar, Marinescu & Steinbaum (2022) Labor Market Concentration",
-      "url": "https://jhr.uwpress.org/node/1220"
+      "url": "https://jhr.uwpress.org/node/1220",
+      "translations": {
+        "de": {
+          "name": "Azar, Marinescu & Steinbaum 2022",
+          "description": "Azar, Marinescu und Steinbaum (2022) Labor Market Concentration"
+        },
+        "it": {
+          "name": "Azar, Marinescu & Steinbaum 2022",
+          "description": "Azar, Marinescu e Steinbaum (2022) Labor Market Concentration"
+        },
+        "fr": {
+          "name": "Azar, Marinescu & Steinbaum 2022",
+          "description": "Azar, Marinescu et Steinbaum (2022) Labor Market Concentration"
+        },
+        "es": {
+          "name": "Azar, Marinescu & Steinbaum 2022",
+          "description": "Azar, Marinescu y Steinbaum (2022) Labor Market Concentration"
+        },
+        "zh": {
+          "name": "Azar, Marinescu & Steinbaum 2022",
+          "description": "Azar、Marinescu 和 Steinbaum（2022）Labor Market Concentration"
+        },
+        "ar": {
+          "name": "Azar, Marinescu & Steinbaum 2022",
+          "description": "Azar وMarinescu وSteinbaum (2022) Labor Market Concentration"
+        }
+      }
     },
     {
       "name": "Azar, Schmalz & Tecu 2018",
       "description": "Azar, Schmalz & Tecu (2018) Anticompetitive Effects of Common Ownership",
-      "url": "https://econpapers.repec.org/RePEc:bla:jfinan:v:73:y:2018:i:4:p:1513-1565"
+      "url": "https://econpapers.repec.org/RePEc:bla:jfinan:v:73:y:2018:i:4:p:1513-1565",
+      "translations": {
+        "de": {
+          "name": "Azar, Schmalz & Tecu 2018",
+          "description": "Azar, Schmalz und Tecu (2018) Anticompetitive Effects of Common Ownership"
+        },
+        "it": {
+          "name": "Azar, Schmalz & Tecu 2018",
+          "description": "Azar, Schmalz e Tecu (2018) Anticompetitive Effects of Common Ownership"
+        },
+        "fr": {
+          "name": "Azar, Schmalz & Tecu 2018",
+          "description": "Azar, Schmalz et Tecu (2018) Anticompetitive Effects of Common Ownership"
+        },
+        "es": {
+          "name": "Azar, Schmalz & Tecu 2018",
+          "description": "Azar, Schmalz y Tecu (2018) Anticompetitive Effects of Common Ownership"
+        },
+        "zh": {
+          "name": "Azar, Schmalz & Tecu 2018",
+          "description": "Azar、Schmalz 和 Tecu（2018）Anticompetitive Effects of Common Ownership"
+        },
+        "ar": {
+          "name": "Azar, Schmalz & Tecu 2018",
+          "description": "Azar وSchmalz وTecu (2018) Anticompetitive Effects of Common Ownership"
+        }
+      }
     },
     {
       "name": "Cooper, Craig, Gaynor & Van Reenen 2019",
       "description": "Cooper, Craig, Gaynor & Van Reenen (2019) The Price Ain't Right? Hospital Prices and Health Spending on the Privately Insured",
-      "url": "https://econpapers.repec.org/RePEc:oup:qjecon:v:134:y:2019:i:1:p:51-107."
+      "url": "https://econpapers.repec.org/RePEc:oup:qjecon:v:134:y:2019:i:1:p:51-107.",
+      "translations": {
+        "de": {
+          "name": "Cooper, Craig, Gaynor & Van Reenen 2019",
+          "description": "Cooper, Craig, Gaynor und Van Reenen (2019) The Price Ain't Right? Hospital Prices and Health Spending on the Privately Insured"
+        },
+        "it": {
+          "name": "Cooper, Craig, Gaynor & Van Reenen 2019",
+          "description": "Cooper, Craig, Gaynor e Van Reenen (2019) The Price Ain't Right? Hospital Prices and Health Spending on the Privately Insured"
+        },
+        "fr": {
+          "name": "Cooper, Craig, Gaynor & Van Reenen 2019",
+          "description": "Cooper, Craig, Gaynor et Van Reenen (2019) The Price Ain't Right? Hospital Prices and Health Spending on the Privately Insured"
+        },
+        "es": {
+          "name": "Cooper, Craig, Gaynor & Van Reenen 2019",
+          "description": "Cooper, Craig, Gaynor y Van Reenen (2019) The Price Ain't Right? Hospital Prices and Health Spending on the Privately Insured"
+        },
+        "zh": {
+          "name": "Cooper, Craig, Gaynor & Van Reenen 2019",
+          "description": "Cooper、Craig、Gaynor 和 Van Reenen（2019）The Price Ain't Right? Hospital Prices and Health Spending on the Privately Insured"
+        },
+        "ar": {
+          "name": "Cooper, Craig, Gaynor & Van Reenen 2019",
+          "description": "Cooper وCraig وGaynor وVan Reenen (2019) The Price Ain't Right? Hospital Prices and Health Spending on the Privately Insured"
+        }
+      }
     },
     {
       "name": "De Loecker, Goldberg, Khandelwal & Pavcnik 2016",
       "description": "De Loecker, Goldberg, Khandelwal & Pavcnik (2016) Prices, Markups, and Trade Reform",
-      "url": "https://econometricsociety.org/publications/econometrica/2016/03/01/prices-markups-and-trade-reform"
+      "url": "https://econometricsociety.org/publications/econometrica/2016/03/01/prices-markups-and-trade-reform",
+      "translations": {
+        "de": {
+          "name": "De Loecker, Goldberg, Khandelwal & Pavcnik 2016",
+          "description": "De Loecker, Goldberg, Khandelwal und Pavcnik (2016) Prices, Markups, and Trade Reform"
+        },
+        "it": {
+          "name": "De Loecker, Goldberg, Khandelwal & Pavcnik 2016",
+          "description": "De Loecker, Goldberg, Khandelwal e Pavcnik (2016) Prices, Markups, and Trade Reform"
+        },
+        "fr": {
+          "name": "De Loecker, Goldberg, Khandelwal & Pavcnik 2016",
+          "description": "De Loecker, Goldberg, Khandelwal et Pavcnik (2016) Prices, Markups, and Trade Reform"
+        },
+        "es": {
+          "name": "De Loecker, Goldberg, Khandelwal & Pavcnik 2016",
+          "description": "De Loecker, Goldberg, Khandelwal y Pavcnik (2016) Prices, Markups, and Trade Reform"
+        },
+        "zh": {
+          "name": "De Loecker, Goldberg, Khandelwal & Pavcnik 2016",
+          "description": "De Loecker、Goldberg、Khandelwal 和 Pavcnik（2016）Prices, Markups, and Trade Reform"
+        },
+        "ar": {
+          "name": "De Loecker, Goldberg, Khandelwal & Pavcnik 2016",
+          "description": "De Loecker وGoldberg وKhandelwal وPavcnik (2016) Prices, Markups, and Trade Reform"
+        }
+      }
     },
     {
       "name": "FTC 2010",
       "description": "FTC (2010) Pay-for-Delay: How Drug Company Pay-Offs Cost Consumers Billions",
-      "url": "https://www.ftc.gov/sites/default/files/documents/reports/pay-delay-how-drug-company-pay-offs-cost-consumers-billions-federal-trade-commission-staff-study/100112payfordelayrpt.pdf"
+      "url": "https://www.ftc.gov/sites/default/files/documents/reports/pay-delay-how-drug-company-pay-offs-cost-consumers-billions-federal-trade-commission-staff-study/100112payfordelayrpt.pdf",
+      "translations": {
+        "de": {
+          "name": "FTC 2010",
+          "description": "FTC (2010) Pay-for-Delay: How Drug Company Pay-Offs Cost Consumers Billions"
+        },
+        "it": {
+          "name": "FTC 2010",
+          "description": "FTC (2010) Pay-for-Delay: How Drug Company Pay-Offs Cost Consumers Billions"
+        },
+        "fr": {
+          "name": "FTC 2010",
+          "description": "FTC (2010) Pay-for-Delay: How Drug Company Pay-Offs Cost Consumers Billions"
+        },
+        "es": {
+          "name": "FTC 2010",
+          "description": "FTC (2010) Pay-for-Delay: How Drug Company Pay-Offs Cost Consumers Billions"
+        },
+        "zh": {
+          "name": "FTC 2010",
+          "description": "FTC（2010）Pay-for-Delay: How Drug Company Pay-Offs Cost Consumers Billions"
+        },
+        "ar": {
+          "name": "FTC 2010",
+          "description": "FTC (2010) Pay-for-Delay: How Drug Company Pay-Offs Cost Consumers Billions"
+        }
+      }
     },
     {
       "name": "FTC 2024",
       "description": "FTC (2024) FTC Announces Rule Banning Noncompetes",
-      "url": "https://www.ftc.gov/node/86072"
+      "url": "https://www.ftc.gov/node/86072",
+      "translations": {
+        "de": {
+          "name": "FTC 2024",
+          "description": "FTC (2024) FTC Announces Rule Banning Noncompetes"
+        },
+        "it": {
+          "name": "FTC 2024",
+          "description": "FTC (2024) FTC Announces Rule Banning Noncompetes"
+        },
+        "fr": {
+          "name": "FTC 2024",
+          "description": "FTC (2024) FTC Announces Rule Banning Noncompetes"
+        },
+        "es": {
+          "name": "FTC 2024",
+          "description": "FTC (2024) FTC Announces Rule Banning Noncompetes"
+        },
+        "zh": {
+          "name": "FTC 2024",
+          "description": "FTC（2024）FTC Announces Rule Banning Noncompetes"
+        },
+        "ar": {
+          "name": "FTC 2024",
+          "description": "FTC (2024) FTC Announces Rule Banning Noncompetes"
+        }
+      }
     },
     {
       "name": "Kleiner & Krueger 2013",
       "description": "Kleiner & Krueger (2013) Analyzing the Extent and Influence of Occupational Licensing on the Labor Market",
-      "url": "https://econpapers.repec.org/RePEc:ucp:jlabec:doi:10.1086/669060"
+      "url": "https://econpapers.repec.org/RePEc:ucp:jlabec:doi:10.1086/669060",
+      "translations": {
+        "de": {
+          "name": "Kleiner & Krueger 2013",
+          "description": "Kleiner und Krueger (2013) Analyzing the Extent and Influence of Occupational Licensing on the Labor Market"
+        },
+        "it": {
+          "name": "Kleiner & Krueger 2013",
+          "description": "Kleiner e Krueger (2013) Analyzing the Extent and Influence of Occupational Licensing on the Labor Market"
+        },
+        "fr": {
+          "name": "Kleiner & Krueger 2013",
+          "description": "Kleiner et Krueger (2013) Analyzing the Extent and Influence of Occupational Licensing on the Labor Market"
+        },
+        "es": {
+          "name": "Kleiner & Krueger 2013",
+          "description": "Kleiner y Krueger (2013) Analyzing the Extent and Influence of Occupational Licensing on the Labor Market"
+        },
+        "zh": {
+          "name": "Kleiner & Krueger 2013",
+          "description": "Kleiner 和 Krueger（2013）Analyzing the Extent and Influence of Occupational Licensing on the Labor Market"
+        },
+        "ar": {
+          "name": "Kleiner & Krueger 2013",
+          "description": "Kleiner وKrueger (2013) Analyzing the Extent and Influence of Occupational Licensing on the Labor Market"
+        }
+      }
     },
     {
       "name": "Krueger & Ashenfelter 2022",
       "description": "Krueger & Ashenfelter (2022) Theory and Evidence on Employer Collusion in the Franchise Sector",
-      "url": "https://jhr.uwpress.org/content/57/S/S324.abstract"
+      "url": "https://jhr.uwpress.org/content/57/S/S324.abstract",
+      "translations": {
+        "de": {
+          "name": "Krueger & Ashenfelter 2022",
+          "description": "Krueger und Ashenfelter (2022) Theory and Evidence on Employer Collusion in the Franchise Sector"
+        },
+        "it": {
+          "name": "Krueger & Ashenfelter 2022",
+          "description": "Krueger e Ashenfelter (2022) Theory and Evidence on Employer Collusion in the Franchise Sector"
+        },
+        "fr": {
+          "name": "Krueger & Ashenfelter 2022",
+          "description": "Krueger et Ashenfelter (2022) Theory and Evidence on Employer Collusion in the Franchise Sector"
+        },
+        "es": {
+          "name": "Krueger & Ashenfelter 2022",
+          "description": "Krueger y Ashenfelter (2022) Theory and Evidence on Employer Collusion in the Franchise Sector"
+        },
+        "zh": {
+          "name": "Krueger & Ashenfelter 2022",
+          "description": "Krueger 和 Ashenfelter（2022）Theory and Evidence on Employer Collusion in the Franchise Sector"
+        },
+        "ar": {
+          "name": "Krueger & Ashenfelter 2022",
+          "description": "Krueger وAshenfelter (2022) Theory and Evidence on Employer Collusion in the Franchise Sector"
+        }
+      }
     },
     {
       "name": "Kwoka 2015",
       "description": "Kwoka (2015) Mergers, Merger Control, and Remedies: A Retrospective Analysis of U.S. Policy",
-      "url": "https://www.americanbar.org/groups/antitrust_law/resources/journal/82-1/kwokas-mergers-merger-control-and-remedies"
+      "url": "https://www.americanbar.org/groups/antitrust_law/resources/journal/82-1/kwokas-mergers-merger-control-and-remedies",
+      "translations": {
+        "de": {
+          "name": "Kwoka 2015",
+          "description": "Kwoka (2015) Mergers, Merger Control, and Remedies: A Retrospective Analysis of U.S. Policy"
+        },
+        "it": {
+          "name": "Kwoka 2015",
+          "description": "Kwoka (2015) Mergers, Merger Control, and Remedies: A Retrospective Analysis of U.S. Policy"
+        },
+        "fr": {
+          "name": "Kwoka 2015",
+          "description": "Kwoka (2015) Mergers, Merger Control, and Remedies: A Retrospective Analysis of U.S. Policy"
+        },
+        "es": {
+          "name": "Kwoka 2015",
+          "description": "Kwoka (2015) Mergers, Merger Control, and Remedies: A Retrospective Analysis of U.S. Policy"
+        },
+        "zh": {
+          "name": "Kwoka 2015",
+          "description": "Kwoka（2015）Mergers, Merger Control, and Remedies: A Retrospective Analysis of U.S. Policy"
+        },
+        "ar": {
+          "name": "Kwoka 2015",
+          "description": "Kwoka (2015) Mergers, Merger Control, and Remedies: A Retrospective Analysis of U.S. Policy"
+        }
+      }
     },
     {
       "name": "Philippon 2019",
       "description": "Philippon (2019) The Great Reversal: How America Gave Up on Free Markets",
-      "url": "https://www.cato.org/regulation/summer-2020/great-reversal"
+      "url": "https://www.cato.org/regulation/summer-2020/great-reversal",
+      "translations": {
+        "de": {
+          "name": "Philippon 2019",
+          "description": "Philippon (2019) The Great Reversal: How America Gave Up on Free Markets"
+        },
+        "it": {
+          "name": "Philippon 2019",
+          "description": "Philippon (2019) The Great Reversal: How America Gave Up on Free Markets"
+        },
+        "fr": {
+          "name": "Philippon 2019",
+          "description": "Philippon (2019) The Great Reversal: How America Gave Up on Free Markets"
+        },
+        "es": {
+          "name": "Philippon 2019",
+          "description": "Philippon (2019) The Great Reversal: How America Gave Up on Free Markets"
+        },
+        "zh": {
+          "name": "Philippon 2019",
+          "description": "Philippon（2019）The Great Reversal: How America Gave Up on Free Markets"
+        },
+        "ar": {
+          "name": "Philippon 2019",
+          "description": "Philippon (2019) The Great Reversal: How America Gave Up on Free Markets"
+        }
+      }
     },
     {
       "name": "Starr, Prescott & Bishara 2021",
       "description": "Starr, Prescott & Bishara (2021) Noncompete Agreements in the US Labor Force",
-      "url": "https://chicagounbound.uchicago.edu/jle/vol64/iss1/3"
+      "url": "https://chicagounbound.uchicago.edu/jle/vol64/iss1/3",
+      "translations": {
+        "de": {
+          "name": "Starr, Prescott & Bishara 2021",
+          "description": "Starr, Prescott und Bishara (2021) Noncompete Agreements in the US Labor Force"
+        },
+        "it": {
+          "name": "Starr, Prescott & Bishara 2021",
+          "description": "Starr, Prescott e Bishara (2021) Noncompete Agreements in the US Labor Force"
+        },
+        "fr": {
+          "name": "Starr, Prescott & Bishara 2021",
+          "description": "Starr, Prescott et Bishara (2021) Noncompete Agreements in the US Labor Force"
+        },
+        "es": {
+          "name": "Starr, Prescott & Bishara 2021",
+          "description": "Starr, Prescott y Bishara (2021) Noncompete Agreements in the US Labor Force"
+        },
+        "zh": {
+          "name": "Starr, Prescott & Bishara 2021",
+          "description": "Starr、Prescott 和 Bishara（2021）Noncompete Agreements in the US Labor Force"
+        },
+        "ar": {
+          "name": "Starr, Prescott & Bishara 2021",
+          "description": "Starr وPrescott وBishara (2021) Noncompete Agreements in the US Labor Force"
+        }
+      }
     }
   ],
   "values": [

@@ -92,6 +92,8 @@ class config_numbers extends value_list
     private array $lookup_rows = [];
     // the cached config json to build the complete value objects only on demand
     private ?array $cache_json = null;
+    // when the held config values have started to be read, the age of an answer built from them
+    public ?DateTime $snap_time = null;
 
     // the db cache types used to cache the config values, one cache entry per type and user
     const array CACHE_TYPES = [
@@ -526,6 +528,7 @@ class config_numbers extends value_list
             $phr_sys_cfg->load_by_name(triples::SYSTEM_CONFIG, $load_msg);
             // the snap time is taken before the read, so that a change during the read is never cached as included
             $snap_time = new DateTime();
+            $this->snap_time = $snap_time;
             // TODO Prio 3 speed: loading the phrases upfront with $phr_lst = $root_phr->all_children(); may be faster
             // before the config is imported, e.g. during the initial setup, the config phrase does not exist,
             // which is reported below as an empty config
@@ -601,6 +604,7 @@ class config_numbers extends value_list
             if (!$cac->is_outdated()) {
                 if (is_array($cac->data)) {
                     $result = $this->set_cache_json($cac->data);
+                    $this->snap_time = $cac->last_update;
                 }
             }
         }
@@ -641,6 +645,8 @@ class config_numbers extends value_list
             $array = json_decode($json, true);
             if (is_array($array)) {
                 $result = $this->set_cache_json($array);
+                // the file has no snap time, so the time of its write is the closest
+                $this->snap_time = new DateTime('@' . filemtime($this->cache_file($usr, $phr)));
             } else {
                 log_err_msg('config json seems to have a problem ' . $json, $msg);
             }
@@ -722,12 +728,25 @@ class config_numbers extends value_list
         }
     }
 
+    /**
+     * write the config part of the given user to the file cache
+     *
+     * @param user $usr for whom the configuration is cached, because each user can overwrite the config values
+     * @param user_message $msg to report a cache file that cannot be written
+     * @param phrase|null $phr to select either the user or frontend configuration values
+     * @return void
+     */
     private function write_file_cache(user $usr, user_message $msg, ?phrase $phr = null): void
     {
         $file_name = $this->cache_file($usr, $phr);
         $array = $this->cache_array($msg);
         $json = json_encode($array);
-        file_put_contents($file_name, $json);
+        if (file_put_contents($file_name, $json) === false) {
+            // only a warning like in write_db_cache, because the user already has the config values, but each request
+            // loads them again from the database until the web user may write the file
+            log_warning_msg('caching the config for ' . $usr->dsp_id()
+                . ' failed because ' . $file_name . ' cannot be written', $msg);
+        }
     }
 
     /**

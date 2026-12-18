@@ -13,7 +13,33 @@
     },
     {
       "name": "lack",
-      "description": "the state of not having enough of something that is needed"
+      "description": "the state of not having enough of something that is needed",
+      "translations": {
+        "de": {
+          "name": "Mangel",
+          "description": "der Zustand, nicht genug von etwas zu haben, das benötigt wird"
+        },
+        "it": {
+          "name": "mancanza",
+          "description": "la condizione di non avere abbastanza di qualcosa di cui si ha bisogno"
+        },
+        "fr": {
+          "name": "manque",
+          "description": "l'état de ne pas avoir assez de quelque chose dont on a besoin"
+        },
+        "es": {
+          "name": "falta",
+          "description": "la situación de no tener suficiente de algo que se necesita"
+        },
+        "zh": {
+          "name": "缺乏",
+          "description": "没有足够的所需之物的状态"
+        },
+        "ar": {
+          "name": "نقص",
+          "description": "حالة عدم امتلاك ما يكفي من شيء مطلوب"
+        }
+      }
     },
     {
       "name": "income"
@@ -25,13 +51,79 @@
       "name": "GDP"
     },
     {
-      "name": "current"
+      "name": "current",
+      "translations": {
+        "de": {
+          "name": "aktuell",
+          "description": "Ein elektrischer Strom ist ein Fluss geladener Teilchen wie Elektronen oder Ionen, die sich durch einen elektrischen Leiter oder durch den Raum bewegen."
+        },
+        "it": {
+          "name": "attuale",
+          "description": "Una corrente elettrica è un flusso di particelle cariche, come elettroni o ioni, che si muovono attraverso un conduttore elettrico o nello spazio."
+        },
+        "fr": {
+          "name": "courant",
+          "description": "Un courant électrique est un flux de particules chargées, telles que des électrons ou des ions, qui se déplacent dans un conducteur électrique ou dans l'espace."
+        },
+        "es": {
+          "name": "en curso",
+          "description": "Una corriente eléctrica es un flujo de partículas cargadas, como electrones o iones, que se mueven a través de un conductor eléctrico o del espacio."
+        },
+        "zh": {
+          "name": "当前",
+          "description": "电流是带电粒子（如电子或离子）在导电体中或空间中移动所形成的流动。"
+        },
+        "ar": {
+          "name": "راهن",
+          "description": "التيار الكهربائي هو تدفق جسيمات مشحونة، مثل الإلكترونات أو الأيونات، تتحرك عبر موصل كهربائي أو عبر الفضاء."
+        }
+      }
     },
     {
-      "name": "value"
+      "name": "value",
+      "translations": {
+        "de": {
+          "name": "Wert"
+        },
+        "it": {
+          "name": "valore"
+        },
+        "fr": {
+          "name": "valeur"
+        },
+        "es": {
+          "name": "valor"
+        },
+        "zh": {
+          "name": "数值"
+        },
+        "ar": {
+          "name": "قيمة"
+        }
+      }
     },
     {
-      "name": "present"
+      "name": "present",
+      "translations": {
+        "de": {
+          "name": "gegenwärtig"
+        },
+        "it": {
+          "name": "presente"
+        },
+        "fr": {
+          "name": "présent"
+        },
+        "es": {
+          "name": "presente"
+        },
+        "zh": {
+          "name": "现时"
+        },
+        "ar": {
+          "name": "حاضر"
+        }
+      }
     },
     {
       "name": "crime"
@@ -62,25 +154,129 @@
     },
     {
       "name": "private",
-      "description": "belonging to or received by a single person and not by the society as a whole"
+      "description": "belonging to or received by a single person and not by the society as a whole",
+      "translations": {
+        "de": {
+          "name": "privat",
+          "description": "einer einzelnen Person gehörend oder von ihr erhalten und nicht von der Gesellschaft als Ganzes"
+        },
+        "it": {
+          "name": "privato",
+          "description": "appartenente a una singola persona o da essa ricevuto e non dalla società nel suo insieme"
+        },
+        "fr": {
+          "name": "privé",
+          "description": "appartenant à une seule personne ou reçu par elle et non par la société dans son ensemble"
+        },
+        "es": {
+          "name": "privado",
+          "description": "perteneciente a una sola persona o recibido por ella y no por la sociedad en su conjunto"
+        },
+        "zh": {
+          "name": "私人",
+          "description": "属于单个人或由单个人获得，而非由整个社会获得"
+        },
+        "ar": {
+          "name": "خاص",
+          "description": "ما يعود إلى شخص واحد أو يحصل عليه شخص واحد وليس المجتمع ككل"
+        }
+      }
     },
     {
       "name": "year"
     },
     {
       "name": "schooling",
-      "description": "the formal education received at a school, counted in completed years"
+      "description": "the formal education received at a school, counted in completed years",
+      "translations": {
+        "de": {
+          "name": "Schulbildung",
+          "description": "die formale Bildung, die an einer Schule erworben wird, gezählt in abgeschlossenen Jahren"
+        },
+        "it": {
+          "name": "scolarizzazione",
+          "description": "l'istruzione formale ricevuta in una scuola, contata in anni completati"
+        },
+        "fr": {
+          "name": "scolarité",
+          "description": "l'éducation formelle reçue dans une école, comptée en années achevées"
+        },
+        "es": {
+          "name": "escolaridad",
+          "description": "la educación formal recibida en una escuela, contada en años completados"
+        },
+        "zh": {
+          "name": "学校教育",
+          "description": "在学校接受的正规教育，以完成的年数计"
+        },
+        "ar": {
+          "name": "تعليم مدرسي",
+          "description": "التعليم النظامي الذي يُتلقى في المدرسة، ويُحسب بعدد السنوات المكتملة"
+        }
+      }
     },
     {
       "name": "secondary",
       "description": "the level of education after primary school, which is completed after about twelve years of schooling"
     },
     {
-      "name": "lower"
+      "name": "lower",
+      "translations": {
+        "de": {
+          "name": "untere",
+          "description": "unterer Wert eines angegebenen Bereichs"
+        },
+        "it": {
+          "name": "inferiore",
+          "description": "valore inferiore di un intervallo indicato"
+        },
+        "fr": {
+          "name": "inférieur",
+          "description": "valeur inférieure d'un intervalle indiqué"
+        },
+        "es": {
+          "name": "inferior",
+          "description": "valor inferior de un rango indicado"
+        },
+        "zh": {
+          "name": "较低",
+          "description": "所给范围的较低值"
+        },
+        "ar": {
+          "name": "أدنى",
+          "description": "القيمة الدنيا لنطاق محدد"
+        }
+      }
     },
     {
       "name": "tertiary",
-      "description": "the level of education after secondary school e.g. at a university or a college (ISCED 2011 levels 5 to 8)"
+      "description": "the level of education after secondary school e.g. at a university or a college (ISCED 2011 levels 5 to 8)",
+      "translations": {
+        "de": {
+          "name": "tertiär",
+          "description": "die Bildungsstufe nach der Sekundarschule, z. B. an einer Universität oder einer Hochschule (ISCED 2011 Stufen 5 bis 8)"
+        },
+        "it": {
+          "name": "terziario",
+          "description": "il livello di istruzione dopo la scuola secondaria, ad es. presso un'università o un college (ISCED 2011 livelli da 5 a 8)"
+        },
+        "fr": {
+          "name": "tertiaire",
+          "description": "le niveau d'éducation après l'école secondaire, p. ex. dans une université ou une haute école (CITE 2011 niveaux 5 à 8)"
+        },
+        "es": {
+          "name": "terciario",
+          "description": "el nivel de educación posterior a la escuela secundaria, p. ej. en una universidad o un instituto de educación superior (CINE 2011 niveles 5 a 8)"
+        },
+        "zh": {
+          "name": "高等",
+          "description": "中学之后的教育阶段，例如在大学或学院（ISCED 2011 第5至8级）"
+        },
+        "ar": {
+          "name": "عالي",
+          "description": "مرحلة التعليم التي تلي المدرسة الثانوية، مثلًا في جامعة أو كلية (ISCED 2011، المستويات 5 إلى 8)"
+        }
+      }
     },
     {
       "name": "out"
@@ -92,7 +288,27 @@
       "name": "child"
     },
     {
-      "name": "girl"
+      "name": "girl",
+      "translations": {
+        "de": {
+          "name": "Mädchen"
+        },
+        "it": {
+          "name": "ragazza"
+        },
+        "fr": {
+          "name": "fille"
+        },
+        "es": {
+          "name": "niña"
+        },
+        "zh": {
+          "name": "女孩"
+        },
+        "ar": {
+          "name": "فتاة"
+        }
+      }
     },
     {
       "name": "man"
@@ -101,7 +317,27 @@
       "name": "mother"
     },
     {
-      "name": "father"
+      "name": "father",
+      "translations": {
+        "de": {
+          "name": "Vater"
+        },
+        "it": {
+          "name": "padre"
+        },
+        "fr": {
+          "name": "père"
+        },
+        "es": {
+          "name": "padre"
+        },
+        "zh": {
+          "name": "父亲"
+        },
+        "ar": {
+          "name": "أب"
+        }
+      }
     },
     {
       "name": "person"
@@ -141,14 +377,66 @@
           "name": "Sub-Saharan_Africa",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Subsahara-Afrika",
+          "description": "der Teil Afrikas südlich der Wüste Sahara"
+        },
+        "it": {
+          "name": "Africa subsahariana",
+          "description": "la parte dell'Africa a sud del deserto del Sahara"
+        },
+        "fr": {
+          "name": "Afrique subsaharienne",
+          "description": "la partie de l'Afrique au sud du désert du Sahara"
+        },
+        "es": {
+          "name": "África subsahariana",
+          "description": "la parte de África al sur del desierto del Sahara"
+        },
+        "zh": {
+          "name": "撒哈拉以南非洲",
+          "description": "非洲位于撒哈拉沙漠以南的部分"
+        },
+        "ar": {
+          "name": "أفريقيا جنوب الصحراء الكبرى",
+          "description": "جزء أفريقيا الواقع جنوب الصحراء الكبرى"
+        }
+      }
     },
     {
       "name": "south"
     },
     {
       "name": "Asia",
-      "description": "the largest continent, east of Europe and north of the Indian Ocean"
+      "description": "the largest continent, east of Europe and north of the Indian Ocean",
+      "translations": {
+        "de": {
+          "name": "Asien",
+          "description": "der größte Kontinent, östlich von Europa und nördlich des Indischen Ozeans"
+        },
+        "it": {
+          "name": "Asia",
+          "description": "il continente più grande, a est dell'Europa e a nord dell'Oceano Indiano"
+        },
+        "fr": {
+          "name": "Asie",
+          "description": "le plus grand continent, à l'est de l'Europe et au nord de l'océan Indien"
+        },
+        "es": {
+          "name": "Asia",
+          "description": "el continente más grande, al este de Europa y al norte del océano Índico"
+        },
+        "zh": {
+          "name": "亚洲",
+          "description": "最大的大洲，位于欧洲以东、印度洋以北"
+        },
+        "ar": {
+          "name": "آسيا",
+          "description": "أكبر القارات، تقع شرق أوروبا وشمال المحيط الهندي"
+        }
+      }
     },
     {
       "name": "Europe",
@@ -166,11 +454,63 @@
     },
     {
       "name": "north",
-      "description": "the direction towards the North Pole"
+      "description": "the direction towards the North Pole",
+      "translations": {
+        "de": {
+          "name": "Norden",
+          "description": "die Richtung zum Nordpol"
+        },
+        "it": {
+          "name": "nord",
+          "description": "la direzione verso il Polo Nord"
+        },
+        "fr": {
+          "name": "nord",
+          "description": "la direction vers le pôle Nord"
+        },
+        "es": {
+          "name": "norte",
+          "description": "la dirección hacia el Polo Norte"
+        },
+        "zh": {
+          "name": "北",
+          "description": "朝向北极的方向"
+        },
+        "ar": {
+          "name": "شمال",
+          "description": "الاتجاه نحو القطب الشمالي"
+        }
+      }
     },
     {
       "name": "America",
-      "description": "the land of the western hemisphere between the Atlantic and the Pacific Ocean, made of North and South America"
+      "description": "the land of the western hemisphere between the Atlantic and the Pacific Ocean, made of North and South America",
+      "translations": {
+        "de": {
+          "name": "Amerika",
+          "description": "die Landmasse der westlichen Hemisphäre zwischen dem Atlantischen und dem Pazifischen Ozean, bestehend aus Nord- und Südamerika"
+        },
+        "it": {
+          "name": "America",
+          "description": "la terraferma dell'emisfero occidentale tra l'Oceano Atlantico e l'Oceano Pacifico, formata dall'America del Nord e dall'America del Sud"
+        },
+        "fr": {
+          "name": "Amérique",
+          "description": "les terres de l'hémisphère occidental entre l'océan Atlantique et l'océan Pacifique, formées de l'Amérique du Nord et de l'Amérique du Sud"
+        },
+        "es": {
+          "name": "América",
+          "description": "las tierras del hemisferio occidental entre el océano Atlántico y el océano Pacífico, formadas por América del Norte y América del Sur"
+        },
+        "zh": {
+          "name": "美洲",
+          "description": "西半球位于大西洋与太平洋之间的陆地，由北美洲和南美洲组成"
+        },
+        "ar": {
+          "name": "الأمريكتان",
+          "description": "اليابسة في نصف الكرة الغربي بين المحيط الأطلسي والمحيط الهادئ، وتتكون من أمريكا الشمالية وأمريكا الجنوبية"
+        }
+      }
     },
     {
       "name": "union"
@@ -244,7 +584,27 @@
       "from": "lack",
       "verb": "of",
       "to": "education",
-      "description": "too little or too poor education: children who do not go to school, leave it early or do not reach basic skills like reading a simple text while they are at school"
+      "description": "too little or too poor education: children who do not go to school, leave it early or do not reach basic skills like reading a simple text while they are at school",
+      "translations": {
+        "de": {
+          "description": "zu wenig oder zu schlechte Bildung: Kinder, die nicht zur Schule gehen, sie früh verlassen oder während der Schulzeit keine Grundkompetenzen wie das Lesen eines einfachen Textes erreichen"
+        },
+        "it": {
+          "description": "un'istruzione troppo scarsa o troppo povera: bambini che non vanno a scuola, la lasciano presto o non raggiungono competenze di base come leggere un testo semplice mentre sono a scuola"
+        },
+        "fr": {
+          "description": "une éducation trop faible ou de trop mauvaise qualité : des enfants qui ne vont pas à l'école, la quittent tôt ou n'acquièrent pas les compétences de base comme lire un texte simple pendant qu'ils sont à l'école"
+        },
+        "es": {
+          "description": "educación demasiado escasa o demasiado deficiente: niños que no van a la escuela, la abandonan pronto o no alcanzan competencias básicas como leer un texto sencillo mientras están en la escuela"
+        },
+        "zh": {
+          "description": "教育太少或太差：儿童不上学、过早离开学校，或在校期间未达到阅读简单文本等基本技能"
+        },
+        "ar": {
+          "description": "تعليم قليل جدًا أو رديء جدًا: أطفال لا يذهبون إلى المدرسة أو يتركونها مبكرًا أو لا يكتسبون المهارات الأساسية مثل قراءة نص بسيط أثناء وجودهم في المدرسة"
+        }
+      }
     },
     {
       "name": "income loss",
@@ -263,60 +623,282 @@
       "from": "GDP",
       "verb": "kind of",
       "to": "current",
-      "description": "the GDP of the year in which a study is made, used to state a future amount as a multiple of one year of today's economic output"
+      "description": "the GDP of the year in which a study is made, used to state a future amount as a multiple of one year of today's economic output",
+      "translations": {
+        "de": {
+          "name": "aktuelles BIP",
+          "description": "das BIP des Jahres, in dem eine Studie erstellt wird, verwendet, um einen künftigen Betrag als Vielfaches eines Jahres der heutigen Wirtschaftsleistung anzugeben"
+        },
+        "it": {
+          "name": "PIL attuale",
+          "description": "il PIL dell'anno in cui viene svolto uno studio, usato per esprimere un importo futuro come multiplo di un anno della produzione economica odierna"
+        },
+        "fr": {
+          "name": "PIB actuel",
+          "description": "le PIB de l'année au cours de laquelle une étude est réalisée, utilisé pour exprimer un montant futur comme multiple d'une année de la production économique d'aujourd'hui"
+        },
+        "es": {
+          "name": "PIB actual",
+          "description": "el PIB del año en que se realiza un estudio, utilizado para expresar un importe futuro como múltiplo de un año de la producción económica de hoy"
+        },
+        "zh": {
+          "name": "当前国内生产总值",
+          "description": "开展研究当年的国内生产总值，用于将未来金额表示为当今一年经济产出的倍数"
+        },
+        "ar": {
+          "name": "الناتج المحلي الإجمالي الحالي",
+          "description": "الناتج المحلي الإجمالي للسنة التي تُجرى فيها دراسة ما، ويُستخدم للتعبير عن مبلغ مستقبلي كمضاعف لسنة واحدة من الناتج الاقتصادي اليوم"
+        }
+      }
     },
     {
       "name": "present value",
       "from": "value",
       "verb": "kind of",
-      "to": "present"
+      "to": "present",
+      "translations": {
+        "de": {
+          "name": "Barwert",
+          "description": "ökonomisches Konzept, das den Wert eines erwarteten Einkommensstroms bezeichnet, bestimmt zum Bewertungsstichtag. siehe Wikipedia: Present value (Q1100466)"
+        },
+        "it": {
+          "name": "valore attuale",
+          "description": "concetto economico che indica il valore di un flusso di reddito atteso, determinato alla data di valutazione. vedi Wikipedia: Present value (Q1100466)"
+        },
+        "fr": {
+          "name": "valeur actuelle",
+          "description": "concept économique désignant la valeur d'un flux de revenus attendu, déterminée à la date d'évaluation. voir Wikipedia : Present value (Q1100466)"
+        },
+        "es": {
+          "name": "valor actual",
+          "description": "concepto económico que designa el valor de un flujo de ingresos esperado, determinado a la fecha de la valoración. véase Wikipedia: Present value (Q1100466)"
+        },
+        "zh": {
+          "name": "现值",
+          "description": "经济学概念，指以估值日为准确定的预期收入流的价值。参见 Wikipedia: Present value (Q1100466)"
+        },
+        "ar": {
+          "name": "القيمة الحالية",
+          "description": "مفهوم اقتصادي يدل على قيمة تدفق دخل متوقع محددة في تاريخ التقييم. انظر Wikipedia: Present value (Q1100466)"
+        }
+      }
     },
     {
       "name": "mortality risk",
       "from": "risk",
       "verb": "of",
-      "to": "mortality"
+      "to": "mortality",
+      "translations": {
+        "de": {
+          "name": "Sterberisiko"
+        },
+        "it": {
+          "name": "rischio di mortalità"
+        },
+        "fr": {
+          "name": "risque de mortalité"
+        },
+        "es": {
+          "name": "riesgo de mortalidad"
+        },
+        "zh": {
+          "name": "死亡风险"
+        },
+        "ar": {
+          "name": "خطر الوفاة"
+        }
+      }
     },
     {
       "name": "mortality risk reduction",
       "from": "reduction",
       "verb": "of",
       "to": "mortality risk",
-      "description": "the reduction of the all-cause mortality risk of adults compared to adults with less education"
+      "description": "the reduction of the all-cause mortality risk of adults compared to adults with less education",
+      "translations": {
+        "de": {
+          "name": "Reduktion des Sterberisikos",
+          "description": "die Reduktion des Gesamtsterberisikos von Erwachsenen im Vergleich zu Erwachsenen mit weniger Bildung"
+        },
+        "it": {
+          "name": "riduzione del rischio di mortalità",
+          "description": "la riduzione del rischio di mortalità per tutte le cause degli adulti rispetto agli adulti con meno istruzione"
+        },
+        "fr": {
+          "name": "réduction du risque de mortalité",
+          "description": "la réduction du risque de mortalité toutes causes confondues des adultes par rapport aux adultes moins instruits"
+        },
+        "es": {
+          "name": "reducción del riesgo de mortalidad",
+          "description": "la reducción del riesgo de mortalidad por todas las causas de los adultos en comparación con los adultos con menos educación"
+        },
+        "zh": {
+          "name": "死亡风险降低",
+          "description": "与受教育较少的成年人相比，成年人全因死亡风险的降低"
+        },
+        "ar": {
+          "name": "تخفيض خطر الوفاة",
+          "description": "تخفيض خطر الوفاة لأي سبب لدى البالغين مقارنة بالبالغين الأقل تعليمًا"
+        }
+      }
     },
     {
       "name": "child mortality",
       "from": "mortality",
       "verb": "of",
       "to": "child",
-      "description": "the death of children before the age of 5"
+      "description": "the death of children before the age of 5",
+      "translations": {
+        "de": {
+          "name": "Kindersterblichkeit",
+          "description": "der Tod von Kindern vor dem Alter von 5 Jahren"
+        },
+        "it": {
+          "name": "mortalità dei bambini",
+          "description": "la morte di bambini prima dei 5 anni di età"
+        },
+        "fr": {
+          "name": "mortalité infanto-juvénile",
+          "description": "le décès d'enfants avant l'âge de 5 ans"
+        },
+        "es": {
+          "name": "mortalidad en la niñez",
+          "description": "la muerte de niños antes de los 5 años de edad"
+        },
+        "zh": {
+          "name": "儿童死亡率",
+          "description": "儿童在5岁之前死亡"
+        },
+        "ar": {
+          "name": "وفيات الأطفال",
+          "description": "وفاة الأطفال قبل بلوغ سن 5 سنوات"
+        }
+      }
     },
     {
       "name": "child mortality reduction",
       "from": "reduction",
       "verb": "of",
       "to": "child mortality",
-      "description": "the reduction of the under-5 mortality of the children of better educated parents compared to the children of parents with less education"
+      "description": "the reduction of the under-5 mortality of the children of better educated parents compared to the children of parents with less education",
+      "translations": {
+        "de": {
+          "name": "Reduktion der Kindersterblichkeit",
+          "description": "die Reduktion der Sterblichkeit unter 5 Jahren bei Kindern besser gebildeter Eltern im Vergleich zu Kindern von Eltern mit weniger Bildung"
+        },
+        "it": {
+          "name": "riduzione della mortalità dei bambini",
+          "description": "la riduzione della mortalità sotto i 5 anni dei figli di genitori più istruiti rispetto ai figli di genitori con meno istruzione"
+        },
+        "fr": {
+          "name": "réduction de la mortalité infanto-juvénile",
+          "description": "la réduction de la mortalité des moins de 5 ans des enfants de parents plus instruits par rapport aux enfants de parents moins instruits"
+        },
+        "es": {
+          "name": "reducción de la mortalidad en la niñez",
+          "description": "la reducción de la mortalidad de menores de 5 años de los hijos de padres con más educación en comparación con los hijos de padres con menos educación"
+        },
+        "zh": {
+          "name": "儿童死亡率降低",
+          "description": "与受教育较少的父母的子女相比，受教育较好的父母的子女5岁以下死亡率的降低"
+        },
+        "ar": {
+          "name": "تخفيض وفيات الأطفال",
+          "description": "تخفيض وفيات الأطفال دون سن 5 سنوات لأبناء الآباء الأفضل تعليمًا مقارنة بأبناء الآباء الأقل تعليمًا"
+        }
+      }
     },
     {
       "name": "unemployment rate",
       "from": "rate",
       "verb": "of",
-      "to": "unemployment"
+      "to": "unemployment",
+      "translations": {
+        "de": {
+          "name": "Arbeitslosenquote"
+        },
+        "it": {
+          "name": "tasso di disoccupazione"
+        },
+        "fr": {
+          "name": "taux de chômage"
+        },
+        "es": {
+          "name": "tasa de desempleo"
+        },
+        "zh": {
+          "name": "失业率"
+        },
+        "ar": {
+          "name": "معدل البطالة"
+        }
+      }
     },
     {
       "name": "graduation rate",
       "from": "rate",
       "verb": "of",
       "to": "graduation",
-      "description": "the share of a population that has completed a school level e.g. the high school"
+      "description": "the share of a population that has completed a school level e.g. the high school",
+      "translations": {
+        "de": {
+          "name": "Abschlussquote",
+          "description": "der Anteil einer Bevölkerung, der eine Schulstufe abgeschlossen hat, z. B. die High School"
+        },
+        "it": {
+          "name": "tasso di diploma",
+          "description": "la quota di una popolazione che ha completato un livello scolastico, ad es. la scuola superiore"
+        },
+        "fr": {
+          "name": "taux d'obtention du diplôme",
+          "description": "la part d'une population qui a achevé un niveau scolaire, p. ex. le lycée"
+        },
+        "es": {
+          "name": "tasa de graduación",
+          "description": "la proporción de una población que ha completado un nivel escolar, p. ej. la escuela secundaria"
+        },
+        "zh": {
+          "name": "毕业率",
+          "description": "已完成某一学校阶段（例如高中）的人口比例"
+        },
+        "ar": {
+          "name": "معدل التخرج",
+          "description": "نسبة السكان الذين أتموا مرحلة دراسية، مثل المدرسة الثانوية"
+        }
+      }
     },
     {
       "name": "private return",
       "from": "return",
       "verb": "kind of",
       "to": "private",
-      "description": "the increase of the earnings of a person caused by more education"
+      "description": "the increase of the earnings of a person caused by more education",
+      "translations": {
+        "de": {
+          "name": "private Rendite",
+          "description": "die Zunahme der Erwerbseinkommen einer Person durch mehr Bildung"
+        },
+        "it": {
+          "name": "rendimento privato",
+          "description": "l'aumento dei guadagni di una persona dovuto a una maggiore istruzione"
+        },
+        "fr": {
+          "name": "rendement privé",
+          "description": "l'augmentation des revenus du travail d'une personne due à davantage d'éducation"
+        },
+        "es": {
+          "name": "rendimiento privado",
+          "description": "el aumento de los ingresos laborales de una persona causado por más educación"
+        },
+        "zh": {
+          "name": "私人回报",
+          "description": "更多教育所带来的个人收入增长"
+        },
+        "ar": {
+          "name": "العائد الخاص",
+          "description": "الزيادة في دخل الشخص الناتجة عن مزيد من التعليم"
+        }
+      }
     },
     {
       "from": "year",
@@ -328,119 +910,545 @@
       "from": "education",
       "verb": "kind of",
       "to": "secondary",
-      "description": "a completed secondary education, which is about twelve years of schooling"
+      "description": "a completed secondary education, which is about twelve years of schooling",
+      "translations": {
+        "de": {
+          "name": "Sekundarbildung",
+          "description": "eine abgeschlossene Sekundarbildung, was etwa zwölf Jahren Schulbildung entspricht"
+        },
+        "it": {
+          "name": "istruzione secondaria",
+          "description": "un'istruzione secondaria completata, che corrisponde a circa dodici anni di scolarizzazione"
+        },
+        "fr": {
+          "name": "enseignement secondaire",
+          "description": "un enseignement secondaire achevé, soit environ douze années de scolarité"
+        },
+        "es": {
+          "name": "educación secundaria",
+          "description": "una educación secundaria completa, que equivale a unos doce años de escolaridad"
+        },
+        "zh": {
+          "name": "中等教育",
+          "description": "完成的中等教育，约为十二年的学校教育"
+        },
+        "ar": {
+          "name": "التعليم الثانوي",
+          "description": "تعليم ثانوي مكتمل، وهو ما يعادل نحو اثني عشر عامًا من التعليم المدرسي"
+        }
+      }
     },
     {
       "name": "lower secondary education",
       "from": "secondary education",
       "verb": "kind of",
       "to": "lower",
-      "description": "at most a lower secondary education: less than primary, primary and lower secondary education (ISCED 2011 levels 0 to 2)"
+      "description": "at most a lower secondary education: less than primary, primary and lower secondary education (ISCED 2011 levels 0 to 2)",
+      "translations": {
+        "de": {
+          "name": "Sekundarstufe I",
+          "description": "höchstens Sekundarstufe I: weniger als Primarstufe, Primarstufe und Sekundarstufe I (ISCED 2011 Stufen 0 bis 2)"
+        },
+        "it": {
+          "name": "istruzione secondaria inferiore",
+          "description": "al massimo un'istruzione secondaria inferiore: meno dell'istruzione primaria, istruzione primaria e secondaria inferiore (ISCED 2011 livelli da 0 a 2)"
+        },
+        "fr": {
+          "name": "premier cycle de l'enseignement secondaire",
+          "description": "au plus le premier cycle de l'enseignement secondaire : moins que le primaire, enseignement primaire et premier cycle de l'enseignement secondaire (CITE 2011 niveaux 0 à 2)"
+        },
+        "es": {
+          "name": "educación secundaria baja",
+          "description": "como máximo una educación secundaria baja: menos que primaria, educación primaria y secundaria baja (CINE 2011 niveles 0 a 2)"
+        },
+        "zh": {
+          "name": "初中教育",
+          "description": "最高为初中教育：未完成小学教育、小学教育和初中教育（ISCED 2011 第0至2级）"
+        },
+        "ar": {
+          "name": "التعليم الثانوي الأدنى",
+          "description": "تعليم ثانوي أدنى كحد أقصى: أقل من التعليم الابتدائي، والتعليم الابتدائي، والتعليم الثانوي الأدنى (ISCED 2011، المستويات 0 إلى 2)"
+        }
+      }
     },
     {
       "name": "tertiary education",
       "from": "education",
       "verb": "kind of",
-      "to": "tertiary"
+      "to": "tertiary",
+      "translations": {
+        "de": {
+          "name": "Tertiärbildung"
+        },
+        "it": {
+          "name": "istruzione terziaria"
+        },
+        "fr": {
+          "name": "enseignement supérieur"
+        },
+        "es": {
+          "name": "educación terciaria"
+        },
+        "zh": {
+          "name": "高等教育"
+        },
+        "ar": {
+          "name": "التعليم العالي"
+        }
+      }
     },
     {
       "name": "out-of-school",
       "from": "out",
       "verb": "of",
       "to": "school",
-      "description": "of school age but not enrolled in or not attending a school"
+      "description": "of school age but not enrolled in or not attending a school",
+      "translations": {
+        "de": {
+          "name": "ohne Schulbesuch",
+          "description": "im Schulalter, aber nicht an einer Schule eingeschrieben oder keine Schule besuchend"
+        },
+        "it": {
+          "name": "non scolarizzato",
+          "description": "in età scolare ma non iscritto a una scuola o non frequentante"
+        },
+        "fr": {
+          "name": "non scolarisé",
+          "description": "en âge scolaire mais non inscrit dans une école ou ne la fréquentant pas"
+        },
+        "es": {
+          "name": "no escolarizado",
+          "description": "en edad escolar pero no matriculado en una escuela o sin asistir a ella"
+        },
+        "zh": {
+          "name": "失学",
+          "description": "处于学龄但未在学校注册或未上学"
+        },
+        "ar": {
+          "name": "خارج المدرسة",
+          "description": "في سن الدراسة لكنه غير مسجل في مدرسة أو لا يحضرها"
+        }
+      }
     },
     {
       "name": "out-of-school child",
       "from": "child",
       "verb": "kind of",
       "to": "out-of-school",
-      "description": "a child, adolescent or youth of primary or secondary school age who is not in school"
+      "description": "a child, adolescent or youth of primary or secondary school age who is not in school",
+      "translations": {
+        "de": {
+          "name": "Kind ohne Schulbesuch",
+          "description": "ein Kind, ein Jugendlicher oder ein junger Mensch im Primar- oder Sekundarschulalter, der keine Schule besucht"
+        },
+        "it": {
+          "name": "bambino non scolarizzato",
+          "description": "un bambino, un adolescente o un giovane in età da scuola primaria o secondaria che non va a scuola"
+        },
+        "fr": {
+          "name": "enfant non scolarisé",
+          "description": "un enfant, un adolescent ou un jeune en âge de fréquenter l'école primaire ou secondaire qui n'est pas scolarisé"
+        },
+        "es": {
+          "name": "niño no escolarizado",
+          "description": "un niño, adolescente o joven en edad de cursar la escuela primaria o secundaria que no está escolarizado"
+        },
+        "zh": {
+          "name": "失学儿童",
+          "description": "处于小学或中学学龄但不在学校的儿童、青少年或青年"
+        },
+        "ar": {
+          "name": "طفل خارج المدرسة",
+          "description": "طفل أو مراهق أو شاب في سن التعليم الابتدائي أو الثانوي وليس في المدرسة"
+        }
+      }
     },
     {
       "name": "income loss due to lack of education",
       "from": "lack of education",
       "verb": "can cause",
       "to": "income loss",
-      "description": "a person who learns less earns less during the whole working life"
+      "description": "a person who learns less earns less during the whole working life",
+      "translations": {
+        "de": {
+          "name": "Einkommensverlust durch Bildungsmangel",
+          "description": "eine Person, die weniger lernt, verdient während des ganzen Erwerbslebens weniger"
+        },
+        "it": {
+          "name": "perdita di reddito dovuta alla mancanza di istruzione",
+          "description": "una persona che impara meno guadagna meno durante tutta la vita lavorativa"
+        },
+        "fr": {
+          "name": "perte de revenu due au manque d'éducation",
+          "description": "une personne qui apprend moins gagne moins pendant toute sa vie active"
+        },
+        "es": {
+          "name": "pérdida de ingresos por falta de educación",
+          "description": "una persona que aprende menos gana menos durante toda su vida laboral"
+        },
+        "zh": {
+          "name": "缺乏教育导致的收入损失",
+          "description": "学得少的人在整个职业生涯中挣得也少"
+        },
+        "ar": {
+          "name": "خسارة الدخل بسبب نقص التعليم",
+          "description": "الشخص الذي يتعلم أقل يكسب أقل طوال حياته العملية"
+        }
+      }
     },
     {
       "name": "GDP loss due to lack of education",
       "from": "lack of education",
       "verb": "can cause",
       "to": "GDP loss",
-      "description": "a workforce with less skills grows the economy more slowly"
+      "description": "a workforce with less skills grows the economy more slowly",
+      "translations": {
+        "de": {
+          "name": "BIP-Verlust durch Bildungsmangel",
+          "description": "eine Erwerbsbevölkerung mit geringeren Kompetenzen lässt die Wirtschaft langsamer wachsen"
+        },
+        "it": {
+          "name": "perdita di PIL dovuta alla mancanza di istruzione",
+          "description": "una forza lavoro con meno competenze fa crescere l'economia più lentamente"
+        },
+        "fr": {
+          "name": "perte de PIB due au manque d'éducation",
+          "description": "une main-d'œuvre moins qualifiée fait croître l'économie plus lentement"
+        },
+        "es": {
+          "name": "pérdida de PIB por falta de educación",
+          "description": "una fuerza laboral con menos competencias hace crecer la economía más lentamente"
+        },
+        "zh": {
+          "name": "缺乏教育导致的国内生产总值损失",
+          "description": "技能较少的劳动力使经济增长更慢"
+        },
+        "ar": {
+          "name": "خسارة الناتج المحلي الإجمالي بسبب نقص التعليم",
+          "description": "القوى العاملة الأقل مهارة تجعل الاقتصاد ينمو بوتيرة أبطأ"
+        }
+      }
     },
     {
       "name": "crime due to lack of education",
       "from": "lack of education",
       "verb": "can cause",
       "to": "crime",
-      "description": "a person with less schooling is more likely to commit a crime and to be arrested or incarcerated"
+      "description": "a person with less schooling is more likely to commit a crime and to be arrested or incarcerated",
+      "translations": {
+        "de": {
+          "name": "Kriminalität durch Bildungsmangel",
+          "description": "eine Person mit weniger Schulbildung begeht mit größerer Wahrscheinlichkeit eine Straftat und wird eher festgenommen oder inhaftiert"
+        },
+        "it": {
+          "name": "criminalità dovuta alla mancanza di istruzione",
+          "description": "una persona con meno scolarizzazione ha una maggiore probabilità di commettere un reato e di essere arrestata o incarcerata"
+        },
+        "fr": {
+          "name": "criminalité due au manque d'éducation",
+          "description": "une personne ayant une scolarité plus courte est plus susceptible de commettre un délit et d'être arrêtée ou incarcérée"
+        },
+        "es": {
+          "name": "delincuencia por falta de educación",
+          "description": "una persona con menos escolaridad tiene más probabilidades de cometer un delito y de ser detenida o encarcelada"
+        },
+        "zh": {
+          "name": "缺乏教育导致的犯罪",
+          "description": "受学校教育较少的人更有可能犯罪，也更有可能被逮捕或监禁"
+        },
+        "ar": {
+          "name": "الجريمة بسبب نقص التعليم",
+          "description": "الشخص الأقل تعليمًا مدرسيًا أكثر عرضة لارتكاب جريمة وللاعتقال أو السجن"
+        }
+      }
     },
     {
       "name": "mortality due to lack of education",
       "from": "lack of education",
       "verb": "can cause",
       "to": "mortality",
-      "description": "an adult with less education has a higher risk to die"
+      "description": "an adult with less education has a higher risk to die",
+      "translations": {
+        "de": {
+          "name": "Sterblichkeit durch Bildungsmangel",
+          "description": "ein Erwachsener mit weniger Bildung hat ein höheres Sterberisiko"
+        },
+        "it": {
+          "name": "mortalità dovuta alla mancanza di istruzione",
+          "description": "un adulto con meno istruzione ha un rischio più alto di morire"
+        },
+        "fr": {
+          "name": "mortalité due au manque d'éducation",
+          "description": "un adulte moins instruit a un risque de décès plus élevé"
+        },
+        "es": {
+          "name": "mortalidad por falta de educación",
+          "description": "un adulto con menos educación tiene un mayor riesgo de morir"
+        },
+        "zh": {
+          "name": "缺乏教育导致的死亡率",
+          "description": "受教育较少的成年人死亡风险较高"
+        },
+        "ar": {
+          "name": "الوفيات بسبب نقص التعليم",
+          "description": "البالغ الأقل تعليمًا أكثر عرضة لخطر الوفاة"
+        }
+      }
     },
     {
       "name": "child mortality due to lack of education",
       "from": "lack of education",
       "verb": "can cause",
       "to": "child mortality",
-      "description": "the children of parents with less education die more often before the age of 5"
+      "description": "the children of parents with less education die more often before the age of 5",
+      "translations": {
+        "de": {
+          "name": "Kindersterblichkeit durch Bildungsmangel",
+          "description": "die Kinder von Eltern mit weniger Bildung sterben häufiger vor dem Alter von 5 Jahren"
+        },
+        "it": {
+          "name": "mortalità dei bambini dovuta alla mancanza di istruzione",
+          "description": "i figli di genitori con meno istruzione muoiono più spesso prima dei 5 anni di età"
+        },
+        "fr": {
+          "name": "mortalité infanto-juvénile due au manque d'éducation",
+          "description": "les enfants de parents moins instruits meurent plus souvent avant l'âge de 5 ans"
+        },
+        "es": {
+          "name": "mortalidad en la niñez por falta de educación",
+          "description": "los hijos de padres con menos educación mueren con más frecuencia antes de los 5 años de edad"
+        },
+        "zh": {
+          "name": "缺乏教育导致的儿童死亡率",
+          "description": "受教育较少的父母的子女更常在5岁之前死亡"
+        },
+        "ar": {
+          "name": "وفيات الأطفال بسبب نقص التعليم",
+          "description": "يموت أطفال الآباء الأقل تعليمًا قبل سن 5 سنوات بوتيرة أكبر"
+        }
+      }
     },
     {
       "name": "unemployment due to lack of education",
       "from": "lack of education",
       "verb": "can cause",
       "to": "unemployment",
-      "description": "a person with less education finds a job less easily; the unemployment rates by educational attainment in this file are statistics that their source does not attribute to the education as a cause"
+      "description": "a person with less education finds a job less easily; the unemployment rates by educational attainment in this file are statistics that their source does not attribute to the education as a cause",
+      "translations": {
+        "de": {
+          "name": "Arbeitslosigkeit durch Bildungsmangel",
+          "description": "eine Person mit weniger Bildung findet weniger leicht eine Stelle; die Arbeitslosenquoten nach Bildungsabschluss in dieser Datei sind Statistiken, die ihre Quelle nicht der Bildung als Ursache zuschreibt"
+        },
+        "it": {
+          "name": "disoccupazione dovuta alla mancanza di istruzione",
+          "description": "una persona con meno istruzione trova lavoro meno facilmente; i tassi di disoccupazione per livello di istruzione in questo file sono statistiche che la loro fonte non attribuisce all'istruzione come causa"
+        },
+        "fr": {
+          "name": "chômage dû au manque d'éducation",
+          "description": "une personne moins instruite trouve moins facilement un emploi ; les taux de chômage par niveau d'éducation de ce fichier sont des statistiques que leur source n'attribue pas à l'éducation comme cause"
+        },
+        "es": {
+          "name": "desempleo por falta de educación",
+          "description": "una persona con menos educación encuentra trabajo con menos facilidad; las tasas de desempleo por nivel educativo de este archivo son estadísticas que su fuente no atribuye a la educación como causa"
+        },
+        "zh": {
+          "name": "缺乏教育导致的失业",
+          "description": "受教育较少的人较难找到工作；本文件中按受教育程度划分的失业率是统计数据，其来源并未将其归因于教育这一原因"
+        },
+        "ar": {
+          "name": "البطالة بسبب نقص التعليم",
+          "description": "الشخص الأقل تعليمًا يجد عملًا بصعوبة أكبر؛ ومعدلات البطالة حسب المستوى التعليمي في هذا الملف إحصاءات لا يعزوها مصدرها إلى التعليم كسبب"
+        }
+      }
     },
     {
       "name": "education reason",
       "description": "a reason of the potential loss of education; the page of this phrase shows the table of the reasons with the loss that each causes",
       "from": "reason",
       "verb": "of",
-      "to": "education"
+      "to": "education",
+      "translations": {
+        "de": {
+          "name": "Bildungsursache",
+          "description": "eine Ursache des potenziellen Verlusts der Bildung; die Seite dieser Phrase zeigt die Tabelle der Ursachen mit dem Verlust, den jede bewirkt"
+        },
+        "it": {
+          "name": "motivo dell'istruzione",
+          "description": "un motivo della perdita potenziale dell'istruzione; la pagina di questa frase mostra la tabella dei motivi con la perdita causata da ciascuno"
+        },
+        "fr": {
+          "name": "raison de l'éducation",
+          "description": "une raison de la perte potentielle de l'éducation ; la page de cette phrase affiche le tableau des raisons avec la perte que chacune provoque"
+        },
+        "es": {
+          "name": "motivo de la educación",
+          "description": "un motivo de la pérdida potencial de la educación; la página de esta frase muestra la tabla de los motivos con la pérdida que causa cada uno"
+        },
+        "zh": {
+          "name": "教育成因",
+          "description": "教育潜在损失的一个成因；此短语的页面显示成因表格及每个成因造成的损失"
+        },
+        "ar": {
+          "name": "مسبب التعليم",
+          "description": "مسبب للخسارة المحتملة في التعليم؛ وتعرض صفحة هذه العبارة جدول المسببات مع الخسارة التي يسببها كل منها"
+        }
+      }
     },
     {
       "name": "income loss (education reason)",
       "from": "income loss",
       "verb": "is a",
-      "to": "education reason"
+      "to": "education reason",
+      "translations": {
+        "de": {
+          "name": "Einkommensverlust (Bildungsursache)"
+        },
+        "it": {
+          "name": "perdita di reddito (motivo dell'istruzione)"
+        },
+        "fr": {
+          "name": "perte de revenu (raison de l'éducation)"
+        },
+        "es": {
+          "name": "pérdida de ingresos (motivo de la educación)"
+        },
+        "zh": {
+          "name": "收入损失（教育成因）"
+        },
+        "ar": {
+          "name": "خسارة الدخل (مسبب التعليم)"
+        }
+      }
     },
     {
       "name": "GDP loss (education reason)",
       "from": "GDP loss",
       "verb": "is a",
-      "to": "education reason"
+      "to": "education reason",
+      "translations": {
+        "de": {
+          "name": "BIP-Verlust (Bildungsursache)"
+        },
+        "it": {
+          "name": "perdita di PIL (motivo dell'istruzione)"
+        },
+        "fr": {
+          "name": "perte de PIB (raison de l'éducation)"
+        },
+        "es": {
+          "name": "pérdida de PIB (motivo de la educación)"
+        },
+        "zh": {
+          "name": "国内生产总值损失（教育成因）"
+        },
+        "ar": {
+          "name": "خسارة الناتج المحلي الإجمالي (مسبب التعليم)"
+        }
+      }
     },
     {
       "name": "crime (education reason)",
       "from": "crime",
       "verb": "is a",
-      "to": "education reason"
+      "to": "education reason",
+      "translations": {
+        "de": {
+          "name": "Kriminalität (Bildungsursache)"
+        },
+        "it": {
+          "name": "criminalità (motivo dell'istruzione)"
+        },
+        "fr": {
+          "name": "criminalité (raison de l'éducation)"
+        },
+        "es": {
+          "name": "delincuencia (motivo de la educación)"
+        },
+        "zh": {
+          "name": "犯罪（教育成因）"
+        },
+        "ar": {
+          "name": "الجريمة (مسبب التعليم)"
+        }
+      }
     },
     {
       "name": "mortality (education reason)",
       "from": "mortality",
       "verb": "is a",
-      "to": "education reason"
+      "to": "education reason",
+      "translations": {
+        "de": {
+          "name": "Sterblichkeit (Bildungsursache)"
+        },
+        "it": {
+          "name": "mortalità (motivo dell'istruzione)"
+        },
+        "fr": {
+          "name": "mortalité (raison de l'éducation)"
+        },
+        "es": {
+          "name": "mortalidad (motivo de la educación)"
+        },
+        "zh": {
+          "name": "死亡率（教育成因）"
+        },
+        "ar": {
+          "name": "الوفيات (مسبب التعليم)"
+        }
+      }
     },
     {
       "name": "child mortality (education reason)",
       "from": "child mortality",
       "verb": "is a",
-      "to": "education reason"
+      "to": "education reason",
+      "translations": {
+        "de": {
+          "name": "Kindersterblichkeit (Bildungsursache)"
+        },
+        "it": {
+          "name": "mortalità dei bambini (motivo dell'istruzione)"
+        },
+        "fr": {
+          "name": "mortalité infanto-juvénile (raison de l'éducation)"
+        },
+        "es": {
+          "name": "mortalidad en la niñez (motivo de la educación)"
+        },
+        "zh": {
+          "name": "儿童死亡率（教育成因）"
+        },
+        "ar": {
+          "name": "وفيات الأطفال (مسبب التعليم)"
+        }
+      }
     },
     {
       "name": "unemployment (education reason)",
       "from": "unemployment",
       "verb": "is a",
-      "to": "education reason"
+      "to": "education reason",
+      "translations": {
+        "de": {
+          "name": "Arbeitslosigkeit (Bildungsursache)"
+        },
+        "it": {
+          "name": "disoccupazione (motivo dell'istruzione)"
+        },
+        "fr": {
+          "name": "chômage (raison de l'éducation)"
+        },
+        "es": {
+          "name": "desempleo (motivo de la educación)"
+        },
+        "zh": {
+          "name": "失业（教育成因）"
+        },
+        "ar": {
+          "name": "البطالة (مسبب التعليم)"
+        }
+      }
     },
     {
       "name": "potential loss",
@@ -482,19 +1490,85 @@
       "description": "the own columns of the table of the education reasons",
       "from": "education reason",
       "verb": "has a",
-      "to": "table column"
+      "to": "table column",
+      "translations": {
+        "de": {
+          "name": "Spalten der Bildungsursachen",
+          "description": "die eigenen Spalten der Tabelle der Bildungsursachen"
+        },
+        "it": {
+          "name": "colonne dei motivi dell'istruzione",
+          "description": "le colonne proprie della tabella dei motivi dell'istruzione"
+        },
+        "fr": {
+          "name": "colonnes des raisons de l'éducation",
+          "description": "les colonnes propres du tableau des raisons de l'éducation"
+        },
+        "es": {
+          "name": "columnas de los motivos de la educación",
+          "description": "las columnas propias de la tabla de los motivos de la educación"
+        },
+        "zh": {
+          "name": "教育成因列",
+          "description": "教育成因表格的专属列"
+        },
+        "ar": {
+          "name": "أعمدة مسببات التعليم",
+          "description": "الأعمدة الخاصة بجدول مسببات التعليم"
+        }
+      }
     },
     {
       "name": "education reason columns reason",
       "from": "education reason columns",
       "verb": "has a",
-      "to": "reason"
+      "to": "reason",
+      "translations": {
+        "de": {
+          "name": "Spalte Ursache der Bildungsursachen"
+        },
+        "it": {
+          "name": "colonna motivo dei motivi dell'istruzione"
+        },
+        "fr": {
+          "name": "colonne raison des raisons de l'éducation"
+        },
+        "es": {
+          "name": "columna motivo de los motivos de la educación"
+        },
+        "zh": {
+          "name": "教育成因的成因列"
+        },
+        "ar": {
+          "name": "عمود المسبب لمسببات التعليم"
+        }
+      }
     },
     {
       "name": "education reason columns potential loss in EUR",
       "from": "education reason columns",
       "verb": "has a",
-      "to": "potential loss in EUR"
+      "to": "potential loss in EUR",
+      "translations": {
+        "de": {
+          "name": "Spalte potenzieller Verlust in EUR der Bildungsursachen"
+        },
+        "it": {
+          "name": "colonna perdita potenziale in EUR dei motivi dell'istruzione"
+        },
+        "fr": {
+          "name": "colonne perte potentielle en EUR des raisons de l'éducation"
+        },
+        "es": {
+          "name": "columna pérdida potencial en EUR de los motivos de la educación"
+        },
+        "zh": {
+          "name": "教育成因的以 EUR 计潜在损失列"
+        },
+        "ar": {
+          "name": "عمود الخسارة المحتملة بـ EUR لمسببات التعليم"
+        }
+      }
     },
     {
       "from": "education reason columns potential loss in EUR",
@@ -511,13 +1585,59 @@
       "description": "the own default sorting of the table of the education reasons, the biggest potential loss on top",
       "from": "education reason",
       "verb": "has a",
-      "to": "table sort"
+      "to": "table sort",
+      "translations": {
+        "de": {
+          "name": "Sortierung der Bildungsursachen",
+          "description": "die eigene Standardsortierung der Tabelle der Bildungsursachen, der größte potenzielle Verlust oben"
+        },
+        "it": {
+          "name": "ordinamento dei motivi dell'istruzione",
+          "description": "l'ordinamento predefinito proprio della tabella dei motivi dell'istruzione, la perdita potenziale maggiore in alto"
+        },
+        "fr": {
+          "name": "tri des raisons de l'éducation",
+          "description": "le tri par défaut propre au tableau des raisons de l'éducation, la plus grande perte potentielle en haut"
+        },
+        "es": {
+          "name": "ordenación de los motivos de la educación",
+          "description": "la ordenación predeterminada propia de la tabla de los motivos de la educación, la mayor pérdida potencial arriba"
+        },
+        "zh": {
+          "name": "教育成因排序",
+          "description": "教育成因表格专属的默认排序，最大潜在损失排在最上方"
+        },
+        "ar": {
+          "name": "فرز مسببات التعليم",
+          "description": "الفرز الافتراضي الخاص بجدول مسببات التعليم، مع وضع الخسارة المحتملة الأكبر في الأعلى"
+        }
+      }
     },
     {
       "name": "education reason sort numeric descending of potential loss in EUR",
       "from": "education reason sort",
       "verb": "has a",
-      "to": "numeric descending of potential loss in EUR"
+      "to": "numeric descending of potential loss in EUR",
+      "translations": {
+        "de": {
+          "name": "Sortierung der Bildungsursachen numerisch absteigend nach potenziellem Verlust in EUR"
+        },
+        "it": {
+          "name": "ordinamento dei motivi dell'istruzione numerico decrescente per perdita potenziale in EUR"
+        },
+        "fr": {
+          "name": "tri des raisons de l'éducation numérique décroissant selon la perte potentielle en EUR"
+        },
+        "es": {
+          "name": "ordenación de los motivos de la educación numérica descendente por pérdida potencial en EUR"
+        },
+        "zh": {
+          "name": "教育成因按以 EUR 计潜在损失数值降序排序"
+        },
+        "ar": {
+          "name": "فرز تنازلي رقمي لمسببات التعليم حسب الخسارة المحتملة بـ EUR"
+        }
+      }
     },
     {
       "name": "South Asia",
@@ -530,7 +1650,33 @@
           "name": "South_Asia",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Südasien",
+          "description": "die südliche Region Asiens mit Indien, Pakistan, Bangladesch, Nepal, Sri Lanka, Bhutan, den Malediven und meist Afghanistan"
+        },
+        "it": {
+          "name": "Asia meridionale",
+          "description": "la regione meridionale dell'Asia con India, Pakistan, Bangladesh, Nepal, Sri Lanka, Bhutan, Maldive e di solito Afghanistan"
+        },
+        "fr": {
+          "name": "Asie du Sud",
+          "description": "la région méridionale de l'Asie avec l'Inde, le Pakistan, le Bangladesh, le Népal, le Sri Lanka, le Bhoutan, les Maldives et généralement l'Afghanistan"
+        },
+        "es": {
+          "name": "Asia meridional",
+          "description": "la región meridional de Asia con India, Pakistán, Bangladés, Nepal, Sri Lanka, Bután, Maldivas y normalmente Afganistán"
+        },
+        "zh": {
+          "name": "南亚",
+          "description": "亚洲南部地区，包括印度、巴基斯坦、孟加拉国、尼泊尔、斯里兰卡、不丹、马尔代夫，通常还包括阿富汗"
+        },
+        "ar": {
+          "name": "جنوب آسيا",
+          "description": "المنطقة الجنوبية من آسيا، وتضم الهند وباكستان وبنغلاديش ونيبال وسريلانكا وبوتان وجزر المالديف، وعادةً أفغانستان"
+        }
+      }
     },
     {
       "name": "North America",
@@ -547,7 +1693,33 @@
           "name": "Q49",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Nordamerika",
+          "description": "der Kontinent mit Kanada, den Vereinigten Staaten, Mexiko, Mittelamerika und der Karibik"
+        },
+        "it": {
+          "name": "America del Nord",
+          "description": "il continente del Canada, degli Stati Uniti, del Messico, dell'America centrale e dei Caraibi"
+        },
+        "fr": {
+          "name": "Amérique du Nord",
+          "description": "le continent du Canada, des États-Unis, du Mexique, de l'Amérique centrale et des Caraïbes"
+        },
+        "es": {
+          "name": "América del Norte",
+          "description": "el continente de Canadá, Estados Unidos, México, América Central y el Caribe"
+        },
+        "zh": {
+          "name": "北美洲",
+          "description": "由加拿大、美国、墨西哥、中美洲和加勒比地区组成的大洲"
+        },
+        "ar": {
+          "name": "أمريكا الشمالية",
+          "description": "قارة كندا والولايات المتحدة والمكسيك وأمريكا الوسطى ومنطقة البحر الكاريبي"
+        }
+      }
     },
     {
       "name": "union (political)",
@@ -567,52 +1739,312 @@
     {
       "name": "World Bank UNESCO UNICEF (2021) The State of the Global Education Crisis",
       "description": "World Bank, UNESCO, UNICEF (2021): The State of the Global Education Crisis: A Path to Recovery. The current generation of students risks losing USD 17 trillion in lifetime earnings in present value, or about 14 percent of today's global GDP, as a result of the COVID-19 school closures, compared to the USD 10 trillion estimated in 2020; the share of children in learning poverty in low and middle income countries, 53 percent before the pandemic, could reach 70 percent.",
-      "url": "https://www.unicef.org/turkiye/en/press-releases/learning-losses-covid-19-could-cost-generation-students-close-17-trillion-lifetime"
+      "url": "https://www.unicef.org/turkiye/en/press-releases/learning-losses-covid-19-could-cost-generation-students-close-17-trillion-lifetime",
+      "translations": {
+        "de": {
+          "name": "World Bank UNESCO UNICEF (2021) The State of the Global Education Crisis",
+          "description": "World Bank, UNESCO, UNICEF (2021): The State of the Global Education Crisis: A Path to Recovery. Der aktuellen Generation von Schülerinnen und Schülern droht infolge der COVID-19-Schulschließungen ein Verlust von 17 Billionen USD an Lebenseinkommen im Barwert, oder etwa 14 Prozent des heutigen globalen BIP, gegenüber den 2020 geschätzten 10 Billionen USD; der Anteil der Kinder in Lernarmut in Ländern mit niedrigem und mittlerem Einkommen, 53 Prozent vor der Pandemie, könnte 70 Prozent erreichen."
+        },
+        "it": {
+          "name": "World Bank UNESCO UNICEF (2021) The State of the Global Education Crisis",
+          "description": "World Bank, UNESCO, UNICEF (2021): The State of the Global Education Crisis: A Path to Recovery. L'attuale generazione di studenti rischia di perdere 17.000 miliardi di USD di guadagni nell'arco della vita in valore attuale, ovvero circa il 14 percento del PIL globale odierno, a causa delle chiusure delle scuole per il COVID-19, rispetto ai 10.000 miliardi di USD stimati nel 2020; la quota di bambini in povertà di apprendimento nei paesi a basso e medio reddito, pari al 53 percento prima della pandemia, potrebbe raggiungere il 70 percento."
+        },
+        "fr": {
+          "name": "World Bank UNESCO UNICEF (2021) The State of the Global Education Crisis",
+          "description": "World Bank, UNESCO, UNICEF (2021): The State of the Global Education Crisis: A Path to Recovery. La génération actuelle d'élèves risque de perdre 17 000 milliards USD de revenus sur la durée de vie en valeur actuelle, soit environ 14 pour cent du PIB mondial d'aujourd'hui, en raison des fermetures d'écoles liées à la COVID-19, contre les 10 000 milliards USD estimés en 2020 ; la part des enfants en situation de pauvreté des apprentissages dans les pays à revenu faible et intermédiaire, 53 pour cent avant la pandémie, pourrait atteindre 70 pour cent."
+        },
+        "es": {
+          "name": "World Bank UNESCO UNICEF (2021) The State of the Global Education Crisis",
+          "description": "World Bank, UNESCO, UNICEF (2021): The State of the Global Education Crisis: A Path to Recovery. La generación actual de estudiantes corre el riesgo de perder 17 billones de USD en ingresos a lo largo de la vida en valor actual, o alrededor del 14 por ciento del PIB mundial de hoy, como consecuencia de los cierres de escuelas por la COVID-19, frente a los 10 billones de USD estimados en 2020; la proporción de niños en pobreza de aprendizaje en los países de ingresos bajos y medianos, del 53 por ciento antes de la pandemia, podría alcanzar el 70 por ciento."
+        },
+        "zh": {
+          "name": "World Bank UNESCO UNICEF (2021) The State of the Global Education Crisis",
+          "description": "World Bank, UNESCO, UNICEF (2021): The State of the Global Education Crisis: A Path to Recovery. 由于COVID-19导致的学校关闭，当前一代学生面临损失现值17万亿美元终身收入的风险，约相当于当今全球国内生产总值的14%，而2020年的估计为10万亿美元；低收入和中等收入国家处于学习贫困的儿童比例在疫情前为53%，可能达到70%。"
+        },
+        "ar": {
+          "name": "World Bank UNESCO UNICEF (2021) The State of the Global Education Crisis",
+          "description": "World Bank, UNESCO, UNICEF (2021): The State of the Global Education Crisis: A Path to Recovery. يواجه الجيل الحالي من الطلاب خطر فقدان 17 تريليون دولار أمريكي من دخل العمر بالقيمة الحالية، أي نحو 14 في المئة من الناتج المحلي الإجمالي العالمي اليوم، نتيجة إغلاق المدارس بسبب جائحة COVID-19، مقارنة بـ10 تريليونات دولار أمريكي قُدّرت في عام 2020؛ وقد تصل نسبة الأطفال الذين يعانون من فقر التعلم في البلدان المنخفضة والمتوسطة الدخل، والتي بلغت 53 في المئة قبل الجائحة، إلى 70 في المئة."
+        }
+      }
     },
     {
       "name": "World Bank (2022) press release 70 percent of 10-year-olds in learning poverty",
       "description": "World Bank press release of 23 June 2022 on The State of Global Learning Poverty: 2022 Update by the World Bank, UNESCO, UNICEF, FCDO, USAID and the Bill & Melinda Gates Foundation. The learning poverty in low and middle income countries rose from 57 percent before the pandemic to an estimated 70 percent; the current generation of students is at risk of losing USD 21 trillion in potential lifetime earnings in present value, the equivalent of 17 percent of today's global GDP, up from the USD 17 trillion estimated in 2021.",
-      "url": "https://www.worldbank.org/en/news/press-release/2022/06/23/70-of-10-year-olds-now-in-learning-poverty-unable-to-read-and-understand-a-simple-text"
+      "url": "https://www.worldbank.org/en/news/press-release/2022/06/23/70-of-10-year-olds-now-in-learning-poverty-unable-to-read-and-understand-a-simple-text",
+      "translations": {
+        "de": {
+          "name": "World Bank (2022) press release 70 percent of 10-year-olds in learning poverty",
+          "description": "Pressemitteilung der Weltbank vom 23. Juni 2022 zu The State of Global Learning Poverty: 2022 Update der Weltbank, der UNESCO, von UNICEF, FCDO, USAID und der Bill & Melinda Gates Foundation. Die Lernarmut in Ländern mit niedrigem und mittlerem Einkommen stieg von 57 Prozent vor der Pandemie auf geschätzte 70 Prozent; der aktuellen Generation von Schülerinnen und Schülern droht ein Verlust von 21 Billionen USD an potenziellem Lebenseinkommen im Barwert, was 17 Prozent des heutigen globalen BIP entspricht, gegenüber den 2021 geschätzten 17 Billionen USD."
+        },
+        "it": {
+          "name": "World Bank (2022) press release 70 percent of 10-year-olds in learning poverty",
+          "description": "Comunicato stampa della Banca Mondiale del 23 giugno 2022 su The State of Global Learning Poverty: 2022 Update della Banca Mondiale, dell'UNESCO, dell'UNICEF, del FCDO, di USAID e della Bill & Melinda Gates Foundation. La povertà di apprendimento nei paesi a basso e medio reddito è salita dal 57 percento prima della pandemia a una stima del 70 percento; l'attuale generazione di studenti rischia di perdere 21.000 miliardi di USD di potenziali guadagni nell'arco della vita in valore attuale, pari al 17 percento del PIL globale odierno, in aumento rispetto ai 17.000 miliardi di USD stimati nel 2021."
+        },
+        "fr": {
+          "name": "World Bank (2022) press release 70 percent of 10-year-olds in learning poverty",
+          "description": "Communiqué de presse de la Banque mondiale du 23 juin 2022 sur The State of Global Learning Poverty: 2022 Update de la Banque mondiale, de l'UNESCO, de l'UNICEF, du FCDO, de l'USAID et de la Bill & Melinda Gates Foundation. La pauvreté des apprentissages dans les pays à revenu faible et intermédiaire est passée de 57 pour cent avant la pandémie à environ 70 pour cent selon les estimations ; la génération actuelle d'élèves risque de perdre 21 000 milliards USD de revenus potentiels sur la durée de vie en valeur actuelle, soit l'équivalent de 17 pour cent du PIB mondial d'aujourd'hui, contre les 17 000 milliards USD estimés en 2021."
+        },
+        "es": {
+          "name": "World Bank (2022) press release 70 percent of 10-year-olds in learning poverty",
+          "description": "Comunicado de prensa del Banco Mundial del 23 de junio de 2022 sobre The State of Global Learning Poverty: 2022 Update del Banco Mundial, la UNESCO, UNICEF, la FCDO, USAID y la Bill & Melinda Gates Foundation. La pobreza de aprendizaje en los países de ingresos bajos y medianos aumentó del 57 por ciento antes de la pandemia a un 70 por ciento estimado; la generación actual de estudiantes corre el riesgo de perder 21 billones de USD en ingresos potenciales a lo largo de la vida en valor actual, el equivalente al 17 por ciento del PIB mundial de hoy, frente a los 17 billones de USD estimados en 2021."
+        },
+        "zh": {
+          "name": "World Bank (2022) press release 70 percent of 10-year-olds in learning poverty",
+          "description": "世界银行2022年6月23日的新闻稿，内容为世界银行、联合国教科文组织、联合国儿童基金会、FCDO、USAID和比尔及梅琳达·盖茨基金会发布的The State of Global Learning Poverty: 2022 Update。低收入和中等收入国家的学习贫困率从疫情前的57%上升到估计的70%；当前一代学生面临损失现值21万亿美元潜在终身收入的风险，相当于当今全球国内生产总值的17%，高于2021年估计的17万亿美元。"
+        },
+        "ar": {
+          "name": "World Bank (2022) press release 70 percent of 10-year-olds in learning poverty",
+          "description": "بيان صحفي للبنك الدولي بتاريخ 23 يونيو 2022 بشأن The State of Global Learning Poverty: 2022 Update الصادر عن البنك الدولي واليونسكو واليونيسف وFCDO وUSAID ومؤسسة بيل وميليندا غيتس. ارتفع فقر التعلم في البلدان المنخفضة والمتوسطة الدخل من 57 في المئة قبل الجائحة إلى ما يُقدَّر بـ70 في المئة؛ ويواجه الجيل الحالي من الطلاب خطر فقدان 21 تريليون دولار أمريكي من الدخل المحتمل على مدى العمر بالقيمة الحالية، أي ما يعادل 17 في المئة من الناتج المحلي الإجمالي العالمي اليوم، ارتفاعًا من 17 تريليون دولار أمريكي قُدّرت في عام 2021."
+        }
+      }
     },
     {
       "name": "World Bank (2018) Missed Opportunities: The High Cost of Not Educating Girls",
       "description": "World Bank (2018): Missed Opportunities: The High Cost of Not Educating Girls. Limited educational opportunities for girls and barriers to completing 12 years of education cost countries between USD 15 trillion and 30 trillion in lost lifetime productivity and earnings; globally 89 percent of girls complete primary education, but only 77 percent complete lower secondary education; women with secondary education earn almost twice as much as those with no education.",
-      "url": "https://www.worldbank.org/en/topic/education/publication/missed-opportunities-the-high-cost-of-not-educating-girls"
+      "url": "https://www.worldbank.org/en/topic/education/publication/missed-opportunities-the-high-cost-of-not-educating-girls",
+      "translations": {
+        "de": {
+          "name": "World Bank (2018) Missed Opportunities: The High Cost of Not Educating Girls",
+          "description": "World Bank (2018): Missed Opportunities: The High Cost of Not Educating Girls. Begrenzte Bildungschancen für Mädchen und Hindernisse beim Abschluss von 12 Bildungsjahren kosten die Länder zwischen 15 Billionen und 30 Billionen USD an verlorener Produktivität und verlorenem Einkommen über das ganze Leben; weltweit schließen 89 Prozent der Mädchen die Primarstufe ab, aber nur 77 Prozent die Sekundarstufe I; Frauen mit Sekundarbildung verdienen fast doppelt so viel wie Frauen ohne Bildung."
+        },
+        "it": {
+          "name": "World Bank (2018) Missed Opportunities: The High Cost of Not Educating Girls",
+          "description": "World Bank (2018): Missed Opportunities: The High Cost of Not Educating Girls. Le limitate opportunità di istruzione per le ragazze e gli ostacoli al completamento di 12 anni di istruzione costano ai paesi tra 15.000 miliardi e 30.000 miliardi di USD in produttività e guadagni persi nell'arco della vita; a livello mondiale l'89 percento delle ragazze completa l'istruzione primaria, ma solo il 77 percento completa l'istruzione secondaria inferiore; le donne con un'istruzione secondaria guadagnano quasi il doppio di quelle senza istruzione."
+        },
+        "fr": {
+          "name": "World Bank (2018) Missed Opportunities: The High Cost of Not Educating Girls",
+          "description": "World Bank (2018): Missed Opportunities: The High Cost of Not Educating Girls. Les possibilités d'éducation limitées pour les filles et les obstacles à l'achèvement de 12 années d'éducation coûtent aux pays entre 15 000 milliards et 30 000 milliards USD de productivité et de revenus perdus sur la durée de vie ; à l'échelle mondiale, 89 pour cent des filles achèvent l'enseignement primaire, mais seulement 77 pour cent achèvent le premier cycle de l'enseignement secondaire ; les femmes ayant suivi un enseignement secondaire gagnent presque deux fois plus que celles sans éducation."
+        },
+        "es": {
+          "name": "World Bank (2018) Missed Opportunities: The High Cost of Not Educating Girls",
+          "description": "World Bank (2018): Missed Opportunities: The High Cost of Not Educating Girls. Las limitadas oportunidades educativas para las niñas y los obstáculos para completar 12 años de educación cuestan a los países entre 15 billones y 30 billones de USD en productividad e ingresos perdidos a lo largo de la vida; a nivel mundial, el 89 por ciento de las niñas completa la educación primaria, pero solo el 77 por ciento completa la educación secundaria baja; las mujeres con educación secundaria ganan casi el doble que las que no tienen educación."
+        },
+        "zh": {
+          "name": "World Bank (2018) Missed Opportunities: The High Cost of Not Educating Girls",
+          "description": "World Bank (2018): Missed Opportunities: The High Cost of Not Educating Girls. 女孩受教育机会有限以及完成12年教育的障碍，使各国在终身生产力和收入方面损失15万亿至30万亿美元；全球89%的女孩完成小学教育，但只有77%完成初中教育；受过中等教育的女性的收入几乎是未受过教育者的两倍。"
+        },
+        "ar": {
+          "name": "World Bank (2018) Missed Opportunities: The High Cost of Not Educating Girls",
+          "description": "World Bank (2018): Missed Opportunities: The High Cost of Not Educating Girls. تكلّف الفرص التعليمية المحدودة للفتيات والعوائق أمام إتمام 12 عامًا من التعليم البلدانَ ما بين 15 تريليون و30 تريليون دولار أمريكي من الإنتاجية والدخل المفقودين على مدى العمر؛ وعلى الصعيد العالمي تُتم 89 في المئة من الفتيات التعليم الابتدائي، لكن 77 في المئة فقط يُتممن التعليم الثانوي الأدنى؛ وتكسب النساء الحاصلات على تعليم ثانوي ضعف ما تكسبه غير المتعلمات تقريبًا."
+        }
+      }
     },
     {
       "name": "Psacharopoulos & Patrinos (2018)",
       "description": "Psacharopoulos, G., Patrinos, H. A. (2018): Returns to investment in education: a decennial review of the global literature. Education Economics 26(5), 445-458. Based on 1120 estimates in 139 countries from 1950 to 2014 the private average global return to a year of schooling is 9 percent a year; the social returns to schooling remain high and women have higher average returns.",
-      "doi": "10.1080/09645292.2018.1484426"
+      "doi": "10.1080/09645292.2018.1484426",
+      "translations": {
+        "de": {
+          "name": "Psacharopoulos & Patrinos (2018)",
+          "description": "Psacharopoulos, G., Patrinos, H. A. (2018): Returns to investment in education: a decennial review of the global literature. Education Economics 26(5), 445-458. Auf der Grundlage von 1120 Schätzungen in 139 Ländern von 1950 bis 2014 beträgt die private durchschnittliche globale Rendite eines Schuljahres 9 Prozent pro Jahr; die sozialen Renditen der Schulbildung bleiben hoch und Frauen haben höhere durchschnittliche Renditen."
+        },
+        "it": {
+          "name": "Psacharopoulos & Patrinos (2018)",
+          "description": "Psacharopoulos, G., Patrinos, H. A. (2018): Returns to investment in education: a decennial review of the global literature. Education Economics 26(5), 445-458. Sulla base di 1120 stime in 139 paesi dal 1950 al 2014 il rendimento privato medio globale di un anno di scolarizzazione è del 9 percento all'anno; i rendimenti sociali della scolarizzazione restano elevati e le donne hanno rendimenti medi più alti."
+        },
+        "fr": {
+          "name": "Psacharopoulos & Patrinos (2018)",
+          "description": "Psacharopoulos, G., Patrinos, H. A. (2018): Returns to investment in education: a decennial review of the global literature. Education Economics 26(5), 445-458. Sur la base de 1120 estimations dans 139 pays de 1950 à 2014, le rendement privé moyen mondial d'une année de scolarité est de 9 pour cent par an ; les rendements sociaux de la scolarité restent élevés et les femmes ont des rendements moyens plus élevés."
+        },
+        "es": {
+          "name": "Psacharopoulos & Patrinos (2018)",
+          "description": "Psacharopoulos, G., Patrinos, H. A. (2018): Returns to investment in education: a decennial review of the global literature. Education Economics 26(5), 445-458. Con base en 1120 estimaciones en 139 países de 1950 a 2014, el rendimiento privado medio mundial de un año de escolaridad es del 9 por ciento anual; los rendimientos sociales de la escolaridad siguen siendo altos y las mujeres tienen rendimientos medios más altos."
+        },
+        "zh": {
+          "name": "Psacharopoulos & Patrinos (2018)",
+          "description": "Psacharopoulos, G., Patrinos, H. A. (2018): Returns to investment in education: a decennial review of the global literature. Education Economics 26(5), 445-458. 基于1950年至2014年139个国家的1120项估计，一年学校教育的全球平均私人回报为每年9%；学校教育的社会回报仍然很高，女性的平均回报更高。"
+        },
+        "ar": {
+          "name": "Psacharopoulos & Patrinos (2018)",
+          "description": "Psacharopoulos, G., Patrinos, H. A. (2018): Returns to investment in education: a decennial review of the global literature. Education Economics 26(5), 445-458. استنادًا إلى 1120 تقديرًا في 139 بلدًا من 1950 إلى 2014، يبلغ متوسط العائد الخاص العالمي لسنة من التعليم المدرسي 9 في المئة سنويًا؛ وتظل العوائد الاجتماعية للتعليم المدرسي مرتفعة، وتحقق النساء متوسط عوائد أعلى."
+        }
+      }
     },
     {
       "name": "Gust, Hanushek & Woessmann (2024)",
       "description": "Gust, S., Hanushek, E. A., Woessmann, L. (2024): Global universal basic skills: Current deficits and implications for world development. Journal of Development Economics 166, 103205. In 159 countries with 98 percent of the world population at least two thirds (67.1 percent) of the youth do not reach basic skills (PISA Level 1). The present value of the world GDP lost until 2100 by missing global universal basic skills is USD 732,127 billion, 543 percent of the current world GDP or 11.6 percent of the discounted future GDP, and the world GDP of 2100 would be 56.0 percent higher (Table 5); the loss in percent of the current GDP is 2844 percent in Sub-Saharan Africa, 2176 percent in South Asia, 195 percent in Europe and 179 percent in North America (Table 6, World Bank regions).",
-      "doi": "10.1016/j.jdeveco.2023.103205"
+      "doi": "10.1016/j.jdeveco.2023.103205",
+      "translations": {
+        "de": {
+          "name": "Gust, Hanushek & Woessmann (2024)",
+          "description": "Gust, S., Hanushek, E. A., Woessmann, L. (2024): Global universal basic skills: Current deficits and implications for world development. Journal of Development Economics 166, 103205. In 159 Ländern mit 98 Prozent der Weltbevölkerung erreichen mindestens zwei Drittel (67,1 Prozent) der Jugendlichen keine Grundkompetenzen (PISA-Stufe 1). Der Barwert des bis 2100 verlorenen Welt-BIP durch fehlende globale universelle Grundkompetenzen beträgt 732.127 Milliarden USD, 543 Prozent des aktuellen Welt-BIP oder 11,6 Prozent des diskontierten künftigen BIP, und das Welt-BIP im Jahr 2100 wäre um 56,0 Prozent höher (Tabelle 5); der Verlust in Prozent des aktuellen BIP beträgt 2844 Prozent in Subsahara-Afrika, 2176 Prozent in Südasien, 195 Prozent in Europa und 179 Prozent in Nordamerika (Tabelle 6, Regionen der Weltbank)."
+        },
+        "it": {
+          "name": "Gust, Hanushek & Woessmann (2024)",
+          "description": "Gust, S., Hanushek, E. A., Woessmann, L. (2024): Global universal basic skills: Current deficits and implications for world development. Journal of Development Economics 166, 103205. In 159 paesi con il 98 percento della popolazione mondiale almeno due terzi (67,1 percento) dei giovani non raggiungono le competenze di base (PISA livello 1). Il valore attuale del PIL mondiale perso fino al 2100 per la mancanza di competenze di base universali a livello globale è di 732.127 miliardi di USD, il 543 percento del PIL mondiale attuale o l'11,6 percento del PIL futuro scontato, e il PIL mondiale del 2100 sarebbe più alto del 56,0 percento (tabella 5); la perdita in percentuale del PIL attuale è del 2844 percento nell'Africa subsahariana, del 2176 percento nell'Asia meridionale, del 195 percento in Europa e del 179 percento nell'America del Nord (tabella 6, regioni della Banca Mondiale)."
+        },
+        "fr": {
+          "name": "Gust, Hanushek & Woessmann (2024)",
+          "description": "Gust, S., Hanushek, E. A., Woessmann, L. (2024): Global universal basic skills: Current deficits and implications for world development. Journal of Development Economics 166, 103205. Dans 159 pays représentant 98 pour cent de la population mondiale, au moins deux tiers (67,1 pour cent) des jeunes n'atteignent pas les compétences de base (niveau 1 de PISA). La valeur actuelle du PIB mondial perdu jusqu'en 2100 faute de compétences de base universelles à l'échelle mondiale est de 732 127 milliards USD, soit 543 pour cent du PIB mondial actuel ou 11,6 pour cent du PIB futur actualisé, et le PIB mondial de 2100 serait supérieur de 56,0 pour cent (tableau 5) ; la perte en pourcentage du PIB actuel est de 2844 pour cent en Afrique subsaharienne, 2176 pour cent en Asie du Sud, 195 pour cent en Europe et 179 pour cent en Amérique du Nord (tableau 6, régions de la Banque mondiale)."
+        },
+        "es": {
+          "name": "Gust, Hanushek & Woessmann (2024)",
+          "description": "Gust, S., Hanushek, E. A., Woessmann, L. (2024): Global universal basic skills: Current deficits and implications for world development. Journal of Development Economics 166, 103205. En 159 países con el 98 por ciento de la población mundial, al menos dos tercios (67,1 por ciento) de los jóvenes no alcanzan las competencias básicas (nivel 1 de PISA). El valor actual del PIB mundial perdido hasta 2100 por la falta de competencias básicas universales a nivel mundial es de 732 127 miles de millones de USD, el 543 por ciento del PIB mundial actual o el 11,6 por ciento del PIB futuro descontado, y el PIB mundial de 2100 sería un 56,0 por ciento más alto (tabla 5); la pérdida en porcentaje del PIB actual es del 2844 por ciento en África subsahariana, del 2176 por ciento en Asia meridional, del 195 por ciento en Europa y del 179 por ciento en América del Norte (tabla 6, regiones del Banco Mundial)."
+        },
+        "zh": {
+          "name": "Gust, Hanushek & Woessmann (2024)",
+          "description": "Gust, S., Hanushek, E. A., Woessmann, L. (2024): Global universal basic skills: Current deficits and implications for world development. Journal of Development Economics 166, 103205. 在拥有世界人口98%的159个国家中，至少三分之二（67.1%）的青年未达到基本技能（PISA 1级）。由于全球未普及基本技能，到2100年损失的世界国内生产总值的现值为732,127十亿美元，相当于当前世界国内生产总值的543%或贴现后未来国内生产总值的11.6%，而2100年的世界国内生产总值将高出56.0%（表5）；损失占当前国内生产总值的百分比在撒哈拉以南非洲为2844%，在南亚为2176%，在欧洲为195%，在北美洲为179%（表6，世界银行地区）。"
+        },
+        "ar": {
+          "name": "Gust, Hanushek & Woessmann (2024)",
+          "description": "Gust, S., Hanushek, E. A., Woessmann, L. (2024): Global universal basic skills: Current deficits and implications for world development. Journal of Development Economics 166, 103205. في 159 بلدًا يضم 98 في المئة من سكان العالم، لا يبلغ ما لا يقل عن ثلثي الشباب (67.1 في المئة) المهارات الأساسية (المستوى 1 في PISA). وتبلغ القيمة الحالية للناتج المحلي الإجمالي العالمي المفقود حتى عام 2100 بسبب غياب المهارات الأساسية الشاملة عالميًا 732,127 مليار دولار أمريكي، أي 543 في المئة من الناتج المحلي الإجمالي العالمي الحالي أو 11.6 في المئة من الناتج المحلي الإجمالي المستقبلي المخصوم، وسيكون الناتج المحلي الإجمالي العالمي في عام 2100 أعلى بنسبة 56.0 في المئة (الجدول 5)؛ وتبلغ الخسارة كنسبة مئوية من الناتج المحلي الإجمالي الحالي 2844 في المئة في أفريقيا جنوب الصحراء الكبرى، و2176 في المئة في جنوب آسيا، و195 في المئة في أوروبا، و179 في المئة في أمريكا الشمالية (الجدول 6، مناطق البنك الدولي)."
+        }
+      }
     },
     {
       "name": "Lochner & Moretti (2004)",
       "description": "Lochner, L., Moretti, E. (2004): The Effect of Education on Crime: Evidence from Prison Inmates, Arrests, and Self-Reports. American Economic Review 94(1), 155-189. Schooling significantly reduces the probability of incarceration and arrest; the social savings from the crime reduction of a high school graduation of a man are 14 to 26 percent of the private return. A one percentage point higher high school graduation rate of the men in the United States would have avoided nearly 100,000 crimes in 1990, including nearly 400 murders, and saved as much as USD 1.4 billion, or USD 782 million with the estimates for violent and property crime (figures from the working paper version CCPR-010-03 of August 2002).",
-      "doi": "10.1257/000282804322970751"
+      "doi": "10.1257/000282804322970751",
+      "translations": {
+        "de": {
+          "name": "Lochner & Moretti (2004)",
+          "description": "Lochner, L., Moretti, E. (2004): The Effect of Education on Crime: Evidence from Prison Inmates, Arrests, and Self-Reports. American Economic Review 94(1), 155-189. Schulbildung senkt die Wahrscheinlichkeit von Inhaftierung und Festnahme deutlich; die gesellschaftlichen Einsparungen durch den Kriminalitätsrückgang dank des High-School-Abschlusses eines Mannes betragen 14 bis 26 Prozent der privaten Rendite. Eine um einen Prozentpunkt höhere High-School-Abschlussquote der Männer in den Vereinigten Staaten hätte 1990 fast 100.000 Straftaten vermieden, darunter fast 400 Morde, und bis zu 1,4 Milliarden USD eingespart, oder 782 Millionen USD mit den Schätzungen für Gewalt- und Eigentumskriminalität (Zahlen aus der Working-Paper-Version CCPR-010-03 vom August 2002)."
+        },
+        "it": {
+          "name": "Lochner & Moretti (2004)",
+          "description": "Lochner, L., Moretti, E. (2004): The Effect of Education on Crime: Evidence from Prison Inmates, Arrests, and Self-Reports. American Economic Review 94(1), 155-189. La scolarizzazione riduce in modo significativo la probabilità di incarcerazione e di arresto; i risparmi sociali derivanti dalla riduzione della criminalità grazie al diploma di scuola superiore di un uomo sono pari al 14-26 percento del rendimento privato. Un tasso di diploma di scuola superiore degli uomini negli Stati Uniti più alto di un punto percentuale avrebbe evitato quasi 100.000 reati nel 1990, tra cui quasi 400 omicidi, e fatto risparmiare fino a 1,4 miliardi di USD, ovvero 782 milioni di USD con le stime per i reati violenti e contro il patrimonio (dati della versione working paper CCPR-010-03 dell'agosto 2002)."
+        },
+        "fr": {
+          "name": "Lochner & Moretti (2004)",
+          "description": "Lochner, L., Moretti, E. (2004): The Effect of Education on Crime: Evidence from Prison Inmates, Arrests, and Self-Reports. American Economic Review 94(1), 155-189. La scolarité réduit significativement la probabilité d'incarcération et d'arrestation ; les économies sociales liées à la baisse de la criminalité grâce à l'obtention du diplôme de fin d'études secondaires d'un homme représentent 14 à 26 pour cent du rendement privé. Un taux d'obtention du diplôme de fin d'études secondaires des hommes aux États-Unis supérieur d'un point de pourcentage aurait évité près de 100 000 crimes et délits en 1990, dont près de 400 meurtres, et permis d'économiser jusqu'à 1,4 milliard USD, ou 782 millions USD avec les estimations pour les crimes violents et les atteintes aux biens (chiffres de la version document de travail CCPR-010-03 d'août 2002)."
+        },
+        "es": {
+          "name": "Lochner & Moretti (2004)",
+          "description": "Lochner, L., Moretti, E. (2004): The Effect of Education on Crime: Evidence from Prison Inmates, Arrests, and Self-Reports. American Economic Review 94(1), 155-189. La escolaridad reduce significativamente la probabilidad de encarcelamiento y de detención; el ahorro social derivado de la reducción de la delincuencia gracias a la graduación de la escuela secundaria de un hombre equivale al 14 a 26 por ciento del rendimiento privado. Una tasa de graduación de la escuela secundaria de los hombres en Estados Unidos un punto porcentual más alta habría evitado casi 100 000 delitos en 1990, incluidos casi 400 asesinatos, y ahorrado hasta 1,4 mil millones de USD, o 782 millones de USD con las estimaciones para delitos violentos y contra la propiedad (cifras de la versión de documento de trabajo CCPR-010-03 de agosto de 2002)."
+        },
+        "zh": {
+          "name": "Lochner & Moretti (2004)",
+          "description": "Lochner, L., Moretti, E. (2004): The Effect of Education on Crime: Evidence from Prison Inmates, Arrests, and Self-Reports. American Economic Review 94(1), 155-189. 学校教育显著降低了被监禁和被逮捕的概率；一名男性高中毕业所带来的犯罪减少的社会节约相当于私人回报的14%至26%。若1990年美国男性的高中毕业率提高一个百分点，将避免近100,000起犯罪，其中包括近400起谋杀，并节省多达14亿美元，若采用暴力犯罪和财产犯罪的估计值则为7.82亿美元（数据来自2002年8月的工作论文版本CCPR-010-03）。"
+        },
+        "ar": {
+          "name": "Lochner & Moretti (2004)",
+          "description": "Lochner, L., Moretti, E. (2004): The Effect of Education on Crime: Evidence from Prison Inmates, Arrests, and Self-Reports. American Economic Review 94(1), 155-189. يقلل التعليم المدرسي احتمال السجن والاعتقال تقليلًا كبيرًا؛ وتبلغ الوفورات الاجتماعية الناتجة عن انخفاض الجريمة بفضل تخرج رجل من المدرسة الثانوية ما بين 14 و26 في المئة من العائد الخاص. ولو كان معدل تخرج الرجال من المدرسة الثانوية في الولايات المتحدة أعلى بنقطة مئوية واحدة لتجنّب ما يقرب من 100,000 جريمة في عام 1990، منها ما يقرب من 400 جريمة قتل، ولوفّر ما يصل إلى 1.4 مليار دولار أمريكي، أو 782 مليون دولار أمريكي وفق تقديرات جرائم العنف وجرائم الممتلكات (أرقام من نسخة ورقة العمل CCPR-010-03 الصادرة في أغسطس 2002)."
+        }
+      }
     },
     {
       "name": "Balaj et al. (2024)",
       "description": "Balaj, M., Henson, C. A., Aronsson, A., Aravkin, A. et al., IHME-CHAIN Collaborators (2024): Effects of education on adult mortality: a global systematic review and meta-analysis. The Lancet Public Health 9(3), e155-e165. Each additional year of education reduces the all-cause adult mortality risk by 1.9 percent (95 percent uncertainty interval 1.8 to 2.0), by 2.9 percent for adults aged 18 to 49 and by 0.8 percent for adults older than 70; 12 years of education reduce the risk by 24.5 percent (23.0 to 26.1) and 18 years by 34.3 percent compared to no schooling.",
-      "doi": "10.1016/S2468-2667(23)00306-7"
+      "doi": "10.1016/S2468-2667(23)00306-7",
+      "translations": {
+        "de": {
+          "name": "Balaj et al. (2024)",
+          "description": "Balaj, M., Henson, C. A., Aronsson, A., Aravkin, A. et al., IHME-CHAIN Collaborators (2024): Effects of education on adult mortality: a global systematic review and meta-analysis. The Lancet Public Health 9(3), e155-e165. Jedes zusätzliche Bildungsjahr senkt das Gesamtsterberisiko Erwachsener um 1,9 Prozent (95-Prozent-Unsicherheitsintervall 1,8 bis 2,0), um 2,9 Prozent bei Erwachsenen im Alter von 18 bis 49 Jahren und um 0,8 Prozent bei Erwachsenen über 70; 12 Bildungsjahre senken das Risiko um 24,5 Prozent (23,0 bis 26,1) und 18 Jahre um 34,3 Prozent im Vergleich zu keiner Schulbildung."
+        },
+        "it": {
+          "name": "Balaj et al. (2024)",
+          "description": "Balaj, M., Henson, C. A., Aronsson, A., Aravkin, A. et al., IHME-CHAIN Collaborators (2024): Effects of education on adult mortality: a global systematic review and meta-analysis. The Lancet Public Health 9(3), e155-e165. Ogni anno aggiuntivo di istruzione riduce il rischio di mortalità per tutte le cause degli adulti dell'1,9 percento (intervallo di incertezza al 95 percento da 1,8 a 2,0), del 2,9 percento per gli adulti di età compresa tra 18 e 49 anni e dello 0,8 percento per gli adulti di età superiore ai 70 anni; 12 anni di istruzione riducono il rischio del 24,5 percento (da 23,0 a 26,1) e 18 anni del 34,3 percento rispetto a nessuna scolarizzazione."
+        },
+        "fr": {
+          "name": "Balaj et al. (2024)",
+          "description": "Balaj, M., Henson, C. A., Aronsson, A., Aravkin, A. et al., IHME-CHAIN Collaborators (2024): Effects of education on adult mortality: a global systematic review and meta-analysis. The Lancet Public Health 9(3), e155-e165. Chaque année d'éducation supplémentaire réduit le risque de mortalité toutes causes confondues des adultes de 1,9 pour cent (intervalle d'incertitude à 95 pour cent de 1,8 à 2,0), de 2,9 pour cent pour les adultes âgés de 18 à 49 ans et de 0,8 pour cent pour les adultes de plus de 70 ans ; 12 années d'éducation réduisent le risque de 24,5 pour cent (23,0 à 26,1) et 18 années de 34,3 pour cent par rapport à l'absence de scolarité."
+        },
+        "es": {
+          "name": "Balaj et al. (2024)",
+          "description": "Balaj, M., Henson, C. A., Aronsson, A., Aravkin, A. et al., IHME-CHAIN Collaborators (2024): Effects of education on adult mortality: a global systematic review and meta-analysis. The Lancet Public Health 9(3), e155-e165. Cada año adicional de educación reduce el riesgo de mortalidad por todas las causas de los adultos en un 1,9 por ciento (intervalo de incertidumbre del 95 por ciento de 1,8 a 2,0), en un 2,9 por ciento para los adultos de 18 a 49 años y en un 0,8 por ciento para los adultos mayores de 70 años; 12 años de educación reducen el riesgo en un 24,5 por ciento (23,0 a 26,1) y 18 años en un 34,3 por ciento en comparación con ninguna escolaridad."
+        },
+        "zh": {
+          "name": "Balaj et al. (2024)",
+          "description": "Balaj, M., Henson, C. A., Aronsson, A., Aravkin, A. et al., IHME-CHAIN Collaborators (2024): Effects of education on adult mortality: a global systematic review and meta-analysis. The Lancet Public Health 9(3), e155-e165. 每多受一年教育，成年人全因死亡风险降低1.9%（95%不确定区间为1.8至2.0），18至49岁成年人降低2.9%，70岁以上成年人降低0.8%；与未受过学校教育相比，12年教育使风险降低24.5%（23.0至26.1），18年教育降低34.3%。"
+        },
+        "ar": {
+          "name": "Balaj et al. (2024)",
+          "description": "Balaj, M., Henson, C. A., Aronsson, A., Aravkin, A. et al., IHME-CHAIN Collaborators (2024): Effects of education on adult mortality: a global systematic review and meta-analysis. The Lancet Public Health 9(3), e155-e165. كل سنة إضافية من التعليم تخفض خطر الوفاة لأي سبب لدى البالغين بنسبة 1.9 في المئة (فترة عدم اليقين 95 في المئة: 1.8 إلى 2.0)، وبنسبة 2.9 في المئة للبالغين الذين تتراوح أعمارهم بين 18 و49 عامًا، وبنسبة 0.8 في المئة للبالغين الذين تزيد أعمارهم على 70 عامًا؛ و12 عامًا من التعليم تخفض الخطر بنسبة 24.5 في المئة (23.0 إلى 26.1) و18 عامًا بنسبة 34.3 في المئة مقارنة بعدم التعليم المدرسي."
+        }
+      }
     },
     {
       "name": "Balaj et al. (2021)",
       "description": "Balaj, M., York, H. W., Sripada, K., Besnier, E. et al. (2021): Parental education and inequalities in child mortality: a global systematic review and meta-analysis. The Lancet 398(10300), 608-620. The under-5 mortality is 31.0 percent (95 percent CI 29.0 to 32.6) lower for children of mothers with 12 years of education and 17.3 percent (15.0 to 18.8) lower for children of fathers with 12 years of education compared to parents with no education; each additional year of schooling reduces the under-5 mortality by 3.04 percent (2.82 to 3.23) for the education of the mother and by 1.57 percent (1.35 to 1.72) for the education of the father.",
-      "doi": "10.1016/S0140-6736(21)00534-1"
+      "doi": "10.1016/S0140-6736(21)00534-1",
+      "translations": {
+        "de": {
+          "name": "Balaj et al. (2021)",
+          "description": "Balaj, M., York, H. W., Sripada, K., Besnier, E. et al. (2021): Parental education and inequalities in child mortality: a global systematic review and meta-analysis. The Lancet 398(10300), 608-620. Die Sterblichkeit unter 5 Jahren ist bei Kindern von Müttern mit 12 Bildungsjahren um 31,0 Prozent (95-Prozent-KI 29,0 bis 32,6) und bei Kindern von Vätern mit 12 Bildungsjahren um 17,3 Prozent (15,0 bis 18,8) niedriger als bei Eltern ohne Bildung; jedes zusätzliche Schuljahr senkt die Sterblichkeit unter 5 Jahren um 3,04 Prozent (2,82 bis 3,23) bei der Bildung der Mutter und um 1,57 Prozent (1,35 bis 1,72) bei der Bildung des Vaters."
+        },
+        "it": {
+          "name": "Balaj et al. (2021)",
+          "description": "Balaj, M., York, H. W., Sripada, K., Besnier, E. et al. (2021): Parental education and inequalities in child mortality: a global systematic review and meta-analysis. The Lancet 398(10300), 608-620. La mortalità sotto i 5 anni è inferiore del 31,0 percento (IC al 95 percento da 29,0 a 32,6) per i figli di madri con 12 anni di istruzione e del 17,3 percento (da 15,0 a 18,8) per i figli di padri con 12 anni di istruzione rispetto a genitori senza istruzione; ogni anno aggiuntivo di scolarizzazione riduce la mortalità sotto i 5 anni del 3,04 percento (da 2,82 a 3,23) per l'istruzione della madre e dell'1,57 percento (da 1,35 a 1,72) per l'istruzione del padre."
+        },
+        "fr": {
+          "name": "Balaj et al. (2021)",
+          "description": "Balaj, M., York, H. W., Sripada, K., Besnier, E. et al. (2021): Parental education and inequalities in child mortality: a global systematic review and meta-analysis. The Lancet 398(10300), 608-620. La mortalité des moins de 5 ans est inférieure de 31,0 pour cent (IC à 95 pour cent 29,0 à 32,6) chez les enfants de mères ayant 12 années d'éducation et de 17,3 pour cent (15,0 à 18,8) chez les enfants de pères ayant 12 années d'éducation par rapport aux parents sans éducation ; chaque année de scolarité supplémentaire réduit la mortalité des moins de 5 ans de 3,04 pour cent (2,82 à 3,23) pour l'éducation de la mère et de 1,57 pour cent (1,35 à 1,72) pour l'éducation du père."
+        },
+        "es": {
+          "name": "Balaj et al. (2021)",
+          "description": "Balaj, M., York, H. W., Sripada, K., Besnier, E. et al. (2021): Parental education and inequalities in child mortality: a global systematic review and meta-analysis. The Lancet 398(10300), 608-620. La mortalidad de menores de 5 años es un 31,0 por ciento (IC del 95 por ciento 29,0 a 32,6) menor en los hijos de madres con 12 años de educación y un 17,3 por ciento (15,0 a 18,8) menor en los hijos de padres con 12 años de educación en comparación con progenitores sin educación; cada año adicional de escolaridad reduce la mortalidad de menores de 5 años en un 3,04 por ciento (2,82 a 3,23) por la educación de la madre y en un 1,57 por ciento (1,35 a 1,72) por la educación del padre."
+        },
+        "zh": {
+          "name": "Balaj et al. (2021)",
+          "description": "Balaj, M., York, H. W., Sripada, K., Besnier, E. et al. (2021): Parental education and inequalities in child mortality: a global systematic review and meta-analysis. The Lancet 398(10300), 608-620. 与未受教育的父母相比，母亲受过12年教育的子女5岁以下死亡率低31.0%（95% CI 29.0至32.6），父亲受过12年教育的子女低17.3%（15.0至18.8）；母亲每多受一年学校教育，5岁以下死亡率降低3.04%（2.82至3.23），父亲每多受一年学校教育则降低1.57%（1.35至1.72）。"
+        },
+        "ar": {
+          "name": "Balaj et al. (2021)",
+          "description": "Balaj, M., York, H. W., Sripada, K., Besnier, E. et al. (2021): Parental education and inequalities in child mortality: a global systematic review and meta-analysis. The Lancet 398(10300), 608-620. تنخفض وفيات الأطفال دون سن 5 سنوات بنسبة 31.0 في المئة (فترة الثقة 95 في المئة: 29.0 إلى 32.6) لأطفال الأمهات الحاصلات على 12 عامًا من التعليم، وبنسبة 17.3 في المئة (15.0 إلى 18.8) لأطفال الآباء الحاصلين على 12 عامًا من التعليم مقارنة بالوالدين غير المتعلمين؛ وكل سنة إضافية من التعليم المدرسي تخفض وفيات الأطفال دون سن 5 سنوات بنسبة 3.04 في المئة (2.82 إلى 3.23) بالنسبة لتعليم الأم وبنسبة 1.57 في المئة (1.35 إلى 1.72) بالنسبة لتعليم الأب."
+        }
+      }
     },
     {
       "name": "Eurostat tps00066 Unemployment rates by educational attainment level",
       "description": "Eurostat: Unemployment rates (persons aged 25-64) by educational attainment level, dataset tps00066. In 2023 the unemployment rate in the European Union was 10.9 percent for less than primary, primary and lower secondary education (ISCED 0-2), 4.8 percent for upper secondary and post-secondary non-tertiary education and 3.5 percent for tertiary education; for ISCED 0-2 it was 5.9 percent in Germany and 7.6 percent in Switzerland.",
-      "doi": "10.2908/TPS00066"
+      "doi": "10.2908/TPS00066",
+      "translations": {
+        "de": {
+          "name": "Eurostat tps00066 Unemployment rates by educational attainment level",
+          "description": "Eurostat: Unemployment rates (persons aged 25-64) by educational attainment level, Datensatz tps00066. Im Jahr 2023 betrug die Arbeitslosenquote in der Europäischen Union 10,9 Prozent für weniger als Primarstufe, Primarstufe und Sekundarstufe I (ISCED 0-2), 4,8 Prozent für Sekundarstufe II und postsekundäre nicht-tertiäre Bildung und 3,5 Prozent für Tertiärbildung; für ISCED 0-2 lag sie bei 5,9 Prozent in Deutschland und 7,6 Prozent in der Schweiz."
+        },
+        "it": {
+          "name": "Eurostat tps00066 Unemployment rates by educational attainment level",
+          "description": "Eurostat: Unemployment rates (persons aged 25-64) by educational attainment level, dataset tps00066. Nel 2023 il tasso di disoccupazione nell'Unione europea era del 10,9 percento per meno dell'istruzione primaria, istruzione primaria e secondaria inferiore (ISCED 0-2), del 4,8 percento per l'istruzione secondaria superiore e post-secondaria non terziaria e del 3,5 percento per l'istruzione terziaria; per ISCED 0-2 era del 5,9 percento in Germania e del 7,6 percento in Svizzera."
+        },
+        "fr": {
+          "name": "Eurostat tps00066 Unemployment rates by educational attainment level",
+          "description": "Eurostat: Unemployment rates (persons aged 25-64) by educational attainment level, jeu de données tps00066. En 2023, le taux de chômage dans l'Union européenne était de 10,9 pour cent pour les niveaux inférieurs au primaire, le primaire et le premier cycle de l'enseignement secondaire (CITE 0-2), de 4,8 pour cent pour le deuxième cycle de l'enseignement secondaire et l'enseignement post-secondaire non supérieur et de 3,5 pour cent pour l'enseignement supérieur ; pour la CITE 0-2, il était de 5,9 pour cent en Allemagne et de 7,6 pour cent en Suisse."
+        },
+        "es": {
+          "name": "Eurostat tps00066 Unemployment rates by educational attainment level",
+          "description": "Eurostat: Unemployment rates (persons aged 25-64) by educational attainment level, conjunto de datos tps00066. En 2023 la tasa de desempleo en la Unión Europea era del 10,9 por ciento para menos que primaria, educación primaria y secundaria baja (CINE 0-2), del 4,8 por ciento para la educación secundaria alta y postsecundaria no terciaria y del 3,5 por ciento para la educación terciaria; para CINE 0-2 era del 5,9 por ciento en Alemania y del 7,6 por ciento en Suiza."
+        },
+        "zh": {
+          "name": "Eurostat tps00066 Unemployment rates by educational attainment level",
+          "description": "Eurostat: Unemployment rates (persons aged 25-64) by educational attainment level，数据集tps00066。2023年，欧盟未完成小学教育、小学教育和初中教育（ISCED 0-2）人群的失业率为10.9%，高中教育和非高等中学后教育人群为4.8%，高等教育人群为3.5%；ISCED 0-2人群的失业率在德国为5.9%，在瑞士为7.6%。"
+        },
+        "ar": {
+          "name": "Eurostat tps00066 Unemployment rates by educational attainment level",
+          "description": "Eurostat: Unemployment rates (persons aged 25-64) by educational attainment level، مجموعة البيانات tps00066. في عام 2023 بلغ معدل البطالة في الاتحاد الأوروبي 10.9 في المئة لمن هم دون التعليم الابتدائي وللتعليم الابتدائي والتعليم الثانوي الأدنى (ISCED 0-2)، و4.8 في المئة للتعليم الثانوي الأعلى والتعليم ما بعد الثانوي غير العالي، و3.5 في المئة للتعليم العالي؛ وبالنسبة لـISCED 0-2 بلغ 5.9 في المئة في ألمانيا و7.6 في المئة في سويسرا."
+        }
+      }
     },
     {
       "name": "UNESCO UIS GEM (2025) SDG 4 Scorecard",
       "description": "UNESCO Institute for Statistics and Global Education Monitoring Report (2025): SDG 4 Scorecard progress report on national benchmarks. The global out-of-school population is estimated at 272 million in 2023, 21 million higher than previously thought, mainly because of new population estimates of the United Nations.",
-      "url": "https://www.uis.unesco.org/en/publication/sdg-4-scorecard-countries-track-education-targets"
+      "url": "https://www.uis.unesco.org/en/publication/sdg-4-scorecard-countries-track-education-targets",
+      "translations": {
+        "de": {
+          "name": "UNESCO UIS GEM (2025) SDG 4 Scorecard",
+          "description": "UNESCO Institute for Statistics and Global Education Monitoring Report (2025): SDG 4 Scorecard progress report on national benchmarks. Die weltweite Bevölkerung ohne Schulbesuch wird für 2023 auf 272 Millionen geschätzt, 21 Millionen mehr als bisher angenommen, hauptsächlich wegen neuer Bevölkerungsschätzungen der Vereinten Nationen."
+        },
+        "it": {
+          "name": "UNESCO UIS GEM (2025) SDG 4 Scorecard",
+          "description": "UNESCO Institute for Statistics and Global Education Monitoring Report (2025): SDG 4 Scorecard progress report on national benchmarks. La popolazione mondiale non scolarizzata è stimata in 272 milioni nel 2023, 21 milioni in più di quanto si ritenesse in precedenza, principalmente a causa delle nuove stime demografiche delle Nazioni Unite."
+        },
+        "fr": {
+          "name": "UNESCO UIS GEM (2025) SDG 4 Scorecard",
+          "description": "UNESCO Institute for Statistics and Global Education Monitoring Report (2025): SDG 4 Scorecard progress report on national benchmarks. La population mondiale non scolarisée est estimée à 272 millions en 2023, soit 21 millions de plus que ce que l'on pensait auparavant, principalement en raison des nouvelles estimations démographiques des Nations unies."
+        },
+        "es": {
+          "name": "UNESCO UIS GEM (2025) SDG 4 Scorecard",
+          "description": "UNESCO Institute for Statistics and Global Education Monitoring Report (2025): SDG 4 Scorecard progress report on national benchmarks. La población mundial no escolarizada se estima en 272 millones en 2023, 21 millones más de lo que se pensaba anteriormente, principalmente debido a las nuevas estimaciones de población de las Naciones Unidas."
+        },
+        "zh": {
+          "name": "UNESCO UIS GEM (2025) SDG 4 Scorecard",
+          "description": "UNESCO Institute for Statistics and Global Education Monitoring Report (2025): SDG 4 Scorecard progress report on national benchmarks. 2023年全球失学人口估计为2.72亿，比此前认为的多2,100万，主要原因是联合国新的人口估计。"
+        },
+        "ar": {
+          "name": "UNESCO UIS GEM (2025) SDG 4 Scorecard",
+          "description": "UNESCO Institute for Statistics and Global Education Monitoring Report (2025): SDG 4 Scorecard progress report on national benchmarks. يُقدَّر عدد السكان خارج المدرسة على مستوى العالم بـ272 مليونًا في عام 2023، أي أكثر بـ21 مليونًا مما كان يُعتقد سابقًا، ويرجع ذلك أساسًا إلى التقديرات السكانية الجديدة للأمم المتحدة."
+        }
+      }
     }
   ],
   "values": [

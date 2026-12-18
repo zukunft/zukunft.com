@@ -95,51 +95,1158 @@
     {"from": "CHF", "verb": "per", "to": "JPY", "type": "measure_unit", "description": "the unit of the exchange rate: CHF per unit of JPY"},
     {"from": "CHF", "verb": "per", "to": "DKK", "type": "measure_unit", "description": "the unit of the exchange rate: CHF per unit of DKK"},
     {"from": "CHF", "verb": "per", "to": "SEK", "type": "measure_unit", "description": "the unit of the exchange rate: CHF per unit of SEK"},
-    {"name": "asset class", "from": "class", "verb": "of", "to": "asset", "description": "a group of investments with the same kind of risk and return that a bank lists together e.g. equities or bonds"},
-    {"name": "instrument name", "from": "name", "verb": "of", "to": "instrument"},
-    {"name": "price currency", "from": "currency", "verb": "of", "to": "price", "description": "the currency in which the price of an instrument is quoted"},
-    {"name": "market value", "from": "value", "verb": "kind of", "to": "market", "description": "the value of a position at the price of the market, converted to the reference currency"},
-    {"name": "reference currency", "from": "currency", "verb": "kind of", "to": "reference", "description": "the currency in which a bank statement shows the value of every position"},
-    {"name": "alternative investment", "from": "investment", "verb": "kind of", "to": "alternative", "description": "an investment that is no stock, bond or cash e.g. a hedge fund, which a bank lists with its units and a price per unit"},
-    {"name": "alternative investment stock", "description": "an alternative investment is held like a stock: its units are its shares and its price per unit is its stock price", "from": "alternative investment", "verb": "is a", "to": "stock"},
-    {"name": "bank position", "from": "position", "verb": "of", "to": "bank", "description": "a holding of a client as a bank lists it in a statement"},
-    {"name": "bank position csv", "description": "the csv of a bank statement of the positions, with some lines about the portfolio, the header row and one row per position", "from": "csv", "verb": "of", "to": "bank position"},
-    {"name": "bank position csv header start", "description": "Asset Class", "from": "bank position csv", "verb": "has a", "to": "csv header start"},
-    {"name": "bank position csv columns", "from": "bank position csv", "verb": "has a", "to": "csv column"},
-    {"name": "bank position csv asset class", "description": "Asset Class", "from": "bank position csv columns", "verb": "has a", "to": "asset class"},
-    {"name": "bank position csv instrument name", "description": "Instrument Name", "from": "bank position csv columns", "verb": "has a", "to": "instrument name"},
-    {"name": "bank position csv instrument", "description": "Instrument", "from": "bank position csv columns", "verb": "has a", "to": "instrument"},
-    {"name": "bank position csv quantity", "description": "Quantity", "from": "bank position csv columns", "verb": "has a", "to": "quantity"},
-    {"name": "bank position csv currency", "description": "Currency", "from": "bank position csv columns", "verb": "has a", "to": "currency"},
-    {"name": "bank position csv price", "description": "Price", "from": "bank position csv columns", "verb": "has a", "to": "price"},
-    {"name": "bank position csv price currency", "description": "Price Curr", "from": "bank position csv columns", "verb": "has a", "to": "price currency"},
-    {"name": "bank position csv exchange rate", "description": "Exchange Rate", "from": "bank position csv columns", "verb": "has a", "to": "exchange rate"},
-    {"name": "bank position csv market value", "description": "Market Value", "from": "bank position csv columns", "verb": "has a", "to": "market value"},
-    {"name": "bank position csv reference currency", "description": "Ref. Curr", "from": "bank position csv columns", "verb": "has a", "to": "reference currency"},
-    {"name": "bank position csv instrument required", "from": "bank position csv instrument", "verb": "has a", "to": "csv required"},
-    {"name": "bank position csv quantity required", "from": "bank position csv quantity", "verb": "has a", "to": "csv required"},
-    {"name": "bank position csv currency required", "from": "bank position csv currency", "verb": "has a", "to": "csv required"},
-    {"name": "bank position csv price required", "from": "bank position csv price", "verb": "has a", "to": "csv required"},
-    {"name": "bank position csv exchange rate required", "from": "bank position csv exchange rate", "verb": "has a", "to": "csv required"},
-    {"name": "bank position csv market value required", "from": "bank position csv market value", "verb": "has a", "to": "csv required"},
-    {"name": "bank position csv reference currency required", "from": "bank position csv reference currency", "verb": "has a", "to": "csv required"},
-    {"name": "bank position csv quantity number", "from": "bank position csv quantity", "verb": "has a", "to": "csv number"},
-    {"name": "bank position csv price number", "from": "bank position csv price", "verb": "has a", "to": "csv number"},
-    {"name": "bank position csv exchange rate number", "from": "bank position csv exchange rate", "verb": "has a", "to": "csv number"},
-    {"name": "bank position csv market value number", "from": "bank position csv market value", "verb": "has a", "to": "csv number"},
-    {"name": "bank position csv exchange rate positive", "from": "bank position csv exchange rate", "verb": "has a", "to": "csv positive"},
-    {"name": "bank position csv price currency fallback", "description": "Currency", "from": "bank position csv price currency", "verb": "has a", "to": "csv fallback"},
-    {"name": "bank position csv instrument row name", "from": "bank position csv instrument", "verb": "has a", "to": "csv row name"},
-    {"name": "bank position csv instrument name row description", "from": "bank position csv instrument name", "verb": "has a", "to": "csv row description"},
-    {"name": "bank position csv asset class kind", "from": "bank position csv asset class", "verb": "has a", "to": "csv kind"},
-    {"name": "bank position csv equities", "description": "Equities and similar positions", "from": "bank position csv asset class kind", "verb": "has a", "to": "stock"},
-    {"name": "bank position csv alternative investments", "description": "Alternative investments", "from": "bank position csv asset class kind", "verb": "has a", "to": "alternative investment"},
-    {"name": "bank position csv bonds", "description": "Bonds and similar positions", "from": "bank position csv asset class kind", "verb": "has a", "to": "bond (finance)"},
-    {"name": "bank position csv cash", "description": "Cash and short-term investments", "from": "bank position csv asset class kind", "verb": "has a", "to": "cash"},
-    {"name": "bank position csv instrument hint", "description": "{Instrument Name}", "from": "bank position csv instrument", "verb": "has a", "to": "calculator hint"},
-    {"name": "bank position csv instrument hint name", "description": "{Instrument} hint", "from": "bank position csv instrument hint", "verb": "has a", "to": "csv name"},
-    {"name": "bank position csv portfolio part", "from": "bank position csv instrument", "verb": "is part of", "to": "csv context"},
-    {"name": "bank position csv currency pair", "description": "the unit of the exchange rate: {Ref. Curr} per unit of {Price Curr}", "type": "measure_unit", "from": "bank position csv reference currency", "verb": "per", "to": "bank position csv price currency"}
+    {"name": "asset class", "from": "class", "verb": "of", "to": "asset", "description": "a group of investments with the same kind of risk and return that a bank lists together e.g. equities or bonds",
+      "translations": {
+        "de": {
+          "name": "asset class",
+          "description": "eine Gruppe von Anlagen mit derselben Art von Risiko und Rendite, die eine Bank zusammen aufführt, z. B. Aktien oder Anleihen"
+        },
+        "it": {
+          "name": "asset class",
+          "description": "un gruppo di investimenti con lo stesso tipo di rischio e di rendimento che una banca elenca insieme, ad es. azioni od obbligazioni"
+        },
+        "fr": {
+          "name": "asset class",
+          "description": "un groupe de placements présentant le même type de risque et de rendement qu'une banque présente ensemble, p. ex. les actions ou les obligations"
+        },
+        "es": {
+          "name": "asset class",
+          "description": "un grupo de inversiones con el mismo tipo de riesgo y rentabilidad que un banco enumera juntas, p. ej. acciones o bonos"
+        },
+        "zh": {
+          "name": "asset class",
+          "description": "银行归在一起列出的、具有相同风险与收益类型的一组投资，例如股票或债券"
+        },
+        "ar": {
+          "name": "asset class",
+          "description": "مجموعة من الاستثمارات ذات النوع نفسه من المخاطر والعوائد يدرجها البنك معًا، مثل الأسهم أو السندات"
+        }
+      }
+    },
+    {"name": "instrument name", "from": "name", "verb": "of", "to": "instrument",
+      "translations": {
+        "de": {
+          "name": "instrument name"
+        },
+        "it": {
+          "name": "instrument name"
+        },
+        "fr": {
+          "name": "instrument name"
+        },
+        "es": {
+          "name": "instrument name"
+        },
+        "zh": {
+          "name": "instrument name"
+        },
+        "ar": {
+          "name": "instrument name"
+        }
+      }
+    },
+    {"name": "price currency", "from": "currency", "verb": "of", "to": "price", "description": "the currency in which the price of an instrument is quoted",
+      "translations": {
+        "de": {
+          "name": "price currency",
+          "description": "die Währung, in der der Preis eines Instruments notiert wird"
+        },
+        "it": {
+          "name": "price currency",
+          "description": "la valuta in cui è quotato il prezzo di uno strumento"
+        },
+        "fr": {
+          "name": "price currency",
+          "description": "la monnaie dans laquelle le prix d'un instrument est coté"
+        },
+        "es": {
+          "name": "price currency",
+          "description": "la moneda en la que cotiza el precio de un instrumento"
+        },
+        "zh": {
+          "name": "price currency",
+          "description": "金融工具价格的报价货币"
+        },
+        "ar": {
+          "name": "price currency",
+          "description": "العملة التي يُسعَّر بها سعر الأداة المالية"
+        }
+      }
+    },
+    {"name": "market value", "from": "value", "verb": "kind of", "to": "market", "description": "the value of a position at the price of the market, converted to the reference currency",
+      "translations": {
+        "de": {
+          "name": "market value",
+          "description": "der Wert einer Position zum Marktpreis, umgerechnet in die Referenzwährung"
+        },
+        "it": {
+          "name": "market value",
+          "description": "il valore di una posizione al prezzo di mercato, convertito nella valuta di riferimento"
+        },
+        "fr": {
+          "name": "market value",
+          "description": "la valeur d'une position au prix du marché, convertie dans la monnaie de référence"
+        },
+        "es": {
+          "name": "market value",
+          "description": "el valor de una posición al precio de mercado, convertido a la moneda de referencia"
+        },
+        "zh": {
+          "name": "market value",
+          "description": "按市场价格计算并换算为参考货币的头寸价值"
+        },
+        "ar": {
+          "name": "market value",
+          "description": "قيمة المركز بسعر السوق، محوّلةً إلى العملة المرجعية"
+        }
+      }
+    },
+    {"name": "reference currency", "from": "currency", "verb": "kind of", "to": "reference", "description": "the currency in which a bank statement shows the value of every position",
+      "translations": {
+        "de": {
+          "name": "reference currency",
+          "description": "die Währung, in der ein Bankauszug den Wert jeder Position ausweist"
+        },
+        "it": {
+          "name": "reference currency",
+          "description": "la valuta in cui un estratto bancario indica il valore di ogni posizione"
+        },
+        "fr": {
+          "name": "reference currency",
+          "description": "la monnaie dans laquelle un relevé bancaire indique la valeur de chaque position"
+        },
+        "es": {
+          "name": "reference currency",
+          "description": "la moneda en la que un extracto bancario muestra el valor de cada posición"
+        },
+        "zh": {
+          "name": "reference currency",
+          "description": "银行对账单显示每个头寸价值所用的货币"
+        },
+        "ar": {
+          "name": "reference currency",
+          "description": "العملة التي يعرض بها كشف الحساب البنكي قيمة كل مركز"
+        }
+      }
+    },
+    {"name": "alternative investment", "from": "investment", "verb": "kind of", "to": "alternative", "description": "an investment that is no stock, bond or cash e.g. a hedge fund, which a bank lists with its units and a price per unit",
+      "translations": {
+        "de": {
+          "name": "alternative investment",
+          "description": "eine Anlage, die weder Aktie noch Anleihe noch Barmittel ist, z. B. ein Hedgefonds, und die eine Bank mit ihren Anteilen und einem Preis pro Anteil aufführt"
+        },
+        "it": {
+          "name": "alternative investment",
+          "description": "un investimento che non è né un'azione né un'obbligazione né liquidità, ad es. un hedge fund, che una banca elenca con le sue quote e un prezzo per quota"
+        },
+        "fr": {
+          "name": "alternative investment",
+          "description": "un placement qui n'est ni une action, ni une obligation, ni de la trésorerie, p. ex. un fonds spéculatif, qu'une banque présente avec ses parts et un prix par part"
+        },
+        "es": {
+          "name": "alternative investment",
+          "description": "una inversión que no es ni acción, ni bono, ni efectivo, p. ej. un fondo de cobertura, que un banco enumera con sus participaciones y un precio por participación"
+        },
+        "zh": {
+          "name": "alternative investment",
+          "description": "既非股票、债券也非现金的投资，例如对冲基金，银行会列出其份额数量和每份价格"
+        },
+        "ar": {
+          "name": "alternative investment",
+          "description": "استثمار ليس سهمًا ولا سندًا ولا نقدًا، مثل صندوق التحوط، يدرجه البنك بوحداته وسعر لكل وحدة"
+        }
+      }
+    },
+    {"name": "alternative investment stock", "description": "an alternative investment is held like a stock: its units are its shares and its price per unit is its stock price", "from": "alternative investment", "verb": "is a", "to": "stock",
+      "translations": {
+        "de": {
+          "name": "alternative investment stock",
+          "description": "eine alternative Anlage wird wie eine Aktie gehalten: Ihre Anteile gelten als ihre Aktien und ihr Preis pro Anteil als ihr Aktienpreis"
+        },
+        "it": {
+          "name": "alternative investment stock",
+          "description": "un investimento alternativo è detenuto come un'azione: le sue quote sono le sue azioni e il suo prezzo per quota è il suo prezzo azionario"
+        },
+        "fr": {
+          "name": "alternative investment stock",
+          "description": "un placement alternatif est détenu comme une action : ses parts sont ses actions et son prix par part est son prix de l'action"
+        },
+        "es": {
+          "name": "alternative investment stock",
+          "description": "una inversión alternativa se mantiene como una acción: sus participaciones son sus acciones y su precio por participación es su cotización de la acción"
+        },
+        "zh": {
+          "name": "alternative investment stock",
+          "description": "另类投资按股票方式持有：其份额即为其股份，其每份价格即为其股票价格"
+        },
+        "ar": {
+          "name": "alternative investment stock",
+          "description": "يُحتفظ بالاستثمار البديل كما يُحتفظ بالسهم: فوحداته هي أسهمه، وسعره لكل وحدة هو سعر سهمه"
+        }
+      }
+    },
+    {"name": "bank position", "from": "position", "verb": "of", "to": "bank", "description": "a holding of a client as a bank lists it in a statement",
+      "translations": {
+        "de": {
+          "name": "bank position",
+          "description": "eine Depotposition eines Kunden, wie eine Bank sie in einem Auszug aufführt"
+        },
+        "it": {
+          "name": "bank position",
+          "description": "una posizione in portafoglio di un cliente così come una banca la elenca in un estratto"
+        },
+        "fr": {
+          "name": "bank position",
+          "description": "une position en portefeuille d'un client telle qu'une banque la présente dans un relevé"
+        },
+        "es": {
+          "name": "bank position",
+          "description": "una posición en cartera de un cliente tal como un banco la enumera en un extracto"
+        },
+        "zh": {
+          "name": "bank position",
+          "description": "银行在对账单中列出的客户持仓"
+        },
+        "ar": {
+          "name": "bank position",
+          "description": "حيازة لعميل كما يدرجها البنك في كشف حساب"
+        }
+      }
+    },
+    {"name": "bank position csv", "description": "the csv of a bank statement of the positions, with some lines about the portfolio, the header row and one row per position", "from": "csv", "verb": "of", "to": "bank position",
+      "translations": {
+        "de": {
+          "name": "bank position csv",
+          "description": "die CSV eines Bankauszugs der Positionen, mit einigen Zeilen zum Portfolio, der Kopfzeile und einer Zeile pro Position"
+        },
+        "it": {
+          "name": "bank position csv",
+          "description": "il csv di un estratto bancario delle posizioni, con alcune righe sul portafoglio, la riga di intestazione e una riga per posizione"
+        },
+        "fr": {
+          "name": "bank position csv",
+          "description": "le csv d'un relevé bancaire des positions, avec quelques lignes sur le portefeuille, la ligne d'en-tête et une ligne par position"
+        },
+        "es": {
+          "name": "bank position csv",
+          "description": "el csv de un extracto bancario de las posiciones, con algunas líneas sobre la cartera, la fila de encabezado y una fila por posición"
+        },
+        "zh": {
+          "name": "bank position csv",
+          "description": "银行持仓对账单的 csv 文件，包含若干关于投资组合的行、表头行以及每个头寸一行"
+        },
+        "ar": {
+          "name": "bank position csv",
+          "description": "ملف csv لكشف حساب بنكي بالمراكز، يتضمن بضعة أسطر عن المحفظة الاستثمارية وصف الترويسة وصفًا واحدًا لكل مركز"
+        }
+      }
+    },
+    {"name": "bank position csv header start", "description": "Asset Class", "from": "bank position csv", "verb": "has a", "to": "csv header start",
+      "translations": {
+        "de": {
+          "name": "bank position csv header start",
+          "description": "Asset Class"
+        },
+        "it": {
+          "name": "bank position csv header start",
+          "description": "Asset Class"
+        },
+        "fr": {
+          "name": "bank position csv header start",
+          "description": "Asset Class"
+        },
+        "es": {
+          "name": "bank position csv header start",
+          "description": "Asset Class"
+        },
+        "zh": {
+          "name": "bank position csv header start",
+          "description": "Asset Class"
+        },
+        "ar": {
+          "name": "bank position csv header start",
+          "description": "Asset Class"
+        }
+      }
+    },
+    {"name": "bank position csv columns", "from": "bank position csv", "verb": "has a", "to": "csv column",
+      "translations": {
+        "de": {
+          "name": "bank position csv columns"
+        },
+        "it": {
+          "name": "bank position csv columns"
+        },
+        "fr": {
+          "name": "bank position csv columns"
+        },
+        "es": {
+          "name": "bank position csv columns"
+        },
+        "zh": {
+          "name": "bank position csv columns"
+        },
+        "ar": {
+          "name": "bank position csv columns"
+        }
+      }
+    },
+    {"name": "bank position csv asset class", "description": "Asset Class", "from": "bank position csv columns", "verb": "has a", "to": "asset class",
+      "translations": {
+        "de": {
+          "name": "bank position csv asset class",
+          "description": "Asset Class"
+        },
+        "it": {
+          "name": "bank position csv asset class",
+          "description": "Asset Class"
+        },
+        "fr": {
+          "name": "bank position csv asset class",
+          "description": "Asset Class"
+        },
+        "es": {
+          "name": "bank position csv asset class",
+          "description": "Asset Class"
+        },
+        "zh": {
+          "name": "bank position csv asset class",
+          "description": "Asset Class"
+        },
+        "ar": {
+          "name": "bank position csv asset class",
+          "description": "Asset Class"
+        }
+      }
+    },
+    {"name": "bank position csv instrument name", "description": "Instrument Name", "from": "bank position csv columns", "verb": "has a", "to": "instrument name",
+      "translations": {
+        "de": {
+          "name": "bank position csv instrument name",
+          "description": "Instrument Name"
+        },
+        "it": {
+          "name": "bank position csv instrument name",
+          "description": "Instrument Name"
+        },
+        "fr": {
+          "name": "bank position csv instrument name",
+          "description": "Instrument Name"
+        },
+        "es": {
+          "name": "bank position csv instrument name",
+          "description": "Instrument Name"
+        },
+        "zh": {
+          "name": "bank position csv instrument name",
+          "description": "Instrument Name"
+        },
+        "ar": {
+          "name": "bank position csv instrument name",
+          "description": "Instrument Name"
+        }
+      }
+    },
+    {"name": "bank position csv instrument", "description": "Instrument", "from": "bank position csv columns", "verb": "has a", "to": "instrument",
+      "translations": {
+        "de": {
+          "name": "bank position csv instrument",
+          "description": "Instrument"
+        },
+        "it": {
+          "name": "bank position csv instrument",
+          "description": "Instrument"
+        },
+        "fr": {
+          "name": "bank position csv instrument",
+          "description": "Instrument"
+        },
+        "es": {
+          "name": "bank position csv instrument",
+          "description": "Instrument"
+        },
+        "zh": {
+          "name": "bank position csv instrument",
+          "description": "Instrument"
+        },
+        "ar": {
+          "name": "bank position csv instrument",
+          "description": "Instrument"
+        }
+      }
+    },
+    {"name": "bank position csv quantity", "description": "Quantity", "from": "bank position csv columns", "verb": "has a", "to": "quantity",
+      "translations": {
+        "de": {
+          "name": "bank position csv quantity",
+          "description": "Quantity"
+        },
+        "it": {
+          "name": "bank position csv quantity",
+          "description": "Quantity"
+        },
+        "fr": {
+          "name": "bank position csv quantity",
+          "description": "Quantity"
+        },
+        "es": {
+          "name": "bank position csv quantity",
+          "description": "Quantity"
+        },
+        "zh": {
+          "name": "bank position csv quantity",
+          "description": "Quantity"
+        },
+        "ar": {
+          "name": "bank position csv quantity",
+          "description": "Quantity"
+        }
+      }
+    },
+    {"name": "bank position csv currency", "description": "Currency", "from": "bank position csv columns", "verb": "has a", "to": "currency",
+      "translations": {
+        "de": {
+          "name": "bank position csv currency",
+          "description": "Currency"
+        },
+        "it": {
+          "name": "bank position csv currency",
+          "description": "Currency"
+        },
+        "fr": {
+          "name": "bank position csv currency",
+          "description": "Currency"
+        },
+        "es": {
+          "name": "bank position csv currency",
+          "description": "Currency"
+        },
+        "zh": {
+          "name": "bank position csv currency",
+          "description": "Currency"
+        },
+        "ar": {
+          "name": "bank position csv currency",
+          "description": "Currency"
+        }
+      }
+    },
+    {"name": "bank position csv price", "description": "Price", "from": "bank position csv columns", "verb": "has a", "to": "price",
+      "translations": {
+        "de": {
+          "name": "bank position csv price",
+          "description": "Price"
+        },
+        "it": {
+          "name": "bank position csv price",
+          "description": "Price"
+        },
+        "fr": {
+          "name": "bank position csv price",
+          "description": "Price"
+        },
+        "es": {
+          "name": "bank position csv price",
+          "description": "Price"
+        },
+        "zh": {
+          "name": "bank position csv price",
+          "description": "Price"
+        },
+        "ar": {
+          "name": "bank position csv price",
+          "description": "Price"
+        }
+      }
+    },
+    {"name": "bank position csv price currency", "description": "Price Curr", "from": "bank position csv columns", "verb": "has a", "to": "price currency",
+      "translations": {
+        "de": {
+          "name": "bank position csv price currency",
+          "description": "Price Curr"
+        },
+        "it": {
+          "name": "bank position csv price currency",
+          "description": "Price Curr"
+        },
+        "fr": {
+          "name": "bank position csv price currency",
+          "description": "Price Curr"
+        },
+        "es": {
+          "name": "bank position csv price currency",
+          "description": "Price Curr"
+        },
+        "zh": {
+          "name": "bank position csv price currency",
+          "description": "Price Curr"
+        },
+        "ar": {
+          "name": "bank position csv price currency",
+          "description": "Price Curr"
+        }
+      }
+    },
+    {"name": "bank position csv exchange rate", "description": "Exchange Rate", "from": "bank position csv columns", "verb": "has a", "to": "exchange rate",
+      "translations": {
+        "de": {
+          "name": "bank position csv exchange rate",
+          "description": "Exchange Rate"
+        },
+        "it": {
+          "name": "bank position csv exchange rate",
+          "description": "Exchange Rate"
+        },
+        "fr": {
+          "name": "bank position csv exchange rate",
+          "description": "Exchange Rate"
+        },
+        "es": {
+          "name": "bank position csv exchange rate",
+          "description": "Exchange Rate"
+        },
+        "zh": {
+          "name": "bank position csv exchange rate",
+          "description": "Exchange Rate"
+        },
+        "ar": {
+          "name": "bank position csv exchange rate",
+          "description": "Exchange Rate"
+        }
+      }
+    },
+    {"name": "bank position csv market value", "description": "Market Value", "from": "bank position csv columns", "verb": "has a", "to": "market value",
+      "translations": {
+        "de": {
+          "name": "bank position csv market value",
+          "description": "Market Value"
+        },
+        "it": {
+          "name": "bank position csv market value",
+          "description": "Market Value"
+        },
+        "fr": {
+          "name": "bank position csv market value",
+          "description": "Market Value"
+        },
+        "es": {
+          "name": "bank position csv market value",
+          "description": "Market Value"
+        },
+        "zh": {
+          "name": "bank position csv market value",
+          "description": "Market Value"
+        },
+        "ar": {
+          "name": "bank position csv market value",
+          "description": "Market Value"
+        }
+      }
+    },
+    {"name": "bank position csv reference currency", "description": "Ref. Curr", "from": "bank position csv columns", "verb": "has a", "to": "reference currency",
+      "translations": {
+        "de": {
+          "name": "bank position csv reference currency",
+          "description": "Ref. Curr"
+        },
+        "it": {
+          "name": "bank position csv reference currency",
+          "description": "Ref. Curr"
+        },
+        "fr": {
+          "name": "bank position csv reference currency",
+          "description": "Ref. Curr"
+        },
+        "es": {
+          "name": "bank position csv reference currency",
+          "description": "Ref. Curr"
+        },
+        "zh": {
+          "name": "bank position csv reference currency",
+          "description": "Ref. Curr"
+        },
+        "ar": {
+          "name": "bank position csv reference currency",
+          "description": "Ref. Curr"
+        }
+      }
+    },
+    {"name": "bank position csv instrument required", "from": "bank position csv instrument", "verb": "has a", "to": "csv required",
+      "translations": {
+        "de": {
+          "name": "bank position csv instrument required"
+        },
+        "it": {
+          "name": "bank position csv instrument required"
+        },
+        "fr": {
+          "name": "bank position csv instrument required"
+        },
+        "es": {
+          "name": "bank position csv instrument required"
+        },
+        "zh": {
+          "name": "bank position csv instrument required"
+        },
+        "ar": {
+          "name": "bank position csv instrument required"
+        }
+      }
+    },
+    {"name": "bank position csv quantity required", "from": "bank position csv quantity", "verb": "has a", "to": "csv required",
+      "translations": {
+        "de": {
+          "name": "bank position csv quantity required"
+        },
+        "it": {
+          "name": "bank position csv quantity required"
+        },
+        "fr": {
+          "name": "bank position csv quantity required"
+        },
+        "es": {
+          "name": "bank position csv quantity required"
+        },
+        "zh": {
+          "name": "bank position csv quantity required"
+        },
+        "ar": {
+          "name": "bank position csv quantity required"
+        }
+      }
+    },
+    {"name": "bank position csv currency required", "from": "bank position csv currency", "verb": "has a", "to": "csv required",
+      "translations": {
+        "de": {
+          "name": "bank position csv currency required"
+        },
+        "it": {
+          "name": "bank position csv currency required"
+        },
+        "fr": {
+          "name": "bank position csv currency required"
+        },
+        "es": {
+          "name": "bank position csv currency required"
+        },
+        "zh": {
+          "name": "bank position csv currency required"
+        },
+        "ar": {
+          "name": "bank position csv currency required"
+        }
+      }
+    },
+    {"name": "bank position csv price required", "from": "bank position csv price", "verb": "has a", "to": "csv required",
+      "translations": {
+        "de": {
+          "name": "bank position csv price required"
+        },
+        "it": {
+          "name": "bank position csv price required"
+        },
+        "fr": {
+          "name": "bank position csv price required"
+        },
+        "es": {
+          "name": "bank position csv price required"
+        },
+        "zh": {
+          "name": "bank position csv price required"
+        },
+        "ar": {
+          "name": "bank position csv price required"
+        }
+      }
+    },
+    {"name": "bank position csv exchange rate required", "from": "bank position csv exchange rate", "verb": "has a", "to": "csv required",
+      "translations": {
+        "de": {
+          "name": "bank position csv exchange rate required"
+        },
+        "it": {
+          "name": "bank position csv exchange rate required"
+        },
+        "fr": {
+          "name": "bank position csv exchange rate required"
+        },
+        "es": {
+          "name": "bank position csv exchange rate required"
+        },
+        "zh": {
+          "name": "bank position csv exchange rate required"
+        },
+        "ar": {
+          "name": "bank position csv exchange rate required"
+        }
+      }
+    },
+    {"name": "bank position csv market value required", "from": "bank position csv market value", "verb": "has a", "to": "csv required",
+      "translations": {
+        "de": {
+          "name": "bank position csv market value required"
+        },
+        "it": {
+          "name": "bank position csv market value required"
+        },
+        "fr": {
+          "name": "bank position csv market value required"
+        },
+        "es": {
+          "name": "bank position csv market value required"
+        },
+        "zh": {
+          "name": "bank position csv market value required"
+        },
+        "ar": {
+          "name": "bank position csv market value required"
+        }
+      }
+    },
+    {"name": "bank position csv reference currency required", "from": "bank position csv reference currency", "verb": "has a", "to": "csv required",
+      "translations": {
+        "de": {
+          "name": "bank position csv reference currency required"
+        },
+        "it": {
+          "name": "bank position csv reference currency required"
+        },
+        "fr": {
+          "name": "bank position csv reference currency required"
+        },
+        "es": {
+          "name": "bank position csv reference currency required"
+        },
+        "zh": {
+          "name": "bank position csv reference currency required"
+        },
+        "ar": {
+          "name": "bank position csv reference currency required"
+        }
+      }
+    },
+    {"name": "bank position csv quantity number", "from": "bank position csv quantity", "verb": "has a", "to": "csv number",
+      "translations": {
+        "de": {
+          "name": "bank position csv quantity number"
+        },
+        "it": {
+          "name": "bank position csv quantity number"
+        },
+        "fr": {
+          "name": "bank position csv quantity number"
+        },
+        "es": {
+          "name": "bank position csv quantity number"
+        },
+        "zh": {
+          "name": "bank position csv quantity number"
+        },
+        "ar": {
+          "name": "bank position csv quantity number"
+        }
+      }
+    },
+    {"name": "bank position csv price number", "from": "bank position csv price", "verb": "has a", "to": "csv number",
+      "translations": {
+        "de": {
+          "name": "bank position csv price number"
+        },
+        "it": {
+          "name": "bank position csv price number"
+        },
+        "fr": {
+          "name": "bank position csv price number"
+        },
+        "es": {
+          "name": "bank position csv price number"
+        },
+        "zh": {
+          "name": "bank position csv price number"
+        },
+        "ar": {
+          "name": "bank position csv price number"
+        }
+      }
+    },
+    {"name": "bank position csv exchange rate number", "from": "bank position csv exchange rate", "verb": "has a", "to": "csv number",
+      "translations": {
+        "de": {
+          "name": "bank position csv exchange rate number"
+        },
+        "it": {
+          "name": "bank position csv exchange rate number"
+        },
+        "fr": {
+          "name": "bank position csv exchange rate number"
+        },
+        "es": {
+          "name": "bank position csv exchange rate number"
+        },
+        "zh": {
+          "name": "bank position csv exchange rate number"
+        },
+        "ar": {
+          "name": "bank position csv exchange rate number"
+        }
+      }
+    },
+    {"name": "bank position csv market value number", "from": "bank position csv market value", "verb": "has a", "to": "csv number",
+      "translations": {
+        "de": {
+          "name": "bank position csv market value number"
+        },
+        "it": {
+          "name": "bank position csv market value number"
+        },
+        "fr": {
+          "name": "bank position csv market value number"
+        },
+        "es": {
+          "name": "bank position csv market value number"
+        },
+        "zh": {
+          "name": "bank position csv market value number"
+        },
+        "ar": {
+          "name": "bank position csv market value number"
+        }
+      }
+    },
+    {"name": "bank position csv exchange rate positive", "from": "bank position csv exchange rate", "verb": "has a", "to": "csv positive",
+      "translations": {
+        "de": {
+          "name": "bank position csv exchange rate positive"
+        },
+        "it": {
+          "name": "bank position csv exchange rate positive"
+        },
+        "fr": {
+          "name": "bank position csv exchange rate positive"
+        },
+        "es": {
+          "name": "bank position csv exchange rate positive"
+        },
+        "zh": {
+          "name": "bank position csv exchange rate positive"
+        },
+        "ar": {
+          "name": "bank position csv exchange rate positive"
+        }
+      }
+    },
+    {"name": "bank position csv price currency fallback", "description": "Currency", "from": "bank position csv price currency", "verb": "has a", "to": "csv fallback",
+      "translations": {
+        "de": {
+          "name": "bank position csv price currency fallback",
+          "description": "Currency"
+        },
+        "it": {
+          "name": "bank position csv price currency fallback",
+          "description": "Currency"
+        },
+        "fr": {
+          "name": "bank position csv price currency fallback",
+          "description": "Currency"
+        },
+        "es": {
+          "name": "bank position csv price currency fallback",
+          "description": "Currency"
+        },
+        "zh": {
+          "name": "bank position csv price currency fallback",
+          "description": "Currency"
+        },
+        "ar": {
+          "name": "bank position csv price currency fallback",
+          "description": "Currency"
+        }
+      }
+    },
+    {"name": "bank position csv instrument row name", "from": "bank position csv instrument", "verb": "has a", "to": "csv row name",
+      "translations": {
+        "de": {
+          "name": "bank position csv instrument row name"
+        },
+        "it": {
+          "name": "bank position csv instrument row name"
+        },
+        "fr": {
+          "name": "bank position csv instrument row name"
+        },
+        "es": {
+          "name": "bank position csv instrument row name"
+        },
+        "zh": {
+          "name": "bank position csv instrument row name"
+        },
+        "ar": {
+          "name": "bank position csv instrument row name"
+        }
+      }
+    },
+    {"name": "bank position csv instrument name row description", "from": "bank position csv instrument name", "verb": "has a", "to": "csv row description",
+      "translations": {
+        "de": {
+          "name": "bank position csv instrument name row description"
+        },
+        "it": {
+          "name": "bank position csv instrument name row description"
+        },
+        "fr": {
+          "name": "bank position csv instrument name row description"
+        },
+        "es": {
+          "name": "bank position csv instrument name row description"
+        },
+        "zh": {
+          "name": "bank position csv instrument name row description"
+        },
+        "ar": {
+          "name": "bank position csv instrument name row description"
+        }
+      }
+    },
+    {"name": "bank position csv asset class kind", "from": "bank position csv asset class", "verb": "has a", "to": "csv kind",
+      "translations": {
+        "de": {
+          "name": "bank position csv asset class kind"
+        },
+        "it": {
+          "name": "bank position csv asset class kind"
+        },
+        "fr": {
+          "name": "bank position csv asset class kind"
+        },
+        "es": {
+          "name": "bank position csv asset class kind"
+        },
+        "zh": {
+          "name": "bank position csv asset class kind"
+        },
+        "ar": {
+          "name": "bank position csv asset class kind"
+        }
+      }
+    },
+    {"name": "bank position csv equities", "description": "Equities and similar positions", "from": "bank position csv asset class kind", "verb": "has a", "to": "stock",
+      "translations": {
+        "de": {
+          "name": "bank position csv equities",
+          "description": "Equities and similar positions"
+        },
+        "it": {
+          "name": "bank position csv equities",
+          "description": "Equities and similar positions"
+        },
+        "fr": {
+          "name": "bank position csv equities",
+          "description": "Equities and similar positions"
+        },
+        "es": {
+          "name": "bank position csv equities",
+          "description": "Equities and similar positions"
+        },
+        "zh": {
+          "name": "bank position csv equities",
+          "description": "Equities and similar positions"
+        },
+        "ar": {
+          "name": "bank position csv equities",
+          "description": "Equities and similar positions"
+        }
+      }
+    },
+    {"name": "bank position csv alternative investments", "description": "Alternative investments", "from": "bank position csv asset class kind", "verb": "has a", "to": "alternative investment",
+      "translations": {
+        "de": {
+          "name": "bank position csv alternative investments",
+          "description": "Alternative investments"
+        },
+        "it": {
+          "name": "bank position csv alternative investments",
+          "description": "Alternative investments"
+        },
+        "fr": {
+          "name": "bank position csv alternative investments",
+          "description": "Alternative investments"
+        },
+        "es": {
+          "name": "bank position csv alternative investments",
+          "description": "Alternative investments"
+        },
+        "zh": {
+          "name": "bank position csv alternative investments",
+          "description": "Alternative investments"
+        },
+        "ar": {
+          "name": "bank position csv alternative investments",
+          "description": "Alternative investments"
+        }
+      }
+    },
+    {"name": "bank position csv bonds", "description": "Bonds and similar positions", "from": "bank position csv asset class kind", "verb": "has a", "to": "bond (finance)",
+      "translations": {
+        "de": {
+          "name": "bank position csv bonds",
+          "description": "Bonds and similar positions"
+        },
+        "it": {
+          "name": "bank position csv bonds",
+          "description": "Bonds and similar positions"
+        },
+        "fr": {
+          "name": "bank position csv bonds",
+          "description": "Bonds and similar positions"
+        },
+        "es": {
+          "name": "bank position csv bonds",
+          "description": "Bonds and similar positions"
+        },
+        "zh": {
+          "name": "bank position csv bonds",
+          "description": "Bonds and similar positions"
+        },
+        "ar": {
+          "name": "bank position csv bonds",
+          "description": "Bonds and similar positions"
+        }
+      }
+    },
+    {"name": "bank position csv cash", "description": "Cash and short-term investments", "from": "bank position csv asset class kind", "verb": "has a", "to": "cash",
+      "translations": {
+        "de": {
+          "name": "bank position csv cash",
+          "description": "Cash and short-term investments"
+        },
+        "it": {
+          "name": "bank position csv cash",
+          "description": "Cash and short-term investments"
+        },
+        "fr": {
+          "name": "bank position csv cash",
+          "description": "Cash and short-term investments"
+        },
+        "es": {
+          "name": "bank position csv cash",
+          "description": "Cash and short-term investments"
+        },
+        "zh": {
+          "name": "bank position csv cash",
+          "description": "Cash and short-term investments"
+        },
+        "ar": {
+          "name": "bank position csv cash",
+          "description": "Cash and short-term investments"
+        }
+      }
+    },
+    {"name": "bank position csv instrument hint", "description": "{Instrument Name}", "from": "bank position csv instrument", "verb": "has a", "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "bank position csv instrument hint",
+          "description": "{Instrument Name}"
+        },
+        "it": {
+          "name": "bank position csv instrument hint",
+          "description": "{Instrument Name}"
+        },
+        "fr": {
+          "name": "bank position csv instrument hint",
+          "description": "{Instrument Name}"
+        },
+        "es": {
+          "name": "bank position csv instrument hint",
+          "description": "{Instrument Name}"
+        },
+        "zh": {
+          "name": "bank position csv instrument hint",
+          "description": "{Instrument Name}"
+        },
+        "ar": {
+          "name": "bank position csv instrument hint",
+          "description": "{Instrument Name}"
+        }
+      }
+    },
+    {"name": "bank position csv instrument hint name", "description": "{Instrument} hint", "from": "bank position csv instrument hint", "verb": "has a", "to": "csv name",
+      "translations": {
+        "de": {
+          "name": "bank position csv instrument hint name",
+          "description": "{Instrument} hint"
+        },
+        "it": {
+          "name": "bank position csv instrument hint name",
+          "description": "{Instrument} hint"
+        },
+        "fr": {
+          "name": "bank position csv instrument hint name",
+          "description": "{Instrument} hint"
+        },
+        "es": {
+          "name": "bank position csv instrument hint name",
+          "description": "{Instrument} hint"
+        },
+        "zh": {
+          "name": "bank position csv instrument hint name",
+          "description": "{Instrument} hint"
+        },
+        "ar": {
+          "name": "bank position csv instrument hint name",
+          "description": "{Instrument} hint"
+        }
+      }
+    },
+    {"name": "bank position csv portfolio part", "from": "bank position csv instrument", "verb": "is part of", "to": "csv context",
+      "translations": {
+        "de": {
+          "name": "bank position csv portfolio part"
+        },
+        "it": {
+          "name": "bank position csv portfolio part"
+        },
+        "fr": {
+          "name": "bank position csv portfolio part"
+        },
+        "es": {
+          "name": "bank position csv portfolio part"
+        },
+        "zh": {
+          "name": "bank position csv portfolio part"
+        },
+        "ar": {
+          "name": "bank position csv portfolio part"
+        }
+      }
+    },
+    {"name": "bank position csv currency pair", "description": "the unit of the exchange rate: {Ref. Curr} per unit of {Price Curr}", "type": "measure_unit", "from": "bank position csv reference currency", "verb": "per", "to": "bank position csv price currency",
+      "translations": {
+        "de": {
+          "name": "bank position csv currency pair",
+          "description": "the unit of the exchange rate: {Ref. Curr} per unit of {Price Curr}"
+        },
+        "it": {
+          "name": "bank position csv currency pair",
+          "description": "the unit of the exchange rate: {Ref. Curr} per unit of {Price Curr}"
+        },
+        "fr": {
+          "name": "bank position csv currency pair",
+          "description": "the unit of the exchange rate: {Ref. Curr} per unit of {Price Curr}"
+        },
+        "es": {
+          "name": "bank position csv currency pair",
+          "description": "the unit of the exchange rate: {Ref. Curr} per unit of {Price Curr}"
+        },
+        "zh": {
+          "name": "bank position csv currency pair",
+          "description": "the unit of the exchange rate: {Ref. Curr} per unit of {Price Curr}"
+        },
+        "ar": {
+          "name": "bank position csv currency pair",
+          "description": "the unit of the exchange rate: {Ref. Curr} per unit of {Price Curr}"
+        }
+      }
+    }
   ],
   "values": [
     {"words": ["stock", "bank position csv instrument", "shares", "original", "bank position csv quantity"], "number": "1"},

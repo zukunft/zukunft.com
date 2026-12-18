@@ -34,29 +34,185 @@
     },
     {
       "name": "hardware",
-      "description": "the physical parts of a computer system e.g. the processor, the memory and the storage of a desktop computer"
+      "description": "the physical parts of a computer system e.g. the processor, the memory and the storage of a desktop computer",
+      "translations": {
+        "de": {
+          "name": "Hardware",
+          "description": "die physischen Teile eines Computersystems, z. B. der Prozessor, der Arbeitsspeicher und der Datenspeicher eines Desktop-Computers"
+        },
+        "it": {
+          "name": "hardware",
+          "description": "le parti fisiche di un sistema informatico, ad es. il processore, la memoria e l'archiviazione di un computer desktop"
+        },
+        "fr": {
+          "name": "matériel informatique",
+          "description": "les parties physiques d'un système informatique, p. ex. le processeur, la mémoire et le stockage d'un ordinateur de bureau"
+        },
+        "es": {
+          "name": "hardware",
+          "description": "las partes físicas de un sistema informático, p. ej. el procesador, la memoria y el almacenamiento de un ordenador de sobremesa"
+        },
+        "zh": {
+          "name": "硬件",
+          "description": "计算机系统的物理部件，例如台式计算机的处理器、内存和存储设备"
+        },
+        "ar": {
+          "name": "عتاد",
+          "description": "الأجزاء المادية لنظام حاسوبي، مثل المعالج والذاكرة ووحدة التخزين في حاسوب مكتبي"
+        }
+      }
     },
     {
       "name": "upgrade",
-      "description": "the replacement of a part of a system by a newer or more powerful one"
+      "description": "the replacement of a part of a system by a newer or more powerful one",
+      "translations": {
+        "de": {
+          "name": "Aufrüstung",
+          "description": "der Ersatz eines Teils eines Systems durch einen neueren oder leistungsfähigeren"
+        },
+        "it": {
+          "name": "aggiornamento",
+          "description": "la sostituzione di una parte di un sistema con una più recente o più potente"
+        },
+        "fr": {
+          "name": "mise à niveau",
+          "description": "le remplacement d'une partie d'un système par une partie plus récente ou plus puissante"
+        },
+        "es": {
+          "name": "actualización",
+          "description": "la sustitución de una parte de un sistema por otra más nueva o más potente"
+        },
+        "zh": {
+          "name": "升级",
+          "description": "用更新或性能更强的部件替换系统的某一部分"
+        },
+        "ar": {
+          "name": "ترقية",
+          "description": "استبدال جزء من نظام بجزء أحدث أو أقوى"
+        }
+      }
     },
     {
       "name": "vendor",
-      "description": "the company that sells and controls a software product"
+      "description": "the company that sells and controls a software product",
+      "translations": {
+        "de": {
+          "name": "Anbieter",
+          "description": "das Unternehmen, das ein Softwareprodukt verkauft und kontrolliert"
+        },
+        "it": {
+          "name": "fornitore",
+          "description": "l'azienda che vende e controlla un prodotto software"
+        },
+        "fr": {
+          "name": "fournisseur",
+          "description": "l'entreprise qui vend et contrôle un produit logiciel"
+        },
+        "es": {
+          "name": "proveedor",
+          "description": "la empresa que vende y controla un producto de software"
+        },
+        "zh": {
+          "name": "供应商",
+          "description": "销售并控制某一软件产品的公司"
+        },
+        "ar": {
+          "name": "مورّد",
+          "description": "الشركة التي تبيع منتجًا برمجيًا وتتحكم فيه"
+        }
+      }
     },
     {
       "name": "lock",
-      "description": "a device that keeps something closed until it is opened with a key"
+      "description": "a device that keeps something closed until it is opened with a key",
+      "translations": {
+        "de": {
+          "name": "Schloss",
+          "description": "eine Vorrichtung, die etwas verschlossen hält, bis es mit einem Schlüssel geöffnet wird"
+        },
+        "it": {
+          "name": "serratura",
+          "description": "un dispositivo che tiene chiuso qualcosa finché non viene aperto con una chiave"
+        },
+        "fr": {
+          "name": "serrure",
+          "description": "un dispositif qui maintient quelque chose fermé jusqu'à ce qu'il soit ouvert avec une clé"
+        },
+        "es": {
+          "name": "cerradura",
+          "description": "un dispositivo que mantiene algo cerrado hasta que se abre con una llave"
+        },
+        "zh": {
+          "name": "锁",
+          "description": "使某物保持关闭、直到用钥匙打开的装置"
+        },
+        "ar": {
+          "name": "قفل",
+          "description": "أداة تُبقي شيئًا مغلقًا حتى يُفتح بمفتاح"
+        }
+      }
     },
     {
-      "name": "in"
+      "name": "in",
+      "translations": {
+        "de": {
+          "name": "innen",
+          "description": "in etwas hinein oder im Inneren von etwas"
+        },
+        "it": {
+          "name": "dentro",
+          "description": "verso l'interno o all'interno di qualcosa"
+        },
+        "fr": {
+          "name": "dedans",
+          "description": "vers l'intérieur ou à l'intérieur de quelque chose"
+        },
+        "es": {
+          "name": "dentro",
+          "description": "hacia el interior o dentro de algo"
+        },
+        "zh": {
+          "name": "内",
+          "description": "进入某物或位于某物之内"
+        },
+        "ar": {
+          "name": "داخل",
+          "description": "إلى داخل شيء ما أو في داخله"
+        }
+      }
     },
     {
       "name": "switching",
       "description": "the change from one product or supplier to another"
     },
     {
-      "name": "avoidable"
+      "name": "avoidable",
+      "translations": {
+        "de": {
+          "name": "vermeidbar",
+          "description": "kausal verhinderbar, nicht bloß korreliert"
+        },
+        "it": {
+          "name": "evitabile",
+          "description": "prevenibile in senso causale, non semplicemente correlato"
+        },
+        "fr": {
+          "name": "évitable",
+          "description": "causalement évitable, et pas seulement corrélé"
+        },
+        "es": {
+          "name": "evitable",
+          "description": "prevenible causalmente, no meramente correlacionado"
+        },
+        "zh": {
+          "name": "可避免",
+          "description": "在因果上可预防，而不仅仅是相关"
+        },
+        "ar": {
+          "name": "قابل للتجنب",
+          "description": "قابل للمنع سببيًا، وليس مجرد مرتبط"
+        }
+      }
     },
     {
       "name": "value"
@@ -71,7 +227,27 @@
       "name": "investment"
     },
     {
-      "name": "contribution"
+      "name": "contribution",
+      "translations": {
+        "de": {
+          "name": "Beitrag"
+        },
+        "it": {
+          "name": "contributo"
+        },
+        "fr": {
+          "name": "contribution"
+        },
+        "es": {
+          "name": "contribución"
+        },
+        "zh": {
+          "name": "贡献"
+        },
+        "ar": {
+          "name": "مساهمة"
+        }
+      }
     },
     {
       "name": "productivity"
@@ -86,30 +262,142 @@
       "name": "share"
     },
     {
-      "name": "security"
+      "name": "security",
+      "translations": {
+        "de": {
+          "name": "Sicherheit"
+        },
+        "it": {
+          "name": "sicurezza"
+        },
+        "fr": {
+          "name": "sécurité"
+        },
+        "es": {
+          "name": "seguridad"
+        },
+        "zh": {
+          "name": "安全"
+        },
+        "ar": {
+          "name": "أمن"
+        }
+      }
     },
     {
       "name": "incident"
     },
     {
       "name": "IT",
-      "description": "information technology"
+      "description": "information technology",
+      "translations": {
+        "de": {
+          "name": "IT",
+          "description": "Informationstechnik"
+        },
+        "it": {
+          "name": "IT",
+          "description": "tecnologia dell'informazione"
+        },
+        "fr": {
+          "name": "IT",
+          "description": "technologies de l'information"
+        },
+        "es": {
+          "name": "IT",
+          "description": "tecnologías de la información"
+        },
+        "zh": {
+          "name": "IT",
+          "description": "信息技术"
+        },
+        "ar": {
+          "name": "IT",
+          "description": "تقنية المعلومات"
+        }
+      }
     },
     {
       "name": "outage",
-      "description": "a period in which a system or service does not work"
+      "description": "a period in which a system or service does not work",
+      "translations": {
+        "de": {
+          "name": "Ausfall",
+          "description": "ein Zeitraum, in dem ein System oder ein Dienst nicht funktioniert"
+        },
+        "it": {
+          "name": "interruzione",
+          "description": "un periodo in cui un sistema o un servizio non funziona"
+        },
+        "fr": {
+          "name": "panne",
+          "description": "une période pendant laquelle un système ou un service ne fonctionne pas"
+        },
+        "es": {
+          "name": "interrupción",
+          "description": "un período en el que un sistema o un servicio no funciona"
+        },
+        "zh": {
+          "name": "中断",
+          "description": "系统或服务无法运行的一段时间"
+        },
+        "ar": {
+          "name": "انقطاع",
+          "description": "فترة لا يعمل فيها نظام أو خدمة"
+        }
+      }
     },
     {
       "name": "email"
     },
     {
-      "name": "organization"
+      "name": "organization",
+      "translations": {
+        "de": {
+          "name": "Organisation"
+        },
+        "it": {
+          "name": "organizzazione"
+        },
+        "fr": {
+          "name": "organisation"
+        },
+        "es": {
+          "name": "organización"
+        },
+        "zh": {
+          "name": "组织"
+        },
+        "ar": {
+          "name": "منظمة"
+        }
+      }
     },
     {
       "name": "government"
     },
     {
-      "name": "federal"
+      "name": "federal",
+      "translations": {
+        "de": {
+          "name": "föderal"
+        },
+        "it": {
+          "name": "federale"
+        },
+        "fr": {
+          "name": "fédéral"
+        },
+        "es": {
+          "name": "federal"
+        },
+        "zh": {
+          "name": "联邦"
+        },
+        "ar": {
+          "name": "اتحادي"
+        }
+      }
     },
     {
       "name": "public"
@@ -119,31 +407,213 @@
     },
     {
       "name": "Microsoft",
-      "description": "the US software company that sells e.g. Windows and Microsoft 365"
+      "description": "the US software company that sells e.g. Windows and Microsoft 365",
+      "translations": {
+        "de": {
+          "name": "Microsoft",
+          "description": "das US-amerikanische Softwareunternehmen, das z. B. Windows und Microsoft 365 verkauft"
+        },
+        "it": {
+          "name": "Microsoft",
+          "description": "l'azienda statunitense di software che vende ad es. Windows e Microsoft 365"
+        },
+        "fr": {
+          "name": "Microsoft",
+          "description": "l'entreprise américaine de logiciels qui vend p. ex. Windows et Microsoft 365"
+        },
+        "es": {
+          "name": "Microsoft",
+          "description": "la empresa estadounidense de software que vende, p. ej., Windows y Microsoft 365"
+        },
+        "zh": {
+          "name": "微软",
+          "description": "销售 Windows 和 Microsoft 365 等产品的美国软件公司"
+        },
+        "ar": {
+          "name": "مايكروسوفت",
+          "description": "شركة البرمجيات الأمريكية التي تبيع مثلًا Windows وMicrosoft 365"
+        }
+      }
     },
     {
       "name": "Microsoft 365 E3",
-      "description": "the Microsoft 365 enterprise suite with Office apps, Windows, Teams and security functions, licensed per user and month"
+      "description": "the Microsoft 365 enterprise suite with Office apps, Windows, Teams and security functions, licensed per user and month",
+      "translations": {
+        "de": {
+          "name": "Microsoft 365 E3",
+          "description": "die Microsoft-365-Unternehmenssuite mit Office-Apps, Windows, Teams und Sicherheitsfunktionen, lizenziert pro Benutzer und Monat"
+        },
+        "it": {
+          "name": "Microsoft 365 E3",
+          "description": "la suite aziendale Microsoft 365 con app di Office, Windows, Teams e funzioni di sicurezza, concessa in licenza per utente e mese"
+        },
+        "fr": {
+          "name": "Microsoft 365 E3",
+          "description": "la suite d'entreprise Microsoft 365 avec les applications Office, Windows, Teams et des fonctions de sécurité, sous licence par utilisateur et par mois"
+        },
+        "es": {
+          "name": "Microsoft 365 E3",
+          "description": "la suite empresarial Microsoft 365 con aplicaciones de Office, Windows, Teams y funciones de seguridad, con licencia por usuario y mes"
+        },
+        "zh": {
+          "name": "Microsoft 365 E3",
+          "description": "Microsoft 365 企业套件，包含 Office 应用、Windows、Teams 和安全功能，按用户和月授权"
+        },
+        "ar": {
+          "name": "Microsoft 365 E3",
+          "description": "حزمة Microsoft 365 للمؤسسات التي تضم تطبيقات Office وWindows وTeams ووظائف الأمان، وتُرخَّص لكل مستخدم وشهر"
+        }
+      }
     },
     {
       "name": "Microsoft 365 E5",
-      "description": "the Microsoft 365 enterprise suite of E3 plus advanced security, compliance and analytics functions, licensed per user and month"
+      "description": "the Microsoft 365 enterprise suite of E3 plus advanced security, compliance and analytics functions, licensed per user and month",
+      "translations": {
+        "de": {
+          "name": "Microsoft 365 E5",
+          "description": "die Microsoft-365-Unternehmenssuite von E3 plus erweiterte Sicherheits-, Compliance- und Analysefunktionen, lizenziert pro Benutzer und Monat"
+        },
+        "it": {
+          "name": "Microsoft 365 E5",
+          "description": "la suite aziendale Microsoft 365 di E3 più funzioni avanzate di sicurezza, conformità e analisi, concessa in licenza per utente e mese"
+        },
+        "fr": {
+          "name": "Microsoft 365 E5",
+          "description": "la suite d'entreprise Microsoft 365 de E3 plus des fonctions avancées de sécurité, de conformité et d'analyse, sous licence par utilisateur et par mois"
+        },
+        "es": {
+          "name": "Microsoft 365 E5",
+          "description": "la suite empresarial Microsoft 365 de E3 más funciones avanzadas de seguridad, cumplimiento normativo y análisis, con licencia por usuario y mes"
+        },
+        "zh": {
+          "name": "Microsoft 365 E5",
+          "description": "在 E3 基础上增加高级安全、合规和分析功能的 Microsoft 365 企业套件，按用户和月授权"
+        },
+        "ar": {
+          "name": "Microsoft 365 E5",
+          "description": "حزمة Microsoft 365 للمؤسسات التي تضم E3 إضافةً إلى وظائف متقدمة للأمان والامتثال والتحليلات، وتُرخَّص لكل مستخدم وشهر"
+        }
+      }
     },
     {
       "name": "Microsoft 365 F3",
-      "description": "the Microsoft 365 frontline suite for workers who share devices or mainly use mobile devices, licensed per user and month"
+      "description": "the Microsoft 365 frontline suite for workers who share devices or mainly use mobile devices, licensed per user and month",
+      "translations": {
+        "de": {
+          "name": "Microsoft 365 F3",
+          "description": "die Microsoft-365-Frontline-Suite für Beschäftigte, die Geräte gemeinsam nutzen oder hauptsächlich mobile Geräte verwenden, lizenziert pro Benutzer und Monat"
+        },
+        "it": {
+          "name": "Microsoft 365 F3",
+          "description": "la suite Microsoft 365 per i lavoratori in prima linea che condividono i dispositivi o usano principalmente dispositivi mobili, concessa in licenza per utente e mese"
+        },
+        "fr": {
+          "name": "Microsoft 365 F3",
+          "description": "la suite Microsoft 365 pour les travailleurs de première ligne qui partagent des appareils ou utilisent principalement des appareils mobiles, sous licence par utilisateur et par mois"
+        },
+        "es": {
+          "name": "Microsoft 365 F3",
+          "description": "la suite Microsoft 365 para trabajadores de primera línea que comparten dispositivos o usan principalmente dispositivos móviles, con licencia por usuario y mes"
+        },
+        "zh": {
+          "name": "Microsoft 365 F3",
+          "description": "面向共用设备或主要使用移动设备的一线员工的 Microsoft 365 一线套件，按用户和月授权"
+        },
+        "ar": {
+          "name": "Microsoft 365 F3",
+          "description": "حزمة Microsoft 365 للعاملين في الخطوط الأمامية الذين يتشاركون الأجهزة أو يستخدمون الأجهزة المحمولة أساسًا، وتُرخَّص لكل مستخدم وشهر"
+        }
+      }
     },
     {
       "name": "Apache",
-      "description": "the Apache HTTP Server, a free open-source web server"
+      "description": "the Apache HTTP Server, a free open-source web server",
+      "translations": {
+        "de": {
+          "name": "Apache",
+          "description": "der Apache HTTP Server, ein freier Open-Source-Webserver"
+        },
+        "it": {
+          "name": "Apache",
+          "description": "l'Apache HTTP Server, un server web libero e open source"
+        },
+        "fr": {
+          "name": "Apache",
+          "description": "le serveur HTTP Apache, un serveur web libre et open source"
+        },
+        "es": {
+          "name": "Apache",
+          "description": "el servidor HTTP Apache, un servidor web libre y de código abierto"
+        },
+        "zh": {
+          "name": "Apache",
+          "description": "Apache HTTP 服务器，一款自由开源的 Web 服务器"
+        },
+        "ar": {
+          "name": "أباتشي",
+          "description": "خادم أباتشي HTTP، وهو خادم ويب حر ومفتوح المصدر"
+        }
+      }
     },
     {
       "name": "CrowdStrike",
-      "description": "the US cyber security company whose faulty update of its endpoint protection software caused a global outage of Windows computers on 19 July 2024"
+      "description": "the US cyber security company whose faulty update of its endpoint protection software caused a global outage of Windows computers on 19 July 2024",
+      "translations": {
+        "de": {
+          "name": "CrowdStrike",
+          "description": "das US-amerikanische Cybersicherheitsunternehmen, dessen fehlerhaftes Update seiner Endpoint-Protection-Software am 19. Juli 2024 einen weltweiten Ausfall von Windows-Computern verursachte"
+        },
+        "it": {
+          "name": "CrowdStrike",
+          "description": "l'azienda statunitense di sicurezza informatica il cui aggiornamento difettoso del software di protezione degli endpoint causò un'interruzione globale dei computer Windows il 19 luglio 2024"
+        },
+        "fr": {
+          "name": "CrowdStrike",
+          "description": "l'entreprise américaine de cybersécurité dont la mise à jour défectueuse de son logiciel de protection des terminaux a provoqué une panne mondiale des ordinateurs Windows le 19 juillet 2024"
+        },
+        "es": {
+          "name": "CrowdStrike",
+          "description": "la empresa estadounidense de ciberseguridad cuya actualización defectuosa de su software de protección de endpoints causó una interrupción mundial de los ordenadores Windows el 19 de julio de 2024"
+        },
+        "zh": {
+          "name": "CrowdStrike",
+          "description": "美国网络安全公司，其终端防护软件的错误更新于 2024 年 7 月 19 日导致全球 Windows 计算机中断"
+        },
+        "ar": {
+          "name": "كراودسترايك",
+          "description": "شركة الأمن السيبراني الأمريكية التي تسبب تحديثها المعيب لبرنامج حماية نقاط النهاية لديها في انقطاع عالمي لحواسيب Windows في 19 يوليو 2024"
+        }
+      }
     },
     {
       "name": "Fortune 500",
-      "description": "the 500 largest US companies by revenue, as ranked by the magazine Fortune"
+      "description": "the 500 largest US companies by revenue, as ranked by the magazine Fortune",
+      "translations": {
+        "de": {
+          "name": "Fortune 500",
+          "description": "die 500 umsatzstärksten US-Unternehmen gemäß der Rangliste der Zeitschrift Fortune"
+        },
+        "it": {
+          "name": "Fortune 500",
+          "description": "le 500 maggiori aziende statunitensi per fatturato, secondo la classifica della rivista Fortune"
+        },
+        "fr": {
+          "name": "Fortune 500",
+          "description": "les 500 plus grandes entreprises américaines par chiffre d'affaires, selon le classement du magazine Fortune"
+        },
+        "es": {
+          "name": "Fortune 500",
+          "description": "las 500 mayores empresas estadounidenses por ingresos, según la clasificación de la revista Fortune"
+        },
+        "zh": {
+          "name": "财富500强",
+          "description": "按营业收入排名的美国 500 家最大公司，由《财富》杂志评选"
+        },
+        "ar": {
+          "name": "فورتشن 500",
+          "description": "أكبر 500 شركة أمريكية من حيث الإيرادات، وفق تصنيف مجلة فورتشن"
+        }
+      }
     },
     {
       "name": "Munich",
@@ -157,7 +627,33 @@
           "name": "Q1726",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "München",
+          "description": "die Hauptstadt des deutschen Bundeslandes Bayern"
+        },
+        "it": {
+          "name": "Monaco di Baviera",
+          "description": "il capoluogo del Land tedesco della Baviera"
+        },
+        "fr": {
+          "name": "Munich",
+          "description": "la capitale du Land allemand de Bavière"
+        },
+        "es": {
+          "name": "Múnich",
+          "description": "la capital del estado federado alemán de Baviera"
+        },
+        "zh": {
+          "name": "慕尼黑",
+          "description": "德国巴伐利亚州的首府"
+        },
+        "ar": {
+          "name": "ميونخ",
+          "description": "عاصمة ولاية بافاريا الألمانية"
+        }
+      }
     },
     {
       "name": "Schleswig-Holstein",
@@ -171,7 +667,33 @@
           "name": "Q1194",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Schleswig-Holstein",
+          "description": "das nördlichste Bundesland Deutschlands"
+        },
+        "it": {
+          "name": "Schleswig-Holstein",
+          "description": "il Land più settentrionale della Germania"
+        },
+        "fr": {
+          "name": "Schleswig-Holstein",
+          "description": "le Land le plus septentrional d'Allemagne"
+        },
+        "es": {
+          "name": "Schleswig-Holstein",
+          "description": "el estado federado más septentrional de Alemania"
+        },
+        "zh": {
+          "name": "石勒苏益格-荷尔斯泰因",
+          "description": "德国最北端的州"
+        },
+        "ar": {
+          "name": "شليسفيغ هولشتاين",
+          "description": "أقصى ولايات ألمانيا شمالًا"
+        }
+      }
     },
     {
       "name": "Germany"
@@ -295,7 +817,33 @@
       "from": "software",
       "verb": "can be",
       "to": "open-source",
-      "description": "software whose source code is published under a licence that allows everybody to use, study, change and share it"
+      "description": "software whose source code is published under a licence that allows everybody to use, study, change and share it",
+      "translations": {
+        "de": {
+          "name": "Open-Source-Software",
+          "description": "Software, deren Quellcode unter einer Lizenz veröffentlicht ist, die allen erlaubt, sie zu nutzen, zu untersuchen, zu ändern und weiterzugeben"
+        },
+        "it": {
+          "name": "software open source",
+          "description": "software il cui codice sorgente è pubblicato con una licenza che consente a chiunque di usarlo, studiarlo, modificarlo e condividerlo"
+        },
+        "fr": {
+          "name": "logiciel open source",
+          "description": "logiciel dont le code source est publié sous une licence qui permet à chacun de l'utiliser, de l'étudier, de le modifier et de le partager"
+        },
+        "es": {
+          "name": "software de código abierto",
+          "description": "software cuyo código fuente se publica bajo una licencia que permite a cualquiera usarlo, estudiarlo, modificarlo y compartirlo"
+        },
+        "zh": {
+          "name": "开源软件",
+          "description": "源代码以允许任何人使用、研究、修改和分享的许可证发布的软件"
+        },
+        "ar": {
+          "name": "برمجيات مفتوحة المصدر",
+          "description": "برمجيات تُنشر شيفرتها المصدرية بموجب ترخيص يتيح للجميع استخدامها ودراستها وتعديلها ومشاركتها"
+        }
+      }
     },
     {
       "name": "public sector",
@@ -307,7 +855,27 @@
       "name": "federal government",
       "from": "government",
       "verb": "kind of",
-      "to": "federal"
+      "to": "federal",
+      "translations": {
+        "de": {
+          "name": "Bundesregierung"
+        },
+        "it": {
+          "name": "governo federale"
+        },
+        "fr": {
+          "name": "gouvernement fédéral"
+        },
+        "es": {
+          "name": "gobierno federal"
+        },
+        "zh": {
+          "name": "联邦政府"
+        },
+        "ar": {
+          "name": "الحكومة الاتحادية"
+        }
+      }
     },
     {
       "name": "licence cost",
@@ -317,6 +885,21 @@
       "translations": {
         "de": {
           "name": "Lizenzkosten"
+        },
+        "it": {
+          "name": "costo di licenza"
+        },
+        "fr": {
+          "name": "coût de licence"
+        },
+        "es": {
+          "name": "coste de licencia"
+        },
+        "zh": {
+          "name": "许可费用"
+        },
+        "ar": {
+          "name": "تكلفة الترخيص"
         }
       }
     },
@@ -324,57 +907,249 @@
       "name": "licence price",
       "from": "price",
       "verb": "of",
-      "to": "licence"
+      "to": "licence",
+      "translations": {
+        "de": {
+          "name": "Lizenzpreis"
+        },
+        "it": {
+          "name": "prezzo della licenza"
+        },
+        "fr": {
+          "name": "prix de la licence"
+        },
+        "es": {
+          "name": "precio de la licencia"
+        },
+        "zh": {
+          "name": "许可价格"
+        },
+        "ar": {
+          "name": "سعر الترخيص"
+        }
+      }
     },
     {
       "name": "licence price change",
       "from": "change",
       "verb": "of",
-      "to": "licence price"
+      "to": "licence price",
+      "translations": {
+        "de": {
+          "name": "Veränderung des Lizenzpreises"
+        },
+        "it": {
+          "name": "variazione del prezzo della licenza"
+        },
+        "fr": {
+          "name": "variation du prix de la licence"
+        },
+        "es": {
+          "name": "variación del precio de la licencia"
+        },
+        "zh": {
+          "name": "许可价格变化"
+        },
+        "ar": {
+          "name": "تغير سعر الترخيص"
+        }
+      }
     },
     {
       "name": "hardware upgrade",
       "from": "upgrade",
       "verb": "of",
-      "to": "hardware"
+      "to": "hardware",
+      "translations": {
+        "de": {
+          "name": "Hardware-Aufrüstung"
+        },
+        "it": {
+          "name": "aggiornamento dell'hardware"
+        },
+        "fr": {
+          "name": "mise à niveau du matériel"
+        },
+        "es": {
+          "name": "actualización de hardware"
+        },
+        "zh": {
+          "name": "硬件升级"
+        },
+        "ar": {
+          "name": "ترقية العتاد"
+        }
+      }
     },
     {
       "name": "lock-in",
       "description": "the dependency of a customer on a product that cannot be left without high switching costs, e.g. because of proprietary file formats, interfaces or licence terms",
       "from": "lock",
       "verb": "kind of",
-      "to": "in"
+      "to": "in",
+      "translations": {
+        "de": {
+          "name": "Lock-in-Effekt",
+          "description": "die Abhängigkeit eines Kunden von einem Produkt, das sich nicht ohne hohe Wechselkosten verlassen lässt, z. B. wegen proprietärer Dateiformate, Schnittstellen oder Lizenzbedingungen"
+        },
+        "it": {
+          "name": "effetto lock-in",
+          "description": "la dipendenza di un cliente da un prodotto che non può essere abbandonato senza elevati costi di passaggio, ad es. a causa di formati di file, interfacce o condizioni di licenza proprietari"
+        },
+        "fr": {
+          "name": "effet de verrouillage",
+          "description": "la dépendance d'un client envers un produit qu'il ne peut quitter sans coûts de changement élevés, p. ex. en raison de formats de fichiers, d'interfaces ou de conditions de licence propriétaires"
+        },
+        "es": {
+          "name": "efecto lock-in",
+          "description": "la dependencia de un cliente de un producto que no puede abandonar sin altos costes de cambio, p. ej. por formatos de archivo, interfaces o condiciones de licencia propietarios"
+        },
+        "zh": {
+          "name": "锁定效应",
+          "description": "客户对某一产品的依赖，若无高昂的转换成本便无法摆脱，例如由于专有的文件格式、接口或许可条款"
+        },
+        "ar": {
+          "name": "الارتباط القسري",
+          "description": "اعتماد العميل على منتج لا يمكن تركه دون تكاليف تحول مرتفعة، مثلًا بسبب صيغ الملفات أو الواجهات أو شروط الترخيص المملوكة"
+        }
+      }
     },
     {
       "name": "vendor lock-in",
       "from": "lock-in",
       "verb": "kind of",
       "to": "vendor",
-      "description": "the dependence on one supplier, because changing to another product needs a costly migration of the data, the formats and the trained staff"
+      "description": "the dependence on one supplier, because changing to another product needs a costly migration of the data, the formats and the trained staff",
+      "translations": {
+        "de": {
+          "name": "Anbieter-Lock-in",
+          "description": "die Abhängigkeit von einem einzigen Anbieter, weil der Wechsel zu einem anderen Produkt eine kostspielige Migration der Daten, der Formate und des geschulten Personals erfordert"
+        },
+        "it": {
+          "name": "lock-in del fornitore",
+          "description": "la dipendenza da un unico fornitore, perché il passaggio a un altro prodotto richiede una costosa migrazione dei dati, dei formati e del personale formato"
+        },
+        "fr": {
+          "name": "verrouillage par le fournisseur",
+          "description": "la dépendance envers un seul fournisseur, parce que le passage à un autre produit exige une migration coûteuse des données, des formats et du personnel formé"
+        },
+        "es": {
+          "name": "dependencia del proveedor",
+          "description": "la dependencia de un único proveedor, porque cambiar a otro producto requiere una costosa migración de los datos, los formatos y el personal formado"
+        },
+        "zh": {
+          "name": "供应商锁定",
+          "description": "对单一供应商的依赖，因为换用其他产品需要对数据、格式和受过培训的员工进行代价高昂的迁移"
+        },
+        "ar": {
+          "name": "الارتباط القسري بالمورّد",
+          "description": "الاعتماد على مورّد واحد، لأن الانتقال إلى منتج آخر يتطلب ترحيلًا مكلفًا للبيانات والصيغ والموظفين المدرَّبين"
+        }
+      }
     },
     {
       "name": "switching cost",
       "from": "cost",
       "verb": "of",
-      "to": "switching"
+      "to": "switching",
+      "translations": {
+        "de": {
+          "name": "Wechselkosten"
+        },
+        "it": {
+          "name": "costo di passaggio"
+        },
+        "fr": {
+          "name": "coût de changement"
+        },
+        "es": {
+          "name": "coste de cambio"
+        },
+        "zh": {
+          "name": "转换成本"
+        },
+        "ar": {
+          "name": "تكلفة التحول"
+        }
+      }
     },
     {
       "name": "open-source software value",
       "from": "value",
       "verb": "of",
-      "to": "open-source software"
+      "to": "open-source software",
+      "translations": {
+        "de": {
+          "name": "Wert der Open-Source-Software"
+        },
+        "it": {
+          "name": "valore del software open source"
+        },
+        "fr": {
+          "name": "valeur du logiciel open source"
+        },
+        "es": {
+          "name": "valor del software de código abierto"
+        },
+        "zh": {
+          "name": "开源软件价值"
+        },
+        "ar": {
+          "name": "قيمة البرمجيات مفتوحة المصدر"
+        }
+      }
     },
     {
       "name": "software spending",
       "from": "spending",
       "verb": "of",
-      "to": "software"
+      "to": "software",
+      "translations": {
+        "de": {
+          "name": "Softwareausgaben"
+        },
+        "it": {
+          "name": "esborso per software"
+        },
+        "fr": {
+          "name": "dépenses logicielles"
+        },
+        "es": {
+          "name": "desembolso en software"
+        },
+        "zh": {
+          "name": "软件支出"
+        },
+        "ar": {
+          "name": "الإنفاق على البرمجيات"
+        }
+      }
     },
     {
       "name": "software investment",
       "from": "investment",
       "verb": "of",
-      "to": "software"
+      "to": "software",
+      "translations": {
+        "de": {
+          "name": "Softwareinvestition"
+        },
+        "it": {
+          "name": "investimento in software"
+        },
+        "fr": {
+          "name": "investissement logiciel"
+        },
+        "es": {
+          "name": "inversión en software"
+        },
+        "zh": {
+          "name": "软件投资"
+        },
+        "ar": {
+          "name": "الاستثمار في البرمجيات"
+        }
+      }
     },
     {
       "name": "GDP change",
@@ -386,78 +1161,348 @@
       "name": "productivity change",
       "from": "change",
       "verb": "of",
-      "to": "productivity"
+      "to": "productivity",
+      "translations": {
+        "de": {
+          "name": "Veränderung der Produktivität"
+        },
+        "it": {
+          "name": "variazione della produttività"
+        },
+        "fr": {
+          "name": "variation de la productivité"
+        },
+        "es": {
+          "name": "variación de la productividad"
+        },
+        "zh": {
+          "name": "生产率变化"
+        },
+        "ar": {
+          "name": "تغير الإنتاجية"
+        }
+      }
     },
     {
       "name": "security incident",
       "from": "incident",
       "verb": "kind of",
-      "to": "security"
+      "to": "security",
+      "translations": {
+        "de": {
+          "name": "Sicherheitsvorfall"
+        },
+        "it": {
+          "name": "incidente di sicurezza"
+        },
+        "fr": {
+          "name": "incident de sécurité"
+        },
+        "es": {
+          "name": "incidente de seguridad"
+        },
+        "zh": {
+          "name": "安全事件"
+        },
+        "ar": {
+          "name": "حادث أمني"
+        }
+      }
     },
     {
       "name": "IT outage",
       "from": "outage",
       "verb": "kind of",
-      "to": "IT"
+      "to": "IT",
+      "translations": {
+        "de": {
+          "name": "IT-Ausfall"
+        },
+        "it": {
+          "name": "interruzione informatica"
+        },
+        "fr": {
+          "name": "panne informatique"
+        },
+        "es": {
+          "name": "interrupción informática"
+        },
+        "zh": {
+          "name": "IT 中断"
+        },
+        "ar": {
+          "name": "انقطاع تقنية المعلومات"
+        }
+      }
     },
     {
       "name": "licence cost due to proprietary software",
       "from": "proprietary software",
       "verb": "can cause",
       "to": "licence cost",
-      "description": "the fee paid to the vendor for the right to use proprietary software, which an open-source alternative does not charge"
+      "description": "the fee paid to the vendor for the right to use proprietary software, which an open-source alternative does not charge",
+      "translations": {
+        "de": {
+          "name": "Lizenzkosten durch proprietäre Software",
+          "description": "die Gebühr, die dem Anbieter für das Recht zur Nutzung proprietärer Software gezahlt wird und die eine Open-Source-Alternative nicht verlangt"
+        },
+        "it": {
+          "name": "costo di licenza dovuto al software proprietario",
+          "description": "il canone pagato al fornitore per il diritto di usare software proprietario, che un'alternativa open source non richiede"
+        },
+        "fr": {
+          "name": "coût de licence dû au logiciel propriétaire",
+          "description": "la redevance versée au fournisseur pour le droit d'utiliser un logiciel propriétaire, qu'une alternative open source ne facture pas"
+        },
+        "es": {
+          "name": "coste de licencia debido al software propietario",
+          "description": "la tarifa pagada al proveedor por el derecho a usar software propietario, que una alternativa de código abierto no cobra"
+        },
+        "zh": {
+          "name": "专有软件导致的许可费用",
+          "description": "为使用专有软件的权利而向供应商支付的费用，开源替代方案不收取此项费用"
+        },
+        "ar": {
+          "name": "تكلفة الترخيص بسبب البرمجيات المملوكة",
+          "description": "الرسوم المدفوعة للمورّد مقابل حق استخدام البرمجيات المملوكة، والتي لا يتقاضاها بديل مفتوح المصدر"
+        }
+      }
     },
     {
       "name": "licence price change due to proprietary software",
       "from": "proprietary software",
       "verb": "can cause",
       "to": "licence price change",
-      "description": "the vendor of proprietary software can raise the licence price, because the customers cannot easily switch"
+      "description": "the vendor of proprietary software can raise the licence price, because the customers cannot easily switch",
+      "translations": {
+        "de": {
+          "name": "Veränderung des Lizenzpreises durch proprietäre Software",
+          "description": "der Anbieter proprietärer Software kann den Lizenzpreis erhöhen, weil die Kunden nicht einfach wechseln können"
+        },
+        "it": {
+          "name": "variazione del prezzo della licenza dovuta al software proprietario",
+          "description": "il fornitore di software proprietario può aumentare il prezzo della licenza, perché i clienti non possono cambiare facilmente"
+        },
+        "fr": {
+          "name": "variation du prix de la licence due au logiciel propriétaire",
+          "description": "le fournisseur d'un logiciel propriétaire peut augmenter le prix de la licence, parce que les clients ne peuvent pas changer facilement"
+        },
+        "es": {
+          "name": "variación del precio de la licencia debida al software propietario",
+          "description": "el proveedor de software propietario puede subir el precio de la licencia, porque los clientes no pueden cambiar fácilmente"
+        },
+        "zh": {
+          "name": "专有软件导致的许可价格变化",
+          "description": "专有软件的供应商可以提高许可价格，因为客户无法轻易更换"
+        },
+        "ar": {
+          "name": "تغير سعر الترخيص بسبب البرمجيات المملوكة",
+          "description": "يستطيع مورّد البرمجيات المملوكة رفع سعر الترخيص، لأن العملاء لا يستطيعون التحول بسهولة"
+        }
+      }
     },
     {
       "name": "hardware upgrade due to proprietary software",
       "from": "proprietary software",
       "verb": "can cause",
       "to": "hardware upgrade",
-      "description": "a new version of a proprietary operating system or office suite can require new hardware, although the existing hardware still works"
+      "description": "a new version of a proprietary operating system or office suite can require new hardware, although the existing hardware still works",
+      "translations": {
+        "de": {
+          "name": "Hardware-Aufrüstung durch proprietäre Software",
+          "description": "eine neue Version eines proprietären Betriebssystems oder einer proprietären Office-Suite kann neue Hardware erfordern, obwohl die vorhandene Hardware noch funktioniert"
+        },
+        "it": {
+          "name": "aggiornamento dell'hardware dovuto al software proprietario",
+          "description": "una nuova versione di un sistema operativo o di una suite per ufficio proprietari può richiedere nuovo hardware, sebbene l'hardware esistente funzioni ancora"
+        },
+        "fr": {
+          "name": "mise à niveau du matériel due au logiciel propriétaire",
+          "description": "une nouvelle version d'un système d'exploitation ou d'une suite bureautique propriétaire peut exiger du nouveau matériel, bien que le matériel existant fonctionne encore"
+        },
+        "es": {
+          "name": "actualización de hardware debida al software propietario",
+          "description": "una nueva versión de un sistema operativo o de una suite ofimática propietarios puede requerir hardware nuevo, aunque el hardware existente siga funcionando"
+        },
+        "zh": {
+          "name": "专有软件导致的硬件升级",
+          "description": "专有操作系统或办公套件的新版本可能需要新硬件，尽管现有硬件仍能正常工作"
+        },
+        "ar": {
+          "name": "ترقية العتاد بسبب البرمجيات المملوكة",
+          "description": "قد يتطلب إصدار جديد من نظام تشغيل أو حزمة مكتبية مملوكة عتادًا جديدًا، رغم أن العتاد الحالي لا يزال يعمل"
+        }
+      }
     },
     {
       "name": "vendor lock-in due to proprietary software",
       "from": "proprietary software",
       "verb": "can cause",
       "to": "vendor lock-in",
-      "description": "proprietary file formats, interfaces and licence terms make it costly to leave the vendor"
+      "description": "proprietary file formats, interfaces and licence terms make it costly to leave the vendor",
+      "translations": {
+        "de": {
+          "name": "Anbieter-Lock-in durch proprietäre Software",
+          "description": "proprietäre Dateiformate, Schnittstellen und Lizenzbedingungen machen es kostspielig, den Anbieter zu verlassen"
+        },
+        "it": {
+          "name": "lock-in del fornitore dovuto al software proprietario",
+          "description": "formati di file, interfacce e condizioni di licenza proprietari rendono costoso abbandonare il fornitore"
+        },
+        "fr": {
+          "name": "verrouillage par le fournisseur dû au logiciel propriétaire",
+          "description": "les formats de fichiers, les interfaces et les conditions de licence propriétaires rendent coûteux le fait de quitter le fournisseur"
+        },
+        "es": {
+          "name": "dependencia del proveedor debida al software propietario",
+          "description": "los formatos de archivo, las interfaces y las condiciones de licencia propietarios hacen costoso abandonar al proveedor"
+        },
+        "zh": {
+          "name": "专有软件导致的供应商锁定",
+          "description": "专有的文件格式、接口和许可条款使离开该供应商的代价高昂"
+        },
+        "ar": {
+          "name": "الارتباط القسري بالمورّد بسبب البرمجيات المملوكة",
+          "description": "تجعل صيغ الملفات والواجهات وشروط الترخيص المملوكة ترك المورّد أمرًا مكلفًا"
+        }
+      }
     },
     {
       "name": "proprietary software reason",
       "description": "a reason of the potential loss of proprietary software; the page of this phrase shows the table of the reasons with the loss that each causes",
       "from": "reason",
       "verb": "of",
-      "to": "proprietary software"
+      "to": "proprietary software",
+      "translations": {
+        "de": {
+          "name": "Ursache proprietärer Software",
+          "description": "eine Ursache des potenziellen Verlusts proprietärer Software; die Seite dieser Phrase zeigt die Tabelle der Ursachen mit dem Verlust, den jede bewirkt"
+        },
+        "it": {
+          "name": "motivo del software proprietario",
+          "description": "un motivo della perdita potenziale del software proprietario; la pagina di questa frase mostra la tabella dei motivi con la perdita causata da ciascuno"
+        },
+        "fr": {
+          "name": "raison du logiciel propriétaire",
+          "description": "une raison de la perte potentielle du logiciel propriétaire ; la page de cette phrase affiche le tableau des raisons avec la perte que chacune provoque"
+        },
+        "es": {
+          "name": "motivo del software propietario",
+          "description": "un motivo de la pérdida potencial del software propietario; la página de esta frase muestra la tabla de los motivos con la pérdida que causa cada uno"
+        },
+        "zh": {
+          "name": "专有软件成因",
+          "description": "专有软件潜在损失的一个成因；此短语的页面显示各成因及其各自所造成损失的表格"
+        },
+        "ar": {
+          "name": "مسبب البرمجيات المملوكة",
+          "description": "مسبب للخسارة المحتملة للبرمجيات المملوكة؛ وتعرض صفحة هذه العبارة جدول المسببات مع الخسارة التي يسببها كل منها"
+        }
+      }
     },
     {
       "name": "licence cost (proprietary software reason)",
       "from": "licence cost",
       "verb": "is a",
-      "to": "proprietary software reason"
+      "to": "proprietary software reason",
+      "translations": {
+        "de": {
+          "name": "Lizenzkosten (Ursache proprietärer Software)"
+        },
+        "it": {
+          "name": "costo di licenza (motivo del software proprietario)"
+        },
+        "fr": {
+          "name": "coût de licence (raison du logiciel propriétaire)"
+        },
+        "es": {
+          "name": "coste de licencia (motivo del software propietario)"
+        },
+        "zh": {
+          "name": "许可费用（专有软件成因）"
+        },
+        "ar": {
+          "name": "تكلفة الترخيص (مسبب البرمجيات المملوكة)"
+        }
+      }
     },
     {
       "name": "licence price change (proprietary software reason)",
       "from": "licence price change",
       "verb": "is a",
-      "to": "proprietary software reason"
+      "to": "proprietary software reason",
+      "translations": {
+        "de": {
+          "name": "Veränderung des Lizenzpreises (Ursache proprietärer Software)"
+        },
+        "it": {
+          "name": "variazione del prezzo della licenza (motivo del software proprietario)"
+        },
+        "fr": {
+          "name": "variation du prix de la licence (raison du logiciel propriétaire)"
+        },
+        "es": {
+          "name": "variación del precio de la licencia (motivo del software propietario)"
+        },
+        "zh": {
+          "name": "许可价格变化（专有软件成因）"
+        },
+        "ar": {
+          "name": "تغير سعر الترخيص (مسبب البرمجيات المملوكة)"
+        }
+      }
     },
     {
       "name": "hardware upgrade (proprietary software reason)",
       "from": "hardware upgrade",
       "verb": "is a",
-      "to": "proprietary software reason"
+      "to": "proprietary software reason",
+      "translations": {
+        "de": {
+          "name": "Hardware-Aufrüstung (Ursache proprietärer Software)"
+        },
+        "it": {
+          "name": "aggiornamento dell'hardware (motivo del software proprietario)"
+        },
+        "fr": {
+          "name": "mise à niveau du matériel (raison du logiciel propriétaire)"
+        },
+        "es": {
+          "name": "actualización de hardware (motivo del software propietario)"
+        },
+        "zh": {
+          "name": "硬件升级（专有软件成因）"
+        },
+        "ar": {
+          "name": "ترقية العتاد (مسبب البرمجيات المملوكة)"
+        }
+      }
     },
     {
       "name": "vendor lock-in (proprietary software reason)",
       "from": "vendor lock-in",
       "verb": "is a",
-      "to": "proprietary software reason"
+      "to": "proprietary software reason",
+      "translations": {
+        "de": {
+          "name": "Anbieter-Lock-in (Ursache proprietärer Software)"
+        },
+        "it": {
+          "name": "lock-in del fornitore (motivo del software proprietario)"
+        },
+        "fr": {
+          "name": "verrouillage par le fournisseur (raison du logiciel propriétaire)"
+        },
+        "es": {
+          "name": "dependencia del proveedor (motivo del software propietario)"
+        },
+        "zh": {
+          "name": "供应商锁定（专有软件成因）"
+        },
+        "ar": {
+          "name": "الارتباط القسري بالمورّد (مسبب البرمجيات المملوكة)"
+        }
+      }
     },
     {
       "name": "potential loss",
@@ -499,19 +1544,85 @@
       "description": "the own columns of the table of the proprietary software reasons",
       "from": "proprietary software reason",
       "verb": "has a",
-      "to": "table column"
+      "to": "table column",
+      "translations": {
+        "de": {
+          "name": "Spalten der Ursachen proprietärer Software",
+          "description": "die eigenen Spalten der Tabelle der Ursachen proprietärer Software"
+        },
+        "it": {
+          "name": "colonne dei motivi del software proprietario",
+          "description": "le colonne proprie della tabella dei motivi del software proprietario"
+        },
+        "fr": {
+          "name": "colonnes des raisons du logiciel propriétaire",
+          "description": "les colonnes propres du tableau des raisons du logiciel propriétaire"
+        },
+        "es": {
+          "name": "columnas de los motivos del software propietario",
+          "description": "las columnas propias de la tabla de los motivos del software propietario"
+        },
+        "zh": {
+          "name": "专有软件成因列",
+          "description": "专有软件成因表格的专属列"
+        },
+        "ar": {
+          "name": "أعمدة مسببات البرمجيات المملوكة",
+          "description": "الأعمدة الخاصة بجدول مسببات البرمجيات المملوكة"
+        }
+      }
     },
     {
       "name": "proprietary software reason columns reason",
       "from": "proprietary software reason columns",
       "verb": "has a",
-      "to": "reason"
+      "to": "reason",
+      "translations": {
+        "de": {
+          "name": "Spalte Ursache der Ursachen proprietärer Software"
+        },
+        "it": {
+          "name": "colonna motivo dei motivi del software proprietario"
+        },
+        "fr": {
+          "name": "colonne raison des raisons du logiciel propriétaire"
+        },
+        "es": {
+          "name": "columna motivo de los motivos del software propietario"
+        },
+        "zh": {
+          "name": "专有软件成因的成因列"
+        },
+        "ar": {
+          "name": "عمود المسبب لمسببات البرمجيات المملوكة"
+        }
+      }
     },
     {
       "name": "proprietary software reason columns potential loss in EUR",
       "from": "proprietary software reason columns",
       "verb": "has a",
-      "to": "potential loss in EUR"
+      "to": "potential loss in EUR",
+      "translations": {
+        "de": {
+          "name": "Spalte potenzieller Verlust in EUR der Ursachen proprietärer Software"
+        },
+        "it": {
+          "name": "colonna perdita potenziale in EUR dei motivi del software proprietario"
+        },
+        "fr": {
+          "name": "colonne perte potentielle en EUR des raisons du logiciel propriétaire"
+        },
+        "es": {
+          "name": "columna pérdida potencial en EUR de los motivos del software propietario"
+        },
+        "zh": {
+          "name": "专有软件成因的以 EUR 计潜在损失列"
+        },
+        "ar": {
+          "name": "عمود الخسارة المحتملة بـ EUR لمسببات البرمجيات المملوكة"
+        }
+      }
     },
     {
       "from": "proprietary software reason columns potential loss in EUR",
@@ -528,13 +1639,59 @@
       "description": "the own default sorting of the table of the proprietary software reasons, the biggest potential loss on top",
       "from": "proprietary software reason",
       "verb": "has a",
-      "to": "table sort"
+      "to": "table sort",
+      "translations": {
+        "de": {
+          "name": "Sortierung der Ursachen proprietärer Software",
+          "description": "die eigene Standardsortierung der Tabelle der Ursachen proprietärer Software, der größte potenzielle Verlust oben"
+        },
+        "it": {
+          "name": "ordinamento dei motivi del software proprietario",
+          "description": "l'ordinamento predefinito proprio della tabella dei motivi del software proprietario, la perdita potenziale maggiore in alto"
+        },
+        "fr": {
+          "name": "tri des raisons du logiciel propriétaire",
+          "description": "le tri par défaut propre au tableau des raisons du logiciel propriétaire, la plus grande perte potentielle en haut"
+        },
+        "es": {
+          "name": "ordenación de los motivos del software propietario",
+          "description": "la ordenación predeterminada propia de la tabla de los motivos del software propietario, la mayor pérdida potencial arriba"
+        },
+        "zh": {
+          "name": "专有软件成因排序",
+          "description": "专有软件成因表格的专属默认排序，最大的潜在损失排在最上方"
+        },
+        "ar": {
+          "name": "فرز مسببات البرمجيات المملوكة",
+          "description": "الفرز الافتراضي الخاص بجدول مسببات البرمجيات المملوكة، والخسارة المحتملة الأكبر في الأعلى"
+        }
+      }
     },
     {
       "name": "proprietary software reason sort numeric descending of potential loss in EUR",
       "from": "proprietary software reason sort",
       "verb": "has a",
-      "to": "numeric descending of potential loss in EUR"
+      "to": "numeric descending of potential loss in EUR",
+      "translations": {
+        "de": {
+          "name": "Sortierung der Ursachen proprietärer Software numerisch absteigend nach potenziellem Verlust in EUR"
+        },
+        "it": {
+          "name": "ordinamento dei motivi del software proprietario numerico decrescente per perdita potenziale in EUR"
+        },
+        "fr": {
+          "name": "tri des raisons du logiciel propriétaire numérique décroissant selon la perte potentielle en EUR"
+        },
+        "es": {
+          "name": "ordenación de los motivos del software propietario numérica descendente por pérdida potencial en EUR"
+        },
+        "zh": {
+          "name": "专有软件成因按以 EUR 计潜在损失数值降序排序"
+        },
+        "ar": {
+          "name": "فرز تنازلي رقمي لمسببات البرمجيات المملوكة حسب الخسارة المحتملة بـ EUR"
+        }
+      }
     },
     {
       "name": "union (political)",
@@ -554,53 +1711,313 @@
     {
       "name": "Stuttgarter Zeitung (2026) Bund gibt 2025 über 481 Millionen Euro für Microsoft-Lizenzen aus",
       "description": "Brauer, M., AFP (2026): Geld spielt offenbar keine Rolle: Bund gibt 2025 über 481 Millionen Euro für Microsoft-Lizenzen aus. Stuttgarter Zeitung, 9 February 2026. Reports the answer of the German federal government to a written question of the Green member of the Bundestag Rebecca Lenhard: Microsoft products worth 274.1 million EUR were called up in 2023, 347.7 million EUR in 2024 and 481.4 million EUR for licences in 2025; the comparability with earlier answers is limited, because the group of entitled users extends beyond the ministries and their subordinate agencies.",
-      "url": "https://www.stuttgarter-zeitung.de/wissen/geld-spielt-offenbar-keine-rolle-bund-gibt-2025-ueber-481-millionen-euro-fuer-microsoft-lizenzen-78971883.html"
+      "url": "https://www.stuttgarter-zeitung.de/wissen/geld-spielt-offenbar-keine-rolle-bund-gibt-2025-ueber-481-millionen-euro-fuer-microsoft-lizenzen-78971883.html",
+      "translations": {
+        "de": {
+          "name": "Stuttgarter Zeitung (2026) Bund gibt 2025 über 481 Millionen Euro für Microsoft-Lizenzen aus",
+          "description": "Brauer, M., AFP (2026): Geld spielt offenbar keine Rolle: Bund gibt 2025 über 481 Millionen Euro für Microsoft-Lizenzen aus. Stuttgarter Zeitung, 9. Februar 2026. Berichtet über die Antwort der deutschen Bundesregierung auf eine schriftliche Frage der grünen Bundestagsabgeordneten Rebecca Lenhard: Microsoft-Produkte im Wert von 274,1 Millionen EUR wurden 2023 abgerufen, 347,7 Millionen EUR 2024 und 481,4 Millionen EUR für Lizenzen 2025; die Vergleichbarkeit mit früheren Antworten ist eingeschränkt, weil der Kreis der berechtigten Nutzer über die Ministerien und ihre nachgeordneten Behörden hinausgeht."
+        },
+        "it": {
+          "name": "Stuttgarter Zeitung (2026) Bund gibt 2025 über 481 Millionen Euro für Microsoft-Lizenzen aus",
+          "description": "Brauer, M., AFP (2026): Geld spielt offenbar keine Rolle: Bund gibt 2025 über 481 Millionen Euro für Microsoft-Lizenzen aus. Stuttgarter Zeitung, 9 febbraio 2026. Riporta la risposta del governo federale tedesco a un'interrogazione scritta della deputata verde del Bundestag Rebecca Lenhard: nel 2023 sono stati ordinati prodotti Microsoft per un valore di 274,1 milioni di EUR, nel 2024 per 347,7 milioni di EUR e nel 2025 per 481,4 milioni di EUR in licenze; la comparabilità con le risposte precedenti è limitata, perché la cerchia degli utenti aventi diritto va oltre i ministeri e le loro agenzie subordinate."
+        },
+        "fr": {
+          "name": "Stuttgarter Zeitung (2026) Bund gibt 2025 über 481 Millionen Euro für Microsoft-Lizenzen aus",
+          "description": "Brauer, M., AFP (2026) : Geld spielt offenbar keine Rolle: Bund gibt 2025 über 481 Millionen Euro für Microsoft-Lizenzen aus. Stuttgarter Zeitung, 9 février 2026. Rapporte la réponse du gouvernement fédéral allemand à une question écrite de la députée verte au Bundestag Rebecca Lenhard : des produits Microsoft d'une valeur de 274,1 millions d'EUR ont été commandés en 2023, de 347,7 millions d'EUR en 2024 et de 481,4 millions d'EUR pour des licences en 2025 ; la comparabilité avec les réponses antérieures est limitée, car le cercle des utilisateurs autorisés s'étend au-delà des ministères et de leurs agences subordonnées."
+        },
+        "es": {
+          "name": "Stuttgarter Zeitung (2026) Bund gibt 2025 über 481 Millionen Euro für Microsoft-Lizenzen aus",
+          "description": "Brauer, M., AFP (2026): Geld spielt offenbar keine Rolle: Bund gibt 2025 über 481 Millionen Euro für Microsoft-Lizenzen aus. Stuttgarter Zeitung, 9 de febrero de 2026. Informa de la respuesta del Gobierno federal alemán a una pregunta escrita de la diputada verde del Bundestag Rebecca Lenhard: se pidieron productos de Microsoft por valor de 274,1 millones de EUR en 2023, de 347,7 millones de EUR en 2024 y de 481,4 millones de EUR en licencias en 2025; la comparabilidad con respuestas anteriores es limitada, porque el grupo de usuarios con derecho va más allá de los ministerios y sus organismos subordinados."
+        },
+        "zh": {
+          "name": "Stuttgarter Zeitung (2026) Bund gibt 2025 über 481 Millionen Euro für Microsoft-Lizenzen aus",
+          "description": "Brauer, M., AFP（2026）：Geld spielt offenbar keine Rolle: Bund gibt 2025 über 481 Millionen Euro für Microsoft-Lizenzen aus。Stuttgarter Zeitung，2026 年 2 月 9 日。报道了德国联邦政府对绿党联邦议院议员 Rebecca Lenhard 书面质询的答复：2023 年订购了价值 2.741 亿 EUR 的微软产品，2024 年为 3.477 亿 EUR，2025 年用于许可证的为 4.814 亿 EUR；与以往答复的可比性有限，因为有权使用的用户范围超出了各部委及其下属机构。"
+        },
+        "ar": {
+          "name": "Stuttgarter Zeitung (2026) Bund gibt 2025 über 481 Millionen Euro für Microsoft-Lizenzen aus",
+          "description": "Brauer, M., AFP (2026): Geld spielt offenbar keine Rolle: Bund gibt 2025 über 481 Millionen Euro für Microsoft-Lizenzen aus. Stuttgarter Zeitung، 9 فبراير 2026. يعرض رد الحكومة الاتحادية الألمانية على سؤال مكتوب من عضوة البوندستاغ عن حزب الخضر Rebecca Lenhard: طُلبت منتجات مايكروسوفت بقيمة 274.1 مليون EUR في 2023، و347.7 مليون EUR في 2024، و481.4 مليون EUR للتراخيص في 2025؛ وقابلية المقارنة مع الإجابات السابقة محدودة، لأن دائرة المستخدمين المستحقين تتجاوز الوزارات والهيئات التابعة لها."
+        }
+      }
     },
     {
       "name": "Microsoft (2025) Microsoft 365 packaging and pricing updates 2026",
       "description": "Microsoft (2025): Microsoft 365 packaging and pricing updates, announced 4 December 2025, effective 1 July 2026, commercial list prices in USD per user and month: Microsoft 365 E3 from 36.00 to 39.00 (8 percent), Microsoft 365 E5 from 57.00 to 60.00 (5 percent), Microsoft 365 F3 from 8.00 to 10.00 (25 percent); existing customers keep the current price until renewal.",
-      "url": "https://www.microsoft.com/en-us/licensing/news/2026-M365-Packaging-Pricing-Updates"
+      "url": "https://www.microsoft.com/en-us/licensing/news/2026-M365-Packaging-Pricing-Updates",
+      "translations": {
+        "de": {
+          "name": "Microsoft (2025) Microsoft 365 packaging and pricing updates 2026",
+          "description": "Microsoft (2025): Microsoft 365 packaging and pricing updates, angekündigt am 4. Dezember 2025, gültig ab 1. Juli 2026, kommerzielle Listenpreise in USD pro Benutzer und Monat: Microsoft 365 E3 von 36,00 auf 39,00 (8 Prozent), Microsoft 365 E5 von 57,00 auf 60,00 (5 Prozent), Microsoft 365 F3 von 8,00 auf 10,00 (25 Prozent); Bestandskunden behalten den aktuellen Preis bis zur Verlängerung."
+        },
+        "it": {
+          "name": "Microsoft (2025) Microsoft 365 packaging and pricing updates 2026",
+          "description": "Microsoft (2025): Microsoft 365 packaging and pricing updates, annunciati il 4 dicembre 2025, in vigore dal 1° luglio 2026, prezzi di listino commerciali in USD per utente e mese: Microsoft 365 E3 da 36,00 a 39,00 (8 per cento), Microsoft 365 E5 da 57,00 a 60,00 (5 per cento), Microsoft 365 F3 da 8,00 a 10,00 (25 per cento); i clienti esistenti mantengono il prezzo attuale fino al rinnovo."
+        },
+        "fr": {
+          "name": "Microsoft (2025) Microsoft 365 packaging and pricing updates 2026",
+          "description": "Microsoft (2025) : Microsoft 365 packaging and pricing updates, annoncées le 4 décembre 2025, en vigueur à partir du 1er juillet 2026, prix catalogue commerciaux en USD par utilisateur et par mois : Microsoft 365 E3 de 36,00 à 39,00 (8 pour cent), Microsoft 365 E5 de 57,00 à 60,00 (5 pour cent), Microsoft 365 F3 de 8,00 à 10,00 (25 pour cent) ; les clients existants conservent le prix actuel jusqu'au renouvellement."
+        },
+        "es": {
+          "name": "Microsoft (2025) Microsoft 365 packaging and pricing updates 2026",
+          "description": "Microsoft (2025): Microsoft 365 packaging and pricing updates, anunciadas el 4 de diciembre de 2025, vigentes desde el 1 de julio de 2026, precios de lista comerciales en USD por usuario y mes: Microsoft 365 E3 de 36,00 a 39,00 (8 por ciento), Microsoft 365 E5 de 57,00 a 60,00 (5 por ciento), Microsoft 365 F3 de 8,00 a 10,00 (25 por ciento); los clientes existentes mantienen el precio actual hasta la renovación."
+        },
+        "zh": {
+          "name": "Microsoft (2025) Microsoft 365 packaging and pricing updates 2026",
+          "description": "Microsoft（2025）：Microsoft 365 packaging and pricing updates，于 2025 年 12 月 4 日宣布，自 2026 年 7 月 1 日起生效，以 USD 计的每用户每月商业标价：Microsoft 365 E3 从 36.00 涨至 39.00（8%），Microsoft 365 E5 从 57.00 涨至 60.00（5%），Microsoft 365 F3 从 8.00 涨至 10.00（25%）；现有客户在续订前保持当前价格。"
+        },
+        "ar": {
+          "name": "Microsoft (2025) Microsoft 365 packaging and pricing updates 2026",
+          "description": "Microsoft (2025): Microsoft 365 packaging and pricing updates، أُعلن عنها في 4 ديسمبر 2025، وتسري اعتبارًا من 1 يوليو 2026، أسعار القائمة التجارية بـ USD لكل مستخدم وشهر: Microsoft 365 E3 من 36.00 إلى 39.00 (8 في المئة)، وMicrosoft 365 E5 من 57.00 إلى 60.00 (5 في المئة)، وMicrosoft 365 F3 من 8.00 إلى 10.00 (25 في المئة)؛ ويحتفظ العملاء الحاليون بالسعر الحالي حتى التجديد."
+        }
+      }
     },
     {
       "name": "Le Monde Informatique (2012) Munich LiMux cost comparison",
       "description": "Elyan, J., IDG NS (2012): Munich économise 11 millions d'euros en passant à Linux. Le Monde Informatique, 27 November 2012. Reports the cost comparison published by the city of Munich for the migration of about 11'000 users: the migration to LiMux and OpenOffice cost 22.8 million EUR, a migration to Windows 7 and Office 2010 would have cost a little over 34 million EUR and one to Windows 7 and OpenOffice 29.9 million EUR; LiMux saved 6.8 million EUR of software licences compared to Microsoft Office on Windows 7 and 4.7 million EUR of hardware upgrades, because LiMux runs on the existing hardware. A study of HP for Microsoft disputed the savings but was never published.",
-      "url": "https://www.lemondeinformatique.fr/actualites/lire-munich-economise-11-millions-d-euros-en-passant-a-linux-51432.html"
+      "url": "https://www.lemondeinformatique.fr/actualites/lire-munich-economise-11-millions-d-euros-en-passant-a-linux-51432.html",
+      "translations": {
+        "de": {
+          "name": "Le Monde Informatique (2012) Kostenvergleich LiMux München",
+          "description": "Elyan, J., IDG NS (2012): Munich économise 11 millions d'euros en passant à Linux. Le Monde Informatique, 27. November 2012. Berichtet über den von der Stadt München veröffentlichten Kostenvergleich für die Migration von rund 11.000 Benutzern: Die Migration auf LiMux und OpenOffice kostete 22,8 Millionen EUR, eine Migration auf Windows 7 und Office 2010 hätte etwas über 34 Millionen EUR gekostet und eine auf Windows 7 und OpenOffice 29,9 Millionen EUR; LiMux sparte 6,8 Millionen EUR an Softwarelizenzen gegenüber Microsoft Office unter Windows 7 und 4,7 Millionen EUR an Hardware-Aufrüstungen, weil LiMux auf der vorhandenen Hardware läuft. Eine Studie von HP für Microsoft bestritt die Einsparungen, wurde aber nie veröffentlicht."
+        },
+        "it": {
+          "name": "Le Monde Informatique (2012) confronto dei costi LiMux di Monaco di Baviera",
+          "description": "Elyan, J., IDG NS (2012): Munich économise 11 millions d'euros en passant à Linux. Le Monde Informatique, 27 novembre 2012. Riporta il confronto dei costi pubblicato dalla città di Monaco di Baviera per la migrazione di circa 11.000 utenti: la migrazione a LiMux e OpenOffice è costata 22,8 milioni di EUR, una migrazione a Windows 7 e Office 2010 sarebbe costata poco più di 34 milioni di EUR e una a Windows 7 e OpenOffice 29,9 milioni di EUR; LiMux ha fatto risparmiare 6,8 milioni di EUR di licenze software rispetto a Microsoft Office su Windows 7 e 4,7 milioni di EUR di aggiornamenti dell'hardware, perché LiMux funziona sull'hardware esistente. Uno studio di HP per Microsoft ha contestato i risparmi, ma non è mai stato pubblicato."
+        },
+        "fr": {
+          "name": "Le Monde Informatique (2012) comparaison des coûts LiMux de Munich",
+          "description": "Elyan, J., IDG NS (2012) : Munich économise 11 millions d'euros en passant à Linux. Le Monde Informatique, 27 novembre 2012. Rapporte la comparaison des coûts publiée par la ville de Munich pour la migration d'environ 11 000 utilisateurs : la migration vers LiMux et OpenOffice a coûté 22,8 millions d'EUR, une migration vers Windows 7 et Office 2010 aurait coûté un peu plus de 34 millions d'EUR et une vers Windows 7 et OpenOffice 29,9 millions d'EUR ; LiMux a économisé 6,8 millions d'EUR de licences logicielles par rapport à Microsoft Office sous Windows 7 et 4,7 millions d'EUR de mises à niveau du matériel, car LiMux fonctionne sur le matériel existant. Une étude de HP pour Microsoft a contesté les économies, mais n'a jamais été publiée."
+        },
+        "es": {
+          "name": "Le Monde Informatique (2012) comparación de costes de LiMux en Múnich",
+          "description": "Elyan, J., IDG NS (2012): Munich économise 11 millions d'euros en passant à Linux. Le Monde Informatique, 27 de noviembre de 2012. Informa de la comparación de costes publicada por la ciudad de Múnich para la migración de unos 11 000 usuarios: la migración a LiMux y OpenOffice costó 22,8 millones de EUR, una migración a Windows 7 y Office 2010 habría costado algo más de 34 millones de EUR y una a Windows 7 y OpenOffice 29,9 millones de EUR; LiMux ahorró 6,8 millones de EUR en licencias de software frente a Microsoft Office en Windows 7 y 4,7 millones de EUR en actualizaciones de hardware, porque LiMux funciona en el hardware existente. Un estudio de HP para Microsoft cuestionó el ahorro, pero nunca se publicó."
+        },
+        "zh": {
+          "name": "Le Monde Informatique (2012) 慕尼黑 LiMux 成本比较",
+          "description": "Elyan, J., IDG NS（2012）：Munich économise 11 millions d'euros en passant à Linux。Le Monde Informatique，2012 年 11 月 27 日。报道了慕尼黑市就约 11,000 名用户的迁移公布的成本比较：迁移到 LiMux 和 OpenOffice 花费了 2,280 万 EUR，迁移到 Windows 7 和 Office 2010 将花费略高于 3,400 万 EUR，迁移到 Windows 7 和 OpenOffice 将花费 2,990 万 EUR；与 Windows 7 上的 Microsoft Office 相比，LiMux 节省了 680 万 EUR 的软件许可费用和 470 万 EUR 的硬件升级费用，因为 LiMux 可在现有硬件上运行。HP 为微软所做的一项研究对节省额提出异议，但从未公布。"
+        },
+        "ar": {
+          "name": "Le Monde Informatique (2012) مقارنة تكاليف LiMux في ميونخ",
+          "description": "Elyan, J., IDG NS (2012): Munich économise 11 millions d'euros en passant à Linux. Le Monde Informatique، 27 نوفمبر 2012. يعرض مقارنة التكاليف التي نشرتها مدينة ميونخ لترحيل نحو 11,000 مستخدم: كلّف الترحيل إلى LiMux وOpenOffice مبلغ 22.8 مليون EUR، وكان الترحيل إلى Windows 7 وOffice 2010 سيكلّف ما يزيد قليلًا على 34 مليون EUR، والترحيل إلى Windows 7 وOpenOffice مبلغ 29.9 مليون EUR؛ ووفّر LiMux مبلغ 6.8 مليون EUR من تراخيص البرمجيات مقارنةً بـ Microsoft Office على Windows 7، و4.7 مليون EUR من ترقيات العتاد، لأن LiMux يعمل على العتاد الموجود. وقد طعنت دراسة أجرتها HP لصالح مايكروسوفت في هذه الوفورات، لكنها لم تُنشر قط."
+        }
+      }
     },
     {
       "name": "Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich",
       "description": "State government of Schleswig-Holstein, Ministry of Digitalisation (2025): Digitale Souveränität ist möglich und wirtschaftlich, 4 December 2025. The switch to open-source software saves more than 15 million EUR of licence costs, against nine million EUR of one-time investments planned for 2026 for the migration and the development of the open-source solutions; nearly 80 percent of all workplaces outside the tax administration use LibreOffice. heise online (7 December 2025) reports the 15 million EUR as the saving of 2026 alone, with similar amounts in the following years.",
-      "url": "https://www.schleswig-holstein.de/DE/landesregierung/ministerien-behoerden/I/_startseite/Artikel2025/IV/251204_cds_digitale_souveraenitaet"
+      "url": "https://www.schleswig-holstein.de/DE/landesregierung/ministerien-behoerden/I/_startseite/Artikel2025/IV/251204_cds_digitale_souveraenitaet",
+      "translations": {
+        "de": {
+          "name": "Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich",
+          "description": "Landesregierung Schleswig-Holstein, Ministerium für Digitalisierung (2025): Digitale Souveränität ist möglich und wirtschaftlich, 4. Dezember 2025. Der Umstieg auf Open-Source-Software spart mehr als 15 Millionen EUR an Lizenzkosten, denen neun Millionen EUR an einmaligen Investitionen gegenüberstehen, die für 2026 für die Migration und die Entwicklung der Open-Source-Lösungen geplant sind; fast 80 Prozent aller Arbeitsplätze außerhalb der Steuerverwaltung nutzen LibreOffice. heise online (7. Dezember 2025) nennt die 15 Millionen EUR als die Einsparung allein des Jahres 2026, mit ähnlichen Beträgen in den Folgejahren."
+        },
+        "it": {
+          "name": "Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich",
+          "description": "Governo del Land Schleswig-Holstein, Ministero della Digitalizzazione (2025): Digitale Souveränität ist möglich und wirtschaftlich, 4 dicembre 2025. Il passaggio al software open source fa risparmiare più di 15 milioni di EUR di costi di licenza, a fronte di nove milioni di EUR di investimenti una tantum previsti per il 2026 per la migrazione e lo sviluppo delle soluzioni open source; quasi l'80 per cento di tutte le postazioni di lavoro al di fuori dell'amministrazione fiscale usa LibreOffice. heise online (7 dicembre 2025) riporta i 15 milioni di EUR come il risparmio del solo 2026, con importi simili negli anni successivi."
+        },
+        "fr": {
+          "name": "Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich",
+          "description": "Gouvernement du Land de Schleswig-Holstein, ministère de la Numérisation (2025) : Digitale Souveränität ist möglich und wirtschaftlich, 4 décembre 2025. Le passage aux logiciels open source permet d'économiser plus de 15 millions d'EUR de coûts de licence, contre neuf millions d'EUR d'investissements ponctuels prévus pour 2026 pour la migration et le développement des solutions open source ; près de 80 pour cent de tous les postes de travail hors de l'administration fiscale utilisent LibreOffice. heise online (7 décembre 2025) présente les 15 millions d'EUR comme l'économie de la seule année 2026, avec des montants similaires les années suivantes."
+        },
+        "es": {
+          "name": "Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich",
+          "description": "Gobierno del estado federado de Schleswig-Holstein, Ministerio de Digitalización (2025): Digitale Souveränität ist möglich und wirtschaftlich, 4 de diciembre de 2025. El cambio al software de código abierto ahorra más de 15 millones de EUR en costes de licencia, frente a nueve millones de EUR de inversiones únicas previstas para 2026 para la migración y el desarrollo de las soluciones de código abierto; casi el 80 por ciento de todos los puestos de trabajo fuera de la administración tributaria usan LibreOffice. heise online (7 de diciembre de 2025) presenta los 15 millones de EUR como el ahorro de 2026 solamente, con importes similares en los años siguientes."
+        },
+        "zh": {
+          "name": "Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich",
+          "description": "石勒苏益格-荷尔斯泰因州政府，数字化部（2025）：Digitale Souveränität ist möglich und wirtschaftlich，2025 年 12 月 4 日。改用开源软件可节省超过 1,500 万 EUR 的许可费用，而为迁移和开发开源解决方案计划于 2026 年进行的一次性投资为 900 万 EUR；税务管理部门以外近 80% 的工作岗位使用 LibreOffice。heise online（2025 年 12 月 7 日）报道称，这 1,500 万 EUR 仅为 2026 年一年的节省额，此后各年的金额相近。"
+        },
+        "ar": {
+          "name": "Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich",
+          "description": "حكومة ولاية شليسفيغ هولشتاين، وزارة الرقمنة (2025): Digitale Souveränität ist möglich und wirtschaftlich، 4 ديسمبر 2025. يوفّر التحول إلى البرمجيات مفتوحة المصدر أكثر من 15 مليون EUR من تكاليف التراخيص، مقابل تسعة ملايين EUR من الاستثمارات لمرة واحدة المخطط لها في 2026 للترحيل ولتطوير الحلول مفتوحة المصدر؛ ويستخدم ما يقرب من 80 في المئة من جميع أماكن العمل خارج الإدارة الضريبية LibreOffice. وتذكر heise online (7 ديسمبر 2025) أن مبلغ 15 مليون EUR هو وفر عام 2026 وحده، مع مبالغ مماثلة في السنوات التالية."
+        }
+      }
     },
     {
       "name": "Blind et al. (2021) The impact of Open Source Software and Hardware on the EU economy",
       "description": "Blind, K., Böhm, M., Grzegorzewska, P., Katz, A., Muto, S., Pätsch, S., Schubert, T. (2021): The impact of Open Source Software and Hardware on technological independence, competitiveness and innovation in the EU economy. Final study report for the European Commission, DG CONNECT. Companies located in the EU invested around 1 billion EUR in open-source software in 2018, which resulted in an impact on the European economy of between 65 and 95 billion EUR; the cost-benefit ratio is above 1:4; an increase of 10 percent of the open-source contributions would annually generate an additional 0.4 to 0.6 percent GDP and more than 600 additional ICT start-ups; by procuring open-source instead of proprietary software the public sector could reduce the total cost of ownership and avoid vendor lock-in.",
       "doi": "10.2759/526721",
-      "url": "https://digital-strategy.ec.europa.eu/en/library/study-about-impact-open-source-software-and-hardware-technological-independence-competitiveness-and"
+      "url": "https://digital-strategy.ec.europa.eu/en/library/study-about-impact-open-source-software-and-hardware-technological-independence-competitiveness-and",
+      "translations": {
+        "de": {
+          "name": "Blind et al. (2021) The impact of Open Source Software and Hardware on the EU economy",
+          "description": "Blind, K., Böhm, M., Grzegorzewska, P., Katz, A., Muto, S., Pätsch, S., Schubert, T. (2021): The impact of Open Source Software and Hardware on technological independence, competitiveness and innovation in the EU economy. Abschließender Studienbericht für die Europäische Kommission, GD CONNECT. In der EU ansässige Unternehmen investierten 2018 rund 1 Milliarde EUR in Open-Source-Software, was zu einer Wirkung auf die europäische Wirtschaft von 65 bis 95 Milliarden EUR führte; das Kosten-Nutzen-Verhältnis liegt über 1:4; eine Steigerung der Open-Source-Beiträge um 10 Prozent würde jährlich zusätzlich 0,4 bis 0,6 Prozent BIP und mehr als 600 zusätzliche IKT-Start-ups hervorbringen; indem der öffentliche Sektor Open-Source- statt proprietärer Software beschafft, könnte er die Gesamtbetriebskosten senken und einen Anbieter-Lock-in vermeiden."
+        },
+        "it": {
+          "name": "Blind et al. (2021) The impact of Open Source Software and Hardware on the EU economy",
+          "description": "Blind, K., Böhm, M., Grzegorzewska, P., Katz, A., Muto, S., Pätsch, S., Schubert, T. (2021): The impact of Open Source Software and Hardware on technological independence, competitiveness and innovation in the EU economy. Rapporto finale dello studio per la Commissione europea, DG CONNECT. Le imprese con sede nell'UE hanno investito circa 1 miliardo di EUR in software open source nel 2018, il che ha prodotto un impatto sull'economia europea compreso tra 65 e 95 miliardi di EUR; il rapporto costi-benefici è superiore a 1:4; un aumento del 10 per cento dei contributi open source genererebbe ogni anno dallo 0,4 allo 0,6 per cento di PIL in più e oltre 600 start-up TIC aggiuntive; acquistando software open source anziché proprietario, il settore pubblico potrebbe ridurre il costo totale di proprietà ed evitare il lock-in del fornitore."
+        },
+        "fr": {
+          "name": "Blind et al. (2021) The impact of Open Source Software and Hardware on the EU economy",
+          "description": "Blind, K., Böhm, M., Grzegorzewska, P., Katz, A., Muto, S., Pätsch, S., Schubert, T. (2021) : The impact of Open Source Software and Hardware on technological independence, competitiveness and innovation in the EU economy. Rapport d'étude final pour la Commission européenne, DG CONNECT. Les entreprises établies dans l'UE ont investi environ 1 milliard d'EUR dans les logiciels open source en 2018, ce qui a entraîné un impact sur l'économie européenne compris entre 65 et 95 milliards d'EUR ; le rapport coûts-bénéfices est supérieur à 1:4 ; une augmentation de 10 pour cent des contributions open source générerait chaque année 0,4 à 0,6 pour cent de PIB supplémentaire et plus de 600 start-up TIC supplémentaires ; en achetant des logiciels open source plutôt que propriétaires, le secteur public pourrait réduire le coût total de possession et éviter le verrouillage par le fournisseur."
+        },
+        "es": {
+          "name": "Blind et al. (2021) The impact of Open Source Software and Hardware on the EU economy",
+          "description": "Blind, K., Böhm, M., Grzegorzewska, P., Katz, A., Muto, S., Pätsch, S., Schubert, T. (2021): The impact of Open Source Software and Hardware on technological independence, competitiveness and innovation in the EU economy. Informe final del estudio para la Comisión Europea, DG CONNECT. Las empresas ubicadas en la UE invirtieron alrededor de 1000 millones de EUR en software de código abierto en 2018, lo que tuvo un impacto en la economía europea de entre 65 000 y 95 000 millones de EUR; la relación coste-beneficio es superior a 1:4; un aumento del 10 por ciento de las contribuciones de código abierto generaría cada año entre un 0,4 y un 0,6 por ciento adicional de PIB y más de 600 empresas emergentes de TIC adicionales; adquiriendo software de código abierto en lugar de propietario, el sector público podría reducir el coste total de propiedad y evitar la dependencia del proveedor."
+        },
+        "zh": {
+          "name": "Blind et al. (2021) The impact of Open Source Software and Hardware on the EU economy",
+          "description": "Blind, K., Böhm, M., Grzegorzewska, P., Katz, A., Muto, S., Pätsch, S., Schubert, T.（2021）：The impact of Open Source Software and Hardware on technological independence, competitiveness and innovation in the EU economy。为欧盟委员会 DG CONNECT 撰写的最终研究报告。2018 年，位于欧盟的企业在开源软件上投资约 10 亿 EUR，对欧洲经济产生了 650 亿至 950 亿 EUR 的影响；成本收益比高于 1:4；开源贡献增加 10% 每年将额外带来 0.4% 至 0.6% 的国内生产总值以及 600 多家新增信息通信技术初创企业；公共部门通过采购开源软件而非专有软件，可以降低总拥有成本并避免供应商锁定。"
+        },
+        "ar": {
+          "name": "Blind et al. (2021) The impact of Open Source Software and Hardware on the EU economy",
+          "description": "Blind, K., Böhm, M., Grzegorzewska, P., Katz, A., Muto, S., Pätsch, S., Schubert, T. (2021): The impact of Open Source Software and Hardware on technological independence, competitiveness and innovation in the EU economy. التقرير النهائي للدراسة المقدَّم إلى المفوضية الأوروبية، DG CONNECT. استثمرت الشركات الموجودة في الاتحاد الأوروبي نحو 1 مليار EUR في البرمجيات مفتوحة المصدر في 2018، ما أسفر عن أثر في الاقتصاد الأوروبي يتراوح بين 65 و95 مليار EUR؛ ونسبة التكلفة إلى المنفعة أعلى من 1:4؛ ومن شأن زيادة المساهمات في البرمجيات مفتوحة المصدر بنسبة 10 في المئة أن تولّد سنويًا 0.4 إلى 0.6 في المئة إضافية من الناتج المحلي الإجمالي وأكثر من 600 شركة ناشئة إضافية في مجال تكنولوجيا المعلومات والاتصالات؛ ومن خلال شراء البرمجيات مفتوحة المصدر بدلًا من البرمجيات المملوكة، يمكن للقطاع العام خفض التكلفة الإجمالية للملكية وتجنب الارتباط القسري بالمورّد."
+        }
+      }
     },
     {
       "name": "Hoffmann, Nagle & Zhou (2024) The Value of Open Source Software",
       "description": "Hoffmann, M., Nagle, F., Zhou, Y. (2024): The Value of Open Source Software. Harvard Business School Strategy Unit Working Paper 24-038, not peer reviewed. Based on the Census II of free and open source software and BuiltWith: the supply-side value, the cost to recreate the most widely used open-source software once, is 4.15 billion USD, while the demand-side value, the cost if every firm had to rebuild the open-source software it uses, is 8.8 trillion USD; firms would need to spend 3.5 times more on software than they currently do if open-source software did not exist.",
-      "url": "https://papers.ssrn.com/abstract=4693148"
+      "url": "https://papers.ssrn.com/abstract=4693148",
+      "translations": {
+        "de": {
+          "name": "Hoffmann, Nagle & Zhou (2024) The Value of Open Source Software",
+          "description": "Hoffmann, M., Nagle, F., Zhou, Y. (2024): The Value of Open Source Software. Harvard Business School Strategy Unit Working Paper 24-038, ohne Peer-Review. Auf Grundlage des Census II der freien und Open-Source-Software und von BuiltWith: Der angebotsseitige Wert, die Kosten, die meistgenutzte Open-Source-Software einmal neu zu erstellen, beträgt 4,15 Milliarden USD, während der nachfrageseitige Wert, die Kosten, wenn jedes Unternehmen die von ihm genutzte Open-Source-Software neu erstellen müsste, 8,8 Billionen USD beträgt; Unternehmen müssten 3,5-mal mehr für Software ausgeben als heute, wenn es keine Open-Source-Software gäbe."
+        },
+        "it": {
+          "name": "Hoffmann, Nagle & Zhou (2024) The Value of Open Source Software",
+          "description": "Hoffmann, M., Nagle, F., Zhou, Y. (2024): The Value of Open Source Software. Harvard Business School Strategy Unit Working Paper 24-038, non sottoposto a revisione paritaria. Sulla base del Census II del software libero e open source e di BuiltWith: il valore dal lato dell'offerta, il costo per ricreare una volta il software open source più utilizzato, è di 4,15 miliardi di USD, mentre il valore dal lato della domanda, il costo se ogni impresa dovesse ricostruire il software open source che usa, è di 8,8 mila miliardi di USD; le imprese dovrebbero spendere 3,5 volte di più in software rispetto a quanto spendono attualmente se il software open source non esistesse."
+        },
+        "fr": {
+          "name": "Hoffmann, Nagle & Zhou (2024) The Value of Open Source Software",
+          "description": "Hoffmann, M., Nagle, F., Zhou, Y. (2024) : The Value of Open Source Software. Harvard Business School Strategy Unit Working Paper 24-038, non évalué par les pairs. Sur la base du Census II des logiciels libres et open source et de BuiltWith : la valeur côté offre, le coût pour recréer une fois les logiciels open source les plus utilisés, est de 4,15 milliards d'USD, tandis que la valeur côté demande, le coût si chaque entreprise devait reconstruire les logiciels open source qu'elle utilise, est de 8,8 billions d'USD ; les entreprises devraient dépenser 3,5 fois plus en logiciels qu'elles ne le font actuellement si les logiciels open source n'existaient pas."
+        },
+        "es": {
+          "name": "Hoffmann, Nagle & Zhou (2024) The Value of Open Source Software",
+          "description": "Hoffmann, M., Nagle, F., Zhou, Y. (2024): The Value of Open Source Software. Harvard Business School Strategy Unit Working Paper 24-038, sin revisión por pares. Basado en el Census II del software libre y de código abierto y en BuiltWith: el valor por el lado de la oferta, el coste de recrear una vez el software de código abierto más utilizado, es de 4150 millones de USD, mientras que el valor por el lado de la demanda, el coste si cada empresa tuviera que reconstruir el software de código abierto que usa, es de 8,8 billones de USD; las empresas tendrían que gastar 3,5 veces más en software de lo que gastan actualmente si el software de código abierto no existiera."
+        },
+        "zh": {
+          "name": "Hoffmann, Nagle & Zhou (2024) The Value of Open Source Software",
+          "description": "Hoffmann, M., Nagle, F., Zhou, Y.（2024）：The Value of Open Source Software。Harvard Business School Strategy Unit Working Paper 24-038，未经同行评审。基于自由及开源软件普查 Census II 和 BuiltWith：供给侧价值，即将使用最广泛的开源软件重新开发一次的成本，为 41.5 亿 USD，而需求侧价值，即每家企业都必须重新开发其所使用的开源软件时的成本，为 8.8 万亿 USD；如果开源软件不存在，企业在软件上的支出将需要比目前多 3.5 倍。"
+        },
+        "ar": {
+          "name": "Hoffmann, Nagle & Zhou (2024) The Value of Open Source Software",
+          "description": "Hoffmann, M., Nagle, F., Zhou, Y. (2024): The Value of Open Source Software. Harvard Business School Strategy Unit Working Paper 24-038، غير خاضعة لمراجعة الأقران. استنادًا إلى Census II للبرمجيات الحرة ومفتوحة المصدر وإلى BuiltWith: تبلغ القيمة من جانب العرض، أي تكلفة إعادة إنشاء البرمجيات مفتوحة المصدر الأكثر استخدامًا مرة واحدة، 4.15 مليار USD، في حين تبلغ القيمة من جانب الطلب، أي التكلفة لو اضطرت كل شركة إلى إعادة بناء البرمجيات مفتوحة المصدر التي تستخدمها، 8.8 تريليون USD؛ وكانت الشركات ستحتاج إلى إنفاق ما يزيد بـ 3.5 أضعاف على البرمجيات مقارنةً بما تنفقه حاليًا لو لم تكن البرمجيات مفتوحة المصدر موجودة."
+        }
+      }
     },
     {
       "name": "Greenstein & Nagle (2014)",
       "description": "Greenstein, S., Nagle, F. (2014): Digital dark matter and the economic contribution of Apache. Research Policy 43(4), 623-631. Based on a 1 percent sample of all outward-facing web servers in the United States, the use of Apache potentially accounts for a mismeasurement of somewhere between 2 and 12 billion USD, between 1.3 and 8.7 percent of the stock of prepackaged software in the private fixed investment of the United States.",
-      "doi": "10.1016/j.respol.2014.01.003"
+      "doi": "10.1016/j.respol.2014.01.003",
+      "translations": {
+        "de": {
+          "name": "Greenstein & Nagle (2014)",
+          "description": "Greenstein, S., Nagle, F. (2014): Digital dark matter and the economic contribution of Apache. Research Policy 43(4), 623-631. Auf Grundlage einer Stichprobe von 1 Prozent aller nach außen gerichteten Webserver in den Vereinigten Staaten steht die Nutzung von Apache möglicherweise für eine Fehlmessung von irgendwo zwischen 2 und 12 Milliarden USD, zwischen 1,3 und 8,7 Prozent des Bestands an Standardsoftware in den privaten Anlageinvestitionen der Vereinigten Staaten."
+        },
+        "it": {
+          "name": "Greenstein & Nagle (2014)",
+          "description": "Greenstein, S., Nagle, F. (2014): Digital dark matter and the economic contribution of Apache. Research Policy 43(4), 623-631. Sulla base di un campione dell'1 per cento di tutti i server web rivolti all'esterno negli Stati Uniti, l'uso di Apache rappresenta potenzialmente un errore di misurazione compreso tra 2 e 12 miliardi di USD, tra l'1,3 e l'8,7 per cento dello stock di software preconfezionato negli investimenti fissi privati degli Stati Uniti."
+        },
+        "fr": {
+          "name": "Greenstein & Nagle (2014)",
+          "description": "Greenstein, S., Nagle, F. (2014) : Digital dark matter and the economic contribution of Apache. Research Policy 43(4), 623-631. Sur la base d'un échantillon de 1 pour cent de tous les serveurs web tournés vers l'extérieur aux États-Unis, l'utilisation d'Apache représente potentiellement une erreur de mesure comprise entre 2 et 12 milliards d'USD, entre 1,3 et 8,7 pour cent du stock de logiciels prêts à l'emploi dans l'investissement fixe privé des États-Unis."
+        },
+        "es": {
+          "name": "Greenstein & Nagle (2014)",
+          "description": "Greenstein, S., Nagle, F. (2014): Digital dark matter and the economic contribution of Apache. Research Policy 43(4), 623-631. Sobre la base de una muestra del 1 por ciento de todos los servidores web orientados al exterior en los Estados Unidos, el uso de Apache explica potencialmente un error de medición de entre 2000 y 12 000 millones de USD, entre el 1,3 y el 8,7 por ciento del stock de software preempaquetado en la inversión fija privada de los Estados Unidos."
+        },
+        "zh": {
+          "name": "Greenstein & Nagle (2014)",
+          "description": "Greenstein, S., Nagle, F.（2014）：Digital dark matter and the economic contribution of Apache。Research Policy 43(4)，623-631。基于美国所有面向外部的 Web 服务器 1% 的样本，Apache 的使用可能造成 20 亿至 120 亿 USD 之间的计量误差，相当于美国私人固定投资中套装软件存量的 1.3% 至 8.7%。"
+        },
+        "ar": {
+          "name": "Greenstein & Nagle (2014)",
+          "description": "Greenstein, S., Nagle, F. (2014): Digital dark matter and the economic contribution of Apache. Research Policy 43(4)، 623-631. استنادًا إلى عينة بنسبة 1 في المئة من جميع خوادم الويب الموجهة إلى الخارج في الولايات المتحدة، قد يفسّر استخدام أباتشي خطأً في القياس يتراوح بين 2 و12 مليار USD، أي بين 1.3 و8.7 في المئة من رصيد البرمجيات الجاهزة في الاستثمار الثابت الخاص للولايات المتحدة."
+        }
+      }
     },
     {
       "name": "Nagle (2019) Open Source Software and Firm Productivity",
       "description": "Nagle, F. (2019): Open Source Software and Firm Productivity. Management Science 65(3), 1191-1215. Free open-source software has a positive and significant value-added return for firms with an ecosystem of complementary capabilities and none for firms without it; for these firms a 1 percent increase in the use of free open-source software leads to an increase of the value-added productivity of between 0.002 and 0.008 percent; the effect is smaller for larger firms.",
-      "doi": "10.1287/mnsc.2017.2977"
+      "doi": "10.1287/mnsc.2017.2977",
+      "translations": {
+        "de": {
+          "name": "Nagle (2019) Open Source Software and Firm Productivity",
+          "description": "Nagle, F. (2019): Open Source Software and Firm Productivity. Management Science 65(3), 1191-1215. Freie Open-Source-Software hat eine positive und signifikante Wertschöpfungsrendite für Unternehmen mit einem Ökosystem komplementärer Fähigkeiten und keine für Unternehmen ohne ein solches; für diese Unternehmen führt eine Steigerung der Nutzung freier Open-Source-Software um 1 Prozent zu einer Steigerung der Wertschöpfungsproduktivität zwischen 0,002 und 0,008 Prozent; der Effekt ist bei größeren Unternehmen kleiner."
+        },
+        "it": {
+          "name": "Nagle (2019) Open Source Software and Firm Productivity",
+          "description": "Nagle, F. (2019): Open Source Software and Firm Productivity. Management Science 65(3), 1191-1215. Il software libero e open source ha un rendimento in valore aggiunto positivo e significativo per le imprese con un ecosistema di capacità complementari e nessuno per le imprese che ne sono prive; per queste imprese un aumento dell'1 per cento nell'uso di software libero e open source porta a un aumento della produttività in valore aggiunto compreso tra lo 0,002 e lo 0,008 per cento; l'effetto è minore per le imprese più grandi."
+        },
+        "fr": {
+          "name": "Nagle (2019) Open Source Software and Firm Productivity",
+          "description": "Nagle, F. (2019) : Open Source Software and Firm Productivity. Management Science 65(3), 1191-1215. Les logiciels libres et open source ont un rendement en valeur ajoutée positif et significatif pour les entreprises disposant d'un écosystème de capacités complémentaires et aucun pour les entreprises qui n'en disposent pas ; pour ces entreprises, une augmentation de 1 pour cent de l'utilisation de logiciels libres et open source entraîne une hausse de la productivité en valeur ajoutée comprise entre 0,002 et 0,008 pour cent ; l'effet est plus faible pour les grandes entreprises."
+        },
+        "es": {
+          "name": "Nagle (2019) Open Source Software and Firm Productivity",
+          "description": "Nagle, F. (2019): Open Source Software and Firm Productivity. Management Science 65(3), 1191-1215. El software libre y de código abierto tiene un rendimiento de valor añadido positivo y significativo para las empresas con un ecosistema de capacidades complementarias y ninguno para las empresas sin él; para estas empresas, un aumento del 1 por ciento en el uso de software libre y de código abierto conduce a un aumento de la productividad del valor añadido de entre el 0,002 y el 0,008 por ciento; el efecto es menor en las empresas más grandes."
+        },
+        "zh": {
+          "name": "Nagle (2019) Open Source Software and Firm Productivity",
+          "description": "Nagle, F.（2019）：Open Source Software and Firm Productivity。Management Science 65(3)，1191-1215。对于拥有互补能力生态系统的企业，自由开源软件带来正向且显著的增加值回报，而对于没有该生态系统的企业则没有回报；对于这些企业，自由开源软件的使用增加 1% 会使增加值生产率提高 0.002% 至 0.008%；对较大的企业而言，该效应较小。"
+        },
+        "ar": {
+          "name": "Nagle (2019) Open Source Software and Firm Productivity",
+          "description": "Nagle, F. (2019): Open Source Software and Firm Productivity. Management Science 65(3)، 1191-1215. للبرمجيات الحرة مفتوحة المصدر عائد إيجابي ومعنوي من حيث القيمة المضافة للشركات التي تمتلك منظومة من القدرات التكميلية، ولا عائد لها للشركات التي تفتقر إليها؛ وبالنسبة لهذه الشركات تؤدي زيادة استخدام البرمجيات الحرة مفتوحة المصدر بنسبة 1 في المئة إلى زيادة إنتاجية القيمة المضافة بنسبة تتراوح بين 0.002 و0.008 في المئة؛ ويكون الأثر أصغر في الشركات الأكبر."
+        }
+      }
     },
     {
       "name": "CSRB (2024) Review of the Summer 2023 Microsoft Exchange Online Intrusion",
       "description": "Cyber Safety Review Board (2024): Review of the Summer 2023 Microsoft Exchange Online Intrusion, 20 March 2024. The threat actor Storm-0558 compromised the Microsoft Exchange Online mailboxes of 22 enterprise organizations and 503 related personal accounts worldwide and downloaded approximately 60'000 emails from the US State Department alone; the intrusion was preventable and succeeded because of a cascade of security failures at Microsoft, whose security culture was inadequate and requires an overhaul.",
-      "url": "https://www.cisa.gov/sites/default/files/2025-03/CSRBReviewOfTheSummer2023MEOIntrusion508.pdf"
+      "url": "https://www.cisa.gov/sites/default/files/2025-03/CSRBReviewOfTheSummer2023MEOIntrusion508.pdf",
+      "translations": {
+        "de": {
+          "name": "CSRB (2024) Review of the Summer 2023 Microsoft Exchange Online Intrusion",
+          "description": "Cyber Safety Review Board (2024): Review of the Summer 2023 Microsoft Exchange Online Intrusion, 20. März 2024. Der Bedrohungsakteur Storm-0558 kompromittierte weltweit die Microsoft-Exchange-Online-Postfächer von 22 Unternehmensorganisationen und 503 zugehörige persönliche Konten und lud allein vom US-Außenministerium rund 60.000 E-Mails herunter; das Eindringen war vermeidbar und gelang wegen einer Kaskade von Sicherheitsmängeln bei Microsoft, dessen Sicherheitskultur unzureichend war und einer grundlegenden Überholung bedarf."
+        },
+        "it": {
+          "name": "CSRB (2024) Review of the Summer 2023 Microsoft Exchange Online Intrusion",
+          "description": "Cyber Safety Review Board (2024): Review of the Summer 2023 Microsoft Exchange Online Intrusion, 20 marzo 2024. L'attore della minaccia Storm-0558 ha compromesso in tutto il mondo le caselle di posta Microsoft Exchange Online di 22 organizzazioni aziendali e 503 account personali collegati e ha scaricato circa 60.000 e-mail dal solo Dipartimento di Stato degli Stati Uniti; l'intrusione era evitabile ed è riuscita a causa di una cascata di carenze di sicurezza presso Microsoft, la cui cultura della sicurezza era inadeguata e richiede una revisione profonda."
+        },
+        "fr": {
+          "name": "CSRB (2024) Review of the Summer 2023 Microsoft Exchange Online Intrusion",
+          "description": "Cyber Safety Review Board (2024) : Review of the Summer 2023 Microsoft Exchange Online Intrusion, 20 mars 2024. L'acteur malveillant Storm-0558 a compromis dans le monde entier les boîtes aux lettres Microsoft Exchange Online de 22 organisations d'entreprise et 503 comptes personnels associés et a téléchargé environ 60 000 e-mails rien qu'au Département d'État des États-Unis ; l'intrusion était évitable et a réussi en raison d'une cascade de défaillances de sécurité chez Microsoft, dont la culture de sécurité était inadéquate et nécessite une refonte."
+        },
+        "es": {
+          "name": "CSRB (2024) Review of the Summer 2023 Microsoft Exchange Online Intrusion",
+          "description": "Cyber Safety Review Board (2024): Review of the Summer 2023 Microsoft Exchange Online Intrusion, 20 de marzo de 2024. El actor de amenazas Storm-0558 comprometió en todo el mundo los buzones de Microsoft Exchange Online de 22 organizaciones empresariales y 503 cuentas personales relacionadas y descargó aproximadamente 60 000 correos electrónicos solo del Departamento de Estado de los Estados Unidos; la intrusión era evitable y tuvo éxito debido a una cascada de fallos de seguridad en Microsoft, cuya cultura de seguridad era inadecuada y requiere una revisión a fondo."
+        },
+        "zh": {
+          "name": "CSRB (2024) Review of the Summer 2023 Microsoft Exchange Online Intrusion",
+          "description": "Cyber Safety Review Board（2024）：Review of the Summer 2023 Microsoft Exchange Online Intrusion，2024 年 3 月 20 日。威胁行为者 Storm-0558 入侵了全球 22 个企业组织的 Microsoft Exchange Online 邮箱以及 503 个相关个人账户，仅从美国国务院就下载了约 60,000 封电子邮件；此次入侵本可避免，之所以得逞是因为微软一连串的安全失误，其安全文化存在不足，需要彻底改革。"
+        },
+        "ar": {
+          "name": "CSRB (2024) Review of the Summer 2023 Microsoft Exchange Online Intrusion",
+          "description": "Cyber Safety Review Board (2024): Review of the Summer 2023 Microsoft Exchange Online Intrusion، 20 مارس 2024. اخترقت الجهة المهدِّدة Storm-0558 صناديق بريد Microsoft Exchange Online التابعة لـ 22 مؤسسة تجارية و503 حسابات شخصية مرتبطة بها حول العالم، ونزّلت نحو 60,000 رسالة بريد إلكتروني من وزارة الخارجية الأمريكية وحدها؛ وكان من الممكن منع الاختراق، وقد نجح بسبب سلسلة متتالية من الإخفاقات الأمنية لدى مايكروسوفت، التي كانت ثقافتها الأمنية غير كافية وتتطلب إصلاحًا شاملًا."
+        }
+      }
     },
     {
       "name": "Parametrix (2024) CrowdStrike's impact on the Fortune 500",
       "description": "Parametrix (2024): CrowdStrike's impact on the Fortune 500. The total direct financial loss facing the US Fortune 500 companies, excluding Microsoft, from the CrowdStrike outage of 19 July 2024 is 5.4 billion USD.",
-      "url": "https://parametrixinsurance.com/reports-white-papers/crowdstrikes-impact-on-the-fortune-500"
+      "url": "https://parametrixinsurance.com/reports-white-papers/crowdstrikes-impact-on-the-fortune-500",
+      "translations": {
+        "de": {
+          "name": "Parametrix (2024) CrowdStrike's impact on the Fortune 500",
+          "description": "Parametrix (2024): CrowdStrike's impact on the Fortune 500. Der gesamte direkte finanzielle Verlust, dem die US-amerikanischen Fortune-500-Unternehmen ohne Microsoft durch den CrowdStrike-Ausfall vom 19. Juli 2024 gegenüberstehen, beträgt 5,4 Milliarden USD."
+        },
+        "it": {
+          "name": "Parametrix (2024) CrowdStrike's impact on the Fortune 500",
+          "description": "Parametrix (2024): CrowdStrike's impact on the Fortune 500. La perdita finanziaria diretta totale che le aziende statunitensi della Fortune 500, esclusa Microsoft, devono affrontare a causa dell'interruzione di CrowdStrike del 19 luglio 2024 è di 5,4 miliardi di USD."
+        },
+        "fr": {
+          "name": "Parametrix (2024) CrowdStrike's impact on the Fortune 500",
+          "description": "Parametrix (2024) : CrowdStrike's impact on the Fortune 500. La perte financière directe totale à laquelle font face les entreprises américaines du Fortune 500, hors Microsoft, du fait de la panne CrowdStrike du 19 juillet 2024 s'élève à 5,4 milliards d'USD."
+        },
+        "es": {
+          "name": "Parametrix (2024) CrowdStrike's impact on the Fortune 500",
+          "description": "Parametrix (2024): CrowdStrike's impact on the Fortune 500. La pérdida financiera directa total que afrontan las empresas estadounidenses de Fortune 500, excluida Microsoft, por la interrupción de CrowdStrike del 19 de julio de 2024 es de 5400 millones de USD."
+        },
+        "zh": {
+          "name": "Parametrix (2024) CrowdStrike's impact on the Fortune 500",
+          "description": "Parametrix（2024）：CrowdStrike's impact on the Fortune 500。不包括微软在内，美国财富500强企业因 2024 年 7 月 19 日 CrowdStrike 中断事件而面临的直接财务损失总额为 54 亿 USD。"
+        },
+        "ar": {
+          "name": "Parametrix (2024) CrowdStrike's impact on the Fortune 500",
+          "description": "Parametrix (2024): CrowdStrike's impact on the Fortune 500. يبلغ إجمالي الخسارة المالية المباشرة التي تواجهها شركات فورتشن 500 الأمريكية، باستثناء مايكروسوفت، جراء انقطاع كراودسترايك في 19 يوليو 2024، 5.4 مليار USD."
+        }
+      }
     }
   ],
   "values": [

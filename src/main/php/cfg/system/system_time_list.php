@@ -71,6 +71,21 @@ class system_time_list
     // a step of the report of the whole run below these seconds is only part of the sum of the small steps
     const float REPORT_MIN_STEP_SEC = 0.5;
     const string SMALL_STEPS = 'others below';
+    // the status line of a read names the first names of its data and the number of the others
+    // e.g. '"PV capacity", "Switzerland", "nuclear power plant" ... and 306 more'
+    const int READ_NAMES = 3;
+    const string READ_NAME_START = '"';
+    const string READ_NAME_SEP = '", "';
+    const string READ_NAME_END = '"';
+    const string READ_MORE_BEFORE = ' ... and ';
+    const string READ_MORE = ' more';
+    // the status line names the data for the user and in brackets the step with the sql for the developer
+    // e.g. '"PV capacity" ... and 306 more (db_read of sql value_list_by_phr_lst)'
+    const string STATUS_SEP = ', ';
+    const string STATUS_SQL = ' of sql ';
+    const string STATUS_STEP_START = ' (';
+    const string STATUS_STEP_END = ')';
+    const string STATUS_ROWS_OF = ' of ';
 
     /*
      * object vars
@@ -86,13 +101,130 @@ class system_time_list
     private string $cur_cat = '';
     // the sections around the current section with the outermost first
     private array $pre_cats = [];
-    // called with the category of each switch, so that the test log can show what a long test does; null outside the tests
+    // called with the category of each switch but of a sql creation and again while a step runs (progress), so that
+    // the test log can show what a long test does; null outside the tests
     public ?Closure $on_switch = null;
+    // the last data step e.g. of the phrase data, the phrase it works on and the name of the last created sql, which a status line names
+    public string $data_step = '';
+    public string $phrase_name = '';
+    public string $sql_name = '';
+    // the data of the read that runs e.g. '"PV capacity" ... and 306 more' (start_read)
+    private string $read_of = '';
+    // the position of a long loop e.g. 1200 of 5000 rows (progress_rows); a total of 0 for no loop
+    private int $row_pos = 0;
+    private int $row_total = 0;
 
 
     /*
      * interface
      */
+
+    /**
+     * @param string $step the category counted now e.g. "db_read"
+     * @return string the step of a status line with the data of the read or else the phrase and the last data step
+     *                and in brackets the step with the sql e.g. ""PV capacity" ... and 306 more (db_read of sql value_list_by_phr_lst)"
+     */
+    function status_step(string $step): string
+    {
+        // the data of the read names what is loaded now better than the data step before it; the phrase first,
+        // because it changes more often than the data step and the user knows it
+        $data = $this->read_of;
+        if ($data == '') {
+            $data = implode(self::STATUS_SEP, array_filter([$this->phrase_name, $this->data_step]));
+        }
+        // the position of a long loop, so that the user sees how far it is
+        if ($this->row_total > 0) {
+            $rows = $this->row_pos . self::STATUS_ROWS_OF . $this->row_total;
+            $data = implode(self::STATUS_SEP, array_filter([$data, $rows]));
+        }
+        // the step and the sql in brackets, because they are the technical names for the developer
+        $technical = $step;
+        if ($this->sql_name != '') {
+            $technical .= self::STATUS_SQL . $this->sql_name;
+        }
+        $result = $technical;
+        if ($data != '') {
+            $result = $data . self::STATUS_STEP_START . $technical . self::STATUS_STEP_END;
+        }
+        return $result;
+    }
+
+    /**
+     * name the data of a read in the status line until end_read, so that the user sees which data a slow read loads,
+     * without the position of a loop around it, whose rows are not the rows of the read
+     *
+     * @param array $names the names of the selection e.g. of the phrases of the values; empty to name no data
+     * @return void
+     */
+    function start_read(array $names): void
+    {
+        $this->end_rows();
+        $this->read_of = '';
+        if ($names != []) {
+            $shown = array_slice($names, 0, self::READ_NAMES);
+            $more = count($names) - count($shown);
+            $this->read_of = self::READ_NAME_START . implode(self::READ_NAME_SEP, $shown) . self::READ_NAME_END;
+            if ($more > 0) {
+                $this->read_of .= self::READ_MORE_BEFORE . $more . self::READ_MORE;
+            }
+        }
+    }
+
+    /**
+     * the data of the read is not named by the steps after it
+     * @return void
+     */
+    function end_read(): void
+    {
+        $this->read_of = '';
+    }
+
+    /**
+     * name the step that runs again without a switch, so that the listener can send its due status line also while
+     * one step runs for seconds e.g. a database read (sql_db::pg_wait_with_status)
+     *
+     * @return void
+     */
+    function progress(): void
+    {
+        if ($this->on_switch !== null) {
+            ($this->on_switch)($this->cur_cat);
+        }
+    }
+
+    /**
+     * name the position of a long php loop in the status line until end_rows and name the step again, so that the
+     * listener sends its due line also while the loop runs; called per row, because the listener sends at most once
+     * per period
+     *
+     * @param int $pos the number of the rows done e.g. 1200 of the rows of a read that are mapped
+     * @param int $total the number of all rows of the loop e.g. 5000
+     * @return void
+     */
+    function progress_rows(int $pos, int $total): void
+    {
+        $this->row_pos = $pos;
+        $this->row_total = $total;
+        $this->progress();
+    }
+
+    /**
+     * the position of the loop is not named by the steps after it
+     * @return void
+     */
+    function end_rows(): void
+    {
+        $this->row_total = 0;
+    }
+
+    /**
+     * @return bool true if a listener waits for the steps e.g. for the status lines of a slow api call
+     */
+    function has_listener(): bool
+    {
+        $result = ($this->on_switch !== null);
+        return $result;
+    }
 
     /**
      * start the timing of a section within the current section or, without a type, end the
@@ -105,6 +237,7 @@ class system_time_list
      */
     function switch(string $typ = '', bool $do_snap = false): void
     {
+        $ended = $this->cur_cat;
         // stop current time measurement
         $this->stop();
         if ($typ == '') {
@@ -120,9 +253,26 @@ class system_time_list
             // start time counting
             $this->start($typ);
         }
-        if ($this->on_switch !== null) {
+        if ($this->on_switch !== null and !$this->is_sql_create_switch($ended)) {
             ($this->on_switch)($this->cur_cat);
         }
+    }
+
+    /**
+     * start counting a database write with its own sql name, because only the creation of a select names its sql
+     * (see sql_creator::sql), so that e.g. the insert of a warning is not shown as the select that has been run before
+     *
+     * @param string $sql_name the name of the prepared write e.g. sys_log_insert_01151501005
+     * @param string $status what the write adds that a visitor of the page may see e.g. the text of a warning (sql_par::status)
+     * @return void
+     */
+    function switch_write(string $sql_name, string $status = ''): void
+    {
+        $this->sql_name = $sql_name;
+        if ($status != '') {
+            $this->sql_name .= ': ' . $status;
+        }
+        $this->switch(system_time_type::DB_WRITE);
     }
 
     /**
@@ -412,6 +562,19 @@ class system_time_list
         // switch to previous category and continue with time counting
         $this->cur_cat = array_pop($this->pre_cats) ?? '';
         $this->start($this->cur_cat);
+    }
+
+    /**
+     * the creation of a sql takes microseconds, so its start and its end name no step, which a status line
+     * would else show for as long as the read after it runs (docs/llm/log/2026-12-18_npp_page_loading.md)
+     *
+     * @param string $ended the category that the switch has ended e.g. sql_create at the end of sql_creator::sql
+     * @return bool true if the switch starts or ends the creation of a sql
+     */
+    private function is_sql_create_switch(string $ended): bool
+    {
+        $result = ($ended == system_time_type::SQL_CREATE or $this->cur_cat == system_time_type::SQL_CREATE);
+        return $result;
     }
 
     /**

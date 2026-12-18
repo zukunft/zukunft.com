@@ -19,7 +19,33 @@
     },
     {
       "name": "overstated",
-      "description": "shown as larger or better than it is e.g. the efficacy of a drug in the published literature compared to all trial results"
+      "description": "shown as larger or better than it is e.g. the efficacy of a drug in the published literature compared to all trial results",
+      "translations": {
+        "de": {
+          "name": "überschätzt",
+          "description": "größer oder besser dargestellt, als es ist, z. B. die Wirksamkeit eines Medikaments in der veröffentlichten Literatur im Vergleich zu allen Versuchsergebnissen"
+        },
+        "it": {
+          "name": "sovrastimato",
+          "description": "presentato come più grande o migliore di quanto sia, ad es. l'efficacia di un farmaco nella letteratura pubblicata rispetto a tutti i risultati delle sperimentazioni"
+        },
+        "fr": {
+          "name": "surestimé",
+          "description": "présenté comme plus grand ou meilleur qu'il ne l'est, p. ex. l'efficacité d'un médicament dans la littérature publiée par rapport à l'ensemble des résultats des essais"
+        },
+        "es": {
+          "name": "sobrestimado",
+          "description": "presentado como mayor o mejor de lo que es, p. ej. la eficacia de un fármaco en la literatura publicada en comparación con todos los resultados de los ensayos"
+        },
+        "zh": {
+          "name": "夸大",
+          "description": "被呈现得比实际更大或更好，例如已发表文献中某种药物的功效与所有试验结果相比"
+        },
+        "ar": {
+          "name": "مبالغ فيه",
+          "description": "يُعرض على أنه أكبر أو أفضل مما هو عليه، مثل فعالية دواء في الأدبيات المنشورة مقارنةً بجميع نتائج التجارب"
+        }
+      }
     },
     {
       "name": "research"
@@ -32,11 +58,63 @@
     },
     {
       "name": "overrun",
-      "description": "the amount by which the actual value exceeds the planned or estimated value"
+      "description": "the amount by which the actual value exceeds the planned or estimated value",
+      "translations": {
+        "de": {
+          "name": "Überschreitung",
+          "description": "der Betrag, um den der tatsächliche Wert den geplanten oder geschätzten Wert übersteigt"
+        },
+        "it": {
+          "name": "sforamento",
+          "description": "l'importo di cui il valore effettivo supera il valore pianificato o stimato"
+        },
+        "fr": {
+          "name": "dépassement",
+          "description": "le montant dont la valeur réelle dépasse la valeur prévue ou estimée"
+        },
+        "es": {
+          "name": "rebasamiento",
+          "description": "la cantidad en la que el valor real supera el valor previsto o estimado"
+        },
+        "zh": {
+          "name": "超出额",
+          "description": "实际值超出计划值或估计值的数额"
+        },
+        "ar": {
+          "name": "تجاوز",
+          "description": "المقدار الذي تتجاوز به القيمة الفعلية القيمة المخططة أو المقدرة"
+        }
+      }
     },
     {
       "name": "vote",
-      "description": "the choice of a voter for a candidate or party in an election"
+      "description": "the choice of a voter for a candidate or party in an election",
+      "translations": {
+        "de": {
+          "name": "Stimme",
+          "description": "die Entscheidung eines Wählers für einen Kandidaten oder eine Partei bei einer Wahl"
+        },
+        "it": {
+          "name": "voto",
+          "description": "la scelta di un elettore per un candidato o un partito in un'elezione"
+        },
+        "fr": {
+          "name": "suffrage",
+          "description": "le choix d'un électeur pour un candidat ou un parti lors d'une élection"
+        },
+        "es": {
+          "name": "voto",
+          "description": "la elección de un votante por un candidato o un partido en unas elecciones"
+        },
+        "zh": {
+          "name": "选票",
+          "description": "选民在选举中对候选人或政党的选择"
+        },
+        "ar": {
+          "name": "صوت",
+          "description": "اختيار الناخب لمرشح أو حزب في انتخابات"
+        }
+      }
     },
     {
       "name": "share"
@@ -46,47 +124,295 @@
     },
     {
       "name": "intent",
-      "description": "the stated plan of a person to do something e.g. to take a vaccine"
+      "description": "the stated plan of a person to do something e.g. to take a vaccine",
+      "translations": {
+        "de": {
+          "name": "Absicht",
+          "description": "der erklärte Plan einer Person, etwas zu tun, z. B. sich impfen zu lassen"
+        },
+        "it": {
+          "name": "intenzione",
+          "description": "il proposito dichiarato di una persona di fare qualcosa, ad es. di vaccinarsi"
+        },
+        "fr": {
+          "name": "intention",
+          "description": "le projet déclaré d'une personne de faire quelque chose, p. ex. de se faire vacciner"
+        },
+        "es": {
+          "name": "intención",
+          "description": "el plan declarado de una persona de hacer algo, p. ej. vacunarse"
+        },
+        "zh": {
+          "name": "意愿",
+          "description": "一个人表明的做某事的打算，例如接种疫苗"
+        },
+        "ar": {
+          "name": "نية",
+          "description": "الخطة المعلنة لشخص للقيام بشيء ما، مثل تلقي لقاح"
+        }
+      }
     },
     {
       "name": "vaccination"
     },
     {
-      "name": "risk"
+      "name": "risk",
+      "translations": {
+        "de": {
+          "name": "Risiko"
+        },
+        "it": {
+          "name": "rischio"
+        },
+        "fr": {
+          "name": "risque"
+        },
+        "es": {
+          "name": "riesgo"
+        },
+        "zh": {
+          "name": "风险"
+        },
+        "ar": {
+          "name": "خطر"
+        }
+      }
     },
     {
       "name": "misjudged",
-      "description": "estimated wrongly e.g. a risk that is feared more or less than its actual probability and damage justify"
+      "description": "estimated wrongly e.g. a risk that is feared more or less than its actual probability and damage justify",
+      "translations": {
+        "de": {
+          "name": "falsch eingeschätzt",
+          "description": "falsch geschätzt, z. B. ein Risiko, das mehr oder weniger gefürchtet wird, als seine tatsächliche Wahrscheinlichkeit und sein Schaden rechtfertigen"
+        },
+        "it": {
+          "name": "mal valutato",
+          "description": "stimato in modo errato, ad es. un rischio temuto più o meno di quanto giustifichino la sua probabilità effettiva e il suo danno"
+        },
+        "fr": {
+          "name": "mal évalué",
+          "description": "estimé de manière erronée, p. ex. un risque craint plus ou moins que ne le justifient sa probabilité réelle et ses dommages"
+        },
+        "es": {
+          "name": "mal estimado",
+          "description": "estimado erróneamente, p. ej. un riesgo que se teme más o menos de lo que justifican su probabilidad real y su daño"
+        },
+        "zh": {
+          "name": "误判",
+          "description": "估计错误，例如人们对某种风险的恐惧程度高于或低于其实际概率和损害所应有的程度"
+        },
+        "ar": {
+          "name": "مساء تقديره",
+          "description": "مقدَّر بشكل خاطئ، مثل خطر يُخشى أكثر أو أقل مما يبرره احتماله الفعلي وضرره"
+        }
+      }
     },
     {
       "name": "advice",
-      "description": "a recommendation of an expert e.g. of a broker or financial adviser on how to invest savings"
+      "description": "a recommendation of an expert e.g. of a broker or financial adviser on how to invest savings",
+      "translations": {
+        "de": {
+          "name": "Beratung",
+          "description": "eine Empfehlung einer Fachperson, z. B. eines Brokers oder Finanzberaters, wie Ersparnisse angelegt werden sollen"
+        },
+        "it": {
+          "name": "consulenza",
+          "description": "una raccomandazione di un esperto, ad es. di un broker o di un consulente finanziario, su come investire i risparmi"
+        },
+        "fr": {
+          "name": "conseil",
+          "description": "une recommandation d'un expert, p. ex. d'un courtier ou d'un conseiller financier, sur la manière de placer l'épargne"
+        },
+        "es": {
+          "name": "asesoramiento",
+          "description": "una recomendación de un experto, p. ej. de un corredor o asesor financiero, sobre cómo invertir los ahorros"
+        },
+        "zh": {
+          "name": "建议",
+          "description": "专家的推荐，例如经纪人或理财顾问关于如何投资储蓄的推荐"
+        },
+        "ar": {
+          "name": "مشورة",
+          "description": "توصية من خبير، مثل وسيط أو مستشار مالي، بشأن كيفية استثمار المدخرات"
+        }
+      }
     },
     {
       "name": "conflicted",
-      "description": "influenced by a conflict of interest e.g. an adviser who is paid more for recommending one product than another"
+      "description": "influenced by a conflict of interest e.g. an adviser who is paid more for recommending one product than another",
+      "translations": {
+        "de": {
+          "name": "interessenkonfliktbehaftet",
+          "description": "von einem Interessenkonflikt beeinflusst, z. B. ein Berater, der für die Empfehlung eines Produkts mehr bezahlt wird als für die eines anderen"
+        },
+        "it": {
+          "name": "in conflitto di interessi",
+          "description": "influenzato da un conflitto di interessi, ad es. un consulente che è pagato di più per raccomandare un prodotto piuttosto che un altro"
+        },
+        "fr": {
+          "name": "en conflit d'intérêts",
+          "description": "influencé par un conflit d'intérêts, p. ex. un conseiller qui est mieux payé pour recommander un produit plutôt qu'un autre"
+        },
+        "es": {
+          "name": "con conflicto de intereses",
+          "description": "influido por un conflicto de intereses, p. ej. un asesor al que se le paga más por recomendar un producto que otro"
+        },
+        "zh": {
+          "name": "存在利益冲突",
+          "description": "受利益冲突影响，例如推荐某一产品比推荐另一产品获得更多报酬的顾问"
+        },
+        "ar": {
+          "name": "متضارب المصالح",
+          "description": "متأثر بتضارب المصالح، مثل مستشار يُدفع له أكثر مقابل التوصية بمنتج بدلاً من آخر"
+        }
+      }
     },
     {
       "name": "antidepressant",
-      "description": "a drug used to treat depression"
+      "description": "a drug used to treat depression",
+      "translations": {
+        "de": {
+          "name": "Antidepressivum",
+          "description": "ein Medikament zur Behandlung von Depressionen"
+        },
+        "it": {
+          "name": "antidepressivo",
+          "description": "un farmaco usato per trattare la depressione"
+        },
+        "fr": {
+          "name": "antidépresseur",
+          "description": "un médicament utilisé pour traiter la dépression"
+        },
+        "es": {
+          "name": "antidepresivo",
+          "description": "un fármaco utilizado para tratar la depresión"
+        },
+        "zh": {
+          "name": "抗抑郁药",
+          "description": "用于治疗抑郁症的药物"
+        },
+        "ar": {
+          "name": "مضاد للاكتئاب",
+          "description": "دواء يُستخدم لعلاج الاكتئاب"
+        }
+      }
     },
     {
       "name": "trial"
     },
     {
-      "name": "positive"
+      "name": "positive",
+      "translations": {
+        "de": {
+          "name": "positiv"
+        },
+        "it": {
+          "name": "positivo"
+        },
+        "fr": {
+          "name": "positif"
+        },
+        "es": {
+          "name": "positivo"
+        },
+        "zh": {
+          "name": "阳性"
+        },
+        "ar": {
+          "name": "إيجابي"
+        }
+      }
     },
     {
       "name": "published",
-      "description": "made public e.g. a trial result in a journal article"
+      "description": "made public e.g. a trial result in a journal article",
+      "translations": {
+        "de": {
+          "name": "veröffentlicht",
+          "description": "öffentlich gemacht, z. B. ein Versuchsergebnis in einem Fachzeitschriftenartikel"
+        },
+        "it": {
+          "name": "pubblicato",
+          "description": "reso pubblico, ad es. il risultato di una sperimentazione in un articolo di rivista"
+        },
+        "fr": {
+          "name": "publié",
+          "description": "rendu public, p. ex. un résultat d'essai dans un article de revue"
+        },
+        "es": {
+          "name": "publicado",
+          "description": "hecho público, p. ej. el resultado de un ensayo en un artículo de revista"
+        },
+        "zh": {
+          "name": "已发表",
+          "description": "已公开，例如期刊文章中的试验结果"
+        },
+        "ar": {
+          "name": "منشور",
+          "description": "مُعلَن للعموم، مثل نتيجة تجربة في مقال بمجلة علمية"
+        }
+      }
     },
     {
       "name": "unpublished",
-      "description": "not made public e.g. a completed trial whose results were never published in a journal"
+      "description": "not made public e.g. a completed trial whose results were never published in a journal",
+      "translations": {
+        "de": {
+          "name": "unveröffentlicht",
+          "description": "nicht öffentlich gemacht, z. B. ein abgeschlossener Versuch, dessen Ergebnisse nie in einer Fachzeitschrift veröffentlicht wurden"
+        },
+        "it": {
+          "name": "non pubblicato",
+          "description": "non reso pubblico, ad es. una sperimentazione conclusa i cui risultati non sono mai stati pubblicati in una rivista"
+        },
+        "fr": {
+          "name": "non publié",
+          "description": "non rendu public, p. ex. un essai terminé dont les résultats n'ont jamais été publiés dans une revue"
+        },
+        "es": {
+          "name": "no publicado",
+          "description": "no hecho público, p. ej. un ensayo finalizado cuyos resultados nunca se publicaron en una revista"
+        },
+        "zh": {
+          "name": "未发表",
+          "description": "未公开，例如结果从未在期刊上发表的已完成试验"
+        },
+        "ar": {
+          "name": "غير منشور",
+          "description": "غير مُعلَن للعموم، مثل تجربة مكتملة لم تُنشر نتائجها قط في مجلة علمية"
+        }
+      }
     },
     {
       "name": "FDA",
-      "description": "the Food and Drug Administration of the United States, the agency that approves drugs and holds the results of all trials submitted for an approval"
+      "description": "the Food and Drug Administration of the United States, the agency that approves drugs and holds the results of all trials submitted for an approval",
+      "translations": {
+        "de": {
+          "name": "FDA",
+          "description": "die Food and Drug Administration der Vereinigten Staaten, die Behörde, die Medikamente zulässt und die Ergebnisse aller für eine Zulassung eingereichten Versuche verwahrt"
+        },
+        "it": {
+          "name": "FDA",
+          "description": "la Food and Drug Administration degli Stati Uniti, l'agenzia che approva i farmaci e detiene i risultati di tutte le sperimentazioni presentate per un'approvazione"
+        },
+        "fr": {
+          "name": "FDA",
+          "description": "la Food and Drug Administration des États-Unis, l'agence qui autorise les médicaments et détient les résultats de tous les essais soumis pour une autorisation"
+        },
+        "es": {
+          "name": "FDA",
+          "description": "la Food and Drug Administration de los Estados Unidos, la agencia que aprueba los fármacos y conserva los resultados de todos los ensayos presentados para una aprobación"
+        },
+        "zh": {
+          "name": "FDA",
+          "description": "美国食品药品监督管理局（Food and Drug Administration），即批准药物并保存为申请批准而提交的所有试验结果的机构"
+        },
+        "ar": {
+          "name": "FDA",
+          "description": "إدارة الغذاء والدواء (Food and Drug Administration) في الولايات المتحدة، وهي الوكالة التي توافق على الأدوية وتحتفظ بنتائج جميع التجارب المقدمة للحصول على موافقة"
+        }
+      }
     },
     {
       "name": "effect"
@@ -102,18 +428,122 @@
     },
     {
       "name": "sponsorship",
-      "description": "the funding of a study e.g. by the company that makes the tested drug or device"
+      "description": "the funding of a study e.g. by the company that makes the tested drug or device",
+      "translations": {
+        "de": {
+          "name": "Sponsoring",
+          "description": "die Finanzierung einer Studie, z. B. durch das Unternehmen, das das getestete Medikament oder Gerät herstellt"
+        },
+        "it": {
+          "name": "sponsorizzazione",
+          "description": "il finanziamento di uno studio, ad es. da parte dell'azienda che produce il farmaco o il dispositivo testato"
+        },
+        "fr": {
+          "name": "parrainage",
+          "description": "le financement d'une étude, p. ex. par l'entreprise qui fabrique le médicament ou le dispositif testé"
+        },
+        "es": {
+          "name": "patrocinio",
+          "description": "la financiación de un estudio, p. ej. por la empresa que fabrica el fármaco o el dispositivo probado"
+        },
+        "zh": {
+          "name": "资助",
+          "description": "为研究提供资金，例如由生产受试药物或器械的公司提供"
+        },
+        "ar": {
+          "name": "رعاية مالية",
+          "description": "تمويل دراسة، مثلاً من الشركة التي تصنع الدواء أو الجهاز الذي يجري اختباره"
+        }
+      }
     },
     {
-      "name": "favorable"
+      "name": "favorable",
+      "translations": {
+        "de": {
+          "name": "günstig",
+          "description": "die Anzahl der Ergebnisse, die eine gegebene Bedingung erfüllen, verwendet in der klassischen Definition der Wahrscheinlichkeit"
+        },
+        "it": {
+          "name": "favorevole",
+          "description": "il numero di esiti che soddisfano una data condizione, usato nella definizione classica di probabilità"
+        },
+        "fr": {
+          "name": "favorable",
+          "description": "le nombre d'issues qui satisfont une condition donnée, utilisé dans la définition classique de la probabilité"
+        },
+        "es": {
+          "name": "favorable",
+          "description": "el número de resultados que cumplen una condición dada, usado en la definición clásica de probabilidad"
+        },
+        "zh": {
+          "name": "有利",
+          "description": "满足给定条件的结果的数量，用于概率的古典定义"
+        },
+        "ar": {
+          "name": "مؤات",
+          "description": "عدد النتائج التي تستوفي شرطًا معينًا، ويُستخدم في التعريف الكلاسيكي للاحتمال"
+        }
+      }
     },
     {
       "name": "result",
-      "description": "the outcome of a study as measured"
+      "description": "the outcome of a study as measured",
+      "translations": {
+        "de": {
+          "name": "Ergebnis",
+          "description": "der gemessene Ausgang einer Studie"
+        },
+        "it": {
+          "name": "risultato",
+          "description": "l'esito di uno studio così come è stato misurato"
+        },
+        "fr": {
+          "name": "résultat",
+          "description": "l'issue d'une étude telle qu'elle a été mesurée"
+        },
+        "es": {
+          "name": "resultado",
+          "description": "el desenlace de un estudio tal como se midió"
+        },
+        "zh": {
+          "name": "结果",
+          "description": "研究经测量得出的结局"
+        },
+        "ar": {
+          "name": "نتيجة",
+          "description": "ما انتهت إليه دراسة كما تم قياسه"
+        }
+      }
     },
     {
       "name": "conclusion",
-      "description": "the interpretation of the result of a study by its authors"
+      "description": "the interpretation of the result of a study by its authors",
+      "translations": {
+        "de": {
+          "name": "Schlussfolgerung",
+          "description": "die Deutung des Ergebnisses einer Studie durch ihre Autoren"
+        },
+        "it": {
+          "name": "conclusione",
+          "description": "l'interpretazione del risultato di uno studio da parte dei suoi autori"
+        },
+        "fr": {
+          "name": "conclusion",
+          "description": "l'interprétation du résultat d'une étude par ses auteurs"
+        },
+        "es": {
+          "name": "conclusión",
+          "description": "la interpretación del resultado de un estudio por parte de sus autores"
+        },
+        "zh": {
+          "name": "结论",
+          "description": "研究作者对研究结果的解释"
+        },
+        "ar": {
+          "name": "استنتاج",
+          "description": "تفسير مؤلفي الدراسة لنتيجتها"
+        }
+      }
     },
     {
       "name": "ratio"
@@ -122,21 +552,113 @@
       "name": "transport"
     },
     {
-      "name": "infrastructure"
+      "name": "infrastructure",
+      "translations": {
+        "de": {
+          "name": "Infrastruktur"
+        },
+        "it": {
+          "name": "infrastruttura"
+        },
+        "fr": {
+          "name": "infrastructure"
+        },
+        "es": {
+          "name": "infraestructura"
+        },
+        "zh": {
+          "name": "基础设施"
+        },
+        "ar": {
+          "name": "بنية تحتية"
+        }
+      }
     },
     {
       "name": "rail",
-      "description": "the railway as kind of transport infrastructure e.g. high-speed, urban and conventional inter-city rail"
+      "description": "the railway as kind of transport infrastructure e.g. high-speed, urban and conventional inter-city rail",
+      "translations": {
+        "de": {
+          "name": "Eisenbahn",
+          "description": "die Eisenbahn als Art der Verkehrsinfrastruktur, z. B. Hochgeschwindigkeitsbahn, Stadtbahn und konventionelle Intercity-Bahn"
+        },
+        "it": {
+          "name": "ferrovia",
+          "description": "la ferrovia come tipo di infrastruttura di trasporto, ad es. la ferrovia ad alta velocità, urbana e intercity convenzionale"
+        },
+        "fr": {
+          "name": "chemin de fer",
+          "description": "le chemin de fer comme type d'infrastructure de transport, p. ex. le rail à grande vitesse, urbain et interurbain conventionnel"
+        },
+        "es": {
+          "name": "ferrocarril",
+          "description": "el ferrocarril como tipo de infraestructura de transporte, p. ej. el ferrocarril de alta velocidad, urbano e interurbano convencional"
+        },
+        "zh": {
+          "name": "铁路",
+          "description": "作为一种交通基础设施的铁路，例如高速铁路、城市铁路和常规城际铁路"
+        },
+        "ar": {
+          "name": "سكك حديدية",
+          "description": "السكك الحديدية كنوع من البنية التحتية للنقل، مثل السكك الحديدية فائقة السرعة والحضرية والتقليدية بين المدن"
+        }
+      }
     },
     {
       "name": "road"
     },
     {
       "name": "link",
-      "description": "a connection e.g. a bridge or tunnel that connects two places"
+      "description": "a connection e.g. a bridge or tunnel that connects two places",
+      "translations": {
+        "de": {
+          "name": "Verbindung",
+          "description": "eine Verbindung, z. B. eine Brücke oder ein Tunnel, die zwei Orte verbindet"
+        },
+        "it": {
+          "name": "collegamento",
+          "description": "una connessione, ad es. un ponte o un tunnel che collega due luoghi"
+        },
+        "fr": {
+          "name": "liaison",
+          "description": "une connexion, p. ex. un pont ou un tunnel qui relie deux lieux"
+        },
+        "es": {
+          "name": "enlace",
+          "description": "una conexión, p. ej. un puente o un túnel que une dos lugares"
+        },
+        "zh": {
+          "name": "通道",
+          "description": "一种连接，例如连接两地的桥梁或隧道"
+        },
+        "ar": {
+          "name": "وصلة",
+          "description": "اتصال، مثل جسر أو نفق يربط بين مكانين"
+        }
+      }
     },
     {
-      "name": "fixed"
+      "name": "fixed",
+      "translations": {
+        "de": {
+          "name": "fest"
+        },
+        "it": {
+          "name": "fisso"
+        },
+        "fr": {
+          "name": "fixe"
+        },
+        "es": {
+          "name": "fijo"
+        },
+        "zh": {
+          "name": "固定"
+        },
+        "ar": {
+          "name": "ثابت (غير متغير)"
+        }
+      }
     },
     {
       "name": "Fox News",
@@ -146,14 +668,92 @@
           "name": "Fox_News",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Fox News",
+          "description": "der Fox News Channel, ein konservativer 24-Stunden-Kabelnachrichtensender der Vereinigten Staaten, der im Oktober 1996 gestartet wurde"
+        },
+        "it": {
+          "name": "Fox News",
+          "description": "il Fox News Channel, un canale all-news via cavo conservatore degli Stati Uniti attivo 24 ore su 24, lanciato nell'ottobre 1996"
+        },
+        "fr": {
+          "name": "Fox News",
+          "description": "Fox News Channel, une chaîne d'information conservatrice diffusée 24 heures sur 24 par câble aux États-Unis, lancée en octobre 1996"
+        },
+        "es": {
+          "name": "Fox News",
+          "description": "el Fox News Channel, un canal de noticias por cable conservador de 24 horas de los Estados Unidos, lanzado en octubre de 1996"
+        },
+        "zh": {
+          "name": "福克斯新闻",
+          "description": "福克斯新闻频道（Fox News Channel），美国一家24小时播出的保守派有线新闻频道，于1996年10月开播"
+        },
+        "ar": {
+          "name": "فوكس نيوز",
+          "description": "قناة فوكس نيوز (Fox News Channel)، وهي قناة إخبارية أمريكية محافظة تبث عبر الكابل على مدار 24 ساعة، انطلقت في أكتوبر 1996"
+        }
+      }
     },
     {
       "name": "Republican",
-      "description": "the candidate or voter of the Republican Party of the United States"
+      "description": "the candidate or voter of the Republican Party of the United States",
+      "translations": {
+        "de": {
+          "name": "Republikaner",
+          "description": "der Kandidat oder Wähler der Republikanischen Partei der Vereinigten Staaten"
+        },
+        "it": {
+          "name": "repubblicano",
+          "description": "il candidato o l'elettore del Partito Repubblicano degli Stati Uniti"
+        },
+        "fr": {
+          "name": "républicain",
+          "description": "le candidat ou l'électeur du Parti républicain des États-Unis"
+        },
+        "es": {
+          "name": "republicano",
+          "description": "el candidato o votante del Partido Republicano de los Estados Unidos"
+        },
+        "zh": {
+          "name": "共和党人",
+          "description": "美国共和党的候选人或选民"
+        },
+        "ar": {
+          "name": "جمهوري",
+          "description": "المرشح أو الناخب التابع للحزب الجمهوري في الولايات المتحدة"
+        }
+      }
     },
     {
-      "name": "persuasion"
+      "name": "persuasion",
+      "translations": {
+        "de": {
+          "name": "Überzeugung",
+          "description": "Form der sozialen Kommunikation, die darauf abzielt, die Ansichten, Einstellungen oder Absichten einer anderen Person zu beeinflussen"
+        },
+        "it": {
+          "name": "persuasione",
+          "description": "forma di comunicazione sociale che mira a influenzare le convinzioni, gli atteggiamenti o le intenzioni di un'altra persona"
+        },
+        "fr": {
+          "name": "persuasion",
+          "description": "mode de communication sociale qui vise à influencer les croyances, les attitudes ou les intentions d'autrui"
+        },
+        "es": {
+          "name": "persuasión",
+          "description": "forma de comunicación social que pretende influir en las creencias, actitudes o intenciones de otra persona"
+        },
+        "zh": {
+          "name": "说服",
+          "description": "一种社会沟通方式，旨在影响他人的信念、态度或意图"
+        },
+        "ar": {
+          "name": "إقناع",
+          "description": "نمط من التواصل الاجتماعي يهدف إلى التأثير في معتقدات شخص آخر أو مواقفه أو نواياه"
+        }
+      }
     },
     {
       "name": "rate"
@@ -172,11 +772,63 @@
     },
     {
       "name": "Tamiflu",
-      "description": "the brand name of oseltamivir, an antiviral drug against influenza made by Roche and stockpiled by many governments for an influenza pandemic"
+      "description": "the brand name of oseltamivir, an antiviral drug against influenza made by Roche and stockpiled by many governments for an influenza pandemic",
+      "translations": {
+        "de": {
+          "name": "Tamiflu",
+          "description": "der Markenname von Oseltamivir, einem antiviralen Medikament gegen Influenza, das von Roche hergestellt und von vielen Regierungen für eine Influenzapandemie bevorratet wird"
+        },
+        "it": {
+          "name": "Tamiflu",
+          "description": "il nome commerciale dell'oseltamivir, un farmaco antivirale contro l'influenza prodotto da Roche e tenuto in scorta da molti governi per una pandemia influenzale"
+        },
+        "fr": {
+          "name": "Tamiflu",
+          "description": "le nom de marque de l'oseltamivir, un médicament antiviral contre la grippe fabriqué par Roche et stocké par de nombreux gouvernements en prévision d'une pandémie de grippe"
+        },
+        "es": {
+          "name": "Tamiflu",
+          "description": "el nombre comercial del oseltamivir, un fármaco antiviral contra la gripe fabricado por Roche y almacenado por muchos gobiernos para una pandemia de gripe"
+        },
+        "zh": {
+          "name": "达菲",
+          "description": "奥司他韦的商品名，一种由罗氏生产的抗流感病毒药物，许多国家政府为应对流感大流行而储备该药"
+        },
+        "ar": {
+          "name": "تاميفلو",
+          "description": "الاسم التجاري لأوسيلتاميفير، وهو دواء مضاد للفيروسات لعلاج الإنفلونزا تصنعه شركة روش وتخزنه حكومات كثيرة تحسبًا لجائحة إنفلونزا"
+        }
+      }
     },
     {
       "name": "stockpile",
-      "description": "a reserve of goods bought in advance for an emergency e.g. antiviral drugs for an influenza pandemic"
+      "description": "a reserve of goods bought in advance for an emergency e.g. antiviral drugs for an influenza pandemic",
+      "translations": {
+        "de": {
+          "name": "Vorrat",
+          "description": "ein im Voraus für einen Notfall gekaufter Bestand an Gütern, z. B. antivirale Medikamente für eine Influenzapandemie"
+        },
+        "it": {
+          "name": "scorta",
+          "description": "una riserva di beni acquistati in anticipo per un'emergenza, ad es. farmaci antivirali per una pandemia influenzale"
+        },
+        "fr": {
+          "name": "réserve",
+          "description": "une réserve de biens achetés à l'avance pour une situation d'urgence, p. ex. des médicaments antiviraux pour une pandémie de grippe"
+        },
+        "es": {
+          "name": "reserva",
+          "description": "una reserva de bienes comprados por adelantado para una emergencia, p. ej. fármacos antivirales para una pandemia de gripe"
+        },
+        "zh": {
+          "name": "储备",
+          "description": "为应对紧急情况而预先购买的物资储备，例如应对流感大流行的抗病毒药物"
+        },
+        "ar": {
+          "name": "مخزون",
+          "description": "احتياطي من السلع يُشترى مسبقًا لحالات الطوارئ، مثل الأدوية المضادة للفيروسات لجائحة إنفلونزا"
+        }
+      }
     },
     {
       "name": "COVID-19"
@@ -225,7 +877,27 @@
     },
     {
       "name": "1996",
-      "type": "time"
+      "type": "time",
+      "translations": {
+        "de": {
+          "name": "1996"
+        },
+        "it": {
+          "name": "1996"
+        },
+        "fr": {
+          "name": "1996"
+        },
+        "es": {
+          "name": "1996"
+        },
+        "zh": {
+          "name": "1996"
+        },
+        "ar": {
+          "name": "1996"
+        }
+      }
     },
     {
       "name": "2000"
@@ -235,15 +907,75 @@
     },
     {
       "name": "2004",
-      "type": "time"
+      "type": "time",
+      "translations": {
+        "de": {
+          "name": "2004"
+        },
+        "it": {
+          "name": "2004"
+        },
+        "fr": {
+          "name": "2004"
+        },
+        "es": {
+          "name": "2004"
+        },
+        "zh": {
+          "name": "2004"
+        },
+        "ar": {
+          "name": "2004"
+        }
+      }
     },
     {
       "name": "2006",
-      "type": "time"
+      "type": "time",
+      "translations": {
+        "de": {
+          "name": "2006"
+        },
+        "it": {
+          "name": "2006"
+        },
+        "fr": {
+          "name": "2006"
+        },
+        "es": {
+          "name": "2006"
+        },
+        "zh": {
+          "name": "2006"
+        },
+        "ar": {
+          "name": "2006"
+        }
+      }
     },
     {
       "name": "2008",
-      "type": "time"
+      "type": "time",
+      "translations": {
+        "de": {
+          "name": "2008"
+        },
+        "it": {
+          "name": "2008"
+        },
+        "fr": {
+          "name": "2008"
+        },
+        "es": {
+          "name": "2008"
+        },
+        "zh": {
+          "name": "2008"
+        },
+        "ar": {
+          "name": "2008"
+        }
+      }
     },
     {
       "name": "2013"
@@ -303,14 +1035,66 @@
       "from": "efficacy",
       "verb": "kind of",
       "to": "overstated",
-      "description": "the efficacy of a treatment as it appears from the available information compared to the efficacy shown by all studies"
+      "description": "the efficacy of a treatment as it appears from the available information compared to the efficacy shown by all studies",
+      "translations": {
+        "de": {
+          "name": "überschätzte Wirksamkeit",
+          "description": "die Wirksamkeit einer Behandlung, wie sie aus den verfügbaren Informationen erscheint, im Vergleich zur Wirksamkeit, die alle Studien zeigen"
+        },
+        "it": {
+          "name": "efficacia sovrastimata",
+          "description": "l'efficacia di un trattamento come appare dalle informazioni disponibili rispetto all'efficacia dimostrata da tutti gli studi"
+        },
+        "fr": {
+          "name": "efficacité surestimée",
+          "description": "l'efficacité d'un traitement telle qu'elle ressort des informations disponibles par rapport à l'efficacité démontrée par l'ensemble des études"
+        },
+        "es": {
+          "name": "eficacia sobrestimada",
+          "description": "la eficacia de un tratamiento tal como aparece en la información disponible en comparación con la eficacia que muestran todos los estudios"
+        },
+        "zh": {
+          "name": "功效夸大",
+          "description": "根据现有信息所呈现的某种疗法的功效，与全部研究所显示的功效相比"
+        },
+        "ar": {
+          "name": "فعالية مبالغ فيها",
+          "description": "فعالية علاج كما تبدو من المعلومات المتاحة مقارنةً بالفعالية التي تُظهرها جميع الدراسات"
+        }
+      }
     },
     {
       "name": "research waste",
       "from": "waste",
       "verb": "of",
       "to": "research",
-      "description": "the research investment that does not lead to usable results e.g. because the study is never published, badly reported or has avoidable design flaws"
+      "description": "the research investment that does not lead to usable results e.g. because the study is never published, badly reported or has avoidable design flaws",
+      "translations": {
+        "de": {
+          "name": "Forschungsverschwendung",
+          "description": "die Forschungsinvestition, die zu keinen verwertbaren Ergebnissen führt, z. B. weil die Studie nie veröffentlicht oder schlecht berichtet wird oder vermeidbare Designmängel hat"
+        },
+        "it": {
+          "name": "spreco della ricerca",
+          "description": "l'investimento in ricerca che non porta a risultati utilizzabili, ad es. perché lo studio non viene mai pubblicato, è riportato male o presenta difetti di disegno evitabili"
+        },
+        "fr": {
+          "name": "gaspillage de la recherche",
+          "description": "l'investissement dans la recherche qui ne débouche pas sur des résultats exploitables, p. ex. parce que l'étude n'est jamais publiée, est mal rapportée ou présente des défauts de conception évitables"
+        },
+        "es": {
+          "name": "desperdicio en la investigación",
+          "description": "la inversión en investigación que no conduce a resultados utilizables, p. ej. porque el estudio nunca se publica, se informa mal o tiene defectos de diseño evitables"
+        },
+        "zh": {
+          "name": "研究浪费",
+          "description": "未能产生可用结果的研究投入，例如因为研究从未发表、报告质量差或存在可避免的设计缺陷"
+        },
+        "ar": {
+          "name": "هدر البحث",
+          "description": "الاستثمار في البحث الذي لا يؤدي إلى نتائج قابلة للاستخدام، مثلاً لأن الدراسة لم تُنشر قط أو أُبلغ عنها بشكل سيئ أو فيها عيوب تصميم يمكن تجنبها"
+        }
+      }
     },
     {
       "name": "cost overrun",
@@ -322,6 +1106,26 @@
         "de": {
           "name": "Kostenüberschreitung",
           "description": "die tatsächlichen Kosten über den geschätzten Kosten als Anteil der geschätzten Kosten"
+        },
+        "it": {
+          "name": "sforamento dei costi",
+          "description": "il costo effettivo eccedente il costo stimato, come quota del costo stimato"
+        },
+        "fr": {
+          "name": "dépassement des coûts",
+          "description": "le coût réel au-delà du coût estimé, exprimé en part du coût estimé"
+        },
+        "es": {
+          "name": "sobrecoste",
+          "description": "el coste real por encima del coste estimado como proporción del coste estimado"
+        },
+        "zh": {
+          "name": "成本超支",
+          "description": "实际成本超出估计成本的部分占估计成本的份额"
+        },
+        "ar": {
+          "name": "تجاوز التكلفة",
+          "description": "التكلفة الفعلية الزائدة على التكلفة المقدرة كحصة من التكلفة المقدرة"
         }
       }
     },
@@ -329,41 +1133,185 @@
       "name": "vote share",
       "from": "share",
       "verb": "of",
-      "to": "vote"
+      "to": "vote",
+      "translations": {
+        "de": {
+          "name": "Stimmenanteil"
+        },
+        "it": {
+          "name": "quota di voti"
+        },
+        "fr": {
+          "name": "part des suffrages"
+        },
+        "es": {
+          "name": "cuota de votos"
+        },
+        "zh": {
+          "name": "得票率"
+        },
+        "ar": {
+          "name": "حصة الأصوات"
+        }
+      }
     },
     {
       "name": "vote share change",
       "from": "change",
       "verb": "of",
       "to": "vote share",
-      "description": "the change of the vote share of a party compared to a counterfactual without the cause; an increase is positive"
+      "description": "the change of the vote share of a party compared to a counterfactual without the cause; an increase is positive",
+      "translations": {
+        "de": {
+          "name": "Veränderung des Stimmenanteils",
+          "description": "die Veränderung des Stimmenanteils einer Partei im Vergleich zu einem kontrafaktischen Szenario ohne die Ursache; eine Zunahme ist positiv"
+        },
+        "it": {
+          "name": "variazione della quota di voti",
+          "description": "la variazione della quota di voti di un partito rispetto a uno scenario controfattuale senza la causa; un aumento è positivo"
+        },
+        "fr": {
+          "name": "variation de la part des suffrages",
+          "description": "la variation de la part des suffrages d'un parti par rapport à un scénario contrefactuel sans la cause ; une hausse est positive"
+        },
+        "es": {
+          "name": "variación de la cuota de votos",
+          "description": "la variación de la cuota de votos de un partido en comparación con un escenario contrafactual sin la causa; un aumento es positivo"
+        },
+        "zh": {
+          "name": "得票率变化",
+          "description": "某政党得票率与不存在该原因的反事实情形相比的变化；增加为正值"
+        },
+        "ar": {
+          "name": "التغير في حصة الأصوات",
+          "description": "التغير في حصة أصوات حزب مقارنةً بسيناريو افتراضي مغاير لا يوجد فيه السبب؛ والزيادة موجبة"
+        }
+      }
     },
     {
       "name": "vaccination intent",
       "from": "intent",
       "verb": "of",
-      "to": "vaccination"
+      "to": "vaccination",
+      "translations": {
+        "de": {
+          "name": "Impfabsicht"
+        },
+        "it": {
+          "name": "intenzione vaccinale"
+        },
+        "fr": {
+          "name": "intention vaccinale"
+        },
+        "es": {
+          "name": "intención de vacunación"
+        },
+        "zh": {
+          "name": "疫苗接种意愿"
+        },
+        "ar": {
+          "name": "نية التطعيم"
+        }
+      }
     },
     {
       "name": "vaccination intent change",
       "from": "change",
       "verb": "of",
       "to": "vaccination intent",
-      "description": "the change of the share of people who would take a vaccine compared to a control group; a decline is negative"
+      "description": "the change of the share of people who would take a vaccine compared to a control group; a decline is negative",
+      "translations": {
+        "de": {
+          "name": "Veränderung der Impfabsicht",
+          "description": "die Veränderung des Anteils der Menschen, die sich impfen lassen würden, im Vergleich zu einer Kontrollgruppe; ein Rückgang ist negativ"
+        },
+        "it": {
+          "name": "variazione dell'intenzione vaccinale",
+          "description": "la variazione della quota di persone che si vaccinerebbero rispetto a un gruppo di controllo; un calo è negativo"
+        },
+        "fr": {
+          "name": "variation de l'intention vaccinale",
+          "description": "la variation de la part des personnes qui se feraient vacciner par rapport à un groupe témoin ; une baisse est négative"
+        },
+        "es": {
+          "name": "variación de la intención de vacunación",
+          "description": "la variación de la proporción de personas que se vacunarían en comparación con un grupo de control; una disminución es negativa"
+        },
+        "zh": {
+          "name": "疫苗接种意愿变化",
+          "description": "愿意接种疫苗的人群比例与对照组相比的变化；下降为负值"
+        },
+        "ar": {
+          "name": "التغير في نية التطعيم",
+          "description": "التغير في نسبة الأشخاص الذين سيتلقون لقاحًا مقارنةً بمجموعة ضابطة؛ والانخفاض سالب"
+        }
+      }
     },
     {
       "name": "misjudged risk",
       "from": "risk",
       "verb": "kind of",
       "to": "misjudged",
-      "description": "a risk that is judged much higher or lower than it is, e.g. because rare but vivid events dominate the reports, so that people switch to a riskier alternative"
+      "description": "a risk that is judged much higher or lower than it is, e.g. because rare but vivid events dominate the reports, so that people switch to a riskier alternative",
+      "translations": {
+        "de": {
+          "name": "falsch eingeschätztes Risiko",
+          "description": "ein Risiko, das viel höher oder niedriger eingeschätzt wird, als es ist, z. B. weil seltene, aber eindrückliche Ereignisse die Berichte dominieren, sodass Menschen auf eine riskantere Alternative ausweichen"
+        },
+        "it": {
+          "name": "rischio mal valutato",
+          "description": "un rischio giudicato molto più alto o più basso di quanto sia, ad es. perché eventi rari ma vividi dominano le notizie, così che le persone passano a un'alternativa più rischiosa"
+        },
+        "fr": {
+          "name": "risque mal évalué",
+          "description": "un risque jugé bien plus élevé ou plus faible qu'il ne l'est, p. ex. parce que des événements rares mais frappants dominent les reportages, de sorte que les gens se tournent vers une alternative plus risquée"
+        },
+        "es": {
+          "name": "riesgo mal estimado",
+          "description": "un riesgo que se juzga mucho mayor o menor de lo que es, p. ej. porque sucesos raros pero llamativos dominan las noticias, de modo que la gente cambia a una alternativa más arriesgada"
+        },
+        "zh": {
+          "name": "风险误判",
+          "description": "被判断为远高于或远低于实际水平的风险，例如因为罕见但生动的事件主导了报道，导致人们转向风险更高的替代选择"
+        },
+        "ar": {
+          "name": "خطر مساء تقديره",
+          "description": "خطر يُقدَّر بأعلى أو أدنى بكثير مما هو عليه، مثلاً لأن الأحداث النادرة لكن الصارخة تهيمن على التقارير، فيتحول الناس إلى بديل أكثر خطورة"
+        }
+      }
     },
     {
       "name": "conflicted advice",
       "from": "advice",
       "verb": "kind of",
       "to": "conflicted",
-      "description": "advice from an adviser who is paid more for recommending one product than another, e.g. by commissions, so that the advice is biased towards the better paid product"
+      "description": "advice from an adviser who is paid more for recommending one product than another, e.g. by commissions, so that the advice is biased towards the better paid product",
+      "translations": {
+        "de": {
+          "name": "interessenkonfliktbehaftete Beratung",
+          "description": "Beratung durch einen Berater, der für die Empfehlung eines Produkts mehr bezahlt wird als für die eines anderen, z. B. durch Provisionen, sodass die Beratung zugunsten des besser bezahlten Produkts verzerrt ist"
+        },
+        "it": {
+          "name": "consulenza in conflitto di interessi",
+          "description": "consulenza di un consulente pagato di più per raccomandare un prodotto piuttosto che un altro, ad es. tramite commissioni, così che la consulenza è distorta a favore del prodotto meglio remunerato"
+        },
+        "fr": {
+          "name": "conseil en conflit d'intérêts",
+          "description": "conseil d'un conseiller mieux payé pour recommander un produit plutôt qu'un autre, p. ex. par des commissions, de sorte que le conseil est biaisé en faveur du produit le mieux rémunéré"
+        },
+        "es": {
+          "name": "asesoramiento con conflicto de intereses",
+          "description": "asesoramiento de un asesor al que se le paga más por recomendar un producto que otro, p. ej. mediante comisiones, de modo que el asesoramiento está sesgado hacia el producto mejor remunerado"
+        },
+        "zh": {
+          "name": "利益冲突建议",
+          "description": "顾问因推荐某一产品比推荐另一产品获得更多报酬（例如通过佣金）而提供的建议，使建议偏向报酬更高的产品"
+        },
+        "ar": {
+          "name": "مشورة متضاربة المصالح",
+          "description": "مشورة من مستشار يُدفع له أكثر مقابل التوصية بمنتج بدلاً من آخر، مثلاً عن طريق العمولات، بحيث تكون المشورة متحيزة لصالح المنتج الأعلى أجرًا"
+        }
+      }
     },
     {
       "name": "effect size",
@@ -376,168 +1324,760 @@
       "from": "sponsorship",
       "verb": "of",
       "to": "industry",
-      "description": "the funding of a study by the company that makes the tested drug or medical device"
+      "description": "the funding of a study by the company that makes the tested drug or medical device",
+      "translations": {
+        "de": {
+          "name": "Industriesponsoring",
+          "description": "die Finanzierung einer Studie durch das Unternehmen, das das getestete Medikament oder Medizinprodukt herstellt"
+        },
+        "it": {
+          "name": "sponsorizzazione dell'industria",
+          "description": "il finanziamento di uno studio da parte dell'azienda che produce il farmaco o il dispositivo medico testato"
+        },
+        "fr": {
+          "name": "parrainage par l'industrie",
+          "description": "le financement d'une étude par l'entreprise qui fabrique le médicament ou le dispositif médical testé"
+        },
+        "es": {
+          "name": "patrocinio de la industria",
+          "description": "la financiación de un estudio por la empresa que fabrica el fármaco o el dispositivo médico probado"
+        },
+        "zh": {
+          "name": "行业资助",
+          "description": "由生产受试药物或医疗器械的公司为研究提供资金"
+        },
+        "ar": {
+          "name": "رعاية مالية من الصناعة",
+          "description": "تمويل دراسة من قبل الشركة التي تصنع الدواء أو الجهاز الطبي الذي يجري اختباره"
+        }
+      }
     },
     {
       "name": "favorable result",
       "from": "result",
       "verb": "kind of",
-      "to": "favorable"
+      "to": "favorable",
+      "translations": {
+        "de": {
+          "name": "günstiges Ergebnis"
+        },
+        "it": {
+          "name": "risultato favorevole"
+        },
+        "fr": {
+          "name": "résultat favorable"
+        },
+        "es": {
+          "name": "resultado favorable"
+        },
+        "zh": {
+          "name": "有利结果"
+        },
+        "ar": {
+          "name": "نتيجة مؤاتية"
+        }
+      }
     },
     {
       "name": "favorable conclusion",
       "from": "conclusion",
       "verb": "kind of",
-      "to": "favorable"
+      "to": "favorable",
+      "translations": {
+        "de": {
+          "name": "günstige Schlussfolgerung"
+        },
+        "it": {
+          "name": "conclusione favorevole"
+        },
+        "fr": {
+          "name": "conclusion favorable"
+        },
+        "es": {
+          "name": "conclusión favorable"
+        },
+        "zh": {
+          "name": "有利结论"
+        },
+        "ar": {
+          "name": "استنتاج مؤات"
+        }
+      }
     },
     {
       "name": "risk ratio",
       "from": "ratio",
       "verb": "of",
       "to": "risk",
-      "description": "the probability of an outcome in one group divided by the probability in a comparison group; 1 means no difference"
+      "description": "the probability of an outcome in one group divided by the probability in a comparison group; 1 means no difference",
+      "translations": {
+        "de": {
+          "name": "Risikoverhältnis",
+          "description": "die Wahrscheinlichkeit eines Ereignisses in einer Gruppe geteilt durch die Wahrscheinlichkeit in einer Vergleichsgruppe; 1 bedeutet keinen Unterschied"
+        },
+        "it": {
+          "name": "rapporto di rischio",
+          "description": "la probabilità di un esito in un gruppo divisa per la probabilità in un gruppo di confronto; 1 significa nessuna differenza"
+        },
+        "fr": {
+          "name": "rapport de risque",
+          "description": "la probabilité d'un événement dans un groupe divisée par la probabilité dans un groupe de comparaison ; 1 signifie aucune différence"
+        },
+        "es": {
+          "name": "razón de riesgo",
+          "description": "la probabilidad de un desenlace en un grupo dividida por la probabilidad en un grupo de comparación; 1 significa que no hay diferencia"
+        },
+        "zh": {
+          "name": "风险比",
+          "description": "某一结局在一组中的概率除以其在对照组中的概率；1 表示没有差异"
+        },
+        "ar": {
+          "name": "نسبة المخاطر",
+          "description": "احتمال حدوث نتيجة في مجموعة مقسومًا على احتمالها في مجموعة مقارنة؛ و1 يعني عدم وجود فرق"
+        }
+      }
     },
     {
       "name": "transport infrastructure",
       "from": "infrastructure",
       "verb": "kind of",
-      "to": "transport"
+      "to": "transport",
+      "translations": {
+        "de": {
+          "name": "Verkehrsinfrastruktur"
+        },
+        "it": {
+          "name": "infrastruttura di trasporto"
+        },
+        "fr": {
+          "name": "infrastructure de transport"
+        },
+        "es": {
+          "name": "infraestructura de transporte"
+        },
+        "zh": {
+          "name": "交通基础设施"
+        },
+        "ar": {
+          "name": "بنية تحتية للنقل"
+        }
+      }
     },
     {
       "name": "fixed link",
       "from": "link",
       "verb": "kind of",
       "to": "fixed",
-      "description": "a bridge or tunnel"
+      "description": "a bridge or tunnel",
+      "translations": {
+        "de": {
+          "name": "feste Verbindung",
+          "description": "eine Brücke oder ein Tunnel"
+        },
+        "it": {
+          "name": "collegamento fisso",
+          "description": "un ponte o un tunnel"
+        },
+        "fr": {
+          "name": "liaison fixe",
+          "description": "un pont ou un tunnel"
+        },
+        "es": {
+          "name": "enlace fijo",
+          "description": "un puente o un túnel"
+        },
+        "zh": {
+          "name": "固定通道",
+          "description": "桥梁或隧道"
+        },
+        "ar": {
+          "name": "وصلة ثابتة",
+          "description": "جسر أو نفق"
+        }
+      }
     },
     {
       "name": "persuasion rate",
       "from": "rate",
       "verb": "of",
       "to": "persuasion",
-      "description": "the share of the audience not yet holding a view that changes its behaviour e.g. its vote because of a message"
+      "description": "the share of the audience not yet holding a view that changes its behaviour e.g. its vote because of a message",
+      "translations": {
+        "de": {
+          "name": "Überzeugungsrate",
+          "description": "der Anteil des Publikums ohne bereits gefasste Meinung, der sein Verhalten, z. B. seine Stimmabgabe, wegen einer Botschaft ändert"
+        },
+        "it": {
+          "name": "tasso di persuasione",
+          "description": "la quota del pubblico che non ha ancora un'opinione e che cambia il proprio comportamento, ad es. il proprio voto, a causa di un messaggio"
+        },
+        "fr": {
+          "name": "taux de persuasion",
+          "description": "la part du public n'ayant pas encore d'opinion qui modifie son comportement, p. ex. son vote, en raison d'un message"
+        },
+        "es": {
+          "name": "tasa de persuasión",
+          "description": "la proporción del público que aún no tiene una opinión y que cambia su comportamiento, p. ej. su voto, a causa de un mensaje"
+        },
+        "zh": {
+          "name": "说服率",
+          "description": "尚未持有某种观点的受众中因某条信息而改变其行为（例如投票）的比例"
+        },
+        "ar": {
+          "name": "معدل الإقناع",
+          "description": "حصة الجمهور الذي لم يتبنَّ رأيًا بعد ويغيّر سلوكه، مثل تصويته، بسبب رسالة ما"
+        }
+      }
     },
     {
       "name": "traffic deaths",
       "from": "deaths",
       "verb": "of",
-      "to": "traffic"
+      "to": "traffic",
+      "translations": {
+        "de": {
+          "name": "Verkehrstote"
+        },
+        "it": {
+          "name": "morti sulla strada"
+        },
+        "fr": {
+          "name": "morts sur la route"
+        },
+        "es": {
+          "name": "muertes en carretera"
+        },
+        "zh": {
+          "name": "交通事故死亡"
+        },
+        "ar": {
+          "name": "وفيات حوادث المرور"
+        }
+      }
     },
     {
       "name": "return loss",
       "from": "loss",
       "verb": "of",
       "to": "return",
-      "description": "the lower return of an investment compared to the return of a comparable investment chosen without the bias"
+      "description": "the lower return of an investment compared to the return of a comparable investment chosen without the bias",
+      "translations": {
+        "de": {
+          "name": "Renditeverlust",
+          "description": "die niedrigere Rendite einer Anlage im Vergleich zur Rendite einer vergleichbaren Anlage, die ohne die Verzerrung gewählt worden wäre"
+        },
+        "it": {
+          "name": "perdita di rendimento",
+          "description": "il minor rendimento di un investimento rispetto al rendimento di un investimento comparabile scelto senza la distorsione"
+        },
+        "fr": {
+          "name": "perte de rendement",
+          "description": "le rendement inférieur d'un placement par rapport au rendement d'un placement comparable choisi sans le biais"
+        },
+        "es": {
+          "name": "pérdida de rendimiento",
+          "description": "el menor rendimiento de una inversión en comparación con el rendimiento de una inversión comparable elegida sin el sesgo"
+        },
+        "zh": {
+          "name": "投资回报损失",
+          "description": "一项投资的回报低于在没有偏差的情况下选择的可比投资的回报的部分"
+        },
+        "ar": {
+          "name": "خسارة العائد",
+          "description": "العائد الأقل لاستثمار مقارنةً بعائد استثمار مماثل يُختار دون التحيز"
+        }
+      }
     },
     {
       "name": "1996-2000",
       "from": "1996",
       "verb": "to",
-      "to": "2000"
+      "to": "2000",
+      "translations": {
+        "de": {
+          "name": "1996-2000"
+        },
+        "it": {
+          "name": "1996-2000"
+        },
+        "fr": {
+          "name": "1996-2000"
+        },
+        "es": {
+          "name": "1996-2000"
+        },
+        "zh": {
+          "name": "1996-2000"
+        },
+        "ar": {
+          "name": "1996-2000"
+        }
+      }
     },
     {
       "name": "2006-2013",
       "from": "2006",
       "verb": "to",
-      "to": "2013"
+      "to": "2013",
+      "translations": {
+        "de": {
+          "name": "2006-2013"
+        },
+        "it": {
+          "name": "2006-2013"
+        },
+        "fr": {
+          "name": "2006-2013"
+        },
+        "es": {
+          "name": "2006-2013"
+        },
+        "zh": {
+          "name": "2006-2013"
+        },
+        "ar": {
+          "name": "2006-2013"
+        }
+      }
     },
     {
       "name": "overstated efficacy due to biased information",
       "from": "biased information",
       "verb": "can cause",
       "to": "overstated efficacy",
-      "description": "the selective publication and the industry sponsorship of trials make drugs look more effective than they are, so that doctors and patients choose treatments that help less than expected"
+      "description": "the selective publication and the industry sponsorship of trials make drugs look more effective than they are, so that doctors and patients choose treatments that help less than expected",
+      "translations": {
+        "de": {
+          "name": "überschätzte Wirksamkeit durch einseitige Information",
+          "description": "die selektive Veröffentlichung und das Industriesponsoring von Versuchen lassen Medikamente wirksamer erscheinen, als sie sind, sodass Ärzte und Patienten Behandlungen wählen, die weniger helfen als erwartet"
+        },
+        "it": {
+          "name": "efficacia sovrastimata a causa di informazione distorta",
+          "description": "la pubblicazione selettiva e la sponsorizzazione dell'industria delle sperimentazioni fanno apparire i farmaci più efficaci di quanto siano, così che medici e pazienti scelgono trattamenti che aiutano meno del previsto"
+        },
+        "fr": {
+          "name": "efficacité surestimée due à l'information biaisée",
+          "description": "la publication sélective et le parrainage des essais par l'industrie font paraître les médicaments plus efficaces qu'ils ne le sont, de sorte que médecins et patients choisissent des traitements qui aident moins que prévu"
+        },
+        "es": {
+          "name": "eficacia sobrestimada debido a información sesgada",
+          "description": "la publicación selectiva y el patrocinio de la industria de los ensayos hacen que los fármacos parezcan más eficaces de lo que son, de modo que médicos y pacientes eligen tratamientos que ayudan menos de lo esperado"
+        },
+        "zh": {
+          "name": "有偏信息导致的功效夸大",
+          "description": "试验的选择性发表和行业资助使药物看起来比实际更有效，导致医生和患者选择效果低于预期的疗法"
+        },
+        "ar": {
+          "name": "فعالية مبالغ فيها بسبب معلومات متحيزة",
+          "description": "النشر الانتقائي للتجارب ورعاية الصناعة لها يجعلان الأدوية تبدو أكثر فعالية مما هي عليه، فيختار الأطباء والمرضى علاجات تفيد أقل من المتوقع"
+        }
+      }
     },
     {
       "name": "research waste due to biased information",
       "from": "biased information",
       "verb": "can cause",
       "to": "research waste",
-      "description": "a trial that is not published because of its result is lost for the evidence and biases the published evidence"
+      "description": "a trial that is not published because of its result is lost for the evidence and biases the published evidence",
+      "translations": {
+        "de": {
+          "name": "Forschungsverschwendung durch einseitige Information",
+          "description": "ein Versuch, der wegen seines Ergebnisses nicht veröffentlicht wird, geht für die Evidenz verloren und verzerrt die veröffentlichte Evidenz"
+        },
+        "it": {
+          "name": "spreco della ricerca a causa di informazione distorta",
+          "description": "una sperimentazione che non viene pubblicata a causa del suo risultato è persa per le evidenze e distorce le evidenze pubblicate"
+        },
+        "fr": {
+          "name": "gaspillage de la recherche dû à l'information biaisée",
+          "description": "un essai qui n'est pas publié en raison de son résultat est perdu pour les données probantes et biaise les données probantes publiées"
+        },
+        "es": {
+          "name": "desperdicio en la investigación debido a información sesgada",
+          "description": "un ensayo que no se publica a causa de su resultado se pierde para la evidencia y sesga la evidencia publicada"
+        },
+        "zh": {
+          "name": "有偏信息导致的研究浪费",
+          "description": "因其结果而未发表的试验无法成为证据，并使已发表的证据产生偏差"
+        },
+        "ar": {
+          "name": "هدر البحث بسبب معلومات متحيزة",
+          "description": "التجربة التي لا تُنشر بسبب نتيجتها تضيع على الأدلة وتجعل الأدلة المنشورة متحيزة"
+        }
+      }
     },
     {
       "name": "cost overrun due to biased information",
       "from": "biased information",
       "verb": "can cause",
       "to": "cost overrun",
-      "description": "the promoters of a project underestimate its cost to get it approved, so that projects are built whose benefit does not justify their actual cost"
+      "description": "the promoters of a project underestimate its cost to get it approved, so that projects are built whose benefit does not justify their actual cost",
+      "translations": {
+        "de": {
+          "name": "Kostenüberschreitung durch einseitige Information",
+          "description": "die Befürworter eines Projekts unterschätzen seine Kosten, um es bewilligt zu bekommen, sodass Projekte gebaut werden, deren Nutzen ihre tatsächlichen Kosten nicht rechtfertigt"
+        },
+        "it": {
+          "name": "sforamento dei costi a causa di informazione distorta",
+          "description": "i promotori di un progetto ne sottostimano il costo per farlo approvare, così che vengono realizzati progetti il cui beneficio non giustifica il loro costo effettivo"
+        },
+        "fr": {
+          "name": "dépassement des coûts dû à l'information biaisée",
+          "description": "les promoteurs d'un projet sous-estiment son coût pour le faire approuver, de sorte que sont construits des projets dont le bénéfice ne justifie pas le coût réel"
+        },
+        "es": {
+          "name": "sobrecoste debido a información sesgada",
+          "description": "los promotores de un proyecto subestiman su coste para que se apruebe, de modo que se construyen proyectos cuyo beneficio no justifica su coste real"
+        },
+        "zh": {
+          "name": "有偏信息导致的成本超支",
+          "description": "项目推动者为使项目获批而低估其成本，导致建成的项目的收益不足以证明其实际成本合理"
+        },
+        "ar": {
+          "name": "تجاوز التكلفة بسبب معلومات متحيزة",
+          "description": "يقلل مروجو المشروع من تقدير تكلفته للحصول على الموافقة عليه، فتُبنى مشاريع لا تبرر فائدتها تكلفتها الفعلية"
+        }
+      }
     },
     {
       "name": "vote share change due to biased information",
       "from": "biased information",
       "verb": "can cause",
       "to": "vote share change",
-      "description": "slanted news persuades viewers to vote for the party it favours"
+      "description": "slanted news persuades viewers to vote for the party it favours",
+      "translations": {
+        "de": {
+          "name": "Veränderung des Stimmenanteils durch einseitige Information",
+          "description": "einseitige Nachrichten überzeugen Zuschauer, die Partei zu wählen, die sie begünstigen"
+        },
+        "it": {
+          "name": "variazione della quota di voti a causa di informazione distorta",
+          "description": "le notizie di parte persuadono gli spettatori a votare per il partito che favoriscono"
+        },
+        "fr": {
+          "name": "variation de la part des suffrages due à l'information biaisée",
+          "description": "des informations orientées persuadent les téléspectateurs de voter pour le parti qu'elles favorisent"
+        },
+        "es": {
+          "name": "variación de la cuota de votos debido a información sesgada",
+          "description": "las noticias sesgadas persuaden a los espectadores de votar por el partido al que favorecen"
+        },
+        "zh": {
+          "name": "有偏信息导致的得票率变化",
+          "description": "倾向性新闻说服观众投票给其所偏袒的政党"
+        },
+        "ar": {
+          "name": "التغير في حصة الأصوات بسبب معلومات متحيزة",
+          "description": "تقنع الأخبار المنحازة المشاهدين بالتصويت للحزب الذي تحابيه"
+        }
+      }
     },
     {
       "name": "vaccination intent change due to biased information",
       "from": "biased information",
       "verb": "can cause",
-      "to": "vaccination intent change"
+      "to": "vaccination intent change",
+      "translations": {
+        "de": {
+          "name": "Veränderung der Impfabsicht durch einseitige Information"
+        },
+        "it": {
+          "name": "variazione dell'intenzione vaccinale a causa di informazione distorta"
+        },
+        "fr": {
+          "name": "variation de l'intention vaccinale due à l'information biaisée"
+        },
+        "es": {
+          "name": "variación de la intención de vacunación debido a información sesgada"
+        },
+        "zh": {
+          "name": "有偏信息导致的疫苗接种意愿变化"
+        },
+        "ar": {
+          "name": "التغير في نية التطعيم بسبب معلومات متحيزة"
+        }
+      }
     },
     {
       "name": "misjudged risk due to biased information",
       "from": "biased information",
       "verb": "can cause",
       "to": "misjudged risk",
-      "description": "a vivid but one-sided picture of a rare catastrophic event makes people avoid it by choosing a more dangerous alternative"
+      "description": "a vivid but one-sided picture of a rare catastrophic event makes people avoid it by choosing a more dangerous alternative",
+      "translations": {
+        "de": {
+          "name": "falsch eingeschätztes Risiko durch einseitige Information",
+          "description": "ein eindrückliches, aber einseitiges Bild eines seltenen katastrophalen Ereignisses bringt Menschen dazu, es zu meiden, indem sie eine gefährlichere Alternative wählen"
+        },
+        "it": {
+          "name": "rischio mal valutato a causa di informazione distorta",
+          "description": "un'immagine vivida ma unilaterale di un evento catastrofico raro spinge le persone a evitarlo scegliendo un'alternativa più pericolosa"
+        },
+        "fr": {
+          "name": "risque mal évalué dû à l'information biaisée",
+          "description": "une image frappante mais partiale d'un événement catastrophique rare pousse les gens à l'éviter en choisissant une alternative plus dangereuse"
+        },
+        "es": {
+          "name": "riesgo mal estimado debido a información sesgada",
+          "description": "una imagen llamativa pero parcial de un suceso catastrófico poco frecuente lleva a la gente a evitarlo eligiendo una alternativa más peligrosa"
+        },
+        "zh": {
+          "name": "有偏信息导致的风险误判",
+          "description": "对某一罕见灾难性事件生动但片面的描绘，使人们通过选择更危险的替代方案来回避它"
+        },
+        "ar": {
+          "name": "خطر مساء تقديره بسبب معلومات متحيزة",
+          "description": "صورة صارخة لكنها أحادية الجانب لحدث كارثي نادر تجعل الناس يتجنبونه باختيار بديل أكثر خطورة"
+        }
+      }
     },
     {
       "name": "conflicted advice due to biased information",
       "from": "biased information",
       "verb": "can cause",
       "to": "conflicted advice",
-      "description": "an adviser who is paid by the product provider recommends the products with higher fees and lower returns"
+      "description": "an adviser who is paid by the product provider recommends the products with higher fees and lower returns",
+      "translations": {
+        "de": {
+          "name": "interessenkonfliktbehaftete Beratung durch einseitige Information",
+          "description": "ein Berater, der vom Produktanbieter bezahlt wird, empfiehlt die Produkte mit höheren Gebühren und niedrigeren Renditen"
+        },
+        "it": {
+          "name": "consulenza in conflitto di interessi a causa di informazione distorta",
+          "description": "un consulente pagato dal fornitore del prodotto raccomanda i prodotti con commissioni più alte e rendimenti più bassi"
+        },
+        "fr": {
+          "name": "conseil en conflit d'intérêts dû à l'information biaisée",
+          "description": "un conseiller payé par le fournisseur du produit recommande les produits aux frais plus élevés et aux rendements plus faibles"
+        },
+        "es": {
+          "name": "asesoramiento con conflicto de intereses debido a información sesgada",
+          "description": "un asesor al que paga el proveedor del producto recomienda los productos con comisiones más altas y rendimientos más bajos"
+        },
+        "zh": {
+          "name": "有偏信息导致的利益冲突建议",
+          "description": "由产品提供方支付报酬的顾问推荐费用更高、回报更低的产品"
+        },
+        "ar": {
+          "name": "مشورة متضاربة المصالح بسبب معلومات متحيزة",
+          "description": "مستشار يتقاضى أجره من مزود المنتج يوصي بالمنتجات ذات الرسوم الأعلى والعوائد الأدنى"
+        }
+      }
     },
     {
       "name": "biased information reason",
       "description": "a reason of the potential loss of biased information; the page of this phrase shows the table of the reasons with the loss that each causes",
       "from": "reason",
       "verb": "of",
-      "to": "biased information"
+      "to": "biased information",
+      "translations": {
+        "de": {
+          "name": "Ursache einseitiger Information",
+          "description": "eine Ursache des potenziellen Verlusts durch einseitige Information; die Seite dieser Phrase zeigt die Tabelle der Ursachen mit dem Verlust, den jede verursacht"
+        },
+        "it": {
+          "name": "motivo dell'informazione distorta",
+          "description": "un motivo della perdita potenziale dell'informazione distorta; la pagina di questa frase mostra la tabella dei motivi con la perdita che ciascuno causa"
+        },
+        "fr": {
+          "name": "raison de l'information biaisée",
+          "description": "une raison de la perte potentielle de l'information biaisée ; la page de cette phrase affiche le tableau des raisons avec la perte que chacune cause"
+        },
+        "es": {
+          "name": "motivo de la información sesgada",
+          "description": "un motivo de la pérdida potencial de la información sesgada; la página de esta frase muestra la tabla de los motivos con la pérdida que causa cada uno"
+        },
+        "zh": {
+          "name": "有偏信息成因",
+          "description": "有偏信息潜在损失的一个成因；该短语的页面显示各成因及其各自造成的损失的表格"
+        },
+        "ar": {
+          "name": "مسبب المعلومات المتحيزة",
+          "description": "مسبب للخسارة المحتملة للمعلومات المتحيزة؛ تعرض صفحة هذه العبارة جدول المسببات مع الخسارة التي يسببها كل منها"
+        }
+      }
     },
     {
       "name": "cost overrun (biased information reason)",
       "from": "cost overrun",
       "verb": "is a",
-      "to": "biased information reason"
+      "to": "biased information reason",
+      "translations": {
+        "de": {
+          "name": "Kostenüberschreitung (Ursache einseitiger Information)"
+        },
+        "it": {
+          "name": "sforamento dei costi (motivo dell'informazione distorta)"
+        },
+        "fr": {
+          "name": "dépassement des coûts (raison de l'information biaisée)"
+        },
+        "es": {
+          "name": "sobrecoste (motivo de la información sesgada)"
+        },
+        "zh": {
+          "name": "成本超支（有偏信息成因）"
+        },
+        "ar": {
+          "name": "تجاوز التكلفة (مسبب المعلومات المتحيزة)"
+        }
+      }
     },
     {
       "name": "overstated efficacy (biased information reason)",
       "from": "overstated efficacy",
       "verb": "is a",
-      "to": "biased information reason"
+      "to": "biased information reason",
+      "translations": {
+        "de": {
+          "name": "überschätzte Wirksamkeit (Ursache einseitiger Information)"
+        },
+        "it": {
+          "name": "efficacia sovrastimata (motivo dell'informazione distorta)"
+        },
+        "fr": {
+          "name": "efficacité surestimée (raison de l'information biaisée)"
+        },
+        "es": {
+          "name": "eficacia sobrestimada (motivo de la información sesgada)"
+        },
+        "zh": {
+          "name": "功效夸大（有偏信息成因）"
+        },
+        "ar": {
+          "name": "فعالية مبالغ فيها (مسبب المعلومات المتحيزة)"
+        }
+      }
     },
     {
       "name": "research waste (biased information reason)",
       "from": "research waste",
       "verb": "is a",
-      "to": "biased information reason"
+      "to": "biased information reason",
+      "translations": {
+        "de": {
+          "name": "Forschungsverschwendung (Ursache einseitiger Information)"
+        },
+        "it": {
+          "name": "spreco della ricerca (motivo dell'informazione distorta)"
+        },
+        "fr": {
+          "name": "gaspillage de la recherche (raison de l'information biaisée)"
+        },
+        "es": {
+          "name": "desperdicio en la investigación (motivo de la información sesgada)"
+        },
+        "zh": {
+          "name": "研究浪费（有偏信息成因）"
+        },
+        "ar": {
+          "name": "هدر البحث (مسبب المعلومات المتحيزة)"
+        }
+      }
     },
     {
       "name": "vote share change (biased information reason)",
       "from": "vote share change",
       "verb": "is a",
-      "to": "biased information reason"
+      "to": "biased information reason",
+      "translations": {
+        "de": {
+          "name": "Veränderung des Stimmenanteils (Ursache einseitiger Information)"
+        },
+        "it": {
+          "name": "variazione della quota di voti (motivo dell'informazione distorta)"
+        },
+        "fr": {
+          "name": "variation de la part des suffrages (raison de l'information biaisée)"
+        },
+        "es": {
+          "name": "variación de la cuota de votos (motivo de la información sesgada)"
+        },
+        "zh": {
+          "name": "得票率变化（有偏信息成因）"
+        },
+        "ar": {
+          "name": "التغير في حصة الأصوات (مسبب المعلومات المتحيزة)"
+        }
+      }
     },
     {
       "name": "vaccination intent change (biased information reason)",
       "from": "vaccination intent change",
       "verb": "is a",
-      "to": "biased information reason"
+      "to": "biased information reason",
+      "translations": {
+        "de": {
+          "name": "Veränderung der Impfabsicht (Ursache einseitiger Information)"
+        },
+        "it": {
+          "name": "variazione dell'intenzione vaccinale (motivo dell'informazione distorta)"
+        },
+        "fr": {
+          "name": "variation de l'intention vaccinale (raison de l'information biaisée)"
+        },
+        "es": {
+          "name": "variación de la intención de vacunación (motivo de la información sesgada)"
+        },
+        "zh": {
+          "name": "疫苗接种意愿变化（有偏信息成因）"
+        },
+        "ar": {
+          "name": "التغير في نية التطعيم (مسبب المعلومات المتحيزة)"
+        }
+      }
     },
     {
       "name": "misjudged risk (biased information reason)",
       "from": "misjudged risk",
       "verb": "is a",
-      "to": "biased information reason"
+      "to": "biased information reason",
+      "translations": {
+        "de": {
+          "name": "falsch eingeschätztes Risiko (Ursache einseitiger Information)"
+        },
+        "it": {
+          "name": "rischio mal valutato (motivo dell'informazione distorta)"
+        },
+        "fr": {
+          "name": "risque mal évalué (raison de l'information biaisée)"
+        },
+        "es": {
+          "name": "riesgo mal estimado (motivo de la información sesgada)"
+        },
+        "zh": {
+          "name": "风险误判（有偏信息成因）"
+        },
+        "ar": {
+          "name": "خطر مساء تقديره (مسبب المعلومات المتحيزة)"
+        }
+      }
     },
     {
       "name": "conflicted advice (biased information reason)",
       "from": "conflicted advice",
       "verb": "is a",
-      "to": "biased information reason"
+      "to": "biased information reason",
+      "translations": {
+        "de": {
+          "name": "interessenkonfliktbehaftete Beratung (Ursache einseitiger Information)"
+        },
+        "it": {
+          "name": "consulenza in conflitto di interessi (motivo dell'informazione distorta)"
+        },
+        "fr": {
+          "name": "conseil en conflit d'intérêts (raison de l'information biaisée)"
+        },
+        "es": {
+          "name": "asesoramiento con conflicto de intereses (motivo de la información sesgada)"
+        },
+        "zh": {
+          "name": "利益冲突建议（有偏信息成因）"
+        },
+        "ar": {
+          "name": "مشورة متضاربة المصالح (مسبب المعلومات المتحيزة)"
+        }
+      }
     },
     {
       "name": "potential loss",
@@ -579,19 +2119,85 @@
       "description": "the own columns of the table of the biased information reasons",
       "from": "biased information reason",
       "verb": "has a",
-      "to": "table column"
+      "to": "table column",
+      "translations": {
+        "de": {
+          "name": "Spalten der Ursachen einseitiger Information",
+          "description": "die eigenen Spalten der Tabelle der Ursachen einseitiger Information"
+        },
+        "it": {
+          "name": "colonne dei motivi dell'informazione distorta",
+          "description": "le colonne proprie della tabella dei motivi dell'informazione distorta"
+        },
+        "fr": {
+          "name": "colonnes des raisons de l'information biaisée",
+          "description": "les colonnes propres du tableau des raisons de l'information biaisée"
+        },
+        "es": {
+          "name": "columnas de los motivos de la información sesgada",
+          "description": "las columnas propias de la tabla de los motivos de la información sesgada"
+        },
+        "zh": {
+          "name": "有偏信息成因的列",
+          "description": "有偏信息成因表格的专属列"
+        },
+        "ar": {
+          "name": "أعمدة مسببات المعلومات المتحيزة",
+          "description": "الأعمدة الخاصة بجدول مسببات المعلومات المتحيزة"
+        }
+      }
     },
     {
       "name": "biased information reason columns reason",
       "from": "biased information reason columns",
       "verb": "has a",
-      "to": "reason"
+      "to": "reason",
+      "translations": {
+        "de": {
+          "name": "Spalte Ursache der Ursachen einseitiger Information"
+        },
+        "it": {
+          "name": "colonna motivo dei motivi dell'informazione distorta"
+        },
+        "fr": {
+          "name": "colonne raison des raisons de l'information biaisée"
+        },
+        "es": {
+          "name": "columna motivo de los motivos de la información sesgada"
+        },
+        "zh": {
+          "name": "有偏信息成因的成因列"
+        },
+        "ar": {
+          "name": "عمود المسبب لمسببات المعلومات المتحيزة"
+        }
+      }
     },
     {
       "name": "biased information reason columns potential loss in EUR",
       "from": "biased information reason columns",
       "verb": "has a",
-      "to": "potential loss in EUR"
+      "to": "potential loss in EUR",
+      "translations": {
+        "de": {
+          "name": "Spalte potenzieller Verlust in EUR der Ursachen einseitiger Information"
+        },
+        "it": {
+          "name": "colonna perdita potenziale in EUR dei motivi dell'informazione distorta"
+        },
+        "fr": {
+          "name": "colonne perte potentielle en EUR des raisons de l'information biaisée"
+        },
+        "es": {
+          "name": "columna pérdida potencial en EUR de los motivos de la información sesgada"
+        },
+        "zh": {
+          "name": "有偏信息成因的以 EUR 计潜在损失列"
+        },
+        "ar": {
+          "name": "عمود الخسارة المحتملة بـ EUR لمسببات المعلومات المتحيزة"
+        }
+      }
     },
     {
       "from": "biased information reason columns potential loss in EUR",
@@ -608,66 +2214,372 @@
       "description": "the own default sorting of the table of the biased information reasons, the biggest potential loss on top",
       "from": "biased information reason",
       "verb": "has a",
-      "to": "table sort"
+      "to": "table sort",
+      "translations": {
+        "de": {
+          "name": "Sortierung der Ursachen einseitiger Information",
+          "description": "die eigene Standardsortierung der Tabelle der Ursachen einseitiger Information, der größte potenzielle Verlust oben"
+        },
+        "it": {
+          "name": "ordinamento dei motivi dell'informazione distorta",
+          "description": "l'ordinamento predefinito proprio della tabella dei motivi dell'informazione distorta, la perdita potenziale maggiore in alto"
+        },
+        "fr": {
+          "name": "tri des raisons de l'information biaisée",
+          "description": "le tri par défaut propre au tableau des raisons de l'information biaisée, la plus grande perte potentielle en haut"
+        },
+        "es": {
+          "name": "ordenación de los motivos de la información sesgada",
+          "description": "la ordenación predeterminada propia de la tabla de los motivos de la información sesgada, la mayor pérdida potencial arriba"
+        },
+        "zh": {
+          "name": "有偏信息成因的排序",
+          "description": "有偏信息成因表格的专属默认排序，最大的潜在损失排在最上方"
+        },
+        "ar": {
+          "name": "فرز مسببات المعلومات المتحيزة",
+          "description": "الفرز الافتراضي الخاص بجدول مسببات المعلومات المتحيزة، مع وضع الخسارة المحتملة الأكبر في الأعلى"
+        }
+      }
     },
     {
       "name": "biased information reason sort numeric descending of potential loss in EUR",
       "from": "biased information reason sort",
       "verb": "has a",
-      "to": "numeric descending of potential loss in EUR"
+      "to": "numeric descending of potential loss in EUR",
+      "translations": {
+        "de": {
+          "name": "Sortierung der Ursachen einseitiger Information numerisch absteigend nach potenziellem Verlust in EUR"
+        },
+        "it": {
+          "name": "ordinamento dei motivi dell'informazione distorta numerico decrescente per perdita potenziale in EUR"
+        },
+        "fr": {
+          "name": "tri des raisons de l'information biaisée numérique décroissant selon la perte potentielle en EUR"
+        },
+        "es": {
+          "name": "ordenación de los motivos de la información sesgada numérica descendente por pérdida potencial en EUR"
+        },
+        "zh": {
+          "name": "有偏信息成因按以 EUR 计潜在损失数值降序排序"
+        },
+        "ar": {
+          "name": "فرز تنازلي رقمي لمسببات المعلومات المتحيزة حسب الخسارة المحتملة بـ EUR"
+        }
+      }
     }
   ],
   "sources": [
     {
       "name": "Turner et al. (2008)",
       "description": "Turner, E. H., Matthews, A. M., Linardatos, E., Tell, R. A., Rosenthal, R. (2008): Selective Publication of Antidepressant Trials and Its Influence on Apparent Efficacy. New England Journal of Medicine 358(3), 252-260. FDA reviews of 74 registered studies of 12 antidepressants with 12'564 patients: 31 percent of the studies, with 3'449 participants, were not published; according to the published literature 94 percent of the trials were positive, according to the FDA analysis 51 percent; the effect size of the published literature was 32 percent higher overall than the one of the full FDA data, 11 to 69 percent for the individual drugs.",
-      "doi": "10.1056/NEJMsa065779"
+      "doi": "10.1056/NEJMsa065779",
+      "translations": {
+        "de": {
+          "name": "Turner et al. (2008)",
+          "description": "Turner, E. H., Matthews, A. M., Linardatos, E., Tell, R. A., Rosenthal, R. (2008): Selective Publication of Antidepressant Trials and Its Influence on Apparent Efficacy. New England Journal of Medicine 358(3), 252-260. FDA-Prüfberichte zu 74 registrierten Studien von 12 Antidepressiva mit 12.564 Patienten: 31 Prozent der Studien mit 3.449 Teilnehmenden wurden nicht veröffentlicht; laut der veröffentlichten Literatur waren 94 Prozent der Versuche positiv, laut der FDA-Analyse 51 Prozent; die Effektstärke der veröffentlichten Literatur war insgesamt 32 Prozent höher als die der vollständigen FDA-Daten, 11 bis 69 Prozent bei den einzelnen Medikamenten."
+        },
+        "it": {
+          "name": "Turner et al. (2008)",
+          "description": "Turner, E. H., Matthews, A. M., Linardatos, E., Tell, R. A., Rosenthal, R. (2008): Selective Publication of Antidepressant Trials and Its Influence on Apparent Efficacy. New England Journal of Medicine 358(3), 252-260. Revisioni della FDA di 74 studi registrati su 12 antidepressivi con 12.564 pazienti: il 31 per cento degli studi, con 3.449 partecipanti, non è stato pubblicato; secondo la letteratura pubblicata il 94 per cento delle sperimentazioni era positivo, secondo l'analisi della FDA il 51 per cento; la dimensione dell'effetto della letteratura pubblicata era complessivamente superiore del 32 per cento a quella dei dati completi della FDA, dall'11 al 69 per cento per i singoli farmaci."
+        },
+        "fr": {
+          "name": "Turner et al. (2008)",
+          "description": "Turner, E. H., Matthews, A. M., Linardatos, E., Tell, R. A., Rosenthal, R. (2008): Selective Publication of Antidepressant Trials and Its Influence on Apparent Efficacy. New England Journal of Medicine 358(3), 252-260. Examens de la FDA portant sur 74 études enregistrées de 12 antidépresseurs avec 12 564 patients : 31 pour cent des études, avec 3 449 participants, n'ont pas été publiées ; selon la littérature publiée, 94 pour cent des essais étaient positifs, selon l'analyse de la FDA 51 pour cent ; la taille d'effet de la littérature publiée était globalement supérieure de 32 pour cent à celle de l'ensemble des données de la FDA, de 11 à 69 pour cent pour les différents médicaments."
+        },
+        "es": {
+          "name": "Turner et al. (2008)",
+          "description": "Turner, E. H., Matthews, A. M., Linardatos, E., Tell, R. A., Rosenthal, R. (2008): Selective Publication of Antidepressant Trials and Its Influence on Apparent Efficacy. New England Journal of Medicine 358(3), 252-260. Revisiones de la FDA de 74 estudios registrados de 12 antidepresivos con 12 564 pacientes: el 31 por ciento de los estudios, con 3 449 participantes, no se publicó; según la literatura publicada, el 94 por ciento de los ensayos fueron positivos, según el análisis de la FDA, el 51 por ciento; el tamaño del efecto de la literatura publicada fue en conjunto un 32 por ciento mayor que el de los datos completos de la FDA, del 11 al 69 por ciento para los distintos fármacos."
+        },
+        "zh": {
+          "name": "Turner et al. (2008)",
+          "description": "Turner, E. H., Matthews, A. M., Linardatos, E., Tell, R. A., Rosenthal, R. (2008): Selective Publication of Antidepressant Trials and Its Influence on Apparent Efficacy. New England Journal of Medicine 358(3), 252-260。FDA 对 12 种抗抑郁药的 74 项注册研究（涉及 12,564 名患者）的审查：31% 的研究（涉及 3,449 名参与者）未发表；根据已发表文献，94% 的试验为阳性，而根据 FDA 的分析为 51%；已发表文献的效应量总体比完整 FDA 数据高 32%，各药物分别高 11% 至 69%。"
+        },
+        "ar": {
+          "name": "Turner et al. (2008)",
+          "description": "Turner, E. H., Matthews, A. M., Linardatos, E., Tell, R. A., Rosenthal, R. (2008): Selective Publication of Antidepressant Trials and Its Influence on Apparent Efficacy. New England Journal of Medicine 358(3), 252-260. مراجعات FDA لـ 74 دراسة مسجلة لـ 12 مضادًا للاكتئاب شملت 12,564 مريضًا: لم تُنشر 31 في المئة من الدراسات، وقد شملت 3,449 مشاركًا؛ وبحسب الأدبيات المنشورة كانت 94 في المئة من التجارب إيجابية، وبحسب تحليل FDA كانت 51 في المئة؛ وكان حجم الأثر في الأدبيات المنشورة أعلى إجمالاً بنسبة 32 في المئة منه في بيانات FDA الكاملة، ومن 11 إلى 69 في المئة للأدوية منفردةً."
+        }
+      }
     },
     {
       "name": "Lundh et al. (2017) Industry sponsorship and research outcome",
       "description": "Lundh, A., Lexchin, J., Mintzes, B., Schroll, J. B., Bero, L. (2017): Industry sponsorship and research outcome. Cochrane Database of Systematic Reviews 2017, MR000033. 75 papers: industry sponsored drug and device studies more often had favorable efficacy results, risk ratio 1.27 (95 percent CI 1.17 to 1.37, 25 papers, moderate quality evidence), and more often favorable conclusions, risk ratio 1.34 (95 percent CI 1.19 to 1.51, 29 papers, low quality evidence), than non-industry sponsored studies; an industry bias that cannot be explained by the standard risk of bias assessments.",
-      "doi": "10.1002/14651858.MR000033.pub3"
+      "doi": "10.1002/14651858.MR000033.pub3",
+      "translations": {
+        "de": {
+          "name": "Lundh et al. (2017) Industry sponsorship and research outcome",
+          "description": "Lundh, A., Lexchin, J., Mintzes, B., Schroll, J. B., Bero, L. (2017): Industry sponsorship and research outcome. Cochrane Database of Systematic Reviews 2017, MR000033. 75 Arbeiten: von der Industrie gesponserte Studien zu Medikamenten und Medizinprodukten hatten häufiger günstige Wirksamkeitsergebnisse, Risikoverhältnis 1,27 (95-Prozent-KI 1,17 bis 1,37, 25 Arbeiten, Evidenz mittlerer Qualität), und häufiger günstige Schlussfolgerungen, Risikoverhältnis 1,34 (95-Prozent-KI 1,19 bis 1,51, 29 Arbeiten, Evidenz niedriger Qualität), als nicht von der Industrie gesponserte Studien; eine Verzerrung durch die Industrie, die sich mit den üblichen Bewertungen des Verzerrungsrisikos nicht erklären lässt."
+        },
+        "it": {
+          "name": "Lundh et al. (2017) Industry sponsorship and research outcome",
+          "description": "Lundh, A., Lexchin, J., Mintzes, B., Schroll, J. B., Bero, L. (2017): Industry sponsorship and research outcome. Cochrane Database of Systematic Reviews 2017, MR000033. 75 articoli: gli studi su farmaci e dispositivi sponsorizzati dall'industria avevano più spesso risultati di efficacia favorevoli, rapporto di rischio 1,27 (IC al 95 per cento da 1,17 a 1,37, 25 articoli, evidenze di qualità moderata), e più spesso conclusioni favorevoli, rapporto di rischio 1,34 (IC al 95 per cento da 1,19 a 1,51, 29 articoli, evidenze di bassa qualità), rispetto agli studi non sponsorizzati dall'industria; una distorsione legata all'industria che non può essere spiegata dalle valutazioni standard del rischio di distorsione."
+        },
+        "fr": {
+          "name": "Lundh et al. (2017) Industry sponsorship and research outcome",
+          "description": "Lundh, A., Lexchin, J., Mintzes, B., Schroll, J. B., Bero, L. (2017): Industry sponsorship and research outcome. Cochrane Database of Systematic Reviews 2017, MR000033. 75 articles : les études sur les médicaments et les dispositifs parrainées par l'industrie présentaient plus souvent des résultats d'efficacité favorables, rapport de risque 1,27 (IC à 95 pour cent de 1,17 à 1,37, 25 articles, preuves de qualité modérée), et plus souvent des conclusions favorables, rapport de risque 1,34 (IC à 95 pour cent de 1,19 à 1,51, 29 articles, preuves de faible qualité), que les études non parrainées par l'industrie ; un biais lié à l'industrie qui ne peut pas être expliqué par les évaluations standard du risque de biais."
+        },
+        "es": {
+          "name": "Lundh et al. (2017) Industry sponsorship and research outcome",
+          "description": "Lundh, A., Lexchin, J., Mintzes, B., Schroll, J. B., Bero, L. (2017): Industry sponsorship and research outcome. Cochrane Database of Systematic Reviews 2017, MR000033. 75 artículos: los estudios sobre fármacos y dispositivos patrocinados por la industria obtuvieron con más frecuencia resultados de eficacia favorables, razón de riesgo 1,27 (IC del 95 por ciento de 1,17 a 1,37, 25 artículos, evidencia de calidad moderada), y con más frecuencia conclusiones favorables, razón de riesgo 1,34 (IC del 95 por ciento de 1,19 a 1,51, 29 artículos, evidencia de baja calidad), que los estudios no patrocinados por la industria; un sesgo de la industria que no puede explicarse con las evaluaciones estándar del riesgo de sesgo."
+        },
+        "zh": {
+          "name": "Lundh et al. (2017) Industry sponsorship and research outcome",
+          "description": "Lundh, A., Lexchin, J., Mintzes, B., Schroll, J. B., Bero, L. (2017): Industry sponsorship and research outcome. Cochrane Database of Systematic Reviews 2017, MR000033。75 篇文献：与非行业资助的研究相比，行业资助的药物和器械研究更常得出有利的功效结果，风险比 1.27（95% CI 1.17 至 1.37，25 篇文献，中等质量证据），也更常得出有利的结论，风险比 1.34（95% CI 1.19 至 1.51，29 篇文献，低质量证据）；这种行业偏倚无法用标准的偏倚风险评估来解释。"
+        },
+        "ar": {
+          "name": "Lundh et al. (2017) Industry sponsorship and research outcome",
+          "description": "Lundh, A., Lexchin, J., Mintzes, B., Schroll, J. B., Bero, L. (2017): Industry sponsorship and research outcome. Cochrane Database of Systematic Reviews 2017, MR000033. 75 ورقة بحثية: كانت دراسات الأدوية والأجهزة التي ترعاها الصناعة أكثر حصولاً على نتائج فعالية مؤاتية، بنسبة مخاطر 1.27 (فاصل ثقة 95 في المئة من 1.17 إلى 1.37، 25 ورقة، أدلة متوسطة الجودة)، وأكثر وصولاً إلى استنتاجات مؤاتية، بنسبة مخاطر 1.34 (فاصل ثقة 95 في المئة من 1.19 إلى 1.51، 29 ورقة، أدلة منخفضة الجودة)، مقارنةً بالدراسات التي لا ترعاها الصناعة؛ وهو تحيز صناعي لا يمكن تفسيره بالتقييمات المعيارية لخطر التحيز."
+        }
+      }
     },
     {
       "name": "Glasziou & Chalmers (2016) Is 85% of health research really wasted",
       "description": "Glasziou, P., Chalmers, I. (2016): Is 85% of health research really 'wasted'? The BMJ Opinion blog, 14 January 2016, explaining the estimate of their 2009 Lancet paper 'Avoidable waste in the production and reporting of research evidence': about 50 percent of the registered clinical trials are never published in full; half of the studies are published, half of those are reported well enough to use and half of those have no avoidable design flaws, so 87.5 out of 100 are wasted, rounded down to 85 percent; with USD 200 billion per year spent globally on health and medical research this implies an annual waste of USD 170 billion.",
-      "url": "https://blogs.bmj.com/bmj/2016/01/14/paul-glasziou-and-iain-chalmers-is-85-of-health-research-really-wasted/"
+      "url": "https://blogs.bmj.com/bmj/2016/01/14/paul-glasziou-and-iain-chalmers-is-85-of-health-research-really-wasted/",
+      "translations": {
+        "de": {
+          "name": "Glasziou & Chalmers (2016) Is 85% of health research really wasted",
+          "description": "Glasziou, P., Chalmers, I. (2016): Is 85% of health research really 'wasted'? The BMJ Opinion blog, 14. Januar 2016, Erläuterung der Schätzung ihres Lancet-Artikels von 2009 „Avoidable waste in the production and reporting of research evidence“: etwa 50 Prozent der registrierten klinischen Versuche werden nie vollständig veröffentlicht; die Hälfte der Studien wird veröffentlicht, die Hälfte davon ist gut genug berichtet, um sie zu nutzen, und die Hälfte davon hat keine vermeidbaren Designmängel, also sind 87,5 von 100 verschwendet, abgerundet auf 85 Prozent; bei weltweit 200 Milliarden USD pro Jahr für Gesundheits- und medizinische Forschung ergibt dies eine jährliche Verschwendung von 170 Milliarden USD."
+        },
+        "it": {
+          "name": "Glasziou & Chalmers (2016) Is 85% of health research really wasted",
+          "description": "Glasziou, P., Chalmers, I. (2016): Is 85% of health research really 'wasted'? The BMJ Opinion blog, 14 gennaio 2016, che spiega la stima del loro articolo su The Lancet del 2009 «Avoidable waste in the production and reporting of research evidence»: circa il 50 per cento delle sperimentazioni cliniche registrate non viene mai pubblicato integralmente; metà degli studi viene pubblicata, metà di questi è riportata abbastanza bene da essere utilizzabile e metà di questi non ha difetti di disegno evitabili, quindi 87,5 su 100 sono sprecati, arrotondati per difetto all'85 per cento; con 200 miliardi di USD all'anno spesi nel mondo per la ricerca sanitaria e medica, ciò implica uno spreco annuo di 170 miliardi di USD."
+        },
+        "fr": {
+          "name": "Glasziou & Chalmers (2016) Is 85% of health research really wasted",
+          "description": "Glasziou, P., Chalmers, I. (2016): Is 85% of health research really 'wasted'? The BMJ Opinion blog, 14 janvier 2016, qui explique l'estimation de leur article du Lancet de 2009 « Avoidable waste in the production and reporting of research evidence » : environ 50 pour cent des essais cliniques enregistrés ne sont jamais publiés intégralement ; la moitié des études sont publiées, la moitié de celles-ci sont rapportées assez bien pour être utilisables et la moitié de celles-ci n'ont pas de défauts de conception évitables, donc 87,5 sur 100 sont gaspillées, arrondi à 85 pour cent ; avec 200 milliards d'USD dépensés chaque année dans le monde pour la recherche en santé et la recherche médicale, cela implique un gaspillage annuel de 170 milliards d'USD."
+        },
+        "es": {
+          "name": "Glasziou & Chalmers (2016) Is 85% of health research really wasted",
+          "description": "Glasziou, P., Chalmers, I. (2016): Is 85% of health research really 'wasted'? The BMJ Opinion blog, 14 de enero de 2016, que explica la estimación de su artículo de The Lancet de 2009 «Avoidable waste in the production and reporting of research evidence»: alrededor del 50 por ciento de los ensayos clínicos registrados nunca se publican completos; la mitad de los estudios se publican, la mitad de estos se informan lo bastante bien como para utilizarse y la mitad de estos no tienen defectos de diseño evitables, por lo que 87,5 de cada 100 se desperdician, redondeado a la baja al 85 por ciento; con 200 000 millones de USD gastados al año en todo el mundo en investigación sanitaria y médica, esto implica un desperdicio anual de 170 000 millones de USD."
+        },
+        "zh": {
+          "name": "Glasziou & Chalmers (2016) Is 85% of health research really wasted",
+          "description": "Glasziou, P., Chalmers, I. (2016): Is 85% of health research really 'wasted'? The BMJ Opinion blog，2016年1月14日，解释了他们 2009 年发表于《柳叶刀》的论文“Avoidable waste in the production and reporting of research evidence”中的估计：约 50% 的注册临床试验从未完整发表；一半的研究得以发表，其中一半的报告质量足以使用，其中又有一半没有可避免的设计缺陷，因此每 100 项中有 87.5 项被浪费，向下取整为 85%；全球每年在卫生和医学研究上投入 2,000 亿 USD，这意味着每年浪费 1,700 亿 USD。"
+        },
+        "ar": {
+          "name": "Glasziou & Chalmers (2016) Is 85% of health research really wasted",
+          "description": "Glasziou, P., Chalmers, I. (2016): Is 85% of health research really 'wasted'? The BMJ Opinion blog، 14 يناير 2016، يشرح تقدير ورقتهما المنشورة في مجلة The Lancet عام 2009 «Avoidable waste in the production and reporting of research evidence»: نحو 50 في المئة من التجارب السريرية المسجلة لا تُنشر كاملةً أبدًا؛ نصف الدراسات يُنشر، ونصف هذه يُبلَّغ عنه بشكل جيد بما يكفي لاستخدامه، ونصف هذه ليس فيه عيوب تصميم يمكن تجنبها، لذا يُهدر 87.5 من كل 100، مقرّبًا إلى الأدنى إلى 85 في المئة؛ ومع إنفاق 200 مليار USD سنويًا على البحوث الصحية والطبية في العالم، فهذا يعني هدرًا سنويًا قدره 170 مليار USD."
+        }
+      }
     },
     {
       "name": "Flyvbjerg, Holm & Buhl (2002)",
       "description": "Flyvbjerg, B., Holm, M. S., Buhl, S. (2002): Underestimating Costs in Public Works Projects: Error or Lie? Journal of the American Planning Association 68(3), 279-295. 258 transport infrastructure projects worth USD 90 billion in Europe, North America and other geographical areas (10 developing nations plus Japan): the costs are underestimated in almost 9 out of 10 projects, the likelihood of actual costs larger than estimated is 86 percent; actual costs are on average 28 percent higher than estimated (sd 39), 44.7 percent for rail, 33.8 percent for fixed links (bridges and tunnels) and 20.4 percent for roads; the underestimation cannot be explained by error and is best explained by strategic misrepresentation, that is, lying.",
-      "doi": "10.1080/01944360208976273"
+      "doi": "10.1080/01944360208976273",
+      "translations": {
+        "de": {
+          "name": "Flyvbjerg, Holm & Buhl (2002)",
+          "description": "Flyvbjerg, B., Holm, M. S., Buhl, S. (2002): Underestimating Costs in Public Works Projects: Error or Lie? Journal of the American Planning Association 68(3), 279-295. 258 Verkehrsinfrastrukturprojekte im Wert von 90 Milliarden USD in Europa, Nordamerika und anderen geografischen Regionen (10 Entwicklungsländer sowie Japan): die Kosten werden in fast 9 von 10 Projekten unterschätzt, die Wahrscheinlichkeit, dass die tatsächlichen Kosten höher sind als geschätzt, beträgt 86 Prozent; die tatsächlichen Kosten liegen im Durchschnitt 28 Prozent über der Schätzung (Standardabweichung 39), 44,7 Prozent bei der Eisenbahn, 33,8 Prozent bei festen Verbindungen (Brücken und Tunnel) und 20,4 Prozent bei Straßen; die Unterschätzung lässt sich nicht durch Irrtum erklären und wird am besten durch strategische Falschdarstellung erklärt, das heißt durch Lügen."
+        },
+        "it": {
+          "name": "Flyvbjerg, Holm & Buhl (2002)",
+          "description": "Flyvbjerg, B., Holm, M. S., Buhl, S. (2002): Underestimating Costs in Public Works Projects: Error or Lie? Journal of the American Planning Association 68(3), 279-295. 258 progetti di infrastruttura di trasporto per un valore di 90 miliardi di USD in Europa, Nord America e altre aree geografiche (10 paesi in via di sviluppo più il Giappone): i costi sono sottostimati in quasi 9 progetti su 10, la probabilità che i costi effettivi superino quelli stimati è dell'86 per cento; i costi effettivi sono in media superiori del 28 per cento a quelli stimati (deviazione standard 39), del 44,7 per cento per la ferrovia, del 33,8 per cento per i collegamenti fissi (ponti e tunnel) e del 20,4 per cento per le strade; la sottostima non può essere spiegata da un errore ed è spiegata al meglio da una rappresentazione strategicamente falsata, cioè dalla menzogna."
+        },
+        "fr": {
+          "name": "Flyvbjerg, Holm & Buhl (2002)",
+          "description": "Flyvbjerg, B., Holm, M. S., Buhl, S. (2002): Underestimating Costs in Public Works Projects: Error or Lie? Journal of the American Planning Association 68(3), 279-295. 258 projets d'infrastructure de transport d'une valeur de 90 milliards d'USD en Europe, en Amérique du Nord et dans d'autres zones géographiques (10 pays en développement plus le Japon) : les coûts sont sous-estimés dans près de 9 projets sur 10, la probabilité que les coûts réels soient supérieurs aux estimations est de 86 pour cent ; les coûts réels sont en moyenne supérieurs de 28 pour cent aux estimations (écart-type 39), de 44,7 pour cent pour le chemin de fer, de 33,8 pour cent pour les liaisons fixes (ponts et tunnels) et de 20,4 pour cent pour les routes ; la sous-estimation ne peut pas s'expliquer par l'erreur et s'explique le mieux par une présentation stratégiquement trompeuse, c'est-à-dire par le mensonge."
+        },
+        "es": {
+          "name": "Flyvbjerg, Holm & Buhl (2002)",
+          "description": "Flyvbjerg, B., Holm, M. S., Buhl, S. (2002): Underestimating Costs in Public Works Projects: Error or Lie? Journal of the American Planning Association 68(3), 279-295. 258 proyectos de infraestructura de transporte por valor de 90 000 millones de USD en Europa, América del Norte y otras áreas geográficas (10 países en desarrollo más Japón): los costes se subestiman en casi 9 de cada 10 proyectos, la probabilidad de que los costes reales superen los estimados es del 86 por ciento; los costes reales son en promedio un 28 por ciento superiores a los estimados (desviación estándar 39), un 44,7 por ciento en el ferrocarril, un 33,8 por ciento en los enlaces fijos (puentes y túneles) y un 20,4 por ciento en las carreteras; la subestimación no puede explicarse por error y se explica mejor por una tergiversación estratégica, es decir, por la mentira."
+        },
+        "zh": {
+          "name": "Flyvbjerg, Holm & Buhl (2002)",
+          "description": "Flyvbjerg, B., Holm, M. S., Buhl, S. (2002): Underestimating Costs in Public Works Projects: Error or Lie? Journal of the American Planning Association 68(3), 279-295。欧洲、北美及其他地理区域（10 个发展中国家加上日本）的 258 个交通基础设施项目，总值 900 亿 USD：近 9/10 的项目低估了成本，实际成本高于估计成本的可能性为 86%；实际成本平均比估计高 28%（标准差 39），铁路为 44.7%，固定通道（桥梁和隧道）为 33.8%，公路为 20.4%；这种低估无法用误差解释，最好的解释是策略性虚报，即说谎。"
+        },
+        "ar": {
+          "name": "Flyvbjerg, Holm & Buhl (2002)",
+          "description": "Flyvbjerg, B., Holm, M. S., Buhl, S. (2002): Underestimating Costs in Public Works Projects: Error or Lie? Journal of the American Planning Association 68(3), 279-295. 258 مشروعًا للبنية التحتية للنقل بقيمة 90 مليار USD في أوروبا وأمريكا الشمالية ومناطق جغرافية أخرى (10 دول نامية إضافةً إلى اليابان): التكاليف مقدرة بأقل من حقيقتها في نحو 9 من كل 10 مشاريع، واحتمال أن تتجاوز التكاليف الفعلية التكاليف المقدرة هو 86 في المئة؛ والتكاليف الفعلية أعلى من المقدرة بنسبة 28 في المئة في المتوسط (الانحراف المعياري 39)، و44.7 في المئة للسكك الحديدية، و33.8 في المئة للوصلات الثابتة (الجسور والأنفاق)، و20.4 في المئة للطرق؛ ولا يمكن تفسير التقليل من التقدير بالخطأ، وأفضل تفسير له هو التضليل الاستراتيجي، أي الكذب."
+        }
+      }
     },
     {
       "name": "DellaVigna & Kaplan (2007) The Fox News Effect",
       "description": "DellaVigna, S., Kaplan, E. (2007): The Fox News Effect: Media Bias and Voting. Quarterly Journal of Economics 122(3), 1187-1234. 9'256 towns of the United States, of which 20 percent got Fox News in their cable programming between October 1996 and November 2000: the Republicans gained 0.4 to 0.7 percentage points of the vote share in the presidential elections in the towns that broadcast Fox News; Fox News convinced 3 to 28 percent of its viewers to vote Republican, depending on the audience measure.",
-      "doi": "10.1162/qjec.122.3.1187"
+      "doi": "10.1162/qjec.122.3.1187",
+      "translations": {
+        "de": {
+          "name": "DellaVigna & Kaplan (2007) The Fox News Effect",
+          "description": "DellaVigna, S., Kaplan, E. (2007): The Fox News Effect: Media Bias and Voting. Quarterly Journal of Economics 122(3), 1187-1234. 9.256 Städte der Vereinigten Staaten, von denen 20 Prozent Fox News zwischen Oktober 1996 und November 2000 in ihr Kabelprogramm aufnahmen: die Republikaner gewannen bei den Präsidentschaftswahlen in den Städten, die Fox News ausstrahlten, 0,4 bis 0,7 Prozentpunkte Stimmenanteil hinzu; Fox News überzeugte je nach Messgröße des Publikums 3 bis 28 Prozent seiner Zuschauer, republikanisch zu wählen."
+        },
+        "it": {
+          "name": "DellaVigna & Kaplan (2007) The Fox News Effect",
+          "description": "DellaVigna, S., Kaplan, E. (2007): The Fox News Effect: Media Bias and Voting. Quarterly Journal of Economics 122(3), 1187-1234. 9.256 città degli Stati Uniti, di cui il 20 per cento ha ricevuto Fox News nella propria programmazione via cavo tra ottobre 1996 e novembre 2000: i repubblicani hanno guadagnato da 0,4 a 0,7 punti percentuali della quota di voti nelle elezioni presidenziali nelle città che trasmettevano Fox News; Fox News ha convinto dal 3 al 28 per cento dei suoi spettatori a votare repubblicano, a seconda della misura dell'audience."
+        },
+        "fr": {
+          "name": "DellaVigna & Kaplan (2007) The Fox News Effect",
+          "description": "DellaVigna, S., Kaplan, E. (2007): The Fox News Effect: Media Bias and Voting. Quarterly Journal of Economics 122(3), 1187-1234. 9 256 villes des États-Unis, dont 20 pour cent ont reçu Fox News dans leur offre câblée entre octobre 1996 et novembre 2000 : les républicains ont gagné de 0,4 à 0,7 point de pourcentage de la part des suffrages aux élections présidentielles dans les villes qui diffusaient Fox News ; Fox News a convaincu de 3 à 28 pour cent de ses téléspectateurs de voter républicain, selon la mesure d'audience."
+        },
+        "es": {
+          "name": "DellaVigna & Kaplan (2007) The Fox News Effect",
+          "description": "DellaVigna, S., Kaplan, E. (2007): The Fox News Effect: Media Bias and Voting. Quarterly Journal of Economics 122(3), 1187-1234. 9 256 localidades de los Estados Unidos, de las cuales el 20 por ciento recibió Fox News en su programación por cable entre octubre de 1996 y noviembre de 2000: los republicanos ganaron de 0,4 a 0,7 puntos porcentuales de la cuota de votos en las elecciones presidenciales en las localidades que emitían Fox News; Fox News convenció a entre el 3 y el 28 por ciento de sus espectadores de votar republicano, según la medida de audiencia."
+        },
+        "zh": {
+          "name": "DellaVigna & Kaplan (2007) The Fox News Effect",
+          "description": "DellaVigna, S., Kaplan, E. (2007): The Fox News Effect: Media Bias and Voting. Quarterly Journal of Economics 122(3), 1187-1234。美国 9,256 个城镇，其中 20% 在 1996 年 10 月至 2000 年 11 月间将福克斯新闻纳入有线电视节目：在播出福克斯新闻的城镇，共和党人在总统选举中的得票率提高了 0.4 至 0.7 个百分点；视受众衡量方法而定，福克斯新闻说服了 3% 至 28% 的观众投票给共和党。"
+        },
+        "ar": {
+          "name": "DellaVigna & Kaplan (2007) The Fox News Effect",
+          "description": "DellaVigna, S., Kaplan, E. (2007): The Fox News Effect: Media Bias and Voting. Quarterly Journal of Economics 122(3), 1187-1234. 9,256 بلدة في الولايات المتحدة، حصلت 20 في المئة منها على فوكس نيوز ضمن برامجها عبر الكابل بين أكتوبر 1996 ونوفمبر 2000: كسب الجمهوريون من 0.4 إلى 0.7 نقطة مئوية من حصة الأصوات في الانتخابات الرئاسية في البلدات التي بثت فوكس نيوز؛ وأقنعت فوكس نيوز من 3 إلى 28 في المئة من مشاهديها بالتصويت للجمهوريين، بحسب مقياس الجمهور."
+        }
+      }
     },
     {
       "name": "Martin & Yurukoglu (2017) Bias in Cable News",
       "description": "Martin, G. J., Yurukoglu, A. (2017): Bias in Cable News: Persuasion and Polarization. American Economic Review 107(9), 2565-2599. Using the cable channel positions as exogenous shifters of the viewership: removing Fox News from the cable television would have reduced the Republican presidential vote share by 0.46 percentage points in 2000, 3.59 percentage points in 2004 and 6.34 percentage points in 2008, driven by the increasing viewership and the increasingly conservative slant; figures as stated in the author version of 5 April 2017.",
-      "doi": "10.1257/aer.20160812"
+      "doi": "10.1257/aer.20160812",
+      "translations": {
+        "de": {
+          "name": "Martin & Yurukoglu (2017) Bias in Cable News",
+          "description": "Martin, G. J., Yurukoglu, A. (2017): Bias in Cable News: Persuasion and Polarization. American Economic Review 107(9), 2565-2599. Mit den Kanalplätzen im Kabelnetz als exogenen Einflussgrößen der Zuschauerzahl: die Entfernung von Fox News aus dem Kabelfernsehen hätte den republikanischen Stimmenanteil bei den Präsidentschaftswahlen im Jahr 2000 um 0,46 Prozentpunkte, 2004 um 3,59 Prozentpunkte und 2008 um 6,34 Prozentpunkte verringert, getrieben durch die steigende Zuschauerzahl und die zunehmend konservative Ausrichtung; Zahlen wie in der Autorenversion vom 5. April 2017 angegeben."
+        },
+        "it": {
+          "name": "Martin & Yurukoglu (2017) Bias in Cable News",
+          "description": "Martin, G. J., Yurukoglu, A. (2017): Bias in Cable News: Persuasion and Polarization. American Economic Review 107(9), 2565-2599. Usando le posizioni dei canali via cavo come fattori esogeni di variazione dell'audience: rimuovere Fox News dalla televisione via cavo avrebbe ridotto la quota di voti repubblicana alle presidenziali di 0,46 punti percentuali nel 2000, di 3,59 punti percentuali nel 2004 e di 6,34 punti percentuali nel 2008, per effetto dell'audience crescente e dell'orientamento sempre più conservatore; dati come riportati nella versione degli autori del 5 aprile 2017."
+        },
+        "fr": {
+          "name": "Martin & Yurukoglu (2017) Bias in Cable News",
+          "description": "Martin, G. J., Yurukoglu, A. (2017): Bias in Cable News: Persuasion and Polarization. American Economic Review 107(9), 2565-2599. En utilisant les positions des chaînes sur le câble comme facteurs exogènes de l'audience : retirer Fox News de la télévision par câble aurait réduit la part des suffrages républicains à l'élection présidentielle de 0,46 point de pourcentage en 2000, de 3,59 points de pourcentage en 2004 et de 6,34 points de pourcentage en 2008, sous l'effet de l'audience croissante et de l'orientation de plus en plus conservatrice ; chiffres tels qu'indiqués dans la version des auteurs du 5 avril 2017."
+        },
+        "es": {
+          "name": "Martin & Yurukoglu (2017) Bias in Cable News",
+          "description": "Martin, G. J., Yurukoglu, A. (2017): Bias in Cable News: Persuasion and Polarization. American Economic Review 107(9), 2565-2599. Utilizando las posiciones de los canales en el cable como factores exógenos de la audiencia: retirar Fox News de la televisión por cable habría reducido la cuota de votos republicana en las elecciones presidenciales en 0,46 puntos porcentuales en 2000, 3,59 puntos porcentuales en 2004 y 6,34 puntos porcentuales en 2008, impulsado por la creciente audiencia y el sesgo cada vez más conservador; cifras tal como se indican en la versión de los autores del 5 de abril de 2017."
+        },
+        "zh": {
+          "name": "Martin & Yurukoglu (2017) Bias in Cable News",
+          "description": "Martin, G. J., Yurukoglu, A. (2017): Bias in Cable News: Persuasion and Polarization. American Economic Review 107(9), 2565-2599。以有线电视频道位置作为收视率的外生变动因素：若从有线电视中移除福克斯新闻，共和党在总统选举中的得票率将在 2000 年降低 0.46 个百分点，2004 年降低 3.59 个百分点，2008 年降低 6.34 个百分点，原因是收视率不断上升且立场日益保守；数据以 2017 年 4 月 5 日的作者版本所述为准。"
+        },
+        "ar": {
+          "name": "Martin & Yurukoglu (2017) Bias in Cable News",
+          "description": "Martin, G. J., Yurukoglu, A. (2017): Bias in Cable News: Persuasion and Polarization. American Economic Review 107(9), 2565-2599. باستخدام مواقع القنوات في شبكة الكابل كعوامل خارجية مؤثرة في نسبة المشاهدة: لو أُزيلت فوكس نيوز من تلفزيون الكابل لانخفضت حصة أصوات الجمهوريين في الانتخابات الرئاسية بمقدار 0.46 نقطة مئوية في 2000، و3.59 نقطة مئوية في 2004، و6.34 نقطة مئوية في 2008، مدفوعةً بتزايد عدد المشاهدين والتوجه المحافظ المتزايد؛ والأرقام كما وردت في نسخة المؤلفين المؤرخة 5 أبريل 2017."
+        }
+      }
     },
     {
       "name": "Loomba et al. (2021) COVID-19 vaccine misinformation",
       "description": "Loomba, S., de Figueiredo, A., Piatek, S. J., de Graaf, K., Larson, H. J. (2021): Measuring the impact of COVID-19 vaccine misinformation on vaccination intent in the UK and USA. Nature Human Behaviour 5, 337-348. Randomized controlled trial of September 2020: relative to factual information, recent misinformation induced a decline in the vaccination intent of 6.2 percentage points (95th percentile interval 3.9 to 8.5) in the UK and 6.4 percentage points (4.0 to 8.8) in the USA among those who stated that they would definitely accept a vaccine.",
-      "doi": "10.1038/s41562-021-01056-1"
+      "doi": "10.1038/s41562-021-01056-1",
+      "translations": {
+        "de": {
+          "name": "Loomba et al. (2021) COVID-19 vaccine misinformation",
+          "description": "Loomba, S., de Figueiredo, A., Piatek, S. J., de Graaf, K., Larson, H. J. (2021): Measuring the impact of COVID-19 vaccine misinformation on vaccination intent in the UK and USA. Nature Human Behaviour 5, 337-348. Randomisierte kontrollierte Studie vom September 2020: im Vergleich zu sachlichen Informationen bewirkte aktuelle Falschinformation einen Rückgang der Impfabsicht um 6,2 Prozentpunkte (95-Perzentil-Intervall 3,9 bis 8,5) im Vereinigten Königreich und um 6,4 Prozentpunkte (4,0 bis 8,8) in den USA bei denjenigen, die angaben, sich bestimmt impfen zu lassen."
+        },
+        "it": {
+          "name": "Loomba et al. (2021) COVID-19 vaccine misinformation",
+          "description": "Loomba, S., de Figueiredo, A., Piatek, S. J., de Graaf, K., Larson, H. J. (2021): Measuring the impact of COVID-19 vaccine misinformation on vaccination intent in the UK and USA. Nature Human Behaviour 5, 337-348. Sperimentazione controllata randomizzata del settembre 2020: rispetto all'informazione fattuale, la disinformazione recente ha indotto un calo dell'intenzione vaccinale di 6,2 punti percentuali (intervallo al 95° percentile da 3,9 a 8,5) nel Regno Unito e di 6,4 punti percentuali (da 4,0 a 8,8) negli Stati Uniti tra coloro che avevano dichiarato che avrebbero sicuramente accettato un vaccino."
+        },
+        "fr": {
+          "name": "Loomba et al. (2021) COVID-19 vaccine misinformation",
+          "description": "Loomba, S., de Figueiredo, A., Piatek, S. J., de Graaf, K., Larson, H. J. (2021): Measuring the impact of COVID-19 vaccine misinformation on vaccination intent in the UK and USA. Nature Human Behaviour 5, 337-348. Essai contrôlé randomisé de septembre 2020 : par rapport à l'information factuelle, la désinformation récente a entraîné une baisse de l'intention vaccinale de 6,2 points de pourcentage (intervalle du 95e percentile de 3,9 à 8,5) au Royaume-Uni et de 6,4 points de pourcentage (de 4,0 à 8,8) aux États-Unis parmi les personnes qui avaient déclaré qu'elles accepteraient certainement un vaccin."
+        },
+        "es": {
+          "name": "Loomba et al. (2021) COVID-19 vaccine misinformation",
+          "description": "Loomba, S., de Figueiredo, A., Piatek, S. J., de Graaf, K., Larson, H. J. (2021): Measuring the impact of COVID-19 vaccine misinformation on vaccination intent in the UK and USA. Nature Human Behaviour 5, 337-348. Ensayo controlado aleatorizado de septiembre de 2020: en comparación con la información factual, la desinformación reciente provocó una disminución de la intención de vacunación de 6,2 puntos porcentuales (intervalo del percentil 95 de 3,9 a 8,5) en el Reino Unido y de 6,4 puntos porcentuales (de 4,0 a 8,8) en los Estados Unidos entre quienes habían declarado que aceptarían con seguridad una vacuna."
+        },
+        "zh": {
+          "name": "Loomba et al. (2021) COVID-19 vaccine misinformation",
+          "description": "Loomba, S., de Figueiredo, A., Piatek, S. J., de Graaf, K., Larson, H. J. (2021): Measuring the impact of COVID-19 vaccine misinformation on vaccination intent in the UK and USA. Nature Human Behaviour 5, 337-348。2020 年 9 月的随机对照试验：与事实信息相比，近期的错误信息使表示一定会接种疫苗的人群的疫苗接种意愿在英国下降 6.2 个百分点（第 95 百分位区间 3.9 至 8.5），在美国下降 6.4 个百分点（4.0 至 8.8）。"
+        },
+        "ar": {
+          "name": "Loomba et al. (2021) COVID-19 vaccine misinformation",
+          "description": "Loomba, S., de Figueiredo, A., Piatek, S. J., de Graaf, K., Larson, H. J. (2021): Measuring the impact of COVID-19 vaccine misinformation on vaccination intent in the UK and USA. Nature Human Behaviour 5, 337-348. تجربة عشوائية محكومة في سبتمبر 2020: مقارنةً بالمعلومات الواقعية، تسببت المعلومات المضللة الحديثة في انخفاض نية التطعيم بمقدار 6.2 نقطة مئوية (فاصل المئين الخامس والتسعين من 3.9 إلى 8.5) في المملكة المتحدة و6.4 نقطة مئوية (من 4.0 إلى 8.8) في الولايات المتحدة بين من صرّحوا بأنهم سيقبلون اللقاح بالتأكيد."
+        }
+      }
     },
     {
       "name": "Gigerenzer (2006) Out of the frying pan into the fire",
       "description": "Gigerenzer, G. (2006): Out of the frying pan into the fire: behavioral reactions to terrorist attacks. Risk Analysis 26(2), 347-351. After the attacks of 11 September 2001 the Americans reduced their air travel and drove instead; in the following year the fatal highway crashes exceeded the baseline of the previous years in each month; an estimated 1'500 Americans died on the road in the attempt to avoid the fate of the passengers of the four fatal flights, attributed to the fear of the dread risk.",
-      "doi": "10.1111/j.1539-6924.2006.00753.x"
+      "doi": "10.1111/j.1539-6924.2006.00753.x",
+      "translations": {
+        "de": {
+          "name": "Gigerenzer (2006) Out of the frying pan into the fire",
+          "description": "Gigerenzer, G. (2006): Out of the frying pan into the fire: behavioral reactions to terrorist attacks. Risk Analysis 26(2), 347-351. Nach den Anschlägen vom 11. September 2001 reduzierten die Amerikaner ihre Flugreisen und fuhren stattdessen Auto; im folgenden Jahr lagen die tödlichen Unfälle auf Fernstraßen in jedem Monat über dem Basiswert der Vorjahre; schätzungsweise 1.500 Amerikaner starben auf der Straße bei dem Versuch, dem Schicksal der Passagiere der vier Unglücksflüge zu entgehen, was der Angst vor dem Schreckrisiko zugeschrieben wird."
+        },
+        "it": {
+          "name": "Gigerenzer (2006) Out of the frying pan into the fire",
+          "description": "Gigerenzer, G. (2006): Out of the frying pan into the fire: behavioral reactions to terrorist attacks. Risk Analysis 26(2), 347-351. Dopo gli attacchi dell'11 settembre 2001 gli americani ridussero i viaggi in aereo e viaggiarono invece in auto; nell'anno successivo gli incidenti stradali mortali sulle autostrade superarono in ogni mese il livello di riferimento degli anni precedenti; si stima che 1.500 americani siano morti sulla strada nel tentativo di evitare la sorte dei passeggeri dei quattro voli fatali, un fatto attribuito alla paura del rischio terrificante."
+        },
+        "fr": {
+          "name": "Gigerenzer (2006) Out of the frying pan into the fire",
+          "description": "Gigerenzer, G. (2006): Out of the frying pan into the fire: behavioral reactions to terrorist attacks. Risk Analysis 26(2), 347-351. Après les attentats du 11 septembre 2001, les Américains ont réduit leurs voyages en avion et ont pris la voiture à la place ; l'année suivante, les accidents mortels sur les autoroutes ont dépassé chaque mois le niveau de référence des années précédentes ; on estime que 1 500 Américains sont morts sur la route en tentant d'échapper au sort des passagers des quatre vols fatals, ce qui est attribué à la peur du risque redouté."
+        },
+        "es": {
+          "name": "Gigerenzer (2006) Out of the frying pan into the fire",
+          "description": "Gigerenzer, G. (2006): Out of the frying pan into the fire: behavioral reactions to terrorist attacks. Risk Analysis 26(2), 347-351. Tras los atentados del 11 de septiembre de 2001, los estadounidenses redujeron sus viajes en avión y viajaron en coche; en el año siguiente, los accidentes mortales en las carreteras superaron cada mes el nivel de referencia de los años anteriores; se estima que 1 500 estadounidenses murieron en la carretera al intentar evitar el destino de los pasajeros de los cuatro vuelos fatales, lo que se atribuye al miedo al riesgo temido."
+        },
+        "zh": {
+          "name": "Gigerenzer (2006) Out of the frying pan into the fire",
+          "description": "Gigerenzer, G. (2006): Out of the frying pan into the fire: behavioral reactions to terrorist attacks. Risk Analysis 26(2), 347-351。2001 年 9 月 11 日袭击事件后，美国人减少了乘飞机出行，改为开车；在随后一年中，每个月的公路致命车祸都超过了前几年的基线水平；估计有 1,500 名美国人为了避免遭遇四架失事航班乘客的命运而死于道路上，这被归因于对恐惧风险的害怕。"
+        },
+        "ar": {
+          "name": "Gigerenzer (2006) Out of the frying pan into the fire",
+          "description": "Gigerenzer, G. (2006): Out of the frying pan into the fire: behavioral reactions to terrorist attacks. Risk Analysis 26(2), 347-351. بعد هجمات 11 سبتمبر 2001 قلّص الأمريكيون سفرهم جوًا وقادوا سياراتهم بدلاً من ذلك؛ وفي العام التالي تجاوزت حوادث الطرق السريعة المميتة في كل شهر خط الأساس للسنوات السابقة؛ ويُقدَّر أن 1,500 أمريكي لقوا حتفهم على الطرق في محاولتهم تجنب مصير ركاب الرحلات الأربع المنكوبة، وهو ما يُعزى إلى الخوف من الخطر المرعب."
+        }
+      }
     },
     {
       "name": "CEA (2015) The Effects of Conflicted Investment Advice on Retirement Savings",
       "description": "Council of Economic Advisers, Furman, J., Stevenson, B. (2015): The Effects of Conflicted Investment Advice on Retirement Savings, February 2015. Savers receiving conflicted advice earn returns roughly 1 percentage point lower each year; an estimated USD 1.7 trillion of the IRA assets are invested in products that generate conflicts of interest, so the aggregate annual cost of the conflicted advice is about USD 17 billion each year.",
-      "url": "https://obamawhitehouse.archives.gov/realitycheck/blog/2015/02/23/effects-conflicted-investment-advice-retirement-savings"
+      "url": "https://obamawhitehouse.archives.gov/realitycheck/blog/2015/02/23/effects-conflicted-investment-advice-retirement-savings",
+      "translations": {
+        "de": {
+          "name": "CEA (2015) The Effects of Conflicted Investment Advice on Retirement Savings",
+          "description": "Council of Economic Advisers, Furman, J., Stevenson, B. (2015): The Effects of Conflicted Investment Advice on Retirement Savings, Februar 2015. Sparer, die interessenkonfliktbehaftete Beratung erhalten, erzielen jedes Jahr eine um rund 1 Prozentpunkt niedrigere Rendite; schätzungsweise 1,7 Billionen USD der IRA-Vermögen sind in Produkten angelegt, die Interessenkonflikte erzeugen, sodass die gesamten jährlichen Kosten der interessenkonfliktbehafteten Beratung rund 17 Milliarden USD pro Jahr betragen."
+        },
+        "it": {
+          "name": "CEA (2015) The Effects of Conflicted Investment Advice on Retirement Savings",
+          "description": "Council of Economic Advisers, Furman, J., Stevenson, B. (2015): The Effects of Conflicted Investment Advice on Retirement Savings, febbraio 2015. I risparmiatori che ricevono una consulenza in conflitto di interessi ottengono rendimenti inferiori di circa 1 punto percentuale ogni anno; si stima che 1.700 miliardi di USD delle attività IRA siano investiti in prodotti che generano conflitti di interessi, per cui il costo annuo complessivo della consulenza in conflitto di interessi è di circa 17 miliardi di USD ogni anno."
+        },
+        "fr": {
+          "name": "CEA (2015) The Effects of Conflicted Investment Advice on Retirement Savings",
+          "description": "Council of Economic Advisers, Furman, J., Stevenson, B. (2015): The Effects of Conflicted Investment Advice on Retirement Savings, février 2015. Les épargnants qui reçoivent un conseil en conflit d'intérêts obtiennent des rendements inférieurs d'environ 1 point de pourcentage chaque année ; on estime que 1 700 milliards d'USD des actifs IRA sont placés dans des produits qui génèrent des conflits d'intérêts, de sorte que le coût annuel total du conseil en conflit d'intérêts est d'environ 17 milliards d'USD chaque année."
+        },
+        "es": {
+          "name": "CEA (2015) The Effects of Conflicted Investment Advice on Retirement Savings",
+          "description": "Council of Economic Advisers, Furman, J., Stevenson, B. (2015): The Effects of Conflicted Investment Advice on Retirement Savings, febrero de 2015. Los ahorradores que reciben asesoramiento con conflicto de intereses obtienen rendimientos aproximadamente 1 punto porcentual más bajos cada año; se estima que 1,7 billones de USD de los activos IRA están invertidos en productos que generan conflictos de intereses, por lo que el coste anual agregado del asesoramiento con conflicto de intereses es de unos 17 000 millones de USD cada año."
+        },
+        "zh": {
+          "name": "CEA (2015) The Effects of Conflicted Investment Advice on Retirement Savings",
+          "description": "Council of Economic Advisers, Furman, J., Stevenson, B. (2015): The Effects of Conflicted Investment Advice on Retirement Savings，2015 年 2 月。接受存在利益冲突的建议的储蓄者每年的回报率约低 1 个百分点；估计有 1.7 万亿 USD 的 IRA 资产投资于产生利益冲突的产品，因此存在利益冲突的建议每年造成的总成本约为 170 亿 USD。"
+        },
+        "ar": {
+          "name": "CEA (2015) The Effects of Conflicted Investment Advice on Retirement Savings",
+          "description": "Council of Economic Advisers, Furman, J., Stevenson, B. (2015): The Effects of Conflicted Investment Advice on Retirement Savings، فبراير 2015. يحقق المدخرون الذين يتلقون مشورة متضاربة المصالح عوائد أقل بنحو 1 نقطة مئوية كل عام؛ ويُقدَّر أن 1.7 تريليون USD من أصول حسابات IRA مستثمرة في منتجات تولّد تضاربًا في المصالح، لذا تبلغ التكلفة السنوية الإجمالية للمشورة المتضاربة المصالح نحو 17 مليار USD كل عام."
+        }
+      }
     },
     {
       "name": "NAO (2013) Access to clinical trial information and the stockpiling of Tamiflu",
       "description": "National Audit Office (2013): Access to clinical trial information and the stockpiling of Tamiflu. Memorandum for the Committee of Public Accounts, HC 125, Session 2013-14, 21 May 2013. Between 2006-07 and 2012-13 the Department of Health purchased nearly 40 million units of Tamiflu at a cost of GBP 424 million at 2011-12 prices; a key concern was that without full clinical trial information public money could be spent on ineffective medicines; 6.5 million units were written off at a cost of GBP 74 million because of poor record keeping.",
       "url": "https://www.nao.org.uk/wp-content/uploads/2013/05/10155-001_Access-to-clinical-trial-info-and-the-stockpiling-ofTamiflu-Executive-Summary.pdf",
-      "type": "PDF"
+      "type": "PDF",
+      "translations": {
+        "de": {
+          "name": "NAO (2013) Access to clinical trial information and the stockpiling of Tamiflu",
+          "description": "National Audit Office (2013): Access to clinical trial information and the stockpiling of Tamiflu. Memorandum for the Committee of Public Accounts, HC 125, Session 2013-14, 21. Mai 2013. Zwischen 2006-07 und 2012-13 kaufte das Gesundheitsministerium fast 40 Millionen Einheiten Tamiflu zu Kosten von 424 Millionen GBP zu Preisen von 2011-12; eine zentrale Sorge war, dass ohne vollständige Informationen aus klinischen Versuchen öffentliche Gelder für unwirksame Medikamente ausgegeben werden könnten; 6,5 Millionen Einheiten wurden wegen mangelhafter Buchführung zu Kosten von 74 Millionen GBP abgeschrieben."
+        },
+        "it": {
+          "name": "NAO (2013) Access to clinical trial information and the stockpiling of Tamiflu",
+          "description": "National Audit Office (2013): Access to clinical trial information and the stockpiling of Tamiflu. Memorandum for the Committee of Public Accounts, HC 125, Session 2013-14, 21 maggio 2013. Tra il 2006-07 e il 2012-13 il Ministero della Salute ha acquistato quasi 40 milioni di unità di Tamiflu al costo di 424 milioni di GBP a prezzi 2011-12; una preoccupazione centrale era che, senza informazioni complete sulle sperimentazioni cliniche, il denaro pubblico potesse essere speso per medicinali inefficaci; 6,5 milioni di unità sono state stralciate al costo di 74 milioni di GBP a causa di una cattiva tenuta dei registri."
+        },
+        "fr": {
+          "name": "NAO (2013) Access to clinical trial information and the stockpiling of Tamiflu",
+          "description": "National Audit Office (2013): Access to clinical trial information and the stockpiling of Tamiflu. Memorandum for the Committee of Public Accounts, HC 125, Session 2013-14, 21 mai 2013. Entre 2006-07 et 2012-13, le ministère de la Santé a acheté près de 40 millions d'unités de Tamiflu pour un coût de 424 millions de GBP aux prix de 2011-12 ; une préoccupation majeure était que, sans informations complètes sur les essais cliniques, l'argent public puisse être dépensé pour des médicaments inefficaces ; 6,5 millions d'unités ont été passées en pertes pour un coût de 74 millions de GBP en raison d'une mauvaise tenue des registres."
+        },
+        "es": {
+          "name": "NAO (2013) Access to clinical trial information and the stockpiling of Tamiflu",
+          "description": "National Audit Office (2013): Access to clinical trial information and the stockpiling of Tamiflu. Memorandum for the Committee of Public Accounts, HC 125, Session 2013-14, 21 de mayo de 2013. Entre 2006-07 y 2012-13, el Ministerio de Sanidad compró casi 40 millones de unidades de Tamiflu con un coste de 424 millones de GBP a precios de 2011-12; una preocupación clave era que, sin información completa de los ensayos clínicos, el dinero público pudiera gastarse en medicamentos ineficaces; 6,5 millones de unidades se dieron de baja con un coste de 74 millones de GBP debido a un mal mantenimiento de los registros."
+        },
+        "zh": {
+          "name": "NAO (2013) Access to clinical trial information and the stockpiling of Tamiflu",
+          "description": "National Audit Office (2013): Access to clinical trial information and the stockpiling of Tamiflu. Memorandum for the Committee of Public Accounts, HC 125, Session 2013-14，2013 年 5 月 21 日。2006-07 至 2012-13 年度间，卫生部按 2011-12 年度价格计算以 4.24 亿 GBP 的成本购买了近 4,000 万单位的达菲；一个关键担忧是，在没有完整临床试验信息的情况下，公共资金可能被用于无效药物；由于记录保存不善，650 万单位被注销，成本为 7,400 万 GBP。"
+        },
+        "ar": {
+          "name": "NAO (2013) Access to clinical trial information and the stockpiling of Tamiflu",
+          "description": "National Audit Office (2013): Access to clinical trial information and the stockpiling of Tamiflu. Memorandum for the Committee of Public Accounts, HC 125, Session 2013-14، 21 مايو 2013. بين 2006-07 و2012-13 اشترت وزارة الصحة ما يقرب من 40 مليون وحدة من تاميفلو بتكلفة 424 مليون GBP بأسعار 2011-12؛ وكان أحد المخاوف الرئيسية أنه دون معلومات كاملة عن التجارب السريرية قد يُنفق المال العام على أدوية غير فعالة؛ وشُطبت 6.5 مليون وحدة بتكلفة 74 مليون GBP بسبب سوء حفظ السجلات."
+        }
+      }
     }
   ],
   "values": [

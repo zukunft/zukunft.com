@@ -82,6 +82,18 @@
     modification_time: preserve
     access_time: preserve
 
+# for the same reason (files::SYS_LOG_THROTTLE); without it the throttle counts nothing and allows every sys_log insert;
+# the reset of the database by root empties the file and keeps its owner
+- name: Let the web user count the sys_log inserts of all requests
+  ansible.builtin.file:
+    path: "{{ zukunft_www_root }}/sys_log_throttle.json"
+    state: touch
+    owner: "{{ zukunft_web_user }}"
+    group: "{{ zukunft_web_user }}"
+    mode: "0640"
+    modification_time: preserve
+    access_time: preserve
+
 - name: Create the server admin state files from their samples, so that the web user can toggle the whitelist
   ansible.builtin.copy:
     src: "{{ zukunft_www_root }}/server_admin/{{ item }}.example"

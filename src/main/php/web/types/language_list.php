@@ -37,12 +37,14 @@ use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 include_once html_paths::TYPES . 'type_lists.php';
 include_once html_paths::HTML . 'html_base.php';
 include_once html_paths::SHARED_CONST . 'views.php';
+include_once html_paths::SHARED_ENUM . 'languages.php';
 include_once html_paths::SHARED_ENUM . 'messages.php';
 include_once html_paths::SHARED_TYPES . 'view_styles.php';
 include_once html_paths::SHARED . 'url_var.php';
 
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\types\view_styles;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
@@ -53,15 +55,42 @@ class language_list extends type_list
     const string NAME = url_var::LANGUAGE;
 
 
+    /*
+     * selectors
+     */
+
     function select_list_item(string $url): string
     {
         $html = new html_base();
         $txt = '';
-        foreach ($this->lst as $lan) {
-            $txt .= $lan->select_list_item($url, self::NAME, $lan->local_name, $lan->name);
+        foreach ($this->sort_by_id() as $lan) {
+            // the other languages are in the view of all languages, which the last entry opens
+            if (in_array($lan->code_id, languages::MENU_LANGUAGES)) {
+                $txt .= $lan->select_list_item($url, self::NAME, $lan->local_name, $lan->name);
+            }
         }
         $txt .= $this->select_list_item_more();
         return $html->list_unsorted($txt);
+    }
+
+    /**
+     * the list of the view "Language selection", which the world icon of the static start page opens
+     *
+     * @return string the html code of the list of all languages, also of a regional variant e.g. US English, each by
+     *                its local name with its English name as the title, linked to its start page e.g. /index_de.html
+     *                (see html_base::start_page_url), in the order of the database id and in up to seven columns
+     */
+    function start_page_links(): string
+    {
+        $html = new html_base();
+        $txt = '';
+        foreach ($this->sort_by_id() as $lan) {
+            $url = html_base::start_page_url($lan->code_id);
+            $link = $html->ref($url, $lan->shown_name, $lan->name(), with_user: false);
+            $txt .= $html->list_item($link);
+        }
+        $result = $html->list_unsorted($txt, html_base::CLASS_LIST_COLUMNS);
+        return $result;
     }
 
     private function select_list_item_more(): string

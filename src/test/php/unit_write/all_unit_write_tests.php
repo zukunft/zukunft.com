@@ -248,6 +248,7 @@ class all_unit_write_tests extends all_unit_read_tests
     function run_db_recreate(user_message $msg): void
     {
         global $db_con;
+        global $sys;
 
         // start the test section (ts)
         $ts = 'db write database recreation ';
@@ -256,7 +257,9 @@ class all_unit_write_tests extends all_unit_read_tests
         // create the testing users (needed for the reset db only run)
         $this->set_users();
 
-        // drop all old database tables (the least dependent tables first)
+        // drop all old database tables (the least dependent tables first), also of the sys_log, whose entries go to
+        // the text error log until setup_db has filled it again
+        $sys->sys_log_ready = false;
         foreach (def::DB_TABLE_LIST as $table_name) {
             $db_con->drop_table($table_name, $msg);
         }

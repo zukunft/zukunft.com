@@ -351,7 +351,33 @@
       "description": "the potential gain of one-click hide as the solution of the populism row of the start page; the base phrase of the gain calculator with its lists and texts",
       "from": "potential gain",
       "verb": "of",
-      "to": "one-click hide (populism solution)"
+      "to": "one-click hide (populism solution)",
+      "translations": {
+        "de": {
+          "name": "Gewinn durch Ausblenden mit einem Klick bei Populismus",
+          "description": "der potenzielle Gewinn des Ausblendens mit einem Klick als Lösung der Zeile Populismus der Startseite; die Basisphrase des Gewinnrechners mit seinen Listen und Texten"
+        },
+        "it": {
+          "name": "guadagno da occultamento con un clic per il populismo",
+          "description": "il guadagno potenziale dell'occultamento con un clic come soluzione della riga del populismo della pagina iniziale; la frase base del calcolatore del guadagno con le sue liste e i suoi testi"
+        },
+        "fr": {
+          "name": "gain par masquage en un clic pour le populisme",
+          "description": "le gain potentiel du masquage en un clic comme solution de la ligne populisme de la page d'accueil ; la phrase de base du calculateur de gain avec ses listes et ses textes"
+        },
+        "es": {
+          "name": "ganancia por ocultación con un clic para el populismo",
+          "description": "la ganancia potencial de la ocultación con un clic como solución de la fila del populismo de la página de inicio; la frase base de la calculadora de ganancia con sus listas y textos"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益",
+          "description": "一键隐藏作为首页民粹主义行解决方案的潜在增益；增益计算器及其列表和文本的基础短语"
+        },
+        "ar": {
+          "name": "كسب الإخفاء بنقرة واحدة في الشعبوية",
+          "description": "الكسب المحتمل للإخفاء بنقرة واحدة بوصفه حلًّا لصف الشعبوية في الصفحة الرئيسية؛ العبارة الأساسية لحاسبة الكسب مع قوائمها ونصوصها"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism 2026",
@@ -359,505 +385,2303 @@
       "from": "one-click hide gain for populism",
       "verb": "kind of",
       "to": "example",
-      "view": "Calculator"
+      "view": "Calculator",
+      "translations": {
+        "de": {
+          "name": "Gewinn durch Ausblenden mit einem Klick bei Populismus 2026",
+          "description": "die Seitenphrase des Gewinnrechners des Ausblendens mit einem Klick bei Populismus, die die Listen und die Texte der Seite über „Gewinn durch Ausblenden mit einem Klick bei Populismus“ findet"
+        },
+        "it": {
+          "name": "guadagno da occultamento con un clic per il populismo 2026",
+          "description": "la frase della pagina del calcolatore del guadagno dell'occultamento con un clic per il populismo, che trova le liste e i testi della pagina tramite «guadagno da occultamento con un clic per il populismo»"
+        },
+        "fr": {
+          "name": "gain par masquage en un clic pour le populisme 2026",
+          "description": "la phrase de page du calculateur de gain du masquage en un clic pour le populisme, qui trouve les listes et les textes de la page par « gain par masquage en un clic pour le populisme »"
+        },
+        "es": {
+          "name": "ganancia por ocultación con un clic para el populismo 2026",
+          "description": "la frase de página de la calculadora de ganancia de la ocultación con un clic para el populismo, que encuentra las listas y los textos de la página a través de «ganancia por ocultación con un clic para el populismo»"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益 2026",
+          "description": "一键隐藏对民粹主义的增益计算器的页面短语，它通过“一键隐藏对民粹主义的增益”找到页面的列表和文本"
+        },
+        "ar": {
+          "name": "كسب الإخفاء بنقرة واحدة في الشعبوية 2026",
+          "description": "عبارة الصفحة لحاسبة كسب الإخفاء بنقرة واحدة في الشعبوية، التي تجد قوائم الصفحة ونصوصها عبر «كسب الإخفاء بنقرة واحدة في الشعبوية»"
+        }
+      }
     },
     {
       "name": "populism gain calculator",
       "description": "the gain calculator makes the populism row of the start page more precise by the drivers of the loss reduction of one-click hide",
       "from": "one-click hide gain for populism 2026",
       "verb": "refines",
-      "to": "populism"
+      "to": "populism",
+      "translations": {
+        "de": {
+          "name": "Rechner für den Gewinn bei Populismus",
+          "description": "der Gewinnrechner präzisiert die Zeile Populismus der Startseite durch die Treiber der Verlustreduktion des Ausblendens mit einem Klick"
+        },
+        "it": {
+          "name": "calcolatore del guadagno per il populismo",
+          "description": "il calcolatore del guadagno precisa la riga del populismo della pagina iniziale con i fattori della riduzione della perdita dell'occultamento con un clic"
+        },
+        "fr": {
+          "name": "calculateur du gain pour le populisme",
+          "description": "le calculateur de gain précise la ligne populisme de la page d'accueil par les facteurs de la réduction de la perte du masquage en un clic"
+        },
+        "es": {
+          "name": "calculadora de la ganancia para el populismo",
+          "description": "la calculadora de ganancia precisa la fila del populismo de la página de inicio mediante los factores de la reducción de la pérdida de la ocultación con un clic"
+        },
+        "zh": {
+          "name": "民粹主义增益计算器",
+          "description": "增益计算器通过一键隐藏损失削减的驱动因素，使首页的民粹主义行更加精确"
+        },
+        "ar": {
+          "name": "حاسبة الكسب في الشعبوية",
+          "description": "تجعل حاسبة الكسب صف الشعبوية في الصفحة الرئيسية أكثر دقة من خلال عوامل تخفيض الخسارة للإخفاء بنقرة واحدة"
+        }
+      }
     },
     {
       "name": "populism gain calculator measure",
       "description": "the gain calculator explains the potential gain of the populism row of the start page and not its potential loss",
       "from": "one-click hide gain for populism 2026",
       "verb": "refines",
-      "to": "potential gain"
+      "to": "potential gain",
+      "translations": {
+        "de": {
+          "name": "Messgröße des Rechners für den Gewinn bei Populismus",
+          "description": "der Gewinnrechner erklärt den potenziellen Gewinn der Zeile Populismus der Startseite und nicht ihren potenziellen Verlust"
+        },
+        "it": {
+          "name": "grandezza del calcolatore del guadagno per il populismo",
+          "description": "il calcolatore del guadagno spiega il guadagno potenziale della riga del populismo della pagina iniziale e non la sua perdita potenziale"
+        },
+        "fr": {
+          "name": "grandeur du calculateur du gain pour le populisme",
+          "description": "le calculateur de gain explique le gain potentiel de la ligne populisme de la page d'accueil et non sa perte potentielle"
+        },
+        "es": {
+          "name": "magnitud de la calculadora de la ganancia para el populismo",
+          "description": "la calculadora de ganancia explica la ganancia potencial de la fila del populismo de la página de inicio y no su pérdida potencial"
+        },
+        "zh": {
+          "name": "民粹主义增益计算器度量",
+          "description": "增益计算器解释首页民粹主义行的潜在增益，而不是其潜在损失"
+        },
+        "ar": {
+          "name": "مقياس حاسبة الكسب في الشعبوية",
+          "description": "تشرح حاسبة الكسب الكسب المحتمل لصف الشعبوية في الصفحة الرئيسية لا خسارته المحتملة"
+        }
+      }
     },
     {
       "name": "one-click hide reach",
       "description": "the share of the loss of a problem that comes with the spread of content over the internet, so that a hide button on the platforms can reach it at all",
       "from": "reach",
       "verb": "of",
-      "to": "one-click hide"
+      "to": "one-click hide",
+      "translations": {
+        "de": {
+          "name": "Reichweite des Ausblendens mit einem Klick",
+          "description": "der Anteil des Verlusts eines Problems, der mit der Verbreitung von Inhalten über das Internet kommt, sodass eine Schaltfläche zum Ausblenden auf den Plattformen ihn überhaupt erreichen kann"
+        },
+        "it": {
+          "name": "copertura dell'occultamento con un clic",
+          "description": "la quota della perdita di un problema che deriva dalla diffusione di contenuti su internet, così che un pulsante per nascondere sulle piattaforme possa raggiungerla"
+        },
+        "fr": {
+          "name": "portée du masquage en un clic",
+          "description": "la part de la perte d'un problème qui vient de la diffusion de contenus sur internet, de sorte qu'un bouton de masquage sur les plateformes puisse l'atteindre"
+        },
+        "es": {
+          "name": "alcance de la ocultación con un clic",
+          "description": "la parte de la pérdida de un problema que viene con la difusión de contenidos por internet, de modo que un botón de ocultar en las plataformas pueda alcanzarla"
+        },
+        "zh": {
+          "name": "一键隐藏覆盖面",
+          "description": "某一问题的损失中随内容在互联网上传播而产生的份额，只有这部分才可能被平台上的隐藏按钮触及"
+        },
+        "ar": {
+          "name": "مدى وصول الإخفاء بنقرة واحدة",
+          "description": "حصة خسارة مشكلة ما التي تأتي مع انتشار المحتوى عبر الإنترنت، بحيث يمكن لزر إخفاء على المنصات أن يصل إليها أصلًا"
+        }
+      }
     },
     {
       "name": "one-click hide effect",
       "description": "the share of the reached loss that hiding the emotional posts with one click removes where the button is used",
       "from": "effect",
       "verb": "of",
-      "to": "one-click hide"
+      "to": "one-click hide",
+      "translations": {
+        "de": {
+          "name": "Effekt des Ausblendens mit einem Klick",
+          "description": "der Anteil des erreichten Verlusts, den das Ausblenden der emotionalen Beiträge mit einem Klick dort beseitigt, wo die Schaltfläche genutzt wird"
+        },
+        "it": {
+          "name": "effetto dell'occultamento con un clic",
+          "description": "la quota della perdita raggiunta che l'occultamento con un clic dei post emotivi elimina dove il pulsante viene usato"
+        },
+        "fr": {
+          "name": "effet du masquage en un clic",
+          "description": "la part de la perte atteinte que le masquage en un clic des publications émotionnelles supprime là où le bouton est utilisé"
+        },
+        "es": {
+          "name": "efecto de la ocultación con un clic",
+          "description": "la parte de la pérdida alcanzada que la ocultación con un clic de las publicaciones emocionales elimina donde se usa el botón"
+        },
+        "zh": {
+          "name": "一键隐藏效应",
+          "description": "在使用该按钮的地方，一键隐藏情绪化帖子所消除的已触及损失的份额"
+        },
+        "ar": {
+          "name": "أثر الإخفاء بنقرة واحدة",
+          "description": "حصة الخسارة التي يطالها الزر والتي يزيلها إخفاء المنشورات العاطفية بنقرة واحدة حيث يُستخدم الزر"
+        }
+      }
     },
     {
       "name": "one-click hide usage",
       "description": "the share of the social media use on platforms that offer one-click hide and whose readers use it",
       "from": "usage",
       "verb": "of",
-      "to": "one-click hide"
+      "to": "one-click hide",
+      "translations": {
+        "de": {
+          "name": "Nutzung des Ausblendens mit einem Klick",
+          "description": "der Anteil der Nutzung sozialer Medien auf Plattformen, die das Ausblenden mit einem Klick anbieten und deren Leser es nutzen"
+        },
+        "it": {
+          "name": "utilizzo dell'occultamento con un clic",
+          "description": "la quota dell'uso dei social media su piattaforme che offrono l'occultamento con un clic e i cui lettori lo usano"
+        },
+        "fr": {
+          "name": "utilisation du masquage en un clic",
+          "description": "la part de l'utilisation des réseaux sociaux sur des plateformes qui proposent le masquage en un clic et dont les lecteurs l'utilisent"
+        },
+        "es": {
+          "name": "uso de la ocultación con un clic",
+          "description": "la parte del uso de las redes sociales en plataformas que ofrecen la ocultación con un clic y cuyos lectores la usan"
+        },
+        "zh": {
+          "name": "一键隐藏使用率",
+          "description": "在提供一键隐藏且其读者使用该功能的平台上的社交媒体使用份额"
+        },
+        "ar": {
+          "name": "استخدام الإخفاء بنقرة واحدة",
+          "description": "حصة استخدام وسائل التواصل الاجتماعي على المنصات التي توفر الإخفاء بنقرة واحدة ويستخدمه قراؤها"
+        }
+      }
     },
     {
       "name": "one-click hide loss reduction",
       "description": "the share of the potential loss of populism that one-click hide avoids: the reach times the effect times the usage",
       "from": "loss reduction",
       "verb": "of",
-      "to": "one-click hide"
+      "to": "one-click hide",
+      "translations": {
+        "de": {
+          "name": "Verlustreduktion des Ausblendens mit einem Klick",
+          "description": "der Anteil des potenziellen Verlusts durch Populismus, den das Ausblenden mit einem Klick vermeidet: die Reichweite mal der Effekt mal die Nutzung"
+        },
+        "it": {
+          "name": "riduzione della perdita dell'occultamento con un clic",
+          "description": "la quota della perdita potenziale del populismo che l'occultamento con un clic evita: la copertura per l'effetto per l'utilizzo"
+        },
+        "fr": {
+          "name": "réduction de la perte du masquage en un clic",
+          "description": "la part de la perte potentielle du populisme que le masquage en un clic évite : la portée fois l'effet fois l'utilisation"
+        },
+        "es": {
+          "name": "reducción de la pérdida de la ocultación con un clic",
+          "description": "la parte de la pérdida potencial del populismo que la ocultación con un clic evita: el alcance por el efecto por el uso"
+        },
+        "zh": {
+          "name": "一键隐藏损失削减",
+          "description": "一键隐藏所避免的民粹主义潜在损失的份额：覆盖面乘以效应乘以使用率"
+        },
+        "ar": {
+          "name": "تخفيض الخسارة للإخفاء بنقرة واحدة",
+          "description": "حصة الخسارة المحتملة للشعبوية التي يتجنبها الإخفاء بنقرة واحدة: مدى الوصول مضروبًا في الأثر مضروبًا في الاستخدام"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism scenario",
       "description": "a set of the drivers of the loss reduction of one-click hide that a preset of the gain calculator applies at once",
       "from": "scenario",
       "verb": "of",
-      "to": "one-click hide gain for populism"
+      "to": "one-click hide gain for populism",
+      "translations": {
+        "de": {
+          "name": "Szenario des Gewinns durch Ausblenden mit einem Klick bei Populismus",
+          "description": "ein Satz von Treibern der Verlustreduktion des Ausblendens mit einem Klick, den eine Voreinstellung des Gewinnrechners auf einmal anwendet"
+        },
+        "it": {
+          "name": "scenario del guadagno da occultamento con un clic per il populismo",
+          "description": "un insieme dei fattori della riduzione della perdita dell'occultamento con un clic che una preimpostazione del calcolatore del guadagno applica in una volta"
+        },
+        "fr": {
+          "name": "scénario du gain par masquage en un clic pour le populisme",
+          "description": "un ensemble des facteurs de la réduction de la perte du masquage en un clic qu'un préréglage du calculateur de gain applique en une fois"
+        },
+        "es": {
+          "name": "escenario de la ganancia por ocultación con un clic para el populismo",
+          "description": "un conjunto de los factores de la reducción de la pérdida de la ocultación con un clic que un preajuste de la calculadora de ganancia aplica de una vez"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益情景",
+          "description": "一键隐藏损失削减驱动因素的一组取值，增益计算器的预设一次性应用这组取值"
+        },
+        "ar": {
+          "name": "سيناريو كسب الإخفاء بنقرة واحدة في الشعبوية",
+          "description": "مجموعة من عوامل تخفيض الخسارة للإخفاء بنقرة واحدة يطبّقها إعداد مسبق لحاسبة الكسب دفعة واحدة"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism high scenario",
       "description": "the assumption of the start page table: one-click hide avoids the whole loss of populism",
       "from": "one-click hide gain for populism scenario",
       "verb": "kind of",
-      "to": "high"
+      "to": "high",
+      "translations": {
+        "de": {
+          "name": "hohes Szenario des Gewinns durch Ausblenden mit einem Klick bei Populismus",
+          "description": "die Annahme der Tabelle der Startseite: das Ausblenden mit einem Klick vermeidet den ganzen Verlust durch Populismus"
+        },
+        "it": {
+          "name": "scenario alto del guadagno da occultamento con un clic per il populismo",
+          "description": "l'ipotesi della tabella della pagina iniziale: l'occultamento con un clic evita l'intera perdita del populismo"
+        },
+        "fr": {
+          "name": "scénario élevé du gain par masquage en un clic pour le populisme",
+          "description": "l'hypothèse du tableau de la page d'accueil : le masquage en un clic évite toute la perte du populisme"
+        },
+        "es": {
+          "name": "escenario alto de la ganancia por ocultación con un clic para el populismo",
+          "description": "el supuesto de la tabla de la página de inicio: la ocultación con un clic evita toda la pérdida del populismo"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益高情景",
+          "description": "首页表格的假设：一键隐藏避免民粹主义的全部损失"
+        },
+        "ar": {
+          "name": "السيناريو المرتفع لكسب الإخفاء بنقرة واحدة في الشعبوية",
+          "description": "افتراض جدول الصفحة الرئيسية: يتجنب الإخفاء بنقرة واحدة خسارة الشعبوية كلها"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism low scenario",
       "description": "the drivers as the literature suggests them: the online part of the populist vote, the effect of less social media on the polarization and the usage of the solutions comparison",
       "from": "one-click hide gain for populism scenario",
       "verb": "kind of",
-      "to": "low"
+      "to": "low",
+      "translations": {
+        "de": {
+          "name": "niedriges Szenario des Gewinns durch Ausblenden mit einem Klick bei Populismus",
+          "description": "die Treiber, wie die Literatur sie nahelegt: der Online-Teil der populistischen Stimmen, der Effekt von weniger sozialen Medien auf die Polarisierung und die Nutzung aus dem Vergleich der Lösungen"
+        },
+        "it": {
+          "name": "scenario basso del guadagno da occultamento con un clic per il populismo",
+          "description": "i fattori come li suggerisce la letteratura: la parte online del voto populista, l'effetto di meno social media sulla polarizzazione e l'utilizzo del confronto delle soluzioni"
+        },
+        "fr": {
+          "name": "scénario bas du gain par masquage en un clic pour le populisme",
+          "description": "les facteurs tels que la littérature les suggère : la part en ligne du vote populiste, l'effet de moins de réseaux sociaux sur la polarisation et l'utilisation de la comparaison des solutions"
+        },
+        "es": {
+          "name": "escenario bajo de la ganancia por ocultación con un clic para el populismo",
+          "description": "los factores tal como los sugiere la literatura: la parte en línea del voto populista, el efecto de menos redes sociales sobre la polarización y el uso de la comparación de soluciones"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益低情景",
+          "description": "文献所建议的驱动因素：民粹主义选票中的网络部分、减少社交媒体对两极分化的效应，以及解决方案比较中的使用率"
+        },
+        "ar": {
+          "name": "السيناريو المنخفض لكسب الإخفاء بنقرة واحدة في الشعبوية",
+          "description": "العوامل كما تقترحها الأدبيات: الجزء الإلكتروني من التصويت الشعبوي، وأثر تقليل وسائل التواصل الاجتماعي على الاستقطاب، والاستخدام الوارد في مقارنة الحلول"
+        }
+      }
     },
     {
       "name": "field one-click hide reach",
       "from": "one-click hide reach",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Reichweite des Ausblendens mit einem Klick"
+        },
+        "it": {
+          "name": "campo copertura dell'occultamento con un clic"
+        },
+        "fr": {
+          "name": "champ portée du masquage en un clic"
+        },
+        "es": {
+          "name": "campo alcance de la ocultación con un clic"
+        },
+        "zh": {
+          "name": "一键隐藏覆盖面字段"
+        },
+        "ar": {
+          "name": "حقل مدى وصول الإخفاء بنقرة واحدة"
+        }
+      }
     },
     {
       "name": "field one-click hide effect",
       "from": "one-click hide effect",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Effekt des Ausblendens mit einem Klick"
+        },
+        "it": {
+          "name": "campo effetto dell'occultamento con un clic"
+        },
+        "fr": {
+          "name": "champ effet du masquage en un clic"
+        },
+        "es": {
+          "name": "campo efecto de la ocultación con un clic"
+        },
+        "zh": {
+          "name": "一键隐藏效应字段"
+        },
+        "ar": {
+          "name": "حقل أثر الإخفاء بنقرة واحدة"
+        }
+      }
     },
     {
       "name": "field one-click hide usage",
       "from": "one-click hide usage",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Nutzung des Ausblendens mit einem Klick"
+        },
+        "it": {
+          "name": "campo utilizzo dell'occultamento con un clic"
+        },
+        "fr": {
+          "name": "champ utilisation du masquage en un clic"
+        },
+        "es": {
+          "name": "campo uso de la ocultación con un clic"
+        },
+        "zh": {
+          "name": "一键隐藏使用率字段"
+        },
+        "ar": {
+          "name": "حقل استخدام الإخفاء بنقرة واحدة"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism label",
       "description": "Gain of one-click hide for populism",
       "from": "one-click hide gain for populism",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung des Gewinns durch Ausblenden mit einem Klick bei Populismus",
+          "description": "Gewinn durch Ausblenden mit einem Klick bei Populismus"
+        },
+        "it": {
+          "name": "etichetta del guadagno da occultamento con un clic per il populismo",
+          "description": "Guadagno da occultamento con un clic per il populismo"
+        },
+        "fr": {
+          "name": "libellé du gain par masquage en un clic pour le populisme",
+          "description": "Gain par masquage en un clic pour le populisme"
+        },
+        "es": {
+          "name": "etiqueta de la ganancia por ocultación con un clic para el populismo",
+          "description": "Ganancia por ocultación con un clic para el populismo"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益标签",
+          "description": "一键隐藏对民粹主义的增益"
+        },
+        "ar": {
+          "name": "تسمية كسب الإخفاء بنقرة واحدة في الشعبوية",
+          "description": "كسب الإخفاء بنقرة واحدة في الشعبوية"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism hint",
       "description": "How much of the yearly loss of populism does a button avoid that hides an emotional post or account with one click? The gain is the potential loss of populism times the loss reduction, and the loss reduction is the reach of the button times the effect of hiding where it reaches times the usage of the button. The start page table assumes that the button avoids the whole loss; the literature suggests much less. Set the three drivers with the sliders or apply a preset.",
       "from": "one-click hide gain for populism",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis des Gewinns durch Ausblenden mit einem Klick bei Populismus",
+          "description": "Wie viel des jährlichen Verlusts durch Populismus vermeidet eine Schaltfläche, die einen emotionalen Beitrag oder ein Konto mit einem Klick ausblendet? Der Gewinn ist der potenzielle Verlust durch Populismus mal die Verlustreduktion, und die Verlustreduktion ist die Reichweite der Schaltfläche mal der Effekt des Ausblendens im erreichten Teil mal die Nutzung der Schaltfläche. Die Tabelle der Startseite nimmt an, dass die Schaltfläche den ganzen Verlust vermeidet; die Literatur legt viel weniger nahe. Stellen Sie die drei Treiber mit den Schiebereglern ein oder wenden Sie eine Voreinstellung an."
+        },
+        "it": {
+          "name": "suggerimento del guadagno da occultamento con un clic per il populismo",
+          "description": "Quanta parte della perdita annua del populismo evita un pulsante che nasconde con un clic un post o un account emotivo? Il guadagno è la perdita potenziale del populismo per la riduzione della perdita, e la riduzione della perdita è la copertura del pulsante per l'effetto dell'occultamento nella parte raggiunta per l'utilizzo del pulsante. La tabella della pagina iniziale ipotizza che il pulsante eviti l'intera perdita; la letteratura suggerisce molto meno. Imposti i tre fattori con i cursori o applichi una preimpostazione."
+        },
+        "fr": {
+          "name": "indication du gain par masquage en un clic pour le populisme",
+          "description": "Quelle part de la perte annuelle du populisme un bouton qui masque en un clic une publication ou un compte émotionnel évite-t-il ? Le gain est la perte potentielle du populisme fois la réduction de la perte, et la réduction de la perte est la portée du bouton fois l'effet du masquage sur la part atteinte fois l'utilisation du bouton. Le tableau de la page d'accueil suppose que le bouton évite toute la perte ; la littérature suggère beaucoup moins. Réglez les trois facteurs avec les curseurs ou appliquez un préréglage."
+        },
+        "es": {
+          "name": "indicación de la ganancia por ocultación con un clic para el populismo",
+          "description": "¿Cuánto de la pérdida anual del populismo evita un botón que oculta con un clic una publicación o una cuenta emocional? La ganancia es la pérdida potencial del populismo por la reducción de la pérdida, y la reducción de la pérdida es el alcance del botón por el efecto de la ocultación en la parte alcanzada por el uso del botón. La tabla de la página de inicio supone que el botón evita toda la pérdida; la literatura sugiere mucho menos. Ajuste los tres factores con los controles deslizantes o aplique un preajuste."
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益提示",
+          "description": "一个一键隐藏情绪化帖子或账户的按钮，能避免民粹主义每年损失中的多少？增益等于民粹主义的潜在损失乘以损失削减，而损失削减等于按钮的覆盖面乘以隐藏在触及部分的效应再乘以按钮的使用率。首页表格假定该按钮避免全部损失；文献表明要少得多。请您用滑块设置这三个驱动因素，或应用一个预设。"
+        },
+        "ar": {
+          "name": "تلميح كسب الإخفاء بنقرة واحدة في الشعبوية",
+          "description": "ما مقدار الخسارة السنوية للشعبوية الذي يتجنبه زر يخفي منشورًا أو حسابًا عاطفيًا بنقرة واحدة؟ الكسب هو الخسارة المحتملة للشعبوية مضروبةً في تخفيض الخسارة، وتخفيض الخسارة هو مدى وصول الزر مضروبًا في أثر الإخفاء في الجزء الذي يصل إليه مضروبًا في استخدام الزر. يفترض جدول الصفحة الرئيسية أن الزر يتجنب الخسارة كلها؛ وتشير الأدبيات إلى أقل بكثير. يُرجى ضبط العوامل الثلاثة بالمنزلقات أو تطبيق إعداد مسبق."
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism inputs",
       "from": "one-click hide gain for populism",
       "verb": "has a",
-      "to": "calculator input"
+      "to": "calculator input",
+      "translations": {
+        "de": {
+          "name": "Eingaben des Gewinns durch Ausblenden mit einem Klick bei Populismus"
+        },
+        "it": {
+          "name": "input del guadagno da occultamento con un clic per il populismo"
+        },
+        "fr": {
+          "name": "saisies du gain par masquage en un clic pour le populisme"
+        },
+        "es": {
+          "name": "entradas de la ganancia por ocultación con un clic para el populismo"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益输入项"
+        },
+        "ar": {
+          "name": "مدخلات كسب الإخفاء بنقرة واحدة في الشعبوية"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism inputs label",
       "description": "Drivers of the loss reduction",
       "from": "one-click hide gain for populism inputs",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingaben des Gewinns durch Ausblenden mit einem Klick bei Populismus",
+          "description": "Treiber der Verlustreduktion"
+        },
+        "it": {
+          "name": "etichetta degli input del guadagno da occultamento con un clic per il populismo",
+          "description": "Fattori della riduzione della perdita"
+        },
+        "fr": {
+          "name": "libellé des saisies du gain par masquage en un clic pour le populisme",
+          "description": "Facteurs de la réduction de la perte"
+        },
+        "es": {
+          "name": "etiqueta de las entradas de la ganancia por ocultación con un clic para el populismo",
+          "description": "Factores de la reducción de la pérdida"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益输入项标签",
+          "description": "损失削减的驱动因素"
+        },
+        "ar": {
+          "name": "تسمية مدخلات كسب الإخفاء بنقرة واحدة في الشعبوية",
+          "description": "عوامل تخفيض الخسارة"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism input reach",
       "from": "one-click hide gain for populism inputs",
       "verb": "has a",
-      "to": "one-click hide reach"
+      "to": "one-click hide reach",
+      "translations": {
+        "de": {
+          "name": "Eingabe Reichweite des Gewinns durch Ausblenden mit einem Klick bei Populismus"
+        },
+        "it": {
+          "name": "input copertura del guadagno da occultamento con un clic per il populismo"
+        },
+        "fr": {
+          "name": "saisie portée du gain par masquage en un clic pour le populisme"
+        },
+        "es": {
+          "name": "entrada alcance de la ganancia por ocultación con un clic para el populismo"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益覆盖面输入项"
+        },
+        "ar": {
+          "name": "مدخل مدى الوصول لكسب الإخفاء بنقرة واحدة في الشعبوية"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism input reach label",
       "description": "Reach: part of populism that spreads online",
       "from": "one-click hide gain for populism input reach",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Reichweite des Gewinns durch Ausblenden mit einem Klick bei Populismus",
+          "description": "Reichweite: Teil des Populismus, der sich online verbreitet"
+        },
+        "it": {
+          "name": "etichetta dell'input copertura del guadagno da occultamento con un clic per il populismo",
+          "description": "Copertura: parte del populismo che si diffonde online"
+        },
+        "fr": {
+          "name": "libellé de la saisie portée du gain par masquage en un clic pour le populisme",
+          "description": "Portée : part du populisme qui se propage en ligne"
+        },
+        "es": {
+          "name": "etiqueta de la entrada alcance de la ganancia por ocultación con un clic para el populismo",
+          "description": "Alcance: parte del populismo que se difunde en línea"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益覆盖面输入项标签",
+          "description": "覆盖面：民粹主义在网上传播的部分"
+        },
+        "ar": {
+          "name": "تسمية مدخل مدى الوصول لكسب الإخفاء بنقرة واحدة في الشعبوية",
+          "description": "مدى الوصول: جزء الشعبوية الذي ينتشر عبر الإنترنت"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism input reach hint",
       "description": "Share of the loss of populism that comes with the spread of content over the internet, so that a hide button can reach it at all; 100 % is the assumption of the start page table. In 30 European countries the step from no to full mobile internet coverage adds 6.9 percentage points to the right-wing and 5.9 to the left-wing populist vote at mean vote shares of 14.8 % and 6.0 %, so up to 12.8 of 20.8 points or about 62 % {source:Guriev, Melnikov & Zhuravskaya 3G internet}",
       "from": "one-click hide gain for populism input reach",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Reichweite des Gewinns durch Ausblenden mit einem Klick bei Populismus",
+          "description": "Anteil des Verlusts durch Populismus, der mit der Verbreitung von Inhalten über das Internet kommt, sodass eine Schaltfläche zum Ausblenden ihn überhaupt erreichen kann; 100 % ist die Annahme der Tabelle der Startseite. In 30 europäischen Ländern fügt der Schritt von keiner zu voller Abdeckung mit mobilem Internet den rechtspopulistischen Stimmen 6,9 Prozentpunkte und den linkspopulistischen 5,9 hinzu, bei mittleren Stimmenanteilen von 14,8 % und 6,0 %, also bis zu 12,8 von 20,8 Punkten oder etwa 62 % {source:Guriev, Melnikov & Zhuravskaya 3G internet}"
+        },
+        "it": {
+          "name": "suggerimento dell'input copertura del guadagno da occultamento con un clic per il populismo",
+          "description": "Quota della perdita del populismo che deriva dalla diffusione di contenuti su internet, così che un pulsante per nascondere possa raggiungerla; il 100 % è l'ipotesi della tabella della pagina iniziale. In 30 paesi europei il passaggio da una copertura internet mobile nulla a una completa aggiunge 6,9 punti percentuali al voto populista di destra e 5,9 a quello di sinistra, con quote di voto medie del 14,8 % e del 6,0 %, quindi fino a 12,8 punti su 20,8 o circa il 62 % {source:Guriev, Melnikov & Zhuravskaya 3G internet}"
+        },
+        "fr": {
+          "name": "indication de la saisie portée du gain par masquage en un clic pour le populisme",
+          "description": "Part de la perte du populisme qui vient de la diffusion de contenus sur internet, de sorte qu'un bouton de masquage puisse l'atteindre ; 100 % est l'hypothèse du tableau de la page d'accueil. Dans 30 pays européens, le passage d'une couverture internet mobile nulle à une couverture complète ajoute 6,9 points de pourcentage au vote populiste de droite et 5,9 au vote populiste de gauche, pour des parts de voix moyennes de 14,8 % et 6,0 %, soit jusqu'à 12,8 points sur 20,8 ou environ 62 % {source:Guriev, Melnikov & Zhuravskaya 3G internet}"
+        },
+        "es": {
+          "name": "indicación de la entrada alcance de la ganancia por ocultación con un clic para el populismo",
+          "description": "Parte de la pérdida del populismo que viene con la difusión de contenidos por internet, de modo que un botón de ocultar pueda alcanzarla; el 100 % es el supuesto de la tabla de la página de inicio. En 30 países europeos, pasar de una cobertura de internet móvil nula a una completa añade 6,9 puntos porcentuales al voto populista de derecha y 5,9 al de izquierda, con porcentajes de voto medios del 14,8 % y del 6,0 %, es decir, hasta 12,8 de 20,8 puntos o alrededor del 62 % {source:Guriev, Melnikov & Zhuravskaya 3G internet}"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益覆盖面输入项提示",
+          "description": "民粹主义损失中随内容在互联网上传播而产生的份额，只有这部分才可能被隐藏按钮触及；首页表格假定为 100%。在 30 个欧洲国家，移动互联网覆盖从无到全覆盖，使右翼民粹主义选票增加 6.9 个百分点、左翼增加 5.9 个百分点，而平均得票率分别为 14.8% 和 6.0%，因此最多为 20.8 个百分点中的 12.8 个，约 62%{source:Guriev, Melnikov & Zhuravskaya 3G internet}"
+        },
+        "ar": {
+          "name": "تلميح مدخل مدى الوصول لكسب الإخفاء بنقرة واحدة في الشعبوية",
+          "description": "حصة خسارة الشعبوية التي تأتي مع انتشار المحتوى عبر الإنترنت، بحيث يمكن لزر الإخفاء أن يصل إليها أصلًا؛ و100 % هو افتراض جدول الصفحة الرئيسية. في 30 بلدًا أوروبيًا يضيف الانتقال من انعدام تغطية الإنترنت المحمول إلى تغطيته الكاملة 6.9 نقطة مئوية إلى التصويت الشعبوي اليميني و5.9 إلى اليساري، عند متوسط حصص أصوات قدره 14.8 % و6.0 %، أي ما يصل إلى 12.8 من 20.8 نقطة أو نحو 62 % {source:Guriev, Melnikov & Zhuravskaya 3G internet}"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism input reach slider",
       "from": "one-click hide gain for populism input reach",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Reichweite des Gewinns durch Ausblenden mit einem Klick bei Populismus"
+        },
+        "it": {
+          "name": "cursore dell'input copertura del guadagno da occultamento con un clic per il populismo"
+        },
+        "fr": {
+          "name": "curseur de la saisie portée du gain par masquage en un clic pour le populisme"
+        },
+        "es": {
+          "name": "control deslizante de la entrada alcance de la ganancia por ocultación con un clic para el populismo"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益覆盖面输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل مدى الوصول لكسب الإخفاء بنقرة واحدة في الشعبوية"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism input effect",
       "from": "one-click hide gain for populism inputs",
       "verb": "has a",
-      "to": "one-click hide effect"
+      "to": "one-click hide effect",
+      "translations": {
+        "de": {
+          "name": "Eingabe Effekt des Gewinns durch Ausblenden mit einem Klick bei Populismus"
+        },
+        "it": {
+          "name": "input effetto del guadagno da occultamento con un clic per il populismo"
+        },
+        "fr": {
+          "name": "saisie effet du gain par masquage en un clic pour le populisme"
+        },
+        "es": {
+          "name": "entrada efecto de la ganancia por ocultación con un clic para el populismo"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益效应输入项"
+        },
+        "ar": {
+          "name": "مدخل الأثر لكسب الإخفاء بنقرة واحدة في الشعبوية"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism input effect label",
       "description": "Effect of hiding where it reaches",
       "from": "one-click hide gain for populism input effect",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Effekt des Gewinns durch Ausblenden mit einem Klick bei Populismus",
+          "description": "Effekt des Ausblendens im erreichten Teil"
+        },
+        "it": {
+          "name": "etichetta dell'input effetto del guadagno da occultamento con un clic per il populismo",
+          "description": "Effetto dell'occultamento nella parte raggiunta"
+        },
+        "fr": {
+          "name": "libellé de la saisie effet du gain par masquage en un clic pour le populisme",
+          "description": "Effet du masquage sur la part atteinte"
+        },
+        "es": {
+          "name": "etiqueta de la entrada efecto de la ganancia por ocultación con un clic para el populismo",
+          "description": "Efecto de la ocultación en la parte alcanzada"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益效应输入项标签",
+          "description": "隐藏在触及部分的效应"
+        },
+        "ar": {
+          "name": "تسمية مدخل الأثر لكسب الإخفاء بنقرة واحدة في الشعبوية",
+          "description": "أثر الإخفاء في الجزء الذي يصل إليه"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism input effect hint",
       "description": "Share of the reached loss that hiding the emotional posts removes; 100 % in the start page table. Four weeks without Facebook lowered the political polarization index by 0.16 standard deviations, while another polarization index rose by 0.38 from 1996 to 2018 {source:Allcott, Braghieri, Eichmeyer & Gentzkow 2020}, which the populism solutions comparison takes as a reduction potential of 16 %; a third less content from like-minded sources during the 2020 US election had no measurable effect on the polarization {source:Nyhan et al. 2023}",
       "from": "one-click hide gain for populism input effect",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Effekt des Gewinns durch Ausblenden mit einem Klick bei Populismus",
+          "description": "Anteil des erreichten Verlusts, den das Ausblenden der emotionalen Beiträge beseitigt; 100 % in der Tabelle der Startseite. Vier Wochen ohne Facebook senkten den Index der politischen Polarisierung um 0,16 Standardabweichungen, während ein anderer Polarisierungsindex von 1996 bis 2018 um 0,38 stieg {source:Allcott, Braghieri, Eichmeyer & Gentzkow 2020}, was der Vergleich der Lösungen gegen Populismus als Reduktionspotenzial von 16 % nimmt; ein Drittel weniger Inhalte aus gleichgesinnten Quellen während der US-Wahl 2020 hatte keinen messbaren Effekt auf die Polarisierung {source:Nyhan et al. 2023}"
+        },
+        "it": {
+          "name": "suggerimento dell'input effetto del guadagno da occultamento con un clic per il populismo",
+          "description": "Quota della perdita raggiunta che l'occultamento dei post emotivi elimina; 100 % nella tabella della pagina iniziale. Quattro settimane senza Facebook hanno ridotto l'indice di polarizzazione politica di 0,16 deviazioni standard, mentre un altro indice di polarizzazione è salito di 0,38 dal 1996 al 2018 {source:Allcott, Braghieri, Eichmeyer & Gentzkow 2020}, che il confronto delle soluzioni al populismo assume come potenziale di riduzione del 16 %; un terzo in meno di contenuti da fonti affini durante le elezioni statunitensi del 2020 non ha avuto alcun effetto misurabile sulla polarizzazione {source:Nyhan et al. 2023}"
+        },
+        "fr": {
+          "name": "indication de la saisie effet du gain par masquage en un clic pour le populisme",
+          "description": "Part de la perte atteinte que le masquage des publications émotionnelles supprime ; 100 % dans le tableau de la page d'accueil. Quatre semaines sans Facebook ont réduit l'indice de polarisation politique de 0,16 écart type, tandis qu'un autre indice de polarisation a augmenté de 0,38 de 1996 à 2018 {source:Allcott, Braghieri, Eichmeyer & Gentzkow 2020}, ce que la comparaison des solutions au populisme retient comme un potentiel de réduction de 16 % ; un tiers de contenus en moins provenant de sources partageant les mêmes opinions pendant l'élection américaine de 2020 n'a eu aucun effet mesurable sur la polarisation {source:Nyhan et al. 2023}"
+        },
+        "es": {
+          "name": "indicación de la entrada efecto de la ganancia por ocultación con un clic para el populismo",
+          "description": "Parte de la pérdida alcanzada que la ocultación de las publicaciones emocionales elimina; 100 % en la tabla de la página de inicio. Cuatro semanas sin Facebook redujeron el índice de polarización política en 0,16 desviaciones estándar, mientras que otro índice de polarización aumentó en 0,38 de 1996 a 2018 {source:Allcott, Braghieri, Eichmeyer & Gentzkow 2020}, lo que la comparación de las soluciones al populismo toma como un potencial de reducción del 16 %; un tercio menos de contenido de fuentes afines durante las elecciones de EE. UU. de 2020 no tuvo ningún efecto medible sobre la polarización {source:Nyhan et al. 2023}"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益效应输入项提示",
+          "description": "隐藏情绪化帖子所消除的已触及损失的份额；首页表格中为 100%。四周不使用 Facebook 使政治两极分化指数降低了 0.16 个标准差，而另一个两极分化指数在 1996 年至 2018 年间上升了 0.38{source:Allcott, Braghieri, Eichmeyer & Gentzkow 2020}，民粹主义解决方案比较据此取 16% 的削减潜力；在 2020 年美国大选期间减少三分之一来自同质信源的内容，对两极分化没有可测量的效应{source:Nyhan et al. 2023}"
+        },
+        "ar": {
+          "name": "تلميح مدخل الأثر لكسب الإخفاء بنقرة واحدة في الشعبوية",
+          "description": "حصة الخسارة التي يطالها الزر والتي يزيلها إخفاء المنشورات العاطفية؛ 100 % في جدول الصفحة الرئيسية. خفّضت أربعة أسابيع بلا فيسبوك مؤشر الاستقطاب السياسي بمقدار 0.16 انحراف معياري، في حين ارتفع مؤشر استقطاب آخر بمقدار 0.38 من 1996 إلى 2018 {source:Allcott, Braghieri, Eichmeyer & Gentzkow 2020}، وهو ما تأخذه مقارنة حلول الشعبوية إمكانيةَ تخفيض قدرها 16 %؛ ولم يكن لخفض المحتوى من المصادر المتوافقة في الرأي بمقدار الثلث خلال الانتخابات الأمريكية عام 2020 أي أثر قابل للقياس على الاستقطاب {source:Nyhan et al. 2023}"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism input effect slider",
       "from": "one-click hide gain for populism input effect",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Effekt des Gewinns durch Ausblenden mit einem Klick bei Populismus"
+        },
+        "it": {
+          "name": "cursore dell'input effetto del guadagno da occultamento con un clic per il populismo"
+        },
+        "fr": {
+          "name": "curseur de la saisie effet du gain par masquage en un clic pour le populisme"
+        },
+        "es": {
+          "name": "control deslizante de la entrada efecto de la ganancia por ocultación con un clic para el populismo"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益效应输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل الأثر لكسب الإخفاء بنقرة واحدة في الشعبوية"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism input effect order",
       "from": "one-click hide gain for populism input effect",
       "verb": "is follower of",
-      "to": "one-click hide gain for populism input reach"
+      "to": "one-click hide gain for populism input reach",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Eingabe Effekt des Gewinns durch Ausblenden mit einem Klick bei Populismus"
+        },
+        "it": {
+          "name": "ordine dell'input effetto del guadagno da occultamento con un clic per il populismo"
+        },
+        "fr": {
+          "name": "ordre de la saisie effet du gain par masquage en un clic pour le populisme"
+        },
+        "es": {
+          "name": "orden de la entrada efecto de la ganancia por ocultación con un clic para el populismo"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益效应输入项顺序"
+        },
+        "ar": {
+          "name": "ترتيب مدخل الأثر لكسب الإخفاء بنقرة واحدة في الشعبوية"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism input usage",
       "from": "one-click hide gain for populism inputs",
       "verb": "has a",
-      "to": "one-click hide usage"
+      "to": "one-click hide usage",
+      "translations": {
+        "de": {
+          "name": "Eingabe Nutzung des Gewinns durch Ausblenden mit einem Klick bei Populismus"
+        },
+        "it": {
+          "name": "input utilizzo del guadagno da occultamento con un clic per il populismo"
+        },
+        "fr": {
+          "name": "saisie utilisation du gain par masquage en un clic pour le populisme"
+        },
+        "es": {
+          "name": "entrada uso de la ganancia por ocultación con un clic para el populismo"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益使用率输入项"
+        },
+        "ar": {
+          "name": "مدخل الاستخدام لكسب الإخفاء بنقرة واحدة في الشعبوية"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism input usage label",
       "description": "Usage of the button",
       "from": "one-click hide gain for populism input usage",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Nutzung des Gewinns durch Ausblenden mit einem Klick bei Populismus",
+          "description": "Nutzung der Schaltfläche"
+        },
+        "it": {
+          "name": "etichetta dell'input utilizzo del guadagno da occultamento con un clic per il populismo",
+          "description": "Utilizzo del pulsante"
+        },
+        "fr": {
+          "name": "libellé de la saisie utilisation du gain par masquage en un clic pour le populisme",
+          "description": "Utilisation du bouton"
+        },
+        "es": {
+          "name": "etiqueta de la entrada uso de la ganancia por ocultación con un clic para el populismo",
+          "description": "Uso del botón"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益使用率输入项标签",
+          "description": "按钮使用率"
+        },
+        "ar": {
+          "name": "تسمية مدخل الاستخدام لكسب الإخفاء بنقرة واحدة في الشعبوية",
+          "description": "استخدام الزر"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism input usage hint",
       "description": "Share of the social media use on platforms that offer the button and whose readers use it; 100 % in the start page table. The populism solutions comparison assumes a probability of 60 % that the button is fully in place, because the platforms can add it themselves; no measured usage is known",
       "from": "one-click hide gain for populism input usage",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Nutzung des Gewinns durch Ausblenden mit einem Klick bei Populismus",
+          "description": "Anteil der Nutzung sozialer Medien auf Plattformen, die die Schaltfläche anbieten und deren Leser sie nutzen; 100 % in der Tabelle der Startseite. Der Vergleich der Lösungen gegen Populismus nimmt eine Wahrscheinlichkeit von 60 % an, dass die Schaltfläche vollständig eingeführt ist, weil die Plattformen sie selbst hinzufügen können; eine gemessene Nutzung ist nicht bekannt"
+        },
+        "it": {
+          "name": "suggerimento dell'input utilizzo del guadagno da occultamento con un clic per il populismo",
+          "description": "Quota dell'uso dei social media su piattaforme che offrono il pulsante e i cui lettori lo usano; 100 % nella tabella della pagina iniziale. Il confronto delle soluzioni al populismo ipotizza una probabilità del 60 % che il pulsante sia pienamente in funzione, perché le piattaforme possono aggiungerlo da sole; non è noto alcun utilizzo misurato"
+        },
+        "fr": {
+          "name": "indication de la saisie utilisation du gain par masquage en un clic pour le populisme",
+          "description": "Part de l'utilisation des réseaux sociaux sur des plateformes qui proposent le bouton et dont les lecteurs l'utilisent ; 100 % dans le tableau de la page d'accueil. La comparaison des solutions au populisme suppose une probabilité de 60 % que le bouton soit entièrement en place, car les plateformes peuvent l'ajouter elles-mêmes ; aucune utilisation mesurée n'est connue"
+        },
+        "es": {
+          "name": "indicación de la entrada uso de la ganancia por ocultación con un clic para el populismo",
+          "description": "Parte del uso de las redes sociales en plataformas que ofrecen el botón y cuyos lectores lo usan; 100 % en la tabla de la página de inicio. La comparación de las soluciones al populismo supone una probabilidad del 60 % de que el botón esté plenamente implantado, porque las plataformas pueden añadirlo ellas mismas; no se conoce ningún uso medido"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益使用率输入项提示",
+          "description": "在提供该按钮且其读者使用该按钮的平台上的社交媒体使用份额；首页表格中为 100%。民粹主义解决方案比较假定该按钮完全到位的概率为 60%，因为平台可以自行添加；目前没有已知的实测使用率"
+        },
+        "ar": {
+          "name": "تلميح مدخل الاستخدام لكسب الإخفاء بنقرة واحدة في الشعبوية",
+          "description": "حصة استخدام وسائل التواصل الاجتماعي على المنصات التي توفر الزر ويستخدمه قراؤها؛ 100 % في جدول الصفحة الرئيسية. تفترض مقارنة حلول الشعبوية احتمالًا قدره 60 % لأن يكون الزر معتمدًا بالكامل، لأن المنصات تستطيع إضافته بنفسها؛ ولا يُعرف أي استخدام مقيس"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism input usage slider",
       "from": "one-click hide gain for populism input usage",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Nutzung des Gewinns durch Ausblenden mit einem Klick bei Populismus"
+        },
+        "it": {
+          "name": "cursore dell'input utilizzo del guadagno da occultamento con un clic per il populismo"
+        },
+        "fr": {
+          "name": "curseur de la saisie utilisation du gain par masquage en un clic pour le populisme"
+        },
+        "es": {
+          "name": "control deslizante de la entrada uso de la ganancia por ocultación con un clic para el populismo"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益使用率输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل الاستخدام لكسب الإخفاء بنقرة واحدة في الشعبوية"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism input usage order",
       "from": "one-click hide gain for populism input usage",
       "verb": "is follower of",
-      "to": "one-click hide gain for populism input effect"
+      "to": "one-click hide gain for populism input effect",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Eingabe Nutzung des Gewinns durch Ausblenden mit einem Klick bei Populismus"
+        },
+        "it": {
+          "name": "ordine dell'input utilizzo del guadagno da occultamento con un clic per il populismo"
+        },
+        "fr": {
+          "name": "ordre de la saisie utilisation du gain par masquage en un clic pour le populisme"
+        },
+        "es": {
+          "name": "orden de la entrada uso de la ganancia por ocultación con un clic para el populismo"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益使用率输入项顺序"
+        },
+        "ar": {
+          "name": "ترتيب مدخل الاستخدام لكسب الإخفاء بنقرة واحدة في الشعبوية"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism assumptions",
       "from": "one-click hide gain for populism",
       "verb": "has a",
-      "to": "calculator assumption"
+      "to": "calculator assumption",
+      "translations": {
+        "de": {
+          "name": "Annahmen des Gewinns durch Ausblenden mit einem Klick bei Populismus"
+        },
+        "it": {
+          "name": "ipotesi del guadagno da occultamento con un clic per il populismo"
+        },
+        "fr": {
+          "name": "hypothèses du gain par masquage en un clic pour le populisme"
+        },
+        "es": {
+          "name": "supuestos de la ganancia por ocultación con un clic para el populismo"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益假设"
+        },
+        "ar": {
+          "name": "افتراضات كسب الإخفاء بنقرة واحدة في الشعبوية"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism assumption potential loss",
       "from": "one-click hide gain for populism assumptions",
       "verb": "has a",
-      "to": "potential loss"
+      "to": "potential loss",
+      "translations": {
+        "de": {
+          "name": "Annahme potenzieller Verlust des Gewinns durch Ausblenden mit einem Klick bei Populismus"
+        },
+        "it": {
+          "name": "ipotesi perdita potenziale del guadagno da occultamento con un clic per il populismo"
+        },
+        "fr": {
+          "name": "hypothèse perte potentielle du gain par masquage en un clic pour le populisme"
+        },
+        "es": {
+          "name": "supuesto pérdida potencial de la ganancia por ocultación con un clic para el populismo"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益潜在损失假设"
+        },
+        "ar": {
+          "name": "افتراض الخسارة المحتملة لكسب الإخفاء بنقرة واحدة في الشعبوية"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism assumption potential loss label",
       "description": "Potential loss of populism",
       "from": "one-click hide gain for populism assumption potential loss",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Annahme potenzieller Verlust des Gewinns durch Ausblenden mit einem Klick bei Populismus",
+          "description": "Potenzieller Verlust durch Populismus"
+        },
+        "it": {
+          "name": "etichetta dell'ipotesi perdita potenziale del guadagno da occultamento con un clic per il populismo",
+          "description": "Perdita potenziale del populismo"
+        },
+        "fr": {
+          "name": "libellé de l'hypothèse perte potentielle du gain par masquage en un clic pour le populisme",
+          "description": "Perte potentielle du populisme"
+        },
+        "es": {
+          "name": "etiqueta del supuesto pérdida potencial de la ganancia por ocultación con un clic para el populismo",
+          "description": "Pérdida potencial del populismo"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益潜在损失假设标签",
+          "description": "民粹主义的潜在损失"
+        },
+        "ar": {
+          "name": "تسمية افتراض الخسارة المحتملة لكسب الإخفاء بنقرة واحدة في الشعبوية",
+          "description": "الخسارة المحتملة للشعبوية"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism assumption potential loss hint",
       "description": "Trillion EUR per year, the loss of the populism row of the start page table: 3.6 % of the world GDP of 110 trillion EUR, built on the GDP decline of about 1 % per year after a populist leader takes office {source:Populist Leaders and the Economy (American Economic Review 2023)}; the loss calculator of populism explains it",
       "from": "one-click hide gain for populism assumption potential loss",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Annahme potenzieller Verlust des Gewinns durch Ausblenden mit einem Klick bei Populismus",
+          "description": "Billionen EUR pro Jahr, der Verlust der Zeile Populismus der Tabelle der Startseite: 3,6 % des Welt-BIP von 110 Billionen EUR, gestützt auf den Rückgang des BIP um etwa 1 % pro Jahr nach dem Amtsantritt einer populistischen Führungsperson {source:Populistische Führer und die Wirtschaft (American Economic Review 2023)}; der Rechner für den Verlust durch Populismus erklärt ihn"
+        },
+        "it": {
+          "name": "suggerimento dell'ipotesi perdita potenziale del guadagno da occultamento con un clic per il populismo",
+          "description": "Mila miliardi di EUR all'anno, la perdita della riga del populismo della tabella della pagina iniziale: il 3,6 % del PIL mondiale di 110 mila miliardi di EUR, basata sul calo del PIL di circa l'1 % all'anno dopo l'insediamento di un leader populista {source:Leader populisti e l'economia (American Economic Review 2023)}; il calcolatore della perdita da populismo la spiega"
+        },
+        "fr": {
+          "name": "indication de l'hypothèse perte potentielle du gain par masquage en un clic pour le populisme",
+          "description": "Billions d'EUR par an, la perte de la ligne populisme du tableau de la page d'accueil : 3,6 % du PIB mondial de 110 billions d'EUR, fondée sur le recul du PIB d'environ 1 % par an après l'arrivée au pouvoir d'un dirigeant populiste {source:Les dirigeants populistes et l'économie (American Economic Review 2023)} ; le calculateur de la perte due au populisme l'explique"
+        },
+        "es": {
+          "name": "indicación del supuesto pérdida potencial de la ganancia por ocultación con un clic para el populismo",
+          "description": "Billones de EUR al año, la pérdida de la fila del populismo de la tabla de la página de inicio: el 3,6 % del PIB mundial de 110 billones de EUR, basada en la caída del PIB de alrededor del 1 % anual tras la llegada al poder de un líder populista {source:Líderes populistas y la economía (American Economic Review 2023)}; la calculadora de la pérdida por populismo la explica"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益潜在损失假设提示",
+          "description": "每年万亿 EUR，首页表格中民粹主义行的损失：110 万亿 EUR 世界国内生产总值的 3.6%，依据民粹主义领导人上台后国内生产总值每年下降约 1%{source:民粹主义领导人与经济（American Economic Review 2023）}；民粹主义损失计算器对此作了解释"
+        },
+        "ar": {
+          "name": "تلميح افتراض الخسارة المحتملة لكسب الإخفاء بنقرة واحدة في الشعبوية",
+          "description": "تريليون EUR سنويًا، خسارة صف الشعبوية في جدول الصفحة الرئيسية: 3.6 % من الناتج المحلي الإجمالي العالمي البالغ 110 تريليون EUR، استنادًا إلى تراجع الناتج المحلي الإجمالي بنحو 1 % سنويًا بعد تولّي زعيم شعبوي السلطة {source:القادة الشعبويون والاقتصاد (American Economic Review 2023)}؛ وتشرحها حاسبة الخسارة بسبب الشعبوية"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism headline",
       "from": "one-click hide gain for populism",
       "verb": "has a",
-      "to": "calculator headline"
+      "to": "calculator headline",
+      "translations": {
+        "de": {
+          "name": "Überschrift des Gewinns durch Ausblenden mit einem Klick bei Populismus"
+        },
+        "it": {
+          "name": "titolo del guadagno da occultamento con un clic per il populismo"
+        },
+        "fr": {
+          "name": "titre du gain par masquage en un clic pour le populisme"
+        },
+        "es": {
+          "name": "titular de la ganancia por ocultación con un clic para el populismo"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益标题"
+        },
+        "ar": {
+          "name": "العنوان الرئيسي لكسب الإخفاء بنقرة واحدة في الشعبوية"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism headline label",
       "description": "Gain of one-click hide per year",
       "from": "one-click hide gain for populism headline",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift des Gewinns durch Ausblenden mit einem Klick bei Populismus",
+          "description": "Gewinn durch Ausblenden mit einem Klick pro Jahr"
+        },
+        "it": {
+          "name": "etichetta del titolo del guadagno da occultamento con un clic per il populismo",
+          "description": "Guadagno da occultamento con un clic all'anno"
+        },
+        "fr": {
+          "name": "libellé du titre du gain par masquage en un clic pour le populisme",
+          "description": "Gain par masquage en un clic par an"
+        },
+        "es": {
+          "name": "etiqueta del titular de la ganancia por ocultación con un clic para el populismo",
+          "description": "Ganancia por ocultación con un clic al año"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益标题标签",
+          "description": "一键隐藏的年度增益"
+        },
+        "ar": {
+          "name": "تسمية العنوان الرئيسي لكسب الإخفاء بنقرة واحدة في الشعبوية",
+          "description": "كسب الإخفاء بنقرة واحدة سنويًا"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism headline hint",
       "description": "One-click hide avoids {result:one-click hide loss reduction:1} % of the potential loss of populism of {result:potential loss:1} trillion EUR per year, a gain of {result:potential gain:2} trillion EUR per year. With every driver at 100 % this is the 5.86 trillion EUR per year of the start page table; with the drivers of the literature (reach 62 %, effect 16 %, usage 60 %) the loss reduction is 6 % and the gain about 0.35 trillion EUR per year.",
       "from": "one-click hide gain for populism headline",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Überschrift des Gewinns durch Ausblenden mit einem Klick bei Populismus",
+          "description": "Das Ausblenden mit einem Klick vermeidet {result:Verlustreduktion des Ausblendens mit einem Klick:1} % des potenziellen Verlusts durch Populismus von {result:potenzieller Verlust:1} Billionen EUR pro Jahr, ein Gewinn von {result:potenzieller Gewinn:2} Billionen EUR pro Jahr. Mit jedem Treiber bei 100 % sind das die 5,86 Billionen EUR pro Jahr der Tabelle der Startseite; mit den Treibern der Literatur (Reichweite 62 %, Effekt 16 %, Nutzung 60 %) beträgt die Verlustreduktion 6 % und der Gewinn etwa 0,35 Billionen EUR pro Jahr."
+        },
+        "it": {
+          "name": "suggerimento del titolo del guadagno da occultamento con un clic per il populismo",
+          "description": "L'occultamento con un clic evita il {result:riduzione della perdita dell'occultamento con un clic:1} % della perdita potenziale del populismo di {result:perdita potenziale:1} mila miliardi di EUR all'anno, un guadagno di {result:guadagno potenziale:2} mila miliardi di EUR all'anno. Con ogni fattore al 100 % si tratta dei 5,86 mila miliardi di EUR all'anno della tabella della pagina iniziale; con i fattori della letteratura (copertura 62 %, effetto 16 %, utilizzo 60 %) la riduzione della perdita è del 6 % e il guadagno di circa 0,35 mila miliardi di EUR all'anno."
+        },
+        "fr": {
+          "name": "indication du titre du gain par masquage en un clic pour le populisme",
+          "description": "Le masquage en un clic évite {result:réduction de la perte du masquage en un clic:1} % de la perte potentielle du populisme de {result:perte potentielle:1} billions d'EUR par an, soit un gain de {result:gain potentiel:2} billions d'EUR par an. Avec chaque facteur à 100 %, ce sont les 5,86 billions d'EUR par an du tableau de la page d'accueil ; avec les facteurs de la littérature (portée 62 %, effet 16 %, utilisation 60 %), la réduction de la perte est de 6 % et le gain d'environ 0,35 billion d'EUR par an."
+        },
+        "es": {
+          "name": "indicación del titular de la ganancia por ocultación con un clic para el populismo",
+          "description": "La ocultación con un clic evita el {result:reducción de la pérdida de la ocultación con un clic:1} % de la pérdida potencial del populismo de {result:pérdida potencial:1} billones de EUR al año, una ganancia de {result:ganancia potencial:2} billones de EUR al año. Con cada factor al 100 % son los 5,86 billones de EUR al año de la tabla de la página de inicio; con los factores de la literatura (alcance 62 %, efecto 16 %, uso 60 %) la reducción de la pérdida es del 6 % y la ganancia de unos 0,35 billones de EUR al año."
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益标题提示",
+          "description": "一键隐藏避免了民粹主义每年 {result:潜在损失:1} 万亿 EUR 潜在损失中的 {result:一键隐藏损失削减:1}%，即每年 {result:潜在增益:2} 万亿 EUR 的增益。所有驱动因素均为 100% 时，即为首页表格中的每年 5.86 万亿 EUR；采用文献中的驱动因素（覆盖面 62%、效应 16%、使用率 60%）时，损失削减为 6%，增益约为每年 0.35 万亿 EUR。"
+        },
+        "ar": {
+          "name": "تلميح العنوان الرئيسي لكسب الإخفاء بنقرة واحدة في الشعبوية",
+          "description": "يتجنب الإخفاء بنقرة واحدة {result:تخفيض الخسارة للإخفاء بنقرة واحدة:1} % من الخسارة المحتملة للشعبوية البالغة {result:خسارة محتملة:1} تريليون EUR سنويًا، أي كسبًا قدره {result:كسب محتمل:2} تريليون EUR سنويًا. ومع كل عامل عند 100 % يكون ذلك 5.86 تريليون EUR سنويًا كما في جدول الصفحة الرئيسية؛ ومع عوامل الأدبيات (مدى الوصول 62 %، الأثر 16 %، الاستخدام 60 %) يبلغ تخفيض الخسارة 6 % والكسب نحو 0.35 تريليون EUR سنويًا."
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism headline gain",
       "from": "one-click hide gain for populism headline",
       "verb": "with",
-      "to": "potential gain"
+      "to": "potential gain",
+      "translations": {
+        "de": {
+          "name": "Überschrift Gewinn des Gewinns durch Ausblenden mit einem Klick bei Populismus"
+        },
+        "it": {
+          "name": "titolo guadagno del guadagno da occultamento con un clic per il populismo"
+        },
+        "fr": {
+          "name": "titre gain du gain par masquage en un clic pour le populisme"
+        },
+        "es": {
+          "name": "titular ganancia de la ganancia por ocultación con un clic para el populismo"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益标题增益"
+        },
+        "ar": {
+          "name": "الكسب في العنوان الرئيسي لكسب الإخفاء بنقرة واحدة في الشعبوية"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism headline gain label",
       "description": "Potential gain in trillion EUR per year",
       "from": "one-click hide gain for populism headline gain",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift Gewinn des Gewinns durch Ausblenden mit einem Klick bei Populismus",
+          "description": "Potenzieller Gewinn in Billionen EUR pro Jahr"
+        },
+        "it": {
+          "name": "etichetta del titolo guadagno del guadagno da occultamento con un clic per il populismo",
+          "description": "Guadagno potenziale in mila miliardi di EUR all'anno"
+        },
+        "fr": {
+          "name": "libellé du titre gain du gain par masquage en un clic pour le populisme",
+          "description": "Gain potentiel en billions d'EUR par an"
+        },
+        "es": {
+          "name": "etiqueta del titular ganancia de la ganancia por ocultación con un clic para el populismo",
+          "description": "Ganancia potencial en billones de EUR al año"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益标题增益标签",
+          "description": "潜在增益（每年万亿 EUR）"
+        },
+        "ar": {
+          "name": "تسمية الكسب في العنوان الرئيسي لكسب الإخفاء بنقرة واحدة في الشعبوية",
+          "description": "الكسب المحتمل بتريليون EUR سنويًا"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism headline loss reduction",
       "from": "one-click hide gain for populism headline",
       "verb": "with",
-      "to": "one-click hide loss reduction"
+      "to": "one-click hide loss reduction",
+      "translations": {
+        "de": {
+          "name": "Überschrift Verlustreduktion des Gewinns durch Ausblenden mit einem Klick bei Populismus"
+        },
+        "it": {
+          "name": "titolo riduzione della perdita del guadagno da occultamento con un clic per il populismo"
+        },
+        "fr": {
+          "name": "titre réduction de la perte du gain par masquage en un clic pour le populisme"
+        },
+        "es": {
+          "name": "titular reducción de la pérdida de la ganancia por ocultación con un clic para el populismo"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益标题损失削减"
+        },
+        "ar": {
+          "name": "تخفيض الخسارة في العنوان الرئيسي لكسب الإخفاء بنقرة واحدة في الشعبوية"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism headline loss reduction label",
       "description": "Share of the loss avoided",
       "from": "one-click hide gain for populism headline loss reduction",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift Verlustreduktion des Gewinns durch Ausblenden mit einem Klick bei Populismus",
+          "description": "Anteil des vermiedenen Verlusts"
+        },
+        "it": {
+          "name": "etichetta del titolo riduzione della perdita del guadagno da occultamento con un clic per il populismo",
+          "description": "Quota della perdita evitata"
+        },
+        "fr": {
+          "name": "libellé du titre réduction de la perte du gain par masquage en un clic pour le populisme",
+          "description": "Part de la perte évitée"
+        },
+        "es": {
+          "name": "etiqueta del titular reducción de la pérdida de la ganancia por ocultación con un clic para el populismo",
+          "description": "Parte de la pérdida evitada"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益标题损失削减标签",
+          "description": "避免的损失份额"
+        },
+        "ar": {
+          "name": "تسمية تخفيض الخسارة في العنوان الرئيسي لكسب الإخفاء بنقرة واحدة في الشعبوية",
+          "description": "حصة الخسارة المتجنَّبة"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism headline loss reduction order",
       "from": "one-click hide gain for populism headline loss reduction",
       "verb": "is follower of",
-      "to": "one-click hide gain for populism headline gain"
+      "to": "one-click hide gain for populism headline gain",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Überschrift Verlustreduktion des Gewinns durch Ausblenden mit einem Klick bei Populismus"
+        },
+        "it": {
+          "name": "ordine del titolo riduzione della perdita del guadagno da occultamento con un clic per il populismo"
+        },
+        "fr": {
+          "name": "ordre du titre réduction de la perte du gain par masquage en un clic pour le populisme"
+        },
+        "es": {
+          "name": "orden del titular reducción de la pérdida de la ganancia por ocultación con un clic para el populismo"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益标题损失削减顺序"
+        },
+        "ar": {
+          "name": "ترتيب تخفيض الخسارة في العنوان الرئيسي لكسب الإخفاء بنقرة واحدة في الشعبوية"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism columns",
       "from": "one-click hide gain for populism",
       "verb": "has a",
-      "to": "calculator result column"
+      "to": "calculator result column",
+      "translations": {
+        "de": {
+          "name": "Spalten des Gewinns durch Ausblenden mit einem Klick bei Populismus"
+        },
+        "it": {
+          "name": "colonne del guadagno da occultamento con un clic per il populismo"
+        },
+        "fr": {
+          "name": "colonnes du gain par masquage en un clic pour le populisme"
+        },
+        "es": {
+          "name": "columnas de la ganancia por ocultación con un clic para el populismo"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益列"
+        },
+        "ar": {
+          "name": "أعمدة كسب الإخفاء بنقرة واحدة في الشعبوية"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism columns label",
       "description": "From the drivers to the gain",
       "from": "one-click hide gain for populism columns",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Spalten des Gewinns durch Ausblenden mit einem Klick bei Populismus",
+          "description": "Von den Treibern zum Gewinn"
+        },
+        "it": {
+          "name": "etichetta delle colonne del guadagno da occultamento con un clic per il populismo",
+          "description": "Dai fattori al guadagno"
+        },
+        "fr": {
+          "name": "libellé des colonnes du gain par masquage en un clic pour le populisme",
+          "description": "Des facteurs au gain"
+        },
+        "es": {
+          "name": "etiqueta de las columnas de la ganancia por ocultación con un clic para el populismo",
+          "description": "De los factores a la ganancia"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益列标签",
+          "description": "从驱动因素到增益"
+        },
+        "ar": {
+          "name": "تسمية أعمدة كسب الإخفاء بنقرة واحدة في الشعبوية",
+          "description": "من العوامل إلى الكسب"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism column annual",
       "from": "one-click hide gain for populism columns",
       "verb": "has a",
-      "to": "annual"
+      "to": "annual",
+      "translations": {
+        "de": {
+          "name": "Spalte jährlich des Gewinns durch Ausblenden mit einem Klick bei Populismus"
+        },
+        "it": {
+          "name": "colonna annuale del guadagno da occultamento con un clic per il populismo"
+        },
+        "fr": {
+          "name": "colonne annuelle du gain par masquage en un clic pour le populisme"
+        },
+        "es": {
+          "name": "columna anual de la ganancia por ocultación con un clic para el populismo"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益年度列"
+        },
+        "ar": {
+          "name": "العمود السنوي لكسب الإخفاء بنقرة واحدة في الشعبوية"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism column annual label",
       "description": "Per year",
       "from": "one-click hide gain for populism column annual",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Spalte jährlich des Gewinns durch Ausblenden mit einem Klick bei Populismus",
+          "description": "Pro Jahr"
+        },
+        "it": {
+          "name": "etichetta della colonna annuale del guadagno da occultamento con un clic per il populismo",
+          "description": "All'anno"
+        },
+        "fr": {
+          "name": "libellé de la colonne annuelle du gain par masquage en un clic pour le populisme",
+          "description": "Par an"
+        },
+        "es": {
+          "name": "etiqueta de la columna anual de la ganancia por ocultación con un clic para el populismo",
+          "description": "Al año"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益年度列标签",
+          "description": "每年"
+        },
+        "ar": {
+          "name": "تسمية العمود السنوي لكسب الإخفاء بنقرة واحدة في الشعبوية",
+          "description": "سنويًا"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism row groups",
       "from": "one-click hide gain for populism",
       "verb": "has a",
-      "to": "calculator row group"
+      "to": "calculator row group",
+      "translations": {
+        "de": {
+          "name": "Zeilengruppen des Gewinns durch Ausblenden mit einem Klick bei Populismus"
+        },
+        "it": {
+          "name": "gruppi di righe del guadagno da occultamento con un clic per il populismo"
+        },
+        "fr": {
+          "name": "groupes de lignes du gain par masquage en un clic pour le populisme"
+        },
+        "es": {
+          "name": "grupos de filas de la ganancia por ocultación con un clic para el populismo"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益行组"
+        },
+        "ar": {
+          "name": "مجموعات الصفوف لكسب الإخفاء بنقرة واحدة في الشعبوية"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism rows gain",
       "from": "one-click hide gain for populism row groups",
       "verb": "has a",
-      "to": "potential gain"
+      "to": "potential gain",
+      "translations": {
+        "de": {
+          "name": "Zeilen Gewinn des Gewinns durch Ausblenden mit einem Klick bei Populismus"
+        },
+        "it": {
+          "name": "righe guadagno del guadagno da occultamento con un clic per il populismo"
+        },
+        "fr": {
+          "name": "lignes gain du gain par masquage en un clic pour le populisme"
+        },
+        "es": {
+          "name": "filas ganancia de la ganancia por ocultación con un clic para el populismo"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益增益行"
+        },
+        "ar": {
+          "name": "صفوف الكسب لكسب الإخفاء بنقرة واحدة في الشعبوية"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism rows gain label",
       "description": "Gain of one-click hide",
       "from": "one-click hide gain for populism rows gain",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeilen Gewinn des Gewinns durch Ausblenden mit einem Klick bei Populismus",
+          "description": "Gewinn durch Ausblenden mit einem Klick"
+        },
+        "it": {
+          "name": "etichetta delle righe guadagno del guadagno da occultamento con un clic per il populismo",
+          "description": "Guadagno da occultamento con un clic"
+        },
+        "fr": {
+          "name": "libellé des lignes gain du gain par masquage en un clic pour le populisme",
+          "description": "Gain par masquage en un clic"
+        },
+        "es": {
+          "name": "etiqueta de las filas ganancia de la ganancia por ocultación con un clic para el populismo",
+          "description": "Ganancia por ocultación con un clic"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益增益行标签",
+          "description": "一键隐藏的增益"
+        },
+        "ar": {
+          "name": "تسمية صفوف الكسب لكسب الإخفاء بنقرة واحدة في الشعبوية",
+          "description": "كسب الإخفاء بنقرة واحدة"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism row loss reduction",
       "from": "one-click hide gain for populism rows gain",
       "verb": "has a",
-      "to": "one-click hide loss reduction"
+      "to": "one-click hide loss reduction",
+      "translations": {
+        "de": {
+          "name": "Zeile Verlustreduktion des Gewinns durch Ausblenden mit einem Klick bei Populismus"
+        },
+        "it": {
+          "name": "riga riduzione della perdita del guadagno da occultamento con un clic per il populismo"
+        },
+        "fr": {
+          "name": "ligne réduction de la perte du gain par masquage en un clic pour le populisme"
+        },
+        "es": {
+          "name": "fila reducción de la pérdida de la ganancia por ocultación con un clic para el populismo"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益损失削减行"
+        },
+        "ar": {
+          "name": "صف تخفيض الخسارة لكسب الإخفاء بنقرة واحدة في الشعبوية"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism row loss reduction label",
       "description": "Loss reduction",
       "from": "one-click hide gain for populism row loss reduction",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile Verlustreduktion des Gewinns durch Ausblenden mit einem Klick bei Populismus",
+          "description": "Verlustreduktion"
+        },
+        "it": {
+          "name": "etichetta della riga riduzione della perdita del guadagno da occultamento con un clic per il populismo",
+          "description": "Riduzione della perdita"
+        },
+        "fr": {
+          "name": "libellé de la ligne réduction de la perte du gain par masquage en un clic pour le populisme",
+          "description": "Réduction de la perte"
+        },
+        "es": {
+          "name": "etiqueta de la fila reducción de la pérdida de la ganancia por ocultación con un clic para el populismo",
+          "description": "Reducción de la pérdida"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益损失削减行标签",
+          "description": "损失削减"
+        },
+        "ar": {
+          "name": "تسمية صف تخفيض الخسارة لكسب الإخفاء بنقرة واحدة في الشعبوية",
+          "description": "تخفيض الخسارة"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism row loss reduction hint",
       "description": "reach times effect times usage",
       "from": "one-click hide gain for populism row loss reduction",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile Verlustreduktion des Gewinns durch Ausblenden mit einem Klick bei Populismus",
+          "description": "Reichweite mal Effekt mal Nutzung"
+        },
+        "it": {
+          "name": "suggerimento della riga riduzione della perdita del guadagno da occultamento con un clic per il populismo",
+          "description": "copertura per effetto per utilizzo"
+        },
+        "fr": {
+          "name": "indication de la ligne réduction de la perte du gain par masquage en un clic pour le populisme",
+          "description": "portée fois effet fois utilisation"
+        },
+        "es": {
+          "name": "indicación de la fila reducción de la pérdida de la ganancia por ocultación con un clic para el populismo",
+          "description": "alcance por efecto por uso"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益损失削减行提示",
+          "description": "覆盖面乘以效应乘以使用率"
+        },
+        "ar": {
+          "name": "تلميح صف تخفيض الخسارة لكسب الإخفاء بنقرة واحدة في الشعبوية",
+          "description": "مدى الوصول مضروبًا في الأثر مضروبًا في الاستخدام"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism row potential loss",
       "from": "one-click hide gain for populism rows gain",
       "verb": "has a",
-      "to": "potential loss"
+      "to": "potential loss",
+      "translations": {
+        "de": {
+          "name": "Zeile potenzieller Verlust des Gewinns durch Ausblenden mit einem Klick bei Populismus"
+        },
+        "it": {
+          "name": "riga perdita potenziale del guadagno da occultamento con un clic per il populismo"
+        },
+        "fr": {
+          "name": "ligne perte potentielle du gain par masquage en un clic pour le populisme"
+        },
+        "es": {
+          "name": "fila pérdida potencial de la ganancia por ocultación con un clic para el populismo"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益潜在损失行"
+        },
+        "ar": {
+          "name": "صف الخسارة المحتملة لكسب الإخفاء بنقرة واحدة في الشعبوية"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism row potential loss label",
       "description": "Potential loss of populism",
       "from": "one-click hide gain for populism row potential loss",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile potenzieller Verlust des Gewinns durch Ausblenden mit einem Klick bei Populismus",
+          "description": "Potenzieller Verlust durch Populismus"
+        },
+        "it": {
+          "name": "etichetta della riga perdita potenziale del guadagno da occultamento con un clic per il populismo",
+          "description": "Perdita potenziale del populismo"
+        },
+        "fr": {
+          "name": "libellé de la ligne perte potentielle du gain par masquage en un clic pour le populisme",
+          "description": "Perte potentielle du populisme"
+        },
+        "es": {
+          "name": "etiqueta de la fila pérdida potencial de la ganancia por ocultación con un clic para el populismo",
+          "description": "Pérdida potencial del populismo"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益潜在损失行标签",
+          "description": "民粹主义的潜在损失"
+        },
+        "ar": {
+          "name": "تسمية صف الخسارة المحتملة لكسب الإخفاء بنقرة واحدة في الشعبوية",
+          "description": "الخسارة المحتملة للشعبوية"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism row potential loss hint",
       "description": "trillion EUR per year as in the start page table",
       "from": "one-click hide gain for populism row potential loss",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile potenzieller Verlust des Gewinns durch Ausblenden mit einem Klick bei Populismus",
+          "description": "Billionen EUR pro Jahr wie in der Tabelle der Startseite"
+        },
+        "it": {
+          "name": "suggerimento della riga perdita potenziale del guadagno da occultamento con un clic per il populismo",
+          "description": "mila miliardi di EUR all'anno come nella tabella della pagina iniziale"
+        },
+        "fr": {
+          "name": "indication de la ligne perte potentielle du gain par masquage en un clic pour le populisme",
+          "description": "billions d'EUR par an comme dans le tableau de la page d'accueil"
+        },
+        "es": {
+          "name": "indicación de la fila pérdida potencial de la ganancia por ocultación con un clic para el populismo",
+          "description": "billones de EUR al año como en la tabla de la página de inicio"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益潜在损失行提示",
+          "description": "每年万亿 EUR，与首页表格相同"
+        },
+        "ar": {
+          "name": "تلميح صف الخسارة المحتملة لكسب الإخفاء بنقرة واحدة في الشعبوية",
+          "description": "تريليون EUR سنويًا كما في جدول الصفحة الرئيسية"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism row potential loss order",
       "from": "one-click hide gain for populism row potential loss",
       "verb": "is follower of",
-      "to": "one-click hide gain for populism row loss reduction"
+      "to": "one-click hide gain for populism row loss reduction",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeile potenzieller Verlust des Gewinns durch Ausblenden mit einem Klick bei Populismus"
+        },
+        "it": {
+          "name": "ordine della riga perdita potenziale del guadagno da occultamento con un clic per il populismo"
+        },
+        "fr": {
+          "name": "ordre de la ligne perte potentielle du gain par masquage en un clic pour le populisme"
+        },
+        "es": {
+          "name": "orden de la fila pérdida potencial de la ganancia por ocultación con un clic para el populismo"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益潜在损失行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صف الخسارة المحتملة لكسب الإخفاء بنقرة واحدة في الشعبوية"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism row potential gain",
       "from": "one-click hide gain for populism rows gain",
       "verb": "has a",
-      "to": "potential gain"
+      "to": "potential gain",
+      "translations": {
+        "de": {
+          "name": "Zeile potenzieller Gewinn des Gewinns durch Ausblenden mit einem Klick bei Populismus"
+        },
+        "it": {
+          "name": "riga guadagno potenziale del guadagno da occultamento con un clic per il populismo"
+        },
+        "fr": {
+          "name": "ligne gain potentiel du gain par masquage en un clic pour le populisme"
+        },
+        "es": {
+          "name": "fila ganancia potencial de la ganancia por ocultación con un clic para el populismo"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益潜在增益行"
+        },
+        "ar": {
+          "name": "صف الكسب المحتمل لكسب الإخفاء بنقرة واحدة في الشعبوية"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism row potential gain label",
       "description": "Potential gain",
       "from": "one-click hide gain for populism row potential gain",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile potenzieller Gewinn des Gewinns durch Ausblenden mit einem Klick bei Populismus",
+          "description": "Potenzieller Gewinn"
+        },
+        "it": {
+          "name": "etichetta della riga guadagno potenziale del guadagno da occultamento con un clic per il populismo",
+          "description": "Guadagno potenziale"
+        },
+        "fr": {
+          "name": "libellé de la ligne gain potentiel du gain par masquage en un clic pour le populisme",
+          "description": "Gain potentiel"
+        },
+        "es": {
+          "name": "etiqueta de la fila ganancia potencial de la ganancia por ocultación con un clic para el populismo",
+          "description": "Ganancia potencial"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益潜在增益行标签",
+          "description": "潜在增益"
+        },
+        "ar": {
+          "name": "تسمية صف الكسب المحتمل لكسب الإخفاء بنقرة واحدة في الشعبوية",
+          "description": "الكسب المحتمل"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism row potential gain hint",
       "description": "trillion EUR per year, the loss times the loss reduction; 4 in the start page table",
       "from": "one-click hide gain for populism row potential gain",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile potenzieller Gewinn des Gewinns durch Ausblenden mit einem Klick bei Populismus",
+          "description": "Billionen EUR pro Jahr, der Verlust mal die Verlustreduktion; 4 in der Tabelle der Startseite"
+        },
+        "it": {
+          "name": "suggerimento della riga guadagno potenziale del guadagno da occultamento con un clic per il populismo",
+          "description": "mila miliardi di EUR all'anno, la perdita per la riduzione della perdita; 4 nella tabella della pagina iniziale"
+        },
+        "fr": {
+          "name": "indication de la ligne gain potentiel du gain par masquage en un clic pour le populisme",
+          "description": "billions d'EUR par an, la perte fois la réduction de la perte ; 4 dans le tableau de la page d'accueil"
+        },
+        "es": {
+          "name": "indicación de la fila ganancia potencial de la ganancia por ocultación con un clic para el populismo",
+          "description": "billones de EUR al año, la pérdida por la reducción de la pérdida; 4 en la tabla de la página de inicio"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益潜在增益行提示",
+          "description": "每年万亿 EUR，损失乘以损失削减；首页表格中为 4"
+        },
+        "ar": {
+          "name": "تلميح صف الكسب المحتمل لكسب الإخفاء بنقرة واحدة في الشعبوية",
+          "description": "تريليون EUR سنويًا، الخسارة مضروبةً في تخفيض الخسارة؛ 4 في جدول الصفحة الرئيسية"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism row potential gain highlight",
       "from": "one-click hide gain for populism row potential gain",
       "verb": "has a",
-      "to": "calculator highlight"
+      "to": "calculator highlight",
+      "translations": {
+        "de": {
+          "name": "Hervorhebung der Zeile potenzieller Gewinn des Gewinns durch Ausblenden mit einem Klick bei Populismus"
+        },
+        "it": {
+          "name": "evidenziazione della riga guadagno potenziale del guadagno da occultamento con un clic per il populismo"
+        },
+        "fr": {
+          "name": "mise en évidence de la ligne gain potentiel du gain par masquage en un clic pour le populisme"
+        },
+        "es": {
+          "name": "resaltado de la fila ganancia potencial de la ganancia por ocultación con un clic para el populismo"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益潜在增益行突出显示"
+        },
+        "ar": {
+          "name": "إبراز صف الكسب المحتمل لكسب الإخفاء بنقرة واحدة في الشعبوية"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism row potential gain order",
       "from": "one-click hide gain for populism row potential gain",
       "verb": "is follower of",
-      "to": "one-click hide gain for populism row potential loss"
+      "to": "one-click hide gain for populism row potential loss",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeile potenzieller Gewinn des Gewinns durch Ausblenden mit einem Klick bei Populismus"
+        },
+        "it": {
+          "name": "ordine della riga guadagno potenziale del guadagno da occultamento con un clic per il populismo"
+        },
+        "fr": {
+          "name": "ordre de la ligne gain potentiel du gain par masquage en un clic pour le populisme"
+        },
+        "es": {
+          "name": "orden de la fila ganancia potencial de la ganancia por ocultación con un clic para el populismo"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益潜在增益行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صف الكسب المحتمل لكسب الإخفاء بنقرة واحدة في الشعبوية"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism presets",
       "from": "one-click hide gain for populism",
       "verb": "has a",
-      "to": "calculator preset"
+      "to": "calculator preset",
+      "translations": {
+        "de": {
+          "name": "Voreinstellungen des Gewinns durch Ausblenden mit einem Klick bei Populismus"
+        },
+        "it": {
+          "name": "preimpostazioni del guadagno da occultamento con un clic per il populismo"
+        },
+        "fr": {
+          "name": "préréglages du gain par masquage en un clic pour le populisme"
+        },
+        "es": {
+          "name": "preajustes de la ganancia por ocultación con un clic para el populismo"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益预设"
+        },
+        "ar": {
+          "name": "إعدادات مسبقة لكسب الإخفاء بنقرة واحدة في الشعبوية"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism preset high",
       "from": "one-click hide gain for populism presets",
       "verb": "has a",
-      "to": "one-click hide gain for populism high scenario"
+      "to": "one-click hide gain for populism high scenario",
+      "translations": {
+        "de": {
+          "name": "Voreinstellung hoch des Gewinns durch Ausblenden mit einem Klick bei Populismus"
+        },
+        "it": {
+          "name": "preimpostazione alto del guadagno da occultamento con un clic per il populismo"
+        },
+        "fr": {
+          "name": "préréglage élevé du gain par masquage en un clic pour le populisme"
+        },
+        "es": {
+          "name": "preajuste alto de la ganancia por ocultación con un clic para el populismo"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益高情景预设"
+        },
+        "ar": {
+          "name": "إعداد مسبق مرتفع لكسب الإخفاء بنقرة واحدة في الشعبوية"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism preset high label",
       "description": "Start page table (100 %)",
       "from": "one-click hide gain for populism preset high",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Voreinstellung hoch des Gewinns durch Ausblenden mit einem Klick bei Populismus",
+          "description": "Tabelle der Startseite (100 %)"
+        },
+        "it": {
+          "name": "etichetta della preimpostazione alto del guadagno da occultamento con un clic per il populismo",
+          "description": "Tabella della pagina iniziale (100 %)"
+        },
+        "fr": {
+          "name": "libellé du préréglage élevé du gain par masquage en un clic pour le populisme",
+          "description": "Tableau de la page d'accueil (100 %)"
+        },
+        "es": {
+          "name": "etiqueta del preajuste alto de la ganancia por ocultación con un clic para el populismo",
+          "description": "Tabla de la página de inicio (100 %)"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益高情景预设标签",
+          "description": "首页表格（100%）"
+        },
+        "ar": {
+          "name": "تسمية الإعداد المسبق المرتفع لكسب الإخفاء بنقرة واحدة في الشعبوية",
+          "description": "جدول الصفحة الرئيسية (100 %)"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism preset high hint",
       "description": "every driver at 100 %: the button avoids the whole loss of populism, 5.86 trillion EUR per year",
       "from": "one-click hide gain for populism preset high",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Voreinstellung hoch des Gewinns durch Ausblenden mit einem Klick bei Populismus",
+          "description": "jeder Treiber bei 100 %: die Schaltfläche vermeidet den ganzen Verlust durch Populismus, 5,86 Billionen EUR pro Jahr"
+        },
+        "it": {
+          "name": "suggerimento della preimpostazione alto del guadagno da occultamento con un clic per il populismo",
+          "description": "ogni fattore al 100 %: il pulsante evita l'intera perdita del populismo, 5,86 mila miliardi di EUR all'anno"
+        },
+        "fr": {
+          "name": "indication du préréglage élevé du gain par masquage en un clic pour le populisme",
+          "description": "chaque facteur à 100 % : le bouton évite toute la perte du populisme, 5,86 billions d'EUR par an"
+        },
+        "es": {
+          "name": "indicación del preajuste alto de la ganancia por ocultación con un clic para el populismo",
+          "description": "cada factor al 100 %: el botón evita toda la pérdida del populismo, 5,86 billones de EUR al año"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益高情景预设提示",
+          "description": "每个驱动因素均为 100%：该按钮避免民粹主义的全部损失，每年 5.86 万亿 EUR"
+        },
+        "ar": {
+          "name": "تلميح الإعداد المسبق المرتفع لكسب الإخفاء بنقرة واحدة في الشعبوية",
+          "description": "كل عامل عند 100 %: يتجنب الزر خسارة الشعبوية كلها، 5.86 تريليون EUR سنويًا"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism preset low",
       "from": "one-click hide gain for populism presets",
       "verb": "has a",
-      "to": "one-click hide gain for populism low scenario"
+      "to": "one-click hide gain for populism low scenario",
+      "translations": {
+        "de": {
+          "name": "Voreinstellung niedrig des Gewinns durch Ausblenden mit einem Klick bei Populismus"
+        },
+        "it": {
+          "name": "preimpostazione basso del guadagno da occultamento con un clic per il populismo"
+        },
+        "fr": {
+          "name": "préréglage bas du gain par masquage en un clic pour le populisme"
+        },
+        "es": {
+          "name": "preajuste bajo de la ganancia por ocultación con un clic para el populismo"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益低情景预设"
+        },
+        "ar": {
+          "name": "إعداد مسبق منخفض لكسب الإخفاء بنقرة واحدة في الشعبوية"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism preset low label",
       "description": "Literature (about 6 %)",
       "from": "one-click hide gain for populism preset low",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Voreinstellung niedrig des Gewinns durch Ausblenden mit einem Klick bei Populismus",
+          "description": "Literatur (etwa 6 %)"
+        },
+        "it": {
+          "name": "etichetta della preimpostazione basso del guadagno da occultamento con un clic per il populismo",
+          "description": "Letteratura (circa 6 %)"
+        },
+        "fr": {
+          "name": "libellé du préréglage bas du gain par masquage en un clic pour le populisme",
+          "description": "Littérature (environ 6 %)"
+        },
+        "es": {
+          "name": "etiqueta del preajuste bajo de la ganancia por ocultación con un clic para el populismo",
+          "description": "Literatura (alrededor del 6 %)"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益低情景预设标签",
+          "description": "文献（约 6%）"
+        },
+        "ar": {
+          "name": "تسمية الإعداد المسبق المنخفض لكسب الإخفاء بنقرة واحدة في الشعبوية",
+          "description": "الأدبيات (نحو 6 %)"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism preset low hint",
       "description": "reach 62 % from the mobile internet and the populist vote in Europe, effect 16 % from the Facebook deactivation experiment, usage 60 % as in the populism solutions comparison",
       "from": "one-click hide gain for populism preset low",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Voreinstellung niedrig des Gewinns durch Ausblenden mit einem Klick bei Populismus",
+          "description": "Reichweite 62 % aus dem mobilen Internet und den populistischen Stimmen in Europa, Effekt 16 % aus dem Experiment zur Deaktivierung von Facebook, Nutzung 60 % wie im Vergleich der Lösungen gegen Populismus"
+        },
+        "it": {
+          "name": "suggerimento della preimpostazione basso del guadagno da occultamento con un clic per il populismo",
+          "description": "copertura 62 % dall'internet mobile e dal voto populista in Europa, effetto 16 % dall'esperimento di disattivazione di Facebook, utilizzo 60 % come nel confronto delle soluzioni al populismo"
+        },
+        "fr": {
+          "name": "indication du préréglage bas du gain par masquage en un clic pour le populisme",
+          "description": "portée 62 % d'après l'internet mobile et le vote populiste en Europe, effet 16 % d'après l'expérience de désactivation de Facebook, utilisation 60 % comme dans la comparaison des solutions au populisme"
+        },
+        "es": {
+          "name": "indicación del preajuste bajo de la ganancia por ocultación con un clic para el populismo",
+          "description": "alcance 62 % a partir del internet móvil y el voto populista en Europa, efecto 16 % a partir del experimento de desactivación de Facebook, uso 60 % como en la comparación de las soluciones al populismo"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益低情景预设提示",
+          "description": "覆盖面 62%，依据欧洲的移动互联网与民粹主义选票；效应 16%，依据 Facebook 停用实验；使用率 60%，与民粹主义解决方案比较相同"
+        },
+        "ar": {
+          "name": "تلميح الإعداد المسبق المنخفض لكسب الإخفاء بنقرة واحدة في الشعبوية",
+          "description": "مدى الوصول 62 % من الإنترنت المحمول والتصويت الشعبوي في أوروبا، والأثر 16 % من تجربة إلغاء تفعيل فيسبوك، والاستخدام 60 % كما في مقارنة حلول الشعبوية"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism preset low order",
       "from": "one-click hide gain for populism preset low",
       "verb": "is follower of",
-      "to": "one-click hide gain for populism preset high"
+      "to": "one-click hide gain for populism preset high",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Voreinstellung niedrig des Gewinns durch Ausblenden mit einem Klick bei Populismus"
+        },
+        "it": {
+          "name": "ordine della preimpostazione basso del guadagno da occultamento con un clic per il populismo"
+        },
+        "fr": {
+          "name": "ordre du préréglage bas du gain par masquage en un clic pour le populisme"
+        },
+        "es": {
+          "name": "orden del preajuste bajo de la ganancia por ocultación con un clic para el populismo"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益低情景预设顺序"
+        },
+        "ar": {
+          "name": "ترتيب الإعداد المسبق المنخفض لكسب الإخفاء بنقرة واحدة في الشعبوية"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism notes",
       "from": "one-click hide gain for populism",
       "verb": "has a",
-      "to": "calculator note"
+      "to": "calculator note",
+      "translations": {
+        "de": {
+          "name": "Anmerkungen des Gewinns durch Ausblenden mit einem Klick bei Populismus"
+        },
+        "it": {
+          "name": "note del guadagno da occultamento con un clic per il populismo"
+        },
+        "fr": {
+          "name": "notes du gain par masquage en un clic pour le populisme"
+        },
+        "es": {
+          "name": "notas de la ganancia por ocultación con un clic para el populismo"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益注释"
+        },
+        "ar": {
+          "name": "ملاحظات كسب الإخفاء بنقرة واحدة في الشعبوية"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism notes label",
       "description": "Notes",
       "from": "one-click hide gain for populism notes",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkungen des Gewinns durch Ausblenden mit einem Klick bei Populismus",
+          "description": "Anmerkungen"
+        },
+        "it": {
+          "name": "etichetta delle note del guadagno da occultamento con un clic per il populismo",
+          "description": "Note"
+        },
+        "fr": {
+          "name": "libellé des notes du gain par masquage en un clic pour le populisme",
+          "description": "Notes"
+        },
+        "es": {
+          "name": "etiqueta de las notas de la ganancia por ocultación con un clic para el populismo",
+          "description": "Notas"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益注释标签",
+          "description": "注释"
+        },
+        "ar": {
+          "name": "تسمية ملاحظات كسب الإخفاء بنقرة واحدة في الشعبوية",
+          "description": "ملاحظات"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism note literature",
       "description": "The start page table counts the whole potential loss of populism as the gain of one-click hide, because it assumes that the button fully offsets the loss of populism: the GDP decline of about 1 % per year after a populist leader takes office {source:Populist Leaders and the Economy (American Economic Review 2023)} and the climate and health damage of the populist decisions. The studies give much less. In Europe the mobile internet adds up to about 62 % of the populist vote {source:Guriev, Melnikov & Zhuravskaya 3G internet}, which is the most that a button on the platforms can reach. Four weeks without Facebook lowered the political polarization by 0.16 standard deviations {source:Allcott, Braghieri, Eichmeyer & Gentzkow 2020}, while a third less content from like-minded sources had no measurable effect {source:Nyhan et al. 2023}. With a reach of 62 %, an effect of 16 % and a usage of 60 % the loss reduction is 6 % and the gain about 0.35 trillion EUR per year. The populism solutions comparison counts 16 % times 60 % = 9.6 % and 0.56 trillion EUR, because it applies the 16 % to the whole loss and not only to the part that comes with the internet.",
       "from": "one-click hide gain for populism notes",
       "verb": "has a",
-      "to": "one-click hide loss reduction"
+      "to": "one-click hide loss reduction",
+      "translations": {
+        "de": {
+          "name": "Anmerkung Literatur des Gewinns durch Ausblenden mit einem Klick bei Populismus",
+          "description": "Die Tabelle der Startseite rechnet den ganzen potenziellen Verlust durch Populismus als Gewinn des Ausblendens mit einem Klick, weil sie annimmt, dass die Schaltfläche den Verlust durch Populismus vollständig ausgleicht: den Rückgang des BIP um etwa 1 % pro Jahr nach dem Amtsantritt einer populistischen Führungsperson {source:Populistische Führer und die Wirtschaft (American Economic Review 2023)} sowie die Klima- und Gesundheitsschäden der populistischen Entscheidungen. Die Studien ergeben viel weniger. In Europa bringt das mobile Internet bis zu etwa 62 % der populistischen Stimmen {source:Guriev, Melnikov & Zhuravskaya 3G internet}, was die Obergrenze dessen ist, was eine Schaltfläche auf den Plattformen erreichen kann. Vier Wochen ohne Facebook senkten die politische Polarisierung um 0,16 Standardabweichungen {source:Allcott, Braghieri, Eichmeyer & Gentzkow 2020}, während ein Drittel weniger Inhalte aus gleichgesinnten Quellen keinen messbaren Effekt hatte {source:Nyhan et al. 2023}. Mit einer Reichweite von 62 %, einem Effekt von 16 % und einer Nutzung von 60 % beträgt die Verlustreduktion 6 % und der Gewinn etwa 0,35 Billionen EUR pro Jahr. Der Vergleich der Lösungen gegen Populismus rechnet 16 % mal 60 % = 9,6 % und 0,56 Billionen EUR, weil er die 16 % auf den ganzen Verlust anwendet und nicht nur auf den Teil, der mit dem Internet kommt."
+        },
+        "it": {
+          "name": "nota letteratura del guadagno da occultamento con un clic per il populismo",
+          "description": "La tabella della pagina iniziale conta l'intera perdita potenziale del populismo come guadagno dell'occultamento con un clic, perché presuppone che il pulsante compensi completamente la perdita del populismo: il calo del PIL di circa l'1 % all'anno dopo l'insediamento di un leader populista {source:Leader populisti e l'economia (American Economic Review 2023)} e i danni al clima e alla salute delle decisioni populiste. Gli studi danno molto meno. In Europa l'internet mobile apporta fino a circa il 62 % del voto populista {source:Guriev, Melnikov & Zhuravskaya 3G internet}, che è il massimo che un pulsante sulle piattaforme può raggiungere. Quattro settimane senza Facebook hanno ridotto la polarizzazione politica di 0,16 deviazioni standard {source:Allcott, Braghieri, Eichmeyer & Gentzkow 2020}, mentre un terzo in meno di contenuti da fonti affini non ha avuto alcun effetto misurabile {source:Nyhan et al. 2023}. Con una copertura del 62 %, un effetto del 16 % e un utilizzo del 60 % la riduzione della perdita è del 6 % e il guadagno di circa 0,35 mila miliardi di EUR all'anno. Il confronto delle soluzioni al populismo conta 16 % per 60 % = 9,6 % e 0,56 mila miliardi di EUR, perché applica il 16 % all'intera perdita e non solo alla parte che deriva da internet."
+        },
+        "fr": {
+          "name": "note littérature du gain par masquage en un clic pour le populisme",
+          "description": "Le tableau de la page d'accueil compte toute la perte potentielle du populisme comme gain du masquage en un clic, car il suppose que le bouton compense entièrement la perte du populisme : le recul du PIB d'environ 1 % par an après l'arrivée au pouvoir d'un dirigeant populiste {source:Les dirigeants populistes et l'économie (American Economic Review 2023)} et les dommages au climat et à la santé des décisions populistes. Les études donnent beaucoup moins. En Europe, l'internet mobile apporte jusqu'à environ 62 % du vote populiste {source:Guriev, Melnikov & Zhuravskaya 3G internet}, ce qui est le maximum qu'un bouton sur les plateformes peut atteindre. Quatre semaines sans Facebook ont réduit la polarisation politique de 0,16 écart type {source:Allcott, Braghieri, Eichmeyer & Gentzkow 2020}, tandis qu'un tiers de contenus en moins provenant de sources partageant les mêmes opinions n'a eu aucun effet mesurable {source:Nyhan et al. 2023}. Avec une portée de 62 %, un effet de 16 % et une utilisation de 60 %, la réduction de la perte est de 6 % et le gain d'environ 0,35 billion d'EUR par an. La comparaison des solutions au populisme compte 16 % fois 60 % = 9,6 % et 0,56 billion d'EUR, car elle applique les 16 % à toute la perte et pas seulement à la part qui vient d'internet."
+        },
+        "es": {
+          "name": "nota literatura de la ganancia por ocultación con un clic para el populismo",
+          "description": "La tabla de la página de inicio cuenta toda la pérdida potencial del populismo como ganancia de la ocultación con un clic, porque supone que el botón compensa por completo la pérdida del populismo: la caída del PIB de alrededor del 1 % anual tras la llegada al poder de un líder populista {source:Líderes populistas y la economía (American Economic Review 2023)} y los daños al clima y a la salud de las decisiones populistas. Los estudios dan mucho menos. En Europa, el internet móvil aporta hasta alrededor del 62 % del voto populista {source:Guriev, Melnikov & Zhuravskaya 3G internet}, que es lo máximo que puede alcanzar un botón en las plataformas. Cuatro semanas sin Facebook redujeron la polarización política en 0,16 desviaciones estándar {source:Allcott, Braghieri, Eichmeyer & Gentzkow 2020}, mientras que un tercio menos de contenido de fuentes afines no tuvo ningún efecto medible {source:Nyhan et al. 2023}. Con un alcance del 62 %, un efecto del 16 % y un uso del 60 %, la reducción de la pérdida es del 6 % y la ganancia de unos 0,35 billones de EUR al año. La comparación de las soluciones al populismo cuenta 16 % por 60 % = 9,6 % y 0,56 billones de EUR, porque aplica el 16 % a toda la pérdida y no solo a la parte que viene con internet."
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益文献注释",
+          "description": "首页表格将民粹主义的全部潜在损失计为一键隐藏的增益，因为它假定该按钮能完全抵消民粹主义的损失：民粹主义领导人上台后国内生产总值每年下降约 1%{source:民粹主义领导人与经济（American Economic Review 2023）}，以及民粹主义决策造成的气候和健康损害。研究给出的结果要低得多。在欧洲，移动互联网带来最多约 62% 的民粹主义选票{source:Guriev, Melnikov & Zhuravskaya 3G internet}，这是平台上的按钮最多能触及的部分。四周不使用 Facebook 使政治两极分化降低了 0.16 个标准差{source:Allcott, Braghieri, Eichmeyer & Gentzkow 2020}，而减少三分之一来自同质信源的内容则没有可测量的效应{source:Nyhan et al. 2023}。在覆盖面 62%、效应 16%、使用率 60% 的情况下，损失削减为 6%，增益约为每年 0.35 万亿 EUR。民粹主义解决方案比较计算的是 16% 乘以 60% = 9.6% 和 0.56 万亿 EUR，因为它将 16% 应用于全部损失，而不仅仅是与互联网相关的部分。"
+        },
+        "ar": {
+          "name": "ملاحظة الأدبيات لكسب الإخفاء بنقرة واحدة في الشعبوية",
+          "description": "يحتسب جدول الصفحة الرئيسية كامل الخسارة المحتملة للشعبوية كسبًا للإخفاء بنقرة واحدة، لأنه يفترض أن الزر يعوّض خسارة الشعبوية بالكامل: تراجع الناتج المحلي الإجمالي بنحو 1 % سنويًا بعد تولّي زعيم شعبوي السلطة {source:القادة الشعبويون والاقتصاد (American Economic Review 2023)} وأضرار القرارات الشعبوية بالمناخ والصحة. وتعطي الدراسات أقل بكثير. ففي أوروبا يضيف الإنترنت المحمول ما يصل إلى نحو 62 % من الأصوات الشعبوية {source:Guriev, Melnikov & Zhuravskaya 3G internet}، وهو أقصى ما يمكن أن يصل إليه زر على المنصات. وقد خفّضت أربعة أسابيع بلا فيسبوك الاستقطاب السياسي بمقدار 0.16 انحراف معياري {source:Allcott, Braghieri, Eichmeyer & Gentzkow 2020}، في حين لم يكن لخفض المحتوى من المصادر المتوافقة في الرأي بمقدار الثلث أي أثر قابل للقياس {source:Nyhan et al. 2023}. ومع مدى وصول قدره 62 % وأثر قدره 16 % واستخدام قدره 60 % يبلغ تخفيض الخسارة 6 % والكسب نحو 0.35 تريليون EUR سنويًا. أما مقارنة حلول الشعبوية فتحتسب 16 % مضروبةً في 60 % = 9.6 % و0.56 تريليون EUR، لأنها تطبّق نسبة 16 % على الخسارة كلها لا على الجزء المرتبط بالإنترنت فقط."
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism note literature label",
       "description": "Why the literature gives much less than the table",
       "from": "one-click hide gain for populism note literature",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkung Literatur des Gewinns durch Ausblenden mit einem Klick bei Populismus",
+          "description": "Warum die Literatur viel weniger ergibt als die Tabelle"
+        },
+        "it": {
+          "name": "etichetta della nota letteratura del guadagno da occultamento con un clic per il populismo",
+          "description": "Perché la letteratura dà molto meno della tabella"
+        },
+        "fr": {
+          "name": "libellé de la note littérature du gain par masquage en un clic pour le populisme",
+          "description": "Pourquoi la littérature donne beaucoup moins que le tableau"
+        },
+        "es": {
+          "name": "etiqueta de la nota literatura de la ganancia por ocultación con un clic para el populismo",
+          "description": "Por qué la literatura da mucho menos que la tabla"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益文献注释标签",
+          "description": "为什么文献给出的结果远低于表格"
+        },
+        "ar": {
+          "name": "تسمية ملاحظة الأدبيات لكسب الإخفاء بنقرة واحدة في الشعبوية",
+          "description": "لماذا تعطي الأدبيات أقل بكثير من الجدول"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism note model limits",
       "description": "one chain of three shares that are taken as independent; the gain is the yearly gain once the button is in place and does not count the years until it is; the effect on the polarization is taken as the effect on the populist vote and on the GDP decline; no cost of hiding legitimate posts, no counter-reaction of the populists and no move to platforms without the button; the potential loss of populism is taken from the start page table as given",
       "from": "one-click hide gain for populism notes",
       "verb": "has a",
-      "to": "model limits"
+      "to": "model limits",
+      "translations": {
+        "de": {
+          "name": "Anmerkung Grenzen des Modells des Gewinns durch Ausblenden mit einem Klick bei Populismus",
+          "description": "eine Kette von drei Anteilen, die als unabhängig angenommen werden; der Gewinn ist der jährliche Gewinn, sobald die Schaltfläche eingeführt ist, und zählt die Jahre bis dahin nicht; der Effekt auf die Polarisierung wird als Effekt auf die populistischen Stimmen und auf den Rückgang des BIP genommen; keine Kosten durch das Ausblenden legitimer Beiträge, keine Gegenreaktion der Populisten und keine Abwanderung auf Plattformen ohne die Schaltfläche; der potenzielle Verlust durch Populismus wird als gegeben aus der Tabelle der Startseite übernommen"
+        },
+        "it": {
+          "name": "nota limiti del modello del guadagno da occultamento con un clic per il populismo",
+          "description": "una catena di tre quote considerate indipendenti; il guadagno è il guadagno annuo una volta che il pulsante è in funzione e non conta gli anni fino ad allora; l'effetto sulla polarizzazione è preso come effetto sul voto populista e sul calo del PIL; nessun costo per l'occultamento di post legittimi, nessuna contro-reazione dei populisti e nessuno spostamento verso piattaforme senza il pulsante; la perdita potenziale del populismo è presa come data dalla tabella della pagina iniziale"
+        },
+        "fr": {
+          "name": "note limites du modèle du gain par masquage en un clic pour le populisme",
+          "description": "une chaîne de trois parts considérées comme indépendantes ; le gain est le gain annuel une fois le bouton en place et ne compte pas les années jusque-là ; l'effet sur la polarisation est pris comme l'effet sur le vote populiste et sur le recul du PIB ; aucun coût du masquage de publications légitimes, aucune contre-réaction des populistes et aucun passage à des plateformes sans le bouton ; la perte potentielle du populisme est reprise telle quelle du tableau de la page d'accueil"
+        },
+        "es": {
+          "name": "nota límites del modelo de la ganancia por ocultación con un clic para el populismo",
+          "description": "una cadena de tres partes que se consideran independientes; la ganancia es la ganancia anual una vez que el botón está implantado y no cuenta los años hasta entonces; el efecto sobre la polarización se toma como el efecto sobre el voto populista y sobre la caída del PIB; sin coste por ocultar publicaciones legítimas, sin contrarreacción de los populistas y sin traslado a plataformas sin el botón; la pérdida potencial del populismo se toma como dada de la tabla de la página de inicio"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益模型局限注释",
+          "description": "由三个被视为相互独立的份额组成的一条链；增益是按钮到位后的年度增益，不计算到位之前的年份；对两极分化的效应被视为对民粹主义选票和国内生产总值下降的效应；不计隐藏正当帖子的成本、民粹主义者的反制以及向没有该按钮的平台的迁移；民粹主义的潜在损失按首页表格的给定值采用"
+        },
+        "ar": {
+          "name": "ملاحظة حدود النموذج لكسب الإخفاء بنقرة واحدة في الشعبوية",
+          "description": "سلسلة واحدة من ثلاث حصص تُعدّ مستقلة؛ الكسب هو الكسب السنوي بعد اعتماد الزر ولا يحتسب السنوات حتى ذلك الحين؛ يُعدّ الأثر على الاستقطاب أثرًا على التصويت الشعبوي وعلى تراجع الناتج المحلي الإجمالي؛ لا تكلفة لإخفاء المنشورات المشروعة، ولا رد فعل مضاد من الشعبويين، ولا انتقال إلى منصات بلا الزر؛ تؤخذ الخسارة المحتملة للشعبوية من جدول الصفحة الرئيسية كما هي"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism note model limits label",
       "description": "Model limits",
       "from": "one-click hide gain for populism note model limits",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkung Grenzen des Modells des Gewinns durch Ausblenden mit einem Klick bei Populismus",
+          "description": "Grenzen des Modells"
+        },
+        "it": {
+          "name": "etichetta della nota limiti del modello del guadagno da occultamento con un clic per il populismo",
+          "description": "Limiti del modello"
+        },
+        "fr": {
+          "name": "libellé de la note limites du modèle du gain par masquage en un clic pour le populisme",
+          "description": "Limites du modèle"
+        },
+        "es": {
+          "name": "etiqueta de la nota límites del modelo de la ganancia por ocultación con un clic para el populismo",
+          "description": "Límites del modelo"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益模型局限注释标签",
+          "description": "模型局限"
+        },
+        "ar": {
+          "name": "تسمية ملاحظة حدود النموذج لكسب الإخفاء بنقرة واحدة في الشعبوية",
+          "description": "حدود النموذج"
+        }
+      }
     },
     {
       "name": "one-click hide gain for populism note model limits order",
       "from": "one-click hide gain for populism note model limits",
       "verb": "is follower of",
-      "to": "one-click hide gain for populism note literature"
+      "to": "one-click hide gain for populism note literature",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Anmerkung Grenzen des Modells des Gewinns durch Ausblenden mit einem Klick bei Populismus"
+        },
+        "it": {
+          "name": "ordine della nota limiti del modello del guadagno da occultamento con un clic per il populismo"
+        },
+        "fr": {
+          "name": "ordre de la note limites du modèle du gain par masquage en un clic pour le populisme"
+        },
+        "es": {
+          "name": "orden de la nota límites del modelo de la ganancia por ocultación con un clic para el populismo"
+        },
+        "zh": {
+          "name": "一键隐藏对民粹主义的增益模型局限注释顺序"
+        },
+        "ar": {
+          "name": "ترتيب ملاحظة حدود النموذج لكسب الإخفاء بنقرة واحدة في الشعبوية"
+        }
+      }
     }
   ],
   "formulas": [
@@ -870,14 +2694,66 @@
         "one-click hide effect",
         "one-click hide reach",
         "one-click hide usage"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für die Verlustreduktion des Ausblendens mit einem Klick",
+          "description": "der Anteil des potenziellen Verlusts durch Populismus, den das Ausblenden mit einem Klick vermeidet: der Teil des Populismus, der sich online verbreitet, mal der Anteil davon, den das Ausblenden beseitigt, mal der Anteil der Nutzung sozialer Medien, bei der die Schaltfläche genutzt wird"
+        },
+        "it": {
+          "name": "formula della riduzione della perdita dell'occultamento con un clic",
+          "description": "la quota della perdita potenziale del populismo che l'occultamento con un clic evita: la parte del populismo che si diffonde online per la quota di essa che l'occultamento elimina per la quota dell'uso dei social media in cui il pulsante viene usato"
+        },
+        "fr": {
+          "name": "formule de la réduction de la perte du masquage en un clic",
+          "description": "la part de la perte potentielle du populisme que le masquage en un clic évite : la part du populisme qui se propage en ligne fois la part de celle-ci que le masquage supprime fois la part de l'utilisation des réseaux sociaux où le bouton est utilisé"
+        },
+        "es": {
+          "name": "fórmula de la reducción de la pérdida de la ocultación con un clic",
+          "description": "la parte de la pérdida potencial del populismo que la ocultación con un clic evita: la parte del populismo que se difunde en línea por la parte de ella que la ocultación elimina por la parte del uso de las redes sociales en la que se usa el botón"
+        },
+        "zh": {
+          "name": "一键隐藏损失削减公式",
+          "description": "一键隐藏所避免的民粹主义潜在损失的份额：民粹主义在网上传播的部分，乘以隐藏所消除的其中份额，再乘以使用该按钮的社交媒体使用份额"
+        },
+        "ar": {
+          "name": "صيغة تخفيض الخسارة للإخفاء بنقرة واحدة",
+          "description": "حصة الخسارة المحتملة للشعبوية التي يتجنبها الإخفاء بنقرة واحدة: الجزء من الشعبوية الذي ينتشر عبر الإنترنت مضروبًا في الحصة منه التي يزيلها الإخفاء مضروبةً في حصة استخدام وسائل التواصل الاجتماعي التي يُستخدم فيها الزر"
+        }
+      }
     },
     {
       "name": "one-click hide gain formula",
       "description": "the potential gain of one-click hide in trillion EUR per year: the potential loss of populism times the share of it that one-click hide avoids, so that the gain is never bigger than the loss",
       "expression": "\"potential gain\",\"trillion\",\"EUR\" = \"potential loss\" * \"one-click hide loss reduction\"",
       "latex": "\\text{potential gain} = \\text{potential loss} \\cdot \\text{one-click hide loss reduction}",
-      "assigned_word": "one-click hide loss reduction"
+      "assigned_word": "one-click hide loss reduction",
+      "translations": {
+        "de": {
+          "name": "Formel für den Gewinn durch Ausblenden mit einem Klick",
+          "description": "der potenzielle Gewinn des Ausblendens mit einem Klick in Billionen EUR pro Jahr: der potenzielle Verlust durch Populismus mal der Anteil davon, den das Ausblenden mit einem Klick vermeidet, sodass der Gewinn nie größer ist als der Verlust"
+        },
+        "it": {
+          "name": "formula del guadagno da occultamento con un clic",
+          "description": "il guadagno potenziale dell'occultamento con un clic in mila miliardi di EUR all'anno: la perdita potenziale del populismo moltiplicata per la quota che l'occultamento con un clic ne evita, così che il guadagno non è mai maggiore della perdita"
+        },
+        "fr": {
+          "name": "formule du gain par masquage en un clic",
+          "description": "le gain potentiel du masquage en un clic en billions d'EUR par an : la perte potentielle du populisme multipliée par la part de celle-ci que le masquage en un clic évite, de sorte que le gain n'est jamais supérieur à la perte"
+        },
+        "es": {
+          "name": "fórmula de la ganancia por ocultación con un clic",
+          "description": "la ganancia potencial de la ocultación con un clic en billones de EUR al año: la pérdida potencial del populismo por la parte de ella que la ocultación con un clic evita, de modo que la ganancia nunca es mayor que la pérdida"
+        },
+        "zh": {
+          "name": "一键隐藏增益公式",
+          "description": "一键隐藏的潜在增益，单位为每年万亿 EUR：民粹主义的潜在损失乘以一键隐藏所避免的份额，因此增益永远不会大于损失"
+        },
+        "ar": {
+          "name": "صيغة كسب الإخفاء بنقرة واحدة",
+          "description": "الكسب المحتمل للإخفاء بنقرة واحدة بتريليون EUR سنويًا: الخسارة المحتملة للشعبوية مضروبةً في الحصة التي يتجنبها الإخفاء بنقرة واحدة منها، بحيث لا يتجاوز الكسب الخسارة أبدًا"
+        }
+      }
     }
   ],
   "sources": [
@@ -897,7 +2773,33 @@
       "name": "Guriev, Melnikov & Zhuravskaya 3G internet",
       "description": "Guriev S, Melnikov N, Zhuravskaya E (2021). 3G Internet and Confidence in Government. The Quarterly Journal of Economics 136(4), 2533-2613. In Europe the expansion of mobile internet increased the vote shares of the anti-establishment populist parties. Numbers from the working paper draft of September 2019 (section on the elections in 409 subnational districts of 30 European countries, 2007-2018): moving from zero to full 3G coverage results in a 6.9 percentage points higher vote share of the right-wing and a 5.9 percentage points higher vote share of the left-wing populists, whose mean vote shares in the sample are 14.8 % and 6.0 %.",
       "url": "https://economics.unibocconi.eu/sites/default/files/files/media/attachments/GurievMelnikovZhuravskaya20190920094220.pdf",
-      "doi": "10.1093/qje/qjaa040"
+      "doi": "10.1093/qje/qjaa040",
+      "translations": {
+        "de": {
+          "name": "Guriev, Melnikov & Zhuravskaya 3G internet",
+          "description": "Guriev S, Melnikov N, Zhuravskaya E (2021). 3G Internet and Confidence in Government. The Quarterly Journal of Economics 136(4), 2533-2613. In Europa erhöhte der Ausbau des mobilen Internets die Stimmenanteile der populistischen Anti-Establishment-Parteien. Zahlen aus dem Entwurf des Arbeitspapiers vom September 2019 (Abschnitt über die Wahlen in 409 subnationalen Bezirken von 30 europäischen Ländern, 2007-2018): Der Schritt von keiner zu voller 3G-Abdeckung führt zu einem um 6,9 Prozentpunkte höheren Stimmenanteil der rechten und einem um 5,9 Prozentpunkte höheren Stimmenanteil der linken Populisten, deren mittlere Stimmenanteile in der Stichprobe 14,8 % und 6,0 % betragen."
+        },
+        "it": {
+          "name": "Guriev, Melnikov & Zhuravskaya 3G internet",
+          "description": "Guriev S, Melnikov N, Zhuravskaya E (2021). 3G Internet and Confidence in Government. The Quarterly Journal of Economics 136(4), 2533-2613. In Europa l'espansione dell'internet mobile ha aumentato le quote di voto dei partiti populisti anti-establishment. Dati dalla bozza del documento di lavoro di settembre 2019 (sezione sulle elezioni in 409 distretti subnazionali di 30 paesi europei, 2007-2018): il passaggio da una copertura 3G nulla a una completa comporta una quota di voto più alta di 6,9 punti percentuali per i populisti di destra e di 5,9 punti percentuali per quelli di sinistra, le cui quote di voto medie nel campione sono del 14,8 % e del 6,0 %."
+        },
+        "fr": {
+          "name": "Guriev, Melnikov & Zhuravskaya 3G internet",
+          "description": "Guriev S, Melnikov N, Zhuravskaya E (2021). 3G Internet and Confidence in Government. The Quarterly Journal of Economics 136(4), 2533-2613. En Europe, l'expansion de l'internet mobile a augmenté les parts de voix des partis populistes anti-establishment. Chiffres tirés de la version provisoire du document de travail de septembre 2019 (section sur les élections dans 409 districts infranationaux de 30 pays européens, 2007-2018) : passer d'une couverture 3G nulle à une couverture complète entraîne une part de voix supérieure de 6,9 points de pourcentage pour les populistes de droite et de 5,9 points de pourcentage pour ceux de gauche, dont les parts de voix moyennes dans l'échantillon sont de 14,8 % et 6,0 %."
+        },
+        "es": {
+          "name": "Guriev, Melnikov & Zhuravskaya 3G internet",
+          "description": "Guriev S, Melnikov N, Zhuravskaya E (2021). 3G Internet and Confidence in Government. The Quarterly Journal of Economics 136(4), 2533-2613. En Europa, la expansión del internet móvil aumentó los porcentajes de voto de los partidos populistas antisistema. Cifras del borrador del documento de trabajo de septiembre de 2019 (sección sobre las elecciones en 409 distritos subnacionales de 30 países europeos, 2007-2018): pasar de una cobertura 3G nula a una completa da un porcentaje de voto 6,9 puntos porcentuales mayor para los populistas de derecha y 5,9 puntos porcentuales mayor para los de izquierda, cuyos porcentajes de voto medios en la muestra son del 14,8 % y del 6,0 %."
+        },
+        "zh": {
+          "name": "Guriev, Melnikov & Zhuravskaya 3G internet",
+          "description": "Guriev S, Melnikov N, Zhuravskaya E (2021). 3G Internet and Confidence in Government. The Quarterly Journal of Economics 136(4), 2533-2613. 在欧洲，移动互联网的扩展提高了反建制民粹主义政党的得票率。数据取自 2019 年 9 月的工作论文草稿（关于 2007-2018 年 30 个欧洲国家 409 个次国家级选区选举的章节）：3G 覆盖从零提高到全覆盖，使右翼民粹主义者的得票率提高 6.9 个百分点，左翼民粹主义者的得票率提高 5.9 个百分点，而样本中两者的平均得票率分别为 14.8% 和 6.0%。"
+        },
+        "ar": {
+          "name": "Guriev, Melnikov & Zhuravskaya 3G internet",
+          "description": "Guriev S, Melnikov N, Zhuravskaya E (2021). 3G Internet and Confidence in Government. The Quarterly Journal of Economics 136(4), 2533-2613. في أوروبا، رفع توسّع الإنترنت المحمول حصص أصوات الأحزاب الشعبوية المناهضة للمؤسسة الحاكمة. أرقام من مسودة ورقة العمل الصادرة في سبتمبر 2019 (القسم الخاص بالانتخابات في 409 دوائر دون وطنية في 30 بلدًا أوروبيًا، 2007-2018): يؤدي الانتقال من انعدام تغطية 3G إلى تغطيتها الكاملة إلى ارتفاع حصة أصوات الشعبويين اليمينيين بمقدار 6.9 نقطة مئوية وحصة أصوات الشعبويين اليساريين بمقدار 5.9 نقطة مئوية، علمًا بأن متوسط حصتيهما في العينة 14.8 % و6.0 %."
+        }
+      }
     },
     {
       "name": "Allcott, Braghieri, Eichmeyer & Gentzkow 2020",
@@ -907,7 +2809,33 @@
     {
       "name": "Nyhan et al. 2023",
       "description": "Nyhan B, Settle J, Thorson E, Wojcieszak M, Barberá P et al. (2023). Like-minded sources on Facebook are prevalent but not polarizing. Nature 620, 137-144. A field experiment among 23 377 Facebook users reduced the exposure to content from like-minded sources during the 2020 US presidential election by about one third; it had no measurable effects on eight preregistered attitudinal measures such as the affective polarization.",
-      "doi": "10.1038/s41586-023-06297-w"
+      "doi": "10.1038/s41586-023-06297-w",
+      "translations": {
+        "de": {
+          "name": "Nyhan et al. 2023",
+          "description": "Nyhan B, Settle J, Thorson E, Wojcieszak M, Barberá P et al. (2023). Like-minded sources on Facebook are prevalent but not polarizing. Nature 620, 137-144. Ein Feldexperiment mit 23 377 Facebook-Nutzern verringerte während der US-Präsidentschaftswahl 2020 den Kontakt mit Inhalten aus gleichgesinnten Quellen um etwa ein Drittel; es hatte keine messbaren Effekte auf acht vorregistrierte Einstellungsmaße wie die affektive Polarisierung."
+        },
+        "it": {
+          "name": "Nyhan et al. 2023",
+          "description": "Nyhan B, Settle J, Thorson E, Wojcieszak M, Barberá P et al. (2023). Like-minded sources on Facebook are prevalent but not polarizing. Nature 620, 137-144. Un esperimento sul campo con 23 377 utenti di Facebook ha ridotto di circa un terzo l'esposizione a contenuti di fonti affini durante le elezioni presidenziali statunitensi del 2020; non ha avuto effetti misurabili su otto misure di atteggiamento preregistrate come la polarizzazione affettiva."
+        },
+        "fr": {
+          "name": "Nyhan et al. 2023",
+          "description": "Nyhan B, Settle J, Thorson E, Wojcieszak M, Barberá P et al. (2023). Like-minded sources on Facebook are prevalent but not polarizing. Nature 620, 137-144. Une expérience de terrain auprès de 23 377 utilisateurs de Facebook a réduit d'environ un tiers l'exposition aux contenus de sources partageant les mêmes opinions pendant l'élection présidentielle américaine de 2020 ; elle n'a eu aucun effet mesurable sur huit mesures d'attitude préenregistrées comme la polarisation affective."
+        },
+        "es": {
+          "name": "Nyhan et al. 2023",
+          "description": "Nyhan B, Settle J, Thorson E, Wojcieszak M, Barberá P et al. (2023). Like-minded sources on Facebook are prevalent but not polarizing. Nature 620, 137-144. Un experimento de campo con 23 377 usuarios de Facebook redujo en aproximadamente un tercio la exposición a contenidos de fuentes afines durante las elecciones presidenciales de EE. UU. de 2020; no tuvo efectos medibles en ocho medidas actitudinales prerregistradas como la polarización afectiva."
+        },
+        "zh": {
+          "name": "Nyhan et al. 2023",
+          "description": "Nyhan B, Settle J, Thorson E, Wojcieszak M, Barberá P et al. (2023). Like-minded sources on Facebook are prevalent but not polarizing. Nature 620, 137-144. 一项针对 23,377 名 Facebook 用户的田野实验，在 2020 年美国总统选举期间将其接触同质信源内容的程度减少了约三分之一；该实验对情感极化等八项预先登记的态度指标没有可测量的影响。"
+        },
+        "ar": {
+          "name": "Nyhan et al. 2023",
+          "description": "Nyhan B, Settle J, Thorson E, Wojcieszak M, Barberá P et al. (2023). Like-minded sources on Facebook are prevalent but not polarizing. Nature 620, 137-144. خفّضت تجربة ميدانية شملت 23,377 مستخدمًا لفيسبوك التعرّضَ لمحتوى من مصادر متوافقة في الرأي بنحو الثلث خلال الانتخابات الرئاسية الأمريكية عام 2020؛ ولم يكن لها أي أثر قابل للقياس على ثمانية مقاييس للمواقف مسجّلة مسبقًا مثل الاستقطاب العاطفي."
+        }
+      }
     }
   ],
   "values": [

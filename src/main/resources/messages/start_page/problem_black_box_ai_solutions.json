@@ -102,13 +102,53 @@
       "name": "USD"
     },
     {
-      "name": "evaluations"
+      "name": "evaluations",
+      "translations": {
+        "de": {
+          "name": "Evaluierungen"
+        },
+        "it": {
+          "name": "test di valutazione"
+        },
+        "fr": {
+          "name": "tests d'évaluation"
+        },
+        "es": {
+          "name": "pruebas de evaluación"
+        },
+        "zh": {
+          "name": "评测"
+        },
+        "ar": {
+          "name": "اختبارات تقييمية"
+        }
+      }
     },
     {
       "name": "safety"
     },
     {
-      "name": "deployment"
+      "name": "deployment",
+      "translations": {
+        "de": {
+          "name": "Bereitstellung"
+        },
+        "it": {
+          "name": "implementazione"
+        },
+        "fr": {
+          "name": "déploiement"
+        },
+        "es": {
+          "name": "despliegue"
+        },
+        "zh": {
+          "name": "部署"
+        },
+        "ar": {
+          "name": "نشر"
+        }
+      }
     },
     {
       "name": "teaming"
@@ -117,25 +157,151 @@
       "name": "red"
     },
     {
-      "name": "rules"
+      "name": "rules",
+      "translations": {
+        "de": {
+          "name": "Regeln"
+        },
+        "it": {
+          "name": "regole"
+        },
+        "fr": {
+          "name": "règles"
+        },
+        "es": {
+          "name": "reglas"
+        },
+        "zh": {
+          "name": "规则"
+        },
+        "ar": {
+          "name": "قواعد"
+        }
+      }
     },
     {
-      "name": "liability"
+      "name": "liability",
+      "translations": {
+        "de": {
+          "name": "Verbindlichkeit",
+          "description": "eine gegenwärtige Verpflichtung eines Unternehmens, einen wirtschaftlichen Nutzen zu übertragen, ausgewiesen in der Bilanz"
+        },
+        "it": {
+          "name": "passività",
+          "description": "un'obbligazione attuale di un'entità a trasferire un beneficio economico, esposta nello stato patrimoniale"
+        },
+        "fr": {
+          "name": "passif",
+          "description": "une obligation actuelle d'une entité de transférer un avantage économique, présentée au bilan"
+        },
+        "es": {
+          "name": "pasivo",
+          "description": "una obligación presente de una entidad de transferir un beneficio económico, presentada en el balance"
+        },
+        "zh": {
+          "name": "负债",
+          "description": "主体转移经济利益的现时义务，列示于资产负债表中"
+        },
+        "ar": {
+          "name": "التزام",
+          "description": "التزام حالي على كيان بتحويل منفعة اقتصادية، يُعرض في الميزانية العمومية"
+        }
+      }
     },
     {
-      "name": "reporting"
+      "name": "reporting",
+      "translations": {
+        "de": {
+          "name": "Berichterstattung"
+        },
+        "it": {
+          "name": "rendicontazione"
+        },
+        "fr": {
+          "name": "communication d'informations"
+        },
+        "es": {
+          "name": "presentación de informes"
+        },
+        "zh": {
+          "name": "信息报告"
+        },
+        "ar": {
+          "name": "إبلاغ"
+        }
+      }
     },
     {
       "name": "incident"
     },
     {
-      "name": "governance"
+      "name": "governance",
+      "translations": {
+        "de": {
+          "name": "Governance"
+        },
+        "it": {
+          "name": "governance"
+        },
+        "fr": {
+          "name": "gouvernance"
+        },
+        "es": {
+          "name": "gobernanza"
+        },
+        "zh": {
+          "name": "治理"
+        },
+        "ar": {
+          "name": "حوكمة"
+        }
+      }
     },
     {
-      "name": "compute"
+      "name": "compute",
+      "translations": {
+        "de": {
+          "name": "Rechenleistung"
+        },
+        "it": {
+          "name": "potenza di calcolo"
+        },
+        "fr": {
+          "name": "puissance de calcul"
+        },
+        "es": {
+          "name": "potencia de cálculo"
+        },
+        "zh": {
+          "name": "算力"
+        },
+        "ar": {
+          "name": "قدرة حاسوبية"
+        }
+      }
     },
     {
-      "name": "controls"
+      "name": "controls",
+      "translations": {
+        "de": {
+          "name": "Kontrollen"
+        },
+        "it": {
+          "name": "controlli"
+        },
+        "fr": {
+          "name": "contrôles"
+        },
+        "es": {
+          "name": "controles"
+        },
+        "zh": {
+          "name": "管控措施"
+        },
+        "ar": {
+          "name": "ضوابط"
+        }
+      }
     },
     {
       "name": "export"
@@ -144,37 +310,217 @@
       "name": "access"
     },
     {
-      "name": "model"
+      "name": "model",
+      "translations": {
+        "de": {
+          "name": "Modell"
+        },
+        "it": {
+          "name": "modello"
+        },
+        "fr": {
+          "name": "modèle"
+        },
+        "es": {
+          "name": "modelo"
+        },
+        "zh": {
+          "name": "模型"
+        },
+        "ar": {
+          "name": "نموذج"
+        }
+      }
     },
     {
-      "name": "staged"
+      "name": "staged",
+      "translations": {
+        "de": {
+          "name": "gestaffelt"
+        },
+        "it": {
+          "name": "graduale"
+        },
+        "fr": {
+          "name": "échelonné"
+        },
+        "es": {
+          "name": "escalonado"
+        },
+        "zh": {
+          "name": "分阶段"
+        },
+        "ar": {
+          "name": "مرحلي"
+        }
+      }
     },
     {
-      "name": "oversight"
+      "name": "oversight",
+      "translations": {
+        "de": {
+          "name": "Aufsicht"
+        },
+        "it": {
+          "name": "sorveglianza"
+        },
+        "fr": {
+          "name": "supervision"
+        },
+        "es": {
+          "name": "supervisión"
+        },
+        "zh": {
+          "name": "监督"
+        },
+        "ar": {
+          "name": "إشراف"
+        }
+      }
     },
     {
       "name": "human"
     },
     {
-      "name": "trails"
+      "name": "trails",
+      "translations": {
+        "de": {
+          "name": "Pfade"
+        },
+        "it": {
+          "name": "tracce"
+        },
+        "fr": {
+          "name": "pistes"
+        },
+        "es": {
+          "name": "rastros"
+        },
+        "zh": {
+          "name": "轨迹"
+        },
+        "ar": {
+          "name": "مسارات"
+        }
+      }
     },
     {
-      "name": "audit"
+      "name": "audit",
+      "translations": {
+        "de": {
+          "name": "Audit"
+        },
+        "it": {
+          "name": "audit"
+        },
+        "fr": {
+          "name": "audit"
+        },
+        "es": {
+          "name": "auditoría"
+        },
+        "zh": {
+          "name": "审计"
+        },
+        "ar": {
+          "name": "تدقيق (مراجعة)"
+        }
+      }
     },
     {
-      "name": "interpretability"
+      "name": "interpretability",
+      "translations": {
+        "de": {
+          "name": "Interpretierbarkeit"
+        },
+        "it": {
+          "name": "interpretabilità"
+        },
+        "fr": {
+          "name": "interprétabilité"
+        },
+        "es": {
+          "name": "interpretabilidad"
+        },
+        "zh": {
+          "name": "可解释性"
+        },
+        "ar": {
+          "name": "قابلية التفسير"
+        }
+      }
     },
     {
-      "name": "mechanistic"
+      "name": "mechanistic",
+      "translations": {
+        "de": {
+          "name": "mechanistisch"
+        },
+        "it": {
+          "name": "meccanicistico"
+        },
+        "fr": {
+          "name": "mécaniste"
+        },
+        "es": {
+          "name": "mecanicista"
+        },
+        "zh": {
+          "name": "机制性"
+        },
+        "ar": {
+          "name": "ميكانيكي"
+        }
+      }
     },
     {
       "name": "research"
     },
     {
-      "name": "alignment"
+      "name": "alignment",
+      "translations": {
+        "de": {
+          "name": "Alignment"
+        },
+        "it": {
+          "name": "allineamento"
+        },
+        "fr": {
+          "name": "alignement"
+        },
+        "es": {
+          "name": "alineación"
+        },
+        "zh": {
+          "name": "对齐"
+        },
+        "ar": {
+          "name": "مواءمة"
+        }
+      }
     },
     {
-      "name": "systems"
+      "name": "systems",
+      "translations": {
+        "de": {
+          "name": "Systeme"
+        },
+        "it": {
+          "name": "sistemi"
+        },
+        "fr": {
+          "name": "systèmes"
+        },
+        "es": {
+          "name": "sistemas"
+        },
+        "zh": {
+          "name": "各类系统"
+        },
+        "ar": {
+          "name": "أنظمة"
+        }
+      }
     },
     {
       "name": "expert"
@@ -183,13 +529,59 @@
       "name": "transparent"
     },
     {
-      "name": "reasoning"
+      "name": "reasoning",
+      "translations": {
+        "de": {
+          "name": "Schlussfolgern",
+          "description": "die Fähigkeit, Dinge bewusst zu verstehen, Logik anzuwenden und Praktiken, Institutionen und Überzeugungen auf der Grundlage neuer oder bestehender Informationen anzupassen oder zu begründen"
+        },
+        "it": {
+          "name": "ragionamento",
+          "description": "la capacità di dare consapevolmente un senso alle cose, di applicare la logica e di adattare o giustificare pratiche, istituzioni e convinzioni sulla base di informazioni nuove o esistenti"
+        },
+        "fr": {
+          "name": "raisonnement",
+          "description": "la capacité de donner consciemment un sens aux choses, d'appliquer la logique et d'adapter ou de justifier des pratiques, des institutions et des croyances sur la base d'informations nouvelles ou existantes"
+        },
+        "es": {
+          "name": "razonamiento",
+          "description": "la capacidad de dar sentido conscientemente a las cosas, aplicar la lógica y adaptar o justificar prácticas, instituciones y creencias a partir de información nueva o existente"
+        },
+        "zh": {
+          "name": "推理",
+          "description": "有意识地理解事物、运用逻辑，并根据新的或已有的信息调整或论证做法、制度和信念的能力"
+        },
+        "ar": {
+          "name": "استدلال",
+          "description": "القدرة على فهم الأشياء بوعي وتطبيق المنطق وتكييف الممارسات والمؤسسات والمعتقدات أو تبريرها بناءً على معلومات جديدة أو قائمة"
+        }
+      }
     },
     {
       "name": "traceable"
     },
     {
-      "name": "citation"
+      "name": "citation",
+      "translations": {
+        "de": {
+          "name": "Zitierung"
+        },
+        "it": {
+          "name": "citazione"
+        },
+        "fr": {
+          "name": "citation"
+        },
+        "es": {
+          "name": "cita"
+        },
+        "zh": {
+          "name": "引文"
+        },
+        "ar": {
+          "name": "استشهاد"
+        }
+      }
     },
     {
       "name": "source"
@@ -198,23 +590,129 @@
       "name": "provenance"
     },
     {
-      "name": "content"
+      "name": "content",
+      "translations": {
+        "de": {
+          "name": "Inhalt"
+        },
+        "it": {
+          "name": "contenuto"
+        },
+        "fr": {
+          "name": "contenu"
+        },
+        "es": {
+          "name": "contenido"
+        },
+        "zh": {
+          "name": "内容"
+        },
+        "ar": {
+          "name": "محتوى"
+        }
+      }
     },
     {
       "name": "watermarking",
-      "description": "a hidden mark in generated text, images and audio that shows they come from a model"
+      "description": "a hidden mark in generated text, images and audio that shows they come from a model",
+      "translations": {
+        "de": {
+          "name": "Wasserzeichen",
+          "description": "eine verborgene Markierung in generierten Texten, Bildern und Audiodaten, die zeigt, dass sie von einem Modell stammen"
+        },
+        "it": {
+          "name": "filigrana digitale",
+          "description": "un marchio nascosto in testi, immagini e audio generati che mostra che provengono da un modello"
+        },
+        "fr": {
+          "name": "tatouage numérique",
+          "description": "une marque cachée dans des textes, des images et des sons générés qui montre qu'ils proviennent d'un modèle"
+        },
+        "es": {
+          "name": "marca de agua digital",
+          "description": "una marca oculta en textos, imágenes y audio generados que muestra que proceden de un modelo"
+        },
+        "zh": {
+          "name": "数字水印",
+          "description": "生成的文本、图像和音频中的隐藏标记，表明它们来自某个模型"
+        },
+        "ar": {
+          "name": "علامة مائية رقمية",
+          "description": "علامة مخفية في النصوص والصور والمقاطع الصوتية المولَّدة تُظهر أنها صادرة عن نموذج"
+        }
+      }
     },
     {
-      "name": "audits"
+      "name": "audits",
+      "translations": {
+        "de": {
+          "name": "Audits"
+        },
+        "it": {
+          "name": "verifiche ispettive"
+        },
+        "fr": {
+          "name": "audits"
+        },
+        "es": {
+          "name": "auditorías"
+        },
+        "zh": {
+          "name": "各项审计"
+        },
+        "ar": {
+          "name": "عمليات تدقيق"
+        }
+      }
     },
     {
       "name": "independent"
     },
     {
-      "name": "certification"
+      "name": "certification",
+      "translations": {
+        "de": {
+          "name": "Zertifizierung"
+        },
+        "it": {
+          "name": "certificazione"
+        },
+        "fr": {
+          "name": "certification"
+        },
+        "es": {
+          "name": "certificación"
+        },
+        "zh": {
+          "name": "认证"
+        },
+        "ar": {
+          "name": "منح الشهادات"
+        }
+      }
     },
     {
-      "name": "party"
+      "name": "party",
+      "translations": {
+        "de": {
+          "name": "Partei"
+        },
+        "it": {
+          "name": "parte (diritto)"
+        },
+        "fr": {
+          "name": "partie (droit)"
+        },
+        "es": {
+          "name": "parte (derecho)"
+        },
+        "zh": {
+          "name": "当事方"
+        },
+        "ar": {
+          "name": "طرف"
+        }
+      }
     },
     {
       "name": "third"
@@ -230,13 +728,73 @@
       "name": "risk"
     },
     {
-      "name": "protection"
+      "name": "protection",
+      "translations": {
+        "de": {
+          "name": "Schutz"
+        },
+        "it": {
+          "name": "protezione"
+        },
+        "fr": {
+          "name": "protection"
+        },
+        "es": {
+          "name": "protección"
+        },
+        "zh": {
+          "name": "保护"
+        },
+        "ar": {
+          "name": "حماية"
+        }
+      }
     },
     {
-      "name": "whistleblower"
+      "name": "whistleblower",
+      "translations": {
+        "de": {
+          "name": "Hinweisgeber"
+        },
+        "it": {
+          "name": "whistleblower"
+        },
+        "fr": {
+          "name": "lanceur d'alerte"
+        },
+        "es": {
+          "name": "denunciante"
+        },
+        "zh": {
+          "name": "举报人"
+        },
+        "ar": {
+          "name": "مبلّغ عن المخالفات"
+        }
+      }
     },
     {
-      "name": "documentation"
+      "name": "documentation",
+      "translations": {
+        "de": {
+          "name": "Dokumentation"
+        },
+        "it": {
+          "name": "documentazione"
+        },
+        "fr": {
+          "name": "documentation"
+        },
+        "es": {
+          "name": "documentación"
+        },
+        "zh": {
+          "name": "文档"
+        },
+        "ar": {
+          "name": "توثيق"
+        }
+      }
     },
     {
       "name": "open"
@@ -245,19 +803,119 @@
       "name": "data"
     },
     {
-      "name": "licensing"
+      "name": "licensing",
+      "translations": {
+        "de": {
+          "name": "Lizenzierung"
+        },
+        "it": {
+          "name": "concessione di licenze"
+        },
+        "fr": {
+          "name": "octroi de licences"
+        },
+        "es": {
+          "name": "concesión de licencias"
+        },
+        "zh": {
+          "name": "许可"
+        },
+        "ar": {
+          "name": "منح التراخيص"
+        }
+      }
     },
     {
-      "name": "copyright"
+      "name": "copyright",
+      "translations": {
+        "de": {
+          "name": "Urheberrecht"
+        },
+        "it": {
+          "name": "diritto d'autore"
+        },
+        "fr": {
+          "name": "droit d'auteur"
+        },
+        "es": {
+          "name": "derechos de autor"
+        },
+        "zh": {
+          "name": "版权"
+        },
+        "ar": {
+          "name": "حق المؤلف"
+        }
+      }
     },
     {
-      "name": "design"
+      "name": "design",
+      "translations": {
+        "de": {
+          "name": "Gestaltung"
+        },
+        "it": {
+          "name": "progettazione"
+        },
+        "fr": {
+          "name": "conception"
+        },
+        "es": {
+          "name": "diseño"
+        },
+        "zh": {
+          "name": "设计"
+        },
+        "ar": {
+          "name": "تصميم"
+        }
+      }
     },
     {
-      "name": "privacy"
+      "name": "privacy",
+      "translations": {
+        "de": {
+          "name": "Privatsphäre"
+        },
+        "it": {
+          "name": "riservatezza"
+        },
+        "fr": {
+          "name": "vie privée"
+        },
+        "es": {
+          "name": "privacidad"
+        },
+        "zh": {
+          "name": "隐私"
+        },
+        "ar": {
+          "name": "خصوصية"
+        }
+      }
     },
     {
-      "name": "testing"
+      "name": "testing",
+      "translations": {
+        "de": {
+          "name": "Testen"
+        },
+        "it": {
+          "name": "testing"
+        },
+        "fr": {
+          "name": "tests"
+        },
+        "es": {
+          "name": "pruebas"
+        },
+        "zh": {
+          "name": "测试"
+        },
+        "ar": {
+          "name": "اختبار"
+        }
+      }
     },
     {
       "name": "bias"
@@ -272,13 +930,53 @@
       "name": "energy"
     },
     {
-      "name": "antitrust"
+      "name": "antitrust",
+      "translations": {
+        "de": {
+          "name": "Kartellrecht"
+        },
+        "it": {
+          "name": "antitrust"
+        },
+        "fr": {
+          "name": "antitrust"
+        },
+        "es": {
+          "name": "antimonopolio"
+        },
+        "zh": {
+          "name": "反垄断"
+        },
+        "ar": {
+          "name": "مكافحة الاحتكار"
+        }
+      }
     },
     {
       "name": "infrastructure"
     },
     {
-      "name": "models"
+      "name": "models",
+      "translations": {
+        "de": {
+          "name": "Modelle"
+        },
+        "it": {
+          "name": "modelli"
+        },
+        "fr": {
+          "name": "modèles"
+        },
+        "es": {
+          "name": "modelos"
+        },
+        "zh": {
+          "name": "各类模型"
+        },
+        "ar": {
+          "name": "نماذج"
+        }
+      }
     },
     {
       "name": "literacy"
@@ -290,22 +988,122 @@
       "name": "transition"
     },
     {
-      "name": "labor"
+      "name": "labor",
+      "translations": {
+        "de": {
+          "name": "Arbeitskräfte"
+        },
+        "it": {
+          "name": "forza lavoro"
+        },
+        "fr": {
+          "name": "force de travail"
+        },
+        "es": {
+          "name": "fuerza laboral"
+        },
+        "zh": {
+          "name": "劳工"
+        },
+        "ar": {
+          "name": "قوى عاملة"
+        }
+      }
     },
     {
-      "name": "treaties"
+      "name": "treaties",
+      "translations": {
+        "de": {
+          "name": "Verträge"
+        },
+        "it": {
+          "name": "trattati"
+        },
+        "fr": {
+          "name": "traités"
+        },
+        "es": {
+          "name": "tratados"
+        },
+        "zh": {
+          "name": "条约"
+        },
+        "ar": {
+          "name": "معاهدات"
+        }
+      }
     },
     {
       "name": "international"
     },
     {
-      "name": "commitments"
+      "name": "commitments",
+      "translations": {
+        "de": {
+          "name": "Zusagen"
+        },
+        "it": {
+          "name": "impegni"
+        },
+        "fr": {
+          "name": "engagements"
+        },
+        "es": {
+          "name": "compromisos"
+        },
+        "zh": {
+          "name": "承诺"
+        },
+        "ar": {
+          "name": "التزامات"
+        }
+      }
     },
     {
-      "name": "voluntary"
+      "name": "voluntary",
+      "translations": {
+        "de": {
+          "name": "freiwillig"
+        },
+        "it": {
+          "name": "volontario"
+        },
+        "fr": {
+          "name": "volontaire"
+        },
+        "es": {
+          "name": "voluntario"
+        },
+        "zh": {
+          "name": "自愿"
+        },
+        "ar": {
+          "name": "طوعي"
+        }
+      }
     },
     {
-      "name": "detectors"
+      "name": "detectors",
+      "translations": {
+        "de": {
+          "name": "Detektoren"
+        },
+        "it": {
+          "name": "rilevatori"
+        },
+        "fr": {
+          "name": "détecteurs"
+        },
+        "es": {
+          "name": "detectores"
+        },
+        "zh": {
+          "name": "检测器"
+        },
+        "ar": {
+          "name": "كاشفات"
+        }
+      }
     },
     {
       "name": "table"
@@ -419,13 +1217,59 @@
       "from": "solution",
       "verb": "of",
       "to": "black-box AI",
-      "description": "a measure that reduces the loss of decisions based on black-box AI, ranked here by its share of the avoided loss"
+      "description": "a measure that reduces the loss of decisions based on black-box AI, ranked here by its share of the avoided loss",
+      "translations": {
+        "de": {
+          "name": "Lösung gegen Blackbox-KI",
+          "description": "eine Maßnahme, die den Verlust durch Entscheidungen auf der Grundlage von Blackbox-KI verringert, hier nach ihrem Anteil am vermiedenen Verlust eingestuft"
+        },
+        "it": {
+          "name": "soluzione all'IA a scatola nera",
+          "description": "una misura che riduce la perdita delle decisioni basate sull'IA a scatola nera, classificata qui in base alla sua quota della perdita evitata"
+        },
+        "fr": {
+          "name": "solution à l'IA boîte noire",
+          "description": "une mesure qui réduit la perte des décisions fondées sur l'IA boîte noire, classée ici selon sa part de la perte évitée"
+        },
+        "es": {
+          "name": "solución a la IA de caja negra",
+          "description": "una medida que reduce la pérdida de las decisiones basadas en la IA de caja negra, clasificada aquí según su parte de la pérdida evitada"
+        },
+        "zh": {
+          "name": "黑箱人工智能解决方案",
+          "description": "一种减少基于黑箱人工智能的决策所造成损失的措施，此处按其在所避免损失中的份额排名"
+        },
+        "ar": {
+          "name": "حل الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "إجراء يقلل خسارة القرارات القائمة على الذكاء الاصطناعي ذي الصندوق الأسود، ومرتَّب هنا حسب حصته من الخسارة المتجنَّبة"
+        }
+      }
     },
     {
       "from": "black-box AI solution",
       "verb": "is part of",
       "to": "public AI",
-      "description": "the black-box AI solutions are the parts of the solution that the start page ranking shows for the black-box AI problem"
+      "description": "the black-box AI solutions are the parts of the solution that the start page ranking shows for the black-box AI problem",
+      "translations": {
+        "de": {
+          "description": "die Lösungen gegen Blackbox-KI sind die Teile der Lösung, die die Rangliste der Startseite für das Problem der Blackbox-KI zeigt"
+        },
+        "it": {
+          "description": "le soluzioni all'IA a scatola nera sono le parti della soluzione che la classifica della pagina iniziale mostra per il problema dell'IA a scatola nera"
+        },
+        "fr": {
+          "description": "les solutions à l'IA boîte noire sont les parties de la solution que le classement de la page d'accueil affiche pour le problème de l'IA boîte noire"
+        },
+        "es": {
+          "description": "las soluciones a la IA de caja negra son las partes de la solución que la clasificación de la página de inicio muestra para el problema de la IA de caja negra"
+        },
+        "zh": {
+          "description": "黑箱人工智能解决方案是首页排名针对黑箱人工智能问题所显示的该解决方案的各个组成部分"
+        },
+        "ar": {
+          "description": "حلول الذكاء الاصطناعي ذي الصندوق الأسود هي أجزاء الحل التي يعرضها ترتيب الصفحة الرئيسية لمشكلة الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "reduction potential",
@@ -443,21 +1287,93 @@
       "name": "safety evaluations",
       "from": "evaluations",
       "verb": "of",
-      "to": "safety"
+      "to": "safety",
+      "translations": {
+        "de": {
+          "name": "Sicherheitsevaluierungen"
+        },
+        "it": {
+          "name": "valutazioni di sicurezza"
+        },
+        "fr": {
+          "name": "évaluations de sécurité"
+        },
+        "es": {
+          "name": "evaluaciones de seguridad"
+        },
+        "zh": {
+          "name": "安全评测"
+        },
+        "ar": {
+          "name": "تقييمات السلامة"
+        }
+      }
     },
     {
       "name": "safety evaluations before deployment",
       "from": "safety evaluations",
       "verb": "of",
       "to": "deployment",
-      "description": "tests of a model for dangerous capabilities and failure modes before it is released"
+      "description": "tests of a model for dangerous capabilities and failure modes before it is released",
+      "translations": {
+        "de": {
+          "name": "Sicherheitsevaluierungen vor der Bereitstellung",
+          "description": "Tests eines Modells auf gefährliche Fähigkeiten und Fehlermodi, bevor es veröffentlicht wird"
+        },
+        "it": {
+          "name": "valutazioni di sicurezza prima dell'implementazione",
+          "description": "test di un modello per individuare capacità pericolose e modalità di guasto prima che venga rilasciato"
+        },
+        "fr": {
+          "name": "évaluations de sécurité avant le déploiement",
+          "description": "tests d'un modèle visant à détecter des capacités dangereuses et des modes de défaillance avant sa mise à disposition"
+        },
+        "es": {
+          "name": "evaluaciones de seguridad antes del despliegue",
+          "description": "pruebas de un modelo en busca de capacidades peligrosas y modos de fallo antes de que se publique"
+        },
+        "zh": {
+          "name": "部署前安全评测",
+          "description": "在模型发布之前，对其危险能力和失效模式进行的测试"
+        },
+        "ar": {
+          "name": "تقييمات السلامة قبل النشر",
+          "description": "اختبارات لنموذج بحثاً عن القدرات الخطرة وأنماط الإخفاق قبل إطلاقه"
+        }
+      }
     },
     {
       "name": "safety evaluations before deployment (black-box AI solution)",
       "from": "safety evaluations before deployment",
       "verb": "is a",
       "to": "black-box AI solution",
-      "description": "'safety evaluations before deployment' is one of the compared black-box AI solutions."
+      "description": "'safety evaluations before deployment' is one of the compared black-box AI solutions.",
+      "translations": {
+        "de": {
+          "name": "Sicherheitsevaluierungen vor der Bereitstellung (Lösung gegen Blackbox-KI)",
+          "description": "„Sicherheitsevaluierungen vor der Bereitstellung“ ist eine der verglichenen Lösungen gegen Blackbox-KI."
+        },
+        "it": {
+          "name": "valutazioni di sicurezza prima dell'implementazione (soluzione all'IA a scatola nera)",
+          "description": "«valutazioni di sicurezza prima dell'implementazione» è una delle soluzioni all'IA a scatola nera confrontate."
+        },
+        "fr": {
+          "name": "évaluations de sécurité avant le déploiement (solution à l'IA boîte noire)",
+          "description": "« évaluations de sécurité avant le déploiement » est l'une des solutions à l'IA boîte noire comparées."
+        },
+        "es": {
+          "name": "evaluaciones de seguridad antes del despliegue (solución a la IA de caja negra)",
+          "description": "«evaluaciones de seguridad antes del despliegue» es una de las soluciones a la IA de caja negra comparadas."
+        },
+        "zh": {
+          "name": "部署前安全评测（黑箱人工智能解决方案）",
+          "description": "“部署前安全评测”是所比较的黑箱人工智能解决方案之一。"
+        },
+        "ar": {
+          "name": "تقييمات السلامة قبل النشر (حل الذكاء الاصطناعي ذي الصندوق الأسود)",
+          "description": "«تقييمات السلامة قبل النشر» هو أحد حلول الذكاء الاصطناعي ذي الصندوق الأسود المقارنة."
+        }
+      }
     },
     {
       "name": "red teaming",
@@ -470,372 +1386,1740 @@
       "from": "red teaming",
       "verb": "is a",
       "to": "black-box AI solution",
-      "description": "'red teaming' is one of the compared black-box AI solutions."
+      "description": "'red teaming' is one of the compared black-box AI solutions.",
+      "translations": {
+        "de": {
+          "name": "Red Teaming (Lösung gegen Blackbox-KI)",
+          "description": "„Red Teaming“ ist eine der verglichenen Lösungen gegen Blackbox-KI."
+        },
+        "it": {
+          "name": "red teaming (soluzione all'IA a scatola nera)",
+          "description": "«red teaming» è una delle soluzioni all'IA a scatola nera confrontate."
+        },
+        "fr": {
+          "name": "red teaming (solution à l'IA boîte noire)",
+          "description": "« red teaming » est l'une des solutions à l'IA boîte noire comparées."
+        },
+        "es": {
+          "name": "red teaming (solución a la IA de caja negra)",
+          "description": "«red teaming» es una de las soluciones a la IA de caja negra comparadas."
+        },
+        "zh": {
+          "name": "红队演练（黑箱人工智能解决方案）",
+          "description": "“红队演练”是所比较的黑箱人工智能解决方案之一。"
+        },
+        "ar": {
+          "name": "اختبار الفريق الأحمر (حل الذكاء الاصطناعي ذي الصندوق الأسود)",
+          "description": "«اختبار الفريق الأحمر» هو أحد حلول الذكاء الاصطناعي ذي الصندوق الأسود المقارنة."
+        }
+      }
     },
     {
       "name": "liability rules",
       "from": "rules",
       "verb": "of",
       "to": "liability",
-      "description": "the provider is liable for the damage a wrong answer causes"
+      "description": "the provider is liable for the damage a wrong answer causes",
+      "translations": {
+        "de": {
+          "name": "Haftungsregeln",
+          "description": "der Anbieter haftet für den Schaden, den eine falsche Antwort verursacht"
+        },
+        "it": {
+          "name": "norme sulla responsabilità",
+          "description": "il fornitore è responsabile del danno causato da una risposta errata"
+        },
+        "fr": {
+          "name": "règles de responsabilité",
+          "description": "le fournisseur est responsable du dommage causé par une réponse erronée"
+        },
+        "es": {
+          "name": "normas de responsabilidad",
+          "description": "el proveedor es responsable del daño que causa una respuesta errónea"
+        },
+        "zh": {
+          "name": "责任规则",
+          "description": "提供者对错误回答造成的损害承担责任"
+        },
+        "ar": {
+          "name": "قواعد المسؤولية",
+          "description": "يتحمل المزوِّد المسؤولية عن الضرر الذي تسببه إجابة خاطئة"
+        }
+      }
     },
     {
       "name": "liability rules (black-box AI solution)",
       "from": "liability rules",
       "verb": "is a",
       "to": "black-box AI solution",
-      "description": "'liability rules' is one of the compared black-box AI solutions."
+      "description": "'liability rules' is one of the compared black-box AI solutions.",
+      "translations": {
+        "de": {
+          "name": "Haftungsregeln (Lösung gegen Blackbox-KI)",
+          "description": "„Haftungsregeln“ ist eine der verglichenen Lösungen gegen Blackbox-KI."
+        },
+        "it": {
+          "name": "norme sulla responsabilità (soluzione all'IA a scatola nera)",
+          "description": "«norme sulla responsabilità» è una delle soluzioni all'IA a scatola nera confrontate."
+        },
+        "fr": {
+          "name": "règles de responsabilité (solution à l'IA boîte noire)",
+          "description": "« règles de responsabilité » est l'une des solutions à l'IA boîte noire comparées."
+        },
+        "es": {
+          "name": "normas de responsabilidad (solución a la IA de caja negra)",
+          "description": "«normas de responsabilidad» es una de las soluciones a la IA de caja negra comparadas."
+        },
+        "zh": {
+          "name": "责任规则（黑箱人工智能解决方案）",
+          "description": "“责任规则”是所比较的黑箱人工智能解决方案之一。"
+        },
+        "ar": {
+          "name": "قواعد المسؤولية (حل الذكاء الاصطناعي ذي الصندوق الأسود)",
+          "description": "«قواعد المسؤولية» هو أحد حلول الذكاء الاصطناعي ذي الصندوق الأسود المقارنة."
+        }
+      }
     },
     {
       "name": "incident reporting",
       "from": "reporting",
       "verb": "of",
       "to": "incident",
-      "description": "a public register of the failures of deployed AI systems"
+      "description": "a public register of the failures of deployed AI systems",
+      "translations": {
+        "de": {
+          "name": "Meldung von Vorfällen",
+          "description": "ein öffentliches Register der Fehlfunktionen eingesetzter KI-Systeme"
+        },
+        "it": {
+          "name": "segnalazione degli incidenti",
+          "description": "un registro pubblico dei malfunzionamenti dei sistemi di IA in uso"
+        },
+        "fr": {
+          "name": "signalement des incidents",
+          "description": "un registre public des défaillances des systèmes d'IA déployés"
+        },
+        "es": {
+          "name": "notificación de incidentes",
+          "description": "un registro público de los fallos de los sistemas de IA desplegados"
+        },
+        "zh": {
+          "name": "事件报告",
+          "description": "已部署人工智能系统故障的公共登记册"
+        },
+        "ar": {
+          "name": "إبلاغ عن الحوادث",
+          "description": "سجل عام لإخفاقات أنظمة الذكاء الاصطناعي المُشغَّلة"
+        }
+      }
     },
     {
       "name": "incident reporting (black-box AI solution)",
       "from": "incident reporting",
       "verb": "is a",
       "to": "black-box AI solution",
-      "description": "'incident reporting' is one of the compared black-box AI solutions."
+      "description": "'incident reporting' is one of the compared black-box AI solutions.",
+      "translations": {
+        "de": {
+          "name": "Meldung von Vorfällen (Lösung gegen Blackbox-KI)",
+          "description": "„Meldung von Vorfällen“ ist eine der verglichenen Lösungen gegen Blackbox-KI."
+        },
+        "it": {
+          "name": "segnalazione degli incidenti (soluzione all'IA a scatola nera)",
+          "description": "«segnalazione degli incidenti» è una delle soluzioni all'IA a scatola nera confrontate."
+        },
+        "fr": {
+          "name": "signalement des incidents (solution à l'IA boîte noire)",
+          "description": "« signalement des incidents » est l'une des solutions à l'IA boîte noire comparées."
+        },
+        "es": {
+          "name": "notificación de incidentes (solución a la IA de caja negra)",
+          "description": "«notificación de incidentes» es una de las soluciones a la IA de caja negra comparadas."
+        },
+        "zh": {
+          "name": "事件报告（黑箱人工智能解决方案）",
+          "description": "“事件报告”是所比较的黑箱人工智能解决方案之一。"
+        },
+        "ar": {
+          "name": "إبلاغ عن الحوادث (حل الذكاء الاصطناعي ذي الصندوق الأسود)",
+          "description": "«إبلاغ عن الحوادث» هو أحد حلول الذكاء الاصطناعي ذي الصندوق الأسود المقارنة."
+        }
+      }
     },
     {
       "name": "compute governance",
       "from": "governance",
       "verb": "of",
       "to": "compute",
-      "description": "rules on who may train the largest models on how much computing power"
+      "description": "rules on who may train the largest models on how much computing power",
+      "translations": {
+        "de": {
+          "name": "Governance der Rechenleistung",
+          "description": "Regeln dazu, wer die größten Modelle mit wie viel Rechenleistung trainieren darf"
+        },
+        "it": {
+          "name": "governance della potenza di calcolo",
+          "description": "regole su chi può addestrare i modelli più grandi e con quanta potenza di calcolo"
+        },
+        "fr": {
+          "name": "gouvernance de la puissance de calcul",
+          "description": "règles sur qui peut entraîner les plus grands modèles et avec quelle puissance de calcul"
+        },
+        "es": {
+          "name": "gobernanza de la potencia de cálculo",
+          "description": "normas sobre quién puede entrenar los modelos más grandes y con cuánta potencia de cálculo"
+        },
+        "zh": {
+          "name": "算力治理",
+          "description": "关于谁可以用多少算力训练最大模型的规则"
+        },
+        "ar": {
+          "name": "حوكمة القدرة الحاسوبية",
+          "description": "قواعد تحدد من يجوز له تدريب أكبر النماذج وبأي قدر من القدرة الحاسوبية"
+        }
+      }
     },
     {
       "name": "compute governance (black-box AI solution)",
       "from": "compute governance",
       "verb": "is a",
       "to": "black-box AI solution",
-      "description": "'compute governance' is one of the compared black-box AI solutions."
+      "description": "'compute governance' is one of the compared black-box AI solutions.",
+      "translations": {
+        "de": {
+          "name": "Governance der Rechenleistung (Lösung gegen Blackbox-KI)",
+          "description": "„Governance der Rechenleistung“ ist eine der verglichenen Lösungen gegen Blackbox-KI."
+        },
+        "it": {
+          "name": "governance della potenza di calcolo (soluzione all'IA a scatola nera)",
+          "description": "«governance della potenza di calcolo» è una delle soluzioni all'IA a scatola nera confrontate."
+        },
+        "fr": {
+          "name": "gouvernance de la puissance de calcul (solution à l'IA boîte noire)",
+          "description": "« gouvernance de la puissance de calcul » est l'une des solutions à l'IA boîte noire comparées."
+        },
+        "es": {
+          "name": "gobernanza de la potencia de cálculo (solución a la IA de caja negra)",
+          "description": "«gobernanza de la potencia de cálculo» es una de las soluciones a la IA de caja negra comparadas."
+        },
+        "zh": {
+          "name": "算力治理（黑箱人工智能解决方案）",
+          "description": "“算力治理”是所比较的黑箱人工智能解决方案之一。"
+        },
+        "ar": {
+          "name": "حوكمة القدرة الحاسوبية (حل الذكاء الاصطناعي ذي الصندوق الأسود)",
+          "description": "«حوكمة القدرة الحاسوبية» هو أحد حلول الذكاء الاصطناعي ذي الصندوق الأسود المقارنة."
+        }
+      }
     },
     {
       "name": "export controls",
       "from": "controls",
       "verb": "of",
       "to": "export",
-      "description": "limits on the export of advanced chips and models"
+      "description": "limits on the export of advanced chips and models",
+      "translations": {
+        "de": {
+          "name": "Exportkontrollen",
+          "description": "Beschränkungen des Exports fortschrittlicher Chips und Modelle"
+        },
+        "it": {
+          "name": "controlli sulle esportazioni",
+          "description": "limiti all'esportazione di chip e modelli avanzati"
+        },
+        "fr": {
+          "name": "contrôles des exportations",
+          "description": "limites à l'exportation de puces et de modèles avancés"
+        },
+        "es": {
+          "name": "controles de exportación",
+          "description": "límites a la exportación de chips y modelos avanzados"
+        },
+        "zh": {
+          "name": "出口管制",
+          "description": "对先进芯片和模型出口的限制"
+        },
+        "ar": {
+          "name": "ضوابط التصدير",
+          "description": "قيود على تصدير الرقائق والنماذج المتقدمة"
+        }
+      }
     },
     {
       "name": "export controls (black-box AI solution)",
       "from": "export controls",
       "verb": "is a",
       "to": "black-box AI solution",
-      "description": "'export controls' is one of the compared black-box AI solutions."
+      "description": "'export controls' is one of the compared black-box AI solutions.",
+      "translations": {
+        "de": {
+          "name": "Exportkontrollen (Lösung gegen Blackbox-KI)",
+          "description": "„Exportkontrollen“ ist eine der verglichenen Lösungen gegen Blackbox-KI."
+        },
+        "it": {
+          "name": "controlli sulle esportazioni (soluzione all'IA a scatola nera)",
+          "description": "«controlli sulle esportazioni» è una delle soluzioni all'IA a scatola nera confrontate."
+        },
+        "fr": {
+          "name": "contrôles des exportations (solution à l'IA boîte noire)",
+          "description": "« contrôles des exportations » est l'une des solutions à l'IA boîte noire comparées."
+        },
+        "es": {
+          "name": "controles de exportación (solución a la IA de caja negra)",
+          "description": "«controles de exportación» es una de las soluciones a la IA de caja negra comparadas."
+        },
+        "zh": {
+          "name": "出口管制（黑箱人工智能解决方案）",
+          "description": "“出口管制”是所比较的黑箱人工智能解决方案之一。"
+        },
+        "ar": {
+          "name": "ضوابط التصدير (حل الذكاء الاصطناعي ذي الصندوق الأسود)",
+          "description": "«ضوابط التصدير» هو أحد حلول الذكاء الاصطناعي ذي الصندوق الأسود المقارنة."
+        }
+      }
     },
     {
       "name": "model access",
       "from": "access",
       "verb": "to",
-      "to": "model"
+      "to": "model",
+      "translations": {
+        "de": {
+          "name": "Modellzugang"
+        },
+        "it": {
+          "name": "accesso al modello"
+        },
+        "fr": {
+          "name": "accès au modèle"
+        },
+        "es": {
+          "name": "acceso al modelo"
+        },
+        "zh": {
+          "name": "模型访问"
+        },
+        "ar": {
+          "name": "وصول إلى النموذج"
+        }
+      }
     },
     {
       "name": "model access controls",
       "from": "controls",
       "verb": "of",
       "to": "model access",
-      "description": "graded access to the capabilities of a model depending on the user and the use"
+      "description": "graded access to the capabilities of a model depending on the user and the use",
+      "translations": {
+        "de": {
+          "name": "Modellzugangskontrollen",
+          "description": "abgestufter Zugang zu den Fähigkeiten eines Modells je nach Nutzer und Verwendung"
+        },
+        "it": {
+          "name": "controlli di accesso al modello",
+          "description": "accesso graduato alle capacità di un modello a seconda dell'utente e dell'uso"
+        },
+        "fr": {
+          "name": "contrôles d'accès au modèle",
+          "description": "accès gradué aux capacités d'un modèle selon l'utilisateur et l'usage"
+        },
+        "es": {
+          "name": "controles de acceso al modelo",
+          "description": "acceso graduado a las capacidades de un modelo según el usuario y el uso"
+        },
+        "zh": {
+          "name": "模型访问控制",
+          "description": "根据用户和用途分级开放模型的各项能力"
+        },
+        "ar": {
+          "name": "ضوابط الوصول إلى النموذج",
+          "description": "وصول متدرج إلى قدرات النموذج بحسب المستخدم والاستخدام"
+        }
+      }
     },
     {
       "name": "model access controls (black-box AI solution)",
       "from": "model access controls",
       "verb": "is a",
       "to": "black-box AI solution",
-      "description": "'model access controls' is one of the compared black-box AI solutions."
+      "description": "'model access controls' is one of the compared black-box AI solutions.",
+      "translations": {
+        "de": {
+          "name": "Modellzugangskontrollen (Lösung gegen Blackbox-KI)",
+          "description": "„Modellzugangskontrollen“ ist eine der verglichenen Lösungen gegen Blackbox-KI."
+        },
+        "it": {
+          "name": "controlli di accesso al modello (soluzione all'IA a scatola nera)",
+          "description": "«controlli di accesso al modello» è una delle soluzioni all'IA a scatola nera confrontate."
+        },
+        "fr": {
+          "name": "contrôles d'accès au modèle (solution à l'IA boîte noire)",
+          "description": "« contrôles d'accès au modèle » est l'une des solutions à l'IA boîte noire comparées."
+        },
+        "es": {
+          "name": "controles de acceso al modelo (solución a la IA de caja negra)",
+          "description": "«controles de acceso al modelo» es una de las soluciones a la IA de caja negra comparadas."
+        },
+        "zh": {
+          "name": "模型访问控制（黑箱人工智能解决方案）",
+          "description": "“模型访问控制”是所比较的黑箱人工智能解决方案之一。"
+        },
+        "ar": {
+          "name": "ضوابط الوصول إلى النموذج (حل الذكاء الاصطناعي ذي الصندوق الأسود)",
+          "description": "«ضوابط الوصول إلى النموذج» هو أحد حلول الذكاء الاصطناعي ذي الصندوق الأسود المقارنة."
+        }
+      }
     },
     {
       "name": "staged deployment",
       "from": "deployment",
       "verb": "kind of",
       "to": "staged",
-      "description": "a model is released to small groups first and widened only when it behaves"
+      "description": "a model is released to small groups first and widened only when it behaves",
+      "translations": {
+        "de": {
+          "name": "gestaffelte Bereitstellung",
+          "description": "ein Modell wird zuerst für kleine Gruppen freigegeben und erst dann ausgeweitet, wenn es sich korrekt verhält"
+        },
+        "it": {
+          "name": "implementazione graduale",
+          "description": "un modello viene rilasciato prima a piccoli gruppi ed esteso solo quando si comporta correttamente"
+        },
+        "fr": {
+          "name": "déploiement progressif",
+          "description": "un modèle est d'abord mis à disposition de petits groupes et n'est élargi que lorsqu'il se comporte correctement"
+        },
+        "es": {
+          "name": "despliegue escalonado",
+          "description": "un modelo se pone primero a disposición de grupos pequeños y solo se amplía cuando se comporta correctamente"
+        },
+        "zh": {
+          "name": "分阶段部署",
+          "description": "模型先向小群体发布，只有在其表现正常时才扩大范围"
+        },
+        "ar": {
+          "name": "نشر مرحلي",
+          "description": "يُطرح النموذج أولاً لمجموعات صغيرة ولا يُوسَّع نطاقه إلا عندما يتصرف على النحو السليم"
+        }
+      }
     },
     {
       "name": "staged deployment (black-box AI solution)",
       "from": "staged deployment",
       "verb": "is a",
       "to": "black-box AI solution",
-      "description": "'staged deployment' is one of the compared black-box AI solutions."
+      "description": "'staged deployment' is one of the compared black-box AI solutions.",
+      "translations": {
+        "de": {
+          "name": "gestaffelte Bereitstellung (Lösung gegen Blackbox-KI)",
+          "description": "„gestaffelte Bereitstellung“ ist eine der verglichenen Lösungen gegen Blackbox-KI."
+        },
+        "it": {
+          "name": "implementazione graduale (soluzione all'IA a scatola nera)",
+          "description": "«implementazione graduale» è una delle soluzioni all'IA a scatola nera confrontate."
+        },
+        "fr": {
+          "name": "déploiement progressif (solution à l'IA boîte noire)",
+          "description": "« déploiement progressif » est l'une des solutions à l'IA boîte noire comparées."
+        },
+        "es": {
+          "name": "despliegue escalonado (solución a la IA de caja negra)",
+          "description": "«despliegue escalonado» es una de las soluciones a la IA de caja negra comparadas."
+        },
+        "zh": {
+          "name": "分阶段部署（黑箱人工智能解决方案）",
+          "description": "“分阶段部署”是所比较的黑箱人工智能解决方案之一。"
+        },
+        "ar": {
+          "name": "نشر مرحلي (حل الذكاء الاصطناعي ذي الصندوق الأسود)",
+          "description": "«نشر مرحلي» هو أحد حلول الذكاء الاصطناعي ذي الصندوق الأسود المقارنة."
+        }
+      }
     },
     {
       "name": "human oversight",
       "from": "oversight",
       "verb": "kind of",
       "to": "human",
-      "description": "a person checks and can overrule every decision an AI takes with societal relevance"
+      "description": "a person checks and can overrule every decision an AI takes with societal relevance",
+      "translations": {
+        "de": {
+          "name": "menschliche Aufsicht",
+          "description": "eine Person prüft jede gesellschaftlich relevante Entscheidung einer KI und kann sie aufheben"
+        },
+        "it": {
+          "name": "sorveglianza umana",
+          "description": "una persona verifica ogni decisione di rilevanza sociale presa da un'IA e può annullarla"
+        },
+        "fr": {
+          "name": "contrôle humain",
+          "description": "une personne vérifie chaque décision d'une IA ayant une portée sociétale et peut l'annuler"
+        },
+        "es": {
+          "name": "supervisión humana",
+          "description": "una persona comprueba cada decisión de relevancia social que toma una IA y puede anularla"
+        },
+        "zh": {
+          "name": "人类监督",
+          "description": "由人检查人工智能做出的每一项具有社会意义的决定，并可推翻该决定"
+        },
+        "ar": {
+          "name": "إشراف بشري",
+          "description": "يتحقق شخص من كل قرار ذي أهمية مجتمعية يتخذه ذكاء اصطناعي ويمكنه إلغاؤه"
+        }
+      }
     },
     {
       "name": "human oversight (black-box AI solution)",
       "from": "human oversight",
       "verb": "is a",
       "to": "black-box AI solution",
-      "description": "'human oversight' is one of the compared black-box AI solutions."
+      "description": "'human oversight' is one of the compared black-box AI solutions.",
+      "translations": {
+        "de": {
+          "name": "menschliche Aufsicht (Lösung gegen Blackbox-KI)",
+          "description": "„menschliche Aufsicht“ ist eine der verglichenen Lösungen gegen Blackbox-KI."
+        },
+        "it": {
+          "name": "sorveglianza umana (soluzione all'IA a scatola nera)",
+          "description": "«sorveglianza umana» è una delle soluzioni all'IA a scatola nera confrontate."
+        },
+        "fr": {
+          "name": "contrôle humain (solution à l'IA boîte noire)",
+          "description": "« contrôle humain » est l'une des solutions à l'IA boîte noire comparées."
+        },
+        "es": {
+          "name": "supervisión humana (solución a la IA de caja negra)",
+          "description": "«supervisión humana» es una de las soluciones a la IA de caja negra comparadas."
+        },
+        "zh": {
+          "name": "人类监督（黑箱人工智能解决方案）",
+          "description": "“人类监督”是所比较的黑箱人工智能解决方案之一。"
+        },
+        "ar": {
+          "name": "إشراف بشري (حل الذكاء الاصطناعي ذي الصندوق الأسود)",
+          "description": "«إشراف بشري» هو أحد حلول الذكاء الاصطناعي ذي الصندوق الأسود المقارنة."
+        }
+      }
     },
     {
       "name": "audit trails",
       "from": "trails",
       "verb": "of",
       "to": "audit",
-      "description": "every input, model version and output of a decision is logged, so that a wrong decision can be traced"
+      "description": "every input, model version and output of a decision is logged, so that a wrong decision can be traced",
+      "translations": {
+        "de": {
+          "name": "Prüfpfade",
+          "description": "jede Eingabe, Modellversion und Ausgabe einer Entscheidung wird protokolliert, damit eine falsche Entscheidung nachverfolgt werden kann"
+        },
+        "it": {
+          "name": "tracce di audit",
+          "description": "ogni input, versione del modello e output di una decisione viene registrato, così che una decisione errata possa essere ricostruita"
+        },
+        "fr": {
+          "name": "pistes d'audit",
+          "description": "chaque entrée, version du modèle et sortie d'une décision est consignée, afin qu'une décision erronée puisse être retracée"
+        },
+        "es": {
+          "name": "rastros de auditoría",
+          "description": "cada entrada, versión del modelo y salida de una decisión se registra, de modo que una decisión errónea pueda rastrearse"
+        },
+        "zh": {
+          "name": "审计追踪",
+          "description": "记录每项决定的每个输入、模型版本和输出，以便追溯错误的决定"
+        },
+        "ar": {
+          "name": "مسارات التدقيق",
+          "description": "يُسجَّل كل مُدخل وإصدار للنموذج ومُخرج لأي قرار، بحيث يمكن تتبع القرار الخاطئ"
+        }
+      }
     },
     {
       "name": "audit trails (black-box AI solution)",
       "from": "audit trails",
       "verb": "is a",
       "to": "black-box AI solution",
-      "description": "'audit trails' is one of the compared black-box AI solutions."
+      "description": "'audit trails' is one of the compared black-box AI solutions.",
+      "translations": {
+        "de": {
+          "name": "Prüfpfade (Lösung gegen Blackbox-KI)",
+          "description": "„Prüfpfade“ ist eine der verglichenen Lösungen gegen Blackbox-KI."
+        },
+        "it": {
+          "name": "tracce di audit (soluzione all'IA a scatola nera)",
+          "description": "«tracce di audit» è una delle soluzioni all'IA a scatola nera confrontate."
+        },
+        "fr": {
+          "name": "pistes d'audit (solution à l'IA boîte noire)",
+          "description": "« pistes d'audit » est l'une des solutions à l'IA boîte noire comparées."
+        },
+        "es": {
+          "name": "rastros de auditoría (solución a la IA de caja negra)",
+          "description": "«rastros de auditoría» es una de las soluciones a la IA de caja negra comparadas."
+        },
+        "zh": {
+          "name": "审计追踪（黑箱人工智能解决方案）",
+          "description": "“审计追踪”是所比较的黑箱人工智能解决方案之一。"
+        },
+        "ar": {
+          "name": "مسارات التدقيق (حل الذكاء الاصطناعي ذي الصندوق الأسود)",
+          "description": "«مسارات التدقيق» هو أحد حلول الذكاء الاصطناعي ذي الصندوق الأسود المقارنة."
+        }
+      }
     },
     {
       "name": "mechanistic interpretability",
       "from": "interpretability",
       "verb": "kind of",
       "to": "mechanistic",
-      "description": "research that explains which internal parts of a model produce which behaviour"
+      "description": "research that explains which internal parts of a model produce which behaviour",
+      "translations": {
+        "de": {
+          "name": "mechanistische Interpretierbarkeit",
+          "description": "Forschung, die erklärt, welche inneren Teile eines Modells welches Verhalten erzeugen"
+        },
+        "it": {
+          "name": "interpretabilità meccanicistica",
+          "description": "ricerca che spiega quali parti interne di un modello producono quale comportamento"
+        },
+        "fr": {
+          "name": "interprétabilité mécaniste",
+          "description": "recherche qui explique quelles parties internes d'un modèle produisent quel comportement"
+        },
+        "es": {
+          "name": "interpretabilidad mecanicista",
+          "description": "investigación que explica qué partes internas de un modelo producen qué comportamiento"
+        },
+        "zh": {
+          "name": "机制可解释性",
+          "description": "解释模型的哪些内部部分产生哪种行为的研究"
+        },
+        "ar": {
+          "name": "قابلية التفسير الميكانيكية",
+          "description": "بحث يشرح أي الأجزاء الداخلية للنموذج يُنتج أي سلوك"
+        }
+      }
     },
     {
       "name": "mechanistic interpretability (black-box AI solution)",
       "from": "mechanistic interpretability",
       "verb": "is a",
       "to": "black-box AI solution",
-      "description": "'mechanistic interpretability' is one of the compared black-box AI solutions."
+      "description": "'mechanistic interpretability' is one of the compared black-box AI solutions.",
+      "translations": {
+        "de": {
+          "name": "mechanistische Interpretierbarkeit (Lösung gegen Blackbox-KI)",
+          "description": "„mechanistische Interpretierbarkeit“ ist eine der verglichenen Lösungen gegen Blackbox-KI."
+        },
+        "it": {
+          "name": "interpretabilità meccanicistica (soluzione all'IA a scatola nera)",
+          "description": "«interpretabilità meccanicistica» è una delle soluzioni all'IA a scatola nera confrontate."
+        },
+        "fr": {
+          "name": "interprétabilité mécaniste (solution à l'IA boîte noire)",
+          "description": "« interprétabilité mécaniste » est l'une des solutions à l'IA boîte noire comparées."
+        },
+        "es": {
+          "name": "interpretabilidad mecanicista (solución a la IA de caja negra)",
+          "description": "«interpretabilidad mecanicista» es una de las soluciones a la IA de caja negra comparadas."
+        },
+        "zh": {
+          "name": "机制可解释性（黑箱人工智能解决方案）",
+          "description": "“机制可解释性”是所比较的黑箱人工智能解决方案之一。"
+        },
+        "ar": {
+          "name": "قابلية التفسير الميكانيكية (حل الذكاء الاصطناعي ذي الصندوق الأسود)",
+          "description": "«قابلية التفسير الميكانيكية» هو أحد حلول الذكاء الاصطناعي ذي الصندوق الأسود المقارنة."
+        }
+      }
     },
     {
       "name": "alignment research",
       "from": "research",
       "verb": "of",
       "to": "alignment",
-      "description": "research that makes a model pursue the goal its users intend"
+      "description": "research that makes a model pursue the goal its users intend",
+      "translations": {
+        "de": {
+          "name": "Alignment-Forschung",
+          "description": "Forschung, die dafür sorgt, dass ein Modell das Ziel verfolgt, das seine Nutzer beabsichtigen"
+        },
+        "it": {
+          "name": "ricerca sull'allineamento",
+          "description": "ricerca che fa sì che un modello persegua l'obiettivo voluto dai suoi utenti"
+        },
+        "fr": {
+          "name": "recherche sur l'alignement",
+          "description": "recherche qui fait qu'un modèle poursuit l'objectif voulu par ses utilisateurs"
+        },
+        "es": {
+          "name": "investigación sobre alineación",
+          "description": "investigación que hace que un modelo persiga el objetivo que pretenden sus usuarios"
+        },
+        "zh": {
+          "name": "对齐研究",
+          "description": "使模型追求其用户所期望目标的研究"
+        },
+        "ar": {
+          "name": "أبحاث المواءمة",
+          "description": "بحث يجعل النموذج يسعى إلى الهدف الذي يقصده مستخدموه"
+        }
+      }
     },
     {
       "name": "alignment research (black-box AI solution)",
       "from": "alignment research",
       "verb": "is a",
       "to": "black-box AI solution",
-      "description": "'alignment research' is one of the compared black-box AI solutions."
+      "description": "'alignment research' is one of the compared black-box AI solutions.",
+      "translations": {
+        "de": {
+          "name": "Alignment-Forschung (Lösung gegen Blackbox-KI)",
+          "description": "„Alignment-Forschung“ ist eine der verglichenen Lösungen gegen Blackbox-KI."
+        },
+        "it": {
+          "name": "ricerca sull'allineamento (soluzione all'IA a scatola nera)",
+          "description": "«ricerca sull'allineamento» è una delle soluzioni all'IA a scatola nera confrontate."
+        },
+        "fr": {
+          "name": "recherche sur l'alignement (solution à l'IA boîte noire)",
+          "description": "« recherche sur l'alignement » est l'une des solutions à l'IA boîte noire comparées."
+        },
+        "es": {
+          "name": "investigación sobre alineación (solución a la IA de caja negra)",
+          "description": "«investigación sobre alineación» es una de las soluciones a la IA de caja negra comparadas."
+        },
+        "zh": {
+          "name": "对齐研究（黑箱人工智能解决方案）",
+          "description": "“对齐研究”是所比较的黑箱人工智能解决方案之一。"
+        },
+        "ar": {
+          "name": "أبحاث المواءمة (حل الذكاء الاصطناعي ذي الصندوق الأسود)",
+          "description": "«أبحاث المواءمة» هو أحد حلول الذكاء الاصطناعي ذي الصندوق الأسود المقارنة."
+        }
+      }
     },
     {
       "name": "expert systems",
       "from": "systems",
       "verb": "of",
-      "to": "expert"
+      "to": "expert",
+      "translations": {
+        "de": {
+          "name": "Expertensysteme"
+        },
+        "it": {
+          "name": "sistemi esperti"
+        },
+        "fr": {
+          "name": "systèmes experts"
+        },
+        "es": {
+          "name": "sistemas expertos"
+        },
+        "zh": {
+          "name": "专家系统"
+        },
+        "ar": {
+          "name": "أنظمة خبيرة"
+        }
+      }
     },
     {
       "name": "human transparent",
       "from": "transparent",
       "verb": "to",
-      "to": "human"
+      "to": "human",
+      "translations": {
+        "de": {
+          "name": "für Menschen transparent"
+        },
+        "it": {
+          "name": "trasparente per l'uomo"
+        },
+        "fr": {
+          "name": "transparent pour l'humain"
+        },
+        "es": {
+          "name": "transparente para el ser humano"
+        },
+        "zh": {
+          "name": "对人类透明"
+        },
+        "ar": {
+          "name": "شفاف للإنسان"
+        }
+      }
     },
     {
       "name": "human transparent expert systems",
       "from": "expert systems",
       "verb": "kind of",
       "to": "human transparent",
-      "description": "systems whose rules a human can read and check, as an alternative to a learned black box for the decisions that matter"
+      "description": "systems whose rules a human can read and check, as an alternative to a learned black box for the decisions that matter",
+      "translations": {
+        "de": {
+          "name": "für Menschen transparente Expertensysteme",
+          "description": "Systeme, deren Regeln ein Mensch lesen und prüfen kann, als Alternative zu einer gelernten Blackbox für die Entscheidungen, auf die es ankommt"
+        },
+        "it": {
+          "name": "sistemi esperti trasparenti per l'uomo",
+          "description": "sistemi le cui regole un essere umano può leggere e verificare, come alternativa a una scatola nera appresa per le decisioni che contano"
+        },
+        "fr": {
+          "name": "systèmes experts transparents pour l'humain",
+          "description": "systèmes dont un humain peut lire et vérifier les règles, comme alternative à une boîte noire apprise pour les décisions qui comptent"
+        },
+        "es": {
+          "name": "sistemas expertos transparentes para el ser humano",
+          "description": "sistemas cuyas reglas un ser humano puede leer y comprobar, como alternativa a una caja negra aprendida para las decisiones que importan"
+        },
+        "zh": {
+          "name": "对人类透明的专家系统",
+          "description": "人可以阅读和检查其规则的系统，在重要决策中作为通过学习得到的黑箱的替代方案"
+        },
+        "ar": {
+          "name": "أنظمة خبيرة شفافة للإنسان",
+          "description": "أنظمة يستطيع الإنسان قراءة قواعدها والتحقق منها، بديلاً عن صندوق أسود مُتعلَّم في القرارات المهمة"
+        }
+      }
     },
     {
       "name": "human transparent expert systems (black-box AI solution)",
       "from": "human transparent expert systems",
       "verb": "is a",
       "to": "black-box AI solution",
-      "description": "'human transparent expert systems' is one of the compared black-box AI solutions."
+      "description": "'human transparent expert systems' is one of the compared black-box AI solutions.",
+      "translations": {
+        "de": {
+          "name": "für Menschen transparente Expertensysteme (Lösung gegen Blackbox-KI)",
+          "description": "„für Menschen transparente Expertensysteme“ ist eine der verglichenen Lösungen gegen Blackbox-KI."
+        },
+        "it": {
+          "name": "sistemi esperti trasparenti per l'uomo (soluzione all'IA a scatola nera)",
+          "description": "«sistemi esperti trasparenti per l'uomo» è una delle soluzioni all'IA a scatola nera confrontate."
+        },
+        "fr": {
+          "name": "systèmes experts transparents pour l'humain (solution à l'IA boîte noire)",
+          "description": "« systèmes experts transparents pour l'humain » est l'une des solutions à l'IA boîte noire comparées."
+        },
+        "es": {
+          "name": "sistemas expertos transparentes para el ser humano (solución a la IA de caja negra)",
+          "description": "«sistemas expertos transparentes para el ser humano» es una de las soluciones a la IA de caja negra comparadas."
+        },
+        "zh": {
+          "name": "对人类透明的专家系统（黑箱人工智能解决方案）",
+          "description": "“对人类透明的专家系统”是所比较的黑箱人工智能解决方案之一。"
+        },
+        "ar": {
+          "name": "أنظمة خبيرة شفافة للإنسان (حل الذكاء الاصطناعي ذي الصندوق الأسود)",
+          "description": "«أنظمة خبيرة شفافة للإنسان» هو أحد حلول الذكاء الاصطناعي ذي الصندوق الأسود المقارنة."
+        }
+      }
     },
     {
       "name": "traceable reasoning",
       "from": "reasoning",
       "verb": "kind of",
       "to": "traceable",
-      "description": "the answer of a model comes with the chain of steps and facts that led to it, checkable one by one, the approach of zukunft.com"
+      "description": "the answer of a model comes with the chain of steps and facts that led to it, checkable one by one, the approach of zukunft.com",
+      "translations": {
+        "de": {
+          "name": "nachvollziehbares Schlussfolgern",
+          "description": "die Antwort eines Modells kommt mit der Kette der Schritte und Fakten, die zu ihr geführt haben, einzeln überprüfbar, der Ansatz von zukunft.com"
+        },
+        "it": {
+          "name": "ragionamento tracciabile",
+          "description": "la risposta di un modello è accompagnata dalla catena di passaggi e fatti che vi hanno condotto, verificabili uno per uno, l'approccio di zukunft.com"
+        },
+        "fr": {
+          "name": "raisonnement traçable",
+          "description": "la réponse d'un modèle est accompagnée de la chaîne d'étapes et de faits qui y ont mené, vérifiables un par un, l'approche de zukunft.com"
+        },
+        "es": {
+          "name": "razonamiento trazable",
+          "description": "la respuesta de un modelo viene acompañada de la cadena de pasos y hechos que llevaron a ella, comprobables uno por uno, el enfoque de zukunft.com"
+        },
+        "zh": {
+          "name": "可追溯推理",
+          "description": "模型的回答附带得出该回答的步骤和事实链条，可逐一核查，这是 zukunft.com 的方法"
+        },
+        "ar": {
+          "name": "استدلال قابل للتتبع",
+          "description": "تأتي إجابة النموذج مع سلسلة الخطوات والحقائق التي أدت إليها، ويمكن التحقق منها واحدة تلو الأخرى، وهو نهج zukunft.com"
+        }
+      }
     },
     {
       "name": "traceable reasoning (black-box AI solution)",
       "from": "traceable reasoning",
       "verb": "is a",
       "to": "black-box AI solution",
-      "description": "'traceable reasoning' is one of the compared black-box AI solutions."
+      "description": "'traceable reasoning' is one of the compared black-box AI solutions.",
+      "translations": {
+        "de": {
+          "name": "nachvollziehbares Schlussfolgern (Lösung gegen Blackbox-KI)",
+          "description": "„nachvollziehbares Schlussfolgern“ ist eine der verglichenen Lösungen gegen Blackbox-KI."
+        },
+        "it": {
+          "name": "ragionamento tracciabile (soluzione all'IA a scatola nera)",
+          "description": "«ragionamento tracciabile» è una delle soluzioni all'IA a scatola nera confrontate."
+        },
+        "fr": {
+          "name": "raisonnement traçable (solution à l'IA boîte noire)",
+          "description": "« raisonnement traçable » est l'une des solutions à l'IA boîte noire comparées."
+        },
+        "es": {
+          "name": "razonamiento trazable (solución a la IA de caja negra)",
+          "description": "«razonamiento trazable» es una de las soluciones a la IA de caja negra comparadas."
+        },
+        "zh": {
+          "name": "可追溯推理（黑箱人工智能解决方案）",
+          "description": "“可追溯推理”是所比较的黑箱人工智能解决方案之一。"
+        },
+        "ar": {
+          "name": "استدلال قابل للتتبع (حل الذكاء الاصطناعي ذي الصندوق الأسود)",
+          "description": "«استدلال قابل للتتبع» هو أحد حلول الذكاء الاصطناعي ذي الصندوق الأسود المقارنة."
+        }
+      }
     },
     {
       "name": "source citation",
       "from": "citation",
       "verb": "of",
       "to": "source",
-      "description": "every claim of an answer names the source it comes from"
+      "description": "every claim of an answer names the source it comes from",
+      "translations": {
+        "de": {
+          "name": "Quellenangabe",
+          "description": "jede Aussage einer Antwort nennt die Quelle, aus der sie stammt"
+        },
+        "it": {
+          "name": "citazione delle fonti",
+          "description": "ogni affermazione di una risposta indica la fonte da cui proviene"
+        },
+        "fr": {
+          "name": "citation des sources",
+          "description": "chaque affirmation d'une réponse indique la source dont elle provient"
+        },
+        "es": {
+          "name": "cita de fuentes",
+          "description": "cada afirmación de una respuesta indica la fuente de la que procede"
+        },
+        "zh": {
+          "name": "来源引用",
+          "description": "回答中的每一项陈述都注明其所出自的来源"
+        },
+        "ar": {
+          "name": "استشهاد بالمصادر",
+          "description": "تذكر كل مقولة في الإجابة المصدر الذي جاءت منه"
+        }
+      }
     },
     {
       "name": "source citation (black-box AI solution)",
       "from": "source citation",
       "verb": "is a",
       "to": "black-box AI solution",
-      "description": "'source citation' is one of the compared black-box AI solutions."
+      "description": "'source citation' is one of the compared black-box AI solutions.",
+      "translations": {
+        "de": {
+          "name": "Quellenangabe (Lösung gegen Blackbox-KI)",
+          "description": "„Quellenangabe“ ist eine der verglichenen Lösungen gegen Blackbox-KI."
+        },
+        "it": {
+          "name": "citazione delle fonti (soluzione all'IA a scatola nera)",
+          "description": "«citazione delle fonti» è una delle soluzioni all'IA a scatola nera confrontate."
+        },
+        "fr": {
+          "name": "citation des sources (solution à l'IA boîte noire)",
+          "description": "« citation des sources » est l'une des solutions à l'IA boîte noire comparées."
+        },
+        "es": {
+          "name": "cita de fuentes (solución a la IA de caja negra)",
+          "description": "«cita de fuentes» es una de las soluciones a la IA de caja negra comparadas."
+        },
+        "zh": {
+          "name": "来源引用（黑箱人工智能解决方案）",
+          "description": "“来源引用”是所比较的黑箱人工智能解决方案之一。"
+        },
+        "ar": {
+          "name": "استشهاد بالمصادر (حل الذكاء الاصطناعي ذي الصندوق الأسود)",
+          "description": "«استشهاد بالمصادر» هو أحد حلول الذكاء الاصطناعي ذي الصندوق الأسود المقارنة."
+        }
+      }
     },
     {
       "name": "content provenance",
       "from": "provenance",
       "verb": "of",
       "to": "content",
-      "description": "a signed record of who created a piece of content and how it was changed"
+      "description": "a signed record of who created a piece of content and how it was changed",
+      "translations": {
+        "de": {
+          "name": "Herkunftsnachweis von Inhalten",
+          "description": "ein signierter Nachweis darüber, wer einen Inhalt erstellt hat und wie er verändert wurde"
+        },
+        "it": {
+          "name": "provenienza dei contenuti",
+          "description": "una registrazione firmata di chi ha creato un contenuto e di come è stato modificato"
+        },
+        "fr": {
+          "name": "provenance des contenus",
+          "description": "un enregistrement signé indiquant qui a créé un contenu et comment il a été modifié"
+        },
+        "es": {
+          "name": "procedencia del contenido",
+          "description": "un registro firmado de quién creó un contenido y cómo se modificó"
+        },
+        "zh": {
+          "name": "内容溯源",
+          "description": "关于谁创建了某项内容以及该内容如何被修改的签名记录"
+        },
+        "ar": {
+          "name": "منشأ المحتوى",
+          "description": "سجل موقَّع يبين من أنشأ محتوى ما وكيف جرى تغييره"
+        }
+      }
     },
     {
       "name": "content provenance (black-box AI solution)",
       "from": "content provenance",
       "verb": "is a",
       "to": "black-box AI solution",
-      "description": "'content provenance' is one of the compared black-box AI solutions."
+      "description": "'content provenance' is one of the compared black-box AI solutions.",
+      "translations": {
+        "de": {
+          "name": "Herkunftsnachweis von Inhalten (Lösung gegen Blackbox-KI)",
+          "description": "„Herkunftsnachweis von Inhalten“ ist eine der verglichenen Lösungen gegen Blackbox-KI."
+        },
+        "it": {
+          "name": "provenienza dei contenuti (soluzione all'IA a scatola nera)",
+          "description": "«provenienza dei contenuti» è una delle soluzioni all'IA a scatola nera confrontate."
+        },
+        "fr": {
+          "name": "provenance des contenus (solution à l'IA boîte noire)",
+          "description": "« provenance des contenus » est l'une des solutions à l'IA boîte noire comparées."
+        },
+        "es": {
+          "name": "procedencia del contenido (solución a la IA de caja negra)",
+          "description": "«procedencia del contenido» es una de las soluciones a la IA de caja negra comparadas."
+        },
+        "zh": {
+          "name": "内容溯源（黑箱人工智能解决方案）",
+          "description": "“内容溯源”是所比较的黑箱人工智能解决方案之一。"
+        },
+        "ar": {
+          "name": "منشأ المحتوى (حل الذكاء الاصطناعي ذي الصندوق الأسود)",
+          "description": "«منشأ المحتوى» هو أحد حلول الذكاء الاصطناعي ذي الصندوق الأسود المقارنة."
+        }
+      }
     },
     {
       "name": "watermarking (black-box AI solution)",
       "from": "watermarking",
       "verb": "is a",
       "to": "black-box AI solution",
-      "description": "'watermarking' is one of the compared black-box AI solutions."
+      "description": "'watermarking' is one of the compared black-box AI solutions.",
+      "translations": {
+        "de": {
+          "name": "Wasserzeichen (Lösung gegen Blackbox-KI)",
+          "description": "„Wasserzeichen“ ist eine der verglichenen Lösungen gegen Blackbox-KI."
+        },
+        "it": {
+          "name": "filigrana digitale (soluzione all'IA a scatola nera)",
+          "description": "«filigrana digitale» è una delle soluzioni all'IA a scatola nera confrontate."
+        },
+        "fr": {
+          "name": "tatouage numérique (solution à l'IA boîte noire)",
+          "description": "« tatouage numérique » est l'une des solutions à l'IA boîte noire comparées."
+        },
+        "es": {
+          "name": "marca de agua digital (solución a la IA de caja negra)",
+          "description": "«marca de agua digital» es una de las soluciones a la IA de caja negra comparadas."
+        },
+        "zh": {
+          "name": "数字水印（黑箱人工智能解决方案）",
+          "description": "“数字水印”是所比较的黑箱人工智能解决方案之一。"
+        },
+        "ar": {
+          "name": "علامة مائية رقمية (حل الذكاء الاصطناعي ذي الصندوق الأسود)",
+          "description": "«علامة مائية رقمية» هو أحد حلول الذكاء الاصطناعي ذي الصندوق الأسود المقارنة."
+        }
+      }
     },
     {
       "name": "independent audits",
       "from": "audits",
       "verb": "kind of",
       "to": "independent",
-      "description": "an outside auditor checks the model, the data and the process against stated criteria"
+      "description": "an outside auditor checks the model, the data and the process against stated criteria",
+      "translations": {
+        "de": {
+          "name": "unabhängige Audits",
+          "description": "ein externer Prüfer prüft das Modell, die Daten und den Prozess anhand festgelegter Kriterien"
+        },
+        "it": {
+          "name": "audit indipendenti",
+          "description": "un revisore esterno verifica il modello, i dati e il processo rispetto a criteri dichiarati"
+        },
+        "fr": {
+          "name": "audits indépendants",
+          "description": "un auditeur externe vérifie le modèle, les données et le processus au regard de critères établis"
+        },
+        "es": {
+          "name": "auditorías independientes",
+          "description": "un auditor externo comprueba el modelo, los datos y el proceso según criterios establecidos"
+        },
+        "zh": {
+          "name": "独立审计",
+          "description": "外部审计师按照既定标准检查模型、数据和流程"
+        },
+        "ar": {
+          "name": "عمليات تدقيق مستقلة",
+          "description": "يفحص مدقق خارجي النموذج والبيانات والعملية وفق معايير محددة"
+        }
+      }
     },
     {
       "name": "independent audits (black-box AI solution)",
       "from": "independent audits",
       "verb": "is a",
       "to": "black-box AI solution",
-      "description": "'independent audits' is one of the compared black-box AI solutions."
+      "description": "'independent audits' is one of the compared black-box AI solutions.",
+      "translations": {
+        "de": {
+          "name": "unabhängige Audits (Lösung gegen Blackbox-KI)",
+          "description": "„unabhängige Audits“ ist eine der verglichenen Lösungen gegen Blackbox-KI."
+        },
+        "it": {
+          "name": "audit indipendenti (soluzione all'IA a scatola nera)",
+          "description": "«audit indipendenti» è una delle soluzioni all'IA a scatola nera confrontate."
+        },
+        "fr": {
+          "name": "audits indépendants (solution à l'IA boîte noire)",
+          "description": "« audits indépendants » est l'une des solutions à l'IA boîte noire comparées."
+        },
+        "es": {
+          "name": "auditorías independientes (solución a la IA de caja negra)",
+          "description": "«auditorías independientes» es una de las soluciones a la IA de caja negra comparadas."
+        },
+        "zh": {
+          "name": "独立审计（黑箱人工智能解决方案）",
+          "description": "“独立审计”是所比较的黑箱人工智能解决方案之一。"
+        },
+        "ar": {
+          "name": "عمليات تدقيق مستقلة (حل الذكاء الاصطناعي ذي الصندوق الأسود)",
+          "description": "«عمليات تدقيق مستقلة» هو أحد حلول الذكاء الاصطناعي ذي الصندوق الأسود المقارنة."
+        }
+      }
     },
     {
       "name": "third-party",
       "from": "party",
       "verb": "kind of",
-      "to": "third"
+      "to": "third",
+      "translations": {
+        "de": {
+          "name": "Drittpartei"
+        },
+        "it": {
+          "name": "terza parte"
+        },
+        "fr": {
+          "name": "tierce partie"
+        },
+        "es": {
+          "name": "tercera parte"
+        },
+        "zh": {
+          "name": "第三方"
+        },
+        "ar": {
+          "name": "طرف ثالث"
+        }
+      }
     },
     {
       "name": "third-party certification",
       "from": "certification",
       "verb": "kind of",
       "to": "third-party",
-      "description": "a certificate that a model meets a standard, issued by an accredited body"
+      "description": "a certificate that a model meets a standard, issued by an accredited body",
+      "translations": {
+        "de": {
+          "name": "Zertifizierung durch Dritte",
+          "description": "ein Zertifikat, dass ein Modell eine Norm erfüllt, ausgestellt von einer akkreditierten Stelle"
+        },
+        "it": {
+          "name": "certificazione di terza parte",
+          "description": "un certificato attestante che un modello soddisfa una norma, rilasciato da un organismo accreditato"
+        },
+        "fr": {
+          "name": "certification par une tierce partie",
+          "description": "un certificat attestant qu'un modèle satisfait à une norme, délivré par un organisme accrédité"
+        },
+        "es": {
+          "name": "certificación por terceros",
+          "description": "un certificado de que un modelo cumple una norma, expedido por un organismo acreditado"
+        },
+        "zh": {
+          "name": "第三方认证",
+          "description": "由经认可的机构颁发的、证明模型符合某项标准的证书"
+        },
+        "ar": {
+          "name": "منح الشهادات من طرف ثالث",
+          "description": "شهادة تثبت أن النموذج يستوفي معياراً، تصدرها جهة معتمدة"
+        }
+      }
     },
     {
       "name": "third-party certification (black-box AI solution)",
       "from": "third-party certification",
       "verb": "is a",
       "to": "black-box AI solution",
-      "description": "'third-party certification' is one of the compared black-box AI solutions."
+      "description": "'third-party certification' is one of the compared black-box AI solutions.",
+      "translations": {
+        "de": {
+          "name": "Zertifizierung durch Dritte (Lösung gegen Blackbox-KI)",
+          "description": "„Zertifizierung durch Dritte“ ist eine der verglichenen Lösungen gegen Blackbox-KI."
+        },
+        "it": {
+          "name": "certificazione di terza parte (soluzione all'IA a scatola nera)",
+          "description": "«certificazione di terza parte» è una delle soluzioni all'IA a scatola nera confrontate."
+        },
+        "fr": {
+          "name": "certification par une tierce partie (solution à l'IA boîte noire)",
+          "description": "« certification par une tierce partie » est l'une des solutions à l'IA boîte noire comparées."
+        },
+        "es": {
+          "name": "certificación por terceros (solución a la IA de caja negra)",
+          "description": "«certificación por terceros» es una de las soluciones a la IA de caja negra comparadas."
+        },
+        "zh": {
+          "name": "第三方认证（黑箱人工智能解决方案）",
+          "description": "“第三方认证”是所比较的黑箱人工智能解决方案之一。"
+        },
+        "ar": {
+          "name": "منح الشهادات من طرف ثالث (حل الذكاء الاصطناعي ذي الصندوق الأسود)",
+          "description": "«منح الشهادات من طرف ثالث» هو أحد حلول الذكاء الاصطناعي ذي الصندوق الأسود المقارنة."
+        }
+      }
     },
     {
       "name": "risk-based",
       "from": "based",
       "verb": "on",
-      "to": "risk"
+      "to": "risk",
+      "translations": {
+        "de": {
+          "name": "risikobasiert"
+        },
+        "it": {
+          "name": "basato sul rischio"
+        },
+        "fr": {
+          "name": "fondé sur les risques"
+        },
+        "es": {
+          "name": "basado en el riesgo"
+        },
+        "zh": {
+          "name": "基于风险"
+        },
+        "ar": {
+          "name": "قائم على المخاطر"
+        }
+      }
     },
     {
       "name": "risk-based regulation",
       "from": "regulation",
       "verb": "kind of",
       "to": "risk-based",
-      "description": "rules that grow with the risk of the use, from none for a game to strict for a credit decision; includes the EU AI Act"
+      "description": "rules that grow with the risk of the use, from none for a game to strict for a credit decision; includes the EU AI Act",
+      "translations": {
+        "de": {
+          "name": "risikobasierte Regulierung",
+          "description": "Regeln, die mit dem Risiko der Verwendung zunehmen, von keinen für ein Spiel bis zu strengen für eine Kreditentscheidung; umfasst die KI-Verordnung der EU"
+        },
+        "it": {
+          "name": "regolamentazione basata sul rischio",
+          "description": "regole che crescono con il rischio dell'uso, da nessuna per un gioco a regole severe per una decisione sul credito; comprende l'AI Act dell'UE"
+        },
+        "fr": {
+          "name": "régulation fondée sur les risques",
+          "description": "des règles qui croissent avec le risque de l'usage, d'aucune pour un jeu à des règles strictes pour une décision de crédit ; inclut le règlement européen sur l'IA"
+        },
+        "es": {
+          "name": "regulación basada en el riesgo",
+          "description": "normas que aumentan con el riesgo del uso, desde ninguna para un juego hasta normas estrictas para una decisión crediticia; incluye el Reglamento de IA de la UE"
+        },
+        "zh": {
+          "name": "基于风险的监管",
+          "description": "随用途风险而加强的规则，从对游戏不设规则到对信贷决策实行严格规则；包括欧盟《人工智能法》"
+        },
+        "ar": {
+          "name": "تنظيم قائم على المخاطر",
+          "description": "قواعد تشتد بحسب خطر الاستخدام، من لا قواعد للعبة إلى قواعد صارمة لقرار ائتماني؛ وتشمل قانون الذكاء الاصطناعي للاتحاد الأوروبي"
+        }
+      }
     },
     {
       "name": "risk-based regulation (black-box AI solution)",
       "from": "risk-based regulation",
       "verb": "is a",
       "to": "black-box AI solution",
-      "description": "'risk-based regulation' is one of the compared black-box AI solutions."
+      "description": "'risk-based regulation' is one of the compared black-box AI solutions.",
+      "translations": {
+        "de": {
+          "name": "risikobasierte Regulierung (Lösung gegen Blackbox-KI)",
+          "description": "„risikobasierte Regulierung“ ist eine der verglichenen Lösungen gegen Blackbox-KI."
+        },
+        "it": {
+          "name": "regolamentazione basata sul rischio (soluzione all'IA a scatola nera)",
+          "description": "«regolamentazione basata sul rischio» è una delle soluzioni all'IA a scatola nera confrontate."
+        },
+        "fr": {
+          "name": "régulation fondée sur les risques (solution à l'IA boîte noire)",
+          "description": "« régulation fondée sur les risques » est l'une des solutions à l'IA boîte noire comparées."
+        },
+        "es": {
+          "name": "regulación basada en el riesgo (solución a la IA de caja negra)",
+          "description": "«regulación basada en el riesgo» es una de las soluciones a la IA de caja negra comparadas."
+        },
+        "zh": {
+          "name": "基于风险的监管（黑箱人工智能解决方案）",
+          "description": "“基于风险的监管”是所比较的黑箱人工智能解决方案之一。"
+        },
+        "ar": {
+          "name": "تنظيم قائم على المخاطر (حل الذكاء الاصطناعي ذي الصندوق الأسود)",
+          "description": "«تنظيم قائم على المخاطر» هو أحد حلول الذكاء الاصطناعي ذي الصندوق الأسود المقارنة."
+        }
+      }
     },
     {
       "name": "whistleblower protection",
       "from": "protection",
       "verb": "of",
       "to": "whistleblower",
-      "description": "legal protection of employees who report a dangerous model or practice"
+      "description": "legal protection of employees who report a dangerous model or practice",
+      "translations": {
+        "de": {
+          "name": "Hinweisgeberschutz",
+          "description": "rechtlicher Schutz von Beschäftigten, die ein gefährliches Modell oder eine gefährliche Praxis melden"
+        },
+        "it": {
+          "name": "protezione dei whistleblower",
+          "description": "tutela giuridica dei dipendenti che segnalano un modello o una pratica pericolosi"
+        },
+        "fr": {
+          "name": "protection des lanceurs d'alerte",
+          "description": "protection juridique des salariés qui signalent un modèle ou une pratique dangereux"
+        },
+        "es": {
+          "name": "protección de los denunciantes",
+          "description": "protección jurídica de los empleados que denuncian un modelo o una práctica peligrosos"
+        },
+        "zh": {
+          "name": "举报人保护",
+          "description": "对举报危险模型或做法的员工的法律保护"
+        },
+        "ar": {
+          "name": "حماية المبلّغين عن المخالفات",
+          "description": "حماية قانونية للموظفين الذين يبلغون عن نموذج أو ممارسة خطرة"
+        }
+      }
     },
     {
       "name": "whistleblower protection (black-box AI solution)",
       "from": "whistleblower protection",
       "verb": "is a",
       "to": "black-box AI solution",
-      "description": "'whistleblower protection' is one of the compared black-box AI solutions."
+      "description": "'whistleblower protection' is one of the compared black-box AI solutions.",
+      "translations": {
+        "de": {
+          "name": "Hinweisgeberschutz (Lösung gegen Blackbox-KI)",
+          "description": "„Hinweisgeberschutz“ ist eine der verglichenen Lösungen gegen Blackbox-KI."
+        },
+        "it": {
+          "name": "protezione dei whistleblower (soluzione all'IA a scatola nera)",
+          "description": "«protezione dei whistleblower» è una delle soluzioni all'IA a scatola nera confrontate."
+        },
+        "fr": {
+          "name": "protection des lanceurs d'alerte (solution à l'IA boîte noire)",
+          "description": "« protection des lanceurs d'alerte » est l'une des solutions à l'IA boîte noire comparées."
+        },
+        "es": {
+          "name": "protección de los denunciantes (solución a la IA de caja negra)",
+          "description": "«protección de los denunciantes» es una de las soluciones a la IA de caja negra comparadas."
+        },
+        "zh": {
+          "name": "举报人保护（黑箱人工智能解决方案）",
+          "description": "“举报人保护”是所比较的黑箱人工智能解决方案之一。"
+        },
+        "ar": {
+          "name": "حماية المبلّغين عن المخالفات (حل الذكاء الاصطناعي ذي الصندوق الأسود)",
+          "description": "«حماية المبلّغين عن المخالفات» هو أحد حلول الذكاء الاصطناعي ذي الصندوق الأسود المقارنة."
+        }
+      }
     },
     {
       "name": "model documentation",
       "from": "documentation",
       "verb": "of",
-      "to": "model"
+      "to": "model",
+      "translations": {
+        "de": {
+          "name": "Modelldokumentation"
+        },
+        "it": {
+          "name": "documentazione del modello"
+        },
+        "fr": {
+          "name": "documentation du modèle"
+        },
+        "es": {
+          "name": "documentación del modelo"
+        },
+        "zh": {
+          "name": "模型文档"
+        },
+        "ar": {
+          "name": "توثيق النموذج"
+        }
+      }
     },
     {
       "name": "open model documentation",
       "from": "model documentation",
       "verb": "kind of",
       "to": "open",
-      "description": "a public description of the data, training, limits and intended use of a model; includes model cards"
+      "description": "a public description of the data, training, limits and intended use of a model; includes model cards",
+      "translations": {
+        "de": {
+          "name": "offene Modelldokumentation",
+          "description": "eine öffentliche Beschreibung der Daten, des Trainings, der Grenzen und der vorgesehenen Verwendung eines Modells; umfasst Model Cards"
+        },
+        "it": {
+          "name": "documentazione aperta del modello",
+          "description": "una descrizione pubblica dei dati, dell'addestramento, dei limiti e dell'uso previsto di un modello; comprende le model card"
+        },
+        "fr": {
+          "name": "documentation ouverte du modèle",
+          "description": "une description publique des données, de l'entraînement, des limites et de l'usage prévu d'un modèle ; inclut les fiches de modèle"
+        },
+        "es": {
+          "name": "documentación abierta del modelo",
+          "description": "una descripción pública de los datos, el entrenamiento, los límites y el uso previsto de un modelo; incluye las fichas de modelo"
+        },
+        "zh": {
+          "name": "公开模型文档",
+          "description": "对模型的数据、训练、局限和预期用途的公开说明；包括模型卡"
+        },
+        "ar": {
+          "name": "توثيق مفتوح للنموذج",
+          "description": "وصف عام لبيانات النموذج وتدريبه وحدوده والاستخدام المقصود منه؛ ويشمل بطاقات النماذج"
+        }
+      }
     },
     {
       "name": "open model documentation (black-box AI solution)",
       "from": "open model documentation",
       "verb": "is a",
       "to": "black-box AI solution",
-      "description": "'open model documentation' is one of the compared black-box AI solutions."
+      "description": "'open model documentation' is one of the compared black-box AI solutions.",
+      "translations": {
+        "de": {
+          "name": "offene Modelldokumentation (Lösung gegen Blackbox-KI)",
+          "description": "„offene Modelldokumentation“ ist eine der verglichenen Lösungen gegen Blackbox-KI."
+        },
+        "it": {
+          "name": "documentazione aperta del modello (soluzione all'IA a scatola nera)",
+          "description": "«documentazione aperta del modello» è una delle soluzioni all'IA a scatola nera confrontate."
+        },
+        "fr": {
+          "name": "documentation ouverte du modèle (solution à l'IA boîte noire)",
+          "description": "« documentation ouverte du modèle » est l'une des solutions à l'IA boîte noire comparées."
+        },
+        "es": {
+          "name": "documentación abierta del modelo (solución a la IA de caja negra)",
+          "description": "«documentación abierta del modelo» es una de las soluciones a la IA de caja negra comparadas."
+        },
+        "zh": {
+          "name": "公开模型文档（黑箱人工智能解决方案）",
+          "description": "“公开模型文档”是所比较的黑箱人工智能解决方案之一。"
+        },
+        "ar": {
+          "name": "توثيق مفتوح للنموذج (حل الذكاء الاصطناعي ذي الصندوق الأسود)",
+          "description": "«توثيق مفتوح للنموذج» هو أحد حلول الذكاء الاصطناعي ذي الصندوق الأسود المقارنة."
+        }
+      }
     },
     {
       "name": "data governance",
       "from": "governance",
       "verb": "of",
       "to": "data",
-      "description": "rules on which data a model may be trained on and how it is documented"
+      "description": "rules on which data a model may be trained on and how it is documented",
+      "translations": {
+        "de": {
+          "name": "Daten-Governance",
+          "description": "Regeln dazu, mit welchen Daten ein Modell trainiert werden darf und wie diese dokumentiert werden"
+        },
+        "it": {
+          "name": "governance dei dati",
+          "description": "regole su quali dati possono essere usati per addestrare un modello e su come sono documentati"
+        },
+        "fr": {
+          "name": "gouvernance des données",
+          "description": "règles sur les données sur lesquelles un modèle peut être entraîné et sur la manière dont elles sont documentées"
+        },
+        "es": {
+          "name": "gobernanza de datos",
+          "description": "normas sobre con qué datos puede entrenarse un modelo y cómo se documentan"
+        },
+        "zh": {
+          "name": "数据治理",
+          "description": "关于模型可用哪些数据训练以及如何记录这些数据的规则"
+        },
+        "ar": {
+          "name": "حوكمة البيانات",
+          "description": "قواعد تحدد البيانات التي يجوز تدريب النموذج عليها وكيفية توثيقها"
+        }
+      }
     },
     {
       "name": "data governance (black-box AI solution)",
       "from": "data governance",
       "verb": "is a",
       "to": "black-box AI solution",
-      "description": "'data governance' is one of the compared black-box AI solutions."
+      "description": "'data governance' is one of the compared black-box AI solutions.",
+      "translations": {
+        "de": {
+          "name": "Daten-Governance (Lösung gegen Blackbox-KI)",
+          "description": "„Daten-Governance“ ist eine der verglichenen Lösungen gegen Blackbox-KI."
+        },
+        "it": {
+          "name": "governance dei dati (soluzione all'IA a scatola nera)",
+          "description": "«governance dei dati» è una delle soluzioni all'IA a scatola nera confrontate."
+        },
+        "fr": {
+          "name": "gouvernance des données (solution à l'IA boîte noire)",
+          "description": "« gouvernance des données » est l'une des solutions à l'IA boîte noire comparées."
+        },
+        "es": {
+          "name": "gobernanza de datos (solución a la IA de caja negra)",
+          "description": "«gobernanza de datos» es una de las soluciones a la IA de caja negra comparadas."
+        },
+        "zh": {
+          "name": "数据治理（黑箱人工智能解决方案）",
+          "description": "“数据治理”是所比较的黑箱人工智能解决方案之一。"
+        },
+        "ar": {
+          "name": "حوكمة البيانات (حل الذكاء الاصطناعي ذي الصندوق الأسود)",
+          "description": "«حوكمة البيانات» هو أحد حلول الذكاء الاصطناعي ذي الصندوق الأسود المقارنة."
+        }
+      }
     },
     {
       "name": "copyright licensing",
       "from": "licensing",
       "verb": "of",
       "to": "copyright",
-      "description": "training data is licensed from its authors instead of scraped"
+      "description": "training data is licensed from its authors instead of scraped",
+      "translations": {
+        "de": {
+          "name": "urheberrechtliche Lizenzierung",
+          "description": "Trainingsdaten werden von ihren Urhebern lizenziert, statt durch Scraping gesammelt zu werden"
+        },
+        "it": {
+          "name": "concessione di licenze sul diritto d'autore",
+          "description": "i dati di addestramento sono ottenuti in licenza dai loro autori invece di essere raccolti tramite scraping"
+        },
+        "fr": {
+          "name": "octroi de licences de droit d'auteur",
+          "description": "les données d'entraînement sont obtenues sous licence auprès de leurs auteurs au lieu d'être collectées par moissonnage"
+        },
+        "es": {
+          "name": "concesión de licencias de derechos de autor",
+          "description": "los datos de entrenamiento se obtienen con licencia de sus autores en lugar de extraerse mediante scraping"
+        },
+        "zh": {
+          "name": "版权许可",
+          "description": "训练数据从其作者处获得许可，而不是通过抓取获得"
+        },
+        "ar": {
+          "name": "منح تراخيص حق المؤلف",
+          "description": "تُرخَّص بيانات التدريب من مؤلفيها بدلاً من جمعها بالكشط الآلي"
+        }
+      }
     },
     {
       "name": "copyright licensing (black-box AI solution)",
       "from": "copyright licensing",
       "verb": "is a",
       "to": "black-box AI solution",
-      "description": "'copyright licensing' is one of the compared black-box AI solutions."
+      "description": "'copyright licensing' is one of the compared black-box AI solutions.",
+      "translations": {
+        "de": {
+          "name": "urheberrechtliche Lizenzierung (Lösung gegen Blackbox-KI)",
+          "description": "„urheberrechtliche Lizenzierung“ ist eine der verglichenen Lösungen gegen Blackbox-KI."
+        },
+        "it": {
+          "name": "concessione di licenze sul diritto d'autore (soluzione all'IA a scatola nera)",
+          "description": "«concessione di licenze sul diritto d'autore» è una delle soluzioni all'IA a scatola nera confrontate."
+        },
+        "fr": {
+          "name": "octroi de licences de droit d'auteur (solution à l'IA boîte noire)",
+          "description": "« octroi de licences de droit d'auteur » est l'une des solutions à l'IA boîte noire comparées."
+        },
+        "es": {
+          "name": "concesión de licencias de derechos de autor (solución a la IA de caja negra)",
+          "description": "«concesión de licencias de derechos de autor» es una de las soluciones a la IA de caja negra comparadas."
+        },
+        "zh": {
+          "name": "版权许可（黑箱人工智能解决方案）",
+          "description": "“版权许可”是所比较的黑箱人工智能解决方案之一。"
+        },
+        "ar": {
+          "name": "منح تراخيص حق المؤلف (حل الذكاء الاصطناعي ذي الصندوق الأسود)",
+          "description": "«منح تراخيص حق المؤلف» هو أحد حلول الذكاء الاصطناعي ذي الصندوق الأسود المقارنة."
+        }
+      }
     },
     {
       "name": "privacy by design",
       "from": "design",
       "verb": "with",
       "to": "privacy",
-      "description": "personal data is protected in the model and the pipeline from the start"
+      "description": "personal data is protected in the model and the pipeline from the start",
+      "translations": {
+        "de": {
+          "name": "Datenschutz durch Technikgestaltung",
+          "description": "personenbezogene Daten werden im Modell und in der Verarbeitungskette von Anfang an geschützt"
+        },
+        "it": {
+          "name": "protezione dei dati fin dalla progettazione",
+          "description": "i dati personali sono protetti nel modello e nella pipeline fin dall'inizio"
+        },
+        "fr": {
+          "name": "protection des données dès la conception",
+          "description": "les données personnelles sont protégées dans le modèle et dans la chaîne de traitement dès le départ"
+        },
+        "es": {
+          "name": "protección de datos desde el diseño",
+          "description": "los datos personales se protegen en el modelo y en la cadena de procesamiento desde el principio"
+        },
+        "zh": {
+          "name": "通过设计保护隐私",
+          "description": "个人数据从一开始就在模型和处理流程中受到保护"
+        },
+        "ar": {
+          "name": "خصوصية منذ التصميم",
+          "description": "تُحمى البيانات الشخصية في النموذج وفي سلسلة المعالجة منذ البداية"
+        }
+      }
     },
     {
       "name": "privacy by design (black-box AI solution)",
       "from": "privacy by design",
       "verb": "is a",
       "to": "black-box AI solution",
-      "description": "'privacy by design' is one of the compared black-box AI solutions."
+      "description": "'privacy by design' is one of the compared black-box AI solutions.",
+      "translations": {
+        "de": {
+          "name": "Datenschutz durch Technikgestaltung (Lösung gegen Blackbox-KI)",
+          "description": "„Datenschutz durch Technikgestaltung“ ist eine der verglichenen Lösungen gegen Blackbox-KI."
+        },
+        "it": {
+          "name": "protezione dei dati fin dalla progettazione (soluzione all'IA a scatola nera)",
+          "description": "«protezione dei dati fin dalla progettazione» è una delle soluzioni all'IA a scatola nera confrontate."
+        },
+        "fr": {
+          "name": "protection des données dès la conception (solution à l'IA boîte noire)",
+          "description": "« protection des données dès la conception » est l'une des solutions à l'IA boîte noire comparées."
+        },
+        "es": {
+          "name": "protección de datos desde el diseño (solución a la IA de caja negra)",
+          "description": "«protección de datos desde el diseño» es una de las soluciones a la IA de caja negra comparadas."
+        },
+        "zh": {
+          "name": "通过设计保护隐私（黑箱人工智能解决方案）",
+          "description": "“通过设计保护隐私”是所比较的黑箱人工智能解决方案之一。"
+        },
+        "ar": {
+          "name": "خصوصية منذ التصميم (حل الذكاء الاصطناعي ذي الصندوق الأسود)",
+          "description": "«خصوصية منذ التصميم» هو أحد حلول الذكاء الاصطناعي ذي الصندوق الأسود المقارنة."
+        }
+      }
     },
     {
       "name": "bias testing",
       "from": "testing",
       "verb": "of",
       "to": "bias",
-      "description": "systematic tests of the answers of a model across groups and topics before and after release"
+      "description": "systematic tests of the answers of a model across groups and topics before and after release",
+      "translations": {
+        "de": {
+          "name": "Bias-Tests",
+          "description": "systematische Tests der Antworten eines Modells über Gruppen und Themen hinweg vor und nach der Veröffentlichung"
+        },
+        "it": {
+          "name": "test dei bias",
+          "description": "test sistematici delle risposte di un modello tra gruppi e argomenti diversi prima e dopo il rilascio"
+        },
+        "fr": {
+          "name": "tests de biais",
+          "description": "tests systématiques des réponses d'un modèle à travers les groupes et les sujets avant et après la mise à disposition"
+        },
+        "es": {
+          "name": "pruebas de sesgo",
+          "description": "pruebas sistemáticas de las respuestas de un modelo entre grupos y temas antes y después de su publicación"
+        },
+        "zh": {
+          "name": "偏差测试",
+          "description": "在发布前后针对不同群体和主题对模型的回答进行的系统测试"
+        },
+        "ar": {
+          "name": "اختبار التحيز",
+          "description": "اختبارات منهجية لإجابات النموذج عبر الفئات والموضوعات قبل الإطلاق وبعده"
+        }
+      }
     },
     {
       "name": "bias testing (black-box AI solution)",
       "from": "bias testing",
       "verb": "is a",
       "to": "black-box AI solution",
-      "description": "'bias testing' is one of the compared black-box AI solutions."
+      "description": "'bias testing' is one of the compared black-box AI solutions.",
+      "translations": {
+        "de": {
+          "name": "Bias-Tests (Lösung gegen Blackbox-KI)",
+          "description": "„Bias-Tests“ ist eine der verglichenen Lösungen gegen Blackbox-KI."
+        },
+        "it": {
+          "name": "test dei bias (soluzione all'IA a scatola nera)",
+          "description": "«test dei bias» è una delle soluzioni all'IA a scatola nera confrontate."
+        },
+        "fr": {
+          "name": "tests de biais (solution à l'IA boîte noire)",
+          "description": "« tests de biais » est l'une des solutions à l'IA boîte noire comparées."
+        },
+        "es": {
+          "name": "pruebas de sesgo (solución a la IA de caja negra)",
+          "description": "«pruebas de sesgo» es una de las soluciones a la IA de caja negra comparadas."
+        },
+        "zh": {
+          "name": "偏差测试（黑箱人工智能解决方案）",
+          "description": "“偏差测试”是所比较的黑箱人工智能解决方案之一。"
+        },
+        "ar": {
+          "name": "اختبار التحيز (حل الذكاء الاصطناعي ذي الصندوق الأسود)",
+          "description": "«اختبار التحيز» هو أحد حلول الذكاء الاصطناعي ذي الصندوق الأسود المقارنة."
+        }
+      }
     },
     {
       "name": "energy efficiency",
@@ -848,144 +3132,672 @@
       "from": "standards",
       "verb": "of",
       "to": "energy efficiency",
-      "description": "limits and disclosure of the energy a model consumes"
+      "description": "limits and disclosure of the energy a model consumes",
+      "translations": {
+        "de": {
+          "name": "Energieeffizienzstandards",
+          "description": "Grenzwerte und Offenlegung der Energie, die ein Modell verbraucht"
+        },
+        "it": {
+          "name": "norme di efficienza energetica",
+          "description": "limiti e divulgazione dell'energia consumata da un modello"
+        },
+        "fr": {
+          "name": "normes d'efficacité énergétique",
+          "description": "limites et publication de l'énergie qu'un modèle consomme"
+        },
+        "es": {
+          "name": "normas de eficiencia energética",
+          "description": "límites y divulgación de la energía que consume un modelo"
+        },
+        "zh": {
+          "name": "能源效率标准",
+          "description": "对模型所消耗能源的限制和披露"
+        },
+        "ar": {
+          "name": "معايير كفاءة الطاقة",
+          "description": "حدود للطاقة التي يستهلكها النموذج والإفصاح عنها"
+        }
+      }
     },
     {
       "name": "energy efficiency standards (black-box AI solution)",
       "from": "energy efficiency standards",
       "verb": "is a",
       "to": "black-box AI solution",
-      "description": "'energy efficiency standards' is one of the compared black-box AI solutions."
+      "description": "'energy efficiency standards' is one of the compared black-box AI solutions.",
+      "translations": {
+        "de": {
+          "name": "Energieeffizienzstandards (Lösung gegen Blackbox-KI)",
+          "description": "„Energieeffizienzstandards“ ist eine der verglichenen Lösungen gegen Blackbox-KI."
+        },
+        "it": {
+          "name": "norme di efficienza energetica (soluzione all'IA a scatola nera)",
+          "description": "«norme di efficienza energetica» è una delle soluzioni all'IA a scatola nera confrontate."
+        },
+        "fr": {
+          "name": "normes d'efficacité énergétique (solution à l'IA boîte noire)",
+          "description": "« normes d'efficacité énergétique » est l'une des solutions à l'IA boîte noire comparées."
+        },
+        "es": {
+          "name": "normas de eficiencia energética (solución a la IA de caja negra)",
+          "description": "«normas de eficiencia energética» es una de las soluciones a la IA de caja negra comparadas."
+        },
+        "zh": {
+          "name": "能源效率标准（黑箱人工智能解决方案）",
+          "description": "“能源效率标准”是所比较的黑箱人工智能解决方案之一。"
+        },
+        "ar": {
+          "name": "معايير كفاءة الطاقة (حل الذكاء الاصطناعي ذي الصندوق الأسود)",
+          "description": "«معايير كفاءة الطاقة» هو أحد حلول الذكاء الاصطناعي ذي الصندوق الأسود المقارنة."
+        }
+      }
     },
     {
       "name": "antitrust for AI",
       "from": "antitrust",
       "verb": "in",
       "to": "AI",
-      "description": "preventing that a few companies control the models, the chips and the data"
+      "description": "preventing that a few companies control the models, the chips and the data",
+      "translations": {
+        "de": {
+          "name": "Kartellrecht für KI",
+          "description": "verhindern, dass wenige Unternehmen die Modelle, die Chips und die Daten kontrollieren"
+        },
+        "it": {
+          "name": "antitrust per l'IA",
+          "description": "impedire che poche aziende controllino i modelli, i chip e i dati"
+        },
+        "fr": {
+          "name": "droit de la concurrence pour l'IA",
+          "description": "empêcher que quelques entreprises contrôlent les modèles, les puces et les données"
+        },
+        "es": {
+          "name": "antimonopolio para la IA",
+          "description": "impedir que unas pocas empresas controlen los modelos, los chips y los datos"
+        },
+        "zh": {
+          "name": "人工智能反垄断",
+          "description": "防止少数公司控制模型、芯片和数据"
+        },
+        "ar": {
+          "name": "مكافحة الاحتكار في الذكاء الاصطناعي",
+          "description": "منع سيطرة عدد قليل من الشركات على النماذج والرقائق والبيانات"
+        }
+      }
     },
     {
       "name": "antitrust for AI (black-box AI solution)",
       "from": "antitrust for AI",
       "verb": "is a",
       "to": "black-box AI solution",
-      "description": "'antitrust for AI' is one of the compared black-box AI solutions."
+      "description": "'antitrust for AI' is one of the compared black-box AI solutions.",
+      "translations": {
+        "de": {
+          "name": "Kartellrecht für KI (Lösung gegen Blackbox-KI)",
+          "description": "„Kartellrecht für KI“ ist eine der verglichenen Lösungen gegen Blackbox-KI."
+        },
+        "it": {
+          "name": "antitrust per l'IA (soluzione all'IA a scatola nera)",
+          "description": "«antitrust per l'IA» è una delle soluzioni all'IA a scatola nera confrontate."
+        },
+        "fr": {
+          "name": "droit de la concurrence pour l'IA (solution à l'IA boîte noire)",
+          "description": "« droit de la concurrence pour l'IA » est l'une des solutions à l'IA boîte noire comparées."
+        },
+        "es": {
+          "name": "antimonopolio para la IA (solución a la IA de caja negra)",
+          "description": "«antimonopolio para la IA» es una de las soluciones a la IA de caja negra comparadas."
+        },
+        "zh": {
+          "name": "人工智能反垄断（黑箱人工智能解决方案）",
+          "description": "“人工智能反垄断”是所比较的黑箱人工智能解决方案之一。"
+        },
+        "ar": {
+          "name": "مكافحة الاحتكار في الذكاء الاصطناعي (حل الذكاء الاصطناعي ذي الصندوق الأسود)",
+          "description": "«مكافحة الاحتكار في الذكاء الاصطناعي» هو أحد حلول الذكاء الاصطناعي ذي الصندوق الأسود المقارنة."
+        }
+      }
     },
     {
       "name": "public AI infrastructure",
       "from": "infrastructure",
       "verb": "of",
       "to": "public AI",
-      "description": "public computing, data and models that researchers and administrations can use without a private provider"
+      "description": "public computing, data and models that researchers and administrations can use without a private provider",
+      "translations": {
+        "de": {
+          "name": "öffentliche KI-Infrastruktur",
+          "description": "öffentliche Rechenkapazität, Daten und Modelle, die Forschende und Verwaltungen ohne privaten Anbieter nutzen können"
+        },
+        "it": {
+          "name": "infrastruttura di IA pubblica",
+          "description": "capacità di calcolo, dati e modelli pubblici che ricercatori e amministrazioni possono usare senza un fornitore privato"
+        },
+        "fr": {
+          "name": "infrastructure d'IA publique",
+          "description": "capacités de calcul, données et modèles publics que les chercheurs et les administrations peuvent utiliser sans fournisseur privé"
+        },
+        "es": {
+          "name": "infraestructura de IA pública",
+          "description": "capacidad de cómputo, datos y modelos públicos que los investigadores y las administraciones pueden usar sin un proveedor privado"
+        },
+        "zh": {
+          "name": "公共人工智能基础设施",
+          "description": "研究人员和行政机构无需私人提供者即可使用的公共算力、数据和模型"
+        },
+        "ar": {
+          "name": "بنية تحتية للذكاء الاصطناعي العمومي",
+          "description": "قدرة حاسوبية وبيانات ونماذج عامة يستطيع الباحثون والإدارات استخدامها دون مزود خاص"
+        }
+      }
     },
     {
       "name": "public AI infrastructure (black-box AI solution)",
       "from": "public AI infrastructure",
       "verb": "is a",
       "to": "black-box AI solution",
-      "description": "'public AI infrastructure' is one of the compared black-box AI solutions."
+      "description": "'public AI infrastructure' is one of the compared black-box AI solutions.",
+      "translations": {
+        "de": {
+          "name": "öffentliche KI-Infrastruktur (Lösung gegen Blackbox-KI)",
+          "description": "„öffentliche KI-Infrastruktur“ ist eine der verglichenen Lösungen gegen Blackbox-KI."
+        },
+        "it": {
+          "name": "infrastruttura di IA pubblica (soluzione all'IA a scatola nera)",
+          "description": "«infrastruttura di IA pubblica» è una delle soluzioni all'IA a scatola nera confrontate."
+        },
+        "fr": {
+          "name": "infrastructure d'IA publique (solution à l'IA boîte noire)",
+          "description": "« infrastructure d'IA publique » est l'une des solutions à l'IA boîte noire comparées."
+        },
+        "es": {
+          "name": "infraestructura de IA pública (solución a la IA de caja negra)",
+          "description": "«infraestructura de IA pública» es una de las soluciones a la IA de caja negra comparadas."
+        },
+        "zh": {
+          "name": "公共人工智能基础设施（黑箱人工智能解决方案）",
+          "description": "“公共人工智能基础设施”是所比较的黑箱人工智能解决方案之一。"
+        },
+        "ar": {
+          "name": "بنية تحتية للذكاء الاصطناعي العمومي (حل الذكاء الاصطناعي ذي الصندوق الأسود)",
+          "description": "«بنية تحتية للذكاء الاصطناعي العمومي» هو أحد حلول الذكاء الاصطناعي ذي الصندوق الأسود المقارنة."
+        }
+      }
     },
     {
       "name": "open-source",
       "from": "source",
       "verb": "kind of",
-      "to": "open"
+      "to": "open",
+      "translations": {
+        "de": {
+          "name": "Open Source"
+        },
+        "it": {
+          "name": "open source"
+        },
+        "fr": {
+          "name": "open source"
+        },
+        "es": {
+          "name": "código abierto"
+        },
+        "zh": {
+          "name": "开源"
+        },
+        "ar": {
+          "name": "مفتوح المصدر"
+        }
+      }
     },
     {
       "name": "open-source models",
       "from": "models",
       "verb": "kind of",
       "to": "open-source",
-      "description": "models whose weights and code are published, so that anyone can inspect, test and correct them"
+      "description": "models whose weights and code are published, so that anyone can inspect, test and correct them",
+      "translations": {
+        "de": {
+          "name": "Open-Source-Modelle",
+          "description": "Modelle, deren Gewichte und Code veröffentlicht sind, sodass jeder sie prüfen, testen und korrigieren kann"
+        },
+        "it": {
+          "name": "modelli open source",
+          "description": "modelli i cui pesi e il cui codice sono pubblicati, così che chiunque possa ispezionarli, testarli e correggerli"
+        },
+        "fr": {
+          "name": "modèles open source",
+          "description": "modèles dont les poids et le code sont publiés, de sorte que chacun puisse les inspecter, les tester et les corriger"
+        },
+        "es": {
+          "name": "modelos de código abierto",
+          "description": "modelos cuyos pesos y código se publican, de modo que cualquiera pueda inspeccionarlos, probarlos y corregirlos"
+        },
+        "zh": {
+          "name": "开源模型",
+          "description": "公开权重和代码的模型，任何人都可以检查、测试和修正它们"
+        },
+        "ar": {
+          "name": "نماذج مفتوحة المصدر",
+          "description": "نماذج تُنشر أوزانها وشيفرتها، بحيث يمكن لأي شخص فحصها واختبارها وتصحيحها"
+        }
+      }
     },
     {
       "name": "open-source models (black-box AI solution)",
       "from": "open-source models",
       "verb": "is a",
       "to": "black-box AI solution",
-      "description": "'open-source models' is one of the compared black-box AI solutions."
+      "description": "'open-source models' is one of the compared black-box AI solutions.",
+      "translations": {
+        "de": {
+          "name": "Open-Source-Modelle (Lösung gegen Blackbox-KI)",
+          "description": "„Open-Source-Modelle“ ist eine der verglichenen Lösungen gegen Blackbox-KI."
+        },
+        "it": {
+          "name": "modelli open source (soluzione all'IA a scatola nera)",
+          "description": "«modelli open source» è una delle soluzioni all'IA a scatola nera confrontate."
+        },
+        "fr": {
+          "name": "modèles open source (solution à l'IA boîte noire)",
+          "description": "« modèles open source » est l'une des solutions à l'IA boîte noire comparées."
+        },
+        "es": {
+          "name": "modelos de código abierto (solución a la IA de caja negra)",
+          "description": "«modelos de código abierto» es una de las soluciones a la IA de caja negra comparadas."
+        },
+        "zh": {
+          "name": "开源模型（黑箱人工智能解决方案）",
+          "description": "“开源模型”是所比较的黑箱人工智能解决方案之一。"
+        },
+        "ar": {
+          "name": "نماذج مفتوحة المصدر (حل الذكاء الاصطناعي ذي الصندوق الأسود)",
+          "description": "«نماذج مفتوحة المصدر» هو أحد حلول الذكاء الاصطناعي ذي الصندوق الأسود المقارنة."
+        }
+      }
     },
     {
       "name": "AI literacy",
       "from": "literacy",
       "verb": "of",
       "to": "AI",
-      "description": "teaching how a model works, where it fails and how an answer is checked"
+      "description": "teaching how a model works, where it fails and how an answer is checked",
+      "translations": {
+        "de": {
+          "name": "KI-Kompetenz",
+          "description": "Vermittlung, wie ein Modell funktioniert, wo es versagt und wie eine Antwort überprüft wird"
+        },
+        "it": {
+          "name": "alfabetizzazione in materia di IA",
+          "description": "insegnare come funziona un modello, dove sbaglia e come si verifica una risposta"
+        },
+        "fr": {
+          "name": "maîtrise de l'IA",
+          "description": "enseigner comment fonctionne un modèle, où il échoue et comment une réponse est vérifiée"
+        },
+        "es": {
+          "name": "alfabetización en materia de IA",
+          "description": "enseñar cómo funciona un modelo, dónde falla y cómo se comprueba una respuesta"
+        },
+        "zh": {
+          "name": "人工智能素养",
+          "description": "讲授模型如何运作、在哪里出错以及如何核查回答"
+        },
+        "ar": {
+          "name": "إلمام بالذكاء الاصطناعي",
+          "description": "تعليم كيفية عمل النموذج وأين يخفق وكيف يُتحقق من الإجابة"
+        }
+      }
     },
     {
       "name": "AI literacy (black-box AI solution)",
       "from": "AI literacy",
       "verb": "is a",
       "to": "black-box AI solution",
-      "description": "'AI literacy' is one of the compared black-box AI solutions."
+      "description": "'AI literacy' is one of the compared black-box AI solutions.",
+      "translations": {
+        "de": {
+          "name": "KI-Kompetenz (Lösung gegen Blackbox-KI)",
+          "description": "„KI-Kompetenz“ ist eine der verglichenen Lösungen gegen Blackbox-KI."
+        },
+        "it": {
+          "name": "alfabetizzazione in materia di IA (soluzione all'IA a scatola nera)",
+          "description": "«alfabetizzazione in materia di IA» è una delle soluzioni all'IA a scatola nera confrontate."
+        },
+        "fr": {
+          "name": "maîtrise de l'IA (solution à l'IA boîte noire)",
+          "description": "« maîtrise de l'IA » est l'une des solutions à l'IA boîte noire comparées."
+        },
+        "es": {
+          "name": "alfabetización en materia de IA (solución a la IA de caja negra)",
+          "description": "«alfabetización en materia de IA» es una de las soluciones a la IA de caja negra comparadas."
+        },
+        "zh": {
+          "name": "人工智能素养（黑箱人工智能解决方案）",
+          "description": "“人工智能素养”是所比较的黑箱人工智能解决方案之一。"
+        },
+        "ar": {
+          "name": "إلمام بالذكاء الاصطناعي (حل الذكاء الاصطناعي ذي الصندوق الأسود)",
+          "description": "«إلمام بالذكاء الاصطناعي» هو أحد حلول الذكاء الاصطناعي ذي الصندوق الأسود المقارنة."
+        }
+      }
     },
     {
       "name": "labor transition",
       "from": "transition",
       "verb": "of",
-      "to": "labor"
+      "to": "labor",
+      "translations": {
+        "de": {
+          "name": "Übergang der Arbeitskräfte"
+        },
+        "it": {
+          "name": "transizione della forza lavoro"
+        },
+        "fr": {
+          "name": "transition professionnelle"
+        },
+        "es": {
+          "name": "transición laboral"
+        },
+        "zh": {
+          "name": "劳工转型"
+        },
+        "ar": {
+          "name": "انتقال القوى العاملة"
+        }
+      }
     },
     {
       "name": "labor transition support",
       "from": "support",
       "verb": "of",
       "to": "labor transition",
-      "description": "retraining and income support for the workers whose jobs a model replaces"
+      "description": "retraining and income support for the workers whose jobs a model replaces",
+      "translations": {
+        "de": {
+          "name": "Unterstützung beim Übergang der Arbeitskräfte",
+          "description": "Umschulung und Einkommensunterstützung für die Beschäftigten, deren Arbeitsplätze ein Modell ersetzt"
+        },
+        "it": {
+          "name": "sostegno alla transizione della forza lavoro",
+          "description": "riqualificazione e sostegno al reddito per i lavoratori il cui posto di lavoro viene sostituito da un modello"
+        },
+        "fr": {
+          "name": "soutien à la transition professionnelle",
+          "description": "reconversion et soutien du revenu pour les travailleurs dont un modèle remplace l'emploi"
+        },
+        "es": {
+          "name": "apoyo a la transición laboral",
+          "description": "reconversión profesional y apoyo a los ingresos para los trabajadores cuyos empleos sustituye un modelo"
+        },
+        "zh": {
+          "name": "劳工转型支持",
+          "description": "为工作被模型取代的劳动者提供再培训和收入支持"
+        },
+        "ar": {
+          "name": "دعم انتقال القوى العاملة",
+          "description": "إعادة تأهيل ودعم للدخل للعمال الذين يحل نموذج محل وظائفهم"
+        }
+      }
     },
     {
       "name": "labor transition support (black-box AI solution)",
       "from": "labor transition support",
       "verb": "is a",
       "to": "black-box AI solution",
-      "description": "'labor transition support' is one of the compared black-box AI solutions."
+      "description": "'labor transition support' is one of the compared black-box AI solutions.",
+      "translations": {
+        "de": {
+          "name": "Unterstützung beim Übergang der Arbeitskräfte (Lösung gegen Blackbox-KI)",
+          "description": "„Unterstützung beim Übergang der Arbeitskräfte“ ist eine der verglichenen Lösungen gegen Blackbox-KI."
+        },
+        "it": {
+          "name": "sostegno alla transizione della forza lavoro (soluzione all'IA a scatola nera)",
+          "description": "«sostegno alla transizione della forza lavoro» è una delle soluzioni all'IA a scatola nera confrontate."
+        },
+        "fr": {
+          "name": "soutien à la transition professionnelle (solution à l'IA boîte noire)",
+          "description": "« soutien à la transition professionnelle » est l'une des solutions à l'IA boîte noire comparées."
+        },
+        "es": {
+          "name": "apoyo a la transición laboral (solución a la IA de caja negra)",
+          "description": "«apoyo a la transición laboral» es una de las soluciones a la IA de caja negra comparadas."
+        },
+        "zh": {
+          "name": "劳工转型支持（黑箱人工智能解决方案）",
+          "description": "“劳工转型支持”是所比较的黑箱人工智能解决方案之一。"
+        },
+        "ar": {
+          "name": "دعم انتقال القوى العاملة (حل الذكاء الاصطناعي ذي الصندوق الأسود)",
+          "description": "«دعم انتقال القوى العاملة» هو أحد حلول الذكاء الاصطناعي ذي الصندوق الأسود المقارنة."
+        }
+      }
     },
     {
       "name": "AI treaties",
       "from": "treaties",
       "verb": "on",
-      "to": "AI"
+      "to": "AI",
+      "translations": {
+        "de": {
+          "name": "KI-Verträge"
+        },
+        "it": {
+          "name": "trattati sull'IA"
+        },
+        "fr": {
+          "name": "traités sur l'IA"
+        },
+        "es": {
+          "name": "tratados sobre IA"
+        },
+        "zh": {
+          "name": "人工智能条约"
+        },
+        "ar": {
+          "name": "معاهدات الذكاء الاصطناعي"
+        }
+      }
     },
     {
       "name": "international AI treaties",
       "from": "AI treaties",
       "verb": "kind of",
       "to": "international",
-      "description": "agreements between countries on the rules for the largest models"
+      "description": "agreements between countries on the rules for the largest models",
+      "translations": {
+        "de": {
+          "name": "internationale KI-Verträge",
+          "description": "Abkommen zwischen Staaten über die Regeln für die größten Modelle"
+        },
+        "it": {
+          "name": "trattati internazionali sull'IA",
+          "description": "accordi tra paesi sulle regole per i modelli più grandi"
+        },
+        "fr": {
+          "name": "traités internationaux sur l'IA",
+          "description": "accords entre pays sur les règles applicables aux plus grands modèles"
+        },
+        "es": {
+          "name": "tratados internacionales sobre IA",
+          "description": "acuerdos entre países sobre las normas para los modelos más grandes"
+        },
+        "zh": {
+          "name": "国际人工智能条约",
+          "description": "各国之间关于最大模型规则的协议"
+        },
+        "ar": {
+          "name": "معاهدات دولية بشأن الذكاء الاصطناعي",
+          "description": "اتفاقيات بين الدول بشأن قواعد أكبر النماذج"
+        }
+      }
     },
     {
       "name": "international AI treaties (black-box AI solution)",
       "from": "international AI treaties",
       "verb": "is a",
       "to": "black-box AI solution",
-      "description": "'international AI treaties' is one of the compared black-box AI solutions."
+      "description": "'international AI treaties' is one of the compared black-box AI solutions.",
+      "translations": {
+        "de": {
+          "name": "internationale KI-Verträge (Lösung gegen Blackbox-KI)",
+          "description": "„internationale KI-Verträge“ ist eine der verglichenen Lösungen gegen Blackbox-KI."
+        },
+        "it": {
+          "name": "trattati internazionali sull'IA (soluzione all'IA a scatola nera)",
+          "description": "«trattati internazionali sull'IA» è una delle soluzioni all'IA a scatola nera confrontate."
+        },
+        "fr": {
+          "name": "traités internationaux sur l'IA (solution à l'IA boîte noire)",
+          "description": "« traités internationaux sur l'IA » est l'une des solutions à l'IA boîte noire comparées."
+        },
+        "es": {
+          "name": "tratados internacionales sobre IA (solución a la IA de caja negra)",
+          "description": "«tratados internacionales sobre IA» es una de las soluciones a la IA de caja negra comparadas."
+        },
+        "zh": {
+          "name": "国际人工智能条约（黑箱人工智能解决方案）",
+          "description": "“国际人工智能条约”是所比较的黑箱人工智能解决方案之一。"
+        },
+        "ar": {
+          "name": "معاهدات دولية بشأن الذكاء الاصطناعي (حل الذكاء الاصطناعي ذي الصندوق الأسود)",
+          "description": "«معاهدات دولية بشأن الذكاء الاصطناعي» هو أحد حلول الذكاء الاصطناعي ذي الصندوق الأسود المقارنة."
+        }
+      }
     },
     {
       "name": "voluntary commitments",
       "from": "commitments",
       "verb": "kind of",
       "to": "voluntary",
-      "description": "promises of the labs on safety, testing and disclosure without a legal duty"
+      "description": "promises of the labs on safety, testing and disclosure without a legal duty",
+      "translations": {
+        "de": {
+          "name": "freiwillige Zusagen",
+          "description": "Versprechen der Labore zu Sicherheit, Tests und Offenlegung ohne rechtliche Verpflichtung"
+        },
+        "it": {
+          "name": "impegni volontari",
+          "description": "promesse dei laboratori su sicurezza, test e divulgazione senza un obbligo legale"
+        },
+        "fr": {
+          "name": "engagements volontaires",
+          "description": "promesses des laboratoires en matière de sécurité, de tests et de divulgation sans obligation légale"
+        },
+        "es": {
+          "name": "compromisos voluntarios",
+          "description": "promesas de los laboratorios sobre seguridad, pruebas y divulgación sin obligación legal"
+        },
+        "zh": {
+          "name": "自愿承诺",
+          "description": "各实验室在无法律义务的情况下就安全、测试和信息披露作出的承诺"
+        },
+        "ar": {
+          "name": "التزامات طوعية",
+          "description": "وعود المختبرات بشأن السلامة والاختبار والإفصاح دون واجب قانوني"
+        }
+      }
     },
     {
       "name": "voluntary commitments (black-box AI solution)",
       "from": "voluntary commitments",
       "verb": "is a",
       "to": "black-box AI solution",
-      "description": "'voluntary commitments' is one of the compared black-box AI solutions."
+      "description": "'voluntary commitments' is one of the compared black-box AI solutions.",
+      "translations": {
+        "de": {
+          "name": "freiwillige Zusagen (Lösung gegen Blackbox-KI)",
+          "description": "„freiwillige Zusagen“ ist eine der verglichenen Lösungen gegen Blackbox-KI."
+        },
+        "it": {
+          "name": "impegni volontari (soluzione all'IA a scatola nera)",
+          "description": "«impegni volontari» è una delle soluzioni all'IA a scatola nera confrontate."
+        },
+        "fr": {
+          "name": "engagements volontaires (solution à l'IA boîte noire)",
+          "description": "« engagements volontaires » est l'une des solutions à l'IA boîte noire comparées."
+        },
+        "es": {
+          "name": "compromisos voluntarios (solución a la IA de caja negra)",
+          "description": "«compromisos voluntarios» es una de las soluciones a la IA de caja negra comparadas."
+        },
+        "zh": {
+          "name": "自愿承诺（黑箱人工智能解决方案）",
+          "description": "“自愿承诺”是所比较的黑箱人工智能解决方案之一。"
+        },
+        "ar": {
+          "name": "التزامات طوعية (حل الذكاء الاصطناعي ذي الصندوق الأسود)",
+          "description": "«التزامات طوعية» هو أحد حلول الذكاء الاصطناعي ذي الصندوق الأسود المقارنة."
+        }
+      }
     },
     {
       "name": "AI detectors",
       "from": "detectors",
       "verb": "of",
       "to": "AI",
-      "description": "tools that tell generated content from human content"
+      "description": "tools that tell generated content from human content",
+      "translations": {
+        "de": {
+          "name": "KI-Detektoren",
+          "description": "Werkzeuge, die generierte Inhalte von menschlichen Inhalten unterscheiden"
+        },
+        "it": {
+          "name": "rilevatori di IA",
+          "description": "strumenti che distinguono i contenuti generati da quelli umani"
+        },
+        "fr": {
+          "name": "détecteurs d'IA",
+          "description": "outils qui distinguent les contenus générés des contenus humains"
+        },
+        "es": {
+          "name": "detectores de IA",
+          "description": "herramientas que distinguen el contenido generado del contenido humano"
+        },
+        "zh": {
+          "name": "人工智能检测器",
+          "description": "区分生成内容与人类创作内容的工具"
+        },
+        "ar": {
+          "name": "كاشفات الذكاء الاصطناعي",
+          "description": "أدوات تميّز المحتوى المولَّد من المحتوى البشري"
+        }
+      }
     },
     {
       "name": "AI detectors (black-box AI solution)",
       "from": "AI detectors",
       "verb": "is a",
       "to": "black-box AI solution",
-      "description": "'AI detectors' is one of the compared black-box AI solutions."
+      "description": "'AI detectors' is one of the compared black-box AI solutions.",
+      "translations": {
+        "de": {
+          "name": "KI-Detektoren (Lösung gegen Blackbox-KI)",
+          "description": "„KI-Detektoren“ ist eine der verglichenen Lösungen gegen Blackbox-KI."
+        },
+        "it": {
+          "name": "rilevatori di IA (soluzione all'IA a scatola nera)",
+          "description": "«rilevatori di IA» è una delle soluzioni all'IA a scatola nera confrontate."
+        },
+        "fr": {
+          "name": "détecteurs d'IA (solution à l'IA boîte noire)",
+          "description": "« détecteurs d'IA » est l'une des solutions à l'IA boîte noire comparées."
+        },
+        "es": {
+          "name": "detectores de IA (solución a la IA de caja negra)",
+          "description": "«detectores de IA» es una de las soluciones a la IA de caja negra comparadas."
+        },
+        "zh": {
+          "name": "人工智能检测器（黑箱人工智能解决方案）",
+          "description": "“人工智能检测器”是所比较的黑箱人工智能解决方案之一。"
+        },
+        "ar": {
+          "name": "كاشفات الذكاء الاصطناعي (حل الذكاء الاصطناعي ذي الصندوق الأسود)",
+          "description": "«كاشفات الذكاء الاصطناعي» هو أحد حلول الذكاء الاصطناعي ذي الصندوق الأسود المقارنة."
+        }
+      }
     },
     {
       "name": "billion USD",
@@ -1055,31 +3867,137 @@
       "description": "the own columns of the table of the black-box AI solutions",
       "from": "black-box AI solution",
       "verb": "has a",
-      "to": "table column"
+      "to": "table column",
+      "translations": {
+        "de": {
+          "name": "Spalten der Lösungen gegen Blackbox-KI",
+          "description": "die eigenen Spalten der Tabelle der Lösungen gegen Blackbox-KI"
+        },
+        "it": {
+          "name": "colonne delle soluzioni all'IA a scatola nera",
+          "description": "le colonne proprie della tabella delle soluzioni all'IA a scatola nera"
+        },
+        "fr": {
+          "name": "colonnes des solutions à l'IA boîte noire",
+          "description": "les colonnes propres du tableau des solutions à l'IA boîte noire"
+        },
+        "es": {
+          "name": "columnas de las soluciones a la IA de caja negra",
+          "description": "las columnas propias de la tabla de las soluciones a la IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能解决方案列",
+          "description": "黑箱人工智能解决方案表格的专属列"
+        },
+        "ar": {
+          "name": "أعمدة حلول الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "الأعمدة الخاصة بجدول حلول الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "black-box AI solution columns solution",
       "from": "black-box AI solution columns",
       "verb": "has a",
-      "to": "solution"
+      "to": "solution",
+      "translations": {
+        "de": {
+          "name": "Spalte Lösung der Lösungen gegen Blackbox-KI"
+        },
+        "it": {
+          "name": "colonna soluzione delle soluzioni all'IA a scatola nera"
+        },
+        "fr": {
+          "name": "colonne solution des solutions à l'IA boîte noire"
+        },
+        "es": {
+          "name": "columna solución de las soluciones a la IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能解决方案的解决方案列"
+        },
+        "ar": {
+          "name": "عمود الحل لحلول الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "black-box AI solution columns loss reduction",
       "from": "black-box AI solution columns",
       "verb": "has a",
-      "to": "loss reduction in percent"
+      "to": "loss reduction in percent",
+      "translations": {
+        "de": {
+          "name": "Spalte Verlustreduktion der Lösungen gegen Blackbox-KI"
+        },
+        "it": {
+          "name": "colonna riduzione della perdita delle soluzioni all'IA a scatola nera"
+        },
+        "fr": {
+          "name": "colonne réduction de la perte des solutions à l'IA boîte noire"
+        },
+        "es": {
+          "name": "columna reducción de la pérdida de las soluciones a la IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能解决方案的损失削减列"
+        },
+        "ar": {
+          "name": "عمود تخفيض الخسارة لحلول الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "black-box AI solution columns potential gain in htp",
       "from": "black-box AI solution columns",
       "verb": "has a",
-      "to": "potential gain in htp"
+      "to": "potential gain in htp",
+      "translations": {
+        "de": {
+          "name": "Spalte potenzieller Gewinn in htp der Lösungen gegen Blackbox-KI"
+        },
+        "it": {
+          "name": "colonna guadagno potenziale in htp delle soluzioni all'IA a scatola nera"
+        },
+        "fr": {
+          "name": "colonne gain potentiel en htp des solutions à l'IA boîte noire"
+        },
+        "es": {
+          "name": "columna ganancia potencial en htp de las soluciones a la IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能解决方案的以 htp 计潜在增益列"
+        },
+        "ar": {
+          "name": "عمود الكسب المحتمل بـ htp لحلول الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "black-box AI solution columns initial effort",
       "from": "black-box AI solution columns",
       "verb": "has a",
-      "to": "initial effort in person year"
+      "to": "initial effort in person year",
+      "translations": {
+        "de": {
+          "name": "Spalte Anfangsaufwand der Lösungen gegen Blackbox-KI"
+        },
+        "it": {
+          "name": "colonna sforzo iniziale delle soluzioni all'IA a scatola nera"
+        },
+        "fr": {
+          "name": "colonne effort initial des solutions à l'IA boîte noire"
+        },
+        "es": {
+          "name": "columna esfuerzo inicial de las soluciones a la IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能解决方案的初始工作量列"
+        },
+        "ar": {
+          "name": "عمود الجهد الأولي لحلول الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "from": "black-box AI solution columns loss reduction",
@@ -1106,13 +4024,59 @@
       "description": "the own default sorting of the table of the black-box AI solutions, the biggest potential gain on top",
       "from": "black-box AI solution",
       "verb": "has a",
-      "to": "table sort"
+      "to": "table sort",
+      "translations": {
+        "de": {
+          "name": "Sortierung der Lösungen gegen Blackbox-KI",
+          "description": "die eigene Standardsortierung der Tabelle der Lösungen gegen Blackbox-KI, der größte potenzielle Gewinn oben"
+        },
+        "it": {
+          "name": "ordinamento delle soluzioni all'IA a scatola nera",
+          "description": "l'ordinamento predefinito proprio della tabella delle soluzioni all'IA a scatola nera, con il guadagno potenziale maggiore in alto"
+        },
+        "fr": {
+          "name": "tri des solutions à l'IA boîte noire",
+          "description": "le tri par défaut propre au tableau des solutions à l'IA boîte noire, le plus grand gain potentiel en haut"
+        },
+        "es": {
+          "name": "ordenación de las soluciones a la IA de caja negra",
+          "description": "la ordenación predeterminada propia de la tabla de las soluciones a la IA de caja negra, con la mayor ganancia potencial arriba"
+        },
+        "zh": {
+          "name": "黑箱人工智能解决方案排序",
+          "description": "黑箱人工智能解决方案表格的专属默认排序，最大潜在增益排在最上方"
+        },
+        "ar": {
+          "name": "فرز حلول الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "الفرز الافتراضي الخاص بجدول حلول الذكاء الاصطناعي ذي الصندوق الأسود، والكسب المحتمل الأكبر في الأعلى"
+        }
+      }
     },
     {
       "name": "black-box AI solution sort numeric descending of potential gain in htp",
       "from": "black-box AI solution sort",
       "verb": "has a",
-      "to": "numeric descending of potential gain in htp"
+      "to": "numeric descending of potential gain in htp",
+      "translations": {
+        "de": {
+          "name": "Sortierung der Lösungen gegen Blackbox-KI numerisch absteigend nach potenziellem Gewinn in htp"
+        },
+        "it": {
+          "name": "ordinamento delle soluzioni all'IA a scatola nera numerico decrescente per guadagno potenziale in htp"
+        },
+        "fr": {
+          "name": "tri des solutions à l'IA boîte noire numérique décroissant selon le gain potentiel en htp"
+        },
+        "es": {
+          "name": "ordenación de las soluciones a la IA de caja negra numérica descendente por ganancia potencial en htp"
+        },
+        "zh": {
+          "name": "黑箱人工智能解决方案按以 htp 计潜在增益数值降序排序"
+        },
+        "ar": {
+          "name": "فرز تنازلي رقمي لحلول الذكاء الاصطناعي ذي الصندوق الأسود حسب الكسب المحتمل بـ htp"
+        }
+      }
     },
     {
       "name": "percent htp",
@@ -1201,17 +4165,95 @@
     {
       "name": "Shevlane et al. 2023",
       "description": "Shevlane, T., Farquhar, S., Garfinkel, B., Phuong, M., Whittlestone, J., Leung, J., Kokotajlo, D., Marchal, N., Anderljung, M., Kolt, N., Ho, L., Siddarth, D., Avin, S., Hawkins, W., Kim, B., Gabriel, I., Bolina, V., Clark, J., Bengio, Y., Christiano, P., Dafoe, A. (2023) Model evaluation for extreme risks. arXiv:2305.15324",
-      "url": "https://arxiv.org/abs/2305.15324"
+      "url": "https://arxiv.org/abs/2305.15324",
+      "translations": {
+        "de": {
+          "name": "Shevlane et al. 2023",
+          "description": "Shevlane, T., Farquhar, S., Garfinkel, B., Phuong, M., Whittlestone, J., Leung, J., Kokotajlo, D., Marchal, N., Anderljung, M., Kolt, N., Ho, L., Siddarth, D., Avin, S., Hawkins, W., Kim, B., Gabriel, I., Bolina, V., Clark, J., Bengio, Y., Christiano, P., Dafoe, A. (2023) Model evaluation for extreme risks. arXiv:2305.15324"
+        },
+        "it": {
+          "name": "Shevlane et al. 2023",
+          "description": "Shevlane, T., Farquhar, S., Garfinkel, B., Phuong, M., Whittlestone, J., Leung, J., Kokotajlo, D., Marchal, N., Anderljung, M., Kolt, N., Ho, L., Siddarth, D., Avin, S., Hawkins, W., Kim, B., Gabriel, I., Bolina, V., Clark, J., Bengio, Y., Christiano, P., Dafoe, A. (2023) Model evaluation for extreme risks. arXiv:2305.15324"
+        },
+        "fr": {
+          "name": "Shevlane et al. 2023",
+          "description": "Shevlane, T., Farquhar, S., Garfinkel, B., Phuong, M., Whittlestone, J., Leung, J., Kokotajlo, D., Marchal, N., Anderljung, M., Kolt, N., Ho, L., Siddarth, D., Avin, S., Hawkins, W., Kim, B., Gabriel, I., Bolina, V., Clark, J., Bengio, Y., Christiano, P., Dafoe, A. (2023) Model evaluation for extreme risks. arXiv:2305.15324"
+        },
+        "es": {
+          "name": "Shevlane et al. 2023",
+          "description": "Shevlane, T., Farquhar, S., Garfinkel, B., Phuong, M., Whittlestone, J., Leung, J., Kokotajlo, D., Marchal, N., Anderljung, M., Kolt, N., Ho, L., Siddarth, D., Avin, S., Hawkins, W., Kim, B., Gabriel, I., Bolina, V., Clark, J., Bengio, Y., Christiano, P., Dafoe, A. (2023) Model evaluation for extreme risks. arXiv:2305.15324"
+        },
+        "zh": {
+          "name": "Shevlane et al. 2023",
+          "description": "Shevlane, T., Farquhar, S., Garfinkel, B., Phuong, M., Whittlestone, J., Leung, J., Kokotajlo, D., Marchal, N., Anderljung, M., Kolt, N., Ho, L., Siddarth, D., Avin, S., Hawkins, W., Kim, B., Gabriel, I., Bolina, V., Clark, J., Bengio, Y., Christiano, P., Dafoe, A. (2023) Model evaluation for extreme risks。arXiv:2305.15324"
+        },
+        "ar": {
+          "name": "Shevlane et al. 2023",
+          "description": "Shevlane, T., Farquhar, S., Garfinkel, B., Phuong, M., Whittlestone, J., Leung, J., Kokotajlo, D., Marchal, N., Anderljung, M., Kolt, N., Ho, L., Siddarth, D., Avin, S., Hawkins, W., Kim, B., Gabriel, I., Bolina, V., Clark, J., Bengio, Y., Christiano, P., Dafoe, A. (2023) Model evaluation for extreme risks. arXiv:2305.15324"
+        }
+      }
     },
     {
       "name": "Ganguli et al. 2022",
       "description": "Ganguli, D., Lovitt, L., Kernion, J., Askell, A., Bai, Y., et al. (2022) Red Teaming Language Models to Reduce Harms: Methods, Scaling Behaviors, and Lessons Learned. arXiv:2209.07858",
-      "url": "https://arxiv.org/abs/2209.07858"
+      "url": "https://arxiv.org/abs/2209.07858",
+      "translations": {
+        "de": {
+          "name": "Ganguli et al. 2022",
+          "description": "Ganguli, D., Lovitt, L., Kernion, J., Askell, A., Bai, Y., et al. (2022) Red Teaming Language Models to Reduce Harms: Methods, Scaling Behaviors, and Lessons Learned. arXiv:2209.07858"
+        },
+        "it": {
+          "name": "Ganguli et al. 2022",
+          "description": "Ganguli, D., Lovitt, L., Kernion, J., Askell, A., Bai, Y., et al. (2022) Red Teaming Language Models to Reduce Harms: Methods, Scaling Behaviors, and Lessons Learned. arXiv:2209.07858"
+        },
+        "fr": {
+          "name": "Ganguli et al. 2022",
+          "description": "Ganguli, D., Lovitt, L., Kernion, J., Askell, A., Bai, Y., et al. (2022) Red Teaming Language Models to Reduce Harms: Methods, Scaling Behaviors, and Lessons Learned. arXiv:2209.07858"
+        },
+        "es": {
+          "name": "Ganguli et al. 2022",
+          "description": "Ganguli, D., Lovitt, L., Kernion, J., Askell, A., Bai, Y., et al. (2022) Red Teaming Language Models to Reduce Harms: Methods, Scaling Behaviors, and Lessons Learned. arXiv:2209.07858"
+        },
+        "zh": {
+          "name": "Ganguli et al. 2022",
+          "description": "Ganguli, D., Lovitt, L., Kernion, J., Askell, A., Bai, Y., et al. (2022) Red Teaming Language Models to Reduce Harms: Methods, Scaling Behaviors, and Lessons Learned。arXiv:2209.07858"
+        },
+        "ar": {
+          "name": "Ganguli et al. 2022",
+          "description": "Ganguli, D., Lovitt, L., Kernion, J., Askell, A., Bai, Y., et al. (2022) Red Teaming Language Models to Reduce Harms: Methods, Scaling Behaviors, and Lessons Learned. arXiv:2209.07858"
+        }
+      }
     },
     {
       "name": "Council of the EU 2025",
       "description": "Council of the European Union (2025) Withdrawal of Commission proposals, ST 13873/25, list of proposals withdrawn by the Commission (C/2025/5423), including COM(2022) 496 on adapting non-contractual civil liability rules to artificial intelligence (AI Liability)",
-      "url": "https://data.consilium.europa.eu/doc/document/ST-13873-2025-INIT/en/pdf"
+      "url": "https://data.consilium.europa.eu/doc/document/ST-13873-2025-INIT/en/pdf",
+      "translations": {
+        "de": {
+          "name": "Council of the EU 2025",
+          "description": "Rat der Europäischen Union (2025) Rücknahme von Vorschlägen der Kommission, ST 13873/25, Liste der von der Kommission zurückgenommenen Vorschläge (C/2025/5423), darunter COM(2022) 496 über die Anpassung der Vorschriften über außervertragliche zivilrechtliche Haftung an künstliche Intelligenz (KI-Haftung)"
+        },
+        "it": {
+          "name": "Council of the EU 2025",
+          "description": "Consiglio dell'Unione europea (2025) Ritiro di proposte della Commissione, ST 13873/25, elenco delle proposte ritirate dalla Commissione (C/2025/5423), tra cui COM(2022) 496 relativa all'adeguamento delle norme in materia di responsabilità civile extracontrattuale all'intelligenza artificiale (responsabilità da IA)"
+        },
+        "fr": {
+          "name": "Council of the EU 2025",
+          "description": "Conseil de l'Union européenne (2025) Retrait de propositions de la Commission, ST 13873/25, liste des propositions retirées par la Commission (C/2025/5423), dont COM(2022) 496 relative à l'adaptation des règles en matière de responsabilité civile extracontractuelle au domaine de l'intelligence artificielle (responsabilité en matière d'IA)"
+        },
+        "es": {
+          "name": "Council of the EU 2025",
+          "description": "Consejo de la Unión Europea (2025) Retirada de propuestas de la Comisión, ST 13873/25, lista de las propuestas retiradas por la Comisión (C/2025/5423), entre ellas COM(2022) 496 relativa a la adaptación de las normas de responsabilidad civil extracontractual a la inteligencia artificial (responsabilidad en materia de IA)"
+        },
+        "zh": {
+          "name": "Council of the EU 2025",
+          "description": "欧盟理事会（2025）《撤回委员会提案》，ST 13873/25，委员会撤回的提案清单（C/2025/5423），其中包括关于使非合同民事责任规则适应人工智能的 COM(2022) 496（人工智能责任）"
+        },
+        "ar": {
+          "name": "Council of the EU 2025",
+          "description": "مجلس الاتحاد الأوروبي (2025) سحب مقترحات المفوضية، ST 13873/25، قائمة المقترحات التي سحبتها المفوضية (C/2025/5423)، ومنها COM(2022) 496 بشأن تكييف قواعد المسؤولية المدنية غير التعاقدية مع الذكاء الاصطناعي (المسؤولية عن الذكاء الاصطناعي)"
+        }
+      }
     },
     {
       "name": "Stanford AI Index 2026 Responsible AI",
@@ -1221,102 +4263,622 @@
     {
       "name": "EU AI Act 2024",
       "description": "European Parliament and Council of the European Union (2024) Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence (Artificial Intelligence Act). Official Journal of the European Union",
-      "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+      "translations": {
+        "de": {
+          "name": "EU AI Act 2024",
+          "description": "Europäisches Parlament und Rat der Europäischen Union (2024) Verordnung (EU) 2024/1689 zur Festlegung harmonisierter Vorschriften für künstliche Intelligenz (Verordnung über künstliche Intelligenz). Amtsblatt der Europäischen Union"
+        },
+        "it": {
+          "name": "EU AI Act 2024",
+          "description": "Parlamento europeo e Consiglio dell'Unione europea (2024) Regolamento (UE) 2024/1689 che stabilisce regole armonizzate sull'intelligenza artificiale (regolamento sull'intelligenza artificiale). Gazzetta ufficiale dell'Unione europea"
+        },
+        "fr": {
+          "name": "EU AI Act 2024",
+          "description": "Parlement européen et Conseil de l'Union européenne (2024) Règlement (UE) 2024/1689 établissant des règles harmonisées concernant l'intelligence artificielle (règlement sur l'intelligence artificielle). Journal officiel de l'Union européenne"
+        },
+        "es": {
+          "name": "EU AI Act 2024",
+          "description": "Parlamento Europeo y Consejo de la Unión Europea (2024) Reglamento (UE) 2024/1689 por el que se establecen normas armonizadas en materia de inteligencia artificial (Reglamento de Inteligencia Artificial). Diario Oficial de la Unión Europea"
+        },
+        "zh": {
+          "name": "EU AI Act 2024",
+          "description": "欧洲议会和欧盟理事会（2024）关于制定人工智能统一规则的（欧盟）2024/1689 号条例（《人工智能法》）。《欧盟官方公报》"
+        },
+        "ar": {
+          "name": "EU AI Act 2024",
+          "description": "البرلمان الأوروبي ومجلس الاتحاد الأوروبي (2024) اللائحة (الاتحاد الأوروبي) 2024/1689 التي تضع قواعد منسقة بشأن الذكاء الاصطناعي (قانون الذكاء الاصطناعي). الجريدة الرسمية للاتحاد الأوروبي"
+        }
+      }
     },
     {
       "name": "Sastry et al. 2024",
       "description": "Sastry, G., Heim, L., Belfield, H., Anderljung, M., Brundage, M., et al. (2024) Computing Power and the Governance of Artificial Intelligence. arXiv:2402.08797",
-      "url": "https://arxiv.org/abs/2402.08797"
+      "url": "https://arxiv.org/abs/2402.08797",
+      "translations": {
+        "de": {
+          "name": "Sastry et al. 2024",
+          "description": "Sastry, G., Heim, L., Belfield, H., Anderljung, M., Brundage, M., et al. (2024) Computing Power and the Governance of Artificial Intelligence. arXiv:2402.08797"
+        },
+        "it": {
+          "name": "Sastry et al. 2024",
+          "description": "Sastry, G., Heim, L., Belfield, H., Anderljung, M., Brundage, M., et al. (2024) Computing Power and the Governance of Artificial Intelligence. arXiv:2402.08797"
+        },
+        "fr": {
+          "name": "Sastry et al. 2024",
+          "description": "Sastry, G., Heim, L., Belfield, H., Anderljung, M., Brundage, M., et al. (2024) Computing Power and the Governance of Artificial Intelligence. arXiv:2402.08797"
+        },
+        "es": {
+          "name": "Sastry et al. 2024",
+          "description": "Sastry, G., Heim, L., Belfield, H., Anderljung, M., Brundage, M., et al. (2024) Computing Power and the Governance of Artificial Intelligence. arXiv:2402.08797"
+        },
+        "zh": {
+          "name": "Sastry et al. 2024",
+          "description": "Sastry, G., Heim, L., Belfield, H., Anderljung, M., Brundage, M., et al. (2024) Computing Power and the Governance of Artificial Intelligence。arXiv:2402.08797"
+        },
+        "ar": {
+          "name": "Sastry et al. 2024",
+          "description": "Sastry, G., Heim, L., Belfield, H., Anderljung, M., Brundage, M., et al. (2024) Computing Power and the Governance of Artificial Intelligence. arXiv:2402.08797"
+        }
+      }
     },
     {
       "name": "BIS 2022",
       "description": "Bureau of Industry and Security, US Department of Commerce (2022) Implementation of Additional Export Controls: Certain Advanced Computing and Semiconductor Manufacturing Items; Supercomputer and Semiconductor End Use; Entity List Modification. Federal Register 87 (197), 62186, interim final rule of 13 October 2022",
-      "url": "https://www.govinfo.gov/content/pkg/FR-2022-10-13/html/2022-21658.htm"
+      "url": "https://www.govinfo.gov/content/pkg/FR-2022-10-13/html/2022-21658.htm",
+      "translations": {
+        "de": {
+          "name": "BIS 2022",
+          "description": "Bureau of Industry and Security, US-Handelsministerium (2022) Implementation of Additional Export Controls: Certain Advanced Computing and Semiconductor Manufacturing Items; Supercomputer and Semiconductor End Use; Entity List Modification. Federal Register 87 (197), 62186, vorläufige endgültige Regelung vom 13. Oktober 2022"
+        },
+        "it": {
+          "name": "BIS 2022",
+          "description": "Bureau of Industry and Security, Dipartimento del Commercio degli Stati Uniti (2022) Implementation of Additional Export Controls: Certain Advanced Computing and Semiconductor Manufacturing Items; Supercomputer and Semiconductor End Use; Entity List Modification. Federal Register 87 (197), 62186, norma definitiva provvisoria del 13 ottobre 2022"
+        },
+        "fr": {
+          "name": "BIS 2022",
+          "description": "Bureau of Industry and Security, département du Commerce des États-Unis (2022) Implementation of Additional Export Controls: Certain Advanced Computing and Semiconductor Manufacturing Items; Supercomputer and Semiconductor End Use; Entity List Modification. Federal Register 87 (197), 62186, règle finale provisoire du 13 octobre 2022"
+        },
+        "es": {
+          "name": "BIS 2022",
+          "description": "Bureau of Industry and Security, Departamento de Comercio de los Estados Unidos (2022) Implementation of Additional Export Controls: Certain Advanced Computing and Semiconductor Manufacturing Items; Supercomputer and Semiconductor End Use; Entity List Modification. Federal Register 87 (197), 62186, norma final provisional del 13 de octubre de 2022"
+        },
+        "zh": {
+          "name": "BIS 2022",
+          "description": "美国商务部工业与安全局（2022）Implementation of Additional Export Controls: Certain Advanced Computing and Semiconductor Manufacturing Items; Supercomputer and Semiconductor End Use; Entity List Modification。Federal Register 87 (197), 62186，2022 年 10 月 13 日的临时最终规则"
+        },
+        "ar": {
+          "name": "BIS 2022",
+          "description": "مكتب الصناعة والأمن، وزارة التجارة الأمريكية (2022) Implementation of Additional Export Controls: Certain Advanced Computing and Semiconductor Manufacturing Items; Supercomputer and Semiconductor End Use; Entity List Modification. Federal Register 87 (197), 62186، قاعدة نهائية مؤقتة بتاريخ 13 أكتوبر 2022"
+        }
+      }
     },
     {
       "name": "Solaiman 2023",
       "description": "Solaiman, I. (2023) The Gradient of Generative AI Release: Methods and Considerations. arXiv:2302.04844",
-      "url": "https://arxiv.org/abs/2302.04844"
+      "url": "https://arxiv.org/abs/2302.04844",
+      "translations": {
+        "de": {
+          "name": "Solaiman 2023",
+          "description": "Solaiman, I. (2023) The Gradient of Generative AI Release: Methods and Considerations. arXiv:2302.04844"
+        },
+        "it": {
+          "name": "Solaiman 2023",
+          "description": "Solaiman, I. (2023) The Gradient of Generative AI Release: Methods and Considerations. arXiv:2302.04844"
+        },
+        "fr": {
+          "name": "Solaiman 2023",
+          "description": "Solaiman, I. (2023) The Gradient of Generative AI Release: Methods and Considerations. arXiv:2302.04844"
+        },
+        "es": {
+          "name": "Solaiman 2023",
+          "description": "Solaiman, I. (2023) The Gradient of Generative AI Release: Methods and Considerations. arXiv:2302.04844"
+        },
+        "zh": {
+          "name": "Solaiman 2023",
+          "description": "Solaiman, I. (2023) The Gradient of Generative AI Release: Methods and Considerations。arXiv:2302.04844"
+        },
+        "ar": {
+          "name": "Solaiman 2023",
+          "description": "Solaiman, I. (2023) The Gradient of Generative AI Release: Methods and Considerations. arXiv:2302.04844"
+        }
+      }
     },
     {
       "name": "Solaiman et al. 2019",
       "description": "Solaiman, I., Brundage, M., Clark, J., Askell, A., Herbert-Voss, A., Wu, J., Radford, A., Krueger, G., Kim, J. W., Kreps, S., McCain, M., Newhouse, A., Blazakis, J., McGuffie, K., Wang, J. (2019) Release Strategies and the Social Impacts of Language Models. arXiv:1908.09203",
-      "url": "https://arxiv.org/abs/1908.09203"
+      "url": "https://arxiv.org/abs/1908.09203",
+      "translations": {
+        "de": {
+          "name": "Solaiman et al. 2019",
+          "description": "Solaiman, I., Brundage, M., Clark, J., Askell, A., Herbert-Voss, A., Wu, J., Radford, A., Krueger, G., Kim, J. W., Kreps, S., McCain, M., Newhouse, A., Blazakis, J., McGuffie, K., Wang, J. (2019) Release Strategies and the Social Impacts of Language Models. arXiv:1908.09203"
+        },
+        "it": {
+          "name": "Solaiman et al. 2019",
+          "description": "Solaiman, I., Brundage, M., Clark, J., Askell, A., Herbert-Voss, A., Wu, J., Radford, A., Krueger, G., Kim, J. W., Kreps, S., McCain, M., Newhouse, A., Blazakis, J., McGuffie, K., Wang, J. (2019) Release Strategies and the Social Impacts of Language Models. arXiv:1908.09203"
+        },
+        "fr": {
+          "name": "Solaiman et al. 2019",
+          "description": "Solaiman, I., Brundage, M., Clark, J., Askell, A., Herbert-Voss, A., Wu, J., Radford, A., Krueger, G., Kim, J. W., Kreps, S., McCain, M., Newhouse, A., Blazakis, J., McGuffie, K., Wang, J. (2019) Release Strategies and the Social Impacts of Language Models. arXiv:1908.09203"
+        },
+        "es": {
+          "name": "Solaiman et al. 2019",
+          "description": "Solaiman, I., Brundage, M., Clark, J., Askell, A., Herbert-Voss, A., Wu, J., Radford, A., Krueger, G., Kim, J. W., Kreps, S., McCain, M., Newhouse, A., Blazakis, J., McGuffie, K., Wang, J. (2019) Release Strategies and the Social Impacts of Language Models. arXiv:1908.09203"
+        },
+        "zh": {
+          "name": "Solaiman et al. 2019",
+          "description": "Solaiman, I., Brundage, M., Clark, J., Askell, A., Herbert-Voss, A., Wu, J., Radford, A., Krueger, G., Kim, J. W., Kreps, S., McCain, M., Newhouse, A., Blazakis, J., McGuffie, K., Wang, J. (2019) Release Strategies and the Social Impacts of Language Models。arXiv:1908.09203"
+        },
+        "ar": {
+          "name": "Solaiman et al. 2019",
+          "description": "Solaiman, I., Brundage, M., Clark, J., Askell, A., Herbert-Voss, A., Wu, J., Radford, A., Krueger, G., Kim, J. W., Kreps, S., McCain, M., Newhouse, A., Blazakis, J., McGuffie, K., Wang, J. (2019) Release Strategies and the Social Impacts of Language Models. arXiv:1908.09203"
+        }
+      }
     },
     {
       "name": "Bereska and Gavves 2024",
       "description": "Bereska, L., Gavves, E. (2024) Mechanistic Interpretability for AI Safety - A Review. Transactions on Machine Learning Research, arXiv:2404.14082",
-      "url": "https://arxiv.org/abs/2404.14082"
+      "url": "https://arxiv.org/abs/2404.14082",
+      "translations": {
+        "de": {
+          "name": "Bereska and Gavves 2024",
+          "description": "Bereska, L., Gavves, E. (2024) Mechanistic Interpretability for AI Safety - A Review. Transactions on Machine Learning Research, arXiv:2404.14082"
+        },
+        "it": {
+          "name": "Bereska and Gavves 2024",
+          "description": "Bereska, L., Gavves, E. (2024) Mechanistic Interpretability for AI Safety - A Review. Transactions on Machine Learning Research, arXiv:2404.14082"
+        },
+        "fr": {
+          "name": "Bereska and Gavves 2024",
+          "description": "Bereska, L., Gavves, E. (2024) Mechanistic Interpretability for AI Safety - A Review. Transactions on Machine Learning Research, arXiv:2404.14082"
+        },
+        "es": {
+          "name": "Bereska and Gavves 2024",
+          "description": "Bereska, L., Gavves, E. (2024) Mechanistic Interpretability for AI Safety - A Review. Transactions on Machine Learning Research, arXiv:2404.14082"
+        },
+        "zh": {
+          "name": "Bereska and Gavves 2024",
+          "description": "Bereska, L., Gavves, E. (2024) Mechanistic Interpretability for AI Safety - A Review。Transactions on Machine Learning Research，arXiv:2404.14082"
+        },
+        "ar": {
+          "name": "Bereska and Gavves 2024",
+          "description": "Bereska, L., Gavves, E. (2024) Mechanistic Interpretability for AI Safety - A Review. Transactions on Machine Learning Research، arXiv:2404.14082"
+        }
+      }
     },
     {
       "name": "Kadavath et al. 2022",
       "description": "Kadavath, S., Conerly, T., Askell, A., Henighan, T., et al. (2022) Language Models (Mostly) Know What They Know. arXiv:2207.05221",
-      "url": "https://arxiv.org/abs/2207.05221"
+      "url": "https://arxiv.org/abs/2207.05221",
+      "translations": {
+        "de": {
+          "name": "Kadavath et al. 2022",
+          "description": "Kadavath, S., Conerly, T., Askell, A., Henighan, T., et al. (2022) Language Models (Mostly) Know What They Know. arXiv:2207.05221"
+        },
+        "it": {
+          "name": "Kadavath et al. 2022",
+          "description": "Kadavath, S., Conerly, T., Askell, A., Henighan, T., et al. (2022) Language Models (Mostly) Know What They Know. arXiv:2207.05221"
+        },
+        "fr": {
+          "name": "Kadavath et al. 2022",
+          "description": "Kadavath, S., Conerly, T., Askell, A., Henighan, T., et al. (2022) Language Models (Mostly) Know What They Know. arXiv:2207.05221"
+        },
+        "es": {
+          "name": "Kadavath et al. 2022",
+          "description": "Kadavath, S., Conerly, T., Askell, A., Henighan, T., et al. (2022) Language Models (Mostly) Know What They Know. arXiv:2207.05221"
+        },
+        "zh": {
+          "name": "Kadavath et al. 2022",
+          "description": "Kadavath, S., Conerly, T., Askell, A., Henighan, T., et al. (2022) Language Models (Mostly) Know What They Know。arXiv:2207.05221"
+        },
+        "ar": {
+          "name": "Kadavath et al. 2022",
+          "description": "Kadavath, S., Conerly, T., Askell, A., Henighan, T., et al. (2022) Language Models (Mostly) Know What They Know. arXiv:2207.05221"
+        }
+      }
     },
     {
       "name": "Casper et al. 2023",
       "description": "Casper, S., Davies, X., Shi, C., Gilbert, T. K., Scheurer, J., et al. (2023) Open Problems and Fundamental Limitations of Reinforcement Learning from Human Feedback. arXiv:2307.15217",
-      "url": "https://arxiv.org/abs/2307.15217"
+      "url": "https://arxiv.org/abs/2307.15217",
+      "translations": {
+        "de": {
+          "name": "Casper et al. 2023",
+          "description": "Casper, S., Davies, X., Shi, C., Gilbert, T. K., Scheurer, J., et al. (2023) Open Problems and Fundamental Limitations of Reinforcement Learning from Human Feedback. arXiv:2307.15217"
+        },
+        "it": {
+          "name": "Casper et al. 2023",
+          "description": "Casper, S., Davies, X., Shi, C., Gilbert, T. K., Scheurer, J., et al. (2023) Open Problems and Fundamental Limitations of Reinforcement Learning from Human Feedback. arXiv:2307.15217"
+        },
+        "fr": {
+          "name": "Casper et al. 2023",
+          "description": "Casper, S., Davies, X., Shi, C., Gilbert, T. K., Scheurer, J., et al. (2023) Open Problems and Fundamental Limitations of Reinforcement Learning from Human Feedback. arXiv:2307.15217"
+        },
+        "es": {
+          "name": "Casper et al. 2023",
+          "description": "Casper, S., Davies, X., Shi, C., Gilbert, T. K., Scheurer, J., et al. (2023) Open Problems and Fundamental Limitations of Reinforcement Learning from Human Feedback. arXiv:2307.15217"
+        },
+        "zh": {
+          "name": "Casper et al. 2023",
+          "description": "Casper, S., Davies, X., Shi, C., Gilbert, T. K., Scheurer, J., et al. (2023) Open Problems and Fundamental Limitations of Reinforcement Learning from Human Feedback。arXiv:2307.15217"
+        },
+        "ar": {
+          "name": "Casper et al. 2023",
+          "description": "Casper, S., Davies, X., Shi, C., Gilbert, T. K., Scheurer, J., et al. (2023) Open Problems and Fundamental Limitations of Reinforcement Learning from Human Feedback. arXiv:2307.15217"
+        }
+      }
     },
     {
       "name": "Rudin 2019",
       "description": "Rudin, C. (2019) Stop explaining black box machine learning models for high stakes decisions and use interpretable models instead. Nature Machine Intelligence 1, 206-215",
-      "doi": "10.1038/s42256-019-0048-x"
+      "doi": "10.1038/s42256-019-0048-x",
+      "translations": {
+        "de": {
+          "name": "Rudin 2019",
+          "description": "Rudin, C. (2019) Stop explaining black box machine learning models for high stakes decisions and use interpretable models instead. Nature Machine Intelligence 1, 206-215"
+        },
+        "it": {
+          "name": "Rudin 2019",
+          "description": "Rudin, C. (2019) Stop explaining black box machine learning models for high stakes decisions and use interpretable models instead. Nature Machine Intelligence 1, 206-215"
+        },
+        "fr": {
+          "name": "Rudin 2019",
+          "description": "Rudin, C. (2019) Stop explaining black box machine learning models for high stakes decisions and use interpretable models instead. Nature Machine Intelligence 1, 206-215"
+        },
+        "es": {
+          "name": "Rudin 2019",
+          "description": "Rudin, C. (2019) Stop explaining black box machine learning models for high stakes decisions and use interpretable models instead. Nature Machine Intelligence 1, 206-215"
+        },
+        "zh": {
+          "name": "Rudin 2019",
+          "description": "Rudin, C. (2019) Stop explaining black box machine learning models for high stakes decisions and use interpretable models instead。Nature Machine Intelligence 1，206-215"
+        },
+        "ar": {
+          "name": "Rudin 2019",
+          "description": "Rudin, C. (2019) Stop explaining black box machine learning models for high stakes decisions and use interpretable models instead. Nature Machine Intelligence 1، 206-215"
+        }
+      }
     },
     {
       "name": "Turpin et al. 2023",
       "description": "Turpin, M., Michael, J., Perez, E., Bowman, S. R. (2023) Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting. NeurIPS 2023, arXiv:2305.04388",
-      "url": "https://arxiv.org/abs/2305.04388"
+      "url": "https://arxiv.org/abs/2305.04388",
+      "translations": {
+        "de": {
+          "name": "Turpin et al. 2023",
+          "description": "Turpin, M., Michael, J., Perez, E., Bowman, S. R. (2023) Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting. NeurIPS 2023, arXiv:2305.04388"
+        },
+        "it": {
+          "name": "Turpin et al. 2023",
+          "description": "Turpin, M., Michael, J., Perez, E., Bowman, S. R. (2023) Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting. NeurIPS 2023, arXiv:2305.04388"
+        },
+        "fr": {
+          "name": "Turpin et al. 2023",
+          "description": "Turpin, M., Michael, J., Perez, E., Bowman, S. R. (2023) Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting. NeurIPS 2023, arXiv:2305.04388"
+        },
+        "es": {
+          "name": "Turpin et al. 2023",
+          "description": "Turpin, M., Michael, J., Perez, E., Bowman, S. R. (2023) Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting. NeurIPS 2023, arXiv:2305.04388"
+        },
+        "zh": {
+          "name": "Turpin et al. 2023",
+          "description": "Turpin, M., Michael, J., Perez, E., Bowman, S. R. (2023) Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting。NeurIPS 2023，arXiv:2305.04388"
+        },
+        "ar": {
+          "name": "Turpin et al. 2023",
+          "description": "Turpin, M., Michael, J., Perez, E., Bowman, S. R. (2023) Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting. NeurIPS 2023، arXiv:2305.04388"
+        }
+      }
     },
     {
       "name": "Liu, Zhang and Liang 2023",
       "description": "Liu, N. F., Zhang, T., Liang, P. (2023) Evaluating Verifiability in Generative Search Engines. Findings of EMNLP 2023, arXiv:2304.09848",
-      "url": "https://arxiv.org/abs/2304.09848"
+      "url": "https://arxiv.org/abs/2304.09848",
+      "translations": {
+        "de": {
+          "name": "Liu, Zhang and Liang 2023",
+          "description": "Liu, N. F., Zhang, T., Liang, P. (2023) Evaluating Verifiability in Generative Search Engines. Findings of EMNLP 2023, arXiv:2304.09848"
+        },
+        "it": {
+          "name": "Liu, Zhang and Liang 2023",
+          "description": "Liu, N. F., Zhang, T., Liang, P. (2023) Evaluating Verifiability in Generative Search Engines. Findings of EMNLP 2023, arXiv:2304.09848"
+        },
+        "fr": {
+          "name": "Liu, Zhang and Liang 2023",
+          "description": "Liu, N. F., Zhang, T., Liang, P. (2023) Evaluating Verifiability in Generative Search Engines. Findings of EMNLP 2023, arXiv:2304.09848"
+        },
+        "es": {
+          "name": "Liu, Zhang and Liang 2023",
+          "description": "Liu, N. F., Zhang, T., Liang, P. (2023) Evaluating Verifiability in Generative Search Engines. Findings of EMNLP 2023, arXiv:2304.09848"
+        },
+        "zh": {
+          "name": "Liu, Zhang and Liang 2023",
+          "description": "Liu, N. F., Zhang, T., Liang, P. (2023) Evaluating Verifiability in Generative Search Engines。Findings of EMNLP 2023，arXiv:2304.09848"
+        },
+        "ar": {
+          "name": "Liu, Zhang and Liang 2023",
+          "description": "Liu, N. F., Zhang, T., Liang, P. (2023) Evaluating Verifiability in Generative Search Engines. Findings of EMNLP 2023، arXiv:2304.09848"
+        }
+      }
     },
     {
       "name": "Golaszewski et al. 2026",
       "description": "Golaszewski, E., Krawetz, N., Sherman, A. T., Zieglar, E., Matukumalli, S. K., Yus, R., Kegley, C. L., Barthel, M., Bowman, W., Barot, B., Kullman, K. (2026) Verifying Provenance of Digital Media: Why the C2PA Specifications Fall Short. arXiv:2604.24890",
-      "url": "https://arxiv.org/abs/2604.24890"
+      "url": "https://arxiv.org/abs/2604.24890",
+      "translations": {
+        "de": {
+          "name": "Golaszewski et al. 2026",
+          "description": "Golaszewski, E., Krawetz, N., Sherman, A. T., Zieglar, E., Matukumalli, S. K., Yus, R., Kegley, C. L., Barthel, M., Bowman, W., Barot, B., Kullman, K. (2026) Verifying Provenance of Digital Media: Why the C2PA Specifications Fall Short. arXiv:2604.24890"
+        },
+        "it": {
+          "name": "Golaszewski et al. 2026",
+          "description": "Golaszewski, E., Krawetz, N., Sherman, A. T., Zieglar, E., Matukumalli, S. K., Yus, R., Kegley, C. L., Barthel, M., Bowman, W., Barot, B., Kullman, K. (2026) Verifying Provenance of Digital Media: Why the C2PA Specifications Fall Short. arXiv:2604.24890"
+        },
+        "fr": {
+          "name": "Golaszewski et al. 2026",
+          "description": "Golaszewski, E., Krawetz, N., Sherman, A. T., Zieglar, E., Matukumalli, S. K., Yus, R., Kegley, C. L., Barthel, M., Bowman, W., Barot, B., Kullman, K. (2026) Verifying Provenance of Digital Media: Why the C2PA Specifications Fall Short. arXiv:2604.24890"
+        },
+        "es": {
+          "name": "Golaszewski et al. 2026",
+          "description": "Golaszewski, E., Krawetz, N., Sherman, A. T., Zieglar, E., Matukumalli, S. K., Yus, R., Kegley, C. L., Barthel, M., Bowman, W., Barot, B., Kullman, K. (2026) Verifying Provenance of Digital Media: Why the C2PA Specifications Fall Short. arXiv:2604.24890"
+        },
+        "zh": {
+          "name": "Golaszewski et al. 2026",
+          "description": "Golaszewski, E., Krawetz, N., Sherman, A. T., Zieglar, E., Matukumalli, S. K., Yus, R., Kegley, C. L., Barthel, M., Bowman, W., Barot, B., Kullman, K. (2026) Verifying Provenance of Digital Media: Why the C2PA Specifications Fall Short。arXiv:2604.24890"
+        },
+        "ar": {
+          "name": "Golaszewski et al. 2026",
+          "description": "Golaszewski, E., Krawetz, N., Sherman, A. T., Zieglar, E., Matukumalli, S. K., Yus, R., Kegley, C. L., Barthel, M., Bowman, W., Barot, B., Kullman, K. (2026) Verifying Provenance of Digital Media: Why the C2PA Specifications Fall Short. arXiv:2604.24890"
+        }
+      }
     },
     {
       "name": "Kirchenbauer et al. 2023",
       "description": "Kirchenbauer, J., Geiping, J., Wen, Y., Katz, J., Miers, I., Goldstein, T. (2023) A Watermark for Large Language Models. ICML 2023, arXiv:2301.10226",
-      "url": "https://arxiv.org/abs/2301.10226"
+      "url": "https://arxiv.org/abs/2301.10226",
+      "translations": {
+        "de": {
+          "name": "Kirchenbauer et al. 2023",
+          "description": "Kirchenbauer, J., Geiping, J., Wen, Y., Katz, J., Miers, I., Goldstein, T. (2023) A Watermark for Large Language Models. ICML 2023, arXiv:2301.10226"
+        },
+        "it": {
+          "name": "Kirchenbauer et al. 2023",
+          "description": "Kirchenbauer, J., Geiping, J., Wen, Y., Katz, J., Miers, I., Goldstein, T. (2023) A Watermark for Large Language Models. ICML 2023, arXiv:2301.10226"
+        },
+        "fr": {
+          "name": "Kirchenbauer et al. 2023",
+          "description": "Kirchenbauer, J., Geiping, J., Wen, Y., Katz, J., Miers, I., Goldstein, T. (2023) A Watermark for Large Language Models. ICML 2023, arXiv:2301.10226"
+        },
+        "es": {
+          "name": "Kirchenbauer et al. 2023",
+          "description": "Kirchenbauer, J., Geiping, J., Wen, Y., Katz, J., Miers, I., Goldstein, T. (2023) A Watermark for Large Language Models. ICML 2023, arXiv:2301.10226"
+        },
+        "zh": {
+          "name": "Kirchenbauer et al. 2023",
+          "description": "Kirchenbauer, J., Geiping, J., Wen, Y., Katz, J., Miers, I., Goldstein, T. (2023) A Watermark for Large Language Models。ICML 2023，arXiv:2301.10226"
+        },
+        "ar": {
+          "name": "Kirchenbauer et al. 2023",
+          "description": "Kirchenbauer, J., Geiping, J., Wen, Y., Katz, J., Miers, I., Goldstein, T. (2023) A Watermark for Large Language Models. ICML 2023، arXiv:2301.10226"
+        }
+      }
     },
     {
       "name": "Sadasivan et al. 2023",
       "description": "Sadasivan, V. S., Kumar, A., Balasubramanian, S., Wang, W., Feizi, S. (2023) Can AI-Generated Text be Reliably Detected? arXiv:2303.11156",
-      "url": "https://arxiv.org/abs/2303.11156"
+      "url": "https://arxiv.org/abs/2303.11156",
+      "translations": {
+        "de": {
+          "name": "Sadasivan et al. 2023",
+          "description": "Sadasivan, V. S., Kumar, A., Balasubramanian, S., Wang, W., Feizi, S. (2023) Can AI-Generated Text be Reliably Detected? arXiv:2303.11156"
+        },
+        "it": {
+          "name": "Sadasivan et al. 2023",
+          "description": "Sadasivan, V. S., Kumar, A., Balasubramanian, S., Wang, W., Feizi, S. (2023) Can AI-Generated Text be Reliably Detected? arXiv:2303.11156"
+        },
+        "fr": {
+          "name": "Sadasivan et al. 2023",
+          "description": "Sadasivan, V. S., Kumar, A., Balasubramanian, S., Wang, W., Feizi, S. (2023) Can AI-Generated Text be Reliably Detected? arXiv:2303.11156"
+        },
+        "es": {
+          "name": "Sadasivan et al. 2023",
+          "description": "Sadasivan, V. S., Kumar, A., Balasubramanian, S., Wang, W., Feizi, S. (2023) Can AI-Generated Text be Reliably Detected? arXiv:2303.11156"
+        },
+        "zh": {
+          "name": "Sadasivan et al. 2023",
+          "description": "Sadasivan, V. S., Kumar, A., Balasubramanian, S., Wang, W., Feizi, S. (2023) Can AI-Generated Text be Reliably Detected? arXiv:2303.11156"
+        },
+        "ar": {
+          "name": "Sadasivan et al. 2023",
+          "description": "Sadasivan, V. S., Kumar, A., Balasubramanian, S., Wang, W., Feizi, S. (2023) Can AI-Generated Text be Reliably Detected? arXiv:2303.11156"
+        }
+      }
     },
     {
       "name": "Raji and Buolamwini 2019",
       "description": "Raji, I. D., Buolamwini, J. (2019) Actionable Auditing: Investigating the Impact of Publicly Naming Biased Performance Results of Commercial AI Products. Proceedings of the 2019 AAAI/ACM Conference on AI, Ethics, and Society",
-      "doi": "10.1145/3306618.3314244"
+      "doi": "10.1145/3306618.3314244",
+      "translations": {
+        "de": {
+          "name": "Raji and Buolamwini 2019",
+          "description": "Raji, I. D., Buolamwini, J. (2019) Actionable Auditing: Investigating the Impact of Publicly Naming Biased Performance Results of Commercial AI Products. Proceedings of the 2019 AAAI/ACM Conference on AI, Ethics, and Society"
+        },
+        "it": {
+          "name": "Raji and Buolamwini 2019",
+          "description": "Raji, I. D., Buolamwini, J. (2019) Actionable Auditing: Investigating the Impact of Publicly Naming Biased Performance Results of Commercial AI Products. Proceedings of the 2019 AAAI/ACM Conference on AI, Ethics, and Society"
+        },
+        "fr": {
+          "name": "Raji and Buolamwini 2019",
+          "description": "Raji, I. D., Buolamwini, J. (2019) Actionable Auditing: Investigating the Impact of Publicly Naming Biased Performance Results of Commercial AI Products. Proceedings of the 2019 AAAI/ACM Conference on AI, Ethics, and Society"
+        },
+        "es": {
+          "name": "Raji and Buolamwini 2019",
+          "description": "Raji, I. D., Buolamwini, J. (2019) Actionable Auditing: Investigating the Impact of Publicly Naming Biased Performance Results of Commercial AI Products. Proceedings of the 2019 AAAI/ACM Conference on AI, Ethics, and Society"
+        },
+        "zh": {
+          "name": "Raji and Buolamwini 2019",
+          "description": "Raji, I. D., Buolamwini, J. (2019) Actionable Auditing: Investigating the Impact of Publicly Naming Biased Performance Results of Commercial AI Products。Proceedings of the 2019 AAAI/ACM Conference on AI, Ethics, and Society"
+        },
+        "ar": {
+          "name": "Raji and Buolamwini 2019",
+          "description": "Raji, I. D., Buolamwini, J. (2019) Actionable Auditing: Investigating the Impact of Publicly Naming Biased Performance Results of Commercial AI Products. Proceedings of the 2019 AAAI/ACM Conference on AI, Ethics, and Society"
+        }
+      }
     },
     {
       "name": "Liang et al. 2024",
       "description": "Liang, W., Rajani, N., Yang, X., Ozoani, E., Wu, E., Chen, Y., Smith, D. S., Zou, J. (2024) What's documented in AI? Systematic Analysis of 32K AI Model Cards. arXiv:2402.05160",
-      "url": "https://arxiv.org/abs/2402.05160"
+      "url": "https://arxiv.org/abs/2402.05160",
+      "translations": {
+        "de": {
+          "name": "Liang et al. 2024",
+          "description": "Liang, W., Rajani, N., Yang, X., Ozoani, E., Wu, E., Chen, Y., Smith, D. S., Zou, J. (2024) What's documented in AI? Systematic Analysis of 32K AI Model Cards. arXiv:2402.05160"
+        },
+        "it": {
+          "name": "Liang et al. 2024",
+          "description": "Liang, W., Rajani, N., Yang, X., Ozoani, E., Wu, E., Chen, Y., Smith, D. S., Zou, J. (2024) What's documented in AI? Systematic Analysis of 32K AI Model Cards. arXiv:2402.05160"
+        },
+        "fr": {
+          "name": "Liang et al. 2024",
+          "description": "Liang, W., Rajani, N., Yang, X., Ozoani, E., Wu, E., Chen, Y., Smith, D. S., Zou, J. (2024) What's documented in AI? Systematic Analysis of 32K AI Model Cards. arXiv:2402.05160"
+        },
+        "es": {
+          "name": "Liang et al. 2024",
+          "description": "Liang, W., Rajani, N., Yang, X., Ozoani, E., Wu, E., Chen, Y., Smith, D. S., Zou, J. (2024) What's documented in AI? Systematic Analysis of 32K AI Model Cards. arXiv:2402.05160"
+        },
+        "zh": {
+          "name": "Liang et al. 2024",
+          "description": "Liang, W., Rajani, N., Yang, X., Ozoani, E., Wu, E., Chen, Y., Smith, D. S., Zou, J. (2024) What's documented in AI? Systematic Analysis of 32K AI Model Cards。arXiv:2402.05160"
+        },
+        "ar": {
+          "name": "Liang et al. 2024",
+          "description": "Liang, W., Rajani, N., Yang, X., Ozoani, E., Wu, E., Chen, Y., Smith, D. S., Zou, J. (2024) What's documented in AI? Systematic Analysis of 32K AI Model Cards. arXiv:2402.05160"
+        }
+      }
     },
     {
       "name": "Buolamwini and Gebru 2018",
       "description": "Buolamwini, J., Gebru, T. (2018) Gender Shades: Intersectional Accuracy Disparities in Commercial Gender Classification. Proceedings of the 1st Conference on Fairness, Accountability and Transparency, PMLR 81, 77-91",
-      "url": "https://proceedings.mlr.press/v81/buolamwini18a.html"
+      "url": "https://proceedings.mlr.press/v81/buolamwini18a.html",
+      "translations": {
+        "de": {
+          "name": "Buolamwini and Gebru 2018",
+          "description": "Buolamwini, J., Gebru, T. (2018) Gender Shades: Intersectional Accuracy Disparities in Commercial Gender Classification. Proceedings of the 1st Conference on Fairness, Accountability and Transparency, PMLR 81, 77-91"
+        },
+        "it": {
+          "name": "Buolamwini and Gebru 2018",
+          "description": "Buolamwini, J., Gebru, T. (2018) Gender Shades: Intersectional Accuracy Disparities in Commercial Gender Classification. Proceedings of the 1st Conference on Fairness, Accountability and Transparency, PMLR 81, 77-91"
+        },
+        "fr": {
+          "name": "Buolamwini and Gebru 2018",
+          "description": "Buolamwini, J., Gebru, T. (2018) Gender Shades: Intersectional Accuracy Disparities in Commercial Gender Classification. Proceedings of the 1st Conference on Fairness, Accountability and Transparency, PMLR 81, 77-91"
+        },
+        "es": {
+          "name": "Buolamwini and Gebru 2018",
+          "description": "Buolamwini, J., Gebru, T. (2018) Gender Shades: Intersectional Accuracy Disparities in Commercial Gender Classification. Proceedings of the 1st Conference on Fairness, Accountability and Transparency, PMLR 81, 77-91"
+        },
+        "zh": {
+          "name": "Buolamwini and Gebru 2018",
+          "description": "Buolamwini, J., Gebru, T. (2018) Gender Shades: Intersectional Accuracy Disparities in Commercial Gender Classification。Proceedings of the 1st Conference on Fairness, Accountability and Transparency，PMLR 81，77-91"
+        },
+        "ar": {
+          "name": "Buolamwini and Gebru 2018",
+          "description": "Buolamwini, J., Gebru, T. (2018) Gender Shades: Intersectional Accuracy Disparities in Commercial Gender Classification. Proceedings of the 1st Conference on Fairness, Accountability and Transparency، PMLR 81، 77-91"
+        }
+      }
     },
     {
       "name": "GDPR 2016",
       "description": "European Parliament and Council of the European Union (2016) Regulation (EU) 2016/679 on the protection of natural persons with regard to the processing of personal data (General Data Protection Regulation), article 25 data protection by design and by default. Official Journal of the European Union",
-      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "translations": {
+        "de": {
+          "name": "GDPR 2016",
+          "description": "Europäisches Parlament und Rat der Europäischen Union (2016) Verordnung (EU) 2016/679 zum Schutz natürlicher Personen bei der Verarbeitung personenbezogener Daten (Datenschutz-Grundverordnung), Artikel 25 Datenschutz durch Technikgestaltung und durch datenschutzfreundliche Voreinstellungen. Amtsblatt der Europäischen Union"
+        },
+        "it": {
+          "name": "GDPR 2016",
+          "description": "Parlamento europeo e Consiglio dell'Unione europea (2016) Regolamento (UE) 2016/679 relativo alla protezione delle persone fisiche con riguardo al trattamento dei dati personali (regolamento generale sulla protezione dei dati), articolo 25 protezione dei dati fin dalla progettazione e protezione per impostazione predefinita. Gazzetta ufficiale dell'Unione europea"
+        },
+        "fr": {
+          "name": "GDPR 2016",
+          "description": "Parlement européen et Conseil de l'Union européenne (2016) Règlement (UE) 2016/679 relatif à la protection des personnes physiques à l'égard du traitement des données à caractère personnel (règlement général sur la protection des données), article 25 protection des données dès la conception et protection des données par défaut. Journal officiel de l'Union européenne"
+        },
+        "es": {
+          "name": "GDPR 2016",
+          "description": "Parlamento Europeo y Consejo de la Unión Europea (2016) Reglamento (UE) 2016/679 relativo a la protección de las personas físicas en lo que respecta al tratamiento de datos personales (Reglamento general de protección de datos), artículo 25 protección de datos desde el diseño y por defecto. Diario Oficial de la Unión Europea"
+        },
+        "zh": {
+          "name": "GDPR 2016",
+          "description": "欧洲议会和欧盟理事会（2016）关于在处理个人数据方面保护自然人的（欧盟）2016/679 号条例（《通用数据保护条例》），第 25 条“通过设计和默认方式保护数据”。《欧盟官方公报》"
+        },
+        "ar": {
+          "name": "GDPR 2016",
+          "description": "البرلمان الأوروبي ومجلس الاتحاد الأوروبي (2016) اللائحة (الاتحاد الأوروبي) 2016/679 بشأن حماية الأشخاص الطبيعيين فيما يتعلق بمعالجة البيانات الشخصية (اللائحة العامة لحماية البيانات)، المادة 25 حماية البيانات بالتصميم وبشكل افتراضي. الجريدة الرسمية للاتحاد الأوروبي"
+        }
+      }
     },
     {
       "name": "CMA 2023",
       "description": "Competition and Markets Authority (2023) AI Foundation Models: Initial report and Summary, 18 September 2023. UK Government",
-      "url": "https://www.gov.uk/government/publications/ai-foundation-models-initial-report"
+      "url": "https://www.gov.uk/government/publications/ai-foundation-models-initial-report",
+      "translations": {
+        "de": {
+          "name": "CMA 2023",
+          "description": "Competition and Markets Authority (2023) AI Foundation Models: Initial report and Summary, 18. September 2023. Regierung des Vereinigten Königreichs"
+        },
+        "it": {
+          "name": "CMA 2023",
+          "description": "Competition and Markets Authority (2023) AI Foundation Models: Initial report and Summary, 18 settembre 2023. Governo del Regno Unito"
+        },
+        "fr": {
+          "name": "CMA 2023",
+          "description": "Competition and Markets Authority (2023) AI Foundation Models: Initial report and Summary, 18 septembre 2023. Gouvernement du Royaume-Uni"
+        },
+        "es": {
+          "name": "CMA 2023",
+          "description": "Competition and Markets Authority (2023) AI Foundation Models: Initial report and Summary, 18 de septiembre de 2023. Gobierno del Reino Unido"
+        },
+        "zh": {
+          "name": "CMA 2023",
+          "description": "竞争与市场管理局（2023）AI Foundation Models: Initial report and Summary，2023 年 9 月 18 日。英国政府"
+        },
+        "ar": {
+          "name": "CMA 2023",
+          "description": "هيئة المنافسة والأسواق (2023) AI Foundation Models: Initial report and Summary، 18 سبتمبر 2023. حكومة المملكة المتحدة"
+        }
+      }
     },
     {
       "name": "Kapoor et al. 2024",
       "description": "Kapoor, S., Bommasani, R., Klyman, K., Longpre, S., et al. (2024) On the Societal Impact of Open Foundation Models. arXiv:2403.07918",
-      "url": "https://arxiv.org/abs/2403.07918"
+      "url": "https://arxiv.org/abs/2403.07918",
+      "translations": {
+        "de": {
+          "name": "Kapoor et al. 2024",
+          "description": "Kapoor, S., Bommasani, R., Klyman, K., Longpre, S., et al. (2024) On the Societal Impact of Open Foundation Models. arXiv:2403.07918"
+        },
+        "it": {
+          "name": "Kapoor et al. 2024",
+          "description": "Kapoor, S., Bommasani, R., Klyman, K., Longpre, S., et al. (2024) On the Societal Impact of Open Foundation Models. arXiv:2403.07918"
+        },
+        "fr": {
+          "name": "Kapoor et al. 2024",
+          "description": "Kapoor, S., Bommasani, R., Klyman, K., Longpre, S., et al. (2024) On the Societal Impact of Open Foundation Models. arXiv:2403.07918"
+        },
+        "es": {
+          "name": "Kapoor et al. 2024",
+          "description": "Kapoor, S., Bommasani, R., Klyman, K., Longpre, S., et al. (2024) On the Societal Impact of Open Foundation Models. arXiv:2403.07918"
+        },
+        "zh": {
+          "name": "Kapoor et al. 2024",
+          "description": "Kapoor, S., Bommasani, R., Klyman, K., Longpre, S., et al. (2024) On the Societal Impact of Open Foundation Models。arXiv:2403.07918"
+        },
+        "ar": {
+          "name": "Kapoor et al. 2024",
+          "description": "Kapoor, S., Bommasani, R., Klyman, K., Longpre, S., et al. (2024) On the Societal Impact of Open Foundation Models. arXiv:2403.07918"
+        }
+      }
     },
     {
       "name": "Gillespie et al. (2025) Trust, attitudes and use of AI",
@@ -1327,12 +4889,64 @@
     {
       "name": "Wang et al. 2025",
       "description": "Wang, J., Huang, K., Klyman, K., Bommasani, R. (2025) Do AI Companies Make Good on Voluntary Commitments to the White House? arXiv:2508.08345",
-      "url": "https://arxiv.org/abs/2508.08345"
+      "url": "https://arxiv.org/abs/2508.08345",
+      "translations": {
+        "de": {
+          "name": "Wang et al. 2025",
+          "description": "Wang, J., Huang, K., Klyman, K., Bommasani, R. (2025) Do AI Companies Make Good on Voluntary Commitments to the White House? arXiv:2508.08345"
+        },
+        "it": {
+          "name": "Wang et al. 2025",
+          "description": "Wang, J., Huang, K., Klyman, K., Bommasani, R. (2025) Do AI Companies Make Good on Voluntary Commitments to the White House? arXiv:2508.08345"
+        },
+        "fr": {
+          "name": "Wang et al. 2025",
+          "description": "Wang, J., Huang, K., Klyman, K., Bommasani, R. (2025) Do AI Companies Make Good on Voluntary Commitments to the White House? arXiv:2508.08345"
+        },
+        "es": {
+          "name": "Wang et al. 2025",
+          "description": "Wang, J., Huang, K., Klyman, K., Bommasani, R. (2025) Do AI Companies Make Good on Voluntary Commitments to the White House? arXiv:2508.08345"
+        },
+        "zh": {
+          "name": "Wang et al. 2025",
+          "description": "Wang, J., Huang, K., Klyman, K., Bommasani, R. (2025) Do AI Companies Make Good on Voluntary Commitments to the White House? arXiv:2508.08345"
+        },
+        "ar": {
+          "name": "Wang et al. 2025",
+          "description": "Wang, J., Huang, K., Klyman, K., Bommasani, R. (2025) Do AI Companies Make Good on Voluntary Commitments to the White House? arXiv:2508.08345"
+        }
+      }
     },
     {
       "name": "Weber-Wulff et al. 2023",
       "description": "Weber-Wulff, D., Anohina-Naumeca, A., Bjelobaba, S., Foltynek, T., Guerrero-Dib, J., Popoola, O., Sigut, P., Waddington, L. (2023) Testing of detection tools for AI-generated text. International Journal for Educational Integrity 19, 26",
-      "doi": "10.1007/s40979-023-00146-z"
+      "doi": "10.1007/s40979-023-00146-z",
+      "translations": {
+        "de": {
+          "name": "Weber-Wulff et al. 2023",
+          "description": "Weber-Wulff, D., Anohina-Naumeca, A., Bjelobaba, S., Foltynek, T., Guerrero-Dib, J., Popoola, O., Sigut, P., Waddington, L. (2023) Testing of detection tools for AI-generated text. International Journal for Educational Integrity 19, 26"
+        },
+        "it": {
+          "name": "Weber-Wulff et al. 2023",
+          "description": "Weber-Wulff, D., Anohina-Naumeca, A., Bjelobaba, S., Foltynek, T., Guerrero-Dib, J., Popoola, O., Sigut, P., Waddington, L. (2023) Testing of detection tools for AI-generated text. International Journal for Educational Integrity 19, 26"
+        },
+        "fr": {
+          "name": "Weber-Wulff et al. 2023",
+          "description": "Weber-Wulff, D., Anohina-Naumeca, A., Bjelobaba, S., Foltynek, T., Guerrero-Dib, J., Popoola, O., Sigut, P., Waddington, L. (2023) Testing of detection tools for AI-generated text. International Journal for Educational Integrity 19, 26"
+        },
+        "es": {
+          "name": "Weber-Wulff et al. 2023",
+          "description": "Weber-Wulff, D., Anohina-Naumeca, A., Bjelobaba, S., Foltynek, T., Guerrero-Dib, J., Popoola, O., Sigut, P., Waddington, L. (2023) Testing of detection tools for AI-generated text. International Journal for Educational Integrity 19, 26"
+        },
+        "zh": {
+          "name": "Weber-Wulff et al. 2023",
+          "description": "Weber-Wulff, D., Anohina-Naumeca, A., Bjelobaba, S., Foltynek, T., Guerrero-Dib, J., Popoola, O., Sigut, P., Waddington, L. (2023) Testing of detection tools for AI-generated text。International Journal for Educational Integrity 19，26"
+        },
+        "ar": {
+          "name": "Weber-Wulff et al. 2023",
+          "description": "Weber-Wulff, D., Anohina-Naumeca, A., Bjelobaba, S., Foltynek, T., Guerrero-Dib, J., Popoola, O., Sigut, P., Waddington, L. (2023) Testing of detection tools for AI-generated text. International Journal for Educational Integrity 19، 26"
+        }
+      }
     }
   ],
   "values": [

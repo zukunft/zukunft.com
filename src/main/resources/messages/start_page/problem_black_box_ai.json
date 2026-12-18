@@ -27,10 +27,50 @@
       "name": "public"
     },
     {
-      "name": "initiative"
+      "name": "initiative",
+      "translations": {
+        "de": {
+          "name": "Initiative"
+        },
+        "it": {
+          "name": "iniziativa"
+        },
+        "fr": {
+          "name": "initiative"
+        },
+        "es": {
+          "name": "iniciativa"
+        },
+        "zh": {
+          "name": "倡议"
+        },
+        "ar": {
+          "name": "مبادرة"
+        }
+      }
     },
     {
-      "name": "rejection"
+      "name": "rejection",
+      "translations": {
+        "de": {
+          "name": "Ablehnung"
+        },
+        "it": {
+          "name": "rifiuto"
+        },
+        "fr": {
+          "name": "rejet"
+        },
+        "es": {
+          "name": "rechazo"
+        },
+        "zh": {
+          "name": "否决"
+        },
+        "ar": {
+          "name": "رفض"
+        }
+      }
     },
     {
       "name": "percent"
@@ -178,7 +218,27 @@
       "name": "initiative rejection",
       "from": "rejection",
       "verb": "of",
-      "to": "initiative"
+      "to": "initiative",
+      "translations": {
+        "de": {
+          "name": "Ablehnung der Initiative"
+        },
+        "it": {
+          "name": "rifiuto dell'iniziativa"
+        },
+        "fr": {
+          "name": "rejet de l'initiative"
+        },
+        "es": {
+          "name": "rechazo de la iniciativa"
+        },
+        "zh": {
+          "name": "倡议否决"
+        },
+        "ar": {
+          "name": "رفض المبادرة"
+        }
+      }
     },
     {
       "name": "loss reduction",
@@ -294,7 +354,33 @@
       "description": "the share of the potential loss that the solution avoids, the share by which public AI reduces the wrong decisions taken on black-box AI output; the change of the wrong decisions is negative, because it is a reduction, while the avoided share of the loss is stated positive",
       "expression": "\"loss reduction\",\"percent\" = 0 - \"public AI\",\"black-box AI\"",
       "latex": "r = -\\Delta b",
-      "assigned_word": "decisions"
+      "assigned_word": "decisions",
+      "translations": {
+        "de": {
+          "name": "Verlustreduktion durch öffentliche KI",
+          "description": "der Anteil des potenziellen Verlusts, den die Lösung vermeidet, der Anteil, um den öffentliche KI die auf Grundlage der Ausgaben von Blackbox-KI getroffenen falschen Entscheidungen verringert; die Veränderung der falschen Entscheidungen ist negativ, weil sie eine Reduktion ist, während der vermiedene Anteil des Verlusts positiv angegeben wird"
+        },
+        "it": {
+          "name": "riduzione della perdita tramite IA pubblica",
+          "description": "la quota della perdita potenziale che la soluzione evita, la quota di cui l'IA pubblica riduce le decisioni sbagliate prese sulla base dei risultati di IA a scatola nera; la variazione delle decisioni sbagliate è negativa, perché è una riduzione, mentre la quota evitata della perdita è indicata come positiva"
+        },
+        "fr": {
+          "name": "réduction de la perte par l'IA publique",
+          "description": "la part de la perte potentielle que la solution évite, la part dont l'IA publique réduit les décisions erronées prises sur la base des résultats d'une IA boîte noire ; la variation des décisions erronées est négative, car c'est une réduction, tandis que la part évitée de la perte est indiquée positive"
+        },
+        "es": {
+          "name": "reducción de la pérdida mediante la IA pública",
+          "description": "la proporción de la pérdida potencial que evita la solución, la proporción en que la IA pública reduce las decisiones erróneas tomadas a partir de los resultados de una IA de caja negra; el cambio de las decisiones erróneas es negativo, porque es una reducción, mientras que la proporción evitada de la pérdida se indica como positiva"
+        },
+        "zh": {
+          "name": "通过公共人工智能实现的损失削减",
+          "description": "该解决方案所避免的潜在损失份额，即公共人工智能使基于黑箱人工智能输出作出的错误决策减少的份额；错误决策的变化为负值，因为它是一种削减，而所避免的损失份额以正值表示"
+        },
+        "ar": {
+          "name": "تخفيض الخسارة عبر الذكاء الاصطناعي العمومي",
+          "description": "حصة الخسارة المحتملة التي يتجنبها الحل، أي الحصة التي يخفض بها الذكاء الاصطناعي العمومي القرارات الخاطئة المتخذة بناءً على مخرجات الذكاء الاصطناعي ذي الصندوق الأسود؛ والتغير في القرارات الخاطئة سالب لأنه تخفيض، بينما تُذكر الحصة المتجنبة من الخسارة موجبة"
+        }
+      }
     },
     {
       "name": "long run damage share of the GDP",
@@ -337,13 +423,65 @@
       "name": "Zueger & Asghari (2025) public interest AI",
       "description": "Zueger, T. & Asghari, H. (2025): The landscape of public-interest-oriented AI. Digital Society Blog, Alexander von Humboldt Institute for Internet and Society.",
       "url": "https://www.hiig.de/en/digital-society-blog/",
-      "type": "api"
+      "type": "api",
+      "translations": {
+        "de": {
+          "name": "Zueger & Asghari (2025) public interest AI",
+          "description": "Zueger, T. und Asghari, H. (2025): The landscape of public-interest-oriented AI. Digital Society Blog, Alexander von Humboldt Institut für Internet und Gesellschaft."
+        },
+        "it": {
+          "name": "Zueger & Asghari (2025) public interest AI",
+          "description": "Zueger, T. e Asghari, H. (2025): The landscape of public-interest-oriented AI. Digital Society Blog, Alexander von Humboldt Institute for Internet and Society."
+        },
+        "fr": {
+          "name": "Zueger & Asghari (2025) public interest AI",
+          "description": "Zueger, T. et Asghari, H. (2025) : The landscape of public-interest-oriented AI. Digital Society Blog, Alexander von Humboldt Institute for Internet and Society."
+        },
+        "es": {
+          "name": "Zueger & Asghari (2025) public interest AI",
+          "description": "Zueger, T. y Asghari, H. (2025): The landscape of public-interest-oriented AI. Digital Society Blog, Alexander von Humboldt Institute for Internet and Society."
+        },
+        "zh": {
+          "name": "Zueger & Asghari (2025) public interest AI",
+          "description": "Zueger, T. 和 Asghari, H. (2025)：The landscape of public-interest-oriented AI。Digital Society Blog，亚历山大·冯·洪堡互联网与社会研究所。"
+        },
+        "ar": {
+          "name": "Zueger & Asghari (2025) public interest AI",
+          "description": "Zueger, T. وAsghari, H. (2025): The landscape of public-interest-oriented AI. Digital Society Blog، معهد ألكسندر فون هومبولت للإنترنت والمجتمع."
+        }
+      }
     },
     {
       "name": "Swiss Federal Chancellery, popular vote of 26 September 2021",
       "description": "Official result of the Swiss popular vote of 26 September 2021 on the \"99 percent initiative\": rejected with 64.9 percent no votes and by every canton.",
       "url": "https://www.bk.admin.ch/",
-      "type": "api"
+      "type": "api",
+      "translations": {
+        "de": {
+          "name": "Schweizerische Bundeskanzlei, Volksabstimmung vom 26. September 2021",
+          "description": "Amtliches Ergebnis der Schweizer Volksabstimmung vom 26. September 2021 über die „99-Prozent-Initiative“: abgelehnt mit 64,9 Prozent Nein-Stimmen und von allen Kantonen."
+        },
+        "it": {
+          "name": "Cancelleria federale svizzera, votazione popolare del 26 settembre 2021",
+          "description": "Risultato ufficiale della votazione popolare svizzera del 26 settembre 2021 sull'«iniziativa 99 per cento»: respinta con il 64,9 per cento di voti contrari e da tutti i cantoni."
+        },
+        "fr": {
+          "name": "Chancellerie fédérale suisse, votation populaire du 26 septembre 2021",
+          "description": "Résultat officiel de la votation populaire suisse du 26 septembre 2021 sur l'« initiative 99 pour cent » : rejetée avec 64,9 pour cent de non et par tous les cantons."
+        },
+        "es": {
+          "name": "Cancillería Federal Suiza, votación popular del 26 de septiembre de 2021",
+          "description": "Resultado oficial de la votación popular suiza del 26 de septiembre de 2021 sobre la «iniciativa del 99 por ciento»: rechazada con el 64,9 por ciento de votos en contra y por todos los cantones."
+        },
+        "zh": {
+          "name": "瑞士联邦办公厅，2021 年 9 月 26 日全民公投",
+          "description": "瑞士 2021 年 9 月 26 日关于“99% 倡议”的全民公投官方结果：以 64.9% 的反对票被否决，且所有州均予以否决。"
+        },
+        "ar": {
+          "name": "المستشارية الفيدرالية السويسرية، الاستفتاء الشعبي في 26 سبتمبر 2021",
+          "description": "النتيجة الرسمية للاستفتاء الشعبي السويسري في 26 سبتمبر 2021 بشأن «مبادرة الـ99 في المئة»: رُفضت بنسبة 64.9 في المئة من الأصوات المعارضة ومن قِبل جميع الكانتونات."
+        }
+      }
     },
     {
       "name": "IMF World Economic Outlook 2024"

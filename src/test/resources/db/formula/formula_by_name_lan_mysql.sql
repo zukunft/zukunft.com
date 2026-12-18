@@ -28,7 +28,7 @@ PREPARE formula_by_name_lan FROM
                                 AND lo.user_id = s.user_id
                                 AND lo.language_id = ? WHERE ((lu.formula_name = ? OR (lu.formula_name IS NULL
                                 AND lo.formula_name = ?)) OR ((u.formula_name = ? OR (s.formula_name = ?
-                                AND u.formula_name IS NULL))
+                                AND u.formula_name IS NULL)) IS TRUE
                                 AND NOT EXISTS (SELECT ns.formula_id FROM formulas ns
      LEFT JOIN user_formulas nlu ON ns.formula_id = nlu.formula_id
                                 AND nlu.user_id = ?

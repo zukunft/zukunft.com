@@ -89,6 +89,8 @@ class convert_wikipedia_table
     // a column name that ends with a year or a range of years in round brackets e.g. "Growth rate (2019–2022)", whose
     // years are phrases of their own (split_name)
     const string YEARS_IN_BRACKETS = '/^(.*\S)\s*\((\d{4})(?:\s*[–-]\s*(\d{4}))?\)$/u';
+    // the char between the words of a column name, at which header_phrases splits it into the phrases of the main data
+    const string WORD_SEPARATOR = ' ';
     // the mark of a footnote of the wikipedia table at the end of a cell e.g. "Total[lower-alpha 2]", which is no part
     // of the name
     const string FOOTNOTE = '/\s*\[lower-alpha \d+\]$/u';
@@ -146,6 +148,8 @@ class convert_wikipedia_table
             $word_list[] = $row[$col_of_row_name];
         }
         $i = 0;
+        // a header is a typed word e.g. the year 2006 and never the phrases of convert_wiki_json (header_phrases),
+        // because a value list keys each number by one phrase
         foreach ($col_names as $col_name) {
             if ($i > $col_start) {
                 $word = [];
@@ -200,7 +204,8 @@ class convert_wikipedia_table
      * TODO Prio 2 base all assumptions on the given context
      *
      * a column name with years in brackets is split into its name and the years (split_name), e.g. "Growth rate
-     * (2019–2022)" to "Growth rate", "2019" and "2022", so that the values of the column have the years as phrases
+     * (2019–2022)" to "Growth rate", "2019" and "2022", so that the values of the column have the years as phrases;
+     * the name is the phrases of the main data that it consists of (header_phrases), e.g. "growth rate"
      *
      * @param string $wiki_json wth the wikipedia table
      * @param user_message $msg with the user how has initiated the conversion
@@ -277,22 +282,31 @@ class convert_wikipedia_table
         // get the header row
         $header_row = array_shift($wiki_table);
 
-        // select the columns to convert, each by its name without the years in brackets and with the years as words
+        // select the columns to convert, each by its name without the years in brackets, by the phrases of the main
+        // data of that name and with the years as words
         $col_names = [];
+        $col_phrases = [];
         $col_years = [];
         $col_positions = [];
         $i = 0;
         foreach ($header_row as $col_name) {
             if (!in_array($col_name, $exclude_col_names)) {
                 [$name, $years] = $this->split_name($col_name);
-                $word_lst[] = $name;
+                $phrases = $this->header_phrases($name);
+                // the row name column is named by the row entry of the target json e.g. "country"
+                if ($row_name_out != '' and $col_name == $row_name_wiki) {
+                    $phrases = [$row_name_out];
+                }
+                $word_lst = [...$word_lst, ...$phrases];
                 foreach ($years as $year) {
                     $word_lst[] = [$year, [json_fields::TYPE_NAME => phrase_types::TIME]];
                 }
                 $col_names[$i] = $name;
+                $col_phrases[$i] = $phrases;
                 $col_years[$i] = $years;
                 $col_positions[] = $i;
-                if ($id_column == null) {
+                // strict, because the first column has the position 0, which equals null
+                if ($id_column === null) {
                     $id_column = $i;
                 }
             }
@@ -306,7 +320,7 @@ class convert_wikipedia_table
         foreach ($wiki_table as $wiki_row) {
             $row_key = '';
             for ($i = 0; $i < count($wiki_row); $i++) {
-                if ($i == $id_column) {
+                if ($i === $id_column) {
                     $row_key = $wiki_row[$i];
                 }
             }
@@ -316,8 +330,7 @@ class convert_wikipedia_table
                         $value = [];
                         $val_words = [];
                         $val_words[] = $row_key;
-                        $val_words[] = $col_names[$i];
-                        $val_words = [...$val_words, ...$col_years[$i]];
+                        $val_words = [...$val_words, ...$col_phrases[$i], ...$col_years[$i]];
                         if ($this->get_value_words($wiki_row[$i]) != null) {
                             $val_words[] = $this->get_value_words($wiki_row[$i]);
                         }
@@ -341,7 +354,7 @@ class convert_wikipedia_table
             // remember the row key
             $row_key = '';
             for ($i = 0; $i < count($wiki_row); $i++) {
-                if ($i == $id_column) {
+                if ($i === $id_column) {
                     $row_key = $wiki_row[$i];
                     if (is_array($row_key)) {
                         $row_key = $row_key[0];
@@ -366,7 +379,7 @@ class convert_wikipedia_table
                             if ($row_name_out != '') {
                                 $trp[json_fields::EX_TO] = $row_name_out;
                             } else {
-                                $trp[json_fields::EX_TO] = $col_names[$i];
+                                $trp[json_fields::EX_TO] = $this->column_type($col_phrases[$i], $col_names[$i]);
                             }
                             $triples = $this->with_triple($triples, $trp);
 
@@ -409,6 +422,9 @@ class convert_wikipedia_table
             }
 
         }
+
+        // a header of several phrases is a word only if a name of its column is "is a" of it (column_type)
+        $word_lst = [...$word_lst, ...array_column($triples, json_fields::EX_TO)];
 
         // create the json based on the word list with the phrases of the main data
         [$word_lst, $triples] = $this->with_known_phrases($word_lst, $triples);
@@ -482,6 +498,66 @@ class convert_wikipedia_table
                 $years[] = $found[3];
             }
             $result = [$found[1], $years];
+        }
+        return $result;
+    }
+
+    /**
+     * @param string|array $name the name of a column without the years e.g. "Proportion of daily volume April 2019"
+     * @return array the phrases of the main data that the name consists of e.g. "proportion of daily volume" and
+     *               "April 2019" (known_parts), or else the name as it is, because a name with an unknown part is no
+     *               composition of known phrases
+     */
+    private function header_phrases(string|array $name): array
+    {
+        $result = [$name];
+        if (is_string($name)) {
+            $parts = $this->known_parts(known_phrases::main_data(), explode(self::WORD_SEPARATOR, $name));
+            if ($parts !== null) {
+                $result = $parts;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param known_phrases $knw the phrases of the main data
+     * @param array $tokens the parts of a name between the spaces e.g. "Proportion", "of", "daily", "volume", "April"
+     * @return array|null the names of the main data of the known phrases that the tokens consist of in their order, the
+     *                    longest known phrase first e.g. "growth rate" for "Growth" and "rate", an empty array for no
+     *                    token, or null if a token is part of no known phrase
+     */
+    private function known_parts(known_phrases $knw, array $tokens): ?array
+    {
+        $result = null;
+        if ($tokens == []) {
+            $result = [];
+        }
+        $len = count($tokens);
+        while ($result === null and $len > 0) {
+            $part = implode(self::WORD_SEPARATOR, array_slice($tokens, 0, $len));
+            if ($knw->has($part)) {
+                $rest = $this->known_parts($knw, array_slice($tokens, $len));
+                if ($rest !== null) {
+                    $result = [$knw->name_of($part), ...$rest];
+                }
+            }
+            $len--;
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $phrases the phrases of a column header (header_phrases)
+     * @param string|array $name the column header without the years
+     * @return string|array the one phrase that a name of the column is "is a" of: the phrase of the header, or the
+     *                      header as the table writes it, if it consists of several phrases
+     */
+    private function column_type(array $phrases, string|array $name): string|array
+    {
+        $result = $name;
+        if (count($phrases) == 1) {
+            $result = $phrases[0];
         }
         return $result;
     }

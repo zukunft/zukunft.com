@@ -473,8 +473,10 @@ class term_list extends sandbox_list_named
     {
         $trm_lst = new term_list($this->get_user());
         foreach ($ids->lst as $id) {
-            $trm = $trm_lst->get($id);
-            $trm_lst->add($trm);
+            $trm = $this->get($id);
+            if ($trm != null) {
+                $trm_lst->add($trm);
+            }
         }
         return $trm_lst;
     }
