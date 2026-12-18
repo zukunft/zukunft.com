@@ -18,12 +18,28 @@ full installation.
    also on localhost the NPP page `m=16&id=-4108&sc=0` of the test has passed the 30 s of php 6 times from 14 to 16 Dec
    (`q=de` and `q=en`, `/var/log/apache2/error.log`), e.g. in `ui_list::calculator_field_plan` →
    `calculator_best_values` → `field_value_phrases` → `phrase_list::children`, and then sends only the loading frame
-   (5,636 instead of 351,000 bytes), which the test wrote as the snapshot `npp_ch_vote_de.html`, again on 17 Dec at
-   01:27 (`web/sandbox/db_object.php:444`); since 17 Dec `test_base::assert_file` keeps the snapshot of a complete page
-   if the page of the test ends before `</html>` (`html_is_cut`, not yet tested); the place differs each
+   (5,636 instead of 351,000 bytes), which the test wrote as the snapshot `npp_ch_vote_de.html`, again 3 times on
+   17 Dec (01:27 and 02:06 in `web/sandbox/db_object.php:444`, 23:27 in `shared/helper/CombineObject.php:90`); since
+   17 Dec `test_base::assert_file` keeps the snapshot of a complete page if the page of the test ends before `</html>`
+   (`html_is_cut`), which has kept it in the run of 23:27; the place differs each
    time (16 Dec in `html_base::theme_colours` → `config::get_by_names_specific`), so the whole page is close to the
    limit; not yet measured: each config lookup goes through every config value and builds the phrase names of each
-   value up to four times, and the theme colours alone look up about 90 values
+   value up to four times, and the theme colours alone look up about 90 values; also the local pod cannot write its
+   config file cache, because `cache/` belongs to the developer and apache runs as www-data (160 times
+   `file_put_contents(.../cache/cfg_<user id>_frontend.json): Permission denied` in the error log), so each request of
+   a test user loads all config values from the database; `config_numbers::write_file_cache` ignores the failed write;
+   on 18 Dec twice more (00:52 in `web/phrase/phrase_list.php:1493`, 08:16 in `ui_list::value_has_phrase` of
+   `calculator_verdict` → `calculator_text` → `calculator_result`), so it fails in almost every run and blocks the
+   error free `test/test.php` of the tasks; the 30 s are the cpu time of the frontend script alone, because php on
+   linux does not count the waits for the api and the database (the test took 80 s); one cost known from the code:
+   `ui_list::calculator_result` goes through every value of the page for each cell and each placeholder of a text
+   (cells × values × phrases of the cell), where an index of the values by phrase id would go only through the values
+   of the rarest phrase of the cell
+7. the sys_log throttle of an installed pod cannot count (from the code, not seen on zukunft.com):
+   `files::SYS_LOG_THROTTLE` is in the docroot, which belongs to root, and neither the ansible role nor `install.sh`
+   creates the file for the web user like `error.log` (`program.yml`), so `sys_log_insert_allowed` allows every insert
+   (fail open) and php writes a warning for each insert; the local pod has 93 such warnings, because its docroot
+   belongs to the developer; the result of the write is not checked
 
 works: the start view and its table, the static start pages, the four calculators of the pinned views, the search,
 About, the docs and the language switch with `q`
@@ -57,11 +73,13 @@ their last step and count its errors
 - a local Debian 13 vm for `test.yml` before the next installation too, for what a reset does not test: the
   packages, apache, the `.env` and the ansible steps? -> yes, if possible
 - the ansible role writes the pages of the pinned views only with `zukunft_initial_install and zukunft_run_tests`
-  (`main.yml`), which prod never sets, but `install.sh` writes them in every install: which condition? -> after an sible installation the pinned pages should also be wriiten once
+  (`main.yml`), which prod never sets, but `install.sh` writes them in every install: which condition? -> after an
+  ansible installation the pinned pages should also be written once
 - 152 of the 379 view pages accept any title, because a visitor is sent to another view there: should the title of
-  an admin page be required not to name the admin view, because `frontend::admin_mask_denied` compares the pinned ids? -> yes, use correct titles also for admin pages
+  an admin page be required not to name the admin view, because `frontend::admin_mask_denied` compares the pinned ids?
+  -> yes, use correct titles also for admin pages
 - `http/view.php` applies the ip block only to a numeric `m`, so `m=word_edit` shows the edit form to a visitor (the
-  api still refuses the save): fix it? -> yes fix it to use the view id 
+  api still refuses the save): fix it? -> yes, fix it to use the view id
 - the title separator is fixed to `def::FALLBACK_TITLE_SEPARATOR`, so a pod with another separator reports every
   title: accepted? -> yes, accepted
 
@@ -83,9 +101,22 @@ the key from `frontend::url_with_page_language`; the wrong rows on zukunft.com g
 installation; `db_cache_page::api_key` is not involved, because only tests call it; this task can be deleted after
 the next error free `test/test.php`
 
-### 6. the table view without a phrase (finding 5)
+### 6. the NPP page within the 30 s of php (finding 6)
 
-### 7. later: code ids instead of pinned ids in the production code
+decided by the developer (2026-12-18): the next task, because the NPP page in German stops at the time limit in
+almost every run, so no `test/test.php` is error free; the target is a stable solution, not a higher
+`max_execution_time`, because zukunft.com has the same limit
+
+1. measure: one call of `view.php?m=16&id=-4108&sc=0&q=de` with the profiler, outside of a test run, which names the
+   functions with the most own cpu time
+2. fix the biggest parts of the profile, e.g. if confirmed the search of `ui_list::calculator_result` through every
+   value of the page for each cell, or the config lookups of `html_base::theme_colours`
+3. done when the page in German and in English takes less than a third of the limit (10 s cpu, proposal), so that the
+   usual variance of a run does not reach it, and `test/test.php` is error free
+
+### 7. the table view without a phrase (finding 5)
+
+### 8. later: code ids instead of pinned ids in the production code
 
 `src/main` uses `views::*_ID` 262 times (49 in `frontend.php`), `verbs::*_ID` 109 times and `triples::*_ID` 35 times;
 since finding 1 is done they match on a new pod, but not on a pod whose data has changed before an upgrade; part of
@@ -329,7 +360,12 @@ decided by the developer (2026-12-14): no upgrade script, the missing field `lan
 
 ### javascript add view
 
-if not otherwise stated every table sould allow to add a new entry using a plus icon with a link at the end. E.g. for the table 'global problems' if the plus icon is pressed an add phrase view should be show that allows the user to add a word or a triple that is part of a new global problem triple. based on the existing global problem triples the most often (config.yaml value in percent) used triples, values and formulas are also requested within the same view. E.g. for global problem at least the potential loss, a solution and the gain of the solution should be requested in the view, so that all changes could be confirmd wth one click
+if not otherwise stated every table should allow to add a new entry using a plus icon with a link at the end. E.g.
+for the table 'global problems' if the plus icon is pressed an add phrase view should be shown that allows the user to
+add a word or a triple that is part of a new global problem triple. Based on the existing global problem triples the
+most often (config.yaml value in percent) used triples, values and formulas are also requested within the same view.
+E.g. for global problem at least the potential loss, a solution and the gain of the solution should be requested in
+the view, so that all changes could be confirmed with one click
 
 ### create js views
 

@@ -139,20 +139,21 @@ class value_write_url_tests extends value_url_tests
     private function value_phrase_names_write(test_cleanup $t): void
     {
         $t_wrd = new test_words($t);
+        $t_val = new test_values($t);
         $msg_ui = new user_message_ui();
         $msg_ui->usr = $this->usr;
 
         $test_name = 'a phrase of a value given only by its id gets its name from the backend';
-        $val = new value_ui();
+        $val = $t_val->value_add_ui();
         $val->set_phrases_by_is_list([$t_wrd->word_city()->phrase()->id()], $msg_ui);
-        $val->load_phrase_names($msg_ui);
+        $val->load_missing_phrase_names($msg_ui);
         $t->assert($test_name, $val->name(), word_names::CITY);
         $msg_ui->reset();
         // negative: an id that names no phrase keeps the value without a name, which the user is told
         $test_name = 'a phrase id that names no phrase is reported';
-        $val = new value_ui();
+        $val = $t_val->value_add_ui();
         $val->set_phrases_by_is_list([triple_names::MISSING_PHRASE_ID], $msg_ui);
-        $val->load_phrase_names($msg_ui);
+        $val->load_missing_phrase_names($msg_ui);
         $t->assert_text_contains($test_name, $msg_ui->text(), (string)triple_names::MISSING_PHRASE_ID);
         $msg_ui->reset();
     }

@@ -824,7 +824,7 @@ class a_selected_test extends all_unit_tests
             //new phrase_ui_tests()->run($this);
             //new phrase_list_ui_tests()->run($this);
             // a page url without id reports no missing id, only a change of a source without id does
-            new source_ui_tests()->run($this);
+            //new source_ui_tests()->run($this);
             //new reference_ui_tests()->run($this);
             //new wikidata_import_ui_tests()->run($this);
             //new reference_list_ui_tests()->run($this);
@@ -838,7 +838,7 @@ class a_selected_test extends all_unit_tests
             // the conversion of a unit for the script with the id of the other unit, which a converted unit links to
             //new number_format_ui_tests()->run($this);
             // the number of a result is not mapped if the id of its change is missing
-            new result_ui_tests()->run($this);
+            //new result_ui_tests()->run($this);
             //new result_list_ui_tests()->run($this);
             //new figure_ui_tests()->run($this);
             //new figure_list_ui_tests()->run($this);
@@ -875,16 +875,17 @@ class a_selected_test extends all_unit_tests
 
             // the url snapshot tests and the same workflows as db write tests in the order of all_workflow_tests::run
             // the page after a confirmed add that the test does not write shows no missing id e.g. wf1, wf4 and wf22
-            new word_url_tests()->run($this);
-            new triple_url_tests()->run($this);
+            //new word_url_tests()->run($this);
+            //new triple_url_tests()->run($this);
             // the formula workflows wf15, wf16 and wf37 to wf40, whose save the missing api formulaLinkList has stopped
             new formula_url_tests()->run($this);
-            new source_url_tests()->run($this);
-            new view_url_tests()->run($this);
-            new component_url_tests()->run($this);
-            new ref_url_tests()->run($this);
+            //new source_url_tests()->run($this);
+            //new view_url_tests()->run($this);
+            //new component_url_tests()->run($this);
+            //new ref_url_tests()->run($this);
+            // the add value workflows of the read run, which get the preset city only from the request cache
             new value_url_tests()->run($this);
-            new signup_url_tests()->run($this);
+            //new signup_url_tests()->run($this);
             //new login_url_tests()->run($this);
             //new verb_url_tests()->run($this);
             // the failed login of user 2 is removed from the system log

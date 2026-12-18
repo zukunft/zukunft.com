@@ -119,7 +119,7 @@ class word_ui_tests
         $t->assert_true($test_name, $wrd_no_id->plural === null);
         // an existing word is named by its id, so only its change or delete needs the id
         $test_name = 'the update of a word is a change';
-        $wrd = new word();
+        $wrd = $t_wrd->word_dsp();
         $chg_url = [url_var::ACTION => url_var::CRUD_UPDATE];
         $t->assert_true($test_name, $wrd->url_is_change_action($chg_url));
         $test_name = '... like the delete';

@@ -4,8 +4,8 @@
             "pageid": 5867,
             "ns": 0,
             "title": "Q4916",
-            "lastrevid": 2583584039,
-            "modified": "2026-12-16T15:49:00Z",
+            "lastrevid": 2584303130,
+            "modified": "2026-12-18T01:10:01Z",
             "type": "item",
             "id": "Q4916",
             "labels": {
@@ -10590,6 +10590,23 @@
                                 ]
                             }
                         ]
+                    }
+                ],
+                "P15014": [
+                    {
+                        "mainsnak": {
+                            "snaktype": "value",
+                            "property": "P15014",
+                            "hash": "43450c831e790dc143618219d22c9cff49c2aeac",
+                            "datavalue": {
+                                "value": "欧元/199305",
+                                "type": "string"
+                            },
+                            "datatype": "external-id"
+                        },
+                        "type": "statement",
+                        "id": "Q4916$07E2053D-8425-442D-B684-6728E6353DC2",
+                        "rank": "normal"
                     }
                 ]
             },

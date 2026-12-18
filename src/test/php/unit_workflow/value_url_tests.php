@@ -470,7 +470,7 @@ class value_url_tests extends url_test_base
      * which takes the phrases of the add form and the names of the saved value only from the cache
      * (see ui_select::phrases_by_ids), so it would else drop the preset city from the form and link it
      * without a name on the page of the saved value; a write run renders like a pod, which loads the
-     * names from the backend (see sandbox_value::load_phrase_names), so its snapshots show what a user sees
+     * names from the backend (see sandbox_value::load_missing_phrase_names), so its snapshots show what a user sees
      */
     private function add_base_words_to_cache(): void
     {

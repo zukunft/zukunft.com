@@ -9,9 +9,9 @@ browser: firefox, timer resolution: 0.02 ms
 | | sample | generated page |
 |---|---:|---:|
 | html size (kB) | 119 | 713 |
-| load until the test script (ms) | 35.44 | 103.64 |
-| test call of the page load (ms) | 48.86 | 116.33 |
-| test call of the edits (ms) | 46.98 | 124.00 |
+| load until the test script (ms) | 41.94 | 125.94 |
+| test call of the page load (ms) | 63.66 | 142.92 |
+| test call of the edits (ms) | 59.99 | 125.55 |
 | test call of the parts of an edit (ms) |  |  |
 | fields measured | 0 | 0 |
 | fields not measured | 0 | 0 |

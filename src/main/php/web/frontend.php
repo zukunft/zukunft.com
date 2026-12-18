@@ -1413,6 +1413,8 @@ class frontend
 
         // get the main object to display
         $this->load_page_start();
+        // true if the object has got the values of the url, which gives e.g. the phrases of a value only by their id
+        $url_mapped = false;
         if ($id != 0) {
             // load the object from the database unless the url carries object field values (e.g. a
             // form submit, a confirm view url or a prefilled edit link), because a control var like
@@ -1451,6 +1453,7 @@ class frontend
                     $dbo->load_by_id($id, $msg_ui, $api_par, $usr_id);
                 }
                 $dbo->url_mapper($obj_url_array, $msg_ui, $dto);
+                $url_mapped = true;
             }
         } else {
             // an object without an id is not yet in the database (e.g. the page shown after the
@@ -1458,15 +1461,16 @@ class frontend
             // without this the page of the just entered object would render empty
             if ($this->url_has_object_values($url_array) and $dbo instanceof db_object_ui) {
                 $dbo->url_mapper($url_array, $msg_ui, $dto);
+                $url_mapped = true;
             }
             // get last term used by the user or a default value
             if ($usr != null) {
                 $wrd = $usr->last_term();
             }
         }
-        // the url gives the phrases of a value only by their id e.g. the preset phrase of the add value view
-        if (!$test_mode and $dbo instanceof sandbox_value_ui) {
-            $dbo->load_phrase_names($msg_ui);
+        // e.g. the preset phrase of the add value view, whose name the url does not carry
+        if ($url_mapped and !$test_mode and $dbo instanceof sandbox_value_ui) {
+            $dbo->load_missing_phrase_names($msg_ui);
         }
         $this->load_page_end();
 
