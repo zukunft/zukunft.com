@@ -4297,6 +4297,9 @@
 \-- system_time_list
     \-- status_step - section for function status_step not yet defined that it should be interface in /system/system_tim
             e_list.php
+    \-- set_sql - section for function set_sql is expected to be set and get in /system/system_time_list.php
+    \-- sql_step - section for function sql_step not yet defined that it should be interface in /system/system_time_list
+            .php
     \-- start_read - section for function start_read not yet defined that it should be interface in /system/system_time_
             list.php
     \-- end_read - section for function end_read not yet defined that it should be interface in /system/system_time_list
@@ -6804,6 +6807,10 @@
         \-- job_db_cleanup implements job_exe - remove the completed jobs whose end time is older than the retention per
                 iod
     \-- status_step
+        \-- system_time_list - @param string $step the category counted now e.g. "db_read"
+    \-- set_sql
+        \-- system_time_list - @param string $name the name of the sql that is created or runs e.g. word_by_id
+    \-- sql_step
         \-- system_time_list - @param string $step the category counted now e.g. "db_read"
     \-- start_read
         \-- system_time_list - name the data of a read in the status line until end_read,

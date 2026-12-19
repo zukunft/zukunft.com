@@ -66,6 +66,7 @@ use Zukunft\ZukunftCom\main\php\cfg\system\job_type_list;
 use Zukunft\ZukunftCom\main\php\cfg\system\sys_log_status_list;
 use Zukunft\ZukunftCom\main\php\cfg\system\system_time_slow_list;
 use Zukunft\ZukunftCom\main\php\cfg\system\system_time_type_list;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\sys_log_statuum;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
@@ -176,6 +177,22 @@ class system_read_tests
         $t->assert_key_not_exists($test_name, json_fields::USER_ID, $typ_header);
         $test_name = '... and without the name of the requesting user';
         $t->assert_key_not_exists($test_name, json_fields::USER_NAME, $typ_header);
+
+        // every language reads the same cached types message, so a German request writes the formulas with the
+        // English unit names, which the frontend finds in the system phrases to convert e.g. kWh to MWh
+        $de_msg = new user_message($t->usr1);
+        $de_msg->lan_id = languages::TRANSLATE_ID;
+        $ui_cfg->reload($de_msg);
+        $de_frm = array_column(json_decode($ui_cfg->api_json([], $de_msg), true)[json_fields::LIST_SYSTEM_FORMULAS] ?? [],
+            json_fields::USR_TEXT, json_fields::NAME)[formula_names::SCALE_MWH] ?? '';
+        $test_name = 'the cached types message of a German request has the formula of the units in English';
+        // the formula names the unit by the triple e.g. "megawatt hour" and not by its symbol MWh
+        $t->assert_text_contains($test_name, $de_frm, '"' . formula_names::MEGAWATT_HOUR . '"');
+        // negative: the same formula for a German page has the German unit names
+        $test_name = '... which differs from the formula text for a German page';
+        global $cac;
+        $de_txt = $cac->sys_frm->get_by_name(formula_names::SCALE_MWH, $de_msg)?->usr_text_in_language($de_msg) ?? '';
+        $t->assert_true($test_name, $de_txt != '' and !str_contains($de_txt, '"' . formula_names::MEGAWATT_HOUR . '"'));
 
         $t->subheader($ts . 'system phrases');
 

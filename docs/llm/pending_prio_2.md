@@ -1,5 +1,79 @@
 # pending prio 2
 
+## the period between two lines of the test log
+
+Based on `docs/llm/log/2026-12-19_test_log.txt` (6123 lines with a time, 4547 seconds), for the target of "test log"
+below and "The test log shows a new line every two seconds" of `testing.md`. L is the line of the log before the gap.
+
+### add progress lines where the log is silent
+
+166 gaps are longer than 2.5 seconds (1342 seconds in total): 70 of at least 5 seconds (1019 seconds, all listed here)
+and 96 between 2.5 and 5 seconds with mostly the same causes. The step named after a gap is the one that has ended.
+
+| cause | gaps | seconds | line: seconds of each gap |
+|---|---|---|---|
+| the frontend waits for an api call, mainly phraseData and wikidata | 27 | 442 | L1385: 25.9, L1402: 11.9, L1407: 52.3, L1412: 52.9, L1478: 37.6, L1498: 43.5, L1521: 36.1, L1580: 9.0, L1583: 12.6, L2036: 19.0, L4968: 8.5, L5142: 12.3, L5144: 14.3, L5147: 11.7, L5991: 20.5; 5 to 8 seconds: L411, L1570, L1572, L1574, L1576, L1647, L4837, L4967, L4969, L5013, L5076, L5197 |
+| the php calculation of a calculator page or its pdf | 31 | 469 | L1419: 24.4, L1480: 10.9, L1499: 10.0, L1500: 11.8, L4681: 19.5, L4693: 22.7, L4718: 24.7, L4724: 23.2, L4728: 40.9, L4735: 33.6, L4741: 83.0; 9 to 10 seconds: L1522, L1527, L1532, L1541, L1542, L1546, L1547, L1551, L1552, L1556, L1557, L1561, L1562; 5 to 7 seconds: L1387, L1413, L1479, L4708, L4710, L4713, L4721 |
+| mostly the headless browser | 8 | 76 | L1404: 5.2, L1471: 8.4, L1472: 6.2, L1473: 5.0, L1474: 7.1, L1519: 8.2, L1537: 10.4, L1568: 25.7 (within `run_recalc_times`, the log does not show which part) |
+| the start page fetched from the pod | 2 | 21 | L4759: 9.4, L4822: 11.1 |
+| the check of the results of an import file | 2 | 12 | L1075: 5.5, L3278: 6.5 |
+
+Suggested changes, the ones with the most seconds first. Each only calls the listener more often, because
+`text_log::progress` already writes at most one line per 2 seconds:
+
+1. `web/helper/data_object.php`: new `progress(string $step)`, which calls `on_step` if it is set, like
+   `system_time_list::progress`; used by 2 and 3, and without effect outside the tests, where `on_step` is null
+2. `web/html/rest_call.php` `api_call`: if `on_step` is set, a `CURLOPT_XFERINFOFUNCTION` (with `CURLOPT_NOPROGRESS`
+   false) that calls `$ui_sys->progress('wait for ' . <path of the url>)`, like `test_base::pod_page` does; curl calls
+   it about once per second also while no data arrives
+3. `web/component/execute/ui_list.php`: one `$ui_sys?->progress(...)` at the start of `calculator_general_value` and of
+   `calculator_best_values` (each searches all values of the page for one cell or field) and per result in the loop of
+   `calculated_open` (the copies of an instance). If L4741 stays silent, the pdf writer needs a step, too
+4. `test/php/utils/headless_browser.php` `read`: wait with `stream_select` for at most a second, call
+   `$sys->times->progress()` and repeat until `TIMEOUT`; the same call in the two poll loops of `start_marionette` and
+   `stop`. Chromium runs in one blocking `shell_exec` and stays silent
+5. `unit_ui/language_ui_tests.php` and `unit_ui/localhost_ui_tests.php`: `$t->pod_page($url)` for the
+   `file_get_contents($url)` of the start page, which shows the loading step of the pod
+6. `cfg/helper/data_object.php` `validate_results`: `$sys->times->progress()` per checked result
+7. `cfg/import/import.php`: `NOTE_REPEAT_SEC` 2 for 10, so that a long step of an import repeats its note in time
+   (e.g. L3558: 4.7 seconds)
+
+Tests: `progress` calls the listener with the step and does nothing without one; the import check calls the listener once
+per result. To confirm with the next log: no gap above 3 seconds except within a single blocking call.
+
+### throttle the lines that follow much faster than a second
+
+| lines | count | less than 1 s after the line before | example | suggestion |
+|---|---|---|---|---|
+| section headers of the tests | 1861 | 1810 (1614 below 0.1 s) | L138 to L333: 196 lines in 0.5 s | 1 |
+| progress, start and end of an import | 1611 | 1471 (923 at 0.5 s, 256 below 0.1 s) | L953 to L956 | 2 |
+| timeouts | 935 | 843 (449 below 0.1 s) | L4086 to L4152 | none, see the question |
+| `DROP TABLE` and `DROP FUNCTION` of the db setup | 362 | 361 | L2051 to L2412: 2.4 s | 3 |
+| debug lines of the three `set_debug` calls of `system_views_read_tests` | 169 | 165 | L1234 to L1669 | none, see the question |
+
+1. `test/php/utils/test_base.php`: `header` (the main section) is always written. `subheader` is written only if the last
+   line is at least `response time > target` (1 second) old, else it is kept as the pending header, which `assert_dsp`
+   writes before an `ERROR` or a timeout, so that each result keeps its section in `test_timing::timeouts`; the next
+   header replaces it. Both logs (`$log_txt` and `$sys->log_txt`) are checked, as in `progress`
+2. `cfg/import/import.php`: `display_due` reads `response time > target` (1 second) for `min` (0.5 seconds), which halves
+   the progress lines; the "done" line of an import without a problem only if `display_due`. This changes also the log
+   of an import outside the tests
+3. `cfg/db/sql_db.php` `drop_table` and `drop_functions`: `text_log::progress` with the target period for `echo_log`; the
+   line "Removed 175 tables, views and functions ..." still gives the total
+
+An `ERROR`, a warning and the main section headers are never throttled. Simulated with this log the three changes leave
+about 3700 of the 6123 lines. The price: `bin/test_timing.php` books the seconds of a skipped subheader to the last header
+shown, so its table of the slowest sections gets coarser.
+
+Tests: a subheader shortly after a line is not written, but is written before the next timeout; a main header shortly
+after a line is written; a second import progress line within the target period is skipped.
+
+#### Questions to the developer
+
+- should the timeouts be throttled, too? Suggested is no, because each is a test result and `bin/test_timeouts.php` reads
+  it from the log. 758 of the 935 have the limit of 0.03 seconds, so a fitting limit per test would remove more lines
+- are the debug lines of the three `set_debug` calls still needed? If not, removing the calls is the smaller change
+
 ## the user in the phrase data of a page that guests share
 
 The phrase data seed of a calculator page names the requesting user (`phrase_data::header`: `user_id` and `user`,

@@ -9,10 +9,10 @@ browser: librewolf, timer resolution: 0.02 ms
 | | sample | generated page |
 |---|---:|---:|
 | html size (kB) | 61 | 17 |
-| load until the test script (ms) | 211.40 | 23.66 |
-| test call of the page load (ms) | 299.33 | 102.81 |
-| test call of the edits (ms) | 157.27 | 116.03 |
-| test call of the parts of an edit (ms) | 71.40 |  |
+| load until the test script (ms) | 264.40 | 50.94 |
+| test call of the page load (ms) | 370.69 | 138.76 |
+| test call of the edits (ms) | 171.53 | 114.76 |
+| test call of the parts of an edit (ms) | 91.99 |  |
 | fields measured | 5 | 0 |
 | fields not measured | 0 | 0 |
 
@@ -26,10 +26,10 @@ The functions and the html by their own time without the functions that they cal
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| fmt | function | 2.00 | 0.06 |
+| fmt | function | 2.00 | 0.07 |
 | persist | function | 1.00 | 0.04 |
 | renderYearHint | function | 1.00 | 0.02 |
-| numOf | function | 1.00 | 0.01 |
+| numOf | function | 1.00 | 0.00 |
 
 ## Measured fields of only one page (5)
 

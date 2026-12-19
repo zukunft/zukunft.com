@@ -600,7 +600,9 @@ class test_base
         $running = fn(string $step) => $this->progress('running ' . $step . ', '
             . round(microtime(true) - $this->section_start_time, 1) . ' sec after "' . $this->last_test_name . '"');
         if ($sys?->times != null) {
-            $sys->times->on_switch = $running;
+            // the backend step with the sql that runs and its first parameters e.g. "db_read of sql word_by_id with 12"
+            $times = $sys->times;
+            $sys->times->on_switch = fn(string $step) => $running($times->sql_step($step));
         }
         if ($ui_sys != null) {
             $ui_sys->on_step = $running;

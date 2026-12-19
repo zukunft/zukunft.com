@@ -100,7 +100,11 @@ class ui_config
         // triple is useless without the phrase it stands for (see data_object::load_system_phrases)
         $vars[json_fields::LIST_SYSTEM_PHRASES] = $cac->sys_phr->api_json_array(
             new api_type_list([api_types::INCL_PHRASES]), $msg);
-        $vars[json_fields::LIST_SYSTEM_FORMULAS] = $cac->sys_frm->api_json_array($typ_lst, $msg);
+        // the formulas in the default language like the phrases, because every language reads the same cached
+        // message and the frontend finds the units of a formula by the names of the system phrases
+        $frm_msg = $cac->system_load_message($msg);
+        $vars[json_fields::LIST_SYSTEM_FORMULAS] = $cac->sys_frm->api_json_array($typ_lst, $frm_msg);
+        $msg->merge($frm_msg);
         $api_msg = new api_message();
         $pod_name = $api_msg->api_site_name($db_con);
         // without the user in the header, because every user reads the same cached message (see get)

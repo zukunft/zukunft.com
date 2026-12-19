@@ -132,6 +132,10 @@ class sys_log_tests
     CONST string TV_ROW_TEXT = '1200 of 5000';
     // the write of a warning that a slow api call does while it reads e.g. the triples of a phrase list
     CONST string TV_SQL_WRITE = 'sys_log_insert_01151501005';
+    // the parameters of a read, of which the progress line of the test log names the first, and a hash that it hides
+    CONST array TV_SQL_PAR = [12, 'Pi', 3, 'not shown'];
+    CONST string TV_SQL_PAR_TEXT = ' with 12, Pi, 3';
+    CONST string TV_SQL_PAR_HASH = '$2y$10$abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOPQ';
     // the start time of a slow request as read from the database
     CONST string TV_TIME_DB = '2023-01-03 20:59:59';
     // the trace of a warning of log_warning_msg, whose first two frames are the calls within the log functions
@@ -842,6 +846,24 @@ class sys_log_tests
         $sys_tim_lst->switch_write('');
         $status = $sys_tim_lst->status_step($sys_tim_lst->current());
         $t->assert($test_name, $status, system_time_type::DB_WRITE);
+        // the progress line of the test log names the sql that runs and its first parameters for the developer
+        $test_name = 'the progress line of a read names its sql and its first parameters';
+        $sys_tim_lst = new system_time_list();
+        $sys_tim_lst->set_sql(self::TV_SQL_NAME, self::TV_SQL_PAR);
+        $expected = system_time_type::DB_READ . system_time_list::STATUS_SQL . self::TV_SQL_NAME . self::TV_SQL_PAR_TEXT;
+        $t->assert($test_name, $sys_tim_lst->sql_step(system_time_type::DB_READ), $expected);
+        $test_name = '... but not the status line, which a visitor of the page sees';
+        $t->assert_text_not_contains($test_name, $sys_tim_lst->status_step(system_time_type::DB_READ), self::TV_SQL_PAR_TEXT);
+        // negative: a long parameter e.g. a hash is only named by its length, because the test log is pasted into files
+        $test_name = '... and of a long parameter only its length';
+        $sys_tim_lst->set_sql(self::TV_SQL_NAME, [self::TV_SQL_PAR_HASH]);
+        $t->assert_text_not_contains($test_name, $sys_tim_lst->sql_step(system_time_type::DB_READ), self::TV_SQL_PAR_HASH);
+        // negative: the sql that is created after the read has not the parameters of the read
+        $test_name = '... and a created sql without the parameters of the read before';
+        $sys_tim_lst->set_sql(self::TV_SQL_NAME, self::TV_SQL_PAR);
+        $sys_tim_lst->set_sql(self::TV_SQL_WRITE);
+        $expected = system_time_type::DB_READ . system_time_list::STATUS_SQL . self::TV_SQL_WRITE;
+        $t->assert($test_name, $sys_tim_lst->sql_step(system_time_type::DB_READ), $expected);
         // the includes of an api script are done before the timing starts, so they are added afterwards
         $sys_tim_lst = new system_time_list();
         $sys_tim_lst->add_script_loading(self::TV_FAST_SEC, self::TV_SLOW_SEC);
