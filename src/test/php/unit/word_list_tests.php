@@ -444,6 +444,7 @@ class word_list_tests
         $wrd->set_user($t->usr2);
         $wrd_lst->add_obj($wrd, false, $msg);
         $t->assert_msg_false($test_name, $msg, users::SYSTEM_TEST_PARTNER_NAME);
+        $msg->reset();
 
         $t->subheader($ts . 'update of the database');
         $test_name = 'an update due to another field keeps the description that the import does not name';

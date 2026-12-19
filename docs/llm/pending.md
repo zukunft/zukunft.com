@@ -1,68 +1,113 @@
 # pending - list of planned llm prompts with prio 1
 
-**Reminder:** after the commit of finding 7 (the sys_log throttle), switch `sys_log_level_written` in
-`text_log_functions.php` back to `>=`, so that the warnings are written to the system log again, and turn its unit test
-"... but a warning not yet" of `sys_log_tests` into a positive one; this starts task 9 (the warnings in the system log).
+## the unit and db read tests in parallel
 
-## the review of the uncommitted changes of 2026-12-18
+### 1. groups of read tests as own processes
 
-### 1. before the commit
+The unit and the db read tests can run in parallel, but only as separate php processes: `run_unit` replaces the globals
+`$db_con` and `$sys->typ_lst` by dummies, and a forked process would share the database connection. Unit beside db read
+saves less than 2 minutes, because in `docs/llm/log/2026-12-19_test_log.txt` the unit tests take 116 of the 1405 seconds
+before the db recreate. The gain is in the db read tests, so these are split into groups that run beside the unit tests:
 
-1. `text_log_functions.php` (`sys_log_insert_allowed`): a throttle file that cannot be written adds the note "cannot
-   count the inserts" to `error.log` at each sys_log insert, so the text log grows without limit; note it once per
-   window like the limit note
-2. the logs `2026-12-18_config_answer_cache.md`, `_early_loading_frame.md`, `_pod_cache_warm_up.md` and
-   `_status_line_during_read.md` are staged, but deleted in the working tree (merged into `_npp_page_loading.md`), so
-   they need `git rm --cached`; `2026-12-18_warnings_sys_log.md` is untracked and needs `git add`
-3. comments that are wrong since `sys_log_level_written` is `>` again: `translation.php` (`load_sql_open_log` caller)
-   and `user.php` (failed login) say "forced, so that … if the log level is raised", where the old comment is right
-   again, and `a_selected_test.php` above `sys_log_tests` says "a warning is written to the sys_log"
-4. `row_user_is_owner` (`db_object_seq_id_user`, `sandbox`, `sandbox_tests`) skips the report instead of fixing the
-   caller (coding.md line 131); with `>` it has no effect, so it is removed for this commit and replaced in task 9
-5. `group_tests`, `triple_tests`, `sandbox_tests` and `value_tests` are switched off in `a_selected_test`, so their new
-   tests have not run; switch them on or run `test/test_unit.php`
+| process | tests | seconds in the log |
+|---|---|---:|
+| main | `run_unit` | 116 |
+| views | `system_views_read_tests`: start page to `run_cbam_tree_calculator` | 220 |
+| portfolio | ... `run_portfolio_split_calculator` to `run_share_buy_sell_abb_cases` | 286 |
+| npp | ... `run_npp_ch_vote` to `run_npp_system_cost` | 199 |
+| tables | ... `run_npp_ch_vote_pdf` and `run_global_warming_solutions_csv` to `run_start_page_steps` | 241 |
+| phrase_data | `phrase_data_read_tests` | about 240 |
 
-### 2. smaller rule findings
+The 1405 seconds would fall to about 400, or to about 540 if each group takes 1.5 times as long beside the others, so
+`test/test.php` would be 14 to 17 minutes faster. The slowdown on the 6 cores is an assumption and not measured.
 
-- rule 3: `log_msg_repeated` dedups by the first 200 chars of the text, so two messages that differ only later are
-  written once
-- rule 142: `config_numbers::read_file_cache` takes the write time of the file as the snap time, so the cached config
-  api answer can be younger than its data
-- rule 2 / call chain: `phrase_data::status_names` has `?->`, a chain of four calls and `??` in one line
-- rule 308: `sql_db_read_tests` uses `assert_true` / `assert_false` of `in_array` instead of `assert_contains` /
-  `assert_contains_not`, and `sys_log_tests` uses `assert_true(file_exists(...))`
-- rule 156: `ref_tests` creates `$msg_row` instead of reusing `$msg`; `code_object_name_exceptions.md` has four new
-  names (`$msg_row`, `$grp_std`, `$dto_build`, `$cfg_cached`)
-- rule 190: `frontend::send_loading_start` drops a `new user_message_ui()` without `not reported` behind it
-- rules 304 / 305: no `$msg->reset()` after the last assert of the list user tests in `word_list_tests`, and
-  `sys_log_tests` restores `$sys->log_msg_lst` after the assert
-- rule 173: the new `use` lines of `group_tests` (`user_db`), `sandbox_tests` (`job`) and `ref_tests` (`fields`) are
-  not in alphabetical order
-- rule 125: `test_base::fix_volatile_phrase_data_user`, `html_is_cut`, `html_is_complete` and
-  `rest_call::build_step_text` return an expression instead of a named variable
-- `sql_db::setup_db` sets `sys_log_ready` back to true only if the setup is ok, so after a failed setup every later
-  error of the request goes to the text log only
-- rule 120: finding 7 of "the installation on zukunft.com" has its "can be deleted after …" inline instead of as a
-  `####` subsection
+Suggested code changes:
+1. `system_views_read_tests::run` is split into one function per group of the table, which `run` calls in the same order,
+   so that a run without processes stays as it is
+2. new `test/test_group.php <group>`, like `test/test_part.php`: it opens its own database connection, does its own
+   `api_login` (with a shared session the api calls would wait for each other), runs one group and writes the number of
+   tests, timeouts and errors, the internal error texts and `updated_files` as json to a temp file. The developer can
+   also use it to repeat one group alone
+3. new `src/test/php/utils/test_groups.php`: starts the groups with `proc_open`, each with its output in an own file, and
+   `finish` waits for all, writes their outputs one after the other to the log and adds their numbers to the summary.
+   A group that ends without its json file is an error, never a silent skip
+4. `all_unit_read_tests::run_unit_db_tests` is split: `system_read_tests` runs first and alone, because it writes the
+   types row of `db_cache` that all pages read; then `all_tests` starts the groups, calls `run_unit` and waits for the
+   groups; then the rest runs alone as now: `create_test_db_entries` and the tests after it
+5. a const `PARALLEL_TEST = true` in `all_tests.php` to switch back to one process e.g. to compare the timeouts
 
-#### questions to the developer
+What must stay out of the groups:
+- `delete_unused_files(test_paths::VIEWS)` removes each snapshot that its own process has not written, so it would delete
+  the snapshots of the other groups. It is called once after the groups, with the `updated_files` of all of them, and
+  only if all groups have ended
+- `run_recalc_times` (26 seconds) measures the time of the pages in the browser, so it runs alone after the groups
+- everything that writes test rows (`init_unit_db_tests`, `create_test_db_entries`), because the view snapshots show only
+  the seed data
 
-- `program.yml` gives the web user the right to write `sys_log_throttle.json` in the docroot; is this your decision,
-  as the new rule 6 asks (the `.htaccess` allow-list keeps the file from being served)?
-- `triple.php`: "No generated name found" is an info instead of a warning (your follow-up request in the log), which
-  declares a normal case (coding.md lines 131 and 132); keep it?
-- `view_exe.php`: the loading text shows the untranslated component type code id to every visitor e.g. "Seite wird
-  erstellt: calculator page check"; keep it?
+To check before the start:
+- `phrase_data_read_tests` runs after the test rows have been created; no use of these rows has been found in the code,
+  but that it gives the same result with only the seed data is not tested
+- each group needs the frontend that `system_views_read_tests::context` creates, because e.g. `run_npp_ch_vote_pdf` loads
+  its data itself but uses the global `$ui_sys`
+- `db_caches` has no unique index, so two groups that miss the same page at the same time can each add a row
+- `TIMEOUT_LIMIT_LOGIN` is 1 second, so a login under load can fail: the groups start only after the login of the one
+  before, or a group without login is an error
+- the number of timeouts (936 in the log) rises under load, so compare it only between runs with the same `PARALLEL_TEST`
 
-#### can be deleted after the next error free `test/test.php`
+Tests:
+- unit test of `test_groups`: the numbers of two result files are added and an error text of a group is in the summary;
+  negative: a missing or broken result file is an error, and then no unused snapshot is deleted
+- unit test: each `run_` function of `system_views_read_tests` is in exactly one group or in the list of the tests that
+  run alone, so that a new view test is never forgotten
+- one run with and one without `PARALLEL_TEST`: the same number of test cases and errors and no changed snapshot
+- `docs/llm/testing.md`, "No other database call during a `test/test.php` run": add that the groups are the only
+  exception, because they only read and the writing tests start after their end
 
-- the whole section, once 1 is done and 2 is fixed or moved to `pending_prio_2.md`
+#### question
+- is it fine that the output of a group is in the log only after its end? The main process would write one status line per
+  2 seconds with the running groups
+
+## the slow import of many triples
+
+### 1. three loops over the triples of an import file
+
+Found with `docs/llm/log/2026-12-19_test_log.txt` by the repeated "start rename the link conflicts, done 2199 with 2198
+found of 2879 triples" (line 5806). The three steps together could save about 2 of the 76 minutes of `test/test.php`, and
+the first one also more than 40 seconds of each db setup, which imports the ABB xbrl fileset with 2879 triples.
+
+1. the biggest, in the step before the message: `triple_list::get_link_conflict` creates the link key of every triple
+   read so far again for each new triple, so "count triples" falls from 543 to 65 triples per second. A fit of the log
+   gives 41 of the 43 seconds of the first and 41 of the 44 seconds of the second fileset import as quadratic, and about
+   12 seconds for the files with 400 to 650 triples e.g. `npp_ch_vote.json`.
+   Suggested: `get_link_conflict` keeps an array of the triples by `link_key()` and adds only the triples that are new
+   since the last call; the name is still compared at the call, so the result is the same. To check before: no link of
+   a triple changes after it has been added to the list by `import::dto_get_triples`
+2. the message itself: `triple_list::rename_link_conflicts` reads each triple without id by its own
+   `load_by_link_id`, which for a triple that is found also loads its from and its to (`triple::reload_objects`). If
+   the triples are missing it takes about 1 second, but 25 seconds (about 115 per second) if the file is imported again
+   and nearly all are found, although none of them is a conflict.
+   Suggested: one `load_by_names` (with `load_all`) of the triples without id before the loop; a triple whose database
+   row has the same name, from, verb and to takes the id and the row from this list, and only the others are still read
+   by their link. Side effect: the generated name of a row that is not up to date is no longer saved by this read
+3. the progress note: `import::display_due` searches all config values for the response time at each call, also if no
+   line is due. `step_note` is called per triple, in 21 levels about 60000 times for the fileset, and
+   `display_progress` per object of each import. The search takes 0.1 ms in a separate measurement with 282 rows,
+   which is at least 6 of the about 20 seconds of "select the triples to add".
+   Suggested: read the response time once per import into an object var
+
+Tests:
+- `triple_list_tests`: a triple with the link of another one and a new name is a conflict, also if the other one is added
+  after the first call; negative: the same link with the same name and another link are none
+- `import_write_tests`: the rename with `triple_link_rename_1` and `_2` is unchanged, and a second import of the same file
+  changes nothing
+- to compare with the next log: "count triples" stays above 500 per second for the fileset
+
+Not part of this task, because there is no easy way yet: the second import saves the 2403 unchanged values with only about
+37 per second (about 64 seconds, line 5832 and following).
 
 ## the slow read of the values of the NPP page
 
 ### 1. the values of 538 phrases take 6 s and more (`value_list_by_phr_lst_all_p538`)
-
-Waits until the concrete errors of the last test runs are fixed and the changes are committed (decided 2026-12-18).
 
 The NPP page showed on 2026-12-18 from 13 s to more than 19 s "… ... and 535 more (db_read of sql
 value_list_big_by__bigphr)"; the request was "add an index for value_list_big_by__bigphr".
@@ -78,10 +123,20 @@ value_list_big_by__bigphr)"; the request was "add an index for value_list_big_by
   anchored at the start, so each of these tables is read completely with 538 patterns per row; which table takes the
   time depends on its rows and is only shown by the plan
 
-1. the status line names the read that runs (`sql_db` at the execution) and not the last created select
-2. the developer runs `EXPLAIN ANALYZE` of `value_list_by_phr_lst_all_p<N>` on the pod, which decides 3, 4 or 5
-3. one pattern per group table e.g. `group_id ~ '(^|[+-])(0U|1A|...)\+'` instead of one per phrase: no structure
-   change, but the sql fixtures of the value and result lists by phrase list change
+1. done 2026-12-19, not yet tested: the status line names the read that runs (`sql_db::fetch` sets
+   `system_time_list::sql_name`) and not the last created select (test in `sql_db_read_tests`)
+2. done 2026-12-19 on the local test database (PostgreSQL 17, the union of the fixture with literal values for the
+   first 538 phrases of the cached NPP walk, user 27, limit 2000): 9.77 s, of which 9.72 s is the seq scan of
+   `values` (6397 rows, 144 pages, all in memory) with 538 patterns per row, about 3.4 million regex matches;
+   `values_prime` (2503 rows, 2152 or conditions) takes 22 ms, the other three tables are empty; on `values` alone
+   the 538 patterns take 5.0 s and one combined pattern `(^|[-=()+<>_])(key1|key2|...)` 0.11 s for the same 4012
+   rows, so 3 is next and 4 and 5 are not needed
+3. done 2026-12-19, not yet tested: a read of the values or results of any phrase of a list matches the keys of all
+   phrases with one pattern per group table e.g. `group_id ~ '(^|[-=()+<>_])(0U\+|1A-)'`
+   (`sandbox_value_list::load_sql_by_phr_lst_multi`, `group_id_url::phrase_pattern` with `KEY_OR`), a read of all
+   phrases keeps one pattern per phrase; the fixtures `value_list_by_phr_lst_all_p2` and `_p5` (and `_mysql`) lose
+   the other patterns and their parameters are renumbered (tests in `group_tests` and `value_list_tests`); open: the
+   read by source phrases (`result_list.php` line 550) still has one pattern per phrase
 4. trigram indexes (`pg_trgm`, gin) on `group_id` of the three group tables and their user tables: a structure change
    with `CREATE EXTENSION pg_trgm`, a raised minor version, an upgrade script in `db_check` and no mysql equivalent
 5. a b-tree index on `values_big.group_id` only, as asked, is most likely not used by the pattern
@@ -190,8 +245,11 @@ their last step and count its errors
 
 fixed 2026-12-15, not yet tested: `db_object::url_mapper` reports the missing id only if the url changes or deletes
 an object (the new `url_is_change_action`), so the 20 snapshots with the message change, also because the fields of
-the url are now mapped; the signup itself was not stopped, because `action_signup` checks into its own buffer; this
-task can be deleted after the next error free `test/test.php`
+the url are now mapped; the signup itself was not stopped, because `action_signup` checks into its own buffer
+
+#### can be deleted after the next error free `test/test.php`
+
+- the whole task
 
 ### 5. the guest page cache in the language of the page (finding 4)
 
@@ -201,8 +259,11 @@ change that an ip user may not do (`url_par_from_back_part`, whose back part nev
 crawler that follows the link "edit view" `m=85&id=158&9m=158&q=de` of the German page stores it under the key
 `m=158&id=0`, if that key has no page yet; the view menu has this link on every page; now both cache functions build
 the key from `frontend::url_with_page_language`; the wrong rows on zukunft.com go with the empty database of the next
-installation; `db_cache_page::api_key` is not involved, because only tests call it; this task can be deleted after
-the next error free `test/test.php`
+installation; `db_cache_page::api_key` is not involved, because only tests call it
+
+#### can be deleted after the next error free `test/test.php`
+
+- the whole task
 
 ### 6. the NPP page within the 30 s of php (finding 6)
 
@@ -266,26 +327,32 @@ and `/settings` written with the code id (`m=signup`)
 ### 9. the warnings in the system log
 
 Log `docs/llm/log/2026-12-18_warnings_sys_log.md`. `log_warning_msg` tells the user that the admin has been informed,
-but a warning is written nowhere, because `log_msg` compares the level with `>` to `text_log::LOG_LEVEL`; the switch
-to `>=` (`sys_log_level_written`), first made as a side change of finding 7, is set back to `>` for the commit of
-finding 7 and switched on again as the first step of this task (developer decision of 2026-12-18, see the reminder
-on top). Its
-blast radius is every one of the 206 calls of `log_warning` and `log_warning_msg` in `src/main` that a test or a page
+so `sys_log_level_written` compares the level with `>=` to `text_log::LOG_LEVEL` (switched on 2026-12-18 after thestartdsdsad
+commit of finding 7) and a warning is written to the sys_log. Its blast radius is every one of the 206 calls of `log_warning` and `log_warning_msg` in `src/main` that a test or a page
 reaches: `sys_log_read_tests` names each of them as an open entry ("the tests of this run have left no open entry in
 the system log", with the function, the count and the text of the newest entry), and each one is fixed at its cause
 (coding.md lines 131 and 132), never by a skipped report. A run shows only the warnings that the dedup per request
 and the throttle let through, so the task ends with the first `test/test.php` without an open entry. The follow-ups
-found so far are the rows of "Unexpected changes" of the log; next:
+found so far are the rows of "Unexpected changes" of the log. A finding in the data of the user, a refused change
+or request and a slow page get the level finding (4), which is below the warning (5) and not written
+(`add_finding_with_vars`, `log_finding`); the level ids have shifted without a db upgrade, so the next run starts with
+`test/reset_db.php`. Next:
 
-- replace `row_user_is_owner`, which skips the report instead of fixing the caller: `sandbox::row_mapper_sandbox`
-  maps the owner from the row, so it does not hand the row to the user check of `db_object_seq_id_user::row_mapper`,
-  whose warning stays for every class whose row names the user of the object (e.g. a job)
-- the missing speeds of `config.yaml` are in `pending_prio_2.md` (developer decision of 2026-12-18), so their
-  warnings stay open entries until then
+- the warnings still open after the fixes of the follow-up of 2026-12-18 (see the log):
+  - "object user id 3 does not match db row user id 1": the warning names class and id from now on, so the next
+    run shows the caller that still hands a row with its owner
+  - "use fallback configuration value for …" during `sql_db::setup_db`: the system data is imported with the
+    config of the dropped database, because `import_config_yaml` comes later; so the first reset after a new key in
+    `config.yaml` warns once for each new key, and on an empty database every key would warn
+  - "message header missing in api message with the fields …": the json list of a list api, the object of an
+    object api and the value list with each phrase once are no longer reported, so the next run names only an
+    answer without id, list, message or phrases
+  - the Prio 1 TODOs of the formula element refresh of "increase" (`data_object`) and of the import of the
+    selection (`import`)
 
 #### can be deleted after the next error free `test/test.php`
 
-- the follow-ups of the log up to the replacement of `row_user_is_owner`
+- the follow-ups of the log up to the fix of the user id warning
 
 ## update pinned pages
 

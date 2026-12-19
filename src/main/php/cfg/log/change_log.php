@@ -269,6 +269,24 @@ class change_log extends db_object_seq_id_user
         $this->change_time = new DateTime();
     }
 
+    /**
+     * the user of a change row is its author, which the child mapper sets, never the viewer that the parent checks
+     *
+     * @param array|null $db_row with the data directly from the database
+     * @param user_message $msg an earlier error stops the mapping before the id is set
+     * @param string $id_fld the name of the id field as set in the child class
+     * @return bool $msg->is_ok(), so that a child mapper continues with if ($result)
+     */
+    function row_mapper(?array $db_row, user_message $msg, string $id_fld = ''): bool
+    {
+        $row_ex_author = $db_row;
+        if ($db_row != null) {
+            unset($row_ex_author[user_db::FLD_ID]);
+        }
+        $result = parent::row_mapper($row_ex_author, $msg, $id_fld);
+        return $result;
+    }
+
 
     /*
      * set and get
@@ -690,6 +708,10 @@ class change_log extends db_object_seq_id_user
                 foreach (source_fields::ALL_NAMES as $field_name) {
                     $db_changed = $this->set_field($field_name, $msg, $db_con);
                 }
+            } elseif ($table_name == change_tables::VALUE_LINK) {
+                // the value links have no class any more, so their fields come only from change_fields.csv,
+                // which is kept to show the old change log entries (change_log_link_list)
+                log_debug('no log fields of the class for the table ' . $table_name);
             } else {
                 $sys_usr = new user();
                 $sys_usr->id = users::SYSTEM_ID;

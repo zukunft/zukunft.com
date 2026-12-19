@@ -1160,7 +1160,10 @@ class sandbox_list_named extends sandbox_list
         $db_names = $db_lst->names();
         $imp->step_start(msg_id::CHECK, $class, count($db_names));
         $add_lst = clone $this;
-        $add_lst = $add_lst->filter_by_name($db_names);
+        // e.g. at the first import none of the objects is in the database yet, so all are added
+        if (count($db_names) > 0) {
+            $add_lst = $add_lst->filter_by_name($db_names);
+        }
         // make sure that only an admin user sets the admin protection also on new objects,
         // because this mass insert does not use the single object save
         // TODO Prio 1 review and check where the message is dropped and if and how the object is inserted and create some test cases

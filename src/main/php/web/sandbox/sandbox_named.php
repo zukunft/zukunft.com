@@ -197,7 +197,7 @@ r     * unless it is being deleted or excluded (soft-deleted) which does not nee
         $result = parent::input_valid($msg, $action, $url_array);
         if ($action != url_var::CRUD_DELETE and !$this->is_excluded()) {
             if ($this->name == null or $this->name == '') {
-                $msg->add_warning_with_vars(msg_id::NAME_EMPTY, [
+                $msg->add_finding_with_vars(msg_id::NAME_EMPTY, [
                     msg_id::VAR_CLASS_NAME => library::class_to_name_translated($this::class)
                 ]);
                 $result = false;

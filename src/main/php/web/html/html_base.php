@@ -1513,13 +1513,13 @@ class html_base
     // TODO Prio 1 use this everywhere if possible
 
     // the url schemes that are linked; any other scheme e.g. javascript: is never linked
-    const array LINK_SCHEMES = ['http', 'https'];
+    const array LINK_SCHEMES = ['http', 'https', 'mailto'];
 
     /**
      * create the html code for a link
      * the url and the link text are escaped here at the output sink, so that a user supplied
      * url e.g. of a source or reference can neither break the href attribute nor add a script,
-     * and only a http, https or relative url is linked (e.g. a javascript: url is never linked)
+     * and only a http, https, mailto or relative url is linked (e.g. a javascript: url is never linked)
      *
      * @param string $url the target url
      * @param string $name the text shown to the user for the link e.g. 'global warming' to show the triple global warming
@@ -1543,7 +1543,7 @@ class html_base
         }
         if (!$this->url_scheme_allowed($url)) {
             // show the text without the link and report the unexpected scheme
-            log_warning('link to "' . $url . '" is blocked due to the unexpected url scheme');
+            log_warning($this->blocked_link_text($url));
             $result = $name;
         } else {
             $url = $this->url_with_id_var($url);
@@ -1561,6 +1561,16 @@ class html_base
             $result .= $name;
             $result .= '</' . self::A . '>';
         }
+        return $result;
+    }
+
+    /**
+     * @param string $url the target url of a link with a scheme that is not allowed e.g. javascript:
+     * @return string the warning for the admin that the link is shown as text only
+     */
+    function blocked_link_text(string $url): string
+    {
+        $result = 'link to "' . $url . '" is blocked due to the unexpected url scheme';
         return $result;
     }
 
@@ -2779,7 +2789,7 @@ class html_base
         if (array_key_exists($name, def::TABLE_DESIGNS)) {
             $result = $name;
         } else {
-            $msg->add_warning_with_vars(msg_id::TABLE_DESIGN_UNKNOWN, [msg_id::VAR_VALUE => $name]);
+            $msg->add_finding_with_vars(msg_id::TABLE_DESIGN_UNKNOWN, [msg_id::VAR_VALUE => $name]);
             $result = def::TABLE_DESIGN_DEFAULT;
         }
         return $result;

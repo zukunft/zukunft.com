@@ -590,7 +590,8 @@ class type_object extends db_object_seq_id
                         $sim = $db_chk;
                     }
                 }
-            } else {
+            } elseif ($this->name() == '') {
+                // a type object added by a user e.g. a verb has no code id, so then only its name is checked above
                 log_warning('The code id must be set to check if a similar object exists');
             }
         }

@@ -138,6 +138,7 @@ use Zukunft\ZukunftCom\test\php\unit\all_unit_tests;
 use Zukunft\ZukunftCom\test\php\unit\base_object_tests;
 use Zukunft\ZukunftCom\test\php\unit\change_log_tests;
 use Zukunft\ZukunftCom\test\php\unit\coding_rule_tests;
+use Zukunft\ZukunftCom\test\php\unit\config_tests;
 use Zukunft\ZukunftCom\test\php\unit\component_link_list_tests;
 use Zukunft\ZukunftCom\test\php\unit\component_link_tests;
 use Zukunft\ZukunftCom\test\php\unit\component_list_tests;
@@ -169,6 +170,7 @@ use Zukunft\ZukunftCom\test\php\unit\source_list_tests;
 use Zukunft\ZukunftCom\test\php\unit\source_tests;
 use Zukunft\ZukunftCom\test\php\unit\sql_tests;
 use Zukunft\ZukunftCom\test\php\unit\sys_log_tests;
+use Zukunft\ZukunftCom\test\php\unit\system_tests;
 use Zukunft\ZukunftCom\test\php\unit\pinned_pages_tests;
 use Zukunft\ZukunftCom\test\php\unit\install_steps_tests;
 use Zukunft\ZukunftCom\test\php\unit\pod_check_tests;
@@ -297,7 +299,7 @@ class a_selected_test extends all_unit_tests
         // the use case is user data, so it is imported as the normal test user usr1 like the db setup does
         //cfg_files::PV_LIFETIME_BALANCE_FILE,
         // the security value 40 and 0.3 threshold of the NPP vote and the security value of its presets
-        cfg_files::NPP_CH_VOTE_FILE,
+        //cfg_files::NPP_CH_VOTE_FILE,
         //cfg_files::PORTFOLIO_SPLIT_CALCULATOR_FILE,
         //test_files::IMPORT_PRO_CONTRA_NPP_CH,
         //test_files::IMPORT_PRO_CONTRA_NPP_CH_REPUBLIC,
@@ -394,19 +396,23 @@ class a_selected_test extends all_unit_tests
         // and the type list cache of the ui tests keeps the usage and the ref text, which the compare leaves out
         //new lib_tests()->run($this);
         //new math_tests()->run($this);
+        // the error answer of an api without header is its body for the caller (task 9)
         //new system_tests()->run($this);
+        // the delete, user, verb and element speeds and the max levels of config.yaml (task 9)
         //new config_tests()->run($this);
         //new ip_range_tests()->run($this);
         // every translation file has a text for every message e.g. the new it.yaml
         //new coding_rule_tests()->run($this);
         // a page cut by the time limit of the pod does not replace the snapshot of the complete page
         // and the last loading step of a cut page names where the pod has stopped (log 2026-12-18_npp_page_loading.md)
-        new coding_rule_tests()->html_cut_page_tests($this);
+        //new coding_rule_tests()->html_cut_page_tests($this);
         //new change_link_validation_tests()->run($this);
         //new sql_tests()->run($this);
-        // a warning is written to the sys_log, the reset of the sys_log throttle keeps its file, a throttle file that
-        // cannot be written is noted in the text error log and a text error log that cannot be written in the log of php;
-        // the status line of a slow api call names the last data step and sql
+        // a warning is written to the sys_log, the reset of the sys_log throttle keeps its file, a throttle file
+        // that cannot be written is noted once per time window in the text error log and a text error log that cannot
+        // be written in the log of php; the status line of a slow api call names the last data step and sql;
+        // a message that differs only at its end is not repeated;
+        // the progress line of the test log names the sql that runs and its first parameters
         new sys_log_tests()->run($this);
         // the write of the static pages of the pinned views and the removal of the outdated ones
         //new pinned_pages_tests()->run($this);
@@ -415,6 +421,7 @@ class a_selected_test extends all_unit_tests
         // the check of one answer of a page and the pages that bin/pod_check.php calls
         //new pod_check_tests()->run($this);
         // the language in changes_norm and changes_big (group translation wave 1)
+        // and a change of another author without a warning that the user ids do not match
         //new change_log_tests()->run($this);
         // the row_id of a job as text
         //new job_tests()->run($this);
@@ -423,6 +430,7 @@ class a_selected_test extends all_unit_tests
         //new user_list_tests()->run($this);
         //new base_object_tests()->run($this);
         // the translation code of sandbox moved to sandbox_translation (group translation wave 1)
+        // and a sandbox row of another owner without a warning that the user ids do not match
         //new sandbox_tests()->run($this);
         // the word of a formula is no other object with the translated name of the formula (T2 follow-up)
         //new language_tests()->run($this);
@@ -430,14 +438,15 @@ class a_selected_test extends all_unit_tests
         //new db_cache_tests()->run($this);
         //new horizontal_tests()->run($this);
         //new permission_tests()->run($this);
-        // the explanation of the start view by the description of its pinned view
+        // the explanation of the start view by the description of its pinned view; the closed warning of a blocked link (task 9)
         //new system_view_ui_tests()->run($this);
         // the sql of a name in a language with IS TRUE before the sub-select of the translations (L4d follow-up 3)
         //new word_tests()->run($this, $ui_unit->dto->typ_lst_cache);
         // each word of an update written once, also without any sql function in the database;
         // the same user as another object is the user of the list (log 2026-12-18_npp_page_loading.md)
-        new word_list_tests()->run($this);
+        //new word_list_tests()->run($this);
         //new verb_tests()->run($this);
+        // a unit triple without from phrase is loaded with its to phrase
         //new triple_tests()->run($this);
         //new triple_list_tests()->run($this);
         //new phrase_tests()->run($this);
@@ -446,7 +455,9 @@ class a_selected_test extends all_unit_tests
         // and the phrases of a list selected by their ids
         //new phrase_list_tests()->run($this);
         // the name and the description of a group in every language (group translation wave 1)
-        //new group_tests()->run($this);
+        // and the standard row of a group with its description;
+        // one pattern of several phrases finds a group id with any of them
+        new group_tests()->run($this);
         //new group_list_tests()->run($this);
         //new term_tests()->run($this);
         // the terms of a list selected by their ids
@@ -455,11 +466,13 @@ class a_selected_test extends all_unit_tests
         //new source_list_tests()->run($this);
         // the translations of a reference via sandbox_translation (group translation wave 1)
         // and the user row of a reference without the type, the phrase and the source
-        new ref_tests()->run($this);
+        //new ref_tests()->run($this);
         //new wikipedia_tests()->run($this);
         // the logged writes of sandbox_multi with the language of a translation (group translation wave 1)
+        // and the source in the changed fields of a value compared with the standard row
         //new value_tests()->run($this);
-        //new value_list_tests()->run($this);
+        // the select of one table of the union of a value list by phrases names its table once e.g. value_list_big_by_phr
+        new value_list_tests()->run($this);
         // a result of several figures is one of the user only for a figure of the user
         //new formula_tests()->run($this);
         // the city population formula with sum( instead of the html entity of country.json
@@ -476,6 +489,7 @@ class a_selected_test extends all_unit_tests
         // a figure of a user value is not standard
         //new figure_tests()->run($this);
         //new figure_list_tests()->run($this);
+        // the file of the import in the warning of a term assigned to a view that is not in the database (task 9)
         //new view_tests()->run($this);
         // the views inserted in the order of system_views.json also without any sql function in the database
         //new view_list_tests()->run($this);
@@ -664,7 +678,7 @@ class a_selected_test extends all_unit_tests
             // rendered into resources/web/html/use_cases/pv_lifetime_balance_no_js.html next to the
             // hand made sample, the other sections are listed to be switched on when needed
             // with the preload of the unit megawatt hour and its formula, which the kWh to MWh conversion of the PV balance needs
-            //new system_read_tests()->run($this);
+            new system_read_tests()->run($this);
             // the object for the single sections below, if the whole run is switched off
             $msk_tests = new system_views_read_tests();
             //$msk_tests->run($this);
@@ -742,6 +756,7 @@ class a_selected_test extends all_unit_tests
             //$t_db->create_unit_test_db_entries($this);
             // the db read tests in the order of all_unit_read_tests::run_unit_db_tests
             // a query of a call with status lines has the same result as a blocking query (log 2026-12-18_npp_page_loading.md)
+            // and its status line names the union that runs (pending.md, the slow read of the values of the NPP page)
             new sql_db_read_tests()->run($this);
             // the failed login of an unknown user is removed from the system log
             //new user_read_tests()->run($this);
@@ -758,6 +773,7 @@ class a_selected_test extends all_unit_tests
             // the metre is a SI base unit and a base unit, no physical constant
             //new phrase_read_tests()->run($this);
             // the phrases starting with "mathemat" without a leftover test triple
+            // and the load by phrase without a warning about an empty word list
             //new phrase_list_read_tests()->run($this);
             // a group read by the phrases of its words and the phrase links of a group
             //new group_read_tests()->run($this);
@@ -788,7 +804,7 @@ class a_selected_test extends all_unit_tests
             //new change_log_read_tests()->run($this);
             // only the open entries of this run count, each named after the code that has written it and no longer
             // after the log functions
-            new sys_log_read_tests()->run($this);
+            //new sys_log_read_tests()->run($this);
             //new job_read_tests()->run($this);
             //new type_lists_ui_tests()->run($this, $ui);
             //new word_ui_read_tests()->run($this, $ui);
@@ -797,7 +813,9 @@ class a_selected_test extends all_unit_tests
             // the data of a phrase for api/phraseData, checked against the hand made sample, with the joined words as
             // triples e.g. CO2-eq and the unit symbols built from their parts
             // the bank csv converted with the context "parent portfolio", a triple of the main data
-            //new phrase_data_read_tests()->run($this);
+            // and the phrase names of a value in the status line of its export;
+            // the progress line of its slow read names the sql and its first parameters
+            new phrase_data_read_tests()->run($this);
             //$msk_tests->run_web_frontend($this);
             // the new api formulaLinkList with its fixture formula_link_list_by_formula
             //new api_tests()->run($this);
@@ -815,7 +833,7 @@ class a_selected_test extends all_unit_tests
             $u_env->init_unit_tests($this->usr1);
             // the digits of a chemical formula as subscript and the end of the status lines with the api answer
             // and the start of a plain page before the setup with the steps of the setup
-            new base_ui_tests()->run($this);
+            //new base_ui_tests()->run($this);
             // the error of a user form without id names no typed password and no session token
             //new user_ui_tests()->run($this);
             // the snapshot of every component type, whose list of all languages is in up to three columns now
@@ -859,13 +877,14 @@ class a_selected_test extends all_unit_tests
             // the operands of the frontend calculation found by the index of formula_calc
             // the verdict undecided that the editor preview of the NPP vote shows by default
             // and the phrase data seed of a guest compared without its user id and name
-            new use_case_ui_tests()->run($this);
+            //new use_case_ui_tests()->run($this);
             // the box with an input per unit e.g. per exchange rate of the portfolio split page, with the unit symbol of the
             // parts of a quotient e.g. CHF/SEK, also in the definition pdf
             //new phrase_data_ui_tests()->run($this);
             // the login from the German start page returns to index_de.html
             //new language_ui_tests()->run($this);
-            // task 6: the NPP page in German from the pod within the 30 s of php
+            // task 6: the NPP page in German from the pod within the 30 s of php,
+            // whose status line names the union of the values that runs e.g. value_list_by_phr_lst_all_p538
             new language_ui_tests()->run_npp_ch_vote_pod($this);
             //new change_log_ui_tests()->run($this);
             //new sys_log_ui_tests()->run($this);
@@ -957,6 +976,7 @@ class a_selected_test extends all_unit_tests
             //$t_db->create_test_db_entries($this);
 
             //new word_write_tests()->run($this);
+            // an empty word list has no parents without a warning (task 9)
             //new word_list_write_tests()->run($this);
             //new verb_write_tests()->run($this);
             //new triple_write_tests()->run($this);
@@ -996,11 +1016,13 @@ class a_selected_test extends all_unit_tests
             //new view_link_write_tests()->run($this);
             //new component_write_tests()->run($this);
             //new component_link_write_tests()->run($this);
+            // the missing translation is written again, because it is removed from the messages of the request by its key
+            //new language_write_tests()->run($this);
 
             // the only active main test: read each main object type via a REST api get call
             //new api_write_tests()->run($this);
             // the config import drops the cached answer of the config api and a config load from the cache has its age
-            new import_write_tests()->run($this);
+            //new import_write_tests()->run($this);
             // the calculator file sent again through the json api like the import button of the calculator editor
             //new import_write_tests()->run_api_json($this);
             // the XBRL unit of a quotient as a triple e.g. USD per share, and the plain unit Shares as the word share,

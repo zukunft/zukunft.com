@@ -414,7 +414,7 @@ class frontend
         // http/view.php based on this flag (see session_recovery_url)
         $this->session_token_valid = self::request_token_valid($url_arr, $_SESSION[url_var::SESSION_TOKEN] ?? '');
         if (!$this->session_token_valid) {
-            log_warning('request for mask ' . ($url_arr[url_var::MASK] ?? 0) . ' with a missing or invalid session token');
+            log_warning_on_msg('request for mask ' . ($url_arr[url_var::MASK] ?? 0) . ' with a missing or invalid session token', $msg);
         }
 
         // enforce the file based IP / user whitelist activated on the server admin page;
@@ -869,12 +869,13 @@ class frontend
         } else {
             $duration = microtime(true) - $this->start_time;
         }
-        // a slow page is logged, so that the developer can start improving the really time critical parts
+        // a slow page is a finding, which the developer sees in the system times, so that the really time critical
+        // parts can be improved; it is not written to the system log, because the admin cannot act on a single page
         $msg_ui = new user_message_ui(); // not reported: the page has been sent already, so a config problem only means that the fallback limits are used
         $log_level = $this->slow_request_log_level($duration, $msg_ui);
         $slow_txt = 'script ' . $sys->script . ' took ' . round($duration, 3) . ' seconds';
-        if ($log_level == sys_log_levels::WARNING_ID) {
-            log_warning($slow_txt, 'frontend->end');
+        if ($log_level == sys_log_levels::FINDING_ID) {
+            log_finding($slow_txt, 'frontend->end');
         } elseif ($log_level == sys_log_levels::DEBUG_ID) {
             log_debug($slow_txt);
         }
@@ -900,7 +901,7 @@ class frontend
      *
      * @param float $duration the seconds that the page has taken
      * @param user_message_ui $msg_ui to report a problem of reading the config
-     * @return int|null the warning id above the detail limit, the debug id above the log limit or null if fast enough
+     * @return int|null the finding id above the detail limit, the debug id above the log limit or null if fast enough
      */
     function slow_request_log_level(float $duration, user_message_ui $msg_ui): ?int
     {
@@ -911,7 +912,7 @@ class frontend
         $detail_limit = (float)($ui_sys?->cfg?->get_by($detail_names, $msg_ui, def::FALLBACK_RESPONSE_TIME_DETAIL) ?? def::FALLBACK_RESPONSE_TIME_DETAIL);
         $result = null;
         if ($duration > $detail_limit) {
-            $result = sys_log_levels::WARNING_ID;
+            $result = sys_log_levels::FINDING_ID;
         } elseif ($duration > $log_limit) {
             $result = sys_log_levels::DEBUG_ID;
         }
@@ -1581,8 +1582,7 @@ class frontend
     function send_loading_start(user_message_ui $msg_ui, float $start_time, ?msg_id $step = null): void
     {
         global $mtr;
-        // without the messages, because the loading start reports them
-        $this->loading_theme = new html_base()->theme_style(new user_message_ui());
+        $this->loading_theme = new html_base()->theme_style(new user_message_ui()); // not reported: the loading start reports the messages
         $this->send_at_once($this->loading_start($msg_ui, $start_time));
         // from now on each api call shows its step below the loading text (see rest_call::send_loading_step)
         if ($this->dto != null) {

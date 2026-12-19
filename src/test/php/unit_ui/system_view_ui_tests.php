@@ -64,6 +64,7 @@ include_once paths::MODEL_RESULT . 'result.php';
 include_once paths::MODEL_SANDBOX . 'sandbox.php';
 include_once paths::MODEL_SYSTEM . 'sys_log.php';
 include_once paths::MODEL_USER . 'user.php';
+include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::MODEL_VALUE . 'value.php';
 include_once paths::MODEL_VIEW . 'view.php';
 include_once paths::MODEL_VIEW . 'view_relation.php';
@@ -80,6 +81,7 @@ include_once test_paths::CONST . 'files.php';
 include_once test_paths::CONST . 'word_names.php';
 include_once test_paths::CREATE . 'test_admin_dashboard.php';
 include_once test_paths::UNIT . 'sys_log_tests.php';
+include_once test_paths::UNIT_UI . 'base_ui_tests.php';
 include_once test_paths::CREATE . 'test_config_trees.php';
 include_once test_paths::CREATE . 'test_mappers.php';
 include_once test_paths::CREATE . 'test_mappers.php';
@@ -109,6 +111,7 @@ use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_multi;
 use Zukunft\ZukunftCom\main\php\cfg\system\sys_log;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message as user_message_cfg;
 use Zukunft\ZukunftCom\main\php\cfg\value\value;
 use Zukunft\ZukunftCom\main\php\cfg\verb\verb;
 use Zukunft\ZukunftCom\main\php\cfg\view\view;
@@ -239,7 +242,14 @@ class system_view_ui_tests
             $html->ref('https://example.org/', 'a<b>name'), 'a&lt;b&gt;name');
         $test_name = 'a javascript url is not linked and only the text is shown';
         $t->assert($test_name,
-            $html->ref('javascript:alert(1)', 'a name'), 'a name');
+            $html->ref(base_ui_tests::LOGO_URL_SCRIPT, 'a name'), 'a name');
+        // the warning of the blocked link is the expected result, so it is no open entry of the system log
+        $test_name = '... and its warning is closed again';
+        $msg_adm = new user_message_cfg($t->usr_admin); // the admin who closes the warning
+        $blk_txt = $html->blocked_link_text(base_ui_tests::LOGO_URL_SCRIPT);
+        $t->close_log($blk_txt, $msg_adm);
+        $open_cnt = count($t->open_log_ids($blk_txt, $msg_adm));
+        $t->assert($test_name, $open_cnt, 0, $t::TIMEOUT_LIMIT_DB, $msg_adm->text());
         $test_name = 'a relative url is linked';
         $t->assert_text_contains($test_name,
             $html->ref('/http/view.php?m=1', 'start'), '<a href="/http/view.php?m=1">');

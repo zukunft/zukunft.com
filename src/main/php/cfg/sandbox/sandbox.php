@@ -357,14 +357,6 @@ class sandbox extends db_object_seq_id_user
     }
 
     /**
-     * @return bool true, because the user id of a sandbox row is its owner (see row_mapper_sandbox)
-     */
-    function row_user_is_owner(): bool
-    {
-        return true;
-    }
-
-    /**
      * map the database fields to the object fields
      * to be extended by the child object
      * the parent row_mapper function should be used for all db_objects
@@ -388,7 +380,12 @@ class sandbox extends db_object_seq_id_user
         if ($id_fld == '') {
             $id_fld = $this->id_field();
         }
-        $result = parent::row_mapper($db_row, $msg, $id_fld);
+        // the user of a sandbox row is its owner, mapped below, never the viewer that the parent compares it with
+        $row_ex_owner = $db_row;
+        if ($db_row != null) {
+            unset($row_ex_owner[user_db::FLD_ID]);
+        }
+        $result = parent::row_mapper($row_ex_owner, $msg, $id_fld);
         if ($result) {
             // e.g. a row without user sandbox join does not include the user id field
             $usr_id_fld = sql_db::TBL_USER_PREFIX . $id_fld;
@@ -1772,7 +1769,7 @@ class sandbox extends db_object_seq_id_user
                         // for a new object fall back to the highest level a normal user may set
                         $this->set_protection_id($sys->typ_lst->ptc_typ->id(protect_type_shared::USER));
                     }
-                    $msg->add_warning_with_vars(msg_id::PROTECTION_RAISE_DENIED, [
+                    $msg->add_finding_with_vars(msg_id::PROTECTION_RAISE_DENIED, [
                         msg_id::VAR_NAME => $this->name(),
                         msg_id::VAR_PROTECT => $this->protection_type_name(),
                         msg_id::VAR_PROTECT_CHK => $requested_name
@@ -1781,7 +1778,7 @@ class sandbox extends db_object_seq_id_user
 
                 // only an admin or system user may reduce the protection level
                 if ($db_protect_id != null and $this->protection_id < $db_protect_id) {
-                    $msg->add_warning_with_vars(msg_id::PROTECTION_REDUCE_DENIED, [
+                    $msg->add_finding_with_vars(msg_id::PROTECTION_REDUCE_DENIED, [
                         msg_id::VAR_NAME => $this->name(),
                         msg_id::VAR_PROTECT => $db_obj->protection_type_name(),
                         msg_id::VAR_PROTECT_CHK => $this->protection_type_name()

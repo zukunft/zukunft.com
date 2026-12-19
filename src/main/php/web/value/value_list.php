@@ -413,7 +413,7 @@ class value_list extends ListBase
         $val_num = $val->number();
         $res_num = $res->number();
         if ($val_num !== null and $res_num !== null and formula_calc::differs($val_num, $res_num)) {
-            $msg->add_warning_with_vars(msg_id::RESULT_DIFFERS_FROM_VALUE, [
+            $msg->add_finding_with_vars(msg_id::RESULT_DIFFERS_FROM_VALUE, [
                 msg_id::VAR_NAME => $res->name(),
                 msg_id::VAR_VALUE => $val_num,
                 msg_id::VAR_VALUE_CHK => $res_num
@@ -1386,7 +1386,7 @@ class value_list extends ListBase
             if ($cond != null and $model->has_column($phr_id)) {
                 $result[] = [$phr_id, $cond];
             } else {
-                $msg->add_warning_with_vars(msg_id::TABLE_ORDER_UNKNOWN, [msg_id::VAR_VALUE => $value]);
+                $msg->add_finding_with_vars(msg_id::TABLE_ORDER_UNKNOWN, [msg_id::VAR_VALUE => $value]);
             }
         }
         return $result;

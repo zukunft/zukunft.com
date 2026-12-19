@@ -477,11 +477,11 @@ class db_object extends TextIdObject
                     // the backend has been asked to read the values that the user has entered but
                     // not yet saved (the validate button of the formula form), so its answer is
                     // about the entry and the user needs the reason to correct it
-                    $msg->add_warning_with_vars(msg_id::INPUT_VALIDATION_FAILED, [
+                    $msg->add_finding_with_vars(msg_id::INPUT_VALIDATION_FAILED, [
                         msg_id::VAR_JSON_TEXT => $body[json_fields::MSG] ?? '',
                     ]);
                 } else {
-                    $msg->add_warning_with_vars(msg_id::OBJECT_NOT_FOUND, [
+                    $msg->add_finding_with_vars(msg_id::OBJECT_NOT_FOUND, [
                         msg_id::VAR_CLASS_NAME => library::class_to_name_translated($this::class),
                         msg_id::VAR_ID => $id,
                     ]);

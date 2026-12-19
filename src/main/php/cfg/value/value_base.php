@@ -1436,12 +1436,12 @@ class value_base extends sandbox_value
         } elseif ($this->phrase_list()->has_scaling()) {
             $scale_wrd_lst = $this->phrase_list()->scaling_lst();
             if (count($scale_wrd_lst->lst()) > 1) {
-                $msg->add_warning_with_vars(msg_id::SCALING_WORDS_AMBIGUOUS, [msg_id::VAR_NAME_LIST => $scale_wrd_lst->dsp_name()]);
+                $msg->add_finding_with_vars(msg_id::SCALING_WORDS_AMBIGUOUS, [msg_id::VAR_NAME_LIST => $scale_wrd_lst->dsp_name()]);
             } else {
                 $scale_wrd = $scale_wrd_lst->lst()[0];
                 $frm = $this->scale_formula_of($scale_wrd, $dto, $msg);
                 if ($frm == null) {
-                    $msg->add_warning_with_vars(msg_id::SCALING_FORMULA_MISSING, [msg_id::VAR_WORD_NAME => $scale_wrd->name()]);
+                    $msg->add_finding_with_vars(msg_id::SCALING_FORMULA_MISSING, [msg_id::VAR_WORD_NAME => $scale_wrd->name()]);
                 } else {
                     // test if it is a valid scale formula
                     // which means that the result part must contain exactly one word of type scaling

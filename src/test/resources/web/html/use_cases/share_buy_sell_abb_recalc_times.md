@@ -2,18 +2,18 @@
 
 How long a page takes until it shows its results again after a changed field, measured in a headless browser with a precise timer (utils/recalc_times.php and recalc_times.js): each of the first number fields and selections of a page gets the next step or option and then its number again, each with an input and a change event like a user who types and leaves the field, and the time of a field is the mean of its edits until the browser has laid out the page with the new results. The parts are measured in a page load of their own with the edits of the slowest field: the steps that the page measures itself, which include the parts that they call, and by their own time the functions of the page scripts, also the inner ones, and the html that the page sets, whose time is the time that the browser needs to build the elements; the profiler makes each call of a function slower, so a function with many short calls looks slower than it is. The times change from run to run, so the test writes the report again by each run and never compares it.
 
-browser: firefox, timer resolution: 0.02 ms
+browser: librewolf, timer resolution: 0.02 ms
 
 ## Page load
 
 | | sample | generated page |
 |---|---:|---:|
 | html size (kB) | 98 | 686 |
-| load until the test script (ms) | 28.08 | 60.34 |
-| - calc page build (ms) |  | 28.66 |
-| test call of the page load (ms) | 43.42 | 75.17 |
-| test call of the edits (ms) | 347.69 | 446.00 |
-| test call of the parts of an edit (ms) | 62.46 | 189.84 |
+| load until the test script (ms) | 97.22 | 248.42 |
+| - calc page build (ms) |  | 85.44 |
+| test call of the page load (ms) | 186.23 | 328.97 |
+| test call of the edits (ms) | 598.26 | 628.04 |
+| test call of the parts of an edit (ms) | 152.18 | 297.51 |
 | fields measured | 10 | 10 |
 | fields not measured | 14 | 14 |
 
@@ -21,50 +21,50 @@ browser: firefox, timer resolution: 0.02 ms
 
 | field | sample (ms) | generated page (ms) | generated / sample |
 |---|---:|---:|---:|
-| Required return (discount rate) | 1.08 | 10.19 | 9.4 |
-| Share price | 1.13 | 9.08 | 8.0 |
-| Margin of safety (decision threshold) | 0.94 | 8.70 | 9.2 |
-| Earnings per share 2027 (estimate) | 1.00 | 8.25 | 8.2 |
-| Earnings per share 2026 (estimate) | 0.89 | 8.25 | 9.2 |
-| Fair price-earnings ratio | 1.04 | 8.11 | 7.8 |
-| Analyst consensus target | 1.01 | 7.91 | 7.8 |
-| Free cash flow 2026 | 0.94 | 7.90 | 8.4 |
-| Cash flow growth over the next ten years | 1.01 | 7.82 | 7.8 |
-| Fair EV/EBITA multiple | 1.03 | 7.65 | 7.4 |
-| mean | 1.01 | 8.39 | 8.3 |
+| Share price | 5.13 | 18.26 | 3.6 |
+| Required return (discount rate) | 3.12 | 17.49 | 5.6 |
+| Cash flow growth over the next ten years | 2.68 | 17.46 | 6.5 |
+| Earnings per share 2027 (estimate) | 6.41 | 17.21 | 2.7 |
+| Free cash flow 2026 | 2.25 | 17.01 | 7.5 |
+| Fair price-earnings ratio | 8.13 | 16.95 | 2.1 |
+| Fair EV/EBITA multiple | 3.02 | 16.52 | 5.5 |
+| Earnings per share 2026 (estimate) | 4.43 | 14.32 | 3.2 |
+| Margin of safety (decision threshold) | 5.44 | 14.12 | 2.6 |
+| Analyst consensus target | 6.00 | 13.83 | 2.3 |
+| mean | 4.66 | 16.32 | 3.5 |
 
-## Most time consuming parts of the generated page by an edit of Required return (discount rate)
+## Most time consuming parts of the generated page by an edit of Share price
 
 The steps that the page measures, each with the parts that it calls (4):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| calc result panel | step | 2.00 | 12.55 |
-| calc recalculate | step | 2.00 | 1.33 |
-| calc read only fields | step | 2.00 | 0.61 |
-| calc warnings | step | 2.00 | 0.05 |
+| calc result panel | step | 2.00 | 35.72 |
+| calc recalculate | step | 2.00 | 3.50 |
+| calc read only fields | step | 2.00 | 1.40 |
+| calc warnings | step | 2.00 | 0.36 |
 
-The functions and the html by their own time without the functions that they call (10 of 133):
+The functions and the html by their own time without the functions that they call (10 of 132):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| decimalsOf | function | 98.00 | 1.46 |
-| sorted | function | 1114.00 | 0.98 |
-| allKinds | function | 64.00 | 0.87 |
-| property | function | 3884.00 | 0.86 |
-| set outerHTML | html | 4.00 | 0.74 |
-| hasAll | function | 8934.00 | 0.72 |
-| lowerChemicalDigits | function | 2.00 | 0.68 |
-| subItems | function | 1050.00 | 0.49 |
-| hasFlag | function | 742.00 | 0.43 |
-| hasType | function | 3712.00 | 0.42 |
+| decimalsOf | function | 98.00 | 2.92 |
+| sorted | function | 1114.00 | 2.80 |
+| allKinds | function | 64.00 | 2.46 |
+| bestEntries | function | 14.00 | 2.42 |
+| property | function | 3884.00 | 1.82 |
+| lowerChemicalDigits | function | 2.00 | 1.82 |
+| textHtml | function | 16.00 | 1.78 |
+| set outerHTML | html | 4.00 | 1.64 |
+| rowNumber | function | 32.00 | 1.62 |
+| subItems | function | 1050.00 | 1.60 |
 
-## Most time consuming parts of the sample by an edit of Share price
+## Most time consuming parts of the sample by an edit of Fair price-earnings ratio
 
 The functions and the html by their own time without the functions that they call (1 of 1):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| set innerHTML | html | 38.00 | 0.17 |
+| set innerHTML | html | 38.00 | 0.36 |
 
 ## Measured fields of only one page (0)

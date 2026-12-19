@@ -38,8 +38,10 @@ use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\cfg\value\value_list;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\types\system_time_type;
+use Zukunft\ZukunftCom\test\php\create\test_phrases;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
 class sql_db_read_tests
@@ -96,10 +98,20 @@ class sql_db_read_tests
         $sys->times->on_switch = $listener;
         $t->assert($test_name, $cnt_status, $cnt_blocking);
         $test_name = '... and names the read to the listener';
-        $t->assert_true($test_name, in_array(system_time_type::DB_READ, $named));
+        $t->assert_contains($test_name, $named, system_time_type::DB_READ);
         // negative: the creation of the sql takes microseconds and names no step
         $test_name = '... but not the creation of its sql';
-        $t->assert_false($test_name, in_array(system_time_type::SQL_CREATE, $named));
+        $t->assert_contains_not($test_name, $named, system_time_type::SQL_CREATE);
+        // e.g. the values of a phrase list are read by one union, whose parts are created after its name
+        $test_name = 'the status line of a read names the sql that runs';
+        $t_phr = new test_phrases($t);
+        $qp = new value_list($t->usr1)->load_sql_by_phr_lst($db_con->sql_creator(), $t_phr->phrase_list_math_const_db());
+        $created = $sys->times->sql_name;
+        $db_con->get($qp, $msg);
+        $t->assert($test_name, $sys->times->sql_name, $qp->name);
+        // negative: the last created select is only a part of the union
+        $test_name = '... and not the last select that has been created';
+        $t->assert_not($test_name, $created, $qp->name);
 
     }
 

@@ -256,7 +256,7 @@ class word extends sandbox_code_id
         $result = parent::input_valid($msg, $action, $url_array);
         if ($action == url_var::CRUD_DELETE) {
             if ($this->is_in_use()) {
-                $msg->add_warning_with_vars(msg_id::DELETE_IN_USE, [
+                $msg->add_finding_with_vars(msg_id::DELETE_IN_USE, [
                     msg_id::VAR_CLASS_NAME => library::class_to_name_translated($this::class),
                     msg_id::VAR_NAME => $this->name()
                 ]);

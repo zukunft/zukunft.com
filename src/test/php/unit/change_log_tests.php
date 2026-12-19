@@ -253,6 +253,17 @@ class change_log_tests
         $log->row_mapper($this->translation_log_row($t), $msg, '', $t->usr1);
         $t->assert($test_name, $log->language_id, languages::TRANSLATE_ID);
         $msg->reset();
+        // the user id of a change row is its author, which can differ from the user who reads the change log
+        $test_name = 'a change of another author is mapped without a warning that the user ids do not match';
+        $log_other = new change($t->usr2);
+        $msg->log_test_only = true;
+        $msg->log_test_txt = '';
+        $log_other->row_mapper($this->translation_log_row($t), $msg);
+        $msg->log_test_only = false;
+        $t->assert($test_name, $msg->log_test_txt, '');
+        $test_name = '... with the author of the row';
+        $t->assert($test_name, $log_other->get_user_id(), $t->usr1->id());
+        $msg->reset();
 
         $t->subheader($ts . 'value sql write');
         $log_val = $t_log->log_value();

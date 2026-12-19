@@ -2,18 +2,18 @@
 
 How long a page takes until it shows its results again after a changed field, measured in a headless browser with a precise timer (utils/recalc_times.php and recalc_times.js): each of the first number fields and selections of a page gets the next step or option and then its number again, each with an input and a change event like a user who types and leaves the field, and the time of a field is the mean of its edits until the browser has laid out the page with the new results. The parts are measured in a page load of their own with the edits of the slowest field: the steps that the page measures itself, which include the parts that they call, and by their own time the functions of the page scripts, also the inner ones, and the html that the page sets, whose time is the time that the browser needs to build the elements; the profiler makes each call of a function slower, so a function with many short calls looks slower than it is. The times change from run to run, so the test writes the report again by each run and never compares it.
 
-browser: firefox, timer resolution: 0.02 ms
+browser: librewolf, timer resolution: 0.02 ms
 
 ## Page load
 
 | | sample | generated page |
 |---|---:|---:|
 | html size (kB) | 115 | 664 |
-| load until the test script (ms) | 30.98 | 57.18 |
-| - calc page build (ms) |  | 29.72 |
-| test call of the page load (ms) | 47.09 | 69.61 |
-| test call of the edits (ms) | 361.19 | 492.72 |
-| test call of the parts of an edit (ms) | 73.11 | 320.92 |
+| load until the test script (ms) | 36.36 | 88.66 |
+| - calc page build (ms) |  | 50.62 |
+| test call of the page load (ms) | 53.08 | 109.76 |
+| test call of the edits (ms) | 388.07 | 459.46 |
+| test call of the parts of an edit (ms) | 64.64 | 207.01 |
 | fields measured | 10 | 10 |
 | fields not measured | 27 | 27 |
 
@@ -21,43 +21,43 @@ browser: firefox, timer resolution: 0.02 ms
 
 | field | sample (ms) | generated page (ms) | generated / sample |
 |---|---:|---:|---:|
-| Winter share of the renewable alternative | 0.73 | 28.96 | 39.9 |
-| Electricity demand 2050 | 0.67 | 20.46 | 30.7 |
-| Operating cost incl. fuel, decommissioning, waste | 0.66 | 18.47 | 27.9 |
-| Interest-during-construction factor | 0.67 | 17.77 | 26.6 |
-| Winter share of nuclear output | 0.72 | 15.15 | 21.1 |
-| Construction cost (overnight) | 0.88 | 7.53 | 8.6 |
-| Cost of capital (WACC, real) | 0.81 | 7.40 | 9.1 |
-| Construction time | 0.80 | 7.09 | 8.8 |
-| Capacity factor | 0.78 | 6.72 | 8.6 |
-| Economic lifetime | 0.85 | 6.64 | 7.8 |
-| mean | 0.76 | 13.62 | 18.0 |
+| Interest-during-construction factor | 1.56 | 20.80 | 13.3 |
+| Construction cost (overnight) | 1.69 | 16.24 | 9.6 |
+| Cost of capital (WACC, real) | 1.55 | 15.18 | 9.8 |
+| Construction time | 1.48 | 13.04 | 8.8 |
+| Operating cost incl. fuel, decommissioning, waste | 1.54 | 13.03 | 8.4 |
+| Economic lifetime | 1.48 | 12.69 | 8.6 |
+| Capacity factor | 1.51 | 12.43 | 8.3 |
+| Winter share of the renewable alternative | 1.56 | 11.74 | 7.5 |
+| Winter share of nuclear output | 1.61 | 10.77 | 6.7 |
+| Electricity demand 2050 | 1.55 | 9.69 | 6.2 |
+| mean | 1.55 | 13.56 | 8.7 |
 
-## Most time consuming parts of the generated page by an edit of Winter share of the renewable alternative
+## Most time consuming parts of the generated page by an edit of Interest-during-construction factor
 
 The steps that the page measures, each with the parts that it calls (4):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| calc result panel | step | 2.00 | 20.58 |
-| calc recalculate | step | 2.00 | 4.40 |
-| calc read only fields | step | 2.00 | 2.04 |
-| calc warnings | step | 2.00 | 0.18 |
+| calc result panel | step | 2.00 | 18.84 |
+| calc recalculate | step | 2.00 | 2.18 |
+| calc read only fields | step | 2.00 | 1.30 |
+| calc warnings | step | 2.00 | 0.12 |
 
 The functions and the html by their own time without the functions that they call (10 of 125):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| sorted | function | 952.00 | 2.08 |
-| lowerChemicalDigits | function | 2.00 | 1.88 |
-| set outerHTML | html | 4.00 | 1.66 |
-| subItems | function | 904.00 | 1.44 |
-| allKinds | function | 48.00 | 1.12 |
-| product | function | 430.00 | 1.08 |
-| property | function | 3318.00 | 1.06 |
-| evaluate | function | 64.00 | 0.80 |
-| unitOf | function | 370.00 | 0.80 |
-| calculated | function | 148.00 | 0.76 |
+| lowerChemicalDigits | function | 2.00 | 1.92 |
+| sorted | function | 952.00 | 1.40 |
+| allKinds | function | 48.00 | 1.34 |
+| property | function | 3318.00 | 1.18 |
+| set outerHTML | html | 4.00 | 1.16 |
+| unitOf | function | 370.00 | 0.90 |
+| symbolOf | function | 1006.00 | 0.76 |
+| hasFlag | function | 614.00 | 0.74 |
+| hasType | function | 4898.00 | 0.64 |
+| isPercent | function | 2032.00 | 0.62 |
 
 ## Most time consuming parts of the sample by an edit of Construction cost (overnight)
 
@@ -65,6 +65,6 @@ The functions and the html by their own time without the functions that they cal
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| set innerHTML | html | 30.00 | 0.11 |
+| set innerHTML | html | 30.00 | 0.18 |
 
 ## Measured fields of only one page (0)

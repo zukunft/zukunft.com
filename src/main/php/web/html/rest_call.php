@@ -400,7 +400,7 @@ class rest_call
      * calculator, at most once per response time target (data_object::build_step_due), so that a page whose
      * creation takes long does not show the last api step until it is complete
      *
-     * @param string $step the component type or the named step of the html creation e.g. "calculator numbers"
+     * @param string $step the translated step (ui_list::step_text) or the component type for an admin; empty for none
      * @return void
      */
     static function send_build_step(string $step): void
@@ -414,13 +414,17 @@ class rest_call
     }
 
     /**
-     * @param string $step the component type or the named step of the html creation e.g. "calculator numbers"
+     * @param string $step the translated step (ui_list::step_text) or the component type for an admin; empty for none
      * @param object $mtr the translator of the frontend
-     * @return string the step shown below the loading text e.g. "Building the page: calculator numbers"
+     * @return string the step shown below the loading text e.g. "Building the page: numbers of the calculator"
      */
     static function build_step_text(string $step, object $mtr): string
     {
-        return $mtr->txt(msg_id::PAGE_LOADING_STEP_BUILD) . self::API_STEP_SEP . $step;
+        $result = $mtr->txt(msg_id::PAGE_LOADING_STEP_BUILD);
+        if ($step != '') {
+            $result .= self::API_STEP_SEP . $step;
+        }
+        return $result;
     }
 
     /**

@@ -56,6 +56,7 @@ use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\shared\const\def as def_shared;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
+use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\enum\sys_log_functions;
 use Zukunft\ZukunftCom\main\php\shared\enum\sys_log_levels;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
@@ -98,6 +99,8 @@ class sys_log_tests
     CONST string T2_LOG_TRACE = 'the technical trace 2 back description for debugging';
     CONST string T2_FUNC_NAME = 'name 2 of the function that has caused the exception';
     CONST string THROTTLE_FILE_PREFIX = 'zukunft_test_sys_log_throttle_';
+    // the repeats of the log text for a same start of two texts that is longer than a text cut for a display
+    CONST int LONG_TEXT_REPEAT = 4;
     CONST string T2_SOLVE_ID = 'code id 2 of the suggested solver of the problem';
     // a pause much longer than two following statements, so the step time test never depends on the machine speed
     // in micro seconds, because usleep() takes them
@@ -129,6 +132,10 @@ class sys_log_tests
     CONST string TV_ROW_TEXT = '1200 of 5000';
     // the write of a warning that a slow api call does while it reads e.g. the triples of a phrase list
     CONST string TV_SQL_WRITE = 'sys_log_insert_01151501005';
+    // the parameters of a read, of which the progress line of the test log names the first, and a hash that it hides
+    CONST array TV_SQL_PAR = [12, 'Pi', 3, 'not shown'];
+    CONST string TV_SQL_PAR_TEXT = ' with 12, Pi, 3';
+    CONST string TV_SQL_PAR_HASH = '$2y$10$abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOPQ';
     // the start time of a slow request as read from the database
     CONST string TV_TIME_DB = '2023-01-03 20:59:59';
     // the trace of a warning of log_warning_msg, whose first two frames are the calls within the log functions
@@ -243,14 +250,59 @@ class sys_log_tests
 
         $test_name = 'an error is written to the system log';
         $t->assert_true($test_name, \sys_log_level_written(sys_log_levels::ERROR_ID));
-        // the warnings follow with task 9 of docs/llm/pending.md, which turns this test into a positive one
-        $test_name = '... but a warning not yet';
-        $t->assert_false($test_name, \sys_log_level_written(sys_log_levels::WARNING_ID));
+        // the user of a warning is told that the admin has been informed
+        $test_name = '... and a warning';
+        $t->assert_true($test_name, \sys_log_level_written(sys_log_levels::WARNING_ID));
         // negative: an info would fill the system log with the normal steps of each request
         $test_name = 'an info is not written to the system log';
         $t->assert_false($test_name, \sys_log_level_written(sys_log_levels::INFO_ID));
         $test_name = '... unless it is forced';
         $t->assert_true($test_name, \sys_log_level_written(sys_log_levels::INFO_ID, true));
+        // negative: a finding e.g. a slow page or a refused change is told to the user, but the admin cannot act on it
+        $test_name = 'a finding is not written to the system log';
+        $t->assert_false($test_name, \sys_log_level_written(sys_log_levels::FINDING_ID));
+
+        $t->subheader($ts . 'expected warning of a test');
+
+        // a negative test that provokes a warning on purpose leaves no open entry in the system log
+        $test_name = 'the expected warning of a test is kept on its message';
+        $msg->log_test_only = true;
+        $log_lnk = \log_warning_on_msg(self::TV_LOG_TEXT, $msg);
+        $msg->log_test_only = false;
+        $t->assert($test_name, $msg->log_test_txt, self::TV_LOG_TEXT);
+        // negative: a warning kept on the message has no entry in the system log to link to
+        $test_name = '... without a link to the system log';
+        $t->assert($test_name, $log_lnk, '');
+        $msg->reset();
+
+        $t->subheader($ts . 'data finding');
+
+        // a finding in the data e.g. the row limit of a list is shown to the user, who can fix it
+        $test_name = 'a data finding is shown to the user';
+        $fnd_vars = [msg_id::VAR_CLASS_NAME => self::TV_LOG_TEXT, msg_id::VAR_COUNTER => 1];
+        $msg->log_test_only = true;
+        $msg->log_test_txt = '';
+        $msg->add_finding_with_vars(msg_id::LIST_ROW_LIMIT_REACHED, $fnd_vars);
+        $msg->log_test_only = false;
+        $t->assert_text_contains($test_name, $msg->all_message_text(), self::TV_LOG_TEXT);
+        // negative: the admin cannot act on the data of a user, so the finding is not written to the system log
+        $test_name = '... but not written to the system log';
+        $t->assert($test_name, $msg->log_test_txt, '');
+        // the refusal of a user change e.g. a denied protection change is told to the user like a data finding
+        $test_name = '... nor is the refusal of a user change';
+        $msg->reset();
+        $msg->log_test_only = true;
+        $msg->add_finding_with_vars(msg_id::PROTECTION_RAISE_DENIED, [msg_id::VAR_NAME => self::TV_LOG_TEXT]);
+        $msg->log_test_only = false;
+        $t->assert($test_name, $msg->log_test_txt, '');
+        $test_name = '... unlike a warning for the admin';
+        $msg->reset();
+        $msg->log_test_only = true;
+        $msg->add_warning_with_vars(msg_id::LIST_ROW_LIMIT_REACHED, $fnd_vars);
+        $msg->log_test_only = false;
+        $t->assert_text_contains($test_name, $msg->log_test_txt, self::TV_LOG_TEXT);
+        $msg->log_test_txt = '';
+        $msg->reset();
 
         $t->subheader($ts . 'repeated message');
 
@@ -263,7 +315,13 @@ class sys_log_tests
         // negative: the same text of another user is written also for this user
         $test_name = '... but not the same text of another user';
         $t->assert_false($test_name, \log_msg_repeated(self::TV_LOG_TEXT, $t->usr2->id()));
+        // the complete text is compared, because two texts with a long same start can name two problems
+        $test_name = '... and not a text that differs only at its end';
+        $long_start = str_repeat(self::TV_LOG_TEXT, self::LONG_TEXT_REPEAT);
+        \log_msg_repeated($long_start . self::TV_LOG_TEXT, $t->usr1->id());
+        $repeated = \log_msg_repeated($long_start . self::T2_LOG_TEXT, $t->usr1->id());
         $sys->log_msg_lst = $lst_before;
+        $t->assert_false($test_name, $repeated);
 
         $t->subheader($ts . 'caller of the log functions');
 
@@ -307,7 +365,7 @@ class sys_log_tests
         $test_name = 'the reset of the throttle starts a new time window';
         $t->assert_true($test_name, \sys_log_throttle_reset($state_file));
         $test_name = '... but keeps the file, so that it stays writable for the web user after a reset by root';
-        $t->assert_true($test_name, file_exists($state_file));
+        $t->assert_file_exists($test_name, $state_file);
         $test_name = '... so the insert above the limit is allowed again';
         $t->assert_true($test_name, \sys_log_insert_allowed($now, $state_file, $note_file));
         // a path below a file can never be written, also not by root, because the file is no directory
@@ -319,6 +377,20 @@ class sys_log_tests
         $t->assert_true($test_name, $allowed);
         $test_name = '... and is noted in the text error log, because the throttle cannot count';
         $t->assert_text_contains($test_name, file_get_contents($note_file), $blocked_file);
+        // else each sys_log insert adds the note again and the text error log grows without limit
+        $test_name = '... but only once within the time window';
+        \sys_log_insert_allowed($now, $blocked_file, $note_file);
+        $notes = substr_count(file_get_contents($note_file), $blocked_file);
+        $t->assert($test_name, $notes, 1);
+        $test_name = '... and again in the next time window';
+        \sys_log_insert_allowed($now + text_log::INSERT_WINDOW_SEC, $blocked_file, $note_file);
+        $notes = substr_count(file_get_contents($note_file), $blocked_file);
+        $t->assert($test_name, $notes, 2);
+        $test_name = '... and again after another line in the text error log';
+        \log_text_note(self::TV_LOG_TEXT, $now, $note_file);
+        \sys_log_insert_allowed($now + text_log::INSERT_WINDOW_SEC, $blocked_file, $note_file);
+        $notes = substr_count(file_get_contents($note_file), $blocked_file);
+        $t->assert($test_name, $notes, 3);
 
         $t->subheader($ts . 'note in the text error log');
 
@@ -774,6 +846,24 @@ class sys_log_tests
         $sys_tim_lst->switch_write('');
         $status = $sys_tim_lst->status_step($sys_tim_lst->current());
         $t->assert($test_name, $status, system_time_type::DB_WRITE);
+        // the progress line of the test log names the sql that runs and its first parameters for the developer
+        $test_name = 'the progress line of a read names its sql and its first parameters';
+        $sys_tim_lst = new system_time_list();
+        $sys_tim_lst->set_sql(self::TV_SQL_NAME, self::TV_SQL_PAR);
+        $expected = system_time_type::DB_READ . system_time_list::STATUS_SQL . self::TV_SQL_NAME . self::TV_SQL_PAR_TEXT;
+        $t->assert($test_name, $sys_tim_lst->sql_step(system_time_type::DB_READ), $expected);
+        $test_name = '... but not the status line, which a visitor of the page sees';
+        $t->assert_text_not_contains($test_name, $sys_tim_lst->status_step(system_time_type::DB_READ), self::TV_SQL_PAR_TEXT);
+        // negative: a long parameter e.g. a hash is only named by its length, because the test log is pasted into files
+        $test_name = '... and of a long parameter only its length';
+        $sys_tim_lst->set_sql(self::TV_SQL_NAME, [self::TV_SQL_PAR_HASH]);
+        $t->assert_text_not_contains($test_name, $sys_tim_lst->sql_step(system_time_type::DB_READ), self::TV_SQL_PAR_HASH);
+        // negative: the sql that is created after the read has not the parameters of the read
+        $test_name = '... and a created sql without the parameters of the read before';
+        $sys_tim_lst->set_sql(self::TV_SQL_NAME, self::TV_SQL_PAR);
+        $sys_tim_lst->set_sql(self::TV_SQL_WRITE);
+        $expected = system_time_type::DB_READ . system_time_list::STATUS_SQL . self::TV_SQL_WRITE;
+        $t->assert($test_name, $sys_tim_lst->sql_step(system_time_type::DB_READ), $expected);
         // the includes of an api script are done before the timing starts, so they are added afterwards
         $sys_tim_lst = new system_time_list();
         $sys_tim_lst->add_script_loading(self::TV_FAST_SEC, self::TV_SLOW_SEC);

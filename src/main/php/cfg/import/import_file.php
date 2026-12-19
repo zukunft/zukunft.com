@@ -197,7 +197,8 @@ class import_file
                     if (!$ignore_errors) {
                         log_err($err_msg);
                     } else {
-                        log_warning($err_msg);
+                        // a finding, because the user is told the errors of the import file by $msg
+                        log_finding($err_msg);
                     }
                 }
             }

@@ -1526,6 +1526,7 @@ class triple extends sandbox_link_named
             // is saved without a generated name;
             // with the name and not dsp_id, whose user would split the gap in the data into one entry per user;
             // the generated name of a list is not known here, because the list maps the phrase names after the triple
+            // TODO Prio 3 review: the info declares a missing generated name a normal case (coding.md "no exception")
             log_info('No generated name found for triple "' . $this->name(true) . '" (' . $this->id() . ')');
         }
     }

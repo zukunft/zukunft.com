@@ -2,17 +2,17 @@
 
 How long a page takes until it shows its results again after a changed field, measured in a headless browser with a precise timer (utils/recalc_times.php and recalc_times.js): each of the first number fields and selections of a page gets the next step or option and then its number again, each with an input and a change event like a user who types and leaves the field, and the time of a field is the mean of its edits until the browser has laid out the page with the new results. The parts are measured in a page load of their own with the edits of the slowest field: the steps that the page measures itself, which include the parts that they call, and by their own time the functions of the page scripts, also the inner ones, and the html that the page sets, whose time is the time that the browser needs to build the elements; the profiler makes each call of a function slower, so a function with many short calls looks slower than it is. The times change from run to run, so the test writes the report again by each run and never compares it.
 
-browser: firefox, timer resolution: 0.02 ms
+browser: librewolf, timer resolution: 0.02 ms
 
 ## Page load
 
 | | sample | generated page |
 |---|---:|---:|
 | html size (kB) | 61 | 17 |
-| load until the test script (ms) | 95.12 | 25.16 |
-| test call of the page load (ms) | 151.43 | 41.72 |
-| test call of the edits (ms) | 85.39 | 30.98 |
-| test call of the parts of an edit (ms) | 66.14 |  |
+| load until the test script (ms) | 264.40 | 50.94 |
+| test call of the page load (ms) | 370.69 | 138.76 |
+| test call of the edits (ms) | 171.53 | 114.76 |
+| test call of the parts of an edit (ms) | 91.99 |  |
 | fields measured | 5 | 0 |
 | fields not measured | 0 | 0 |
 
@@ -26,9 +26,9 @@ The functions and the html by their own time without the functions that they cal
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| fmt | function | 2.00 | 0.04 |
-| persist | function | 1.00 | 0.02 |
-| renderYearHint | function | 1.00 | 0.01 |
+| fmt | function | 2.00 | 0.07 |
+| persist | function | 1.00 | 0.04 |
+| renderYearHint | function | 1.00 | 0.02 |
 | numOf | function | 1.00 | 0.00 |
 
 ## Measured fields of only one page (5)

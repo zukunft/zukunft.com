@@ -150,6 +150,12 @@ if ($db_con->is_open()) {
         }
     }
 
+    // a finding, because the reason is sent to the user, and it can be a refusal e.g. of the config of another user
+    if (!$msg->is_ok()) {
+        log_finding('the config part "' . $part . '" of user ' . $load_usr->id
+            . ' is not sent, because ' . $msg->all_message_text());
+    }
+
     $sys->times->switch(system_time_type::API_CTRL);
     $ctrl = new controller();
     $ctrl->cache_header($cac_hit, $cac_page->not_saved);

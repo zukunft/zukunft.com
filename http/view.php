@@ -166,10 +166,11 @@ if ($db_con->is_open()) {
         // e.g. a typed url falls back to the default view of the target object (word edit
         // mask -> word default view) and masks without an object view fall back to the
         // start page; checked before the page cache probe, so that the blocked request is
-        // answered with the cached page and the message is added to it (see cached_page_or_null)
+        // answered with the cached page and the message is added to it (see cached_page_or_null);
+        // like the refusal of a user change it is only told to the user and not written to the
+        // system log, because the admin cannot act on it
         $mask_id = $url_array[url_var::MASK] ?? 0;
         if (in_array($mask_id, views::IP_BLOCKED_MASKS_IDS) and $usr->is_blocked()) {
-            log_warning('change view ' . $mask_id . ' requested by the blocked user ' . $usr->dsp_id());
             $msg_ui->add(msg_id::CHANGE_BLOCKED_FOR_IP_USER, []);
             $back_url = html_base::url_par_from_back_part($url_array);
             $back_msk_id = (int)($back_url[url_var::MASK] ?? 0);

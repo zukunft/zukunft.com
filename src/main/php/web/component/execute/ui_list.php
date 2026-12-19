@@ -205,6 +205,43 @@ class ui_list extends ui_base
     const string STEP_PDF_LEAD = 'pdf lead and arguments';
     const string STEP_PDF_HTML = 'pdf html conversion';
     const string STEP_PDF_SETUP = 'pdf setup';
+    // the text of each step above shown to the user below the loading text (step_text)
+    const array MESSAGES_BY_STEP = [
+        self::STEP_START_PAGE_DATA => msg_id::PAGE_LOADING_STEP_START_PAGE_DATA,
+        self::STEP_TABLE_NUMBERS => msg_id::PAGE_LOADING_STEP_TABLE_NUMBERS,
+        self::STEP_TABLE_COLUMNS => msg_id::PAGE_LOADING_STEP_TABLE_COLUMNS,
+        self::STEP_TABLE_RESULTS => msg_id::PAGE_LOADING_STEP_TABLE_RESULTS,
+        self::STEP_TABLE_CHECK => msg_id::PAGE_LOADING_STEP_TABLE_CHECK,
+        self::STEP_TABLE_SOURCES => msg_id::PAGE_LOADING_STEP_TABLE_SOURCES,
+        self::STEP_TABLE_DEFINITIONS => msg_id::PAGE_LOADING_STEP_TABLE_DEFINITIONS,
+        self::STEP_TABLE_HTML => msg_id::PAGE_LOADING_STEP_TABLE_HTML,
+        self::STEP_TABLE_CHARTS => msg_id::PAGE_LOADING_STEP_TABLE_CHARTS,
+        self::STEP_CALC_CHECK => msg_id::PAGE_LOADING_STEP_CALC_CHECK,
+        self::STEP_CALC_COPIES => msg_id::PAGE_LOADING_STEP_CALC_COPIES,
+        self::STEP_CHECK_MISSING => msg_id::PAGE_LOADING_STEP_CHECK_MISSING,
+        self::STEP_CHECK_PAGE_LIST => msg_id::PAGE_LOADING_STEP_CHECK_PAGE_LIST,
+        self::STEP_CHECK_CALC => msg_id::PAGE_LOADING_STEP_CHECK_CALC,
+        self::STEP_CHECK_EXPRESSION => msg_id::PAGE_LOADING_STEP_CHECK_EXPRESSION,
+        self::STEP_RECALCULATE => msg_id::PAGE_LOADING_STEP_RECALCULATE,
+        self::STEP_SENSITIVITY_CHANGES => msg_id::PAGE_LOADING_STEP_SENSITIVITY_CHANGES,
+        self::STEP_SENSITIVITY_TEXT => msg_id::PAGE_LOADING_STEP_SENSITIVITY_TEXT,
+        self::STEP_SENSITIVITY_VERDICT => msg_id::PAGE_LOADING_STEP_SENSITIVITY_VERDICT,
+        self::STEP_CALC_INPUT => msg_id::PAGE_LOADING_STEP_CALC_INPUT,
+        self::STEP_CALC_NUMBERS => msg_id::PAGE_LOADING_STEP_CALC_NUMBERS,
+        self::STEP_CALC_TABLE => msg_id::PAGE_LOADING_STEP_CALC_TABLE,
+        self::STEP_CALC_SENSITIVITY => msg_id::PAGE_LOADING_STEP_CALC_SENSITIVITY,
+        self::STEP_CALC_VERDICT => msg_id::PAGE_LOADING_STEP_CALC_VERDICT,
+        self::STEP_CALC_PAGE_CHECK => msg_id::PAGE_LOADING_STEP_CALC_PAGE_CHECK,
+        self::STEP_CALC_DIAGRAMS => msg_id::PAGE_LOADING_STEP_CALC_DIAGRAMS,
+        self::STEP_CALC_DETAILS => msg_id::PAGE_LOADING_STEP_CALC_DETAILS,
+        self::STEP_CALC_NOTES => msg_id::PAGE_LOADING_STEP_CALC_NOTES,
+        self::STEP_CALC_SOURCES => msg_id::PAGE_LOADING_STEP_CALC_SOURCES,
+        self::STEP_CALC_SCRIPT => msg_id::PAGE_LOADING_STEP_CALC_SCRIPT,
+        self::STEP_PDF_CACHE => msg_id::PAGE_LOADING_STEP_PDF_CACHE,
+        self::STEP_PDF_LEAD => msg_id::PAGE_LOADING_STEP_PDF_LEAD,
+        self::STEP_PDF_HTML => msg_id::PAGE_LOADING_STEP_PDF_HTML,
+        self::STEP_PDF_SETUP => msg_id::PAGE_LOADING_STEP_PDF_SETUP,
+    ];
 
     // put between the html id of a number and the count of a cell that shows the number again,
     // e.g. the year of a detail table, so that every cell id is unique on a page
@@ -1676,11 +1713,28 @@ class ui_list extends ui_base
     function html_step(string $name, callable $step): mixed
     {
         global $ui_sys;
+        global $mtr;
         if ($ui_sys instanceof data_object) {
-            rest_call::send_build_step($name);
+            rest_call::send_build_step(self::step_text($name, $mtr));
             $result = $ui_sys->html_step($name, $step);
         } else {
             $result = $step();
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $name the name of a step of the creation of a table e.g. self::STEP_CALC_PAGE_CHECK
+     * @param object $mtr the translator of the frontend
+     * @return string the step in the language of the user e.g. "Prüfung der Rechnerseite"
+     */
+    static function step_text(string $name, object $mtr): string
+    {
+        $result = $name;
+        if (array_key_exists($name, self::MESSAGES_BY_STEP)) {
+            $result = $mtr->txt(self::MESSAGES_BY_STEP[$name]);
+        } else {
+            log_err('the step "' . $name . '" of the page creation has no text in ui_list::MESSAGES_BY_STEP');
         }
         return $result;
     }
@@ -2127,7 +2181,7 @@ class ui_list extends ui_base
                     $num = $this->html_step(self::STEP_CHECK_CALC, fn() => $calc->result($res, $page_lst, $frm_lst));
                 }
                 if ($num !== null and formula_calc::differs($res->number(), $num)) {
-                    $msg->add_warning_with_vars(msg_id::RESULT_DIFFERS_FROM_PAGE, [
+                    $msg->add_finding_with_vars(msg_id::RESULT_DIFFERS_FROM_PAGE, [
                         msg_id::VAR_NAME => $res->name(),
                         msg_id::VAR_VALUE => $res->number(),
                         msg_id::VAR_VALUE_CHK => $num
@@ -6319,7 +6373,7 @@ class ui_list extends ui_base
             . ' numbers calculated in ' . $rounds . ' rounds and ' . round(microtime(true) - $start, 3)
             . ' seconds, ' . count($open) . ' copies open', url_var::DEBUG_LEVEL_COMPLEX_FUNCTION);
         if ($open != []) {
-            $msg->add_warning_with_vars(msg_id::CALCULATOR_INSTANCE_RESULTS_MISSING, [
+            $msg->add_finding_with_vars(msg_id::CALCULATOR_INSTANCE_RESULTS_MISSING, [
                 msg_id::VAR_NAME_LIST => implode(', ', array_map(fn(result $res) => $res->name(), $open))
             ]);
         }
@@ -6493,7 +6547,7 @@ class ui_list extends ui_base
         }
         $result = $best[0] ?? null;
         if ($result != null and !$this->is_one_number($best)) {
-            $msg->add_warning_with_vars(msg_id::CALCULATOR_CELL_AMBIGUOUS, [
+            $msg->add_finding_with_vars(msg_id::CALCULATOR_CELL_AMBIGUOUS, [
                 msg_id::VAR_NAME_LIST => implode(', ', array_map(fn($phr) => $phr->name(), $phrases)),
                 msg_id::VAR_VALUE_LIST => implode(', ', array_map(fn($val) => $val->number(), $best))]);
             $result = null;

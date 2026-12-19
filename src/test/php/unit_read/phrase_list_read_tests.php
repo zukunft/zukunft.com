@@ -38,6 +38,7 @@ use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
 include_once paths::MODEL_CONST . 'def.php';
 include_once paths::MODEL_WORD . 'triple.php';
+include_once paths::MODEL_WORD . 'word_list.php';
 include_once paths::SHARED . 'library.php';
 include_once paths::SHARED_CONST . 'formulas.php';
 include_once paths::SHARED_ENUM . 'chart_types.php';
@@ -52,6 +53,7 @@ use Zukunft\ZukunftCom\main\php\cfg\const\def;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple_list;
+use Zukunft\ZukunftCom\main\php\cfg\word\word_list;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\test\php\const\files as test_files;
 use Zukunft\ZukunftCom\test\php\create\test_verbs;
@@ -194,10 +196,14 @@ class phrase_list_read_tests
         $phr = new phrase($t->usr1);
         $phr->load_by_name(triple_names::GLOBAL_PROBLEM, $msg);
         $lst = new phrase_list($t->usr1);
+        $empty_before = count($t->open_log_ids(word_list::EMPTY_SEARCH, $msg));
         $lst->load_by_phr($phr, $msg, null, foaf_direction::DOWN);
         $t->assert_contains($test_name, $lst->names(), triple_names::GLOBAL_WARMING_PROBLEM);
         $this->assert_names_file($t, '... and are the saved fixed list',
             $this->names_by_id($lst), 'list_global_problem_children.csv');
+        // negative: the load by phrase does not search the linked words of an empty word list
+        $test_name = '... without an entry about an empty word list in the system log';
+        $t->assert($test_name, count($t->open_log_ids(word_list::EMPTY_SEARCH, $msg)) - $empty_before, 0);
         // read by the verb (the verb page lists the triples that use the verb)
         $test_name = 'the triples with the verb "is a" contain the global warming problem';
         $t_vrb = new test_verbs($t);

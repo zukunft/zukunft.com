@@ -53,7 +53,6 @@ use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
 use Zukunft\ZukunftCom\main\php\cfg\group\group;
 use Zukunft\ZukunftCom\main\php\cfg\group\group_id;
-use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\main\php\cfg\group\group_link;
 use Zukunft\ZukunftCom\main\php\cfg\group\group_list;
 use Zukunft\ZukunftCom\main\php\cfg\group\result_id;
@@ -64,6 +63,7 @@ use Zukunft\ZukunftCom\main\php\cfg\log\change_values_norm;
 use Zukunft\ZukunftCom\main\php\cfg\log\changes_big;
 use Zukunft\ZukunftCom\main\php\cfg\log\changes_norm;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\group_fields;
 use Zukunft\ZukunftCom\main\php\shared\const\groups;
@@ -255,6 +255,14 @@ class group_tests
         $other_pattern = '~' . group_id_url::phrase_pattern('0V+') . '~';
         $match_cnt = preg_match($other_pattern, '1-0U+');
         $t->assert($test_name, $match_cnt, 0);
+        // the values of any of several phrases are found by one pattern, which the database compiles once per read
+        $test_name = 'one pattern of several phrases finds a group id with any of them';
+        $any_pattern = '~' . group_id_url::phrase_pattern('0U+' . group_id_url::KEY_OR . '1A-') . '~';
+        $t->assert_true($test_name, preg_match($any_pattern, '1-0U+') == 1);
+        $t->assert_true($test_name, preg_match($any_pattern, '3+1A-') == 1);
+        $test_name = '... but neither as the end of a longer phrase id';
+        $t->assert_false($test_name, preg_match($any_pattern, '10U+') == 1);
+        $t->assert_false($test_name, preg_match($any_pattern, '11A-') == 1);
 
         // the prime and big check of a group follow the database id like the table selection, because the phrase
         // list of a loaded group can be incomplete, and only a group without an id is checked by its phrase list
@@ -346,14 +354,14 @@ class group_tests
             fields::FLD_DESCRIPTION => groups::TN_READ_COM,
             user_db::FLD_ID => users::SYSTEM_ID
         ];
-        $grp_std = new group($t->usr1);
-        $grp_std->row_mapper_sandbox_multi($db_row, $msg, '', true, false);
-        $t->assert($test_name, $grp_std->get_description(), groups::TN_READ_COM);
+        $grp = new group($t->usr1);
+        $grp->row_mapper_sandbox_multi($db_row, $msg, '', true, false);
+        $t->assert($test_name, $grp->get_description(), groups::TN_READ_COM);
         $test_name = '... but a standard row without description loads none';
         $db_row[fields::FLD_DESCRIPTION] = null;
-        $grp_std = new group($t->usr1);
-        $grp_std->row_mapper_sandbox_multi($db_row, $msg, '', true, false);
-        $t->assert_null($test_name, $grp_std->get_description());
+        $grp = new group($t->usr1);
+        $grp->row_mapper_sandbox_multi($db_row, $msg, '', true, false);
+        $t->assert_null($test_name, $grp->get_description());
 
         $t->subheader($ts . 'debug id');
 

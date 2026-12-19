@@ -1413,7 +1413,7 @@ class sql_creator
 
         // a sub query has no name of its own
         if ($this->query_name != '') {
-            $sys->times->sql_name = $this->query_name;
+            $sys->times->set_sql($this->query_name);
         }
         $sys->times->switch(system_time_type::SQL_CREATE);
         // check if the minimum parameters are set

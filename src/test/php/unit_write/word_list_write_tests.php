@@ -165,6 +165,16 @@ class word_list_write_tests
         $result = $lib->dsp_array($parents->names());
         $target = word_names::TEST_ASSETS_CURRENT . "," . word_names::TEST_ASSETS;
         $t->assert('word_list->foaf_parent for "' . word_names::ZH . '" "' . verbs::IS . '" up', $result, $target);
+        // negative: an empty word list e.g. the words of a phrase list with only triples has no parents and is not
+        // reported as a search without words
+        $test_name = 'an empty word list has no parents';
+        $empty_lst = new word_list($t->usr1);
+        $empty_txt = word_list::EMPTY_SEARCH;
+        $empty_before = count($t->open_log_ids($empty_txt, $msg));
+        $empty_parents = $empty_lst->foaf_parents($sys->verb(verbs::PART_NAME), $msg);
+        $t->assert($test_name, $empty_parents->count(), 0);
+        $test_name = '... without an entry in the system log';
+        $t->assert($test_name, count($t->open_log_ids($empty_txt, $msg)) - $empty_before, 0);
 
         // test add parent step 1
         $wrd_lst = new word_list($t->usr1);

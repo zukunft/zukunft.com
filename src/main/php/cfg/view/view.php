@@ -372,7 +372,7 @@ class view extends sandbox_code_id
                 if (array_key_exists(json_fields::NAME, $cmp_lnk_json)) {
                     $cmp_name = $cmp_lnk_json[json_fields::NAME];
                 }
-                $msg->add_warning_with_vars(msg_id::JSON_ORDER_POS_COMPONENT, [
+                $msg->add_finding_with_vars(msg_id::JSON_ORDER_POS_COMPONENT, [
                     msg_id::VAR_VALUE => $json_pos,
                     msg_id::VAR_VALUE_CHK => $pos,
                     msg_id::VAR_COMPONENT_NAME => $cmp_name,
@@ -1266,14 +1266,6 @@ class view extends sandbox_code_id
     }
 
     /**
-     * save the terms that the import assigns to this view e.g. "Pi" to "Mathematical constant",
-     * after the view save, because the link is saved with the view id; the save of a link that
-     * is already in the database changes nothing (get_similar)
-     *
-     * @param user_message $msg ok or the warning of an assigned term that is not in the database
-     * @return bool true if all assigned terms with a database id have been saved
-     */
-    /**
      * take the database term of each term that this view is assigned to only by its name e.g. a term of another
      * import file, which the import mapper cannot know, because it maps from the import only
      * @param user_message $msg with the requesting user to report a load problem
@@ -1287,9 +1279,9 @@ class view extends sandbox_code_id
                 $db_trm = new term($this->get_user());
                 $db_trm->load_by_name($trm->name(), $msg);
                 if ($db_trm->id() == 0) {
-                    log_warning('word "' . $trm->name() .
-                        '" created to link it to view "' . $this->name() .
-                        '" as requested by the import of ');
+                    // a finding, because the user is told by save_term_links (IMPORT_TERM_NOT_FOUND)
+                    log_finding('term "' . $trm->name() . '" assigned to view "' . $this->name()
+                        . '" is not in the database');
                 } else {
                     $lnk->set_term($db_trm);
                 }
@@ -1297,6 +1289,14 @@ class view extends sandbox_code_id
         }
     }
 
+    /**
+     * save the terms that the import assigns to this view e.g. "Pi" to "Mathematical constant",
+     * after the view save, because the link is saved with the view id; the save of a link that
+     * is already in the database changes nothing (get_similar)
+     *
+     * @param user_message $msg ok or the warning of an assigned term that is not in the database
+     * @return bool true if all assigned terms with a database id have been saved
+     */
     function save_term_links(user_message $msg): bool
     {
         foreach ($this->trm_msk_lst?->lst() ?? [] as $lnk) {

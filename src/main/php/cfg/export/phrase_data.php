@@ -1376,9 +1376,13 @@ class phrase_data
      */
     private function status_names(object $obj, ?phrase_list $phr_lst): array
     {
+        $result = [];
         if ($obj instanceof sandbox_value) {
-            // the group id holds the phrase ids, so the names are found in the phrases of the data
-            $result = $phr_lst?->get_by_ids(new phr_ids($obj->grp()->id_lst()))->names() ?? [];
+            if ($phr_lst != null) {
+                // the group id holds the phrase ids, so the names are found in the phrases of the data
+                $ids = new phr_ids($obj->grp()->id_lst());
+                $result = $phr_lst->get_by_ids($ids)->names();
+            }
         } else {
             $result = [$obj->name()];
         }

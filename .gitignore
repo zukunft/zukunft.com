@@ -11,7 +11,7 @@
 /vendor/
 /cache/cfg_zukunft.com system.json
 # runtime state of the sys_log insert throttle (see files::SYS_LOG_THROTTLE)
-/sys_log_throttle.json
+/cache/sys_log_throttle.json
 # runtime error log files the app appends to (see files::ERROR_LOG); never commit their content
 /error.log
 /test/error.log
