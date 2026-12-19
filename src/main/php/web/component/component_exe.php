@@ -524,8 +524,8 @@ class component_exe extends component
 
 
             // view only -
-            component_types::SHOW_NAME => $form->show_name($dbo, $this->code_id),
-            component_types::SHOW_NAME_BIG => $form->show_name_big($dbo, $this->code_id),
+            component_types::SHOW_NAME => $form->show_name($dbo, $msg, $this->code_id),
+            component_types::SHOW_NAME_BIG => $form->show_name_big($dbo, $msg, $this->code_id),
             component_types::SHOW_DESCRIPTION => $form->show_description($dbo),
             component_types::SHOW_PLURAL => $form->show_plural($dbo),
             component_types::SHOW_REVERSE => $form->show_reverse($dbo),

@@ -401,7 +401,7 @@ class system_form extends component
         $lnk = $this->edit_link($dbo, $url_array);
 
         // category subtitle is created based on verbs listed in verbs::CATEGORY_VERBS
-        $cat = $this->category_subtitle($dbo, $max);
+        $cat = $this->category_subtitle($dbo, $msg, $max);
 
         // type subtitle with a link to the type page if the object has a non-default type
         $typ = $this->type_subtitle($dbo, $msg);
@@ -436,12 +436,14 @@ class system_form extends component
      * category subtitle for a phrase like "<verb name> <link1>, <link2>, ..."
      *
      * @param db_object $dbo the object whose name is shown as the page title
+     * @param user_message $msg to report an object class that is not expected to have a page title
      * @param int $max to limit the number of related phrases shown before a "..." link
      * @return string the html code for the page title with the related-phrases and edit links
      */
     private function category_subtitle(
-        db_object $dbo,
-        int       $max = def::LIMIT_RELATED_PER_VERB
+        db_object    $dbo,
+        user_message $msg,
+        int          $max = def::LIMIT_RELATED_PER_VERB
     ): string
     {
         $result = '';
@@ -456,13 +458,14 @@ class system_form extends component
             if ($dbo->phr_lst != null) {
                 $result = $dbo->phr_lst->assigned_subtitle($max);
             }
-        } elseif ($dbo instanceof sandbox_value) {
-            // a value and a result list their related phrases already in the title heading, so the
+        } elseif ($dbo instanceof sandbox) {
+            // a value and a result list their related phrases already in the title heading and the other
+            // objects e.g. a view, a component or a reference are not linked to a phrase by a verb, so the
             // subtitle is left to the type, share and protection parts
             $result = '';
         } else {
             $lib = new library();
-            log_warning('category_subtitle not yet defined for ' . $lib->class_to_name($dbo::class));
+            log_warning_on_msg('category_subtitle not yet defined for ' . $lib->class_to_name($dbo::class), $msg);
         }
         return $result;
     }
@@ -689,42 +692,45 @@ class system_form extends component
     /**
      * show the name of an object to the user
      * @param db_object|type_object $dbo the object
+     * @param user_message $msg to report a code id without a defined name
      * @param string $code_id e.g. to select the name in case of a link object
      * @return string the html code to show the object name to the user
      */
-    function show_name(db_object|type_object $dbo, string $code_id = ''): string
+    function show_name(db_object|type_object $dbo, user_message $msg, string $code_id = ''): string
     {
-        return $this->get_name($dbo, $code_id);
+        return $this->get_name($dbo, $msg, $code_id);
     }
 
     /**
      * show the name of an object as a headline in the center
      * @param db_object|type_object $dbo the object
+     * @param user_message $msg to report a code id without a defined name
      * @param string $code_id e.g. to select the name in case of a link object
      * @return string the html code to show the object name to the user
      */
-    function show_name_big(db_object|type_object $dbo, string $code_id = ''): string
+    function show_name_big(db_object|type_object $dbo, user_message $msg, string $code_id = ''): string
     {
-        return html_base::h3($this->get_name($dbo, $code_id));
+        return html_base::h3($this->get_name($dbo, $msg, $code_id));
     }
 
     /**
      * TODO Prio 2 remove exceptions
      * get the name of an object
      * @param db_object|type_object $dbo the object
+     * @param user_message $msg to report a code id without a defined name
      * @param string $code_id e.g. to select the name in case of a link object
      * @return string the html code to show the object name to the user
      */
-    private function get_name(db_object|type_object $dbo, string $code_id = ''): string
+    private function get_name(db_object|type_object $dbo, user_message $msg, string $code_id = ''): string
     {
-        if ($code_id == '') {
+        if ($code_id == '' or in_array($code_id, components::SHOW_OWN_NAME)) {
             $result = $dbo->name();
         } elseif ($code_id == 'show_field_formula_name') {
             $result = $dbo->formula_name();
         } elseif ($code_id == 'show_field_phrase_name') {
             $result = $dbo->phrase_name();
         } else {
-            log_warning('code id ' . $code_id . ' not yet defined in show_name');
+            log_warning_on_msg('code id ' . $code_id . ' not yet defined in show_name', $msg);
             $result = $dbo->name();
         }
         return $this->esc($result);
@@ -2181,7 +2187,10 @@ class system_form extends component
         }
         if ($id == null) {
             $id = 0;
-            log_warning('id missing in ' . $dbo->dsp_id());
+            // the add form of a new object has no selected phrase yet
+            if ($dbo->id() != 0) {
+                log_warning_on_msg('id missing in ' . $dbo->dsp_id(), $msg);
+            }
         }
 
         // the from and to phrase of an existing triple cannot be changed
@@ -3347,8 +3356,7 @@ class system_form extends component
     ): string
     {
         $html = new html_base();
-        $views = new views();
-        $base_id = $views->code_id_to_id($views->system_to_base($views->id_to_code_id($msk_id)));
+        $base_id = new views()->id_to_base_id($msk_id);
         $id = $dbo?->id() ?? 0;
         // a generic confirm view has no base mapping of its own, so return to the '9'-prefixed back
         // target (the object's own default view + id set when the confirm view was opened)

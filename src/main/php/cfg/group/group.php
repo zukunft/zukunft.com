@@ -615,12 +615,10 @@ class group extends sandbox_multi
     }
 
     /**
-     * dummy function that should always be overwritten by the child object
-     * @return string
+     * @return string the field name of the name db field as a function for complex overwrites
      */
     function name_field(): string
     {
-        log_missing_overwrite_warning('name_field', $this::class);
         return group_fields::FLD_NAME;
     }
 

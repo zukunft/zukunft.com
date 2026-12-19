@@ -33,8 +33,10 @@
 namespace Zukunft\ZukunftCom\test\php\unit;
 
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
+include_once html_paths::SYSTEM . 'system_time_list.php';
 include_once paths::SHARED_TYPES . 'component_types.php';
 include_once paths::SHARED_TYPES . 'system_time_type.php';
 include_once paths::MODEL_CONST . 'def.php';
@@ -48,6 +50,9 @@ include_once paths::MODEL_USER . 'user.php';
 include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::SHARED . 'json_fields.php';
 include_once paths::SHARED_CONST . 'def.php';
+include_once paths::SHARED_CONST . 'files.php';
+include_once paths::SHARED_CONST . 'triples.php';
+include_once paths::SHARED_CONST . 'words.php';
 include_once paths::SHARED_ENUM . 'sys_log_levels.php';
 include_once test_paths::CREATE . 'test_users.php';
 
@@ -55,7 +60,11 @@ use Zukunft\ZukunftCom\main\php\cfg\const\def;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\shared\const\def as def_shared;
+use Zukunft\ZukunftCom\main\php\shared\const\files as files_shared;
+use Zukunft\ZukunftCom\main\php\shared\const\triples;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
+use Zukunft\ZukunftCom\main\php\shared\const\words;
+use Zukunft\ZukunftCom\main\php\web\system\system_time_list as system_time_list_ui;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\enum\sys_log_functions;
 use Zukunft\ZukunftCom\main\php\shared\enum\sys_log_levels;
@@ -953,6 +962,16 @@ class sys_log_tests
         $since = system_time_slow_list::since($now);
         $days_sec = def::FALLBACK_SLOW_REQUEST_DAYS * system_time_slow_list::SECONDS_PER_DAY;
         $t->assert($test_name, $since->getTimestamp(), $now - $days_sec);
+        // a path that is not in config.yaml would always use the fallback
+        $test_name = 'the path of the period is in config.yaml';
+        $period = $this->config_yaml_node(system_time_slow_list::PERIOD_PATH);
+        $t->assert($test_name, $period[words::DAYS] ?? null, def::FALLBACK_SLOW_REQUEST_DAYS);
+        $test_name = '... and the path of the milliseconds of a critical request';
+        $warning = $this->config_yaml_node(system_time_list_ui::WARNING_PATH);
+        $t->assert($test_name, $warning, def_shared::FALLBACK_RESPONSE_TIME_WARNING);
+        $test_name = '... but not a path with a wrong parent';
+        $wrong = $this->config_yaml_node([words::USAGE, words::LIMITS, words::POD]);
+        $t->assert_null($test_name, $wrong);
 
         $t->subheader($ts . 'slow request api');
         $test_name = 'a slow request is sent with its milliseconds';
@@ -1000,6 +1019,20 @@ class sys_log_tests
         $upd = new DateTime(self::TV_TIME_ASSIGNED)->format(DateTimeInterface::ATOM);
         $t->assert_text_not_contains($test_name, $dsp, $upd);
 
+    }
+
+    /**
+     * @param array $path the keys of a system setting of config.yaml with the deepest key first
+     * @return mixed the value or the sub settings of the path or null if config.yaml does not have the path
+     */
+    private function config_yaml_node(array $path): mixed
+    {
+        $yaml = yaml_parse_file(files_shared::CONFIG_YAML);
+        $node = $yaml[words::THIS_SYSTEM][triples::SYSTEM_CONFIG][words::SYSTEM];
+        foreach (array_reverse($path) as $key) {
+            $node = $node[$key] ?? null;
+        }
+        return $node;
     }
 
 }

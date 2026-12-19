@@ -1989,9 +1989,9 @@ class base_ui_tests
         $test_name = 'ui_base->phrase_name does not echo the raw script tag';
         $t->assert_text_not_contains($test_name, $base->phrase_name($wrd_xss), $xss);
         $test_name = 'system_form->show_name escapes an injected script tag';
-        $t->assert_text_contains($test_name, $form->show_name($wrd_xss), $xss_esc);
+        $t->assert_text_contains($test_name, $form->show_name($wrd_xss, $msg_ui), $xss_esc);
         $test_name = 'system_form->show_name does not echo the raw script tag';
-        $t->assert_text_not_contains($test_name, $form->show_name($wrd_xss), $xss);
+        $t->assert_text_not_contains($test_name, $form->show_name($wrd_xss, $msg_ui), $xss);
 
         $t->subheader($ts . 'back url');
 

@@ -21,51 +21,20 @@ before the db recreate. The gain is in the db read tests, so these are split int
 The 1405 seconds would fall to about 400, or to about 540 if each group takes 1.5 times as long beside the others, so
 `test/test.php` would be 14 to 17 minutes faster. The slowdown on the 6 cores is an assumption and not measured.
 
-Suggested code changes:
-1. `system_views_read_tests::run` is split into one function per group of the table, which `run` calls in the same order,
-   so that a run without processes stays as it is
-2. new `test/test_group.php <group>`, like `test/test_part.php`: it opens its own database connection, does its own
-   `api_login` (with a shared session the api calls would wait for each other), runs one group and writes the number of
-   tests, timeouts and errors, the internal error texts and `updated_files` as json to a temp file. The developer can
-   also use it to repeat one group alone
-3. new `src/test/php/utils/test_groups.php`: starts the groups with `proc_open`, each with its output in an own file, and
-   `finish` waits for all, writes their outputs one after the other to the log and adds their numbers to the summary.
-   A group that ends without its json file is an error, never a silent skip
-4. `all_unit_read_tests::run_unit_db_tests` is split: `system_read_tests` runs first and alone, because it writes the
-   types row of `db_cache` that all pages read; then `all_tests` starts the groups, calls `run_unit` and waits for the
-   groups; then the rest runs alone as now: `create_test_db_entries` and the tests after it
-5. a const `PARALLEL_TEST = true` in `all_tests.php` to switch back to one process e.g. to compare the timeouts
+Done 2026-12-19, not yet tested with the test scripts: `test_processes` starts the groups with `test/test_group.php` and
+adds their results, see `docs/llm/testing.md` "Groups of db read tests run beside the unit tests" (tests in
+`test_processes_tests`). `init_unit_db_tests` and `system_read_tests` are the group `system`, which runs before the others
+and not in the main process, because `system_read_tests` fills the global `$cac`, which the unit tests use. The output of
+all groups is written to the log after the last one has ended.
 
-What must stay out of the groups:
-- `delete_unused_files(test_paths::VIEWS)` removes each snapshot that its own process has not written, so it would delete
-  the snapshots of the other groups. It is called once after the groups, with the `updated_files` of all of them, and
-  only if all groups have ended
-- `run_recalc_times` (26 seconds) measures the time of the pages in the browser, so it runs alone after the groups
-- everything that writes test rows (`init_unit_db_tests`, `create_test_db_entries`), because the view snapshots show only
-  the seed data
-
-To check before the start:
-- `phrase_data_read_tests` runs after the test rows have been created; no use of these rows has been found in the code,
-  but that it gives the same result with only the seed data is not tested
-- each group needs the frontend that `system_views_read_tests::context` creates, because e.g. `run_npp_ch_vote_pdf` loads
-  its data itself but uses the global `$ui_sys`
+To check with the first runs:
+- `php test/test_group.php phrase_data` after a `test/reset_db.php`: the tests ran after the test rows had been created;
+  no use of these rows has been found in the code, but that the result is the same with only the seed data is not tested
+- one run with and one without `PARALLEL_TEST`: the same number of errors and no changed snapshot; the run with the groups
+  has one test case more per group
+- a login can still fail under load (`TIMEOUT_LIMIT_LOGIN` is 1 second), although the groups log in one after the other;
+  the group then goes on with a warning like the main process
 - `db_caches` has no unique index, so two groups that miss the same page at the same time can each add a row
-- `TIMEOUT_LIMIT_LOGIN` is 1 second, so a login under load can fail: the groups start only after the login of the one
-  before, or a group without login is an error
-- the number of timeouts (936 in the log) rises under load, so compare it only between runs with the same `PARALLEL_TEST`
-
-Tests:
-- unit test of `test_groups`: the numbers of two result files are added and an error text of a group is in the summary;
-  negative: a missing or broken result file is an error, and then no unused snapshot is deleted
-- unit test: each `run_` function of `system_views_read_tests` is in exactly one group or in the list of the tests that
-  run alone, so that a new view test is never forgotten
-- one run with and one without `PARALLEL_TEST`: the same number of test cases and errors and no changed snapshot
-- `docs/llm/testing.md`, "No other database call during a `test/test.php` run": add that the groups are the only
-  exception, because they only read and the writing tests start after their end
-
-#### question
-- is it fine that the output of a group is in the log only after its end? The main process would write one status line per
-  2 seconds with the running groups
 
 ## the slow import of many triples
 
@@ -75,32 +44,26 @@ Found with `docs/llm/log/2026-12-19_test_log.txt` by the repeated "start rename 
 found of 2879 triples" (line 5806). The three steps together could save about 2 of the 76 minutes of `test/test.php`, and
 the first one also more than 40 seconds of each db setup, which imports the ABB xbrl fileset with 2879 triples.
 
-1. the biggest, in the step before the message: `triple_list::get_link_conflict` creates the link key of every triple
-   read so far again for each new triple, so "count triples" falls from 543 to 65 triples per second. A fit of the log
-   gives 41 of the 43 seconds of the first and 41 of the 44 seconds of the second fileset import as quadratic, and about
-   12 seconds for the files with 400 to 650 triples e.g. `npp_ch_vote.json`.
-   Suggested: `get_link_conflict` keeps an array of the triples by `link_key()` and adds only the triples that are new
-   since the last call; the name is still compared at the call, so the result is the same. To check before: no link of
-   a triple changes after it has been added to the list by `import::dto_get_triples`
-2. the message itself: `triple_list::rename_link_conflicts` reads each triple without id by its own
-   `load_by_link_id`, which for a triple that is found also loads its from and its to (`triple::reload_objects`). If
-   the triples are missing it takes about 1 second, but 25 seconds (about 115 per second) if the file is imported again
-   and nearly all are found, although none of them is a conflict.
-   Suggested: one `load_by_names` (with `load_all`) of the triples without id before the loop; a triple whose database
-   row has the same name, from, verb and to takes the id and the row from this list, and only the others are still read
-   by their link. Side effect: the generated name of a row that is not up to date is no longer saved by this read
-3. the progress note: `import::display_due` searches all config values for the response time at each call, also if no
-   line is due. `step_note` is called per triple, in 21 levels about 60000 times for the fileset, and
-   `display_progress` per object of each import. The search takes 0.1 ms in a separate measurement with 282 rows,
-   which is at least 6 of the about 20 seconds of "select the triples to add".
-   Suggested: read the response time once per import into an object var
+1. done 2026-12-19, not yet tested with the test scripts: `triple_list::get_link_conflict` finds the triples with the same
+   link by an index that adds only the triples that are new since the last call (`$link_lst`, reset by
+   `set_hash_dirty`), because "count triples" has taken 43 and 44 seconds for the two fileset imports and about 12
+   seconds more for the files with 400 to 650 triples e.g. `npp_ch_vote.json` (tests in `triple_list_tests`)
+2. done 2026-12-19, not yet tested with the test scripts: `triple_list::save_with_cache` loads the triples without id by
+   one read by name before the first call of `rename_link_conflicts`, so that only a triple with another name or link is
+   read by its link, because the one read per triple has taken 25 seconds for the repeated fileset import (tests in
+   `triple_list_tests` and `import_write_tests`). Side effects: the generated name of a row that is not up to date is no
+   longer saved by this read, and the first import of a file does one more read by name that finds nearly nothing.
+   The first call stays, although the call per level also renames, because without it a name that another link already
+   has would win over the link
+3. done 2026-12-19, not yet tested with the test scripts: `import::display_due` reads the response time from the config
+   once per import and not for each object, because `step_note` is called about 60000 times for the fileset, and 60000
+   searches in a generated config with 282 rows take 22 seconds (test in `import_tests`). A change of this config value
+   by the import itself counts only from the next import on
 
 Tests:
-- `triple_list_tests`: a triple with the link of another one and a new name is a conflict, also if the other one is added
-  after the first call; negative: the same link with the same name and another link are none
-- `import_write_tests`: the rename with `triple_link_rename_1` and `_2` is unchanged, and a second import of the same file
-  changes nothing
-- to compare with the next log: "count triples" stays above 500 per second for the fileset
+- to compare with the next log: "count triples" stays above 500 per second for the fileset, "rename the link conflicts"
+  of its second import takes about 1 instead of 25 seconds and "select the triples to add" of its first import much less
+  than 20 seconds
 
 Not part of this task, because there is no easy way yet: the second import saves the 2403 unchanged values with only about
 37 per second (about 64 seconds, line 5832 and following).

@@ -475,6 +475,12 @@ class coding_rule_tests
         $t->assert($test_name, array_map(fn($sec) => [$sec[0], $sec[1]], $sec_lst), [
             ['Start of all zukunft.com tests', 2.0], ['unit word', 3.0], ['unit word sql read', 5.0],
             ['db write word', 20.0], ['db read word', 1.0], ['unit verb', 9.0]]);
+        // the groups run at the same time (test_processes), so the output of the next group starts with an earlier time
+        $test_name = 'a section ends with its last line if the next group has started earlier';
+        $grp_log = "010.0000 db read a\n015.0000 updated a.html\n002.0000 db read b\n008.0000 updated b.html\n020.0000 db read c\n";
+        $grp_lst = $tim->sections($grp_log);
+        $t->assert($test_name, array_map(fn($sec) => [$sec[0], $sec[1]], $grp_lst),
+            [['db read a', 5.0], ['db read b', 18.0], ['db read c', 0.0]]);
         $test_name = 'the time of the sections is summed by the first word of the header';
         $t->assert($test_name, $tim->sums($sec_lst, 1), ['db' => 21.0, 'unit' => 17.0, 'Start' => 2.0]);
         $test_name = '... and by the first two words, the slowest first';

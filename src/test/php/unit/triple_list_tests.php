@@ -194,6 +194,53 @@ class triple_list_tests
         $msg->reset();
 
 
+        $t->subheader($ts . 'link conflict');
+
+        // the import checks each triple before it is added, so the list grows between the calls
+        $trp_lst = $t_trp->list_empty();
+        $trp_renamed = $t_trp->triple();
+        $trp_renamed->set_name(triple_names::SYSTEM_TEST_RENAMED);
+        $test_name = 'an empty list has no triple with the same link';
+        $t->assert_null($test_name, $trp_lst->get_link_conflict($trp_renamed));
+        $test_name = 'a triple added after the first check with the same link and another name is a conflict';
+        $trp_lst->add_by_name_direct($t_trp->triple(), $msg);
+        $t->assert($test_name, $trp_lst->get_link_conflict($trp_renamed)?->name(), triple_names::MATH_CONST);
+        // negative: only the same link with another name is a conflict
+        $test_name = '... but not the same link with the same name';
+        $t->assert_null($test_name, $trp_lst->get_link_conflict($t_trp->triple()));
+        $test_name = '... and not another link';
+        $t->assert_null($test_name, $trp_lst->get_link_conflict($t_trp->triple_pi_name()));
+        $test_name = '... and not a triple that has been removed from the list';
+        $trp_lst->unset_by_id(triple_names::MATH_CONST_ID);
+        $t->assert_null($test_name, $trp_lst->get_link_conflict($trp_renamed));
+        $msg->reset();
+
+        // the database rows loaded by name with one read, so a repeated import reads no triple by its link
+        $nam_lst = $t_trp->list_empty();
+        $nam_lst->add($t_trp->triple());
+        $test_name = 'a triple with the name and the link of a loaded row gets its id without a read by the link';
+        $trp_lst = $t_trp->list_empty();
+        $db_lst = $t_trp->list_empty();
+        $trp_import = $t_trp->triple();
+        $trp_import->id = 0;
+        $trp_lst->add_by_name_direct($trp_import, $msg);
+        $trp_lst->rename_link_conflicts($msg, $db_lst, null, '', $nam_lst);
+        $t->assert($test_name, $trp_import->id(), triple_names::MATH_CONST_ID);
+        $test_name = '... and the row is used for the update of the other fields';
+        $t->assert($test_name, $db_lst->ids(), [triple_names::MATH_CONST_ID]);
+        // negative: the same name is not enough
+        $test_name = '... but a triple with the same name and no link keeps no id';
+        $trp_lst = $t_trp->list_empty();
+        $db_lst = $t_trp->list_empty();
+        $trp_import = $t_trp->triple_name_only();
+        $trp_lst->add_by_name_direct($trp_import, $msg);
+        $trp_lst->rename_link_conflicts($msg, $db_lst, null, '', $nam_lst);
+        $t->assert($test_name, $trp_import->id(), 0);
+        $t->assert($test_name, $db_lst->count(), 0);
+        $t->assert_msg($test_name, $msg);
+        $msg->reset();
+
+
         $t->subheader($ts . 'html frontend');
 
         $trp_lst = $t_trp->triple_list_short();

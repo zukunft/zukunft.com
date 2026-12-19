@@ -733,6 +733,16 @@ class triple_tests
         $t->assert_text_not_contains($test_name, (string)strstr($add_html, '<datalist', true), 'value=');
         $test_name = '... which the user can change';
         $t->assert_text_not_contains($test_name, $add_html, html_base::READONLY);
+        $test_name = '... and the missing from phrase is no warning';
+        $msg_from = new user_message_ui();
+        $msg_from->log_test_only = true;
+        $form->form_phrase(new triple_ui(), views::TRIPLE_ADD, $msg_from, components::FORM_PHRASE_FROM_CODE_ID, $no_suggestions, true);
+        $t->assert($test_name, $msg_from->log_test_txt, '');
+        $test_name = '... but for a saved triple it is';
+        $trp_no_from = new triple_ui();
+        $trp_no_from->set_id(triple_names::PI_ID);
+        $t->assert_log_err($test_name, fn() => $form->form_phrase($trp_no_from, views::TRIPLE_EDIT, $msg_from,
+            components::FORM_PHRASE_FROM_CODE_ID, $no_suggestions, true), 'id missing', $msg_from);
 
         // the url array is the inverse of url_mapper, so it carries the linked phrases, the verb and
         // the triple fields that the edit form posts; a field that is not set is left out, so that a

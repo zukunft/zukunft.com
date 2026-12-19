@@ -60,6 +60,7 @@ include_once test_paths::UNIT . 'coding_rule_tests.php';
 include_once test_paths::UNIT . 'formula_tests.php';
 include_once test_paths::UNIT . 'formula_list_tests.php';
 include_once test_paths::UNIT . 'pod_check_tests.php';
+include_once test_paths::UNIT . 'test_processes_tests.php';
 include_once test_paths::UNIT . 'result_list_tests.php';
 include_once test_paths::UNIT . 'triple_tests.php';
 include_once test_paths::UNIT . 'user_tests.php';
@@ -174,6 +175,7 @@ use Zukunft\ZukunftCom\test\php\unit\system_tests;
 use Zukunft\ZukunftCom\test\php\unit\pinned_pages_tests;
 use Zukunft\ZukunftCom\test\php\unit\install_steps_tests;
 use Zukunft\ZukunftCom\test\php\unit\pod_check_tests;
+use Zukunft\ZukunftCom\test\php\unit\test_processes_tests;
 use Zukunft\ZukunftCom\test\php\unit\term_list_tests;
 use Zukunft\ZukunftCom\test\php\unit\term_tests;
 use Zukunft\ZukunftCom\test\php\unit\term_view_tests;
@@ -420,6 +422,8 @@ class a_selected_test extends all_unit_tests
         //new install_steps_tests()->run($this);
         // the check of one answer of a page and the pages that bin/pod_check.php calls
         //new pod_check_tests()->run($this);
+        // the results of the test groups that run beside the unit tests and the view tests of each group
+        new test_processes_tests()->run($this);
         // the language in changes_norm and changes_big (group translation wave 1)
         // and a change of another author without a warning that the user ids do not match
         //new change_log_tests()->run($this);
@@ -447,8 +451,10 @@ class a_selected_test extends all_unit_tests
         //new word_list_tests()->run($this);
         //new verb_tests()->run($this);
         // a unit triple without from phrase is loaded with its to phrase
-        //new triple_tests()->run($this);
-        //new triple_list_tests()->run($this);
+        // and the add form without a from phrase writes no warning
+        new triple_tests()->run($this);
+        // a triple with the link of another triple and another name, also if the other triple is added after the first check
+        new triple_list_tests()->run($this);
         //new phrase_tests()->run($this);
         // the selection by type of a triple that is known by its id, name and type only
         // and the phrases that the add view asks for or offers for a new global problem
@@ -500,7 +506,9 @@ class a_selected_test extends all_unit_tests
         //new component_link_list_tests()->run($this);
         // the calc validation of the NPP vote json reproduces every result of its chains
         // and the import files with the translations of wave T2
-        //new import_tests()->run($this);
+        // and two triples of one file with the same link but different names
+        // and the response time of the progress messages read once per import
+        new import_tests()->run($this);
         // every converted wikidata value names the source wikidata
         //new wikidata_tests()->run($this);
         // the language in changes_norm and changes_big of both zukunft_structure.sql (group translation wave 1)
@@ -833,7 +841,8 @@ class a_selected_test extends all_unit_tests
             $u_env->init_unit_tests($this->usr1);
             // the digits of a chemical formula as subscript and the end of the status lines with the api answer
             // and the start of a plain page before the setup with the steps of the setup
-            //new base_ui_tests()->run($this);
+            // and the escaped name of an object
+            new base_ui_tests()->run($this);
             // the error of a user form without id names no typed password and no session token
             //new user_ui_tests()->run($this);
             // the snapshot of every component type, whose list of all languages is in up to three columns now
@@ -871,7 +880,8 @@ class a_selected_test extends all_unit_tests
             //new term_list_ui_tests()->run($this);
             //new view_ui_tests()->run($this, $ui);
             //new view_list_ui_tests()->run($this);
-            //new component_ui_tests()->run($this);
+            // the title of a component page, the name of an object and the cancel button of a confirm page write no warning
+            new component_ui_tests()->run($this);
             //new component_list_ui_tests()->run($this);
             //new process_catch_ui_tests()->run($this);
             // the operands of the frontend calculation found by the index of formula_calc
@@ -886,7 +896,8 @@ class a_selected_test extends all_unit_tests
             // task 6: the NPP page in German from the pod within the 30 s of php,
             // whose status line names the union of the values that runs e.g. value_list_by_phr_lst_all_p538
             new language_ui_tests()->run_npp_ch_vote_pod($this);
-            //new change_log_ui_tests()->run($this);
+            // the changes of the component of a component page
+            new change_log_ui_tests()->run($this);
             //new sys_log_ui_tests()->run($this);
             //new job_ui_tests()->run($this);
             //new config_tree_ui_tests()->run($this);
@@ -1021,8 +1032,9 @@ class a_selected_test extends all_unit_tests
 
             // the only active main test: read each main object type via a REST api get call
             //new api_write_tests()->run($this);
-            // the config import drops the cached answer of the config api and a config load from the cache has its age
-            //new import_write_tests()->run($this);
+            // the config import drops the cached answer of the config api and a config load from the cache has its age;
+            // a repeated import keeps a triple and an import with the same link and another name renames it
+            new import_write_tests()->run($this);
             // the calculator file sent again through the json api like the import button of the calculator editor
             //new import_write_tests()->run_api_json($this);
             // the XBRL unit of a quotient as a triple e.g. USD per share, and the plain unit Shares as the word share,

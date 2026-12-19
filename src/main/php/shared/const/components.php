@@ -187,6 +187,10 @@ class components
     const string FORM_END_NAME = 'form end';
     const string FORM_END_COM = 'just to indicate the end of the form';
     const string TN_SHOW_NAME = 'system show field name';
+    const string SHOW_NAME = 'show_field_name';
+    const string SHOW_NAME_BIG = 'show_field_name_big';
+    // the components that show the name of the object itself and not e.g. of its formula
+    const array SHOW_OWN_NAME = [self::SHOW_NAME, self::SHOW_NAME_BIG];
 
     // hidden form fields
     const string FORM_BACK = 'form_back_stack';

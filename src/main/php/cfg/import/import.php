@@ -219,6 +219,8 @@ class import
 
     // timestamp of the last message shown to the user
     public float $last_display_time;
+    // the seconds between two messages, read once per import because display_due is called for each object
+    private int|float|string|null $response_time = null;
     // the last step note that the throttle has skipped, shown by the note timer if the step is still
     // running after a second, so that the throttle never hides a step that hangs
     private string $pending_note = '';
@@ -440,8 +442,8 @@ class import
     private function display_due(float $check_time): bool
     {
         global $cfg;
-        $ui_response_time = $cfg->get_by([triples::RESPONSE_TIME, words::MIN, words::FRONTEND, words::BEHAVIOUR]);
-        return ($check_time - $this->last_display_time) > $ui_response_time;
+        $this->response_time ??= $cfg->get_by([triples::RESPONSE_TIME, words::MIN, words::FRONTEND, words::BEHAVIOUR]);
+        return ($check_time - $this->last_display_time) > $this->response_time;
     }
 
     /**

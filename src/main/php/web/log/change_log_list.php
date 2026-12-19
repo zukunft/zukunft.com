@@ -240,7 +240,8 @@ class change_log_list extends ListBase
     {
         $lib = new library();
         $result = new change_log_list();
-        $tbl_id_lst = $lib->ui_class_to_table_id_list($dbo::class);
+        // the api class, because the component page shows a component_exe, which has no change table of its own
+        $tbl_id_lst = $lib->ui_class_to_table_id_list($dbo->api_class());
         foreach ($this->lst() as $chg) {
             if (in_array($chg->table_id, $tbl_id_lst)) {
                 if ($chg->row_id == $dbo->id()) {

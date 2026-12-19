@@ -58,6 +58,7 @@ include_once html_paths::HTML . 'styles.php';
 include_once paths::SHARED_TYPES . 'api_type_list.php';
 include_once paths::SHARED . 'json_fields.php';
 include_once test_paths::UTILS . 'headless_browser.php';
+include_once test_paths::UTILS . 'test_processes.php';
 include_once test_paths::UTILS . 'csv_table_diff.php';
 include_once test_paths::UTILS . 'html_page_diff.php';
 include_once test_paths::UTILS . 'recalc_times.php';
@@ -123,6 +124,7 @@ use Zukunft\ZukunftCom\test\php\utils\headless_browser;
 use Zukunft\ZukunftCom\test\php\utils\html_page_diff;
 use Zukunft\ZukunftCom\test\php\utils\recalc_times;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
+use Zukunft\ZukunftCom\test\php\utils\test_processes;
 
 class system_views_read_tests
 {
@@ -260,6 +262,58 @@ class system_views_read_tests
         $t->header($ts);
 
         $cfg = $this->context($t);
+        $this->run_views_group($t, $cfg);
+        $this->run_portfolio_group($t);
+        $this->run_npp_group($t);
+        $this->run_tables_group($t);
+        $this->run_alone($t);
+    }
+
+    /**
+     * run one group of the view tests in a process of its own (test/test_group.php)
+     *
+     * @param test_cleanup $t the test environment with the test users
+     * @param string $group the name of the group e.g. test_processes::NPP
+     * @return void
+     */
+    function run_group(test_cleanup $t, string $group): void
+    {
+        // start the test section (ts)
+        $ts = 'db read system view by object ';
+        $t->header($ts . $group);
+
+        $cfg = $this->context($t);
+        match ($group) {
+            test_processes::VIEWS => $this->run_views_group($t, $cfg),
+            test_processes::PORTFOLIO => $this->run_portfolio_group($t),
+            test_processes::NPP => $this->run_npp_group($t),
+            test_processes::TABLES => $this->run_tables_group($t),
+        };
+    }
+
+    /**
+     * the rest of the view tests after all groups have ended in their own processes
+     *
+     * @param test_cleanup $t the test environment with the snapshots that the groups have written
+     * @param bool $complete false if a group has sent no result, so that it is not known which snapshots it has written
+     * @return void
+     */
+    function after_groups(test_cleanup $t, bool $complete): void
+    {
+        // the frontend for the tests after it, as the run in one process leaves it
+        $this->context($t);
+        $this->run_alone($t, $complete);
+    }
+
+    /**
+     * the pages of the objects and of the PV and the CBAM use case
+     *
+     * @param test_cleanup $t the test environment with the test users
+     * @param data_object_ui $cfg the frontend type cache of context()
+     * @return void
+     */
+    private function run_views_group(test_cleanup $t, data_object_ui $cfg): void
+    {
         $this->run_start($t);
         $this->run_words($t, $cfg);
         $this->run_verbs($t, $cfg);
@@ -283,6 +337,16 @@ class system_views_read_tests
         $this->run_formula_editor($t);
         $this->run_table_editor($t);
         $this->run_cbam_tree_calculator($t, $cfg);
+    }
+
+    /**
+     * the pages of the portfolio split and of the ABB share decision
+     *
+     * @param test_cleanup $t the test environment with the test users
+     * @return void
+     */
+    private function run_portfolio_group(test_cleanup $t): void
+    {
         $this->run_portfolio_split_calculator($t);
         $this->run_portfolio_split_calculator_diff($t);
         $this->run_portfolio_split_calculator_cases($t);
@@ -290,21 +354,55 @@ class system_views_read_tests
         $this->run_share_buy_sell_abb($t);
         $this->run_share_buy_sell_abb_diff($t);
         $this->run_share_buy_sell_abb_cases($t);
+    }
+
+    /**
+     * the pages of the Swiss NPP vote
+     *
+     * @param test_cleanup $t the test environment with the test users
+     * @return void
+     */
+    private function run_npp_group(test_cleanup $t): void
+    {
         $this->run_npp_ch_vote($t);
         $this->run_npp_ch_vote_cases($t);
         $this->run_npp_ch_vote_editor($t);
         $this->run_npp_sensitivity($t);
         $this->run_npp_system_cost($t);
+    }
+
+    /**
+     * the pdf of the Swiss NPP vote and the tables of the start page
+     *
+     * @param test_cleanup $t the test environment with the test users
+     * @return void
+     */
+    private function run_tables_group(test_cleanup $t): void
+    {
         $this->run_npp_ch_vote_pdf($t);
-        $this->run_recalc_times($t);
         $this->run_global_warming_solutions_csv($t);
         $this->run_populism_solutions_table($t);
         $this->run_context_values_per_phrase($t);
         $this->run_result_operands($t);
         $this->run_start_page_steps($t);
+    }
+
+    /**
+     * the tests that never run beside another group: the recalc times would measure the load of the other groups
+     * and the snapshots not used any more are known only after all groups have written theirs
+     *
+     * @param test_cleanup $t the test environment with the snapshots that the tests have written
+     * @param bool $complete false to keep the unused snapshots
+     * @return void
+     */
+    private function run_alone(test_cleanup $t, bool $complete = true): void
+    {
+        $this->run_recalc_times($t);
 
         // remove test files not used any more e.g. the snapshot of an object id that has changed
-        $t->delete_unused_files(test_paths::VIEWS);
+        if ($complete) {
+            $t->delete_unused_files(test_paths::VIEWS);
+        }
 
         $this->run_web_frontend($t);
     }

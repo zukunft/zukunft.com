@@ -43,6 +43,7 @@ include_once paths::MODEL_IMPORT . 'known_phrases.php';
 include_once paths::MODEL_IMPORT . 'update_put.php';
 include_once paths::MODEL_CONST . 'files.php';
 include_once paths::SHARED_CONST . 'files.php';
+include_once paths::MODEL_HELPER . 'config_numbers.php';
 include_once paths::MODEL_HELPER . 'data_object.php';
 include_once paths::MODEL_WORD . 'triple.php';
 include_once paths::MODEL_WORD . 'triple_list.php';
@@ -61,9 +62,11 @@ include_once paths::SHARED_TYPES . 'view_styles.php';
 include_once test_paths::CONST . 'files.php';
 include_once test_paths::CONST . 'triple_names.php';
 include_once test_paths::CONST . 'word_names.php';
+include_once test_paths::CREATE . 'test_values.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\const\def;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
+use Zukunft\ZukunftCom\main\php\cfg\helper\config_numbers;
 use Zukunft\ZukunftCom\main\php\cfg\helper\data_object;
 use Zukunft\ZukunftCom\main\php\cfg\import\convert_wikipedia_table;
 use Zukunft\ZukunftCom\main\php\cfg\import\import;
@@ -97,6 +100,7 @@ use Zukunft\ZukunftCom\test\php\const\triple_names;
 use Zukunft\ZukunftCom\test\php\const\word_names;
 use Zukunft\ZukunftCom\test\php\create\test_terms;
 use Zukunft\ZukunftCom\test\php\create\test_triples;
+use Zukunft\ZukunftCom\test\php\create\test_values;
 use Zukunft\ZukunftCom\test\php\create\test_words;
 use Zukunft\ZukunftCom\test\php\utils\test_base;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
@@ -2067,6 +2071,28 @@ class import_tests
         $note = $this->step_note_text($imp, $note_step, triple::class, 8000);
         $t->assert($test_name, $note, '');
 
+        // a long import checks the throttle for each object, so it reads the response time only once
+        global $cfg;
+        $cfg_keep = $cfg;
+        $cfg = $this->response_time_config($t, 1);
+        $imp = new import('xbrl_fileset.json');
+        $imp->est_time_total = import::LONG_IMPORT_SEC + 1;
+        $imp->last_display_time = 0;
+        $this->step_note_text($imp, $note_step, triple::class, 8000);
+        $cfg = $this->response_time_config($t, microtime(true) * 2);
+        $imp->last_display_time = 0;
+        $test_name = 'an import keeps the response time of its first progress check';
+        $note = $this->step_note_text($imp, $note_step, triple::class, 8000);
+        $t->assert_text_contains($test_name, $note, $note_step);
+        // negative: the next import uses the changed response time, which is longer than the time since the last line
+        $test_name = '... but the next import reads the changed response time';
+        $imp = new import('xbrl_fileset.json');
+        $imp->est_time_total = import::LONG_IMPORT_SEC + 1;
+        $imp->last_display_time = 0;
+        $note = $this->step_note_text($imp, $note_step, triple::class, 8000);
+        $t->assert($test_name, $note, '');
+        $cfg = $cfg_keep;
+
         // the alarm of the note timer is held back during a blocking call e.g. a wikidata request,
         // because the signal would break the wait for the answer or end the pause before a retry
         $test_name = 'a call without the note timer gives the result of the call';
@@ -2278,6 +2304,20 @@ class import_tests
         ob_start();
         $imp->step_note($step, $class, $total);
         return (string)ob_get_clean();
+    }
+
+    /**
+     * @param test_cleanup $t the test environment with the test users
+     * @param float $sec the seconds between two progress lines
+     * @return config_numbers a config with only the frontend response time
+     */
+    private function response_time_config(test_cleanup $t, float $sec): config_numbers
+    {
+        $names = [triples::RESPONSE_TIME, words::MIN, words::FRONTEND, words::BEHAVIOUR];
+        $phr_rows = array_map(fn($name) => [json_fields::NAME => $name], $names);
+        $result = new test_values($t)->config_empty();
+        $result->set_cache_json([[json_fields::PHRASES => $phr_rows, json_fields::NUMBER => $sec]]);
+        return $result;
     }
 
     /**

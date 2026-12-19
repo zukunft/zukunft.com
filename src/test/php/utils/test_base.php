@@ -484,6 +484,13 @@ class test_base
     // ansible role), because the test scripts end with the exit code 0 also after an error
     const string SUMMARY_TEST_ERRORS = ' test errors';
     const string SUMMARY_INTERNAL_ERRORS = ' internal errors';
+    // the json fields of the result that a test group sends to the main run (test_processes)
+    const string RESULT_TESTS = 'tests';
+    const string RESULT_TIMEOUTS = 'timeouts';
+    const string RESULT_ERRORS = 'errors';
+    const string RESULT_INTERNAL = 'internal_errors';
+    const string RESULT_TEXTS = 'error_texts';
+    const string RESULT_FILES = 'updated_files';
 
     // max time expected for each function execution
     const float TIMEOUT_LIMIT = 0.03; // time limit for normal functions
@@ -7529,6 +7536,43 @@ class test_base
         $result = str_replace('<p style="color:red">', '', $result);
         $result = str_replace('<p class="' . styles::STYLE_USER . '">', '', $result);
         return str_replace('</p>', '', $result);
+    }
+
+    /**
+     * @return array the numbers, the internal error texts and the snapshots of this run by the RESULT_ fields
+     */
+    function results(): array
+    {
+        global $sys;
+        return [
+            self::RESULT_TESTS => $this->total_tests,
+            self::RESULT_TIMEOUTS => $this->timeout_counter,
+            self::RESULT_ERRORS => $this->error_counter,
+            self::RESULT_INTERNAL => $sys->errors,
+            self::RESULT_TEXTS => $sys->error_texts,
+            self::RESULT_FILES => $this->updated_files
+        ];
+    }
+
+    /**
+     * add the results of a test group that has run in its own process to this run
+     *
+     * @param array $results the results of the group as created by results()
+     * @return bool false if a field is missing, in which case nothing is added
+     */
+    function add_results(array $results): bool
+    {
+        global $sys;
+        $result = (array_diff_key($this->results(), $results) == []);
+        if ($result) {
+            $this->total_tests += $results[self::RESULT_TESTS];
+            $this->timeout_counter += $results[self::RESULT_TIMEOUTS];
+            $this->error_counter += $results[self::RESULT_ERRORS];
+            $sys->errors += $results[self::RESULT_INTERNAL];
+            $sys->error_texts = [...$sys->error_texts, ...$results[self::RESULT_TEXTS]];
+            $this->updated_files = [...$this->updated_files, ...$results[self::RESULT_FILES]];
+        }
+        return $result;
     }
 
     /**

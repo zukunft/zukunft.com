@@ -900,6 +900,27 @@ run has finished: no page of the local webserver, no api call, no second test sc
 database client. A long term fix that makes the run independent of parallel page
 calls is a Prio 3 task.
 
+The only exception are the test groups that `test/test.php` starts itself.
+
+### Groups of db read tests run beside the unit tests
+
+`test/test.php` runs the slow db read tests in php processes of their own while the main process runs the unit
+tests (`src/test/php/utils/test_processes.php`, switched off by `PARALLEL_TEST` in `all_tests.php`):
+
+- The group `system` runs first and alone, because it writes the test rows and the types row of `db_cache`. The other
+  groups (`test_processes::PARALLEL`) only read, and the tests that write start after all groups have ended.
+- `php test/test_group.php npp` runs one group alone, with the summary at the end.
+- The output of a group is in the log after all groups have ended, with the times of the main log, so the lines of two
+  groups overlap in time. Until then the log names the groups that are still running.
+- A group that ends without its result, e.g. by a fatal error, is an error of the run, and then no snapshot is removed
+  as unused.
+- A new view test is added to one group of `system_views_read_tests`, which `test_processes_tests` checks. A test that
+  measures the time of a page or writes to the database is never part of a group.
+- The number of timeouts depends on the load, so it is compared only between runs with the same `PARALLEL_TEST`.
+- A process writes each text only once to the system log (`log_msg_repeated`), also if its first use is a unit test
+  without a database. So a warning of a page can be found by `sys_log_read_tests` only if the page is rendered by a
+  group; it is fixed at its cause and not accepted by the check.
+
 ### The test coverage counter stays simple
 
 `src/test/php/utils/code_test_coverage.php` counts a function call by its name only:
