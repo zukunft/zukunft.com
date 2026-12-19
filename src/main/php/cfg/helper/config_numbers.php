@@ -645,7 +645,7 @@ class config_numbers extends value_list
             $array = json_decode($json, true);
             if (is_array($array)) {
                 $result = $this->set_cache_json($array);
-                // the file has no snap time, so the time of its write is the closest
+                // the time of the file is the snap time of its data (write_file_cache)
                 $this->snap_time = new DateTime('@' . filemtime($this->cache_file($usr, $phr)));
             } else {
                 log_err_msg('config json seems to have a problem ' . $json, $msg);
@@ -675,7 +675,7 @@ class config_numbers extends value_list
             if (CACHE_LOCATION == ENV_CACHE_DATABASE) {
                 $this->write_db_cache($typ, $usr, $snap_time, $msg);
             } else {
-                $this->write_file_cache($usr, $msg, $phr);
+                $this->write_file_cache($usr, $snap_time, $msg, $phr);
             }
         }
     }
@@ -732,11 +732,12 @@ class config_numbers extends value_list
      * write the config part of the given user to the file cache
      *
      * @param user $usr for whom the configuration is cached, because each user can overwrite the config values
+     * @param DateTime $snap_time the time of the config snap, which becomes the time of the file (read_file_cache)
      * @param user_message $msg to report a cache file that cannot be written
      * @param phrase|null $phr to select either the user or frontend configuration values
      * @return void
      */
-    private function write_file_cache(user $usr, user_message $msg, ?phrase $phr = null): void
+    private function write_file_cache(user $usr, DateTime $snap_time, user_message $msg, ?phrase $phr = null): void
     {
         $file_name = $this->cache_file($usr, $phr);
         $array = $this->cache_array($msg);
@@ -746,6 +747,9 @@ class config_numbers extends value_list
             // loads them again from the database until the web user may write the file
             log_warning_msg('caching the config for ' . $usr->dsp_id()
                 . ' failed because ' . $file_name . ' cannot be written', $msg);
+        } elseif (!touch($file_name, $snap_time->getTimestamp())) {
+            log_warning_msg('the cached config for ' . $usr->dsp_id()
+                . ' looks younger than its data, because the time of ' . $file_name . ' cannot be set', $msg);
         }
     }
 

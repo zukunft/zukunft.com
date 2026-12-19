@@ -3568,6 +3568,10 @@ class sql_db
         global $sys;
 
         $result = array();
+        // the status line names the sql that runs e.g. a union, and not the last select that sql_creator has created
+        if ($sql_name != '') {
+            $sys->times->set_sql($sql_name, $sql_array);
+        }
         $sys->times->switch(system_time_type::DB_READ);
 
         if ($sql <> "") {

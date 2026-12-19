@@ -221,6 +221,16 @@ class api
         if ($msg_ok) {
             if (array_key_exists($body_key, $api_msg)) {
                 $body = $api_msg[$body_key];
+            } elseif (array_is_list($api_msg)) {
+                // a list api e.g. wordList sends the json list of the objects without header
+                $body = $api_msg;
+            } elseif (array_key_exists(json_fields::MSG, $api_msg)) {
+                // the error answer of controller::get_response has no header, and the caller shows its text
+                $body = $api_msg;
+            } elseif (array_key_exists(url_var::ID, $api_msg)
+                and array_diff(array_keys($api_msg), [url_var::ID, json_fields::API_TIME]) == []) {
+                // the answer of a saved change has only the id and no header (controller::curl_response)
+                $body = $api_msg;
             } else {
                 // TODO Prio 3 activate next line and avoid these cases
                 // $msg_ok = false;

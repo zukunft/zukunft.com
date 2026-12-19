@@ -70,6 +70,9 @@ use Zukunft\ZukunftCom\main\php\shared\url_var;
 class controller
 {
 
+    // the warning of an api answer that is neither a message with header nor a known answer without header
+    const string HEADER_MISSING = 'message header missing in api message';
+
     /*
      * interface functions used by api
      */
@@ -614,6 +617,33 @@ class controller
     }
 
     /**
+     * true if the api sends the answer without header by design: the error answer of get_response and
+     * curl_response, whose text the caller shows e.g. config::load, and the answer of a saved change,
+     * which has the id and maybe the time of a slow answer (with_time), the object of an object api e.g. a triple
+     * and the json list of a list api e.g. wordList, which send the objects without header (api_json without
+     * api_types::HEADER), and the value list with each phrase once (sandbox_value_list::with_phrases_once)
+     *
+     * @param array $api_msg the complete api answer without the body key
+     * @return bool true if the missing header is expected
+     */
+    function is_answer_without_header(array $api_msg): bool
+    {
+        return array_is_list($api_msg)
+            or array_key_exists(json_fields::MSG, $api_msg)
+            or array_key_exists(url_var::ID, $api_msg)
+            or array_key_exists(json_fields::PHRASES, $api_msg);
+    }
+
+    /**
+     * @param array $api_msg the api answer without header and not expected without header
+     * @return string the warning text with the fields of the answer, so that the api that has sent it can be found
+     */
+    function header_missing_text(array $api_msg): string
+    {
+        return self::HEADER_MISSING . ' with the fields ' . implode(', ', array_keys($api_msg));
+    }
+
+    /**
      * check if an api message is fine
      * @param array|null $api_msg the complete api message including the header and in some cases several body parts
      * @param string $body_key to select a body part of the api message
@@ -629,11 +659,13 @@ class controller
             if ($msg_ok) {
                 if (array_key_exists($body_key, $api_msg)) {
                     $body = $api_msg[$body_key];
+                } elseif ($this->is_answer_without_header($api_msg)) {
+                    $body = $api_msg;
                 } else {
                     // TODO Prio 3 activate next line and avoid these cases
                     // $msg_ok = false;
                     $body = $api_msg;
-                    log_warning('message header missing in api message');
+                    log_warning($this->header_missing_text($api_msg));
                 }
             }
             if ($msg_ok) {

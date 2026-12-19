@@ -2676,19 +2676,11 @@ class phrase_list extends sandbox_list_named
     {
         $this->reset();
 
-        $wrd_lst = new word_list($this->get_user());
-        $wrd_lst->load_linked_words($vrb, $direction, $msg);
-        $wrd_added = $this->add_wrd_lst($wrd_lst);
-
+        // TODO Prio 2 add the linked words e.g. "canton" for "Zurich" "is a" "UP" (also for the direction both)
+        //      until then only the triples that use the phrase are added
         $trp_lst = new triple_list($this->get_user());
         $trp_lst->load_by_phr($phr, $msg, $vrb, $direction);
-        $trp_added = $this->add_trp_lst($trp_lst);
-
-        if ($wrd_added or $trp_added) {
-            return true;
-        } else {
-            return false;
-        }
+        return $this->add_trp_lst($trp_lst);
     }
 
     /**

@@ -785,14 +785,14 @@ class import
                 // program version; it is accepted here, so that it is not an unknown element
             } elseif ($key == json_fields::POD) {
                 // TODO Prio 2 set the source pod
-                // a standard export carries these metadata sections; not importing them yet is a known
-                // limitation, so only log it for the admin - do not warn the user on every import
+                // the envelope of every import file (docs/llm/json_structure.md) is accepted like in message_check;
+                // the gap is in docs/llm/pending_prio_2.md
                 log_warning('import of pod details not yet implemented');
             } elseif ($key == json_fields::TIME) {
                 // TODO Prio 2 set the time of the export
                 log_warning('import of time not yet implemented');
             } elseif ($key == json_fields::SELECTION) {
-                // TODO Prio 2 set the selection as context
+                // TODO Prio 1 set the selection as context, because the warning is an open entry of the system log
                 log_warning('import of selection not yet implemented');
             } elseif ($key == json_fields::DESCRIPTION) {
                 // TODO Prio 2 remember the description for the log
@@ -832,7 +832,8 @@ class import
                 }
                 // a unit or scaling word is part of the system phrases of the cached types api message
                 if ($has_preload_type) {
-                    new db_cache($this->usr)->del_types($msg);
+                    // TODO Prio 2 is the system user actually needed here
+                    new db_cache(user::system())->del_types($msg);
                 }
             } elseif ($key == json_fields::WORD_LIST) {
                 $this->step_start(msg_id::SAVE_LIST, word::class, $sec_cnt, $sec_est);
@@ -867,7 +868,8 @@ class import
                 }
                 // a symbol triple is part of the system phrases of the cached types api message
                 if ($has_preload_verb) {
-                    new db_cache($this->usr)->del_types($msg);
+                    // TODO Prio 2 is the system user actually needed here
+                    new db_cache(user::system())->del_types($msg);
                 }
             } elseif ($key == json_fields::FORMULAS) {
                 $this->step_start(msg_id::SAVE_SINGLE, formula::class, $sec_cnt, $sec_est);

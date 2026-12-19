@@ -78,6 +78,9 @@ use Zukunft\ZukunftCom\main\php\shared\library;
 class db_object_seq_id_user extends db_object_seq_id
 {
 
+    // the part of the warning of a row whose user is not the user of the object
+    const string USER_ID_MISMATCH = 'does not match db row user id';
+
     /*
      * object vars
      */
@@ -140,16 +143,6 @@ class db_object_seq_id_user extends db_object_seq_id
     }
 
     /**
-     * public only so that the unit tests can check it (see sandbox_tests)
-     * @return bool true if the user id of a database row is the owner of the object, who can differ from the
-     *              user who sees it, and false if it is the user of the object e.g. of a job
-     */
-    function row_user_is_owner(): bool
-    {
-        return false;
-    }
-
-    /**
      * set the user based on the id from the database row array
      * to be extended by the child functions
      *
@@ -166,10 +159,10 @@ class db_object_seq_id_user extends db_object_seq_id
             $obj_usr_id = $this->get_user_id();
             $db_usr_id = $db_row[user_db::FLD_ID];
             if ($obj_usr_id != $db_usr_id) {
-                if (!$this->row_user_is_owner()) {
-                    log_warning('object user id ' . $obj_usr_id
-                        . ' does not match db row user id ' . $db_usr_id);
-                }
+                // with the class and the id, because the caller that hands the row with its owner is otherwise unknown
+                log_warning_on_msg('object user id ' . $obj_usr_id
+                    . ' ' . self::USER_ID_MISMATCH . ' ' . $db_usr_id
+                    . ' of ' . $this::class . ' ' . $this->id(), $msg);
                 if ($obj_usr_id == 0) {
                     $usr = null;
                     global $sys;

@@ -60,9 +60,9 @@ class files
 
     // the text file for fatal errors that must work even if the database is broken
     const string ERROR_LOG = ROOT_PATH . 'error.log';
-    // the json state file of the sys_log insert throttle, next to the error log
-    // because the throttle must work even if the database is broken
-    const string SYS_LOG_THROTTLE = ROOT_PATH . 'sys_log_throttle' . self::JSON;
+    // the json state file of the sys_log insert throttle, a file because the throttle must work even if the database
+    // is broken; in the cache folder, because the web user may write there and nowhere else in the docroot
+    const string SYS_LOG_THROTTLE = paths::CACHE . 'sys_log_throttle' . self::JSON;
     // the start of the name of an archived user log file, followed by the archive time and the first session id
     const string USER_LOG_ARCHIVE = 'user_log' . self::SEP;
 

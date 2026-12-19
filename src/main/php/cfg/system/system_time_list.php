@@ -86,6 +86,11 @@ class system_time_list
     const string STATUS_STEP_START = ' (';
     const string STATUS_STEP_END = ')';
     const string STATUS_ROWS_OF = ' of ';
+    // the progress line of the test log names the first parameters of the sql e.g. 'db_read of sql word_by_id with 12'
+    // and of a longer parameter e.g. a hash only its length, because the test log is pasted into committed files
+    const string SQL_PAR_START = ' with ';
+    const int SQL_PAR_MAX_LEN = 30;
+    const string SQL_PAR_CHARS = ' chars';
 
     /*
      * object vars
@@ -108,6 +113,8 @@ class system_time_list
     public string $data_step = '';
     public string $phrase_name = '';
     public string $sql_name = '';
+    // the parameters of the sql that runs, which only the progress line of the test log names (sql_step)
+    private array $sql_par = [];
     // the data of the read that runs e.g. '"PV capacity" ... and 306 more' (start_read)
     private string $read_of = '';
     // the position of a long loop e.g. 1200 of 5000 rows (progress_rows); a total of 0 for no loop
@@ -145,6 +152,37 @@ class system_time_list
         $result = $technical;
         if ($data != '') {
             $result = $data . self::STATUS_STEP_START . $technical . self::STATUS_STEP_END;
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $name the name of the sql that is created or runs e.g. word_by_id
+     * @param array $par the parameters of the sql that runs, empty for a created sql, so that it has not those of the read before
+     * @return void
+     */
+    function set_sql(string $name, array $par = []): void
+    {
+        $this->sql_name = $name;
+        $this->sql_par = $par;
+    }
+
+    /**
+     * @param string $step the category counted now e.g. "db_read"
+     * @return string the step with the sql and its first parameters for the progress line of the test log
+     *                e.g. "db_read of sql word_by_id with 12", which is not shown to a visitor of the page
+     */
+    function sql_step(string $step): string
+    {
+        $result = $step;
+        if ($this->sql_name != '') {
+            $result .= self::STATUS_SQL . $this->sql_name;
+            $short = fn($par) => strlen((string)$par) > self::SQL_PAR_MAX_LEN
+                ? strlen((string)$par) . self::SQL_PAR_CHARS : (string)$par;
+            $pars = array_map($short, array_slice($this->sql_par, 0, self::READ_NAMES));
+            if ($pars != []) {
+                $result .= self::SQL_PAR_START . implode(self::STATUS_SEP, $pars);
+            }
         }
         return $result;
     }
@@ -268,7 +306,7 @@ class system_time_list
      */
     function switch_write(string $sql_name, string $status = ''): void
     {
-        $this->sql_name = $sql_name;
+        $this->set_sql($sql_name);
         if ($status != '') {
             $this->sql_name .= ': ' . $status;
         }

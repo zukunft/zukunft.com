@@ -303,10 +303,10 @@ class formula extends formula_map
         $nbr_pre = $this->numbers($latex_pre);
         $nbr_new = $this->numbers($latex);
         if (count($trm_pre) != count($trm_new) or count($nbr_pre) != count($nbr_new)) {
-            $msg->add_warning_with_vars(msg_id::FORMULA_LATEX_CHANGE_NOT_MAPPED, []);
+            $msg->add_finding_with_vars(msg_id::FORMULA_LATEX_CHANGE_NOT_MAPPED, []);
         } elseif (count($trm_pre) != count($this->expression_names($result))
             or count($nbr_pre) != count($this->numbers($result))) {
-            $msg->add_warning_with_vars(msg_id::FORMULA_LATEX_DIFFERS_FROM_EXPRESSION, []);
+            $msg->add_finding_with_vars(msg_id::FORMULA_LATEX_DIFFERS_FROM_EXPRESSION, []);
         } else {
             $result = $this->apply_latex_diff($result, $trm_pre, $trm_new, $nbr_pre, $nbr_new);
             $this->usr_text = $result;

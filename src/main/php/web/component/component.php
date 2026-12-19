@@ -334,7 +334,7 @@ class component extends sandbox_code_id
             if ($changed) {
                 $usr = $msg->usr;
                 if ($usr == null or !$usr->can_set_code_id()) {
-                    $msg->add_warning_with_vars(msg_id::CODE_ID_CHANGE_NOT_ALLOWED, [
+                    $msg->add_finding_with_vars(msg_id::CODE_ID_CHANGE_NOT_ALLOWED, [
                         msg_id::VAR_CLASS_NAME => library::class_to_name_translated($this::class)
                     ]);
                     $result = false;

@@ -38,8 +38,7 @@ PREPARE value_list_by_phr_lst_all_p2 FROM
                0 AS change_user_id,
                0 AS share_type_id
           FROM values_standard
-         WHERE ( REGEXP_LIKE(group_id, ?, 'c')
-            OR   REGEXP_LIKE(group_id, ?, 'c') )
+         WHERE ( REGEXP_LIKE(group_id, ?, 'c') )
 
   UNION SELECT s.group_id,
                u.group_id AS user_group_id,
@@ -58,8 +57,7 @@ PREPARE value_list_by_phr_lst_all_p2 FROM
           FROM `values` s
      LEFT JOIN user_values u ON s.group_id = u.group_id
                             AND u.user_id = ?
-         WHERE ( REGEXP_LIKE(s.group_id, ?, 'c')
-            OR   REGEXP_LIKE(s.group_id, ?, 'c') )
+         WHERE ( REGEXP_LIKE(s.group_id, ?, 'c') )
 
   UNION SELECT NULL AS group_id,
                NULL AS user_group_id,
@@ -107,8 +105,7 @@ PREPARE value_list_by_phr_lst_all_p2 FROM
           FROM values_big s
      LEFT JOIN user_values_big u ON s.group_id = u.group_id
                                 AND u.user_id = ?
-         WHERE ( REGEXP_LIKE(s.group_id, ?, 'c')
-            OR   REGEXP_LIKE(s.group_id, ?, 'c') )
+         WHERE ( REGEXP_LIKE(s.group_id, ?, 'c') )
       ORDER BY group_id,
                phrase_id_1,
                phrase_id_2,

@@ -65,6 +65,7 @@ include_once paths::MODEL_PHRASE . 'phr_ids.php';
 //include_once paths::MODEL_VALUE . 'value_time.php';
 //include_once paths::MODEL_VALUE . 'value_geo.php';
 include_once paths::SHARED_ENUM . 'messages.php';
+include_once paths::SHARED . 'group_id_url.php';
 include_once paths::SHARED . 'json_fields.php';
 include_once paths::SHARED . 'library.php';
 include_once paths::SHARED_CONST_FIELDS . 'formula_fields.php';
@@ -99,6 +100,7 @@ use Zukunft\ZukunftCom\main\php\cfg\value\value_list;
 use Zukunft\ZukunftCom\main\php\cfg\value\value_text;
 use Zukunft\ZukunftCom\main\php\cfg\value\value_time;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\group_id_url;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\formula_fields;
@@ -254,7 +256,7 @@ class sandbox_value_list extends sandbox_list
         $this->has_next_page = ($paged and $is_full);
         // the rows after the limit are only missing if nobody loads the next page
         if ($is_full and !$paged) {
-            $msg->add_warning_with_vars(msg_id::LIST_ROW_LIMIT_REACHED, [
+            $msg->add_finding_with_vars(msg_id::LIST_ROW_LIMIT_REACHED, [
                 msg_id::VAR_CLASS_NAME => library::class_to_name_translated($class),
                 msg_id::VAR_COUNTER => $limit
             ]);
@@ -324,8 +326,14 @@ class sandbox_value_list extends sandbox_list
             $sc->add_where_par(phrase::FLD_ID, $phr->id(), $spt, '', $par_name);
         }
 
-        // add the phrase group parameter
-        foreach ($phr_lst->lst() as $phr) {
+        // add the phrase group parameter: a value of any phrase by one pattern of all keys, because the database
+        // matches each pattern with each row e.g. 538 patterns took 9.7 s and one 0.1 s on 6400 rows
+        $grp_id = new group_id();
+        $keys = array_map(fn($phr) => $grp_id->int2alpha_num($phr->id()), $phr_lst->lst());
+        if ($or and $keys != []) {
+            $keys = [implode(group_id_url::KEY_OR, $keys)];
+        }
+        foreach ($keys as $key) {
             $pos_grp_lst[] = $par_pos;
             $par_pos++;
             $par_name = $sc->par_name($par_pos);
@@ -333,8 +341,7 @@ class sandbox_value_list extends sandbox_list
             if ($or) {
                 $spt = sql_par_type::LIKE_KEY_OR;
             }
-            $grp_id = new group_id();
-            $sc->add_where_par(group_fields::FLD_ID, $grp_id->int2alpha_num($phr->id()), $spt, '', $par_name);
+            $sc->add_where_par(group_fields::FLD_ID, $key, $spt, '', $par_name);
         }
 
         // add the user parameter
@@ -567,7 +574,8 @@ class sandbox_value_list extends sandbox_list
         }
 
         $tbl_ext = $this->table_extension($tbl_types);
-        $qp = new sql_par($list_class, new sql_type_list($tbl_types), $tbl_ext);
+        // the table types name the table before "_by_" e.g. value_list_big_by_phr, so the extension is not added again
+        $qp = new sql_par($list_class, new sql_type_list($tbl_types));
         $qp->name .= $query_name;
 
         $sc->set_class($class, new sql_type_list(), $tbl_ext);

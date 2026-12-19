@@ -401,7 +401,7 @@ class sandbox_value extends sandbox
                 $named = $found->cached_phrase($phr);
                 // like the load of a single object, e.g. for a phrase that has been deleted since the url was created
                 if ($named->name() == '') {
-                    $msg->add_warning_with_vars(msg_id::OBJECT_NOT_FOUND, [
+                    $msg->add_finding_with_vars(msg_id::OBJECT_NOT_FOUND, [
                         msg_id::VAR_CLASS_NAME => library::class_to_name_translated(phrase::class),
                         msg_id::VAR_ID => $phr->id(),
                     ]);

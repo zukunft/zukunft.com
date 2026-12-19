@@ -1084,8 +1084,7 @@
         \-- view - take the database term of each term that this view is assigned to only by its name e.g. a term of ano
                 ther
     \-- save_term_links
-        \-- view - take the database term of each term that this view is assigned to only by its name e.g. a term of ano
-                ther
+        \-- view - save the terms that the import assigns to this view e.g. "Pi" to "Mathematical constant",
     \-- load_sql_user_changes
         \-- view - create an SQL statement to retrieve the user changes of the current view
 \-- message
@@ -1864,9 +1863,12 @@
             og_text/text_log_functions.php
     \-- log_debug - section for function log_debug is expected to be log in /log_text/text_log_functions.php
     \-- log_info - section for function log_info is expected to be log in /log_text/text_log_functions.php
+    \-- log_finding - section for function log_finding is expected to be log in /log_text/text_log_functions.php
     \-- log_warning - section for function log_warning is expected to be log in /log_text/text_log_functions.php
     \-- log_err - section for function log_err is expected to be log in /log_text/text_log_functions.php
     \-- log_err_on_msg - section for function log_err_on_msg is expected to be log in /log_text/text_log_functions.php
+    \-- log_warning_on_msg - section for function log_warning_on_msg is expected to be log in /log_text/text_log_functio
+            ns.php
     \-- log_keep_error - section for function log_keep_error is expected to be log in /log_text/text_log_functions.php
     \-- log_echo_errors - section for function log_echo_errors is expected to be log in /log_text/text_log_functions.php
     \-- internal_error_line - section for function internal_error_line missing in /log_text/text_log_functions.php
@@ -1897,10 +1899,15 @@
     \-- sys_log_insert_allowed - section for function sys_log_insert_allowed missing in /log_text/text_log_functions.php
     \-- sys_log_throttle_reset - section for function sys_log_throttle_reset missing in /log_text/text_log_functions.php
     \-- log_text_note - section for function log_text_note is expected to be log in /log_text/text_log_functions.php
+    \-- log_text_note_per_window - section for function log_text_note_per_window is expected to be log in /log_text/text
+            _log_functions.php
+    \-- log_text_last_note_time - section for function log_text_last_note_time is expected to be log in /log_text/text_l
+            og_functions.php
     \-- log_setup_note - section for function log_setup_note is expected to be log in /log_text/text_log_functions.php
     \-- log_msg - section for function log_msg is expected to be log in /log_text/text_log_functions.php
     \-- log_msg_repeated - section for function log_msg_repeated is expected to be log in /log_text/text_log_functions.p
             hp
+    \-- log_msg_key - section for function log_msg_key is expected to be log in /log_text/text_log_functions.php
     \-- log_caller_trace - section for function log_caller_trace is expected to be log in /log_text/text_log_functions.p
             hp
 \-- sql_type_list
@@ -2507,8 +2514,6 @@
             ect_seq_id_user.php
     \-- clone_reset - section for function clone_reset not yet defined that it should be construct and map in /helper/db
             _object_seq_id_user.php
-    \-- row_user_is_owner - section for function row_user_is_owner not yet defined that it should be construct and map i
-            n /helper/db_object_seq_id_user.php
     \-- row_mapper - section for function row_mapper not yet defined that it should be construct and map in /helper/db_o
             bject_seq_id_user.php
     \-- delta - section for function delta is expected to be del in /helper/db_object_seq_id_user.php
@@ -2846,6 +2851,8 @@
     \-- db_values - section for function db_values not yet defined that it should be sql write fields in /log/change_lin
             k.php
 \-- change_log
+    \-- row_mapper - section for function row_mapper not yet defined that it should be construct and map in /log/change_
+            log.php
     \-- action - section for function action not yet defined that it should be set and get in /log/change_log.php
     \-- table - section for function table not yet defined that it should be set and get in /log/change_log.php
     \-- field - section for function field not yet defined that it should be set and get in /log/change_log.php
@@ -3368,8 +3375,6 @@
     \-- order error - order of section load has difference at load_sql_by_ids should be before load
 \-- sandbox
     \-- is_translation - section for function is_translation is expected to be info in /sandbox/sandbox.php
-    \-- row_user_is_owner - section for function row_user_is_owner not yet defined that it should be construct and map i
-            n /sandbox/sandbox.php
     \-- row_mapper_usr - section for function row_mapper_usr not yet defined that it should be construct and map in /san
             dbox/sandbox.php
     \-- row_mapper_std - section for function row_mapper_std not yet defined that it should be construct and map in /san
@@ -4292,6 +4297,9 @@
 \-- system_time_list
     \-- status_step - section for function status_step not yet defined that it should be interface in /system/system_tim
             e_list.php
+    \-- set_sql - section for function set_sql is expected to be set and get in /system/system_time_list.php
+    \-- sql_step - section for function sql_step not yet defined that it should be interface in /system/system_time_list
+            .php
     \-- start_read - section for function start_read not yet defined that it should be interface in /system/system_time_
             list.php
     \-- end_read - section for function end_read not yet defined that it should be interface in /system/system_time_list
@@ -4994,13 +5002,17 @@
         \--  - for internal functions debugging
     \-- log_info
         \--  - log an info message to the text log and the log table depending on the log settings
+    \-- log_finding
+        \--  - a finding that only the user can act on e.g. a slow page, which is below the log level and so not written
     \-- log_warning
-        \--  - log an info message to the text log and the log table depending on the log settings
+        \--  - a finding that only the user can act on e.g. a slow page, which is below the log level and so not written
     \-- log_err
-        \--  - log an info message to the text log and the log table depending on the log settings
+        \--  - a finding that only the user can act on e.g. a slow page, which is below the log level and so not written
     \-- log_err_on_msg
         \--  - log an internal error that the caller reports on its message,
                  or keep it in the message if a test expects it
+    \-- log_warning_on_msg
+        \--  - log a warning that the caller reports on its message, or keep it in the message if a test expects it
     \-- log_keep_error
         \--  - count an internal or fatal error and keep it for the summary of a test run and for the api answer,
                  because the
@@ -5046,7 +5058,7 @@
         \--  - @return string the line below a critical error that tells the user that the admin is informed,
     \-- sys_log_level_written
         \--  - true if a message of the given level is written to the system log,
-                 which is above a warning (text_log::LOG_LEVEL);
+                 which is from a warning on (text_log::LOG_LEVEL),
     \-- sys_log_insert_allowed
         \--  - cross-request throttle for the sys_log inserts: allow at most text_log::INSERT_LIMIT inserts
     \-- sys_log_throttle_reset
@@ -5055,6 +5067,12 @@
     \-- log_text_note
         \--  - add a line for the admin to the text error log,
                  for a problem that cannot go to the sys_log e.g. of its throttle;
+    \-- log_text_note_per_window
+        \--  - add a note to the text error log once per time window of the sys_log throttle,
+                 for a problem that has no state of
+    \-- log_text_last_note_time
+        \--  - the time of the last line of the text error log if it is the given note,
+                 read from the end of the file only,
     \-- log_setup_note
         \--  - keep a log entry of the database setup in the text error log,
                  because the sys_log can take it only after the
@@ -5062,6 +5080,8 @@
         \--  - write a log message to the database and return the message that should be shown to the user,
     \-- log_msg_repeated
         \--  - remember the message of a user, so that log_msg tries to write it only once per request
+    \-- log_msg_key
+        \--  - the key of a message of a user in the list of the messages written in this request
     \-- log_caller_trace
         \--  - the trace without the calls within the log functions,
                  so that its first frame is the code that has written
@@ -5699,6 +5719,8 @@
         \-- db_object_key - dummy map function to be overwritten by the child object
         \-- db_object_no_id - dummy map function to be overwritten by the child object
         \-- change - map the database fields to one change log entry to this log object
+        \-- change_log - the user of a change row is its author, which the child mapper sets,
+                 never the viewer that the parent checks
         \-- change_value - map the database fields to one change log entry to this log object
         \-- ip_range - map the database fields to this ip range object
         \-- system_time - map one row of the system times table to this execution time row
@@ -6785,6 +6807,10 @@
         \-- job_db_cleanup implements job_exe - remove the completed jobs whose end time is older than the retention per
                 iod
     \-- status_step
+        \-- system_time_list - @param string $step the category counted now e.g. "db_read"
+    \-- set_sql
+        \-- system_time_list - @param string $name the name of the sql that is created or runs e.g. word_by_id
+    \-- sql_step
         \-- system_time_list - @param string $step the category counted now e.g. "db_read"
     \-- start_read
         \-- system_time_list - name the data of a read in the status line until end_read,
@@ -8333,6 +8359,8 @@
             ase.php
     \-- ref - section for function ref not yet defined that it should be wrapper for the basic html elements used in /ht
             ml/html_base.php
+    \-- blocked_link_text - section for function blocked_link_text not yet defined that it should be wrapper for the bas
+            ic html elements used in /html/html_base.php
     \-- ref_view - section for function ref_view not yet defined that it should be wrapper for the basic html elements u
             sed in /html/html_base.php
     \-- img - section for function img not yet defined that it should be wrapper for the basic html elements used in /ht
@@ -9739,6 +9767,8 @@
     \-- order error - order of section construct and map has difference at url_mapper should be before __construct
 \-- view_exe
     \-- show - section for function show not yet defined that it should be execute in /view/view_exe.php
+    \-- build_step_of_type - section for function build_step_of_type not yet defined that it should be execute in /view/
+            view_exe.php
     \-- add_page_cache - section for function add_page_cache not yet defined that it should be execute in /view/view_exe
             .php
     \-- dsp_hist - section for function dsp_hist not yet defined that it should be to review in /view/view_exe.php
@@ -12020,6 +12050,8 @@
                  because the refresh icon of a wikidata
     \-- show
         \-- view_exe - create the html code to view a sandbox object
+    \-- build_step_of_type
+        \-- view_exe - public only so that the unit tests can check it (see base_ui_tests)
     \-- add_page_cache
         \-- view_exe - fill the request cache with the data that the components of this view show, before the
 \-- view
@@ -12186,6 +12218,8 @@
 \-- wrapper for the basic html elements used
     \-- ref
         \-- html_base - create the html code for a link
+    \-- blocked_link_text
+        \-- html_base - @param string $url the target url of a link with a scheme that is not allowed e.g. javascript:
     \-- ref_view
         \-- html_base - create the html code to show an object
     \-- img

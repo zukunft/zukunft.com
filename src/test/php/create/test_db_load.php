@@ -879,15 +879,17 @@ class test_db_load
     }
 
     /**
-     * add a phrase group to the database
+     * create the phrase group of the given phrases with the given name, which is not saved (see add_group)
      * @param array $array_of_phrase_str the phrase names
      * @param string $name the name that should be shown to the user
-     * @return group the phrase group object including the database is
+     * @return group the phrase group object with the id of its phrases
      */
     function add_phrase_group(array $array_of_phrase_str, string $name, user_message $msg): group
     {
         $grp = new group($this->env->usr1);
-        $grp->get_by_phrase_list($this->load_phrase_list($array_of_phrase_str), $msg, $name);
+        // without save, because get_by_phrase_list cannot yet save a group name (see its TODO), and the tests use
+        // only the id of the phrases and the name of the object; the named group in the database is add_group
+        $grp->get_by_phrase_list($this->load_phrase_list($array_of_phrase_str), $msg, $name, '', false);
         return $grp;
     }
 

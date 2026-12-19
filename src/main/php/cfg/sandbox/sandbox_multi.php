@@ -1581,7 +1581,7 @@ class sandbox_multi extends db_object_multi_user
                         // for a new object fall back to the highest level a normal user may set
                         $this->set_protection_id($sys->typ_lst->ptc_typ->id(protect_type_shared::USER));
                     }
-                    $msg->add_warning_with_vars(msg_id::PROTECTION_RAISE_DENIED, [
+                    $msg->add_finding_with_vars(msg_id::PROTECTION_RAISE_DENIED, [
                         msg_id::VAR_NAME => $this->name(),
                         msg_id::VAR_PROTECT => $this->protection_type_name(),
                         msg_id::VAR_PROTECT_CHK => $requested_name
@@ -1590,7 +1590,7 @@ class sandbox_multi extends db_object_multi_user
 
                 // only an admin or system user may reduce the protection level
                 if ($db_protect_id != null and $this->protection_id < $db_protect_id) {
-                    $msg->add_warning_with_vars(msg_id::PROTECTION_REDUCE_DENIED, [
+                    $msg->add_finding_with_vars(msg_id::PROTECTION_REDUCE_DENIED, [
                         msg_id::VAR_NAME => $this->name(),
                         msg_id::VAR_PROTECT => $db_obj->protection_type_name(),
                         msg_id::VAR_PROTECT_CHK => $this->protection_type_name()

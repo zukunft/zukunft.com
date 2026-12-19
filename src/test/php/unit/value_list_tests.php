@@ -40,12 +40,15 @@ include_once html_paths::VALUE . 'value_list.php';
 include_once paths::MODEL_VALUE . 'value_list.php';
 include_once paths::SHARED . 'group_id_url.php';
 
+use Zukunft\ZukunftCom\main\php\cfg\db\sql;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
 use Zukunft\ZukunftCom\main\php\cfg\group\group_id;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
+use Zukunft\ZukunftCom\main\php\cfg\value\value;
 use Zukunft\ZukunftCom\main\php\cfg\value\value_list;
 use Zukunft\ZukunftCom\main\php\web\value\value_list as value_list_ui;
 use Zukunft\ZukunftCom\main\php\shared\const\groups;
@@ -66,6 +69,11 @@ use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
 class value_list_tests
 {
+    // the names of the selects of one table of the union of a value list by phrases
+    const string TV_SQL_BIG_BY_PHR = 'value_list_big_by_phr';
+    const string TV_SQL_BY_PHR = 'value_list_by_phr';
+    // the value tables that are selected by a pattern of the group id: values_standard, values and values_big
+    const int TV_GROUP_TABLES = 3;
 
     public test_cleanup $test;
     public value_list $lst;
@@ -274,6 +282,26 @@ class value_list_tests
         $test_name = 'load values related to any phrase of a longer word and triple list '
             . 'e.g. all phrase related to the math number pi';
         $t->assert_sql_by_phr_lst($test_name, $val_lst, $t_phr->phrase_list(), true);
+        // the status line of a slow read names the select of one table of the union
+        $test_name = 'the select of the big table of a value list by phrases names its table once';
+        $qp = $val_lst->load_sql_by_phr_lst_single($sc, value::class, false, [sql_type::BIG], [1], [2], 3);
+        $t->assert($test_name, $qp->name, self::TV_SQL_BIG_BY_PHR);
+        // negative: the table of the default values has no extension
+        $test_name = '... and the select of the default table names no table';
+        $qp = $val_lst->load_sql_by_phr_lst_single($sc, value::class, false, [sql_type::MOST], [1], [2], 3);
+        $t->assert($test_name, $qp->name, self::TV_SQL_BY_PHR);
+        // e.g. the 538 phrases of the NPP page took 9.7 s with one pattern per phrase and 0.1 s with one per table
+        $test_name = 'the values of any phrase of a list are selected by one pattern per group table';
+        $any_phr_lst = $t_phr->phrase_list();
+        // the postgres pattern match, because e.g. the sql by ids above has left the creator in the MySQL dialect
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $val_lst->load_sql_by_phr_lst($sc, $any_phr_lst, false, true);
+        $key_match = 'group_id ' . sql::REGEXP_PG;
+        $t->assert($test_name, substr_count($qp->sql, $key_match), self::TV_GROUP_TABLES);
+        // negative: a value of all phrases needs the pattern of each phrase
+        $test_name = '... but the values of all phrases by one pattern per phrase';
+        $qp = $val_lst->load_sql_by_phr_lst($sc, $any_phr_lst);
+        $t->assert($test_name, substr_count($qp->sql, $key_match), self::TV_GROUP_TABLES * $any_phr_lst->count());
 
 
         $t->subheader($ts . 'im- and export');

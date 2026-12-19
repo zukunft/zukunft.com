@@ -62,7 +62,6 @@ use Zukunft\ZukunftCom\main\php\cfg\language\translation_list;
 use Zukunft\ZukunftCom\main\php\cfg\log\change;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox;
 use Zukunft\ZukunftCom\main\php\cfg\system\sys_log;
-use Zukunft\ZukunftCom\main\php\cfg\system\sys_log_db;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
@@ -71,7 +70,6 @@ use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
-use Zukunft\ZukunftCom\main\php\shared\enum\sys_log_statuum;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use Zukunft\ZukunftCom\test\php\const\word_names;
@@ -174,35 +172,35 @@ class language_write_tests
         $txt_de = $this->missing_text($wrd, languages::TRANSLATE_ID);
         $txt_en = $this->missing_text($wrd, languages::DEFAULT_ID);
         // the open warning of an earlier test run would be found instead of the new one
-        $this->close_log($txt_de, $msg_adm);
+        $t->close_log($txt_de, $msg_adm);
 
         $test_name = 'the German load of a word without translation writes a warning to the system log';
         $wrd_de = new word($t->usr1);
         $wrd_de->load_by_id($wrd->id(), $msg_de);
-        $t->assert($test_name, $this->open_log_count($txt_de, $msg), 1, $t::TIMEOUT_LIMIT_DB);
+        $t->assert($test_name, $this->open_log_count($t, $txt_de, $msg), 1, $t::TIMEOUT_LIMIT_DB);
 
         // the gap is in the data, so the warning does not keep the user of the request, e.g. the guest user of an ip
         // of a page in German, which could not be removed anymore
         $test_name = '... with the system user and not with the user of the request';
-        $t->assert($test_name, $this->open_log_user_ids($txt_de, $msg), [users::SYSTEM_ID], $t::TIMEOUT_LIMIT_DB);
+        $t->assert($test_name, $this->open_log_user_ids($t, $txt_de, $msg), [users::SYSTEM_ID], $t::TIMEOUT_LIMIT_DB);
 
         // negative: the next request finds the open warning, which the memory of this request would hide
         $test_name = '... but not a second one on the next load';
         $this->forget_logged($txt_de, $msg_de);
         $wrd_de = new word($t->usr1);
         $wrd_de->load_by_id($wrd->id(), $msg_de);
-        $t->assert($test_name, $this->open_log_count($txt_de, $msg), 1, $t::TIMEOUT_LIMIT_DB);
+        $t->assert($test_name, $this->open_log_count($t, $txt_de, $msg), 1, $t::TIMEOUT_LIMIT_DB);
 
         // negative: a name in the default language is no missing translation
         $test_name = 'the load in the default language writes no warning';
         $wrd_en = new word($t->usr1);
         $wrd_en->load_by_id($wrd->id(), $msg);
-        $t->assert($test_name, $this->open_log_count($txt_en, $msg), 0, $t::TIMEOUT_LIMIT_DB);
+        $t->assert($test_name, $this->open_log_count($t, $txt_en, $msg), 0, $t::TIMEOUT_LIMIT_DB);
 
         // the warning is not left open for the admin, because the test word is removed again
         $test_name = 'the warning of the test is closed again';
-        $this->close_log($txt_de, $msg_adm);
-        $t->assert($test_name, $this->open_log_count($txt_de, $msg), 0, $t::TIMEOUT_LIMIT_DB, $msg_adm->text());
+        $t->close_log($txt_de, $msg_adm);
+        $t->assert($test_name, $this->open_log_count($t, $txt_de, $msg), 0, $t::TIMEOUT_LIMIT_DB, $msg_adm->text());
         $msg_adm->reset();
         $msg->reset();
     }
@@ -337,41 +335,26 @@ class language_write_tests
     }
 
     /**
+     * @param test_cleanup $t the test environment that reads the open warnings
      * @param string $txt the text of the warning
      * @param user_message $msg to collect the problems of the load
      * @return int the number of the warnings with this text that are not yet resolved
      */
-    private function open_log_count(string $txt, user_message $msg): int
+    private function open_log_count(test_cleanup $t, string $txt, user_message $msg): int
     {
-        return count($this->open_log_ids($txt, $msg));
+        return count($t->open_log_ids($txt, $msg));
     }
 
     /**
-     * @param string $txt the text of the warning
-     * @param user_message $msg to collect the problems of the load
-     * @return array the ids of the warnings with this text that are not yet resolved
-     */
-    private function open_log_ids(string $txt, user_message $msg): array
-    {
-        global $db_con;
-        $qp = new translation(languages::TRANSLATE_ID)->load_sql_open_log($db_con->sql_creator(), $txt);
-        $db_rows = $db_con->get($qp, $msg, 'missing translation test');
-        // a failed read is reported on $msg and gives no warning
-        if (!is_array($db_rows)) {
-            $db_rows = [];
-        }
-        return array_column($db_rows, sys_log_db::FLD_ID);
-    }
-
-    /**
+     * @param test_cleanup $t the test environment that reads the open warnings
      * @param string $txt the text of the warning
      * @param user_message $msg to collect the problems of the load
      * @return array the user of each open warning with the text, 0 for a warning without user
      */
-    private function open_log_user_ids(string $txt, user_message $msg): array
+    private function open_log_user_ids(test_cleanup $t, string $txt, user_message $msg): array
     {
         $usr_ids = [];
-        foreach ($this->open_log_ids($txt, $msg) as $log_id) {
+        foreach ($t->open_log_ids($txt, $msg) as $log_id) {
             $log = new sys_log();
             $log->load_by_id((int)$log_id, $msg);
             $usr = $log->get_user();
@@ -385,24 +368,6 @@ class language_write_tests
     }
 
     /**
-     * close the open warnings of the test like an admin on the page of the system log, because a row of the
-     * system log is never deleted, but closed with a change log entry that shows who has closed it
-     * @param string $txt the text of the warning
-     * @param user_message $msg with the admin who closes the warnings and to collect the problems of the close
-     */
-    private function close_log(string $txt, user_message $msg): void
-    {
-        global $sys;
-        foreach ($this->open_log_ids($txt, $msg) as $log_id) {
-            // loaded first, because the save writes every field that differs from the database row
-            $log = new sys_log();
-            $log->load_by_id((int)$log_id, $msg);
-            $log->status_id = $sys->typ_lst->sys_log_sta->id(sys_log_statuum::CLOSED);
-            $log->save($msg);
-        }
-    }
-
-    /**
      * the memory of the written messages is per request, so a test of the next request removes the warning there
      * @param string $txt the text of the warning
      * @param user_message $msg with the user of the warning
@@ -410,8 +375,7 @@ class language_write_tests
     private function forget_logged(string $txt, user_message $msg): void
     {
         global $sys;
-        // the same key as log_msg uses
-        $key = $msg->usr->id() . substr($txt, 0, 200);
+        $key = \log_msg_key($txt, $msg->usr->id());
         $sys->log_msg_lst = array_values(array_diff($sys->log_msg_lst, [$key]));
     }
 

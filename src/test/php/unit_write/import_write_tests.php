@@ -500,9 +500,9 @@ class import_write_tests
             $msg->reset();
             // the age of an answer built from the config is the age of the config values
             $test_name = '... and a load from the cache has the age of the cached config';
-            $cfg_cached = new config_numbers($t->usr1);
-            $cfg_cached->load_cfg($msg, null, $t->usr1);
-            $snap = $cfg_cached->snap_time?->format(DATE_ATOM);
+            $cfg = new config_numbers($t->usr1);
+            $cfg->load_cfg($msg, null, $t->usr1);
+            $snap = $cfg->snap_time?->format(DATE_ATOM);
             $cac_time = $cac->last_update?->format(DATE_ATOM);
             $t->assert($test_name, $snap, $cac_time);
             $msg->reset();
