@@ -217,6 +217,15 @@ class import_write_tests
         $t->assert_greater_zero($test_name, $trp->id(), test_base::TIMEOUT_LIMIT_DB);
         $org_id = $trp->id();
 
+        // negative: the same file again finds the triple by its name and link, so nothing is renamed
+        $test_name = 'the same import again keeps the triple';
+        $imp_msg = new user_message($t->usr1);
+        $imf->json_file(test_files::IMPORT_TRIPLE_LINK_RENAME_1 . test_files::JSON, $t->usr1, $imp_msg, false);
+        $t->assert_true($test_name . ' ' . $imp_msg->all_message_text(), $imp_msg->is_ok());
+        $trp = new triple($t->usr1);
+        $trp->load_by_name(triple_names::SYSTEM_TEST_ADD, $msg);
+        $t->assert($test_name, $trp->id(), $org_id, test_base::TIMEOUT_LIMIT_DB);
+
         // a second import that declares the same link with a different name selects and renames the
         // original triple instead of creating a duplicate link (see triple::get_similar)
         $test_name = 'a second import with the same link but a different name renames the original';

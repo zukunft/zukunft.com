@@ -130,13 +130,15 @@ class test_timing
         $start = 0.0;
         $last = 0.0;
         foreach ($this->log_lines($log) as [$sec, $txt, $in_error]) {
-            $last = $sec;
+            // the first line of a test group can be earlier than the last line of the group before (test_processes)
+            $last = max($last, $sec);
             if (!$in_error and $this->is_header($txt)) {
                 if ($name !== null) {
-                    $result[] = [$name, round($sec - $start, self::SUM_DECIMALS), $start];
+                    $result[] = [$name, round($last - $start, self::SUM_DECIMALS), $start];
                 }
                 $name = $txt;
                 $start = $sec;
+                $last = $sec;
             }
         }
         if ($name !== null) {

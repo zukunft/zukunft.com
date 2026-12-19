@@ -125,10 +125,25 @@ class triple_list extends sandbox_list_named
     public ?verb $vrb = null;     // show the graph elements related to this verb
     public foaf_direction $direction = foaf_direction::DOWN;  // either up, down or both
 
+    // the triples of this list by their link key for get_link_conflict
+    private array $link_lst = [];
+    // the number of triples of this list that are already in $link_lst
+    private int $link_count = 0;
+
 
     /*
      * construct and map
      */
+
+    /**
+     * reset also the link index, e.g. if a triple is removed from this list
+     */
+    protected function set_hash_dirty(): void
+    {
+        parent::set_hash_dirty();
+        $this->link_lst = [];
+        $this->link_count = 0;
+    }
 
     /**
      * fill the triple list based on a database records
@@ -901,14 +916,18 @@ class triple_list extends sandbox_list_named
      */
     function get_link_conflict(triple $trp): ?triple
     {
+        // only the triples added since the last call, because all keys at each call make a long import slow
+        foreach (array_slice($this->lst(), $this->link_count) as $chk) {
+            $this->link_lst[$chk->link_key()][] = $chk;
+        }
+        $this->link_count = $this->count();
+
         $result = null;
         $key = $trp->link_key();
         if ($key != '') {
-            foreach ($this->lst() as $chk) {
-                if ($result == null) {
-                    if ($chk->link_key() == $key and $chk->name() != $trp->name()) {
-                        $result = $chk;
-                    }
+            foreach ($this->link_lst[$key] ?? [] as $chk) {
+                if ($result == null and $chk->name() != $trp->name()) {
+                    $result = $chk;
                 }
             }
         }
@@ -925,13 +944,15 @@ class triple_list extends sandbox_list_named
      * @param triple_list $db_lst filled with the found database triples, because a triple with an id is not loaded again, but the other fields of the import e.g. the description must still be updated
      * @param import|null $imp the import to show the throttled progress of a long import, null for none
      * @param string $lvl_txt the level of the triple save for the progress e.g. "level 0: ", empty before the levels
+     * @param triple_list|null $nam_lst the database triples with the names of this list, which need no read by the link
      * @return void
      */
     function rename_link_conflicts(
         user_message $msg,
         triple_list  $db_lst,
         ?import      $imp = null,
-        string       $lvl_txt = ''
+        string       $lvl_txt = '',
+        ?triple_list $nam_lst = null
     ): void
     {
         $nbr = 0;
@@ -941,8 +962,16 @@ class triple_list extends sandbox_list_named
             $imp?->step_note($lvl_txt . 'rename the link conflicts, done ' . $nbr
                 . ' with ' . $db_lst->count() . ' found of', triple::class, $this->count());
             if ($trp->id() == 0 and $trp->from_id() != 0 and $trp->to_id() != 0) {
-                $db_trp = new triple($this->get_user());
-                $db_trp->load_by_link_id( $trp->from_id(), $msg, $trp->predicate_id(), $trp->to_id() );
+                $db_trp = $nam_lst?->get_by_name($trp->name(true), $msg, true);
+                // a row with another name or link is searched by the link e.g. to rename it
+                if ($db_trp == null
+                    or $db_trp->name() != $trp->name()
+                    or $db_trp->from_id() != $trp->from_id()
+                    or $db_trp->predicate_id() != $trp->predicate_id()
+                    or $db_trp->to_id() != $trp->to_id()) {
+                    $db_trp = new triple($this->get_user());
+                    $db_trp->load_by_link_id( $trp->from_id(), $msg, $trp->predicate_id(), $trp->to_id() );
+                }
                 if ($db_trp->id() > 0) {
                     if ($db_trp->name() != $trp->name()) {
                         $db_trp->set_name($trp->name());
@@ -994,7 +1023,10 @@ class triple_list extends sandbox_list_named
             $imp->step_note('fill the ids from the cache of', triple::class, $this->count());
             $this->fill_by_name($cache, $msg, true, false);
             $imp->step_note('rename the link conflicts of', triple::class, $this->count());
-            $this->rename_link_conflicts($msg, $db_lst_all, $imp);
+            // one read by name instead of one read by link per triple, e.g. if a file is imported again
+            $nam_lst = new triple_list($this->get_user());
+            $nam_lst->load_by_names($this->missing_ids($msg)->names(true), $msg, true);
+            $this->rename_link_conflicts($msg, $db_lst_all, $imp, '', $nam_lst);
 
             // repeat filling the database id to the triple list
             // and adding missing triples to the database

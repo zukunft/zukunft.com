@@ -338,6 +338,17 @@ class group_tests
         $grp = $t_grp->group_e();
         $t->assert($test_name, $grp->name_given(), '');
         $t->assert($test_name, $grp->name(), triple_names::E);
+        // name_field is the overwrite of the dummy function of sandbox_multi
+        global $sys;
+        $log_keep = $sys->log_msg_lst;
+        $sys->log_msg_lst = [];
+        $name_fld = $grp->name_field();
+        $logged = $sys->log_msg_lst;
+        $sys->log_msg_lst = $log_keep;
+        $test_name = 'the name of a group is saved in the group name field';
+        $t->assert($test_name, $name_fld, group_fields::FLD_NAME);
+        $test_name = '... without a warning of a missing overwrite';
+        $t->assert($test_name, $logged, []);
 
         $t->subheader($ts . 'description');
         $test_name = 'a group with a description has a description';

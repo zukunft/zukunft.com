@@ -193,6 +193,41 @@ class component_ui_tests
         $test_name = 'a component without a type shows no subtitle';
         $cmp_plain = new component($t_cmp->component_add()->api_json());
         $t->assert_text_not_contains($test_name, $sfm->title_named($cmp_plain, $msg), styles::SUBTITLE);
+        $test_name = 'the title of a component page without related phrases is no warning';
+        $msg_ttl = new user_message();
+        $msg_ttl->log_test_only = true;
+        $sfm->title_named(new component_exe(), $msg_ttl);
+        $t->assert($test_name, $msg_ttl->log_test_txt, '');
+        // negative: a user is no sandbox object, so a page title of a user is not expected
+        $test_name = '... but the title of an object that is not expected to have one is';
+        $t->assert_log_err($test_name, fn() => $sfm->title_named(new user_ui(), $msg_ttl), 'category_subtitle', $msg_ttl);
+
+        $t->subheader($ts . 'show name');
+        $msg_ttl->log_test_only = true;
+        $msg_ttl->log_test_txt = '';
+        $name_html = $sfm->show_name($cmp_filled, $msg_ttl, components::SHOW_NAME)
+            . $sfm->show_name_big($cmp_filled, $msg_ttl, components::SHOW_NAME_BIG);
+        $test_name = 'the name components show the name of the object';
+        $t->assert($test_name, $name_html, $cmp_filled->name() . html_base::h3($cmp_filled->name()));
+        $test_name = '... without a warning';
+        $t->assert($test_name, $msg_ttl->log_test_txt, '');
+        $test_name = '... but another component without a defined name is reported';
+        $t->assert_log_err($test_name, fn() => $sfm->show_name($cmp_filled, $msg_ttl, components::FORM_SAVE),
+            components::FORM_SAVE, $msg_ttl);
+
+        $t->subheader($ts . 'cancel button');
+        // a confirm view has no base view, so the button returns to the back target of the url
+        global $sys;
+        $log_keep = $sys->log_msg_lst;
+        $sys->log_msg_lst = [];
+        $back_url = [url_var::BACK . url_var::MASK => views::WORD_ID, url_var::BACK . url_var::ID => word_names::ZH_ID];
+        $cancel_html = $sfm->button_cancel(views::CONFIRM_EDIT_ID, null, $back_url);
+        $logged = $sys->log_msg_lst;
+        $sys->log_msg_lst = $log_keep;
+        $test_name = 'the cancel button of a confirm view returns to the back target';
+        $t->assert_text_contains($test_name, $cancel_html, url_var::MASK . url_var::EQ . views::WORD_ID);
+        $test_name = '... without a warning of the missing base view';
+        $t->assert($test_name, $logged, []);
 
         $t->subheader($ts . 'show fields');
         global $ui_sys;
