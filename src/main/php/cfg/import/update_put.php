@@ -426,7 +426,7 @@ class update_put
             $action = self::UNCHANGED;
             // an object without id e.g. a column word is sent only to make sure that it exists, so finding it is no warning
             if (array_key_exists(json_fields::ID, $obj_json)) {
-                $msg->add_warning_with_vars(msg_id::UPDATE_PUT_UNCHANGED, [
+                $msg->add_finding_with_vars(msg_id::UPDATE_PUT_UNCHANGED, [
                     msg_id::VAR_CLASS_NAME => $lib->class_to_name($class),
                     msg_id::VAR_ID => (string)$dbo->id()
                 ]);
@@ -540,7 +540,7 @@ class update_put
             $removed = ($chk->load_by_id($id, $msg) == 0 or $chk->is_excluded() === true);
             $result[json_fields::ACTION] = $removed ? self::REMOVED : self::UNCHANGED;
             if (!$removed) {
-                $msg->add_warning_with_vars(msg_id::UPDATE_PUT_UNCHANGED, [
+                $msg->add_finding_with_vars(msg_id::UPDATE_PUT_UNCHANGED, [
                     msg_id::VAR_CLASS_NAME => $cls_name,
                     msg_id::VAR_ID => (string)$id
                 ]);

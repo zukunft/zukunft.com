@@ -276,7 +276,7 @@ class sandbox_typed extends sandbox_named
             if ($typ_lst->has_code_id($code_id)) {
                 $result = $this->set_type_id($typ_lst->id($code_id), $msg);
             } else {
-                $msg->add_warning_with_vars($msg_id, [
+                $msg->add_finding_with_vars($msg_id, [
                     msg_id::VAR_NAME => $code_id
                 ]);
                 $this->type_id = null;
@@ -311,7 +311,7 @@ class sandbox_typed extends sandbox_named
             if ($typ_lst->has_name($name)) {
                 $result = $this->set_type_id($typ_lst->id_by_name($name), $msg);
             } else {
-                $msg->add_warning_with_vars($msg_id, [
+                $msg->add_finding_with_vars($msg_id, [
                     msg_id::VAR_NAME => $name
                 ]);
                 $this->type_id = null;

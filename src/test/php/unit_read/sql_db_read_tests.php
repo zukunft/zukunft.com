@@ -96,10 +96,10 @@ class sql_db_read_tests
         $sys->times->on_switch = $listener;
         $t->assert($test_name, $cnt_status, $cnt_blocking);
         $test_name = '... and names the read to the listener';
-        $t->assert_true($test_name, in_array(system_time_type::DB_READ, $named));
+        $t->assert_contains($test_name, $named, system_time_type::DB_READ);
         // negative: the creation of the sql takes microseconds and names no step
         $test_name = '... but not the creation of its sql';
-        $t->assert_false($test_name, in_array(system_time_type::SQL_CREATE, $named));
+        $t->assert_contains_not($test_name, $named, system_time_type::SQL_CREATE);
 
     }
 

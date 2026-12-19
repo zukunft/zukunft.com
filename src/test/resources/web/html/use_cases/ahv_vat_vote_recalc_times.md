@@ -2,17 +2,17 @@
 
 How long a page takes until it shows its results again after a changed field, measured in a headless browser with a precise timer (utils/recalc_times.php and recalc_times.js): each of the first number fields and selections of a page gets the next step or option and then its number again, each with an input and a change event like a user who types and leaves the field, and the time of a field is the mean of its edits until the browser has laid out the page with the new results. The parts are measured in a page load of their own with the edits of the slowest field: the steps that the page measures itself, which include the parts that they call, and by their own time the functions of the page scripts, also the inner ones, and the html that the page sets, whose time is the time that the browser needs to build the elements; the profiler makes each call of a function slower, so a function with many short calls looks slower than it is. The times change from run to run, so the test writes the report again by each run and never compares it.
 
-browser: firefox, timer resolution: 0.02 ms
+browser: librewolf, timer resolution: 0.02 ms
 
 ## Page load
 
 | | sample | generated page |
 |---|---:|---:|
 | html size (kB) | 130 | 99 |
-| load until the test script (ms) | 34.40 | 27.04 |
-| test call of the page load (ms) | 52.15 | 43.53 |
-| test call of the edits (ms) | 358.67 | 346.22 |
-| test call of the parts of an edit (ms) | 82.13 | 74.54 |
+| load until the test script (ms) | 43.38 | 40.04 |
+| test call of the page load (ms) | 74.67 | 69.20 |
+| test call of the edits (ms) | 374.69 | 2839.61 |
+| test call of the parts of an edit (ms) | 88.72 | 70.47 |
 | fields measured | 10 | 10 |
 | fields not measured | 26 | 13 |
 
@@ -20,14 +20,14 @@ browser: firefox, timer resolution: 0.02 ms
 
 | field | sample (ms) | generated page (ms) | generated / sample |
 |---|---:|---:|---:|
-| After a no: share replaced from the federal budget | 1.14 | 0.92 | 0.8 |
-| Weight of the unfunded part | 1.19 | 0.85 | 0.7 |
-| After a no: share replaced by payroll contributions | 1.31 | 0.85 | 0.6 |
-| VAT increase of the normal rate | 1.33 | 0.84 | 0.6 |
-| Household wage income subject to AHV contributions | 1.30 | 0.83 | 0.6 |
-| Household spending at the normal VAT rate | 1.70 | 0.82 | 0.5 |
-| Pass-through of the VAT increase to prices | 1.24 | 0.81 | 0.7 |
-| mean | 1.32 | 0.85 | 0.6 |
+| After a no: share replaced from the federal budget | 2.53 | 1.82 | 0.7 |
+| Household wage income subject to AHV contributions | 2.62 | 1.79 | 0.7 |
+| Weight of the unfunded part | 2.45 | 1.68 | 0.7 |
+| Household spending at the normal VAT rate | 2.75 | 1.65 | 0.6 |
+| Pass-through of the VAT increase to prices | 2.50 | 1.65 | 0.7 |
+| VAT increase of the normal rate | 2.62 | 1.64 | 0.6 |
+| After a no: share replaced by payroll contributions | 2.69 | 1.62 | 0.6 |
+| mean | 2.59 | 1.69 | 0.7 |
 
 ## Most time consuming parts of the generated page by an edit of After a no: share replaced from the federal budget
 
@@ -35,7 +35,7 @@ The functions and the html by their own time without the functions that they cal
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| set innerHTML | html | 38.00 | 0.11 |
+| set innerHTML | html | 38.00 | 0.22 |
 
 ## Most time consuming parts of the sample by an edit of Household spending at the normal VAT rate
 
@@ -43,7 +43,7 @@ The functions and the html by their own time without the functions that they cal
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| set innerHTML | html | 63.00 | 0.13 |
+| set innerHTML | html | 63.00 | 0.32 |
 
 ## Measured fields of only one page (6)
 

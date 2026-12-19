@@ -40,6 +40,8 @@ include_once test_paths::CREATE . 'test_const.php';
 include_once paths::MODEL_CONST . 'def.php';
 include_once paths::MODEL_GROUP . 'group.php';
 include_once paths::MODEL_LANGUAGE . 'translation.php';
+include_once paths::MODEL_SYSTEM . 'sys_log.php';
+include_once paths::MODEL_SYSTEM . 'sys_log_db.php';
 include_once paths::MODEL_SYSTEM . 'sys_log_function_list.php';
 include_once paths::MODEL_SYSTEM . 'sys_log_list.php';
 include_once paths::SHARED_ENUM . 'sys_log_statuum.php';
@@ -53,6 +55,8 @@ use Zukunft\ZukunftCom\main\php\cfg\component\component_link;
 use Zukunft\ZukunftCom\main\php\cfg\const\def;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_par;
 use Zukunft\ZukunftCom\main\php\cfg\language\translation;
+use Zukunft\ZukunftCom\main\php\cfg\system\sys_log;
+use Zukunft\ZukunftCom\main\php\cfg\system\sys_log_db;
 use Zukunft\ZukunftCom\main\php\cfg\system\sys_log_function_list;
 use Zukunft\ZukunftCom\main\php\cfg\system\sys_log_list;
 use Zukunft\ZukunftCom\main\php\shared\enum\sys_log_statuum;
@@ -794,6 +798,45 @@ class test_cleanup extends test_api
             }
             $log_lst = $this->open_missing_since($log_id_before, $msg);
             $loop++;
+        }
+    }
+
+    /**
+     * @param string $txt the complete text of the warning
+     * @param user_message $msg to collect the problems of the load
+     * @return array the ids of the warnings with this text that are not yet resolved, none without a database
+     */
+    function open_log_ids(string $txt, user_message $msg): array
+    {
+        global $db_con;
+        $result = [];
+        // e.g. the unit tests without database write no entry to the system log
+        if ($db_con != null and $db_con->connected()) {
+            $qp = new translation(languages::TRANSLATE_ID)->load_sql_open_log($db_con->sql_creator(), $txt);
+            $db_rows = $db_con->get($qp, $msg, 'open warnings of a test');
+            // a failed read is reported on $msg and gives no warning
+            if (is_array($db_rows)) {
+                $result = array_column($db_rows, sys_log_db::FLD_ID);
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * close the open warnings that a test has written on purpose like an admin on the page of the system log,
+     * because a row of the system log is never deleted, but closed with a change log entry that shows who has closed it
+     * @param string $txt the complete text of the warning
+     * @param user_message $msg with the admin who closes the warnings and to collect the problems of the close
+     */
+    function close_log(string $txt, user_message $msg): void
+    {
+        global $sys;
+        foreach ($this->open_log_ids($txt, $msg) as $log_id) {
+            // loaded first, because the save writes every field that differs from the database row
+            $log = new sys_log();
+            $log->load_by_id((int)$log_id, $msg);
+            $log->status_id = $sys->typ_lst->sys_log_sta->id(sys_log_statuum::CLOSED);
+            $log->save($msg);
         }
     }
 

@@ -394,8 +394,10 @@ class a_selected_test extends all_unit_tests
         // and the type list cache of the ui tests keeps the usage and the ref text, which the compare leaves out
         //new lib_tests()->run($this);
         //new math_tests()->run($this);
-        //new system_tests()->run($this);
-        //new config_tests()->run($this);
+        // the error answer of an api without header is its body for the caller (task 9)
+        new system_tests()->run($this);
+        // the delete, user, verb and element speeds and the max levels of config.yaml (task 9)
+        new config_tests()->run($this);
         //new ip_range_tests()->run($this);
         // every translation file has a text for every message e.g. the new it.yaml
         //new coding_rule_tests()->run($this);
@@ -404,9 +406,10 @@ class a_selected_test extends all_unit_tests
         new coding_rule_tests()->html_cut_page_tests($this);
         //new change_link_validation_tests()->run($this);
         //new sql_tests()->run($this);
-        // a warning is written to the sys_log, the reset of the sys_log throttle keeps its file, a throttle file that
-        // cannot be written is noted in the text error log and a text error log that cannot be written in the log of php;
-        // the status line of a slow api call names the last data step and sql
+        // a warning is written to the sys_log, the reset of the sys_log throttle keeps its file, a throttle file
+        // that cannot be written is noted once per time window in the text error log and a text error log that cannot
+        // be written in the log of php; the status line of a slow api call names the last data step and sql;
+        // a message that differs only at its end is not repeated
         new sys_log_tests()->run($this);
         // the write of the static pages of the pinned views and the removal of the outdated ones
         //new pinned_pages_tests()->run($this);
@@ -415,7 +418,8 @@ class a_selected_test extends all_unit_tests
         // the check of one answer of a page and the pages that bin/pod_check.php calls
         //new pod_check_tests()->run($this);
         // the language in changes_norm and changes_big (group translation wave 1)
-        //new change_log_tests()->run($this);
+        // and a change of another author without a warning that the user ids do not match
+        new change_log_tests()->run($this);
         // the row_id of a job as text
         //new job_tests()->run($this);
         //new pod_tests()->run($this);
@@ -423,22 +427,24 @@ class a_selected_test extends all_unit_tests
         //new user_list_tests()->run($this);
         //new base_object_tests()->run($this);
         // the translation code of sandbox moved to sandbox_translation (group translation wave 1)
-        //new sandbox_tests()->run($this);
+        // and a sandbox row of another owner without a warning that the user ids do not match
+        new sandbox_tests()->run($this);
         // the word of a formula is no other object with the translated name of the formula (T2 follow-up)
         //new language_tests()->run($this);
         //new type_tests()->run($this);
         //new db_cache_tests()->run($this);
         //new horizontal_tests()->run($this);
         //new permission_tests()->run($this);
-        // the explanation of the start view by the description of its pinned view
-        //new system_view_ui_tests()->run($this);
+        // the explanation of the start view by the description of its pinned view; the closed warning of a blocked link (task 9)
+        new system_view_ui_tests()->run($this);
         // the sql of a name in a language with IS TRUE before the sub-select of the translations (L4d follow-up 3)
         //new word_tests()->run($this, $ui_unit->dto->typ_lst_cache);
         // each word of an update written once, also without any sql function in the database;
         // the same user as another object is the user of the list (log 2026-12-18_npp_page_loading.md)
         new word_list_tests()->run($this);
         //new verb_tests()->run($this);
-        //new triple_tests()->run($this);
+        // a unit triple without from phrase is loaded with its to phrase
+        new triple_tests()->run($this);
         //new triple_list_tests()->run($this);
         //new phrase_tests()->run($this);
         // the selection by type of a triple that is known by its id, name and type only
@@ -446,7 +452,8 @@ class a_selected_test extends all_unit_tests
         // and the phrases of a list selected by their ids
         //new phrase_list_tests()->run($this);
         // the name and the description of a group in every language (group translation wave 1)
-        //new group_tests()->run($this);
+        // and the standard row of a group with its description
+        new group_tests()->run($this);
         //new group_list_tests()->run($this);
         //new term_tests()->run($this);
         // the terms of a list selected by their ids
@@ -458,7 +465,8 @@ class a_selected_test extends all_unit_tests
         new ref_tests()->run($this);
         //new wikipedia_tests()->run($this);
         // the logged writes of sandbox_multi with the language of a translation (group translation wave 1)
-        //new value_tests()->run($this);
+        // and the source in the changed fields of a value compared with the standard row
+        new value_tests()->run($this);
         //new value_list_tests()->run($this);
         // a result of several figures is one of the user only for a figure of the user
         //new formula_tests()->run($this);
@@ -476,7 +484,8 @@ class a_selected_test extends all_unit_tests
         // a figure of a user value is not standard
         //new figure_tests()->run($this);
         //new figure_list_tests()->run($this);
-        //new view_tests()->run($this);
+        // the file of the import in the warning of a term assigned to a view that is not in the database (task 9)
+        new view_tests()->run($this);
         // the views inserted in the order of system_views.json also without any sql function in the database
         //new view_list_tests()->run($this);
         //new term_view_tests()->run($this);
@@ -758,7 +767,8 @@ class a_selected_test extends all_unit_tests
             // the metre is a SI base unit and a base unit, no physical constant
             //new phrase_read_tests()->run($this);
             // the phrases starting with "mathemat" without a leftover test triple
-            //new phrase_list_read_tests()->run($this);
+            // and the load by phrase without a warning about an empty word list
+            new phrase_list_read_tests()->run($this);
             // a group read by the phrases of its words and the phrase links of a group
             //new group_read_tests()->run($this);
             //new term_read_tests()->run($this);
@@ -775,7 +785,7 @@ class a_selected_test extends all_unit_tests
             // value update job calculates again
             //new element_group_read_tests()->run($this);
             //new result_list_read_tests()->run($this);
-            //new view_read_tests()->run($this);
+            new view_read_tests()->run($this);
             //new view_list_read_tests()->run($this);
             //new component_read_tests()->run($this);
             //new component_list_read_tests()->run($this);
@@ -797,7 +807,8 @@ class a_selected_test extends all_unit_tests
             // the data of a phrase for api/phraseData, checked against the hand made sample, with the joined words as
             // triples e.g. CO2-eq and the unit symbols built from their parts
             // the bank csv converted with the context "parent portfolio", a triple of the main data
-            //new phrase_data_read_tests()->run($this);
+            // and the phrase names of a value in the status line of its export
+            new phrase_data_read_tests()->run($this);
             //$msk_tests->run_web_frontend($this);
             // the new api formulaLinkList with its fixture formula_link_list_by_formula
             //new api_tests()->run($this);
@@ -957,7 +968,8 @@ class a_selected_test extends all_unit_tests
             //$t_db->create_test_db_entries($this);
 
             //new word_write_tests()->run($this);
-            //new word_list_write_tests()->run($this);
+            // an empty word list has no parents without a warning (task 9)
+            new word_list_write_tests()->run($this);
             //new verb_write_tests()->run($this);
             //new triple_write_tests()->run($this);
             //new triple_write_tests()->run_del_owner_change($this);
@@ -996,6 +1008,8 @@ class a_selected_test extends all_unit_tests
             //new view_link_write_tests()->run($this);
             //new component_write_tests()->run($this);
             //new component_link_write_tests()->run($this);
+            // the missing translation is written again, because it is removed from the messages of the request by its key
+            new language_write_tests()->run($this);
 
             // the only active main test: read each main object type via a REST api get call
             //new api_write_tests()->run($this);

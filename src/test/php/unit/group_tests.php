@@ -53,7 +53,6 @@ use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
 use Zukunft\ZukunftCom\main\php\cfg\group\group;
 use Zukunft\ZukunftCom\main\php\cfg\group\group_id;
-use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\main\php\cfg\group\group_link;
 use Zukunft\ZukunftCom\main\php\cfg\group\group_list;
 use Zukunft\ZukunftCom\main\php\cfg\group\result_id;
@@ -64,6 +63,7 @@ use Zukunft\ZukunftCom\main\php\cfg\log\change_values_norm;
 use Zukunft\ZukunftCom\main\php\cfg\log\changes_big;
 use Zukunft\ZukunftCom\main\php\cfg\log\changes_norm;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\group_fields;
 use Zukunft\ZukunftCom\main\php\shared\const\groups;
@@ -346,14 +346,14 @@ class group_tests
             fields::FLD_DESCRIPTION => groups::TN_READ_COM,
             user_db::FLD_ID => users::SYSTEM_ID
         ];
-        $grp_std = new group($t->usr1);
-        $grp_std->row_mapper_sandbox_multi($db_row, $msg, '', true, false);
-        $t->assert($test_name, $grp_std->get_description(), groups::TN_READ_COM);
+        $grp = new group($t->usr1);
+        $grp->row_mapper_sandbox_multi($db_row, $msg, '', true, false);
+        $t->assert($test_name, $grp->get_description(), groups::TN_READ_COM);
         $test_name = '... but a standard row without description loads none';
         $db_row[fields::FLD_DESCRIPTION] = null;
-        $grp_std = new group($t->usr1);
-        $grp_std->row_mapper_sandbox_multi($db_row, $msg, '', true, false);
-        $t->assert_null($test_name, $grp_std->get_description());
+        $grp = new group($t->usr1);
+        $grp->row_mapper_sandbox_multi($db_row, $msg, '', true, false);
+        $t->assert_null($test_name, $grp->get_description());
 
         $t->subheader($ts . 'debug id');
 

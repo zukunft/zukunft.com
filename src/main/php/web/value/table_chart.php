@@ -196,7 +196,7 @@ class table_chart
         $result = '';
         $col_ids = $this->chart_col_ids($model, $type, $chart_cols, $msg);
         if (count($col_ids) < $type->column_count()) {
-            $msg->add_warning_with_vars(msg_id::CHART_COLUMNS_MISSING, []);
+            $msg->add_finding_with_vars(msg_id::CHART_COLUMNS_MISSING, []);
         } else {
             $result = match ($type) {
                 chart_types::RANGE_BARS => $this->range_bars($model, $col_ids[0], $msg, $context_phr_lst),
@@ -231,7 +231,7 @@ class table_chart
                 // a side of a column pair that the api has not sent selects no column
                 $col_id = $phr == null ? null : $model->col_id_by_phrase($phr);
                 if ($col_id === null) {
-                    $msg->add_warning_with_vars(msg_id::CHART_COLUMN_NOT_FOUND, [msg_id::VAR_NAME => $phr?->name() ?? '']);
+                    $msg->add_finding_with_vars(msg_id::CHART_COLUMN_NOT_FOUND, [msg_id::VAR_NAME => $phr?->name() ?? '']);
                 } else {
                     $result[] = $col_id;
                 }

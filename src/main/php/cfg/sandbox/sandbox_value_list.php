@@ -254,7 +254,7 @@ class sandbox_value_list extends sandbox_list
         $this->has_next_page = ($paged and $is_full);
         // the rows after the limit are only missing if nobody loads the next page
         if ($is_full and !$paged) {
-            $msg->add_warning_with_vars(msg_id::LIST_ROW_LIMIT_REACHED, [
+            $msg->add_finding_with_vars(msg_id::LIST_ROW_LIMIT_REACHED, [
                 msg_id::VAR_CLASS_NAME => library::class_to_name_translated($class),
                 msg_id::VAR_COUNTER => $limit
             ]);

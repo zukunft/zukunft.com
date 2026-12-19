@@ -54,10 +54,10 @@ class Message
     // at the predefined and language specific place
     // and the severity of the entry e.g. msg_id::ERROR or msg_id::INFO
     public array $msg_var_lst;
-    // true only in a test that expects an internal error (test_base::assert_log_err): log_err_msg keeps the text
-    // of the error here and neither writes nor counts it, because it is the expected result and no error of the run
+    // true only in a test that expects an internal error (test_base::assert_log_err) or a warning: log_err_on_msg and
+    // log_warning_on_msg keep the text here and neither write nor count it, because it is the expected result of the test
     public bool $log_test_only = false;
-    // the text of the last internal error that log_err_msg has kept while log_test_only is true
+    // the text of the last internal error or warning that is kept while log_test_only is true
     public string $log_test_txt = '';
 
     /**
@@ -149,6 +149,22 @@ class Message
             $severity = msg_id::INFO;
         }
         $this->add_with_severity($msg_id, $var_lst, $severity);
+    }
+
+    /**
+     * add a finding in the data of the user e.g. the row limit of a list or a stored result that differs,
+     * or the refusal of a user change e.g. a protection change that is denied or the delete of a word in use,
+     * as a warning for the user, who can fix the data or the change; unlike add_warning_with_vars it is not
+     * written to the system log, because the admin cannot act on the data or the change of a user
+     *
+     * @param msg_id|null $msg_id the message text to add
+     * @param array $var_lst the vars that should be added to the message text
+     * @return void is never expected to fail
+     */
+    function add_finding_with_vars(?msg_id $msg_id, array $var_lst): void
+    {
+        $this->add_with_severity($msg_id, $var_lst, msg_id::WARNING);
+        log_finding($this->get_last_message_translated());
     }
 
     /**

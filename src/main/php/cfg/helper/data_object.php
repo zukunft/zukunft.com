@@ -2076,7 +2076,7 @@ class data_object
         $this->save_sandbox_list($imp, words::WORDS, $this->word_list(), word::class, $msg);
         // a unit or scaling word is part of the system phrases of the cached types api message
         if ($this->word_list()->has_preload_type()) {
-            new db_cache($this->get_user())->del_types($msg);
+            new db_cache(user::system())->del_types($msg);
         }
     }
 
@@ -2122,7 +2122,7 @@ class data_object
 
             // a symbol triple is part of the system phrases of the cached types api message
             if ($trp_lst->has_preload_verb()) {
-                new db_cache($this->get_user())->del_types($msg);
+                new db_cache(user::system())->del_types($msg);
             }
 
             // fill up the data_object list to prevent reloading the same triples again
@@ -2163,6 +2163,8 @@ class data_object
             $imp->step_start(msg_id::SAVE, formula::class, $frm_lst->count(), $frm_est);
             $msg->merge($frm_lst->save_with_cache($imp, $cache, $msg));
             $imp->step_end($frm_lst->count(), $frm_per_sec);
+            // a formula can use another formula e.g. "increase" uses "this" and "prior" for the element refresh below
+            $cache->merge_by_name($frm_lst->term_list());
 
             // update the reference table for fast calculation
             // TODO Prio 2 use fast element_list block save process
@@ -2178,6 +2180,9 @@ class data_object
                             // TODO Prio 3 the import intentionally tolerates first-try element refresh
                             //   failures, so $msg_elm is dropped instead of merged into $msg;
                             //   log the dropped messages as a warning so they are not lost for review
+                            // TODO Prio 1 fix the stored reference text of e.g. formula "increase", which does not
+                            //   match its expression ("{w227}=({f43}-{f45})/{f45}" with the missing terms f43, f45
+                            //   and w227), so that the element refresh no longer fails and the formula is saved again
                             log_warning('formula element refresh failed for ' . $frm->dsp_id()
                                 . ' and the messages are dropped because ' . $msg_elm->all_message_text());
                         }
@@ -2256,7 +2261,7 @@ class data_object
                 if ($src_grp !== null) {
                     $res->set_src_grp($src_grp);
                 } else {
-                    $msg->add_warning_with_vars(msg_id::IMPORT_RESULT_SOURCE_GROUP_MISSING, [
+                    $msg->add_finding_with_vars(msg_id::IMPORT_RESULT_SOURCE_GROUP_MISSING, [
                         msg_id::VAR_GROUP => $res->grp()->dsp_id()
                     ]);
                 }

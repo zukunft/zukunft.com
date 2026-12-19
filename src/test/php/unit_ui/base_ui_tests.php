@@ -46,6 +46,7 @@ use Zukunft\ZukunftCom\main\php\web\sandbox\db_object as db_object_ui;
 use Zukunft\ZukunftCom\main\php\web\system\job as job_ui;
 use Zukunft\ZukunftCom\main\php\web\system\sys_log as sys_log_ui;
 use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
+use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
 include_once paths::API_OBJECT . 'controller.php';
 include_once paths::SHARED_HELPER . 'api_status.php';
@@ -66,6 +67,8 @@ include_once html_paths::HTML . 'button.php';
 include_once html_paths::HTML . 'pinned_pages.php';
 include_once html_paths::RESULT . 'result_list.php';
 include_once html_paths::VERB . 'verb_list.php';
+include_once html_paths::VIEW . 'view.php';
+include_once test_paths::CREATE . 'test_users.php';
 include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_ENUM . 'table_orders.php';
@@ -108,6 +111,7 @@ use Zukunft\ZukunftCom\main\php\web\result\result_list as result_list_ui;
 use Zukunft\ZukunftCom\main\php\web\user\user as user_ui;
 use Zukunft\ZukunftCom\main\php\web\value\value as value_ui;
 use Zukunft\ZukunftCom\main\php\web\verb\verb as verb_ui;
+use Zukunft\ZukunftCom\main\php\web\view\view as view_ui;
 use Zukunft\ZukunftCom\main\php\web\word\word;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\const\components;
@@ -138,16 +142,19 @@ use Zukunft\ZukunftCom\test\php\create\test_formulas;
 use Zukunft\ZukunftCom\test\php\create\test_mappers;
 use Zukunft\ZukunftCom\test\php\create\test_phrases;
 use Zukunft\ZukunftCom\test\php\create\test_sources;
+use Zukunft\ZukunftCom\test\php\create\test_users;
 use Zukunft\ZukunftCom\test\php\create\test_values;
 use Zukunft\ZukunftCom\test\php\create\test_views;
 use Zukunft\ZukunftCom\test\php\create\test_words;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
-use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
+use ReflectionClass;
 
 class base_ui_tests
 {
     // the German static start page, which the footer link "Deutsch" of index.html opens
     const string START_PAGE_FILE_DE = 'index_de.html';
+    // the start of the name of each step const of the page creation in ui_list e.g. STEP_CALC_PAGE_CHECK
+    const string STEP_CONST_PREFIX = 'STEP_';
     // a pinned view of the English and the German start page with its German name, its tooltip and its description of
     // one language only and its name in Italian, which it does not list
     const string PIN_LANGUAGES = languages::DEFAULT . ', ' . languages::TRANSLATE;
@@ -1102,9 +1109,10 @@ class base_ui_tests
 
         $t->subheader($ts . 'login');
 
+        // by the snapshot assert, so that an expected change of the page e.g. the mailto link of the contact updates it
         $created_html = $html->about_page($msg_ui);
-        $expected_html = $t->file(test_paths::HTML . test_paths::VIEW_FUNCTIONS . 'about.html');
-        $t->assert('about', $lib->trim_html($created_html), $lib->trim_html($expected_html));
+        $test_name = 'about page matches snapshot';
+        $t->assert_html_page($test_name, $created_html, test_paths::HTML . test_paths::VIEW_FUNCTIONS . 'about');
         // the about view shows the about text inside the main element, so only the page closes the body
         $test_name = 'the about text does not close the page';
         $t->assert_text_not_contains($test_name, $html->about_body(), '</' . html_base::BODY . '>');
@@ -1281,6 +1289,13 @@ class base_ui_tests
         $ui_sys->cfg = new config_ui($t_val->value_list_config_text(
             [words::LOGO, words::URL], self::LOGO_URL_SCRIPT)->api_json([api_types::INCL_PHRASES]));
         $t->assert_text_not_contains($test_name, $html->logo(), 'href');
+        // the warning of the blocked link is the expected result, so it is no open entry of the system log
+        $test_name = '... and its warning is closed again';
+        $msg_adm = new user_message($t->usr_admin); // the admin who closes the warning
+        $blk_txt = $html->blocked_link_text(self::LOGO_URL_SCRIPT);
+        $t->close_log($blk_txt, $msg_adm);
+        $open_cnt = count($t->open_log_ids($blk_txt, $msg_adm));
+        $t->assert($test_name, $open_cnt, 0, $t::TIMEOUT_LIMIT_DB, $msg_adm->text());
         // negative: without a configured home page the logo links to the static start page
         $test_name = 'without a configured home page the logo links to the static start page';
         $ui_sys->cfg = new config_ui();
@@ -1638,21 +1653,49 @@ class base_ui_tests
         $t->assert_not($test_name, $phr_step, $phr_data_step);
         // after the api calls the creation of the html names its steps (rest_call::send_build_step)
         $test_name = 'the step of the page creation names the creation of the page and the step';
-        $build_text = $mtr->txt(msg_id::PAGE_LOADING_STEP_BUILD) . rest_call::API_STEP_SEP . ui_list::STEP_CALC_NUMBERS;
-        $t->assert($test_name, rest_call::build_step_text(ui_list::STEP_CALC_NUMBERS, $mtr), $build_text);
+        $step_txt = ui_list::step_text(ui_list::STEP_CALC_NUMBERS, $mtr);
+        $build_text = $mtr->txt(msg_id::PAGE_LOADING_STEP_BUILD) . rest_call::API_STEP_SEP . $step_txt;
+        $t->assert($test_name, rest_call::build_step_text($step_txt, $mtr), $build_text);
+        $test_name = '... but without a step only the creation of the page';
+        $build_text = $mtr->txt(msg_id::PAGE_LOADING_STEP_BUILD);
+        $t->assert($test_name, rest_call::build_step_text('', $mtr), $build_text);
+        // every visitor sees the step, so it is the translated text and not the name of the step in the time report
+        $test_name = 'a step of the page creation is shown in the language of the user';
+        $step_txt = ui_list::step_text(ui_list::STEP_CALC_PAGE_CHECK, $mtr);
+        $t->assert($test_name, $step_txt, $mtr->txt(msg_id::PAGE_LOADING_STEP_CALC_PAGE_CHECK));
+        $test_name = '... and not by the name of the step in the time report';
+        $t->assert_not($test_name, $step_txt, ui_list::STEP_CALC_PAGE_CHECK);
+        $test_name = 'every step of the page creation has a text';
+        $consts = new ReflectionClass(ui_list::class)->getConstants();
+        $is_step = fn(string $key) => str_starts_with($key, self::STEP_CONST_PREFIX);
+        $steps = array_filter($consts, $is_step, ARRAY_FILTER_USE_KEY);
+        $t->assert_contains($test_name, array_keys(ui_list::MESSAGES_BY_STEP), array_values($steps));
+        // the component type is a code id, which only an admin or a developer may see (rule of user::can_see_code_id)
+        $test_name = 'an admin sees the component type that is created';
+        $t_usr = new test_users($t);
+        $msk = new view_ui($t_msk->view()->api_json());
+        $msg_adm = new user_message_ui();
+        $msg_adm->usr = new user_ui($t_usr->user_sys_admin()->api_json());
+        $step = $msk->build_step_of_type(comp_type_shared::CALCULATION_RESULT, $msg_adm);
+        $t->assert($test_name, $step, comp_type_shared::CALCULATION_RESULT);
+        $test_name = '... but a normal user not';
+        $msg_usr = new user_message_ui();
+        $msg_usr->usr = new user_ui($t_usr->user_sys_normal()->api_json());
+        $step = $msk->build_step_of_type(comp_type_shared::CALCULATION_RESULT, $msg_usr);
+        $t->assert($test_name, $step, '');
         $test_name = 'a step of the page creation is shown one period after the last line below the loading text';
-        $dto_build = new data_object();
+        $dto = new data_object();
         $build_start = microtime(true);
-        $dto_build->loading_since = $build_start;
-        $dto_build->loading_period = def::FALLBACK_RESPONSE_TIME_TARGET;
-        $dto_build->loading_last = $build_start;
-        $t->assert_true($test_name, $dto_build->build_step_due($build_start + def::FALLBACK_RESPONSE_TIME_TARGET));
+        $dto->loading_since = $build_start;
+        $dto->loading_period = def::FALLBACK_RESPONSE_TIME_TARGET;
+        $dto->loading_last = $build_start;
+        $t->assert_true($test_name, $dto->build_step_due($build_start + def::FALLBACK_RESPONSE_TIME_TARGET));
         // negative: a page has many components and each line is part of the page
         $test_name = '... but not within the period';
-        $t->assert_false($test_name, $dto_build->build_step_due($build_start + def::FALLBACK_RESPONSE_TIME_TARGET / 2));
+        $t->assert_false($test_name, $dto->build_step_due($build_start + def::FALLBACK_RESPONSE_TIME_TARGET / 2));
         $test_name = '... and not without the loading text e.g. of a fast page';
-        $dto_build->loading_since = 0;
-        $t->assert_false($test_name, $dto_build->build_step_due($build_start + def::FALLBACK_RESPONSE_TIME_TARGET));
+        $dto->loading_since = 0;
+        $t->assert_false($test_name, $dto->build_step_due($build_start + def::FALLBACK_RESPONSE_TIME_TARGET));
         // the snapshot of a slow page replaces the volatile seconds since the request start
         $test_name = 'the loading seconds of a page are replaced by the fixed test seconds';
         $slow = $html->loading_start(1.5, 7, $msg_ui);
@@ -1662,11 +1705,12 @@ class base_ui_tests
         $test_name = '... and a loading start without the count stays unchanged';
         $t->assert($test_name, $t->fix_volatile_loading_seconds($at_limit), $at_limit);
 
-        // a slow page is written to the log, so that the developer can improve the really time critical parts
+        // a slow page is a finding, which the developer can see in the system times, but not written to the system log,
+        // because the admin cannot act on a single slow page
         $t->subheader($ts . 'slow request');
-        $test_name = 'a page slower than the detail limit is a warning';
+        $test_name = 'a page slower than the detail limit is a finding';
         $sec = def::FALLBACK_RESPONSE_TIME_DETAIL * 2;
-        $t->assert($test_name, $ui->slow_request_log_level($sec, $msg_ui), sys_log_levels::WARNING_ID);
+        $t->assert($test_name, $ui->slow_request_log_level($sec, $msg_ui), sys_log_levels::FINDING_ID);
         $test_name = 'a page between the log and the detail limit is a debug line';
         $sec = (def::FALLBACK_RESPONSE_TIME_LOG + def::FALLBACK_RESPONSE_TIME_DETAIL) / 2;
         $t->assert($test_name, $ui->slow_request_log_level($sec, $msg_ui), sys_log_levels::DEBUG_ID);
@@ -2591,6 +2635,7 @@ class base_ui_tests
             url_var::MASK => views::CONFIRM_ADD_ID,
             url_var::STEP => url_var::STEP_CONFIRMED,
             url_var::ORIGIN_MASK => views::FORMULA_ADD_ID,
+            url_var::NAME => formula_names::JOULE_DEF,
             url_var::BACK . url_var::MASK => views::VALUE_ADD_NO_JS_ID
         ], $cfm_msg, $ui->dto, false);
         $t->assert($test_name, $cfm_url[url_var::MASK] ?? 0, views::VALUE_ADD_NO_JS_ID);
@@ -2667,6 +2712,7 @@ class base_ui_tests
             url_var::MASK => views::CONFIRM_ADD_ID,
             url_var::STEP => url_var::STEP_CONFIRMED,
             url_var::ORIGIN_MASK => views::FORMULA_ADD_ID,
+            url_var::NAME => formula_names::JOULE_DEF,
             url_var::LINK . url_var::PHRASE => word_names::MINUTE_ID,
             url_var::BACK . url_var::MASK => views::WORD_ID,
             url_var::BACK . url_var::ID => word_names::MINUTE_ID

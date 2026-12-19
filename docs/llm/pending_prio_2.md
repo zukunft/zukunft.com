@@ -4401,8 +4401,8 @@ positive and a negative test.
 
 ## the text log files inside the web root
 
-Added on 2026-12-10 (task "localhost user"): the fallback of the text log writes `files::ERROR_LOG` and
-`files::SYS_LOG_THROTTLE`, which are built from `ROOT_PATH`, into the folder above `http/`, which is inside the web
+Added on 2026-12-10 (task "localhost user"): the fallback of the text log writes `files::ERROR_LOG`,
+which is built from `ROOT_PATH`, into the folder above `http/`, which is inside the web
 root; the paths should come from the `.env` like the secrets and point outside of the docroot, e.g. one level above
 the web root like the deployed `.env`.
 
@@ -4500,17 +4500,10 @@ their data is silently dropped there:
   fail at each value. To close it: model each claim as a triple of the main data verbs (e.g. "is increased by") and
   each confidence as a value with a number, then remove the wrapper.
 
-## the delete speeds of the import in the config
+## the envelope of an import file
 
-Added on 2026-12-18, when the warnings started to go to the system log: `config.yaml` has `load`, `create`, `update`
-and `store` under `objects second`, but no `delete`, although `triple_list`, `component_list`, `formula_list` and
-`sandbox_list_named` (e.g. for the sources) read the delete speed of their objects
-(`[<objects>, delete, objects second, expected time, import]`). So each delete of an import uses
-`def::FALLBACK_IMPORT_PER_SEC` (100) and writes the warning "use fallback configuration value for …" to the system
-log, which `sys_log_read_tests` reports as an open entry of the test run. To close it: a `delete:` block with one
-speed per object type, measured or else taken from the `update` block as a start (words 590, triples 580, sources
-570, references 560, values 550, formulas 540, results 535, views 530, components 520, ip-ranges 520); `delete` is
-already a config word, but the new values change the config value lists of the snapshots and api fixtures. The same
-holds for the elements under `store`, which `formula_map::element_refresh` reads by `list_db_write::db_save_no_log`
-(`[elements, store, objects second, expected time, import]`), whereas `config.yaml` lists the elements only under
-`remove`.
+Added on 2026-12-18: the import accepts the envelope keys `pod`, `time`, `selection`, `description` and `user` of
+every import file (`docs/llm/json_structure.md`), but does not use them (`import::put` and `import::message_check`).
+To close it: the source pod and the export user are kept for the change log of the import, the time of the export
+decides whether a row of the pod is newer, the selection is the context of the import and the description is shown
+in the import log.

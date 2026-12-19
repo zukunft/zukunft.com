@@ -235,6 +235,7 @@ class user_message extends Message
     /**
      * add a warning message with variables
      * and add the translated message to the log so that the admin can also see it
+     * a finding in the data or the refusal of a change of the user, which the admin cannot act on, uses add_finding_with_vars
      *
      * @param msg_id|null $msg_id the message text to add
      * @param array $var_lst the vars that should be added to the message text
@@ -244,7 +245,7 @@ class user_message extends Message
     {
         $this->add_with_severity($msg_id, $var_lst, msg_id::WARNING);
         $msg = $this->get_last_message_translated();
-        log_warning($msg);
+        log_warning_on_msg($msg, $this);
     }
 
     /**

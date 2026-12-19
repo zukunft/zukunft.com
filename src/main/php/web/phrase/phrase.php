@@ -1177,7 +1177,7 @@ class phrase extends combine_named
     {
         $new_key = $this->wikidata_id($new);
         if ($new_key == '') {
-            $msg->add_warning_with_vars(msg_id::WIKIPEDIA_NO_WIKIDATA, [msg_id::VAR_NAME => $old->name()]);
+            $msg->add_finding_with_vars(msg_id::WIKIPEDIA_NO_WIKIDATA, [msg_id::VAR_NAME => $old->name()]);
             $result = $this->url_of_page($url_array);
         } elseif ($this->is_in_line_with_wikipedia($old, $new)) {
             $this->add_in_line_message($old, $new, $msg);

@@ -2243,7 +2243,8 @@ class test_base
         $id_pattern = $seed_start . json_fields::USER_ID . '":\d+,/';
         $name_pattern = $seed_start . json_fields::USER . '":"(?:[^"\\\\]|\\\\.)*",/';
         $html = preg_replace($id_pattern, '${1}', $html, 1);
-        return preg_replace($name_pattern, '${1}', $html, 1);
+        $result = preg_replace($name_pattern, '${1}', $html, 1);
+        return $result;
     }
 
     /**
@@ -2470,6 +2471,24 @@ class test_base
     }
 
     /**
+     * check that a file exists e.g. a file that a reset must keep
+     *
+     * @param string $test_name the description of the test
+     * @param string $file_path the full path of the file that should exist
+     * @return bool true if the file exists
+     */
+    function assert_file_exists(string $test_name, string $file_path): bool
+    {
+        // the found path is compared, so that a failure names the missing file
+        $found = '';
+        if (file_exists($file_path)) {
+            $found = $file_path;
+        }
+        $result = $this->assert($test_name, $found, $file_path);
+        return $result;
+    }
+
+    /**
      * check if the created html matches a defined html file
      *
      * @param string $test_name the description of the test
@@ -2533,7 +2552,8 @@ class test_base
      */
     function html_is_cut(string $actual, string $expected): bool
     {
-        return ($this->html_is_complete($expected) and !$this->html_is_complete($actual));
+        $is_cut = ($this->html_is_complete($expected) and !$this->html_is_complete($actual));
+        return $is_cut;
     }
 
     /**
@@ -2543,7 +2563,8 @@ class test_base
     function html_is_complete(string $html): bool
     {
         $end = '</' . html_base::HTML . '>';
-        return str_ends_with(trim($html), $end);
+        $is_complete = str_ends_with(trim($html), $end);
+        return $is_complete;
     }
 
     /**
@@ -4323,7 +4344,8 @@ class test_base
     ): bool
     {
         if ($dbo->save($msg, $sc_par_lst)) {
-            $db_obj = $dbo->clone_reset();
+            // reloaded for the requesting user, because the owner of the row is never the user of the loaded object
+            $db_obj = $dbo->clone_reset(true);
             $db_obj->load_by_id($dbo->id(), $msg);
             $diff = $db_obj->diff_msg($dbo);
             $this->assert_msg($test_name, $diff);
@@ -4346,7 +4368,8 @@ class test_base
     ): int
     {
         if ($dbo->del($msg)) {
-            $db_obj = $dbo->clone_reset();
+            // reloaded for the requesting user, for whom the object should be deleted
+            $db_obj = $dbo->clone_reset(true);
             $db_obj->load_by_id($dbo->id(), $msg);
             $this->assert_false($test_name, $db_obj->load_by_id($dbo->id(), $msg));
         }
@@ -4417,7 +4440,8 @@ class test_base
         global $db_con;
 
         $sc = $db_con->sql_creator();
-        $db_row = $dbo->clone_reset();
+        // loaded for the requesting user, so that the update compares only the changed fields and not the user
+        $db_row = $dbo->clone_reset(true);
         $db_row->load_by_id($dbo->id(), $msg);
         $qp = $dbo->sql_update($sc, $db_row, $msg, new sql_type_list($sc_par_lst));
         if ($msg->is_ok()) {

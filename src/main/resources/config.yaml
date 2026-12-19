@@ -177,6 +177,12 @@ zukunft.com:
                 ip-ranges:
                   sys-conf-value: 270
                   tooltip-comment: "the estimated number of ip-ranges that can be created per second"
+                users:
+                  sys-conf-value: 100
+                  tooltip-comment: "the estimated number of users that can be created per second"
+                verbs:
+                  sys-conf-value: 100
+                  tooltip-comment: "the estimated number of verbs that can be created per second"
               update:
                 words:
                   sys-conf-value: 590
@@ -239,10 +245,38 @@ zukunft.com:
                 ip-ranges:
                   sys-conf-value: 95
                   tooltip-comment: "the estimated number of ip-ranges that can be added or updated in the database per second"
+                users:
+                  sys-conf-value: 100
+                  tooltip-comment: "the estimated number of users that can be added or updated in the database per second"
+                verbs:
+                  sys-conf-value: 100
+                  tooltip-comment: "the estimated number of verbs that can be added or updated in the database per second"
+                elements:
+                  sys-conf-value: 800
+                  tooltip-comment: "the estimated number of formula elements that can be added to the database per second using the list of predefined SQL statements"
               remove:
                 elements:
                   sys-conf-value: 800
                   tooltip-comment: "the estimated number of elements that can be removed from the database per second using the list of predefined SQL statements"
+              delete:
+                words:
+                  sys-conf-value: 590
+                  tooltip-comment: "the estimated number of words that can be deleted per second"
+                triples:
+                  sys-conf-value: 580
+                  tooltip-comment: "the estimated number of triples that can be deleted per second"
+                sources:
+                  sys-conf-value: 570
+                  tooltip-comment: "the estimated number of sources that can be deleted per second"
+                formulas:
+                  sys-conf-value: 540
+                  tooltip-comment: "the estimated number of formulas that can be deleted per second"
+                views:
+                  sys-conf-value: 530
+                  tooltip-comment: "the estimated number of views that can be deleted per second"
+                components:
+                  sys-conf-value: 520
+                  tooltip-comment: "the estimated number of components that can be deleted per second"
           max errors:
             sys-conf-value: 10
             tooltip-comment: "the number of errors that the message of a failed import names; the other errors are counted as '... and n more'"
@@ -260,6 +294,12 @@ zukunft.com:
         triples:
           max levels: 99
           tooltip-comment: "the maximal number of levels that are allowed for a triple e.g. if math and const are combined this is level 1, if pi is a math const this is level 2 and so on"
+        formulas:
+          max levels: 99
+          tooltip-comment: "the maximal number of levels of formulas that use the result of another formula"
+        components:
+          max levels: 99
+          tooltip-comment: "the maximal number of levels of components that depend on other components"
       calculation:
         block size:
           average delay:

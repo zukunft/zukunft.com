@@ -446,7 +446,7 @@ class phrase_list extends sandbox_list_named
             $type_name = $type_wrd?->name() ?? '';
             $type = chart_types::tryFrom($type_wrd?->obj()?->code_id ?? '');
             if ($type == null) {
-                $msg->add_warning_with_vars(msg_id::CHART_TYPE_UNKNOWN, [msg_id::VAR_NAME => $type_name]);
+                $msg->add_finding_with_vars(msg_id::CHART_TYPE_UNKNOWN, [msg_id::VAR_NAME => $type_name]);
             } else {
                 $result[] = [$type, $this->chart_columns($chart->get_to(), $msg)];
             }
@@ -495,7 +495,7 @@ class phrase_list extends sandbox_list_named
             $cond_wrd = $order->get_from();
             $cond = table_orders::tryFrom($cond_wrd?->obj()?->code_id ?? '');
             if ($cond == null) {
-                $msg->add_warning_with_vars(msg_id::SORT_CONDITION_UNKNOWN, [msg_id::VAR_NAME => $cond_wrd?->name() ?? '']);
+                $msg->add_finding_with_vars(msg_id::SORT_CONDITION_UNKNOWN, [msg_id::VAR_NAME => $cond_wrd?->name() ?? '']);
             } else {
                 $result[] = [$cond, $order->get_to()];
             }

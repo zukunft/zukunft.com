@@ -265,7 +265,7 @@ class triple extends sandbox_code_id
             // a triple needs both linked phrases, so the save is also rejected if only one side is
             // missing e.g. because a phrase name posted by the edit form could not be resolved
             if (($from == null or $from->id() == 0) or ($to == null or $to->id() == 0)) {
-                $msg->add_warning_with_vars(msg_id::TRIPLE_PHRASES_MISSING, [
+                $msg->add_finding_with_vars(msg_id::TRIPLE_PHRASES_MISSING, [
                     msg_id::VAR_CLASS_NAME => library::class_to_name_translated($this::class)
                 ]);
                 $result = false;
@@ -273,7 +273,7 @@ class triple extends sandbox_code_id
         } elseif ($this->is_in_use()) {
             // a triple still linked to by a value, formula or another triple must not be deleted
             // (mirrors word::input_valid); the frontend reads the usage posted with the delete url
-            $msg->add_warning_with_vars(msg_id::DELETE_IN_USE, [
+            $msg->add_finding_with_vars(msg_id::DELETE_IN_USE, [
                 msg_id::VAR_CLASS_NAME => library::class_to_name_translated($this::class),
                 msg_id::VAR_NAME => $this->name()
             ]);

@@ -171,7 +171,8 @@ class ui_config
 
     private function read_db_cache(user_message $msg): string|bool
     {
-        $cac = new db_cache($msg->usr);
+        // the types cache row is written by the system user and is the same for everybody
+        $cac = new db_cache(user::system());
         $cac->load_by_type_id(db_cache_types::TYPES_ID, $msg);
         if ($cac->data !== null) {
             // TODO Prio 1 add trigger check

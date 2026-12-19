@@ -259,6 +259,19 @@ function log_info(string $msg_text,
         $force_log);
 }
 
+/**
+ * a finding that only the user can act on e.g. a slow page, which is below the log level and so not written
+ * to the system log unless forced
+ *
+ * @param string $msg_text the text of the finding
+ * @param string $function_name the function that has made the finding
+ * @return string the link to the system log entry, empty if it has not been written
+ */
+function log_finding(string $msg_text, string $function_name = ''): string
+{
+    return log_msg($msg_text, '', sys_log_levels::FINDING_ID, $function_name, '');
+}
+
 function log_warning(string  $msg_text,
                      string  $function_name = '',
                      string  $msg_description = '',
@@ -322,6 +335,25 @@ function log_err_on_msg(string $msg_txt, Message $msg): string
         $msg->log_test_txt = $msg_txt;
     } else {
         $result = log_err_reported($msg_txt);
+    }
+    return $result;
+}
+
+/**
+ * log a warning that the caller reports on its message, or keep it in the message if a test expects it
+ *
+ * @param string $msg_txt the warning text
+ * @param Message $msg the message of the caller, which carries the test-only flag (see Message::log_test_only)
+ * @return string the log link of the warning, empty for the expected warning of a test
+ */
+function log_warning_on_msg(string $msg_txt, Message $msg): string
+{
+    $result = '';
+    if ($msg->log_test_only) {
+        // the expected result of a test is not written to the system log, so it is no open entry of the run
+        $msg->log_test_txt = $msg_txt;
+    } else {
+        $result = log_warning($msg_txt);
     }
     return $result;
 }
@@ -686,8 +718,8 @@ function admin_informed_text(): string
 }
 
 /**
- * true if a message of the given level is written to the system log, which is above a warning (text_log::LOG_LEVEL);
- * the warnings follow with task 9 of docs/llm/pending.md, because each one that a test reaches is an open entry
+ * true if a message of the given level is written to the system log, which is from a warning on (text_log::LOG_LEVEL),
+ * because the user of a warning is told that the admin has been informed
  *
  * @param int $msg_log_level the criticality of the message e.g. sys_log_levels::WARNING_ID
  * @param bool $force_log true to write also a message below the log level
@@ -695,7 +727,7 @@ function admin_informed_text(): string
  */
 function sys_log_level_written(int $msg_log_level, bool $force_log = false): bool
 {
-    $result = ($msg_log_level > text_log::LOG_LEVEL or $force_log);
+    $result = ($msg_log_level >= text_log::LOG_LEVEL or $force_log);
     return $result;
 }
 
@@ -742,7 +774,7 @@ function sys_log_insert_allowed(
     $state_json = json_encode([text_log::THROTTLE_START => $start, text_log::THROTTLE_COUNT => $count]);
     // without the right to write the file the throttle counts nothing, so the admin is told which file to hand over
     if (file_put_contents($state_file, $state_json, LOCK_EX) === false) {
-        log_text_note('the sys_log throttle cannot count the inserts, because ' . $state_file
+        log_text_note_per_window('the sys_log throttle cannot count the inserts, because ' . $state_file
             . ' cannot be written; give the file to the web user', $now, $note_file);
     }
 
@@ -792,6 +824,57 @@ function log_text_note(string $text, int $now, string $note_file = files::ERROR_
         error_log($line . ' (and ' . $note_file . ' is not writable)');
     }
     return $written;
+}
+
+/**
+ * add a note to the text error log once per time window of the sys_log throttle, for a problem that has no state of
+ * its own to remember the note e.g. a throttle state file that cannot be written, so that the log does not grow
+ * with each sys_log insert; the note is repeated, if another line has been added since
+ *
+ * @param string $text the problem and what the admin can do about it
+ * @param int $now the current unix time; a parameter to keep the function unit testable
+ * @param string $note_file the text error log of the program
+ * @return bool true if the note has been added and false if it is the last line of the current window
+ */
+function log_text_note_per_window(string $text, int $now, string $note_file = files::ERROR_LOG): bool
+{
+    $noted = false;
+    $since = log_text_last_note_time($text, $note_file);
+    if ($since === null or $now - $since >= text_log::INSERT_WINDOW_SEC) {
+        $noted = log_text_note($text, $now, $note_file);
+    }
+    return $noted;
+}
+
+/**
+ * the time of the last line of the text error log if it is the given note, read from the end of the file only,
+ * because the length of a line of log_text_note is known and the text error log can be large
+ *
+ * @param string $text the note without its time
+ * @param string $note_file the text error log of the program
+ * @return int|null the unix time of the note or null if the last line is another one
+ */
+function log_text_last_note_time(string $text, string $note_file): ?int
+{
+    $time = null;
+    $line_end = ': ' . $text . "\n";
+    // the time of date('c') has always the same length
+    $time_len = strlen(date('c', 0));
+    $line_len = $time_len + strlen($line_end);
+    $start = -1;
+    // else php may return the size before a line that this request has added
+    clearstatcache(true, $note_file);
+    if (is_file($note_file)) {
+        $start = filesize($note_file) - $line_len;
+    }
+    if ($start >= 0) {
+        $line = file_get_contents($note_file, false, null, $start);
+        $note_time = strtotime(substr($line, 0, $time_len));
+        if (str_ends_with($line, $line_end) and $note_time !== false) {
+            $time = $note_time;
+        }
+    }
+    return $time;
 }
 
 /**
@@ -965,22 +1048,34 @@ function log_msg(string  $msg_text,
 
 /**
  * remember the message of a user, so that log_msg tries to write it only once per request
- * (language_write_tests::forget_logged uses the same key)
  *
- * @param string $msg_text the short text of the message, whose start names the problem
+ * @param string $msg_text the short text of the message
  * @param int $user_id the user who has probably seen the message
  * @return bool true if the message has been written already in this request
  */
 function log_msg_repeated(string $msg_text, int $user_id): bool
 {
     global $sys;
-    // assuming that the relevant part of the message is at the beginning of the message at least to avoid double entries
-    $key = $user_id . substr($msg_text, 0, 200);
+    $key = log_msg_key($msg_text, $user_id);
     $result = in_array($key, $sys?->log_msg_lst ?? []);
     if (!$result and $sys != null) {
         $sys->log_msg_lst[] = $key;
     }
     return $result;
+}
+
+/**
+ * the key of a message of a user in the list of the messages written in this request
+ * (used also by language_write_tests::forget_logged)
+ *
+ * @param string $msg_text the complete text of the message, because two texts can differ only at their end
+ * @param int $user_id the user who has probably seen the message
+ * @return string the user id and the text, separated so that e.g. user 1 with "2x" differs from user 12 with "x"
+ */
+function log_msg_key(string $msg_text, int $user_id): string
+{
+    $key = $user_id . ':' . $msg_text;
+    return $key;
 }
 
 /**
