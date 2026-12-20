@@ -1418,15 +1418,38 @@ class url_var
      */
     static function id_var(mixed $msk): string
     {
-        $msk_id = 0;
-        if (is_numeric($msk)) {
-            $msk_id = (int)$msk;
-        } elseif (is_string($msk)) {
-            $msk_id = array_flip(views::TEST_VIEW_IDS)[$msk] ?? 0;
-        }
+        $msk_id = self::view_id($msk);
         $result = self::ID;
         if (in_array($msk_id, views::USER_TO_EDIT_MASKS_IDS)) {
             $result = self::USER_TO_EDIT;
+        }
+        return $result;
+    }
+
+    /**
+     * the view id of a url before url_mapper::url_to_standard, which needs the view cache e.g. for the ip block
+     *
+     * @param array $url_array the url of a request in the standard or in the human format
+     * @return int the pinned id of the view, 0 if the url names no view or an unknown code id
+     */
+    static function view_id_of_url(array $url_array): int
+    {
+        $msk = $url_array[self::MASK_HUMAN] ?? $url_array[self::MASK] ?? 0;
+        return self::view_id($msk);
+    }
+
+    /**
+     * @param mixed $msk the id or the code id of a view as in id_var
+     * @return int the pinned id of the view, 0 for an unknown code id or a list of views
+     */
+    private static function view_id(mixed $msk): int
+    {
+        $result = 0;
+        if (is_numeric($msk)) {
+            $result = (int)$msk;
+        } elseif (is_string($msk)) {
+            $code_ids = views::TEST_VIEW_IDS + views::EDITOR_CODE_IDS;
+            $result = array_flip($code_ids)[$msk] ?? 0;
         }
         return $result;
     }

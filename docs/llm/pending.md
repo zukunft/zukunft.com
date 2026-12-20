@@ -1,138 +1,5 @@
 # pending - list of planned llm prompts with prio 1
 
-## the unit and db read tests in parallel
-
-### 1. groups of read tests as own processes
-
-The unit and the db read tests can run in parallel, but only as separate php processes: `run_unit` replaces the globals
-`$db_con` and `$sys->typ_lst` by dummies, and a forked process would share the database connection. Unit beside db read
-saves less than 2 minutes, because in `docs/llm/log/2026-12-19_test_log.txt` the unit tests take 116 of the 1405 seconds
-before the db recreate. The gain is in the db read tests, so these are split into groups that run beside the unit tests:
-
-| process | tests | seconds in the log |
-|---|---|---:|
-| main | `run_unit` | 116 |
-| views | `system_views_read_tests`: start page to `run_cbam_tree_calculator` | 220 |
-| portfolio | ... `run_portfolio_split_calculator` to `run_share_buy_sell_abb_cases` | 286 |
-| npp | ... `run_npp_ch_vote` to `run_npp_system_cost` | 199 |
-| tables | ... `run_npp_ch_vote_pdf` and `run_global_warming_solutions_csv` to `run_start_page_steps` | 241 |
-| phrase_data | `phrase_data_read_tests` | about 240 |
-
-The 1405 seconds would fall to about 400, or to about 540 if each group takes 1.5 times as long beside the others, so
-`test/test.php` would be 14 to 17 minutes faster. The slowdown on the 6 cores is an assumption and not measured.
-
-Done 2026-12-19, not yet tested with the test scripts: `test_processes` starts the groups with `test/test_group.php` and
-adds their results, see `docs/llm/testing.md` "Groups of db read tests run beside the unit tests" (tests in
-`test_processes_tests`). `init_unit_db_tests` and `system_read_tests` are the group `system`, which runs before the others
-and not in the main process, because `system_read_tests` fills the global `$cac`, which the unit tests use. The output of
-all groups is written to the log after the last one has ended.
-
-To check with the first runs:
-- `php test/test_group.php phrase_data` after a `test/reset_db.php`: the tests ran after the test rows had been created;
-  no use of these rows has been found in the code, but that the result is the same with only the seed data is not tested
-- one run with and one without `PARALLEL_TEST`: the same number of errors and no changed snapshot; the run with the groups
-  has one test case more per group
-- a login can still fail under load (`TIMEOUT_LIMIT_LOGIN` is 1 second), although the groups log in one after the other;
-  the group then goes on with a warning like the main process
-- `db_caches` has no unique index, so two groups that miss the same page at the same time can each add a row
-
-## the slow import of many triples
-
-### 1. three loops over the triples of an import file
-
-Found with `docs/llm/log/2026-12-19_test_log.txt` by the repeated "start rename the link conflicts, done 2199 with 2198
-found of 2879 triples" (line 5806). The three steps together could save about 2 of the 76 minutes of `test/test.php`, and
-the first one also more than 40 seconds of each db setup, which imports the ABB xbrl fileset with 2879 triples.
-
-1. done 2026-12-19, not yet tested with the test scripts: `triple_list::get_link_conflict` finds the triples with the same
-   link by an index that adds only the triples that are new since the last call (`$link_lst`, reset by
-   `set_hash_dirty`), because "count triples" has taken 43 and 44 seconds for the two fileset imports and about 12
-   seconds more for the files with 400 to 650 triples e.g. `npp_ch_vote.json` (tests in `triple_list_tests`)
-2. done 2026-12-19, not yet tested with the test scripts: `triple_list::save_with_cache` loads the triples without id by
-   one read by name before the first call of `rename_link_conflicts`, so that only a triple with another name or link is
-   read by its link, because the one read per triple has taken 25 seconds for the repeated fileset import (tests in
-   `triple_list_tests` and `import_write_tests`). Side effects: the generated name of a row that is not up to date is no
-   longer saved by this read, and the first import of a file does one more read by name that finds nearly nothing.
-   The first call stays, although the call per level also renames, because without it a name that another link already
-   has would win over the link
-3. done 2026-12-19, not yet tested with the test scripts: `import::display_due` reads the response time from the config
-   once per import and not for each object, because `step_note` is called about 60000 times for the fileset, and 60000
-   searches in a generated config with 282 rows take 22 seconds (test in `import_tests`). A change of this config value
-   by the import itself counts only from the next import on
-
-Tests:
-- to compare with the next log: "count triples" stays above 500 per second for the fileset, "rename the link conflicts"
-  of its second import takes about 1 instead of 25 seconds and "select the triples to add" of its first import much less
-  than 20 seconds
-
-Not part of this task, because there is no easy way yet: the second import saves the 2403 unchanged values with only about
-37 per second (about 64 seconds, line 5832 and following).
-
-## the slow read of the values of the NPP page
-
-### 1. the values of 538 phrases take 6 s and more (`value_list_by_phr_lst_all_p538`)
-
-The NPP page showed on 2026-12-18 from 13 s to more than 19 s "… ... and 535 more (db_read of sql
-value_list_big_by__bigphr)"; the request was "add an index for value_list_big_by__bigphr".
-
-- the name is wrong: `value_list_big_by__bigphr` is only the last select that `sql_creator::sql` creates (it sets
-  `system_time_list::sql_name`), the read that runs is the union `value_list_by_phr_lst_all_p<N>` over the five value
-  tables of `value_db::TBL_LIST` (`sandbox_value_list::load_sql_by_phr_lst_multi`, fixture
-  `src/test/resources/db/value/value_list_by_phr_lst_all_p2.sql`)
-- the prime tables `values_standard_prime` and `values_prime` select by `phrase_id_n = $x`, which has an index on each
-  of the four columns, but for 538 phrases with 2152 or conditions per table
-- the group tables `values_standard`, `values` and `values_big` select by `group_id ~ '(^|[+-])0U\+'`
-  (`sql_creator::key_match`, `group_id_url::phrase_pattern`): a b-tree index cannot serve a pattern that is not
-  anchored at the start, so each of these tables is read completely with 538 patterns per row; which table takes the
-  time depends on its rows and is only shown by the plan
-
-1. done 2026-12-19, not yet tested: the status line names the read that runs (`sql_db::fetch` sets
-   `system_time_list::sql_name`) and not the last created select (test in `sql_db_read_tests`)
-2. done 2026-12-19 on the local test database (PostgreSQL 17, the union of the fixture with literal values for the
-   first 538 phrases of the cached NPP walk, user 27, limit 2000): 9.77 s, of which 9.72 s is the seq scan of
-   `values` (6397 rows, 144 pages, all in memory) with 538 patterns per row, about 3.4 million regex matches;
-   `values_prime` (2503 rows, 2152 or conditions) takes 22 ms, the other three tables are empty; on `values` alone
-   the 538 patterns take 5.0 s and one combined pattern `(^|[-=()+<>_])(key1|key2|...)` 0.11 s for the same 4012
-   rows, so 3 is next and 4 and 5 are not needed
-3. done 2026-12-19, not yet tested: a read of the values or results of any phrase of a list matches the keys of all
-   phrases with one pattern per group table e.g. `group_id ~ '(^|[-=()+<>_])(0U\+|1A-)'`
-   (`sandbox_value_list::load_sql_by_phr_lst_multi`, `group_id_url::phrase_pattern` with `KEY_OR`), a read of all
-   phrases keeps one pattern per phrase; the fixtures `value_list_by_phr_lst_all_p2` and `_p5` (and `_mysql`) lose
-   the other patterns and their parameters are renumbered (tests in `group_tests` and `value_list_tests`); open: the
-   read by source phrases (`result_list.php` line 550) still has one pattern per phrase
-4. trigram indexes (`pg_trgm`, gin) on `group_id` of the three group tables and their user tables: a structure change
-   with `CREATE EXTENSION pg_trgm`, a raised minor version, an upgrade script in `db_check` and no mysql equivalent
-5. a b-tree index on `values_big.group_id` only, as asked, is most likely not used by the pattern
-
-## the status line of a slow api call during one long step
-
-### 1. a status line after each period also while one step runs
-
-`api_status::send` is only called at a switch of the time category (`system_time_list::switch`), so a step that runs
-longer than the period sends no status line and the page shows the line of the switch before it for the whole step,
-although `docs/llm/coding.md` asks for a line "again after each period until the result"; e.g. the NPP page showed on
-2026-12-18 from 24 s to 48 s "sql_create, … sql triple_list_by_phr_lst_up". Since 2026-12-18 a sql creation names no
-step (log `docs/llm/log/2026-12-18_npp_page_loading.md`, part 2), so the line names the read, but there is still no line
-while a read or a long php loop runs.
-
-1. done 2026-12-18, not yet tested (log `docs/llm/log/2026-12-18_npp_page_loading.md`, part 4): a postgres query of
-   a call with a listener is sent with `pg_send_execute` and waits with `pg_connection_busy`, so that the due status
-   line is sent after each period until the rows are there (`sql_db::pg_execute_with_status`); a read of the values,
-   results or triples of a phrase list names its first phrases, and the sql is the last part of the line; mysql stays
-   blocking (decided 2026-12-18); the export of each value and result names the phrases of its group, and since the
-   same day the creation of the html after the api calls names its component or calculator step once per period
-   (`rest_call::send_build_step`), both not yet tested
-2. done 2026-12-18, not yet tested (log part 4, follow-up "long php loops"): the row mappers of the lists, values and
-   results and the triple loop of `phrase_data::next_phrases` name their position e.g. "1200 of 5000" per row
-   (`system_time_list::progress_rows`); a db read shows no position, because postgres sends its rows only at the end
-3. tests: 1 in `sql_db_read_tests`, 2 in `sys_log_tests` (the position, the listener call, none after the loop and
-   none for a read within the loop)
-
-#### questions to the developer
-
-- which step has taken the 24 s is not yet known: the `system_times` rows of the NPP request name it (`db_read`,
-  `db_map` or `phrase_data_walk`) and decide whether 1 or 2 comes first
-
 ## the installation on zukunft.com
 
 An ansible based installation is online at https://www.zukunft.com. It is based on master of the afternoon of
@@ -142,25 +9,10 @@ full installation.
 
 **What the calls of zukunft.com show** (2026-12-12, read-only calls of the pages, no form sent):
 
-4. **the guest page cache ignores the language**: https://www.zukunft.com/http/view.php?m=158 shows the German page in
-   every call without `q`, `m=language_select` the English one (see "whether `db_cache_page::api_key` gets a required
-   language parameter" of "#### for the developer to decide" below)
 5. **the table view without a phrase stops**: https://www.zukunft.com/http/view.php?m=2 shows only the "Collecting
    data" part and the page never follows
 6. the first call of a page that is not cached takes up to 30 s (`?q=de` 32 s, `m=2&id=-1333` 24 s), the next 0.5 s;
-   on localhost the NPP page `m=16&id=-4108&sc=0` (`q=de` and `q=en`) passes the 30 s of php in almost every run
-   since 14 Dec, each time in another function, and then sends only the loading frame; `test_base::assert_file` keeps
-   the snapshot of the complete page (`html_is_cut`), but the error blocks the error free `test/test.php` of the tasks;
    see task 6
-7. fixed 2026-12-18, not yet tested: the sys_log throttle of an installed pod could not count, because
-   `files::SYS_LOG_THROTTLE` is in the docroot, which belongs to root, and no installer created the file for the web
-   user, so `sys_log_insert_allowed` allowed every insert (fail open); now the ansible role gives the single file to
-   the web user like `error.log`, the reset of the database empties the file instead of removing it, so that it keeps
-   its owner, and a failed write of the throttle is noted in the text error log or else in the log of php
-   (`log_text_note`), e.g. on a pod of `install.sh`, which is left unchanged to keep the risk low, and a failed write
-   of the config file cache is reported
-   (`config_numbers::write_file_cache`); the warnings in the system log, a side change of this fix, are task 9; can be
-   deleted after the next error free `test/test.php`
 
 works: the start view and its table, the static start pages, the four calculators of the pinned views, the search,
 About, the docs and the language switch with `q`
@@ -185,77 +37,40 @@ About, the docs and the language switch with `q`
 
 ### 3. the check of a pod (`bin/pod_check.php`)
 
-built, not yet tested (log `docs/llm/log/2026-12-14_pod_check.md`): `bin/pod_check.php <url>` calls about 400 pages
-of a pod by http GET without a form and names each wrong page; `script/install.sh` and the ansible role run it as
-their last step and count its errors
+log `docs/llm/log/2026-12-14_pod_check.md`. Open for the developer:
 
-#### questions to the developer
-
-- a local Debian 13 vm for `test.yml` before the next installation too, for what a reset does not test: the
-  packages, apache, the `.env` and the ansible steps? -> yes, if possible
-- the ansible role writes the pages of the pinned views only with `zukunft_initial_install and zukunft_run_tests`
-  (`main.yml`), which prod never sets, but `install.sh` writes them in every install: which condition? -> after an
-  ansible installation the pinned pages should also be written once
-- 152 of the 379 view pages accept any title, because a visitor is sent to another view there: should the title of
-  an admin page be required not to name the admin view, because `frontend::admin_mask_denied` compares the pinned ids?
-  -> yes, use correct titles also for admin pages
-- `http/view.php` applies the ip block only to a numeric `m`, so `m=word_edit` shows the edit form to a visitor (the
-  api still refuses the save): fix it? -> yes, fix it to use the view id
-- the title separator is fixed to `def::FALLBACK_TITLE_SEPARATOR`, so a pod with another separator reports every
-  title: accepted? -> yes, accepted
-
-### 4. the login, the signup and other views without an id report a missing id
-
-fixed 2026-12-15, not yet tested: `db_object::url_mapper` reports the missing id only if the url changes or deletes
-an object (the new `url_is_change_action`), so the 20 snapshots with the message change, also because the fields of
-the url are now mapped; the signup itself was not stopped, because `action_signup` checks into its own buffer
+- run `bin/pod_check.php` on a pod: no result of such a run is noted yet
+- test `test.yml` on a local Debian 13 vm before the next installation, if possible, for what a reset does not test: the
+  packages, apache, the `.env` and the ansible steps
 
 #### can be deleted after the next error free `test/test.php`
 
-- the whole task
-
-### 5. the guest page cache in the language of the page (finding 4)
-
-fixed 2026-12-17, not yet tested: the page is shown in the language of the url of the request (`frontend::start`),
-but the cache key read the language from the url that `http/view.php` may have replaced, e.g. by the back page of a
-change that an ip user may not do (`url_par_from_back_part`, whose back part never names the language), so e.g. a
-crawler that follows the link "edit view" `m=85&id=158&9m=158&q=de` of the German page stores it under the key
-`m=158&id=0`, if that key has no page yet; the view menu has this link on every page; now both cache functions build
-the key from `frontend::url_with_page_language`; the wrong rows on zukunft.com go with the empty database of the next
-installation; `db_cache_page::api_key` is not involved, because only tests call it
-
-#### can be deleted after the next error free `test/test.php`
-
-- the whole task
+- coded on 2026-12-19, not yet tested (follow-up in the log): the ansible role writes the pages of the pinned views in
+  every initial install, the pod check expects the title of the start view for an admin view, and the ip block of
+  `http/view.php` finds the view also by its code id and in the human format of the url
 
 ### 6. the NPP page within the 30 s of php (finding 6)
 
-decided by the developer (2026-12-18): the next task, because the NPP page in German stops at the time limit in
-almost every run, so no `test/test.php` is error free; the target is a stable solution, not a higher
-`max_execution_time`, because zukunft.com has the same limit
+decided by the developer (2026-12-18): the target is a stable solution, not a higher `max_execution_time`, because
+zukunft.com has the same limit
 
-measured 2026-12-18 (the English page once in the cli, without page cache): the first call takes 56 s, 50 s of them
-waiting for the api; the page script needs 5 s cpu, but 34 s if a function call costs more, so it makes too many calls
-
-seen 2026-12-18 in the pod test: the German page is cut after 79 s at the step "Seite wird erstellt: calculator page
-check" (73 s, `ui_list::calculator_check`, which looks for each expected value through all numbers of the page with
-`calculator_general_value`); the apache log names the 30 s limit in getters that hot loops call: `TextIdObject` line 49
-(`id`), `sandbox_named` line 105 (`name`) and `CombineObject` line 90; the slow value read is also task 1 of "the slow
-read of the values of the NPP page" above
+measured 2026-12-19 in the pod test (`docs/llm/log/2026-12-19_test_log.txt` line 4888 and following): the German page is
+complete after about 22 s, about 16 s of them loading the data from the api and 5 s creating the html, and
+`test/test.php` is error free. This is one run on the local pod, and the cpu time of the page script is not measured
 
 where the time goes (from the code):
-- api: `value_list::load_by_phr_lst` finds the values of a phrase in `values`, `values_standard` and the big tables by
-  a regex on the group id per phrase, which no index serves, so each table is read completely (`db_read` 31.8 s);
-  `phrase_data::complete_phrases` loads all phrases again in each of its 4 calls and at its end (`db_map` 7.9 s)
+- api: `phrase_data::complete_phrases` loads all phrases again in each of its 4 calls and at its end (`db_map` 7.9 s on
+  2026-12-18)
 - page: `ui_list::calculator_best_values` (per field) and `ui_list::calculator_result` (per cell and placeholder) go
   through all 352 numbers and build the phrase names of each number again (`group::phr_lst` clones);
   `sandbox_value::has_phrase` asks the type of each other phrase; `phrase_list::children` and `cached_phrase` go
   through all 889 phrases per call, and each component creates its own `calculator` and `ui_list` with empty caches
-- each request waits 2.4 s for the config (`load_config`, TODO in `http/view.php`)
+- each request waits 2.4 s for the config (`load_config`, TODO in `http/view.php`; measured 2026-12-18)
 
 1. the developer decides the order; proposal: an index of the request cache by phrase id and by from-id, then the
-   numbers of the page by phrase id, then the phrase loads of the phrase data, last the value query (database design)
-2. done when the page script needs less than 10 s cpu on the local pod and `test/test.php` is error free
+   numbers of the page by phrase id, then the phrase loads of the phrase data
+2. done when the page script needs less than 10 s cpu on the local pod and `test/test.php` is error free; then the
+   exception `language_ui_tests::NPP_POD_TIMEOUT` of 120 s is removed
 
 ### 6a. the user data without a second read (finding 6)
 
@@ -289,39 +104,20 @@ and `/settings` written with the code id (`m=signup`)
 
 ### 9. the warnings in the system log
 
-Log `docs/llm/log/2026-12-18_warnings_sys_log.md`. `log_warning_msg` tells the user that the admin has been informed,
-so `sys_log_level_written` compares the level with `>=` to `text_log::LOG_LEVEL` (switched on 2026-12-18 after thestartdsdsad
-commit of finding 7) and a warning is written to the sys_log. Its blast radius is every one of the 206 calls of `log_warning` and `log_warning_msg` in `src/main` that a test or a page
-reaches: `sys_log_read_tests` names each of them as an open entry ("the tests of this run have left no open entry in
-the system log", with the function, the count and the text of the newest entry), and each one is fixed at its cause
-(coding.md lines 131 and 132), never by a skipped report. A run shows only the warnings that the dedup per request
-and the throttle let through, so the task ends with the first `test/test.php` without an open entry. The follow-ups
-found so far are the rows of "Unexpected changes" of the log. A finding in the data of the user, a refused change
-or request and a slow page get the level finding (4), which is below the warning (5) and not written
-(`add_finding_with_vars`, `log_finding`); the level ids have shifted without a db upgrade, so the next run starts with
-`test/reset_db.php`. Next:
+The `test/test.php` of 2026-12-19 has left no open entry in the system log up to `sys_log_read_tests`, which runs before
+the write tests, so a warning of the write tests is not checked (log `docs/llm/log/2026-12-18_warnings_sys_log.md`).
+Still open, each to be fixed at its cause and never by a skipped report:
 
-- the warnings still open after the fixes of the follow-up of 2026-12-18 (see the log):
-  - "object user id 3 does not match db row user id 1": the warning names class and id from now on, so the next
-    run shows the caller that still hands a row with its owner
-  - "use fallback configuration value for …" during `sql_db::setup_db`: the system data is imported with the
-    config of the dropped database, because `import_config_yaml` comes later; so the first reset after a new key in
-    `config.yaml` warns once for each new key, and on an empty database every key would warn
-  - "message header missing in api message with the fields …": the json list of a list api, the object of an
-    object api and the value list with each phrase once are no longer reported, so the next run names only an
-    answer without id, list, message or phrases
-  - the Prio 1 TODOs of the formula element refresh of "increase" (`data_object`) and of the import of the
-    selection (`import`)
-
-#### can be deleted after the next error free `test/test.php`
-
-- the follow-ups of the log up to the fix of the user id warning
+- "use fallback configuration value for …" during `sql_db::setup_db`: the system data is imported with the config of the
+  dropped database, because `import_config_yaml` comes later; so the first reset after a new key in `config.yaml` warns
+  once for each new key, and on an empty database every key would warn
+- the Prio 1 TODOs of the formula element refresh of "increase" (`data_object`) and of the import of the selection
+  (`import`)
 
 ## update pinned pages
 
-The script exists (2026-12-11, `docs/llm/log/2026-12-11_pinned_pages.md`): `bin/pinned_pages.php` writes the start
-pages and the short url pages of the pinned views, started as root by `script/server_admin.sh update-pinned-pages` and
-at the end of `update-program`. Still to do, each as its own change with its own log, test run and commit:
+The open steps after the script `bin/pinned_pages.php` (log `docs/llm/log/2026-12-11_pinned_pages.md`), each as its own
+change with its own log, test run and commit:
 
 1. the pinned views from the database (decisions of the developer of 2026-12-11 and 2026-12-13,
    `docs/llm/frontend.md`): `bin/pinned_pages.php` reads the pinned views (url name, `url`, `view name`, `phrase
@@ -330,7 +126,10 @@ at the end of `update-program`. Still to do, each as its own change with its own
    longer reads `config.yaml`, which is only the default that the setup imports; the script already starts the
    backend with the database (`application::open_db`), but `web/` never reads the database (`docs/llm/frontend.md`),
    so the read moves from `web/html/pinned_pages.php` to a backend class and only the pages are built in `web/`; the
-   check of `has_pinned_views` then names the configuration of the pod instead of the file
+   check of `has_pinned_views` then names the configuration of the pod instead of the file; the English texts of the
+   start page (`welcome text`, `intro link`, `search text`, `login text` below `startup`) come from the database too; a
+   new pinned view of a program update reaches the database of an existing pod by "the changes of config.yaml in the
+   database of an existing pod" of `pending_prio_2.md`
 2. the update triggered by a change of a pinned config value (developer, 2026-12-13): the save of a value below
    `startup` of the configuration (the pinned views and the texts of the start page) adds a job of a new job type,
    like the `VALUE_UPDATE` job of `value_base::save_field_trigger_update`; only a change of the standard value is a
@@ -346,35 +145,8 @@ at the end of `update-program`. Still to do, each as its own change with its own
 
 #### Questions to the developer
 
-- "primarily from the database": is `config.yaml` still read for a pinned view or a text that the configuration of
-  the pod does not have (e.g. a new pinned view of a program update before the database is updated), or is the
-  configuration of the pod the only source? -> `config.yaml` is used for the initial setup only, and each change of
-  a configuration value in the database updates a message with the complete config that can be read via the api,
-  like the types (developer, 2026-12-13); checked: this exists already as a cache, not as a file: `api/config`
-  answers with the complete config of the pod (`config_numbers::load_cfg`), cached per user in the `db_cache` rows
-  `system_config`, `ui_config` and `user_config` (`cache/cfg_<user id>.json` with `CACHE=file`) and dropped by each
-  change of a config value (`frontend::drop_cached_pages`, `import_file::drop_config_cache`) or after `CACHE_TIME`,
-  so that the next call builds it again from the database; the types of `api/typeLists` (`api\ui_config::get`) are
-  the `types` row of `db_cache`, dropped by `db_cache::del_types`; `type_lists.json` and `ui_config.json` in
-  `src/test/resources/api/` are not files of a pod, but mainly the prepared cache of faster test runs
-  (`docs/llm/testing.md`); `bin/pinned_pages.php` already takes the languages from the type lists of the database
-  (`application::open_db`), which are never older than the `types` row; so no new file is needed, and the pinned
-  pages read the database directly (developer, 2026-12-13, task 1 above)
-- a new key of a program update, e.g. a new pinned view, is missing in the database of an existing pod, because
-  `config.yaml` is imported only when the database is created (`sql_db` setup → `import_file::import_config_yaml`),
-  and neither `update-program` nor `upgrade-database` of `script/server_admin.sh` imports it: should the database
-  upgrade import the keys of `config.yaml` that the database does not have, without changing a value that an admin
-  has changed, or does an admin add a new pinned view in the settings? -> `update-program` and `upgrade-database`
-  check `config.yaml` for changes and apply them to the database (developer, 2026-12-13; first section of
-  `pending_prio_2.md`)
 - does the button of task 3 stay for a manual run, e.g. after a failed job, or is it dropped, because a change of a
   pinned value adds the job (task 2) and `update-program` writes the pages anyway?
-- do the English texts of the start page (`welcome text`, `intro link`, `search text`, `login text` below `startup`)
-  also come from the database, so that an admin can change them, or do they stay in `config.yaml`?
-
-##### Answer of the developer
-
--> the config.yaml should be used for the initial setup of the database, but once the config is loaded the database should be used as the prime source
 
 ## the start view in a language: the table and the chart of `view.php?m=1&dla=table_chart&q=de`
 

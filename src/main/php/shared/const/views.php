@@ -825,6 +825,13 @@ class views
         self::FORMULA_EDITOR_ID,
     ];
 
+    // the code ids of the editors, which are no test views, so TEST_VIEW_IDS does not have them
+    const array EDITOR_CODE_IDS = [
+        self::TABLE_EDITOR_ID => self::TABLE_EDITOR,
+        self::CALCULATOR_EDITOR_ID => self::CALCULATOR_EDITOR,
+        self::FORMULA_EDITOR_ID => self::FORMULA_EDITOR,
+    ];
+
     // system masks that have a source as the main object
     const array SOURCE_MASKS_IDS = [
         self::SOURCE_ADD_ID,

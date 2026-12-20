@@ -106,9 +106,6 @@ class pod_check
     const string FORWARD_PATTERN = '#http-equiv="refresh" content="0; url=([^"]*)"#';
     // the languages of the static start pages, of which pinned_pages writes those with a translation file
     const array START_PAGE_LANGUAGES = [languages::DEFAULT, ...languages::DATA_LANGUAGES];
-    // the views that a visitor cannot open, so the pod decides which other view the visitor gets: the views of an
-    // admin and, with the default config.yaml, the views that change data
-    const array VISITOR_DENIED_IDS = [...views::ADMIN_MASK_IDS, ...views::IP_BLOCKED_MASKS_IDS];
     // what is named for a wrong page behind its url
     const string ISSUE_SEP = '; ';
     const string ISSUE_NO_ANSWER = 'gets no http answer within ' . self::PAGE_TIMEOUT . ' s';
@@ -519,15 +516,21 @@ class pod_check
     /**
      * @param array $view_names the name of each view by its code id e.g. of view_names()
      * @param int $msk_id the pinned id of the view e.g. views::LOGIN_ID
-     * @return string the name of the view, '' for any title if a visitor gets another view or if the view has no name,
-     *                which views_without_name names
+     * @return string the name of the view that a visitor gets, '' for any title if config.yaml decides which one or if
+     *                the view has no name, which views_without_name names
      */
     private function view_title(array $view_names, int $msk_id): string
     {
         $result = '';
-        $code_id = new views()->id_to_code_id($msk_id);
-        $denied = in_array($msk_id, self::VISITOR_DENIED_IDS);
-        if (!$denied and array_key_exists($code_id, $view_names)) {
+        $shown_id = $msk_id;
+        // a visitor gets the start view instead of an admin view (frontend::admin_mask_denied)
+        if (in_array($msk_id, views::ADMIN_MASK_IDS)) {
+            $shown_id = views::START_ID;
+        }
+        $code_id = new views()->id_to_code_id($shown_id);
+        // the default config.yaml blocks the views that change data for a visitor
+        $may_be_blocked = in_array($shown_id, views::IP_BLOCKED_MASKS_IDS);
+        if (!$may_be_blocked and array_key_exists($code_id, $view_names)) {
             $result = $view_names[$code_id];
         }
         return $result;

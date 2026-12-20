@@ -213,10 +213,17 @@ class pod_check_tests
         $test_name = '... and by its id, so that a moved id is found';
         $by_id = $html->page_url([url_var::MASK => views::START_ID]);
         $t->assert($test_name, $pages[$by_id], views::START_NAME);
-        // e.g. a visitor of the admin view gets the start view
-        $test_name = 'a view that a visitor cannot open is checked with any title';
+        // so an admin view that a pod with moved ids shows to a visitor is found
+        $test_name = 'an admin view is checked with the name of the start view, which a visitor gets';
         $admin = $html->page_url([url_var::MASK => views::ADMIN_MAIN]);
-        $t->assert($test_name, $pages[$admin], '');
+        $t->assert($test_name, $pages[$admin], views::START_NAME);
+        $test_name = '... also if it changes data';
+        $user_edit = $html->page_url([url_var::MASK => views::USER_ADMIN_EDIT_ID]);
+        $t->assert($test_name, $pages[$user_edit], views::START_NAME);
+        // negative: config.yaml decides whether a visitor gets e.g. the edit view or the view of the word
+        $test_name = 'a view that may be blocked for a visitor is checked with any title';
+        $word_edit = $html->page_url([url_var::MASK => views::WORD_EDIT]);
+        $t->assert($test_name, $pages[$word_edit], '');
         // negative: a get of the logout is an action, which the check never starts
         $test_name = 'a view whose get is an action is not called';
         $logout = $html->page_url([url_var::MASK => views::LOGOUT]);

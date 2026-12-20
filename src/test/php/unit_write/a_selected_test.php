@@ -415,15 +415,17 @@ class a_selected_test extends all_unit_tests
         // be written in the log of php; the status line of a slow api call names the last data step and sql;
         // a message that differs only at its end is not repeated;
         // the progress line of the test log names the sql that runs and its first parameters
-        new sys_log_tests()->run($this);
+        //new sys_log_tests()->run($this);
         // the write of the static pages of the pinned views and the removal of the outdated ones
         //new pinned_pages_tests()->run($this);
         // the ansible role and install.sh run the same scripts, ending with the check of the installed pod and its pages
-        //new install_steps_tests()->run($this);
-        // the check of one answer of a page and the pages that bin/pod_check.php calls
-        //new pod_check_tests()->run($this);
+        // and the role writes the pages of the pinned views in every initial install
+        new install_steps_tests()->run($this);
+        // the check of one answer of a page and the pages that bin/pod_check.php calls, the admin views with the
+        // title of the start view
+        new pod_check_tests()->run($this);
         // the results of the test groups that run beside the unit tests and the view tests of each group
-        new test_processes_tests()->run($this);
+        //new test_processes_tests()->run($this);
         // the language in changes_norm and changes_big (group translation wave 1)
         // and a change of another author without a warning that the user ids do not match
         //new change_log_tests()->run($this);
@@ -443,7 +445,8 @@ class a_selected_test extends all_unit_tests
         //new horizontal_tests()->run($this);
         //new permission_tests()->run($this);
         // the explanation of the start view by the description of its pinned view; the closed warning of a blocked link (task 9)
-        //new system_view_ui_tests()->run($this);
+        // and the view of a url by its code id for the block of an ip user
+        new system_view_ui_tests()->run($this);
         // the sql of a name in a language with IS TRUE before the sub-select of the translations (L4d follow-up 3)
         //new word_tests()->run($this, $ui_unit->dto->typ_lst_cache);
         // each word of an update written once, also without any sql function in the database;
@@ -452,9 +455,9 @@ class a_selected_test extends all_unit_tests
         //new verb_tests()->run($this);
         // a unit triple without from phrase is loaded with its to phrase
         // and the add form without a from phrase writes no warning
-        new triple_tests()->run($this);
+        //new triple_tests()->run($this);
         // a triple with the link of another triple and another name, also if the other triple is added after the first check
-        new triple_list_tests()->run($this);
+        //new triple_list_tests()->run($this);
         //new phrase_tests()->run($this);
         // the selection by type of a triple that is known by its id, name and type only
         // and the phrases that the add view asks for or offers for a new global problem
@@ -463,7 +466,7 @@ class a_selected_test extends all_unit_tests
         // the name and the description of a group in every language (group translation wave 1)
         // and the standard row of a group with its description;
         // one pattern of several phrases finds a group id with any of them
-        new group_tests()->run($this);
+        //new group_tests()->run($this);
         //new group_list_tests()->run($this);
         //new term_tests()->run($this);
         // the terms of a list selected by their ids
@@ -478,7 +481,7 @@ class a_selected_test extends all_unit_tests
         // and the source in the changed fields of a value compared with the standard row
         //new value_tests()->run($this);
         // the select of one table of the union of a value list by phrases names its table once e.g. value_list_big_by_phr
-        new value_list_tests()->run($this);
+        //new value_list_tests()->run($this);
         // a result of several figures is one of the user only for a figure of the user
         //new formula_tests()->run($this);
         // the city population formula with sum( instead of the html entity of country.json
@@ -508,7 +511,7 @@ class a_selected_test extends all_unit_tests
         // and the import files with the translations of wave T2
         // and two triples of one file with the same link but different names
         // and the response time of the progress messages read once per import
-        new import_tests()->run($this);
+        //new import_tests()->run($this);
         // every converted wikidata value names the source wikidata
         //new wikidata_tests()->run($this);
         // the language in changes_norm and changes_big of both zukunft_structure.sql (group translation wave 1)
@@ -686,7 +689,7 @@ class a_selected_test extends all_unit_tests
             // rendered into resources/web/html/use_cases/pv_lifetime_balance_no_js.html next to the
             // hand made sample, the other sections are listed to be switched on when needed
             // with the preload of the unit megawatt hour and its formula, which the kWh to MWh conversion of the PV balance needs
-            new system_read_tests()->run($this);
+            //new system_read_tests()->run($this);
             // the object for the single sections below, if the whole run is switched off
             $msk_tests = new system_views_read_tests();
             //$msk_tests->run($this);
@@ -765,7 +768,7 @@ class a_selected_test extends all_unit_tests
             // the db read tests in the order of all_unit_read_tests::run_unit_db_tests
             // a query of a call with status lines has the same result as a blocking query (log 2026-12-18_npp_page_loading.md)
             // and its status line names the union that runs (pending.md, the slow read of the values of the NPP page)
-            new sql_db_read_tests()->run($this);
+            //new sql_db_read_tests()->run($this);
             // the failed login of an unknown user is removed from the system log
             //new user_read_tests()->run($this);
             //new protection_read_tests()->run($this);
@@ -812,7 +815,7 @@ class a_selected_test extends all_unit_tests
             //new change_log_read_tests()->run($this);
             // only the open entries of this run count, each named after the code that has written it and no longer
             // after the log functions
-            //new sys_log_read_tests()->run($this);
+            new sys_log_read_tests()->run($this);
             //new job_read_tests()->run($this);
             //new type_lists_ui_tests()->run($this, $ui);
             //new word_ui_read_tests()->run($this, $ui);
@@ -823,7 +826,7 @@ class a_selected_test extends all_unit_tests
             // the bank csv converted with the context "parent portfolio", a triple of the main data
             // and the phrase names of a value in the status line of its export;
             // the progress line of its slow read names the sql and its first parameters
-            new phrase_data_read_tests()->run($this);
+            //new phrase_data_read_tests()->run($this);
             //$msk_tests->run_web_frontend($this);
             // the new api formulaLinkList with its fixture formula_link_list_by_formula
             //new api_tests()->run($this);
@@ -842,9 +845,10 @@ class a_selected_test extends all_unit_tests
             // the digits of a chemical formula as subscript and the end of the status lines with the api answer
             // and the start of a plain page before the setup with the steps of the setup
             // and the escaped name of an object
-            new base_ui_tests()->run($this);
+            //new base_ui_tests()->run($this);
             // the error of a user form without id names no typed password and no session token
-            //new user_ui_tests()->run($this);
+            // the url var of the user to edit, whose view id has moved to url_var::view_id
+            new user_ui_tests()->run($this);
             // the snapshot of every component type, whose list of all languages is in up to three columns now
             //new horizontal_ui_tests()->run($this, $ui);
             // only the change or the delete of a word needs its id (url_is_change_action)
@@ -881,7 +885,7 @@ class a_selected_test extends all_unit_tests
             //new view_ui_tests()->run($this, $ui);
             //new view_list_ui_tests()->run($this);
             // the title of a component page, the name of an object and the cancel button of a confirm page write no warning
-            new component_ui_tests()->run($this);
+            //new component_ui_tests()->run($this);
             //new component_list_ui_tests()->run($this);
             //new process_catch_ui_tests()->run($this);
             // the operands of the frontend calculation found by the index of formula_calc
@@ -895,9 +899,9 @@ class a_selected_test extends all_unit_tests
             //new language_ui_tests()->run($this);
             // task 6: the NPP page in German from the pod within the 30 s of php,
             // whose status line names the union of the values that runs e.g. value_list_by_phr_lst_all_p538
-            new language_ui_tests()->run_npp_ch_vote_pod($this);
+            //new language_ui_tests()->run_npp_ch_vote_pod($this);
             // the changes of the component of a component page
-            new change_log_ui_tests()->run($this);
+            //new change_log_ui_tests()->run($this);
             //new sys_log_ui_tests()->run($this);
             //new job_ui_tests()->run($this);
             //new config_tree_ui_tests()->run($this);
@@ -989,7 +993,8 @@ class a_selected_test extends all_unit_tests
             //new word_write_tests()->run($this);
             // an empty word list has no parents without a warning (task 9)
             //new word_list_write_tests()->run($this);
-            //new verb_write_tests()->run($this);
+            // the reload before an update keeps the user (db_object_seq_id::load_db)
+            new verb_write_tests()->run($this);
             //new triple_write_tests()->run($this);
             //new triple_write_tests()->run_del_owner_change($this);
             //new phrase_write_tests()->run($t);
@@ -1034,6 +1039,7 @@ class a_selected_test extends all_unit_tests
             //new api_write_tests()->run($this);
             // the config import drops the cached answer of the config api and a config load from the cache has its age;
             // a repeated import keeps a triple and an import with the same link and another name renames it
+            // and an update of the cached config writes no warning that the user ids do not match
             new import_write_tests()->run($this);
             // the calculator file sent again through the json api like the import button of the calculator editor
             //new import_write_tests()->run_api_json($this);

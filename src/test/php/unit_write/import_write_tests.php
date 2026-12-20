@@ -515,6 +515,14 @@ class import_write_tests
             $cac_time = $cac->last_update?->format(DATE_ATOM);
             $t->assert($test_name, $snap, $cac_time);
             $msg->reset();
+            // e.g. two requests of one user at the same time: the second updates the row that the first has added
+            $test_name = 'an update of the cached config is saved';
+            $cac->last_update = new DateTime();
+            $sys_msg = new user_message(user::system());
+            $sys_msg->log_test_only = true;
+            $t->assert_true($test_name, $cac->save($sys_msg));
+            $test_name = '... without a warning that the user ids do not match';
+            $t->assert($test_name, $sys_msg->log_test_txt, '');
             $test_name = 'the answer of the config api is cached';
             $cac_page = new db_cache_page();
             $cfg_par = [url_var::CONFIG_PART => api::CONFIG_FRONTEND];

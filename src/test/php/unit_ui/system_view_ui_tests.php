@@ -436,6 +436,37 @@ class system_view_ui_tests
         $t->assert_true($test_name, in_array(views::FORMULA_EDITOR_ID, views::IP_BLOCKED_MASKS_IDS));
         $test_name = 'the calculator is not blocked for an ip user';
         $t->assert_false($test_name, in_array(views::CALCULATOR_ID, views::IP_BLOCKED_MASKS_IDS));
+        // http/view.php blocks the view of the url before the view cache is loaded, so in any way to name it
+        $test_name = 'the view of a url is found by its id';
+        $msk_id = url_var::view_id_of_url([url_var::MASK => (string)views::WORD_EDIT_ID]);
+        $t->assert($test_name, $msk_id, views::WORD_EDIT_ID);
+        $test_name = '... and by its code id';
+        $msk_id = url_var::view_id_of_url([url_var::MASK => views::WORD_EDIT]);
+        $t->assert($test_name, $msk_id, views::WORD_EDIT_ID);
+        $test_name = '... also in the human format of the url';
+        $msk_id = url_var::view_id_of_url([url_var::MASK_HUMAN => views::WORD_EDIT]);
+        $t->assert($test_name, $msk_id, views::WORD_EDIT_ID);
+        $test_name = '... which counts if the url names both, like in url_mapper::url_to_standard';
+        $both = [url_var::MASK => views::START_ID, url_var::MASK_HUMAN => views::WORD_EDIT];
+        $msk_id = url_var::view_id_of_url($both);
+        $t->assert($test_name, $msk_id, views::WORD_EDIT_ID);
+        $test_name = 'each view blocked for an ip user is found by its code id';
+        $code_ids = views::TEST_VIEW_IDS + views::EDITOR_CODE_IDS;
+        $missing = array_diff(views::IP_BLOCKED_MASKS_IDS, array_keys($code_ids));
+        $t->assert($test_name, $missing, []);
+        $test_name = '... e.g. the calculator editor';
+        $msk_id = url_var::view_id_of_url([url_var::MASK => views::CALCULATOR_EDITOR]);
+        $t->assert($test_name, $msk_id, views::CALCULATOR_EDITOR_ID);
+        // negative: no view, an unknown code id and a list of views, which is user input too
+        $test_name = 'a url without a view has no view id';
+        $msk_id = url_var::view_id_of_url([]);
+        $t->assert($test_name, $msk_id, 0);
+        $test_name = '... and a url with an unknown code id';
+        $msk_id = url_var::view_id_of_url([url_var::MASK => views::START_NAME]);
+        $t->assert($test_name, $msk_id, 0);
+        $test_name = '... and a url with a list of views';
+        $msk_id = url_var::view_id_of_url([url_var::MASK => [views::WORD_EDIT_ID]]);
+        $t->assert($test_name, $msk_id, 0);
         // the calculator editor of a triple e.g. the example PV installation gets the phrase of the url
         $test_name = 'the calculator editor shows a word or a triple';
         $t->assert_true($test_name, in_array(views::CALCULATOR_EDITOR_ID, views::PHRASE_MASKS_IDS));

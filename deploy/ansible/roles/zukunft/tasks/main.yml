@@ -79,10 +79,10 @@
 
     # the last step that changes the pod, because the start pages and the short urls e.g. /pv of the repository link
     # the ids of the developer pod; the program update writes them again (see bin/pinned_pages.php)
-    # needs the config and the sample data of the full load, which is only imported if the tests are run
+    # also on prod, because the setup of the database imports the phrases of the pinned views
     - name: Write the pages of the pinned views with the ids of this pod
       ansible.builtin.command: "{{ zukunft_www_root }}/script/server_admin.sh update-pinned-pages"
-      when: zukunft_initial_install and zukunft_run_tests
+      when: zukunft_initial_install
       tags: [zukunft, zukunft_setup]
 
     # the last step, like the end of script/install.sh, and in every run, also on prod and after an update, because

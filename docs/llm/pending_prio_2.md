@@ -1,5 +1,44 @@
 # pending prio 2
 
+## the unit and db read tests in parallel
+
+### 1. groups of read tests as own processes
+
+Open points of the test groups (`docs/llm/testing.md` "Groups of db read tests run beside the unit tests"):
+- "the login of the admin user for the web tests has failed" is in `docs/llm/log/2026-12-19_test_log.txt` for the main
+  process and for all six groups. The cause is open; the load of the groups is unlikely, because the main process fails
+  before the first group starts. So these tests are skipped although the run has 0 errors: the user api get tests (by id
+  and by text), the calculator pdf tests, the session check tests and the json api import tests
+- `db_caches` has no unique index, so two groups that miss the same page at the same time can each add a row
+
+## the slow import of many triples
+
+### 1. the save of the unchanged values of a repeated import
+
+There is no easy way yet: the second import of the ABB xbrl fileset saves the 2403 unchanged values with only about 36 per
+second (about 66 seconds, `docs/llm/log/2026-12-19_test_log.txt` line 5865 and following).
+
+## the read of the results by the source phrases
+
+### 1. the parameters and one pattern for the results of any source phrase
+
+Not urgent, because nothing calls `result_list::load_by_src` yet, only the unit tests call `load_sql_by_src`:
+- `load_by_src` calls `load_sql_by_src` without `$usr_tbl`, so each later parameter is used one too early: `$or` as
+  `$usr_tbl`, `$limit` as `$or`, which is then always true, and `$page` as `$limit`
+- `load_sql_by_src` does not use `$limit` and `$page`, so the read has no limit
+- `load_sql_by_src` with `$or` matches the `group_id` with one pattern per phrase. One pattern for all phrases like in
+  `sandbox_value_list::load_sql_by_phr_lst_multi` (`group_id_url::KEY_OR`) is faster: for 538 phrases on the 6397 rows
+  of `values` 0.11 instead of 5.0 seconds
+
+## the status line of a slow api call during one long step
+
+### 1. a status line also during a request to an external source
+
+A request to wikidata, wikipedia or conceptnet waits with a blocking `file_get_contents` (`import_wikidata`,
+`ref_link_wikipedia`, `ref_link_conceptnet`), so an api call sends no status line until the external answer is there. In
+`docs/llm/log/2026-12-19_test_log.txt` (line 5128) this is most likely the 5.8 seconds of `api_ctrl` in the call for the
+word suggestions. To check first: whether a page that asks for the status lines makes such a call.
+
 ## the period between two lines of the test log
 
 Based on `docs/llm/log/2026-12-19_test_log.txt` (6123 lines with a time, 4547 seconds), for the target of "test log"
@@ -2522,8 +2561,6 @@ the import result view shows only the summary message; its description asks for 
 the counters of the import object (import::words_done ...) are filled only by import::put, not by import::put_json, which the api and the upload use (import::counts is filled from the data object instead); decide whether the old counters and import::status_text go
 
 the import view has the component "system form button import" next to the upload form, which is no part of the form and has no function, because the upload form has its own submit
-
-the upload form posts to /http/view.php?m=import, the code id of the view, which the frontend maps to the view id, but the check of http/view.php for a change of an ip user (views::IP_BLOCKED_MASKS_IDS) compares the raw mask and misses it; the upload is still refused by user::can_import, but the form should post the view id
 
 the put of api/json (the import of the calculator editor) does not check user::can_import (decided by the developer for the upload of the import view); decide whether a normal user may import only into the own sandbox
 

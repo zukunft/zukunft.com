@@ -844,7 +844,8 @@ class db_object_seq_id extends db_object
         // read the database values to be able to check if something has been changed;
         // done first, because it needs to be done for user and general object values
         $db_rec = clone $this;
-        $db_rec->reset();
+        // with the user, because the mapper compares it with the user of the row e.g. of a cached config
+        $db_rec->reset(true);
         if ($db_rec->load_by_id($this->id(), $msg) != $this->id()) {
             $msg->add(msg_id::FAILED_RELOAD_CLASS, [
                 msg_id::VAR_CLASS_NAME => $class_name

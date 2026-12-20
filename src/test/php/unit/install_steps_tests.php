@@ -73,6 +73,10 @@ class install_steps_tests
     const string ANSIBLE_BLOCK = 'block';
     // the key of the command of a task with arguments e.g. the composer install with its folder
     const string ANSIBLE_CMD = 'cmd';
+    // the key of the condition of a task and the conditions of an initial install with and without the tests
+    const string ANSIBLE_WHEN = 'when';
+    const string WHEN_INITIAL = 'zukunft_initial_install';
+    const string WHEN_INITIAL_TESTS = self::WHEN_INITIAL . ' and zukunft_run_tests';
     // a script of the program in a command of the role e.g. "php {{ zukunft_www_root }}/test/test.php" with its
     // sub-command e.g. "update-pinned-pages" of server_admin.sh
     const string ROLE_SCRIPT_PATTERN = '/\{\{ zukunft_www_root \}\}\/(\S+)( [a-z-]+)?/';
@@ -185,6 +189,14 @@ class install_steps_tests
         $steps_before_check = array_slice($role_steps, 0, -count(self::CHECK_STEPS));
         $last_change = (string)end($steps_before_check);
         $t->assert($test_name, $last_change, self::PINNED_PAGES_STEP);
+        // like install.sh, because prod runs no tests, but its ids also differ from those of the repository
+        $test_name = '... in every initial install, also on prod';
+        $condition = $this->step_condition(test_files::ANSIBLE_MAIN_TASKS, self::PINNED_PAGES_STEP);
+        $t->assert($test_name, $condition, self::WHEN_INITIAL);
+        // negative: the full load needs the tests, so it never runs on prod
+        $test_name = '... but the full load only with the tests';
+        $condition = $this->step_condition(test_files::ANSIBLE_MAIN_TASKS, self::FULL_LOAD_STEP);
+        $t->assert($test_name, $condition, self::WHEN_INITIAL_TESTS);
         // e.g. the ids of the views and the pages that the update of the pinned pages has written are checked after it
         $test_name = '... followed by the check of the installed pod and of its pages as the last steps';
         $check_steps = array_slice($role_steps, -count(self::CHECK_STEPS));
@@ -390,6 +402,24 @@ class install_steps_tests
             } else {
                 $command = $this->task_command($task);
                 $result = array_merge($result, $this->role_command_steps($command));
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $task_file the path of the task file of the role with the block of the install
+     * @param string $step a script of the program that a task of the block runs e.g. self::PINNED_PAGES_STEP
+     * @return string the condition of the task, '' if the task has none or if no task runs the script
+     */
+    private function step_condition(string $task_file, string $step): string
+    {
+        $tasks = yaml_parse_file($task_file);
+        $result = '';
+        foreach ($tasks[0][self::ANSIBLE_BLOCK] ?? [] as $task) {
+            $steps = $this->role_command_steps($this->task_command($task));
+            if (in_array($step, $steps)) {
+                $result = (string)($task[self::ANSIBLE_WHEN] ?? '');
             }
         }
         return $result;
