@@ -43,6 +43,7 @@ use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 include_once paths::MODEL_IMPORT . 'import_wikidata.php';
 include_once paths::MODEL_IMPORT . 'import_wikidata_preview.php';
 include_once html_paths::EXECUTE . 'system_page.php';
+include_once html_paths::HTML . 'html_base.php';
 include_once html_paths::SYSTEM . 'wikidata_import.php';
 include_once test_paths::UNIT . 'wikidata_tests.php';
 
@@ -55,6 +56,7 @@ use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\main\php\web\component\execute\system_page;
+use Zukunft\ZukunftCom\main\php\web\html\html_base;
 use Zukunft\ZukunftCom\main\php\web\system\wikidata_import;
 use Zukunft\ZukunftCom\main\php\web\user\user_message;
 use Zukunft\ZukunftCom\test\php\const\files as test_files;
@@ -102,6 +104,23 @@ class wikidata_import_ui_tests
 
         $test_name = '... and returns to the page of the phrase';
         $t->assert_text_contains($test_name, $html, url_var::BACK . url_var::MASK . '" value="' . views::TRIPLE_ID);
+        // negative: the preview of a phrase does not ask for a wikidata id
+        $test_name = '... without the field of the wikidata id';
+        $key_field = html_base::NAME . '="' . url_var::EXTERNAL_KEY . '"';
+        $t->assert_text_not_contains($test_name, $html, $key_field);
+
+        $test_name = 'the url of the refresh icon names the phrase of the preview';
+        $t->assert_true($test_name, $imp->has_item($url));
+        // negative: e.g. a typed url of the preview without the phrase or the wikidata id
+        $test_name = '... but a url with only the view names nothing to preview';
+        $url_none = [url_var::MASK => views::IMPORT_PREVIEW_ID];
+        $t->assert_false($test_name, $imp->has_item($url_none));
+        $test_name = 'the preview without a phrase or a wikidata id asks for the wikidata id';
+        $none_msg = new user_message();
+        $html_none = $page->import_preview($none_msg, $url_none, true, new wikidata_import());
+        $t->assert_text_contains($test_name, $html_none, $key_field);
+        $test_name = '... without an error for the user';
+        $t->assert_true($test_name, $none_msg->is_ok());
 
         $test_name = 'a conflict with an own value of the user is imported with the word wikidata';
         $vars = [msg_id::VAR_NAME => import_wikidata_preview::CONFLICT_WORD];

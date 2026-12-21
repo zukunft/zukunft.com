@@ -8,8 +8,9 @@
 
     names each wrong page of the pod: the views by their code id and by their id, the start pages and the short urls
     (see src/test/php/utils/pod_check.php); safe on a production pod, because it only reads the pages and never sends a
-    form; the last step of script/install.sh and of the ansible role, which count the "test errors" of its last line and
-    an exit code other than 0, which it gives if the check could not start e.g. without the url of the pod
+    form; without a url it checks the own pod (THIS_URL); the last step of script/install.sh and of the ansible role,
+    which count the "test errors" of its last line and an exit code other than 0, which it gives if the check could not
+    start e.g. with an empty url
 
     without database and without the start of the backend or the frontend, only with their classes and consts
 
@@ -75,8 +76,8 @@ const TEST_CONST_PATH = TEST_PHP_PATH . 'const' . DIRECTORY_SEPARATOR;
 include_once TEST_CONST_PATH . 'paths.php';
 include_once test_paths::UTILS . 'pod_check.php';
 
-// the url of the pod e.g. https://www.zukunft.com/ as the first argument
-$pod_url = '';
+// the url of the pod e.g. https://www.zukunft.com/ as the first argument, else the own pod e.g. for a start by the IDE
+$pod_url = THIS_URL;
 if ($argc > 1) {
     $pod_url = $argv[1];
 }

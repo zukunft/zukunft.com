@@ -9558,6 +9558,7 @@
     \-- load - section for function load not yet defined that it should be api in /system/wikidata_import.php
     \-- confirmed_import - section for function confirmed_import not yet defined that it should be api in /system/wikida
             ta_import.php
+    \-- has_item - section for function has_item not yet defined that it should be api in /system/wikidata_import.php
     \-- checksum - section for function checksum not yet defined that it should be api in /system/wikidata_import.php
     \-- html - section for function html not yet defined that it should be html in /system/wikidata_import.php
     \-- key_form - section for function key_form not yet defined that it should be html in /system/wikidata_import.php
@@ -10107,6 +10108,8 @@
     \-- confirmed_import
         \-- wikidata_import - the import json of the preview that the user has confirmed,
                  but only if the preview of the backend is still
+    \-- has_item
+        \-- wikidata_import - @param array $url_arr the url vars of the preview page
     \-- checksum
         \-- wikidata_import - @return string the checksum of the import json,
                  so that the confirm imports only what the user has seen

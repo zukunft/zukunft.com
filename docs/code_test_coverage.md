@@ -13,7 +13,7 @@ src/main/php, api, http or src/test/php calls, for the developer to decide per
 function whether it is removed or kept; a function whose name appears as a quoted
 text may be called by name e.g. as a callable or a property hook and is marked
 
-2081 of 6925 public functions have at least 2 unit test calls; the 4622 functions below do not; the 222 functions of the last section are called nowhere
+2082 of 6926 public functions have at least 2 unit test calls; the 4622 functions below do not; the 222 functions of the last section are called nowhere
 
 ## 1761 functions of main backend have no test at all
 
@@ -2031,7 +2031,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- code_id_to_id - 0 unit test calls
 ```
 
-## 889 functions of frontend have no test at all
+## 888 functions of frontend have no test at all
 
 ```
 \-- ListBase
@@ -2681,7 +2681,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- formula_editor_selector - 0 unit test calls
     \-- formula_result_compare - 0 unit test calls
     \-- formula_test - 0 unit test calls
-    \-- import_preview - 0 unit test calls
     \-- process - 0 unit test calls
     \-- process_list - 0 unit test calls
     \-- process_progress - 0 unit test calls
@@ -4563,7 +4562,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- table_extension - 5 unit test calls shared by 7 classes
 ```
 
-## 568 functions of frontend have incomplete tests
+## 569 functions of frontend have incomplete tests
 
 ```
 \-- ListBase
@@ -4998,6 +4997,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- about_body - 1 unit test calls shared by 2 classes
     \-- api_status_script - 1 unit test calls
     \-- calculator_editor - 1 unit test calls
+    \-- import_preview - 1 unit test calls
     \-- sandbox - 1 unit test calls
     \-- value_details - 1 unit test calls
     \-- wikidata_key_form - 1 unit test calls

@@ -9,10 +9,10 @@ browser: librewolf, timer resolution: 0.02 ms
 | | sample | generated page |
 |---|---:|---:|
 | html size (kB) | 550 | 830 |
-| load until the test script (ms) | 120.88 | 217.88 |
-| test call of the page load (ms) | 152.02 | 263.75 |
-| test call of the edits (ms) | 150.01 | 924.65 |
-| test call of the parts of an edit (ms) |  | 329.14 |
+| load until the test script (ms) | 166.04 | 278.14 |
+| test call of the page load (ms) | 317.32 | 364.73 |
+| test call of the edits (ms) | 404.29 | 928.57 |
+| test call of the parts of an edit (ms) |  | 385.68 |
 | fields measured | 0 | 10 |
 | fields not measured | 0 | 6 |
 
@@ -24,25 +24,25 @@ The steps that the page measures, each with the parts that it calls (4):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| calc result panel | step | 2.00 | 47.20 |
-| calc recalculate | step | 2.00 | 6.00 |
-| calc read only fields | step | 2.00 | 0.28 |
-| calc warnings | step | 2.00 | 0.08 |
+| calc result panel | step | 2.00 | 53.58 |
+| calc recalculate | step | 2.00 | 6.88 |
+| calc read only fields | step | 2.00 | 0.30 |
+| calc warnings | step | 2.00 | 0.10 |
 
 The functions and the html by their own time without the functions that they call (10 of 138):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| decimalsOf | function | 490.00 | 5.78 |
-| allKinds | function | 240.00 | 4.98 |
-| hasType | function | 21194.00 | 2.58 |
-| unitOf | function | 1152.00 | 2.36 |
-| isPercent | function | 8608.00 | 2.22 |
-| sorted | function | 1740.00 | 2.02 |
-| generalEntry | function | 24.00 | 1.70 |
-| scaledUnit | function | 1328.00 | 1.56 |
-| lowerChemicalDigits | function | 2.00 | 1.56 |
-| property | function | 4920.00 | 1.56 |
+| decimalsOf | function | 490.00 | 6.42 |
+| allKinds | function | 240.00 | 6.00 |
+| hasType | function | 21194.00 | 3.02 |
+| unitOf | function | 1152.00 | 2.76 |
+| isPercent | function | 8608.00 | 2.54 |
+| sorted | function | 1740.00 | 2.46 |
+| calculated | function | 890.00 | 2.00 |
+| generalEntry | function | 24.00 | 1.98 |
+| hasAll | function | 14690.00 | 1.72 |
+| lowerChemicalDigits | function | 2.00 | 1.68 |
 
 ## Most time consuming parts of the sample
 

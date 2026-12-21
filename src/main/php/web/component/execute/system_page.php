@@ -1235,7 +1235,8 @@ class system_page extends component
      * @param array $url_arr the url vars of the page with the phrase or the wikidata id and the back target
      * @param bool $test_mode true to show the given preview without a backend call, so without reading wikidata
      * @param wikidata_import $imp the preview to show in the test mode
-     * @return string the html code of the preview with the confirm
+     * @return string the html code of the preview with the confirm, or the form of the wikidata id if the url names
+     *                neither a phrase nor a wikidata id
      */
     function import_preview(
         user_message    $msg,
@@ -1244,10 +1245,16 @@ class system_page extends component
         wikidata_import $imp = new wikidata_import()
     ): string
     {
-        if (!$test_mode) {
-            $imp->load($url_arr, $msg);
+        // e.g. a typed url asks for the wikidata id like the admin view "Import from Wikidata"
+        if (!$imp->has_item($url_arr)) {
+            $result = $imp->key_form();
+        } else {
+            if (!$test_mode) {
+                $imp->load($url_arr, $msg);
+            }
+            $result = $imp->html($url_arr, $msg);
         }
-        return $imp->html($url_arr, $msg);
+        return $result;
     }
 
     /**

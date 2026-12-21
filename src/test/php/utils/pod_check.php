@@ -51,9 +51,12 @@ use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 include_once paths::MODEL_IMPORT . 'import_wikidata.php';
 include_once paths::MODEL_VIEW . 'view.php';
 include_once paths::SHARED_CONST . 'def.php';
+include_once paths::SHARED_CONST . 'files.php';
 include_once paths::SHARED_CONST . 'triples.php';
 include_once paths::SHARED_CONST . 'views.php';
 include_once paths::SHARED_CONST . 'words.php';
+include_once paths::SHARED_TYPES . 'view_types.php';
+include_once paths::MODEL_CONST . 'files.php';
 include_once paths::SHARED_CONST_FIELDS . 'fields.php';
 include_once paths::SHARED_CONST_FIELDS . 'view_fields.php';
 include_once paths::SHARED_ENUM . 'languages.php';
@@ -67,12 +70,14 @@ include_once html_paths::HTML . 'pinned_pages.php';
 // the file name of the list.csv for library::class_csv_file_path, which bin/pod_check.php does not load otherwise
 include_once test_paths::CONST . 'files.php';
 
+use Zukunft\ZukunftCom\main\php\cfg\const\files;
 use Zukunft\ZukunftCom\main\php\cfg\import\import_wikidata;
 use Zukunft\ZukunftCom\main\php\cfg\view\view;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
 use Zukunft\ZukunftCom\main\php\web\html\pinned_pages;
 use Zukunft\ZukunftCom\main\php\shared\api;
 use Zukunft\ZukunftCom\main\php\shared\const\def;
+use Zukunft\ZukunftCom\main\php\shared\const\files as files_shared;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\view_fields;
 use Zukunft\ZukunftCom\main\php\shared\const\triples;
@@ -82,6 +87,7 @@ use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\helper\Translator;
 use Zukunft\ZukunftCom\main\php\shared\library;
+use Zukunft\ZukunftCom\main\php\shared\types\view_types;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 
 class pod_check
@@ -92,10 +98,10 @@ class pod_check
     const int NO_ANSWER = 0;
     // longer than the first call of a page on zukunft.com (32 s), so that only a page that never ends is named
     const int PAGE_TIMEOUT = 60;
-    // the field of the php stream context that keeps the html of a page with an error status e.g. its internal error
-    const string HTTP_IGNORE_ERRORS = 'ignore_errors';
     // the separator of the path of a page below the url of the pod e.g. /index_de.html
     const string URL_SEP = '/';
+    // the code link csv of the view types (def::BASE_CODE_LINK_FILES) with the id of the type of the views for a phrase
+    const string VIEW_TYPE_CSV = 'view_types';
     // the texts of an internal error on a page outside ENV=prod: of internal_error_line and of log_fatal
     // (text_log_functions.php)
     const string ERROR_INTERNAL = 'ERROR internal ';
@@ -123,6 +129,13 @@ class pod_check
     // the last line of the check, which script/install.sh and the ansible role count, the same text as
     // test_base::SUMMARY_TEST_ERRORS, which is not loaded by bin/pod_check.php
     const string SUMMARY_ERRORS = ' test errors';
+    // the line that shows which page is called, if the check has written no line for the response time target
+    const string PROGRESS = 'progress checking %s, %.1f sec';
+
+    // the seconds without a line after which a progress line is written: the response time target of config.yaml
+    private float $progress_sec = def::FALLBACK_RESPONSE_TIME_TARGET;
+    // the time of the last line of the check
+    private float $last_line = 0;
 
 
     /*
@@ -138,15 +151,18 @@ class pod_check
      */
     function run(string $pod_url): int
     {
-        echo self::START . $pod_url . "\n";
+        $this->progress_sec = $this->response_time_target();
+        $this->line(self::START . $pod_url);
         $lib = new library();
         $csv_path = $lib->class_csv_file_path(view::class);
-        $view_names = $this->view_names($this->csv_lines($csv_path));
+        $view_csv = $this->csv_lines($csv_path);
+        $view_names = $this->view_names($view_csv);
+        $type_csv = $this->csv_lines(files::CODE_LINK_PATH . self::VIEW_TYPE_CSV . files::CSV);
         $errors = 0;
         foreach ($this->views_without_name($view_names) as $code_id) {
             $errors += $this->report($code_id, sprintf(self::ISSUE_NO_NAME, $csv_path));
         }
-        $pages = $this->pages($view_names);
+        $pages = $this->pages($view_names, $this->phrase_views($view_csv, $type_csv));
         foreach ($pages as $path => $title) {
             $url = $this->url($pod_url, $path);
             $errors += $this->report($url, $this->page_check($url, $title));
@@ -157,8 +173,63 @@ class pod_check
             $errors += $this->report($url, $this->forward_check($pod_url, $url, $title));
         }
         $checked = count($pages) + count($fwd_lst);
-        echo $checked . self::PAGES_CHECKED . $pod_url . "\n";
+        $this->line($checked . self::PAGES_CHECKED . $pod_url);
         return $errors;
+    }
+
+    /**
+     * @return float the seconds without a line after which a progress line is written: the response time target of
+     *               the frontend in config.yaml, read from the file, because the check runs without the database
+     */
+    private function response_time_target(): float
+    {
+        $yaml = yaml_parse_file(files_shared::CONFIG_YAML);
+        $usr_cfg = $yaml[words::THIS_SYSTEM][triples::SYSTEM_CONFIG][words::USER][words::DEFAULT] ?? [];
+        $response = $usr_cfg[words::FRONTEND][words::BEHAVIOUR][triples::RESPONSE_TIME] ?? [];
+        return (float)($response[words::TARGET][words::SYS_CONF_VALUE] ?? def::FALLBACK_RESPONSE_TIME_TARGET);
+    }
+
+    /**
+     * @param string $text a line of the check e.g. a wrong page with what is wrong
+     * @return void
+     */
+    private function line(string $text): void
+    {
+        echo $text . "\n";
+        $this->last_line = microtime(true);
+    }
+
+    /**
+     * write a progress line if the check has written no line for the response time target e.g. while a page that is
+     * not cached is created by the pod
+     *
+     * @param string $url the url of the page that is called
+     * @param float $start the time when the call of the page has started
+     * @return void
+     */
+    private function progress(string $url, float $start): void
+    {
+        $text = $this->progress_line($url, $start, microtime(true), $this->last_line);
+        if ($text != '') {
+            $this->line($text);
+        }
+    }
+
+    /**
+     * @param string $url the url of the page that is called
+     * @param float $start the time when the call of the page has started
+     * @param float $now the time of the check
+     * @param float $last_line the time of the last line of the check
+     * @return string the progress line with the seconds of the page if no line has been written for the response
+     *                time target, else ''
+     */
+    function progress_line(string $url, float $start, float $now, float $last_line): string
+    {
+        $result = '';
+        if ($now - $last_line >= $this->progress_sec) {
+            $result = sprintf(self::PROGRESS, $url, $now - $start);
+        }
+        return $result;
     }
 
 
@@ -199,8 +270,8 @@ class pod_check
     }
 
     /**
-     * @param array|null $headers the http answer headers of a request (http_get_last_response_headers), null without
-     *                            answer
+     * @param array|null $headers the http answer header lines of a request including those of a redirect, null
+     *                            without answer
      * @return int the http status of the last answer, which is the one of the page after a redirect e.g. to https,
      *             self::NO_ANSWER without answer
      */
@@ -274,13 +345,34 @@ class pod_check
     }
 
     /**
+     * @param array $view_csv the lines of the list.csv of the views
+     * @param array $type_csv the lines of the csv of the view types
+     * @return array the code ids of the views for a phrase, which show the search without a phrase
+     *               (frontend::is_phrase_missing)
+     */
+    function phrase_views(array $view_csv, array $type_csv): array
+    {
+        $type_ids = array_column($this->csv_rows($type_csv), view_fields::FLD_TYPE, fields::FLD_CODE_ID);
+        $phrase_type_id = $type_ids[view_types::PHRASE] ?? '';
+        $result = [];
+        foreach ($this->csv_rows($view_csv) as $row) {
+            $code_id = $row[fields::FLD_CODE_ID] ?? '';
+            if ($phrase_type_id != '' and $code_id != '' and ($row[view_fields::FLD_TYPE] ?? '') == $phrase_type_id) {
+                $result[] = $code_id;
+            }
+        }
+        return $result;
+    }
+
+    /**
      * @param array $view_names the name of each view by its code id e.g. of view_names()
+     * @param array $phrase_views the code ids of the views for a phrase e.g. of phrase_views()
      * @return array the name that the title of each page must have by the path of the page below the pod: each view by
      *               its code id and by its id, so that a moved id is found, and the start page of each language
      */
-    function pages(array $view_names): array
+    function pages(array $view_names, array $phrase_views): array
     {
-        return array_merge($this->view_pages($view_names), $this->start_pages());
+        return array_merge($this->view_pages($view_names, $phrase_views), $this->start_pages());
     }
 
     /**
@@ -294,7 +386,8 @@ class pod_check
         foreach (api::FORWARD_VIEWS as $path => $code_id) {
             // the get of the logout is an action, so it is never called
             if (!in_array($code_id, views::GET_ACTION_CODE_IDS, true)) {
-                $result[$path] = $this->view_title($view_names, $code_id);
+                // no short url opens a view for a phrase
+                $result[$path] = $this->view_title($view_names, $code_id, []);
             }
         }
         $pin_pag = new pinned_pages();
@@ -348,15 +441,29 @@ class pod_check
      */
     private function get(string $url): array
     {
-        $http = [
-            import_wikidata::HTTP_TIMEOUT => self::PAGE_TIMEOUT,
-            self::HTTP_IGNORE_ERRORS => true,
-        ];
-        $context = stream_context_create([import_wikidata::HTTP_CONTEXT => $http]);
-        // so that the headers of the page before are never taken for this one
-        http_clear_last_response_headers();
-        $html = @file_get_contents($url, false, $context);
-        $status = $this->status(http_get_last_response_headers());
+        $start = microtime(true);
+        $headers = [];
+        $curl = curl_init($url);
+        curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+        // the page after a redirect e.g. to https, whose status is the last of the headers (see status)
+        curl_setopt($curl, CURLOPT_FOLLOWLOCATION, true);
+        // no answer if the pod sends nothing for the page timeout, but a page that is still sent is waited for
+        curl_setopt($curl, CURLOPT_CONNECTTIMEOUT, self::PAGE_TIMEOUT);
+        curl_setopt($curl, CURLOPT_LOW_SPEED_LIMIT, 1);
+        curl_setopt($curl, CURLOPT_LOW_SPEED_TIME, self::PAGE_TIMEOUT);
+        curl_setopt($curl, CURLOPT_HEADERFUNCTION, function ($curl, string $header) use (&$headers): int {
+            $headers[] = trim($header);
+            return strlen($header);
+        });
+        // called about once per second also while the pod creates the page, so that the check shows what runs
+        curl_setopt($curl, CURLOPT_NOPROGRESS, false);
+        curl_setopt($curl, CURLOPT_XFERINFOFUNCTION, function () use ($url, $start): int {
+            $this->progress($url, $start);
+            return 0;
+        });
+        $html = curl_exec($curl);
+        curl_close($curl);
+        $status = $this->status($html === false ? null : $headers);
         return [$status, (string)$html];
     }
 
@@ -369,8 +476,27 @@ class pod_check
     {
         $result = 0;
         if ($issue != '') {
-            echo $name . ': ' . $issue . "\n";
+            $this->line($name . ': ' . $issue);
             $result = 1;
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $csv the lines of a csv file with the field names in the first line
+     * @return array each line below the header with the trimmed value by the field name
+     */
+    private function csv_rows(array $csv): array
+    {
+        $lib = new library();
+        $result = [];
+        if ($csv != []) {
+            // e.g. the code link csv has a space after each separator
+            $header = array_map('trim', $lib->csv_line_to_array($csv[0]));
+            foreach (array_slice($csv, 1) as $line) {
+                $fields = array_pad($lib->csv_line_to_array($line), count($header), '');
+                $result[] = array_combine($header, array_map('trim', array_slice($fields, 0, count($header))));
+            }
         }
         return $result;
     }
@@ -476,17 +602,18 @@ class pod_check
 
     /**
      * @param array $view_names the name of each view by its code id e.g. of view_names()
+     * @param array $phrase_views the code ids of the views for a phrase e.g. of phrase_views()
      * @return array the name that the title of each view page must have by its path, each view by its code id and by
      *               its id
      */
-    private function view_pages(array $view_names): array
+    private function view_pages(array $view_names, array $phrase_views): array
     {
         $html = new html_base();
         $result = [];
         foreach (views::TEST_VIEW_IDS as $msk_id => $code_id) {
             // the get of e.g. the logout is an action, so it is never called
             if (!in_array($code_id, views::GET_ACTION_CODE_IDS, true)) {
-                $title = $this->view_title($view_names, $code_id);
+                $title = $this->view_title($view_names, $code_id, $phrase_views);
                 $by_code = $html->page_url([url_var::MASK => $code_id]);
                 $by_id = $html->page_url([url_var::MASK => $msk_id]);
                 $result[$by_code] = $title;
@@ -516,15 +643,20 @@ class pod_check
     /**
      * @param array $view_names the name of each view by its code id e.g. of view_names()
      * @param string $code_id the code id of the view e.g. views::LOGIN
+     * @param array $phrase_views the code ids of the views for a phrase e.g. of phrase_views()
      * @return string the name of the view that a visitor gets, '' for any title if config.yaml decides which one or if
      *                the view has no name, which views_without_name names
      */
-    private function view_title(array $view_names, string $code_id): string
+    private function view_title(array $view_names, string $code_id, array $phrase_views): string
     {
         $result = '';
         // a visitor gets the start view instead of an admin view (frontend::admin_mask_denied)
         if (in_array($code_id, views::ADMIN_MASK_CODE_IDS, true)) {
             $code_id = views::START_CODE;
+        }
+        // a view for a phrase without a phrase shows the search with the hint to select a phrase first
+        if (in_array($code_id, $phrase_views, true)) {
+            $code_id = views::WORD_FIND;
         }
         // the default config.yaml blocks the views that change data for a visitor
         $may_be_blocked = in_array($code_id, views::IP_BLOCKED_MASKS_CODE_IDS, true);

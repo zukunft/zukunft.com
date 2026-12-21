@@ -40,7 +40,9 @@ use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
+include_once paths::MODEL_CONST . 'files.php';
 include_once paths::MODEL_VIEW . 'view.php';
+include_once paths::SHARED_CONST . 'def.php';
 include_once paths::SHARED_CONST . 'triples.php';
 include_once paths::SHARED_CONST . 'views.php';
 include_once paths::SHARED_CONST_FIELDS . 'view_fields.php';
@@ -54,10 +56,12 @@ include_once test_paths::CONST . 'triple_names.php';
 include_once test_paths::CREATE . 'test_config_trees.php';
 include_once test_paths::UTILS . 'pod_check.php';
 
+use Zukunft\ZukunftCom\main\php\cfg\const\files;
 use Zukunft\ZukunftCom\main\php\cfg\view\view;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
 use Zukunft\ZukunftCom\main\php\web\user\user_message;
 use Zukunft\ZukunftCom\main\php\shared\api;
+use Zukunft\ZukunftCom\main\php\shared\const\def;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\view_fields;
 use Zukunft\ZukunftCom\main\php\shared\const\triples;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
@@ -175,6 +179,18 @@ class pod_check_tests
         $test_name = '... and a request without answer has none';
         $status = $pod_chk->status(null);
         $t->assert($test_name, $status, pod_check::NO_ANSWER);
+        // e.g. a page that is not cached and is created by the pod for some seconds
+        $test_name = 'a page called longer than the response time target shows its progress';
+        $start = 100.0;
+        $now = $start + 2 * def::FALLBACK_RESPONSE_TIME_TARGET;
+        $line = $pod_chk->progress_line(self::POD_PAGE, $start, $now, $start);
+        $expected = sprintf(pod_check::PROGRESS, self::POD_PAGE, $now - $start);
+        $t->assert($test_name, $line, $expected);
+        // negative: shortly after a line no progress line interrupts the check
+        $test_name = '... but not shortly after the last line';
+        $last_line = $now - def::FALLBACK_RESPONSE_TIME_TARGET / 2;
+        $line = $pod_chk->progress_line(self::POD_PAGE, $start, $now, $last_line);
+        $t->assert($test_name, $line, '');
         $test_name = 'the url of a page is its path below the url of the pod';
         $url = $pod_chk->url(self::POD_URL, api::MAIN_SCRIPT);
         $t->assert($test_name, $url, self::POD_PAGE);
@@ -205,7 +221,17 @@ class pod_check_tests
         $t->assert_contains($test_name, $missing, views::LOGIN);
 
         $t->subheader($ts . 'pages');
-        $pages = $pod_chk->pages($view_names);
+        $type_csv = file(files::CODE_LINK_PATH . pod_check::VIEW_TYPE_CSV . files::CSV);
+        $phrase_views = $pod_chk->phrase_views($csv, $type_csv);
+        $pages = $pod_chk->pages($view_names, $phrase_views);
+        // e.g. the table of a phrase without a phrase opens the search with the hint to select a phrase first
+        $test_name = 'a view for a phrase is checked with the name of the search, which a visitor gets without phrase';
+        $table = $html->page_url([url_var::MASK => views::TABLE]);
+        $t->assert($test_name, $pages[$table], $view_names[views::WORD_FIND]);
+        // negative: a view of the system is no view for a phrase
+        $test_name = '... but the start view is no view for a phrase';
+        $is_phrase_view = in_array(views::START_CODE, $phrase_views, true);
+        $t->assert_false($test_name, $is_phrase_view);
         $test_name = 'a view is checked by its code id with its name';
         $by_code = $html->page_url([url_var::MASK => views::START_CODE]);
         $t->assert($test_name, $pages[$by_code], views::START_NAME);

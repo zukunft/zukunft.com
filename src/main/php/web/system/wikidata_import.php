@@ -137,6 +137,15 @@ class wikidata_import
 
     /**
      * @param array $url_arr the url vars of the preview page
+     * @return bool true if the url names the phrase or the wikidata id of the preview, false e.g. for a typed url
+     */
+    function has_item(array $url_arr): bool
+    {
+        return $this->request_vars($url_arr) != [];
+    }
+
+    /**
+     * @param array $url_arr the url vars of the preview page
      * @return array the url vars of the api call: the phrase or the wikidata id, empty if the url names none
      */
     private function request_vars(array $url_arr): array

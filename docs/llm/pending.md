@@ -21,25 +21,18 @@ About, the docs and the language switch with `q`
 - `reset_db.php` drops also the sql functions of the program, so every `test.php` starts with a new database, the
   case that the development pod never had; a new pod by `test.yml` with
   `zukunft_initial_install=true` on a local Debian 13 vm would also test the packages, apache, the `.env` and the
-  ansible steps (question of task 3)
+  ansible steps
 - `test/test_installation.php` runs on the pod itself without a database change: the pinned ids and the rows with a
   code id compared with the database (e.g. "login is 12 Login not 11 Login"), the unit tests and the db read tests
   that need no test row, and at the end each fixed row that a test has changed (log `2026-12-12_installation_test.md`);
   it is the last step of `script/install.sh` and of every run of the ansible role, also on prod, and its errors count
   in the result of the install
-- `bin/pod_check.php <url>` (task 3) calls the pages of a pod read-only and names each wrong page: the developer runs
-  it on localhost and on the local test pod, the llm on zukunft.com after each installation, and the install runs it
-  as its last step, so that its errors count in the result of the install
-- what the check finds on zukunft.com is added to the findings above and fixed in the order of the tasks below;
-  task 3 is still needed for the next installation, which starts with an empty database (`zukunft_reset_existing_db=true`), because the ids of a pod are given by its first import
-
-### 3. the check of a pod (`bin/pod_check.php`)
-
-log `docs/llm/log/2026-12-14_pod_check.md`. Open for the developer:
-
-- run `bin/pod_check.php` on a pod: no result of such a run is noted yet
-- test `test.yml` on a local Debian 13 vm before the next installation, if possible, for what a reset does not test: the
-  packages, apache, the `.env` and the ansible steps
+- `bin/pod_check.php <url>` (log `docs/llm/log/2026-12-14_pod_check.md`) calls the pages of a pod read-only and names
+  each wrong page: the developer runs it on localhost and on the local test pod, the llm on zukunft.com after each
+  installation, and the install runs it as its last step, so that its errors count in the result of the install
+- what the check finds on zukunft.com is added to the findings above and fixed in the order of the tasks below; the
+  check is also needed for the next installation, which starts with an empty database
+  (`zukunft_reset_existing_db=true`), because the ids of a pod are given by its first import
 
 ### 6. the NPP page within the 30 s of php (finding 6)
 
@@ -57,6 +50,17 @@ for the developer:
 - done when the page script needs less than 10 s cpu on the local pod and `test/test.php` is error free; then the
   exception `language_ui_tests::NPP_POD_TIMEOUT` of 120 s is removed
 
+**Suggested code changes** (after the measurement, in this order):
+
+1. `ui_list::calculator_result` (per cell) and `calculator_best_values` (per field) go through all numbers of the page:
+   an index of the numbers by phrase id, built once per page in the cache of `ui_list`, so that a cell takes only the
+   numbers of its phrases; test: the same number as without the index, and none for phrases that select no number
+2. `http/view.php` loads the frontend config with an api call on each request (TODO Prio 1 "load the config from cache
+   if nothing has been changed"): the frontend keeps the config of the user and loads it again only after a change;
+   only if the measurement shows that `load_config` still takes seconds; test: a request without change reads the kept
+   config, a request after a change the new one
+3. when the page script needs less than 10 s cpu: `language_ui_tests::NPP_POD_TIMEOUT` is removed
+
 #### can be deleted after the next error free `test/test.php`
 
 - the index of the request cache by phrase id and by from id (`phrase_list::children` and `cached_phrase`, log part 5)
@@ -66,6 +70,12 @@ for the developer:
 The open steps (log `docs/llm/log/2026-12-11_pinned_pages.md`):
 
 - an existing pod needs the third command of `script/install.sh` in `/etc/sudoers.d/zukunft-server-admin`
+
+**Suggested code change:** the ansible role writes the sudoers file on each run, but `script/install.sh` only on a new
+install, so a pod that is updated by the admin page keeps the old file. `script/update.sh`, which the admin page runs
+as root, writes the file like `configureServerAdmin` of `script/install.sh`, from one shared function of both scripts
+with the `visudo -cf` check; test in `install_steps_tests`: both scripts use the shared function and the file names the
+three sub-commands, and a file without `update-pinned-pages` is not accepted
 
 ## language
 
@@ -79,6 +89,12 @@ the translation plan is done: waves 1 to 4 (commits 39766b8d8 to 65117609d, logs
   `type_lists.json` (`system_phrases`) and the phrase selectors of 15 html snapshots; these were not committed and the
   cause is not found, so a file rewritten with this word is not committed
 
+**Suggested code change:** a likely cause is the preload of the system phrases (`data_object::load_system_phrases`
+with `phrase_types::PRELOAD_TYPES`), which takes every measure, percent and scaling word of the database, also a test
+word that the run has not yet removed. `test_db_load::type_list_check` reports an error and does not write
+`type_lists.json` and `ui_config.json` if their `system_phrases` have a test word (`test_db_load::has_test_word_name`);
+test: system phrases with `word_names::TEST_CHF` are refused, the seed system phrases are not
+
 ## translate about and other fixed pages
 
 - before the commit the developer reviews at least `docs/privacy_policy_de.md`
@@ -86,37 +102,164 @@ the translation plan is done: waves 1 to 4 (commits 39766b8d8 to 65117609d, logs
   with its row in `src/main/resources/translations/docs.csv`; until then the English text is shown
 - no native speaker has read the it, fr, es, zh and ar texts
 
-## reduce test time again
 
-check based on docs/llm/log/2026-12-19_test_log.txt and docs/llm/log/2026-12-20_test_log.txt where the testing time has increased and where the process might be improvable. Make sure that there is at least every 2 sec a log entry, but not much more often than 1 sec (a config.yaml value). Note the 1 sec test log update and no timeout messages is as a target also for future changes in /docs/llm/* . Make a plan here first where the test log update is too slow or too fast with suggestions how to fix it.
 
-## recalc test case
+## upgrade from 0.0.2 sample
 
-add a recalc workflow test that checks that if the potential loss of a global problem is updated via calculator that the table is resorted based on the updated potential loss value but only for the user that has changed the value 
+the bin/convert_v0.0.2.php should additional create some sample files for the import test that contain 'public' users like timon@zukunft.com, heang@zukunft.com, linus@zukunft.com and julian@zukunft.com.
 
-## swiss german
+**Planned code change** (decided 2026-12-21: their real objects with their name and zukunft.com email):
+`bin/convert_v0.0.2.php` gets the option `--sample=<user ids>`, which writes the data json and the users json of only
+these users and of what their objects need to `src/test/resources/import/v002/`, with the name and the zukunft.com
+email of each user, without password and without any other user; the import test loads both files and checks the
+owner of each object; test: the sample has the objects of the given users and no object of another user
 
-add the swiss germen (de_ch ? ) language and if there is no explizit entry for either swiss german or high german use an automatic (fixed) translator that replaces ß with ss
+if no user ids are given select the users by the fixed public emails: timon@zukunft.com, heang@zukunft.com, linus@zukkunft.com and julian@zukunft.com
 
-## install_ansible.sh
+## highlight buttons in server_admin.php
 
-create a install_ansible.sh that does on a pur debian server all needed steps to setup an installation using Ansible and using set_env.sh
+change the formatting of the main links in server_admin.php so that the buttons have a border and are better visible
+
+**Planned code change:** the submit buttons of `http/server_admin.php` have only the bootstrap class `btn` without a
+variant, so they show no border: the main actions (update program, upgrade database, write the pinned pages) get
+`btn btn-outline-primary`, the switches of the whitelists `btn btn-outline-secondary`, from one const of the page
+
+## add parameter Ansible to install.sh
+
+add a parameter Ansible to install.sh that does on a pur debian server all needed steps to setup an installation using Ansible and using set_env.sh
+
+**Planned code change** (decided 2026-12-21: the target host is selectable, localhost by default):
+`install.sh ansible` installs ansible from the Debian packages, calls `set_env.sh` if no `.env` exists, writes the
+inventory and the vars of the role `deploy/ansible/roles/zukunft` from the `.env` and runs the playbook; without a
+host parameter against localhost with the local connection, with a host parameter e.g. `--host=pod.example.org` from
+this machine as the control machine against that server by ssh; the vault passwords come from the `.env` and are never
+written to the inventory; test in `install_steps_tests`: the ansible step reads each var that the role needs from the
+`.env`, the inventory names localhost without and the given host with the parameter, and a `.env` without `THIS_URL`
+stops the step
 
 ### set_env.sh
 
 create a set_env.sh script that ask the relevant parameters for an deployment and create an .env file
 
+**Planned code change** (decided 2026-12-21: placeholder keys, generated passwords and the vault file):
+`script/set_env.sh` starts from an existing `.env`, else from `.env.example`, and asks for each key that still has a
+placeholder value e.g. `THIS_URL=http://your-server-name/`, `PGSQL_PASSWORD=change_me` or an empty `POD_SECRET`; a
+password or the pod secret is taken from the existing `.env` and generated only if it is not there and the answer is
+empty; it writes the `.env` with the mode 0600 and the vault file of the ansible role with the same passwords; test in
+`install_steps_tests`: each placeholder key is asked and a key with a real value is not, a password of an existing
+`.env` is kept, and the `.env` and the vault file have the same passwords
+
 ### review docker
 
-check if the install_docker.sh is still working fine or if some parameters are missing
+check if the install.sh with parameter docker is still working fine or if some parameters are missing
+
+found in the code (2026-12-21): `installZukunftInDocker` only clones, builds and resets the database, then
+`testInstallation` runs `test_installation.php` and `pod_check.php`; missing compared with the Debian install: the
+data load (`test_full_load.php`), the job scheduler (no systemd in the container, so no background job e.g. the
+pinned pages runs), the pinned pages and the server admin page; `docker-compose.yaml` uses postgres 14, the Debian
+install the postgres of Debian 13
+
+**Planned code change** (decided 2026-12-21: docker is a full pod, as far as possible): the docker install loads the
+data like `loadZukunft`, writes the pinned pages, a second service `jobs` of the same image runs `bin/job_runner.php`
+in a loop with the period of the systemd timer, and the server admin page is configured like on Debian if the
+container allows it, else the docs name it as the difference; the postgres version of the compose file is the one of
+Debian 13; test in `install_steps_tests`: the docker install calls the data load and the pinned pages, and the compose
+file has the job service
+
+### test by developer
+
+- test `test.yml` on a local Debian 13 vm before the next installation, if possible, for what a reset does not test: the
+  packages, apache, the `.env` and the ansible steps
 
 ##  security review
 
 do another complete security review to check again if there are some potential security issues
 
-## highlight buttons in server_admin.php
+**Planned steps** (decided 2026-12-21: the full scope, more than the entry points, with the maximal effort and
+agents): agents review in parallel, each one part: the entry points (`http/*.php`, `api/`, `http/server_admin.php`,
+`bin/` and `script/`), the session and the login, the access rights of a visitor and of a user, the sql creation, the
+html escaping and the javascript, the import and the external calls e.g. wikidata, the install scripts with the
+sudoers commands and the ansible role, and the configuration e.g. the `.env` and the apache config; each finding is
+checked by a second agent before it becomes a task here with a positive and a negative test
 
-change the formatting of the main links in server_admin.php so that the buttons have a border and are better visible
+## recalc test case
+
+add a recalc workflow test that checks that if the potential loss of a global problem is updated via calculator that the table is resorted based on the updated potential loss value but only for the user that has changed the value
+
+**Planned code change** (decided 2026-12-21: both tests):
+
+1. a unit ui test without database: a prepared value list of the global problems, in which one potential loss is
+   changed for usr1, gives the new order of the table for usr1 and the old order for usr2
+2. a url write workflow in `unit_write_workflow/value_write_url_tests.php`: usr1 saves a new potential loss of one
+   global problem by the calculator form, so that it moves e.g. from the third to the first row; test: the table of
+   the global problems of usr1 shows the new order, the one of usr2 the old order; the cleanup removes the own value
+   of usr1
+
+## swiss german
+
+add the swiss germen (de_ch ? ) language and if there is no explizit entry for either swiss german or high german use an automatic (fixed) translator that replaces ß with ss
+
+found in the code (2026-12-21): `de.yaml` has no ß, because the German texts are written with the Swiss "ss"
+(coding rule); a regional variant without own translation file exists already for `en_us` (`languages::US_ENGLISH`)
+
+**Planned code change** (decided 2026-12-21: `de` is standard German with ß, `de_ch` is `de` with ß replaced by ss,
+plus a few real `de_ch` entries):
+
+1. `de.yaml` and the German texts of the data and the docs are written in standard German with ß where the spelling
+   needs it; the coding rule "German texts use the Swiss ss" of `docs/llm/coding.md` changes to "standard German
+   with ß; Swiss German is derived"
+2. the language `de_ch` like `en_us` in `languages` and in the menu; a text of `de_ch` is the entry of `de_ch` if
+   there is one, else the entry of `de` with ß replaced by ss, both for the translations and for the names of the
+   data
+3. a few real `de_ch` entries with Swiss words e.g. "Velo" for "Fahrrad" and "parkieren" for "parken"
+4. test: a German text with ß is shown with ss in `de_ch`, an own `de_ch` entry is shown unchanged, and the German
+   text keeps its ß in `de`
+
+## reduce test time again
+
+check based on docs/llm/log/2026-12-19_test_log.txt and docs/llm/log/2026-12-20_test_log.txt where the testing time has increased and where the process might be improvable. Make sure that there is at least every 2 sec a log entry, but not much more often than 1 sec (a config.yaml value). Note the 1 sec test log update and no timeout messages is as a target also for future changes in /docs/llm/* . Make a plan here first where the test log update is too slow or too fast with suggestions how to fix it.
+
+found in the logs (2026-12-21):
+
+| | 2026-12-19 | 2026-12-20 |
+|---|---|---|
+| run time | 3630 s | 3369 s |
+| lines | 6163 | 6155 |
+| gaps above 2 s / 5 s | 1173 / 71 | 987 / 61 |
+| timeout lines | 1071 | 1034 |
+
+- too slow: the longest gaps are 111 s at the start (`phrase_list_by_parents_verb_select` to `user_list_by_ids`),
+  86 s after "result check expression", 95 s after the import timeout before "db read" and 44 s in the views of the
+  sources and results; a progress line is written only when the step or the sql switches, so a long php step
+  without a switch e.g. the result check or the calculator copies writes none, and the line names the last sql e.g.
+  `config_by_get` and not the step that runs
+- too often: 1101 import lines (an import line about every 0.5 s), 622 `DROP TABLE` lines of the reset, one per table,
+  and 1034 timeout lines, 847 of them of the default limit `test_base::TIMEOUT_LIMIT` of 0.03 s, mostly `unit ui html`
+  (303), while the test groups run in parallel
+
+**Planned code changes** (decided 2026-12-21 for the timeouts: the default limit is multiplied by the number of test
+groups that run at the same time):
+
+1. the import line at most once per the response time target of config.yaml instead of about every 0.5 s
+2. the reset writes the dropped tables in one line per response time target instead of one line per table
+3. a progress call in the long php loops without a sql e.g. the result check of the calculator and the calculator
+   copies, and the progress line names the test step and the sql only as its last part
+4. the start: the main run writes the waiting line also while the db read group reads its first phrases
+5. the time limit of a test is its limit times the number of test groups that run at the same time; test: a test that
+   takes longer than its limit only because of the parallel groups writes no timeout line, a test that takes longer
+   than the multiplied limit does
+
+## fill up data
+
+Read ~/zukunft-tasks/comment_topics_prompts.md, apply "Common rules", then run the prompts e.g. A1 using agents
+
+**Planned steps** (decided 2026-12-21: the prompts of priority 1 in parallel agents): no code change; the five prompts
+of priority 1 (A1, A2, B1, D1, A3) run in parallel agents, each with the "Common rules" of the file, and their results
+are checked together by the import test
+
+
+
+# after release
 
 ## add a new entry to table
 
@@ -252,6 +395,8 @@ use case gets new data). One phase, three agents in parallel:
 ### add calculators
 
 #### Nvidia
+
+similar to ABB add a calculator for Nvidia
 
 #### interest rates
 
