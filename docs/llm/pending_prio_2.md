@@ -34,7 +34,7 @@ can be translated:
 
 ## missing features of the translations
 
-Found by the translation plan (logs `docs/llm/log/2026-12-07_language_L1a.md` to `2026-12-09_language_L4e.md`):
+Found by the translation plan (logs `docs/llm/dev-log/2026-12-07_language_L1a.md` to `2026-12-09_language_L4e.md`):
 
 - a page in German: a new object gets its German texts in the standard row; the editor builds the names of new items with
   English parts ("option", "side result", ...); the source names in `refs` stay English; the types cache keeps units,
@@ -77,7 +77,7 @@ Found while the mysql parameters were fixed (2026-12-20, no test on a mysql serv
 ### 1. groups of read tests as own processes
 
 Open points of the test groups (`docs/llm/testing.md` "Groups of db read tests run beside the unit tests"):
-- "the login of the admin user for the web tests has failed" is in `docs/llm/log/2026-12-19_test_log.txt` for the main
+- "the login of the admin user for the web tests has failed" is in `docs/llm/exe-log/2026-12-19_test_log.txt` for the main
   process and for all six groups. The cause is open; the load of the groups is unlikely, because the main process fails
   before the first group starts. So these tests are skipped although the run has 0 errors: the user api get tests (by id
   and by text), the calculator pdf tests, the session check tests and the json api import tests
@@ -88,7 +88,7 @@ Open points of the test groups (`docs/llm/testing.md` "Groups of db read tests r
 ### 1. the save of the unchanged values of a repeated import
 
 There is no easy way yet: the second import of the ABB xbrl fileset saves the 2403 unchanged values with only about 36 per
-second (about 66 seconds, `docs/llm/log/2026-12-19_test_log.txt` line 5865 and following).
+second (about 66 seconds, `docs/llm/exe-log/2026-12-19_test_log.txt` line 5865 and following).
 
 ## the read of the results by the source phrases
 
@@ -108,12 +108,12 @@ Not urgent, because nothing calls `result_list::load_by_src` yet, only the unit 
 
 A request to wikidata, wikipedia or conceptnet waits with a blocking `file_get_contents` (`import_wikidata`,
 `ref_link_wikipedia`, `ref_link_conceptnet`), so an api call sends no status line until the external answer is there. In
-`docs/llm/log/2026-12-19_test_log.txt` (line 5128) this is most likely the 5.8 seconds of `api_ctrl` in the call for the
+`docs/llm/exe-log/2026-12-19_test_log.txt` (line 5128) this is most likely the 5.8 seconds of `api_ctrl` in the call for the
 word suggestions. To check first: whether a page that asks for the status lines makes such a call.
 
 ## the period between two lines of the test log
 
-Based on `docs/llm/log/2026-12-19_test_log.txt` (6123 lines with a time, 4547 seconds), for the target of "test log"
+Based on `docs/llm/exe-log/2026-12-19_test_log.txt` (6123 lines with a time, 4547 seconds), for the target of "test log"
 below and "The test log shows a new line every two seconds" of `testing.md`. L is the line of the log before the gap.
 
 ### add progress lines where the log is silent
@@ -201,7 +201,7 @@ add the costs for the power network adjustments to the new_ch_npp calculator and
 add the option to calculate for 99%, 99.5% 99.9% or 100% garantied supply
 
 the gaps of the split of the system cost into battery, pumped storage, power-to-x and other (log
-`docs/llm/log/2026-12-13_npp_system_cost_split.md`), each part an `assumed` default until a source fits:
+`docs/llm/dev-log/2026-12-13_npp_system_cost_split.md`), each part an `assumed` default until a source fits:
 - no study gives the parts per MWh of wind and PV for Switzerland: battery, pumped storage and the backup plants come
   from a European model with 88 % wind and PV (Schlachtberger et al. 2017), the grid from the OECD NEA at 50 %; a
   Swiss source, e.g. the two storage papers of the Forum Energiespeicher Schweiz, which the research could not read
@@ -251,7 +251,7 @@ review the suggested search phrases and e.g. remove global problem and translate
 
 ### the view of all languages
 
-the open points of `docs/llm/log/2026-12-12_language_select_link.md`:
+the open points of `docs/llm/dev-log/2026-12-12_language_select_link.md`:
 
 - the list of all languages of the view "Language selection" (`web/types/language_list::start_page_links`) shows
   every language without the short (5), the more (20) and the paged all version of a frontend list
@@ -327,7 +327,7 @@ depending on this value and if the number of results is bigger than a threshold 
 create sub-jobs of which each one updates 256 values
 
 For the moment one job updates the whole chain of results (`job::exe_val_upd`, section 46 of
-`docs/llm/log/2026-11-25_csv_child_shares.md`). Later config.yaml parameters define how the jobs are split; the
+`docs/llm/dev-log/2026-11-25_csv_child_shares.md`). Later config.yaml parameters define how the jobs are split; the
 target is a reasonable response time for the user about the progress.
 
 A recalculation without a number keeps the stored result and reports it, but the rule of `docs/json_structure.md`
@@ -744,14 +744,14 @@ A selector that mixes options with and without a number keeps the last results w
 
 ## alternative order only on the javascript page
 
-Only `calculator_json.js` walks the `is alternative follower of` triples of an option with `calculator alternative order` (`docs/llm/log/2026-11-24_alternative_order.md`). The page without javascript (`calculator.php` `sorted` and `previous_in_list`, `ui_list::prior_names` and `ranked_rows`, which reach the six callers of `ui_list::page_calc` without the calculator reader), the backend (`element_group::prior_names`), the import check (`data_object::prior_names`) and `formula_editor.js` walk only the `is follower of` chain. So a page that `uses` the alternative option, or a saved case that has chosen it, shows the main order there, and the backend job of a save calculates the walk of the main order, which the double calculation check reports as a difference. Give these readers the chosen order of the page, each with a positive and a negative test; the stored results need the phrase of the order in their group, so that both walks can be stored.
+Only `calculator_json.js` walks the `is alternative follower of` triples of an option with `calculator alternative order` (`docs/llm/dev-log/2026-11-24_alternative_order.md`). The page without javascript (`calculator.php` `sorted` and `previous_in_list`, `ui_list::prior_names` and `ranked_rows`, which reach the six callers of `ui_list::page_calc` without the calculator reader), the backend (`element_group::prior_names`), the import check (`data_object::prior_names`) and `formula_editor.js` walk only the `is follower of` chain. So a page that `uses` the alternative option, or a saved case that has chosen it, shows the main order there, and the backend job of a save calculates the walk of the main order, which the double calculation check reports as a difference. Give these readers the chosen order of the page, each with a positive and a negative test; the stored results need the phrase of the order in their group, so that both walks can be stored.
 
 ## the order of the instances of a repeated input
 
 Added on 2026-11-26: `calculator_json.js` (`kinds` with `sorted`) and the page without javascript order the instances
 of a repeated input by their label, so `first child`, `second child`, `third child` are in order, but a `fourth child`
 would be shown before the `second child`. So `portfolio_split_calculator.json` declares only the third child as the
-next instance of "Add child" (section 6 of `docs/llm/log/2026-11-25_csv_child_shares.md`), and the button is disabled
+next instance of "Add child" (section 6 of `docs/llm/dev-log/2026-11-25_csv_child_shares.md`), and the button is disabled
 after it. To add more children, give the instances an order of their own, e.g. by the order of the triples that the
 repeat triple has, in both renderers, with a positive test (the fourth child after the third) and a negative one (an
 instance without a declared place keeps the order by its label).
@@ -767,7 +767,7 @@ context, i.e. the source group, of a result that a calc-validation of the file s
 has a new context: on 2026-11-25 the results `target share of the parent` and `target share excess` of
 `portfolio_split_calculator.json` kept `example portfolio split, first child portfolio, ..., original` after the
 change to `example portfolio split, child portfolio, original, target share, percent`
-(`docs/llm/log/2026-11-25_csv_child_shares.md`), so the page found no operand and showed the stored number. The
+(`docs/llm/dev-log/2026-11-25_csv_child_shares.md`), so the page found no operand and showed the stored number. The
 reason: `result::db_fields_changed` adds the changed `source_group_id` only `if (!$sc_par_lst->is_standard())`, so the
 standard row of a result never gets a new source group by an update, only by a new insert. Decide whether the import
 updates the source group of a stored result of the same formula and phrases, with a positive and a negative test in
@@ -933,7 +933,7 @@ English name of the tier (`triples::SYSTEM_TIER_CODE_IDS`), because the phrase d
 only: `cfg/export/phrase_data::with_ids` sends no code id and `web/phrase/phrase_data::phrase_json` reads none, so a
 tier of a phrase data answer in another language is no tier; the fix sends the code id of a side, then a new sample
 next to the hand-made `api/phrase_data/phrase_data_portfolio_split.json` (which may not be changed) has the code ids
-and the fallback by name is removed (review point 1 of the log `docs/llm/log/2026-12-10_table_join_by_id.md`)
+and the fallback by name is removed (review point 1 of the log `docs/llm/dev-log/2026-12-10_table_join_by_id.md`)
 
 ### the English description of solution
 
@@ -945,19 +945,19 @@ the measure that solves a problem; the api fixtures `api/phrase_list/phrase_list
 ### the translations of the import data that no json file can hold
 
 the import files of `src/main/resources/messages` get their translations in de, it, fr, es, zh and ar in waves
-(log `docs/llm/log/2026-12-10_data_translation_T1.md`), but two parts stay English:
+(log `docs/llm/dev-log/2026-12-10_data_translation_T1.md`), but two parts stay English:
 - the XBRL fileset `base_data/abb-2013-xbrl_fileset-20131231.json` (2,977 objects on 2026-12-14), because
   `import_convert_xbrl` writes it: the converter can take the names of the other languages from the label linkbase
   of a fileset and write them as `translations`, with a positive and a negative test of the conversion; the fileset
   is also the home of 51 words that the base data of the sciences re-declares (wave T8,
-  `docs/llm/log/2026-12-14_data_translation_T8.md`), 28 of them in `accounting.json` e.g. "goodwill", "retained
+  `docs/llm/dev-log/2026-12-14_data_translation_T8.md`), 28 of them in `accounting.json` e.g. "goodwill", "retained
   earnings" and "net income", which therefore stay English too; the words of a concept name that the main data has
   translated already can take the translation of the main data
 
 ### the keywords that a script finds by their English name
 
 the names of `calculator_keywords.json`, `process_catch_fields.json` and `csv_keywords.json` have an entry with the
-unchanged English name in every main language (decision 1 of `docs/llm/log/2026-12-13_data_translation_T4.md`),
+unchanged English name in every main language (decision 1 of `docs/llm/dev-log/2026-12-13_data_translation_T4.md`),
 because the process catch page compares the field type with the English const in the names that the api sends in the
 language of the page (`ui_list::field_type`, `add_field_definitions`, `has_field_value_phrases`), so a German name
 would hide the input fields; once these scripts compare the code id like `phrase_list::chart_definitions`, which
@@ -965,7 +965,7 @@ needs the code id of a triple ("code id of a triple"), the keywords get real tra
 process catch page in German as the positive and the English page as the negative
 
 the csv format `use_cases/bank_position_csv.json` keeps its names and the csv texts of its "bank position csv ..."
-descriptions in English for the same reason (decision 3 of `docs/llm/log/2026-12-14_data_translation_T6.md`):
+descriptions in English for the same reason (decision 3 of `docs/llm/dev-log/2026-12-14_data_translation_T6.md`):
 `convert_csv` finds the header, the columns and the kinds of a csv by these texts, and the import json that it writes
 names the phrases of the value templates by name, so a definition read in another language would no longer find the
 columns; once `convert_csv` reads the definition always in the default language, the names get real translations,
@@ -1007,7 +1007,7 @@ hold it, so the developer changes them with their fixtures:
 
 ### English texts and objects of the sample data that the translation found wrong
 
-found by the agents of wave T2 (log `docs/llm/log/2026-12-11_data_translation_T2.md`) and translated as written:
+found by the agents of wave T2 (log `docs/llm/dev-log/2026-12-11_data_translation_T2.md`) and translated as written:
 - `base_data`: "pre-industrial" calls 1850-1900 the period before the Industrial Revolution (the IPCC baseline), "YLL"
   is described as years of potential life lost (YPLL), `poverty.json` has the calc note "692000000 / 8160000000 * 100"
   for the share 0.0848 and the EU median income in USD (Eurostat reports EUR), `education.json` tags the shares 0.34
@@ -1042,7 +1042,7 @@ found by the agents of wave T2 (log `docs/llm/log/2026-12-11_data_translation_T2
 ### names of the translation of wave T2 to review
 
 chosen by the agents to avoid a clash or deliberately and correct by the check, but a native speaker may prefer
-another name (log `docs/llm/log/2026-12-11_data_translation_T2.md`):
+another name (log `docs/llm/dev-log/2026-12-11_data_translation_T2.md`):
 - "Black" and "White" are "Schwarz" / "Weiss" in German and "Noir" / "Blanc" in French, which differ from the words
   "black" and "white" only by the upper case; "Schwarze" / "Weisse" would be clearer in German
 - welfare: the word "welfare" is "Wohlergehen" (and "welfare gap" "Wohlergehenslücke"), but "welfare weight" is
@@ -1055,7 +1055,7 @@ another name (log `docs/llm/log/2026-12-11_data_translation_T2.md`):
 
 ### English texts and objects of the solutions that the translation found wrong
 
-found by the agents of wave T3 (log `docs/llm/log/2026-12-11_data_translation_T3.md`) and translated as written:
+found by the agents of wave T3 (log `docs/llm/dev-log/2026-12-11_data_translation_T3.md`) and translated as written:
 - the description of a word comes from a file of another meaning than its use in the solutions: "salt" (the chemical
   class of `chemistry.json`; table salt), "regular" (polygons of `math.json`; periodic GDP rebasing), "computer" (the
   non-human source of information of `conformity_mri_berns.json`; computer-aided instruction), "liability" (the
@@ -1083,7 +1083,7 @@ found by the agents of wave T3 (log `docs/llm/log/2026-12-11_data_translation_T3
 ### names of the translation of wave T3 to review
 
 chosen by the agents to avoid a clash or deliberately and correct by the check, but a native speaker may prefer
-another name (log `docs/llm/log/2026-12-11_data_translation_T3.md`):
+another name (log `docs/llm/dev-log/2026-12-11_data_translation_T3.md`):
 - the solution of a problem takes "gegen", "a", "à", "a" for a harm and "für", "per", "pour", "para" for education,
   health and citizen participation ("Lösung gegen Armut", "Lösung für die Bildung"), unlike the reasons ("Armutsursache")
 - a zh plural of its own: "（复数）" (education: assessments, bicycles, libraries, textbooks) next to "各…" (各个市场,
@@ -1096,7 +1096,7 @@ another name (log `docs/llm/log/2026-12-11_data_translation_T3.md`):
 
 ### English texts and objects of wave T4 that the translation found wrong
 
-found by the agents of wave T4 (log `docs/llm/log/2026-12-13_data_translation_T4.md`) and translated as written:
+found by the agents of wave T4 (log `docs/llm/dev-log/2026-12-13_data_translation_T4.md`) and translated as written:
 - one English word with two meanings, so the description of the last declaration fits only one use: "cell" (a
   calculator table cell, with the living cell of `biology.json`), "origin" (the country of origin of
   `cbam_calculator.json`, with the coordinate origin of `conformity_mri_berns.json`), "post" ("after" in
@@ -1122,7 +1122,7 @@ found by the agents of wave T4 (log `docs/llm/log/2026-12-13_data_translation_T4
 ### names of the translation of wave T4 to review
 
 chosen by the agents to avoid a clash or deliberately and correct by the check, but a native speaker may prefer
-another name (log `docs/llm/log/2026-12-13_data_translation_T4.md`):
+another name (log `docs/llm/dev-log/2026-12-13_data_translation_T4.md`):
 - the coined "process catch": de "geführte Erfassung", it "acquisizione guidata", fr "saisie guidée", es "captura
   guiada", zh "引导式录入", ar "الإدخال الموجَّه"
 - CBAM is fr "MACF" and es "MAFC" in the names of `cbam_calculator.json`, as wave T2 translated the word "CBAM"
@@ -1137,7 +1137,7 @@ another name (log `docs/llm/log/2026-12-13_data_translation_T4.md`):
 
 ### English texts and objects of wave T5 that the translation found wrong
 
-found by the agents of wave T5 and translated as written (log `docs/llm/log/2026-12-13_data_translation_T5.md`):
+found by the agents of wave T5 and translated as written (log `docs/llm/dev-log/2026-12-13_data_translation_T5.md`):
 - `npp_ch_vote.json`: the word "cluster" has only the description of the MRI study (`conformity_mri_berns.json`),
   while the file means the cluster risk; the "BAK base case" description says "the word" of a triple; "new NPP input
   capacity", "new NPP input system cost" and "new NPP input security value" are named input but are "from" "new NPP
@@ -1182,7 +1182,7 @@ found by the agents of wave T5 and translated as written (log `docs/llm/log/2026
 ### names of the translation of wave T5 to review
 
 chosen by the agents to avoid a clash or deliberately and correct by the check, but a native speaker may prefer
-another name (log `docs/llm/log/2026-12-13_data_translation_T5.md`):
+another name (log `docs/llm/dev-log/2026-12-13_data_translation_T5.md`):
 - the NPP calculator: NPP is de "KKW" and the full noun in the other languages; verdict is de "Fazit"; "with" and
   "without" of the scenarios are "mit (Szenario)", "con (scenario)", "avec (scénario)", "con (escenario)",
   "有（情景）", "مع (سيناريو)"; zh writes the large numbers in 亿; zh "赞成结论" and "反对结论" for the verdicts yes and
@@ -1212,7 +1212,7 @@ another name (log `docs/llm/log/2026-12-13_data_translation_T5.md`):
 
 ### English texts and objects of wave T6 that the translation found wrong
 
-found by the agents of wave T6 and translated as written (log `docs/llm/log/2026-12-14_data_translation_T6.md`):
+found by the agents of wave T6 and translated as written (log `docs/llm/dev-log/2026-12-14_data_translation_T6.md`):
 - the loss and gain calculators give the world GDP of the IMF (110.05 trillion) with the unit EUR, while the IMF World
   Economic Outlook gives it in USD (110,047 billion USD), e.g. "populism loss assumption world GDP hint" and "research
   gain for poverty assumption loss hint"; the same point as the calc validation of `pending_data.md` ("divides EUR
@@ -1253,7 +1253,7 @@ found by the agents of wave T6 and translated as written (log `docs/llm/log/2026
 ### names of the translation of wave T6 to review
 
 chosen by the agents to avoid a clash or deliberately and correct by the check, but a native speaker may prefer
-another name (log `docs/llm/log/2026-12-14_data_translation_T6.md`):
+another name (log `docs/llm/dev-log/2026-12-14_data_translation_T6.md`):
 - the gain pattern "<measure> gain for <problem>" of the brief has no article, which reads stiffly in it, fr, es and
   ar (e.g. "gain par recherche pour pauvreté", "كسب ضرائب في صحة"); `populism_gain.json` adds the article in it, fr
   and es ("pour le populisme") and `poverty_gain.json` in ar, so the gain files differ
@@ -1295,7 +1295,7 @@ another name (log `docs/llm/log/2026-12-14_data_translation_T6.md`):
 
 ### English texts and objects of wave T7 that the translation found wrong
 
-found by the agents of wave T7 and translated as written (log `docs/llm/log/2026-12-14_data_translation_T7.md`):
+found by the agents of wave T7 and translated as written (log `docs/llm/dev-log/2026-12-14_data_translation_T7.md`):
 - the gain files repeat the triples "reduction potential" and "fulfillment probability" of
   `start_page/problem_global_warming.json` with their descriptions of the climate criteria (Gt CO2-eq per year), while
   they use them for the reduction potential of their measure: `education_gain.json`, `black_box_ai_gain.json` and
@@ -1343,7 +1343,7 @@ found by the agents of wave T7 and translated as written (log `docs/llm/log/2026
 ### names of the translation of wave T7 to review
 
 chosen by the agents to avoid a clash or deliberately and correct by the check, but a native speaker may prefer
-another name (log `docs/llm/log/2026-12-14_data_translation_T7.md`):
+another name (log `docs/llm/dev-log/2026-12-14_data_translation_T7.md`):
 - the two loss bases that name the lack: "education loss" de "Verlust durch Bildungsmangel", it "perdita da carenza
   di istruzione", zh "教育不足损失" and "citizen participation loss" de "Verlust durch fehlende Bürgerbeteiligung",
   it "perdita da mancata partecipazione dei cittadini", zh "公民参与不足损失", while the gain files name the problem
@@ -1376,7 +1376,7 @@ another name (log `docs/llm/log/2026-12-14_data_translation_T7.md`):
 
 ### English texts and objects of wave T8 that the translation found wrong
 
-found by the agents of wave T8 and translated as written (log `docs/llm/log/2026-12-14_data_translation_T8.md`):
+found by the agents of wave T8 and translated as written (log `docs/llm/dev-log/2026-12-14_data_translation_T8.md`):
 - one object with two meanings: the word "cell" has its home in `calculator_keywords.json` (the spreadsheet keyword,
   "cell" in every language), so the biological cell of `biology.json` and `chemistry.json` is the same object and its
   biology description is never translated; the word "B" of `math.json` has only the description "evidence grade B:
@@ -1423,7 +1423,7 @@ found by the agents of wave T8 and translated as written (log `docs/llm/log/2026
 
 ### names of the translation of wave T8 to review
 
-doubtful names of wave T8 for a native speaker (log `docs/llm/log/2026-12-14_data_translation_T8.md`):
+doubtful names of wave T8 for a native speaker (log `docs/llm/dev-log/2026-12-14_data_translation_T8.md`):
 - textbook terms instead of the literal word: "permutations" de "Variationen", it "disposizioni", es "variaciones";
   "management accounting" de "Controlling"; "abnormal psychology" de "Psychopathologie"; "Hardy-Weinberg principle"
   de "Hardy-Weinberg-Gleichgewicht", zh "哈迪-温伯格定律"; "Gibbs free energy" fr "enthalpie libre"; "economic
@@ -1452,7 +1452,7 @@ the page fills `{result:<phrase>:<decimals>}` and `{source:<name>}` of a descrip
 it finds by the name in the language of the page (`ui_list::calculator_text_value` with `phr_lst->get_by_name`,
 `calculator_json.js` `textHtml` with `cellEntry` and `pageSources`), so a translated text names the phrase by its
 translation, or by its English name while the phrase has none (decision 2 of
-`docs/llm/log/2026-12-13_data_translation_T5.md`); the text breaks without any message when a later wave translates
+`docs/llm/dev-log/2026-12-13_data_translation_T5.md`); the text breaks without any message when a later wave translates
 that phrase or a user renames it: the number of the placeholder is then empty. The page should find the phrase of a
 placeholder independent of the language, e.g. by the name of the default language that the api sends next to the
 name of the page language, with a test of a German text that names its phrase in English as the positive and an
@@ -1460,7 +1460,7 @@ unknown phrase as the negative. Until then the read-only check `ph_check.php` in
 translation waves reports a broken placeholder, and each wave runs it over all files, not only its own; a section of
 `docs/json_findings.md` with the placeholders that a page of a language would not find would make the check durable;
 wave T6 found the same for `{source:...}`: three sources of earlier waves have translated names, so their
-placeholders take the name of the language (decision 6 of `docs/llm/log/2026-12-14_data_translation_T6.md`), and its
+placeholders take the name of the language (decision 6 of `docs/llm/dev-log/2026-12-14_data_translation_T6.md`), and its
 `trl_check.py` replaces `ph_check.php`
 
 ### pinned views of the start page
@@ -1777,7 +1777,7 @@ the style selector of the frontend is copied four times: web/view/view_base.php,
 ## the Chinese local name next to a Simplified start page
 
 `zh.yaml` is in Simplified Chinese (decided by the developer, 2026-12-09, log
-`docs/llm/log/2026-12-09_four_ui_languages.md`), but the local name of Chinese in
+`docs/llm/dev-log/2026-12-09_four_ui_languages.md`), but the local name of Chinese in
 `src/main/resources/db_code_links/languages.csv` and `languages::LONG_CHAR_LOCAL_NAME` is the Traditional 漢語, so the
 footer link 漢語 opens the Simplified page `index_zh.html`; the description mixes both scripts. Changing the local name
 to 汉语 (or adding a `zh_hant` language with a Traditional file) is a seed change of the code links and changes the
@@ -1785,7 +1785,7 @@ footer of every start page.
 
 ## the Arabic pages are written left to right
 
-`ar.yaml` exists since 2026-12-10 (log `docs/llm/log/2026-12-09_four_ui_languages.md`), so the test run writes
+`ar.yaml` exists since 2026-12-10 (log `docs/llm/dev-log/2026-12-09_four_ui_languages.md`), so the test run writes
 `index_ar.html`, and `view.php?q=ar` shows the Arabic texts, but no page sets `dir="rtl"`: the html tag gets only
 `lang="ar"` (`html_base::lang` and `page_lan`), so the Arabic texts are aligned and ordered left to right. A
 fix sets the direction of the html tag for a right-to-left language (e.g. a list of the code ids or a field of
@@ -2618,7 +2618,7 @@ remove the last part of the dead formula edit render path: web/formula/formula.p
 
 ### import view (missing parts of the retired http_old/import.php)
 
-the upload of the import view (views::IMPORT_ID) imports the json file for a user with user::can_import (import::put_upload, called by frontend::action_import_upload) and the import result view (views::IMPORT_RESULT_ID) names the number of the imported objects per type (docs/llm/log/2026-11-12_http_old_phase2.md). Open:
+the upload of the import view (views::IMPORT_ID) imports the json file for a user with user::can_import (import::put_upload, called by frontend::action_import_upload) and the import result view (views::IMPORT_RESULT_ID) names the number of the imported objects per type (docs/llm/dev-log/2026-11-12_http_old_phase2.md). Open:
 
 the import preview view (views::IMPORT_PREVIEW_ID) of an upload: show the counters and the clashes of the file before anything is written, with the confirm of the import
 
@@ -2632,7 +2632,7 @@ the put of api/json (the import of the calculator editor) does not check user::c
 
 ### json export (missing parts of the retired http_old/get_json.php)
 
-api/json answers a get with the export of the phrases given by name (url_var::WORDS) or by id (url_var::PHRASE_LIST) with all related phrases that the user may read, as json or xml, or the csv of the results of the formulas given by name (url_var::EXPORT_FORMAT), and the export views offer it as a download (export::file_text, frontend::export_file, docs/llm/log/2026-11-12_http_old_phase2.md). Open:
+api/json answers a get with the export of the phrases given by name (url_var::WORDS) or by id (url_var::PHRASE_LIST) with all related phrases that the user may read, as json or xml, or the csv of the results of the formulas given by name (url_var::EXPORT_FORMAT), and the export views offer it as a download (export::file_text, frontend::export_file, docs/llm/dev-log/2026-11-12_http_old_phase2.md). Open:
 
 the ods export: the view views::EXPORT_ODS_ID has no format (views::EXPORT_FORMATS), so its export button says that the format is not available; an ods writer is needed, e.g. from the rows of the csv
 
@@ -3858,7 +3858,7 @@ security review.
 ## review of the uncommitted http_old phase 2 change
 
 Review of 2026-11-13 of the working tree on top of `60ea05136` (last used default, export api, import upload and the
-deletion of 10 `http_old` scripts and the 2 `dev` experiments, see `docs/llm/log/2026-11-12_http_old_phase2.md`).
+deletion of 10 `http_old` scripts and the 2 `dev` experiments, see `docs/llm/dev-log/2026-11-12_http_old_phase2.md`).
 No code was changed by the review.
 
 1. **Line balance:** the change adds 2011 lines and deletes 1747, of which about 1510 are the deleted scripts; so
@@ -4409,7 +4409,7 @@ their own phrase group.
 ## open points of the add word suggestions
 
 The add word button of a search fills the add view with the suggestions of wikipedia and conceptnet
-(`docs/llm/log/2026-11-20_add_word_suggest.md`). Open:
+(`docs/llm/dev-log/2026-11-20_add_word_suggest.md`). Open:
 
 - **adjust the rows:** the add view carries the suggested reference and triple rows as hidden fields, so the user can
   change the name and the description, but can remove a suggested reference or triple only by not confirming at all;
@@ -4559,7 +4559,7 @@ be explained by its values instead of its index, e.g. by `array_diff` of the val
 Added on 2026-11-28: the sample `portfolio_split_calculator_sample.html` orders the currencies of the selector
 "Portfolio currency" by their value in the portfolio currency, the biggest first (CHF, EUR, USD, GBP, JPY, DKK, SEK),
 and alphabetic for the same value; the generated page shows them alphabetic, because the options without a follower
-chain are sorted by their label (section 15 of `docs/llm/log/2026-11-25_csv_child_shares.md`). The order by value
+chain are sorted by their label (section 15 of `docs/llm/dev-log/2026-11-25_csv_child_shares.md`). The order by value
 needs the sum of the holding values per currency, e.g. a formula with a result per currency, and a rule of the
 selector that orders its options by such a result, in `ui_list` and in `calculator_json.js`, with a positive and a
 negative test; the case reports do not show the difference, because the compare reads only the selected option.
@@ -4569,13 +4569,13 @@ negative test; the case reports do not show the difference, because the compare 
 Added on 2026-11-28: `html_base::input_number` writes no `step` if the step is null, although its docblock says "null
 for any number"; a browser then uses the step 1 counted from the shown value, so a field that shows 0.1304 refuses
 0.13 and the whole form is not sent, e.g. an exchange rate of the portfolio split page since its limits moved to the
-ABB item (section 11 of `docs/llm/log/2026-11-25_csv_child_shares.md`). The fix writes `step="any"` for null in
+ABB item (section 11 of `docs/llm/dev-log/2026-11-25_csv_child_shares.md`). The fix writes `step="any"` for null in
 `input_number` and in `calculator_json.js limitAttrs`, which changes the snapshots of every page with a number field
 without a step, so it needs its own change with a positive and a negative test.
 
 ## the system log insert without the id of the function
 
-Added on 2026-12-10 (task "localhost user", `docs/llm/log/2026-12-10_pod_secret.md`): the insert of a `sys_log` row
+Added on 2026-12-10 (task "localhost user", `docs/llm/dev-log/2026-12-10_pod_secret.md`): the insert of a `sys_log` row
 fails, because `sys_log_function_id` is null if the name of the function is not yet a row of `sys_log_function`; the
 logger should add the missing function row or use a fixed id of an unknown function instead of inserting null, with a
 positive and a negative test.
@@ -4589,14 +4589,14 @@ the web root like the deployed `.env`.
 
 ## a signup with a name that looks like an ip
 
-Added on 2026-12-10 (`docs/llm/log/2026-12-10_pod_secret.md`): `user::get` tells the row of the anonymous user of an
+Added on 2026-12-10 (`docs/llm/dev-log/2026-12-10_pod_secret.md`): `user::get` tells the row of the anonymous user of an
 ip from a row with a login by the name, which is the ip for the anonymous user (`user::is_anonymous_of`); a user who
 signs up with a name that is an ip and logs in from this ip would look like the anonymous user of the ip, so the
 signup should refuse a name that is an ip address, with a positive and a negative test.
 
 ## the api urls of the test helpers without the trailing slash
 
-Added on 2026-12-10 (`docs/llm/log/2026-12-10_pod_secret.md`): the frontend builds every api url with
+Added on 2026-12-10 (`docs/llm/dev-log/2026-12-10_pod_secret.md`): the frontend builds every api url with
 `html_base::url_api`, which ends with the slash, but `test_api::assert_api_get_list`, `test_api::class_to_url`,
 `update_put_write_tests` (the phrase data url) and `test_base::assert_api_get_json` build it without, so the web
 server redirects these calls; the callers of `class_to_url` add the slash in part themselves (`$url . '/'`), so the
@@ -4604,7 +4604,7 @@ fix changes every caller, and the unused `shared/api::class_to_url` has the same
 
 ## the short url page of a pinned view that is removed from config.yaml
 
-Added on 2026-12-11 (`docs/llm/log/2026-12-11_pinned_pages.md`): `pinned_pages::outdated_pages` removes the page of
+Added on 2026-12-11 (`docs/llm/dev-log/2026-12-11_pinned_pages.md`): `pinned_pages::outdated_pages` removes the page of
 an inactive pinned view, which is still in `config.yaml`, but the page of a url name that is removed from `config.yaml`
 stays in the docroot and in the `.htaccess`; the removed url names could be found by the extensionless files of the
 docroot that are no forward page of `api::FORWARD_VIEWS` and no url name of `config.yaml`, with a positive and a
@@ -4612,7 +4612,7 @@ negative test.
 
 ## the pages of the pinned views of a pod in the program update
 
-Added on 2026-12-11 (`docs/llm/log/2026-12-11_pinned_pages.md`): `bin/pinned_pages.php` writes the start pages and the
+Added on 2026-12-11 (`docs/llm/dev-log/2026-12-11_pinned_pages.md`): `bin/pinned_pages.php` writes the start pages and the
 short url pages with the ids of the pod, so they differ from the repository; `script/update.sh` stashes them before the
 merge and pops them after it, which leaves a stash entry and a warning if the update changes one of the pages, although
 `server_admin.sh update-program` writes them again right after; `update.sh` could restore these pages from the
@@ -4625,7 +4625,7 @@ service, because `zukunft-jobs.service` blocks `sudo` (`NoNewPrivileges=true`).
 
 ## the docker install and the test run in the install docs
 
-Added on 2026-12-11 (`docs/llm/log/2026-12-11_initial_setup_full_load.md`): the docker path of `script/install.sh`
+Added on 2026-12-11 (`docs/llm/dev-log/2026-12-11_initial_setup_full_load.md`): the docker path of `script/install.sh`
 (`installZukunftInDocker`) runs only `reset_db.php`, so a docker pod gets neither the full load nor the pages of the
 pinned views with its own ids (`install_steps_tests` compares only the debian path with the ansible role); and the
 ansible role (`main.yml`, `defaults/main.yml`, `README.md`) says that `test/test.php` recreates the database, which it
@@ -4633,7 +4633,7 @@ does only on a dev pod (`all_tests::db_reset_allowed`, `RESET_DB` is false for a
 
 ## the 405 of a delete with the pod headers
 
-Added on 2026-12-11 (`docs/llm/log/2026-12-10_pod_secret.md`): on the developer pod a DELETE of `api/word/0` with the
+Added on 2026-12-11 (`docs/llm/dev-log/2026-12-10_pod_secret.md`): on the developer pod a DELETE of `api/word/0` with the
 headers of the own frontend (`rest_call::frontend_headers`, here with a wrong pod secret) gets the status 405 in less
 than a millisecond, so from the web server before php, whereas the same DELETE without the headers gets the 401 of the
 api (`api_tests::run_session_check`); the api itself never answers 405. Until it is reviewed,
@@ -4646,7 +4646,7 @@ it should also check the status.
 
 ## the pod secret on a redirect of the own pod
 
-Added on 2026-12-11 (`docs/llm/log/2026-12-10_pod_secret.md`): `rest_call::frontend_headers` sends the pod secret
+Added on 2026-12-11 (`docs/llm/dev-log/2026-12-10_pod_secret.md`): `rest_call::frontend_headers` sends the pod secret
 only to the server of `THIS_URL`, but `rest_call::api_call` follows a redirect (`CURLOPT_FOLLOWLOCATION`) with the
 same headers, so a redirect of the own pod to another server would take the secret along. Today the own pod
 redirects only to itself (`server_guard::enforce_tls`), and the secret alone does not name a visitor, because
@@ -4655,7 +4655,7 @@ redirects only to itself (`server_guard::enforce_tls`), and the secret alone doe
 
 ## the errors of the install that no summary line names
 
-Added on 2026-12-11 (`docs/llm/log/2026-12-11_install_result.md`): `script/install.sh` and the ansible role count the
+Added on 2026-12-11 (`docs/llm/dev-log/2026-12-11_install_result.md`): `script/install.sh` and the ansible role count the
 "test errors" and "internal errors" of the summary of the php scripts, because the scripts end with the exit code 0
 also after an error. Not counted: `reset_db.php` writes the summary only on a dev pod, so on a test or prod pod an
 error of the reset is only in its output e.g. "Only admin users are allowed to reset the database"; and

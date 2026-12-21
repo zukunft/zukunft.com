@@ -197,7 +197,7 @@ class term_list extends sandbox_list_named
      * set the names and descriptions of the terms of this list in the language of the request, because the term
      * view holds the default language only: the words, triples and formulas are read by their list in the
      * language, which also writes a missing translation to the system log, and a verb, which has no user rows,
-     * is named by the translation file (docs/llm/log/2026-12-09_language_L4e.md);
+     * is named by the translation file (docs/llm/dev-log/2026-12-09_language_L4e.md);
      * the default names are kept before, so that get_by_name finds a term also by its default name
      *
      * @param user_message $msg with the language of the request

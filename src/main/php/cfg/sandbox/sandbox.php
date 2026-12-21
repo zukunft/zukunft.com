@@ -540,7 +540,7 @@ class sandbox extends db_object_seq_id_user
     /**
      * @return bool true if this object has texts to translate and its user table has a row per language
      *              e.g. false for a component link, whose user table has no language in its key
-     *              (docs/llm/log/2026-12-09_language_L4a.md)
+     *              (docs/llm/dev-log/2026-12-09_language_L4a.md)
      */
     function is_translatable(): bool
     {
@@ -1664,7 +1664,7 @@ class sandbox extends db_object_seq_id_user
      * get the user who uses the value that most other users use to reduce the number of user overwrites
      * with the sql creator like load_sql_of_users_that_changed, because the user table of an object with texts
      * has one row per language since wave 1 and a translation alone does not use the object,
-     * so the next owner is chosen by the rows of the default language (docs/llm/log/2026-12-08_language_L3b.md)
+     * so the next owner is chosen by the rows of the default language (docs/llm/dev-log/2026-12-08_language_L3b.md)
      * TODO Prio 2 exclude the owner as the name says, which the former sql_db statement did not do either
      *
      * @param sql_creator $sc with the target db_type set
@@ -4273,7 +4273,7 @@ class sandbox extends db_object_seq_id_user
         $sc_par_lst_used = clone $sc_par_lst;
         // the standard row of an object with translations is deleted only with log, because only the logged delete
         // removes the translation rows of every user, each with its change log entry, which the foreign key
-        // to the standard row requires (docs/llm/log/2026-12-09_language_L4a.md)
+        // to the standard row requires (docs/llm/dev-log/2026-12-09_language_L4a.md)
         if (!$sc_par_lst_used->is_usr_tbl() and !$sc_par_lst_used->exclude_sql() and $this->is_translatable()) {
             $sc_par_lst_used->add(sql_type::LOG);
         }
@@ -4549,7 +4549,7 @@ class sandbox extends db_object_seq_id_user
             // add the deleting of the user overwrites to the function body
             $sql .= ' ' . $qp_del_usr->sql . ' ';
             // the translations of every user keep the foreign key to the standard row, so they go with it, each logged
-            // with the name or for a link without name with the description (docs/llm/log/2026-12-08_language_L3b.md);
+            // with the name or for a link without name with the description (docs/llm/dev-log/2026-12-08_language_L3b.md);
             // only for an object with texts to translate, because e.g. a component link has no language in its key
             if ($this->is_translatable()) {
                 $fld_id_fld = sql::FLD_LOG_FIELD_PREFIX . $name_fld . sql::NAME_EXT_USER;

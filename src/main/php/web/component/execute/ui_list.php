@@ -8372,7 +8372,7 @@ class ui_list extends ui_base
         if ($result == null) {
             // no problem is linked to the page phrase, so the table has no row, but the page
             // phrase itself is still needed to head the empty table; by name, because the phrase
-            // api has no code id parameter (docs/llm/log/2026-12-10_start_view_code_id.md)
+            // api has no code id parameter (docs/llm/dev-log/2026-12-10_start_view_code_id.md)
             $result = new phrase();
             $result->load_by_name(triples::GLOBAL_PROBLEM, $msg);
         }

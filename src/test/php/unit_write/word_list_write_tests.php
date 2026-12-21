@@ -441,7 +441,7 @@ class word_list_write_tests
         $t->assert('word_list->diff of ' . $wrd_lst->dsp_id() . ' with ' . $del_wrd_lst->dsp_id(), $result, $target, $t::TIMEOUT_LIMIT_DB);
 
         // the translations of the words of a list are saved by sandbox_list_named::save_translations, each word with
-        // an own message, so that a refused translation does not stop the others (docs/llm/log/2026-12-09_language_L4d.md)
+        // an own message, so that a refused translation does not stop the others (docs/llm/dev-log/2026-12-09_language_L4d.md)
         $t->subheader($ts . 'translations');
         $msg_de = new user_message($t->usr1);
         $msg_de->lan_id = languages::TRANSLATE_ID;
@@ -469,7 +469,7 @@ class word_list_write_tests
 
         // a name in a language selects the word with a translation of this name and only if no word has one the word
         // with this name in the default language, e.g. a German user who types an English name
-        // (docs/llm/log/2026-12-09_language_L4d.md, follow-up)
+        // (docs/llm/dev-log/2026-12-09_language_L4d.md, follow-up)
         $test_name = 'a word is found by its name in the language';
         $wrd_by_name = new word($t->usr1);
         $t->assert($test_name, $wrd_by_name->load_by_name($canton_de, $msg_de), $wrd_canton->id());

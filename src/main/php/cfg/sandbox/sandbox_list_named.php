@@ -233,7 +233,7 @@ class sandbox_list_named extends sandbox_list
      * keep the objects of this list by their names, which are the names of the default language, before the names
      * are set in the language of the request e.g. by term_list::translate, so that get_by_name finds an object
      * also by its default name, but only if no object has the name in the language
-     * (docs/llm/log/2026-12-09_language_L4e.md, follow-up 2)
+     * (docs/llm/dev-log/2026-12-09_language_L4e.md, follow-up 2)
      * only the first call keeps the names, because a later call would keep names of the language
      */
     protected function keep_default_names(): void
@@ -1121,7 +1121,7 @@ class sandbox_list_named extends sandbox_list
 
             // the sql calls above write no translation, so the translations are saved here once for every list that
             // is saved block-wise e.g. the words, sources and views of an import, after the objects themselves,
-            // because a translation needs the id of its object (docs/llm/log/2026-12-09_language_L4d.md)
+            // because a translation needs the id of its object (docs/llm/dev-log/2026-12-09_language_L4d.md)
             $this->save_translations($msg);
         }
 

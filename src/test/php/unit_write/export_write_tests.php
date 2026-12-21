@@ -187,7 +187,7 @@ class export_write_tests
         $msg->reset();
 
         // a triple, a source and a view export their translations with the same code as a word
-        // (docs/llm/log/2026-12-09_language_L4a.md)
+        // (docs/llm/dev-log/2026-12-09_language_L4a.md)
         $trp = $t_db->load_triple($msg, word_names::TEST_ADD, verbs::IS, word_names::TEST_ADD_TO);
         $src = $t_db->load_source(sources::SYSTEM_TEST_ADD);
         $msk = $t_db->load_view(views::TEST_ADD_NAME);
@@ -201,7 +201,7 @@ class export_write_tests
         $target = $file_json[json_fields::VIEWS][0][json_fields::TRANSLATIONS];
         $t->assert($test_name, $this->object_translations($msk, $msg), $target, $t::TIMEOUT_LIMIT_DB, $msg->text());
         // the import saves the sources and the components block-wise, which saves their translations once after
-        // the objects (docs/llm/log/2026-12-09_language_L4d.md, follow-up 2)
+        // the objects (docs/llm/dev-log/2026-12-09_language_L4d.md, follow-up 2)
         $cmp = $t_db->load_component(components::TEST_ADD_NAME, $msg);
         $test_name = '... and the export of the component the translation of the file';
         $target = $file_json[json_fields::COMPONENTS][0][json_fields::TRANSLATIONS];

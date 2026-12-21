@@ -470,7 +470,7 @@ class verb extends type_object
 
     /**
      * the name of this verb in the language of the translator
-     * from the translation file, because a verb has no user rows (docs/llm/log/2026-12-08_language_L3b.md)
+     * from the translation file, because a verb has no user rows (docs/llm/dev-log/2026-12-08_language_L3b.md)
      *
      * @param Translator $mtr_lan the texts of one language e.g. new Translator('de')
      * @param bool $reverse true for the reverse name e.g. "enthält" instead of "ist Teil von"

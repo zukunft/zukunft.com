@@ -171,7 +171,7 @@ class all_unit_read_tests extends all_unit_tests
     /**
      * the db read tests that need no test row and write nothing, so that an installed pod is checked without a
      * change of its database (test/test_installation.php); the read tests that are left out write or need a test
-     * row (see docs/llm/log/2026-12-12_installation_test.md)
+     * row (see docs/llm/dev-log/2026-12-12_installation_test.md)
      *
      * @param all_tests $t the test object to collect the errors and calculate the execution times
      * @param frontend $ui with the types of the test resources, because the types api writes the type cache

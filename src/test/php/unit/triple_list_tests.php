@@ -87,7 +87,7 @@ class triple_list_tests
         $trp_lst = new triple_list($t->usr1);
         $t->assert_sql_by_ids($test_name, $sc, $trp_lst, array(3, 2, 4));
 
-        // the triples of a page in the language of the request (docs/llm/log/2026-12-08_language_L3b.md)
+        // the triples of a page in the language of the request (docs/llm/dev-log/2026-12-08_language_L3b.md)
         $test_name = 'load triples by ids in a language';
         $sc_lan = new sql_creator();
         $sc_lan->set_language(languages::TRANSLATE_ID);

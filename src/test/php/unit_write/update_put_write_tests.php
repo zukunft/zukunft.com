@@ -2140,7 +2140,7 @@ class update_put_write_tests
     /**
      * the save of the calculator editor on a page in German (q=de): the texts that the editor sends in German are
      * the translation of the user, the texts in the default language stay, and a phrase is found by its German name
-     * (docs/llm/log/2026-12-09_language_L4b.md)
+     * (docs/llm/dev-log/2026-12-09_language_L4b.md)
      * public to run the save in a language also alone from the selected tests
      *
      * @param test_cleanup $t the test environment with the test users

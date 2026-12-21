@@ -975,7 +975,7 @@ class word extends sandbox_code_id
         if (count($this->ref_lst) > 0) {
             $ref_lst = [];
             foreach ($this->ref_lst as $ref) {
-                // without load e.g. for a unit test, because a ref has translations (docs/llm/log/2026-12-09_language_L4a.md)
+                // without load e.g. for a unit test, because a ref has translations (docs/llm/dev-log/2026-12-09_language_L4a.md)
                 $ref_lst[] = $ref->export_json($msg, [], $do_load);
             }
             $vars[json_fields::REFS] = $ref_lst;

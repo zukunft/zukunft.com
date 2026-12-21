@@ -181,7 +181,7 @@ class sandbox_link extends sandbox
     public ?int $predicate_id = null;
 
     // the text that explains the link to the user, which the translation of a link sets in another language
-    // (docs/llm/log/2026-12-09_language_L4a.md); not used by a component link, which has no language in its key
+    // (docs/llm/dev-log/2026-12-09_language_L4a.md); not used by a component link, which has no language in its key
     public ?string $description = null;
 
     // database fields only used for objects that link two objects
@@ -1301,7 +1301,7 @@ class sandbox_link extends sandbox
      */
 
     // the load, save, ownership change and delete of the translations are in sandbox like for a named object,
-    // which uses the description of a link given here (docs/llm/log/2026-12-09_language_L4a.md)
+    // which uses the description of a link given here (docs/llm/dev-log/2026-12-09_language_L4a.md)
 
     /**
      * @return array the json fields of the texts of a link that can be translated, which a named link extends

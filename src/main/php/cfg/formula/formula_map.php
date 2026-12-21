@@ -619,7 +619,7 @@ class formula_map extends sandbox_code_id
     /**
      * the user text with the names of the terms in the language of the request, built from the reference text,
      * because the database keeps the user text in the default language only: a stored copy per language would be
-     * outdated as soon as a term gets or changes its name in the language (docs/llm/log/2026-12-09_language_L4e.md)
+     * outdated as soon as a term gets or changes its name in the language (docs/llm/dev-log/2026-12-09_language_L4e.md)
      * the user text itself is not changed, so that a save never writes the names of another language
      *
      * @param user_message $msg with the language of the request

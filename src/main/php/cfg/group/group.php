@@ -654,7 +654,7 @@ class group extends sandbox_multi
 
     // the load, save and ownership change of the translations are in sandbox_translation,
     // which uses the name and the description of a group given here
-    // (docs/llm/log/2026-12-14_group_translation.md)
+    // (docs/llm/dev-log/2026-12-14_group_translation.md)
 
     /**
      * @return array the json fields of the texts of a group that can be translated: the name and the description

@@ -11,7 +11,7 @@
     assignment, source or ref is taken if a real user owns it, has added or changed it according to the change log
     or has an own version of it, and with it every word, triple, formula and source that it needs, whoever owns
     them; the report names each real user with its objects and each skipped object with the reason (the decisions
-    are in docs/llm/log/2026-12-18_v002_convert.md)
+    are in docs/llm/dev-log/2026-12-18_v002_convert.md)
 
     1. create an empty MariaDB or MySQL database e.g. "CREATE DATABASE zukunft_v002;" and load the dump into it
        without the rows of the log tables, which are 98% of the dump:

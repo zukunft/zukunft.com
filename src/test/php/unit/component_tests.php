@@ -179,7 +179,7 @@ class component_tests
         // the removal of a user overwrite is logged too (sandbox::del_usr_cfg_exe)
         $t->assert_sql_delete($sc, $cmp, [sql_type::LOG, sql_type::USER]);
 
-        // the texts of a component in the language of the request like a word (docs/llm/log/2026-12-09_language_L4a.md)
+        // the texts of a component in the language of the request like a word (docs/llm/dev-log/2026-12-09_language_L4a.md)
         $t->subheader($ts . 'component sql read in a language');
         $sc_lan = new sql_creator();
         $sc_lan->set_language(languages::TRANSLATE_ID);

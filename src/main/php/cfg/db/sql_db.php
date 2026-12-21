@@ -1407,7 +1407,7 @@ class sql_db
         }
 
         // the functions last, after the tables that might use them, so that the setup creates them again like
-        // on a new pod and the ids follow the order of the import files (docs/llm/log/2026-12-12_insert_order.md)
+        // on a new pod and the ids follow the order of the import files (docs/llm/dev-log/2026-12-12_insert_order.md)
         $dropped_objects += $this->drop_functions($msg);
 
         // load the core db rows to have at least the profile id of the system user

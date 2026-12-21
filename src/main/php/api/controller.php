@@ -187,7 +187,7 @@ class controller
 
         $result = ''; // reset the json message string
         // the texts of a page in another language than the default are the translation of the user, and the
-        // standard row is saved in the default language (docs/llm/log/2026-12-09_language_L4b.md)
+        // standard row is saved in the default language (docs/llm/dev-log/2026-12-09_language_L4b.md)
         $upd = new update_put();
         $trl_lst = new translation_list();
         $api_json = $upd->texts_in_language($dbo, $id, $api_json, $trl_lst, $msg);

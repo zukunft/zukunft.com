@@ -108,7 +108,7 @@ class group_write_tests
         $this->group_save_similar($wrd_add_lst[0], $t_phr->phrase_list_small(), $t_phr->phrase_list_small(), $t);
 
         // a group with up to four phrases logs its translations to changes_norm and a group with more than 16
-        // phrases to changes_big (docs/llm/log/2026-12-14_group_translation.md)
+        // phrases to changes_big (docs/llm/dev-log/2026-12-14_group_translation.md)
         $this->run_translations($t, groups::TN_ADD_PRIME_FUNC);
         $this->run_translations($t, groups::TN_ADD_BIG_FUNC);
         $this->run_translated_name_used($t, groups::TN_ADD_PRIME_FUNC, groups::TN_ADD_BIG_FUNC);

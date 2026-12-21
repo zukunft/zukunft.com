@@ -61,7 +61,7 @@ class changes_big extends change
         [change::FLD_NEW_VALUE, change::FLD_NEW_VALUE_SQL_TYP, sql_field_default::NULL, '', '', ''],
         [self::FLD_OLD_ID, self::FLD_OLD_ID_BIG_SQL_TYP, sql_field_default::NULL, '', '', self::FLD_OLD_ID_COM],
         [self::FLD_NEW_ID, self::FLD_OLD_ID_BIG_SQL_TYP, sql_field_default::NULL, '', '', self::FLD_NEW_ID_COM],
-        // e.g. the German name of a group (docs/llm/log/2026-12-14_group_translation.md)
+        // e.g. the German name of a group (docs/llm/dev-log/2026-12-14_group_translation.md)
         [language::FLD_ID, sql_field_type::INT_SMALL, sql_field_default::NULL, '', language::class, self::FLD_LANGUAGE_COM],
     );
 

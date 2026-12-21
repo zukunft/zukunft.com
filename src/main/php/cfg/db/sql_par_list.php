@@ -208,7 +208,7 @@ class sql_par_list
     /**
      * this list of calls, but for the first call of each function in $creates the statement that creates the
      * function and writes the same object, so that each object is written once and in the order of this list
-     * (docs/llm/log/2026-12-12_insert_order.md)
+     * (docs/llm/dev-log/2026-12-12_insert_order.md)
      *
      * @param sql_par_list $creates the statements that create the missing functions, each with the write of an object
      * @return sql_par_list the statements in the order of this list

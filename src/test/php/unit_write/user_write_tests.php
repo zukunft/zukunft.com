@@ -220,7 +220,7 @@ class user_write_tests
     /**
      * the api calls of the own frontend come from the ip of the pod, which can be the ip of the local admin: the command
      * line runs as the local admin, a web request as the anonymous user of the ip and never with the rights of the admin,
-     * also when the anonymous row of the ip exists already (docs/llm/log/2026-12-10_pod_secret.md)
+     * also when the anonymous row of the ip exists already (docs/llm/dev-log/2026-12-10_pod_secret.md)
      *
      * @param test_cleanup $t the test environment with the test users
      * @param string $ts the name of the test section

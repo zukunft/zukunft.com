@@ -462,7 +462,7 @@ class formula_list extends sandbox_list_named
 
     /**
      * load a list of formulas by the given formula id with the names in the language of the request
-     * e.g. for the formulas of a term list (docs/llm/log/2026-12-09_language_L4e.md)
+     * e.g. for the formulas of a term list (docs/llm/dev-log/2026-12-09_language_L4e.md)
      * @param array $frm_ids an array of formula ids which should be loaded
      * @param user_message $msg with the language of the request and to collect the load problems
      * @return bool true if at least one formula found

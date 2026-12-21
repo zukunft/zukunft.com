@@ -205,7 +205,7 @@ class sql_creator
     const string UPDATE = 'update';
     const string DELETE = 'delete';
     const string ID = 'id';
-    // the statement that reads the texts in a language e.g. word_by_id_lan (docs/llm/log/2026-12-07_language_L2a.md)
+    // the statement that reads the texts in a language e.g. word_by_id_lan (docs/llm/dev-log/2026-12-07_language_L2a.md)
     const string LAN = 'lan';
     // the write of a translation that is logged with the user who has requested it and not with the user of the row
     const string LAN_REQ = 'lan_req';
@@ -1899,7 +1899,7 @@ class sql_creator
             }
         }
         // like create_sql_update: the update of a user row e.g. of a group changes only the row of its language,
-        // the other rows are its translations (docs/llm/log/2026-12-08_language_L3b.md);
+        // the other rows are its translations (docs/llm/dev-log/2026-12-08_language_L3b.md);
         // the user id is one of the id fields given by the caller e.g. value::id_fvt_lst
         if ($this->is_usr_table_with_language() and !$sc_par_lst->incl_log()) {
             $sql_where .= $this->and_language($use_named_par);
@@ -4345,7 +4345,7 @@ class sql_creator
      * the standard translation, and the text of the default language of the user or of the standard row only if no
      * object has a translation with that text, so that the translation wins deterministically and each text of a list
      * selects either the objects with a translation of it or the object with it in the default language
-     * e.g. a German user who types an English name (docs/llm/log/2026-12-09_language_L4d.md, follow-up)
+     * e.g. a German user who types an English name (docs/llm/dev-log/2026-12-09_language_L4d.md, follow-up)
      *
      * @param string $sql_where the selection by the user text of the default language in brackets e.g. "(u.word_name = $3 OR ...)"
      * @param string $fld the name of the text field e.g. word_name

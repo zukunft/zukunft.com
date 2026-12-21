@@ -123,7 +123,7 @@ class component_write_tests
         $t->assert($test_name, $result, $target);
 
         // the description in another language, removed again before the change log checks below
-        // (docs/llm/log/2026-12-09_language_L4a.md)
+        // (docs/llm/dev-log/2026-12-09_language_L4a.md)
         $txt_de = components::TEST_ADD_COM . ' ' . languages::TRANSLATE;
         new language_write_tests()->run_description_translation($t, $cmp_added, $txt_de);
 

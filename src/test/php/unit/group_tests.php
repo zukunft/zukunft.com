@@ -675,7 +675,7 @@ class group_tests
         $test_name = 'the delete of the user row of a group deletes the default language';
         $qp = $grp->sql_delete($sc, $msg, new sql_type_list([sql_type::USER]));
         $t->assert_text_contains($test_name, $qp->sql, $lan_cond);
-        // needs the language in sql_creator::create_sql_update_fvt (docs/llm/log/2026-12-08_language_L3c.md)
+        // needs the language in sql_creator::create_sql_update_fvt (docs/llm/dev-log/2026-12-08_language_L3c.md)
         $test_name = 'the update of the user row of a group changes the default language';
         $grp_renamed = $grp->renamed(groups::TN_RENAMED);
         $qp = $grp_renamed->sql_update($sc, $grp, $msg, new sql_type_list([sql_type::USER]));
@@ -726,7 +726,7 @@ class group_tests
         $t->assert_text_not_contains($test_name, $qp->sql, $lan_cond);
 
         // the name and the description of a group in the language of the request like the texts of a word
-        // (docs/llm/log/2026-12-14_group_translation.md)
+        // (docs/llm/dev-log/2026-12-14_group_translation.md)
         $t->subheader($ts . 'sql statements - read in a language');
         $sc_lan = new sql_creator();
         $sc_lan->set_language(languages::TRANSLATE_ID);

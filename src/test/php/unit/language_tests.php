@@ -732,7 +732,7 @@ class language_tests
     /**
      * the translations of a triple and of a link without name, which the export writes with the same code as for
      * a word, and the uniqueness check of a translated name also within the formulas and the verbs of the language
-     * (docs/llm/log/2026-12-09_language_L4a.md)
+     * (docs/llm/dev-log/2026-12-09_language_L4a.md)
      * @param test_cleanup $t the test environment
      */
     private function run_translation_other_objects(test_cleanup $t): void

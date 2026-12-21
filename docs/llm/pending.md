@@ -27,7 +27,7 @@ About, the docs and the language switch with `q`
   that need no test row, and at the end each fixed row that a test has changed (log `2026-12-12_installation_test.md`);
   it is the last step of `script/install.sh` and of every run of the ansible role, also on prod, and its errors count
   in the result of the install
-- `bin/pod_check.php <url>` (log `docs/llm/log/2026-12-14_pod_check.md`) calls the pages of a pod read-only and names
+- `bin/pod_check.php <url>` (log `docs/llm/dev-log/2026-12-14_pod_check.md`) calls the pages of a pod read-only and names
   each wrong page: the developer runs it on localhost and on the local test pod, the llm on zukunft.com after each
   installation, and the install runs it as its last step, so that its errors count in the result of the install
 - what the check finds on zukunft.com is added to the findings above and fixed in the order of the tasks below; the
@@ -39,7 +39,7 @@ About, the docs and the language switch with `q`
 decided by the developer (2026-12-18): the target is a stable solution, not a higher `max_execution_time`, because
 zukunft.com has the same limit
 
-measured 2026-12-19 in the pod test (`docs/llm/log/2026-12-19_test_log.txt` line 4888 and following): the German page is
+measured 2026-12-19 in the pod test (`docs/llm/exe-log/2026-12-19_test_log.txt` line 4888 and following): the German page is
 complete after about 22 s, about 16 s of them loading the data from the api and 5 s creating the html, and
 `test/test.php` is error free. This is one run on the local pod, and the cpu time of the page script is not measured
 
@@ -67,7 +67,7 @@ for the developer:
 
 ## update pinned pages
 
-The open steps (log `docs/llm/log/2026-12-11_pinned_pages.md`):
+The open steps (log `docs/llm/dev-log/2026-12-11_pinned_pages.md`):
 
 - an existing pod needs the third command of `script/install.sh` in `/etc/sudoers.d/zukunft-server-admin`
 
@@ -80,7 +80,7 @@ three sub-commands, and a file without `update-pinned-pages` is not accepted
 ## language
 
 the translation plan is done: waves 1 to 4 (commits 39766b8d8 to 65117609d, logs
-`docs/llm/log/2026-12-07_language_L1a.md` to `2026-12-09_language_L4e.md`), the import format is in
+`docs/llm/dev-log/2026-12-07_language_L1a.md` to `2026-12-09_language_L4e.md`), the import format is in
 `docs/llm/json_structure.md`; its open points follow and stay here or move to `docs/llm/pending_prio_2.md`
 
 ### open points of the translations
@@ -217,7 +217,7 @@ plus a few real `de_ch` entries):
 
 ## reduce test time again
 
-check based on docs/llm/log/2026-12-19_test_log.txt and docs/llm/log/2026-12-20_test_log.txt where the testing time has increased and where the process might be improvable. Make sure that there is at least every 2 sec a log entry, but not much more often than 1 sec (a config.yaml value). Note the 1 sec test log update and no timeout messages is as a target also for future changes in /docs/llm/* . Make a plan here first where the test log update is too slow or too fast with suggestions how to fix it.
+check based on docs/llm/exe-log/2026-12-19_test_log.txt and docs/llm/exe-log/2026-12-20_test_log.txt where the testing time has increased and where the process might be improvable. Make sure that there is at least every 2 sec a log entry, but not much more often than 1 sec (a config.yaml value). Note the 1 sec test log update and no timeout messages is as a target also for future changes in /docs/llm/* . Make a plan here first where the test log update is too slow or too fast with suggestions how to fix it.
 
 found in the logs (2026-12-21):
 
@@ -333,7 +333,7 @@ The open tasks in the suggested order, each with its own log section and a run b
 
 "Import" reads a bank report as csv of the bank or as zukunft.com json into the number fields of the holdings and
 names the positions that are only in the file or only on the page (section 67 of
-`docs/llm/log/2026-11-25_csv_child_shares.md`). Decisions of the developer (2026-12-02): nothing is written until
+`docs/llm/dev-log/2026-11-25_csv_child_shares.md`). Decisions of the developer (2026-12-02): nothing is written until
 "Save"; a position of the file that the page does not have gets a row and a holding that the file does not have is
 removed; a bank csv is converted by the server: the page sends the csv to a read-only api that returns the import
 json of `convert_csv` with the kinds of the asset classes and the assumed lot sizes of `bank_position_csv.json`, and the
@@ -354,7 +354,7 @@ The open steps, each with its own log section and a run before the next one:
 #### 4. the source option of a repeated input in the calculator editor
 
 A number of an added instance gets the source of the first instance only if the input item has the keyword
-`calculator source` (section 30 of `docs/llm/log/2026-11-25_csv_child_shares.md`); the calculator editor has no
+`calculator source` (section 30 of `docs/llm/dev-log/2026-11-25_csv_child_shares.md`); the calculator editor has no
 options of a repeated input yet, so the keyword is set in the json only. Also a test page with the keyword, because no
 use case has it yet.
 
@@ -417,7 +417,7 @@ if done remove this prompt from pending.md
 ## csv import defined by phrases
 
 A csv format e.g. of another bank is a definition json of words, triples and values, which `convert_csv` reads
-(`docs/llm/log/2026-11-26_csv_format_phrases.md`). Still open:
+(`docs/llm/dev-log/2026-11-26_csv_format_phrases.md`). Still open:
 - the message `import_csv_unknown_kind` names the asset class of the bank csv, which a second format needs in
   general words
 - a page or an api that converts an uploaded csv (the "Import" button of step 7)
@@ -669,7 +669,7 @@ add other usual math operators that are missing (e.g. tan, mod, ceil, factorial)
 
 ## calculator page without javascript
 
-From the ABB share page (`docs/llm/log/2026-11-28_share_buy_sell_abb_structure.md` section 5):
+From the ABB share page (`docs/llm/dev-log/2026-11-28_share_buy_sell_abb_structure.md` section 5):
 1. the preset links of the page of the server (`ui_list::calculator_presets`) put the numbers of the preset into the
    url, which fill the number fields, but the results are still calculated from the stored values only
    (`system_page::calculation_result` gets no url and `ui_list::calculator_numbers` ignores it), so a preset changes
@@ -785,7 +785,7 @@ adding or changing a verb is at the moment a code change which requires a full t
 
 a session can only be created either via a proper session start via gui or using a predefined api session login that
 uses e.g. a public / private key pair and other extra security (the refused api change outside of a session is done,
-`docs/llm/log/2026-11-28_api_session_relogin.md`)
+`docs/llm/dev-log/2026-11-28_api_session_relogin.md`)
 
 if done remove this prompt from pending.md
 
@@ -2208,7 +2208,7 @@ These reuse the token helpers of `coding_rule_tests` (`brace_end`, `next_code_id
 | 12 | every parameter has a `@param` line | parameter of the signature without a `@param` with the same name in the docblock | — |
 | 13 | no superglobals in methods | `$_GET`, `$_POST`, `$_SESSION`, `$_REQUEST` only in the entry points and the listed bootstrap classes (`server_guard`, `application`, `frontend`) | 32 |
 | 14 | no `break` / `continue` in loops | `break` or `continue` whose next enclosing block is a `for`, `foreach` or `while`, not a `switch` | — |
-| 15 | an error reported on the message is not sent again with the api answer | a bare `log_err(` followed by an add to a message in the same function must be `log_err_reported` (a review of each hit is needed, because the later add can belong to another error; the reported hits are listed in the `log_err_reported` row of the unexpected changes of `docs/llm/log/2026-11-09_save_fields_multi.md`) | 13 to review |
+| 15 | an error reported on the message is not sent again with the api answer | a bare `log_err(` followed by an add to a message in the same function must be `log_err_reported` (a review of each hit is needed, because the later add can belong to another error; the reported hits are listed in the `log_err_reported` row of the unexpected changes of `docs/llm/dev-log/2026-11-09_save_fields_multi.md`) | 13 to review |
 | 16 | a function with a message reports to the user | a bare `log_err(` in a function with a `user_message $msg` parameter, listed in a generated `docs/code_log_err_exceptions.md` that must shrink | — |
 | 17 | every class declares its suggested var name | the opening docblock of a class file names `$abbr` | — |
 | 18 | one `return` per function | a `return` that is neither the last statement nor in a guard clause at the top of the function | — |

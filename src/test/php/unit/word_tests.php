@@ -142,7 +142,7 @@ class word_tests
         $t->assert_sql_by_code_id($sc, $wrd);
         $this->assert_sql_formula_name($t, $sc, $wrd);
 
-        // the texts in the language of the request (docs/llm/log/2026-12-07_language_L2a.md)
+        // the texts in the language of the request (docs/llm/dev-log/2026-12-07_language_L2a.md)
         $t->subheader($ts . 'sql read in a language');
         $sc_lan = new sql_creator();
         $sc_lan->set_language(languages::TRANSLATE_ID);
@@ -163,7 +163,7 @@ class word_tests
         $t->assert_sql_changing_users_by_ids($sc, $wrd);
         $this->assert_sql_view($t, $wrd);
         // a user has one row per language, so the most used view counts the rows of the default language only
-        // (docs/llm/log/2026-12-09_language_L4d.md)
+        // (docs/llm/dev-log/2026-12-09_language_L4d.md)
         $test_name = 'the most used view of a word counts the user rows of the default language';
         $lan_cond = sql_db::LNK_TBL . '.' . language::FLD_ID . ' = ' . languages::DEFAULT_ID;
         $db_con = new sql_db();

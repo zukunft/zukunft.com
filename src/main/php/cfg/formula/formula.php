@@ -2130,7 +2130,7 @@ class formula extends formula_map
     /**
      * set the user text from the reference text with the names of the default language, because the database keeps
      * the user text and the latex in the default language; a user text typed in another language would else be
-     * stored with the names of that language (docs/llm/log/2026-12-09_language_L4e.md)
+     * stored with the names of that language (docs/llm/dev-log/2026-12-09_language_L4e.md)
      *
      * @param user_message $msg to report a term of the reference text that cannot be read
      * @return bool true if the user text is in the default language

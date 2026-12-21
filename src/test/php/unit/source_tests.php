@@ -173,7 +173,7 @@ class source_tests
         $t->assert_sql_delete($sc, $src, [sql_type::USER, sql_type::EXCLUDE]);
         $t->assert_sql_delete($sc, $src, [sql_type::LOG, sql_type::USER, sql_type::EXCLUDE]);
 
-        // the texts of a source in the language of the request like a word (docs/llm/log/2026-12-09_language_L4a.md)
+        // the texts of a source in the language of the request like a word (docs/llm/dev-log/2026-12-09_language_L4a.md)
         $t->subheader($ts . 'sql read in a language');
         $sc_lan = new sql_creator();
         $sc_lan->set_language(languages::TRANSLATE_ID);

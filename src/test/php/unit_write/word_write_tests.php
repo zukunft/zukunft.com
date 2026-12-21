@@ -826,7 +826,7 @@ class word_write_tests
     /**
      * the translation of a word: the owner writes the standard, another user an own row only if it differs,
      * the load in a language reads the translation of the user before the standard and the default language
-     * stays unchanged (docs/llm/log/2026-12-07_language_L2a.md)
+     * stays unchanged (docs/llm/dev-log/2026-12-07_language_L2a.md)
      *
      * @param test_cleanup $t the test environment
      * @param string $ts the name of the test section

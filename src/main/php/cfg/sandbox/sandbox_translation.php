@@ -7,12 +7,12 @@
 
     the texts of an object in another language than the default are the rows of that language in the user
     table of the object: the row of the owner is the standard translation and the row of another user
-    exists only if it differs from the standard (docs/llm/log/2026-12-09_language_L4a.md)
+    exists only if it differs from the standard (docs/llm/dev-log/2026-12-09_language_L4a.md)
 
     zukunft.com has two sandbox hierarchies without a common parent: sandbox (one database id
     per row e.g. a word) and sandbox_multi (a group id per row e.g. a group), so the shared
     code of both cannot live in a parent class and lives here instead like sandbox_related
-    (docs/llm/log/2026-12-14_group_translation.md)
+    (docs/llm/dev-log/2026-12-14_group_translation.md)
 
     This file is part of zukunft.com - calc with words
 
@@ -161,7 +161,7 @@ class sandbox_translation
      * @param sandbox|sandbox_multi $sbx the object that is checked
      * @return bool true if the object has texts to translate and its user table has a row per language
      *              e.g. false for a component link, whose user table has no language in its key
-     *              (docs/llm/log/2026-12-09_language_L4a.md)
+     *              (docs/llm/dev-log/2026-12-09_language_L4a.md)
      */
     function is_translatable(sandbox|sandbox_multi $sbx): bool
     {

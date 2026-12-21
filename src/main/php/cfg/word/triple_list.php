@@ -355,8 +355,8 @@ class triple_list extends sandbox_list_named
     /**
      * set the generated name in the language of the request of the triples without an own name in the language
      * and without a given name, like triple::set_name_in_language does for a single triple, but with the words of
-     * all triples translated by one statement (docs/llm/log/2026-12-08_language_L3b.md) and the from or to that is
-     * a triple by one statement of a triple list (docs/llm/log/2026-12-09_language_L4d.md)
+     * all triples translated by one statement (docs/llm/dev-log/2026-12-08_language_L3b.md) and the from or to that is
+     * a triple by one statement of a triple list (docs/llm/dev-log/2026-12-09_language_L4d.md)
      *
      * @param array $trp_ids the ids of the triples of this list whose name is generated in the language
      * @param user_message $msg with the language of the request

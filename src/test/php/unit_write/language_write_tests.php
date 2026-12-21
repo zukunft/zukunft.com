@@ -7,7 +7,7 @@
 
     the description translation of a source, component and link, which the write test of each object calls with its
     own test object, the warning of a missing translation in the system log and the translated name that a verb
-    has in the translation file (docs/llm/log/2026-12-09_language_L4a.md)
+    has in the translation file (docs/llm/dev-log/2026-12-09_language_L4a.md)
 
 
     This file is part of zukunft.com - calc with words

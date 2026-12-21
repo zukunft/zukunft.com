@@ -239,7 +239,7 @@ class change_log_tests
         $log = $t_log->log_big();
         $t->assert_sql_insert($sc, $log);
 
-        // the change of a translation names its language (docs/llm/log/2026-12-07_language_L2a.md)
+        // the change of a translation names its language (docs/llm/dev-log/2026-12-07_language_L2a.md)
         $t->subheader($ts . 'translation sql read');
         $log = new change($t->usr1);
         $test_name = 'the last change of a field of a row in a language';

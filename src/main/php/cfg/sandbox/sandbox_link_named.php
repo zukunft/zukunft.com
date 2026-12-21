@@ -275,7 +275,7 @@ class sandbox_link_named extends sandbox_link
 
     // the load, save, ownership change and delete of the translations are in sandbox like for a named object,
     // which uses the texts of a named link: the description of every link (sandbox_link) and the name given here
-    // (docs/llm/log/2026-12-08_language_L3b.md and 2026-12-09_language_L4a.md)
+    // (docs/llm/dev-log/2026-12-08_language_L3b.md and 2026-12-09_language_L4a.md)
 
     /**
      * @return array the json fields of the texts that can be translated, the same as of a named object

@@ -339,7 +339,7 @@ class sql_tests
         $t->assert_text_not_contains($test_name, $qp->sql, language::FLD_ID);
         $msg->reset();
 
-        // the texts in the language of the request (docs/llm/log/2026-12-07_language_L2a.md)
+        // the texts in the language of the request (docs/llm/dev-log/2026-12-07_language_L2a.md)
         $t->subheader($ts . 'statement in a language');
         $sc_lan = new sql_creator();
         $sc_lan->set_language(languages::TRANSLATE_ID);
@@ -385,7 +385,7 @@ class sql_tests
         $qp = $trp->load_sql_by_id($sc_lan, $trp->id());
         $t->assert_text_contains($test_name, $qp->name, $lan_ext);
 
-        // the other user tables with texts have the language in their key (docs/llm/log/2026-12-08_language_L3c.md);
+        // the other user tables with texts have the language in their key (docs/llm/dev-log/2026-12-08_language_L3c.md);
         // the view relation needs the forward of the const in view_relation.php
         $t->subheader($ts . 'default language of the other user tables');
         $sc->reset(sql_db::POSTGRES);
@@ -399,7 +399,7 @@ class sql_tests
         $t->assert_false($test_name, $sc->has_language_key(component_link::class));
 
         // the update of a user row by its list of id fields, e.g. of a group, changes only the row of the user in
-        // the default language like the update of a word (create_sql_update_fvt, docs/llm/log/2026-12-08_language_L3b.md)
+        // the default language like the update of a word (create_sql_update_fvt, docs/llm/dev-log/2026-12-08_language_L3b.md)
         $t->subheader($ts . 'update of a user row by its id fields');
         $msg_grp = new user_message($t->usr1);
         $sc->reset(sql_db::POSTGRES);
@@ -407,7 +407,7 @@ class sql_tests
         $test_name = 'the user row update of a group changes the default language';
         $qp = $grp->renamed(groups::TN_RENAMED)->sql_update($sc, $grp, $msg_grp, new sql_type_list([sql_type::USER]));
         $t->assert_text_contains($test_name, $qp?->sql ?? '', $lan_cond);
-        // needs the user id in group::id_fvt_lst like value::id_fvt_lst (docs/llm/log/2026-12-08_language_L3b.md "Open")
+        // needs the user id in group::id_fvt_lst like value::id_fvt_lst (docs/llm/dev-log/2026-12-08_language_L3b.md "Open")
         $test_name = '... and only the row of the user';
         $t->assert_text_contains($test_name, $qp?->sql ?? '', user_db::FLD_ID . ' = ');
         // negative: the standard row is the same for all languages
@@ -419,7 +419,7 @@ class sql_tests
 
         // mysql has one parameter value per placeholder "?" in the order of the sql text, so a statement repeats the
         // user and the language of its joins and the text that it selects in the user and in the standard row and in a
-        // language also in the row of the user and of the owner in the language (docs/llm/log/2026-12-09_language_L4d.md)
+        // language also in the row of the user and of the owner in the language (docs/llm/dev-log/2026-12-09_language_L4d.md)
         $t->subheader($ts . 'mysql parameters');
         $sc_my = new sql_creator();
         $sc_my->set_language(languages::TRANSLATE_ID);
@@ -514,7 +514,7 @@ class sql_tests
 
         // a name in a language selects the object with a translation of this name and only if no object has one the
         // object with this name in the default language, e.g. a German user who types an English name
-        // (docs/llm/log/2026-12-09_language_L4d.md, follow-up)
+        // (docs/llm/dev-log/2026-12-09_language_L4d.md, follow-up)
         $t->subheader($ts . 'default name in a language');
         $wrd_fld = word_fields::FLD_NAME;
         $no_translation = sql::AND . ' ' . sql::NOT_EXISTS . ' (' . sql::SELECT . ' ';
@@ -566,7 +566,7 @@ class sql_tests
         $sc->reset(sql_db::POSTGRES);
         $wrd->load_sql_by_id($sc, word_names::MATH_ID);
         $t->assert_false($test_name, $sc->reads_language());
-        // a source is translatable since docs/llm/log/2026-12-09_language_L4a.md and its list reads the language
+        // a source is translatable since docs/llm/dev-log/2026-12-09_language_L4a.md and its list reads the language
         // like the word list, e.g. for the sources of the phrase data of a page (L4d follow-up 2)
         $test_name = 'a source list in a language reads the language';
         $sc_lan->reset(sql_db::POSTGRES);
@@ -587,7 +587,7 @@ class sql_tests
         $test_name = '... but not for its other texts';
         $t->assert_text_not_contains($test_name, $qp->sql, word_fields::FLD_PLURAL . sql_creator::FLD_EXT_TRANSLATED);
 
-        // one comment for the language column of every user table (docs/llm/log/2026-12-09_language_L4d.md)
+        // one comment for the language column of every user table (docs/llm/dev-log/2026-12-09_language_L4d.md)
         $t->subheader($ts . 'comment of the language column');
         $test_name = 'the language column of the user table of a word has the comment of all user tables';
         $sc_tbl = new sql_creator(sql_db::POSTGRES);

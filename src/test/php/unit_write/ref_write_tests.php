@@ -93,7 +93,7 @@ class ref_write_tests
             $target = ref_types::WIKIDATA;
             $t->assert('ref->load_object type', $result, $target, $t::TIMEOUT_LIMIT_PAGE_LONG);
 
-            // the description in another language (docs/llm/log/2026-12-09_language_L4a.md)
+            // the description in another language (docs/llm/dev-log/2026-12-09_language_L4a.md)
             $t->subheader($ts . 'translation');
             $txt_de = refs::TEST_DESCRIPTION_CHANGED . ' ' . languages::TRANSLATE;
             new language_write_tests()->run_description_translation($t, $ref2, $txt_de);

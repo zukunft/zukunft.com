@@ -2243,7 +2243,7 @@ class triple extends sandbox_link_named
     {
         // the name in the language of the request like a word (sandbox::load_by_name_in_language)
         $result = $this->load_by_name_in_language($name, $msg->lan_id, $msg);
-        // the generated name in a language is not in the database (docs/llm/log/2026-12-09_language_L4d.md)
+        // the generated name in a language is not in the database (docs/llm/dev-log/2026-12-09_language_L4d.md)
         if ($result == 0 and $msg->lan_id != languages::DEFAULT_ID) {
             $result = $this->load_by_name_generated_in_language($name, $msg);
         }
@@ -2363,7 +2363,7 @@ class triple extends sandbox_link_named
     /**
      * set the generated name in the language of the request, if the row of a statement in a language has no
      * given name, neither in the language nor in the default language, because a given name without translation
-     * is shown as it is and reported by row_mapper_sandbox (docs/llm/log/2026-12-08_language_L3b.md)
+     * is shown as it is and reported by row_mapper_sandbox (docs/llm/dev-log/2026-12-08_language_L3b.md)
      * a translated name always sets the given name of the row of the language (triple::set_translation), so a
      * row of the language that translates only the description still gets the generated name in the language
      * the from and to are in the language, because reload_generated_name has loaded them with the message of
