@@ -153,7 +153,7 @@ class server_admin_tests
         foreach (['visitor' => $token, 'normal user' => $usr_session + $token] as $case => $session) {
             $test_name = 'a ' . $case . ' does not see the button';
             [$html] = $this->call($folder, self::IP_ALLOWED, [], $session);
-            $t->assert_false($test_name, str_contains($html, self::ACTION));
+            $t->assert_text_not_contains($test_name, $html, self::ACTION);
             $test_name = '... and a direct request is refused';
             [$html, $started] = $this->call($folder, self::IP_ALLOWED, self::POST, $session);
             $t->assert_text_contains($test_name, $html, 'Please authenticate first.');
@@ -320,7 +320,7 @@ class server_admin_tests
             file_put_contents($folder . $page, self::MAINTENANCE_TEXT);
         }
         foreach (self::SYSTEM_COMMANDS as $command) {
-            symlink('/usr/bin/' . $command, $folder . dirname(self::PHP) . DIRECTORY_SEPARATOR . $command);
+            symlink($this->command_path($command), $folder . dirname(self::PHP) . DIRECTORY_SEPARATOR . $command);
         }
         return $folder;
     }
@@ -336,7 +336,7 @@ class server_admin_tests
     {
         $log = $folder . self::PHP_LOG;
         file_put_contents($log, '');
-        $command = ['/bin/bash', $folder . self::SCRIPT, ...$parameters];
+        $command = [$this->command_path('bash'), $folder . self::SCRIPT, ...$parameters];
         // the folder of the replacement is the only one in which a command is searched
         $env = [
             'PATH' => $folder . dirname(self::PHP),
@@ -360,9 +360,23 @@ class server_admin_tests
         // the files of the sub folders first, then the sub folders with the other files e.g. the sessions of the calls
         $entries = [...glob($folder . '*/*'), ...glob($folder . '.env'), ...glob($folder . '*')];
         foreach ($entries as $entry) {
-            is_dir($entry) ? rmdir($entry) : unlink($entry);
+            if (is_dir($entry)) {
+                rmdir($entry);
+            } else {
+                unlink($entry);
+            }
         }
         rmdir($folder);
+    }
+
+    /**
+     * @param string $name the name of a system command e.g. bash
+     * @return string the path of the command on this system, because e.g. cp is in /bin on one system and in /usr/bin
+     *                on another
+     */
+    private function command_path(string $name): string
+    {
+        return trim((string)shell_exec('command -v ' . escapeshellarg($name)));
     }
 
 }

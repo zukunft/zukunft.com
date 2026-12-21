@@ -908,9 +908,10 @@ class word_write_tests
         $log_ui = $t->log_last_ui_by_field($wrd, change_fields::FLD_USER_ID, $wrd_id, $msg);
         $log_usr_id = $log_ui->usr?->id();
         $t->assert($test_name, $log_usr_id, $t->usr_admin->id());
-        // negative: the new owner has not requested the change
-        $test_name = '... and not the new owner';
-        $t->assert_false($test_name, $log_usr_id == $t->usr2->id());
+        // negative: the new owner has not requested the change, so it is the changed value and not the user of the entry
+        $test_name = '... and the new owner only as the changed value';
+        $new_owner_id = (string)$t->usr2->id();
+        $t->assert($test_name, $log_ui->new_value, $new_owner_id);
         $test_name = '... also for the translation that is moved to the new owner';
         $log_ui = $t->log_last_ui_by_field($wrd, change_fields::FLD_WORD_NAME, $wrd_id, $msg);
         $log_usr_id = $log_ui->usr?->id();

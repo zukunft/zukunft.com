@@ -2063,9 +2063,7 @@ class sandbox_multi extends db_object_multi_user
     function sql_update_owner(sql_creator $sc, sandbox_multi $db_std, user_message $msg): sql_par|null
     {
         $result = null;
-        if ($msg->usr?->id() == 0) {
-            $msg->add(msg_id::USER_MISSING, [msg_id::VAR_NAME => $this->dsp_id()]);
-        } else {
+        if ($msg->has_user_for($this->dsp_id())) {
             $sc_par_lst = new sql_type_list([sql_type::LOG, sql_type::UPDATE, sql_type::REQUESTING_USER]);
             // the owner is written to the standard row, so a user row of e.g. the changer must not drop the owner field
             $std = clone $this;
@@ -3028,7 +3026,7 @@ class sandbox_multi extends db_object_multi_user
         $func_body_change = '';
 
         // the user who has requested the delete of the row of another user e.g. the admin who sets a new owner
-        $log_usr = $sc_par_lst->has_requesting_user() ? $msg->usr : $this->get_user();
+        $log_usr = $msg->log_user($sc_par_lst, $this->get_user());
         if ($sc_par_lst->has_requesting_user()) {
             $fvt_lst_out->add_field(sql::FLD_LOG_REQ_USER, $log_usr->id(), sql_par_type::INT);
         }
@@ -4287,7 +4285,7 @@ class sandbox_multi extends db_object_multi_user
         $fvt_lst_log->add_field(user_db::FLD_ID, $this->get_user_id(), sql_par_type::INT);
 
         // create the log entry for the value
-        $log_usr = $sc_par_lst_log->has_requesting_user() ? $msg->usr : $this->get_user();
+        $log_usr = $msg->log_user($sc_par_lst_log, $this->get_user());
         if ($fvt_lst_log->has_name($this::FLD_VALUE)) {
             $qp_log = $sc->sql_func_log_value($this, $log_usr, $fvt_lst_log, $sc_par_lst_log, $msg);
             $sql .= ' ' . $qp_log->sql;

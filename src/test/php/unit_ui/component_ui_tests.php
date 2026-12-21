@@ -228,6 +228,14 @@ class component_ui_tests
         $t->assert_text_contains($test_name, $cancel_html, url_var::MASK . url_var::EQ . views::WORD_ID);
         $test_name = '... without a warning of the missing base view';
         $t->assert($test_name, $logged, []);
+        // a back target named by the code id of its view, which is no number, is kept as it is
+        $test_name = '... also if the back target names its view by the code id';
+        $code_back_url = [url_var::BACK . url_var::MASK => views::WORD, url_var::BACK . url_var::ID => word_names::ZH_ID];
+        $code_cancel_html = $sfm->button_cancel(views::CONFIRM_EDIT_ID, null, $code_back_url);
+        $t->assert_text_contains($test_name, $code_cancel_html, url_var::MASK . url_var::EQ . views::WORD);
+        // negative: so not to the view 0, which would show the start page
+        $test_name = '... and not to the view 0';
+        $t->assert_text_not_contains($test_name, $code_cancel_html, url_var::MASK . url_var::EQ . '0');
 
         $t->subheader($ts . 'show fields');
         global $ui_sys;

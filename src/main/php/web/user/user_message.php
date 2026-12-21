@@ -38,12 +38,15 @@ use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 
 include_once html_paths::SHARED_ENUM . 'messages.php';
 include_once html_paths::SHARED_HELPER . 'Message.php';
+include_once html_paths::SHARED_HELPER . 'Translator.php';
 include_once html_paths::SHARED_TYPES . 'api_type_list.php';
 include_once html_paths::SHARED . 'json_fields.php';
 include_once html_paths::SHARED . 'library.php';
 
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\helper\Message;
+use Zukunft\ZukunftCom\main\php\shared\helper\Translator;
+use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 
@@ -305,6 +308,20 @@ class user_message extends Message
         if ($txt !== '' && !in_array($txt, $this->info)) {
             $this->info[] = $txt;
         }
+    }
+
+    /**
+     * @return string the translated messages with vars in the language of the page, if it has a translation file,
+     *                else in the language of the translator
+     */
+    function var_message_text(): string
+    {
+        global $mtr;
+        $lan = $this->lan ?? '';
+        if ($lan != '' and !Translator::has_language_file($lan)) {
+            $lan = '';
+        }
+        return new library()->msg_var_text($this->get_all_var_messages(), $mtr, $lan);
     }
 
     function get_last_info(): string

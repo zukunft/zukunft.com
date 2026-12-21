@@ -223,7 +223,7 @@ class view extends view_exe
         $result .= $html->logo();
         $result .= '  <form action="' . api::MAIN_SCRIPT . '" class="form-inline my-2 my-lg-0">';
         // submit the search to the find view as a hidden field so the GET call is e.g. /http/view.php?m=67&pattern=ABB
-        $result .= $html->form_view(views::WORD_FIND);
+        $result .= $html->form_view_hidden(views::WORD_FIND);
         $result .= $html->form_user();
         $result .= $html->label('', url_var::PATTERN);
         $result .= $this->input_search_pattern();

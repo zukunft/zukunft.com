@@ -642,9 +642,7 @@ class sandbox_translation
      */
     function move(sandbox|sandbox_multi $sbx, int $old_owner_id, user $new_owner, user_message $msg): bool
     {
-        if ($msg->usr?->id() == 0) {
-            $msg->add(msg_id::USER_MISSING, [msg_id::VAR_NAME => $sbx->dsp_id()]);
-        } else {
+        if ($msg->has_user_for($sbx->dsp_id())) {
             $db_trl_lst = $this->load_rows($sbx, $msg);
             foreach ($db_trl_lst[$old_owner_id] ?? [] as $lan_id => $trl) {
                 if (!array_key_exists($lan_id, $db_trl_lst[$new_owner->id] ?? [])) {

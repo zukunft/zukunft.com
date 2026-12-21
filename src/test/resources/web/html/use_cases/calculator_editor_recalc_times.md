@@ -9,40 +9,40 @@ browser: librewolf, timer resolution: 0.02 ms
 | | sample | generated page |
 |---|---:|---:|
 | html size (kB) | 550 | 830 |
-| load until the test script (ms) | 504.12 | 580.08 |
-| test call of the page load (ms) | 694.12 | 688.87 |
-| test call of the edits (ms) | 611.27 | 2246.05 |
-| test call of the parts of an edit (ms) |  | 941.19 |
+| load until the test script (ms) | 120.88 | 217.88 |
+| test call of the page load (ms) | 152.02 | 263.75 |
+| test call of the edits (ms) | 150.01 | 924.65 |
+| test call of the parts of an edit (ms) |  | 329.14 |
 | fields measured | 0 | 10 |
 | fields not measured | 0 | 6 |
 
 ## Time of an edit (0 fields of both pages)
 
-## Most time consuming parts of the generated page by an edit of PV life-cycle emissions
+## Most time consuming parts of the generated page by an edit of System size
 
 The steps that the page measures, each with the parts that it calls (4):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| calc result panel | step | 2.00 | 74.34 |
-| calc recalculate | step | 2.00 | 8.84 |
-| calc read only fields | step | 2.00 | 0.38 |
-| calc warnings | step | 2.00 | 0.18 |
+| calc result panel | step | 2.00 | 47.20 |
+| calc recalculate | step | 2.00 | 6.00 |
+| calc read only fields | step | 2.00 | 0.28 |
+| calc warnings | step | 2.00 | 0.08 |
 
 The functions and the html by their own time without the functions that they call (10 of 138):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| decimalsOf | function | 490.00 | 8.70 |
-| allKinds | function | 240.00 | 7.78 |
-| sorted | function | 1740.00 | 4.18 |
-| hasType | function | 21196.00 | 3.94 |
-| unitOf | function | 1152.00 | 3.70 |
-| scaledUnit | function | 1328.00 | 2.92 |
-| triplesFrom | function | 7450.00 | 2.84 |
-| isPercent | function | 8610.00 | 2.76 |
-| calculated | function | 890.00 | 2.74 |
-| property | function | 4920.00 | 2.46 |
+| decimalsOf | function | 490.00 | 5.78 |
+| allKinds | function | 240.00 | 4.98 |
+| hasType | function | 21194.00 | 2.58 |
+| unitOf | function | 1152.00 | 2.36 |
+| isPercent | function | 8608.00 | 2.22 |
+| sorted | function | 1740.00 | 2.02 |
+| generalEntry | function | 24.00 | 1.70 |
+| scaledUnit | function | 1328.00 | 1.56 |
+| lowerChemicalDigits | function | 2.00 | 1.56 |
+| property | function | 4920.00 | 1.56 |
 
 ## Most time consuming parts of the sample
 

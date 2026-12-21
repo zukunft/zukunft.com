@@ -4693,3 +4693,14 @@ every import file (`docs/llm/json_structure.md`), but does not use them (`import
 To close it: the source pod and the export user are kept for the change log of the import, the time of the export
 decides whether a row of the pod is newer, the selection is the context of the import and the description is shown
 in the import log.
+
+## one hand over for both sandbox classes
+
+`hand_over()` of `sandbox.php:3909` and `sandbox_multi.php:3750` is nearly the same. One shared function needs a
+trait and the same signature of `set_owner()` and `del_usr_cfg_exe()`. They stay separate until the owner hand over
+has passed the full run.
+
+## the pinned views message without the file name
+
+`msg_id::PINNED_VIEWS_NOT_FOUND` names the config key "system view startup" but not the file. Check whether the
+admin finds the pinned views by the key alone or whether the message should also name config.yaml.

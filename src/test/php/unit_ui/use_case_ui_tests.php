@@ -2892,6 +2892,19 @@ class use_case_ui_tests
         $t->assert($test_name, $bad_links, []);
         $test_name = '... which is reported';
         $t->assert_false($test_name, $link_msg->is_ok());
+        // negative: without the verb in the cache the triple would have no verb, so the program error is reported
+        $test_name = '... and a verb missing in the cache is reported';
+        global $ui_sys;
+        $vrb_keep = $ui_sys->typ_lst_cache->vrb;
+        $ui_sys->typ_lst_cache->vrb = null;
+        $no_vrb_msg = new user_message();
+        $no_vrb_links = [];
+        $t->assert_log_err($test_name, function () use ($ui, $added_form, $no_vrb_msg, &$no_vrb_links) {
+            $no_vrb_links = $ui->calculator_new_links($added_form, $no_vrb_msg);
+        }, 'the verb ' . verbs::IS . ' is missing in the cache', $no_vrb_msg);
+        $ui_sys->typ_lst_cache->vrb = $vrb_keep;
+        $test_name = '... without adding a triple';
+        $t->assert($test_name, $no_vrb_links, []);
         // an instance of the database that the remove button has taken from the page sends the group ids of its numbers
         // of the page, so that it is no instance of the page any more, and keeps its is a triple for the other pages
         $removed = (string)word_names::CANTON_ID;

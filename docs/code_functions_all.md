@@ -4464,6 +4464,8 @@
             ge.php
     \-- unset_added_depending - section for function unset_added_depending not yet defined that it should be add in /use
             r/user_message.php
+    \-- has_user_for - section for function has_user_for not yet defined that it should be add in /user/user_message.php
+    \-- log_user - section for function log_user is expected to be log in /user/user_message.php
     \-- is_ok - section for function is_ok is expected to be info in /user/user_message.php
     \-- all_info_text - section for function all_info_text not yet defined that it should be get in /user/user_message.p
             hp
@@ -8476,8 +8478,8 @@
             rapper for the basic html elements used in /html/html_base.php
     \-- view_url - section for function view_url not yet defined that it should be wrapper for internal references used 
             in the html code in /html/html_base.php
-    \-- form_view - section for function form_view not yet defined that it should be wrapper for internal references use
-            d in the html code in /html/html_base.php
+    \-- form_view_hidden - section for function form_view_hidden not yet defined that it should be wrapper for internal 
+            references used in the html code in /html/html_base.php
     \-- url_back - section for function url_back not yet defined that it should be wrapper for internal references used 
             in the html code in /html/html_base.php
     \-- url_back_as_named - section for function url_back_as_named not yet defined that it should be wrapper for interna
@@ -9685,6 +9687,8 @@
     \-- add_warning - section for function add_warning not yet defined that it should be add in /user/user_message.php
     \-- add_message - section for function add_message not yet defined that it should be add in /user/user_message.php
     \-- add_info - section for function add_info not yet defined that it should be add in /user/user_message.php
+    \-- var_message_text - section for function var_message_text not yet defined that it should be add in /user/user_mes
+            sage.php
     \-- get_last_info - section for function get_last_info is expected to be set and get in /user/user_message.php
     \-- add_info_html - section for function add_info_html not yet defined that it should be add in /user/user_message.p
             hp
@@ -12478,7 +12482,7 @@
 \-- wrapper for internal references used in the html code
     \-- view_url
         \-- html_base - @param string $msk_code_id the code id of the view to call e.g. views::LOGIN
-    \-- form_view
+    \-- form_view_hidden
         \-- html_base - the hidden field with the view that a submitted form opens or to which it returns
     \-- url_back
         \-- html_base - the url of a view for an object with the calling page as the back part

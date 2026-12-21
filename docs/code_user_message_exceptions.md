@@ -10,7 +10,7 @@ message is needed - typically a buffer that is merged back or a message of
 a different user; only a block of sibling buffers shares one comment above it
 
 235 creations below the entry points: 208 explained, 22 parameter defaults and 5 still unexplained
-and 1 nullable message parameters and 7 messages that never reach the caller
+and 0 nullable message parameters and 7 messages that never reach the caller
 
 ## parameter defaults
 
@@ -53,14 +53,6 @@ main backend: /formula/expression.php:1166 - $msg = new user_message();
 main backend: /import/import_wikidata_preview.php:172 - $claim_msg = new user_message($this->usr);
 main backend: /ref/ref_link_wikipedia.php:195 - $cpn_msg = new user_message($msg->usr); // why conceptnet cannot be read, a step and no error of the api answer
 main backend: /sandbox/sandbox_list_named.php:1496 - $msg = new user_message();
-```
-
-## nullable message parameters
-
-a message parameter is required, because a request has exactly one message and null describes a state that does not exist; "$msg?->add(...)" reports nothing at the call sites that pass none, so a caller without a message needs one itself
-
-```
-shared: /helper/MapObject.php:235 - ?user_message $lan_msg = null
 ```
 
 ## unexplained creations

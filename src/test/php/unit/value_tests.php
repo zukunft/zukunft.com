@@ -976,7 +976,7 @@ class value_tests
             $t->assert($test_name, $qp_usr?->name, $qp_std->sql_update_owner($sc, $val_own, $msg_adm)?->name);
             // negative: no right, so the owner is not changed without any read or write
             $test_name = '... and a user who is no admin cannot take it over';
-            $t->assert_false($test_name, $val_own->take_ownership($msg_adm));
+            $t->assert_false($test_name, $val_own->take_ownership(new user_message($t->usr1)));
         }
         $test_name = 'the log of a new value owner names the admin who has requested the change';
         $msg_adm = new user_message($t->usr_admin);

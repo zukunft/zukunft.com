@@ -1527,9 +1527,9 @@ class system_form extends component
         $html = new html_base();
         global $mtr;
         $result = $html->form_field(url_var::NAME, msg_id::FORM_FIELD_NAME, '', html_base::INPUT_TEXT, '', $style_text);
-        $result .= $html->form_view(views::WORD_ADD_DETAIL);
+        $result .= $html->form_view_hidden(views::WORD_ADD_DETAIL);
         $result .= $html->form_hidden(url_var::STEP, url_var::STEP_CONFIRMED);
-        $result .= $html->form_view(views::WORD, prefix: url_var::BACK);
+        $result .= $html->form_view_hidden(views::WORD, prefix: url_var::BACK);
         $result .= $html->button_bs($mtr->txt(msg_id::SYSTEM_BUTTON_ADD), '', '', url_var::POST_SUBMIT);
         return $result;
     }
@@ -1547,9 +1547,9 @@ class system_form extends component
         $html = new html_base();
         global $mtr;
         $result = $html->form_field(url_var::NAME, msg_id::FORM_FIELD_NAME, '', html_base::INPUT_TEXT, '', $style_text);
-        $result .= $html->form_view(views::TRIPLE_ADD_DETAIL);
+        $result .= $html->form_view_hidden(views::TRIPLE_ADD_DETAIL);
         $result .= $html->form_hidden(url_var::STEP, url_var::STEP_CONFIRMED);
-        $result .= $html->form_view(views::TRIPLE, prefix: url_var::BACK);
+        $result .= $html->form_view_hidden(views::TRIPLE, prefix: url_var::BACK);
         $result .= $html->button_bs($mtr->txt(msg_id::SYSTEM_BUTTON_ADD), '', '', url_var::POST_SUBMIT);
         return $result;
     }
@@ -1824,10 +1824,10 @@ class system_form extends component
         }
         $id = (string)$dbo->id();
         $result = $this->form_field_value_by_type($dbo, $style_text);
-        $result .= $html->form_view($edit_mask);
+        $result .= $html->form_view_hidden($edit_mask);
         $result .= $html->form_hidden(url_var::ID, $id);
         $result .= $html->form_hidden(url_var::STEP, url_var::STEP_CONFIRMED);
-        $result .= $html->form_view($back_mask, prefix: url_var::BACK);
+        $result .= $html->form_view_hidden($back_mask, prefix: url_var::BACK);
         $result .= $html->form_hidden(url_var::BACK . url_var::ID, $id);
         $result .= $this->button_save();
         return $result;
@@ -3363,7 +3363,7 @@ class system_form extends component
         // a generic confirm view has no base mapping of its own, so return to the '9'-prefixed back
         // target (the object's own default view + id set when the confirm view was opened)
         if ($base_code_id == '') {
-            $base_id = (int)($url_array[url_var::BACK . url_var::MASK] ?? 0);
+            $base_id = $url_array[url_var::BACK . url_var::MASK] ?? 0;
             $id = (int)($url_array[url_var::BACK . url_var::ID] ?? $id);
         }
         $result = '';

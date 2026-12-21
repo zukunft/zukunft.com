@@ -977,7 +977,7 @@ class ui_list extends ui_base
         if ($msk->id() != 0 and $cmp_names != []) {
             $html = new html_base();
             $form_name = views::COMPONENT_LINK_ADD;
-            $fields = $html->form_view(views::COMPONENT_LINK_ADD)
+            $fields = $html->form_view_hidden(views::COMPONENT_LINK_ADD)
                 . $html->form_hidden(url_var::STEP, url_var::STEP_CONFIRM)
                 . $html->form_hidden(url_var::VIEW, (string)$msk->id())
                 . $html->form_hidden(url_var::POSITION, (string)$pos);

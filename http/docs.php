@@ -50,13 +50,14 @@ use Zukunft\ZukunftCom\main\php\web\user\user_message as user_message_ui;
 global $ui_sys;
 global $debug;
 
-// the requested document, read once here and passed on as a parameter
-$doc = (string)($_GET[url_var::DOC] ?? markdown::DOC_DEFAULT);
+// the url, read once here and passed on as a parameter, with the requested document
+$url_arr = $_GET;
+$doc = (string)($url_arr[url_var::DOC] ?? markdown::DOC_DEFAULT);
 
 // open database
 $app = new frontend();
 $msg_ui = new user_message_ui();
-$db_con = $app->start("docs", $msg_ui, $_GET);
+$db_con = $app->start("docs", $msg_ui, $url_arr);
 
 // the known language of the url selects the translation of the document and is added to the links
 $ui_sys = $app->start_cache($msg_ui);

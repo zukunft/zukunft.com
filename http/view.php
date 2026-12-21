@@ -173,8 +173,10 @@ if ($db_con->is_open()) {
         if (frontend::view_blocked_for_ip($mask) and $usr->is_blocked()) {
             $msg_ui->add(msg_id::CHANGE_BLOCKED_FOR_IP_USER, []);
             $back_url = html_base::url_par_from_back_part($url_array);
-            $back_msk_id = (int)($back_url[url_var::MASK] ?? 0);
-            if ($back_msk_id > 0 and !frontend::view_blocked_for_ip($back_msk_id)) {
+            // the back view by its code id or by its id, which is a number above zero
+            $back_msk = url_var::view_of_url($back_url);
+            $has_back = (is_numeric($back_msk) ? (int)$back_msk > 0 : $back_msk != '');
+            if ($has_back and !frontend::view_blocked_for_ip($back_msk)) {
                 $url_array = $back_url;
             } else {
                 $show_code_id = new views()->change_to_show(url_var::view_code_id($mask));

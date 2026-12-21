@@ -1,53 +1,5 @@
 # pending - list of planned llm prompts with prio 1
 
-## review of the commit "hand a deleted object over to the user who has changed it ..." (2026-12-20)
-
-**Bugs**
-
-- `value_write_tests.php:789`: the negative test deletes by `$t->del_value()`, which first removes the exclusion row
-  of user 1; use the plain `del()` of user 2 like `triple_write_tests::run_del_owner_change`
-- a view code id cast to int is 0 if the view cache does not know the view: `frontend.php:1439` (confirm view),
-  `frontend.php:3945`, `4055`, `4106`, `system_form.php:3366` (back mask) and `http/view.php:176` (back target of an
-  ip user); compare by `url_var::view_code_id()`
-- `frontend.php:3594`: a verb `is` missing in the cache gives the verb id 0 without a message
-
-**Rule breaks**
-
-- `frontend.php:1415`: `add_info($mtr->txt(msg_id::SEARCH_PHRASE_FIRST, ...))` stores a translated text instead of
-  the message id
-- `MapObject.php:232`: `convertToDb(..., ?user_message $lan_msg = null)`; make the message required
-- `web/sandbox/db_object.php:77`, `:1052`: the frontend uses the backend class `cfg\import\update_put` and its
-  include at `:42` is commented out
-- `http/docs.php:54`, `:59`: `$_GET` read twice
-- `frontend.php:569` and `json_validation.php:794`: `||` and `&&` instead of `or` and `and`
-- `has_requesting_user() ? $msg->usr : $this->get_user()` five times (`sandbox.php:4464`, `4940`, `5226`,
-  `sandbox_multi.php:3031`, `4290`) and the `USER_MISSING` check three times (`sandbox.php:5073`,
-  `sandbox_multi.php:2066`, `sandbox_translation.php:645`): one function each
-- `hand_over()` of `sandbox.php:3909` and `sandbox_multi.php:3752` nearly the same: one shared function
-- `update_put_write_tests.php:1269`: `del_own_versions()` removes the leftovers of an earlier run without a report
-- "a user who is no admin cannot take it over" (`value_tests.php:979`, `group_tests.php:639`, `result_tests.php:227`)
-  uses the message of the admin; use `new user_message($t->usr1)`
-
-**Smaller points**
-
-- negative tests that cannot fail after the positive test: `source_list_tests.php:69`, `term_list_tests.php:128`,
-  `word_tests.php:179`, `word_write_tests.php:912`
-- assert lines with expressions instead of plain values: `test_base.php:6736`, `6739`, `6742`,
-  `update_put_write_tests.php:2319`, `2399`, `triple_write_tests.php:556`
-- the specific assert instead of `assert_true`/`assert_false`: `server_admin_tests.php:156`,
-  `pinned_pages_tests.php:168`, `phrase_list_tests.php:706`, `709`
-- `test_base::write_multi_owner` reuses one `$msg` for several `set_owner` calls without a reset
-- `group_write_tests.php` run_translations: `assert_true` with a literal name instead of `$test_name`
-- `server_admin_tests.php:323`: fixed paths `/usr/bin/cp`, `/bin/bash`; `:363` a ternary as a statement
-- `frontend.php:1703`: the user message of `page_user()` is not merged into `$msg_ui`
-- `frontend.php:525`: the docblock example names the fixed view id 158
-- `html_base::form_view()` (`html_base.php:1954`) and `system_form::form_view()` (`system_form.php:2954`) have the
-  same name for different things
-- `translation.php:209`: `is_covered_by()` returns six conditions in one line
-- open TODOs: `sandbox.php:4007` (`used_by_someone_else`) and `system_view_ui_tests.php:188` (`VIEW_ID_SHIFT`)
-- `messages.php` `PINNED_VIEWS_NOT_FOUND` no longer names the file: confirm that the config key is enough
-- `value_write_tests.php:752-770`: remove the owner, changer and owner log diagnostics of `run_del_owner_change`
-
 ## the installation on zukunft.com
 
 An ansible based installation is online at https://www.zukunft.com. It is based on master of the afternoon of
@@ -133,6 +85,10 @@ the translation plan is done: waves 1 to 4 (commits 39766b8d8 to 65117609d, logs
 - soon: `docs/concept_paper_long_en.md` in it, fr, es, zh and ar as `docs/concept_paper_long_{it,fr,es,zh,ar}.md`, each
   with its row in `src/main/resources/translations/docs.csv`; until then the English text is shown
 - no native speaker has read the it, fr, es, zh and ar texts
+
+## reduce test time again
+
+check based on docs/llm/log/2026-12-19_test_log.txt and docs/llm/log/2026-12-20_test_log.txt where the testing time has increased and where the process might be improvable. Make sure that there is at least every 2 sec a log entry, but not much more often than 1 sec (a config.yaml value). Note the 1 sec test log update and no timeout messages is as a target also for future changes in /docs/llm/* . Make a plan here first where the test log update is too slow or too fast with suggestions how to fix it.
 
 ## recalc test case
 

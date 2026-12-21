@@ -693,7 +693,7 @@ class system_page extends component
         $usr_name = $url_array[url_var::USERNAME] ?? '';
         $email = $url_array[url_var::EMAIL] ?? '';
 
-        $extra_hidden = $html->form_view(views::SIGNUP);
+        $extra_hidden = $html->form_view_hidden(views::SIGNUP);
         foreach (url_var::back_par($url_array) as $key => $val) {
             $extra_hidden .= $html->form_hidden($key, $val);
         }
@@ -717,7 +717,7 @@ class system_page extends component
 
         // embed the login mask and any BACK-prefixed params as hidden fields so they survive the POST
         // view.php dispatches on url_var::MASK in url_to_action; without the login view the POST has no routing key and action_login is never called
-        $extra_hidden = $html->form_view(views::LOGIN);
+        $extra_hidden = $html->form_view_hidden(views::LOGIN);
         $back_par = url_var::back_par($url_array);
         foreach ($back_par as $key => $val) {
             $extra_hidden .= $html->form_hidden($key, $val);
@@ -747,7 +747,7 @@ class system_page extends component
         $usr_id = (int)($url_array[url_var::ID] ?? 0);
         $key = $url_array[url_var::POST_KEY] ?? '';
 
-        $extra_hidden = $html->form_view(views::LOGIN_ACTIVATE);
+        $extra_hidden = $html->form_view_hidden(views::LOGIN_ACTIVATE);
         foreach (url_var::back_par($url_array) as $key_par => $val) {
             $extra_hidden .= $html->form_hidden($key_par, $val);
         }
@@ -773,7 +773,7 @@ class system_page extends component
 
         $html = new html_base();
 
-        $extra_hidden = $html->form_view(views::LOGIN_RESET);
+        $extra_hidden = $html->form_view_hidden(views::LOGIN_RESET);
         foreach (url_var::back_par($url_array) as $key => $val) {
             $extra_hidden .= $html->form_hidden($key, $val);
         }

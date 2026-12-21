@@ -702,11 +702,15 @@ class phrase_list_tests
         $t->assert($test_name, $phr_lst_ui->children($phr, $msg_ui)->ids(), [triple_names::GLOBAL_WARMING_PROBLEM_ID * -1]);
 
         $test_name = 'a phrase is replaced by the phrase of the cache with the same id';
-        $cac_phr = $phr_lst_ui->get($phr->id());
-        $t->assert_true($test_name, $phr_lst_ui->cached_phrase($phr) === $cac_phr);
+        // the object ids, because the phrase must be the same object and not only an equal one
+        $cac_phr_id = spl_object_id($phr_lst_ui->get($phr->id()));
+        $cached_id = spl_object_id($phr_lst_ui->cached_phrase($phr));
+        $t->assert_same($test_name, $cached_id, $cac_phr_id);
         // negative: a phrase that the cache does not have stays itself
         $test_name = '... and stays itself if the cache does not have it';
-        $t->assert_true($test_name, $phr_lst_ui->cached_phrase($gwp) === $gwp);
+        $gwp_id = spl_object_id($gwp);
+        $kept_id = spl_object_id($phr_lst_ui->cached_phrase($gwp));
+        $t->assert_same($test_name, $kept_id, $gwp_id);
 
         $test_name = 'the symbols of a phrase';
         $sym_lst = $t_phr->list_unit_symbol_cache_ui();

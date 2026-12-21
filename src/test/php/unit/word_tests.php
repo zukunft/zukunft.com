@@ -174,9 +174,12 @@ class word_tests
         $wrd_zh = $t_wrd->word_zh();
         $par_txt = implode(',', $wrd_zh->view_sql($db_con)->par);
         $t->assert($test_name, $par_txt, (string)$wrd_zh->id());
-        // negative: the query is the same for each user
+        // negative: the query is the same for each user, so not by the id of the user
         $test_name = '... and not by the id of the user';
-        $t->assert_false($test_name, $par_txt == (string)$t->usr1->id());
+        $wrd_zh_usr2 = $t_wrd->word_zh();
+        $wrd_zh_usr2->set_user($t->usr2);
+        $par_usr2_txt = implode(',', $wrd_zh_usr2->view_sql($db_con)->par);
+        $t->assert($test_name, $par_usr2_txt, $par_txt);
         // negative: the count of a user table without a row per language has no language
         $test_name = '... but the count of the user rows of a component link has no language';
         $db_con = new sql_db();

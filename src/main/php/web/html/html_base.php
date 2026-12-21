@@ -1050,7 +1050,7 @@ class html_base
         $result .= '<' . self::FORM . ' ' . self::ACTION . '="' . api::MAIN_SCRIPT . '" ' . self::CLASS_HTML . '="d-flex align-items-center my-2 my-lg-0 flex-grow-1 mx-3">' . "\n";
         // submit the search to the find view as a hidden field so the GET call is e.g. /http/view.php?m=67&pattern=ABB
         // (a query string in the form action would be dropped by the browser on a GET submit)
-        $result .= $this->form_view(views::WORD_FIND) . "\n";
+        $result .= $this->form_view_hidden(views::WORD_FIND) . "\n";
         $result .= $this->form_user();
         $result .= '<' . self::LABEL . ' ' . self::FOR . '="kp" ' . self::CLASS_HTML . '="visually-hidden">' . $mtr->txt(msg_id::NAVBAR_SEARCH) . '</' . self::LABEL . '>' . "\n";
         $result .= '<' . self::INPUT . ' ' . self::CLASS_HTML . '="form-control me-2" ' . self::TYPE . '="search" ' . self::NAME . '="pattern" ' . self::ID . '="kp" ' . self::PLACEHOLDER . '="' . $mtr->txt(msg_id::NAVBAR_SEARCH_PLACEHOLDER) . '" ' . self::STYLE . '="min-width: 40vw; max-width: 800px;">' . "\n";
@@ -1278,7 +1278,7 @@ class html_base
         // the shown mode and the yaml keys of the mode, so that the confirmation can say what has changed from what
         $txt .= $this->form_hidden(url_var::PRE . url_var::NUMERIC_VALUE, (string)$mode);
         $txt .= $this->form_hidden(url_var::CONFIG_KEY, implode(' ', html_base::MODE_PATH));
-        $txt .= $this->form_view(views::VALUE_EDIT);
+        $txt .= $this->form_view_hidden(views::VALUE_EDIT);
         $txt .= $this->form_hidden(url_var::ID, group_id_url::to_url($val_id));
         $txt .= $this->form_hidden(url_var::STEP, url_var::STEP_CONFIRMED);
         // a submit that reads like the links of the menu, named so that the entry point runs the save
@@ -1951,7 +1951,7 @@ class html_base
      * @param string $prefix url_var::BACK for the view to which the form returns
      * @return string the html code of the hidden field
      */
-    function form_view(string $msk_code_id, string $form = '', string $prefix = ''): string
+    function form_view_hidden(string $msk_code_id, string $form = '', string $prefix = ''): string
     {
         return $this->form_hidden($prefix . url_var::MASK, (string)self::view_for_url($msk_code_id), $form);
     }

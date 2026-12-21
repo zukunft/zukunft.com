@@ -636,7 +636,7 @@ class group_tests
             $t->assert_false($test_name, $fld_lst->has_name(user_db::FLD_ID));
             // negative: no right, so the owner is not changed without any read or write
             $test_name = '... and a user who is no admin cannot take it over';
-            $t->assert_false($test_name, $grp_own->take_ownership($msg_adm));
+            $t->assert_false($test_name, $grp_own->take_ownership(new user_message($t->usr1)));
         }
         $grp->set_phrase_list($t_phr->phrase_list_16());
         $t->assert_sql_insert($sc, $grp);

@@ -208,9 +208,20 @@ class translation
      */
     function is_covered_by(?translation $std): bool
     {
-        return (($this->name ?? '') == '' or $this->name === $std?->name)
-            and (($this->plural ?? '') == '' or $this->plural === $std?->plural)
-            and (($this->description ?? '') == '' or $this->description === $std?->description);
+        $name_covered = $this->is_text_covered($this->name, $std?->name);
+        $plural_covered = $this->is_text_covered($this->plural, $std?->plural);
+        $description_covered = $this->is_text_covered($this->description, $std?->description);
+        return ($name_covered and $plural_covered and $description_covered);
+    }
+
+    /**
+     * @param string|null $own the text of this translation for one field
+     * @param string|null $std the text of the standard translation for the same field
+     * @return bool true if this translation does not set the field or sets the same text as the standard
+     */
+    private function is_text_covered(?string $own, ?string $std): bool
+    {
+        return (($own ?? '') == '' or $own === $std);
     }
 
 

@@ -105,6 +105,22 @@ class user_tests
         $t->assert_sql_index_create($usr_test);
         $t->assert_sql_foreign_key_create($usr_test);
 
+        $t->subheader($ts . 'requesting user of a message');
+        $test_name = 'a message with a user has the requesting user for a change';
+        $t->assert_true($test_name, new user_message($t->usr1)->has_user_for(users::TEST_USER_NAME));
+        // negative: a message without a user reports the missing user
+        $test_name = '... but a message without a user has not';
+        $no_usr_msg = new user_message();
+        $t->assert_false($test_name, $no_usr_msg->has_user_for(users::TEST_USER_NAME));
+        $test_name = '... which is reported';
+        $t->assert_false($test_name, $no_usr_msg->is_ok());
+        $test_name = 'the change log names the requesting user if the sql has one';
+        $req_lst = new sql_type_list([sql_type::REQUESTING_USER]);
+        $t->assert($test_name, new user_message($t->usr1)->log_user($req_lst, $t->usr2)->id(), $t->usr1->id());
+        // negative: without a requesting user the user of the row is logged
+        $test_name = '... and else the user of the row';
+        $t->assert($test_name, new user_message($t->usr1)->log_user(new sql_type_list(), $t->usr2)->id(), $t->usr2->id());
+
         $t->subheader($ts . 'log sql setup');
         $usr_log = new user_log();
         $t->assert_sql_table_create($usr_log);

@@ -553,7 +553,8 @@ class triple_write_tests
         $test_name = '... but not in the default language';
         $trp_chk = new triple($t->usr1);
         $trp_chk->load_by_id($trp_id, $msg);
-        $t->assert($test_name, $trp_chk->plural ?? '', '');
+        $plural_std = $trp_chk->plural ?? '';
+        $t->assert($test_name, $plural_std, '');
         $test_name = '... and the owner removes the translation of the plural';
         $this->save_translation($trp_en, null, $msg);
         $t->assert($test_name, $this->translation_users($trp_en, $msg), []);

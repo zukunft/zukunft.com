@@ -1264,9 +1264,12 @@ class update_put_write_tests
         $chg_names = $this->message_names($this->message_triples($msg_trp, true));
         $chg_lst = $this->triples_by_name($chg_names, $std_msg);
 
-        // a failed earlier run may have left e.g. the exclusion of a column that the message links
+        // a failed earlier run may have left e.g. the exclusion of a column that the message links, which is removed,
+        // so that this run starts with the imported triples, and reported
+        $test_name = 'no own version of a triple is left by an earlier run';
         $link_lst = $this->triples_by_name($this->linked_names($msg_new), $std_msg);
-        $this->del_own_versions(array_merge($std_lst, $chg_lst, $link_lst), $usr);
+        $left_names = $this->del_own_versions(array_merge($std_lst, $chg_lst, $link_lst), $usr);
+        $t->assert($test_name, $left_names, []);
 
         $test_name = 'the named triples of the message are not yet in the database';
         $shown = $this->shown_names($this->triples_by_name($this->message_names($msg_new), $chk_msg));
@@ -1643,17 +1646,20 @@ class update_put_write_tests
      *
      * @param triple[] $trp_lst the triples as another user has loaded them, with the id 0 if a name is no triple
      * @param user $usr the user whose own versions are removed
-     * @return void
+     * @return array the names of the triples whose own version has been removed, empty if none was left
      */
-    private function del_own_versions(array $trp_lst, user $usr): void
+    private function del_own_versions(array $trp_lst, user $usr): array
     {
+        $result = [];
         $msg = new user_message($usr);
         $ids = array_unique(array_filter($this->triple_ids($trp_lst)));
         foreach ($this->triples_by_id($ids, $msg) as $trp) {
             if ($trp->has_usr_cfg()) {
+                $result[] = $trp->name();
                 $trp->del_usr_cfg($msg);
             }
         }
+        return $result;
     }
 
     /**
@@ -2316,7 +2322,8 @@ class update_put_write_tests
         $test_name = '... is the English description';
         $t->assert($test_name, $wrd_en->get_description(), $com_en);
         $test_name = '... and adds no translation';
-        $t->assert_true($test_name, $wrd_en->seen_translation(languages::TRANSLATE_ID, $msg)->is_empty());
+        $no_trl = $wrd_en->seen_translation(languages::TRANSLATE_ID, $msg)->is_empty();
+        $t->assert_true($test_name, $no_trl);
 
         $test_name = 'the name and the description changed by the form on a page in German';
         $form_de = [url_var::NAME => $name_de, url_var::DESCRIPTION => $com_de];
@@ -2399,11 +2406,13 @@ class update_put_write_tests
         $t->assert_same($test_name, $wrd_de->plural, $wrd_en->plural);
 
         // the test word keeps no translation and has its description again
+        $test_name = 'remove the German texts of the form test';
         $this->remove_translation($wrd_en, $msg);
-        $t->assert_msg('remove the German texts of the form test', $msg);
+        $t->assert_msg($test_name, $msg);
+        $test_name = 'restore the English description of the form test';
         $form_en = [url_var::NAME => $name_en, url_var::DESCRIPTION => $com_before];
         $upd_msg = $this->save_word_form($wrd->id(), $form_en, $msg_ui);
-        $t->assert_msg('restore the English description of the form test', $upd_msg, test_base::TIMEOUT_LIMIT_DB_MULTI);
+        $t->assert_msg($test_name, $upd_msg, test_base::TIMEOUT_LIMIT_DB_MULTI);
     }
 
     /**

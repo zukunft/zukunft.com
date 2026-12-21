@@ -4004,7 +4004,6 @@ class sandbox extends db_object_seq_id_user
                     $this->del_exe($msg);
                 } else {
                     // the name as the user knows it, because the hand over may change it
-                    // TODO Prio 1 check if $this->used_by_someone_else($msg) is still checked correctly and all possible test cases are checked by the automatic tests
                     $name = $this->name();
                     // the object of an owner goes to the user who has changed it
                     $is_free = true;
@@ -4461,7 +4460,7 @@ class sandbox extends db_object_seq_id_user
         $func_body_change = '';
 
         // the user who has requested the delete of the row of another user e.g. the admin who sets a new owner
-        $log_usr = $sc_par_lst->has_requesting_user() ? $msg->usr : $this->get_user();
+        $log_usr = $msg->log_user($sc_par_lst, $this->get_user());
         if ($sc_par_lst->has_requesting_user()) {
             $fvt_lst_out->add_field(sql::FLD_LOG_REQ_USER, $log_usr->id(), sql_par_type::INT);
         }
@@ -4937,7 +4936,7 @@ class sandbox extends db_object_seq_id_user
 
         // create the query parameters for the log entries for the single fields
         if ($msg->is_ok()) {
-            $log_usr = $sc_par_lst_log->has_requesting_user() ? $msg->usr : $this->get_user();
+            $log_usr = $msg->log_user($sc_par_lst_log, $this->get_user());
             $qp_log = $sc->sql_func_log($this::class, $log_usr, $fld_lst_log, $fvt_lst, $msg, $sc_par_lst_log);
             $sql .= ' ' . $qp_log->sql;
             $par_lst_out->add_list($qp_log->par_fld_lst);
@@ -5070,11 +5069,9 @@ class sandbox extends db_object_seq_id_user
      */
     private function add_requesting_user(sql_type_list $sc_par_lst, user_message $msg): bool
     {
-        $result = ($msg->usr?->id() != 0);
+        $result = $msg->has_user_for($this->dsp_id());
         if ($result) {
             $sc_par_lst->add(sql_type::REQUESTING_USER);
-        } else {
-            $msg->add(msg_id::USER_MISSING, [msg_id::VAR_NAME => $this->dsp_id()]);
         }
         return $result;
     }
@@ -5223,7 +5220,7 @@ class sandbox extends db_object_seq_id_user
             db_object_seq_id::FLD_ID_SQL_TYP);
 
         // create the query parameters for the log entries for the single fields
-        $log_usr = $sc_par_lst_log->has_requesting_user() ? $msg->usr : $this->get_user();
+        $log_usr = $msg->log_user($sc_par_lst_log, $this->get_user());
         $qp_log = $sc->sql_func_log_update($this::class, $log_usr, $fld_lst_log, $fvt_lst, $sc_par_lst_log, $this->id(), $msg);
         $sql .= ' ' . $qp_log->sql;
         $par_lst_out->add_list($qp_log->par_fld_lst);

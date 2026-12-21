@@ -747,27 +747,7 @@ class value_write_tests
         $val_usr2->save($usr2_msg);
 
         $test_name = 'the owner removes a value that another user has changed';
-        // the owner and the changer decide if the value is handed over or only excluded
-        $users_msg = new user_message($t->usr1);
-        $val_users = new value($t->usr1);
-        $val_users->load_by_id($val_id, $users_msg);
-        // an int id is a prime value, a text id a norm or big value; the standard number shows if the second user has changed it
-        $val_std_before = new value($t->usr1);
-        $val_std_before->load_standard($val_id, $users_msg);
-        $del_users = 'id ' . var_export($val_id, true) . ', standard number ' . $val_std_before->number()
-            . ', owner ' . $val_users->owner_id() . ', changer ' . $val_users->changer($users_msg) . ': ';
         $val->del($msg);
-        // a changer left after the delete means no hand over, no changer means the owner update has missed the row
-        $val_users->load_by_id($val_id, $users_msg);
-        $del_users .= 'after delete owner ' . $val_users->owner_id() . ', changer ' . $val_users->changer($users_msg) . ', ';
-        // the logged owner changes show if the hand over has written the owner and if a later write has set it back
-        $own_log = new change_log_list();
-        $own_log->load_by_obj_fld(value::class, $users_msg, $val_id, $t->usr1, user_db::FLD_ID);
-        $own_chg = [];
-        foreach ($own_log->lst() as $chg) {
-            $own_chg[] = $chg->old_id . '->' . $chg->new_id;
-        }
-        $del_users .= 'owner log ' . implode(' ', $own_chg) . ': ';
         $t->assert_msg($test_name, $msg, $t::TIMEOUT_LIMIT_DB_MULTI);
         $test_name = '... is removed for the owner';
         $val_chk = new value($t->usr1);
@@ -776,7 +756,7 @@ class value_write_tests
         $test_name = '... and the second user is the owner';
         $val_std = new value($t->usr1);
         $val_std->load_standard($val_id, $chk_msg);
-        $t->assert($test_name, $val_std->owner_id(), $t->usr2->id, $t::TIMEOUT_LIMIT_DB, $del_users . $msg->all_message_text());
+        $t->assert($test_name, $val_std->owner_id(), $t->usr2->id, $t::TIMEOUT_LIMIT_DB, $msg->all_message_text());
         $test_name = '... whose number is the standard';
         $t->assert($test_name, $val_std->number(), self::NUMBER_CHANGED);
         $test_name = '... and who still sees the number';
@@ -786,7 +766,7 @@ class value_write_tests
 
         // negative: the first user has excluded the value, so no other user uses it any more
         $test_name = 'the value is deleted if also the second user removes it';
-        $t->del_value($val_left, $usr2_msg);
+        $val_left->del($usr2_msg);
         $val_gone = new value($t->usr_system);
         $val_gone->load_by_id($val_id, $chk_msg);
         $t->assert_false($test_name, $val_gone->is_saved());

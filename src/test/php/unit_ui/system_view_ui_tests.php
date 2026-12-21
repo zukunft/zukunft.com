@@ -185,7 +185,7 @@ class system_view_ui_tests
     const string ADMIN_CRITICAL_FILE = test_paths::HTML . test_paths::VIEWS_ADMIN . 'admin_main_critical';
 
     // added to the ids of the system views for a pod whose data has changed before an upgrade, so that each pinned id is the id of a view of a user
-    // TODO Prio 1 why 1000 ?
+    // 1000, because it is above every pinned view id (the highest is views::TEST_ADD_ID 994), so no shifted id is pinned
     const int VIEW_ID_SHIFT = 1000;
 
     // the snapshot folder and name of the start page
@@ -967,6 +967,13 @@ class system_view_ui_tests
         $t->assert_text_contains($test_name, $page, $search_title);
         $test_name = '... with the hint to select a phrase';
         $t->assert_text_contains($test_name, $page, $hint);
+        $test_name = '... in green, because it is a hint';
+        $t->assert_text_contains($test_name, $page, html_base::CLASS_NOTIFICATION_SUCCESS);
+        // negative: the same text as a warning asks the user to act, so it stays orange
+        $test_name = '... but a warning is not green';
+        $warn_msg = new user_message();
+        $warn_msg->add_with_severity(msg_id::SEARCH_PHRASE_FIRST, [], msg_id::WARNING);
+        $t->assert_text_not_contains($test_name, $ui->user_msg_html($warn_msg), html_base::CLASS_NOTIFICATION_SUCCESS);
         $test_name = '... also in the language of the user';
         $msg_de = new user_message();
         $msg_de->lan = languages::TRANSLATE;
@@ -1041,7 +1048,7 @@ class system_view_ui_tests
         $test_name = '... also in a link';
         $t->assert_text_contains($test_name, $html->url_back(views::WORD_EDIT, 1), url_var::MASK . url_var::EQ . $word_edit_id);
         $test_name = '... and in the hidden field of a form';
-        $t->assert_text_contains($test_name, $html->form_view(views::WORD_EDIT), '"' . $word_edit_id . '"');
+        $t->assert_text_contains($test_name, $html->form_view_hidden(views::WORD_EDIT), '"' . $word_edit_id . '"');
         $test_name = 'the id of a view of a user stays as it is';
         $t->assert($test_name, html_base::view_for_url(views::WORD_EDIT_ID), views::WORD_EDIT_ID);
         // negative: the url mapper accepts the code id of a view that this pod does not know and reports it

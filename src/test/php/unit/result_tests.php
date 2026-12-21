@@ -224,7 +224,7 @@ class result_tests
             $t->assert_null($test_name, $qp_name);
             // negative: no right, so the owner is not changed without any read or write
             $test_name = '... and a user who is no admin cannot take it over';
-            $t->assert_false($test_name, $res_own->take_ownership($msg_adm));
+            $t->assert_false($test_name, $res_own->take_ownership(new user_message($t->usr1)));
         }
         // a result that its source group has moved to the standard table is selected and logged by its text key
         $test_name = 'the owner change of a moved result selects and logs the row by its text key';

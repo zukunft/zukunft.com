@@ -2241,9 +2241,10 @@ class library
      *
      * @param array $msg_var_lst list with the variable names and the matching values
      * @param object|null $mtr the translator object of the back or frontend
+     * @param string $lan the code id of the language of the text e.g. of the page, empty for the language of the translator
      * @return string the translated text for all messages with vars
      */
-    function msg_var_text(array $msg_var_lst, object|null $mtr = null): string
+    function msg_var_text(array $msg_var_lst, object|null $mtr = null, string $lan = ''): string
     {
         $part = '';
         foreach ($msg_var_lst as $msg_var) {
@@ -2251,7 +2252,7 @@ class library
                 $part .= ', ';
             }
             if ($mtr != null) {
-                $msg_txt = $mtr->txt($msg_var[0]);
+                $msg_txt = $mtr->txt($msg_var[0], $lan);
             } else {
                 // use ->value for backed enums (e.g. messages::PASSWORD_WRONG) because PHP 8.1+ does not implicitly cast them to string
                 $msg_txt = $msg_var[0] instanceof \BackedEnum ? $msg_var[0]->value : (string)$msg_var[0];

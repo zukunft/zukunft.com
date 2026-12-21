@@ -791,8 +791,8 @@ class json_validation
     {
         foreach ($json_array[json_fields::VALUES] ?? [] as $entry) {
             $name = is_array($entry) ? $this->translation_text($entry, json_fields::NAME) : '';
-            $has_trl = is_array($entry)
-                && array_filter(array_column($this->translation_list($entry), json_fields::NAME)) != [];
+            $has_trl = (is_array($entry)
+                and array_filter(array_column($this->translation_list($entry), json_fields::NAME)) != []);
             if ($name != '' or $has_trl) {
                 $phr_names = (array)($entry[json_fields::WORDS] ?? []);
                 // the order of the phrases does not matter for the group

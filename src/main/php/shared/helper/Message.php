@@ -354,6 +354,16 @@ class Message
     }
 
     /**
+     * @return bool true if the message has messages with vars and each is an info e.g. the hint to select a phrase
+     *              first, which the user is not asked to fix
+     */
+    function is_hint(): bool
+    {
+        $all_info = array_all($this->msg_var_lst, fn(array $msg_var) => $this->severity($msg_var) == msg_id::INFO);
+        return ($this->msg_var_lst != [] and $all_info);
+    }
+
+    /**
      * @param array $msg_var an entry of msg_var_lst
      * @return int the severity of the entry; an entry without severity e.g. of an api message of an older pod is not ok
      */

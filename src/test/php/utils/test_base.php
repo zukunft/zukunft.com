@@ -6735,22 +6735,31 @@ class test_base
         $log_lst->load_by_obj_fld($sbx::class, $msg, $sbx->id(), $this->usr_admin, user_db::FLD_ID);
         $log_usr = ($log_lst->lst()[0] ?? null)?->get_user()->id();
         $this->assert($test_name, $log_usr, $this->usr_admin->id());
+        // each owner change gets its own message, so that a message of the last change does not decide the next
         $test_name = '... and the first owner of ' . $name . ' again';
-        $this->assert_true($test_name, $owned->set_owner($this->usr1->id(), $msg));
+        $msg->reset();
+        $back_ok = $owned->set_owner($this->usr1->id(), $msg);
+        $this->assert_true($test_name, $back_ok);
         $this->assert_multi_owner($sbx, $this->usr1, 'the first owner of ' . $name . ' is in the database');
         $test_name = 'nothing is to change for the same owner of ' . $name;
-        $this->assert_true($test_name, $owned->set_owner($this->usr1->id(), $msg));
+        $msg->reset();
+        $same_ok = $owned->set_owner($this->usr1->id(), $msg);
+        $this->assert_true($test_name, $same_ok);
         $this->assert_msg($test_name, $msg);
 
         // negative: a refused owner change leaves the owner of the standard row and of the object unchanged
         $test_name = 'the owner change of ' . $name . ' to a user who does not exist is refused';
-        $this->assert_false($test_name, $owned->set_owner(self::UNKNOWN_USER_ID, $msg));
+        $msg->reset();
+        $unknown_ok = $owned->set_owner(self::UNKNOWN_USER_ID, $msg);
+        $this->assert_false($test_name, $unknown_ok);
         $this->assert_multi_owner($sbx, $this->usr1, '... and the standard row of ' . $name . ' keeps its owner');
         $test_name = '... and the object ' . $name . ' continues as its owner';
-        $this->assert($test_name, $owned->owner_id(), $this->usr1->id());
+        $owner_id = $owned->owner_id();
+        $this->assert($test_name, $owner_id, $this->usr1->id());
         $test_name = 'a user who is no admin cannot take over the ownership of ' . $name;
         $owned->set_user($this->usr2);
-        $this->assert_false($test_name, $owned->take_ownership(new user_message($this->usr2)));
+        $take_ok = $owned->take_ownership(new user_message($this->usr2));
+        $this->assert_false($test_name, $take_ok);
         $this->assert_multi_owner($sbx, $this->usr1, '... and ' . $name . ' keeps its owner');
     }
 
